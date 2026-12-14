@@ -20,3 +20,14 @@ Tất cả dòng P01 do Slow Life tạo tại chỗ. Không có URL nguồn ngo�
 | P01-04 | src/ui/App.tsx | Biểu tượng dụng cụ, tương tác, mắt và nhảy SVG inline | Vector | HUD Phase 01 |
 
 P00-01/02 là mốc lịch sử. Các tài nguyên P01 chưa được duyệt art cuối. Ảnh build và số đo trong docs/evidence/01 nằm ngoài dist.
+
+## Phase 02 · 14/12/2026
+
+Tác giả Slow Life, nguồn nội bộ trong các tệp dưới đây, không có URL ngoài, không phát sinh phí, attribution bên thứ ba hay tệp tải riêng. Quyền sử dụng nội bộ dự án. Chưa cấp phép phát hành riêng, chưa duyệt art hoặc âm thanh cuối. Không thay đổi gói thư viện và lockfile.
+
+| ID | Đường dẫn | Nội dung và kích thước | LOD / sử dụng |
+|---|---|---|---|
+| P02-01 | src/render/plants.ts, src/farm/config.ts | 3 giống × 4 giai đoạn, màu đỉnh, lá cong và gân, hoa, quả, củ | Sinh mesh khi cần, instancing theo giống và giai đoạn, một mức chi tiết |
+| P02-02 | src/render/garden.ts, batch.ts | Luống 48×40 phân đoạn, texture đất 512² nội bộ P01, cuốc, bình tưới, tối đa 72 hạt hiệu ứng cùng lúc | Instancing đất và hạt, dụng cụ chỉ hiện lúc thao tác |
+| P02-03 | src/audio/farm.ts | Web Audio mono, buffer nhiễu 1 giây theo sample rate thiết bị, bộ lọc và oscillator | Dùng lại buffer cho xới, gieo, tưới, bón, hái và nhổ |
+| P02-04 | src/ui/Garden.tsx | SVG nội bộ 32×32 cho rau quả, dùng font hệ thống | Vector, menu túi và chọn hạt |

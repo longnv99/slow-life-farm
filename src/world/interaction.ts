@@ -1,6 +1,8 @@
 import { bank, sites, tools } from './layout'
 import { targetAt, type Pose } from './navigation'
-import type { Command } from '../input/input'
+import type { Command, Supply } from '../input/input'
+import { balance, crops, varieties } from '../farm/config'
+import type { FarmSession } from '../farm/session'
 
 export function location(p: Pose) {
   let nearest = sites[0]!,
@@ -35,30 +37,66 @@ export const tips = [
 
 export class Interaction {
   slot = 0
+  supply: Supply = 'lettuce'
+  private farm: FarmSession | undefined
+  private pouring = false
+
+  constructor(farm?: FarmSession) {
+    this.farm = farm
+  }
   unlit = new Set<string>()
   private message = ''
   private remaining = 0
 
-  update(pose: Pose, command: Command | undefined, dt: number) {
+  update(pose: Pose, command: Command | undefined, dt: number, held = false) {
     this.remaining -= dt
-    if (command === undefined) return
+    if (!held || command !== undefined) this.pouring = false
+    if (command === undefined && !this.pouring) return
     if (command === 'cancel') {
       this.slot = this.remaining = 0
       return
     }
-    this.remaining = 2.8
-    if (typeof command === 'number') {
-      if (Number.isInteger(command) && tools[command]) this.slot = command
-      this.message = tools[this.slot]!
+    if (typeof command === 'number' || typeof command === 'object') {
+      if (typeof command === 'object') {
+        this.supply = command.supply
+        this.slot = 2
+      } else if (command === 2 && this.slot === 2) {
+        const items: Supply[] = [...varieties, 'fertilizer']
+        this.supply = items[(items.indexOf(this.supply) + 1) % items.length]!
+      } else if (Number.isInteger(command) && tools[command]) this.slot = command
+      this.message = this.slot === 2 ? '' : tools[this.slot]!
       this.remaining = 1.1
       return
     }
     const body = targetAt(pose)
+    if (command === undefined) {
+      const plot = body && this.farm?.farm.plots[body.id]
+      if (
+        plot?.tilled &&
+        plot.moisture < 100 &&
+        this.farm &&
+        this.farm.time - plot.wateredAt >= balance.cooldown
+      ) {
+        this.message = this.farm.perform(plot.id, 'water', 'lettuce')
+        this.remaining = 0.8
+      }
+      return
+    }
+    this.remaining = 2.8
     if (body?.kind === 'lamp') {
       if (!this.unlit.delete(body.id)) this.unlit.add(body.id)
       this.message = this.unlit.has(body.id) ? 'Đã tắt đèn' : 'Đã thắp đèn'
     } else if (body?.kind === 'plot') {
-      this.message = body.note + (this.slot ? ' · ' + tips[this.slot] : ' · Chưa gieo hạt')
+      const action = [null, 'till', this.supply === 'fertilizer' ? 'feed' : 'sow', 'water', 'pick'] as const
+      const use = action[this.slot]
+      this.pouring = held && use === 'water'
+      this.remaining = 1.6
+      this.message =
+        use && this.farm
+          ? this.farm.perform(body.id, use, this.supply === 'fertilizer' ? 'lettuce' : this.supply)
+          : this.slot === 5
+            ? tips[5]!
+            : 'Cuốc · Túi hạt · Bình tưới · Giỏ'
     } else {
       this.message = body?.note || tips[this.slot]!
     }
@@ -66,12 +104,28 @@ export class Interaction {
 
   hud(pose: Pose) {
     const body = targetAt(pose)
-    const action = body?.kind === 'lamp' ? (this.unlit.has(body.id) ? 'Thắp' : 'Tắt') : 'Xem'
+    const plotId = body?.kind === 'plot' ? body.id : ''
+    const seed = this.supply === 'fertilizer' ? 'Bón phân' : 'Gieo ' + crops[this.supply].name.toLowerCase()
+    const action =
+      body?.kind === 'lamp'
+        ? this.unlit.has(body.id)
+          ? 'Thắp'
+          : 'Tắt'
+        : plotId
+          ? ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
+          : 'Xem'
     return {
+      plotId,
+      supply: this.supply,
       slot: this.slot,
       area: location(pose),
       message: this.remaining > 0 ? this.message : '',
-      prompt: body ? action + ' · ' + body.label : '',
+      prompt:
+        plotId && !this.farm?.farm.plots[plotId]
+          ? 'Đang nghỉ · Chọn ô 01–12'
+          : body
+            ? action + ' · ' + body.label
+            : '',
     }
   }
 }

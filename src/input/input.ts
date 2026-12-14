@@ -1,4 +1,7 @@
-export type Command = 'act' | 'cancel' | number
+import type { CropId } from '../farm/config'
+
+export type Supply = CropId | 'fertilizer'
+export type Command = 'act' | 'cancel' | number | { supply: Supply }
 
 export type InputFrame = {
   jump: boolean
@@ -28,6 +31,18 @@ export const movementKeys = [
 ]
 
 export class Input {
+  canPour = false
+  private holds = new Set<number>()
+  get holding() {
+    return this.keys.has('KeyE') || this.holds.size > 0
+  }
+
+  hold(id: number, active: boolean) {
+    if (active) {
+      this.holds.add(id)
+      this.send('act')
+    } else this.holds.delete(id)
+  }
   private keys = new Set<string>()
   private stickX = 0
   private stickY = 0
@@ -85,6 +100,8 @@ export class Input {
   }
 
   clear() {
+    this.holds.clear()
+    this.canPour = false
     this.commands.length = 0
     this.jumping = false
     this.keys.clear()

@@ -219,7 +219,7 @@ add(
 )
 add('bench', 'north', 0, -68, 2.5, 0.8, 1.1, 'Ghế ven hồ', 'Bên kia mặt nước là hiên nhà.')
 add('bench', 'east', 21, -52, 2.5, 0.8, 1.1, 'Ghế rừng thông', 'Từ bờ đông có thể nhìn về dãy núi xa.')
-add('sign', 'garden', 9, -3, 1.6, 0.24, 1.65, 'Vườn rau', '24 ô đất ngoài trời. Nhà kính nằm sau vườn.')
+add('sign', 'garden', 9, -3, 1.6, 0.24, 1.65, 'Vườn rau', 'Hai hàng đầu đang mở · Ô 01–12. Nhà kính nằm sau vườn.')
 add('sign', 'barn', -25, 12, 1.7, 0.24, 1.65, 'Đồng cỏ', 'Đi qua cổng gỗ phía nam để vào bãi chăn.')
 add(
   'sign',

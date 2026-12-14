@@ -1,4 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
+import { FarmAudio } from '../audio/farm'
+import { FarmSession } from '../farm/session'
+import { speeds, crops } from '../farm/config'
+import { WorldRepository } from '../persistence/world'
+import type { Interaction } from '../world/interaction'
+import { activate, Bag, Inspector, Supplies } from './Garden'
 import { tools } from '../world/layout'
 import { Input } from '../input/input'
 import { bindInput } from '../input/browser'
@@ -51,7 +57,21 @@ export function App({ supported }: { supported: boolean }) {
   const [settings, setSettings] = useState(loadSettings)
   const [paused, setPaused] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [hud, setHud] = useState({ slot: 0, area: 'Hiên nhà', message: '', prompt: '' })
+  const [hud, setHud] = useState<ReturnType<Interaction['hud']>>({
+    slot: 0,
+    area: 'Hiên nhà',
+    message: '',
+    prompt: '',
+    plotId: '',
+    supply: 'lettuce',
+  })
+  const [, refresh] = useReducer((n) => n + 1, 0)
+  const [session] = useState(() => new FarmSession(refresh))
+  const [sound] = useState(() => new FarmAudio())
+  const [remove, setRemove] = useState('')
+  const farm = session.farm
+  const plot = farm.plots[hud.plotId]
+  const removing = farm.plots[remove]?.cropId
   const [lost, setLost] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   const [reset, setReset] = useState(0)
@@ -61,12 +81,39 @@ export function App({ supported }: { supported: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
+    if (!supported) return
+    void session.load(WorldRepository.open)
+    const save = () => void session.flush()
+    window.addEventListener('pagehide', save)
+    return () => window.removeEventListener('pagehide', save)
+  }, [session, supported])
+
+  useEffect(() => {
+    if (paused || lost) {
+      sound.pause()
+      void session.flush()
+      return
+    }
+    const unlock = () => sound.unlock()
+    window.addEventListener('pointerdown', unlock)
+    window.addEventListener('keydown', unlock)
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('keydown', unlock)
+    }
+  }, [sound, session, paused, lost])
+
+  useEffect(() => {
     if (!supported || lost) return
     const pause = () => setPaused(true)
     const toggle = (event: KeyboardEvent) => {
       if (event.code === 'KeyH' && !event.repeat && !dialog.current?.open) setHidden((value) => !value)
-      if (event.code === 'Escape' && !event.repeat && !document.fullscreenElement) {
+      if (
+        (event.code === 'KeyI' || (event.code === 'Escape' && !document.fullscreenElement)) &&
+        !event.repeat
+      ) {
         event.preventDefault()
+        setRemove('')
         setPaused((value) => !value)
       }
     }
@@ -125,10 +172,14 @@ export function App({ supported }: { supported: boolean }) {
         <Suspense fallback={<span role="status">Đang mở khung cảnh…</span>}>
           <Lake
             input={input}
+            session={session}
+            sound={sound}
             onHud={(next) =>
               setHud((last) =>
                 last.area === next.area &&
                 last.slot === next.slot &&
+                last.plotId === next.plotId &&
+                last.supply === next.supply &&
                 last.message === next.message &&
                 last.prompt === next.prompt
                   ? last
@@ -145,10 +196,33 @@ export function App({ supported }: { supported: boolean }) {
           <div ref={knob} />
         </div>
       </div>
-      <Title />
-      <div className="place">{hud.area}</div>
+      {plot ? (
+        <Inspector
+          plot={plot}
+          farm={farm}
+          hand={hud.slot === 0}
+          remove={() => {
+            setRemove(plot.id)
+            setPaused(true)
+          }}
+        />
+      ) : (
+        <Title />
+      )}
+      {session.status === 'error' && (
+        <div role="alert" className="save-error">
+          Đã dừng làm vườn vì lỗi lưu hoặc xung đột. Kiểm tra thẻ khác trước khi tải lại.
+        </div>
+      )}
+      <div className="place">
+        {hud.area}
+        {farm.speed !== 1 && ' · ' + farm.speed + '×'}
+      </div>
       <div className={hud.prompt ? 'aim active' : 'aim'} />
-      <div className="feedback" aria-live="polite">
+      <div
+        className={'feedback' + (hud.plotId ? ' farming' : '') + (hud.slot === 2 ? ' choosing' : '')}
+        aria-live="polite"
+      >
         {hud.prompt && (
           <span>
             <kbd className="keyboard">E</kbd>
@@ -177,6 +251,7 @@ export function App({ supported }: { supported: boolean }) {
           </button>
         )}
       </nav>
+      {hud.slot === 2 && <Supplies input={input} supply={hud.supply} farm={farm} />}
       {screenError && <p role="status">Trình duyệt chặn toàn màn hình.</p>}
       <footer aria-label="Dụng cụ">
         {tools.map((name, index) => (
@@ -185,7 +260,7 @@ export function App({ supported }: { supported: boolean }) {
             title={name}
             aria-label={name}
             aria-pressed={index === hud.slot}
-            onClick={() => input.send(index)}
+            {...activate(() => input.send(index))}
           >
             <small>{index + 1}</small>
             <Icon name={toolIcons[index]!} />
@@ -193,51 +268,116 @@ export function App({ supported }: { supported: boolean }) {
         ))}
       </footer>
       <div className="actions">
-        <button aria-label="Bỏ dụng cụ" onClick={() => input.send('cancel')}>
+        <button aria-label="Bỏ dụng cụ" {...activate(() => input.send('cancel'))}>
           <Icon name="cancel" />
         </button>
-        <button aria-label="Nhảy" onClick={() => input.jump()}>
+        <button aria-label="Nhảy" {...activate(() => input.jump())}>
           <Icon name="jump" />
         </button>
         <button
           className="action"
           aria-label="Tương tác"
-          onPointerDown={() => input.send('act')}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId)
+            input.hold(e.pointerId, true)
+          }}
+          onLostPointerCapture={(e) => input.hold(e.pointerId, false)}
+          onPointerUp={(e) => input.hold(e.pointerId, false)}
+          onPointerCancel={(e) => input.hold(e.pointerId, false)}
           onClick={(e) => {
             if (e.detail === 0) input.send('act')
           }}
         >
-          <Icon name="hand" />
+          <Icon name={hud.plotId ? toolIcons[hud.slot]! : 'hand'} />
         </button>
       </div>
-      <dialog ref={dialog} aria-labelledby="pause-heading" onCancel={() => setPaused(false)}>
-        <h2 id="pause-heading">Tạm dừng</h2>
-        <p className="keyboard">
-          WASD di chuyển · Shift chạy · Space nhảy
-          <br />
-          Kéo chuột để nhìn · E hoặc nhấp để xem
-          <br />
-          1–6 chọn dụng cụ · Chuột phải bỏ chọn
-        </p>
-        <p className="touch">
-          Dùng cần trái để đi, vuốt để nhìn. Hướng tâm vào vật ở gần và chạm nút bàn tay.
-        </p>
-        <label>
-          Độ nhạy camera <output>{settings.sensitivity.toFixed(1)}×</output>
-          <input
-            type="range"
-            min="0.5"
-            max="2"
-            step="0.1"
-            value={settings.sensitivity}
-            onChange={(event) => {
-              const sensitivity = event.target.valueAsNumber
-              setSettings({ sensitivity, available: saveSettings(sensitivity) })
-            }}
-          />
-        </label>
-        {!settings.available && <p role="status">Cài đặt chỉ áp dụng cho phiên này.</p>}
-        <button onClick={() => setPaused(false)}>Tiếp tục</button>
+      <dialog
+        ref={dialog}
+        aria-labelledby="pause-heading"
+        onCancel={() => {
+          setRemove('')
+          setPaused(false)
+        }}
+      >
+        {removing ? (
+          <>
+            <h2 id="pause-heading">Nhổ {crops[removing].name.toLowerCase()}?</h2>
+            <p>Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.</p>
+            <button
+              onClick={() => {
+                setRemove('')
+                setPaused(false)
+              }}
+            >
+              Giữ cây
+            </button>
+            <button
+              onClick={() => {
+                session.perform(remove, 'remove', removing)
+                setRemove('')
+                setPaused(false)
+              }}
+            >
+              Xác nhận nhổ
+            </button>
+          </>
+        ) : (
+          <>
+            <h2 id="pause-heading">Tạm dừng</h2>
+            <Bag farm={farm} />
+            <p>
+              Thời gian canh tác · {Math.floor(farm.farmClock / 60)} phút {farm.farmClock % 60} giây
+            </p>
+            <div className="speeds">
+              {speeds.map((n) => (
+                <button key={n} aria-pressed={farm.speed === n} onClick={() => session.changeSpeed(n)}>
+                  {n}×
+                </button>
+              ))}
+              <button
+                aria-pressed={!sound.muted}
+                onClick={() => {
+                  sound.muted = !sound.muted
+                  refresh()
+                }}
+              >
+                Âm {sound.muted ? 'tắt' : 'bật'}
+              </button>
+            </div>
+            <p className="keyboard">
+              WASD di chuyển · Shift chạy · Space nhảy
+              <br />
+              Kéo chuột để nhìn · E hoặc nhấp để xem
+              <br />
+              1–6 chọn dụng cụ · Chuột phải bỏ chọn
+              <br />3 đổi hạt hoặc phân · Giữ E để tưới
+            </p>
+            <p className="touch">Dùng cần trái để đi, vuốt để nhìn. Giữ nút tưới khi đi dọc luống.</p>
+            <label>
+              Độ nhạy camera <output>{settings.sensitivity.toFixed(1)}×</output>
+              <input
+                type="range"
+                min="0.5"
+                max="2"
+                step="0.1"
+                value={settings.sensitivity}
+                onChange={(event) => {
+                  const sensitivity = event.target.valueAsNumber
+                  setSettings({ sensitivity, available: saveSettings(sensitivity) })
+                }}
+              />
+            </label>
+            {!settings.available && <p role="status">Cài đặt chỉ áp dụng cho phiên này.</p>}
+            <button
+              onClick={() => {
+                if (!sound.muted) sound.unlock()
+                setPaused(false)
+              }}
+            >
+              Tiếp tục
+            </button>
+          </>
+        )}
       </dialog>
     </main>
   )

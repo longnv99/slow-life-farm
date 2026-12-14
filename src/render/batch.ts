@@ -45,7 +45,7 @@ function wood() {
   return texture
 }
 
-function soil() {
+export function soil() {
   const rand = generator(420)
   const tile = document.createElement('canvas')
   tile.width = tile.height = 512

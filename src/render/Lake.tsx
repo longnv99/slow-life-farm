@@ -25,8 +25,13 @@ import { Batch } from './batch'
 import { terrain } from './terrain'
 import { nature } from './nature'
 import { structures } from './structures'
+import { garden } from './garden'
+import type { FarmSession, Effect } from '../farm/session'
+import type { FarmAudio } from '../audio/farm'
 
 type Props = {
+  session: FarmSession
+  sound: FarmAudio
   input: Input
   reset: number
   sensitivity: number
@@ -58,19 +63,21 @@ function dispose(world: Group) {
   textures.forEach((texture) => texture.dispose())
 }
 
-function View({ input, paused, reset, sensitivity, onLost, onHud }: Props) {
+function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound }: Props) {
   const gl = useThree((state) => state.gl)
   const low = matchMedia('(pointer: coarse)').matches
   const shadowSize = low ? 512 : 2048
   const world = useMemo(() => build(low), [low])
   const water = useRef<Mesh>(null)
-  const highlight = useRef<Mesh>(null)
+  const highlight = useRef<Group>(null)
+  const beds = useMemo(garden, [])
+  const soundPlayed = useRef<Effect | undefined>(undefined)
   const loop = useRef(new FixedLoop())
   const previous = useRef(homePose())
   const pose = useRef(homePose())
   const skip = useRef(true)
   const warned = useRef(false)
-  const interaction = useMemo(() => new Interaction(), [])
+  const interaction = useMemo(() => new Interaction(session), [session])
   const hudTime = useRef(0)
   const shadowReady = useRef(false)
   const mirror = useMemo(() => new PerspectiveCamera(), [])
@@ -79,6 +86,7 @@ function View({ input, paused, reset, sensitivity, onLost, onHud }: Props) {
 
   useEffect(() => () => target.dispose(), [target])
   useEffect(() => () => dispose(world), [world])
+  useEffect(() => () => dispose(beds.group), [beds])
   useEffect(() => {
     const canvas = gl.domElement
     canvas.addEventListener('webglcontextlost', onLost)
@@ -94,11 +102,12 @@ function View({ input, paused, reset, sensitivity, onLost, onHud }: Props) {
   }, [paused])
 
   useFrame(({ camera, scene }, dt) => {
-    const { alpha, dropped } = loop.current.advance(paused || skip.current ? 0 : dt, (seconds) => {
+    const { alpha, dropped } = loop.current.advance(paused || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
       const frame = input.sample()
       pose.current = move(pose.current, frame, seconds, sensitivity)
-      interaction.update(pose.current, frame.command, seconds)
+      session.step(seconds, pulse, 'normal')
+      interaction.update(pose.current, frame.command, seconds, input.holding)
       if (frame.command !== undefined) {
         hudTime.current = 0
         mirror.position.y = 0
@@ -114,6 +123,15 @@ function View({ input, paused, reset, sensitivity, onLost, onHud }: Props) {
       MathUtils.lerp(previous.current[key], pose.current[key], alpha)
     camera.position.set(interpolate('x'), player.eye + land.level + interpolate('lift'), interpolate('z'))
     camera.rotation.set(interpolate('pitch'), interpolate('yaw'), 0, 'YXZ')
+    if (beds.sync(session.farm)) {
+      shadowReady.current = false
+      mirror.position.y = 0
+    }
+    beds.animate(session, pose.current.yaw)
+    if (session.effect && soundPlayed.current !== session.effect && !paused) {
+      sound.play(session.effect.action)
+      soundPlayed.current = session.effect
+    }
     hudTime.current -= dt
     if (hudTime.current <= 0) {
       onHud(interaction.hud(pose.current))
@@ -122,7 +140,8 @@ function View({ input, paused, reset, sensitivity, onLost, onHud }: Props) {
     if (highlight.current) {
       const body = targetAt(pose.current)
       highlight.current.visible = body?.kind === 'plot'
-      if (body) highlight.current.position.set(body.x, land.level + 0.16, body.z)
+      input.canPour = interaction.slot === 3 && highlight.current.visible
+      if (body) highlight.current.position.set(body.x, land.level + 0.18, body.z)
     }
 
     if (!water.current || !(camera instanceof PerspectiveCamera)) return
@@ -160,12 +179,23 @@ function View({ input, paused, reset, sensitivity, onLost, onHud }: Props) {
       </mesh>
       <group position-y={land.level}>
         <primitive object={world} />
+        <primitive object={beds.group} />
         <Deck interaction={interaction} />
       </group>
-      <mesh ref={highlight} rotation-x={-Math.PI / 2} visible={false}>
-        <planeGeometry args={[1.38, 1.46]} />
-        <meshBasicMaterial transparent opacity={0.28} color="#ffcb62" depthWrite={false} />
-      </mesh>
+      <group ref={highlight} visible={false}>
+        {[-1, 1].map((s) => (
+          <group key={s}>
+            <mesh position-x={s * 0.68}>
+              <boxGeometry args={[0.018, 0.008, 1.46]} />
+              <meshBasicMaterial color="#ffe49c" />
+            </mesh>
+            <mesh position-z={s * 0.72}>
+              <boxGeometry args={[1.36, 0.008, 0.018]} />
+              <meshBasicMaterial color="#ffe49c" />
+            </mesh>
+          </group>
+        ))}
+      </group>
       <mesh ref={water} position-z={land.lakeZ} rotation-x={-Math.PI / 2}>
         <planeGeometry args={[56, 56]} />
         <shaderMaterial vertexShader={vertexShader} fragmentShader={waterShader} uniforms={uniforms} />

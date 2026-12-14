@@ -16,3 +16,13 @@ Các quyết định dưới đây nằm trong phạm vi triển khai đã giao,
 - D13. Chọn tốc độ đi 2,65 m/s, chạy 4,8 m/s, mắt 1,65 m, FOV 70°, xoay ngang tự do và giới hạn dọc ±1,42 rad. Giữ kéo chuột của Phase 00. Nhấp khi không kéo và E cùng tương tác, nút cảm ứng dùng chung hàng lệnh. Không thêm rung đầu.
 - D14. Sáu ô thao tác gồm tay, cuốc, túi hạt, bình tưới, giỏ và cần. Chỉ đổi lựa chọn, đọc gợi ý, xem vật thể và điều khiển đèn. Không giả lập kết quả gameplay của các phase sau. 24 ô ngoài trời tĩnh và bồn nhà kính không tạo save.
 - D15. Dựng cảnh bằng mã, giữ shader trời/nước của dự án, không tải asset, không thêm dependency hay chi phí. Bật GPU cho Playwright, giữ fallback SwiftShader. Đo bằng Chrome riêng, đếm draw call WebGL và khoảng cách requestAnimationFrame. Để riêng ảnh mỗi phase.
+
+## 14/12/2026 — Phase 02
+
+Các lựa chọn triển khai trong phạm vi vertical slice, chưa duyệt balance, âm thanh hoặc art cuối.
+
+- D16. Giữ 24 ô tương tác Phase 01. Mở ô 01–12 thành hai hàng sát đường, phần còn lại báo đang nghỉ. Giữ sáu slot, dùng chung túi hạt cho phân bón. Mỗi giống có 6 hạt. Tạm cấp 6 phần phân và tặng 3 hạt xà lách khi hết hạt lẫn cây và túi còn chỗ, vì chưa có quầy giao dịch hay tiền. Xét lại với điều kiện tiền và hàng cứu trợ ở Phase 05.
+- D17. Mỗi cây chỉ cần bón một lần, hiệu lực giữ qua các lứa tái sinh và dừng khi cây rời ô. Giữ ẩm đất sau hái. Với cà chua đưa tiến độ về 10/18 phút, còn 8 phút ở tốc độ chuẩn. Thời gian HUD tính theo độ ẩm và hệ số hiện tại. Chọn xử lý ngưỡng bằng làm tròn tỷ lệ để không chậm một giây do số thực.
+- D18. Tận dụng xung farm 1 Hz sẵn có, tách cooldown tưới và animation khỏi hệ số 1×/2×/4×. Dùng mẫu thời tiết truyền vào hàm mô phỏng, cảnh hiện tại dùng điều kiện thường. Mưa và nắng nóng kiểm tra bằng mẫu trong test. Không thêm weather mode hoặc API.
+- D19. Lưu ô và túi cùng snapshot. Gửi lệnh ghi ngay sau thay đổi vật phẩm, giữ revision trước trong cùng transaction. Nếu có lỗi thì dừng ghi và báo trên HUD. Hỗ trợ khôi phục thủ công, import/export và quản lý nhiều thẻ đầy đủ vẫn thuộc Phase 05.
+- D20. Dựng mesh lá, củ, quả, luống và dụng cụ trong Three.js, tổng hợp âm thanh Web Audio sau gesture. Không mua hay tải asset. Ảnh hồi quy của Playwright chuyển sang thư mục 02 để giữ nguyên bằng chứng cũ.

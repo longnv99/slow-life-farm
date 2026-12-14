@@ -3,7 +3,7 @@
 |---|---|---|
 | 00 Project Initialization & Foundation | DONE | 14/12/2026 · INIT-01–05 PASS · 16 unit, 16 browser · [Ảnh](evidence/00/) |
 | 01 Farm World & Interaction | DONE | 14/12/2026 · WORLD-01–03 PASS, WORLD-04 UNVERIFIED đến Phase 04 · 34 unit, 20 browser · [Ảnh](evidence/01/) |
-| 02-farming | NOT STARTED | — |
+| 02 Farming System | DONE | 14/12/2026 · FARM-01–07 PASS trong phạm vi 12 ô ngoài trời, nhà kính hoãn tới 06 · 51 unit, 34 browser · [Ảnh](evidence/02/) |
 | 03-animals | NOT STARTED | — |
 | 04 Fishing System Development | NOT STARTED | — |
 | 05-inventory | NOT STARTED | — |
@@ -99,3 +99,34 @@ Sau khi có draw call, đợi thêm 2,5 s trước khi đo. Tổng transferSize 
 - Công cụ và kiểm thử gồm `playwright.config.ts`, `tests/unit/{input,world}.test.ts`, `tests/browser/scene.spec.ts`, `tests/capture.mjs`, `docs/evidence/01/`.
 - Hồ sơ gồm README, TECHNICAL, PROGRESS, [DECISIONS D12–15](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md).
 - Không có blocker của WORLD-01–03. Android/iOS thật, stress QA-01, save world, farm clock gameplay và câu cá còn UNVERIFIED. Đồ họa hiện tại cần duyệt, đặc biệt tán thông gần và độ sáng kho. Chưa triển khai trồng, nuôi hay giao dịch. Dừng sau Phase 01, chờ đánh giá trước khi nhận Phase 02.
+
+## Phase 02 · Farming System · 14/12/2026
+
+Baseline Git `fa40809` trên main, cây làm việc sạch trước triển khai. Windows, Node 22.14.0, npm 11.6.4. Đã chạy lại Phase 01, typecheck, lint, 34/34 unit, build và 20/20 Playwright đều PASS. Không thay đổi package, lockfile, tọa độ, collision, camera, Player Controller hay ảnh 00/01. Sau báo cáo, chủ dự án yêu cầu commit Phase 02 và push lên `origin/main`. Không deploy hoặc thực hiện Phase 03.
+
+| AC | Kết quả | Bước kiểm tra và thực tế |
+|---|---|---|
+| FARM-01 | PASS | Dùng cuốc → chọn giống → gieo → tưới và bón → giỏ. Kiểm tra gieo trước xới, gieo chồng, thiếu hạt, bón lặp, hái non, ô 13 và hủy nhổ. Lệnh sai giữ nguyên kho và cây. Nhổ chỉ sau xác nhận. |
+| FARM-02 | PASS | So sánh tick 30/60/144 FPS, tốc độ 1×/2×/4×, ngưỡng ẩm 20, đất khô 0,25× và bón +20%. Kiểm tra pause, nạp snapshot cũ và reload không cộng thời gian offline. Xà lách hoàn thành một vụ trong browser. |
+| FARM-03 | PASS ngoài trời | Test đầu vào mưa +8, chuyển sang nóng −1,5 và thường −1 điểm/phút, clamp 100. Chỉ 12 ô ngoài trời có mô phỏng. Test đối chứng nhà kính UNVERIFIED, hoãn đúng gate tới Phase 06. Chưa nối thời tiết live. |
+| FARM-04 | PASS | Nhấn E hai lần trên xà lách chín rồi reload. Kho +2 và ô về đất đã xới. Chạm đúp trên vụ thật cũng chỉ nhận 2. Kiểm tra snapshot trước và sau giao dịch. |
+| FARM-05 | PASS | Xà lách 8 phút cho 2, cà rốt 12 phút cho 3 rồi về đất đã xới. Cà chua 18 phút, hai lần tái sinh 8 phút ở tốc độ chuẩn, mỗi lượt 3 quả, tổng 9. Kiểm tra trước hạn 1 giây và kết thúc lượt 3. |
+| FARM-06 | PASS chức năng trên desktop và giả lập | 4 mesh mỗi giống, đổi ở 25/55/100%, cây chín không hỏng. Có phản hồi đất, dụng cụ, hạt, giọt, thu hoạch, HUD và Web Audio. Chọn, giữ tưới và dịch joystick qua hai luống, pointercancel dừng tưới. Độ thoải mái khi chơi dài và điện thoại thật UNVERIFIED. |
+| FARM-07 | PASS | 4 ô túi giữ vật tư, 20 ô còn lại có 1.979 xà lách. Thử thêm 2 khi chỉ còn chỗ cho 1, từ chối toàn bộ và giữ cây. Tại 1.978, nhận đủ 2. [Ảnh cảnh báo](evidence/02/full.png). |
+
+### Ảnh và số đo
+
+- **Một vụ liên tục**, Chromium giả lập cảm ứng 844×390. Đi tới vườn qua phím di chuyển, vuốt để nhắm, chạm để xới, gieo xà lách, bón và tưới. Bật 4× qua menu. Tính từ khi tiếp tục, [vừa gieo](evidence/02/live-seeded.png), [nảy mầm sau 24,889 s](evidence/02/live-sprout.png), [đang lớn sau 54,778 s](evidence/02/live-growing.png), [hái được sau 99,505 s](evidence/02/live-mature.png). Độ ẩm từ 40% còn 33%. Dùng Farm Clock thật, không chỉnh đồng hồ hệ thống hay can thiệp thời gian trong game.
+- **So sánh ba giống** ở 1366×768. [Đã gieo](evidence/02/seeded.png), [nảy mầm](evidence/02/sprout.png), [đang lớn](evidence/02/growing.png), [chín](evidence/02/mature.png). Playwright nạp các ô do `act` và `advance` tạo trước vào IndexedDB kiểm thử để ba giống ở cùng giai đoạn. Ảnh WebGL từ dist, không chỉnh renderer hay dịch chuyển nội bộ. [Xới đất](evidence/02/till.png), [tưới](evidence/02/water.png), [túi và tốc độ](evidence/02/bag.png), [chọn giống cảm ứng 667×375](evidence/02/touch-seeds.png).
+- `npx vitest run tests/unit/plants.test.ts --reporter=verbose --disableConsoleIntercept` PASS 3/3. Số tam giác cây chín mỗi luống theo hình học nguồn lần lượt 40.320 xà lách, 74.144 cà rốt và 37.096 cà chua. Chưa đo stress hoặc FPS thiết bị thật.
+- `npx playwright test --project=chromium -g "garden overview" --reporter=list` PASS 1/1. [Toàn cảnh 12 ô chín](evidence/02/garden.png) dùng snapshot tạo từ tick. Đứng yên ở lối vào trên Chromium 1366×768, DPR 1. Sau 2,5 giây làm nóng, 601 khoảng requestAnimationFrame trong 10.016,3 ms, FPS trung vị 59,88, trung bình 60,00, p95 16,8 ms. Đây là nhịp trình duyệt desktop trong cảnh này, chưa phải QA-01.
+
+### Kiểm thử và tệp
+
+- `npm run typecheck`, `npm run lint`, `npm test` PASS 51/51 trong 7 file. `npm run build` PASS, `Lake-DJA34bWQ.js` 953,44 kB minify, 257,14 kB gzip, còn cảnh báo chunk trên 500 kB. `git diff --check` không lỗi, Git có cảnh báo chuyển LF sang CRLF trên Windows.
+- `npx playwright test --project=chromium -g "live farm" --reporter=list` PASS 1/1 trong 2 phút. Kiểm tra nguồn âm được khởi chạy trên AudioContext đang chạy, chưa duyệt âm bằng nghe thử.
+- `npx playwright test --grep-invert "live farm" --reporter=list` lần đầu 30/32. Toàn bộ 20 ca hồi quy Phase 01 qua. Hai ca Chrome và Edge đã nhận đúng thưởng nhưng phát hiện 404 từ trang chuẩn bị dữ liệu. Đã xác định URL bằng log Chrome và sửa P02-07. Chạy `npx playwright test tests/browser/farm.spec.ts -g "ripe crops|stage |full inventory|touch tools|corrupt farm" --reporter=list` PASS 9/9, gồm cả hai ca lỗi. Dùng Chromium 160.0.8195.19, Chrome 158.0.8127.108 và Edge 159.0.4402.55 headless, WebGL2 ANGLE D3D11 Intel Iris Xe.
+- Mã mới gồm `src/farm/{config,farm,session}.ts`, `audio/farm.ts`, `persistence/world.ts`, `render/{garden,plants}.ts`, `ui/Garden.tsx`. Tích hợp vào `src/input/{browser,input}.ts`, `world/{interaction,layout}.ts`, `render/{Lake.tsx,batch.ts}`, `ui/{App.tsx,style.css}`.
+- Kiểm thử gồm [logic](../tests/unit/farm.test.ts), [lưu phiên](../tests/unit/farm-session.test.ts), [mesh](../tests/unit/plants.test.ts), [trình duyệt](../tests/browser/farm.spec.ts) và đổi đích ghi ảnh ở `tests/browser/scene.spec.ts`. Tài liệu gồm README, TECHNICAL, PROGRESS, [D16–20](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md) và ảnh trong `docs/evidence/02/`.
+
+Tổng hợp các lượt trên cùng bản build, cả 34 ca Playwright riêng biệt đều đã PASS, gồm 24 Chromium, 5 Chrome và 5 Edge. Không có blocker trong gate 02. SAVE-01–05 đầy đủ hoãn tới Phase 05. Regression câu cá và thưởng cá UNVERIFIED vì chưa có FSM. Tiếp theo là duyệt ảnh, cân bằng và thao tác trên điện thoại thật. Dừng sau Phase 02, chờ giao việc mới.

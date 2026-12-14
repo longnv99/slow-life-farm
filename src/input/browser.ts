@@ -5,7 +5,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
   const controller = new AbortController()
   const { signal } = controller
   let stickId: number | undefined
-  let drag: { id: number; x: number; y: number; distance: number } | undefined
+  let drag: { id: number; x: number; y: number; distance: number; pour: boolean } | undefined
 
   function releaseStick() {
     stickId = undefined
@@ -16,7 +16,9 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
   function release(event: PointerEvent) {
     if (event.pointerId === stickId) releaseStick()
     if (event.pointerId === drag?.id) {
-      if (event.type === 'pointerup' && drag.distance < 5 && event.pointerType === 'mouse') input.send('act')
+      if (drag.pour) input.hold(drag.id, false)
+      else if (event.type === 'pointerup' && drag.distance < 5 && event.pointerType === 'mouse')
+        input.send('act')
       drag = undefined
     }
   }
@@ -49,7 +51,9 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
         trackStick(event)
       } else {
         if (drag) return
-        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0 }
+        const pour = event.pointerType === 'mouse' && input.canPour
+        if (pour) input.hold(event.pointerId, true)
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0, pour }
       }
       area.setPointerCapture(event.pointerId)
     },
