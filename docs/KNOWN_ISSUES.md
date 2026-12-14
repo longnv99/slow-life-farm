@@ -36,3 +36,16 @@ P00-01 và P00-02 còn mở. Chunk Lake 944,45 kB minify. Có cảnh báo THREE.
 | P02-07 | Đã sửa | Mở SVG trực tiếp khi chuẩn bị IndexedDB khiến Chrome/Edge yêu cầu favicon.ico và báo 404. Dùng trang HTML cùng origin có khai báo biểu tượng trước khi mở game. Giữ kiểm tra console, chạy lại 9/9 ca liên quan thành công. | QA | CLOSED |
 
 P00-01 vẫn mở với chunk Lake 953,44 kB minify. Không thay đổi renderer nền, driver hay phiên bản R3F để xử lý P00-02, P01-04, P01-05. Save farm và Farm Clock đã có regression riêng. FSM và thưởng câu cá vẫn UNVERIFIED.
+
+## Phase 03 · 15/12/2026
+
+| ID | Mức | Quan sát và xử lý | Phụ trách | Trạng thái |
+|---|---|---|---|---|
+| P03-01 | Đã sửa | Sau khi né nhau ở cửa chuồng, điểm phía trước có thể trống nhưng đường tới đó cắt qua con bên cạnh hoặc cột cửa. Kiểm tra hướng tiến ở cự ly gần và tìm lại đường sau 0,5 s nếu đoạn bị chắn. Giữ timeout 8 s và yêu cầu cả hai điểm khuất camera khi đặt lại. Test mưa ngay sau vuốt ve, hai lượt 524 s và test cố tình chặn chỗ ngủ. | AI | CLOSED |
+| P03-02 | Đã sửa | Shader vẽ bóng tiếp xúc cuối khung hình có thể thiếu viewMatrix. Test đọc thêm ma trận lúc WebGL nhận dữ liệu, theo dõi góc quay qua delta vuốt và tránh bắt đầu vuốt trên nút hủy. Ảnh cận cảnh cũng giúp sửa lông cánh chìa ngang và mỏ cúi sâu vào máng. | QA / Render | CLOSED |
+| P03-03 | Thấp | Cảnh đang chơi dùng điều kiện ngày thường và giấc ngủ ngắn. Mưa, đêm và chuyển về ngày đã kiểm tra bằng mẫu trong mô phỏng. Đợi nguồn thời tiết và ánh sáng đồng bộ ở Phase 08. | Environment | DEFERRED |
+| P03-04 | Cần xác minh | Chromium cảm ứng chạy trên GPU desktop. Chưa đo Android/iOS thật, chưa nghe duyệt âm, chưa duyệt art, chưa thử 16 con hoặc QA-01. Bóng dưới chân là texture tiếp xúc. | QA / Art | UNVERIFIED |
+| P03-05 | Thấp | Mở lại game sẽ tính lại hành vi ở vị trí lưu. Thời gian chờ vuốt có thể lệch dưới một giây vì đồng hồ active lưu theo giây nguyên. Cần bản game hỗ trợ world v2 sau khi đã nâng bản lưu. Giữ giới hạn ghi và khả năng phục hồi của P02-03. | Save | OPEN |
+| P03-06 | Đã sửa | Test ba ngón phát hiện một phần tử ma trận thay đổi khoảng 7 × 10⁻¹⁸ sau khi thả tay. Tính nội suy từ hiệu hai giá trị để giữ nguyên chính xác góc đứng yên. Giữ nguyên kiểm tra bằng nhau của Phase 01. | Render | CLOSED |
+
+P00-01 tiếp tục theo dõi kích thước chunk Lake. Không can thiệp phiên bản R3F hoặc GPU. Khi túi đầy, P02-06 cũng áp dụng với trứng. Chưa có module câu cá để xác minh regression.

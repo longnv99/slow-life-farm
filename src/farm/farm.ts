@@ -1,4 +1,5 @@
 import { balance as b, crops, seed, speeds, varieties, type CropId, type Speed, type Weather } from './config'
+import { advanceHerd, createHerd, validHerd, type Herd } from '../animals/herd'
 
 export type Action = 'till' | 'sow' | 'water' | 'feed' | 'pick' | 'remove'
 export type Plot = {
@@ -14,6 +15,7 @@ export type Plot = {
 }
 export type Inventory = Record<string, number>
 export type Farm = {
+  herd: Herd
   plots: Record<string, Plot>
   inventory: Inventory
   farmClock: number
@@ -37,13 +39,13 @@ function empty(id: string): Plot {
 
 export function createFarm(): Farm {
   const plots: Farm['plots'] = {}
-  const inventory: Inventory = { fertilizer: b.fertilizer }
+  const inventory: Inventory = { fertilizer: b.fertilizer, egg: 0 }
   for (let n = 1; n <= b.plots; n++) plots['plot-' + n] = empty('plot-' + n)
   for (const id of varieties) {
     inventory[seed(id)] = b.seeds
     inventory[id] = 0
   }
-  return { plots, inventory, farmClock: 0, activeSeconds: 0, speed: 1 }
+  return { plots, inventory, herd: createHerd(), farmClock: 0, activeSeconds: 0, speed: 1 }
 }
 
 export function stage(p: Plot) {
@@ -80,13 +82,19 @@ export function advance(f: Farm, speed: Speed, weather: Weather): Farm {
     if (next.moisture !== p.moisture || next.growthMinutes !== p.growthMinutes)
       plots[p.id] = { ...next, revision: p.revision + 1 }
   }
-  return { ...f, farmClock: f.farmClock + speed, activeSeconds: f.activeSeconds + 1, plots }
+  return {
+    ...f,
+    herd: advanceHerd(f.herd, speed),
+    farmClock: f.farmClock + speed,
+    activeSeconds: f.activeSeconds + 1,
+    plots,
+  }
 }
 
 export const slots = (items: Inventory) =>
   Object.values(items).reduce((n, count) => n + Math.ceil(count / b.stack), 0)
 
-type Result = { ok: true; farm: Farm; message: string } | { ok: false; message: string }
+export type Result = { ok: true; farm: Farm; message: string } | { ok: false; message: string }
 const deny = (message: string): Result => ({ ok: false, message })
 
 export function act(f: Farm, id: string, action: Action, variety: CropId, now: number): Result {
@@ -162,8 +170,10 @@ export function validFarm(value: unknown): value is Farm {
     !f.inventory ||
     !f.plots ||
     !Object.hasOwn(f.inventory, 'fertilizer') ||
+    !Object.hasOwn(f.inventory, 'egg') ||
+    !validHerd(f.herd, f.activeSeconds) ||
     Object.keys(f.plots).length !== b.plots ||
-    Object.keys(f.inventory).length !== 1 + 2 * varieties.length ||
+    Object.keys(f.inventory).length !== 2 + 2 * varieties.length ||
     !Object.values(f.inventory).every(count) ||
     slots(f.inventory) > b.slots ||
     !varieties.every((v) => Object.hasOwn(f.inventory, v) && Object.hasOwn(f.inventory, seed(v)))

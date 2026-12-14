@@ -3,6 +3,8 @@ import { targetAt, type Pose } from './navigation'
 import type { Command, Supply } from '../input/input'
 import { balance, crops, varieties } from '../farm/config'
 import type { FarmSession } from '../farm/session'
+import { hint } from '../animals/actions'
+import { behavior } from '../animals/ai'
 
 export function location(p: Pose) {
   let nearest = sites[0]!,
@@ -68,7 +70,7 @@ export class Interaction {
       this.remaining = 1.1
       return
     }
-    const body = targetAt(pose)
+    const body = targetAt(pose, this.farm?.targets())
     if (command === undefined) {
       const plot = body && this.farm?.farm.plots[body.id]
       if (
@@ -83,7 +85,10 @@ export class Interaction {
       return
     }
     this.remaining = 2.8
-    if (body?.kind === 'lamp') {
+    if (body && this.farm && hint(this.farm.farm.herd, body.id)) {
+      this.message = this.farm.care(body.id, pose)
+      this.remaining = 1.9
+    } else if (body?.kind === 'lamp') {
       if (!this.unlit.delete(body.id)) this.unlit.add(body.id)
       this.message = this.unlit.has(body.id) ? 'Đã tắt đèn' : 'Đã thắp đèn'
     } else if (body?.kind === 'plot') {
@@ -103,7 +108,11 @@ export class Interaction {
   }
 
   hud(pose: Pose) {
-    const body = targetAt(pose)
+    const body = targetAt(pose, this.farm?.targets())
+    const animal =
+      body?.kind === 'animal' ? this.farm?.farm.herd.animals.findIndex((a) => a.id === body.id) : undefined
+    const activity = animal !== undefined ? this.farm?.agents[animal]?.mode : undefined
+    const care = body && this.farm ? hint(this.farm.farm.herd, body.id) : ''
     const plotId = body?.kind === 'plot' ? body.id : ''
     const seed = this.supply === 'fertilizer' ? 'Bón phân' : 'Gieo ' + crops[this.supply].name.toLowerCase()
     const action =
@@ -115,17 +124,23 @@ export class Interaction {
           ? ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
           : 'Xem'
     return {
+      animal: animal ?? -1,
+      activity: activity ? behavior[activity] : '',
       plotId,
       supply: this.supply,
       slot: this.slot,
       area: location(pose),
       message: this.remaining > 0 ? this.message : '',
       prompt:
-        plotId && !this.farm?.farm.plots[plotId]
-          ? 'Đang nghỉ · Chọn ô 01–12'
-          : body
-            ? action + ' · ' + body.label
-            : '',
+        activity === 'sleep'
+          ? 'Để ' + body?.label + ' ngủ'
+          : care
+            ? care
+            : plotId && !this.farm?.farm.plots[plotId]
+              ? 'Đang nghỉ · Chọn ô 01–12'
+              : body
+                ? action + ' · ' + body.label
+                : '',
     }
   }
 }

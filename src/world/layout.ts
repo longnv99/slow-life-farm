@@ -110,6 +110,9 @@ export const buildings = [
 ]
 
 export type Kind =
+  | 'animal'
+  | 'gate'
+  | 'broom'
   | 'wall'
   | 'post'
   | 'lamp'
@@ -204,7 +207,12 @@ for (const s of [-1, 1]) {
   add('fence', 'pasture' + s, -29 + s * 6.7, 14, 10.6, 0.2, 1.2)
 }
 add('fence', 'meadowBack', -29, 36, 24, 0.2, 1.2)
-add('trough', 'pond', 28, 7, 2.3, 0.92, 0.66, 'Máng nước', 'Sân nuôi riêng, cách xa bờ hồ.')
+add('trough', 'pond', 28, 7, 2.3, 0.92, 0.24, 'Máng nước')
+add('trough', 'grain', 22, 7, 2.3, 0.92, 0.24, 'Máng thóc')
+add('broom', 'broom', 25, 14.12, 0.72, 0.32, 1.56, 'Chổi rơm')
+export function yardGate(open: boolean): Body {
+  return { kind: 'gate', id: 'gate', x: open ? 23 : 25, z: 4.5, w: 1.96, d: 0.32, h: 1.12, label: 'Cổng sân' }
+}
 add('trough', 'hay', -34, 20, 3, 1, 0.8, 'Máng cỏ', 'Cỏ khô được giữ dưới vành gỗ.')
 add(
   'stall',
@@ -219,7 +227,17 @@ add(
 )
 add('bench', 'north', 0, -68, 2.5, 0.8, 1.1, 'Ghế ven hồ', 'Bên kia mặt nước là hiên nhà.')
 add('bench', 'east', 21, -52, 2.5, 0.8, 1.1, 'Ghế rừng thông', 'Từ bờ đông có thể nhìn về dãy núi xa.')
-add('sign', 'garden', 9, -3, 1.6, 0.24, 1.65, 'Vườn rau', 'Hai hàng đầu đang mở · Ô 01–12. Nhà kính nằm sau vườn.')
+add(
+  'sign',
+  'garden',
+  9,
+  -3,
+  1.6,
+  0.24,
+  1.65,
+  'Vườn rau',
+  'Hai hàng đầu đang mở · Ô 01–12. Nhà kính nằm sau vườn.',
+)
 add('sign', 'barn', -25, 12, 1.7, 0.24, 1.65, 'Đồng cỏ', 'Đi qua cổng gỗ phía nam để vào bãi chăn.')
 add(
   'sign',

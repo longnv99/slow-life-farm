@@ -31,3 +31,14 @@ Tác giả Slow Life, nguồn nội bộ trong các tệp dưới đây, không 
 | P02-02 | src/render/garden.ts, batch.ts | Luống 48×40 phân đoạn, texture đất 512² nội bộ P01, cuốc, bình tưới, tối đa 72 hạt hiệu ứng cùng lúc | Instancing đất và hạt, dụng cụ chỉ hiện lúc thao tác |
 | P02-03 | src/audio/farm.ts | Web Audio mono, buffer nhiễu 1 giây theo sample rate thiết bị, bộ lọc và oscillator | Dùng lại buffer cho xới, gieo, tưới, bón, hái và nhổ |
 | P02-04 | src/ui/Garden.tsx | SVG nội bộ 32×32 cho rau quả, dùng font hệ thống | Vector, menu túi và chọn hạt |
+
+## Phase 03 · 15/12/2026
+
+Tác giả Slow Life, nguồn nội bộ ngay trong tệp liệt kê. Không có URL nguồn ngoài, tải asset riêng, mua tài nguyên hay phát sinh yêu cầu ghi công mới. Quyền sử dụng nội bộ dự án, chưa duyệt art hoặc âm thanh phát hành. Dùng Three.js và BufferGeometryUtils trong cùng gói đã cài đặt. Đã kiểm tra `node_modules/three/LICENSE` (MIT, © 2010–2026 three.js authors). Giữ notice khi phân phối. Không thêm gói hoặc đổi lockfile.
+
+| ID | Đường dẫn | Nội dung và kích thước | LOD / sử dụng |
+|---|---|---|---|
+| P03-01 | src/render/chickens.ts | Ba phối màu lông, thân, cánh, đuôi, cổ, đầu, mắt, chân và bóng tiếp xúc dùng chung texture 64² | Mesh màu đỉnh ghép theo 9 khớp mỗi con, một mức chi tiết. Ngừng vẽ nhóm ngoài 39 m từ giữa sân |
+| P03-02 | src/render/chickens.ts, structures.ts | Cổng trượt, tay nắm, hai máng, 360 hạt thóc, nước, trứng, ổ rơm, chỗ ngủ, chổi, hai bảng tên 512×128 | Đồ tĩnh dùng Batch, thay đổi lượng trong máng và số trứng theo bản lưu. Chữ Georgia hệ thống |
+| P03-03 | src/audio/farm.ts | Tiếng bước, mổ, uống, cục tác, tiếng gà khi vuốt ve. Dùng lại buffer nội bộ 1 giây và oscillator Web Audio | Giảm âm theo khoảng cách trong 10 m và hướng nhìn, không tải tệp audio |
+| P03-04 | src/ui/Garden.tsx | Biểu tượng trứng 32×32 trong túi | SVG nội bộ |

@@ -1,6 +1,7 @@
 import { CanvasTexture, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace } from 'three'
 import { bodies, buildings, type Body } from '../world/layout'
 import type { Batch } from './batch'
+import { yard } from '../animals/config'
 
 const trim = '#f3d6a0',
   beam = '#814929',
@@ -172,6 +173,42 @@ function fence(b: Batch, body: Body) {
 
 function furnishing(b: Batch, body: Body) {
   const { x, z, w, d, h, kind, id } = body
+  if (kind === 'broom') {
+    for (const bed of yard.beds)
+      for (let i = 0; i < 75; i++) {
+        const angle = i * 2.4,
+          r = 0.42 * Math.sqrt(b.random())
+        b.put(
+          'box',
+          i % 2 ? '#c88b38' : '#e4b971',
+          bed.x + r * Math.cos(angle),
+          0.02 + b.random() * 0.01,
+          bed.z + r * Math.sin(angle),
+          0.12 + b.random() * 0.14,
+          0.009,
+          0.016,
+          0,
+          angle,
+          0,
+        )
+      }
+    b.put('log', '#c69259', x, 0.91, z, 0.055, 1.36, 0.055, 0, 0, 0.14)
+    for (let i = -14; i <= 14; i++)
+      b.put(
+        'log',
+        i % 2 ? '#d6a752' : '#f3cf80',
+        x + 0.098 + i * 0.012,
+        0.24,
+        z,
+        0.035,
+        0.48,
+        0.08,
+        0,
+        0,
+        i * 0.028,
+      )
+    b.board('#88412d', x + 0.085, 0.37, z, 0.32, 0.065, 0.11)
+  }
   if (kind === 'planter') b.put('pot', '#a75b34', x, h / 2, z, w, h, d)
   if (kind === 'post') b.board(beam, x, h / 2, z, w, h, d)
   if (kind === 'fence') fence(b, body)
@@ -211,6 +248,11 @@ function furnishing(b: Batch, body: Body) {
     b.put('rock', '#f8e4c4', x, 0.83, z + 1, 1.76, 0.34, 0.71)
   }
   if (kind === 'crate' || kind === 'nest' || kind === 'trough') {
+    if (id === 'grain' || id === 'pond') {
+      b.board(beam, x, 0.34, z + d / 2, 0.074, 0.68, 0.064)
+      b.board(dark, x, 0.65, z + d / 2, 0.86, 0.24, 0.072)
+      label(b, x, 0.65, z + d / 2 - 0.038, 0.83, id === 'grain' ? 'Thóc' : 'Nước')
+    }
     const count = Math.ceil(h / 0.22)
     for (let i = 0; i < count; i++)
       for (const s of [-1, 1]) {
@@ -219,14 +261,33 @@ function furnishing(b: Batch, body: Body) {
       }
     b.put(
       'box',
-      id === 'pond' ? '#438b8d' : kind === 'nest' || id === 'hay' ? '#deb152' : dark,
+      kind === 'nest' || id === 'hay' ? '#b88139' : dark,
       x,
-      h * 0.44,
+      id === 'pond' || id === 'grain' ? 0.025 : h * 0.44,
       z,
       w,
-      0.86 * h,
+      id === 'pond' || id === 'grain' ? 0.05 : 0.86 * h,
       d,
     )
+    if (kind === 'nest') {
+      for (let i = 0; i < 155; i++) {
+        const angle = i * 2.4,
+          r = 0.23 + 0.37 * b.random()
+        b.put(
+          'box',
+          i % 2 ? '#ebba61' : '#d49738',
+          x + r * Math.cos(angle),
+          h * 0.88 + r * 0.2,
+          z + r * Math.sin(angle),
+          0.35,
+          0.025,
+          0.036,
+          0,
+          -angle + 1.45 + b.random() * 0.4,
+          b.random() * 0.5 - 0.25,
+        )
+      }
+    }
     for (const s of [-1, 1])
       for (const t of [-1, 1]) b.board(beam, x + (s * w) / 2, h / 2, z + (t * d) / 2, 0.13, h + 0.06, 0.13)
   }

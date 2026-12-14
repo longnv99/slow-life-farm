@@ -1,13 +1,13 @@
 import { preview } from '../config'
 import type { InputFrame } from '../input/input'
-import { player } from '../world/layout'
+import { player, type Body } from '../world/layout'
 import { travel, type Pose } from '../world/navigation'
 
 export function homePose(): Pose {
   return { x: 0, z: 0, yaw: 0, pitch: player.initialPitch, lift: 0, velocity: 0 }
 }
 
-export function move(pose: Pose, input: InputFrame, dt: number, sensitivity: number): Pose {
+export function move(pose: Pose, input: InputFrame, dt: number, sensitivity: number, gate?: Body): Pose {
   const scale = preview.dragRadiansPerPixel * sensitivity
   const yaw = pose.yaw - input.lookX * scale
   const pitch = Math.max(-player.pitchLimit, Math.min(player.pitchLimit, pose.pitch - input.lookY * scale))
@@ -17,7 +17,7 @@ export function move(pose: Pose, input: InputFrame, dt: number, sensitivity: num
   const speed = input.jump && !pose.lift ? player.jump : pose.velocity
   const lift = Math.max(0, pose.lift + speed * dt - (player.gravity * dt * dt) / 2)
   return {
-    ...travel(pose, dx * distance, dz * distance),
+    ...travel(pose, dx * distance, dz * distance, gate),
     pitch,
     yaw,
     lift,

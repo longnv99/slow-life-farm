@@ -125,6 +125,12 @@ export function Bag({ farm }: { farm: Farm }) {
         Túi · {slots(farm.inventory)}/{balance.slots} ô
       </strong>
       <div>Phân bón · {farm.inventory.fertilizer}</div>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2C7 2 0 29 16 29S25 2 16 2Z" stroke="#865126" fill="#eab37b"/>
+        </svg>
+        Trứng gà <span>{farm.inventory.egg} quả</span>
+      </div>
       {varieties.map((id) => (
         <div key={id}>
           <Produce id={id} />

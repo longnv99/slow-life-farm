@@ -1,6 +1,17 @@
 import { storage } from '../config'
 import { validFarm, type Farm } from '../farm/farm'
 import { decode, type SaveRepository, type Snapshot } from './save'
+import { createHerd } from '../animals/herd'
+
+export const worldVersion = 2
+function fromGarden(data: unknown) {
+  const old = data as Partial<Farm>
+  if (!old?.inventory || 'herd' in old || Object.hasOwn(old.inventory, 'egg')) throw Error('Invalid v1 farm')
+  return { ...old, inventory: { ...old.inventory, egg: 0 }, herd: createHerd() }
+}
+export function decodeWorld(raw: unknown) {
+  return decode(raw, validFarm, new Map([[1, fromGarden]]), worldVersion)
+}
 
 export class WorldRepository implements SaveRepository<Farm> {
   private db: IDBDatabase
@@ -25,7 +36,7 @@ export class WorldRepository implements SaveRepository<Farm> {
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })
-    return raw === undefined ? null : decode(raw, validFarm)
+    return raw === undefined ? null : decodeWorld(raw)
   }
 
   load() {
@@ -37,23 +48,20 @@ export class WorldRepository implements SaveRepository<Farm> {
 
   commit(data: Farm, expectedRevision: number | null) {
     return new Promise<Snapshot<Farm>>((resolve, reject) => {
-      const next = decode(
-        {
-          schemaVersion: storage.schemaVersion,
-          revision: (expectedRevision ?? 0) + 1,
-          savedAt: Date.now(),
-          data,
-        },
-        validFarm,
-      )
+      const next = decodeWorld({
+        schemaVersion: worldVersion,
+        revision: (expectedRevision ?? 0) + 1,
+        savedAt: Date.now(),
+        data,
+      })
       const tx = this.db.transaction('snapshots', 'readwrite')
       const store = tx.objectStore('snapshots')
       const read = store.get('current')
       read.onsuccess = () => {
         try {
-          const current = read.result === undefined ? null : decode(read.result, validFarm)
+          const current = read.result === undefined ? null : decodeWorld(read.result)
           if ((current?.revision ?? null) !== expectedRevision) throw new Error('Revision conflict')
-          if (current) store.put(current, 'previous')
+          if (current) store.put(read.result, 'previous')
           store.put(next, 'current')
         } catch (error) {
           tx.abort()

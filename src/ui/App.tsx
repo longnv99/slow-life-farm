@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
 import { FarmSession } from '../farm/session'
+import { cycle, pending, slow } from '../animals/herd'
+import { care } from '../animals/config'
 import { speeds, crops } from '../farm/config'
 import { WorldRepository } from '../persistence/world'
 import type { Interaction } from '../world/interaction'
@@ -63,6 +65,8 @@ export function App({ supported }: { supported: boolean }) {
     message: '',
     prompt: '',
     plotId: '',
+    animal: -1,
+    activity: '',
     supply: 'lettuce',
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
@@ -71,6 +75,7 @@ export function App({ supported }: { supported: boolean }) {
   const [remove, setRemove] = useState('')
   const farm = session.farm
   const plot = farm.plots[hud.plotId]
+  const animal = farm.herd.animals[hud.animal]
   const removing = farm.plots[remove]?.cropId
   const [lost, setLost] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
@@ -179,6 +184,8 @@ export function App({ supported }: { supported: boolean }) {
                 last.area === next.area &&
                 last.slot === next.slot &&
                 last.plotId === next.plotId &&
+                last.animal === next.animal &&
+                last.activity === next.activity &&
                 last.supply === next.supply &&
                 last.message === next.message &&
                 last.prompt === next.prompt
@@ -196,7 +203,27 @@ export function App({ supported }: { supported: boolean }) {
           <div ref={knob} />
         </div>
       </div>
-      {plot ? (
+      {animal ? (
+        <aside className="inspector">
+          <strong>
+            {animal.name} · {hud.activity}
+          </strong>
+          <div>
+            No {Math.round(animal.hunger)}% · Nước {Math.round(animal.thirst)}%
+          </div>
+          <div>
+            Thoải mái {Math.round(animal.comfort)} · Gắn bó {animal.bond}
+          </div>
+          <progress
+            aria-label="Lứa trứng"
+            max={cycle(animal)}
+            value={pending(animal) === care.maxCycles ? cycle(animal) : animal.progress}
+          />
+          <div>
+            Trong ổ · {pending(animal)} trứng {slow(animal) && ' · ¼ tốc độ'}
+          </div>
+        </aside>
+      ) : plot ? (
         <Inspector
           plot={plot}
           farm={farm}
@@ -220,7 +247,9 @@ export function App({ supported }: { supported: boolean }) {
       </div>
       <div className={hud.prompt ? 'aim active' : 'aim'} />
       <div
-        className={'feedback' + (hud.plotId ? ' farming' : '') + (hud.slot === 2 ? ' choosing' : '')}
+        className={
+          'feedback' + (hud.plotId || animal ? ' farming' : '') + (hud.slot === 2 ? ' choosing' : '')
+        }
         aria-live="polite"
       >
         {hud.prompt && (

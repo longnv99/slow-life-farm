@@ -11,7 +11,7 @@ Phase 01 mở bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, r�
 - Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Phím 1–6 chọn dụng cụ, chuột phải về tay trống.
 - Trên màn hình cảm ứng dùng cần trái, vuốt để nhìn, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
 - H hoặc nút mắt ẩn/hiện giao diện. Mũi tên vòng đưa người chơi về hiên. Esc mở tạm dừng và độ nhạy camera. Game tự dừng khi mất focus.
-- Có thể bật/tắt đèn và xem thông tin. Chưa có vật nuôi, câu cá hoặc giao dịch.
+- Có thể bật/tắt đèn và xem thông tin. Chưa có câu cá hoặc giao dịch.
 
 ## Phase 02 · Làm vườn
 
@@ -23,6 +23,18 @@ Từ hiên đi thẳng tới đường ngang, rẽ phải, qua biển Vườn ra
 - I hoặc Tạm dừng để xem túi, đổi tốc độ canh tác 1×, 2×, 4× hay bật tắt âm dụng cụ. Thời gian còn lại ước tính theo tốc độ và độ ẩm hiện tại. Tạm dừng, chuyển thẻ hoặc đóng trang đều dừng tiến trình.
 - Cây và túi lưu chung trong IndexedDB theo địa chỉ web và hồ sơ trình duyệt. Khi quay lại, người chơi ở hiên nhà. Chơi trong một thẻ. Nếu không đọc hoặc ghi được dữ liệu, game báo lỗi và dừng làm vườn.
 
+## Phase 03 · Sân gà
+
+Đi tiếp theo đường ngang qua vườn rau, rẽ vào lối có biển Nhà gà. Dùng tâm ngắm và E, nhấp chuột trái hoặc chạm nút bàn tay. Các thao tác chăm gà dùng được với mọi ô dụng cụ.
+
+- Cổng gỗ trượt sang bên khi mở. Khi gà đang ra bãi cỏ, hãy đợi cả đàn vào sân rồi mới khép cổng.
+- Nhìn xuống máng có biển Thóc hoặc Nước để châm thêm. Mỗi máng chứa ba phần miễn phí. Đàn gà sẽ tự đến khi cần.
+- Nhìn gần Bơ, Mơ hoặc Mè để xem tên, hành vi, nhu cầu và số trứng. Vuốt ve tăng 5 điểm gắn bó, cách nhau 60 giây chơi cho mỗi con. Gà đang ngủ cần yên tĩnh.
+- Trong nhà gà, nhắm vào chổi rơm cuối phòng để dọn chuồng. Nhặt trứng ở hai ổ rơm. Mỗi con thường đẻ một quả sau 8 phút nông trại và giữ được hai quả. Túi đầy thì trứng ở lại trong ổ. Mở túi bằng I hoặc Tạm dừng.
+- Nhu cầu và sản lượng dùng cùng tốc độ 1×, 2× hoặc 4× với vườn. Gà không mất gắn bó, không ốm hay chết khi thiếu chăm sóc. Lúc đóng game không có thay đổi nào theo thời gian offline.
+
+## Kiểm tra
+
 ```sh
 npm run typecheck
 npm run lint
@@ -32,7 +44,7 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy lại build sau khi sửa code. Ảnh được ghi vào [docs/evidence/02](docs/evidence/02). Khi có Chrome và Edge trên máy, dùng thêm `npm run test:desktop`. Để xem bản build thủ công dùng `npm run preview`. Chạy riêng `npx playwright test tests/browser/farm.spec.ts --project=chromium` để xem các ca trồng trọt, gồm một vụ xà lách 4× theo thời gian chơi. Script `tests/capture.mjs` dùng riêng cho hành trình Phase 01 và ghi vào thư mục ảnh cũ.
+Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy lại build sau khi sửa code. `npx playwright test tests/browser/animals.spec.ts --project=chromium` ghi [ảnh và số đo sân gà](docs/evidence/03). Ảnh hồi quy bản đồ và vườn ghi vào `test-results/`. Khi có Chrome và Edge trên máy, dùng thêm `npm run test:desktop`. Để xem bản build thủ công dùng `npm run preview`. Chạy riêng `npx playwright test tests/browser/farm.spec.ts --project=chromium` để xem các ca trồng trọt, gồm một vụ xà lách 4× theo thời gian chơi. Script `tests/capture.mjs` dùng riêng cho hành trình Phase 01 và ghi vào thư mục ảnh cũ.
 
 ## Quy trình theo phase
 1. Đọc AGENTS.md và docs/PROGRESS.md. Kiểm tra gate của phase được giao.

@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef } from 'react'
 import {
   BackSide,
   InstancedMesh,
-  MathUtils,
   Mesh,
   NoToneMapping,
   PerspectiveCamera,
@@ -26,6 +25,7 @@ import { terrain } from './terrain'
 import { nature } from './nature'
 import { structures } from './structures'
 import { garden } from './garden'
+import { chickens } from './chickens'
 import type { FarmSession, Effect } from '../farm/session'
 import type { FarmAudio } from '../audio/farm'
 
@@ -71,6 +71,7 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
   const water = useRef<Mesh>(null)
   const highlight = useRef<Group>(null)
   const beds = useMemo(garden, [])
+  const flock = useMemo(chickens, [])
   const soundPlayed = useRef<Effect | undefined>(undefined)
   const loop = useRef(new FixedLoop())
   const previous = useRef(homePose())
@@ -87,6 +88,7 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
   useEffect(() => () => target.dispose(), [target])
   useEffect(() => () => dispose(world), [world])
   useEffect(() => () => dispose(beds.group), [beds])
+  useEffect(() => () => dispose(flock.group), [flock])
   useEffect(() => {
     const canvas = gl.domElement
     canvas.addEventListener('webglcontextlost', onLost)
@@ -105,8 +107,14 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
     const { alpha, dropped } = loop.current.advance(paused || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
       const frame = input.sample()
-      pose.current = move(pose.current, frame, seconds, sensitivity)
-      session.step(seconds, pulse, 'normal')
+      pose.current = move(
+        pose.current,
+        frame,
+        seconds,
+        sensitivity,
+        session.farm.herd.open ? undefined : session.gate,
+      )
+      session.step(seconds, pulse, 'normal', pose.current)
       interaction.update(pose.current, frame.command, seconds, input.holding)
       if (frame.command !== undefined) {
         hudTime.current = 0
@@ -119,8 +127,11 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
-    const interpolate = (key: keyof typeof pose.current) =>
-      MathUtils.lerp(previous.current[key], pose.current[key], alpha)
+    // A stationary camera must keep its exact pose at every interpolation fraction.
+    const interpolate = (key: keyof typeof pose.current) => {
+      const from = previous.current[key]
+      return from + (pose.current[key] - from) * alpha
+    }
     camera.position.set(interpolate('x'), player.eye + land.level + interpolate('lift'), interpolate('z'))
     camera.rotation.set(interpolate('pitch'), interpolate('yaw'), 0, 'YXZ')
     if (beds.sync(session.farm)) {
@@ -128,6 +139,11 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
       mirror.position.y = 0
     }
     beds.animate(session, pose.current.yaw)
+    flock.update(session, pose.current, sound)
+    if (session.careSound && !paused) {
+      sound.care(session.careSound)
+      session.careSound = undefined
+    }
     if (session.effect && soundPlayed.current !== session.effect && !paused) {
       sound.play(session.effect.action)
       soundPlayed.current = session.effect
@@ -180,6 +196,7 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
       <group position-y={land.level}>
         <primitive object={world} />
         <primitive object={beds.group} />
+        <primitive object={flock.group} />
         <Deck interaction={interaction} />
       </group>
       <group ref={highlight} visible={false}>

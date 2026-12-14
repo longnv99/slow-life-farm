@@ -47,7 +47,7 @@ for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768
         return extension ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)
       })
       if (width === 1366) console.log(name, browser.version(), gpu)
-      await page.screenshot({ path: `docs/evidence/02/${prefix}${width}x${height}.png` })
+      await page.screenshot({ path: `test-results/scene/${prefix}${width}x${height}.png` })
       expect(errors).toEqual([])
     })
   })

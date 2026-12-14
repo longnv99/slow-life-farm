@@ -1,0 +1,174 @@
+{
+  "browser": "160.0.8195.19",
+  "metrics": {
+    "medianDraws": 48,
+    "maxDraws": 49,
+    "oscillators": 37,
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 844,
+    "height": 390,
+    "dpr": 1,
+    "frames": 601,
+    "ms": 10016.300000000003,
+    "fps": 59.880239520968516,
+    "mean": 60.00219641983565,
+    "p95": 16.799999999995634,
+    "bytes": 349342
+  },
+  "fed": {
+    "food": 0,
+    "water": 0,
+    "open": true,
+    "animals": [
+      {
+        "id": "hen-1",
+        "name": "Bơ",
+        "x": 27.20079295692222,
+        "z": 6.204830049379501,
+        "species": "chicken",
+        "hunger": 99.7,
+        "thirst": 99.9,
+        "comfort": 71.26666666666667,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 44,
+        "produced": 1,
+        "collected": 0
+      },
+      {
+        "id": "hen-2",
+        "name": "Mơ",
+        "x": 27.124686813402786,
+        "z": 5.534977673979108,
+        "species": "chicken",
+        "hunger": 99.65,
+        "thirst": 99.86666666666666,
+        "comfort": 71.26666666666667,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 44,
+        "produced": 1,
+        "collected": 0
+      },
+      {
+        "id": "hen-3",
+        "name": "Mè",
+        "x": 27.800135205237584,
+        "z": 5.131314259122813,
+        "species": "chicken",
+        "hunger": 99.65,
+        "thirst": 99.85,
+        "comfort": 71.26666666666667,
+        "bond": 5,
+        "petAt": 136.383333,
+        "progress": 44,
+        "produced": 1,
+        "collected": 0
+      }
+    ]
+  },
+  "before": {
+    "food": 0,
+    "water": 0,
+    "open": true,
+    "animals": [
+      {
+        "id": "hen-1",
+        "name": "Bơ",
+        "x": 27.412150550370544,
+        "z": 5.693126362415833,
+        "species": "chicken",
+        "hunger": 99.58333333333333,
+        "thirst": 99.78333333333333,
+        "comfort": 100,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 51,
+        "produced": 1,
+        "collected": 1
+      },
+      {
+        "id": "hen-2",
+        "name": "Mơ",
+        "x": 24.14151606500803,
+        "z": 3.6708525889292374,
+        "species": "chicken",
+        "hunger": 99.53333333333333,
+        "thirst": 99.75,
+        "comfort": 100,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 51,
+        "produced": 1,
+        "collected": 0
+      },
+      {
+        "id": "hen-3",
+        "name": "Mè",
+        "x": 25.580759927215777,
+        "z": 5.429069803611133,
+        "species": "chicken",
+        "hunger": 99.53333333333333,
+        "thirst": 99.73333333333333,
+        "comfort": 100,
+        "bond": 5,
+        "petAt": 136.383333,
+        "progress": 51,
+        "produced": 1,
+        "collected": 1
+      }
+    ]
+  },
+  "after": {
+    "food": 0,
+    "water": 0,
+    "open": true,
+    "animals": [
+      {
+        "id": "hen-1",
+        "name": "Bơ",
+        "x": 27.06089027013847,
+        "z": 5.904161406459191,
+        "species": "chicken",
+        "hunger": 99.55,
+        "thirst": 99.75,
+        "comfort": 99.96666666666667,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 53,
+        "produced": 1,
+        "collected": 1
+      },
+      {
+        "id": "hen-2",
+        "name": "Mơ",
+        "x": 24.14151606500803,
+        "z": 3.6708525889292374,
+        "species": "chicken",
+        "hunger": 99.5,
+        "thirst": 99.71666666666667,
+        "comfort": 99.96666666666667,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 53,
+        "produced": 1,
+        "collected": 0
+      },
+      {
+        "id": "hen-3",
+        "name": "Mè",
+        "x": 25.580759927215777,
+        "z": 5.429069803611133,
+        "species": "chicken",
+        "hunger": 99.5,
+        "thirst": 99.7,
+        "comfort": 99.96666666666667,
+        "bond": 5,
+        "petAt": 136.383333,
+        "progress": 53,
+        "produced": 1,
+        "collected": 1
+      }
+    ]
+  }
+}

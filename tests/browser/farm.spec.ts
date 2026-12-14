@@ -1,82 +1,14 @@
 import { test, expect, type Page } from '@playwright/test'
-import { storage } from '../../src/config'
-import { act, advance, createFarm, type Farm } from '../../src/farm/farm'
+import { open, snapshot, walk } from './support'
+import { act, advance, createFarm } from '../../src/farm/farm'
 import { crops, type CropId } from '../../src/farm/config'
-import type { Snapshot } from '../../src/persistence/save'
 
-const folder = 'docs/evidence/02/'
+
+const folder = 'test-results/farm/'
 function snap(page: Page, name: string) {
   const project = test.info().project.name
   const prefix = project === 'chromium' ? '' : project + '-'
   return page.screenshot({ path: folder + prefix + name + '.png' })
-}
-
-async function snapshot(page: Page, write?: Farm, key = 'current') {
-  return page.evaluate(
-    async ({ dbName, write, key }) => {
-      const db = await new Promise<IDBDatabase>((resolve, reject) => {
-        const req = indexedDB.open(dbName)
-        req.onupgradeneeded = () => req.result.createObjectStore('snapshots')
-        req.onsuccess = () => resolve(req.result)
-        req.onerror = () => reject(req.error)
-      })
-      const tx = db.transaction('snapshots', write ? 'readwrite' : 'readonly')
-      const store = tx.objectStore('snapshots')
-      if (write) store.put({ schemaVersion: 1, savedAt: 1, revision: 1, data: write }, key)
-      const req = store.get(key)
-      await new Promise<void>((resolve, reject) => {
-        tx.oncomplete = () => resolve()
-        tx.onabort = () => reject(tx.error)
-      })
-      db.close()
-      return req.result as Snapshot<Farm> | undefined
-    },
-    { dbName: storage.world, write, key },
-  )
-}
-
-async function open(page: Page, fixture?: Farm) {
-  const errors: string[] = []
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.location().url + ' ' + m.text())
-  })
-  if (fixture) {
-    // Set up IndexedDB on the preview origin before starting the application.
-    await page.route('/farm-fixture', route => route.fulfill({
-      contentType: 'text/html',
-      body: '<!doctype html><link rel="icon" href="/lake.svg">',
-    }), { times: 1 })
-    await page.goto('/farm-fixture')
-    await snapshot(page, fixture)
-  }
-  await page.goto('/')
-  await page.waitForFunction(() => {
-    const gl = document.querySelector('canvas')?.getContext('webgl2')
-    return !!gl?.getParameter(gl.CURRENT_PROGRAM)
-  })
-  return errors
-}
-
-// Follow the normal path using WASD. Read the eye position from the live view matrix.
-async function walk(page: Page, key: 'd' | 'w' | 's', target: number) {
-  await page.keyboard.down(key)
-  try {
-    await page.waitForFunction(
-      ({ key, target }) => {
-        const gl = document.querySelector('canvas')!.getContext('webgl2')!
-        const program = gl.getParameter(gl.CURRENT_PROGRAM)
-        const loc = gl.getUniformLocation(program, 'viewMatrix')
-        if (!loc) return false
-        const view = new DOMMatrix(gl.getUniform(program, loc)).inverse()
-        return key === 'd' ? view.m41 >= target : key === 'w' ? view.m43 <= target : view.m43 >= target
-      },
-      { key, target },
-      { timeout: 12000 },
-    )
-  } finally {
-    await page.keyboard.up(key)
-  }
 }
 
 async function garden(page: Page, touch = false) {

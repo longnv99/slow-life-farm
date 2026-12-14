@@ -15,8 +15,9 @@ for (const b of bodies) {
 }
 const nearby = (x: number, z: number) => cells.get(key(cell(x), cell(z))) ?? []
 
-export function walkable(x: number, z: number) {
+export function walkable(x: number, z: number, gate?: Body) {
   const r = player.radius
+  if (gate && Math.abs(x - gate.x) < gate.w / 2 + r && Math.abs(z - gate.z) < gate.d / 2 + r) return false
   if (Math.max(Math.abs(x), Math.abs(z)) > land.half - r) return false
   const onDock = Math.abs(x) <= 1.29 - r && z >= land.dockEnd + r
   if (!onDock && bank(x, z) < r + 0.18) return false
@@ -30,11 +31,11 @@ export function walkable(x: number, z: number) {
 }
 
 // Slide along obstacles. Bound each substep even for long synthetic time steps.
-export function travel({ x, z }: Point, dx: number, dz: number) {
+export function travel({ x, z }: Point, dx: number, dz: number, gate?: Body) {
   const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.06))
   for (let i = 0; i < steps; i++) {
-    if (walkable(x + dx / steps, z)) x += dx / steps
-    if (walkable(x, z + dz / steps)) z += dz / steps
+    if (walkable(x + dx / steps, z, gate)) x += dx / steps
+    if (walkable(x, z + dz / steps, gate)) z += dz / steps
   }
   return { x, z }
 }
@@ -42,13 +43,13 @@ export function travel({ x, z }: Point, dx: number, dz: number) {
 export type Pose = Point & { yaw: number; pitch: number; lift: number; velocity: number }
 
 // Ray against finite slabs, including solid occluders without an action.
-export function targetAt(pose: Pose) {
+export function targetAt(pose: Pose, dynamic: Body[] = []) {
   const { x, z, yaw, pitch, lift } = pose
   const origin = [x, player.eye + lift, z]
   const dir = [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)]
   let nearest: Body | undefined
   let limit: number = player.reach
-  for (const b of nearby(x, z)) {
+  for (const b of dynamic.length ? nearby(x, z).concat(dynamic) : nearby(x, z)) {
     const center = [b.x, b.h / 2, b.z],
       extent = [b.w / 2, b.h / 2, b.d / 2]
     let enter = 0,

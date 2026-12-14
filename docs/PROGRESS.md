@@ -4,7 +4,7 @@
 | 00 Project Initialization & Foundation | DONE | 14/12/2026 · INIT-01–05 PASS · 16 unit, 16 browser · [Ảnh](evidence/00/) |
 | 01 Farm World & Interaction | DONE | 14/12/2026 · WORLD-01–03 PASS, WORLD-04 UNVERIFIED đến Phase 04 · 34 unit, 20 browser · [Ảnh](evidence/01/) |
 | 02 Farming System | DONE | 14/12/2026 · FARM-01–07 PASS trong phạm vi 12 ô ngoài trời, nhà kính hoãn tới 06 · 51 unit, 34 browser · [Ảnh](evidence/02/) |
-| 03-animals | NOT STARTED | — |
+| 03 Animal Husbandry & AI Foundation | DONE | 15/12/2026 · AN-01–04 và AN-06 PASS cho 3 gà · 70 unit, 37 ca browser qua các lượt · [Ảnh và số đo](evidence/03/) |
 | 04 Fishing System Development | NOT STARTED | — |
 | 05-inventory | NOT STARTED | — |
 | 06-farm-depth | NOT STARTED | — |
@@ -130,3 +130,43 @@ Baseline Git `fa40809` trên main, cây làm việc sạch trước triển khai
 - Kiểm thử gồm [logic](../tests/unit/farm.test.ts), [lưu phiên](../tests/unit/farm-session.test.ts), [mesh](../tests/unit/plants.test.ts), [trình duyệt](../tests/browser/farm.spec.ts) và đổi đích ghi ảnh ở `tests/browser/scene.spec.ts`. Tài liệu gồm README, TECHNICAL, PROGRESS, [D16–20](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md) và ảnh trong `docs/evidence/02/`.
 
 Tổng hợp các lượt trên cùng bản build, cả 34 ca Playwright riêng biệt đều đã PASS, gồm 24 Chromium, 5 Chrome và 5 Edge. Không có blocker trong gate 02. SAVE-01–05 đầy đủ hoãn tới Phase 05. Regression câu cá và thưởng cá UNVERIFIED vì chưa có FSM. Tiếp theo là duyệt ảnh, cân bằng và thao tác trên điện thoại thật. Dừng sau Phase 02, chờ giao việc mới.
+
+## Phase 03 · Animal Husbandry & AI Foundation · 15/12/2026
+
+Bắt đầu 14/12, kết thúc 15/12 giờ Việt Nam. Baseline `fe512fe` trên main, cây làm việc sạch. Windows, Node 22.14.0, npm 11.6.4. Đã chạy lại typecheck, lint, 51/51 Vitest, Vite build và 34/34 Playwright của Phase 02. Ảnh của lần chạy nền được trả về đúng nội dung Git ban đầu. Các lần chạy hồi quy sau ghi ảnh bản đồ và vườn vào test-results. Không đổi dependency, lockfile, bản đồ ngoài sân gà, dữ liệu reference hoặc ảnh 00–02. Sau báo cáo, chủ dự án yêu cầu commit Phase 03 và push lên `origin/main`. Không deploy.
+
+| AC | Kết quả | Kiểm tra và kết quả |
+|---|---|---|
+| AN-01 | PASS cho 3 gà | Mỗi cấu hình cổng chạy 524 giây ở 60 Hz, kiểm tra từng bước với vùng đi được, không đi xuyên vật cản hay nhảy vị trí. Khoảng cách tâm nhỏ nhất 0,631 m. Chặn chỗ ngủ để kiểm tra chọn lại đích sau 8 giây, ít nhất ba lần thử và chỉ đặt lại khi cả điểm đi và đến khuất camera. [Kiểm thử AI](../tests/unit/animals.test.ts) |
+| AN-02 | PASS | Khởi tạo 80/80/80/0. Giảm theo giây farm, ăn/uống +40, dọn +30, vuốt +5 với 60 giây active. Test đúng mốc 30, dưới mốc đạt ¼ tốc độ, 480 giây được một trứng, 20.000 giây không chăm vẫn giữ đàn, gắn bó và tối đa hai lượt. Pause và tải lại không cộng thời gian offline. |
+| AN-03 | PASS | Thu theo dãy số thứ tự riêng từng con trong mỗi ổ. Khi chỉ đủ chỗ cho 3 trong 4 quả, từ chối toàn bộ và giữ ổ. Đủ chỗ thì nhận cả 4, nạp lại không nhận trùng. Browser nhấn/chạm hai lần vào ổ có 2 quả, túi vẫn chỉ nhận 2. Ổ còn lại giữ nguyên. |
+| AN-04 | PASS với mẫu môi trường | [Test phiên](../tests/unit/farm-session.test.ts) dùng cùng Farm Clock 4×. Sau 22 giây mưa cả đàn nghỉ trong chuồng, 3 giây đêm đều ngủ, 12 giây ngày đều thức. Đồng hồ lần lượt 88, 100, 148 giây farm. Đổi mưa/đêm không cấp thêm tiến trình. Mỗi lượt cổng còn thử 6 đợt đổi điều kiện. Chưa có thời tiết trực tiếp. |
+| AN-05 | DEFERRED | Stress 16 con thuộc Phase 11. |
+| AN-06 | PASS trên desktop và giả lập | [Playwright](../tests/browser/animals.spec.ts) kiểm tra hai máng, vuốt và chờ, nhặt trứng, chổi, tạm dừng, nạp lại tên, nhu cầu, gắn bó, bộ đếm và túi. Hành trình riêng chỉ dùng joystick, vuốt và chạm từ snapshot v1. Ô 02, 12 cà rốt, thời gian và bản sao v1 được giữ. Đóng mở cổng, quan sát Bơ ngủ và thức, chạm lúc ngủ không tăng gắn bó. |
+
+### Bằng chứng
+
+- Mô phỏng với seed cố định. Cổng mở, Bơ, Mơ, Mè lần lượt đi 214,46 m, 180,82 m, 225,94 m. Cổng đóng lần lượt 187,49 m, 170,59 m, 194,70 m. Cả hai lượt ghi nhận đứng ngắm, đi dạo, bới đất, nhìn người chơi, tìm cả hai máng, ăn, uống, về chuồng, nghỉ và ngủ. Vuốt ve có test riêng cho ngắt bữa ăn. In lại bằng `npx vitest run tests/unit/animals.test.ts tests/unit/farm-session.test.ts --disableConsoleIntercept`.
+- Đàn gà trong [sân](evidence/03/yard.png), [máng](evidence/03/trough.png), [ăn](evidence/03/meal.png), [vuốt ve](evidence/03/pet.png), [uống](evidence/03/drink.png), [ổ trứng](evidence/03/eggs.png). Hai ca chăm sóc nạp snapshot tạo bằng 120 nhịp 4× của hàm advance để có trứng. Đi đến sân bằng phím, dùng kéo chuột và E hoặc vuốt và chạm. Ảnh là WebGL từ Vite build, không dịch chuyển nội bộ hay sửa renderer.
+- Giả lập 844×390 gồm [cổng](evidence/03/touch-gate.png), [ngủ trên rơm](evidence/03/touch-nap.png), [ăn](evidence/03/touch-meal.png), [vuốt ve](evidence/03/touch-pet.png), [uống nước](evidence/03/touch-drink.png), [nhặt trứng](evidence/03/touch-eggs.png). Cổng và giấc ngủ dùng thời gian chơi thật trên hành trình chỉ dùng cảm ứng.
+
+### Kiểm tra và thay đổi
+
+- `npm run typecheck`, `npm run lint`, `npm test` PASS, 70/70 trong 8 tệp Vitest. `npm run build` PASS, Vite xuất `Lake-D3VxDTve.js` 964,59 kB minify / 261,14 kB gzip. Còn cảnh báo chunk >500 kB. `git diff --check` PASS. Không có diff trên package, lockfile và bằng chứng cũ.
+- `npx playwright test --reporter=list` chạy 36 ca trên bản tích hợp đầu, 35 PASS. Ca ba ngón sai số ma trận khi dừng. Đã sửa nội suy, giữ nguyên phép so sánh. Hồi quy vườn gồm vụ xà lách 4× trên cảm ứng, nảy mầm sau 24,674 s, lớn 54,897 s, chín 99,91 s. Chrome 158.0.8127.108 và Edge 159.0.4402.55 mỗi trình duyệt qua 5/5 ca bản đồ và vườn.
+- Chạy riêng ca chuyển v1 và joystick PASS. Sau khi sửa né nhau, hai luồng chăm sóc PASS, ca joystick trượt tâm do ước lượng tọa độ dừng. Test lấy vị trí dừng từ WebGL để xoay bằng thao tác vuốt. Trong lượt chạy song song trên preview riêng, PowerShell không chuyển đúng tham số outDir qua npm và Vite báo đang có preview ở 4173. Dùng trực tiếp `vite.cmd build --outDir test-results/p03-dist` và preview 4175 với cấu hình tạm trong test-results. Bản cuối dùng lại lệnh build thông thường và preview 4173.
+- Mã mới gồm `src/animals/{config,herd,ai,actions}.ts`, `src/render/chickens.ts`. Tích hợp trong `src/farm/{farm,session}.ts`, `persistence/world.ts`, `world/{layout,interaction,navigation}.ts`, `core/preview.ts`, `render/{Lake.tsx,structures.ts}`, `audio/farm.ts` và `ui/{App,Garden}.tsx` dưới src. Giữ tốc độ, camera, input và API di chuyển với đối số cổng tùy chọn.
+- Kiểm thử gồm `tests/unit/{animals,farm-session}.test.ts`, `tests/browser/{animals,farm,scene}.spec.ts`, `tests/browser/support.ts` và [ảnh, JSON](evidence/03/). Hồ sơ gồm README, TECHNICAL, PROGRESS, [D21–25](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md).
+
+- Chạy trên build cuối bằng `playwright.cmd test --project=chromium -g "garden migration|three pointers|desktop movement|stick and swipe|chicken care" --output=test-results/verified --reporter=list`. PASS 7/7 trong 4 phút, gồm cả ba hành trình sân gà, test ba ngón giữ nguyên so sánh ma trận, stick/swipe và hai ca di chuyển desktop. Tổng cộng 37 ca Playwright riêng biệt đã qua các lượt, trong đó 27 Chromium, 5 Chrome và 5 Edge. Không chạy lại toàn bộ 37 ca trong một lượt trên build cuối.
+
+### Hiệu năng trên build cuối
+
+Chromium 160.0.8195.19 headless, ANGLE D3D11 Intel Iris Xe, DPR 1. Đứng tại sân nhìn về máng nước sau khi đã chăm gà, lấy 601 khoảng requestAnimationFrame trong 10.016,3 ms ở mỗi viewport. Đếm drawArrays, drawElements và hai biến thể instanced. Tổng transferSize navigation và resource 349.342 B mỗi lượt. Web Audio ghi nhận 37 lần khởi chạy oscillator trên context đang chạy trong mỗi hành trình tính đến lúc đo. Hai JSON có cả trạng thái đàn sau ăn uống, trước và sau tải lại.
+
+| Viewport | FPS trung vị / trung bình | p95 ms | Draw trung vị / cao nhất |
+|---|---|---|---|
+| [Desktop 1366×768](evidence/03/metrics.json) | 59,88 / 60,00 | 16,8 | 44 / 46 |
+| [Cảm ứng giả lập 844×390](evidence/03/touch-metrics.json) | 59,88 / 60,00 | 16,8 | 48 / 49 |
+
+Không có blocker của gate 03. Android/iOS thật, QA-01, duyệt art và nghe thử âm còn UNVERIFIED. Regression câu cá và phần thưởng cá UNVERIFIED do chưa có FSM. SAVE-01–05 đầy đủ vẫn ở Phase 05. Tiếp theo là duyệt hình ảnh, âm thanh và thao tác trên máy thật. Dừng tại Phase 03.

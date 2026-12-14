@@ -1,0 +1,174 @@
+{
+  "browser": "160.0.8195.19",
+  "metrics": {
+    "medianDraws": 44,
+    "maxDraws": 46,
+    "oscillators": 37,
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1366,
+    "height": 768,
+    "dpr": 1,
+    "frames": 601,
+    "ms": 10016.299999999996,
+    "fps": 59.880239520968516,
+    "mean": 60.00219641983569,
+    "p95": 16.799999999995634,
+    "bytes": 349342
+  },
+  "fed": {
+    "food": 0,
+    "water": 0,
+    "open": true,
+    "animals": [
+      {
+        "id": "hen-1",
+        "name": "Bơ",
+        "x": 28.949190308251705,
+        "z": 5.615627179703966,
+        "species": "chicken",
+        "hunger": 99.66666666666667,
+        "thirst": 99.86666666666666,
+        "comfort": 71.16666666666667,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 50,
+        "produced": 1,
+        "collected": 0
+      },
+      {
+        "id": "hen-2",
+        "name": "Mơ",
+        "x": 24.78696589925245,
+        "z": 4.375874301144315,
+        "species": "chicken",
+        "hunger": 99.56666666666666,
+        "thirst": 99.78333333333333,
+        "comfort": 71.16666666666667,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 50,
+        "produced": 1,
+        "collected": 0
+      },
+      {
+        "id": "hen-3",
+        "name": "Mè",
+        "x": 26.10074624127354,
+        "z": 5.515356878188398,
+        "species": "chicken",
+        "hunger": 99.55,
+        "thirst": 99.75,
+        "comfort": 71.16666666666667,
+        "bond": 5,
+        "petAt": 137.166667,
+        "progress": 50,
+        "produced": 1,
+        "collected": 0
+      }
+    ]
+  },
+  "before": {
+    "food": 0,
+    "water": 0,
+    "open": true,
+    "animals": [
+      {
+        "id": "hen-1",
+        "name": "Bơ",
+        "x": 26.517110193827463,
+        "z": 5.768701277406317,
+        "species": "chicken",
+        "hunger": 99.58333333333333,
+        "thirst": 99.78333333333333,
+        "comfort": 100,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 55,
+        "produced": 1,
+        "collected": 1
+      },
+      {
+        "id": "hen-2",
+        "name": "Mơ",
+        "x": 24.37367127671222,
+        "z": 4.381906657664613,
+        "species": "chicken",
+        "hunger": 99.48333333333333,
+        "thirst": 99.7,
+        "comfort": 100,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 55,
+        "produced": 1,
+        "collected": 0
+      },
+      {
+        "id": "hen-3",
+        "name": "Mè",
+        "x": 25.071509957440806,
+        "z": 5.448165520858625,
+        "species": "chicken",
+        "hunger": 99.46666666666667,
+        "thirst": 99.66666666666667,
+        "comfort": 100,
+        "bond": 5,
+        "petAt": 137.166667,
+        "progress": 55,
+        "produced": 1,
+        "collected": 1
+      }
+    ]
+  },
+  "after": {
+    "food": 0,
+    "water": 0,
+    "open": true,
+    "animals": [
+      {
+        "id": "hen-1",
+        "name": "Bơ",
+        "x": 26.202720716186676,
+        "z": 6.010726747502296,
+        "species": "chicken",
+        "hunger": 99.55,
+        "thirst": 99.75,
+        "comfort": 99.96666666666667,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 57,
+        "produced": 1,
+        "collected": 1
+      },
+      {
+        "id": "hen-2",
+        "name": "Mơ",
+        "x": 24.37367127671222,
+        "z": 4.381906657664613,
+        "species": "chicken",
+        "hunger": 99.45,
+        "thirst": 99.66666666666667,
+        "comfort": 99.96666666666667,
+        "bond": 0,
+        "petAt": -60,
+        "progress": 57,
+        "produced": 1,
+        "collected": 0
+      },
+      {
+        "id": "hen-3",
+        "name": "Mè",
+        "x": 25.071509957440806,
+        "z": 5.448165520858625,
+        "species": "chicken",
+        "hunger": 99.43333333333334,
+        "thirst": 99.63333333333334,
+        "comfort": 99.96666666666667,
+        "bond": 5,
+        "petAt": 137.166667,
+        "progress": 57,
+        "produced": 1,
+        "collected": 1
+      }
+    ]
+  }
+}

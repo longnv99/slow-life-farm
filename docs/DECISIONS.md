@@ -26,3 +26,13 @@ Các lựa chọn triển khai trong phạm vi vertical slice, chưa duyệt bal
 - D18. Tận dụng xung farm 1 Hz sẵn có, tách cooldown tưới và animation khỏi hệ số 1×/2×/4×. Dùng mẫu thời tiết truyền vào hàm mô phỏng, cảnh hiện tại dùng điều kiện thường. Mưa và nắng nóng kiểm tra bằng mẫu trong test. Không thêm weather mode hoặc API.
 - D19. Lưu ô và túi cùng snapshot. Gửi lệnh ghi ngay sau thay đổi vật phẩm, giữ revision trước trong cùng transaction. Nếu có lỗi thì dừng ghi và báo trên HUD. Hỗ trợ khôi phục thủ công, import/export và quản lý nhiều thẻ đầy đủ vẫn thuộc Phase 05.
 - D20. Dựng mesh lá, củ, quả, luống và dụng cụ trong Three.js, tổng hợp âm thanh Web Audio sau gesture. Không mua hay tải asset. Ảnh hồi quy của Playwright chuyển sang thư mục 02 để giữ nguyên bằng chứng cũ.
+
+## 15/12/2026 — Phase 03
+
+Các lựa chọn kỹ thuật trong phạm vi gà. Tên, cân bằng, ảnh và âm thanh còn chờ người chơi đánh giá.
+
+- D21. Tách quyết định 4 Hz, lái 60 Hz, hoạt ảnh và tiến trình 1 Hz. Cùng một mã AI đọc cấu hình loài, vị trí máng, giường rơm và nhịp từng con. Dùng lại va chạm của bản đồ và tìm đường qua điểm trung gian, không thêm thư viện vật lý. Cổng trượt mặc định mở để giữ tuyến đi bộ cũ. Vùng ra ngoài giới hạn ở dải cỏ trước sân. Chờ đường trống và cả đàn trở về mới cho đóng cổng.
+- D22. Chọn Bơ, Mơ, Mè với ba màu lông. Châm đầy mỗi máng tối đa ba phần cơ bản miễn phí. Gà tìm máng khi còn tối đa 80 điểm, ưu tiên nhu cầu thấp hơn. Chỉ cộng 40 sau khi hoàn thành hành vi, có thể ngắt để vuốt ve. Chờ 60 giây active giữa hai lần vuốt cùng một con. Chổi trong chuồng cộng tối đa 30 điểm thoải mái cho từng con.
+- D23. Dùng giấc ngủ ngắn lệch nhau để quan sát được hành vi ngủ cả trong cảnh ban ngày. Mưa và đêm là đầu vào mô phỏng, ưu tiên vào nhà gà. Giai đoạn này chưa có đồng hồ môi trường hoặc thời tiết trực tiếp. Mức no hoặc nước dưới 30 làm tốc độ tạo trứng còn ¼. Không trừ gắn bó, không hỏng trứng và không chạy bù khi đóng game.
+- D24. Giữ cơ chế giao dịch vườn. Hai ổ có danh sách gà riêng theo cấu hình. Thu tất cả các lượt đang chờ tại đúng ổ trong một giao dịch. Lưu mốc số thứ tự đã tạo và đã thu trên mỗi ID gà để không phát lại trứng. Nâng riêng snapshot world lên v2, giữ nguyên schema cài đặt, namespace và phiên bản DB. Tự chuyển v1 hợp lệ khi đọc, giữ nguyên bản v1 trong bản sao đầu tiên. Khôi phục vị trí gà, đánh giá lại mục tiêu. Không lưu đường đi hoặc động tác đang chạy.
+- D25. Dựng model có khớp và âm thanh trong dự án. Dùng Three.js sẵn có và Web Audio sau thao tác người chơi, không tải thêm tài nguyên. Bằng chứng sân gà nằm riêng trong thư mục 03. Chuyển ảnh chạy lại bản đồ và vườn sang thư mục test-results để tránh thay đổi bằng chứng cũ.
