@@ -1,0 +1,12 @@
+# Game Design Document
+## Vision
+First-person 3D Cozy Farming & Life Simulator, single-player web desktop/mobile. Một trang trại cao nguyên lấy cảm hứng Đà Lạt, hồ câu, rừng thông, sương sớm, nhà gỗ ấm áp. Tagline: A little farm. A quiet lake. A slower life.
+Pillars: tự do, tương tác có trọng lượng, thế giới sống, tiến triển không áp lực, thiên nhiên và âm thanh. Không combat, stamina bắt buộc, chết đói, bệnh chết vật nuôi, deadline, streak, nợ, quảng cáo hay multiplayer. Không mô phỏng nông nghiệp công nghiệp.
+## Core loops
+Trồng: chuẩn bị đất → gieo → chăm → quan sát → thu hoạch → dùng/bán/trồng tiếp. Nuôi: quan sát → cho ăn/nước → vuốt ve → thu sản phẩm → chăm chuồng. Câu: chọn vị trí → quăng → chờ → kéo → giữ/thả. Sống: đi dạo, ngồi hiên, pha trà, nấu ăn, trang trí. Mọi loop độc lập, không bắt buộc hoàn thành loop khác. Phiên 5 phút có thể thu hoạch/cho ăn/câu; phiên 30 phút có thể phát triển vườn; chơi lâu dài qua bộ sưu tập và mở rộng.
+## World
+Mục tiêu 150×150m, có thể tăng tới 200×200m sau đo hiệu năng; thiết kế hồ và bến mới phù hợp cơ chế câu cá. Một scene liên tục, không open world. Nhà gỗ có nội thất, hiên nhìn hồ; vườn 24 ô ban đầu, mở tới 48; nhà kính 12 ô; chuồng gà/vịt gần vườn nhưng tách hồ câu; đồng cỏ dê/cừu/bò; kho và bàn dụng cụ; quầy bán hàng tự phục vụ; đường mòn vòng hồ, ghế nghỉ, rừng thông viền map. Ranh giới tự nhiên, không rơi khỏi map. Lối đi rõ, khoảng cách từ nhà tới từng hoạt động chính mục tiêu dưới 60 giây đi bộ. Không bắt buộc chạy.
+## Nội dung theo milestone
+Vertical slice: 3 cây, 3 gà, 4 cá, nhà, hồ, save, 1 chu kỳ thu hoạch. Alpha: 6 cây, gà/vịt/dê, kho, mua bán, nhà kính. Beta: 8 cây, thêm cừu/bò, nấu ăn, trang trí, weather live, journal. Release: polish và QA; không cắt chiều sâu để chạy đủ số lượng. Nếu asset/hiệu năng chưa đạt, gate dừng và xin duyệt điều chỉnh. Không thêm NPC phức tạp, sinh sản, máy kéo, xây tự do, bản đồ mới trong v1.
+## Trải nghiệm
+Tutorial tùy chọn 3–5 phút, hướng dẫn theo ngữ cảnh, có thể xem lại. Không ép lịch: sáng chăm vườn, trưa nấu ăn, chiều câu, tối ngồi hiên chỉ là gợi ý. Chế độ Relaxed mặc định; Assist hỗ trợ câu, thao tác giữ và camera; không mất thành tích. Creative chỉnh môi trường và thử trang trí, không phá save chính. Tiến trình mở khóa bằng trải nghiệm và tiền ảo, không cần online.

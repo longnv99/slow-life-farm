@@ -1,0 +1,19 @@
+# Acceptance matrix
+Trạng thái và evidence theo docs/PROGRESS.md. AC domain nằm trong FARMING, ANIMALS, FISHING, LIFE_ECONOMY, TIME_WEATHER, UX_ART; phase chỉ rõ phạm vi. Evidence gồm build/commit, thiết bị/browser, bước, expected/actual, ảnh/video/log, status PASS/FAIL/UNVERIFIED. Không giảm AC để pass.
+- SAVE-01 reload giữ world và pending reward; SAVE-02 corrupt/backup/migration an toàn; SAVE-03 reset confirm/cancel; SAVE-04 export/import invalid không ghi đè; SAVE-05 multi-tab không mất dữ liệu.
+- QA-01 đo budget 3 preset và stress scene; QA-02 desktop/mobile hoàn thành trồng, nuôi, câu, bán; QA-03 focus/background/context loss không kẹt; QA-04 offline/denied/save lỗi không mất tiến trình; QA-05 playtest ít nhất 3 phiên 20 phút (nếu không có người thử, ghi chưa xác minh), ghi friction, cảm giác chill, clarity, lỗi và sửa.
+- REL-01 build/preview pass; REL-02 không placeholder/nút giả, license đầy đủ; REL-03 mọi gate bắt buộc pass hoặc giới hạn được người dùng chấp nhận rõ; REL-04 URL thật nếu deploy, không bịa.
+Regression mỗi phase: typecheck/lint/unit/build, browser smoke, fishing FSM, farm clock, save transaction. Chạy regression từ khi có module tương ứng. Trước đó ghi UNVERIFIED, giữ nguyên tiêu chí đến gate triển khai. Test seeded RNG, fake clock, double tap, full inventory, cancel, reload giữa reward, race weather. Thiết bị thật chưa đo phải ghi UNVERIFIED.
+- 00 Project Initialization & Foundation: INIT-01 baseline và ranh giới module có tài liệu, bảo toàn reference. INIT-02 typecheck, lint, unit, build và preview thành công. INIT-03 loop 60 Hz, tick 4/1 Hz, giới hạn catch-up, input desktop/touch và reset có test. INIT-04 config và hợp đồng save có version, namespace riêng, kiểm tra dữ liệu. INIT-05 scene WebGL2 vẽ được trên desktop và viewport cảm ứng, có thông báo khi thiếu hoặc mất context, lưu ảnh từ build. Ghi riêng kết quả máy thật.
+- 01-world: WORLD-01 đi mọi khu vực không xuyên/rơi; WORLD-02 touch move/look/action; WORLD-03 lối đi và camera đạt; WORLD-04 fishing regression (kiểm tra lại ở Phase 04 khi có FSM, không tính PASS trước đó).
+- 02-farming: FARM-01–07 cho phạm vi 3 cây, greenhouse test hoãn tới phase 06.
+- 03-animals: AN-01–04, AN-06 cho gà; stress 16 con hoãn phase 11.
+- 04-fishing: FISH-01–05.
+- 05-inventory: LIFE-01–02; SAVE-01–05.
+- 06-farm-depth: FARM-01–07, AN-01–04/06 toàn bộ loài.
+- 07-homestead: LIFE-03–06; không chặn lối.
+- 08-environment: ENV-01–07; UX-05.
+- 09-visuals: UX-04/07; không placeholder cuối; regression pass.
+- 10-ux: UX-01–03/06; SAVE regression.
+- 11-qa: AN-05; QA-01–05; mọi AC core pass.
+- 12-release: REL-01–04; không blocker nghiêm trọng.

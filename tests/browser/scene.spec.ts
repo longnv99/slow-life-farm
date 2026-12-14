@@ -1,0 +1,163 @@
+import { storage } from '../../src/config'
+import { expect, test, type Page } from '@playwright/test'
+
+async function openLake(page: Page) {
+  const errors: string[] = []
+  page.on('pageerror', err => errors.push(err.message))
+  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.location().url + " " + msg.text()) })
+  await page.goto('/')
+  await expect(page.locator('canvas')).toBeVisible({timeout: 15000})
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('canvas')!
+    const gl = canvas.getContext('webgl2')
+    return gl && !gl.isContextLost() && gl.getParameter(gl.CURRENT_PROGRAM)
+  })
+  await page.evaluate(() => new Promise<void>(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+  expect(errors).toEqual([])
+  return errors
+}
+
+for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768],[1920,1080]] as const) {
+  test.describe(`${width}x${height}`, () => {
+    test.use({ viewport: { width, height }, hasTouch: width <= 844, isMobile: width <= 844 })
+    test('renders WebGL2 without overflow', async ({ page, browser }, info) => {
+      const errors = await openLake(page)
+      const elements = await page.locator('header, footer, nav, .stick:visible, canvas').evaluateAll(nodes =>
+        nodes.map(n => n.getBoundingClientRect().toJSON()))
+      for (const rect of elements) {
+        expect(rect.left).toBeGreaterThanOrEqual(0)
+        expect(rect.top).toBeGreaterThanOrEqual(0)
+        expect(rect.bottom).toBeLessThanOrEqual(height)
+        expect(rect.right).toBeLessThanOrEqual(width)
+      }
+      const name = info.project.name
+      const prefix = name === 'chromium' ? '' : name + '-'
+      const gpu = await page.locator('canvas').evaluate(element => {
+        const gl = (element as HTMLCanvasElement).getContext('webgl2')!
+        const extension = gl.getExtension('WEBGL_debug_renderer_info')
+        return extension ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)
+      })
+      if (width === 1366) console.log(name, browser.version(), gpu)
+      await page.screenshot({ path: `docs/evidence/00/${prefix}${width}x${height}.png` })
+      expect(errors).toEqual([])
+    })
+  })
+}
+
+// Read back the view matrix sent to WebGL. No test-only state is exposed by the app.
+async function view(page: Page) {
+  return page.locator('canvas').evaluate(canvas => {
+    const gl = (canvas as HTMLCanvasElement).getContext('webgl2')!
+    const program = gl.getParameter(gl.CURRENT_PROGRAM)
+    const uniform = gl.getUniformLocation(program, 'viewMatrix')
+    if (!uniform) throw new Error('No view matrix')
+    return Array.from<number>(gl.getUniform(program, uniform))
+  })
+}
+
+async function frames(page: Page, count = 3) {
+  await page.evaluate(async n => {
+    for (let i = 0; i < n; i++) await new Promise(requestAnimationFrame)
+  }, count)
+}
+
+test('desktop movement, drag, reset, blur and settings survive reload', async ({ page }) => {
+  const errors = await openLake(page)
+  const initial = await view(page)
+  await page.keyboard.down('w')
+  await expect.poll(async () => (await view(page))[14]).toBeGreaterThan(initial[14]!)
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.keyboard.up('w')
+  await page.getByRole('slider').press('ArrowRight')
+  await page.getByRole('button', { name: 'Tiếp tục' }).click()
+  await frames(page)
+  const resumed = await view(page)
+  await frames(page)
+  expect(await view(page)).toEqual(resumed)
+  await page.mouse.move(620, 305)
+  await page.mouse.down()
+  await page.mouse.move(770, 300)
+  await page.mouse.up()
+  await expect.poll(async () => (await view(page))[0]).toBeLessThan(1)
+  await page.getByRole('button', { name: 'Đặt lại góc nhìn' }).click()
+  await expect.poll(() => view(page)).toEqual(initial)
+  await page.reload()
+  await page.getByRole('button', { name: 'Tạm dừng' }).click()
+  await expect(page.getByRole('slider')).toHaveValue('1.1')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  expect(errors).toEqual([])
+})
+
+test.describe('touch controls', () => {
+  test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true })
+  test('simultaneous stick and swipe, cancel releases both', async ({ page }) => {
+    const errors = await openLake(page)
+    const session = await page.context().newCDPSession(page)
+    const stick = await page.locator('.stick').boundingBox()
+    const left = { id: 1, x: stick!.x + 56, y: stick!.y + 18 }
+    const right = { id: 2, x: 590, y: 200 }
+    const initial = await view(page)
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [left,right] })
+    await session.send('Input.dispatchTouchEvent', { type: 'touchMove',
+      touchPoints: [left, { ...right, x: 715 }] })
+    await expect.poll(async () => (await view(page))[0]).toBeLessThan(.99)
+    await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+    await frames(page)
+    const stopped = await view(page)
+    expect(stopped[14]).toBeGreaterThan(initial[14]!)
+    await frames(page)
+    expect(await view(page)).toEqual(stopped)
+    await page.getByRole('button', { name: 'Đặt lại góc nhìn' }).tap()
+    await expect.poll(() => view(page)).toEqual(initial)
+    expect(errors).toEqual([])
+  })
+})
+
+test('missing WebGL2 gives an actionable fallback', async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, id: string, options?: unknown) {
+      return id === 'webgl2' ? null : Reflect.apply(get, this, [id, options])
+    } as typeof get
+  })
+  await page.goto('/')
+  await expect(page.getByRole('alert')).toContainText('Cần WebGL 2')
+  await expect(page.locator('canvas')).toHaveCount(0)
+})
+
+test('context loss stops the scene and allows a clean reload', async ({ page }) => {
+  await openLake(page)
+  await page.locator('canvas').evaluate(canvas => {
+    const gl = (canvas as HTMLCanvasElement).getContext('webgl2')!
+    gl.getExtension('WEBGL_lose_context')!.loseContext()
+  })
+  await expect(page.getByRole('alert')).toContainText('Mất kết nối')
+  await page.getByRole('button', { name: 'Tải lại' }).click()
+  await expect(page.locator('canvas')).toBeVisible()
+})
+
+test('invalid local settings are preserved with session-only fallback', async ({ page }) => {
+  await page.addInitScript(key => localStorage.setItem(key, '{bad'), storage.settings)
+  await openLake(page)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toContainText('chỉ áp dụng cho phiên này')
+  await page.getByRole('slider').press('ArrowRight')
+  expect(await page.evaluate(key => localStorage.getItem(key), storage.settings)).toBe('{bad')
+})
+
+test('fullscreen toggles and visibility loss pauses the scene', async ({ page }) => {
+  const errors = await openLake(page)
+  await page.getByRole('button', { name: 'Toàn màn hình' }).click()
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true)
+  await page.getByRole('button', { name: 'Thoát toàn màn hình' }).click()
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false)
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(page.getByRole('dialog')).toBeVisible()
+  expect(errors).toEqual([])
+})
