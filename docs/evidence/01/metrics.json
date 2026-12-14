@@ -1,0 +1,37 @@
+{
+  "chrome": "158.0.8127.108",
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "viewport": [
+    1366,
+    768
+  ],
+  "transferBytes": 331336,
+  "porch": {
+    "ms": 10000.599999999999,
+    "frames": 600,
+    "medianFPS": 59.880239520962,
+    "meanFPS": 59.99640021598705,
+    "p95ms": 16.80000000000109,
+    "medianDraws": 47,
+    "maxDraws": 85
+  },
+  "walkToDock": {
+    "ms": 6000.5,
+    "frames": 360,
+    "medianFPS": 59.880239520968516,
+    "meanFPS": 59.995000416631946,
+    "p95ms": 16.900000000001455,
+    "medianDraws": 68,
+    "maxDraws": 85
+  },
+  "dock": {
+    "ms": 10000.699999999997,
+    "frames": 586,
+    "medianFPS": 59.88023952095548,
+    "meanFPS": 58.595898287119915,
+    "p95ms": 17,
+    "medianDraws": 27,
+    "maxDraws": 44
+  }
+}

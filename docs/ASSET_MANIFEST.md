@@ -8,3 +8,15 @@ Phase 00 dùng tài nguyên tạo trực tiếp từ mã dự án. Không tải 
 | P00-04 | src/ui/App.tsx, public/lake.svg | Nội bộ | Slow Life | Như trên | Không | SVG inline và favicon 318 B | Vector | Logo, favicon và icon điều khiển |
 
 Các tài nguyên thử không phải art đã nghiệm thu. Thay cảnh kiểm thử khi xây world và đánh giá lại theo UX-04/07. Ảnh trong evidence là kết quả build, không đóng gói vào dist. Đã kiểm tra metadata MIT của React, React DOM, Three.js và R3F trong package cài đặt. Kiểm kê notice đầy đủ trước phát hành.
+
+## Phase 01 · 14/12/2026
+Tất cả dòng P01 do Slow Life tạo tại chỗ. Không có URL nguồn ngoài, yêu cầu attribution bên thứ ba hay tệp asset tải riêng. Quyền sử dụng nội bộ dự án, chưa cấp phép phát hành riêng. Không mua, nhúng hoặc phân phối lại font. Bảng dùng Georgia hoặc serif hệ thống. Kích thước dưới đây là tài nguyên khi chạy.
+
+| ID | Đường dẫn | Nội dung và kích thước | LOD / sử dụng | Trạng thái |
+|---|---|---|---|---|
+| P01-01 | src/render/batch.ts, structures.ts | Gỗ 1024×512 chuyển từ Deck, đất luống 512², bảng tên 512×128, nhà và nội thất | Mesh instancing, bảng riêng | Art Phase 01 |
+| P01-02 | src/render/terrain.ts, nature.ts, shore.ts | Bản màu 2048², chi tiết 512², tán thông 256×640, hoa và cỏ | Địa hình theo vành, cành chi tiết gần trại, ít cỏ hơn trên touch | Art Phase 01 |
+| P01-03 | src/render/Deck.tsx, Lake.tsx, sky.ts | Bến, dây, đèn, shader nội bộ P00-03, phản chiếu 768×512 hoặc 384×256 | Cache theo camera, bóng 2048² hoặc 512² | Art Phase 01 |
+| P01-04 | src/ui/App.tsx | Biểu tượng dụng cụ, tương tác, mắt và nhảy SVG inline | Vector | HUD Phase 01 |
+
+P00-01/02 là mốc lịch sử. Các tài nguyên P01 chưa được duyệt art cuối. Ảnh build và số đo trong docs/evidence/01 nằm ngoài dist.

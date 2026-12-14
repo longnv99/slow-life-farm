@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { tools } from '../world/layout'
 import { Input } from '../input/input'
 import { bindInput } from '../input/browser'
 import { loadSettings, saveSettings } from '../persistence/settings'
@@ -10,29 +11,47 @@ const icons = {
   expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
   shrink: 'M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5',
   reset: 'M4 10a8 8 0 1 1 1 7M4 4v6h6',
-  mouse: 'M5.5 9a6.5 6.5 0 0 1 13 0v6a6.5 6.5 0 0 1-13 0ZM12 6v4',
+  eye: 'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
+  jump: 'M5 11l7-7 7 7M12 4v13M6 21h12',
+  cancel: 'M6 6l12 12M6 18 18 6',
+  hand: 'M8 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-12 5l-5-7q-1-4 3-2l2 2',
+  hoe: 'M4 20 17 3M6 21 19 4M13 4l8 6-2 6-6-4 3-5',
+  seeds: 'M6 4h12l2 5-2 12H6L4 9ZM5 8h14M9 17q0-6 6-6 0 6-6 6Z',
+  water: 'M7 10h11v10H7ZM8 10C7 0 19 0 18 10m0 1c6-5 6 7 0 6M7 16 2 9l5 3M1 10l3-3',
+  basket: 'M2 11h20l-3 9H5ZM7 11c0-10 10-10 10 0M9 14l.6 3m5.4-3-.6 3',
+  rod: 'M3 21 16 3q4 0 4 4v9q-1 6-4 2M6 17l4 2M11 16a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
 }
 
 function Icon({ name }: { name: keyof typeof icons }) {
-  return <svg aria-hidden="true" viewBox="0 0 24 24">
-    <path d={icons[name]} strokeWidth={name === 'pause' ? 3.3 : 1.8} />
-  </svg>
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d={icons[name]} strokeWidth={name === 'pause' ? 3.3 : 1.8} />
+    </svg>
+  )
 }
 
+const toolIcons = ['hand', 'hoe', 'seeds', 'water', 'basket', 'rod'] as const
+
 function Title() {
-  return <header>
-    <svg aria-hidden="true" viewBox="0 0 64 60" strokeWidth="2">
-      <path d="M4 40h56M11 46h20m6 0h14M22 52h18M5 35l15-15 10 10 8-6 15 11M13 27l7 1 3-5"/>
-      <path d="M27 21a10 10 0 0 1 20 2M37 7V3m10 7 3-4m3 12 5-1M26 11l-3-4"/>
-    </svg>
-    <h1>Slow Life<span>Lakeside Farm Retreat</span></h1>
-  </header>
+  return (
+    <header>
+      <svg aria-hidden="true" viewBox="0 0 64 60" strokeWidth="2">
+        <path d="M4 40h56M11 46h20m6 0h14M22 52h18M5 35l15-15 10 10 8-6 15 11M13 27l7 1 3-5" />
+        <path d="M27 21a10 10 0 0 1 20 2M37 7V3m10 7 3-4m3 12 5-1M26 11l-3-4" />
+      </svg>
+      <h1>
+        Slow Life<span>Lakeside Farm Retreat</span>
+      </h1>
+    </header>
+  )
 }
 
 export function App({ supported }: { supported: boolean }) {
   const [input] = useState(() => new Input())
   const [settings, setSettings] = useState(loadSettings)
   const [paused, setPaused] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [hud, setHud] = useState({ slot: 0, area: 'Hiên nhà', message: '', prompt: '' })
   const [lost, setLost] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   const [reset, setReset] = useState(0)
@@ -45,13 +64,16 @@ export function App({ supported }: { supported: boolean }) {
     if (!supported || lost) return
     const pause = () => setPaused(true)
     const toggle = (event: KeyboardEvent) => {
+      if (event.code === 'KeyH' && !event.repeat && !dialog.current?.open) setHidden((value) => !value)
       if (event.code === 'Escape' && !event.repeat && !document.fullscreenElement) {
         event.preventDefault()
-        setPaused(value => !value)
+        setPaused((value) => !value)
       }
     }
     const updateScreen = () => setFullscreen(!!document.fullscreenElement)
-    const visibility = () => { if (document.hidden) pause() }
+    const visibility = () => {
+      if (document.hidden) pause()
+    }
     window.addEventListener('keydown', toggle)
     window.addEventListener('blur', pause)
     document.addEventListener('visibilitychange', visibility)
@@ -82,55 +104,141 @@ export function App({ supported }: { supported: boolean }) {
     }
   }
 
-  if (!supported || lost) return <main className="fallback">
-    <section role="alert">
-      <h2>{lost ? 'Mất kết nối đồ họa' : 'Cần WebGL 2'}</h2>
-      <p>{lost ? 'Cảnh 3D đã dừng. Tải lại để kết nối lại với GPU.' :
-        'Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt hỗ trợ WebGL 2.'}</p>
-      <button onClick={() => location.reload()}>Tải lại</button>
-    </section>
-  </main>
+  if (!supported || lost)
+    return (
+      <main className="fallback">
+        <section role="alert">
+          <h2>{lost ? 'Mất kết nối đồ họa' : 'Cần WebGL 2'}</h2>
+          <p>
+            {lost
+              ? 'Cảnh 3D đã dừng. Tải lại để kết nối lại với GPU.'
+              : 'Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt hỗ trợ WebGL 2.'}
+          </p>
+          <button onClick={() => location.reload()}>Tải lại</button>
+        </section>
+      </main>
+    )
 
-  return <main>
-    <div className="scene" ref={area}>
-      <Suspense fallback={<span role="status">Đang mở khung cảnh…</span>}>
-        <Lake input={input} paused={paused} reset={reset} sensitivity={settings.sensitivity}
-          onLost={() => setLost(true)} />
-      </Suspense>
-      <div className="stick" aria-label="Cần di chuyển"><div ref={knob} /></div>
-    </div>
-    <Title />
-    <nav>
-      <button aria-label="Tạm dừng" title="Tạm dừng (Esc)" onClick={() => setPaused(true)}>
-        <Icon name="pause" />
-      </button>
-      {document.fullscreenEnabled && !screenError &&
-        <button aria-label={fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
-          onClick={toggleScreen}><Icon name={fullscreen ? 'shrink' : 'expand'} /></button>}
-    </nav>
-    {screenError && <p role="status">Trình duyệt chặn toàn màn hình.</p>}
-    <footer>
-      <div className="hints">
-        <span className="keys">{['W','A','S','D'].map(k => <kbd key={k}>{k}</kbd>)}</span>
-        <span className="keyboard">Di chuyển</span>
-        <i className="keyboard" />
-        <Icon name="mouse" /><span className="keyboard">Kéo để nhìn</span>
-        <span className="touch">Vuốt để nhìn</span>
+  return (
+    <main className={hidden ? 'hidden' : ''}>
+      <div className="scene" ref={area}>
+        <Suspense fallback={<span role="status">Đang mở khung cảnh…</span>}>
+          <Lake
+            input={input}
+            onHud={(next) =>
+              setHud((last) =>
+                last.area === next.area &&
+                last.slot === next.slot &&
+                last.message === next.message &&
+                last.prompt === next.prompt
+                  ? last
+                  : next,
+              )
+            }
+            paused={paused}
+            reset={reset}
+            sensitivity={settings.sensitivity}
+            onLost={() => setLost(true)}
+          />
+        </Suspense>
+        <div className="stick" aria-label="Cần di chuyển">
+          <div ref={knob} />
+        </div>
       </div>
-      <button title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn"
-        onClick={() => setReset(n => n + 1)}><Icon name="reset" /></button>
-    </footer>
-    <dialog ref={dialog} aria-labelledby="pause-heading" onCancel={() => setPaused(false)}>
-      <h2 id="pause-heading">Tạm dừng</h2>
-      <label>Độ nhạy camera <output>{settings.sensitivity.toFixed(1)}×</output>
-        <input type="range" min="0.5" max="2" step="0.1" value={settings.sensitivity}
-          onChange={event => {
-            const sensitivity = event.target.valueAsNumber
-            setSettings({ sensitivity, available: saveSettings(sensitivity) })
-          }} />
-      </label>
-      {!settings.available && <p role="status">Cài đặt chỉ áp dụng cho phiên này.</p>}
-      <button onClick={() => setPaused(false)}>Tiếp tục</button>
-    </dialog>
-  </main>
+      <Title />
+      <div className="place">{hud.area}</div>
+      <div className={hud.prompt ? 'aim active' : 'aim'} />
+      <div className="feedback" aria-live="polite">
+        {hud.prompt && (
+          <span>
+            <kbd className="keyboard">E</kbd>
+            {hud.prompt}
+          </span>
+        )}
+        {hud.message && <span>{hud.message}</span>}
+      </div>
+      <nav>
+        <button
+          aria-label={hidden ? 'Hiện giao diện' : 'Ẩn giao diện'}
+          title="Giao diện (H)"
+          onClick={() => setHidden((value) => !value)}
+        >
+          <Icon name="eye" />
+        </button>
+        <button title="Về hiên nhà" aria-label="Đặt lại góc nhìn" onClick={() => setReset((n) => n + 1)}>
+          <Icon name="reset" />
+        </button>
+        <button aria-label="Tạm dừng" title="Tạm dừng (Esc)" onClick={() => setPaused(true)}>
+          <Icon name="pause" />
+        </button>
+        {document.fullscreenEnabled && !screenError && (
+          <button aria-label={fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'} onClick={toggleScreen}>
+            <Icon name={fullscreen ? 'shrink' : 'expand'} />
+          </button>
+        )}
+      </nav>
+      {screenError && <p role="status">Trình duyệt chặn toàn màn hình.</p>}
+      <footer aria-label="Dụng cụ">
+        {tools.map((name, index) => (
+          <button
+            key={name}
+            title={name}
+            aria-label={name}
+            aria-pressed={index === hud.slot}
+            onClick={() => input.send(index)}
+          >
+            <small>{index + 1}</small>
+            <Icon name={toolIcons[index]!} />
+          </button>
+        ))}
+      </footer>
+      <div className="actions">
+        <button aria-label="Bỏ dụng cụ" onClick={() => input.send('cancel')}>
+          <Icon name="cancel" />
+        </button>
+        <button aria-label="Nhảy" onClick={() => input.jump()}>
+          <Icon name="jump" />
+        </button>
+        <button
+          className="action"
+          aria-label="Tương tác"
+          onPointerDown={() => input.send('act')}
+          onClick={(e) => {
+            if (e.detail === 0) input.send('act')
+          }}
+        >
+          <Icon name="hand" />
+        </button>
+      </div>
+      <dialog ref={dialog} aria-labelledby="pause-heading" onCancel={() => setPaused(false)}>
+        <h2 id="pause-heading">Tạm dừng</h2>
+        <p className="keyboard">
+          WASD di chuyển · Shift chạy · Space nhảy
+          <br />
+          Kéo chuột để nhìn · E hoặc nhấp để xem
+          <br />
+          1–6 chọn dụng cụ · Chuột phải bỏ chọn
+        </p>
+        <p className="touch">
+          Dùng cần trái để đi, vuốt để nhìn. Hướng tâm vào vật ở gần và chạm nút bàn tay.
+        </p>
+        <label>
+          Độ nhạy camera <output>{settings.sensitivity.toFixed(1)}×</output>
+          <input
+            type="range"
+            min="0.5"
+            max="2"
+            step="0.1"
+            value={settings.sensitivity}
+            onChange={(event) => {
+              const sensitivity = event.target.valueAsNumber
+              setSettings({ sensitivity, available: saveSettings(sensitivity) })
+            }}
+          />
+        </label>
+        {!settings.available && <p role="status">Cài đặt chỉ áp dụng cho phiên này.</p>}
+        <button onClick={() => setPaused(false)}>Tiếp tục</button>
+      </dialog>
+    </main>
+  )
 }

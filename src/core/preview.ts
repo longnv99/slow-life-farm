@@ -1,24 +1,26 @@
 import { preview } from '../config'
 import type { InputFrame } from '../input/input'
-
-const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(n, max))
-
-export type Pose = { x: number, z: number, yaw: number, pitch: number }
+import { player } from '../world/layout'
+import { travel, type Pose } from '../world/navigation'
 
 export function homePose(): Pose {
-  return { x: 0, z: 0, yaw: 0, pitch: preview.initialPitch }
+  return { x: 0, z: 0, yaw: 0, pitch: player.initialPitch, lift: 0, velocity: 0 }
 }
 
 export function move(pose: Pose, input: InputFrame, dt: number, sensitivity: number): Pose {
   const scale = preview.dragRadiansPerPixel * sensitivity
-  const yaw = clamp(pose.yaw - input.lookX * scale, -preview.yawLimit, preview.yawLimit)
-  const pitch = clamp(pose.pitch - input.lookY * scale, -preview.pitchLimit, preview.pitchLimit)
-  const distance = preview.speed * dt
+  const yaw = pose.yaw - input.lookX * scale
+  const pitch = Math.max(-player.pitchLimit, Math.min(player.pitchLimit, pose.pitch - input.lookY * scale))
+  const distance = (input.run ? player.run : player.speed) * dt
   const dx = input.right * Math.cos(yaw) - input.forward * Math.sin(yaw)
   const dz = -input.forward * Math.cos(yaw) - input.right * Math.sin(yaw)
+  const speed = input.jump && !pose.lift ? player.jump : pose.velocity
+  const lift = Math.max(0, pose.lift + speed * dt - (player.gravity * dt * dt) / 2)
   return {
-    x: clamp(pose.x + dx * distance, -preview.lateralLimit, preview.lateralLimit),
-    z: clamp(pose.z + dz * distance, -preview.forwardLimit, preview.backLimit),
-    pitch, yaw,
+    ...travel(pose, dx * distance, dz * distance),
+    pitch,
+    yaw,
+    lift,
+    velocity: lift ? speed - player.gravity * dt : 0,
   }
 }

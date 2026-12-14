@@ -14,7 +14,14 @@ core loop/events/clock; input adapters; world terrain/collision/interactables; r
 | src/ui, src/main.tsx | Kiểm tra WebGL 2 trước khi tải scene, giao diện điều khiển, pause, mất focus và fallback |
 | tests/unit, tests/browser | Vitest cho logic độc lập, Playwright cho bản build và input thực trên trình duyệt |
 
-Giới hạn camera chỉ áp dụng cho bến thử. Phase 01 sẽ đưa di chuyển, va chạm và tương tác vào module riêng. Tick 1 và 4 Hz là tín hiệu lập lịch, chưa chạy growth hay AI. Chưa có EnvironmentClock. Khi khôi phục từ pause bỏ delta khung đầu. Không lưu pose thử vào tiến trình.
+Giới hạn camera trên bến thử chỉ áp dụng ở Phase 00. Tick 1 và 4 Hz là tín hiệu lập lịch, chưa chạy growth hay AI. Chưa có EnvironmentClock. Khi khôi phục từ pause bỏ delta khung đầu. Không lưu pose thử vào tiến trình.
+
+## Phase 01 · World
+
+- `world/layout.ts` chứa thông số theo mét, tọa độ mặt đất XZ, đường đất, bán kính hồ theo góc, công trình, vật cản, điểm tương tác có ID và seed. Gốc (0,0) là hiên, nhìn về −Z. Mặt nước Y = 0, nền đi bộ Y = 0,48. Biên ngoài ±75 m. Cấu hình camera và di chuyển ở `player`, cấu hình drag/stick/DPR giữ trong `config.ts`.
+- `core/preview.ts` giữ entry homePose/move. `world/navigation.ts` lập lưới tĩnh 5 m, mở rộng vùng tra cứu theo tầm 2,5 m. Di chuyển bằng đĩa bán kính 0,32 m, chia bước ≤ 6 cm, thử riêng từng trục để trượt dọc vật cản. Bờ hồ dùng cùng hàm với renderer và có hành lang riêng cho bến. Nhảy có trọng lực, không bỏ va chạm ngang.
+- `world/interaction.ts` tiêu thụ lệnh một lần trong fixed step, raycast từ mắt qua tâm màn hình, chọn hộp gần nhất kể cả vật che. Ô đất đi qua được, có ID plot-1 đến plot-24. Đèn và hotbar là trạng thái trong phiên. HUD đọc khoảng 8 Hz và cập nhật ngay khi có lệnh. Chưa thêm nghiệp vụ vật phẩm, canh tác hoặc câu cá.
+- `render/Lake.tsx` điều phối camera nội suy, bóng tĩnh và phản chiếu khi đổi góc. `terrain.ts` ghép các vành địa hình quanh hồ. `batch.ts`, `structures.ts`, `nature.ts` và `Deck.tsx` dựng đồ vật theo nhóm instance, texture nội bộ, bảng tên, dây và đèn. Thiết bị có con trỏ thô giảm mật độ cỏ, bóng và độ phân giải phản chiếu. Chưa triển khai auto quality.
 
 ## Save
 Versioned snapshot: schemaVersion, revision, savedAt, farmClock, plots, animals, inventory/storage, money, unlocks, decorations, journal, pendingCatch, settings, safeSpawn. IndexedDB cho world, LocalStorage cho settings. Interface tách khỏi gameplay để sau này có thể thêm cloud adapter. Atomic transaction, backup previous valid revision, autosave dirty debounce 2s và mỗi 30s active, save sau harvest/trade/catch; visibilitychange best effort, không hứa save khi kill tab. Namespace riêng slow-life-farm. Chỉ migrate phiên bản Farm Retreat, từ chối schema lạ và không nhập save Fishing Retreat. Corrupt: offer backup/export/reset, không tự xóa. Export/import JSON validate size/schema, không thực thi nội dung. Multi-tab writer lock nếu hỗ trợ, tab khác read-only hoặc cảnh báo; không last-write-wins âm thầm. New Game confirm, giữ settings. Restore safe spawn, reset input/active action, pending catch riêng. Không lưu tọa độ chính xác.

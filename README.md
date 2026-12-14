@@ -6,7 +6,12 @@ Dự án greenfield, mô phỏng nông trại 3D góc nhìn thứ nhất trên w
 
 Dùng Node 22.14 và npm 11 như môi trường kiểm thử. Cần WebGL 2. Chạy `npm ci` rồi `npm run dev`. Dùng địa chỉ Vite in ra trong terminal.
 
-Bản Phase 00 cho phép đi trong phạm vi bến thử bằng WASD hoặc cần cảm ứng, kéo chuột hoặc vuốt để nhìn. Nút mũi tên vòng đưa camera về điểm đầu. Esc hoặc nút tạm dừng mở điều chỉnh độ nhạy. Cảnh tự dừng khi mất focus. Chưa có bản đồ và hoạt động nông trại.
+Phase 01 mở bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, rẽ trái tới quầy và kho, rẽ phải tới vườn, nhà kính và sân gà. Đường mòn quanh hồ đi được cả hai chiều.
+
+- Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Phím 1–6 chọn dụng cụ, chuột phải về tay trống.
+- Trên màn hình cảm ứng dùng cần trái, vuốt để nhìn, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
+- H hoặc nút mắt ẩn/hiện giao diện. Mũi tên vòng đưa người chơi về hiên. Esc mở tạm dừng và độ nhạy camera. Game tự dừng khi mất focus.
+- Có thể bật/tắt đèn và xem thông tin. Các ô đất là vị trí tương tác tĩnh. Chưa có cây trồng, vật nuôi, câu cá, giao dịch hoặc lưu thế giới.
 
 ```sh
 npm run typecheck
@@ -17,7 +22,7 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy lại build sau khi sửa code. Ảnh được ghi vào [docs/evidence/00](docs/evidence/00). Khi có Chrome và Edge trên máy, dùng thêm `npm run test:desktop`. Để xem bản build thủ công dùng `npm run preview`.
+Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy lại build sau khi sửa code. Ảnh được ghi vào [docs/evidence/01](docs/evidence/01). Khi có Chrome và Edge trên máy, dùng thêm `npm run test:desktop`. Để xem bản build thủ công dùng `npm run preview`. Sau build, `node tests/capture.mjs` mở Chrome headless qua Vite preview trên cổng 4174, đo khung hình và chụp các góc bằng input thật. Vị trí cuối mỗi lần đi có thể lệch nhẹ theo tải máy.
 
 ## Quy trình theo phase
 1. Đọc AGENTS.md và docs/PROGRESS.md. Kiểm tra gate của phase được giao.

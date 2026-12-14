@@ -1,84 +1,102 @@
-import { useEffect, useMemo } from 'react'
-import { CanvasTexture, CatmullRomCurve3, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three'
-import { generator } from './shore'
+import { useEffect, useMemo, useRef } from 'react'
+import { CatmullRomCurve3, Color, MeshStandardMaterial, PointLight, TubeGeometry, Vector3 } from 'three'
+import { useFrame } from '@react-three/fiber'
+import { bodies } from '../world/layout'
+import type { Batch } from './batch'
+import type { Interaction } from '../world/interaction'
 
-export const deckHeight = .48
-
-function wood() {
-  const random = generator(547)
-  const canvas = document.createElement('canvas')
-  canvas.width = 1024
-  canvas.height = 512
-  const ctx = canvas.getContext('2d')!
-  ctx.fillStyle = '#b07c55'
-  ctx.fillRect(0, 0, 1024, 512)
-  for (let i = 0; i < 8500; i++) {
-    const x = random() * 1260 - 236, y = random() * 512
-    ctx.strokeStyle = random() > .45 ? '#512b1b45' : '#ffe7ac38'
-    ctx.lineWidth = random() * 2
-    ctx.beginPath()
-    ctx.moveTo(x, y)
-    ctx.quadraticCurveTo(x + 72, y + random() * 9, x + random() * 290, y + random() * 4)
-    ctx.stroke()
+export function deck(b: Batch) {
+  for (let i = 0; i < 25; i++)
+    b.board(i % 3 ? '#dbab80' : '#c39570', 0, -0.051, -18.83 + i * 0.34, 2.6, 0.14, 0.324)
+  for (const x of [-1.35, 1.35]) {
+    for (let j = 0; j < 3; j++) {
+      const z = -18.55 + j * 3.1
+      if (x > 0 || j > 0) b.put('log', '#cc9767', x, 0, z, 0.34, 2, 0.34)
+      for (const y of [0.73, 0.78, 0.83]) b.put('pot', '#bf9e6e', x, y, z, 0.4, 0.05, 0.4)
+    }
   }
-  const texture = new CanvasTexture(canvas)
-  texture.wrapS = texture.wrapT = RepeatWrapping
-  texture.colorSpace = SRGBColorSpace
-  texture.anisotropy = 4
-  return texture
 }
 
-function Lantern() {
-  return <group position={[-1.35, 1.01, -3.65]}>
-    <mesh castShadow position-y={.21}>
-      <cylinderGeometry args={[.085, .1, .28, 16]} />
-      <meshStandardMaterial emissive="#ffcf77" color="#fff2bb" />
+function Rope({ x, z }: { x: number; z: number }) {
+  const tube = useMemo(
+    () =>
+      new TubeGeometry(
+        new CatmullRomCurve3([
+          new Vector3(x, 0.78, z),
+          new Vector3(x, 0.4, z + 1.55),
+          new Vector3(x, 0.78, z + 3.1),
+        ]),
+        22,
+        0.032,
+        7,
+      ),
+    [x, z],
+  )
+  useEffect(() => () => tube.dispose(), [tube])
+  return (
+    <mesh castShadow geometry={tube}>
+      <meshStandardMaterial color="#b99763" />
     </mesh>
-    {[.055,.375,.43].map((y,i) => <mesh key={y} position-y={y}>
-      <cylinderGeometry args={[i === 1 ? .055 : i === 0 ? .12 : .05, i === 1 ? .15 : i === 0 ? .125 : .061, .09, 16]} />
-      <meshStandardMaterial color="#45352b" metalness={.45} roughness={.45} />
-    </mesh>)}
-    {[-1,1].map(side => <mesh key={side} position={[side * .112, .22, 0]}>
-      <cylinderGeometry args={[.011,.011,.28,8]} />
-      <meshStandardMaterial color="#473425" />
-    </mesh>)}
-    <mesh position-y={.45}>
-      <torusGeometry args={[.095,.009,8,24,Math.PI]} />
-      <meshStandardMaterial color="#473425" />
-    </mesh>
-    <pointLight position={[0,.22,0]} color="#ffac47" intensity={1.2} distance={2} />
-  </group>
+  )
 }
 
-const posts = [-.65, -3.65, -6.65]
-
-export function Deck() {
-  const grain = useMemo(wood, [])
-  useEffect(() => () => grain.dispose(), [grain])
-  return <group position-y={deckHeight}>
-    {Array.from({length: 23}, (_,i) => <mesh receiveShadow key={i} position={[0,-.07,1.08-i*.35]}>
-      <boxGeometry args={[2.58 + .04 * Math.cos(i*31), .14, .336]} />
-      <meshStandardMaterial map={grain} roughness={.46}
-        color={i % 3 === 0 ? '#decbb3' : i % 4 === 0 ? '#eed5bd' : '#ffefde'} />
-    </mesh>)}
-    {[-1.35, 1.35].map(x => <group key={x}>
-      {posts.map((z, i) => <group key={z}>
-        <mesh castShadow receiveShadow position={[x,0,z]}>
-          <cylinderGeometry args={[.157,.168,2.02,14]} />
-          <meshStandardMaterial color="#b69678" map={grain} />
+const glow = new Color('#ffd77b')
+function Lantern({ id, interaction }: { id: string; interaction: Interaction }) {
+  const light = useRef<PointLight>(null)
+  const material = useRef<MeshStandardMaterial>(null)
+  const { x, z, h } = bodies.find((body) => body.id === id)!
+  useFrame(() => {
+    const lit = !interaction.unlit.has(id)
+    if (material.current) material.current.emissiveIntensity = lit ? 1.6 : 0
+    if (light.current) light.current.intensity = lit ? 2.4 : 0
+  }, -1)
+  return (
+    <group position={[x, h - 0.56, z]}>
+      <pointLight ref={light} position-y={0.22} color="#ffb057" distance={2.3} intensity={2.4} />
+      <mesh castShadow position-y={-(h - 0.56) / 2 - 0.27}>
+        <cylinderGeometry args={[0.147, 0.175, h - 0.02, 10]} />
+        <meshStandardMaterial color="#865431" />
+      </mesh>
+      <mesh position-y={0.21}>
+        <cylinderGeometry args={[0.12, 0.126, 0.28, 12]} />
+        <meshStandardMaterial ref={material} emissive={glow} color="#534930" />
+      </mesh>
+      {[0.055, 0.375, 0.43].map((y, i) => (
+        <mesh key={y} position-y={y}>
+          <cylinderGeometry
+            args={[
+              i === 1 ? 0.055 : i === 0 ? 0.15 : 0.05,
+              i === 1 ? 0.19 : i === 0 ? 0.164 : 0.061,
+              0.09,
+              12,
+            ]}
+          />
+          <meshStandardMaterial color="#45352b" metalness={0.45} roughness={0.45} />
         </mesh>
-        {[.73,.78,.83].map(y => <mesh key={y} position={[x,y,z]} rotation-x={Math.PI/2}>
-          <torusGeometry args={[.16,.027,6,16]} />
-          <meshStandardMaterial color="#b99763" />
-        </mesh>)}
-        {i > 0 && <mesh castShadow>
-          <tubeGeometry args={[new CatmullRomCurve3([
-            new Vector3(x,.78,z), new Vector3(x,.4,z+1.5), new Vector3(x,.78,z+3),
-          ]), 22, .032, 7]} />
-          <meshStandardMaterial color="#b99763" />
-        </mesh>}
-      </group>)}
-    </group>)}
-    <Lantern />
-  </group>
+      ))}
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[side * 0.132, 0.22, 0]}>
+          <cylinderGeometry args={[0.011, 0.011, 0.28, 8]} />
+          <meshStandardMaterial color="#473425" />
+        </mesh>
+      ))}
+      <mesh position-y={0.45}>
+        <torusGeometry args={[0.095, 0.009, 8, 24, Math.PI]} />
+        <meshStandardMaterial color="#473425" />
+      </mesh>
+    </group>
+  )
+}
+
+export function Deck({ interaction }: { interaction: Interaction }) {
+  return (
+    <>
+      {[-1.35, 1.35].map((x) => [-18.55, -15.45].map((z) => <Rope key={x + ',' + z} x={x} z={z} />))}
+      {bodies
+        .filter((b) => b.kind === 'lamp')
+        .map((l) => (
+          <Lantern key={l.id} id={l.id} interaction={interaction} />
+        ))}
+    </>
+  )
 }

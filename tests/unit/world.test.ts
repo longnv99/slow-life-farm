@@ -1,0 +1,162 @@
+import { describe, expect, it } from 'vitest'
+import { homePose, move } from '../../src/core/preview'
+import { Input } from '../../src/input/input'
+import { bank, bodies, land, paths, player, sites, trail, type Point } from '../../src/world/layout'
+import { targetAt, travel, walkable } from '../../src/world/navigation'
+import { Interaction } from '../../src/world/interaction'
+
+const routes: Record<string, [number, number][]> = {
+  'Nhà gỗ': [[0, 6]],
+  'Bến câu': [[0, -17]],
+  'Vườn rau': [
+    [0, -5],
+    [14, -5],
+    [14, 0],
+  ],
+  'Nhà kính': [
+    [0, -5],
+    [14, -5],
+    [14, 14],
+  ],
+  'Sân gà': [
+    [0, -5],
+    [12, -5],
+    [24, -4],
+    [25, 7],
+    [25, 11],
+  ],
+  'Kho dụng cụ': [
+    [0, -5],
+    [-12, -5],
+    [-18, -4],
+    [-18, 5],
+  ],
+  'Quầy ven đường': [
+    [0, -5],
+    [-10, -5],
+    [-10, -3.6],
+  ],
+  'Đồng cỏ': [
+    [0, -5],
+    [-12, -5],
+    [-18, -4],
+    [-25, 0],
+    [-29, 6],
+    [-29, 20],
+  ],
+  'Ghế ven hồ': [[0, -5], ...trail.slice(0, 81), [0, -66]],
+}
+
+function follow(start: Point, route: [number, number][]) {
+  let p = start,
+    distance = 0
+  for (const [x, z] of route) {
+    const dx = x - p.x,
+      dz = z - p.z
+    distance += Math.hypot(dx, dz)
+    p = travel(p, dx, dz)
+    expect(Math.hypot(p.x - x, p.z - z), 'blocked near ' + x + ',' + z).toBeLessThan(0.001)
+  }
+  return distance / player.speed
+}
+
+describe('walking from the porch', () => {
+  for (const site of sites.slice(1))
+    it(site.name + ' in less than a minute', () => {
+      const seconds = follow(homePose(), routes[site.name]!)
+      console.log(site.name, seconds.toFixed(2), 's')
+      expect(seconds).toBeLessThan(60)
+    })
+  it('keeps the center of each marked path open', () => {
+    for (const path of paths) {
+      const [x, z] = path[0]!
+      expect(walkable(x, z)).toBe(true)
+      follow({ x, z }, path)
+    }
+  })
+  it('allows a full circuit of the shoreline in both directions', () => {
+    follow(homePose(), trail)
+    follow(homePose(), [...trail].reverse())
+  })
+  it('leaves a continuous casting corridor 3 to 25 m from the pier', () => {
+    for (let distance = 3; distance <= 25; distance += 0.1) {
+      expect(bank(0, -18 - distance)).toBeLessThan(-1)
+    }
+  })
+  it('keeps the player on land or deck and within the four world edges', () => {
+    expect(walkable(0, land.lakeZ)).toBe(false)
+    expect(walkable(1.4, -17)).toBe(false)
+    for (const sign of [-1, 1]) {
+      expect(walkable(75 * sign, 0)).toBe(false)
+      expect(walkable(0, 75 * sign)).toBe(false)
+    }
+    for (const [x, z] of trail) {
+      const stop = travel({ x, z }, -x, land.lakeZ - z)
+      expect(walkable(stop.x, stop.z)).toBe(true)
+      expect(bank(stop.x, stop.z) >= 0.49 || (Math.abs(stop.x) < 1 && stop.z >= -18.68)).toBe(true)
+    }
+  })
+  it('slides across a wall, even during long steps and jumps', () => {
+    const end = travel({ x: 1.5, z: 3 }, 2, -3)
+    expect(end.x).toBeCloseTo(3.5)
+    expect(end.z).toBeGreaterThan(2.4)
+    const input = new Input()
+    input.key('ShiftLeft', true)
+    input.key('KeyW', true)
+    input.jump()
+    let p = { ...homePose(), x: 1.5, z: 3 }
+    p = move(p, input.sample(), 1 / 60, 1)
+    expect(p.lift).toBeGreaterThan(0)
+    for (let i = 0; i < 90; i++) p = move(p, input.sample(), 1 / 60, 1)
+    expect(p.lift).toBe(0)
+    expect(p.z).toBeGreaterThan(2.4)
+  })
+})
+
+it('has stable unique IDs and allows targeting every outdoor plot', () => {
+  expect(new Set(bodies.map((b) => b.id)).size).toBe(bodies.length)
+  const plots = bodies.filter((b) => b.kind === 'plot')
+  expect(plots).toHaveLength(24)
+  for (const { id, x, z } of plots) {
+    expect(targetAt({ ...homePose(), x, z: z + 1.2, pitch: -0.94 })?.id).toBe(id)
+  }
+})
+
+it('occludes through walls and respects distance and view direction', () => {
+  const p = { ...homePose(), x: 3.35, z: 10.6, pitch: -0.55 }
+  expect(targetAt(p)).toBeUndefined()
+  expect(targetAt({ ...p, z: 5.6, yaw: Math.PI })?.id).toBe('bed')
+  expect(targetAt({ ...p, z: 4, yaw: Math.PI })).toBeUndefined()
+  expect(targetAt({ ...p, z: 5.6 })).toBeUndefined()
+})
+
+it('selects all six slots including returning to the first by number', () => {
+  const input = new Input(),
+    state = new Interaction()
+  for (const slot of [2, 3, 4, 5, 6, 1]) {
+    input.key('Digit' + slot, true)
+    state.update(homePose(), input.sample().command, 1 / 60)
+    expect(state.slot).toBe(slot - 1)
+    input.key('Digit' + slot, false)
+  }
+})
+
+it('toggles only the aimed lantern, consumes one action per press and cancels tool selection', () => {
+  const input = new Input(),
+    state = new Interaction(),
+    p = { ...homePose(), yaw: -0.61 }
+  input.key('Digit4', true)
+  input.key('KeyE', true)
+  input.key('KeyE', true)
+  for (let i = 0; i < 6; i++) state.update(p, input.sample().command, 1 / 60)
+  expect(state.slot).toBe(3)
+  expect([...state.unlit]).toEqual(['porch-light'])
+  expect(state.hud(p).prompt).toContain('Thắp')
+  state.update(p, 'act', 1 / 60)
+  expect(state.unlit.size).toBe(0)
+  state.update(p, 'cancel', 1 / 60)
+  expect(state.slot).toBe(0)
+  input.send('act')
+  input.clear()
+  expect(input.sample().command).toBeUndefined()
+})

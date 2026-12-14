@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { Input } from '../../src/input/input'
 import { homePose, move } from '../../src/core/preview'
-import { preview } from '../../src/config'
+import { player } from '../../src/world/layout'
 
 it('normalizes diagonals equally for keys and stick', () => {
   const keys = new Input()
@@ -11,7 +11,7 @@ it('normalizes diagonals equally for keys and stick', () => {
   touch.stick(1, 1)
   expect(keys.sample()).toEqual(touch.sample())
   const next = move(homePose(), keys.sample(), 1 / 60, 1)
-  expect(Math.hypot(next.x, next.z)).toBeCloseTo(preview.speed / 60)
+  expect(Math.hypot(next.x, next.z)).toBeCloseTo(player.speed / 60)
   keys.key('KeyD', false)
   expect(keys.sample().right).toBe(0)
 })
@@ -29,11 +29,12 @@ it('consumes drag once while holding movement and releases all input on reset', 
   expect(input.sample()).toEqual(new Input().sample())
 })
 
-it('limits the preview camera to the test deck', () => {
+it('limits pitch and stops at the end of the new fishing dock', () => {
   const input = new Input()
   input.key('KeyW', true)
   input.look(0, 2000)
   const pose = move(homePose(), input.sample(), 10, 1)
-  expect(pose.z).toBe(-preview.forwardLimit)
-  expect(pose.pitch).toBe(-preview.pitchLimit)
+  expect(pose.z).toBeGreaterThanOrEqual(-19 + player.radius)
+  expect(pose.z).toBeLessThan(-18.6)
+  expect(pose.pitch).toBe(-player.pitchLimit)
 })

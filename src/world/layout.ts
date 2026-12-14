@@ -1,0 +1,287 @@
+export const land = { half: 75, level: 0.48, lakeZ: -37, radius: 24, dockEnd: -19, trail: 4.8 }
+export const player = {
+  fov: 70,
+  speed: 2.65,
+  run: 4.8,
+  radius: 0.32,
+  eye: 1.65,
+  reach: 2.5,
+  jump: 3.05,
+  gravity: 11,
+  pitchLimit: 1.42,
+  initialPitch: -0.105,
+}
+export const tools = ['Bàn tay', 'Cuốc', 'Túi hạt', 'Bình tưới', 'Giỏ tre', 'Cần câu'] as const
+
+export function generator(seed: number) {
+  return () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+}
+
+export type Point = { x: number; z: number }
+export function radius(angle: number) {
+  return land.radius + Math.sin(angle * 3) * 1.45 + Math.sin(angle * 5) * 0.83 + Math.sin(angle * 8) * 0.54
+}
+export function bank(x: number, z: number) {
+  const dz = z - land.lakeZ
+  return Math.hypot(x, dz) - radius(Math.atan2(x, dz))
+}
+export function lakeside(angle: number, offset: number): [number, number] {
+  const r = radius(angle) + offset
+  return [Math.sin(angle) * r, land.lakeZ + Math.cos(angle) * r]
+}
+
+export const paths: [number, number][][] = [
+  [
+    [0, 2],
+    [0, -12],
+  ],
+  [
+    [-18, 4],
+    [-18, -4],
+    [-12, -5],
+    [0, -5],
+    [12, -5],
+    [25, -4],
+    [25, 9],
+  ],
+  [
+    [-18, -3],
+    [-25, 0],
+    [-29, 6],
+    [-29, 26],
+  ],
+  [
+    [-29, 10],
+    [-24, 10.6],
+    [-23, 12.2],
+    [-12, 12.2],
+    [-8, 12],
+    [-8, -4],
+  ],
+  [
+    [14, -5],
+    [14, 13],
+  ],
+  [
+    [14, 6],
+    [19, 6],
+    [19, 2],
+    [25, 2],
+  ],
+  [
+    [6, -5],
+    [7, 6],
+    [7, 20],
+    [19, 20],
+    [19, 2],
+  ],
+  [
+    [-12, -5],
+    [-14, -12],
+  ],
+  [
+    [14, -5],
+    [16, -12],
+  ],
+]
+export const trail = Array.from({ length: 161 }, (_, i) => lakeside((i * Math.PI) / 80, land.trail))
+
+export const sites = [
+  { name: 'Hiên nhà', x: 0, z: 0 },
+  { name: 'Nhà gỗ', x: 0, z: 6 },
+  { name: 'Bến câu', x: 0, z: -17 },
+  { name: 'Vườn rau', x: 14, z: 0 },
+  { name: 'Nhà kính', x: 14, z: 14 },
+  { name: 'Sân gà', x: 25, z: 7 },
+  { name: 'Kho dụng cụ', x: -18, z: 5 },
+  { name: 'Quầy ven đường', x: -9, z: -3 },
+  { name: 'Đồng cỏ', x: -29, z: 20 },
+  { name: 'Ghế ven hồ', x: 0, z: -66 },
+]
+
+export const buildings = [
+  { id: 'cabin', x: 0, z: 6, w: 10, d: 8, h: 3.6, door: 2, color: '#a46841', roof: '#365354' },
+  { id: 'store', x: -18, z: 6, w: 9, d: 9, h: 4, door: 4, color: '#9f4730', roof: '#41494a' },
+  { id: 'glass', x: 14, z: 14, w: 8, d: 8, h: 2.8, door: 2, color: '#647969', roof: '#a5ccc0' },
+  { id: 'coop', x: 25, z: 12, w: 6, d: 5, h: 2.55, door: 1.7, color: '#c58a47', roof: '#873f30' },
+]
+
+export type Kind =
+  | 'wall'
+  | 'post'
+  | 'lamp'
+  | 'fence'
+  | 'pine'
+  | 'bench'
+  | 'bed'
+  | 'table'
+  | 'counter'
+  | 'crate'
+  | 'nest'
+  | 'stall'
+  | 'sign'
+  | 'plot'
+  | 'trough'
+  | 'stone'
+  | 'rope'
+  | 'planter'
+export type Body = Point & {
+  id: string
+  kind: Kind
+  w: number
+  d: number
+  h: number
+  label?: string
+  note?: string
+}
+export const bodies: Body[] = []
+function add(
+  kind: Kind,
+  id: string,
+  x: number,
+  z: number,
+  w: number,
+  d: number,
+  h: number,
+  label = '',
+  note = '',
+) {
+  bodies.push({ kind, id, x, z, w, d, h, label, note })
+}
+
+for (const { id, x, z, w, d, h, door } of buildings) {
+  add('wall', id + '-back', x, z + d / 2, w, 0.2, h)
+  for (const s of [-1, 1]) {
+    add('wall', id + '-side' + s, x + (s * w) / 2, z, 0.2, d, h)
+    add('wall', id + '-front' + s, x + (s * (w + door)) / 4, z - d / 2, (w - door) / 2, 0.2, h)
+  }
+}
+for (const s of [-1, 1]) {
+  for (const x of [2.1, 4.8]) add('post', 'porch' + s * x, x * s, -1.45, 0.22, 0.22, 3)
+  add('planter', 'flowerpot' + s, 3.61 * s, -1.14, 0.69, 0.69, 1.04)
+  add('fence', 'porch-side' + s, 4.8 * s, 0.22, 0.13, 3.3, 0.9)
+  add('fence', 'porch-front' + s, 3.45 * s, -1.45, 2.7, 0.14, 0.9)
+  add('rope', 'dock' + s, 1.35 * s, -15.35, 0.34, 6.65, 1)
+}
+add('lamp', 'porch-light', 1.26, -1.8, 0.38, 0.38, 1.72, 'Đèn hiên')
+add('lamp', 'dock-light', -1.35, -18.55, 0.35, 0.35, 1.56, 'Đèn bến')
+add('lamp', 'trail-light', 1.7, -10.5, 0.38, 0.38, 1.72, 'Đèn lối mòn')
+add(
+  'table',
+  'tea',
+  -3.35,
+  0.32,
+  1.52,
+  0.85,
+  0.84,
+  'Bàn trà',
+  'Từ hiên nhìn thẳng ra bến, con đường đất ôm trọn vòng hồ.',
+)
+add('bed', 'bed', 3.35, 8.2, 2, 3, 1, 'Giường gỗ', 'Cửa sổ đầu giường đón nắng sớm.')
+add('table', 'kitchen', -3.65, 6, 1.4, 3, 0.95, 'Bàn bếp', 'Kệ bếp bằng gỗ thông, mặt bàn còn thơm mùi gỗ.')
+add('counter', 'bench', -18, 9.5, 4, 1, 2.64, 'Bàn dụng cụ', 'Cuốc để sửa đất, bình tưới để chăm luống rau.')
+for (const s of [-1, 1]) {
+  add('crate', 'crate' + s, -18 + s * 3, 6, 1.7, 3, 1.55, 'Thùng gỗ', 'Thùng thoáng khí để cất nông sản.')
+  add('nest', 'nest' + s, 25 + s * 1.9, 13, 1.5, 1.4, 1.22, 'Ổ rơm', 'Ổ lót rơm khô trong góc kín gió.')
+  add(
+    'trough',
+    'glass' + s,
+    14 + s * 2.3,
+    14,
+    1.8,
+    5,
+    0.58,
+    'Bồn nhà kính',
+    'Mái kính che mưa, hai dãy bồn đón nắng.',
+  )
+  add('fence', 'yard' + s, 25 + s * 5, 7.3, 0.16, 5.7, 1.03)
+  add('fence', 'yardEntry' + s, 25 + s * 3, 4.5, 4, 0.16, 1.03)
+  add('fence', 'yardBack' + s, 25 + s * 4, 9.5, 2, 0.16, 1.03)
+  add('fence', 'meadow' + s, -29 + s * 12, 25, 0.2, 22, 1.2)
+  add('fence', 'pasture' + s, -29 + s * 6.7, 14, 10.6, 0.2, 1.2)
+}
+add('fence', 'meadowBack', -29, 36, 24, 0.2, 1.2)
+add('trough', 'pond', 28, 7, 2.3, 0.92, 0.66, 'Máng nước', 'Sân nuôi riêng, cách xa bờ hồ.')
+add('trough', 'hay', -34, 20, 3, 1, 0.8, 'Máng cỏ', 'Cỏ khô được giữ dưới vành gỗ.')
+add(
+  'stall',
+  'stall',
+  -10,
+  -2.35,
+  3.1,
+  1.6,
+  2.48,
+  'Quầy nông sản',
+  'Kho ở phía tây. Đi về phía đông để tới vườn rau.',
+)
+add('bench', 'north', 0, -68, 2.5, 0.8, 1.1, 'Ghế ven hồ', 'Bên kia mặt nước là hiên nhà.')
+add('bench', 'east', 21, -52, 2.5, 0.8, 1.1, 'Ghế rừng thông', 'Từ bờ đông có thể nhìn về dãy núi xa.')
+add('sign', 'garden', 9, -3, 1.6, 0.24, 1.65, 'Vườn rau', '24 ô đất ngoài trời. Nhà kính nằm sau vườn.')
+add('sign', 'barn', -25, 12, 1.7, 0.24, 1.65, 'Đồng cỏ', 'Đi qua cổng gỗ phía nam để vào bãi chăn.')
+add(
+  'sign',
+  'lake',
+  -2,
+  -10.5,
+  1.7,
+  0.24,
+  1.65,
+  'Bến câu',
+  'Từ đầu bến có hơn 25 m mặt nước trống hướng thẳng ra hồ.',
+)
+for (let row = 0; row < 4; row++)
+  for (let col = 0; col < 6; col++) {
+    const n = row * 6 + col + 1
+    add(
+      'plot',
+      'plot-' + n,
+      14 + (col - 2.5) * 1.46 + (col < 3 ? -0.72 : 0.72),
+      -2 + row * 1.85,
+      1.38,
+      1.46,
+      0.12,
+      'Ô đất ' + String(n).padStart(2, '0'),
+      'Đất trống',
+    )
+  }
+
+const random = generator(249)
+function grove(x: number, z: number, size: number) {
+  const w = size * 0.042
+  add('pine', 'tree-' + bodies.length, x, z, w, w, size)
+}
+for (let i = 0; i < 520; i++) {
+  const x = random() * 150 - 75,
+    z = random() * 150 - 75
+  if (
+    bank(x, z) < 8 ||
+    (Math.abs(x) < 35 && z < 22 && z > -19) ||
+    (x < 0 && x > -46 && z > 0 && z < 41) ||
+    (Math.abs(x) < 6 && z < -60)
+  )
+    continue
+  grove(x, z, 6 + random() * 11)
+}
+for (const [x, z] of [
+  [-6, -7],
+  [7, -9],
+  [8, 2],
+  [20, -7],
+  [-14, -8],
+  [-12, 3],
+  [21, 15],
+  [-5, 12],
+  [5, 11],
+  [30, 0],
+]) {
+  grove(x!, z!, 9 + random() * 5)
+}
+for (let i = 0; i < 145; i++) {
+  const [x, z] = lakeside(random() * Math.PI * 2, random() * 1.65 + 0.25)
+  if (Math.abs(x) < 3 && z > -30) continue
+  const w = 0.32 + random() * 1.35
+  add('stone', 'rock-' + i, x, z, w, w * 0.83, w * (0.32 + random() * 0.23))
+}

@@ -1,0 +1,148 @@
+import {
+  BoxGeometry,
+  CanvasTexture,
+  Color,
+  CylinderGeometry,
+  DodecahedronGeometry,
+  DoubleSide,
+  IcosahedronGeometry,
+  Group,
+  InstancedMesh,
+  MeshStandardMaterial,
+  Object3D,
+  PlaneGeometry,
+  RepeatWrapping,
+  SRGBColorSpace,
+  type BufferGeometry,
+  type Material,
+  type Matrix4,
+} from 'three'
+import { generator } from '../world/layout'
+import { pineTexture } from './shore'
+
+function wood() {
+  const random = generator(547)
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = 512
+  const ctx = canvas.getContext('2d')!
+  ctx.fillStyle = '#b07c55'
+  ctx.fillRect(0, 0, 1024, 512)
+  for (let i = 0; i < 8500; i++) {
+    const x = random() * 1260 - 236,
+      y = random() * 512
+    ctx.strokeStyle = random() > 0.45 ? '#512b1b45' : '#ffe7ac38'
+    ctx.lineWidth = random() * 2
+    ctx.beginPath()
+    ctx.moveTo(x, y)
+    ctx.quadraticCurveTo(x + 72, y + random() * 9, x + random() * 290, y + random() * 4)
+    ctx.stroke()
+  }
+  const texture = new CanvasTexture(canvas)
+  texture.wrapS = texture.wrapT = RepeatWrapping
+  texture.colorSpace = SRGBColorSpace
+  texture.anisotropy = 4
+  return texture
+}
+
+function soil() {
+  const rand = generator(420)
+  const tile = document.createElement('canvas')
+  tile.width = tile.height = 512
+  const c = tile.getContext('2d')!
+  c.fillStyle = '#67412a'
+  c.fillRect(0, 0, 512, 512)
+  for (let i = 0; i < 32000; i++) {
+    const x = rand() * 512,
+      y = rand() * 512,
+      size = 1 + rand() ** 4 * 8
+    c.fillStyle = rand() > 0.47 ? '#23130d77' : '#a16a3a77'
+    c.beginPath()
+    c.ellipse(x, y, size, size * (0.43 + rand() * 0.6), rand() * 3, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = '#f1bb7445'
+    c.fillRect(x - size * 0.5, y - size * 0.65, size, 1)
+  }
+  const map = new CanvasTexture(tile)
+  map.colorSpace = SRGBColorSpace
+  map.anisotropy = 4
+  return map
+}
+
+type Instance = { matrix: Matrix4; color: Color }
+type Shape = 'soil' | 'plank' | 'box' | 'log' | 'pot' | 'rock' | 'bush' | 'pine' | 'pane' | 'bloom' | 'blade'
+
+export class Batch {
+  group = new Group()
+  private paint = new Object3D()
+  private buckets = new Map<Shape, Instance[]>()
+  random = generator(583)
+  grain = wood()
+
+  put(
+    shape: Shape,
+    color: string,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    tint = 1,
+  ) {
+    this.paint.position.set(x, y, z)
+    this.paint.scale.set(w, h, d)
+    this.paint.rotation.set(rx, ry, rz, 'YXZ')
+    this.paint.updateMatrix()
+    if (!this.buckets.has(shape)) this.buckets.set(shape, [])
+    this.buckets
+      .get(shape)!
+      .push({ matrix: this.paint.matrix.clone(), color: new Color(color).multiplyScalar(tint) })
+  }
+
+  board(color: string, x: number, y: number, z: number, w: number, h: number, d: number, rz = 0, ry = 0) {
+    this.put('plank', color, x, y, z, w, h, d, 0, ry, rz, 0.83 + this.random() * 0.26)
+  }
+
+  finish() {
+    const matte = new MeshStandardMaterial({ roughness: 0.87 })
+    const timber = new MeshStandardMaterial({ map: this.grain, roughness: 0.72 })
+    const needles = new MeshStandardMaterial({ map: pineTexture(), alphaTest: 0.48, side: DoubleSide })
+    const glass = new MeshStandardMaterial({
+      transparent: true,
+      opacity: 0.23,
+      roughness: 0.23,
+      depthWrite: false,
+      side: DoubleSide,
+    })
+    const earth = soil()
+    const geometry: Record<Shape, [BufferGeometry, Material]> = {
+      soil: [new BoxGeometry(), new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: 0.012 })],
+      plank: [new BoxGeometry(), timber],
+      box: [new BoxGeometry(), matte],
+      log: [new CylinderGeometry(0.46, 0.5, 1, 9), timber],
+      pot: [new CylinderGeometry(0.5, 0.35, 1, 12), matte],
+      rock: [new DodecahedronGeometry(0.56), matte],
+      bush: [new IcosahedronGeometry(0.55), matte],
+      pine: [new PlaneGeometry(), needles],
+      pane: [new BoxGeometry(), glass],
+      bloom: [new IcosahedronGeometry(0.6), matte],
+      blade: [new CylinderGeometry(0, 0.5, 1, 3, 1, true), matte],
+    }
+    for (const [shape, items] of this.buckets) {
+      const [geo, mat] = geometry[shape]
+      const mesh = new InstancedMesh(geo, mat, items.length)
+      for (const [i, item] of items.entries()) {
+        mesh.setMatrixAt(i, item.matrix)
+        mesh.setColorAt(i, item.color)
+      }
+      mesh.castShadow = !['pane', 'blade', 'bloom'].includes(shape)
+      mesh.receiveShadow = shape !== 'pane' && shape !== 'pine'
+      this.group.add(mesh)
+    }
+    return this.group
+  }
+}

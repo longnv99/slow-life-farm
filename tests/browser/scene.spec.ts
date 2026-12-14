@@ -23,13 +23,21 @@ for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768
     test.use({ viewport: { width, height }, hasTouch: width <= 844, isMobile: width <= 844 })
     test('renders WebGL2 without overflow', async ({ page, browser }, info) => {
       const errors = await openLake(page)
-      const elements = await page.locator('header, footer, nav, .stick:visible, canvas').evaluateAll(nodes =>
+      const elements = await page.locator('header, footer, nav, .stick:visible, .actions:visible, .place, footer button, canvas').evaluateAll(nodes =>
         nodes.map(n => n.getBoundingClientRect().toJSON()))
       for (const rect of elements) {
         expect(rect.left).toBeGreaterThanOrEqual(0)
         expect(rect.top).toBeGreaterThanOrEqual(0)
         expect(rect.bottom).toBeLessThanOrEqual(height)
         expect(rect.right).toBeLessThanOrEqual(width)
+      }
+      if(width<=844) {
+        const overlaps = await page.evaluate(()=>{
+          const bounds = ['.stick','footer','.actions'].map(css=>document.querySelector(css)!.getBoundingClientRect())
+          return bounds.some((a,i)=>bounds.some((b,j)=>i!==j && a.bottom>b.top && b.bottom>a.top &&
+            a.right>b.left && b.right>a.left))
+        })
+        expect(overlaps).toBe(false)
       }
       const name = info.project.name
       const prefix = name === 'chromium' ? '' : name + '-'
@@ -39,7 +47,7 @@ for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768
         return extension ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)
       })
       if (width === 1366) console.log(name, browser.version(), gpu)
-      await page.screenshot({ path: `docs/evidence/00/${prefix}${width}x${height}.png` })
+      await page.screenshot({ path: `docs/evidence/01/${prefix}${width}x${height}.png` })
       expect(errors).toEqual([])
     })
   })
@@ -112,6 +120,59 @@ test.describe('touch controls', () => {
     expect(await view(page)).toEqual(stopped)
     await page.getByRole('button', { name: 'Đặt lại góc nhìn' }).tap()
     await expect.poll(() => view(page)).toEqual(initial)
+    expect(errors).toEqual([])
+  })
+})
+
+test('desktop movement with hotbar, targeted light, mouse click and cancel',async({page})=>{
+  const errors=await openLake(page)
+  await page.keyboard.press('4')
+  await expect(page.getByRole('button',{name:'Bình tưới'})).toHaveAttribute('aria-pressed','true')
+  await page.mouse.move(430,300)
+  await page.mouse.down()
+  await page.mouse.move(634,300)
+  await page.mouse.up()
+  await expect(page.locator('.feedback')).toContainText('Tắt · Đèn hiên')
+  await page.keyboard.press('e')
+  await expect(page.locator('.feedback')).toContainText('Thắp · Đèn hiên')
+  await page.mouse.click(520,300)
+  await expect(page.locator('.feedback')).toContainText('Tắt · Đèn hiên')
+  await page.mouse.click(520,300,{button:'right'})
+  await expect(page.getByRole('button',{name:'Bàn tay'})).toHaveAttribute('aria-pressed','true')
+  await page.keyboard.press('h')
+  await expect(page.locator('footer')).toBeHidden()
+  await page.getByRole('button',{name:'Hiện giao diện'}).click()
+  await expect(page.locator('footer')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test.describe('touch action',()=>{
+  test.use({ viewport: {width:667,height:375},isMobile:true,hasTouch:true })
+  test('select tool, aim, move and act with three pointers',async({page})=>{
+    const errors=await openLake(page)
+    const cdp=await page.context().newCDPSession(page)
+    await page.getByRole('button',{name:'Cần câu'}).tap()
+    await expect(page.getByRole('button',{name:'Cần câu'})).toHaveAttribute('aria-pressed','true')
+    const stick=(await page.locator('.stick').boundingBox())!
+    const hand=(await page.locator('.action').boundingBox())!
+    const left={id:1,x:stick.x+56,y:stick.y+55}
+    const right={id:2,x:280,y:145}
+    const action={id:3,x:hand.x+32,y:hand.y+32}
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[left,right]})
+    right.x+=204
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[left,right]})
+    await expect(page.locator('.feedback')).toContainText('Tắt · Đèn hiên')
+    const start=await view(page)
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[left,right,action]})
+    await expect(page.locator('.feedback')).toContainText('Thắp · Đèn hiên')
+    await expect.poll(async()=>(await view(page))[14]).toBeGreaterThan(start[14]!)
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]})
+    await frames(page)
+    const end=await view(page)
+    await frames(page)
+    expect(await view(page)).toEqual(end)
+    await page.getByRole('button',{name:'Bỏ dụng cụ'}).tap()
+    await expect(page.getByRole('button',{name:'Bàn tay'})).toHaveAttribute('aria-pressed','true')
     expect(errors).toEqual([])
   })
 })
