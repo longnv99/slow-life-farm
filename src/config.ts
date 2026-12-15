@@ -8,6 +8,8 @@ export const timing = {
 export const preview = {
   dragRadiansPerPixel: 0.003,
   stickRadius: 40,
+  shortRadius: 28,
+  jumpBufferMs: 100,
   dpr: { low: 1, medium: 1.5, high: 2 },
 } as const
 

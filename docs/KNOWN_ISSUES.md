@@ -1,5 +1,13 @@
 # Known issues
 
+## 06A · PA-03 · 15/12/2026
+
+- **PA03-01 · Đã sửa trong phạm vi tự động, P01–04.** [Bản gốc](evidence/06A/PA-03/baseline.txt) mất W nếu nhấn và nhả giữa hai mẫu lúc kéo chuột. Hủy một pointer đang dùng công cụ cũng xóa phím không liên quan. Giữ cạnh nhấn một tick và hủy đúng nguồn. [Đo WASD](evidence/06A/PA-03/latest/controls.json) đạt 40/40, p95 17,2 ms. Giữ [PA-03a](../phases/06a-player.md) trong hồi quy.
+- **PA03-02 · Đã giảm chờ lần đầu.** [Đối chứng](evidence/06A/PA-03/README.md) phát hiện mở AudioContext ngay trong input và liên kết muộn shader đàn. Chuẩn bị sớm cả hai khi được hỗ trợ. Trình duyệt chặn tạo context trước thao tác hoặc không hỗ trợ biên dịch song song có thể vẫn chờ. Không tự phát âm thanh. Chưa nghe thử trên thiết bị đích.
+- **PA03-03 · Đã sửa bố trí.** Trên màn hình 667×375, nhãn chạy, gợi ý ô và nút Dừng có thể đè điều hướng hoặc dụng cụ. [Chạy](evidence/06A/PA-03/after/run.png) và [tưới](evidence/06A/PA-03/after/water.png) sau chỉnh. Tách thời điểm chụp khỏi lần kiểm độ ẩm trước dừng. Giữ điều kiện không tưới thêm.
+- **PA02-01 · OPEN, cao.** [Vuốt 60 Hz giả lập](evidence/06A/PA-03/latest/touch60.json) p95 51,9 ms, vượt 33,33 ms. Chưa xác minh Android/iOS thật, thao tác lâu, tổ hợp phím vật lý, độ mỏi và chóng mặt.
+- **K11-03 / P06-02 · OPEN.** [Lặp xoay](evidence/06A/PA-03/latest/turns.json) có hai lần xoay đầu vượt 100 ms trong ba lượt, không lặp ở 27 lần kế. Tuyến 60 giây vẫn có khung dài khi xoay đầu và chọn cần. Chưa xác định chi phí còn lại ở trình duyệt, driver hay GPU. Không kết luận đạt QA-01.
+
 ## Tải cảnh sau PA-02 · 15/12/2026
 
 - **K11-01 · CLOSED trên hai cấu hình thử.** [Desktop](evidence/06A/initial-load/save.txt) sau reload gắn canvas ở 397 ms, khung 3D 1.921 ms, put 3.949 ms, commit 3.954 ms, revision 40 → 41. [Touch giả lập](evidence/06A/initial-load/retry.txt) lần lượt 424, 3.082, 5.112, 5.129 ms, revision 36 → 37. Cả hai tăng activeSeconds thêm 2, giữ hai trứng, tên, gắn bó và sản phẩm. Đạt nguyên kiểm tra 10 giây. Lịch lưu không đổi. Trước sửa, thời gian dựng cảnh chiếm hết cửa sổ chờ trước khi mô phỏng chạy đủ để ghi. Không thấy mất dữ liệu.

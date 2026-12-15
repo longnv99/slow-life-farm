@@ -3,7 +3,7 @@ A little farm. A quiet lake. A slower life.
 
 **Development Kit 1.1** · [Bàn giao](PROJECT_HANDOVER.md) · [Audit 15 nhóm](docs/PROJECT_AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Nghiệm thu](docs/ACCEPTANCE.md) · [Tiến độ](docs/PROGRESS.md)
 
-Mốc hiện hành là alpha sau 06. Game chạy local-first trên WebGL2, không tài khoản, backend riêng hay cloud save. Các phần bên dưới giới thiệu lần lượt theo phase, giới hạn mới nhất ở 06. Phase 06A, 06B và 07–12 đang trong kế hoạch. Phiên bản 1.1 là phiên bản tài liệu.
+Mốc hiện hành là alpha sau 06. Game chạy local-first trên WebGL2, không tài khoản, backend riêng hay cloud save. Phase 06A đang thực hiện đến PA-03. Phiên bản 1.1 là phiên bản tài liệu.
 
 Game mô phỏng nông trại 3D góc nhìn thứ nhất trên web, khởi đầu greenfield với React, TypeScript, Vite, Three.js và R3F. Không yêu cầu mã nguồn hoặc dữ liệu Fishing Retreat.
 ## Chạy tại máy
@@ -13,7 +13,8 @@ Dùng Node 22.14 và npm 11 như môi trường kiểm thử. Cần WebGL 2. Ch�
 Phase 01 mở bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, rẽ trái tới quầy và kho, rẽ phải tới vườn, nhà kính và sân gà. Đường mòn quanh hồ đi được cả hai chiều.
 
 - Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Phím 1–6 chọn dụng cụ, chuột phải về tay trống.
-- Trên màn hình cảm ứng dùng cần trái, vuốt để nhìn, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
+- Trên màn hình cảm ứng dùng cần trái, vuốt để nhìn, giữ **Chạy** để tăng tốc, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
+- Trong **Tạm dừng**, chỉnh riêng độ nhạy chuột và vuốt, đổi bên cần và cụm nút, rút ngắn hành trình cần hoặc chọn **Đổi phím**. Esc hủy đổi phím. Phím X cũng hủy thao tác. Khi chọn bật/tắt cho chạy hoặc tưới và thu, nhấn một lần để bắt đầu, nhấn lần nữa để dừng. Khi câu vẫn giữ và thả trực tiếp.
 - H hoặc nút mắt ẩn/hiện giao diện. Mũi tên vòng đưa người chơi về hiên. Esc mở tạm dừng. Game tự dừng khi mất focus.
 - Trong **Tạm dừng**, chỉnh độ nhạy và góc nhìn dọc 65–90° (mặc định 70°). Có thể bật mở rộng thêm tối đa 2° khi chạy. **Giảm rung** giữ nguyên góc mở khi chạy, tắt nhịp bước và độ lắc của camera, nhịp thở ở tay cầm cần, độ nảy khi đáp và rung khi cá cắn. Hỗ trợ câu hoạt động độc lập.
 - Có thể bật/tắt đèn và xem thông tin. Từ 05 đã mở giao dịch tại quầy.
@@ -80,7 +81,7 @@ Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy l
 ## Quy trình theo phase
 
 1. Đọc [AGENTS](AGENTS.md), [PROGRESS](docs/PROGRESS.md), [bàn giao](PROJECT_HANDOVER.md) và đúng file được giao trong [danh mục](docs/ROADMAP.md). Xác minh gate trước, baseline và thay đổi cục bộ.
-2. Dùng prompt trong file phase. Tiếp theo dự kiến là [06A](phases/06a-player.md) sau khi được giao. Không tự chạy phase khác.
+2. Dùng prompt trong file phase. Xem [06A](phases/06a-player.md) và chờ giao bước tiếp theo. Không tự chạy phase khác.
 3. Kiểm [QA chung](docs/QUALITY_ASSURANCE.md), [ngân sách](docs/PERFORMANCE_BUDGET.md) và bằng chứng theo AC. Cập nhật hồ sơ và dừng.
 
 ## Đọc theo nhu cầu

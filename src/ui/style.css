@@ -111,10 +111,16 @@ dialog button, .fallback button { width: 100%; background: #254e40; color: white
   }
   .actions button { touch-action:none }
   .actions .action {
-    grid-column:2; grid-row:1 / 3; width:66px;height:66px;
+    grid-column:2; grid-row:2 / 4; width:66px;height:66px;
     background:#f8e8c2; color:#334f43;
   }
   .action svg { width: 30px }
+  .actions .run { grid-area:1 / 2; width:66px; font-size:14px; font-weight:600 }
+  .actions .run[aria-pressed=true] { background:#fae9c0; color:#234333; outline:2px solid white }
+  .actions button:nth-child(2) { grid-area:2 / 1 }
+  .actions button:nth-child(3) { grid-area:3 / 1 }
+  .swapped .actions { right:auto; left:max(env(safe-area-inset-left),5vw); direction:rtl }
+  .swapped .stick { left:auto; right:max(env(safe-area-inset-right),6vw) }
 }
 @media (max-width: 850px), (max-height: 500px) {
   header { gap: 8px }
@@ -197,7 +203,7 @@ button:disabled { opacity:.55; cursor:default }
   background:white; border-radius:4px; box-shadow:0 0 0 1px #102d29 }
 .risk { position:absolute; bottom:0; left:0; height:5px; background:#ff9563 }
 main:has(.line-hud) :is(header,.place), .hidden .line-hud,
-.angling :is(.stick,.actions button[aria-label=Nhảy]) { display:none }
+.angling :is(.stick,.actions button[aria-label=Nhảy],.run) { display:none }
 .book { width:min(610px,95vw) }
 .book h2 { margin-bottom:4px }
 .journal { display:grid; grid-template-columns:1fr 1fr; gap:10px }
@@ -259,4 +265,36 @@ main:has(.line-hud:is([data-phase=Waiting],[data-phase=Casting])) .action { visi
   .supplies { width:96vw }
   .choosing { top:48%; bottom:auto }
   main:has(.supplies) :is(.stick,.actions) { bottom:230px }
+}
+.controls { margin-bottom:18px }
+.controls p { font-size:14px; text-align:left }
+.switches,.bindings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+.controls button { margin-top:0; border-radius:13px; min-height:46px; height:auto; padding:6px; font-size:14px }
+.controls button[aria-pressed=true] { color:#234333; background:#fae9c0; border-color:#bc9b78 }
+.controls details { margin:8px 0 }
+.controls summary { padding:12px; cursor:pointer; font-weight:600 }
+.bindings button { justify-content:space-between; gap:4px }
+.bindings kbd,.feedback kbd { width:auto; min-width:22px; padding:0 4px }
+.bindings [role=alert],.settings-error { color:#902724; font-weight:600 }
+.settings-error { position:sticky; bottom:0; background:#fff4dc; padding:10px; border-radius:12px }
+.stop-tool { position:absolute; top:16%; left:50%; transform:translateX(-50%); width:auto; padding:0 16px; touch-action:none }
+@media(min-width:640px) and (max-width:850px) {
+  .place { left:calc(50% - 55px); max-width:calc(93vw - 472px); padding:6px 10px; line-height:1.15; text-align:center }
+  main:has(.inspector) .place { display:none }
+  .farming { left:calc(50% - 55px); width:calc(93vw - 472px) }
+  .farming span { max-width:100% }
+}
+@media(max-width:639px) {
+  .stop-tool { top:22% }
+  main:has(.stop-tool) .place { display:none }
+}
+@media (any-pointer:coarse) {
+  .stop-tool {
+    top:auto; bottom:calc(max(env(safe-area-inset-bottom),8vh) + 124px);
+    left:max(env(safe-area-inset-left),6vw); width:112px; transform:none; padding:0 6px;
+  }
+  .swapped .stop-tool { left:auto; right:max(env(safe-area-inset-right),6vw) }
+}
+@media (any-pointer:coarse) and (max-width:639px) {
+  .stop-tool { bottom:calc(max(140px,env(safe-area-inset-bottom) + 130px) + 124px) }
 }

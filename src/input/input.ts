@@ -1,7 +1,9 @@
 import type { CropId } from '../farm/config'
+import { preview, timing } from '../config'
+import { actions, defaultControls, normalizeKey, type Action } from './controls'
 
 export type Supply = CropId | 'fertilizer'
-export type Command = 'act' | 'cancel' | number | { supply: Supply }
+export type Command = 'act' | 'cancel' | 'stopTool' | number | { supply: Supply }
 
 export type InputFrame = {
   jump: boolean
@@ -13,103 +15,166 @@ export type InputFrame = {
   lookY: number
 }
 
-export const movementKeys = [
-  'KeyA',
-  'KeyD',
-  'KeyW',
-  'KeyS',
-  'ShiftLeft',
-  'ShiftRight',
-  'Space',
-  'KeyE',
-  'Digit1',
-  'Digit2',
-  'Digit3',
-  'Digit4',
-  'Digit5',
-  'Digit6',
-]
-
 export class Input {
+  controls = defaultControls
+  sensitivity = 1
   stopMotion = false
   canPour = false
   rod = false
   interrupted = false
-  abortHold(id: number) {
-    if (this.holds.has(id)) {
-      this.clear()
-      this.interrupted = true
-    }
-  }
   private holds = new Set<number>()
-  get holding() {
-    return this.keys.has('KeyE') || this.holds.size > 0
-  }
-
-  hold(id: number, active: boolean) {
-    if (active) {
-      this.holds.add(id)
-      this.send('act')
-    } else this.holds.delete(id)
-  }
   private keys = new Set<string>()
+  private pressed = new Set<Action>()
+  private runPointers = new Set<number>()
+  private toggled = false
   private stickX = 0
   private stickY = 0
   private dx = 0
   private dy = 0
-
-  private commands: Command[] = []
+  private commands: { command: Command; owner?: number }[] = []
   private jumping = false
+  private jumpTicks = 0
+  private jumpUntil = 0
+  private locked = false
+  onLock?: () => void
+  onRun?: (running: boolean) => void
+
+  action(code: string) {
+    const key = normalizeKey(code)
+    return actions.find(a => this.controls.bindings[a] === key)
+  }
+
+  private down(action: Action) {
+    const code = this.controls.bindings[action]
+    return this.keys.has(code) || (code === 'ShiftLeft' && this.keys.has('ShiftRight'))
+  }
+
+  get holding() {
+    return this.down('act') || this.holds.size > 0
+  }
+
+  get walkingKeys() {
+    return this.down('forward') || this.down('back') || this.down('left') || this.down('right')
+  }
+
+  get running() {
+    return this.controls.toggleRun ? this.toggled : this.down('run') || this.runPointers.size > 0
+  }
+
+  run(id: number, down: boolean, cancelled = false) {
+    if (this.locked || this.runPointers.has(id) === down) return
+    if (down) {
+      this.runPointers.add(id)
+      if (this.controls.toggleRun) this.toggled = !this.toggled
+    } else {
+      this.runPointers.delete(id)
+      if (cancelled) this.toggled = false
+    }
+    this.onRun?.(this.running)
+  }
+
+  abortHold(id: number) {
+    if (!this.holds.delete(id)) return
+    this.commands = this.commands.filter(c => c.owner !== id)
+    if (!this.holding) this.interrupted = true
+  }
+
+  hold(id: number, active: boolean) {
+    if (active && !this.holds.has(id)) {
+      this.holds.add(id)
+      this.commands.push({ command: 'act', owner: id })
+    } else if (!active) this.holds.delete(id)
+  }
 
   send(command: Command) {
     if (command === 'cancel') this.commands.length = 0
-    this.commands.push(command)
+    if (command !== 'act') this.jumpTicks = 0
+    this.commands.push({ command })
   }
 
-  jump() {
+  jump(now = performance.now()) {
+    if (this.locked) return
     this.jumping = true
+    this.jumpUntil = now + preview.jumpBufferMs
   }
 
   key(code: string, down: boolean) {
-    if (down && !this.keys.has(code)) {
-      if (code === 'Space') this.jump()
-      if (code === 'KeyE') this.send('act')
-      if (code.startsWith('Digit')) this.send(Number(code.slice(-1)) - 1)
-    }
+    const action = this.action(code)
+    if (!action || this.keys.has(code) === down) return
+    const first = down && !this.down(action)
+    const motion = action === 'forward' || action === 'back' || action === 'left' || action === 'right'
+    if (this.locked && (motion || action === 'run' || action === 'jump')) return
     if (down) this.keys.add(code)
     else this.keys.delete(code)
+    if (action === 'run') {
+      if (first && this.controls.toggleRun) this.toggled = !this.toggled
+      this.onRun?.(this.running)
+    }
+    if (!first) return
+    // Preserve a short down/up between ticks without extending a sampled hold.
+    if (motion || action === 'run') this.pressed.add(action)
+    if (action === 'jump') this.jump()
+    if (action === 'act' || action === 'cancel') this.send(action)
+    if (action.startsWith('slot')) this.send(Number(action.slice(-1)) - 1)
   }
 
   stick(right: number, forward: number) {
+    if (this.locked) return
     this.stickX = right
     this.stickY = forward
   }
 
-  look(dx: number, dy: number) {
-    this.dx += dx
-    this.dy += dy
+  look(dx: number, dy: number, touch = false) {
+    const factor = touch ? this.controls.touchSensitivity : this.sensitivity
+    this.dx += dx * factor
+    this.dy += dy * factor
   }
 
-  // A display frame can arrive before the next simulation tick. Only sample() consumes input.
   get lookX() { return this.dx }
   get lookY() { return this.dy }
 
-  sample(): InputFrame {
-    const right = this.stickX + Number(this.keys.has('KeyD')) - Number(this.keys.has('KeyA'))
-    const forward = this.stickY + Number(this.keys.has('KeyW')) - Number(this.keys.has('KeyS'))
+  private axis(action: Action) {
+    return Number(this.down(action) || this.pressed.has(action))
+  }
+
+  sample(grounded = true, descending = false, now = performance.now()): InputFrame {
+    const right = this.stickX + this.axis('right') - this.axis('left')
+    const forward = this.stickY + this.axis('forward') - this.axis('back')
     const norm = Math.max(1, Math.hypot(right, forward))
+    if (this.jumping && descending && !grounded && now <= this.jumpUntil) {
+      this.jumpTicks = Math.ceil(timing.hz * preview.jumpBufferMs / 1000)
+    }
     const frame = {
-      jump: this.jumping,
-      command: this.commands.shift(),
-      run: this.keys.has('ShiftLeft') || this.keys.has('ShiftRight'),
+      jump: grounded && (this.jumping || (this.jumpTicks > 0 && now <= this.jumpUntil)),
+      command: this.commands.shift()?.command,
+      run: this.running || (!this.controls.toggleRun && this.pressed.has('run')),
       right: right / norm,
       forward: forward / norm,
       lookX: this.dx,
       lookY: this.dy,
     }
+    if (grounded) this.jumpTicks = 0
+    else if (this.jumpTicks) this.jumpTicks--
+    this.pressed.clear()
     this.dx = this.dy = 0
     this.jumping = false
     return frame
+  }
+
+  private clearMotion() {
+    this.jumping = this.toggled = false
+    this.jumpTicks = this.stickX = this.stickY = 0
+    this.pressed.clear()
+    this.runPointers.clear()
+    for (const code of this.keys) if (this.action(code) !== 'act') this.keys.delete(code)
+    this.onRun?.(false)
+  }
+
+  setLocked(locked: boolean) {
+    if (this.locked === locked) return
+    this.locked = locked
+    this.clearMotion()
+    this.onLock?.()
   }
 
   clear() {
@@ -117,9 +182,8 @@ export class Input {
     this.holds.clear()
     this.canPour = false
     this.commands.length = 0
-    this.jumping = false
     this.keys.clear()
-    this.stick(0, 0)
+    this.clearMotion()
     this.dx = this.dy = 0
   }
 }

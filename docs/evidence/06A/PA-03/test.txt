@@ -1,0 +1,11 @@
+> slow-life-farm@0.0.1 test
+> vitest run
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+
+ Test Files  14 passed (14)
+      Tests  172 passed (172)
+   Start at  15:18:31
+   Duration  4.32s (transform 2.62s, setup 0ms, import 5.09s, tests 7.94s, environment 4ms)

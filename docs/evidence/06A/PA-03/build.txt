@@ -1,0 +1,14 @@
+> slow-life-farm@0.0.1 build
+> vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 80 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:   0.34 kB
+dist/assets/index-C_GJiYPv.css   16.19 kB │ gzip:   4.69 kB
+dist/assets/index-B_9RPSxd.js   327.39 kB │ gzip: 108.11 kB
+dist/assets/Lake-DsCKoUVp.js    993.12 kB │ gzip: 272.50 kB
+
+✓ built in 645ms

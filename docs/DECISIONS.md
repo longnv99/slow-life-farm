@@ -91,3 +91,10 @@ Quyết định triển khai trong phạm vi được giao. Giá chưa quy đị
 
 - D52. Dùng chung ba texture cùng seed trong một cảnh. Không cache toàn cục. Với canvas nhiều nét, ưu tiên raster trên CPU khi trình duyệt hỗ trợ. Giữ nguyên thuật toán, bộ lọc, vật liệu, bóng và phản chiếu. [Đo từng thay đổi](evidence/06A/initial-load/README.md).
 - D53. Ưu tiên biên dịch shader cảnh tĩnh cho hai đích vẽ khi có hỗ trợ song song. Giữ import động Lake và đường đọc save hiện có. Chỉ gắn điều khiển, HUD và cho phép chạy mô phỏng sau khi khôi phục phiên và vẽ khung chính, không dựa vào sự kiện tải trang hoặc sự tồn tại của canvas.
+
+## 15/12/2026 · PA-03
+
+- D54. Giữ cạnh nhấn hướng và chạy đến mẫu kế tiếp song song với trạng thái giữ phím. Xóa ngay sau khi lấy mẫu. Khi đáp chỉ cho nhảy lại nếu có lần nhấn mới lúc đi xuống, còn trong tối đa 100 ms và sáu bước mô phỏng. Tách hủy theo pointer. Giữ nguyên gia tốc, hãm và giới hạn tick của PA-01, góc ngắm của PA-02 và các khóa câu.
+- D55. Settings v1 bổ sung nhóm tùy chọn `controls`. Đọc độ nhạy v1 cho cả hai thiết bị khi thiếu nhóm. Kiểm trùng theo mã phím vật lý, hai Shift dùng chung một lệnh. Esc luôn dành cho hộp thoại. Ghi thành công mới áp dụng thay đổi. Mặc định giữ để chạy, tưới, vắt sữa hoặc xén len. Bật/tắt là tùy chọn riêng cho chạy và nhóm thao tác nông trại. Chọn đổi bên hai cụm và hai hành trình cần 40/28 px để giữ khoảng trống cho thanh dụng cụ. Chờ playtest các trị số này.
+- D56. [Chẩn đoán xoay camera](evidence/06A/PA-03/README.md) thấy chương trình đàn và bóng tiếp xúc được liên kết muộn. Mở rộng D53 cho nhóm này ở cả hai đích khi hỗ trợ biên dịch song song. Giữ kiểm tra lỗi WebGL, chi tiết cảnh, chất lượng bóng và thời điểm mở HUD.
+- D57. [Đo xen kẽ](evidence/06A/PA-03/turns.json) thấy tạo AudioContext ngay trong handler đầu chặn luồng chính 93,5–220,3 ms. Chuẩn bị một context im lặng khi tải, tạm ngưng nếu đã chạy. Chỉ nối vào hệ âm thanh, tạo dữ liệu âm và mở phát sau thao tác. Nếu trình duyệt từ chối khởi tạo sớm, thử lại khi có thao tác. Đóng context khi tháo App. Giữ mute, pause và nội dung âm hiện có.

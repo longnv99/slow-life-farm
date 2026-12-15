@@ -1,0 +1,107 @@
+Running 22 tests using 1 worker
+
+160.0.8195.19 {
+  medianDraws: 35,
+  maxDraws: 52,
+  oscillators: 39,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 600,
+  ms: 10016.199999999997,
+  fps: 59.880239520968516,
+  mean: 59.90295720932092,
+  longFrames100ms: 0,
+  maxFrameMs: 33.30000000000291,
+  p95: 16.700000000004366,
+  bytes: 383525
+}
+reload canvas attached 455
+reload held slow-life-farm:world 463
+reload first rendered frame 2598
+reload first read 42 42 185 2 [
+  [ 'Bơ', 0, 99.51666666666667, 99.7, 1, 1 ],
+  [ 'Mơ', 0, 99.46666666666667, 99.66666666666667, 0, 1 ],
+  [ 'Mè', 5, 99.35, 99.58333333333333, 1, 1 ]
+]
+reload write current 4669
+reload commit 4674
+reload current 43 187 2
+  ok  1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.3m)
+160.0.8195.19 {
+  medianDraws: 52,
+  maxDraws: 55,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 600,
+  ms: 10016.199999999997,
+  fps: 59.880239520968516,
+  mean: 59.90295720932092,
+  longFrames100ms: 0,
+  maxFrameMs: 33.30000000000291,
+  p95: 16.799999999995634,
+  bytes: 383525
+}
+reload canvas attached 404
+reload held slow-life-farm:world 406
+reload first rendered frame 3016
+reload first read 37 37 176 2 [
+  [ 'Bơ', 0, 99.56666666666666, 99.76666666666667, 1, 1 ],
+  [ 'Mơ', 0, 99.46666666666667, 99.68333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.46666666666667, 99.66666666666667, 1, 1 ]
+]
+reload write current 5068
+reload commit 5071
+reload current 38 178 2
+  ok  2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.1m)
+  ok  3 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (11.5s)
+  ok  4 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (6.3s)
+  ok  5 [chromium] › ..\..\tests\browser\controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look (5.7s)
+  ok  6 [chromium] › ..\..\tests\browser\controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload (10.7s)
+  x   7 [chromium] › ..\..\tests\browser\controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use (15.6s)
+  ok  8 [chromium] › ..\..\tests\browser\controls.spec.ts:143:3 › PA-03 hybrid › run, stick, swipe, independent capture loss, swap, jump and rotate (7.8s)
+  ok  9 [chromium] › ..\..\tests\browser\farm.spec.ts:223:3 › farm touch › touch tools and continuous watering over adjacent plots (14.3s)
+  ok 10 [chromium] › ..\..\tests\browser\fishing.spec.ts:257:1 › G06 switch, cancel, pause via journal, timeout and reload while casting (39.3s)
+  ok 11 [chromium] › ..\..\tests\browser\inventory.spec.ts:145:1 › SAVE-01 deposit while pending, reload and keep one fish (10.4s)
+  ok 12 [chromium] › ..\..\tests\browser\inventory.spec.ts:168:1 › SAVE-02 corrupted current preserved, exported and explicitly repaired from previous (7.0s)
+  ok 13 [chromium] › ..\..\tests\browser\inventory.spec.ts:195:1 › SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport (8.2s)
+  ok 14 [chromium] › ..\..\tests\browser\inventory.spec.ts:250:1 › SAVE-05 Web Locks blocks a second writer until the first closes (8.0s)
+  ok 15 [chromium] › ..\..\tests\browser\inventory.spec.ts:276:1 › SAVE-05 no Web Locks, stale revision cannot overwrite another client (2.6s)
+  ok 16 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (3.9s)
+  ok 17 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement (12.7s)
+  ok 18 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement (12.7s)
+  ok 19 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (5.7s)
+  ok 20 [chromium] › ..\..\tests\browser\scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both (2.7s)
+  ok 21 [chromium] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (2.9s)
+  ok 22 [chromium] › ..\..\tests\browser\scene.spec.ts:151:3 › touch action › select tool, aim, move and act with three pointers (3.4s)
+
+
+  1) [chromium] › ..\..\tests\browser\controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 81
+    Received:   99.966666666
+
+      137 |     await expect(page.locator('.stop-tool')).toHaveCount(0)
+      138 |     await page.waitForTimeout(1250)
+    > 139 |     expect(await moisture()).toBeLessThan(81)
+          |                              ^
+      140 |     expect(errors).toEqual([])
+      141 |   })
+      142 |
+        at E:\Documents\my_project\slow-life-farm\tests\browser\controls.spec.ts:139:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    final\controls-PA-03-hybrid-togg-18b9a-d-stops-without-another-use-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: final\controls-PA-03-hybrid-togg-18b9a-d-stops-without-another-use-chromium\error-context.md
+
+  1 failed
+    [chromium] › ..\..\tests\browser\controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use
+  21 passed (5.8m)

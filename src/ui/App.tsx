@@ -12,6 +12,8 @@ import { activate, Bag, Inspector, Supplies } from './Garden'
 import { Journal, LineHud, Result } from './Fishing'
 import { tools } from '../world/layout'
 import { Input } from '../input/input'
+import { keyName } from '../input/controls'
+import { ControlSettings } from './Controls'
 import { cameraMotion } from '../config'
 import { bindInput } from '../input/browser'
 import { loadSettings, saveSettings } from '../persistence/settings'
@@ -63,6 +65,11 @@ function Title() {
 export function App({ supported }: { supported: boolean }) {
   const [input] = useState(() => new Input())
   const [settings, setSettings] = useState(loadSettings)
+  const [running, setRunning] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
+  const { controls } = settings
+  const keys = controls.bindings
+  const toggled = controls.toggleUse
   const [paused, setPaused] = useState(false)
   const [journal, setJournal] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -75,6 +82,7 @@ export function App({ supported }: { supported: boolean }) {
     plotId: '',
     animal: -1,
     gathering: 0,
+    usingTool: false,
     activity: '',
     supply: 'lettuce',
   })
@@ -109,7 +117,9 @@ export function App({ supported }: { supported: boolean }) {
     if (session.status !== 'ready') return
     const next = { ...settings, ...change }
     next.available = saveSettings(next.sensitivity, next.assist, next.steady, settings.revision, next)
-    if (next.available) next.revision++
+    setSaveFailed(!next.available)
+    if (!next.available) return
+    next.revision++
     setSettings(next)
   }
   useEffect(() => {
@@ -137,6 +147,7 @@ export function App({ supported }: { supported: boolean }) {
   useEffect(() => {
     if (!supported) return
     void session.load(openWriter)
+    sound.prepare()
     const save = () => void session.flush()
     window.addEventListener('pagehide', save)
     const restorePage = (event: PageTransitionEvent) => {
@@ -144,10 +155,11 @@ export function App({ supported }: { supported: boolean }) {
     }
     window.addEventListener('pageshow', restorePage)
     return () => {
+      sound.dispose()
       window.removeEventListener('pagehide', save)
       window.removeEventListener('pageshow', restorePage)
     }
-  }, [session, supported])
+  }, [session, sound, supported])
 
   useEffect(() => {
     if (paused || lost) {
@@ -166,6 +178,13 @@ export function App({ supported }: { supported: boolean }) {
 
   // Install controls in the same commit as the HUD, including the first key after reload.
   useLayoutEffect(() => {
+    input.controls = controls
+    input.sensitivity = settings.sensitivity
+    input.onRun = setRunning
+    return () => { delete input.onRun }
+  }, [input, controls, settings.sensitivity])
+
+  useLayoutEffect(() => {
     if (!supported || lost) return
     const pause = () => {
       session.fishing.interrupt()
@@ -174,20 +193,26 @@ export function App({ supported }: { supported: boolean }) {
       else sound.pause()
     }
     const toggle = (event: KeyboardEvent) => {
-      if (!ready) return
+      if (!ready || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
       if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
-      if (event.code === 'Tab' && !event.repeat && !dialog.current?.open) {
+      const action = input.action(event.code)
+      if (dialog.current?.open && event.code !== 'Escape' &&
+        (action !== 'inventory' || event.target instanceof HTMLInputElement ||
+          (event.target instanceof Element && event.target.closest('.controls')))) return
+      if (action === 'journal') {
         event.preventDefault()
         setJournal(true)
         setPaused(true)
       }
-      if (event.code === 'KeyH' && !event.repeat && !dialog.current?.open) setHidden((value) => !value)
+      if (action === 'hud') {
+        event.preventDefault()
+        setHidden((value) => !value)
+      }
       if (
-        (event.code === 'KeyI' || (event.code === 'Escape' && !document.fullscreenElement)) &&
-        !event.repeat
+        action === 'inventory' || (event.code === 'Escape' && !document.fullscreenElement)
       ) {
         event.preventDefault()
-        setPanel(event.code === 'KeyI' && !dialog.current?.open ? 'storage' : null)
+        setPanel(action === 'inventory' && !dialog.current?.open ? 'storage' : null)
         setRemove('')
         setJournal(false)
         setPaused((value) => !value)
@@ -281,6 +306,7 @@ export function App({ supported }: { supported: boolean }) {
               last.plotId === next.plotId &&
               last.animal === next.animal &&
               last.gathering === next.gathering &&
+              last.usingTool === next.usingTool &&
               last.activity === next.activity &&
               last.supply === next.supply &&
               last.message === next.message &&
@@ -294,7 +320,6 @@ export function App({ supported }: { supported: boolean }) {
           fov={settings.fov}
           dynamicFov={settings.dynamicFov}
           reset={reset}
-          sensitivity={settings.sensitivity}
         />
       </Suspense>
       {ready ? (
@@ -309,7 +334,7 @@ export function App({ supported }: { supported: boolean }) {
   if (!ready) return <main>{scene}</main>
 
   return (
-    <main className={(hidden ? 'hidden ' : '') + (line?.locked ? 'angling' : '')}>
+    <main className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {animal ? (
         <aside className="inspector">
@@ -332,7 +357,7 @@ export function App({ supported }: { supported: boolean }) {
               ? species[animal.species].goods +
                 ' ×' +
                 pending(animal) * species[animal.species].yield +
-                ' · Giỏ (5)'
+                ' · Giỏ (' + keyName(keys.slot5) + ')'
               : 'Trong ổ · ' + pending(animal) + (animal.species === 'duck' ? ' trứng vịt' : ' trứng')}{' '}
             {slow(animal) && ' · ¼ tốc độ'}
           </div>
@@ -373,6 +398,7 @@ export function App({ supported }: { supported: boolean }) {
       <div className="place">
         {hud.area}
         {farm.speed !== 1 && ' · ' + farm.speed + '×'}
+        {running && ' · Chạy'}
       </div>
       {line ? (
         <LineHud line={line} assist={settings.assist} />
@@ -388,8 +414,8 @@ export function App({ supported }: { supported: boolean }) {
       >
         {hud.prompt && (
           <span>
-            <kbd className="keyboard">E</kbd>
-            {hud.prompt}
+            <kbd className="keyboard">{keyName(keys.act)}</kbd>
+            {toggled ? hud.prompt.replace('Giữ để tưới', 'Tưới').replace('Giữ ', '') : hud.prompt}
           </span>
         )}
         {hud.message && <span>{hud.message}</span>}
@@ -397,14 +423,14 @@ export function App({ supported }: { supported: boolean }) {
       <nav>
         <button
           aria-label={hidden ? 'Hiện giao diện' : 'Ẩn giao diện'}
-          title="Giao diện (H)"
+          title={'Giao diện (' + keyName(keys.hud) + ')'}
           onClick={() => setHidden((value) => !value)}
         >
           <Icon name="eye" />
         </button>
         <button
           aria-label="Mở túi đồ"
-          title="Túi & kho nhà (I)"
+          title={'Túi & kho nhà (' + keyName(keys.inventory) + ')'}
           onClick={() => {
             setPanel('storage')
             setPaused(true)
@@ -414,7 +440,7 @@ export function App({ supported }: { supported: boolean }) {
         </button>
         <button
           aria-label="Sổ câu cá"
-          title="Sổ câu cá (Tab)"
+          title={'Sổ câu cá (' + keyName(keys.journal) + ')'}
           onClick={() => {
             setJournal(true)
             setPaused(true)
@@ -450,12 +476,32 @@ export function App({ supported }: { supported: boolean }) {
             aria-pressed={index === hud.slot}
             {...activate(() => input.send(index))}
           >
-            <small>{index + 1}</small>
+            <small>{keyName(keys[`slot${index + 1}` as keyof typeof keys])}</small>
             <Icon name={toolIcons[index]!} />
           </button>
         ))}
       </footer>
+      {toggled && hud.usingTool && (
+        <button className="stop-tool" {...activate(() => input.send('stopTool'))}>Dừng thao tác</button>
+      )}
       <div className="actions">
+        <button className="run" aria-label="Chạy" aria-pressed={running}
+          onPointerDown={e => {
+            if (e.button !== 0) return
+            e.currentTarget.setPointerCapture(e.pointerId)
+            input.run(e.pointerId, true)
+          }}
+          onPointerUp={e => input.run(e.pointerId, false)}
+          onPointerCancel={e => input.run(e.pointerId, false, true)}
+          onLostPointerCapture={e => input.run(e.pointerId, false, true)}
+          onClick={e => {
+            if (!e.detail) {
+              input.run(-1, !running || controls.toggleRun)
+              if (controls.toggleRun) input.run(-1, false)
+            }
+          }}>
+          {running ? 'Dừng' : 'Chạy'}
+        </button>
         <button
           aria-label={line?.locked ? 'Hủy câu' : 'Bỏ dụng cụ'}
           {...activate(() => input.send('cancel'))}
@@ -471,6 +517,7 @@ export function App({ supported }: { supported: boolean }) {
             line ? (line.phase === 'Bite' || line.phase === 'Reeling' ? 'Kéo cá' : 'Quăng cần') : 'Tương tác'
           }
           onPointerDown={(e) => {
+            if (e.button !== 0) return
             e.currentTarget.setPointerCapture(e.pointerId)
             input.hold(e.pointerId, true)
           }}
@@ -570,17 +617,16 @@ export function App({ supported }: { supported: boolean }) {
             </div>
             <p>Hỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.</p>
             <p className="keyboard">
-              WASD di chuyển · Shift chạy · Space nhảy
+              {[keys.forward, keys.left, keys.back, keys.right].map(keyName).join(' ')} di chuyển · {keyName(keys.run)} chạy · {keyName(keys.jump)} nhảy
               <br />
-              Kéo chuột để nhìn · E hoặc nhấp để xem
+              Kéo chuột để nhìn · {keyName(keys.act)} hoặc nhấp để xem
               <br />
-              1–6 chọn dụng cụ · Chuột phải bỏ chọn
-              <br />3 đổi hạt hoặc phân · Giữ E để tưới
-              <br />6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Phải hủy · Tab mở sổ cá · I mở túi
+              Chuột phải hoặc {keyName(keys.cancel)} để hủy · {keyName(keys.slot3)} đổi hạt hoặc phân
+              <br />{keyName(keys.slot6)} chọn cần · Giữ chuột trái hoặc {keyName(keys.act)} để ném và kéo · {keyName(keys.journal)} mở sổ cá · {keyName(keys.inventory)} mở túi
             </p>
-            <p className="touch">Dùng cần trái để đi, vuốt để nhìn. Giữ nút tưới khi đi dọc luống.</p>
+            <p className="touch">Dùng cần để đi, vuốt để nhìn. {controls.toggleRun ? 'Chạm' : 'Giữ'} nút Chạy để tăng tốc.</p>
             <label className="camera-control">
-              Độ nhạy camera <span aria-hidden="true">{settings.sensitivity.toFixed(1)}×</span>
+              Độ nhạy camera chuột <span aria-hidden="true">{settings.sensitivity.toFixed(1)}×</span>
               <input
                 type="range"
                 aria-valuetext={settings.sensitivity.toFixed(1) + '×'}
@@ -594,6 +640,8 @@ export function App({ supported }: { supported: boolean }) {
                 }}
               />
             </label>
+            <ControlSettings controls={controls} change={(controls, sensitivity = settings.sensitivity) =>
+              configure({ controls, sensitivity })} />
             <label className="camera-control">
               Góc nhìn dọc <span aria-hidden="true">{settings.fov}°</span>
               <input
@@ -616,7 +664,8 @@ export function App({ supported }: { supported: boolean }) {
               </button>
             </div>
             <p>Khi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.</p>
-            {!settings.available && <p role="status">Cài đặt chỉ áp dụng cho phiên này.</p>}
+            {saveFailed ? <p className="settings-error" role="alert">Không lưu được. Đã giữ cài đặt trước đó.</p>
+              : !settings.available && <p role="status">Cài đặt mặc định chỉ áp dụng cho phiên này.</p>}
             <button
               onClick={() => {
                 if (!sound.muted) sound.unlock()

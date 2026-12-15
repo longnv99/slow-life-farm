@@ -1,0 +1,106 @@
+Running 11 tests using 1 worker
+
+160.0.8195.19 {
+  medianDraws: 51,
+  maxDraws: 52,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 600,
+  ms: 10016.299999999996,
+  fps: 59.880239520968516,
+  mean: 59.902359154578065,
+  longFrames100ms: 0,
+  maxFrameMs: 33.400000000001455,
+  p95: 16.799999999995634,
+  bytes: 383724
+}
+reload canvas attached 449
+reload held slow-life-farm:world 455
+reload first rendered frame 1800
+reload first read 39 39 176 2 [
+  [ 'Bơ', 0, 99.55, 99.75, 1, 1 ],
+  [ 'Mơ', 0, 99.51666666666667, 99.71666666666667, 0, 1 ],
+  [ 'Mè', 5, 99.45, 99.65, 1, 1 ]
+]
+Fixed loop dropped excess steps: 7
+reload write current 3960
+reload commit 3964
+reload current 40 178 2
+  ok  1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.1m)
+160.0.8195.19 {
+  medianDraws: 54,
+  maxDraws: 55,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.299999999996,
+  fps: 59.880239520968516,
+  mean: 60.00219641983569,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000004366,
+  bytes: 383724
+}
+reload canvas attached 182
+reload held slow-life-farm:world 183
+reload first read 36 36 175 2 [
+  [ 'Bơ', 0, 99.58333333333333, 99.78333333333333, 1, 1 ],
+  [ 'Mơ', 0, 99.48333333333333, 99.7, 0, 1 ],
+  [ 'Mè', 5, 99.46666666666667, 99.66666666666667, 1, 1 ]
+]
+reload first rendered frame 1786
+reload write current 3824
+reload commit 3826
+reload current 37 177 2
+  ok  2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.1m)
+  ok  3 [chromium] › ..\..\tests\browser\controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look (5.2s)
+  ok  4 [chromium] › ..\..\tests\browser\controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload (8.9s)
+  ok  5 [chromium] › ..\..\tests\browser\controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use (13.3s)
+  ok  6 [chromium] › ..\..\tests\browser\controls.spec.ts:151:3 › PA-03 hybrid › run, stick, swipe, independent capture loss, swap, jump and rotate (5.6s)
+  ok  7 [chromium] › ..\..\tests\browser\farm.spec.ts:223:3 › farm touch › touch tools and continuous watering over adjacent plots (13.8s)
+160.0.8195.19 { id: 1, species: 'tilapia', cm: 18, kg: 0.22 } 12 {
+  medianDraws: 65,
+  maxDraws: 81,
+  oscillators: 1,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 598,
+  ms: 10016.3,
+  fps: 59.880239520968516,
+  mean: 59.70268462406278,
+  longFrames100ms: 0,
+  maxFrameMs: 50,
+  p95: 16.700000000000728,
+  bytes: 383724
+}
+  ok  8 [chromium] › ..\..\tests\browser\fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision (46.1s)
+160.0.8195.19 { id: 1, species: 'tilapia', cm: 25.2, kg: 0.46 } 8 {
+  medianDraws: 65,
+  maxDraws: 81,
+  oscillators: 1,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.300000000001,
+  fps: 59.880239520962,
+  mean: 60.00219641983566,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000000728,
+  bytes: 383724
+}
+  ok  9 [chromium] › ..\..\tests\browser\fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision (41.5s)
+  ok 10 [chromium] › ..\..\tests\browser\inventory.spec.ts:145:1 › SAVE-01 deposit while pending, reload and keep one fish (5.2s)
+  ok 11 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (4.8s)
+
+  11 passed (4.7m)

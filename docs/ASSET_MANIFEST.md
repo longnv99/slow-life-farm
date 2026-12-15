@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 06A · PA-03 · 15/12/2026
+
+Nút chạy, dừng và trình đổi phím dùng chữ và CSS của dự án. Tái sử dụng vật liệu và bóng tiếp xúc sẵn có của đàn vật nuôi khi chuẩn bị shader cho màn hình và phản chiếu. Không thêm asset phân phối, thư viện, nguồn ngoài hoặc phí cấp phép. [Ảnh, video và log kiểm thử](evidence/06A/PA-03/) do dự án tạo từ bản production, chỉ dùng cho QA.
+
 ## Tải cảnh sau PA-02 · 15/12/2026
 
 Tái sử dụng vân gỗ 1024×512, đất 512×512 và tán thông 256×640 của [batch.ts](../src/render/batch.ts) và [shore.ts](../src/render/shore.ts) cho cả thế giới và các nhóm mở rộng. Số canvas nguồn tương ứng giảm từ 8/9/9 xuống 1/1/1. Diện tích RGBA8 lý thuyết của ba nhóm giảm từ 30,625 MiB xuống 3,625 MiB, chưa tính mipmap, bản sao hay bộ nhớ tạm. Không phải số đo VRAM. Không đổi seed, kích thước, quyền sử dụng hoặc thêm tài nguyên phân phối. [Ảnh và log nội bộ](evidence/06A/initial-load/) chỉ dùng QA.

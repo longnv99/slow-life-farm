@@ -38,7 +38,6 @@ type Props = CameraOptions & {
   sound: FarmAudio
   input: Input
   reset: number
-  sensitivity: number
   paused: boolean
   onReady: (ready: true) => void
   onHud: (hud: ReturnType<Interaction['hud']>) => void
@@ -92,7 +91,7 @@ function useFirstFrame(onReady: Props['onReady']) {
 
 function View(props: Props) {
   useFirstFrame(props.onReady)
-  const { input, paused, reset, sensitivity, steady, onHud, session, sound } = props
+  const { input, paused, reset, steady, onHud, session, sound } = props
   const gl = useThree((state) => state.gl)
   const low = matchMedia('(pointer: coarse)').matches
   const shadowSize = low ? 512 : 2048
@@ -155,7 +154,8 @@ function View(props: Props) {
         line.interrupt()
         interaction.interrupt()
       }
-      const frame = input.sample()
+      input.setLocked(line.locked)
+      const frame = input.sample(pose.current.grounded, pose.current.velocity < 0)
       if (input.stopMotion) {
         previous.current = pose.current = stop(pose.current)
         motion.reset()
@@ -169,7 +169,7 @@ function View(props: Props) {
         pose.current,
         frame,
         seconds,
-        sensitivity,
+        1,
         !session.farm.unlocks.greenhouse && pose.current.x < 19
           ? glassDoor
           : session.farm.herd.open
@@ -178,8 +178,9 @@ function View(props: Props) {
       )
       guideAim(pose.current, line)
       session.step(seconds, pulse, 'normal', pose.current)
-      interaction.update(pose.current, frame.command, seconds, input.holding)
+      interaction.update(pose.current, frame.command, seconds, input.holding, input.controls.toggleUse)
       if (before !== line.phase) {
+        input.setLocked(line.locked)
         if (line.locked) pose.current = stop(pose.current)
         hudTime.current = 0
         if (line.phase !== 'Idle' && line.phase !== 'Charging') sound.play(line.phase)
@@ -207,7 +208,7 @@ function View(props: Props) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
-    const eye = motion.frame(previous.current, pose.current, alpha, input, sensitivity, props, line, session.time, paused)
+    const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     if (camera instanceof PerspectiveCamera) {
@@ -221,7 +222,7 @@ function View(props: Props) {
     input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
     rig.update(camera, pose.current, line, interaction.slot === 5, uniforms.time.value, paused ? 0 : dt, eye.breath)
     // Queue both output variants together, before the first draw waits for a program.
-    // Only warm the static landscape. Leave hidden tools and livestock out of the queue.
+    // Include the offscreen flock and its contact shadows before the first camera turn.
     const warm = !shadowReady.current && gl.extensions.has('KHR_parallel_shader_compile')
     if (warm) gl.compile(world, camera, scene)
     if (beds.sync(session.farm, pose.current)) {
@@ -230,6 +231,7 @@ function View(props: Props) {
     }
     beds.animate(session, pose.current.yaw)
     flock.update(session, pose.current, sound)
+    if (warm) gl.compile(flock.group, camera, scene)
     if (session.careSound && !paused) {
       sound.care(session.careSound)
       session.careSound = undefined
@@ -277,7 +279,10 @@ function View(props: Props) {
     const visible = rig.group.visible
     rig.group.visible = false
     gl.setRenderTarget(target)
-    if (warm) gl.compile(world, mirror, scene)
+    if (warm) {
+      gl.compile(world, mirror, scene)
+      gl.compile(flock.group, mirror, scene)
+    }
     gl.render(scene, mirror)
     rig.group.visible = visible
     gl.setRenderTarget(original)

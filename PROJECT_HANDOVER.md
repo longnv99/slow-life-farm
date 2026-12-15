@@ -1,16 +1,18 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 15/12/2026
 
-**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai PA-01, camera PA-02 và [tối ưu tải cảnh](docs/evidence/06A/initial-load/README.md). **06A PARTIAL**. Xem [tiến độ](docs/PROGRESS.md), [hồ sơ di chuyển](docs/evidence/06A/PA-01/) và [hồ sơ camera](docs/evidence/06A/PA-02/). Dừng tại đây, chưa triển khai PA-03.
+**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai PA-01, camera PA-02, [tối ưu tải cảnh](docs/evidence/06A/initial-load/README.md) và [điều khiển PA-03](docs/evidence/06A/PA-03/README.md). **06A PARTIAL**. Xem [tiến độ](docs/PROGRESS.md), [hồ sơ di chuyển](docs/evidence/06A/PA-01/) và [hồ sơ camera](docs/evidence/06A/PA-02/). Dừng sau PA-03, chưa triển khai PA-04.
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
-| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh trong cây làm việc, package `0.0.1`, world schema v5. |
+| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 trong cây làm việc, package `0.0.1`, world schema v5. |
 | Tài liệu | Kit v1.1 và tệp bàn giao được bổ sung sau mốc `6cbf4ab`. Nếu checkout riêng mốc đó, bạn sẽ thấy bộ tài liệu cũ. |
 | Kết quả kiểm toán trước PA-01 | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
 | PA-01 · Lake-DhPs4UiX | Typecheck, lint, build và 151/151 unit qua. 46/47 Chromium và 2/2 ca di chuyển mới qua. Chạy lại riêng K11-01 trượt 2/2. Xem [số đo, ảnh và clip](docs/evidence/06A/PA-01/README.md). |
 | PA-02 · Lake-BEB_P7oH | Typecheck, lint, build và 159/159 unit qua. Chromium 49/51, Chrome/Edge 11/12, LIFE-01 Chrome thử lại 2/2. [Đối chiếu góc nhìn, độ trễ và chi phí](docs/evidence/06A/PA-02/README.md). |
 | Tải cảnh · Lake-vfrxTJrr | Dùng chung texture, ưu tiên shader cảnh tĩnh, gắn HUD và input sau khi vẽ khung chính. Production plain cold / warm 20,79 / 15,97 s → 3,43 / 2,41 s. [So sánh, ảnh và log](docs/evidence/06A/initial-load/README.md). |
+| PA-03 | [PA-03a](phases/06a-player.md) kiểm WASD ngay khi đang kéo. Giữ lần nhấn ngắn đến tick kế, hủy theo từng pointer và biên dịch sớm shader đàn. Chạy cảm ứng, đổi phím, bên điều khiển, hành trình cần, độ nhạy riêng và kiểu giữ/bật tắt nằm trong Tạm dừng. [Kết quả](docs/evidence/06A/PA-03/README.md). |
+| PA-03 · Lake-DsCKoUVp | PARTIAL. 172 unit, 11 ca Chromium và 4 ca Chrome/Edge được chọn qua. Khi kéo chuột 40/40 mẫu WASD dịch chuyển, p95 17,2 ms. Vuốt 60 Hz giả lập p95 51,9 ms, vượt 33,33 ms. Có khung dài lúc xoay lần đầu. [Chi tiết](docs/evidence/06A/PA-03/README.md). |
 | Việc còn mở | Xác minh độ trễ vuốt trên thiết bị đích, playtest thường và giảm chuyển động, theo dõi các khung hình dài. Chờ giao việc tiếp. |
 | Mục đích tệp | Dùng độc lập để review kiến trúc, lộ trình và chất lượng, hoặc soạn prompt. Các liên kết tương đối dẫn tới mã, đặc tả và bằng chứng khi mở trong repo. |
 
@@ -68,7 +70,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 | [05 · Inventory](phases/05-inventory.md) | Túi, kho, quầy, phục hồi và đa thẻ | 15/12 · LIFE-01–02, SAVE-01–05, 99 unit |
 | [06 · Farm Expansion](phases/06-farm-depth.md) | 8 cây, đất mở rộng, nhà kính, đủ 5 loài nuôi. Mốc alpha | 15/12 · FARM-01–07, AN-01–04, AN-06, 136 unit, 24 ca Chromium qua nhiều lượt |
 
-**Đang thực hiện** — 06A đã có PA-01 và PA-02. [D46–53](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera và tải cảnh. **Chưa bắt đầu** — PA-03–04, 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
+**Đang thực hiện** — 06A đã có PA-01–03. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **Chưa bắt đầu** — PA-04, 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
 
 ## 5. Gameplay đã triển khai và mức hoàn thiện
 
@@ -170,7 +172,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 
 ## 11. Phạm vi và Acceptance Criteria của các bước kế tiếp
 
-Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. Đã triển khai PA-01 và PA-02, các phần sau còn ở trạng thái kế hoạch.
+Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. Đã triển khai PA-01–03, các phần sau còn ở trạng thái kế hoạch.
 
 ### 06A · Chuyển động, camera và tay
 
@@ -326,8 +328,8 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 
 ## 15. Thứ tự đề xuất và cách soạn prompt tiếp theo
 
-1. **Review baseline và điều tra K11-01 trong một nhiệm vụ riêng khi được giao.** Dùng profile sạch, tái hiện hai loại input. Ghi mốc canvas, session ready, frame đầu, tick đầu, `activeSeconds`, writer lock, revision và commit kế tiếp. Đọc tên, needs, bond, sản phẩm, trứng và túi hai phía reload độc lập với việc chờ revision. Phân biệt khởi tạo chậm, lỗi mô phỏng, lỗi ghi và chi phí đọc test. Không nới timeout để đạt PASS.
-2. **Sau khi xử lý, kiểm lại hồi quy** trên cùng máy với PA-01. Giữ nguyên kỳ vọng cuối khi so tuyến qua input thực, fishing và save. Chỉ chuyển sang việc tiếp theo khi được chủ dự án giao.
+1. **Sau PA-03, chờ chủ dự án giao việc.** Ưu tiên kiểm tra trên chuột, bàn phím, Android và iOS thật. Đo lần xoay đầu, đổi hướng trong lúc chạy, kết hợp vuốt với nhảy và thao tác, hủy một ngón, đổi tay và quay màn hình. Thử thường và Giảm rung. Tách phản hồi trình duyệt khỏi độ trễ vật lý.
+2. **Giữ hồi quy K11-01** khi đổi cách dựng cảnh. So cả hai input, mốc khung chính, revision, activeSeconds, tên, trứng, gắn bó và sản phẩm sau reload với thời hạn 10 giây. Duy trì hồi quy PA-01–03, câu, save và farm clock. PA-04 cần được giao riêng.
 3. **Tiếp tục theo dependency ở mục 10–11.** Chốt tay và đích trước nội thất, migration trước bếp, vùng mái trước thời tiết, mẫu hình trước sản xuất hàng loạt, luồng đầy đủ trước chỉnh UI, profiling trước tối ưu. Mỗi lượt dừng sau phần được giao.
 
 ### Tài liệu tối thiểu cho AI có repository

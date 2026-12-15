@@ -11,6 +11,8 @@ Mục tiêu “Simple controls, believable interactions, immersive feedback.” 
 
 ## Nhìn, tay và tiện nghi
 
+Đối chiếu [PA-03a](../phases/06a-player.md) khi thử đồng thời hướng đi và kéo chuột. Khởi động lại từ hiên, kiểm từng hướng trước và sau khi giữ chuột, thử nhấn ngắn giữa hai khung, tiếp tục kéo khi nhả, rồi thử với chạy, nhảy và tương tác. Ghi cả thời gian đến thay đổi vị trí đầu tiên và những lần khựng khi lần đầu nhìn về phía sân gà. Chuyển giữa chuột và vuốt trong cùng phiên để kiểm tra độ nhạy độc lập.
+
 - Giữ yaw tự do, pitch ±1,42 rad, FOV dọc mặc định 70°, chỉnh 65–90°. Delta nhìn cộng một lần giữa hai mẫu, không nhân thêm dt. Không lọc đường vào mặc định. Chỉ làm mượt dịch chuyển mắt do bậc, đáp và các offset trang trí. Phân biệt pose ngắm, pose render, khớp tay và nguồn âm. Chặn camera và tay gần tường, mái, trần. Không để offset vượt vật cản, đổi ô hoặc đổi cung ném.
 - Bob theo bước, sway theo gia tốc, thở khi nghỉ, đáp theo vận tốc tiếp đất, FOV động tùy chọn và tắt mặc định. Mở đầu với biên độ nhỏ, hiệu ứng nghỉ ưu tiên ở tay. Khi không nhập giữ nguyên ma trận đứng yên mặc định. Reduced motion tắt bob/sway/rung, FOV động, nảy khi đáp và haptic liên quan. Không roll hoặc blur mặc định. Tôn trọng steady cũ và hỗ trợ câu độc lập.
 - Dùng [chuẩn tay và hoạt ảnh](ANIMATION.md) cho cả sáu slot. Trong khi câu, khóa dịch chuyển và nhảy theo FSM, ưu tiên góc phao hiện tại. Không áp hai lớp tự dẫn. Tắt xung hình vẫn còn chữ và dấu hiệu nhìn được.

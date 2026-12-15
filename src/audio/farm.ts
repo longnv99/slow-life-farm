@@ -16,14 +16,35 @@ const sounds = {
 } as const
 
 export class FarmAudio {
+  private prepared?: AudioContext
   private context?: AudioContext
   private noise?: AudioBuffer
   muted = false
 
+  // Opening the audio device can block the first input for several simulation ticks.
+  // Keep this silent context separate until a user gesture unlocks playback.
+  prepare() {
+    if (this.muted || this.context || this.prepared || !window.AudioContext) return
+    try {
+      const ctx = new AudioContext()
+      this.prepared = ctx
+      if (ctx.state === 'running') void ctx.suspend()
+    } catch {
+      // Some browsers require a gesture even for construction. Retry in unlock().
+    }
+  }
+
   unlock() {
     if (this.muted || !window.AudioContext) return
     if (!this.context) {
-      const ctx = (this.context = new AudioContext())
+      let ctx: AudioContext
+      try {
+        ctx = this.prepared ?? new AudioContext()
+      } catch {
+        return // Unavailable audio must not prevent gameplay.
+      }
+      delete this.prepared
+      this.context = ctx
       this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
       const data = this.noise.getChannelData(0)
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
@@ -33,6 +54,13 @@ export class FarmAudio {
 
   pause() {
     if (this.context?.state === 'running') void this.context.suspend()
+  }
+
+  dispose() {
+    void (this.context ?? this.prepared)?.close()
+    delete this.context
+    delete this.prepared
+    delete this.noise
   }
 
   care(id: string) {

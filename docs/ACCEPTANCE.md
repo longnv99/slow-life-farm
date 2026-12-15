@@ -27,7 +27,7 @@ Regression mỗi phase: typecheck/lint/unit/build, browser smoke, fishing FSM, f
 - 04-fishing: FISH-01–05.
 - 05-inventory: LIFE-01–02; SAVE-01–05.
 - 06-farm-depth: FARM-01–07, AN-01–04 và AN-06 toàn bộ loài.
-- 06A sau 06 — PA-01–04, WORLD-01–04, SAVE-01–05, FISH-01–05 và hồi quy chung.
+- 06A sau 06 — PA-01–04, gồm [PA-03a về WASD khi xoay](../phases/06a-player.md), WORLD-01–04, SAVE-01–05, FISH-01–05 và hồi quy chung.
 - 06B sau 06A — PB-01–06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05. Mẫu nhà và thời tiết ở đây không thay gate 07/08.
 - 07-homestead sau 06B — LIFE-03–06; không chặn lối.
 - 08-environment sau 07 — ENV-01–07; UX-05.

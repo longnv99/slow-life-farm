@@ -1,5 +1,5 @@
 import { preview } from '../config'
-import { Input, movementKeys } from './input'
+import { Input } from './input'
 
 export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
   const controller = new AbortController()
@@ -15,7 +15,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
 
   function release(event: PointerEvent) {
     if (event.pointerId === stickId) {
-      if (event.type !== 'pointerup') input.stopMotion = true
+      if (event.type !== 'pointerup' && !input.walkingKeys) input.stopMotion = true
       releaseStick()
     }
     if (event.pointerId === drag?.id) {
@@ -31,22 +31,28 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
     const rect = knob.parentElement!.getBoundingClientRect()
     const x = event.clientX - rect.left - rect.width / 2
     const y = event.clientY - rect.top - rect.height / 2
-    const length = Math.max(preview.stickRadius, Math.hypot(x, y))
+    const radius = input.controls.shortStick ? preview.shortRadius : preview.stickRadius
+    const length = Math.max(radius, Math.hypot(x, y))
     input.stick(x / length, -y / length)
     knob.style.transform = `translate(${(x / length) * 30}px, ${(y / length) * 30}px)`
   }
 
   function handleKey(event: KeyboardEvent) {
-    if (!movementKeys.includes(event.code)) return
-    if (event.type === 'keydown' && (event.altKey || event.ctrlKey || event.metaKey || event.repeat)) return
+    const action = input.action(event.code)
+    if (!action || action === 'inventory' || action === 'journal' || action === 'hud') return
+    if (event.type === 'keydown' && (event.altKey || event.ctrlKey || event.metaKey)) return
     event.preventDefault()
-    input.key(event.code, event.type === 'keydown')
+    if (drag && (action === 'act' || action === 'cancel')) drag.distance = Infinity
+    if (!event.repeat) input.key(event.code, event.type === 'keydown')
   }
 
   area.addEventListener('contextmenu', (event) => event.preventDefault(), { signal })
   // A second mouse button during a drag does not emit another pointerdown.
   area.addEventListener('mousedown', (e) => {
-    if (e.button === 2 && drag) input.send('cancel')
+    if (e.button === 2 && drag) {
+      drag.distance = Infinity // Releasing the primary button must not also interact.
+      input.send('cancel')
+    }
   }, { signal })
   area.addEventListener(
     'pointerdown',
@@ -73,7 +79,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
       if (event.pointerId === stickId) trackStick(event)
       if (drag && event.pointerId === drag.id) {
         drag.distance += Math.hypot(event.clientX - drag.x, event.clientY - drag.y)
-        input.look(event.clientX - drag.x, event.clientY - drag.y)
+        input.look(event.clientX - drag.x, event.clientY - drag.y, event.pointerType === 'touch')
         drag.x = event.clientX
         drag.y = event.clientY
       }
@@ -83,12 +89,29 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
   area.addEventListener('pointercancel', release, { signal })
   area.addEventListener('lostpointercapture', release, { signal })
   area.addEventListener('pointerup', release, { signal })
-  window.addEventListener('keydown', handleKey, { signal })
-  window.addEventListener('keyup', handleKey, { signal })
+  window.addEventListener('keydown', handleKey, { signal, capture: true })
+  window.addEventListener('keyup', handleKey, { signal, capture: true })
+  input.onLock = releaseStick
+  function reset() {
+    for (const id of [stickId, drag?.id]) {
+      if (id !== undefined && area.hasPointerCapture(id)) area.releasePointerCapture(id)
+    }
+    drag = undefined
+    releaseStick()
+    input.clear()
+    input.interrupted = true
+  }
+  window.addEventListener('orientationchange', reset, { signal })
+  screen.orientation?.addEventListener('change', reset, { signal })
+  let portrait = innerHeight > innerWidth
+  window.addEventListener('resize', () => {
+    if (portrait !== (innerHeight > innerWidth)) reset()
+    portrait = innerHeight > innerWidth
+  }, { signal })
 
   return () => {
     controller.abort()
-    releaseStick()
-    input.clear()
+    delete input.onLock
+    reset()
   }
 }

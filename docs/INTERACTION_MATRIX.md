@@ -35,7 +35,7 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 
 | ID | Hoạt ảnh | Vật lý | Hình | Âm | Thay đổi | Hủy | Ca biên | AC quan sát được | Chi phí |
 |---|---|---|---|---|---|---|---|---|---|
-| P01 | Đánh tay | Gia tốc, hãm | Mắt theo nền | Bước | Pose | Nhả | Đi chéo | Không nhanh hơn đi thẳng | T K |
+| P01 | Đánh tay | Gia tốc, hãm | Mắt theo nền | Bước | Pose | Nhả | Đi chéo, kéo chuột | Không nhanh hơn đi thẳng, nhận WASD từ tick đầu theo [PA-03a](../phases/06a-player.md) | T K |
 | P02 | Tăng nhịp | Nối vận tốc | FOV tùy chọn | Bước nhanh | Run | Nhả/bật lại | Blur | Không chạy khi trở lại | T |
 | P03 | Sway | Chặn pitch | Tâm ổn định | — | Yaw/pitch | Nhả | Đa ngón | Dùng delta một lần | T R |
 | P04 | Hạ tay | Trọng lực, trần | Nảy tùy chọn | Đáp | Lift | Pause | Mép bến | Một lần đáp, không vượt rào | T B |

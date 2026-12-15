@@ -1,5 +1,12 @@
 # Technical Design · Development Kit 1.1
 
+## PA-03 · Đường nhận điều khiển
+
+- [controls.ts](../src/input/controls.ts) định nghĩa phím mặc định và cấu hình hợp lệ. [App](../src/ui/App.tsx) dùng cùng ánh xạ với [browser.ts](../src/input/browser.ts) cho túi, sổ, ẩn HUD và phím chơi. Mở modal tháo listener gameplay. Sau blur, xoay hoặc reset, trạng thái cũ không được dùng lại. Mất capture riêng chỉ hủy kênh tương ứng.
+- [Input](../src/input/input.ts) cộng từng delta đã nhân độ nhạy theo nguồn. Cả preview và tick dùng hệ số 1 ở Lake để giữ đúng 0,003 rad/px mặc định. Lần lấy mẫu đầu nhận cả cạnh nhấn WASD ngắn, trạng thái giữ và ý định nhảy. [Interaction](../src/world/interaction.ts) xử lý bật/tắt theo hành động. Lệnh dừng riêng không thể bắt đầu thao tác khác. Giữ nguyên đường yêu cầu xác nhận nhổ, giao dịch, quyết định cá và FSM.
+- [settings.ts](../src/persistence/settings.ts) giữ khóa và schema cũ, thêm nhóm tùy chọn, kiểm giá trị và revision trước khi ghi. Lỗi ghi giữ nguyên cấu hình cuối đã áp dụng. Tách khỏi world v5. Xem [D54–56](DECISIONS.md) và [tiêu chí WASD](../phases/06a-player.md).
+- Để giảm chặn phím và chuột đầu tiên, PA-03 chuẩn bị shader đàn ở cả hai đích và [AudioContext](../src/audio/farm.ts) tách khỏi luồng phát trong lúc tải. Khởi tạo sớm có thể bị từ chối. Chỉ sau thao tác mới mở phát âm. Xem [D57](DECISIONS.md).
+
 ## Kiến trúc thực ở 06
 
 Ứng dụng web single-player chạy cục bộ với React/TypeScript, Vite, Three.js, R3F, WebGL2, Web Audio, Vitest và Playwright. Không backend riêng, tài khoản hoặc cloud save. Vercel static là đích dự kiến. [package.json](../package.json) không có engine vật lý hay store ngoài. Không thêm thư viện trước khi có lý do và đo đánh đổi.

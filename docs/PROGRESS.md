@@ -8,7 +8,7 @@
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
-| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | Đã triển khai [PA-01](evidence/06A/PA-01/), [PA-02](evidence/06A/PA-02/) và [tối ưu tải cảnh](evidence/06A/initial-load/README.md). Còn độ trễ vuốt và playtest. Chưa triển khai PA-03–04. |
+| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | Đã triển khai [PA-01](evidence/06A/PA-01/), [PA-02](evidence/06A/PA-02/), [tối ưu tải cảnh](evidence/06A/initial-load/README.md) và [PA-03](evidence/06A/PA-03/README.md). Còn độ trễ vuốt, khung dài và playtest. Chưa triển khai PA-04. |
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | NOT STARTED | PB-01–06 sau 06A |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
@@ -18,6 +18,23 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06A · PA-03 Input & Controls · 15/12/2026
+
+**PARTIAL** từ `0294a56` trên main sạch. Phase 06 DONE theo [roadmap](ROADMAP.md), PA-01/02 đã có trong repo. Không đổi dependency, schema world v5, tốc độ, gia tốc, góc nhìn, FSM câu hay farm clock. [D54–57](DECISIONS.md) · [Bằng chứng, ảnh, clip, lệnh và số đo](evidence/06A/PA-03/README.md) · [Giới hạn](KNOWN_ISSUES.md).
+
+| AC | Kết quả | Đã kiểm |
+|---|---|---|
+| PA-03a · P01–04, P07–08 | PASS tự động | [Trượt trên bản gốc](evidence/06A/PA-03/baseline.txt), [qua sau sửa](evidence/06A/PA-03/suite.txt). Phím nhấn và nhả giữa tick vẫn tạo một mẫu. Không đợi nhả chuột. Khi kéo liên tục 40/40 mẫu có dịch chuyển, p95 phím → WebGL 22,4 → 17,2 ms, 1 khung. Còn khung dài riêng khi xoay lần đầu. |
+| PA-03 · P01–08, WORLD-02/03 | PASS trong phạm vi tự động | Di chuyển, giữ/bật tắt chạy, nhảy có hạn đệm, đổi phím và phát hiện trùng, kế thừa settings v1, khôi phục, rollback lỗi ghi, đổi nguồn, vuốt, đổi bên, 3 và 5 điểm chạm giả lập, lost capture, blur, pause, xoay, reload. P05–06 dùng lại fixture dốc/bậc và collision. |
+| PA-01/02, WORLD-01/04, FISH-01–05, SAVE-01–05, farm clock, K11-01 | PASS chức năng tự động | Replay 30/60/90/144, 10 chu kỳ đi–dừng, dốc, bến, FOV, Giảm rung, câu, khóa di chuyển, lưu và phục hồi. Xà lách 4× có bón chín sau 100,272 s. K11-01 qua cả hai input trong 10 s. |
+| PA02-01 · P03 | FAIL vuốt 60 giả lập | 144/144 đủ góc ngay ma trận đầu thay đổi. Bản cuối p95 chuột 30/60 là 36,7/21,2 ms, vuốt 48,3/51,9 ms. Vuốt 60 Hz vượt 33,33 ms. Máy thật và playtest thường/giảm UNVERIFIED. |
+
+- Chạy typecheck, lint, test, build và kiểm diff. Unit 159 → 172. Lake 992,75/272,37 → 993,12/272,50 kB gzip. Vẫn cảnh báo chunk >500 kB. Ba lượt 60 giây mỗi bản, trung vị FPS trung bình 59,22 → 59,65, p95 16,8 → 16,7 ms, draw đỉnh 88 → 90. Tạo AudioContext trước HUD nếu trình duyệt cho phép, chỉ phát sau thao tác.
+- Mã trong `src/audio/farm.ts`, `src/config.ts`, `src/input/{browser,controls,input}.ts`, `src/persistence/settings.ts`, `src/render/Lake.tsx`, `src/world/interaction.ts`, `src/ui/{App.tsx,Controls.tsx,style.css}`. Test trong `tests/{unit/controls.test.ts,browser/controls.spec.ts,controls.mjs,turns.mjs}`. Cập nhật README, phase 06A, ACCEPTANCE, INTERACTION_MATRIX, PLAYER_EXPERIENCE, TECHNICAL, bốn hồ sơ sống, bằng chứng và PROJECT_HANDOVER.
+- Chromium bản đầu 10/10 và 45/45 qua hai lượt. Bản sửa hủy thao tác 21/22, Chrome/Edge 16/16 theo bộ lọc. Ca tưới trượt do lấy mẫu lúc đã đạt 100%. Sửa lịch lấy mẫu, thêm kiểm tra, chỉnh chỗ nút Dừng và nhãn ở 667×375 rồi chạy lại 12/12. Xem [log theo từng build](evidence/06A/PA-03/README.md).
+- Bản cuối `Lake-DsCKoUVp` sau chuẩn bị âm thanh, [11/11 Chromium](evidence/06A/PA-03/audio.txt) và [4/4 Chrome/Edge](evidence/06A/PA-03/desktop-last.txt) theo bộ lọc. [Đo riêng](evidence/06A/PA-03/latest/turns.json) còn 2/3 lần xoay đầu vượt 100 ms, 0/27 lần lặp vượt 100 ms.
+- Dừng sau PA-03. Chờ giao việc kiểm thiết bị thật, playtest và theo dõi khung dài. Chưa triển khai PA-04.
 
 ## Tải cảnh ban đầu sau PA-02 · 15/12/2026
 

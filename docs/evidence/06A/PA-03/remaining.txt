@@ -1,0 +1,191 @@
+Running 45 tests using 1 worker
+
+  ok  1 [chromium] › ..\..\tests\browser\animals.spec.ts:13:3 › coop › garden migration, joystick, gate, nap and waking up (1.5m)
+  ok  2 [chromium] › ..\..\tests\browser\controls.spec.ts:56:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload (10.1s)
+  ok  3 [chromium] › ..\..\tests\browser\controls.spec.ts:103:3 › PA-03 hybrid › run, stick, swipe, independent capture loss, swap, jump and rotate (5.7s)
+garden {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 143,
+  maxDraws: 143,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 112,
+  ms: 2083.2999999999993,
+  fps: 59.880239520968516,
+  mean: 53.7608601737628,
+  longFrames100ms: 1,
+  maxFrameMs: 149.90000000000146,
+  p95: 16.799999999999272,
+  bytes: 383389,
+  before: {
+    usedSize: 36523948,
+    totalSize: 62603264,
+    embedderHeapUsedSize: 5185176,
+    backingStorageSize: 19330881
+  },
+  after: {
+    usedSize: 47726628,
+    totalSize: 66273280,
+    embedderHeapUsedSize: 5444856,
+    backingStorageSize: 19331002
+  }
+}
+interior {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 31,
+  maxDraws: 31,
+  oscillators: 2,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 109,
+  ms: 2016.5,
+  fps: 59.880239520968516,
+  mean: 54.054054054054056,
+  longFrames100ms: 1,
+  maxFrameMs: 216.59999999999854,
+  p95: 16.80000000000291,
+  bytes: 383389,
+  before: {
+    usedSize: 47383608,
+    totalSize: 85147648,
+    embedderHeapUsedSize: 9288584,
+    backingStorageSize: 19363702
+  },
+  after: {
+    usedSize: 53006948,
+    totalSize: 85147648,
+    embedderHeapUsedSize: 9294824,
+    backingStorageSize: 19363702
+  }
+}
+  ok  4 [chromium] › ..\..\tests\browser\depth.spec.ts:63:1 › full garden and greenhouse valve (1.1m)
+meadow {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 69,
+  maxDraws: 69,
+  oscillators: 4,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 121,
+  ms: 2016.7000000000007,
+  fps: 59.880239520968516,
+  mean: 59.99900828085484,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999999272,
+  bytes: 383389,
+  before: {
+    usedSize: 31704696,
+    totalSize: 83312640,
+    embedderHeapUsedSize: 6189632,
+    backingStorageSize: 18141874
+  },
+  after: {
+    usedSize: 40049940,
+    totalSize: 83574784,
+    embedderHeapUsedSize: 6189632,
+    backingStorageSize: 18141995
+  }
+}
+  ok  5 [chromium] › ..\..\tests\browser\depth.spec.ts:114:1 › full meadow with three herds (49.9s)
+  ok  6 [chromium] › ..\..\tests\browser\depth.spec.ts:155:1 › duck eggs and yard at capacity (53.2s)
+  ok  7 [chromium] › ..\..\tests\browser\depth.spec.ts:190:1 › buy land, greenhouse, barn, livestock and a new seed, reload (13.3s)
+  ok  8 [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › mouse › care, interrupt and hold a basket, reload the product (37.7s)
+  ok  9 [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › touch › care, interrupt and hold a basket, reload the product (39.7s)
+  ok 10 [chromium] › ..\..\tests\browser\depth.spec.ts:300:1 › walk the four stages in a mixed field, select every seed on touch (12.1s)
+160.0.8195.19 {
+  frames: 601,
+  ms: 10016.2,
+  medianFPS: 59.880239520962,
+  meanFPS: 60.002795471336434,
+  p95ms: 16.700000000000728,
+  dpr: 1
+}
+  ok 11 [chromium] › ..\..\tests\browser\farm.spec.ts:65:3 › farm desktop › garden overview with all twelve beds at maturity (25.9s)
+  ok 12 [chromium] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (18.1s)
+  ok 13 [chromium] › ..\..\tests\browser\farm.spec.ts:152:3 › farm desktop › rejects corrupt farm data without overwriting the old snapshot (3.1s)
+  ok 14 [chromium] › ..\..\tests\browser\farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (17.2s)
+  ok 15 [chromium] › ..\..\tests\browser\farm.spec.ts:181:3 › farm desktop › full inventory preserves the plant, then explicit removal clears it (13.8s)
+  ok 16 [chromium] › ..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage seeded (12.8s)
+  ok 17 [chromium] › ..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage sprout (12.5s)
+  ok 18 [chromium] › ..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage growing (12.5s)
+  ok 19 [chromium] › ..\..\tests\browser\farm.spec.ts:223:3 › farm touch › touch tools and continuous watering over adjacent plots (13.9s)
+seeded 0.006 Xà lách · Đã gieoẨm 40% · Đủ ẩm · Đã bón4.8× · ≈ 2 phút
+sprout 25.222 Xà lách · Nảy mầmẨm 38% · Đủ ẩm · Đã bón4.8× · ≈ 2 phút
+growing 55.084 Xà lách · Đang lớnẨm 36% · Đủ ẩm · Đã bón4.8× · < 1 phút
+mature 100.272 Xà lách · Có thể háiẨm 33% · Đủ ẩm · Đã bón+2 vào túi
+  ok 20 [chromium] › ..\..\tests\browser\farm.spec.ts:258:3 › live farm › touch lettuce from bare ground through all stages with the active 4x clock (1.9m)
+160.0.8195.19 { id: 1, species: 'tilapia', cm: 32.4, kg: 0.96 } 14 {
+  medianDraws: 65,
+  maxDraws: 81,
+  oscillators: 1,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 595,
+  ms: 10016.2,
+  fps: 59.88023952095548,
+  mean: 59.40376589924322,
+  longFrames100ms: 0,
+  maxFrameMs: 33.400000000001455,
+  p95: 16.700000000000728,
+  bytes: 383389
+}
+  ok 21 [chromium] › ..\..\tests\browser\fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision (51.7s)
+160.0.8195.19 { id: 1, species: 'carp', cm: 61.3, kg: 4.21 } 12 {
+  medianDraws: 65,
+  maxDraws: 65,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.300000000001,
+  fps: 59.880239520962,
+  mean: 60.00219641983566,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000000728,
+  bytes: 383389
+}
+  ok 22 [chromium] › ..\..\tests\browser\fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision (56.8s)
+  ok 23 [chromium] › ..\..\tests\browser\fishing.spec.ts:191:1 › FISH-05 full bag retains the pending reward until explicit release (5.8s)
+  ok 24 [chromium] › ..\..\tests\browser\fishing.spec.ts:209:1 › G02 locked movement, line break and slack escape at the dock (1.1m)
+  ok 25 [chromium] › ..\..\tests\browser\fishing.spec.ts:257:1 › G06 switch, cancel, pause via journal, timeout and reload while casting (38.5s)
+160.0.8195.19 98 1 7
+  ok 26 [chromium] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (16.5s)
+160.0.8195.19 98 1 7
+  ok 27 [chromium] › ..\..\tests\browser\inventory.spec.ts:36:5 › 667x375 › LIFE-01 sell each product, buy once, transfer, equip and reload (15.2s)
+  ok 28 [chromium] › ..\..\tests\browser\inventory.spec.ts:125:1 › LIFE-02 zero coins, claim once and reject full storage (5.9s)
+  ok 29 [chromium] › ..\..\tests\browser\inventory.spec.ts:145:1 › SAVE-01 deposit while pending, reload and keep one fish (7.2s)
+  ok 30 [chromium] › ..\..\tests\browser\inventory.spec.ts:168:1 › SAVE-02 corrupted current preserved, exported and explicitly repaired from previous (6.7s)
+  ok 31 [chromium] › ..\..\tests\browser\inventory.spec.ts:195:1 › SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport (7.9s)
+  ok 32 [chromium] › ..\..\tests\browser\inventory.spec.ts:250:1 › SAVE-05 Web Locks blocks a second writer until the first closes (7.9s)
+  ok 33 [chromium] › ..\..\tests\browser\inventory.spec.ts:276:1 › SAVE-05 no Web Locks, stale revision cannot overwrite another client (3.0s)
+chromium 160.0.8195.19 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok 34 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (3.6s)
+  ok 35 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 390x844 › renders WebGL2 without overflow (3.0s)
+  ok 36 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 844x390 › renders WebGL2 without overflow (3.0s)
+  ok 37 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 667x375 › renders WebGL2 without overflow (2.5s)
+  ok 38 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1024x768 › renders WebGL2 without overflow (3.4s)
+  ok 39 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1920x1080 › renders WebGL2 without overflow (6.2s)
+  ok 40 [chromium] › ..\..\tests\browser\scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both (3.6s)
+  ok 41 [chromium] › ..\..\tests\browser\scene.spec.ts:151:3 › touch action › select tool, aim, move and act with three pointers (3.3s)
+  ok 42 [chromium] › ..\..\tests\browser\scene.spec.ts:180:1 › missing WebGL2 gives an actionable fallback (374ms)
+  ok 43 [chromium] › ..\..\tests\browser\scene.spec.ts:192:1 › context loss stops the scene and allows a clean reload (3.8s)
+  ok 44 [chromium] › ..\..\tests\browser\scene.spec.ts:203:1 › invalid local settings are preserved with session-only fallback (2.8s)
+  ok 45 [chromium] › ..\..\tests\browser\scene.spec.ts:212:1 › fullscreen toggles and visibility loss pauses the scene (3.1s)
+
+  45 passed (16.0m)

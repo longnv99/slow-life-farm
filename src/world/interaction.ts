@@ -63,8 +63,16 @@ export class Interaction {
   private message = ''
   private remaining = 0
 
-  update(pose: Pose, command: Command | undefined, dt: number, held = false) {
+  update(pose: Pose, command: Command | undefined, dt: number, held = false, toggleUse = false) {
     if (!this.farm?.inventoryPending) this.remaining -= dt
+    const active = toggleUse && (this.pouring || !!this.gathering)
+    if (command === 'stopTool' || (active && command === 'act')) {
+      this.interrupt()
+      this.message = 'Đã dừng'
+      this.remaining = 1
+      return
+    }
+    if (active) held = true
     if (!held || command !== undefined) this.pouring = false
     const gathering = this.gathering
     if (gathering && this.farm) {
@@ -139,7 +147,7 @@ export class Interaction {
       const duration = species[animal.species].hold
       if (!pending(animal)) this.message = 'Chưa có sản phẩm'
       else if (this.farm.agents[index]!.mode === 'sleep') this.message = 'Để ' + animal.name + ' ngủ'
-      else if (!held || this.farm.status !== 'ready') this.message = 'Giữ ' + duration + ' giây để thu'
+      else if ((!held && !toggleUse) || this.farm.status !== 'ready') this.message = 'Giữ ' + duration + ' giây để thu'
       else {
         this.farm.agents[index]!.collect(true)
         this.gathering = { id: animal.id, produced: animal.produced, elapsed: 0, duration, index }
@@ -159,7 +167,7 @@ export class Interaction {
     } else if (body?.kind === 'plot') {
       const action = [null, 'till', this.supply === 'fertilizer' ? 'feed' : 'sow', 'water', 'pick'] as const
       const use = action[this.slot]
-      this.pouring = held && use === 'water'
+      this.pouring = (held || toggleUse) && use === 'water'
       this.remaining = 1.6
       this.message =
         use && this.farm
@@ -228,6 +236,7 @@ export class Interaction {
               ? ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
               : 'Xem'
     return {
+      usingTool: !!this.gathering || this.pouring,
       gathering: this.gathering ? this.gathering.elapsed / this.gathering.duration : 0,
       animal: animal ?? -1,
       fishing,

@@ -1,0 +1,112 @@
+../../node_modules/.bin/playwright.cmd : [WebServer] (node:20312) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:386
++ ... sults/pa03; ../../node_modules/.bin/playwright.cmd test --config=../. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:19480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+160.0.8195.19 {
+  medianDraws: 48,
+  maxDraws: 52,
+  oscillators: 39,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.200000000004,
+  fps: 59.880239520968516,
+  mean: 60.002795471336405,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999995634,
+  bytes: 380448
+}
+reload canvas attached 498
+reload held slow-life-farm:world 505
+reload first rendered frame 6211
+reload first read 39 39 180 2 [
+  [ 'Bơ', 0, 99.51666666666667, 99.71666666666667, 1, 1 ],
+  [ 'Mơ', 0, 99.46666666666667, 99.68333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.4, 99.6, 1, 1 ]
+]
+Fixed loop dropped excess steps: 11
+reload write current 8514
+reload commit 8661
+reload current 40 182 2
+  ok 1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.3m)
+160.0.8195.19 {
+  medianDraws: 52,
+  maxDraws: 55,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.300000000003,
+  fps: 59.880239520968516,
+  mean: 60.00219641983565,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999995634,
+  bytes: 380448
+}
+reload canvas attached 426
+reload held slow-life-farm:world 426
+reload first rendered frame 3434
+reload first read 36 36 176 2 [
+  [ 'Bơ', 0, 99.56666666666666, 99.76666666666667, 1, 1 ],
+  [ 'Mơ', 0, 99.46666666666667, 99.68333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.45, 99.65, 1, 1 ]
+]
+reload write current 5515
+reload commit 5535
+reload current 37 178 2
+  ok 2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.2m)
+  x  3 [chromium] › ..\..\tests\browser\controls.spec.ts:11:1 › PA-03 desktop movement tap and sprint during captured mouse look (5.1s)
+(node:20564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (8.8s)
+  ok 5 [chromium] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (3.7s)
+
+
+  1) [chromium] › ..\..\tests\browser\controls.spec.ts:11:1 › PA-03 desktop movement tap and sprint during captured mouse look
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < -0.002
+    Received:   5.5004424150831265e-9
+
+    Call Log:
+    - Timeout 1500ms exceeded while waiting on the predicate
+
+      30 |   await page.mouse.move(510,320)
+      31 |   await freeze(false)
+    > 32 |   await expect.poll(async () => (await eye(page)).z, { timeout: 1500 }).toBeLessThan(-.002)
+         |                                                                         ^
+      33 |   await page.keyboard.down('Shift')
+      34 |   await page.keyboard.down('w')
+      35 |   await page.mouse.move(550,320,{ steps: 5 })
+        at E:\Documents\my_project\slow-life-farm\tests\browser\controls.spec.ts:32:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    baseline\controls-PA-03-desktop-mov-a5820--during-captured-mouse-look-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: baseline\controls-PA-03-desktop-mov-a5820--during-captured-mouse-look-chromium\error-context.md
+
+  1 failed
+    [chromium] › ..\..\tests\browser\controls.spec.ts:11:1 › PA-03 desktop movement tap and sprint during captured mouse look
+  4 passed (3.0m)

@@ -1,0 +1,70 @@
+Running 10 tests using 1 worker
+
+160.0.8195.19 {
+  medianDraws: 32,
+  maxDraws: 52,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.199999999997,
+  fps: 59.880239520968516,
+  mean: 60.002795471336455,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000004366,
+  bytes: 383389
+}
+reload canvas attached 1207
+reload held slow-life-farm:world 1214
+reload first rendered frame 4194
+reload first read 41 41 182 2 [
+  [ 'Bơ', 0, 99.5, 99.7, 1, 1 ],
+  [ 'Mơ', 0, 99.45, 99.66666666666667, 0, 1 ],
+  [ 'Mè', 5, 99.36666666666666, 99.58333333333333, 1, 1 ]
+]
+reload write current 6231
+reload commit 6233
+reload current 42 184 2
+  ok  1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.3m)
+160.0.8195.19 {
+  medianDraws: 49,
+  maxDraws: 55,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 600,
+  ms: 10016.100000000006,
+  fps: 59.880239520968516,
+  mean: 59.9035552760056,
+  longFrames100ms: 0,
+  maxFrameMs: 33.400000000001455,
+  p95: 16.799999999995634,
+  bytes: 383389
+}
+reload canvas attached 401
+reload held slow-life-farm:world 402
+reload first read 37 37 177 2 [
+  [ 'Bơ', 0, 99.55, 99.75, 1, 1 ],
+  [ 'Mơ', 0, 99.45, 99.66666666666667, 0, 1 ],
+  [ 'Mè', 5, 99.43333333333334, 99.63333333333334, 1, 1 ]
+]
+reload first rendered frame 3874
+reload write current 6660
+reload commit 6662
+reload current 39 180 2
+  ok  2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.2m)
+  ok  3 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (24.6s)
+  ok  4 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (12.6s)
+  ok  5 [chromium] › ..\..\tests\browser\controls.spec.ts:11:1 › PA-03 desktop movement tap and sprint during captured mouse look (8.3s)
+  ok  6 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (6.8s)
+  ok  7 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement (12.9s)
+  ok  8 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement (13.3s)
+  ok  9 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (6.0s)
+  ok 10 [chromium] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (3.5s)
+
+  10 passed (4.1m)
