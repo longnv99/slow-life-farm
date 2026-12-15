@@ -1,0 +1,9 @@
+﻿
+Running 4 tests using 1 worker
+
+  ok 1 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (45.7s)
+  ok 2 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (24.0s)
+  ok 3 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (17.1s)
+  ok 4 [chromium] › ..\..\tests\browser\scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both (12.0s)
+
+  4 passed (1.9m)

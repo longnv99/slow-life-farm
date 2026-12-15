@@ -57,7 +57,7 @@ export async function open(page: Page, fixture?: Fixture) {
   await page.goto('/')
   await page.waitForFunction(() => {
     const gl = document.querySelector('canvas')?.getContext('webgl2')
-    return !!gl?.getParameter(gl.CURRENT_PROGRAM)
+    return !!gl?.getParameter(gl.CURRENT_PROGRAM) && !!document.querySelector('footer')
   })
   return errors
 }

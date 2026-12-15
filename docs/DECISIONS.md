@@ -80,3 +80,14 @@ Quyết định triển khai trong phạm vi được giao. Giá chưa quy đị
 - D46. Giữ tick 60 Hz, giới hạn 5 bước, input chuẩn hóa, tốc độ 2,65/4,8 m/s và hệ mét. Giới hạn thay đổi của cả vector vận tốc theo yaw. Thử 13,25 m/s² khi tăng tốc, 15,9 m/s² khi hãm, 24 m/s² khi hãm trên tốc độ đi. Từ đi tối đa, hãm 10 tick, đi thêm 0,19875 m. Nhả bình thường có hãm. Hủy stick, ngắt phiên, reset hoặc khóa câu cắt đà ngang. Pause giữ quỹ đạo nhảy theo thời gian active.
 - D47. [Mặt đỡ](../src/world/ground.ts) trả cao độ chân và trần tương đối với land.level, pháp tuyến, vùng, vật liệu và cờ ướt. Chiều cao kiểm tra thân 1,8 m, mắt 1,65 m. Nền thế giới hiện tại vẫn phẳng. Chỉ tiêm fixture dốc/bậc trong test. Dùng lift cho độ cao chân kể cả khi đang đứng, grounded cho trạng thái tiếp xúc. Ray, mắt và cung câu dùng cùng mốc. Giữ lưới và bán kính cũ.
 - D48. [Pose](../src/core/preview.ts) đếm quãng đường XZ được chấp nhận khi có nền. Tích phần bước theo vận tốc, thử 1,12 m mỗi bước đi và 1,48 m mỗi bước chạy. step đổi chân, landing chứa tốc độ chạm, chỉ có ở tick phát sinh. Bộ nhận tương lai phải đọc theo tick. Chưa phát âm, rung hay thêm offset camera. Không lưu pose trong world. Các trị số cảm giác còn cần playtest.
+
+## 15/12/2026 · 06A · PA-02
+
+- D49. Nội suy vị trí, dùng ngay hướng nhìn theo delta 0,003 rad/px × độ nhạy. Giữa hai tick chỉ xem delta đang chờ. Tick kế tiếp vẫn lấy một lần cho di chuyển và ngắm. Giữ nguyên giới hạn pitch, khóa câu, hướng phao và pose dùng cho ray, cung ném và âm thanh.
+- D50. [EyeMotion](../src/core/camera.ts) dùng hai mẫu ở 60 Hz. Thử biên độ nhịp bước 9 mm, dịch ngang theo gia tốc tối đa 6 mm, hạ mắt khi đáp tối đa 24 mm trong 220 ms. Làm dịu thay đổi cao độ nền. Giới hạn góc của mặt phẳng cắt gần trong bán kính 13 cm, chừa khoảng trống dưới trần. Khi nghỉ chỉ tay cầm cần thở nhẹ 2,5 mm. Không lắc đường chân trời hoặc làm mờ.
+- D51. FOV dọc 65–90°, mặc định 70°. Tùy chọn chạy mở thêm tối đa 2° theo tốc độ thực, mặc định tắt. Settings v1 đọc được bản cũ khi thiếu hai trường mới. Dùng lại Giảm rung (steady) để tắt chuyển động phụ, thay đổi FOV khi chạy và rung câu. Ưu tiên lựa chọn đã lưu, nếu chưa có thì theo hệ điều hành khi tải. Assist độc lập. Không đổi world v5.
+
+## 15/12/2026 · Tải cảnh sau PA-02
+
+- D52. Dùng chung ba texture cùng seed trong một cảnh. Không cache toàn cục. Với canvas nhiều nét, ưu tiên raster trên CPU khi trình duyệt hỗ trợ. Giữ nguyên thuật toán, bộ lọc, vật liệu, bóng và phản chiếu. [Đo từng thay đổi](evidence/06A/initial-load/README.md).
+- D53. Ưu tiên biên dịch shader cảnh tĩnh cho hai đích vẽ khi có hỗ trợ song song. Giữ import động Lake và đường đọc save hiện có. Chỉ gắn điều khiển, HUD và cho phép chạy mô phỏng sau khi khôi phục phiên và vẽ khung chính, không dựa vào sự kiện tải trang hoặc sự tồn tại của canvas.

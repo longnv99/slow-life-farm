@@ -1,0 +1,52 @@
+Running 12 tests using 1 worker
+
+  x   1 [chrome] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (33.1s)
+  ok  2 [chrome] › ..\..\tests\browser\farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (20.0s)
+158.0.8127.108 98 1 7
+  ok  3 [chrome] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (16.2s)
+chrome 158.0.8127.108 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok  4 [chrome] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (4.2s)
+  ok  5 [chrome] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (7.1s)
+  ok  6 [chrome] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (4.2s)
+  ok  7 [edge] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (20.9s)
+  ok  8 [edge] › ..\..\tests\browser\farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (15.8s)
+159.0.4402.55 98 1 7
+  ok  9 [edge] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (15.0s)
+edge 159.0.4402.55 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok 10 [edge] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (5.7s)
+  ok 11 [edge] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (8.6s)
+  ok 12 [edge] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (3.8s)
+
+
+  1) [chrome] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('button', { name: '4×' })
+    Expected: "true"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('button', { name: '4×' }) with timeout 10000ms
+      - waiting for getByRole('button', { name: '4×' })
+
+
+      143 |     await press('i')
+      144 |     await expect(page.locator('.bag')).toContainText('5 hạt · 0 rau')
+    > 145 |     await expect(page.getByRole('button', { name: '4×' })).toHaveAttribute('aria-pressed', 'true')
+          |                                                            ^
+      146 |     expect((await snapshot(page))!.data.plots['plot-2']!.growthMinutes).toBeLessThanOrEqual(
+      147 |       saved.data.plots['plot-2']!.growthMinutes + 0.08,
+      148 |     )
+        at tests\browser\farm.spec.ts:145:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\farm-farm-desktop-1366x768-30500-el-removal-pause-and-reload-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\farm-farm-desktop-1366x768-30500-el-removal-pause-and-reload-chrome\error-context.md
+
+  1 failed
+    [chrome] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload
+  11 passed (2.9m)

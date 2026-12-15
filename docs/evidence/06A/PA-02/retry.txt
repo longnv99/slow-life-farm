@@ -1,0 +1,9 @@
+﻿
+Running 2 tests using 1 worker
+
+158.0.8127.108 98 1 7
+  ok 1 [chrome] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (31.5s)
+158.0.8127.108 98 1 7
+  ok 2 [chrome] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (30.9s)
+
+  2 passed (1.2m)

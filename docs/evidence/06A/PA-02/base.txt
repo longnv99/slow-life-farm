@@ -1,0 +1,73 @@
+﻿
+Running 6 tests using 1 worker
+
+(node:12232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+160.0.8195.19 {
+  medianDraws: 49,
+  maxDraws: 52,
+  oscillators: 39,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 598,
+  ms: 10016.300000000003,
+  fps: 59.880239520968516,
+  mean: 59.70268462406276,
+  longFrames100ms: 0,
+  maxFrameMs: 50,
+  p95: 16.799999999995634,
+  bytes: 378783
+}
+reload canvas attached 423
+reload held slow-life-farm:world 430
+reload first rendered frame 10662
+Fixed loop dropped excess steps: 120
+reload first read 38 38 179 2 [
+  [ 'Bơ', 0, 99.53333333333333, 99.73333333333333, 1, 1 ],
+  [ 'Mơ', 0, 99.5, 99.7, 0, 1 ],
+  [ 'Mè', 5, 99.41666666666667, 99.61666666666666, 1, 1 ]
+]
+reload write current 11578
+reload commit 11583
+reload current 39 180 2
+  ok 1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.5m)
+160.0.8195.19 {
+  medianDraws: 51,
+  maxDraws: 55,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 600,
+  ms: 10016.200000000004,
+  fps: 59.880239520968516,
+  mean: 59.902957209320874,
+  longFrames100ms: 0,
+  maxFrameMs: 33.30000000000291,
+  p95: 16.799999999995634,
+  bytes: 378783
+}
+reload canvas attached 399
+reload held slow-life-farm:world 400
+reload first rendered frame 10363
+Fixed loop dropped excess steps: 130
+reload first read 36 36 176 2 [
+  [ 'Bơ', 0, 99.56666666666666, 99.76666666666667, 1, 1 ],
+  [ 'Mơ', 0, 99.46666666666667, 99.68333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.45, 99.65, 1, 1 ]
+]
+reload write current 12279
+reload commit 12284
+reload current 37 178 2
+  ok 2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.4m)
+  ok 3 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement (21.0s)
+  ok 4 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement (22.4s)
+  ok 5 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (15.8s)
+  ok 6 [chromium] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (11.2s)
+
+  6 passed (4.1m)

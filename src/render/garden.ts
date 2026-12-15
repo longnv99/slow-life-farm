@@ -19,7 +19,7 @@ import { bodies, generator } from '../world/layout'
 import { extensions } from './structures'
 import { pens } from '../animals/config'
 import { housed } from '../farm/expansion'
-import { soil } from './batch'
+import type { Maps } from './batch'
 import { plantGeometry } from './plants'
 
 const beds = bodies.filter((b) => b.kind === 'plot')
@@ -82,11 +82,11 @@ function wateringCan() {
   return group
 }
 
-export function garden() {
+export function garden(maps: Maps) {
   const group = new Group()
-  const { parts, entry, barns } = extensions()
+  const { parts, entry, barns } = extensions(maps)
   group.add(entry, ...barns, ...parts)
-  const earth = soil()
+  const earth = maps.soil
   const bed = new InstancedMesh(
     ridges(),
     new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: 0.02 }),

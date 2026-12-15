@@ -90,6 +90,10 @@ export class Input {
     this.dy += dy
   }
 
+  // A display frame can arrive before the next simulation tick. Only sample() consumes input.
+  get lookX() { return this.dx }
+  get lookY() { return this.dy }
+
   sample(): InputFrame {
     const right = this.stickX + Number(this.keys.has('KeyD')) - Number(this.keys.has('KeyA'))
     const forward = this.stickY + Number(this.keys.has('KeyW')) - Number(this.keys.has('KeyS'))

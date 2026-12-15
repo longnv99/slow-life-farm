@@ -1,5 +1,13 @@
 # Asset manifest
 
+## Tải cảnh sau PA-02 · 15/12/2026
+
+Tái sử dụng vân gỗ 1024×512, đất 512×512 và tán thông 256×640 của [batch.ts](../src/render/batch.ts) và [shore.ts](../src/render/shore.ts) cho cả thế giới và các nhóm mở rộng. Số canvas nguồn tương ứng giảm từ 8/9/9 xuống 1/1/1. Diện tích RGBA8 lý thuyết của ba nhóm giảm từ 30,625 MiB xuống 3,625 MiB, chưa tính mipmap, bản sao hay bộ nhớ tạm. Không phải số đo VRAM. Không đổi seed, kích thước, quyền sử dụng hoặc thêm tài nguyên phân phối. [Ảnh và log nội bộ](evidence/06A/initial-load/) chỉ dùng QA.
+
+## 06A · PA-02 · 15/12/2026
+
+Giữ tay và cần nội bộ [tackle.ts](../src/render/tackle.ts). Chỉ thêm dịch chuyển theo nhịp thở vào điểm cầm khi nghỉ. Camera, FOV và chuyển động được tính bằng mã. Không thêm mesh, texture, âm, gói, nguồn ngoài hay chi phí bản quyền. [Ảnh, clip WebM và số đo](evidence/06A/PA-02/) do Playwright thu cục bộ từ bản dựng của dự án, phục vụ QA, không đóng gói vào dist. Chưa duyệt rig hoặc art cuối.
+
 ## 06A · PA-01 · 15/12/2026
 
 Không thêm tài nguyên runtime, dependency, license hay nguồn ngoài. Các trường chất liệu và độ ướt trong [ground.ts](../src/world/ground.ts) là dữ liệu tiếp xúc. Dốc, bậc và đá ướt dùng fixture số. Chưa có âm bước hoặc rig mới. [Clip, ảnh bến và số đo](evidence/06A/PA-01/) do Playwright ghi cục bộ từ dist của dự án, chỉ dùng cho QA, ngoài gói phát hành.

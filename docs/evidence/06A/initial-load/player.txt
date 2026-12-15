@@ -1,0 +1,13 @@
+Running 9 tests using 1 worker
+
+  ok 1 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (12.9s)
+  ok 2 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (6.6s)
+  ok 3 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (6.1s)
+  ok 4 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement (14.0s)
+  ok 5 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement (13.1s)
+  ok 6 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (6.2s)
+  ok 7 [chromium] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (3.6s)
+  ok 8 [chromium] › ..\..\tests\browser\scene.spec.ts:192:1 › context loss stops the scene and allows a clean reload (4.5s)
+  ok 9 [chromium] › ..\..\tests\browser\scene.spec.ts:212:1 › fullscreen toggles and visibility loss pauses the scene (3.3s)
+
+  9 passed (1.3m)

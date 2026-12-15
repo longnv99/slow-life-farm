@@ -33,7 +33,8 @@ Giới hạn camera trên bến thử chỉ áp dụng ở Phase 00. Tick 1 và 
 - `world/layout.ts` chứa thông số theo mét, tọa độ mặt đất XZ, đường đất, bán kính hồ theo góc, công trình, vật cản, điểm tương tác có ID và seed. Gốc (0,0) là hiên, nhìn về −Z. Mặt nước Y = 0, nền đi bộ Y = 0,48. Biên ngoài ±75 m. Cấu hình camera và di chuyển ở `player`, cấu hình drag/stick/DPR giữ trong `config.ts`.
 - `core/preview.ts` giữ entry homePose/move. `world/navigation.ts` lập lưới tĩnh 5 m, mở rộng vùng tra cứu theo tầm 2,5 m. Di chuyển bằng đĩa bán kính 0,32 m, chia bước ≤ 6 cm, thử riêng từng trục để trượt dọc vật cản. Bờ hồ dùng cùng hàm với renderer và có hành lang riêng cho bến. Nhảy có trọng lực, không bỏ va chạm ngang.
 - `world/interaction.ts` tiêu thụ lệnh một lần trong fixed step, raycast từ mắt qua tâm màn hình, chọn hộp gần nhất kể cả vật che. Ô đất đi qua được, có ID plot-1 đến plot-24. Đèn và hotbar là trạng thái trong phiên. HUD đọc khoảng 8 Hz và cập nhật ngay khi có lệnh. Chưa thêm nghiệp vụ vật phẩm, canh tác hoặc câu cá.
-- `render/Lake.tsx` điều phối camera nội suy, bóng tĩnh và phản chiếu khi đổi góc. `terrain.ts` ghép các vành địa hình quanh hồ. `batch.ts`, `structures.ts`, `nature.ts` và `Deck.tsx` dựng đồ vật theo nhóm instance, texture nội bộ, bảng tên, dây và đèn. Thiết bị có con trỏ thô giảm mật độ cỏ, bóng và độ phân giải phản chiếu. Chưa triển khai auto quality.
+- `render/Lake.tsx` điều phối camera, bóng tĩnh và phản chiếu khi đổi pose, FOV, near hoặc aspect. `terrain.ts` ghép các vành địa hình quanh hồ. `batch.ts`, `structures.ts`, `nature.ts` và `Deck.tsx` dựng đồ vật theo nhóm instance, texture nội bộ, bảng tên, dây và đèn. Thiết bị có con trỏ thô giảm mật độ cỏ, bóng và độ phân giải phản chiếu. Chưa triển khai auto quality.
+- PA-02 giữ `move → guideAim → session.step → Interaction.update` ở 60 Hz. [EyeMotion](../src/core/camera.ts) lấy hai mẫu dịch chuyển để nội suy vị trí, dùng trực tiếp góc ngắm và đọc delta còn chờ khi không khóa. Chỉ `Input.sample()` tiêu thụ delta. Mắt hiển thị và FOV không truyền về ray, AI, âm thanh hay quỹ đạo phao. Khi khóa câu, bỏ hiệu ứng di chuyển, giữ góc theo phao và chỉ cho rung nếu không bật steady.
 
 ## Phase 02 · Farming
 
@@ -76,9 +77,15 @@ Giới hạn camera trên bến thử chỉ áp dụng ở Phase 00. Tick 1 và 
 
 ## Save và kế hoạch tương thích
 
-Nguồn hiện hành là [world.ts](../src/persistence/world.ts), [farm.ts](../src/farm/farm.ts), [session.ts](../src/farm/session.ts) và [settings.ts](../src/persistence/settings.ts). World v5 bọc schemaVersion, revision, savedAt, data. Data chỉ có unlocks, herd, journal cá, pendingCatch, plots, inventory, storage, money, farmClock, activeSeconds và speed. Settings v1 tách riêng sensitivity, assist và steady. Chưa có decorations, safeSpawn lưu riêng hay save vị trí người chơi. Về hiên, khôi phục cá đang chờ, không phát lại hành động dở.
+Nguồn hiện hành là [world.ts](../src/persistence/world.ts), [farm.ts](../src/farm/farm.ts), [session.ts](../src/farm/session.ts) và [settings.ts](../src/persistence/settings.ts). World v5 bọc schemaVersion, revision, savedAt, data. Data chỉ có unlocks, herd, journal cá, pendingCatch, plots, inventory, storage, money, farmClock, activeSeconds và speed. Settings v1 tách riêng sensitivity, assist, steady và hai trường tùy chọn fov, dynamicFov. Khi thiếu, dùng 70° và tắt FOV động. Khi thiếu steady, đọc prefers-reduced-motion lúc mở game. Chưa có decorations, safeSpawn lưu riêng hay save vị trí người chơi. Về hiên, khôi phục cá đang chờ, không phát lại hành động dở.
 
 Giữ DB v1, previous, beforeReplace, chống ghi đè, giới hạn 512 KiB và kiểm schema. Khi mở rộng, thêm bước migration tường minh từ mỗi phiên bản hỗ trợ, kiểm tập khóa cũ **trước** khi thêm trường, cập nhật validFarm, validStock, validJournal và fields, kiểm import/export, reload và rollback. Không chấp nhận schema lạ hoặc save Fishing Retreat. [Ràng buộc cá khi nấu](LIFE_ECONOMY.md) là đầu vào bắt buộc của 07. Giữ cài đặt trình duyệt tách khỏi JSON và không ghi vị trí địa lý chính xác.
+
+## Khung hình đầu sau PA-02
+
+- [App](../src/ui/App.tsx) tải động Lake khi có WebGL2 và đồng thời mở world v5. Canvas có thể gắn vào DOM trước khi đọc xong. [Lake](../src/render/Lake.tsx) chỉ gắn View khi phiên đã rời trạng thái `loading`, kể cả khi cần thông báo lỗi hoặc xử lý bản lưu chỉ đọc. Trong lúc chờ, giữ lắng nghe mất context, blur và ẩn tab.
+- Khởi động với mô phỏng tạm dừng. Lượt vẽ ra texture phản chiếu không mở khóa HUD. Sau `scene.onAfterRender` với đích màn hình, rAF tiếp theo kiểm tra context rồi mới cho phép gắn HUD và điều khiển. Dùng `useLayoutEffect` gắn phím tắt và input trong cùng lần React cập nhật DOM để không mất phím đầu. Vẫn tôn trọng các điều kiện dừng khác như mất focus hoặc cá chờ nhận. Không cộng thời gian tải vào tiến trình nông trại.
+- Tạo một bộ vân gỗ, đất và tán thông cho mỗi cảnh, giữ các map bất biến và giải phóng chung khi bỏ cảnh. Canvas 2D nhiều nét dùng gợi ý `willReadFrequently` để tránh dồn việc lên GPU trước khi tải texture. Khi có `KHR_parallel_shader_compile`, xếp biên dịch vật liệu cảnh tĩnh cho màn hình và mặt hồ trước khi vẽ. Không chờ biên dịch toàn bộ công cụ và vật nuôi. [Phép đo](evidence/06A/initial-load/README.md).
 
 ## Ngân sách và hồi quy
 

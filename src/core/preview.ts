@@ -17,12 +17,20 @@ export function stop(pose: Pose): Pose {
   return { ...pose, vx: 0, vz: 0, stride: 0, step: null, landing: 0 }
 }
 
+export function lookYaw(yaw: number, dx: number, sensitivity: number) {
+  return yaw - dx * (preview.dragRadiansPerPixel * sensitivity)
+}
+
+export function lookPitch(pitch: number, dy: number, sensitivity: number) {
+  const next = pitch - dy * (preview.dragRadiansPerPixel * sensitivity)
+  return Math.max(-player.pitchLimit, Math.min(player.pitchLimit, next))
+}
+
 export function move(
   pose: Pose, input: InputFrame, dt: number, sensitivity: number, gate?: Body, ground: Ground = groundAt,
 ): Pose {
-  const scale = preview.dragRadiansPerPixel * sensitivity
-  const yaw = pose.yaw - input.lookX * scale
-  const pitch = Math.max(-player.pitchLimit, Math.min(player.pitchLimit, pose.pitch - input.lookY * scale))
+  const yaw = lookYaw(pose.yaw, input.lookX, sensitivity)
+  const pitch = lookPitch(pose.pitch, input.lookY, sensitivity)
   const speed = input.run ? player.run : player.speed
   const sin = Math.sin(yaw), cos = Math.cos(yaw)
   const tx = (input.right * cos - input.forward * sin) * speed || 0

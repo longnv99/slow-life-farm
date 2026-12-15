@@ -1,0 +1,86 @@
+﻿
+Running 4 tests using 1 worker
+
+  x  1 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (1.0m)
+  x  2 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (1.0m)
+  x  3 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (1.0m)
+  ok 4 [chromium] › ..\..\tests\browser\scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both (18.1s)
+
+
+  1) [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.press: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('slider', { name: /Góc nhìn dọc/ })
+
+
+      47 |       expect(await camera(page)).toEqual(initial)
+      48 |       await press('Tạm dừng')
+    > 49 |       await fov.press('Home')
+         |                 ^
+      50 |       await press(/Mở rộng góc khi chạy/)
+      51 |       await page.screenshot({ path: prefix + 'settings.png' })
+      52 |       await press('Tiếp tục')
+        at tests\browser\camera.spec.ts:49:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\camera-desktop-PA-02-camer-ca436--motion-controls-and-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\camera-desktop-PA-02-camer-ca436--motion-controls-and-reload-chromium\error-context.md
+
+  2) [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.press: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('slider', { name: /Góc nhìn dọc/ })
+
+
+      47 |       expect(await camera(page)).toEqual(initial)
+      48 |       await press('Tạm dừng')
+    > 49 |       await fov.press('Home')
+         |                 ^
+      50 |       await press(/Mở rộng góc khi chạy/)
+      51 |       await page.screenshot({ path: prefix + 'settings.png' })
+      52 |       await press('Tiếp tục')
+        at tests\browser\camera.spec.ts:49:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\camera-touch-PA-02-camera--b4a6c--motion-controls-and-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\camera-touch-PA-02-camera--b4a6c--motion-controls-and-reload-chromium\error-context.md
+
+  3) [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.press: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('slider', { name: /Độ nhạy camera/ })
+
+
+      79 |   await expect(page.getByRole('dialog')).toBeVisible()
+      80 |   await page.keyboard.up('w')
+    > 81 |   await page.getByRole('slider', { name: /Độ nhạy camera/ }).press('ArrowRight')
+         |                                                              ^
+      82 |   await page.getByRole('button', { name: 'Tiếp tục' }).click()
+      83 |   await frames(page)
+      84 |   const resumed = await view(page)
+        at tests\browser\scene.spec.ts:81:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\scene-desktop-movement-dra-23670-and-settings-survive-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\scene-desktop-movement-dra-23670-and-settings-survive-reload-chromium\error-context.md
+
+  3 failed
+    [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload
+    [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload
+    [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload
+  1 passed (3.5m)

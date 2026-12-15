@@ -1,15 +1,17 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 15/12/2026
 
-**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai chuyển động PA-01 trong 06A. **06A PARTIAL**. K11-01 tái hiện trên touch giả lập. Xem [lượt PA-01](docs/PROGRESS.md) và [hồ sơ kiểm thử](docs/evidence/06A/PA-01/). Dừng trước PA-02.
+**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai PA-01, camera PA-02 và [tối ưu tải cảnh](docs/evidence/06A/initial-load/README.md). **06A PARTIAL**. Xem [tiến độ](docs/PROGRESS.md), [hồ sơ di chuyển](docs/evidence/06A/PA-01/) và [hồ sơ camera](docs/evidence/06A/PA-02/). Dừng tại đây, chưa triển khai PA-03.
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
-| Mã đang đánh giá | Nhánh `main`, PA-01 trong cây làm việc trên `a9f7402`, package `0.0.1`, world schema v5. |
+| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh trong cây làm việc, package `0.0.1`, world schema v5. |
 | Tài liệu | Kit v1.1 và tệp bàn giao được bổ sung sau mốc `6cbf4ab`. Nếu checkout riêng mốc đó, bạn sẽ thấy bộ tài liệu cũ. |
 | Kết quả kiểm toán trước PA-01 | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
 | PA-01 · Lake-DhPs4UiX | Typecheck, lint, build và 151/151 unit qua. 46/47 Chromium và 2/2 ca di chuyển mới qua. Chạy lại riêng K11-01 trượt 2/2. Xem [số đo, ảnh và clip](docs/evidence/06A/PA-01/README.md). |
-| Việc còn mở | Xử lý K11-01 và kiểm lại gate PA-01. Cần playtest người thật trên thiết bị đích. Chờ giao việc tiếp. |
+| PA-02 · Lake-BEB_P7oH | Typecheck, lint, build và 159/159 unit qua. Chromium 49/51, Chrome/Edge 11/12, LIFE-01 Chrome thử lại 2/2. [Đối chiếu góc nhìn, độ trễ và chi phí](docs/evidence/06A/PA-02/README.md). |
+| Tải cảnh · Lake-vfrxTJrr | Dùng chung texture, ưu tiên shader cảnh tĩnh, gắn HUD và input sau khi vẽ khung chính. Production plain cold / warm 20,79 / 15,97 s → 3,43 / 2,41 s. [So sánh, ảnh và log](docs/evidence/06A/initial-load/README.md). |
+| Việc còn mở | Xác minh độ trễ vuốt trên thiết bị đích, playtest thường và giảm chuyển động, theo dõi các khung hình dài. Chờ giao việc tiếp. |
 | Mục đích tệp | Dùng độc lập để review kiến trúc, lộ trình và chất lượng, hoặc soạn prompt. Các liên kết tương đối dẫn tới mã, đặc tả và bằng chứng khi mở trong repo. |
 
 **Cách đọc trạng thái** — DONE thuộc phạm vi nghiệm thu tại thời điểm đóng phase. PASS/FAIL thuộc một phép thử trên một build cụ thể. UNVERIFIED là thiếu bằng chứng. NOT STARTED là chưa triển khai phạm vi mới. Các con số ở mục 11–12 là tiêu chí hoặc thông số dự kiến. Mục 13 ghi mốc kiểm toán trước PA-01.
@@ -31,11 +33,11 @@ Phiên bản theo [package.json](package.json) và [lockfile](package-lock.json)
 1. [main.tsx](src/main.tsx) thử WebGL2. [App](src/ui/App.tsx) quản lý vòng đời trang, dialog, tạm dừng và tải lười [Lake](src/render/Lake.tsx). Bàn phím, chuột và touch cùng đi qua `Input`. Lệnh và delta được lấy theo bước mô phỏng để tránh thực hiện lại khi một frame có nhiều tick.
 2. `useFrame` trong Lake điều phối [FixedLoop](src/core/loop.ts) ở 60 Hz, tối đa 5 bước mỗi frame và báo bước bỏ. Di chuyển cập nhật pose, `FarmSession.step` tiến mô phỏng, `Interaction.update` xử lý lệnh trong ngữ cảnh hiện tại. FSM câu có khóa điều khiển riêng. AI phân lượt quyết định 4 Hz, di chuyển ở bước mô phỏng, pulse nông trại 1 Hz.
 3. Domain TypeScript kiểm điều kiện, tạo trạng thái mới và phản hồi. Ví dụ khi hái, kiểm ô chín và sức chứa trước khi đổi ô cùng túi. `FarmSession` đánh dấu thay đổi, tuần tự hóa lần ghi, theo dõi revision và bản đã commit. Cử động có thể phát ngay. Xác nhận nhận hàng chờ đúng phiên bản túi được ghi.
-4. Lake nội suy camera, đồng bộ cây, đàn, cần, âm và hiệu ứng, cập nhật HUD theo sự kiện hoặc khoảng 0,125 giây. Có instancing, LOD cây, cache phản chiếu và cập nhật bóng khi cần. DPR hiện giới hạn theo `pointer: coarse` ở 1 hoặc 1,5. Chưa có ba preset hoàn chỉnh.
+4. Lake dùng [EyeMotion](src/core/camera.ts) nội suy vị trí mắt, đọc trực tiếp góc ngắm và delta đang chờ khi không khóa. Hướng phao vẫn xử lý một lần mỗi tick. Lake đồng bộ cây, đàn, cần, âm và hiệu ứng, cập nhật HUD theo sự kiện hoặc khoảng 0,125 giây. Có instancing, LOD cây, cache phản chiếu và cập nhật bóng khi cần. DPR hiện giới hạn theo `pointer: coarse` ở 1 hoặc 1,5. Chưa có ba preset hoàn chỉnh.
 
 **Hai miền thời gian.** FarmClock chỉ tiến khi phiên chơi active. Hệ số 1×/2×/4× tác động tăng trưởng, nhu cầu và sản lượng, giữ nguyên nhịp câu. Pause, nền, thời gian đóng trang và đổi giờ máy không được bù tiến trình. Hiện Lake truyền `normal`, ban ngày, câu dùng điều kiện mặc định. Domain đã nhận được tín hiệu thử. EnvironmentClock và nguồn live còn chờ 08.
 
-**Dữ liệu bền vững.** World v5 trong IndexedDB v1 có `current`, `previous` và `beforeReplace`, đọc dữ liệu Farm Retreat v1–4 hợp lệ. Revision được kiểm khi ghi, kết hợp Web Locks nếu hỗ trợ. Các thay đổi quan trọng yêu cầu ghi sớm, các lần ghi nối tiếp dùng snapshot. Khôi phục, nhập JSON tối đa 512 KiB và tạo mới có kiểm tra, xác nhận thay thế. LocalStorage settings v1 chứa sensitivity, Assist, steady riêng. Reload khôi phục tiến trình và phần thưởng cá đang chờ. Người chơi trở về hiên.
+**Dữ liệu bền vững.** World v5 trong IndexedDB v1 có `current`, `previous` và `beforeReplace`, đọc dữ liệu Farm Retreat v1–4 hợp lệ. Revision được kiểm khi ghi, kết hợp Web Locks nếu hỗ trợ. Các thay đổi quan trọng yêu cầu ghi sớm, các lần ghi nối tiếp dùng snapshot. Khôi phục, nhập JSON tối đa 512 KiB và tạo mới có kiểm tra, xác nhận thay thế. LocalStorage settings v1 chứa sensitivity, assist, steady, fov và dynamicFov, tương thích bản cũ. Reload khôi phục tiến trình và phần thưởng cá đang chờ. Người chơi trở về hiên.
 
 ## 3. Bản đồ thư mục và trách nhiệm
 
@@ -66,7 +68,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 | [05 · Inventory](phases/05-inventory.md) | Túi, kho, quầy, phục hồi và đa thẻ | 15/12 · LIFE-01–02, SAVE-01–05, 99 unit |
 | [06 · Farm Expansion](phases/06-farm-depth.md) | 8 cây, đất mở rộng, nhà kính, đủ 5 loài nuôi. Mốc alpha | 15/12 · FARM-01–07, AN-01–04, AN-06, 136 unit, 24 ca Chromium qua nhiều lượt |
 
-**Đang thực hiện** — 06A đã có PA-01. [D46–48](docs/DECISIONS.md) ghi cấu hình và hợp đồng tiếp xúc. **Chưa bắt đầu** — PA-02–04, 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
+**Đang thực hiện** — 06A đã có PA-01 và PA-02. [D46–53](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera và tải cảnh. **Chưa bắt đầu** — PA-03–04, 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
 
 ## 5. Gameplay đã triển khai và mức hoàn thiện
 
@@ -88,14 +90,22 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 |---|---|---|
 | Đồ họa | [Vườn](docs/evidence/06/garden.png) đọc rõ luống và giống. [Kính](docs/evidence/06/interior.png) có khung mái, lối gỗ và van. [Bò](docs/evidence/06/cow.png) có hình dáng và mảng lông dễ nhận. | Lá phẳng, quả lặp, chân và thân còn lộ khối, hàng thông ít biến thiên. Cần xem chuyển trọng lượng, bóng tiếp xúc và chuyển LOD trong clip. Chưa duyệt art cuối. |
 | Gameplay | Các vòng trồng, nuôi, câu, bán, tái đầu tư và lưu đã liên kết. Hủy và đầy túi có đường xử lý. | Độ sâu sinh hoạt và động lực chơi nhiều phiên chưa được kiểm chứng. Chưa đủ dữ liệu để đổi balance. |
-| Player Movement | [move](src/core/preview.ts) lấy hướng theo yaw, đi 2,65 m/s, chạy 4,8 m/s, mắt 1,65 m, FOV 70°, pitch ±1,42 rad. Tăng tốc trong 12 tick khi đi, hãm 10 tick. Có bước theo quãng đường sau va chạm, nền, trọng lực, va trần, tiếp đất và trượt. | Dốc/bậc mới ở fixture. Chưa có xử lý camera riêng, âm bước, tay hoặc chạy touch tương đương Shift. |
+| Player Movement | [move](src/core/preview.ts) lấy hướng theo yaw, đi 2,65 m/s, chạy 4,8 m/s, mắt 1,65 m, pitch ±1,42 rad. Tăng tốc trong 12 tick khi đi, hãm 10 tick. Camera có nhịp bước, lắc theo gia tốc, đáp và Giảm rung. FOV 65–90°, mặc định 70°, mở rộng khi chạy là tùy chọn. | Dốc/bậc mới ở fixture. Chưa có âm bước, rig chung hoặc chạy touch tương đương Shift. Chưa có đánh giá độ mỏi, chóng mặt của người chơi. |
 | World Interaction | [Navigation](src/world/navigation.ts) dùng lưới 5 m, bán kính 0,32 m, bước con ≤6 cm. Ray trung tâm xét hộp gần nhất và che khuất trong tầm 2,5 m. Đã có giữ tưới, chăm, thu và câu. | HUD, viền và lệnh còn có thể truy vấn đích riêng. Dễ lệch khi mục tiêu di động. Thiếu tay dùng chung, dung sai ngắm và mốc tiếp xúc. Ảnh vuốt gà/xén len trong audit chủ yếu cho thấy phản hồi HUD. |
 | UI/UX | Có dialog, focus-visible, safe area, thông báo ghi, [giá và tồn](docs/evidence/05/touch-shop.png), [chọn giống](docs/evidence/06/compact-seeds.png), [chỉ báo căng dây](docs/evidence/04/touch-fight.png). | Bảng hạt sát joystick và hotbar ở màn nhỏ. Sổ còn tách, thiếu menu chính, tutorial và trợ năng toàn cục. Chưa có kết luận về tỷ lệ bấm nhầm trên máy thật. |
 | Âm và phản hồi | Âm tổng hợp sau gesture, có mute, pan và suy giảm theo vị trí đàn. Hình tay cầm cần và dây đã có. | Cần nhịp bước theo vật liệu, âm trong/ngoài nhà, chuyển cảnh mượt, nghe thử và thử rung trên phần cứng. |
 
 ## 7. Hạn chế, technical debt và known issues
 
-### K11-01 · OPEN · ưu tiên cao
+### PA02-01 · OPEN · độ trễ vuốt
+
+Ở bản cuối, 144/144 mẫu đạt đủ góc ngay khung đổi hướng đầu tiên. Ba trong bốn nhóm đạt p95 ≤2 chu kỳ. Vuốt giả lập ở 60 FPS mất 52,6 ms từ timestamp đến ma trận WebGL, vượt 33,33 ms. P95 sau khi nhận là 4,3 ms. [Đối chứng](docs/evidence/06A/PA-02/README.md) cho thấy cả trang chỉ thay màu nền theo rAF cũng có độ trễ trước listener. Cần đo thực tế trên thiết bị đích. Còn khoảng rAF dài khi xoay lần đầu. Giữ riêng phép đo phản hồi với playtest độ mỏi và chóng mặt.
+
+### K11-01 · đã qua kiểm tra hồi quy sau tối ưu tải cảnh
+
+Bản cuối `Lake-vfrxTJrr` qua typecheck, lint, build, 159 unit. [Chăm gà desktop](docs/evidence/06A/initial-load/save.txt) và [cảm ứng giả lập](docs/evidence/06A/initial-load/retry.txt) có giao dịch mới hoàn tất ở 3,954 và 5,129 giây tính từ điều hướng. Qua hạn gốc 10 giây, còn đủ hai trứng. [Hồ sơ kiểm tra](docs/evidence/06A/initial-load/README.md) tách lượt đầy đủ trên bản trung gian với các lượt kiểm lại sau khi sửa mất phím đầu. Các đoạn bên dưới ghi lịch sử trước tối ưu.
+
+**Cập nhật PA-02** — Trước sửa, cả hai ca qua. Lượt Chromium đầy đủ sau sửa trượt cả hai khi chờ revision. Desktop có commit sau 13,500 s và touch giả lập sau 12,007 s kể từ điều hướng. Hai lần đọc muộn đều còn hai trứng. Xem [log](docs/evidence/06A/PA-02/chromium.txt). Không thay lịch ghi hay thời hạn kiểm tra.
 
 **Cập nhật PA-01** — Lượt đầy đủ 46/47, touch giả lập trượt. Chạy lại riêng trượt cả desktop và touch. Ở hai lượt chẩn đoán, bản ghi mới hoàn tất sau 12,238 s và 10,751 s tính từ điều hướng. Đọc muộn thấy activeSeconds và revision tăng, còn hai trứng. Không kết luận mất save. Giữ hạn 10 s từ canvas visible. [Timeline và giới hạn](docs/KNOWN_ISSUES.md). Phần sau là quan sát trước khi triển khai.
 
@@ -118,7 +128,7 @@ Nợ kiến trúc tập trung tại `Lake` đang điều phối simulation, khó
 
 ## 8. Quyết định kỹ thuật cần giữ
 
-[DECISIONS](docs/DECISIONS.md) lưu diễn biến D01–D48. Khi viết prompt, phân biệt hành vi hiện tại với hướng thiết kế đã chọn.
+[DECISIONS](docs/DECISIONS.md) lưu diễn biến D01–D51. Khi viết prompt, phân biệt hành vi hiện tại với hướng thiết kế đã chọn.
 
 - **D06, D08, D12–15.** Dự án greenfield, không nhập source hay save Fishing Retreat. Giữ hệ mét trên mặt XZ, pose và input dùng chung, gameplay TypeScript tách renderer. Mặc định dùng collision đơn giản và stack hiện có.
 - **D16–25, D35–39.** Giữ luật tăng trưởng, sản lượng, nhu cầu và các ID ổn định qua mở rộng. Đặt thông số trong config. Thay mesh, khoảng cách vẽ hay clip không được đổi tick sản xuất.
@@ -160,7 +170,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 
 ## 11. Phạm vi và Acceptance Criteria của các bước kế tiếp
 
-Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. PA-01 đã triển khai, các phần sau còn ở trạng thái kế hoạch.
+Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. Đã triển khai PA-01 và PA-02, các phần sau còn ở trạng thái kế hoạch.
 
 ### 06A · Chuyển động, camera và tay
 

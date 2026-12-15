@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   BackSide,
   InstancedMesh,
@@ -11,7 +11,8 @@ import {
   WebGLRenderTarget,
   type Group,
 } from 'three'
-import { preview } from '../config'
+import { cameraMotion, preview } from '../config'
+import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
 import { homePose, move, stop } from '../core/preview'
 import type { Input } from '../input/input'
@@ -21,7 +22,7 @@ import { targetAt } from '../world/navigation'
 import { deck, Deck } from './Deck'
 import { createShore } from './shore'
 import { skyShader, vertexShader, waterShader } from './sky'
-import { Batch } from './batch'
+import { Batch, createMaps } from './batch'
 import { terrain } from './terrain'
 import { nature } from './nature'
 import { structures } from './structures'
@@ -32,49 +33,72 @@ import { fishingSpot } from '../fishing/cast'
 import type { FarmSession, Effect } from '../farm/session'
 import type { FarmAudio } from '../audio/farm'
 
-type Props = {
+type Props = CameraOptions & {
   session: FarmSession
   sound: FarmAudio
   input: Input
   reset: number
   sensitivity: number
-  steady: boolean
   paused: boolean
-  onLost: () => void
+  onReady: (ready: true) => void
   onHud: (hud: ReturnType<Interaction['hud']>) => void
 }
 
 function build(low: boolean) {
-  const b = new Batch()
+  const maps = createMaps()
+  const b = new Batch(maps)
   structures(b)
   deck(b)
   nature(b, low)
   const world = b.finish()
-  world.add(terrain(), createShore())
-  return world
+  world.add(terrain(), createShore(maps.pine))
+  return { world, beds: garden(maps) }
 }
 
-function dispose(world: Group) {
+function dispose(...groups: Group[]) {
   const textures = new Set<Texture>()
-  world.traverse((obj) => {
-    if (obj instanceof Mesh || obj instanceof Line) {
+  for (const world of groups) {
+    world.traverse((obj) => {
+      if (!(obj instanceof Mesh || obj instanceof Line)) return
       if (obj instanceof InstancedMesh) obj.dispose()
       obj.geometry.dispose()
       for (const value of Object.values(obj.material)) if (value instanceof Texture) textures.add(value)
       obj.material.dispose()
-    }
-  })
+    })
+  }
   textures.forEach((texture) => texture.dispose())
 }
 
-function View({ input, paused, reset, sensitivity, steady, onLost, onHud, session, sound }: Props) {
+// Only the completed screen pass counts. The mirror renders the same scene first.
+function useFirstFrame(onReady: Props['onReady']) {
+  const scene = useThree((state) => state.scene)
+  useLayoutEffect(() => {
+    const previous = scene.onAfterRender
+    let frame = 0
+    scene.onAfterRender = function (renderer, ...args) {
+      previous.call(this, renderer, ...args)
+      if (renderer.getRenderTarget() !== null) return
+      scene.onAfterRender = previous
+      frame = requestAnimationFrame(() => {
+        if (!renderer.getContext().isContextLost()) onReady(true)
+      })
+    }
+    return () => {
+      scene.onAfterRender = previous
+      cancelAnimationFrame(frame)
+    }
+  }, [scene, onReady])
+}
+
+function View(props: Props) {
+  useFirstFrame(props.onReady)
+  const { input, paused, reset, sensitivity, steady, onHud, session, sound } = props
   const gl = useThree((state) => state.gl)
   const low = matchMedia('(pointer: coarse)').matches
   const shadowSize = low ? 512 : 2048
-  const world = useMemo(() => build(low), [low])
+  const { world, beds } = useMemo(() => build(low), [low])
   const water = useRef<Mesh>(null)
   const highlight = useRef<Group>(null)
-  const beds = useMemo(garden, [])
   const flock = useMemo(chickens, [])
   const rig = useMemo(tackle, [])
   const reelTime = useRef(0)
@@ -83,6 +107,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
   const loop = useRef(new FixedLoop())
   const previous = useRef(homePose())
   const pose = useRef(homePose())
+  const motion = useMemo(() => new EyeMotion(), [])
   const skip = useRef(true)
   const warned = useRef(false)
   const interaction = useMemo(() => new Interaction(session), [session])
@@ -101,28 +126,24 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
   )
 
   useEffect(() => () => target.dispose(), [target])
-  useEffect(() => () => dispose(world), [world])
-  useEffect(() => () => dispose(beds.group), [beds])
+  useEffect(() => () => dispose(world, beds.group), [world, beds])
   useEffect(() => () => dispose(flock.group), [flock])
   useEffect(() => () => dispose(rig.group), [rig])
   useEffect(() => {
-    const canvas = gl.domElement
-    canvas.addEventListener('webglcontextlost', onLost)
-    return () => canvas.removeEventListener('webglcontextlost', onLost)
-  }, [gl, onLost])
-  useEffect(() => {
     previous.current = pose.current = homePose()
+    motion.reset()
     interaction.update(pose.current, 'cancel', 0)
     hudTime.current = 0
-  }, [reset, interaction])
+  }, [reset, interaction, motion])
   useEffect(() => {
     skip.current = true
     if (paused) {
       previous.current = pose.current = stop(pose.current)
+      motion.reset()
       session.fishing.interrupt()
       interaction.interrupt()
     }
-  }, [paused, session, interaction])
+  }, [paused, session, interaction, motion])
 
   useFrame(({ camera, scene }, dt) => {
     const line = session.fishing
@@ -137,6 +158,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
       const frame = input.sample()
       if (input.stopMotion) {
         previous.current = pose.current = stop(pose.current)
+        motion.reset()
         input.stopMotion = false
       }
       if (line.locked) {
@@ -154,16 +176,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
             ? undefined
             : session.gate,
       )
-      const p = pose.current
-      if (line.locked && line.phase !== 'Caught') {
-        if (line.phase !== 'Charging')
-          p.yaw = Math.max(line.origin.yaw - 0.23, Math.min(line.origin.yaw + 0.23, p.yaw))
-        const follow = line.phase === 'Charging' ? line.cast : Math.max(3, line.distance)
-        const pitch = -Math.atan2(1.87, follow)
-        const targetPitch = Math.min(pitch + 0.13, Math.max(pitch - 0.12, p.pitch))
-        p.pitch =
-          Math.abs(targetPitch - p.pitch) < 0.0005 ? targetPitch : p.pitch + (targetPitch - p.pitch) * 0.16
-      }
+      guideAim(pose.current, line)
       session.step(seconds, pulse, 'normal', pose.current)
       interaction.update(pose.current, frame.command, seconds, input.holding)
       if (before !== line.phase) {
@@ -172,6 +185,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
         if (line.phase !== 'Idle' && line.phase !== 'Charging') sound.play(line.phase)
         if (line.phase === 'Bite' && low && !steady) navigator.vibrate?.(55)
       }
+      motion.step(previous.current, pose.current, seconds, steady || line.locked)
       if (line.phase === 'Reeling') {
         if (line.winding && session.time >= reelTime.current) {
           sound.play('Reeling')
@@ -193,27 +207,23 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
-    // A stationary camera must keep its exact pose at every interpolation fraction.
-    const interpolate = (key: 'x' | 'z' | 'lift' | 'yaw' | 'pitch') => {
-      const from = previous.current[key]
-      return from + (pose.current[key] - from) * alpha
+    const eye = motion.frame(previous.current, pose.current, alpha, input, sensitivity, props, line, session.time, paused)
+    camera.position.set(eye.x, eye.y, eye.z)
+    camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
+    if (camera instanceof PerspectiveCamera) {
+      const near = nearPlane(eye.fov, camera.aspect)
+      if (camera.fov !== eye.fov || camera.near !== near) {
+        camera.fov = eye.fov
+        camera.near = near
+        camera.updateProjectionMatrix()
+      }
     }
-    camera.position.set(interpolate('x'), player.eye + land.level + interpolate('lift'), interpolate('z'))
-    const shake = steady
-      ? 0
-      : line.phase === 'Reeling'
-        ? line.surge
-        : line.phase === 'Bite'
-          ? Math.exp(-line.elapsed * 6)
-          : 0
-    camera.rotation.set(
-      interpolate('pitch') + shake * 0.005 * Math.sin(session.time * 24),
-      interpolate('yaw'),
-      0,
-      'YXZ',
-    )
     input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
-    rig.update(camera, pose.current, line, interaction.slot === 5, uniforms.time.value, paused ? 0 : dt)
+    rig.update(camera, pose.current, line, interaction.slot === 5, uniforms.time.value, paused ? 0 : dt, eye.breath)
+    // Queue both output variants together, before the first draw waits for a program.
+    // Only warm the static landscape. Leave hidden tools and livestock out of the queue.
+    const warm = !shadowReady.current && gl.extensions.has('KHR_parallel_shader_compile')
+    if (warm) gl.compile(world, camera, scene)
     if (beds.sync(session.farm, pose.current)) {
       shadowReady.current = false
       mirror.position.y = 0
@@ -254,6 +264,8 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
       Math.abs(mirror.rotation.x + camera.rotation.x) < (line.locked ? 0.004 : 1e-10) &&
       mirror.rotation.y === camera.rotation.y &&
       mirror.aspect === camera.aspect &&
+      mirror.fov === camera.fov &&
+      mirror.near === camera.near &&
       mirror.position.y === -camera.position.y
     )
       return
@@ -265,6 +277,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
     const visible = rig.group.visible
     rig.group.visible = false
     gl.setRenderTarget(target)
+    if (warm) gl.compile(world, mirror, scene)
     gl.render(scene, mirror)
     rig.group.visible = visible
     gl.setRenderTarget(original)
@@ -328,12 +341,12 @@ export default function Lake(props: Props) {
   return (
     <Canvas
       shadows="percentage"
-      camera={{ fov: player.fov, near: 0.04, far: 420 }}
+      camera={{ fov: player.fov, near: cameraMotion.near, far: 420 }}
       gl={{ antialias: true, toneMapping: NoToneMapping }}
       dpr={[1, touch ? preview.dpr.low : preview.dpr.medium]}
       frameloop={props.paused ? 'demand' : 'always'}
     >
-      <View {...props} />
+      {props.session.status !== 'loading' && <View {...props} />}
     </Canvas>
   )
 }

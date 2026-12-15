@@ -1,6 +1,6 @@
 import { CanvasTexture, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace } from 'three'
 import { paddocks, bodies, buildings, type Body } from '../world/layout'
-import { Batch } from './batch'
+import { Batch, type Maps } from './batch'
 import { yard, regions, pens, species } from '../animals/config'
 
 const trim = '#f3d6a0',
@@ -408,16 +408,16 @@ export function structures(b: Batch) {
   }
 }
 
-export function extensions() {
+export function extensions(maps: Maps) {
   const parts = [25, 37].map((first) => {
-    const b = new Batch()
+    const b = new Batch(maps)
     for (const body of bodies) {
       const n = Number(body.id.slice(5))
       if (body.id.startsWith('plot-') && n >= first && n < first + 12) furnishing(b, body)
     }
     return b.finish()
   })
-  const door = new Batch()
+  const door = new Batch(maps)
   for (const s of [-1, 1]) {
     door.board(beam, s * 0.89, 1.25, 0, 0.108, 2.5, 0.14)
     door.board('#487167', 0, 1.25 + s * 1.17, 0, 1.8, 0.15, 0.14)
@@ -429,7 +429,7 @@ export function extensions() {
   const entry = door.finish()
   entry.position.set(14, 0, 10)
   const barns = pens.map((k) => {
-    const b = new Batch(),
+    const b = new Batch(maps),
       x = paddocks[k],
       duck = k === 'duck',
       z = duck ? 12.6 : 33

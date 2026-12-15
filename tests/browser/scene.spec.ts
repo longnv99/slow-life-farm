@@ -10,7 +10,7 @@ async function openLake(page: Page) {
   await page.waitForFunction(() => {
     const canvas = document.querySelector('canvas')!
     const gl = canvas.getContext('webgl2')
-    return gl && !gl.isContextLost() && gl.getParameter(gl.CURRENT_PROGRAM)
+    return gl && !gl.isContextLost() && gl.getParameter(gl.CURRENT_PROGRAM) && !!document.querySelector('footer')
   })
   await page.evaluate(() => new Promise<void>(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
@@ -78,7 +78,7 @@ test('desktop movement, drag, reset, blur and settings survive reload', async ({
   await page.evaluate(() => window.dispatchEvent(new Event('blur')))
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.up('w')
-  await page.getByRole('slider').press('ArrowRight')
+  await page.getByRole('slider', { name: /Độ nhạy camera/ }).press('ArrowRight')
   await page.getByRole('button', { name: 'Tiếp tục' }).click()
   await frames(page)
   const resumed = await view(page)
@@ -93,7 +93,7 @@ test('desktop movement, drag, reset, blur and settings survive reload', async ({
   await expect.poll(() => view(page)).toEqual(initial)
   await page.reload()
   await page.getByRole('button', { name: 'Tạm dừng' }).click()
-  await expect(page.getByRole('slider')).toHaveValue('1.1')
+  await expect(page.getByRole('slider', { name: /Độ nhạy camera/ })).toHaveValue('1.1')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toBeHidden()
   expect(errors).toEqual([])
@@ -205,7 +205,7 @@ test('invalid local settings are preserved with session-only fallback', async ({
   await openLake(page)
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toContainText('chỉ áp dụng cho phiên này')
-  await page.getByRole('slider').press('ArrowRight')
+  await page.getByRole('slider', { name: /Độ nhạy camera/ }).press('ArrowRight')
   expect(await page.evaluate(key => localStorage.getItem(key), storage.settings)).toBe('{bad')
 })
 

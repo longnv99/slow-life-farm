@@ -1,0 +1,5 @@
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (6.8s)
+
+  1 passed (10.5s)

@@ -1,0 +1,39 @@
+Running 7 tests using 1 worker
+
+160.0.8195.19 {
+  medianDraws: 54,
+  maxDraws: 55,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 594,
+  ms: 10016.300000000003,
+  fps: 59.880239520968516,
+  mean: 59.30333556303224,
+  longFrames100ms: 1,
+  maxFrameMs: 116.59999999999854,
+  p95: 16.799999999995634,
+  bytes: 380448
+}
+reload canvas attached 424
+reload held slow-life-farm:world 434
+reload first rendered frame 3082
+reload first read 36 36 173 2 [
+  [ 'Bơ', 0, 99.56666666666666, 99.75, 1, 1 ],
+  [ 'Mơ', 0, 99.51666666666667, 99.73333333333333, 0, 1 ],
+  [ 'Mè', 5, 99.51666666666667, 99.71666666666667, 1, 1 ]
+]
+reload write current 5112
+reload commit 5129
+reload current 37 175 2
+  ok 1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.2m)
+  ok 2 [chromium] › ..\..\tests\browser\depth.spec.ts:155:1 › duck eggs and yard at capacity (50.0s)
+  ok 3 [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › mouse › care, interrupt and hold a basket, reload the product (35.0s)
+  ok 4 [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › touch › care, interrupt and hold a basket, reload the product (34.8s)
+  ok 5 [chromium] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (17.3s)
+  ok 6 [chromium] › ..\..\tests\browser\inventory.spec.ts:125:1 › LIFE-02 zero coins, claim once and reject full storage (5.3s)
+  ok 7 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (4.8s)
+
+  7 passed (3.7m)

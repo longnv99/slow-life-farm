@@ -1,0 +1,39 @@
+Running 7 tests using 1 worker
+
+160.0.8195.19 {
+  medianDraws: 44,
+  maxDraws: 47,
+  oscillators: 35,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.300000000003,
+  fps: 59.880239520968516,
+  mean: 60.00219641983565,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000004366,
+  bytes: 380448
+}
+reload canvas attached 397
+reload held slow-life-farm:world 401
+reload first rendered frame 1921
+reload first read 40 40 182 2 [
+  [ 'Bơ', 0, 99.48333333333333, 99.68333333333334, 1, 1 ],
+  [ 'Mơ', 0, 99.51666666666667, 99.88333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.36666666666666, 99.6, 1, 1 ]
+]
+reload write current 3949
+reload commit 3954
+reload current 41 184 2
+  ok 1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.2m)
+  ok 2 [chromium] › ..\..\tests\browser\fishing.spec.ts:191:1 › FISH-05 full bag retains the pending reward until explicit release (5.5s)
+  ok 3 [chromium] › ..\..\tests\browser\inventory.spec.ts:145:1 › SAVE-01 deposit while pending, reload and keep one fish (6.0s)
+  ok 4 [chromium] › ..\..\tests\browser\inventory.spec.ts:168:1 › SAVE-02 corrupted current preserved, exported and explicitly repaired from previous (6.0s)
+  ok 5 [chromium] › ..\..\tests\browser\inventory.spec.ts:195:1 › SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport (8.0s)
+  ok 6 [chromium] › ..\..\tests\browser\inventory.spec.ts:250:1 › SAVE-05 Web Locks blocks a second writer until the first closes (8.8s)
+  ok 7 [chromium] › ..\..\tests\browser\inventory.spec.ts:276:1 › SAVE-05 no Web Locks, stale revision cannot overwrite another client (3.3s)
+
+  7 passed (1.9m)

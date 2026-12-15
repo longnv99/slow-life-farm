@@ -13,7 +13,7 @@ export function terrain() {
   const random = generator(613)
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 2048
-  const ctx = canvas.getContext('2d')!
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!
   ctx.scale(10.24, 10.24)
   ctx.translate(100, 100)
   ctx.fillStyle = '#818d48'
@@ -67,7 +67,7 @@ export function terrain() {
   map.anisotropy = 4
   const grain = document.createElement('canvas')
   grain.width = grain.height = 512
-  const brush = grain.getContext('2d')!
+  const brush = grain.getContext('2d', { willReadFrequently: true })!
   brush.fillStyle = '#aaaaaa'
   brush.fillRect(0, 0, 512, 512)
   for (let i = 0; i < 76000; i++) {

@@ -25,7 +25,8 @@ function wood() {
   const canvas = document.createElement('canvas')
   canvas.width = 1024
   canvas.height = 512
-  const ctx = canvas.getContext('2d')!
+  // Thousands of tiny paths followed by a one-time read for WebGL texture upload.
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!
   ctx.fillStyle = '#b07c55'
   ctx.fillRect(0, 0, 1024, 512)
   for (let i = 0; i < 8500; i++) {
@@ -45,11 +46,11 @@ function wood() {
   return texture
 }
 
-export function soil() {
+function soil() {
   const rand = generator(420)
   const tile = document.createElement('canvas')
   tile.width = tile.height = 512
-  const c = tile.getContext('2d')!
+  const c = tile.getContext('2d', { willReadFrequently: true })!
   c.fillStyle = '#67412a'
   c.fillRect(0, 0, 512, 512)
   for (let i = 0; i < 32000; i++) {
@@ -68,6 +69,13 @@ export function soil() {
   map.anisotropy = 4
   return map
 }
+
+// Each map has a fixed seed and sampler. Own one set for the lifetime of the scene.
+export function createMaps() {
+  return { wood: wood(), pine: pineTexture(), soil: soil() }
+}
+
+export type Maps = ReturnType<typeof createMaps>
 
 type Instance = { matrix: Matrix4; color: Color }
 type Shape =
@@ -89,7 +97,8 @@ export class Batch {
   private paint = new Object3D()
   private buckets = new Map<Shape, Instance[]>()
   random = generator(583)
-  grain = wood()
+
+  constructor(private readonly maps: Maps) {}
 
   put(
     shape: Shape,
@@ -121,8 +130,8 @@ export class Batch {
 
   finish() {
     const matte = new MeshStandardMaterial({ roughness: 0.87 })
-    const timber = new MeshStandardMaterial({ map: this.grain, roughness: 0.72 })
-    const needles = new MeshStandardMaterial({ map: pineTexture(), alphaTest: 0.48, side: DoubleSide })
+    const timber = new MeshStandardMaterial({ map: this.maps.wood, roughness: 0.72 })
+    const needles = new MeshStandardMaterial({ map: this.maps.pine, alphaTest: 0.48, side: DoubleSide })
     const glass = new MeshStandardMaterial({
       transparent: true,
       opacity: 0.105,
@@ -142,7 +151,7 @@ export class Batch {
       `,
       )
     }
-    const earth = soil()
+    const earth = this.maps.soil
     const geometry: Record<Shape, [BufferGeometry, Material]> = {
       pool: [
         new CylinderGeometry(0.5, 0.5, 1, 56),

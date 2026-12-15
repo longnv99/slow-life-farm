@@ -1,0 +1,38 @@
+Running 1 test using 1 worker
+
+  x  1 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (15.1s)
+
+
+  1) [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('html')
+    Expected: "true"
+    Received: "false"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('html') with timeout 10000ms
+      - waiting for locator('html')
+        23 × locator resolved to <html lang="vi" data-bound="false" data-first-frame="true">…</html>
+           - unexpected value "false"
+
+
+      51 |   }
+      52 |   await ready()
+    > 53 |   await expect(page.locator('html')).toHaveAttribute('data-bound', 'true')
+         |                                      ^
+      54 |
+      55 |   // Hold the real open event on reload, after the renderer chunk has loaded.
+      56 |   await page.addInitScript(() => {
+        at tests\browser\loading.spec.ts:53:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\loading-spawn-waits-for-La-f7853-ame-before-enabling-the-HUD-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\loading-spawn-waits-for-La-f7853-ame-before-enabling-the-HUD-chromium\error-context.md
+
+  1 failed
+    [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD

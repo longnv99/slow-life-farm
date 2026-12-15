@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
 import { FarmSession } from '../farm/session'
 import { cycle, pending, slow } from '../animals/herd'
@@ -12,6 +12,7 @@ import { activate, Bag, Inspector, Supplies } from './Garden'
 import { Journal, LineHud, Result } from './Fishing'
 import { tools } from '../world/layout'
 import { Input } from '../input/input'
+import { cameraMotion } from '../config'
 import { bindInput } from '../input/browser'
 import { loadSettings, saveSettings } from '../persistence/settings'
 
@@ -96,7 +97,9 @@ export function App({ supported }: { supported: boolean }) {
   const [remove, setRemove] = useState('')
   const farm = session.farm
   const line = hud.fishing
+  const [ready, setReady] = useState(false)
   const stopped =
+    !ready ||
     session.status === 'locked' ||
     session.status === 'replacing' ||
     paused ||
@@ -105,7 +108,7 @@ export function App({ supported }: { supported: boolean }) {
   function configure(change: Partial<typeof settings>) {
     if (session.status !== 'ready') return
     const next = { ...settings, ...change }
-    next.available = saveSettings(next.sensitivity, next.assist, next.steady, settings.revision)
+    next.available = saveSettings(next.sensitivity, next.assist, next.steady, settings.revision, next)
     if (next.available) next.revision++
     setSettings(next)
   }
@@ -122,6 +125,14 @@ export function App({ supported }: { supported: boolean }) {
   const area = useRef<HTMLDivElement>(null)
   const knob = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const container = area.current
+    const contextLost = () => setLost(true)
+    // The canvas can lose its context while IndexedDB is still opening.
+    container?.addEventListener('webglcontextlost', contextLost, true)
+    return () => container?.removeEventListener('webglcontextlost', contextLost, true)
+  }, [lost])
 
   useEffect(() => {
     if (!supported) return
@@ -153,7 +164,8 @@ export function App({ supported }: { supported: boolean }) {
     }
   }, [sound, session, paused, lost])
 
-  useEffect(() => {
+  // Install controls in the same commit as the HUD, including the first key after reload.
+  useLayoutEffect(() => {
     if (!supported || lost) return
     const pause = () => {
       session.fishing.interrupt()
@@ -162,6 +174,7 @@ export function App({ supported }: { supported: boolean }) {
       else sound.pause()
     }
     const toggle = (event: KeyboardEvent) => {
+      if (!ready) return
       if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
       if (event.code === 'Tab' && !event.repeat && !dialog.current?.open) {
         event.preventDefault()
@@ -197,16 +210,16 @@ export function App({ supported }: { supported: boolean }) {
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound])
+  }, [supported, lost, session, input, sound, ready])
 
-  useEffect(() => {
-    if (!area.current || !knob.current || lost) return
+  useLayoutEffect(() => {
+    if (!ready || !area.current || !knob.current || lost) return
     if (paused && (!farm.pendingCatch || session.status === 'locked')) dialog.current?.showModal()
     else {
       dialog.current?.close()
       if (!stopped) return bindInput(area.current, knob.current, input)
     }
-  }, [paused, input, lost, reset, stopped, farm.pendingCatch, session.status])
+  }, [ready, paused, input, lost, reset, stopped, farm.pendingCatch, session.status])
 
   async function toggleScreen() {
     try {
@@ -251,42 +264,53 @@ export function App({ supported }: { supported: boolean }) {
       </main>
     )
 
-  return (
-    <main className={(hidden ? 'hidden ' : '') + (line?.locked ? 'angling' : '')}>
-      <div className="scene" ref={area}>
-        <Suspense fallback={<span role="status">Đang mở khung cảnh…</span>}>
-          <Lake
-            input={input}
-            session={session}
-            sound={sound}
-            onHud={(next) =>
-              setHud((last) =>
-                last.area === next.area &&
-                !last.fishing &&
-                !next.fishing &&
-                last.slot === next.slot &&
-                last.plotId === next.plotId &&
-                last.animal === next.animal &&
-                last.gathering === next.gathering &&
-                last.activity === next.activity &&
-                last.supply === next.supply &&
-                last.message === next.message &&
-                last.prompt === next.prompt
-                  ? last
-                  : next,
-              )
-            }
-            paused={stopped}
-            steady={settings.steady}
-            reset={reset}
-            sensitivity={settings.sensitivity}
-            onLost={() => setLost(true)}
-          />
-        </Suspense>
+  const scene = (
+    <div className="scene" ref={area}>
+      <Suspense fallback={null}>
+        <Lake
+          onReady={setReady}
+          input={input}
+          session={session}
+          sound={sound}
+          onHud={(next) =>
+            setHud((last) =>
+              last.area === next.area &&
+              !last.fishing &&
+              !next.fishing &&
+              last.slot === next.slot &&
+              last.plotId === next.plotId &&
+              last.animal === next.animal &&
+              last.gathering === next.gathering &&
+              last.activity === next.activity &&
+              last.supply === next.supply &&
+              last.message === next.message &&
+              last.prompt === next.prompt
+                ? last
+                : next,
+            )
+          }
+          paused={stopped}
+          steady={settings.steady}
+          fov={settings.fov}
+          dynamicFov={settings.dynamicFov}
+          reset={reset}
+          sensitivity={settings.sensitivity}
+        />
+      </Suspense>
+      {ready ? (
         <div className="stick" aria-label="Cần di chuyển">
           <div ref={knob} />
         </div>
-      </div>
+      ) : (
+        <span role="status">Đang mở khung cảnh…</span>
+      )}
+    </div>
+  )
+  if (!ready) return <main>{scene}</main>
+
+  return (
+    <main className={(hidden ? 'hidden ' : '') + (line?.locked ? 'angling' : '')}>
+      {scene}
       {animal ? (
         <aside className="inspector">
           <strong>
@@ -555,10 +579,11 @@ export function App({ supported }: { supported: boolean }) {
               <br />6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Phải hủy · Tab mở sổ cá · I mở túi
             </p>
             <p className="touch">Dùng cần trái để đi, vuốt để nhìn. Giữ nút tưới khi đi dọc luống.</p>
-            <label>
-              Độ nhạy camera <output>{settings.sensitivity.toFixed(1)}×</output>
+            <label className="camera-control">
+              Độ nhạy camera <span aria-hidden="true">{settings.sensitivity.toFixed(1)}×</span>
               <input
                 type="range"
+                aria-valuetext={settings.sensitivity.toFixed(1) + '×'}
                 min="0.5"
                 max="2"
                 step="0.1"
@@ -569,6 +594,28 @@ export function App({ supported }: { supported: boolean }) {
                 }}
               />
             </label>
+            <label className="camera-control">
+              Góc nhìn dọc <span aria-hidden="true">{settings.fov}°</span>
+              <input
+                type="range"
+                aria-valuetext={settings.fov + '°'}
+                min={cameraMotion.minFov}
+                max={cameraMotion.maxFov}
+                value={settings.fov}
+                onChange={(event) => configure({ fov: event.target.valueAsNumber })}
+              />
+            </label>
+            <div className="speeds options">
+              <button
+                disabled={settings.steady || settings.fov === cameraMotion.maxFov}
+                aria-pressed={settings.dynamicFov}
+                onClick={() => configure({ dynamicFov: !settings.dynamicFov })}
+              >
+                Mở rộng góc khi chạy · {settings.steady || settings.fov === cameraMotion.maxFov
+                  ? 'tạm ngưng' : settings.dynamicFov ? 'bật' : 'tắt'}
+              </button>
+            </div>
+            <p>Khi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.</p>
             {!settings.available && <p role="status">Cài đặt chỉ áp dụng cho phiên này.</p>}
             <button
               onClick={() => {

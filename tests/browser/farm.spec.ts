@@ -139,6 +139,7 @@ test.describe('farm desktop', () => {
     await snap(page, 'bag')
     await page.reload()
     await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
+    await expect(page.locator('footer')).toBeVisible()
     await press('i')
     await expect(page.locator('.bag')).toContainText('5 hạt · 0 rau')
     await expect(page.getByRole('button', { name: '4×' })).toHaveAttribute('aria-pressed', 'true')

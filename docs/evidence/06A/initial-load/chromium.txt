@@ -1,0 +1,450 @@
+Running 52 tests using 1 worker
+
+  ok  1 [chromium] › ..\..\tests\browser\animals.spec.ts:13:3 › coop › garden migration, joystick, gate, nap and waking up (1.5m)
+160.0.8195.19 {
+  medianDraws: 50,
+  maxDraws: 51,
+  oscillators: 27,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.199999999997,
+  fps: 59.880239520968516,
+  mean: 60.002795471336455,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000004366,
+  bytes: 380442
+}
+reload canvas attached 427
+reload held slow-life-farm:world 431
+reload first read 44 44 188 2 [
+  [ 'Bơ', 0, 99.46666666666667, 99.68333333333334, 1, 1 ],
+  [ 'Mơ', 0, 99.5, 99.88333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.5, 99.7, 1, 1 ]
+]
+reload first rendered frame 2863
+reload write current 4880
+reload commit 4895
+reload current 45 190 2
+  ok  2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.4m)
+160.0.8195.19 {
+  medianDraws: 52,
+  maxDraws: 54,
+  oscillators: 26,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 600,
+  ms: 10016.299999999996,
+  fps: 59.880239520968516,
+  mean: 59.902359154578065,
+  longFrames100ms: 0,
+  maxFrameMs: 33.30000000000291,
+  p95: 16.700000000004366,
+  bytes: 380442
+}
+  x   3 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.2m)
+  ok  4 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (15.5s)
+  ok  5 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (6.1s)
+garden {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 143,
+  maxDraws: 143,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 92,
+  ms: 2000,
+  fps: 59.880239520968516,
+  mean: 46,
+  longFrames100ms: 1,
+  maxFrameMs: 433.3999999999978,
+  p95: 16.799999999999272,
+  bytes: 380442,
+  before: {
+    usedSize: 35226676,
+    totalSize: 62865408,
+    embedderHeapUsedSize: 5438528,
+    backingStorageSize: 19328764
+  },
+  after: {
+    usedSize: 30601108,
+    totalSize: 62865408,
+    embedderHeapUsedSize: 5438528,
+    backingStorageSize: 19328885
+  }
+}
+interior {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 31,
+  maxDraws: 31,
+  oscillators: 2,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 109,
+  ms: 2016.5,
+  fps: 59.880239520968516,
+  mean: 54.054054054054056,
+  longFrames100ms: 1,
+  maxFrameMs: 216.60000000000582,
+  p95: 16.799999999995634,
+  bytes: 380442,
+  before: {
+    usedSize: 36093928,
+    totalSize: 84623360,
+    embedderHeapUsedSize: 8882456,
+    backingStorageSize: 19360372
+  },
+  after: {
+    usedSize: 41988072,
+    totalSize: 84623360,
+    embedderHeapUsedSize: 8854768,
+    backingStorageSize: 19360372
+  }
+}
+  ok  6 [chromium] › ..\..\tests\browser\depth.spec.ts:63:1 › full garden and greenhouse valve (1.2m)
+meadow {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 65,
+  maxDraws: 67,
+  oscillators: 5,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 119,
+  ms: 2000,
+  fps: 59.88023952095548,
+  mean: 59.5,
+  longFrames100ms: 0,
+  maxFrameMs: 33.29999999999927,
+  p95: 16.700000000000728,
+  bytes: 380442,
+  before: {
+    usedSize: 37874700,
+    totalSize: 62603264,
+    embedderHeapUsedSize: 6509216,
+    backingStorageSize: 18157741
+  },
+  after: {
+    usedSize: 35135376,
+    totalSize: 62865408,
+    embedderHeapUsedSize: 6509216,
+    backingStorageSize: 18157862
+  }
+}
+  ok  7 [chromium] › ..\..\tests\browser\depth.spec.ts:114:1 › full meadow with three herds (57.4s)
+  x   8 [chromium] › ..\..\tests\browser\depth.spec.ts:155:1 › duck eggs and yard at capacity (17.8s)
+  ok  9 [chromium] › ..\..\tests\browser\depth.spec.ts:190:1 › buy land, greenhouse, barn, livestock and a new seed, reload (15.8s)
+  x  10 [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › mouse › care, interrupt and hold a basket, reload the product (43.7s)
+  x  11 [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › touch › care, interrupt and hold a basket, reload the product (39.6s)
+  ok 12 [chromium] › ..\..\tests\browser\depth.spec.ts:300:1 › walk the four stages in a mixed field, select every seed on touch (15.1s)
+160.0.8195.19 {
+  frames: 601,
+  ms: 10016.400000000001,
+  medianFPS: 59.880239520962,
+  meanFPS: 60.0015973802963,
+  p95ms: 16.799999999999272,
+  dpr: 1
+}
+  ok 13 [chromium] › ..\..\tests\browser\farm.spec.ts:65:3 › farm desktop › garden overview with all twelve beds at maturity (25.5s)
+  x  14 [chromium] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (28.7s)
+  ok 15 [chromium] › ..\..\tests\browser\farm.spec.ts:151:3 › farm desktop › rejects corrupt farm data without overwriting the old snapshot (4.6s)
+  ok 16 [chromium] › ..\..\tests\browser\farm.spec.ts:161:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (16.2s)
+  ok 17 [chromium] › ..\..\tests\browser\farm.spec.ts:180:3 › farm desktop › full inventory preserves the plant, then explicit removal clears it (13.5s)
+  ok 18 [chromium] › ..\..\tests\browser\farm.spec.ts:204:5 › farm desktop › stage seeded (12.1s)
+  ok 19 [chromium] › ..\..\tests\browser\farm.spec.ts:204:5 › farm desktop › stage sprout (12.3s)
+  ok 20 [chromium] › ..\..\tests\browser\farm.spec.ts:204:5 › farm desktop › stage growing (11.9s)
+  ok 21 [chromium] › ..\..\tests\browser\farm.spec.ts:222:3 › farm touch › touch tools and continuous watering over adjacent plots (12.9s)
+seeded 0.007 Xà lách · Đã gieoẨm 40% · Đủ ẩm · Đã bón4.8× · ≈ 2 phút
+sprout 25.488 Xà lách · Nảy mầmẨm 38% · Đủ ẩm · Đã bón4.8× · ≈ 2 phút
+growing 55.328 Xà lách · Đang lớnẨm 36% · Đủ ẩm · Đã bón4.8× · < 1 phút
+mature 100.219 Xà lách · Có thể háiẨm 33% · Đủ ẩm · Đã bón+2 vào túi
+  ok 22 [chromium] › ..\..\tests\browser\farm.spec.ts:257:3 › live farm › touch lettuce from bare ground through all stages with the active 4x clock (1.9m)
+160.0.8195.19 { id: 1, species: 'tilapia', cm: 21.8, kg: 0.32 } 12 {
+  medianDraws: 65,
+  maxDraws: 81,
+  oscillators: 1,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.3,
+  fps: 59.880239520962,
+  mean: 60.00219641983567,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999999272,
+  bytes: 380442
+}
+  ok 23 [chromium] › ..\..\tests\browser\fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision (44.4s)
+160.0.8195.19 { id: 1, species: 'tilapia', cm: 27.2, kg: 0.57 } 10 {
+  medianDraws: 64,
+  maxDraws: 80,
+  oscillators: 1,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.300000000003,
+  fps: 59.88023952095548,
+  mean: 60.00219641983565,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999999272,
+  bytes: 380442
+}
+  ok 24 [chromium] › ..\..\tests\browser\fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision (47.2s)
+  ok 25 [chromium] › ..\..\tests\browser\fishing.spec.ts:191:1 › FISH-05 full bag retains the pending reward until explicit release (6.5s)
+  ok 26 [chromium] › ..\..\tests\browser\fishing.spec.ts:209:1 › G02 locked movement, line break and slack escape at the dock (57.7s)
+  ok 27 [chromium] › ..\..\tests\browser\fishing.spec.ts:257:1 › G06 switch, cancel, pause via journal, timeout and reload while casting (45.5s)
+160.0.8195.19 98 1 7
+  ok 28 [chromium] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (19.6s)
+160.0.8195.19 98 1 7
+  ok 29 [chromium] › ..\..\tests\browser\inventory.spec.ts:36:5 › 667x375 › LIFE-01 sell each product, buy once, transfer, equip and reload (21.0s)
+  x  30 [chromium] › ..\..\tests\browser\inventory.spec.ts:125:1 › LIFE-02 zero coins, claim once and reject full storage (13.0s)
+  ok 31 [chromium] › ..\..\tests\browser\inventory.spec.ts:145:1 › SAVE-01 deposit while pending, reload and keep one fish (7.6s)
+  ok 32 [chromium] › ..\..\tests\browser\inventory.spec.ts:168:1 › SAVE-02 corrupted current preserved, exported and explicitly repaired from previous (6.4s)
+  ok 33 [chromium] › ..\..\tests\browser\inventory.spec.ts:195:1 › SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport (9.9s)
+  ok 34 [chromium] › ..\..\tests\browser\inventory.spec.ts:250:1 › SAVE-05 Web Locks blocks a second writer until the first closes (17.8s)
+  ok 35 [chromium] › ..\..\tests\browser\inventory.spec.ts:276:1 › SAVE-05 no Web Locks, stale revision cannot overwrite another client (5.9s)
+  x  36 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (13.9s)
+  ok 37 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement (15.8s)
+  ok 38 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement (14.1s)
+chromium 160.0.8195.19 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok 39 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (4.5s)
+  ok 40 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 390x844 › renders WebGL2 without overflow (3.3s)
+  ok 41 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 844x390 › renders WebGL2 without overflow (3.3s)
+  ok 42 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 667x375 › renders WebGL2 without overflow (2.9s)
+  ok 43 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1024x768 › renders WebGL2 without overflow (4.2s)
+  ok 44 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1920x1080 › renders WebGL2 without overflow (6.7s)
+  ok 45 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (8.5s)
+  ok 46 [chromium] › ..\..\tests\browser\scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both (3.6s)
+  ok 47 [chromium] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (3.7s)
+  ok 48 [chromium] › ..\..\tests\browser\scene.spec.ts:151:3 › touch action › select tool, aim, move and act with three pointers (4.3s)
+  ok 49 [chromium] › ..\..\tests\browser\scene.spec.ts:180:1 › missing WebGL2 gives an actionable fallback (382ms)
+  ok 50 [chromium] › ..\..\tests\browser\scene.spec.ts:192:1 › context loss stops the scene and allows a clean reload (5.5s)
+  ok 51 [chromium] › ..\..\tests\browser\scene.spec.ts:203:1 › invalid local settings are preserved with session-only fallback (3.2s)
+  ok 52 [chromium] › ..\..\tests\browser\scene.spec.ts:212:1 › fullscreen toggles and visibility loss pauses the scene (4.0s)
+
+
+  1) [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+    Call Log:
+    - Timeout 20000ms exceeded while waiting on the predicate
+
+      118 |       expect(metrics.oscillators).toBeGreaterThan(0)
+      119 |       expect(metrics.medianDraws).toBeGreaterThan(0)
+    > 120 |       await expect.poll(async () => (await snapshot(page))!.data.herd.water, { timeout: 20000 }).toBe(0)
+          |                                                                                                  ^
+      121 |       const fed = (await snapshot(page))!.data.herd
+      122 |       expect(fed.animals.every((a) => a.hunger > 98 && a.thirst > 98)).toBe(true)
+      123 |       await aim()
+        at tests\browser\animals.spec.ts:120:98
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\animals-mobile-chicken-car-5777f-t-and-collect-across-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\animals-mobile-chicken-car-5777f-t-and-collect-across-reload-chromium\error-context.md
+
+  2) [chromium] › ..\..\tests\browser\depth.spec.ts:155:1 › duck eggs and yard at capacity ─────────
+
+    TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.
+
+       at support.ts:83
+
+      81 |   } else await page.keyboard.down(key)
+      82 |   try {
+    > 83 |     await page.waitForFunction(
+         |                ^
+      84 |       ({ key, target }) => {
+      85 |         const gl = document.querySelector('canvas')!.getContext('webgl2')!
+      86 |         const program = gl.getParameter(gl.CURRENT_PROGRAM)
+        at walk (tests\browser\support.ts:83:16)
+        at tests\browser\depth.spec.ts:161:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\depth-duck-eggs-and-yard-at-capacity-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\depth-duck-eggs-and-yard-at-capacity-chromium\error-context.md
+
+  3) [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › mouse › care, interrupt and hold a basket, reload the product
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.feedback')
+    Expected substring: "Thêm cỏ"
+    Received string:    ""
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('.feedback') with timeout 10000ms
+      - waiting for locator('.feedback')
+        23 × locator resolved to <div class="feedback" aria-live="polite"></div>
+           - unexpected value ""
+
+
+      254 |       await walk(page, 'a', x - 2)
+      255 |       await aim(x - 2.14, 24.91, 0.34)
+    > 256 |       await expect(page.locator('.feedback')).toContainText('Thêm cỏ')
+          |                                               ^
+      257 |       const action = page.getByRole('button', { name: 'Tương tác', exact: true })
+      258 |       if (touch) await action.tap()
+      259 |       else await page.keyboard.press('e')
+        at tests\browser\depth.spec.ts:256:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\depth-mouse-care-interrupt-a4b98-a-basket-reload-the-product-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\depth-mouse-care-interrupt-a4b98-a-basket-reload-the-product-chromium\error-context.md
+
+  4) [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › touch › care, interrupt and hold a basket, reload the product
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.feedback')
+    Expected substring: "Thêm cỏ"
+    Received string:    ""
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('.feedback') with timeout 10000ms
+      - waiting for locator('.feedback')
+        23 × locator resolved to <div class="feedback" aria-live="polite"></div>
+           - unexpected value ""
+
+
+      254 |       await walk(page, 'a', x - 2)
+      255 |       await aim(x - 2.14, 24.91, 0.34)
+    > 256 |       await expect(page.locator('.feedback')).toContainText('Thêm cỏ')
+          |                                               ^
+      257 |       const action = page.getByRole('button', { name: 'Tương tác', exact: true })
+      258 |       if (touch) await action.tap()
+      259 |       else await page.keyboard.press('e')
+        at tests\browser\depth.spec.ts:256:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\depth-touch-care-interrupt-d0253-a-basket-reload-the-product-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\depth-touch-care-interrupt-d0253-a-basket-reload-the-product-chromium\error-context.md
+
+  5) [chromium] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('button', { name: '4×' })
+    Expected: "true"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('button', { name: '4×' }) with timeout 10000ms
+      - waiting for getByRole('button', { name: '4×' })
+
+
+      142 |     await expect(page.locator('footer')).toBeVisible()
+      143 |     await press('i')
+    > 144 |     await expect(page.locator('.bag')).toContainText('5 hạt · 0 rau')
+          |                                                            ^
+      145 |     await expect(page.getByRole('button', { name: '4×' })).toHaveAttribute('aria-pressed', 'true')
+      146 |     expect((await snapshot(page))!.data.plots['plot-2']!.growthMinutes).toBeLessThanOrEqual(
+      147 |       saved.data.plots['plot-2']!.growthMinutes + 0.08,
+        at tests\browser\farm.spec.ts:144:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\farm-farm-desktop-1366x768-30500-el-removal-pause-and-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\farm-farm-desktop-1366x768-30500-el-removal-pause-and-reload-chromium\error-context.md
+
+  6) [chromium] › ..\..\tests\browser\inventory.spec.ts:125:1 › LIFE-02 zero coins, claim once and reject full storage
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.inventory')
+    Expected substring: "Kho đầy"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('.inventory') with timeout 10000ms
+      - waiting for locator('.inventory')
+
+
+      131 |   await page.keyboard.press('i')
+      132 |   await page.setViewportSize({ width: 390, height: 844 })
+    > 133 |   await expect(page.locator('.inventory')).toContainText('Kho đầy')
+          |                                            ^
+      134 |   await shot(page, 'relief')
+      135 |   await button(page, 'Nhận 3 hạt xà lách miễn phí').dblclick()
+      136 |   await expect(page.locator('.receipt')).toContainText('Tặng 3')
+        at tests\browser\inventory.spec.ts:133:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\inventory-LIFE-02-zero-coi-ff242-nce-and-reject-full-storage-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\inventory-LIFE-02-zero-coi-ff242-nce-and-reject-full-storage-chromium\error-context.md
+
+  7) [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('html')
+    Expected: "true"
+    Received: "false"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('html') with timeout 10000ms
+      - waiting for locator('html')
+        22 × locator resolved to <html lang="vi" data-bound="false" data-first-frame="true">…</html>
+           - unexpected value "false"
+
+
+      51 |   }
+      52 |   await ready()
+    > 53 |   await expect(page.locator('html')).toHaveAttribute('data-bound', 'true')
+         |                                      ^
+      54 |
+      55 |   // Hold the real open event on reload, after the renderer chunk has loaded.
+      56 |   await page.addInitScript(() => {
+        at tests\browser\loading.spec.ts:53:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\loading-spawn-waits-for-La-f7853-ame-before-enabling-the-HUD-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\loading-spawn-waits-for-La-f7853-ame-before-enabling-the-HUD-chromium\error-context.md
+
+  7 failed
+    [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload
+    [chromium] › ..\..\tests\browser\depth.spec.ts:155:1 › duck eggs and yard at capacity ──────────
+    [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › mouse › care, interrupt and hold a basket, reload the product
+    [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › touch › care, interrupt and hold a basket, reload the product
+    [chromium] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload
+    [chromium] › ..\..\tests\browser\inventory.spec.ts:125:1 › LIFE-02 zero coins, claim once and reject full storage
+    [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD
+  45 passed (20.4m)

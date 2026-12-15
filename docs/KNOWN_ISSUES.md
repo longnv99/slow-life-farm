@@ -1,4 +1,13 @@
 # Known issues
+
+## Tải cảnh sau PA-02 · 15/12/2026
+
+- **K11-01 · CLOSED trên hai cấu hình thử.** [Desktop](evidence/06A/initial-load/save.txt) sau reload gắn canvas ở 397 ms, khung 3D 1.921 ms, put 3.949 ms, commit 3.954 ms, revision 40 → 41. [Touch giả lập](evidence/06A/initial-load/retry.txt) lần lượt 424, 3.082, 5.112, 5.129 ms, revision 36 → 37. Cả hai tăng activeSeconds thêm 2, giữ hai trứng, tên, gắn bó và sản phẩm. Đạt nguyên kiểm tra 10 giây. Lịch lưu không đổi. Trước sửa, thời gian dựng cảnh chiếm hết cửa sổ chờ trước khi mô phỏng chạy đủ để ghi. Không thấy mất dữ liệu.
+- **LOAD-01 · CLOSED trên Chromium thử nghiệm.** HUD từng xuất hiện sớm hơn cảnh 9,69–21,11 s. Canvas thủ tục bị vẽ lặp trong các batch, sau đó chờ đồng bộ WebGL và shader. [24/24 mẫu bản cuối](evidence/06A/initial-load/README.md) xác nhận HUD sau cảnh. Không dùng canvas trong DOM làm chứng cứ khung chính đã vẽ. Giữ P00-01, P00-02 và P00-03.
+- **LOAD-02 · CLOSED.** Trong lúc sửa LOAD-01 phát hiện phím đầu có thể đến trước khi effect đăng ký input. [Trước](evidence/06A/initial-load/red.txt) và [sau](evidence/06A/initial-load/green.txt) khi chuyển đăng ký input sang cùng lần React gắn HUD. [Bảy ca trượt ở lượt trung gian](evidence/06A/initial-load/chromium.txt) đã qua khi [kiểm lại](evidence/06A/initial-load/retry.txt). Có một lần chờ nước trong máng còn 1 trước reload, không tái hiện ở lượt sau. Không sửa AI, khoảng tương tác hoặc timeout.
+- **K11-03 / P06-02 · tiếp tục theo dõi.** [Đối chứng tuyến 60 s](evidence/06A/initial-load/README.md) vẫn có khoảng dài khi đi, xoay và chọn cần. Một lượt trung gian có đỉnh 2.649,9 ms, không lặp lại khi đo riêng, chưa xác định nguyên nhân. Không suy từ giảm thời gian tải ra đạt mục tiêu pacing. PA02-01 và playtest trên máy thật vẫn mở.
+
+Các mục theo phase bên dưới giữ kết quả ở thời điểm ghi nhận.
 ## Phase 00 · 14/12/2026
 
 | ID | Mức | Quan sát và cách xử lý | Phụ trách | Trạng thái |
@@ -127,3 +136,22 @@ Mốc tính theo performance.now của trang sau reload. Canvas gắn DOM và th
 Phần lớn thời gian trôi qua trước khi quan sát frame đầu. Sau đó khoảng 1,92–1,94 s tới lần yêu cầu ghi, phù hợp nhịp lưu mỗi hai giây active. Khoảng từ put tới complete là 7/2 ms, chưa bao gồm chờ trước put. Chưa có dấu thời gian chính xác session ready, tick đầu hoặc trace tách khởi tạo CPU/GPU. Cần cô lập phần khởi động cảnh trong việc riêng, giữ nguyên tick, autosave, nội dung và timeout. Chưa chỉnh pipeline khởi động hay save trong PA-01.
 
 **K11-03 / P06-02 tiếp tục theo dõi.** [So ba lượt](evidence/06A/PA-01/README.md) cho thấy thêm frame phản chiếu khi hãm, không thấy tăng đỉnh draw hoặc p95 trên tuyến. Spike khi xoay và chọn cần vẫn có ở hai bản. Chưa đủ dữ liệu để kết luận trên máy thật hoặc toàn bộ farm đầy. Giữ P06-05 và K11-04 mở cho playtest, thiết bị và profiling còn thiếu.
+
+## 06A · PA-02 · 15/12/2026
+
+**K11-01 · OPEN, cao.** [Trước sửa](evidence/06A/PA-02/base.txt) cả hai ca chăm gà qua. [Chromium đầy đủ](evidence/06A/PA-02/chromium.txt) cả hai trượt khi chờ 10 giây kể từ lúc kiểm thấy canvas. Thời điểm gắn DOM bên dưới khác thời điểm Playwright xác nhận visible. Không lấy kết quả muộn thay điều kiện gốc.
+
+| Thiết bị | Gắn canvas / thấy khóa / quan sát frame đầu (ms) | Ghi / commit tính từ reload (ms) | Lần đọc đầu → sau timeout |
+|---|---|---|---|
+| Desktop | 625 / 631 / 11558 | 13491 / 13500 | revision 39 → 40, activeSeconds 180 → 182, 2 trứng |
+| Touch giả lập | 469 / 470 / 10095 | 12004 / 12007 | revision 46 → 47, activeSeconds 192 → 194, 2 trứng |
+
+Cả hai đều đã có snapshot đúng số trứng trước khi thấy frame mới. Chưa có kết luận mất dữ liệu. Vẫn cần tách chi phí mở cảnh, khởi tạo shader, tick đầu và thời điểm Playwright thấy canvas khi được giao riêng. PA-02 không thay lịch ghi, validator hoặc cách tính thời gian.
+
+**PA02-01 · OPEN, cao · P03.** [Đo trong Chromium](evidence/06A/PA-02/README.md) tại 60 FPS. P95 vuốt giả lập trên PA-01 và lượt đầu PA-02 đều 52 ms từ timestamp tới lúc gửi viewMatrix, vượt 33,33 ms. Từ lúc listener nhận, lần lượt 4,2 và 4,0 ms. Thử nhận pointerrawupdate và chặn hành vi mặc định của touch trên bản thử chưa đủ đạt ngưỡng. Giữ đường pointer chung. Cần so mốc event, nhận input, WebGL và màn hình trên Chrome Android và Safari iOS thật, kiểm cả máy có màn tần số cao. Chưa suy ra độ trễ chạm vật lý từ CDP.
+
+**PA02-02 · CLOSED.** Trong lượt thử, phần tử output nhận nhãn thay cho thanh trượt. Đổi sang văn bản hiển thị và aria-valuetext có đơn vị. [Bốn ca kiểm lại](evidence/06A/PA-02/diagnostics/recheck.txt) và toàn bộ scene Chromium qua. Giữ tên trợ năng riêng cho độ nhạy và góc nhìn.
+
+**PA02-01 trên bản cuối.** [Vuốt 60](evidence/06A/PA-02/after/touch60.json) p95 52,6 ms toàn trình, 50,3 ms chờ listener, 4,3 ms từ listener tới WebGL. Ba phân vị độc lập. [Đối chứng](evidence/06A/PA-02/diagnostics/pa02-delivery.json) trên trang chỉ đổi màu nền theo rAF cũng mất 50,1 ms trước listener. Không quy toàn bộ độ trễ cho camera hay thiết bị thật.
+
+**K11-03 / P06-02 · Theo dõi.** Đỉnh khoảng rAF khi xoay 383,2 ms trên một lượt mới. [Lặp xoay 10 lần](evidence/06A/PA-02/diagnostics/pa02-turn.json) có một khoảng 300 ms ở lần xoay đầu. Chưa tách nguyên nhân. [LIFE-01 Chrome](evidence/06A/PA-02/desktop.txt) có một lần hết 15 giây chờ WebGL trước lúc đi, [lặp riêng](evidence/06A/PA-02/retry.txt) qua 2/2. Chưa đóng rủi ro tải cảnh chậm.

@@ -8,7 +8,7 @@
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
-| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01 đã triển khai, K11-01 còn mở. [Bằng chứng](evidence/06A/PA-01/). Chưa triển khai PA-02–04. |
+| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | Đã triển khai [PA-01](evidence/06A/PA-01/), [PA-02](evidence/06A/PA-02/) và [tối ưu tải cảnh](evidence/06A/initial-load/README.md). Còn độ trễ vuốt và playtest. Chưa triển khai PA-03–04. |
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | NOT STARTED | PB-01–06 sau 06A |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
@@ -18,6 +18,39 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## Tải cảnh ban đầu sau PA-02 · 15/12/2026
+
+**Đã xử lý lỗi hiển thị và tối ưu trên máy thử**. Công việc riêng sau PA-02 từ `e38f6d4`. Không triển khai PA-03 hoặc phase 11. [Báo cáo, ảnh và phép đo](evidence/06A/initial-load/README.md) · [D52–53](DECISIONS.md).
+
+- Production không gắn Playwright, trung vị ba lượt mở mới 20,792 → 3,433 s, reload 15,970 → 2,405 s. Development 14,015 → 4,947 s và 11,312 → 3,706 s. Mỗi môi trường có đối chứng bật Debugger và tracing. Cả 24 lượt bản cuối cho thấy HUD sau khung chính. Các mẫu có độ phân tán lớn.
+- Dùng chung texture cùng seed, giảm tắc khi tạo canvas và biên dịch sớm shader cảnh tĩnh. Giữ đầy đủ cảnh, bóng, phản chiếu, di chuyển, góc nhìn, tương tác, farm clock và world v5. Đã sửa thêm lỗi mất phím đầu sau khi HUD hiện. Không đổi thời hạn kiểm thử.
+- Trước và sau, `npm run typecheck`, `npm run lint`, `npm test` (159/159), `npm run build` qua. Còn cảnh báo chunk Lake >500 kB, 992,19 → 992,75 kB, gzip 272,13 → 272,37 kB. Tổng transfer trên tuyến đi 380.127 → 380.448 B.
+- Chromium bản trung gian 45/52, chạy lại [7/7 ca trượt](evidence/06A/initial-load/retry.txt) trên bản cuối đều đạt. [9/9 ca riêng](evidence/06A/initial-load/player.txt) gồm PA-01, PA-02, khởi động, focus và WebGL đạt. Lượt đầy đủ có 5/5 câu, SAVE-01–05 qua, xà lách 4× chín sau 100,219 giây. Không coi các lượt tách là một lượt 52/52 trên cùng build.
+- Chrome và Edge 11/12 → [12/12](evidence/06A/initial-load/browsers.txt). [Chăm gà desktop, FISH-05 và SAVE-01–05](evidence/06A/initial-load/save.txt) đạt 7/7 bản cuối. K11-01 đã qua cả hai input với hạn 10 giây, ghi xong sau 3,954 s trên desktop và 5,129 s trên touch giả lập.
+- Sửa `src/render/{Lake.tsx,batch.ts,garden.ts,structures.ts,shore.ts,terrain.ts}`, `src/ui/App.tsx`, `tests/browser/{support.ts,loading.spec.ts,scene.spec.ts,camera.spec.ts,farm.spec.ts}`, thêm `tests/loading.mjs` và `tests/loading-profile.mjs`. Cập nhật TECHNICAL, bốn hồ sơ sống, bằng chứng và PROJECT_HANDOVER.
+- Chưa xác nhận độ trễ vuốt trên máy thật. Vẫn có khung hình dài, xem K11-03. Chờ giao việc tiếp.
+
+## 06A · PA-02 Immersive Camera · 15/12/2026
+
+**PARTIAL** trên `main` từ `e38f6d4` sạch. Xác nhận 06 DONE, PA-01 đã có trong repo. Giữ giới hạn tick, di chuyển, ray, FSM câu, farm clock, save world v5 và dependency. [D49–51](DECISIONS.md) · [Ảnh, clip và số đo](evidence/06A/PA-02/README.md) · [Giới hạn](KNOWN_ISSUES.md).
+
+| AC | Kết quả | Bằng chứng |
+|---|---|---|
+| PA-01 · P01–07, WORLD-01 | PASS trong phạm vi kiểm lại | [Replay](../tests/unit/movement.test.ts) 600 tick, 30/60/90/144 FPS, 10 lần đi–dừng, [tuyến](../tests/unit/world.test.ts) và hai ca browser bàn phím/stick ở bến đều qua. Không đổi vận tốc, hãm, tiếp xúc hay giới hạn dốc/bậc. |
+| PA-02 · P01–07, WORLD-02–03 | PASS chức năng tự động | [Unit](../tests/unit/camera.test.ts) kiểm góc không trễ tick ở 30/60/90/144 FPS, spike 250 ms, va trần, khoảng hở tường, nhịp bước, gia tốc, đáp, thở và tắt offset. [Chromium](../tests/browser/camera.spec.ts) kiểm view/projection, đứng yên, reset, 65/70/90°, mở góc khi chạy, Giảm rung và reload. Không tự đổi Assist. |
+| PA-02 · P03 | PARTIAL | [Đo riêng](evidence/06A/PA-02/README.md) 36 mẫu mỗi loại và mỗi nhịp. Đủ góc ngay frame đổi hướng ở 144/144 mẫu trên bản cuối. Chuột 30/60 p95 34,6/21,2 ms, vuốt giả lập 30/60 p95 49,3/52,6 ms. Vuốt 60 trượt ngưỡng 33,33 ms cả trước và sau sửa. |
+| WORLD-04, FISH-01–05, C01–05, SAVE-01–05, farm clock | PASS tự động trong phạm vi | 5/5 câu, 8/8 inventory, 10/10 farm, 7/7 depth, scene 14/14. Xà lách ở 4× chín sau 99,778 s. Giữ chọn đích và cung ném, kiểm huỷ, mất focus, khóa ở bến, pending, backup, import, đa thẻ, 6 viewport và ba ngón. |
+| AN-06 · K11-01 | FAIL hồi quy | Animals 1/3. Khi tải lại sau chăm gà, không thấy revision tăng trong 10 s trên desktop và touch. Đọc muộn còn đủ hai trứng. Giữ nguyên kiểm tra và bằng chứng cũ. |
+
+### Lệnh, tệp và giới hạn
+
+- Windows, Node 22.14.0, npm 11.6.4. Trước và sau chạy `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `git diff --check` đều exit 0. Vitest 151/151 → 159/159. Lake-DhPs4UiX 989,98/271,39 kB gzip → Lake-BEB_P7oH 992,19/272,13 kB gzip. Còn cảnh báo chunk >500 kB và Git LF/CRLF. Đã sửa kiểu đọc ma trận WebGL và nhãn truy cập hai thanh trượt.
+- Từ các thư mục riêng `test-results/pa02-*`, chạy `../../node_modules/.bin/playwright.cmd test --config=../../playwright.config.ts --output=run --reporter=list --project=chromium`. [Baseline](evidence/06A/PA-02/base.txt) thêm `-g "PA-01|chicken care|desktop movement"` 6/6 exit 0. Kiểm riêng camera lần đầu 1/4 exit 1, sau sửa nhãn 4/4 exit 0. [Toàn bộ Chromium](evidence/06A/PA-02/chromium.txt) 49/51 trong 29,7 phút, exit 1.
+- Nguồn trong `src/config.ts`, `src/core/{camera,preview}.ts`, `src/input/input.ts`, `src/persistence/settings.ts`, `src/render/{Lake.tsx,tackle.ts}`, `src/ui/{App.tsx,style.css}`. Test trong `tests/unit/camera.test.ts`, `tests/browser/{camera,scene}.spec.ts`, `tests/camera.mjs`. Cập nhật README, TECHNICAL, bốn hồ sơ sống, PROJECT_HANDOVER và thư mục bằng chứng PA-02.
+- [Desktop](evidence/06A/PA-02/desktop.txt) thay project bằng `--project=chrome --project=edge`. Exit 1, 11/12. Chrome hết 15 s chờ WebGL trước LIFE-01, Edge 6/6. [Chạy lại](evidence/06A/PA-02/retry.txt) `--project=chrome -g "LIFE-01" --repeat-each=2` 2/2 exit 0, không đổi timeout.
+- [So chi phí](evidence/06A/PA-02/README.md) bằng `node tests/movement.mjs pa02-control test-results/pa02-original` và `node tests/movement.mjs pa02-result`, exit 0. Ba lượt 60 s mỗi bản, trung vị FPS trung bình 59,37 → 59,30, p95 16,7 → 16,7 ms. Còn khung dài khi xoay lần đầu và chọn cần. `node tests/camera.mjs pa02-final` exit 1 vì vuốt 60.
+- Chưa xác minh máy Android/iOS thật, độ trễ vật lý, nghe và rung thực, playtest độ mỏi/chóng mặt, profiling dài hạn hoặc QA-01. Dừng sau PA-02, chờ giao việc về độ trễ vuốt và K11-01. Chưa làm PA-03.
 
 ## 06A · PA-01 Realistic Player Movement · 15/12/2026
 

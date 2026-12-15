@@ -1,0 +1,45 @@
+﻿
+Running 12 tests using 1 worker
+
+  ok  1 [chrome] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (42.1s)
+  ok  2 [chrome] › ..\..\tests\browser\farm.spec.ts:161:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (44.5s)
+  x   3 [chrome] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (20.1s)
+chrome 158.0.8127.108 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok  4 [chrome] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (17.2s)
+  ok  5 [chrome] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (19.1s)
+  ok  6 [chrome] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (15.0s)
+  ok  7 [edge] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (32.2s)
+  ok  8 [edge] › ..\..\tests\browser\farm.spec.ts:161:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (28.2s)
+159.0.4402.55 98 1 7
+  ok  9 [edge] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (17.8s)
+edge 159.0.4402.55 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok 10 [edge] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (10.0s)
+  ok 11 [edge] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (15.0s)
+  ok 12 [edge] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (9.6s)
+
+
+  1) [chrome] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload
+
+    TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.
+
+       at support.ts:58
+
+      56 |   }
+      57 |   await page.goto('/')
+    > 58 |   await page.waitForFunction(() => {
+         |              ^
+      59 |     const gl = document.querySelector('canvas')?.getContext('webgl2')
+      60 |     return !!gl?.getParameter(gl.CURRENT_PROGRAM)
+      61 |   })
+        at open (tests\browser\support.ts:58:14)
+        at tests\browser\inventory.spec.ts:44:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\inventory-1366x768-LIFE-01-b69ff-e-transfer-equip-and-reload-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\inventory-1366x768-LIFE-01-b69ff-e-transfer-equip-and-reload-chrome\error-context.md
+
+  1 failed
+    [chrome] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload
+  11 passed (4.7m)

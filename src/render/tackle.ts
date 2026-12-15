@@ -111,7 +111,7 @@ export function tackle() {
   let lastSplash = -1,
     spin = 0
 
-  function update(camera: Camera, p: Pose, f: Fishing, equipped: boolean, time: number, dt: number) {
+  function update(camera: Camera, p: Pose, f: Fishing, equipped: boolean, time: number, dt: number, breath: number) {
     const state = f.phase,
       charging = state === 'Charging',
       reeling = state === 'Reeling'
@@ -125,7 +125,7 @@ export function tackle() {
     const flight = Math.min(1, f.elapsed / flightTime(cast))
     const pull = reeling ? f.tension / 100 : bite ? 0.4 : 0
     const flick = flying ? Math.exp(-flight * 7) : 0
-    grip.position.set(0.39, -0.335, -0.65).applyQuaternion(camera.quaternion).add(camera.position)
+    grip.position.set(0.39, -0.335 + breath, -0.65).applyQuaternion(camera.quaternion).add(camera.position)
     grip.quaternion.copy(camera.quaternion)
     grip.rotateY(-0.1 + (reeling ? f.side * 0.12 : 0))
     grip.rotateX(-1.35 + (charging ? cast * 0.014 : 0) + flick * 0.53 + pull * 0.32)

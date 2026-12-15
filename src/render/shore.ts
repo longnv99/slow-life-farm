@@ -11,7 +11,7 @@ export function pineTexture() {
   const canvas = document.createElement('canvas')
   canvas.width = 256
   canvas.height = 640
-  const ctx = canvas.getContext('2d')!
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!
   ctx.fillStyle = '#fff'
   ctx.beginPath()
   ctx.moveTo(121, 640)
@@ -43,10 +43,9 @@ export function pineTexture() {
   return texture
 }
 
-export function createShore() {
+export function createShore(texture: CanvasTexture) {
   const group = new Group()
   const random = generator(23)
-  const texture = pineTexture()
   const treePlane = new PlaneGeometry(1, 1)
   const treeMaterial = new MeshBasicMaterial({ map: texture, alphaTest: .42, side: DoubleSide })
   const layers = [
