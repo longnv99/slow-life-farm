@@ -1,0 +1,18 @@
+{
+  "browser": "160.0.8195.19",
+  "metrics": {
+    "medianDraws": 61,
+    "maxDraws": 61,
+    "oscillators": 0,
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1366,
+    "height": 768,
+    "dpr": 1,
+    "frames": 2450,
+    "ms": 60014.3,
+    "fps": 59.88023952094243,
+    "mean": 40.82360370778298,
+    "p95": 50,
+    "bytes": 358526
+  }
+}

@@ -5,7 +5,8 @@ import { tend } from '../../src/animals/actions'
 import { advanceHerd, createHerd, pending } from '../../src/animals/herd'
 import { yard } from '../../src/animals/config'
 import { advance, createFarm, validFarm, type Farm } from '../../src/farm/farm'
-import { decodeWorld } from '../../src/persistence/world'
+import { decodeWorld, worldVersion } from '../../src/persistence/world'
+import { ids } from '../../src/fishing/config'
 import { yardGate } from '../../src/world/layout'
 import { travel } from '../../src/world/navigation'
 
@@ -57,7 +58,7 @@ it('collects production IDs once per nest across reload and defers the whole tra
   expect(f).toEqual(old)
   f.inventory.egg--
   f = apply(f, 'nest-1')
-  const snap = { revision: 13, schemaVersion: 2, savedAt: 1, data: f }
+  const snap = { revision: 13, schemaVersion: worldVersion, savedAt: 1, data: f }
   const loaded = decodeWorld(structuredClone(snap)).data
   expect(loaded).toEqual(f)
   expect(loaded.inventory.egg).toBe(99)
@@ -90,6 +91,9 @@ it.each([
 it('upgrades only genuine garden saves and retains plots, speed, inventory and revision', () => {
   const old = structuredClone(createFarm()) as Partial<Farm>
   delete old.herd
+  delete old.journal
+  delete old.pendingCatch
+  for (const id of ids) delete old.inventory![id]
   delete old.inventory!.egg
   old.speed = 4
   old.plots!['plot-1']!.tilled = true

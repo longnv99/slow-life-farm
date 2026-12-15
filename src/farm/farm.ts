@@ -1,5 +1,7 @@
 import { balance as b, crops, seed, speeds, varieties, type CropId, type Speed, type Weather } from './config'
 import { advanceHerd, createHerd, validHerd, type Herd } from '../animals/herd'
+import { ids } from '../fishing/config'
+import { validJournal, type Catch, type Journal } from '../fishing/journal'
 
 export type Action = 'till' | 'sow' | 'water' | 'feed' | 'pick' | 'remove'
 export type Plot = {
@@ -15,6 +17,8 @@ export type Plot = {
 }
 export type Inventory = Record<string, number>
 export type Farm = {
+  journal: Journal
+  pendingCatch: Catch | null
   herd: Herd
   plots: Record<string, Plot>
   inventory: Inventory
@@ -45,7 +49,17 @@ export function createFarm(): Farm {
     inventory[seed(id)] = b.seeds
     inventory[id] = 0
   }
-  return { plots, inventory, herd: createHerd(), farmClock: 0, activeSeconds: 0, speed: 1 }
+  for (const id of ids) inventory[id] = 0
+  return {
+    plots,
+    inventory,
+    herd: createHerd(),
+    journal: {},
+    pendingCatch: null,
+    farmClock: 0,
+    activeSeconds: 0,
+    speed: 1,
+  }
 }
 
 export function stage(p: Plot) {
@@ -173,7 +187,9 @@ export function validFarm(value: unknown): value is Farm {
     !Object.hasOwn(f.inventory, 'egg') ||
     !validHerd(f.herd, f.activeSeconds) ||
     Object.keys(f.plots).length !== b.plots ||
-    Object.keys(f.inventory).length !== 2 + 2 * varieties.length ||
+    !validJournal(f.journal, f.pendingCatch) ||
+    Object.keys(f.inventory).length !== 2 + 2 * varieties.length + ids.length ||
+    !ids.every((id) => Object.hasOwn(f.inventory, id) && f.inventory[id] === (f.journal[id]?.kept ?? 0)) ||
     !Object.values(f.inventory).every(count) ||
     slots(f.inventory) > b.slots ||
     !varieties.every((v) => Object.hasOwn(f.inventory, v) && Object.hasOwn(f.inventory, seed(v)))

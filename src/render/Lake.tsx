@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import {
   BackSide,
   InstancedMesh,
+  Line,
   Mesh,
   NoToneMapping,
   PerspectiveCamera,
@@ -26,6 +27,8 @@ import { nature } from './nature'
 import { structures } from './structures'
 import { garden } from './garden'
 import { chickens } from './chickens'
+import { tackle } from './tackle'
+import { fishingSpot } from '../fishing/cast'
 import type { FarmSession, Effect } from '../farm/session'
 import type { FarmAudio } from '../audio/farm'
 
@@ -35,6 +38,7 @@ type Props = {
   input: Input
   reset: number
   sensitivity: number
+  steady: boolean
   paused: boolean
   onLost: () => void
   onHud: (hud: ReturnType<Interaction['hud']>) => void
@@ -53,7 +57,7 @@ function build(low: boolean) {
 function dispose(world: Group) {
   const textures = new Set<Texture>()
   world.traverse((obj) => {
-    if (obj instanceof Mesh) {
+    if (obj instanceof Mesh || obj instanceof Line) {
       if (obj instanceof InstancedMesh) obj.dispose()
       obj.geometry.dispose()
       for (const value of Object.values(obj.material)) if (value instanceof Texture) textures.add(value)
@@ -63,7 +67,7 @@ function dispose(world: Group) {
   textures.forEach((texture) => texture.dispose())
 }
 
-function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound }: Props) {
+function View({ input, paused, reset, sensitivity, steady, onLost, onHud, session, sound }: Props) {
   const gl = useThree((state) => state.gl)
   const low = matchMedia('(pointer: coarse)').matches
   const shadowSize = low ? 512 : 2048
@@ -72,6 +76,9 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
   const highlight = useRef<Group>(null)
   const beds = useMemo(garden, [])
   const flock = useMemo(chickens, [])
+  const rig = useMemo(tackle, [])
+  const reelTime = useRef(0)
+  const splashTime = useRef(0)
   const soundPlayed = useRef<Effect | undefined>(undefined)
   const loop = useRef(new FixedLoop())
   const previous = useRef(homePose())
@@ -83,12 +90,21 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
   const shadowReady = useRef(false)
   const mirror = useMemo(() => new PerspectiveCamera(), [])
   const target = useMemo(() => new WebGLRenderTarget(low ? 384 : 768, low ? 256 : 512), [low])
-  const uniforms = useMemo(() => ({ reflection: { value: target.texture }, time: { value: 0 } }), [target])
+  const uniforms = useMemo(
+    () => ({
+      reflection: { value: target.texture },
+      time: { value: 0 },
+      ripple: { value: rig.ripple },
+      wake: { value: rig.wake },
+    }),
+    [target, rig],
+  )
 
   useEffect(() => () => target.dispose(), [target])
   useEffect(() => () => dispose(world), [world])
   useEffect(() => () => dispose(beds.group), [beds])
   useEffect(() => () => dispose(flock.group), [flock])
+  useEffect(() => () => dispose(rig.group), [rig])
   useEffect(() => {
     const canvas = gl.domElement
     canvas.addEventListener('webglcontextlost', onLost)
@@ -101,12 +117,23 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
   }, [reset, interaction])
   useEffect(() => {
     skip.current = true
-  }, [paused])
+    if (paused) session.fishing.interrupt()
+  }, [paused, session])
 
   useFrame(({ camera, scene }, dt) => {
+    const line = session.fishing
     const { alpha, dropped } = loop.current.advance(paused || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
+      const before = line.phase
+      if (input.interrupted) {
+        input.interrupted = false
+        line.interrupt()
+      }
       const frame = input.sample()
+      if (line.locked) {
+        frame.right = frame.forward = 0
+        frame.jump = false
+      }
       pose.current = move(
         pose.current,
         frame,
@@ -114,8 +141,33 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
         sensitivity,
         session.farm.herd.open ? undefined : session.gate,
       )
+      const p = pose.current
+      if (line.locked && line.phase !== 'Caught') {
+        if (line.phase !== 'Charging')
+          p.yaw = Math.max(line.origin.yaw - 0.23, Math.min(line.origin.yaw + 0.23, p.yaw))
+        const follow = line.phase === 'Charging' ? line.cast : Math.max(3, line.distance)
+        const pitch = -Math.atan2(1.87, follow)
+        const targetPitch = Math.min(pitch + 0.13, Math.max(pitch - 0.12, p.pitch))
+        p.pitch =
+          Math.abs(targetPitch - p.pitch) < 0.0005 ? targetPitch : p.pitch + (targetPitch - p.pitch) * 0.16
+      }
       session.step(seconds, pulse, 'normal', pose.current)
       interaction.update(pose.current, frame.command, seconds, input.holding)
+      if (before !== line.phase) {
+        hudTime.current = 0
+        if (line.phase !== 'Idle' && line.phase !== 'Charging') sound.play(line.phase)
+        if (line.phase === 'Bite' && low && !steady) navigator.vibrate?.(55)
+      }
+      if (line.phase === 'Reeling') {
+        if (line.winding && session.time >= reelTime.current) {
+          sound.play('Reeling')
+          reelTime.current = session.time + 0.145
+        }
+        if (line.surge > 0.23 && session.time >= splashTime.current) {
+          sound.play('struggle')
+          splashTime.current = session.time + 0.64
+        }
+      }
       if (frame.command !== undefined) {
         hudTime.current = 0
         mirror.position.y = 0
@@ -133,7 +185,21 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
       return from + (pose.current[key] - from) * alpha
     }
     camera.position.set(interpolate('x'), player.eye + land.level + interpolate('lift'), interpolate('z'))
-    camera.rotation.set(interpolate('pitch'), interpolate('yaw'), 0, 'YXZ')
+    const shake = steady
+      ? 0
+      : line.phase === 'Reeling'
+        ? line.surge
+        : line.phase === 'Bite'
+          ? Math.exp(-line.elapsed * 6)
+          : 0
+    camera.rotation.set(
+      interpolate('pitch') + shake * 0.005 * Math.sin(session.time * 24),
+      interpolate('yaw'),
+      0,
+      'YXZ',
+    )
+    input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
+    rig.update(camera, pose.current, line, interaction.slot === 5, uniforms.time.value, paused ? 0 : dt)
     if (beds.sync(session.farm)) {
       shadowReady.current = false
       mirror.position.y = 0
@@ -155,7 +221,7 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
     }
     if (highlight.current) {
       const body = targetAt(pose.current)
-      highlight.current.visible = body?.kind === 'plot'
+      highlight.current.visible = body?.kind === 'plot' && !line.locked
       input.canPour = interaction.slot === 3 && highlight.current.visible
       if (body) highlight.current.position.set(body.x, land.level + 0.18, body.z)
     }
@@ -169,7 +235,7 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
     if (
       mirror.position.x === camera.position.x &&
       mirror.position.z === camera.position.z &&
-      mirror.rotation.x === -camera.rotation.x &&
+      Math.abs(mirror.rotation.x + camera.rotation.x) < (line.locked ? 0.004 : 1e-10) &&
       mirror.rotation.y === camera.rotation.y &&
       mirror.aspect === camera.aspect &&
       mirror.position.y === -camera.position.y
@@ -180,8 +246,11 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
     mirror.rotation.set(-camera.rotation.x, camera.rotation.y, 0, 'YXZ')
     const original = gl.getRenderTarget()
     water.current.visible = false
+    const visible = rig.group.visible
+    rig.group.visible = false
     gl.setRenderTarget(target)
     gl.render(scene, mirror)
+    rig.group.visible = visible
     gl.setRenderTarget(original)
     water.current.visible = true
   })
@@ -213,6 +282,7 @@ function View({ input, paused, reset, sensitivity, onLost, onHud, session, sound
           </group>
         ))}
       </group>
+      <primitive object={rig.group} />
       <mesh ref={water} position-z={land.lakeZ} rotation-x={-Math.PI / 2}>
         <planeGeometry args={[56, 56]} />
         <shaderMaterial vertexShader={vertexShader} fragmentShader={waterShader} uniforms={uniforms} />

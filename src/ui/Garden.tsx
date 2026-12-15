@@ -2,6 +2,8 @@ import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
 import type { Input, Supply } from '../input/input'
 import type { PointerEvent, MouseEvent } from 'react'
+import { ids, fish } from '../fishing/config'
+import { FishArt } from './Fishing'
 
 // Browsers may suppress click after a swipe or when a second finger stays down.
 export function activate(run: () => void) {
@@ -125,9 +127,18 @@ export function Bag({ farm }: { farm: Farm }) {
         Túi · {slots(farm.inventory)}/{balance.slots} ô
       </strong>
       <div>Phân bón · {farm.inventory.fertilizer}</div>
+      {ids
+        .filter((id) => farm.inventory[id])
+        .map((id) => (
+          <div key={id}>
+            <FishArt id={id} />
+            {fish[id].name}
+            <span>{farm.inventory[id]} con</span>
+          </div>
+        ))}
       <div>
         <svg viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 2C7 2 0 29 16 29S25 2 16 2Z" stroke="#865126" fill="#eab37b"/>
+          <path d="M16 2C7 2 0 29 16 29S25 2 16 2Z" stroke="#865126" fill="#eab37b" />
         </svg>
         Trứng gà <span>{farm.inventory.egg} quả</span>
       </div>

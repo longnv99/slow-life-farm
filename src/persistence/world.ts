@@ -3,14 +3,37 @@ import { validFarm, type Farm } from '../farm/farm'
 import { decode, type SaveRepository, type Snapshot } from './save'
 import { createHerd } from '../animals/herd'
 
-export const worldVersion = 2
+import { ids } from '../fishing/config'
+
+export const worldVersion = 3
 function fromGarden(data: unknown) {
   const old = data as Partial<Farm>
   if (!old?.inventory || 'herd' in old || Object.hasOwn(old.inventory, 'egg')) throw Error('Invalid v1 farm')
   return { ...old, inventory: { ...old.inventory, egg: 0 }, herd: createHerd() }
 }
+function fromCoop(data: unknown) {
+  const old = data as Partial<Farm>
+  if (
+    !old?.inventory ||
+    'journal' in old ||
+    'pendingCatch' in old ||
+    ids.some((id) => Object.hasOwn(old.inventory!, id))
+  )
+    throw Error('Invalid v2 farm')
+  const inventory = { ...old.inventory }
+  for (const id of ids) inventory[id] = 0
+  return { ...old, inventory, journal: {}, pendingCatch: null }
+}
 export function decodeWorld(raw: unknown) {
-  return decode(raw, validFarm, new Map([[1, fromGarden]]), worldVersion)
+  return decode(
+    raw,
+    validFarm,
+    new Map<number, (data: unknown) => unknown>([
+      [1, fromGarden],
+      [2, fromCoop],
+    ]),
+    worldVersion,
+  )
 }
 
 export class WorldRepository implements SaveRepository<Farm> {

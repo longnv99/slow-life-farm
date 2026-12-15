@@ -11,7 +11,7 @@ Phase 01 mở bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, r�
 - Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Phím 1–6 chọn dụng cụ, chuột phải về tay trống.
 - Trên màn hình cảm ứng dùng cần trái, vuốt để nhìn, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
 - H hoặc nút mắt ẩn/hiện giao diện. Mũi tên vòng đưa người chơi về hiên. Esc mở tạm dừng và độ nhạy camera. Game tự dừng khi mất focus.
-- Có thể bật/tắt đèn và xem thông tin. Chưa có câu cá hoặc giao dịch.
+- Có thể bật/tắt đèn và xem thông tin. Chưa mở giao dịch.
 
 ## Phase 02 · Làm vườn
 
@@ -33,6 +33,15 @@ Từ hiên đi thẳng tới đường ngang, rẽ phải, qua biển Vườn ra
 - Trong nhà gà, nhắm vào chổi rơm cuối phòng để dọn chuồng. Nhặt trứng ở hai ổ rơm. Mỗi con thường đẻ một quả sau 8 phút nông trại và giữ được hai quả. Túi đầy thì trứng ở lại trong ổ. Mở túi bằng I hoặc Tạm dừng.
 - Nhu cầu và sản lượng dùng cùng tốc độ 1×, 2× hoặc 4× với vườn. Gà không mất gắn bó, không ốm hay chết khi thiếu chăm sóc. Lúc đóng game không có thay đổi nào theo thời gian offline.
 
+## Phase 04 · Câu cá
+
+Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng trống sát bờ. Chọn cần bằng phím 6 hoặc chạm biểu tượng cần câu.
+
+- Nhìn về hồ. Giữ chuột trái, E hoặc nút **Ném** tối đa 1,5 giây để lấy lực. Kéo chuột hoặc vuốt vùng trống để chỉnh hướng. Thả khi đường chấm và khoảng cách phù hợp. Cảnh báo vướng bờ nghĩa là cần đổi hướng hoặc chọn điểm khác.
+- Chờ phao chìm và tín hiệu **Cá cắn** rồi nhấn lại trong 4 giây. Giữ để kéo, nhả khi cá giật mạnh. Giữ độ căng trong khoảng 20–80%. Dây quá căng 2 giây sẽ đứt, quá chùng 3 giây cá sẽ tuột. Chuột phải hoặc × thu cần. Đổi dụng cụ sẽ hủy lượt đang câu.
+- Mở tạm dừng để bật hỗ trợ câu hoặc giảm rung. Hỗ trợ cho 7 giây giật cần, gấp đôi thời gian cứu dây và giữ nguyên thành tích. Tốc độ canh tác không ảnh hưởng câu cá.
+- Mỗi lần bắt ghi kỷ lục ngay. Chọn **Giữ cá** để đưa vào túi hoặc **Thả cá** để trả về hồ. Túi đầy vẫn giữ cá chờ quyết định. Tab hoặc nút sổ mở nhật ký. Tải lại giữ kết quả đã ghi, kết thúc lượt chưa bắt được cá.
+
 ## Kiểm tra
 
 ```sh
@@ -44,7 +53,7 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy lại build sau khi sửa code. `npx playwright test tests/browser/animals.spec.ts --project=chromium` ghi [ảnh và số đo sân gà](docs/evidence/03). Ảnh hồi quy bản đồ và vườn ghi vào `test-results/`. Khi có Chrome và Edge trên máy, dùng thêm `npm run test:desktop`. Để xem bản build thủ công dùng `npm run preview`. Chạy riêng `npx playwright test tests/browser/farm.spec.ts --project=chromium` để xem các ca trồng trọt, gồm một vụ xà lách 4× theo thời gian chơi. Script `tests/capture.mjs` dùng riêng cho hành trình Phase 01 và ghi vào thư mục ảnh cũ.
+Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy lại build sau khi sửa code. Ảnh hồi quy bản đồ, vườn, sân gà và hồ ghi vào `test-results/`. Chạy riêng `npx playwright test tests/browser/fishing.spec.ts --project=chromium` để kiểm tra vòng đời câu cá. Xem [ảnh và số đo Phase 04](docs/evidence/04). Khi có Chrome và Edge trên máy, dùng thêm `npm run test:desktop`. Để xem bản build thủ công dùng `npm run preview`. Chạy riêng `npx playwright test tests/browser/farm.spec.ts --project=chromium` để xem các ca trồng trọt, gồm một vụ xà lách 4× theo thời gian chơi. Script `tests/capture.mjs` dùng riêng cho hành trình Phase 01 và ghi vào thư mục ảnh cũ.
 
 ## Quy trình theo phase
 1. Đọc AGENTS.md và docs/PROGRESS.md. Kiểm tra gate của phase được giao.

@@ -1,6 +1,9 @@
 import type { SaveRepository } from '../persistence/save'
-import { act, advance, createFarm, stage, type Action, type Farm } from './farm'
-import type { CropId, Speed, Weather } from './config'
+import { act, advance, createFarm, slots, stage, type Action, type Farm } from './farm'
+import { balance, type CropId, type Speed, type Weather } from './config'
+import { Fishing } from '../fishing/fishing'
+import { record, total } from '../fishing/journal'
+import type { Water } from '../fishing/config'
 import { Agent } from '../animals/ai'
 import { tend } from '../animals/actions'
 import type { Pose } from '../world/navigation'
@@ -15,6 +18,9 @@ export type Effect = {
 }
 export class FarmSession {
   farm = createFarm()
+  fishing = new Fishing()
+  savingCatch = false
+  private beforeDecision: Farm | undefined
   agents = this.farm.herd.animals.map((a, i) => new Agent(a, i))
   careSound: string | undefined
   private tick = 0
@@ -38,6 +44,7 @@ export class FarmSession {
       const saved = await this.repository.load()
       if (saved) {
         this.farm = saved.data
+        this.fishing.restore(this.farm.pendingCatch)
         this.agents = this.farm.herd.animals.map((a, i) => new Agent(a, i))
         this.time = this.lastSaved = this.farm.activeSeconds
         this.revision = saved.revision
@@ -99,7 +106,34 @@ export class FarmSession {
     this.changed(this.farm.activeSeconds - this.lastSaved >= 2)
   }
 
+  angle(eye: Pose, dt: number, press: boolean, held: boolean, water?: Water) {
+    if (this.status !== 'ready' || this.savingCatch) return
+    const caught = this.fishing.step(eye, dt, press, held, total(this.farm.journal) + 1, water)
+    if (!caught) return
+    this.farm = { ...this.farm, pendingCatch: caught, journal: record(this.farm.journal, caught) }
+    this.savingCatch = true
+    this.changed(true)
+  }
+
+  decide(id: number, keep: boolean) {
+    const c = this.farm.pendingCatch
+    if (this.status !== 'ready' || this.savingCatch || !c || c.id !== id) return
+    const inventory = { ...this.farm.inventory }
+    const journal = { ...this.farm.journal }
+    if (keep) {
+      inventory[c.species] = inventory[c.species]! + 1
+      if (slots(inventory) > balance.slots) return
+      const e = journal[c.species]!
+      journal[c.species] = { ...e, kept: e.kept + 1 }
+    }
+    this.beforeDecision = this.farm
+    this.farm = { ...this.farm, pendingCatch: null, inventory, journal }
+    this.savingCatch = true
+    this.changed(true)
+  }
+
   care(id: string, eye: Pose) {
+    if (this.fishing.locked) return 'Hãy thu cần trước'
     if (this.status !== 'ready') return 'Chưa mở được bản lưu'
     const index = this.farm.herd.animals.findIndex((a) => a.id === id)
     if (index >= 0 && this.agents[index]!.mode === 'sleep') return 'Khẽ thôi, gà đang ngủ'
@@ -120,6 +154,7 @@ export class FarmSession {
   }
 
   perform(id: string, action: Action, crop: CropId) {
+    if (this.fishing.locked) return 'Hãy thu cần trước'
     if (this.status !== 'ready') return 'Chưa mở được bản lưu'
     const previous = this.farm.plots[id]
     const result = act(this.farm, id, action, crop, Math.round(this.time * 1e6) / 1e6)
@@ -144,11 +179,22 @@ export class FarmSession {
     try {
       while (this.dirty) {
         this.dirty = false
-        const saved = await this.repository.commit(this.positions(), this.revision)
+        const snapshot = this.positions()
+        const saved = await this.repository.commit(snapshot, this.revision)
         this.revision = saved.revision
         this.lastSaved = saved.data.activeSeconds
+        if (this.savingCatch && this.farm.journal === snapshot.journal) {
+          this.savingCatch = false
+          this.beforeDecision = undefined
+          this.fishing.restore(snapshot.pendingCatch)
+          this.notify()
+        }
       }
     } catch {
+      if (this.beforeDecision) this.farm = this.beforeDecision
+      this.beforeDecision = undefined
+      this.savingCatch = false
+      this.fishing.restore(this.farm.pendingCatch)
       this.status = 'error'
       this.notify()
     } finally {

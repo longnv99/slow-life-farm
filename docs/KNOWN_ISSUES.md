@@ -49,3 +49,16 @@ P00-01 vẫn mở với chunk Lake 953,44 kB minify. Không thay đổi renderer
 | P03-06 | Đã sửa | Test ba ngón phát hiện một phần tử ma trận thay đổi khoảng 7 × 10⁻¹⁸ sau khi thả tay. Tính nội suy từ hiệu hai giá trị để giữ nguyên chính xác góc đứng yên. Giữ nguyên kiểm tra bằng nhau của Phase 01. | Render | CLOSED |
 
 P00-01 tiếp tục theo dõi kích thước chunk Lake. Không can thiệp phiên bản R3F hoặc GPU. Khi túi đầy, P02-06 cũng áp dụng với trứng. Chưa có module câu cá để xác minh regression.
+
+## Phase 04 · 15/12/2026
+
+| ID | Mức | Quan sát và xử lý | Phụ trách | Trạng thái |
+|---|---|---|---|---|
+| P04-01 | Đã sửa | Cự ly 3 m ban đầu có thể kéo hết trước khi đủ thời gian đứt dây. Giới hạn bước thu ở cự ly gần và kiểm tra giữ liên tục với cá yếu nhất. | Gameplay | CLOSED |
+| P04-02 | Đã sửa | Test desktop ngắm theo vị trí dừng ước lượng, tâm ngắm lệch về máng. Dùng tọa độ ma trận WebGL như ca joystick, kiểm tra lại ăn, vuốt, nước và trứng trên desktop và cảm ứng. Không sửa AI hoặc nới điều kiện. | QA | CLOSED |
+| P04-03 | Đã sửa | Sau khi đóng menu, con trỏ của test còn ở tọa độ nút Tiếp tục. Đưa về vùng cảnh trước khi giữ chuột. Thêm kiểm tra đồng hồ đứng yên khi mở sổ, chờ đúng thông báo nhả mồi sau khi đóng sổ. Giảm cập nhật phản chiếu do thay đổi góc rất nhỏ khi câu. | QA / Render | CLOSED |
+| P04-04 | Trung bình | Thời gian frame mẫu 10 giây dao động, mẫu desktop đồng thời với kiểm tra mã thấp hơn mục tiêu 60 FPS. Chưa đo theo ba preset hoặc stress QA-01. Vẫn có cảnh báo kích thước chunk Lake. | Render | OPEN |
+| P04-05 | Thấp | Chỉ có túi 24 ô, chưa chuyển được đồ sang kho nhà. Khi đầy, kết quả đã lưu chờ quyết định hoặc có thể thả và vẫn giữ kỷ lục. Nếu tắt cưỡng bức trước khi IndexedDB xác nhận thì lần ghi cuối có thể chưa bền vững. Lỗi ghi dừng phiên, cần kiểm tra tab khác hoặc dung lượng trước khi tải lại. Game cũ không đọc được world v3. | Save | OPEN |
+| P04-06 | Cần xác minh | Thử mẫu sáng, ngày, chiều, đêm và các thời tiết trong domain. Cảnh hiện là ngày trời trong. Hành lang nước, dây võng và bóng cá là mô phỏng gần đúng, phao phóng lớn ở xa để dễ thấy. Cân bằng qua chơi thử, nghe âm, rung thiết bị, art cuối và Android/iOS thật còn chờ đánh giá. | QA / Art | UNVERIFIED |
+
+Đã có regression FSM, dữ liệu thưởng, nông trại và journal. Không mở rộng sang giao dịch, Live Weather, phục hồi save đầy đủ hoặc backend.

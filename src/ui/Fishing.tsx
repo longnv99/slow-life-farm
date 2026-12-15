@@ -1,0 +1,204 @@
+import { useEffect, useId, useRef } from 'react'
+import { balance } from '../farm/config'
+import { slots, type Farm } from '../farm/farm'
+import type { FarmSession } from '../farm/session'
+import { fish, ids, rarity, rod, type FishId } from '../fishing/config'
+import { total } from '../fishing/journal'
+import type { Interaction } from '../world/interaction'
+
+const colors = {
+  tilapia: ['#3b5453', '#82a6a1', '#b66c55'],
+  carp: ['#87542c', '#dfa34e', '#bc5329'],
+  grass: ['#2e5244', '#9baf76', '#71573b'],
+  trout: ['#254c49', '#81a8a0', '#c86f6d'],
+}
+
+export function FishArt({ id }: { id: FishId }) {
+  const key = useId()
+  const [back, flank, fin] = colors[id]
+  const deep = id === 'tilapia' || id === 'carp'
+  return (
+    <svg viewBox="0 0 240 110" aria-hidden="true" className="fish-art">
+      <defs>
+        <linearGradient id={key} x2="0" y2="1">
+          <stop stopColor={back} />
+          <stop offset=".49" stopColor={flank} />
+          <stop offset="1" stopColor="#fff2c6" />
+        </linearGradient>
+      </defs>
+      <g
+        transform={deep ? 'translate(0 -9) scale(1 1.18)' : 'translate(0 9) scale(1 .84)'}
+        stroke={back}
+        strokeWidth="1.3"
+      >
+        <path
+          fill={fin}
+          d="M174 52 Q202 33 231 23 Q207 57 231 88 Q206 83 174 64 M88 73l19 22 12-22 M134 72l27 11-7-22"
+        />
+        <path
+          fill={back}
+          d={
+            deep
+              ? 'M54 36L77 13 80 18 85 13 89 18 97 14 102 18 Q132 17 157 45Z'
+              : 'M87 33L121 9 132 37 M159 44L172 34 179 49'
+          }
+        />
+        <path
+          fill={'url(#' + key + ')'}
+          d="M9 56 Q39 22 98 26 C147 28 169 53 192 48 L192 66 C154 60 133 89 68 82 Q20 78 9 61 L16 60Z"
+        />
+        <path stroke={fin} strokeWidth={id === 'trout' ? 10 : 2} opacity=".68" d="M54 57 Q104 50 185 57" />
+        {Array.from({ length: 52 }, (_, i) => {
+          const x = 64 + (i % 13) * 8,
+            y = 36 + Math.floor(i / 13) * 9 + (i % 2) * 3
+          if (y < 34 + Math.max(0, x - 103) * 0.28) return null
+          return id === 'trout' ? (
+            <circle key={i} cx={x} cy={y} r={(i % 3) + 0.5} fill={back} stroke="none" />
+          ) : (
+            <path key={i} opacity=".43" d={'M' + x + ' ' + y + 'q8 4 0 8'} />
+          )
+        })}
+        {id === 'tilapia' &&
+          [75, 95, 115, 135].map((x) => (
+            <path key={x} strokeWidth="8" opacity=".32" d={'M' + x + ' 35l5 34'} />
+          ))}
+        <path fill={fin} d="M57 62Q67 79 94 75 Q79 59 57 62Z" />
+        <path d="M45 41Q65 56 44 74 M12 61L29 58M195 54l22-18m-22 26 22 15" />
+        {id === 'carp' && <path d="M15 62q-9 7-2 15m6-14q-4 12 3 16" />}
+        <circle cx="34" cy="50" r="6" fill="#f6d58c" />
+        <circle cx="34" cy="50" r="3.8" fill="#162e2e" />
+        <circle cx="33" cy="48" r="1.4" stroke="none" fill="white" />
+      </g>
+    </svg>
+  )
+}
+
+type Status = NonNullable<ReturnType<Interaction['hud']>['fishing']>
+export function LineHud({ line, assist }: { line: Status; assist: boolean }) {
+  const { phase, tension, distance, danger } = line
+  const high = tension > rod.high,
+    low = tension < rod.low
+  const amount = phase === 'Charging' ? ((distance - rod.min) / (rod.max - rod.min)) * 100 : tension
+  const instructions = {
+    Idle: line.valid ? 'Giữ để lấy lực · Thả để ném' : 'Đổi hướng hoặc ném gần hơn',
+    Charging: line.valid ? 'Thả để ném' : 'Vướng bờ · Đổi hướng',
+    Casting: 'Đang thả câu',
+    Waiting: line.nibble ? 'Phao khẽ rung…' : 'Chờ cá cắn',
+    Bite: 'Cá cắn! Kéo ngay · ' + Math.max(0, line.remaining).toFixed(1) + ' s',
+    Reeling: high
+      ? 'Thả ngay · Dây sắp đứt'
+      : low
+        ? 'Kéo ngay · Dây chùng'
+        : line.surge > 0.23
+          ? 'Cá vùng vẫy · Nới dây'
+          : line.winding
+            ? 'Đang thu · Thả để nới'
+            : 'Giữ để thu dây',
+    Failed: line.failure,
+    Caught: 'Đã bắt được cá',
+  }
+  return (
+    <aside className="line-hud" data-phase={phase}>
+      <div>
+        {assist && 'Hỗ trợ · '}
+        {phase === 'Idle' && 'Tối đa '}
+        {distance.toFixed(1)} m{phase === 'Reeling' && ' · Độ căng ' + Math.round(tension) + '%'}
+        {phase === 'Charging' && ' · Lực ' + Math.round(amount) + '%'}
+      </div>
+      {(phase === 'Reeling' || phase === 'Charging') && (
+        <div
+          role="meter"
+          aria-label={phase === 'Charging' ? 'Lực' : 'Độ căng'}
+          aria-valuenow={amount}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="line-meter"
+        >
+          <i style={{ left: amount + '%' }} />
+        </div>
+      )}
+      <strong aria-live="polite">{instructions[phase]}</strong>
+      {phase === 'Reeling' && danger > 0 && <div className="risk" style={{ width: danger * 100 + '%' }} />}
+    </aside>
+  )
+}
+
+export function Journal({ farm }: { farm: Farm }) {
+  return (
+    <>
+      <h2 id="pause-heading">Sổ câu cá</h2>
+      <p>
+        {Object.keys(farm.journal).length} / {ids.length} loài · {total(farm.journal)} lần bắt
+      </p>
+      <section className="journal">
+        {ids.map((id) => {
+          const e = farm.journal[id]
+          return (
+            <article key={id} className={e ? '' : 'unknown'}>
+              <FishArt id={id} />
+              <strong>
+                {fish[id].name} · {rarity(id)}
+              </strong>
+              <div>{fish[id].habitat}</div>
+              {e ? (
+                <>
+                  <div>
+                    Bắt {e.count} · Giữ {e.kept} · Thả{' '}
+                    {e.count - e.kept - Number(farm.pendingCatch?.species === id)}
+                  </div>
+                  <b>
+                    Kỷ lục · {e.cm} cm · {e.kg} kg
+                  </b>
+                </>
+              ) : (
+                <div>Chưa gặp</div>
+              )}
+            </article>
+          )
+        })}
+      </section>
+    </>
+  )
+}
+
+export function Result({ session }: { session: FarmSession }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    ref.current?.showModal()
+  }, [])
+  const { inventory, journal, pendingCatch } = session.farm
+  const c = pendingCatch!
+  const id = c.species
+  const best = journal[id]!
+  const full = slots({ ...inventory, [id]: inventory[id]! + 1 }) > balance.slots
+  const blocked = session.status !== 'ready' || session.savingCatch
+  return (
+    <dialog ref={ref} className="landed" aria-labelledby="species" onCancel={(e) => e.preventDefault()}>
+      <div>
+        {rarity(id)} · Lần bắt thứ {best.count}
+      </div>
+      <h2 id="species">{fish[id].name}</h2>
+      <FishArt id={id} />
+      <strong>
+        {c.cm} cm · {c.kg} kg
+      </strong>
+      <div>
+        Kỷ lục · {best.cm} cm · {best.kg} kg
+      </div>
+      {full && <p role="status">Túi đầy · Cá vẫn chờ. Thả cá vẫn giữ kỷ lục.</p>}
+      {session.status === 'error' ? (
+        <p role="alert">Không lưu được. Kiểm tra dung lượng hoặc thẻ khác.</p>
+      ) : (
+        session.savingCatch && <p>Đang ghi vào sổ…</p>
+      )}
+      <div className="choices">
+        <button disabled={blocked || full} onClick={() => session.decide(c.id, true)}>
+          Giữ cá
+        </button>
+        <button disabled={blocked} onClick={() => session.decide(c.id, false)}>
+          Thả cá
+        </button>
+      </div>
+    </dialog>
+  )
+}

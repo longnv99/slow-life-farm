@@ -1,0 +1,292 @@
+import { expect, test, type Page } from '@playwright/test'
+import { writeFileSync } from 'node:fs'
+import { measureScene, open, snapshot, trackScene, walk } from './support'
+import { createFarm } from '../../src/farm/farm'
+import { record } from '../../src/fishing/journal'
+
+const folder = process.env.FISH_EVIDENCE ? 'docs/evidence/04/' : 'test-results/fishing/'
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+async function dock(page: Page, touch: boolean) {
+  await walk(page, 'w', -18.2, touch)
+  if (touch) await button(page, 'Cần câu').tap()
+  else await page.keyboard.press('6')
+  await expect(page.locator('.line-hud')).toHaveAttribute('data-phase', 'Idle')
+}
+
+for (const touch of [false, true])
+  test.describe(touch ? 'touch' : 'mouse', () => {
+    test.use({
+      hasTouch: touch,
+      isMobile: touch,
+      viewport: touch ? { width: 844, height: 390 } : { width: 1366, height: 768 },
+    })
+    test('G05 complete fishing cycle, reload, journal and decision', async ({ page, browser }) => {
+      test.setTimeout(165000)
+      const prefix = folder + (touch ? 'touch-' : '')
+      const shot = (name: string) => page.screenshot({ path: prefix + name + '.png' })
+      await trackScene(page)
+      const errors = await open(page)
+      const cdp = await page.context().newCDPSession(page)
+      const action = page.locator('.action')
+      const hud = page.locator('.line-hud')
+      const phase = (name: string) =>
+        expect(hud).toHaveAttribute('data-phase', name, { timeout: name === 'Bite' ? 65000 : 6000 })
+      const down = async () => {
+        if (touch) {
+          const b = (await action.boundingBox())!
+          await cdp.send('Input.dispatchTouchEvent', {
+            type: 'touchStart',
+            touchPoints: [{ x: b.x + 30, y: b.y + 30 }],
+          })
+        } else await page.mouse.down()
+      }
+      const up = async () => {
+        if (touch) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        else await page.mouse.up()
+      }
+      if (touch) {
+        await button(page, 'Tạm dừng').tap()
+        await button(page, 'Hỗ trợ câu tắt').tap()
+        await button(page, 'Giảm rung tắt').tap()
+        await button(page, 'Tiếp tục').tap()
+      }
+      await dock(page, touch)
+      await page.mouse.move(550, 230)
+      await shot('ready')
+      await down()
+      await phase('Charging')
+      if (touch) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+      } else {
+        await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+        await expect(page.getByRole('dialog')).toBeVisible()
+        await up()
+        await button(page, 'Tiếp tục').click()
+        await page.mouse.move(550, 230)
+      }
+      await phase('Idle')
+      const trace = await page.evaluateHandle(() => {
+        const events: { ms: number; phase: string; text: string }[] = []
+        const el = document.querySelector('.line-hud')!
+        const start = performance.now()
+        const observer = new MutationObserver(() => {
+          const phase = el.getAttribute('data-phase')!
+          if (phase !== events.at(-1)?.phase || phase === 'Reeling')
+            events.push({ ms: Math.round(performance.now() - start), phase, text: el.textContent! })
+        })
+        observer.observe(el, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: ['data-phase'],
+        })
+        return events
+      })
+      await down()
+      await phase('Charging')
+      await page.waitForTimeout(640)
+      await shot('charge')
+      await up()
+      await phase('Casting')
+      await page.waitForTimeout(320)
+      await shot('cast')
+      await phase('Waiting')
+      await page.waitForTimeout(110)
+      await shot('splash')
+      await page.waitForTimeout(1950)
+      await shot('float')
+      const sample = measureScene(page)
+      await phase('Bite')
+      await page.waitForTimeout(250)
+      await shot('bite')
+      await down()
+      await phase('Reeling')
+      let held = true,
+        changes = 0
+      const start = Date.now()
+      let captured = false
+      while (Date.now() - start < 60000) {
+        const value = await page.evaluate(() => {
+          const el = document.querySelector('[data-phase=Reeling] [role=meter]')
+          return el ? Number(el.getAttribute('aria-valuenow')) : null
+        })
+        if (value === null) break
+        if (held && value > 67) {
+          await up()
+          held = false
+          changes++
+        } else if (!held && value < 40) {
+          await down()
+          held = true
+          changes++
+        }
+        if (!captured && changes >= 1) {
+          await shot('fight')
+          captured = true
+        }
+        await page.waitForTimeout(65)
+      }
+      if (held) await up()
+      const keep = button(page, 'Giữ cá')
+      await expect(keep).toBeEnabled()
+      expect(changes).toBeGreaterThan(1)
+      await shot('caught')
+      const data = (await snapshot(page))!.data
+      const pending = data.pendingCatch!
+      const id = pending.species
+      expect(data.journal[id]).toMatchObject({ count: 1, kept: 0 })
+      const events = await trace.jsonValue()
+      const metrics = await sample
+      expect(metrics.medianDraws).toBeGreaterThan(0)
+      const tones = await page.evaluate(() => (window as Window & { calls?: number }).calls)
+      expect(tones).toBeGreaterThan(0)
+      await page.reload()
+      await expect(keep).toBeEnabled()
+      await page.keyboard.press('Escape')
+      await expect(keep).toBeVisible()
+      expect((await snapshot(page))!.data.pendingCatch).toEqual(pending)
+      if (touch) await button(page, 'Thả cá').tap()
+      else await keep.dblclick()
+      await expect.poll(async () => (await snapshot(page))!.data.pendingCatch).toBeNull()
+      await page.reload()
+      await button(page, 'Sổ câu cá').click()
+      await expect(page.locator('.journal')).toContainText(
+        touch ? 'Bắt 1 · Giữ 0 · Thả 1' : 'Bắt 1 · Giữ 1 · Thả 0',
+      )
+      await shot('journal')
+      await button(page, 'Tiếp tục').click()
+      await button(page, 'Tạm dừng').click()
+      const after = (await snapshot(page))!.data
+      expect(after.pendingCatch).toBeNull()
+      expect(after.inventory[id]).toBe(touch ? 0 : 1)
+      expect(after.journal[id]).toEqual({ ...data.journal[id], kept: touch ? 0 : 1 })
+      if (touch) {
+        await expect(button(page, 'Hỗ trợ câu bật')).toBeVisible()
+        await expect(button(page, 'Giảm rung bật')).toBeVisible()
+      }
+      await shot('bag')
+      expect(errors).toEqual([])
+      console.log(browser.version(), pending, changes, metrics)
+      writeFileSync(
+        prefix + 'metrics.json',
+        JSON.stringify(
+          {
+            browser: browser.version(),
+            metrics,
+            tones,
+            changes,
+            events,
+            pending,
+            after: after.journal,
+            inventory: after.inventory,
+          },
+          null,
+          2,
+        ) + '\n',
+      )
+    })
+  })
+
+test('FISH-05 full bag retains the pending reward until explicit release', async ({ page }) => {
+  const f = createFarm()
+  f.inventory.lettuce = 1980
+  f.pendingCatch = { id: 1, species: 'trout', cm: 44, kg: 1.27 }
+  f.journal = record({}, f.pendingCatch)
+  const errors = await open(page, f)
+  await expect(button(page, 'Giữ cá')).toBeDisabled()
+  await expect(page.getByRole('dialog')).toContainText('Túi đầy')
+  await page.screenshot({ path: folder + 'full.png' })
+  await page.reload()
+  await button(page, 'Thả cá').click()
+  await expect.poll(async () => (await snapshot(page))!.data.pendingCatch).toBeNull()
+  const saved = (await snapshot(page))!.data
+  expect(saved.inventory).toEqual(f.inventory)
+  expect(saved.journal).toEqual(f.journal)
+  expect(errors).toEqual([])
+})
+
+test('G02 locked movement, line break and slack escape at the dock', async ({ page, browser }) => {
+  test.setTimeout(240000)
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await trackScene(page)
+  const errors = await open(page)
+  await dock(page, false)
+  const hud = page.locator('.line-hud')
+  if (process.env.FISH_EVIDENCE) {
+    await page.waitForTimeout(2500)
+    const metrics = await measureScene(page, 60000)
+    console.log('Dock', metrics)
+    writeFileSync(
+      folder + 'dock.json',
+      JSON.stringify({ browser: browser.version(), metrics }, null, 2) + '\n',
+    )
+  }
+  const eye = () =>
+    page.evaluate(() => {
+      const view = new DOMMatrix((window as Window & { view?: number[] }).view).inverse()
+      return [view.m41, view.m42, view.m43]
+    })
+  const start = await eye()
+  for (const hold of [true, false]) {
+    await page.mouse.click(520, 300)
+    await expect(hud).toHaveAttribute('data-phase', 'Waiting')
+    await page.keyboard.down('s')
+    await page.keyboard.down('Shift')
+    await page.keyboard.press('Space')
+    await page.waitForTimeout(250)
+    const locked = await eye()
+    for (const [i, n] of start.entries()) expect(locked[i]).toBeCloseTo(n, 4)
+    await page.keyboard.up('Shift')
+    await page.keyboard.up('s')
+    await expect(hud).toHaveAttribute('data-phase', 'Bite', { timeout: 65000 })
+    await page.mouse.down()
+    await expect(hud).toHaveAttribute('data-phase', 'Reeling')
+    if (!hold) await page.mouse.up()
+    await expect(hud).toContainText(hold ? 'sắp đứt' : 'Dây chùng', { timeout: 12000 })
+    await page.screenshot({ path: folder + (hold ? 'high' : 'low') + '.png' })
+    await expect(hud).toContainText(hold ? 'Đã đứt dây' : 'Cá đã tuột', { timeout: 15000 })
+    await page.screenshot({ path: folder + (hold ? 'snap' : 'slip') + '.png' })
+    if (hold) await page.mouse.up()
+    await expect(hud).toHaveAttribute('data-phase', 'Idle')
+  }
+  expect((await snapshot(page))!.data.journal).toEqual({})
+  expect(errors).toEqual([])
+})
+
+test('G06 switch, cancel, pause via journal, timeout and reload while casting', async ({ page }) => {
+  test.setTimeout(110000)
+  const errors = await open(page)
+  await dock(page, false)
+  const hud = page.locator('.line-hud')
+  await page.mouse.move(520, 300)
+  await page.mouse.down()
+  await expect(hud).toHaveAttribute('data-phase', 'Charging')
+  await page.keyboard.press('2')
+  await page.mouse.up()
+  await expect(button(page, 'Cuốc')).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('6')
+  await expect(hud).toHaveAttribute('data-phase', 'Idle')
+  await page.mouse.click(520, 300)
+  await expect(hud).toHaveAttribute('data-phase', 'Waiting')
+  await page.mouse.click(520, 300, { button: 'right' })
+  await expect(hud).toHaveAttribute('data-phase', 'Idle')
+  await page.mouse.click(520, 300)
+  await expect(hud).toHaveAttribute('data-phase', 'Bite', { timeout: 55000 })
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.journal')).toBeVisible()
+  const frozen = await hud.textContent()
+  await page.waitForTimeout(4200)
+  expect(await hud.textContent()).toEqual(frozen)
+  await page.keyboard.press('Escape')
+  await expect(hud).toHaveAttribute('data-phase', 'Bite')
+  await expect(hud).toContainText('Cá đã nhả mồi', { timeout: 25000 })
+  await page.screenshot({ path: folder + 'missed.png' })
+  await expect(hud).toHaveAttribute('data-phase', 'Idle')
+  await page.mouse.click(520, 300)
+  await expect(hud).toHaveAttribute('data-phase', 'Casting')
+  await page.reload()
+  await expect(button(page, 'Bàn tay')).toHaveAttribute('aria-pressed', 'true')
+  expect((await snapshot(page))!.data.journal).toEqual({})
+  expect(errors).toEqual([])
+})

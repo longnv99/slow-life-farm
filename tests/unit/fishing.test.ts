@@ -1,0 +1,382 @@
+import { describe, expect, it, vi } from 'vitest'
+import { homePose } from '../../src/core/preview'
+import { FixedLoop } from '../../src/core/loop'
+import { Fishing, type Phase } from '../../src/fishing/fishing'
+import { clearCast, arc, fishingSpot } from '../../src/fishing/cast'
+import { daylight, fish, ids, odds } from '../../src/fishing/config'
+import { record, total } from '../../src/fishing/journal'
+import { createFarm, validFarm, type Farm } from '../../src/farm/farm'
+import { FarmSession } from '../../src/farm/session'
+import { Interaction } from '../../src/world/interaction'
+import { generator, lakeside } from '../../src/world/layout'
+import { walkable } from '../../src/world/navigation'
+import { decodeWorld, worldVersion } from '../../src/persistence/world'
+import { Input } from '../../src/input/input'
+
+const dock = { ...homePose(), z: -18.5 }
+const dt = 1 / 60
+function run(f: Fishing, steps: number, hold = false, press = false, water = daylight) {
+  for (let i = 0; i < steps; i++) {
+    const c = f.step(dock, dt, press && !i, hold, 1, water)
+    if (c) return c
+  }
+}
+function cast(f: Fishing, ticks = 91, p = dock) {
+  f.step(p, dt, true, true, 1)
+  for (let i = 0; i < ticks; i++) f.step(p, dt, false, true, 1)
+  f.step(p, dt, false, false, 1)
+}
+function until(f: Fishing, phase: Phase, water = daylight) {
+  for (let i = 0; i < 2600 && f.phase !== phase; i++) run(f, 1, false, false, water)
+  expect(f.phase).toBe(phase)
+}
+
+it('G01 WORLD-04 uses walkable lake edges, not cabin, airborne, railing or reverse casts', () => {
+  const f = new Fishing()
+  for (const p of [homePose(), { ...dock, lift: 0.01 }, { ...dock, z: -13 }]) {
+    cast(f, 10, p)
+    expect(f.phase).toBe('Idle')
+  }
+  expect(walkable(0, dock.z)).toBe(true)
+  for (let d = 3; d <= 25; d++) {
+    expect(clearCast(dock, d)).toBe(true)
+    expect(arc(dock, d, 1)).toEqual({ x: 0, y: 0, z: dock.z - d })
+    expect(arc(dock, d, 0.5).y).toBeGreaterThan(arc(dock, d, 0).y / 2)
+  }
+  expect(clearCast({ ...dock, yaw: Math.PI / 2 }, 15)).toBe(false)
+  let sites = 0
+  for (let i = 0; i < 120; i++) {
+    const yaw = (i * Math.PI) / 60
+    const [x, z] = lakeside(yaw, 1)
+    const p = { ...dock, x, z, yaw }
+    if (walkable(x, z) && fishingSpot(p) && clearCast(p, 15)) sites++
+  }
+  expect(sites).toBeGreaterThan(20)
+  cast(f, 90, { ...dock, yaw: Math.PI })
+  expect(f.phase).toBe('Casting')
+  until(f, 'Failed')
+  expect(f.failure).toContain('Vướng')
+  run(f, 119)
+  expect(f.phase).toBe('Failed')
+  run(f, 1)
+  expect(f.phase).toBe('Idle')
+  cast(f, 0)
+  expect(f.cast).toBe(3)
+  until(f, 'Waiting')
+  run(f, 1, true, true)
+  expect(f.phase).toBe('Waiting')
+})
+
+it.each([30, 60, 144])('G01 fixed loop at %i fps charges 1.5s then clamps distance', (fps) => {
+  const f = new Fishing()
+  run(f, 1, true, true)
+  const loop = new FixedLoop()
+  for (let i = 0; i < fps * 1.5; i++)
+    loop.advance(1 / fps, () => {
+      run(f, 1, true)
+    })
+  expect(f.cast).toBeCloseTo(25)
+  run(f, 60, true)
+  expect(f.cast).toBe(25)
+})
+
+for (const assist of [false, true])
+  describe(assist ? 'Assist' : 'Relaxed', () => {
+    function bite() {
+      const f = new Fishing(generator(232))
+      f.assist = assist
+      cast(f)
+      until(f, 'Bite')
+      return f
+    }
+    it('G02 timeout exactly at window, early hold never hooks', () => {
+      const f = bite()
+      run(f, (assist ? 7 : 4) * 60 - 1, true)
+      expect(f.phase).toBe('Bite')
+      run(f, 1, true)
+      expect(f.phase).toBe('Failed')
+      expect(f.failure).toContain('nhả')
+    })
+    it.each([true, false])('G02 continuous danger only, winding %j', (hold) => {
+      const f = bite()
+      run(f, 1, hold, true)
+      expect(f.tension).toBe(50)
+      const field = hold ? 'high' : 'low'
+      for (let i = 0; i < 300 && !f[field]; i++) run(f, 1, hold)
+      expect(f[field]).toBe(dt)
+      const count = (hold ? 2 : 3) * 60 * (assist ? 2 : 1)
+      run(f, count - 2, hold)
+      expect(f.phase).toBe('Reeling')
+      run(f, 1, hold)
+      expect(f.phase).toBe('Failed')
+      expect(f.failure).toContain(hold ? 'đứt' : 'tuột')
+    })
+  })
+
+it('G03 even the minimum cast fails when the player only holds reel', () => {
+  const f = new Fishing(() => 0)
+  cast(f, 0)
+  until(f, 'Bite')
+  run(f, 240, true, true)
+  expect(f.failure).toContain('đứt')
+})
+
+it('G02 resets danger on recovery, ignores late hold after an interruption', () => {
+  const f = new Fishing(generator(3))
+  cast(f)
+  until(f, 'Bite')
+  run(f, 115, true, true)
+  expect(f.high).toBeGreaterThan(0)
+  f.interrupt()
+  run(f, 100, true)
+  expect(f.winding).toBe(false)
+  expect(f.high).toBe(0)
+  expect(f.phase).toBe('Reeling')
+})
+
+it('G02 G06 cancels all active phases, interrupt drops charge without release', () => {
+  for (const state of ['Charging', 'Casting', 'Waiting', 'Bite', 'Reeling'] as const) {
+    const f = new Fishing()
+    if (state === 'Charging') run(f, 50, true, true)
+    else cast(f)
+    if (state === 'Waiting' || state === 'Bite') until(f, state)
+    if (state === 'Reeling') {
+      until(f, 'Bite')
+      run(f, 1, true, true)
+    }
+    expect(f.phase).toBe(state)
+    if (state === 'Charging') f.interrupt()
+    else f.cancel()
+    run(f, 300)
+    expect(f.phase).toBe('Idle')
+  }
+})
+
+it('G03 FISH-03 wins every species by managing tension in all conditions with equal Assist results', () => {
+  const caught = new Set()
+  const waits: number[] = []
+  for (const weather of ['clear', 'fog', 'rain', 'hot'] as const)
+    for (const light of ['dawn', 'day', 'dusk', 'night'] as const) {
+      const water = { weather, light }
+      const weights = odds(water, 25)
+      expect(weights.reduce((a, b) => a + b)).toBeCloseTo(1)
+      expect(weights.every((w) => w > 0)).toBe(true)
+      expect(odds(water, 4)).not.toEqual(weights)
+      for (const id of ids) {
+        const index = ids.indexOf(id)
+        const roll = weights.slice(0, index).reduce((a, b) => a + b, 0) + weights[index]! / 2
+        function play(assist: boolean) {
+          const rng = generator(99 + index)
+          let first = true
+          const f = new Fishing(() => {
+            if (!first) return rng()
+            first = false
+            return roll
+          })
+          f.assist = assist
+          cast(f)
+          until(f, 'Bite', water)
+          const force = f.force
+          expect(f.species).toBe(id)
+          expect(f.wait).toBeGreaterThanOrEqual(fish[id].wait[0])
+          expect(f.wait).toBeLessThanOrEqual(fish[id].wait[1])
+          waits.push(f.wait)
+          let hold = false
+          for (let i = 0; i < 4500; i++) {
+            const next: boolean = f.phase === 'Bite' || (hold ? f.tension < 70 : f.tension <= 42)
+            const c = run(f, 1, next, !hold && next, daylight)
+            hold = next
+            if (c) {
+              expect(f.water).toEqual(water)
+              expect(f.force).toBe(force)
+              expect(f.phase).toBe('Caught')
+              f.cancel()
+              expect(f.phase).toBe('Caught')
+              caught.add(id)
+              return c
+            }
+          }
+          throw Error(id + ' ' + f.phase + ' ' + f.failure)
+        }
+        expect(play(true)).toEqual(play(false))
+      }
+    }
+  expect(caught.size).toBe(4)
+  console.log('Skill trials', waits.length, 'wins, wait range', Math.min(...waits), Math.max(...waits))
+})
+
+function repository(farm: Farm) {
+  let current = { schemaVersion: worldVersion, revision: 1, savedAt: 1, data: farm }
+  return {
+    load: async () => decodeWorld(structuredClone(current)),
+    backup: async () => null,
+    commit: async (data: Farm) => {
+      await Promise.resolve()
+      current = decodeWorld({ ...current, data, revision: current.revision + 1 })
+      return current
+    },
+  }
+}
+
+it('keeps the same fishing timeline while crops and hens advance at 4x', async () => {
+  const sessions = await Promise.all(
+    ([1, 4] as const).map(async (speed) => {
+      const farm = createFarm()
+      farm.speed = speed
+      farm.plots['plot-1']!.tilled = true
+      farm.plots['plot-1']!.cropId = 'lettuce'
+      const s = new FarmSession(() => {})
+      await s.load(async () => repository(farm))
+      s.fishing = new Fishing(generator(89))
+      return s
+    }),
+  )
+  const loop = new FixedLoop()
+  for (let tick = 0; tick < 600; tick++) {
+    loop.advance(dt, (seconds, _, pulse) => {
+      for (const s of sessions) {
+        s.step(seconds, pulse, 'normal', dock)
+        s.angle(dock, seconds, tick === 0, tick < 100)
+      }
+    })
+  }
+  const [normal, fast] = sessions
+  const line = normal!.fishing
+  expect(fast!.fishing).toMatchObject({
+    phase: line.phase,
+    wait: line.wait,
+    elapsed: line.elapsed,
+    distance: line.distance,
+    species: line.species,
+  })
+  expect(normal!.farm.farmClock).toBe(10)
+  expect(fast!.farm.farmClock).toBe(40)
+  expect(fast!.farm.plots['plot-1']!.growthMinutes).toBeCloseTo(
+    4 * normal!.farm.plots['plot-1']!.growthMinutes,
+  )
+  expect(fast!.farm.herd.animals[0]!.hunger).toBeLessThan(normal!.farm.herd.animals[0]!.hunger)
+})
+
+it('G04 FISH-02 serializes catch and choices, keeps records after release and rejects duplicate IDs', async () => {
+  const repo = repository(createFarm())
+  const session = new FarmSession(() => {})
+  await session.load(async () => repo)
+  session.fishing = new Fishing(generator(44))
+  session.changeSpeed(4)
+  for (let id = 1; id <= 3; id++) {
+    session.angle(dock, dt, true, true)
+    let held = false
+    for (let i = 0; i < 4000 && !session.farm.pendingCatch; i++) {
+      const f = session.fishing
+      const next: boolean = f.phase === 'Bite' || (f.phase === 'Reeling' && f.tension < (held ? 70 : 40))
+      session.angle(dock, dt, next && !held, next)
+      held = next
+    }
+    const pending = session.farm.pendingCatch!
+    expect(pending.id).toBe(id)
+    session.decide(id, true)
+    expect(session.farm.pendingCatch).toEqual(pending)
+    await vi.waitFor(() => expect(session.savingCatch).toBe(false))
+    const saved = (await repo.load()).data
+    expect(saved.pendingCatch).toEqual(pending)
+    expect(record(saved.journal, pending)).toBe(saved.journal)
+    session.decide(id - 1, true)
+    session.decide(id, id === 2)
+    session.decide(id, true)
+    await vi.waitFor(() => expect(session.savingCatch).toBe(false))
+    const after = (await repo.load()).data
+    expect(after.pendingCatch).toBeNull()
+    expect(total(after.journal)).toBe(id)
+    expect(ids.reduce((n, key) => n + after.inventory[key]!, 0)).toBe(id >= 2 ? 1 : 0)
+    expect(after.journal[pending.species]!.cm).toBeGreaterThanOrEqual(pending.cm)
+  }
+})
+
+it('does not show a phantom inventory credit if the decision commit fails', async () => {
+  const f = createFarm()
+  f.pendingCatch = { id: 1, species: 'carp', cm: 47, kg: 2 }
+  f.journal = record({}, f.pendingCatch)
+  const repo = repository(f)
+  const session = new FarmSession(() => {})
+  await session.load(async () => repo)
+  repo.commit = async () => {
+    throw Error('revision conflict')
+  }
+  session.decide(1, true)
+  await vi.waitFor(() => expect(session.status).toBe('error'))
+  expect(session.farm).toEqual(f)
+  expect(session.fishing.phase).toBe('Caught')
+})
+
+it('FISH-05 preserves pending on overflow, permits release or filling an existing stack', async () => {
+  const f = createFarm()
+  const c = { id: 1, species: 'carp', cm: 60, kg: 4 } as const
+  f.journal = record({}, c)
+  f.pendingCatch = c
+  f.inventory.lettuce = 1980
+  const repo = repository(f)
+  const s = new FarmSession(() => {})
+  await s.load(async () => repo)
+  s.decide(1, true)
+  expect(s.farm).toEqual(f)
+  s.decide(1, false)
+  await vi.waitFor(() => expect(s.savingCatch).toBe(false))
+  expect(s.farm.inventory.carp).toBe(0)
+  expect(s.farm.journal.carp?.cm).toBe(60)
+  f.inventory.lettuce = 19 * 99
+  f.inventory.carp = 1
+  f.journal.carp!.kept = 1
+  f.pendingCatch = { ...c, id: 2 }
+  f.journal = record(f.journal, f.pendingCatch)
+  await s.load(async () => repository(f))
+  s.decide(2, true)
+  expect(s.farm.inventory.carp).toBe(2)
+})
+
+it('FISH-04 blocks farming, switching cancels, pointer loss clears charge, reload drops cast', async () => {
+  const s = new FarmSession(() => {})
+  const repo = repository(createFarm())
+  await s.load(async () => repo)
+  const interaction = new Interaction(s)
+  const input = new Input()
+  interaction.update(dock, 5, dt)
+  input.hold(4, true)
+  interaction.update(dock, input.sample().command, dt, true)
+  expect(s.fishing.locked).toBe(true)
+  input.abortHold(4)
+  expect(input.interrupted).toBe(true)
+  expect(input.holding).toBe(false)
+  expect(s.perform('plot-1', 'till', 'lettuce')).toContain('thu cần')
+  expect(s.care('hen-1', dock)).toContain('thu cần')
+  interaction.update(dock, 1, dt)
+  expect(s.fishing.phase).toBe('Idle')
+  expect(interaction.slot).toBe(1)
+  cast(s.fishing)
+  until(s.fishing, 'Bite')
+  run(s.fishing, 1, true, true)
+  const fresh = new FarmSession(() => {})
+  await fresh.load(async () => repo)
+  expect(fresh.fishing.phase).toBe('Idle')
+  expect(fresh.farm.journal).toEqual({})
+})
+
+it('migrates v2 without mutation and rejects malformed journal, pending ID and tampered inventory', () => {
+  const old: Partial<Farm> = createFarm()
+  delete old.pendingCatch
+  delete old.journal
+  for (const id of ids) delete old.inventory![id]
+  old.inventory!.egg = 7
+  const snap = { schemaVersion: 2, revision: 7, savedAt: 0, data: old }
+  const f = decodeWorld(snap).data
+  expect(f.inventory.egg).toBe(7)
+  expect(old.inventory!.carp).toBeUndefined()
+  expect(() => decodeWorld({ ...snap, data: createFarm() })).toThrow()
+  f.pendingCatch = { id: 1, species: 'carp', cm: 55, kg: 2 }
+  expect(validFarm(f)).toBe(false)
+  f.journal = record({}, f.pendingCatch)
+  expect(validFarm(f)).toBe(true)
+  expect(validFarm({ ...f, pendingCatch: { ...f.pendingCatch, id: 2 } })).toBe(false)
+  expect(validFarm({ ...f, inventory: { ...f.inventory, carp: 1 } })).toBe(false)
+  f.journal.carp!.kg = NaN
+  expect(validFarm(f)).toBe(false)
+})

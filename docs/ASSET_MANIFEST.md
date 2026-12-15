@@ -42,3 +42,14 @@ Tác giả Slow Life, nguồn nội bộ ngay trong tệp liệt kê. Không có
 | P03-02 | src/render/chickens.ts, structures.ts | Cổng trượt, tay nắm, hai máng, 360 hạt thóc, nước, trứng, ổ rơm, chỗ ngủ, chổi, hai bảng tên 512×128 | Đồ tĩnh dùng Batch, thay đổi lượng trong máng và số trứng theo bản lưu. Chữ Georgia hệ thống |
 | P03-03 | src/audio/farm.ts | Tiếng bước, mổ, uống, cục tác, tiếng gà khi vuốt ve. Dùng lại buffer nội bộ 1 giây và oscillator Web Audio | Giảm âm theo khoảng cách trong 10 m và hướng nhìn, không tải tệp audio |
 | P03-04 | src/ui/Garden.tsx | Biểu tượng trứng 32×32 trong túi | SVG nội bộ |
+
+## Phase 04 · 15/12/2026
+
+Nguồn nội bộ Slow Life tại các đường dẫn dưới đây, không URL tải ngoài, không mua tài nguyên và không thêm nghĩa vụ ghi công. Đã đối chiếu `node_modules/three/LICENSE`, MIT © 2010–2026 three.js authors. Giữ notice khi phân phối. Các tệp sinh bằng mã được tính trong bundle. Hình ảnh và âm thanh cần đánh giá trước bản phát hành.
+
+| ID | Nguồn | Nội dung | Kích thước và cách dùng |
+|---|---|---|---|
+| P04-01 | src/render/tackle.ts | Cần có tay cầm, bàn tay, guồng quay, khoen, phao, dây và dự báo đường ném | 18 đoạn cần, 4 khoen, 33 đỉnh dây, 22 chấm dự báo instanced. Một mức chi tiết góc nhìn thứ nhất, ẩn khi bỏ cần |
+| P04-02 | src/render/tackle.ts, sky.ts | Bọt nước, sóng tròn, nhiễu phản chiếu và bóng cá dưới phao | Tối đa 24 giọt instanced. Hai uniform vec4 trong shader hồ hiện có, không tải texture |
+| P04-03 | src/ui/Fishing.tsx, App.tsx | Minh họa rô phi, chép, trắm cỏ và hồi vân, nút mở sổ | SVG 240×110 cho sổ, kết quả và túi, icon 24×24. Chữ hệ thống |
+| P04-04 | src/audio/farm.ts | Quăng cần, phao rơi, cắn mồi, guồng quay, vùng vẫy, hụt và bắt cá | Tái sử dụng buffer noise 1 giây với bộ lọc và oscillator, không có tệp âm thanh tải riêng |

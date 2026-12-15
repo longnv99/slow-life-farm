@@ -32,6 +32,14 @@ export const movementKeys = [
 
 export class Input {
   canPour = false
+  rod = false
+  interrupted = false
+  abortHold(id: number) {
+    if (this.holds.has(id)) {
+      this.clear()
+      this.interrupted = true
+    }
+  }
   private holds = new Set<number>()
   get holding() {
     return this.keys.has('KeyE') || this.holds.size > 0

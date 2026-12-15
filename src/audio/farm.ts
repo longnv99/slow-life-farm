@@ -1,6 +1,11 @@
-import type { Action } from '../farm/farm'
-
 const sounds = {
+  Casting: [3400, 0.31, 0.115, 3],
+  Waiting: [1080, 0.26, 0.21, 5],
+  Bite: [1650, 0.17, 0.25, 3],
+  Reeling: [4200, 0.042, 0.09, 2],
+  struggle: [1030, 0.16, 0.14, 4],
+  Failed: [370, 0.2, 0.12, 2],
+  Caught: [2050, 0.23, 0.13, 4],
   till: [540, 0.28, 0.65, 1],
   sow: [3400, 0.06, 0.1, 5],
   water: [1950, 0.21, 0.105, 9],
@@ -76,7 +81,7 @@ export class FarmAudio {
     }
   }
 
-  play(action: Action) {
+  play(action: keyof typeof sounds) {
     const ctx = this.context
     if (this.muted || !ctx || !this.noise) return
     const [hz, duration, volume, count] = sounds[action]
@@ -93,12 +98,13 @@ export class FarmAudio {
       source.connect(filter).connect(gain).connect(ctx.destination)
       source.start(t, Math.random() * 0.6, duration)
     }
-    if (action === 'pick' || action === 'till') {
+    if (action === 'pick' || action === 'till' || action === 'Bite' || action === 'Caught') {
       const tone = ctx.createOscillator()
       const gain = ctx.createGain()
       const t = ctx.currentTime + 0.16
-      tone.frequency.setValueAtTime(action === 'pick' ? 490 : 145, t)
-      tone.frequency.exponentialRampToValueAtTime(action === 'pick' ? 655 : 70, t + 0.08)
+      const note = action === 'Bite' ? 880 : action === 'Caught' ? 660 : 490
+      tone.frequency.setValueAtTime(action === 'till' ? 145 : note, t)
+      tone.frequency.exponentialRampToValueAtTime(action === 'till' ? 70 : note * 1.337, t + 0.08)
       gain.gain.setValueAtTime(0, t)
       gain.gain.linearRampToValueAtTime(0.055, t + 0.01)
       gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35)

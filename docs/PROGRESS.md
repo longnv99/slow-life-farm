@@ -5,7 +5,7 @@
 | 01 Farm World & Interaction | DONE | 14/12/2026 · WORLD-01–03 PASS, WORLD-04 UNVERIFIED đến Phase 04 · 34 unit, 20 browser · [Ảnh](evidence/01/) |
 | 02 Farming System | DONE | 14/12/2026 · FARM-01–07 PASS trong phạm vi 12 ô ngoài trời, nhà kính hoãn tới 06 · 51 unit, 34 browser · [Ảnh](evidence/02/) |
 | 03 Animal Husbandry & AI Foundation | DONE | 15/12/2026 · AN-01–04 và AN-06 PASS cho 3 gà · 70 unit, 37 ca browser qua các lượt · [Ảnh và số đo](evidence/03/) |
-| 04 Fishing System Development | NOT STARTED | — |
+| 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05-inventory | NOT STARTED | — |
 | 06-farm-depth | NOT STARTED | — |
 | 07-homestead | NOT STARTED | — |
@@ -170,3 +170,51 @@ Chromium 160.0.8195.19 headless, ANGLE D3D11 Intel Iris Xe, DPR 1. Đứng tại
 | [Cảm ứng giả lập 844×390](evidence/03/touch-metrics.json) | 59,88 / 60,00 | 16,8 | 48 / 49 |
 
 Không có blocker của gate 03. Android/iOS thật, QA-01, duyệt art và nghe thử âm còn UNVERIFIED. Regression câu cá và phần thưởng cá UNVERIFIED do chưa có FSM. SAVE-01–05 đầy đủ vẫn ở Phase 05. Tiếp theo là duyệt hình ảnh, âm thanh và thao tác trên máy thật. Dừng tại Phase 03.
+
+## Phase 04 · Fishing System Development · 15/12/2026
+
+Baseline Git `4ea9673`, cây làm việc sạch trước khi triển khai. Windows, Node 22.14.0 và npm 11.6.4. Phase 03 có world v2, đàn 3 gà, 12 luống hoạt động, hotbar 6 ô và bến nối với Player Controller. Đã chạy lại typecheck, lint, 70/70 unit, build và 33/33 Playwright nền với `npx playwright test --grep-invert "chicken care|garden migration|live farm" --reporter=list`. Chạy riêng các hành trình dài sau tích hợp. Không đổi dependency, lockfile, source reference hoặc ảnh cũ. Sau báo cáo, chủ dự án yêu cầu commit Phase 04 và push lên `origin/main`. Không deploy.
+
+### Gate và cách kiểm tra
+
+| AC | Kết quả | Bằng chứng |
+|---|---|---|
+| FISH-01 G01 | PASS | [Unit](../tests/unit/fishing.test.ts) thử hiên, nhảy, giữa bến, hai bên lan can, hướng ngược, mép hồ và 3–25 m trước bến. Tích lực 1,5 giây ở 30/60/144 FPS. Quăng lỗi vào Failed, tự thu sau 2 giây. |
+| FISH-01 G02 | PASS | Từ 50%, đếm liên tục khi trên 80% đủ 2 giây hoặc dưới 20% đủ 3 giây. Kiểm tra ngay trước và đúng ngưỡng, reset khi an toàn, đứt dây dù ném gần nếu chỉ giữ, cắn hụt, hủy lúc lấy lực, quăng, chờ, cắn và kéo. [Hụt mồi](evidence/04/missed.png). |
+| FISH-01 G03–04 | PASS | 128 lượt với RNG kiểm soát chọn đủ 4 loài × 4 thời điểm × 4 thời tiết × 2 chế độ. Thu đến 70% rồi nhả về 42%, cả 128 lượt thành công, đổi môi trường sau bite vẫn giữ lực. Đây là chiến thuật thử, không phải tỷ lệ thắng người chơi. Test ba lần bắt liên tiếp, ID cũ, ghi lại sau quyết định và nhấn đúp. |
+| FISH-01 G05–06 | PASS trên Chromium và cảm ứng giả lập | [Playwright](../tests/browser/fishing.spec.ts) đi từ hiên, nhấn và giữ chuột hoặc nút cảm ứng, đổi hướng thu/nhả theo đồng hồ trên HUD. Blur khi đang lấy lực và touchCancel đều không tự quăng. Mở sổ khi cá cắn 4,2 giây, đồng hồ đứng yên, đóng sổ rồi chờ hụt. |
+| FISH-02 | PASS | Reload ngay sau khi lưu cá, Esc vẫn giữ kết quả. Nhấp đúp Giữ cá chỉ tăng 1, chạm Thả cá không tăng túi. Tải lại lần hai giữ đúng journal. Lỗi commit quyết định trả bộ nhớ về kết quả chờ. Test v1/v2 → v3, từ chối bản ghi sai ID, kỷ lục hoặc số lượng. |
+| FISH-03 | PASS với mẫu môi trường | Giật trong 4/7 giây, cứu dây 2/4 và 3/6 giây. Hai chế độ cho cùng kích thước và kỷ lục với cùng đầu vào. Mọi trọng số dương và tổng bằng 1, thời gian chờ trong khoảng cấu hình. Đổi tốc độ canh tác 1× sang 4× cho tiến trình 10 và 40 giây sau 600 bước, lượt câu giống nhau. Chưa nối dịch vụ live. |
+| FISH-04 | PASS | Chuột phải thu phao, phím 2 hủy lượt trước khi chọn cuốc. Khóa làm vườn và chăm gà khi câu. Tải lại lúc quăng hoặc kéo không có cá thưởng. Tiếp tục sau khi ngắt kéo cần lần nhấn mới. |
+| FISH-05 | PASS | [Túi đầy](evidence/04/full.png) dùng snapshot kiểm thử, 1.980 xà lách và 4 ô vật tư. Không cho giữ thêm cá, reload vẫn thấy kết quả, thả giữ nguyên túi và kỷ lục. Unit còn kiểm tra xếp vào chồng cá chưa đầy khi cả 24 ô đã dùng. |
+| WORLD-04 | PASS | Đi từ hiên tới bến qua phím và joystick. Đo vị trí mắt WebGL khi giữ S, Shift và nhảy trong lúc chờ, không thay đổi. Hai lần cố tình [kéo quá căng](evidence/04/high.png) → [đứt dây](evidence/04/snap.png) và [bỏ chùng](evidence/04/low.png) → [tuột cá](evidence/04/slip.png) đều về Idle, sổ trống. |
+
+### Vòng đời thật trên dist
+
+Mỗi hành trình dùng hồ sơ trình duyệt độc lập, ID đầu tiên bằng 1. Bài thử chỉ đọc HUD, WebGL, sự kiện phát âm và IndexedDB. Không đổi RNG, vị trí hay thời gian trong game. Mốc thời gian bên dưới theo MutationObserver trên HUD, có độ trễ chụp ảnh. Ảnh được chụp qua Playwright, không chỉnh sửa.
+
+- **Chuột** ở 1366×768. [Chọn cần](evidence/04/ready.png) → [lấy lực](evidence/04/charge.png) → [ném 20,8 m](evidence/04/cast.png) → [chạm nước](evidence/04/splash.png) → [phao nổi](evidence/04/float.png) → [cắn sau 8,800 s từ đầu lượt](evidence/04/bite.png) → [vùng vẫy](evidence/04/fight.png) → [bắt sau 27,226 s](evidence/04/caught.png) → tải lại, giữ → [sổ](evidence/04/journal.png) và [túi](evidence/04/bag.png). Rô phi 27,2 cm, 0,57 kg, giữ đúng 1 con.
+- **Cảm ứng giả lập** ở 844×390, hỗ trợ và giảm rung bật. [Chọn cần](evidence/04/touch-ready.png) → [lấy lực](evidence/04/touch-charge.png) → [ném 22,6 m](evidence/04/touch-cast.png) → [chạm nước](evidence/04/touch-splash.png) → [phao nổi](evidence/04/touch-float.png) → [cắn sau 9,940 s](evidence/04/touch-bite.png) → [kéo](evidence/04/touch-fight.png) → [bắt sau 29,051 s](evidence/04/touch-caught.png) → tải lại, thả → [sổ](evidence/04/touch-journal.png) và [túi](evidence/04/touch-bag.png). Rô phi 27,8 cm, 0,61 kg, 0 cá trong túi. Cài đặt còn nguyên.
+- Mỗi lượt đổi giữa giữ và nhả 12 lần. Ảnh chính được chụp lại trên build cuối. Lượt cảm ứng ban đầu còn bắt được chép 50,2 cm, 2,29 kg. Không gộp số liệu hai build.
+
+### Đo trình duyệt
+
+Chromium 160.0.8195.19 headless, ANGLE D3D11 Intel Iris Xe, DPR 1. Đếm bốn hàm draw WebGL2, lấy khoảng requestAnimationFrame sau khi phao ổn định. Mỗi lượt ghi nhận 2 oscillator khởi động khi audio context đang chạy. Tổng transferSize 358.526 B mỗi lần tải. Mẫu 10 giây gồm cả đọc HUD và chụp ảnh, lượt desktop trùng thời gian chạy kiểm tra mã.
+
+| Tình huống | Khoảng frame | FPS trung vị / trung bình | p95 ms | Draw trung vị / cao nhất |
+|---|---|---|---|---|
+| [1366×768 chuột](evidence/04/metrics.json) | 354 | 30,03 / 35,34 | 50,0 | 65 / 81 |
+| [844×390 giả lập](evidence/04/touch-metrics.json) | 484 | 59,88 / 48,32 | 33,4 | 64 / 80 |
+| [Bến 1366×768, 60 giây riêng](evidence/04/dock.json) | 2.450 | 59,88 / 40,82 | 50,0 | 61 / 61 |
+
+Đo riêng sau 2,5 giây làm nóng với cần đã trang bị, chưa ném. Mẫu còn biến động, chưa kết luận đạt 60 FPS ổn định hoặc đạt QA-01.
+
+### Lệnh, kiểm thử và tệp
+
+- `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` và `git diff --check` PASS. Lần kiểm tra cuối gồm 90/90 Vitest trong 9 tệp. PowerShell chuyển tùy chọn hiển thị log `--disableConsoleIntercept` cho npm gây cảnh báo, Vitest vẫn chạy đầy đủ. Có thể chạy riêng `node_modules/.bin/vitest.cmd run tests/unit/fishing.test.ts --disableConsoleIntercept`. Vite xuất Lake-Cyt35J66.js 971,87 kB / gzip 264,09 kB. Còn cảnh báo chunk >500 kB và cảnh báo Git về LF/CRLF.
+- Chạy `npx playwright test --project=chromium -g "garden migration|chicken care|live farm" --reporter=list --output=test-results/reg` trên bản tích hợp đầu. 3/4 ca qua, gồm nâng save v1 và giấc ngủ, chăm gà cảm ứng và vụ xà lách 4×. Ca chăm gà desktop lệch tâm ngắm. Dùng tọa độ mắt thực từ WebGL rồi thử lại. Hai lần mở preview phụ không thành công do đường dẫn Windows và khóa preview. Dùng lần lượt preview 4173 của dự án.
+- `$env:FISH_EVIDENCE='1'` trong PowerShell để ghi ảnh vào docs/evidence/04 khi tạo bằng chứng. `node_modules/.bin/playwright.cmd test tests/browser/fishing.spec.ts --project=chromium --reporter=list --output=test-results/fish-run` ban đầu 2/4. Sau sửa vị trí trỏ chuột khi tiếp tục và kiểm tra dừng đồng hồ, chạy lại 4/4 PASS. Thêm ca riêng G02, chạy cùng lệnh với `-g G02 --output=test-results/fish-extra`. Khi chạy hồi quy thông thường, để trống biến môi trường để chỉ ghi test-results.
+- `node_modules/.bin/playwright.cmd test --project=chromium -g "chicken care|three pointers|desktop movement|stick and swipe|corrupt farm|ripe crops|touch tools|context loss|fullscreen|renders WebGL2" --output=test-results/p04-reg --reporter=list` PASS 17/17 trong 5,6 phút. Cả hai luồng chăm gà, 6 viewport, đa chạm, WebGL loss, di chuyển, tưới, thu hoạch và save hỏng đều qua. Chưa chạy lại tất cả dự án Playwright trong một lượt. Chrome 158 và Edge 159 đã chạy ở baseline, các ca câu cá mới chạy bằng Chromium.
+- Mã mới ở `src/fishing/{config,cast,fishing,journal}.ts`, `src/render/tackle.ts`, `src/ui/Fishing.tsx`. Tích hợp vào `farm/{farm,session}.ts`, `persistence/{world,settings}.ts`, `input/{input,browser}.ts`, `world/interaction.ts`, `render/{Lake.tsx,sky.ts}`, `audio/farm.ts`, `ui/{App.tsx,Garden.tsx,style.css}` trong src. Kiểm thử tại `tests/unit/{animals,fishing}.test.ts`, `tests/browser/{animals.spec,fishing.spec,support}.ts`. Hồ sơ gồm README, TECHNICAL, PROGRESS, [D26–30](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md) và [evidence/04](evidence/04/).
+
+Ca G02 bổ sung PASS 1/1. Tổng trên build cuối là 5 ca câu cá và 17 ca hồi quy Chromium đều PASS qua các lượt. Bộ bằng chứng gồm 26 PNG và 3 JSON. Không có blocker của gate Phase 04. Android/iOS thật, nghe thử, rung, duyệt mỹ thuật và cân bằng qua playtest còn UNVERIFIED. Bước tiếp theo là duyệt trải nghiệm trên thiết bị thật. Dừng sau Phase 04, chưa triển khai Phase 05.

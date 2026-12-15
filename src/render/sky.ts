@@ -47,6 +47,7 @@ export const skyShader = noise + `
 
 export const waterShader = noise + `
   uniform sampler2D reflection;
+  uniform vec4 ripple, wake;
   uniform float time;
   varying vec4 clip;
   varying vec3 world;
@@ -58,10 +59,24 @@ export const waterShader = noise + `
     float m = noise2(p*2.54 - vec2(time*.42,time*.9)) - .5;
     float wave = n + m*.47;
     vec2 offset = vec2(m*.012, wave*.062) * smoothstep(0.,.18,-ray.y);
+    float foam = 0.;
+    if (wake.w > 0.) {
+      vec2 local = world.xz - wake.xy;
+      float r = length(local);
+      float crest = length(world.xz-ripple.xy) - ripple.z*1.55;
+      float ring = sin(crest*24.) * exp(-abs(crest)*4.) * ripple.w * max(0.,1.-ripple.z*.52);
+      float circles = sin(r*36.-time*7.) * exp(-r*3.) * wake.w;
+      offset += vec2(.009,.032)*(ring+circles);
+      foam = .46*max(0.,ring+circles*.52);
+      if (wake.w > 1.2) {
+        local.x += .16*sin(local.y*9.+time*6.) - wake.z*.22;
+        foam -= .28*(1.-smoothstep(.12,1.,length(local*vec2(6.,2.))));
+      }
+    }
     vec3 ref = sRGBTransferOETF(texture2D(reflection, clamp(uv+offset,.002,.998))).rgb;
     float depth = smoothstep(.0,.68,-ray.y);
     vec3 col = mix(ref*vec3(.87,.94,.96), vec3(.105,.32,.326), .15+.64*depth);
-    col += wave*vec3(.08,.11,.12);
+    col += wave*vec3(.08,.11,.12) + foam;
     float along = abs(ray.x - sun.x + wave*.16);
     float glint = exp(-along*27.) * exp(-abs(ray.y+sun.y)*5.);
     col += vec3(1.,.77,.42)*glint*(.25+1.6*smoothstep(.14,.26,wave));

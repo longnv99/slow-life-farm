@@ -5,6 +5,8 @@ import { balance, crops, varieties } from '../farm/config'
 import type { FarmSession } from '../farm/session'
 import { hint } from '../animals/actions'
 import { behavior } from '../animals/ai'
+import { clearCast, fishingSpot } from '../fishing/cast'
+import { rod } from '../fishing/config'
 
 export function location(p: Pose) {
   let nearest = sites[0]!,
@@ -53,6 +55,25 @@ export class Interaction {
   update(pose: Pose, command: Command | undefined, dt: number, held = false) {
     this.remaining -= dt
     if (!held || command !== undefined) this.pouring = false
+    const line = this.farm?.fishing
+    if (
+      line &&
+      this.farm &&
+      (line.phase !== 'Idle' || (this.slot === 5 && command === 'act' && fishingSpot(pose)))
+    ) {
+      this.remaining = 0
+      if (command === 'cancel') {
+        line.cancel()
+        return
+      }
+      if (typeof command === 'number' || typeof command === 'object') {
+        if (line.phase === 'Caught' || command === this.slot) return
+        line.cancel()
+      } else {
+        this.farm.angle(pose, dt, command === 'act', held)
+        return
+      }
+    }
     if (command === undefined && !this.pouring) return
     if (command === 'cancel') {
       this.slot = this.remaining = 0
@@ -108,7 +129,28 @@ export class Interaction {
   }
 
   hud(pose: Pose) {
-    const body = targetAt(pose, this.farm?.targets())
+    const line = this.farm?.fishing
+    const ready = this.slot === 5 && fishingSpot(pose)
+    const fishing =
+      line && (ready || line.phase !== 'Idle')
+        ? {
+            phase: line.phase,
+            distance: line.phase === 'Idle' ? rod.max : line.phase === 'Charging' ? line.cast : line.distance,
+            valid:
+              line.phase === 'Idle' || line.phase === 'Charging'
+                ? clearCast(pose, line.phase === 'Idle' ? rod.max : line.cast)
+                : line.valid,
+            failure: line.failure,
+            tension: line.tension,
+            danger: line.danger,
+            surge: line.surge,
+            winding: line.winding,
+            remaining: line.window - line.elapsed,
+            locked: line.locked,
+            nibble: line.phase === 'Waiting' && line.wait - line.elapsed < 1.4,
+          }
+        : null
+    const body = fishing ? undefined : targetAt(pose, this.farm?.targets())
     const animal =
       body?.kind === 'animal' ? this.farm?.farm.herd.animals.findIndex((a) => a.id === body.id) : undefined
     const activity = animal !== undefined ? this.farm?.agents[animal]?.mode : undefined
@@ -125,12 +167,19 @@ export class Interaction {
           : 'Xem'
     return {
       animal: animal ?? -1,
+      fishing,
       activity: activity ? behavior[activity] : '',
       plotId,
       supply: this.supply,
       slot: this.slot,
       area: location(pose),
-      message: this.remaining > 0 ? this.message : '',
+      message: fishing
+        ? ''
+        : this.remaining > 0
+          ? this.message
+          : this.slot === 5 && !body
+            ? 'Đến đầu bến hoặc đứng sát bờ hồ'
+            : '',
       prompt:
         activity === 'sleep'
           ? 'Để ' + body?.label + ' ngủ'

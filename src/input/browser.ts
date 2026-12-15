@@ -16,7 +16,8 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
   function release(event: PointerEvent) {
     if (event.pointerId === stickId) releaseStick()
     if (event.pointerId === drag?.id) {
-      if (drag.pour) input.hold(drag.id, false)
+      if (drag.pour && event.type !== 'pointerup') input.abortHold(drag.id)
+      else if (drag.pour) input.hold(drag.id, false)
       else if (event.type === 'pointerup' && drag.distance < 5 && event.pointerType === 'mouse')
         input.send('act')
       drag = undefined
@@ -40,6 +41,10 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
   }
 
   area.addEventListener('contextmenu', (event) => event.preventDefault(), { signal })
+  // A second mouse button during a drag does not emit another pointerdown.
+  area.addEventListener('mousedown', (e) => {
+    if (e.button === 2 && drag) input.send('cancel')
+  }, { signal })
   area.addEventListener(
     'pointerdown',
     (event) => {
@@ -51,7 +56,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
         trackStick(event)
       } else {
         if (drag) return
-        const pour = event.pointerType === 'mouse' && input.canPour
+        const pour = event.pointerType === 'mouse' && (input.canPour || input.rod)
         if (pour) input.hold(event.pointerId, true)
         drag = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0, pour }
       }

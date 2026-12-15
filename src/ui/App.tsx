@@ -7,6 +7,7 @@ import { speeds, crops } from '../farm/config'
 import { WorldRepository } from '../persistence/world'
 import type { Interaction } from '../world/interaction'
 import { activate, Bag, Inspector, Supplies } from './Garden'
+import { Journal, LineHud, Result } from './Fishing'
 import { tools } from '../world/layout'
 import { Input } from '../input/input'
 import { bindInput } from '../input/browser'
@@ -16,6 +17,7 @@ const Lake = lazy(() => import('../render/Lake'))
 
 const icons = {
   pause: 'M9 5v14M15 5v14',
+  book: 'M12 6Q6 3 2 5v15q5-2 10 1 5-3 10-1V5q-4-2-10 1v15',
   expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
   shrink: 'M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5',
   reset: 'M4 10a8 8 0 1 1 1 7M4 4v6h6',
@@ -58,9 +60,11 @@ export function App({ supported }: { supported: boolean }) {
   const [input] = useState(() => new Input())
   const [settings, setSettings] = useState(loadSettings)
   const [paused, setPaused] = useState(false)
+  const [journal, setJournal] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [hud, setHud] = useState<ReturnType<Interaction['hud']>>({
     slot: 0,
+    fishing: null,
     area: 'Hiên nhà',
     message: '',
     prompt: '',
@@ -74,6 +78,16 @@ export function App({ supported }: { supported: boolean }) {
   const [sound] = useState(() => new FarmAudio())
   const [remove, setRemove] = useState('')
   const farm = session.farm
+  const line = hud.fishing
+  const stopped = paused || !!farm.pendingCatch || session.savingCatch
+  function configure(change: Partial<typeof settings>) {
+    const next = { ...settings, ...change }
+    next.available = saveSettings(next.sensitivity, next.assist, next.steady)
+    setSettings(next)
+  }
+  useEffect(() => {
+    session.fishing.assist = settings.assist
+  }, [session, settings.assist])
   const plot = farm.plots[hud.plotId]
   const animal = farm.herd.animals[hud.animal]
   const removing = farm.plots[remove]?.cropId
@@ -110,8 +124,19 @@ export function App({ supported }: { supported: boolean }) {
 
   useEffect(() => {
     if (!supported || lost) return
-    const pause = () => setPaused(true)
+    const pause = () => {
+      session.fishing.interrupt()
+      input.clear()
+      if (!session.farm.pendingCatch) setPaused(true)
+      else sound.pause()
+    }
     const toggle = (event: KeyboardEvent) => {
+      if (session.farm.pendingCatch) return
+      if (event.code === 'Tab' && !event.repeat && !dialog.current?.open) {
+        event.preventDefault()
+        setJournal(true)
+        setPaused(true)
+      }
       if (event.code === 'KeyH' && !event.repeat && !dialog.current?.open) setHidden((value) => !value)
       if (
         (event.code === 'KeyI' || (event.code === 'Escape' && !document.fullscreenElement)) &&
@@ -119,6 +144,7 @@ export function App({ supported }: { supported: boolean }) {
       ) {
         event.preventDefault()
         setRemove('')
+        setJournal(false)
         setPaused((value) => !value)
       }
     }
@@ -136,16 +162,16 @@ export function App({ supported }: { supported: boolean }) {
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost])
+  }, [supported, lost, session, input, sound])
 
   useEffect(() => {
     if (!area.current || !knob.current || lost) return
-    if (paused) dialog.current?.showModal()
+    if (paused && !farm.pendingCatch) dialog.current?.showModal()
     else {
       dialog.current?.close()
-      return bindInput(area.current, knob.current, input)
+      if (!stopped) return bindInput(area.current, knob.current, input)
     }
-  }, [paused, input, lost, reset])
+  }, [paused, input, lost, reset, stopped, farm.pendingCatch])
 
   async function toggleScreen() {
     try {
@@ -172,7 +198,7 @@ export function App({ supported }: { supported: boolean }) {
     )
 
   return (
-    <main className={hidden ? 'hidden' : ''}>
+    <main className={(hidden ? 'hidden ' : '') + (line?.locked ? 'angling' : '')}>
       <div className="scene" ref={area}>
         <Suspense fallback={<span role="status">Đang mở khung cảnh…</span>}>
           <Lake
@@ -182,6 +208,8 @@ export function App({ supported }: { supported: boolean }) {
             onHud={(next) =>
               setHud((last) =>
                 last.area === next.area &&
+                !last.fishing &&
+                !next.fishing &&
                 last.slot === next.slot &&
                 last.plotId === next.plotId &&
                 last.animal === next.animal &&
@@ -193,7 +221,8 @@ export function App({ supported }: { supported: boolean }) {
                   : next,
               )
             }
-            paused={paused}
+            paused={stopped}
+            steady={settings.steady}
             reset={reset}
             sensitivity={settings.sensitivity}
             onLost={() => setLost(true)}
@@ -238,14 +267,19 @@ export function App({ supported }: { supported: boolean }) {
       )}
       {session.status === 'error' && (
         <div role="alert" className="save-error">
-          Đã dừng làm vườn vì lỗi lưu hoặc xung đột. Kiểm tra thẻ khác trước khi tải lại.
+          Đã dừng làm vườn và câu cá vì lỗi lưu hoặc xung đột. Kiểm tra thẻ khác trước khi tải lại.
         </div>
       )}
       <div className="place">
         {hud.area}
         {farm.speed !== 1 && ' · ' + farm.speed + '×'}
       </div>
-      <div className={hud.prompt ? 'aim active' : 'aim'} />
+      {line ? (
+        <LineHud line={line} assist={settings.assist} />
+      ) : (
+        <div className={hud.prompt ? 'aim active' : 'aim'} />
+      )}
+      {farm.pendingCatch && <Result session={session} />}
       <div
         className={
           'feedback' + (hud.plotId || animal ? ' farming' : '') + (hud.slot === 2 ? ' choosing' : '')
@@ -268,7 +302,22 @@ export function App({ supported }: { supported: boolean }) {
         >
           <Icon name="eye" />
         </button>
-        <button title="Về hiên nhà" aria-label="Đặt lại góc nhìn" onClick={() => setReset((n) => n + 1)}>
+        <button
+          aria-label="Sổ câu cá"
+          title="Sổ câu cá (Tab)"
+          onClick={() => {
+            setJournal(true)
+            setPaused(true)
+          }}
+        >
+          <Icon name="book" />
+        </button>
+        <button
+          title="Về hiên nhà"
+          aria-label="Đặt lại góc nhìn"
+          disabled={line?.locked}
+          onClick={() => setReset((n) => n + 1)}
+        >
           <Icon name="reset" />
         </button>
         <button aria-label="Tạm dừng" title="Tạm dừng (Esc)" onClick={() => setPaused(true)}>
@@ -297,7 +346,10 @@ export function App({ supported }: { supported: boolean }) {
         ))}
       </footer>
       <div className="actions">
-        <button aria-label="Bỏ dụng cụ" {...activate(() => input.send('cancel'))}>
+        <button
+          aria-label={line?.locked ? 'Hủy câu' : 'Bỏ dụng cụ'}
+          {...activate(() => input.send('cancel'))}
+        >
           <Icon name="cancel" />
         </button>
         <button aria-label="Nhảy" {...activate(() => input.jump())}>
@@ -305,30 +357,56 @@ export function App({ supported }: { supported: boolean }) {
         </button>
         <button
           className="action"
-          aria-label="Tương tác"
+          aria-label={
+            line ? (line.phase === 'Bite' || line.phase === 'Reeling' ? 'Kéo cá' : 'Quăng cần') : 'Tương tác'
+          }
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId)
             input.hold(e.pointerId, true)
           }}
-          onLostPointerCapture={(e) => input.hold(e.pointerId, false)}
+          onLostPointerCapture={(e) => input.abortHold(e.pointerId)}
           onPointerUp={(e) => input.hold(e.pointerId, false)}
-          onPointerCancel={(e) => input.hold(e.pointerId, false)}
+          onPointerCancel={(e) => input.abortHold(e.pointerId)}
           onClick={(e) => {
             if (e.detail === 0) input.send('act')
           }}
         >
-          <Icon name={hud.plotId ? toolIcons[hud.slot]! : 'hand'} />
+          {line ? (
+            line.phase === 'Bite' || line.phase === 'Reeling' ? (
+              'Kéo'
+            ) : line.phase === 'Waiting' || line.phase === 'Casting' ? (
+              '…'
+            ) : (
+              'Ném'
+            )
+          ) : (
+            <Icon name={hud.plotId ? toolIcons[hud.slot]! : 'hand'} />
+          )}
         </button>
       </div>
       <dialog
         ref={dialog}
+        className={journal ? 'book' : ''}
         aria-labelledby="pause-heading"
         onCancel={() => {
+          setJournal(false)
           setRemove('')
           setPaused(false)
         }}
       >
-        {removing ? (
+        {journal ? (
+          <>
+            <Journal farm={farm} />
+            <button
+              onClick={() => {
+                setJournal(false)
+                setPaused(false)
+              }}
+            >
+              Tiếp tục
+            </button>
+          </>
+        ) : removing ? (
           <>
             <h2 id="pause-heading">Nhổ {crops[removing].name.toLowerCase()}?</h2>
             <p>Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.</p>
@@ -373,6 +451,15 @@ export function App({ supported }: { supported: boolean }) {
                 Âm {sound.muted ? 'tắt' : 'bật'}
               </button>
             </div>
+            <div className="speeds options">
+              <button aria-pressed={settings.assist} onClick={() => configure({ assist: !settings.assist })}>
+                Hỗ trợ câu {settings.assist ? 'bật' : 'tắt'}
+              </button>
+              <button aria-pressed={settings.steady} onClick={() => configure({ steady: !settings.steady })}>
+                Giảm rung {settings.steady ? 'bật' : 'tắt'}
+              </button>
+            </div>
+            <p>Hỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.</p>
             <p className="keyboard">
               WASD di chuyển · Shift chạy · Space nhảy
               <br />
@@ -380,6 +467,7 @@ export function App({ supported }: { supported: boolean }) {
               <br />
               1–6 chọn dụng cụ · Chuột phải bỏ chọn
               <br />3 đổi hạt hoặc phân · Giữ E để tưới
+              <br />6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Phải hủy · Tab mở sổ cá
             </p>
             <p className="touch">Dùng cần trái để đi, vuốt để nhìn. Giữ nút tưới khi đi dọc luống.</p>
             <label>
@@ -392,7 +480,7 @@ export function App({ supported }: { supported: boolean }) {
                 value={settings.sensitivity}
                 onChange={(event) => {
                   const sensitivity = event.target.valueAsNumber
-                  setSettings({ sensitivity, available: saveSettings(sensitivity) })
+                  configure({ sensitivity })
                 }}
               />
             </label>
