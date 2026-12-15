@@ -1,5 +1,9 @@
 # Known issues
 
+## 15/12/2026 · Phạm vi kiểm chứng hạ tầng
+
+[Thử workers](TEST_STRATEGY.md) chỉ đo thời gian kiểm thử. Chưa xác minh 2 worker trên bộ dài. Giữ nguyên các kết luận PA-02/03 bên dưới, gồm PA02-01 và K11-03 / P06-02 còn OPEN, giới hạn thiết bị thật, âm thanh và playtest.
+
 ## 06A · PA-03 · 15/12/2026
 
 - **PA03-01 · Đã sửa trong phạm vi tự động, P01–04.** [Bản gốc](evidence/06A/PA-03/baseline.txt) mất W nếu nhấn và nhả giữa hai mẫu lúc kéo chuột. Hủy một pointer đang dùng công cụ cũng xóa phím không liên quan. Giữ cạnh nhấn một tick và hủy đúng nguồn. [Đo WASD](evidence/06A/PA-03/latest/controls.json) đạt 40/40, p95 17,2 ms. Giữ [PA-03a](../phases/06a-player.md) trong hồi quy.

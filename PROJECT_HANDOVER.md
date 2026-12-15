@@ -5,7 +5,7 @@
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
-| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 trong cây làm việc, package `0.0.1`, world schema v5. |
+| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, package `0.0.1`, world schema v5. |
 | Tài liệu | Kit v1.1 và tệp bàn giao được bổ sung sau mốc `6cbf4ab`. Nếu checkout riêng mốc đó, bạn sẽ thấy bộ tài liệu cũ. |
 | Kết quả kiểm toán trước PA-01 | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
 | PA-01 · Lake-DhPs4UiX | Typecheck, lint, build và 151/151 unit qua. 46/47 Chromium và 2/2 ca di chuyển mới qua. Chạy lại riêng K11-01 trượt 2/2. Xem [số đo, ảnh và clip](docs/evidence/06A/PA-01/README.md). |
@@ -13,6 +13,7 @@
 | Tải cảnh · Lake-vfrxTJrr | Dùng chung texture, ưu tiên shader cảnh tĩnh, gắn HUD và input sau khi vẽ khung chính. Production plain cold / warm 20,79 / 15,97 s → 3,43 / 2,41 s. [So sánh, ảnh và log](docs/evidence/06A/initial-load/README.md). |
 | PA-03 | [PA-03a](phases/06a-player.md) kiểm WASD ngay khi đang kéo. Giữ lần nhấn ngắn đến tick kế, hủy theo từng pointer và biên dịch sớm shader đàn. Chạy cảm ứng, đổi phím, bên điều khiển, hành trình cần, độ nhạy riêng và kiểu giữ/bật tắt nằm trong Tạm dừng. [Kết quả](docs/evidence/06A/PA-03/README.md). |
 | PA-03 · Lake-DsCKoUVp | PARTIAL. 172 unit, 11 ca Chromium và 4 ca Chrome/Edge được chọn qua. Khi kéo chuột 40/40 mẫu WASD dịch chuyển, p95 17,2 ms. Vuốt 60 Hz giả lập p95 51,9 ms, vượt 33,33 ms. Có khung dài lúc xoay lần đầu. [Chi tiết](docs/evidence/06A/PA-03/README.md). |
+| Hạ tầng QA sau PA-03 | [D58–59](docs/DECISIONS.md) và [chiến lược kiểm thử](docs/TEST_STRATEGY.md) áp dụng từ phiên kế tiếp. Chỉ sửa cách chọn và chạy test. Không mở PA-04, không đổi trạng thái 06A. |
 | Việc còn mở | Xác minh độ trễ vuốt trên thiết bị đích, playtest thường và giảm chuyển động, theo dõi các khung hình dài. Chờ giao việc tiếp. |
 | Mục đích tệp | Dùng độc lập để review kiến trúc, lộ trình và chất lượng, hoặc soạn prompt. Các liên kết tương đối dẫn tới mã, đặc tả và bằng chứng khi mở trong repo. |
 
@@ -344,7 +345,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 
 > Chỉ thực hiện PA-01 của Phase 06A trên baseline đã xác minh. Đọc tiến độ, 06A, Player Experience, Technical và QA. Ghi tình trạng K11-01, lấy baseline đi–dừng trước khi sửa. Giữ input chung và tách pose gameplay khỏi renderer. Triển khai vận tốc, hãm, grounded, dốc/bậc mẫu, nhảy/đáp và trượt theo config. Đối chiếu replay, 10 lần dừng, tuyến WORLD, mép bến và giới hạn ở mục 11. Đo trước/sau, hồi quy farm clock, câu và save. Báo file, AC, lệnh, kết quả, clip hoặc bằng chứng thay thế, hạn chế và phần chưa kiểm. Dừng trước PA-02. Không commit, push hay deploy khi chưa được phép.
 
-**Gate chung khi triển khai** theo [Quality Assurance](docs/QUALITY_ASSURANCE.md). Chạy baseline và đối chiếu sau sửa bằng `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `git diff --check`. Trên build chạy Playwright Chromium cho scene, fishing, inventory và tính năng bị tác động, dùng `npm run test:e2e` cho bộ Chromium đầy đủ và `npm run test:desktop` cho phạm vi Chrome/Edge khi có. Dùng output riêng, không ghi đè evidence cũ. SAVE-01–05 bao gồm reload/pending, corrupt/backup/migration, reset confirm/cancel, import/export và đa thẻ. Ghi cả exit code và phần chưa chạy.
+**Gate chung khi triển khai** theo [QA](docs/QUALITY_ASSURANCE.md) và [TEST_STRATEGY](docs/TEST_STRATEGY.md). Chọn phạm vi bằng `npm run test:plan`, chạy `npm run test:changed` với cùng task, scope và base. Baseline và debug tập trung vào ca liên quan. Dùng T0 cho tài liệu, T1 cho sửa nhỏ, T2 mặc định cho sub-phase, T3 bắt buộc khi đóng phase, milestone, release hoặc đổi kiến trúc rủi ro cao. Giữ AC và bằng chứng thiết bị, đo trước/sau, SAVE-01–05, FISH và farm clock theo gate. Ghi cả exit code và phần chưa chạy.
 
 Sau mỗi phần triển khai, cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST và tệp bàn giao khi trạng thái đổi. Thiếu gate bắt buộc ghi PARTIAL hoặc BLOCKED. Không tự sửa AC, bỏ test, ghi đè thay đổi người dùng, chạy tiếp phase hay mở rộng chi phí.
 

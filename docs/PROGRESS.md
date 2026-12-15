@@ -19,6 +19,15 @@
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
+## Hạ tầng kiểm thử trước PA-04 · 15/12/2026
+
+**DONE trong phạm vi hạ tầng** trên main từ `edaffcb`, Node 22.14.0, npm 11.6.4. [Quy trình T0–T3](TEST_STRATEGY.md), [QA](QUALITY_ASSURANCE.md) và [D58–59](DECISIONS.md). Không đổi game, test hiện có, AC, schema hoặc dependency. 06A vẫn PARTIAL. Giữ [PA02-01, K11-03 / P06-02 và giới hạn PA-03](KNOWN_ISSUES.md). Chờ giao việc, chưa mở PA-04.
+
+- Baseline `npm test` qua 172/172, `npm run build` qua. Bốn lượt Playwright Chromium trên cùng 4 ca đều qua, xem [số đo 1 và 2 worker](TEST_STRATEGY.md).
+- Thử CLI trong bản Git cục bộ riêng. Markdown untracked có dấu chọn T0, qua kiểm tĩnh. Link hỏng trả exit 1 đúng dự kiến. Stage sửa cast và khai báo fix chọn T1, 43/43 unit ở fishing, camera và movement qua. Thêm sửa unstaged ở animals nâng T2. Đổi tên loop giữ cả hai đường dẫn và nâng T3. So với HEAD~1 nhận đúng base `0294a56`.
+- `npm run test:plan` chọn T2 cho diff hạ tầng. `npm run test:changed` exit 0, kiểm tĩnh, 8/8 test bộ chọn, typecheck, lint, 172/172 unit gồm farm clock, save, câu và build qua. Lake-DsCKoUVp trước/sau 993,12 kB, gzip 272,50 kB, vẫn cảnh báo chunk >500 kB. Chromium 1 worker qua 5/5 trong 48,0 s, gồm FISH-05, SAVE-01, loading và PA-01 phím/cần ảo. Log cục bộ `test-results/strategy-final.txt`.
+- `npm run test:t3 -- --list` exit 0, thu 56 Chromium, 8 Chrome, 8 Edge. Chỉ kiểm danh sách T3. Sai scope hoặc ép 2 worker ở T3 đều trả exit 1. Không chạy Full E2E, playtest hay đo game trên thiết bị thật cho thay đổi hạ tầng.
+
 ## 06A · PA-03 Input & Controls · 15/12/2026
 
 **PARTIAL** từ `0294a56` trên main sạch. Phase 06 DONE theo [roadmap](ROADMAP.md), PA-01/02 đã có trong repo. Không đổi dependency, schema world v5, tốc độ, gia tốc, góc nhìn, FSM câu hay farm clock. [D54–57](DECISIONS.md) · [Bằng chứng, ảnh, clip, lệnh và số đo](evidence/06A/PA-03/README.md) · [Giới hạn](KNOWN_ISSUES.md).

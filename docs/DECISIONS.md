@@ -98,3 +98,8 @@ Quyết định triển khai trong phạm vi được giao. Giá chưa quy đị
 - D55. Settings v1 bổ sung nhóm tùy chọn `controls`. Đọc độ nhạy v1 cho cả hai thiết bị khi thiếu nhóm. Kiểm trùng theo mã phím vật lý, hai Shift dùng chung một lệnh. Esc luôn dành cho hộp thoại. Ghi thành công mới áp dụng thay đổi. Mặc định giữ để chạy, tưới, vắt sữa hoặc xén len. Bật/tắt là tùy chọn riêng cho chạy và nhóm thao tác nông trại. Chọn đổi bên hai cụm và hai hành trình cần 40/28 px để giữ khoảng trống cho thanh dụng cụ. Chờ playtest các trị số này.
 - D56. [Chẩn đoán xoay camera](evidence/06A/PA-03/README.md) thấy chương trình đàn và bóng tiếp xúc được liên kết muộn. Mở rộng D53 cho nhóm này ở cả hai đích khi hỗ trợ biên dịch song song. Giữ kiểm tra lỗi WebGL, chi tiết cảnh, chất lượng bóng và thời điểm mở HUD.
 - D57. [Đo xen kẽ](evidence/06A/PA-03/turns.json) thấy tạo AudioContext ngay trong handler đầu chặn luồng chính 93,5–220,3 ms. Chuẩn bị một context im lặng khi tải, tạm ngưng nếu đã chạy. Chỉ nối vào hệ âm thanh, tạo dữ liệu âm và mở phát sau thao tác. Nếu trình duyệt từ chối khởi tạo sớm, thử lại khi có thao tác. Đóng context khi tháo App. Giữ mute, pause và nội dung âm hiện có.
+
+## 15/12/2026 · Hạ tầng kiểm thử sau PA-03
+
+- D58. Theo yêu cầu chủ dự án, dùng [T0–T3](TEST_STRATEGY.md) cho mọi phiên. Hợp nhất diff, task, scope và rủi ro, chỉ nâng mức. Giữ toàn bộ Vitest từ T2 do baseline 172 ca mất 4 s. Chọn Playwright theo phụ thuộc và smoke, T3 chạy mọi project. Giữ nguyên AC, đo trước/sau và issue đã ghi.
+- D59. Bốn lượt trên cùng mẫu WebGL cho thấy 2 worker nhanh hơn trong mẫu nhỏ. Cho chọn 2 ở Chromium có mục tiêu. Giữ 1 mặc định và khi đóng gate vì chưa kiểm tải dài, tranh chấp GPU và tên ảnh dùng chung. Không tăng timeout hoặc retry.

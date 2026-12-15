@@ -65,18 +65,14 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 
 ## Kiểm tra
 
-Chạy `npx playwright test tests/browser/inventory.spec.ts --project=chromium` sau khi build để kiểm tra giao dịch, cứu trợ và lưu dữ liệu. [Ảnh Phase 05](docs/evidence/05/).
+Áp dụng [chiến lược kiểm thử T0–T3](docs/TEST_STRATEGY.md) và [QA](docs/QUALITY_ASSURANCE.md). Xem phạm vi theo Git trước khi chạy. Dùng `-- --task fix` cho sửa nhỏ, `-- --task sub-phase --scope <module>` cho bước con. Đóng phase chính, milestone, release hoặc đổi kiến trúc rủi ro cao dùng `npm run test:t3`.
 
 ```sh
-npm run typecheck
-npm run lint
-npm test
-npm run build
-npx playwright install chromium --only-shell
-npm run test:e2e
+npm run test:plan
+npm run test:changed
 ```
 
-Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy lại build sau khi sửa code. Ảnh hồi quy bản đồ, vườn, sân gà và hồ ghi vào `test-results/`. Chạy riêng `npx playwright test tests/browser/fishing.spec.ts --project=chromium` để kiểm tra vòng đời câu cá. Xem [ảnh và số đo Phase 04](docs/evidence/04). Khi có Chrome và Edge trên máy, dùng thêm `npm run test:desktop`. Để xem bản build thủ công dùng `npm run preview`. Chạy riêng `npx playwright test tests/browser/farm.spec.ts --project=chromium` để xem các ca trồng trọt, gồm một vụ xà lách 4× theo thời gian chơi. Script `tests/capture.mjs` dùng riêng cho hành trình Phase 01 và ghi vào thư mục ảnh cũ.
+Playwright tự mở Vite preview tại 127.0.0.1:4173 sau build. Lệnh theo tier lưu ảnh riêng trong `test-results/run-*`. Khi cần chạy thủ công, `npm test` chạy toàn bộ Vitest, `npm run test:e2e` chạy Chromium và `npm run test:desktop` chạy phần Chrome/Edge đã cấu hình trên dist. Cần cài browser tương ứng. `tests/capture.mjs` ghi vào ảnh cũ, không dùng cho hồi quy thường lệ. Xem [ảnh Phase 04](docs/evidence/04/) và [Phase 05](docs/evidence/05/).
 
 ## Quy trình theo phase
 

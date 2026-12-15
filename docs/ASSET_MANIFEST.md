@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 15/12/2026 · Hạ tầng kiểm thử
+
+Không đổi asset, giấy phép hoặc dependency. Ảnh tạm và log thử Playwright nằm trong `test-results/` cục bộ. [Số đo workers](TEST_STRATEGY.md) chỉ phục vụ QA.
+
 ## 06A · PA-03 · 15/12/2026
 
 Nút chạy, dừng và trình đổi phím dùng chữ và CSS của dự án. Tái sử dụng vật liệu và bóng tiếp xúc sẵn có của đàn vật nuôi khi chuẩn bị shader cho màn hình và phản chiếu. Không thêm asset phân phối, thư viện, nguồn ngoài hoặc phí cấp phép. [Ảnh, video và log kiểm thử](evidence/06A/PA-03/) do dự án tạo từ bản production, chỉ dùng cho QA.
