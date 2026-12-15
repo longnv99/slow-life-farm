@@ -1,0 +1,504 @@
+import { describe, expect, it } from 'vitest'
+import { Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three'
+import { homePose } from '../../src/core/preview'
+import { crops, varieties } from '../../src/farm/config'
+import { harvestBasket } from '../../src/render/harvestBasket'
+import { FarmSession } from '../../src/farm/session'
+import { hands } from '../../src/render/hands'
+import { land, player } from '../../src/world/layout'
+
+function scene(slot: number, fov = 70) {
+  const rig = hands(),
+    pose = homePose(),
+    session = new FarmSession(
+      () => {},
+      () => {},
+    )
+  const camera = new PerspectiveCamera(fov, 1366 / 768, 0.04, 420)
+  rig.motion.reset(slot)
+  function frame(dt = 1 / 60, steady = false, next = slot, breath = 0) {
+    camera.position.set(pose.x, land.level + player.eye + pose.lift, pose.z)
+    camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')
+    camera.updateMatrixWorld()
+    rig.update(camera, pose, session, next, dt, breath, steady, pose.landing)
+    rig.group.updateMatrixWorld(true)
+  }
+  frame()
+  return { rig, session, pose, camera, frame }
+}
+
+function closestToSight(mesh: Mesh, camera: PerspectiveCamera) {
+  const point = new Vector3()
+  const pos = mesh.geometry.attributes.position!
+  let min = Infinity
+  for (let i = 0; i < pos.count; i++) {
+    point.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld).project(camera)
+    if (point.z < -1 || point.z > 1) continue
+    min = Math.min(min, Math.hypot(point.x * camera.aspect, point.y))
+  }
+  return min
+}
+
+// Test the pads and the midpoints of their indexed edges in grip space.
+function clearance(hand: Mesh) {
+  const pos = hand.geometry.attributes.position!,
+    index = hand.geometry.index!
+  let min = Infinity
+  for (let i = 0; i < index.count; i += 3) {
+    for (let j = 0; j < 3; j++) {
+      const a = index.getX(i + j),
+        b = index.getX(i + ((j + 1) % 3))
+      const x = pos.getX(a),
+        z = pos.getZ(a)
+      min = Math.min(min, x * x + z * z, ((x + pos.getX(b)) ** 2 + (z + pos.getZ(b)) ** 2) / 4)
+    }
+  }
+  return Math.sqrt(min)
+}
+
+describe('temporary produce in the harvest basket', () => {
+  it('fits every variety inside all eight pockets, including the lower end of a fade', () => {
+    const point = new Vector3()
+    for (const crop of varieties) {
+      const basket = harvestBasket()
+      for (let i = 0; i < 4; i++)
+        basket.update({ action: 'pick', crop, id: 'plot-1', phase: 'mature', start: i }, i + 1)
+      expect(basket.group.children).toHaveLength(8)
+      let clearance = Infinity
+      for (const mesh of basket.group.children as Mesh[]) {
+        mesh.updateMatrix()
+        const pos = mesh.geometry.attributes.position!
+        for (let i = 0; i < pos.count; i++) {
+          point.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrix)
+          const r = Math.hypot(point.x, point.y / 1.29)
+          const floor = -0.214 + 0.006 * (r / 0.094) ** 2
+          const bottom = point.z - 0.011
+          const wall = 0.086 + (0.216 + bottom) * 0.32
+          clearance = Math.min(clearance, bottom - floor, wall - r, -0.06 - point.z)
+        }
+      }
+      expect(clearance, crop).toBeGreaterThan(0)
+    }
+  })
+
+  it('takes only successful yields and observes active time across pause, swap and failed pick', () => {
+    const { session, frame, rig } = scene(4)
+    session.status = 'ready'
+    Object.assign(session.farm.plots['plot-2']!, { tilled: true, cropId: 'lettuce', growthMinutes: 8 })
+    session.perform('plot-2', 'pick', 'carrot')
+    expect(session.farm.inventory.lettuce).toBe(2)
+    const farm = JSON.stringify(session.farm)
+    frame()
+    const children = rig.basket.group.children as Mesh[]
+    const visible = () => children.filter((m) => m.visible)
+    expect(visible().map((m) => m.name)).toEqual(['lettuce', 'lettuce'])
+    expect(children[0]!.geometry).toBe(children[1]!.geometry)
+    const first = children[0]!
+    const alpha = () => (first.material as MeshStandardMaterial).opacity
+    session.time = 59
+    session.perform('plot-2', 'pick', 'lettuce')
+    for (let i = 0; i < 40; i++) frame(1 / 60, false, 2)
+    expect(rig.tools[3]!.visible).toBe(false)
+    expect(visible()).toHaveLength(2)
+    session.time = 60
+    frame(1 / 60, false, 2)
+    const z = first.position.z
+    expect(alpha()).toBe(1)
+    session.time = 65
+    for (let i = 0; i < 35; i++) frame()
+    expect(rig.tools[3]!.visible).toBe(true)
+    expect(first.position.z).toBeLessThan(z)
+    expect(alpha()).toBeCloseTo(0.5)
+    for (let i = 0; i < 120; i++) frame(0)
+    expect(alpha()).toBeCloseTo(0.5)
+    session.time = 70
+    frame()
+    expect(visible()).toEqual([children[1]])
+    session.time = 79.99
+    frame()
+    expect(visible()).toHaveLength(1)
+    session.time = 80
+    frame()
+    expect(visible()).toHaveLength(0)
+    expect(JSON.stringify(session.farm)).toBe(farm)
+    expect(harvestBasket().group.children).toHaveLength(0)
+  })
+
+  it('restarts the idle window at the next pick without reviving a vanished item', () => {
+    const basket = harvestBasket()
+    const effect = { action: 'pick', id: 'plot-2', crop: 'tomato', phase: 'mature', start: 0 } as const
+    basket.update(effect, 70)
+    const visible = () => (basket.group.children as Mesh[]).filter((m) => m.visible)
+    expect(visible()).toHaveLength(2)
+    const opacity = () => (visible()[0]!.material as MeshStandardMaterial).opacity
+    expect(opacity()).toBeCloseTo(0.5)
+    const next = { ...effect, start: 70, crop: 'lettuce' as const }
+    basket.update(next, 70)
+    expect(opacity()).toBeCloseTo(0.5)
+    basket.update(next, 130)
+    expect(visible()).toHaveLength(4)
+    expect(opacity()).toBe(1)
+    basket.update(next, 135)
+    expect(visible()).toHaveLength(3)
+    basket.update(next, 150)
+    expect(visible()).toHaveLength(0)
+  })
+
+  it('bounds the pool, reuses all varieties, honors custom timing and never changes held slots on other actions', () => {
+    const basket = harvestBasket({ idleSeconds: 2, fadeSeconds: 3, maxItems: 3 })
+    const visible = () => basket.group.children.filter((m) => m.visible)
+    let start = 0
+    for (let repeat = 0; repeat < 3; repeat++) {
+      for (const crop of varieties) {
+        basket.update({ action: 'pick', id: 'plot-2', crop, phase: 'mature', start }, start + 1)
+        expect(visible().length).toBeLessThanOrEqual(3)
+        expect(visible().filter((m) => m.name === crop)).toHaveLength(Math.min(3, crops[crop].yield))
+        start += 1
+      }
+    }
+    expect(basket.group.children).toHaveLength(
+      varieties.reduce((n, id) => n + Math.min(3, crops[id].yield), 0),
+    )
+    basket.update({ action: 'remove', id: 'plot-2', crop: 'lettuce', phase: 'mature', start }, start + 2)
+    expect(visible()).toHaveLength(2)
+    basket.update(undefined, start + 4)
+    expect(visible()).toHaveLength(0)
+  })
+})
+
+describe('PA-04 P01–08', () => {
+  it.each([65, 70, 90])('six sockets clear the reticle and keep a single implement at %i°', (fov) => {
+    const { rig, camera, frame, pose, session } = scene(0, fov)
+    const save = JSON.stringify(session.farm)
+    for (let slot = 0; slot < 6; slot++) {
+      rig.motion.reset(slot)
+      for (const pitch of [-player.pitchLimit, -0.68, player.initialPitch, player.pitchLimit]) {
+        pose.pitch = pitch
+        frame(1 / 60, false, slot)
+        const equipped = rig.tools.filter((t) => t.visible)
+        expect(equipped).toHaveLength(slot ? 1 : 0)
+        if (slot) {
+          const limb = slot === 4 ? rig.left : rig.right
+          expect(equipped[0]!.parent).toBe(limb.socket)
+          expect(clearance(limb.hand)).toBeGreaterThanOrEqual(0.017)
+          expect(clearance(limb.hand)).toBeLessThan(0.02)
+        }
+        rig.group.traverseVisible((obj) => {
+          if (obj instanceof Mesh)
+            expect(closestToSight(obj, camera), 'slot ' + slot + ' at ' + pitch).toBeGreaterThan(0.08)
+        })
+      }
+    }
+    expect(JSON.stringify(session.farm)).toBe(save)
+  })
+
+  it('low idle, carry by the side, then a single action and recovery', () => {
+    for (let slot = 0; slot <= 5; slot++) {
+      const { rig, session, frame, pose } = scene(slot)
+      const active = slot === 4 ? rig.left : rig.right
+      const rest = slot === 4 ? rig.right : rig.left
+      const y = active.socket.position.y
+      expect(y).toBeLessThan(-0.4)
+      expect(rest.socket.position.y).toBeLessThan(-0.58)
+      expect(active.elbow.distanceTo(active.arm.position)).toBeCloseTo(0.27)
+      expect(active.elbow.distanceTo(active.shoulder)).toBeCloseTo(0.305)
+      if (slot === 5) {
+        session.fishing.phase = 'Charging'
+        session.fishing.origin = pose
+      } else if (!slot) session.careSound = 'pond'
+      else
+        session.effect = {
+          action: (['till', 'sow', 'water', 'pick'] as const)[slot - 1]!,
+          start: 0,
+          id: 'plot-1',
+          crop: 'lettuce',
+          phase: 'tilled',
+        }
+      for (let i = 0; i < 16; i++) {
+        session.time += 1 / 60
+        frame()
+        session.careSound = undefined
+      }
+      expect(active.socket.position.y).toBeGreaterThan(y + 0.09)
+      session.fishing.cancel()
+      session.time = 1
+      for (let i = 0; i < 60; i++) frame()
+      expect(active.socket.position.y).toBeCloseTo(y, 4)
+    }
+  })
+
+  it('keeps a hanging basket vertical through pitch, with restrained pendulum and steady mode', () => {
+    const { rig, pose, frame } = scene(4)
+    const down = new Vector3(0, 0, -1).applyAxisAngle(new Vector3(1, 0, 0), 1.28 - Math.PI / 2)
+    const vertical = () => down.clone().transformDirection(rig.left.socket.matrixWorld).y
+    for (const pitch of [0.8, -1.42, -0.45]) {
+      pose.pitch = pitch
+      frame(1 / 60, true)
+      expect(vertical()).toBeCloseTo(-1, 5)
+    }
+    pose.vz = -player.speed
+    for (let i = 0; i < 12; i++) frame()
+    expect(Math.abs(rig.motion.pendulum)).toBeGreaterThan(0.01)
+    expect(vertical()).toBeLessThan(-0.97)
+    frame(1 / 60, true)
+    expect(vertical()).toBeCloseTo(-1, 5)
+    expect(rig.motion.swing).toBe(0)
+  })
+
+  it('switches at the bottom, reverses from the current pose and cancels on reset', () => {
+    const { rig, frame } = scene(1)
+    const step = (slot: number) => frame(1 / 120, false, slot)
+    for (let i = 0; i < 13; i++) step(4)
+    expect(rig.motion.slot).toBe(1)
+    expect(rig.motion.closing).toBeLessThan(0.5)
+    const lower = rig.motion.lower
+    step(1)
+    expect(rig.motion.lower).toBeLessThan(lower)
+    expect(rig.motion.lower).toBeGreaterThan(lower - 0.08)
+    for (let i = 0; i < 22; i++) {
+      const before = rig.motion.slot
+      step(i < 3 ? 2 : 5)
+      if (before !== rig.motion.slot) expect(rig.motion.lower).toBe(1)
+      expect(rig.tools.filter((t) => t.visible)).toHaveLength(1)
+    }
+    expect(rig.motion.slot).toBe(5)
+    frame(0, false, 5)
+    const paused = rig.motion.lower
+    frame(0, false, 0)
+    expect(rig.motion.lower).toBe(paused)
+    rig.motion.reset(0)
+    frame(1 / 60, false, 0)
+    expect(rig.tools.some((t) => t.visible)).toBe(false)
+  })
+
+  it.each([3, 5])(
+    'keeps a diagonal grip clear during release and close to slot index %i at 120 Hz',
+    (next) => {
+      const { rig, frame } = scene(4)
+      let gap = Infinity
+      for (let i = 0; i < 62; i++) {
+        frame(1 / 120, false, next)
+        const limb = rig.motion.slot === 4 ? rig.left : rig.right
+        gap = Math.min(gap, clearance(limb.hand))
+      }
+      expect(gap).toBeGreaterThanOrEqual(0.017)
+      expect(rig.motion.slot).toBe(next)
+    },
+  )
+
+  it('tracks step phase, jump, landing, sway and breath without changing aim', () => {
+    const { rig, pose, frame } = scene(3)
+    pose.vz = -player.speed
+    for (let i = 0; i < 30; i++) frame()
+    expect(rig.motion.swing).toBeGreaterThan(0.95)
+    pose.nextFoot = 'right'
+    pose.vz = -player.run
+    for (let i = 0; i < 30; i++) frame()
+    expect(rig.motion.run).toBeGreaterThan(0.95)
+    expect(rig.motion.swing).toBeLessThan(-0.95)
+    pose.grounded = false
+    pose.velocity = player.jump
+    pose.yaw = 0.3
+    frame()
+    expect(rig.motion.lift).toBeLessThan(0)
+    expect(rig.motion.sway).toBeGreaterThan(0)
+    pose.velocity = -player.jump
+    for (let i = 0; i < 12; i++) frame()
+    expect(rig.motion.lift).toBeGreaterThan(0.03)
+    pose.grounded = true
+    pose.velocity = pose.vz = 0
+    pose.landing = player.jump
+    frame()
+    pose.landing = 0
+    for (let i = 0; i < 5; i++) frame()
+    expect(rig.motion.lift).toBeLessThan(-0.02)
+    for (let i = 0; i < 50; i++) frame(1 / 60, false, 3, 0.002)
+    expect(rig.motion.idle).toBeGreaterThan(0.001)
+    frame(1 / 60, true)
+    expect([rig.motion.lift, rig.motion.idle, rig.motion.sway, rig.motion.run]).toEqual([0, 0, 0, 0])
+    expect(pose.yaw).toBe(0.3)
+  })
+
+  it.each([30, 60, 120, 144])('plants the hoe edge first with both grips locked at %i Hz', (hz) => {
+    const { rig, session, pose, frame } = scene(1)
+    pose.x = 11
+    pose.z = -3.49
+    pose.yaw = -Math.PI
+    pose.pitch = -0.834
+    session.effect = { action: 'till', id: 'plot-2', crop: 'lettuce', phase: 'empty', start: 0 }
+    const save = JSON.stringify(session.farm)
+    const edge = new Vector3(),
+      guide = new Vector3(),
+      palm = new Vector3()
+    const blade = new Vector3(),
+      width = new Vector3()
+    let lowest = Infinity,
+      previous = Infinity,
+      contacts = 0
+    for (let step = 1; step <= hz; step++) {
+      const t = step / hz
+      session.time = t
+      if (t >= 0.27) pose.pitch = hz === 30 ? -1.3 : -0.72
+      frame(1 / hz, hz === 120)
+      rig.edge.getWorldPosition(edge)
+      lowest = Math.min(lowest, edge.y)
+      if (t >= 0.24 && t <= 0.52) {
+        expect(edge.y).toBeLessThanOrEqual(previous + 0.0001)
+        previous = edge.y
+        rig.guide.getWorldPosition(guide)
+        expect(rig.left.socket.getWorldPosition(palm).distanceTo(guide)).toBeLessThan(0.0001)
+        expect(rig.right.socket.getWorldPosition(palm).distanceTo(guide)).toBeCloseTo(0.285, 4)
+        width.set(1, 0, 0).transformDirection(rig.edge.matrixWorld)
+        expect(width.y).toBeCloseTo(0, 5)
+      }
+      if (t >= 0.48 && t <= 0.52) {
+        contacts++
+        blade.set(0, 0, -1).transformDirection(rig.edge.matrixWorld)
+        expect(blade.y).toBeLessThan(-0.7)
+        expect(edge.y).toBeCloseTo(land.level + 0.15, 4)
+        expect(Math.abs(edge.z + 2)).toBeLessThan(0.73)
+        expect(Math.abs(edge.x - 11.09)).toBeLessThan(0.69)
+        for (const limb of [rig.left, rig.right]) {
+          expect(clearance(limb.hand)).toBeGreaterThanOrEqual(0.017)
+          expect(limb.elbow.distanceTo(limb.arm.position)).toBeCloseTo(0.27, 4)
+        }
+      }
+    }
+    expect(contacts).toBeGreaterThan(0)
+    expect(lowest).toBeCloseTo(land.level + 0.15, 4)
+    expect(rig.motion.hoe.guide).toBe(0)
+    expect(rig.motion.action).toBe(0)
+    expect(JSON.stringify(session.farm)).toBe(save)
+  })
+
+  it.each([30, 60, 144])('anchors a gravity-fed stream to the rose through a camera turn at %i Hz', (hz) => {
+    const { rig, session, pose, frame } = scene(3)
+    const { water } = rig
+    pose.x = 11.05
+    pose.z = -3.49
+    pose.yaw = -Math.PI
+    pose.pitch = -0.834
+    const save = JSON.stringify(session.farm)
+    const point = new Vector3(),
+      origin = new Vector3(),
+      matrix = new Matrix4()
+    const can = rig.tools[2] as Mesh
+    expect(water.outlet.parent).toBe(can)
+    expect(water.stream.visible).toBe(false)
+    const vertices = can.geometry.attributes.position!
+    let gap = Infinity
+    for (let i = 0; i < vertices.count; i++)
+      gap = Math.min(gap, point.fromBufferAttribute(vertices, i).distanceTo(water.outlet.position))
+    expect(gap).toBeLessThan(1e-6)
+    session.effect = { action: 'water', id: 'plot-2', crop: 'lettuce', phase: 'tilled', start: 0 }
+    let emitted = 0,
+      landed = 0,
+      tail = 0
+    for (let i = 0; i < hz * 1.4; i++) {
+      session.time = i / hz
+      pose.yaw = -Math.PI + 0.43 * Math.sin(10 * session.time)
+      pose.pitch = -0.8 + 0.26 * Math.cos(10 * session.time)
+      frame(1 / hz, hz === 144)
+      if (session.time < 0.16) expect(water.stream.visible).toBe(false)
+      if (water.flow > 0) {
+        emitted++
+        expect(water.normal.y).toBeLessThan(0)
+        water.outlet.getWorldPosition(origin)
+        water.stream.getMatrixAt(0, matrix)
+        expect(point.setFromMatrixPosition(matrix).distanceTo(origin)).toBeLessThan(0.00001)
+        expect(water.end.x).toBeCloseTo(11.09, 4)
+        expect(water.end.z).toBe(-2)
+      } else if (water.stream.visible) tail++
+      for (let k = 0; k < water.stream.count; k++) {
+        water.stream.getMatrixAt(k, matrix)
+        point.setFromMatrixPosition(matrix)
+        if (point.y > land.level + 0.24) continue
+        if (Math.abs(point.x - 11.09) > 0.69 || Math.abs(point.z + 2) > 0.73)
+          throw Error('water outside plot 02')
+        landed++
+      }
+    }
+    expect(emitted).toBeGreaterThan(hz * 0.25)
+    expect(landed).toBeGreaterThan(0)
+    expect(tail).toBeGreaterThan(0)
+    expect(water.stream.visible).toBe(false)
+    expect(water.flow).toBe(0)
+    expect(JSON.stringify(session.farm)).toBe(save)
+  })
+
+  it.each([65, 70, 90])('shares one rod and follows the reel from below at %i°', (fov) => {
+    const { rig, frame, session, pose } = scene(5, fov)
+    const { right, left, fishing } = rig
+    const line = session.fishing
+    line.origin = pose
+    line.distance = line.cast = 15
+    line.wait = 20
+    expect(fishing.grip).toBe(rig.tools[4])
+    expect(fishing.reelSeat.parent).toBe(fishing.grip)
+    expect(fishing.crank.parent).toBe(fishing.reelSeat)
+    expect(fishing.knob.parent).toBe(fishing.crank)
+    // The whole view model may be uniformly compressed near obstacles.
+    const separation = () =>
+      left.socket.position.distanceTo(left.root.worldToLocal(fishing.knob.getWorldPosition(new Vector3())))
+    line.phase = 'Charging'
+    for (let i = 0; i < 60; i++) frame()
+    expect(separation()).toBeGreaterThan(0.2)
+    line.phase = 'Waiting'
+    const initial = fishing.crank.rotation.x
+    for (let i = 0; i < 120; i++) frame()
+    expect(left.socket.position.y).toBeLessThan(-0.58)
+    expect(separation()).toBeGreaterThan(0.2)
+    expect(fishing.crank.rotation.x).toBe(initial)
+    line.phase = 'Bite'
+    for (let i = 0; i < 10; i++) frame()
+    expect(separation()).toBeGreaterThan(0.02)
+    for (const phase of ['Bite', 'Reeling'] as const) {
+      line.phase = phase
+      line.winding = phase === 'Reeling'
+      const before = JSON.stringify(line)
+      for (let i = 0; i < 60; i++) {
+        frame(1 / 60, fov === 90)
+        if (i < 20) continue
+        expect(separation()).toBeLessThan(0.0001)
+        expect(right.arm.position.y).toBeLessThan(right.socket.position.y)
+        for (const limb of [left, right]) {
+          expect(limb.elbow.distanceTo(limb.arm.position)).toBeCloseTo(0.27, 4)
+          expect(limb.elbow.distanceTo(limb.shoulder)).toBeCloseTo(0.305, 4)
+        }
+      }
+      expect(JSON.stringify(line)).toBe(before)
+      if (phase === 'Bite') expect(fishing.crank.rotation.x).toBe(initial)
+      expect(clearance(left.hand)).toBeGreaterThanOrEqual(0.017)
+      expect(clearance(right.hand)).toBeGreaterThanOrEqual(0.017)
+    }
+    const wound = fishing.crank.rotation.x
+    expect(wound).toBeGreaterThan(initial)
+    line.winding = false
+    for (let i = 0; i < 30; i++) frame()
+    expect(fishing.crank.rotation.x).toBe(wound)
+    expect(separation()).toBeLessThan(0.0001)
+    line.cancel()
+    for (let i = 0; i < 60; i++) frame()
+    expect(left.socket.position.y).toBeLessThan(-0.58)
+    expect(right.socket.position.y).toBeLessThan(-0.4)
+  })
+
+  it('retracts at the cabin wall, including the tip of the pole', () => {
+    const { rig, pose, frame } = scene(5)
+    const z = rig.right.socket.position.z
+    pose.x = 2
+    pose.z = 1.57
+    pose.yaw = Math.PI
+    for (let i = 0; i < 15; i++) frame()
+    expect(rig.right.socket.position.z).toBeGreaterThan(z + 0.07)
+    let far = -Infinity
+    const point = new Vector3()
+    rig.group.traverseVisible((obj) => {
+      if (!(obj instanceof Mesh)) return
+      const pos = obj.geometry.attributes.position!
+      for (let i = 0; i < pos.count; i++)
+        far = Math.max(far, point.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld).z)
+    })
+    expect(far).toBeLessThan(1.9)
+  })
+})

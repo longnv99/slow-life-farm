@@ -1,7 +1,6 @@
+import { impactAt } from './hoeRig'
 import {
-  BoxGeometry,
   Color,
-  CylinderGeometry,
   DoubleSide,
   Group,
   IcosahedronGeometry,
@@ -10,7 +9,6 @@ import {
   MeshStandardMaterial,
   Object3D,
   PlaneGeometry,
-  TorusGeometry,
 } from 'three'
 import { balance, sheltered, crops, type CropId } from '../farm/config'
 import { stage, type Farm } from '../farm/farm'
@@ -36,50 +34,6 @@ function ridges() {
   }
   geo.computeVertexNormals()
   return geo
-}
-
-function implementTool() {
-  const tool = new Group()
-  const timber = new MeshStandardMaterial({ color: '#b37a48' })
-  const steel = new MeshStandardMaterial({ color: '#566766', metalness: 0.2 })
-  const grip = new Mesh(new CylinderGeometry(0.023, 0.029, 1.1, 12), timber)
-  grip.position.set(0, 0.39, 0.39)
-  grip.rotation.x = Math.PI / 4
-  const blade = new Mesh(new BoxGeometry(0.19, 0.018, 0.2), steel)
-  blade.rotation.x = -0.65
-  blade.position.z = -0.056
-  tool.add(grip, blade)
-  return tool
-}
-
-function wateringCan() {
-  const group = new Group()
-  const enamel = new MeshStandardMaterial({ color: '#4a8882', roughness: 0.38 })
-  const rim = new MeshStandardMaterial({ color: '#d7bf88', metalness: 0.28 })
-  const body = new Mesh(new CylinderGeometry(0.14, 0.15, 0.24, 24), enamel)
-  body.position.z = 0.44
-  for (const side of [-1, 1]) {
-    const band = new Mesh(new TorusGeometry(side > 0 ? 0.14 : 0.15, 0.007, 6, 32), rim)
-    band.rotation.x = Math.PI / 2
-    band.position.set(0, side * 0.113, 0.44)
-    group.add(band)
-  }
-  const opening = new Mesh(
-    new CylinderGeometry(0.091, 0.091, 0.008, 24),
-    new MeshStandardMaterial({ color: '#233e38' }),
-  )
-  opening.position.set(0, 0.12, 0.44)
-  group.add(opening)
-  const spout = new Mesh(new CylinderGeometry(0.028, 0.052, 0.39, 12), enamel)
-  spout.position.z = 0.18
-  spout.rotation.x = -1.38
-  const rose = new Mesh(new CylinderGeometry(0.047, 0.083, 0.075, 16), rim)
-  rose.rotation.x = 0.92
-  const loop = new Mesh(new TorusGeometry(0.14, 0.018, 8, 24, Math.PI), rim)
-  loop.position.set(0, 0.11, 0.44)
-  loop.rotation.y = Math.PI / 2
-  group.add(body, spout, rose, loop)
-  return group
 }
 
 export function garden(maps: Maps) {
@@ -196,8 +150,6 @@ export function garden(maps: Maps) {
     return changed
   }
 
-  const hoe = implementTool()
-  const can = wateringCan()
   const drops = new InstancedMesh(
     new IcosahedronGeometry(1, 0),
     new MeshStandardMaterial({ color: '#abdeed' }),
@@ -208,7 +160,7 @@ export function garden(maps: Maps) {
   const particles = new InstancedMesh(
     new IcosahedronGeometry(1, 1),
     new MeshStandardMaterial({ roughness: 0.38 }),
-    72,
+    28,
   )
   particles.frustumCulled = false
   const tomato = new Mesh(
@@ -216,11 +168,11 @@ export function garden(maps: Maps) {
     new MeshStandardMaterial({ color: crops.tomato.color }),
   )
   tomato.visible = false
-  group.add(hoe, can, particles, tomato)
+  group.add(particles, tomato)
   let effect: Effect | undefined
   let pickup: Mesh | undefined
 
-  function animate(session: FarmSession, yaw: number) {
+  function animate(session: FarmSession) {
     drops.visible = session.time - session.irrigatedAt < 1.4
     if (drops.visible) {
       drops.count = 0
@@ -256,42 +208,31 @@ export function garden(maps: Maps) {
         )
         group.add(pickup)
       }
-      hoe.rotation.y = can.rotation.y = yaw + 0.45
     }
-    const target = e && t < 1 && beds.find((b) => b.id === e.id)
-    const water = e?.action === 'water'
-    const till = e?.action === 'till'
-    hoe.visible = !!target && till
-    can.visible = !!target && water
+    // Hand watering is emitted from the live spout, in world space.
+    const target = e && e.action !== 'water' && t < 1 && beds.find((b) => b.id === e.id)
     if (pickup) pickup.visible = !!target
     particles.visible = !!target
     if (!target || !e) return
     const { x, z } = target
-    const swing = Math.sin(Math.PI * t)
-    hoe.position.set(x, 0.2 + Math.min(0.8, Math.abs(t - 0.25) * 2), z + 0.25 * t)
-    hoe.rotation.x = 0.36 - swing * 0.59
-    can.position.set(x, 0.76 + 0.25 * (1 - swing), z)
-    can.rotation.x = 0.3 - swing * 0.9
     if (pickup) {
       pickup.position.set(x, (pickup.geometry === tomato.geometry ? 0.57 : 0.15) + t * 0.85, z)
       pickup.scale.setScalar(1 - t * t)
       pickup.rotation.y = 1.8 * t
     }
-    particles.material.color.set(
-      water ? '#9cdcf6' : e.action === 'sow' ? '#f8cf73' : e.action === 'feed' ? '#c39864' : '#77502e',
-    )
+    particles.material.color.set(e.action === 'sow' ? '#f8cf73' : e.action === 'feed' ? '#c39864' : '#77502e')
     particles.count = 0
     const rand = generator(266)
-    for (let i = 0; i < (water ? 72 : 28); i++) {
-      const u = water ? (t - rand() * 0.65) / 0.35 : (t - 0.18 - rand() * 0.22) / 0.58
+    for (let i = 0; i < 28; i++) {
+      const u =
+        e.action === 'till' ? (t * 0.8 - impactAt - rand() * 0.06) / 0.26 : (t - 0.18 - rand() * 0.22) / 0.58
       const dx = rand() - 0.5,
         dz = rand() - 0.5
       if (u < 0 || u > 1) continue
-      const scatter = till || !!pickup
+      const scatter = e.action === 'till' || !!pickup
       const height = scatter ? 1.25 * u * (1 - u) : 0.62 * (1 - u * u)
       transform.position.set(x + dx * 1.18 * u, 0.16 + height, z + dz * 1.18 * u)
-      transform.scale.setScalar(water ? 0.012 : 0.019)
-      if (water) transform.scale.y = 0.036
+      transform.scale.setScalar(0.019)
       transform.rotation.set(-dz, 0, dx)
       transform.updateMatrix()
       particles.setMatrixAt(particles.count++, transform.matrix)

@@ -2,7 +2,7 @@
 
 **Mục tiêu** — Nhà gỗ có thể sử dụng hàng ngày, từ ngồi ngắm hồ đến nấu và đặt đồ, hoàn toàn tùy chọn.
 
-**Phụ thuộc** — [06B](06b-interaction.md) đạt PB-01–06, tay và nền 06A, giao dịch và save 05–06. Đọc [LIFE_ECONOMY](../docs/LIFE_ECONOMY.md) và [ma trận H01–H16](../docs/INTERACTION_MATRIX.md).
+**Phụ thuộc** — [06B](06b-interaction.md) đạt PB-01–04, PB-05A, PB-05B, PB-06, tay và nền 06A, giao dịch và save 05–06. Đọc [LIFE_ECONOMY](../docs/LIFE_ECONOMY.md) và [ma trận H01–H16](../docs/INTERACTION_MATRIX.md).
 
 **Hiện trạng** — 06 có nhà đi vào được, tea, kitchen, bed và ghế có ghi chú. Sổ cá và bảng đàn tồn tại riêng. World v5 kiểm tra chính xác trường, tập khóa vật phẩm và cân bằng cá. Kiểm lại các mẫu tương tác đã bàn giao ở 06B.
 

@@ -51,6 +51,15 @@ test('T2 covers farm clock via unit, pending save and fishing via smoke', () => 
   assert.ok(!match.test('chromium othermovement.spec.ts stick PA-01'))
 })
 
+test('PA-04 rig changes exercise grip, farm actions and the existing rod', () => {
+  for (const path of ['src/render/hands.ts', 'src/render/handModel.ts', 'src/render/fishingRig.ts', 'src/render/hoeRig.ts', 'src/render/wateringRig.ts', 'src/render/harvestBasket.ts', 'tests/garden-actions.mjs', 'tests/hands.mjs', 'tests/hand-cost.mjs']) {
+    const result = plan([path])
+    assert.equal(result.tier, 'T2')
+    for (const name of ['hands', 'camera', 'movement', 'farm', 'fishing']) includes(result, name)
+    assert.equal(plan([path, 'src/render/Lake.tsx']).tier, 'T3')
+  }
+})
+
 test('high-risk paths, unknown code and gates cannot be downgraded', () => {
   for (const file of ['src/persistence/world.ts', 'src/persistence/save.ts', 'src/core/loop.ts',
     'src/farm/session.ts', 'src/render/Lake.tsx', 'src/ui/App.tsx', 'src/new/module.ts',

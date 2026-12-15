@@ -1,6 +1,42 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
-**Mốc hiện tại**. [Tackle](../src/render/tackle.ts) đã dựng tay cầm cần. [Garden](../src/render/garden.ts) diễn dụng cụ tại luống trong khoảng 0,8 s. [Gà](../src/render/chickens.ts) và [đàn](../src/render/livestock.ts) ghép khớp và phối tư thế thủ tục. Bảo toàn nhịp theo quãng đường, ID và hành vi khi thay hình.
+**Mốc PA-04**. [Hai tay](../src/render/hands.ts) dùng chung [chuyển động](../src/render/handMotion.ts) cho cả hai nguồn input. [Tackle](../src/render/tackle.ts) cung cấp một cần, dây, phao và hạt nước. [Garden](../src/render/garden.ts) giữ hiệu ứng tại ô trong 0,8 s. Cuốc và bình nằm trong tay, chỉ có một mẫu mỗi dụng cụ. [Gà](../src/render/chickens.ts) và [đàn](../src/render/livestock.ts) giữ khớp và nhịp cũ.
+
+### Ba tư thế
+
+- **Nghỉ**. Tay trống xuôi bên thân, các ngón khép nhẹ với độ cong khác nhau. Ở góc nhìn ngang có thể cả hai tay đều nằm dưới khung hình. Cúi xuống để nhìn tay. Khi đi và chạy, hai bên lệch nửa chu kỳ theo bước thật.
+- **Mang**. Giỏ ở hông trái, bình xách quai trên bên phải, túi giữ ở cổ túi. Cuốc và cần đặt thấp dọc bên phải. Bình và giỏ dao động tắt dần, dùng trục thẳng đứng của thế giới. Chuyển slot hạ trong 175 ms, đổi dưới khung hình rồi nâng về tư thế mang trong 235 ms. Đổi liên tiếp tiếp tục từ độ hạ đang có.
+- **Sử dụng**. Tín hiệu từ hiệu ứng luống, chăm đàn hoặc pha câu đang hoạt động đưa tay lên. Trở về mang khi hiệu ứng kết thúc. Giảm rung giữ cử chỉ có nghĩa, bỏ thở, nảy, đung đưa và quán tính xoay. Chưa có động tác chạm chính xác từng đích.
+
+### Xới đất và tưới
+
+- **Cuốc**. [HoeStroke](../src/render/hoeRig.ts) đọc phản hồi xới thành công. Tay phải giữ gốc sau, tay trái khép vào `guide` cách 285 mm dọc +Y. Lưỡi theo −Z, bề rộng theo X. Nâng trong 240 ms, bổ trong 240 ms, giữ ở độ cao mặt luống trong 40 ms rồi thu tay trong khoảng 380 ms. Giải góc chạm từ độ cao mắt và độ dài cán trong hệ trục ngang của người chơi. Đất bắn lên từ mốc 480 ms theo thời gian hiệu ứng. Logic xới vẫn nhận lệnh tại tick cũ. Tư thế bị ngắt hoặc đổi slot sát lúc dùng có thể lệch nhịp với hiệu ứng ô.
+- **Bình tưới**. [Pour](../src/render/wateringRig.ts) đọc ID luống từ phản hồi tưới. Tâm quai gỗ là trục xoay. Đầu vòi `water.outlet` dùng cùng hệ trục và tọa độ với tâm vòng cuối của bát sen. Khi bình nghiêng, góc của pháp tuyến đầu vòi so với phương ngang quyết định lưu lượng. Đặt khớp xong mới đọc ma trận thế giới và phát nước. Mẫu đã rời vòi giữ vị trí, vận tốc ban đầu và đích của chính nó, rơi theo gia tốc 9,81 m/s². Các mẫu mới đi theo vòi hiện tại. Khi thu tay, số giọt còn trên không tiếp tục rơi. Khi reset xóa toàn bộ mẫu. Tưới nhà kính giữ nguồn riêng.
+- Cả hai động tác chỉ đọc `FarmSession.effect`. Không thay ray, thời hạn giữ nút, cooldown, nước trong đất hoặc thời điểm ghi. [PB-04](../phases/06b-interaction.md) còn phụ trách tích hợp vòng đời tương tác, kéo qua dãy luống và xử lý hủy.
+
+### Nông sản tạm trong giỏ
+
+[Giỏ thu hoạch](../src/render/harvestBasket.ts) nhận mỗi phản hồi `pick` thành công một lần. Số món theo sản lượng giống cây. Khi đầy, thay món cũ nhất. Nhặt hụt, túi đầy, nhổ bỏ và thu sản phẩm đàn không thêm nông sản. Các mẫu dùng lại lưới của từng giống cây và bám cùng điểm xoay với giỏ. Tính độ cao theo đáy và thành đan lúc đặt vào.
+
+- Chỉnh `harvestDisplay` trong mô-đun trên. Mặc định `maxItems` là 8, tương ứng tám chỗ trong giỏ. Đặt 0 để tắt. Giá trị lớn hơn số chỗ được giới hạn theo sức chứa hình học.
+- Sau `idleSeconds` = 60 giây không hái, chia đều `fadeSeconds` = 20 giây cho số món đang có. Mỗi món lần lượt hạ 11 mm và mờ dần, từ cũ tới mới. Ví dụ 5 món mất 4 giây mỗi món. Món đã biến mất không hiện lại. Hái tiếp đặt lại đồng hồ và đưa món đang mờ còn chỗ về độ rõ đầy đủ trong 380 ms.
+- Chỉ đọc `FarmSession.time` theo nhịp chơi thực. Giữ thời gian khi tạm dừng, tiếp tục đếm khi đổi dụng cụ. Tốc độ cây 1×, 2×, 4× không thay nhịp. Chỉ tồn tại trong rig của phiên hiện tại. Mở lại save bắt đầu với giỏ trống. Số trong túi vẫn do hệ nông trại quản lý.
+
+### Cách hai tay phối hợp khi câu
+
+[Fishing Rig](../src/render/fishingRig.ts) đọc pha từ hệ câu hiện có. [Bàn tay](../src/render/handModel.ts) dùng cùng lưới cho các slot. Khi cầm cần, phần gốc bàn tay dịch theo đường chéo, cổ tay phải hạ dưới trục, bốn ngón khép quanh cán, ngón cái tựa lên phía trên. Vai và khuỷu tay giải theo cổ tay. Ở góc nhìn này thấy phía ngón tay và cạnh ngón cái rõ hơn mu tay.
+
+1. Khi đi hoặc đứng ở Idle, cần ở thấp bên phải. Charging và Casting nâng cần. Trong Waiting, tay phải giữ cần, tay trái thả lỏng và trục máy đứng yên.
+2. Bite bắt đầu đưa tay trái tới núm trong 380 ms. Đặt tay phải và trục máy trước, đổi tọa độ núm về hệ đối xứng của tay trái rồi nội suy vị trí, hướng, độ khép ngón và giải khuỷu. Trong Reeling, máy chỉ quay khi `winding` bật. Khi nhả nút, tay trái vẫn giữ núm, trục dừng. Khi hết lượt, tay hạ xuống. Caught nhường chỗ cho hộp quyết định.
+3. Đọc `rig.fishing.grip`, `reelSeat`, `crank`, `knob` theo thứ tự cha con. Cán và núm theo +Y cục bộ, trục quay theo X của máy. Mỗi frame chỉ có một cần, một dây và hai tay. Không lấy quỹ đạo tay làm tín hiệu thu dây.
+
+[PB-05B](../phases/06b-interaction.md) sẽ hoàn thiện động tác thu dây có chủ đích, chịu lực hai tay, quăng, giật, bắt và thả. [09.4](../phases/09.4-water.md) nâng cấp hình học, vật liệu và hiệu ứng, giữ hợp đồng neo. PB-05A dành cho vật nuôi.
+
+### Điểm nối dự kiến cho 06B
+
+Sau `rig.update`, đọc `left.socket` và `right.socket` bằng `getWorldPosition` hoặc `updateWorldMatrix(true, false)` rồi lấy `matrixWorld`. Gốc ở tâm vùng nắm, +Y dọc cán, đơn vị mét. Tay trái dùng phép đối xứng X. Lấy công cụ đang hiện từ `motion.slot`, độc lập với slot logic đã chọn. Hệ trục trình diễn có thu độ sâu đồng đều quanh mắt ở gần vật cản, không dùng khoảng cách của nó để quyết định tầm với, đích, thời điểm phát thưởng hoặc điểm rơi. Khi bổ sung chạm thật cần đổi tọa độ vào hệ của cha và xử lý khoảng hở trước khi giải tay. Chưa tạo marker logic, proxy mới hay thay đổi save.
+
+### Tiêu chí kiểm tra
 
 | Lớp | Hợp đồng trình diễn | Kiểm tra tại tốc độ thật và phát chậm |
 |---|---|---|

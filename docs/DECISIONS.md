@@ -103,3 +103,12 @@ Quyết định triển khai trong phạm vi được giao. Giá chưa quy đị
 
 - D58. Theo yêu cầu chủ dự án, dùng [T0–T3](TEST_STRATEGY.md) cho mọi phiên. Hợp nhất diff, task, scope và rủi ro, chỉ nâng mức. Giữ toàn bộ Vitest từ T2 do baseline 172 ca mất 4 s. Chọn Playwright theo phụ thuộc và smoke, T3 chạy mọi project. Giữ nguyên AC, đo trước/sau và issue đã ghi.
 - D59. Bốn lượt trên cùng mẫu WebGL cho thấy 2 worker nhanh hơn trong mẫu nhỏ. Cho chọn 2 ở Chromium có mục tiêu. Giữ 1 mặc định và khi đóng gate vì chưa kiểm tải dài, tranh chấp GPU và tên ảnh dùng chung. Không tăng timeout hoặc retry.
+
+## 15/12/2026 · PA-04
+
+- D60. Theo phản hồi sau bản đầu, tay nghỉ và vật mang bám theo thân, có thể nằm ngoài màn hình. Cúi xuống để thấy quai và cán. Tách nghỉ, mang và sử dụng. Chỉ nâng tay theo phản hồi hành động hiện có. [So sánh trước và sau](evidence/06A/PA-04/compare.html).
+- D61. Dựng [lưới tay](../src/render/handModel.ts) trong dự án, trộn các mẫu ngón và giải vai, khuỷu, cổ tay theo hai đoạn. Dùng một trục cầm cho tay và cán. Giỏ xách trái, bình xách phải, độ đung đưa khác nhau. Giữ một cần và một hình mỗi dụng cụ, bỏ bản cuốc và bình nổi tại ô, giữ hạt và nông sản.
+- D62. Chỉ rig được phép thu hình theo khoảng hở, bỏ khỏi phản chiếu. Không dịch mắt hay ray. [Điểm nắm](ANIMATION.md) chỉ dùng trình diễn. Cần xử lý biến đổi ngược và đồng bộ tiếp xúc khi được giao 06B. Không đổi simulation, input, save hoặc dependency.
+- D63. Theo ảnh và chỉ đạo của chủ dự án, ưu tiên cổ tay phải đỡ từ dưới cần. Dùng lại hai bàn tay và một bộ cần. [Ràng buộc tay trái](../src/render/fishingRig.ts) bám núm quay sau khi đọc FSM. [PB-05A và PB-05B](../phases/06b-interaction.md) là hai phiên riêng, lần lượt phụ trách đàn và câu. Cả hai cần PB-01/02. Dành hoàn thiện động tác câu cho PB-05B và chất lượng model, vật liệu, hiệu ứng cho 09.4. Ảnh tham khảo chỉ dùng quan sát.
+- D64. Cuốc xoay theo trục ngang trong hệ thân, giữ cả hai điểm nắm. Bụi bám thời điểm va chạm. Nước tưới dùng neo tại tâm bát sen, phóng theo góc nghiêng tới đúng ID ô đã tưới. Dữ liệu hành động và thời điểm ghi nhận vẫn do hệ cũ quyết định.
+- D65. [Nông sản trong giỏ](ANIMATION.md#nông-sản-tạm-trong-giỏ) là hiển thị cục bộ, tối đa tám chỗ, dùng đồng hồ chơi, giữ 60 giây rồi lần lượt mờ trong 20 giây. Dùng sản lượng theo giống cây từ phản hồi thu hoạch, không suy từ biến động tồn kho. Không thêm trường save.

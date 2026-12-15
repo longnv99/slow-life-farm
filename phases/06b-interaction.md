@@ -14,7 +14,8 @@ Theo [WORLD_INTERACTION](../docs/WORLD_INTERACTION.md) và [ma trận ID](../doc
 | PB-02 | Định nghĩa intent, mốc chạm, guard, ngắt và phản hồi một lần. Nối animation, physics nhẹ, domain, VFX, Web Audio, haptic và persistence. | Replay 1 và 5 tick/frame, phát lại cue, bỏ clip, đúp, lỗi ghi, reload hai phía commit. Mỗi intent có tối đa một kết quả, không báo sai thành công. |
 | PB-03 | Dùng proxy động chung cho cổng, mẫu cửa, cửa sổ, ngăn kéo, công tắc, neo ghế/giường, nâng–xoay–đặt vật snap. | A01, F11 và fixture H01–H06/H12–H14. Mỗi mẫu có guard, hình, âm, collider khớp, lối ra và hủy. Không kẹp hoặc chặn spawn. Nội dung và lưu nhà ở 07. |
 | PB-04 | Cuốc, rắc hạt, bón, nghiêng bình, dòng nước, lá, van, hái theo loại và giữ kéo qua ô. | F01–F12. Trên hai loại input thử dãy xen ô khóa/chín, thiếu hạt, đầy túi, nhả và quay lại. Không mất nguồn, đúng cooldown và lứa. |
-| PB-05 | Chăm 5 loài, nhìn tay khi châm, tránh, chuyển ăn/ngủ/trú, vuốt, thu. Tích hợp cần, dây, phao, quẫy, guồng, bắt và thả. Có thể tách phiên đàn và phiên hồ. | A02–A13 và C01–C14 theo hành vi. Hủy trước ngưỡng sữa/len, đổi produced, mở sổ giữa bite, reload pending, giữ/thả, so cùng seed không đổi phần thưởng. Art cuối theo 09.4/09.6. |
+| PB-05A · Animal Interaction & Animation | Chăm 5 loài, nhìn tay khi châm, tránh, chuyển ăn/ngủ/trú, vuốt và thu. Hoàn thiện hình ảnh đàn ở 09.6. | A02–A13 theo hành vi. Hủy trước ngưỡng sữa/len, đổi produced, thử vật nuôi di chuyển khi chăm, không nhân sản phẩm. |
+| PB-05B · Immersive Fishing Interaction & Animation | Dùng hai tay và một cần của PA-04. Hoàn thiện động tác quăng cần, giật cá, thu dây bằng tay trái, phản ứng hai tay theo lực kéo, dây, phao, cá quẫy, bắt, giữ và thả theo FSM hiện có. Nâng cấp model và hiệu ứng ở [09.4](09.4-water.md). | C01–C14 theo hành vi. Kiểm điểm tiếp xúc tay quay trong cả vòng, động tác khi nhả, hai lỗi dây và giảm rung. Mở sổ giữa bite, reload pending, giữ/thả. So cùng seed, không đổi phần thưởng hoặc phát lại giao dịch. |
 | PB-06 | Mặt nền và vùng mái, bước theo vật liệu, lá/cỏ, dấu chân tạm, bắn nước, gió, ướt và indoor/outdoor với mẫu local. | W01–W07. Đi từ đất qua gỗ vào dưới mái và qua mép kính trong mưa thử. Không xuyên mái, không ướt sai gameplay, pool thu hồi và âm đổi mặt đúng bước. |
 
 ## Ràng buộc
@@ -25,7 +26,7 @@ Theo [WORLD_INTERACTION](../docs/WORLD_INTERACTION.md) và [ma trận ID](../doc
 - **Hiệu năng** — Đếm query/tick, cấp phát proxy cho 16 con, số hạt, giọng và delta CPU/GPU theo [ngân sách](../docs/PERFORMANCE_BUDGET.md). Giới hạn cue theo vùng, không bỏ sự kiện gameplay.
 - **Kiểm thử** — [QA](../docs/QUALITY_ASSURANCE.md), thử lệch góc, mất capture, thao tác 3 ngón, 30/60/90/144, đổi tốc độ, lỗi save và fallback không audio/haptic. Lưu log lệnh–cue–revision và clip trước/sau từng loại.
 - **Bàn giao** — API đã nối, fixture và hồi quy, trạng thái từng ID, danh sách tích hợp 07/08/09. **Ngoài phạm vi** — Recipe, bộ 12 món, dịch vụ live và art phát hành.
-- **Hoàn tất** khi PB-01–06, WORLD-01–04, FARM-01–07, AN-01–04/AN-06, FISH-01–05 và SAVE-01–05 qua trong phạm vi, hồ sơ cập nhật. AN-05 vẫn thuộc 11.5. Thiếu gate ghi PARTIAL/BLOCKED.
+- **Hoàn tất** khi PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04/AN-06, FISH-01–05 và SAVE-01–05 qua trong phạm vi, hồ sơ cập nhật. AN-05 vẫn thuộc 11.5. Thiếu gate ghi PARTIAL/BLOCKED.
 
 ## Prompt Codex
 

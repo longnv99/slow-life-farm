@@ -1,5 +1,11 @@
 # Known issues
 
+## 06A · PA-04 · 15/12/2026
+
+- **PA04-01 · OPEN**. [Kiểm chứng tay](evidence/06A/PA-04/README.md) còn thiếu đánh giá độ mỏi, độ trễ cảm nhận và độ tự nhiên khi chơi thường so với giảm rung trên máy đích. Chưa có xác nhận mỹ thuật cuối. Không đóng PA02-01, K11-03 hay P06-02.
+- **Đo lại trên PA-04**. [Vuốt 60 Hz giả lập](evidence/06A/PA-04/metrics/touch60.json) 48,6 ms, [thử lại](evidence/06A/PA-04/metrics/touch60-retry.json) 52,0 ms, vượt 33,33 ms. Vẫn đủ 36/36 mỗi lượt. [Tuyến 3 × 60 giây](evidence/06A/PA-04/README.md) có 5 khung trên 100 ms, gồm ba khung gần lần đầu chọn cần. Chưa cô lập nguyên nhân.
+- **Giới hạn PA-04**. Co theo khoảng trống quanh mắt để hạn chế xuyên. Chưa có tiếp xúc vật lý theo đích ở mọi góc. Động tác quay máy, chịu lực và bắt/thả hoàn chỉnh thuộc PB-05B. Đánh giá lại neo nếu thay model ở 09.4.
+
 ## 15/12/2026 · Phạm vi kiểm chứng hạ tầng
 
 [Thử workers](TEST_STRATEGY.md) chỉ đo thời gian kiểm thử. Chưa xác minh 2 worker trên bộ dài. Giữ nguyên các kết luận PA-02/03 bên dưới, gồm PA02-01 và K11-03 / P06-02 còn OPEN, giới hạn thiết bị thật, âm thanh và playtest.

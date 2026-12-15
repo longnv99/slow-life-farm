@@ -14,7 +14,7 @@ for (const b of bodies) {
       cells.get(k)!.push(b)
     }
 }
-const nearby = (x: number, z: number) => cells.get(key(cell(x), cell(z))) ?? []
+export const nearby = (x: number, z: number): readonly Body[] => cells.get(key(cell(x), cell(z))) ?? []
 
 export function walkable(x: number, z: number, gate?: Body) {
   const r = player.radius

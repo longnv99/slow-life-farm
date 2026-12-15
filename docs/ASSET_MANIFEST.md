@@ -1,5 +1,15 @@
 # Asset manifest
 
+## 06A · PA-04 · 15/12/2026
+
+| ID | Nguồn và quyền | Quy cách | Trạng thái |
+|---|---|---|---|
+| PA04-01 | Slow Life, hình và chuyển động tự tạo bằng TypeScript, nội bộ | Hai bàn tay, móng, cẳng tay, tay áo. Tiết diện theo mm, xuất mét, gốc tại trục cầm +Y, tay trái đối xứng. Màu đỉnh, pháp tuyến theo bề mặt, không có UV/texture ngoài. | Rig dùng trong game, chờ duyệt art |
+| PA04-02 | Slow Life, cùng quyền. Tái sử dụng cần của Phase 04 | Cuốc, túi hạt, bình tưới và giỏ tre cầm tay. Một mức chi tiết cận cảnh, không thêm collider gameplay hay tệp tải ngoài. | Trình diễn 06A, chưa có hoạt ảnh tiếp xúc 06B |
+| PA04-03 | Slow Life, dùng lại [mô hình cây trồng](../src/render/plants.ts) của dự án | Tám loại nông sản thu gọn. Mỗi loại dùng chung hình học, tạo khi cần và dùng lại các bản đã ẩn. Tối đa 8 món hiển thị. | [Ảnh từ build](evidence/06A/PA-04/compare.html#harvest), không có tài sản bên ngoài |
+
+Mỗi tay có 2.812 đỉnh, 5.216 tam giác. Cẳng tay và phần tay áo phía trên lần lượt có 3.712 và 960 tam giác. [Số đo rig](evidence/06A/PA-04/metrics/rig.json). Hình tham khảo câu cá chỉ dùng quan sát tư thế, không đưa hình gốc vào game.
+
 ## 15/12/2026 · Hạ tầng kiểm thử
 
 Không đổi asset, giấy phép hoặc dependency. Ảnh tạm và log thử Playwright nằm trong `test-results/` cục bộ. [Số đo workers](TEST_STRATEGY.md) chỉ phục vụ QA.

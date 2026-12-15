@@ -1,0 +1,42 @@
+{
+  "browser": "160.0.8195.19",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "eye": [
+    11.041667075685016,
+    2.130000108552534,
+    -3.356666718671367
+  ],
+  "record": false,
+  "shots": [
+    [
+      "idle",
+      0
+    ],
+    [
+      "prepare",
+      240
+    ],
+    [
+      "swing",
+      384
+    ],
+    [
+      "impact",
+      496
+    ],
+    [
+      "recovery",
+      688
+    ],
+    [
+      "rest",
+      992
+    ]
+  ],
+  "label": "EXới đất · Ô đất 02Cuốc",
+  "result": "Đã xớiẨm 0% · Đất khô",
+  "errors": []
+}

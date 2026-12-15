@@ -176,6 +176,17 @@ function bloom(p: Plant, base: Vector3, tint: string, radius: number) {
   p.bulb(base, radius * 0.32, 0.013, '#ffb32f')
 }
 
+function berry(p: Plant, fruit: Vector3, color: string) {
+  p.patch(12, 18, (t, u) => {
+    const seed = Math.cos(u * tau * 6 + t * 10) * Math.cos(t * Math.PI * 6) > 0.89
+    return [
+      radial(u * tau, 0.052 * Math.sin(t * Math.PI) ** 0.66 * (1.28 - t * 0.6), 0.014 - t * 0.11).add(fruit),
+      new Color(seed ? '#ffe078' : color).multiplyScalar(1 - t * 0.47),
+    ]
+  })
+  for (let j = 0; j < 5; j++) p.leaf(fruit, (j * tau) / 5, 0.041, -0.016, 0.011, '#689031', 0.019)
+}
+
 function berries(p: Plant, mature: boolean) {
   for (let i = 0; i < 6; i++) {
     const a = i * 2.4
@@ -187,16 +198,7 @@ function berries(p: Plant, mature: boolean) {
     p.stem(tip, fruit, 0.003)
     if (!mature || i === 1) bloom(p, fruit, '#fffceb', 0.041)
     else {
-      p.patch(12, 18, (t, u) => {
-        const seed = Math.cos(u * tau * 6 + t * 10) * Math.cos(t * Math.PI * 6) > 0.89
-        return [
-          radial(u * tau, 0.052 * Math.sin(t * Math.PI) ** 0.66 * (1.28 - t * 0.6), 0.014 - t * 0.11).add(
-            fruit,
-          ),
-          new Color(seed ? '#ffe078' : i === 2 ? '#fe7750' : '#ef1530').multiplyScalar(1 - t * 0.47),
-        ]
-      })
-      for (let j = 0; j < 5; j++) p.leaf(fruit, (j * tau) / 5, 0.041, -0.016, 0.011, '#689031', 0.019)
+      berry(p, fruit, i === 2 ? '#fe7750' : '#ef1530')
     }
   }
 }
@@ -234,19 +236,8 @@ function cabbage(p: Plant, mature: boolean) {
     })
 }
 
-function sunflower(p: Plant, mature: boolean) {
-  const crown = new Vector3(0, 1.28, 0)
-  p.stem(origin, crown, 0.019)
-  for (let i = 0; i < 11; i++) {
-    const base = new Vector3(0, 0.19 + i * 0.09, 0)
-    p.leaf(base, i * 2.4, 0.31 - 0.011 * i, -0.1, 0.112, i % 2 ? '#608535' : '#508340', 0.121)
-  }
-  if (!mature) {
-    p.bulb(crown, 0.081, 0.106, '#809d29', 8)
-    for (let i = 0; i < 9; i++) p.leaf(crown, (i * tau) / 9, 0.104, 0.089, 0.026, '#c4bc30')
-    return
-  }
-  const face = new Plant()
+function sunflowerHead(low = false) {
+  const face = new Plant(low)
   for (let i = 0; i < 39; i++) {
     const a = i * 2.4
     face.leaf(
@@ -269,7 +260,22 @@ function sunflower(p: Plant, mature: boolean) {
       i % 2 ? '#a85a15' : '#412417',
     )
   }
-  const mesh = face.finish().rotateX(1.04).translate(0, crown.y, 0)
+  return face
+}
+
+function sunflower(p: Plant, mature: boolean) {
+  const crown = new Vector3(0, 1.28, 0)
+  p.stem(origin, crown, 0.019)
+  for (let i = 0; i < 11; i++) {
+    const base = new Vector3(0, 0.19 + i * 0.09, 0)
+    p.leaf(base, i * 2.4, 0.31 - 0.011 * i, -0.1, 0.112, i % 2 ? '#608535' : '#508340', 0.121)
+  }
+  if (!mature) {
+    p.bulb(crown, 0.081, 0.106, '#809d29', 8)
+    for (let i = 0; i < 9; i++) p.leaf(crown, (i * tau) / 9, 0.104, 0.089, 0.026, '#c4bc30')
+    return
+  }
+  const mesh = sunflowerHead().finish().rotateX(1.04).translate(0, crown.y, 0)
   const offset = p.positions.length / 3
   for (const index of mesh.index!.array) p.indices.push(index + offset)
   p.positions.push(...mesh.attributes.position!.array)
@@ -325,6 +331,38 @@ function pumpkin(p: Plant, mature: boolean) {
     p.bulb(center, r, r * 0.84, mature ? '#fa7910' : '#9da542', 12)
     p.stem(center, center.clone().add(new Vector3(0.052, r + 0.057, 0.03)), 0.026, '#677123')
   }
+}
+
+// Reuse the garden meshes without the vine, stalk or soil. One local
+// model per variety, sized to fit the pockets of the woven basket.
+export function harvestGeometry(id: CropId) {
+  const { model, color } = crops[id]
+  const p = new Plant(model === 'rosette' || model === 'head')
+  if (model === 'rosette') rosette(p, true)
+  if (model === 'head') cabbage(p, true)
+  if (model === 'berry') berry(p, origin, color)
+  if (model === 'vine' || model === 'squash') {
+    p.bulb(origin, 0.034, 0.029, color, model === 'vine' ? 6 : 12)
+    p.stem(new Vector3(0, 0.025, 0), new Vector3(0.005, 0.042, 0), 0.004, '#546e24')
+    if (model === 'vine')
+      for (let i = 0; i < 6; i++)
+        p.leaf(new Vector3(0, 0.03, 0), (i * tau) / 6, 0.024, -0.008, 0.005, '#78942b', 0.004)
+  }
+  if (model === 'tuber') p.bulb(origin, 0.032, 0.024, color, 3)
+  if (model === 'root') {
+    p.patch(10, 14, (t, u) => [
+      radial(u * tau, 0.025 * t ** 0.65 * Math.sin(Math.PI * t) ** 0.2, 0.093 * t),
+      new Color(color).multiplyScalar(0.65 + 0.42 * t),
+    ])
+    for (let i = 0; i < 7; i++)
+      p.leaf(new Vector3(0, 0.089, 0), i * 2.4, 0.017, 0.023, 0.007, '#5b952e', 0.004)
+  }
+  const geometry = (model === 'sun' ? sunflowerHead(true) : p).finish().center()
+  geometry.computeBoundingBox()
+  const box = geometry.boundingBox!
+  const diameter = model === 'berry' ? 0.048 : model === 'root' ? 0.044 : 0.07
+  const scale = diameter / Math.max(box.max.x - box.min.x, box.max.z - box.min.z)
+  return geometry.scale(scale, scale, scale).rotateX(Math.PI / 2)
 }
 
 export function plantGeometry(id: CropId, phase: Phase, low = false) {

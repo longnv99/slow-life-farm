@@ -28,7 +28,7 @@ import { nature } from './nature'
 import { structures } from './structures'
 import { garden } from './garden'
 import { chickens } from './chickens'
-import { tackle } from './tackle'
+import { hands } from './hands'
 import { fishingSpot } from '../fishing/cast'
 import type { FarmSession, Effect } from '../farm/session'
 import type { FarmAudio } from '../audio/farm'
@@ -99,7 +99,7 @@ function View(props: Props) {
   const water = useRef<Mesh>(null)
   const highlight = useRef<Group>(null)
   const flock = useMemo(chickens, [])
-  const rig = useMemo(tackle, [])
+  const rig = useMemo(hands, [])
   const reelTime = useRef(0)
   const splashTime = useRef(0)
   const soundPlayed = useRef<Effect | undefined>(undefined)
@@ -132,8 +132,10 @@ function View(props: Props) {
     previous.current = pose.current = homePose()
     motion.reset()
     interaction.update(pose.current, 'cancel', 0)
+    rig.motion.reset(interaction.slot)
+    rig.water.reset()
     hudTime.current = 0
-  }, [reset, interaction, motion])
+  }, [reset, interaction, motion, rig])
   useEffect(() => {
     skip.current = true
     if (paused) {
@@ -146,6 +148,7 @@ function View(props: Props) {
 
   useFrame(({ camera, scene }, dt) => {
     const line = session.fishing
+    let landing = 0
     const { alpha, dropped } = loop.current.advance(paused || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
       const before = line.phase
@@ -187,6 +190,7 @@ function View(props: Props) {
         if (line.phase === 'Bite' && low && !steady) navigator.vibrate?.(55)
       }
       motion.step(previous.current, pose.current, seconds, steady || line.locked)
+      landing = Math.max(landing, pose.current.landing)
       if (line.phase === 'Reeling') {
         if (line.winding && session.time >= reelTime.current) {
           sound.play('Reeling')
@@ -220,7 +224,9 @@ function View(props: Props) {
       }
     }
     input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
-    rig.update(camera, pose.current, line, interaction.slot === 5, uniforms.time.value, paused ? 0 : dt, eye.breath)
+    if (camera instanceof PerspectiveCamera) {
+      rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing)
+    }
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.
     const warm = !shadowReady.current && gl.extensions.has('KHR_parallel_shader_compile')
@@ -229,7 +235,7 @@ function View(props: Props) {
       shadowReady.current = false
       mirror.position.y = 0
     }
-    beds.animate(session, pose.current.yaw)
+    beds.animate(session)
     flock.update(session, pose.current, sound)
     if (warm) gl.compile(flock.group, camera, scene)
     if (session.careSound && !paused) {

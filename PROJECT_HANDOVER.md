@@ -1,7 +1,7 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 15/12/2026
 
-**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai PA-01, camera PA-02, [tối ưu tải cảnh](docs/evidence/06A/initial-load/README.md) và [điều khiển PA-03](docs/evidence/06A/PA-03/README.md). **06A PARTIAL**. Xem [tiến độ](docs/PROGRESS.md), [hồ sơ di chuyển](docs/evidence/06A/PA-01/) và [hồ sơ camera](docs/evidence/06A/PA-02/). Dừng sau PA-03, chưa triển khai PA-04.
+**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai PA-01, camera PA-02, [tối ưu tải cảnh](docs/evidence/06A/initial-load/README.md) và [điều khiển PA-03](docs/evidence/06A/PA-03/README.md). **06A PARTIAL**. Xem [tiến độ](docs/PROGRESS.md), [hồ sơ di chuyển](docs/evidence/06A/PA-01/) và [hồ sơ camera](docs/evidence/06A/PA-02/). Đã triển khai [PA-04](docs/evidence/06A/PA-04/README.md), còn playtest và xác minh trên máy đích. Xem [ảnh, clip và giỏ thu hoạch tạm](docs/evidence/06A/PA-04/compare.html) cùng [D60–65](docs/DECISIONS.md). Dừng trước 06B.
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
@@ -71,7 +71,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 | [05 · Inventory](phases/05-inventory.md) | Túi, kho, quầy, phục hồi và đa thẻ | 15/12 · LIFE-01–02, SAVE-01–05, 99 unit |
 | [06 · Farm Expansion](phases/06-farm-depth.md) | 8 cây, đất mở rộng, nhà kính, đủ 5 loài nuôi. Mốc alpha | 15/12 · FARM-01–07, AN-01–04, AN-06, 136 unit, 24 ca Chromium qua nhiều lượt |
 
-**Đang thực hiện** — 06A đã có PA-01–03. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **Chưa bắt đầu** — PA-04, 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
+**Đang thực hiện** — 06A đã có PA-01–04. [D60–63](docs/DECISIONS.md) mô tả tư thế tay và máy câu. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **Chưa bắt đầu** — 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
 
 ## 5. Gameplay đã triển khai và mức hoàn thiện
 
@@ -161,7 +161,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 | Phase chưa đóng | Sau | Mục tiêu | Gate cấp phase |
 |---|---|---|---|
 | [06A · Player Movement & Game Feel](phases/06a-player.md) | 06 | Ổn định pose, camera, điều khiển và tay | PA-01–04, WORLD-01–04, FISH-01–05, SAVE-01–05 |
-| [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
+| [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
 | [07 · Homestead & Daily Life](phases/07-homestead.md) | 06B | Nội thất dùng được, bếp, trang trí, sổ | LIFE-03–06, lối đi, SAVE-01–05, FISH-01–05 |
 | [08 · Weather, Time & Audio](phases/08-environment.md) | 07 | Một nguồn môi trường cho hình, âm và gameplay | ENV-01–07, UX-05, hồi quy chung |
 | [09 · Visual Overhaul & Immersion](phases/09-visuals.md) | 08 | Hình nhất quán từ cảnh xa đến tay người chơi | VA-00–09, UX-04 và UX-07, đủ quyền, hết placeholder, hồi quy qua |
@@ -173,7 +173,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 
 ## 11. Phạm vi và Acceptance Criteria của các bước kế tiếp
 
-Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. Đã triển khai PA-01–03, các phần sau còn ở trạng thái kế hoạch.
+Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. Đã triển khai PA-01–04, các phần sau còn ở trạng thái kế hoạch.
 
 ### 06A · Chuyển động, camera và tay
 
@@ -182,7 +182,7 @@ Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase.
 | PA-01 · Movement | Lấy baseline trước sửa. Vận tốc ngang, hãm, grounded, độ cao, bậc, dốc, trượt, nhảy, đáp, quãng đường thật. | Replay 10 giây ở 30/60/90/144 FPS, cùng tick và không bỏ bước, lệch cuối ≤0,05 m và ≤0,5°. Lặp 10 lần đi–dừng không trôi, không lặp bước/đáp. Đi đủ tuyến, hai phía ngưỡng và mép bến. |
 | PA-02 · Camera | Tách hướng ngắm khỏi bob, sway, thở, đáp và FOV. Xử lý trần, tường, giảm chuyển động. | Ma trận đứng yên và reset giữ chuẩn. Ngắm/cast không lệch. Ở 30/60 ổn định, ≥30 mẫu mỗi kiểu nhìn, p95 từ event tới frame đổi hướng ≤2 chu kỳ hiển thị. |
 | PA-03 · Input | Độ nhạy chuột/touch riêng, remap, giữ hoặc bật/tắt, chạy touch, joystick, đệm lệnh có giới hạn và migration settings. | Thử đổi thiết bị, ba ngón, hủy riêng, mất capture, blur, xoay, phím trùng, reload, lỗi lưu. Không kẹt giữ, tự nhảy hoặc quăng. |
-| PA-04 · First-person rig | Hai tay và cẳng tay, neo cầm của 6 slot tay trống, cuốc, hạt, bình, giỏ, cần. Dùng lại tackle. | Kiểm ở FOV 65/70/90°, cạnh tường, khi nhảy và đổi nhanh. Tay không xuyên, tư thế liên tục, phao còn rõ. So playtest thường và giảm chuyển động. |
+| PA-04 · First-person rig | Hai tay và cẳng tay, neo cầm của 6 slot tay trống, cuốc, hạt, bình, giỏ, cần. Dùng lại tackle. Cuốc hai tay, tưới từ đầu vòi, giỏ hiển thị theo thời gian chơi. | Kiểm ở FOV 65/70/90°, cạnh tường, khi nhảy và đổi nhanh. Tay không xuyên, tư thế liên tục, phao còn rõ. T3 tự động đạt 75/75. Còn trễ vuốt 60 Hz giả lập, khung dài và playtest thường/giảm. |
 
 [Player Experience](docs/PLAYER_EXPERIENCE.md) đề xuất thử 0,20 giây tăng tới tốc độ đi, ≤0,18 giây hãm từ đi, bậc 0,18 m và dốc 25°. Đây là điểm bắt đầu để hiệu chỉnh. 06A chỉ làm mẫu bậc/dốc, địa hình hoàn chỉnh thuộc 09.1. Giữ WORLD về tuyến, camera, touch và khả năng câu.
 
@@ -196,7 +196,8 @@ Làm PB-01 rồi PB-02. PB-03–06 dùng chung hai nền tảng này. Kiểm c�
 | PB-02 · Giao dịch | Mỗi ý định có mốc chạm, kiểm điều kiện, hủy và trạng thái kết quả. | Replay 1/5 tick mỗi frame, nhấn đúp, bỏ clip, lặp cue, lỗi ghi, reload trước/sau commit. Tối đa một kết quả, hủy sớm không trừ đồ. |
 | PB-03 · Vật có thể dùng | Proxy cổng, cửa, cửa sổ, ngăn kéo, công tắc, ghế/giường và nhấc–xoay–đặt snap. | Hình, âm, collider khớp. Có hủy và lối ra, không kẹp người hay chắn spawn. Mẫu thử chưa bao gồm lưu nhà. |
 | PB-04 · Vườn | Chạm đất, rắc hạt, bón, dòng nước, van, hái theo loại và giữ kéo qua ô. | Thử dãy ô xen khóa/chín, quay lại, thiếu hạt, túi đầy. Giữ đúng nguồn, cooldown và số lứa. |
-| PB-05 · Đàn và hồ | Phản ứng 5 loài, chăm/thu, dây, phao, guồng, cá quẫy, bắt/thả. | Hủy trước ngưỡng, đổi ID sản phẩm, mở sổ giữa bite, reload pending. Cùng seed cho cùng thưởng, không nhân sản phẩm. |
+| PB-05A · Animal Interaction & Animation | Phản ứng 5 loài, chăm, vuốt và thu. | Hủy trước ngưỡng, đổi ID sản phẩm, không nhân sản phẩm. |
+| PB-05B · Immersive Fishing Interaction & Animation | Hai tay khi quăng, giật, quay máy, chịu lực, bắt và thả. Giữ neo PA-04. Chi tiết model, vật liệu và hiệu ứng ở 09.4. | Dây, phao, cá quẫy, mở sổ giữa bite, reload pending. Cùng seed cho cùng thưởng. |
 | PB-06 · Vật liệu và mái | Nhịp bước, cỏ/lá, dấu chân tạm, nước bắn, gió, vùng trong/ngoài trời bằng mẫu cục bộ. | Qua đất, gỗ, mái và kính dưới mưa thử. Không xuyên mái hoặc tưới sai, âm khớp bước, thu hồi hiệu ứng. Nguồn live thuộc 08. |
 
 ### 07 · Hoạt động trong nhà
@@ -330,7 +331,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 ## 15. Thứ tự đề xuất và cách soạn prompt tiếp theo
 
 1. **Sau PA-03, chờ chủ dự án giao việc.** Ưu tiên kiểm tra trên chuột, bàn phím, Android và iOS thật. Đo lần xoay đầu, đổi hướng trong lúc chạy, kết hợp vuốt với nhảy và thao tác, hủy một ngón, đổi tay và quay màn hình. Thử thường và Giảm rung. Tách phản hồi trình duyệt khỏi độ trễ vật lý.
-2. **Giữ hồi quy K11-01** khi đổi cách dựng cảnh. So cả hai input, mốc khung chính, revision, activeSeconds, tên, trứng, gắn bó và sản phẩm sau reload với thời hạn 10 giây. Duy trì hồi quy PA-01–03, câu, save và farm clock. PA-04 cần được giao riêng.
+2. **Giữ hồi quy K11-01** khi đổi cách dựng cảnh. So cả hai input, mốc khung chính, revision, activeSeconds, tên, trứng, gắn bó và sản phẩm sau reload với thời hạn 10 giây. Duy trì hồi quy PA-01–04, câu, save và farm clock. Còn playtest thường và giảm rung. Chưa mở 06B.
 3. **Tiếp tục theo dependency ở mục 10–11.** Chốt tay và đích trước nội thất, migration trước bếp, vùng mái trước thời tiết, mẫu hình trước sản xuất hàng loạt, luồng đầy đủ trước chỉnh UI, profiling trước tối ưu. Mỗi lượt dừng sau phần được giao.
 
 ### Tài liệu tối thiểu cho AI có repository

@@ -15,7 +15,6 @@ import {
   TorusGeometry,
   Vector3,
   Vector4,
-  type Camera,
 } from 'three'
 import { along, arc, clearCast, fishingSpot, flightTime, openWater } from '../fishing/cast'
 import type { Fishing } from '../fishing/fishing'
@@ -23,10 +22,10 @@ import { rod } from '../fishing/config'
 import type { Pose } from '../world/navigation'
 
 export function tackle() {
-  const group = new Group()
+  const effects = new Group()
   const grip = new Group(),
     bob = new Group()
-  group.add(grip, bob)
+  effects.add(bob)
   const brass = '#e6b468',
     charcoal = '#263638',
     cork = '#c69157',
@@ -48,40 +47,49 @@ export function tackle() {
   function gripPiece(y: number, radius: number, length: number, color: string, x = 0, z = 0) {
     return part(grip, new CylinderGeometry(radius, radius, length, 20), color, x, y, z)
   }
-  gripPiece(0, 0.027, 0.48, cork)
-  for (const y of [-0.16, 0.09, 0.22]) gripPiece(y, 0.029, 0.018, charcoal)
-  for (const y of [-0.14, 0.075, 0.205, 0.237]) gripPiece(y, 0.029, 0.006, brass)
-  gripPiece(0.14, 0.038, 0.09, jade, -0.053, 0.026)
-  for (const y of [0.095, 0.18]) gripPiece(y, 0.047, 0.011, brass, -0.053, 0.026)
-  const crank = gripPiece(0.13, 0.008, 0.11, charcoal, -0.103, 0.026)
-  crank.rotation.z = Math.PI / 2
-  const knob = gripPiece(0.17, 0.013, 0.04, cork, -0.16, 0.026)
-  const palm = part(grip, new SphereGeometry(1, 20, 16), '#c8865c', 0.048, -0.024, 0)
-  palm.scale.set(0.062, 0.094, 0.059)
-  for (let i = 0; i < 4; i++) {
-    const finger = part(grip, new SphereGeometry(1, 16, 12), '#df996a', 0, 0.042 - i * 0.033, 0.024)
-    finger.scale.set(0.054 - i * 0.003, 0.019, 0.025)
-    finger.rotation.z = -0.19
+  gripPiece(0, 0.017, 0.48, cork)
+  for (const y of [-0.16, 0.09, 0.22]) gripPiece(y, 0.019, 0.018, charcoal)
+  for (const y of [-0.14, 0.075, 0.205, 0.237]) gripPiece(y, 0.019, 0.006, brass)
+  // Single spinning reel below the blank. The crank rotates around its
+  // axle. The knob is a free-spinning grip so its axis stays fixed.
+  const reelSeat = new Group(),
+    crank = new Group(),
+    knob = new Group()
+  grip.add(reelSeat)
+  reelSeat.position.set(0, 0.102, 0)
+  reelSeat.rotation.y = 0.15
+  const stem = part(reelSeat, new CylinderGeometry(0.009, 0.01, 0.072, 12), charcoal, 0, 0, -0.038)
+  stem.rotation.x = Math.PI / 2
+  part(reelSeat, new CylinderGeometry(0.033, 0.029, 0.082, 20), jade, 0, 0.008, -0.089)
+  for (const y of [-0.03, 0.045])
+    part(reelSeat, new CylinderGeometry(0.035, 0.035, 0.01, 20), brass, 0, y, -0.089)
+  reelSeat.add(crank)
+  crank.position.set(0, -0.022, -0.098)
+  function axle(x: number, y: number, radius: number, length: number, color: string) {
+    const mesh = part(crank, new CylinderGeometry(radius, radius, length, 14), color, x, y)
+    mesh.rotation.z = Math.PI / 2
   }
-  const thumb = part(grip, new SphereGeometry(1, 16, 12), '#efaa75', 0.03, 0.015, 0.043)
-  thumb.scale.set(0.026, 0.058, 0.023)
-  thumb.rotation.z = 0.68
-  const cuff = gripPiece(-0.16, 0.084, 0.15, jade, 0.097)
-  cuff.rotation.z = 0.42
+  axle(-0.045, 0, 0.01, 0.102, charcoal)
+  part(crank, new CylinderGeometry(0.006, 0.008, 0.06, 12), charcoal, -0.091, -0.027)
+  axle(-0.107, -0.055, 0.007, 0.042, brass)
+  crank.add(knob)
+  knob.position.set(-0.169, -0.055, 0)
+  knob.rotation.z = -Math.PI / 2
+  part(knob, new CylinderGeometry(0.017, 0.017, 0.09, 20), cork)
   const sections = Array.from({ length: 18 }, (_, i) =>
     part(
-      group,
+      grip,
       new CylinderGeometry(0.015 - (i + 1) * 0.00059, 0.015 - i * 0.00059, 1, 9),
       i % 5 === 2 ? jade : charcoal,
     ),
   )
-  const eyes = Array.from({ length: 4 }, () => part(group, new TorusGeometry(0.021, 0.004, 6, 12), brass))
+  const eyes = Array.from({ length: 4 }, () => part(grip, new TorusGeometry(0.021, 0.004, 6, 12), brass))
   const thread = new BufferGeometry()
   const points = new Float32BufferAttribute(new Float32Array(3 * 33), 3)
   thread.setAttribute('position', points)
   const line = new Line(thread, new LineBasicMaterial({ color: '#fff6c9', opacity: 0.78, transparent: true }))
   line.frustumCulled = false
-  group.add(line)
+  effects.add(line)
   part(bob, new SphereGeometry(0.069, 16, 12), '#fff6dc', 0, 0.022)
   part(bob, new SphereGeometry(0.071, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#ff4618', 0, 0.034)
   part(bob, new CylinderGeometry(0.014, 0.014, 0.14), charcoal, 0, 0.137)
@@ -91,7 +99,7 @@ export function tackle() {
     new MeshBasicMaterial({ transparent: true, opacity: 0.92 }),
   )
   marker.rotation.x = -Math.PI / 2
-  group.add(marker)
+  effects.add(marker)
   const drops = new InstancedMesh(
     new SphereGeometry(1, 6, 5),
     new MeshBasicMaterial({ color: '#e6ffff' }),
@@ -99,7 +107,7 @@ export function tackle() {
   )
   const dots = new InstancedMesh(new SphereGeometry(1, 6, 5), marker.material, 22)
   drops.frustumCulled = dots.frustumCulled = false
-  group.add(drops, dots)
+  effects.add(drops, dots)
   const matrix = new Object3D()
   const ripple = new Vector4(),
     wake = new Vector4()
@@ -111,7 +119,7 @@ export function tackle() {
   let lastSplash = -1,
     spin = 0
 
-  function update(camera: Camera, p: Pose, f: Fishing, equipped: boolean, time: number, dt: number, breath: number) {
+  function update(p: Pose, f: Fishing, slot: number, time: number, dt: number) {
     const state = f.phase,
       charging = state === 'Charging',
       reeling = state === 'Reeling'
@@ -119,24 +127,20 @@ export function tackle() {
       bite = state === 'Bite'
     const flying = state === 'Casting'
     ripple.w = wake.w = 0
-    group.visible = equipped && state !== 'Caught'
-    if (!group.visible) return
+    effects.visible = slot === 5 && state !== 'Caught'
     const cast = state === 'Idle' ? rod.max : f.cast
     const flight = Math.min(1, f.elapsed / flightTime(cast))
     const pull = reeling ? f.tension / 100 : bite ? 0.4 : 0
     const flick = flying ? Math.exp(-flight * 7) : 0
-    grip.position.set(0.39, -0.335 + breath, -0.65).applyQuaternion(camera.quaternion).add(camera.position)
-    grip.quaternion.copy(camera.quaternion)
-    grip.rotateY(-0.1 + (reeling ? f.side * 0.12 : 0))
-    grip.rotateX(-1.35 + (charging ? cast * 0.014 : 0) + flick * 0.53 + pull * 0.32)
+    if (!grip.visible && !effects.visible) return
     if (reeling && f.winding) spin += dt * 14
-    crank.position.z = 0.026 + Math.cos(spin) * 0.023
-    knob.position.set(-0.157, 0.13 + Math.sin(spin) * 0.045, crank.position.z)
-    tip.set(0, 0.23, 0).applyQuaternion(grip.quaternion).add(grip.position)
+    crank.rotation.x = spin
+    knob.rotation.set(-spin, 0, -Math.PI / 2, 'XYZ')
+    tip.set(0, 0.23, 0)
     const bend = 0.045 + pull * 0.86 + (reeling ? f.surge * 0.24 : 0) + flick * 0.54
     for (let i = 0; i < sections.length; i++) {
       const t = (i + 1) / sections.length
-      dir.set(0, Math.cos(t * t * bend), -Math.sin(t * t * bend)).applyQuaternion(grip.quaternion)
+      dir.set(0, Math.cos(t * t * bend), -Math.sin(t * t * bend))
       const section = sections[i]!
       section.position.copy(tip).addScaledVector(dir, 0.059)
       section.scale.y = 0.12
@@ -145,7 +149,7 @@ export function tackle() {
       if (i % 5 === 2) {
         const eye = eyes[(i - 2) / 5]!
         eye.position.copy(tip)
-        eye.position.y -= 0.018
+        eye.position.z -= 0.018
         eye.quaternion.copy(section.quaternion)
         eye.rotateX(Math.PI / 2)
       }
@@ -179,7 +183,7 @@ export function tackle() {
     bob.position.set(pos.x, pos.y, pos.z)
     bob.scale.setScalar(flying || bite ? 1 : Math.max(1, reach * 0.105))
     bob.rotation.z = Math.sin(time * (nibble ? 24 : 4)) * (nibble ? 0.38 : 0.11) + (reeling ? 0.55 : 0)
-    start.copy(tip)
+    grip.localToWorld(start.copy(tip))
     end.copy(bob.position)
     end.y += 0.07
     delta.subVectors(end, start)
@@ -217,5 +221,5 @@ export function tackle() {
       drops.instanceMatrix.needsUpdate = true
     }
   }
-  return { group, update, ripple, wake }
+  return { effects, grip, reelSeat, crank, knob, update, ripple, wake }
 }

@@ -1,0 +1,377 @@
+import { Group, Matrix4, Object3D, Quaternion, Vector3, type PerspectiveCamera } from 'three'
+import type { FarmSession } from '../farm/session'
+import { glassDoor, land, yardGate, type Body } from '../world/layout'
+import { nearby, type Pose } from '../world/navigation'
+import { HandMotion } from './handMotion'
+import { harvestBasket } from './harvestBasket'
+import { handModels } from './handModel'
+import { implementsForHands } from './implements'
+import { fishingRig } from './fishingRig'
+import { guideGrip, hoeEdge, hoeHead, impactPitch } from './hoeRig'
+import { handleAngle, wateringRig } from './wateringRig'
+import { tackle } from './tackle'
+
+// Right-handed half-space, mirrored for the left limb. +Y is the shaft,
+// +Z points from knuckles to wrist. Carry coordinates use body yaw only.
+type Hold = readonly [
+  x: number,
+  y: number,
+  z: number,
+  pitch: number,
+  yaw: number,
+  roll: number,
+  twist: number,
+  curl: number,
+]
+const idle: Hold = [0.27, -0.607, -0.176, -1.09, 0.16, 0.18, 0.04, 0.18]
+const stowed: Hold = [0.315, -0.627, 0.082, -1.44, 0, 0, 0, 0.08]
+const reach: Hold = [0.23, -0.215, -0.51, -0.06, 0.51, 1.16, 0, 0.08]
+type Stance = { left?: boolean; carry: Hold; action: Hold; swing: number; hanging?: boolean }
+const poses: readonly Stance[] = [
+  { carry: idle, action: reach, swing: 1 },
+  {
+    carry: [0.295, -0.489, -0.315, -1.73, -0.16, 0, 0.29, 1],
+    action: [0.184, -0.295, -0.241, -1.61, 0.48, 0, 0.64, 1],
+    swing: 0.38,
+  },
+  {
+    carry: [0.299, -0.407, -0.379, -0.39, 0.06, -0.36, 0.42, 1],
+    action: [0.281, -0.199, -0.441, -0.13, 0.06, 0.13, 0.42, 1],
+    swing: 0.56,
+  },
+  {
+    carry: [0.306, -0.47, -0.357, -handleAngle, 0.18, 0, 0.19, 1],
+    action: [0.335, -0.34, -0.397, -handleAngle, 0.29, 0, 0.46, 1],
+    swing: 0.24,
+    hanging: true,
+  },
+  {
+    left: true,
+    carry: [0.29, -0.506, -0.295, -1.28, 0.03, 0, 0.13, 1],
+    action: [0.26, -0.393, -0.375, -1.28, 0.22, 0, 0.27, 1],
+    swing: 0.47,
+    hanging: true,
+  },
+  {
+    carry: [0.285, -0.481, -0.353, -1.58, -0.28, 0, 0.22, 1],
+    action: [0.166, -0.091, -0.361, -0.945, -0.063, 0, 1.055, 1],
+    swing: 0.33,
+  },
+]
+const extent = [0.87, 1.99, 0.96, 1.19, 1.02, 3.12]
+const gate = yardGate(false)
+const mix = (x: number, y: number, t: number) => x + (y - x) * t
+
+const axis = new Vector3(0, 0, 1)
+
+// Both the hoe and the reel guide the same free hand. Convert from world
+// space, then remove the reflection before extracting a rotation.
+function gripConstraint() {
+  const inverse = new Matrix4(),
+    mirror = new Matrix4().makeScale(-1, 1, 1)
+  const target = new Vector3(),
+    orientation = new Quaternion()
+  return (anchor: Object3D, socket: Object3D, root: Object3D, weight: number) => {
+    anchor.updateWorldMatrix(true, false)
+    root.updateWorldMatrix(true, false)
+    inverse.copy(root.matrixWorld).invert().multiply(anchor.matrixWorld).multiply(mirror)
+    target.setFromMatrixPosition(inverse)
+    orientation.setFromRotationMatrix(inverse).normalize()
+    socket.position.lerp(target, weight)
+    socket.quaternion.slerp(orientation, weight)
+  }
+}
+function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
+  const constrain = gripConstraint()
+  const root = new Group(),
+    socket = new Group()
+  const { arm, hand, sleeve } = model
+  root.scale.x = sign
+  root.add(arm, sleeve, socket)
+  socket.add(hand)
+  const shoulder = new Vector3(0.175, -0.215, 0.05)
+  const line = new Vector3(),
+    elbow = new Vector3()
+  const local = new Quaternion()
+  // Two-link IK with an outward elbow pole. The wrist is the forearm origin.
+  function solve(grip: number, support: number) {
+    arm.position
+      .copy(model.wrist)
+      .applyQuaternion(hand.quaternion)
+      .applyQuaternion(socket.quaternion)
+      .add(socket.position)
+    line.subVectors(arm.position, shoulder)
+    const d = Math.min(0.575, Math.max(0.04, line.length()))
+    line.normalize()
+    const along = (d * d + 0.305 ** 2 - 0.27 ** 2) / (2 * d)
+    elbow.set(1 - support * 0.43, -0.68 + grip * 0.91 - support * 0.87, 0.86)
+    elbow
+      .addScaledVector(line, -elbow.dot(line))
+      .setLength(Math.sqrt(Math.max(0, 0.305 ** 2 - along ** 2)))
+      .addScaledVector(line, along)
+      .add(shoulder)
+    arm.quaternion.setFromUnitVectors(axis, line.subVectors(elbow, arm.position).normalize())
+    sleeve.position.copy(elbow)
+    sleeve.quaternion.setFromUnitVectors(axis, line.subVectors(shoulder, elbow).normalize())
+    line.subVectors(elbow, arm.position).normalize()
+    local.multiplyQuaternions(socket.quaternion, hand.quaternion).invert()
+    line.applyQuaternion(local)
+    model.flex(local.setFromUnitVectors(axis, line))
+  }
+  function place(
+    stance: Stance,
+    motion: HandMotion,
+    camera: PerspectiveCamera,
+    level: Quaternion,
+    assist = 0,
+    anchor?: Object3D,
+  ) {
+    const main = stance.left ? sign === -1 : sign === 1
+    const rest = main ? stance.carry : idle
+    const use = main ? stance.action : reach
+    const holding = rest[7] === 1
+    // Harvest uses a free reach. Fishing uses the moving knob constraint below.
+    const action = main || stance.left ? motion.action : 0
+    const lower = motion.lower
+    const blend = (i: number) => mix(mix(rest[i]!, use[i]!, action), stowed[i]!, lower)
+    const weight = (main ? stance.swing : 1) * (1 - action * 0.85) * (1 - lower)
+    const swing = sign * motion.swing * weight
+    const dy = motion.idle + motion.nod + motion.lift
+    const tuck = motion.tuck * (1 - lower)
+    const hanging = holding && stance.hanging
+    const shaft = holding && (motion.slot === 1 || motion.slot === 5)
+    const tilt = hanging ? motion.pendulum * (1 - action) * (1 - lower) : swing * 0.13
+    const narrow = Math.max(0.77, Math.min(1, camera.aspect / 1.15))
+    const fov = Math.tan((camera.fov * Math.PI) / 360) / 0.7
+    const run = motion.run * weight
+    socket.position.set(
+      blend(0) * narrow + sign * motion.sway + swing * 0.016,
+      blend(1) * (1 + (fov - 1) * (holding ? 0.38 * (1 - lower) : 0)) +
+        dy +
+        Math.abs(swing) * 0.025 +
+        run * 0.06 -
+        tuck * 0.04,
+      blend(2) + tuck * 0.105 + swing * (0.112 + 0.045 * run) - run * 0.065,
+    )
+    socket.rotation.set(
+      blend(3) +
+        tilt -
+        (shaft ? lower * 1.84 : 0) +
+        (main ? motion.pitch * action : 0) -
+        (hanging ? 0 : tuck * 0.34) +
+        (holding ? 0 : run * 0.57),
+      blend(4) + (main ? motion.yaw * action : 0) - sign * motion.sway * 1.8,
+      blend(5) + swing * 0.045,
+      'YXZ',
+    )
+    if (!main && motion.slot === 3) socket.position.z += 0.26 * motion.action
+    const target = motion.pour.target
+    if (main && motion.slot === 3 && target) {
+      // Turn the top handle toward the committed bed. Account for the
+      // hand offset and player yaw without inheriting the camera pitch.
+      const dx = target.x - camera.position.x,
+        dz = target.z - camera.position.z
+      const yaw = root.parent!.rotation.y
+      const c = Math.cos(yaw),
+        s = Math.sin(yaw)
+      const aim = Math.atan2(socket.position.x - (c * dx - s * dz), socket.position.z - (s * dx + c * dz))
+      socket.rotation.y = mix(socket.rotation.y, Math.min(1.1, Math.max(-1.1, aim)), action)
+      socket.rotation.x -= motion.pour.tilt * 0.91
+    }
+    const hoe = motion.slot === 1
+    const strike = hoe ? motion.hoe.strike * action : 0
+    if (hoe && main && action > 0) {
+      // Pivot from the rear hand. The blade travels in one vertical plane.
+      const y = -0.506
+      const pitch = impactPitch(camera.position.y - land.level - 0.15 + y)
+      socket.position.x = mix(socket.position.x, 0.19, strike)
+      socket.position.y = mix(socket.position.y, y, strike)
+      socket.position.z = mix(socket.position.z, -0.311, strike)
+      socket.rotation.x = mix(socket.rotation.x, pitch, strike)
+      socket.rotation.y = mix(socket.rotation.y, 0.39, strike)
+      socket.rotation.z *= 1 - action
+    }
+    socket.quaternion.premultiply(level)
+    if (assist && anchor) {
+      const reach = Math.min(1, assist / 0.85)
+      constrain(anchor, socket, root, reach * reach * (3 - 2 * reach))
+    }
+    hand.rotation.y = mix(blend(6), hoe ? 1.12 : -1.92, assist)
+    const lean = hoe && !main ? assist * motion.hoe.strike : 0
+    shoulder.set(0.175, -0.215 - lean * 0.215, 0.05 - lean * 0.079)
+    if (!main && motion.slot === 3) shoulder.z += 0.15 * motion.action
+    model.curl(
+      assist
+        ? mix(0.18, 1, Math.max(0, (assist - 0.81) / 0.19))
+        : holding
+          ? 0.08 + 0.92 * motion.closing
+          : Math.min(0.82, blend(7) + motion.walk * 0.095 + run * 0.37 + 0.04 * swing + motion.idle * 4),
+      holding ? 1 : Math.min(1, assist / 0.64),
+      holding && motion.slot === 5 ? 1 : hoe && main ? action : 0,
+    )
+    solve(
+      holding ? 1 - lower : assist,
+      main && motion.slot === 3
+        ? -action * 0.16
+        : main && motion.slot === 5
+          ? action
+          : hoe
+            ? (main ? -0.17 : 0.46) * action
+            : assist,
+    )
+  }
+  return { root, socket, place, elbow, arm, hand, sleeve, shoulder }
+}
+
+function distance(camera: PerspectiveCamera, b: Body) {
+  const p = camera.position
+  const dx = Math.max(0, Math.abs(b.x - p.x) - b.w / 2)
+  const dz = Math.max(0, Math.abs(b.z - p.z) - b.d / 2)
+  if (dx > 2.9 || dz > 2.9) return Infinity
+  return Math.hypot(dx, dz, Math.max(0, p.y - land.level - b.h))
+}
+
+export function hands() {
+  const motion = new HandMotion(),
+    models = handModels()
+  const line = tackle(),
+    fishing = fishingRig(line)
+  const left = limb(models.left, -1),
+    right = limb(models.right, 1)
+  const blade = new Vector3()
+  const level = new Quaternion(),
+    pitchAxis = new Vector3(1, 0, 0)
+  const group = new Group(),
+    body = new Group()
+  group.add(body, line.effects)
+  body.add(left.root, right.root)
+  const tools: Object3D[] = [...implementsForHands(), line.grip]
+  const water = wateringRig(tools[2]!)
+  group.add(water.stream)
+  const basket = harvestBasket()
+  tools[3]!.add(basket.group)
+  const guide = new Object3D(),
+    edge = new Object3D()
+  guide.position.y = guideGrip
+  edge.position.set(0, hoeHead, -hoeEdge)
+  tools[0]!.add(guide, edge)
+  tools.forEach((tool, i) => (poses[i + 1]!.left ? left : right).socket.add(tool))
+
+  function update(
+    camera: PerspectiveCamera,
+    pose: Pose,
+    session: FarmSession,
+    slot: number,
+    dt: number,
+    breath: number,
+    steady: boolean,
+    landing: number,
+  ) {
+    let free = session.farm.unlocks.greenhouse ? Infinity : distance(camera, glassDoor)
+    if (!session.farm.herd.open) free = Math.min(free, distance(camera, gate))
+    for (const b of nearby(camera.position.x, camera.position.z)) {
+      if (b.kind !== 'plot') free = Math.min(free, distance(camera, b))
+    }
+    const ceiling = land.level + pose.surface.ceiling - camera.position.y
+    if (camera.rotation.x > 0.25) free = Math.min(free, ceiling)
+    const proximity = Math.min(1, Math.max(0, (0.9 - free) / 0.54))
+    motion.frame(
+      pose,
+      camera.rotation.y,
+      camera.rotation.x,
+      slot,
+      dt,
+      landing,
+      proximity,
+      steady,
+      session,
+      breath,
+    )
+    const shown = motion.slot
+    body.visible = session.fishing.phase !== 'Caught'
+    body.position.copy(camera.position)
+    // Observe the load from above when looking down. Only aim a raised
+    // implement with the eyes. Hanging loads remain vertical in world space.
+    const pitch = camera.rotation.x
+    const grounded = shown === 1 || shown === 3
+    const follow = poses[shown]!.left || grounded ? 0 : motion.action
+    const lean = Math.min(0, pitch + 0.73) * (1 - (grounded ? motion.action : follow))
+    // Let the player look around a pouring arm. Counter only the yaw
+    // necessary to keep the spout aimed at the accepted plot.
+    let yaw = camera.rotation.y
+    const bed = motion.pour.target
+    if (shown === 3 && bed) {
+      const bearing = Math.atan2(camera.position.x - bed.x, camera.position.z - bed.z)
+      yaw += Math.sin(bearing - yaw) * motion.action * 0.94
+    }
+    body.rotation.set(lean + pitch * follow, yaw, 0, 'YXZ')
+    level.setFromAxisAngle(pitchAxis, -lean)
+    // Fold before contact. Compress render depth about the eye inside the
+    // remaining clearance. Perspective keeps the silhouette and aim fixed.
+    let clearance = Math.min(free, camera.position.y - land.level - pose.lift, ceiling) - 0.025
+    right.place(poses[shown]!, motion, camera, level)
+    if (shown === 1) {
+      // Keep a long handle clear of the ground while lowering to swap.
+      blade
+        .copy(edge.position)
+        .applyQuaternion(right.socket.quaternion)
+        .add(right.socket.position)
+        .applyQuaternion(body.quaternion)
+      const drop = -blade.y
+      // A sign to the side of a plot shouldn't shorten an unobstructed
+      // stroke. Limit only obstacles within the swept handle and arm bounds.
+      clearance = extent[1]!
+      const p = camera.position
+      for (const b of nearby(p.x, p.z)) {
+        if (b.kind === 'plot') continue
+        if (
+          Math.abs(b.x - p.x - blade.x / 2) > b.w / 2 + Math.abs(blade.x) / 2 + 0.6 ||
+          Math.abs(b.z - p.z - blade.z / 2) > b.d / 2 + Math.abs(blade.z) / 2 + 0.6
+        )
+          continue
+        clearance = Math.min(clearance, distance(camera, b) - 0.025)
+      }
+      if (!session.farm.unlocks.greenhouse)
+        clearance = Math.min(clearance, distance(camera, glassDoor) - 0.025)
+      if (!session.farm.herd.open) clearance = Math.min(clearance, distance(camera, gate) - 0.025)
+      const floorLimit = drop > 0 ? (p.y - land.level - 0.13) / drop : 1
+      clearance = Math.min(clearance, extent[1]! * floorLimit)
+    }
+    body.scale.setScalar(Math.max(0.085, Math.min(1, clearance / extent[shown]!)))
+    for (let i = 0; i < tools.length; i++) {
+      const tool = tools[i]!
+      tool.visible = shown === i + 1
+    }
+    water.update(shown === 3 && slot === 3 && motion.pour.tilt > 0 ? motion.pour.target : undefined, dt)
+    basket.update(session.effect, session.time)
+    line.update(pose, session.fishing, slot, session.time, dt)
+    const assist =
+      fishing.approach(session.fishing.phase, dt, shown === 5) * Math.min(1, motion.action * 1.01)
+    left.place(
+      poses[shown]!,
+      motion,
+      camera,
+      level,
+      shown === 1 ? motion.hoe.guide : assist,
+      shown === 1 ? guide : fishing.knob,
+    )
+  }
+
+  // Read after update via getWorldPosition / matrixWorld. Visual sockets
+  // only. Nothing here selects a target or changes the simulation.
+  return {
+    group,
+    motion,
+    fishing,
+    water,
+    basket,
+    guide,
+    edge,
+    left,
+    right,
+    tools,
+    update,
+    ripple: line.ripple,
+    wake: line.wake,
+  }
+}

@@ -6,8 +6,8 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 |---|---|
 | P01–P12 | [Người chơi](PLAYER_EXPERIENCE.md), PA-01–04, PB-01–02, WORLD-01–04 |
 | F01–F14 | [Vườn](FARMING.md), FARM-01–07, PB-04 |
-| A01–A14 | [Đàn](ANIMALS.md), AN-01–06, PB-03/05 |
-| C01–C14 | [Cá](FISHING.md), FISH-01–05, PB-05 |
+| A01–A14 | [Đàn](ANIMALS.md), AN-01–06, PB-03, PB-05A |
+| C01–C14 | [Cá](FISHING.md), FISH-01–05, PB-05B |
 | I01–I14, H01–H16 | [Đời sống](LIFE_ECONOMY.md), LIFE-01–06, PB-03 |
 | W01–W13 | [Môi trường](TIME_WEATHER.md), ENV-01–07, PB-06, UX-05 |
 | U01–U09, S01–S10 | [Giao diện](UI_DESIGN_SYSTEM.md), [save và QA](ACCEPTANCE.md), UX-01–03/06, SAVE-01–05, QA-01–05 |

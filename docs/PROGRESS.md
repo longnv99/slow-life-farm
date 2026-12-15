@@ -8,8 +8,8 @@
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
-| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | Đã triển khai [PA-01](evidence/06A/PA-01/), [PA-02](evidence/06A/PA-02/), [tối ưu tải cảnh](evidence/06A/initial-load/README.md) và [PA-03](evidence/06A/PA-03/README.md). Còn độ trễ vuốt, khung dài và playtest. Chưa triển khai PA-04. |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | NOT STARTED | PB-01–06 sau 06A |
+| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | Đã triển khai [PA-01](evidence/06A/PA-01/), [PA-02](evidence/06A/PA-02/), [tối ưu tải cảnh](evidence/06A/initial-load/README.md) và [PA-03](evidence/06A/PA-03/README.md). Còn độ trễ vuốt, khung dài và playtest. [PA-04](evidence/06A/PA-04/README.md) đã có trong build, còn kiểm chứng. |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | NOT STARTED | PB-01–04, PB-05A, PB-05B, PB-06 sau 06A |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -18,6 +18,12 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06A · PA-04 · 15/12/2026 · PARTIAL
+
+Từ `d8cf5de` trên main. Đã dựng hai tay, tư thế nghỉ, mang và sử dụng, chuyển slot, khớp ngón và tay câu dùng chung. [So sánh 6 slot](evidence/06A/PA-04/compare.html) · [Kiểm chứng](evidence/06A/PA-04/README.md). [Cuốc hai tay](evidence/06A/PA-04/compare.html#hoe), [tưới theo đầu vòi](evidence/06A/PA-04/compare.html#water) và [giỏ tạm 60 + 20 giây](evidence/06A/PA-04/compare.html#harvest) chỉ đọc phản hồi hiện có. Tách tài liệu PB-05A và PB-05B. Dừng trước 06B.
+
+Bản `Lake-GJcCVuDV` chạy `test:plan` và `test:changed -- --task sub-phase --scope scene,camera,fishing`. Thay Lake.tsx nâng T2 lên T3. Kiểm tĩnh, bộ chọn 9/9, typecheck, lint, 196/196 unit, build và 75/75 Playwright đạt. Hai lần hái trong build cho 3 cà chua và 2 xà lách. Giỏ trống sau 80 giây chơi, dữ liệu túi còn đủ. FPS trung bình của ba lượt lấy trung vị 59,25 → 59,55. [Camera cảm ứng 60 Hz](evidence/06A/PA-04/metrics/touch60.json) ngoài T3 trượt với p95 48,6 ms, thử lại 52,0 ms. Còn khung dài, thiếu playtest thường/giảm và thiết bị thật. Chưa đóng 06A.
 
 ## Hạ tầng kiểm thử trước PA-04 · 15/12/2026
 
@@ -43,7 +49,7 @@ Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, ne
 - Mã trong `src/audio/farm.ts`, `src/config.ts`, `src/input/{browser,controls,input}.ts`, `src/persistence/settings.ts`, `src/render/Lake.tsx`, `src/world/interaction.ts`, `src/ui/{App.tsx,Controls.tsx,style.css}`. Test trong `tests/{unit/controls.test.ts,browser/controls.spec.ts,controls.mjs,turns.mjs}`. Cập nhật README, phase 06A, ACCEPTANCE, INTERACTION_MATRIX, PLAYER_EXPERIENCE, TECHNICAL, bốn hồ sơ sống, bằng chứng và PROJECT_HANDOVER.
 - Chromium bản đầu 10/10 và 45/45 qua hai lượt. Bản sửa hủy thao tác 21/22, Chrome/Edge 16/16 theo bộ lọc. Ca tưới trượt do lấy mẫu lúc đã đạt 100%. Sửa lịch lấy mẫu, thêm kiểm tra, chỉnh chỗ nút Dừng và nhãn ở 667×375 rồi chạy lại 12/12. Xem [log theo từng build](evidence/06A/PA-03/README.md).
 - Bản cuối `Lake-DsCKoUVp` sau chuẩn bị âm thanh, [11/11 Chromium](evidence/06A/PA-03/audio.txt) và [4/4 Chrome/Edge](evidence/06A/PA-03/desktop-last.txt) theo bộ lọc. [Đo riêng](evidence/06A/PA-03/latest/turns.json) còn 2/3 lần xoay đầu vượt 100 ms, 0/27 lần lặp vượt 100 ms.
-- Dừng sau PA-03. Chờ giao việc kiểm thiết bị thật, playtest và theo dõi khung dài. Chưa triển khai PA-04.
+- Dừng sau PA-03. Chờ giao việc kiểm thiết bị thật, playtest và theo dõi khung dài. [PA-04](evidence/06A/PA-04/README.md) đã có trong build, còn kiểm chứng.
 
 ## Tải cảnh ban đầu sau PA-02 · 15/12/2026
 

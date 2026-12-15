@@ -8,7 +8,7 @@
 |---|---|
 | INIT, WORLD, SAVE, QA, REL | Trang này và [QA](QUALITY_ASSURANCE.md) |
 | FARM, AN, FISH, LIFE, ENV, UX | [Vườn](FARMING.md), [đàn](ANIMALS.md), [cá](FISHING.md), [đời sống](LIFE_ECONOMY.md), [môi trường](TIME_WEATHER.md), [UX](UX_ART.md) |
-| PA-01–04, PB-01–06 | [06A](../phases/06a-player.md), [06B](../phases/06b-interaction.md), hành vi từng ID theo [ma trận](INTERACTION_MATRIX.md) |
+| PA-01–04, PB-01–04, PB-05A, PB-05B, PB-06 | [06A](../phases/06a-player.md), [06B](../phases/06b-interaction.md), hành vi từng ID theo [ma trận](INTERACTION_MATRIX.md) |
 | VA-00–09, UI-00–05, PF-00–05 | Định nghĩa duy nhất tại từng [file bước](ROADMAP.md), rà soát ở [09](../phases/09-visuals.md), [10](../phases/10-ux.md), [11](../phases/11-qa.md) |
 
 ## Tiêu chí xuyên suốt
@@ -28,7 +28,7 @@ Regression mỗi phase: typecheck/lint/unit/build, browser smoke, fishing FSM, f
 - 05-inventory: LIFE-01–02; SAVE-01–05.
 - 06-farm-depth: FARM-01–07, AN-01–04 và AN-06 toàn bộ loài.
 - 06A sau 06 — PA-01–04, gồm [PA-03a về WASD khi xoay](../phases/06a-player.md), WORLD-01–04, SAVE-01–05, FISH-01–05 và hồi quy chung.
-- 06B sau 06A — PB-01–06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05. Mẫu nhà và thời tiết ở đây không thay gate 07/08.
+- 06B sau 06A — PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05. Mẫu nhà và thời tiết ở đây không thay gate 07/08.
 - 07-homestead sau 06B — LIFE-03–06; không chặn lối.
 - 08-environment sau 07 — ENV-01–07; UX-05.
 - 09-visuals sau 08 — VA-00–09, UX-04 và UX-07, không placeholder cuối; regression pass.
