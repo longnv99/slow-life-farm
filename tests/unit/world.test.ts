@@ -60,12 +60,38 @@ function follow(start: Point, route: [number, number][]) {
   return distance / player.speed
 }
 
+// Steer with the same analog intent as a stick, without teleporting at waypoints.
+function walkRoute(route: [number, number][]) {
+  let p = homePose(), ticks = 0
+  const input = new Input()
+  for (const [x, z] of route) {
+    let remaining = Math.hypot(x - p.x, z - p.z)
+    for (let n = 0; remaining > 0.24 && n < 60 * 60; n++) {
+      input.stick((x - p.x) / remaining, (p.z - z) / remaining)
+      p = move(p, input.sample(), 1 / 60, 1)
+      if (!p.grounded || !walkable(p.x, p.z)) throw Error('Unsafe route at ' + p.x + ',' + p.z)
+      ticks++
+      remaining = Math.hypot(x - p.x, z - p.z)
+    }
+    expect(remaining, 'blocked near ' + x + ',' + z).toBeLessThanOrEqual(0.24)
+  }
+  input.stick(0, 0)
+  for (let i = 0; i < 12; i++) p = move(p, input.sample(), 1 / 60, 1)
+  const [x, z] = route.at(-1)!
+  expect(Math.hypot(x - p.x, z - p.z)).toBeLessThan(0.25)
+  expect([p.vx, p.vz]).toEqual([0, 0])
+  return (ticks + 12) / 60
+}
+
 describe('walking from the porch', () => {
   for (const site of sites.slice(1))
     it(site.name + ' in less than a minute', () => {
       const seconds = follow(homePose(), routes[site.name]!)
       console.log(site.name, seconds.toFixed(2), 's')
       expect(seconds).toBeLessThan(60)
+      const actual = walkRoute(routes[site.name]!)
+      console.log('PA-01', site.name, actual.toFixed(2), 's')
+      expect(actual).toBeLessThan(60)
     })
   it('keeps the center of each marked path open', () => {
     for (const path of paths) {
@@ -77,6 +103,8 @@ describe('walking from the porch', () => {
   it('allows a full circuit of the shoreline in both directions', () => {
     follow(homePose(), trail)
     follow(homePose(), [...trail].reverse())
+    walkRoute(trail)
+    walkRoute([...trail].reverse())
   })
   it('leaves a continuous casting corridor 3 to 25 m from the pier', () => {
     for (let distance = 3; distance <= 25; distance += 0.1) {

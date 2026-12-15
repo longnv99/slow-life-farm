@@ -10,8 +10,15 @@ it('normalizes diagonals equally for keys and stick', () => {
   keys.key('KeyD', true)
   touch.stick(1, 1)
   expect(keys.sample()).toEqual(touch.sample())
-  const next = move(homePose(), keys.sample(), 1 / 60, 1)
-  expect(Math.hypot(next.x, next.z)).toBeCloseTo(player.speed / 60)
+  let pose = homePose()
+  for (let tick = 1; tick <= 13; tick++) {
+    const next = move(pose, keys.sample(), 1 / 60, 1)
+    expect(next).toEqual(move(pose, touch.sample(), 1 / 60, 1))
+    const distance = Math.hypot(next.x - pose.x, next.z - pose.z)
+    expect(distance).toBeCloseTo(Math.min(tick * player.acceleration / 60, player.speed) / 60, 9)
+    if (tick >= 12) expect(distance).toBeCloseTo(player.speed / 60, 9)
+    pose = next
+  }
   keys.key('KeyD', false)
   expect(keys.sample().right).toBe(0)
 })

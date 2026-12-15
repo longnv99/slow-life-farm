@@ -1,4 +1,10 @@
 # Asset manifest
+
+## 06A · PA-01 · 15/12/2026
+
+Không thêm tài nguyên runtime, dependency, license hay nguồn ngoài. Các trường chất liệu và độ ướt trong [ground.ts](../src/world/ground.ts) là dữ liệu tiếp xúc. Dốc, bậc và đá ướt dùng fixture số. Chưa có âm bước hoặc rig mới. [Clip, ảnh bến và số đo](evidence/06A/PA-01/) do Playwright ghi cục bộ từ dist của dự án, chỉ dùng cho QA, ngoài gói phát hành.
+
+## Phase 00
 Phase 00 dùng tài nguyên tạo trực tiếp từ mã dự án. Không tải model, font, ảnh hoặc âm thanh bên ngoài. Kích thước dưới đây là kích thước texture khi tạo, chỉ favicon có tệp tải độc lập.
 | ID | Path | Source URL | Author | License | Attribution | Size | LOD | Status |
 |---|---|---|---|---|---|---|---|---|

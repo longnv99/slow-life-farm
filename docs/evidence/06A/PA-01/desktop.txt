@@ -1,0 +1,20 @@
+Running 12 tests using 1 worker
+
+  ok  1 [chrome] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (41.3s)
+  ok  2 [chrome] › ..\..\tests\browser\farm.spec.ts:161:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (38.1s)
+158.0.8127.108 98 1 7
+  ok  3 [chrome] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (22.7s)
+chrome 158.0.8127.108 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok  4 [chrome] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (17.8s)
+  ok  5 [chrome] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (21.1s)
+  ok  6 [chrome] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (15.1s)
+  ok  7 [edge] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (34.6s)
+  ok  8 [edge] › ..\..\tests\browser\farm.spec.ts:161:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (28.1s)
+159.0.4402.55 98 1 7
+  ok  9 [edge] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (23.9s)
+edge 159.0.4402.55 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok 10 [edge] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (10.1s)
+  ok 11 [edge] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (15.4s)
+  ok 12 [edge] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (9.7s)
+
+  12 passed (4.8m)

@@ -138,10 +138,61 @@ for (const touch of [false, true]) {
       const saved = (await snapshot(page))!
       await page.waitForTimeout(1350)
       expect(await snapshot(page)).toEqual(saved)
+      // K11-01: distinguish an existing save from the first new write. Keep the
+      // original 10 s check measured from canvas visibility, including scene startup.
+      await page.addInitScript(() => {
+        const report = (event: string) => console.log('reload', event, Math.round(performance.now()))
+        const canvas = new MutationObserver(() => {
+          if (!document.querySelector('canvas')) return
+          canvas.disconnect()
+          report('canvas attached')
+          void navigator.locks?.query().then(locks => report('held ' + locks.held?.map(l => l.name)))
+        })
+        canvas.observe(document, { childList: true, subtree: true })
+        const firstFrame = () => {
+          if ((window as Window & { draws?: number }).draws) report('first rendered frame')
+          else requestAnimationFrame(firstFrame)
+        }
+        requestAnimationFrame(firstFrame)
+        const put = IDBObjectStore.prototype.put
+        IDBObjectStore.prototype.put = function (...args) {
+          if (args[1] === 'current') {
+            report('write current')
+            this.transaction.addEventListener('complete', () => report('commit'))
+            IDBObjectStore.prototype.put = put
+          }
+          return put.apply(this, args)
+        }
+      })
+      page.on('console', msg => {
+        if (msg.text().startsWith('reload') || msg.text().includes('dropped')) console.log(msg.text())
+      })
       await page.reload()
       await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
-      await expect.poll(async () => (await snapshot(page))!.revision).toBeGreaterThan(saved.revision)
-      const loaded = (await snapshot(page))!.data
+      let first = true
+      await expect.poll(async () => {
+        const read = (await snapshot(page))!
+        if (first) {
+          first = false
+          const { herd, inventory } = read.data
+          console.log('reload first read', saved.revision, read.revision, read.data.activeSeconds,
+            inventory.egg, herd.animals.map(a => [a.name, a.bond, a.hunger, a.thirst, a.collected, a.produced]))
+          expect(inventory).toEqual(saved.data.inventory)
+          expect(herd.animals.map(a => a.name)).toEqual(['Bơ', 'Mơ', 'Mè'])
+          expect(herd.animals[2]).toMatchObject({ bond: 5, collected: 1, produced: 1 })
+          expect(herd.animals[2]!.hunger).toBeGreaterThan(98)
+        }
+        return read.revision
+      }).toBeGreaterThan(saved.revision).catch(async error => {
+        // A late commit is diagnostic only. Always rethrow the original failure.
+        await page.waitForTimeout(3000)
+        const late = await snapshot(page)
+        console.log('reload after timeout', late?.revision, late?.data.activeSeconds, late?.data.inventory.egg)
+        throw error
+      })
+      const current = (await snapshot(page))!
+      const loaded = current.data
+      console.log('reload current', current.revision, loaded.activeSeconds, loaded.inventory.egg)
       expect(loaded.inventory.egg).toBe(2)
       expect(loaded.herd.animals.map((a) => a.name)).toEqual(['Bơ', 'Mơ', 'Mè'])
       expect(loaded.herd.animals[2]).toMatchObject({ bond: 5, collected: 1, produced: 1 })

@@ -31,6 +31,7 @@ export const movementKeys = [
 ]
 
 export class Input {
+  stopMotion = false
   canPour = false
   rod = false
   interrupted = false
@@ -108,6 +109,7 @@ export class Input {
   }
 
   clear() {
+    this.stopMotion = true
     this.holds.clear()
     this.canPour = false
     this.commands.length = 0

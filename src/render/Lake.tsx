@@ -13,7 +13,7 @@ import {
 } from 'three'
 import { preview } from '../config'
 import { FixedLoop } from '../core/loop'
-import { homePose, move } from '../core/preview'
+import { homePose, move, stop } from '../core/preview'
 import type { Input } from '../input/input'
 import { glassDoor, land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
@@ -118,6 +118,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
   useEffect(() => {
     skip.current = true
     if (paused) {
+      previous.current = pose.current = stop(pose.current)
       session.fishing.interrupt()
       interaction.interrupt()
     }
@@ -134,6 +135,10 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
         interaction.interrupt()
       }
       const frame = input.sample()
+      if (input.stopMotion) {
+        previous.current = pose.current = stop(pose.current)
+        input.stopMotion = false
+      }
       if (line.locked) {
         frame.right = frame.forward = 0
         frame.jump = false
@@ -162,6 +167,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
       session.step(seconds, pulse, 'normal', pose.current)
       interaction.update(pose.current, frame.command, seconds, input.holding)
       if (before !== line.phase) {
+        if (line.locked) pose.current = stop(pose.current)
         hudTime.current = 0
         if (line.phase !== 'Idle' && line.phase !== 'Charging') sound.play(line.phase)
         if (line.phase === 'Bite' && low && !steady) navigator.vibrate?.(55)
@@ -188,7 +194,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
       warned.current = true
     }
     // A stationary camera must keep its exact pose at every interpolation fraction.
-    const interpolate = (key: keyof typeof pose.current) => {
+    const interpolate = (key: 'x' | 'z' | 'lift' | 'yaw' | 'pitch') => {
       const from = previous.current[key]
       return from + (pose.current[key] - from) * alpha
     }

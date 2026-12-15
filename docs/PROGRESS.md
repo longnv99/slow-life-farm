@@ -8,7 +8,7 @@
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
-| [06A · Player Movement & Game Feel](../phases/06a-player.md) | NOT STARTED | PA-01–04 sau khi được giao |
+| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01 đã triển khai, K11-01 còn mở. [Bằng chứng](evidence/06A/PA-01/). Chưa triển khai PA-02–04. |
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | NOT STARTED | PB-01–06 sau 06A |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
@@ -18,6 +18,30 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06A · PA-01 Realistic Player Movement · 15/12/2026
+
+**PARTIAL** trên `main` từ `a9f7402` sạch. 06 DONE theo hồ sơ lịch sử, hồi quy hiện tại còn K11-01. Không đổi dependency, schema, tick, balance farm, FSM hoặc góc camera. [Quyết định D46–48](DECISIONS.md), [giới hạn](KNOWN_ISSUES.md), [ảnh, clip, số đo](evidence/06A/PA-01/).
+
+| AC và tương tác | Kết quả | Minh chứng |
+|---|---|---|
+| PA-01 · P01–03 | PASS mô phỏng | Trước sửa, 30 tick tiến, 30 lùi, 36 nghỉ bằng Input và move. Vận tốc Z từ −2,65 sang +2,65 m/s ở tick 31, về 0 ở tick 61. Sau sửa đạt tốc độ đi ở tick 12, dừng sau 10 tick (166,67 ms, 0,19875 m). 10 chu kỳ không trôi trong 60 tick nghỉ. Kiểm tra joystick một nửa, chéo, chạy → đi, quay 180°. |
+| PA-01 · P01–06 | PASS mô phỏng | [Replay 10 giây](../tests/unit/movement.test.ts) ở 30/60/90/144 FPS, 600 tick mỗi lượt, không bỏ bước. Cùng pose và danh sách tiếp xúc, sai lệch 0 m và 0°, giới hạn 0,05 m và 0,5°. XZ cuối (1,31096, −4,95435), 19,60698 m có nền, 15 bước, 2 đáp. Spike 250 ms chạy 5 tick, bỏ 10. |
+| PA-01 · P04–06 | PASS fixture | Bậc 0,179/0,180/0,181 m, dốc 24,9/25/25,1°, trượt ngang và chéo, kiểm trần, rơi 0,25 m, nhảy sát bến, chặn cổng, không cộng bước trên không hoặc khi bị chặn. Mặt thế giới vẫn phẳng. |
+| WORLD-01, phần tuyến WORLD-03 | PASS | [Test](../tests/unit/world.test.ts) giữ các ca hình học và thêm điều khiển qua Input → move, không đặt lại vị trí giữa các chặng. Đi hai chiều quanh hồ. Thời gian mô phỏng tới nhà 2,47 s, bến 6,62 s, vườn 9,33 s, kính 14,62 s, sân 16,90 s, kho 12,37 s, quầy 6,47 s, đồng 19,98 s, ghế 38,57 s. Chưa tính thời gian người chơi tìm đường. |
+| WORLD-02–04, FISH-01–05, SAVE-01–05, farm clock | PASS tự động trong phạm vi | [Chromium](evidence/06A/PA-01/chromium.txt) scene 14/14, depth 7/7, farm 10/10, câu 5/5, inventory 8/8. Xà lách ở 4× chín sau 100,088 s. Có kiểm khóa di chuyển và nhảy khi câu, pending, đa thẻ, backup, thay thế, focus, context, 6 viewport và ba ngón giả lập. |
+| AN-06 · K11-01 | FAIL hồi quy touch | Animals 2/3. [Trước](evidence/06A/PA-01/base.txt) và [sau](evidence/06A/PA-01/chromium.txt) đều có một lần chờ revision quá 10 giây. Giữ riêng kết quả Phase 06 lịch sử. |
+
+### Kiểm tra và phạm vi
+
+- Windows, Node 22.14.0, npm 11.6.4. Trước sửa `npm run typecheck`, `npm run lint`, `npm test` (136/136), `npm run build`, `git diff --check` đều exit 0. Chromium lọc `-g "chicken care"` exit 1, desktop qua, touch giả lập 38 → 38 trong 10 s. Bản build cũ giữ riêng để đối chiếu.
+- Sau sửa, cùng năm lệnh exit 0, Vitest 151/151 trong 12 file. Đã sửa sai khác −0 ở vận tốc khi nghỉ và lỗi kiểu của log tiếp xúc, ma trận test. Build `Lake-DhPs4UiX.js` 989,98 kB / 271,39 kB gzip so với `Lake-DdxQUiG7.js` 988,90 / 270,91. Vẫn cảnh báo chunk >500 kB.
+- Trong thư mục riêng `test-results/pa-*`, chạy `../../node_modules/.bin/playwright.cmd test --config=../../playwright.config.ts --output=run --reporter=list --project=chromium`, exit 1, 46/47 ca hiện hữu trong 26,4 phút. Không bỏ test, không đổi thời hạn hoặc điều kiện tăng revision.
+- [Lượt riêng](evidence/06A/PA-01/extra.txt) thêm `-g "PA-01|chicken care"`, exit 1. PA-01 P01/P02/P04/P07 qua 2/2 bằng bàn phím (có Shift) và stick giả lập, kiểm bến, dừng, nhảy, đáp, reset và ngắt khi đang đi. Chạy touch thuộc PA-03. Hai ca K11-01 trượt. Đọc sau lỗi thấy revision tăng và đủ trứng, xem [timeline](KNOWN_ISSUES.md).
+- [Desktop](evidence/06A/PA-01/desktop.txt) thay project bằng `--project=chrome --project=edge`, exit 0, 12/12 trong 4,8 phút. Mỗi trình duyệt chạy 6 ca theo bộ lọc của dự án.
+- [So hiệu năng và clip](evidence/06A/PA-01/README.md) bằng `node tests/movement.mjs pa-control test-results/pa-original` và `node tests/movement.mjs pa-after`, exit 0. Trung vị ba lượt 60 s của FPS trung bình 58,44 → 59,49, p95 16,8 → 16,8 ms, đỉnh draw 87 → 87. Phản chiếu tăng 9,6% số frame do còn di chuyển khi hãm. Vẫn có khoảng >100 ms. Không kết luận đạt ngân sách toàn game.
+- Nguồn thay đổi gồm `src/core/preview.ts`, `src/world/{layout,navigation,ground}.ts`, `src/input/{browser,input}.ts`, `src/render/Lake.tsx`, `src/fishing/cast.ts`. Test trong `tests/unit/{movement,input,world}.test.ts`, `tests/browser/{support,animals.spec,movement.spec}.ts`, `tests/movement.mjs`. Kiểm tra tốc độ tối đa sau tăng tốc và so từng tick chéo. Helper browser nhả sớm theo quãng hãm và đọc ma trận WebGL đến khi đứng yên, giữ đích và kỳ vọng nghiệp vụ. Hồ sơ gồm PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST, PROJECT_HANDOVER và thư mục bằng chứng mới.
+- Chưa có người chơi đánh giá độ trượt, mỏi hay chóng mặt. Android/iOS thật, độ trễ vật lý, nghe duyệt, QA-01 và stress dài UNVERIFIED. Dừng sau PA-01, chờ giao xử lý phần còn mở. Chưa làm PA-02.
 
 ## Development Kit 1.1 · kiểm toán tài liệu · 15/12/2026
 

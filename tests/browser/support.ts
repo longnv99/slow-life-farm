@@ -3,6 +3,8 @@ import type { Snapshot } from '../../src/persistence/save'
 import { worldVersion } from '../../src/persistence/world'
 import type { Farm } from '../../src/farm/farm'
 import { storage } from '../../src/config'
+import { player } from '../../src/world/layout'
+import { timing } from '../../src/config'
 type Fixture = Omit<Farm, 'unlocks' | 'herd' | 'journal' | 'pendingCatch' | 'money' | 'storage'>
 export async function snapshot(page: Page, write?: Fixture, key = 'current') {
   return page.evaluate(
@@ -29,6 +31,10 @@ export async function snapshot(page: Page, write?: Fixture, key = 'current') {
 }
 
 export async function open(page: Page, fixture?: Fixture) {
+  await page.addInitScript(() => {
+    for (const event of ['keydown', 'keyup'] as const)
+      window.addEventListener(event, e => Object.assign(window, { sprint: e.shiftKey }))
+  })
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => {
@@ -58,6 +64,14 @@ export async function open(page: Page, fixture?: Fixture) {
 
 // Follow the normal path using WASD. Read the eye position from the live view matrix.
 export async function walk(page: Page, key: 'a' | 'd' | 'w' | 's', target: number, touch = false) {
+  // Release early by the controller's coasting distance, then verify rest in the live view.
+  const running = await page.evaluate(() => (window as Window & { sprint?: boolean }).sprint)
+  let coast = 0
+  let speed = running ? player.run : player.speed
+  while (speed > 0) {
+    speed = Math.max(0, speed - (speed > player.speed ? player.runBraking : player.braking) / timing.hz)
+    coast += speed / timing.hz
+  }
   const cdp = touch ? await page.context().newCDPSession(page) : null
   if (cdp) {
     const box = (await page.locator('.stick').boundingBox())!
@@ -82,7 +96,7 @@ export async function walk(page: Page, key: 'a' | 'd' | 'w' | 's', target: numbe
               ? view.m43 <= target
               : view.m43 >= target
       },
-      { key, target },
+      { key, target: target + (key === 'a' || key === 'w' ? coast : -coast) },
       { timeout: 12000 },
     )
   } finally {
@@ -91,6 +105,23 @@ export async function walk(page: Page, key: 'a' | 'd' | 'w' | 's', target: numbe
       await cdp.detach()
     } else await page.keyboard.up(key)
   }
+  await page.evaluate(async () => {
+    const gl = document.querySelector('canvas')!.getContext('webgl2')!
+    let last = '', stable = 0
+    for (let i = 0; i < 120; i++) {
+      await new Promise(requestAnimationFrame)
+      const program = gl.getParameter(gl.CURRENT_PROGRAM)
+      const loc = gl.getUniformLocation(program, 'viewMatrix')
+      const m = loc ? gl.getUniform(program, loc) : (window as Window & { view?: number[] }).view
+      if (!m) continue
+      const eye = new DOMMatrix(m).inverse()
+      const point = eye.m41 + ',' + eye.m43
+      stable = point === last ? stable + 1 : 0
+      if (stable >= 3) return
+      last = point
+    }
+    throw Error('Camera did not settle after releasing movement')
+  })
 }
 
 export function trackScene(page: Page) {

@@ -1,17 +1,18 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 15/12/2026
 
-**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã có thể đi lại, trồng cây, chăm đàn, câu cá, mua bán và lưu tiến trình. **Hồi quy hiện tại PARTIAL** vì hai ca chăm gà hết thời gian chờ sau reload. Chưa xác định nguyên nhân. Chưa có phase lập trình nào đang thực hiện.
+**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai chuyển động PA-01 trong 06A. **06A PARTIAL**. K11-01 tái hiện trên touch giả lập. Xem [lượt PA-01](docs/PROGRESS.md) và [hồ sơ kiểm thử](docs/evidence/06A/PA-01/). Dừng trước PA-02.
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
-| Mã đang đánh giá | Nhánh `main`, mốc mã game `6cbf4ab`, package `0.0.1`, world schema v5. |
+| Mã đang đánh giá | Nhánh `main`, PA-01 trong cây làm việc trên `a9f7402`, package `0.0.1`, world schema v5. |
 | Tài liệu | Kit v1.1 và tệp bàn giao được bổ sung sau mốc `6cbf4ab`. Nếu checkout riêng mốc đó, bạn sẽ thấy bộ tài liệu cũ. |
-| Kết quả gần nhất | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
-| Việc nên giao đầu tiên | Điều tra K11-01 trên baseline độc lập. Phase tiếp theo của roadmap là 06A, bắt đầu bằng PA-01 khi được giao. |
+| Kết quả kiểm toán trước PA-01 | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
+| PA-01 · Lake-DhPs4UiX | Typecheck, lint, build và 151/151 unit qua. 46/47 Chromium và 2/2 ca di chuyển mới qua. Chạy lại riêng K11-01 trượt 2/2. Xem [số đo, ảnh và clip](docs/evidence/06A/PA-01/README.md). |
+| Việc còn mở | Xử lý K11-01 và kiểm lại gate PA-01. Cần playtest người thật trên thiết bị đích. Chờ giao việc tiếp. |
 | Mục đích tệp | Dùng độc lập để review kiến trúc, lộ trình và chất lượng, hoặc soạn prompt. Các liên kết tương đối dẫn tới mã, đặc tả và bằng chứng khi mở trong repo. |
 
-**Cách đọc trạng thái** — DONE thuộc phạm vi nghiệm thu tại thời điểm đóng phase. PASS/FAIL thuộc một phép thử trên một build cụ thể. UNVERIFIED là thiếu bằng chứng. NOT STARTED là chưa triển khai phạm vi mới. Các con số ở mục 11–12 là tiêu chí hoặc thông số dự kiến. Mục 13 ghi kết quả thực đã lưu. Lần cập nhật tài liệu này không chạy lại game.
+**Cách đọc trạng thái** — DONE thuộc phạm vi nghiệm thu tại thời điểm đóng phase. PASS/FAIL thuộc một phép thử trên một build cụ thể. UNVERIFIED là thiếu bằng chứng. NOT STARTED là chưa triển khai phạm vi mới. Các con số ở mục 11–12 là tiêu chí hoặc thông số dự kiến. Mục 13 ghi mốc kiểm toán trước PA-01.
 
 ## 1. Sản phẩm và tầm nhìn
 
@@ -65,7 +66,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 | [05 · Inventory](phases/05-inventory.md) | Túi, kho, quầy, phục hồi và đa thẻ | 15/12 · LIFE-01–02, SAVE-01–05, 99 unit |
 | [06 · Farm Expansion](phases/06-farm-depth.md) | 8 cây, đất mở rộng, nhà kính, đủ 5 loài nuôi. Mốc alpha | 15/12 · FARM-01–07, AN-01–04, AN-06, 136 unit, 24 ca Chromium qua nhiều lượt |
 
-**Đang thực hiện** — Không có phase code đang mở. K11-01 là issue đang mở sau audit. **Chưa bắt đầu** — 06A, 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11. Việc đã có một số cây và loài trong mục tiêu beta không đồng nghĩa đã qua gate beta.
+**Đang thực hiện** — 06A đã có PA-01. [D46–48](docs/DECISIONS.md) ghi cấu hình và hợp đồng tiếp xúc. **Chưa bắt đầu** — PA-02–04, 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
 
 ## 5. Gameplay đã triển khai và mức hoàn thiện
 
@@ -87,7 +88,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 |---|---|---|
 | Đồ họa | [Vườn](docs/evidence/06/garden.png) đọc rõ luống và giống. [Kính](docs/evidence/06/interior.png) có khung mái, lối gỗ và van. [Bò](docs/evidence/06/cow.png) có hình dáng và mảng lông dễ nhận. | Lá phẳng, quả lặp, chân và thân còn lộ khối, hàng thông ít biến thiên. Cần xem chuyển trọng lượng, bóng tiếp xúc và chuyển LOD trong clip. Chưa duyệt art cuối. |
 | Gameplay | Các vòng trồng, nuôi, câu, bán, tái đầu tư và lưu đã liên kết. Hủy và đầy túi có đường xử lý. | Độ sâu sinh hoạt và động lực chơi nhiều phiên chưa được kiểm chứng. Chưa đủ dữ liệu để đổi balance. |
-| Player Movement | [move](src/core/preview.ts) lấy hướng theo yaw, tốc độ đi 2,65 m/s, chạy 4,8 m/s, mắt 1,65 m, FOV 70°, pitch ±1,42 rad. Có nhảy, trọng lực, trượt theo trục và nội suy. | Tốc độ ngang đổi tức thì, thiếu gia tốc, nhịp chân, dốc/bậc và camera xử lý trần riêng. Một mức độ nhạy chung, chưa có chạy touch tương đương Shift. |
+| Player Movement | [move](src/core/preview.ts) lấy hướng theo yaw, đi 2,65 m/s, chạy 4,8 m/s, mắt 1,65 m, FOV 70°, pitch ±1,42 rad. Tăng tốc trong 12 tick khi đi, hãm 10 tick. Có bước theo quãng đường sau va chạm, nền, trọng lực, va trần, tiếp đất và trượt. | Dốc/bậc mới ở fixture. Chưa có xử lý camera riêng, âm bước, tay hoặc chạy touch tương đương Shift. |
 | World Interaction | [Navigation](src/world/navigation.ts) dùng lưới 5 m, bán kính 0,32 m, bước con ≤6 cm. Ray trung tâm xét hộp gần nhất và che khuất trong tầm 2,5 m. Đã có giữ tưới, chăm, thu và câu. | HUD, viền và lệnh còn có thể truy vấn đích riêng. Dễ lệch khi mục tiêu di động. Thiếu tay dùng chung, dung sai ngắm và mốc tiếp xúc. Ảnh vuốt gà/xén len trong audit chủ yếu cho thấy phản hồi HUD. |
 | UI/UX | Có dialog, focus-visible, safe area, thông báo ghi, [giá và tồn](docs/evidence/05/touch-shop.png), [chọn giống](docs/evidence/06/compact-seeds.png), [chỉ báo căng dây](docs/evidence/04/touch-fight.png). | Bảng hạt sát joystick và hotbar ở màn nhỏ. Sổ còn tách, thiếu menu chính, tutorial và trợ năng toàn cục. Chưa có kết luận về tỷ lệ bấm nhầm trên máy thật. |
 | Âm và phản hồi | Âm tổng hợp sau gesture, có mute, pan và suy giảm theo vị trí đàn. Hình tay cầm cần và dây đã có. | Cần nhịp bước theo vật liệu, âm trong/ngoài nhà, chuyển cảnh mượt, nghe thử và thử rung trên phần cứng. |
@@ -95,6 +96,8 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 ## 7. Hạn chế, technical debt và known issues
 
 ### K11-01 · OPEN · ưu tiên cao
+
+**Cập nhật PA-01** — Lượt đầy đủ 46/47, touch giả lập trượt. Chạy lại riêng trượt cả desktop và touch. Ở hai lượt chẩn đoán, bản ghi mới hoàn tất sau 12,238 s và 10,751 s tính từ điều hướng. Đọc muộn thấy activeSeconds và revision tăng, còn hai trứng. Không kết luận mất save. Giữ hạn 10 s từ canvas visible. [Timeline và giới hạn](docs/KNOWN_ISSUES.md). Phần sau là quan sát trước khi triển khai.
 
 [Ca chăm gà](tests/browser/animals.spec.ts) dừng ở dòng 143 khi chờ revision sau reload tăng trong 10 giây. Lượt đầy đủ ghi desktop 39 → 39, touch giả lập 36 → 36. Chạy riêng vẫn trượt cả hai, lần lượt 39 → 39 và 38 → 38. Kiểm tra trước reload đã thấy hai trứng và việc dọn chuồng. Các assertion nội dung sau điểm chờ chưa chạy.
 
@@ -115,7 +118,7 @@ Nợ kiến trúc tập trung tại `Lake` đang điều phối simulation, khó
 
 ## 8. Quyết định kỹ thuật cần giữ
 
-[DECISIONS](docs/DECISIONS.md) lưu diễn biến D01–D45. Khi viết prompt, phân biệt hành vi hiện tại với hướng thiết kế đã chọn.
+[DECISIONS](docs/DECISIONS.md) lưu diễn biến D01–D48. Khi viết prompt, phân biệt hành vi hiện tại với hướng thiết kế đã chọn.
 
 - **D06, D08, D12–15.** Dự án greenfield, không nhập source hay save Fishing Retreat. Giữ hệ mét trên mặt XZ, pose và input dùng chung, gameplay TypeScript tách renderer. Mặc định dùng collision đơn giản và stack hiện có.
 - **D16–25, D35–39.** Giữ luật tăng trưởng, sản lượng, nhu cầu và các ID ổn định qua mở rộng. Đặt thông số trong config. Thay mesh, khoảng cách vẽ hay clip không được đổi tick sản xuất.
@@ -142,7 +145,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 
 **Kế hoạch** — 06A → 06B → 07 → 08 → 09 → 10 (beta) → 11 (ứng viên phát hành) → 12. Mỗi bước cần gate trước. Đóng hết bước con vẫn phải kiểm gate tích hợp của phase cha.
 
-| Phase chưa triển khai | Sau | Mục tiêu | Gate cấp phase |
+| Phase chưa đóng | Sau | Mục tiêu | Gate cấp phase |
 |---|---|---|---|
 | [06A · Player Movement & Game Feel](phases/06a-player.md) | 06 | Ổn định pose, camera, điều khiển và tay | PA-01–04, WORLD-01–04, FISH-01–05, SAVE-01–05 |
 | [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
@@ -157,7 +160,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 
 ## 11. Phạm vi và Acceptance Criteria của các bước kế tiếp
 
-Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. **Tất cả còn ở trạng thái kế hoạch.**
+Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. PA-01 đã triển khai, các phần sau còn ở trạng thái kế hoạch.
 
 ### 06A · Chuyển động, camera và tay
 
@@ -314,7 +317,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 ## 15. Thứ tự đề xuất và cách soạn prompt tiếp theo
 
 1. **Review baseline và điều tra K11-01 trong một nhiệm vụ riêng khi được giao.** Dùng profile sạch, tái hiện hai loại input. Ghi mốc canvas, session ready, frame đầu, tick đầu, `activeSeconds`, writer lock, revision và commit kế tiếp. Đọc tên, needs, bond, sản phẩm, trứng và túi hai phía reload độc lập với việc chờ revision. Phân biệt khởi tạo chậm, lỗi mô phỏng, lỗi ghi và chi phí đọc test. Không nới timeout để đạt PASS.
-2. **Sau khi phân loại, xử lý và kiểm lại hồi quy**, lấy mốc mới trên cùng máy rồi giao riêng PA-01. Giữ phần camera PA-02, input PA-03, tay PA-04 và 06B ngoài phạm vi lần này. Khi đổi quãng đường, so lại tuyến qua input thực, fishing và save.
+2. **Sau khi xử lý, kiểm lại hồi quy** trên cùng máy với PA-01. Giữ nguyên kỳ vọng cuối khi so tuyến qua input thực, fishing và save. Chỉ chuyển sang việc tiếp theo khi được chủ dự án giao.
 3. **Tiếp tục theo dependency ở mục 10–11.** Chốt tay và đích trước nội thất, migration trước bếp, vùng mái trước thời tiết, mẫu hình trước sản xuất hàng loạt, luồng đầy đủ trước chỉnh UI, profiling trước tối ưu. Mỗi lượt dừng sau phần được giao.
 
 ### Tài liệu tối thiểu cho AI có repository
@@ -325,7 +328,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 
 > Dựa trên PROJECT_HANDOVER.md tại mốc 6cbf4ab, review ranh giới giữa Lake, FixedLoop, Input, Interaction, FarmSession và persistence trước 06A. Xếp phát hiện theo ảnh hưởng tới dữ liệu, điều khiển và performance. Với mỗi phát hiện, dẫn bằng chứng, nêu điều chưa biết, phép thử phân biệt giả thuyết và phase chịu trách nhiệm. Kiểm nguy cơ ảnh hưởng K11-01, D40 và FISH. Chỉ phân tích, không sửa tệp hoặc chạy phase.
 
-### Mẫu giao PA-01 khi đã được phép
+### Mẫu giao PA-01 đã dùng làm mốc
 
 > Chỉ thực hiện PA-01 của Phase 06A trên baseline đã xác minh. Đọc tiến độ, 06A, Player Experience, Technical và QA. Ghi tình trạng K11-01, lấy baseline đi–dừng trước khi sửa. Giữ input chung và tách pose gameplay khỏi renderer. Triển khai vận tốc, hãm, grounded, dốc/bậc mẫu, nhảy/đáp và trượt theo config. Đối chiếu replay, 10 lần dừng, tuyến WORLD, mép bến và giới hạn ở mục 11. Đo trước/sau, hồi quy farm clock, câu và save. Báo file, AC, lệnh, kết quả, clip hoặc bằng chứng thay thế, hạn chế và phần chưa kiểm. Dừng trước PA-02. Không commit, push hay deploy khi chưa được phép.
 
@@ -337,7 +340,7 @@ Sau mỗi phần triển khai, cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, A
 
 | Thời điểm | Quyết định cần có | Đề xuất để cân nhắc |
 |---|---|---|
-| Lần giao việc tới | Chỉ review, cho phép chẩn đoán hay cho phép sửa K11-01, sau đó giao PA-01 riêng | Ưu tiên cô lập lỗi reload để bảo vệ baseline trước khi thay loop và chuyển động. |
+| Lần giao việc tới | Giới hạn thay đổi khi sửa K11-01 | Giữ kiểm tra 10 giây, dữ liệu trước/sau, luồng khởi động và tick active độc lập. |
 | Trước khi chốt chỉ tiêu | Thiết bị desktop, Android, iOS tham chiếu, mức đồ họa cần hỗ trợ và người tham gia playtest | Xác nhận máy, browser, màn hình và input thật. Giữ Iris Xe làm mốc đối chiếu lịch sử. |
 | Trước 07 | Cách ghi nhận cá đã tiêu thụ và schema đích | Xem xét bộ đếm theo loài ở mục 14 và yêu cầu test di trú v1–5. |
 | 09.0 và 09.9 | Duyệt hướng mỹ thuật mẫu, sau đó duyệt sáu góc ảnh thực | So ảnh, giá trị sử dụng, hiệu năng và quyền từng asset. Chỉ cân nhắc mua ngoài khi có nhu cầu và phê duyệt chi phí riêng. |

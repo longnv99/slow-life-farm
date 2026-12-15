@@ -14,7 +14,10 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
   }
 
   function release(event: PointerEvent) {
-    if (event.pointerId === stickId) releaseStick()
+    if (event.pointerId === stickId) {
+      if (event.type !== 'pointerup') input.stopMotion = true
+      releaseStick()
+    }
     if (event.pointerId === drag?.id) {
       if (drag.pour && event.type !== 'pointerup') input.abortHold(drag.id)
       else if (drag.pour) input.hold(drag.id, false)

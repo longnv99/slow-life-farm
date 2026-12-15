@@ -1,0 +1,68 @@
+Running 2 tests using 1 worker
+
+160.0.8195.19 {
+  medianDraws: 44,
+  maxDraws: 51,
+  oscillators: 41,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 580,
+  ms: 10016.300000000003,
+  fps: 59.880239520968516,
+  mean: 57.90561384942542,
+  longFrames100ms: 0,
+  maxFrameMs: 66.69999999999709,
+  p95: 16.80000000000291,
+  bytes: 377372
+}
+  ok 1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.7m)
+160.0.8195.19 {
+  medianDraws: 47,
+  maxDraws: 55,
+  oscillators: 41,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 576,
+  ms: 10016.300000000003,
+  fps: 59.880239520968516,
+  mean: 57.5062647883949,
+  longFrames100ms: 1,
+  maxFrameMs: 116.59999999999127,
+  p95: 16.80000000000291,
+  bytes: 377372
+}
+  x  2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.7m)
+
+
+  1) [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 38
+    Received:   38
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      141 |       await page.reload()
+      142 |       await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
+    > 143 |       await expect.poll(async () => (await snapshot(page))!.revision).toBeGreaterThan(saved.revision)
+          |                                                                       ^
+      144 |       const loaded = (await snapshot(page))!.data
+      145 |       expect(loaded.inventory.egg).toBe(2)
+      146 |       expect(loaded.herd.animals.map((a) => a.name)).toEqual(['Bơ', 'Mơ', 'Mè'])
+        at .\tests\browser\animals.spec.ts:143:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\animals-mobile-chicken-car-5777f-t-and-collect-across-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\animals-mobile-chicken-car-5777f-t-and-collect-across-reload-chromium\error-context.md
+
+  1 failed
+    [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload
+  1 passed (4.4m)

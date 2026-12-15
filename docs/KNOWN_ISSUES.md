@@ -112,3 +112,18 @@ Chạy riêng Playwright với `-g "desktop.*chicken care" --trace=on` trên cù
 Chưa quan sát revision **mới** trong giới hạn 10 s. Lệnh evaluate bao gồm cả chờ trình duyệt, đây không phải số đo thời gian riêng của IndexedDB. Tải cảnh và khởi tạo renderer là giả thuyết cần đo riêng, chưa xác định nguyên nhân. Hai kết quả trùng cho thấy dữ liệu đã lưu có mặt trên lượt desktop có trace, không chứng minh simulation chạy lại hoặc giải thích lượt touch. Trace có overhead. Khi được giao sửa, giữ assertion hiện hành, đo riêng mốc app ready, frame, tick và commit trên hai loại input, kiểm nội dung độc lập với chờ revision.
 
 Không sửa code trong lượt tài liệu. [PROGRESS](PROGRESS.md) lưu lệnh và kết quả. Không đổi trạng thái lịch sử AN-06 hay đánh dấu PASS lại từ những test khác.
+
+## 06A · PA-01 · 15/12/2026
+
+**K11-01 vẫn OPEN, mức cao.** [Baseline a9f7402](evidence/06A/PA-01/base.txt) và [lượt đầy đủ PA-01](evidence/06A/PA-01/chromium.txt) đều qua desktop, trượt touch giả lập 844×390, lần lượt 38 → 38 và 39 → 39 trong thời hạn 10 s. Touch baseline trùng một phần với lượt quay thử. [Chẩn đoán riêng](evidence/06A/PA-01/extra.txt) trên cùng build sau khi các phép đo khác đã dừng tái hiện lỗi trên cả hai input. Giữ nguyên điều kiện tăng revision sau canvas visible. Đọc thêm sau khi assertion đã thất bại 3 s rồi ném lại lỗi ban đầu.
+
+| Chromium | Canvas gắn DOM / thấy khóa world | Callback sau lượt vẽ đầu | Gọi put current / complete | Lần đọc đầu → đọc sau timeout |
+|---|---|---|---|---|
+| Desktop 1366×768 | 546 / 551 ms | 10.291 ms | 12.231 / 12.238 ms | revision 39 → 40, activeSeconds 178 → 180, 2 trứng |
+| Touch giả lập | 431 / 432 ms | 8.826 ms | 10.749 / 10.751 ms | revision 36 → 38, activeSeconds 176 → 180, 2 trứng |
+
+Mốc tính theo performance.now của trang sau reload. Canvas gắn DOM và thời điểm Playwright xác nhận visible có thể khác nhau. Lần đọc đầu trên hai profile sạch khớp túi trước reload, tên Bơ/Mơ/Mè, Mè bond 5, đã thu 1 trên 1, hunger >98. Log có hunger và thirst từng con. Thấy khóa ở origin và có commit mới. Chưa thấy mất trứng hoặc kẹt writer trong các lượt này. Không dùng đọc muộn để công nhận PASS.
+
+Phần lớn thời gian trôi qua trước khi quan sát frame đầu. Sau đó khoảng 1,92–1,94 s tới lần yêu cầu ghi, phù hợp nhịp lưu mỗi hai giây active. Khoảng từ put tới complete là 7/2 ms, chưa bao gồm chờ trước put. Chưa có dấu thời gian chính xác session ready, tick đầu hoặc trace tách khởi tạo CPU/GPU. Cần cô lập phần khởi động cảnh trong việc riêng, giữ nguyên tick, autosave, nội dung và timeout. Chưa chỉnh pipeline khởi động hay save trong PA-01.
+
+**K11-03 / P06-02 tiếp tục theo dõi.** [So ba lượt](evidence/06A/PA-01/README.md) cho thấy thêm frame phản chiếu khi hãm, không thấy tăng đỉnh draw hoặc p95 trên tuyến. Spike khi xoay và chọn cần vẫn có ở hai bản. Chưa đủ dữ liệu để kết luận trên máy thật hoặc toàn bộ farm đầy. Giữ P06-05 và K11-04 mở cho playtest, thiết bị và profiling còn thiếu.

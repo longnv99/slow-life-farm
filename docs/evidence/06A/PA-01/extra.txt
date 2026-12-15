@@ -1,0 +1,120 @@
+Running 4 tests using 1 worker
+
+160.0.8195.19 {
+  medianDraws: 50,
+  maxDraws: 52,
+  oscillators: 39,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.299999999996,
+  fps: 59.880239520968516,
+  mean: 60.00219641983569,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999995634,
+  bytes: 378783
+}
+reload canvas attached 546
+reload held slow-life-farm:world 551
+reload first read 39 39 178 2 [
+  [ 'Bơ', 0, 99.55, 99.75, 1, 1 ],
+  [ 'Mơ', 0, 99.5, 99.71666666666667, 0, 1 ],
+  [ 'Mè', 5, 99.43333333333334, 99.63333333333334, 1, 1 ]
+]
+reload first rendered frame 10291
+Fixed loop dropped excess steps: 137
+reload write current 12231
+reload commit 12238
+reload after timeout 40 180 2
+  x  1 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.5m)
+160.0.8195.19 {
+  medianDraws: 52,
+  maxDraws: 55,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.199999999997,
+  fps: 59.880239520968516,
+  mean: 60.002795471336455,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000004366,
+  bytes: 378783
+}
+reload canvas attached 431
+reload held slow-life-farm:world 432
+reload first rendered frame 8826
+Fixed loop dropped excess steps: 118
+reload first read 36 36 176 2 [
+  [ 'Bơ', 0, 99.56666666666666, 99.76666666666667, 1, 1 ],
+  [ 'Mơ', 0, 99.46666666666667, 99.68333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.45, 99.65, 1, 1 ]
+]
+reload write current 10749
+reload commit 10751
+reload after timeout 38 180 2
+  x  2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.4m)
+  ok 3 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement (24.3s)
+  ok 4 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement (20.0s)
+
+
+  1) [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 39
+    Received:   39
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      184 |         }
+      185 |         return read.revision
+    > 186 |       }).toBeGreaterThan(saved.revision).catch(async error => {
+          |          ^
+      187 |         // A late commit is diagnostic only. Always rethrow the original failure.
+      188 |         await page.waitForTimeout(3000)
+      189 |         const late = await snapshot(page)
+        at .\tests\browser\animals.spec.ts:186:10
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\animals-desktop-chicken-ca-7fb5b-t-and-collect-across-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\animals-desktop-chicken-ca-7fb5b-t-and-collect-across-reload-chromium\error-context.md
+
+  2) [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 36
+    Received:   36
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      184 |         }
+      185 |         return read.revision
+    > 186 |       }).toBeGreaterThan(saved.revision).catch(async error => {
+          |          ^
+      187 |         // A late commit is diagnostic only. Always rethrow the original failure.
+      188 |         await page.waitForTimeout(3000)
+      189 |         const late = await snapshot(page)
+        at .\tests\browser\animals.spec.ts:186:10
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    run\animals-mobile-chicken-car-5777f-t-and-collect-across-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: run\animals-mobile-chicken-car-5777f-t-and-collect-across-reload-chromium\error-context.md
+
+  2 failed
+    [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload
+    [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload
+  2 passed (3.7m)

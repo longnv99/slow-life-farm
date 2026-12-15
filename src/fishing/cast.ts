@@ -6,7 +6,7 @@ const obstacles = bodies.filter((b) => b.kind === 'stone' || b.kind === 'rope' |
 const onDeck = (p: Point) => Math.abs(p.x) <= 1.32 && p.z >= land.dockEnd && p.z <= -10.5
 
 export function fishingSpot(p: Pose) {
-  if (p.lift) return false
+  if (!p.grounded || p.lift !== p.surface.height) return false
   if (onDeck(p)) return p.z < land.dockEnd + rod.shore
   const shore = bank(p.x, p.z)
   return shore >= 0 && shore <= rod.shore
@@ -29,7 +29,7 @@ export function flightTime(distance: number) {
 export function arc(p: Pose, distance: number, t: number) {
   return {
     ...along(p, 1.4 + (distance - 1.4) * t, 0.36 * (1 - t)),
-    y: (1 - t) * (land.level + player.eye + 0.28 + 4.905 * flightTime(distance) ** 2 * t),
+    y: (1 - t) * (land.level + p.lift + player.eye + 0.28 + 4.905 * flightTime(distance) ** 2 * t),
   }
 }
 
