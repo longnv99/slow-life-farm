@@ -1,7 +1,11 @@
 # SLOW LIFE — Lakeside Farm Retreat
 A little farm. A quiet lake. A slower life.
 
-Dự án greenfield, mô phỏng nông trại 3D góc nhìn thứ nhất trên web. Xây mới toàn bộ bằng React, TypeScript, Vite, Three.js và R3F. Không yêu cầu mã nguồn hoặc dữ liệu Fishing Retreat.
+**Development Kit 1.1** · [Bàn giao](PROJECT_HANDOVER.md) · [Audit 15 nhóm](docs/PROJECT_AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Nghiệm thu](docs/ACCEPTANCE.md) · [Tiến độ](docs/PROGRESS.md)
+
+Mốc hiện hành là alpha sau 06. Game chạy local-first trên WebGL2, không tài khoản, backend riêng hay cloud save. Các phần bên dưới giới thiệu lần lượt theo phase, giới hạn mới nhất ở 06. Phase 06A, 06B và 07–12 đang trong kế hoạch. Phiên bản 1.1 là phiên bản tài liệu.
+
+Game mô phỏng nông trại 3D góc nhìn thứ nhất trên web, khởi đầu greenfield với React, TypeScript, Vite, Three.js và R3F. Không yêu cầu mã nguồn hoặc dữ liệu Fishing Retreat.
 ## Chạy tại máy
 
 Dùng Node 22.14 và npm 11 như môi trường kiểm thử. Cần WebGL 2. Chạy `npm ci` rồi `npm run dev`. Dùng địa chỉ Vite in ra trong terminal.
@@ -11,13 +15,13 @@ Phase 01 mở bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, r�
 - Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Phím 1–6 chọn dụng cụ, chuột phải về tay trống.
 - Trên màn hình cảm ứng dùng cần trái, vuốt để nhìn, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
 - H hoặc nút mắt ẩn/hiện giao diện. Mũi tên vòng đưa người chơi về hiên. Esc mở tạm dừng và độ nhạy camera. Game tự dừng khi mất focus.
-- Có thể bật/tắt đèn và xem thông tin. Chưa mở giao dịch.
+- Có thể bật/tắt đèn và xem thông tin. Từ 05 đã mở giao dịch tại quầy.
 
 ## Phase 02 · Làm vườn
 
 Từ hiên đi thẳng tới đường ngang, rẽ phải, qua biển Vườn rau rồi nhìn xuống hai hàng đầu (ô 01–12). Nhắm tâm vào luống trong tầm 2,5 m. Sau khi chọn dụng cụ, nhấn E, nhấp chuột trái hoặc chạm nút tương tác bên phải.
 
-- Dùng cuốc (2) để xới đất. Chọn túi hạt (3), chạm tên giống hoặc nhấn tiếp 3 để đổi giữa xà lách, cà rốt, cà chua và phân bón. Sau khi gieo có thể bón một lần cho cả đời cây.
+- Dùng cuốc (2) để xới đất. Chọn túi hạt (3), chạm tên giống hoặc nhấn tiếp 3 để đổi giống hoặc phân bón, từ 06 có đủ tám giống. Sau khi gieo có thể bón một lần cho cả đời cây.
 - Dùng bình tưới (4). Giữ E, chuột trái khi đang nhắm luống hoặc nút tương tác và di chuyển dọc luống để tưới liên tục. Đất khô dưới 20% làm cây lớn chậm. Mỗi lượt tưới thêm 40 điểm ẩm.
 - Dùng giỏ (5) để hái. Xà lách và cà rốt để lại đất đã xới. Cà chua cho tối đa ba lứa. Chọn tay (1) nếu muốn nhổ cây, cần xác nhận trước khi mất cây.
 - I hoặc Tạm dừng để xem túi, đổi tốc độ canh tác 1×, 2×, 4× hay bật tắt âm dụng cụ. Thời gian còn lại ước tính theo tốc độ và độ ẩm hiện tại. Tạm dừng, chuyển thẻ hoặc đóng trang đều dừng tiến trình.
@@ -28,7 +32,7 @@ Từ hiên đi thẳng tới đường ngang, rẽ phải, qua biển Vườn ra
 Đi tiếp theo đường ngang qua vườn rau, rẽ vào lối có biển Nhà gà. Dùng tâm ngắm và E, nhấp chuột trái hoặc chạm nút bàn tay. Các thao tác chăm gà dùng được với mọi ô dụng cụ.
 
 - Cổng gỗ trượt sang bên khi mở. Khi gà đang ra bãi cỏ, hãy đợi cả đàn vào sân rồi mới khép cổng.
-- Nhìn xuống máng có biển Thóc hoặc Nước để châm thêm. Mỗi máng chứa ba phần miễn phí. Đàn gà sẽ tự đến khi cần.
+- Nhìn xuống máng có biển Thóc hoặc Nước để châm thêm. Mỗi máng có số phần miễn phí bằng số con đang nuôi của loài đó. Đàn gà sẽ tự đến khi cần.
 - Nhìn gần Bơ, Mơ hoặc Mè để xem tên, hành vi, nhu cầu và số trứng. Vuốt ve tăng 5 điểm gắn bó, cách nhau 60 giây chơi cho mỗi con. Gà đang ngủ cần yên tĩnh.
 - Trong nhà gà, nhắm vào chổi rơm cuối phòng để dọn chuồng. Nhặt trứng ở hai ổ rơm. Mỗi con thường đẻ một quả sau 8 phút nông trại và giữ được hai quả. Túi đầy thì trứng ở lại trong ổ. Mở túi bằng I hoặc Tạm dừng.
 - Nhu cầu và sản lượng dùng cùng tốc độ 1×, 2× hoặc 4× với vườn. Gà không mất gắn bó, không ốm hay chết khi thiếu chăm sóc. Lúc đóng game không có thay đổi nào theo thời gian offline.
@@ -46,7 +50,7 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 
 - Nhấn **I**, chạm biểu tượng túi hoặc tương tác với thùng gỗ trong kho. Chọn ngăn nguồn, món và số lượng rồi cất hoặc lấy. Mỗi thẻ gộp các chồng cùng loại. Túi có 24 ô, kho có 48 ô, mỗi ô chứa 99 đơn vị. Chọn hạt hoặc phân trong túi rồi **Trang bị** để dùng ô 3. Sáu dụng cụ luôn có sẵn.
 - Từ hiên đi về phía hồ, rẽ trái tới mái bạt sọc. Nhắm quầy rồi nhấn **E** hoặc chạm nút tương tác. Chọn **Mua vật tư** hoặc **Bán từ túi**. Xem tổng tiền trước khi nhấn mua hoặc bán. Chuyển đồ trong kho về túi trước khi bán. Sổ cá vẫn giữ kỷ lục sau khi bán.
-- Nếu túi đầy khi bắt cá, chọn **Cất đồ vào kho** rồi quay lại giữ cá. Nếu hết hạt trong cả hai ngăn, hết cây và còn dưới 4 xu, có thể nhận 3 hạt xà lách miễn phí trong túi hoặc tại quầy. Hạt không bán lại được.
+- Nếu túi đầy khi bắt cá, chọn **Cất đồ vào kho** rồi quay lại giữ cá. Nếu hết hạt trong cả hai ngăn, hết cây và còn dưới 4 xu, có thể nhận 3 hạt xà lách miễn phí trong túi hoặc tại quầy khi túi còn chỗ. Hạt không bán lại được.
 - Vào **Tạm dừng → Lưu & khôi phục** để lưu ngay, xuất hoặc nhập JSON, khôi phục hoặc tạo nông trại mới. Bản trước khi thay thế được giữ riêng qua các lần tự lưu. Tệp xuất chỉ chứa nông trại. Cài đặt ở lại trên máy. Khi báo lỗi, xuất dữ liệu trước khi thay thế. Nếu thẻ khác đang quản lý nông trại, đóng thẻ đó và tải lại. Chờ xác nhận lưu trước khi đóng trang.
 
 ## Phase 06 · Vườn mở rộng, nhà kính và đồng cỏ
@@ -73,11 +77,14 @@ npm run test:e2e
 Playwright tự mở bản build qua Vite preview tại 127.0.0.1:4173. Chạy lại build sau khi sửa code. Ảnh hồi quy bản đồ, vườn, sân gà và hồ ghi vào `test-results/`. Chạy riêng `npx playwright test tests/browser/fishing.spec.ts --project=chromium` để kiểm tra vòng đời câu cá. Xem [ảnh và số đo Phase 04](docs/evidence/04). Khi có Chrome và Edge trên máy, dùng thêm `npm run test:desktop`. Để xem bản build thủ công dùng `npm run preview`. Chạy riêng `npx playwright test tests/browser/farm.spec.ts --project=chromium` để xem các ca trồng trọt, gồm một vụ xà lách 4× theo thời gian chơi. Script `tests/capture.mjs` dùng riêng cho hành trình Phase 01 và ghi vào thư mục ảnh cũ.
 
 ## Quy trình theo phase
-1. Đọc AGENTS.md và docs/PROGRESS.md. Kiểm tra gate của phase được giao.
-2. Prompt: “Đọc AGENTS.md, docs/PROGRESS.md và phases/00-audit.md. Triển khai đúng phase, chạy test, cập nhật hồ sơ, dừng tại gate.”
-3. Mỗi phase một session hoặc chia task theo module. Duyệt gameplay và ảnh trước khi chuyển phase. Không chạy tất cả cùng lúc.
-4. Khi cần sửa, giao ID acceptance và phạm vi file; không yêu cầu viết lại toàn bộ game.
-## Tài liệu
-- GAME_DESIGN: trải nghiệm, bản đồ, phạm vi; FARMING, ANIMALS, FISHING: luật gameplay; LIFE_ECONOMY: vật phẩm, nhà, tiến trình; TIME_WEATHER: hai đồng hồ; UX_ART: giao diện, đồ họa, âm thanh; TECHNICAL: kiến trúc, save, hiệu năng; ACCEPTANCE: ma trận nghiệm thu; ROADMAP: phase; PROGRESS, DECISIONS, ASSET_MANIFEST, KNOWN_ISSUES: hồ sơ sống.
-- reference/fishing: bản sao nguyên văn tài liệu cũ để đối chiếu. Luật mới ưu tiên nếu xung đột, Phase 04 phát triển hệ thống câu cá mới.
-- Mọi con số balance là giả định thiết kế để playtest, không phải số liệu sinh học. Xem kết quả theo phase trong PROGRESS.
+
+1. Đọc [AGENTS](AGENTS.md), [PROGRESS](docs/PROGRESS.md), [bàn giao](PROJECT_HANDOVER.md) và đúng file được giao trong [danh mục](docs/ROADMAP.md). Xác minh gate trước, baseline và thay đổi cục bộ.
+2. Dùng prompt trong file phase. Tiếp theo dự kiến là [06A](phases/06a-player.md) sau khi được giao. Không tự chạy phase khác.
+3. Kiểm [QA chung](docs/QUALITY_ASSURANCE.md), [ngân sách](docs/PERFORMANCE_BUDGET.md) và bằng chứng theo AC. Cập nhật hồ sơ và dừng.
+
+## Đọc theo nhu cầu
+
+- [Thiết kế](docs/GAME_DESIGN.md) và [kỹ thuật](docs/TECHNICAL.md) tách định hướng khỏi hệ thống đã xây. Luật chi tiết nằm tại [vườn](docs/FARMING.md), [đàn](docs/ANIMALS.md), [câu](docs/FISHING.md), [đời sống](docs/LIFE_ECONOMY.md), [hai đồng hồ](docs/TIME_WEATHER.md). Balance cần playtest, reference/fishing chỉ để đối chiếu.
+- [Người chơi](docs/PLAYER_EXPERIENCE.md), [tương tác](docs/WORLD_INTERACTION.md), [ma trận](docs/INTERACTION_MATRIX.md) và [animation](docs/ANIMATION.md) quy định hành vi đích.
+- [UX và âm](docs/UX_ART.md), [art](docs/ART_DIRECTION.md), [góc chụp](docs/VISUAL_QUALITY.md), [rendering](docs/RENDERING.md) và [UI](docs/UI_DESIGN_SYSTEM.md) quy định chất lượng.
+- [Quyết định](docs/DECISIONS.md), [vấn đề mở](docs/KNOWN_ISSUES.md) và [asset](docs/ASSET_MANIFEST.md) ghi lịch sử, nguồn và giới hạn.

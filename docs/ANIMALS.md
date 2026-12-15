@@ -13,3 +13,9 @@ Hunger, thirst, comfort, bond 0–100 (hunger/thirst biểu diễn mức no/đ�
 | Bò | 20 | 2 sữa | 3 |
 Dê/bò thu sữa bằng tương tác giữ 2s, cừu thu len 3s, gà/vịt thu tại ổ. Cancel không mất sản phẩm. Không mô phỏng sinh học chi tiết; animation tôn trọng động vật.
 AC AN-01 AI không thoát vùng/kẹt lâu; AN-02 nhu cầu và production đúng clock, không chết/offline penalty; AN-03 thu sản phẩm idempotent, kho đầy an toàn; AN-04 mưa/đêm chuyển hành vi tự nhiên; AN-05 16 con không vượt budget, có bằng chứng; AN-06 touch/desktop và reload giữ tên, needs, sản phẩm.
+
+## Tích hợp theo phiên
+
+06 dùng sức chứa trong bảng trên và slot cố định theo ID. Máng từng loài nhận tối đa số con đang nuôi. Giữ sẵn thức ăn/nước cơ bản. “Cầm thức ăn” ở 06B là phản hồi của tay trong luồng châm máng, không tạo vật phẩm bắt buộc mới. Giữ logic theo mốc produced và collected, kiểm sức chứa **túi** trước khi nhận. Mất đích, đổi tool hoặc chưa đủ thời gian không trừ sản phẩm.
+
+[A01–A14](INTERACTION_MATRIX.md) giao tiếp xúc cho 06B. 08 nối cùng mẫu mưa/đêm thật vào đầu vào đã thử bằng mô phỏng. 09.6 thay hình theo mode và stride, giữ nhịp AI và trần đàn. Có fixture 16 con ở 06 không đồng nghĩa đã đạt AN-05 của 11.5.

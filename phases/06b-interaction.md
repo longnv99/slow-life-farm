@@ -1,0 +1,32 @@
+# Phase 06B · World Interaction & Physical Simulation
+
+**Mục tiêu** — Chọn được vật có chủ ý, thấy và nghe đúng điểm chạm, hủy an toàn.
+**Phụ thuộc** — [06A](06a-player.md) đạt cả pose logic, bề mặt, tay và ngắt lệnh.
+**Hiện trạng** — [Interaction](../src/world/interaction.ts) có ray trung tâm, cửa kính khóa, đèn, giữ tưới, khóa ID khi thu và nhánh câu. [FarmSession](../src/farm/session.ts) quản lý snapshot, thông tin túi đã ghi và hiệu ứng đơn. Nhà có hộp tĩnh và ghi chú.
+
+## Phạm vi, cách triển khai và nghiệm thu
+
+Theo [WORLD_INTERACTION](../docs/WORLD_INTERACTION.md) và [ma trận ID](../docs/INTERACTION_MATRIX.md). Giao từng dòng thành phiên riêng. PB-01 trước PB-02, các nhóm còn lại dùng cả hai, kết thúc bằng thử tích hợp.
+
+| AC | Chức năng | Kiểm thử và điều kiện đạt |
+|---|---|---|
+| PB-01 | Resolve một đích cho nhãn, viền và lệnh. Ưu tiên ngữ cảnh, LOS, dung sai, khóa ID, hỗ trợ tool tùy chọn. | P09–P12. Lưới điểm ngắm trong/ngoài dung sai cho chuột và touch, hai ô sát, con đi trước máng, vật sau cửa, biên 2,5 m. Không chọn xuyên, đổi sai hoặc kích hoạt phá hủy tự động. |
+| PB-02 | Định nghĩa intent, mốc chạm, guard, ngắt và phản hồi một lần. Nối animation, physics nhẹ, domain, VFX, Web Audio, haptic và persistence. | Replay 1 và 5 tick/frame, phát lại cue, bỏ clip, đúp, lỗi ghi, reload hai phía commit. Mỗi intent có tối đa một kết quả, không báo sai thành công. |
+| PB-03 | Dùng proxy động chung cho cổng, mẫu cửa, cửa sổ, ngăn kéo, công tắc, neo ghế/giường, nâng–xoay–đặt vật snap. | A01, F11 và fixture H01–H06/H12–H14. Mỗi mẫu có guard, hình, âm, collider khớp, lối ra và hủy. Không kẹp hoặc chặn spawn. Nội dung và lưu nhà ở 07. |
+| PB-04 | Cuốc, rắc hạt, bón, nghiêng bình, dòng nước, lá, van, hái theo loại và giữ kéo qua ô. | F01–F12. Trên hai loại input thử dãy xen ô khóa/chín, thiếu hạt, đầy túi, nhả và quay lại. Không mất nguồn, đúng cooldown và lứa. |
+| PB-05 | Chăm 5 loài, nhìn tay khi châm, tránh, chuyển ăn/ngủ/trú, vuốt, thu. Tích hợp cần, dây, phao, quẫy, guồng, bắt và thả. Có thể tách phiên đàn và phiên hồ. | A02–A13 và C01–C14 theo hành vi. Hủy trước ngưỡng sữa/len, đổi produced, mở sổ giữa bite, reload pending, giữ/thả, so cùng seed không đổi phần thưởng. Art cuối theo 09.4/09.6. |
+| PB-06 | Mặt nền và vùng mái, bước theo vật liệu, lá/cỏ, dấu chân tạm, bắn nước, gió, ướt và indoor/outdoor với mẫu local. | W01–W07. Đi từ đất qua gỗ vào dưới mái và qua mép kính trong mưa thử. Không xuyên mái, không ướt sai gameplay, pool thu hồi và âm đổi mặt đúng bước. |
+
+## Ràng buộc
+
+- **Luật** — [FARMING](../docs/FARMING.md), [ANIMALS](../docs/ANIMALS.md), [FISHING](../docs/FISHING.md) và [LIFE_ECONOMY](../docs/LIFE_ECONOMY.md) giữ thẩm quyền. Hủy không hoàn tác phần đã ghi hoặc xóa pending. Không lưu trạng thái tay dang dở.
+- **Kỹ thuật** — Mở rộng navigation, Interaction và adapter quanh FarmSession. Dùng hình học đơn giản, giới hạn hành trình và animation. Thử một luồng trọn vẹn trước khi áp dụng rộng. Không tạo FSM câu, engine, kho, hàng ghi hay vòng tick song song.
+- **Hình và trải nghiệm** — [ANIMATION](../docs/ANIMATION.md) quy định điểm chạm và blend. Chữ và viền rõ khi mute hoặc tắt rung. Không bắt ngắm từng pixel.
+- **Hiệu năng** — Đếm query/tick, cấp phát proxy cho 16 con, số hạt, giọng và delta CPU/GPU theo [ngân sách](../docs/PERFORMANCE_BUDGET.md). Giới hạn cue theo vùng, không bỏ sự kiện gameplay.
+- **Kiểm thử** — [QA](../docs/QUALITY_ASSURANCE.md), thử lệch góc, mất capture, thao tác 3 ngón, 30/60/90/144, đổi tốc độ, lỗi save và fallback không audio/haptic. Lưu log lệnh–cue–revision và clip trước/sau từng loại.
+- **Bàn giao** — API đã nối, fixture và hồi quy, trạng thái từng ID, danh sách tích hợp 07/08/09. **Ngoài phạm vi** — Recipe, bộ 12 món, dịch vụ live và art phát hành.
+- **Hoàn tất** khi PB-01–06, WORLD-01–04, FARM-01–07, AN-01–04/AN-06, FISH-01–05 và SAVE-01–05 qua trong phạm vi, hồ sơ cập nhật. AN-05 vẫn thuộc 11.5. Thiếu gate ghi PARTIAL/BLOCKED.
+
+## Prompt Codex
+
+Đọc AGENTS.md, docs/PROGRESS.md, phases/06b-interaction.md và nhóm ID liên quan. Xác minh 06A, chỉ làm lát PB được giao, kiểm chuỗi từ input tới commit, ghi AC, regression và chi phí. Dừng trước 07.

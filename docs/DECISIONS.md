@@ -66,3 +66,11 @@ Quyết định triển khai trong phạm vi được giao. Giá chưa quy đị
 - D38. Tái dùng AI và ổ của D21–25, gán địa điểm theo ID cố định của con vật để mua khác thứ tự vẫn về đúng giường. Mỗi máng miễn phí có số phần bằng số con đang nuôi của loài đó. Giỏ tre dùng chung cho sữa và len, tay trống để vuốt ve. Giữ theo thời gian active, ngắt khi lệch tâm, nhả nút, đổi công cụ hoặc tạm dừng. Chỉ lưu sản phẩm đã thu, không lưu thao tác dở.
 - D39. Dùng instancing theo giống, giai đoạn và độ chi tiết. Chi tiết giảm khi luống cách tâm ô camera 4 m hơn 10 m. Kính dùng góc nhìn để tăng độ phản sáng ở mép. Mô hình, biển hiệu và âm thanh tổng hợp tại máy, không thêm phụ thuộc hoặc chi phí.
 - D40. Giữ phản hồi cử động ngay khi thu, chỉ xác nhận đã nhận đồ và cập nhật bảng thông tin sau khi phiên bản túi tương ứng đã ghi xong. Việc ghi xong snapshot cũ đang chờ không xác nhận thay cho lượt mới. Dùng lại hàng đợi và so sánh tham chiếu túi bất biến trong phiên.
+
+## 15/12/2026 · Development Kit 1.1, tài liệu
+
+- D41. Theo yêu cầu chủ dự án, cập nhật phần lịch trình đề xuất ở D02. Giữ kết quả 00–06, thêm 06A rồi 06B để khóa pose trước tương tác và khóa giao dịch trước nhà. Giữ 07, 08 và 12, chia 09/10/11 thành 10/6/6 phiên chuyên đề. Không mở phase triển khai trong lượt này.
+- D42. Định hướng kỹ thuật từ audit, tiếp nối D08, D12 và D40. Giữ FixedLoop, Input, Interaction, FarmSession, repository và R3F. Thêm adapter tại ranh giới pose, chọn đích, cue và môi trường theo nhu cầu. Không thay engine hay thêm chi phí. Logic commit độc lập clip, hiệu ứng và haptic. Thiết kế này chưa có trong runtime.
+- D43. Giữ nguyên luật vườn, đàn, cá và tiến trình. Bếp 07 cần mở rộng bất biến cá của D33 để tính phần đã tiêu thụ. Phương án bộ đếm theo loài trong LIFE_ECONOMY là đề xuất cần chốt khi giao 07. Không đổi world v5 ở đây.
+- D44. [Ảnh chuẩn](VISUAL_QUALITY.md), [QA](QUALITY_ASSURANCE.md) và [budget](PERFORMANCE_BUDGET.md) là nguồn đo chung từ 06A, dùng fixture thời tiết khi có 08. Ngưỡng thử mới và số phiên là giả định kế hoạch, cần xác nhận trên thiết bị tham chiếu. Không thay bằng chứng hoặc hạ gate lịch sử.
+- D45. Giữ hướng local-first, hệ hiện tại và tài nguyên nội bộ có thể dùng tiếp. Chỉ thay model/material cụ thể sau đối chiếu bằng chứng và quyền. Chưa phê duyệt art, tài nguyên mua ngoài, dịch vụ tính phí, commit hoặc deploy trong nhiệm vụ này.

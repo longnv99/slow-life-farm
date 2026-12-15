@@ -1,0 +1,22 @@
+# Giao diện Cozy · chuẩn Phase 10
+
+**Đích**. Từ cảnh chơi luôn biết đang cầm gì, sẽ tác động vào đâu, đã ghi chưa và cách hủy. Kế thừa [UX_ART](UX_ART.md) và [ma trận](INTERACTION_MATRIX.md). Hệ token bên dưới là đặc tả, CSS hiện tại chưa áp dụng đồng bộ.
+
+| Nhóm | Quy ước | Kiểm thử |
+|---|---|---|
+| Màu | Nền kem #F5F1E8, chữ/hành động xanh rừng #344E41, phụ xô thơm #A3B18A, gỗ #BC9B78, nhấn vàng #DDAE72. Nền tối đặc đủ cho HUD. Cảnh báo có icon và câu hướng dẫn. | Đo trên nền sáng nhất, tối nhất, mưa, đủ 4,5:1 chữ thường và 3:1 chữ lớn, viền focus và thành phần cần nhận diện. Không dựa vào màu. |
+| Chữ | Serif hệ thống cho tiêu đề 24/30, sans hệ thống cho nội dung 16/24, nhãn gọn 14/20 CSS px. Số thẳng cột khi so lượng/giá. | Dấu tiếng Việt đủ, không cắt dòng, tên dài, số lớn, phóng chữ 200% vẫn thao tác và cuộn được. |
+| Khoảng và cỡ | Đơn vị 4, khoảng 8/12/16/24/32, icon 20–24, vùng bấm ≥44×44 CSS px. Tách hai thao tác trái nghĩa. | Đo rect gồm vùng bấm thực, mép safe area, bàn phím ảo, xoay ngang/dọc. |
+| Thành phần | Nút chính, phụ, nguy hiểm, icon có tên, slot, item, tabs, bộ đếm, slider, progress, toast, tooltip, inspector, dialog. | Default, hover nếu có, focus-visible, pressed, selected, disabled có lý do, pending, success, empty, error và retry an toàn. |
+| Chuyển động | Thử 120–200 ms cho mở/đóng, press phản hồi ngay. Tắt trượt và zoom khi giảm chuyển động. | Nhiều thao tác nhanh chỉ gửi một lệnh. Đóng trả focus đúng vị trí. |
+
+## Bản đồ luồng và tiêu chí giảm thao tác
+
+1. **Vào game**. Continue hoặc New có xác nhận nếu thay thế. Settings và Credits dùng được bằng phím, Loading cho biết đang tải hoặc cách xử lý lỗi. Nếu có pending, về quyết định cá trước chơi tự do.
+2. **Chơi**. Tâm và một gợi ý ưu tiên. Chỉ mở bảng giống khi chọn hạt. Hiển thị giờ, nguồn thời tiết và cảnh báo lưu ở rìa. Khi câu dành hành lang giữa cho phao và bên cạnh cho tension. Ẩn HUD luôn có nút phục hồi. Tín hiệu quan trọng có chữ khi mute. Tutorial ngữ cảnh 3–5 phút, bỏ qua và phát lại.
+3. **Đồ**. Túi từ cảnh bằng một lệnh, sang kho trong cùng panel. Xem tên, tồn hai bên, giá và lượng trước xác nhận. Chuyển, mua và bán có trạng thái chờ, không báo thưởng trước commit. Đang chờ cá chỉ cho cất bớt và quay lại. Sổ bốn tab có trạng thái chưa khám phá.
+4. **Nhà**. Hiển thị thiếu nguyên liệu ngay ở công thức, preview vị trí trang trí cho biết vì sao không hợp lệ. Không che vật đang đặt. Hủy luôn trong tầm và không tốn đồ.
+5. **Dừng**. Menu dừng simulation, có điều khiển, đồ họa, âm, giờ, tiện nghi, lưu và khôi phục. Phân biệt backup luân phiên và trước thay thế. Hiển thị bản sẽ thay, ngày, nguồn và cảnh báo. Hủy mặc định an toàn, không xóa dữ liệu lỗi. Dialog giữ focus, Esc/back đóng lớp trên trước, không nuốt Tab trong panel.
+6. **Chạm**. Joystick, vuốt và action ba ngón độc lập. Cho đổi vị trí, cỡ và reset. Portrait vẫn vào settings. Không để cuộn menu tác động cảnh. Thử trên máy có cả chuột và cảm ứng.
+
+10.0 ghi số lần nhấn, thời gian, lỗi và số bước quay lui của từng luồng trước khi sửa. Đếm từ cùng điểm đầu đến cùng kết quả đã lưu, tách thời gian chờ gameplay. Luồng có bước thừa phải ít hơn sau đổi, luồng còn lại không tăng nếu không có lý do an toàn được ghi nhận. Không bỏ xác nhận nhổ, nhập hay reset để giảm bước. Đo lại cùng kịch bản ở 10.5.

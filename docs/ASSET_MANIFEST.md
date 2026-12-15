@@ -74,3 +74,16 @@ Tác giả dự án Slow Life. Hình học, màu, shader, sóng âm và SVG tạ
 | P06-03 | src/render/parts.ts, chickens.ts, livestock.ts | Vịt, dê, cừu, bò và gà ghép theo khớp, trứng, thóc, cỏ, nước, gợn ao | Tạo theo con đã mua, ẩn model ngoài 39 m. Tái dùng bóng tiếp xúc 64 × 64 |
 | P06-04 | src/audio/farm.ts | Tiếng vịt, dê, cừu, bò với cao độ, nhịp và bộ lọc riêng | Tổng hợp sau tương tác, suy giảm theo khoảng cách cho âm tự nhiên |
 | P06-05 | src/ui/Garden.tsx, Inventory.tsx | Biểu tượng hạt và nông sản, trứng vịt, sữa và len | SVG 32 × 32 trong bundle. Ảnh ở docs/evidence/06 chỉ dùng kiểm thử |
+
+## 15/12/2026 · Kiểm kê Kit 1.1
+
+Không có asset, font, âm thanh, package hay license mới. [public/lake.svg](../public/lake.svg) là tệp duy nhất ở public. Các ảnh 00–06 vẫn là bằng chứng lịch sử. Bộ ảnh đo lại nằm ở test-results, không nằm trong dist. Mục tiêu [ART_DIRECTION](ART_DIRECTION.md) chưa phải phê duyệt sử dụng cho release.
+
+| Nhóm cần rà lại | ID gốc | Việc phải có trước khi thay hoặc duyệt |
+|---|---|---|
+| Tay, tool, cá | P02-02, P04-01/02 | 06A/B kiểm điểm nắm, clip, hành lang phao. 09.4 đo pass nước. |
+| Mặt đất, cây, công trình, luống | P01-01–03, P06-01/02 | 09.1–09.5 kiểm tỷ lệ, LOD, mật độ texel, lặp vật liệu và bóng. |
+| Đàn | P03-01/02, P06-03 | 09.6 kiểm rig, clip, stride, culling và chi phí 16 con. |
+| Âm, icon, font | P02-03/04, P03-03/04, P04-03/04, P05-01/02, P06-04/05 | 08/10 kiểm nguồn, mute, attribution, đọc tiếng Việt và license nếu nhúng. |
+
+Mỗi mục mới cần ID riêng, phiên bản, đường dẫn nội bộ, URL gốc hoặc mã nội bộ, tác giả, bằng chứng license và ngày kiểm, quyền chỉnh sửa/phân phối, câu ghi công và vị trí credits, biến đổi, dung lượng nén/giải nén, LOD, nền tảng, fallback, trạng thái duyệt và link ảnh/profiling. Với rig ghi thêm skeleton, số xương, clip và pivot. Không dùng ID asset thay ID issue trùng tên. Trước UX-07/REL-02 kiểm notice gói và từng asset trên dist thực.

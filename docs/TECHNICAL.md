@@ -1,7 +1,19 @@
-# Technical Design
-Greenfield React/TS/Vite/R3F/Three.js, WebGL2, Vitest/Playwright. Thêm Drei, Zustand UI, Web Audio, Rapier theo nhu cầu thực tế. Không backend/auth. Vercel static dist, không deploy nếu chưa được phép. Tách module theo nhu cầu từng phase.
-## Modules
-core loop/events/clock; input adapters; world terrain/collision/interactables; render lighting/water/quality; environment weather/time; gameplay farming/animals/fishing/inventory/economy/homestead; audio; persistence; UI; configs; tests. Domain pure TS không import React/Three; renderer đọc snapshot/refs; commands validate guard, transaction commit, emit event sau commit. Entity stable ID, seeded RNG tests. Fixed step 60Hz player/fishing, farm tick 1Hz, animal AI 4Hz, render interpolation; max 5 catch-up steps, bỏ excess và log, không tăng growth theo frame. Không set React state mỗi frame; HUD snapshot 5–10Hz. Spatial grid cho interaction/AI, instancing cây/cỏ, LOD, frustum culling, lazy load GLB, compressed textures khi tương thích, dispose resources. Không tải asset runtime từ nguồn không kiểm soát.
+# Technical Design · Development Kit 1.1
+
+## Kiến trúc thực ở 06
+
+Ứng dụng web single-player chạy cục bộ với React/TypeScript, Vite, Three.js, R3F, WebGL2, Web Audio, Vitest và Playwright. Không backend riêng, tài khoản hoặc cloud save. Vercel static là đích dự kiến. [package.json](../package.json) không có engine vật lý hay store ngoài. Không thêm thư viện trước khi có lý do và đo đánh đổi.
+
+| Đường dữ liệu | Ranh giới hiện tại | Hướng 1.1 |
+|---|---|---|
+| DOM, pointer → Input → InputFrame | browser.ts capture, App điều khiển modal, input.ts xếp lệnh và tích delta | 06A ánh xạ cấu hình thành cùng intent, không chia engine desktop/mobile |
+| Lake.useFrame → FixedLoop → move → session.step → Interaction.update | 60 Hz, tối đa 5 bước, bỏ dư. Agent tự chia quyết định 4 Hz, steering 60 Hz. Farm pulse 1 Hz, câu theo bước active. | Tách tính vận tốc và camera ra hàm TS. Giữ thứ tự xử lý và điểm reset. Không thêm loop. |
+| Interaction → FarmSession → domain | Tưới, chăm, thu, ném và quyết định qua guard. Mua bán, quyết định cá và nhổ có đường gọi trực tiếp từ UI. | [06B](WORLD_INTERACTION.md) chia sẻ resolve/cancel và cue, giữ một nơi commit cho từng lệnh. |
+| FarmSession → SaveRepository | Snapshot bất biến, drain tuần tự, revision trong transaction, inspection chờ inventory ghi xong | 07 mở rộng schema có migration. Phản hồi sớm và biên nhận bền tách biệt. |
+| Pose, trạng thái, cue → Lake, App, FarmAudio | Camera nội suy, HUD mỗi 0,125 s hoặc ngay khi có lệnh, effect/careSound riêng. Một số khóa nhìn câu và rung nằm trong View. | Rút adapter từng phần, tách visual offset khỏi aim. 08 cấp mẫu chung cho domain/đèn/âm. 09–11 theo [rendering](RENDERING.md). |
+
+Domain TS độc lập React/Three. Giữ config cân bằng, ID ổn định, test seed và clock giả. Tách hàm ngay nơi phát sinh nhu cầu, không dựng kiến trúc thứ hai. Mỗi thay đổi cần so [audit](PROJECT_AUDIT.md), [chuẩn điều khiển](PLAYER_EXPERIENCE.md) và [QA](QUALITY_ASSURANCE.md). Các mục Phase bên dưới là ghi nhận **theo thời điểm**. Thông số mới hơn thay giới hạn cũ, không áp dụng trạng thái thiếu module của 00–05 cho 06.
+
 ## Ranh giới triển khai Phase 00
 
 | Đường dẫn | Trách nhiệm |
@@ -62,16 +74,15 @@ Giới hạn camera trên bến thử chỉ áp dụng ở Phase 00. Tick 1 và 
 - animals/config.ts cung cấp loài, chu kỳ, giá, bán kính, chỗ ăn, uống và nghỉ. AI 4 Hz dùng chung Agent và các vùng regions. Agent.home lấy theo ID, khác với chỉ số phần tử trong mảng lưu. Interaction giữ ID con và mốc produced khi bắt đầu thu, cập nhật ở 60 Hz. Dừng khi rời đích. Kiểm tra lại mốc và sức chứa trước khi cập nhật collected và túi. Nhặt trứng qua ổ. Sổ đàn trong túi đọc lại tổng đã thu từ collected × yield.
 - tests/browser/depth.spec.ts chạy trên dist với IndexedDB do test chuẩn bị. Khi cần ghi bằng chứng, đặt DEPTH_EVIDENCE=1 và DEPTH_MS=60000. Đếm bốn hàm draw WebGL2 và khoảng requestAnimationFrame. Runtime.getHeapUsage đo heap JavaScript ở hai đầu, không bao gồm toàn bộ tiến trình hoặc VRAM.
 
-## Save
-Versioned snapshot: schemaVersion, revision, savedAt, farmClock, plots, animals, inventory/storage, money, unlocks, decorations, journal, pendingCatch, settings, safeSpawn. IndexedDB cho world, LocalStorage cho settings. Interface tách khỏi gameplay để sau này có thể thêm cloud adapter. Atomic transaction, backup previous valid revision, autosave dirty debounce 2s và mỗi 30s active, save sau harvest/trade/catch; visibilitychange best effort, không hứa save khi kill tab. Namespace riêng slow-life-farm. Chỉ migrate phiên bản Farm Retreat, từ chối schema lạ và không nhập save Fishing Retreat. Corrupt: offer backup/export/reset, không tự xóa. Export/import JSON validate size/schema, không thực thi nội dung. Multi-tab writer lock nếu hỗ trợ, tab khác read-only hoặc cảnh báo; không last-write-wins âm thầm. New Game confirm, giữ settings. Restore safe spawn, reset input/active action, pending catch riêng. Không lưu tọa độ chính xác.
-## Performance targets (chưa đo)
-| Metric | Low mobile | Medium | High desktop |
-|---|---:|---:|---:|
-| FPS median | 30 | 45 | 60 |
-| DPR cap | 1 | 1.5 | 2 |
-| Draw calls | 120 | 220 | 350 |
-| Shadow map | 512 | 1024 | 2048 |
-| Texture thường | 512–1024 | 1024 | 2048 |
-Initial transfer <=20MB mục tiêu, lazy load phần còn lại; tổng asset mục tiêu <=100MB, đo thực tế. Low giảm reflection, shadows, vegetation, particles, animal animation distance trước gameplay. Auto quality giảm sau 5s dưới mục tiêu, cooldown 15s, tăng sau 30s ổn định; manual không bị ghi đè. Test 60s warm scene tại vườn đầy, 16 vật nuôi, bến mưa; ghi median FPS/p95 frame time/draw calls/transfer/device/browser. Context loss recover hoặc thông báo reload an toàn. Test 1920×1080,1366×768,1024×768,844×390,667×375, portrait; Chrome/Edge desktop, Chrome Android, Safari iOS. Emulation không thay thế máy thật.
+## Save và kế hoạch tương thích
+
+Nguồn hiện hành là [world.ts](../src/persistence/world.ts), [farm.ts](../src/farm/farm.ts), [session.ts](../src/farm/session.ts) và [settings.ts](../src/persistence/settings.ts). World v5 bọc schemaVersion, revision, savedAt, data. Data chỉ có unlocks, herd, journal cá, pendingCatch, plots, inventory, storage, money, farmClock, activeSeconds và speed. Settings v1 tách riêng sensitivity, assist và steady. Chưa có decorations, safeSpawn lưu riêng hay save vị trí người chơi. Về hiên, khôi phục cá đang chờ, không phát lại hành động dở.
+
+Giữ DB v1, previous, beforeReplace, chống ghi đè, giới hạn 512 KiB và kiểm schema. Khi mở rộng, thêm bước migration tường minh từ mỗi phiên bản hỗ trợ, kiểm tập khóa cũ **trước** khi thêm trường, cập nhật validFarm, validStock, validJournal và fields, kiểm import/export, reload và rollback. Không chấp nhận schema lạ hoặc save Fishing Retreat. [Ràng buộc cá khi nấu](LIFE_ECONOMY.md) là đầu vào bắt buộc của 07. Giữ cài đặt trình duyệt tách khỏi JSON và không ghi vị trí địa lý chính xác.
+
+## Ngân sách và hồi quy
+
+[PERFORMANCE_BUDGET](PERFORMANCE_BUDGET.md) là nguồn duy nhất về mức đồ họa, giới hạn, ngưỡng cảnh báo và đo trước/sau. [QUALITY_ASSURANCE](QUALITY_ASSURANCE.md) giữ ma trận browser và bằng chứng cần thiết. Không suy ra FPS thiết bị từ kiểu con trỏ hoặc rAF giả lập.
+
 ## Asset & privacy
 Manifest URL/license/author/attribution/local path/size/LOD; Poly Haven, ambientCG, Sketchfab, Freesound chỉ là nguồn ứng viên, kiểm tra từng asset. Không mua nếu chưa duyệt. Không secret client, không analytics mặc định, HTTPS geolocation, weather API terms kiểm tra trước release. Không claim Vercel free phù hợp thương mại nếu chưa kiểm tra điều khoản.

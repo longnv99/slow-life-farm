@@ -8,14 +8,33 @@
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
-| 07-homestead | NOT STARTED | — |
-| 08-environment | NOT STARTED | — |
-| 09-visuals | NOT STARTED | — |
-| 10-ux | NOT STARTED | — |
-| 11-qa | NOT STARTED | — |
-| 12-release | NOT STARTED | — |
+| [06A · Player Movement & Game Feel](../phases/06a-player.md) | NOT STARTED | PA-01–04 sau khi được giao |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | NOT STARTED | PB-01–06 sau 06A |
+| [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
+| [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
+| [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
+| [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
+| [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## Development Kit 1.1 · kiểm toán tài liệu · 15/12/2026
+
+Mốc main `6cbf4ab` sạch trước khi làm. Chỉ cập nhật Markdown. Không mở phase gameplay hoặc thay kết quả lịch sử bên dưới. Xem [audit](PROJECT_AUDIT.md), [roadmap](ROADMAP.md), [D41–45](DECISIONS.md), [phát hiện](KNOWN_ISSUES.md) và [bàn giao](../PROJECT_HANDOVER.md).
+
+| Kiểm tra | Kết quả chạy lại |
+|---|---|
+| Windows, Node 22.14.0, npm 11.6.4 | `npm run typecheck`, `npm run lint`, `npm test` và `npm run build` exit 0. Vitest 136/136, 11 file. Lake-DdxQUiG7.js 988,90 kB / 270,91 kB gzip, cảnh báo chunk >500 kB. |
+| Chromium headless 160.0.8195.19, ANGLE D3D11 Intel Iris Xe | Từ `test-results/kit11` chạy `../../node_modules/.bin/playwright.cmd test --config=../../playwright.config.ts --project=chromium --output=run --reporter=list`. Exit 1, **45/47** trong 24,4 phút. Scene 14/14 gồm 6 viewport, ma trận camera, reset, đa chạm, mất context. Farm 10/10 gồm xà lách 4× chín sau 99,86 s. Depth 7/7, fishing 5/5, inventory 8/8, animals 1/3. |
+| Hai ca FAIL trên lượt đầy đủ | [animals.spec.ts](../tests/browser/animals.spec.ts) dòng 143. Sau reload, revision không tăng trong 10 s, desktop 39 → 39, touch giả lập 36 → 36. Đã kiểm hai trứng và dọn trước reload. Các assertion nội dung sau đó chưa chạy. Chưa thể kết luận mất dữ liệu. |
+| Chạy lại riêng | Từ `test-results/kit11-retry` chạy cùng lệnh thêm `-g "chicken care"`. Exit 1, 0/2 PASS. Lặp lại lỗi dòng 143 sau 10 s với revision 39 → 39 trên desktop và 38 → 38 trên touch giả lập. Ghi K11-01, tách trạng thái hồi quy hiện tại PARTIAL khỏi gate 06 lịch sử. |
+| Chẩn đoán desktop | Từ `test-results/kit11-trace` chạy cùng lệnh thêm `-g "desktop.*chicken care" --trace=on`. Exit 1, 0/1. Hai lần đọc sau reload cùng snapshot đã lưu (revision 37, 2 trứng). Lệnh evaluate thứ hai mất 9,93 s. [K11-01 và timeline](KNOWN_ISSUES.md) ghi rõ giới hạn. Trace tạm trong thư mục run, không đưa vào Git. |
+| Quan sát dist | Đã xem ảnh hiên, cổng, vuốt gà, xén len và kéo cá từ lệnh trên. [Mô tả khung hình](PROJECT_AUDIT.md). Mẫu vườn 1366×768 DPR 1 có 102 khoảng rAF trong 2.216,7 ms, trung bình 46,01 FPS, trung vị 59,88, p95 16,8 ms, đỉnh 450 ms, draw 142/142. Kiểm tra ngắn, không thay mốc [60 s](PERFORMANCE_BUDGET.md). |
+
+**Tài liệu 1.1 đã hoàn thành**. Kiểm tra Markdown bằng Node tại máy gồm đường dẫn nội bộ, bảng, mã AC và dependency 22 bước, cặp hàng 116 ID tương tác, đối chiếu lịch sử 00–06 với HEAD. Kiểm phạm vi bằng `git status --porcelain --untracked-files=all`, `git diff --check` và `git diff --exit-code -- src public tests reference docs/evidence package.json package-lock.json playwright.config.ts vite.config.ts tsconfig.json`. Không đổi mã hoặc bằng chứng cũ. Hồi quy game vẫn PARTIAL theo K11-01.
+
+Chưa chạy Chrome/Edge trong lượt này, chưa chơi thử thủ công, nghe duyệt, quay clip, thử máy Android/iOS thật, live weather, QA-01–05 hay đo tách CPU/GPU. Dừng ở tài liệu, chờ giao việc. Khi có phép, kiểm lại baseline rồi bắt đầu PA-01.
 
 ## Phase 00 · Project Initialization & Foundation · 14/12/2026
 

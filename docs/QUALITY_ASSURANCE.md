@@ -1,0 +1,31 @@
+# Quy trình kiểm chứng · Development Kit 1.1
+
+Áp dụng cho từng phiên được giao. [ACCEPTANCE](ACCEPTANCE.md) phân bổ mã, phase con định nghĩa kết quả riêng, domain giữ luật. Không chạy cả roadmap. Một lượt sửa tài liệu chỉ kiểm toán, baseline và kiểm chứng tài liệu. Không tự triển khai để sửa một phát hiện.
+
+## Gate chung
+
+| Nhóm | Thử và điều kiện đạt | Bằng chứng |
+|---|---|---|
+| Chức năng | Thử luồng chính, guard sai, mốc trước/đúng/sau, cancel, double tap, lỗi và phục hồi. Đối chiếu trạng thái và thông báo. | Test seed, clock giả và hành trình dist qua input. |
+| Hình | So cùng camera, giờ, thời tiết, fixture và preset. Không clip, placeholder hay mất thông tin. Duyệt UX-04/07 ở 09.9. | [V1–V6](VISUAL_QUALITY.md) theo phạm vi, ảnh gốc trước/sau, phí render, người duyệt. |
+| Tương tác | Mỗi ID bị tác động thử chuột/phím và touch, đúng đích, sát ngưỡng, khuất, rời, giữ, đổi tool, ngắt, lỗi ghi. Không trừ hai lần, không tự làm lại. | ID [ma trận](INTERACTION_MATRIX.md), log lệnh/kết quả, phản hồi nhìn/nghe và rung nếu có. |
+| Hoạt ảnh | Chạm đúng đích, chuyển pose liên tục, không trượt rõ, âm/chuyển động cùng nhịp, bỏ qua clip không đổi dữ liệu. | [ANIMATION](ANIMATION.md), video nếu có thể, nếu thiếu ghi lý do và chuỗi frame có thời gian. |
+| Hiệu năng | Trước/sau ngay từ 06A. Đạt giới hạn của phase, ghi cả frame bất thường, không giảm đúng đắn gameplay. | [Giao thức đo](PERFORMANCE_BUDGET.md), file số liệu và trace khi có spike. |
+| Tiếp cận | Thao tác menu không chuột, focus trở lại, giảm chuyển động, mute, Assist, dấu hiệu ngoài màu, chữ phóng to và vùng chạm. | Đo tương phản, kích thước và ghi playtest theo [UI](UI_DESIGN_SYSTEM.md). |
+| Hồi quy | Không bỏ test, không nới timeout/đổi kỳ vọng để qua. Test cũ trượt phải tái hiện, phân biệt công cụ với lỗi sản phẩm, giữ log đầu và chạy lại. | Lệnh, exit, số qua/trượt/bỏ qua và build của từng lượt. |
+| Nền tảng | Chrome/Edge desktop, Chromium tự động, Chrome Android và Safari iOS thật. 1920×1080, 1366×768, 1024×768, 844×390, 667×375, 390×844. Thử xoay, safe area, đa chạm, mất focus và context. | Máy, OS, browser, độ phân giải và input thật. Ghi riêng emulation. |
+| Save | Thử v1–5 và schema đích, bản tương lai, hỏng, đầy, thiếu quyền, ghi chậm/lỗi, hai thẻ có/không Web Locks. Reload trước và sau xác nhận, giữ pending, revision, previous, beforeReplace và settings. | Fixture không chứa dữ liệu riêng, so snapshot và tổng theo ID trước/sau. |
+
+## Lệnh và phạm vi
+
+- Ghi `git status --short --branch`, `git rev-parse --short HEAD`, phiên bản Node/npm. Đọc [PROGRESS](PROGRESS.md), file phase và thay đổi người dùng. Chạy trước và sau khi triển khai `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `git diff --check`.
+- Dùng CLI đã cài. Sau build, `node_modules/.bin/playwright.cmd test --project=chromium --reporter=list --output=test-results/qa-run` chạy toàn bộ Chromium. Smoke chọn theo tên test thực với `--list`. Mỗi phase ít nhất chạy các tệp liên quan, scene, fishing và inventory, cùng regression farm clock trong unit. Chạy `npm run test:desktop` nếu có hai browser, ghi rõ bộ lọc 1366×768/desktop movement của cấu hình. Không suy rộng thành full suite trên hai browser này.
+- Chạy từ thư mục làm việc riêng bên dưới test-results và trỏ `--config=../../playwright.config.ts` khi cần giữ ảnh tạm. Chọn output mới mỗi lần. Không bật FISH_EVIDENCE, INVENTORY_EVIDENCE, DEPTH_EVIDENCE hoặc chạy tests/capture.mjs lên thư mục lịch sử. Không cài thêm công cụ khi chưa được phép. Các bài mới dùng profile độc lập, không dùng save người chơi.
+- Fixture phải qua validator. Có thể chuẩn bị trạng thái bằng domain trước khi mở trang, ghi rõ thao tác nào được dựng. Xác nhận cùng luồng qua UI thật, camera WebGL và IndexedDB. Test FPS giả lập không thay đo latency thiết bị. Test audio phát node không thay nghe thử. Các phép đo không có thiết bị ghi UNVERIFIED.
+- Playtest thủ công các phase trải nghiệm, ghi nhiệm vụ, lạc hướng, bấm nhầm, mỏi tay, chóng mặt, độ rõ và mức thư giãn. 11.5 cần ít nhất 3 phiên 20 phút gồm người chơi thực hiện, đủ desktop và mobile, một lượt không hướng dẫn, một lượt Assist, một lượt đầy tải. Ghi lỗi, biện pháp, thử lại. Thiếu người chơi còn UNVERIFIED.
+
+## Hồ sơ và điều kiện dừng
+
+Mỗi AC ghi ngày, mã, phase, commit/build hoặc hash diff, fixture, thiết bị, các bước, expected/actual, lệnh và exit, link ảnh/log/video, PASS/FAIL/UNVERIFIED, giới hạn và người duyệt khi cần. PASS đòi đủ bằng chứng trong phạm vi. FAIL khi kết quả sai. UNVERIFIED khi thiếu phép thử. DEFERRED chỉ theo dependency đã định, không chuyển thành PASS. Ghi mức độ và nơi tái kiểm trong KNOWN_ISSUES. Mất dữ liệu, nhân thưởng, kẹt luồng chính, crash hoặc mất quyền kiểm soát là blocker.
+
+Một phiên có thể đạt phần được giao trước khi phase cha đóng. Đủ AC bắt buộc và hồi quy mới DONE. Thiếu bằng chứng hoặc còn lỗi thì PARTIAL, không thể tiếp tục thì BLOCKED. Thiết bị thật là bắt buộc tại gate trải nghiệm quy định trong phase và QA-02, không hồi tố thay kết quả 00–06. Ngoại lệ release cần quyết định rõ theo REL-03, không đổi trạng thái AC cũ. Cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST và [handover](../PROJECT_HANDOVER.md), báo cáo rồi dừng.

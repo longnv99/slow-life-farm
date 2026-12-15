@@ -1,0 +1,13 @@
+# Chuẩn hoạt ảnh và tiếp xúc
+
+**Mốc hiện tại**. [Tackle](../src/render/tackle.ts) đã dựng tay cầm cần. [Garden](../src/render/garden.ts) diễn dụng cụ tại luống trong khoảng 0,8 s. [Gà](../src/render/chickens.ts) và [đàn](../src/render/livestock.ts) ghép khớp và phối tư thế thủ tục. Bảo toàn nhịp theo quãng đường, ID và hành vi khi thay hình.
+
+| Lớp | Hợp đồng trình diễn | Kiểm tra tại tốc độ thật và phát chậm |
+|---|---|---|
+| Tay 06A | Gốc theo camera, hai cánh tay có vai/khuỷu/cổ tay hợp lý, điểm nắm trái/phải theo từng dụng cụ. Idle thở nhẹ, đi/chạy đổi biên độ, thu tay khi áp tường. Chuyển hạ → đổi grip → nâng, blend từ pose thực khi đổi liên tiếp. | 6 slot, FOV 65/70/90, pitch cực trị, đổi giữa bước/nhảy, không lộ gốc tay, xuyên cán, che tâm hoặc có hai cần. |
+| Hành động 06B | Chuẩn bị → chạm → giữ/lặp nếu cần → rút hoặc hủy. Đích thế giới, điểm nắm và mốc hiệu ứng dùng cùng phép biến đổi. Khớp procedural cho nhìn, ngón và offset nhỏ. Rig xương cho động tác nhiều khớp khi chứng minh lợi ích. | Tắt clip vẫn cho cùng snapshot. Xem frame đặt tay lên tay nắm, cuốc chạm đất, dòng nước chạm đúng ô, lông và tay khi chăm. Cue chạm hình và âm yêu cầu cách mốc logic ≤1 frame trình bày ở tốc độ ổn định, đo riêng trễ thiết bị. |
+| Câu 06B/09.4 | Pose theo Charging/Casting, đường bay chung arc, guồng theo winding, võng dây và cong cần theo tension/surge, phao và splash theo cùng điểm chạm. Khi bắt, trình diễn giữ/thả đồng bộ kết quả. | So đầu dây với khoen và phao ở 3/25 m, tay khi nhả, cú giật, cả hai lỗi dây, camera steady và reload pending. Không phát lại thưởng. |
+| Nhà 07 | Cửa quay quanh bản lề, ray ngăn kéo giới hạn, tay theo núm. Ngồi/nằm đổi chiều cao mắt có lối thoát, chế độ giảm chuyển động chuyển trực tiếp. Rót, khuấy, nhấc tách theo điểm tựa. | Thử gián đoạn từng đoạn, ghế sát tường, xoay món kề cửa. Không khóa camera sau khi rời. |
+| Đàn 09.6 | Đặt chân theo stride thực, giữ tiếp xúc chân trụ, trọng tâm theo dáng. Nhìn và tai/đuôi có giới hạn. Gà mổ, vịt mò nước, dê bứt lá, cừu gặm cỏ, bò nhai lại. Blend nghỉ, ngủ, ăn uống, chăm và trú. | Cho từng loài đi thẳng/quay/dừng, đầu tới máng, chân chạm sàn, không trượt rõ hoặc bật tư thế ở LOD. Kiểm 16 con, một cảnh cận và một cảnh xa. |
+
+**Ngân sách**. Ưu tiên tái dùng khớp, vật liệu và clip. Chỉ cập nhật xương chi tiết trong tầm cần thấy, phục hồi theo thời gian active khi trở lại. Không giảm tần số AI để tiết kiệm hoạt ảnh. Lưu số xương/đỉnh, số bộ trộn, ms CPU, draw và chi phí bóng theo lớp. Giữ clip ngắn hoặc chuỗi frame có timestamp trước/sau cùng input, log marker và phản hồi playtest. Không coi một ảnh là bằng chứng blend.

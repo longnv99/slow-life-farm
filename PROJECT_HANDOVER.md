@@ -1,0 +1,345 @@
+# SLOW LIFE – Lakeside Farm Retreat
+## Bàn giao dự án · Development Kit v1.1 · 15/12/2026
+
+**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã có thể đi lại, trồng cây, chăm đàn, câu cá, mua bán và lưu tiến trình. **Hồi quy hiện tại PARTIAL** vì hai ca chăm gà hết thời gian chờ sau reload. Chưa xác định nguyên nhân. Chưa có phase lập trình nào đang thực hiện.
+
+| Phạm vi | Trạng thái tại thời điểm bàn giao |
+|---|---|
+| Mã đang đánh giá | Nhánh `main`, mốc mã game `6cbf4ab`, package `0.0.1`, world schema v5. |
+| Tài liệu | Kit v1.1 và tệp bàn giao được bổ sung sau mốc `6cbf4ab`. Nếu checkout riêng mốc đó, bạn sẽ thấy bộ tài liệu cũ. |
+| Kết quả gần nhất | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
+| Việc nên giao đầu tiên | Điều tra K11-01 trên baseline độc lập. Phase tiếp theo của roadmap là 06A, bắt đầu bằng PA-01 khi được giao. |
+| Mục đích tệp | Dùng độc lập để review kiến trúc, lộ trình và chất lượng, hoặc soạn prompt. Các liên kết tương đối dẫn tới mã, đặc tả và bằng chứng khi mở trong repo. |
+
+**Cách đọc trạng thái** — DONE thuộc phạm vi nghiệm thu tại thời điểm đóng phase. PASS/FAIL thuộc một phép thử trên một build cụ thể. UNVERIFIED là thiếu bằng chứng. NOT STARTED là chưa triển khai phạm vi mới. Các con số ở mục 11–12 là tiêu chí hoặc thông số dự kiến. Mục 13 ghi kết quả thực đã lưu. Lần cập nhật tài liệu này không chạy lại game.
+
+## 1. Sản phẩm và tầm nhìn
+
+*A little farm. A quiet lake. A slower life.* Trò chơi 3D góc nhìn thứ nhất, một người chơi, trên trình duyệt desktop và mobile. Bối cảnh cao nguyên lấy cảm hứng Đà Lạt, gồm nhà gỗ, hiên nhìn ra hồ, rừng thông, vườn, nhà kính và đồng cỏ. Một cảnh liên tục, tiến trình lưu trên thiết bị, không cần tài khoản.
+
+Người chơi có thể gieo một luống rồi nghỉ, thu trứng, câu một con cá hoặc dành cả phiên để mở rộng farm. Mục tiêu cho phiên 5 phút là làm được một việc có ích. Phiên dài hơn dành cho chăm sóc, sưu tập và tùy biến. Nấu ăn, pha trà, nghỉ bên lò và trang trí thuộc kế hoạch 07. Trời, ánh sáng và âm thanh thay đổi theo môi trường thuộc 08.
+
+Tiêu chuẩn trải nghiệm là **điều khiển đơn giản, tiếp xúc thuyết phục, kết quả dễ hiểu**. Người chơi cần thấy nước chạm đúng ô, nghe chất liệu dưới chân và biết lúc nào đồ đã vào túi. Đây là đích thiết kế. Giữ quyền bỏ qua hoạt động, không phạt offline, không ép lịch, stamina, nhiệm vụ, nợ, chết vật nuôi hay quảng cáo. V1 không có multiplayer, xây tự do hoặc bản đồ mới. Xem [Game Design](docs/GAME_DESIGN.md).
+
+## 2. Tech stack và kiến trúc đang chạy
+
+Phiên bản theo [package.json](package.json) và [lockfile](package-lock.json). Node hỗ trợ `^20.19.0 || >=22.13.0`. Ứng dụng ESM dùng TypeScript 5.9.3, React/React DOM 19.3.1, Vite 8.4.3, Three.js 0.187.0 và React Three Fiber 9.8.2. Hình qua WebGL2, UI qua DOM/CSS, âm qua Web Audio. Kiểm tra bằng ESLint 10.17.0, Vitest 4.1.12 và Playwright 1.66.0. Không có backend riêng, đăng nhập hay cloud save. Vercel static là hướng triển khai dự kiến.
+
+### Một thao tác đi qua hệ thống như thế nào
+
+1. [main.tsx](src/main.tsx) thử WebGL2. [App](src/ui/App.tsx) quản lý vòng đời trang, dialog, tạm dừng và tải lười [Lake](src/render/Lake.tsx). Bàn phím, chuột và touch cùng đi qua `Input`. Lệnh và delta được lấy theo bước mô phỏng để tránh thực hiện lại khi một frame có nhiều tick.
+2. `useFrame` trong Lake điều phối [FixedLoop](src/core/loop.ts) ở 60 Hz, tối đa 5 bước mỗi frame và báo bước bỏ. Di chuyển cập nhật pose, `FarmSession.step` tiến mô phỏng, `Interaction.update` xử lý lệnh trong ngữ cảnh hiện tại. FSM câu có khóa điều khiển riêng. AI phân lượt quyết định 4 Hz, di chuyển ở bước mô phỏng, pulse nông trại 1 Hz.
+3. Domain TypeScript kiểm điều kiện, tạo trạng thái mới và phản hồi. Ví dụ khi hái, kiểm ô chín và sức chứa trước khi đổi ô cùng túi. `FarmSession` đánh dấu thay đổi, tuần tự hóa lần ghi, theo dõi revision và bản đã commit. Cử động có thể phát ngay. Xác nhận nhận hàng chờ đúng phiên bản túi được ghi.
+4. Lake nội suy camera, đồng bộ cây, đàn, cần, âm và hiệu ứng, cập nhật HUD theo sự kiện hoặc khoảng 0,125 giây. Có instancing, LOD cây, cache phản chiếu và cập nhật bóng khi cần. DPR hiện giới hạn theo `pointer: coarse` ở 1 hoặc 1,5. Chưa có ba preset hoàn chỉnh.
+
+**Hai miền thời gian.** FarmClock chỉ tiến khi phiên chơi active. Hệ số 1×/2×/4× tác động tăng trưởng, nhu cầu và sản lượng, giữ nguyên nhịp câu. Pause, nền, thời gian đóng trang và đổi giờ máy không được bù tiến trình. Hiện Lake truyền `normal`, ban ngày, câu dùng điều kiện mặc định. Domain đã nhận được tín hiệu thử. EnvironmentClock và nguồn live còn chờ 08.
+
+**Dữ liệu bền vững.** World v5 trong IndexedDB v1 có `current`, `previous` và `beforeReplace`, đọc dữ liệu Farm Retreat v1–4 hợp lệ. Revision được kiểm khi ghi, kết hợp Web Locks nếu hỗ trợ. Các thay đổi quan trọng yêu cầu ghi sớm, các lần ghi nối tiếp dùng snapshot. Khôi phục, nhập JSON tối đa 512 KiB và tạo mới có kiểm tra, xác nhận thay thế. LocalStorage settings v1 chứa sensitivity, Assist, steady riêng. Reload khôi phục tiến trình và phần thưởng cá đang chờ. Người chơi trở về hiên.
+
+## 3. Bản đồ thư mục và trách nhiệm
+
+| Nơi đọc | Trách nhiệm và ranh giới |
+|---|---|
+| [src/config.ts](src/config.ts), [core/](src/core/), [input/](src/input/) | Nhịp tick, thông số hiển thị, namespace, pose và chuyển động trong `preview.ts`. `browser.ts` nối sự kiện trình duyệt, `input.ts` chuẩn hóa lệnh và hủy input. |
+| [src/world/](src/world/) | `layout.ts` định nghĩa tọa độ, vật cản, điểm tương tác. `navigation.ts` kiểm di chuyển, ray và che khuất. `interaction.ts` xử lý tool, hold, hủy, nhãn và HUD. |
+| [src/farm/](src/farm/) | `config.ts` giữ balance. `farm.ts` tạo, tiến thời gian, thao tác, van tưới, kiểm `validFarm`. `expansion.ts` tính điều kiện mở rộng. [session.ts](src/farm/session.ts) nối domain, AI, câu và hàng đợi ghi. |
+| [src/animals/](src/animals/) | `config.ts` loài, sức chứa, cá thể. `herd.ts` nhu cầu và sản phẩm. `ai.ts` chọn hành vi, di chuyển. `actions.ts` chăm và thu. |
+| [src/fishing/](src/fishing/) | `cast.ts` kiểm điểm rơi, `fishing.ts` điều khiển trạng thái và lực, `config.ts` thông số loài/cần, `journal.ts` sổ cá. |
+| [src/inventory/](src/inventory/), [persistence/](src/persistence/) | `items.ts` sức chứa, `trade.ts` xem trước và giao dịch. `save.ts` hợp đồng snapshot, `world.ts` migration và repository, `settings.ts` cấu hình thiết bị. |
+| [src/render/](src/render/), [audio/](src/audio/) | `Lake.tsx` nối loop và render pass. `Deck`, terrain, shore, sky, nature, structures dựng cảnh. Garden, plants, chickens, livestock, tackle biểu diễn gameplay. `FarmAudio` tổng hợp âm sau thao tác mở khóa. |
+| [src/ui/](src/ui/), [public/](public/) | `App` điều phối lớp phủ. `Garden`, `Fishing`, `Inventory`, `Saves` và CSS là giao diện. Public có `lake.svg`. Phần lớn hình và âm tạo trong mã. |
+| [tests/unit/](tests/unit/), [tests/browser/](tests/browser/) | Test logic và hành trình trình duyệt. [fullFarm.ts](tests/fullFarm.ts) dựng farm đầy, [legacy.ts](tests/legacy.ts) hỗ trợ dữ liệu cũ. [Playwright config](playwright.config.ts) quy định project và phạm vi. |
+| [docs/](docs/), [phases/](phases/), [docs/evidence/](docs/evidence/) | Luật, quyết định, tiến độ, rủi ro, chỉ dẫn từng phase, ảnh và log đo lịch sử. [reference/fishing/](reference/fishing/) chỉ để đối chiếu luật câu. `dist/` và `test-results/` là đầu ra cục bộ. |
+
+## 4. Phase đã đóng, đang làm và chưa bắt đầu
+
+Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test tại từng mốc, không cộng dồn giữa các dòng.
+
+| Phase | Phạm vi DONE tại thời điểm đóng | Bằng chứng lịch sử |
+|---|---|---|
+| [00 · Foundation](phases/00-audit.md) | Khởi tạo mới, scene thử, input, loop, storage | 14/12 · INIT-01–05, 16 unit, 16 browser |
+| [01 · Farm World](phases/01-world.md) | Bản đồ, va chạm, hotbar, camera, desktop và touch | 14/12 · WORLD-01–03, 34 unit, 20 browser. WORLD-04 qua tại 04 |
+| [02 · Farming](phases/02-farming.md) | 12 ô thử, 3 giống, chăm và thu, clock, save tối thiểu | 14/12 · FARM-01–07 theo phạm vi, 51 unit, 34 browser. Nhà kính kiểm ở 06 |
+| [03 · Animals](phases/03-animals.md) | 3 gà, AI, nhu cầu, trứng và lưu | 15/12 · AN-01–04, AN-06 cho gà, 70 unit, 37 ca browser qua nhiều lượt |
+| [04 · Fishing](phases/04-fishing.md) | FSM câu mới, 4 loài, sổ, Assist, phần thưởng chờ. Mốc vertical slice | 15/12 · FISH-01–05, WORLD-04, 90 unit, 5 ca câu và 17 ca hồi quy Chromium trên build cuối |
+| [05 · Inventory](phases/05-inventory.md) | Túi, kho, quầy, phục hồi và đa thẻ | 15/12 · LIFE-01–02, SAVE-01–05, 99 unit |
+| [06 · Farm Expansion](phases/06-farm-depth.md) | 8 cây, đất mở rộng, nhà kính, đủ 5 loài nuôi. Mốc alpha | 15/12 · FARM-01–07, AN-01–04, AN-06, 136 unit, 24 ca Chromium qua nhiều lượt |
+
+**Đang thực hiện** — Không có phase code đang mở. K11-01 là issue đang mở sau audit. **Chưa bắt đầu** — 06A, 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11. Việc đã có một số cây và loài trong mục tiêu beta không đồng nghĩa đã qua gate beta.
+
+## 5. Gameplay đã triển khai và mức hoàn thiện
+
+| Hệ thống | Chơi được ở mốc hiện tại | Giới hạn nghiệm thu |
+|---|---|---|
+| Thế giới | Bản đồ 150 × 150 m, xuất phát ở hiên, đường ra hồ và bến, vườn, chuồng, kho, quầy, đồng cỏ. Đi, chạy bằng Shift, nhảy, kéo nhìn, nhấp hoặc E và điều khiển touch. Hotbar 6 slot. | Tuyến di chuyển đã có test. Chuyển động, chạm vật và nội thất còn các bước 06A–07. |
+| [Vườn](docs/FARMING.md) | Mở 24 → 36 → 48 ô ngoài, 100 xu mỗi 12 ô. Nhà kính 12 ô mua riêng 200 xu, khô chậm, cách mưa và có van. Xà lách, cà rốt, cà chua, dâu tây, bắp cải, hướng dương, khoai tây, bí đỏ. Cà chua và dâu có 3 lứa. | Có cuốc, gieo, bón, tưới giữ qua ô, hái và xác nhận nhổ. Tưới +40, tối đa 100, cooldown 1 giây mỗi ô. Mốc hình cây 25/55/100%. Khô làm chậm, túi đầy giữ cây. Thời tiết thật chưa nối. |
+| [Chăn nuôi](docs/ANIMALS.md) | Khởi đầu 3 gà. Tối đa 5 gà, 3 vịt, 3 dê, 2 cừu, 3 bò. Máng ăn, nước, nghỉ, vuốt, dọn, gắn bó và thu. Lấy trứng tại ổ, giữ 2 giây lấy sữa, 3 giây xén len. | Tích tối đa 2 lượt, kiểm ID sản phẩm đã thu. Thiếu ăn hoặc nước làm chậm sản xuất. Có lỗi kiểm thử reload gà K11-01. AN-05 stress 16 con còn chờ 11.5. |
+| [Câu cá](docs/FISHING.md) | Rô phi, chép, trắm cỏ, hồi vân. Tích lực 1,5 giây, tầm 3–25 m, chờ, cắn, kéo, giữ/thả, kỷ lục. Cửa sổ giật 4 giây, Assist 7 giây. Quá căng >80% liên tục 2 giây hoặc quá chùng <20% trong 3 giây sẽ mất cá, Assist nhân đôi thời hạn. | Có hồi quy FSM và pending. Chốt loài/thời gian chờ khi phao chạm nước, thông số kéo khi bite. Không khôi phục giữa lúc quăng/kéo. Chưa kiểm với nguồn môi trường live. |
+| [Kinh tế và túi](docs/LIFE_ECONOMY.md) | 100 xu, 6 hạt mỗi giống xà lách, cà rốt, cà chua và 6 phân. Túi 24 ô, kho 48, stack 99. Xem giá, số lượng, xác nhận giao dịch, chuyển kho, mở đất và chuồng. Cứu trợ 3 hạt xà lách khi còn dưới 4 xu, hết hạt ở cả hai ngăn, hết cây và còn chỗ. | Có guard thiếu tiền, đầy kho, giao dịch lặp. Cân bằng thu nhập, giá và tốc độ mở rộng chờ playtest dài. Chưa nấu hay bán món ăn. |
+| [Lưu và phục hồi](src/persistence/world.ts) | Tự lưu, lưu thủ công, bản trước, điểm trước thay thế, export/import và xử lý xung đột thẻ. | 8 ca inventory qua ở audit. Luồng chăm gà qua reload chưa được xác nhận trọn vẹn. Dữ liệu phụ thuộc origin và hồ sơ trình duyệt. |
+| Đời sống và môi trường | Có nhà, công trình, sổ cá, thông tin đàn, âm công cụ, vật nuôi và câu. | Nhiều vật trong nhà chỉ có thông tin. Chưa có bộ hoạt động nhà, sổ tổng, chu kỳ trời, thời tiết trực tiếp hoặc hệ âm môi trường hoàn chỉnh. |
+
+## 6. Đánh giá chất lượng sản phẩm hiện tại
+
+Đánh giá dưới đây dựa trên mã, ảnh và test trong [audit 15 nhóm](docs/PROJECT_AUDIT.md). Cảm giác thư giãn, độ tự nhiên, độ mỏi và mức dễ học cần người chơi đánh giá.
+
+| Khía cạnh | Quan sát có căn cứ | Điều cần xác minh hoặc cải thiện |
+|---|---|---|
+| Đồ họa | [Vườn](docs/evidence/06/garden.png) đọc rõ luống và giống. [Kính](docs/evidence/06/interior.png) có khung mái, lối gỗ và van. [Bò](docs/evidence/06/cow.png) có hình dáng và mảng lông dễ nhận. | Lá phẳng, quả lặp, chân và thân còn lộ khối, hàng thông ít biến thiên. Cần xem chuyển trọng lượng, bóng tiếp xúc và chuyển LOD trong clip. Chưa duyệt art cuối. |
+| Gameplay | Các vòng trồng, nuôi, câu, bán, tái đầu tư và lưu đã liên kết. Hủy và đầy túi có đường xử lý. | Độ sâu sinh hoạt và động lực chơi nhiều phiên chưa được kiểm chứng. Chưa đủ dữ liệu để đổi balance. |
+| Player Movement | [move](src/core/preview.ts) lấy hướng theo yaw, tốc độ đi 2,65 m/s, chạy 4,8 m/s, mắt 1,65 m, FOV 70°, pitch ±1,42 rad. Có nhảy, trọng lực, trượt theo trục và nội suy. | Tốc độ ngang đổi tức thì, thiếu gia tốc, nhịp chân, dốc/bậc và camera xử lý trần riêng. Một mức độ nhạy chung, chưa có chạy touch tương đương Shift. |
+| World Interaction | [Navigation](src/world/navigation.ts) dùng lưới 5 m, bán kính 0,32 m, bước con ≤6 cm. Ray trung tâm xét hộp gần nhất và che khuất trong tầm 2,5 m. Đã có giữ tưới, chăm, thu và câu. | HUD, viền và lệnh còn có thể truy vấn đích riêng. Dễ lệch khi mục tiêu di động. Thiếu tay dùng chung, dung sai ngắm và mốc tiếp xúc. Ảnh vuốt gà/xén len trong audit chủ yếu cho thấy phản hồi HUD. |
+| UI/UX | Có dialog, focus-visible, safe area, thông báo ghi, [giá và tồn](docs/evidence/05/touch-shop.png), [chọn giống](docs/evidence/06/compact-seeds.png), [chỉ báo căng dây](docs/evidence/04/touch-fight.png). | Bảng hạt sát joystick và hotbar ở màn nhỏ. Sổ còn tách, thiếu menu chính, tutorial và trợ năng toàn cục. Chưa có kết luận về tỷ lệ bấm nhầm trên máy thật. |
+| Âm và phản hồi | Âm tổng hợp sau gesture, có mute, pan và suy giảm theo vị trí đàn. Hình tay cầm cần và dây đã có. | Cần nhịp bước theo vật liệu, âm trong/ngoài nhà, chuyển cảnh mượt, nghe thử và thử rung trên phần cứng. |
+
+## 7. Hạn chế, technical debt và known issues
+
+### K11-01 · OPEN · ưu tiên cao
+
+[Ca chăm gà](tests/browser/animals.spec.ts) dừng ở dòng 143 khi chờ revision sau reload tăng trong 10 giây. Lượt đầy đủ ghi desktop 39 → 39, touch giả lập 36 → 36. Chạy riêng vẫn trượt cả hai, lần lượt 39 → 39 và 38 → 38. Kiểm tra trước reload đã thấy hai trứng và việc dọn chuồng. Các assertion nội dung sau điểm chờ chưa chạy.
+
+Trong **lượt trace desktop riêng**, snapshot trước reload và hai lần đọc sau đó trùng nhau ở revision 37, vẫn có 2 trứng. Lần evaluate thứ hai mất khoảng 9,93 giây, đồng thời có cảnh báo bỏ 129 bước. Thời gian này bao gồm chờ trình duyệt. Chưa biết lúc nào mô phỏng chạy lại hoặc giao dịch mới hoàn tất. **Chưa có kết luận mất save, lỗi IndexedDB, GPU hay lỗi test.** Trace tạm không nằm trong Git. [Nhật ký và giới hạn suy luận](docs/KNOWN_ISSUES.md) là nguồn đối chiếu.
+
+### Các vấn đề khác cần giữ mở
+
+| ID | Rủi ro hoặc giới hạn thực tế | Cách xử lý dự kiến |
+|---|---|---|
+| P03-05 | Khi mở lại, AI tính lại hành vi tại vị trí lưu. Thời gian chờ vuốt có thể lệch dưới một giây do đồng hồ active lưu theo giây nguyên. | Kiểm ranh giới cooldown khi điều tra reload. |
+| P05-03, P06-04 | Chỉ lần ghi hoàn tất được bảo đảm khi đóng cưỡng bức. Thẻ chỉ đọc cần tải lại để nhận quyền ghi. Build cũ không đọc v5. | Thử ghi chậm, quota, xung đột, bản hỏng, khôi phục và xuất dữ liệu trong bộ nhớ. Dùng profile thử riêng. |
+| P00-01, P06-02 | Chunk Lake còn cảnh báo, vườn đầy có khung hình rất dài dù trung vị gần 60 FPS. | Đo từng pass, CPU, GC và shader trước khi hạ chất lượng. P06-01 về cập nhật ẩm đã đóng. |
+| P05-04, P06-03 | Giá, hệ số khí hậu và tốc độ kiếm tiền là cấu hình thử. | Ghi hành trình kiếm và tiêu xu qua nhiều phiên trước thay đổi. |
+| P06-05, K11-04 | Thiếu máy thật, duyệt hình/âm, bộ nhớ dài hạn, ngân sách theo thiết bị và nguồn live. | Giữ UNVERIFIED cho từng phần còn thiếu. |
+| K11-02, K11-03 | Rủi ro tương lai của công thức cá và thay pose camera. | Xử lý theo dependency ở mục 14. Chưa có lỗi bếp trong runtime vì bếp chưa được xây. |
+
+Nợ kiến trúc tập trung tại `Lake` đang điều phối simulation, khóa câu, hiệu ứng và pass hình, và `App` đang giữ nhiều trạng thái panel/input. Việc tách các phần này nên bám theo thay đổi cụ thể và có test giữ nguyên thứ tự tick. P06-07 về xác nhận thu hoạch quá sớm đã đóng theo D40, cần phân biệt với K11-01.
+
+## 8. Quyết định kỹ thuật cần giữ
+
+[DECISIONS](docs/DECISIONS.md) lưu diễn biến D01–D45. Khi viết prompt, phân biệt hành vi hiện tại với hướng thiết kế đã chọn.
+
+- **D06, D08, D12–15.** Dự án greenfield, không nhập source hay save Fishing Retreat. Giữ hệ mét trên mặt XZ, pose và input dùng chung, gameplay TypeScript tách renderer. Mặc định dùng collision đơn giản và stack hiện có.
+- **D16–25, D35–39.** Giữ luật tăng trưởng, sản lượng, nhu cầu và các ID ổn định qua mở rộng. Đặt thông số trong config. Thay mesh, khoảng cách vẽ hay clip không được đổi tick sản xuất.
+- **D26–33.** Mỗi lần bắt tạo `pendingCatch` và cập nhật sổ một lần theo catch ID. Keep chuyển vào túi, Release vẫn giữ kỷ lục. Nếu đầy có thể cất bớt đồ hoặc thả. Dữ liệu v5 kiểm từng loài theo `túi + kho = kept − sold`.
+- **D34, D40.** Tách version world, DB và settings. Giữ khóa, revision, backup và kiểm tra dữ liệu khi thay thế. Phân biệt phản hồi đầu vào với xác nhận đã nhận đồ. Một lần ghi cũ hoàn tất không xác nhận cho lần mới.
+- **D41–45 · hướng Kit 1.1.** Chốt pose trước khi nâng chọn đích, chốt giao dịch trước nhà. Dự kiến thêm lớp nối cho pose, đích, phản hồi và môi trường khi cần. Giữ logic commit độc lập animation, âm và rung. Phương án migration bếp còn chờ quyết định. Duyệt asset theo hình, chi phí và quyền sử dụng.
+
+## 9. Từ Development Kit v1.0 đến v1.1
+
+Đối chiếu roadmap ở `6cbf4ab` với [roadmap hiện tại](docs/ROADMAP.md). Số phiên bản Kit mô tả bộ tài liệu phát triển. Lần nâng Kit không thay runtime, dependency, schema, build config hay kết quả 00–06.
+
+| Trước v1.1 | Thay đổi trong v1.1 |
+|---|---|
+| 13 phase 00–12, từ 06 sang 07 | 15 phase cấp chính. Chèn 06A và 06B, giữ mục tiêu nhà, môi trường và release. |
+| 09 Art polish, 10 UX, 11 Optimization & QA là ba phase tổng | Tách lần lượt 10, 6, 6 bước. Mỗi bước có file, dependency, AC, cách kiểm, phạm vi loại trừ và prompt. Phase cha còn gate tích hợp. |
+| Luật theo domain và gate tổng | Bổ sung kiểm toán 15 nhóm, [ma trận tương tác](docs/INTERACTION_MATRIX.md), chuẩn tay, camera, vật liệu, hình, UI, profiling và QA. |
+| Đã có yêu cầu ảnh, license và hiệu năng | Quy định sáu góc so sánh, duyệt ảnh thật, đo trước/sau từ 06A, frame pacing, stress, chơi thử và điều kiện dừng. |
+
+Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có nền và thiếu một phần, 30 “Mới” chưa có hành vi đó. Một dòng có thể áp dụng nhiều đối tượng. Cột phản hồi đích là yêu cầu cho tương lai. Không dùng tổng số ID làm số tính năng hoàn thành.
+
+## 10. Roadmap v1.1 và dependency
+
+**Đã đóng** — 00 → 01 → 02 → 03 → 04 (vertical slice) → 05 → 06 (alpha).
+
+**Kế hoạch** — 06A → 06B → 07 → 08 → 09 → 10 (beta) → 11 (ứng viên phát hành) → 12. Mỗi bước cần gate trước. Đóng hết bước con vẫn phải kiểm gate tích hợp của phase cha.
+
+| Phase chưa triển khai | Sau | Mục tiêu | Gate cấp phase |
+|---|---|---|---|
+| [06A · Player Movement & Game Feel](phases/06a-player.md) | 06 | Ổn định pose, camera, điều khiển và tay | PA-01–04, WORLD-01–04, FISH-01–05, SAVE-01–05 |
+| [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
+| [07 · Homestead & Daily Life](phases/07-homestead.md) | 06B | Nội thất dùng được, bếp, trang trí, sổ | LIFE-03–06, lối đi, SAVE-01–05, FISH-01–05 |
+| [08 · Weather, Time & Audio](phases/08-environment.md) | 07 | Một nguồn môi trường cho hình, âm và gameplay | ENV-01–07, UX-05, hồi quy chung |
+| [09 · Visual Overhaul & Immersion](phases/09-visuals.md) | 08 | Hình nhất quán từ cảnh xa đến tay người chơi | VA-00–09, UX-04 và UX-07, đủ quyền, hết placeholder, hồi quy qua |
+| [10 · UI/UX Overhaul](phases/10-ux.md) | 09 | Luồng dễ đọc, thao tác được trên hai loại input | UI-00–05, UX-01–03 và UX-06, SAVE-01–05 |
+| [11 · Performance Optimization & QA](phases/11-qa.md) | 10 | Đo, tối ưu và thử ứng viên phát hành | PF-00–05, AN-05, QA-01–05 và mọi AC lõi |
+| [12 · Release & Deployment](phases/12-release.md) | 11 | Đóng gói, preview, hướng dẫn và phát hành khi có quyền | REL-01–04, không còn blocker nghiêm trọng |
+
+[Roadmap](docs/ROADMAP.md) **ước lượng** 41–74 phiên triển khai và kiểm chứng còn lại, cần đánh giá lại cuối 06B và 09.0. Chưa tính chờ duyệt, mua sắm hay làm asset ngoài. Không có lịch giao hoặc ngân sách đã cam kết.
+
+## 11. Phạm vi và Acceptance Criteria của các bước kế tiếp
+
+Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. **Tất cả còn ở trạng thái kế hoạch.**
+
+### 06A · Chuyển động, camera và tay
+
+| Lát công việc | Thay đổi cần đạt | Cách nghiệm thu |
+|---|---|---|
+| PA-01 · Movement | Lấy baseline trước sửa. Vận tốc ngang, hãm, grounded, độ cao, bậc, dốc, trượt, nhảy, đáp, quãng đường thật. | Replay 10 giây ở 30/60/90/144 FPS, cùng tick và không bỏ bước, lệch cuối ≤0,05 m và ≤0,5°. Lặp 10 lần đi–dừng không trôi, không lặp bước/đáp. Đi đủ tuyến, hai phía ngưỡng và mép bến. |
+| PA-02 · Camera | Tách hướng ngắm khỏi bob, sway, thở, đáp và FOV. Xử lý trần, tường, giảm chuyển động. | Ma trận đứng yên và reset giữ chuẩn. Ngắm/cast không lệch. Ở 30/60 ổn định, ≥30 mẫu mỗi kiểu nhìn, p95 từ event tới frame đổi hướng ≤2 chu kỳ hiển thị. |
+| PA-03 · Input | Độ nhạy chuột/touch riêng, remap, giữ hoặc bật/tắt, chạy touch, joystick, đệm lệnh có giới hạn và migration settings. | Thử đổi thiết bị, ba ngón, hủy riêng, mất capture, blur, xoay, phím trùng, reload, lỗi lưu. Không kẹt giữ, tự nhảy hoặc quăng. |
+| PA-04 · First-person rig | Hai tay và cẳng tay, neo cầm của 6 slot tay trống, cuốc, hạt, bình, giỏ, cần. Dùng lại tackle. | Kiểm ở FOV 65/70/90°, cạnh tường, khi nhảy và đổi nhanh. Tay không xuyên, tư thế liên tục, phao còn rõ. So playtest thường và giảm chuyển động. |
+
+[Player Experience](docs/PLAYER_EXPERIENCE.md) đề xuất thử 0,20 giây tăng tới tốc độ đi, ≤0,18 giây hãm từ đi, bậc 0,18 m và dốc 25°. Đây là điểm bắt đầu để hiệu chỉnh. 06A chỉ làm mẫu bậc/dốc, địa hình hoàn chỉnh thuộc 09.1. Giữ WORLD về tuyến, camera, touch và khả năng câu.
+
+### 06B · Tương tác và mô phỏng vật lý nhẹ
+
+Làm PB-01 rồi PB-02. PB-03–06 dùng chung hai nền tảng này. Kiểm cả chuột/phím và touch theo [World Interaction](docs/WORLD_INTERACTION.md) và từng ID trong ma trận.
+
+| Lát công việc | Phạm vi | Cách nghiệm thu |
+|---|---|---|
+| PB-01 · Chọn đích | Một kết quả cho nhãn, viền và hành động. Dung sai, ưu tiên theo ngữ cảnh, đường nhìn và khóa ID. | Hai ô sát, con trước máng, vật khuất, biên 2,5 m. Không chọn xuyên, đổi nhầm hoặc tự kích hoạt hành động phá hủy. |
+| PB-02 · Giao dịch | Mỗi ý định có mốc chạm, kiểm điều kiện, hủy và trạng thái kết quả. | Replay 1/5 tick mỗi frame, nhấn đúp, bỏ clip, lặp cue, lỗi ghi, reload trước/sau commit. Tối đa một kết quả, hủy sớm không trừ đồ. |
+| PB-03 · Vật có thể dùng | Proxy cổng, cửa, cửa sổ, ngăn kéo, công tắc, ghế/giường và nhấc–xoay–đặt snap. | Hình, âm, collider khớp. Có hủy và lối ra, không kẹp người hay chắn spawn. Mẫu thử chưa bao gồm lưu nhà. |
+| PB-04 · Vườn | Chạm đất, rắc hạt, bón, dòng nước, van, hái theo loại và giữ kéo qua ô. | Thử dãy ô xen khóa/chín, quay lại, thiếu hạt, túi đầy. Giữ đúng nguồn, cooldown và số lứa. |
+| PB-05 · Đàn và hồ | Phản ứng 5 loài, chăm/thu, dây, phao, guồng, cá quẫy, bắt/thả. | Hủy trước ngưỡng, đổi ID sản phẩm, mở sổ giữa bite, reload pending. Cùng seed cho cùng thưởng, không nhân sản phẩm. |
+| PB-06 · Vật liệu và mái | Nhịp bước, cỏ/lá, dấu chân tạm, nước bắn, gió, vùng trong/ngoài trời bằng mẫu cục bộ. | Qua đất, gỗ, mái và kính dưới mưa thử. Không xuyên mái hoặc tưới sai, âm khớp bước, thu hồi hiệu ứng. Nguồn live thuộc 08. |
+
+### 07 · Hoạt động trong nhà
+
+Dựa trên tay, proxy và cơ chế commit của 06B. Chốt migration **trước giao dịch bếp**. Thêm cửa, cửa sổ, đèn, ghế, giường, trà/cà phê, lò sưởi và sổ chung. Không thêm chỉ số đói hoặc tự tua giờ khi nghỉ.
+
+- **LIFE-03** — Salad, trứng chiên, cá nướng, súp rau. Hành động active 2–5 giây. Kiểm nguyên liệu và chỗ trống ngay trước giao dịch. Hủy sớm không mất đồ, reload không nhân món, có thể dùng hoặc bán.
+- **LIFE-04** — 12 vật trang trí đặt theo điểm snap, xem trước, xoay, xác nhận/hủy, lưu đúng và không chắn cửa hay tuyến đi.
+- **LIFE-05–06** — Hoạt động tự chọn, không phạt. Sổ cây, cá, vật nuôi, công thức mở đúng mốc, không lặp unlock. Giữ sổ cá và thành tích cũ.
+
+### 08 · Giờ, thời tiết và âm thanh
+
+Sau khi nhà, mái, đèn và điểm phát âm có thể dùng. [Time & Weather](docs/TIME_WEATHER.md) quy định mock trước, kết nối nguồn thật sau. Da Lat Reality mặc định, Local Reality cần opt-in, Creative cho chỉnh môi trường. Không lưu tọa độ chính xác.
+
+- **ENV-01–03** — Pause, background và reload không tăng farm time. Đổi giờ hoặc mode không nhảy growth. Một snapshot mỗi tick cho cây, trú mưa và cá. Giữ nhà kính cách mưa và không đổi kết quả sau bite.
+- **ENV-04–05** — Open-Meteo theo kế hoạch, kiểm đơn vị và attribution khi tích hợp. Refresh mỗi 15 phút active, timeout 8 giây, stale 60 phút. Hủy yêu cầu cũ, loại phản hồi muộn. Thử từ chối quyền, offline, cache, fallback có nhãn. Creative không fetch.
+- **ENV-06–07, UX-05** — Ánh sáng và âm chuyển mượt, Auto tôn trọng lựa chọn tay. Kiểm unlock, mute, crossfade và nghe thật. Thiếu lượt live ghi ENV-07 UNVERIFIED và chưa đóng phase.
+
+### 09 · Visual Overhaul & Immersion
+
+| Bước và mục tiêu | Sau | Phạm vi | Điều kiện nghiệm thu chính |
+|---|---|---|---|
+| [09.0 · Visual Audit & Art Direction](phases/09.0-audit.md) | 08 | Sáu góc V1–V6, ba cụm chuẩn, bảng màu và tỷ lệ. | **VA-00** · Đủ 6 góc tái lập trong dung sai, bảng quyết định có nguồn và chi phí, hướng mẫu được duyệt. |
+| [09.1 · Terrain & Landscape](phases/09.1-terrain.md) | 09.0 | Đường đất, lớp đất/đá, bờ và chuyển tiếp sân–vườn. | **VA-01** · Đi đủ hai chiều và mọi nhánh không xuyên/rơi, bờ khớp cung 3–25 m, V1/V2/V4 không hở nền. |
+| [09.2 · Vegetation & Nature](phases/09.2-vegetation.md) | 09.1 | Thông, cỏ, cẩm tú cầu, bụi, lá và gió. | **VA-02** · Đi qua cụm hai chiều không thấy vật thể bật đột ngột khi đổi LOD, gốc không trôi, tiếp xúc hồi phục, V1/V3 còn rõ tuyến. |
+| [09.3 · Architecture & Interior](phases/09.3-architecture.md) | 09.2 | Nhà, hiên, kho, chuồng, kính, gỗ bến, nội thất và dụng cụ. | **VA-03** · Đi mọi lối, mở hết hành trình, 12 vật không xuyên nhau hoặc chặn lối, V3/V5/V6 không hở khe bất thường. |
+| [09.4 · Water & Fishing Visuals](phases/09.4-water.md) | 09.3 | Hồ, mép bờ, mưa, sóng, giọt, phản chiếu, khúc xạ và bộ cần. | **VA-04** · Thấy rõ phao và dây liên tục ở cả 3 m và 25 m, gợn trùng điểm rơi, đổi trời sau bite không đổi kết quả. FISH-01–05 qua. |
+| [09.5 · Farming Visuals & Effects](phases/09.5-crops.md) | 09.4 | 8 cây × 4 giai đoạn, luống ngoài và kính, gieo/tưới/hái, tái sinh. | **VA-05** · 32 tổ hợp đúng với stage, cà chua/dâu đúng lứa, van chỉ tác động kính và không báo nhận trước ghi. |
+| [09.6 · Animal Models & Animation](phases/09.6-animals.md) | 09.5 | Gà, vịt, dê, cừu, bò. Chất liệu da/lông, rig xương, blend và cue chăm. | **VA-06** · Năm loài qua checklist ANIMATION ở gần/xa, thu đúng mốc, 16 con không thay chu kỳ, V3 được so. |
+| [09.7 · Lighting & Atmosphere](phases/09.7-lighting.md) | 09.6 | Trời động, ánh môi trường, đèn, bóng mềm, bóng tiếp xúc, AO và sương. | **VA-07** · Không nhảy sáng hoặc đè override. Đọc được biển và thao tác ở 4 buổi, bóng không rời chân. |
+| [09.8 · Environmental VFX & Post-processing](phases/09.8-effects.md) | 09.7 | Mưa, giọt, nền ướt, bụi, lá rụng, côn trùng/đom đóm khi hợp cảnh, AA và màu. | **VA-08** · V5/V6 không có giọt trong nhà. W06/W07 phân biệt mái che và bề mặt ướt. Chuyển màu một lần, thu hồi hiệu ứng sau mưa. |
+| [09.9 · Visual Consistency & Quality Review](phases/09.9-review.md) | 09.8 | Sáu góc, đường đi, giờ, thời tiết, cận/xa, toàn bộ manifest. | **VA-09** · Đủ V1–V6, người dùng duyệt UX-04, đủ quyền UX-07, hết lỗi hình nghiêm trọng, hồi quy qua. |
+
+### 10 · UI/UX Overhaul
+
+| Bước và mục tiêu | Sau | Phạm vi | Điều kiện nghiệm thu chính |
+|---|---|---|---|
+| [10.0 · UI/UX Audit](phases/10.0-audit.md) | 09 | Từ mở trang tới rời phiên, gồm lỗi, mobile, pause, pending và nội dung 07/08. | **UI-00** · Mỗi màn có luồng hoàn tất, hủy và lỗi liên quan, bằng chứng trước sửa, chỉ số và nơi xử lý 10.1–10.5. |
+| [10.1 · Cozy Design System](phases/10.1-design.md) | 10.0 | Token và thành phần chung trên các màn đại diện ở 10.0. | **UI-01** · Đủ trạng thái, đo tương phản ≥4,5:1 cho chữ thường và ≥3:1 cho chữ lớn/thành phần, vùng chạm ≥44×44 px, phóng chữ 200% dùng được. |
+| [10.2 · Main Menu, HUD & Settings](phases/10.2-shell.md) | 10.1 | Menu mới/tiếp tục, credits, loading, pause, cài đặt, tutorial, HUD, tooltip và thông báo. | **UI-02** · Tiếp tục giữ world và pending, hủy tạo mới bảo toàn dữ liệu, pause dừng tick. Kiểm credits, ẩn HUD, toàn màn hình và bỏ qua/xem lại hướng dẫn (U01–U05/U08). |
+| [10.3 · Gameplay UI](phases/10.3-gameplay.md) | 10.2 | Túi, kho, quầy, trồng, nuôi, câu, sổ bốn tab, bếp, trang trí, save/load. | **UI-03** · Kiểm các luồng bên trái, cả xác nhận nhổ và sổ đàn. Không mất hàng hoặc thêm bước thừa (I01–I14, F10, A14, C11–C14, H09–H16, S02–S06). |
+| [10.4 · Mobile Controls & Responsive Design](phases/10.4-mobile.md) | 10.3 | Joystick, camera, nút chạy, nhảy, hold, slot, menu, bàn phím ảo, hướng và safe area. | **UI-04** · Ba ngón đi/nhìn/dùng đồng thời, hủy giải phóng độc lập, không kẹt sau xoay, bố trí lưu và reset được trên máy thật. |
+| [10.5 · Accessibility & Interaction Polish](phases/10.5-accessibility.md) | 10.4 | Focus, remap, Assist, giảm chuyển động, mute/cue, micro-interaction, độ đọc và playtest. | **UI-05** · UX-01–03 và UX-06 đạt, luồng thừa bước đã giảm, không mất xác nhận an toàn, SAVE-01–05 qua. |
+
+### 11 · Performance Optimization & QA
+
+| Bước và mục tiêu | Sau | Phạm vi | Điều kiện nghiệm thu chính |
+|---|---|---|---|
+| [11.0 · Performance Audit & Profiling](phases/11.0-profiling.md) | 10 | Cold/warm, CPU, GPU, frame, draw, tam giác, heap, tải, asset, 3 cấu hình tham chiếu. | **PF-00** · Đủ ma trận số nền có thể lặp, trần theo thiết bị và danh sách chi phí xếp theo tác động. Không quy GPU từ rAF. |
+| [11.1 · CPU & Game Loop](phases/11.1-cpu.md) | 11.0 | FixedLoop, AI, collision, query, đồng bộ vườn, HUD và React commits. | **PF-01** · Cùng seed và tick cho cùng pose trong dung sai, world, sản lượng và catch ID. Giảm chi phí đã xác định hoặc chứng minh đã trong trần. |
+| [11.2 · GPU & Rendering](phases/11.2-gpu.md) | 11.1 | Culling, instancing, LOD, shader, vật liệu, bóng, gương, post và occlusion phù hợp. | **PF-02** · Giảm chi phí mục tiêu hoặc chứng minh trong trần, không vượt draw theo mức thử, V1–V6 không regression. |
+| [11.3 · Memory & Asset Loading](phases/11.3-memory.md) | 11.2 | Cache, mesh, texture, streaming, lazy load, dispose, leak và phục hồi context. | **PF-03** · Sau 10 vòng và 60 phút, lượng bộ nhớ giữ lại ổn định. Không sót render target hoặc listener, reload còn save. |
+| [11.4 · Adaptive Graphics Quality](phases/11.4-quality.md) | 11.3 | Low, Medium, High, Ultra nếu khả thi, DPR, Auto, settings 10.2. | **PF-04** · Ba mức hoạt động, Auto không dao động liên tục, lựa chọn thủ công được lưu, world giống nhau theo tick, mức thấp vẫn rõ phản hồi. |
+| [11.5 · Regression, Stress & Stability Testing](phases/11.5-regression.md) | 11.4 | Toàn bộ gameplay, stress, lỗi, save, hình, audio, UX, browser và máy thật. | **PF-05** · AN-05, QA-01–05 và mọi AC core PASS trên bản ứng viên, không blocker, đủ playtest và máy thật. |
+
+**Gate 11.5** — AN-05 thử 16 con trong cảnh đầy tải. QA-01 đo ba preset và stress 48+12 ô, đàn, mưa, câu và reload. QA-02 hoàn thành trồng, nuôi, câu và bán trên desktop/mobile. QA-03 kiểm focus, nền và mất context. QA-04 kiểm offline, từ chối quyền và lỗi lưu. QA-05 cần ít nhất 3 phiên chơi 20 phút, gồm lượt không hướng dẫn, Assist và đầy tải. Có soak 60 phút. Ghi điểm vướng, cảm giác thư giãn, độ rõ, sửa và thử lại.
+
+### 12 · Release & Deployment
+
+Sau gate 11, kiểm dist, preview, hướng dẫn chạy, backup/phục hồi, credits và license. **REL-01** build và smoke preview qua. **REL-02** không placeholder hoặc nút giả, quyền sử dụng đủ. **REL-03** mọi gate bắt buộc đạt hoặc giới hạn được chủ dự án chấp nhận rõ, không còn blocker nghiêm trọng. **REL-04** chỉ ghi URL đã truy cập và kiểm chứng sau khi được phép deploy. Hiện chưa có bản live được xác nhận.
+
+## 12. Kế hoạch nâng chất lượng xuyên phase
+
+| Trục | Thứ tự thực hiện và bằng chứng cần thu |
+|---|---|
+| Game Feel | Đo đi–dừng, quay, nhảy và latency trên build cha. Tách chuyển động camera phụ khỏi hướng điều khiển. Sau đó so clip thường, phát chậm và giảm chuyển động. Ghi nhận mỏi tay, say chuyển động và khả năng dừng đúng chỗ. |
+| World Interaction | Dùng một đích cho ngắm và thao tác, kiểm lại ID khi commit. Đồng bộ tay, vật, âm và hiệu ứng theo [Animation](docs/ANIMATION.md). Kiểm sát ngưỡng, hủy giữa chừng, nhấn đúp, ghi lỗi và reload. |
+| Visual Quality | Theo [Art Direction](docs/ART_DIRECTION.md), hướng bán hiện thực cao nguyên. Chốt mẫu rồi mới thay từng nhóm. So trước/sau ngoài trời, trong nhà, gần/xa và từng preset. Tách proxy gameplay khỏi mesh. Kiểm chi phí theo [Rendering](docs/RENDERING.md). |
+| UI/UX | Làm phản hồi thiết yếu ngay khi thay hành vi. 10 kiểm từng luồng vào–thao tác–hủy–lỗi–quay về trên ảnh thật. Theo [UI Design System](docs/UI_DESIGN_SYSTEM.md) và [UX](docs/UX_ART.md), hỗ trợ chữ Việt, bàn phím, focus, Assist, reduced motion, mute và dấu hiệu ngoài màu. |
+| Performance | Đo cùng tuyến và fixture từ 06A, cô lập CPU/GPU, theo dõi pass phụ, bộ nhớ và tải. So trung vị ba lượt trước/sau, lưu từng lượt. Điều tra khi FPS trung bình giảm, khi p95, đỉnh draw hoặc thời gian tải tăng >5%, xuất hiện thêm khoảng >100 ms hay thao tác kém đáp ứng. |
+
+**Sáu góc duyệt UX-04** theo [Visual Quality](docs/VISUAL_QUALITY.md) là V1 hiên lúc sớm, V2 vườn nắng với đất ẩm/khô, V3 gà tại máng, V4 phao ở bến lúc hoàng hôn, V5 trong kính khi mưa và V6 bếp/nhà ban đêm. Khóa fixture, giờ, pose và FOV 70°, ảnh đối chiếu 1366×768 DPR 1, thêm touch 844×390 và preset liên quan. Duyệt bằng ảnh game thực. So clip cho tiếp xúc và chuyển động. UX-07 đối chiếu [Asset Manifest](docs/ASSET_MANIFEST.md) với dist, quyền sửa/phân phối, attribution và credits.
+
+**Ngân sách dự kiến, chưa nghiệm thu** theo [Performance Budget](docs/PERFORMANCE_BUDGET.md).
+
+| Chỉ số | Low | Medium | High |
+|---|---:|---:|---:|
+| FPS đích | 30 | 45 | 60 |
+| Thời gian một frame ở đích | 33,33 ms | 22,22 ms | 16,67 ms |
+| DPR tối đa | 1 | 1,5 | 2 |
+| Draw tối đa cả pass phụ | 120 | 220 | 350 |
+| Cạnh shadow map | 512 | 1024 | 2048 |
+
+Initial transfer ≤20 MB, tổng asset ≤100 MB. Tại 11.5 mỗi cảnh đã làm nóng phải đạt cả FPS trung bình và trung vị, p95 ≤1,25 lần và p99 ≤2 lần thời gian frame mục tiêu. Truy từng khoảng >100 ms. Lặp thao tác 10 lần, hai spike cùng điểm là lỗi tái hiện. Không làm tròn 59,88 thành 60 để cho qua. Ultra chỉ xét khi có dư tài nguyên. Chế độ chọn tay cần được giữ qua reload.
+
+## 13. Kiểm thử và performance metrics hiện có
+
+### Lượt audit Kit v1.1 trên mã 6cbf4ab
+
+Nguồn [PROGRESS](docs/PROGRESS.md), ngày 15/12/2026. Windows, Node 22.14.0, npm 11.6.4. Trình duyệt tự động là Chromium headless 160.0.8195.19, ANGLE D3D11, Intel Iris Xe.
+
+| Kiểm tra đã chạy | Kết quả đã ghi nhận |
+|---|---|
+| `npm run typecheck`, `npm run lint` | PASS, cả hai exit 0 |
+| `npm test` | PASS, Vitest 136/136 qua trong 11 file |
+| `npm run build` | PASS, exit 0. `Lake-DdxQUiG7.js` 988,90 kB minify, 270,91 kB gzip, cảnh báo chunk >500 kB |
+| Playwright `--project=chromium --reporter=list` | FAIL, exit 1, **45/47** trong 24,4 phút. Scene 14/14, farm 10/10, depth 7/7, fishing 5/5, inventory 8/8, animals 1/3 |
+| Lọc `-g "chicken care"`, sau đó desktop riêng với `--trace=on` | FAIL, lần lượt 0/2 và 0/1. Cùng điểm chờ K11-01. Đây là các lượt chạy lại, không cộng vào 47 ca |
+
+Scene có camera, reset, đa chạm, mất context và sáu viewport 1920×1080, 1366×768, 1024×768, 844×390, 667×375, 390×844. Có kết quả Chrome/Edge ở các phase trước với bộ lọc giới hạn. Lượt audit này không chạy lại Chrome/Edge. Touch giả lập không chứng minh thao tác trên điện thoại thật.
+
+### Mốc đo dài của Phase 06
+
+Build **`Lake-BLVuEe29.js` trước thay đổi D40**, cùng loại GPU và Chromium, 1366×768 DPR 1. Fixture 48 ô ngoài, 12 ô kính, 60 cây chín và 16 con. Camera đứng yên, chờ 3 giây rồi đo 60 giây mỗi cảnh. Mưa dùng để dựng dữ liệu cây, chưa vẽ mưa. Draw gồm pass phụ. Heap là hai điểm đo JS, không đo VRAM.
+
+| Cảnh và log gốc | FPS TB / trung vị | Khoảng rAF p95 / max (ms) | Số khoảng >100 ms | Draw trung vị / đỉnh | Heap đầu → cuối (MiB) |
+|---|---:|---:|---:|---:|---:|
+| [Vườn](docs/evidence/06/garden.json) | 48,18 / 59,88 | 16,8 / 683,3 | 34 | 139 / 145 | 42,5 → 35,2 |
+| [Nhà kính](docs/evidence/06/interior.json) | 56,34 / 59,88 | 16,8 / 383,3 | 18 | 30 / 30 | 15,5 → 18,1 |
+| [Đồng cỏ](docs/evidence/06/meadow.json) | 59,99 / 59,88 | 16,7 / 33,3 | 0 | 78 / 98 | 33,5 → 40,0 |
+
+**Mẫu ngắn trên build audit** — Vườn cùng độ phân giải và DPR, 102 khoảng rAF trong 2.216,7 ms. Trung bình 46,01 FPS, trung vị 59,88, p95 16,8 ms, max 450 ms, draw 142/142. Thời lượng và build khác nhau nên chưa thể kết luận xu hướng thay đổi hiệu năng.
+
+**Ý nghĩa** — Vườn có nhiều đoạn khựng dù trung vị sát 60 FPS. Nên truy vết ở vườn trước và dùng đồng cỏ làm cảnh đối chiếu. Khoảng giữa hai callback rAF không xác định riêng thời gian GPU. Hai điểm heap không đủ kết luận có hay hết rò rỉ.
+
+**UNVERIFIED** — Full suite trên thiết bị đích, Chrome Android và Safari iOS thật, cảm giác chơi và nghe/rung, thời tiết live, hình cuối, CPU/GPU theo pass, số tam giác thực, shader compile, tải lạnh trên máy đích, VRAM, retained heap dài hạn, ba preset, AN-05 và QA-01–05. Chưa có bằng chứng release.
+
+## 14. Rủi ro kỹ thuật và khả năng phải làm lại
+
+Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết luận nguyên nhân của các lỗi đang mở.
+
+| Thay đổi dự kiến | Vì sao dễ phát sinh rework | Việc cần làm trước |
+|---|---|---|
+| Sửa loop hoặc thời điểm sẵn sàng | Có thể che K11-01, đổi nhịp AI, bite, pause và ghi tiến trình cùng lúc. | Đo riêng thời điểm nhận input, frame, tick, quyền ghi và commit. Giữ test gốc và so snapshot. |
+| Thêm gia tốc, cao độ, bob, FOV | Dừng ở vị trí khác làm lệch đường đi trong test. Ray đang dựa mắt trên nền, camera gương so pose rất sát. | Tách pose ngắm và hình mắt, đo số lượt vẽ lại gương. Kiểm biên bến, tầm 3/25 m, clip và reset trước thay mesh. |
+| Gắn kết quả vào animation | Bỏ frame, blend, hủy hay tap đúp có thể làm mất hoặc nhân thưởng. | Lệnh có ID, domain kiểm guard lúc chạm và có duy nhất một kết quả. Thử trước/sau commit với lỗi lưu. |
+| Nấu cá ở 07 | `validFarm` v5 từ chối tồn cá giảm nếu sổ chỉ biết kept và sold. Decoder giới hạn trường. | Đề xuất thêm `consumed` theo loài, mặc định 0 cho save cũ, kiểm `sold + consumed ≤ kept ≤ count` và `túi + kho = kept − sold − consumed`. Cập nhật migration, allowlist, validator, backup, JSON và fixture cùng lần. Nấu và tạo món trong một giao dịch, bán món giữ nguyên sold của cá. Chưa áp dụng. |
+| Live weather và nhiều nguồn giờ | Response cũ có thể ghi đè mode mới, làm ướt sai mái hoặc thay force cá. | Mock có thể replay, chung snapshot, kiểm generation sau parse, tách clock và giữ kết quả đã chốt. |
+| Đổi đồng loạt art, UI hoặc shader | Sai tỷ lệ/pivot làm hỏng tay và collider. Shader mới có thể phá cách test quan sát camera. Tiện ích hình có thể che phao hoặc giảm FPS. | Khóa mẫu 09.0, thay từng nhóm, giữ proxy, so V1–V6 và trace, hiệu chuẩn test mà giữ nguyên yêu cầu hành vi. |
+
+## 15. Thứ tự đề xuất và cách soạn prompt tiếp theo
+
+1. **Review baseline và điều tra K11-01 trong một nhiệm vụ riêng khi được giao.** Dùng profile sạch, tái hiện hai loại input. Ghi mốc canvas, session ready, frame đầu, tick đầu, `activeSeconds`, writer lock, revision và commit kế tiếp. Đọc tên, needs, bond, sản phẩm, trứng và túi hai phía reload độc lập với việc chờ revision. Phân biệt khởi tạo chậm, lỗi mô phỏng, lỗi ghi và chi phí đọc test. Không nới timeout để đạt PASS.
+2. **Sau khi phân loại, xử lý và kiểm lại hồi quy**, lấy mốc mới trên cùng máy rồi giao riêng PA-01. Giữ phần camera PA-02, input PA-03, tay PA-04 và 06B ngoài phạm vi lần này. Khi đổi quãng đường, so lại tuyến qua input thực, fishing và save.
+3. **Tiếp tục theo dependency ở mục 10–11.** Chốt tay và đích trước nội thất, migration trước bếp, vùng mái trước thời tiết, mẫu hình trước sản xuất hàng loạt, luồng đầy đủ trước chỉnh UI, profiling trước tối ưu. Mỗi lượt dừng sau phần được giao.
+
+### Tài liệu tối thiểu cho AI có repository
+
+Đọc [AGENTS](AGENTS.md), [PROGRESS](docs/PROGRESS.md), file phase được giao và tài liệu domain được dẫn. Kiểm `git status --short --branch`, `git rev-parse --short HEAD` và diff người dùng. [README](README.md) chỉ cách chạy và điều khiển. [TECHNICAL](docs/TECHNICAL.md) làm rõ ràng buộc kỹ thuật. Ưu tiên đặc tả Farm Retreat so với reference. Khi chỉ có tệp này, trích dẫn theo mục và mốc, ghi rõ những điểm cần kiểm lại trong repo.
+
+### Mẫu prompt review độc lập
+
+> Dựa trên PROJECT_HANDOVER.md tại mốc 6cbf4ab, review ranh giới giữa Lake, FixedLoop, Input, Interaction, FarmSession và persistence trước 06A. Xếp phát hiện theo ảnh hưởng tới dữ liệu, điều khiển và performance. Với mỗi phát hiện, dẫn bằng chứng, nêu điều chưa biết, phép thử phân biệt giả thuyết và phase chịu trách nhiệm. Kiểm nguy cơ ảnh hưởng K11-01, D40 và FISH. Chỉ phân tích, không sửa tệp hoặc chạy phase.
+
+### Mẫu giao PA-01 khi đã được phép
+
+> Chỉ thực hiện PA-01 của Phase 06A trên baseline đã xác minh. Đọc tiến độ, 06A, Player Experience, Technical và QA. Ghi tình trạng K11-01, lấy baseline đi–dừng trước khi sửa. Giữ input chung và tách pose gameplay khỏi renderer. Triển khai vận tốc, hãm, grounded, dốc/bậc mẫu, nhảy/đáp và trượt theo config. Đối chiếu replay, 10 lần dừng, tuyến WORLD, mép bến và giới hạn ở mục 11. Đo trước/sau, hồi quy farm clock, câu và save. Báo file, AC, lệnh, kết quả, clip hoặc bằng chứng thay thế, hạn chế và phần chưa kiểm. Dừng trước PA-02. Không commit, push hay deploy khi chưa được phép.
+
+**Gate chung khi triển khai** theo [Quality Assurance](docs/QUALITY_ASSURANCE.md). Chạy baseline và đối chiếu sau sửa bằng `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `git diff --check`. Trên build chạy Playwright Chromium cho scene, fishing, inventory và tính năng bị tác động, dùng `npm run test:e2e` cho bộ Chromium đầy đủ và `npm run test:desktop` cho phạm vi Chrome/Edge khi có. Dùng output riêng, không ghi đè evidence cũ. SAVE-01–05 bao gồm reload/pending, corrupt/backup/migration, reset confirm/cancel, import/export và đa thẻ. Ghi cả exit code và phần chưa chạy.
+
+Sau mỗi phần triển khai, cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST và tệp bàn giao khi trạng thái đổi. Thiếu gate bắt buộc ghi PARTIAL hoặc BLOCKED. Không tự sửa AC, bỏ test, ghi đè thay đổi người dùng, chạy tiếp phase hay mở rộng chi phí.
+
+## 16. Những quyết định còn cần chủ dự án
+
+| Thời điểm | Quyết định cần có | Đề xuất để cân nhắc |
+|---|---|---|
+| Lần giao việc tới | Chỉ review, cho phép chẩn đoán hay cho phép sửa K11-01, sau đó giao PA-01 riêng | Ưu tiên cô lập lỗi reload để bảo vệ baseline trước khi thay loop và chuyển động. |
+| Trước khi chốt chỉ tiêu | Thiết bị desktop, Android, iOS tham chiếu, mức đồ họa cần hỗ trợ và người tham gia playtest | Xác nhận máy, browser, màn hình và input thật. Giữ Iris Xe làm mốc đối chiếu lịch sử. |
+| Trước 07 | Cách ghi nhận cá đã tiêu thụ và schema đích | Xem xét bộ đếm theo loài ở mục 14 và yêu cầu test di trú v1–5. |
+| 09.0 và 09.9 | Duyệt hướng mỹ thuật mẫu, sau đó duyệt sáu góc ảnh thực | So ảnh, giá trị sử dụng, hiệu năng và quyền từng asset. Chỉ cân nhắc mua ngoài khi có nhu cầu và phê duyệt chi phí riêng. |
+| Trước khi đóng 11–12 | Cân bằng dựa trên playtest, mức hỗ trợ thiết bị và giới hạn chấp nhận được | Giữ Ultra tùy chọn. Liệt kê rõ ngoại lệ còn lại và ảnh hưởng trước khi xin duyệt release. |
+| Khi cần chia sẻ hoặc phát hành | Quyền tạo commit, push, dịch vụ trả phí hoặc deploy Vercel | Tách từng quyền theo nhiệm vụ. Tài liệu và các prompt mẫu không cấp các quyền này. |

@@ -1,12 +1,24 @@
-# Phase 12 — Release & deployment
-## Prompt thực thi
-Bạn là Senior Game Developer/Technical Artist. Đọc AGENTS.md, docs/PROGRESS.md, docs/ROADMAP.md, docs/ACCEPTANCE.md và docs/TECHNICAL.md, docs/ACCEPTANCE.md. Kiểm tra gate trước, baseline và thay đổi người dùng. Triển khai code thật trong phạm vi dưới đây, không chạy phase khác.
-## Scope
-Build dist, preview smoke, credits, license, README, deploy Vercel chỉ khi được phép.
-## Gate
-REL-01–04; không blocker nghiêm trọng.
-## Quy trình
-1. Xác định module reuse, file cần sửa, test trước khi sửa. Nếu blocker hoặc xung đột tài liệu, báo rõ.
-2. Implement domain/config trước, adapter/render/UI sau; không duplicate desktop/mobile.
-3. Chạy typecheck, lint, unit, build, browser test liên quan và regression. Ghi lệnh/kết quả thực; screenshot/metrics nếu phù hợp. Không giả lập bằng chứng.
-4. Cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST; ghi AC pass/fail/unverified và việc hoãn. Gate chưa đạt → PARTIAL/BLOCKED. Dừng và báo cáo; không push/deploy nếu chưa được phép.
+# Phase 12 · Release & Deployment
+
+**Mục tiêu** — Đóng gói bản web đã nghiệm thu, xác nhận khả năng phát hành tĩnh trên Vercel.
+
+**Phụ thuộc** — [11](11-qa.md) có báo cáo cuối 11.5, [ACCEPTANCE](../docs/ACCEPTANCE.md), [TECHNICAL](../docs/TECHNICAL.md) và [manifest](../docs/ASSET_MANIFEST.md). **Hiện trạng** — 06 build được dist tại máy, chưa có bằng chứng release hay URL production. Kiểm lại trạng thái khi nhận phase.
+
+## Phạm vi và yêu cầu
+
+- **Chức năng** — Khóa mã bản ứng viên, build sạch, preview, kiểm entry, đường dẫn, credits, quyền nguồn, README chạy/chơi, giới hạn và hướng dẫn xuất save trước khi đổi origin.
+- **Luật** — Không backend/auth/cloud. Không gộp dữ liệu giữa origin, không hứa tải trang mới offline. Không đưa dữ liệu riêng, secret, hồ sơ kiểm thử hoặc asset chưa rõ quyền vào gói.
+- **Kỹ thuật và cách làm** — Đối chiếu hash bản QA với dist, thử phục hồi bằng JSON trên hồ sơ tách biệt. Ghi cách quay lại bản phát hành phù hợp schema, bảo vệ save mới trước rollback. Xác minh điều kiện hosting và thời tiết khi thực sự phát hành. Chỉ deploy Vercel khi được phép riêng.
+- **Hình và trải nghiệm** — Không placeholder hoặc nút giả, ảnh và credit đúng bản. Màn thiếu WebGL, từ chối quyền, mất mạng và save lỗi có cách xử lý.
+- **Hiệu năng** — Kiểm transfer, first playable, smoke 3 mức và đối chiếu [ngân sách](../docs/PERFORMANCE_BUDGET.md) trên artifact cuối. Nếu đổi artifact chạy lại gate chịu ảnh hưởng.
+
+## Nghiệm thu
+
+- **AC** — REL-01–04 theo [ma trận](../docs/ACCEPTANCE.md), không blocker nghiêm trọng. REL-04 có điều kiện, chỉ ghi URL đã truy cập và kiểm sau deploy được phép. Nếu chưa deploy ghi rõ chưa triển khai và không tuyên bố live.
+- **Kiểm thử** — [QA chung](../docs/QUALITY_ASSURANCE.md), preview sạch, Continue, New hủy, import, thu, câu, bán, reload, lỗi mạng, máy thật. Lặp smoke tại URL khi có phép.
+- **Bàn giao** — Artifact, hash, release notes, notice/credits, hướng dẫn backup/rollback, log và handover. **Ngoài phạm vi** — Domain, dịch vụ trả phí, thay đổi sản phẩm hay xuất bản chưa duyệt.
+- **Hoàn tất** khi REL áp dụng có bằng chứng và không blocker. Thiếu gate ghi PARTIAL/BLOCKED. Không tự chuyển ngoại lệ thành PASS.
+
+## Prompt Codex
+
+Đọc AGENTS.md, docs/PROGRESS.md và phases/12-release.md. Xác minh gate 11, chỉ đóng gói và smoke phạm vi được phép. Không commit, push hoặc deploy nếu chưa được phép. Ghi REL theo bằng chứng, cập nhật handover và dừng.

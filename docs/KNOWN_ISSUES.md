@@ -86,3 +86,29 @@ P00-01 tiếp tục theo dõi kích thước chunk Lake. Không can thiệp phi�
 | P06-05 | Cần xác minh | Đã kiểm tra mưa, nóng và đêm bằng tín hiệu đưa vào mô phỏng. Chưa có chu kỳ thời tiết trực tiếp. Chưa duyệt hình, âm thanh, thao tác lâu trên Android/iOS thật, ba preset hiệu năng và thử nghiệm dài hạn. | UNVERIFIED |
 | P06-06 | Đã sửa | Cạnh bảng hạt giống chạm cần điều khiển trên màn hình ngang. Đổi cách tính chiều rộng, kiểm tra hai mép trên ảnh và bằng kích thước thật của các nút ở 667×375 và 844×390. | CLOSED |
 | P06-07 | Đã sửa | Tải lại ngay khi nhận thông báo thu hoạch từng có thể đọc bản trước giao dịch. Chờ đúng lượt ghi túi trước khi hiện xác nhận, giữ nguyên thời gian hiển thị thông báo. Bảng thông tin cũng chờ phiên bản đã ghi. Unit có lượt ghi nối tiếp, ca cà chua trong kính và hai lượt nhấn đúp thu xà lách rồi tải lại ngay đã qua. Giới hạn đóng cưỡng bức trước khi ghi xong vẫn theo P05-03. | CLOSED |
+
+## 15/12/2026 · Audit Kit 1.1 trên 6cbf4ab
+
+Các mục lịch sử giữ nguyên theo từng phase. Phần kho và phục hồi cũ xem P05-01/02. Phần nhà kính của P02-04 và thử 16 con của P03-04 đã có bằng chứng 06, thời tiết thật và gate tải nặng vẫn chưa đóng.
+
+| ID | Mức và trạng thái | Bằng chứng và hành động tiếp |
+|---|---|---|
+| K11-01 | Cao · OPEN · hồi quy PARTIAL | Chromium 160, [animals.spec.ts](../tests/browser/animals.spec.ts) dòng 143, kiểm tra revision phải tăng sau reload. Timeout 10 s ở cả desktop và touch giả lập trên lượt 45/47. Chạy riêng hai ca tái hiện **2/2 lỗi**, revision đứng ở 39 và 38. Trước reload đã kiểm hai trứng và comfort. Các assertion sau dòng 143 không chạy khi timeout. Chưa đủ bằng chứng mất save hay nguyên nhân chậm. Cần phân biệt thời điểm canvas hiện với lúc frame và farm bắt đầu chạy, kiểm writer lock, activeSeconds, revision, trứng, tên, bond và sản phẩm sau reload trên cả hai input. Giữ test gốc và chạy lại trước khi đóng hồi quy. |
+| K11-02 | Rủi ro tích hợp · 07 | [validFarm](../src/farm/farm.ts) đối chiếu tồn cá với kept − sold và decoder giới hạn trường. Trừ cá khi nấu mà không migration sẽ tạo snapshot không hợp lệ. Xem [phương án](LIFE_ECONOMY.md). Không phải lỗi nấu hiện có, tính năng chưa được xây. |
+| K11-03 | Rủi ro tích hợp · 06A/06B | Gương so chính xác tọa độ camera, targetAt lấy mắt tương đối với nền, controls trong test giả định pitch và sensitivity cũ. Đo mirror khi thêm bob, kiểm LOS, cast, dừng và reset trước/sau đổi pose. Không quy đây là nguyên nhân P06-02 khi chưa trace. |
+| K11-04 | Chưa xác minh · 09–11 | Trần per-pass CPU/GPU, tam giác, tải lạnh, retained heap và máy đích chưa có số chuẩn. Giữ P00-01, P00-02, P01-05, P05-03, P06-02–05 cùng các hạn chế thiết bị, art, balance và audio cho đến khi có đo/duyệt tương ứng. |
+
+### K11-01 · đối chiếu trace desktop
+
+Chạy riêng Playwright với `-g "desktop.*chicken care" --trace=on` trên cùng dist vẫn FAIL. Đọc các sự kiện trả về của snapshot trong trace. Mốc thời gian là ms từ đầu trace, không phải Farm Clock.
+
+| Sự kiện | Bắt đầu → kết thúc (ms) | Quan sát |
+|---|---|---|
+| Snapshot trước reload, ghzd@375 | kết thúc 78.227,386 | World v5, revision 37, activeSeconds 177, túi 2 trứng. Mè bond 5, produced 1, collected 1. |
+| Reload và kiểm canvas, ghzd@378/380 | 78.239,597 → 78.675,628 | Canvas đã visible. Không có phép đo session ready ở đây. |
+| Đọc thứ nhất, ghzd@383 | 78.684,402 → 78.697,957 | Kết quả snapshot trùng toàn bộ với trước reload. |
+| Đọc thứ hai, ghzd@386 | 78.826,058 → 88.751,555 | Vẫn cùng snapshot. Lệnh evaluateExpression mất 9.925,497 ms. Ở 88.714,617 ms có cảnh báo Fixed loop dropped excess steps 129. |
+
+Chưa quan sát revision **mới** trong giới hạn 10 s. Lệnh evaluate bao gồm cả chờ trình duyệt, đây không phải số đo thời gian riêng của IndexedDB. Tải cảnh và khởi tạo renderer là giả thuyết cần đo riêng, chưa xác định nguyên nhân. Hai kết quả trùng cho thấy dữ liệu đã lưu có mặt trên lượt desktop có trace, không chứng minh simulation chạy lại hoặc giải thích lượt touch. Trace có overhead. Khi được giao sửa, giữ assertion hiện hành, đo riêng mốc app ready, frame, tick và commit trên hai loại input, kiểm nội dung độc lập với chờ revision.
+
+Không sửa code trong lượt tài liệu. [PROGRESS](PROGRESS.md) lưu lệnh và kết quả. Không đổi trạng thái lịch sử AN-06 hay đánh dấu PASS lại từ những test khác.
