@@ -62,3 +62,15 @@ P00-01 tiếp tục theo dõi kích thước chunk Lake. Không can thiệp phi�
 | P04-06 | Cần xác minh | Thử mẫu sáng, ngày, chiều, đêm và các thời tiết trong domain. Cảnh hiện là ngày trời trong. Hành lang nước, dây võng và bóng cá là mô phỏng gần đúng, phao phóng lớn ở xa để dễ thấy. Cân bằng qua chơi thử, nghe âm, rung thiết bị, art cuối và Android/iOS thật còn chờ đánh giá. | QA / Art | UNVERIFIED |
 
 Đã có regression FSM, dữ liệu thưởng, nông trại và journal. Không mở rộng sang giao dịch, Live Weather, phục hồi save đầy đủ hoặc backend.
+
+## Phase 05 · 15/12/2026
+
+| ID | Mức | Quan sát và xử lý | Trạng thái |
+|---|---|---|---|
+| P05-01 | Đã sửa | P02-06 và phần túi đầy của P04-05 đã có kho, quầy và đường cất đồ khi chờ giữ cá. Khi cả hai ngăn đầy, có thể thả cá, bán nông sản ở quầy rồi lấy đồ ra. Cây và trứng chờ tại nguồn. | CLOSED |
+| P05-02 | Đã sửa | Phần phục hồi và đa thẻ của P02-03 đã có khóa ghi, kiểm tra revision, JSON, bản sao và xác nhận tạo mới. P03-05 vẫn áp dụng cho sai số đồng hồ vuốt ve. Các build cũ không đọc được v4. | CLOSED |
+| P05-03 | Trung bình | IndexedDB phụ thuộc origin và hồ sơ trình duyệt. Nếu đóng cưỡng bức trong lúc ghi, chỉ bản đã commit được bảo đảm. Khi thiếu dung lượng hoặc xung đột, dừng ghi và cho xuất bản trong bộ nhớ trước khi tải lại. Không tự đồng bộ các thẻ. Thẻ chỉ xem cần tải lại để nhận quyền sau khi thẻ đang ghi đóng. | OPEN |
+| P05-04 | Thấp | Giá trứng, cá, phân và mức cứu trợ còn chờ chơi thử. Tệp JSON có kiểm tra cấu trúc và số lượng, không xác thực nguồn gốc. Việc nhập có chủ ý sẽ thay toàn bộ thế giới, không cộng dồn tài nguyên. | OPEN |
+| P05-05 | Cần xác minh | Android và iOS thật, giới hạn dung lượng thiết bị, UX khi chơi dài, art và stress QA-01. Vẫn còn cảnh báo chunk Lake trên 500 kB. | UNVERIFIED |
+| P05-06 | Đã sửa | Nút Tất cả bị ngắt dòng ở màn hình nhỏ. Giữ độ rộng nút và cho trường nhập co giãn. Đã kiểm tra lại ảnh 667×375 và 390×844. | CLOSED |
+| P05-07 | Đã sửa | Ca reset và nhập đọc IndexedDB trong lúc trang cũ đóng. Test chờ sự kiện tải tài liệu và canvas mới sau xác nhận thay thế. SAVE-02–04 qua khi chạy lại. | CLOSED |

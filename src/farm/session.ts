@@ -1,6 +1,8 @@
 import type { SaveRepository } from '../persistence/save'
-import { act, advance, createFarm, slots, stage, type Action, type Farm } from './farm'
-import { balance, type CropId, type Speed, type Weather } from './config'
+import { act, advance, createFarm, stage, type Action, type Farm } from './farm'
+import type { CropId, Speed, Weather } from './config'
+import { adjust } from '../inventory/items'
+import { trade, relief, type Order } from '../inventory/trade'
 import { Fishing } from '../fishing/fishing'
 import { record, total } from '../fishing/journal'
 import type { Water } from '../fishing/config'
@@ -24,17 +26,21 @@ export class FarmSession {
   agents = this.farm.herd.animals.map((a, i) => new Agent(a, i))
   careSound: string | undefined
   private tick = 0
-  status: 'loading' | 'ready' | 'error' = 'loading'
+  status: 'loading' | 'ready' | 'error' | 'locked' | 'replacing' = 'loading'
   effect: Effect | undefined
   time = 0
   private revision: number | null = null
   private repository?: SaveRepository<Farm>
   private dirty = false
-  private writing = false
+  private writing: Promise<void> | undefined
+  private loaded = false
+  private trading = false
+  private openPanel: (panel: 'shop' | 'storage') => void
   private lastSaved = 0
   private notify: () => void
 
-  constructor(notify: () => void) {
+  constructor(notify: () => void, openPanel: (panel: 'shop' | 'storage') => void = () => {}) {
+    this.openPanel = openPanel
     this.notify = notify
   }
 
@@ -44,14 +50,15 @@ export class FarmSession {
       const saved = await this.repository.load()
       if (saved) {
         this.farm = saved.data
-        this.fishing.restore(this.farm.pendingCatch)
+        if (!this.repository.readOnly) this.fishing.restore(this.farm.pendingCatch)
         this.agents = this.farm.herd.animals.map((a, i) => new Agent(a, i))
         this.time = this.lastSaved = this.farm.activeSeconds
         this.revision = saved.revision
       }
-      this.status = 'ready'
+      this.loaded = true
+      this.status = this.repository.readOnly ? 'locked' : 'ready'
     } catch {
-      this.status = 'error'
+      this.status = this.repository?.readOnly ? 'locked' : 'error'
     }
     this.notify()
   }
@@ -89,7 +96,7 @@ export class FarmSession {
   }
 
   step(seconds: number, pulse: boolean, weather: Weather, eye?: Pose, night = false) {
-    if (this.status !== 'ready') return
+    if (this.status !== 'ready' || this.trading) return
     this.time += seconds
     if (eye) {
       let herd = this.farm.herd
@@ -103,11 +110,12 @@ export class FarmSession {
     }
     if (!pulse) return
     this.farm = advance(this.farm, this.farm.speed, weather)
-    this.changed(this.farm.activeSeconds - this.lastSaved >= 2)
+    const active = this.farm.activeSeconds
+    this.changed(active - this.lastSaved >= 2 || active % 30 === 0)
   }
 
   angle(eye: Pose, dt: number, press: boolean, held: boolean, water?: Water) {
-    if (this.status !== 'ready' || this.savingCatch) return
+    if (this.status !== 'ready' || this.savingCatch || this.trading) return
     const caught = this.fishing.step(eye, dt, press, held, total(this.farm.journal) + 1, water)
     if (!caught) return
     this.farm = { ...this.farm, pendingCatch: caught, journal: record(this.farm.journal, caught) }
@@ -118,11 +126,13 @@ export class FarmSession {
   decide(id: number, keep: boolean) {
     const c = this.farm.pendingCatch
     if (this.status !== 'ready' || this.savingCatch || !c || c.id !== id) return
-    const inventory = { ...this.farm.inventory }
+    if (this.trading) return
+    let inventory = this.farm.inventory
     const journal = { ...this.farm.journal }
     if (keep) {
-      inventory[c.species] = inventory[c.species]! + 1
-      if (slots(inventory) > balance.slots) return
+      const next = adjust(inventory, { [c.species]: 1 })
+      if (!next) return
+      inventory = next
       const e = journal[c.species]!
       journal[c.species] = { ...e, kept: e.kept + 1 }
     }
@@ -133,6 +143,7 @@ export class FarmSession {
   }
 
   care(id: string, eye: Pose) {
+    if (this.trading) return 'Đang lưu giao dịch'
     if (this.fishing.locked) return 'Hãy thu cần trước'
     if (this.status !== 'ready') return 'Chưa mở được bản lưu'
     const index = this.farm.herd.animals.findIndex((a) => a.id === id)
@@ -148,12 +159,13 @@ export class FarmSession {
   }
 
   changeSpeed(speed: Speed) {
-    if (this.status !== 'ready') return
+    if (this.status !== 'ready' || this.trading) return
     this.farm = { ...this.farm, speed }
     this.changed(true)
   }
 
   perform(id: string, action: Action, crop: CropId) {
+    if (this.trading) return 'Đang lưu giao dịch'
     if (this.fishing.locked) return 'Hãy thu cần trước'
     if (this.status !== 'ready') return 'Chưa mở được bản lưu'
     const previous = this.farm.plots[id]
@@ -166,6 +178,77 @@ export class FarmSession {
     return result.message
   }
 
+  visit(panel: 'shop' | 'storage') {
+    if (this.status === 'ready' && !this.fishing.locked) this.openPanel(panel)
+  }
+
+  // The order references the exact preview. A second submit cannot reuse it.
+  async exchange(preview: Farm, order: Order | 'relief') {
+    if (this.status !== 'ready' || this.trading || this.savingCatch || this.farm !== preview)
+      return 'Giao dịch đã thay đổi'
+    if (this.fishing.locked && (!preview.pendingCatch || order === 'relief' || order.kind !== 'deposit'))
+      return 'Hãy thu cần trước'
+    const result = order === 'relief' ? relief(preview) : trade(preview, order)
+    if (!result.ok) return result.message
+    this.trading = true
+    this.farm = result.farm
+    this.dirty = true
+    await this.flush()
+    this.trading = false
+    const saved = this.status === 'ready'
+    if (!saved) this.farm = preview
+    this.notify()
+    return saved ? result.message : 'Không lưu được giao dịch'
+  }
+
+  get exchanging() {
+    return this.trading
+  }
+
+  get damaged() {
+    return this.repository?.damaged
+  }
+
+  get canReplace() {
+    return (
+      !!this.repository?.replace && (this.status === 'ready' || (!this.loaded && this.status === 'error'))
+    )
+  }
+
+  async backup(checkpoint = false) {
+    await this.flush()
+    return checkpoint ? this.repository?.checkpoint?.() : this.repository?.backup()
+  }
+
+  async manualSave() {
+    if (this.status !== 'ready') return false
+    this.dirty = true
+    await this.flush()
+    return this.status === 'ready'
+  }
+
+  async snapshot() {
+    await this.flush()
+    if (!this.loaded || this.trading) throw Error('No exportable farm')
+    return { data: this.positions(), revision: this.revision ?? 1, savedAt: Date.now() }
+  }
+
+  async replace(data: Farm) {
+    if (!this.canReplace || this.trading || this.savingCatch || !this.repository?.replace) return false
+    await this.flush()
+    if (!this.canReplace || this.status === 'replacing') return false
+    const previous = this.status
+    this.status = 'replacing'
+    try {
+      await this.repository.replace(data, this.revision)
+      return true
+    } catch {
+      this.status = previous
+      this.notify()
+      return false
+    }
+  }
+
   private changed(immediate: boolean) {
     this.dirty = true
     this.notify()
@@ -173,14 +256,19 @@ export class FarmSession {
   }
 
   // Queue immutable snapshots. Never overwrite a newer tab or an unreadable save.
-  async flush() {
-    if (this.writing || !this.repository || this.status !== 'ready') return
-    this.writing = true
+  flush() {
+    if (this.writing) return this.writing
+    if (!this.repository || this.status !== 'ready' || !this.dirty) return Promise.resolve()
+    this.writing = this.drain(this.repository)
+    return this.writing
+  }
+
+  private async drain(repository: SaveRepository<Farm>) {
     try {
       while (this.dirty) {
         this.dirty = false
         const snapshot = this.positions()
-        const saved = await this.repository.commit(snapshot, this.revision)
+        const saved = await repository.commit(snapshot, this.revision)
         this.revision = saved.revision
         this.lastSaved = saved.data.activeSeconds
         if (this.savingCatch && this.farm.journal === snapshot.journal) {
@@ -198,7 +286,7 @@ export class FarmSession {
       this.status = 'error'
       this.notify()
     } finally {
-      this.writing = false
+      this.writing = undefined
     }
   }
 }

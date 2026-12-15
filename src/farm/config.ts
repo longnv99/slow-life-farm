@@ -1,6 +1,8 @@
 export const balance = {
   plots: 12,
   slots: 24,
+  storageSlots: 48,
+  money: 100,
   stack: 99,
   seeds: 6,
   fertilizer: 6,

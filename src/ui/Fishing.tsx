@@ -1,6 +1,8 @@
-import { useEffect, useId, useRef } from 'react'
-import { balance } from '../farm/config'
-import { slots, type Farm } from '../farm/farm'
+import { useEffect, useId, useRef, useState } from 'react'
+import { adjust } from '../inventory/items'
+import { Inventory } from './Inventory'
+import { Saves } from './Saves'
+import type { Farm } from '../farm/farm'
 import type { FarmSession } from '../farm/session'
 import { fish, ids, rarity, rod, type FishId } from '../fishing/config'
 import { total } from '../fishing/journal'
@@ -162,6 +164,7 @@ export function Journal({ farm }: { farm: Farm }) {
 }
 
 export function Result({ session }: { session: FarmSession }) {
+  const [panel, setPanel] = useState<'storage' | 'save' | null>(null)
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     ref.current?.showModal()
@@ -170,8 +173,26 @@ export function Result({ session }: { session: FarmSession }) {
   const c = pendingCatch!
   const id = c.species
   const best = journal[id]!
-  const full = slots({ ...inventory, [id]: inventory[id]! + 1 }) > balance.slots
+  const full = !adjust(inventory, { [id]: 1 })
   const blocked = session.status !== 'ready' || session.savingCatch
+  if (panel)
+    return (
+      <dialog
+        ref={ref}
+        className={panel === 'storage' ? 'market' : ''}
+        aria-labelledby="pause-heading"
+        onCancel={(event) => {
+          event.preventDefault()
+          setPanel(null)
+        }}
+      >
+        {panel === 'storage' ? (
+          <Inventory session={session} mode="pending" close={() => setPanel(null)} />
+        ) : (
+          <Saves session={session} back={() => setPanel(null)} />
+        )}
+      </dialog>
+    )
   return (
     <dialog ref={ref} className="landed" aria-labelledby="species" onCancel={(e) => e.preventDefault()}>
       <div>
@@ -191,6 +212,12 @@ export function Result({ session }: { session: FarmSession }) {
       ) : (
         session.savingCatch && <p>Đang ghi vào sổ…</p>
       )}
+      {full && (
+        <button disabled={blocked} onClick={() => setPanel('storage')}>
+          Cất đồ vào kho
+        </button>
+      )}
+      {session.status === 'error' && <button onClick={() => setPanel('save')}>Lưu & khôi phục</button>}
       <div className="choices">
         <button disabled={blocked || full} onClick={() => session.decide(c.id, true)}>
           Giữ cá

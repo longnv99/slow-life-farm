@@ -74,7 +74,7 @@ export function Inspector({
   )
 }
 
-function Produce({ id }: { id: CropId }) {
+export function Produce({ id }: { id: CropId }) {
   const crop = crops[id]
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" style={{ stroke: '#23402f', strokeWidth: 1.2 }}>
@@ -124,7 +124,7 @@ export function Bag({ farm }: { farm: Farm }) {
   return (
     <section className="bag">
       <strong>
-        Túi · {slots(farm.inventory)}/{balance.slots} ô
+        Túi · {slots(farm.inventory)}/{balance.slots} ô · {farm.money} xu
       </strong>
       <div>Phân bón · {farm.inventory.fertilizer}</div>
       {ids

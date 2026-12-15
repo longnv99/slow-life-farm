@@ -6,7 +6,7 @@
 | 02 Farming System | DONE | 14/12/2026 · FARM-01–07 PASS trong phạm vi 12 ô ngoài trời, nhà kính hoãn tới 06 · 51 unit, 34 browser · [Ảnh](evidence/02/) |
 | 03 Animal Husbandry & AI Foundation | DONE | 15/12/2026 · AN-01–04 và AN-06 PASS cho 3 gà · 70 unit, 37 ca browser qua các lượt · [Ảnh và số đo](evidence/03/) |
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
-| 05-inventory | NOT STARTED | — |
+| 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06-farm-depth | NOT STARTED | — |
 | 07-homestead | NOT STARTED | — |
 | 08-environment | NOT STARTED | — |
@@ -218,3 +218,32 @@ Chromium 160.0.8195.19 headless, ANGLE D3D11 Intel Iris Xe, DPR 1. Đếm bốn 
 - Mã mới ở `src/fishing/{config,cast,fishing,journal}.ts`, `src/render/tackle.ts`, `src/ui/Fishing.tsx`. Tích hợp vào `farm/{farm,session}.ts`, `persistence/{world,settings}.ts`, `input/{input,browser}.ts`, `world/interaction.ts`, `render/{Lake.tsx,sky.ts}`, `audio/farm.ts`, `ui/{App.tsx,Garden.tsx,style.css}` trong src. Kiểm thử tại `tests/unit/{animals,fishing}.test.ts`, `tests/browser/{animals.spec,fishing.spec,support}.ts`. Hồ sơ gồm README, TECHNICAL, PROGRESS, [D26–30](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md) và [evidence/04](evidence/04/).
 
 Ca G02 bổ sung PASS 1/1. Tổng trên build cuối là 5 ca câu cá và 17 ca hồi quy Chromium đều PASS qua các lượt. Bộ bằng chứng gồm 26 PNG và 3 JSON. Không có blocker của gate Phase 04. Android/iOS thật, nghe thử, rung, duyệt mỹ thuật và cân bằng qua playtest còn UNVERIFIED. Bước tiếp theo là duyệt trải nghiệm trên thiết bị thật. Dừng sau Phase 04, chưa triển khai Phase 05.
+
+## Phase 05 · Inventory, Economy & Persistence · 15/12/2026
+
+Baseline Git `11145e3` trên main, sạch trước triển khai. Kiểm tra Phase 04 có bằng chứng FISH-01–05, WORLD-04, world v3 và sổ theo catch ID. Windows, Node 22.14.0, npm 11.6.4. Chạy lại `npm run typecheck`, `npm run lint`, `npm test` (90/90), `npm run build` và `node_modules/.bin/playwright.cmd test --project=chromium -g "corrupt farm|ripe crops|G02|renders WebGL2.*1366" --output=test-results/baseline05 --reporter=list` (3/3, gồm save hỏng, thu hoạch và G02). Không có ca viewport khớp biểu thức cuối ở lượt nền.
+
+### Gate
+
+| AC | Kết quả | Thực tế |
+|---|---|---|
+| LIFE-01 | PASS | [Unit](../tests/unit/inventory.test.ts) thử cả hai ngăn sát giới hạn, thiếu tiền, thiếu đồ, tràn số, giá mua bán, lệnh lặp và ghi lỗi. [Browser](../tests/browser/inventory.spec.ts) đi từ hiên đến quầy, thử mua quá số dư, mua 2 hạt cà chua, bán 1 chép, 1 cà rốt và 1 trứng. 100 − 20 + 9 + 4 + 5 = 98 xu. Cất 2 hạt, lấy 1, trang bị ô 3 và tải lại còn 7 trong túi, 1 trong kho. Sổ vẫn ghi một cá đã giữ, một cá đã bán. |
+| LIFE-02 | PASS | Kiểm tra điều kiện tiền 3/4 xu, cây, hạt trong kho và chỗ trống. [Hết tiền và đầy kho](evidence/05/relief.png) vẫn có thể nhận 3 hạt vào túi. Nhấp đúp rồi tải lại vẫn chỉ 3. Mọi hạt không thể bán. |
+| SAVE-01 | PASS | Cất 6 hạt cà rốt khi đang chờ cá với túi đầy, tải lại, nhấp đúp giữ cá, nhận đúng 1 con. Kiểm tra dừng đồng hồ, giao dịch, tiền, kho, cây và trứng qua tải lại. Lưu tay chờ xác nhận ghi. |
+| SAVE-02 | PASS | Unit nâng v1, v2, v3 lên v4, giữ pending, từ chối bản lai, dữ liệu sai và schema tương lai. [Bản lỗi](evidence/05/recovery.png) có kho âm, xuất và hủy phục hồi vẫn giữ nguyên. Xác nhận phục hồi previous được 45 xu và 12 trứng trong kho. |
+| SAVE-03 | PASS | [Tạo mới](evidence/05/reset.png) có hủy, không đổi snapshot. Xác nhận về 100 xu và giữ cài đặt hỗ trợ. Đối chiếu mốc beforeReplace với world cũ. |
+| SAVE-04 | PASS | Xuất và đọc lại JSON, thử JSON thiếu ký tự, khác game, tiền âm và tệp vượt 512 KiB. Bản hiện tại không đổi. Nhập lại bản hợp lệ được 37 xu và 24 cà chua trong kho, revision tăng. |
+| SAVE-05 | PASS | [Hai thẻ cùng origin](evidence/05/locked.png) dùng Web Locks. Thẻ thứ hai không ghi, sau khi đóng thẻ đầu và tải lại vẫn giữ 61 xu. Tắt Web Locks trong ca riêng, mô phỏng client khác đã ghi 75 xu. Bản cũ bị từ chối, 75 xu được giữ. |
+
+### Lệnh và ảnh
+
+- Lượt tích hợp `node_modules/.bin/playwright.cmd test --project=chromium -g "G05|G06|FISH-05|chicken care|ripe crops|corrupt farm|desktop movement|touch tools|settings|full inventory|three pointers|desktop tools" --output=test-results/phase05-reg --reporter=list` PASS 14/14. Có hai lượt G05 giữ và thả cá, G06, cá chờ, chăm gà, vườn, input và settings. Khi thử chạy preview phụ, Windows không nhận đường dẫn lệnh và Vite khóa preview thứ hai. Chuyển về chạy lần lượt trên preview chính. `node_modules/.bin/playwright.cmd test tests/browser/inventory.spec.ts --project=chromium --output=test-results/verified05 --reporter=list` PASS 8/8.
+- Sau chỉnh nút số lượng, đọc dữ liệu thật ở thẻ chỉ xem và bổ sung kiểm tra dữ liệu, `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build` PASS, 99/99 Vitest trong 10 tệp. Vite tạo Lake-CKZRALLR.js 972,06 kB minify / 264,15 kB gzip, còn cảnh báo chunk trên 500 kB.
+- `$env:INVENTORY_EVIDENCE='1'; node_modules/.bin/playwright.cmd test --project=chromium -g "LIFE-0|SAVE-0|guards, till|invalid local settings|desktop movement, drag|renders WebGL2|FISH-05|corrupt farm|context loss" --output=test-results/final05 --reporter=list` đạt 19/20. SAVE-03/04 đọc IndexedDB khi trang đang tải lại. Chờ DOMContentLoaded và canvas sau xác nhận rồi kiểm tra lại, không bỏ assertion. Chạy lại `node_modules/.bin/tsc.cmd --noEmit` và `node_modules/.bin/eslint.cmd tests/browser/inventory.spec.ts --max-warnings 0` PASS. Windows tách sai bộ lọc ngắn nên chạy cả tệp bằng `node_modules/.bin/playwright.cmd test tests/browser/inventory.spec.ts --output=test-results/recheck05 --reporter=list`. PASS 10/10 trong 2,4 phút, gồm 8 ca Chromium và LIFE-01 trên Chrome 158.0.8127.108, Edge 159.0.4402.55. Tổng cộng 20 ca Chromium riêng biệt và 2 ca Chrome/Edge đã qua trên build cuối. `git diff --check` không lỗi, có cảnh báo LF/CRLF trên Windows. Không chạy toàn bộ Playwright trong một lượt.
+- Ảnh Chromium 160.0.8195.19 chụp từ dist. Desktop 1366×768 gồm [mua](evidence/05/shop.png), [bán](evidence/05/sell.png), [túi](evidence/05/bag.png), [kho](evidence/05/storage.png). Cảm ứng 667×375 gồm [mua](evidence/05/touch-shop.png), [bán](evidence/05/touch-sell.png), [túi](evidence/05/touch-bag.png), [kho](evidence/05/touch-storage.png). Dữ liệu đầu vào chuẩn bị trong IndexedDB kiểm thử, dùng di chuyển và tương tác thật. Ảnh cứu trợ 390×844 là viewport dọc trên trình duyệt desktop.
+
+### Tệp và giới hạn
+
+- Mã trong `src/inventory/{items,trade}.ts`, `farm/{config,farm,session}.ts`, `animals/actions.ts`, `fishing/journal.ts`, `world/interaction.ts`, `persistence/{save,settings,world}.ts`, `ui/{App,Fishing,Garden,Inventory,Saves}.tsx` và `ui/inventory.css`.
+- Test trong `tests/unit/{inventory,farm,animals,fishing}.test.ts`, `tests/browser/{inventory.spec,support}.ts`. Cập nhật fixture v1/v2 để loại trường của v4 và đặt tiền bằng 0 cho test cứu trợ. Giữ các kiểm tra cũ. Tài liệu README, TECHNICAL, PROGRESS, [D31–34](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md) và [ảnh 05](evidence/05/).
+- Không có blocker trong gate 05. Chưa thử Android/iOS thật, hạn mức ổ đĩa thật, art, cân bằng dài hạn hoặc stress QA-01. Không đảm bảo lần ghi cuối nếu đóng cưỡng bức. Không đổi dependency, lockfile, reference hoặc bằng chứng cũ. Sau báo cáo, chủ dự án yêu cầu commit Phase 05 và push lên `origin/main`. Không deploy. Dừng sau Phase 05, chờ duyệt giá thử nghiệm và thao tác trên máy thật.

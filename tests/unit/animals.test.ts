@@ -92,6 +92,8 @@ it('upgrades only genuine garden saves and retains plots, speed, inventory and r
   const old = structuredClone(createFarm()) as Partial<Farm>
   delete old.herd
   delete old.journal
+  delete old.storage
+  delete old.money
   delete old.pendingCatch
   for (const id of ids) delete old.inventory![id]
   delete old.inventory!.egg

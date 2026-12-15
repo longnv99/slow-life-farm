@@ -10,6 +10,10 @@ export interface Snapshot<T> {
 // Implementations commit atomically only when the stored revision matches.
 // null means first write. Read failures must never be treated as a new world.
 export interface SaveRepository<T> {
+  readonly readOnly?: boolean
+  readonly damaged?: string | undefined
+  checkpoint?(): Promise<Snapshot<T> | null>
+  replace?(data: T, expectedRevision: number | null): Promise<Snapshot<T>>
   load(): Promise<Snapshot<T> | null>
   commit(data: T, expectedRevision: number | null): Promise<Snapshot<T>>
   backup(): Promise<Snapshot<T> | null>

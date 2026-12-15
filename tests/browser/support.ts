@@ -3,7 +3,7 @@ import type { Snapshot } from '../../src/persistence/save'
 import { worldVersion } from '../../src/persistence/world'
 import type { Farm } from '../../src/farm/farm'
 import { storage } from '../../src/config'
-type Fixture = Omit<Farm, 'herd' | 'journal' | 'pendingCatch'>
+type Fixture = Omit<Farm, 'herd' | 'journal' | 'pendingCatch' | 'money' | 'storage'>
 export async function snapshot(page: Page, write?: Fixture, key = 'current') {
   return page.evaluate(
     async ({ dbName, write, key, version }) => {

@@ -65,6 +65,7 @@ it('keeps 4x equivalent to 1x at the dry boundary and clamps prolonged rain', ()
 
 it('grants a single free seed pack only when all seeds and plants are gone', () => {
   const f = planted()
+  f.money = 0
   for (const id of Object.keys(crops)) f.inventory['seed-' + id] = 0
   const watered = apply(f, 'water')
   expect(watered.inventory['seed-lettuce']).toBe(0)

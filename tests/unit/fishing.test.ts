@@ -362,6 +362,8 @@ it('FISH-04 blocks farming, switching cancels, pointer loss clears charge, reloa
 
 it('migrates v2 without mutation and rejects malformed journal, pending ID and tampered inventory', () => {
   const old: Partial<Farm> = createFarm()
+  delete old.storage
+  delete old.money
   delete old.pendingCatch
   delete old.journal
   for (const id of ids) delete old.inventory![id]

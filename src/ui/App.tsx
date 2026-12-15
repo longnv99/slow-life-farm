@@ -4,7 +4,9 @@ import { FarmSession } from '../farm/session'
 import { cycle, pending, slow } from '../animals/herd'
 import { care } from '../animals/config'
 import { speeds, crops } from '../farm/config'
-import { WorldRepository } from '../persistence/world'
+import { Inventory } from './Inventory'
+import { Saves } from './Saves'
+import { openWriter } from '../persistence/world'
 import type { Interaction } from '../world/interaction'
 import { activate, Bag, Inspector, Supplies } from './Garden'
 import { Journal, LineHud, Result } from './Fishing'
@@ -17,6 +19,7 @@ const Lake = lazy(() => import('../render/Lake'))
 
 const icons = {
   pause: 'M9 5v14M15 5v14',
+  bag: 'M5 10Q5 4 12 4T19 10L21 19Q21 21 18 21H6Q3 21 3 19ZM9 5V2H15V5M7 20V13H17V20M9 16H15',
   book: 'M12 6Q6 3 2 5v15q5-2 10 1 5-3 10-1V5q-4-2-10 1v15',
   expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
   shrink: 'M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5',
@@ -74,15 +77,35 @@ export function App({ supported }: { supported: boolean }) {
     supply: 'lettuce',
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
-  const [session] = useState(() => new FarmSession(refresh))
+  const [panel, setPanel] = useState<'shop' | 'storage' | 'save' | null>(null)
+  const [session] = useState(
+    () =>
+      new FarmSession(refresh, (next) => {
+        setPanel(next)
+        setPaused(true)
+      }),
+  )
+  function resume() {
+    setPanel(null)
+    setJournal(false)
+    setRemove('')
+    setPaused(false)
+  }
   const [sound] = useState(() => new FarmAudio())
   const [remove, setRemove] = useState('')
   const farm = session.farm
   const line = hud.fishing
-  const stopped = paused || !!farm.pendingCatch || session.savingCatch
+  const stopped =
+    session.status === 'locked' ||
+    session.status === 'replacing' ||
+    paused ||
+    !!farm.pendingCatch ||
+    session.savingCatch
   function configure(change: Partial<typeof settings>) {
+    if (session.status !== 'ready') return
     const next = { ...settings, ...change }
-    next.available = saveSettings(next.sensitivity, next.assist, next.steady)
+    next.available = saveSettings(next.sensitivity, next.assist, next.steady, settings.revision)
+    if (next.available) next.revision++
     setSettings(next)
   }
   useEffect(() => {
@@ -101,10 +124,17 @@ export function App({ supported }: { supported: boolean }) {
 
   useEffect(() => {
     if (!supported) return
-    void session.load(WorldRepository.open)
+    void session.load(openWriter)
     const save = () => void session.flush()
     window.addEventListener('pagehide', save)
-    return () => window.removeEventListener('pagehide', save)
+    const restorePage = (event: PageTransitionEvent) => {
+      if (event.persisted) location.reload()
+    }
+    window.addEventListener('pageshow', restorePage)
+    return () => {
+      window.removeEventListener('pagehide', save)
+      window.removeEventListener('pageshow', restorePage)
+    }
   }, [session, supported])
 
   useEffect(() => {
@@ -131,7 +161,7 @@ export function App({ supported }: { supported: boolean }) {
       else sound.pause()
     }
     const toggle = (event: KeyboardEvent) => {
-      if (session.farm.pendingCatch) return
+      if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
       if (event.code === 'Tab' && !event.repeat && !dialog.current?.open) {
         event.preventDefault()
         setJournal(true)
@@ -143,6 +173,7 @@ export function App({ supported }: { supported: boolean }) {
         !event.repeat
       ) {
         event.preventDefault()
+        setPanel(event.code === 'KeyI' && !dialog.current?.open ? 'storage' : null)
         setRemove('')
         setJournal(false)
         setPaused((value) => !value)
@@ -150,7 +181,10 @@ export function App({ supported }: { supported: boolean }) {
     }
     const updateScreen = () => setFullscreen(!!document.fullscreenElement)
     const visibility = () => {
-      if (document.hidden) pause()
+      if (document.hidden) {
+        pause()
+        void session.flush()
+      }
     }
     window.addEventListener('keydown', toggle)
     window.addEventListener('blur', pause)
@@ -166,12 +200,12 @@ export function App({ supported }: { supported: boolean }) {
 
   useEffect(() => {
     if (!area.current || !knob.current || lost) return
-    if (paused && !farm.pendingCatch) dialog.current?.showModal()
+    if (paused && (!farm.pendingCatch || session.status === 'locked')) dialog.current?.showModal()
     else {
       dialog.current?.close()
       if (!stopped) return bindInput(area.current, knob.current, input)
     }
-  }, [paused, input, lost, reset, stopped, farm.pendingCatch])
+  }, [paused, input, lost, reset, stopped, farm.pendingCatch, session.status])
 
   async function toggleScreen() {
     try {
@@ -181,6 +215,25 @@ export function App({ supported }: { supported: boolean }) {
       setScreenError(true)
     }
   }
+
+  const speedControls = (
+    <div className="speeds">
+      {speeds.map((n) => (
+        <button key={n} aria-pressed={farm.speed === n} onClick={() => session.changeSpeed(n)}>
+          {n}×
+        </button>
+      ))}
+      <button
+        aria-pressed={!sound.muted}
+        onClick={() => {
+          sound.muted = !sound.muted
+          refresh()
+        }}
+      >
+        Âm {sound.muted ? 'tắt' : 'bật'}
+      </button>
+    </div>
+  )
 
   if (!supported || lost)
     return (
@@ -265,9 +318,23 @@ export function App({ supported }: { supported: boolean }) {
       ) : (
         <Title />
       )}
-      {session.status === 'error' && (
+      {session.status === 'locked' && (
+        <div role="alert" className="save-error">
+          Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại để chơi.
+          <button onClick={() => location.reload()}>Tải lại</button>
+        </div>
+      )}
+      {session.status === 'error' && !farm.pendingCatch && !paused && (
         <div role="alert" className="save-error">
           Đã dừng làm vườn và câu cá vì lỗi lưu hoặc xung đột. Kiểm tra thẻ khác trước khi tải lại.
+          <button
+            onClick={() => {
+              setPanel('save')
+              setPaused(true)
+            }}
+          >
+            Lưu & khôi phục
+          </button>
         </div>
       )}
       <div className="place">
@@ -279,7 +346,7 @@ export function App({ supported }: { supported: boolean }) {
       ) : (
         <div className={hud.prompt ? 'aim active' : 'aim'} />
       )}
-      {farm.pendingCatch && <Result session={session} />}
+      {session.status !== 'locked' && farm.pendingCatch && <Result session={session} />}
       <div
         className={
           'feedback' + (hud.plotId || animal ? ' farming' : '') + (hud.slot === 2 ? ' choosing' : '')
@@ -301,6 +368,16 @@ export function App({ supported }: { supported: boolean }) {
           onClick={() => setHidden((value) => !value)}
         >
           <Icon name="eye" />
+        </button>
+        <button
+          aria-label="Mở túi đồ"
+          title="Túi & kho nhà (I)"
+          onClick={() => {
+            setPanel('storage')
+            setPaused(true)
+          }}
+        >
+          <Icon name="bag" />
         </button>
         <button
           aria-label="Sổ câu cá"
@@ -386,15 +463,25 @@ export function App({ supported }: { supported: boolean }) {
       </div>
       <dialog
         ref={dialog}
-        className={journal ? 'book' : ''}
+        className={journal ? 'book' : panel && panel !== 'save' ? 'market' : ''}
         aria-labelledby="pause-heading"
-        onCancel={() => {
-          setJournal(false)
-          setRemove('')
-          setPaused(false)
-        }}
+        onCancel={resume}
       >
-        {journal ? (
+        {panel === 'save' ? (
+          <Saves session={session} back={() => setPanel(null)} />
+        ) : panel ? (
+          <Inventory
+            mode={panel}
+            close={resume}
+            session={session}
+            equip={(supply) => {
+              input.send({ supply })
+              resume()
+            }}
+          >
+            {panel === 'storage' ? speedControls : null}
+          </Inventory>
+        ) : journal ? (
           <>
             <Journal farm={farm} />
             <button
@@ -432,25 +519,14 @@ export function App({ supported }: { supported: boolean }) {
           <>
             <h2 id="pause-heading">Tạm dừng</h2>
             <Bag farm={farm} />
+            <div className="speeds options">
+              <button onClick={() => setPanel('storage')}>Túi & kho nhà</button>
+              <button onClick={() => setPanel('save')}>Lưu & khôi phục</button>
+            </div>
             <p>
               Thời gian canh tác · {Math.floor(farm.farmClock / 60)} phút {farm.farmClock % 60} giây
             </p>
-            <div className="speeds">
-              {speeds.map((n) => (
-                <button key={n} aria-pressed={farm.speed === n} onClick={() => session.changeSpeed(n)}>
-                  {n}×
-                </button>
-              ))}
-              <button
-                aria-pressed={!sound.muted}
-                onClick={() => {
-                  sound.muted = !sound.muted
-                  refresh()
-                }}
-              >
-                Âm {sound.muted ? 'tắt' : 'bật'}
-              </button>
-            </div>
+            {speedControls}
             <div className="speeds options">
               <button aria-pressed={settings.assist} onClick={() => configure({ assist: !settings.assist })}>
                 Hỗ trợ câu {settings.assist ? 'bật' : 'tắt'}
@@ -467,7 +543,7 @@ export function App({ supported }: { supported: boolean }) {
               <br />
               1–6 chọn dụng cụ · Chuột phải bỏ chọn
               <br />3 đổi hạt hoặc phân · Giữ E để tưới
-              <br />6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Phải hủy · Tab mở sổ cá
+              <br />6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Phải hủy · Tab mở sổ cá · I mở túi
             </p>
             <p className="touch">Dùng cần trái để đi, vuốt để nhìn. Giữ nút tưới khi đi dọc luống.</p>
             <label>

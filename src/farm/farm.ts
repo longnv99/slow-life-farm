@@ -3,6 +3,9 @@ import { advanceHerd, createHerd, validHerd, type Herd } from '../animals/herd'
 import { ids } from '../fishing/config'
 import { validJournal, type Catch, type Journal } from '../fishing/journal'
 
+import { adjust, emptyStock, validStock, type Inventory } from '../inventory/items'
+import { relief } from '../inventory/trade'
+
 export type Action = 'till' | 'sow' | 'water' | 'feed' | 'pick' | 'remove'
 export type Plot = {
   id: string
@@ -15,13 +18,16 @@ export type Plot = {
   revision: number
   wateredAt: number
 }
-export type Inventory = Record<string, number>
+export type { Inventory } from '../inventory/items'
+export { slots } from '../inventory/items'
 export type Farm = {
   journal: Journal
   pendingCatch: Catch | null
   herd: Herd
   plots: Record<string, Plot>
   inventory: Inventory
+  storage: Inventory
+  money: number
   farmClock: number
   activeSeconds: number
   speed: Speed
@@ -43,16 +49,15 @@ function empty(id: string): Plot {
 
 export function createFarm(): Farm {
   const plots: Farm['plots'] = {}
-  const inventory: Inventory = { fertilizer: b.fertilizer, egg: 0 }
+  const inventory = emptyStock()
+  inventory.fertilizer = b.fertilizer
   for (let n = 1; n <= b.plots; n++) plots['plot-' + n] = empty('plot-' + n)
-  for (const id of varieties) {
-    inventory[seed(id)] = b.seeds
-    inventory[id] = 0
-  }
-  for (const id of ids) inventory[id] = 0
+  for (const id of varieties) inventory[seed(id)] = b.seeds
   return {
     plots,
     inventory,
+    storage: emptyStock(),
+    money: b.money,
     herd: createHerd(),
     journal: {},
     pendingCatch: null,
@@ -105,9 +110,6 @@ export function advance(f: Farm, speed: Speed, weather: Weather): Farm {
   }
 }
 
-export const slots = (items: Inventory) =>
-  Object.values(items).reduce((n, count) => n + Math.ceil(count / b.stack), 0)
-
 export type Result = { ok: true; farm: Farm; message: string } | { ok: false; message: string }
 const deny = (message: string): Result => ({ ok: false, message })
 
@@ -115,7 +117,7 @@ export function act(f: Farm, id: string, action: Action, variety: CropId, now: n
   const old = f.plots[id]
   if (!old || !Object.hasOwn(f.plots, id)) return deny('Chọn ô 01–12 gần lối vào')
   const p = { ...old, revision: old.revision + 1 }
-  const inventory = { ...f.inventory }
+  let inventory = f.inventory
   let message: string
   if (action === 'till') {
     if (p.tilled) return deny(p.cropId ? 'Ô này đã có cây' : 'Đất đã xới, hãy chọn hạt')
@@ -131,24 +133,27 @@ export function act(f: Farm, id: string, action: Action, variety: CropId, now: n
   } else if (action === 'sow') {
     if (p.cropId) return deny('Ô này đã có cây')
     const item = seed(variety)
-    if (!inventory[item]) return deny('Đã hết hạt giống này')
-    inventory[item]--
+    const next = adjust(inventory, { [item]: -1 })
+    if (!next) return deny('Đã hết hạt giống này')
+    inventory = next
     p.cropId = variety
     message = 'Đã gieo ' + crops[variety].name.toLowerCase()
   } else if (!p.cropId) return deny('Chưa có cây trên ô này')
   else if (action === 'feed') {
     if (p.fertilized) return deny('Đã bón phân cho vụ này')
     if (stage(p) === 'mature') return deny('Cây đã sẵn sàng thu hoạch')
-    if (!inventory.fertilizer) return deny('Đã hết phân bón')
-    inventory.fertilizer--
+    const next = adjust(inventory, { fertilizer: -1 })
+    if (!next) return deny('Đã hết phân bón')
+    inventory = next
     p.fertilized = true
     message = 'Đã bón phân · Nhanh hơn 20%'
   } else {
     const crop = crops[p.cropId]
     if (action === 'pick') {
       if (stage(p) !== 'mature') return deny('Cây còn đang lớn')
-      inventory[p.cropId] = inventory[p.cropId]! + crop.yield
-      if (slots(inventory) > b.slots) return deny('Túi đầy · Rau vẫn ở trên luống')
+      const next = adjust(inventory, { [p.cropId]: crop.yield })
+      if (!next) return deny('Túi đầy · Rau vẫn ở trên luống')
+      inventory = next
       message = '+' + crop.yield + ' ' + crop.name.toLowerCase() + ' vào túi'
       p.harvestCount++
     } else message = 'Đã nhổ cây'
@@ -162,15 +167,10 @@ export function act(f: Farm, id: string, action: Action, variety: CropId, now: n
     }
   }
   const plots = { ...f.plots, [id]: p }
-  if (
-    !varieties.some((v) => inventory[seed(v)]) &&
-    !Object.values(plots).some((plot) => plot.cropId) &&
-    slots(inventory) < b.slots
-  ) {
-    inventory[seed('lettuce')] = b.relief
-    message += ' · Tặng ' + b.relief + ' hạt xà lách'
-  }
-  return { ok: true, message, farm: { ...f, plots, inventory } }
+  const farm = { ...f, plots, inventory }
+  const gift = relief(farm)
+  if (gift.ok) return { ...gift, message: message + ' · ' + gift.message }
+  return { ok: true, message, farm }
 }
 
 const count = (n: number) => Number.isSafeInteger(n) && n >= 0
@@ -180,19 +180,21 @@ export function validFarm(value: unknown): value is Farm {
   if (
     !count(f.farmClock) ||
     !count(f.activeSeconds) ||
+    f.farmClock < f.activeSeconds ||
+    f.farmClock > f.activeSeconds * Math.max(...speeds) ||
+    f.farmClock > Number.MAX_SAFE_INTEGER - Math.max(...speeds) ||
     !speeds.includes(f.speed) ||
-    !f.inventory ||
+    !count(f.money) ||
     !f.plots ||
-    !Object.hasOwn(f.inventory, 'fertilizer') ||
-    !Object.hasOwn(f.inventory, 'egg') ||
     !validHerd(f.herd, f.activeSeconds) ||
     Object.keys(f.plots).length !== b.plots ||
     !validJournal(f.journal, f.pendingCatch) ||
-    Object.keys(f.inventory).length !== 2 + 2 * varieties.length + ids.length ||
-    !ids.every((id) => Object.hasOwn(f.inventory, id) && f.inventory[id] === (f.journal[id]?.kept ?? 0)) ||
-    !Object.values(f.inventory).every(count) ||
-    slots(f.inventory) > b.slots ||
-    !varieties.every((v) => Object.hasOwn(f.inventory, v) && Object.hasOwn(f.inventory, seed(v)))
+    !validStock(f.inventory, b.slots) ||
+    !validStock(f.storage, b.storageSlots) ||
+    !ids.every((id) => {
+      const entry = f.journal[id]
+      return f.inventory[id]! + f.storage[id]! === (entry?.kept ?? 0) - (entry?.sold ?? 0)
+    })
   )
     return false
   for (let i = 1; i <= b.plots; i++) {

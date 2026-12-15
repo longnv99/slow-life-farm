@@ -1,7 +1,7 @@
 import { fish, ids, type FishId } from './config'
 
 export type Catch = { id: number; species: FishId; cm: number; kg: number }
-type Entry = { count: number; kept: number; cm: number; kg: number }
+type Entry = { count: number; kept: number; sold?: number; cm: number; kg: number }
 export type Journal = Partial<Record<FishId, Entry>>
 
 // IDs are contiguous within a world, so the total is also the last accepted ID.
@@ -15,6 +15,7 @@ export function record(journal: Journal, c: Catch): Journal {
   return {
     ...journal,
     [c.species]: {
+      ...old,
       count: old.count + 1,
       kept: old.kept,
       cm: Math.max(old.cm, c.cm),
@@ -40,6 +41,7 @@ export function validJournal(journal: Journal, pending: Catch | null) {
       !Number.isSafeInteger(e.kept) ||
       e.kept < 0 ||
       e.kept > e.count ||
+      (e.sold !== undefined && (!Number.isSafeInteger(e.sold) || e.sold < 0 || e.sold > e.kept)) ||
       !within(e.cm, fish[id].cm) ||
       !within(e.kg, fish[id].kg)
     )

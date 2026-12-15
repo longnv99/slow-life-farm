@@ -46,3 +46,12 @@ Quyết định triển khai theo đặc tả câu cá. Chưa duyệt mỹ thu�
 - D28. Catch ID tăng liên tục trong một world, lưu tổng theo loài và kỷ lục thay vì lưu toàn bộ lịch sử vào mỗi snapshot. Chỉ một pendingCatch trong world v3. Ghi ngay khi bắt và khi quyết định. Kiểm tra revision tại transaction IndexedDB. Khi túi đầy, giữ cá chờ và cho phép thả. Chuyển đồ sang kho nhà, bán và nấu nằm ngoài Phase 04.
 - D29. Thêm hai trường tùy chọn vào settings v1 để giữ độ nhạy cũ. Phím Tab hoặc nút sổ tạm dừng mô phỏng. Ngắt thao tác lúc lấy lực trở về Idle. Nếu đang kéo thì buông tay, khi tiếp tục phải nhấn lại. Giảm rung tắt cả rung camera và rung thiết bị khi cá cắn.
 - D30. Dùng hình học Three.js, shader mặt nước, Web Audio và SVG tạo trong dự án. Không thêm gói hay dịch vụ ngoài. Phép đo trình duyệt tái sử dụng bộ đếm WebGL của sân gà. Tách ảnh chạy hồi quy khỏi hồ sơ bằng chứng đã duyệt theo phase.
+
+## 15/12/2026 — Phase 05
+
+Lựa chọn triển khai trong phạm vi được giao. Giá bổ sung và thao tác còn chờ chơi thử.
+
+- D31. Dùng lại bảng số lượng và thanh công cụ. Gộp chồng cùng ID khi hiển thị, tính sức chứa túi 24 và kho 48 theo từng chồng 99. Mở kho từ túi hoặc thùng gỗ. Cho cất bớt đồ khi chờ quyết định giữ cá. Mua bán chỉ ở quầy ven đường.
+- D32. Giữ giá hạt và rau của FARMING. Đặt giá thử nghiệm theo xu cho trứng 5, rô phi 6, chép 9, trắm cỏ 12 và hồi vân 16. Phân bón mua 3, bán 1. Mọi hạt chỉ để trồng. Thay điều kiện tạm D16 bằng còn dưới giá hạt rẻ nhất, hết hạt ở cả hai ngăn và không còn cây. Tặng 3 hạt khi thao tác vườn đủ điều kiện hoặc cho nhận ở túi và quầy nếu còn chỗ.
+- D33. Bổ sung bộ đếm sold theo loài vào sổ v4 để đối chiếu với cả hai ngăn. Giữ kept là tổng đã giữ suốt quá trình chơi. Giữ cơ chế khóa theo catch ID và hàng ghi tuần tự, thêm kiểm tra bản xem trước khi xác nhận giao dịch.
+- D34. Giữ DB và settings v1, nâng riêng world lên v4. Ưu tiên Web Locks và kiểm tra revision trong mọi lần ghi. Khi phục hồi, nhập hoặc tạo mới có xác nhận, giữ thêm một mốc trước thay thế vì previous luân phiên sau vài giây. Tệp JSON 512 KiB chỉ trao đổi tiến trình Farm Retreat. Cài đặt thiết bị giữ nguyên.

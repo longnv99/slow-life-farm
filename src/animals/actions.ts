@@ -1,5 +1,5 @@
-import { balance } from '../farm/config'
-import { slots, type Farm, type Result } from '../farm/farm'
+import { adjust, type Inventory } from '../inventory/items'
+import type { Farm, Result } from '../farm/farm'
 import type { Point } from '../world/layout'
 import { care, species, residents } from './config'
 import { add, pending, type Herd } from './herd'
@@ -49,18 +49,19 @@ export function tend(f: Farm, id: string, time: number, eye: Point): Result {
     return done({ ...h, animals }, 'Rơm mới · Đàn gà thấy dễ chịu hơn')
   }
   if (id === 'nest-1' || id === 'nest1') {
-    const inventory = { ...f.inventory }
+    const products: Inventory = {}
     let count = 0
     const animals = h.animals.map((a, i) => {
       if (nestFor(i) !== id || !pending(a)) return a
       const spec = species[a.species]
       const n = pending(a) * spec.yield
       count += n
-      inventory[spec.product] = inventory[spec.product]! + n
+      products[spec.product] = (products[spec.product] ?? 0) + n
       return { ...a, collected: a.produced }
     })
     if (!count) return deny('Ổ rơm chưa có trứng')
-    if (slots(inventory) > balance.slots) return deny('Túi đầy · Trứng vẫn còn trong ổ')
+    const inventory = adjust(f.inventory, products)
+    if (!inventory) return deny('Túi đầy · Trứng vẫn còn trong ổ')
     return done({ ...h, animals }, '+' + count + ' trứng gà vào túi', inventory)
   }
   const a = h.animals.find((a) => a.id === id)

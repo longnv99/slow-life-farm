@@ -53,3 +53,12 @@ Nguồn nội bộ Slow Life tại các đường dẫn dưới đây, không UR
 | P04-02 | src/render/tackle.ts, sky.ts | Bọt nước, sóng tròn, nhiễu phản chiếu và bóng cá dưới phao | Tối đa 24 giọt instanced. Hai uniform vec4 trong shader hồ hiện có, không tải texture |
 | P04-03 | src/ui/Fishing.tsx, App.tsx | Minh họa rô phi, chép, trắm cỏ và hồi vân, nút mở sổ | SVG 240×110 cho sổ, kết quả và túi, icon 24×24. Chữ hệ thống |
 | P04-04 | src/audio/farm.ts | Quăng cần, phao rơi, cắn mồi, guồng quay, vùng vẫy, hụt và bắt cá | Tái sử dụng buffer noise 1 giây với bộ lọc và oscillator, không có tệp âm thanh tải riêng |
+
+## Phase 05 · 15/12/2026
+
+| ID | Nguồn | Nội dung | Kích thước và cách dùng |
+|---|---|---|---|
+| P05-01 | src/ui/App.tsx, Inventory.tsx | Biểu tượng túi và bao phân do dự án Slow Life vẽ bằng SVG | 24×24 và 32×32 trong bundle, không tệp rời, không cần LOD |
+| P05-02 | src/ui/Garden.tsx, Fishing.tsx, Inventory.tsx, inventory.css | Tái dùng hình rau, trứng và 4 cá trong túi, kho và quầy. Chữ hệ thống | SVG nội bộ 32×32 và 240×110. Không phân phối tệp font |
+
+Không thêm nguồn ngoài, gói, chi phí hoặc nghĩa vụ ghi công. Ảnh kiểm thử trong docs/evidence/05 chỉ dùng làm bằng chứng, không tải khi chơi.

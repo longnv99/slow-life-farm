@@ -42,7 +42,16 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 - Mở tạm dừng để bật hỗ trợ câu hoặc giảm rung. Hỗ trợ cho 7 giây giật cần, gấp đôi thời gian cứu dây và giữ nguyên thành tích. Tốc độ canh tác không ảnh hưởng câu cá.
 - Mỗi lần bắt ghi kỷ lục ngay. Chọn **Giữ cá** để đưa vào túi hoặc **Thả cá** để trả về hồ. Túi đầy vẫn giữ cá chờ quyết định. Tab hoặc nút sổ mở nhật ký. Tải lại giữ kết quả đã ghi, kết thúc lượt chưa bắt được cá.
 
+## Phase 05 · Túi, kho và quầy
+
+- Nhấn **I**, chạm biểu tượng túi hoặc tương tác với thùng gỗ trong kho. Chọn ngăn nguồn, món và số lượng rồi cất hoặc lấy. Mỗi thẻ gộp các chồng cùng loại. Túi có 24 ô, kho có 48 ô, mỗi ô chứa 99 đơn vị. Chọn hạt hoặc phân trong túi rồi **Trang bị** để dùng ô 3. Sáu dụng cụ luôn có sẵn.
+- Từ hiên đi về phía hồ, rẽ trái tới mái bạt sọc. Nhắm quầy rồi nhấn **E** hoặc chạm nút tương tác. Chọn **Mua vật tư** hoặc **Bán từ túi**. Xem tổng tiền trước khi nhấn mua hoặc bán. Chuyển đồ trong kho về túi trước khi bán. Sổ cá vẫn giữ kỷ lục sau khi bán.
+- Nếu túi đầy khi bắt cá, chọn **Cất đồ vào kho** rồi quay lại giữ cá. Nếu hết hạt trong cả hai ngăn, hết cây và còn dưới 4 xu, có thể nhận 3 hạt xà lách miễn phí trong túi hoặc tại quầy. Hạt không bán lại được.
+- Vào **Tạm dừng → Lưu & khôi phục** để lưu ngay, xuất hoặc nhập JSON, khôi phục hoặc tạo nông trại mới. Bản trước khi thay thế được giữ riêng qua các lần tự lưu. Tệp xuất chỉ chứa nông trại. Cài đặt ở lại trên máy. Khi báo lỗi, xuất dữ liệu trước khi thay thế. Nếu thẻ khác đang quản lý nông trại, đóng thẻ đó và tải lại. Chờ xác nhận lưu trước khi đóng trang.
+
 ## Kiểm tra
+
+Chạy `npx playwright test tests/browser/inventory.spec.ts --project=chromium` sau khi build để kiểm tra giao dịch, cứu trợ và lưu dữ liệu. [Ảnh Phase 05](docs/evidence/05/).
 
 ```sh
 npm run typecheck

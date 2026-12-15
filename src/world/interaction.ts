@@ -109,6 +109,9 @@ export class Interaction {
     if (body && this.farm && hint(this.farm.farm.herd, body.id)) {
       this.message = this.farm.care(body.id, pose)
       this.remaining = 1.9
+    } else if (this.farm && (body?.kind === 'stall' || body?.kind === 'crate')) {
+      this.remaining = 0
+      this.farm.visit(body.kind === 'stall' ? 'shop' : 'storage')
     } else if (body?.kind === 'lamp') {
       if (!this.unlit.delete(body.id)) this.unlit.add(body.id)
       this.message = this.unlit.has(body.id) ? 'Đã tắt đèn' : 'Đã thắp đèn'
@@ -158,13 +161,17 @@ export class Interaction {
     const plotId = body?.kind === 'plot' ? body.id : ''
     const seed = this.supply === 'fertilizer' ? 'Bón phân' : 'Gieo ' + crops[this.supply].name.toLowerCase()
     const action =
-      body?.kind === 'lamp'
-        ? this.unlit.has(body.id)
-          ? 'Thắp'
-          : 'Tắt'
-        : plotId
-          ? ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
-          : 'Xem'
+      body?.kind === 'stall'
+        ? 'Mua bán'
+        : body?.kind === 'crate'
+          ? 'Mở kho'
+          : body?.kind === 'lamp'
+            ? this.unlit.has(body.id)
+              ? 'Thắp'
+              : 'Tắt'
+            : plotId
+              ? ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
+              : 'Xem'
     return {
       animal: animal ?? -1,
       fishing,
