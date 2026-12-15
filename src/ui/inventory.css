@@ -78,3 +78,8 @@
 @media (min-width:640px) and (max-width:750px) {
   .place { top: 87px; }
 }
+
+.herd-book { flex-basis:100%; line-height:1.7 }
+.herd-book summary { cursor:pointer; font-weight:600 }
+.stock-tabs button { font-size:14px; padding-inline:4px }
+@media(max-width:760px){.stock-tabs button{font-size:12px}}

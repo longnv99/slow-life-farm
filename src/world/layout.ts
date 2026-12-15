@@ -68,8 +68,8 @@ export const paths: [number, number][][] = [
   [
     [14, 6],
     [19, 6],
-    [19, 2],
-    [25, 2],
+    [19, 3],
+    [25, 3],
   ],
   [
     [6, -5],
@@ -189,17 +189,6 @@ add('counter', 'bench', -18, 9.5, 4, 1, 2.64, 'Bàn dụng cụ', 'Cuốc để 
 for (const s of [-1, 1]) {
   add('crate', 'crate' + s, -18 + s * 3, 6, 1.7, 3, 1.55, 'Thùng gỗ', 'Thùng thoáng khí để cất nông sản.')
   add('nest', 'nest' + s, 25 + s * 1.9, 13, 1.5, 1.4, 1.22, 'Ổ rơm', 'Ổ lót rơm khô trong góc kín gió.')
-  add(
-    'trough',
-    'glass' + s,
-    14 + s * 2.3,
-    14,
-    1.8,
-    5,
-    0.58,
-    'Bồn nhà kính',
-    'Mái kính che mưa, hai dãy bồn đón nắng.',
-  )
   add('fence', 'yard' + s, 25 + s * 5, 7.3, 0.16, 5.7, 1.03)
   add('fence', 'yardEntry' + s, 25 + s * 3, 4.5, 4, 0.16, 1.03)
   add('fence', 'yardBack' + s, 25 + s * 4, 9.5, 2, 0.16, 1.03)
@@ -213,7 +202,36 @@ add('broom', 'broom', 25, 14.12, 0.72, 0.32, 1.56, 'Chổi rơm')
 export function yardGate(open: boolean): Body {
   return { kind: 'gate', id: 'gate', x: open ? 23 : 25, z: 4.5, w: 1.96, d: 0.32, h: 1.12, label: 'Cổng sân' }
 }
-add('trough', 'hay', -34, 20, 3, 1, 0.8, 'Máng cỏ', 'Cỏ khô được giữ dưới vành gỗ.')
+export const paddocks = { duck: 36, goat: -37, sheep: -29, cow: -21 }
+export const glassDoor: Body = {
+  kind: 'gate',
+  id: 'glass-door',
+  label: 'Nhà kính · Mở tại quầy',
+  x: 14,
+  z: 10,
+  w: 2,
+  d: 0.16,
+  h: 2.58,
+}
+add('trough', 'valve', 14, 17.48, 0.7, 0.52, 1.16, 'Van tưới nhà kính')
+for (const [key, x] of Object.entries(paddocks)) {
+  const duck = key === 'duck'
+  const z = duck ? 9 : 25
+  const height = duck ? 0.22 : key === 'cow' ? 0.56 : 0.38
+  add('trough', key + '-food', x - 2.17, z, 2.74, 0.8, height, duck ? 'Máng thóc' : 'Máng cỏ')
+  add('trough', key + '-water', x + 2.17, z, 2.74, 0.8, height, 'Máng nước')
+  add('broom', key + '-broom', x, z + (duck ? 5 : 9.7), 0.5, 0.35, 1.5, 'Chổi rơm')
+  const back = duck ? 14.6 : 35
+  add('fence', key + '-back', x, back, 7.6, 0.16, 1.4)
+  for (const side of [-1, 1]) {
+    add('fence', key + '-rail' + side, x + 3.8 * side, back - 2, 0.15, 4, 1.25)
+    if (duck) {
+      add('fence', 'ducks' + side, x + 3.8 * side, 6.3, 0.16, 8.6, 0.92)
+      add('fence', 'pondFront' + side, x + 2.45 * side, 2, 2.7, 0.16, 0.92)
+    }
+  }
+}
+add('nest', 'nest-duck', 33.4, 13.4, 1.4, 1.3, 0.83, 'Ổ trứng vịt')
 add(
   'stall',
   'stall',
@@ -236,7 +254,7 @@ add(
   0.24,
   1.65,
   'Vườn rau',
-  'Hai hàng đầu đang mở · Ô 01–12. Nhà kính nằm sau vườn.',
+  'Nhà kính ở sau vườn. Mở thêm đất phía sân gà tại quầy ven đường.',
 )
 add('sign', 'barn', -25, 12, 1.7, 0.24, 1.65, 'Đồng cỏ', 'Đi qua cổng gỗ phía nam để vào bãi chăn.')
 add(
@@ -266,6 +284,32 @@ for (let row = 0; row < 4; row++)
     )
   }
 
+for (let i = 0; i < 24; i++) {
+  const side = i < 12 ? -1 : 1
+  add(
+    'plot',
+    'plot-' + (25 + i),
+    25 + side * (1.52 + (i % 3) * 1.46),
+    -2.92 + Math.floor((i % 12) / 3) * 1.56,
+    1.38,
+    1.46,
+    0.12,
+    'Ô đất ' + (25 + i),
+  )
+}
+for (let i = 0; i < 12; i++) {
+  const col = i % 4
+  add(
+    'plot',
+    'glass-' + (i + 1),
+    14 + (col - 1.5) * 1.52 + (col < 2 ? -0.6 : 0.6),
+    11.6 + Math.floor(i / 4) * 2.24,
+    1.38,
+    1.46,
+    0.12,
+    'Nhà kính · Ô ' + (i + 1),
+  )
+}
 const random = generator(249)
 function grove(x: number, z: number, size: number) {
   const w = size * 0.042
@@ -276,7 +320,7 @@ for (let i = 0; i < 520; i++) {
     z = random() * 150 - 75
   if (
     bank(x, z) < 8 ||
-    (Math.abs(x) < 35 && z < 22 && z > -19) ||
+    (Math.abs(x) < 42 && z < 22 && z > -19) ||
     (x < 0 && x > -46 && z > 0 && z < 41) ||
     (Math.abs(x) < 6 && z < -60)
   )
@@ -293,7 +337,7 @@ for (const [x, z] of [
   [21, 15],
   [-5, 12],
   [5, 11],
-  [30, 0],
+  [31, 0],
 ]) {
   grove(x!, z!, 9 + random() * 5)
 }

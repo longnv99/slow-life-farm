@@ -1,4 +1,14 @@
-import { care, residents, species, yard, type Species } from './config'
+import {
+  care,
+  residents,
+  species,
+  regions,
+  kinds,
+  pens,
+  resident,
+  type Resident,
+  type Species,
+} from './config'
 import { walkable } from '../world/navigation'
 import type { Point } from '../world/layout'
 
@@ -15,30 +25,45 @@ export type Animal = Point & {
   produced: number
   collected: number
 }
-export type Herd = { animals: Animal[]; food: number; water: number; open: boolean }
+export type Bin = { food: number; water: number }
+export type Herd = {
+  pens: Record<(typeof pens)[number], Bin>
+  animals: Animal[]
+  food: number
+  water: number
+  open: boolean
+}
 export type Resource = 'food' | 'water'
 
-export function createHerd(): Herd {
+export function newcomer({ id, name, x, z, species }: Resident): Animal {
   return {
-    food: 0,
-    water: 0,
-    open: true,
-    animals: residents.map(({ id, name, x, z, species }) => ({
-      id,
-      name,
-      x,
-      z,
-      species,
-      hunger: care.initial,
-      thirst: care.initial,
-      comfort: care.initial,
-      bond: 0,
-      petAt: -care.cooldown,
-      progress: 0,
-      produced: 0,
-      collected: 0,
-    })),
+    id,
+    name,
+    x,
+    z,
+    species,
+    hunger: care.initial,
+    thirst: care.initial,
+    comfort: care.initial,
+    bond: 0,
+    petAt: -care.cooldown,
+    progress: 0,
+    produced: 0,
+    collected: 0,
   }
+}
+export function createHerd(): Herd {
+  const bin = () => ({ food: 0, water: 0 })
+  return {
+    ...bin(),
+    open: true,
+    pens: { duck: bin(), goat: bin(), sheep: bin(), cow: bin() },
+    animals: residents.slice(0, 3).map(newcomer),
+  }
+}
+export const supplies = (h: Herd, k: Species): Bin => (k === 'chicken' ? h : h.pens[k])
+export function fill(h: Herd, k: Species, key: Resource, n: number): Herd {
+  return k === 'chicken' ? { ...h, [key]: n } : { ...h, pens: { ...h.pens, [k]: { ...h.pens[k], [key]: n } } }
 }
 export const pending = (a: Animal) => a.produced - a.collected
 export const cycle = (a: Animal) => species[a.species].minutes * 60
@@ -66,12 +91,14 @@ export function advanceHerd(herd: Herd, seconds: number): Herd {
 }
 
 export function consume(herd: Herd, index: number, key: Resource) {
-  if (!herd[key]) return herd
+  const k = herd.animals[index]!.species
+  const portions = supplies(herd, k)[key]
+  if (!portions) return herd
   const metric = key === 'food' ? 'hunger' : 'thirst'
   const animals = herd.animals.slice()
   const a = animals[index]!
   animals[index] = { ...a, [metric]: add(a[metric], care.portion) }
-  return { ...herd, animals, [key]: herd[key] - 1 }
+  return fill({ ...herd, animals }, k, key, portions - 1)
 }
 
 const whole = (n: number) => Number.isSafeInteger(n) && n >= 0
@@ -80,19 +107,31 @@ export function validHerd(h: Herd, active: number) {
     !!h &&
     typeof h.open === 'boolean' &&
     Array.isArray(h.animals) &&
-    h.animals.length === residents.length &&
-    h.animals.length <= species.chicken.capacity &&
-    [h.food, h.water].every((n) => whole(n) && n <= residents.length) &&
-    residents.every((resident, i) => {
-      const a = h.animals[i]
+    h.animals.length >= 3 &&
+    h.animals.length <= residents.length &&
+    !!h.pens &&
+    pens.every((k) => !!h.pens[k]) &&
+    residents.slice(0, 3).every((r, i) => h.animals[i]?.id === r.id) &&
+    kinds.every((k) => {
+      const group = h.animals.filter((a) => a?.species === k)
+      const bin = supplies(h, k)
+      return (
+        group.length <= species[k].capacity &&
+        group.every((a, i) => resident(a.id)?.slot === i) &&
+        [bin.food, bin.water].every((n) => whole(n) && n <= group.length)
+      )
+    }) &&
+    h.animals.every((a) => {
+      const home = a && resident(a.id)
       return (
         a &&
-        a.id === resident.id &&
-        a.species === resident.species &&
+        !!home &&
+        a.id === home.id &&
+        a.species === home.species &&
         typeof a.name === 'string' &&
         a.name.trim().length > 0 &&
         a.name.length <= 32 &&
-        yard.inside(a, h.open) &&
+        regions[a.species].inside(a, h.open) &&
         Number.isFinite(a.x) &&
         Number.isFinite(a.z) &&
         walkable(a.x, a.z) &&

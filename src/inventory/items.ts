@@ -1,3 +1,4 @@
+import { species } from '../animals/config'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { fish, ids, type FishId } from '../fishing/config'
 
@@ -6,7 +7,7 @@ export type Item = {
   id: string
   name: string
   category: 'seed' | 'supply' | 'crop' | 'animal' | 'fish'
-  icon: CropId | FishId | 'fertilizer' | 'egg'
+  icon: CropId | FishId | 'fertilizer' | (typeof species)[keyof typeof species]['product']
   stackLimit: number
   buy: number | null
   sell: number | null
@@ -48,7 +49,8 @@ register({
   sell: 1,
   tags: [],
 })
-register({ id: 'egg', name: 'Trứng gà', category: 'animal', icon: 'egg', buy: null, sell: 5, tags: ['egg'] })
+for (const { product, goods, sell } of Object.values(species))
+  register({ id: product, name: goods, category: 'animal', icon: product, buy: null, sell, tags: [product] })
 for (const id of ids)
   register({
     id,

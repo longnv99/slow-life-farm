@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
 import { FarmSession } from '../farm/session'
 import { cycle, pending, slow } from '../animals/herd'
-import { care } from '../animals/config'
+import { care, species } from '../animals/config'
 import { speeds, crops } from '../farm/config'
 import { Inventory } from './Inventory'
 import { Saves } from './Saves'
@@ -73,6 +73,7 @@ export function App({ supported }: { supported: boolean }) {
     prompt: '',
     plotId: '',
     animal: -1,
+    gathering: 0,
     activity: '',
     supply: 'lettuce',
   })
@@ -111,8 +112,8 @@ export function App({ supported }: { supported: boolean }) {
   useEffect(() => {
     session.fishing.assist = settings.assist
   }, [session, settings.assist])
-  const plot = farm.plots[hud.plotId]
-  const animal = farm.herd.animals[hud.animal]
+  const plot = session.inspection.plots[hud.plotId]
+  const animal = session.inspection.herd.animals[hud.animal]
   const removing = farm.plots[remove]?.cropId
   const [lost, setLost] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
@@ -266,6 +267,7 @@ export function App({ supported }: { supported: boolean }) {
                 last.slot === next.slot &&
                 last.plotId === next.plotId &&
                 last.animal === next.animal &&
+                last.gathering === next.gathering &&
                 last.activity === next.activity &&
                 last.supply === next.supply &&
                 last.message === next.message &&
@@ -297,13 +299,20 @@ export function App({ supported }: { supported: boolean }) {
             Thoải mái {Math.round(animal.comfort)} · Gắn bó {animal.bond}
           </div>
           <progress
-            aria-label="Lứa trứng"
+            aria-label={species[animal.species].hold ? species[animal.species].goods : 'Lứa trứng'}
             max={cycle(animal)}
             value={pending(animal) === care.maxCycles ? cycle(animal) : animal.progress}
           />
           <div>
-            Trong ổ · {pending(animal)} trứng {slow(animal) && ' · ¼ tốc độ'}
+            {species[animal.species].hold
+              ? species[animal.species].goods +
+                ' ×' +
+                pending(animal) * species[animal.species].yield +
+                ' · Giỏ (5)'
+              : 'Trong ổ · ' + pending(animal) + (animal.species === 'duck' ? ' trứng vịt' : ' trứng')}{' '}
+            {slow(animal) && ' · ¼ tốc độ'}
           </div>
+          {hud.gathering > 0 && <progress aria-label="Đang thu" max={1} value={hud.gathering} />}
         </aside>
       ) : plot ? (
         <Inspector

@@ -1,3 +1,4 @@
+import { legacy } from '../legacy'
 import { expect, it, vi } from 'vitest'
 import { createFarm, validFarm, act, type Farm } from '../../src/farm/farm'
 import { FarmSession } from '../../src/farm/session'
@@ -36,7 +37,7 @@ it('builds both stocks from the same registry, with six separate tools and no ar
     expect(item.stackLimit).toBe(99)
     if (item.category === 'seed') {
       expect(item.sell).toBeNull()
-      expect(f.inventory[item.id]).toBe(6)
+      expect(f.inventory[item.id]).toBe(['seed-lettuce','seed-carrot','seed-tomato'].includes(item.id) ? 6 : 0)
     }
     if (item.buy !== null && item.sell !== null) {
       const bought = apply(f, 'buy', item.id, 4)
@@ -134,7 +135,7 @@ it('upgrades a genuine v3 with pending catch once and rejects mixed generations'
   const f = createFarm()
   f.pendingCatch = { id: 1, species: 'trout', kg: 1, cm: 31 }
   f.journal = record(f.journal, f.pendingCatch)
-  const old: Partial<Farm> = structuredClone(f)
+  const old: Partial<Farm> = legacy(f)
   delete old.money
   delete old.storage
   const v3 = { ...snap(f), data: old, schemaVersion: 3 }

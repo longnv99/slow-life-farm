@@ -1,5 +1,7 @@
+import { offers, type Purchase } from '../farm/expansion'
+import { species } from '../animals/config'
 import { useState, type ReactNode } from 'react'
-import { balance, seed, type CropId } from '../farm/config'
+import { balance, crops, seed, type CropId } from '../farm/config'
 import type { FarmSession } from '../farm/session'
 import type { FishId } from '../fishing/config'
 import { catalog, slots, type Item } from '../inventory/items'
@@ -12,6 +14,24 @@ import './inventory.css'
 function Art({ item }: { item: Item }) {
   const icon = item.icon
   if (item.category === 'fish') return <FishArt id={icon as FishId} />
+  if (icon === 'milk' || icon === 'goatMilk' || icon === 'wool' || icon === 'duckEgg')
+    return (
+      <svg viewBox="0 0 32 32" stroke="#755031" strokeWidth="1.3" fill="#fff9df" aria-hidden="true">
+        {icon === 'wool' ? (
+          <path
+            fill="#fff9df"
+            d="M5 14Q1 6 10 7Q14 0 20 6Q30 5 27 15Q34 22 24 24Q20 31 14 26Q5 29 5 22Q0 18 5 14 M10 16q6-10 11 0t-8 3"
+          />
+        ) : icon === 'duckEgg' ? (
+          <ellipse fill="#c8e6d3" cx="16" cy="16" rx="10" ry="13" />
+        ) : (
+          <>
+            <path fill="#fffaf1" d="M12 4h8v6l4 6v12H8V16l4-6Z" />
+            <path fill={icon === 'milk' ? '#78adc2' : '#af7953'} d="M11 3h10v4H11ZM8 17h16v7H8Z" />
+          </>
+        )}
+      </svg>
+    )
   if (icon === 'egg' || icon === 'fertilizer')
     return (
       <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#805939" strokeWidth="1.3">
@@ -40,6 +60,7 @@ const verbs = { deposit: 'Cất vào kho', withdraw: 'Lấy ra túi', buy: 'Mua'
 export function Inventory({ session, mode, close, equip, children }: Props) {
   const farm = session.farm
   const shop = mode === 'shop'
+  const [expanding, expand] = useState(false)
   const [second, setSecond] = useState(false)
   const [selected, select] = useState<string | undefined>()
   const [number, setNumber] = useState('1')
@@ -50,7 +71,9 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
   const list = catalog.filter((item) =>
     kind === 'buy' ? item.buy !== null : stock[item.id]! > 0 && (kind !== 'sell' || item.sell !== null),
   )
-  const item = selected === undefined ? list[0] : list.find((i) => i.id === selected)
+  const options = expanding ? offers(farm) : []
+  const option = options.find((o) => o.id === selected)
+  const item = expanding ? undefined : selected === undefined ? list[0] : list.find((i) => i.id === selected)
   const quantity = /^\d+$/.test(number) ? Number(number) : 0
   const order = item && ({ kind, id: item.id, quantity } satisfies Order)
   const preview = order && trade(farm, order)
@@ -62,7 +85,7 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
     setNumber('1')
     setMessage('')
   }
-  async function submit(next: Order | 'relief') {
+  async function submit(next: Order | Purchase | 'relief') {
     setBusy(true)
     const result = await session.exchange(farm, next)
     choose('')
@@ -85,13 +108,14 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
       <div className="stock-body">
         <div className="stock-list">
           <div className="stock-tabs">
-            {(shop ? ['Mua vật tư', 'Bán từ túi'] : [bag, home]).map((label, index) => (
+            {(shop ? ['Mua vật tư', 'Bán từ túi', 'Mở rộng'] : [bag, home]).map((label, index) => (
               <button
                 key={index}
-                aria-pressed={second === !!index}
+                aria-pressed={index === (expanding ? 2 : +second)}
                 disabled={busy || (mode === 'pending' && !!index)}
                 onClick={() => {
-                  setSecond(!!index)
+                  expand(index === 2)
+                  setSecond(index === 1)
                   choose()
                 }}
               >
@@ -100,30 +124,60 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
             ))}
           </div>
           <div className="stock-grid">
-            {list.map((i) => (
-              <button
-                key={i.id}
-                disabled={busy}
-                aria-pressed={item === i}
-                aria-label={i.name}
-                onClick={() => choose(i.id)}
-              >
-                <Art item={i} />
-                <strong>{i.name}</strong>
-                <span>
-                  {kind === 'buy'
-                    ? i.buy + ' xu'
-                    : '×' + stock[i.id] + (kind === 'sell' ? ' · ' + i.sell + ' xu' : '')}
-                </span>
+            {options.map((o) => (
+              <button key={o.id} disabled={busy} aria-pressed={option === o} onClick={() => choose(o.id)}>
+                <strong>{o.name}</strong>
+                <span>{o.blocked || o.price + ' xu'}</span>
               </button>
             ))}
+            {!expanding &&
+              list.map((i) => (
+                <button
+                  key={i.id}
+                  disabled={busy}
+                  aria-pressed={item === i}
+                  aria-label={i.name}
+                  onClick={() => choose(i.id)}
+                >
+                  <Art item={i} />
+                  <strong>{i.name}</strong>
+                  <span>
+                    {kind === 'buy'
+                      ? i.buy + ' xu'
+                      : '×' + stock[i.id] + (kind === 'sell' ? ' · ' + i.sell + ' xu' : '')}
+                  </span>
+                </button>
+              ))}
             {!list.length && <p>{shop ? 'Túi chưa có món nào để bán.' : 'Chưa có vật phẩm.'}</p>}
           </div>
         </div>
         <div className="stock-detail">
-          {item && order ? (
+          {expanding ? (
+            option ? (
+              <>
+                <strong>{option.name}</strong>
+                <div>{option.detail}</div>
+                {option.blocked ? (
+                  <div>{option.blocked}</div>
+                ) : (
+                  <button
+                    disabled={!ready || option.price > farm.money}
+                    onClick={() => void submit({ kind: 'expand', id: option.id })}
+                  >
+                    {option.price > farm.money ? 'Chưa đủ tiền' : 'Xác nhận'} · {option.price} xu
+                  </button>
+                )}
+              </>
+            ) : (
+              <p>
+                Chọn đất, nhà kính, chuồng hoặc vật nuôi. Đàn hiện có {farm.herd.animals.length}/16 con. Thức
+                ăn và nước luôn miễn phí.
+              </p>
+            )
+          ) : item && order ? (
             <>
               <strong>{item.name}</strong>
+              {item.category === 'seed' && <div>{seedNotes(item.icon as CropId)}</div>}
               <div>
                 Trong túi {farm.inventory[item.id]} · Trong kho {farm.storage[item.id]}
               </div>
@@ -182,7 +236,7 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
               {list.length
                 ? 'Chọn vật phẩm để tiếp tục.'
                 : shop
-                  ? 'Quầy nhận rau, trứng, cá và phân bón.'
+                  ? 'Quầy nhận nông sản, len, cá và phân bón.'
                   : 'Chọn ngăn bên cạnh để chuyển đồ.'}
             </p>
           )}
@@ -205,6 +259,15 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
       {children && (
         <div className="stock-extra">
           {children}
+          <details className="herd-book">
+            <summary>Đàn vật nuôi · {farm.herd.animals.length}/16</summary>
+            {farm.herd.animals.map((a) => (
+              <div key={a.id}>
+                {species[a.species].name} {a.name} · Gắn bó {a.bond} · {species[a.species].goods} ×
+                {a.collected * species[a.species].yield} đã thu
+              </div>
+            ))}
+          </details>
           <div className="bag stock-summary">
             {catalog
               .filter((i) => i.category === 'crop')
@@ -218,5 +281,21 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
         </div>
       )}
     </div>
+  )
+}
+
+function seedNotes(id: CropId) {
+  const c = crops[id]
+  const trait =
+    c.climate.hot > 1 ? 'Ưa nắng nóng' : c.climate.hot < 1 ? 'Ưa mát' : c.climate.rain > 1 ? 'Ưa mưa' : ''
+  return (
+    c.minutes +
+    ' phút · ' +
+    c.yield +
+    ' mỗi lứa · ' +
+    c.sell +
+    ' xu/món' +
+    (c.regrow ? ' · ' + c.harvests + ' lứa, cách ' + c.regrow + ' phút' : '') +
+    (trait ? ' · ' + trait : '')
   )
 }

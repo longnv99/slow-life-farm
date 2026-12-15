@@ -1,3 +1,4 @@
+import { resident, type Species } from '../animals/config'
 const sounds = {
   Casting: [3400, 0.31, 0.115, 3],
   Waiting: [1080, 0.26, 0.21, 5],
@@ -35,11 +36,57 @@ export class FarmAudio {
   }
 
   care(id: string) {
-    if (id.startsWith('hen-')) this.hen('purr', 0.72, 0, 1)
+    const home = resident(id)
+    if (home && home.species !== 'chicken') this.voice(home.species, 0.71, 0)
+    else if (id.startsWith('hen-')) this.hen('purr', 0.72, 0, 1)
     else if (id.startsWith('nest')) this.play('pick')
-    else if (id === 'pond') this.play('water')
-    else if (id === 'grain') this.play('sow')
+    else if (id === 'pond' || id.endsWith('-water')) this.play('water')
+    else if (id === 'grain' || id.endsWith('-food')) this.play('sow')
     else this.play(id === 'gate' ? 'till' : 'remove')
+  }
+
+  voice(k: Species, level: number, pan: number) {
+    const ctx = this.context
+    if (!ctx || ctx.state !== 'running' || this.muted || k === 'chicken') return
+    // Pitch, duration, vowel formant, tremolo rate and number of syllables.
+    const [hz, length, formant, rate, count] = (
+      {
+        duck: [289, 0.17, 1420, 0, 2],
+        goat: [352, 0.57, 1260, 13, 1],
+        sheep: [227, 0.81, 885, 8, 1],
+        cow: [112, 1.37, 423, 3, 1],
+      } as const
+    )[k]
+    const output = ctx.createStereoPanner()
+    output.pan.value = Math.max(-1, Math.min(1, pan))
+    output.connect(ctx.destination)
+    const base = hz * (0.93 + Math.random() * 0.14)
+    for (let j = 0; j < count; j++) {
+      const start = ctx.currentTime + j * 0.237
+      const amp = ctx.createGain()
+      const throat = ctx.createBiquadFilter()
+      throat.type = 'lowpass'
+      throat.frequency.value = formant
+      throat.Q.value = 4
+      throat.connect(amp).connect(output)
+      const tone = ctx.createOscillator()
+      tone.type = k === 'cow' ? 'triangle' : 'sawtooth'
+      for (let i = 0; i <= 48; i++) {
+        const u = i / 48,
+          t = start + length * u,
+          wobble = Math.sin(6.28 * rate * length * u)
+        const pitch =
+          k === 'duck' ? 1.26 - 0.56 * u - 0.12 * j : 0.86 + 0.27 * Math.sin(u * 3.83) + wobble * 0.048
+        tone.frequency.linearRampToValueAtTime(base * pitch, t)
+        amp.gain.linearRampToValueAtTime(
+          level * (k === 'cow' ? 0.14 : 0.058) * Math.sin(Math.PI * u) ** 0.61 * (1 + 0.24 * wobble),
+          t,
+        )
+      }
+      tone.connect(throat)
+      tone.start(start)
+      tone.stop(start + length)
+    }
   }
 
   hen(voice: 'step' | 'peck' | 'sip' | 'cluck' | 'purr', level: number, pan: number, index: number) {

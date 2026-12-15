@@ -62,3 +62,15 @@ Nguồn nội bộ Slow Life tại các đường dẫn dưới đây, không UR
 | P05-02 | src/ui/Garden.tsx, Fishing.tsx, Inventory.tsx, inventory.css | Tái dùng hình rau, trứng và 4 cá trong túi, kho và quầy. Chữ hệ thống | SVG nội bộ 32×32 và 240×110. Không phân phối tệp font |
 
 Không thêm nguồn ngoài, gói, chi phí hoặc nghĩa vụ ghi công. Ảnh kiểm thử trong docs/evidence/05 chỉ dùng làm bằng chứng, không tải khi chơi.
+
+## Phase 06 · 15/12/2026
+
+Tác giả dự án Slow Life. Hình học, màu, shader, sóng âm và SVG tạo trong mã nguồn. Không nhập tệp bên ngoài, không có giấy phép hay ghi công bên thứ ba mới. Dùng Three.js, Web Audio và font hệ thống hiện có. Kích thước bundle và số đo được ghi trong PROGRESS. Chưa duyệt art và âm thanh cuối.
+
+| ID | Nguồn | Nội dung | Kích thước và cách dùng |
+|---|---|---|---|
+| P06-01 | src/render/plants.ts, garden.ts | Dâu hoa trắng và quả đỏ, lá bắp cải cuộn, đĩa hoa hướng dương, khoai có hoa và củ, dây bí có quả chia múi | 8 giống × 4 giai đoạn, 2 mức lưới theo khoảng cách. Sinh khi dùng và gom instance tối đa 60 ô |
+| P06-02 | src/render/structures.ts, batch.ts, nature.ts | Nhà kính, cửa khóa, van và đầu phun, mái chuồng, máng, rơm, bãi cỏ, ao vịt | Dùng lại vân gỗ, đất và bảng chữ 512 × 128. Kính bán trong theo góc. Tối đa 288 giọt tưới |
+| P06-03 | src/render/parts.ts, chickens.ts, livestock.ts | Vịt, dê, cừu, bò và gà ghép theo khớp, trứng, thóc, cỏ, nước, gợn ao | Tạo theo con đã mua, ẩn model ngoài 39 m. Tái dùng bóng tiếp xúc 64 × 64 |
+| P06-04 | src/audio/farm.ts | Tiếng vịt, dê, cừu, bò với cao độ, nhịp và bộ lọc riêng | Tổng hợp sau tương tác, suy giảm theo khoảng cách cho âm tự nhiên |
+| P06-05 | src/ui/Garden.tsx, Inventory.tsx | Biểu tượng hạt và nông sản, trứng vịt, sữa và len | SVG 32 × 32 trong bundle. Ảnh ở docs/evidence/06 chỉ dùng kiểm thử |

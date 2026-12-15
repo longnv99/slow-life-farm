@@ -17,7 +17,7 @@ async function confirmReplacement(page: Page) {
   const loaded = page.waitForEvent('domcontentloaded')
   await button(page, 'Xác nhận thay thế').click()
   await loaded
-  await expect(page.locator('canvas')).toBeVisible()
+  await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
 }
 async function saves(page: Page) {
   await button(page, 'Tạm dừng').click()

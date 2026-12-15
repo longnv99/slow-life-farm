@@ -1,7 +1,7 @@
 import { CanvasTexture, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace } from 'three'
-import { bodies, buildings, type Body } from '../world/layout'
-import type { Batch } from './batch'
-import { yard } from '../animals/config'
+import { paddocks, bodies, buildings, type Body } from '../world/layout'
+import { Batch } from './batch'
+import { yard, regions, pens, species } from '../animals/config'
 
 const trim = '#f3d6a0',
   beam = '#814929',
@@ -17,7 +17,7 @@ function label(b: Batch, x: number, y: number, z: number, w: number, text: strin
   ctx.lineWidth = 4
   ctx.strokeRect(8, 8, 496, 112)
   ctx.textAlign = 'center'
-  ctx.font = 'bold 62px Georgia'
+  ctx.font = 'bold 62px Cambria, serif'
   ctx.fillText(text, 256, 85, 460)
   const map = new CanvasTexture(canvas)
   map.colorSpace = SRGBColorSpace
@@ -174,7 +174,7 @@ function fence(b: Batch, body: Body) {
 function furnishing(b: Batch, body: Body) {
   const { x, z, w, d, h, kind, id } = body
   if (kind === 'broom') {
-    for (const bed of yard.beds)
+    for (const bed of id === 'broom' ? yard.beds : [])
       for (let i = 0; i < 75; i++) {
         const angle = i * 2.4,
           r = 0.42 * Math.sqrt(b.random())
@@ -247,6 +247,25 @@ function furnishing(b: Batch, body: Body) {
     b.put('box', '#6f9182', x, 0.75, z - 0.49, w + 0.05, 0.16, d - 0.93)
     b.put('rock', '#f8e4c4', x, 0.83, z + 1, 1.76, 0.34, 0.71)
   }
+  if (id === 'valve') {
+    b.put('log', '#347268', x, 0.48, z, 0.55, 0.96, 0.55)
+    for (const y of [0.12, 0.87]) b.put('log', trim, x, y, z, 0.58, 0.062, 0.58)
+    b.put('log', '#bb6832', x, 1.03, z, 0.11, 0.22, 0.11)
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4
+      b.put('box', '#d26028', x + Math.cos(a) * 0.22, 1.15, z + Math.sin(a) * 0.22, 0.06, 0.04, 0.191, 0, -a)
+      if (i % 2 === 0) b.put('box', '#a7441d', x, 1.15, z, 0.43, 0.027, 0.041, 0, a)
+    }
+    b.put('log', '#92613b', x, 1.26, z + 0.28, 0.07, 2.52, 0.07)
+    b.put('box', '#92613b', x, 2.49, z + 0.28, 5.85, 0.067, 0.067)
+    label(b, x, 0.61, z - 0.29, 0.61, 'Tưới')
+    for (const p of bodies.filter((p) => p.kind === 'plot' && p.id.startsWith('glass-'))) {
+      b.put('log', '#995729', p.x, 2.39, p.z, 0.066, 0.18, 0.066)
+      b.put('pot', '#d7954d', p.x, 2.32, p.z, 0.17, 0.055, 0.17)
+      if (p.z < 12) b.put('box', '#785634', p.x, 2.49, 14.55, 0.056, 0.061, 6.45)
+    }
+    return
+  }
   if (kind === 'crate' || kind === 'nest' || kind === 'trough') {
     if (id === 'grain' || id === 'pond') {
       b.board(beam, x, 0.34, z + d / 2, 0.074, 0.68, 0.064)
@@ -261,12 +280,12 @@ function furnishing(b: Batch, body: Body) {
       }
     b.put(
       'box',
-      kind === 'nest' || id === 'hay' ? '#b88139' : dark,
+      kind === 'nest' ? '#b88139' : dark,
       x,
-      id === 'pond' || id === 'grain' ? 0.025 : h * 0.44,
+      kind === 'trough' ? 0.025 : h * 0.44,
       z,
       w,
-      id === 'pond' || id === 'grain' ? 0.05 : 0.86 * h,
+      kind === 'trough' ? 0.05 : 0.86 * h,
       d,
     )
     if (kind === 'nest') {
@@ -332,5 +351,121 @@ function furnishing(b: Batch, body: Body) {
 
 export function structures(b: Batch) {
   buildings.forEach((house) => building(b, house))
-  bodies.forEach((body) => furnishing(b, body))
+  bodies.forEach((body) => {
+    if (body.kind === 'plot' && body.x > 19) return
+    furnishing(b, body)
+  })
+  for (const s of [-1, 1]) {
+    for (let j = 0; j < 9; j++) b.board('#bd9463', 14 + s * 3.83, 0.13 + j * 0.27, 14, 0.09, 0.037, 7.9)
+    for (let j = 0; j < 6; j++) {
+      const z = 10.64 + j * 1.33
+      b.board('#6d836f', 14 + s * 3.83, 2.4, z, 0.07, 0.7, 0.06, 0.7 * s)
+      b.put('pot', '#ac542e', 14 + s * 3.54, 2.04, z, 0.29, 0.22, 0.29)
+      for (let n = 0; n < 13; n++) {
+        const a = n * 2.4,
+          x = 14 + s * 3.54 + Math.cos(a) * 0.132
+        b.put(
+          'bush',
+          n % 2 ? '#6d9843' : '#45773d',
+          x,
+          2.13 + 0.046 * Math.cos(n),
+          z + 0.14 * Math.sin(a),
+          0.15,
+          0.18,
+          0.17,
+        )
+        if (n % 2)
+          b.put('bloom', j % 2 ? '#ffb78d' : '#e07772', x, 2.22, z + 0.14 * Math.sin(a), 0.115, 0.107, 0.12)
+      }
+    }
+  }
+  for (let j = 0; j < 21; j++) b.board('#b79062', 14, 0.01, 10.2 + j * 0.37, 1.18, 0.026, 0.358)
+  b.put('pool', '#599da2', 36, 0.013, 5.25, 4.43, 0.074, 2.82)
+  for (let i = 0; i < 48; i++) {
+    const a = (i * Math.PI) / 24
+    b.put(
+      'rock',
+      i % 3 ? '#a49774' : '#777965',
+      36 + 2.16 * Math.cos(a),
+      0.041,
+      5.25 + 1.37 * Math.sin(a),
+      0.32,
+      0.115,
+      0.28,
+    )
+    const phase = b.random() * Math.PI * 2,
+      r = Math.sqrt(b.random())
+    b.put(
+      'box',
+      '#b1e0da',
+      36 + 1.97 * r * Math.cos(phase),
+      0.052,
+      5.25 + 1.18 * r * Math.sin(phase),
+      0.04 + b.random() * 0.19,
+      0.004,
+      0.015,
+    )
+  }
+}
+
+export function extensions() {
+  const parts = [25, 37].map((first) => {
+    const b = new Batch()
+    for (const body of bodies) {
+      const n = Number(body.id.slice(5))
+      if (body.id.startsWith('plot-') && n >= first && n < first + 12) furnishing(b, body)
+    }
+    return b.finish()
+  })
+  const door = new Batch()
+  for (const s of [-1, 1]) {
+    door.board(beam, s * 0.89, 1.25, 0, 0.108, 2.5, 0.14)
+    door.board('#487167', 0, 1.25 + s * 1.17, 0, 1.8, 0.15, 0.14)
+    door.put('pane', '#a8cccc', s * 0.45, 1.25, 0, 0.88, 2.4, 0.06)
+  }
+  door.board(beam, 0, 1.25, 0, 0.085, 2.5, 0.1)
+  door.board(dark, 0, 1.46, 0, 1.7, 0.43, 0.24)
+  label(door, 0, 1.46, -0.129, 1.65, 'Mở tại quầy')
+  const entry = door.finish()
+  entry.position.set(14, 0, 10)
+  const barns = pens.map((k) => {
+    const b = new Batch(),
+      x = paddocks[k],
+      duck = k === 'duck',
+      z = duck ? 12.6 : 33
+    const h = duck ? 2.38 : 3.15
+    const roof = duck ? '#844431' : k === 'goat' ? '#9f5834' : k === 'cow' ? '#52655b' : '#8c5947'
+    for (const s of [-1, 1]) {
+      for (const t of [-1, 1]) b.board(beam, x + s * 3.8, h / 2, z + t * 2, 0.17, h, 0.17)
+      b.board(beam, x, h, z + s * 2, 7.76, 0.19, 0.21)
+      b.board(trim, x + s * 3.35, h - 0.41, z - 2, 1.15, 0.113, 0.18, -s * 0.79)
+      for (let i = 0; i < 17; i++)
+        b.put('plank', roof, x + s * 2, h + 0.51, z - 2.56 + i * 0.32, 4.17, 0.117, 0.316, 0, 0, -s * 0.232)
+      b.board(trim, x + s * 2, h + 0.51, z - 2.76, 4.18, 0.186, 0.14, -s * 0.232)
+    }
+    for (let j = 0; j < 8; j++) b.board('#ba7748', x, 0.16 + j * 0.254, z + 2, 7.46, 0.238, 0.15)
+    b.board(dark, x, h + 0.14, z - 2.08, 2.28, 0.58, 0.23)
+    label(b, x, h + 0.14, z - 2.21, 2.21, 'Chuồng ' + species[k].name.toLowerCase())
+    for (const bed of regions[k].beds) {
+      const size = duck ? 0.56 : 1
+      for (let i = 0; i < 170; i++) {
+        const a = i * 2.4,
+          r = size * Math.sqrt(b.random())
+        b.put(
+          'box',
+          i % 2 ? '#c89243' : '#efbf65',
+          bed.x + r * Math.cos(a),
+          0.018 + 0.02 * b.random(),
+          bed.z + r * Math.sin(a),
+          size * 0.26,
+          0.023,
+          0.063,
+          0,
+          a * 4,
+        )
+      }
+    }
+    return b.finish()
+  })
+  return { parts, entry, barns }
 }

@@ -7,7 +7,7 @@
 | 03 Animal Husbandry & AI Foundation | DONE | 15/12/2026 · AN-01–04 và AN-06 PASS cho 3 gà · 70 unit, 37 ca browser qua các lượt · [Ảnh và số đo](evidence/03/) |
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
-| 06-farm-depth | NOT STARTED | — |
+| 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | 07-homestead | NOT STARTED | — |
 | 08-environment | NOT STARTED | — |
 | 09-visuals | NOT STARTED | — |
@@ -247,3 +247,57 @@ Baseline Git `11145e3` trên main, sạch trước triển khai. Kiểm tra Phas
 - Mã trong `src/inventory/{items,trade}.ts`, `farm/{config,farm,session}.ts`, `animals/actions.ts`, `fishing/journal.ts`, `world/interaction.ts`, `persistence/{save,settings,world}.ts`, `ui/{App,Fishing,Garden,Inventory,Saves}.tsx` và `ui/inventory.css`.
 - Test trong `tests/unit/{inventory,farm,animals,fishing}.test.ts`, `tests/browser/{inventory.spec,support}.ts`. Cập nhật fixture v1/v2 để loại trường của v4 và đặt tiền bằng 0 cho test cứu trợ. Giữ các kiểm tra cũ. Tài liệu README, TECHNICAL, PROGRESS, [D31–34](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md) và [ảnh 05](evidence/05/).
 - Không có blocker trong gate 05. Chưa thử Android/iOS thật, hạn mức ổ đĩa thật, art, cân bằng dài hạn hoặc stress QA-01. Không đảm bảo lần ghi cuối nếu đóng cưỡng bức. Không đổi dependency, lockfile, reference hoặc bằng chứng cũ. Sau báo cáo, chủ dự án yêu cầu commit Phase 05 và push lên `origin/main`. Không deploy. Dừng sau Phase 05, chờ duyệt giá thử nghiệm và thao tác trên máy thật.
+
+## Phase 06 · Farm Expansion & Greenhouse · 15/12/2026
+
+Xuất phát từ `e5d2375` trên main, cây làm việc sạch. Đọc lại gate Phase 05 và chạy `npm run typecheck`, `npm run lint`, `npm test` (99/99), `npm run build` (Lake-CKZRALLR.js 972,06 kB) đều PASS. Baseline `node_modules/.bin/playwright.cmd test --project=chromium -g "SAVE-01|LIFE-01|G02|ripe crops" --output=test-results/base06 --reporter=list` PASS 5/5.
+
+### Phạm vi và nghiệm thu
+
+| AC | Kết quả | Kiểm tra và bằng chứng |
+|---|---|---|
+| FARM-01 | PASS | Giữ thứ tự cuốc, gieo, tưới, bón, thu và xác nhận nhổ. Thử sai dụng cụ, trồng chồng, thiếu hạt, ô chưa mua và thao tác lặp. Không trừ đồ khi từ chối. |
+| FARM-02 | PASS | Thời gian theo farm clock, kiểm tra đất khô dưới 20 còn 25%, bón tăng 20%, pause, reload và offline. Cây chín giữ được vô hạn. |
+| FARM-03 | PASS | Sau 1 phút mưa từ 40, ô ngoài đạt 48 và ô kính còn 39,3. Phút nóng kế tiếp, dâu trong kính đạt 2 phút growth, ngoài trời 1,9. [Vào nhà kính](evidence/06/interior.png) và mở van bằng E tưới 12 ô. Mỗi ô có cooldown chung với bình, không ảnh hưởng vườn ngoài. |
+| FARM-04 | PASS | Cả 8 giống ở plot-48 và glass-12 chỉ nhận đúng một lần sau lưu và đọc lại. Trình duyệt thu cà chua trong kính được 3 quả, tải lại giữ harvestCount 1. |
+| FARM-05 | PASS | Cà chua sau 18 phút, dâu sau 20 phút. Tái thu sau 8 và 10 phút tương ứng, tối đa 3 lượt rồi về đất đã cuốc. |
+| FARM-06 | PASS chức năng | [Bốn giai đoạn](evidence/06/stages.png), [chọn cả 8 hạt](evidence/06/touch-seeds.png) trên Chromium mô phỏng cảm ứng 844×390. Kiểm tra model và tưới giữ qua nhiều ô. Độ thoải mái khi chơi lâu trên máy thật UNVERIFIED. |
+| FARM-07 | PASS | Làm đầy 24 slot, thử thu từng giống ở cả hai khu. Khi thiếu chỗ, ô, lượt thu và túi giữ nguyên. |
+| AN-01 | PASS | 16 con ăn, uống hết khẩu phần trong 100 giây mô phỏng. Kiểm tra ranh giới từng bước 60 Hz, có kiếm ăn theo đàn, gặm lá, mò nước và nhai lại. |
+| AN-02 | PASS | Năm chu kỳ 8/10/15/20/20 phút, bò cho 2 sữa. Nhu cầu thấp còn 25% tốc độ, tích tối đa 2 lượt. Kiểm tra đọc bản lưu cũ và chạy dài khi đói, giữ bond. |
+| AN-03 | PASS | Thu ở ổ gà và vịt, [vắt sữa dê](evidence/06/goat-hold.png) bằng chuột, [xén len](evidence/06/sheep-hold.png) bằng cảm ứng. Hủy, giữ đủ 2 hoặc 3 giây, nhận lặp, túi đầy, chuyển vào kho, bán và reload có test theo loài. Vắt sữa bò được kiểm tra ở domain và session. |
+| AN-04 | PASS | Sau 46 giây mưa cả 16 con về nghỉ hoặc ngủ, khi thêm đêm cả đàn ngủ. Lặp 3 vòng có 45 giây khô giữa các vòng. Dùng tín hiệu môi trường kiểm thử, chưa chạy thời tiết trực tuyến. |
+| AN-06 | PASS | Tên, nhu cầu và số lượt thu của cả đàn qua JSON và save. Chăm gà hai kiểu điều khiển, dê trên desktop, cừu trên cảm ứng và ổ vịt trên desktop. |
+| Tiến trình | PASS | [Quầy mở rộng](evidence/06/shop.png) mua hạt dâu, đất, kính, chuồng và dê. Bấm đúp xác nhận, reload còn đúng 140/650 xu, 36 ô, một dê. Thử thiếu tiền, sai thứ tự, trần 60 ô và 16 con, rollback khi ghi lỗi. World v5 di trú v1–4, giữ đồng hồ, nông sản, đàn, cá và tiền. |
+
+### Lệnh và hồi quy
+
+
+- `npm run typecheck`, `npm run lint`, `npm test` PASS với 136 bài trong 11 tệp. Giai đoạn đầu còn thiếu 5 hình học, bổ sung đủ rồi kiểm tra lại. Test mới tái hiện thông báo thu hoạch trước khi ghi xong, đã qua sau sửa. `git diff --check` PASS.
+- `node_modules/.bin/playwright.cmd test --project=chromium -g "G02|FISH-05|SAVE-0|LIFE-0|touch tools|ripe crops|chicken care|garden migration|corrupt farm" --reporter=list --output=test-results/reg06` trên Lake-DWqpcIPl.js qua 13/16. Đã qua G02 và FISH-05, nhặt rau, tưới giữ, bản lưu hỏng, gà cảm ứng, LIFE-01/02, SAVE-01/02/05. Một ca không đọc được ma trận khi shader cuối thiếu viewMatrix, hai ca hết 10 giây chờ canvas sau reload. Dùng ma trận đã ghi trong cùng cảnh và chờ tối đa 30 giây cho canvas mới. Không bỏ điều kiện kiểm tra dữ liệu.
+- `tests/browser/depth.spec.ts` chạy qua các lượt trên Chromium. Bước đầu test đã kỳ vọng sai cây cà chua biến mất sau lượt đầu, sửa để kiểm tra còn cây với đúng một lượt thu. Ca đi qua cổng vịt đôi lúc chạy quá lối, thêm căn giữa theo vị trí camera. `$env:DEPTH_EVIDENCE='1'; node_modules/.bin/playwright.cmd test --project=chromium tests/browser/depth.spec.ts --reporter=list --output=test-results/phase06c -g "interrupt and hold|four stages|duck eggs"` qua 3/4, gồm vắt sữa, xén len và thử hạt giống.
+- `$env:DEPTH_MS='60000'; $env:DEPTH_EVIDENCE='1'; node_modules/.bin/playwright.cmd test --project=chromium tests/browser/depth.spec.ts --reporter=list --output=test-results/final06 -g "full garden|duck eggs|full meadow"` đã lấy đủ ba mẫu 60 giây. Đồng cỏ và vịt PASS, nhấn E hai lần thu đúng 6 trứng vịt. Sau khi đo trong kính và tưới, một lần tải ngay sau khi hiện “vào túi” trả về 0 lượt thu. Tái hiện bằng unit với hàng đợi đang ghi. Chuyển xác nhận sang sau commit đúng phiên bản túi và kiểm tra tên cây trước khi thu.
+- `$env:DEPTH_EVIDENCE='1'; node_modules/.bin/playwright.cmd test --project=chromium -g "garden migration|desktop .*chicken care|four stages|SAVE-03|buy land" --reporter=list --output=test-results/recheck06` PASS 5/5 trên Lake-BLVuEe29.js, gồm cả 3 ca hồi quy cần chạy lại. Đã xác nhận di trú, đi qua cổng, gà ngủ và thức, chăm gà desktop, mua mở rộng, bốn giai đoạn, tạo mới và nhập lại save. Bảng hạt có khoảng trống với cần di chuyển và nhóm nút thao tác ở [667×375](evidence/06/compact-seeds.png) và [844×390](evidence/06/touch-seeds.png).
+- `node_modules/.bin/playwright.cmd test --project=chromium -g "full garden|ripe crops|touch tools|SAVE-01|FISH-05" --output=test-results/commit06 --reporter=list` trên Lake-BjOHmB8-.js qua 4/5. Nhà kính đã qua, nhưng xà lách ngoài trời có thể hiện “Đã xới” trước khi túi có 2 cây được lưu. Đồng bộ cả bảng thông tin ô và vật nuôi với phiên bản đã ghi trong lúc có giao dịch túi đang chờ. Giữ nguyên test nhấn hai lần và tải ngay khi thấy đất đã xới.
+- `npm run build` PASS, bản cuối Lake-DdxQUiG7.js 988,90 kB minify, 270,91 kB gzip, còn cảnh báo trên 500 kB.
+- `node_modules/.bin/playwright.cmd test --project=chromium -g "full garden|ripe crops|guards, till|touch tools|SAVE-01|FISH-05" --output=test-results/verified06 --reporter=list` trên Lake-DdxQUiG7.js qua 5/6. Qua nhà kính, thao tác từ cuốc đến bón và tưới, cảm ứng, FISH-05 và SAVE-01. Ca xà lách dừng khi chờ canvas sau reload quá 10 giây, trước khi đối chiếu kho. Đồng bộ thời gian chờ canvas sau tải lại thành 30 giây như ở sân gà, giữ nguyên điều kiện kết quả và tải lại ngay sau hai lần nhấn E.
+- `node_modules/.bin/playwright.cmd test --project=chromium tests/browser/farm.spec.ts -g "ripe crops" --repeat-each=2 --reporter=list --output=test-results/lettuce06` PASS 2/2 trên cùng bản cuối. Mỗi lần tải lại có 2 xà lách, ô 02 đã trống và có bản trước. Sau đó chạy lại typecheck, lint, unit 136/136 và diff check đều PASS. Tổng cộng 24 ca Chromium riêng biệt đã qua ở các lượt của Phase 06, trong đó 6 ca kiểm tra lại trên bản cuối. Không chạy toàn bộ Playwright trong một lượt. Không còn blocker cho gate 06.
+
+### Hiệu năng khi mở hết đất và chuồng
+
+Chromium headless 160.0.8195.19, Windows, ANGLE trên Intel Iris Xe D3D11, 1366×768, DPR 1. Đo trên dist Lake-BLVuEe29.js trước thay đổi thời điểm hiện xác nhận lưu. Fixture dùng các lệnh mua, cuốc, gieo và tưới, tiến 30 phút farm với mẫu mưa. Mỗi lần đo xác nhận trong IndexedDB có 48 ô ngoài, 12 ô kính, 60 cây trồng đến kỳ và 16 con. Cả thế giới tiếp tục mô phỏng, camera chỉ vẽ phần nhìn thấy. Đi bộ thật tới từng điểm, chờ 3 giây rồi lấy 60 giây requestAnimationFrame ở góc cố định. Đếm bốn hàm draw WebGL2, gồm cả các lượt vẽ phụ. Tài nguyên đã truyền 377.231 byte. Heap là usedSize của Runtime.getHeapUsage qua CDP, chưa tính VRAM và bộ nhớ toàn tiến trình.
+
+| Cảnh và log | Khung hình | FPS trung bình / trung vị | p95 / lâu nhất (ms) | Khung >100 ms | Draw calls trung vị / đỉnh | Heap đầu → cuối (MiB) |
+|---|---:|---:|---:|---:|---:|---:|
+| [Vườn](evidence/06/garden.json) | 2892 | 48,18 / 59,88 | 16,8 / 683,3 | 34 | 139 / 145 | 42,5 → 35,2 |
+| [Trong kính](evidence/06/interior.json) | 3381 | 56,34 / 59,88 | 16,8 / 383,3 | 18 | 30 / 30 | 15,5 → 18,1 |
+| [Đồng cỏ](evidence/06/meadow.json) | 3600 | 59,99 / 59,88 | 16,7 / 33,3 | 0 | 78 / 98 | 33,5 → 40,0 |
+
+Lượt đầu Lake-DeDSMhtw.js đạt trung bình [43,02 FPS ở vườn](evidence/06/garden-before.json), [51,14 trong kính](evidence/06/interior-before.json) và [59,80 ngoài đồng](evidence/06/meadow-before.json). Sau khi tách cập nhật màu ẩm và thay đổi mức chi tiết, đỉnh draw calls ở vườn từ 329 còn 145, trung vị từ 132 lên 139. Vẫn có khung hình dài rõ rệt trong vườn. Hai lượt đơn lẻ chưa tách được nguyên nhân và hai mốc heap không xác định được rò rỉ. Chưa thể kết luận luôn đạt 60 FPS hay đạt ngân sách mọi thiết bị.
+
+### Tệp và giới hạn
+
+- Domain và lưu trữ trong `src/farm/{config,expansion,farm,session}.ts`, `animals/{actions,ai,config,herd}.ts`, `world/{interaction,layout}.ts`, `inventory/items.ts`, `persistence/world.ts`. Dùng chung AI, tương tác, giao dịch và hàng đợi ghi hiện có.
+- Hình, âm và giao diện trong `src/render/{batch,chickens,garden,livestock,nature,parts,plants,structures}.ts`, `src/render/Lake.tsx`, `audio/farm.ts`, `ui/{App,Garden,Inventory}.tsx`, `ui/{inventory,style}.css`. Xem [vườn](evidence/06/garden.png), [mặt tiền](evidence/06/glasshouse.png), [dâu](evidence/06/berries.png), [cải và hướng dương](evidence/06/cabbage-sunflower.png), [khoai và bí](evidence/06/potato-pumpkin.png), [gà](evidence/06/hens.png), [vịt](evidence/06/ducks.png), [dê](evidence/06/goat.png), [cừu](evidence/06/sheep.png), [bò](evidence/06/cow.png).
+- Test trong `tests/{legacy,fullFarm}.ts`, `tests/unit/{animals,expansion,farm,farm-session,fishing,inventory,world}.test.ts`, `tests/browser/{animals.spec,depth.spec,farm.spec,inventory.spec,support}.ts`. Cập nhật README, TECHNICAL, PROGRESS, [D35–40](DECISIONS.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [ASSET_MANIFEST](ASSET_MANIFEST.md) và [bằng chứng](evidence/06/).
+- Chưa xác minh độ thoải mái trên thiết bị di động thật, chất lượng art và âm thanh cuối, nhịp kiếm tiền dài hạn hoặc toàn bộ AN-05 và QA-01. Giữ nguyên dependency, lockfile và reference. Sau báo cáo, chủ dự án yêu cầu commit Phase 06 và push lên `origin/main`. Không deploy. Dừng sau Phase 06, chờ chủ dự án duyệt.

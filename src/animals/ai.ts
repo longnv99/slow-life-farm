@@ -1,10 +1,15 @@
 import { timing } from '../config'
 import { generator, type Point } from '../world/layout'
 import { walkable, type Pose } from '../world/navigation'
-import { care, residents, species, yard } from './config'
-import { consume, type Herd, type Resource } from './herd'
+import { care, residents, species, yard, regions, resident, type Resident } from './config'
+import { consume, supplies, type Herd, type Resource } from './herd'
 
 export const behavior = {
+  graze: 'Gặm cỏ',
+  browse: 'Tìm lá non',
+  dabble: 'Rỉa nước',
+  chew: 'Nhai lại',
+  collect: 'Đứng yên',
   idle: 'Ngắm sân',
   wander: 'Dạo chơi',
   forage: 'Bới đất',
@@ -25,28 +30,28 @@ const angle = (a: Point, b: Point) => Math.atan2(b.x - a.x, b.z - a.z)
 const interval = timing.hz / timing.animalHz
 const behind = (p: Point, eye: Pose) =>
   (p.x - eye.x) * Math.sin(eye.yaw) + (p.z - eye.z) * Math.cos(eye.yaw) > 2.5
-export function allowed(p: Point, open: boolean) {
-  return yard.inside(p, open) && walkable(p.x, p.z)
+export function allowed(p: Point, open: boolean, zone = yard) {
+  return zone.inside(p, open) && walkable(p.x, p.z)
 }
 
-function clear(a: Point, b: Point, open: boolean) {
+function clear(a: Point, b: Point, open: boolean, zone: typeof yard) {
   const count = Math.ceil(distance(a, b) / 0.1)
   for (let i = 1; i <= count; i++) {
-    if (!allowed({ x: a.x + ((b.x - a.x) * i) / count, z: a.z + ((b.z - a.z) * i) / count }, open))
+    if (!allowed({ x: a.x + ((b.x - a.x) * i) / count, z: a.z + ((b.z - a.z) * i) / count }, open, zone))
       return false
   }
   return true
 }
 
 // Small visibility graph around the troughs and the two narrow entrances.
-function route(start: Point, end: Point, open: boolean): Point[] {
-  if (clear(start, end, open)) return [end]
-  const remaining = new Set(yard.via)
+function route(start: Point, end: Point, open: boolean, zone: typeof yard): Point[] {
+  if (clear(start, end, open, zone)) return [end]
+  const remaining = new Set(zone.via)
   const queue = [{ at: start, path: [] as Point[] }]
   for (const { at, path } of queue) {
     for (const p of remaining) {
-      if (!clear(at, p, open)) continue
-      if (clear(p, end, open)) return [...path, p, end]
+      if (!clear(at, p, open, zone)) continue
+      if (clear(p, end, open, zone)) return [...path, p, end]
       remaining.delete(p)
       queue.push({ at: p, path: [...path, p] })
     }
@@ -73,14 +78,18 @@ export class Agent {
   private nap: number
   readonly index: number
 
-  constructor(p: Point, index: number) {
+  readonly home: Resident
+  readonly zone: typeof yard
+  constructor(p: Point & { id?: string }, index: number) {
+    this.home = p.id ? resident(p.id) : residents[index]!
+    this.zone = regions[this.home.species]
     this.index = index
     this.x = p.x
     this.z = p.z
     this.random = generator(431 + index * 16227)
     this.facing = this.yaw = Math.PI + index * 0.73 - 0.6
-    this.duration = 1 + index * 1.4
-    this.nap = 55 + index * 39
+    this.duration = 1 + this.home.slot * 1.4
+    this.nap = 55 + ((index * 39) % 149)
   }
   private set(mode: Mode, seconds = 0) {
     this.mode = mode
@@ -90,6 +99,10 @@ export class Agent {
     this.best = Infinity
     this.stalled = 0
   }
+  collect(active: boolean) {
+    if (active) this.set('collect')
+    else if (this.mode === 'collect') this.set('idle', 1)
+  }
   pet(eye: Pose) {
     this.set('pet', 2.4)
     this.facing = angle(this, eye)
@@ -97,17 +110,22 @@ export class Agent {
   }
   private go(mode: Mode, p: Point, open: boolean) {
     this.set(mode)
-    this.path = route(this, p, open)
+    this.path = route(this, p, open, this.zone)
     if (!this.path.length) this.set('idle', 0.6)
   }
   private roam(open: boolean) {
-    const area = open && this.random() < 0.17 ? yard.grass : yard.roam
+    const k = this.home.species
+    const pool = k === 'duck' && this.random() < 0.55
+    const area =
+      pool || ((k !== 'chicken' || open) && this.random() < 0.17) ? this.zone.grass : this.zone.roam
     this.go('wander', area[Math.floor(this.random() * area.length)]!, open)
   }
-  private think(h: Herd, eye: Pose, sky: Conditions): Herd {
+  private think(h: Herd, eye: Pose, sky: Conditions, others: Agent[]): Herd {
     const a = h.animals[this.index]!
     const spec = species[a.species]
-    const bed = yard.beds[this.index]!
+    const { slot } = this.home
+    if (this.mode === 'collect') return h
+    const bed = this.zone.beds[slot]!
     const shelter = sky.rain || sky.night || this.nap <= 0
     const nearby = distance(this, eye)
     if (this.mode === 'pet' && this.elapsed < this.duration) return h
@@ -121,7 +139,7 @@ export class Agent {
       if (distance(this, bed) < 0.16) {
         const mode = sky.night || this.nap <= 0 ? 'sleep' : 'rest'
         if (this.mode !== mode) this.set(mode, 7 + this.random() * 6)
-        this.facing = Math.PI + this.index * 0.32 - 0.32
+        this.facing = Math.PI + slot * 0.32 - 0.32
         if (this.elapsed >= this.duration && this.nap <= 0) this.nap = 105 + this.random() * 95
         return h
       }
@@ -134,14 +152,16 @@ export class Agent {
         return h
       }
       const wants: Resource[] = a.thirst < a.hunger ? ['water', 'food'] : ['food', 'water']
-      const key = wants.find((k) => h[k] && (k === 'food' ? a.hunger : a.thirst) <= care.seek)
+      const key = wants.find(
+        (k) => supplies(h, a.species)[k] && (k === 'food' ? a.hunger : a.thirst) <= care.seek,
+      )
       if (key && this.mode !== key && !(this.failures && this.mode === 'wander' && this.elapsed < 1)) {
-        this.go(key, yard[key][this.index]!, h.open)
+        this.go(key, this.zone[key][slot]!, h.open)
       } else if (!key && (this.mode === 'food' || this.mode === 'water')) this.set('idle', 0.5)
       if (!key && nearby < 0.56 && this.mode !== 'wander') {
         this.roam(h.open)
         this.attention = 3
-      } else if (!key && nearby < 2.4 && nearby >= 0.56 && this.attention <= 0) {
+      } else if (!key && nearby < (a.species === 'goat' ? 4 : 2.4) && nearby >= 0.56 && this.attention <= 0) {
         this.set('look', 3.2 + this.random() * 2)
         this.facing = angle(this, eye)
         this.attention = 11 + this.random() * 6
@@ -157,10 +177,14 @@ export class Agent {
         this.stalled = this.failures = 0
         if (!this.path.length) {
           if (this.mode === 'food' || this.mode === 'water') {
-            this.facing = 0
+            this.facing = a.species === 'chicken' && slot >= 3 ? Math.PI : 0
             if (this.mode === 'food') this.set('eat', spec.biteSeconds)
             else this.set('drink', spec.sipSeconds)
           } else if (this.mode === 'home') this.set('rest', 2)
+          else if (a.species === 'duck' && this.zone.grass.includes(target))
+            this.set('dabble', 4 + this.random() * 5)
+          else if (a.species === 'goat') this.set('browse', 2 + this.random() * 3)
+          else if (a.species === 'cow' || a.species === 'sheep') this.set('graze', 5 + this.random() * 6)
           else if (this.random() < 0.58) this.set('forage', 2 + this.random() * 3)
           else this.set('idle', 1 + this.random() * 3)
         }
@@ -169,17 +193,25 @@ export class Agent {
           this.best = d
           this.stalled = 0
         } else this.stalled += 1 / timing.animalHz
-        if (this.stalled >= care.timeout || !allowed(target, h.open)) {
+        if (this.stalled >= care.timeout || !allowed(target, h.open, this.zone)) {
           this.failures++
           this.roam(h.open)
-        } else if (this.stalled === 0.5 && !clear(this, target, h.open)) {
+        } else if (this.stalled === 0.5 && !clear(this, target, h.open, this.zone)) {
           // Steering around another animal may have put a doorpost in the path.
-          const detour = route(this, this.path.at(-1)!, h.open)
+          const detour = route(this, this.path.at(-1)!, h.open, this.zone)
           if (detour.length) this.path = detour
         }
       }
     } else if (this.elapsed >= this.duration) {
-      if (this.mode === 'forage' && this.random() < 0.35) this.set('rest', 4 + this.random() * 6)
+      if (this.mode === 'graze' && a.species === 'cow') this.set('chew', 5 + this.random() * 6)
+      else if (a.species === 'sheep' && slot && this.mode !== 'wander' && this.random() < 0.72) {
+        const leader = others.find((o) => o.home.species === 'sheep' && !o.home.slot)
+        const target = this.zone.roam
+          .filter((p) => leader && distance(p, leader) > 1.2)
+          .sort((p, q) => distance(p, leader!) - distance(q, leader!))[0]
+        if (target) this.go('wander', target, h.open)
+        else this.roam(h.open)
+      } else if (this.mode === 'forage' && this.random() < 0.35) this.set('rest', 4 + this.random() * 6)
       else this.roam(h.open)
     }
     return h
@@ -191,8 +223,9 @@ export class Agent {
     this.attention -= dt
     if (tick % interval === Math.floor((this.index * interval) / others.length)) {
       if (this.failures >= care.retries && behind(this, eye)) {
-        const safe = yard.roam.find(
-          (p) => behind(p, eye) && allowed(p, herd.open) && others.every((o) => distance(o, p) > 1),
+        const safe = this.zone.roam.find(
+          (p) =>
+            behind(p, eye) && allowed(p, herd.open, this.zone) && others.every((o) => distance(o, p) > 1),
         )
         if (safe) {
           this.x = safe.x
@@ -201,7 +234,7 @@ export class Agent {
           this.set('idle', 1)
         }
       }
-      herd = this.think(herd, eye, sky)
+      herd = this.think(herd, eye, sky, others)
     }
     const goal = this.path[0]
     const spec = species[herd.animals[this.index]!.species]
@@ -214,18 +247,21 @@ export class Agent {
         const probe = Math.min(0.32, distance(this, goal))
         const next = { x: this.x + Math.sin(theta) * probe, z: this.z + Math.cos(theta) * probe }
         if (
-          !allowed(next, herd.open) ||
+          !allowed(next, herd.open, this.zone) ||
           (distance(next, eye) < 0.52 && distance(next, eye) < distance(this, eye)) ||
           others.some((o) => {
             if (o === this) return false
             // At close range a clear probe endpoint can still cut across a neighbour.
             const closing = (o.x - this.x) * (next.x - this.x) + (o.z - this.z) * (next.z - this.z) > 0
-            return closing && Math.min(distance(o, next), distance(o, this)) < spec.radius * 2
+            return (
+              closing &&
+              Math.min(distance(o, next), distance(o, this)) < spec.radius + species[o.home.species].radius
+            )
           })
         )
           continue
         this.facing = theta
-        velocity = spec.speed * residents[this.index]!.pace
+        velocity = spec.speed * this.home.pace
         break
       }
     }
@@ -237,9 +273,12 @@ export class Agent {
     this.speed = 0
     if (
       step &&
-      allowed(next, herd.open) &&
+      allowed(next, herd.open, this.zone) &&
       others.every(
-        (o) => o === this || distance(o, next) >= spec.radius * 1.78 || distance(o, next) > distance(o, this),
+        (o) =>
+          o === this ||
+          distance(o, next) >= 0.89 * (spec.radius + species[o.home.species].radius) ||
+          distance(o, next) > distance(o, this),
       )
     ) {
       this.x = next.x

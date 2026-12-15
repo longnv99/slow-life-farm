@@ -1,5 +1,5 @@
 import { storage } from '../config'
-import { validFarm, type Farm } from '../farm/farm'
+import { createFarm, validFarm, type Farm } from '../farm/farm'
 import { decode, type SaveRepository, type Snapshot } from './save'
 import { createHerd } from '../animals/herd'
 
@@ -7,11 +7,11 @@ import { ids } from '../fishing/config'
 import { balance } from '../farm/config'
 import { emptyStock } from '../inventory/items'
 
-export const worldVersion = 4
+export const worldVersion = 5
 function fromGarden(data: unknown) {
   const old = data as Partial<Farm>
   if (!old?.inventory || 'herd' in old || Object.hasOwn(old.inventory, 'egg')) throw Error('Invalid v1 farm')
-  return { ...old, inventory: { ...old.inventory, egg: 0 }, herd: createHerd() }
+  return { ...old, inventory: { ...old.inventory, egg: 0 }, herd: legacyHerd() }
 }
 function fromCoop(data: unknown) {
   const old = data as Partial<Farm>
@@ -35,7 +35,56 @@ function fromLake(data: unknown) {
     Object.values(old.journal).some((entry) => 'sold' in entry)
   )
     throw Error('Invalid v3 farm')
-  return { ...old, storage: emptyStock(), money: balance.money }
+  return { ...old, storage: Object.fromEntries(v4Items.map((id) => [id, 0])), money: balance.money }
+}
+
+const v4Items = [
+  'seed-lettuce',
+  'seed-carrot',
+  'seed-tomato',
+  'lettuce',
+  'carrot',
+  'tomato',
+  'egg',
+  'fertilizer',
+  ...ids,
+]
+function legacyHerd() {
+  const { food, water, open, animals } = createHerd()
+  return { food, water, open, animals }
+}
+function fromMarket(data: unknown) {
+  const old = data as Farm
+  if (
+    !old?.herd ||
+    'unlocks' in (data as object) ||
+    Object.hasOwn(old.herd, 'pens') ||
+    old.herd.animals.length !== 3 ||
+    Object.keys(old.plots).length !== 12
+  )
+    throw Error('Invalid v4 world')
+  for (let i = 1; i <= 12; i++) {
+    const p = old.plots['plot-' + i]
+    if (!p || (p.cropId !== null && !['lettuce', 'carrot', 'tomato'].includes(p.cropId)))
+      throw Error('Invalid v4 plot')
+  }
+  for (const stock of [old.inventory, old.storage]) {
+    if (
+      Array.isArray(stock) ||
+      Object.keys(stock).length !== v4Items.length ||
+      v4Items.some((id) => !Object.hasOwn(stock, id))
+    )
+      throw Error('Invalid v4 stock')
+  }
+  const fresh = createFarm()
+  return {
+    ...old,
+    unlocks: fresh.unlocks,
+    plots: { ...fresh.plots, ...old.plots },
+    inventory: { ...emptyStock(), ...old.inventory },
+    storage: { ...emptyStock(), ...old.storage },
+    herd: { ...old.herd, pens: fresh.herd.pens },
+  }
 }
 
 // Reject foreign fields too. Otherwise imported blobs could be copied into every autosave.
@@ -53,6 +102,7 @@ export function decodeWorld(raw: unknown) {
       [1, fromGarden],
       [2, fromCoop],
       [3, fromLake],
+      [4, fromMarket],
     ]),
     worldVersion,
   )
@@ -60,8 +110,11 @@ export function decodeWorld(raw: unknown) {
   if (snapshot.revision >= Number.MAX_SAFE_INTEGER || snapshot.savedAt > 8.64e15)
     throw Error('Invalid world metadata')
   fields(raw as object, 'schemaVersion revision savedAt data')
-  fields(f, 'herd journal pendingCatch plots inventory storage money farmClock activeSeconds speed')
-  fields(f.herd, 'animals food water open')
+  fields(f, 'unlocks herd journal pendingCatch plots inventory storage money farmClock activeSeconds speed')
+  fields(f.unlocks, 'outside greenhouse goat sheep cow')
+  fields(f.herd, 'animals food water open pens')
+  fields(f.herd.pens, 'duck goat sheep cow')
+  for (const bin of Object.values(f.herd.pens)) fields(bin, 'food water')
   for (const a of f.herd.animals)
     fields(a, 'x z id name species hunger thirst comfort bond petAt progress produced collected')
   for (const p of Object.values(f.plots))

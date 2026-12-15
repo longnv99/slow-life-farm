@@ -10,7 +10,11 @@ function apply(f: Farm, action: Action, crop: CropId = 'lettuce', time = 0) {
   expect(validFarm(result.farm)).toBe(true)
   return result.farm
 }
-const planted = (crop: CropId = 'lettuce') => apply(apply(createFarm(), 'till'), 'sow', crop)
+const planted = (crop: CropId = 'lettuce') => {
+  const f = createFarm()
+  if (!f.inventory['seed-' + crop]) f.inventory['seed-' + crop] = 1
+  return apply(apply(f, 'till'), 'sow', crop)
+}
 const plot = (f: Farm) => f.plots[id]!
 const tick = (f: Farm, n: number, weather: Parameters<typeof advance>[2] = 'normal') => {
   for (let i = 0; i < n; i++) f = advance(f, 1, weather)
@@ -19,10 +23,10 @@ const tick = (f: Farm, n: number, weather: Parameters<typeof advance>[2] = 'norm
 
 it('guards order, ownership, stocks and repeat actions without mutation', () => {
   const initial = createFarm()
-  expect(Object.keys(initial.plots)).toHaveLength(12)
+  expect(Object.keys(initial.plots)).toHaveLength(24)
   for (const a of ['sow', 'water', 'feed', 'pick', 'remove'] as const)
     expect(act(initial, id, a, 'tomato', 0).ok).toBe(false)
-  expect(act(initial, 'plot-13', 'till', 'lettuce', 0).ok).toBe(false)
+  expect(act(initial, 'plot-25', 'till', 'lettuce', 0).ok).toBe(false)
   const f = apply(planted(), 'feed')
   const before = structuredClone(f)
   for (const a of ['sow', 'till', 'feed', 'pick'] as const) expect(act(f, id, a, 'carrot', 0).ok).toBe(false)
@@ -77,8 +81,9 @@ it('grants a single free seed pack only when all seeds and plants are gone', () 
 it.each(Object.keys(crops) as CropId[])('matches %s stages, yield and harvest limit', (crop) => {
   const c = crops[crop]
   let f = apply(planted(crop), 'water')
+  if (c.minutes > 20) f = apply(tick(f, 1), 'water', crop, 1)
   const seconds = c.minutes * 60
-  let elapsed = 0
+  let elapsed = f.activeSeconds
   for (const [fraction, name] of [
     [0, 'seeded'],
     [0.25, 'sprout'],

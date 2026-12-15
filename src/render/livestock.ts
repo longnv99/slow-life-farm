@@ -1,0 +1,289 @@
+import {
+  CylinderGeometry,
+  Group,
+  MathUtils,
+  MeshBasicMaterial,
+  RingGeometry,
+  Mesh,
+  SphereGeometry,
+} from 'three'
+import { Parts, joint } from './parts'
+import { species, type Resident } from '../animals/config'
+import type { Agent } from '../animals/ai'
+import type { FarmAudio } from '../audio/farm'
+
+type Animate = (a: Agent, time: number, dt: number, sound: FarmAudio, volume: number, pan: number) => void
+const tau = 2 * Math.PI
+const sides = [-1, 1]
+const dark = '#30221e'
+
+function eyes(p: Parts, head: Group, width: number, y: number, z: number, r: number) {
+  const g = joint(head, 0, y, z)
+  for (const s of sides) {
+    p.oval('#4b2b1b', s * width, 0, 0, r * 0.63, r, r)
+    p.oval('#150e0c', s * (width + 0.005), 0, r * 0.22, r * 0.6, r * 0.76, r * 0.82)
+    p.oval('#fffae3', s * (width + r * 0.71), r * 0.34, r * 0.34, r * 0.19, r * 0.22, r * 0.22)
+  }
+  p.finish(g)
+  return g
+}
+
+export function duck(group: Group, r: Resident, shadow: Mesh): Animate {
+  const root = joint(group),
+    torso = joint(root),
+    neck = joint(torso, 0, 0.038, 0.146),
+    head = joint(neck, 0, 0.211, 0.074)
+  root.add(shadow)
+  const p = new Parts()
+  const cream = r.slot === 1 ? '#fff4d9' : '#cec3ab',
+    cap = ['#235847', '#fff7e0', '#694332'][r.slot]!
+  p.oval(cream, 0, 0, 0, 0.174, 0.157, 0.319, 0.13, 0, 0, 24)
+  p.oval(r.slot === 1 ? cream : '#87412b', 0, 0.012, 0.148, 0.156, 0.157, 0.183, 0, 0, 0, 20)
+  p.oval(cap, 0, 0.072, -0.275, 0.103, 0.056, 0.168, 0.32)
+  for (const s of sides) {
+    p.oval(cream, s * 0.142, 0.032, -0.061, 0.054, 0.109, 0.22, 0.15)
+    for (let i = 0; i < 10; i++)
+      p.oval(
+        i < 3 ? '#325986' : i === 3 ? '#fff6e0' : r.slot === 1 ? '#edd3af' : '#8d806a',
+        s * 0.179,
+        i * 0.014 - 0.033,
+        -0.093 - i * 0.006,
+        0.021,
+        0.022,
+        0.144,
+        0.26,
+      )
+  }
+  p.finish(torso)
+  p.oval(cap, 0, 0.117, 0.044, 0.071, 0.162, 0.077, 0.3, 0, 0, 18)
+  p.oval('#fff9df', 0, 0.093, 0.04, 0.074, 0.023, 0.08, 0.33)
+  p.finish(neck)
+  p.oval(cap, 0, 0, 0, 0.094, 0.102, 0.113, 0, 0, 0, 20)
+  p.oval('#f6ab29', 0, -0.03, 0.14, 0.062, 0.023, 0.09, 0.12, 0, 0, 18)
+  p.oval('#be6012', 0, -0.046, 0.147, 0.056, 0.014, 0.079, 0.12)
+  for (const s of sides) p.oval(dark, s * 0.022, -0.008, 0.129, 0.005, 0.003, 0.009)
+  p.finish(head)
+  const gaze = eyes(p, head, 0.087, 0.014, 0.036, 0.016)
+  const feet = sides.map((s) => {
+    const g = joint(root, s * 0.077, 0.017, 0)
+    p.oval('#d36a1e', 0, 0.078, 0, 0.018, 0.097, 0.016)
+    p.oval('#ed8d20', 0, 0, 0.05, 0.065, 0.016, 0.077)
+    for (const j of [-1, 0, 1]) p.oval('#f59520', j * 0.028, 0.009, 0.061, 0.012, 0.011, 0.079, 0, j * 0.44)
+    p.finish(g)
+    return g
+  })
+  const ripple = new Mesh(
+    new RingGeometry(0.29, 0.305, 48),
+    new MeshBasicMaterial({ color: '#ddfff5', transparent: true, depthWrite: false }),
+  )
+  ripple.rotation.x = -Math.PI / 2
+  ripple.position.y = 0.056
+  root.add(ripple)
+  let down = 0,
+    dip = 0,
+    walk = 0,
+    pet = 0,
+    next = r.slot * 1.6
+  return (a, time, dt, sound, volume, pan) => {
+    const t = time + r.slot * 1.7,
+      phase = a.walked / species.duck.stride
+    root.position.set(a.x, 0, a.z)
+    root.rotation.y = a.yaw
+    const puddle = ((a.x - 36) / 2.2) ** 2 + ((a.z - 5.25) / 1.41) ** 2 < 1
+    const wave = (t % 1.3) / 1.3
+    ripple.visible = puddle && Math.hypot((a.x - 36) / 2.2, (a.z - 5.25) / 1.41) < 0.67
+    ripple.material.opacity = (1 - wave) * 0.58
+    ripple.scale.setScalar(1 + 0.7 * wave)
+    walk = MathUtils.damp(walk, +!!a.speed, 12, dt)
+    down = MathUtils.damp(down, +(puddle || a.mode === 'sleep' || a.mode === 'rest'), 5, dt)
+    dip = MathUtils.damp(
+      dip,
+      a.mode === 'dabble' || a.mode === 'forage' ? 1.64 : a.mode === 'eat' || a.mode === 'drink' ? 0.96 : 0,
+      6,
+      dt,
+    )
+    pet = MathUtils.damp(pet, +(a.mode === 'pet'), 6, dt)
+    const beat = Math.sin(phase * tau) * walk
+    torso.position.y = 0.278 - 0.105 * down + 0.013 * beat * beat + 0.006 * Math.sin(t * 4)
+    torso.rotation.z = beat * 0.158 + pet * 0.067 * Math.sin(t * 19)
+    torso.rotation.x = dip * 0.22
+    neck.rotation.x = dip * (0.66 + 0.27 * Math.sin(t * 6)) + beat * 0.117 + pet * 0.3
+    neck.rotation.y = a.mode === 'sleep' ? 2.55 : 0.19 * Math.sin(t * 2)
+    head.rotation.x = dip * 0.18 - beat * 0.141
+    head.rotation.z = pet * 0.55
+    gaze.scale.y = a.mode === 'sleep' ? 0.04 : 1 - Math.sin(t * 1.3) ** 120
+    feet.forEach((g, j) => {
+      const u = (phase + j * 0.5) % 1
+      g.position.z = (u < 0.5 ? 0.25 - u : u - 0.75) * species.duck.stride * walk
+      g.position.y = 0.017 + Math.max(0, -Math.sin(u * tau)) * 0.061 * walk
+    })
+    if (volume && time >= next && a.mode !== 'sleep') {
+      sound.voice('duck', volume, pan)
+      next = time + 5 + r.slot * 2.13
+    }
+  }
+}
+
+export function livestock(group: Group, r: Resident, shadow: Mesh): Animate {
+  const cow = r.species === 'cow',
+    wool = r.species === 'sheep',
+    goat = r.species === 'goat'
+  const p = new Parts(),
+    root = joint(group)
+  shadow.scale.set(2.05, 2.1, 1)
+  shadow.position.y = 0.034
+  root.add(shadow)
+  root.scale.setScalar(cow ? 1.49 : wool ? 0.95 : 1)
+  const torso = joint(root)
+  const coat = cow ? '#fff2dc' : wool ? '#eadbc2' : ['#c8884b', '#eee1c8', '#77523e'][r.slot]!
+  const shade = cow
+    ? ['#392f29', '#924528', '#54413a'][r.slot]!
+    : wool
+      ? r.slot
+        ? '#bba081'
+        : '#514039'
+      : '#553625'
+  const belly = wool ? 0.3 : cow ? 0.287 : 0.223
+  const back = new SphereGeometry(1, 48, 26)
+  p.add(back, coat, 0, 0, -0.041, belly, belly, 0.48, 0, 0, 0)
+  if (cow) {
+    const pos = back.attributes.position!,
+      c = back.attributes.color!
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i),
+        y = pos.getY(i),
+        z = pos.getZ(i)
+      if (
+        Math.sin(15 * z + r.slot + 2 * x) + Math.cos(13 * y + 4 * x) + 0.38 * Math.sin(34 * z - 21 * y) >
+        0.37
+      )
+        c.setXYZ(i, 0.052 + r.slot * 0.041, 0.028, 0.021)
+    }
+    p.oval('#e8ac91', 0, -0.226, -0.251, 0.14, 0.103, 0.145)
+  }
+  if (wool) {
+    for (let i = 0; i < 220; i++) {
+      const a = i * 2.39996,
+        y = i / 110 - 1,
+        v = Math.sqrt(1 - y * y)
+      p.oval(
+        i % 5 ? '#f5e8ce' : '#e2cfb3',
+        Math.sin(a) * v * 0.276,
+        y * 0.26,
+        -0.04 + Math.cos(a) * v * 0.477,
+        0.071,
+        0.081,
+        0.088,
+        0,
+        0,
+        0,
+        7,
+      )
+    }
+  }
+  for (const s of sides) {
+    p.oval(coat, 0, 0.014, 0.271 * s, belly * 0.91, belly * 0.93, 0.226, 0, 0, 0, 20)
+    if (!wool) p.oval(shade, s * belly * 0.49, 0.036, -0.303, belly * 0.46, 0.182, 0.158)
+  }
+  p.finish(torso)
+  const tail = joint(torso, 0, 0.131, -0.455)
+  p.oval(coat, 0, cow ? -0.18 : 0.039, -0.079, 0.036, cow ? 0.211 : 0.091, 0.039, cow ? 0.24 : -0.95)
+  if (cow) p.oval(shade, 0, -0.385, -0.132, 0.048, 0.11, 0.043, 0.17)
+  p.finish(tail)
+  const neck = joint(torso, 0, 0.052, 0.273)
+  p.oval(coat, 0, 0.121, 0.094, 0.149, 0.282, 0.171, 0.62, 0, 0, 22)
+  p.oval(wool ? '#c39440' : '#995632', 0, 0.188, 0.137, 0.158, 0.035, 0.182, 0.62, 0, 0, 20)
+  p.finish(neck)
+  const head = joint(neck, 0, 0.26, 0.205)
+  p.oval(shade, 0, 0, 0.022, 0.156, 0.159, 0.176, 0, 0, 0, 24)
+  p.oval(wool ? shade : coat, 0, -0.06, 0.116, 0.123, 0.128, 0.156, 0.49, 0, 0, 18)
+  p.oval(cow ? '#d99481' : dark, 0, -0.116, 0.228, cow ? 0.133 : 0.089, 0.078, 0.072, 0.19, 0, 0, 22)
+  if (goat) {
+    for (let j = -3; j <= 3; j++)
+      p.oval('#f5e4c6', j * 0.01, -0.226, 0.167, 0.016, 0.1 - Math.abs(j) * 0.013, 0.019, 0.23)
+  }
+  if (wool)
+    for (let j = -3; j <= 3; j++) p.oval(coat, j * 0.039, 0.122 - 0.004 * j * j, 0.068, 0.069, 0.078, 0.085)
+  for (const s of sides) {
+    p.oval(dark, s * 0.052, -0.109, 0.285, 0.019, 0.013, 0.012)
+    p.oval(shade, s * 0.19, 0.054, -0.016, 0.127, 0.058, 0.047, 0, 0, s * (wool ? -0.31 : 0.28))
+    p.oval('#d69780', s * 0.207, 0.055, 0.018, 0.081, 0.035, 0.018, 0, 0, s * (wool ? -0.31 : 0.28))
+    if (!wool) {
+      p.add(
+        new CylinderGeometry(0.007, 0.042, 1, 12),
+        '#ddc298',
+        s * 0.123,
+        0.159,
+        -0.066,
+        1,
+        goat ? 0.263 : 0.131,
+        1,
+        goat ? -0.54 : -0.13,
+        0,
+        -s * (cow ? 0.75 : 0.27),
+      )
+    }
+  }
+  p.finish(head)
+  const gaze = eyes(p, head, 0.115, 0.027, 0.135, 0.029)
+  const jaw = joint(head, 0, -0.154, 0.147)
+  p.oval(wool ? shade : coat, 0, 0, 0, 0.091, 0.042, 0.098)
+  p.finish(jaw)
+  const legs = sides.flatMap((s) =>
+    sides.map((end) => {
+      const leg = joint(root, s * 0.139, 0.478, end * 0.291)
+      p.oval(end < 0 ? shade : coat, 0, -0.074, 0, 0.088, 0.183, 0.103, end * 0.06, 0, 0, 16)
+      p.add(new CylinderGeometry(0.052, 0.034, 1, 12), coat, 0, -0.295, 0, 1, 0.294, 1)
+      p.oval(dark, 0, -0.438, 0.013, 0.051, 0.043, 0.065)
+      p.finish(leg)
+      return leg
+    }),
+  )
+  let down = 0,
+    walk = 0,
+    feeding = 0,
+    pet = 0,
+    graze = 0,
+    next = r.slot * 2
+  return (a, time, dt, sound, volume, pan) => {
+    const t = time + 2.15 * r.slot,
+      phase = a.walked / species[r.species].stride
+    const sleep = a.mode === 'sleep',
+      chew = a.mode === 'chew'
+    const damp = (v: number, on: boolean, k = 6) => MathUtils.damp(v, +on, k, dt)
+    walk = damp(walk, a.speed > 0, 14)
+    feeding = damp(feeding, a.mode === 'eat' || a.mode === 'drink')
+    graze = damp(graze, a.mode === 'graze' || a.mode === 'browse')
+    pet = damp(pet, a.mode === 'pet' || a.mode === 'collect')
+    down = damp(down, sleep || a.mode === 'rest', 3)
+    root.position.set(a.x, 0, a.z)
+    root.rotation.y = a.yaw
+    const beat = Math.sin(phase * tau)
+    torso.position.y = 0.583 + 0.007 * Math.sin(t * 2.8) + 0.022 * beat * beat * walk - down * (0.57 - belly)
+    torso.rotation.z = 0.027 * beat * walk
+    tail.rotation.z = (cow ? 0.41 : 0.24) * Math.sin(t * (cow ? 2.6 : 8)) * (1 - down)
+    neck.rotation.x =
+      0.031 * Math.sin(t * 3.4) +
+      feeding * (1.22 + 0.09 * Math.sin(t * 6)) +
+      graze * (goat ? 0.87 + 0.89 * Math.sin(t * 2.2) : 1.82 + 0.05 * Math.sin(t * 5)) +
+      down * 0.8 -
+      pet * 0.14
+    neck.rotation.y = down * 1.56 + 0.21 * Math.sin(t * 1.36) * (1 - walk)
+    head.rotation.x = 0.111 * walk * beat - graze * 0.46 - feeding * 0.2 + 0.04 * Math.sin(t * 4)
+    head.rotation.z = pet * 0.34 + (goat ? 0.12 : 0.044) * Math.sin(t * 2)
+    jaw.rotation.x = (chew ? 1 : graze + feeding) * 0.16 * Math.sin(t * (cow ? 5 : 9))
+    jaw.position.x = chew ? 0.018 * Math.cos(t * 5) : 0
+    gaze.scale.y = sleep ? 0.035 : 1 - 0.9 * Math.sin(t * 1.23) ** 160
+    legs.forEach((leg, i) => {
+      const u = (phase + [0, 0.41, 0.5, 0.91][i]!) % 1
+      const lift = Math.max(0, -Math.sin(u * tau)) * walk
+      leg.rotation.x = (u < 0.5 ? u - 0.25 : 0.75 - u) * 1.22 * walk
+      leg.scale.y = 1 - down * 0.89 - lift * 0.138
+      leg.position.y = 0.478 * (1 - down * 0.89) - 0.008 * walk
+    })
+    if (volume && time >= next && !sleep && feeding < 0.1) {
+      sound.voice(r.species, volume, pan)
+      next = time + 8 + 3.24 * r.slot + (cow ? 5 : 0)
+    }
+  }
+}

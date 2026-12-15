@@ -1,4 +1,15 @@
-import { balance as b, crops, seed, speeds, varieties, type CropId, type Speed, type Weather } from './config'
+import {
+  balance as b,
+  crops,
+  seed,
+  sheltered,
+  starter,
+  speeds,
+  varieties,
+  type CropId,
+  type Speed,
+  type Weather,
+} from './config'
 import { advanceHerd, createHerd, validHerd, type Herd } from '../animals/herd'
 import { ids } from '../fishing/config'
 import { validJournal, type Catch, type Journal } from '../fishing/journal'
@@ -21,6 +32,7 @@ export type Plot = {
 export type { Inventory } from '../inventory/items'
 export { slots } from '../inventory/items'
 export type Farm = {
+  unlocks: { outside: number; greenhouse: boolean; goat: boolean; sheep: boolean; cow: boolean }
   journal: Journal
   pendingCatch: Catch | null
   herd: Herd
@@ -33,7 +45,7 @@ export type Farm = {
   speed: Speed
 }
 
-function empty(id: string): Plot {
+export function empty(id: string): Plot {
   return {
     id,
     tilled: false,
@@ -52,8 +64,9 @@ export function createFarm(): Farm {
   const inventory = emptyStock()
   inventory.fertilizer = b.fertilizer
   for (let n = 1; n <= b.plots; n++) plots['plot-' + n] = empty('plot-' + n)
-  for (const id of varieties) inventory[seed(id)] = b.seeds
+  for (const id of starter) inventory[seed(id)] = b.seeds
   return {
+    unlocks: { outside: b.plots, greenhouse: false, goat: false, sheep: false, cow: false },
     plots,
     inventory,
     storage: emptyStock(),
@@ -77,7 +90,7 @@ export function stage(p: Plot) {
 
 export function rate(p: Plot, weather: Weather = 'normal') {
   const base = p.moisture < b.dry ? b.dryRate : 1
-  const factor = p.cropId ? crops[p.cropId].climate[weather] : 1
+  const factor = p.cropId ? crops[p.cropId].climate[sheltered(p.id) ? 'normal' : weather] : 1
   return Math.max(b.dryRate, Math.min(b.boost, base * factor * (p.fertilized ? b.boost : 1)))
 }
 
@@ -96,7 +109,7 @@ export function advance(f: Farm, speed: Speed, weather: Weather): Farm {
         next.growthMinutes = Math.min(limit, next.growthMinutes + rate(next, weather) / 60)
         if (limit - next.growthMinutes < 1e-8) next.growthMinutes = limit
       }
-      next.moisture = clamp(next.moisture + b.moisture[weather] / 60)
+      next.moisture = clamp(next.moisture + (sheltered(p.id) ? b.glassDry : b.moisture[weather]) / 60)
     }
     if (next.moisture !== p.moisture || next.growthMinutes !== p.growthMinutes)
       plots[p.id] = { ...next, revision: p.revision + 1 }
@@ -115,7 +128,7 @@ const deny = (message: string): Result => ({ ok: false, message })
 
 export function act(f: Farm, id: string, action: Action, variety: CropId, now: number): Result {
   const old = f.plots[id]
-  if (!old || !Object.hasOwn(f.plots, id)) return deny('Chọn ô 01–12 gần lối vào')
+  if (!old || !Object.hasOwn(f.plots, id)) return deny('Mở thêm đất tại quầy ven đường')
   const p = { ...old, revision: old.revision + 1 }
   let inventory = f.inventory
   let message: string
@@ -173,6 +186,20 @@ export function act(f: Farm, id: string, action: Action, variety: CropId, now: n
   return { ok: true, message, farm }
 }
 
+export function irrigate(f: Farm, now: number): Result {
+  if (!f.unlocks.greenhouse) return deny('Chưa mở nhà kính')
+  const plots = { ...f.plots }
+  let n = 0
+  for (const p of Object.values(plots)) {
+    if (!sheltered(p.id) || !p.tilled || p.moisture >= 100 || now - p.wateredAt < b.cooldown) continue
+    plots[p.id] = { ...p, moisture: clamp(p.moisture + b.water), wateredAt: now, revision: p.revision + 1 }
+    n++
+  }
+  return n
+    ? { ok: true, farm: { ...f, plots }, message: 'Đã tưới ' + n + ' ô nhà kính' }
+    : deny('Chỉ tưới luống đã xới và cần nước')
+}
+
 const count = (n: number) => Number.isSafeInteger(n) && n >= 0
 export function validFarm(value: unknown): value is Farm {
   if (!value || typeof value !== 'object') return false
@@ -187,7 +214,16 @@ export function validFarm(value: unknown): value is Farm {
     !count(f.money) ||
     !f.plots ||
     !validHerd(f.herd, f.activeSeconds) ||
-    Object.keys(f.plots).length !== b.plots ||
+    !f.unlocks ||
+    !count(f.unlocks.outside) ||
+    f.unlocks.outside < b.plots ||
+    f.unlocks.outside > b.outside ||
+    (f.unlocks.outside - b.plots) % b.extension !== 0 ||
+    [f.unlocks.greenhouse, f.unlocks.goat, f.unlocks.sheep, f.unlocks.cow].some(
+      (v) => typeof v !== 'boolean',
+    ) ||
+    f.herd.animals.some(({ species: k }) => k !== 'duck' && k !== 'chicken' && !f.unlocks[k]) ||
+    Object.keys(f.plots).length !== f.unlocks.outside + (f.unlocks.greenhouse ? b.greenhouse : 0) ||
     !validJournal(f.journal, f.pendingCatch) ||
     !validStock(f.inventory, b.slots) ||
     !validStock(f.storage, b.storageSlots) ||
@@ -197,8 +233,9 @@ export function validFarm(value: unknown): value is Farm {
     })
   )
     return false
-  for (let i = 1; i <= b.plots; i++) {
-    const id = 'plot-' + i
+  const total = Object.keys(f.plots).length
+  for (let i = 1; i <= total; i++) {
+    const id = i <= f.unlocks.outside ? 'plot-' + i : 'glass-' + (i - f.unlocks.outside)
     const p = f.plots[id]
     if (
       !p ||
@@ -222,7 +259,8 @@ export function validFarm(value: unknown): value is Farm {
       !p.tilled ||
       !varieties.includes(p.cropId) ||
       p.growthMinutes > crops[p.cropId].minutes ||
-      p.harvestCount >= crops[p.cropId].harvests
+      p.harvestCount >= crops[p.cropId].harvests ||
+      (p.harvestCount > 0 && p.growthMinutes < crops[p.cropId].minutes - crops[p.cropId].regrow)
     )
       return false
   }

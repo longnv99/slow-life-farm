@@ -49,6 +49,14 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 - Nếu túi đầy khi bắt cá, chọn **Cất đồ vào kho** rồi quay lại giữ cá. Nếu hết hạt trong cả hai ngăn, hết cây và còn dưới 4 xu, có thể nhận 3 hạt xà lách miễn phí trong túi hoặc tại quầy. Hạt không bán lại được.
 - Vào **Tạm dừng → Lưu & khôi phục** để lưu ngay, xuất hoặc nhập JSON, khôi phục hoặc tạo nông trại mới. Bản trước khi thay thế được giữ riêng qua các lần tự lưu. Tệp xuất chỉ chứa nông trại. Cài đặt ở lại trên máy. Khi báo lỗi, xuất dữ liệu trước khi thay thế. Nếu thẻ khác đang quản lý nông trại, đóng thẻ đó và tải lại. Chờ xác nhận lưu trước khi đóng trang.
 
+## Phase 06 · Vườn mở rộng, nhà kính và đồng cỏ
+
+- Bắt đầu với 24 ô ngoài trời và ba giống có sẵn. Ở quầy ven đường, chọn **Mua vật tư** để xem giá, số lứa và thời gian của tám giống. Cà chua và dâu tây ra thêm hai lứa. Bí đỏ cần hơn 20 phút, nên hãy tưới thêm nếu muốn giữ tốc độ tối đa.
+- Chọn **Mở rộng** để mua hai khu đất cạnh sân gà, mỗi khu 12 ô. Nhà kính phía sau vườn mở riêng với 200 xu. Có thể dùng bình tưới từng ô hoặc nhắm van màu cam ở cuối lối gỗ để tưới cả 12 ô đã xới. Nhà kính khô chậm hơn và không nhận nước mưa.
+- Vịt ở ao nhỏ cạnh sân gà. Để nuôi dê, cừu hoặc bò, mở chuồng trước khi mua con giống. Theo đường vòng bên trái kho đến đồng cỏ. Nhắm máng để thêm thức ăn hoặc nước, dùng chổi dưới mái để thay rơm. Xem tên, mức gắn bó và sản phẩm đã thu ở **I → Đàn vật nuôi**.
+- Trứng nằm trong ổ rơm. Để vắt sữa hoặc xén len, chọn **Giỏ tre (5)** rồi nhắm vào con vật. Giữ E, chuột trái hoặc nút tương tác trong 2 giây với dê và bò, 3 giây với cừu. Nhả sớm hay rời mục tiêu sẽ dừng thao tác. Khi túi đầy, sản phẩm vẫn ở nguồn. Mỗi con giữ được hai lứa.
+- Game nâng bản lưu Farm Retreat cũ lên world v5 ngay trong trình duyệt. Bản game cũ không đọc được v5.
+
 ## Kiểm tra
 
 Chạy `npx playwright test tests/browser/inventory.spec.ts --project=chromium` sau khi build để kiểm tra giao dịch, cứu trợ và lưu dữ liệu. [Ảnh Phase 05](docs/evidence/05/).

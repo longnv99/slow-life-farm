@@ -55,3 +55,14 @@ Lựa chọn triển khai trong phạm vi được giao. Giá bổ sung và thao
 - D32. Giữ giá hạt và rau của FARMING. Đặt giá thử nghiệm theo xu cho trứng 5, rô phi 6, chép 9, trắm cỏ 12 và hồi vân 16. Phân bón mua 3, bán 1. Mọi hạt chỉ để trồng. Thay điều kiện tạm D16 bằng còn dưới giá hạt rẻ nhất, hết hạt ở cả hai ngăn và không còn cây. Tặng 3 hạt khi thao tác vườn đủ điều kiện hoặc cho nhận ở túi và quầy nếu còn chỗ.
 - D33. Bổ sung bộ đếm sold theo loài vào sổ v4 để đối chiếu với cả hai ngăn. Giữ kept là tổng đã giữ suốt quá trình chơi. Giữ cơ chế khóa theo catch ID và hàng ghi tuần tự, thêm kiểm tra bản xem trước khi xác nhận giao dịch.
 - D34. Giữ DB và settings v1, nâng riêng world lên v4. Ưu tiên Web Locks và kiểm tra revision trong mọi lần ghi. Khi phục hồi, nhập hoặc tạo mới có xác nhận, giữ thêm một mốc trước thay thế vì previous luân phiên sau vài giây. Tệp JSON 512 KiB chỉ trao đổi tiến trình Farm Retreat. Cài đặt thiết bị giữ nguyên.
+
+## 15/12/2026 — Phase 06
+
+Quyết định triển khai trong phạm vi được giao. Giá chưa quy định, hệ số khí hậu và chất lượng nghe nhìn chờ duyệt qua chơi thử.
+
+- D35. Áp dụng 24 ô ban đầu của GDD sau lát cắt 12 ô ở D16. World v5 cấp thêm 12 ô trống cho v1–4, không đổi ô 01–12, vật phẩm, tiền, đàn, cá hay đồng hồ. Hai lần mở rộng 100 xu cho thêm 12 ô mỗi lần. Nhà kính 200 xu có dãy ID riêng nên mua trước hoặc sau đất đều được.
+- D36. Giữ bón một lần suốt các lứa. Dâu quay về phút 10/20, cà chua về 10/18. Ngoài trời nóng, hệ số thử nghiệm của dâu 0,90, khoai 0,94, hướng dương 1,10 và bí 1,06. Mưa cho bắp cải 1,08. Trong kính áp dụng điều kiện thường và −0,7 điểm ẩm/phút. Van cuối lối đi thêm 40 điểm cho từng ô đủ điều kiện với cùng cooldown 1 giây của bình. Môi trường vẫn nhận mẫu qua domain.
+- D37. Giữ 5 gà, 3 vịt, 3 dê, 2 cừu và 3 bò. Mua mỗi con lần lượt 24, 32, 48, 56, 72 xu. Vịt ở ao riêng gần sân gà. Dê, cừu và bò có mái trú riêng ở đồng cỏ, giá lần lượt 150, 180, 250 xu. Bán mỗi trứng gà 5, trứng vịt 7, sữa dê 14, len 21, sữa bò 12 xu. Không phí định kỳ. Các giá thử nghiệm nằm trong animals/config.ts.
+- D38. Tái dùng AI và ổ của D21–25, gán địa điểm theo ID cố định của con vật để mua khác thứ tự vẫn về đúng giường. Mỗi máng miễn phí có số phần bằng số con đang nuôi của loài đó. Giỏ tre dùng chung cho sữa và len, tay trống để vuốt ve. Giữ theo thời gian active, ngắt khi lệch tâm, nhả nút, đổi công cụ hoặc tạm dừng. Chỉ lưu sản phẩm đã thu, không lưu thao tác dở.
+- D39. Dùng instancing theo giống, giai đoạn và độ chi tiết. Chi tiết giảm khi luống cách tâm ô camera 4 m hơn 10 m. Kính dùng góc nhìn để tăng độ phản sáng ở mép. Mô hình, biển hiệu và âm thanh tổng hợp tại máy, không thêm phụ thuộc hoặc chi phí.
+- D40. Giữ phản hồi cử động ngay khi thu, chỉ xác nhận đã nhận đồ và cập nhật bảng thông tin sau khi phiên bản túi tương ứng đã ghi xong. Việc ghi xong snapshot cũ đang chờ không xác nhận thay cho lượt mới. Dùng lại hàng đợi và so sánh tham chiếu túi bất biến trong phiên.

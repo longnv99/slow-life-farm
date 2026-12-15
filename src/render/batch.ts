@@ -70,7 +70,19 @@ export function soil() {
 }
 
 type Instance = { matrix: Matrix4; color: Color }
-type Shape = 'soil' | 'plank' | 'box' | 'log' | 'pot' | 'rock' | 'bush' | 'pine' | 'pane' | 'bloom' | 'blade'
+type Shape =
+  | 'pool'
+  | 'soil'
+  | 'plank'
+  | 'box'
+  | 'log'
+  | 'pot'
+  | 'rock'
+  | 'bush'
+  | 'pine'
+  | 'pane'
+  | 'bloom'
+  | 'blade'
 
 export class Batch {
   group = new Group()
@@ -113,13 +125,29 @@ export class Batch {
     const needles = new MeshStandardMaterial({ map: pineTexture(), alphaTest: 0.48, side: DoubleSide })
     const glass = new MeshStandardMaterial({
       transparent: true,
-      opacity: 0.23,
+      opacity: 0.105,
       roughness: 0.23,
       depthWrite: false,
       side: DoubleSide,
     })
+    // Grazing angles catch the sky while plants remain visible straight through the pane.
+    glass.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `
+        float edge = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0);
+        outgoingLight = mix(outgoingLight, vec3(0.68,0.88,1.0), 0.26 + edge*0.42);
+        diffuseColor.a += edge * 0.27;
+        #include <opaque_fragment>
+      `,
+      )
+    }
     const earth = soil()
     const geometry: Record<Shape, [BufferGeometry, Material]> = {
+      pool: [
+        new CylinderGeometry(0.5, 0.5, 1, 56),
+        new MeshStandardMaterial({ roughness: 0.18, metalness: 0.06 }),
+      ],
       soil: [new BoxGeometry(), new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: 0.012 })],
       plank: [new BoxGeometry(), timber],
       box: [new BoxGeometry(), matte],

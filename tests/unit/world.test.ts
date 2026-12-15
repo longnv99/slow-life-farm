@@ -113,10 +113,10 @@ describe('walking from the porch', () => {
   })
 })
 
-it('has stable unique IDs and allows targeting every outdoor plot', () => {
+it('has stable unique IDs and allows targeting every outdoor and greenhouse plot', () => {
   expect(new Set(bodies.map((b) => b.id)).size).toBe(bodies.length)
   const plots = bodies.filter((b) => b.kind === 'plot')
-  expect(plots).toHaveLength(24)
+  expect(plots).toHaveLength(60)
   for (const { id, x, z } of plots) {
     expect(targetAt({ ...homePose(), x, z: z + 1.2, pitch: -0.94 })?.id).toBe(id)
   }

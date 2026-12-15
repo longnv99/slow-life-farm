@@ -74,3 +74,15 @@ P00-01 tiếp tục theo dõi kích thước chunk Lake. Không can thiệp phi�
 | P05-05 | Cần xác minh | Android và iOS thật, giới hạn dung lượng thiết bị, UX khi chơi dài, art và stress QA-01. Vẫn còn cảnh báo chunk Lake trên 500 kB. | UNVERIFIED |
 | P05-06 | Đã sửa | Nút Tất cả bị ngắt dòng ở màn hình nhỏ. Giữ độ rộng nút và cho trường nhập co giãn. Đã kiểm tra lại ảnh 667×375 và 390×844. | CLOSED |
 | P05-07 | Đã sửa | Ca reset và nhập đọc IndexedDB trong lúc trang cũ đóng. Test chờ sự kiện tải tài liệu và canvas mới sau xác nhận thay thế. SAVE-02–04 qua khi chạy lại. | CLOSED |
+
+## Phase 06 · 15/12/2026
+
+| ID | Mức | Quan sát và xử lý | Trạng thái |
+|---|---|---|---|
+| P06-01 | Đã sửa | Khi thay đổi ẩm, luống từng yêu cầu vẽ lại bóng và phản chiếu dù hình học không đổi. Tách cập nhật màu đất khỏi thay đổi hình học, giảm chi tiết cây xa. Giữ số liệu trước và sau trong [evidence/06](evidence/06/). | CLOSED |
+| P06-02 | Trung bình | FPS trung vị che khuất khung hình dài khi vườn đầy. Có lượt đầu chỉ đạt 43,02 FPS trung bình dù trung vị 59,88. Xem số đo lặp trong [PROGRESS](PROGRESS.md). Còn cảnh báo chunk Lake >500 kB. Chưa tách được chi phí của GPU, biên dịch shader, GC và lịch chạy máy đo. | OPEN |
+| P06-03 | Thấp | Giá vật nuôi, sản phẩm, chuồng, đất, kính và hệ số khí hậu theo giống là cấu hình thử nghiệm. Chưa có kết luận về nhịp kiếm tiền sau nhiều phiên. Không có chi phí duy trì. | OPEN |
+| P06-04 | Giới hạn | World v5 đọc v1–4 hợp lệ, các build cũ không đọc v5. Bản mới cấp đủ 24 ô khởi đầu sau di trú. Các giới hạn IndexedDB và đóng cưỡng bức trong P05-03 vẫn áp dụng. | OPEN |
+| P06-05 | Cần xác minh | Đã kiểm tra mưa, nóng và đêm bằng tín hiệu đưa vào mô phỏng. Chưa có chu kỳ thời tiết trực tiếp. Chưa duyệt hình, âm thanh, thao tác lâu trên Android/iOS thật, ba preset hiệu năng và thử nghiệm dài hạn. | UNVERIFIED |
+| P06-06 | Đã sửa | Cạnh bảng hạt giống chạm cần điều khiển trên màn hình ngang. Đổi cách tính chiều rộng, kiểm tra hai mép trên ảnh và bằng kích thước thật của các nút ở 667×375 và 844×390. | CLOSED |
+| P06-07 | Đã sửa | Tải lại ngay khi nhận thông báo thu hoạch từng có thể đọc bản trước giao dịch. Chờ đúng lượt ghi túi trước khi hiện xác nhận, giữ nguyên thời gian hiển thị thông báo. Bảng thông tin cũng chờ phiên bản đã ghi. Unit có lượt ghi nối tiếp, ca cà chua trong kính và hai lượt nhấn đúp thu xà lách rồi tải lại ngay đã qua. Giới hạn đóng cưỡng bức trước khi ghi xong vẫn theo P05-03. | CLOSED |

@@ -113,6 +113,7 @@ function lawn(b: Batch, low: boolean) {
       shore = bank(x, z)
     if (
       shore < 0 ||
+      ((x - 36) / 2.45) ** 2 + ((z - 5.25) / 1.65) ** 2 < 1 ||
       Math.abs(shore - 4.8) < 1.2 ||
       besidePath(x, z) ||
       (Math.abs(x) < 5.1 && z < 10 && z > -2) ||
@@ -172,6 +173,33 @@ export function nature(b: Batch, low: boolean) {
     for (let i = 0; i < 3; i++) hydrangea(b, 14 + s * 4.1, 5.1 + i, 0.91)
     for (let i = 0; i < 4; i++) hydrangea(b, -18 + s * (2.59 + i * 0.66), 0.96, 0.79)
     hydrangea(b, s * 3.61, -1.14, 0.72, 1)
+  }
+  // Short, uneven grazing patches between the lane and the sheltered pens.
+  const meadow = generator(161)
+  for (let j = 0; j < (low ? 640 : 1430); j++) {
+    const x = -40.8 + meadow() * 23.6,
+      z = 14.6 + meadow() * 16
+    if (Math.abs(z - 25) < 0.55 || besidePath(x, z)) continue
+    const height = 0.06 + 0.13 * meadow() + 0.04 * Math.sin(x * 2 + z)
+    for (let i = 0; i < 6; i++) {
+      const a = i * 2.4
+      const px = x + 0.09 * Math.sin(a),
+        pz = z + 0.09 * Math.cos(a)
+      b.put(
+        'blade',
+        i % 3 ? '#82973c' : '#b1b55a',
+        px,
+        height * 0.41,
+        pz,
+        0.033,
+        height,
+        0.028,
+        0.19 + meadow() * 0.49,
+        a,
+      )
+      if (i === 1 && j % 9 === 0)
+        b.put('bloom', j % 2 ? '#fff3d1' : '#edb345', px, height * 0.85, pz, 0.064, 0.037, 0.064)
+    }
   }
   lawn(b, low)
 }

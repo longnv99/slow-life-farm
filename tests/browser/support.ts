@@ -3,7 +3,7 @@ import type { Snapshot } from '../../src/persistence/save'
 import { worldVersion } from '../../src/persistence/world'
 import type { Farm } from '../../src/farm/farm'
 import { storage } from '../../src/config'
-type Fixture = Omit<Farm, 'herd' | 'journal' | 'pendingCatch' | 'money' | 'storage'>
+type Fixture = Omit<Farm, 'unlocks' | 'herd' | 'journal' | 'pendingCatch' | 'money' | 'storage'>
 export async function snapshot(page: Page, write?: Fixture, key = 'current') {
   return page.evaluate(
     async ({ dbName, write, key, version }) => {
@@ -134,7 +134,7 @@ export function trackScene(page: Page) {
 }
 
 export function measureScene(page: Page, duration = 10000) {
-  return page.evaluate(async duration => {
+  return page.evaluate(async (duration) => {
     const sample = window as Window & { draws?: number; calls?: number }
     const draws: number[] = []
     const gl = document.querySelector('canvas')!.getContext('webgl2')!
@@ -163,10 +163,59 @@ export function measureScene(page: Page, duration = 10000) {
       ms: last - start,
       fps: 1000 / frames[Math.floor(frames.length * 0.5)]!,
       mean: (frames.length * 1000) / (last - start),
+      longFrames100ms: frames.filter((ms) => ms > 100).length,
+      maxFrameMs: frames.at(-1),
       p95: frames[Math.floor(frames.length * 0.95)],
       bytes: ['navigation', 'resource']
         .flatMap((k) => performance.getEntriesByType(k) as PerformanceResourceTiming[])
         .reduce((n, e) => n + e.transferSize, 0),
     }
   }, duration)
+}
+
+export function controls(page: Page, touch: boolean) {
+  let yaw = 0,
+    pitch = -0.105
+  return async (x?: number, z = 0, height = 0.3) => {
+    await page.waitForTimeout(120)
+    // Read the actual stopping point after joystick release, including the last frame of motion.
+    const eye = await page.waitForFunction(() => {
+      const gl = document.querySelector('canvas')!.getContext('webgl2')!
+      const program = gl.getParameter(gl.CURRENT_PROGRAM)
+      const location = gl.getUniformLocation(program, 'viewMatrix')
+      const matrix = location
+        ? gl.getUniform(program, location)
+        : (window as Window & { view?: number[] }).view
+      if (!matrix) return false
+      const view = new DOMMatrix(matrix).inverse()
+      return { x: view.m41, z: view.m43 }
+    })
+    const stop = await eye.jsonValue()
+    if (!stop) throw Error('Camera unavailable')
+    const { x: px, z: pz } = stop
+    const delta = x === undefined ? yaw : yaw - Math.atan2(px - x, pz - z)
+    const tilt = x === undefined ? -0.105 : Math.atan2(height - 1.65, Math.hypot(px - x, pz - z))
+    const dx = Math.round(Math.atan2(Math.sin(delta), Math.cos(delta)) / 0.003)
+    const dy = Math.round((pitch - tilt) / 0.003)
+    const n = Math.max(1, Math.ceil(Math.max(Math.abs(dx) / 440, Math.abs(dy) / 182)))
+    yaw -= Math.round(dx / n) * n * 0.003
+    pitch -= Math.round(dy / n) * n * 0.003
+    const cdp = touch ? await page.context().newCDPSession(page) : null
+    for (let i = 0; i < n; i++) {
+      const from = { x: dx > 0 ? 208 : 610, y: dy > 0 ? 100 : 265 }
+      const to = { x: from.x + Math.round(dx / n), y: from.y + Math.round(dy / n) }
+      if (cdp) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] })
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+      } else {
+        await page.mouse.move(from.x, from.y)
+        await page.mouse.down()
+        await page.mouse.move(to.x, to.y, { steps: 4 })
+        await page.mouse.up()
+      }
+    }
+    await cdp?.detach()
+    await page.waitForTimeout(200)
+  }
 }

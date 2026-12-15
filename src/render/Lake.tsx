@@ -15,7 +15,7 @@ import { preview } from '../config'
 import { FixedLoop } from '../core/loop'
 import { homePose, move } from '../core/preview'
 import type { Input } from '../input/input'
-import { land, player } from '../world/layout'
+import { glassDoor, land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
 import { targetAt } from '../world/navigation'
 import { deck, Deck } from './Deck'
@@ -117,8 +117,11 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
   }, [reset, interaction])
   useEffect(() => {
     skip.current = true
-    if (paused) session.fishing.interrupt()
-  }, [paused, session])
+    if (paused) {
+      session.fishing.interrupt()
+      interaction.interrupt()
+    }
+  }, [paused, session, interaction])
 
   useFrame(({ camera, scene }, dt) => {
     const line = session.fishing
@@ -128,6 +131,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
       if (input.interrupted) {
         input.interrupted = false
         line.interrupt()
+        interaction.interrupt()
       }
       const frame = input.sample()
       if (line.locked) {
@@ -139,7 +143,11 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
         frame,
         seconds,
         sensitivity,
-        session.farm.herd.open ? undefined : session.gate,
+        !session.farm.unlocks.greenhouse && pose.current.x < 19
+          ? glassDoor
+          : session.farm.herd.open
+            ? undefined
+            : session.gate,
       )
       const p = pose.current
       if (line.locked && line.phase !== 'Caught') {
@@ -200,7 +208,7 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
     )
     input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
     rig.update(camera, pose.current, line, interaction.slot === 5, uniforms.time.value, paused ? 0 : dt)
-    if (beds.sync(session.farm)) {
+    if (beds.sync(session.farm, pose.current)) {
       shadowReady.current = false
       mirror.position.y = 0
     }
@@ -220,9 +228,11 @@ function View({ input, paused, reset, sensitivity, steady, onLost, onHud, sessio
       hudTime.current = 0.125
     }
     if (highlight.current) {
-      const body = targetAt(pose.current)
+      const body = targetAt(pose.current, session.targets())
       highlight.current.visible = body?.kind === 'plot' && !line.locked
-      input.canPour = interaction.slot === 3 && highlight.current.visible
+      input.canPour =
+        (interaction.slot === 3 && highlight.current.visible) ||
+        (interaction.slot === 4 && body?.kind === 'animal')
       if (body) highlight.current.position.set(body.x, land.level + 0.18, body.z)
     }
 

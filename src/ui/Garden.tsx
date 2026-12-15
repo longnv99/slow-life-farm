@@ -78,7 +78,46 @@ export function Produce({ id }: { id: CropId }) {
   const crop = crops[id]
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" style={{ stroke: '#23402f', strokeWidth: 1.2 }}>
-      {crop.model === 'root' ? (
+      {crop.model === 'berry' ? (
+        <>
+          <path fill={crop.color} d="M3 11Q4 4 16 7Q28 3 29 11Q26 26 16 30Q7 27 3 11Z" />
+          <path stroke="#ffd97b" d="M9 14v2m7-1v2m7-3v2m-10 4v2m6-2v2" />
+          <path fill="#709432" d="M16 6L13 1h5v4l10-2-7 5 3 4-8-3-7 3 2-5-7-4Z" />
+        </>
+      ) : crop.model === 'sun' ? (
+        <>
+          {Array.from({ length: 12 }, (_, i) => (
+            <ellipse
+              key={i}
+              transform={'rotate(' + i * 30 + ' 16 16)'}
+              cx="16"
+              cy="7"
+              rx="3"
+              ry="6.5"
+              fill={crop.color}
+            />
+          ))}
+          <circle cx="16" cy="16" r="7" fill="#855126" />
+        </>
+      ) : crop.model === 'tuber' ? (
+        <>
+          <path fill={crop.color} d="M5 14Q15 0 25 6Q34 13 22 24Q10 35 3 24Q1 20 5 14Z" />
+          <path d="M11 16h2m5-6h2m-3 11h2M9 23h1" />
+        </>
+      ) : crop.model === 'squash' ? (
+        <>
+          <path strokeWidth="3" d="M16 10q-2-5 4-7" />
+          {[9, 16, 23].map((x) => (
+            <ellipse key={x} cx={x} cy="18" rx="7" ry="10" fill={crop.color} />
+          ))}
+        </>
+      ) : crop.model === 'head' ? (
+        <>
+          <circle cx="16" cy="16" r="13" fill={crop.color} />
+          <path fill="#679d5a" d="M17 29Q1 29 2 11Q13 12 17 29M13 29Q16 12 30 11Q32 28 13 29" />
+          <path d="M7 16l8 10m10-10-9 10M10 9q8-7 13 0" />
+        </>
+      ) : crop.model === 'root' ? (
         <>
           <path fill="#82ad56" d="M20 13Q10 0 20 3L22 9Q27 -2 29 6L25 10Q35 11 28 15L20 13" />
           <path fill={crop.color} d="M3 29Q13 2 22 11T3 29M12 15l4 3m-7 3 3 2" />
@@ -105,9 +144,16 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
   return (
     <div className="supplies" aria-label="Hạt giống và phân bón">
       {varieties.map((id) => (
-        <button key={id} aria-pressed={supply === id} {...activate(() => input.send({ supply: id }))}>
+        <button
+          title={crops[id].name + ' · ' + crops[id].minutes + ' phút'}
+          key={id}
+          aria-pressed={supply === id}
+          {...activate(() => input.send({ supply: id }))}
+        >
           <Produce id={id} />
-          {crops[id].name} · {farm.inventory[seed(id)]}
+          <span>
+            {crops[id].name} · {farm.inventory[seed(id)]}
+          </span>
         </button>
       ))}
       <button

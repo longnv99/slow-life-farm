@@ -12,10 +12,13 @@ import {
   PlaneGeometry,
   TorusGeometry,
 } from 'three'
-import { balance, crops, type CropId } from '../farm/config'
+import { balance, sheltered, crops, type CropId } from '../farm/config'
 import { stage, type Farm } from '../farm/farm'
 import type { FarmSession, Effect } from '../farm/session'
 import { bodies, generator } from '../world/layout'
+import { extensions } from './structures'
+import { pens } from '../animals/config'
+import { housed } from '../farm/expansion'
 import { soil } from './batch'
 import { plantGeometry } from './plants'
 
@@ -81,11 +84,13 @@ function wateringCan() {
 
 export function garden() {
   const group = new Group()
+  const { parts, entry, barns } = extensions()
+  group.add(entry, ...barns, ...parts)
   const earth = soil()
   const bed = new InstancedMesh(
     ridges(),
     new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: 0.02 }),
-    balance.plots,
+    beds.length,
   )
   bed.receiveShadow = true
   const plants = new Map<string, InstancedMesh>()
@@ -93,15 +98,15 @@ export function garden() {
   const pellets = new InstancedMesh(
     new IcosahedronGeometry(0.014, 0),
     new MeshStandardMaterial({ color: '#c39864' }),
-    balance.plots * 26,
+    beds.length * 26,
   )
   group.add(bed, pellets)
 
-  function batch(id: CropId, phase: Parameters<typeof plantGeometry>[1]) {
-    const key = id + phase
+  function batch(id: CropId, phase: Parameters<typeof plantGeometry>[1], low = false) {
+    const key = id + phase + (low ? 'far' : '')
     let mesh = plants.get(key)
     if (!mesh) {
-      mesh = new InstancedMesh(plantGeometry(id, phase), leaves, balance.plots * crops[id].rows ** 2)
+      mesh = new InstancedMesh(plantGeometry(id, phase, low), leaves, beds.length * crops[id].rows ** 2)
       mesh.count = 0
       mesh.castShadow = mesh.receiveShadow = true
       group.add(mesh)
@@ -112,13 +117,33 @@ export function garden() {
 
   let last = ''
   let current: Farm | undefined
-  function sync(farm: Farm) {
-    if (farm === current) return false
+  let cell = ''
+  function sync(farm: Farm, eye: { x: number; z: number }) {
+    const cx = Math.round(eye.x / 4) * 4,
+      cz = Math.round(eye.z / 4) * 4
+    const key = cx + ',' + cz
+    if (farm === current && key === cell) return false
+    const moved = cell !== key
+    cell = key
     current = farm
-    const signature = Object.values(farm.plots)
-      .map((p) => [p.cropId, stage(p), p.fertilized, Math.round(p.moisture)].join('/'))
-      .join(',')
-    if (signature === last) return false
+    entry.visible = !farm.unlocks.greenhouse
+    parts.forEach((p, i) => (p.visible = farm.unlocks.outside >= balance.plots + balance.extension * (i + 1)))
+    barns.forEach((p, i) => (p.visible = housed(farm, pens[i]!)))
+    // A moisture tick changes soil color only. It must not redraw shadows and lake reflections.
+    let tilled = 0
+    for (const b of beds) {
+      const plot = farm.plots[b.id]
+      if (!plot?.tilled) continue
+      bed.setColorAt(tilled++, seedling.setScalar(1.05 - 0.087 * Math.sqrt(plot.moisture)))
+    }
+    if (bed.instanceColor) bed.instanceColor.needsUpdate = true
+    const signature =
+      JSON.stringify(farm.unlocks) +
+      Object.values(farm.plots)
+        .map((p) => [p.cropId, stage(p), p.fertilized].join('/'))
+        .join(',')
+    const changed = signature !== last
+    if (!changed && (!moved || !plants.size)) return false
     last = signature
     bed.count = pellets.count = 0
     plants.forEach((m) => (m.count = 0))
@@ -131,11 +156,10 @@ export function garden() {
       transform.rotation.set(0, 0, 0)
       transform.scale.setScalar(1)
       transform.updateMatrix()
-      bed.setColorAt(bed.count, seedling.clone().multiplyScalar(1.05 - 0.087 * Math.sqrt(p.moisture)))
       bed.setMatrixAt(bed.count++, transform.matrix)
       const phase = stage(p)
       if (p.cropId && phase !== 'empty' && phase !== 'tilled') {
-        const mesh = batch(p.cropId, phase)
+        const mesh = batch(p.cropId, phase, Math.hypot(x - cx, z - cz) > 10)
         const { rows, assets } = crops[p.cropId]
         for (let i = 0; i < rows; i++)
           for (let j = 0; j < rows; j++) {
@@ -146,7 +170,8 @@ export function garden() {
               0.142 + 0.023 * Math.cos(dx * 28.35),
               z + dz + rand() * 0.027,
             )
-            transform.rotation.y = rand() * 6.28
+            transform.rotation.y =
+              crops[p.cropId].model === 'sun' ? Math.PI + (rand() - 0.5) * 1.7 : rand() * 6.28
             transform.scale.setScalar(assets[phase] * (0.92 + 0.14 * rand()))
             transform.updateMatrix()
             mesh.setMatrixAt(mesh.count++, transform.matrix)
@@ -161,7 +186,6 @@ export function garden() {
           pellets.setMatrixAt(pellets.count++, transform.matrix)
         }
     }
-    if (bed.instanceColor) bed.instanceColor.needsUpdate = true
     for (const m of [bed, pellets, ...plants.values()]) {
       m.visible = m.count > 0
       if (m.visible) {
@@ -169,11 +193,18 @@ export function garden() {
         m.computeBoundingSphere()
       }
     }
-    return true
+    return changed
   }
 
   const hoe = implementTool()
   const can = wateringCan()
+  const drops = new InstancedMesh(
+    new IcosahedronGeometry(1, 0),
+    new MeshStandardMaterial({ color: '#abdeed' }),
+    288,
+  )
+  group.add(drops)
+  drops.frustumCulled = false
   const particles = new InstancedMesh(
     new IcosahedronGeometry(1, 1),
     new MeshStandardMaterial({ roughness: 0.38 }),
@@ -190,6 +221,27 @@ export function garden() {
   let pickup: Mesh | undefined
 
   function animate(session: FarmSession, yaw: number) {
+    drops.visible = session.time - session.irrigatedAt < 1.4
+    if (drops.visible) {
+      drops.count = 0
+      const random = generator(325)
+      for (const b of beds) {
+        if (!sheltered(b.id) || session.farm.plots[b.id]?.wateredAt !== session.irrigatedAt) continue
+        for (let i = 0; i < 24; i++) {
+          const t = (random() + session.time * 1.5) % 1
+          transform.position.set(
+            b.x + (random() - 0.5) * 1.3 * t,
+            2.32 - 2.14 * t * t,
+            b.z + (random() - 0.5) * 1.3 * t,
+          )
+          transform.scale.set(0.012, 0.035, 0.012)
+          transform.rotation.set(0, 0, 0)
+          transform.updateMatrix()
+          drops.setMatrixAt(drops.count++, transform.matrix)
+        }
+      }
+      drops.instanceMatrix.needsUpdate = true
+    }
     const e = session.effect
     const t = e ? (session.time - e.start) / 0.8 : 1
     if (effect !== e) {

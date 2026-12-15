@@ -1,3 +1,4 @@
+import { legacy } from '../legacy'
 import { expect, it } from 'vitest'
 import { homePose } from '../../src/core/preview'
 import { Agent, allowed, type Mode } from '../../src/animals/ai'
@@ -89,7 +90,7 @@ it.each([
 })
 
 it('upgrades only genuine garden saves and retains plots, speed, inventory and revision', () => {
-  const old = structuredClone(createFarm()) as Partial<Farm>
+  const old = legacy(createFarm())
   delete old.herd
   delete old.journal
   delete old.storage

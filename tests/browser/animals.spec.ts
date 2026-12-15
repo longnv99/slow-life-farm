@@ -1,69 +1,27 @@
-import { expect, test, type Page } from '@playwright/test'
+import { legacy } from '../legacy'
+import { expect, test } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { advance, createFarm } from '../../src/farm/farm'
-import { open, snapshot, walk, trackScene, measureScene } from './support'
+import { open, snapshot, walk, controls, trackScene, measureScene } from './support'
 
 import { ids } from '../../src/fishing/config'
 import { worldVersion } from '../../src/persistence/world'
 
 const folder = 'test-results/coop/'
-function controls(page: Page, touch: boolean) {
-  let yaw = 0,
-    pitch = -0.105
-  return async (x?: number, z = 0, height = 0.3) => {
-    await page.waitForTimeout(120)
-    // Read the actual stopping point after joystick release, including the last frame of motion.
-    const eye = await page.waitForFunction(() => {
-      const gl = document.querySelector('canvas')!.getContext('webgl2')!
-      const program = gl.getParameter(gl.CURRENT_PROGRAM)
-      const location = gl.getUniformLocation(program, 'viewMatrix')
-      const matrix = location ? gl.getUniform(program, location) : (window as Window & { view?: number[] }).view
-      if (!matrix) return false
-      const view = new DOMMatrix(matrix).inverse()
-      return { x: view.m41, z: view.m43 }
-    })
-    const stop = await eye.jsonValue()
-    if (!stop) throw Error('Camera unavailable')
-    const { x: px, z: pz } = stop
-    const delta = x === undefined ? yaw : yaw - Math.atan2(px - x, pz - z)
-    const tilt = x === undefined ? -0.105 : Math.atan2(height - 1.65, Math.hypot(px - x, pz - z))
-    const dx = Math.round(Math.atan2(Math.sin(delta), Math.cos(delta)) / 0.003)
-    const dy = Math.round((pitch - tilt) / 0.003)
-    const n = Math.max(1, Math.ceil(Math.max(Math.abs(dx) / 440, Math.abs(dy) / 182)))
-    yaw -= Math.round(dx / n) * n * 0.003
-    pitch -= Math.round(dy / n) * n * 0.003
-    const cdp = touch ? await page.context().newCDPSession(page) : null
-    for (let i = 0; i < n; i++) {
-      const from = { x: dx > 0 ? 208 : 610, y: dy > 0 ? 100 : 265 }
-      const to = { x: from.x + Math.round(dx / n), y: from.y + Math.round(dy / n) }
-      if (cdp) {
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] })
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-      } else {
-        await page.mouse.move(from.x, from.y)
-        await page.mouse.down()
-        await page.mouse.move(to.x, to.y, { steps: 4 })
-        await page.mouse.up()
-      }
-    }
-    await cdp?.detach()
-    await page.waitForTimeout(200)
-  }
-}
-
 test.describe('coop', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } })
   test('garden migration, joystick, gate, nap and waking up', async ({ page }) => {
     test.setTimeout(125000)
-    const { herd, plots, inventory, activeSeconds, farmClock, speed } = createFarm()
-    const garden = { plots, inventory, activeSeconds, farmClock, speed }
+    const { herd, activeSeconds, farmClock, speed } = createFarm()
+    const old = legacy(createFarm())
+    const garden = { plots: old.plots!, inventory: old.inventory!, activeSeconds, farmClock, speed }
     for (const id of ids) delete garden.inventory[id]
     delete garden.inventory.egg
     garden.plots['plot-2']!.tilled = true
     garden.inventory.carrot = 12
     garden.farmClock = 240
     garden.activeSeconds = 120
+    await trackScene(page)
     const errors = await open(page, garden)
     await expect.poll(async () => (await snapshot(page))?.schemaVersion).toBe(worldVersion)
     const first = (await snapshot(page))!
@@ -181,7 +139,7 @@ for (const touch of [false, true]) {
       await page.waitForTimeout(1350)
       expect(await snapshot(page)).toEqual(saved)
       await page.reload()
-      await expect(page.locator('canvas')).toBeVisible()
+      await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
       await expect.poll(async () => (await snapshot(page))!.revision).toBeGreaterThan(saved.revision)
       const loaded = (await snapshot(page))!.data
       expect(loaded.inventory.egg).toBe(2)

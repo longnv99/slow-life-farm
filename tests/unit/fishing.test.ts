@@ -1,3 +1,4 @@
+import { legacy } from '../legacy'
 import { describe, expect, it, vi } from 'vitest'
 import { homePose } from '../../src/core/preview'
 import { FixedLoop } from '../../src/core/loop'
@@ -361,7 +362,7 @@ it('FISH-04 blocks farming, switching cancels, pointer loss clears charge, reloa
 })
 
 it('migrates v2 without mutation and rejects malformed journal, pending ID and tampered inventory', () => {
-  const old: Partial<Farm> = createFarm()
+  const old: Partial<Farm> = legacy(createFarm())
   delete old.storage
   delete old.money
   delete old.pendingCatch

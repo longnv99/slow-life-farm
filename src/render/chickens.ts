@@ -1,22 +1,17 @@
 import {
   BoxGeometry,
-  BufferGeometry,
-  Color,
   CylinderGeometry,
-  Euler,
-  Float32BufferAttribute,
   Group,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
-  MeshStandardMaterial,
   PlaneGeometry,
-  SphereGeometry,
   CanvasTexture,
 } from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { generator } from '../world/layout'
-import { residents, species } from '../animals/config'
+import { Parts, joint } from './parts'
+import { duck, livestock } from './livestock'
+import { paddocks, generator } from '../world/layout'
+import { pens, resident, species } from '../animals/config'
 import { inNest } from '../animals/actions'
 import type { Agent } from '../animals/ai'
 import type { FarmSession } from '../farm/session'
@@ -28,91 +23,8 @@ const plumage = [
   ['#49434a', '#252833', '#c28a5d', '#16252a'],
 ] as const
 
-// Bake painted parts into a single mesh per joint. Local +Z points toward the beak.
-class Parts {
-  pieces: BufferGeometry[] = []
-  add(
-    g: BufferGeometry,
-    color: string,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    rx = 0,
-    ry = 0,
-    rz = 0,
-  ) {
-    const paint = new Color(color)
-    const attr = g.getAttribute('position')
-    const colors = []
-    for (let i = 0; i < attr.count; i++) {
-      const light = 0.9 + 0.16 * attr.getY(i)
-      colors.push(paint.r * light, paint.g * light, paint.b * light)
-    }
-    g.setAttribute('color', new Float32BufferAttribute(colors, 3))
-    g.scale(w, h, d)
-      .applyQuaternion(new Group().quaternion.setFromEuler(new Euler(rx, ry, rz, 'YXZ')))
-      .translate(x, y, z)
-    this.pieces.push(g)
-  }
-  oval(
-    color: string,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    rx = 0,
-    ry = 0,
-    rz = 0,
-    detail = 10,
-  ) {
-    this.add(new SphereGeometry(1, detail, Math.max(5, detail / 2)), color, x, y, z, w, h, d, rx, ry, rz)
-  }
-  feather(
-    color: string,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    len: number,
-    rx: number,
-    ry: number,
-    rz = 0,
-  ) {
-    const g = new SphereGeometry(1, 10, 8)
-    const p = g.getAttribute('position')
-    for (let i = 0; i < p.count; i++) {
-      const v = p.getY(i)
-      p.setXYZ(i, p.getX(i) * (1 - 0.28 * v), v, p.getZ(i) - v * v * 0.96)
-    }
-    g.computeVertexNormals()
-    this.add(g, color, x, y, z, w, len, 0.014, rx, ry, rz)
-  }
-  finish(parent: Group) {
-    const mesh = new Mesh(
-      mergeGeometries(this.pieces),
-      new MeshStandardMaterial({ vertexColors: true, roughness: 0.79 }),
-    )
-    mesh.receiveShadow = true
-    parent.add(mesh)
-    this.pieces = []
-    return mesh
-  }
-}
-
-function joint(parent: Group, x = 0, y = 0, z = 0) {
-  const g = new Group()
-  parent.add(g)
-  g.position.set(x, y, z)
-  return g
-}
-
 function chicken(group: Group, i: number, shadow: Mesh) {
-  const [base, shade, collar, tip] = plumage[i]!
+  const [base, shade, collar, tip] = plumage[i % plumage.length]!
   const red = '#c82a26',
     gold = '#e5942c'
   const p = new Parts()
@@ -327,7 +239,7 @@ export function chickens() {
   )
   shadow.rotation.x = -Math.PI / 2
   shadow.position.y = 0.016
-  const hens = residents.map((_, i) => chicken(group, i, shadow.clone()))
+  const actors = new Map<string, { root: Group; animate: ReturnType<typeof chicken> }>()
   const p = new Parts()
   const gate = joint(group, 23, 0, 4.5)
   for (const s of [-1, 1]) {
@@ -358,13 +270,13 @@ export function chickens() {
   for (let j = 0; j < 16; j++)
     p.oval('#a0dcdc', rand() * 2 - 1, 0.021, rand() * 0.74 - 0.37, 0.04 + rand() * 0.06, 0.003, 0.009)
   const water = p.finish(group)
-  const nests = [-1, 1].map((s) =>
-    Array.from({ length: 4 }, (_, j) => {
+  const nests = [-1, 1, 0].map((s) =>
+    Array.from({ length: 6 }, (_, j) => {
       p.oval(
-        j % 2 ? '#ffebbc' : '#fff4da',
-        25 + 1.9 * s + ((j % 2) - 0.5) * 0.18,
-        1.2,
-        12.83 + Math.floor(j / 2) * 0.18,
+        !s ? '#cce7da' : j % 2 ? '#ffebbc' : '#fff4da',
+        (s ? 25 + 1.9 * s : 33.4) + ((j % 2) - 0.5) * 0.18,
+        s ? 1.2 : 0.85,
+        (s ? 12.83 : 13.23) + Math.floor(j / 2) * 0.18,
         0.076,
         0.109,
         0.076,
@@ -376,28 +288,71 @@ export function chickens() {
       return p.finish(group)
     }),
   )
+  const bins = pens.map((k) => {
+    const x = paddocks[k],
+      z = k === 'duck' ? 9 : 25
+    const h = k === 'duck' ? 0.156 : k === 'cow' ? 0.48 : 0.31
+    p.add(new BoxGeometry(), '#468d92', x + 2.17, h, z, 2.69, 0.065, 0.77)
+    for (let i = 0; i < 28; i++)
+      p.oval('#a2dad2', x + 0.92 + rand() * 2.45, h + 0.035, z + rand() * 0.6 - 0.3, 0.075, 0.004, 0.009)
+    const drink = p.finish(group)
+    p.add(new BoxGeometry(), '#c99b42', x - 2.17, h, z, 2.69, 0.065, 0.77)
+    for (let i = 0; i < 280; i++)
+      p.add(
+        new BoxGeometry(),
+        i % 3 ? '#e3b74f' : '#8a963d',
+        x - 3.36 + rand() * 2.38,
+        h + 0.07 * rand(),
+        z + rand() * 0.54 - 0.27,
+        0.03,
+        0.027,
+        k === 'duck' ? 0.031 : 0.264,
+        0,
+        rand() * 6,
+      )
+    return { k, drink, food: p.finish(group) }
+  })
   let last = 0
   function update(session: FarmSession, eye: { x: number; z: number; yaw: number }, sound: FarmAudio) {
     const { herd } = session.farm
     const dt = Math.max(0, session.time - last)
     last = session.time
-    group.visible = Math.hypot(eye.x - 25, eye.z - 8) < 39
-    if (!group.visible) return
+    for (const { k, drink, food } of bins) {
+      drink.visible = !!herd.pens[k].water
+      food.visible = !!herd.pens[k].food
+    }
     gate.position.x = MathUtils.damp(gate.position.x, herd.open ? 23 : 25, 10, dt)
     grain.visible = !!herd.food
     water.visible = !!herd.water
-    grain.position.set(22, 0.11 + herd.food * 0.026, 7)
-    water.position.set(28, 0.11 + herd.water * 0.026, 7)
+    grain.position.set(22, 0.11 + Math.min(herd.food, 3) * 0.026, 7)
+    water.position.set(28, 0.11 + Math.min(herd.water, 3) * 0.026, 7)
     for (const [i, nest] of nests.entries()) {
-      const count = inNest(herd, i ? 'nest1' : 'nest-1')
+      const count = inNest(herd, i === 2 ? 'nest-duck' : i ? 'nest1' : 'nest-1')
       nest.forEach((egg, j) => (egg.visible = j < count))
     }
+    // A failed purchase can revert the just-added animal before the next update.
+    for (const [id, actor] of actors) if (!herd.animals.some((a) => a.id === id)) actor.root.visible = false
     for (const [i, a] of session.agents.entries()) {
       const x = a.x - eye.x,
         z = a.z - eye.z,
         d = Math.hypot(x, z)
       const volume = dt ? Math.max(0, 1 - d / 10) ** 2 : 0
-      hens[i]!(
+      const r = resident(herd.animals[i]!.id)
+      let actor = actors.get(r.id)
+      if (!actor) {
+        const root = joint(group)
+        const animate =
+          r.species === 'chicken'
+            ? chicken(root, r.slot, shadow.clone())
+            : r.species === 'duck'
+              ? duck(root, r, shadow.clone())
+              : livestock(root, r, shadow.clone())
+        actor = { root, animate }
+        actors.set(r.id, actor)
+      }
+      actor.root.visible = d < 39
+      if (!actor.root.visible) continue
+      actor.animate(
         a,
         session.time,
         dt,

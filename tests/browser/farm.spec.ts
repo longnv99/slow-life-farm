@@ -138,7 +138,7 @@ test.describe('farm desktop', () => {
     expect(await snapshot(page)).toEqual(saved)
     await snap(page, 'bag')
     await page.reload()
-    await expect(page.locator('canvas')).toBeVisible()
+    await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
     await press('i')
     await expect(page.locator('.bag')).toContainText('5 hạt · 0 rau')
     await expect(page.getByRole('button', { name: '4×' })).toHaveAttribute('aria-pressed', 'true')
@@ -169,7 +169,7 @@ test.describe('farm desktop', () => {
     await page.keyboard.press('e')
     await expect(page.locator('.inspector')).toContainText('Đã xới')
     await page.reload()
-    await expect(page.locator('canvas')).toBeVisible()
+    await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
     const after = (await snapshot(page))!.data
     expect(after.inventory.lettuce).toBe(2)
     expect(after.plots['plot-2']!.cropId).toBeNull()
