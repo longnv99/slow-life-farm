@@ -166,3 +166,9 @@ Hình ảnh có thể kết thúc sớm khi rê nhanh. Dữ liệu đã áp dụ
 ### D74 · Tiếp xúc khi chăm đàn
 
 Ngày 16/12/2026, [PB-05A](evidence/06B/PB-05A/README.md) giữ D40 và D70. Chăm và nhặt trứng giữ tick áp dụng cũ. Khi thu sữa hoặc len, khóa ID và lứa, đứng tại chỗ, xoay sườn để người chơi thấy tay. Nhả trước ngưỡng, mất đích hoặc đổi lứa hủy lượt thu. Tay, chổi, mực máng và âm lấy thời gian active. Hình ảnh trong lúc giữ chỉ mô tả tiến độ. HUD chờ ghi túi thành công. Không lưu cử chỉ, thay đồng hồ hoặc thêm vật phẩm bắt buộc. Việc duyệt tiếp xúc trên thiết bị thật vẫn mở.
+
+### D75 · Kiểm thử toàn dự án V2
+
+Ngày 16/12/2026, theo yêu cầu chủ dự án, mở rộng D71 cho mọi nhiệm vụ hiện tại và tương lai. [Chiến lược](TEST_STRATEGY.md) tách T2 Fast, Standard, Extended theo đường bị ảnh hưởng và [P0–P3](PERFORMANCE_BUDGET.md) theo rủi ro hiệu năng. Giữ bốn điều kiện T3, sàn save, giao dịch, câu, đồng hồ và toàn bộ AC. P3 chỉ dành cho nghiệm thu hiệu năng toàn diện 11, release, thay kiến trúc render lớn hoặc chủ dự án yêu cầu. Báo mức, phạm vi, lý do và thời gian dự kiến trước khi chạy. Không cắt ca để đạt mục tiêu thời gian.
+
+Thay ngưỡng điều tra trong phát triển và quy tắc đo ba lượt đại trà bằng giao thức P tương ứng. Dùng lại một mẫu E2E cùng điều kiện, tách video, đo từng tuyến một worker. Ghi riêng vấn đề đã có và regression mới. Giữ nguyên gate cuối, máy đích, người chơi, thứ tự phase và các issue chưa xác minh. Xem [kiểm toán và giới hạn](evidence/testing/v2.md). Không mở PB-05B.

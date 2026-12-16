@@ -5,6 +5,9 @@ import { browserFilter, modules, selectTests } from './test-strategy.mjs'
 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { assess, compatible, validateSamples } from './test-performance.mjs'
+import { changedLines, estimate } from './test-history.mjs'
+import { digest } from './test-runtime.mjs'
 import { impact } from './test-impact.mjs'
 import { environmentInputs, exclusive, receipts, verifyCases, workers } from './test-runtime.mjs'
 import { spawnSync } from 'node:child_process'
@@ -119,7 +122,7 @@ test('PB-03 shares object guards with targeting, locomotion, AI, camera, hands, 
 
 test('PA-04 rig changes exercise grip, farm actions and the existing rod', () => {
   for (const path of ['src/render/hands.ts', 'src/render/handModel.ts', 'src/render/fishingRig.ts', 'src/render/hoeRig.ts', 'src/render/wateringRig.ts', 'src/render/harvestBasket.ts', 'tests/garden-actions.mjs', 'tests/hands.mjs', 'tests/hand-cost.mjs']) {
-    const result = plan([path])
+    const result = plan([path], { scope: ['hands'] })
     assert.equal(result.tier, 'T2')
     for (const name of ['hands', 'camera', 'movement', 'farm', 'fishing']) includes(result, name)
     assert.equal(plan([path, 'src/render/Lake.tsx']).tier, 'T2')
@@ -269,4 +272,106 @@ test('cache ignores invocation IDs but includes test, browser and build environm
   for (const key of Object.keys(env)) {
     assert.notDeepEqual(environmentInputs({ ...env, [key]: 'new' }), inputs)
   }
+})
+
+test('independent functional and performance tiers, explicit floors and route selection', () => {
+  for (const [files, options, tier, perf] of [
+    [['README.md'], {}, 'T0','P0'],
+    [['src/fishing/journal.ts'], { task:'fix' }, 'T1','P0'],
+    [['src/render/hoeRig.ts'], {}, 'T2 Fast','P1'],
+    [['src/render/nature.ts'], { task:'sub-phase' }, 'T2 Fast','P1'],
+    [['src/ui/inventory.css'], {}, 'T2 Fast','P1'],
+    [['scripts/test-policy.mjs'], {}, 'T2 Standard','P0'],
+    [['src/core/camera.ts'], { perf:'P0' }, 'T2 Standard','P2'],
+    [['src/animals/ai.ts','src/render/Lake.tsx'], {}, 'T2 Extended','P2'],
+    [['src/farm/session.ts'], {}, 'T2 Extended','P0'],
+    [['src/render/Lake.tsx'], { task:'architecture' }, 'T3','P1'],
+    [['README.md'], { tier:'T3' }, 'T3','P0'],
+    [['README.md'], { task:'release' }, 'T3','P3'],
+    [['README.md'], { task:'render-architecture' }, 'T3','P3'],
+    [[], { task:'phase11', scope:['infra'] }, 'T2 Standard','P3'],
+  ]) {
+    const result = plan(files, options)
+    assert.equal(result.functional, tier, String(files))
+    assert.equal(result.performance.tier, perf, String(files))
+  }
+  assert.throws(() => plan([], { perf: 'P9' }))
+  assert.throws(() => plan([], { route: 'missing' }))
+})
+
+test('tool leaf, shared grip, view and directly modified specs have distinct paths', () => {
+  for (const file of ['hoeRig','wateringRig','gardenRig','harvestBasket']) {
+    const local = plan(['src/render/' + file + '.ts'])
+    for (const name of ['hands','gardening','target','contact']) includes(local,name)
+    checkUnits(local,[...core,'hands','contact','gardening'])
+    assert.equal(local.performance.route, 'garden')
+    const pattern = new RegExp(browserFilter(local)[1])
+    for (const title of ['farm.spec.ts touch tools','farm.spec.ts 1366x768 guards',
+      'fishing.spec.ts FISH-05','inventory.spec.ts SAVE-01','depth.spec.ts full garden']) assert.match(title,pattern)
+    for (const title of ['animals.spec.ts chicken care','fishing.spec.ts G05',
+      'inventory.spec.ts LIFE-01','depth.spec.ts duck eggs']) assert.doesNotMatch(title,pattern)
+  }
+  const rod = plan(['src/render/fishingRig.ts'])
+  includes(rod,'hands')
+  includes(rod,'fishing')
+  assert.equal(rod.performance.route,'dock')
+  const mixed = plan(['src/render/fishingRig.ts','tests/browser/animals.spec.ts'])
+  includes(mixed,'animals')
+  assert.ok(!mixed.exclude.length)
+  const landscape = plan(['src/render/nature.ts'], { catalog: ['tests/browser/depth.spec.ts'] })
+  assert.deepEqual(landscape.browser,['tests/browser/loading.spec.ts','tests/browser/scene.spec.ts'])
+})
+
+test('only known indirect cases may be pruned, direct, helper, closure and timing changes retain coverage', () => {
+  const file = 'src/world/interaction.ts'
+  const patches = changedLines('diff --git a/'+file+' b/'+file+'\n+++ b/'+file+'\n-this.row = null\n+delete this.row')
+  assert.equal(patches[file].length,2)
+  const narrow = plan([file], { patches })
+  const skip = new RegExp(browserFilter(narrow)[3])
+  assert.match('chromium farm.spec.ts live farm touch lettuce from bare ground',skip)
+  assert.doesNotMatch('chromium farm.spec.ts unregistered scenario',skip)
+  for (const opt of [{task:'phase'}, {scope:['save']}, {helpers:['tests/browser/support.ts']},
+    {patches:{[file]:['this.farmClock = 8']}}, {patches:{}}])
+    assert.deepEqual(plan([file], {patches,...opt}).exclude,[])
+  assert.ok(!plan([file,'tests/browser/farm.spec.ts'],{patches}).exclude.some(([spec])=>spec==='farm'))
+  assert.equal(estimate(narrow,[{ title:'chromium farm.spec.ts live farm touch lettuce from bare ground',seconds:114 },
+    { title:'chromium inventory.spec.ts SAVE-01',seconds:6 }]).serialBrowserSeconds,6)
+})
+
+test('type-only imports are erased while executable dependencies survive', () => {
+  const paths = ['src/x.ts','tests/browser/types.spec.ts','tests/browser/run.spec.ts']
+  const data = impact([paths[0]], paths, path => path === paths[0] ? '' :
+    path === paths[1] ? "import type { X } from '../../src/x'" : "import '../../src/x'")
+  assert.deepEqual(data.related,[paths[2]])
+})
+
+test('performance integrity, conditions, expiration and investigation boundaries', () => {
+  const m = { route:'dock',gpu:'iris',browser:'chromium',width:1366,height:768,dpr:1,
+    duration:30000,ms:30000,mean:100,fps:100,p95:10,p99:10,maxFrameMs:10,medianDraws:50,
+    maxDraws:100,longFrames100ms:0,longFrames50ms:0,frames:3000,deltas:Array(3000).fill(10) }
+  const samples = [m]
+  const spec = { runs:1, seconds:30, route:'dock' }
+  validateSamples(samples,spec)
+  for (const change of [{ms:10000},{gpu:null},{p99:null},{dpr:2},{route:'garden'},{frames:1}])
+    assert.throws(()=>validateSamples([{...m,...change}],spec))
+  assert.throws(()=>validateSamples(samples,{...spec,runs:3,seconds:60}))
+  const record = { key:'k',status:'measured',time:100,samples,digest:digest([],samples) }
+  assert.ok(compatible(record,'k',101))
+  for (const [key,time] of [['k',99],['k',86400100],['changed',101]]) assert.ok(!compatible(record,key,time))
+  assert.ok(!compatible({...record,samples:[]},'k',101))
+  const check = changes => assess(samples,[{...m,...changes}])
+  assert.equal(check({mean:96,maxDraws:109}).warnings.length,0)
+  assert.equal(check({mean:95,maxDraws:110}).warnings.length,2)
+  assert.equal(check({mean:90,maxDraws:120}).warnings.length,2)
+  assert.equal(check({mean:89,maxDraws:121}).flags.length,2)
+  assert.equal(check({longFrames100ms:1}).warnings.length,1)
+  assert.equal(check({longFrames100ms:2,p99:11}).flags.length,2)
+  assert.match(check({gpu:'other'}).comparison,/UNVERIFIED/)
+})
+
+test('load limits parallelism when telemetry is unavailable, busy or short on memory', () => {
+  const gb = 2 ** 30
+  for (const load of [{cpu:90,gpu:0},{cpu:10,gpu:70},{cpu:10,gpu:null}])
+    assert.equal(workers(8,16*gb,4*gb,load),1)
+  assert.equal(workers(8,16*gb,4*gb,{cpu:15,gpu:10}),2)
 })

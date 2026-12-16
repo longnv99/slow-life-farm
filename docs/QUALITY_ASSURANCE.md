@@ -18,6 +18,9 @@
 
 ## Lệnh và phạm vi
 
+- [D75](DECISIONS.md) bổ sung D71. Trước khi chạy báo T và P độc lập, phạm vi, lý do, ước lượng nếu có. T2 Fast tập trung hành vi cục bộ, Standard cho bước vừa, Extended cho liên thông. Không áp trần số ca. P0 bỏ benchmark nếu không ảnh hưởng chi phí runtime. P1–P3 theo [giao thức đo](PERFORMANCE_BUDGET.md). Báo rõ lý do trước T3 hoặc P3. Ghi thời gian thực, build, ca chạy mới, tái dùng, nguồn đo và phần chưa kiểm.
+- Dùng lại bằng chứng khi cùng nội dung, đầu vào, thiết bị, nhiệm vụ và AC. Lượt E2E chỉ thay đúng một lượt đo khi khớp tuyến, fixture, thời lượng, môi trường, chỉ số và cách ly. Không lấy clip, profiler hoặc mẫu ngắn thay phép đo chuẩn. Giữ đủ ảnh, clip, trace, playtest và phê duyệt. Kết quả chức năng không đóng lỗi hiệu năng.
+
 - Ghi `git status --short --branch`, `git rev-parse --short HEAD`, Node/npm, task, scope, base, AC và ID liên quan. Áp dụng [TEST_STRATEGY](TEST_STRATEGY.md) trước mỗi lần bàn giao. Baseline tập trung vào rủi ro đã biết, phép đo trước/sau và lỗi cần tái hiện. Khi debug chạy lại ca đang sửa, giữ log đầu.
 - Xem `npm run test:plan`, đối chiếu AC, ID và luồng phụ thuộc rồi chạy `npm run test:changed` cùng cờ. T0 kiểm tĩnh, T1 tập trung, T2 có kiểm bộ chọn, typecheck, lint, unit liên quan, build, Chromium, save, câu và farm clock. Bước con và đóng phase dùng T2 theo ảnh hưởng. Khi đóng phase/milestone phải có `--base` từ trước bước đầu, bao gồm các bước con. Bổ sung scope hoặc chạy ca riêng nếu AC còn thiếu.
 - Báo lý do trước T3. Chỉ chạy khi kiến trúc lõi rủi ro cao, chưa xác định đủ ảnh hưởng, chuẩn bị phát hành chính thức hoặc người dùng yêu cầu. T3 chạy mới mọi project đã cấu hình. Chrome/Edge chỉ lọc 1366×768 hoặc desktop movement. Không suy rộng thành toàn bộ Chromium trên hai browser này.

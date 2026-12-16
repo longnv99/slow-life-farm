@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
+import { sample } from '../performance/sample'
 import { expanded } from '../fullFarm'
 import { open, snapshot, trackScene, walk, measureScene, controls } from './support'
 import { act, advance, createFarm, stage, validFarm } from '../../src/farm/farm'
@@ -56,7 +57,10 @@ async function profile(page: Page, name: string, browser: string) {
   const cdp = await page.context().newCDPSession(page)
   await page.waitForTimeout(3000)
   const before = await cdp.send('Runtime.getHeapUsage')
-  const result = await measureScene(page, duration)
+  const route = name === 'garden' ? 'full-garden' : name
+  const result = process.env.FARM_ROUTE === route
+    ? await sample(page, route, browser)
+    : await measureScene(page, duration)
   const after = await cdp.send('Runtime.getHeapUsage')
   await cdp.detach()
   expect(result.medianDraws).toBeGreaterThan(0)

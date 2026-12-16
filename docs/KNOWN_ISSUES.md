@@ -19,6 +19,10 @@
 
 ## Hạ tầng kiểm thử · 16/12/2026
 
+- **Bổ sung PB04-02, giữ OPEN.** [Thử bộ đo 30 s](evidence/testing/v2.md) trên cùng runtime `51ae466` có bốn khung >100 ms khi bắt đầu xới, gieo và tưới ô 02, đỉnh 366,7 ms. Tách tải nền và chi phí lần đầu trước khi so bản game khác. Khi kiểm lại dùng P2 cùng tuyến và cùng điều kiện, đối chiếu sự kiện input, shader và ghi. Chưa xác nhận nguyên nhân hoặc regression mới.
+
+- **V2 · Giới hạn xác minh.** [Replay PB-02–04](evidence/testing/v2.md) dùng tên ca và thời gian làm tròn trong log cũ. Chưa đo tăng tốc trên các build đó. Bộ chọn không tự chứng minh tương đương nghiệp vụ, máy đích hoặc điều kiện nhiệt. Kiểm tra `exclude`, AC và tuyến trước khi chạy. Thiếu telemetry GPU thì mặc định một worker. Mẫu rAF và heap hai đầu không thay latency, profiler hay kiểm leak dài hạn.
+
 - [D71](DECISIONS.md) áp dụng toàn dự án. Đồ thị import không tự suy ra mọi quan hệ DOM, shader, storage, đường dẫn tính động hay thay đổi thiết bị. Phải review mapping và AC, chọn `--task unknown` nếu không khoanh đủ. Dùng `--fresh` khi đổi driver hoặc môi trường ngoài khóa cache.
 - Benchmark chỉ bao gồm nhóm ca mẫu Chromium trên một máy. Chưa đo thời gian T3 mới và tải dài hạn hai worker trên các máy khác. Giữ nguyên các issue trải nghiệm phía dưới. 06A và 06B vẫn PARTIAL.
 

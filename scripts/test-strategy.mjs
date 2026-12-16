@@ -1,3 +1,5 @@
+import { caseExclusions, functional, performancePlan } from './test-policy.mjs'
+
 // Browser journeys exercise the built game through the DOM. Imports alone miss
 // dependencies such as a catch becoming inventory and surviving a reload.
 // [minimum tier, direct unit suites, direct browser specs, dependent journeys]
@@ -21,10 +23,20 @@ export const modules = {
   clock:     [2, 'loop farm-session movement', 'movement', 'farm animals depth fishing controls camera contact'],
   session:   [2, 'farm-session contact', 'farm inventory', 'animals depth fishing contact target hands controls fixtures'],
   shell:     [2, 'input controls camera', 'scene loading', 'controls camera inventory movement target contact hands farm fishing animals depth fixtures'],
+  depth:     [2, 'expansion', 'depth', ''],
+  gardenTool:[2, 'hands gardening contact', 'hands gardening contact target', ''],
+  rod:       [2, 'hands fishing', 'hands fishing', ''],
+  landscape: [2, 'world', 'scene', ''],
+  bagView:   [2, 'inventory', 'inventory', 'scene'],
   architecture: [3],
 }
 
 const rules = [
+  [/^src\/render\/(gardenRig|wateringRig|hoeRig|harvestBasket)\.ts$/, 'gardenTool'],
+  [/^src\/render\/fishingRig\.ts$/, 'rod'],
+  [/^src\/render\/(nature|sky|shore)\.ts$/, 'landscape'],
+  [/^src\/ui\/inventory\.css$/, 'bagView'],
+  [/^tests\/performance\/(route|playwright.config|sample)\.ts$/, 'infra'],
   [/^src\/(config\.ts|main\.tsx|render\/Lake\.tsx|ui\/App\.tsx)$/, 'shell'],
   [/^src\/farm\/session\.ts$/, 'session'],
   [/^src\/persistence\/(save|world)\.ts$/, 'save'],
@@ -47,40 +59,46 @@ const rules = [
   [/^tests\/(hands|garden-actions|hand-cost)\.mjs$/, 'hands'],
   [/^tests\/controls\.mjs$/, 'input'],
   [/^tests\/(loading(-profile)?|capture)\.mjs$/, 'loading'],
-  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter)\.mjs)$/, 'infra'],
+  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter|policy|performance|history)\.mjs)$/, 'infra'],
 ]
 
-const tasks = { auto: 0, fix: 1, 'sub-phase': 2, phase: 2, milestone: 2, release: 3, architecture: 3, unknown: 3 }
+const tasks = { auto: 0, fix: 1, 'sub-phase': 2, phase: 2, milestone: 2, release: 3, architecture: 3, unknown: 3, 'render-architecture': 3, phase11: 2 }
 const words = value => value.split(' ').filter(Boolean)
 const sorted = set => [...set].sort()
 
 // Keep cross-domain checks small unless the entire spec is already in scope.
 const probes = [
   ['fishing', 'FISH-05'],
+  ['farm', 'ripe crops', ['gardenTool']],
+  ['depth', 'full garden', ['gardenTool']],
   ['inventory', 'SAVE-01'],
   ['inventory', 'LIFE-01', ['world', 'input', 'movement']],
-  ['farm', 'touch tools', ['input', 'movement']],
-  ['farm', '1366x768 guards', ['input', 'movement']],
+  ['farm', 'touch tools', ['input', 'movement', 'gardenTool']],
+  ['farm', '1366x768 guards', ['input', 'movement', 'gardenTool']],
   ['depth', 'interrupt and hold', ['input', 'movement']],
 ]
 
-export function browserFilter({ browser, smoke }) {
+export function browserFilter({ browser, smoke, exclude = [] }) {
   if (browser === 'all') return []
   const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('/', '[/\\\\]')
   const patterns = browser.map(path => escape(path.slice('tests/browser/'.length)) + ' ')
   for (const [spec, title] of smoke) patterns.push(escape(spec + '.spec.ts') + ' .*' + escape(title))
-  return ['--grep', '(^| )(' + patterns.join('|') + ')']
+  const args = ['--grep', '(^| )(' + patterns.join('|') + ')']
+  if (exclude.length) args.push('--grep-invert', '(^| )(' + exclude.map(([spec, title]) =>
+    escape(spec + '.spec.ts') + ' .*' + escape(title)).join('|') + ')')
+  return args
 }
 
 export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', packageRisk = true,
-  related = [], helpers = [], catalog = [] }) {
+  related = [], helpers = [], catalog = [], patches, perf, route }) {
+  const performance = performancePlan({ files, scope, task, perf, route, patches })
   if (!Object.hasOwn(tasks, task) || !/^T[0-3]$/.test(tier)) throw Error('Invalid --task or --tier')
   let level = Math.max(tasks[task], Number(tier[1]))
   const reasons = ['task=' + task + ', minimum=' + tier]
   const fullReasons = []
   if (tier === 'T3') fullReasons.push('explicit full regression request')
   if (task === 'release') fullReasons.push('official release preparation')
-  if (task === 'architecture') fullReasons.push('high-risk core architecture change')
+  if (task === 'architecture' || task === 'render-architecture') fullReasons.push('high-risk core architecture change')
   if (task === 'unknown') fullReasons.push('impact cannot be bounded')
   const affected = new Set()
   const unit = new Set()
@@ -123,7 +141,7 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
     level = 2
     reasons.push('Multiple modules -> T2')
   }
-  if (level === 3) return { tier: 'T3', reasons, fullReasons, unit: 'all', browser: 'all', projects: ['chromium', 'chrome', 'edge'] }
+  if (level === 3) return { tier: 'T3', performance, ...functional('T3', affected, task, browser), reasons, fullReasons, unit: 'all', browser: 'all', projects: ['chromium', 'chrome', 'edge'] }
   for (const file of related) {
     const target = file.startsWith('tests/unit/') ? unit : browser
     if (!target.has(file)) reasons.push('import chain -> ' + file)
@@ -149,6 +167,7 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
   if (level === 2) {
     for (const name of ['save', 'farm-session', 'farm', 'loop', 'fishing']) unit.add('tests/unit/' + name + '.test.ts')
     browser.add('tests/browser/loading.spec.ts')
+
   }
   // DOM-only suites cannot be inferred from imports. Keep new suites in scope
   // until their domain is registered, including nested suites.
@@ -169,7 +188,8 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       (!consumers || consumers.some(name => affected.has(name))))
     .map(([spec, title]) => [spec, title]) : []
   return {
-    tier: 'T' + level, reasons, smoke,
+    tier: 'T' + level, ...functional('T' + level, affected, task, browser), performance, reasons, smoke,
+    exclude: caseExclusions({ files, patches, task, scope, helpers }, browser, affected),
     unit: sorted(unit),
     browser: sorted(browser), projects: browser.size ? ['chromium'] : [],
   }

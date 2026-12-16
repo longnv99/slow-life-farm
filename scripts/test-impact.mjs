@@ -17,11 +17,20 @@ export function impact(files, paths = [...tree('src'), ...tree('tests')],
   const catalog = paths.filter(path => suite.test(path))
   const changed = files.filter(path => /^(src|tests)\/.*\.tsx?$/.test(path) && !suite.test(path))
   if (!changed.length) return { catalog }
-  const { preProcessFile } = createRequire(import.meta.url)('typescript')
+  const { preProcessFile, createSourceFile, ScriptTarget, isImportDeclaration, isExportDeclaration } = createRequire(import.meta.url)('typescript')
   const available = new Set([...paths, ...changed])
   const consumers = new Map()
   for (const path of paths.filter(path => /\.tsx?$/.test(path))) {
-    for (const { fileName } of preProcessFile(read(path)).importedFiles) {
+    const source = read(path)
+    const imports = preProcessFile(source).importedFiles
+    if (!imports.length) continue
+    const ast = createSourceFile(path, source, ScriptTarget.Latest)
+    const erased = ast.statements.filter(s => (isImportDeclaration(s) && s.importClause?.isTypeOnly) ||
+      (isExportDeclaration(s) && s.isTypeOnly))
+    for (const { fileName, pos } of imports) {
+      // Only erase explicit type-only declarations. Keep executable imports,
+      // side effects, barrels, dynamic imports and all ambiguous references.
+      if (erased.some(s => pos >= s.getStart(ast) && pos < s.end)) continue
       if (!fileName.startsWith('.')) continue
       const base = posix.join(posix.dirname(path), fileName).replace(/\.jsx?$/, '')
       const from = ['', '.ts', '.tsx', '/index.ts', '/index.tsx']

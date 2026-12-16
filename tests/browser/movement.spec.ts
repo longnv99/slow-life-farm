@@ -58,7 +58,8 @@ for (const touch of [false, true]) {
       }
       await cdp.detach()
       await button('Tiếp tục').click()
-      await page.waitForTimeout(100)
+      await expect(page.getByRole('dialog')).toBeHidden()
+      await expect(page.locator('footer')).toBeVisible()
       const resumed = await eye(page)
       await page.waitForTimeout(500)
       expect(await eye(page)).toEqual(resumed)

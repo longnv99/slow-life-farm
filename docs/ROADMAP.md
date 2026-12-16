@@ -64,4 +64,4 @@ Mỗi bước yêu cầu bước ngay trước trong cột “Sau”. 09.9, 10.5
 | [11.4](../phases/11.4-quality.md) | Adaptive Graphics Quality | 11.3 | PF-04 | Tự điều chỉnh theo khả năng thực và cho phép chọn tay. |
 | [11.5](../phases/11.5-regression.md) | Regression, Stress & Stability Testing | 11.4 | PF-05 | Xác nhận bản ứng viên trước phát hành. |
 
-Hiệu năng theo dõi từ 06A, không chờ 11. Lỗi nền phải tái hiện và phân loại trước khi đo mức cải thiện. Giữ điều kiện [QA](QUALITY_ASSURANCE.md) và [ngân sách](PERFORMANCE_BUDGET.md) trong mọi bước.
+Hiệu năng theo dõi từ 06A theo D75, không chờ 11. Chọn T và P độc lập cho từng bước. Lỗi nền phải tái hiện và phân loại trước khi đo mức cải thiện. Giữ điều kiện [QA](QUALITY_ASSURANCE.md) và [ngân sách](PERFORMANCE_BUDGET.md) trong mọi bước.

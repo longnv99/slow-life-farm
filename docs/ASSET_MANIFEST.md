@@ -14,6 +14,8 @@
 
 ## Hạ tầng kiểm thử · 16/12/2026
 
+[V2 / D75](evidence/testing/v2.md) bổ sung bộ chọn, tuyến đo Playwright và thống kê từ log nội bộ. Dữ liệu thô mới nằm trong test-results, không phát hành cùng game. Không thêm asset, gói phụ thuộc hoặc thay đổi license.
+
 [D71](DECISIONS.md) chỉ thay công cụ và kiểm thử. Không thêm asset game, dependency hoặc license. Log thô, ảnh, cache và fixture sinh khi chạy nằm cục bộ trong test-results. Bảng thời gian tổng hợp tại docs/evidence/testing do dự án tự đo, chỉ phục vụ QA. Giữ nguyên [bằng chứng PB-02](evidence/06B/PB-02/README.md).
 
 ## 06B · PB-02 · 16/12/2026

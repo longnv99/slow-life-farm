@@ -14,6 +14,8 @@
 
 ## Nghiệm thu
 
+Chuẩn bị phát hành chính thức dùng `--task release` theo [D75](../docs/DECISIONS.md), báo trước T3 và P3. Đối chiếu cùng artifact với gate 11, lưu bằng chứng stress, ổn định dài hạn và thiết bị theo [Budget](../docs/PERFORMANCE_BUDGET.md). Giữ quyền deploy riêng.
+
 - **AC** — REL-01–04 theo [ma trận](../docs/ACCEPTANCE.md), không blocker nghiêm trọng. REL-04 có điều kiện, chỉ ghi URL đã truy cập và kiểm sau deploy được phép. Nếu chưa deploy ghi rõ chưa triển khai và không tuyên bố live.
 - **Kiểm thử** — [QA chung](../docs/QUALITY_ASSURANCE.md), preview sạch, Continue, New hủy, import, thu, câu, bán, reload, lỗi mạng, máy thật. Lặp smoke tại URL khi có phép.
 - **Bàn giao** — Artifact, hash, release notes, notice/credits, hướng dẫn backup/rollback, log và handover. **Ngoài phạm vi** — Domain, dịch vụ trả phí, thay đổi sản phẩm hay xuất bản chưa duyệt.

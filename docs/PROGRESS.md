@@ -19,6 +19,15 @@
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
+## Hạ tầng kiểm thử và hiệu năng V2 · 16/12/2026
+
+**DONE trong phạm vi hạ tầng V2.** Nhiệm vụ độc lập trên main sạch tại `51ae466`, Node 22.14.0, npm 11.6.4. [D75](DECISIONS.md) mở rộng D71. [Kiểm toán, mốc thực và ước lượng](evidence/testing/v2.md) bằng `node scripts/test-history.mjs` trên PB-02–04. Không đổi runtime, save v5, dependency, asset hoặc trạng thái 06A/06B. Dừng trước PB-05B.
+
+- Trước sửa `npm.cmd run test:plan -- --task sub-phase --base 51ae466 --scope infra` chọn T2. Sau sửa T2 Standard/P0, máy báo 0,6 GiB RAM trống, CPU 82%, chưa đọc được tải GPU. Chọn 1 worker. `--list` thu 14 ca có 2 độc quyền, config performance riêng thu một bài đo.
+- `npm.cmd run test:plan` rồi `npm.cmd run test:changed` cùng cờ `-- --task sub-phase --base 51ae466 --scope infra --workers 1`. Lượt đầu exit 0, 555,28 s, `test-results/run-U2VTZo`. Static, 28/28 selector, typecheck, lint, 58/58 unit và build Lake-B_MUR4SP qua. Vite vẫn cảnh báo chunk trên 500 kB. Chromium 160.0.8195.19 qua mới 12/12 chức năng trong nhóm 324,6 s và 2/2 độc quyền trong nhóm 123,2 s, không skip, không retry. Ước lượng cũ 328 s chỉ tính ca browser, lần này máy chịu tải cao hơn.
+- Gate hạ tầng gồm phân loại T/P, đường trực tiếp và gián tiếp, lọc theo ca, cache, load, collection, SAVE-01, FISH-05, giao dịch, farm clock và bộ thu số đo. [Mẫu P1 thử riêng](evidence/testing/v2.md) qua kiểm giao thức, exit 0 trong 54,2 s, bốn khung trên 100 ms. Giữ PB04-02 mở. Chưa chạy lại T3, P2/P3, stress, leak, soak hoặc máy đích. Không thay kết luận các issue đang mở.
+- Kiểm lại cùng lệnh sau tài liệu, exit 0 trong 9,50 s. Kiểm tĩnh và collection mới, tái dùng selector, typecheck, lint, 5 tệp unit, build và 14 PASS Chromium từ `run-U2VTZo`, không chạy lại ca browser. Kiểm filter bằng Playwright `--list` với hai tình huống đại diện, cuốc 24 ca T2 Fast/P1 và tương tác 56 ca T2 Standard/P1. Chỉ xác nhận danh sách và smoke, chưa chạy hai bộ gameplay này. Không có blocker hạ tầng. Chờ giao việc mới.
+
 ## 06B · PB-05A · 16/12/2026
 
 **PARTIAL.** Từ `a9a3035` trên main sạch, task sub-phase, A02–A13. [D69](DECISIONS.md) mở thêm PB-05A. [Hồ sơ đàn](evidence/06B/PB-05A/README.md) và [đối chiếu chuyển động](evidence/06B/PB-05A/compare.html). Giữ mốc sản phẩm, save v5, AI 4 Hz và đồng hồ farm. Giữ mọi gate, issue và yêu cầu máy thật. Dừng trước PB-05B.

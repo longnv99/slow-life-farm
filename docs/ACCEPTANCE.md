@@ -21,6 +21,8 @@ Mỗi phase cần bằng chứng typecheck, lint, unit liên quan, build, browse
 
 ## Phân bổ gate
 
+[D75](DECISIONS.md) áp dụng hai trục kiểm thử cho mọi bước. Giữ mức sàn D71 ở cả ba nhánh T2, kể cả smoke giao dịch SAVE-01, FISH-05 và unit farm clock. P0–P2 phục vụ phát triển theo [Budget](PERFORMANCE_BUDGET.md). P3 cho nghiệm thu toàn diện 11, phát hành, thay kiến trúc render lớn hoặc yêu cầu của chủ dự án. Không dùng khoảng thời gian mục tiêu, FPS trung bình hay PASS cache để thay bằng chứng thiếu. PF-00–05, QA-01–05, REL và gate thiết bị giữ nguyên.
+
 - 00 Project Initialization & Foundation: INIT-01 baseline và ranh giới module có tài liệu, bảo toàn reference. INIT-02 typecheck, lint, unit, build và preview thành công. INIT-03 loop 60 Hz, tick 4/1 Hz, giới hạn catch-up, input desktop/touch và reset có test. INIT-04 config và hợp đồng save có version, namespace riêng, kiểm tra dữ liệu. INIT-05 scene WebGL2 vẽ được trên desktop và viewport cảm ứng, có thông báo khi thiếu hoặc mất context, lưu ảnh từ build. Ghi riêng kết quả máy thật.
 - 01-world: WORLD-01 đi mọi khu vực không xuyên/rơi; WORLD-02 touch move/look/action; WORLD-03 lối đi và camera đạt; WORLD-04 fishing regression (kiểm tra lại ở Phase 04 khi có FSM, không tính PASS trước đó).
 - 02-farming: FARM-01–07 cho phạm vi 3 cây, greenhouse test hoãn tới phase 06.
