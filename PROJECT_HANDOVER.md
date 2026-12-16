@@ -1,13 +1,14 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 16/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 17/12/2026
 
-**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 mở có điều kiện theo [D79](docs/DECISIONS.md). 07A PARTIAL, dừng trước 07B.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 mở có điều kiện theo [D79](docs/DECISIONS.md). 07A và 07B PARTIAL, dừng trước 07C.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
-| Hạ tầng QA D80 | [Các bước A–E](docs/TEST_STRATEGY.md) trên D71/D75 tại `c147ce5`. Dùng mã phiên riêng, kiểm cục bộ trước D, so snapshot sau D và tổng hợp chi phí. [Kiểm chứng](docs/evidence/testing/lifecycle.md) qua 38 selector, 61 unit, 5 Chromium. Mục tiêu tiết kiệm dài hạn chưa đo đủ. Giữ các gate và điểm dừng trước 07B. |
-| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, PA-04 tại `0e30cba`, PB-01 tại `3df2ffa`, PB-02 tại `0fc56e1`, PB-03 tại `3d1d40b`, PB-04 tại `a9a3035`, PB-05A tại `51ae466`, QA V2 tại `0b9d3b3`, PB-05B tại `1c1fd5d`, PB-06 tại `b8974db`, tích hợp tại `6d02ffd`, 07A trong cây làm việc, package `0.0.1`, world schema v5. |
-| [07A](docs/evidence/07A/README.md) · Lake-BArGf-QB | PARTIAL. D79 mở 07 trên `6d02ffd`. T2 Extended qua 32 selector, 326 unit và 86 Chromium. Đã xử lý khựng lần rót đầu trên máy kiểm thử. Giữ H07A-01/02, 06A/06B PARTIAL. [Backlog 11](phases/11-qa.md) nhận chi phí vẽ và tải đầu. Chờ playtest và máy đích. Dừng trước 07B. |
+| [07B](docs/evidence/07B/README.md) · Lake-CjXh8Kf9 | PARTIAL. [D81](docs/DECISIONS.md) giữ IndexedDB v1, đọc v1–5, ghi v6. SAVE-01–05 và FISH-01–05 đạt tự động qua T2 Extended, 39 selector, 319 unit và 77 Chromium. P1 hiên đối chiếu thủ công, review-open. Giữ H07B-01, H07A-01/02 và mọi gate cũ. Chưa xác minh thiết bị đích, stress, soak và chi phí mở túi. Dừng trước 07C. |
+| Hạ tầng QA D80 | [Các bước A–E](docs/TEST_STRATEGY.md) trên D71/D75 tại `c147ce5`. Dùng mã phiên riêng, kiểm cục bộ trước D, so snapshot sau D và tổng hợp chi phí. [Kiểm chứng](docs/evidence/testing/lifecycle.md) qua 38 selector, 61 unit, 5 Chromium. Mục tiêu tiết kiệm dài hạn chưa đo đủ. Giữ các gate khi mở 07B. |
+| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, PA-04 tại `0e30cba`, PB-01 tại `3df2ffa`, PB-02 tại `0fc56e1`, PB-03 tại `3d1d40b`, PB-04 tại `a9a3035`, PB-05A tại `51ae466`, QA V2 tại `0b9d3b3`, PB-05B tại `1c1fd5d`, PB-06 tại `b8974db`, tích hợp tại `6d02ffd`, 07A tại `c147ce5`, D80 tại `0fd32dd`, 07B trong cây làm việc, package `0.0.1`, world schema v6. |
+| [07A](docs/evidence/07A/README.md) · Lake-BArGf-QB | PARTIAL. D79 mở 07 trên `6d02ffd`. T2 Extended qua 32 selector, 326 unit và 86 Chromium. Đã xử lý khựng lần rót đầu trên máy kiểm thử. Giữ H07A-01/02, 06A/06B PARTIAL. [Backlog 11](phases/11-qa.md) nhận chi phí vẽ và tải đầu. Chờ playtest và máy đích. Điểm dừng cũ trước 07B đã được D79 mở rộng. |
 | Tích hợp sau PB-06 | Đã sửa mất giữ chuột khi nhấn 6 giữa hai khung và dây xuất hiện trước cán. Báo đúng bộ đệm động, chuẩn bị sớm texture và shader. Giữ save, luật, chất lượng và thời gian animation. [Clip trước](docs/evidence/integration-06/before/quick.webm) và [sau](docs/evidence/integration-06/after/quick.webm). |
 | Kiểm lại | 82 Chromium và 8 ca Chrome/Edge đã chọn qua. P2 bến >100 ms từ 3 còn 0, hiên đỉnh 83,3 → 33,4 ms. Vườn còn 4 khung >100 ms. Mở mới tới HUD tăng 2,1%, reload tăng 2,8%. WASD khi kéo 40/40, vuốt giả lập 60 Hz p95 50,5 ms FAIL. |
 | Ưu tiên kế tiếp | Trên máy thật xác minh PA02-01, PA04-01, PB04-02, PB05B-03 và các issue còn mở. Chơi thường và Giảm rung, đo chuột/phím, vuốt, đổi tool, điểm chạm, âm, rung và HUD. Giữ mốc tích lũy 06A `a9f7402`, 06B `0e30cba`. Giữ nghiệm thu cũ khi mở 07 có điều kiện. |
@@ -61,7 +62,7 @@ Phiên bản theo [package.json](package.json) và [lockfile](package-lock.json)
 
 **Hai miền thời gian.** FarmClock chỉ tiến khi phiên chơi active. Hệ số 1×/2×/4× tác động tăng trưởng, nhu cầu và sản lượng, giữ nguyên nhịp câu. Pause, nền, thời gian đóng trang và đổi giờ máy không được bù tiến trình. Hiện Lake truyền `normal`, ban ngày, câu dùng điều kiện mặc định. Domain đã nhận được tín hiệu thử. EnvironmentClock và nguồn live còn chờ 08.
 
-**Dữ liệu bền vững.** World v5 trong IndexedDB v1 có `current`, `previous` và `beforeReplace`, đọc dữ liệu Farm Retreat v1–4 hợp lệ. Revision được kiểm khi ghi, kết hợp Web Locks nếu hỗ trợ. Các thay đổi quan trọng yêu cầu ghi sớm, các lần ghi nối tiếp dùng snapshot. Khôi phục, nhập JSON tối đa 512 KiB và tạo mới có kiểm tra, xác nhận thay thế. LocalStorage settings v1 chứa sensitivity, assist, steady, fov và dynamicFov, tương thích bản cũ. Reload khôi phục tiến trình và phần thưởng cá đang chờ. Người chơi trở về hiên.
+**Dữ liệu bền vững.** World v6 trong IndexedDB v1 có `current`, `previous` và `beforeReplace`, đọc dữ liệu Farm Retreat v1–5 hợp lệ. Revision được kiểm khi ghi, kết hợp Web Locks nếu hỗ trợ. Các thay đổi quan trọng yêu cầu ghi sớm, các lần ghi nối tiếp dùng snapshot. Khôi phục, nhập JSON tối đa 512 KiB và tạo mới có kiểm tra, xác nhận thay thế. LocalStorage settings v1 chứa sensitivity, assist, steady, fov và dynamicFov, tương thích bản cũ. Reload khôi phục tiến trình và phần thưởng cá đang chờ. Người chơi trở về hiên.
 
 ## 3. Bản đồ thư mục và trách nhiệm
 
@@ -92,7 +93,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 | [05 · Inventory](phases/05-inventory.md) | Túi, kho, quầy, phục hồi và đa thẻ | 15/12 · LIFE-01–02, SAVE-01–05, 99 unit |
 | [06 · Farm Expansion](phases/06-farm-depth.md) | 8 cây, đất mở rộng, nhà kính, đủ 5 loài nuôi. Mốc alpha | 15/12 · FARM-01–07, AN-01–04, AN-06, 136 unit, 24 ca Chromium qua nhiều lượt |
 
-**Đang thực hiện** — 06A đã có PA-01–04. [D60–63](docs/DECISIONS.md) mô tả tư thế tay và máy câu. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **06B PARTIAL** — Đã triển khai PB-01–04, PB-05A, PB-05B và PB-06 theo D67 và D69. **Đã triển khai có điều kiện** — 07A. **Chưa bắt đầu** — 07B–07D, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
+**Đang thực hiện** — 06A đã có PA-01–04. [D60–63](docs/DECISIONS.md) mô tả tư thế tay và máy câu. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **06B PARTIAL** — Đã triển khai PB-01–04, PB-05A, PB-05B và PB-06 theo D67 và D69. **Đã triển khai có điều kiện** — 07A và 07B. **Chưa bắt đầu** — 07C–07D, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
 
 ## 5. Gameplay đã triển khai và mức hoàn thiện
 
@@ -144,7 +145,7 @@ Trong **lượt trace desktop riêng**, snapshot trước reload và hai lần �
 | ID | Rủi ro hoặc giới hạn thực tế | Cách xử lý dự kiến |
 |---|---|---|
 | P03-05 | Khi mở lại, AI tính lại hành vi tại vị trí lưu. Thời gian chờ vuốt có thể lệch dưới một giây do đồng hồ active lưu theo giây nguyên. | Kiểm ranh giới cooldown khi điều tra reload. |
-| P05-03, P06-04 | Chỉ lần ghi hoàn tất được bảo đảm khi đóng cưỡng bức. Thẻ chỉ đọc cần tải lại để nhận quyền ghi. Build cũ không đọc v5. | Thử ghi chậm, quota, xung đột, bản hỏng, khôi phục và xuất dữ liệu trong bộ nhớ. Dùng profile thử riêng. |
+| P05-03, P06-04 | Chỉ lần ghi hoàn tất được bảo đảm khi đóng cưỡng bức. Thẻ chỉ đọc cần tải lại để nhận quyền ghi. Build cũ không đọc v6. | Thử ghi chậm, quota, xung đột, bản hỏng, khôi phục và xuất dữ liệu trong bộ nhớ. Dùng profile thử riêng. |
 | P00-01, P06-02 | Chunk Lake còn cảnh báo, vườn đầy có khung hình rất dài dù trung vị gần 60 FPS. | Đo từng pass, CPU, GC và shader trước khi hạ chất lượng. P06-01 về cập nhật ẩm đã đóng. |
 | P05-04, P06-03 | Giá, hệ số khí hậu và tốc độ kiếm tiền là cấu hình thử. | Ghi hành trình kiếm và tiêu xu qua nhiều phiên trước thay đổi. |
 | P06-05, K11-04 | Thiếu máy thật, duyệt hình/âm, bộ nhớ dài hạn, ngân sách theo thiết bị và nguồn live. | Giữ UNVERIFIED cho từng phần còn thiếu. |
@@ -158,7 +159,7 @@ Nợ kiến trúc tập trung tại `Lake` đang điều phối simulation, khó
 
 - **D06, D08, D12–15.** Dự án greenfield, không nhập source hay save Fishing Retreat. Giữ hệ mét trên mặt XZ, pose và input dùng chung, gameplay TypeScript tách renderer. Mặc định dùng collision đơn giản và stack hiện có.
 - **D16–25, D35–39.** Giữ luật tăng trưởng, sản lượng, nhu cầu và các ID ổn định qua mở rộng. Đặt thông số trong config. Thay mesh, khoảng cách vẽ hay clip không được đổi tick sản xuất.
-- **D26–33.** Mỗi lần bắt tạo `pendingCatch` và cập nhật sổ một lần theo catch ID. Keep chuyển vào túi, Release vẫn giữ kỷ lục. Nếu đầy có thể cất bớt đồ hoặc thả. Dữ liệu v5 kiểm từng loài theo `túi + kho = kept − sold`.
+- **D26–33.** Mỗi lần bắt tạo `pendingCatch` và cập nhật sổ một lần theo catch ID. Keep chuyển vào túi, Release vẫn giữ kỷ lục. Nếu đầy có thể cất bớt đồ hoặc thả. Dữ liệu v6 kiểm từng loài theo `túi + kho = kept − sold − consumed` ([D81](docs/DECISIONS.md)).
 - **D34, D40.** Tách version world, DB và settings. Giữ khóa, revision, backup và kiểm tra dữ liệu khi thay thế. Phân biệt phản hồi đầu vào với xác nhận đã nhận đồ. Một lần ghi cũ hoàn tất không xác nhận cho lần mới.
 - **D41–45 · hướng Kit 1.1.** Chốt pose trước khi nâng chọn đích, chốt giao dịch trước nhà. Dự kiến thêm lớp nối cho pose, đích, phản hồi và môi trường khi cần. Giữ logic commit độc lập animation, âm và rung. Phương án migration bếp còn chờ quyết định. Duyệt asset theo hình, chi phí và quyền sử dụng.
 
@@ -227,7 +228,7 @@ PB-01–04, PB-05A, PB-05B và PB-06 đã triển khai. D69 mở riêng tới PB
 
 [Kế hoạch](phases/07-homestead.md) và [kết quả 07A](docs/evidence/07A/README.md). Base tích lũy 07 là `6d02ffd`. 07A Home Interaction & Daily Activities dùng tay, proxy và đồng hồ active trên nền 06B. Cửa kho hai cánh, ghế trong nhà, lò sưởi và hai bàn trà dùng được. Nhắm bàn, tương tác rồi chọn bằng nút hoặc phím hai ô đầu. Nhấn lại khi đang uống để dừng. X, rời đích, đổi dụng cụ hoặc pause đều ngắt. Trạng thái nhà chỉ trong phiên, giữ world v5.
 
-Dừng trước 07B Persistence & Data Migration. Chờ giao việc trước khi chốt migration. Sau đó mới đến 07C Cooking & Food Experience và 07D Decoration, Creative Mode & Journal. Không thêm chỉ số đói hoặc tự tua giờ khi nghỉ.
+[07B Persistence & Data Migration](docs/evidence/07B/README.md) đã thêm [world v6](docs/TECHNICAL.md), sổ cây và món, khóa thành phẩm và vị trí vật. Giữ dữ liệu phiên của 07A ngoài save. Chờ giao việc trước 07C Cooking & Food Experience và 07D Decoration, Creative Mode & Journal. Không thêm chỉ số đói hoặc tự tua giờ khi nghỉ.
 
 - **LIFE-03** — Salad, trứng chiên, cá nướng, súp rau. Hành động active 2–5 giây. Kiểm nguyên liệu và chỗ trống ngay trước giao dịch. Hủy sớm không mất đồ, reload không nhân món, có thể dùng hoặc bán.
 - **LIFE-04** — 12 vật trang trí đặt theo điểm snap, xem trước, xoay, xác nhận/hủy, lưu đúng và không chắn cửa hay tuyến đi.
@@ -349,7 +350,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 | Sửa loop hoặc thời điểm sẵn sàng | Có thể che K11-01, đổi nhịp AI, bite, pause và ghi tiến trình cùng lúc. | Đo riêng thời điểm nhận input, frame, tick, quyền ghi và commit. Giữ test gốc và so snapshot. |
 | Thêm gia tốc, cao độ, bob, FOV | Dừng ở vị trí khác làm lệch đường đi trong test. Ray đang dựa mắt trên nền, camera gương so pose rất sát. | Tách pose ngắm và hình mắt, đo số lượt vẽ lại gương. Kiểm biên bến, tầm 3/25 m, clip và reset trước thay mesh. |
 | Gắn kết quả vào animation | Bỏ frame, blend, hủy hay tap đúp có thể làm mất hoặc nhân thưởng. | Lệnh có ID, domain kiểm guard lúc chạm và có duy nhất một kết quả. Thử trước/sau commit với lỗi lưu. |
-| Nấu cá ở 07 | `validFarm` v5 từ chối tồn cá giảm nếu sổ chỉ biết kept và sold. Decoder giới hạn trường. | Đề xuất thêm `consumed` theo loài, mặc định 0 cho save cũ, kiểm `sold + consumed ≤ kept ≤ count` và `túi + kho = kept − sold − consumed`. Cập nhật migration, allowlist, validator, backup, JSON và fixture cùng lần. Nấu và tạo món trong một giao dịch, bán món giữ nguyên sold của cá. Chưa áp dụng. |
+| Nấu cá ở 07 | V6 đã có `consumed` theo loài, mặc định 0 cho save cũ. | 07C cần chặn pending, trừ đúng loài và tạo món trong cùng giao dịch, bán món không tăng sold của cá. Thử hủy, reload và lỗi ghi. Chưa có thao tác nấu. |
 | Live weather và nhiều nguồn giờ | Response cũ có thể ghi đè mode mới, làm ướt sai mái hoặc thay force cá. | Mock có thể replay, chung snapshot, kiểm generation sau parse, tách clock và giữ kết quả đã chốt. |
 | Đổi đồng loạt art, UI hoặc shader | Sai tỷ lệ/pivot làm hỏng tay và collider. Shader mới có thể phá cách test quan sát camera. Tiện ích hình có thể che phao hoặc giảm FPS. | Khóa mẫu 09.0, thay từng nhóm, giữ proxy, so V1–V6 và trace, hiệu chuẩn test mà giữ nguyên yêu cầu hành vi. |
 

@@ -1,12 +1,13 @@
 import { species } from '../animals/config'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { fish, ids, type FishId } from '../fishing/config'
+import { meals, recipes } from '../farm/homestead'
 
 export type Inventory = Record<string, number>
 export type Item = {
   id: string
   name: string
-  category: 'seed' | 'supply' | 'crop' | 'animal' | 'fish'
+  category: 'seed' | 'supply' | 'crop' | 'animal' | 'fish' | 'meal'
   icon: CropId | FishId | 'fertilizer' | (typeof species)[keyof typeof species]['product']
   stackLimit: number
   buy: number | null
@@ -61,6 +62,9 @@ for (const id of ids)
     sell: fishPrices[id],
     tags: ['fish'],
   })
+
+for (const id of recipes)
+  register({ id, ...meals[id], category: 'meal', buy: null, sell: null, tags: ['meal', id] })
 
 export const items: ReadonlyMap<string, Item> = registry
 export const catalog = [...items.values()]

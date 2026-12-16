@@ -1,3 +1,4 @@
+import { worldVersion } from '../../src/persistence/world'
 import { expect, it, vi } from 'vitest'
 import { homePose } from '../../src/core/preview'
 import { FixedLoop } from '../../src/core/loop'
@@ -86,12 +87,12 @@ it.each([false, true])('A01 reload uses only persisted open, even mid-slide or o
   const load = async () => {
     const s = new FarmSession(() => {})
     await s.load(async () => ({
-      load: async () => ({ data, schemaVersion: 5, revision: 1, savedAt: 1 }),
+      load: async () => ({ data, schemaVersion: worldVersion, revision: 1, savedAt: 1 }),
       backup: async () => null,
       commit: async next => {
         if (fail) throw Error('quota')
         data = next
-        return { data, schemaVersion: 5, revision: 2, savedAt: 2 }
+        return { data, schemaVersion: worldVersion, revision: 2, savedAt: 2 }
       },
     }))
     return s
@@ -114,7 +115,7 @@ it.each([true, false])('F11 locked glass door shares LOS and movement, disappear
   expect(i.hud(p).message).toContain('quầy')
   expect(travel(p, 0, 3, s.obstacles).z).toBeLessThan(10)
   await s.load(async () => ({
-    load: async () => ({ data: expanded(), schemaVersion: 5, revision: 1, savedAt: 1 }),
+    load: async () => ({ data: expanded(), schemaVersion: worldVersion, revision: 1, savedAt: 1 }),
     backup: async () => null,
     commit: async () => { throw Error('No write expected') },
   }))

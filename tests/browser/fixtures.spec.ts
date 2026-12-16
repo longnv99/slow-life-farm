@@ -1,3 +1,4 @@
+import { worldVersion } from '../../src/persistence/world'
 import { expect, test } from '@playwright/test'
 import { controls, open, snapshot, trackScene, walk } from './support'
 
@@ -106,7 +107,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
     await aim(-1.34, 9.77, 1.6)
     await act('Khép · Cửa sổ')
     const saved = (await snapshot(page))!
-    expect(saved.schemaVersion).toBe(5)
+    expect(saved.schemaVersion).toBe(worldVersion)
     expect(saved.data).not.toHaveProperty('fixtures')
     expect(errors).toEqual([])
   })
@@ -202,7 +203,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
     await act('Tắt · Lò')
     await expect(hud).toContainText('Nhóm lửa')
     const saved = (await snapshot(page))!
-    expect(saved.schemaVersion).toBe(5)
+    expect(saved.schemaVersion).toBe(worldVersion)
     expect(saved.data).not.toHaveProperty('fixtures')
     expect(errors).toEqual([])
   })

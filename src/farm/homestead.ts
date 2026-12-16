@@ -1,0 +1,46 @@
+import { varieties, type CropId } from './config'
+
+// Recipe IDs also identify the finished stacks. Ingredients and prices belong to 07C.
+export const meals = {
+  salad: { name: 'Salad', icon: 'lettuce' },
+  friedEgg: { name: 'Trứng chiên', icon: 'egg' },
+  grilledFish: { name: 'Cá nướng', icon: 'tilapia' },
+  vegetableSoup: { name: 'Súp rau', icon: 'carrot' },
+} as const
+type RecipeId = keyof typeof meals
+export const recipes = Object.keys(meals) as RecipeId[]
+
+// Persistent IDs only. Snap transforms and path clearance belong to 07D.
+export const decorations = [
+  'vase', 'planter', 'rug', 'cushion', 'clock', 'painting',
+  'basket', 'books', 'lantern', 'teapot', 'wreath', 'figurine',
+] as const
+export const slots = [
+  'snap-01', 'snap-02', 'snap-03', 'snap-04', 'snap-05', 'snap-06',
+  'snap-07', 'snap-08', 'snap-09', 'snap-10', 'snap-11', 'snap-12',
+] as const
+type Placement = {
+  id: (typeof decorations)[number]
+  slot: (typeof slots)[number]
+  rotation: 0 | 90 | 180 | 270
+}
+export type Homestead = { crops: CropId[]; recipes: RecipeId[]; decorations: Placement[] }
+
+export function emptyHomestead(): Homestead {
+  return { crops: [], recipes: [], decorations: [] }
+}
+
+function unique<T>(values: T[], allowed: readonly T[]) {
+  return Array.isArray(values) && values.length <= allowed.length &&
+    new Set(values).size === values.length && Array.from(values).every(id => allowed.includes(id))
+}
+
+export function validHomestead(home: Homestead) {
+  if (!home || Array.isArray(home) || Object.keys(home).length !== 3 ||
+      !unique(home.crops, varieties) || !unique(home.recipes, recipes)) return false
+  const placed = home.decorations
+  return Array.isArray(placed) && placed.length <= decorations.length &&
+    placed.every(p => p && !Array.isArray(p) && Object.keys(p).length === 3 &&
+      [0, 90, 180, 270].includes(p.rotation)) &&
+    unique(placed.map(p => p.id), decorations) && unique(placed.map(p => p.slot), slots)
+}

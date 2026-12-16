@@ -86,6 +86,8 @@ Các alias `test:t0` đến `test:t3` đặt mức sàn. T1 khai báo fix. Tên 
 
 ## Chạy, tái sử dụng và cách ly
 
+07B đăng ký [migration](../tests/unit/migration.test.ts) cho save và các đường farm, fishing, inventory, session ở T2. Thay đổi validFarm giữ cả hành trình câu và inventory. Giữ fixture [v5](../tests/worldV5.ts) cố định, dùng worldVersion cho fixture hiện hành. [Hồ sơ](evidence/07B/README.md) tách đo khi đang chơi khỏi kiểm túi khi pause.
+
 07A mở rộng hai suite fixtures của world. Đổi world, hands, scene, camera, input, movement, ui, audio, shell, session hoặc clock ở T2 cần cả unit và browser fixtures. Giữ ca PB-03. Tuyến cabin mở cửa từ hiên, bổ sung [góc lò](evidence/07A/README.md) khi thay chi phí trong phòng.
 
 - [Runtime](../scripts/test-runtime.mjs) lưu PASS cục bộ tối đa 24 giờ trong `test-results/pass.json`. Khóa SHA-256 gồm mã nguồn, public, cấu hình, lockfile, môi trường, Node, máy, script, helper, nội dung suite và với browser có thêm dist, Chromium, workers và ID ca. Luôn kiểm tĩnh và thu thập lại danh sách khi có browser. Không tính mã phiên, mã lệnh Codex và biến điều phối npm vào khóa. Build cần khớp đầu vào và hash dist. Chỉ dùng lại khi thư mục gốc còn tồn tại. Vô hiệu hóa kết quả trước khi thử lại. Chỉ ghi PASS mới nếu đầu vào và dist vẫn khớp lúc kết thúc. Lỗi ở một ca Playwright vẫn làm lệnh thất bại. Chỉ tái dùng các ca độc lập qua đúng một lần và có kết quả rõ. CI, T3 hoặc `--fresh` chạy mới. Dùng `--fresh` khi đổi driver, thiết bị, cài đặt ngoài lockfile, cần tái hiện lỗi, thu bằng chứng mới hay đo trước/sau. Không nhập log T3 cũ vào cache.

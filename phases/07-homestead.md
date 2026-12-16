@@ -4,7 +4,7 @@
 
 **Phụ thuộc** — Giao dịch và save 05–06, tay và nền 06A, [06B](06b-interaction.md) PB-01–04, PB-05A, PB-05B, PB-06. [D79](../docs/DECISIONS.md) mở có điều kiện trên nền đã triển khai tại `6d02ffd` (base toàn 07). 06A và 06B vẫn PARTIAL, giữ toàn bộ gate và issue. Đọc [LIFE_ECONOMY](../docs/LIFE_ECONOMY.md) và [ma trận H01–H16](../docs/INTERACTION_MATRIX.md).
 
-**Hiện trạng** — 06 có nhà đi vào được, tea, kitchen, bed và ghế có ghi chú. Sổ cá và bảng đàn tồn tại riêng. World v5 kiểm tra chính xác trường, tập khóa vật phẩm và cân bằng cá. Kiểm lại các mẫu tương tác đã bàn giao ở 06B.
+**Nền trước 07** — 06 có nhà đi vào được, tea, kitchen, bed và ghế có ghi chú. Sổ cá và bảng đàn tồn tại riêng. World v5 kiểm tra chính xác trường, tập khóa vật phẩm và cân bằng cá. Kiểm lại các mẫu tương tác đã bàn giao ở 06B.
 
 ## Bốn bước tuần tự, mỗi bước nhận việc riêng
 
@@ -17,6 +17,8 @@ Nối cửa, cửa sổ, ngăn tủ, công tắc, ghế trong nhà/ngoài trời
 ### 07B · Persistence & Data Migration
 
 Sau 07A. SAVE-01–05, FISH-01–05, nền dữ liệu LIFE-03/04/06. Thiết kế migration trước khi thêm món. Xác định schema kế tiếp, defaults cho v1–5, trường sổ và công thức. Kiểm tra tồn cá sau bán và **tiêu thụ** theo loài. Cập nhật allowlist, validator, backup, JSON và fixture cùng nhau. Dùng hàng ghi hiện có. Không giảm kept hoặc xóa kỷ lục.
+
+Ngày 17/12/2026, D79 mở đến 07B trên `0fd32dd`. [World v6 và kiểm thử](../docs/evidence/07B/README.md) theo [D81](../docs/DECISIONS.md). Giữ 06A, 06B và 07A PARTIAL, mọi issue và nghiệm thu. Dừng trước 07C.
 
 ### 07C · Cooking & Food Experience
 

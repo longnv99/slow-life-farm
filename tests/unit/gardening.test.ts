@@ -1,3 +1,4 @@
+import { worldVersion } from '../../src/persistence/world'
 import { expect, it } from 'vitest'
 import { Mesh, MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three'
 import { homePose } from '../../src/core/preview'
@@ -118,7 +119,7 @@ it('F08 every variety travels on the saved mesh to the moving basket, with no re
   const s = setup()
   await s.load(async () => ({
     load: async () => null, backup: async () => null,
-    commit: async (data,rev) => ({data,revision:(rev ?? 0)+1,savedAt:1,schemaVersion:5}),
+    commit: async (data,rev) => ({data,revision:(rev ?? 0)+1,savedAt:1,schemaVersion: worldVersion}),
   }))
   rig.motion.reset(4)
   for (const [i,crop] of varieties.entries()) {

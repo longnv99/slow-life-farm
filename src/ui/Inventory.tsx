@@ -3,7 +3,7 @@ import { species } from '../animals/config'
 import { useState, type ReactNode } from 'react'
 import { balance, crops, seed, type CropId } from '../farm/config'
 import type { FarmSession } from '../farm/session'
-import type { FishId } from '../fishing/config'
+import { ids, type FishId } from '../fishing/config'
 import { catalog, slots, type Item } from '../inventory/items'
 import { needsSeeds, relief, trade, type Order } from '../inventory/trade'
 import type { Supply } from '../input/input'
@@ -13,7 +13,7 @@ import './inventory.css'
 
 function Art({ item }: { item: Item }) {
   const icon = item.icon
-  if (item.category === 'fish') return <FishArt id={icon as FishId} />
+  if (ids.includes(icon as FishId)) return <FishArt id={icon as FishId} />
   if (icon === 'milk' || icon === 'goatMilk' || icon === 'wool' || icon === 'duckEgg')
     return (
       <svg viewBox="0 0 32 32" stroke="#755031" strokeWidth="1.3" fill="#fff9df" aria-hidden="true">

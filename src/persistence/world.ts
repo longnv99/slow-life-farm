@@ -3,11 +3,12 @@ import { createFarm, validFarm, type Farm } from '../farm/farm'
 import { decode, type SaveRepository, type Snapshot } from './save'
 import { createHerd } from '../animals/herd'
 
-import { ids } from '../fishing/config'
 import { balance } from '../farm/config'
 import { emptyStock } from '../inventory/items'
+import { emptyHomestead } from '../farm/homestead'
 
-export const worldVersion = 5
+export const worldVersion = 6
+const legacyFish = ['carp', 'tilapia', 'grass', 'trout']
 function fromGarden(data: unknown) {
   const old = data as Partial<Farm>
   if (!old?.inventory || 'herd' in old || Object.hasOwn(old.inventory, 'egg')) throw Error('Invalid v1 farm')
@@ -19,11 +20,11 @@ function fromCoop(data: unknown) {
     !old?.inventory ||
     'journal' in old ||
     'pendingCatch' in old ||
-    ids.some((id) => Object.hasOwn(old.inventory!, id))
+    legacyFish.some((id) => Object.hasOwn(old.inventory!, id))
   )
     throw Error('Invalid v2 farm')
   const inventory = { ...old.inventory }
-  for (const id of ids) inventory[id] = 0
+  for (const id of legacyFish) inventory[id] = 0
   return { ...old, inventory, journal: {}, pendingCatch: null }
 }
 function fromLake(data: unknown) {
@@ -47,8 +48,19 @@ const v4Items = [
   'tomato',
   'egg',
   'fertilizer',
-  ...ids,
+  ...legacyFish,
 ]
+// Freeze historical keys independently of the live registry.
+const v5Items = [
+  ...v4Items, 'duckEgg', 'goatMilk', 'wool', 'milk',
+  ...['strawberry', 'cabbage', 'sunflower', 'potato', 'pumpkin'].flatMap(id => [id, 'seed-' + id]),
+]
+function extendStock(stock: Farm['inventory'], keys: string[], defaults: Farm['inventory']) {
+  if (!stock || typeof stock !== 'object' || Array.isArray(stock) ||
+      Object.keys(stock).length !== keys.length || keys.some(id => !Object.hasOwn(stock, id)))
+    throw Error('Invalid legacy stock')
+  return { ...defaults, ...stock }
+}
 function legacyHerd() {
   const { food, water, open, animals } = createHerd()
   return { food, water, open, animals }
@@ -68,22 +80,30 @@ function fromMarket(data: unknown) {
     if (!p || (p.cropId !== null && !['lettuce', 'carrot', 'tomato'].includes(p.cropId)))
       throw Error('Invalid v4 plot')
   }
-  for (const stock of [old.inventory, old.storage]) {
-    if (
-      Array.isArray(stock) ||
-      Object.keys(stock).length !== v4Items.length ||
-      v4Items.some((id) => !Object.hasOwn(stock, id))
-    )
-      throw Error('Invalid v4 stock')
-  }
+  const stock = Object.fromEntries(v5Items.map(id => [id, 0]))
   const fresh = createFarm()
   return {
     ...old,
     unlocks: fresh.unlocks,
     plots: { ...fresh.plots, ...old.plots },
-    inventory: { ...emptyStock(), ...old.inventory },
-    storage: { ...emptyStock(), ...old.storage },
+    inventory: extendStock(old.inventory, v4Items, stock),
+    storage: extendStock(old.storage, v4Items, stock),
     herd: { ...old.herd, pens: fresh.herd.pens },
+  }
+}
+
+function fromExpansion(data: unknown) {
+  const old = data as Omit<Farm, 'homestead' | 'journal'> & { journal: Record<string, object> }
+  if (!old?.journal || Object.getPrototypeOf(old.journal) !== Object.prototype || 'homestead' in old)
+    throw Error('Invalid v5 world')
+  const journal = Object.fromEntries(Object.entries(old.journal).map(([id, entry]) => {
+    fields(entry, 'count kept sold cm kg')
+    return [id, { ...entry, consumed: 0 }]
+  }))
+  return {
+    ...old, journal, homestead: emptyHomestead(),
+    inventory: extendStock(old.inventory, v5Items, emptyStock()),
+    storage: extendStock(old.storage, v5Items, emptyStock()),
   }
 }
 
@@ -103,6 +123,7 @@ export function decodeWorld(raw: unknown) {
       [2, fromCoop],
       [3, fromLake],
       [4, fromMarket],
+      [5, fromExpansion],
     ]),
     worldVersion,
   )
@@ -110,7 +131,9 @@ export function decodeWorld(raw: unknown) {
   if (snapshot.revision >= Number.MAX_SAFE_INTEGER || snapshot.savedAt > 8.64e15)
     throw Error('Invalid world metadata')
   fields(raw as object, 'schemaVersion revision savedAt data')
-  fields(f, 'unlocks herd journal pendingCatch plots inventory storage money farmClock activeSeconds speed')
+  fields(f, 'unlocks herd journal pendingCatch plots inventory storage money farmClock activeSeconds speed homestead')
+  fields(f.homestead, 'crops recipes decorations')
+  for (const placement of f.homestead.decorations) fields(placement, 'id slot rotation')
   fields(f.unlocks, 'outside greenhouse goat sheep cow')
   fields(f.herd, 'animals food water open pens')
   fields(f.herd.pens, 'duck goat sheep cow')
@@ -119,7 +142,7 @@ export function decodeWorld(raw: unknown) {
     fields(a, 'x z id name species hunger thirst comfort bond petAt progress produced collected')
   for (const p of Object.values(f.plots))
     fields(p, 'id tilled cropId growthMinutes moisture fertilized harvestCount revision wateredAt')
-  for (const e of Object.values(f.journal)) fields(e, 'count kept sold cm kg')
+  for (const e of Object.values(f.journal)) fields(e, 'count kept sold consumed cm kg')
   if (f.pendingCatch) fields(f.pendingCatch, 'id species cm kg')
   return snapshot
 }
@@ -220,23 +243,26 @@ export class WorldRepository implements SaveRepository<Farm> {
       const store = tx.objectStore('snapshots')
       const read = store.get('current')
       const backup = store.get('previous')
+      // Only first writes/recovery can lack current. Include the checkpoint in their revision floor.
+      const checkpoint = expectedRevision === null ? store.get('beforeReplace') : undefined
       let next: Snapshot<Farm>
-      backup.onsuccess = () => {
+      const last = checkpoint ?? backup
+      last.onsuccess = () => {
         try {
           const repairing = replace && this.damaged !== undefined
           if (repairing && JSON.stringify(read.result) !== this.damaged) throw Error('Save changed')
           const current = repairing || read.result === undefined ? null : decodeWorld(read.result)
           if ((current?.revision ?? null) !== expectedRevision) throw Error('Revision conflict')
-          if (!current && backup.result !== undefined && !replace) throw Error('Recovery required')
+          if (!current && !replace && (backup.result !== undefined || checkpoint?.result !== undefined))
+            throw Error('Recovery required')
           let revision = expectedRevision ?? 0
           if (!current) {
             // Recovery never replaces a good previous snapshot with unreadable bytes.
-            const prior = backup.result?.revision
-            if (Number.isSafeInteger(prior) && prior > 0 && prior < Number.MAX_SAFE_INTEGER - 1)
-              revision = prior
-            const broken = read.result?.revision
-            if (Number.isSafeInteger(broken) && broken > revision && broken < Number.MAX_SAFE_INTEGER - 1)
-              revision = broken
+            for (const candidate of [backup.result, checkpoint?.result, read.result]) {
+              const prior = candidate?.revision
+              if (Number.isSafeInteger(prior) && prior > revision && prior < Number.MAX_SAFE_INTEGER)
+                revision = prior
+            }
           }
           next = decodeWorld({
             schemaVersion: worldVersion,
@@ -249,12 +275,14 @@ export class WorldRepository implements SaveRepository<Farm> {
             if (replace) store.put(read.result, 'beforeReplace')
           } else if (replace && backup.result !== undefined) {
             // Keep a usable recovery point after the next automatic rotation.
+            let valid = false
             try {
               decodeWorld(backup.result)
-              store.put(backup.result, 'beforeReplace')
+              valid = true
             } catch {
               // An invalid previous record must not displace an older checkpoint.
             }
+            if (valid) store.put(backup.result, 'beforeReplace')
           }
           store.put(next, 'current')
         } catch (error) {

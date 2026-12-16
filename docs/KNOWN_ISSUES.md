@@ -1,5 +1,10 @@
 # Known issues
 
+## 07B · 17/12/2026
+
+- Giữ P05-03 và P06-04 OPEN. [World v6](TECHNICAL.md) đọc v1–5 hợp lệ. Bản cũ không đọc v6. Nếu cần quay về build cũ, giữ riêng JSON xuất trước khi nâng cấp. Chỉ bảo đảm lần ghi đã hoàn tất. Chưa kiểm đóng cưỡng bức trên thiết bị đích.
+- **H07B-01 · OPEN.** [Tuyến đo inventory](evidence/07B/README.md) mở panel pause với frameloop demand, không thu được mẫu draw liên tục theo chuẩn P1. Giữ yêu cầu đo chi phí mở/đóng túi, khung đầu và input trên thiết bị đích. Không dùng mẫu hiên để kết luận hiệu năng panel. Giữ nguyên toàn bộ issue và gate 06A/06B/07A.
+
 ## D80 · 16/12/2026
 
 Giữ các issue gameplay và thiết bị. [Giới hạn kiểm thử](TEST_STRATEGY.md) gồm cache bảo thủ khi thay build hay helper chung và thiếu số liệu thực tế dài hạn để xác nhận mục tiêu tiết kiệm. Đối chiếu các phiên nhiều vòng sửa cùng điều kiện. Nhật ký CLI không bao gồm lệnh thủ công hoặc tiến trình bị dừng trước khi ghi.

@@ -5,6 +5,7 @@ import { record } from '../../src/fishing/journal'
 import { importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
 import { storage } from '../../src/config'
 import { open, snapshot, trackScene, walk } from './support'
+import { worldV5 } from '../worldV5'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const folder = process.env.INVENTORY_EVIDENCE ? 'docs/evidence/05/' : 'test-results/inventory/'
@@ -26,6 +27,128 @@ async function saves(page: Page) {
 test.describe.configure({ timeout: 120000 })
 test.use({ actionTimeout: 15000 })
 
+async function seedV5(page: Page, key: 'current' | 'previous' | 'beforeReplace') {
+  await page.route('/v5', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
+  await page.goto('/v5')
+  await page.evaluate(async ({ game, snapshot, key }) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open(game, 1)
+      request.onupgradeneeded = () => request.result.createObjectStore('snapshots')
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(request.error)
+    })
+    const tx = db.transaction('snapshots', 'readwrite')
+    tx.objectStore('snapshots').put(snapshot, key)
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error)
+    })
+    db.close()
+  }, { ...worldV5, key })
+}
+
+test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once', async ({ page }) => {
+  await seedV5(page, 'current')
+  const errors = await open(page)
+  await expect(button(page, 'Giữ cá')).toBeEnabled()
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (value, key) {
+      const request = put.call(this, value, key)
+      if (key === 'current' && value.data.inventory.carp === 2) this.transaction.abort()
+      return request
+    }
+  })
+  await button(page, 'Giữ cá').click()
+  await expect(page.getByRole('alert')).toContainText('Không lưu được')
+  expect(await snapshot(page)).toEqual(worldV5.snapshot)
+  expect(await snapshot(page, undefined, 'previous')).toBeUndefined()
+  await page.reload()
+  await expect(page.getByRole('dialog')).toContainText('60 cm · 4 kg')
+  await button(page, 'Giữ cá').dblclick()
+  await expect.poll(async () => (await snapshot(page))?.data.pendingCatch).toBeNull()
+  expect(await snapshot(page, undefined, 'previous')).toEqual(worldV5.snapshot)
+  await page.reload()
+  await button(page, 'Mở túi đồ').click()
+  const saved = (await snapshot(page))!
+  expect(saved.schemaVersion).toBe(6)
+  expect(saved.data.inventory.carp).toBe(2)
+  expect(saved.data.storage.carp).toBe(1)
+  expect(saved.data.journal.carp).toEqual({ ...worldV5.snapshot.data.journal.carp, kept: 4, consumed: 0 })
+  expect(errors).toEqual([])
+})
+
+for (const key of ['previous', 'beforeReplace'] as const)
+  test('07B SAVE-02 recover missing current from v5 ' + key, async ({ page }) => {
+    await seedV5(page, key)
+    const errors = await open(page)
+    await button(page, 'Lưu & khôi phục').click()
+    await button(page, key === 'previous' ? 'Bản lưu liền trước' : 'Bản trước khi thay thế').click()
+    await confirmReplacement(page)
+    await expect(button(page, 'Thả cá')).toBeEnabled()
+    const saved = (await snapshot(page))!
+    expect(saved.revision).toBeGreaterThan(worldV5.snapshot.revision)
+    expect(saved.data).toEqual(importWorld(JSON.stringify(worldV5)).data)
+    expect(await snapshot(page, undefined, 'beforeReplace')).toEqual(worldV5.snapshot)
+    await button(page, 'Thả cá').click()
+    await expect.poll(async () => (await snapshot(page))?.data.pendingCatch).toBeNull()
+    expect((await snapshot(page))!.data.journal).toEqual(saved.data.journal)
+    expect(errors).toEqual([])
+  })
+
+test('07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint', async ({ page }, info) => {
+  const f = importWorld(JSON.stringify(worldV5)).data
+  f.pendingCatch = null
+  f.journal.carp!.consumed = 1
+  f.inventory.carp = 0
+  f.inventory.grilledFish = 1
+  f.homestead = { crops: ['tomato'], recipes: ['grilledFish'], decorations: [{ id: 'vase', slot: 'snap-01', rotation: 90 }] }
+  const errors = await open(page, f)
+  for (let i = 0; i < 2; i++) {
+    await button(page, 'Mở túi đồ').click()
+    await button(page, 'Cá nướng').click()
+    await expect(button(page, 'Cá nướng')).toContainText('×1')
+    if (!i) await page.screenshot({ path: info.outputPath('stock-v6.png') })
+    await page.reload()
+  }
+  await saves(page)
+  await button(page, 'Lưu ngay').click()
+  await expect(page.getByRole('dialog')).toContainText('Đã lưu nông trại')
+  const saved = (await snapshot(page))!
+  const download = page.waitForEvent('download')
+  await button(page, 'Xuất bản lưu').click()
+  const exported = await readFile(await (await download).path(), 'utf8')
+  const copy = importWorld(exported)
+  expect(copy.data.homestead).toEqual(f.homestead)
+  expect(copy.data.journal).toEqual(f.journal)
+  expect(copy.data.inventory).toEqual(f.inventory)
+  const upload = (raw: unknown) => page.locator('input[type=file]').setInputFiles({
+    name: 'farm.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(raw)),
+  })
+  copy.data.journal.carp!.consumed = 0
+  await upload({ game: storage.world, snapshot: copy })
+  await expect(page.locator('.saves [role=status]')).toContainText('Không đọc được')
+  expect(await snapshot(page)).toEqual(saved)
+  await upload(worldV5)
+  await confirmReplacement(page)
+  await expect(button(page, 'Giữ cá')).toBeEnabled()
+  expect((await snapshot(page))!.data).toEqual(importWorld(JSON.stringify(worldV5)).data)
+  expect(await snapshot(page, undefined, 'beforeReplace')).toEqual(saved)
+  expect(errors).toEqual([])
+})
+
+test('07B SAVE-02 denied IndexedDB never starts a writable replacement', async ({ page }) => {
+  await page.addInitScript(() => {
+    IDBFactory.prototype.open = () => { throw new DOMException('Denied', 'SecurityError') }
+  })
+  const errors = await open(page)
+  await button(page, 'Lưu & khôi phục').click()
+  await expect(page.getByRole('dialog')).toContainText('Đã dừng ghi')
+  await expect(button(page, 'Tạo nông trại mới')).toHaveCount(0)
+  await expect(button(page, 'Lưu ngay')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
 for (const touch of [false, true])
   test.describe(touch ? '667x375' : '1366x768', () => {
     test.use({
@@ -38,7 +161,7 @@ for (const touch of [false, true])
       f.inventory.carrot = 3
       f.inventory.egg = 2
       f.inventory.carp = 1
-      f.journal.carp = { count: 1, kept: 1, kg: 2, cm: 45 }
+      f.journal.carp = { count: 1, kept: 1, consumed: 0, kg: 2, cm: 45 }
       const prefix = touch ? 'touch-' : ''
       await trackScene(page)
       const errors = await open(page, f)

@@ -1,3 +1,4 @@
+import { worldVersion } from '../../src/persistence/world'
 import { expect, it, vi } from 'vitest'
 import { PerspectiveCamera, Vector3 } from 'three'
 import { hands } from '../../src/render/hands'
@@ -40,7 +41,7 @@ function ready() {
   return session
 }
 function delayed(data: Farm) {
-  let current: Snapshot<Farm> = { data, schemaVersion: 5, savedAt: 1, revision: 1 }
+  let current: Snapshot<Farm> = { data, schemaVersion: worldVersion, savedAt: 1, revision: 1 }
   let finish: (fail?: boolean) => void
   const repo: SaveRepository<Farm> = {
     load: async () => current,

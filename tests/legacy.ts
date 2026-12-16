@@ -14,6 +14,8 @@ export function legacy(f: Farm) {
     ...ids,
   ]
   const old: Partial<Farm> = structuredClone(f)
+  delete old.homestead
+  for (const entry of Object.values(old.journal!)) Reflect.deleteProperty(entry, 'consumed')
   delete old.unlocks
   Reflect.deleteProperty(old.herd!, 'pens')
   for (const stock of [old.inventory!, old.storage!])

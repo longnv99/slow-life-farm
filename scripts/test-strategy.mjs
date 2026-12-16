@@ -19,7 +19,7 @@ export const modules = {
   ui:        [2, '', 'scene', 'controls inventory farm fishing animals depth camera movement target contact fixtures'],
   loading:   [2, '', 'loading', 'scene animals inventory'],
   infra:     [2, '', 'loading', 'movement'],
-  save:      [2, 'save farm-session inventory', 'inventory', 'farm animals depth fishing contact controls'],
+  save:      [2, 'save farm-session inventory migration', 'inventory', 'farm animals depth fishing contact controls'],
   clock:     [2, 'loop farm-session movement', 'movement', 'farm animals depth fishing controls camera contact'],
   session:   [2, 'farm-session contact', 'farm inventory', 'animals depth fishing contact target hands controls fixtures'],
   shell:     [2, 'input controls camera', 'scene loading', 'controls camera inventory movement target contact hands farm fishing animals depth fixtures'],
@@ -39,6 +39,7 @@ const rules = [
   [/^tests\/performance\/(route|playwright.config|sample)\.ts$/, 'infra'],
   [/^src\/(config\.ts|main\.tsx|render\/Lake\.tsx|ui\/App\.tsx)$/, 'shell'],
   [/^src\/farm\/session\.ts$/, 'session'],
+  [/^src\/farm\/homestead\.ts$/, 'save'],
   [/^src\/persistence\/(save|world)\.ts$/, 'save'],
   [/^src\/core\/loop\.ts$/, 'clock'],
   [/^src\/persistence\/settings\.ts$/, 'settings'],
@@ -151,6 +152,8 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
     throw Error('No target. Supply --scope or --base for this task.')
   }
   for (const name of affected) {
+    if (level === 2 && ['farm', 'fishing', 'inventory', 'session'].includes(name))
+      unit.add('tests/unit/migration.test.ts')
     if (level === 2 && ['world','hands','scene','camera','input','movement','ui','audio','shell','session','clock'].includes(name)) {
       unit.add('tests/unit/fixtures.test.ts')
       browser.add('tests/browser/fixtures.spec.ts')
@@ -174,6 +177,8 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
   }
   if (files.includes('src/render/tackle.ts')) unit.add('tests/unit/hands.test.ts')
   if (level === 2) {
+    // validFarm reconciles every fish ID across both stocks and the journal.
+    if (files.includes('src/farm/farm.ts')) browser.add('tests/browser/fishing.spec.ts')
     for (const name of ['save', 'farm-session', 'farm', 'loop', 'fishing']) unit.add('tests/unit/' + name + '.test.ts')
     browser.add('tests/browser/loading.spec.ts')
 

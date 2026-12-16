@@ -1,3 +1,4 @@
+import { worldVersion } from '../../src/persistence/world'
 import { describe, expect, it, vi } from 'vitest'
 import { FixedLoop } from '../../src/core/loop'
 import { homePose } from '../../src/core/preview'
@@ -154,7 +155,7 @@ it('P12 reuses 16 proxies and cancels on another animal without resuming', async
   const i = data.herd.animals.findIndex(a => a.species === 'goat')
   data.herd.animals[i]!.produced = 1
   await farm.load(async () => ({
-    load: async () => ({ data, revision: 1, schemaVersion: 5, savedAt: 1 }),
+    load: async () => ({ data, revision: 1, schemaVersion: worldVersion, savedAt: 1 }),
     backup: async () => null,
     commit: async () => { throw Error('unexpected commit') },
   }))

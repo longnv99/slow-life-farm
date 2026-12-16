@@ -55,6 +55,16 @@ test('scope adds to the diff, deduplicates and selects downstream journeys', () 
   assert.deepEqual(result.projects, ['chromium'])
 })
 
+test('07B covers migration, stock, journal, JSON and pending recovery together', () => {
+  for (const file of ['src/persistence/world.ts', 'src/farm/homestead.ts', 'src/farm/farm.ts',
+    'src/inventory/trade.ts', 'src/fishing/journal.ts', 'src/farm/session.ts']) {
+    const result = plan([file], { task: 'sub-phase' })
+    checkUnits(result, [...core, 'migration'])
+    includes(result, 'inventory')
+    includes(result, 'fishing')
+  }
+})
+
 test('T2 covers farm clock via unit, pending save and fishing via smoke', () => {
   const result = plan([], { scope: ['infra'] })
   assert.deepEqual(result.unit, core.map(name => 'tests/unit/' + name + '.test.ts').sort())

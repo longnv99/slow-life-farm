@@ -127,7 +127,7 @@ it.each(kinds)('holds %s needs and products offline and never loses bond during 
   a.hunger = 29
   a.bond = 45
   f.herd = advanceHerd(f.herd, cycle(a))
-  const snap = decodeWorld({ revision: 1, schemaVersion: 5, savedAt: 1, data: f })
+  const snap = decodeWorld({ revision: 1, schemaVersion: worldVersion, savedAt: 1, data: f })
   expect(snap.data.herd.animals.find((b) => b.id === a.id)).toMatchObject({
     progress: cycle(a) / 4,
     bond: 45,

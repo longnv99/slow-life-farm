@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 07B · 17/12/2026
+
+Không thêm tài sản gameplay, dependency hoặc giấy phép. [Bốn ID thành phẩm](../src/farm/homestead.ts) dùng lại hình nguyên liệu hiện có trong túi, chưa phải art món cuối. ID trang trí và slot chỉ là dữ liệu. [Ảnh build](evidence/07B/stock-v6.png) dùng fixture tổng hợp, không chứa save cá nhân.
+
 ## D80 · 16/12/2026
 
 Chỉ thay hạ tầng kiểm thử và tài liệu. Không thêm asset, dependency hay giấy phép. Nhật ký và snapshot trong `test-results/` là dữ liệu cục bộ, giữ nguyên ảnh và clip lịch sử.

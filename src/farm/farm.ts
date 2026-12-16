@@ -16,6 +16,7 @@ import { validJournal, type Catch, type Journal } from '../fishing/journal'
 
 import { adjust, emptyStock, validStock, type Inventory } from '../inventory/items'
 import { relief } from '../inventory/trade'
+import { emptyHomestead, validHomestead, type Homestead } from './homestead'
 
 export type Action = 'till' | 'sow' | 'water' | 'feed' | 'pick' | 'remove'
 export type Plot = {
@@ -32,6 +33,7 @@ export type Plot = {
 export type { Inventory } from '../inventory/items'
 export { slots } from '../inventory/items'
 export type Farm = {
+  homestead: Homestead
   unlocks: { outside: number; greenhouse: boolean; goat: boolean; sheep: boolean; cow: boolean }
   journal: Journal
   pendingCatch: Catch | null
@@ -66,6 +68,7 @@ export function createFarm(): Farm {
   for (let n = 1; n <= b.plots; n++) plots['plot-' + n] = empty('plot-' + n)
   for (const id of starter) inventory[seed(id)] = b.seeds
   return {
+    homestead: emptyHomestead(),
     unlocks: { outside: b.plots, greenhouse: false, goat: false, sheep: false, cow: false },
     plots,
     inventory,
@@ -224,12 +227,13 @@ export function validFarm(value: unknown): value is Farm {
     ) ||
     f.herd.animals.some(({ species: k }) => k !== 'duck' && k !== 'chicken' && !f.unlocks[k]) ||
     Object.keys(f.plots).length !== f.unlocks.outside + (f.unlocks.greenhouse ? b.greenhouse : 0) ||
+    !validHomestead(f.homestead) ||
     !validJournal(f.journal, f.pendingCatch) ||
     !validStock(f.inventory, b.slots) ||
     !validStock(f.storage, b.storageSlots) ||
     !ids.every((id) => {
       const entry = f.journal[id]
-      return f.inventory[id]! + f.storage[id]! === (entry?.kept ?? 0) - (entry?.sold ?? 0)
+      return f.inventory[id]! + f.storage[id]! === (entry?.kept ?? 0) - (entry?.sold ?? 0) - (entry?.consumed ?? 0)
     })
   )
     return false

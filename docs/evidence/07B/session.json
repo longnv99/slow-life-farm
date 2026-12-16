@@ -1,0 +1,289 @@
+[
+  {
+    "session": "farm07b-1217",
+    "mode": "final",
+    "stage": "A",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "fresh": false,
+    "run": "test-results\\run-678VxY",
+    "started": 1797440691458,
+    "status": "failed",
+    "sources": {},
+    "routes": [
+      {
+        "tier": "P1",
+        "route": "inventory"
+      }
+    ],
+    "measurements": 1,
+    "samples": 0,
+    "samplesReused": 0,
+    "browserExecuted": 0,
+    "selection": {
+      "perf": "P1",
+      "route": "inventory",
+      "conditions": "farm07b-local"
+    },
+    "functional": "T0",
+    "performance": "P1",
+    "workers": 2,
+    "regression": false,
+    "forecast": null,
+    "ms": 42461,
+    "stepsReused": 0
+  },
+  {
+    "session": "farm07b-1217",
+    "mode": "final",
+    "stage": "A",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "reason": "Paused inventory has no continuous draws; measure autosave on porch",
+    "fresh": false,
+    "run": "test-results\\run-oCTY8C",
+    "started": 1797440747511,
+    "status": "baseline",
+    "sources": {
+      "build": "test-results\\run-678VxY"
+    },
+    "routes": [
+      {
+        "tier": "P1",
+        "route": "porch"
+      }
+    ],
+    "measurements": 1,
+    "samples": 1,
+    "samplesReused": 0,
+    "browserExecuted": 0,
+    "selection": {
+      "perf": "P1",
+      "route": "porch",
+      "conditions": "farm07b-local"
+    },
+    "functional": "T0",
+    "performance": "P1",
+    "workers": 2,
+    "regression": false,
+    "forecast": null,
+    "ms": 40579,
+    "stepsReused": 1
+  },
+  {
+    "session": "farm07b-1217",
+    "mode": "dev",
+    "stage": "B",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "fresh": false,
+    "run": "test-results\\run-7U1TeS",
+    "started": 1797440902920,
+    "status": "failed",
+    "sources": {},
+    "routes": [],
+    "measurements": 0,
+    "samples": 0,
+    "samplesReused": 0,
+    "browserExecuted": 0,
+    "selection": {},
+    "functional": "T1",
+    "performance": "P0",
+    "workers": 2,
+    "regression": false,
+    "forecast": null,
+    "ms": 9415,
+    "stepsReused": 0
+  },
+  {
+    "session": "farm07b-1217",
+    "mode": "targeted",
+    "stage": "C",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "fresh": false,
+    "run": "test-results\\run-ytBXF4",
+    "started": 1797440912955,
+    "status": "diagnostic",
+    "sources": {},
+    "routes": [],
+    "measurements": 0,
+    "samples": 0,
+    "samplesReused": 0,
+    "browserExecuted": 0,
+    "selection": {
+      "suite": [
+        "tests/unit/migration.test.ts"
+      ],
+      "name": "07B"
+    },
+    "functional": "T1",
+    "performance": "P0",
+    "workers": 2,
+    "regression": false,
+    "forecast": null,
+    "unitFilesReused": 0,
+    "unitPassed": 11,
+    "ms": 2962,
+    "stepsReused": 0
+  },
+  {
+    "session": "farm07b-1217",
+    "mode": "dev",
+    "stage": "B",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "fresh": false,
+    "run": "test-results\\run-DvCZfK",
+    "started": 1797440975024,
+    "status": "diagnostic",
+    "sources": {},
+    "routes": [],
+    "measurements": 0,
+    "samples": 0,
+    "samplesReused": 0,
+    "browserExecuted": 0,
+    "selection": {},
+    "functional": "T1",
+    "performance": "P0",
+    "workers": 2,
+    "regression": false,
+    "forecast": null,
+    "ms": 17319,
+    "stepsReused": 0
+  },
+  {
+    "session": "farm07b-1217",
+    "mode": "targeted",
+    "stage": "C",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "fresh": false,
+    "run": "test-results\\run-HiLT0a",
+    "started": 1797441015195,
+    "status": "diagnostic",
+    "sources": {},
+    "routes": [],
+    "measurements": 0,
+    "samples": 0,
+    "samplesReused": 0,
+    "browserExecuted": 5,
+    "selection": {
+      "suite": [
+        "tests/browser/inventory.spec.ts"
+      ],
+      "name": "07B"
+    },
+    "functional": "T1",
+    "performance": "P0",
+    "workers": 2,
+    "regression": false,
+    "forecast": null,
+    "browserReused": 0,
+    "ms": 37944,
+    "stepsReused": 0
+  },
+  {
+    "session": "farm07b-1217",
+    "mode": "targeted",
+    "stage": "C",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "fresh": false,
+    "run": "test-results\\run-FF75qF",
+    "started": 1797441105082,
+    "status": "diagnostic",
+    "sources": {},
+    "routes": [],
+    "measurements": 0,
+    "samples": 0,
+    "samplesReused": 0,
+    "browserExecuted": 0,
+    "selection": {
+      "suite": [
+        "tests/unit/migration.test.ts"
+      ],
+      "name": "07B"
+    },
+    "functional": "T1",
+    "performance": "P0",
+    "workers": 2,
+    "regression": false,
+    "forecast": null,
+    "unitFilesReused": 0,
+    "unitPassed": 12,
+    "ms": 3186,
+    "stepsReused": 0
+  },
+  {
+    "session": "farm07b-1217",
+    "mode": "targeted",
+    "stage": "C",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "fresh": false,
+    "run": "test-results\\run-efbVjJ",
+    "started": 1797441108765,
+    "status": "diagnostic",
+    "sources": {},
+    "routes": [],
+    "measurements": 0,
+    "samples": 0,
+    "samplesReused": 0,
+    "browserExecuted": 4,
+    "selection": {
+      "suite": [
+        "tests/browser/inventory.spec.ts"
+      ],
+      "name": "SAVE-02"
+    },
+    "functional": "T1",
+    "performance": "P0",
+    "workers": 2,
+    "regression": false,
+    "forecast": null,
+    "browserReused": 0,
+    "ms": 27567,
+    "stepsReused": 0
+  },
+  {
+    "session": "farm07b-1217",
+    "mode": "final",
+    "stage": "D",
+    "base": "0fd32ddce85f5dbd3682a9061639645b919f014b",
+    "fresh": false,
+    "run": "test-results\\run-Lrajnr",
+    "started": 1797441179186,
+    "status": "review-open",
+    "sources": {
+      "build": "test-results\\run-efbVjJ"
+    },
+    "routes": [
+      {
+        "tier": "P1",
+        "route": "porch"
+      }
+    ],
+    "measurements": 1,
+    "samples": 1,
+    "samplesReused": 0,
+    "browserExecuted": 77,
+    "selection": {
+      "scope": [
+        "save,inventory,fishing,farm,session"
+      ],
+      "task": "sub-phase",
+      "perf": "P1",
+      "route": "porch",
+      "conditions": "farm07b-local"
+    },
+    "functional": "T2 Extended",
+    "performance": "P1",
+    "workers": 2,
+    "regression": true,
+    "forecast": {
+      "matched": 65,
+      "serialBrowserSeconds": 1414
+    },
+    "unitFilesReused": 0,
+    "unitPassed": 319,
+    "browserReused": 0,
+    "reviewOpen": true,
+    "ms": 1119454,
+    "stepsReused": 1,
+    "snapshot": "test-results\\run-Lrajnr\\snapshot.json",
+    "checksum": "fe43d08ba903f1456a3c71208fd8732162aea6c08f6d41ae9140ac0ea459c790"
+  }
+]

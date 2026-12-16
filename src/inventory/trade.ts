@@ -1,6 +1,7 @@
 import { balance, seed, varieties, crops } from '../farm/config'
 import type { Farm, Result } from '../farm/farm'
 import type { FishId } from '../fishing/config'
+import { debitFish } from '../fishing/journal'
 import { adjust, items } from './items'
 
 export type Order = { kind: 'deposit' | 'withdraw' | 'buy' | 'sell'; id: string; quantity: number }
@@ -49,9 +50,9 @@ export function trade(f: Farm, { kind, id, quantity }: Order): Result {
   if (!inventory) return deny(buy ? 'Túi đầy · Chưa trừ tiền' : 'Trong túi không đủ đồ để bán')
   let journal = f.journal
   if (!buy && item.category === 'fish') {
-    const entry = journal[id as FishId]
-    if (!entry || entry.kept < (entry.sold ?? 0) + quantity) return deny('Số cá không khớp với sổ')
-    journal = { ...journal, [id]: { ...entry, sold: (entry.sold ?? 0) + quantity } }
+    const next = debitFish(journal, id as FishId, 'sold', quantity)
+    if (!next) return deny('Số cá không khớp với sổ')
+    journal = next
   }
   return {
     ok: true,

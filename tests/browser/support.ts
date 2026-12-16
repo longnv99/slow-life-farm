@@ -5,7 +5,7 @@ import type { Farm } from '../../src/farm/farm'
 import { storage } from '../../src/config'
 import { player } from '../../src/world/layout'
 import { timing } from '../../src/config'
-type Fixture = Omit<Farm, 'unlocks' | 'herd' | 'journal' | 'pendingCatch' | 'money' | 'storage'>
+type Fixture = Pick<Farm, 'plots' | 'inventory' | 'activeSeconds' | 'farmClock' | 'speed'>
 export async function snapshot(page: Page, write?: Fixture, key = 'current') {
   return page.evaluate(
     async ({ dbName, write, key, version }) => {

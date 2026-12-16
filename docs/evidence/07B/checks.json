@@ -1,0 +1,566 @@
+{
+  "run": "run-Lrajnr",
+  "units": [
+    {
+      "suite": "animals.test.ts",
+      "status": "passed",
+      "passed": 18
+    },
+    {
+      "suite": "bonding.test.ts",
+      "status": "passed",
+      "passed": 38
+    },
+    {
+      "suite": "contact.test.ts",
+      "status": "passed",
+      "passed": 23
+    },
+    {
+      "suite": "controls.test.ts",
+      "status": "passed",
+      "passed": 13
+    },
+    {
+      "suite": "expansion.test.ts",
+      "status": "passed",
+      "passed": 22
+    },
+    {
+      "suite": "farm-session.test.ts",
+      "status": "passed",
+      "passed": 8
+    },
+    {
+      "suite": "farm.test.ts",
+      "status": "passed",
+      "passed": 17
+    },
+    {
+      "suite": "fishing.test.ts",
+      "status": "passed",
+      "passed": 23
+    },
+    {
+      "suite": "fixtures.test.ts",
+      "status": "passed",
+      "passed": 31
+    },
+    {
+      "suite": "gardening.test.ts",
+      "status": "passed",
+      "passed": 8
+    },
+    {
+      "suite": "hands.test.ts",
+      "status": "passed",
+      "passed": 31
+    },
+    {
+      "suite": "inventory.test.ts",
+      "status": "passed",
+      "passed": 9
+    },
+    {
+      "suite": "loop.test.ts",
+      "status": "passed",
+      "passed": 5
+    },
+    {
+      "suite": "migration.test.ts",
+      "status": "passed",
+      "passed": 12
+    },
+    {
+      "suite": "plants.test.ts",
+      "status": "passed",
+      "passed": 8
+    },
+    {
+      "suite": "save.test.ts",
+      "status": "passed",
+      "passed": 8
+    },
+    {
+      "suite": "surroundings.test.ts",
+      "status": "passed",
+      "passed": 6
+    },
+    {
+      "suite": "target.test.ts",
+      "status": "passed",
+      "passed": 21
+    },
+    {
+      "suite": "world.test.ts",
+      "status": "passed",
+      "passed": 18
+    }
+  ],
+  "functional": [
+    {
+      "file": "animals.spec.ts",
+      "name": "coop / garden migration, joystick, gate, nap and waking up",
+      "status": "passed",
+      "ms": 90465
+    },
+    {
+      "file": "camera.spec.ts",
+      "name": "desktop / PA-02 camera rest, projection, motion controls and reload",
+      "status": "passed",
+      "ms": 13886
+    },
+    {
+      "file": "camera.spec.ts",
+      "name": "touch / PA-02 camera rest, projection, motion controls and reload",
+      "status": "passed",
+      "ms": 6583
+    },
+    {
+      "file": "contact.spec.ts",
+      "name": "mouse / PB-02 harvest without audio or vibration, transaction outcome and reload",
+      "status": "passed",
+      "ms": 15110
+    },
+    {
+      "file": "contact.spec.ts",
+      "name": "touch / PB-02 harvest without audio or vibration, transaction outcome and reload",
+      "status": "passed",
+      "ms": 13974
+    },
+    {
+      "file": "controls.spec.ts",
+      "name": "PA-03 desktop movement tap and sprint during captured mouse look",
+      "status": "passed",
+      "ms": 5340
+    },
+    {
+      "file": "controls.spec.ts",
+      "name": "PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload",
+      "status": "passed",
+      "ms": 9575
+    },
+    {
+      "file": "controls.spec.ts",
+      "name": "PA-03 hybrid / toggle watering starts once and stops without another use",
+      "status": "passed",
+      "ms": 13629
+    },
+    {
+      "file": "controls.spec.ts",
+      "name": "PA-03 hybrid / run, stick, swipe, independent capture loss, swap, jump and rotate",
+      "status": "passed",
+      "ms": 6620
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "duck eggs and yard at capacity",
+      "status": "passed",
+      "ms": 49988
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "buy land, greenhouse, barn, livestock and a new seed, reload",
+      "status": "passed",
+      "ms": 15017
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "mouse / care, interrupt and hold a basket, reload the product",
+      "status": "passed",
+      "ms": 36655
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "touch / care, interrupt and hold a basket, reload the product",
+      "status": "passed",
+      "ms": 34139
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "cow mouse / PB-05A feed, interrupt eating, pet once and reload",
+      "status": "passed",
+      "ms": 32508
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "duck touch / PB-05A feed, interrupt eating, pet once and reload",
+      "status": "passed",
+      "ms": 32098
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "walk the four stages in a mixed field, select every seed on touch",
+      "status": "passed",
+      "ms": 10079
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm desktop / 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload",
+      "status": "passed",
+      "ms": 19785
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm desktop / rejects corrupt farm data without overwriting the old snapshot",
+      "status": "passed",
+      "ms": 3499
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm desktop / 1366x768 ripe crops, double pick and reload keep a single reward",
+      "status": "passed",
+      "ms": 18218
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm desktop / full inventory preserves the plant, then explicit removal clears it",
+      "status": "passed",
+      "ms": 15784
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm desktop / stage seeded",
+      "status": "passed",
+      "ms": 14114
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm desktop / stage sprout",
+      "status": "passed",
+      "ms": 14981
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm desktop / stage growing",
+      "status": "passed",
+      "ms": 11534
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm touch / touch tools and continuous watering over adjacent plots",
+      "status": "passed",
+      "ms": 13005
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "live farm / touch lettuce from bare ground through all stages with the active 4x clock",
+      "status": "passed",
+      "ms": 111178
+    },
+    {
+      "file": "fishing.spec.ts",
+      "name": "FISH-05 full bag retains the pending reward until explicit release",
+      "status": "passed",
+      "ms": 5062
+    },
+    {
+      "file": "fishing.spec.ts",
+      "name": "G02 locked movement, line break and slack escape at the dock",
+      "status": "passed",
+      "ms": 51893
+    },
+    {
+      "file": "fishing.spec.ts",
+      "name": "P08 C01–03 mouse hold immediately after choosing the rod between frames",
+      "status": "passed",
+      "ms": 13376
+    },
+    {
+      "file": "fishing.spec.ts",
+      "name": "G06 switch, cancel, pause via journal, timeout and reload while casting",
+      "status": "passed",
+      "ms": 37442
+    },
+    {
+      "file": "fixtures.spec.ts",
+      "name": "mouse / PB-03 F11 locked greenhouse explains the shop and blocks passage",
+      "status": "passed",
+      "ms": 21536
+    },
+    {
+      "file": "fixtures.spec.ts",
+      "name": "mouse / PB-03 H01–06 H12–14 cabin, rest, rotate and place",
+      "status": "passed",
+      "ms": 34083
+    },
+    {
+      "file": "fixtures.spec.ts",
+      "name": "touch / PB-03 F11 locked greenhouse explains the shop and blocks passage",
+      "status": "passed",
+      "ms": 17824
+    },
+    {
+      "file": "fixtures.spec.ts",
+      "name": "touch / PB-03 H01–06 H12–14 cabin, rest, rotate and place",
+      "status": "passed",
+      "ms": 29642
+    },
+    {
+      "file": "fixtures.spec.ts",
+      "name": "desktop / 07A H01 H04 switch back to auto and walk through the open store leaf",
+      "status": "passed",
+      "ms": 21523
+    },
+    {
+      "file": "fixtures.spec.ts",
+      "name": "desktop / 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption",
+      "status": "passed",
+      "ms": 28943
+    },
+    {
+      "file": "fixtures.spec.ts",
+      "name": "touch / 07A H01 H04 switch back to auto and walk through the open store leaf",
+      "status": "passed",
+      "ms": 20269
+    },
+    {
+      "file": "fixtures.spec.ts",
+      "name": "touch / 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption",
+      "status": "passed",
+      "ms": 20412
+    },
+    {
+      "file": "gardening.spec.ts",
+      "name": "mouse / PB-04 F05 last seeds drag, revisit, release and reload",
+      "status": "passed",
+      "ms": 14794
+    },
+    {
+      "file": "gardening.spec.ts",
+      "name": "mouse / PB-04 F09 full mid-row drag, revisit, release and reload",
+      "status": "passed",
+      "ms": 19583
+    },
+    {
+      "file": "gardening.spec.ts",
+      "name": "mouse / PB-04 F01 F09 locked extension to ripe bed and back without a second reward",
+      "status": "passed",
+      "ms": 18439
+    },
+    {
+      "file": "gardening.spec.ts",
+      "name": "mouse / PB-04 F12 only sprays eligible greenhouse beds",
+      "status": "passed",
+      "ms": 22152
+    },
+    {
+      "file": "gardening.spec.ts",
+      "name": "touch / PB-04 F05 last seeds drag, revisit, release and reload",
+      "status": "passed",
+      "ms": 14150
+    },
+    {
+      "file": "gardening.spec.ts",
+      "name": "touch / PB-04 F09 full mid-row drag, revisit, release and reload",
+      "status": "passed",
+      "ms": 13899
+    },
+    {
+      "file": "gardening.spec.ts",
+      "name": "touch / PB-04 F01 F09 locked extension to ripe bed and back without a second reward",
+      "status": "passed",
+      "ms": 14135
+    },
+    {
+      "file": "gardening.spec.ts",
+      "name": "touch / PB-04 F12 only sprays eligible greenhouse beds",
+      "status": "passed",
+      "ms": 19849
+    },
+    {
+      "file": "hands.spec.ts",
+      "name": "keyboard / PA-04 two arms, six slots, FOV, look, jump and reset",
+      "status": "passed",
+      "ms": 22934
+    },
+    {
+      "file": "hands.spec.ts",
+      "name": "touch / PA-04 two arms, six slots, FOV, look, jump and reset",
+      "status": "passed",
+      "ms": 21731
+    },
+    {
+      "file": "hands.spec.ts",
+      "name": "harvest basket / PA-04 a harvest survives a tool swap and leaves only inventory in the save",
+      "status": "passed",
+      "ms": 15158
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once",
+      "status": "passed",
+      "ms": 7194
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "07B SAVE-02 recover missing current from v5 previous",
+      "status": "passed",
+      "ms": 4757
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "07B SAVE-02 recover missing current from v5 beforeReplace",
+      "status": "passed",
+      "ms": 5770
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint",
+      "status": "passed",
+      "ms": 11098
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "07B SAVE-02 denied IndexedDB never starts a writable replacement",
+      "status": "passed",
+      "ms": 2482
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "1366x768 / LIFE-01 sell each product, buy once, transfer, equip and reload",
+      "status": "passed",
+      "ms": 14484
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "667x375 / LIFE-01 sell each product, buy once, transfer, equip and reload",
+      "status": "passed",
+      "ms": 13119
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "LIFE-02 zero coins, claim once and reject full storage",
+      "status": "passed",
+      "ms": 5664
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "SAVE-01 deposit while pending, reload and keep one fish",
+      "status": "passed",
+      "ms": 5969
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous",
+      "status": "passed",
+      "ms": 6249
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport",
+      "status": "passed",
+      "ms": 7630
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "SAVE-05 Web Locks blocks a second writer until the first closes",
+      "status": "passed",
+      "ms": 7190
+    },
+    {
+      "file": "inventory.spec.ts",
+      "name": "SAVE-05 no Web Locks, stale revision cannot overwrite another client",
+      "status": "passed",
+      "ms": 2884
+    },
+    {
+      "file": "loading.spec.ts",
+      "name": "spawn waits for Lake, restoration and the main frame before enabling the HUD",
+      "status": "passed",
+      "ms": 4499
+    },
+    {
+      "file": "movement.spec.ts",
+      "name": "keyboard / PA-01 stop, jump at dock, reset and interrupt movement",
+      "status": "passed",
+      "ms": 13802
+    },
+    {
+      "file": "movement.spec.ts",
+      "name": "stick / PA-01 stop, jump at dock, reset and interrupt movement",
+      "status": "passed",
+      "ms": 12691
+    },
+    {
+      "file": "surroundings.spec.ts",
+      "name": "keyboard / PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards",
+      "status": "passed",
+      "ms": 20521
+    },
+    {
+      "file": "surroundings.spec.ts",
+      "name": "stick / PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards",
+      "status": "passed",
+      "ms": 20733
+    },
+    {
+      "file": "target.spec.ts",
+      "name": "mouse / PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss",
+      "status": "passed",
+      "ms": 13005
+    },
+    {
+      "file": "target.spec.ts",
+      "name": "mouse / PB-01 P09 P11 near miss at the porch, read the lake sign and turn away",
+      "status": "passed",
+      "ms": 9382
+    },
+    {
+      "file": "target.spec.ts",
+      "name": "touch / PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss",
+      "status": "passed",
+      "ms": 12658
+    },
+    {
+      "file": "target.spec.ts",
+      "name": "touch / PB-01 P09 P11 near miss at the porch, read the lake sign and turn away",
+      "status": "passed",
+      "ms": 8977
+    }
+  ],
+  "exclusive": [
+    {
+      "file": "animals.spec.ts",
+      "name": "desktop / chicken care, feed, water, pet and collect across reload",
+      "status": "passed",
+      "ms": 67067
+    },
+    {
+      "file": "animals.spec.ts",
+      "name": "mobile / chicken care, feed, water, pet and collect across reload",
+      "status": "passed",
+      "ms": 64454
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "full garden and greenhouse valve",
+      "status": "passed",
+      "ms": 48457
+    },
+    {
+      "file": "depth.spec.ts",
+      "name": "full meadow with three herds",
+      "status": "passed",
+      "ms": 39838
+    },
+    {
+      "file": "farm.spec.ts",
+      "name": "farm desktop / garden overview with all twelve beds at maturity",
+      "status": "passed",
+      "ms": 24131
+    },
+    {
+      "file": "fishing.spec.ts",
+      "name": "mouse / G05 complete fishing cycle, reload, journal and decision",
+      "status": "passed",
+      "ms": 53812
+    },
+    {
+      "file": "fishing.spec.ts",
+      "name": "touch / G05 complete fishing cycle, reload, journal and decision",
+      "status": "passed",
+      "ms": 63198
+    }
+  ]
+}

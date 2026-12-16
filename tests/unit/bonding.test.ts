@@ -1,3 +1,4 @@
+import { worldVersion } from '../../src/persistence/world'
 import { expect, it, vi } from 'vitest'
 import { Color, Group, InstancedMesh, Matrix4, PerspectiveCamera, Vector3 } from 'three'
 import { BatchJoint } from '../../src/render/batch'
@@ -44,7 +45,7 @@ async function scene(k: Species, fail = false) {
   a.produced = 1
   expect(validFarm(data)).toBe(true)
   const session = new FarmSession(() => {})
-  let saved = { data, schemaVersion: 5, savedAt: 1, revision: 1 }
+  let saved = { data, schemaVersion: worldVersion, savedAt: 1, revision: 1 }
   await session.load(async () => ({
     load: async () => saved,
     backup: async () => null,
