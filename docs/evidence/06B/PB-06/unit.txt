@@ -1,0 +1,12 @@
+﻿
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/surroundings.test.ts
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  18:53:09
+   Duration  1.24s (transform 218ms, setup 0ms, import 620ms, tests 106ms, environment 0ms)

@@ -1,0 +1,107 @@
+import { expect, test, type Page } from '@playwright/test'
+import { writeFileSync } from 'node:fs'
+import { sample } from '../../tests/performance/sample'
+import { expanded } from '../../tests/fullFarm'
+import { open, snapshot, trackScene, walk, measureScene, controls } from '../../tests/browser/support'
+import { act, advance, createFarm, stage, validFarm } from '../../src/farm/farm'
+import { crops, seed, varieties } from '../../src/farm/config'
+import { trade } from '../../src/inventory/trade'
+
+const output = process.env.DEPTH_EVIDENCE ? 'docs/evidence/06/' : 'test-results/depth/'
+const duration = Number(process.env.DEPTH_MS || 2000)
+test.describe.configure({ timeout: 360000 })
+test.use({ viewport: { width: 1366, height: 768 } })
+
+// One validated seed per worker. No test mutates another test's farm.
+let seedFarm: ReturnType<typeof expanded> | undefined
+function peak() {
+  if (seedFarm) return structuredClone(seedFarm)
+  let f = expanded()
+  f.money = 1500
+  for (const crop of varieties) {
+    const r = trade(f, { id: seed(crop), kind: 'buy', quantity: 12 })
+    if (!r.ok) throw Error(r.message)
+    f = r.farm
+  }
+  for (const [i, id] of Object.keys(f.plots).entries()) {
+    const crop = varieties[i % 8]!
+    for (const action of ['till', 'sow', 'water'] as const) {
+      const r = act(f, id, action, crop, 0)
+      if (!r.ok) throw Error(r.message)
+      f = r.farm
+    }
+  }
+  for (let n = 0; n < 450; n++) f = advance(f, 4, 'rain')
+  expect(validFarm(f)).toBe(true)
+  expect(Object.values(f.plots).filter((p) => stage(p) === 'mature')).toHaveLength(60)
+  seedFarm = f
+  return structuredClone(f)
+}
+
+async function photo(page: Page, name: string) {
+  await page.keyboard.press('h')
+  await expect(page.locator('footer')).toBeHidden()
+  await page.screenshot({ path: output + name + '.png' })
+  await page.keyboard.press('h')
+  await expect(page.locator('footer')).toBeVisible()
+}
+async function centerAisle(page: Page, x: number) {
+  for (let i = 0; i < 4; i++) {
+    // walk() already verifies three stable frames after release.
+    const at = await page.evaluate(
+      target => { window.gateSample("check",target);return new DOMMatrix(window.view).inverse().m41 }, x,
+    )
+    if (Math.abs(at - x) < 0.24) return
+    await walk(page, at > x ? 'a' : 'd', at > x ? x + 0.12 : x - 0.12)
+  }
+  await page.evaluate(target=>window.gateSample('final',target),x)
+  throw Error('Cannot align with gate')
+}
+
+test('duck eggs and yard at capacity',{tag:'@performance'}, async ({ page }) => {
+  await trackScene(page)
+  await page.addInitScript(() => {
+    const events = window.gateEvents = []
+    const sample = window.gateSample = (event,target) => {
+      const m = new DOMMatrix(window.view).inverse()
+      events.push({event,target,x:m.m41,z:m.m43,t:performance.now()})
+    }
+    for (const name of ['keydown','keyup'])
+      addEventListener(name,e=>sample(name,e.code),true)
+  })
+  const errors = await open(page, peak())
+  const aim = controls(page, false)
+  await page.keyboard.down('Shift')
+  await walk(page, 'w', -4.95)
+  await walk(page, 'd', 33.75)
+  await page.keyboard.up('Shift')
+  await walk(page, 'd', 35.87)
+  await centerAisle(page, 36)
+  await walk(page, 's', 3.3)
+  await aim(36, 6, 0.38)
+  await photo(page, 'ducks')
+  await aim()
+  await walk(page, 's', 11.9)
+  await walk(page, 'a', 34.19)
+  await aim(33.4, 13.4, 0.78)
+  await expect(page.locator('.feedback')).toContainText('Nhặt trứng · 6')
+  await page.keyboard.press('e')
+  await page.keyboard.press('e')
+  await expect.poll(async () => (await snapshot(page))!.data.inventory.duckEgg).toBe(6)
+  await aim()
+  await walk(page, 'd', 35.94)
+  await centerAisle(page, 36)
+  await walk(page, 'w', -1.35)
+  await page.keyboard.down('Shift')
+  await walk(page, 'a', 25.05)
+  await page.keyboard.up('Shift')
+  await centerAisle(page, 25)
+  await walk(page, 's', 5.04)
+  await aim(25, 7, 0.45)
+  await photo(page, 'hens')
+  expect(errors).toEqual([])
+})
+
+test.afterEach(async ({page})=>{
+  writeFileSync(process.env.GATELOG,JSON.stringify(await page.evaluate(()=>window.gateEvents),null,2))
+})

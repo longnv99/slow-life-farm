@@ -1,0 +1,54 @@
+import {expect,test} from '@playwright/test'
+import {open,walk,trackScene} from '../../tests/browser/support'
+import {expanded} from '../../tests/fullFarm'
+import {sample} from '../../tests/performance/sample'
+import {renameSync,writeFileSync,mkdirSync} from 'node:fs'
+const out=process.env.FOLDER!
+mkdirSync(out,{recursive:true})
+const clips=!!process.env.CLIPS
+for(const name of clips?['trail','glass','pond']:['walk1','walk2','walk3']){
+test(name,{tag:'@performance'},async({page,browser})=>{
+ await trackScene(page)
+ await page.addInitScript(()=>history.replaceState(null,'','?pb06=rain'))
+ const errors=await open(page,name==='glass'?expanded():undefined)
+ const events:any[]=[]
+ const go=async(key:'a'|'d'|'w'|'s',n:number)=>{
+   events.push([key,n,await page.evaluate(()=>performance.now())])
+   await walk(page,key,n)
+ }
+ const shot=async(id:string)=>page.screenshot({path:out+'/'+id+'.jpg',quality:92})
+ const tilt=async()=>{await page.mouse.move(620,228);await page.mouse.down();await page.mouse.move(620,566,{steps:12});await page.mouse.up()}
+ if(!clips){
+   await page.waitForTimeout(3000)
+   const p=sample(page,'walk',browser.version())
+   await page.waitForFunction(()=>window.measuring)
+   events.push(['start',await page.evaluate(()=>performance.now())])
+   await tilt()
+   for(let i=0;i<3;i++){
+     await go('w',-2.58);await go('d',4);await go('a',.1);await go('w',-11.15);await go('s',-.35)
+   }
+   await p
+   renameSync('measurement.json',out+'/'+name+'.json')
+ }else{
+   const v=page.video()!
+   if(name==='trail'){
+     await tilt()
+     await go('w',-2.58);await go('d',4);await shot('leaves')
+     await go('a',.1);await go('w',-10.2);await go('s',-7.1);await shot('prints')
+     await go('s',-.24);await shot('porch')
+   }else{
+     await page.keyboard.down('Shift');await go('w',-4.94)
+     await go('d',name==='pond'?33.6:12.4);await page.keyboard.up('Shift')
+     await go('d',name==='pond'?35.94:13.93)
+     if(name==='pond'){
+       await tilt();await go('s',5.8);await shot('splash');await go('s',7);await shot('pond')
+     }else{
+       await go('s',11.5);await shot('glass');await tilt();await go('w',8.6);await shot('stone')
+     }
+   }
+   await page.waitForTimeout(700);await page.close();await v.saveAs(out+'/'+name+'.webm')
+ }
+ writeFileSync(out+'/'+name+'-events.json',JSON.stringify({events,errors}))
+ expect(errors).toEqual([])
+})
+}

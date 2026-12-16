@@ -330,7 +330,20 @@ test('tool leaf, shared grip, view and directly modified specs have distinct pat
   includes(mixed,'animals')
   assert.ok(!mixed.exclude.length)
   const landscape = plan(['src/render/nature.ts'], { catalog: ['tests/browser/depth.spec.ts'] })
-  assert.deepEqual(landscape.browser,['tests/browser/loading.spec.ts','tests/browser/scene.spec.ts'])
+  assert.deepEqual(landscape.browser,[
+    'tests/browser/loading.spec.ts','tests/browser/scene.spec.ts','tests/browser/surroundings.spec.ts',
+  ])
+})
+
+test('PB-06 follows ground, shelter, vegetation, motion, audio and the shared frame', () => {
+  for (const file of ['world/ground.ts','world/shelter.ts','world/surroundings.ts','render/breeze.ts',
+    'render/nature.ts','render/traces.ts','render/terrain.ts','render/Lake.tsx','audio/footsteps.ts',
+    'audio/farm.ts','core/preview.ts','input/input.ts','core/loop.ts']) {
+    const result = plan(['src/'+file],{task:'sub-phase'})
+    checkUnits(result,[...core,'surroundings'])
+    includes(result,'surroundings')
+    assert.equal(result.tier,'T2')
+  }
 })
 
 test('only known indirect cases may be pruned, direct, helper, closure and timing changes retain coverage', () => {

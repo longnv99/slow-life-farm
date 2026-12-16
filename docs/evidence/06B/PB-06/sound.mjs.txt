@@ -1,0 +1,71 @@
+import { chromium } from '@playwright/test'
+import { preview } from 'vite'
+import { writeFile } from 'node:fs/promises'
+const browser = await chromium.launch({args:['--enable-gpu','--enable-unsafe-swiftshader']})
+const server = await preview({ preview:{ host:'127.0.0.1',port:4185,strictPort:true } })
+try {
+  for (const mode of ['shower','dry']) {
+    const page = await browser.newPage({viewport:{width:1366,height:768}})
+    await page.addInitScript(()=>{
+      const original = AudioNode.prototype.connect
+      const play = AudioBufferSourceNode.prototype.start
+      window.audioLog = []
+      AudioNode.prototype.connect = function (to,...rest) {
+        if (to === this.context.destination) {
+          if (!window.copy) {
+            const stream = this.context.createMediaStreamDestination()
+            window.copy = stream
+            const recorder = window.recorder = new MediaRecorder(stream.stream,{mimeType:'audio/webm'})
+            const data=[]
+            recorder.ondataavailable = e=>data.push(e.data)
+            window.bytes = new Promise(resolve=>recorder.onstop=async()=>{
+              const file = new Blob(data)
+              const reader = new FileReader()
+              reader.onload=()=>resolve(reader.result.split(',')[1])
+              reader.readAsDataURL(file)
+            })
+            recorder.start()
+          }
+          original.call(this,window.copy,...rest)
+        }
+        return original.call(this,to,...rest)
+      }
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        if(this.buffer && this.buffer.duration<.5) {
+          const a=this.buffer.getChannelData(0)
+          window.audioLog.push({t:this.context.currentTime,ms:Math.round(this.buffer.duration*1000),peak:a.reduce((n,x)=>Math.max(n,Math.abs(x)),0)})
+        }
+        return play.apply(this,args)
+      }
+    })
+    await page.goto('http://127.0.0.1:4185/?pb06='+mode)
+    await page.locator('footer').waitFor()
+    await page.waitForTimeout(3000)
+    async function go(k,ms) {
+      await page.keyboard.down(k)
+      await page.waitForTimeout(ms)
+      await page.keyboard.up(k)
+      await page.waitForTimeout(500)
+    }
+    await go('w',1070)
+    await go('d',1520)
+    await go('a',1520)
+    await go('w',3620)
+    await go('s',4000)
+    await page.waitForTimeout(500)
+    const bytes=await page.evaluate(()=>{window.recorder.stop();return window.bytes})
+    const events=await page.evaluate(()=>window.audioLog)
+    const path='test-results/pb06/'+mode
+    await writeFile(path+'.webm',Buffer.from(bytes,'base64'))
+    const playback=await page.evaluate(async base=>{
+      const ctx=new OfflineAudioContext(1,1,48000)
+      const decoded=await ctx.decodeAudioData(Uint8Array.from(atob(base),s=>s.charCodeAt(0)).buffer)
+      const a=decoded.getChannelData(0)
+      return {duration:decoded.duration, peak:a.reduce((n,x)=>Math.max(n,Math.abs(x)),0),
+        rms:Math.sqrt(a.reduce((n,x)=>n+x*x,0)/a.length)}
+    },bytes)
+    console.log(mode,playback,events.map(e=>e.ms))
+    await writeFile(path+'.json',JSON.stringify({events,playback}))
+    await page.close()
+  }
+} finally {await browser.close();await server.close()}

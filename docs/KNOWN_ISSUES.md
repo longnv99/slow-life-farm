@@ -1,5 +1,12 @@
 # Known issues
 
+## PB-06 · 16/12/2026
+
+- **PB06-01 · UNVERIFIED.** [W01–07](evidence/06B/PB-06/README.md) cần playtest người chơi, thường/Giảm rung, loa và tai nghe, Android/iOS thật, độ trễ bước đầu và độ rõ tại mép mái, lối gỗ, luống và bờ ao. Mưa thử, bóng tĩnh và vật liệu nền là mẫu 06B. Chưa kiểm mọi góc, mọi điều kiện ánh sáng hay tích hợp snapshot 08. Chưa có stress và soak.
+- **PB05B-02 · Vẫn mở.** Tái hiện ở cổng gà x = 25 sau khi lấy 6 trứng vịt trên cả [bản gốc](evidence/06B/PB-06/gate-base.json) và [PB-06](evidence/06B/PB-06/gate-after.json). Trừ dư 12 cm ngoài quãng trượt khi căn ngắn làm nhả phím sớm. Chỉnh riêng helper trong depth để hướng vào tâm và đọc lại sau lần cuối, giữ bốn lần chỉnh và ngưỡng <0,24 m. Cần theo dõi thêm ở tốc độ khung khác, giữ yêu cầu hồi quy cũ.
+- **PB06-02 · OPEN.** Giữ điều tra khung dài lúc xoay lần đầu từ hiên cùng K11-03 / P06-02. [Kiểm 10 lần mỗi lượt](evidence/06B/PB-06/turns.json) còn 133,4 ms ở lần đầu mới. Có thêm khung 133,3 ms vườn đầy và 116,6 ms G05 chuột ở mẫu ngắn. [Đối chứng và điều kiện kiểm lại](evidence/06B/PB-06/README.md). Không thay ngưỡng.
+- D69 mở đến PB-06. Giữ mọi issue trước, kể cả PB05B-01–03 và toàn bộ yêu cầu 06A/06B. Chưa đóng 06B, chưa mở 07.
+
 ## PB-05B · 16/12/2026
 
 - **PB05B-01 · UNVERIFIED.** [Tại bến](evidence/06B/PB-05B/README.md), phép thử lấy mẫu cả vòng tại hướng thẳng. Cần người chơi duyệt ngón tay, tư thế xoay cẳng tay, độ mỏi, tiếp xúc với từng cỡ cá, đường nhìn ở biên xoay, cảm giác nhả và giật, hai chế độ thường/Giảm rung. Chưa xác nhận hết góc bờ, màn dọc, đổi hướng gấp lúc thả, âm trên loa và rung máy thật. Nút và thanh slot có thể che một phần tay áo và đáy giỏ trên màn thấp. Reload về hiên dùng thẻ cá chờ theo D76. Hình cuối ở 09.4.

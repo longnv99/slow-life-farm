@@ -14,6 +14,7 @@ const sections = {
   nature: 'nature(b, low)',
   finish: 'b.finish()',
   terrain: 'terrain()',
+  terrainLocal: 'terrain(air)',
   shore: 'createShore()',
   shoreShared: 'createShore(maps.pine)',
   garden: 'garden(maps)',

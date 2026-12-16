@@ -195,6 +195,7 @@ export class Batch {
     for (const [shape, items] of this.buckets) {
       const [geo, mat] = geometry[shape]
       const mesh = new InstancedMesh(geo, mat, items.length)
+      mesh.name = shape
       for (const [i, item] of items.entries()) {
         mesh.setMatrixAt(i, item.matrix)
         mesh.setColorAt(i, item.color)

@@ -150,15 +150,20 @@ test('full meadow with three herds', { tag: '@performance' }, async ({ page, bro
 })
 
 async function centerAisle(page: Page, x: number) {
-  for (let i = 0; i < 4; i++) {
-    // walk() already verifies three stable frames after release.
-    const at = await page.evaluate(
-      () => new DOMMatrix((window as Window & { view?: number[] }).view!).inverse().m41,
-    )
-    if (Math.abs(at - x) < 0.24) return
-    await walk(page, at > x ? 'a' : 'd', at > x ? x + 0.12 : x - 0.12)
+  const position = () => page.evaluate(() => {
+    const eye = new DOMMatrix((window as Window & { view?: number[] }).view!).inverse()
+    return { x: eye.m41, z: eye.m43, time: performance.now() }
+  })
+  let at = await position()
+  for (let i = 0; i < 4 && Math.abs(at.x - x) >= 0.24; i++) {
+    // walk() already subtracts braking distance. Another offset can make
+    // the release condition true before the first movement tick.
+    const before = at
+    await walk(page, at.x > x ? 'a' : 'd', x)
+    at = await position()
+    console.log('Gate alignment', { target: x, before, at })
   }
-  throw Error('Cannot align with gate')
+  expect(Math.abs(at.x - x), 'Cannot align with gate').toBeLessThan(0.24)
 }
 
 test('duck eggs and yard at capacity', async ({ page }) => {

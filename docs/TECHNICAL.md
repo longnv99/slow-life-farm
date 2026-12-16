@@ -1,5 +1,12 @@
 # Technical Design · Development Kit 1.1
 
+## PB-06 · Bước chân, thực vật và vùng mái
+
+- [Surroundings.tick](../src/world/surroundings.ts) nhận pose sau move và unlocks, dùng cùng vòng 60 Hz. Đọc step PA-01 và landing một lần mỗi tick. [Ground](../src/world/ground.ts) dùng cùng kích thước ao, đá lát và lối gỗ với cảnh. Dấu chân chỉ sinh trên đường ẩm. Dùng `?pb06=rain` để thử mưa liên tục, `?pb06=shower` để tạnh sau 12 giây active hoặc `?pb06=calm` để lặng gió. Mặc định có gió nhẹ và một dải đường ẩm trước bến. Không gọi mạng, không ghi save, FarmSession vẫn nhận normal.
+- [Shelter](../src/world/shelter.ts) trả cao độ mái theo land.level, lấy mặt cao nhất tại chỗ giao. Dùng cho điểm dừng mưa, âm và vật liệu nền. Tính cả mái kính khi cửa khóa và chỉ tính mái chuồng đã hiện. Giữ bóng tĩnh. Khi tích hợp 07 kiểm lại công trình, 08 thay nguồn mẫu bằng snapshot và 09 kiểm độ che, ánh sáng, chất liệu, gió và LOD.
+- [Breeze](../src/render/breeze.ts) uốn cỏ, bụi, hoa và phần trên tán thông trên batch cũ, dùng vị trí hiện tại và vị trí trễ. Không thêm collider. Lưới thưa cho tiếng xào xạc, cách nhau ít nhất 0,66 s. [Traces](../src/render/traces.ts) tái dùng một batch dấu và vòng, một batch giọt ao và một bộ đoạn mưa, bỏ qua lượt gương. Con trỏ thô / thường có 8/16 dấu trong 5,2 s, 2/4 vòng trong 0,85 s, tối đa 5/9 giọt mỗi vòng và 112/264 đoạn mưa. Phao dùng lại 24 giọt, còn 8 khi Giảm rung. Giữ nguyên FSM và giới hạn bờ.
+- [Footsteps](../src/audio/footsteps.ts) tổng hợp 7 buffer mono một lần sau mở âm, giới hạn 4 giọng ngắn, 1 khi chờ mở. Chung một nguồn noise lặp qua hai bộ lọc cho gió và mưa, chuyển dần theo độ che. Mute hạ gain, tạm dừng theo context của FarmAudio, bỏ context khi teardown. [Đối chiếu W01–07](evidence/06B/PB-06/README.md).
+
 ## PB-05B · Cần và cá
 
 - [RodMotion](../src/render/fishingRig.ts) là dữ liệu trình diễn trong HandMotion, lấy pha, elapsed, cast, distance, tension, force, surge, side và winding từ [Fishing](../src/fishing/fishing.ts). [Hands](../src/render/hands.ts) đặt tay phải, cập nhật [cần và phao](../src/render/tackle.ts), đổi ma trận núm về tay trái, rồi mới giải khuỷu và cổ tay. Không thêm ray, input, FSM, collider hoặc tick khác. Một đường 37 điểm nối vòng máy, bốn khoen và 32 đoạn tự do. Dùng lại 24 giọt, hai uniform sóng và cung ném.

@@ -24,6 +24,9 @@ import { deck, Deck } from './Deck'
 import { createShore } from './shore'
 import { skyShader, vertexShader, waterShader } from './sky'
 import { Batch, createMaps } from './batch'
+import { Surroundings } from '../world/surroundings'
+import { traces } from './traces'
+import { breeze } from './breeze'
 import { terrain } from './terrain'
 import { nature } from './nature'
 import { structures } from './structures'
@@ -53,8 +56,10 @@ function build(low: boolean) {
   nature(b, low)
   const flock = chickens(b)
   const world = b.finish()
-  world.add(terrain(), createShore(maps.pine))
-  return { world, beds: garden(maps), flock }
+  const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
+  const field = terrain(air), foliage = breeze(world), effects = traces(air)
+  world.add(field.mesh, createShore(maps.pine), effects.group)
+  return { world, beds: garden(maps), flock, air, field, foliage, effects }
 }
 
 function dispose(...groups: Group[]) {
@@ -98,7 +103,7 @@ function View(props: Props) {
   const gl = useThree((state) => state.gl)
   const low = matchMedia('(pointer: coarse)').matches
   const shadowSize = low ? 512 : 2048
-  const { world, beds, flock } = useMemo(() => build(low), [low])
+  const { world, beds, flock, air, field, foliage, effects } = useMemo(() => build(low), [low])
   const water = useRef<Mesh>(null)
   const highlight = useMemo(focusMark, [])
   const rig = useMemo(hands, [])
@@ -138,8 +143,10 @@ function View(props: Props) {
     interaction.update(pose.current, 'cancel', 0)
     rig.motion.reset(interaction.slot)
     rig.water.reset()
+    air.reset()
+    foliage.reset()
     hudTime.current = 0
-  }, [reset, interaction, motion, rig])
+  }, [reset, interaction, motion, rig, air, foliage])
   useEffect(() => {
     skip.current = true
     if (paused) {
@@ -176,6 +183,8 @@ function View(props: Props) {
         frame.jump = false
       }
       pose.current = move(pose.current, frame, seconds, 1, session.obstacles)
+      const contact = air.tick(pose.current, seconds, session.farm.unlocks)
+      sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, steady))
       guideAim(pose.current, line)
       session.step(seconds, pulse, 'normal', pose.current)
       const slot = interaction.slot
@@ -209,6 +218,8 @@ function View(props: Props) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
+    effects.update(pose.current,steady)
+    field.update()
     cabin.update(session.fixtures)
     const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     session.fixtures.view(eye, steady)
@@ -296,7 +307,9 @@ function View(props: Props) {
       gl.compile(world, mirror, scene)
       gl.compile(flock.group, mirror, scene)
     }
+    effects.group.visible = false
     gl.render(scene, mirror)
+    effects.group.visible = true
     rig.group.visible = visible
     highlight.group.visible = !!body
     gl.setRenderTarget(original)

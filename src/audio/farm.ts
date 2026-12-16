@@ -1,3 +1,5 @@
+import { Footsteps } from './footsteps'
+import type { Footfall, Surroundings } from '../world/surroundings'
 import { resident, type Species } from '../animals/config'
 const sounds = {
   milk: [950, .14, .09, 2],
@@ -30,7 +32,23 @@ export class FarmAudio {
   private prepared?: AudioContext
   private context?: AudioContext
   private noise?: AudioBuffer
-  muted = false
+  private feet?: Footsteps
+  private silent = false
+  get muted() { return this.silent }
+  set muted(value: boolean) {
+    this.silent = value
+    this.feet?.mute(value)
+  }
+
+  outdoor(air: Surroundings, contact: Footfall | undefined, rustle: boolean) {
+    // A gesture can unlock the context a few ticks before resume completes.
+    // Schedule that first footfall on the audio clock, just like play().
+    if (this.silent || !this.context || !this.noise) return
+    this.feet ??= new Footsteps(this.context,this.noise)
+    this.feet.mix(air.wind,air.rain,air.cover)
+    if (contact) this.feet.play(contact)
+    if (rustle) this.feet.play('rustle')
+  }
 
   // Opening the audio device can block the first input for several simulation ticks.
   // Keep this silent context separate until a user gesture unlocks playback.
@@ -72,6 +90,7 @@ export class FarmAudio {
     delete this.context
     delete this.prepared
     delete this.noise
+    delete this.feet
   }
 
   care(id: string) {

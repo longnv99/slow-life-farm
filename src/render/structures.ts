@@ -1,4 +1,6 @@
 import { CanvasTexture, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace } from 'three'
+import { awning, barnRoof, gable } from '../world/shelter'
+import { pond } from '../world/ground'
 import { paddocks, bodies, buildings, type Body } from '../world/layout'
 import { Batch, type Maps } from './batch'
 import { yard, regions, pens, species } from '../animals/config'
@@ -42,8 +44,8 @@ function windowFrame(b: Batch, x: number, z: number, y: number) {
 
 function roof(b: Batch, house: (typeof buildings)[number]) {
   const { x, z, w, d, h, roof, id } = house
-  const slope = 0.52,
-    span = w / 2 + 0.66
+  const slope = gable.slope,
+    span = w / 2 + gable.eave
   const ridge = h + (w / 2) * slope
   const pitch = Math.atan(slope)
   const glass = id === 'glass'
@@ -52,7 +54,7 @@ function roof(b: Batch, house: (typeof buildings)[number]) {
       sx = x + (s * span) / 2,
       sy = ridge - (span * slope) / 2
     const width = span / Math.cos(pitch)
-    b.put(glass ? 'pane' : 'box', roof, sx, sy, z, width, 0.13, d + 1.46, 0, 0, a)
+    b.put(glass ? 'pane' : 'box', roof, sx, sy, z, width, 0.13, d + 2 * gable.overhang, 0, 0, a)
     for (let i = 0; i <= Math.ceil(d + 1.46) * 2; i++) {
       const at = z - (d + 1.46) / 2 + (i * (d + 1.46)) / (Math.ceil(d + 1.46) * 2)
       b.put('box', glass ? '#42605a' : roof, sx, sy + 0.075, at, width, 0.065, 0.06, 0, 0, a, 0.69)
@@ -153,7 +155,7 @@ function building(b: Batch, house: (typeof buildings)[number]) {
     b.put('box', '#866455', -3.45, 4.85, 7, 1.04, 3.1, 0.89)
     b.put('box', '#60473a', -3.45, 6.35, 7, 1.26, 0.22, 1.05)
     for (let i = 0; i < 13; i++) b.board('#c48a53', 0, -0.043, -1.84 + i * 0.31, 10.2, 0.12, 0.304)
-    b.put('box', '#365354', 0, 3.26, 0.08, 10.55, 0.16, 4.7, -0.18)
+    b.put('box', '#365354', awning.x, awning.height, awning.z, awning.width, 0.16, awning.depth, awning.pitch)
     for (let i = 0; i < 18; i++) b.put('plank', beam, -5.1 + i * 0.6, 3.11, 0.08, 0.11, 0.2, 4.64, -0.18)
     b.board(beam, 0, 2.79, -1.45, 10.19, 0.28, 0.28)
     for (const s of [-1, 1]) b.board('#975932', 2.48 * s, 2.49, -1.45, 1.04, 0.15, 0.16, 0.74 * s)
@@ -367,7 +369,7 @@ export function structures(b: Batch) {
     }
   }
   for (let j = 0; j < 21; j++) b.board('#b79062', 14, 0.01, 10.2 + j * 0.37, 1.18, 0.026, 0.358)
-  b.put('pool', '#599da2', 36, 0.013, 5.25, 4.43, 0.074, 2.82)
+  b.put('pool', '#599da2', pond.x, pond.height-.037, pond.z, pond.rx*2, .074, pond.rz*2)
   for (let i = 0; i < 48; i++) {
     const a = (i * Math.PI) / 24
     b.put(
@@ -429,15 +431,14 @@ export function extensions(maps: Maps) {
     const b = new Batch(maps),
       x = paddocks[k],
       duck = k === 'duck',
-      z = duck ? 12.6 : 33
-    const h = duck ? 2.38 : 3.15
+      { z, h, pitch } = barnRoof(duck)
     const roof = duck ? '#844431' : k === 'goat' ? '#9f5834' : k === 'cow' ? '#52655b' : '#8c5947'
     for (const s of [-1, 1]) {
       for (const t of [-1, 1]) b.board(beam, x + s * 3.8, h / 2, z + t * 2, 0.17, h, 0.17)
       b.board(beam, x, h, z + s * 2, 7.76, 0.19, 0.21)
       b.board(trim, x + s * 3.35, h - 0.41, z - 2, 1.15, 0.113, 0.18, -s * 0.79)
       for (let i = 0; i < 17; i++)
-        b.put('plank', roof, x + s * 2, h + 0.51, z - 2.56 + i * 0.32, 4.17, 0.117, 0.316, 0, 0, -s * 0.232)
+        b.put('plank', roof, x + s * 2, h + 0.51, z - 2.56 + i * 0.32, 4.17, 0.117, 0.316, 0, 0, -s * pitch)
       b.board(trim, x + s * 2, h + 0.51, z - 2.76, 4.18, 0.186, 0.14, -s * 0.232)
     }
     for (let j = 0; j < 8; j++) b.board('#ba7748', x, 0.16 + j * 0.254, z + 2, 7.46, 0.238, 0.15)

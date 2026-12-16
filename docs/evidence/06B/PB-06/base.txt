@@ -1,0 +1,142 @@
+﻿
+> slow-life-farm@0.0.1 test:changed
+> node scripts/test-changes.mjs --baseline --perf P2 --route porch --conditions pb06-porch-local-1612
+
+{
+  "tier": "T0",
+  "functional": "T0",
+  "target": "<15s",
+  "performance": {
+    "tier": "P2",
+    "kinds": [],
+    "reasons": [
+      "requested floor P2"
+    ],
+    "route": "porch",
+    "runs": 3,
+    "seconds": 60,
+    "target": "5–12m per route"
+  },
+  "reasons": [
+    "task=auto, minimum=T0"
+  ],
+  "smoke": [],
+  "exclude": [],
+  "unit": [],
+  "browser": [],
+  "projects": [],
+  "estimateFromPB05A": null,
+  "reuse": [],
+  "base": "1c1fd5d98f7d997bdceac5bc9227d9456028e4f0",
+  "files": [],
+  "steps": [
+    "static",
+    "build",
+    "P2"
+  ],
+  "fresh": false,
+  "workers": {
+    "functional": 2,
+    "exclusive": 1
+  }
+}
+Static checks passed.
+Test output: E:\Documents\my_project\slow-life-farm\test-results\run-fTUnM7
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run build
+
+> slow-life-farm@0.0.1 build
+> vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 100 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.55 kB │ gzip:   0.34 kB
+dist/assets/index-DNngDc5y.css     16.74 kB │ gzip:   4.82 kB
+dist/assets/index-BuNLydRE.js     342.76 kB │ gzip: 114.02 kB
+dist/assets/Lake-Cl4mOmsi.js    1,051.26 kB │ gzip: 296.39 kB
+
+npm.cmd : [plugin builtin:vite-reporter]
+At line:2 char:163
++ ... sults/pb06; npm.cmd run test:changed -- --baseline --perf P2 --route  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking:
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.10s
+[exit] 0 1.9s
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-fTUnM7\porch-P2-1\artifacts
+[WebServer] (node:12772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:50424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.1m)
+
+  1 passed (1.2m)
+[exit] 0 70.3s
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-fTUnM7\porch-P2-2\artifacts
+[WebServer] (node:54400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:52928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.1m)
+
+  1 passed (1.1m)
+[exit] 0 69.6s
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-fTUnM7\porch-P2-3\artifacts
+[WebServer] (node:14540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:4960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.1m)
+
+  1 passed (1.1m)
+[exit] 0 69.4s
+P2 porch {
+  flags: [ 'repeated >100ms frames' ],
+  warnings: [],
+  comparison: 'UNVERIFIED: missing or incompatible baseline'
+}
+[elapsed] 212.19s

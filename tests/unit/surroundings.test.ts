@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest'
+import { homePose, move } from '../../src/core/preview'
+import { createFarm } from '../../src/farm/farm'
+import { groundAt, pond } from '../../src/world/ground'
+import { walkable } from '../../src/world/navigation'
+import { limits, Surroundings } from '../../src/world/surroundings'
+import { traces } from '../../src/render/traces'
+import { breeze } from '../../src/render/breeze'
+import { Group, InstancedMesh, LineSegments, Matrix4, MeshStandardMaterial, PlaneGeometry } from 'three'
+
+const dt = 1/60
+const idle = { command: undefined, right: 0, forward: 0, lookX: 0, lookY: 0, run: false, jump: false }
+const foot = (x: number,z: number) => ({ ...homePose(), x, z, step: 'left' as const })
+
+describe('PB-06', () => {
+  it('W01 rustles only when moving close to a plant, with a cooldown', () => {
+    const bush = new InstancedMesh(new PlaneGeometry(),new MeshStandardMaterial(),1)
+    bush.setMatrixAt(0,new Matrix4().makeTranslation(2,.3,-3))
+    bush.name = 'bush'
+    const wind = breeze(new Group().add(bush))
+    const air = new Surroundings(false,'calm')
+    const p = foot(2,-3)
+    expect(wind.tick(p,dt,air,false)).toBe(false)
+    p.vx = 1
+    expect(wind.tick({ ...p, x: 5 },dt,air,false)).toBe(false)
+    expect(wind.tick(p,dt,air,false)).toBe(true)
+    expect(wind.tick(p,dt,air,false)).toBe(false)
+    air.time += .7
+    expect(wind.tick(p,dt,air,true)).toBe(true)
+  })
+
+  it.each([true,false])('W02–03 bounded reuse and expiry, low=%s', low => {
+    const air = new Surroundings(low), view = traces(air), { unlocks } = createFarm()
+    const [marks,drops] = view.group.children as InstancedMesh[]
+    const storage = marks!.instanceMatrix
+    for (let i=0; i<40; i++) {
+      expect(air.tick(foot(0,-8),dt,unlocks)).toBe('mud')
+      expect(air.tick(foot(36,5),dt,unlocks)).toBe('splash')
+    }
+    view.update(homePose(),false)
+    expect(marks!.count).toBe(air.budget.prints + air.budget.rings)
+    expect(marks!.instanceMatrix).toBe(storage)
+    expect(drops!.count).toBeGreaterThan(0)
+    expect(drops!.count).toBeLessThanOrEqual(air.budget.drops*air.budget.rings)
+    for (let i=0; i<limits.printLife/dt+2; i++) air.tick(homePose(),dt,unlocks)
+    view.update(homePose(),false)
+    expect(marks!.count+drops!.count).toBe(0)
+    expect(air.tick({ ...foot(0,-8), grounded:false },dt,unlocks)).toBeUndefined()
+  })
+
+  it('W03 uses the foot at the rim, landings only in water and keeps the lake closed', () => {
+    const air = new Surroundings(false), { unlocks } = createFarm()
+    const p = foot(pond.x+1.96,pond.z)
+    expect(air.tick(p,dt,unlocks)).toBe('splash')
+    expect(air.rings[0]!.x).toBeCloseTo(p.x-.105)
+    expect(air.tick({ ...p, step:'right' },dt,unlocks)).not.toBe('splash')
+    expect(air.tick({ ...p,x:36,step:null,landing:2 },dt,unlocks)).toBe('splash')
+    expect(air.tick({ ...p,x:0,z:-18,step:null,landing:2 },dt,unlocks)).toBeUndefined()
+    expect(walkable(0,-19.1)).toBe(false)
+    expect(walkable(36,5)).toBe(true)
+  })
+
+  it('W04 handles every PA-01 step even across five ticks, wall, jump and rest', () => {
+    const replay = (ticks: number) => {
+      const air = new Surroundings(false), { unlocks } = createFarm()
+      let p = homePose()
+      const sounds = []
+      for (let frame=0; frame<600/ticks; frame++) for (let i=0; i<ticks; i++) {
+        p = move(p,{ ...idle,forward:1,jump:frame*ticks+i === 85 },dt,1)
+        const sound = air.tick(p,dt,unlocks)
+        if (sound) sounds.push(sound)
+        expect(!!sound).toBe(!!p.step)
+        if (frame*ticks+i > 480) expect(sound).toBeUndefined()
+      }
+      return sounds
+    }
+    const single = replay(1)
+    expect(single).toEqual(replay(5))
+    expect(single).toEqual(expect.arrayContaining(['wood','soil','mud']))
+    expect(single.at(-1)).toBe('wood')
+    expect(groundAt(14,8).material).toBe('stone')
+    expect(groundAt(14,11).material).toBe('wood')
+    expect(groundAt(14.8,11).material).toBe('soil')
+  })
+
+  it('W05–07 follows roof geometry and ownership, leaving the beds and farm clock alone', () => {
+    const air = new Surroundings(false,'shower'), farm = createFarm()
+    const before = structuredClone(farm), { shelter } = air
+    expect(shelter.height(0,-2.2)).toBeGreaterThan(2)
+    expect(shelter.height(0,-2.3)).toBe(0)
+    expect(shelter.height(14,9.26)).toBe(0)
+    expect(shelter.height(14,9.28)).toBeGreaterThan(4)
+    expect(shelter.height(14,10)).toBeGreaterThan(shelter.height(17,10))
+    expect(shelter.height(36,12)).toBeGreaterThan(2)
+    expect(shelter.height(-37,33)).toBe(0)
+    shelter.sync({ ...farm.unlocks, goat:true })
+    expect(shelter.height(-37,33)).toBeGreaterThan(3)
+    const view = traces(air)
+    const rain = view.group.children.find(o => o instanceof LineSegments) as LineSegments
+    const p = { ...homePose(), x:14,z:10 }
+    for (let i=0; i<600; i++) air.tick(p,dt,farm.unlocks)
+    expect(air.wind).toBeGreaterThan(0)
+    expect(air.cover).toBeCloseTo(1)
+    expect(air.wetness).toBeGreaterThan(.9)
+    view.update(p,false)
+    const points = rain.geometry.getAttribute('position')
+    expect(rain.geometry.drawRange.count).toBeGreaterThan(0)
+    for (let i=0; i<rain.geometry.drawRange.count; i++)
+      expect(points.getY(i)+.00001).toBeGreaterThanOrEqual(shelter.height(points.getX(i),points.getZ(i)))
+    expect(air.tick(foot(14,9.51),dt,farm.unlocks)).toBe('soil')
+    expect(air.tick(foot(14,6.5),dt,farm.unlocks)).toBe('mud')
+    for (let i=0; i<1800; i++) air.tick({ ...p,z:6 },dt,farm.unlocks)
+    view.update(p,false)
+    expect(air.cover).toBeCloseTo(0)
+    expect(air.wetness).toBeLessThan(.02)
+    expect(rain.visible).toBe(false)
+    expect(farm).toEqual(before)
+    air.reset()
+    expect(air.time).toBe(0)
+    expect(air.prints.every(m => m.age === Infinity)).toBe(true)
+  })
+})

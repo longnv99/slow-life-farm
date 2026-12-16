@@ -127,7 +127,9 @@ Dùng tia chính trước rồi mới xét nón hỗ trợ 2°/4°. Giới hạn
 
 Gợi ý dụng cụ mặc định tắt và chỉ áp dụng khi tay trống. Ưu tiên lựa chọn thủ công nếu đã cầm dụng cụ. Lần tương tác đầu trang bị theo nhãn, người chơi quyết định dùng hay hủy. Giữ xác nhận nhổ và giao dịch riêng. Lưu tùy chọn trong controls của settings v1, đọc được dữ liệu cũ, giữ world v5.
 
-### D69 · Mở có điều kiện đến PB-05B
+### D69 · Mở có điều kiện đến PB-06
+
+**Lần duyệt PB-06 ngày 16/12/2026.** Chủ dự án cho phép thêm riêng [PB-06](evidence/06B/PB-06/README.md) tại `1c1fd5d` khi 06A còn PARTIAL. Áp dụng D71 và D75. Giữ mọi issue, thiết bị, playtest, ngưỡng và yêu cầu nghiệm thu trước. Dừng sau PB-06, chưa đóng 06B và chưa triển khai 07.
 
 **Lần duyệt PB-05B ngày 16/12/2026.** Chủ dự án mở thêm đúng [PB-05B](evidence/06B/PB-05B/README.md) trên `0b9d3b3`. Giữ 06A PARTIAL, toàn bộ issue, thiết bị thật, playtest, ngưỡng và yêu cầu nghiệm thu trước đó. Áp dụng D71 và D75. Dừng trước PB-06.
 
@@ -178,3 +180,7 @@ Thay ngưỡng điều tra trong phát triển và quy tắc đo ba lượt đ�
 ### D76 · Hai tay, tải dây và cá chờ
 
 Ngày 16/12/2026, [PB-05B](evidence/06B/PB-05B/README.md) dùng một cần, hai bàn tay PA-04 và FSM câu hiện có. Vòng quay chỉ bắt đầu khi tay trái khép và `winding` còn bật. Khi nhả, dừng máy và giữ núm. Mốc bắt vẫn do Fishing quyết định. Trong khi game dừng ở kết quả, chỉ vẽ thêm chuyển động nâng cá rồi nghỉ. Hộp chọn không đợi hoạt ảnh. Giữ và thả chỉ trình diễn sau khi FarmSession xác nhận ghi. Reload tại hiên dùng thẻ cá chờ cũ, không dựng lại cú kéo hay phát lại kết quả. Bỏ clip, đổi slot hoặc bắt đầu lượt khác không đổi túi, journal hay phần thưởng. Giữ chuẩn hình cuối ở 09.4.
+
+### D77 · Tiếp xúc môi trường cục bộ
+
+Ngày 16/12/2026. [PB-06](evidence/06B/PB-06/README.md) đọc bước PA-01 sau va chạm. Bàn chân lệch 10,5 cm theo bên, lấy vật liệu tại điểm đặt chân. Đất đường mòn sát bến giữ ẩm cục bộ. In dấu chỉ trên đường đất ẩm, tránh luống nổi và gỗ. Ao vịt nông nhận bước và tiếp đất, hồ giữ giới hạn cũ và nguồn tiếp xúc từ phao. Dữ liệu mái theo công trình và quyền mở chuồng. Mẫu mưa, gió và độ ướt chỉ phục vụ hình và âm, không lưu. Dùng nguồn môi trường thật khi được giao 08. Xem [API](TECHNICAL.md).

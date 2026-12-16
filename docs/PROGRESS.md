@@ -9,7 +9,7 @@
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 có trong build. [Kiểm lại 0e30cba](evidence/06A/recheck-0e30cba/README.md) ngày 16/12/2026. Vuốt giả lập 60 Hz FAIL, máy thật và playtest UNVERIFIED. Theo dõi khung dài. |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md), [PB-02](evidence/06B/PB-02/README.md), [PB-03](evidence/06B/PB-03/README.md), [PB-04](evidence/06B/PB-04/README.md), [PB-05A](evidence/06B/PB-05A/README.md) và [PB-05B](evidence/06B/PB-05B/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-06. |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md), [PB-02](evidence/06B/PB-02/README.md), [PB-03](evidence/06B/PB-03/README.md), [PB-04](evidence/06B/PB-04/README.md), [PB-05A](evidence/06B/PB-05A/README.md), [PB-05B](evidence/06B/PB-05B/README.md) và [PB-06](evidence/06B/PB-06/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng sau PB-06. |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -18,6 +18,15 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06B · PB-06 · Tiếp xúc môi trường · 16/12/2026
+
+**PARTIAL** tại HEAD và base `1c1fd5d`, main sạch ban đầu. [D69 và D77](DECISIONS.md) cho phép riêng PB-06 khi 06A còn PARTIAL. [Hồ sơ W01–07](evidence/06B/PB-06/README.md) và [đối chiếu hình](evidence/06B/PB-06/compare.html).
+
+- Đã nối bước PA-01 với âm theo vật liệu, cỏ, lá, bụi hoa, dấu đường ẩm, ao nông, phao, mái và mưa cục bộ. Giữ gameplay, đồng hồ, save v5 và dependency.
+- [T2 Extended](evidence/06B/PB-06/t2-recheck.txt) trên Lake-CkNqaxna. Dùng npm.cmd run test:plan, test:changed với `-- --task sub-phase --base 1c1fd5d --scope world,movement,audio,landscape,fishing --perf P2 --route porch --conditions pb06-porch-local-1612 --workers 1`. Ước tính 1.458 s cho 79 tên, thực tế 1.185,72 s lượt đầu và 784,62 s lượt kiểm lại gồm P2. Qua 30 selector, 314 unit, typecheck, lint, build và 81/81 Chromium qua hai lượt. [Lỗi sân vịt](evidence/06B/PB-06/t2.txt) trượt trên cả hai bản, chỉnh bù quãng trượt của helper, giữ AC và PB05B-02. Chạy mới 14 ca và dùng lại 67 ca ở lượt sau.
+- P2 mỗi tuyến 3 × 60 s mỗi bản. Đi bộ, p95 giữa 16,8 ms cả hai, đỉnh draw 99 → 100, khung >100 ms 2 → 1. Hiên, p95 giữa 16,7 → 16,8 ms, đỉnh draw 96 → 96, >100 ms 2 → 0 theo log thô. So sánh tự động hiên UNVERIFIED vì thay tệp depth trong khóa. Giữ [PB06-01/02](KNOWN_ISSUES.md).
+- Giữ mọi issue và yêu cầu trước, gồm máy thật, playtest, stress và soak. Dừng sau PB-06, chưa đóng 06B, chưa triển khai 07.
 
 ## 06B · PB-05B · Immersive Fishing Interaction & Animation · 16/12/2026
 

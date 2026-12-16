@@ -1,0 +1,87 @@
+import { InstancedMesh, MeshStandardMaterial, Vector3, type Group } from 'three'
+import type { Pose } from '../world/navigation'
+import type { Surroundings } from '../world/surroundings'
+
+// Bend existing instances after applying their scale, in metres. Keep the root pinned.
+// Two damped positions let leaves part around a moving body and ease back behind it.
+const bend = `
+  vec3 base = instanceMatrix[3].xyz;
+  float anchor = smoothstep(0., .67, mvPosition.y);
+  #ifdef LIVING_PINE
+    anchor = pow(clamp(position.y + .5, 0., 1.), 2.);
+  #else
+    if (base.y > 1.) anchor = 0.;
+    if (base.y < .28) anchor = smoothstep(0., .25, mvPosition.y);
+  #endif
+  float phase = dot(base.xz, vec2(.58, .24));
+  float wave = .54 + .31*sin(breeze.x*1.55 - phase) + .15*sin(breeze.x*3.11 - phase*1.7);
+  vec2 drift = vec2(1.,.38)*wave*breeze.y;
+  #ifdef LIVING_PINE
+    mvPosition.xz += drift*anchor*.15;
+  #else
+    vec2 delta = mvPosition.xz - brush.xz;
+    vec2 trail = mvPosition.xz - tail.xz;
+    float a = (1. - smoothstep(.015, .72, dot(delta,delta)))*brush.y;
+    float b = (1. - smoothstep(.015, .72, dot(trail,trail)))*tail.y;
+    mvPosition.xz += (drift*.063 + .29*delta*a + .16*trail*b)*anchor;
+    mvPosition.y *= 1. - min(.46, .23*a+.12*b)*anchor;
+  #endif
+`
+
+export function breeze(world: Group) {
+  const wind = new Vector3(), brush = new Vector3(), tail = new Vector3()
+  const uniforms = { breeze: { value: wind }, brush: { value: brush }, tail: { value: tail } }
+  const occupied = new Set<number>()
+  const cell = (x: number, z: number) => Math.floor(x*3)*1000 + Math.floor(z*3)
+  let leaves: MeshStandardMaterial | undefined
+  for (const mesh of world.children) {
+    if (!(mesh instanceof InstancedMesh) || !['bush','blade','bloom','pine'].includes(mesh.name)) continue
+    const pine = mesh.name === 'pine'
+    const material: MeshStandardMaterial = pine ? mesh.material : (leaves ??= mesh.material.clone())
+    mesh.material = material
+    if (pine) material.defines = { ...material.defines, LIVING_PINE: 1 }
+    material.onBeforeCompile = shader => {
+      Object.assign(shader.uniforms, uniforms)
+      shader.vertexShader = 'uniform vec3 breeze, brush, tail;\n' + shader.vertexShader.replace(
+        '#include <project_vertex>',
+        `vec4 mvPosition = instanceMatrix * vec4(transformed, 1.);
+         ${bend}
+         mvPosition = modelViewMatrix * mvPosition;
+         gl_Position = projectionMatrix * mvPosition;`,
+      )
+    }
+    if (pine) continue
+    const data = mesh.instanceMatrix.array
+    for (let i = 12; i < data.length; i += 16)
+      if (data[i+1]! < 1) occupied.add(cell(data[i]!,data[i+2]!))
+  }
+
+  let lastRustle = -Infinity
+  function reset() {
+    brush.set(0,0,0)
+    tail.copy(brush)
+    lastRustle = -Infinity
+  }
+  function tick(p: Pose, dt: number, air: Surroundings, steady: boolean) {
+    wind.set(air.time, air.wind * (steady ? .28 : 1), 0)
+    const amount = (steady ? .45 : 1) * Math.max(0, 1-p.lift*2.5)
+    if (Math.abs(p.x-brush.x) + Math.abs(p.z-brush.z) > 2) {
+      brush.set(p.x,0,p.z)
+      tail.copy(brush)
+    }
+    brush.x = p.x
+    brush.z = p.z
+    brush.y += (amount-brush.y)*(1-Math.exp(-dt*15))
+    tail.lerp(brush, 1-Math.exp(-dt*6))
+    if (!p.grounded || air.time-lastRustle < .66 || p.vx*p.vx+p.vz*p.vz < .25) return false
+    const key = cell(p.x,p.z)
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      if (occupied.has(key + i*1000+j)) {
+        lastRustle = air.time
+        return true
+      }
+    }
+    return false
+  }
+  return { tick, reset }
+}

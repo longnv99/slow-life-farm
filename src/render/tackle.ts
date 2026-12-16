@@ -134,6 +134,7 @@ export function tackle() {
       bite = state === 'Bite'
     const flying = state === 'Casting'
     ripple.w = wake.w = 0
+    if (flying || state === 'Idle') lastSplash = -Infinity
     effects.visible = slot === 5 && state !== 'Caught'
     const cast = state === 'Idle' ? rod.max : f.cast
     const flight = Math.min(1, f.elapsed / flightTime(cast))
@@ -219,25 +220,27 @@ export function tackle() {
       )
     }
     points.needsUpdate = true
-    if (flying) return
+    if (flying || !openWater(pos)) return
     const splash = reeling ? f.surge > 0.23 : bite || (waiting && entered)
     if (splash && (entered || time - lastSplash >= .64)) {
       lastSplash = time
       ripple.set(pos.x, pos.z, 0, 1)
     }
     const age = time - lastSplash
-    ripple.z = age
+    ripple.z = Number.isFinite(age) ? age : 0
     ripple.w = age < 1.9 ? 1 : 0
     wake.set(pos.x, pos.z, reeling ? f.side : 0, reeling ? 2 + f.surge : bite ? 1.9 : nibble ? 1.4 : 1)
     drops.visible = age < 0.59
     if (drops.visible) {
-      for (let i = 0; i < drops.count; i++) {
+      drops.count = 0
+      for (let i = 0; i < (steady ? 8 : 24); i++) {
         const r = (0.65 + (i % 6) * 0.19) * age
         const h = age * (1.45 + (i % 5) * 0.36 - 4.905 * age)
+        if (h < 0) continue
         matrix.position.set(ripple.x + r * Math.sin(i * 2.4), h, ripple.y + r * Math.cos(i * 2.4))
         matrix.scale.set(0.021, 0.038, 0.021)
         matrix.updateMatrix()
-        drops.setMatrixAt(i, matrix.matrix)
+        drops.setMatrixAt(drops.count++, matrix.matrix)
       }
       drops.instanceMatrix.needsUpdate = true
     }

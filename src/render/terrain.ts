@@ -1,5 +1,6 @@
 import {
   CanvasTexture,
+  Vector4,
   Mesh,
   MeshStandardMaterial,
   BufferGeometry,
@@ -9,7 +10,10 @@ import {
 } from 'three'
 import { bodies, generator, paths, trail, land, radius } from '../world/layout'
 
-export function terrain() {
+import { paving } from '../world/ground'
+import type { Surroundings } from '../world/surroundings'
+
+export function terrain(air: Surroundings) {
   const random = generator(613)
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 2048
@@ -55,6 +59,19 @@ export function terrain() {
       }
     }
   }
+  // Set the flagstones flush with the path. They share its grain, light and rain mask.
+  for (const p of paving) {
+    const left = p.x-p.w/2, front = p.z-p.d/2
+    ctx.beginPath()
+    ctx.roundRect(left,front,p.w,p.d,.095)
+    ctx.fillStyle = Math.sin(p.z*7) > 0 ? '#888678' : '#78776b'
+    ctx.fill()
+    ctx.strokeStyle = '#493928'
+    ctx.lineWidth = .057
+    ctx.stroke()
+    ctx.fillStyle = '#f3e3b981'
+    ctx.fillRect(left+.09,front+.03,p.w-.18,.054)
+  }
   for (const b of bodies) {
     if (b.kind === 'pine') dab(b.x, b.z, b.h * 0.32, '#352a1fce')
     else {
@@ -79,7 +96,35 @@ export function terrain() {
   detail.repeat.set(48, 48)
   detail.anisotropy = 4
   const material = new MeshStandardMaterial({ map, bumpMap: detail, bumpScale: 0.018, roughness: 1 })
+  const roofs = air.shelter.zones.map(r => new Vector4(r.x,r.z,r.halfX,r.halfZ))
+  const moisture = { value: 0 }
+  function update() {
+    moisture.value = air.wetness
+    air.shelter.zones.forEach((r,i) => { roofs[i]!.z = air.shelter.active(i) ? r.halfX : -1 })
+  }
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.roofs = { value: roofs }
+    shader.uniforms.damp = moisture
+    shader.vertexShader = 'varying vec2 field;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\nfield = position.xz;')
+    shader.fragmentShader = `varying vec2 field;
+      uniform float damp;
+      uniform vec4 roofs[${roofs.length}];
+    ` + shader.fragmentShader
+    shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `
+      #include <roughnessmap_fragment>
+      float wet = .62 * (1.-smoothstep(.86,1.35,abs(field.x))) *
+        (1.-smoothstep(1.72,2.33,abs(field.y+8.75)));
+      if (damp > .001) {
+        wet = max(wet, damp);
+        for (int i=0; i<${roofs.length}; i++) {
+          vec2 d = abs(field-roofs[i].xy)-roofs[i].zw;
+          wet *= smoothstep(.0,.075,max(d.x,d.y));
+        }
+      }
+      diffuseColor.rgb *= 1.-.31*wet;
+      roughnessFactor -= .47*wet;
+    `)
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <map_fragment>',
       '#include <map_fragment>\ndiffuseColor.rgb *= texture2D(bumpMap,vBumpMapUv).r * 1.48;',
@@ -123,5 +168,5 @@ export function terrain() {
   geo.computeVertexNormals()
   const mesh = new Mesh(geo, material)
   mesh.receiveShadow = true
-  return mesh
+  return { mesh, update }
 }

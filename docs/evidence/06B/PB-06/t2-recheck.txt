@@ -1,0 +1,984 @@
+﻿
+> slow-life-farm@0.0.1 test:changed
+> node scripts/test-changes.mjs --task sub-phase --base 1c1fd5d --scope world,movement,audio,landscape,fishing --perf P2 --route porch --conditions pb06-porch-local-1612 --workers 1
+
+{
+  "tier": "T2",
+  "functional": "T2 Extended",
+  "target": "15–30m",
+  "performance": {
+    "tier": "P2",
+    "kinds": [
+      "presentation",
+      "visual",
+      "logic"
+    ],
+    "reasons": [
+      "requested floor P2",
+      "rendering, camera, AI or loop: src/render/batch.ts, src/render/terrain.ts"
+    ],
+    "route": "porch",
+    "runs": 3,
+    "seconds": 60,
+    "target": "5–12m per route"
+  },
+  "reasons": [
+    "task=sub-phase, minimum=T0",
+    "scope -> world",
+    "scope -> movement",
+    "scope -> audio",
+    "scope -> landscape",
+    "scope -> fishing",
+    "scripts/test-strategy.mjs -> infra",
+    "scripts/test-strategy.test.mjs -> infra",
+    "src/audio/farm.ts -> audio",
+    "src/audio/footsteps.ts -> audio",
+    "src/render/Lake.tsx -> shell",
+    "src/render/batch.ts -> scene",
+    "src/render/breeze.ts -> scene",
+    "src/render/structures.ts -> scene",
+    "src/render/tackle.ts -> fishing",
+    "src/render/terrain.ts -> scene",
+    "src/render/traces.ts -> scene",
+    "src/world/ground.ts -> movement",
+    "src/world/shelter.ts -> world",
+    "src/world/surroundings.ts -> world",
+    "tests/browser/depth.spec.ts -> direct",
+    "tests/browser/surroundings.spec.ts -> direct",
+    "tests/loading-profile.mjs -> loading",
+    "tests/unit/surroundings.test.ts -> direct",
+    "import chain -> tests/unit/controls.test.ts",
+    "import chain -> tests/unit/bonding.test.ts",
+    "import chain -> tests/unit/contact.test.ts",
+    "import chain -> tests/unit/fishing.test.ts",
+    "import chain -> tests/unit/gardening.test.ts",
+    "import chain -> tests/unit/hands.test.ts",
+    "import chain -> tests/browser/animals.spec.ts",
+    "import chain -> tests/browser/camera.spec.ts",
+    "import chain -> tests/browser/contact.spec.ts",
+    "import chain -> tests/browser/farm.spec.ts",
+    "import chain -> tests/browser/fixtures.spec.ts",
+    "import chain -> tests/browser/gardening.spec.ts",
+    "import chain -> tests/browser/hands.spec.ts",
+    "import chain -> tests/browser/inventory.spec.ts",
+    "import chain -> tests/browser/movement.spec.ts",
+    "import chain -> tests/browser/target.spec.ts",
+    "import chain -> tests/unit/animals.test.ts",
+    "import chain -> tests/unit/camera.test.ts",
+    "import chain -> tests/unit/expansion.test.ts",
+    "import chain -> tests/unit/farm-session.test.ts",
+    "import chain -> tests/unit/farm.test.ts",
+    "import chain -> tests/unit/fixtures.test.ts",
+    "import chain -> tests/unit/input.test.ts",
+    "import chain -> tests/unit/inventory.test.ts",
+    "import chain -> tests/unit/movement.test.ts",
+    "import chain -> tests/unit/target.test.ts",
+    "import chain -> tests/unit/world.test.ts"
+  ],
+  "smoke": [],
+  "exclude": [],
+  "unit": [
+    "tests/unit/animals.test.ts",
+    "tests/unit/bonding.test.ts",
+    "tests/unit/camera.test.ts",
+    "tests/unit/contact.test.ts",
+    "tests/unit/controls.test.ts",
+    "tests/unit/expansion.test.ts",
+    "tests/unit/farm-session.test.ts",
+    "tests/unit/farm.test.ts",
+    "tests/unit/fishing.test.ts",
+    "tests/unit/fixtures.test.ts",
+    "tests/unit/gardening.test.ts",
+    "tests/unit/hands.test.ts",
+    "tests/unit/input.test.ts",
+    "tests/unit/inventory.test.ts",
+    "tests/unit/loop.test.ts",
+    "tests/unit/movement.test.ts",
+    "tests/unit/save.test.ts",
+    "tests/unit/surroundings.test.ts",
+    "tests/unit/target.test.ts",
+    "tests/unit/world.test.ts"
+  ],
+  "browser": [
+    "tests/browser/animals.spec.ts",
+    "tests/browser/camera.spec.ts",
+    "tests/browser/contact.spec.ts",
+    "tests/browser/controls.spec.ts",
+    "tests/browser/depth.spec.ts",
+    "tests/browser/farm.spec.ts",
+    "tests/browser/fishing.spec.ts",
+    "tests/browser/fixtures.spec.ts",
+    "tests/browser/gardening.spec.ts",
+    "tests/browser/hands.spec.ts",
+    "tests/browser/inventory.spec.ts",
+    "tests/browser/loading.spec.ts",
+    "tests/browser/movement.spec.ts",
+    "tests/browser/scene.spec.ts",
+    "tests/browser/surroundings.spec.ts",
+    "tests/browser/target.spec.ts"
+  ],
+  "projects": [
+    "chromium"
+  ],
+  "estimateFromPB05A": {
+    "matched": 79,
+    "serialBrowserSeconds": 1458
+  },
+  "reuse": [],
+  "base": "1c1fd5d98f7d997bdceac5bc9227d9456028e4f0",
+  "files": [
+    "PROJECT_HANDOVER.md",
+    "docs/ACCEPTANCE.md",
+    "docs/ASSET_MANIFEST.md",
+    "docs/DECISIONS.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/PROGRESS.md",
+    "docs/ROADMAP.md",
+    "docs/TECHNICAL.md",
+    "docs/TEST_STRATEGY.md",
+    "docs/evidence/06B/PB-06/README.md",
+    "docs/evidence/06B/PB-06/after-clip.txt",
+    "docs/evidence/06B/PB-06/after-walk.txt",
+    "docs/evidence/06B/PB-06/after/glass-events.json",
+    "docs/evidence/06B/PB-06/after/glass.jpg",
+    "docs/evidence/06B/PB-06/after/glass.webm",
+    "docs/evidence/06B/PB-06/after/leaves.jpg",
+    "docs/evidence/06B/PB-06/after/pond-events.json",
+    "docs/evidence/06B/PB-06/after/pond.jpg",
+    "docs/evidence/06B/PB-06/after/pond.webm",
+    "docs/evidence/06B/PB-06/after/porch.jpg",
+    "docs/evidence/06B/PB-06/after/prints.jpg",
+    "docs/evidence/06B/PB-06/after/splash.jpg",
+    "docs/evidence/06B/PB-06/after/stone.jpg",
+    "docs/evidence/06B/PB-06/after/trail-events.json",
+    "docs/evidence/06B/PB-06/after/trail.webm",
+    "docs/evidence/06B/PB-06/after/walk1-events.json",
+    "docs/evidence/06B/PB-06/after/walk1.json",
+    "docs/evidence/06B/PB-06/after/walk2-events.json",
+    "docs/evidence/06B/PB-06/after/walk2.json",
+    "docs/evidence/06B/PB-06/after/walk3-events.json",
+    "docs/evidence/06B/PB-06/after/walk3.json",
+    "docs/evidence/06B/PB-06/align.json",
+    "docs/evidence/06B/PB-06/align.mjs.txt",
+    "docs/evidence/06B/PB-06/base.txt",
+    "docs/evidence/06B/PB-06/before-clip.txt",
+    "docs/evidence/06B/PB-06/before-walk.txt",
+    "docs/evidence/06B/PB-06/before/glass-events.json",
+    "docs/evidence/06B/PB-06/before/glass.jpg",
+    "docs/evidence/06B/PB-06/before/glass.webm",
+    "docs/evidence/06B/PB-06/before/leaves.jpg",
+    "docs/evidence/06B/PB-06/before/pond-events.json",
+    "docs/evidence/06B/PB-06/before/pond.jpg",
+    "docs/evidence/06B/PB-06/before/pond.webm",
+    "docs/evidence/06B/PB-06/before/porch-P2.json",
+    "docs/evidence/06B/PB-06/before/porch.jpg",
+    "docs/evidence/06B/PB-06/before/prints.jpg",
+    "docs/evidence/06B/PB-06/before/splash.jpg",
+    "docs/evidence/06B/PB-06/before/stone.jpg",
+    "docs/evidence/06B/PB-06/before/trail-events.json",
+    "docs/evidence/06B/PB-06/before/trail.webm",
+    "docs/evidence/06B/PB-06/before/walk1-events.json",
+    "docs/evidence/06B/PB-06/before/walk1.json",
+    "docs/evidence/06B/PB-06/before/walk2-events.json",
+    "docs/evidence/06B/PB-06/before/walk2.json",
+    "docs/evidence/06B/PB-06/before/walk3-events.json",
+    "docs/evidence/06B/PB-06/before/walk3.json",
+    "docs/evidence/06B/PB-06/build.txt",
+    "docs/evidence/06B/PB-06/build2.txt",
+    "docs/evidence/06B/PB-06/build3.txt",
+    "docs/evidence/06B/PB-06/compare.html",
+    "docs/evidence/06B/PB-06/config.ts.txt",
+    "docs/evidence/06B/PB-06/duck-first.png",
+    "docs/evidence/06B/PB-06/gate-after.json",
+    "docs/evidence/06B/PB-06/gate-after.txt",
+    "docs/evidence/06B/PB-06/gate-base.json",
+    "docs/evidence/06B/PB-06/gate-base.txt",
+    "docs/evidence/06B/PB-06/gate-config.ts.txt",
+    "docs/evidence/06B/PB-06/gate.ts.txt",
+    "docs/evidence/06B/PB-06/journey.txt",
+    "docs/evidence/06B/PB-06/journey3.txt",
+    "docs/evidence/06B/PB-06/list.txt",
+    "docs/evidence/06B/PB-06/list2.txt",
+    "docs/evidence/06B/PB-06/plan.txt",
+    "docs/evidence/06B/PB-06/plan2.txt",
+    "docs/evidence/06B/PB-06/t2.txt",
+    "docs/evidence/06B/PB-06/trial-clip.txt",
+    "docs/evidence/06B/PB-06/trip.ts.txt",
+    "docs/evidence/06B/PB-06/unit.txt",
+    "phases/06b-interaction.md",
+    "scripts/test-strategy.mjs",
+    "scripts/test-strategy.test.mjs",
+    "src/audio/farm.ts",
+    "src/audio/footsteps.ts",
+    "src/render/Lake.tsx",
+    "src/render/batch.ts",
+    "src/render/breeze.ts",
+    "src/render/structures.ts",
+    "src/render/tackle.ts",
+    "src/render/terrain.ts",
+    "src/render/traces.ts",
+    "src/world/ground.ts",
+    "src/world/shelter.ts",
+    "src/world/surroundings.ts",
+    "tests/browser/depth.spec.ts",
+    "tests/browser/surroundings.spec.ts",
+    "tests/loading-profile.mjs",
+    "tests/unit/surroundings.test.ts"
+  ],
+  "steps": [
+    "static",
+    "test:strategy",
+    "typecheck",
+    "lint",
+    "vitest",
+    "build",
+    "playwright",
+    "P2"
+  ],
+  "fresh": false,
+  "workers": {
+    "functional": 1,
+    "exclusive": 1
+  }
+}
+Static checks passed.
+Test output: E:\Documents\my_project\slow-life-farm\test-results\run-cg2921
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run test:strategy
+
+> slow-life-farm@0.0.1 test:strategy
+> node --test scripts/test-strategy.test.mjs
+
+TAP version 13
+# [reuse PASS] a C:\\Users\\longlit\\AppData\\Local\\Temp\\farm-qa-oqtb3k
+# [reuse PASS] b C:\\Users\\longlit\\AppData\\Local\\Temp\\farm-qa-oqtb3k
+# Subtest: T0 only for static files, combined changes take the higher risk
+ok 1 - T0 only for static files, combined changes take the higher risk
+  ---
+  duration_ms: 5.6488
+  ...
+# Subtest: a local fix gets direct tests, view changes also require a browser
+ok 2 - a local fix gets direct tests, view changes also require a browser
+  ---
+  duration_ms: 1.418
+  ...
+# Subtest: new, directly changed suites are kept, even outside the domain table
+ok 3 - new, directly changed suites are kept, even outside the domain table
+  ---
+  duration_ms: 0.3226
+  ...
+# Subtest: scope adds to the diff, deduplicates and selects downstream journeys
+ok 4 - scope adds to the diff, deduplicates and selects downstream journeys
+  ---
+  duration_ms: 0.4477
+  ...
+# Subtest: T2 covers farm clock via unit, pending save and fishing via smoke
+ok 5 - T2 covers farm clock via unit, pending save and fishing via smoke
+  ---
+  duration_ms: 1.2555
+  ...
+# Subtest: PB-01 targeting follows pose, input, settings, plots and visible focus
+ok 6 - PB-01 targeting follows pose, input, settings, plots and visible focus
+  ---
+  duration_ms: 2.141
+  ...
+# Subtest: PB-02 contact tests follow the input, presentation and inventory paths
+ok 7 - PB-02 contact tests follow the input, presentation and inventory paths
+  ---
+  duration_ms: 2.4366
+  ...
+# Subtest: PB-05A covers care gestures, species, holds, save receipts and audio
+ok 8 - PB-05A covers care gestures, species, holds, save receipts and audio
+  ---
+  duration_ms: 2.5932
+  ...
+# Subtest: PB-04 covers row gestures, growth, save receipts and visible tool contacts
+ok 9 - PB-04 covers row gestures, growth, save receipts and visible tool contacts
+  ---
+  duration_ms: 2.2131
+  ...
+# Subtest: PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio
+ok 10 - PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio
+  ---
+  duration_ms: 1.7417
+  ...
+# Subtest: PA-04 rig changes exercise grip, farm actions and the existing rod
+ok 11 - PA-04 rig changes exercise grip, farm actions and the existing rod
+  ---
+  duration_ms: 2.0909
+  ...
+# Subtest: PB-05B landing includes both G05 decisions, pending saves and the two-hand rig
+ok 12 - PB-05B landing includes both G05 decisions, pending saves and the two-hand rig
+  ---
+  duration_ms: 0.7603
+  ...
+# Subtest: known shared paths and phase closure select their consumers without automatic full testing
+ok 13 - known shared paths and phase closure select their consumers without automatic full testing
+  ---
+  duration_ms: 2.5179
+  ...
+# Subtest: unbounded impact, explicit request, release and high-risk architecture cannot be downgraded
+ok 14 - unbounded impact, explicit request, release and high-risk architecture cannot be downgraded
+  ---
+  duration_ms: 0.6659
+  ...
+# Subtest: invalid intent or missing targets do not silently pass
+ok 15 - invalid intent or missing targets do not silently pass
+  ---
+  duration_ms: 0.3532
+  ...
+# Subtest: module suites and smoke titles still exist on disk
+ok 16 - module suites and smoke titles still exist on disk
+  ---
+  duration_ms: 29.0332
+  ...
+# Subtest: phase and milestone CLI refuse a missing cumulative base
+ok 17 - phase and milestone CLI refuse a missing cumulative base
+  ---
+  duration_ms: 173.796
+  ...
+# Subtest: reverse imports cross fixtures, cycles, dynamic imports and nested suites
+ok 18 - reverse imports cross fixtures, cycles, dynamic imports and nested suites
+  ---
+  duration_ms: 775.659
+  ...
+# Subtest: future DOM-only journeys stay covered until mapped
+ok 19 - future DOM-only journeys stay covered until mapped
+  ---
+  duration_ms: 0.3316
+  ...
+# Subtest: resource limits and exclusive journeys
+ok 20 - resource limits and exclusive journeys
+  ---
+  duration_ms: 0.4265
+  ...
+# Subtest: skips, failure, unexpected IDs and incomplete runs do not certify a batch
+ok 21 - skips, failure, unexpected IDs and incomplete runs do not certify a batch
+  ---
+  duration_ms: 0.3295
+  ...
+# Subtest: reuse requires matching inputs, a fresh run invalidates stale green even if interrupted
+ok 22 - reuse requires matching inputs, a fresh run invalidates stale green even if interrupted
+  ---
+  duration_ms: 21.2436
+  ...
+# Subtest: cache ignores invocation IDs but includes test, browser and build environment
+ok 23 - cache ignores invocation IDs but includes test, browser and build environment
+  ---
+  duration_ms: 0.8305
+  ...
+# Subtest: independent functional and performance tiers, explicit floors and route selection
+ok 24 - independent functional and performance tiers, explicit floors and route selection
+  ---
+  duration_ms: 1.1129
+  ...
+# Subtest: tool leaf, shared grip, view and directly modified specs have distinct paths
+ok 25 - tool leaf, shared grip, view and directly modified specs have distinct paths
+  ---
+  duration_ms: 1.8672
+  ...
+# Subtest: PB-06 follows ground, shelter, vegetation, motion, audio and the shared frame
+ok 26 - PB-06 follows ground, shelter, vegetation, motion, audio and the shared frame
+  ---
+  duration_ms: 1.6544
+  ...
+# Subtest: only known indirect cases may be pruned, direct, helper, closure and timing changes retain coverage
+ok 27 - only known indirect cases may be pruned, direct, helper, closure and timing changes retain coverage
+  ---
+  duration_ms: 2.9305
+  ...
+# Subtest: type-only imports are erased while executable dependencies survive
+ok 28 - type-only imports are erased while executable dependencies survive
+  ---
+  duration_ms: 0.5474
+  ...
+# Subtest: performance integrity, conditions, expiration and investigation boundaries
+ok 29 - performance integrity, conditions, expiration and investigation boundaries
+  ---
+  duration_ms: 2.8892
+  ...
+# Subtest: load limits parallelism when telemetry is unavailable, busy or short on memory
+ok 30 - load limits parallelism when telemetry is unavailable, busy or short on memory
+  ---
+  duration_ms: 0.2046
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1210.7837
+[exit] 0 1.6s
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run typecheck
+
+> slow-life-farm@0.0.1 typecheck
+> tsc --noEmit
+
+[exit] 0 7.7s
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run lint
+
+> slow-life-farm@0.0.1 lint
+> eslint . --max-warnings 0
+
+[exit] 0 6.4s
+[reuse PASS] tests/unit/animals.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/bonding.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/camera.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/contact.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/controls.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/expansion.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/farm-session.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/farm.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/fishing.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/fixtures.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/gardening.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/hands.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/input.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/inventory.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/loop.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/movement.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/save.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/surroundings.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/target.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] tests/unit/world.test.ts E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] build E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\playwright.config.ts --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --list --project=chromium --grep (^| )(animals\.spec\.ts |camera\.spec\.ts |contact\.spec\.ts |controls\.spec\.ts |depth\.spec\.ts |farm\.spec\.ts |fishing\.spec\.ts |fixtures\.spec\.ts |gardening\.spec\.ts |hands\.spec\.ts |inventory\.spec\.ts |loading\.spec\.ts |movement\.spec\.ts |scene\.spec\.ts |surroundings\.spec\.ts |target\.spec\.ts )
+Listing tests:
+  [chromium] › animals.spec.ts:13:3 › coop › garden migration, joystick, gate, nap and waking up
+  [chromium] › animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload
+  [chromium] › animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload
+  [chromium] › camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload
+  [chromium] › camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload
+  [chromium] › contact.spec.ts:11:3 › mouse › PB-02 harvest without audio or vibration, transaction outcome and reload
+  [chromium] › contact.spec.ts:11:3 › touch › PB-02 harvest without audio or vibration, transaction outcome and reload
+  [chromium] › controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look
+  [chromium] › controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload
+  [chromium] › controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use
+  [chromium] › controls.spec.ts:151:3 › PA-03 hybrid › run, stick, swipe, independent capture loss, swap, jump and rotate
+  [chromium] › depth.spec.ts:72:1 › full garden and greenhouse valve
+  [chromium] › depth.spec.ts:123:1 › full meadow with three herds
+  [chromium] › depth.spec.ts:169:1 › duck eggs and yard at capacity
+  [chromium] › depth.spec.ts:204:1 › buy land, greenhouse, barn, livestock and a new seed, reload
+  [chromium] › depth.spec.ts:249:5 › mouse › care, interrupt and hold a basket, reload the product
+  [chromium] › depth.spec.ts:249:5 › touch › care, interrupt and hold a basket, reload the product
+  [chromium] › depth.spec.ts:317:3 › cow mouse › PB-05A feed, interrupt eating, pet once and reload
+  [chromium] › depth.spec.ts:317:3 › duck touch › PB-05A feed, interrupt eating, pet once and reload
+  [chromium] › depth.spec.ts:379:1 › walk the four stages in a mixed field, select every seed on touch
+  [chromium] › farm.spec.ts:65:3 › farm desktop › garden overview with all twelve beds at maturity
+  [chromium] › farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload
+  [chromium] › farm.spec.ts:152:3 › farm desktop › rejects corrupt farm data without overwriting the old snapshot
+  [chromium] › farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward
+  [chromium] › farm.spec.ts:181:3 › farm desktop › full inventory preserves the plant, then explicit removal clears it
+  [chromium] › farm.spec.ts:205:5 › farm desktop › stage seeded
+  [chromium] › farm.spec.ts:205:5 › farm desktop › stage sprout
+  [chromium] › farm.spec.ts:205:5 › farm desktop › stage growing
+  [chromium] › farm.spec.ts:223:3 › farm touch › touch tools and continuous watering over adjacent plots
+  [chromium] › farm.spec.ts:258:3 › live farm › touch lettuce from bare ground through all stages with the active 4x clock
+  [chromium] › fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision
+  [chromium] › fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision
+  [chromium] › fishing.spec.ts:197:1 › FISH-05 full bag retains the pending reward until explicit release
+  [chromium] › fishing.spec.ts:215:1 › G02 locked movement, line break and slack escape at the dock
+  [chromium] › fishing.spec.ts:265:1 › G06 switch, cancel, pause via journal, timeout and reload while casting
+  [chromium] › fixtures.spec.ts:7:3 › mouse › PB-03 F11 locked greenhouse explains the shop and blocks passage
+  [chromium] › fixtures.spec.ts:34:3 › mouse › PB-03 H01–06 H12–14 cabin, rest, rotate and place
+  [chromium] › fixtures.spec.ts:7:3 › touch › PB-03 F11 locked greenhouse explains the shop and blocks passage
+  [chromium] › fixtures.spec.ts:34:3 › touch › PB-03 H01–06 H12–14 cabin, rest, rotate and place
+  [chromium] › gardening.spec.ts:8:35 › mouse › PB-04 F05 last seeds drag, revisit, release and reload
+  [chromium] › gardening.spec.ts:8:35 › mouse › PB-04 F09 full mid-row drag, revisit, release and reload
+  [chromium] › gardening.spec.ts:68:3 › mouse › PB-04 F01 F09 locked extension to ripe bed and back without a second reward
+  [chromium] › gardening.spec.ts:114:3 › mouse › PB-04 F12 only sprays eligible greenhouse beds
+  [chromium] › gardening.spec.ts:8:35 › touch › PB-04 F05 last seeds drag, revisit, release and reload
+  [chromium] › gardening.spec.ts:8:35 › touch › PB-04 F09 full mid-row drag, revisit, release and reload
+  [chromium] › gardening.spec.ts:68:3 › touch › PB-04 F01 F09 locked extension to ripe bed and back without a second reward
+  [chromium] › gardening.spec.ts:114:3 › touch › PB-04 F12 only sprays eligible greenhouse beds
+  [chromium] › hands.spec.ts:17:5 › keyboard › PA-04 two arms, six slots, FOV, look, jump and reset
+  [chromium] › hands.spec.ts:17:5 › touch › PA-04 two arms, six slots, FOV, look, jump and reset
+  [chromium] › hands.spec.ts:108:3 › harvest basket › PA-04 a harvest survives a tool swap and leaves only inventory in the save
+  [chromium] › inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload
+  [chromium] › inventory.spec.ts:36:5 › 667x375 › LIFE-01 sell each product, buy once, transfer, equip and reload
+  [chromium] › inventory.spec.ts:125:1 › LIFE-02 zero coins, claim once and reject full storage
+  [chromium] › inventory.spec.ts:145:1 › SAVE-01 deposit while pending, reload and keep one fish
+  [chromium] › inventory.spec.ts:168:1 › SAVE-02 corrupted current preserved, exported and explicitly repaired from previous
+  [chromium] › inventory.spec.ts:195:1 › SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport
+  [chromium] › inventory.spec.ts:250:1 › SAVE-05 Web Locks blocks a second writer until the first closes
+  [chromium] › inventory.spec.ts:276:1 › SAVE-05 no Web Locks, stale revision cannot overwrite another client
+  [chromium] › loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD
+  [chromium] › movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement
+  [chromium] › movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement
+  [chromium] › scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 390x844 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 844x390 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 667x375 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 1024x768 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 1920x1080 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload
+  [chromium] › scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both
+  [chromium] › scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel
+  [chromium] › scene.spec.ts:151:3 › touch action › select tool, aim, move and act with three pointers
+  [chromium] › scene.spec.ts:180:1 › missing WebGL2 gives an actionable fallback
+  [chromium] › scene.spec.ts:192:1 › context loss stops the scene and allows a clean reload
+  [chromium] › scene.spec.ts:203:1 › invalid local settings are preserved with session-only fallback
+  [chromium] › scene.spec.ts:212:1 › fullscreen toggles and visibility loss pauses the scene
+  [chromium] › surroundings.spec.ts:10:3 › keyboard › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards
+  [chromium] › surroundings.spec.ts:10:3 › stick › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards
+  [chromium] › target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss
+  [chromium] › target.spec.ts:75:3 › mouse › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away
+  [chromium] › target.spec.ts:10:3 › touch › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss
+  [chromium] › target.spec.ts:75:3 › touch › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away
+Total: 81 tests in 16 files
+[exit] 0 1.7s
+Selected: 81 including 7 exclusive
+[reuse PASS] 6ead1a02399a42553f57-38c167ec7c17b31ea163 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 46b3768d175a3aa7b8eb-8da21a622e9421d84644 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 46b3768d175a3aa7b8eb-fa11ff04fcde5ce95549 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] c37ec27874a4649dbe8b-d16004c80de74a24b4a2 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] c37ec27874a4649dbe8b-c1842624d145e210a330 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] b018fb422dd9cd1fd1e5-317b4dbdc32c3aeeaa5c E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] b018fb422dd9cd1fd1e5-0302f8d6121ecb678ad7 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] b018fb422dd9cd1fd1e5-dfd40b4017e0fe125196 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] b018fb422dd9cd1fd1e5-d217e3ee742072f4f118 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-82b231e5521aab1fd379 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-d8cc23af1365f10d0c4c E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-8357f11baed23525e508 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-d96f3a1387ff5c78fb1e E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-45b4dc97873ce85532ea E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-75a44c46f91c2f4a4c9b E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-9343c45c64b53d6f5c1f E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 18395cc24aced0df51e8-9d029e093abff426510c E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 288f69d3561a89deb9b1-94bab275e50ddb5f5ad7 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 288f69d3561a89deb9b1-a130d8622bf39c57ad77 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 288f69d3561a89deb9b1-15d4926efeb2f640d49e E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 4a2f45dc9867f1ead803-f738194968929d179a98 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 4a2f45dc9867f1ead803-8a086c2e459b8b2bd3eb E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 4a2f45dc9867f1ead803-548132da1dbea8615ee1 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 4a2f45dc9867f1ead803-183d7c2b383e2e191da1 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] aca1a2e85919c7363803-c13899a42870a0f92e93 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] aca1a2e85919c7363803-2ee208b674686b200b4e E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] aca1a2e85919c7363803-1a0df71a176af5fb9b4e E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] aca1a2e85919c7363803-435a541b9bec3bcf6218 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] aca1a2e85919c7363803-655bba39ab685a30a901 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] aca1a2e85919c7363803-515ca98880cb045faf48 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] aca1a2e85919c7363803-9e21a141849a35e8ad35 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] aca1a2e85919c7363803-f5c6c0de3460711ffc63 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 20adaccf75ca89e9194d-0b925453d831a1957661 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 20adaccf75ca89e9194d-7451ef0c1009f09bd021 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 20adaccf75ca89e9194d-730ed7eee30423cb6fc0 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 491382254a121adeeb47-b43052a4b36cb2422930 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 491382254a121adeeb47-c059cb9cb1371a59a07a E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 491382254a121adeeb47-0ff299dfde4dcf2aa066 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 491382254a121adeeb47-f1c94f3f17ef9d840ef1 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 491382254a121adeeb47-5898d583b43b028f8270 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 491382254a121adeeb47-60facfabdd4ae4d5598b E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 491382254a121adeeb47-14616a3d5fa0fa1dcbf1 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 491382254a121adeeb47-560557697609547f97dd E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 1be41964e0574414b0cd-ea758d8b75da22c4a2a1 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 4f4644ce1bc9a9704a33-fd92480cd23a0a4d3b70 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-2e608bf62311f11698a6 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-91a6bef71608650701dd E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-c42edd3a985de2eea052 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-a012443b5e64ad79789c E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-e051613c8413dbeeb1bf E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-0397d4d31ba1d0762a48 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-cf399c815d8723b165ed E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-78af37d8de8a98fb22cb E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-7c10e75b52cd1d2b8ab0 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-ff9adbbb00d0e5555438 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-44377fed90bdeb299a76 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-2ef714ea74f69c682096 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-390059565067d97c543a E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 3aa4c5b91f4bbc99f382-5c6fed41c8434612e942 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] c929bad72bb94527dbef-be24ceeeb5b6b34b75f0 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] c929bad72bb94527dbef-3883481953142f9fca45 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 0ff1946d855ac8cd33e1-2c10a2fc33b8ed45268c E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 0ff1946d855ac8cd33e1-5004d46eeaccdd9e7394 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 0ff1946d855ac8cd33e1-707f92313f8737188cf4 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+[reuse PASS] 0ff1946d855ac8cd33e1-5761e014f37ed58621b4 E:\Documents\my_project\slow-life-farm\test-results\run-Ijy4gr
+E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\chromium-functional 7 tests, workers: 1
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\playwright.config.ts --output E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\chromium-functional\artifacts --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --test-list E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\chromium-functional\selected.txt
+npm.cmd : [WebServer] (node:10496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:108
++ ... g"]="utf8"; npm.cmd run test:changed -- --task sub-phase --base 1c1fd ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:39460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium duck eggs and yard at capacity
+[active] duck eggs and yard at capacity 14s
+[running] playwright 30s
+[active] duck eggs and yard at capacity 29s
+  ok 1 [chromium] › ..\..\..\tests\browser\depth.spec.ts:169:1 › duck eggs and yard at capacity (42.8s)
+[start] chromium buy land, greenhouse, barn, livestock and a new seed, reload
+[active] buy land, greenhouse, barn, livestock and a new seed, reload 1s
+  ok 2 [chromium] › ..\..\..\tests\browser\depth.spec.ts:204:1 › buy land, greenhouse, barn, livestock and a new seed, reload (11.7s)
+[start] chromium care, interrupt and hold a basket, reload the product
+[running] playwright 60s
+[active] care, interrupt and hold a basket, reload the product 5s
+[active] care, interrupt and hold a basket, reload the product 20s
+[running] playwright 90.1s
+  ok 3 [chromium] › ..\..\..\tests\browser\depth.spec.ts:249:5 › mouse › care, interrupt and hold a basket, reload the product (33.9s)
+[start] chromium care, interrupt and hold a basket, reload the product
+[active] care, interrupt and hold a basket, reload the product 1s
+[active] care, interrupt and hold a basket, reload the product 16s
+[running] playwright 120.1s
+[active] care, interrupt and hold a basket, reload the product 31s
+  ok 4 [chromium] › ..\..\..\tests\browser\depth.spec.ts:249:5 › touch › care, interrupt and hold a basket, reload the product (33.1s)
+[start] chromium PB-05A feed, interrupt eating, pet once and reload
+[active] PB-05A feed, interrupt eating, pet once and reload 13s
+[running] playwright 150.1s
+[active] PB-05A feed, interrupt eating, pet once and reload 28s
+PB-05A cow 17 2
+  ok 5 [chromium] › ..\..\..\tests\browser\depth.spec.ts:317:3 › cow mouse › PB-05A feed, interrupt eating, pet once and reload (34.1s)
+[start] chromium PB-05A feed, interrupt eating, pet once and reload
+[active] PB-05A feed, interrupt eating, pet once and reload 8s
+[running] playwright 180.1s
+[active] PB-05A feed, interrupt eating, pet once and reload 23s
+PB-05A duck 16 0
+  ok 6 [chromium] › ..\..\..\tests\browser\depth.spec.ts:317:3 › duck touch › PB-05A feed, interrupt eating, pet once and reload (31.6s)
+[start] chromium walk the four stages in a mixed field, select every seed on touch
+[active] walk the four stages in a mixed field, select every seed on touch 7s
+  ok 7 [chromium] › ..\..\..\tests\browser\depth.spec.ts:379:1 › walk the four stages in a mixed field, select every seed on touch (9.2s)
+
+  7 passed (3.3m)
+[exit] 0 200s
+[slowest] 42845ms [chromium] › depth.spec.ts › duck eggs and yard at capacity
+[slowest] 34072ms [chromium] › depth.spec.ts › cow mouse › PB-05A feed, interrupt eating, pet once and reload
+[slowest] 33947ms [chromium] › depth.spec.ts › mouse › care, interrupt and hold a basket, reload the product
+E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\chromium-exclusive 7 tests, workers: 1
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\playwright.config.ts --output E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\chromium-exclusive\artifacts --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --test-list E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\chromium-exclusive\selected.txt
+[WebServer] (node:30248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:53860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium chicken care, feed, water, pet and collect across reload
+[active] chicken care, feed, water, pet and collect across reload 14s
+[running] playwright 30s
+[active] chicken care, feed, water, pet and collect across reload 29s
+[active] chicken care, feed, water, pet and collect across reload 44s
+[running] playwright 60s
+[active] chicken care, feed, water, pet and collect across reload 59s
+160.0.8195.19 {
+  medianDraws: 46,
+  maxDraws: 56,
+  oscillators: 35,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.199999999997,
+  fps: 59.880239520968516,
+  mean: 60.002795471336455,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999995634,
+  bytes: 418159
+}
+reload canvas attached 381
+reload held slow-life-farm:world 386
+reload first rendered frame 1556
+reload first read 41 41 183 2 [
+  [ 'Bơ', 0, 99.56666666666666, 99.75, 1, 1 ],
+  [ 'Mơ', 0, 99.41666666666667, 99.75, 0, 1 ],
+  [ 'Mè', 5, 99.33333333333333, 99.55, 1, 1 ]
+]
+reload write current 3618
+reload commit 3621
+reload current 42 185 2
+  ok 1 [chromium] › ..\..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.2m)
+[start] chromium chicken care, feed, water, pet and collect across reload
+[active] chicken care, feed, water, pet and collect across reload 0s
+[running] playwright 90s
+[active] chicken care, feed, water, pet and collect across reload 15s
+[active] chicken care, feed, water, pet and collect across reload 30s
+[running] playwright 120.1s
+[active] chicken care, feed, water, pet and collect across reload 45s
+160.0.8195.19 {
+  medianDraws: 59,
+  maxDraws: 60,
+  oscillators: 35,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.300000000003,
+  fps: 59.880239520968516,
+  mean: 60.00219641983565,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000004366,
+  bytes: 418159
+}
+reload canvas attached 130
+reload held slow-life-farm:world 135
+reload first read 37 37 175 2 [
+  [ 'Bơ', 0, 99.58333333333333, 99.78333333333333, 1, 1 ],
+  [ 'Mơ', 0, 99.53333333333333, 99.75, 0, 1 ],
+  [ 'Mè', 5, 99.46666666666667, 99.66666666666667, 1, 1 ]
+]
+[active] chicken care, feed, water, pet and collect across reload 60s
+reload first rendered frame 1220
+reload write current 3279
+reload commit 3281
+reload current 38 177 2
+  ok 2 [chromium] › ..\..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.1m)
+[start] chromium full garden and greenhouse valve
+[running] playwright 150.1s
+[active] full garden and greenhouse valve 11s
+garden {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 140,
+  maxDraws: 141,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 113,
+  ms: 2000,
+  fps: 59.880239520962,
+  mean: 56.5,
+  longFrames100ms: 1,
+  maxFrameMs: 133.29999999999927,
+  p95: 16.799999999999272,
+  bytes: 418159,
+  before: {
+    usedSize: 52749536,
+    totalSize: 94425088,
+    embedderHeapUsedSize: 5219664,
+    backingStorageSize: 22854990
+  },
+  after: {
+    usedSize: 22070392,
+    totalSize: 90230784,
+    embedderHeapUsedSize: 2386232,
+    backingStorageSize: 22066755
+  }
+}
+[active] full garden and greenhouse valve 26s
+[running] playwright 180.1s
+[active] full garden and greenhouse valve 41s
+interior {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 32,
+  maxDraws: 32,
+  oscillators: 2,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 121,
+  ms: 2016.5999999999985,
+  fps: 59.880239520968516,
+  mean: 60.00198353664588,
+  longFrames100ms: 0,
+  maxFrameMs: 16.799999999995634,
+  p95: 16.700000000004366,
+  bytes: 418159,
+  before: {
+    usedSize: 32698396,
+    totalSize: 90230784,
+    embedderHeapUsedSize: 6025544,
+    backingStorageSize: 22100332
+  },
+  after: {
+    usedSize: 39909252,
+    totalSize: 90230784,
+    embedderHeapUsedSize: 6179976,
+    backingStorageSize: 22100332
+  }
+}
+  ok 3 [chromium] › ..\..\..\tests\browser\depth.spec.ts:72:1 › full garden and greenhouse valve @performance (49.1s)
+[start] chromium full meadow with three herds
+[active] full meadow with three herds 7s
+[running] playwright 210.1s
+[active] full meadow with three herds 22s
+meadow {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 69,
+  maxDraws: 69,
+  oscillators: 4,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 121,
+  ms: 2016.5,
+  fps: 59.88023952095548,
+  mean: 60.004959087527894,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000000728,
+  bytes: 418159,
+  before: {
+    usedSize: 43188972,
+    totalSize: 88395776,
+    embedderHeapUsedSize: 2911000,
+    backingStorageSize: 20853142
+  },
+  after: {
+    usedSize: 25552828,
+    totalSize: 88395776,
+    embedderHeapUsedSize: 3010056,
+    backingStorageSize: 20853263
+  }
+}
+[active] full meadow with three herds 37s
+  ok 4 [chromium] › ..\..\..\tests\browser\depth.spec.ts:123:1 › full meadow with three herds @performance (42.0s)
+[start] chromium garden overview with all twelve beds at maturity
+[running] playwright 240.1s
+[active] garden overview with all twelve beds at maturity 10s
+160.0.8195.19 {
+  frames: 601,
+  ms: 10016.3,
+  medianFPS: 59.880239520962,
+  meanFPS: 60.00219641983567,
+  p95ms: 16.700000000000728,
+  dpr: 1
+}
+  ok 5 [chromium] › ..\..\..\tests\browser\farm.spec.ts:65:3 › farm desktop › garden overview with all twelve beds at maturity (24.4s)
+[start] chromium G05 complete fishing cycle, reload, journal and decision
+[active] G05 complete fishing cycle, reload, journal and decision 1s
+[running] playwright 270.1s
+[active] G05 complete fishing cycle, reload, journal and decision 16s
+[active] G05 complete fishing cycle, reload, journal and decision 31s
+160.0.8195.19 { id: 1, species: 'tilapia', cm: 34.1, kg: 1.11 } 12 {
+  medianDraws: 66,
+  maxDraws: 83,
+  oscillators: 1,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 595,
+  ms: 10016.300000000001,
+  fps: 59.880239520962,
+  mean: 59.40317282828988,
+  longFrames100ms: 1,
+  maxFrameMs: 116.59999999999854,
+  p95: 16.700000000000728,
+  bytes: 418159
+}
+  ok 6 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision (40.0s)
+[start] chromium G05 complete fishing cycle, reload, journal and decision
+[running] playwright 300.1s
+[active] G05 complete fishing cycle, reload, journal and decision 6s
+[active] G05 complete fishing cycle, reload, journal and decision 21s
+[running] playwright 330.1s
+[active] G05 complete fishing cycle, reload, journal and decision 36s
+[active] G05 complete fishing cycle, reload, journal and decision 51s
+160.0.8195.19 { id: 1, species: 'grass', cm: 79.8, kg: 6.97 } 16 {
+  medianDraws: 64,
+  maxDraws: 64,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.2,
+  fps: 59.880239520962,
+  mean: 60.002795471336434,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999999272,
+  bytes: 418159
+}
+  ok 7 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision (59.0s)
+
+  7 passed (5.9m)
+[exit] 0 355.9s
+[slowest] 73945ms [chromium] › animals.spec.ts › desktop › chicken care, feed, water, pet and collect across reload
+[slowest] 63806ms [chromium] › animals.spec.ts › mobile › chicken care, feed, water, pet and collect across reload
+[slowest] 58984ms [chromium] › fishing.spec.ts › touch › G05 complete fishing cycle, reload, journal and decision
+Playwright PASS: 14 executed, 67 reused
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\porch-P2-1\artifacts
+[WebServer] (node:43784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:55768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.1m)
+
+  1 passed (1.1m)
+[exit] 0 69.7s
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\porch-P2-2\artifacts
+[WebServer] (node:58628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:51980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.1m)
+
+  1 passed (1.1m)
+[exit] 0 69.9s
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-cg2921\porch-P2-3\artifacts
+[WebServer] (node:25636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:39084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.1m)
+
+  1 passed (1.1m)
+[exit] 0 69.7s
+P2 porch {
+  flags: [],
+  warnings: [],
+  comparison: 'UNVERIFIED: missing or incompatible baseline'
+}
+Performance review OPEN. No automatic acceptance. See E:\Documents\my_project\slow-life-farm\test-results\run-cg2921
+[elapsed] 784.62s

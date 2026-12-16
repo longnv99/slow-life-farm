@@ -1,0 +1,71 @@
+﻿node_modules/.bin/playwright.cmd : [WebServer] (node:59760) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:235
++ ... t -Tail 36; node_modules/.bin/playwright.cmd test tests/browser/surro ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:52244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › tests\browser\surroundings.spec.ts:10:3 › keyboard › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (5.0s)
+(node:39952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › tests\browser\surroundings.spec.ts:10:3 › stick › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (4.7s)
+
+
+  1) [chromium] › tests\browser\surroundings.spec.ts:10:3 › keyboard › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining [170, 230]
+    Received: [190]
+
+      24 |     const cues = () => page.evaluate(() => (window as Window & { sounds?: number[] }).sounds!.splice(0))
+      25 |     await walk(page,'w',-2.67,touch)
+    > 26 |     expect(await cues()).toEqual(expect.arrayContaining([170,230]))
+         |                          ^
+      27 |     await walk(page,'d',3.95,touch)
+      28 |     expect(await cues()).toEqual(expect.arrayContaining([240,390]))
+      29 |     await page.waitForTimeout(660)
+        at E:\Documents\my_project\slow-life-farm\tests\browser\surroundings.spec.ts:26:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\pb06\journey\surroundings-keyboard-PB-0-76a6c--stone-and-sheltered-boards-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\pb06\journey\surroundings-keyboard-PB-0-76a6c--stone-and-sheltered-boards-chromium\error-context.md
+
+  2) [chromium] › tests\browser\surroundings.spec.ts:10:3 › stick › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining [170, 230]
+    Received: [190]
+
+      24 |     const cues = () => page.evaluate(() => (window as Window & { sounds?: number[] }).sounds!.splice(0))
+      25 |     await walk(page,'w',-2.67,touch)
+    > 26 |     expect(await cues()).toEqual(expect.arrayContaining([170,230]))
+         |                          ^
+      27 |     await walk(page,'d',3.95,touch)
+      28 |     expect(await cues()).toEqual(expect.arrayContaining([240,390]))
+      29 |     await page.waitForTimeout(660)
+        at E:\Documents\my_project\slow-life-farm\tests\browser\surroundings.spec.ts:26:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\pb06\journey\surroundings-stick-PB-06-W-e6b71--stone-and-sheltered-boards-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\pb06\journey\surroundings-stick-PB-06-W-e6b71--stone-and-sheltered-boards-chromium\error-context.md
+
+  2 failed
+    [chromium] › tests\browser\surroundings.spec.ts:10:3 › keyboard › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards
+    [chromium] › tests\browser\surroundings.spec.ts:10:3 › stick › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards

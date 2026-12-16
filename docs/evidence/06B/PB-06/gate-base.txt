@@ -1,0 +1,41 @@
+﻿node_modules/.bin/playwright.cmd : [WebServer] (node:59848) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:851
++ ... base.json'; node_modules/.bin/playwright.cmd test --config test-resul ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:39500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test-results\pb06\gate.ts:61:1 › duck eggs and yard at capacity @performance (38.6s)
+
+
+  1) [chromium] › test-results\pb06\gate.ts:61:1 › duck eggs and yard at capacity @performance ─────
+
+    Error: Cannot align with gate
+
+      56 |   }
+      57 |   await page.evaluate(target=>window.gateSample('final',target),x)
+    > 58 |   throw Error('Cannot align with gate')
+         |         ^
+      59 | }
+      60 |
+      61 | test('duck eggs and yard at capacity',{tag:'@performance'}, async ({ page }) => {
+        at centerAisle (E:\Documents\my_project\slow-life-farm\test-results\pb06\gate.ts:58:9)
+        at E:\Documents\my_project\slow-life-farm\test-results\pb06\gate.ts:98:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\pb06\gate-base-artifacts\gate.ts-duck-eggs-and-yard-at-capacity-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\pb06\gate-base-artifacts\gate.ts-duck-eggs-and-yard-at-capacity-chromium\error-context.md
+
+  1 failed
+    [chromium] › test-results\pb06\gate.ts:61:1 › duck eggs and yard at capacity @performance ──────

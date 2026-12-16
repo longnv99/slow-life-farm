@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 06B · PB-06 · 16/12/2026
+
+Dùng lại batch cây, terrain, ao vịt, phao và noise Web Audio của dự án. Đá lát trên texture hiện có, dấu đế giày và gợn bằng shader, giọt và mưa bằng hình học [Three.js](../src/render/traces.ts). [Âm tiếp xúc](../src/audio/footsteps.ts) tổng hợp trong trình duyệt. [Ảnh, clip và hai bản thu Web Audio](evidence/06B/PB-06/compare.html) từ build kiểm thử, chưa duyệt hình và âm phát hành. Không thêm gói phụ thuộc, tài nguyên ngoài hay giấy phép mới.
+
 ## 06B · PB-05B · 16/12/2026
 
 [Cần và vòng máy](../src/render/tackle.ts), [bàn tay](../src/render/handModel.ts) và [cá đỡ trên tay](../src/render/landingRig.ts) dựng bằng Three.js và Loft của dự án. Bốn dáng cá dùng bảng màu theo sổ, giỏ tre dùng chung hình học và vật liệu với dụng cụ có sẵn. Âm thanh tổng hợp Web Audio. [Ảnh và WebM](evidence/06B/PB-05B/compare.html) từ build kiểm thử, chưa duyệt art phát hành. Không nhập mã, save, âm, model hoặc hình ảnh từ game tham khảo. Không thêm dependency hoặc giấy phép ngoài.

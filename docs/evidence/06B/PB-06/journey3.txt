@@ -1,0 +1,20 @@
+﻿node_modules/.bin/playwright.cmd : [WebServer] (node:53548) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:189
++ ... { exit 1 }; node_modules/.bin/playwright.cmd test tests/browser/surro ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:51976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\browser\surroundings.spec.ts:10:3 › keyboard › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (21.3s)
+  ok 2 [chromium] › tests\browser\surroundings.spec.ts:10:3 › stick › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (20.7s)
+
+  2 passed (44.7s)

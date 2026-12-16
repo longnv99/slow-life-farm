@@ -11,7 +11,7 @@ export const modules = {
   camera:    [2, 'camera', 'camera', 'scene movement controls fishing target fixtures'],
   movement:  [2, 'movement world', 'movement', 'scene camera controls fishing animals target fixtures'],
   input:     [2, 'input controls', 'controls', 'scene movement camera fishing animals target contact fixtures'],
-  world:     [2, 'world target contact fixtures', 'scene target contact fixtures', 'movement camera controls farm animals depth fishing'],
+  world:     [2, 'world target contact fixtures surroundings', 'scene target contact fixtures surroundings', 'movement camera controls farm animals depth fishing'],
   settings:  [2, 'controls camera', 'controls', 'scene camera movement inventory target'],
   audio:     [1, 'controls', 'controls', 'loading scene fishing contact fixtures'],
   hands:     [2, 'hands', 'hands', 'scene camera movement farm fishing contact fixtures'],
@@ -157,6 +157,10 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       unit.add('tests/unit/bonding.test.ts')
       browser.add('tests/browser/animals.spec.ts')
       browser.add('tests/browser/depth.spec.ts')
+    }
+    if (level === 2 && ['landscape','scene','movement','audio','shell','input','clock','settings'].includes(name)) {
+      unit.add('tests/unit/surroundings.test.ts')
+      browser.add('tests/browser/surroundings.spec.ts')
     }
     const [, units, direct, dependent] = modules[name]
     for (const suite of words(units)) unit.add('tests/unit/' + suite + '.test.ts')

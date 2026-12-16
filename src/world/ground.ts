@@ -18,11 +18,23 @@ const porch = flat('wood', 'porch', 2.65)
 const grass = flat('grass', 'field')
 const path = flat('soil', 'path')
 const soil = flat('soil', 'garden')
+export const pond = { x: 36, z: 5.25, rx: 2.215, rz: 1.41, height: .05 }
+export function inPond(x: number, z: number) {
+  return ((x - pond.x) / pond.rx)**2 + ((z - pond.z) / pond.rz)**2 < .89**2
+}
+export const paving = Array.from({ length: 5 }, (_, i) => ({
+  x: 14 + (i%2 ? .036 : -.036), z: 7.13 + i*.47, w: 1.24, d: .45,
+}))
+const stone = flat('stone', 'paving')
+const waterside = { ...path, wet: true }
+const shallows = { ...grass, wet: true, support: 'pond' }
 const plots = bodies.filter(b => b.kind === 'plot' && b.id.startsWith('plot-'))
 const floors = buildings.map(b => {
   const material = b.id === 'glass' ? 'soil' : 'wood'
   return {
     ...b,
+    board: flat('wood', b.id, b.h),
+    threshold: flat('wood', b.id, Math.min(2.58, b.h - 0.04) - 0.03),
     floor: flat(material, b.id, b.h),
     entrance: flat(material, b.id, Math.min(2.58, b.h - 0.04) - 0.03),
   }
@@ -47,12 +59,18 @@ export const groundAt: Ground = (x, z) => {
   for (const b of floors) {
     if (Math.abs(x - b.x) > b.w / 2) continue
     const front = b.z - b.d / 2
-    if (Math.abs(z - front) <= player.radius + 0.12) return b.entrance
-    if (z > front && z <= b.z + b.d / 2) return b.floor
+    const board = b.id === 'glass' && Math.abs(x - b.x) <= .59 && z >= 10.021 && z <= 17.779
+    if (Math.abs(z - front) <= player.radius + 0.12) return board ? b.threshold : b.entrance
+    if (z > front && z <= b.z + b.d / 2) return board ? b.board : b.floor
   }
   if (Math.abs(x) <= 5.1 && z >= -2 && z < 2) return porch
   if (x > 8 && x < 31 && z > -4 && z < 5)
     for (const plot of plots)
       if (Math.abs(x - plot.x) <= plot.w / 2 && Math.abs(z - plot.z) <= plot.d / 2) return soil
-  return onPath(x, z) ? path : grass
+  if (x > 33 && x < 39 && inPond(x,z)) return shallows
+  if (Math.abs(x-14) < .7 && z > 6 && z < 10)
+    for (const p of paving)
+      if (Math.abs(x-p.x) <= p.w/2 && Math.abs(z-p.z) <= .235) return stone
+  if (!onPath(x,z)) return grass
+  return Math.abs(x) <= 1 && z < -7 && z > -10.51 ? waterside : path
 }
