@@ -192,3 +192,7 @@ Ngày 16/12/2026, [kiểm tích hợp trên PB-06](evidence/integration-06/READM
 ### D79 · Mở có điều kiện Phase 07
 
 Ngày 16/12/2026, chủ dự án cho phép mở [07](../phases/07-homestead.md) trên nền 06A và 06B PARTIAL tại `6d02ffd0d88409a8b34994c146477250e0912eda`. Thay điểm dừng sau PB-06 của D69/D78. Giữ nguyên issue, playtest, máy đích, stress, soak, ngưỡng và nghiệm thu còn thiếu. Bốn bước tuần tự 07A → 07B → 07C → 07D, chỉ giao 07A. Giữ điều kiện vào 08 sau gate 07. Sinh hoạt dùng thời gian active, không chi phí, không phạt hoặc tua giờ. Trạng thái tạm của nhà ở Fixtures, không sửa world v5. Dừng trước migration.
+
+### D80 · Thời điểm kiểm thử trên toàn dự án
+
+Ngày 16/12/2026, áp dụng [A–E](TEST_STRATEGY.md) cho mọi nhiệm vụ theo yêu cầu chủ dự án. Giữ D71, D75, sàn kiểm thử, AC, ID và base tích lũy. Kiểm cục bộ trước nghiệm thu, ưu tiên phát hiện khựng lần đầu như [07A](evidence/07A/README.md). So delta bằng snapshot và chỉ tái dùng khi khóa khớp. Giữ hash E2E xuyên các lần build. Tách chụp và đo, giới hạn mềm hai vòng chỉnh lỗi hiệu năng nhẹ theo [Budget](PERFORMANCE_BUDGET.md). Theo dõi chi phí thực và mục tiêu 30–50% cho task sửa nhiều vòng, không dùng mục tiêu làm gate. Hạ tầng độc lập, giữ nguyên D79.

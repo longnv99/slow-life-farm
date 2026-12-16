@@ -23,6 +23,10 @@
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
+## Hạ tầng QA · D80 · 16/12/2026
+
+Từ main sạch `c147ce5`, [D80](DECISIONS.md) áp dụng [A–E](TEST_STRATEGY.md), lọc suite/tên ca, snapshot, delta và báo cáo theo phiên. [Đối chiếu và lệnh](evidence/testing/lifecycle.md) ghi T2 Standard/P0 qua 38 selector, 61 unit và 5 Chromium trong một lượt rộng 65,65 s. Giữ hash E2E theo build. Chưa xác nhận tỷ lệ tiết kiệm toàn task. Giữ nguyên trạng thái 06A, 06B, 07A, mọi issue và mốc toàn 07. Dừng trước 07B.
+
 ## 07A · 16/12/2026 · PARTIAL
 
 - [D79](DECISIONS.md), main sạch trước sửa, base toàn 07 `6d02ffd`. Đã nối H01–08, LIFE-05 trong phạm vi sinh hoạt tự chọn. Thử cửa kho, bàn trà trong nhà và hiên, ghế, giường, ánh lửa, gió, âm và ngắt. Không thêm giao dịch, trạng thái đói hoặc tua giờ.

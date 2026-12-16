@@ -59,7 +59,7 @@ const rules = [
   [/^tests\/(hands|garden-actions|hand-cost)\.mjs$/, 'hands'],
   [/^tests\/controls\.mjs$/, 'input'],
   [/^tests\/(loading(-profile)?|capture)\.mjs$/, 'loading'],
-  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter|policy|performance|history)\.mjs)$/, 'infra'],
+  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter|policy|performance|history|lifecycle)\.mjs)$/, 'infra'],
 ]
 
 const tasks = { auto: 0, fix: 1, 'sub-phase': 2, phase: 2, milestone: 2, release: 3, architecture: 3, unknown: 3, 'render-architecture': 3, phase11: 2 }

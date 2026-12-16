@@ -5,6 +5,7 @@
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
+| Hạ tầng QA D80 | [Các bước A–E](docs/TEST_STRATEGY.md) trên D71/D75 tại `c147ce5`. Dùng mã phiên riêng, kiểm cục bộ trước D, so snapshot sau D và tổng hợp chi phí. [Kiểm chứng](docs/evidence/testing/lifecycle.md) qua 38 selector, 61 unit, 5 Chromium. Mục tiêu tiết kiệm dài hạn chưa đo đủ. Giữ các gate và điểm dừng trước 07B. |
 | Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, PA-04 tại `0e30cba`, PB-01 tại `3df2ffa`, PB-02 tại `0fc56e1`, PB-03 tại `3d1d40b`, PB-04 tại `a9a3035`, PB-05A tại `51ae466`, QA V2 tại `0b9d3b3`, PB-05B tại `1c1fd5d`, PB-06 tại `b8974db`, tích hợp tại `6d02ffd`, 07A trong cây làm việc, package `0.0.1`, world schema v5. |
 | [07A](docs/evidence/07A/README.md) · Lake-BArGf-QB | PARTIAL. D79 mở 07 trên `6d02ffd`. T2 Extended qua 32 selector, 326 unit và 86 Chromium. Đã xử lý khựng lần rót đầu trên máy kiểm thử. Giữ H07A-01/02, 06A/06B PARTIAL. [Backlog 11](phases/11-qa.md) nhận chi phí vẽ và tải đầu. Chờ playtest và máy đích. Dừng trước 07B. |
 | Tích hợp sau PB-06 | Đã sửa mất giữ chuột khi nhấn 6 giữa hai khung và dây xuất hiện trước cán. Báo đúng bộ đệm động, chuẩn bị sớm texture và shader. Giữ save, luật, chất lượng và thời gian animation. [Clip trước](docs/evidence/integration-06/before/quick.webm) và [sau](docs/evidence/integration-06/after/quick.webm). |

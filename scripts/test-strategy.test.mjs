@@ -11,6 +11,8 @@ import { digest } from './test-runtime.mjs'
 import { impact } from './test-impact.mjs'
 import { environmentInputs, exclusive, receipts, verifyCases, workers } from './test-runtime.mjs'
 import { spawnSync } from 'node:child_process'
+import { localPlan, deltaPlan, diffFiles, summarize, validateMode, selectCases, verifyUnits,
+  fileHashes, previousSnapshot, testKey } from './test-lifecycle.mjs'
 
 const core = ['save', 'loop', 'farm', 'farm-session', 'fishing']
 const checkUnits = (result, names) => {
@@ -416,4 +418,107 @@ test('load limits parallelism when telemetry is unavailable, busy or short on me
   for (const load of [{cpu:90,gpu:0},{cpu:10,gpu:70},{cpu:10,gpu:null}])
     assert.equal(workers(8,16*gb,4*gb,load),1)
   assert.equal(workers(8,16*gb,4*gb,{cpu:15,gpu:10}),2)
+})
+
+test('local lifecycle is explicit, scoped and never a final or benchmark', () => {
+  const catalog = ['tests/unit/loop.test.ts','tests/browser/loading.spec.ts']
+  const opts = { mode:'targeted', suite:[catalog[1]], name:'spawn waits' }
+  const local = localPlan(opts, catalog)
+  assert.deepEqual(local.browser, [catalog[1]])
+  assert.deepEqual(local.unit, [])
+  assert.equal(local.performance.tier, 'P0')
+  assert.equal(localPlan({mode:'dev'}, catalog).projects.length, 0)
+  assert.throws(() => localPlan({mode:'targeted'}, catalog))
+  assert.throws(() => localPlan({...opts, suite:['../other']}, catalog))
+  for (const bad of [{mode:'final',name:'a'}, {mode:'typo'}, {...opts,task:'phase'},
+    {...opts,perf:'P2'}, {mode:'delta'}, {mode:'report',session:'../old'}]) assert.throws(() => validateMode(bad))
+  const cases = [{id:'one',titles:['spawn waits']},{id:'two',titles:['other']}]
+  assert.deepEqual(selectCases(cases,opts.name),[cases[0]])
+  assert.throws(() => selectCases(cases,'missing'))
+  assert.equal(plan(['scripts/test-lifecycle.mjs']).functional,'T2 Standard')
+})
+
+test('filtered unit results cannot certify an entire suite or an empty filter', () => {
+  const name = 'tests/unit/loop.test.ts'
+  const report = { success:true, numTotalTests:2, numPassedTests:1, testResults:[
+    {name, assertionResults:[{status:'passed'},{status:'pending'}]}] }
+  verifyUnits(report,[name],true)
+  assert.throws(() => verifyUnits(report,[name],false))
+  report.testResults[0].assertionResults[0].status = 'pending'
+  assert.throws(() => verifyUnits(report,[name],true))
+})
+
+test('delta detects edits, additions, deletions and reversions in an uncommitted tree', () => {
+  const before = {'src/core/loop.ts':'a','removed':'b','same':'c'}
+  const after = {'src/core/loop.ts':'b','added':'a','same':'c'}
+  assert.deepEqual(diffFiles(before,after),['added','removed','src/core/loop.ts'])
+  const old = {files:before, hashes:{tests:'abc'}, dist:'d'}
+  const docs = {...before,'docs/note.md':'1'}
+  const check = (files, hash='abc', dist='d', opts={}) => deltaPlan(old,files,{tests:hash},dist,opts)
+  assert.equal(check(docs).staticOnly,true)
+  assert.equal(check(before).staticOnly,true)
+  assert.equal(deltaPlan({...old,failedSince:true},docs,old.hashes,'d',{}).staticOnly,false)
+  for (const change of [check(after),check(docs,'abcd'),check(docs,'abc','new'),
+    check(docs,'abc','d',{fresh:true}),check({...docs,'tests/browser/support.ts':'1'})])
+    assert.equal(change.staticOnly,false)
+})
+
+test('session costs distinguish attempts, cache hits, samples and local checks', () => {
+  const runs = [
+    {mode:'dev',ms:200},
+    {mode:'final',regression:true,ms:700,status:'failed',browserExecuted:2},
+    {mode:'delta',regression:true,ms:600,browserExecuted:1,browserReused:2,samples:3,measurements:1},
+    {mode:'delta',ms:10,staticOnly:true},
+  ]
+  const result = summarize(runs)
+  assert.equal(result.ms,1510)
+  assert.equal(result.regressions,2)
+  assert.equal(result.measurements,1)
+  assert.equal(result.samples,3)
+  assert.equal(result.browserReused,2)
+  assert.equal(result.browserExecuted,3)
+  assert.equal(result.failures,1)
+})
+
+test('a diagnostic receipt only matches the same suite, filter and inputs', () => {
+  const dir = mkdtempSync(join(tmpdir(),'farm-local-'))
+  const file = join(dir,'pass.json')
+  const path = 'tests/unit/loop.test.ts'
+  const options = {local:true,name:'retains'}
+  const key = testKey(path,'build',options)
+  try {
+    const cache = receipts(file,false,dir)
+    cache.passed([path],key)
+    cache.commit()
+    const sources = {}
+    const reload = receipts(file,false,dir,sources)
+    assert.deepEqual(reload.pending([path],testKey(path,'build',options)),[])
+    assert.equal(sources[path],dir)
+    for (const other of [testKey(path,'build',{}),testKey(path,'build',{local:true}),
+      testKey(path,'build',{...options,name:'other'}),testKey(path,'new',options)])
+      assert.ok(!reload.reusable(path,other))
+    assert.ok(!receipts(file,true,dir).reusable(path,key))
+  } finally {
+    if (existsSync(file)) unlinkSync(file)
+    rmdirSync(dir)
+  }
+})
+
+test('snapshot integrity and runtime edits preserve the cumulative gate', () => {
+  const snapshot = 'package.json'
+  const checksum = digest([snapshot])
+  assert.throws(() => previousSnapshot([]))
+  assert.throws(() => previousSnapshot([{snapshot,checksum:'invalid'}]))
+  assert.equal(previousSnapshot([{snapshot,checksum},{mode:'dev'}]).name,'slow-life-farm')
+  const docs = 'docs/TEST_STRATEGY.md'
+  const change = 'src/core/loop.ts'
+  const before = fileHashes([docs,change])
+  const delta = deltaPlan({files:before,hashes:{tests:'old'}},{...before,[change]:'modified'},{tests:'new'},null,{})
+  assert.deepEqual(delta.changed,[change])
+  const result = plan(['scripts/test-lifecycle.mjs',...delta.changed],{task:'phase',scope:['infra']})
+  assert.equal(result.functional,'T2 Extended')
+  assert.equal(result.performance.tier,'P2')
+  checkUnits(result,core)
+  includes(result,'movement')
+  assert.ok(result.smoke.some(([,id]) => id === 'SAVE-01'))
 })

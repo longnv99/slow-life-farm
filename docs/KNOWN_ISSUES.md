@@ -1,5 +1,9 @@
 # Known issues
 
+## D80 · 16/12/2026
+
+Giữ các issue gameplay và thiết bị. [Giới hạn kiểm thử](TEST_STRATEGY.md) gồm cache bảo thủ khi thay build hay helper chung và thiếu số liệu thực tế dài hạn để xác nhận mục tiêu tiết kiệm. Đối chiếu các phiên nhiều vòng sửa cùng điều kiện. Nhật ký CLI không bao gồm lệnh thủ công hoặc tiến trình bị dừng trước khi ghi.
+
 ## 07A · 16/12/2026
 
 - **H07A-02 · OPEN.** [Đo cabin và góc lò](evidence/07A/README.md). Đỉnh draw trung vị tăng 64 → 75 ở hiên và 37 → 51 ở góc lò trên bản trung gian và bản cuối (+37,84%, đỉnh 58). Khựng lần rót đầu 166,7 ms, có chờ chương trình vẽ. Đã chuẩn bị trước trên máy hỗ trợ. Không thấy khung >50 ms trong 10 lần pha trên bản cuối. Chưa đo đủ máy đích hoặc chi phí tải đầu. Chuyển phần profiling sang [11.0](../phases/11-qa.md), giữ issue và ngưỡng cũ.

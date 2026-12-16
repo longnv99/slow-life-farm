@@ -52,6 +52,10 @@ Chọn độc lập với T. Đọc `performance.reasons`, `route`, `seconds` v�
 
 ### Ngưỡng điều tra khi phát triển
 
+Theo [D80](TEST_STRATEGY.md), A lấy mốc cần thiết, B/C dùng chẩn đoán ngắn ở đúng thao tác, ưu tiên lần dùng đầu và đối chiếu lần lặp. D đo chính thức trên bản cuối, chỉ đo lại tuyến bị ảnh hưởng khi chứng minh được tính tương đương ở phần khác. Ghi cả lần P1 tự nâng P2 và các mẫu dùng chung. Không dùng chẩn đoán thay mẫu chuẩn hoặc quay clip khi đo.
+
+Giới hạn mềm **hai vòng sửa và kiểm lại cho cùng vấn đề nhẹ trong một task**. Sau đó nếu trong ngân sách và không ảnh hưởng đáng kể, ghi số đo, điều kiện, ID và cách tái hiện vào backlog 11. Nếu thiếu bằng chứng ghi UNVERIFIED hoặc PARTIAL. Tiếp tục xử lý và giải thích khi có crash, treo, mất dữ liệu, leak, mất điều khiển, regression gameplay nghiêm trọng hoặc vượt trần bắt buộc. Giới hạn này không áp dụng cho số mẫu, AC hoặc lượt xác minh tái hiện. Giữ P2 ba lượt 60 s mỗi bản, P3 và quy định 10 lần của 11.5. Trong phát triển chỉ lặp nhiều khi AC, độ ổn định hoặc dấu hiệu bất thường đòi hỏi.
+
 - FPS trung bình **và** trung vị giảm dưới 5% ghi nhận, 5–10% cảnh báo và cân nhắc kiểm lại, trên 10% điều tra. Draw tăng dưới 10% chỉ ghi nhận khi còn ngân sách và frame time ổn, 10–20% đánh giá tác động, trên 20% điều tra. So cùng preset, áp dụng trần bắt buộc kể cả khi delta nhỏ.
 - Xem từng khung >100 ms. Một khung rời rạc cần ghi lại thao tác và khả năng tái hiện. Lặp lại hoặc ảnh hưởng thao tác phải điều tra ngay. Đọc p95, p99, số >50/100 ms, input latency, tick bỏ và thời gian tải riêng. Tăng p95/p99, input hoặc tải trên 5% cần kiểm nguyên nhân. Thiếu bộ đếm ghi UNVERIFIED. Heap hai đầu không chứng minh hết leak.
 - Ưu tiên ngay crash, treo, mất dữ liệu/input/quyền điều khiển, leak, regression gameplay tái hiện và vượt trần bắt buộc. Cô lập đúng chỉ số và khu vực. Phần nhỏ trong ngân sách chưa ảnh hưởng trải nghiệm ghi số đo, baseline, nguyên nhân nếu biết, điều kiện tái kiểm và ID trong [backlog 11](../phases/11-qa.md). Tách vấn đề có sẵn khỏi regression mới, không tự đóng issue. Không lặp tối ưu vi mô khi đang triển khai gameplay.

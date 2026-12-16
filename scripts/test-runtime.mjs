@@ -83,17 +83,17 @@ export function fingerprint() {
     'tsconfig.json', 'vite.config.ts', ...readdirSync('.').filter(f => /^\.env($|\.)/.test(f))]
   const build = digest(source, common)
   const paths = tree('tests')
-  const shared = digest([...tree('scripts'), 'playwright.config.ts', 'eslint.config.js',
-    ...paths.filter(f => !/\.(test|spec)\.ts$/.test(f))], build)
+  const tools = [...tree('scripts'), 'playwright.config.ts', 'eslint.config.js']
+  const shared = digest([...tools, ...paths.filter(f => !/\.(test|spec)\.ts$/.test(f))], build)
   const tests = digest(paths, shared)
-  return { build, tests, shared }
+  return { build, tests, shared, inputs:[...source,...tools,...paths], environment:digest([],common) }
 }
 
 export const distHash = () => existsSync('dist/index.html') ? digest(tree('dist')) : null
 
 // A single latest receipt per step/case. Evict BEFORE attempting a rerun so
 // a failure, a kill or a partial report can never expose a stale green result.
-export function receipts(file, fresh, run) {
+export function receipts(file, fresh, run, sources = {}) {
   let records = {}
   if (existsSync(file)) {
     try {
@@ -117,6 +117,7 @@ export function receipts(file, fresh, run) {
         const record = records[id]
         if (reusable(id, key)) {
           console.log('[reuse PASS]', id, record.run)
+          sources[id] = record.run
         } else {
           delete records[id]
           pending.push(id)

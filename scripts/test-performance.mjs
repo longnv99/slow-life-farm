@@ -65,7 +65,7 @@ export function perfContext(plan, options, diff, build, dist) {
     if (!conditions || options.fresh || process.env.CI || !existsSync(index + suffix)) return
     try {
       const record = json(index + suffix)
-      if (!compatible(record, expected)) return
+      if (!compatible(record, expected) || !record.run || !existsSync(record.run)) return
       validateSamples(record.samples, plan)
       return record
     } catch { return undefined }
@@ -87,10 +87,18 @@ export async function measure(plan, options, diff, build, dist, cwd, ctx) {
     }
     throw Error('P3 PARTIAL: verify stress, 60-minute retained memory, stability, presets and target devices per PERFORMANCE_BUDGET before acceptance.')
   }
+  const cost = options.cost
   const samples = [...(ctx.current?.samples ?? [])]
+  if (cost) {
+    cost.samplesReused += samples.length
+    if (!ctx.current) cost.measurements++
+    cost.routes.push({ tier:plan.tier,route:plan.route,baseline:ctx.previous?.run,
+      reused:ctx.current?.run,captured:ctx.captured })
+  }
   if (ctx.current) console.log('[reuse measurement]', ctx.current.run)
   if (ctx.captured) {
     samples.push(json(ctx.captured))
+    if (cost) cost.samples++
     console.log('[reuse exclusive E2E sample]', ctx.captured)
   }
   while (samples.length < plan.runs) {
@@ -105,10 +113,11 @@ export async function measure(plan, options, diff, build, dist, cwd, ctx) {
     verifyCases(report.cases, report)
     if (report.cases.length !== 1) throw Error('Unexpected benchmark collection')
     samples.push(json(resolve(folder,'measurement.json')))
+    if (cost) cost.samples++
   }
   validateSamples(samples, plan)
   const result = assess(options.baseline ? null : ctx.previous?.samples, samples)
-  const report = { ...result, samples, status: 'measured', run: cwd, build, dist,
+  const report = { ...result, samples, status: 'measured', run: ctx.current?.run ?? cwd, build, dist,
     key: ctx.key, digest: digest([],samples), time: ctx.current?.time ?? Date.now() }
   console.log(plan.tier, plan.route, result)
   writeFileSync(resolve(cwd, plan.route + '-' + plan.tier + '.json'), JSON.stringify(report))
@@ -129,4 +138,5 @@ export async function measure(plan, options, diff, build, dist, cwd, ctx) {
   }
   if (!options.baseline && (result.flags.length || !result.delta))
     console.warn('Performance review OPEN. No automatic acceptance. See', cwd)
+  if (cost && !options.baseline && (result.flags.length || !result.delta)) cost.reviewOpen = true
 }

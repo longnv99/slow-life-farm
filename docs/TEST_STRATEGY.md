@@ -2,6 +2,37 @@
 
 Áp dụng [D71 và D75 · V2](DECISIONS.md) từ 16/12/2026 cho mọi nhiệm vụ, phase, bước con và test mới. [AGENTS](../AGENTS.md) quy định thao tác. [QA](QUALITY_ASSURANCE.md), [AC](ACCEPTANCE.md), [ma trận](INTERACTION_MATRIX.md) và phase quyết định các bằng chứng phải có.
 
+## D80 · Thứ tự thực thi A–E
+
+Giữ phân tầng và sàn D71/D75. Mỗi task hoặc bước con dùng một mã riêng xuyên phiên, gồm 1–64 chữ hoặc số ASCII, dấu gạch dưới hoặc gạch ngang, bắt đầu bằng chữ hoặc số. Lệnh cũ không truyền mã dùng 12 ký tự đầu của base, có thể gộp nhiều nhiệm vụ. Ví dụ sau minh họa một bước chạm camera. Chỉ chạy các lệnh cần cho tình huống thực tế.
+
+```sh
+npm run test:plan -- --session camera01 --task sub-phase --scope camera
+npm run test:dev -- --session camera01
+npm run test:targeted -- --session camera01 --suite tests/unit/loop.test.ts --name "retains interpolation"
+npm run test:targeted -- --session camera01 --suite tests/browser/loading.spec.ts --name "spawn waits"
+npm run test:plan -- --session camera01 --task sub-phase --scope camera --route porch --conditions device01
+npm run test:final -- --session camera01 --task sub-phase --scope camera --route porch --conditions device01 --list
+npm run test:changed -- --session camera01 --task sub-phase --scope camera --route porch --conditions device01
+npm run test:plan -- --mode delta --session camera01
+npm run test:delta -- --session camera01 --reason "Cập nhật hồ sơ"
+npm run test:report -- --session camera01
+```
+
+1. **A · Phân tích.** Kiểm Git, dependency, AC, ID, plan, điều kiện thiết bị và PASS hiện có. Chọn tuyến trước sửa. Thiếu mốc cần thiết thì lấy riêng theo [Budget](PERFORMANCE_BUDGET.md) với cùng mã phiên. Không lấy hồi quy diện rộng làm baseline.
+2. **B · Triển khai.** Gom sửa liên quan. `test:dev` kiểm tĩnh, typecheck và lint, có thể thêm suite cụ thể. Không tự chọn E2E rộng hay benchmark.
+3. **C · Kiểm và sửa cục bộ.** `test:targeted` bắt buộc có `--suite`, lặp cờ để thêm file trong catalog. `--name` lọc theo chuỗi trong tên của một file, có thể khớp nhiều ca. Không khớp là lỗi. Dùng `--plan` để xem trước, `--list` để kiểm collection browser. Chromium chạy dist đã xác minh và cách ly ca đo. Kiểm lần đầu trên trang mới và lần lặp, thay trạng thái, clipping, animation, phản hồi và frame time khi liên quan. Chụp hoặc quay riêng theo [QA](QUALITY_ASSURANCE.md). Chỉ lặp ca lỗi và đường chịu tác động. Nếu cần tái hiện mới, thêm `--fresh`.
+4. **D · Nghiệm thu.** Khi đã hoàn thiện phạm vi, xử lý lỗi có thể sửa, kiểm cục bộ xong và không dự kiến sửa code, chạy lại plan trên toàn diff. Đối chiếu bằng tay rồi chạy `test:changed` hoặc alias `test:final` cùng cờ. Hướng tới một lượt rộng thành công. T3/P3 giữ nguyên điều kiện và nghĩa vụ báo trước. Khi trượt, giữ log, quay lại C. Thiếu snapshot thì trở lại D với base cũ. Không tự retry.
+5. **E · Bàn giao.** Cập nhật bằng chứng và hồ sơ. Sau D, dùng plan delta rồi `test:delta`. Nếu chỉ đổi tài liệu và hash khớp, runner kiểm T0/P0 kể cả khi code của task chưa commit. T0 không chứng nhận lại runtime. Task thuần tài liệu dùng plan và `test:changed` thông thường. Ghi kết quả theo mục tiếp theo.
+
+### Sau nghiệm thu và chi phí
+
+- [Runner](../scripts/test-changes.mjs) và [lifecycle](../scripts/test-lifecycle.mjs) ghi `test-results/run-*/snapshot.json` cho lượt tự động hoàn tất có kiểm runtime hoặc test. Gồm HEAD, base, ý định, hash file đầu vào và diff, môi trường đã băm, build, dist khi cần, kế hoạch, quan hệ import, ID browser, nguồn tái dùng và thư mục log. Không lưu giá trị biến môi trường. Lệnh local, baseline, plan/list, lỗi và T0 không tạo snapshot nghiệm thu. `automated` chỉ mô tả kết quả CLI. `review-open` còn cần xem phép đo. AC, playtest, thiết bị và các vấn đề còn mở vẫn phải xét riêng.
+- Delta dùng snapshot đã kiểm checksum gần nhất của đúng session. So file thêm, sửa, xóa và hoàn tác, kể cả chưa commit. Nếu đầu vào thay đổi, có lần trượt ngoài T0 sau mốc hoặc yêu cầu `--fresh`, lập lại lựa chọn từ base tích lũy cùng các đường delta, kể cả phụ thuộc bắc cầu. Không truyền lại task, scope hoặc base cho delta. Khi cần mở rộng scope, đổi tuyến, điều kiện hoặc nâng rủi ro, lập plan mới rồi chạy final với đủ cờ. Không dùng snapshot thay base khi đóng phase. Thiếu mốc hoặc không rõ ảnh hưởng xử lý theo D71.
+- Chỉ tái dùng PASS qua khóa hợp lệ. Tên lọc và chế độ chẩn đoán nằm trong khóa unit/browser. Build, typecheck và lint đầy đủ dùng lại được khi khớp. Sửa một suite làm mất hiệu lực suite đó. Helper, fixture chung, script hoặc build thay đổi vẫn có thể làm mất hiệu lực nhiều suite. Giữ hash chung khi chưa chứng minh tương đương xuyên build. Tách chi phí bằng cách chuyển kiểm tra rộng về D. Không suy PASS từ snapshot hay dùng kết quả lọc cho toàn file.
+- `test:report` đọc `test-results/lifecycle-<mã>.jsonl`. Báo tổng ms các lệnh thực thi, lần thử T2/T3, đợt đo mới và số mẫu, ca browser chạy/dùng lại, unit qua mới và **file** unit dùng lại, bước công cụ dùng lại. Một mẫu E2E ghép vào phép đo chỉ tính thời gian một lần. Thiếu báo cáo con có thể thiếu số ca, xem log gốc. Plan/list, lệnh thủ công và tiến trình bị hủy trước khi ghi nhật ký cần ghi riêng. Tách số đo thật khỏi dự báo. Trước lượt rộng tiếp theo, xem `previousRegression`, ghi số đã chạy, nguyên nhân mất hiệu lực, phần thu hẹp được và lý do kiểm cục bộ chưa đủ qua `--reason`.
+- Mục tiêu giảm 30–50% tổng thời gian kiểm thử ở nhiệm vụ nhiều vòng sửa có log tương đương. So cùng AC, thiết bị, worker, điều kiện và phạm vi, cộng cả thời gian debug. Không dùng tỷ lệ này để cắt gate hoặc tuyên bố hiệu quả khi thiếu dữ liệu.
+
 ## Mỗi phiên
 
 1. Ghi HEAD, trạng thái Git, base, task, module, AC và ID liên quan. Đọc [tiến độ](PROGRESS.md) và [roadmap](ROADMAP.md). Trước sửa xem plan, dùng lại PASS hợp lệ, chỉ tái hiện lỗi hoặc đo baseline cần so sánh.

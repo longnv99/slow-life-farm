@@ -6,10 +6,12 @@ import { parseArgs } from 'node:util'
 import { browserFilter, selectTests } from './test-strategy.mjs'
 
 import { impact } from './test-impact.mjs'
-import { browserKey, description, digest, distHash, exclusive, fingerprint, json, receipts, run, verifyCases, workers, loadSample } from './test-runtime.mjs'
+import { browserKey, description, distHash, exclusive, fingerprint, json, receipts, run, verifyCases, workers, loadSample } from './test-runtime.mjs'
 
 import { changedLines, estimate } from './test-history.mjs'
 import { measure, perfContext } from './test-performance.mjs'
+import { deltaPlan, fileHashes, finishRun, history, localPlan, previousSnapshot,
+  selectCases, summarize, testKey, validateMode, verifyUnits } from './test-lifecycle.mjs'
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 ** 2 })
 const read = path => readFileSync(path, 'utf8')
@@ -71,8 +73,7 @@ async function browserRuns(plan, options, cwd, workerCount, cache, key, perf) {
   const full = plan.tier === 'T3'
   await run([...args, '--reporter=list,' + reporter, '--list',
     ...(full ? [] : ['--project=chromium']), ...browserFilter(plan)], cwd)
-  const { cases } = json(resolve(cwd, 'cases.json'))
-  if (!cases.length) throw Error('No browser cases collected')
+  const cases = selectCases(json(resolve(cwd, 'cases.json')).cases, options.name)
   for (const file of full ? [] : plan.browser) {
     if (!cases.some(t => 'tests/browser/' + t.file === file)) throw Error('Not collected: ' + file)
   }
@@ -85,9 +86,12 @@ async function browserRuns(plan, options, cwd, workerCount, cache, key, perf) {
     if (!cases.some(t => t.project === name)) throw Error('Missing project: ' + name)
   }
   console.log('Selected:', cases.length, 'including', cases.filter(exclusive).length, 'exclusive')
+  const keys = new Map(cases.map(t => [t.id, testKey('tests/browser/' + t.file,key,options)]))
+  const reusable = cases.filter(t => cache.reusable(t.id, keys.get(t.id))).length
+  console.log('[browser forecast]', cases.length - reusable, 'new,', reusable, 'reusable')
   if (options.list) return
-  const keys = new Map(cases.map(t => [t.id, digest(['tests/browser/' + t.file], key)]))
   const pending = new Set(cases.flatMap(t => cache.pending([t.id], keys.get(t.id))))
+  options.cost.browserReused = cases.length - pending.size
   for (const project of new Set(cases.map(t => t.project))) {
     for (const isolated of [false, true]) {
       const group = cases.filter(t => t.project === project && pending.has(t.id) && exclusive(t) === isolated)
@@ -118,6 +122,9 @@ async function browserRuns(plan, options, cwd, workerCount, cache, key, perf) {
           }
         }
         throw error
+      } finally {
+        if (existsSync(output)) options.cost.browserExecuted += json(output).finished.length
+        else options.cost.incomplete = true
       }
       const report = json(output)
       verifyCases(group, report)
@@ -145,28 +152,32 @@ async function execute(plan, options, diff) {
     diff.base !== git('rev-parse','HEAD').trim())) throw Error('--baseline requires clean HEAD and P1 or P2')
   if (options.baseline && !options.conditions) throw Error('Provide --conditions for a reusable performance baseline')
   const steps = ['static']
-  if (regression) steps.push('test:strategy', 'typecheck', 'lint')
+  const checks = regression ? ['test:strategy', 'typecheck', 'lint'] : options.mode === 'dev' ? ['typecheck','lint'] : []
+  steps.push(...checks)
   if (plan.unit.length) steps.push('vitest')
   if (build) steps.push('build')
   if (plan.projects.length) steps.push('playwright')
   if (benchmark) steps.push(plan.performance.tier)
   const fresh = full || !!options.fresh || !!process.env.CI
   const reuse = []
-  if (options.plan && build && !fresh) {
+  if (options.plan && !fresh && (build || units.length || checks.length)) {
     const hash = fingerprint(), dist = distHash()
     const cache = receipts('test-results/pass.json', false)
-    for (const step of steps) {
-      if (['test:strategy','lint','typecheck'].includes(step) && cache.reusable(step, hash.tests)) reuse.push(step)
-    }
-    if (dist && cache.reusable('build',hash.build + dist)) {
+    for (const step of checks) if (cache.reusable(step, hash.tests)) reuse.push(step)
+    if (build && dist && cache.reusable('build',hash.build + dist)) {
       reuse.push('build')
       const perf = perfContext(plan.performance, options, diff, hash.build, dist)
       if (perf?.current) reuse.push('measurement')
       if (perf?.previous) reuse.push('baseline')
     }
-    for (const path of units) if (existsSync(path) && cache.reusable(path, digest([path],hash.shared))) reuse.push(path)
+    for (const path of units) if (existsSync(path) && cache.reusable(path, testKey(path,hash.shared,options))) reuse.push(path)
   }
-  console.log(JSON.stringify({ ...plan, estimateFromPB05A: estimate(plan), reuse, load, base: diff.base, files: diff.files, steps, fresh,
+  const forecast = options.name ? null : estimate(plan)
+  const prior = regression && history(options.session).findLast(r => r.regression)
+  console.log(JSON.stringify({ stage:options.stage, mode:options.mode, session:options.session,
+    previousRegression:prior ? {run:prior.run,status:prior.status,ms:prior.ms,
+      browserExecuted:prior.browserExecuted,browserReused:prior.browserReused,unitPassed:prior.unitPassed} : undefined,
+    delta:options.delta, name:options.name, ...plan, estimateFromPB05A: forecast, reuse, load, base: diff.base, files: diff.files, steps, fresh,
     workers: { functional: Number(count), exclusive: 1 } }, null, 2))
   if (options.plan) return
   const changedSuites = diff.files.filter(f => /^tests\/.+\.(test|spec)\.ts$/.test(f))
@@ -175,47 +186,50 @@ async function execute(plan, options, diff) {
   }
   if (plan.performance.tier === 'P3' && !options.list) console.log('FULL PERFORMANCE —', plan.performance.reasons.join(' / '))
   if (full && !options.list) console.log('FULL TEST —', plan.fullReasons.join(' / '))
-  if (!options.list) {
-    if (!benchmark && !diff.files.length && plan.tier === 'T0') throw Error('Empty diff. Supply --base or --scope.')
-    checkStatic(diff)
-  }
-  if (plan.tier === 'T0' && !benchmark && !options.list) return
-  mkdirSync('test-results', { recursive: true })
-  const cwd = mkdtempSync(resolve('test-results/run-'))
+  const cwd = options.cost.run
   console.log('Test output:', cwd)
   if (options.list) {
     if (!plan.projects.length) throw Error('No browser tests in this plan')
-    return browserRuns(plan, options, cwd)
+    const hash = fingerprint(), dist = distHash()
+    const cache = receipts('test-results/pass.json', fresh)
+    const ready = dist && cache.reusable('build',hash.build + dist)
+    const key = browserKey(require('@playwright/test').chromium, hash.shared + dist, count)
+    return browserRuns(plan, options, cwd, Number(count), ready ? cache : receipts('test-results/pass.json',true), key)
   }
-
-  const lock = 'test-results/runner.lock'
-  writeFileSync(lock, String(process.pid), { flag: 'wx' })
-  let cache, hash, expectedDist, perf
-  let changed
+  const { cost } = options
+  Object.assign(cost, { functional:plan.functional, performance:plan.performance.tier,
+    workers:Number(count), regression, forecast, staticOnly:options.delta?.staticOnly })
+  if (!benchmark && !diff.files.length && plan.tier === 'T0' && !options.delta) throw Error('Empty diff. Supply --base or --scope.')
+  checkStatic(diff)
+  if (plan.tier === 'T0' && !benchmark) return
+  let cache, hash, expectedDist, perf, browserHash
+  let changed, inputs
   try {
     hash = fingerprint()
-    cache = receipts('test-results/pass.json', fresh, cwd)
+    if (!options.local && !options.baseline) inputs = fileHashes([...hash.inputs,...diff.files])
+    cache = receipts('test-results/pass.json', fresh, cwd, cost.sources)
     const npm = (...args) => run([process.env.npm_execpath, 'run', ...args])
-    if (regression) {
-      for (const step of ['test:strategy', 'typecheck', 'lint']) {
-        if (cache.pending([step], hash.tests).length) {
-          await npm(step)
-          cache.passed([step], hash.tests)
-        }
+    for (const step of checks) {
+      if (cache.pending([step], hash.tests).length) {
+        await npm(step)
+        cache.passed([step], hash.tests)
       }
     }
     if (plan.unit.length) {
       const selected = full ? diff.catalog.filter(path => path.startsWith('tests/unit/')) : units
-      const pending = selected.filter(path => cache.pending([path], digest([path], hash.shared)).length)
+      const pending = selected.filter(path => cache.pending([path],testKey(path,hash.shared,options)).length)
+      cost.unitFilesReused = selected.length - pending.length
       if (pending.length || full) {
         const out = resolve(cwd, 'vitest.json')
-        await npm('test', '--', ...(full ? [] : pending), '--allowOnly=false', '--reporter=default', '--reporter=json', '--outputFile=' + out)
-        const report = json(out)
-        if (!report.success || report.numPassedTests !== report.numTotalTests ||
-          !pending.every(path => report.testResults.some(t => resolve(t.name) === resolve(path) && t.assertionResults.length))) {
-          throw Error('Missing, skipped or unsuccessful Vitest cases. Inspect ' + out)
+        const filter = options.name ? ['-t',options.name.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')] : []
+        try {
+          await npm('test', '--', ...(full ? [] : pending), ...filter, '--allowOnly=false', '--reporter=default', '--reporter=json', '--outputFile=' + out)
+        } finally {
+          if (existsSync(out)) cost.unitPassed = json(out).numPassedTests
+          else cost.incomplete = true
         }
-        for (const path of pending) cache.passed([path], digest([path], hash.shared))
+        verifyUnits(json(out),pending,!!options.name)
+        for (const path of pending) cache.passed([path],testKey(path,hash.shared,options))
       }
     }
     if (build) {
@@ -227,42 +241,104 @@ async function execute(plan, options, diff) {
         cache.passed(['build'], hash.build + dist)
       }
       expectedDist = dist
-      const key = browserKey(require('@playwright/test').chromium, hash.shared + dist, count)
+      browserHash = browserKey(require('@playwright/test').chromium, hash.shared + dist, count)
       perf = perfContext(plan.performance, options, diff, hash.build, dist)
-      if (plan.projects.length) await browserRuns(plan, options, cwd, Number(count), cache, key, perf)
+      if (plan.projects.length) await browserRuns(plan, options, cwd, Number(count), cache, browserHash, perf)
       await measure(plan.performance, options, diff, hash.build, dist, cwd, perf)
     }
   } finally {
-    try {
-      changed = (expectedDist && distHash() !== expectedDist) || (hash && hash.tests !== fingerprint().tests)
-      if (!changed) cache?.commit()
-    } finally {
-      unlinkSync(lock)
-    }
+    changed = (expectedDist && distHash() !== expectedDist) || (hash && hash.tests !== fingerprint().tests)
+    if (!changed) cache?.commit()
   }
   if (changed) throw Error('Inputs or dist changed during the run. Recompute the plan.')
   perf?.publish?.()
+  if (inputs) return { base:diff.base, head:git('rev-parse','HEAD').trim(), intent:options.intent,
+    browserCases:plan.projects.length ? json(resolve(cwd,'cases.json')).cases.map(t => t.id) : [],
+    files:inputs, hashes:hash, dist:expectedDist, browserHash, plan, related:diff.related, helpers:diff.helpers,
+    evidence:cwd, sources:cost.sources, reviewOpen:cost.reviewOpen, routes:cost.routes }
 }
 
-const started = Date.now()
-try {
+async function main(started) {
   const string = { type: 'string' }
   const flag = { type: 'boolean' }
-  const { values } = parseArgs({ options: {
+  const { values, tokens } = parseArgs({ tokens:true, options: {
+    mode:string, session:string, reason:string, name:string, suite:{ type:'string', multiple:true },
     baseline: flag, perf: string, route: string, conditions: string,
     fresh: flag, plan: flag, list: flag, base: string, tier: string, task: string, workers: string,
     scope: { type: 'string', multiple: true },
   } })
+  if (tokens.filter(t => t.name === 'mode').length > 1) throw Error('Use one lifecycle mode')
+  values.mode ??= 'final'
+  values.local = validateMode(values)
+  if (values.mode === 'report') {
+    const runs = history(values.session)
+    if (!runs.length) throw Error('No runs for this session')
+    console.log(JSON.stringify({ session:values.session, totals:summarize(runs), runs },null,2))
+    return
+  }
+  if (!values.plan && !values.list) {
+    mkdirSync('test-results',{recursive:true})
+    writeFileSync(lock, String(process.pid), { flag:'wx' })
+    locked = true
+  }
+  const previous = values.mode === 'delta' ? previousSnapshot(history(values.session)) : null
+  if (previous) Object.assign(values,previous.intent,{base:previous.base})
   if (['phase', 'milestone'].includes(values.task) && !values.base) {
     throw Error('Closing a phase or milestone requires --base <commit before the first step>.')
   }
   const diff = changes(values.base)
+  values.session ??= diff.base.slice(0,12)
+  values.intent = Object.fromEntries(['scope','task','tier','perf','route','conditions','workers']
+    .filter(k => values[k] !== undefined).map(k => [k,values[k]]))
+  if (previous) {
+    if (previous.base !== diff.base) throw Error('Base changed. Plan a new final validation.')
+    const hash = fingerprint()
+    const files = fileHashes([...hash.inputs,...diff.files])
+    values.delta = deltaPlan(previous,files,hash,distHash(),values)
+    if (values.delta.staticOnly) {
+      diff.files = values.delta.changed
+      values.stage = 'E'
+      console.log('Documentation only. No new runtime acceptance or extension of previous results.')
+    } else {
+      // Include reverted paths, even when the current content matches Git base.
+      diff.files = [...new Set([...diff.files,...values.delta.changed])].sort()
+      Object.assign(diff,impact(diff.files))
+    }
+  }
+  values.stage ??= values.baseline ? 'A' : ({dev:'B',targeted:'C'})[values.mode] ?? 'D'
   const scope = values.scope?.flatMap(value => value.split(','))
-  const plan = selectTests({ ...diff, task: values.task, tier: values.tier, perf: values.perf, route: values.route, scope })
-  await execute(plan, values, diff)
+  const plan = values.local ? localPlan(values,diff.catalog)
+    : values.delta?.staticOnly ? selectTests({files:diff.files})
+    : selectTests({ ...diff, task: values.task, tier: values.tier, perf: values.perf, route: values.route, scope })
+  if (values.plan) return execute(plan,values,diff)
+  mkdirSync('test-results', { recursive:true })
+  const cost = values.cost = { session:values.session, mode:values.mode, stage:values.stage, base:diff.base,
+    reason:values.reason, fresh:!!(values.fresh || process.env.CI || plan.tier === 'T3'),
+    run:mkdtempSync(resolve('test-results/run-')), started, status:'failed', sources:{}, routes:[],
+    measurements:0, samples:0, samplesReused:0, browserExecuted:0, delta:values.delta?.changed,
+    selection:values.local ? {suite:values.suite,name:values.name} : values.intent }
+  if (values.list) return execute(plan,values,diff)
+  let snapshot
+  try {
+    snapshot = await execute(plan,values,diff)
+    cost.status = values.local ? 'diagnostic' : values.baseline ? 'baseline' :
+      plan.tier === 'T0' ? 'static' : cost.reviewOpen ? 'review-open' : 'automated'
+  } finally {
+    cost.ms = Date.now()-started
+    cost.stepsReused = Object.keys(cost.sources).filter(id => ['test:strategy','lint','typecheck','build'].includes(id)).length
+    finishRun(cost,snapshot)
+  }
+}
+
+const started = Date.now()
+const lock = 'test-results/runner.lock'
+let locked = false
+try {
+  await main(started)
 } catch (error) {
   console.error(error.message)
   process.exitCode ||= 1
 } finally {
+  if (locked) unlinkSync(lock)
   console.log('[elapsed]', ((Date.now() - started)/1000).toFixed(2) + 's')
 }

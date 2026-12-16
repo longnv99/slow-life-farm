@@ -1,5 +1,9 @@
 # Asset manifest
 
+## D80 · 16/12/2026
+
+Chỉ thay hạ tầng kiểm thử và tài liệu. Không thêm asset, dependency hay giấy phép. Nhật ký và snapshot trong `test-results/` là dữ liệu cục bộ, giữ nguyên ảnh và clip lịch sử.
+
 ## 07A · 16/12/2026
 
 Hai cánh cửa kho, ghế đệm, thảm, [lò gạch và lửa](../src/render/hearth.ts), [khay, ấm, tách, thìa, nước và hơi](../src/render/tea.ts) dựng bằng hình học Three.js trong dự án. Tay PA-04 và vật liệu PB-03 tái sử dụng. Tiếng rót, sứ, nhấp và lửa tổng hợp Web Audio. Không nhập tài sản, giấy phép hay dependency mới. Đây là hình gameplay, chưa duyệt art cuối. [Ảnh và clip dist](evidence/07A/README.md).

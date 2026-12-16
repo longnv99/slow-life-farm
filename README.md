@@ -68,6 +68,8 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 
 ## Kiểm tra
 
+Theo [D80](docs/TEST_STRATEGY.md), dùng cùng `--session <mã>` trong nhiệm vụ. Khi phát triển dùng `test:dev` hoặc `test:targeted`. Đến nghiệm thu mới chạy cặp lệnh dưới đây. Sau sửa tiếp xem plan delta và dùng `test:delta`. Tổng hợp bằng `test:report`.
+
 Áp dụng [chiến lược kiểm thử T0–T3](docs/TEST_STRATEGY.md) và [QA](docs/QUALITY_ASSURANCE.md). Xem phạm vi theo Git trước khi chạy. Dùng `-- --task fix` cho sửa nhỏ, `-- --task sub-phase --scope <module>` cho bước con. Khi đóng phase hoặc milestone, chọn `-- --task phase --base <commit trước phase> --scope <modules>` hoặc thay `phase` bằng `milestone`. Tính tác động tích lũy và tái dùng PASS hợp lệ. Chỉ T3 khi thay đổi kiến trúc lõi rủi ro cao, không xác định đủ ảnh hưởng, chuẩn bị phát hành chính thức hoặc người dùng yêu cầu. Báo lý do trước khi chạy.
 
 ```sh
