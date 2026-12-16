@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 06B · PB-03 · 16/12/2026
+
+[Mẫu nhà](../src/render/fixtures.ts) dựng trong dự án bằng Three.js và Parts, gồm cánh gỗ, cửa sổ, ngăn kéo, công tắc, khay hoa và khung đặt. Dùng lại vật liệu nhà, ghế, giường, tay và cổng. [Âm](../src/audio/farm.ts) tổng hợp bằng Web Audio. Không nhập tài sản, gói hay giấy phép mới. [Ảnh, clip và log](evidence/06B/PB-03/README.md) dùng cho QA. Chưa duyệt art hoặc âm phát hành.
+
 ## Hạ tầng kiểm thử · 16/12/2026
 
 [D71](DECISIONS.md) chỉ thay công cụ và kiểm thử. Không thêm asset game, dependency hoặc license. Log thô, ảnh, cache và fixture sinh khi chạy nằm cục bộ trong test-results. Bảng thời gian tổng hợp tại docs/evidence/testing do dự án tự đo, chỉ phục vụ QA. Giữ nguyên [bằng chứng PB-02](evidence/06B/PB-02/README.md).

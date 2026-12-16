@@ -1,0 +1,20 @@
+﻿../../node_modules/.bin/playwright.cmd : [WebServer] (node:20808) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:5 char:1
++ ../../node_modules/.bin/playwright.cmd test --config=../../playwright ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:53280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PB-02 { touch: false, revision: 5, reload: 5, count: 0 }
+  ok 1 [chromium] › ..\..\tests\browser\contact.spec.ts:11:3 › mouse › PB-02 harvest without audio or vibration, transaction outcome and reload (21.8s)
+
+  1 passed (28.7s)

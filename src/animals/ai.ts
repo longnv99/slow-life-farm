@@ -1,5 +1,5 @@
 import { timing } from '../config'
-import { generator, type Point } from '../world/layout'
+import { generator, type Body, type Point } from '../world/layout'
 import { walkable, type Pose } from '../world/navigation'
 import { care, residents, species, yard, regions, resident, type Resident } from './config'
 import { consume, supplies, type Herd, type Resource } from './herd'
@@ -30,8 +30,8 @@ const angle = (a: Point, b: Point) => Math.atan2(b.x - a.x, b.z - a.z)
 const interval = timing.hz / timing.animalHz
 const behind = (p: Point, eye: Pose) =>
   (p.x - eye.x) * Math.sin(eye.yaw) + (p.z - eye.z) * Math.cos(eye.yaw) > 2.5
-export function allowed(p: Point, open: boolean, zone = yard) {
-  return zone.inside(p, open) && walkable(p.x, p.z)
+export function allowed(p: Point, open: boolean, zone = yard, gate?: Body) {
+  return zone.inside(p, open) && walkable(p.x, p.z, gate)
 }
 
 function clear(a: Point, b: Point, open: boolean, zone: typeof yard) {
@@ -217,7 +217,7 @@ export class Agent {
     return h
   }
 
-  step(herd: Herd, others: Agent[], eye: Pose, sky: Conditions, tick: number, dt: number) {
+  step(herd: Herd, others: Agent[], eye: Pose, sky: Conditions, tick: number, dt: number, gate?: Body) {
     this.elapsed += dt
     this.nap -= dt
     this.attention -= dt
@@ -225,7 +225,7 @@ export class Agent {
       if (this.failures >= care.retries && behind(this, eye)) {
         const safe = this.zone.roam.find(
           (p) =>
-            behind(p, eye) && allowed(p, herd.open, this.zone) && others.every((o) => distance(o, p) > 1),
+            behind(p, eye) && allowed(p, herd.open, this.zone, gate) && others.every((o) => distance(o, p) > 1),
         )
         if (safe) {
           this.x = safe.x
@@ -247,7 +247,7 @@ export class Agent {
         const probe = Math.min(0.32, distance(this, goal))
         const next = { x: this.x + Math.sin(theta) * probe, z: this.z + Math.cos(theta) * probe }
         if (
-          !allowed(next, herd.open, this.zone) ||
+          !allowed(next, herd.open, this.zone, gate) ||
           (distance(next, eye) < 0.52 && distance(next, eye) < distance(this, eye)) ||
           others.some((o) => {
             if (o === this) return false
@@ -273,7 +273,7 @@ export class Agent {
     this.speed = 0
     if (
       step &&
-      allowed(next, herd.open, this.zone) &&
+      allowed(next, herd.open, this.zone, gate) &&
       others.every(
         (o) =>
           o === this ||

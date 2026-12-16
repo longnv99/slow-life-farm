@@ -1,0 +1,74 @@
+/* global WebGL2RenderingContext, window, document, performance, requestAnimationFrame, DOMMatrix */
+import { mkdir, writeFile } from 'node:fs/promises'
+import process from 'node:process'
+import { chromium } from '@playwright/test'
+import { preview } from 'vite'
+
+// Run from the project root. A separate capture pass keeps screenshots out of the frame samples.
+const out = 'test-results/' + process.argv[2]
+await mkdir(out, { recursive: true })
+const records = []
+const browser = await chromium.launch({ args: ['--enable-gpu', '--enable-unsafe-swiftshader'] })
+try {
+  for (const name of ['old','new','new','old','old','new','new','old']) {
+    const server = await preview({ build: {outDir:name==='old'?'test-results/pb03-base':'dist'},preview: {host:'127.0.0.1',port:4183,strictPort:true} })
+    try {
+    const i = 1
+    const page = await browser.newPage({
+      viewport: { width: 1366, height: 768 },
+      ...(!i && { recordVideo: { dir: out } }),
+    })
+    const log = []
+    page.on('console', m => { if (m.text().includes('dropped')) log.push(m.text()) })
+    await page.addInitScript(() => {
+      const gl = WebGL2RenderingContext.prototype
+      const views = new WeakSet()
+      const get = gl.getUniformLocation
+      gl.getUniformLocation = function (program, name) {
+        const loc = get.call(this, program, name)
+        if (loc && name === 'viewMatrix') views.add(loc)
+        return loc
+      }
+      const set = gl.uniformMatrix4fv
+      const view = new Float32Array(16)
+      let mirror = false, draws = 0, ready = false
+      gl.uniformMatrix4fv = function (loc, transpose, m) {
+        if (views.has(loc)) {
+          // Inverse translation of a rigid view. A reflected eye is below water.
+          if (m[4]*m[12] + m[5]*m[13] + m[6]*m[14] > 0) mirror = true
+          else {
+            view.set(m)
+            ready = true
+          }
+        }
+        return set.apply(this, arguments)
+      }
+      for (const name of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']) {
+        const draw = gl[name]
+        gl[name] = function () { draws++; return draw.apply(this, arguments) }
+      }
+      const frames = [], events = []
+      for (const type of ['keydown','keyup','pointerdown','pointerup'])
+        window.addEventListener(type, e => events.push([performance.now(), type, e.code]))
+      function sample(t) {
+        if (ready) {
+          const eye = new DOMMatrix(view).inverse()
+          frames.push([t, draws, Number(mirror), eye.m41, eye.m42, eye.m43, eye.m13])
+        }
+        draws = 0
+        mirror = false
+        requestAnimationFrame(sample)
+      }
+      requestAnimationFrame(sample)
+      Object.assign(window, { framesLog: frames, eventsLog: events })
+    })
+    await page.goto('http://127.0.0.1:4183/')
+    await page.waitForFunction(() => window.framesLog.length > 2)
+    const frame = await page.evaluate(()=>window.framesLog[0])
+    console.log(name,frame[0])
+    records.push({name,frame})
+    await page.close()
+    } finally { await server.close() }
+  }
+  await writeFile(out + '/first.json', JSON.stringify(records))
+} finally { await browser.close() }

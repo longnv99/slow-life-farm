@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test'
+import { controls, open, snapshot, trackScene, walk } from '../../tests/browser/support'
+test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } })
+for (const place of ['gate','glass','entrance']) {
+  test(place, async ({ page }) => {
+    await trackScene(page)
+    const errors = await open(page)
+    console.log(place, await page.evaluate(() => performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.includes('/Lake-'))))
+    const aim = controls(page, true)
+    const prompt = page.locator('.feedback')
+    const action = page.locator('.action')
+    if (place === 'entrance') {
+      await aim(0, 2.15, 1.25)
+      await page.waitForTimeout(850)
+      await action.tap()
+      await page.waitForTimeout(1100)
+      await aim()
+      await walk(page, 's', 3.54, true)
+      await aim(.92, 9.04, .8)
+    } else {
+      await walk(page, 'w', -4.85, true)
+      if (place === 'gate') {
+        await walk(page, 'd', 24.9, true)
+        await walk(page, 's', 3.25, true)
+        await aim(23.64, 4.5, .84)
+        await expect(prompt).toContainText('Đóng cổng')
+        await page.waitForTimeout(600)
+        await action.tap()
+        await page.waitForTimeout(950)
+        await aim(25, 4.5, .82)
+        await expect(prompt).toContainText('Mở cổng')
+        await action.tap()
+        await page.waitForTimeout(1000)
+        await expect(prompt).toContainText('Đã mở lối')
+        await aim()
+        await walk(page, 's', 5.8, true)
+      } else {
+        await walk(page, 'd', 14, true)
+        await walk(page, 's', 8.5, true)
+        await aim(14, 10, 1.45)
+        await page.waitForTimeout(600)
+        await action.tap()
+        await expect(prompt).toContainText('Mở nhà kính tại quầy ven đường')
+        await page.keyboard.down('w')
+        await page.waitForTimeout(900)
+        await page.keyboard.up('w')
+        expect((await snapshot(page))!.data.unlocks.greenhouse).toBe(false)
+      }
+    }
+    await page.waitForTimeout(800)
+    expect(errors).toEqual([])
+  })
+}

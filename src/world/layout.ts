@@ -119,6 +119,7 @@ export const buildings = [
 
 export type Kind =
   | 'animal'
+  | 'fixture'
   | 'gate'
   | 'broom'
   | 'wall'
@@ -145,6 +146,8 @@ export type Body = Point & {
   w: number
   d: number
   h: number
+  base?: number
+  yaw?: number
   label?: string
   note?: string
 }
@@ -164,7 +167,12 @@ function add(
 }
 
 for (const { id, x, z, w, d, h, door } of buildings) {
-  add('wall', id + '-back', x, z + d / 2, w, 0.2, h)
+  if (id === 'cabin') {
+    add('wall', 'cabin-back-left', -4.2, 10, 1.6, .2, h)
+    add('wall', 'cabin-back-right', 1.6, 10, 6.8, .2, h)
+    add('wall', 'cabin-sill', -2.6, 10, 1.6, .2, 1)
+    bodies.push({ kind: 'wall', id: 'cabin-lintel', x: -2.6, z: 10, w: 1.6, d: .2, base: 2.3, h: 1.3 })
+  } else add('wall', id + '-back', x, z + d / 2, w, 0.2, h)
   for (const s of [-1, 1]) {
     add('wall', id + '-side' + s, x + (s * w) / 2, z, 0.2, d, h)
     add('wall', id + '-front' + s, x + (s * (w + door)) / 4, z - d / 2, (w - door) / 2, 0.2, h)
@@ -191,6 +199,8 @@ add(
   'Bàn trà',
   'Từ hiên nhìn thẳng ra bến, con đường đất ôm trọn vòng hồ.',
 )
+add('bench', 'porch-seat', 3.36, 1.28, 1.96, .74, 1.1, 'Ghế hiên')
+add('table', 'cabinet', .92, 9.5, 1.65, .76, 1.06)
 add('bed', 'bed', 3.35, 8.2, 2, 3, 1, 'Giường gỗ', 'Cửa sổ đầu giường đón nắng sớm.')
 add('table', 'kitchen', -3.65, 6, 1.4, 3, 0.95, 'Bàn bếp', 'Kệ bếp bằng gỗ thông, mặt bàn còn thơm mùi gỗ.')
 add('counter', 'bench', -18, 9.5, 4, 1, 2.64, 'Bàn dụng cụ', 'Cuốc để sửa đất, bình tưới để chăm luống rau.')

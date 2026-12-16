@@ -6,7 +6,8 @@ import type { Point } from './layout'
 // These offsets time the visible stroke, never the inventory mutation.
 // First positive flow at the rose on the sixteenth 60 Hz step after a pour.
 export const impact = { till: .48, water: 16 / 60, sow: .144, feed: .144 }
-type Kind = Action | 'care' | 'gather' | 'irrigate'
+export type ObjectSound = 'latch' | 'slide' | 'wood' | 'cloth' | 'click' | 'lift'
+type Kind = ObjectSound | Action | 'care' | 'gather' | 'irrigate'
 type State = 'started' | 'cancelled' | 'denied' | 'applied' | 'saved' | 'failed'
 export type Intent = {
   readonly serial: number
@@ -73,6 +74,14 @@ export class Contacts {
     push(this.pending, contact)
     push(this.sounds, contact)
     return true
+  }
+
+  // Local fixtures only emit a cue. Never attach them to a farm write.
+  local(body: Point & { id: string }, sound: ObjectSound, at: number, press: number) {
+    const intent = this.begin(sound, body.id, 0, at, press)
+    this.open.delete(intent)
+    intent.state = 'applied'
+    push(this.sounds, { intent, at, due: at, x: body.x, z: body.z, material: 'wood' })
   }
 
   stop() {

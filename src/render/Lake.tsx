@@ -16,8 +16,9 @@ import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/came
 import { FixedLoop } from '../core/loop'
 import { homePose, move, stop } from '../core/preview'
 import type { Input } from '../input/input'
-import { glassDoor, land, player } from '../world/layout'
+import { land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
+import { furniture } from './fixtures'
 import { focusMark } from './focus'
 import { deck, Deck } from './Deck'
 import { createShore } from './shore'
@@ -101,6 +102,8 @@ function View(props: Props) {
   const highlight = useMemo(focusMark, [])
   const flock = useMemo(chickens, [])
   const rig = useMemo(hands, [])
+  const cabin = useMemo(furniture, [])
+  useEffect(() => () => dispose(cabin.group), [cabin])
   const reelTime = useRef(0)
   const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())
@@ -143,7 +146,7 @@ function View(props: Props) {
       previous.current = pose.current = stop(pose.current)
       motion.reset()
       session.fishing.interrupt()
-      interaction.interrupt()
+      interaction.interrupt(pose.current)
       session.stopPresentation()
     }
   }, [paused, session, interaction, motion])
@@ -158,7 +161,7 @@ function View(props: Props) {
       if (input.interrupted) {
         input.interrupted = false
         line.interrupt()
-        interaction.interrupt()
+        interaction.interrupt(pose.current)
         session.stopPresentation()
       }
       input.setLocked(line.locked)
@@ -168,26 +171,17 @@ function View(props: Props) {
         motion.reset()
         input.stopMotion = false
       }
-      if (line.locked) {
+      if (line.locked || session.fixtures.rest) {
         frame.right = frame.forward = 0
         frame.jump = false
       }
-      pose.current = move(
-        pose.current,
-        frame,
-        seconds,
-        1,
-        !session.farm.unlocks.greenhouse && pose.current.x < 19
-          ? glassDoor
-          : session.farm.herd.open
-            ? undefined
-            : session.gate,
-      )
+      pose.current = move(pose.current, frame, seconds, 1, session.obstacles)
       guideAim(pose.current, line)
       session.step(seconds, pulse, 'normal', pose.current)
       const slot = interaction.slot
       interaction.update(pose.current, frame.command, seconds, input.holding, input.controls.toggleUse,
         input.touchAim, input.controls.toolHelp, frame.aimId, frame.press)
+      if (session.fixtures.rest) pose.current = stop(pose.current)
       if (frame.command === 'act' && slot === 0 && interaction.slot !== 0) sound.play('equip')
       if (before !== line.phase) {
         input.setLocked(line.locked)
@@ -219,7 +213,9 @@ function View(props: Props) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
+    cabin.update(session.fixtures)
     const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
+    session.fixtures.view(eye, steady)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     if (camera instanceof PerspectiveCamera) {
@@ -232,7 +228,7 @@ function View(props: Props) {
     }
     input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
     if (camera instanceof PerspectiveCamera) {
-      rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing, interaction.collecting)
+      rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing, interaction.collecting, cabin.flowers)
     }
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.
@@ -251,7 +247,7 @@ function View(props: Props) {
       session.careSound = undefined
     }
     const body = paused ? undefined : interaction.target
-    const id = body?.id ?? ''
+    const id = paused ? '' : interaction.aimId
     hudTime.current -= dt
     if (id !== input.aimId || hudTime.current <= 0) {
       onHud(interaction.hud(pose.current))
@@ -310,6 +306,7 @@ function View(props: Props) {
         <primitive object={world} />
         <primitive object={beds.group} />
         <primitive object={flock.group} />
+        <primitive object={cabin.group} />
         <Deck interaction={interaction} />
       </group>
       <primitive object={highlight.group} />

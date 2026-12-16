@@ -81,6 +81,7 @@ export function App({ supported }: { supported: boolean }) {
     prompt: '',
     plotId: '',
     animal: -1,
+    placing: false,
     gathering: 0,
     usingTool: false,
     activity: '',
@@ -306,6 +307,7 @@ export function App({ supported }: { supported: boolean }) {
               last.plotId === next.plotId &&
               last.animal === next.animal &&
               last.gathering === next.gathering &&
+              last.placing === next.placing &&
               last.usingTool === next.usingTool &&
               last.activity === next.activity &&
               last.supply === next.supply &&
@@ -481,6 +483,9 @@ export function App({ supported }: { supported: boolean }) {
           </button>
         ))}
       </footer>
+      {hud.placing && (
+        <button className="stop-tool" {...activate(() => input.send('rotate'))}>Xoay 90°</button>
+      )}
       {toggled && hud.usingTool && (
         <button className="stop-tool" {...activate(() => input.send('stopTool'))}>Dừng thao tác</button>
       )}

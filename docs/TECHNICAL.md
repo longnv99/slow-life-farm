@@ -1,5 +1,12 @@
 # Technical Design · Development Kit 1.1
 
+## PB-03 · Cánh trượt, bản lề và điểm tựa
+
+- [FarmSession](../src/farm/session.ts) sở hữu [Fixtures](../src/world/fixtures.ts). `obstacles` chọn một trong hai danh sách tạo sẵn theo quyền mở kính. `targets(out)` dùng lại các Body của đàn và thêm cùng các vật cản. Navigation và ngắm đổi trục theo `yaw`, xét chân hộp `base` cho tia và viền. Quét trước khi cho chạy rồi kiểm lại đoạn sắp đi mỗi tick. Đàn dùng vùng hợp lệ cũ và kiểm cánh cổng hiện tại khi lái.
+- A01 vẫn qua `care → tend`, lưu đích trượt ngay trong tick chấp nhận. Khi tải chỉ đọc điểm cuối đã ghi. Trình diễn dùng X hiện tại của cổng kể cả đang mở. F11 dùng trạng thái mở khóa nhà kính. Không có quyền mua qua tương tác cửa.
+- H01–04 dùng hình học và chốt cục bộ. Auto dùng mức sáng mặc định hiện hành đến khi nối 08. H05–06 giữ vị trí đứng, hạ mắt và giới hạn nhìn khi nghỉ. Trước khi rời kiểm lại nền, thử các phía rồi mới dùng hiên dự phòng. H12–14 chỉ áp dụng cho khay hoa, giữ chỗ gốc, kiểm góc, khe cửa, tầm, người đứng và LOS tới ô snap trước khi đặt. Hủy hoặc mất focus bỏ preview.
+- [Âm tiếp xúc](../src/world/contact.ts) cục bộ dùng cùng bộ đệm hữu hạn nhưng không vào snapshot. Không đổi schema, không nhân clock, không tạo hàng ghi thứ hai. 07 nối nội dung, quy tắc và migration nhà, 08 nối môi trường, 09 rà pivot và hình phát hành. [Bằng chứng](evidence/06B/PB-03/README.md).
+
 ## PB-02 · Lệnh, phản hồi và lưu
 
 - [Input](../src/input/input.ts) đánh số cạnh nhấn tương tác theo vòng đời bộ điều khiển. [Interaction](../src/world/interaction.ts) loại cạnh cũ trước dispatch, dùng đích PB-01 và slot logic ở tick nhận. [Contacts](../src/world/contact.ts) cấp ID riêng theo phiên cho thao tác luống, van và đàn. Lệnh giữ lưu đích, slot, chỉ số con và sản lượng. Mỗi tick kiểm lại tầm, đường nhìn, trạng thái, quyền ghi, khả năng thu và lứa. Domain kiểm sức chứa và thực hiện thay đổi nguyên tử.

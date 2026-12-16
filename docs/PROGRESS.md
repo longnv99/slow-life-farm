@@ -9,7 +9,7 @@
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 có trong build. [Kiểm lại 0e30cba](evidence/06A/recheck-0e30cba/README.md) ngày 16/12/2026. Vuốt giả lập 60 Hz FAIL, máy thật và playtest UNVERIFIED. Theo dõi khung dài. |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md) và [PB-02](evidence/06B/PB-02/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-03. |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md), [PB-02](evidence/06B/PB-02/README.md) và [PB-03](evidence/06B/PB-03/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-04. |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -18,6 +18,16 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06B · PB-03 · 16/12/2026
+
+Từ `4c56694` trên main sạch, task sub-phase, AC PB-03. [D69](DECISIONS.md) mở thêm đúng một bước. [PB-03](evidence/06B/PB-03/README.md) nối A01, F11 và mẫu H01–06, H12–14. Dùng chung hình học cho đường đi, tia ngắm, đàn và hiển thị. Mẫu nhà chỉ giữ trong phiên. Dừng trước PB-04.
+
+- Trước sửa `npm.cmd run test:plan -- --task sub-phase --scope world,movement,animals,audio` chọn T2. Đo `npm.cmd run build -- --outDir test-results/pb03-base`, `node tests/movement.mjs pb03-before test-results/pb03-base`, `npm.cmd run build` rồi `node tests/movement.mjs pb03-after`. [Chứng cứ và giới hạn](evidence/06B/PB-03/README.md).
+- Hai lượt Chromium cho các mẫu nhà qua ở lần chạy riêng. Unit đầu 19/21, hai ca F11 gán trực tiếp farm mở rộng nên còn ba Agent. Chuyển sang load qua repository thử, lọc F11 qua 2/2, sau đó cả 21/21 unit qua. Hai hành trình riêng thử khóa kính cũng qua. Typecheck, lint và selector 20/20 qua ở bước kiểm giữa phiên.
+- **PB-03 PARTIAL**. T2 đầu phát hiện mất báo lỗi ghi của PB-02 khi ngắt input. Tái hiện bằng unit, sửa, thử lại hai ca ghi và ca chuột liên quan đều qua. Trên Lake-DshnqzrJ, `npm.cmd run test:plan` và `npm.cmd run test:changed` cùng cờ `-- --task sub-phase --scope world,movement,animals,audio --workers 1` chọn T2, kiểm tĩnh, selector 20/20, typecheck, lint, unit 253/253 và build qua. [Chromium](evidence/06B/PB-03/t2.txt) chạy mới 69/69 qua, gồm 7 ca độc quyền. [Kiểm lại toàn diff](evidence/06B/PB-03/recheck.txt) sau tài liệu và clip qua kiểm tĩnh, thu thập lại và tái dùng PASS cùng đầu vào. Không chạy T3.
+- Ba lượt 60 giây trên bản cuối cho trung vị 59,79 FPS trung bình, p95/p99 16,8 ms. Thử riêng 30 cặp E–X có đủ tiếng chốt và gỗ theo log Web Audio. Hai lượt vẫn khựng lúc mở lần đầu (150 và 116,7 ms). [PB03-01 và PB03-02](KNOWN_ISSUES.md) còn mở.
+- 06A vẫn PARTIAL. Giữ mọi giới hạn và yêu cầu máy thật, playtest thường/Giảm rung. Chưa duyệt cảm giác tự nhiên, độ trễ thiết bị hoặc ngân sách hiệu năng. Chờ giao việc tiếp.
 
 ## Hạ tầng kiểm thử toàn dự án · 16/12/2026
 

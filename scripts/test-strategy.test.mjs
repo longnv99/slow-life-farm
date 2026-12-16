@@ -44,8 +44,8 @@ test('scope adds to the diff, deduplicates and selects downstream journeys', () 
   const result = plan(['src/animals/herd.ts'], { scope: ['fishing', 'animals'], task: 'sub-phase' })
   assert.equal(result.tier, 'T2')
   checkUnits(result, [...core, 'animals'])
-  for (const name of ['animals', 'depth', 'inventory', 'fishing', 'movement', 'camera', 'loading']) includes(result, name)
-  assert.equal(result.browser.length, 7)
+  for (const name of ['animals', 'depth', 'inventory', 'fishing', 'movement', 'camera', 'loading', 'fixtures']) includes(result, name)
+  assert.equal(result.browser.length, 8)
   assert.deepEqual(result.smoke, [])
   assert.deepEqual(result.projects, ['chromium'])
 })
@@ -83,6 +83,14 @@ test('PB-02 contact tests follow the input, presentation and inventory paths', (
     assert.equal(planForFile.tier, 'T2')
     includes(planForFile, 'contact')
     assert.equal(plan([path, 'src/render/Lake.tsx']).tier, 'T2')
+  }
+})
+
+test('PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio', () => {
+  for (const name of ['world','movement','session','input','animals','camera','scene','hands','ui','shell','audio']) {
+    const result = plan([], { task: 'sub-phase', scope: [name] })
+    includes(result, 'fixtures')
+    if (name === 'world') checkUnits(result, ['fixtures', 'target', 'contact'])
   }
 })
 

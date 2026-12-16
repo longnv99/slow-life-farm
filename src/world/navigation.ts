@@ -17,9 +17,26 @@ for (const b of bodies) {
 }
 export const nearby = (x: number, z: number): readonly Body[] => cells.get(key(cell(x), cell(z))) ?? []
 
-export function walkable(x: number, z: number, gate?: Body) {
+export type Obstacles = Body | readonly Body[]
+
+// Squared distance to an oriented footprint, in its local frame.
+export function gap(x: number, z: number, b: Body) {
+  const dx = x - b.x, dz = z - b.z
+  const c = b.yaw ? Math.cos(b.yaw) : 1, s = b.yaw ? Math.sin(b.yaw) : 0
+  const u = Math.max(0, Math.abs(dx*c - dz*s) - b.w/2)
+  const v = Math.max(0, Math.abs(dx*s + dz*c) - b.d/2)
+  return u*u + v*v
+}
+
+export function walkable(x: number, z: number, gate?: Obstacles) {
   const r = player.radius
-  if (gate && Math.abs(x - gate.x) < gate.w / 2 + r && Math.abs(z - gate.z) < gate.d / 2 + r) return false
+  if (gate) {
+    if ('id' in gate) {
+      if (gap(x, z, gate) < r*r) return false
+    } else for (const b of gate) {
+      if (Math.abs(x - b.x) < b.w + b.d + r && gap(x, z, b) < r*r) return false
+    }
+  }
   if (Math.max(Math.abs(x), Math.abs(z)) > land.half - r) return false
   const onDock = Math.abs(x) <= 1.29 - r && z >= land.dockEnd + r
   if (!onDock && bank(x, z) < r + 0.18) return false
@@ -51,7 +68,7 @@ function canEnter(surface: Surface, feet: number, grounded: boolean) {
 
 // Resolve one axis at a time so a blocked uphill component leaves the tangent free.
 export function traverse(
-  { x, z }: Point, dx: number, dz: number, gate: Body | undefined,
+  { x, z }: Point, dx: number, dz: number, gate: Obstacles | undefined,
   feet: number, grounded: boolean, ground: Ground,
 ) {
   const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.06))
@@ -93,7 +110,7 @@ export function traverse(
   return { x, z, surface, distance, feet, grounded }
 }
 
-export function travel(start: Point, dx: number, dz: number, gate?: Body) {
+export function travel(start: Point, dx: number, dz: number, gate?: Obstacles) {
   const { x, z } = traverse(start, dx, dz, gate, groundAt(start.x, start.z).height, true, groundAt)
   return { x, z }
 }

@@ -1,5 +1,11 @@
 # Known issues
 
+## PB-03 · 16/12/2026
+
+- **PB03-02 · Hiệu năng, đang mở.** Lần mở cửa đầu trong ba lượt đo riêng có khoảng 500–683 ms. Sau khi bỏ vẽ lại phản chiếu theo tick, trung vị giảm 60 → 31 draw. Thử biên dịch sớm vật liệu tay vẫn gặp khung dài. Đo lại trên Lake-DshnqzrJ có đỉnh 83,3 / 150 / 116,7 ms tại lần mở đầu. Bản gốc không có cửa, cùng input có đỉnh 50–66,6 ms. Chưa cô lập hết phần tăng. [Phép đo, log và đối chứng](evidence/06B/PB-03/README.md). Kiểm lại cold/warm, driver, chi phí gửi lệnh và thời điểm hiện tay trên máy đích. Chưa kết luận đạt pacing hoặc chuyển lỗi này khỏi 06B.
+- **PB03-01 · UNVERIFIED.** [Thử tự động](evidence/06B/PB-03/README.md) chưa xác nhận cảm giác với tay ở sát vật và cuối tầm, chuyển góc khi nghỉ, thao tác khi xoay màn hình hoặc độ trễ loa thật. Cần xem lại bằng chuột và cảm ứng thật, thường và Giảm rung, trước nghiệm thu. 07 phụ trách nội dung và lưu nhà, 08 nối Auto với môi trường. Chưa mở PB-04.
+- Giữ đầy đủ PA02-01, PA04-01, K11-03 / P06-02 và các gate 06A. Không suy ra tình trạng trên thiết bị thật từ Chromium.
+
 ## Hạ tầng kiểm thử · 16/12/2026
 
 - [D71](DECISIONS.md) áp dụng toàn dự án. Đồ thị import không tự suy ra mọi quan hệ DOM, shader, storage, đường dẫn tính động hay thay đổi thiết bị. Phải review mapping và AC, chọn `--task unknown` nếu không khoanh đủ. Dùng `--fresh` khi đổi driver hoặc môi trường ngoài khóa cache.

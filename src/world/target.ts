@@ -8,7 +8,12 @@ const clamp = (x: number, min: number, max: number) => Math.max(min, Math.min(ma
 
 // Direction is normalized. All proxies, including unlabelled walls, block sight.
 function entry(p: Pose, b: Body, dx: number, dy: number, dz: number) {
-  const x = b.x - p.x, y = -player.eye - p.lift, z = b.z - p.z
+  const c = b.yaw ? Math.cos(b.yaw) : 1, s = b.yaw ? Math.sin(b.yaw) : 0
+  const x = c*(b.x-p.x) - s*(b.z-p.z), z = s*(b.x-p.x) + c*(b.z-p.z)
+  const y = (b.base ?? 0) - player.eye - p.lift
+  const localX = c*dx - s*dz
+  dz = s*dx + c*dz
+  dx = localX
   const w = b.w / 2, d = b.d / 2
   let near = 0, far = player.reach + epsilon
   if (Math.abs(dx) < epsilon) {
@@ -32,6 +37,16 @@ function entry(p: Pose, b: Body, dx: number, dy: number, dz: number) {
   return near <= far + epsilon ? near : Infinity
 }
 
+// The placement reticle may snap away from the central ray. Check that
+// exact point against the same oriented surfaces used by the picker.
+export function clearPlacement(p: Pose, target: Body, fixed: readonly Body[], moving: readonly Body[], held: Body) {
+  const x = target.x - p.x, y = target.h/2 - player.eye - p.lift, z = target.z - p.z
+  const r = Math.hypot(x, y, z)
+  for (const b of fixed) if (entry(p, b, x/r, y/r, z/r) < r) return false
+  for (const b of moving) if (b !== held && entry(p, b, x/r, y/r, z/r) < r) return false
+  return true
+}
+
 export type Preference = (body: Body) => boolean
 
 // Scratch space belongs to one interaction. No candidate arrays or hit objects per tick.
@@ -41,9 +56,10 @@ export class TargetPicker {
 
   private add(p: Pose, bodies: readonly Body[]) {
     for (const b of bodies) {
-      const x = Math.max(0, Math.abs(b.x - p.x) - b.w / 2)
-      const z = Math.max(0, Math.abs(b.z - p.z) - b.d / 2)
-      const y = Math.max(0, player.eye + p.lift - b.h)
+      const radius = b.yaw ? (b.w + b.d) / 2 : 0
+      const x = Math.max(0, Math.abs(b.x - p.x) - (radius || b.w / 2))
+      const z = Math.max(0, Math.abs(b.z - p.z) - (radius || b.d / 2))
+      const y = Math.max(0, player.eye + p.lift - b.h - (b.base ?? 0))
       if (x*x + y*y + z*z <= player.reach ** 2 + epsilon) this.close.push(b)
     }
   }
@@ -65,7 +81,12 @@ export class TargetPicker {
   // Project points along the ray onto the box. At minimum angular error the
   // residual (t * direction - point) is perpendicular to point, or reach binds.
   private closest(p: Pose, b: Body, dx: number, dy: number, dz: number, limit: number) {
-    const x = b.x - p.x, y = -player.eye - p.lift, z = b.z - p.z
+    const c = b.yaw ? Math.cos(b.yaw) : 1, s = b.yaw ? Math.sin(b.yaw) : 0
+    const x = c*(b.x-p.x) - s*(b.z-p.z), z = s*(b.x-p.x) + c*(b.z-p.z)
+    const y = (b.base ?? 0) - player.eye - p.lift
+    const localX = c*dx - s*dz
+    dz = s*dx + c*dz
+    dx = localX
     const w = b.w / 2, d = b.d / 2
     let lo = 0, hi = player.reach / Math.cos(limit)
     const v = this.point
@@ -81,6 +102,9 @@ export class TargetPicker {
     v.x = clamp(lo * dx, x - w, x + w)
     v.y = clamp(lo * dy, y, y + b.h)
     v.z = clamp(lo * dz, z - d, z + d)
+    const worldX = c*v.x + s*v.z
+    v.z = c*v.z - s*v.x
+    v.x = worldX
     return Math.hypot(v.x, v.y, v.z)
   }
 

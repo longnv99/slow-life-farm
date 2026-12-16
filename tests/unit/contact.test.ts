@@ -190,6 +190,9 @@ it.each([false, true])('PB-02 old writes cannot confirm later picks, reload befo
     expect(s.contacts.takeHarvest()?.id).toBe('plot-1')
   } else {
     expect(i.hud(eye).message).toContain('Chưa lưu')
+    // Rebinding input on a status change also interrupts local fixtures.
+    i.interrupt(eye)
+    expect(i.hud(eye).message).toContain('Chưa lưu được túi đồ')
     expect((await s.snapshot()).data.inventory.lettuce).toBe(4)
     expect(s.status).toBe('error')
   }

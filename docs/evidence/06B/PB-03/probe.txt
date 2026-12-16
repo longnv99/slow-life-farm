@@ -1,0 +1,102 @@
+import { chromium } from '@playwright/test'
+import { preview } from 'vite'
+import { writeFile } from 'node:fs/promises'
+const records=[]
+const browser = await chromium.launch({args:['--enable-gpu','--enable-unsafe-swiftshader']})
+try {
+for (const name of ['old','new','new','old','old','new']) {
+  const server=await preview({build:{outDir:name==='old'?'test-results/pb03-base':'dist'},preview:{host:'127.0.0.1',port:4186,strictPort:true}})
+  try {
+  const page=await browser.newPage({viewport:{width:1366,height:768}})
+    await page.addInitScript(() => {
+    const gl = WebGL2RenderingContext.prototype
+    const views = new WeakSet()
+    const get = gl.getUniformLocation,
+      set = gl.uniformMatrix4fv
+    gl.getUniformLocation = function (program, name) {
+      const loc = get.call(this, program, name)
+      if (loc && name === 'viewMatrix') views.add(loc)
+      return loc
+    }
+    gl.uniformMatrix4fv = function (loc, transpose, m) {
+      if (views.has(loc) && m[4] * m[12] + m[5] * m[13] + m[6] * m[14] < 0) {
+        const eye = new DOMMatrix(m).inverse()
+        window.eye = [eye.m41, eye.m42, eye.m43]
+      }
+      return set.apply(this, arguments)
+    }
+  })
+  await page.addInitScript(()=>{
+    const commands=[], audio=[]
+    window.addEventListener('keydown',event=>{
+      if(event.code==='KeyE') commands.push(performance.now())
+    })
+    const startAudio=AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start=function(when,offset,length){
+      if(length===.085 || length===.145)
+        audio.push([performance.now(),(when-this.context.currentTime)*1000,length])
+      return startAudio.apply(this,arguments)
+    }
+
+        const proto = WebGL2RenderingContext.prototype
+        let draws = 0
+        for(const m of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
+          const draw=proto[m]
+          proto[m]=function(){draws++;return draw.apply(this,arguments)}
+        }
+        const raf=window.requestAnimationFrame.bind(window)
+        const state=window.probe={commands,audio,samples:[],gpu:[],extension:false,active:false}
+        let gl,ext
+        const queries=[]
+        window.requestAnimationFrame=cb=>raf(t=>{
+          if(!state.active)return cb(t)
+          if(!gl){
+            gl=document.querySelector('canvas').getContext('webgl2')
+            ext=gl.getExtension('EXT_disjoint_timer_query_webgl2')
+            state.extension=!!ext
+          }
+          draws=0
+          if(ext){
+            while(queries.length && gl.getQueryParameter(queries[0],gl.QUERY_RESULT_AVAILABLE)){
+              const q=queries.shift()
+              if(!gl.getParameter(ext.GPU_DISJOINT_EXT))state.gpu.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6)
+              gl.deleteQuery(q)
+            }
+            const query=gl.createQuery()
+            queries.push(query)
+            gl.beginQuery(ext.TIME_ELAPSED_EXT,query)
+          }
+          const start=performance.now()
+          cb(t)
+          if(ext)gl.endQuery(ext.TIME_ELAPSED_EXT)
+          if(draws)state.samples.push([t,performance.now()-start,draws])
+        })
+      })
+
+  await page.goto('http://127.0.0.1:4186')
+  await page.waitForFunction(()=>window.eye && document.querySelector('footer'))
+  const ready=await page.evaluate(()=>performance.now())
+  await page.mouse.move(110,270)
+  await page.mouse.down()
+  await page.mouse.move(1157,298,{steps:8})
+  await page.mouse.up()
+  await page.waitForTimeout(3000)
+  const eye = await page.evaluate(() => window.eye)
+  const label = await page.locator('.feedback').textContent()
+  if(name==='new' && !label.includes('Cửa nhà')) throw Error(label)
+  await page.evaluate(()=>window.probe.active=true)
+  for(let n=0;n<10;n++){
+    await page.keyboard.press('e')
+    await page.waitForTimeout(310)
+    await page.keyboard.press('x')
+    await page.waitForTimeout(560)
+  }
+  const probe=await page.evaluate(()=>{window.probe.active=false;return window.probe})
+  const result=await page.locator('.feedback').textContent()
+  console.log(name,ready,eye,result,probe.samples.length,probe.gpu.length,probe.commands.length,probe.audio.length)
+  records.push({name,ready,eye,label,result,...probe})
+  await writeFile('test-results/pb03-probe.json',JSON.stringify(records,(k,v)=>typeof v==='number'?+v.toFixed(4):v))
+  await page.close()
+  } finally {await server.close()}
+}
+} finally {await browser.close()}

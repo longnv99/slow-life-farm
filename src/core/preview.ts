@@ -1,8 +1,8 @@
 import { preview } from '../config'
 import type { InputFrame } from '../input/input'
-import { player, type Body } from '../world/layout'
+import { player } from '../world/layout'
 import { groundAt, type Ground } from '../world/ground'
-import { traverse, type Pose } from '../world/navigation'
+import { traverse, type Obstacles, type Pose } from '../world/navigation'
 
 export function homePose(): Pose {
   return {
@@ -27,7 +27,7 @@ export function lookPitch(pitch: number, dy: number, sensitivity: number) {
 }
 
 export function move(
-  pose: Pose, input: InputFrame, dt: number, sensitivity: number, gate?: Body, ground: Ground = groundAt,
+  pose: Pose, input: InputFrame, dt: number, sensitivity: number, gate?: Obstacles, ground: Ground = groundAt,
 ): Pose {
   const yaw = lookYaw(pose.yaw, input.lookX, sensitivity)
   const pitch = lookPitch(pose.pitch, input.lookY, sensitivity)

@@ -1,7 +1,7 @@
 import { Group, Matrix4, Object3D, Quaternion, Vector3, type PerspectiveCamera } from 'three'
 import type { FarmSession } from '../farm/session'
-import { glassDoor, land, yardGate, type Body } from '../world/layout'
-import { nearby, type Pose } from '../world/navigation'
+import { land, type Body } from '../world/layout'
+import { gap, nearby, type Pose } from '../world/navigation'
 import { HandMotion } from './handMotion'
 import { harvestBasket } from './harvestBasket'
 import { handModels } from './handModel'
@@ -59,7 +59,6 @@ const poses: readonly Stance[] = [
   },
 ]
 const extent = [0.87, 1.99, 0.96, 1.19, 1.02, 3.12]
-const gate = yardGate(false)
 const mix = (x: number, y: number, t: number) => x + (y - x) * t
 
 const axis = new Vector3(0, 0, 1)
@@ -220,15 +219,14 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
             : assist,
     )
   }
-  return { root, socket, place, elbow, arm, hand, sleeve, shoulder }
+  return { root, socket, place, solve, elbow, arm, hand, sleeve, shoulder }
 }
 
 function distance(camera: PerspectiveCamera, b: Body) {
   const p = camera.position
-  const dx = Math.max(0, Math.abs(b.x - p.x) - b.w / 2)
-  const dz = Math.max(0, Math.abs(b.z - p.z) - b.d / 2)
-  if (dx > 2.9 || dz > 2.9) return Infinity
-  return Math.hypot(dx, dz, Math.max(0, p.y - land.level - b.h))
+  const d = gap(p.x, p.z, b)
+  if (d > 9) return Infinity
+  return Math.sqrt(d + Math.max(0, p.y - land.level - (b.base ?? 0) - b.h)**2)
 }
 
 export function hands() {
@@ -238,7 +236,8 @@ export function hands() {
     fishing = fishingRig(line)
   const left = limb(models.left, -1),
     right = limb(models.right, 1)
-  const blade = new Vector3()
+  const blade = new Vector3(), handle = new Vector3()
+  let carried: Object3D | undefined
   const level = new Quaternion(),
     pitchAxis = new Vector3(1, 0, 0)
   const group = new Group(),
@@ -267,9 +266,10 @@ export function hands() {
     steady: boolean,
     landing: number,
     collecting = false,
+    flowers?: Object3D,
   ) {
-    let free = session.farm.unlocks.greenhouse ? Infinity : distance(camera, glassDoor)
-    if (!session.farm.herd.open) free = Math.min(free, distance(camera, gate))
+    let free = Infinity
+    for (const b of session.obstacles) free = Math.min(free, distance(camera, b))
     for (const b of nearby(camera.position.x, camera.position.z)) {
       if (b.kind !== 'plot') free = Math.min(free, distance(camera, b))
     }
@@ -290,7 +290,7 @@ export function hands() {
       collecting,
     )
     const shown = motion.slot
-    body.visible = session.fishing.phase !== 'Caught'
+    body.visible = !session.fixtures.rest && session.fishing.phase !== 'Caught'
     body.position.copy(camera.position)
     // Observe the load from above when looking down. Only aim a raised
     // implement with the eyes. Hanging loads remain vertical in world space.
@@ -333,9 +333,7 @@ export function hands() {
           continue
         clearance = Math.min(clearance, distance(camera, b) - 0.025)
       }
-      if (!session.farm.unlocks.greenhouse)
-        clearance = Math.min(clearance, distance(camera, glassDoor) - 0.025)
-      if (!session.farm.herd.open) clearance = Math.min(clearance, distance(camera, gate) - 0.025)
+      for (const b of session.obstacles) clearance = Math.min(clearance, distance(camera, b) - .025)
       const floorLimit = drop > 0 ? (p.y - land.level - 0.13) / drop : 1
       clearance = Math.min(clearance, extent[1]! * floorLimit)
     }
@@ -360,6 +358,42 @@ export function hands() {
       shown === 1 ? motion.hoe.guide : assist,
       shown === 1 ? guide : fishing.knob,
     )
+    const { gesture, preview } = session.fixtures
+    if (carried) carried.visible = false
+    if (shown !== 0) return
+    if (preview && flowers) {
+      if (!carried) {
+        carried = flowers.clone()
+        body.add(carried)
+      }
+      carried.visible = true
+      const lift = Math.min(1, (session.time - (gesture?.start ?? 0)) / .22)
+      const y = -.5 + .11*lift
+      carried.position.set(0, y, -.47)
+      carried.rotation.set(0, 0, 0)
+      carried.scale.setScalar(.55)
+      for (const hand of [left, right]) {
+        hand.socket.position.set(.22, y + .06, -.45)
+        hand.socket.rotation.set(-.45, .25, 1.25)
+        hand.solve(0, 0)
+      }
+    } else if (gesture) {
+      const b = gesture.body, yaw = b.yaw ?? 0
+      const x = b.id === 'door' ? .68 : b.id === 'window' ? -.67 : b.id === 'gate' ? .7 : 0
+      const side = Math.sign((pose.x-b.x)*Math.sin(yaw) + (pose.z-b.z)*Math.cos(yaw))
+      const z = side*(b.d/2 + .076)
+      handle.set(b.x + x*Math.cos(yaw) + z*Math.sin(yaw),
+        land.level + (b.base ?? 0) + (b.id === 'door' ? 1.17 : b.id === 'gate' ? .84 : b.h/2),
+        b.z - x*Math.sin(yaw) + z*Math.cos(yaw))
+      right.root.worldToLocal(handle)
+      if (handle.z > 0) return
+      const t = Math.min(1, (session.time - gesture.start)/.48)
+      const weight = Math.sin(Math.PI*t)**2
+      handle.sub(right.shoulder).clampLength(0, .62).add(right.shoulder)
+      right.socket.position.lerp(handle, weight)
+      right.socket.rotation.z += weight
+      right.solve(0, 0)
+    }
   }
 
   // Read after update via getWorldPosition / matrixWorld. Visual sockets

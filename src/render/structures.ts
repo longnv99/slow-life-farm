@@ -92,6 +92,7 @@ function building(b: Batch, house: (typeof buildings)[number]) {
   const front = z - d / 2,
     glass = id === 'glass'
   for (const wall of bodies.filter((item) => item.kind === 'wall' && item.id.startsWith(id + '-'))) {
+    const { h, base = 0 } = wall
     const horizontal = wall.w > wall.d
     const count = glass ? 1 : Math.ceil(h / 0.24)
     for (let i = 0; i < count; i++)
@@ -99,7 +100,7 @@ function building(b: Batch, house: (typeof buildings)[number]) {
         glass ? 'pane' : 'plank',
         glass ? '#b2e8e1' : color,
         wall.x,
-        ((i + 0.5) * h) / count,
+        base + ((i + 0.5) * h) / count,
         wall.z,
         wall.w,
         h / count - 0.003,
@@ -109,12 +110,12 @@ function building(b: Batch, house: (typeof buildings)[number]) {
         0,
         0.84 + b.random() * 0.26,
       )
-    const n = Math.ceil(Math.max(wall.w, wall.d) / 1.5)
+    const n = wall.id === 'cabin-lintel' || wall.id === 'cabin-sill' ? 1 : Math.ceil(Math.max(wall.w, wall.d) / 1.5)
     for (let i = 0; i <= n; i++)
       b.board(
         glass ? '#436158' : beam,
         wall.x + (horizontal ? wall.w * (i / n - 0.5) : 0),
-        h / 2,
+        base + h / 2,
         wall.z + (horizontal ? 0 : wall.d * (i / n - 0.5)),
         0.25,
         h,
@@ -124,7 +125,7 @@ function building(b: Batch, house: (typeof buildings)[number]) {
   for (const s of [-1, 1]) {
     b.board(trim, x + (s * (door + 0.12)) / 2, h / 2, front, 0.16, h, 0.34)
     if (!glass && id !== 'coop') windowFrame(b, x + (s * (w + door)) / 4, front - 0.19, 1.6)
-    if (id === 'cabin') windowFrame(b, x + s * 2.6, z + d / 2 - 0.18, 1.65)
+    if (id === 'cabin' && s === 1) windowFrame(b, x + s * 2.6, z + d / 2 - 0.18, 1.65)
   }
   const clearance = Math.min(2.58, h - 0.04)
   b.board(beam, x, (clearance + h) / 2, front, door + 0.3, h - clearance + 0.06, 0.24)
@@ -314,13 +315,13 @@ function furnishing(b: Batch, body: Body) {
     const top = kind === 'bench' ? 0.51 : kind === 'stall' ? 1 : kind === 'counter' ? 1.1 : h
     for (const s of [-1, 1])
       for (const t of [-1, 1]) {
-        const height = kind === 'stall' || (kind === 'bench' && t < 0) ? h : top
+        const height = kind === 'stall' || (kind === 'bench' && t === (id === 'porch-seat' ? 1 : -1)) ? h : top
         b.board(beam, x + s * (w / 2 - 0.1), height / 2, z + t * (d / 2 - 0.1), 0.12, height, 0.12)
       }
     for (let i = 0; i < 5; i++)
       b.board('#b97c4b', x, top - 0.055, z + ((i - 2) * d) / 5, w, 0.11, d / 5 - 0.009)
     if (kind === 'bench')
-      for (let i = 0; i < 2; i++) b.board('#a76132', x, 0.83 + 0.18 * i, z - d / 2, w, 0.16, 0.1)
+      for (let i = 0; i < 2; i++) b.board('#a76132', x, 0.83 + 0.18 * i, z + (id === 'porch-seat' ? d : -d) / 2, w, 0.16, 0.1)
     if (kind === 'stall') {
       for (let i = 0; i < 11; i++) {
         const color = i % 2 ? '#a94731' : '#ffe5af'
@@ -342,7 +343,13 @@ function furnishing(b: Batch, body: Body) {
             b.put('box', '#49585c', px - 0.19 + j * 0.095, 2.23, z + 0.14, 0.025, 0.27, 0.024)
       }
     }
-    if (kind === 'table') {
+    if (id === 'cabinet') {
+      b.board(dark, x, .47, z, w - .08, .94, d - .04)
+      for (const side of [-1, 1]) {
+        b.board('#a16740', x + side * .37, .31, z - .38, .71, .55, .04)
+        b.put('pot', '#edb854', x + side * .14, .44, z - .42, .07, .08, .07)
+      }
+    } else if (kind === 'table') {
       b.put('pot', '#6c9485', x - 0.28, top + 0.129, z, 0.3, 0.25, 0.3)
       b.put('pot', '#f5d7ab', x + 0.18, top + 0.07, z + 0.09, 0.17, 0.14, 0.17)
     }

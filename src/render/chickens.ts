@@ -321,7 +321,7 @@ export function chickens() {
       drink.visible = !!herd.pens[k].water
       food.visible = !!herd.pens[k].food
     }
-    gate.position.x = MathUtils.damp(gate.position.x, herd.open ? 23 : 25, 10, dt)
+    gate.position.x = session.gate.x
     grain.visible = !!herd.food
     water.visible = !!herd.water
     grain.position.set(22, 0.11 + Math.min(herd.food, 3) * 0.026, 7)

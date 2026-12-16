@@ -12,7 +12,8 @@ import { Agent } from '../animals/ai'
 import { collect, tend } from '../animals/actions'
 import type { Pose } from '../world/navigation'
 import { Contacts, type Intent } from '../world/contact'
-import { bodies, glassDoor, yardGate, type Body } from '../world/layout'
+import { bodies, type Body } from '../world/layout'
+import { Fixtures } from '../world/fixtures'
 
 export type Effect = {
   id: string
@@ -60,6 +61,7 @@ export class FarmSession {
         this.time = this.lastSaved = this.farm.activeSeconds
         this.revision = saved.revision
       }
+      this.fixtures.gate.reset(this.farm.herd.open)
       this.committed = this.farm
       this.loaded = true
       this.status = this.repository.readOnly ? 'locked' : 'ready'
@@ -78,10 +80,9 @@ export class FarmSession {
     return this.inventoryPending ? this.committed : this.farm
   }
 
-  private readonly gates = [yardGate(false), yardGate(true)] as const
-  get gate() {
-    return this.gates[this.farm.herd.open ? 1 : 0]
-  }
+  readonly fixtures = new Fixtures(this.contacts)
+  get gate() { return this.fixtures.gate.body }
+  get obstacles() { return this.fixtures.obstacles(this.farm.unlocks.greenhouse) }
 
   // The live picker supplies scratch storage. Other callers still get a fresh snapshot.
   targets(out: Body[] = []): Body[] {
@@ -101,8 +102,7 @@ export class FarmSession {
       }
     }
     out.length = this.agents.length
-    out.push(this.gate)
-    if (!this.farm.unlocks.greenhouse) out.push(glassDoor)
+    for (const b of this.obstacles) out.push(b)
     return out
   }
 
@@ -119,9 +119,10 @@ export class FarmSession {
     if (this.status !== 'ready' || this.trading) return
     this.time += seconds
     if (eye) {
+      this.fixtures.step(seconds, this.time, eye, this.agents, this.farm.herd.open)
       let herd = this.farm.herd
       const sky = { night, rain: weather === 'rain' }
-      for (const agent of this.agents) herd = agent.step(herd, this.agents, eye, sky, this.tick, seconds)
+      for (const agent of this.agents) herd = agent.step(herd, this.agents, eye, sky, this.tick, seconds, this.gate)
       this.tick++
       if (herd !== this.farm.herd) {
         this.farm = { ...this.farm, herd }
@@ -233,7 +234,15 @@ export class FarmSession {
       this.contacts.cancel(intent, 'denied')
       return 'Khẽ thôi, ' + this.farm.herd.animals[index]!.name + ' đang ngủ'
     }
+    if (id === 'gate' && this.fixtures.gate.moving) {
+      this.contacts.cancel(intent, 'denied')
+      return 'Chờ cổng trượt hết'
+    }
     const result = tend(this.positions(), id, Math.round(this.time * 1e6) / 1e6, eye)
+    if (id === 'gate' && result.ok && !this.fixtures.gate.toggle(eye, this.agents)) {
+      this.contacts.cancel(intent, 'denied')
+      return 'Chừa lối cho cổng trượt'
+    }
     return this.apply(intent, result, undefined, eye)
   }
 

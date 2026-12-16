@@ -65,7 +65,11 @@ export class Interaction {
     return !!this.gathering
   }
 
-  interrupt() {
+  interrupt(pose?: Pose) {
+    if (pose && this.farm) {
+      this.farm.fixtures.leave(pose, true)
+      this.farm.fixtures.cancel()
+    }
     if (this.gathering) {
       this.farm?.contacts.cancel(this.gathering.intent)
       this.farm?.agents[this.gathering.index]?.collect(false)
@@ -134,7 +138,7 @@ export class Interaction {
   private resolve(pose: Pose, touch: boolean, help: boolean) {
     const previous = this.target?.id
     const line = this.farm?.fishing
-    this.target = this.farm?.farm.pendingCatch || (line && (line.phase !== 'Idle' ||
+    this.target = this.farm?.fixtures.rest || this.farm?.fixtures.preview || this.farm?.farm.pendingCatch || (line && (line.phase !== 'Idle' ||
       (this.slot === 5 && fishingSpot(pose)))) ? undefined :
       this.picker.pick(pose, nearby(pose.x, pose.z), this.farm?.targets(this.dynamic) ?? this.dynamic,
         touch, previous, this.preferred, this.gathering?.id)
@@ -152,6 +156,28 @@ export class Interaction {
       if (press <= this.lastPress) command = undefined
       else this.lastPress = press
     }
+    const objects = this.farm?.fixtures
+    if (objects?.rest || objects?.preview) {
+      this.target = undefined
+      this.remaining = 0
+      if (command === 'cancel' || typeof command === 'number' || typeof command === 'object' || !this.farm?.writable) {
+        objects.leave(pose, !this.farm?.writable)
+        objects.cancel()
+        if (typeof command === 'number' || typeof command === 'object') this.dispatch(pose, command, dt, false, false, aimId)
+      } else if (objects.rest) {
+        if (command === 'act') objects.leave(pose)
+      } else {
+        objects.aim(pose)
+        if (command === 'rotate') objects.rotate(pose)
+        if (command === 'act' && (aimId === undefined || aimId === this.aimId)) {
+          this.message = objects.place(pose, this.lastPress)
+          this.remaining = objects.preview ? 0 : 1.6
+        }
+      }
+      return
+    }
+    if (command === 'rotate') return
+    if (command === 'cancel') objects?.cancel()
     const gate = this.farm?.farm.herd.open
     const slot = this.slot
     const supply = this.supply
@@ -288,16 +314,34 @@ export class Interaction {
         this.gathering = { intent: begin('gather'), id: animal.id, produced: animal.produced, elapsed: 0, duration, index }
         this.remaining = 0
       }
+    } else if (session && body && (body.kind === 'fixture' || body.kind === 'bench' || body.kind === 'bed')) {
+      this.message = session.fixtures.use(body, pose, session.agents, this.lastPress)
+      if (!this.message || body === session.fixtures.switch) this.slot = 0
+      if (body === session.fixtures.switch) {
+        if (session.fixtures.light === 'off') this.unlit.add('porch-light')
+        else this.unlit.delete('porch-light')
+      }
+      if (session.fixtures.preview || session.fixtures.rest) this.target = undefined
     } else if (this.farm && body?.id === 'valve') this.message = this.farm.irrigate(begin('irrigate'))
-    else if (this.farm && body?.id === 'glass-door') this.message = 'Mở nhà kính tại quầy ven đường'
-    else if (body && this.farm && hint(this.farm.farm.herd, body.id)) {
-      this.message = this.farm.care(body.id, pose, begin('care'))
+    else if (this.farm && body?.id === 'glass-door') {
+      this.farm.contacts.local(body, 'latch', this.farm.time, this.lastPress)
+      this.message = 'Mở nhà kính tại quầy ven đường'
+    } else if (body && this.farm && hint(this.farm.farm.herd, body.id)) {
+      const intent = begin('care')
+      this.message = this.farm.care(body.id, pose, intent)
+      if (body === this.farm.gate && intent.state === 'applied') {
+        this.farm.fixtures.gesture = { body, start: this.farm.time }
+      }
       this.remaining = 1.9
     } else if (this.farm && (body?.kind === 'stall' || body?.kind === 'crate')) {
       this.remaining = 0
       this.farm.visit(body.kind === 'stall' ? 'shop' : 'storage')
     } else if (body?.kind === 'lamp') {
       if (!this.unlit.delete(body.id)) this.unlit.add(body.id)
+      if (session) {
+        if (body.id === 'porch-light') session.fixtures.light = this.unlit.has(body.id) ? 'off' : 'on'
+        session.contacts.local(body, 'click', session.time, this.lastPress)
+      }
       this.message = this.unlit.has(body.id) ? 'Đã tắt đèn' : 'Đã thắp đèn'
     } else if (body?.kind === 'plot') {
       const action = [null, 'till', this.supply === 'fertilizer' ? 'feed' : 'sow', 'water', 'pick'] as const
@@ -314,6 +358,11 @@ export class Interaction {
       if (body?.note) this.noteId = body.id
       this.message = body?.note || tips[this.slot]!
     }
+  }
+
+  get aimId() {
+    const objects = this.farm?.fixtures
+    return objects?.preview ? 'snap-' + objects.slot + '-' + objects.angle : this.target?.id ?? ''
   }
 
   hud(pose: Pose) {
@@ -361,7 +410,8 @@ export class Interaction {
             : ''
     const plotId = body?.kind === 'plot' ? body.id : ''
     const seed = this.supply === 'fertilizer' ? 'Bón phân' : 'Gieo ' + crops[this.supply].name.toLowerCase()
-    const action =
+    const objects = this.farm?.fixtures
+    const action = (body && objects?.prompt(body)) || (
       body?.kind === 'stall'
         ? 'Mua bán'
         : body?.kind === 'crate'
@@ -372,8 +422,9 @@ export class Interaction {
               : 'Tắt'
             : plotId
               ? this.plotRequirement(plotId) || ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
-              : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem'
+              : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem')
     return {
+      placing: !!objects?.preview,
       usingTool: !!this.gathering || this.pouring,
       gathering: this.gathering ? this.gathering.elapsed / this.gathering.duration : 0,
       animal: animal ?? -1,
@@ -390,7 +441,7 @@ export class Interaction {
       supply: this.supply,
       slot: this.slot,
       area: location(pose),
-      message: fishing
+      message: objects?.blocked ? 'Lùi một bước để chừa lối' : fishing
         ? ''
         : this.remaining > 0
           ? receipt
@@ -399,6 +450,8 @@ export class Interaction {
             : '',
       prompt:
         this.farm?.inventoryPending || this.farm?.status === 'error' ? '' :
+        objects?.rest ? (objects.rest.body.kind === 'bed' ? 'Thức dậy' : 'Đứng lên') :
+        objects?.preview ? objects.reason || 'Đặt khay hoa' :
         body && this.suggested
           ? 'Cầm ' + tools[this.suggested]!.toLowerCase() + ' · ' + body.label
           : activity === 'sleep'

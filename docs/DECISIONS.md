@@ -127,7 +127,11 @@ Dùng tia chính trước rồi mới xét nón hỗ trợ 2°/4°. Giới hạn
 
 Gợi ý dụng cụ mặc định tắt và chỉ áp dụng khi tay trống. Ưu tiên lựa chọn thủ công nếu đã cầm dụng cụ. Lần tương tác đầu trang bị theo nhãn, người chơi quyết định dùng hay hủy. Giữ xác nhận nhổ và giao dịch riêng. Lưu tùy chọn trong controls của settings v1, đọc được dữ liệu cũ, giữ world v5.
 
-### D69 · Mở có điều kiện đến PB-02
+### D69 · Mở có điều kiện đến PB-03
+
+**Mở rộng ngày 16/12/2026.** Chủ dự án cho phép làm riêng [PB-03](evidence/06B/PB-03/README.md) trên `4c56694` sau PB-01, PB-02 và D71. Lệnh dừng trước PB-03 của lần duyệt dưới đây được thay bằng dừng trước PB-04. Không miễn bất kỳ issue, gate, test, thiết bị hay ngưỡng nào của 06A. Tiếp tục xử lý hồi quy trực tiếp và giữ nguyên yêu cầu nghiệm thu đầy đủ.
+
+**Lần duyệt PB-02**
 
 Ngày 16/12/2026, chủ dự án mở rộng D67 đến [PB-02](../phases/06b-interaction.md) trên PB-01 ở `3df2ffa`. 06A vẫn PARTIAL. Giữ PA02-01 FAIL ở 60 Hz giả lập, yêu cầu đo trên máy thật, PA04-01 và playtest PB-01 chưa xác minh, K11-03 / P06-02 theo [backlog 11](../phases/11-qa.md). Hồi quy ảnh hưởng trực tiếp phải xử lý trong bước này. Giữ nguyên mọi ngưỡng, test và yêu cầu nghiệm thu đầy đủ trước khi đóng 06A. Không mở PB-03.
 
@@ -142,3 +146,7 @@ Mỗi lần nhấn có số thứ tự. Một lượt tưới liên tục có th
 Ngày 16/12/2026, theo yêu cầu chủ dự án, [chiến lược mới](TEST_STRATEGY.md) thay quy định chọn test và workers ở D58–59 cùng yêu cầu T3 do đóng 06A ở D67. Mọi bước hiện tại và tương lai dùng rủi ro, diff tích lũy và phụ thuộc, tái dùng PASS còn hiệu lực. Đóng phase/milestone cần base trước bước đầu. Chỉ T3 khi kiến trúc lõi rủi ro cao, tác động không xác định đủ, chuẩn bị phát hành chính thức hoặc người dùng yêu cầu. Báo trước lý do. Giữ nguyên AC, ID, test, giới hạn đo, playtest và máy thật.
 
 Chạy tối đa hai worker chức năng theo tài nguyên và benchmark. Tách ca đo một worker, giữ timeout, không tự retry. Dữ liệu mỗi ca độc lập. Chỉ cache cục bộ, kiểm tra đầu vào, dist và báo cáo. Không dùng PASS cũ để đóng lỗi thiếu bằng chứng. Không thay dependency gameplay hoặc mở PB-03.
+
+### D72 · Proxy trong phiên và trạng thái đã ghi của cổng
+
+Ngày 16/12/2026, [PB-03](evidence/06B/PB-03/README.md) giữ tick ghi đích cổng theo D70. Vị trí đang trượt thuộc phiên, dùng cho đi lại, ngắm, lái đàn và vẽ. Nếu lối bị chiếm muộn thì dừng trước khi chạm và tiếp tục khi trống. X không hoàn tác lệnh cổng đã áp dụng. Cửa, ray, nghỉ, công tắc và một khay hoa là mẫu dùng thử. Hủy cánh nhà đang chuyển động đưa về chặn trước đó khi lối trống. Chưa thêm khóa lưu nhà, điều kiện môi trường hay vật phẩm trong túi. Chi tiết tại [Technical](TECHNICAL.md).

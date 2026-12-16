@@ -26,11 +26,12 @@ export function focusMark() {
   function update(b: Body | undefined, eye: Point) {
     group.visible = !!b
     if (!b) return
+    group.rotation.y = b.yaw ?? 0
     const animal = b.kind === 'animal'
     ring.visible = animal
     frame.visible = !animal
     const sign = b.kind === 'sign'
-    const upright = sign || b.kind === 'gate' || b.kind === 'broom' || b.kind === 'lamp'
+    const upright = (b.kind === 'fixture' && b.id !== 'flowers') || sign || b.kind === 'gate' || b.kind === 'broom' || b.kind === 'lamp'
     const h = sign ? .52 : b.kind === 'lamp' ? .46 : b.h
     const top = b.kind === 'stall' ? 1 : b.kind === 'counter' ? 1.1 : b.kind === 'bench' ? .51 : b.h
     if (animal) {
@@ -39,7 +40,9 @@ export function focusMark() {
     } else if (upright) {
       frame.rotation.x = 0
       frame.scale.set(b.w + .04, h + .03, 1)
-      group.position.set(b.x, land.level + b.h - h / 2, b.z + Math.sign(eye.z - b.z) * (b.d / 2 + .025))
+      const s = Math.sin(group.rotation.y), c = Math.cos(group.rotation.y)
+      const side = Math.sign((eye.x - b.x)*s + (eye.z - b.z)*c) * (b.d / 2 + .025)
+      group.position.set(b.x + s*side, land.level + (b.base ?? 0) + b.h - h/2, b.z + c*side)
     } else {
       frame.rotation.x = -Math.PI / 2
       frame.scale.set(b.w, b.d, 1)

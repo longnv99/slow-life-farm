@@ -1,0 +1,689 @@
+﻿
+> slow-life-farm@0.0.1 test:changed
+> node scripts/test-changes.mjs --task sub-phase --scope world,movement,animals,audio --workers 1
+
+{
+  "tier": "T2",
+  "reasons": [
+    "task=sub-phase, minimum=T0",
+    "scope -> world",
+    "scope -> movement",
+    "scope -> animals",
+    "scope -> audio",
+    "scripts/test-strategy.mjs -> infra",
+    "scripts/test-strategy.test.mjs -> infra",
+    "src/animals/ai.ts -> animals",
+    "src/audio/farm.ts -> audio",
+    "src/core/preview.ts -> movement",
+    "src/farm/session.ts -> session",
+    "src/input/input.ts -> input",
+    "src/render/Deck.tsx -> scene",
+    "src/render/Lake.tsx -> shell",
+    "src/render/chickens.ts -> animals",
+    "src/render/fixtures.ts -> scene",
+    "src/render/focus.ts -> scene",
+    "src/render/handMotion.ts -> hands",
+    "src/render/hands.ts -> hands",
+    "src/render/structures.ts -> scene",
+    "src/ui/App.tsx -> shell",
+    "src/world/contact.ts -> world",
+    "src/world/fixtures.ts -> world",
+    "src/world/interaction.ts -> world",
+    "src/world/layout.ts -> world",
+    "src/world/navigation.ts -> movement",
+    "src/world/target.ts -> world",
+    "tests/browser/fixtures.spec.ts -> direct",
+    "tests/unit/fixtures.test.ts -> direct",
+    "import chain -> tests/unit/animals.test.ts",
+    "import chain -> tests/unit/contact.test.ts",
+    "import chain -> tests/unit/controls.test.ts",
+    "import chain -> tests/unit/expansion.test.ts",
+    "import chain -> tests/unit/farm-session.test.ts",
+    "import chain -> tests/unit/fishing.test.ts",
+    "import chain -> tests/unit/hands.test.ts",
+    "import chain -> tests/unit/inventory.test.ts",
+    "import chain -> tests/unit/target.test.ts",
+    "import chain -> tests/unit/world.test.ts",
+    "import chain -> tests/unit/camera.test.ts",
+    "import chain -> tests/unit/input.test.ts",
+    "import chain -> tests/unit/movement.test.ts",
+    "import chain -> tests/browser/camera.spec.ts",
+    "import chain -> tests/browser/contact.spec.ts",
+    "import chain -> tests/browser/depth.spec.ts",
+    "import chain -> tests/browser/farm.spec.ts",
+    "import chain -> tests/browser/fishing.spec.ts",
+    "import chain -> tests/browser/inventory.spec.ts",
+    "import chain -> tests/browser/movement.spec.ts",
+    "import chain -> tests/browser/target.spec.ts",
+    "import chain -> tests/unit/farm.test.ts",
+    "unregistered suite -> tests/browser/depth.spec.ts"
+  ],
+  "smoke": [],
+  "unit": [
+    "tests/unit/animals.test.ts",
+    "tests/unit/camera.test.ts",
+    "tests/unit/contact.test.ts",
+    "tests/unit/controls.test.ts",
+    "tests/unit/expansion.test.ts",
+    "tests/unit/farm-session.test.ts",
+    "tests/unit/farm.test.ts",
+    "tests/unit/fishing.test.ts",
+    "tests/unit/fixtures.test.ts",
+    "tests/unit/hands.test.ts",
+    "tests/unit/input.test.ts",
+    "tests/unit/inventory.test.ts",
+    "tests/unit/loop.test.ts",
+    "tests/unit/movement.test.ts",
+    "tests/unit/save.test.ts",
+    "tests/unit/target.test.ts",
+    "tests/unit/world.test.ts"
+  ],
+  "browser": [
+    "tests/browser/animals.spec.ts",
+    "tests/browser/camera.spec.ts",
+    "tests/browser/contact.spec.ts",
+    "tests/browser/controls.spec.ts",
+    "tests/browser/depth.spec.ts",
+    "tests/browser/farm.spec.ts",
+    "tests/browser/fishing.spec.ts",
+    "tests/browser/fixtures.spec.ts",
+    "tests/browser/hands.spec.ts",
+    "tests/browser/inventory.spec.ts",
+    "tests/browser/loading.spec.ts",
+    "tests/browser/movement.spec.ts",
+    "tests/browser/scene.spec.ts",
+    "tests/browser/target.spec.ts"
+  ],
+  "projects": [
+    "chromium"
+  ],
+  "base": "HEAD",
+  "files": [
+    "PROJECT_HANDOVER.md",
+    "docs/ACCEPTANCE.md",
+    "docs/ANIMATION.md",
+    "docs/ASSET_MANIFEST.md",
+    "docs/DECISIONS.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/PROGRESS.md",
+    "docs/ROADMAP.md",
+    "docs/TECHNICAL.md",
+    "docs/TEST_STRATEGY.md",
+    "docs/evidence/06B/PB-03/README.md",
+    "docs/evidence/06B/PB-03/after/1.json",
+    "docs/evidence/06B/PB-03/after/2.json",
+    "docs/evidence/06B/PB-03/after/3.json",
+    "docs/evidence/06B/PB-03/before/1.json",
+    "docs/evidence/06B/PB-03/before/2.json",
+    "docs/evidence/06B/PB-03/before/3.json",
+    "docs/evidence/06B/PB-03/browser-first.txt",
+    "docs/evidence/06B/PB-03/browser-lock.txt",
+    "docs/evidence/06B/PB-03/dock.txt",
+    "docs/evidence/06B/PB-03/new1.json",
+    "docs/evidence/06B/PB-03/new2.json",
+    "docs/evidence/06B/PB-03/old1.json",
+    "docs/evidence/06B/PB-03/old2.json",
+    "docs/evidence/06B/PB-03/probe-final.json",
+    "docs/evidence/06B/PB-03/probe-first.json",
+    "docs/evidence/06B/PB-03/probe-hand.json",
+    "docs/evidence/06B/PB-03/probe.txt",
+    "docs/evidence/06B/PB-03/unit-first.txt",
+    "docs/evidence/06B/PB-03/unit.txt",
+    "phases/06b-interaction.md",
+    "scripts/test-strategy.mjs",
+    "scripts/test-strategy.test.mjs",
+    "src/animals/ai.ts",
+    "src/audio/farm.ts",
+    "src/core/preview.ts",
+    "src/farm/session.ts",
+    "src/input/input.ts",
+    "src/render/Deck.tsx",
+    "src/render/Lake.tsx",
+    "src/render/chickens.ts",
+    "src/render/fixtures.ts",
+    "src/render/focus.ts",
+    "src/render/handMotion.ts",
+    "src/render/hands.ts",
+    "src/render/structures.ts",
+    "src/ui/App.tsx",
+    "src/world/contact.ts",
+    "src/world/fixtures.ts",
+    "src/world/interaction.ts",
+    "src/world/layout.ts",
+    "src/world/navigation.ts",
+    "src/world/target.ts",
+    "tests/browser/fixtures.spec.ts",
+    "tests/unit/fixtures.test.ts"
+  ],
+  "steps": [
+    "static",
+    "test:strategy",
+    "typecheck",
+    "lint",
+    "vitest",
+    "build",
+    "playwright"
+  ],
+  "fresh": false,
+  "workers": {
+    "functional": 1,
+    "exclusive": 1
+  }
+}
+Static checks passed.
+Test output: E:\Documents\my_project\slow-life-farm\test-results\run-m0GxFo
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run test:strategy
+
+> slow-life-farm@0.0.1 test:strategy
+> node --test scripts/test-strategy.test.mjs
+
+TAP version 13
+# [reuse PASS] a C:\\Users\\longlit\\AppData\\Local\\Temp\\farm-qa-ubRyM9
+# [reuse PASS] b C:\\Users\\longlit\\AppData\\Local\\Temp\\farm-qa-ubRyM9
+# Subtest: T0 only for static files, combined changes take the higher risk
+ok 1 - T0 only for static files, combined changes take the higher risk
+  ---
+  duration_ms: 5.0886
+  ...
+# Subtest: a local fix gets direct tests, view changes also require a browser
+ok 2 - a local fix gets direct tests, view changes also require a browser
+  ---
+  duration_ms: 2.1136
+  ...
+# Subtest: new, directly changed suites are kept, even outside the domain table
+ok 3 - new, directly changed suites are kept, even outside the domain table
+  ---
+  duration_ms: 0.2886
+  ...
+# Subtest: scope adds to the diff, deduplicates and selects downstream journeys
+ok 4 - scope adds to the diff, deduplicates and selects downstream journeys
+  ---
+  duration_ms: 0.3661
+  ...
+# Subtest: T2 covers farm clock via unit, pending save and fishing via smoke
+ok 5 - T2 covers farm clock via unit, pending save and fishing via smoke
+  ---
+  duration_ms: 1.0029
+  ...
+# Subtest: PB-01 targeting follows pose, input, settings, plots and visible focus
+ok 6 - PB-01 targeting follows pose, input, settings, plots and visible focus
+  ---
+  duration_ms: 7.2568
+  ...
+# Subtest: PB-02 contact tests follow the input, presentation and inventory paths
+ok 7 - PB-02 contact tests follow the input, presentation and inventory paths
+  ---
+  duration_ms: 1.8549
+  ...
+# Subtest: PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio
+ok 8 - PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio
+  ---
+  duration_ms: 1.1647
+  ...
+# Subtest: PA-04 rig changes exercise grip, farm actions and the existing rod
+ok 9 - PA-04 rig changes exercise grip, farm actions and the existing rod
+  ---
+  duration_ms: 6.7944
+  ...
+# Subtest: known shared paths and phase closure select their consumers without automatic full testing
+ok 10 - known shared paths and phase closure select their consumers without automatic full testing
+  ---
+  duration_ms: 7.3554
+  ...
+# Subtest: unbounded impact, explicit request, release and high-risk architecture cannot be downgraded
+ok 11 - unbounded impact, explicit request, release and high-risk architecture cannot be downgraded
+  ---
+  duration_ms: 1.3988
+  ...
+# Subtest: invalid intent or missing targets do not silently pass
+ok 12 - invalid intent or missing targets do not silently pass
+  ---
+  duration_ms: 0.7738
+  ...
+# Subtest: module suites and smoke titles still exist on disk
+ok 13 - module suites and smoke titles still exist on disk
+  ---
+  duration_ms: 30.2549
+  ...
+# Subtest: phase and milestone CLI refuse a missing cumulative base
+ok 14 - phase and milestone CLI refuse a missing cumulative base
+  ---
+  duration_ms: 295.2945
+  ...
+# Subtest: reverse imports cross fixtures, cycles, dynamic imports and nested suites
+ok 15 - reverse imports cross fixtures, cycles, dynamic imports and nested suites
+  ---
+  duration_ms: 451.8066
+  ...
+# Subtest: future DOM-only journeys stay covered until mapped
+ok 16 - future DOM-only journeys stay covered until mapped
+  ---
+  duration_ms: 0.5776
+  ...
+# Subtest: resource limits and exclusive journeys
+ok 17 - resource limits and exclusive journeys
+  ---
+  duration_ms: 0.8494
+  ...
+# Subtest: skips, failure, unexpected IDs and incomplete runs do not certify a batch
+ok 18 - skips, failure, unexpected IDs and incomplete runs do not certify a batch
+  ---
+  duration_ms: 0.7421
+  ...
+# Subtest: reuse requires matching inputs, a fresh run invalidates stale green even if interrupted
+ok 19 - reuse requires matching inputs, a fresh run invalidates stale green even if interrupted
+  ---
+  duration_ms: 25.5365
+  ...
+# Subtest: cache ignores invocation IDs but includes test, browser and build environment
+ok 20 - cache ignores invocation IDs but includes test, browser and build environment
+  ---
+  duration_ms: 1.068
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1083.0391
+[exit] 0 1.6s
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run typecheck
+
+> slow-life-farm@0.0.1 typecheck
+> tsc --noEmit
+
+[exit] 0 25.5s
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run lint
+
+> slow-life-farm@0.0.1 lint
+> eslint . --max-warnings 0
+
+[exit] 0 20.3s
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run test -- tests/unit/animals.test.ts tests/unit/camera.test.ts tests/unit/contact.test.ts tests/unit/controls.test.ts tests/unit/expansion.test.ts tests/unit/farm-session.test.ts tests/unit/farm.test.ts tests/unit/fishing.test.ts tests/unit/fixtures.test.ts tests/unit/hands.test.ts tests/unit/input.test.ts tests/unit/inventory.test.ts tests/unit/loop.test.ts tests/unit/movement.test.ts tests/unit/save.test.ts tests/unit/target.test.ts tests/unit/world.test.ts --allowOnly=false --reporter=default --reporter=json --outputFile=E:\Documents\my_project\slow-life-farm\test-results\run-m0GxFo\vitest.json
+
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/animals.test.ts tests/unit/camera.test.ts tests/unit/contact.test.ts tests/unit/controls.test.ts tests/unit/expansion.test.ts tests/unit/farm-session.test.ts tests/unit/farm.test.ts tests/unit/fishing.test.ts tests/unit/fixtures.test.ts tests/unit/hands.test.ts tests/unit/input.test.ts tests/unit/inventory.test.ts tests/unit/loop.test.ts tests/unit/movement.test.ts tests/unit/save.test.ts tests/unit/target.test.ts tests/unit/world.test.ts --allowOnly=false --reporter=default --reporter=json --outputFile=E:\Documents\my_project\slow-life-farm\test-results\run-m0GxFo\vitest.json
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+stdout | tests/unit/fishing.test.ts > G03 FISH-03 wins every species by managing tension in all conditions with equal Assist results
+Skill trials 128 wins, wait range 6.484908891342889 26.98707932602662
+
+ ✓ tests/unit/camera.test.ts (8 tests) 1301ms
+   ✓ P03 immediate look at 60 FPS, including frames without ticks and a spike  318ms
+   ✓ P03 immediate look at 90 FPS, including frames without ticks and a spike  453ms
+stdout | tests/unit/animals.test.ts > moves naturally, seeks both stations, responds to a visitor, shelters and wakes (open=true)
+{
+  open: true,
+  seen: [
+    'food',   'idle',
+    'eat',    'water',
+    'wander', 'drink',
+    'forage', 'look',
+    'rest',   'home',
+    'sleep'
+  ],
+  separation: 0.6312565297078108,
+  meters: [ 214.4563200000473, 180.82427999998075, 225.9360000000081 ]
+}
+
+stdout | tests/unit/contact.test.ts > PB-02 old writes cannot confirm later picks, reload before/after, failure=false
+PB-02 {"pick":{"serial":1,"press":7,"action":"pick","id":"plot-2","slot":4,"start":0,"state":"saved","revision":3},"at":0,"due":0,"reload":4}
+
+stdout | tests/unit/contact.test.ts > PB-02 old writes cannot confirm later picks, reload before/after, failure=true
+PB-02 {"pick":{"serial":1,"press":7,"action":"pick","id":"plot-2","slot":4,"start":0,"state":"failed"},"at":0,"due":0,"reload":0}
+
+ ✓ tests/unit/fishing.test.ts (20 tests) 1479ms
+   ✓ G03 FISH-03 wins every species by managing tension in all conditions with equal Assist results  366ms
+   ✓ G04 FISH-02 serializes catch and choices, keeps records after release and rejects duplicate IDs  639ms
+stdout | tests/unit/fixtures.test.ts > A01 reload uses only persisted open, even mid-slide or on write failure false
+A01 {
+  serial: 1,
+  press: 0,
+  action: 'care',
+  id: 'gate',
+  slot: 0,
+  start: 0,
+  state: 'saved',
+  revision: 2
+}
+
+stdout | tests/unit/fixtures.test.ts > A01 reload uses only persisted open, even mid-slide or on write failure true
+A01 {
+  serial: 1,
+  press: 0,
+  action: 'care',
+  id: 'gate',
+  slot: 0,
+  start: 0,
+  state: 'failed'
+}
+
+stdout | tests/unit/animals.test.ts > moves naturally, seeks both stations, responds to a visitor, shelters and wakes (open=false)
+{
+  open: false,
+  seen: [
+    'food',   'idle',
+    'eat',    'water',
+    'wander', 'drink',
+    'forage', 'look',
+    'home',   'sleep',
+    'rest'
+  ],
+  separation: 0.6310332796339385,
+  meters: [ 187.48704000002417, 170.59223999998196, 194.70000000000692 ]
+}
+
+ ✓ tests/unit/animals.test.ts (18 tests) 2494ms
+   ✓ moves naturally, seeks both stations, responds to a visitor, shelters and wakes (open=true)  1447ms
+   ✓ moves naturally, seeks both stations, responds to a visitor, shelters and wakes (open=false)  781ms
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 12 Hz
+PB-02 marker { hz: 12, slot: 1, visual: 6, sound: 6 }
+PB-02 marker { hz: 12, slot: 3, visual: 4, sound: 4 }
+
+ ✓ tests/unit/fixtures.test.ts (21 tests) 1244ms
+   ✓ F11 locked glass door shares LOS and movement, disappears after unlock, touch true  415ms
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 30 Hz
+PB-02 marker { hz: 30, slot: 1, visual: 15, sound: 15 }
+PB-02 marker { hz: 30, slot: 3, visual: 9, sound: 9 }
+
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 60 Hz
+PB-02 marker { hz: 60, slot: 1, visual: 30, sound: 30 }
+PB-02 marker { hz: 60, slot: 3, visual: 17, sound: 17 }
+
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 90 Hz
+PB-02 marker { hz: 90, slot: 1, visual: 45, sound: 45 }
+PB-02 marker { hz: 90, slot: 3, visual: 26, sound: 26 }
+
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 144 Hz
+PB-02 marker { hz: 144, slot: 1, visual: 72, sound: 72 }
+PB-02 marker { hz: 144, slot: 3, visual: 41, sound: 41 }
+
+ ✓ tests/unit/contact.test.ts (23 tests) 3373ms
+   ✓ PB-02 active contact at 144 Hz is independent of farm speed and pause  337ms
+   ✓ PB-02 stroke and flow markers within a display frame at 12 Hz  820ms
+   ✓ PB-02 stroke and flow markers within a display frame at 30 Hz  609ms
+   ✓ PB-02 stroke and flow markers within a display frame at 90 Hz  432ms
+stdout | tests/unit/world.test.ts > walking from the porch > Nhà gỗ in less than a minute
+Nhà gỗ 2.26 s
+PA-01 Nhà gỗ 2.47 s
+
+stdout | tests/unit/world.test.ts > walking from the porch > Bến câu in less than a minute
+Bến câu 6.42 s
+PA-01 Bến câu 6.62 s
+
+stdout | tests/unit/world.test.ts > walking from the porch > Vườn rau in less than a minute
+Vườn rau 9.06 s
+PA-01 Vườn rau 9.33 s
+
+stdout | tests/unit/world.test.ts > walking from the porch > Nhà kính in less than a minute
+Nhà kính 14.34 s
+PA-01 Nhà kính 14.62 s
+
+stdout | tests/unit/world.test.ts > walking from the porch > Sân gà in less than a minute
+Sân gà 16.64 s
+PA-01 Sân gà 16.90 s
+
+stdout | tests/unit/world.test.ts > walking from the porch > Kho dụng cụ in less than a minute
+Kho dụng cụ 12.11 s
+PA-01 Kho dụng cụ 12.37 s
+
+stdout | tests/unit/world.test.ts > walking from the porch > Quầy ven đường in less than a minute
+Quầy ven đường 6.19 s
+PA-01 Quầy ven đường 6.47 s
+
+stdout | tests/unit/world.test.ts > walking from the porch > Đồng cỏ in less than a minute
+Đồng cỏ 19.76 s
+PA-01 Đồng cỏ 19.98 s
+
+stdout | tests/unit/world.test.ts > walking from the porch > Ghế ven hồ in less than a minute
+Ghế ven hồ 38.34 s
+PA-01 Ghế ven hồ 38.57 s
+
+stdout | tests/unit/movement.test.ts > P01–04 repeats the same 10 s timeline, including contact ticks, at 30/60/90/144 FPS
+600 ticks {
+  x: 1.310963953563982,
+  z: -4.954353837148808,
+  yaw: -6.283185307179586,
+  pitch: -0.165,
+  surface: {
+    material: 'soil',
+    support: 'path',
+    height: 0,
+    ceiling: Infinity,
+    wet: false,
+    normal: { x: 0, y: 1, z: 0 }
+  },
+  grounded: true,
+  lift: 0,
+  velocity: 0,
+  landing: 0,
+  vx: 0,
+  vz: 0,
+  distance: 19.606978013093315,
+  step: null,
+  stride: 0.8170562616904048,
+  nextFoot: 'right'
+} 17
+
+ ✓ tests/unit/expansion.test.ts (22 tests) 5343ms
+   ✓ routes all 16 through care, pasture, rain and sleep without leaving their zones  4276ms
+stdout | tests/unit/farm-session.test.ts > switches from rain to night without jumping the farm clock or replaying a pet after reload
+rain day 88 [
+  [ 'rest', 23.43, 10.86 ],
+  [ 'rest', 25.03, 12.4 ],
+  [ 'rest', 26.6, 10.95 ]
+]
+normal night 100 [
+  [ 'sleep', 23.43, 10.86 ],
+  [ 'sleep', 25.03, 12.4 ],
+  [ 'sleep', 26.6, 10.95 ]
+]
+normal day 148 [
+  [ 'wander', 25.67, 6.42 ],
+  [ 'forage', 24.59, 7.02 ],
+  [ 'wander', 23.86, 6.46 ]
+]
+
+ ✓ tests/unit/movement.test.ts (15 tests) 569ms
+   ✓ P01–04 repeats the same 10 s timeline, including contact ticks, at 30/60/90/144 FPS  360ms
+ ✓ tests/unit/world.test.ts (18 tests) 1071ms
+     ✓ keeps the player on land or deck and within the four world edges  368ms
+ ✓ tests/unit/farm-session.test.ts (8 tests) 844ms
+   ✓ switches from rain to night without jumping the farm clock or replaying a pet after reload  300ms
+ ✓ tests/unit/target.test.ts (21 tests) 302ms
+ ✓ tests/unit/farm.test.ts (17 tests) 653ms
+ ✓ tests/unit/input.test.ts (3 tests) 33ms
+ ✓ tests/unit/loop.test.ts (5 tests) 34ms
+ ✓ tests/unit/save.test.ts (8 tests) 22ms
+ ✓ tests/unit/controls.test.ts (13 tests) 93ms
+ ✓ tests/unit/inventory.test.ts (9 tests) 213ms
+ ✓ tests/unit/hands.test.ts (24 tests) 9350ms
+     ✓ fits every variety inside all eight pockets, including the lower end of a fade  614ms
+     ✓ takes only successful yields and observes active time across pause, swap and failed pick  1184ms
+     ✓ six sockets clear the reticle and keep a single implement at 65°  367ms
+     ✓ six sockets clear the reticle and keep a single implement at 70°  372ms
+     ✓ six sockets clear the reticle and keep a single implement at 90°  604ms
+     ✓ low idle, carry by the side, then a single action and recovery  1190ms
+     ✓ keeps a diagonal grip clear during release and close to slot index 5 at 120 Hz  453ms
+     ✓ plants the hoe edge first with both grips locked at 120 Hz  317ms
+     ✓ plants the hoe edge first with both grips locked at 144 Hz  345ms
+     ✓ anchors a gravity-fed stream to the rose through a camera turn at 144 Hz  314ms
+     ✓ shares one rod and follows the reel from below at 65°  646ms
+     ✓ shares one rod and follows the reel from below at 70°  502ms
+     ✓ shares one rod and follows the reel from below at 90°  330ms
+
+ Test Files  17 passed (17)
+      Tests  253 passed (253)
+   Start at  12:56:19
+   Duration  14.26s (transform 11.51s, setup 0ms, import 22.04s, tests 28.42s, environment 12ms)
+
+JSON report written to E:/Documents/my_project/slow-life-farm/test-results/run-m0GxFo/vitest.json
+[exit] 0 17s
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run build
+
+> slow-life-farm@0.0.1 build
+> vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 95 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.55 kB │ gzip:   0.34 kB
+dist/assets/index-C_GJiYPv.css     16.19 kB │ gzip:   4.69 kB
+dist/assets/index-Dy6q5vmL.js     340.20 kB │ gzip: 113.13 kB
+dist/assets/Lake-lU9hFVit.js    1,028.00 kB │ gzip: 286.36 kB
+
+npm.cmd : [plugin builtin:vite-reporter]
+At line:2 char:1
++ npm.cmd run test:changed -- --task sub-phase --scope world,movement,a ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking:
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.39s
+[exit] 0 5s
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\playwright.config.ts --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --list --project=chromium --grep (^| )(animals\.spec\.ts |camera\.spec\.ts |contact\.spec\.ts |controls\.spec\.ts |depth\.spec\.ts |farm\.spec\.ts |fishing\.spec\.ts |fixtures\.spec\.ts |hands\.spec\.ts |inventory\.spec\.ts |loading\.spec\.ts |movement\.spec\.ts |scene\.spec\.ts |target\.spec\.ts )
+Listing tests:
+  [chromium] › animals.spec.ts:13:3 › coop › garden migration, joystick, gate, nap and waking up
+  [chromium] › animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload
+  [chromium] › animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload
+  [chromium] › camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload
+  [chromium] › camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload
+  [chromium] › contact.spec.ts:11:3 › mouse › PB-02 harvest without audio or vibration, transaction outcome and reload
+  [chromium] › contact.spec.ts:11:3 › touch › PB-02 harvest without audio or vibration, transaction outcome and reload
+  [chromium] › controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look
+  [chromium] › controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload
+  [chromium] › controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use
+  [chromium] › controls.spec.ts:151:3 › PA-03 hybrid › run, stick, swipe, independent capture loss, swap, jump and rotate
+  [chromium] › depth.spec.ts:68:1 › full garden and greenhouse valve
+  [chromium] › depth.spec.ts:119:1 › full meadow with three herds
+  [chromium] › depth.spec.ts:160:1 › duck eggs and yard at capacity
+  [chromium] › depth.spec.ts:195:1 › buy land, greenhouse, barn, livestock and a new seed, reload
+  [chromium] › depth.spec.ts:240:5 › mouse › care, interrupt and hold a basket, reload the product
+  [chromium] › depth.spec.ts:240:5 › touch › care, interrupt and hold a basket, reload the product
+  [chromium] › depth.spec.ts:305:1 › walk the four stages in a mixed field, select every seed on touch
+  [chromium] › farm.spec.ts:65:3 › farm desktop › garden overview with all twelve beds at maturity
+  [chromium] › farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload
+  [chromium] › farm.spec.ts:152:3 › farm desktop › rejects corrupt farm data without overwriting the old snapshot
+  [chromium] › farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward
+  [chromium] › farm.spec.ts:181:3 › farm desktop › full inventory preserves the plant, then explicit removal clears it
+  [chromium] › farm.spec.ts:205:5 › farm desktop › stage seeded
+  [chromium] › farm.spec.ts:205:5 › farm desktop › stage sprout
+  [chromium] › farm.spec.ts:205:5 › farm desktop › stage growing
+  [chromium] › farm.spec.ts:223:3 › farm touch › touch tools and continuous watering over adjacent plots
+  [chromium] › farm.spec.ts:258:3 › live farm › touch lettuce from bare ground through all stages with the active 4x clock
+  [chromium] › fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision
+  [chromium] › fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision
+  [chromium] › fishing.spec.ts:191:1 › FISH-05 full bag retains the pending reward until explicit release
+  [chromium] › fishing.spec.ts:209:1 › G02 locked movement, line break and slack escape at the dock
+  [chromium] › fishing.spec.ts:259:1 › G06 switch, cancel, pause via journal, timeout and reload while casting
+  [chromium] › fixtures.spec.ts:7:3 › mouse › PB-03 F11 locked greenhouse explains the shop and blocks passage
+  [chromium] › fixtures.spec.ts:34:3 › mouse › PB-03 H01–06 H12–14 cabin, rest, rotate and place
+  [chromium] › fixtures.spec.ts:7:3 › touch › PB-03 F11 locked greenhouse explains the shop and blocks passage
+  [chromium] › fixtures.spec.ts:34:3 › touch › PB-03 H01–06 H12–14 cabin, rest, rotate and place
+  [chromium] › hands.spec.ts:17:5 › keyboard › PA-04 two arms, six slots, FOV, look, jump and reset
+  [chromium] › hands.spec.ts:17:5 › touch › PA-04 two arms, six slots, FOV, look, jump and reset
+  [chromium] › hands.spec.ts:108:3 › harvest basket › PA-04 a harvest survives a tool swap and leaves only inventory in the save
+  [chromium] › inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload
+  [chromium] › inventory.spec.ts:36:5 › 667x375 › LIFE-01 sell each product, buy once, transfer, equip and reload
+  [chromium] › inventory.spec.ts:125:1 › LIFE-02 zero coins, claim once and reject full storage
+  [chromium] › inventory.spec.ts:145:1 › SAVE-01 deposit while pending, reload and keep one fish
+  [chromium] › inventory.spec.ts:168:1 › SAVE-02 corrupted current preserved, exported and explicitly repaired from previous
+  [chromium] › inventory.spec.ts:195:1 › SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport
+  [chromium] › inventory.spec.ts:250:1 › SAVE-05 Web Locks blocks a second writer until the first closes
+  [chromium] › inventory.spec.ts:276:1 › SAVE-05 no Web Locks, stale revision cannot overwrite another client
+  [chromium] › loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD
+  [chromium] › movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement
+  [chromium] › movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement
+  [chromium] › scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 390x844 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 844x390 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 667x375 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 1024x768 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:24:5 › 1920x1080 › renders WebGL2 without overflow
+  [chromium] › scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload
+  [chromium] › scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both
+  [chromium] › scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel
+  [chromium] › scene.spec.ts:151:3 › touch action › select tool, aim, move and act with three pointers
+  [chromium] › scene.spec.ts:180:1 › missing WebGL2 gives an actionable fallback
+  [chromium] › scene.spec.ts:192:1 › context loss stops the scene and allows a clean reload
+  [chromium] › scene.spec.ts:203:1 › invalid local settings are preserved with session-only fallback
+  [chromium] › scene.spec.ts:212:1 › fullscreen toggles and visibility loss pauses the scene
+  [chromium] › target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss
+  [chromium] › target.spec.ts:75:3 › mouse › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away
+  [chromium] › target.spec.ts:10:3 › touch › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss
+  [chromium] › target.spec.ts:75:3 › touch › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away
+Total: 69 tests in 14 files
+[exit] 0 4s
+Selected: 69 including 7 exclusive
+E:\Documents\my_project\slow-life-farm\test-results\run-m0GxFo\chromium-functional 62 tests, workers: 1
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\playwright.config.ts --output E:\Documents\my_project\slow-life-farm\test-results\run-m0GxFo\chromium-functional\artifacts --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --test-list E:\Documents\my_project\slow-life-farm\test-results\run-m0GxFo\chromium-functional\selected.txt
+[WebServer] (node:33644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 62 tests using 1 worker
+
+(node:56236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium garden migration, joystick, gate, nap and waking up
+[active] garden migration, joystick, gate, nap and waking up 12s
+[running] playwright 30s
+[active] garden migration, joystick, gate, nap and waking up 28s
+[active] garden migration, joystick, gate, nap and waking up 43s
+[running] playwright 60.1s
+[active] garden migration, joystick, gate, nap and waking up 58s
+[active] garden migration, joystick, gate, nap and waking up 73s
+[running] playwright 90.1s
+[active] garden migration, joystick, gate, nap and waking up 88s
+  ok  1 [chromium] › ..\..\..\tests\browser\animals.spec.ts:13:3 › coop › garden migration, joystick, gate, nap and waking up (1.6m)
+[start] chromium PA-02 camera rest, projection, motion controls and reload
+[active] PA-02 camera rest, projection, motion controls and reload 8s
+[running] playwright 120.1s
+  ok  2 [chromium] › ..\..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (17.5s)
+[start] chromium PA-02 camera rest, projection, motion controls and reload
+[active] PA-02 camera rest, projection, motion controls and reload 6s
+  ok  3 [chromium] › ..\..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (9.2s)
+[start] chromium PB-02 harvest without audio or vibration, transaction outcome and reload
+[active] PB-02 harvest without audio or vibration, transaction outcome and reload 12s
+[running] playwright 150.3s
+  x   4 [chromium] › ..\..\..\tests\browser\contact.spec.ts:11:3 › mouse › PB-02 harvest without audio or vibration, transaction outcome and reload (25.1s)
+(node:53776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium PB-02 harvest without audio or vibration, transaction outcome and reload
+[active] PB-02 harvest without audio or vibration, transaction outcome and reload 14s
+PB-02 { touch: true, revision: 6, reload: 6, count: 2 }
+  ok  5 [chromium] › ..\..\..\tests\browser\contact.spec.ts:11:3 › touch › PB-02 harvest without audio or vibration, transaction outcome and reload (20.2s)
+[start] chromium PA-03 desktop movement tap and sprint during captured mouse look
+[running] playwright 180.3s
+  ok  6 [chromium] › ..\..\..\tests\browser\controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look (6.7s)
+[start] chromium PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload
+[active] PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload 1s
+  ok  7 [chromium] › ..\..\..\tests\browser\controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload (13.9s)
+[start] chromium toggle watering starts once and stops without another use
+[active] toggle watering starts once and stops without another use 2s
+[running] playwright 210.3s
+  ok  8 [chromium] › ..\..\..\tests\browser\controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use (16.0s)
+[start] chromium run, stick, swipe, independent capture loss, swap, jump and rotate
+[active] run, stick, swipe, independent capture loss, swap, jump and rotate 1s
+  ok  9 [chromium] › ..\..\..\tests\browser\controls.spec.ts:151:3 › PA-03 hybrid › run, stick, swipe, independent capture loss, swap, jump and rotate (8.2s)
+[start] chromium duck eggs and yard at capacity
+[active] duck eggs and yard at capacity 8s
+[running] playwright 240.3s
+[active] duck eggs and yard at capacity 23s
+[exit] 1 261.1s
+Failed: 1

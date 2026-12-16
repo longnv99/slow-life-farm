@@ -1,0 +1,24 @@
+﻿../../node_modules/.bin/playwright.cmd : [WebServer] (node:53204) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:5 char:1
++ ../../node_modules/.bin/playwright.cmd test --config=compare.config.t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:55988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+gate [ 'http://127.0.0.1:4173/assets/Lake-DzMYcON5.js' ]
+  ok 1 [chromium] › compare.spec.ts:5:3 › gate (25.2s)
+glass [ 'http://127.0.0.1:4173/assets/Lake-DzMYcON5.js' ]
+  ok 2 [chromium] › compare.spec.ts:5:3 › glass (18.9s)
+entrance [ 'http://127.0.0.1:4173/assets/Lake-DzMYcON5.js' ]
+  ok 3 [chromium] › compare.spec.ts:5:3 › entrance (8.7s)
+
+  3 passed (55.5s)

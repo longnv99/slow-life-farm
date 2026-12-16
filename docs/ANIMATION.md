@@ -1,5 +1,7 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+**Mẫu PB-03**. [Cánh và ray](../src/world/fixtures.ts) dùng nội suy 3t² − 2t³ theo giây active. Cổng 0,50 s, cửa nhà 0,72 s trên cung 90°, cửa sổ 0,52 s trên ray 1,64 m và ngăn kéo 0,44 s trên ray 0,56 m. [Mesh](../src/render/fixtures.ts) bám trực tiếp hộp đang di chuyển. Phát tiếng chốt hoặc trượt khi bắt đầu và tiếng gỗ khi tới chặn. Cử chỉ với tay giới hạn theo vai, không đổi tầm ngắm. Chuyển mắt khi nghỉ trong 0,46 s, Giảm rung chuyển trực tiếp. [Kiểm chứng](evidence/06B/PB-03/README.md) tách thời điểm phát lệnh khỏi độ trễ loa và cảm giác chạm thực tế.
+
 **Mốc PA-04**. [Hai tay](../src/render/hands.ts) dùng chung [chuyển động](../src/render/handMotion.ts) cho cả hai nguồn input. [Tackle](../src/render/tackle.ts) cung cấp một cần, dây, phao và hạt nước. [Garden](../src/render/garden.ts) giữ hiệu ứng tại ô trong 0,8 s. Cuốc và bình nằm trong tay, chỉ có một mẫu mỗi dụng cụ. [Gà](../src/render/chickens.ts) và [đàn](../src/render/livestock.ts) giữ khớp và nhịp cũ.
 
 ### Bổ sung PB-02 · 16/12/2026

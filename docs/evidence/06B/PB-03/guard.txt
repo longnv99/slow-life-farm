@@ -1,0 +1,41 @@
+﻿
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/contact.test.ts -t old writes
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+ ❯ tests/unit/contact.test.ts (23 tests | 1 failed | 21 skipped) 67ms
+   × PB-02 old writes cannot confirm later picks, reload before/after, failure=true 30ms
+npm.cmd :
+At line:4 char:1
++ npm.cmd test -- tests/unit/contact.test.ts -t 'old writes' *> test-re ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/contact.test.ts > PB-02 old writes cannot confirm later picks, reload before/after, failure=true
+AssertionError: expected '' to contain 'Chưa lưu được túi đồ'
+
+- Expected
++ Received
+
+- Chưa lưu được túi đồ
+
+ ❯ tests/unit/contact.test.ts:195:32
+    193|     // Rebinding input on a status change also interrupts local fixtur…
+    194|     i.interrupt(eye)
+    195|     expect(i.hud(eye).message).toContain('Chưa lưu được túi đồ')
+       |                                ^
+    196|     expect((await s.snapshot()).data.inventory.lettuce).toBe(4)
+    197|     expect(s.status).toBe('error')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 21 skipped (23)
+   Start at  13:01:32
+   Duration  3.29s (transform 1.20s, setup 0ms, import 2.55s, tests 67ms, environment 0ms)

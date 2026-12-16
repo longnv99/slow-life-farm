@@ -49,7 +49,7 @@ function Lantern({ id, interaction }: { id: string; interaction: Interaction }) 
     const lit = !interaction.unlit.has(id)
     if (material.current) material.current.emissiveIntensity = lit ? 1.6 : 0
     if (light.current) light.current.intensity = lit ? 2.4 : 0
-  }, -1)
+  })
   return (
     <group position={[x, h - 0.56, z]}>
       <pointLight ref={light} position-y={0.22} color="#ffb057" distance={2.3} intensity={2.4} />

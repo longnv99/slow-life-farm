@@ -1,0 +1,45 @@
+﻿
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/fixtures.test.ts
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+ ❯ tests/unit/fixtures.test.ts (21 tests | 2 failed) 776ms
+   × F11 locked glass door shares LOS and movement, disappears after unlock, touch true 54ms
+   × F11 locked glass door shares LOS and movement, disappears after unlock, touch false 15ms
+npm.cmd :
+At line:2 char:34
++ ... fullFarm.ts; npm.cmd test -- tests/unit/fixtures.test.ts 2>&1 | Tee-O ...
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/fixtures.test.ts > F11 locked glass door shares LOS and movement, disappears after unlock, touch true
+ FAIL  tests/unit/fixtures.test.ts > F11 locked glass door shares LOS and movement, disappears after unlock, touch
+false
+AssertionError: expected [ …(3) ] to have a length of 16 but got 3
+
+- Expected
++ Received
+
+- 16
++ 3
+
+ ❯ tests/unit/fixtures.test.ts:120:56
+    118|   expect(i.target).toBeUndefined()
+    119|   expect(travel(p, 0, 3, s.obstacles).z).toBeCloseTo(11.5)
+    120|   expect(s.targets().filter(b => b.kind === 'animal')).toHaveLength(16)
+       |                                                        ^
+    121| })
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed (21)
+   Start at  12:40:01
+   Duration  4.22s (transform 879ms, setup 0ms, import 2.14s, tests 776ms, environment 1ms)

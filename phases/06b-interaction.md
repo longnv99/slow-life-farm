@@ -1,8 +1,8 @@
 # Phase 06B · World Interaction & Physical Simulation
 
 **Mục tiêu** — Chọn được vật có chủ ý, thấy và nghe đúng điểm chạm, hủy an toàn.
-**Phụ thuộc** — [06A](06a-player.md) đạt cả pose logic, bề mặt, tay và ngắt lệnh. Theo [D67 và D69](../docs/DECISIONS.md), chủ dự án cho phép PB-01 và PB-02 trên PA-01–04 khi 06A PARTIAL. Giữ mọi gate và ngưỡng. Dừng trước PB-03.
-**Hiện trạng** — [Interaction](../src/world/interaction.ts) đã nối [PB-01](../docs/evidence/06B/PB-01/README.md), dùng một đích cho HUD, viền và lệnh. Giữ cửa kính khóa, đèn, tưới liên tục, khóa ID khi thu và nhánh câu. [FarmSession](../src/farm/session.ts) quản lý snapshot, túi đã ghi và [phản hồi PB-02](../docs/evidence/06B/PB-02/README.md) theo từng lần áp dụng. Nhà có hộp tĩnh và ghi chú.
+**Phụ thuộc** — [06A](06a-player.md) đạt cả pose logic, bề mặt, tay và ngắt lệnh. Theo [D67 và D69](../docs/DECISIONS.md), chủ dự án cho phép PB-01–03 trên PA-01–04 khi 06A PARTIAL. Giữ mọi gate và ngưỡng. Dừng trước PB-04.
+**Hiện trạng** — [Interaction](../src/world/interaction.ts) đã nối [PB-01](../docs/evidence/06B/PB-01/README.md), dùng một đích cho HUD, viền và lệnh. Giữ cửa kính khóa, đèn, tưới liên tục, khóa ID khi thu và nhánh câu. [FarmSession](../src/farm/session.ts) quản lý snapshot, túi đã ghi và [phản hồi PB-02](../docs/evidence/06B/PB-02/README.md) theo từng lần áp dụng. [PB-03](../docs/evidence/06B/PB-03/README.md) nối cổng trượt, khóa kính và các mẫu nhà theo [proxy chung](../src/world/fixtures.ts). Chưa lưu nhà.
 
 ## Phạm vi, cách triển khai và nghiệm thu
 
@@ -30,4 +30,4 @@ Theo [WORLD_INTERACTION](../docs/WORLD_INTERACTION.md) và [ma trận ID](../doc
 
 ## Prompt Codex
 
-Đọc AGENTS.md, docs/PROGRESS.md, phases/06b-interaction.md và nhóm ID liên quan. Xác minh 06A và ngoại lệ D67 và D69 chỉ áp dụng cho PB-01 và PB-02, chỉ làm lát PB được giao, kiểm chuỗi từ input tới commit, ghi AC, regression và chi phí. Dừng trước 07.
+Đọc AGENTS.md, docs/PROGRESS.md, phases/06b-interaction.md và nhóm ID liên quan. Xác minh 06A và ngoại lệ D67 và D69 chỉ áp dụng cho PB-01–03, chỉ làm lát PB được giao, kiểm chuỗi từ input tới commit, ghi AC, regression và chi phí. Dừng trước 07.

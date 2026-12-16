@@ -1,5 +1,11 @@
 import { resident, type Species } from '../animals/config'
 const sounds = {
+  latch: [1750, .085, .23, 1],
+  slide: [690, .24, .12, 2],
+  wood: [410, .145, .37, 1],
+  cloth: [1200, .29, .095, 2],
+  click: [3200, .048, .17, 1],
+  lift: [850, .16, .15, 1],
   equip: [1500, 0.045, 0.065, 1],
   Casting: [3400, 0.31, 0.115, 3],
   Waiting: [1080, 0.26, 0.21, 5],
@@ -71,7 +77,7 @@ export class FarmAudio {
     else if (id.startsWith('nest')) this.play('pick')
     else if (id === 'pond' || id.endsWith('-water')) this.play('water')
     else if (id === 'grain' || id.endsWith('-food')) this.play('sow')
-    else this.play(id === 'gate' ? 'till' : 'remove')
+    else this.play(id === 'gate' ? 'slide' : 'remove')
   }
 
   voice(k: Species, level: number, pan: number) {
