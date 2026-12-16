@@ -1,0 +1,18 @@
+import { defineConfig } from '@playwright/test'
+import base from '../../playwright.config'
+import { fileURLToPath } from 'node:url'
+
+const clips = process.env.STAGE === 'clip'
+export default defineConfig({
+  ...base,
+  testDir: clips ? '../../tests/browser' : '.',
+  testMatch: clips ? 'cooking.spec.ts' : 'room.ts',
+  projects: [{ name: 'chromium' }],
+  use: { ...base.use, video: clips ? 'on' : 'off' },
+  webServer: {
+    ...base.webServer as {command:string},
+    cwd: fileURLToPath(new URL(process.env.STAGE === 'before' ? './base/' : '../../',import.meta.url)),
+  },
+  workers:1,
+  timeout: clips ? base.timeout : 120000,
+})

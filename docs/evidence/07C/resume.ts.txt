@@ -1,0 +1,49 @@
+import { expect,test } from '@playwright/test'
+import { controls, open, snapshot, trackScene, walk } from '../../tests/browser/support'
+import { createFarm } from '../../src/farm/farm'
+test('kitchen07c-1217 H10 resume input probe', async ({page}) => {
+  const f = createFarm()
+  f.inventory.carp = 1
+  f.journal.carp = { count:2, kept:2, consumed:0, sold:1, cm:35,kg:1 }
+  await trackScene(page)
+  const errors = await open(page,f)
+  const aim = controls(page,false)
+  await aim(0,2.15,1.25)
+  await page.keyboard.press('e')
+  await page.waitForTimeout(900)
+  await aim()
+  await walk(page,'s',4.86)
+  await walk(page,'a',-1.96)
+  await aim(-3.4,6,.96)
+  await expect(page.locator('.feedback')).toContainText('Bàn bếp')
+  const read = () => page.evaluate(() => (window as Window & {draws:number}).draws)
+  await page.keyboard.press('e')
+  for (const sync of [false,true,false,true,false,true]) {
+    await page.getByRole('button',{name:'Cá nướng',exact:true}).click()
+    await page.getByRole('button',{name:'Nấu món này'}).click()
+    await expect(page.locator('.meal-hud')).toContainText('Nướng cá')
+    await page.waitForTimeout(550)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toContainText('Tạm dừng')
+    const paused = await read()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('.meal-hud')).toHaveCount(0)
+    if (sync) {
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      await page.evaluate(async () => {
+        const scene = window as Window & {draws:number}
+        const before = scene.draws
+        while (scene.draws === before) await new Promise(requestAnimationFrame)
+      })
+    }
+    const presses = await read()
+    await page.keyboard.press('e')
+    await page.waitForTimeout(300)
+    const picker = await page.getByRole('dialog',{name:'Bếp nhà'}).isVisible()
+    console.log(JSON.stringify({sync,paused,presses,picker}))
+    if (sync) expect(picker).toBe(true)
+    if (!picker) await page.keyboard.press('e')
+  }
+  expect((await snapshot(page))!.data.inventory).toEqual(f.inventory)
+  expect(errors).toEqual([])
+})

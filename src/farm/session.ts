@@ -15,6 +15,10 @@ import type { Pose } from '../world/navigation'
 import { Contacts, type Intent } from '../world/contact'
 import { bodies, type Body } from '../world/layout'
 import { Fixtures } from '../world/fixtures'
+import { prepare, type Serving, type MealOrder } from './cooking'
+import { meals } from './homestead'
+
+type Panel = 'shop' | 'storage' | 'kitchen'
 
 export type Effect = {
   id: string
@@ -44,12 +48,12 @@ export class FarmSession {
   private writing: Promise<void> | undefined
   private loaded = false
   private trading = false
-  private openPanel: (panel: 'shop' | 'storage') => void
+  private openPanel: (panel: Panel) => void
   private lastSaved = 0
   private committed = this.farm
   private notify: () => void
 
-  constructor(notify: () => void, openPanel: (panel: 'shop' | 'storage') => void = () => {}) {
+  constructor(notify: () => void, openPanel: (panel: Panel) => void = () => {}) {
     this.openPanel = openPanel
     this.notify = notify
   }
@@ -277,13 +281,64 @@ export class FarmSession {
     return this.apply(intent, result, effect)
   }
 
-  visit(panel: 'shop' | 'storage') {
+  visit(panel: Panel) {
     if (this.status === 'ready' && !this.fishing.locked) this.openPanel(panel)
+  }
+
+  serving?: Serving
+
+  startMeal(preview: Farm, order: MealOrder) {
+    const fromDish = this.serving?.phase === 'served' && this.serving.order.kind === 'cook' &&
+      order.kind === 'enjoy' && this.serving.order.id === order.id
+    if (!this.writable || this.inventoryPending || preview !== this.farm || (this.serving && !fromDish) ||
+        !prepare(preview, order).ok) return false
+    this.serving = { order: { ...order }, fromDish, elapsed: 0, phase: 'active',
+      duration: order.kind === 'cook' ? meals[order.id].seconds : 2.4 }
+    this.notify()
+    return true
+  }
+
+  cancelMeal() {
+    if (this.serving && this.serving.phase !== 'saving') {
+      delete this.serving
+      this.notify()
+    }
+  }
+
+  // Interaction checks aim and cancellation before advancing even the last active tick.
+  tickMeal(seconds: number) {
+    const current = this.serving
+    if (!current || current.phase === 'saving') return ''
+    if (!this.writable) {
+      this.cancelMeal()
+      return 'Đã dừng'
+    }
+    current.elapsed += seconds
+    if (current.phase === 'served') {
+      if (current.elapsed >= 2.8) this.cancelMeal()
+      return ''
+    }
+    if (current.elapsed + 1e-8 < current.duration) return ''
+    const result = prepare(this.farm, current.order)
+    if (!result.ok) {
+      this.cancelMeal()
+      return result.message
+    }
+    current.phase = 'saving'
+    void this.commitExchange(this.farm, result).then(() => {
+      if (this.status !== 'ready') delete this.serving
+      else {
+        current.phase = 'served'
+        current.elapsed = 0
+      }
+      this.notify()
+    })
+    return ''
   }
 
   // The order references the exact preview. A second submit cannot reuse it.
   async exchange(preview: Farm, order: Order | Purchase | 'relief') {
-    if (this.status !== 'ready' || this.trading || this.savingCatch || this.farm !== preview)
+    if (this.status !== 'ready' || this.trading || this.savingCatch || this.serving || this.farm !== preview)
       return 'Giao dịch đã thay đổi'
     if (this.fishing.locked && (!preview.pendingCatch || order === 'relief' || order.kind !== 'deposit'))
       return 'Hãy thu cần trước'
@@ -294,6 +349,10 @@ export class FarmSession {
           ? purchase(this.positions(), order.id)
           : trade(preview, order)
     if (!result.ok) return result.message
+    return this.commitExchange(preview, result)
+  }
+
+  private async commitExchange(preview: Farm, result: Extract<Result, { ok: true }>) {
     this.trading = true
     this.farm = result.farm
     for (let i = this.agents.length; i < this.farm.herd.animals.length; i++)
@@ -330,7 +389,7 @@ export class FarmSession {
   }
 
   async manualSave() {
-    if (this.status !== 'ready') return false
+    if (this.status !== 'ready' || this.trading) return false
     this.dirty = true
     await this.flush()
     return this.status === 'ready'

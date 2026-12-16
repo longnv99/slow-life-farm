@@ -21,6 +21,7 @@ import type { Input } from '../input/input'
 import { land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
 import { furniture } from './fixtures'
+import { kitchen } from './kitchen'
 import { focusMark } from './focus'
 import { deck, Deck } from './Deck'
 import { createShore } from './shore'
@@ -111,6 +112,8 @@ function View(props: Props) {
   const rig = useMemo(hands, [])
   const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(furniture, [])
+  const stove = useMemo(kitchen, [])
+  useEffect(() => () => dispose(stove.group), [stove])
   useEffect(() => () => dispose(cabin.group), [cabin])
   const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())
@@ -228,7 +231,8 @@ function View(props: Props) {
     session.fixtures.view(eye, steady)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
-    const grip = cabin.update(session.fixtures, camera, steady)
+    const mealGrip = stove.update(paused ? undefined : session.serving, camera, steady, sound)
+    const grip = mealGrip ?? cabin.update(session.fixtures, camera, steady)
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)
       if (camera.fov !== eye.fov || camera.near !== near) {
@@ -287,10 +291,10 @@ function View(props: Props) {
     if (!paused) {
       rhythm(care, session.time, sound)
       presentContacts(session.contacts, session.time, sound, input.touchAim && !steady ? haptic : undefined)
-      if (!session.fixtures.drink) sound.stopServing()
+      if (!session.fixtures.drink && !session.serving) sound.stopServing()
       session.careSound = undefined
     }
-    const body = paused ? undefined : interaction.target
+    const body = paused || session.serving ? undefined : interaction.target
     const id = paused ? '' : interaction.aimId
     hudTime.current -= dt
     if (id !== input.aimId || hudTime.current <= 0) {
@@ -358,6 +362,7 @@ function View(props: Props) {
         <primitive object={beds.group} />
         <primitive object={flock.group} />
         <primitive object={cabin.group} />
+        <primitive object={stove.group} />
         <Deck interaction={interaction} />
       </group>
       <primitive object={highlight.group} />

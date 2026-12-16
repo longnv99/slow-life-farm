@@ -292,7 +292,7 @@ export function hands() {
     flowers?: Object3D,
     plant?: Object3D,
     animal?: Object3D,
-    serving?: { anchor: Object3D; weight: number },
+    serving?: { anchor: Object3D; weight: number; support?: Object3D; shaft?: boolean },
   ) {
     let free = Infinity
     for (const b of session.obstacles) free = Math.min(free, distance(camera, b))
@@ -431,13 +431,27 @@ export function hands() {
         weight = Math.min(1,age/.12,Math.max(0,release))
         weight = weight*weight*(3-2*weight)
       } else return
+      if (serving?.support) {
+        serving.support.getWorldPosition(blade)
+        left.root.worldToLocal(blade)
+        left.socket.position.lerp(blade.clampLength(0,.55), weight)
+        left.socket.rotation.set(mix(left.socket.rotation.x,.42,weight),.42,.32,'YXZ')
+        left.curl(.12+weight*.72,weight,0)
+        left.solve(weight*.36, weight*.36)
+      }
       right.root.worldToLocal(handle)
       if (handle.z > 0) return
       // Preserve screen-space contact for distant handles without stretching the arm.
       handle.clampLength(0,.55)
       right.socket.position.lerp(handle, weight)
-      right.socket.rotation.z -= weight*.68
-      right.curl(.12+weight*.72,weight,0)
+      if (serving?.shaft) {
+        const shaft = serving.anchor.parent!
+        right.socket.rotation.set(mix(right.socket.rotation.x,shaft.rotation.x,weight),0,shaft.rotation.z,'YXZ')
+        right.hand.rotation.y = weight*.66
+      } else if (serving?.support) {
+        right.socket.rotation.set(mix(right.socket.rotation.x,.42,weight),.42,.32,'YXZ')
+      } else right.socket.rotation.z -= weight*.68
+      right.curl(.12+weight*(serving?.shaft ? .88 : .72),weight,0)
       right.solve(weight*.36, weight*.36)
     }
   }

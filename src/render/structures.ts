@@ -341,9 +341,6 @@ function furnishing(b: Batch, body: Body) {
         b.board('#a16740', x + side * .37, .31, z - .38, .71, .55, .04)
         b.put('pot', '#edb854', x + side * .14, .44, z - .42, .07, .08, .07)
       }
-    } else if (id === 'kitchen') {
-      b.put('pot', '#6c9485', x - 0.28, top + 0.129, z, 0.3, 0.25, 0.3)
-      b.put('pot', '#f5d7ab', x + 0.18, top + 0.07, z + 0.09, 0.17, 0.14, 0.17)
     }
   }
 }

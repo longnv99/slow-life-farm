@@ -64,7 +64,7 @@ for (const id of ids)
   })
 
 for (const id of recipes)
-  register({ id, ...meals[id], category: 'meal', buy: null, sell: null, tags: ['meal', id] })
+  register({ id, ...meals[id], category: 'meal', buy: null, tags: ['meal', id] })
 
 export const items: ReadonlyMap<string, Item> = registry
 export const catalog = [...items.values()]

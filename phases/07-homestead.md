@@ -24,6 +24,8 @@ Ngày 17/12/2026, D79 mở đến 07B trên `0fd32dd`. [World v6 và kiểm th�
 
 Sau 07B. LIFE-03/05, H09–11. Bốn công thức, nấu 2–5 s, thưởng thức/bán. Tách panel chọn món đang pause khỏi thời gian hành động active. Giao dịch cả lô sau kiểm lại nguyên liệu và chỗ cho kết quả. Không lưu tiến độ thao tác dở.
 
+Ngày 17/12/2026, D79 mở đến 07C trên `df2da33`. [D82](../docs/DECISIONS.md) và [kiểm chứng bếp](../docs/evidence/07C/README.md) dùng hợp đồng D81. Giữ nguyên các issue và gate đã có. Dừng trước 07D.
+
 ### 07D · Decoration, Creative Mode & Journal
 
 Sau 07C. LIFE-04–06, H12–16. Mười hai món snap, preview, xoay, đặt, hủy, nhấc lại. Dùng ID cố định, slot và góc hợp lệ. Thử Creative bằng bản nháp tách biệt. Gộp sổ cây, đàn, cá và món qua dữ liệu domain, không phục dựng lịch sử không có trong save.

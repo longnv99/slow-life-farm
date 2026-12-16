@@ -1,5 +1,11 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+### Bếp 07C · 17/12/2026
+
+- [H09–H11](INTERACTION_MATRIX.md) dùng đích Bàn bếp. [Cụm bếp](../src/render/kitchen.ts) lấy gốc từ mặt bàn. Mắt chuyển tới góc nhìn gần, pose di chuyển và kiểm tra khuất vẫn dùng vị trí thật. Giảm rung vào thẳng góc nhìn, giữ mốc thao tác, bỏ dao động lửa và luồng hơi phụ. Hủy trả điều khiển ngay.
+- Thời gian chuẩn hóa lấy từ [FarmSession](../src/farm/session.ts). Đặt bát, chạm men, trộn rau bằng thìa, làm chín trứng, lật cá, khuấy súp. Cán dẫn tay phải, hai tay nâng thành phẩm. Món nóng có lửa và hơi theo tiến độ, salad không bật lửa. Âm nấu dùng cùng nhóm ngắt với pha trà. Sau khi ghi thành công mới nâng món, người chơi có thể ăn hoặc để trong túi.
+- Cho 08, nguồn bếp nằm ở x bàn + 0,24 m, y mặt bàn, z giữa bàn dưới mái nhà gỗ. Lửa là vật liệu tự sáng cục bộ. Không tạo đèn mới, không sửa Auto hay thời gian môi trường. [Bằng chứng và giới hạn](evidence/07C/README.md).
+
 ### Chăm đàn PB-05A · 16/12/2026
 
 - [Mốc chạm](../src/animals/gesture.ts) tính từ intent trong thời gian active. Vuốt và quét 320 ms, nhấc trứng 360 ms, châm máng 370 ms. Khi tới ổ, một quả đại diện đi theo tay. Số nhận vẫn theo toàn ổ. Mực máng tăng sau khi bắt đầu rót. Khi châm, con thức ở gần có thể dõi tay rồi nhìn máng. Không đánh thức con ngủ. Chỉ AI kết thúc bữa mới trừ phần.

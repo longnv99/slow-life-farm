@@ -1,13 +1,13 @@
 import { varieties, type CropId } from './config'
 
-// Recipe IDs also identify the finished stacks. Ingredients and prices belong to 07C.
+// Recipe IDs also identify the finished stacks. Each ingredient contributes one item.
 export const meals = {
-  salad: { name: 'Salad', icon: 'lettuce' },
-  friedEgg: { name: 'Trứng chiên', icon: 'egg' },
-  grilledFish: { name: 'Cá nướng', icon: 'tilapia' },
-  vegetableSoup: { name: 'Súp rau', icon: 'carrot' },
+  salad: { name: 'Salad', icon: 'lettuce', ingredients: ['lettuce','tomato'], seconds: 3, sell: 12, verb: 'Trộn salad' },
+  friedEgg: { name: 'Trứng chiên', icon: 'egg', ingredients: ['egg'], seconds: 3.5, sell: 8, verb: 'Chiên trứng' },
+  grilledFish: { name: 'Cá nướng', icon: 'tilapia', ingredients: ['fish'], seconds: 4, sell: 18, verb: 'Nướng cá' },
+  vegetableSoup: { name: 'Súp rau', icon: 'carrot', ingredients: ['carrot','potato'], seconds: 4.5, sell: 11, verb: 'Khuấy súp rau' },
 } as const
-type RecipeId = keyof typeof meals
+export type RecipeId = keyof typeof meals
 export const recipes = Object.keys(meals) as RecipeId[]
 
 // Persistent IDs only. Snap transforms and path clearance belong to 07D.

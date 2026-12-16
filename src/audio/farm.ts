@@ -2,6 +2,10 @@ import { Footsteps } from './footsteps'
 import type { Footfall, Surroundings } from '../world/surroundings'
 import { resident, type Species } from '../animals/config'
 const sounds = {
+  sizzle: [3950, .17, .042, 6],
+  turn: [2180, .21, .085, 4],
+  simmer: [630, .21, .095, 6],
+  toss: [2400, .15, .058, 3],
   pour: [1730, .18, .083, 12],
   sip: [1160, .21, .055, 3],
   china: [3800, .052, .068, 1],
@@ -203,7 +207,8 @@ export class FarmAudio {
     const ctx = this.context
     if (this.muted || !ctx || !this.noise) return
     const [hz, duration, volume, count] = sounds[action]
-    const drink = action === 'pour' || action === 'sip' || action === 'china'
+    const drink = action === 'pour' || action === 'sip' || action === 'china' ||
+      action === 'sizzle' || action === 'turn' || action === 'simmer' || action === 'toss'
     if (drink && !this.serving) {
       this.serving = ctx.createGain()
       this.serving.connect(ctx.destination)

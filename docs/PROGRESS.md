@@ -10,10 +10,10 @@
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 đã triển khai. [Tích hợp sau PB-06](evidence/integration-06/README.md) còn PA02-01 FAIL giả lập 60 Hz, PA04-01 và thiết bị thật UNVERIFIED. |
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | PB-01–04, PB-05A/B và PB-06 theo [D67 và D69](DECISIONS.md). [Kiểm lại](evidence/integration-06/README.md) đã sửa giữ chuột và dây khi đổi cần, còn khựng ô 02 và thiếu playtest. |
-| [07 · Homestead & Daily Life](../phases/07-homestead.md) | PARTIAL | D79 mở có điều kiện tại `6d02ffd`. Mở đến 07B, giữ nguyên 06A/06B và 07A PARTIAL. Dừng trước 07C. |
+| [07 · Homestead & Daily Life](../phases/07-homestead.md) | PARTIAL | D79 mở có điều kiện tại `6d02ffd`. Mở đến 07C, giữ nguyên 06A/06B, 07A và 07B PARTIAL. Dừng trước 07D. |
 | 07A · Home Interaction & Daily Activities | PARTIAL | 16/12/2026 · [LIFE-05, H01–08, ảnh, clip và P2](evidence/07A/README.md). Giữ world v5. Còn H07A-01 và các gate cũ. |
 | 07B · Persistence & Data Migration | PARTIAL | 17/12/2026 · [World v6, SAVE-01–05 và FISH-01–05](evidence/07B/README.md). Kiểm tự động đạt, còn H07B-01 và gate thiết bị. |
-| 07C · Cooking & Food Experience | NOT STARTED | Sau 07B |
+| 07C · Cooking & Food Experience | PARTIAL | 17/12/2026 · [LIFE-03/05 và H09–H11](evidence/07C/README.md). Giữ world v6, H07C-01 và các gate cũ. |
 | 07D · Decoration, Creative Mode & Journal | NOT STARTED | Sau 07C |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -22,6 +22,12 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 07C · 17/12/2026 · PARTIAL
+
+- [D79 mở rộng và D82](DECISIONS.md) trên main sạch `df2da33`, session `kitchen07c-1217`. Bốn món dùng nguyên liệu từ túi, chọn loài cá, kiểm chỗ sau trừ, lưu cả lô rồi mới nâng món. Có thể thưởng thức tại bếp hoặc bán ở quầy. Không đổi D81, schema, thời gian môi trường hay điều kiện tiến trình.
+- Lake-02_4SFy4 · test:changed T2 Extended/P2, [lệnh và bằng chứng](evidence/07C/README.md). Lần đầu trượt ca mở lại sau pause. Sau khi kiểm khung hình mới, lần hai đạt 40 selector, 360 unit, 95 Chromium gồm 11 mới, 84 dùng lại. LIFE-03/05 và H09–11 PASS tự động. P2 góc bếp 59,77 → 59,90 FPS, p95 16,7 ms.
+- [Bằng chứng kiểm thử](evidence/07C/README.md) và [H07C-01](KNOWN_ISSUES.md). Giữ toàn bộ issue, nghiệm thu, thiết bị, stress và soak. Không đóng 07. Chờ giao việc trước 07D.
 
 ## 07B · 17/12/2026 · PARTIAL
 

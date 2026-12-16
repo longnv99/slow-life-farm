@@ -1,0 +1,107 @@
+import { useState } from 'react'
+import { meals, recipes, type RecipeId } from '../farm/homestead'
+import { ingredients, prepare, type MealOrder, type Serving } from '../farm/cooking'
+import type { FarmSession } from '../farm/session'
+import { fish, ids } from '../fishing/config'
+import { items } from '../inventory/items'
+import { activate } from './Garden'
+import './kitchen.css'
+
+export function Dish({ id }: { id: RecipeId }) {
+  const soup = id === 'vegetableSoup'
+  return <svg viewBox="0 0 112 84" aria-hidden="true" className="dish">
+    <ellipse cx="56" cy="70" rx="42" ry="8" fill="#734327" opacity=".15"/>
+    <path d="M7 39Q14 76 56 76T105 39" fill="#588778" stroke="#345c56" strokeWidth="2"/>
+    <ellipse cx="56" cy="39" rx="50" ry="30" fill="#fffae6" stroke="#417269" strokeWidth="2"/>
+    <ellipse cx="56" cy="39" rx="42" ry="24" fill={soup ? '#dc802b' : '#efe1c1'} stroke="#d49b51" strokeWidth="1.6"/>
+    {id === 'salad' && <>
+      {[0,1,2,3,4,5,6].map(i => <path key={i} transform={'rotate('+i*52+' 56 35)'}
+        d="M55 42Q25 34 36 22Q39 12 53 18Q70 14 63 27Z" fill={i%2 ? '#579040' : '#94b94a'} stroke="#487238" />)}
+      {[[29,36],[60,24],[75,46],[49,47]].map(([x,y]) => <g key={x}>
+        <circle cx={x} cy={y} r="9" fill="#cd462c"/><circle cx={x!-2} cy={y!-3} r="3" fill="#ff9560"/>
+      </g>)}
+    </>}
+    {id === 'friedEgg' && <>
+      <path d="M22 37Q23 20 42 21Q54 11 71 21Q95 22 91 40T67 57Q52 67 37 54Q17 55 22 37Z"
+        fill="#fffef4" stroke="#cb8c40" strokeWidth="2"/>
+      <ellipse cx="54" cy="36" rx="17" ry="14" fill="#f7a125" stroke="#d37218"/>
+      <ellipse cx="49" cy="31" rx="6" ry="4" fill="#ffdc70"/>
+    </>}
+    {id === 'grilledFish' && <g transform="rotate(-12 56 39)">
+      <path d="M19 37Q43 12 78 35L95 25L91 40L95 53L78 44Q44 64 19 37Z" fill="#c57938" stroke="#763e24" strokeWidth="2"/>
+      <path d="M36 28Q44 39 35 46 M51 28L45 43 M62 29L56 45 M73 34L68 44" stroke="#823b20" strokeWidth="3" fill="none"/>
+      <circle cx="29" cy="36" r="2.5" fill="#47352c"/>
+      <path d="M48 53a13 13 0 0 0 26 0Z" fill="#ffd24a" stroke="#cb9839"/>
+    </g>}
+    {soup && <>
+      <ellipse cx="56" cy="42" rx="39" ry="19" fill="#f7b941"/>
+      {[[33,39],[53,27],[69,46],[47,49],[79,32]].map(([x,y],i) =>
+        <rect key={i} x={x!-6} y={y!-6} width="12" height="11" rx="3" transform={'rotate('+i*34+' '+x+' '+y+')'}
+          fill={i%2 ? '#fff0ac' : '#eb6227'} stroke="#cf762b"/>)}
+    </>}
+    <path d="M59 40Q56 26 44 31Q44 42 59 40Q69 43 73 32Q62 29 59 40" fill="#477d36" transform={soup ? '' : 'translate(13 -12)'}/>
+  </svg>
+}
+
+export function Kitchen({ session, close, start }: {
+  session: FarmSession; close: () => void; start: (order: MealOrder) => void
+}) {
+  const farm = session.inspection
+  const bag = farm.inventory
+  const [id, select] = useState<RecipeId>('salad')
+  const [species, choose] = useState(() => ids.find(key => bag[key]) ?? ids[0]!)
+  const order: MealOrder = { kind: 'cook', id, fish: species }
+  const result = prepare(farm, order)
+  const dish = meals[id]
+  const ready = session.writable && !session.inventoryPending
+  return <div className="kitchen inventory">
+    <div className="stock-title">
+      <h2 id="pause-heading">Bếp nhà</h2>
+      <button className="quiet" onClick={close}>Đóng</button>
+    </div>
+    <div className="menu">
+      <div className="dishes">
+        {recipes.map(key => <button key={key} aria-pressed={id === key} aria-label={meals[key].name}
+          onClick={() => select(key)}>
+          <Dish id={key}/><strong>{meals[key].name}</strong>
+          <span>{ingredients(key,species).every(k => bag[k]) ? 'Đủ nguyên liệu' : 'Thiếu nguyên liệu'}</span>
+        </button>)}
+      </div>
+      <section aria-live="polite">
+        <strong>{dish.name} ×1</strong>
+        <small>{dish.seconds} giây · Bán tại quầy {dish.sell} xu</small>
+        {id === 'grilledFish' && <select aria-label="Loài cá" value={species}
+          onChange={e => choose(ids[e.target.selectedIndex]!)}>
+          {ids.map(k => <option key={k} value={k}>{fish[k].name} · {bag[k]} trong túi</option>)}
+        </select>}
+        {ingredients(id, species).map(k => <div key={k} className="ingredient">
+          {items.get(k)!.name}<b>{bag[k] ? bag[k] + ' / 1' : 'Thiếu 1'}</b>
+        </div>)}
+        <small>{!ready ? 'Chờ lưu túi đồ…' : result.ok ? 'Dùng nguyên liệu trong túi' :
+          ingredients(id,species).some(k => !bag[k] && farm.storage[k]) ? 'Mở túi để lấy thêm từ kho' : result.message}</small>
+        <button disabled={!ready || !result.ok} onClick={() => start(order)}>Nấu món này</button>
+        {!!bag[id] && <button className="quiet" disabled={!ready} onClick={() => start({ kind:'enjoy', id })}>
+          Thưởng thức · Còn {bag[id]}</button>}
+      </section>
+    </div>
+  </div>
+}
+
+export function MealHud({ serving, progress, cancel, enjoy }: {
+  serving: Serving; progress: number; cancel: () => void; enjoy: () => void
+}) {
+  const { order, phase } = serving
+  const cooking = order.kind === 'cook'
+  const dish = meals[order.id]
+  return <div className="meal-hud">
+    {phase === 'served' && cooking && <Dish id={order.id}/>}
+    <div>
+      <strong role="status">{phase === 'saving' ? 'Đang lưu…' : phase === 'served'
+        ? cooking ? dish.name + ' · +1 vào túi' : 'Đã thưởng thức · ' + dish.name
+        : cooking ? dish.verb : 'Thưởng thức · ' + dish.name}</strong>
+      {phase === 'active' && <progress aria-label="Tiến độ" value={progress} max="1"/>}
+    </div>
+    {phase === 'active' && <button {...activate(cancel)}>Hủy</button>}
+    {phase === 'served' && cooking && <button onClick={enjoy}>Thưởng thức</button>}
+  </div>
+}

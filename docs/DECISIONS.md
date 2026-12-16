@@ -195,6 +195,8 @@ Ngày 16/12/2026, chủ dự án cho phép mở [07](../phases/07-homestead.md) 
 
 **Mở rộng ngày 17/12/2026.** Chủ dự án cho phép [07B](../phases/07-homestead.md) trên `0fd32dd` sau 07A `c147ce5`. Thay điểm dừng trước migration bằng dừng trước 07C. Giữ mốc toàn 07 `6d02ffd`, 06A/06B và 07A PARTIAL, mọi issue, playtest, thiết bị, stress, soak và ngưỡng nghiệm thu. Không mở 07C, 07D hay 08.
 
+**Mở rộng 07C ngày 17/12/2026.** Chủ dự án cho phép triển khai [nấu ăn](../phases/07-homestead.md) trên 07B tại `df2da33`. Mốc toàn 07 vẫn là `6d02ffd`. Giữ 06A/06B/07A/07B PARTIAL cùng mọi issue, playtest, thiết bị, stress, soak và ngưỡng nghiệm thu. Dừng trước 07D.
+
 ### D80 · Thời điểm kiểm thử trên toàn dự án
 
 Ngày 16/12/2026, áp dụng [A–E](TEST_STRATEGY.md) cho mọi nhiệm vụ theo yêu cầu chủ dự án. Giữ D71, D75, sàn kiểm thử, AC, ID và base tích lũy. Kiểm cục bộ trước nghiệm thu, ưu tiên phát hiện khựng lần đầu như [07A](evidence/07A/README.md). So delta bằng snapshot và chỉ tái dùng khi khóa khớp. Giữ hash E2E xuyên các lần build. Tách chụp và đo, giới hạn mềm hai vòng chỉnh lỗi hiệu năng nhẹ theo [Budget](PERFORMANCE_BUDGET.md). Theo dõi chi phí thực và mục tiêu 30–50% cho task sửa nhiều vòng, không dùng mục tiêu làm gate. Hạ tầng độc lập, giữ nguyên D79.
@@ -202,3 +204,9 @@ Ngày 16/12/2026, áp dụng [A–E](TEST_STRATEGY.md) cho mọi nhiệm vụ th
 ### D81 · Hợp đồng dữ liệu 07B
 
 Ngày 17/12/2026, [world v6](TECHNICAL.md) giữ IndexedDB và settings v1, Web Locks, kiểm revision và một hàng ghi. [Di trú](evidence/07B/README.md) v1–5 trong bộ nhớ, giữ bản gốc khi xoay, không cấp lại đồ, không dựng lịch sử khi thiếu bằng chứng. Mỗi loài có consumed riêng, mặc định 0, kept là tổng từng giữ. Bốn ID món dùng chung với công thức. Sổ cây, món và vị trí đồ xác nhận thuộc homestead, tách trạng thái phiên. Các ID vật và slot là hợp đồng lưu, chưa xác lập vị trí hình học. Không thay luật bán hay mở thao tác 07C/07D.
+
+### D82 · Giao dịch bếp 07C
+
+Ngày 17/12/2026, theo D79 mở rộng và [D81](TECHNICAL.md), bếp dùng nguyên liệu trong túi. [Cấu hình](../src/farm/homestead.ts) quy định mỗi lượt làm một phần, thời lượng và giá bán thử nghiệm theo [LIFE_ECONOMY](LIFE_ECONOMY.md). Chỉ bán ở quầy. Thưởng thức một phần tại bếp là tùy chọn. Người chơi có thể mở lại bếp để ăn sau.
+
+Panel chọn món dừng mô phỏng. [Phiên](../src/farm/session.ts) chỉ đếm giây active, không lưu tiến độ. [Kiểm tra chung](../src/farm/cooking.ts) chạy khi xem, khi bắt đầu và sau kiểm hủy ở tick hạn. Trừ nguyên liệu, cộng thành phẩm, tăng consumed theo loài và thêm ID mới cùng một snapshot. Giao dịch dùng lại hàng ghi, khóa gửi chồng và chỉ báo thành công sau xác nhận. Không hoàn tác bằng việc ngắt phần trình diễn sau khi gửi. Giữ nguyên world v6, ID, cấu trúc sổ và quy tắc kỷ lục. [Kiểm chứng](evidence/07C/README.md).

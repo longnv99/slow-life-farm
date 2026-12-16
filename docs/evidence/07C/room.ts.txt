@@ -1,0 +1,21 @@
+import { test, expect } from '@playwright/test'
+import { controls, open, trackScene, walk } from '../../tests/browser/support'
+import { sample } from '../../tests/performance/sample'
+test.use({ viewport:{width:1366,height:768}, video:'off' })
+test('kitchen07c-1217 counter @performance', async ({page,browser}) => {
+  await trackScene(page)
+  const errors = await open(page)
+  const aim = controls(page,false)
+  await aim(0,2.15,1.25)
+  await page.keyboard.press('e')
+  await page.waitForTimeout(900)
+  await aim()
+  await walk(page,'s',4.86)
+  await walk(page,'a',-1.96)
+  await aim(-3.4,6,.96)
+  await expect(page.locator('.feedback')).toContainText('Bàn bếp')
+  await page.waitForTimeout(3000)
+  console.log(await sample(page,'counter',browser.version()))
+  await page.screenshot({path:'room.png'})
+  expect(errors).toEqual([])
+})

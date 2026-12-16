@@ -1,0 +1,2 @@
+import config from './playwright.config'
+export default {...config,testMatch:'resume.ts',timeout:90000}

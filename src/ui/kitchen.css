@@ -1,0 +1,44 @@
+.kitchen .stock-title { justify-content:space-between }
+.kitchen .menu { display:grid; grid-template-columns:1.16fr 1fr; gap:18px }
+.dishes { display:grid; grid-template-columns:1fr 1fr; gap:9px }
+.dishes button {
+  flex-direction:column; border:1px solid #d9c9ae; background:#fff9eb; color:#294737;
+  line-height:1.4; min-width:0;
+}
+.dishes button[aria-pressed=true] { background:#e1ebd1; border-color:#436947; box-shadow:inset 0 0 0 1px #436947 }
+.dishes button:hover { background:#f9e8c8 }
+.dishes span { font-size:13px; color:#654223; font-weight:400 }
+.kitchen .dish { width:112px; height:84px; stroke:none }
+.kitchen section {
+  display:flex; flex-direction:column; justify-content:center; gap:10px; border-radius:16px;
+  background:#ede5d5; padding:18px; font-size:15px;
+}
+.kitchen section strong { font: bold 24px/1.1 Cambria,serif }
+.kitchen small { position:static; display:block; font-size:14px; color:#654223 }
+.ingredient { display:flex; justify-content:space-between; border-bottom:1px solid #d3c5a9; padding:3px 0 }
+.kitchen select { min-height:44px; background:#fffbef; color:#244331; border:1px solid #948665; border-radius:12px; padding:6px; font:inherit }
+.kitchen button:disabled { opacity:1; color:#fef9eb; background:#646e63 }
+.meal-hud {
+  position:fixed; bottom:max(5vh,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:14px; padding:8px 10px 8px 18px; border-radius:20px;
+  background:#17342cec; color:#fffae9; box-shadow:0 6px 24px #15292335; max-width:94vw; width:max-content;
+}
+.meal-hud .dish { width:68px; height:52px; stroke:none }
+.meal-hud progress { display:block; width:100%; margin-top:5px; height:9px; accent-color:#efba68 }
+.meal-hud button { background:#ffedc4; color:#442d21; width:auto; min-height:44px; padding:0 15px; border-radius:15px; white-space:nowrap }
+main:has(.meal-hud) :is(footer,.actions,.aim,.feedback,.stick,.supplies,.place) { visibility:hidden }
+@media(max-height:510px){
+  .kitchen .menu { gap:10px }
+  .kitchen .dish { height:58px; width:82px }
+  .kitchen section { gap:4px; padding:9px 12px; font-size:14px }
+  .kitchen section strong { font-size:20px }
+  .kitchen .ingredient { padding:1px 0 }
+  .kitchen small { font-size:13px; line-height:1.15 }
+}
+@media(max-width:600px) {
+  .kitchen .menu { grid-template-columns:1fr; gap:10px }
+  .kitchen .dish { height:64px; width:90px }
+  .kitchen .dishes button { padding:5px 2px }
+  .meal-hud { font-size:14px; gap:7px; padding-left:10px }
+  .meal-hud .dish { width:42px }
+}

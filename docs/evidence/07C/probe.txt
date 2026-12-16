@@ -1,0 +1,8 @@
+﻿{"sync":false,"paused":31149,"presses":31176,"picker":true}
+{"sync":true,"paused":33226,"presses":33253,"picker":true}
+{"sync":false,"paused":35302,"presses":35329,"picker":true}
+{"sync":true,"paused":37405,"presses":37459,"picker":true}
+{"sync":false,"paused":39508,"presses":39508,"picker":false}
+{"sync":true,"paused":42096,"presses":42150,"picker":true}
+  ok 1 [chromium] › test-results\kitchen07c\resume.ts:4:1 › kitchen07c-1217 H10 resume input probe (15.4s)
+  1 passed (18.1s)

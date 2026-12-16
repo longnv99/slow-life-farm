@@ -78,6 +78,7 @@ export class Interaction {
       if (this.farm.fixtures.drink) this.target = undefined
       this.farm.fixtures.leave(pose, true)
       this.farm.fixtures.cancel()
+      this.farm.cancelMeal()
     }
     if (this.gathering) {
       this.farm?.contacts.cancel(this.gathering.intent)
@@ -173,6 +174,19 @@ export class Interaction {
       else this.lastPress = press
     }
     const objects = this.farm?.fixtures
+    const session = this.farm
+    if (session?.serving) {
+      this.resolve(pose, touch, false)
+      const switching = typeof command === 'number' || typeof command === 'object'
+      if (command === 'cancel' || switching || this.target?.id !== 'kitchen' || !pose.grounded) {
+        session.cancelMeal()
+        if (switching) this.dispatch(pose, command, dt, false, false, aimId)
+      } else {
+        this.message = session.tickMeal(dt)
+        this.remaining = this.message ? 2 : 0
+      }
+      return
+    }
     if (objects?.drink) {
       const cup = objects.drink
       this.resolve(pose, touch, false)
@@ -369,6 +383,9 @@ export class Interaction {
         this.farm.fixtures.gesture = { body, start: this.farm.time }
       }
       this.remaining = 1.9
+    } else if (session && body?.id === 'kitchen' && pose.grounded) {
+      this.slot = this.remaining = 0
+      session.visit('kitchen')
     } else if (this.farm && (body?.kind === 'stall' || body?.kind === 'crate')) {
       this.remaining = 0
       this.farm.visit(body.kind === 'stall' ? 'shop' : 'storage')
@@ -471,7 +488,7 @@ export class Interaction {
     const seed = this.supply === 'fertilizer' ? 'Bón phân' : 'Gieo ' + crops[this.supply].name.toLowerCase()
     const objects = this.farm?.fixtures
     const action = (body && objects?.prompt(body)) || (
-      body?.kind === 'stall'
+      body?.id === 'kitchen' ? 'Chọn món' : body?.kind === 'stall'
         ? 'Mua bán'
         : body?.kind === 'crate'
           ? 'Mở kho'
@@ -481,6 +498,7 @@ export class Interaction {
               ? this.plotRequirement(plotId) || ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
               : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem')
     return {
+      mealProgress: this.farm?.serving?.phase === 'active' ? this.farm.serving.elapsed / this.farm.serving.duration : 0,
       choosingDrink: !!objects?.drink && !objects.drink.kind,
       sipping: !!objects?.drink?.kind,
       manualLamp: !!objects && body?.kind === 'lamp' && (objects.lights.get(body.id) ?? 'auto') !== 'auto',

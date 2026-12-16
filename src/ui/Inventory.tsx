@@ -9,9 +9,12 @@ import { needsSeeds, relief, trade, type Order } from '../inventory/trade'
 import type { Supply } from '../input/input'
 import { Produce } from './Garden'
 import { FishArt } from './Fishing'
+import { Dish } from './Kitchen'
+import type { RecipeId } from '../farm/homestead'
 import './inventory.css'
 
 function Art({ item }: { item: Item }) {
+  if (item.category === 'meal') return <Dish id={item.id as RecipeId} />
   const icon = item.icon
   if (ids.includes(icon as FishId)) return <FishArt id={icon as FishId} />
   if (icon === 'milk' || icon === 'goatMilk' || icon === 'wool' || icon === 'duckEgg')
@@ -177,6 +180,7 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
           ) : item && order ? (
             <>
               <strong>{item.name}</strong>
+              {item.category === 'meal' && kind === 'deposit' && <div>Thưởng thức ở bàn bếp hoặc bán tại quầy.</div>}
               {item.category === 'seed' && <div>{seedNotes(item.icon as CropId)}</div>}
               <div>
                 Trong túi {farm.inventory[item.id]} · Trong kho {farm.storage[item.id]}

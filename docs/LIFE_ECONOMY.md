@@ -4,6 +4,19 @@ Inventory stack theo itemId, 24 slot × 99; kho nhà 48 slot × 99; hotbar 6 d�
 Mở cửa/cửa sổ, bật đèn Auto/On/Off, ngồi ghế, nằm nghỉ, pha trà/cà phê, lò sưởi, nấu ăn. Không hunger/stamina người chơi. Nghỉ chỉ là lựa chọn; không skip giờ thực. Nấu 4 recipe: salad (xà lách+cà chua), trứng chiên (trứng), cá nướng (cá), súp rau (cà rốt+khoai); 2–5s tương tác, cancel trước commit không mất đồ. Thức ăn dùng để thưởng thức hoặc bán, không buff bắt buộc. Trang trí 12 vật phẩm ban đầu, vị trí snap cố định, preview, rotate, confirm/cancel, không chặn cửa/lối đi. Journal cây, cá, vật nuôi, recipe; mở khóa khi lần đầu tương tác/thu hoạch. Không checklist ép buộc.
 AC LIFE-01 giao dịch atomic, kho đầy/thiếu tiền không thay đổi; LIFE-02 cứu trợ không tạo vòng lặp bán vô hạn (hạt cứu trợ không bán); LIFE-03 nấu cancel/reload không duplicate; LIFE-04 trang trí không chặn lối, save đúng; LIFE-05 mọi hoạt động tùy chọn, không penalty; LIFE-06 journal và unlock đúng.
 
+## Bếp 07C
+
+Mở Bàn bếp bằng E, nhấp hoặc chạm Tương tác. Chọn món để xem số có trong túi và số cần, đổi loài cá nếu muốn. Lấy hàng từ kho qua Túi & kho nhà trước khi nấu. Đóng bảng hoặc hủy trước khi gửi không tốn nguyên liệu. Dùng nút Hủy, chuột phải, phím hủy, đổi dụng cụ hoặc rời đích. Mở menu tạm dừng cũng ngắt việc nấu. Không cần giữ nút hoặc bấm theo nhịp.
+
+| Món | Nguyên liệu mỗi phần | Giây active | Xu bán thử nghiệm |
+|---|---|---:|---:|
+| Salad | 1 xà lách, 1 cà chua | 3 | 12 |
+| Trứng chiên | 1 trứng gà | 3,5 | 8 |
+| Cá nướng | 1 cá đúng loài đã chọn | 4 | 18 |
+| Súp rau | 1 cà rốt, 1 khoai tây | 4,5 | 11 |
+
+Món đã lưu ở trong túi. Thưởng thức ngay hoặc chọn lại món ở bếp để ăn một phần trong 2,4 giây. Bán từ túi tại quầy theo số lượng đã chọn. Thưởng thức và bán không tăng consumed lần nữa. Không thêm giá mua, chỉ số đói, thể lực hay thưởng bắt buộc. [Quyết định D82](DECISIONS.md) và [cấu hình](../src/farm/homestead.ts).
+
 ## Ranh giới tích hợp 07
 
 - 06 đã nhận vật phẩm vào **túi**, kho nhà là ngăn khác. Mọi chuyển, bán, mở rộng và cứu trợ dùng đúng [cấu hình và quyết định D31–38](DECISIONS.md). Sản phẩm thu từ nguồn chỉ qua một giao dịch. Ở 07 nấu từ nguyên liệu được chỉ rõ, preview đầu vào/đầu ra và kiểm chỗ trên **kết quả sau trừ**. Không tiêu thụ cá đang chờ quyết định.

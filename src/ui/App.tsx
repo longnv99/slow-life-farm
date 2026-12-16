@@ -5,6 +5,7 @@ import { cycle, pending, slow } from '../animals/herd'
 import { care, species } from '../animals/config'
 import { speeds, crops } from '../farm/config'
 import { Inventory } from './Inventory'
+import { Kitchen, MealHud } from './Kitchen'
 import { Saves } from './Saves'
 import { openWriter } from '../persistence/world'
 import type { Interaction } from '../world/interaction'
@@ -86,12 +87,13 @@ export function App({ supported }: { supported: boolean }) {
     sipping: false,
     manualLamp: false,
     gathering: 0,
+    mealProgress: 0,
     usingTool: false,
     activity: '',
     supply: 'lettuce',
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
-  const [panel, setPanel] = useState<'shop' | 'storage' | 'save' | null>(null)
+  const [panel, setPanel] = useState<'shop' | 'storage' | 'kitchen' | 'save' | null>(null)
   const [session] = useState(
     () =>
       new FarmSession(refresh, (next) => {
@@ -310,6 +312,7 @@ export function App({ supported }: { supported: boolean }) {
               last.plotId === next.plotId &&
               last.animal === next.animal &&
               last.gathering === next.gathering &&
+              last.mealProgress === next.mealProgress &&
               last.placing === next.placing &&
               last.choosingDrink === next.choosingDrink &&
               last.sipping === next.sipping &&
@@ -392,7 +395,7 @@ export function App({ supported }: { supported: boolean }) {
       )}
       {session.status === 'error' && !farm.pendingCatch && !paused && (
         <div role="alert" className="save-error">
-          Đã dừng làm vườn và câu cá vì lỗi lưu hoặc xung đột. Kiểm tra thẻ khác trước khi tải lại.
+          Đã dừng làm vườn, nấu ăn và câu cá vì lỗi lưu hoặc xung đột. Kiểm tra thẻ khác trước khi tải lại.
           <button
             onClick={() => {
               setPanel('save')
@@ -490,6 +493,15 @@ export function App({ supported }: { supported: boolean }) {
           </button>
         ))}
       </footer>
+      {session.serving && !stopped && (
+        <MealHud serving={session.serving} progress={hud.mealProgress}
+          cancel={() => input.send('cancel')}
+          enjoy={() => {
+            const served = session.serving
+            if (served?.phase !== 'served') return
+            session.startMeal(farm, { kind: 'enjoy', id: served.order.id })
+          }} />
+      )}
       {hud.choosingDrink && (
         <div className="drinks" role="group" aria-label="Pha đồ uống">
           <button {...activate(() => input.send('tea'))}><kbd className="keyboard">{keyName(keys.slot1)}</kbd>Trà nóng</button>
@@ -570,7 +582,15 @@ export function App({ supported }: { supported: boolean }) {
         aria-labelledby="pause-heading"
         onCancel={resume}
       >
-        {panel === 'save' ? (
+        {panel === 'kitchen' ? (
+          <Kitchen session={session} close={resume} start={order => {
+            if (!session.startMeal(farm, order)) return
+            // Unbinding for the paused picker interrupted the previous gesture.
+            input.interrupted = false
+            sound.unlock()
+            resume()
+          }} />
+        ) : panel === 'save' ? (
           <Saves session={session} back={() => setPanel(null)} />
         ) : panel ? (
           <Inventory

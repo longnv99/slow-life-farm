@@ -1,0 +1,146 @@
+﻿Test output: <repo>\test-results\run-5JPmNw
+ok 1 - T0 only for static files, combined changes take the higher risk
+ok 2 - a local fix gets direct tests, view changes also require a browser
+ok 3 - new, directly changed suites are kept, even outside the domain table
+ok 4 - scope adds to the diff, deduplicates and selects downstream journeys
+ok 5 - 07C keeps meals linked to inventory, fish, clock, input, rig and save
+ok 6 - 07B covers migration, stock, journal, JSON and pending recovery together
+ok 7 - T2 covers farm clock via unit, pending save and fishing via smoke
+ok 8 - PB-01 targeting follows pose, input, settings, plots and visible focus
+ok 9 - PB-02 contact tests follow the input, presentation and inventory paths
+ok 10 - PB-05A covers care gestures, species, holds, save receipts and audio
+ok 11 - PB-04 covers row gestures, growth, save receipts and visible tool contacts
+ok 12 - PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio
+ok 13 - 07A H01–08 keep fixture timing, proxy and both input journeys
+ok 14 - P08 and C01–03 keep the quick rod selection journey on input and rig changes
+ok 15 - PA-04 rig changes exercise grip, farm actions and the existing rod
+ok 16 - PB-05B landing includes both G05 decisions, pending saves and the two-hand rig
+ok 17 - known shared paths and phase closure select their consumers without automatic full testing
+ok 18 - unbounded impact, explicit request, release and high-risk architecture cannot be downgraded
+ok 19 - invalid intent or missing targets do not silently pass
+ok 20 - module suites and smoke titles still exist on disk
+ok 21 - phase and milestone CLI refuse a missing cumulative base
+ok 22 - reverse imports cross fixtures, cycles, dynamic imports and nested suites
+ok 23 - future DOM-only journeys stay covered until mapped
+ok 24 - resource limits and exclusive journeys
+ok 25 - skips, failure, unexpected IDs and incomplete runs do not certify a batch
+ok 26 - reuse requires matching inputs, a fresh run invalidates stale green even if interrupted
+ok 27 - cache ignores invocation IDs but includes test, browser and build environment
+ok 28 - independent functional and performance tiers, explicit floors and route selection
+ok 29 - tool leaf, shared grip, view and directly modified specs have distinct paths
+ok 30 - PB-06 follows ground, shelter, vegetation, motion, audio and the shared frame
+ok 31 - only known indirect cases may be pruned, direct, helper, closure and timing changes retain coverage
+ok 32 - type-only imports are erased while executable dependencies survive
+ok 33 - performance integrity, conditions, expiration and investigation boundaries
+ok 34 - load limits parallelism when telemetry is unavailable, busy or short on memory
+ok 35 - local lifecycle is explicit, scoped and never a final or benchmark
+ok 36 - filtered unit results cannot certify an entire suite or an empty filter
+ok 37 - delta detects edits, additions, deletions and reversions in an uncommitted tree
+ok 38 - session costs distinguish attempts, cache hits, samples and local checks
+ok 39 - a diagnostic receipt only matches the same suite, filter and inputs
+ok 40 - snapshot integrity and runtime edits preserve the cumulative gate
+# pass 40
+# fail 0
+[exit] 0 1.6s
+[exit] 0 8.4s
+[exit] 0 6.9s
+ Test Files  23 passed (23)
+      Tests  360 passed (360)
+[exit] 0 7.8s
+[reuse PASS] build <repo>\test-results\run-ZVaTPU
+[exit] 0 2s
+[browser forecast] 95 new, 0 reusable
+  ok  2 [chromium] › ..\..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (13.2s)
+  ok  3 [chromium] › ..\..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (6.0s)
+  ok  4 [chromium] › ..\..\..\tests\browser\contact.spec.ts:11:3 › mouse › PB-02 harvest without audio or vibration, transaction outcome and reload (14.3s)
+  ok  5 [chromium] › ..\..\..\tests\browser\contact.spec.ts:11:3 › touch › PB-02 harvest without audio or vibration, transaction outcome and reload (13.7s)
+  ok  6 [chromium] › ..\..\..\tests\browser\controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look (5.2s)
+  ok  7 [chromium] › ..\..\..\tests\browser\controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload (10.0s)
+  ok  8 [chromium] › ..\..\..\tests\browser\controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use (13.2s)
+  ok  9 [chromium] › ..\..\..\tests\browser\controls.spec.ts:151:3 › PA-03 hybrid › run, stick, swipe, independent capture loss, swap, jump and rotate (5.7s)
+  ok  1 [chromium] › ..\..\..\tests\browser\animals.spec.ts:13:3 › coop › garden migration, joystick, gate, nap and waking up (1.5m)
+  ok 10 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:34:3 › desktop › 07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload (58.0s)
+  ok 11 [chromium] › ..\..\..\tests\browser\depth.spec.ts:169:1 › duck eggs and yard at capacity (51.6s)
+  ok 13 [chromium] › ..\..\..\tests\browser\depth.spec.ts:204:1 › buy land, greenhouse, barn, livestock and a new seed, reload (12.5s)
+  ok 14 [chromium] › ..\..\..\tests\browser\depth.spec.ts:249:5 › mouse › care, interrupt and hold a basket, reload the product (33.5s)
+  ok 12 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:34:3 › touch › 07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload (56.5s)
+  ok 15 [chromium] › ..\..\..\tests\browser\depth.spec.ts:249:5 › touch › care, interrupt and hold a basket, reload the product (33.3s)
+  ok 17 [chromium] › ..\..\..\tests\browser\depth.spec.ts:317:3 › cow mouse › PB-05A feed, interrupt eating, pet once and reload (34.0s)
+  x  16 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:106:1 › 07C H09 H10 missing ingredients, pause, reload mid-action and aborted save (1.5m)
+  ok 18 [chromium] › ..\..\..\tests\browser\depth.spec.ts:317:3 › duck touch › PB-05A feed, interrupt eating, pet once and reload (32.9s)
+  ok 20 [chromium] › ..\..\..\tests\browser\depth.spec.ts:379:1 › walk the four stages in a mixed field, select every seed on touch (11.1s)
+  ok 19 [chromium] › ..\..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (17.3s)
+  ok 21 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:197:1 › FISH-05 full bag retains the pending reward until explicit release (5.0s)
+  ok 22 [chromium] › ..\..\..\tests\browser\farm.spec.ts:152:3 › farm desktop › rejects corrupt farm data without overwriting the old snapshot (2.5s)
+  ok 24 [chromium] › ..\..\..\tests\browser\farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (16.0s)
+  ok 25 [chromium] › ..\..\..\tests\browser\farm.spec.ts:181:3 › farm desktop › full inventory preserves the plant, then explicit removal clears it (13.2s)
+  ok 23 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:215:1 › G02 locked movement, line break and slack escape at the dock (40.9s)
+  ok 26 [chromium] › ..\..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage seeded (12.2s)
+  ok 28 [chromium] › ..\..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage sprout (11.4s)
+  ok 27 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:265:1 › P08 C01–03 mouse hold immediately after choosing the rod between frames (13.1s)
+  ok 29 [chromium] › ..\..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage growing (11.9s)
+  ok 31 [chromium] › ..\..\..\tests\browser\farm.spec.ts:223:3 › farm touch › touch tools and continuous watering over adjacent plots (13.2s)
+  ok 30 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:292:1 › G06 switch, cancel, pause via journal, timeout and reload while casting (36.4s)
+  ok 33 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:8:3 › mouse › PB-03 F11 locked greenhouse explains the shop and blocks passage (17.4s)
+  ok 34 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:35:3 › mouse › PB-03 H01–06 H12–14 cabin, rest, rotate and place (31.3s)
+  ok 35 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:8:3 › touch › PB-03 F11 locked greenhouse explains the shop and blocks passage (17.2s)
+  ok 36 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:35:3 › touch › PB-03 H01–06 H12–14 cabin, rest, rotate and place (28.6s)
+  ok 32 [chromium] › ..\..\..\tests\browser\farm.spec.ts:258:3 › live farm › touch lettuce from bare ground through all stages with the active 4x clock (1.8m)
+  ok 37 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:118:3 › desktop › 07A H01 H04 switch back to auto and walk through the open store leaf (21.0s)
+  ok 38 [chromium] › ..\..\..\tests\browser\gardening.spec.ts:8:35 › mouse › PB-04 F05 last seeds drag, revisit, release and reload (18.4s)
+  ok 40 [chromium] › ..\..\..\tests\browser\gardening.spec.ts:8:35 › mouse › PB-04 F09 full mid-row drag, revisit, release and reload (18.1s)
+  ok 39 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:148:3 › desktop › 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption (27.0s)
+  ok 41 [chromium] › ..\..\..\tests\browser\gardening.spec.ts:68:3 › mouse › PB-04 F01 F09 locked extension to ripe bed and back without a second reward (15.0s)
+  ok 42 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:118:3 › touch › 07A H01 H04 switch back to auto and walk through the open store leaf (20.1s)
+  ok 43 [chromium] › ..\..\..\tests\browser\gardening.spec.ts:114:3 › mouse › PB-04 F12 only sprays eligible greenhouse beds (21.0s)
+  ok 44 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:148:3 › touch › 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption (21.1s)
+  ok 45 [chromium] › ..\..\..\tests\browser\gardening.spec.ts:8:35 › touch › PB-04 F05 last seeds drag, revisit, release and reload (14.1s)
+  ok 47 [chromium] › ..\..\..\tests\browser\gardening.spec.ts:8:35 › touch › PB-04 F09 full mid-row drag, revisit, release and reload (14.5s)
+  ok 46 [chromium] › ..\..\..\tests\browser\hands.spec.ts:17:5 › keyboard › PA-04 two arms, six slots, FOV, look, jump and reset (23.2s)
+  ok 48 [chromium] › ..\..\..\tests\browser\gardening.spec.ts:68:3 › touch › PB-04 F01 F09 locked extension to ripe bed and back without a second reward (14.5s)
+  ok 49 [chromium] › ..\..\..\tests\browser\hands.spec.ts:17:5 › touch › PA-04 two arms, six slots, FOV, look, jump and reset (22.1s)
+  ok 50 [chromium] › ..\..\..\tests\browser\gardening.spec.ts:114:3 › touch › PB-04 F12 only sprays eligible greenhouse beds (19.7s)
+  ok 52 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:50:1 › 07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once (8.2s)
+  ok 51 [chromium] › ..\..\..\tests\browser\hands.spec.ts:108:3 › harvest basket › PA-04 a harvest survives a tool swap and leaves only inventory in the save (14.5s)
+  ok 53 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:82:3 › 07B SAVE-02 recover missing current from v5 previous (4.7s)
+  ok 54 [chromium] › ..\..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (4.7s)
+  ok 55 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:82:3 › 07B SAVE-02 recover missing current from v5 beforeReplace (5.6s)
+  ok 56 [chromium] › ..\..\..\tests\browser\movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement (13.1s)
+  ok 57 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:99:1 › 07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint (10.7s)
+  ok 59 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:140:1 › 07B SAVE-02 denied IndexedDB never starts a writable replacement (2.5s)
+  ok 58 [chromium] › ..\..\..\tests\browser\movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement (13.0s)
+  ok 61 [chromium] › ..\..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (3.1s)
+  ok 60 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:159:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (13.5s)
+  ok 62 [chromium] › ..\..\..\tests\browser\scene.spec.ts:24:5 › 390x844 › renders WebGL2 without overflow (2.6s)
+  ok 64 [chromium] › ..\..\..\tests\browser\scene.spec.ts:24:5 › 844x390 › renders WebGL2 without overflow (2.2s)
+  ok 65 [chromium] › ..\..\..\tests\browser\scene.spec.ts:24:5 › 667x375 › renders WebGL2 without overflow (2.6s)
+  ok 66 [chromium] › ..\..\..\tests\browser\scene.spec.ts:24:5 › 1024x768 › renders WebGL2 without overflow (2.7s)
+  ok 67 [chromium] › ..\..\..\tests\browser\scene.spec.ts:24:5 › 1920x1080 › renders WebGL2 without overflow (4.3s)
+  ok 63 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:159:5 › 667x375 › LIFE-01 sell each product, buy once, transfer, equip and reload (13.7s)
+  ok 68 [chromium] › ..\..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (5.7s)
+  ok 69 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:248:1 › LIFE-02 zero coins, claim once and reject full storage (5.2s)
+  ok 70 [chromium] › ..\..\..\tests\browser\scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both (2.6s)
+  ok 72 [chromium] › ..\..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (2.7s)
+  ok 71 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:268:1 › SAVE-01 deposit while pending, reload and keep one fish (5.3s)
+  ok 73 [chromium] › ..\..\..\tests\browser\scene.spec.ts:151:3 › touch action › select tool, aim, move and act with three pointers (2.8s)
+  ok 75 [chromium] › ..\..\..\tests\browser\scene.spec.ts:180:1 › missing WebGL2 gives an actionable fallback (290ms)
+  ok 74 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:291:1 › SAVE-02 corrupted current preserved, exported and explicitly repaired from previous (5.3s)
+  ok 76 [chromium] › ..\..\..\tests\browser\scene.spec.ts:192:1 › context loss stops the scene and allows a clean reload (3.7s)
+  ok 78 [chromium] › ..\..\..\tests\browser\scene.spec.ts:203:1 › invalid local settings are preserved with session-only fallback (2.2s)
+  ok 79 [chromium] › ..\..\..\tests\browser\scene.spec.ts:212:1 › fullscreen toggles and visibility loss pauses the scene (2.6s)
+  ok 77 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:318:1 › SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport (7.6s)
+  ok 81 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:373:1 › SAVE-05 Web Locks blocks a second writer until the first closes (8.9s)
+  ok 82 [chromium] › ..\..\..\tests\browser\inventory.spec.ts:399:1 › SAVE-05 no Web Locks, stale revision cannot overwrite another client (3.2s)
+  ok 80 [chromium] › ..\..\..\tests\browser\surroundings.spec.ts:10:3 › keyboard › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (20.6s)
+  ok 83 [chromium] › ..\..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss (13.8s)
+  ok 85 [chromium] › ..\..\..\tests\browser\target.spec.ts:75:3 › mouse › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away (9.9s)
+  ok 84 [chromium] › ..\..\..\tests\browser\surroundings.spec.ts:10:3 › stick › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (21.0s)
+  ok 86 [chromium] › ..\..\..\tests\browser\target.spec.ts:10:3 › touch › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss (13.0s)
+  ok 87 [chromium] › ..\..\..\tests\browser\target.spec.ts:75:3 › touch › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away (9.0s)
+    Test timeout of 90000ms exceeded.
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    > 126 |     await button(page,'Cá nướng').click()
+  1 failed
+  86 passed (12.9m)
+[exit] 1 777.5s
+[elapsed] 807.87s

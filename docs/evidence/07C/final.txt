@@ -1,0 +1,195 @@
+﻿Test output: <repo>\test-results\run-9OQFST
+ok 1 - T0 only for static files, combined changes take the higher risk
+ok 2 - a local fix gets direct tests, view changes also require a browser
+ok 3 - new, directly changed suites are kept, even outside the domain table
+ok 4 - scope adds to the diff, deduplicates and selects downstream journeys
+ok 5 - 07C keeps meals linked to inventory, fish, clock, input, rig and save
+ok 6 - 07B covers migration, stock, journal, JSON and pending recovery together
+ok 7 - T2 covers farm clock via unit, pending save and fishing via smoke
+ok 8 - PB-01 targeting follows pose, input, settings, plots and visible focus
+ok 9 - PB-02 contact tests follow the input, presentation and inventory paths
+ok 10 - PB-05A covers care gestures, species, holds, save receipts and audio
+ok 11 - PB-04 covers row gestures, growth, save receipts and visible tool contacts
+ok 12 - PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio
+ok 13 - 07A H01–08 keep fixture timing, proxy and both input journeys
+ok 14 - P08 and C01–03 keep the quick rod selection journey on input and rig changes
+ok 15 - PA-04 rig changes exercise grip, farm actions and the existing rod
+ok 16 - PB-05B landing includes both G05 decisions, pending saves and the two-hand rig
+ok 17 - known shared paths and phase closure select their consumers without automatic full testing
+ok 18 - unbounded impact, explicit request, release and high-risk architecture cannot be downgraded
+ok 19 - invalid intent or missing targets do not silently pass
+ok 20 - module suites and smoke titles still exist on disk
+ok 21 - phase and milestone CLI refuse a missing cumulative base
+ok 22 - reverse imports cross fixtures, cycles, dynamic imports and nested suites
+ok 23 - future DOM-only journeys stay covered until mapped
+ok 24 - resource limits and exclusive journeys
+ok 25 - skips, failure, unexpected IDs and incomplete runs do not certify a batch
+ok 26 - reuse requires matching inputs, a fresh run invalidates stale green even if interrupted
+ok 27 - cache ignores invocation IDs but includes test, browser and build environment
+ok 28 - independent functional and performance tiers, explicit floors and route selection
+ok 29 - tool leaf, shared grip, view and directly modified specs have distinct paths
+ok 30 - PB-06 follows ground, shelter, vegetation, motion, audio and the shared frame
+ok 31 - only known indirect cases may be pruned, direct, helper, closure and timing changes retain coverage
+ok 32 - type-only imports are erased while executable dependencies survive
+ok 33 - performance integrity, conditions, expiration and investigation boundaries
+ok 34 - load limits parallelism when telemetry is unavailable, busy or short on memory
+ok 35 - local lifecycle is explicit, scoped and never a final or benchmark
+ok 36 - filtered unit results cannot certify an entire suite or an empty filter
+ok 37 - delta detects edits, additions, deletions and reversions in an uncommitted tree
+ok 38 - session costs distinguish attempts, cache hits, samples and local checks
+ok 39 - a diagnostic receipt only matches the same suite, filter and inputs
+ok 40 - snapshot integrity and runtime edits preserve the cumulative gate
+# pass 40
+# fail 0
+[exit] 0 1.7s
+[exit] 0 8.1s
+[exit] 0 7s
+[reuse PASS] tests/unit/animals.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/bonding.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/camera.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/contact.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/controls.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/cooking.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/expansion.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/farm-session.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/farm.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/fishing.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/fixtures.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/gardening.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/hands.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/input.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/inventory.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/loop.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/migration.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/movement.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/plants.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/save.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/surroundings.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/target.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] tests/unit/world.test.ts <repo>\test-results\run-5JPmNw
+[reuse PASS] build <repo>\test-results\run-ZVaTPU
+[exit] 0 1.7s
+[browser forecast] 11 new, 84 reusable
+  ok 1 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:34:3 › desktop › 07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload (55.2s)
+  ok 2 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:34:3 › touch › 07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload (54.2s)
+  ok 3 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:106:1 › 07C H09 H10 missing ingredients, pause, reload mid-action and aborted save (26.6s)
+  3 passed (2.3m)
+[exit] 0 139.5s
+  medianDraws: 56,
+  maxDraws: 57,
+  oscillators: 35,
+  mean: 59.902359154578065,
+  longFrames100ms: 0,
+  maxFrameMs: 33.39999999999418,
+  p95: 16.700000000004366,
+  ok 1 [chromium] › ..\..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.1m)
+  medianDraws: 58,
+  maxDraws: 60,
+  oscillators: 35,
+  mean: 59.80252188932043,
+  longFrames100ms: 0,
+  maxFrameMs: 33.400000000001455,
+  p95: 16.799999999995634,
+  ok 2 [chromium] › ..\..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.1m)
+first {
+  medianDraws: 39,
+  maxDraws: 62,
+  oscillators: 2,
+  mean: 60.001954461057366,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000109,
+  p95: 16.799999999999272,
+repeat {
+  medianDraws: 39,
+  maxDraws: 62,
+  oscillators: 4,
+  mean: 60.00272846283172,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999999272,
+  ok 3 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:175:1 › 07C H10 first and repeated cooking @performance (23.7s)
+  medianDraws: 146,
+  maxDraws: 146,
+  oscillators: 0,
+  mean: 59.50609937518595,
+  longFrames100ms: 0,
+  maxFrameMs: 33.29999999999927,
+  p95: 16.799999999999272,
+  mean: 60.00246608302702,
+  p95: 16.70000000001164,
+  p99: 16.80000000000291,
+  maxFrameMs: 16.80000000000291,
+  longFrames100ms: 0,
+  medianDraws: 33,
+  maxDraws: 33,
+  ok 4 [chromium] › ..\..\..\tests\browser\depth.spec.ts:72:1 › full garden and greenhouse valve @performance (1.8m)
+  medianDraws: 69,
+  maxDraws: 69,
+  oscillators: 4,
+  mean: 60,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.799999999999272,
+  ok 5 [chromium] › ..\..\..\tests\browser\depth.spec.ts:123:1 › full meadow with three herds @performance (39.6s)
+  ok 6 [chromium] › ..\..\..\tests\browser\farm.spec.ts:65:3 › farm desktop › garden overview with all twelve beds at maturity (24.3s)
+  medianDraws: 64,
+  maxDraws: 64,
+  oscillators: 0,
+  mean: 60.002795471336434,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000000728,
+  ok 7 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision (1.0m)
+  medianDraws: 64,
+  maxDraws: 83,
+  oscillators: 1,
+  mean: 59.80252188932041,
+  longFrames100ms: 0,
+  maxFrameMs: 49.900000000001455,
+  p95: 16.799999999999272,
+  ok 8 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision (37.6s)
+  8 passed (7.1m)
+[exit] 0 428.1s
+Playwright PASS: 11 executed, 84 reused
+[reuse exclusive E2E sample] <repo>\test-results\run-9OQFST\chromium-exclusive\measurement.json
+  medianDraws: 146,
+  maxDraws: 146,
+  oscillators: 0,
+  mean: 58.02132407636995,
+  longFrames100ms: 0,
+  maxFrameMs: 50,
+  p95: 16.80000000000109,
+  mean: 59.75232610840065,
+  p95: 16.70000000001164,
+  p99: 16.80000000000291,
+  maxFrameMs: 66.69999999999709,
+  longFrames100ms: 0,
+  medianDraws: 33,
+  maxDraws: 33,
+  ok 1 [chromium] › ..\..\..\tests\browser\depth.spec.ts:72:1 › full garden and greenhouse valve @performance (1.8m)
+  1 passed (1.8m)
+[exit] 0 109.8s
+  medianDraws: 145,
+  maxDraws: 145,
+  oscillators: 0,
+  mean: 59.01021521372606,
+  longFrames100ms: 0,
+  maxFrameMs: 50,
+  p95: 16.700000000000728,
+  mean: 59.83583885147181,
+  p95: 16.70000000001164,
+  p99: 16.80000000000291,
+  maxFrameMs: 50.099999999998545,
+  longFrames100ms: 0,
+  medianDraws: 33,
+  maxDraws: 33,
+  ok 1 [chromium] › ..\..\..\tests\browser\depth.spec.ts:72:1 › full garden and greenhouse valve @performance (1.8m)
+  1 passed (1.8m)
+[exit] 0 110.1s
+P2 interior {
+    mean: {
+    maxDraws: { before: 33, after: 33, percent: 0 },
+    p95: {
+    p99: { before: 16.80000000000291, after: 16.80000000000291, percent: 0 },
+    longFrames100ms: { before: 0, after: 0, percent: null }
+[elapsed] 808.62s

@@ -50,9 +50,21 @@ test('scope adds to the diff, deduplicates and selects downstream journeys', () 
   assert.equal(result.tier, 'T2')
   checkUnits(result, [...core, 'animals'])
   for (const name of ['animals', 'depth', 'inventory', 'fishing', 'movement', 'camera', 'loading', 'fixtures']) includes(result, name)
-  assert.equal(result.browser.length, 8)
+  includes(result, 'cooking')
+  assert.equal(result.browser.length, 9)
   assert.deepEqual(result.smoke, [])
   assert.deepEqual(result.projects, ['chromium'])
+})
+
+test('07C keeps meals linked to inventory, fish, clock, input, rig and save', () => {
+  for (const path of ['farm/cooking.ts','ui/Kitchen.tsx','ui/kitchen.css','render/kitchen.ts',
+    'inventory/items.ts','farm/session.ts','fishing/journal.ts','world/interaction.ts','core/loop.ts',
+    'render/hands.ts','audio/farm.ts','persistence/world.ts']) {
+    const result = plan(['src/'+path], { task:'sub-phase' })
+    assert.equal(result.tier, 'T2')
+    checkUnits(result,[...core,'cooking'])
+    includes(result,'cooking')
+  }
 })
 
 test('07B covers migration, stock, journal, JSON and pending recovery together', () => {
