@@ -2,6 +2,7 @@ import { species } from '../animals/config'
 import { pending } from '../animals/herd'
 import { bank, sites, tools, type Body } from './layout'
 import type { Intent } from './contact'
+import { teaTables } from './fixtures'
 import { TargetPicker } from './target'
 import { stage } from '../farm/farm'
 import { nearby, type Pose } from './navigation'
@@ -74,6 +75,7 @@ export class Interaction {
 
   interrupt(pose?: Pose) {
     if (pose && this.farm) {
+      if (this.farm.fixtures.drink) this.target = undefined
       this.farm.fixtures.leave(pose, true)
       this.farm.fixtures.cancel()
     }
@@ -88,7 +90,14 @@ export class Interaction {
   constructor(farm?: FarmSession) {
     this.farm = farm
   }
-  unlit = new Set<string>()
+  private readonly localOff = new Set<string>()
+  get unlit() {
+    if (!this.farm) return this.localOff
+    return new Set([...this.farm.fixtures.lights].filter(([,mode]) => mode === 'off').map(([id]) => id))
+  }
+  lit(id: string) {
+    return this.farm?.fixtures.lit(id) ?? !this.localOff.has(id)
+  }
   private message = ''
   private remaining = 0
 
@@ -164,6 +173,22 @@ export class Interaction {
       else this.lastPress = press
     }
     const objects = this.farm?.fixtures
+    if (objects?.drink) {
+      const cup = objects.drink
+      this.resolve(pose, touch, false)
+      this.remaining = 0
+      if (cup.table !== this.target || !pose.grounded || !this.farm?.writable ||
+          command === 'cancel' || typeof command === 'number' || typeof command === 'object') {
+        delete objects.drink
+        if (typeof command === 'number' || typeof command === 'object') this.dispatch(pose, command, dt, false, false, aimId)
+      } else if (!cup.kind && (command === 'tea' || command === 'coffee')) {
+        cup.kind = command
+      } else if (cup.kind && command === 'act' && (aimId === undefined || aimId === this.aimId)) {
+        delete objects.drink
+      }
+      return
+    }
+    if (command === 'tea' || command === 'coffee') return
     if (objects?.rest || objects?.preview) {
       this.target = undefined
       this.remaining = 0
@@ -190,6 +215,16 @@ export class Interaction {
     const supply = this.supply
     const phase = this.farm?.fishing.phase
     this.resolve(pose, touch, help)
+    if (command === 'autoLight') {
+      const lamp = this.target
+      if (lamp?.kind === 'lamp' && this.farm?.writable && objects && aimId === lamp.id) {
+        objects.setLight(lamp, 'auto', this.lastPress)
+        this.message = lamp.label + ' · Tự động'
+        this.remaining = 1.6
+        this.slot = 0
+      }
+      return
+    }
     this.dispatch(pose, command, dt, held, toggleUse, aimId)
     // A tool switch, gate movement or fishing transition invalidates this tick's result.
     if (gate !== this.farm?.farm.herd.open || slot !== this.slot || supply !== this.supply ||
@@ -319,13 +354,9 @@ export class Interaction {
         this.farm.caring = gesture(this.gathering.intent, this.farm.farm.herd)
         this.remaining = 0
       }
-    } else if (session && body && (body.kind === 'fixture' || body.kind === 'bench' || body.kind === 'bed')) {
+    } else if (session && body && (body.kind === 'fixture' || body.kind === 'bench' || body.kind === 'bed' || teaTables.includes(body))) {
       this.message = session.fixtures.use(body, pose, session.agents, this.lastPress)
       if (!this.message || body === session.fixtures.switch) this.slot = 0
-      if (body === session.fixtures.switch) {
-        if (session.fixtures.light === 'off') this.unlit.add('porch-light')
-        else this.unlit.delete('porch-light')
-      }
       if (session.fixtures.preview || session.fixtures.rest) this.target = undefined
     } else if (this.farm && body?.id === 'valve') this.message = this.farm.irrigate(begin('irrigate'))
     else if (this.farm && body?.id === 'glass-door') {
@@ -342,12 +373,11 @@ export class Interaction {
       this.remaining = 0
       this.farm.visit(body.kind === 'stall' ? 'shop' : 'storage')
     } else if (body?.kind === 'lamp') {
-      if (!this.unlit.delete(body.id)) this.unlit.add(body.id)
       if (session) {
-        if (body.id === 'porch-light') session.fixtures.light = this.unlit.has(body.id) ? 'off' : 'on'
-        session.contacts.local(body, 'click', session.time, this.lastPress)
-      }
-      this.message = this.unlit.has(body.id) ? 'Đã tắt đèn' : 'Đã thắp đèn'
+        session.fixtures.setLight(body, this.lit(body.id) ? 'off' : 'on', this.lastPress)
+        this.slot = 0
+      } else if (!this.localOff.delete(body.id)) this.localOff.add(body.id)
+      this.message = this.lit(body.id) ? 'Đã thắp đèn' : 'Đã tắt đèn'
     } else if (body?.kind === 'plot') {
       const action = [null, 'till', this.supply === 'fertilizer' ? 'feed' : 'sow', 'water', 'pick'] as const
       const use = action[this.slot]
@@ -390,6 +420,7 @@ export class Interaction {
 
   get aimId() {
     const objects = this.farm?.fixtures
+    if (objects?.drink) return objects.drink.kind ?? 'choose-drink'
     return objects?.preview ? 'snap-' + objects.slot + '-' + objects.angle : this.target?.id ?? ''
   }
 
@@ -445,13 +476,14 @@ export class Interaction {
         : body?.kind === 'crate'
           ? 'Mở kho'
           : body?.kind === 'lamp'
-            ? this.unlit.has(body.id)
-              ? 'Thắp'
-              : 'Tắt'
+            ? this.lit(body.id) ? 'Tắt' : 'Thắp'
             : plotId
               ? this.plotRequirement(plotId) || ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
               : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem')
     return {
+      choosingDrink: !!objects?.drink && !objects.drink.kind,
+      sipping: !!objects?.drink?.kind,
+      manualLamp: !!objects && body?.kind === 'lamp' && (objects.lights.get(body.id) ?? 'auto') !== 'auto',
       placing: !!objects?.preview,
       usingTool: !!this.gathering || !!this.row,
       gathering: this.gathering ? this.gathering.elapsed / this.gathering.duration : 0,
@@ -478,6 +510,7 @@ export class Interaction {
             : '',
       prompt:
         this.farm?.inventoryPending || this.farm?.status === 'error' ? '' :
+        objects?.drink ? objects.drink.kind ? 'Dừng · ' + (objects.drink.kind === 'tea' ? 'Trà nóng' : 'Cà phê') : '' :
         objects?.rest ? (objects.rest.body.kind === 'bed' ? 'Thức dậy' : 'Đứng lên') :
         objects?.preview ? objects.reason || 'Đặt khay hoa' :
         body && this.suggested

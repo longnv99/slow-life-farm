@@ -140,6 +140,7 @@ function View(props: Props) {
   useEffect(() => () => dispose(rig.group), [rig])
   useEffect(() => () => dispose(highlight.group), [highlight])
   useEffect(() => {
+    interaction.interrupt(pose.current)
     previous.current = pose.current = homePose()
     motion.reset()
     interaction.update(pose.current, 'cancel', 0)
@@ -186,7 +187,8 @@ function View(props: Props) {
       }
       pose.current = move(pose.current, frame, seconds, 1, session.obstacles)
       const contact = air.tick(pose.current, seconds, session.farm.unlocks)
-      sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, steady))
+      sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, steady),
+        session.fixtures.draft, session.fixtures.crackle)
       guideAim(pose.current, line)
       session.step(seconds, pulse, 'normal', pose.current)
       const slot = interaction.slot
@@ -222,11 +224,11 @@ function View(props: Props) {
     }
     effects.update(pose.current,steady)
     field.update()
-    cabin.update(session.fixtures)
     const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     session.fixtures.view(eye, steady)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
+    const grip = cabin.update(session.fixtures, camera, steady)
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)
       if (camera.fov !== eye.fov || camera.near !== near) {
@@ -245,7 +247,7 @@ function View(props: Props) {
       const quarter = Math.floor(rig.motion.rod.turn * 2 / Math.PI)
       rig.update(camera, pose.current, session, interaction.slot, paused && !showCatch ? 0 : dt, eye.breath, steady, landing,
         interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
-        care && flock.anchor(care.intent.id, care.kind === 'pet'))
+        care && flock.anchor(care.intent.id, care.kind === 'pet'), grip)
       if (showCatch && rig.catchRig.lifting) invalidate()
       if (!paused && Math.floor(rig.motion.rod.turn * 2 / Math.PI) > quarter) sound.play('Reeling')
       if (!paused && rig.catchRig.cue) sound.play(rig.catchRig.cue === 'keep' ? 'cloth' : 'Waiting')
@@ -256,6 +258,9 @@ function View(props: Props) {
     if (warm) {
       gl.compile(world, camera, scene)
       gl.compile(highlight.group, camera, scene)
+      // Both trays share the liquid and steam shader variants. Queue them
+      // before the first pour, including the normally hidden cup contents.
+      gl.compile(cabin.trays[0]!.cup, camera, scene)
       gl.compile(rig.fishing.effects, camera, scene)
       gl.compile(rig.water.stream, camera, scene)
       gl.compile(beds.seed, camera, scene)
@@ -282,6 +287,7 @@ function View(props: Props) {
     if (!paused) {
       rhythm(care, session.time, sound)
       presentContacts(session.contacts, session.time, sound, input.touchAim && !steady ? haptic : undefined)
+      if (!session.fixtures.drink) sound.stopServing()
       session.careSound = undefined
     }
     const body = paused ? undefined : interaction.target
@@ -327,6 +333,7 @@ function View(props: Props) {
     if (warm) {
       gl.compile(world, mirror, scene)
       gl.compile(flock.group, mirror, scene)
+      gl.compile(cabin.trays[0]!.cup, mirror, scene)
       gl.compile(beds.seed, mirror, scene)
       gl.compile(beds.particles, mirror, scene)
     }

@@ -1,4 +1,4 @@
-import { glassDoor, player, yardGate, type Body, type Point } from './layout'
+import { bodies, glassDoor, player, yardGate, type Body, type Point } from './layout'
 import { gap, nearby, walkable, type Pose } from './navigation'
 import { clearPlacement } from './target'
 import { groundAt } from './ground'
@@ -93,6 +93,20 @@ type Rest = {
   body: Body; entry: Point; yaw: number; pitch: number; amount: number; leaving: boolean
 }
 
+function storeLeaf(side: number) {
+  return new Panel(fixture('store-door' + side, 'Cửa kho', -18, 1.69, 1.93, .14, 2.5), .8, (b,t) => {
+    b.yaw = side*t*Math.PI/2
+    b.x = -18 + side*(1.94 - Math.cos(b.yaw)*b.w/2)
+    b.z = 1.69 + side*Math.sin(b.yaw)*b.w/2
+  })
+}
+
+export const teaTables = bodies.filter(b => b.id === 'tea' || b.id === 'coffee-table')
+export const hearth = bodies.find(b => b.id === 'hearth')!
+export const serving = { pour: .72, filled: 1.56, stir: 2, lift: 2.72, sip: 3.54, down: 4.53, end: 4.93 }
+type Mode = 'auto' | 'on' | 'off'
+type Drink = 'tea' | 'coffee'
+
 export class Fixtures {
   readonly gate = new Panel(yardGate(false), .5, (b, t) => { b.x = 25 - 2*t })
   readonly door = new Panel(fixture('door', 'Cửa nhà', 0, 2.15, 1.84, .15, 2.5), .72, hinge)
@@ -100,13 +114,29 @@ export class Fixtures {
     (b, t) => { b.x = -2.6 + 1.64*t })
   readonly drawer = new Panel(fixture('drawer', 'Ngăn kéo', .92, 9.05, 1.38, .12, .32, .62), .44,
     (b, t) => { b.d = .12 + .56*t; b.z = 9.11 - b.d/2 })
-  readonly panels = [this.gate, this.door, this.window, this.drawer]
+  readonly store = [storeLeaf(-1), storeLeaf(1)]
+  readonly panels = [this.gate, this.door, this.window, this.drawer, ...this.store]
   readonly switch = fixture('switch', 'Công tắc hiên', 1.6, 2.18, .26, .14, .37, 1.18)
   readonly flowers = fixture('flowers', 'Khay hoa', slots[0]!.x, slots[0]!.z, .78, .38, .56)
   private readonly bodies = [...this.panels.map(p => p.body), this.switch, this.flowers]
   private readonly locked = [...this.bodies, glassDoor]
   obstacles(unlocked: boolean) { return unlocked ? this.bodies : this.locked }
-  light: 'auto' | 'on' | 'off' = 'auto'
+  readonly lights = new Map<string, Mode>()
+  get light() { return this.lights.get('porch-light') ?? 'auto' }
+  lit(id: string, automatic = true) {
+    const mode = this.lights.get(id) ?? 'auto'
+    return mode === 'auto' ? automatic : mode === 'on'
+  }
+  setLight(b: Body, mode: Mode, press: number) {
+    this.lights.set(b === this.switch ? 'porch-light' : b.id, mode)
+    this.cue(b, 'click', press)
+  }
+  fire = false
+  warmth = 0
+  draft = 0
+  crackle = 0
+  drink?: { table: Body; kind?: Drink; elapsed: number }
+  get clock() { return this.time }
   rest?: Rest
   preview?: Body
   reason = ''
@@ -129,11 +159,26 @@ export class Fixtures {
 
   step(dt: number, time: number, eye: Pose, agents: readonly Point[], open: boolean) {
     this.time = time
+    this.warmth += (Number(this.fire) - this.warmth)*(1-Math.exp(-dt*5))
+    const inside = Math.abs(eye.x) < 5 && eye.z > 2 && eye.z < 10
+    this.draft = inside ? this.window.progress*clamp(1-Math.hypot(eye.x+2.6,eye.z-10)/5) : 0
+    this.crackle = inside && this.fire ? clamp(1-Math.hypot(eye.x-hearth.x,eye.z-hearth.z)/7) : 0
+    const cup = this.drink
+    if (cup?.kind) {
+      const before = cup.elapsed
+      cup.elapsed += dt
+      const crossed = (t: number) => before < t && cup.elapsed >= t
+      if (crossed(serving.pour)) this.contacts.local(cup.table,'pour',time,0)
+      if (crossed(serving.stir) || crossed(serving.down)) this.contacts.local(cup.table,'china',time,0)
+      if (crossed(serving.sip)) this.contacts.local(cup.table,'sip',time,0)
+      if (cup.elapsed >= serving.end) delete this.drink
+    }
     this.gate.open = open
     for (const panel of this.panels) {
       if (panel.step(dt, eye, agents) && !panel.moving) this.cue(panel.body, 'wood')
     }
-    if (this.gesture && time - this.gesture.start > .48) delete this.gesture
+    if (this.gesture && time - this.gesture.start > .48 &&
+        !this.panels.some(p => p.body === this.gesture?.body && p.moving && !p.blocked)) delete this.gesture
     if (this.rest) {
       const r = this.rest
       eye.yaw = r.yaw + Math.max(-1.1, Math.min(1.1, eye.yaw-r.yaw))
@@ -155,6 +200,8 @@ export class Fixtures {
     }
     if (b === this.switch) return this.light === 'auto' ? 'Tắt' : this.light === 'off' ? 'Bật' : 'Tự động'
     if (b === this.flowers) return 'Nâng'
+    if (b === hearth) return this.fire ? 'Tắt' : 'Nhóm lửa'
+    if (teaTables.includes(b)) return 'Pha đồ uống'
     if (b.kind === 'bed') return 'Nằm nghỉ'
     if (b.kind === 'bench') return 'Ngồi'
     return ''
@@ -164,15 +211,23 @@ export class Fixtures {
     const panel = this.panels.find(p => p.body === b)
     if (panel) {
       if (!panel.toggle(pose, agents)) return 'Lùi một bước để chừa lối'
-      this.cue(b, b === this.door.body ? 'latch' : 'slide', press)
+      this.cue(b, panel === this.door || this.store.includes(panel) ? 'latch' : 'slide', press)
       return ''
     }
     if (b === this.switch) {
-      this.light = this.light === 'auto' ? 'off' : this.light === 'off' ? 'on' : 'auto'
-      this.cue(b, 'click', press)
+      this.setLight(b, this.light === 'auto' ? 'off' : this.light === 'off' ? 'on' : 'auto', press)
       return 'Đèn hiên · ' + (this.light === 'auto' ? 'Tự động' : this.light === 'on' ? 'Bật' : 'Tắt')
     }
     if (!pose.grounded || !walkable(pose.x, pose.z, this.bodies)) return 'Hãy đứng trên nền trống'
+    if (b === hearth) {
+      this.fire = !this.fire
+      this.cue(b, 'click', press)
+      return ''
+    }
+    if (teaTables.includes(b)) {
+      this.drink = { table: b, elapsed: 0 }
+      return ''
+    }
     if (b === this.flowers) {
       this.preview = { ...b }
       this.turning = b.yaw ?? 0
@@ -205,7 +260,8 @@ export class Fixtures {
     const b = r.body, bed = b.kind === 'bed'
     const t = steady ? Number(!r.leaving) : smooth(r.amount)
     const delta = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
-    const facing = b.kind === 'bench' && b.id !== 'porch-seat' ? Math.PI : 0
+    const facing = b.id === 'fireside' ? Math.atan2(b.x-hearth.x,b.z-hearth.z)
+      : b.kind === 'bench' && b.id !== 'porch-seat' ? Math.PI : 0
     const turn = delta(facing - r.yaw)
     const pan = Math.max(-1.1, Math.min(1.1, eye.yaw - r.yaw))
     eye.x += (b.x - eye.x)*t
@@ -255,6 +311,7 @@ export class Fixtures {
   }
 
   cancel() {
+    delete this.drink
     delete this.preview
     delete this.gesture
     for (const p of this.panels) {

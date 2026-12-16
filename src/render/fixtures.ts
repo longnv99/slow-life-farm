@@ -1,5 +1,7 @@
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial, type Object3D } from 'three'
-import { slots, type Fixtures } from '../world/fixtures'
+import { slots, teaTables, type Fixtures } from '../world/fixtures'
+import { fireplace } from './hearth'
+import { teaSet } from './tea'
 import type { Body } from '../world/layout'
 import { Parts, joint } from './parts'
 
@@ -23,6 +25,19 @@ export function furniture() {
     }
   }
   const door = p.finish(group)
+  const store = [-1,1].map(side => {
+    for (let i=0; i<10; i++) box(i%2 ? '#ae593f' : '#984930', (i-4.5)*.193,1.25,0,.19,2.48,.075)
+    for (const s of [-1,1]) {
+      for (const y of [.14,1.19,2.36]) box(trim,0,y,s*.056,1.92,.12,.034)
+      for (const y of [.67,1.78])
+        p.add(new BoxGeometry(),pine,0,y,s*.056,1.98,.096,.033,0,0,side*.48)
+      box(dark,-side*.79,1.17,s*.085,.12,.33,.037)
+      p.oval(brass,-side*.79,1.17,s*.14,.057,.068,.053)
+    }
+    return p.finish(group)
+  })
+  const fire = fireplace(group)
+  const trays = teaTables.map(table => teaSet(group,table))
   for (let i = 0; i < 7; i++) box(i%2 ? green : '#58816e', 0, .1+i*.183, 0, 1.6, .18, .065)
   for (const s of [-1,1]) {
     box(pine, s*.74, .65, 0, .13, 1.3, .112)
@@ -76,8 +91,10 @@ export function furniture() {
     node.position.set(b.x, b.base ?? 0, b.z)
     node.rotation.y = b.yaw ?? 0
   }
-  function update(f: Fixtures) {
+  function update(f: Fixtures, camera?: Object3D, steady = false) {
     align(door, f.door.body)
+    store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
+    fire(f,steady)
     align(shutter, f.window.body)
     align(drawer, f.drawer.body)
     drawer.position.z -= f.drawer.body.d/2 - .06
@@ -95,6 +112,9 @@ export function furniture() {
       ghost.position.y += .035
       ghost.material.color.set(f.reason ? '#ff775b' : '#a4ffd1')
     }
+    let grip
+    for (const tray of trays) grip = tray.update(f,camera,steady) ?? grip
+    return grip
   }
-  return { group, update, flowers, door, drawer, shutter }
+  return { group, update, flowers, door, drawer, shutter, trays, store }
 }

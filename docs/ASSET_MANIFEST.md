@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 07A · 16/12/2026
+
+Hai cánh cửa kho, ghế đệm, thảm, [lò gạch và lửa](../src/render/hearth.ts), [khay, ấm, tách, thìa, nước và hơi](../src/render/tea.ts) dựng bằng hình học Three.js trong dự án. Tay PA-04 và vật liệu PB-03 tái sử dụng. Tiếng rót, sứ, nhấp và lửa tổng hợp Web Audio. Không nhập tài sản, giấy phép hay dependency mới. Đây là hình gameplay, chưa duyệt art cuối. [Ảnh và clip dist](evidence/07A/README.md).
+
 ## Tích hợp 06A/06B · 16/12/2026
 
 [Ảnh, clip và log trước/sau](evidence/integration-06/README.md) ghi từ hai build production của dự án bằng Chromium. Dùng lại texture biển, bóng, hạt xà lách, shader hiện có, tay và cần. Không thay model, độ chi tiết, nguồn âm, dependency hay giấy phép. Ảnh và WebM là bằng chứng kiểm thử.

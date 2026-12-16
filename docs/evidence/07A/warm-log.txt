@@ -1,0 +1,29 @@
+﻿
+Running 1 test using 1 worker
+
+unlit 48
+tray 40
+pour 46
+returned 40
+pour 46
+returned 40
+pour 46
+returned 40
+pour 46
+returned 40
+pour 46
+returned 40
+pour 46
+returned 40
+pour 46
+returned 40
+pour 46
+returned 40
+pour 46
+returned 40
+pour 46
+returned 40
+over50ms []
+  ok 1 [chromium] › test-results\room07\repeat.ts:4:1 › room draws @performance (1.1m)
+
+  1 passed (1.2m)

@@ -292,6 +292,7 @@ export function hands() {
     flowers?: Object3D,
     plant?: Object3D,
     animal?: Object3D,
+    serving?: { anchor: Object3D; weight: number },
   ) {
     let free = Infinity
     for (const b of session.obstacles) free = Math.min(free, distance(camera, b))
@@ -407,22 +408,37 @@ export function hands() {
         hand.socket.rotation.set(-.45, .25, 1.25)
         hand.solve(0, 0)
       }
-    } else if (gesture) {
-      const b = gesture.body, yaw = b.yaw ?? 0
-      const x = b.id === 'door' ? .68 : b.id === 'window' ? -.67 : b.id === 'gate' ? .7 : 0
-      const side = Math.sign((pose.x-b.x)*Math.sin(yaw) + (pose.z-b.z)*Math.cos(yaw))
-      const z = side*(b.d/2 + .076)
-      handle.set(b.x + x*Math.cos(yaw) + z*Math.sin(yaw),
-        land.level + (b.base ?? 0) + (b.id === 'door' ? 1.17 : b.id === 'gate' ? .84 : b.h/2),
-        b.z - x*Math.sin(yaw) + z*Math.cos(yaw))
+    } else if (gesture || serving) {
+      let weight
+      if (serving) {
+        serving.anchor.getWorldPosition(handle)
+        weight = serving.weight
+      } else if (gesture) {
+        const b = gesture.body, yaw = b.yaw ?? 0
+        const store = b.id.startsWith('store-door')
+        const x = store ? (b.id.endsWith('-1') ? .79 : -.79) : b.id === 'hearth' ? .72-(session.fixtures.warmth-.5)*.17
+          : b.id === 'door' ? .68 : b.id === 'window' ? -.67 : b.id === 'gate' ? .7 : 0
+        const side = Math.sign((pose.x-b.x)*Math.sin(yaw) + (pose.z-b.z)*Math.cos(yaw))
+        const z = side*(b.d/2 + (b.id === 'drawer' ? .043 : .029))
+        const height = store || b.id === 'door' ? 1.17 : b.id === 'hearth' ? 1.095
+          : b.kind === 'lamp' ? b.h-.34 : b.id === 'gate' ? .84 : b.h/2
+        handle.set(b.x + x*Math.cos(yaw) + z*Math.sin(yaw),
+          land.level + (b.base ?? 0) + height,
+          b.z - x*Math.sin(yaw) + z*Math.cos(yaw))
+        const age = session.time - gesture.start
+        const panel = session.fixtures.panels.find(p => p.body === b)
+        const release = panel ? (panel.open ? 1-panel.progress : panel.progress)*5 : (.48-age)/.19
+        weight = Math.min(1,age/.12,Math.max(0,release))
+        weight = weight*weight*(3-2*weight)
+      } else return
       right.root.worldToLocal(handle)
       if (handle.z > 0) return
-      const t = Math.min(1, (session.time - gesture.start)/.48)
-      const weight = Math.sin(Math.PI*t)**2
-      handle.sub(right.shoulder).clampLength(0, .62).add(right.shoulder)
+      // Preserve screen-space contact for distant handles without stretching the arm.
+      handle.clampLength(0,.55)
       right.socket.position.lerp(handle, weight)
-      right.socket.rotation.z += weight
-      right.solve(0, 0)
+      right.socket.rotation.z -= weight*.68
+      right.curl(.12+weight*.72,weight,0)
+      right.solve(weight*.36, weight*.36)
     }
   }
 

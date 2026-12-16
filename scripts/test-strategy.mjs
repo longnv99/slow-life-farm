@@ -151,6 +151,10 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
     throw Error('No target. Supply --scope or --base for this task.')
   }
   for (const name of affected) {
+    if (level === 2 && ['world','hands','scene','camera','input','movement','ui','audio','shell','session','clock'].includes(name)) {
+      unit.add('tests/unit/fixtures.test.ts')
+      browser.add('tests/browser/fixtures.spec.ts')
+    }
     if (level === 2 && ['hands','session','shell','world','input','movement','camera','ui','scene','inventory','save','audio','clock'].includes(name)) {
       unit.add('tests/unit/gardening.test.ts')
       browser.add('tests/browser/gardening.spec.ts')

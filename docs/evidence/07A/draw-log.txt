@@ -1,0 +1,25 @@
+﻿
+Running 1 test using 1 worker
+
+unlit 48
+1 51
+2 48
+3 51
+4 48
+5 51
+6 48
+7 51
+8 48
+9 51
+10 48
+tray 41
+pour 46
+returned 40
+pour 46
+returned 41
+pour 46
+returned 41
+over50ms [ [ 149.90000000000146, 'drinks' ] ]
+  ok 1 [chromium] › test-results\room07\draw.ts:4:1 › room draws @performance (42.3s)
+
+  1 passed (44.8s)

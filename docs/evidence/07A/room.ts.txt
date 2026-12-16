@@ -1,0 +1,25 @@
+﻿import { test, expect } from '@playwright/test'
+import { controls, open, trackScene, walk } from '../../tests/browser/support'
+import { sample } from '../../tests/performance/sample'
+test.use({ viewport:{width:1366,height:768}, video:'off' })
+test('room @performance', async ({page,browser}) => {
+  await trackScene(page)
+  const errors = await open(page)
+  const aim = controls(page,false)
+  await aim(0,2.15,1.25)
+  await page.keyboard.press('e')
+  await page.waitForTimeout(900)
+  await aim()
+  await walk(page,'s',4.86)
+  await walk(page,'a',-1.96)
+  await aim(-3.45,3.1,.97)
+  if (process.env.STAGE === 'after') {
+    await expect(page.locator('.feedback')).toContainText('Nhóm lửa')
+    await page.keyboard.press('e')
+    await expect(page.locator('.feedback')).toContainText('Tắt · Lò')
+  }
+  await page.waitForTimeout(3000)
+  console.log(await sample(page,'room',browser.version()))
+  await page.screenshot({path:'room.png'})
+  expect(errors).toEqual([])
+})

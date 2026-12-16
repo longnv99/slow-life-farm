@@ -203,3 +203,106 @@ it.each(['cancel', 'interrupt', 'place'])('H12–14 %s reserves origin, checks r
   expect(s.targets().filter(b => b.id === 'flowers')).toEqual([f.flowers])
   expect(s.contacts.snapshot()).toEqual([])
 })
+
+it('07A H01 both store leaves hinge independently, reject a blocked sweep and clear the route', () => {
+  const { s, f } = scene()
+  const p = { ...front(), x:-18, z:.25 }
+  const model = furniture()
+  expect(travel(p,0,4,s.obstacles).z).toBeLessThan(1.69)
+  for (const leaf of f.store) {
+    expect(leaf.toggle(p,[{x:leaf.body.x,z:2.4}])).toBe(false)
+    expect(f.use(leaf.body,p,[],1)).toBe('')
+  }
+  for (let n=0; n<60; n++) s.step(dt,false,'normal',p)
+  model.update(f)
+  f.store.forEach((leaf,i) => {
+    expect(Math.abs(leaf.body.yaw!)).toBeCloseTo(Math.PI/2)
+    expect(model.store[i]!.position.x).toBeCloseTo(leaf.body.x)
+  })
+  expect(travel(p,0,4,s.obstacles).z).toBeCloseTo(4.25)
+})
+
+it('07A H04 each lamp keeps its manual state when the ambient request changes', () => {
+  const { f } = scene()
+  for (const b of bodies.filter(b => b.kind==='lamp')) {
+    f.setLight(b,'off',1)
+    expect(f.lit(b.id,true)).toBe(false)
+    f.setLight(b,'on',2)
+    expect(f.lit(b.id,false)).toBe(true)
+    f.setLight(b,'auto',3)
+    expect(f.lit(b.id,false)).toBe(false)
+    expect(f.lit(b.id,true)).toBe(true)
+  }
+})
+
+it.each(['tea','coffee'] as const)('07A LIFE-05 H07 %s uses active seconds, returns cup once and costs nothing', kind => {
+  const { f,s,i } = scene()
+  const p = { ...homePose(),x:-1.91,z:.32,yaw:Math.PI/2,pitch:-.58 }
+  const model = furniture(), tray = model.trays[0]!
+  model.update(f)
+  const start = tray.cup.position.clone()
+  const inventory = structuredClone(s.farm.inventory)
+  i.update(p,'act',dt)
+  expect(i.hud(p).choosingDrink).toBe(true)
+  i.update(p,kind,dt)
+  i.update(p,kind === 'tea' ? 'coffee' : 'tea',dt)
+  expect(f.drink?.kind).toBe(kind)
+  const audio = {play:vi.fn(), care:vi.fn()}
+  for (let n=1;n<=300;n++) {
+    s.step(dt,false,'normal',p)
+    i.update(p,undefined,dt)
+    presentContacts(s.contacts,s.time,audio)
+    if (n===60) {
+      expect(model.update(f)?.weight).toBe(1)
+      expect(tray.stream.visible).toBe(true)
+      expect(tray.cup.position).toEqual(start)
+    }
+  }
+  model.update(f)
+  expect(f.drink).toBeUndefined()
+  expect(tray.stream.visible).toBe(false)
+  expect(tray.cup.position).toEqual(start)
+  expect(audio.play.mock.calls.flat()).toEqual(['pour','china','sip','china'])
+  expect(s.farm.inventory).toEqual(inventory)
+  expect(s.farm.activeSeconds).toBe(0)
+  expect(s.contacts.snapshot()).toEqual([])
+})
+
+it.each(['cancel','blur','turn','tool','locked'] as const)('07A H07 %s during a pour does not resume or grant anything', how => {
+  const { s,f,i } = scene()
+  const p = { ...homePose(),x:-2.05,z:4.04,yaw:Math.PI/2,pitch:-.5 }
+  i.update(p,'act',dt)
+  i.update(p,'coffee',dt)
+  for (let j=0;j<60;j++) s.step(dt,false,'normal',p)
+  expect(f.drink?.kind).toBe('coffee')
+  if (how==='blur') i.interrupt(p)
+  if (how==='turn') p.yaw = 0
+  if (how==='locked') s.status = 'locked'
+  i.update(p,how==='tool' ? 3 : how==='cancel' ? 'cancel' : undefined,dt)
+  expect(f.drink).toBeUndefined()
+  expect(i.slot).toBe(how==='tool' ? 3 : 0)
+  expect(s.contacts.snapshot()).toEqual([])
+})
+
+it('07A H02 H05 H08 window and fire respond locally, seat leaves on safe ground', () => {
+  const { s,f,i } = scene()
+  const p = { ...homePose(),x:-2.73,z:3.78,pitch:-.42 }
+  const b = bodies.find(b => b.id==='hearth')!
+  f.use(b,p,[],1)
+  s.step(dt,false,'normal',p)
+  expect(f.crackle).toBeGreaterThan(.7)
+  f.window.reset(true)
+  Object.assign(p,{x:-2.6,z:8.86})
+  s.step(dt,false,'normal',p)
+  expect(f.draft).toBeGreaterThan(.7)
+  Object.assign(p,{x:-1.68,z:4.91})
+  f.use(bodies.find(b => b.id==='fireside')!,p,[],2)
+  expect(f.rest).toBeDefined()
+  i.interrupt(p)
+  expect(f.rest).toBeUndefined()
+  expect(walkable(p.x,p.z,s.obstacles)).toBe(true)
+  Object.assign(p,{x:0,z:0})
+  s.step(dt,false,'normal',p)
+  expect(f.draft+f.crackle).toBe(0)
+  expect(f.fire).toBe(true)
+})

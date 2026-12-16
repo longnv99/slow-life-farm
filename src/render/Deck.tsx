@@ -46,7 +46,7 @@ function Lantern({ id, interaction }: { id: string; interaction: Interaction }) 
   const material = useRef<MeshStandardMaterial>(null)
   const { x, z, h } = bodies.find((body) => body.id === id)!
   useFrame(() => {
-    const lit = !interaction.unlit.has(id)
+    const lit = interaction.lit(id)
     if (material.current) material.current.emissiveIntensity = lit ? 1.6 : 0
     if (light.current) light.current.intensity = lit ? 2.4 : 0
   })

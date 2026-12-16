@@ -1,5 +1,11 @@
 # Known issues
 
+## 07A · 16/12/2026
+
+- **H07A-02 · OPEN.** [Đo cabin và góc lò](evidence/07A/README.md). Đỉnh draw trung vị tăng 64 → 75 ở hiên và 37 → 51 ở góc lò trên bản trung gian và bản cuối (+37,84%, đỉnh 58). Khựng lần rót đầu 166,7 ms, có chờ chương trình vẽ. Đã chuẩn bị trước trên máy hỗ trợ. Không thấy khung >50 ms trong 10 lần pha trên bản cuối. Chưa đo đủ máy đích hoặc chi phí tải đầu. Chuyển phần profiling sang [11.0](../phases/11-qa.md), giữ issue và ngưỡng cũ.
+
+- **H07A-01 · OPEN.** [Bằng chứng](evidence/07A/README.md) trên Chromium, chưa xác nhận bằng máy đích. Cần chơi thường/Giảm rung, nhiều góc nhìn, kiểm ngón tay tại quai và chốt, độ che của tay áo khi với xa, nhịp nâng tách, chuyển tư thế, HUD nhỏ và âm qua loa/tai nghe. Tầm xa dùng phép chiếu theo hướng nhìn với giới hạn chiều dài tay. Hoàng hôn thật thuộc 08. Giữ toàn bộ issue 06A/06B.
+
 ## Rà soát sau PB-06 · 16/12/2026 · Lake-C06pGcX6
 
 Giữ toàn bộ issue bên dưới. [Hồ sơ tích hợp và lịch sử kiểm lại](evidence/integration-06/README.md).

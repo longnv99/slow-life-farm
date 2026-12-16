@@ -1,0 +1,62 @@
+﻿import { test, expect } from '@playwright/test'
+import { controls, open, trackScene, walk } from '../../tests/browser/support'
+test.use({ viewport:{width:1366,height:768}, video:'off' })
+test('room draws @performance', async ({page}) => {
+  await trackScene(page)
+  const errors = await open(page)
+  const aim = controls(page,false)
+  await aim(0,2.15,1.25)
+  await page.keyboard.press('e')
+  await page.waitForTimeout(900)
+  await aim()
+  await walk(page,'s',4.86)
+  await walk(page,'a',-1.96)
+  await aim(-3.45,3.1,.97)
+  await page.waitForTimeout(3000)
+  const hud=page.locator('.feedback')
+  const draws=async() => page.evaluate(async () => {
+    const w=window as Window & {draws:number}
+    const a=[]
+    for(let i=0;i<10;i++) {
+      w.draws=0
+      await new Promise(requestAnimationFrame)
+      a.push(w.draws)
+    }
+    return a.sort((a,b)=>a-b)[5]
+  })
+  await page.evaluate(()=>{
+    const w=Object.assign(window,{frames07:[] as number[][],tag07:'start'})
+    let prev=performance.now()
+    function frame(now:number){
+      if(now-prev>50)w.frames07.push([now-prev,w.tag07])
+      prev=now
+      requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+  })
+  console.log('unlit',await draws())
+  for(let i=1;i<=10;i++){
+    await page.evaluate(j=>{window.tag07='fire'+j},i)
+    await page.keyboard.press('e')
+    await expect(hud).toContainText(i%2?'Tắt · Lò':'Nhóm lửa')
+    await page.waitForTimeout(1100)
+    console.log(i,await draws())
+  }
+  await page.keyboard.press('e')
+  await expect(hud).toContainText('Tắt · Lò')
+  await aim(-3.45,4.04,.81)
+  await page.evaluate(()=>{window.tag07='drinks'})
+  console.log('tray',await draws())
+  for(let i=0;i<3;i++){
+    await page.keyboard.press('e')
+    await expect(page.locator('.drinks')).toBeVisible()
+    await page.keyboard.press(i%2?'2':'1')
+    await expect(hud).toContainText('Dừng · ')
+    await page.waitForTimeout(900)
+    console.log('pour',await draws())
+    await expect(hud).toContainText('Pha đồ uống')
+    console.log('returned',await draws())
+  }
+  console.log('over50ms',await page.evaluate(()=>window.frames07))
+  expect(errors).toEqual([])
+})

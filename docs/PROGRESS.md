@@ -10,7 +10,11 @@
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 đã triển khai. [Tích hợp sau PB-06](evidence/integration-06/README.md) còn PA02-01 FAIL giả lập 60 Hz, PA04-01 và thiết bị thật UNVERIFIED. |
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | PB-01–04, PB-05A/B và PB-06 theo [D67 và D69](DECISIONS.md). [Kiểm lại](evidence/integration-06/README.md) đã sửa giữ chuột và dây khi đổi cần, còn khựng ô 02 và thiếu playtest. |
-| [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
+| [07 · Homestead & Daily Life](../phases/07-homestead.md) | PARTIAL | D79 mở có điều kiện tại `6d02ffd`. Chỉ triển khai 07A, giữ nguyên 06A/06B PARTIAL. |
+| 07A · Home Interaction & Daily Activities | PARTIAL | 16/12/2026 · [LIFE-05, H01–08, ảnh, clip và P2](evidence/07A/README.md). Giữ world v5. Còn H07A-01 và các gate cũ. |
+| 07B · Persistence & Data Migration | NOT STARTED | Sau 07A |
+| 07C · Cooking & Food Experience | NOT STARTED | Sau 07B |
+| 07D · Decoration, Creative Mode & Journal | NOT STARTED | Sau 07C |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
@@ -18,6 +22,11 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 07A · 16/12/2026 · PARTIAL
+
+- [D79](DECISIONS.md), main sạch trước sửa, base toàn 07 `6d02ffd`. Đã nối H01–08, LIFE-05 trong phạm vi sinh hoạt tự chọn. Thử cửa kho, bàn trà trong nhà và hiên, ghế, giường, ánh lửa, gió, âm và ngắt. Không thêm giao dịch, trạng thái đói hoặc tua giờ.
+- Lake-BArGf-QB · [T2 Extended](evidence/07A/t2-final.txt) qua 32 selector, typecheck, lint, 326 unit và 86/86 Chromium chạy mới. [Hồ sơ P2, lệnh, ảnh, clip và giới hạn](evidence/07A/README.md). P2 hiên/phòng p95 16,7/16,8 ms, draw đỉnh trung vị 64 → 75 và 37 → 51. Sau chuẩn bị shader, 10 lần pha không có khung >50 ms. Kiểm tiếp H07A-01/02. Giữ toàn bộ issue và nghiệm thu 06A/06B. Chờ giao việc, dừng trước 07B.
 
 ## Tích hợp 06A và 06B sau PB-06 · 16/12/2026
 

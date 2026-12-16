@@ -152,8 +152,8 @@ function building(b: Batch, house: (typeof buildings)[number]) {
       for (let j = 0; j < 8; j++) b.board('#507363', s * 1.55, 0.18 + j * 0.32, 1.71, 0.9, 0.3, 0.05)
       b.board(trim, s * 1.55, 1.29, 1.68, 2.53, 0.09, 0.05, 1.25 * s)
     }
-    b.put('box', '#866455', -3.45, 4.85, 7, 1.04, 3.1, 0.89)
-    b.put('box', '#60473a', -3.45, 6.35, 7, 1.26, 0.22, 1.05)
+    b.put('box', '#866455', -3.45, 4.85, 2.67, 1.04, 3.1, 0.89)
+    b.put('box', '#60473a', -3.45, 6.35, 2.67, 1.26, 0.22, 1.05)
     for (let i = 0; i < 13; i++) b.board('#c48a53', 0, -0.043, -1.84 + i * 0.31, 10.2, 0.12, 0.304)
     b.put('box', '#365354', awning.x, awning.height, awning.z, awning.width, 0.16, awning.depth, awning.pitch)
     for (let i = 0; i < 18; i++) b.put('plank', beam, -5.1 + i * 0.6, 3.11, 0.08, 0.11, 0.2, 4.64, -0.18)
@@ -297,13 +297,23 @@ function furnishing(b: Batch, body: Body) {
     const top = kind === 'bench' ? 0.51 : kind === 'stall' ? 1 : kind === 'counter' ? 1.1 : h
     for (const s of [-1, 1])
       for (const t of [-1, 1]) {
-        const height = kind === 'stall' || (kind === 'bench' && t === (id === 'porch-seat' ? 1 : -1)) ? h : top
+        const height = kind === 'stall' || (kind === 'bench' && t === (id === 'porch-seat' || id === 'fireside' ? 1 : -1)) ? h : top
         b.board(beam, x + s * (w / 2 - 0.1), height / 2, z + t * (d / 2 - 0.1), 0.12, height, 0.12)
       }
     for (let i = 0; i < 5; i++)
       b.board('#b97c4b', x, top - 0.055, z + ((i - 2) * d) / 5, w, 0.11, d / 5 - 0.009)
     if (kind === 'bench')
-      for (let i = 0; i < 2; i++) b.board('#a76132', x, 0.83 + 0.18 * i, z + (id === 'porch-seat' ? d : -d) / 2, w, 0.16, 0.1)
+      for (let i = 0; i < 2; i++) b.board('#a76132', x, 0.83 + 0.18 * i, z + (id === 'porch-seat' || id === 'fireside' ? d : -d) / 2, w, 0.16, 0.1)
+    if (id === 'fireside') {
+      b.board('#914936', x, .57, z, 1.06, .12, .72)
+      for (const s of [-1, 1]) b.board('#edbf7a', x+s*.41, .635, z, .034, .015, .69)
+      b.board('#99432f', -1.87, .024, 5.07, 1.75, .014, 2.1)
+      for (const s of [-1,1]) {
+        b.board('#e1ad6a', -1.87+s*.79, .033, 5.07, .028, .004, 1.98)
+        for (const offset of [.82,.95]) b.board('#e1ad6a',-1.87,.033,5.07+s*offset,1.68,.004,.037)
+        for (let i=-12;i<=12;i++) b.board('#d3ab85',-1.87+i*.067,.024,5.07+s*1.09,.037,.011,.085)
+      }
+    }
     if (kind === 'stall') {
       for (let i = 0; i < 11; i++) {
         const color = i % 2 ? '#a94731' : '#ffe5af'
@@ -331,7 +341,7 @@ function furnishing(b: Batch, body: Body) {
         b.board('#a16740', x + side * .37, .31, z - .38, .71, .55, .04)
         b.put('pot', '#edb854', x + side * .14, .44, z - .42, .07, .08, .07)
       }
-    } else if (kind === 'table') {
+    } else if (id === 'kitchen') {
       b.put('pot', '#6c9485', x - 0.28, top + 0.129, z, 0.3, 0.25, 0.3)
       b.put('pot', '#f5d7ab', x + 0.18, top + 0.07, z + 0.09, 0.17, 0.14, 0.17)
     }

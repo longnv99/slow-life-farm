@@ -7,7 +7,7 @@ import { contactDelay } from '../animals/gesture'
 // These offsets time the visible stroke, never the inventory mutation.
 // First positive flow at the rose on the sixteenth 60 Hz step after a pour.
 export const impact = { till: .48, water: 16 / 60, sow: .144, feed: .144, pick: .24, remove: .24, irrigate: .21 }
-export type ObjectSound = 'latch' | 'slide' | 'wood' | 'cloth' | 'click' | 'lift'
+export type ObjectSound = 'latch' | 'slide' | 'wood' | 'cloth' | 'click' | 'lift' | 'pour' | 'sip' | 'china'
 type Kind = ObjectSound | Action | 'care' | 'gather' | 'irrigate'
 type State = 'started' | 'cancelled' | 'denied' | 'applied' | 'saved' | 'failed'
 export type Intent = {

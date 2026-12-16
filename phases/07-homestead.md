@@ -2,16 +2,29 @@
 
 **Mục tiêu** — Nhà gỗ có thể sử dụng hàng ngày, từ ngồi ngắm hồ đến nấu và đặt đồ, hoàn toàn tùy chọn.
 
-**Phụ thuộc** — [06B](06b-interaction.md) đạt PB-01–04, PB-05A, PB-05B, PB-06, tay và nền 06A, giao dịch và save 05–06. Đọc [LIFE_ECONOMY](../docs/LIFE_ECONOMY.md) và [ma trận H01–H16](../docs/INTERACTION_MATRIX.md).
+**Phụ thuộc** — Giao dịch và save 05–06, tay và nền 06A, [06B](06b-interaction.md) PB-01–04, PB-05A, PB-05B, PB-06. [D79](../docs/DECISIONS.md) mở có điều kiện trên nền đã triển khai tại `6d02ffd` (base toàn 07). 06A và 06B vẫn PARTIAL, giữ toàn bộ gate và issue. Đọc [LIFE_ECONOMY](../docs/LIFE_ECONOMY.md) và [ma trận H01–H16](../docs/INTERACTION_MATRIX.md).
 
 **Hiện trạng** — 06 có nhà đi vào được, tea, kitchen, bed và ghế có ghi chú. Sổ cá và bảng đàn tồn tại riêng. World v5 kiểm tra chính xác trường, tập khóa vật phẩm và cân bằng cá. Kiểm lại các mẫu tương tác đã bàn giao ở 06B.
 
-## Phạm vi và cách triển khai theo phiên
+## Bốn bước tuần tự, mỗi bước nhận việc riêng
 
-1. Nối cửa, cửa sổ, ngăn tủ, công tắc, ghế trong nhà/ngoài trời, giường, trà/cà phê và lò sưởi. Dùng neo, proxy, âm và điểm thoát của 06B. Cung cấp trạng thái đèn cho 08. Không để trang trí chặn hoạt động.
-2. Thiết kế migration trước khi thêm món. Xác định schema kế tiếp, defaults cho v1–5, trường sổ và công thức. Kiểm tra tồn cá sau bán và **tiêu thụ** theo loài. Cập nhật allowlist, validator, backup, JSON và fixture cùng nhau. Dùng hàng ghi hiện có. Không giảm kept hoặc xóa kỷ lục.
-3. Bốn công thức, nấu 2–5 s, thưởng thức/bán. Tách panel chọn món đang pause khỏi thời gian hành động active. Giao dịch cả lô sau kiểm lại nguyên liệu và chỗ cho kết quả. Không lưu tiến độ thao tác dở.
-4. Mười hai món snap, preview, xoay, đặt, hủy, nhấc lại. Dùng ID cố định, slot và góc hợp lệ. Thử Creative bằng bản nháp tách biệt. Gộp sổ cây, đàn, cá và món qua dữ liệu domain, không phục dựng lịch sử không có trong save.
+### 07A · Home Interaction & Daily Activities
+
+Sau nền D79. LIFE-05, H01–08, kiểm lối đi, hủy, ngắt và hồi quy đồng hồ, save, câu. H04 bàn giao override cho 08. Trạng thái nhà trong phiên, giữ world v5. Dừng trước 07B.
+
+Nối cửa, cửa sổ, ngăn tủ, công tắc, ghế trong nhà/ngoài trời, giường, trà/cà phê và lò sưởi. Dùng neo, proxy, âm và điểm thoát của 06B. Cung cấp trạng thái đèn cho 08. Không để trang trí chặn hoạt động.
+
+### 07B · Persistence & Data Migration
+
+Sau 07A. SAVE-01–05, FISH-01–05, nền dữ liệu LIFE-03/04/06. Thiết kế migration trước khi thêm món. Xác định schema kế tiếp, defaults cho v1–5, trường sổ và công thức. Kiểm tra tồn cá sau bán và **tiêu thụ** theo loài. Cập nhật allowlist, validator, backup, JSON và fixture cùng nhau. Dùng hàng ghi hiện có. Không giảm kept hoặc xóa kỷ lục.
+
+### 07C · Cooking & Food Experience
+
+Sau 07B. LIFE-03/05, H09–11. Bốn công thức, nấu 2–5 s, thưởng thức/bán. Tách panel chọn món đang pause khỏi thời gian hành động active. Giao dịch cả lô sau kiểm lại nguyên liệu và chỗ cho kết quả. Không lưu tiến độ thao tác dở.
+
+### 07D · Decoration, Creative Mode & Journal
+
+Sau 07C. LIFE-04–06, H12–16. Mười hai món snap, preview, xoay, đặt, hủy, nhấc lại. Dùng ID cố định, slot và góc hợp lệ. Thử Creative bằng bản nháp tách biệt. Gộp sổ cây, đàn, cá và món qua dữ liệu domain, không phục dựng lịch sử không có trong save.
 
 ## Ràng buộc và gate
 
@@ -25,4 +38,4 @@
 
 ## Prompt Codex
 
-Đọc AGENTS.md, docs/PROGRESS.md và phases/07-homestead.md. Sau khi xác minh 06B, làm đúng lát 07 được giao. Bảo toàn số cá theo loài, guard và lối đi. Ghi kết quả LIFE/SAVE/FISH, cập nhật hồ sơ và dừng.
+Đọc AGENTS.md, docs/PROGRESS.md và phases/07-homestead.md. Theo D79 trên nền 06A/06B PARTIAL, làm đúng lát 07 được giao. Bảo toàn số cá theo loài, guard và lối đi. Ghi kết quả LIFE/SAVE/FISH, cập nhật hồ sơ và dừng.

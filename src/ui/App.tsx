@@ -82,6 +82,9 @@ export function App({ supported }: { supported: boolean }) {
     plotId: '',
     animal: -1,
     placing: false,
+    choosingDrink: false,
+    sipping: false,
+    manualLamp: false,
     gathering: 0,
     usingTool: false,
     activity: '',
@@ -308,6 +311,9 @@ export function App({ supported }: { supported: boolean }) {
               last.animal === next.animal &&
               last.gathering === next.gathering &&
               last.placing === next.placing &&
+              last.choosingDrink === next.choosingDrink &&
+              last.sipping === next.sipping &&
+              last.manualLamp === next.manualLamp &&
               last.usingTool === next.usingTool &&
               last.activity === next.activity &&
               last.supply === next.supply &&
@@ -410,7 +416,8 @@ export function App({ supported }: { supported: boolean }) {
       {session.status !== 'locked' && farm.pendingCatch && <Result session={session} />}
       <div
         className={
-          'feedback' + (hud.plotId || animal ? ' farming' : '') + (hud.slot === 2 ? ' choosing' : '')
+          'feedback' + (hud.plotId || animal ? ' farming' : '') + (hud.slot === 2 ? ' choosing' : '') +
+          (hud.sipping ? ' sipping' : '')
         }
         aria-live="polite"
       >
@@ -483,6 +490,16 @@ export function App({ supported }: { supported: boolean }) {
           </button>
         ))}
       </footer>
+      {hud.choosingDrink && (
+        <div className="drinks" role="group" aria-label="Pha đồ uống">
+          <button {...activate(() => input.send('tea'))}><kbd className="keyboard">{keyName(keys.slot1)}</kbd>Trà nóng</button>
+          <button {...activate(() => input.send('coffee'))}><kbd className="keyboard">{keyName(keys.slot2)}</kbd>Cà phê</button>
+          <button {...activate(() => input.send('cancel'))}>Thôi</button>
+        </div>
+      )}
+      {hud.manualLamp && (
+        <button className="stop-tool" {...activate(() => input.send('autoLight'))}>Đèn tự động</button>
+      )}
       {hud.placing && (
         <button className="stop-tool" {...activate(() => input.send('rotate'))}>Xoay 90°</button>
       )}

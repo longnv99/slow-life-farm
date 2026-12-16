@@ -200,6 +200,9 @@ add(
   'Từ hiên nhìn thẳng ra bến, con đường đất ôm trọn vòng hồ.',
 )
 add('bench', 'porch-seat', 3.36, 1.28, 1.96, .74, 1.1, 'Ghế hiên')
+add('bench', 'fireside', -1.68, 5.94, 1.12, .78, 1.1, 'Ghế bên lò')
+add('fixture', 'hearth', -3.45, 2.67, 1.92, 1.02, 1.66, 'Lò sưởi')
+add('table', 'coffee-table', -3.81, 4.04, 1.12, .86, .84, 'Bàn trà')
 add('table', 'cabinet', .92, 9.5, 1.65, .76, 1.06)
 add('bed', 'bed', 3.35, 8.2, 2, 3, 1, 'Giường gỗ', 'Cửa sổ đầu giường đón nắng sớm.')
 add('table', 'kitchen', -3.65, 6, 1.4, 3, 0.95, 'Bàn bếp', 'Kệ bếp bằng gỗ thông, mặt bàn còn thơm mùi gỗ.')

@@ -1,14 +1,15 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 16/12/2026
 
-**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. Chưa đủ điều kiện sang 07.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 mở có điều kiện theo [D79](docs/DECISIONS.md). 07A PARTIAL, dừng trước 07B.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
-| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, PA-04 tại `0e30cba`, PB-01 tại `3df2ffa`, PB-02 tại `0fc56e1`, PB-03 tại `3d1d40b`, PB-04 tại `a9a3035`, PB-05A tại `51ae466`, QA V2 tại `0b9d3b3`, PB-05B tại `1c1fd5d`, PB-06 tại `b8974db`, bản tích hợp trong cây làm việc, package `0.0.1`, world schema v5. |
+| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, PA-04 tại `0e30cba`, PB-01 tại `3df2ffa`, PB-02 tại `0fc56e1`, PB-03 tại `3d1d40b`, PB-04 tại `a9a3035`, PB-05A tại `51ae466`, QA V2 tại `0b9d3b3`, PB-05B tại `1c1fd5d`, PB-06 tại `b8974db`, tích hợp tại `6d02ffd`, 07A trong cây làm việc, package `0.0.1`, world schema v5. |
+| [07A](docs/evidence/07A/README.md) · Lake-BArGf-QB | PARTIAL. D79 mở 07 trên `6d02ffd`. T2 Extended qua 32 selector, 326 unit và 86 Chromium. Đã xử lý khựng lần rót đầu trên máy kiểm thử. Giữ H07A-01/02, 06A/06B PARTIAL. [Backlog 11](phases/11-qa.md) nhận chi phí vẽ và tải đầu. Chờ playtest và máy đích. Dừng trước 07B. |
 | Tích hợp sau PB-06 | Đã sửa mất giữ chuột khi nhấn 6 giữa hai khung và dây xuất hiện trước cán. Báo đúng bộ đệm động, chuẩn bị sớm texture và shader. Giữ save, luật, chất lượng và thời gian animation. [Clip trước](docs/evidence/integration-06/before/quick.webm) và [sau](docs/evidence/integration-06/after/quick.webm). |
 | Kiểm lại | 82 Chromium và 8 ca Chrome/Edge đã chọn qua. P2 bến >100 ms từ 3 còn 0, hiên đỉnh 83,3 → 33,4 ms. Vườn còn 4 khung >100 ms. Mở mới tới HUD tăng 2,1%, reload tăng 2,8%. WASD khi kéo 40/40, vuốt giả lập 60 Hz p95 50,5 ms FAIL. |
-| Ưu tiên kế tiếp | Trên máy thật xác minh PA02-01, PA04-01, PB04-02, PB05B-03 và các issue còn mở. Chơi thường và Giảm rung, đo chuột/phím, vuốt, đổi tool, điểm chạm, âm, rung và HUD. Giữ mốc tích lũy 06A `a9f7402`, 06B `0e30cba`. Chờ nghiệm thu trước 07. |
+| Ưu tiên kế tiếp | Trên máy thật xác minh PA02-01, PA04-01, PB04-02, PB05B-03 và các issue còn mở. Chơi thường và Giảm rung, đo chuột/phím, vuốt, đổi tool, điểm chạm, âm, rung và HUD. Giữ mốc tích lũy 06A `a9f7402`, 06B `0e30cba`. Giữ nghiệm thu cũ khi mở 07 có điều kiện. |
 | Hạ tầng QA V2 | Từ `51ae466`, [D75](docs/DECISIONS.md) mở rộng D71 cho mọi phiên. Chọn T và P riêng, đối chiếu từng ca, dự kiến thời gian và cache trước khi chạy. [Phân tích log PB-02–04](docs/evidence/testing/v2.md) và [kết quả kiểm chứng](docs/PROGRESS.md). PB-05B và PB-06 áp dụng D75 cùng D71. |
 | Tài liệu | Kit v1.1 và tệp bàn giao được bổ sung sau mốc `6cbf4ab`. Nếu checkout riêng mốc đó, bạn sẽ thấy bộ tài liệu cũ. |
 | Kết quả kiểm toán trước PA-01 | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
@@ -42,7 +43,7 @@
 
 *A little farm. A quiet lake. A slower life.* Trò chơi 3D góc nhìn thứ nhất, một người chơi, trên trình duyệt desktop và mobile. Bối cảnh cao nguyên lấy cảm hứng Đà Lạt, gồm nhà gỗ, hiên nhìn ra hồ, rừng thông, vườn, nhà kính và đồng cỏ. Một cảnh liên tục, tiến trình lưu trên thiết bị, không cần tài khoản.
 
-Người chơi có thể gieo một luống rồi nghỉ, thu trứng, câu một con cá hoặc dành cả phiên để mở rộng farm. Mục tiêu cho phiên 5 phút là làm được một việc có ích. Phiên dài hơn dành cho chăm sóc, sưu tập và tùy biến. Nấu ăn, pha trà, nghỉ bên lò và trang trí thuộc kế hoạch 07. Trời, ánh sáng và âm thanh thay đổi theo môi trường thuộc 08.
+Người chơi có thể gieo một luống rồi nghỉ, thu trứng, câu một con cá hoặc dành cả phiên để mở rộng farm. Mục tiêu cho phiên 5 phút là làm được một việc có ích. Phiên dài hơn dành cho chăm sóc, sưu tập và tùy biến. 07A cho pha đồ uống và nghỉ bên lò. Nấu ăn và trang trí thuộc 07C và 07D. Trời, ánh sáng và âm thanh thay đổi theo môi trường thuộc 08.
 
 Tiêu chuẩn trải nghiệm là **điều khiển đơn giản, tiếp xúc thuyết phục, kết quả dễ hiểu**. Người chơi cần thấy nước chạm đúng ô, nghe chất liệu dưới chân và biết lúc nào đồ đã vào túi. Đây là đích thiết kế. Giữ quyền bỏ qua hoạt động, không phạt offline, không ép lịch, stamina, nhiệm vụ, nợ, chết vật nuôi hay quảng cáo. V1 không có multiplayer, xây tự do hoặc bản đồ mới. Xem [Game Design](docs/GAME_DESIGN.md).
 
@@ -90,7 +91,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 | [05 · Inventory](phases/05-inventory.md) | Túi, kho, quầy, phục hồi và đa thẻ | 15/12 · LIFE-01–02, SAVE-01–05, 99 unit |
 | [06 · Farm Expansion](phases/06-farm-depth.md) | 8 cây, đất mở rộng, nhà kính, đủ 5 loài nuôi. Mốc alpha | 15/12 · FARM-01–07, AN-01–04, AN-06, 136 unit, 24 ca Chromium qua nhiều lượt |
 
-**Đang thực hiện** — 06A đã có PA-01–04. [D60–63](docs/DECISIONS.md) mô tả tư thế tay và máy câu. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **06B PARTIAL** — Đã triển khai PB-01–04, PB-05A, PB-05B và PB-06 theo D67 và D69. **Chưa bắt đầu** — 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
+**Đang thực hiện** — 06A đã có PA-01–04. [D60–63](docs/DECISIONS.md) mô tả tư thế tay và máy câu. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **06B PARTIAL** — Đã triển khai PB-01–04, PB-05A, PB-05B và PB-06 theo D67 và D69. **Đã triển khai có điều kiện** — 07A. **Chưa bắt đầu** — 07B–07D, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
 
 ## 5. Gameplay đã triển khai và mức hoàn thiện
 
@@ -102,7 +103,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 | [Câu cá](docs/FISHING.md) | Rô phi, chép, trắm cỏ, hồi vân. Tích lực 1,5 giây, tầm 3–25 m, chờ, cắn, kéo, giữ/thả, kỷ lục. Cửa sổ giật 4 giây, Assist 7 giây. Quá căng >80% liên tục 2 giây hoặc quá chùng <20% trong 3 giây sẽ mất cá, Assist nhân đôi thời hạn. | Có hồi quy FSM và pending. Chốt loài/thời gian chờ khi phao chạm nước, thông số kéo khi bite. Không khôi phục giữa lúc quăng/kéo. Chưa kiểm với nguồn môi trường live. |
 | [Kinh tế và túi](docs/LIFE_ECONOMY.md) | 100 xu, 6 hạt mỗi giống xà lách, cà rốt, cà chua và 6 phân. Túi 24 ô, kho 48, stack 99. Xem giá, số lượng, xác nhận giao dịch, chuyển kho, mở đất và chuồng. Cứu trợ 3 hạt xà lách khi còn dưới 4 xu, hết hạt ở cả hai ngăn, hết cây và còn chỗ. | Có guard thiếu tiền, đầy kho, giao dịch lặp. Cân bằng thu nhập, giá và tốc độ mở rộng chờ playtest dài. Chưa nấu hay bán món ăn. |
 | [Lưu và phục hồi](src/persistence/world.ts) | Tự lưu, lưu thủ công, bản trước, điểm trước thay thế, export/import và xử lý xung đột thẻ. | 8 ca inventory qua ở audit. Luồng chăm gà qua reload chưa được xác nhận trọn vẹn. Dữ liệu phụ thuộc origin và hồ sơ trình duyệt. |
-| Đời sống và môi trường | Có nhà, công trình, sổ cá, thông tin đàn, âm công cụ, vật nuôi và câu. | Mẫu cửa, công tắc, ngăn kéo, nghỉ và đặt khay hoa chỉ tồn tại trong phiên. Chưa có bộ hoạt động nhà, sổ tổng, chu kỳ trời, thời tiết trực tiếp hoặc hệ âm môi trường hoàn chỉnh. |
+| Đời sống và môi trường | Có nhà, công trình, sổ cá, thông tin đàn, âm công cụ, vật nuôi và câu. | Mẫu cửa, công tắc, ngăn kéo, nghỉ và đặt khay hoa chỉ tồn tại trong phiên. 07A thêm sinh hoạt trong nhà, chưa có sổ tổng, chu kỳ trời, thời tiết trực tiếp hoặc hệ âm môi trường hoàn chỉnh. |
 
 ## 6. Đánh giá chất lượng sản phẩm hiện tại
 
@@ -183,7 +184,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 |---|---|---|---|
 | [06A · Player Movement & Game Feel](phases/06a-player.md) | 06 | Ổn định pose, camera, điều khiển và tay | PA-01–04, WORLD-01–04, FISH-01–05, SAVE-01–05 |
 | [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A, ngoại lệ PB-01–04, PB-05A, PB-05B và PB-06 theo D67 và D69 | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
-| [07 · Homestead & Daily Life](phases/07-homestead.md) | 06B | Nội thất dùng được, bếp, trang trí, sổ | LIFE-03–06, lối đi, SAVE-01–05, FISH-01–05 |
+| [07 · Homestead & Daily Life](phases/07-homestead.md) | D79 trên 06A/06B PARTIAL | Nội thất dùng được, bếp, trang trí, sổ | LIFE-03–06, lối đi, SAVE-01–05, FISH-01–05 |
 | [08 · Weather, Time & Audio](phases/08-environment.md) | 07 | Một nguồn môi trường cho hình, âm và gameplay | ENV-01–07, UX-05, hồi quy chung |
 | [09 · Visual Overhaul & Immersion](phases/09-visuals.md) | 08 | Hình nhất quán từ cảnh xa đến tay người chơi | VA-00–09, UX-04 và UX-07, đủ quyền, hết placeholder, hồi quy qua |
 | [10 · UI/UX Overhaul](phases/10-ux.md) | 09 | Luồng dễ đọc, thao tác được trên hai loại input | UI-00–05, UX-01–03 và UX-06, SAVE-01–05 |
@@ -209,7 +210,7 @@ Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase.
 
 ### 06B · Tương tác và mô phỏng vật lý nhẹ
 
-PB-01–04, PB-05A, PB-05B và PB-06 đã triển khai. D69 mở riêng tới PB-06, chưa đóng 06B và chưa mở 07. Chờ giao việc mới, giữ nguyên mọi yêu cầu nghiệm thu 06A và 06B. Giữ [hợp đồng proxy](docs/TECHNICAL.md) khi nối nội dung nhà. Kiểm cả chuột/phím và touch theo [World Interaction](docs/WORLD_INTERACTION.md) và từng ID trong ma trận.
+PB-01–04, PB-05A, PB-05B và PB-06 đã triển khai. D69 mở riêng tới PB-06. D79 cho mở 07 có điều kiện, giữ nguyên mọi yêu cầu nghiệm thu 06A và 06B. Giữ [hợp đồng proxy](docs/TECHNICAL.md) khi nối nội dung nhà. Kiểm cả chuột/phím và touch theo [World Interaction](docs/WORLD_INTERACTION.md) và từng ID trong ma trận.
 
 | Lát công việc | Phạm vi | Cách nghiệm thu |
 |---|---|---|
@@ -223,7 +224,9 @@ PB-01–04, PB-05A, PB-05B và PB-06 đã triển khai. D69 mở riêng tới PB
 
 ### 07 · Hoạt động trong nhà
 
-Dựa trên tay, proxy và cơ chế commit của 06B. Chốt migration **trước giao dịch bếp**. Thêm cửa, cửa sổ, đèn, ghế, giường, trà/cà phê, lò sưởi và sổ chung. Không thêm chỉ số đói hoặc tự tua giờ khi nghỉ.
+[Kế hoạch](phases/07-homestead.md) và [kết quả 07A](docs/evidence/07A/README.md). Base tích lũy 07 là `6d02ffd`. 07A Home Interaction & Daily Activities dùng tay, proxy và đồng hồ active trên nền 06B. Cửa kho hai cánh, ghế trong nhà, lò sưởi và hai bàn trà dùng được. Nhắm bàn, tương tác rồi chọn bằng nút hoặc phím hai ô đầu. Nhấn lại khi đang uống để dừng. X, rời đích, đổi dụng cụ hoặc pause đều ngắt. Trạng thái nhà chỉ trong phiên, giữ world v5.
+
+Dừng trước 07B Persistence & Data Migration. Chờ giao việc trước khi chốt migration. Sau đó mới đến 07C Cooking & Food Experience và 07D Decoration, Creative Mode & Journal. Không thêm chỉ số đói hoặc tự tua giờ khi nghỉ.
 
 - **LIFE-03** — Salad, trứng chiên, cá nướng, súp rau. Hành động active 2–5 giây. Kiểm nguyên liệu và chỗ trống ngay trước giao dịch. Hủy sớm không mất đồ, reload không nhân món, có thể dùng hoặc bán.
 - **LIFE-04** — 12 vật trang trí đặt theo điểm snap, xem trước, xoay, xác nhận/hủy, lưu đúng và không chắn cửa hay tuyến đi.

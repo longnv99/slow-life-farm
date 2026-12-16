@@ -2,6 +2,9 @@ import { Footsteps } from './footsteps'
 import type { Footfall, Surroundings } from '../world/surroundings'
 import { resident, type Species } from '../animals/config'
 const sounds = {
+  pour: [1730, .18, .083, 12],
+  sip: [1160, .21, .055, 3],
+  china: [3800, .052, .068, 1],
   milk: [950, .14, .09, 2],
   fleece: [2600, .19, .058, 2],
   straw: [1580, .24, .087, 3],
@@ -33,19 +36,25 @@ export class FarmAudio {
   private context?: AudioContext
   private noise?: AudioBuffer
   private feet?: Footsteps
+  private serving?: GainNode
+  stopServing() {
+    this.serving?.disconnect()
+    delete this.serving
+  }
   private silent = false
   get muted() { return this.silent }
   set muted(value: boolean) {
     this.silent = value
+    if (value) this.stopServing()
     this.feet?.mute(value)
   }
 
-  outdoor(air: Surroundings, contact: Footfall | undefined, rustle: boolean) {
+  outdoor(air: Surroundings, contact: Footfall | undefined, rustle: boolean, draft = 0, fire = 0) {
     // A gesture can unlock the context a few ticks before resume completes.
     // Schedule that first footfall on the audio clock, just like play().
     if (this.silent || !this.context || !this.noise) return
     this.feet ??= new Footsteps(this.context,this.noise)
-    this.feet.mix(air.wind,air.rain,air.cover)
+    this.feet.mix(air.wind,air.rain,air.cover*(1-draft),fire)
     if (contact) this.feet.play(contact)
     if (rustle) this.feet.play('rustle')
   }
@@ -82,10 +91,12 @@ export class FarmAudio {
   }
 
   pause() {
+    this.stopServing()
     if (this.context?.state === 'running') void this.context.suspend()
   }
 
   dispose() {
+    this.stopServing()
     void (this.context ?? this.prepared)?.close()
     delete this.context
     delete this.prepared
@@ -192,6 +203,12 @@ export class FarmAudio {
     const ctx = this.context
     if (this.muted || !ctx || !this.noise) return
     const [hz, duration, volume, count] = sounds[action]
+    const drink = action === 'pour' || action === 'sip' || action === 'china'
+    if (drink && !this.serving) {
+      this.serving = ctx.createGain()
+      this.serving.connect(ctx.destination)
+    }
+    const output = drink ? this.serving! : ctx.destination
     for (let i = 0; i < count; i++) {
       const t = ctx.currentTime + i * 0.056
       const source = ctx.createBufferSource()
@@ -202,8 +219,17 @@ export class FarmAudio {
       gain.gain.setValueAtTime(0, t)
       gain.gain.linearRampToValueAtTime(volume, t + 0.012)
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration)
-      source.connect(filter).connect(gain).connect(ctx.destination)
+      source.connect(filter).connect(gain).connect(output)
       source.start(t, Math.random() * 0.6, duration)
+    }
+    if (action === 'china') {
+      const chime = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime
+      chime.frequency.value = 1480
+      gain.gain.setValueAtTime(.016, t)
+      gain.gain.exponentialRampToValueAtTime(.0001, t+.22)
+      chime.connect(gain).connect(output)
+      chime.start(t)
+      chime.stop(t+.23)
     }
     if (action === 'milk') {
       const tone = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime

@@ -1,5 +1,11 @@
 # Technical Design · Development Kit 1.1
 
+## 07A · Sinh hoạt trong phiên
+
+- [Fixtures](../src/world/fixtures.ts) dùng các Panel PB-03 cùng proxy cho bước đi, tầm nhìn và kiểm quét cánh. Mỗi cánh kho có trục riêng. Góc nghỉ của fireside hướng về hearth. Hủy, đổi dụng cụ hoặc pause giải phóng hoạt động đang giữ. Mở cửa sổ làm giảm phần gió bị mái chặn gần cửa. Không đổi lượng mưa trong farm.
+- Đèn dùng `fixtures.lights` theo ID porch-light, dock-light và trail-light. Không có khóa nghĩa là Auto. `fixtures.lit(id, automatic)` chỉ nhận giá trị môi trường khi Auto, mặc định sáng đến 08. Công tắc và đèn hiên dùng chung một khóa. [Lò](../src/render/hearth.ts) có một nguồn sáng không đổ bóng, cường độ theo warmth. Crackle dùng cùng nguồn noise PB-06 qua gain riêng, giảm theo khoảng cách trong phòng, về 0 ngoài phòng. Mái vẫn dùng Shelter.
+- [Bàn trà](../src/render/tea.ts) ở hiên và trong nhà có điểm tựa trên mặt bàn, neo tay theo quai ấm, thìa và tách. Hành động kéo dài 4,93 giây active. Dùng Contacts.local và ngắt đường âm khi hủy. TargetPicker xác nhận lại bàn trong lúc chọn và pha. Không tạo giao dịch, buff hay migration. [Giới hạn và bằng chứng](evidence/07A/README.md).
+
 ## PB-06 · Bước chân, thực vật và vùng mái
 
 - [Surroundings.tick](../src/world/surroundings.ts) nhận pose sau move và unlocks, dùng cùng vòng 60 Hz. Đọc step PA-01 và landing một lần mỗi tick. [Ground](../src/world/ground.ts) dùng cùng kích thước ao, đá lát và lối gỗ với cảnh. Dấu chân chỉ sinh trên đường ẩm. Dùng `?pb06=rain` để thử mưa liên tục, `?pb06=shower` để tạnh sau 12 giây active hoặc `?pb06=calm` để lặng gió. Mặc định có gió nhẹ và một dải đường ẩm trước bến. Không gọi mạng, không ghi save, FarmSession vẫn nhận normal.

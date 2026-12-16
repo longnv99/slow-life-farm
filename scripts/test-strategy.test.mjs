@@ -120,6 +120,15 @@ test('PB-03 shares object guards with targeting, locomotion, AI, camera, hands, 
   }
 })
 
+test('07A H01–08 keep fixture timing, proxy and both input journeys', () => {
+  for (const path of ['render/tea.ts','render/hearth.ts','render/hands.ts','world/fixtures.ts',
+    'input/input.ts','render/Lake.tsx','core/loop.ts','audio/footsteps.ts','ui/App.tsx']) {
+    const result = plan(['src/'+path], { task:'sub-phase' })
+    includes(result,'fixtures')
+    checkUnits(result,['fixtures', ...core])
+  }
+})
+
 test('P08 and C01–03 keep the quick rod selection journey on input and rig changes', () => {
   for (const file of ['src/input/input.ts','src/input/browser.ts','src/render/Lake.tsx','src/render/tackle.ts']) {
     const result = plan([file], { task: 'sub-phase' })

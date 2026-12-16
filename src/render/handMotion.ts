@@ -89,7 +89,8 @@ export class HandMotion {
       ((slot === 2 && (effect.action === 'sow' || effect.action === 'feed')) ||
         (slot === 4 && effect.action === 'pick'))
     const usingRod = slot === 5 && f.locked
-    const active = !!session.fixtures.gesture || !!session.fixtures.preview || usingRod || collecting || (this.cue > 0 && (slot === 0 || slot === 4)) || (farm && age < (slot === 4 ? .79 : .57))
+    const active = !!session.fixtures.gesture || !!session.fixtures.drink?.kind || !!session.fixtures.preview ||
+      usingRod || collecting || (this.cue > 0 && (slot === 0 || slot === 4)) || (farm && age < (slot === 4 ? .79 : .57))
     const target = active && slot === this.slot ? 1 : 0
     this.action = damp(this.action, target, target ? 17 : 11, dt)
     if (this.action < 1e-5) this.action = 0

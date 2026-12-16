@@ -199,7 +199,7 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | H01 | Mới | 07 | Cửa nhà/kho | Mở/đóng | Gần, không vướng | A | A |
 | H02 | Mới | 07 | Cửa sổ | Mở/khép | Gần | A | A |
 | H03 | Mới | 07 | Ngăn tủ | Kéo/đẩy | Lối trống | A | A |
-| H04 | Nâng | 08 | Đèn porch/dock/trail, công tắc | Bật/tắt/Auto | Gần | A/chọn | A/chạm |
+| H04 | Nâng | 07A → 08 | Đèn porch/dock/trail, công tắc | Bật/tắt/Auto, 08 nối trời | Gần | A/chọn | A/chạm |
 | H05 | Nâng | 07 | Ghế north/east, hiên | Ngồi/đứng | Có điểm ra | A | A |
 | H06 | Nâng | 07 | bed | Nằm/dậy | Gần | A | A |
 | H07 | Nâng | 07 | tea | Pha trà/cà phê | Tại bàn | A, chọn | A, chạm |

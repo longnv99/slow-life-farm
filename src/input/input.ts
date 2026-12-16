@@ -3,7 +3,7 @@ import { preview, timing } from '../config'
 import { actions, defaultControls, normalizeKey, type Action } from './controls'
 
 export type Supply = CropId | 'fertilizer'
-export type Command = 'act' | 'rotate' | 'cancel' | 'stopTool' | number | { supply: Supply }
+export type Command = 'act' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'autoLight' | number | { supply: Supply }
 
 export type InputFrame = {
   jump: boolean
@@ -116,7 +116,7 @@ export class Input {
   send(command: Command) {
     if (command === 'cancel') this.commands.length = 0
     if (command !== 'act') this.jumpTicks = 0
-    this.commands.push(command === 'act' ? { command, aimId: this.aimId, press: ++this.press } : { command })
+    this.commands.push(command === 'act' || command === 'autoLight' ? { command, aimId: this.aimId, press: ++this.press } : { command })
   }
 
   jump(now = performance.now()) {
@@ -138,6 +138,10 @@ export class Input {
       this.onRun?.(this.running)
     }
     if (!first) return
+    if (this.aimId === 'choose-drink' && (action === 'slot1' || action === 'slot2')) {
+      this.send(action === 'slot1' ? 'tea' : 'coffee')
+      return
+    }
     // Preserve a short down/up between ticks without extending a sampled hold.
     if (motion || action === 'run') this.pressed.add(action)
     if (action === 'jump') this.jump()

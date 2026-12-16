@@ -188,3 +188,7 @@ Ngày 16/12/2026. [PB-06](evidence/06B/PB-06/README.md) đọc bước PA-01 sau
 ### D78 · Giữ lệnh khi đổi cần và chuẩn bị tài nguyên cho lần dùng đầu
 
 Ngày 16/12/2026, [kiểm tích hợp trên PB-06](evidence/integration-06/README.md). Phân loại giữ chuột theo lệnh chọn gần nhất còn chờ ở điểm câu. Interaction kiểm lại điều kiện theo thứ tự tick. Phao vẫn đi theo FSM, chỉ vẽ dây khi đã chuyển sang cán cần. Khai báo các bộ đệm cập nhật thường xuyên khi tay và hiệu ứng trở lại khung hình. Với KHR_parallel_shader_compile, chuẩn bị sớm chương trình viền, dự báo, nước và lô gieo, nạp map biển và bóng tiếp xúc đang bật. Không thêm pass, thay đổi chất lượng, tick, thời điểm giao dịch hay schema. Giữ D66 cho vuốt, tiếp tục kiểm PB04-02 và PB05B-03. D69 không mở 07.
+
+### D79 · Mở có điều kiện Phase 07
+
+Ngày 16/12/2026, chủ dự án cho phép mở [07](../phases/07-homestead.md) trên nền 06A và 06B PARTIAL tại `6d02ffd0d88409a8b34994c146477250e0912eda`. Thay điểm dừng sau PB-06 của D69/D78. Giữ nguyên issue, playtest, máy đích, stress, soak, ngưỡng và nghiệm thu còn thiếu. Bốn bước tuần tự 07A → 07B → 07C → 07D, chỉ giao 07A. Giữ điều kiện vào 08 sau gate 07. Sinh hoạt dùng thời gian active, không chi phí, không phạt hoặc tua giờ. Trạng thái tạm của nhà ở Fixtures, không sửa world v5. Dừng trước migration.
