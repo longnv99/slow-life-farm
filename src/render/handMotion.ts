@@ -1,5 +1,5 @@
 import type { FarmSession } from '../farm/session'
-import { flightTime } from '../fishing/cast'
+import { RodMotion } from './fishingRig'
 import { Pour } from './wateringRig'
 import { HoeStroke } from './hoeRig'
 import { player } from '../world/layout'
@@ -27,8 +27,7 @@ export class HandMotion {
   hoe = new HoeStroke()
   pour = new Pour()
   action = 0
-  pitch = 0
-  yaw = 0
+  rod = new RodMotion()
   pendulum = 0
   private angularSpeed = 0
   private speed = 0
@@ -89,18 +88,14 @@ export class HandMotion {
       age < 0.8 &&
       ((slot === 2 && (effect.action === 'sow' || effect.action === 'feed')) ||
         (slot === 4 && effect.action === 'pick'))
-    const usingRod = slot === 5 && f.locked && f.phase !== 'Caught'
+    const usingRod = slot === 5 && f.locked
     const active = !!session.fixtures.gesture || !!session.fixtures.preview || usingRod || collecting || (this.cue > 0 && (slot === 0 || slot === 4)) || (farm && age < (slot === 4 ? .79 : .57))
     const target = active && slot === this.slot ? 1 : 0
     this.action = damp(this.action, target, target ? 17 : 11, dt)
     if (this.action < 1e-5) this.action = 0
-    const tension = f.phase === 'Reeling' ? f.tension / 100 : f.phase === 'Bite' ? 0.4 : 0
-    const flick = f.phase === 'Casting' ? Math.exp((-7 * f.elapsed) / flightTime(f.cast)) : 0
-    const bend = f.phase === 'Charging' ? f.cast * 0.014 : flick * 0.53 + tension * 0.32
     if (this.slot === 1) this.action = this.hoe.weight
     if (this.slot === 3) this.action = this.pour.lift
-    this.pitch = damp(this.pitch, usingRod ? bend : 0, 22, dt)
-    this.yaw = damp(this.yaw, f.phase === 'Reeling' ? f.side * 0.12 : 0, 16, dt)
+    this.rod.frame(f, dt, steady, this.slot === 5, yaw)
 
     if (steady) {
       this.pendulum = this.angularSpeed = this.speed = 0

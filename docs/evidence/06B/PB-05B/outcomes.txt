@@ -1,0 +1,12 @@
+
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/fishing.test.ts -t PB-05B
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 20 skipped (23)
+   Start at  16:52:12
+   Duration  3.36s (transform 772ms, setup 0ms, import 1.90s, tests 1.10s, environment 0ms)

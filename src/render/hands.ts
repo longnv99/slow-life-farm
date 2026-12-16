@@ -5,8 +5,8 @@ import { gap, nearby, type Pose } from '../world/navigation'
 import { HandMotion } from './handMotion'
 import { harvestBasket } from './harvestBasket'
 import { handModels } from './handModel'
+import { landingRig } from './landingRig'
 import { implementsForHands } from './implements'
-import { fishingRig } from './fishingRig'
 import { guideGrip, hoeEdge, hoeHead, impactPitch } from './hoeRig'
 import { handleAngle, wateringRig } from './wateringRig'
 import { tackle } from './tackle'
@@ -157,14 +157,22 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
     socket.rotation.set(
       blend(3) +
         tilt -
-        (shaft ? lower * 1.84 : 0) +
-        (main ? motion.pitch * action : 0) -
+        (shaft ? lower * 1.84 : 0) -
         (hanging ? 0 : tuck * 0.34) +
         (holding ? 0 : run * 0.57),
-      blend(4) + (main ? motion.yaw * action : 0) - sign * motion.sway * 1.8,
+      blend(4) - sign * motion.sway * 1.8,
       blend(5) + swing * 0.045,
       'YXZ',
     )
+    const rod = motion.rod
+    if (main && motion.slot === 5) {
+      socket.rotation.x += rod.pitch * action
+      socket.rotation.y += rod.yaw * action
+      socket.rotation.z += rod.roll * action
+      socket.position.x += (rod.offset * narrow + (1 - narrow) * .17) * action
+      socket.position.y += (rod.lift - .025) * action
+      socket.position.z += rod.extension * action
+    }
     if (!main && motion.slot === 3) socket.position.z += 0.26 * motion.action
     const target = motion.pour.target
     if (main && motion.slot === 3 && target) {
@@ -204,9 +212,12 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
       const reach = Math.min(1, assist / 0.85)
       constrain(anchor, socket, root, reach * reach * (3 - 2 * reach))
     }
-    hand.rotation.y = mix(blend(6), hoe ? 1.12 : -1.92, assist)
+    const wrist = motion.slot === 5 ? .065 * Math.sin(rod.turn) - .04 * rod.load : 0
+    const twist = main && motion.slot === 5 ? action * (.07 * rod.load - .045 * rod.pitch) : 0
+    hand.rotation.y = mix(blend(6) + twist, hoe ? 1.12 : -1.92 + wrist, assist)
     const lean = hoe && !main ? assist * motion.hoe.strike : 0
     shoulder.set(0.175, -0.215 - lean * 0.215, 0.05 - lean * 0.079)
+    if (!main && motion.slot === 5) shoulder.z -= rod.offset * assist * .32
     if (!main && motion.slot === 3) shoulder.z += 0.15 * motion.action
     model.curl(
       assist
@@ -228,7 +239,7 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
             : assist,
     )
   }
-  return { root, socket, place, solve, curl: model.curl, elbow, arm, hand, sleeve, shoulder }
+  return { ...model, root, socket, place, solve, elbow, shoulder }
 }
 
 function distance(camera: PerspectiveCamera, b: Body) {
@@ -241,8 +252,7 @@ function distance(camera: PerspectiveCamera, b: Body) {
 export function hands() {
   const motion = new HandMotion(),
     models = handModels()
-  const line = tackle(),
-    fishing = fishingRig(line)
+  const line = tackle()
   const left = limb(models.left, -1),
     right = limb(models.right, 1)
   const blade = new Vector3(), handle = new Vector3()
@@ -253,7 +263,9 @@ export function hands() {
     body = new Group()
   group.add(body, line.effects)
   body.add(left.root, right.root)
-  const tools: Object3D[] = [...implementsForHands(), line.grip]
+  const implementsList = implementsForHands()
+  const catchRig = landingRig(body, left, line, implementsList[3]!)
+  const tools: Object3D[] = [...implementsList, line.grip]
   const water = wateringRig(tools[2]!)
   group.add(water.stream)
   const basket = harvestBasket()
@@ -303,14 +315,15 @@ export function hands() {
       collecting,
     )
     const shown = motion.slot
-    body.visible = !session.fixtures.rest && session.fishing.phase !== 'Caught'
+    body.visible = !session.fixtures.rest && (session.fishing.phase !== 'Caught' || shown === 5)
     body.position.copy(camera.position)
     // Observe the load from above when looking down. Only aim a raised
     // implement with the eyes. Hanging loads remain vertical in world space.
     const pitch = camera.rotation.x
     const grounded = shown === 1 || shown === 3
     // Lift the pouch clear of the seed palette when looking down at a bed.
-    const follow = poses[shown]!.left || grounded ? 0 : motion.action * (shown === 2 ? .63 : 1)
+    const presenting = catchRig.active && shown === 5 && slot === 5 && session.fishing.phase === 'Idle'
+    const follow = presenting ? catchRig.follow : poses[shown]!.left || grounded ? 0 : motion.action * (shown === 2 ? .63 : 1)
     const lean = Math.min(0, pitch + 0.73) * (1 - (grounded ? motion.action : follow))
     // Let the player look around a pouring arm. Counter only the yaw
     // necessary to keep the spout aimed at the accepted plot.
@@ -357,17 +370,18 @@ export function hands() {
       tool.visible = shown === i + 1
     }
     water.update(shown === 3 && slot === 3 && motion.pour.tilt > 0 ? motion.pour.target : undefined, dt)
-    line.update(pose, session.fishing, slot, session.time, dt)
-    const assist =
-      fishing.approach(session.fishing.phase, dt, shown === 5) * Math.min(1, motion.action * 1.01)
+    line.update(pose, session.fishing, slot, session.time, motion.rod, steady)
+    const assist = motion.rod.contact * Math.min(1, motion.action * 1.01)
     left.place(
       poses[shown]!,
       motion,
       camera,
       level,
       shown === 1 ? motion.hoe.guide : assist,
-      shown === 1 ? guide : fishing.knob,
+      shown === 1 ? guide : line.knob,
     )
+    catchRig.update(session, camera, shown === 5 && slot === 5, dt, steady)
+    if (catchRig.active) line.effects.visible = false
     gardening.update(session, shown, motion.pour.lift, motion.lower, plant)
     care.update(session, shown, motion.lower, animal)
     // A frame can cover multiple harvests. Only committed snapshots feed the basket.
@@ -417,7 +431,8 @@ export function hands() {
   return {
     group,
     motion,
-    fishing,
+    fishing: line,
+    catchRig,
     water,
     basket,
     gardening,

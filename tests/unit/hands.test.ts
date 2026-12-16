@@ -4,6 +4,7 @@ import { homePose } from '../../src/core/preview'
 import { crops, varieties } from '../../src/farm/config'
 import { harvestBasket } from '../../src/render/harvestBasket'
 import { FarmSession } from '../../src/farm/session'
+import { arc, flightTime } from '../../src/fishing/cast'
 import { hands } from '../../src/render/hands'
 import { land, player } from '../../src/world/layout'
 
@@ -163,6 +164,104 @@ describe('temporary produce in the harvest basket', () => {
     expect(visible()).toHaveLength(2)
     basket.update(undefined, start + 4)
     expect(visible()).toHaveLength(0)
+  })
+})
+
+describe('PB-05B fishing rig', () => {
+  it.each([30, 60, 90, 144])('C05–08 constrains the full turn, pause and release at %i Hz', (hz) => {
+    const { rig, session, frame, pose, camera } = scene(5)
+    pose.z = -18.5
+    pose.pitch = -.43
+    const f = session.fishing
+    const { left, right, fishing, motion } = rig
+    f.origin = { ...pose }
+    f.phase = 'Bite'
+    f.cast = 10
+    f.distance = 1.8
+    f.force = 42
+    for (let i = 0; i < hz / 2; i++) frame(1 / hz)
+    f.phase = 'Reeling'
+    f.tension = 55
+    f.winding = true
+    f.elapsed = 1
+    const state = JSON.stringify(f)
+    const pt = new Vector3(), knob = new Vector3(), bob = new Vector3()
+    let closest = Infinity, maxGap = 0, reach = 0
+    for (let i = 0; i < hz; i++) {
+      frame(1 / hz, hz === 90)
+      fishing.knob.getWorldPosition(knob)
+      fishing.bail.worldToLocal(pt.fromBufferAttribute(fishing.points, 0))
+      expect(pt.length()).toBeCloseTo(.041, 4)
+      expect(pt.z).toBeCloseTo(0, 4)
+      maxGap = Math.max(maxGap, knob.distanceTo(left.socket.getWorldPosition(pt)))
+      reach = Math.max(reach, left.elbow.distanceTo(left.arm.position))
+      expect(right.arm.position.y).toBeLessThan(right.socket.position.y)
+      fishing.bob.getWorldPosition(bob).project(camera)
+      const vertices = left.hand.geometry.attributes.position!
+      for (let j = 0; j < vertices.count; j += 4) {
+        pt.fromBufferAttribute(vertices, j).applyMatrix4(left.hand.matrixWorld).project(camera)
+        closest = Math.min(closest, Math.hypot((pt.x - bob.x) * camera.aspect, pt.y - bob.y))
+      }
+    }
+    expect(closest).toBeGreaterThan(.06)
+    expect(reach).toBeCloseTo(.27, 4)
+    expect(maxGap).toBeLessThan(.00001)
+    expect(JSON.stringify(f)).toEqual(state)
+    const turn = motion.rod.turn
+    expect(turn).toBeGreaterThan(2 * Math.PI)
+    const bend = motion.rod.bend
+    frame(0)
+    expect(motion.rod.turn).toBe(turn)
+    f.interrupt()
+    f.tension = 9
+    for (let i = 0; i < hz / 2; i++) frame(1 / hz)
+    expect(motion.rod.turn).toBe(turn)
+    expect(motion.rod.bend).toBeLessThan(bend)
+    expect(motion.rod.contact).toBe(1)
+  })
+
+  it.each([3, 25])('C02–08 aligns arc, guides and float at %i m', (metres) => {
+    const { rig, session, frame, pose } = scene(5)
+    pose.z = -18.5
+    const f = session.fishing
+    f.origin = { ...pose }
+    f.cast = f.distance = metres
+    f.phase = 'Charging'
+    for (let i = 0; i < 40; i++) frame()
+    const raised = rig.right.socket.rotation.x
+    f.phase = 'Casting'
+    const { bob, eyes, points } = rig.fishing
+    const pt = new Vector3(), eye = new Vector3()
+    for (let i = 0; i <= 60; i++) {
+      f.elapsed = flightTime(metres) * i / 60
+      frame(flightTime(metres) / 60)
+      const at = arc(f.origin, metres, i / 60)
+      expect(bob.position.distanceTo(pt.set(at.x, at.y, at.z))).toBeLessThan(.00001)
+      for (const [j, guide] of eyes.entries())
+        expect(pt.fromBufferAttribute(points, j + 1).distanceTo(guide.getWorldPosition(eye))).toBeLessThan(.00001)
+      expect(pt.fromBufferAttribute(points, 36).distanceTo(bob.localToWorld(eye.set(0, .073, 0)))).toBeLessThan(.00001)
+    }
+    expect(rig.right.socket.rotation.x).toBeLessThan(raised)
+    f.phase = 'Waiting'
+    f.elapsed = 0
+    f.wait = 8
+    frame()
+    expect(rig.ripple.x).toBeCloseTo(bob.position.x)
+    expect(rig.ripple.y).toBeCloseTo(bob.position.z)
+    const sag = () => (points.getY(4) + points.getY(36)) / 2 - points.getY(20)
+    const slack = sag()
+    f.phase = 'Reeling'
+    f.elapsed = 1
+    f.surge = .65
+    f.side = .4
+    f.tension = 88
+    for (let i = 0; i < 24; i++) frame()
+    expect(sag()).toBeLessThan(slack * .1)
+    expect(rig.wake.z).toBe(f.side)
+    expect(rig.catchRig.fish?.visible).toBe(true)
+    f.cancel()
+    frame()
+    expect(rig.catchRig.fish?.visible).toBe(false)
   })
 })
 

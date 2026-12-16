@@ -1,0 +1,12 @@
+
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/hands.test.ts
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  16:50:47
+   Duration  5.35s (transform 566ms, setup 0ms, import 1.41s, tests 3.55s, environment 0ms)

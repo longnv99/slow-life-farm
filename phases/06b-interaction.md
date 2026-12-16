@@ -1,8 +1,8 @@
 # Phase 06B · World Interaction & Physical Simulation
 
 **Mục tiêu** — Chọn được vật có chủ ý, thấy và nghe đúng điểm chạm, hủy an toàn.
-**Phụ thuộc** — [06A](06a-player.md) đạt cả pose logic, bề mặt, tay và ngắt lệnh. Theo [D67 và D69](../docs/DECISIONS.md), chủ dự án cho phép PB-01–04 và PB-05A trên PA-01–04 khi 06A PARTIAL. Giữ mọi gate và ngưỡng. Dừng trước PB-05B.
-**Hiện trạng** — [Interaction](../src/world/interaction.ts) đã nối [PB-01](../docs/evidence/06B/PB-01/README.md), dùng một đích cho HUD, viền và lệnh. Giữ cửa kính khóa, đèn, tưới liên tục, khóa ID khi thu và nhánh câu. [FarmSession](../src/farm/session.ts) quản lý snapshot, túi đã ghi và [phản hồi PB-02](../docs/evidence/06B/PB-02/README.md) theo từng lần áp dụng. [PB-03](../docs/evidence/06B/PB-03/README.md) nối cổng trượt, khóa kính và các mẫu nhà theo [proxy chung](../src/world/fixtures.ts). Chưa lưu nhà. [PB-04](../docs/evidence/06B/PB-04/README.md) nối giữ qua luống và động tác theo giống cây. [PB-05A](../docs/evidence/06B/PB-05A/README.md) nối phản ứng đàn, bàn tay, máng, ổ, chổi và thu sữa/len.
+**Phụ thuộc** — [06A](06a-player.md) đạt cả pose logic, bề mặt, tay và ngắt lệnh. Theo [D67 và D69](../docs/DECISIONS.md), chủ dự án cho phép PB-01–04, PB-05A và PB-05B trên PA-01–04 khi 06A PARTIAL. Giữ mọi gate và ngưỡng. Dừng trước PB-06.
+**Hiện trạng** — [Interaction](../src/world/interaction.ts) đã nối [PB-01](../docs/evidence/06B/PB-01/README.md), dùng một đích cho HUD, viền và lệnh. Giữ cửa kính khóa, đèn, tưới liên tục, khóa ID khi thu và nhánh câu. [FarmSession](../src/farm/session.ts) quản lý snapshot, túi đã ghi và [phản hồi PB-02](../docs/evidence/06B/PB-02/README.md) theo từng lần áp dụng. [PB-03](../docs/evidence/06B/PB-03/README.md) nối cổng trượt, khóa kính và các mẫu nhà theo [proxy chung](../src/world/fixtures.ts). Chưa lưu nhà. [PB-04](../docs/evidence/06B/PB-04/README.md) nối giữ qua luống và động tác theo giống cây. [PB-05A](../docs/evidence/06B/PB-05A/README.md) nối phản ứng đàn, bàn tay, máng, ổ, chổi và thu sữa/len. [PB-05B](../docs/evidence/06B/PB-05B/README.md) nối hai tay với cần, dây, phao, cá và các quyết định sau ghi. Dừng trước PB-06.
 
 ## Phạm vi, cách triển khai và nghiệm thu
 
@@ -30,4 +30,4 @@ Theo [WORLD_INTERACTION](../docs/WORLD_INTERACTION.md) và [ma trận ID](../doc
 
 ## Prompt Codex
 
-Đọc AGENTS.md, docs/PROGRESS.md, phases/06b-interaction.md và nhóm ID liên quan. Xác minh 06A và ngoại lệ D67 và D69 chỉ áp dụng cho PB-01–04 và PB-05A, chỉ làm lát PB được giao, kiểm chuỗi từ input tới commit, ghi AC, regression và chi phí. Dừng trước 07.
+Đọc AGENTS.md, docs/PROGRESS.md, phases/06b-interaction.md và nhóm ID liên quan. Xác minh 06A và ngoại lệ D67 và D69 chỉ áp dụng cho PB-01–04, PB-05A và PB-05B, chỉ làm lát PB được giao, kiểm chuỗi từ input tới commit, ghi AC, regression và chi phí. Dừng trước 07.

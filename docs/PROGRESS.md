@@ -9,7 +9,7 @@
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 có trong build. [Kiểm lại 0e30cba](evidence/06A/recheck-0e30cba/README.md) ngày 16/12/2026. Vuốt giả lập 60 Hz FAIL, máy thật và playtest UNVERIFIED. Theo dõi khung dài. |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md), [PB-02](evidence/06B/PB-02/README.md), [PB-03](evidence/06B/PB-03/README.md), [PB-04](evidence/06B/PB-04/README.md) và [PB-05A](evidence/06B/PB-05A/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-05B. |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md), [PB-02](evidence/06B/PB-02/README.md), [PB-03](evidence/06B/PB-03/README.md), [PB-04](evidence/06B/PB-04/README.md), [PB-05A](evidence/06B/PB-05A/README.md) và [PB-05B](evidence/06B/PB-05B/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-06. |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -18,6 +18,15 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06B · PB-05B · Immersive Fishing Interaction & Animation · 16/12/2026
+
+**PARTIAL** trên main sạch ban đầu tại HEAD và base `0b9d3b3`, chưa commit. [D69 và D76](DECISIONS.md) cho phép thêm riêng PB-05B khi 06A còn PARTIAL. Dùng lại hai tay PA-04 và PB-01/02. [Hồ sơ AC, lệnh, số đo](evidence/06B/PB-05B/README.md) · [Ảnh và sáu video trước/sau](evidence/06B/PB-05B/compare.html).
+
+- **Đã triển khai** một cần, cổ tay phải đỡ cán, tay trái bám núm suốt vòng thu rồi dừng khi nhả. Đồng bộ tư thế, độ cong, dây qua bốn khoen, phao và cá theo lực của FSM. Nâng cá khi mô phỏng dừng, chỉ trình diễn cất giỏ hoặc thả sau ghi thành công. Giữ thẻ cá chờ sau reload. Không đổi điều khiển, cân bằng, phần thưởng, save v5 hay dependency.
+- **Đã kiểm** C01–C14 trong phạm vi tự động, gồm ngắt, hai lỗi dây, bàn tay 30/60/90/144 Hz, reload, thất bại ghi và cùng seed. `npm.cmd run test:plan` và `test:changed` cùng `--task sub-phase --base 0b9d3b3 --scope rod,fishing,hands,scene,audio --perf P2 --route dock --conditions pb05b-dock-local-ac --workers 1`. T2 Extended, ước lượng 1.458 giây Chromium. [Lượt đầu](evidence/06B/PB-05B/t2-first.txt) 1.219,18 giây, selector 29/29, typecheck, lint, 184/184 unit và build Lake-Cl4mOmsi qua, 71/72 Chromium thường, lỗi căn cổng sau nhặt trứng vịt. Đối chứng gốc qua. [Kiểm lại](evidence/06B/PB-05B/t2.txt) trong 614,86 giây gồm P2, tái dùng 71 ca, ca vịt và 7 ca độc quyền qua. Đủ 79/79 Chromium qua hai lượt. Giữ lỗi đầu ở PB05B-02.
+- **P2** trên Iris Xe, mỗi bản 3 × 60 giây. Mốc `--baseline` 291,89 giây gồm đo mới và dùng lại build. Trung vị FPS trung bình 58,55 → 59,87, p95 16,8 → 16,7 ms, đỉnh draw 47 → 47. Tổng >100 ms 7 → 2. Còn khung 133,3 ms lúc chọn cần. [Đo 10 lần](evidence/06B/PB-05B/slot.json) và [đảo thứ tự](evidence/06B/PB-05B/slot-reverse.json) xác nhận khựng lặp ở cả hai bản, đỉnh 1.499,9 ms trên bản mới. Pacing FAIL. Giữ [PB05B-01–03 và các issue cũ](KNOWN_ISSUES.md).
+- **Còn thiếu** playtest thường/Giảm rung, máy đích, góc khuất, âm, rung, độ trễ, stress và soak. Cần xác minh lại lần chọn cần đầu trên máy đích. Dừng trước PB-06, chưa đóng 06A hoặc 06B.
 
 ## Hạ tầng kiểm thử và hiệu năng V2 · 16/12/2026
 

@@ -20,6 +20,7 @@ import { along, arc, clearCast, fishingSpot, flightTime, openWater } from '../fi
 import type { Fishing } from '../fishing/fishing'
 import { rod } from '../fishing/config'
 import type { Pose } from '../world/navigation'
+import type { RodMotion } from './fishingRig'
 
 export function tackle() {
   const effects = new Group()
@@ -63,6 +64,9 @@ export function tackle() {
   part(reelSeat, new CylinderGeometry(0.033, 0.029, 0.082, 20), jade, 0, 0.008, -0.089)
   for (const y of [-0.03, 0.045])
     part(reelSeat, new CylinderGeometry(0.035, 0.035, 0.01, 20), brass, 0, y, -0.089)
+  const radius = .041
+  const bail = part(reelSeat, new TorusGeometry(radius, .0023, 6, 24, Math.PI), brass, 0, .022, -.089)
+  bail.scale.x = .78
   reelSeat.add(crank)
   crank.position.set(0, -0.022, -0.098)
   function axle(x: number, y: number, radius: number, length: number, color: string) {
@@ -85,7 +89,8 @@ export function tackle() {
   )
   const eyes = Array.from({ length: 4 }, () => part(grip, new TorusGeometry(0.021, 0.004, 6, 12), brass))
   const thread = new BufferGeometry()
-  const points = new Float32BufferAttribute(new Float32Array(3 * 33), 3)
+  // Bail, four guides (the last is the tip) and 32 free spans.
+  const points = new Float32BufferAttribute(new Float32Array(3 * 37), 3)
   thread.setAttribute('position', points)
   const line = new Line(thread, new LineBasicMaterial({ color: '#fff6c9', opacity: 0.78, transparent: true }))
   line.frustumCulled = false
@@ -116,13 +121,15 @@ export function tackle() {
     dir = new Vector3()
   const start = new Vector3(),
     delta = new Vector3()
-  let lastSplash = -1,
-    spin = 0
+  let lastSplash = -Infinity
+  let previous: Fishing['phase'] = 'Idle'
 
-  function update(p: Pose, f: Fishing, slot: number, time: number, dt: number) {
+  function update(p: Pose, f: Fishing, slot: number, time: number, motion: RodMotion, steady: boolean) {
     const state = f.phase,
       charging = state === 'Charging',
       reeling = state === 'Reeling'
+    const entered = previous !== state
+    previous = state
     const waiting = state === 'Waiting',
       bite = state === 'Bite'
     const flying = state === 'Casting'
@@ -130,17 +137,17 @@ export function tackle() {
     effects.visible = slot === 5 && state !== 'Caught'
     const cast = state === 'Idle' ? rod.max : f.cast
     const flight = Math.min(1, f.elapsed / flightTime(cast))
-    const pull = reeling ? f.tension / 100 : bite ? 0.4 : 0
-    const flick = flying ? Math.exp(-flight * 7) : 0
+    const pull = Math.min(1, motion.load)
     if (!grip.visible && !effects.visible) return
-    if (reeling && f.winding) spin += dt * 14
-    crank.rotation.x = spin
-    knob.rotation.set(-spin, 0, -Math.PI / 2, 'XYZ')
+    crank.rotation.x = motion.turn
+    bail.rotation.y = motion.turn * 3.6
+    knob.rotation.set(-motion.turn, 0, -Math.PI / 2, 'XYZ')
     tip.set(0, 0.23, 0)
-    const bend = 0.045 + pull * 0.86 + (reeling ? f.surge * 0.24 : 0) + flick * 0.54
+    const bend = motion.bend
     for (let i = 0; i < sections.length; i++) {
       const t = (i + 1) / sections.length
-      dir.set(0, Math.cos(t * t * bend), -Math.sin(t * t * bend))
+      const angle = t * t * bend
+      dir.set(reeling ? .17 * t * t * f.side * pull : 0, Math.cos(angle), -Math.sin(angle)).normalize()
       const section = sections[i]!
       section.position.copy(tip).addScaledVector(dir, 0.059)
       section.scale.y = 0.12
@@ -149,9 +156,11 @@ export function tackle() {
       if (i % 5 === 2) {
         const eye = eyes[(i - 2) / 5]!
         eye.position.copy(tip)
-        eye.position.z -= 0.018
+        eye.position.y += dir.z * .022
+        eye.position.z -= dir.y * .022
         eye.quaternion.copy(section.quaternion)
         eye.rotateX(Math.PI / 2)
+        eye.scale.setScalar(1 - t * .37)
       }
     }
     marker.visible = fishingSpot(p) && (charging || state === 'Idle')
@@ -174,24 +183,36 @@ export function tackle() {
     drops.visible = false
     if (!bob.visible) return
     const nibble = waiting && f.wait - f.elapsed < 1.4
-    const wave = Math.sin(time * 3.8) * 0.019 + Math.sin(time * 6.3) * 0.01
-    const dip = bite ? 0.228 + 0.048 * Math.sin(time * 14) : nibble ? 0.05 * Math.sin(time * 21) : 0
+    const wave = steady ? 0 : Math.sin(time * 3.8) * 0.019 + Math.sin(time * 6.3) * 0.01
+    const dip = bite ? Math.min(1, f.elapsed * 10) * (.188 + (steady ? 0 : .034 * Math.sin(time * 14)))
+      : reeling ? .065 * pull + .06 * f.surge : nibble ? .05 * Math.sin(time * 21) : 0
     const reach = 1.75 + ((f.cast - 1.75) * f.distance) / f.cast
     const q = along(f.origin, reach, reeling ? f.side : 0)
     const point = openWater(q) ? q : along(f.origin, Math.max(rod.min, reach))
     const pos = flying ? arc(f.origin, cast, flight) : { ...point, y: wave - dip }
     bob.position.set(pos.x, pos.y, pos.z)
-    bob.scale.setScalar(flying || bite ? 1 : Math.max(1, reach * 0.105))
-    bob.rotation.z = Math.sin(time * (nibble ? 24 : 4)) * (nibble ? 0.38 : 0.11) + (reeling ? 0.55 : 0)
-    grip.localToWorld(start.copy(tip))
-    end.copy(bob.position)
-    end.y += 0.07
+    const size = Math.max(1, reach * .105)
+    bob.scale.setScalar(flying ? 1 + (size - 1) * flight : size)
+    if (bite) bob.position.y -= dip * (size - 1)
+    bob.rotation.z = (steady ? 0 : Math.sin(time * (nibble ? 24 : 4)) * (nibble ? .38 : .11))
+      - (reeling ? f.side * .58 : 0)
+    bob.rotation.x = reeling ? .16 + .43 * pull : 0
+    grip.updateWorldMatrix(true, false)
+    bail.localToWorld(start.set(-.8 * radius, .6 * radius, 0))
+    points.setXYZ(0, start.x, start.y, start.z)
+    for (let i = 0; i < eyes.length; i++) {
+      start.copy(eyes[i]!.position).applyMatrix4(grip.matrixWorld)
+      points.setXYZ(i + 1, start.x, start.y, start.z)
+    }
+    bob.localToWorld(end.set(0, .073, 0))
     delta.subVectors(end, start)
-    const sag = (reeling ? 1 - pull : 1) * Math.min(1.1, delta.length() * 0.052)
+    // Near the eye the view model can be compressed for clearance. Limit
+    // the slope at the float so the last span stays above the surface.
+    const sag = (1 - pull) ** 2 * Math.min(.43, delta.length() * .024, Math.abs(delta.y) * .21)
     for (let i = 0; i <= 32; i++) {
       const t = i / 32
       points.setXYZ(
-        i,
+        i + 4,
         start.x + t * delta.x,
         start.y + t * delta.y - sag * 4 * t * (1 - t),
         start.z + t * delta.z,
@@ -199,8 +220,8 @@ export function tackle() {
     }
     points.needsUpdate = true
     if (flying) return
-    const splash = reeling ? f.surge > 0.23 : bite || f.elapsed < 0.1
-    if (splash && (lastSplash < 0 || time - lastSplash > 0.64 || f.elapsed < dt * 1.1)) {
+    const splash = reeling ? f.surge > 0.23 : bite || (waiting && entered)
+    if (splash && (entered || time - lastSplash >= .64)) {
       lastSplash = time
       ripple.set(pos.x, pos.z, 0, 1)
     }
@@ -221,5 +242,5 @@ export function tackle() {
       drops.instanceMatrix.needsUpdate = true
     }
   }
-  return { effects, grip, reelSeat, crank, knob, update, ripple, wake }
+  return { effects, grip, reelSeat, bail, crank, knob, update, ripple, wake, bob, eyes, points }
 }

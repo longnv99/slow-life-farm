@@ -1,5 +1,11 @@
 # Technical Design · Development Kit 1.1
 
+## PB-05B · Cần và cá
+
+- [RodMotion](../src/render/fishingRig.ts) là dữ liệu trình diễn trong HandMotion, lấy pha, elapsed, cast, distance, tension, force, surge, side và winding từ [Fishing](../src/fishing/fishing.ts). [Hands](../src/render/hands.ts) đặt tay phải, cập nhật [cần và phao](../src/render/tackle.ts), đổi ma trận núm về tay trái, rồi mới giải khuỷu và cổ tay. Không thêm ray, input, FSM, collider hoặc tick khác. Một đường 37 điểm nối vòng máy, bốn khoen và 32 đoạn tự do. Dùng lại 24 giọt, hai uniform sóng và cung ném.
+- [LandingRig](../src/render/landingRig.ts) tạo lưới khi cần, tối đa một lưới mỗi loài trong mỗi rig. Giỏ chỉ dùng chung hình học và vật liệu giỏ PA-04. [Lake](../src/render/Lake.tsx) yêu cầu vẽ thêm tối đa 1,2 giây trình diễn khi Caught, giữ nguyên thời gian active, pose, journal và hàng ghi. Khi lựa chọn đang ghi, `pendingCatch` trong farm tạm có thể đã rỗng. Rig chờ pha Idle, phiên ready, hết savingCatch và hết pending rồi so số kept với mốc lúc nâng. Lỗi ghi vẫn đỡ cá. Chỉ phát âm cất hoặc chạm nước khi động tác tương ứng tới đích. Không ghi pose, giữ world v5.
+- 07 dùng cá đã giữ theo kho hiện hành. 08 giữ nguyên mốc chốt loài và lực khi truyền thời tiết. 09.4 cần kiểm lại neo, silhouette và vật liệu khi thay model. 10.3 giữ đường thoát túi đầy và sổ lúc Bite. Xem [kiểm chứng và giới hạn](evidence/06B/PB-05B/README.md).
+
 ## PB-05A · Chăm vật nuôi
 
 - [Interaction](../src/world/interaction.ts) tái dùng đích, slot và lứa đang giữ. [Agent](../src/animals/ai.ts) ngừng đi khi vuốt hoặc thu, giữ vị trí khi xoay. [FarmSession.caring](../src/farm/session.ts) tham chiếu intent PB-02 cùng loại cử chỉ, loài, mức trước lệnh và thời lượng. Giữ một cử chỉ gần nhất, xóa khi ngắt trình diễn, lỗi ghi hoặc hết hạn. Không đổi API đầu vào, tick, kho, hàng ghi hoặc world v5.

@@ -33,7 +33,7 @@ export const modules = {
 
 const rules = [
   [/^src\/render\/(gardenRig|wateringRig|hoeRig|harvestBasket)\.ts$/, 'gardenTool'],
-  [/^src\/render\/fishingRig\.ts$/, 'rod'],
+  [/^src\/render\/(fishingRig|landingRig)\.ts$/, 'rod'],
   [/^src\/render\/(nature|sky|shore)\.ts$/, 'landscape'],
   [/^src\/ui\/inventory\.css$/, 'bagView'],
   [/^tests\/performance\/(route|playwright.config|sample)\.ts$/, 'infra'],

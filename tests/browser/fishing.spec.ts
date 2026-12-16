@@ -66,13 +66,14 @@ for (const touch of [false, true])
       }
       await phase('Idle')
       const trace = await page.evaluateHandle(() => {
-        const events: { ms: number; phase: string; text: string }[] = []
+        const events: { ms: number; phase: string; text: string; draws: number }[] = []
         const el = document.querySelector('.line-hud')!
         const start = performance.now()
         const observer = new MutationObserver(() => {
           const phase = el.getAttribute('data-phase')!
           if (phase !== events.at(-1)?.phase || phase === 'Reeling')
-            events.push({ ms: Math.round(performance.now() - start), phase, text: el.textContent! })
+            events.push({ ms: Math.round(performance.now() - start), phase, text: el.textContent!,
+              draws: (window as Window & { draws?: number }).draws ?? 0 })
         })
         observer.observe(el, {
           subtree: true,
@@ -131,6 +132,10 @@ for (const touch of [false, true])
       const keep = button(page, 'Giữ cá')
       await expect(keep).toBeEnabled()
       expect(changes).toBeGreaterThan(1)
+      await expect(page.locator('dialog.landed.live')).toBeVisible()
+      // The world is paused. Demand frames must still lift the catch.
+      const initialDraws = (await trace.jsonValue()).find(e => e.phase === 'Caught')!.draws
+      await page.waitForFunction((n) => ((window as Window & { draws?: number }).draws ?? 0) > n + 100, initialDraws)
       await shot('caught')
       const data = (await snapshot(page))!.data
       const pending = data.pendingCatch!
@@ -143,6 +148,7 @@ for (const touch of [false, true])
       expect(tones).toBeGreaterThan(0)
       await page.reload()
       await expect(keep).toBeEnabled()
+      await expect(page.locator('.landed .fish-art')).toBeVisible()
       await page.keyboard.press('Escape')
       await expect(keep).toBeVisible()
       expect((await snapshot(page))!.data.pendingCatch).toEqual(pending)

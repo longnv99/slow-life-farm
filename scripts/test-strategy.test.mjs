@@ -129,6 +129,17 @@ test('PA-04 rig changes exercise grip, farm actions and the existing rod', () =>
   }
 })
 
+test('PB-05B landing includes both G05 decisions, pending saves and the two-hand rig', () => {
+  const file = 'src/render/landingRig.ts'
+  const result = plan([file], { patches: { [file]: ['left.solve(0, .46)'] } })
+  assert.equal(result.tier, 'T2')
+  assert.equal(result.performance.route, 'dock')
+  checkUnits(result, [...core, 'hands'])
+  includes(result, 'hands')
+  includes(result, 'fishing')
+  assert.ok(!result.exclude.some(([, title]) => title.startsWith('G05')))
+})
+
 test('known shared paths and phase closure select their consumers without automatic full testing', () => {
   for (const file of ['src/persistence/world.ts', 'src/persistence/save.ts', 'src/core/loop.ts',
     'src/farm/session.ts', 'src/render/Lake.tsx', 'src/config.ts', 'src/main.tsx', 'src/ui/App.tsx']) {

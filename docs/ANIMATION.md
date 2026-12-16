@@ -47,10 +47,10 @@ Các mô tả PA-04 bên dưới là mốc cũ. Từ PB-02, giỏ tạm nhận t
 [Fishing Rig](../src/render/fishingRig.ts) đọc pha từ hệ câu hiện có. [Bàn tay](../src/render/handModel.ts) dùng cùng lưới cho các slot. Khi cầm cần, phần gốc bàn tay dịch theo đường chéo, cổ tay phải hạ dưới trục, bốn ngón khép quanh cán, ngón cái tựa lên phía trên. Vai và khuỷu tay giải theo cổ tay. Ở góc nhìn này thấy phía ngón tay và cạnh ngón cái rõ hơn mu tay.
 
 1. Khi đi hoặc đứng ở Idle, cần ở thấp bên phải. Charging và Casting nâng cần. Trong Waiting, tay phải giữ cần, tay trái thả lỏng và trục máy đứng yên.
-2. Bite bắt đầu đưa tay trái tới núm trong 380 ms. Đặt tay phải và trục máy trước, đổi tọa độ núm về hệ đối xứng của tay trái rồi nội suy vị trí, hướng, độ khép ngón và giải khuỷu. Trong Reeling, máy chỉ quay khi `winding` bật. Khi nhả nút, tay trái vẫn giữ núm, trục dừng. Khi hết lượt, tay hạ xuống. Caught nhường chỗ cho hộp quyết định.
+2. Bite bắt đầu đưa tay trái tới núm trong 380 ms. Đặt tay phải và trục máy trước, đổi tọa độ núm về hệ đối xứng của tay trái rồi nội suy vị trí, hướng, độ khép ngón và giải khuỷu. Trong Reeling, máy chỉ quay khi tay đã khép và `winding` bật. Khi nhả nút, tay trái vẫn giữ núm, trục dừng. Ở Caught, tay trái rời máy và đỡ cá bên cạnh hộp quyết định.
 3. Đọc `rig.fishing.grip`, `reelSeat`, `crank`, `knob` theo thứ tự cha con. Cán và núm theo +Y cục bộ, trục quay theo X của máy. Mỗi frame chỉ có một cần, một dây và hai tay. Không lấy quỹ đạo tay làm tín hiệu thu dây.
 
-[PB-05B](../phases/06b-interaction.md) sẽ hoàn thiện động tác thu dây có chủ đích, chịu lực hai tay, quăng, giật, bắt và thả. [09.4](../phases/09.4-water.md) nâng cấp hình học, vật liệu và hiệu ứng, giữ hợp đồng neo. PB-05A dành cho vật nuôi.
+[PB-05B](evidence/06B/PB-05B/README.md) kéo cổ tay về sau theo lực ném, duỗi khi nhả, để ngọn cần đi sau cú vẩy rồi hồi. Tải kéo tác động lên đường cong của 18 đốt, độ võng dây, góc phao, nhịp máy và vai. Khi cá vào gần, tay phải dịch ngang để nhường tầm nhìn. Giảm rung bỏ dao động phụ, giữ cú giật, báo cắn và cử chỉ có nghĩa. Cứ một phần tư vòng quay có một nhịp máy. Cá vùng theo surge, đuôi uốn khi lên khỏi nước. Nâng trong 650 ms, tự dừng vẽ sau 1,2 giây trình diễn ở hộp kết quả. Chỉ cất hoặc thả sau khi đã ghi. [09.4](../phases/09.4-water.md) nâng cấp hình học, vật liệu và hiệu ứng, giữ hợp đồng neo.
 
 ### Điểm nối dự kiến cho 06B
 

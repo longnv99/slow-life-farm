@@ -194,12 +194,13 @@ export function Result({ session }: { session: FarmSession }) {
       </dialog>
     )
   return (
-    <dialog ref={ref} className="landed" aria-labelledby="species" onCancel={(e) => e.preventDefault()}>
+    <dialog ref={ref} className={session.fishing.origin ? 'landed live' : 'landed'}
+      aria-labelledby="species" onCancel={(e) => e.preventDefault()}>
       <div>
         {rarity(id)} · Lần bắt thứ {best.count}
       </div>
       <h2 id="species">{fish[id].name}</h2>
-      <FishArt id={id} />
+      {!session.fishing.origin && <FishArt id={id} />}
       <strong>
         {c.cm} cm · {c.kg} kg
       </strong>

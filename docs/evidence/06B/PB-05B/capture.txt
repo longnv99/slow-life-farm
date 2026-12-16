@@ -1,0 +1,83 @@
+import {preview} from 'vite'
+import {chromium} from 'playwright'
+import {mkdir,writeFile} from 'node:fs/promises'
+const [name,mode='release',build='dist']=process.argv.slice(2)
+const out='test-results/'+name, touch=mode==='keep',fail=mode==='fail'
+await mkdir(out,{recursive:true})
+const server=await preview({build:{outDir:build},preview:{host:'127.0.0.1',port:4184,strictPort:true}})
+const browser=await chromium.launch({args:['--enable-gpu','--enable-unsafe-swiftshader']})
+const viewport=touch?{width:844,height:390}:{width:1366,height:768}
+const context=await browser.newContext({viewport,hasTouch:touch,isMobile:touch,recordVideo:{dir:out,size:viewport}})
+const page=await context.newPage(),video=page.video(),samples=[],errors=[]
+const cdp=await context.newCDPSession(page)
+page.on('pageerror',e=>errors.push(e.message))
+page.on('console',e=>{if(e.type()==='error') errors.push(e.text())})
+const button=name=>page.getByRole('button',{name,exact:true})
+const phase=(p)=>page.locator('[data-phase='+p+']').waitFor({timeout:60000})
+const wait=ms=>page.waitForTimeout(ms)
+const shot=async(id)=>{
+ const data=await page.evaluate(()=>({time:performance.now(),eye:window.eye,phase:document.querySelector('.line-hud')?.textContent,text:document.querySelector('.landed')?.textContent}))
+ console.log(id,data.phase)
+ samples.push({id,...data})
+ await page.screenshot({path:out+'/'+id+'.jpg',quality:94})
+}
+const point=async sel=>{const b=await page.locator(sel).boundingBox();return {x:b.x+b.width/2,y:b.y+b.height/2}}
+const down=async()=>touch?cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[await point('.action')]}):page.mouse.down()
+const up=async()=>touch?cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}):page.mouse.up()
+try{
+ await page.addInitScript(()=>{
+  const gl=WebGL2RenderingContext.prototype,views=new WeakSet(),get=gl.getUniformLocation,set=gl.uniformMatrix4fv
+  gl.getUniformLocation=function(p,n){const loc=get.call(this,p,n);if(loc&&n==='viewMatrix')views.add(loc);return loc}
+  gl.uniformMatrix4fv=function(loc,transpose,m){if(views.has(loc)&&m[4]*m[12]+m[5]*m[13]+m[6]*m[14]<0){const eye=new DOMMatrix(m).inverse();window.eye=[eye.m41,eye.m42,eye.m43]}return set.apply(this,arguments)}
+  let seed=751
+  Math.random=()=>{seed=seed*16807%2147483647;const r=seed/2147483647;return window.lakeSample?.valueOf()?0.17+r*.13:r}
+ })
+ await page.goto('http://127.0.0.1:4184')
+ await page.locator('footer').waitFor()
+ if(touch){
+  for(const k of ['Tạm dừng','Hỗ trợ câu tắt','Giảm rung tắt','Tiếp tục'])await button(k).tap()
+  const {x,y}=await point('.stick')
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:y-40}]})
+ } else await page.keyboard.down('w')
+ await page.waitForFunction(()=>window.eye?.[2]<-18)
+ if(touch){await up();await button('Cần câu').tap()}else {await page.keyboard.up('w');await page.keyboard.press('6');await page.mouse.move(541,268)}
+ await phase('Idle');await wait(750);await shot('idle')
+ for(const pass of fail?['snap','slip']:['catch']){
+  await down();await phase('Charging');await wait(fail?130:717)
+  if(!fail)await shot('charge')
+  await page.evaluate(()=>window.lakeSample=true)
+  await up();await phase('Casting')
+  if(!fail){await wait(150);await shot('cast')}
+  await phase('Waiting')
+  if(!fail){await shot('splash');await wait(1350);await shot('wait')}
+  await phase('Bite');await wait(460)
+  if(!fail)await shot('bite')
+  await down();await phase('Reeling');await page.evaluate(()=>window.lakeSample=false)
+  if(fail){
+   if(pass==='slip') await up()
+   await page.waitForFunction(()=>/sắp đứt|Dây chùng/.test(document.querySelector('.line-hud')?.textContent))
+   await shot(pass+'-danger');await phase('Failed');await shot(pass)
+   if(pass==='snap')await up()
+   await phase('Idle');continue
+  }
+  await wait(98);await shot('strike')
+  let held=true,n=0
+  for(let i=0;i<600;i++){
+   const v=await page.evaluate(()=>document.querySelector('[data-phase=Reeling] [role=meter]')?.getAttribute('aria-valuenow'))
+   if(!v)break
+   if(held&&Number(v)>66){await up();held=false;n++;if(n===1)await shot('ease')}
+   else if(!held&&Number(v)<39){await down();held=true;if(n===1||n===3){await wait(285);await shot('wind'+n)}}
+   await wait(58)
+  }
+  if(held)await up()
+  await button('Giữ cá').waitFor();await shot('lift');await wait(1200);await shot('land')
+  if(touch)await button('Giữ cá').tap();else await button('Thả cá').click()
+  await wait(240);await shot(mode);await wait(110);await shot('drop');await wait(265);await shot('wake');await wait(850);await shot('end')
+ }
+}finally{
+ await context.close()
+ await video.saveAs(out+'/cycle.webm');await video.delete()
+ await writeFile(out+'/events.json',JSON.stringify({viewport,mode,build,version:browser.version(),samples,errors},null,2))
+ await browser.close();await server.close()
+}
+if(errors.length)throw Error(errors.join(' '))

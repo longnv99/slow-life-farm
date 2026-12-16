@@ -215,6 +215,15 @@ main:has(.line-hud) :is(header,.place), .hidden .line-hud,
 .landed h2 { margin:10px 0 }
 .landed svg { width:80%; max-height:25vh; filter:drop-shadow(0 7px 5px #344e4133) }
 .landed strong { font:24px Georgia,serif; margin-bottom:6px }
+.landed.live { margin-right:max(5vw,env(safe-area-inset-right)); width:min(320px,42vw); padding:22px }
+.landed.live::backdrop { backdrop-filter:none; background:linear-gradient(90deg,transparent 40%,#102d2966) }
+main:has(.landed.live) :is(.line-hud,nav,footer,.actions,.feedback) { visibility:hidden }
+@media (max-aspect-ratio:1/1) {
+  .landed.live { margin: max(4vh,env(safe-area-inset-top)) auto auto; width:min(340px,94vw); max-height:42vh; padding:14px }
+}
+@media (max-height:500px) {
+  .landed.live { margin-right:max(3vw,env(safe-area-inset-right)); padding:14px }
+}
 .choices { display:flex; gap:8px }
 main:has(.line-hud:is([data-phase=Waiting],[data-phase=Casting])) .action { visibility:hidden }
 .choices button:last-child { color:#324c41; background:#e7e4d5; border-color:#677d6a }

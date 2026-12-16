@@ -11,8 +11,8 @@ const journeys = [
   ['depth', 'PB-05A feed', /^(animals\/|render\/(careRig|livestock|response|chickens)|audio\/)/],
   ['animals', 'chicken care, feed', /^(animals\/|render\/(careRig|livestock|response|chickens)|audio\/|inventory\/)/],
   ['animals', 'garden migration, joystick', /^(animals\/|world\/(fixtures|navigation|layout)|render\/(fixtures|chickens)|core\/preview)/],
-  ['fishing', 'G05 complete fishing cycle', /^(fishing\/|render\/(fishingRig|tackle|Deck)|ui\/Fishing|core\/camera|audio\/)/],
-  ['fishing', 'G02 locked movement', /^(fishing\/|world\/(layout|navigation)|render\/(fishingRig|tackle|Deck)|ui\/Fishing|core\/(camera|preview))/],
+  ['fishing', 'G05 complete fishing cycle', /^(fishing\/|render\/(fishingRig|landingRig|tackle|Deck)|ui\/Fishing|core\/camera|audio\/)/],
+  ['fishing', 'G02 locked movement', /^(fishing\/|world\/(layout|navigation)|render\/(fishingRig|landingRig|tackle|Deck)|ui\/Fishing|core\/(camera|preview))/],
 ]
 
 // Edits to timing, persistence or shared orchestration outside a known view or
@@ -94,7 +94,7 @@ export function performancePlan({ files, scope = [], task = 'auto', perf = 'P0',
   const area = route ?? (/fixtures|cabin/.test(hints) ? 'cabin'
     : /animals\/|careRig|livestock|chickens|meadow/.test(hints) ? 'meadow'
     : /garden|hoeRig|wateringRig|harvestBasket|plants|farm\/farm|ui\/Garden/.test(hints) ? 'garden'
-    : /fishing|tackle|Deck|shore/.test(hints) ? 'dock'
+    : /fishing|landingRig|tackle|Deck|shore/.test(hints) ? 'dock'
     : /[Ii]nventory|Saves/.test(hints) ? 'inventory' : 'porch')
   return { tier: 'P' + level, kinds, reasons: reasons.length ? reasons : ['no render or loop impact'],
     route: level === 3 ? 'all + stress, memory, endurance, devices' : level ? area : null,

@@ -13,6 +13,8 @@ import { generator, lakeside } from '../../src/world/layout'
 import { walkable } from '../../src/world/navigation'
 import { decodeWorld, worldVersion } from '../../src/persistence/world'
 import { Input } from '../../src/input/input'
+import { PerspectiveCamera } from 'three'
+import { hands } from '../../src/render/hands'
 
 const dock = { ...homePose(), z: -18.5 }
 const dt = 1 / 60
@@ -218,6 +220,63 @@ function repository(farm: Farm) {
     },
   }
 }
+
+it.each(['keep', 'release', 'reject'] as const)('PB-05B C11–13 same seed, five ticks/frame and %s', async (choice) => {
+  const session = new FarmSession(() => {})
+  const repo = repository(createFarm())
+  await session.load(async () => repo)
+  const reference = new Fishing(generator(89))
+  session.fishing = new Fishing(generator(89))
+  const rig = hands()
+  rig.motion.reset(5)
+  const camera = new PerspectiveCamera(70, 16 / 9, .04, 420)
+  camera.position.set(0, 2.13, dock.z)
+  const cues: string[] = []
+  const frame = () => {
+    rig.update(camera, dock, session, 5, 5 * dt, 0, choice === 'keep', 0)
+    if (rig.catchRig.cue) cues.push(rig.catchRig.cue)
+  }
+  let held = false
+  let expected
+  for (let i = 0; i < 5000 && !expected; i++) {
+    const next: boolean = i === 0 || reference.phase === 'Bite' ||
+      (reference.phase === 'Reeling' && reference.tension < (held ? 70 : 40))
+    expected = reference.step(dock, dt, next && !held, next, 1)
+    session.angle(dock, dt, next && !held, next)
+    if (i % 5 === 0) frame()
+    held = next
+  }
+  expect(expected).toBeDefined()
+  await session.flush()
+  expect(session.farm.pendingCatch).toEqual(expected)
+  const frozen = JSON.stringify(session.farm)
+  for (let i = 0; i < 18; i++) frame()
+  expect(JSON.stringify(session.farm)).toEqual(frozen)
+  expect(rig.catchRig.fish?.visible).toBe(true)
+  expect(rig.catchRig.lifting).toBe(false)
+  if (choice === 'reject') repo.commit = async () => { throw Error('quota') }
+  session.decide(1, choice !== 'release')
+  session.decide(1, choice === 'release')
+  for (let i = 0; i < 18; i++) frame()
+  expect(rig.catchRig.fish?.visible).toBe(true)
+  expect(rig.catchRig.creel.visible).toBe(false)
+  expect(cues).toEqual([])
+  await session.flush()
+  let basket = false, ripple = false
+  for (let i = 0; i < 32; i++) {
+    frame()
+    basket ||= rig.catchRig.creel.visible
+    ripple ||= rig.ripple.w > 0
+  }
+  expect(cues).toEqual(choice === 'reject' ? [] : [choice])
+  expect(basket).toBe(choice === 'keep')
+  expect(ripple).toBe(choice === 'release')
+  expect(rig.catchRig.fish?.visible).toBe(choice === 'reject')
+  const saved = (await repo.load()).data
+  expect(saved.pendingCatch).toEqual(choice === 'reject' ? expected : null)
+  expect(saved.inventory[expected!.species]).toBe(choice === 'keep' ? 1 : 0)
+  expect(total(saved.journal)).toBe(1)
+})
 
 it('keeps the same fishing timeline while crops and hens advance at 4x', async () => {
   const sessions = await Promise.all(

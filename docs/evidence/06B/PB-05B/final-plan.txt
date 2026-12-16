@@ -1,0 +1,126 @@
+
+> slow-life-farm@0.0.1 test:plan
+> node scripts/test-changes.mjs --plan --task sub-phase --base 0b9d3b3 --scope rod,fishing,hands,scene,audio --perf P2 --route dock --conditions pb05b-dock-local-ac --workers 1
+
+{
+  "tier": "T2",
+  "functional": "T2 Extended",
+  "target": "15–30m",
+  "performance": {
+    "tier": "P2",
+    "kinds": [
+      "visual",
+      "animation",
+      "presentation"
+    ],
+    "reasons": [
+      "requested floor P2",
+      "rendering, camera, AI or loop: src/render/Lake.tsx, src/render/handModel.ts, src/render/handMotion.ts"
+    ],
+    "route": "dock",
+    "runs": 3,
+    "seconds": 60,
+    "target": "5–12m per route"
+  },
+  "reasons": [
+    "task=sub-phase, minimum=T0",
+    "scope -> rod",
+    "scope -> fishing",
+    "scope -> hands",
+    "scope -> scene",
+    "scope -> audio",
+    "scripts/test-policy.mjs -> infra",
+    "scripts/test-strategy.mjs -> infra",
+    "scripts/test-strategy.test.mjs -> infra",
+    "src/render/Lake.tsx -> shell",
+    "src/render/fishingRig.ts -> rod",
+    "src/render/handModel.ts -> hands",
+    "src/render/handMotion.ts -> hands",
+    "src/render/hands.ts -> hands",
+    "src/render/landingRig.ts -> rod",
+    "src/render/tackle.ts -> fishing",
+    "src/ui/Fishing.tsx -> fishing",
+    "src/ui/style.css -> ui",
+    "tests/browser/fishing.spec.ts -> direct",
+    "tests/unit/fishing.test.ts -> direct",
+    "tests/unit/hands.test.ts -> direct",
+    "import chain -> tests/unit/bonding.test.ts",
+    "import chain -> tests/unit/contact.test.ts",
+    "import chain -> tests/unit/gardening.test.ts"
+  ],
+  "smoke": [],
+  "exclude": [],
+  "unit": [
+    "tests/unit/bonding.test.ts",
+    "tests/unit/camera.test.ts",
+    "tests/unit/contact.test.ts",
+    "tests/unit/controls.test.ts",
+    "tests/unit/farm-session.test.ts",
+    "tests/unit/farm.test.ts",
+    "tests/unit/fishing.test.ts",
+    "tests/unit/gardening.test.ts",
+    "tests/unit/hands.test.ts",
+    "tests/unit/input.test.ts",
+    "tests/unit/loop.test.ts",
+    "tests/unit/save.test.ts"
+  ],
+  "browser": [
+    "tests/browser/animals.spec.ts",
+    "tests/browser/camera.spec.ts",
+    "tests/browser/contact.spec.ts",
+    "tests/browser/controls.spec.ts",
+    "tests/browser/depth.spec.ts",
+    "tests/browser/farm.spec.ts",
+    "tests/browser/fishing.spec.ts",
+    "tests/browser/fixtures.spec.ts",
+    "tests/browser/gardening.spec.ts",
+    "tests/browser/hands.spec.ts",
+    "tests/browser/inventory.spec.ts",
+    "tests/browser/loading.spec.ts",
+    "tests/browser/movement.spec.ts",
+    "tests/browser/scene.spec.ts",
+    "tests/browser/target.spec.ts"
+  ],
+  "projects": [
+    "chromium"
+  ],
+  "estimateFromPB05A": {
+    "matched": 79,
+    "serialBrowserSeconds": 1458
+  },
+  "reuse": [],
+  "base": "0b9d3b33c15b3b665f9e87dd5b0e1f3916bef8b6",
+  "files": [
+    "scripts/test-policy.mjs",
+    "scripts/test-strategy.mjs",
+    "scripts/test-strategy.test.mjs",
+    "src/render/Lake.tsx",
+    "src/render/fishingRig.ts",
+    "src/render/handModel.ts",
+    "src/render/handMotion.ts",
+    "src/render/hands.ts",
+    "src/render/landingRig.ts",
+    "src/render/tackle.ts",
+    "src/ui/Fishing.tsx",
+    "src/ui/style.css",
+    "tests/browser/fishing.spec.ts",
+    "tests/unit/fishing.test.ts",
+    "tests/unit/hands.test.ts"
+  ],
+  "steps": [
+    "static",
+    "test:strategy",
+    "typecheck",
+    "lint",
+    "vitest",
+    "build",
+    "playwright",
+    "P2"
+  ],
+  "fresh": false,
+  "workers": {
+    "functional": 1,
+    "exclusive": 1
+  }
+}
+[elapsed] 1.44s

@@ -1,0 +1,29 @@
+{
+  "build": "Lake-B_MUR4SP",
+  "test": "duck eggs and yard at capacity",
+  "source": "pb05b-control/artifacts/depth-duck-eggs-and-yard-at-capacity-chromium/trace.zip · 1-trace.trace · DOMMatrix.inverse().m41",
+  "unit": "m",
+  "tolerance": 0.24,
+  "readings": [
+    {
+      "call": "kevo@105",
+      "target": 36,
+      "x": 35.9872932434082
+    },
+    {
+      "call": "kevo@295",
+      "target": 36,
+      "x": 36.07562637329101
+    },
+    {
+      "call": "kevo@321",
+      "target": 25,
+      "x": 24.564167022705075
+    },
+    {
+      "call": "kevo@333",
+      "target": 25,
+      "x": 24.83799934387207
+    }
+  ]
+}

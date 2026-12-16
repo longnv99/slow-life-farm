@@ -105,7 +105,6 @@ function View(props: Props) {
   const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(furniture, [])
   useEffect(() => () => dispose(cabin.group), [cabin])
-  const reelTime = useRef(0)
   const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())
   const previous = useRef(homePose())
@@ -152,7 +151,7 @@ function View(props: Props) {
     }
   }, [paused, session, interaction, motion])
 
-  useFrame(({ camera, scene }, dt) => {
+  useFrame(({ camera, scene, invalidate }, dt) => {
     const line = session.fishing
     let landing = 0
     const { alpha, dropped } = loop.current.advance(paused || skip.current ? 0 : dt, (seconds, _, pulse) => {
@@ -194,10 +193,6 @@ function View(props: Props) {
       motion.step(previous.current, pose.current, seconds, steady || line.locked)
       landing = Math.max(landing, pose.current.landing)
       if (line.phase === 'Reeling') {
-        if (line.winding && session.time >= reelTime.current) {
-          sound.play('Reeling')
-          reelTime.current = session.time + 0.145
-        }
         if (line.surge > 0.23 && session.time >= splashTime.current) {
           sound.play('struggle')
           splashTime.current = session.time + 0.64
@@ -231,9 +226,15 @@ function View(props: Props) {
     const care = session.caring
     flock.update(session, pose.current, sound, rig.care.palm)
     if (camera instanceof PerspectiveCamera) {
-      rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing,
+      // The pending decision pauses simulation. Only the view model lifts the fish.
+      const showCatch = line.phase === 'Caught' && !document.hidden
+      const quarter = Math.floor(rig.motion.rod.turn * 2 / Math.PI)
+      rig.update(camera, pose.current, session, interaction.slot, paused && !showCatch ? 0 : dt, eye.breath, steady, landing,
         interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
         care && flock.anchor(care.intent.id, care.kind === 'pet'))
+      if (showCatch && rig.catchRig.lifting) invalidate()
+      if (!paused && Math.floor(rig.motion.rod.turn * 2 / Math.PI) > quarter) sound.play('Reeling')
+      if (!paused && rig.catchRig.cue) sound.play(rig.catchRig.cue === 'keep' ? 'cloth' : 'Waiting')
     }
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.

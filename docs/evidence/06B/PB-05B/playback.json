@@ -1,0 +1,43 @@
+{
+  "page": "compare.html",
+  "links": 40,
+  "browser": "160.0.8195.19",
+  "media": [
+    {
+      "src": "before/cycle.webm",
+      "width": 1366,
+      "height": 768,
+      "duration": 41.68
+    },
+    {
+      "src": "after/cycle.webm",
+      "width": 1366,
+      "height": 768,
+      "duration": 38.2
+    },
+    {
+      "src": "before-touch/cycle.webm",
+      "width": 844,
+      "height": 390,
+      "duration": 37.24
+    },
+    {
+      "src": "after-touch/cycle.webm",
+      "width": 844,
+      "height": 390,
+      "duration": 38.04
+    },
+    {
+      "src": "before-fail/cycle.webm",
+      "width": 1366,
+      "height": 768,
+      "duration": 41
+    },
+    {
+      "src": "after-fail/cycle.webm",
+      "width": 1366,
+      "height": 768,
+      "duration": 41.16
+    }
+  ]
+}

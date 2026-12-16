@@ -127,7 +127,9 @@ Dùng tia chính trước rồi mới xét nón hỗ trợ 2°/4°. Giới hạn
 
 Gợi ý dụng cụ mặc định tắt và chỉ áp dụng khi tay trống. Ưu tiên lựa chọn thủ công nếu đã cầm dụng cụ. Lần tương tác đầu trang bị theo nhãn, người chơi quyết định dùng hay hủy. Giữ xác nhận nhổ và giao dịch riêng. Lưu tùy chọn trong controls của settings v1, đọc được dữ liệu cũ, giữ world v5.
 
-### D69 · Mở có điều kiện đến PB-05A
+### D69 · Mở có điều kiện đến PB-05B
+
+**Lần duyệt PB-05B ngày 16/12/2026.** Chủ dự án mở thêm đúng [PB-05B](evidence/06B/PB-05B/README.md) trên `0b9d3b3`. Giữ 06A PARTIAL, toàn bộ issue, thiết bị thật, playtest, ngưỡng và yêu cầu nghiệm thu trước đó. Áp dụng D71 và D75. Dừng trước PB-06.
 
 **Lần duyệt PB-05A ngày 16/12/2026.** Chủ dự án mở thêm đúng [PB-05A](evidence/06B/PB-05A/README.md) từ `a9a3035` sau PB-01–04. Giữ toàn bộ issue, yêu cầu nghiệm thu, thiết bị, ngưỡng đo và playtest trước đó. 06A vẫn PARTIAL. Áp dụng D71, dừng trước PB-05B.
 
@@ -172,3 +174,7 @@ Ngày 16/12/2026, [PB-05A](evidence/06B/PB-05A/README.md) giữ D40 và D70. Ch�
 Ngày 16/12/2026, theo yêu cầu chủ dự án, mở rộng D71 cho mọi nhiệm vụ hiện tại và tương lai. [Chiến lược](TEST_STRATEGY.md) tách T2 Fast, Standard, Extended theo đường bị ảnh hưởng và [P0–P3](PERFORMANCE_BUDGET.md) theo rủi ro hiệu năng. Giữ bốn điều kiện T3, sàn save, giao dịch, câu, đồng hồ và toàn bộ AC. P3 chỉ dành cho nghiệm thu hiệu năng toàn diện 11, release, thay kiến trúc render lớn hoặc chủ dự án yêu cầu. Báo mức, phạm vi, lý do và thời gian dự kiến trước khi chạy. Không cắt ca để đạt mục tiêu thời gian.
 
 Thay ngưỡng điều tra trong phát triển và quy tắc đo ba lượt đại trà bằng giao thức P tương ứng. Dùng lại một mẫu E2E cùng điều kiện, tách video, đo từng tuyến một worker. Ghi riêng vấn đề đã có và regression mới. Giữ nguyên gate cuối, máy đích, người chơi, thứ tự phase và các issue chưa xác minh. Xem [kiểm toán và giới hạn](evidence/testing/v2.md). Không mở PB-05B.
+
+### D76 · Hai tay, tải dây và cá chờ
+
+Ngày 16/12/2026, [PB-05B](evidence/06B/PB-05B/README.md) dùng một cần, hai bàn tay PA-04 và FSM câu hiện có. Vòng quay chỉ bắt đầu khi tay trái khép và `winding` còn bật. Khi nhả, dừng máy và giữ núm. Mốc bắt vẫn do Fishing quyết định. Trong khi game dừng ở kết quả, chỉ vẽ thêm chuyển động nâng cá rồi nghỉ. Hộp chọn không đợi hoạt ảnh. Giữ và thả chỉ trình diễn sau khi FarmSession xác nhận ghi. Reload tại hiên dùng thẻ cá chờ cũ, không dựng lại cú kéo hay phát lại kết quả. Bỏ clip, đổi slot hoặc bắt đầu lượt khác không đổi túi, journal hay phần thưởng. Giữ chuẩn hình cuối ở 09.4.

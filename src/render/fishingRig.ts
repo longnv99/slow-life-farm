@@ -1,17 +1,81 @@
-import type { Phase } from '../fishing/fishing'
-import type { tackle } from './tackle'
+import type { Fishing } from '../fishing/fishing'
+import { rod } from '../fishing/config'
 
-// This is a visual constraint on the existing tackle, never a fishing clock.
-// The right hand owns the rod. Solve the left hand after the crank transform.
-export function fishingRig({ grip, reelSeat, crank, knob }: ReturnType<typeof tackle>) {
-  let reach = 0
-  function approach(phase: Phase, dt: number, active: boolean) {
-    if (!active) return (reach = 0)
-    // Leave the free arm at rest while watching the float. A bite cues
-    // the reach, but only the existing winding signal can turn the crank.
-    const engage = phase === 'Bite' || phase === 'Reeling'
-    reach = Math.min(1, Math.max(0, reach + ((engage ? 1 : -1) * Math.min(dt, 1 / 12)) / 0.38))
-    return reach * reach * (3 - 2 * reach)
+export function ease(t: number) {
+  t = Math.max(0, Math.min(1, t))
+  return t * t * (3 - 2 * t)
+}
+
+const pulse = (age: number, peak: number, end: number) =>
+  ease(age / peak) * (1 - ease((age - peak) / (end - peak)))
+
+// Visual response only. Angle, load and the spool are sampled before solving
+// the right wrist. The mirrored hand is constrained after the crank turns.
+export class RodMotion {
+  pitch = 0
+  yaw = 0
+  roll = 0
+  lift = 0
+  extension = 0
+  offset = 0
+  bend = 0
+  load = 0
+  turn = 0
+  private snapped = false
+  private speed = 0
+  private reach = 0
+  get contact() { return ease(this.reach) }
+
+  frame(f: Fishing, dt: number, steady: boolean, equipped: boolean, yaw: number) {
+    if (!equipped) {
+      this.reach = this.speed = this.turn = this.offset = 0
+      this.pitch = this.yaw = this.roll = this.lift = this.extension = this.bend = this.load = 0
+      return
+    }
+    const age = f.elapsed
+    const cast = f.phase === 'Casting'
+    const reel = f.phase === 'Reeling'
+    const bite = f.phase === 'Bite'
+    const waiting = f.phase === 'Waiting'
+    const charge = (f.cast - rod.min) / (rod.max - rod.min)
+    const windup = (0.28 + 0.53 * charge) * (f.phase === 'Charging' ? 1 : cast ? 1 - ease(age / .145) : 0)
+    const send = cast ? pulse(age, .19, .63) : 0
+    const strike = reel ? pulse(age, .115, .5) : 0
+    const tug = bite ? pulse(age, .09, .45) : 0
+    const surge = reel ? f.surge : 0
+    const side = reel ? f.side : 0
+    const tension = reel ? f.tension / 100 : 0
+    if (f.phase !== 'Failed') this.snapped = reel && f.high > 0
+    const recovery = f.phase === 'Failed' && this.snapped ? pulse(age, .075, .36) : 0
+    const effort = reel ? tension * (.85 + .15 * f.force / 100) + .17 * surge : bite ? .28 + .2 * tug : 0
+    const response = 1 - Math.exp(-dt * 22)
+    this.load += (effort - this.load) * response
+    const settle = steady ? 0 : cast ? .092 * Math.sin(26 * age) * Math.exp(-5 * age)
+      : waiting ? .012 * Math.sin(age * 1.9) : 0
+    // Keep the hook set and the load visible with camera motion disabled.
+    const rise = windup + .34 * strike + .15 * recovery - .38 * send - .11 * tug + settle
+    const follow = 1 - Math.exp(-dt * (cast || reel || bite ? 32 : 15))
+    this.pitch += (rise + .17 * this.load - .09 * surge - .09 - this.pitch) * follow
+    this.yaw += (.13 * side - .22 * windup + .055 * send - this.yaw) * response
+    this.roll += (-.08 * side + .12 * windup - .07 * surge - this.roll) * response
+    this.lift += (.047 * rise - .024 * this.load - this.lift) * response
+    this.extension += (.115 * windup - .08 * send + .055 * strike - .027 * surge - this.extension) * response
+    // As the fish comes in, clear the float even at the top of the crank.
+    // The aim guide allows a small yaw offset. Compensate with the arm only.
+    const near = reel || bite || waiting ? ease((5.8 - f.distance) / 4) : 0
+    const bearing = f.origin ? yaw - f.origin.yaw + side / Math.max(2, f.distance) : 0
+    const shift = Math.min(.162, .126 * near + Math.max(0, bearing) * .34)
+    this.offset += ((reel || bite || waiting ? shift : 0) - this.offset) * (1 - Math.exp(-dt * 10))
+    const flex = .045 + .85 * this.load + .14 * surge + .18 * strike + .13 * windup
+      + (cast ? -.42 * pulse(age, .11, .21) + .39 * pulse(age, .24, .47) : 0)
+    this.bend += (flex - this.bend) * follow
+    this.reach = Math.min(1, Math.max(0, this.reach + (bite || reel ? 1 : -1) * dt / .38))
+    // A fast hook can arrive before the supporting fingers are closed.
+    // No freewheeling on release or while an input is interrupted.
+    if (reel && f.winding && this.reach === 1) {
+      const rate = 11.6 - 3 * this.load - 1.8 * surge
+      this.speed += (rate - this.speed) * (1 - Math.exp(-dt * 23))
+      this.turn += dt * this.speed
+    } else this.speed = 0
   }
-  return { grip, reelSeat, crank, knob, approach }
 }

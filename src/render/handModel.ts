@@ -153,12 +153,12 @@ function thumb(body: Loft, grip: number, aroundHandle = false, rod = false) {
   // across the fingertips as on the basket and watering can.
   const closed = rod
     ? ([
-        [68, -70, 33],
-        [60, -48, 29],
-        [48, -29, 27],
-        [33, -9, 24],
-        [19, 5, 24],
-        [7, 14, 28],
+        [61, -60, 29],
+        [51, -43, 26],
+        [42, -27, 25],
+        [31, -12, 24],
+        [19, 3, 25],
+        [7, 14, 27],
         [-4, 22, 29],
         [-14, 27, 26],
         [-21, 32, 22],
@@ -204,7 +204,7 @@ function thumb(body: Loft, grip: number, aroundHandle = false, rod = false) {
       v.crossVectors(tangent, outward).normalize()
       u.crossVectors(v, tangent)
     }
-    const width = rod ? (i < 2 ? 0.8 : i < 5 ? 1.4 : 1.12) : 1
+    const width = rod ? (i < 2 ? .93 : i < 5 ? 1.45 : 1.12) : 1
     p.copy(center)
       .addScaledVector(u, Math.cos(a) * path[i]![3] * width)
       .addScaledVector(v, Math.sin(a) * path[i]![4] * width)

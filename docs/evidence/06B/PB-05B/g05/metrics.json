@@ -1,0 +1,762 @@
+{
+  "browser": "160.0.8195.19",
+  "metrics": {
+    "medianDraws": 66,
+    "maxDraws": 83,
+    "oscillators": 1,
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1366,
+    "height": 768,
+    "dpr": 1,
+    "frames": 593,
+    "ms": 10016.3,
+    "fps": 59.880239520962,
+    "mean": 59.20349829777463,
+    "longFrames100ms": 1,
+    "maxFrameMs": 133.40000000000146,
+    "p95": 16.700000000000728,
+    "bytes": 413328
+  },
+  "tones": 2,
+  "changes": 10,
+  "events": [
+    {
+      "ms": 14,
+      "phase": "Charging",
+      "text": "3.0 m · Lực 0%Thả để ném",
+      "draws": 29219
+    },
+    {
+      "ms": 1162,
+      "phase": "Casting",
+      "text": "19.1 mĐang thả câu",
+      "draws": 33158
+    },
+    {
+      "ms": 2656,
+      "phase": "Waiting",
+      "text": "19.1 mChờ cá cắn",
+      "draws": 38865
+    },
+    {
+      "ms": 8328,
+      "phase": "Bite",
+      "text": "19.1 mCá cắn! Kéo ngay · 4.0 s",
+      "draws": 0
+    },
+    {
+      "ms": 9528,
+      "phase": "Reeling",
+      "text": "19.1 m · Độ căng 50%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 9660,
+      "phase": "Reeling",
+      "text": "18.7 m · Độ căng 53%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 9793,
+      "phase": "Reeling",
+      "text": "18.3 m · Độ căng 57%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 9926,
+      "phase": "Reeling",
+      "text": "17.9 m · Độ căng 60%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 10060,
+      "phase": "Reeling",
+      "text": "17.5 m · Độ căng 63%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 10192,
+      "phase": "Reeling",
+      "text": "17.1 m · Độ căng 66%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 10325,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 70%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 10459,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 67%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 10591,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 64%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 10726,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 61%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 10860,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 58%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 10992,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 55%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 11127,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 52%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 11260,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 49%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 11393,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 46%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 11527,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 43%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 11660,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 40%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 11793,
+      "phase": "Reeling",
+      "text": "16.8 m · Độ căng 37%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 11842,
+      "phase": "Reeling",
+      "text": "16.7 m · Độ căng 37%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 11977,
+      "phase": "Reeling",
+      "text": "16.3 m · Độ căng 40%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 12108,
+      "phase": "Reeling",
+      "text": "15.9 m · Độ căng 43%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 12243,
+      "phase": "Reeling",
+      "text": "15.5 m · Độ căng 47%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 12376,
+      "phase": "Reeling",
+      "text": "15.1 m · Độ căng 50%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 12509,
+      "phase": "Reeling",
+      "text": "14.8 m · Độ căng 53%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 12644,
+      "phase": "Reeling",
+      "text": "14.4 m · Độ căng 57%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 12858,
+      "phase": "Reeling",
+      "text": "14.0 m · Độ căng 61%Cá vùng vẫy · Nới dây",
+      "draws": 0
+    },
+    {
+      "ms": 12992,
+      "phase": "Reeling",
+      "text": "13.7 m · Độ căng 65%Cá vùng vẫy · Nới dây",
+      "draws": 0
+    },
+    {
+      "ms": 13127,
+      "phase": "Reeling",
+      "text": "13.4 m · Độ căng 68%Cá vùng vẫy · Nới dây",
+      "draws": 0
+    },
+    {
+      "ms": 13261,
+      "phase": "Reeling",
+      "text": "13.3 m · Độ căng 67%Cá vùng vẫy · Nới dây",
+      "draws": 0
+    },
+    {
+      "ms": 13398,
+      "phase": "Reeling",
+      "text": "13.4 m · Độ căng 65%Cá vùng vẫy · Nới dây",
+      "draws": 0
+    },
+    {
+      "ms": 13527,
+      "phase": "Reeling",
+      "text": "13.5 m · Độ căng 62%Cá vùng vẫy · Nới dây",
+      "draws": 0
+    },
+    {
+      "ms": 13659,
+      "phase": "Reeling",
+      "text": "13.6 m · Độ căng 59%Cá vùng vẫy · Nới dây",
+      "draws": 0
+    },
+    {
+      "ms": 13793,
+      "phase": "Reeling",
+      "text": "13.6 m · Độ căng 57%Cá vùng vẫy · Nới dây",
+      "draws": 0
+    },
+    {
+      "ms": 13926,
+      "phase": "Reeling",
+      "text": "13.7 m · Độ căng 54%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 14061,
+      "phase": "Reeling",
+      "text": "13.7 m · Độ căng 51%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 14193,
+      "phase": "Reeling",
+      "text": "13.7 m · Độ căng 48%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 14326,
+      "phase": "Reeling",
+      "text": "13.7 m · Độ căng 45%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 14460,
+      "phase": "Reeling",
+      "text": "13.7 m · Độ căng 42%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 14593,
+      "phase": "Reeling",
+      "text": "13.7 m · Độ căng 39%Giữ để thu dây",
+      "draws": 0
+    },
+    {
+      "ms": 14677,
+      "phase": "Reeling",
+      "text": "13.7 m · Độ căng 38%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 14810,
+      "phase": "Reeling",
+      "text": "13.3 m · Độ căng 42%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 14944,
+      "phase": "Reeling",
+      "text": "12.9 m · Độ căng 45%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 15076,
+      "phase": "Reeling",
+      "text": "12.5 m · Độ căng 48%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 15208,
+      "phase": "Reeling",
+      "text": "12.1 m · Độ căng 51%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 15342,
+      "phase": "Reeling",
+      "text": "11.7 m · Độ căng 55%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 15476,
+      "phase": "Reeling",
+      "text": "11.3 m · Độ căng 58%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 15609,
+      "phase": "Reeling",
+      "text": "10.9 m · Độ căng 61%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 15742,
+      "phase": "Reeling",
+      "text": "10.5 m · Độ căng 65%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 15875,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 68%Đang thu · Thả để nới",
+      "draws": 0
+    },
+    {
+      "ms": 16009,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 65%Giữ để thu dây",
+      "draws": 462
+    },
+    {
+      "ms": 16141,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 62%Giữ để thu dây",
+      "draws": 990
+    },
+    {
+      "ms": 16275,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 59%Giữ để thu dây",
+      "draws": 1518
+    },
+    {
+      "ms": 16409,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 56%Giữ để thu dây",
+      "draws": 2046
+    },
+    {
+      "ms": 16542,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 53%Giữ để thu dây",
+      "draws": 2574
+    },
+    {
+      "ms": 16675,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 50%Giữ để thu dây",
+      "draws": 3102
+    },
+    {
+      "ms": 16810,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 47%Giữ để thu dây",
+      "draws": 3630
+    },
+    {
+      "ms": 16943,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 44%Giữ để thu dây",
+      "draws": 4158
+    },
+    {
+      "ms": 17076,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 41%Giữ để thu dây",
+      "draws": 4686
+    },
+    {
+      "ms": 17209,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 38%Giữ để thu dây",
+      "draws": 5214
+    },
+    {
+      "ms": 17294,
+      "phase": "Reeling",
+      "text": "10.1 m · Độ căng 37%Đang thu · Thả để nới",
+      "draws": 5560
+    },
+    {
+      "ms": 17426,
+      "phase": "Reeling",
+      "text": "9.7 m · Độ căng 41%Đang thu · Thả để nới",
+      "draws": 6088
+    },
+    {
+      "ms": 17559,
+      "phase": "Reeling",
+      "text": "9.4 m · Độ căng 44%Cá vùng vẫy · Nới dây",
+      "draws": 6620
+    },
+    {
+      "ms": 17693,
+      "phase": "Reeling",
+      "text": "9.0 m · Độ căng 48%Cá vùng vẫy · Nới dây",
+      "draws": 7164
+    },
+    {
+      "ms": 17827,
+      "phase": "Reeling",
+      "text": "8.7 m · Độ căng 52%Cá vùng vẫy · Nới dây",
+      "draws": 7708
+    },
+    {
+      "ms": 17958,
+      "phase": "Reeling",
+      "text": "8.4 m · Độ căng 55%Cá vùng vẫy · Nới dây",
+      "draws": 8252
+    },
+    {
+      "ms": 18093,
+      "phase": "Reeling",
+      "text": "8.1 m · Độ căng 59%Cá vùng vẫy · Nới dây",
+      "draws": 8796
+    },
+    {
+      "ms": 18226,
+      "phase": "Reeling",
+      "text": "7.7 m · Độ căng 62%Cá vùng vẫy · Nới dây",
+      "draws": 9337
+    },
+    {
+      "ms": 18359,
+      "phase": "Reeling",
+      "text": "7.4 m · Độ căng 66%Cá vùng vẫy · Nới dây",
+      "draws": 9881
+    },
+    {
+      "ms": 18492,
+      "phase": "Reeling",
+      "text": "7.1 m · Độ căng 70%Đang thu · Thả để nới",
+      "draws": 10421
+    },
+    {
+      "ms": 18625,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 70%Giữ để thu dây",
+      "draws": 10957
+    },
+    {
+      "ms": 18759,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 67%Giữ để thu dây",
+      "draws": 11493
+    },
+    {
+      "ms": 18892,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 64%Giữ để thu dây",
+      "draws": 12022
+    },
+    {
+      "ms": 19025,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 61%Giữ để thu dây",
+      "draws": 12550
+    },
+    {
+      "ms": 19159,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 58%Giữ để thu dây",
+      "draws": 13078
+    },
+    {
+      "ms": 19292,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 55%Giữ để thu dây",
+      "draws": 13606
+    },
+    {
+      "ms": 19425,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 52%Giữ để thu dây",
+      "draws": 14134
+    },
+    {
+      "ms": 19559,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 49%Giữ để thu dây",
+      "draws": 14662
+    },
+    {
+      "ms": 19692,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 46%Giữ để thu dây",
+      "draws": 15190
+    },
+    {
+      "ms": 19826,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 43%Giữ để thu dây",
+      "draws": 15718
+    },
+    {
+      "ms": 19959,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 40%Giữ để thu dây",
+      "draws": 16246
+    },
+    {
+      "ms": 20092,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 38%Giữ để thu dây",
+      "draws": 16774
+    },
+    {
+      "ms": 20159,
+      "phase": "Reeling",
+      "text": "6.9 m · Độ căng 37%Đang thu · Thả để nới",
+      "draws": 17054
+    },
+    {
+      "ms": 20292,
+      "phase": "Reeling",
+      "text": "6.5 m · Độ căng 40%Đang thu · Thả để nới",
+      "draws": 17516
+    },
+    {
+      "ms": 20427,
+      "phase": "Reeling",
+      "text": "6.1 m · Độ căng 43%Đang thu · Thả để nới",
+      "draws": 18044
+    },
+    {
+      "ms": 20559,
+      "phase": "Reeling",
+      "text": "5.7 m · Độ căng 47%Đang thu · Thả để nới",
+      "draws": 18572
+    },
+    {
+      "ms": 20694,
+      "phase": "Reeling",
+      "text": "5.3 m · Độ căng 50%Đang thu · Thả để nới",
+      "draws": 19100
+    },
+    {
+      "ms": 20825,
+      "phase": "Reeling",
+      "text": "4.9 m · Độ căng 53%Đang thu · Thả để nới",
+      "draws": 19644
+    },
+    {
+      "ms": 20961,
+      "phase": "Reeling",
+      "text": "4.5 m · Độ căng 57%Đang thu · Thả để nới",
+      "draws": 20236
+    },
+    {
+      "ms": 21094,
+      "phase": "Reeling",
+      "text": "4.1 m · Độ căng 60%Đang thu · Thả để nới",
+      "draws": 20828
+    },
+    {
+      "ms": 21226,
+      "phase": "Reeling",
+      "text": "3.7 m · Độ căng 63%Đang thu · Thả để nới",
+      "draws": 21484
+    },
+    {
+      "ms": 21360,
+      "phase": "Reeling",
+      "text": "3.3 m · Độ căng 66%Đang thu · Thả để nới",
+      "draws": 22140
+    },
+    {
+      "ms": 21493,
+      "phase": "Reeling",
+      "text": "2.9 m · Độ căng 70%Đang thu · Thả để nới",
+      "draws": 22796
+    },
+    {
+      "ms": 21626,
+      "phase": "Reeling",
+      "text": "2.9 m · Độ căng 67%Giữ để thu dây",
+      "draws": 23388
+    },
+    {
+      "ms": 21761,
+      "phase": "Reeling",
+      "text": "2.9 m · Độ căng 64%Giữ để thu dây",
+      "draws": 23948
+    },
+    {
+      "ms": 21893,
+      "phase": "Reeling",
+      "text": "2.9 m · Độ căng 61%Giữ để thu dây",
+      "draws": 24476
+    },
+    {
+      "ms": 22026,
+      "phase": "Reeling",
+      "text": "3.0 m · Độ căng 58%Giữ để thu dây",
+      "draws": 25004
+    },
+    {
+      "ms": 22159,
+      "phase": "Reeling",
+      "text": "3.0 m · Độ căng 55%Giữ để thu dây",
+      "draws": 25532
+    },
+    {
+      "ms": 22293,
+      "phase": "Reeling",
+      "text": "3.0 m · Độ căng 53%Giữ để thu dây",
+      "draws": 26060
+    },
+    {
+      "ms": 22427,
+      "phase": "Reeling",
+      "text": "3.1 m · Độ căng 50%Cá vùng vẫy · Nới dây",
+      "draws": 26602
+    },
+    {
+      "ms": 22559,
+      "phase": "Reeling",
+      "text": "3.1 m · Độ căng 47%Cá vùng vẫy · Nới dây",
+      "draws": 27146
+    },
+    {
+      "ms": 22692,
+      "phase": "Reeling",
+      "text": "3.2 m · Độ căng 44%Cá vùng vẫy · Nới dây",
+      "draws": 27690
+    },
+    {
+      "ms": 22826,
+      "phase": "Reeling",
+      "text": "3.3 m · Độ căng 42%Cá vùng vẫy · Nới dây",
+      "draws": 28234
+    },
+    {
+      "ms": 22960,
+      "phase": "Reeling",
+      "text": "3.3 m · Độ căng 39%Cá vùng vẫy · Nới dây",
+      "draws": 28775
+    },
+    {
+      "ms": 23160,
+      "phase": "Reeling",
+      "text": "3.0 m · Độ căng 42%Đang thu · Thả để nới",
+      "draws": 29600
+    },
+    {
+      "ms": 23291,
+      "phase": "Reeling",
+      "text": "2.6 m · Độ căng 46%Đang thu · Thả để nới",
+      "draws": 30136
+    },
+    {
+      "ms": 23426,
+      "phase": "Reeling",
+      "text": "2.2 m · Độ căng 49%Đang thu · Thả để nới",
+      "draws": 30672
+    },
+    {
+      "ms": 23560,
+      "phase": "Reeling",
+      "text": "1.8 m · Độ căng 52%Đang thu · Thả để nới",
+      "draws": 31208
+    },
+    {
+      "ms": 23691,
+      "phase": "Reeling",
+      "text": "1.5 m · Độ căng 56%Đang thu · Thả để nới",
+      "draws": 31736
+    },
+    {
+      "ms": 23826,
+      "phase": "Reeling",
+      "text": "1.1 m · Độ căng 59%Đang thu · Thả để nới",
+      "draws": 32264
+    },
+    {
+      "ms": 23958,
+      "phase": "Reeling",
+      "text": "0.7 m · Độ căng 62%Đang thu · Thả để nới",
+      "draws": 32792
+    },
+    {
+      "ms": 24091,
+      "phase": "Reeling",
+      "text": "0.3 m · Độ căng 66%Đang thu · Thả để nới",
+      "draws": 33320
+    },
+    {
+      "ms": 24201,
+      "phase": "Caught",
+      "text": "0.0 mĐã bắt được cá",
+      "draws": 33712
+    }
+  ],
+  "pending": {
+    "id": 1,
+    "species": "tilapia",
+    "cm": 31.3,
+    "kg": 0.87
+  },
+  "after": {
+    "tilapia": {
+      "count": 1,
+      "kept": 1,
+      "cm": 31.3,
+      "kg": 0.87
+    }
+  },
+  "inventory": {
+    "seed-lettuce": 6,
+    "lettuce": 0,
+    "seed-carrot": 6,
+    "carrot": 0,
+    "seed-tomato": 6,
+    "tomato": 0,
+    "seed-strawberry": 0,
+    "strawberry": 0,
+    "seed-cabbage": 0,
+    "cabbage": 0,
+    "seed-sunflower": 0,
+    "sunflower": 0,
+    "seed-potato": 0,
+    "potato": 0,
+    "seed-pumpkin": 0,
+    "pumpkin": 0,
+    "fertilizer": 6,
+    "egg": 0,
+    "duckEgg": 0,
+    "goatMilk": 0,
+    "wool": 0,
+    "milk": 0,
+    "tilapia": 1,
+    "carp": 0,
+    "grass": 0,
+    "trout": 0
+  }
+}

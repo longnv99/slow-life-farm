@@ -1,5 +1,12 @@
 # Known issues
 
+## PB-05B · 16/12/2026
+
+- **PB05B-01 · UNVERIFIED.** [Tại bến](evidence/06B/PB-05B/README.md), phép thử lấy mẫu cả vòng tại hướng thẳng. Cần người chơi duyệt ngón tay, tư thế xoay cẳng tay, độ mỏi, tiếp xúc với từng cỡ cá, đường nhìn ở biên xoay, cảm giác nhả và giật, hai chế độ thường/Giảm rung. Chưa xác nhận hết góc bờ, màn dọc, đổi hướng gấp lúc thả, âm trên loa và rung máy thật. Nút và thanh slot có thể che một phần tay áo và đáy giỏ trên màn thấp. Reload về hiên dùng thẻ cá chờ theo D76. Hình cuối ở 09.4.
+- **PB05B-02 · Theo dõi hồi quy sân vịt.** [Lượt đầu](evidence/06B/PB-05B/t2-first.txt) lỗi `centerAisle` ở x = 25 sau nhặt trứng. [Ảnh](evidence/06B/PB-05B/trial/duck.png) không có trace tọa độ. [Đối chứng gốc](evidence/06B/PB-05B/trial/duck-base.json) và lần kiểm lại trên cùng build mới đều qua với ngưỡng cũ. Chưa rõ nguyên nhân. Nếu tái diễn, ghi x, z và thời điểm nhả qua từng lần căn trong depth trên fixture 60 ô, kể cả vị trí sau lần chỉnh thứ tư.
+- **PB05B-03 · OPEN, pacing FAIL.** [P2 tại bến](evidence/06B/PB-05B/README.md) còn 2/3 lượt chọn cần có khung 133,3 ms. Chẩn đoán riêng phím 6 rồi 1, trên 100 ms ở [5/10 lần gốc và 10/10 lần mới](evidence/06B/PB-05B/slot.json), [đảo thứ tự](evidence/06B/PB-05B/slot-reverse.json) cả hai 10/10. Lần đầu mới 1.499,9 và 833,3 ms, gốc 100 và 516,7 ms. Chưa tách được phần tăng riêng. Giữ kiểm thao tác này tại 06B, ưu tiên khựng khi chọn lần đầu và tiếp nhận lệnh sau đổi cần trên máy đích. Trace chuyên sâu đi cùng K11-03 / P06-02 ở [11.0](../phases/11-qa.md).
+- D69 chỉ mở thêm PB-05B. Giữ mọi issue và yêu cầu trước đó, gồm PA02-01, PA04-01, PB03-01/02, PB04-01/02, PB05A-01/02 và K11-03 / P06-02. Chưa mở PB-06.
+
 ## PB-05A · 16/12/2026
 
 - **PB05A-01 · UNVERIFIED.** [Ảnh và clip](evidence/06B/PB-05A/README.md) chỉ lấy mẫu. Vai dịch để tay bám đích, tay áo có thể trông dài khi đứng xa. Ở góc thấp, HUD che một phần miệng bình của bò. Cán chổi thiếu tương phản với vách tối. Cần kiểm góc sát tường, góc khuất, chân trụ khi xoay, độ khớp bàn tay, cốc và sườn, thoải mái khi giữ, âm loa và rung trên máy đích. Giữ playtest thường và Giảm rung.
