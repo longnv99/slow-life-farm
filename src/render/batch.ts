@@ -15,7 +15,7 @@ import {
   SRGBColorSpace,
   type BufferGeometry,
   type Material,
-  type Matrix4,
+  Matrix4,
 } from 'three'
 import { generator } from '../world/layout'
 import { pineTexture } from './shore'
@@ -77,7 +77,30 @@ export function createMaps() {
 
 export type Maps = ReturnType<typeof createMaps>
 
-type Instance = { matrix: Matrix4; color: Color }
+type Instance = { matrix: Matrix4; color: Color; bind?: (mesh: InstancedMesh, index: number) => void }
+
+// A moving prop can share the scenery draws. Upload just its contiguous
+// instances when the pivot changes, keeping each part's original local pose.
+export class BatchJoint extends Group {
+  private parts: { local: Matrix4; mesh: InstancedMesh; index: number }[] = []
+  private transform = new Matrix4()
+
+  include(item: Instance) {
+    const local = item.matrix.clone()
+    this.updateMatrix()
+    item.matrix.premultiply(this.matrix)
+    item.bind = (mesh, index) => this.parts.push({ local, mesh, index })
+  }
+
+  sync() {
+    this.updateMatrix()
+    for (const { local, mesh, index } of this.parts) {
+      mesh.setMatrixAt(index, this.transform.multiplyMatrices(this.matrix, local))
+      mesh.instanceMatrix.addUpdateRange(index * 16, 16)
+      mesh.instanceMatrix.needsUpdate = true
+    }
+  }
+}
 type Shape =
   | 'pool'
   | 'soil'
@@ -119,9 +142,9 @@ export class Batch {
     this.paint.rotation.set(rx, ry, rz, 'YXZ')
     this.paint.updateMatrix()
     if (!this.buckets.has(shape)) this.buckets.set(shape, [])
-    this.buckets
-      .get(shape)!
-      .push({ matrix: this.paint.matrix.clone(), color: new Color(color).multiplyScalar(tint) })
+    const item: Instance = { matrix: this.paint.matrix.clone(), color: new Color(color).multiplyScalar(tint) }
+    this.buckets.get(shape)!.push(item)
+    return item
   }
 
   board(color: string, x: number, y: number, z: number, w: number, h: number, d: number, rz = 0, ry = 0) {
@@ -175,6 +198,7 @@ export class Batch {
       for (const [i, item] of items.entries()) {
         mesh.setMatrixAt(i, item.matrix)
         mesh.setColorAt(i, item.color)
+        item.bind?.(mesh, i)
       }
       mesh.castShadow = !['pane', 'blade', 'bloom'].includes(shape)
       mesh.receiveShadow = shape !== 'pane' && shape !== 'pine'

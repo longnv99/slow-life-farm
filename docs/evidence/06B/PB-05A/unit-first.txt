@@ -1,0 +1,79 @@
+
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/bonding.test.ts
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+ ❯ tests/unit/bonding.test.ts (35 tests | 4 failed) 3264ms
+   × PB-05A chicken distinguishes an attentive animal from a sleeper and preserves interrupted meals 67ms
+   × PB-05A goat distinguishes an attentive animal from a sleeper and preserves interrupted meals 17ms
+   × PB-05A sheep distinguishes an attentive animal from a sleeper and preserves interrupted meals 5ms
+   × PB-05A cow distinguishes an attentive animal from a sleeper and preserves interrupted meals 11ms
+npm.cmd :
+At line:2 char:136
++ ... lts/pb05a'; npm.cmd test -- tests/unit/bonding.test.ts *> "$dir/unit- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/bonding.test.ts > PB-05A chicken distinguishes an attentive animal from a sleeper and preserves
+interrupted meals
+AssertionError: expected { Object (food, water, ...) } to deeply equal { Object (food, water, ...) }
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  {
+    "animals": [
+      {
+-       "bond": 0,
++       "bond": 5,
+        "collected": 0,
+        "comfort": 80,
+        "hunger": 80,
+        "id": "hen-1",
+        "name": "Bơ",
+-       "petAt": -60,
++       "petAt": 0.28,
+        "produced": 1,
+        "progress": 0,
+        "species": "chicken",
+        "thirst": 80,
+        "x": 24.1,
+
+ ❯ tests/unit/bonding.test.ts:86:41
+     84|   session.step(dt,false,'normal',eye)
+     85|   expect(session.farm.herd.animals[index]!.hunger).toBe(a.hunger)
+     86|   expect(supplies(session.farm.herd,k)).toEqual(bin)
+       |                                         ^
+     87|   agent.mode = 'sleep'
+     88|   expect(session.care(a.id,eye)).toContain('ngủ')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/bonding.test.ts > PB-05A goat distinguishes an attentive animal from a sleeper and preserves
+interrupted meals
+ FAIL  tests/unit/bonding.test.ts > PB-05A sheep distinguishes an attentive animal from a sleeper and preserves
+interrupted meals
+ FAIL  tests/unit/bonding.test.ts > PB-05A cow distinguishes an attentive animal from a sleeper and preserves
+interrupted meals
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/unit/bonding.test.ts:78:21
+     76|   session.time = .28
+     77|   look.update(agent, session, eye, new Vector3(a.x+1,1,a.z+1), .24)
+     78|   expect(look.lift).toBeGreaterThan(0)
+       |                     ^
+     79|   const bin = supplies(session.farm.herd,k)
+     80|   expect(bin.food).toBe(species[k].capacity)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 31 passed (35)
+   Start at  15:08:01
+   Duration  13.50s (transform 4.42s, setup 0ms, import 6.47s, tests 3.26s, environment 0ms)

@@ -1,0 +1,165 @@
+{
+  "browser": "160.0.8195.19",
+  "load": 3439.4985999999917,
+  "heap": 36399708,
+  "medianDraws": 22,
+  "maxDraws": 39,
+  "oscillators": 11,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1366,
+  "height": 768,
+  "dpr": 1,
+  "frames": 3560,
+  "ms": 60014.2,
+  "fps": 59.880239520968516,
+  "mean": 59.319294433650704,
+  "longFrames100ms": 0,
+  "maxFrameMs": 66.70000000000437,
+  "p95": 16.79999999998836,
+  "bytes": 405383,
+  "after": 18828196,
+  "errors": [],
+  "drops": [
+    "Fixed loop dropped excess steps: 7"
+  ],
+  "log": [
+    [
+      "start",
+      "EDọn chuồng · Chổi rơm",
+      11,
+      0,
+      0
+    ],
+    [
+      0,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      12,
+      0,
+      0
+    ],
+    [
+      1,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      16,
+      0,
+      0
+    ],
+    [
+      2,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      19,
+      0,
+      0
+    ],
+    [
+      3,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      22,
+      0,
+      0
+    ],
+    [
+      4,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      24,
+      0,
+      0
+    ],
+    [
+      5,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      28,
+      0,
+      0
+    ],
+    [
+      6,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      30,
+      0,
+      0
+    ],
+    [
+      7,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      34,
+      0,
+      0
+    ],
+    [
+      8,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      36,
+      0,
+      0
+    ],
+    [
+      9,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      40,
+      0,
+      0
+    ],
+    [
+      10,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      42,
+      0,
+      0
+    ],
+    [
+      11,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      46,
+      0,
+      0
+    ]
+  ],
+  "p99": 16.80000000000291,
+  "over50": [
+    [
+      50.099999999998545,
+      "clean2"
+    ],
+    [
+      50.099999999998545,
+      "clean3"
+    ],
+    [
+      50.099999999998545,
+      "clean6"
+    ],
+    [
+      50.10000000000582,
+      "clean11"
+    ],
+    [
+      66.59999999999854,
+      "clean1"
+    ],
+    [
+      66.69999999999709,
+      "clean2"
+    ],
+    [
+      66.69999999999709,
+      "clean4"
+    ],
+    [
+      66.69999999999709,
+      "clean4"
+    ],
+    [
+      66.70000000000073,
+      "clean0"
+    ],
+    [
+      66.70000000000073,
+      "clean0"
+    ],
+    [
+      66.70000000000437,
+      "clean2"
+    ]
+  ]
+}

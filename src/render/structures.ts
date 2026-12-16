@@ -193,22 +193,7 @@ function furnishing(b: Batch, body: Body) {
           0,
         )
       }
-    b.put('log', '#c69259', x, 0.91, z, 0.055, 1.36, 0.055, 0, 0, 0.14)
-    for (let i = -14; i <= 14; i++)
-      b.put(
-        'log',
-        i % 2 ? '#d6a752' : '#f3cf80',
-        x + 0.098 + i * 0.012,
-        0.24,
-        z,
-        0.035,
-        0.48,
-        0.08,
-        0,
-        0,
-        i * 0.028,
-      )
-    b.board('#88412d', x + 0.085, 0.37, z, 0.32, 0.065, 0.11)
+    // The handle and bristles move together in the flock pass.
   }
   if (kind === 'planter') b.put('pot', '#a75b34', x, h / 2, z, w, h, d)
   if (kind === 'post') b.board(beam, x, h / 2, z, w, h, d)

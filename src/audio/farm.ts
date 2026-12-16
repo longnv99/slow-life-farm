@@ -1,5 +1,9 @@
 import { resident, type Species } from '../animals/config'
 const sounds = {
+  milk: [950, .14, .09, 2],
+  fleece: [2600, .19, .058, 2],
+  straw: [1580, .24, .087, 3],
+  sweep: [1180, .31, .12, 3],
   latch: [1750, .085, .23, 1],
   slide: [690, .24, .12, 2],
   wood: [410, .145, .37, 1],
@@ -74,9 +78,11 @@ export class FarmAudio {
     const home = resident(id)
     if (home && home.species !== 'chicken') this.voice(home.species, 0.71, 0)
     else if (id.startsWith('hen-')) this.hen('purr', 0.72, 0, 1)
-    else if (id.startsWith('nest')) this.play('pick')
+    else if (id.startsWith('nest')) this.play('straw')
     else if (id === 'pond' || id.endsWith('-water')) this.play('water')
-    else if (id === 'grain' || id.endsWith('-food')) this.play('sow')
+    else if (id === 'grain' || id === 'duck-food') this.play('sow')
+    else if (id.endsWith('-food')) this.play('straw')
+    else if (id.endsWith('broom')) this.play('sweep')
     else this.play(id === 'gate' ? 'slide' : 'remove')
   }
 
@@ -179,6 +185,16 @@ export class FarmAudio {
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration)
       source.connect(filter).connect(gain).connect(ctx.destination)
       source.start(t, Math.random() * 0.6, duration)
+    }
+    if (action === 'milk') {
+      const tone = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime
+      tone.frequency.setValueAtTime(340, t)
+      tone.frequency.exponentialRampToValueAtTime(680, t + .09)
+      gain.gain.setValueAtTime(.024, t)
+      gain.gain.exponentialRampToValueAtTime(.0001, t + .12)
+      tone.connect(gain).connect(ctx.destination)
+      tone.start(t)
+      tone.stop(t + .13)
     }
     if (action === 'pick' || action === 'till' || action === 'Bite' || action === 'Caught') {
       const tone = ctx.createOscillator()

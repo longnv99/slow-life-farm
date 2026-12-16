@@ -4,7 +4,7 @@ import type { Point } from '../world/layout'
 import { care, species, resident, kinds, type Species } from './config'
 import { add, fill, supplies, pending, type Herd } from './herd'
 
-function station(id: string) {
+export function station(id: string) {
   const k: Species | undefined = ['grain', 'pond', 'broom'].includes(id)
     ? 'chicken'
     : kinds.find((k) => [k + '-food', k + '-water', k + '-broom'].includes(id))

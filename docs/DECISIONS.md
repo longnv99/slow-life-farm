@@ -127,7 +127,9 @@ Dùng tia chính trước rồi mới xét nón hỗ trợ 2°/4°. Giới hạn
 
 Gợi ý dụng cụ mặc định tắt và chỉ áp dụng khi tay trống. Ưu tiên lựa chọn thủ công nếu đã cầm dụng cụ. Lần tương tác đầu trang bị theo nhãn, người chơi quyết định dùng hay hủy. Giữ xác nhận nhổ và giao dịch riêng. Lưu tùy chọn trong controls của settings v1, đọc được dữ liệu cũ, giữ world v5.
 
-### D69 · Mở có điều kiện đến PB-04
+### D69 · Mở có điều kiện đến PB-05A
+
+**Lần duyệt PB-05A ngày 16/12/2026.** Chủ dự án mở thêm đúng [PB-05A](evidence/06B/PB-05A/README.md) từ `a9a3035` sau PB-01–04. Giữ toàn bộ issue, yêu cầu nghiệm thu, thiết bị, ngưỡng đo và playtest trước đó. 06A vẫn PARTIAL. Áp dụng D71, dừng trước PB-05B.
 
 **Lần duyệt PB-04 ngày 16/12/2026.** Chủ dự án cho phép triển khai riêng [PB-04](evidence/06B/PB-04/README.md) trên PB-03 tại `3d1d40b`. Dừng trước PB-05A. 06A vẫn PARTIAL. Giữ mọi issue, ngưỡng, thiết bị, playtest và yêu cầu nghiệm thu trước đó, kể cả PB03-01/02. D71 vẫn áp dụng.
 
@@ -160,3 +162,7 @@ Ngày 16/12/2026, [PB-03](evidence/06B/PB-03/README.md) giữ tick ghi đích c�
 Ngày 16/12/2026, F05 và F09 dùng một lượt giữ và nhiều lệnh tức thời theo D70. Nhấp chuột dùng lúc nhả. Giữ yên 160 ms trước khi rê để phân biệt với kéo nhìn. E và nút cảm ứng bắt đầu ngay. Khóa slot và giống hạt. Gieo và hái tối đa một lần trên mỗi ID hợp lệ, bỏ qua ô khóa hoặc sai giai đoạn. Dừng khi hết hạt hoặc không chứa trọn lứa kế tiếp. Tưới vẫn cho phép quay lại theo cooldown của từng ô, chung với van. Tùy chọn bật/tắt áp dụng cho tưới và thu. Gieo yêu cầu giữ để tránh vô tình tiêu hạt.
 
 Hình ảnh có thể kết thúc sớm khi rê nhanh. Dữ liệu đã áp dụng và từng xác nhận ghi vẫn đi qua FarmSession. Giỏ dùng chính mesh đã nhận sau ghi để diễn chuyển động, không tự sinh sản phẩm. Không đổi giá, sản lượng, nhịp farm, world v5 hay hợp đồng lưu.
+
+### D74 · Tiếp xúc khi chăm đàn
+
+Ngày 16/12/2026, [PB-05A](evidence/06B/PB-05A/README.md) giữ D40 và D70. Chăm và nhặt trứng giữ tick áp dụng cũ. Khi thu sữa hoặc len, khóa ID và lứa, đứng tại chỗ, xoay sườn để người chơi thấy tay. Nhả trước ngưỡng, mất đích hoặc đổi lứa hủy lượt thu. Tay, chổi, mực máng và âm lấy thời gian active. Hình ảnh trong lúc giữ chỉ mô tả tiến độ. HUD chờ ghi túi thành công. Không lưu cử chỉ, thay đồng hồ hoặc thêm vật phẩm bắt buộc. Việc duyệt tiếp xúc trên thiết bị thật vẫn mở.

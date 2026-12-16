@@ -86,6 +86,18 @@ test('PB-02 contact tests follow the input, presentation and inventory paths', (
   }
 })
 
+test('PB-05A covers care gestures, species, holds, save receipts and audio', () => {
+  for (const file of ['src/render/careRig.ts','src/render/response.ts','src/animals/gesture.ts',
+    'src/world/contact.ts','src/render/Lake.tsx','src/audio/farm.ts','src/farm/session.ts',
+    'src/input/input.ts','src/inventory/items.ts','src/persistence/save.ts','src/core/loop.ts']) {
+    const result = plan([file], { task: 'sub-phase' })
+    assert.equal(result.tier,'T2')
+    includes(result,'animals')
+    includes(result,'depth')
+    checkUnits(result,['bonding'])
+  }
+})
+
 test('PB-04 covers row gestures, growth, save receipts and visible tool contacts', () => {
   for (const file of ['src/render/gardenRig.ts','src/render/garden.ts','src/render/harvestBasket.ts',
       'src/world/interaction.ts','src/farm/session.ts','src/input/browser.ts','src/ui/Garden.tsx',

@@ -10,6 +10,7 @@ import { balance, crops, seed, varieties } from '../farm/config'
 import type { FarmSession } from '../farm/session'
 import { hint } from '../animals/actions'
 import { behavior } from '../animals/ai'
+import { gesture } from '../animals/gesture'
 import { clearCast, fishingSpot } from '../fishing/cast'
 import { rod } from '../fishing/config'
 
@@ -313,8 +314,9 @@ export class Interaction {
       else if (this.farm.agents[index]!.mode === 'sleep') this.message = 'Để ' + animal.name + ' ngủ'
       else if ((!held && !toggleUse) || this.farm.status !== 'ready') this.message = 'Giữ ' + duration + ' giây để thu'
       else {
-        this.farm.agents[index]!.collect(true)
+        this.farm.agents[index]!.collect(true,pose)
         this.gathering = { intent: begin('gather'), id: animal.id, produced: animal.produced, elapsed: 0, duration, index }
+        this.farm.caring = gesture(this.gathering.intent, this.farm.farm.herd)
         this.remaining = 0
       }
     } else if (session && body && (body.kind === 'fixture' || body.kind === 'bench' || body.kind === 'bed')) {

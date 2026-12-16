@@ -1,5 +1,10 @@
 # Known issues
 
+## PB-05A · 16/12/2026
+
+- **PB05A-01 · UNVERIFIED.** [Ảnh và clip](evidence/06B/PB-05A/README.md) chỉ lấy mẫu. Vai dịch để tay bám đích, tay áo có thể trông dài khi đứng xa. Ở góc thấp, HUD che một phần miệng bình của bò. Cán chổi thiếu tương phản với vách tối. Cần kiểm góc sát tường, góc khuất, chân trụ khi xoay, độ khớp bàn tay, cốc và sườn, thoải mái khi giữ, âm loa và rung trên máy đích. Giữ playtest thường và Giảm rung.
+- **PB05A-02 · OPEN.** Theo dõi [khung dài khi chăm đàn](evidence/06B/PB-05A/README.md) cùng K11-03 và P06-02. Đã gộp chổi, đỉnh draw trung vị 39 → 38, còn một khung 116,6 ms trong ba lượt. Mẫu T2 ngắn vườn đầy đạt đỉnh 146. Đối chứng ba vị trí ở vườn cho cùng đỉnh 141 / 146 / 145 ở cả hai bản. Cần đo trên máy đích, tách biến động trình duyệt, tải cảnh, GPU và ghi IndexedDB. Không dùng tuyến đứng ở chổi để đóng AN-05.
+
 ## PB-04 · 16/12/2026
 
 - **PB04-01 · UNVERIFIED.** [Ca tự động và video](evidence/06B/PB-04/README.md) chưa xác nhận cảm giác khi rê nhanh, mất capture, chuyển slot giữa động tác và tầm với ở mọi góc trên máy thật. Tay có giới hạn theo vai. Ở xa, sản phẩm đi từ cây về tay. Khi chuyển ô nhanh, cử chỉ mới có thể cắt cử chỉ cũ. Cần playtest thường và Giảm rung, tay thuận, âm và rung trên máy đích.

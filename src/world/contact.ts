@@ -1,6 +1,7 @@
 import type { Action } from '../farm/farm'
 import type { Effect } from '../farm/session'
 import type { Point } from './layout'
+import { contactDelay } from '../animals/gesture'
 
 // Active seconds. Instant farm commands still apply on the input tick.
 // These offsets time the visible stroke, never the inventory mutation.
@@ -94,7 +95,8 @@ export class Contacts {
       const action = cue.intent.action
       // PB-02 exposes the immediate harvest receipt. Delay just the leaf
       // sound and haptic until detachment, independently of disk latency.
-      const delay = presentation && (action === 'pick' || action === 'remove') ? impact[action] : 0
+      const delay = !presentation ? 0 : action === 'pick' || action === 'remove' ? impact[action] :
+        action === 'care' ? contactDelay(cue.intent.id) : 0
       if (cue.due + delay <= now + 1e-8) return this.sounds.splice(i, 1)[0]
     }
   }

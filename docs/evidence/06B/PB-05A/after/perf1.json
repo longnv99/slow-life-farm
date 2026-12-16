@@ -1,0 +1,159 @@
+{
+  "browser": "160.0.8195.19",
+  "load": 3277.2037,
+  "heap": 40526392,
+  "medianDraws": 22,
+  "maxDraws": 38,
+  "oscillators": 11,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1366,
+  "height": 768,
+  "dpr": 1,
+  "frames": 3598,
+  "ms": 60014.3,
+  "fps": 59.880239520968516,
+  "mean": 59.952378016572716,
+  "longFrames100ms": 0,
+  "maxFrameMs": 33.40000000000873,
+  "p95": 16.70000000001164,
+  "bytes": 410041,
+  "after": 22087116,
+  "errors": [],
+  "drops": [
+    "Fixed loop dropped excess steps: 16"
+  ],
+  "log": [
+    [
+      "start",
+      "EDọn chuồng · Chổi rơm",
+      11,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      0,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      13,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      1,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      15,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      2,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      19,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      3,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      22,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      4,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      25,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      5,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      28,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      6,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      31,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      7,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      35,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      8,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      37,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      9,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      41,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      10,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      43,
+      [
+        0,
+        0
+      ],
+      0
+    ],
+    [
+      11,
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn cừu thấy dễ chịu hơn",
+      47,
+      [
+        0,
+        0
+      ],
+      0
+    ]
+  ],
+  "p99": 16.80000000000291,
+  "over50": []
+}

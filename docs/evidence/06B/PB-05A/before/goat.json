@@ -1,0 +1,57 @@
+{
+  "log": [
+    [
+      "start",
+      "EThêm cỏ · 0/1 · Máng cỏ",
+      10,
+      0,
+      0
+    ],
+    [
+      "feed",
+      "EThêm cỏ · 1/1 · Máng cỏĐã thêm cỏ khô",
+      11,
+      0,
+      0
+    ],
+    [
+      "eat",
+      "EVuốt ve · Mận",
+      14,
+      0,
+      0
+    ],
+    [
+      "pet",
+      "EVuốt ve · MậnMận rúc vào tay bạn",
+      15,
+      5,
+      0
+    ],
+    [
+      "hold",
+      "EVắt sữa · Giữ 2 giây · Mận",
+      16,
+      5,
+      0
+    ],
+    [
+      "lift",
+      "EVắt sữa · Giữ 2 giây · Mận+1 sữa dê vào túi",
+      19,
+      5,
+      1
+    ],
+    [
+      "end",
+      "EVắt sữa · Giữ 2 giây · Mận+1 sữa dê vào túi",
+      19,
+      5,
+      1
+    ]
+  ],
+  "errors": [],
+  "drops": [
+    "Fixed loop dropped excess steps: 15"
+  ]
+}

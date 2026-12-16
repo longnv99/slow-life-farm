@@ -1,0 +1,194 @@
+import { expect, it, vi } from 'vitest'
+import { Color, Group, InstancedMesh, Matrix4, PerspectiveCamera, Vector3 } from 'three'
+import { BatchJoint } from '../../src/render/batch'
+import { kinds, regions, species, type Species } from '../../src/animals/config'
+import { supplies } from '../../src/animals/herd'
+import { touchAt } from '../../src/animals/gesture'
+import { homePose } from '../../src/core/preview'
+import { FarmSession } from '../../src/farm/session'
+import { validFarm } from '../../src/farm/farm'
+import { careRhythm, presentContacts } from '../../src/render/contact'
+import { hands } from '../../src/render/hands'
+import { Response } from '../../src/render/response'
+import { Interaction } from '../../src/world/interaction'
+import { land, player } from '../../src/world/layout'
+import { expanded } from '../fullFarm'
+
+const dt = 1/60
+it('moves just the brush instances with the grip and returns to rest without drift', () => {
+  const brush = new BatchJoint()
+  brush.position.set(25,0,14)
+  brush.rotation.z = .14
+  const mesh = new InstancedMesh(undefined, undefined, 3)
+  const item: Parameters<BatchJoint['include']>[0] = {
+    matrix: new Matrix4().makeTranslation(0,1.11,0), color: new Color(),
+  }
+  brush.include(item)
+  item.bind!(mesh,1)
+  for (const x of [24.9,25.4,25]) {
+    brush.position.x = x
+    brush.sync()
+    const matrix = new Matrix4()
+    mesh.getMatrixAt(1,matrix)
+    const grip = brush.localToWorld(new Vector3(0,1.11,0))
+    expect(new Vector3().setFromMatrixPosition(matrix).distanceTo(grip)).toBeLessThan(.00001)
+    if (x === 25) expect(grip.distanceTo(new Vector3().setFromMatrixPosition(item.matrix))).toBeLessThan(.00001)
+  }
+  expect(mesh.instanceMatrix.updateRanges.every(r => r.start === 16 && r.count === 16)).toBe(true)
+})
+
+async function scene(k: Species, fail = false) {
+  const data = expanded()
+  const index = data.herd.animals.findIndex(a => a.species === k)
+  const a = data.herd.animals[index]!
+  a.produced = 1
+  expect(validFarm(data)).toBe(true)
+  const session = new FarmSession(() => {})
+  let saved = { data, schemaVersion: 5, savedAt: 1, revision: 1 }
+  await session.load(async () => ({
+    load: async () => saved,
+    backup: async () => null,
+    commit: async data => {
+      if (fail) throw Error('quota')
+      saved = { ...saved, data, revision: saved.revision+1 }
+      return saved
+    },
+  }))
+  const eye = { ...homePose(), x:a.x, z:a.z+1.49, pitch:Math.atan2(species[k].height*.54-player.eye,1.49) }
+  return { session, agent:session.agents[index]!, index, eye, a, input:new Interaction(session), disk:()=>saved }
+}
+
+it.each(kinds)('PB-05A %s stops a moving animal and follows the head through a stroke', async k => {
+  const {session, agent, eye, input, a, disk, index} = await scene(k)
+  agent.mode = 'wander'
+  agent.speed = .65
+  input.update(eye,'act',dt,false,false,false,false,a.id,1)
+  expect(agent.mode).toBe('pet')
+  expect(agent.speed).toBe(0)
+  const camera = new PerspectiveCamera(70,16/9,.04,120)
+  camera.position.set(eye.x,land.level+player.eye,eye.z)
+  camera.rotation.set(eye.pitch,0,0,'YXZ')
+  const rig = hands(), head = new Group()
+  head.position.set(a.x,land.level+species[k].height-.15,a.z+.25)
+  const audio = {play:vi.fn(),care:vi.fn()}
+  for (let frame=0; frame<60; frame++) {
+    session.step(dt,false,'normal',eye)
+    head.position.x += .003
+    rig.update(camera,eye,session,0,dt,0,frame>32,0,false,undefined,undefined,head)
+    presentContacts(session.contacts,session.time,audio)
+    expect(audio.care).toHaveBeenCalledTimes(session.time < touchAt.pet ? 0 : 1)
+    if (frame > 22) {
+      const at = rig.right.socket.getWorldPosition(new Vector3())
+      expect(Math.abs(at.x-head.position.x)).toBeLessThan(.05)
+      expect(at.y-head.position.y).toBeGreaterThan(.09)
+      expect(at.y-head.position.y).toBeLessThan(.21)
+    }
+  }
+  expect(session.care(a.id,eye)).toContain('lại sau')
+  await session.flush()
+  expect(disk().data.herd.animals[index]!.bond).toBe(5)
+  expect(agent.x).toBe(a.x)
+  expect(agent.z).toBe(a.z)
+})
+
+it.each(kinds)('PB-05A %s distinguishes an attentive animal from a sleeper and preserves interrupted meals', async k => {
+  const {session, agent, eye, a, index} = await scene(k)
+  const look = new Response()
+  Object.assign(agent, regions[k].food[0])
+  const id = k === 'chicken' ? 'grain' : k+'-food'
+  session.care(id,eye)
+  session.time = .28
+  look.update(agent, session, eye, new Vector3(a.x+1,1,a.z+1), .24)
+  expect(look.lift).toBeGreaterThan(0)
+  const bin = supplies(session.farm.herd,k)
+  expect(bin.food).toBe(species[k].capacity)
+  expect(session.care(id,eye)).toContain('đầy')
+  agent.mode = 'eat'
+  session.care(a.id,eye)
+  session.step(dt,false,'normal',eye)
+  expect(session.farm.herd.animals[index]!.hunger).toBe(a.hunger)
+  expect(supplies(session.farm.herd,k)).toMatchObject({food:bin.food,water:bin.water})
+  agent.mode = 'sleep'
+  expect(session.care(a.id,eye)).toContain('ngủ')
+  const sleep = new Response()
+  session.care(k === 'chicken' ? 'pond' : k+'-water',eye)
+  sleep.update(agent,session,eye,undefined,.25)
+  expect(sleep.lift).toBe(0)
+  expect(agent.mode).toBe('sleep')
+  expect(session.gather(a.id,1,3)).toContain('ngủ')
+})
+
+it.each(['goat','cow'] as const)('PB-05A %s pail clears the hooves on either side and catches the stream', async k => {
+  const {session, eye, input, a} = await scene(k)
+  input.update(eye,4,dt)
+  input.update(eye,'act',dt,true)
+  const rig = hands()
+  rig.motion.reset(4)
+  const camera = new PerspectiveCamera(70,16/9,.04,120)
+  camera.position.set(eye.x,land.level+player.eye,eye.z)
+  const torso = new Group()
+  const scale = k === 'cow' ? 1.49 : 1
+  torso.scale.setScalar(scale)
+  torso.position.set(a.x,land.level+.583*scale,a.z)
+  session.time = .63
+  for (const side of [-1,1]) {
+    torso.rotation.y = side*Math.PI/2
+    rig.update(camera,eye,session,4,dt,0,false,0,true,undefined,undefined,torso)
+    const {pail,stream,milk} = rig.care.kit
+    expect(stream.visible && pail.visible).toBe(true)
+    const local = torso.worldToLocal(pail.position.clone())
+    expect(Math.sign(local.x)).toBe(-side)
+    const gap = Math.hypot(Math.abs(local.x)-.139,local.z+.291)
+    expect(gap*scale).toBeGreaterThan(.143*pail.scale.x+.055*scale)
+    // Local +Y follows the falling stream from the fingers into the pail.
+    const end = stream.localToWorld(new Vector3(0,.5,0))
+    expect(end.distanceTo(milk.getWorldPosition(new Vector3()))).toBeLessThan(.00001)
+  }
+})
+
+for (const k of ['goat','cow','sheep'] as const) {
+  it.each(['release','produced','slot','away','complete','quota'])('PB-05A '+k+' final step %s', async end => {
+    const {session, agent, eye, input, a, disk, index} = await scene(k,end === 'quota')
+    const spec = species[k], rhythm = careRhythm(), sound = {play:vi.fn(), care:vi.fn()}
+    input.update(eye,4,dt)
+    input.update(eye,'act',dt,true)
+    const intent = session.contacts.last!
+    expect(intent.state).toBe('started')
+    const active = () => {
+      session.step(dt,false,'normal',eye)
+      input.update(eye,undefined,dt,true)
+      for (let i=0;i<2;i++) rhythm(session.caring,session.time,sound)
+    }
+    for (let i=1; i<spec.hold*60; i++) active()
+    expect(agent.mode).toBe('collect')
+    expect(sound.play).toHaveBeenCalledTimes(k === 'sheep' ? 5 : 3)
+    expect(session.farm.inventory[spec.product]).toBe(0)
+    if (end === 'produced') a.produced++
+    if (end === 'away') agent.x += 3
+    if (end === 'slot' || end === 'release') input.update(eye,end === 'slot' ? 0 : undefined,dt,false)
+    else active()
+    await session.flush()
+    expect(input.collecting).toBe(false)
+    expect(intent.state).toBe(end === 'complete' ? 'saved' : end === 'quota' ? 'failed' : 'cancelled')
+    session.gather(a.id,1,spec.hold,intent)
+    expect(disk().data.inventory[spec.product]).toBe(end === 'complete' ? spec.yield : 0)
+    expect(session.inspection.herd.animals[index]!.collected).toBe(end === 'complete' ? 1 : 0)
+    if (end === 'complete') console.log(k,intent,sound.play.mock.calls)
+  })
+}
+
+it.each(['nest-1','nest1','nest-duck','broom','pond','cow-food','duck-water'])(
+  'PB-05A %s times one contact even across a five-tick frame',async id => {
+    const {session,eye} = await scene(id === 'nest-duck' ? 'duck' : 'chicken')
+    if (id === 'nest1') session.farm.herd.animals[1]!.produced = 1
+    session.care(id,eye)
+    const g = session.caring!, audio = {play:vi.fn(),care:vi.fn()}
+    expect(g.intent.id).toBe(id)
+    for (let frame=0;frame<15;frame++) {
+      const time = frame*dt*5
+      presentContacts(session.contacts,time,audio)
+      expect(audio.care).toHaveBeenCalledTimes(time < touchAt[g.kind] ? 0 : 1)
+    }
+    await session.flush()
+    expect(g.intent).toMatchObject({state:'saved',revision:2})
+  })

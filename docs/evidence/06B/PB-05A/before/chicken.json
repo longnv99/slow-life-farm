@@ -1,0 +1,57 @@
+{
+  "log": [
+    [
+      "start",
+      "EThêm thóc · 0/3 · Máng thóc",
+      7,
+      0,
+      0
+    ],
+    [
+      "feed",
+      "EThêm thóc · 3/3 · Máng thócĐã đổ thóc vào máng",
+      8,
+      0,
+      0
+    ],
+    [
+      "eat",
+      "EVuốt ve · Mè",
+      9,
+      0,
+      0
+    ],
+    [
+      "pet",
+      "EVuốt ve · MèMè rúc vào tay bạn",
+      10,
+      0,
+      0
+    ],
+    [
+      "water",
+      "EChâm nước · 3/3 · Máng nướcĐã châm nước sạch",
+      13,
+      0,
+      0
+    ],
+    [
+      "eggs",
+      "ENhặt trứng · 0 · Ổ rơm+2 trứng gà vào túi",
+      18,
+      0,
+      2
+    ],
+    [
+      "clean",
+      "EDọn chuồng · Chổi rơmRơm mới · Đàn gà thấy dễ chịu hơn",
+      22,
+      0,
+      2
+    ]
+  ],
+  "errors": [],
+  "drops": [
+    "Fixed loop dropped excess steps: 4"
+  ]
+}

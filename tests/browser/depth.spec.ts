@@ -302,6 +302,71 @@ for (const touch of [false, true])
     })
   })
 
+for (const touch of [false,true]) test.describe(touch ? 'duck touch' : 'cow mouse', () => {
+  test.use({ viewport: touch ? { width:844,height:390 } : { width:1366,height:768 },
+    hasTouch:touch, isMobile:touch })
+  test('PB-05A feed, interrupt eating, pet once and reload', async ({page}, info) => {
+    const k = touch ? 'duck' : 'cow'
+    const x = touch ? 36 : -21, z = touch ? 9 : 25
+    const farm = expanded()
+    farm.herd.animals = farm.herd.animals.filter(a => a.species !== k || a.id === k+'-1')
+    const animal = farm.herd.animals.find(a => a.species === k)!
+    animal.produced = 1
+    animal.hunger = 55
+    expect(validFarm(farm)).toBe(true)
+    await trackScene(page)
+    if (touch) await page.addInitScript(() => {
+      Object.defineProperty(window,'AudioContext',{value:undefined})
+      Object.defineProperty(navigator,'vibrate',{value:undefined})
+    })
+    const errors = await open(page,farm)
+    const aim = controls(page,touch)
+    const action = page.getByRole('button',{ name:'Tương tác',exact:true })
+    const tap = () => touch ? action.tap() : page.mouse.click(630,300)
+    const feedback = page.locator('.feedback')
+    await page.keyboard.down('Shift')
+    await walk(page,'w',-4.92)
+    await walk(page,touch ? 'd' : 'a',touch ? 36 : -28.96)
+    if (!touch) {
+      await walk(page,'s',14.4)
+      await walk(page,'d',x)
+    }
+    await walk(page,'s',touch ? 6.98 : 22.84)
+    await page.keyboard.up('Shift')
+    await walk(page,'a',x-2,touch)
+    await aim(x-2.14,z-.09,touch ? .19 : .49)
+    await expect(feedback).toContainText(touch ? 'Thêm thóc' : 'Thêm cỏ')
+    await tap()
+    await expect(feedback).toContainText('1/1')
+    await aim(x-(touch ? 3.08 : 3.43),z-(touch ? .8 : 1),touch ? .34 : .8)
+    await expect(page.locator('.inspector')).toContainText(touch ? 'Ăn thóc' : 'Ăn cỏ',{timeout:40000})
+    await tap()
+    await expect(page.locator('.inspector')).toContainText('Gắn bó 5')
+    await page.waitForTimeout(465)
+    await page.screenshot({path:info.outputPath(k+'-pet.png')})
+    await tap()
+    await expect(feedback).toContainText('Vuốt ve lại')
+    expect((await snapshot(page))!.data.herd.pens[k].food).toBe(1)
+    if (!touch) {
+      await page.keyboard.press('5')
+      await expect(feedback).toContainText('Vắt sữa')
+      await page.mouse.down()
+      await expect(page.getByLabel('Đang thu')).toBeVisible()
+      await expect.poll(async () => (await snapshot(page))!.data.inventory.milk).toBe(2)
+      await page.mouse.up()
+    }
+    await page.reload()
+    await page.locator('footer').waitFor()
+    const saved = (await snapshot(page))!
+    expect(saved.data.herd.animals.find(a => a.id === animal.id)).toMatchObject({
+      name:animal.name,bond:5,produced:1,collected:touch ? 0 : 1,
+    })
+    expect(saved.data.inventory.milk).toBe(touch ? 0 : 2)
+    console.log('PB-05A',k,saved.revision,saved.data.inventory.milk)
+    expect(errors).toEqual([])
+  })
+})
+
 test('walk the four stages in a mixed field, select every seed on touch', async ({ browser }) => {
   const page = await browser.newPage({
     viewport: { width: 844, height: 390 },

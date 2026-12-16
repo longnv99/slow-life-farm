@@ -1,5 +1,11 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+### Chăm đàn PB-05A · 16/12/2026
+
+- [Mốc chạm](../src/animals/gesture.ts) tính từ intent trong thời gian active. Vuốt và quét 320 ms, nhấc trứng 360 ms, châm máng 370 ms. Khi tới ổ, một quả đại diện đi theo tay. Số nhận vẫn theo toàn ổ. Mực máng tăng sau khi bắt đầu rót. Khi châm, con thức ở gần có thể dõi tay rồi nhìn máng. Không đánh thức con ngủ. Chỉ AI kết thúc bữa mới trừ phần.
+- Gà khép mắt, nghiêng đầu và xòe cánh. Vịt lắc thân và hạ cổ. Dê ngẩng cằm, cừu tựa đầu, bò cúi chậm. [Điểm vuốt và điểm thu](../src/render/careRig.ts) theo khớp của từng con. Sau 360 ms chuẩn bị, ba nhịp bóp trong lượt 2 giây hoặc năm nhịp thu trong lượt 3 giây. Âm làm việc tách khỏi âm kết thúc. Khi nhả giữa chừng, thu tay khoảng 230 ms nếu còn cùng slot.
+- Giảm rung dùng cùng mốc, không thêm rung camera. Vai dịch theo hướng với, tay áo trên nối về vị trí gốc. Tầm xa có thể thấy tay áo dài. Xem [video và giới hạn](evidence/06B/PB-05A/README.md).
+
 ### Vườn PB-04 · 16/12/2026
 
 - [Hai tay](../src/render/gardenRig.ts) nhận đích qua phản hồi của phiên. Các mốc bên dưới dùng giây chơi thực theo [D70 và D73](DECISIONS.md), độc lập với tốc độ cây. Chuyển slot hoặc tạm dừng có thể cắt phần trình diễn còn lại.

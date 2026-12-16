@@ -2,7 +2,7 @@
 // dependencies such as a catch becoming inventory and surviving a reload.
 // [minimum tier, direct unit suites, direct browser specs, dependent journeys]
 export const modules = {
-  animals:   [1, 'animals', 'animals', 'depth inventory fixtures'],
+  animals:   [1, 'animals bonding', 'animals', 'depth inventory fixtures'],
   farm:      [1, 'farm plants expansion gardening', 'farm gardening', 'depth animals inventory controls target contact'],
   fishing:   [1, 'fishing', 'fishing', 'inventory camera movement'],
   inventory: [2, 'inventory', 'inventory', 'farm animals depth fishing contact'],
@@ -34,13 +34,13 @@ const rules = [
   [/^src\/(core\/preview\.ts|world\/(ground|navigation)\.ts)/, 'movement'],
   [/^src\/(input\/|ui\/Controls\.)/, 'input'],
   [/^src\/world\//, 'world'],
-  [/^src\/(animals\/|render\/(chickens|livestock)\.)/, 'animals'],
+  [/^src\/(animals\/|render\/(chickens|livestock|response)\.)/, 'animals'],
   [/^src\/(farm\/|render\/(garden|plants)\.|ui\/Garden\.)/, 'farm'],
   [/^src\/(fishing\/|render\/tackle\.|ui\/Fishing\.)/, 'fishing'],
   [/^src\/(inventory\/|ui\/(Inventory|inventory|Saves)\.)/, 'inventory'],
   [/^src\/audio\//, 'audio'],
   [/^src\/ui\//, 'ui'],
-  [/^src\/render\/(hands|handModel|handMotion|harvestBasket|gardenRig|wateringRig|hoeRig|fishingRig|implements|loft)\.ts$/, 'hands'],
+  [/^src\/render\/(hands|handModel|handMotion|harvestBasket|gardenRig|careRig|wateringRig|hoeRig|fishingRig|implements|loft)\.ts$/, 'hands'],
   [/^(src\/render\/|public\/|index\.html$)/, 'scene'],
   [/^tests\/(camera|turns)\.mjs$/, 'camera'],
   [/^tests\/movement\.mjs$/, 'movement'],
@@ -136,6 +136,9 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
     if (level === 2 && ['hands','session','shell','world','input','movement','camera','ui','scene','inventory','save','audio','clock'].includes(name)) {
       unit.add('tests/unit/gardening.test.ts')
       browser.add('tests/browser/gardening.spec.ts')
+      unit.add('tests/unit/bonding.test.ts')
+      browser.add('tests/browser/animals.spec.ts')
+      browser.add('tests/browser/depth.spec.ts')
     }
     const [, units, direct, dependent] = modules[name]
     for (const suite of words(units)) unit.add('tests/unit/' + suite + '.test.ts')

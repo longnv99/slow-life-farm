@@ -11,6 +11,7 @@ import { Parts, joint } from './parts'
 import { species, type Resident } from '../animals/config'
 import type { Agent } from '../animals/ai'
 import type { FarmAudio } from '../audio/farm'
+import type { Response } from './response'
 
 type Animate = (a: Agent, time: number, dt: number, sound: FarmAudio, volume: number, pan: number) => void
 const tau = 2 * Math.PI
@@ -28,11 +29,13 @@ function eyes(p: Parts, head: Group, width: number, y: number, z: number, r: num
   return g
 }
 
-export function duck(group: Group, r: Resident, shadow: Mesh): Animate {
+export function duck(group: Group, r: Resident, shadow: Mesh, response: Response): Animate {
   const root = joint(group),
     torso = joint(root),
     neck = joint(torso, 0, 0.038, 0.146),
     head = joint(neck, 0, 0.211, 0.074)
+  response.head = head
+  response.torso = torso
   root.add(shadow)
   const p = new Parts()
   const cream = r.slot === 1 ? '#fff4d9' : '#cec3ab',
@@ -82,7 +85,8 @@ export function duck(group: Group, r: Resident, shadow: Mesh): Animate {
   let down = 0,
     dip = 0,
     walk = 0,
-    pet = 0,
+    tuck = 0,
+    lastBite = -1,
     next = r.slot * 1.6
   return (a, time, dt, sound, volume, pan) => {
     const t = time + r.slot * 1.7,
@@ -102,29 +106,36 @@ export function duck(group: Group, r: Resident, shadow: Mesh): Animate {
       6,
       dt,
     )
-    pet = MathUtils.damp(pet, +(a.mode === 'pet'), 6, dt)
+    tuck = MathUtils.damp(tuck, +(a.mode === 'sleep'), 4, dt)
+    const pet = response.lean
     const beat = Math.sin(phase * tau) * walk
     torso.position.y = 0.278 - 0.105 * down + 0.013 * beat * beat + 0.006 * Math.sin(t * 4)
-    torso.rotation.z = beat * 0.158 + pet * 0.067 * Math.sin(t * 19)
+    torso.rotation.z = beat * 0.158 + pet * 0.079 * Math.sin(t * 7)
     torso.rotation.x = dip * 0.22
-    neck.rotation.x = dip * (0.66 + 0.27 * Math.sin(t * 6)) + beat * 0.117 + pet * 0.3
-    neck.rotation.y = a.mode === 'sleep' ? 2.55 : 0.19 * Math.sin(t * 2)
+    const nibble = t * 6
+    neck.rotation.x = dip * (0.79 + 0.27 * Math.sin(nibble)) + beat * 0.117 + pet * 0.22 - response.lift
+    neck.rotation.y = tuck * 2.55 + (1-tuck)*(.16 * Math.sin(t * 2) + response.yaw)
     head.rotation.x = dip * 0.18 - beat * 0.141
-    head.rotation.z = pet * 0.55
-    gaze.scale.y = a.mode === 'sleep' ? 0.04 : 1 - Math.sin(t * 1.3) ** 120
+    head.rotation.z = pet * 0.44 + response.look*.17
+    gaze.scale.y = Math.max(.04, 1 - Math.max(response.closed, Math.sin(t * 1.3) ** 120))
     feet.forEach((g, j) => {
       const u = (phase + j * 0.5) % 1
       g.position.z = (u < 0.5 ? 0.25 - u : u - 0.75) * species.duck.stride * walk
       g.position.y = 0.017 + Math.max(0, -Math.sin(u * tau)) * 0.061 * walk
     })
-    if (volume && time >= next && a.mode !== 'sleep') {
+    const cycle = Math.floor(nibble/tau)
+    if (volume && (a.mode === 'drink' || a.mode === 'eat') && dip > .65 && Math.sin(nibble) > .85 && lastBite !== cycle) {
+      sound.hen(a.mode === 'drink' ? 'sip' : 'peck', volume*.7, pan, r.slot)
+      lastBite = cycle
+    }
+    if (volume && time >= next && down < .1 && dip < .1 && a.mode !== 'pet') {
       sound.voice('duck', volume, pan)
       next = time + 5 + r.slot * 2.13
     }
   }
 }
 
-export function livestock(group: Group, r: Resident, shadow: Mesh): Animate {
+export function livestock(group: Group, r: Resident, shadow: Mesh, response: Response): Animate {
   const cow = r.species === 'cow',
     wool = r.species === 'sheep',
     goat = r.species === 'goat'
@@ -195,6 +206,8 @@ export function livestock(group: Group, r: Resident, shadow: Mesh): Animate {
   p.oval(wool ? '#c39440' : '#995632', 0, 0.188, 0.137, 0.158, 0.035, 0.182, 0.62, 0, 0, 20)
   p.finish(neck)
   const head = joint(neck, 0, 0.26, 0.205)
+  response.head = head
+  response.torso = torso
   p.oval(shade, 0, 0, 0.022, 0.156, 0.159, 0.176, 0, 0, 0, 24)
   p.oval(wool ? shade : coat, 0, -0.06, 0.116, 0.123, 0.128, 0.156, 0.49, 0, 0, 18)
   p.oval(cow ? '#d99481' : dark, 0, -0.116, 0.228, cow ? 0.133 : 0.089, 0.078, 0.072, 0.19, 0, 0, 22)
@@ -242,7 +255,10 @@ export function livestock(group: Group, r: Resident, shadow: Mesh): Animate {
   let down = 0,
     walk = 0,
     feeding = 0,
-    pet = 0,
+    calm = 0,
+    turn = 0,
+    pivot = 0,
+    lastBite = -1,
     graze = 0,
     next = r.slot * 2
   return (a, time, dt, sound, volume, pan) => {
@@ -254,34 +270,48 @@ export function livestock(group: Group, r: Resident, shadow: Mesh): Animate {
     walk = damp(walk, a.speed > 0, 14)
     feeding = damp(feeding, a.mode === 'eat' || a.mode === 'drink')
     graze = damp(graze, a.mode === 'graze' || a.mode === 'browse')
-    pet = damp(pet, a.mode === 'pet' || a.mode === 'collect')
+    calm = damp(calm, a.mode === 'collect', 4)
+    const pet = response.lean
+    const turning = a.facing-a.yaw
+    const angle = Math.atan2(Math.sin(turning),Math.cos(turning))
+    const stepping = (a.mode === 'collect' || a.mode === 'pet' || a.mode === 'look') && Math.abs(angle) > .04
+    turn = damp(turn,stepping,14)
+    if (stepping) pivot += dt*13
     down = damp(down, sleep || a.mode === 'rest', 3)
     root.position.set(a.x, 0, a.z)
     root.rotation.y = a.yaw
     const beat = Math.sin(phase * tau)
     torso.position.y = 0.583 + 0.007 * Math.sin(t * 2.8) + 0.022 * beat * beat * walk - down * (0.57 - belly)
-    torso.rotation.z = 0.027 * beat * walk
+    torso.rotation.z = 0.027 * beat * walk + pet * (wool ? .064 : .029)
     tail.rotation.z = (cow ? 0.41 : 0.24) * Math.sin(t * (cow ? 2.6 : 8)) * (1 - down)
     neck.rotation.x =
       0.031 * Math.sin(t * 3.4) +
       feeding * (1.22 + 0.09 * Math.sin(t * 6)) +
       graze * (goat ? 0.87 + 0.89 * Math.sin(t * 2.2) : 1.82 + 0.05 * Math.sin(t * 5)) +
       down * 0.8 -
-      pet * 0.14
-    neck.rotation.y = down * 1.56 + 0.21 * Math.sin(t * 1.36) * (1 - walk)
-    head.rotation.x = 0.111 * walk * beat - graze * 0.46 - feeding * 0.2 + 0.04 * Math.sin(t * 4)
-    head.rotation.z = pet * 0.34 + (goat ? 0.12 : 0.044) * Math.sin(t * 2)
-    jaw.rotation.x = (chew ? 1 : graze + feeding) * 0.16 * Math.sin(t * (cow ? 5 : 9))
-    jaw.position.x = chew ? 0.018 * Math.cos(t * 5) : 0
-    gaze.scale.y = sleep ? 0.035 : 1 - 0.9 * Math.sin(t * 1.23) ** 160
+      pet * (goat ? .18 : wool ? -.12 : -.21) - response.lift + calm*.12
+    neck.rotation.y = down * 1.56 + 0.18 * Math.sin(t * 1.36) * (1 - walk) + response.yaw
+    head.rotation.x = 0.111 * walk * beat - graze * 0.46 - feeding * 0.2 + 0.04 * Math.sin(t * 4) -
+      pet * (goat ? .16 : .05)
+    head.rotation.z = pet * (cow ? .15 : wool ? .29 : .38) + (goat ? 0.12 : 0.044) * Math.sin(t * 2)
+    const bite = t * (cow ? 5 : wool ? 7 : 9)
+    jaw.rotation.x = (chew ? 1 : graze + feeding + calm*.5) * 0.16 * Math.sin(bite)
+    jaw.position.x = (chew ? 1 : cow ? calm : 0) * .018 * Math.cos(t * 5)
+    gaze.scale.y = Math.max(.035, 1 - Math.max(response.closed, .9 * Math.sin(t * 1.23) ** 160))
     legs.forEach((leg, i) => {
       const u = (phase + [0, 0.41, 0.5, 0.91][i]!) % 1
-      const lift = Math.max(0, -Math.sin(u * tau)) * walk
+      const lift = Math.max(0, -Math.sin(u * tau)) * walk +
+        Math.max(0, Math.sin(pivot+i*Math.PI/2))*turn*.69
       leg.rotation.x = (u < 0.5 ? u - 0.25 : 0.75 - u) * 1.22 * walk
       leg.scale.y = 1 - down * 0.89 - lift * 0.138
       leg.position.y = 0.478 * (1 - down * 0.89) - 0.008 * walk
     })
-    if (volume && time >= next && !sleep && feeding < 0.1) {
+    const cycle = Math.floor(bite/tau)
+    if (volume && feeding > .8 && (a.mode === 'drink' || a.mode === 'eat') && Math.sin(bite) > .85 && cycle !== lastBite) {
+      sound.hen(a.mode === 'drink' ? 'sip' : 'peck', volume*.45, pan, r.slot)
+      lastBite = cycle
+    }
+    if (volume && time >= next && !sleep && feeding < .1 && a.mode !== 'pet' && a.mode !== 'collect') {
       sound.voice(r.species, volume, pan)
       next = time + 8 + 3.24 * r.slot + (cow ? 5 : 0)
     }

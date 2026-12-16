@@ -7,9 +7,13 @@ import {
   MeshBasicMaterial,
   PlaneGeometry,
   CanvasTexture,
+  type Vector3,
 } from 'three'
 import { Parts, joint } from './parts'
+import { BatchJoint, type Batch } from './batch'
 import { duck, livestock } from './livestock'
+import { Response } from './response'
+import { progress, stations, touchAt } from '../animals/gesture'
 import { paddocks, generator } from '../world/layout'
 import { pens, resident, species } from '../animals/config'
 import { inNest } from '../animals/actions'
@@ -23,7 +27,7 @@ const plumage = [
   ['#49434a', '#252833', '#c28a5d', '#16252a'],
 ] as const
 
-function chicken(group: Group, i: number, shadow: Mesh) {
+function chicken(group: Group, i: number, shadow: Mesh, response: Response) {
   const [base, shade, collar, tip] = plumage[i % plumage.length]!
   const red = '#c82a26',
     gold = '#e5942c'
@@ -117,6 +121,8 @@ function chicken(group: Group, i: number, shadow: Mesh) {
   }
   p.finish(neck)
   const head = joint(neck, 0, 0.202, 0.076)
+  response.head = head
+  response.torso = body
   p.oval(base, 0, 0, 0, 0.089, 0.095, 0.099, 0, 0, 0, 24)
   p.oval(red, 0, 0.084, 0.007, 0.02, 0.034, 0.09)
   for (let j = 0; j < 5; j++)
@@ -159,7 +165,6 @@ function chicken(group: Group, i: number, shadow: Mesh) {
   let walk = 0,
     down = 0,
     tuck = 0,
-    like = 0,
     peck = 0,
     drink = 0,
     lastStep = 0,
@@ -170,7 +175,7 @@ function chicken(group: Group, i: number, shadow: Mesh) {
     walk = blend(walk, a.speed > 0, 16)
     down = blend(down, mode === 'rest' || mode === 'sleep', 4)
     tuck = blend(tuck, mode === 'sleep', 3)
-    like = blend(like, mode === 'pet')
+    const like = response.lean
     peck = blend(peck, mode === 'eat' || mode === 'forage')
     drink = blend(drink, mode === 'drink')
     const t = time + i * 4.3
@@ -191,10 +196,10 @@ function chicken(group: Group, i: number, shadow: Mesh) {
       drink * (0.14 + dip * 0.97) +
       tuck * 0.86 +
       like * 0.32 +
-      0.12 * wave
-    neck.rotation.y = tuck * 2.18
+      0.12 * wave - response.lift
+    neck.rotation.y = tuck * 2.18 + response.yaw
     head.rotation.x = 0.035 * breath - 0.09 * wave - 0.28 * like - 0.4 * drink * (1 - dip) - bite * 0.24
-    head.rotation.z = like * 0.48 + (mode === 'look' ? 0.26 : 0)
+    head.rotation.z = like * 0.48 + response.look * .26
     head.rotation.y = 0.39 * Math.sin(t * 1.47) * Math.cos(t * 0.93) * (1 - peck - drink - walk * 0.7)
     eyes.scale.y = Math.max(0.055, 1 - Math.max(like, tuck, Math.sin(1.61 * t) ** 160))
     tail.rotation.x = 0.058 * breath - 0.15 * wave + 0.14 * like * Math.sin(t * 16)
@@ -215,15 +220,15 @@ function chicken(group: Group, i: number, shadow: Mesh) {
       if (bite > 0.78) {
         audio.hen(drink > 0.4 ? 'sip' : 'peck', volume, pan, i)
         nextSound = time + 0.39
-      } else if (mode === 'look' || mode === 'idle' || mode === 'pet') {
-        audio.hen(mode === 'pet' ? 'purr' : 'cluck', volume, pan, i)
+      } else if (mode === 'look' || mode === 'idle') {
+        audio.hen('cluck', volume, pan, i)
         nextSound = time + 4.2 + i * 1.4
       }
     }
   }
 }
 
-export function chickens() {
+export function chickens(batch: Batch) {
   const group = new Group()
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 64
@@ -239,8 +244,21 @@ export function chickens() {
   )
   shadow.rotation.x = -Math.PI / 2
   shadow.position.y = 0.016
-  const actors = new Map<string, { root: Group; animate: ReturnType<typeof chicken> }>()
+  const actors = new Map<string, { root: Group; animate: ReturnType<typeof chicken>; response: Response }>()
   const p = new Parts()
+  const brooms = new Map<string, BatchJoint>()
+  let moving: string | undefined
+  for (const b of stations.values()) if (b.kind === 'broom') {
+    const brush = new BatchJoint()
+    brush.position.set(b.x+.098, 0, b.z)
+    brush.rotation.z = .14
+    batch.group.add(brush)
+    brush.include(batch.put('log', '#c69259', 0,.91,0,.055,1.36,.055))
+    for (let i = -14; i <= 14; i++)
+      brush.include(batch.put('log', i%2 ? '#d6a752' : '#f3cf80', i*.012,.245,0,.035,.48,.08,0,0,i*.028))
+    brush.include(batch.put('box', '#88412d',0,.37,0,.32,.065,.11))
+    brooms.set(b.id, brush)
+  }
   const gate = joint(group, 23, 0, 4.5)
   for (const s of [-1, 1]) {
     for (const x of [-0.87, 0.87]) p.add(new BoxGeometry(), '#5f3524', x, 0.56, s * 0.116, 0.11, 1.1, 0.086)
@@ -313,21 +331,48 @@ export function chickens() {
     return { k, drink, food: p.finish(group) }
   })
   let last = 0
-  function update(session: FarmSession, eye: { x: number; z: number; yaw: number }, sound: FarmAudio) {
-    const { herd } = session.farm
+  let called = 0
+  function update(session: FarmSession, eye: { x: number; z: number; yaw: number }, sound: FarmAudio, hand?: Vector3) {
+    const { herd } = session.status === 'error' ? session.inspection : session.farm
     const dt = Math.max(0, session.time - last)
     last = session.time
+    const g = session.caring
+    const age = g ? session.time - g.intent.start : Infinity
+    const sweeping = g?.kind === 'clean' && age < g.duration &&
+      g.intent.state !== 'failed' && g.intent.state !== 'cancelled' && g.intent.state !== 'denied'
+      ? g.intent.id : undefined
+    for (const [id, mesh] of brooms) {
+      if (id !== sweeping && id !== moving) continue
+      const b = stations.get(id)!
+      const clean = sweeping === id ? progress(age/touchAt.clean)*(1-progress((age-.91)/.31)) : 0
+      const sweep = clean ? clean * Math.sin((age-touchAt.clean)*9) : 0
+      mesh.position.set(b.x+.098+sweep*.48, .018*clean, b.z-.48*clean)
+      mesh.rotation.set(-.19*clean,0,.14*(1-clean)+.23*sweep)
+      mesh.sync()
+    }
+    moving = sweeping
+    function level(value: number, id: string) {
+      if (g?.intent.id !== id || age > .91) return value
+      return g.before + (value-g.before)*progress((age-touchAt.food-.1)/.44)
+    }
     for (const { k, drink, food } of bins) {
-      drink.visible = !!herd.pens[k].water
-      food.visible = !!herd.pens[k].food
+      const water = level(herd.pens[k].water, k+'-water')
+      const feed = level(herd.pens[k].food, k+'-food')
+      drink.visible = water > 0
+      food.visible = feed > 0
+      const depth = k === 'duck' ? .09 : .19
+      drink.position.y = depth * (water / species[k].capacity - 1)
+      food.position.y = depth * (feed / species[k].capacity - 1)
     }
     gate.position.x = session.gate.x
-    grain.visible = !!herd.food
-    water.visible = !!herd.water
-    grain.position.set(22, 0.11 + Math.min(herd.food, 3) * 0.026, 7)
-    water.position.set(28, 0.11 + Math.min(herd.water, 3) * 0.026, 7)
+    const seeds = level(herd.food, 'grain'), pond = level(herd.water, 'pond')
+    grain.visible = seeds > 0
+    water.visible = pond > 0
+    grain.position.set(22, .096 + seeds*.021, 7)
+    water.position.set(28, .096 + pond*.021, 7)
     for (const [i, nest] of nests.entries()) {
-      const count = inNest(herd, i === 2 ? 'nest-duck' : i ? 'nest1' : 'nest-1')
+      const id = i === 2 ? 'nest-duck' : i ? 'nest1' : 'nest-1'
+      const count = g?.intent.id === id && age < touchAt.egg ? g.before : inNest(herd,id)
       nest.forEach((egg, j) => (egg.visible = j < count))
     }
     // A failed purchase can revert the just-added animal before the next update.
@@ -341,26 +386,39 @@ export function chickens() {
       let actor = actors.get(r.id)
       if (!actor) {
         const root = joint(group)
+        const response = new Response()
         const animate =
           r.species === 'chicken'
-            ? chicken(root, r.slot, shadow.clone())
+            ? chicken(root, r.slot, shadow.clone(), response)
             : r.species === 'duck'
-              ? duck(root, r, shadow.clone())
-              : livestock(root, r, shadow.clone())
-        actor = { root, animate }
+              ? duck(root, r, shadow.clone(), response)
+              : livestock(root, r, shadow.clone(), response)
+        actor = { root, animate, response }
         actors.set(r.id, actor)
       }
       actor.root.visible = d < 39
       if (!actor.root.visible) continue
+      actor.response.update(a, session, eye, hand, dt)
+      const pan = (x * Math.cos(eye.yaw) - z * Math.sin(eye.yaw)) / Math.max(1, d)
+      if (volume && g?.kind === 'food' && g.species === r.species && g.intent.serial !== called &&
+        age >= touchAt.food && age < .8 && a.mode !== 'sleep' && a.mode !== 'rest' && a.mode !== 'home') {
+        called = g.intent.serial
+        if (r.species === 'chicken') sound.hen('cluck',volume*.38,pan,r.slot)
+        else sound.voice(r.species,volume*.34,pan)
+      }
       actor.animate(
         a,
         session.time,
         dt,
         sound,
         volume,
-        (x * Math.cos(eye.yaw) - z * Math.sin(eye.yaw)) / Math.max(1, d),
+        pan,
       )
     }
   }
-  return { group, update }
+  function anchor(id: string, head: boolean) {
+    const actor = actors.get(id)
+    return actor ? head ? actor.response.head : actor.response.torso : brooms.get(id)
+  }
+  return { group, update, anchor }
 }

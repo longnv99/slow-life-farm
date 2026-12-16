@@ -1,0 +1,35 @@
+{
+  "scene": {
+    "outside": 48,
+    "ripe": 60,
+    "animals": 16
+  },
+  "browser": "160.0.8195.19",
+  "medianDraws": 146,
+  "maxDraws": 146,
+  "oscillators": 0,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1366,
+  "height": 768,
+  "dpr": 1,
+  "frames": 120,
+  "ms": 2000,
+  "fps": 59.880239520962,
+  "mean": 60,
+  "longFrames100ms": 0,
+  "maxFrameMs": 16.80000000000109,
+  "p95": 16.799999999999272,
+  "bytes": 410041,
+  "before": {
+    "usedSize": 35491464,
+    "totalSize": 94482432,
+    "embedderHeapUsedSize": 5094816,
+    "backingStorageSize": 22477910
+  },
+  "after": {
+    "usedSize": 47522668,
+    "totalSize": 94482432,
+    "embedderHeapUsedSize": 5390256,
+    "backingStorageSize": 22478031
+  }
+}

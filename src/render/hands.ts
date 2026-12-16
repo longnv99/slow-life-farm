@@ -11,6 +11,7 @@ import { guideGrip, hoeEdge, hoeHead, impactPitch } from './hoeRig'
 import { handleAngle, wateringRig } from './wateringRig'
 import { tackle } from './tackle'
 import { gardenRig } from './gardenRig'
+import { careRig } from './careRig'
 
 // Right-handed half-space, mirrored for the left limb. +Y is the shaft,
 // +Z points from knuckles to wrist. Carry coordinates use body yaw only.
@@ -258,6 +259,7 @@ export function hands() {
   const basket = harvestBasket()
   tools[3]!.add(basket.group)
   const gardening = gardenRig(left, right, tools[1]!, tools[2]!, basket.group)
+  const care = careRig(group, right, left)
   const guide = new Object3D(),
     edge = new Object3D()
   guide.position.y = guideGrip
@@ -277,6 +279,7 @@ export function hands() {
     collecting = false,
     flowers?: Object3D,
     plant?: Object3D,
+    animal?: Object3D,
   ) {
     let free = Infinity
     for (const b of session.obstacles) free = Math.min(free, distance(camera, b))
@@ -366,6 +369,7 @@ export function hands() {
       shown === 1 ? guide : fishing.knob,
     )
     gardening.update(session, shown, motion.pour.lift, motion.lower, plant)
+    care.update(session, shown, motion.lower, animal)
     // A frame can cover multiple harvests. Only committed snapshots feed the basket.
     let pick
     while ((pick = session.contacts.takeHarvest())) basket.update(pick, session.time)
@@ -417,6 +421,7 @@ export function hands() {
     water,
     basket,
     gardening,
+    care,
     guide,
     edge,
     left,

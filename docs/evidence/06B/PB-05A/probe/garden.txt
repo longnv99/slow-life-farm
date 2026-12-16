@@ -1,0 +1,192 @@
+before 1 [ 17.271458676009864, -5.671458259259997 ]
+garden1 {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 140,
+  maxDraws: 141,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 116,
+  ms: 2016.5000000000018,
+  fps: 59.880239520962,
+  mean: 57.52541532358041,
+  longFrames100ms: 0,
+  maxFrameMs: 100,
+  p95: 16.799999999999272,
+  bytes: 405383,
+  before: {
+    usedSize: 40348396,
+    totalSize: 94220288,
+    embedderHeapUsedSize: 5089336,
+    backingStorageSize: 21402503
+  },
+  after: {
+    usedSize: 51408248,
+    totalSize: 94220288,
+    embedderHeapUsedSize: 5385504,
+    backingStorageSize: 21402624
+  }
+}
+before 2 [ 17.191458102587987, -5.671458463823742 ]
+garden2 {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 146,
+  maxDraws: 146,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 117,
+  ms: 2000,
+  fps: 59.880239520962,
+  mean: 58.5,
+  longFrames100ms: 0,
+  maxFrameMs: 66.60000000000036,
+  p95: 16.799999999999272,
+  bytes: 405383,
+  before: {
+    usedSize: 51272004,
+    totalSize: 90812416,
+    embedderHeapUsedSize: 5100096,
+    backingStorageSize: 21403209
+  },
+  after: {
+    usedSize: 37044980,
+    totalSize: 91598848,
+    embedderHeapUsedSize: 5265688,
+    backingStorageSize: 21403330
+  }
+}
+before 3 [ 17.19145751536637, -5.751458349022785 ]
+garden3 {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 145,
+  maxDraws: 145,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 121,
+  ms: 2016.5,
+  fps: 59.880239520962,
+  mean: 60.004959087527894,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000109,
+  p95: 16.799999999999272,
+  bytes: 405383,
+  before: {
+    usedSize: 39948984,
+    totalSize: 94220288,
+    embedderHeapUsedSize: 5093176,
+    backingStorageSize: 21403400
+  },
+  after: {
+    usedSize: 51516308,
+    totalSize: 94220288,
+    embedderHeapUsedSize: 5389992,
+    backingStorageSize: 21403521
+  }
+}
+after 1 [ 17.271458676009864, -5.671458259259997 ]
+garden1 {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 140,
+  maxDraws: 141,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 121,
+  ms: 2016.6000000000004,
+  fps: 59.880239520962,
+  mean: 60.00198353664583,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000109,
+  p95: 16.799999999999272,
+  bytes: 410041,
+  before: {
+    usedSize: 37081412,
+    totalSize: 96055296,
+    embedderHeapUsedSize: 5092520,
+    backingStorageSize: 22477268
+  },
+  after: {
+    usedSize: 48797768,
+    totalSize: 96055296,
+    embedderHeapUsedSize: 5387928,
+    backingStorageSize: 22477389
+  }
+}
+after 2 [ 17.191458102587987, -5.671458463823742 ]
+garden2 {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 146,
+  maxDraws: 146,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 120,
+  ms: 2000,
+  fps: 59.880239520962,
+  mean: 60,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000109,
+  p95: 16.799999999999272,
+  bytes: 410041,
+  before: {
+    usedSize: 35491464,
+    totalSize: 94482432,
+    embedderHeapUsedSize: 5094816,
+    backingStorageSize: 22477910
+  },
+  after: {
+    usedSize: 47522668,
+    totalSize: 94482432,
+    embedderHeapUsedSize: 5390256,
+    backingStorageSize: 22478031
+  }
+}
+after 3 [ 17.19145751536637, -5.751458349022785 ]
+garden3 {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 145,
+  maxDraws: 145,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 121,
+  ms: 2016.6000000000004,
+  fps: 59.880239520962,
+  mean: 60.00198353664583,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000109,
+  p95: 16.700000000000728,
+  bytes: 410041,
+  before: {
+    usedSize: 34169036,
+    totalSize: 94220288,
+    embedderHeapUsedSize: 5094936,
+    backingStorageSize: 22477591
+  },
+  after: {
+    usedSize: 45843964,
+    totalSize: 94220288,
+    embedderHeapUsedSize: 5394072,
+    backingStorageSize: 22477712
+  }
+}

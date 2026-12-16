@@ -1,5 +1,11 @@
 # Technical Design · Development Kit 1.1
 
+## PB-05A · Chăm vật nuôi
+
+- [Interaction](../src/world/interaction.ts) tái dùng đích, slot và lứa đang giữ. [Agent](../src/animals/ai.ts) ngừng đi khi vuốt hoặc thu, giữ vị trí khi xoay. [FarmSession.caring](../src/farm/session.ts) tham chiếu intent PB-02 cùng loại cử chỉ, loài, mức trước lệnh và thời lượng. Giữ một cử chỉ gần nhất, xóa khi ngắt trình diễn, lỗi ghi hoặc hết hạn. Không đổi API đầu vào, tick, kho, hàng ghi hoặc world v5.
+- [Flock](../src/render/chickens.ts) lấy điểm tay từ khung trước để điều khiển hướng nhìn, tính khớp và chuyển đầu, thân hay chổi cho [tay](../src/render/careRig.ts) ở khung hiện tại. [Response](../src/render/response.ts) không phát sinh lệnh chăm hoặc cấp suất ăn. [Âm](../src/render/contact.ts) theo mốc và số nhịp đã phát. Không thêm query chọn đích hoặc proxy AI. Vật dụng chăm đàn được tạo một lần cho mỗi rig. [BatchJoint](../src/render/batch.ts) giữ chổi trong nhóm log và box của cảnh. Chỉ cập nhật ma trận các phần của chổi đang di chuyển và khi trả về chỗ cũ.
+- Khi tích hợp 07 giữ hồi quy cổng và lối đi. 08 nối mưa và đêm vào đầu vào AI cũ. 09.6 cần đo lại điểm đầu, sườn, mỏ và chân theo model mới. [Kết quả và giới hạn](evidence/06B/PB-05A/README.md).
+
 ## PB-04 · Làm vườn
 
 - [Input](../src/input/browser.ts) phân biệt nhấp, xoay và giữ rê. [Interaction](../src/world/interaction.ts) lưu loại lệnh, slot, vật tư, tập ID đã áp dụng và tổng sản lượng của lượt giữ. Mỗi bước dùng đích hiện tại đã kiểm tầm và vật cản. Gieo, tưới, hái đều gọi lại `FarmSession.perform`. Chỉ khi domain chấp nhận mới tính vào lượt. Nhả, mất capture, đổi slot, hết vật tư hoặc từ chối vì không chứa trọn lứa thì dừng theo [D73](DECISIONS.md). Tổng trên HUD dùng cùng điều kiện xác nhận túi như PB-02.

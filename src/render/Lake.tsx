@@ -31,7 +31,7 @@ import { garden } from './garden'
 import { chickens } from './chickens'
 import { hands } from './hands'
 import { fishingSpot } from '../fishing/cast'
-import { haptic, presentContacts } from './contact'
+import { careRhythm, haptic, presentContacts } from './contact'
 import type { FarmSession } from '../farm/session'
 import type { FarmAudio } from '../audio/farm'
 
@@ -51,9 +51,10 @@ function build(low: boolean) {
   structures(b)
   deck(b)
   nature(b, low)
+  const flock = chickens(b)
   const world = b.finish()
   world.add(terrain(), createShore(maps.pine))
-  return { world, beds: garden(maps) }
+  return { world, beds: garden(maps), flock }
 }
 
 function dispose(...groups: Group[]) {
@@ -97,11 +98,11 @@ function View(props: Props) {
   const gl = useThree((state) => state.gl)
   const low = matchMedia('(pointer: coarse)').matches
   const shadowSize = low ? 512 : 2048
-  const { world, beds } = useMemo(() => build(low), [low])
+  const { world, beds, flock } = useMemo(() => build(low), [low])
   const water = useRef<Mesh>(null)
   const highlight = useMemo(focusMark, [])
-  const flock = useMemo(chickens, [])
   const rig = useMemo(hands, [])
+  const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(furniture, [])
   useEffect(() => () => dispose(cabin.group), [cabin])
   const reelTime = useRef(0)
@@ -227,9 +228,12 @@ function View(props: Props) {
       }
     }
     input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
+    const care = session.caring
+    flock.update(session, pose.current, sound, rig.care.palm)
     if (camera instanceof PerspectiveCamera) {
       rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing,
-        interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current))
+        interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
+        care && flock.anchor(care.intent.id, care.kind === 'pet'))
     }
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.
@@ -241,9 +245,9 @@ function View(props: Props) {
       mirror.position.y = 0
     }
     beds.animate(session, rig)
-    flock.update(session, pose.current, sound)
     if (warm) gl.compile(flock.group, camera, scene)
     if (!paused) {
+      rhythm(care, session.time, sound)
       presentContacts(session.contacts, session.time, sound, input.touchAim && !steady ? haptic : undefined)
       session.careSound = undefined
     }

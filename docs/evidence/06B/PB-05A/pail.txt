@@ -1,0 +1,12 @@
+
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/bonding.test.ts -t pail
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 35 skipped (37)
+   Start at  15:25:14
+   Duration  2.32s (transform 604ms, setup 0ms, import 1.57s, tests 371ms, environment 0ms)

@@ -99,12 +99,22 @@ export class Agent {
     this.best = Infinity
     this.stalled = 0
   }
-  collect(active: boolean) {
-    if (active) this.set('collect')
+  collect(active: boolean, eye?: Point) {
+    if (active) {
+      this.set('collect')
+      this.facing = this.yaw
+      if (eye) {
+        // Present the nearer flank. Preserve the chosen ID and ground position.
+        const toward = angle(this,eye)
+        this.facing = toward + (Math.sin(this.yaw-toward) > .18 ? 1 : -1)*1.42
+      }
+      this.speed = 0
+    }
     else if (this.mode === 'collect') this.set('idle', 1)
   }
   pet(eye: Pose) {
     this.set('pet', 2.4)
+    this.speed = 0
     this.facing = angle(this, eye)
     this.attention = 9
   }
@@ -147,7 +157,8 @@ export class Agent {
       if (this.mode === 'wander' && this.elapsed > 0.8) this.go('home', bed, h.open)
     } else {
       if (this.mode === 'sleep' || this.mode === 'home') this.set('idle', 0.6)
-      if (this.mode === 'look' && this.elapsed < this.duration) {
+      const space = Math.max(.56, spec.radius + .25)
+      if (this.mode === 'look' && this.elapsed < this.duration && nearby >= space) {
         this.facing = angle(this, eye)
         return h
       }
@@ -158,10 +169,14 @@ export class Agent {
       if (key && this.mode !== key && !(this.failures && this.mode === 'wander' && this.elapsed < 1)) {
         this.go(key, this.zone[key][slot]!, h.open)
       } else if (!key && (this.mode === 'food' || this.mode === 'water')) this.set('idle', 0.5)
-      if (!key && nearby < 0.56 && this.mode !== 'wander') {
-        this.roam(h.open)
+      if (!key && nearby < space && this.mode !== 'wander') {
+        const away = this.zone.roam.reduce((best, p) => {
+          const score = (q: Point) => distance(q, eye) - .8 * distance(q, this)
+          return score(p) > score(best) ? p : best
+        })
+        this.go('wander', away, h.open)
         this.attention = 3
-      } else if (!key && nearby < (a.species === 'goat' ? 4 : 2.4) && nearby >= 0.56 && this.attention <= 0) {
+      } else if (!key && nearby < (a.species === 'goat' ? 4 : 2.4) && nearby >= space && this.attention <= 0) {
         this.set('look', 3.2 + this.random() * 2)
         this.facing = angle(this, eye)
         this.attention = 11 + this.random() * 6
@@ -222,7 +237,7 @@ export class Agent {
     this.nap -= dt
     this.attention -= dt
     if (tick % interval === Math.floor((this.index * interval) / others.length)) {
-      if (this.failures >= care.retries && behind(this, eye)) {
+      if (this.mode !== 'collect' && this.mode !== 'pet' && this.failures >= care.retries && behind(this, eye)) {
         const safe = this.zone.roam.find(
           (p) =>
             behind(p, eye) && allowed(p, herd.open, this.zone, gate) && others.every((o) => distance(o, p) > 1),
@@ -267,7 +282,8 @@ export class Agent {
     }
     const delta = this.facing - this.yaw
     const turn = Math.atan2(Math.sin(delta), Math.cos(delta))
-    this.yaw += Math.max(-dt * 5, Math.min(dt * 5, turn))
+    const limit = dt * (this.mode === 'collect' ? 2.38 : 5)
+    this.yaw += Math.max(-limit, Math.min(limit, turn))
     const step = Math.abs(turn) < 0.55 ? velocity * dt : 0
     const next = { x: this.x + Math.sin(this.yaw) * step, z: this.z + Math.cos(this.yaw) * step }
     this.speed = 0

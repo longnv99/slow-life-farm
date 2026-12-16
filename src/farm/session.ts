@@ -9,6 +9,7 @@ import { Fishing } from '../fishing/fishing'
 import { record, total } from '../fishing/journal'
 import type { Water } from '../fishing/config'
 import { Agent } from '../animals/ai'
+import { gesture, type Gesture } from '../animals/gesture'
 import { collect, tend } from '../animals/actions'
 import type { Pose } from '../world/navigation'
 import { Contacts, type Intent } from '../world/contact'
@@ -32,6 +33,7 @@ export class FarmSession {
   private beforeDecision: Farm | undefined
   agents = this.farm.herd.animals.map((a, i) => new Agent(a, i))
   careSound: string | undefined
+  caring: Gesture | undefined
   private tick = 0
   status: 'loading' | 'ready' | 'error' | 'locked' | 'replacing' = 'loading'
   effect: Effect | undefined
@@ -120,6 +122,8 @@ export class FarmSession {
   step(seconds: number, pulse: boolean, weather: Weather, eye?: Pose, night = false) {
     if (this.status !== 'ready' || this.trading) return
     this.time += seconds
+    if (this.caring && this.time - this.caring.intent.start > this.caring.duration + .48)
+      this.caring = undefined
     if (eye) {
       this.fixtures.step(seconds, this.time, eye, this.agents, this.farm.herd.open)
       let herd = this.farm.herd
@@ -166,6 +170,7 @@ export class FarmSession {
   }
 
   stopPresentation() {
+    this.caring = undefined
     this.contacts.stop()
     this.effect = undefined
     this.careSound = undefined
@@ -200,6 +205,8 @@ export class FarmSession {
       return 'Không tìm thấy mục tiêu'
     }
     if (!this.contacts.apply(intent, point, this.time, effect, index >= 0)) return ''
+    if (intent.action === 'care') this.caring = gesture(intent, this.farm.herd)
+    else if (intent.action !== 'gather') this.caring = undefined
     this.farm = result.farm
     if (effect) this.effect = effect
     else this.careSound = intent.action === 'gather' ? 'nest' : intent.action === 'irrigate' ? 'pond' : id
@@ -224,6 +231,11 @@ export class FarmSession {
   gather(id: string, produced: number, held: number, intent = this.contacts.begin('gather', id, 4, this.time)) {
     const blocked = this.guard(intent, 'gather', id)
     if (blocked !== undefined) return blocked
+    const index = this.farm.herd.animals.findIndex(a => a.id === id)
+    if (this.agents[index]?.mode === 'sleep') {
+      this.contacts.cancel(intent, 'denied')
+      return 'Để vật nuôi ngủ'
+    }
     const result = collect(this.farm, id, produced, held)
     return this.apply(intent, result)
   }

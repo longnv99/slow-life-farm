@@ -1,5 +1,25 @@
 import type { FarmAudio } from '../audio/farm'
 import type { Contacts } from '../world/contact'
+import { resident } from '../animals/config'
+import { stroke, type Gesture } from '../animals/gesture'
+
+// One soft working sound per squeeze or pass. The finishing sound is
+// delivered separately by Contacts, only after a valid domain result.
+export function careRhythm() {
+  let last: Gesture | undefined
+  let beat = -1
+  return (g: Gesture | undefined, time: number, audio: Pick<FarmAudio, 'play'>) => {
+    if (last !== g) {
+      last = g
+      beat = -1
+    }
+    if (!g || g.intent.state !== 'started' || (g.kind !== 'milk' && g.kind !== 'wool')) return
+    const phase = Math.floor(stroke(g,time-g.intent.start)-.5)
+    if (phase <= beat) return
+    beat = phase
+    audio.play(g.kind === 'milk' ? 'milk' : 'fleece')
+  }
+}
 
 // Drain even on silent devices. A frame may contain several accepted contacts,
 // but the phone should never buzz once per tick during a catch-up frame.
@@ -10,7 +30,7 @@ export function presentContacts(contacts: Contacts, now: number, sound: Pick<Far
   while ((contact = contacts.take(now, true))) {
     const { action, id } = contact.intent
     if (action === 'care') sound.care(id)
-    else if (action === 'gather') sound.care('nest')
+    else if (action === 'gather') sound.play(resident(id).species === 'sheep' ? 'fleece' : 'milk')
     else if (action === 'irrigate') {
       sound.play('click')
       sound.play('water')

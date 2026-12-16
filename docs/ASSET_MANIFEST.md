@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 06B · PB-05A · 16/12/2026
+
+[Đạo cụ chăm đàn](../src/render/careRig.ts) dựng tại chỗ bằng Three.js và Parts của dự án. Gồm trứng hai màu, len, bình sữa, ca, phần thóc/cỏ, rơm và 14 hạt dùng chung cho dòng châm. [Chổi](../src/render/chickens.ts) thay phần chổi tĩnh, dùng [BatchJoint](../src/render/batch.ts) cập nhật cán và nan trong nhóm vật liệu có sẵn giữa năm khu. Giữ model đàn và tay hiện hành. Âm thao tác tổng hợp bằng [Web Audio](../src/audio/farm.ts). Không thêm gói, tài nguyên tải về hoặc giấy phép ngoài. [Chứng cứ](evidence/06B/PB-05A/README.md) từ build, chưa duyệt hình hoặc âm phát hành.
+
 ## 06B · PB-04 · 16/12/2026
 
 [Vườn](../src/render/garden.ts) dùng lại hình học luống, cây, hạt, hai bàn tay, túi vải, bình, cuốc và [giỏ tre](../src/render/harvestBasket.ts) của dự án. Vòng van và núm được dựng bằng Batch. Tiếng nước, tiếng van và lá dùng Web Audio hiện có. Không thêm dependency, tài sản bên ngoài hoặc giấy phép. [Ảnh, video và log](evidence/06B/PB-04/README.md) lấy từ bản build để kiểm thử. Chưa duyệt art và âm thanh phát hành.
