@@ -1,0 +1,134 @@
+import { spawn, spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { availableParallelism, freemem, hostname, release, totalmem } from 'node:os'
+import { resolve } from 'node:path'
+import { tree } from './test-impact.mjs'
+
+export const json = path => JSON.parse(readFileSync(path, 'utf8'))
+const seconds = start => Math.round((Date.now() - start) / 100) / 10
+
+export function workers(available = availableParallelism(), ram = totalmem(), free = freemem()) {
+  return available >= 8 && ram >= 12 * 2 ** 30 && free >= 1.5 * 2 ** 30 ? 2 : 1
+}
+
+// Existing mixed journeys include profiling intervals. New measurements use
+// @performance or *.perf.spec.ts so renaming the title does not move the test.
+export function exclusive({ tags, file, titles }) {
+  return tags.includes('@performance') || /\.perf\.(spec|test)\.ts$/.test(file) ||
+    /^(chicken care, feed, water|G05 complete fishing cycle|garden overview with all twelve beds)/.test(titles.at(-1))
+}
+
+export function description({ project, file, titles }) {
+  return ['[' + project + ']', file, ...titles].join(' › ')
+}
+
+export function verifyCases(expected, report) {
+  const ids = new Set(expected.map(t => t.id))
+  if (report.status !== 'passed' || !ids.size || ids.size !== report.cases.length ||
+    !report.cases.every(t => ids.has(t.id)) ||
+    !report.finished.every(t => t.status === 'passed' && ids.delete(t.id)) || ids.size) {
+    throw Error('Missing, extra, skipped, retried or unsuccessful Playwright cases. Inspect cases.json.')
+  }
+}
+
+export function digest(files, context = '') {
+  const hash = createHash('sha256').update(JSON.stringify(context))
+  for (const file of files) {
+    const bytes = readFileSync(file)
+    hash.update(JSON.stringify([file, bytes.length])).update(bytes)
+  }
+  return hash.digest('hex')
+}
+
+// Invocation identifiers change on every terminal call, even for the same
+// checkout, machine, browser and environment.
+export function environmentInputs(env) {
+  return Object.entries(env)
+    .filter(([k]) => !/^(npm_|CODEX_(TOOL_CALL|THREAD|SESSION)_ID$|INIT_CWD$|OLDPWD$|SHLVL$|_$)/i.test(k)).sort()
+}
+
+export function fingerprint() {
+  const environment = environmentInputs(process.env)
+  const common = [process.version, process.arch, process.platform, hostname(), release(),
+    Intl.DateTimeFormat().resolvedOptions().timeZone, environment,
+    statSync('node_modules').mtimeMs]
+  const source = [...tree('src'), ...tree('public'), 'index.html', 'package.json', 'package-lock.json',
+    'tsconfig.json', 'vite.config.ts', ...readdirSync('.').filter(f => /^\.env($|\.)/.test(f))]
+  const build = digest(source, common)
+  const paths = tree('tests')
+  const shared = digest([...tree('scripts'), 'playwright.config.ts', 'eslint.config.js',
+    ...paths.filter(f => !/\.(test|spec)\.ts$/.test(f))], build)
+  const tests = digest(paths, shared)
+  return { build, tests, shared }
+}
+
+export const distHash = () => existsSync('dist/index.html') ? digest(tree('dist')) : null
+
+// A single latest receipt per step/case. Evict BEFORE attempting a rerun so
+// a failure, a kill or a partial report can never expose a stale green result.
+export function receipts(file, fresh, run) {
+  let records = {}
+  if (existsSync(file)) {
+    try { records = json(file) } catch { console.warn('Unreadable cache, running fresh.') }
+  }
+  const staged = new Map()
+  const persist = () => writeFileSync(file, JSON.stringify(records, null, 2))
+  return {
+    pending(ids, key) {
+      const pending = []
+      for (const id of ids) {
+        const record = records[id]
+        if (!fresh && record?.key === key && record.status === 'passed' &&
+          Date.now() >= record.time && Date.now() - record.time < 86400000 && existsSync(record.run)) {
+          console.log('[reuse PASS]', id, record.run)
+        } else {
+          delete records[id]
+          pending.push(id)
+        }
+      }
+      if (pending.length) persist()
+      return pending
+    },
+    passed(ids, key) {
+      for (const id of ids) staged.set(id, { status: 'passed', key, time: Date.now(), run })
+    },
+    commit() {
+      for (const [id, result] of staged) records[id] = result
+      if (staged.size) persist()
+    },
+  }
+}
+
+export async function run(args, cwd = process.cwd(), limit = 300000) {
+  console.log('> node', ...args)
+  const start = Date.now()
+  const child = spawn(process.execPath, args, { cwd, stdio: 'inherit', detached: process.platform !== 'win32' })
+  const step = args[1] === 'test' ? 'playwright' : args[2] ?? args[0]
+  const heartbeat = setInterval(() => console.log('[running]', step, seconds(start) + 's'), 30000)
+  // Playwright also enforces per-case, assertion and web-server deadlines.
+  let timedOut = false
+  const deadline = setTimeout(() => {
+    timedOut = true
+    console.error('Watchdog: exceeded', limit / 1000, 'seconds')
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'])
+    else process.kill(-child.pid, 'SIGKILL')
+  }, limit)
+  try {
+    const code = await new Promise((accept, reject) => {
+      child.once('error', reject)
+      child.once('exit', (code, signal) => accept(code ?? signal))
+    })
+    console.log('[exit]', code, seconds(start) + 's')
+    if (timedOut) throw Error('Watchdog timeout')
+    if (code !== 0) throw Error('Failed: ' + code)
+  } finally {
+    clearInterval(heartbeat)
+    clearTimeout(deadline)
+  }
+}
+
+export function browserKey(chromium, hash, workers) {
+  const path = chromium.executablePath()
+  return digest([], [hash, path, existsSync(path) && statSync(path).mtimeMs, workers, resolve('.')])
+}

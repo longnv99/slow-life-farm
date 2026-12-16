@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, mkdtempSync, unlinkSync, rmdirSync } from 'node:fs'
 import { test } from 'node:test'
 import { browserFilter, modules, selectTests } from './test-strategy.mjs'
 
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { impact } from './test-impact.mjs'
+import { environmentInputs, exclusive, receipts, verifyCases, workers } from './test-runtime.mjs'
+import { spawnSync } from 'node:child_process'
+
+const core = ['save', 'loop', 'farm', 'farm-session', 'fishing']
+const checkUnits = (result, names) => {
+  for (const name of names) assert.ok(result.unit.includes('tests/unit/' + name + '.test.ts'), name)
+}
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
@@ -33,7 +43,7 @@ test('new, directly changed suites are kept, even outside the domain table', () 
 test('scope adds to the diff, deduplicates and selects downstream journeys', () => {
   const result = plan(['src/animals/herd.ts'], { scope: ['fishing', 'animals'], task: 'sub-phase' })
   assert.equal(result.tier, 'T2')
-  assert.equal(result.unit, 'all')
+  checkUnits(result, [...core, 'animals'])
   for (const name of ['animals', 'depth', 'inventory', 'fishing', 'movement', 'camera', 'loading']) includes(result, name)
   assert.equal(result.browser.length, 7)
   assert.deepEqual(result.smoke, [])
@@ -42,7 +52,7 @@ test('scope adds to the diff, deduplicates and selects downstream journeys', () 
 
 test('T2 covers farm clock via unit, pending save and fishing via smoke', () => {
   const result = plan([], { scope: ['infra'] })
-  assert.equal(result.unit, 'all')
+  assert.deepEqual(result.unit, core.map(name => 'tests/unit/' + name + '.test.ts').sort())
   const match = new RegExp(browserFilter(result)[1])
   assert.ok(match.test('chromium inventory.spec.ts SAVE-01 deposit'))
   assert.ok(match.test('chromium fishing.spec.ts FISH-05 full bag'))
@@ -58,11 +68,11 @@ test('PB-01 targeting follows pose, input, settings, plots and visible focus', (
     const result = plan([file])
     assert.equal(result.tier, 'T2', file)
     includes(result, 'target')
-    assert.equal(plan([file, 'src/farm/session.ts']).tier, 'T3')
+    assert.equal(plan([file, 'src/farm/session.ts']).tier, 'T2')
   }
   const fix = plan(['src/world/target.ts'], { task: 'fix' })
   assert.equal(fix.tier, 'T2')
-  assert.equal(fix.unit, 'all')
+  checkUnits(fix, [...core, 'target', 'world', 'contact'])
   includes(fix, 'target')
 })
 
@@ -72,7 +82,7 @@ test('PB-02 contact tests follow the input, presentation and inventory paths', (
     const planForFile = plan([path])
     assert.equal(planForFile.tier, 'T2')
     includes(planForFile, 'contact')
-    assert.equal(plan([path, 'src/render/Lake.tsx']).tier, 'T3')
+    assert.equal(plan([path, 'src/render/Lake.tsx']).tier, 'T2')
   }
 })
 
@@ -81,20 +91,37 @@ test('PA-04 rig changes exercise grip, farm actions and the existing rod', () =>
     const result = plan([path])
     assert.equal(result.tier, 'T2')
     for (const name of ['hands', 'camera', 'movement', 'farm', 'fishing']) includes(result, name)
-    assert.equal(plan([path, 'src/render/Lake.tsx']).tier, 'T3')
+    assert.equal(plan([path, 'src/render/Lake.tsx']).tier, 'T2')
   }
 })
 
-test('high-risk paths, unknown code and gates cannot be downgraded', () => {
+test('known shared paths and phase closure select their consumers without automatic full testing', () => {
   for (const file of ['src/persistence/world.ts', 'src/persistence/save.ts', 'src/core/loop.ts',
-    'src/farm/session.ts', 'src/render/Lake.tsx', 'src/ui/App.tsx', 'src/new/module.ts',
-    'tests/browser/support.ts', 'package.json', 'package-lock.json', 'vite.config.ts']) {
-    assert.equal(plan([file], { task: 'fix', tier: 'T0' }).tier, 'T3', file)
+    'src/farm/session.ts', 'src/render/Lake.tsx', 'src/config.ts', 'src/main.tsx', 'src/ui/App.tsx']) {
+    for (const task of ['phase', 'milestone', 'sub-phase', 'fix']) {
+      const result = plan([file], { task })
+      assert.equal(result.tier, 'T2', file)
+      checkUnits(result, core)
+      includes(result, 'contact')
+      includes(result, 'fishing')
+    }
   }
+})
+
+test('unbounded impact, explicit request, release and high-risk architecture cannot be downgraded', () => {
+  for (const file of ['src/new/module.ts', 'tests/browser/orphan.ts', 'package.json',
+    'package-lock.json', 'vite.config.ts']) {
+    const result = plan([file], { task: 'fix', tier: 'T0' })
+    assert.equal(result.tier, 'T3', file)
+    assert.ok(result.fullReasons[0].includes(file))
+  }
+  assert.equal(plan(['README.md'], { tier: 'T3' }).tier, 'T3')
   assert.equal(plan(['package.json'], { packageRisk: false }).tier, 'T2')
-  for (const task of ['phase', 'milestone', 'release', 'architecture']) {
+  for (const task of ['unknown', 'release', 'architecture']) {
     const result = plan(['README.md'], { task })
     assert.equal(result.tier, 'T3')
+    assert.ok(result.fullReasons.length)
+    assert.equal(result.unit, 'all')
     assert.equal(result.browser, 'all')
     assert.deepEqual(browserFilter(result), [])
     assert.deepEqual(result.projects, ['chromium', 'chrome', 'edge'])
@@ -118,5 +145,97 @@ test('module suites and smoke titles still exist on disk', () => {
         assert.ok(readFileSync('tests/browser/' + spec + '.spec.ts', 'utf8').includes(title), title)
       }
     }
+  }
+})
+
+test('phase and milestone CLI refuse a missing cumulative base', () => {
+  for (const task of ['phase', 'milestone']) {
+    const child = spawnSync(process.execPath, ['scripts/test-changes.mjs', '--plan', '--task', task], { encoding: 'utf8' })
+    assert.equal(child.status, 1)
+    assert.match(child.stderr, /requires --base/)
+  }
+})
+
+test('reverse imports cross fixtures, cycles, dynamic imports and nested suites', () => {
+  const source = {
+    'src/core/camera.ts': '',
+    'tests/helpers/a.ts': "export * from './b'; import '../../src/core/camera'",
+    'tests/helpers/b.ts': "import './a'",
+    'tests/unit/sub/look.test.ts': "import '../../helpers/b'",
+    'tests/browser/sub/look.spec.ts': "void import('../../helpers/a')",
+    'tests/unit/farm.test.ts': '',
+  }
+  for (const path of ['src/core/camera.ts', 'tests/helpers/b.ts']) {
+    const data = impact([path], Object.keys(source), f => source[f])
+    assert.deepEqual(data.related, ['tests/unit/sub/look.test.ts', 'tests/browser/sub/look.spec.ts'])
+    const result = plan([path], data)
+    assert.equal(result.tier, 'T2')
+    includes(result, 'sub/look')
+    checkUnits(result, ['sub/look'])
+    assert.match('chromium sub/look.spec.ts case', new RegExp(browserFilter(result)[1]))
+  }
+  const real = ['tests/browser/support.ts']
+  const result = plan(real, impact(real))
+  assert.equal(result.tier, 'T2')
+  includes(result, 'contact')
+  includes(result, 'hands')
+})
+
+test('future DOM-only journeys stay covered until mapped', () => {
+  const result = plan(['src/world/target.ts'], { catalog: ['tests/browser/sub/extra.spec.ts'] })
+  includes(result, 'sub/extra')
+  assert.ok(!result.browser.includes('tests/browser/ui.spec.ts'))
+})
+
+test('resource limits and exclusive journeys', () => {
+  const gb = 2 ** 30
+  assert.equal(workers(8, 16 * gb, 3 * gb), 2)
+  assert.equal(workers(4, 16 * gb, 3 * gb), 1)
+  assert.equal(workers(8, 16 * gb, gb), 1)
+  const sample = { file: 'new.spec.ts', titles: ['check'], tags: [] }
+  assert.equal(exclusive(sample), false)
+  assert.equal(exclusive({ ...sample, tags: ['@performance'] }), true)
+  assert.equal(exclusive({ ...sample, file: 'x.perf.spec.ts' }), true)
+  for (const title of ['G05 complete fishing cycle', 'garden overview with all twelve beds', 'chicken care, feed, water']) {
+    assert.equal(exclusive({ ...sample, titles: [title] }), true)
+  }
+})
+
+test('skips, failure, unexpected IDs and incomplete runs do not certify a batch', () => {
+  const cases = [{ id: 'a' }]
+  const result = { status: 'passed', cases, finished: [{ id: 'a', status: 'passed' }] }
+  verifyCases(cases, result)
+  for (const finished of [[], [...result.finished, ...result.finished], [{ id: 'b', status: 'passed' }],
+    [{ id: 'a', status: 'skipped' }], [{ id: 'a', status: 'failed' }]]) {
+    assert.throws(() => verifyCases(cases, { ...result, finished }))
+  }
+})
+
+test('reuse requires matching inputs, a fresh run invalidates stale green even if interrupted', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'farm-qa-'))
+  const file = join(dir, 'cache.json')
+  try {
+    const cache = receipts(file, false, dir)
+    cache.passed(['a', 'b'], 'v1')
+    assert.ok(!existsSync(file))
+    cache.commit()
+    assert.deepEqual(cache.pending(['a', 'b', 'c'], 'v1'), ['c'])
+    assert.deepEqual(cache.pending(['a'], 'v2'), ['a'])
+    assert.deepEqual(receipts(file, true, dir).pending(['b'], 'v1'), ['b'])
+    assert.deepEqual(receipts(file, false, dir).pending(['a', 'b'], 'v1'), ['a', 'b'])
+  } finally {
+    if (existsSync(file)) unlinkSync(file)
+    rmdirSync(dir)
+  }
+})
+
+test('cache ignores invocation IDs but includes test, browser and build environment', () => {
+  const env = { VITE_SCENE: 'v1', DEPTH_MS: '2000', PLAYWRIGHT_BROWSERS_PATH: 'a' }
+  const inputs = environmentInputs(env)
+  for (const key of ['CODEX_TOOL_CALL_ID', 'CODEX_THREAD_ID', 'CODEX_SESSION_ID', 'npm_lifecycle_event']) {
+    assert.deepEqual(environmentInputs({ ...env, [key]: 'new' }), inputs)
+  }
+  for (const key of Object.keys(env)) {
+    assert.notDeepEqual(environmentInputs({ ...env, [key]: 'new' }), inputs)
   }
 })

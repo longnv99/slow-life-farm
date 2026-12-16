@@ -11,7 +11,10 @@ const duration = Number(process.env.DEPTH_MS || 2000)
 test.describe.configure({ timeout: 360000 })
 test.use({ viewport: { width: 1366, height: 768 } })
 
+// One validated seed per worker. No test mutates another test's farm.
+let seedFarm: ReturnType<typeof expanded> | undefined
 function peak() {
+  if (seedFarm) return structuredClone(seedFarm)
   let f = expanded()
   f.money = 1500
   for (const crop of varieties) {
@@ -30,14 +33,16 @@ function peak() {
   for (let n = 0; n < 450; n++) f = advance(f, 4, 'rain')
   expect(validFarm(f)).toBe(true)
   expect(Object.values(f.plots).filter((p) => stage(p) === 'mature')).toHaveLength(60)
-  return f
+  seedFarm = f
+  return structuredClone(f)
 }
 
 async function photo(page: Page, name: string) {
   await page.keyboard.press('h')
-  await page.waitForTimeout(300)
+  await expect(page.locator('footer')).toBeHidden()
   await page.screenshot({ path: output + name + '.png' })
   await page.keyboard.press('h')
+  await expect(page.locator('footer')).toBeVisible()
 }
 async function profile(page: Page, name: string, browser: string) {
   const db = await snapshot(page)
@@ -60,7 +65,7 @@ async function profile(page: Page, name: string, browser: string) {
   writeFileSync(output + name + '.json', JSON.stringify(record, null, 2))
 }
 
-test('full garden and greenhouse valve', async ({ page, browser }) => {
+test('full garden and greenhouse valve', { tag: '@performance' }, async ({ page, browser }) => {
   await trackScene(page)
   const errors = await open(page, peak())
   const aim = controls(page, false)
@@ -111,7 +116,7 @@ test('full garden and greenhouse valve', async ({ page, browser }) => {
   expect(errors).toEqual([])
 })
 
-test('full meadow with three herds', async ({ page, browser }) => {
+test('full meadow with three herds', { tag: '@performance' }, async ({ page, browser }) => {
   await trackScene(page)
   const errors = await open(page, peak())
   const aim = controls(page, false)
@@ -142,7 +147,7 @@ test('full meadow with three herds', async ({ page, browser }) => {
 
 async function centerAisle(page: Page, x: number) {
   for (let i = 0; i < 4; i++) {
-    await page.waitForTimeout(150)
+    // walk() already verifies three stable frames after release.
     const at = await page.evaluate(
       () => new DOMMatrix((window as Window & { view?: number[] }).view!).inverse().m41,
     )

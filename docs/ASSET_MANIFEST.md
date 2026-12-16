@@ -1,5 +1,9 @@
 # Asset manifest
 
+## Hạ tầng kiểm thử · 16/12/2026
+
+[D71](DECISIONS.md) chỉ thay công cụ và kiểm thử. Không thêm asset game, dependency hoặc license. Log thô, ảnh, cache và fixture sinh khi chạy nằm cục bộ trong test-results. Bảng thời gian tổng hợp tại docs/evidence/testing do dự án tự đo, chỉ phục vụ QA. Giữ nguyên [bằng chứng PB-02](evidence/06B/PB-02/README.md).
+
 ## 06B · PB-02 · 16/12/2026
 
 Dùng lại tay và dụng cụ PA-04, đất và giọt nước procedural, giỏ 8 chỗ cùng Web Audio nội bộ. Thay mốc kích hoạt và thời điểm hiển thị, không thêm model, mẫu âm, texture hoặc thư viện. Rung tùy hỗ trợ, tắt trong Giảm rung. [Ảnh, clip và log cục bộ](evidence/06B/PB-02/README.md) là bằng chứng QA của Slow Life. Chưa duyệt hình, âm hay độ rung trên máy đích.

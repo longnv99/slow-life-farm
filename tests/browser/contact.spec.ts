@@ -36,7 +36,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
     if (touch) await button('Giỏ tre').tap()
     else await page.keyboard.press('5')
     await expect(page.locator('.feedback')).toContainText('Thu hoạch · Ô đất 02')
-    await page.waitForTimeout(450)
+    await expect(button('Giỏ tre')).toHaveAttribute('aria-pressed', 'true')
     if (touch) await button('Tương tác').tap()
     else await page.mouse.click(500, 300)
     if (touch) {

@@ -16,7 +16,8 @@ Trạng thái và evidence theo docs/PROGRESS.md. AC domain nằm trong FARMING,
 - SAVE-01 reload giữ world và pending reward; SAVE-02 corrupt/backup/migration an toàn; SAVE-03 reset confirm/cancel; SAVE-04 export/import invalid không ghi đè; SAVE-05 multi-tab không mất dữ liệu.
 - QA-01 đo budget 3 preset và stress scene; QA-02 desktop/mobile hoàn thành trồng, nuôi, câu, bán; QA-03 focus/background/context loss không kẹt; QA-04 offline/denied/save lỗi không mất tiến trình; QA-05 playtest ít nhất 3 phiên 20 phút (nếu không có người thử, ghi chưa xác minh), ghi friction, cảm giác chill, clarity, lỗi và sửa.
 - REL-01 build/preview pass; REL-02 không placeholder/nút giả, license đầy đủ; REL-03 mọi gate bắt buộc pass hoặc giới hạn được người dùng chấp nhận rõ; REL-04 URL thật nếu deploy, không bịa.
-Regression mỗi phase: typecheck/lint/unit/build, browser smoke, fishing FSM, farm clock, save transaction. Chạy regression từ khi có module tương ứng. Trước đó ghi UNVERIFIED, giữ nguyên tiêu chí đến gate triển khai. Test seeded RNG, fake clock, double tap, full inventory, cancel, reload giữa reward, race weather. Thiết bị thật chưa đo phải ghi UNVERIFIED.
+
+Mỗi phase cần bằng chứng typecheck, lint, unit liên quan, build, browser smoke, fishing FSM, farm clock và save transaction. Áp dụng [D71](DECISIONS.md) và [T0–T3](TEST_STRATEGY.md) cho tất cả phase và bước con. Khi đóng, đối chiếu diff từ trước bước đầu với từng AC và ID, gồm các phụ thuộc gián tiếp. Ghi tách PASS tái dùng đủ điều kiện, PASS mới, FAIL, UNVERIFIED. Không miễn hành trình, ngưỡng hay thiết bị bắt buộc khi bộ chọn không tìm thấy chúng. Chỉ T3 theo bốn điều kiện của chiến lược, thông báo lý do trước. Chạy regression từ khi có module tương ứng. Trước đó ghi UNVERIFIED, giữ nguyên tiêu chí đến gate triển khai. Test seeded RNG, fake clock, double tap, full inventory, cancel, reload giữa reward, race weather. Thiết bị thật chưa đo phải ghi UNVERIFIED.
 
 ## Phân bổ gate
 

@@ -19,6 +19,17 @@
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
+## Hạ tầng kiểm thử toàn dự án · 16/12/2026
+
+**DONE trong phạm vi hạ tầng.** Nhiệm vụ độc lập từ `0fc56e1` trên main sạch, Node 22.14.0 và npm 11.6.4. [D71](DECISIONS.md) và [chiến lược](TEST_STRATEGY.md) thay quy tắc chạy T3 theo tên phase. Không sửa gameplay hoặc mở PB-03.
+
+- Mốc [T3 PB-02](evidence/06B/PB-02/t3.txt) cùng Lake-DzMYcON5 qua 240 unit và 81 browser trong đó Playwright mất 21,3 phút. Chỉ dùng làm baseline. Benchmark 1–2–2–1 worker qua 16/16 lượt ca Chromium. Trung bình 31,25 → 23,95 giây trên cùng 4 ca.
+- Trước sửa `npm.cmd run test:plan -- --scope infra` chọn T2 với toàn bộ unit và 1 worker. Lần đầu sau đổi selector 6 kiểm thử còn đòi chính sách cũ. Đã thay bằng kiểm cụ thể phụ thuộc, trường hợp T3 và chốt lõi. Bổ sung kiểm base, import bắc cầu, cache, isolation và trường hợp thiếu ca. Sửa một dòng whitespace trong hướng dẫn.
+- Kế hoạch đóng thử với base `a9f7402` và `3df2ffa` tính cả các thay đổi đã commit, chọn T2. Không thực thi gate gameplay. `npm.cmd run test:t3 -- --list` thu 81 ca, gồm 7 ca độc quyền. Plan/list không tính PASS. Đã so khớp đủ 81 tên theo project, spec và hành trình với log T3. `node node_modules/vitest/vitest.mjs list --json=test-results/unit-inventory.json` thu 240 ca. Cả 65 file src có mapping. Thử tiến trình treo trong môi trường riêng, watchdog 600 ms kết thúc tiến trình và trả lỗi đúng dự kiến.
+- Lượt T2 đầu exit 0, qua 18 kiểm thử selector, 58 unit và 14 Chromium. Khi thử cache, mã lệnh Codex thay đổi gây chạy lại phần chuẩn bị. Đã dừng trước browser, bỏ mã định danh tạm khỏi khóa và bổ sung test. Lint phát hiện throw trong finally có thể che lỗi gốc và một phép gán thừa khi sửa. Đã sửa, kiểm riêng file rồi chạy lại T2. Không nới timeout hay hạ AC.
+- Bản cuối `npm.cmd run test:plan -- --scope infra` và `npm.cmd run test:changed -- --scope infra` chọn T2, exit 0. [Thời gian và kết quả từng ca](evidence/testing/optimization.json). Static, selector 19/19, typecheck, lint, 58/58 unit trong 5 file và build qua. Vite còn cảnh báo chunk Lake >500 kB. Chromium 12/12 chức năng trong 151,3 giây với 2 worker, 2/2 đo riêng trong 94,6 giây với 1 worker. Không skip hoặc retry. Tổng lệnh 270,59 giây. Gọi lại riêng sau cập nhật hồ sơ mất 3,32 giây, kiểm tĩnh và collection mới, dùng lại PASS cho build, kiểm mã, 5 file unit và 14 ca browser.
+- Không chạy T3 mới, không suy ra hiệu năng cả bộ từ mẫu nhỏ. Không mở thêm gate. Giữ 06A/06B PARTIAL, [giới hạn](KNOWN_ISSUES.md) và [bàn giao](../PROJECT_HANDOVER.md). Chờ chủ dự án giao việc.
+
 ## 06B · PB-02 · 16/12/2026
 
 Từ `3df2ffa` trên main sạch. Chủ dự án mở rộng ngoại lệ của PB-01 sang PB-02. Đã đồng bộ [roadmap](ROADMAP.md), [nghiệm thu](ACCEPTANCE.md), [phase](../phases/06b-interaction.md), [D69–70](DECISIONS.md) và [bàn giao](../PROJECT_HANDOVER.md).

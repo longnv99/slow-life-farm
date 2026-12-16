@@ -68,7 +68,7 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 
 ## Kiểm tra
 
-Áp dụng [chiến lược kiểm thử T0–T3](docs/TEST_STRATEGY.md) và [QA](docs/QUALITY_ASSURANCE.md). Xem phạm vi theo Git trước khi chạy. Dùng `-- --task fix` cho sửa nhỏ, `-- --task sub-phase --scope <module>` cho bước con. Đóng phase chính, milestone, release hoặc đổi kiến trúc rủi ro cao dùng `npm run test:t3`.
+Áp dụng [chiến lược kiểm thử T0–T3](docs/TEST_STRATEGY.md) và [QA](docs/QUALITY_ASSURANCE.md). Xem phạm vi theo Git trước khi chạy. Dùng `-- --task fix` cho sửa nhỏ, `-- --task sub-phase --scope <module>` cho bước con. Khi đóng phase hoặc milestone, chọn `-- --task phase --base <commit trước phase> --scope <modules>` hoặc thay `phase` bằng `milestone`. Tính tác động tích lũy và tái dùng PASS hợp lệ. Chỉ T3 khi thay đổi kiến trúc lõi rủi ro cao, không xác định đủ ảnh hưởng, chuẩn bị phát hành chính thức hoặc người dùng yêu cầu. Báo lý do trước khi chạy.
 
 ```sh
 npm run test:plan

@@ -1,0 +1,375 @@
+{
+  "head": "0fc56e1",
+  "build": "Lake-DzMYcON5",
+  "date": "2026-12-16",
+  "node": "v22.14.0",
+  "code": [
+    "package.json",
+    "playwright.config.ts",
+    "scripts/test-changes.mjs",
+    "scripts/test-impact.mjs",
+    "scripts/test-reporter.mjs",
+    "scripts/test-runtime.mjs",
+    "scripts/test-strategy.mjs",
+    "scripts/test-strategy.test.mjs",
+    "tests/browser/contact.spec.ts",
+    "tests/browser/depth.spec.ts"
+  ],
+  "sha256": "a862feb7face947f1217bdb58bf2c6f2ca3eb3dc30a395be8815e29ea45b5dc5",
+  "chromium": "160.0.8195.19",
+  "filter": "spawn waits|1366x768 .*renders WebGL2|PA-03 desktop movement tap|desktop .*PA-02",
+  "runs": [
+    {
+      "workers": 1,
+      "passed": 4,
+      "seconds": 31,
+      "cases": [
+        [
+          "camera.spec.ts",
+          11.7
+        ],
+        [
+          "controls.spec.ts",
+          5.7
+        ],
+        [
+          "loading.spec.ts",
+          4.9
+        ],
+        [
+          "scene.spec.ts",
+          3.5
+        ]
+      ]
+    },
+    {
+      "workers": 2,
+      "passed": 4,
+      "seconds": 24.8,
+      "cases": [
+        [
+          "camera.spec.ts",
+          15.7
+        ],
+        [
+          "controls.spec.ts",
+          8.7
+        ],
+        [
+          "loading.spec.ts",
+          6.9
+        ],
+        [
+          "scene.spec.ts",
+          3.6
+        ]
+      ]
+    },
+    {
+      "workers": 2,
+      "passed": 4,
+      "seconds": 23.1,
+      "cases": [
+        [
+          "camera.spec.ts",
+          14.5
+        ],
+        [
+          "controls.spec.ts",
+          7.3
+        ],
+        [
+          "loading.spec.ts",
+          6.8
+        ],
+        [
+          "scene.spec.ts",
+          3.4
+        ]
+      ]
+    },
+    {
+      "workers": 1,
+      "passed": 4,
+      "seconds": 31.5,
+      "cases": [
+        [
+          "camera.spec.ts",
+          12.8
+        ],
+        [
+          "controls.spec.ts",
+          5.2
+        ],
+        [
+          "loading.spec.ts",
+          4.9
+        ],
+        [
+          "scene.spec.ts",
+          3.3
+        ]
+      ]
+    }
+  ],
+  "first": {
+    "selectorPassed": 18,
+    "unitPassed": 58,
+    "unitTotal": 58,
+    "unitFiles": [
+      "farm-session.test.ts",
+      "farm.test.ts",
+      "fishing.test.ts",
+      "loop.test.ts",
+      "save.test.ts"
+    ],
+    "seconds": {
+      "selector": 1.1,
+      "typecheck": 8.7,
+      "lint": 7.5,
+      "unit": 2.8,
+      "build": 1.3,
+      "discovery": 1.6,
+      "functional": 147.4,
+      "exclusive": 94.8
+    },
+    "functional": [
+      {
+        "file": "contact.spec.ts",
+        "title": "mouse › PB-02 harvest without audio or vibration, transaction outcome and reload",
+        "status": "passed",
+        "ms": 17193,
+        "baselineSeconds": 14.9
+      },
+      {
+        "file": "contact.spec.ts",
+        "title": "touch › PB-02 harvest without audio or vibration, transaction outcome and reload",
+        "status": "passed",
+        "ms": 16369,
+        "baselineSeconds": 14.2
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "duck eggs and yard at capacity",
+        "status": "passed",
+        "ms": 48469,
+        "baselineSeconds": 41.1
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "buy land, greenhouse, barn, livestock and a new seed, reload",
+        "status": "passed",
+        "ms": 14683,
+        "baselineSeconds": 12
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "mouse › care, interrupt and hold a basket, reload the product",
+        "status": "passed",
+        "ms": 36261,
+        "baselineSeconds": 33.8
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "touch › care, interrupt and hold a basket, reload the product",
+        "status": "passed",
+        "ms": 33442,
+        "baselineSeconds": 33.6
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "walk the four stages in a mixed field, select every seed on touch",
+        "status": "passed",
+        "ms": 9785,
+        "baselineSeconds": 10
+      },
+      {
+        "file": "fishing.spec.ts",
+        "title": "FISH-05 full bag retains the pending reward until explicit release",
+        "status": "passed",
+        "ms": 7178,
+        "baselineSeconds": 5.2
+      },
+      {
+        "file": "inventory.spec.ts",
+        "title": "SAVE-01 deposit while pending, reload and keep one fish",
+        "status": "passed",
+        "ms": 7261,
+        "baselineSeconds": 5.1
+      },
+      {
+        "file": "loading.spec.ts",
+        "title": "spawn waits for Lake, restoration and the main frame before enabling the HUD",
+        "status": "passed",
+        "ms": 5313,
+        "baselineSeconds": 4.1
+      },
+      {
+        "file": "movement.spec.ts",
+        "title": "keyboard › PA-01 stop, jump at dock, reset and interrupt movement",
+        "status": "passed",
+        "ms": 13388,
+        "baselineSeconds": 12.7
+      },
+      {
+        "file": "movement.spec.ts",
+        "title": "stick › PA-01 stop, jump at dock, reset and interrupt movement",
+        "status": "passed",
+        "ms": 13394,
+        "baselineSeconds": 12.4
+      }
+    ],
+    "exclusive": [
+      {
+        "file": "depth.spec.ts",
+        "title": "full garden and greenhouse valve",
+        "status": "passed",
+        "ms": 48915,
+        "baselineSeconds": 48.9
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "full meadow with three herds",
+        "status": "passed",
+        "ms": 42052,
+        "baselineSeconds": 44.3
+      }
+    ]
+  },
+  "final": {
+    "selectorPassed": 19,
+    "unitPassed": 58,
+    "unitTotal": 58,
+    "unitFiles": [
+      "farm-session.test.ts",
+      "farm.test.ts",
+      "fishing.test.ts",
+      "loop.test.ts",
+      "save.test.ts"
+    ],
+    "seconds": {
+      "selector": 1.2,
+      "typecheck": 8.8,
+      "lint": 6.8,
+      "unit": 2.9,
+      "build": 1.1,
+      "discovery": 2.1,
+      "functional": 151.3,
+      "exclusive": 94.6
+    },
+    "functional": [
+      {
+        "file": "contact.spec.ts",
+        "title": "mouse › PB-02 harvest without audio or vibration, transaction outcome and reload",
+        "status": "passed",
+        "ms": 19006,
+        "baselineSeconds": 14.9
+      },
+      {
+        "file": "contact.spec.ts",
+        "title": "touch › PB-02 harvest without audio or vibration, transaction outcome and reload",
+        "status": "passed",
+        "ms": 16639,
+        "baselineSeconds": 14.2
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "duck eggs and yard at capacity",
+        "status": "passed",
+        "ms": 51117,
+        "baselineSeconds": 41.1
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "buy land, greenhouse, barn, livestock and a new seed, reload",
+        "status": "passed",
+        "ms": 15140,
+        "baselineSeconds": 12
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "mouse › care, interrupt and hold a basket, reload the product",
+        "status": "passed",
+        "ms": 36215,
+        "baselineSeconds": 33.8
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "touch › care, interrupt and hold a basket, reload the product",
+        "status": "passed",
+        "ms": 33605,
+        "baselineSeconds": 33.6
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "walk the four stages in a mixed field, select every seed on touch",
+        "status": "passed",
+        "ms": 9770,
+        "baselineSeconds": 10
+      },
+      {
+        "file": "fishing.spec.ts",
+        "title": "FISH-05 full bag retains the pending reward until explicit release",
+        "status": "passed",
+        "ms": 6395,
+        "baselineSeconds": 5.2
+      },
+      {
+        "file": "inventory.spec.ts",
+        "title": "SAVE-01 deposit while pending, reload and keep one fish",
+        "status": "passed",
+        "ms": 5564,
+        "baselineSeconds": 5.1
+      },
+      {
+        "file": "loading.spec.ts",
+        "title": "spawn waits for Lake, restoration and the main frame before enabling the HUD",
+        "status": "passed",
+        "ms": 5813,
+        "baselineSeconds": 4.1
+      },
+      {
+        "file": "movement.spec.ts",
+        "title": "keyboard › PA-01 stop, jump at dock, reset and interrupt movement",
+        "status": "passed",
+        "ms": 14074,
+        "baselineSeconds": 12.7
+      },
+      {
+        "file": "movement.spec.ts",
+        "title": "stick › PA-01 stop, jump at dock, reset and interrupt movement",
+        "status": "passed",
+        "ms": 13527,
+        "baselineSeconds": 12.4
+      }
+    ],
+    "exclusive": [
+      {
+        "file": "depth.spec.ts",
+        "title": "full garden and greenhouse valve",
+        "status": "passed",
+        "ms": 49006,
+        "baselineSeconds": 48.9
+      },
+      {
+        "file": "depth.spec.ts",
+        "title": "full meadow with three herds",
+        "status": "passed",
+        "ms": 41564,
+        "baselineSeconds": 44.3
+      }
+    ],
+    "command": "npm.cmd run test:changed -- --scope infra",
+    "exit": 0,
+    "wallSeconds": 270.589
+  },
+  "reuse": {
+    "command": "npm.cmd run test:changed -- --scope infra",
+    "exit": 0,
+    "wallSeconds": 3.318,
+    "unitSuitesReused": 5,
+    "browserExecuted": 0,
+    "browserReused": 14,
+    "buildReused": true
+  }
+}

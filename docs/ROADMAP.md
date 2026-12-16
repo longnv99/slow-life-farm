@@ -2,6 +2,10 @@
 
 Đọc [handover](../PROJECT_HANDOVER.md), [tiến độ và bằng chứng](PROGRESS.md), [audit](PROJECT_AUDIT.md) và [gate](ACCEPTANCE.md). Thứ tự dưới đây là dependency triển khai. Mỗi lần chỉ thực hiện phần được giao và dừng. DONE của cha đòi mọi bước con và gate tích hợp. Một lượt kiểm toán tài liệu không mở phase gameplay.
 
+## Kiểm thử xuyên suốt
+
+Áp dụng [D71](DECISIONS.md) và [chiến lược kiểm thử](TEST_STRATEGY.md) cho mọi phiên, kể cả các bước thêm về sau. Ghi commit trước bước đầu khi mở phase. Đóng phase, gate tích hợp 09–11 hoặc milestone dùng base đó để kiểm toàn bộ thay đổi tích lũy, phụ thuộc và [AC](ACCEPTANCE.md). Đối chiếu PASS từng bước với bản hiện tại và bổ sung phần thiếu. Chỉ chạy T3 theo bốn điều kiện trong chiến lược, báo trước lý do. Hạ tầng QA độc lập với chuỗi gameplay, giữ nguyên các dependency và ngoại lệ PB-01/02.
+
 ## Kết quả đã ghi nhận
 
 Giữ mốc vertical slice sau 04 và alpha sau 06. Đây là phạm vi đã triển khai theo từng gate, không suy ra phê duyệt hình ảnh hoặc performance cuối.

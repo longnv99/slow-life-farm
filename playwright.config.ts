@@ -11,13 +11,19 @@ export default defineConfig({
     { name: 'chrome', use: { channel: 'chrome' }, grep: /1366x768|desktop movement/ },
     { name: 'edge', use: { channel: 'msedge' }, grep: /1366x768|desktop movement/ },
   ],
-  workers: 1, // Shared GPU and fixed screenshot names. See docs/TEST_STRATEGY.md.
+  // Raw invocations may mix profiling with functional tests. The selector
+  // partitions these first and overrides workers only on independent files.
+  workers: 1,
+  fullyParallel: false,
+  retries: 0,
+  repeatEach: 1,
   use: {
     baseURL: 'http://127.0.0.1:4173',
     launchOptions: { args: ['--enable-gpu', '--enable-unsafe-swiftshader'] },
     screenshot: 'only-on-failure',
   },
   webServer: {
+    reuseExistingServer: false,
     command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
     url: 'http://127.0.0.1:4173',
   },

@@ -5,7 +5,7 @@
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
-| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, PA-04 tại `0e30cba`, PB-01 tại `3df2ffa`, PB-02 trên cây local, package `0.0.1`, world schema v5. |
+| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, PA-04 tại `0e30cba`, PB-01 tại `3df2ffa`, PB-02 tại `0fc56e1`, package `0.0.1`, world schema v5. |
 | Tài liệu | Kit v1.1 và tệp bàn giao được bổ sung sau mốc `6cbf4ab`. Nếu checkout riêng mốc đó, bạn sẽ thấy bộ tài liệu cũ. |
 | Kết quả kiểm toán trước PA-01 | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
 | PA-01 · Lake-DhPs4UiX | Typecheck, lint, build và 151/151 unit qua. 46/47 Chromium và 2/2 ca di chuyển mới qua. Chạy lại riêng K11-01 trượt 2/2. Xem [số đo, ảnh và clip](docs/evidence/06A/PA-01/README.md). |
@@ -20,6 +20,7 @@
 | 06B · PB-02 | [Lệnh và phản hồi](docs/TECHNICAL.md) chia sẻ thời gian active với bàn tay. Thu có khóa ID và lứa, giỏ chờ đúng snapshot. Không thêm queue ghi. Xem [bằng chứng](docs/evidence/06B/PB-02/README.md). |
 | Kiểm tra PB-02 | [T3 đầu](docs/evidence/06B/PB-02/t3-first.txt) 79/81 browser. Kiểm thêm capture mỗi tick và tách camera chính khi đo. [T3 cuối](docs/evidence/06B/PB-02/t3.txt) Lake-DzMYcON5 qua 11/11 test bộ chọn, 240/240 unit và 81/81 browser, gồm lỗi ghi và reload. Chưa xác minh cảm giác tay, loa và rung trên máy thật. |
 | Chi phí PB-02 | Ba lượt 60 giây mỗi bản, p95 16,8 → 16,7 ms, khung >100 ms 8 → 4, vẫn lặp khi chọn cần. [Đo riêng tại ô 02](docs/evidence/06B/PB-02/probe.json), GPU trung vị 4,88 → 5,16 ms, p95 7,29 → 6,63 ms. Tiếp tục theo dõi K11-03 / P06-02. |
+| Hạ tầng QA sau PB-02 | [D71](docs/DECISIONS.md) áp dụng cho mọi phiên. [Bộ chọn](scripts/test-changes.mjs) kiểm diff tích lũy, dùng lại PASS hợp lệ và tách đo hiệu năng. [T2 hạ tầng](docs/evidence/testing/optimization.json) qua 19/19 kiểm thử selector, 58/58 unit, 14/14 Chromium trong các nhóm riêng. Lệnh 270,59 giây, kiểm lại với PASS hợp lệ 3,32 giây. Chưa đo lại T3. [Tiến độ và giới hạn](docs/PROGRESS.md). Duy trì bảng phụ thuộc khi thêm test, kiểm AC trên phiên bản cuối. Không thay đổi thứ tự phase. |
 | Việc còn mở | PA02-01, PA04-01. Cần đo máy đích và playtest thường/Giảm rung rồi kiểm đầy đủ gate 06A. [Backlog Phase 11](phases/11-qa.md) nhận phần profiling chưa ảnh hưởng trực tiếp. Cần playtest chọn đích, nhịp chạm, âm và rung trên máy đích. Chưa làm PB-03. |
 | Mục đích tệp | Dùng độc lập để review kiến trúc, lộ trình và chất lượng, hoặc soạn prompt. Các liên kết tương đối dẫn tới mã, đặc tả và bằng chứng khi mở trong repo. |
 
@@ -338,7 +339,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 
 ## 15. Thứ tự đề xuất và cách soạn prompt tiếp theo
 
-1. **Hoàn tất xác minh 06A.** Dùng [quy trình trên thiết bị đích](docs/evidence/06A/recheck-0e30cba/README.md#phần-cần-kiểm-trên-thiết-bị-đích). Ghi riêng lần xoay đầu, chọn cần, cảm giác khi chơi thường và Giảm rung. Phân tích PA02-01 theo từng mốc thời gian, giữ ngưỡng hiện hành. Chạy T3 trước khi đóng phase.
+1. **Hoàn tất xác minh 06A.** Dùng [quy trình trên thiết bị đích](docs/evidence/06A/recheck-0e30cba/README.md#phần-cần-kiểm-trên-thiết-bị-đích). Ghi riêng lần xoay đầu, chọn cần, cảm giác khi chơi thường và Giảm rung. Phân tích PA02-01 theo từng mốc thời gian, giữ ngưỡng hiện hành. Khi đóng 06A dùng `--task phase --base a9f7402` cùng scope cả phase theo D71.
 2. **Giữ hồi quy K11-01** khi đổi cách dựng cảnh. So cả hai input, mốc khung chính, revision, activeSeconds, tên, trứng, gắn bó và sản phẩm sau reload với thời hạn 10 giây. Duy trì hồi quy PA-01–04, câu, save và farm clock. Giữ thêm các ca PB-01 ở [unit](tests/unit/target.test.ts) và [browser](tests/browser/target.spec.ts). Giữ [unit PB-02](tests/unit/contact.test.ts) và [ca trình duyệt](tests/browser/contact.spec.ts) khi sửa tay, lệnh, kho đồ hoặc lưu. Chưa mở PB-03.
 3. **Tiếp tục theo dependency ở mục 10–11.** Chốt tay và đích trước nội thất, migration trước bếp, vùng mái trước thời tiết, mẫu hình trước sản xuất hàng loạt, luồng đầy đủ trước chỉnh UI, profiling trước tối ưu. Mỗi lượt dừng sau phần được giao.
 
@@ -354,7 +355,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 
 > Chỉ thực hiện PA-01 của Phase 06A trên baseline đã xác minh. Đọc tiến độ, 06A, Player Experience, Technical và QA. Ghi tình trạng K11-01, lấy baseline đi–dừng trước khi sửa. Giữ input chung và tách pose gameplay khỏi renderer. Triển khai vận tốc, hãm, grounded, dốc/bậc mẫu, nhảy/đáp và trượt theo config. Đối chiếu replay, 10 lần dừng, tuyến WORLD, mép bến và giới hạn ở mục 11. Đo trước/sau, hồi quy farm clock, câu và save. Báo file, AC, lệnh, kết quả, clip hoặc bằng chứng thay thế, hạn chế và phần chưa kiểm. Dừng trước PA-02. Không commit, push hay deploy khi chưa được phép.
 
-**Gate chung khi triển khai** theo [QA](docs/QUALITY_ASSURANCE.md) và [TEST_STRATEGY](docs/TEST_STRATEGY.md). Chọn phạm vi bằng `npm run test:plan`, chạy `npm run test:changed` với cùng task, scope và base. Baseline và debug tập trung vào ca liên quan. Dùng T0 cho tài liệu, T1 cho sửa nhỏ, T2 mặc định cho sub-phase, T3 bắt buộc khi đóng phase, milestone, release hoặc đổi kiến trúc rủi ro cao. Giữ AC và bằng chứng thiết bị, đo trước/sau, SAVE-01–05, FISH và farm clock theo gate. Ghi cả exit code và phần chưa chạy.
+**Gate chung khi triển khai** theo [QA](docs/QUALITY_ASSURANCE.md) và [TEST_STRATEGY](docs/TEST_STRATEGY.md). Chọn phạm vi bằng `npm run test:plan`, chạy `npm run test:changed` với cùng task, scope và base. Baseline và debug tập trung vào ca liên quan. Dùng T0 cho tài liệu, T1 cho sửa nhỏ, T2 theo phụ thuộc cho bước con và đóng phase. Đóng phase/milestone phải có `--base` trước bước đầu. Chỉ T3 khi kiến trúc lõi rủi ro cao, không xác định đủ ảnh hưởng, chuẩn bị phát hành chính thức hoặc người dùng yêu cầu. Báo lý do trước khi chạy. Giữ AC và bằng chứng thiết bị, đo trước/sau, SAVE-01–05, FISH và farm clock theo gate. Ghi cả exit code và phần chưa chạy.
 
 Sau mỗi phần triển khai, cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST và tệp bàn giao khi trạng thái đổi. Thiếu gate bắt buộc ghi PARTIAL hoặc BLOCKED. Không tự sửa AC, bỏ test, ghi đè thay đổi người dùng, chạy tiếp phase hay mở rộng chi phí.
 

@@ -1,5 +1,10 @@
 # Known issues
 
+## Hạ tầng kiểm thử · 16/12/2026
+
+- [D71](DECISIONS.md) áp dụng toàn dự án. Đồ thị import không tự suy ra mọi quan hệ DOM, shader, storage, đường dẫn tính động hay thay đổi thiết bị. Phải review mapping và AC, chọn `--task unknown` nếu không khoanh đủ. Dùng `--fresh` khi đổi driver hoặc môi trường ngoài khóa cache.
+- Benchmark chỉ bao gồm nhóm ca mẫu Chromium trên một máy. Chưa đo thời gian T3 mới và tải dài hạn hai worker trên các máy khác. Giữ nguyên các issue trải nghiệm phía dưới. 06A và 06B vẫn PARTIAL.
+
 ## PB-02 · 16/12/2026
 
 - **06A PARTIAL theo [D69](DECISIONS.md).** Giữ nguyên PA02-01, PA04-01, K11-03 / P06-02 và phần playtest PB-01. Không ngoại suy từ Playwright sang người chơi hoặc điện thoại thật.

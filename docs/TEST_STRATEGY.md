@@ -1,56 +1,62 @@
-# Chọn test theo thay đổi và rủi ro
+# Kiểm thử theo rủi ro và tác động thay đổi
 
-Áp dụng cho toàn repo từ 15/12/2026, sau PA-03. [AGENTS](../AGENTS.md) quy định thao tác mỗi phiên. [QA](QUALITY_ASSURANCE.md), [AC](ACCEPTANCE.md), [ma trận](INTERACTION_MATRIX.md) và phase vẫn quyết định bằng chứng bắt buộc.
+Áp dụng [D71](DECISIONS.md) từ 16/12/2026 cho mọi nhiệm vụ, phase, bước con và test mới. [AGENTS](../AGENTS.md) quy định thao tác. [QA](QUALITY_ASSURANCE.md), [AC](ACCEPTANCE.md), [ma trận](INTERACTION_MATRIX.md) và phase quyết định các bằng chứng phải có.
 
-## Cách dùng
+## Mỗi phiên
 
-1. Ghi HEAD, trạng thái Git và thay đổi sẵn có. Đọc phase, xác định task và module. Trước sửa chỉ lấy số đo cần so sánh hoặc tái hiện lỗi trên đúng ca. Xem kế hoạch với `npm run test:plan`. Khi chưa có diff, thêm scope để dự kiến tác động.
-2. Lúc debug chỉ chạy ca trượt hoặc module vừa sửa. Ví dụ `npm test -- tests/unit/fishing.test.ts -t "cast"`. Với browser, build lại khi sửa game, chạy Playwright với tên spec và `-g` từ thư mục tạm riêng theo [QA](QUALITY_ASSURANCE.md). Giữ log lỗi và kết quả thử lại.
-3. Sau sửa, tính lại trên toàn diff. So danh sách với AC, đường đi dữ liệu, ID tương tác và thiết bị. Thêm scope hoặc nâng tier khi cần. Dùng cùng tham số cho plan và chạy thật. Không chạy Full E2E lặp trước/sau mỗi task. Khi chỉ sửa tài liệu sau lần xác minh cuối, kiểm lại phần tĩnh và phạm vi diff.
-4. Ghi tier, lý do, base, lệnh, build, số qua/trượt/bỏ qua, worker, giới hạn và bằng chứng. Lệnh lỗi dừng chuỗi với exit khác 0. Thiếu browser hoặc chưa chạy không được tính PASS. Không tự đóng issue PA-02/03 bằng kết quả tự động.
+1. Ghi HEAD, trạng thái Git, base, task, module, AC và ID liên quan. Đọc [tiến độ](PROGRESS.md) và [roadmap](ROADMAP.md). Trước sửa xem plan, dùng lại PASS hợp lệ, chỉ tái hiện lỗi hoặc đo baseline cần so sánh.
+2. Chọn lệnh theo ý định. CLI không đọc hội thoại. Chạy plan lần nữa trên **toàn diff cuối**, đối chiếu luồng dữ liệu, các ID, thiết bị và AC, thêm scope nếu thiếu. Dùng cùng cờ khi thực thi. Ví dụ dưới đây dành cho bước con.
 
 ```sh
-npm run test:plan
-npm run test:changed
-npm run test:plan -- --task fix --scope fishing
-npm run test:changed -- --task fix --scope fishing
-npm run test:plan -- --task sub-phase --scope camera,input --base main
-npm run test:changed -- --task sub-phase --scope camera,input --base main --list
-npm run test:changed -- --task sub-phase --scope camera,input --base main
-npm run test:t3 -- --list
-npm run test:t3
+npm run test:plan -- --task sub-phase --scope camera,input
+npm run test:changed -- --task sub-phase --scope camera,input
 ```
 
-Chọn cặp lệnh phù hợp, không chạy lần lượt cả khối. `--plan` chỉ in JSON. `--list` chỉ thu thập ca Playwright. Hai thao tác này không chứng minh test đã qua. Dùng `npm run test:strategy` để thử bộ chọn. Các lệnh cũ `npm test`, `test:e2e`, `test:desktop` vẫn giữ phạm vi ban đầu.
+3. Với sửa nhỏ dùng `--task fix`. Khi có commit trong nhiệm vụ, thêm `--base <ref>`. Khi đóng phase hoặc milestone bắt buộc `--task phase --base <commit trước bước đầu> --scope <modules>` hoặc thay phase bằng milestone. Có thể chạy `npm run test:phase -- --base <ref> --scope <modules>` và `test:milestone`. Ghi mốc này ngay khi mở phase. Gộp toàn bộ bước con, kiểm lại AC dù bước riêng đã PASS. Mốc cho cả 06A là `a9f7402`, cho 06B là `0e30cba`. Không lấy riêng commit cuối hoặc dùng HEAD hiện tại để thay mốc đã mất. Nếu không xác định được phạm vi, báo rõ và chọn `--task unknown`.
+4. Debug chạy riêng tên ca trượt và phần vừa thay, ví dụ `npm test -- tests/unit/fishing.test.ts -t "cast"`. Với browser chạy từ thư mục riêng trong test-results theo [QA](QUALITY_ASSURANCE.md), chọn spec, project và `-g`, build lại nếu game đổi. Lưu log đầu, lý do, sửa và kết quả thử lại. Lần cuối chạy selector với diff đầy đủ. Không lặp lại cả bộ sau mỗi lần thử.
+5. Ghi tier, lý do, base, lệnh, build, worker, PASS mới và tái dùng, FAIL, bỏ qua, UNVERIFIED. `--plan` và `--list` chỉ kiểm lựa chọn. Lỗi dừng chuỗi với exit khác 0. Thiếu thiết bị hoặc bằng chứng vẫn phải báo.
 
-## Bốn mức
+## Mức tối thiểu
 
-| Mức | Khi dùng | Kiểm tra |
+| Mức | Phạm vi | Kiểm tra |
 |---|---|---|
-| T0 Static · `test:t0` | docs/, phases/, Markdown ở gốc, .gitignore, .editorconfig | Diff whitespace, văn bản mới, JSON, đích file trong link Markdown nội bộ đơn giản của tài liệu thay đổi. Đối chiếu thủ công anchor, AC, dependency, phạm vi và nguồn bị xóa. |
-| T1 Quick · `test:t1` | Sửa nhỏ một module ít rủi ro với `--task fix`, hoặc chỉ đổi test | T0 và unit trực tiếp theo module, import trực tiếp ở tests/unit và tệp test đã đổi. Khi đổi UI, render, audio hoặc spec browser, build và chạy spec liên quan. |
-| T2 Targeted Regression · `test:t2` | Mặc định cho mã game, sub-phase, hạ tầng selector hoặc sửa nhiều module | T0, test bộ chọn, typecheck, lint, toàn bộ Vitest, build một lần rồi Chromium theo module và luồng phụ thuộc. Luôn có loading, FISH-05, SAVE-01 và unit save, fishing, loop, farm, farm-session. |
-| T3 Full Regression · `test:t3` | Đóng phase **chính**, milestone quan trọng, release, kiến trúc rủi ro cao, đường dẫn chưa ánh xạ | Các bước T2 với Playwright không lọc thêm, tất cả project cấu hình. Vẫn cần phép đo, stress, máy thật, playtest và duyệt thủ công theo phase. |
+| T0 | Tài liệu, phase, .gitignore, .editorconfig | Whitespace, JSON, đường dẫn liên kết Markdown đơn giản. Soát thủ công anchor, AC, dependency và file xóa. |
+| T1 | Sửa nhỏ ít rủi ro, chỉ đổi test | T0, unit theo module và chuỗi import, suite sửa trực tiếp, build và browser khi chạm hành trình tương ứng. |
+| T2 | Mã game thông thường, module liên thông, hạ tầng, bước con, đóng phase/milestone | T0, test selector, typecheck, lint, unit và Chromium theo ảnh hưởng. Giữ unit save, farm-session, farm, loop, fishing cùng loading, SAVE-01 và FISH-05. Build production dùng chung. |
+| T3 | Chỉ bốn trường hợp dưới đây | Chạy mới toàn bộ Vitest, selector, static, typecheck, lint, build và mọi project Playwright theo cấu hình. Không thay phép đo, stress, máy thật hay playtest. |
 
-## Cách quyết định
+**Trước khi chạy Full Test phải báo người dùng lý do cụ thể.** CLI in `fullReasons` trong plan và in lại lý do trước thực thi. Chỉ dùng trong bốn trường hợp sau.
 
-Từ PA-04, scope `hands` bao gồm rig, lưới, chuyển động, dụng cụ cầm tay và các script chụp/đo. T2 chạy cả hành trình bàn tay, cảnh, camera, di chuyển, làm vườn và câu. Thay `Lake.tsx` vẫn lên T3. [Cách chụp riêng tư thế, xới và tưới](evidence/06A/PA-04/README.md).
+- Kiến trúc cốt lõi thay đổi với rủi ro cao, khai báo `--task architecture`. Đánh giá hợp đồng, migration, nhịp tick, vòng đời và nguy cơ mất dữ liệu.
+- Không khoanh được ảnh hưởng, dùng `--task unknown`. Đường dẫn chưa ánh xạ, dependency chưa phân tích, thay lockfile hoặc config build chưa rõ tác động cũng thuộc nhóm này.
+- Chuẩn bị phát hành chính thức, dùng `--task release` hoặc `npm run test:release`.
+- Người dùng yêu cầu Full Test, dùng `npm run test:t3`.
 
-Từ PB-01, scope `world` gồm [unit chọn đích](../tests/unit/target.test.ts) và [hành trình P09–P12](../tests/browser/target.spec.ts). Ở T2, thay đổi input, settings, camera, movement, scene, UI hoặc farm cũng kéo theo hành trình này. Giữ T3 cho Lake và FarmSession. [Hướng dẫn tái hiện và đo](evidence/06B/PB-01/README.md).
+Các alias `test:t0` đến `test:t3` đặt mức sàn. T1 khai báo fix. Tên phase, số file, việc dùng chung code hoặc milestone không tự kích hoạt T3. Không hạ tier khi có lỗi. `npm test`, `test:e2e` và `test:desktop` giữ phạm vi thủ công cũ, không dùng làm mặc định.
 
-Từ PB-02, T2 cho world, input, farm, inventory, hands, scene, audio và UI bổ sung [ca thu hoạch](../tests/browser/contact.spec.ts). [Unit PB-02](../tests/unit/contact.test.ts) kiểm replay, ngắt, mốc tay và xác nhận theo snapshot. [Hướng dẫn đo và quay riêng](evidence/06B/PB-02/README.md).
+## Phân tích tác động
 
-- [CLI](../scripts/test-changes.mjs) hợp nhất Git diff từ HEAD đến cây làm việc với staged, unstaged và file mới chưa bị ignore. NUL phân cách tên, giữ cả đường dẫn cũ và mới khi rename. Với task nhiều commit, đặt `--base` là ref trước task hoặc nhánh đích để dùng merge-base. Mặc định không đoán commit cuối là task hiện tại. Cây sạch cần scope, base thích hợp hoặc gate T3. Test chạy trên cây làm việc hiện tại, không phải bản sao index.
-- Codex lấy ý định từ đề bài. CLI không đọc hội thoại. `--task` nhận `auto`, `fix`, `sub-phase`, `phase` (đóng cha), `milestone`, `release`, `architecture`. Bốn giá trị cuối bắt buộc T3 dù diff nhỏ. Các alias T0–T3 đặt mức tối thiểu, T1 còn khai báo fix. `--scope` nhận nhiều tên cách nhau bằng dấu phẩy hoặc lặp cờ. Scope cộng vào diff. Sai tên phải sửa trước khi chạy.
-- [Bảng phụ thuộc](../scripts/test-strategy.mjs) ánh xạ module sang unit, spec trực tiếp, spec phụ thuộc và một số ca cụ thể. Scope hiện có gồm `animals`, `farm`, `fishing`, `inventory`, `camera`, `movement`, `input`, `world`, `settings`, `audio`, `scene`, `ui`, `loading`, `infra`, `save`, `clock`, `architecture`. Ví dụ thay đổi câu kéo theo kiểm túi, camera, di chuyển. Input kéo theo thao tác giữ, tưới, giao dịch và khóa câu. Đổi test mới vẫn chọn chính tệp đó. Phụ thuộc gián tiếp qua DOM, WebGL và IndexedDB phải duy trì trong bảng khi thêm luồng. Cập nhật [test bộ chọn](../scripts/test-strategy.test.mjs) và chạy `--list` để kiểm tên.
-- Save/world, loop, FarmSession, cấu hình game chung, entry, App và Lake nâng thẳng T3. Lockfile, thay package ngoài thêm lệnh `test:*`, config build và helper chung chưa ánh xạ cũng lên T3. Đổi hợp đồng, migration, timing hoặc kiến trúc trong file khác phải khai báo `--task architecture`. Không dùng số dòng để suy ra an toàn. Một thay đổi lan rộng có thể cần mọi spec Chromium.
-- Bộ chọn không phân tích ngữ nghĩa hay thay được review. Bất kỳ ca bắt buộc còn thiếu phải chạy bổ sung. Không nới timeout, bỏ ca cũ, lọc lỗi hay đánh đồng smoke với gate toàn phase. T3 gồm tất cả test Vitest và Playwright đã đăng ký cùng test bộ chọn. Script đo riêng trong tests/*.mjs chạy theo giao thức của phase, một số ghi vào evidence cũ nên không tự gọi.
+- [CLI](../scripts/test-changes.mjs) dùng merge-base của HEAD và ref, hoặc HEAD nếu không có ref. Hợp nhất diff tới cây hiện tại, staged, unstaged và file chưa track không bị ignore, giữ hai phía rename. Test trên cây làm việc. Kiểm tra scope từ đề bài ngay cả khi cây sạch.
+- [Đồ thị import](../scripts/test-impact.mjs) duyệt ngược các import tương đối TS/TSX trực tiếp và bắc cầu, kể cả barrel, fixture, vòng lặp và import động chuỗi cố định. [Bảng module](../scripts/test-strategy.mjs) bổ sung quan hệ qua DOM, WebGL, IndexedDB và hành trình. Tên scope gồm animals, farm, fishing, inventory, camera, movement, input, world, settings, audio, hands, scene, ui, loading, infra, save, clock, session, shell và architecture (rủi ro lõi cao). Lặp cờ hoặc phân cách bằng dấu phẩy để **cộng** vào diff.
+- Lake, App, entry và config chung theo shell. FarmSession theo session. Save và loop có bảng riêng. Có thể cần hết Chromium khi luồng dùng chung ảnh hưởng rộng. Các hành trình [PA-04](evidence/06A/PA-04/README.md), [PB-01](evidence/06B/PB-01/README.md) và [PB-02](evidence/06B/PB-02/README.md) giữ mapping bàn tay, chọn đích và lưu sau thu. Phụ thuộc runtime, alias, nội dung import tính động và quy tắc nghiệp vụ cần review thủ công.
+- Đặt unit dưới `tests/unit/**/*.test.ts`, browser dưới `tests/browser/**/*.spec.ts`. Không import suite từ suite, đặt helper và fixture riêng. Suite mới/đổi được chọn trực tiếp. Suite chưa đăng ký đi kèm thay đổi module game đến khi có mapping. Khi thêm luồng, cập nhật cả module, consumer, smoke và [kiểm thử selector](../scripts/test-strategy.test.mjs). Chạy `npm run test:strategy` và kiểm `--list`. Suite bị xóa hoặc không thu thập được phải điều tra. Khi thêm project, kiểm cả inventory T3 và điều kiện riêng của project.
 
-## Audit và workers tại edaffcb
+## Chạy, tái sử dụng và cách ly
 
-Trước thay đổi, Vitest chạy 172 ca trong 14 tệp, 4,00 s. Playwright có 56 ca Chromium trong 10 spec, Chrome và Edge mỗi bên 8 ca theo bộ lọc 1366x768 hoặc desktop movement. Vite preview phục vụ dist ở cổng 4173. Lựa chọn bằng tay dễ bỏ sót phụ thuộc, QA cũ yêu cầu lặp cả chuỗi trước và sau. Vì Vitest rẻ, T2 giữ toàn bộ unit để bắt hồi quy xuyên module. Playwright là phần chọn lọc.
+- [Runtime](../scripts/test-runtime.mjs) lưu PASS cục bộ tối đa 24 giờ trong `test-results/pass.json`. Khóa SHA-256 gồm mã nguồn, public, cấu hình, lockfile, môi trường, Node, máy, script, helper, nội dung suite và với browser có thêm dist, Chromium, workers và ID ca. Luôn kiểm tĩnh và thu thập lại danh sách khi có browser. Không tính mã phiên, mã lệnh Codex và biến điều phối npm vào khóa. Build cần khớp đầu vào và hash dist. Chỉ dùng lại khi thư mục gốc còn tồn tại. Vô hiệu hóa kết quả trước khi thử lại. Chỉ ghi PASS mới nếu đầu vào và dist vẫn khớp lúc kết thúc. Lỗi ở một ca Playwright vẫn làm lệnh thất bại. Chỉ tái dùng các ca độc lập qua đúng một lần và có kết quả rõ. CI, T3 hoặc `--fresh` chạy mới. Dùng `--fresh` khi đổi driver, thiết bị, cài đặt ngoài lockfile, cần tái hiện lỗi, thu bằng chứng mới hay đo trước/sau. Không nhập log T3 cũ vào cache.
+- Playwright tái dùng browser trong worker, mỗi ca một context và trang riêng. Các file độc lập có thể chạy song song, các ca trong file chạy tuần tự. Dùng bản sao fixture đã xác thực. Dùng `test.info().outputPath()` cho artifact mới. Tách cwd theo lượt, project và nhóm trong `test-results/run-*`. Không bật biến ghi evidence cũ. Dùng dist và preview 4173 độc quyền, không sửa đầu vào trong lúc chạy. Nếu bị dừng cưỡng bức, kiểm PID và tiến trình con trước khi gỡ khóa `test-results/runner.lock` bị bỏ lại.
+- Gắn `{ tag: '@performance' }` hoặc dùng `*.perf.spec.ts` cho phép đo. Chạy sau các ca chức năng, một worker. G05, chicken care và garden overview cũ cũng chạy riêng. Các script đo thủ công tests/*.mjs vẫn theo giao thức phase, không chạy đồng thời với suite. Không tự chạy script ghi đè bằng chứng.
+- Mặc định tối đa 2 worker chức năng khi ≥8 luồng, ≥12 GiB RAM và ≥1,5 GiB trống, còn lại 1. Dùng `--workers 1` khi tái hiện hoặc GPU bận. Cấu hình thô giữ 1. Không tự retry hoặc nới timeout. [Reporter](../scripts/test-reporter.mjs) báo bắt đầu, ca đang chạy mỗi 15 giây, thời gian, ba ca chậm nhất và cases.json theo nhóm. Báo thời gian mỗi bước sau mỗi 30 giây. Giữ timeout từng ca của Playwright. Giới hạn ngoài cho mỗi bước công cụ là 5 phút, cho mỗi nhóm browser là 2 phút khởi động cộng 7 phút mỗi ca. Discovery thiếu ca, skip, lỗi hoặc kết quả không khớp chặn PASS.
 
-[Config](../playwright.config.ts) giữ 1 worker, timeout 60 s, expect 10 s và bộ lọc desktop. Không bật retry. Cấm test.only. CLI tạo test-results/run-* riêng cho cả ảnh theo cwd và artifacts, chặn biến ghi bằng chứng lịch sử. T3 chạy tuần tự, một số ảnh phụ do spec tự đặt tên vẫn có thể trùng giữa project trong cùng lượt. Lưu riêng theo project khi cần ảnh làm bằng chứng.
+## Benchmark ngày 16/12/2026
+
+Windows, Core i5-1135G7, 8 luồng, 15,70 GiB, Chromium 160.0.8195.19. [T3 PB-02](evidence/06B/PB-02/t3.txt) tại `0fc56e1`, Lake-DzMYcON5, 240 unit trong 5,37 giây và 81 ca Playwright trong 21,3 phút. Lâu nhất là live farm 4× khoảng 114 giây, gate/nap 90 giây và chăm gà 60–66 giây. Giữ nhịp mô phỏng, cửa sổ đo và kiểm tra bất biến.
+
+Cùng build và bộ lọc Chromium ở bảng lịch sử dưới đây, thứ tự 1–2–2–1 worker. Cả bốn lượt qua 4/4. Lần lượt 31,0 / 24,8 / 23,1 / 31,5 giây. Trung bình 31,25 → 23,95 giây, giảm 23,4% trên mẫu này. Đây là số đo nhóm chức năng, không suy ra tốc độ T3 hoặc FPS game. Xem [hồ sơ thực thi](PROGRESS.md) để phân biệt kiểm mới và cache.
+
+## Lịch sử tại edaffcb, đã được D71 cập nhật
+
+Tại edaffcb, Vitest chạy 172 ca trong 14 tệp, 4,00 s. Playwright có 56 ca Chromium trong 10 spec, Chrome và Edge mỗi bên 8 ca theo bộ lọc 1366x768 hoặc desktop movement. Vite preview phục vụ dist ở cổng 4173. Lựa chọn bằng tay dễ bỏ sót phụ thuộc, QA cũ yêu cầu lặp cả chuỗi trước và sau.
 
 Thử trên Windows, 8 luồng logic, RAM khoảng 16 GB, Intel Iris Xe, Chromium headless 160.0.8195.19, Lake-DsCKoUVp. Cùng build và bộ lọc `--project=chromium -g "spawn waits|1366x768 .*renders WebGL2|PA-03 desktop movement tap|desktop .*PA-02"`, thư mục riêng mỗi lượt.
 
@@ -61,4 +67,4 @@ Thử trên Windows, 8 luồng logic, RAM khoảng 16 GB, Intel Iris Xe, Chromiu
 | 3 | 2 | 4/4 | 23,4 s |
 | 4 | 1 | 4/4 | 31,3 s |
 
-Hai lượt mỗi cấu hình chưa tách cache nóng, tải GPU hay độ ổn định dài hạn. Có thể dùng `--workers 2` ở T1/T2 Chromium với spec độc lập. Dùng 1 cho đo FPS/latency, kiểm timeout, tái hiện lỗi và T3. Không chạy đồng thời hai CLI dùng chung dist và cổng preview. Không suy ra cải thiện hiệu năng game từ thời gian chạy test.
+Hai lượt mỗi cấu hình chưa tách cache nóng, tải GPU hay độ ổn định dài hạn.

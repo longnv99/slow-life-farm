@@ -17,11 +17,16 @@ export const modules = {
   ui:        [2, '', 'scene', 'controls inventory farm fishing animals depth camera movement target contact'],
   loading:   [2, '', 'loading', 'scene animals inventory'],
   infra:     [2, '', 'loading', 'movement'],
-  save:      [3], clock: [3], architecture: [3],
+  save:      [2, 'save farm-session inventory', 'inventory', 'farm animals depth fishing contact controls'],
+  clock:     [2, 'loop farm-session movement', 'movement', 'farm animals depth fishing controls camera contact'],
+  session:   [2, 'farm-session contact', 'farm inventory', 'animals depth fishing contact target hands controls'],
+  shell:     [2, 'input controls camera', 'scene loading', 'controls camera inventory movement target contact hands farm fishing animals depth'],
+  architecture: [3],
 }
 
 const rules = [
-  [/^src\/(config\.ts|main\.tsx|farm\/session\.ts|render\/Lake\.tsx|ui\/App\.tsx)$/, 'architecture'],
+  [/^src\/(config\.ts|main\.tsx|render\/Lake\.tsx|ui\/App\.tsx)$/, 'shell'],
+  [/^src\/farm\/session\.ts$/, 'session'],
   [/^src\/persistence\/(save|world)\.ts$/, 'save'],
   [/^src\/core\/loop\.ts$/, 'clock'],
   [/^src\/persistence\/settings\.ts$/, 'settings'],
@@ -42,10 +47,10 @@ const rules = [
   [/^tests\/(hands|garden-actions|hand-cost)\.mjs$/, 'hands'],
   [/^tests\/controls\.mjs$/, 'input'],
   [/^tests\/(loading(-profile)?|capture)\.mjs$/, 'loading'],
-  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test)\.mjs)$/, 'infra'],
+  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter)\.mjs)$/, 'infra'],
 ]
 
-const tasks = { auto: 0, fix: 1, 'sub-phase': 2, phase: 3, milestone: 3, release: 3, architecture: 3 }
+const tasks = { auto: 0, fix: 1, 'sub-phase': 2, phase: 2, milestone: 2, release: 3, architecture: 3, unknown: 3 }
 const words = value => value.split(' ').filter(Boolean)
 const sorted = set => [...set].sort()
 
@@ -61,39 +66,51 @@ const probes = [
 
 export function browserFilter({ browser, smoke }) {
   if (browser === 'all') return []
-  const patterns = browser.map(path => path.split('/').pop().replaceAll('.', '\\.') + ' ')
-  for (const [spec, title] of smoke) patterns.push(spec + '\\.spec\\.ts .*' + title)
-  return ['--grep', '(^|[ /\\\\])(' + patterns.join('|') + ')']
+  const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('/', '[/\\\\]')
+  const patterns = browser.map(path => escape(path.slice('tests/browser/'.length)) + ' ')
+  for (const [spec, title] of smoke) patterns.push(escape(spec + '.spec.ts') + ' .*' + escape(title))
+  return ['--grep', '(^| )(' + patterns.join('|') + ')']
 }
 
-export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', packageRisk = true }) {
+export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', packageRisk = true,
+  related = [], helpers = [], catalog = [] }) {
   if (!Object.hasOwn(tasks, task) || !/^T[0-3]$/.test(tier)) throw Error('Invalid --task or --tier')
   let level = Math.max(tasks[task], Number(tier[1]))
   const reasons = ['task=' + task + ', minimum=' + tier]
+  const fullReasons = []
+  if (tier === 'T3') fullReasons.push('explicit full regression request')
+  if (task === 'release') fullReasons.push('official release preparation')
+  if (task === 'architecture') fullReasons.push('high-risk core architecture change')
+  if (task === 'unknown') fullReasons.push('impact cannot be bounded')
   const affected = new Set()
   const unit = new Set()
   const browser = new Set()
   const add = (name, source) => {
     if (!Object.hasOwn(modules, name)) throw Error('Unknown --scope: ' + name)
     affected.add(name)
+    if (name === 'architecture') fullReasons.push('high-risk core architecture change')
     level = Math.max(level, modules[name][0], task === 'fix' ? 1 : 2)
     reasons.push(source + ' -> ' + name)
   }
   for (const name of scope) add(name, 'scope')
   for (const file of files) {
     if (/^(docs\/|phases\/|[^/]+\.md$|\.gitignore$|\.editorconfig$)/.test(file)) continue
-    const test = /^tests\/(unit\/[\w-]+\.test|browser\/[\w-]+\.spec)\.ts$/.exec(file)
-    if (test) {
+    if (/^tests\/(unit\/.+\.test|browser\/.+\.(spec|test))\.ts$/.test(file)) {
       level = Math.max(level, 1)
       const target = file.startsWith('tests/unit/') ? unit : browser
       target.add(file)
       reasons.push(file + ' -> direct')
       continue
     }
+    if (helpers.includes(file)) {
+      level = Math.max(level, 2)
+      reasons.push(file + ' -> importing suites')
+      continue
+    }
     const name = rules.find(([pattern]) => pattern.test(file))?.[1]
     if (!name || (file === 'package.json' && packageRisk)) {
       level = 3
-      reasons.push(file + ' -> shared or unmapped, T3')
+      fullReasons.push('unbounded impact: ' + file)
       continue
     }
     add(name, file)
@@ -106,7 +123,12 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
     level = 2
     reasons.push('Multiple modules -> T2')
   }
-  if (level === 3) return { tier: 'T3', reasons, unit: 'all', browser: 'all', projects: ['chromium', 'chrome', 'edge'] }
+  if (level === 3) return { tier: 'T3', reasons, fullReasons, unit: 'all', browser: 'all', projects: ['chromium', 'chrome', 'edge'] }
+  for (const file of related) {
+    const target = file.startsWith('tests/unit/') ? unit : browser
+    if (!target.has(file)) reasons.push('import chain -> ' + file)
+    target.add(file)
+  }
   if (level > 0 && !affected.size && !unit.size && !browser.size) {
     throw Error('No target. Supply --scope or --base for this task.')
   }
@@ -117,14 +139,31 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       for (const spec of words(direct + ' ' + dependent)) browser.add('tests/browser/' + spec + '.spec.ts')
     }
   }
-  if (level === 2) browser.add('tests/browser/loading.spec.ts')
+  if (level === 2) {
+    for (const name of ['save', 'farm-session', 'farm', 'loop', 'fishing']) unit.add('tests/unit/' + name + '.test.ts')
+    browser.add('tests/browser/loading.spec.ts')
+  }
+  // DOM-only suites cannot be inferred from imports. Keep new suites in scope
+  // until their domain is registered, including nested suites.
+  if ([...affected].some(name => name !== 'infra')) {
+    for (const [kind, target, index, suffix] of [['unit', unit, 1, '.test.ts'], ['browser', browser, 2, '.spec.ts']]) {
+      const registered = new Set(Object.values(modules).flatMap(row => words(row[index] ?? ''))
+        .map(name => 'tests/' + kind + '/' + name + suffix))
+      for (const path of catalog) {
+        if (path.startsWith('tests/' + kind + '/') && !registered.has(path)) {
+          reasons.push('unregistered suite -> ' + path)
+          target.add(path)
+        }
+      }
+    }
+  }
   const smoke = level === 2 ? probes
     .filter(([spec, , consumers]) => !browser.has('tests/browser/' + spec + '.spec.ts') &&
       (!consumers || consumers.some(name => affected.has(name))))
     .map(([spec, title]) => [spec, title]) : []
   return {
     tier: 'T' + level, reasons, smoke,
-    unit: level === 2 ? 'all' : sorted(unit),
+    unit: sorted(unit),
     browser: sorted(browser), projects: browser.size ? ['chromium'] : [],
   }
 }

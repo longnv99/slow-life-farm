@@ -1,11 +1,14 @@
-import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { browserFilter, selectTests } from './test-strategy.mjs'
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 16 * 1024 ** 2 })
+import { impact } from './test-impact.mjs'
+import { browserKey, description, digest, distHash, exclusive, fingerprint, json, receipts, run, verifyCases, workers } from './test-runtime.mjs'
+
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 ** 2 })
 const read = path => readFileSync(path, 'utf8')
 const names = (...args) => git(...args).split('\0').filter(Boolean)
 const require = createRequire(import.meta.url)
@@ -31,23 +34,7 @@ function changes(ref) {
     ...names(...diff, '--'), ...untracked,
   ])].sort()
   const packageRisk = files.includes('package.json') && packageChanged(base)
-  return { base, files, untracked, packageRisk }
-}
-
-// Pick up direct imports even when the suite lives under another domain name.
-function addDirectImports(plan, files) {
-  const changed = new Set(files.filter(f => f.startsWith('src/')).map(f => resolve(f).replace(/\.tsx?$/, '')))
-  if (plan.tier !== 'T1' || !changed.size) return
-  const { preProcessFile } = require('typescript')
-  for (const name of readdirSync('tests/unit')) {
-    const path = 'tests/unit/' + name
-    if (!name.endsWith('.test.ts') || plan.unit.includes(path)) continue
-    const { importedFiles } = preProcessFile(read(path))
-    if (importedFiles.some(item => changed.has(resolve(dirname(path), item.fileName).replace(/\.tsx?$/, '')))) {
-      plan.unit.push(path)
-      plan.reasons.push('direct import -> ' + path)
-    }
-  }
+  return { base, files, untracked, packageRisk, ...impact(files) }
 }
 
 function checkStatic({ base, files, untracked }) {
@@ -68,87 +55,173 @@ function checkStatic({ base, files, untracked }) {
   console.log('Static checks passed.')
 }
 
-function run(args, cwd = process.cwd()) {
-  console.log('> node', ...args)
-  const result = spawnSync(process.execPath, args, { cwd, stdio: 'inherit' })
-  if (result.error) throw result.error
-  if (result.status !== 0) {
-    process.exitCode = result.status ?? 1
-    throw Error('Failed: ' + (result.signal ?? result.status))
+async function browserRuns(plan, options, cwd, workerCount, cache, key) {
+  for (const name of ['FISH_EVIDENCE', 'DEPTH_EVIDENCE', 'INVENTORY_EVIDENCE']) {
+    if (process.env[name]) throw Error('Unset ' + name + ' to protect historical evidence.')
   }
+  const reporter = resolve('scripts/test-reporter.mjs')
+  const args = [require.resolve('@playwright/test/cli'), 'test', '--config', resolve('playwright.config.ts')]
+  const full = plan.tier === 'T3'
+  await run([...args, '--reporter=list,' + reporter, '--list',
+    ...(full ? [] : ['--project=chromium']), ...browserFilter(plan)], cwd)
+  const { cases } = json(resolve(cwd, 'cases.json'))
+  if (!cases.length) throw Error('No browser cases collected')
+  for (const file of full ? [] : plan.browser) {
+    if (!cases.some(t => 'tests/browser/' + t.file === file)) throw Error('Not collected: ' + file)
+  }
+  for (const [spec, title] of plan.smoke ?? []) {
+    if (!cases.some(t => t.file === spec + '.spec.ts' && t.titles.join(' ').includes(title))) {
+      throw Error('Missing smoke: ' + title)
+    }
+  }
+  for (const name of plan.projects) {
+    if (!cases.some(t => t.project === name)) throw Error('Missing project: ' + name)
+  }
+  console.log('Selected:', cases.length, 'including', cases.filter(exclusive).length, 'exclusive')
+  if (options.list) return
+  const keys = new Map(cases.map(t => [t.id, digest(['tests/browser/' + t.file], key)]))
+  const pending = new Set(cases.flatMap(t => cache.pending([t.id], keys.get(t.id))))
+  for (const project of new Set(cases.map(t => t.project))) {
+    for (const isolated of [false, true]) {
+      const group = cases.filter(t => t.project === project && pending.has(t.id) && exclusive(t) === isolated)
+      if (!group.length) continue
+      const folder = resolve(cwd, project + (isolated ? '-exclusive' : '-functional'))
+      mkdirSync(folder)
+      const list = resolve(folder, 'selected.txt')
+      writeFileSync(list, group.map(description).join('\n'))
+      const count = isolated ? 1 : Math.min(workerCount, group.length)
+      console.log(folder, group.length, 'tests, workers:', count)
+      const output = resolve(folder, 'cases.json')
+      const save = t => cache.passed([t.id], keys.get(t.id))
+      try {
+        await run([...args, '--output', resolve(folder, 'artifacts'), '--reporter=list,' + reporter,
+          '--workers=' + count, '--test-list', list], folder, 120000 + group.length * 420000)
+      } catch (error) {
+        // Preserve independent passes only for a reported case failure. Never
+        // convert a runner error, timeout, skip or partial group to success.
+        if (existsSync(output)) {
+          const { finished, status } = json(output)
+          if (status === 'failed' && finished.some(t => ['failed', 'timedOut'].includes(t.status))) {
+            for (const item of group) {
+              const results = finished.filter(t => t.id === item.id)
+              if (results.length === 1 && results[0].status === 'passed') save(item)
+            }
+          }
+        }
+        throw error
+      }
+      const report = json(output)
+      verifyCases(group, report)
+      group.forEach(save)
+      for (const t of report.finished.sort((a, b) => b.duration - a.duration).slice(0, 3)) {
+        console.log('[slowest]', t.duration + 'ms', description(group.find(item => item.id === t.id)))
+      }
+    }
+  }
+  console.log('Playwright PASS:', pending.size, 'executed,', cases.length - pending.size, 'reused')
 }
 
-function execute(plan, options, diff) {
+async function execute(plan, options, diff) {
   const full = plan.tier === 'T3'
   const regression = full || plan.tier === 'T2'
-  const workers = options.workers ?? '1'
-  if (!['1', '2'].includes(workers) || (workers === '2' && (full || !plan.projects.length))) {
-    throw Error('Use --workers 2 only with targeted Chromium.')
-  }
+  const count = options.workers ?? String(workers())
+  if (!['1', '2'].includes(count)) throw Error('Use --workers 1 or 2')
   const specs = full ? [] : plan.browser
-  const units = plan.unit === 'all' ? [] : plan.unit
+  const units = full ? [] : plan.unit
   const build = plan.projects.length > 0
   const steps = ['static']
   if (regression) steps.push('test:strategy', 'typecheck', 'lint')
   if (plan.unit.length) steps.push('vitest')
   if (build) steps.push('build', 'playwright')
-  console.log(JSON.stringify({ ...plan, base: diff.base, files: diff.files, steps, workers }, null, 2))
+  const fresh = full || !!options.fresh || !!process.env.CI
+  console.log(JSON.stringify({ ...plan, base: diff.base, files: diff.files, steps, fresh,
+    workers: { functional: Number(count), exclusive: 1 } }, null, 2))
   if (options.plan) return
-  for (const file of [...specs, ...units]) {
+  const changedSuites = diff.files.filter(f => /^tests\/.+\.(test|spec)\.ts$/.test(f))
+  for (const file of [...changedSuites, ...specs, ...units]) {
     if (!existsSync(file)) throw Error('Missing suite: ' + file + '. Review mappings and removed tests.')
   }
+  if (full && !options.list) console.log('FULL TEST —', plan.fullReasons.join(' / '))
   if (!options.list) {
     if (!diff.files.length && plan.tier === 'T0') throw Error('Empty diff. Supply --base or --scope.')
     checkStatic(diff)
-    const npm = (...args) => run([process.env.npm_execpath, 'run', ...args])
-    if (regression) {
-      npm('test:strategy')
-      npm('typecheck')
-      npm('lint')
-    }
-    if (plan.unit.length) npm('test', '--', ...units)
-    if (build) npm('build')
   }
-  if (!build) {
-    if (options.list) throw Error('No browser tests in this plan')
-    return
-  }
-  for (const key of ['FISH_EVIDENCE', 'DEPTH_EVIDENCE', 'INVENTORY_EVIDENCE']) {
-    if (process.env[key]) throw Error('Unset ' + key + ' to protect historical evidence.')
-  }
+  if (plan.tier === 'T0' && !options.list) return
   mkdirSync('test-results', { recursive: true })
   const cwd = mkdtempSync(resolve('test-results/run-'))
-  console.log('Playwright output:', cwd)
-  // The specs also write screenshots relative to cwd, independently of --output.
-  const args = [require.resolve('@playwright/test/cli'), 'test', '--config', resolve('playwright.config.ts'),
-    '--output', resolve(cwd, 'artifacts'), '--reporter=list', '--workers=' + workers,
-    ...(full ? [] : ['--project=chromium']), ...browserFilter(plan)]
-  if (!full || options.list) {
-    const list = execFileSync(process.execPath, [...args, '--list'], { cwd, encoding: 'utf8' })
-    if (options.list) console.log(list)
-    const lines = list.split('\n')
-    for (const [spec, title] of [...specs.map(path => [path.split('/').pop(), '']),
-      ...(plan.smoke ?? []).map(([name, title]) => [name + '.spec.ts', title])]) {
-      if (!lines.some(line => line.includes(spec + ':') && line.includes(title))) {
-        throw Error('Playwright did not collect ' + spec + ' ' + title)
+  console.log('Test output:', cwd)
+  if (options.list) {
+    if (!build) throw Error('No browser tests in this plan')
+    return browserRuns(plan, options, cwd)
+  }
+
+  const lock = 'test-results/runner.lock'
+  writeFileSync(lock, String(process.pid), { flag: 'wx' })
+  let cache, hash, expectedDist
+  let changed
+  try {
+    hash = fingerprint()
+    cache = receipts('test-results/pass.json', fresh, cwd)
+    const npm = (...args) => run([process.env.npm_execpath, 'run', ...args])
+    if (regression) {
+      for (const step of ['test:strategy', 'typecheck', 'lint']) {
+        if (cache.pending([step], hash.tests).length) {
+          await npm(step)
+          cache.passed([step], hash.tests)
+        }
       }
     }
+    if (plan.unit.length) {
+      const selected = full ? diff.catalog.filter(path => path.startsWith('tests/unit/')) : units
+      const pending = selected.filter(path => cache.pending([path], digest([path], hash.shared)).length)
+      if (pending.length || full) {
+        const out = resolve(cwd, 'vitest.json')
+        await npm('test', '--', ...(full ? [] : pending), '--allowOnly=false', '--reporter=default', '--reporter=json', '--outputFile=' + out)
+        const report = json(out)
+        if (!report.success || report.numPassedTests !== report.numTotalTests ||
+          !pending.every(path => report.testResults.some(t => resolve(t.name) === resolve(path) && t.assertionResults.length))) {
+          throw Error('Missing, skipped or unsuccessful Vitest cases. Inspect ' + out)
+        }
+        for (const path of pending) cache.passed([path], digest([path], hash.shared))
+      }
+    }
+    if (build) {
+      let dist = distHash()
+      if (cache.pending(['build'], hash.build + dist).length) {
+        await npm('build')
+        dist = distHash()
+        if (!dist) throw Error('Missing dist/index.html')
+        cache.passed(['build'], hash.build + dist)
+      }
+      expectedDist = dist
+      const key = browserKey(require('@playwright/test').chromium, hash.shared + dist, count)
+      await browserRuns(plan, options, cwd, Number(count), cache, key)
+    }
+  } finally {
+    try {
+      changed = (expectedDist && distHash() !== expectedDist) || (hash && hash.tests !== fingerprint().tests)
+      if (!changed) cache?.commit()
+    } finally {
+      unlinkSync(lock)
+    }
   }
-  if (!options.list) run(args, cwd)
+  if (changed) throw Error('Inputs or dist changed during the run. Recompute the plan.')
 }
 
 try {
   const string = { type: 'string' }
   const flag = { type: 'boolean' }
   const { values } = parseArgs({ options: {
-    plan: flag, list: flag, base: string, tier: string, task: string, workers: string,
+    fresh: flag, plan: flag, list: flag, base: string, tier: string, task: string, workers: string,
     scope: { type: 'string', multiple: true },
   } })
+  if (['phase', 'milestone'].includes(values.task) && !values.base) {
+    throw Error('Closing a phase or milestone requires --base <commit before the first step>.')
+  }
   const diff = changes(values.base)
   const scope = values.scope?.flatMap(value => value.split(','))
   const plan = selectTests({ ...diff, task: values.task, tier: values.tier, scope })
-  addDirectImports(plan, diff.files)
-  execute(plan, values, diff)
+  await execute(plan, values, diff)
 } catch (error) {
   console.error(error.message)
   process.exitCode ||= 1

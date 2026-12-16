@@ -136,3 +136,9 @@ Ngày 16/12/2026, chủ dự án mở rộng D67 đến [PB-02](../phases/06b-in
 Áp dụng [World Interaction](WORLD_INTERACTION.md) và D40. Lệnh tức thời giữ tick áp dụng cũ. Tay và âm đọc thời gian chơi, cùng mốc lưỡi cuốc hoặc đầu vòi. Lệnh thu có thời lượng chỉ gọi domain khi đủ thời gian giữ hợp lệ trên đúng ID và lứa. Nếu đã mất giữ tại tick kiểm ngưỡng, hủy trước khi tính thêm thời gian. Sau khi áp dụng, đổi công cụ chỉ dừng trình diễn.
 
 Mỗi lần nhấn có số thứ tự. Một lượt tưới liên tục có thể phát sinh nhiều lần áp dụng, mỗi lần có ID riêng và phải qua cooldown của ô. Từng snapshot mang theo nhóm phản hồi tương ứng trong bộ nhớ. Chỉ đưa nông sản vào giỏ trình diễn khi ghi thành công. Tạm dừng, bỏ clip, phát lại phản hồi hay haptic không thể tạo giao dịch. Không đổi world v5, FSM câu, khóa giao dịch hoặc quy tắc hoàn tác khi lỗi.
+
+### D71 · Chọn kiểm thử theo tác động trên toàn dự án
+
+Ngày 16/12/2026, theo yêu cầu chủ dự án, [chiến lược mới](TEST_STRATEGY.md) thay quy định chọn test và workers ở D58–59 cùng yêu cầu T3 do đóng 06A ở D67. Mọi bước hiện tại và tương lai dùng rủi ro, diff tích lũy và phụ thuộc, tái dùng PASS còn hiệu lực. Đóng phase/milestone cần base trước bước đầu. Chỉ T3 khi kiến trúc lõi rủi ro cao, tác động không xác định đủ, chuẩn bị phát hành chính thức hoặc người dùng yêu cầu. Báo trước lý do. Giữ nguyên AC, ID, test, giới hạn đo, playtest và máy thật.
+
+Chạy tối đa hai worker chức năng theo tài nguyên và benchmark. Tách ca đo một worker, giữ timeout, không tự retry. Dữ liệu mỗi ca độc lập. Chỉ cache cục bộ, kiểm tra đầu vào, dist và báo cáo. Không dùng PASS cũ để đóng lỗi thiếu bằng chứng. Không thay dependency gameplay hoặc mở PB-03.
