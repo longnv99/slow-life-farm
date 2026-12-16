@@ -69,8 +69,13 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
       } else {
         if (drag) return
         const pour = event.pointerType === 'mouse' && (input.canPour || input.rod)
-        if (pour) input.hold(event.pointerId, true)
-        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0, pour, aimId: input.aimId }
+        const id = event.pointerId
+        if (pour) input.hold(id, true, () => {
+          if (area.hasPointerCapture(id)) return true
+          if (drag?.id === id) drag = undefined
+          return false
+        })
+        drag = { id, x: event.clientX, y: event.clientY, distance: 0, pour, aimId: input.aimId }
       }
       area.setPointerCapture(event.pointerId)
     },

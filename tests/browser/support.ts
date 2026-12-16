@@ -152,13 +152,25 @@ export function trackScene(page: Page) {
     const get = proto.getUniformLocation
     const matrix = proto.uniformMatrix4fv
     const views = new WeakSet<WebGLUniformLocation>()
+    // The lake reflection also uploads viewMatrix, with a mirrored eye.
+    // Track the draw target without a synchronous GPU read on each upload.
+    const bind = proto.bindFramebuffer
+    const offscreen = new WeakSet<WebGL2RenderingContext>()
+    proto.bindFramebuffer = function (target, buffer) {
+      bind.call(this, target, buffer)
+      if (target === this.READ_FRAMEBUFFER) return
+      if (buffer) offscreen.add(this)
+      else offscreen.delete(this)
+    }
     proto.getUniformLocation = function (program, name) {
       const loc = get.call(this, program, name)
       if (loc && name === 'viewMatrix') views.add(loc)
       return loc
     }
     proto.uniformMatrix4fv = function (...args) {
-      if (args[0] && views.has(args[0])) Object.assign(window, { view: Array.from(args[2]) })
+      if (args[0] && views.has(args[0]) && !offscreen.has(this)) {
+        Object.assign(window, { view: Array.from(args[2]) })
+      }
       return matrix.apply(this, args)
     }
   })

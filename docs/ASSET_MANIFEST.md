@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 06B · PB-02 · 16/12/2026
+
+Dùng lại tay và dụng cụ PA-04, đất và giọt nước procedural, giỏ 8 chỗ cùng Web Audio nội bộ. Thay mốc kích hoạt và thời điểm hiển thị, không thêm model, mẫu âm, texture hoặc thư viện. Rung tùy hỗ trợ, tắt trong Giảm rung. [Ảnh, clip và log cục bộ](evidence/06B/PB-02/README.md) là bằng chứng QA của Slow Life. Chưa duyệt hình, âm hay độ rung trên máy đích.
+
 ## 06B · PB-01 · 16/12/2026
 
 | ID | Nguồn và quyền | Quy cách | Trạng thái |

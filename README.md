@@ -3,7 +3,7 @@ A little farm. A quiet lake. A slower life.
 
 **Development Kit 1.1** · [Bàn giao](PROJECT_HANDOVER.md) · [Audit 15 nhóm](docs/PROJECT_AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Nghiệm thu](docs/ACCEPTANCE.md) · [Tiến độ](docs/PROGRESS.md)
 
-Mốc hiện hành là alpha sau 06. Game chạy local-first trên WebGL2, không tài khoản, backend riêng hay cloud save. 06A còn kiểm chứng sau PA-04. Đã triển khai chọn đích PB-01 theo [D67](docs/DECISIONS.md). Phiên bản 1.1 là phiên bản tài liệu.
+Mốc hiện hành là alpha sau 06. Game chạy local-first trên WebGL2, không tài khoản, backend riêng hay cloud save. 06A còn kiểm chứng sau PA-04. Đã triển khai chọn đích PB-01 và phản hồi PB-02 theo [D67 và D69](docs/DECISIONS.md). Phiên bản 1.1 là phiên bản tài liệu.
 
 Game mô phỏng nông trại 3D góc nhìn thứ nhất trên web, khởi đầu greenfield với React, TypeScript, Vite, Three.js và R3F. Không yêu cầu mã nguồn hoặc dữ liệu Fishing Retreat.
 ## Chạy tại máy
@@ -19,6 +19,7 @@ Phase 01 mở bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, r�
 - Trong **Tạm dừng**, chỉnh độ nhạy và góc nhìn dọc 65–90° (mặc định 70°). Có thể bật mở rộng thêm tối đa 2° khi chạy. **Giảm rung** giữ nguyên góc mở khi chạy, tắt nhịp bước và độ lắc của camera, nhịp thở ở tay cầm cần, độ nảy khi đáp và rung khi cá cắn. Hỗ trợ câu hoạt động độc lập.
 - Viền vàng và nhãn cho biết vật sẽ nhận thao tác. Nếu tâm vừa lệch khỏi vật, game hỗ trợ ngắm trong 2° với chuột hoặc 4° khi chạm, vẫn trong tầm 2,5 m. Nhìn đi chỗ khác để đóng ghi chú trên biển.
 - **Tạm dừng → Gợi ý dụng cụ** mặc định tắt. Bật rồi chọn bàn tay, nhìn vào luống hoặc vật nuôi đã đến lượt thu. Khi thấy “Cầm cuốc”, nhấn tương tác để cầm cuốc, nhấn lần nữa để xới. Bỏ dụng cụ bằng X hoặc ×. Bạn vẫn tự chọn giống, xác nhận nhổ và mua bán.
+- Khi thu sữa hoặc len, giữ giỏ trên cùng con vật đến khi thanh tiến độ đầy. Nhả sớm hoặc nhìn đi để ngắt khi đang giữ. Nếu bật chế độ bật/tắt, nhấn lần nữa để dừng. Giỏ thêm rau sau khi lưu thành công.
 - Có thể bật/tắt đèn và xem thông tin. Từ 05 đã mở giao dịch tại quầy.
 
 ## Phase 02 · Làm vườn

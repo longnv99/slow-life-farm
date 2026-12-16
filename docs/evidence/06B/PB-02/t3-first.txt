@@ -1,0 +1,707 @@
+
+> slow-life-farm@0.0.1 test:changed
+> node scripts/test-changes.mjs --task sub-phase --scope world,hands
+
+npm.cmd : warning: in the working copy of 'PROJECT_HANDOVER.md', LF will be replaced by CRLF the next time Git touches
+it
+At line:13 char:1
++ npm.cmd run test:changed -- --task sub-phase --scope world,hands *> " ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ACCEPTANCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ANIMATION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ASSET_MANIFEST.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DECISIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/KNOWN_ISSUES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ROADMAP.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TECHNICAL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TEST_STRATEGY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'phases/06b-interaction.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.test.mjs', LF will be replaced by CRLF the next time Git
+touches it
+warning: in the working copy of 'src/audio/farm.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/farm/session.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/input/input.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/Lake.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/garden.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/handMotion.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hands.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hoeRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/wateringRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Garden.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Inventory.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/world/interaction.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PROJECT_HANDOVER.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ACCEPTANCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ANIMATION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ASSET_MANIFEST.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DECISIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/KNOWN_ISSUES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ROADMAP.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TECHNICAL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TEST_STRATEGY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'phases/06b-interaction.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.test.mjs', LF will be replaced by CRLF the next time Git
+touches it
+warning: in the working copy of 'src/audio/farm.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/farm/session.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/input/input.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/Lake.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/garden.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/handMotion.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hands.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hoeRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/wateringRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Garden.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Inventory.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/world/interaction.ts', LF will be replaced by CRLF the next time Git touches it
+{
+  "tier": "T3",
+  "reasons": [
+    "task=sub-phase, minimum=T0",
+    "scope -> world",
+    "scope -> hands",
+    "scripts/test-strategy.mjs -> infra",
+    "scripts/test-strategy.test.mjs -> infra",
+    "src/audio/farm.ts -> audio",
+    "src/farm/session.ts -> architecture",
+    "src/input/input.ts -> input",
+    "src/render/Lake.tsx -> architecture",
+    "src/render/contact.ts -> scene",
+    "src/render/garden.ts -> farm",
+    "src/render/handMotion.ts -> hands",
+    "src/render/hands.ts -> hands",
+    "src/render/hoeRig.ts -> hands",
+    "src/render/wateringRig.ts -> hands",
+    "src/ui/App.tsx -> architecture",
+    "src/ui/Garden.tsx -> farm",
+    "src/ui/Inventory.tsx -> inventory",
+    "src/world/contact.ts -> world",
+    "src/world/interaction.ts -> world",
+    "tests/browser/contact.spec.ts -> direct",
+    "tests/unit/contact.test.ts -> direct"
+  ],
+  "unit": "all",
+  "browser": "all",
+  "projects": [
+    "chromium",
+    "chrome",
+    "edge"
+  ],
+  "base": "HEAD",
+  "files": [
+    "PROJECT_HANDOVER.md",
+    "README.md",
+    "docs/ACCEPTANCE.md",
+    "docs/ANIMATION.md",
+    "docs/ASSET_MANIFEST.md",
+    "docs/DECISIONS.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/ROADMAP.md",
+    "docs/TECHNICAL.md",
+    "docs/TEST_STRATEGY.md",
+    "docs/evidence/06B/PB-02/README.md",
+    "docs/evidence/06B/PB-02/before/0.json",
+    "docs/evidence/06B/PB-02/before/1.json",
+    "docs/evidence/06B/PB-02/before/2.json",
+    "docs/evidence/06B/PB-02/before/3.json",
+    "docs/evidence/06B/PB-02/before/dock.png",
+    "docs/evidence/06B/PB-02/before/hoe.json",
+    "docs/evidence/06B/PB-02/before/hoe.webm",
+    "docs/evidence/06B/PB-02/before/movement.webm",
+    "docs/evidence/06B/PB-02/before/water.json",
+    "docs/evidence/06B/PB-02/before/water.webm",
+    "docs/evidence/06B/PB-02/capture.txt",
+    "docs/evidence/06B/PB-02/failed-final.webm",
+    "docs/evidence/06B/PB-02/failed-first.png",
+    "docs/evidence/06B/PB-02/failed.png",
+    "docs/evidence/06B/PB-02/failed.webm",
+    "docs/evidence/06B/PB-02/list.txt",
+    "docs/evidence/06B/PB-02/retry.txt",
+    "docs/evidence/06B/PB-02/rig.json",
+    "docs/evidence/06B/PB-02/rig.txt",
+    "docs/evidence/06B/PB-02/saved.png",
+    "docs/evidence/06B/PB-02/saved.webm",
+    "docs/evidence/06B/PB-02/t3-interrupted.txt",
+    "docs/evidence/06B/PB-02/unit-first.txt",
+    "docs/evidence/06B/PB-02/unit.txt",
+    "phases/06b-interaction.md",
+    "scripts/test-strategy.mjs",
+    "scripts/test-strategy.test.mjs",
+    "src/audio/farm.ts",
+    "src/farm/session.ts",
+    "src/input/input.ts",
+    "src/render/Lake.tsx",
+    "src/render/contact.ts",
+    "src/render/garden.ts",
+    "src/render/handMotion.ts",
+    "src/render/hands.ts",
+    "src/render/hoeRig.ts",
+    "src/render/wateringRig.ts",
+    "src/ui/App.tsx",
+    "src/ui/Garden.tsx",
+    "src/ui/Inventory.tsx",
+    "src/world/contact.ts",
+    "src/world/interaction.ts",
+    "tests/browser/contact.spec.ts",
+    "tests/unit/contact.test.ts"
+  ],
+  "steps": [
+    "static",
+    "test:strategy",
+    "typecheck",
+    "lint",
+    "vitest",
+    "build",
+    "playwright"
+  ],
+  "workers": "1"
+}
+warning: in the working copy of 'PROJECT_HANDOVER.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ACCEPTANCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ANIMATION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ASSET_MANIFEST.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DECISIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/KNOWN_ISSUES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ROADMAP.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TECHNICAL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TEST_STRATEGY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'phases/06b-interaction.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.test.mjs', LF will be replaced by CRLF the next time Git
+touches it
+warning: in the working copy of 'src/audio/farm.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/farm/session.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/input/input.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/Lake.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/garden.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/handMotion.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hands.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hoeRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/wateringRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Garden.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Inventory.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/world/interaction.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PROJECT_HANDOVER.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ACCEPTANCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ANIMATION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ASSET_MANIFEST.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DECISIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/KNOWN_ISSUES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ROADMAP.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TECHNICAL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TEST_STRATEGY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'phases/06b-interaction.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.test.mjs', LF will be replaced by CRLF the next time Git
+touches it
+warning: in the working copy of 'src/audio/farm.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/farm/session.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/input/input.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/Lake.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/garden.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/handMotion.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hands.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hoeRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/wateringRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Garden.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Inventory.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/world/interaction.ts', LF will be replaced by CRLF the next time Git touches it
+Static checks passed.
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run test:strategy
+
+> slow-life-farm@0.0.1 test:strategy
+> node --test scripts/test-strategy.test.mjs
+
+TAP version 13
+# Subtest: T0 only for static files, combined changes take the higher risk
+ok 1 - T0 only for static files, combined changes take the higher risk
+  ---
+  duration_ms: 3.7678
+  ...
+# Subtest: a local fix gets direct tests, view changes also require a browser
+ok 2 - a local fix gets direct tests, view changes also require a browser
+  ---
+  duration_ms: 3.9253
+  ...
+# Subtest: new, directly changed suites are kept, even outside the domain table
+ok 3 - new, directly changed suites are kept, even outside the domain table
+  ---
+  duration_ms: 0.3404
+  ...
+# Subtest: scope adds to the diff, deduplicates and selects downstream journeys
+ok 4 - scope adds to the diff, deduplicates and selects downstream journeys
+  ---
+  duration_ms: 0.3194
+  ...
+# Subtest: T2 covers farm clock via unit, pending save and fishing via smoke
+ok 5 - T2 covers farm clock via unit, pending save and fishing via smoke
+  ---
+  duration_ms: 1.0209
+  ...
+# Subtest: PB-01 targeting follows pose, input, settings, plots and visible focus
+ok 6 - PB-01 targeting follows pose, input, settings, plots and visible focus
+  ---
+  duration_ms: 0.9657
+  ...
+# Subtest: PB-02 contact tests follow the input, presentation and inventory paths
+ok 7 - PB-02 contact tests follow the input, presentation and inventory paths
+  ---
+  duration_ms: 0.5581
+  ...
+# Subtest: PA-04 rig changes exercise grip, farm actions and the existing rod
+ok 8 - PA-04 rig changes exercise grip, farm actions and the existing rod
+  ---
+  duration_ms: 1.4212
+  ...
+# Subtest: high-risk paths, unknown code and gates cannot be downgraded
+ok 9 - high-risk paths, unknown code and gates cannot be downgraded
+  ---
+  duration_ms: 0.8204
+  ...
+# Subtest: invalid intent or missing targets do not silently pass
+ok 10 - invalid intent or missing targets do not silently pass
+  ---
+  duration_ms: 1.0735
+  ...
+# Subtest: module suites and smoke titles still exist on disk
+ok 11 - module suites and smoke titles still exist on disk
+  ---
+  duration_ms: 13.2261
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 182.1321
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run typecheck
+
+> slow-life-farm@0.0.1 typecheck
+> tsc --noEmit
+
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run lint
+
+> slow-life-farm@0.0.1 lint
+> eslint . --max-warnings 0
+
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run test --
+
+> slow-life-farm@0.0.1 test
+> vitest run
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+
+ Test Files  17 passed (17)
+      Tests  239 passed (239)
+   Start at  10:52:22
+   Duration  7.02s (transform 3.76s, setup 0ms, import 8.24s, tests 17.06s, environment 8ms)
+
+> node C:\Users\longlit\AppData\Roaming\nvm\v22.14.0\node_modules\npm\bin\npm-cli.js run build
+
+> slow-life-farm@0.0.1 build
+> vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 93 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.55 kB │ gzip:   0.34 kB
+dist/assets/index-C_GJiYPv.css     16.19 kB │ gzip:   4.69 kB
+dist/assets/index-4eLAkqX7.js     332.14 kB │ gzip: 109.97 kB
+dist/assets/Lake-B0Hsh7QS.js    1,022.46 kB │ gzip: 284.35 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking:
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 503ms
+Playwright output: E:\Documents\my_project\slow-life-farm\test-results\run-KL4kA2
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\playwright.config.ts --output E:\Documents\my_project\slow-life-farm\test-results\run-KL4kA2\artifacts --reporter=list --workers=1
+[WebServer] (node:58580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 81 tests using 1 worker
+
+(node:5616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › ..\..\tests\browser\animals.spec.ts:13:3 › coop › garden migration, joystick, gate, nap and waking up (1.5m)
+160.0.8195.19 {
+  medianDraws: 48,
+  maxDraws: 57,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 598,
+  ms: 10016.199999999997,
+  fps: 59.880239520968516,
+  mean: 59.70328068528985,
+  longFrames100ms: 0,
+  maxFrameMs: 50,
+  p95: 16.799999999995634,
+  bytes: 397266
+}
+reload canvas attached 387
+reload held slow-life-farm:world 388
+reload first rendered frame 1608
+reload first read 37 37 176 2 [
+  [ 'Bơ', 0, 99.56666666666666, 99.76666666666667, 1, 1 ],
+  [ 'Mơ', 0, 99.46666666666667, 99.68333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.45, 99.65, 1, 1 ]
+]
+reload write current 3629
+reload commit 3631
+reload current 38 178 2
+  ok  2 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › desktop › chicken care, feed, water, pet and collect across reload (1.1m)
+160.0.8195.19 {
+  medianDraws: 57,
+  maxDraws: 60,
+  oscillators: 37,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 599,
+  ms: 10016.299999999996,
+  fps: 59.880239520968516,
+  mean: 59.80252188932043,
+  longFrames100ms: 0,
+  maxFrameMs: 50,
+  p95: 16.700000000004366,
+  bytes: 397266
+}
+reload canvas attached 129
+reload held slow-life-farm:world 134
+reload first read 37 37 176 2 [
+  [ 'Bơ', 0, 99.56666666666666, 99.76666666666667, 1, 1 ],
+  [ 'Mơ', 0, 99.46666666666667, 99.68333333333334, 0, 1 ],
+  [ 'Mè', 5, 99.45, 99.65, 1, 1 ]
+]
+reload first rendered frame 1361
+reload write current 3417
+reload commit 3418
+reload current 38 178 2
+  ok  3 [chromium] › ..\..\tests\browser\animals.spec.ts:71:5 › mobile › chicken care, feed, water, pet and collect across reload (1.1m)
+  ok  4 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › desktop › PA-02 camera rest, projection, motion controls and reload (10.8s)
+  ok  5 [chromium] › ..\..\tests\browser\camera.spec.ts:17:5 › touch › PA-02 camera rest, projection, motion controls and reload (5.5s)
+PB-02 { touch: false, revision: 5, reload: 5, count: 0 }
+  ok  6 [chromium] › ..\..\tests\browser\contact.spec.ts:11:3 › mouse › PB-02 harvest without audio or vibration, transaction outcome and reload (16.6s)
+PB-02 { touch: true, revision: 6, reload: 6, count: 2 }
+  ok  7 [chromium] › ..\..\tests\browser\contact.spec.ts:11:3 › touch › PB-02 harvest without audio or vibration, transaction outcome and reload (14.1s)
+  ok  8 [chromium] › ..\..\tests\browser\controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look (4.4s)
+  ok  9 [chromium] › ..\..\tests\browser\controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload (8.2s)
+  ok 10 [chromium] › ..\..\tests\browser\controls.spec.ts:117:3 › PA-03 hybrid › toggle watering starts once and stops without another use (13.1s)
+  ok 11 [chromium] › ..\..\tests\browser\controls.spec.ts:151:3 › PA-03 hybrid › run, stick, swipe, independent capture loss, swap, jump and rotate (5.3s)
+garden {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 144,
+  maxDraws: 144,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 121,
+  ms: 2016.6000000000004,
+  fps: 59.880239520962,
+  mean: 60.00198353664583,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000109,
+  p95: 16.700000000000728,
+  bytes: 397266,
+  before: {
+    usedSize: 32862924,
+    totalSize: 88641536,
+    embedderHeapUsedSize: 5095616,
+    backingStorageSize: 21100802
+  },
+  after: {
+    usedSize: 44317628,
+    totalSize: 88641536,
+    embedderHeapUsedSize: 5264328,
+    backingStorageSize: 21100923
+  }
+}
+interior {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 31,
+  maxDraws: 31,
+  oscillators: 2,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 120,
+  ms: 2000,
+  fps: 59.880239520968516,
+  mean: 60,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000004366,
+  bytes: 397266,
+  before: {
+    usedSize: 16428764,
+    totalSize: 18685952,
+    embedderHeapUsedSize: 2318208,
+    backingStorageSize: 21083655
+  },
+  after: {
+    usedSize: 16164080,
+    totalSize: 18948096,
+    embedderHeapUsedSize: 2323464,
+    backingStorageSize: 21083743
+  }
+}
+  ok 12 [chromium] › ..\..\tests\browser\depth.spec.ts:63:1 › full garden and greenhouse valve (49.9s)
+meadow {
+  scene: { outside: 48, ripe: 60, animals: 16 },
+  browser: '160.0.8195.19',
+  medianDraws: 69,
+  maxDraws: 69,
+  oscillators: 4,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 121,
+  ms: 2016.5,
+  fps: 59.88023952095548,
+  mean: 60.004959087527894,
+  longFrames100ms: 0,
+  maxFrameMs: 16.799999999999272,
+  p95: 16.700000000000728,
+  bytes: 397266,
+  before: {
+    usedSize: 17093268,
+    totalSize: 83435520,
+    embedderHeapUsedSize: 2928496,
+    backingStorageSize: 19871502
+  },
+  after: {
+    usedSize: 24671852,
+    totalSize: 83435520,
+    embedderHeapUsedSize: 2982360,
+    backingStorageSize: 19871623
+  }
+}
+  ok 13 [chromium] › ..\..\tests\browser\depth.spec.ts:114:1 › full meadow with three herds (43.3s)
+  ok 14 [chromium] › ..\..\tests\browser\depth.spec.ts:155:1 › duck eggs and yard at capacity (41.8s)
+  ok 15 [chromium] › ..\..\tests\browser\depth.spec.ts:190:1 › buy land, greenhouse, barn, livestock and a new seed, reload (12.4s)
+  ok 16 [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › mouse › care, interrupt and hold a basket, reload the product (40.2s)
+  ok 17 [chromium] › ..\..\tests\browser\depth.spec.ts:235:5 › touch › care, interrupt and hold a basket, reload the product (38.9s)
+  ok 18 [chromium] › ..\..\tests\browser\depth.spec.ts:300:1 › walk the four stages in a mixed field, select every seed on touch (13.6s)
+160.0.8195.19 {
+  frames: 464,
+  ms: 10016.2,
+  medianFPS: 59.880239520962,
+  meanFPS: 46.32495357520816,
+  p95ms: 16.799999999999272,
+  dpr: 1
+}
+  ok 19 [chromium] › ..\..\tests\browser\farm.spec.ts:65:3 › farm desktop › garden overview with all twelve beds at maturity (30.7s)
+  ok 20 [chromium] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (20.4s)
+  ok 21 [chromium] › ..\..\tests\browser\farm.spec.ts:152:3 › farm desktop › rejects corrupt farm data without overwriting the old snapshot (4.5s)
+  ok 22 [chromium] › ..\..\tests\browser\farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (16.2s)
+  ok 23 [chromium] › ..\..\tests\browser\farm.spec.ts:181:3 › farm desktop › full inventory preserves the plant, then explicit removal clears it (11.9s)
+  ok 24 [chromium] › ..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage seeded (11.6s)
+  ok 25 [chromium] › ..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage sprout (13.6s)
+  ok 26 [chromium] › ..\..\tests\browser\farm.spec.ts:205:5 › farm desktop › stage growing (13.8s)
+  ok 27 [chromium] › ..\..\tests\browser\farm.spec.ts:223:3 › farm touch › touch tools and continuous watering over adjacent plots (15.1s)
+seeded 0.016 Xà lách · Đã gieoẨm 40% · Đủ ẩm · Đã bón4.8× · ≈ 2 phút
+sprout 24.584 Xà lách · Nảy mầmẨm 38% · Đủ ẩm · Đã bón4.8× · ≈ 2 phút
+growing 54.237 Xà lách · Đang lớnẨm 36% · Đủ ẩm · Đã bón4.8× · < 1 phút
+mature 99.319 Xà lách · Có thể háiẨm 33% · Đủ ẩm · Đã bónSản lượng · 2
+  ok 28 [chromium] › ..\..\tests\browser\farm.spec.ts:258:3 › live farm › touch lettuce from bare ground through all stages with the active 4x clock (1.9m)
+160.0.8195.19 { id: 1, species: 'grass', cm: 72.4, kg: 5.16 } 24 {
+  medianDraws: 64,
+  maxDraws: 64,
+  oscillators: 0,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1366,
+  height: 768,
+  dpr: 1,
+  frames: 451,
+  ms: 10033,
+  fps: 59.88023952095548,
+  mean: 44.95165952357221,
+  longFrames100ms: 0,
+  maxFrameMs: 83.40000000000146,
+  p95: 33.400000000001455,
+  bytes: 397266
+}
+  ok 29 [chromium] › ..\..\tests\browser\fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision (1.5m)
+160.0.8195.19 { id: 1, species: 'tilapia', cm: 15.1, kg: 0.2 } 8 {
+  medianDraws: 66,
+  maxDraws: 83,
+  oscillators: 1,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 844,
+  height: 390,
+  dpr: 1,
+  frames: 601,
+  ms: 10016.2,
+  fps: 59.88023952095548,
+  mean: 60.002795471336434,
+  longFrames100ms: 0,
+  maxFrameMs: 16.80000000000291,
+  p95: 16.700000000000728,
+  bytes: 397266
+}
+  ok 30 [chromium] › ..\..\tests\browser\fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision (35.9s)
+  ok 31 [chromium] › ..\..\tests\browser\fishing.spec.ts:191:1 › FISH-05 full bag retains the pending reward until explicit release (4.6s)
+  x  32 [chromium] › ..\..\tests\browser\fishing.spec.ts:209:1 › G02 locked movement, line break and slack escape at the dock (47.5s)
+(node:40456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 33 [chromium] › ..\..\tests\browser\fishing.spec.ts:257:1 › G06 switch, cancel, pause via journal, timeout and reload while casting (31.0s)
+  ok 34 [chromium] › ..\..\tests\browser\hands.spec.ts:17:5 › keyboard › PA-04 two arms, six slots, FOV, look, jump and reset (21.2s)
+  ok 35 [chromium] › ..\..\tests\browser\hands.spec.ts:17:5 › touch › PA-04 two arms, six slots, FOV, look, jump and reset (21.2s)
+  ok 36 [chromium] › ..\..\tests\browser\hands.spec.ts:108:3 › harvest basket › PA-04 a harvest survives a tool swap and leaves only inventory in the save (15.9s)
+160.0.8195.19 98 1 7
+  ok 37 [chromium] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (14.5s)
+160.0.8195.19 98 1 7
+  ok 38 [chromium] › ..\..\tests\browser\inventory.spec.ts:36:5 › 667x375 › LIFE-01 sell each product, buy once, transfer, equip and reload (13.3s)
+  ok 39 [chromium] › ..\..\tests\browser\inventory.spec.ts:125:1 › LIFE-02 zero coins, claim once and reject full storage (4.7s)
+  ok 40 [chromium] › ..\..\tests\browser\inventory.spec.ts:145:1 › SAVE-01 deposit while pending, reload and keep one fish (5.1s)
+  ok 41 [chromium] › ..\..\tests\browser\inventory.spec.ts:168:1 › SAVE-02 corrupted current preserved, exported and explicitly repaired from previous (5.0s)
+  ok 42 [chromium] › ..\..\tests\browser\inventory.spec.ts:195:1 › SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport (7.0s)
+  ok 43 [chromium] › ..\..\tests\browser\inventory.spec.ts:250:1 › SAVE-05 Web Locks blocks a second writer until the first closes (6.9s)
+  ok 44 [chromium] › ..\..\tests\browser\inventory.spec.ts:276:1 › SAVE-05 no Web Locks, stale revision cannot overwrite another client (2.6s)
+  ok 45 [chromium] › ..\..\tests\browser\loading.spec.ts:3:1 › spawn waits for Lake, restoration and the main frame before enabling the HUD (4.0s)
+  ok 46 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › keyboard › PA-01 stop, jump at dock, reset and interrupt movement (12.2s)
+  ok 47 [chromium] › ..\..\tests\browser\movement.spec.ts:20:5 › stick › PA-01 stop, jump at dock, reset and interrupt movement (12.9s)
+chromium 160.0.8195.19 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok 48 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (2.7s)
+  ok 49 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 390x844 › renders WebGL2 without overflow (2.1s)
+  ok 50 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 844x390 › renders WebGL2 without overflow (2.1s)
+  ok 51 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 667x375 › renders WebGL2 without overflow (2.0s)
+  ok 52 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1024x768 › renders WebGL2 without overflow (2.4s)
+  ok 53 [chromium] › ..\..\tests\browser\scene.spec.ts:24:5 › 1920x1080 › renders WebGL2 without overflow (3.7s)
+  ok 54 [chromium] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (4.5s)
+  ok 55 [chromium] › ..\..\tests\browser\scene.spec.ts:104:3 › touch controls › simultaneous stick and swipe, cancel releases both (2.4s)
+  ok 56 [chromium] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (2.5s)
+  ok 57 [chromium] › ..\..\tests\browser\scene.spec.ts:151:3 › touch action › select tool, aim, move and act with three pointers (2.6s)
+  ok 58 [chromium] › ..\..\tests\browser\scene.spec.ts:180:1 › missing WebGL2 gives an actionable fallback (242ms)
+  ok 59 [chromium] › ..\..\tests\browser\scene.spec.ts:192:1 › context loss stops the scene and allows a clean reload (3.3s)
+  ok 60 [chromium] › ..\..\tests\browser\scene.spec.ts:203:1 › invalid local settings are preserved with session-only fallback (2.0s)
+  ok 61 [chromium] › ..\..\tests\browser\scene.spec.ts:212:1 › fullscreen toggles and visibility loss pauses the scene (2.2s)
+PB-01 { touch: false, id: 'plot-2', moisture: 79.983333333, revision: 7 }
+  x  62 [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss (13.0s)
+(node:1476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 63 [chromium] › ..\..\tests\browser\target.spec.ts:75:3 › mouse › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away (10.6s)
+PB-01 { touch: true, id: 'plot-2', moisture: 40, revision: 6 }
+  ok 64 [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › touch › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss (13.0s)
+  ok 65 [chromium] › ..\..\tests\browser\target.spec.ts:75:3 › touch › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away (9.4s)
+(node:28104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 66 [chrome] › ..\..\tests\browser\controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look (6.9s)
+  ok 67 [chrome] › ..\..\tests\browser\controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload (10.2s)
+  ok 68 [chrome] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (16.4s)
+  ok 69 [chrome] › ..\..\tests\browser\farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (14.9s)
+158.0.8127.108 98 1 7
+  ok 70 [chrome] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (13.8s)
+chrome 158.0.8127.108 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok 71 [chrome] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (3.0s)
+  ok 72 [chrome] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (4.9s)
+  ok 73 [chrome] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (3.0s)
+(node:58620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:58620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 74 [edge] › ..\..\tests\browser\controls.spec.ts:12:1 › PA-03 desktop movement tap and sprint during captured mouse look (6.5s)
+  ok 75 [edge] › ..\..\tests\browser\controls.spec.ts:70:1 › PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload (7.8s)
+  ok 76 [edge] › ..\..\tests\browser\farm.spec.ts:104:3 › farm desktop › 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload (16.0s)
+  ok 77 [edge] › ..\..\tests\browser\farm.spec.ts:162:3 › farm desktop › 1366x768 ripe crops, double pick and reload keep a single reward (15.0s)
+159.0.4402.55 98 1 7
+  ok 78 [edge] › ..\..\tests\browser\inventory.spec.ts:36:5 › 1366x768 › LIFE-01 sell each product, buy once, transfer, equip and reload (13.3s)
+edge 159.0.4402.55 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  ok 79 [edge] › ..\..\tests\browser\scene.spec.ts:24:5 › 1366x768 › renders WebGL2 without overflow (3.0s)
+  ok 80 [edge] › ..\..\tests\browser\scene.spec.ts:73:1 › desktop movement, drag, reset, blur and settings survive reload (5.0s)
+  ok 81 [edge] › ..\..\tests\browser\scene.spec.ts:127:1 › desktop movement with hotbar, targeted light, mouse click and cancel (2.8s)
+
+
+  1) [chromium] › ..\..\tests\browser\fishing.spec.ts:209:1 › G02 locked movement, line break and slack escape at the dock
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 2.1300001088495906
+    Received: -2.1300001233662478
+
+    Expected precision:    4
+    Expected difference: < 0.00005
+    Received difference:   4.260000232215838
+
+      237 |     await page.waitForTimeout(250)
+      238 |     const locked = await eye()
+    > 239 |     for (const [i, n] of start.entries()) expect(locked[i]).toBeCloseTo(n, 4)
+          |                                                             ^
+      240 |     await page.keyboard.up('Shift')
+      241 |     await page.keyboard.up('s')
+      242 |     await expect(hud).toHaveAttribute('data-phase', 'Bite', { timeout: 65000 })
+        at E:\Documents\my_project\slow-life-farm\tests\browser\fishing.spec.ts:239:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\fishing-G02-locked-movemen-26c43-nd-slack-escape-at-the-dock-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\fishing-G02-locked-movemen-26c43-nd-slack-escape-at-the-dock-chromium\error-context.md
+
+  2) [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 40
+    Received:    79.983333333
+
+      66 |     console.log('PB-01', { touch, id: p.id, moisture: p.moisture, revision: result.revision })
+      67 |     expect(p.moisture).toBeGreaterThan(39)
+    > 68 |     expect(p.moisture).toBeLessThanOrEqual(40)
+         |                        ^
+      69 |     expect(result.data.plots['plot-1']!.tilled).toBe(false)
+      70 |     expect(result.data.plots['plot-3']!.tilled).toBe(false)
+      71 |     expect(result.data.money).toBe(100)
+        at E:\Documents\my_project\slow-life-farm\tests\browser\target.spec.ts:68:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\target-mouse-PB-01-P09-P10-8c3bc-ce-and-stop-on-capture-loss-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\target-mouse-PB-01-P09-P10-8c3bc-ce-and-stop-on-capture-loss-chromium\error-context.md
+
+  2 failed
+    [chromium] › ..\..\tests\browser\fishing.spec.ts:209:1 › G02 locked movement, line break and slack escape at the dock
+    [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss
+  79 passed (23.0m)
+Failed: 1

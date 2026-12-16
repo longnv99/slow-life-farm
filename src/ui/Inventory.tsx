@@ -58,7 +58,7 @@ type Props = {
 
 const verbs = { deposit: 'Cất vào kho', withdraw: 'Lấy ra túi', buy: 'Mua', sell: 'Bán' }
 export function Inventory({ session, mode, close, equip, children }: Props) {
-  const farm = session.farm
+  const farm = session.inspection
   const shop = mode === 'shop'
   const [expanding, expand] = useState(false)
   const [second, setSecond] = useState(false)
@@ -79,7 +79,7 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
   const preview = order && trade(farm, order)
   const price = item && (kind === 'buy' ? item.buy : kind === 'sell' ? item.sell : null)
   const maximum = !item ? 0 : kind === 'buy' ? Math.floor(farm.money / item.buy!) : stock[item.id]!
-  const ready = !busy && session.status === 'ready' && (!session.fishing.locked || mode === 'pending')
+  const ready = !busy && !session.inventoryPending && session.status === 'ready' && (!session.fishing.locked || mode === 'pending')
   function choose(id?: string) {
     select(id)
     setNumber('1')

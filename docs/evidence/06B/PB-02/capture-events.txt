@@ -1,0 +1,26 @@
+import {chromium} from '@playwright/test'
+const browser=await chromium.launch()
+try {
+ const page=await browser.newPage()
+ await page.setContent('<div style="position:fixed;inset:0"></div>')
+ await page.evaluate(()=>{
+  const area=document.querySelector('div')
+  window.events=[]
+  for(const type of ['pointerdown','pointermove','pointerup','lostpointercapture','gotpointercapture']){
+   area.addEventListener(type,e=>{
+    if(type==='pointerdown')area.setPointerCapture(e.pointerId)
+    window.events.push([type,area.hasPointerCapture(e.pointerId)])
+   })
+  }
+ })
+ for(const start of [0,17,100,250,500]){
+  await page.mouse.move(550,300)
+  await page.evaluate(()=>window.events=[])
+  await page.mouse.down()
+  await page.waitForTimeout(start)
+  await page.evaluate(()=>document.querySelector('div').releasePointerCapture(1))
+  await page.mouse.move(560,300)
+  await page.mouse.up()
+  console.log(start,JSON.stringify(await page.evaluate(()=>window.events)))
+ }
+} finally {await browser.close()}

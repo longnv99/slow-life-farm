@@ -2,6 +2,12 @@
 
 **Mốc PA-04**. [Hai tay](../src/render/hands.ts) dùng chung [chuyển động](../src/render/handMotion.ts) cho cả hai nguồn input. [Tackle](../src/render/tackle.ts) cung cấp một cần, dây, phao và hạt nước. [Garden](../src/render/garden.ts) giữ hiệu ứng tại ô trong 0,8 s. Cuốc và bình nằm trong tay, chỉ có một mẫu mỗi dụng cụ. [Gà](../src/render/chickens.ts) và [đàn](../src/render/livestock.ts) giữ khớp và nhịp cũ.
 
+### Bổ sung PB-02 · 16/12/2026
+
+[Chuyển động](../src/render/handMotion.ts) và [phản hồi](../src/world/contact.ts) đọc tuổi thao tác theo giây active. Giữ thời điểm lệnh tức thời theo [D70](DECISIONS.md). Khi cầm sẵn dụng cụ, cuốc chạm ở 480 ms, cùng mốc đất bắn và âm trầm. Bỏ độ trễ âm cũ 160 ms. Mốc tiếng nước ở bước thứ 16 sau lệnh, khớp lúc nước bắt đầu rời vòi trong [phép thử](evidence/06B/PB-02/README.md). Đường rơi vẫn theo từng mẫu nước. Không dùng điểm rơi để cộng ẩm. Gieo và bón dùng mốc 144 ms. Nâng tay khi đang giữ giỏ thu, hạ khi ngắt. Hủy sau áp dụng có thể cắt phần còn lại của cử chỉ, giọt đã phóng tiếp tục rơi.
+
+Các mô tả PA-04 bên dưới là mốc cũ. Từ PB-02, giỏ tạm nhận từng lượt hái sau khi lưu. Hẹn giờ mờ từ lúc ghi thành công. Còn kiểm chứng âm, rung và tiếp xúc lúc đổi slot rất nhanh trên máy thật. PB-04 và PB-05A/B vẫn phụ trách hoạt ảnh chi tiết theo từng loại.
+
 ### Ba tư thế
 
 - **Nghỉ**. Tay trống xuôi bên thân, các ngón khép nhẹ với độ cong khác nhau. Ở góc nhìn ngang có thể cả hai tay đều nằm dưới khung hình. Cúi xuống để nhìn tay. Khi đi và chạy, hai bên lệch nửa chu kỳ theo bước thật.

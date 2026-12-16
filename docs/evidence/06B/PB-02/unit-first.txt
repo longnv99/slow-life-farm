@@ -1,0 +1,39 @@
+﻿
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/contact.test.ts
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+ ❯ tests/unit/contact.test.ts (17 tests | 1 failed) 306ms
+   × PB-02 interrupts or rejects a held action on full without a reward 21ms
+npm.cmd :
+At line:2 char:117
++ ... g']='utf8'; npm.cmd test -- tests/unit/contact.test.ts *> test-result ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/contact.test.ts > PB-02 interrupts or rejects a held action on full without a reward
+AssertionError: expected 'cancelled' to be 'denied' // Object.is equality
+
+Expected: "denied"
+Received: "cancelled"
+
+ ❯ tests/unit/contact.test.ts:127:26
+    125|     if (reason === 'full') data.inventory.lettuce = 20 * 99
+    126|     i.update(reason === 'occluded' ? eye : p, reason === 'slot' ? 1 : …
+    127|     expect(intent.state).toBe(reason === 'full' ? 'denied' : 'cancelle…
+       |                          ^
+    128|     expect(i.collecting).toBe(false)
+    129|     expect(s.farm.herd.animals.find(x => x.id === a.id)!.collected).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  10:34:07
+   Duration  1.64s (transform 469ms, setup 0ms, import 968ms, tests 306ms, environment 0ms)

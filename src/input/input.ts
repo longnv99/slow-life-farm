@@ -10,6 +10,7 @@ export type InputFrame = {
   run: boolean
   command: Command | undefined
   aimId?: string
+  press?: number
   right: number
   forward: number
   lookX: number
@@ -25,7 +26,7 @@ export class Input {
   canPour = false
   rod = false
   interrupted = false
-  private holds = new Set<number>()
+  private holds = new Map<number, (() => boolean) | undefined>()
   private keys = new Set<string>()
   private pressed = new Set<Action>()
   private runPointers = new Set<number>()
@@ -34,7 +35,8 @@ export class Input {
   private stickY = 0
   private dx = 0
   private dy = 0
-  private commands: { command: Command; owner?: number; aimId?: string }[] = []
+  private press = 0
+  private commands: { command: Command; owner?: number; aimId?: string; press?: number }[] = []
   private jumping = false
   private jumpTicks = 0
   private jumpUntil = 0
@@ -82,17 +84,25 @@ export class Input {
     if (!this.holding) this.interrupted = true
   }
 
-  hold(id: number, active: boolean) {
+  // Releasing pending capture can skip both got/lostpointercapture events.
+  checkHolds() {
+    if (!this.holds.size) return
+    for (const [id, captured] of this.holds) {
+      if (captured && !captured()) this.abortHold(id)
+    }
+  }
+
+  hold(id: number, active: boolean, captured?: () => boolean) {
     if (active && !this.holds.has(id)) {
-      this.holds.add(id)
-      this.commands.push({ command: 'act', owner: id, aimId: this.aimId })
+      this.holds.set(id, captured)
+      this.commands.push({ command: 'act', owner: id, aimId: this.aimId, press: ++this.press })
     } else if (!active) this.holds.delete(id)
   }
 
   send(command: Command) {
     if (command === 'cancel') this.commands.length = 0
     if (command !== 'act') this.jumpTicks = 0
-    this.commands.push(command === 'act' ? { command, aimId: this.aimId } : { command })
+    this.commands.push(command === 'act' ? { command, aimId: this.aimId, press: ++this.press } : { command })
   }
 
   jump(now = performance.now()) {
@@ -159,6 +169,7 @@ export class Input {
       lookY: this.dy,
     }
     if (intent?.aimId !== undefined) frame.aimId = intent.aimId
+    if (intent?.press !== undefined) frame.press = intent.press
     if (grounded) this.jumpTicks = 0
     else if (this.jumpTicks) this.jumpTicks--
     this.pressed.clear()

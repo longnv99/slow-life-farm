@@ -1,0 +1,63 @@
+import { chromium } from '@playwright/test'
+import { preview } from 'vite'
+import { writeFile } from 'node:fs/promises'
+const browser=await chromium.launch({args:['--enable-gpu','--enable-unsafe-swiftshader']})
+const records=[]
+try{
+ for(const name of ['old','new']){
+  const server=await preview({build:{outDir:name==='old'?'test-results/pb02-base':'dist'},preview:{host:'127.0.0.1',port:4186,strictPort:true}})
+  try{
+   const page=await browser.newPage({viewport:{width:1366,height:768}})
+   await page.addInitScript(()=>{
+    const proto=WebGL2RenderingContext.prototype, get=proto.getUniformLocation,set=proto.uniformMatrix4fv
+    const views=new WeakSet()
+    const rec=window.passes={events:[], matrices:[], main:[], last:[]}
+    let previous=''
+    proto.getUniformLocation=function(p,k){const loc=get.apply(this,arguments); if(loc && k==='viewMatrix')views.add(loc);return loc}
+    proto.uniformMatrix4fv=function(loc,transpose,m){
+      if(views.has(loc)){
+        const eye=[0,4,8].map(i=>-(m[i]*m[12]+m[i+1]*m[13]+m[i+2]*m[14]))
+        const main=!this.getParameter(this.FRAMEBUFFER_BINDING)
+        if(main)rec.main=eye
+        rec.last=eye
+        if(eye[2]<-17.7){
+          const id=String(main)+eye.map(n=>n.toFixed(5)).join()
+          if(id!==previous)rec.matrices.push([performance.now(),main,...eye])
+          previous=id
+        }
+      }
+      return set.apply(this,arguments)
+    }
+    for(const key of ['keydown','keyup','pointerdown','pointerup'])addEventListener(key,e=>rec.events.push([performance.now(),key,e.code]))
+   })
+   await page.goto('http://127.0.0.1:4186/')
+   await page.locator('footer').waitFor()
+   await page.keyboard.down('w')
+   await page.waitForFunction(()=>window.passes.main[2]<-18.0)
+   await page.keyboard.up('w')
+   await page.waitForTimeout(400)
+   await page.keyboard.press('6')
+   const wait=phase=>page.waitForFunction(phase=>document.querySelector('.line-hud')?.getAttribute('data-phase')===phase,phase)
+   await wait('Idle')
+   await page.waitForTimeout(600)
+   const sample=()=>page.evaluate(()=>[performance.now(),window.passes.main,window.passes.last])
+   const before=await sample()
+   await page.mouse.click(520,300)
+   await wait('Waiting')
+   const start=await sample()
+   await page.keyboard.down('s')
+   await page.keyboard.down('Shift')
+   await page.keyboard.press('Space')
+   await page.waitForTimeout(250)
+   const locked=await sample()
+   await page.keyboard.up('Shift')
+   await page.keyboard.up('s')
+   const {matrices,events}=await page.evaluate(()=>window.passes)
+   const result={name,before,start,locked,matrices,events}
+   records.push(result)
+   console.log(name,before,start,locked,matrices.length)
+   await writeFile('test-results/pb02-dock.json',JSON.stringify(records))
+   await page.close()
+  }finally{await server.close()}
+ }
+}finally{await browser.close()}

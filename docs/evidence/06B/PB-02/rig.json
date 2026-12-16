@@ -1,0 +1,312 @@
+[
+  {
+    "hz": 30,
+    "slot": 1,
+    "frame": 45,
+    "visual": {
+      "f": 15,
+      "at": 0.49999999999999994,
+      "y": 0.6300000000000001,
+      "flow": 0
+    },
+    "audio": [
+      {
+        "action": "till",
+        "f": 15,
+        "at": 0.49999999999999994
+      }
+    ],
+    "haptic": [
+      14
+    ],
+    "maxSamples": 0,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "till",
+      "id": "plot-2",
+      "slot": 1,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 30,
+    "slot": 3,
+    "frame": 45,
+    "visual": {
+      "f": 9,
+      "at": 0.3,
+      "y": 1.5064839348901655,
+      "flow": 0.8146297141262187
+    },
+    "audio": [
+      {
+        "action": "water",
+        "f": 9,
+        "at": 0.3
+      }
+    ],
+    "haptic": [],
+    "maxSamples": 84,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "water",
+      "id": "plot-2",
+      "slot": 3,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 60,
+    "slot": 1,
+    "frame": 90,
+    "visual": {
+      "f": 30,
+      "at": 0.49999999999999994,
+      "y": 0.6300000000000001,
+      "flow": 0
+    },
+    "audio": [
+      {
+        "action": "till",
+        "f": 30,
+        "at": 0.49999999999999994
+      }
+    ],
+    "haptic": [
+      14
+    ],
+    "maxSamples": 0,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "till",
+      "id": "plot-2",
+      "slot": 1,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 60,
+    "slot": 3,
+    "frame": 90,
+    "visual": {
+      "f": 17,
+      "at": 0.2833333333333333,
+      "y": 1.561386585102663,
+      "flow": 0.21023092716070266
+    },
+    "audio": [
+      {
+        "action": "water",
+        "f": 17,
+        "at": 0.2833333333333333
+      }
+    ],
+    "haptic": [],
+    "maxSamples": 168,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "water",
+      "id": "plot-2",
+      "slot": 3,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 90,
+    "slot": 1,
+    "frame": 135,
+    "visual": {
+      "f": 45,
+      "at": 0.49999999999999994,
+      "y": 0.6300000000000001,
+      "flow": 0
+    },
+    "audio": [
+      {
+        "action": "till",
+        "f": 45,
+        "at": 0.49999999999999994
+      }
+    ],
+    "haptic": [
+      14
+    ],
+    "maxSamples": 0,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "till",
+      "id": "plot-2",
+      "slot": 1,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 90,
+    "slot": 3,
+    "frame": 135,
+    "visual": {
+      "f": 26,
+      "at": 0.2833333333333333,
+      "y": 1.561386585102663,
+      "flow": 0.21023092716070266
+    },
+    "audio": [
+      {
+        "action": "water",
+        "f": 26,
+        "at": 0.2833333333333333
+      }
+    ],
+    "haptic": [],
+    "maxSamples": 252,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "water",
+      "id": "plot-2",
+      "slot": 3,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 144,
+    "slot": 1,
+    "frame": 216,
+    "visual": {
+      "f": 72,
+      "at": 0.49999999999999994,
+      "y": 0.6300000000000001,
+      "flow": 0
+    },
+    "audio": [
+      {
+        "action": "till",
+        "f": 72,
+        "at": 0.49999999999999994
+      }
+    ],
+    "haptic": [
+      14
+    ],
+    "maxSamples": 0,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "till",
+      "id": "plot-2",
+      "slot": 1,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 144,
+    "slot": 3,
+    "frame": 216,
+    "visual": {
+      "f": 41,
+      "at": 0.2833333333333333,
+      "y": 1.561386585102663,
+      "flow": 0.21023092716070266
+    },
+    "audio": [
+      {
+        "action": "water",
+        "f": 41,
+        "at": 0.2833333333333333
+      }
+    ],
+    "haptic": [],
+    "maxSamples": 406,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "water",
+      "id": "plot-2",
+      "slot": 3,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 12,
+    "slot": 1,
+    "frame": 18,
+    "visual": {
+      "f": 6,
+      "at": 0.49999999999999994,
+      "y": 0.6300000000000001,
+      "flow": 0
+    },
+    "audio": [
+      {
+        "action": "till",
+        "f": 6,
+        "at": 0.49999999999999994
+      }
+    ],
+    "haptic": [
+      14
+    ],
+    "maxSamples": 0,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "till",
+      "id": "plot-2",
+      "slot": 1,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  },
+  {
+    "hz": 12,
+    "slot": 3,
+    "frame": 18,
+    "visual": {
+      "f": 4,
+      "at": 0.3333333333333333,
+      "y": 1.4703866952584774,
+      "flow": 1
+    },
+    "audio": [
+      {
+        "action": "water",
+        "f": 4,
+        "at": 0.3333333333333333
+      }
+    ],
+    "haptic": [],
+    "maxSamples": 35,
+    "intent": {
+      "serial": 1,
+      "press": 1,
+      "action": "water",
+      "id": "plot-2",
+      "slot": 3,
+      "start": 0.016666666666666666,
+      "state": "applied"
+    },
+    "delta": 0
+  }
+]

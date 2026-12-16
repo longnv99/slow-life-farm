@@ -366,7 +366,7 @@ export function App({ supported }: { supported: boolean }) {
       ) : plot ? (
         <Inspector
           plot={plot}
-          farm={farm}
+          farm={session.inspection}
           hand={hud.slot === 0}
           remove={() => {
             setRemove(plot.id)
@@ -465,7 +465,7 @@ export function App({ supported }: { supported: boolean }) {
           </button>
         )}
       </nav>
-      {hud.slot === 2 && <Supplies input={input} supply={hud.supply} farm={farm} />}
+      {hud.slot === 2 && <Supplies input={input} supply={hud.supply} farm={session.inspection} />}
       {screenError && <p role="status">Trình duyệt chặn toàn màn hình.</p>}
       <footer aria-label="Dụng cụ">
         {tools.map((name, index) => (
@@ -518,8 +518,9 @@ export function App({ supported }: { supported: boolean }) {
           }
           onPointerDown={(e) => {
             if (e.button !== 0) return
-            e.currentTarget.setPointerCapture(e.pointerId)
-            input.hold(e.pointerId, true)
+            const { currentTarget, pointerId } = e
+            currentTarget.setPointerCapture(pointerId)
+            input.hold(pointerId, true, () => currentTarget.hasPointerCapture(pointerId))
           }}
           onLostPointerCapture={(e) => input.abortHold(e.pointerId)}
           onPointerUp={(e) => input.hold(e.pointerId, false)}
@@ -598,7 +599,7 @@ export function App({ supported }: { supported: boolean }) {
         ) : (
           <>
             <h2 id="pause-heading">Tạm dừng</h2>
-            <Bag farm={farm} />
+            <Bag farm={session.inspection} />
             <div className="speeds options">
               <button onClick={() => setPanel('storage')}>Túi & kho nhà</button>
               <button onClick={() => setPanel('save')}>Lưu & khôi phục</button>

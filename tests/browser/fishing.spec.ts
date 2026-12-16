@@ -224,7 +224,9 @@ test('G02 locked movement, line break and slack escape at the dock', async ({ pa
   }
   const eye = () =>
     page.evaluate(() => {
-      const view = new DOMMatrix((window as Window & { view?: number[] }).view).inverse()
+      const matrix = (window as Window & { view?: number[] }).view
+      if (!matrix) throw Error('Missing main camera at the dock')
+      const view = new DOMMatrix(matrix).inverse()
       return [view.m41, view.m42, view.m43]
     })
   const start = await eye()

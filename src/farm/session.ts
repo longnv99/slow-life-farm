@@ -1,7 +1,7 @@
 import { purchase, type Purchase } from './expansion'
 import { species } from '../animals/config'
 import type { SaveRepository } from '../persistence/save'
-import { act, advance, irrigate, createFarm, stage, type Action, type Farm } from './farm'
+import { act, advance, irrigate, createFarm, stage, type Action, type Farm, type Result } from './farm'
 import type { CropId, Speed, Weather } from './config'
 import { adjust } from '../inventory/items'
 import { trade, relief, type Order } from '../inventory/trade'
@@ -11,7 +11,8 @@ import type { Water } from '../fishing/config'
 import { Agent } from '../animals/ai'
 import { collect, tend } from '../animals/actions'
 import type { Pose } from '../world/navigation'
-import { glassDoor, yardGate, type Body } from '../world/layout'
+import { Contacts, type Intent } from '../world/contact'
+import { bodies, glassDoor, yardGate, type Body } from '../world/layout'
 
 export type Effect = {
   id: string
@@ -21,6 +22,7 @@ export type Effect = {
   start: number
 }
 export class FarmSession {
+  readonly contacts = new Contacts()
   farm = createFarm()
   fishing = new Fishing()
   savingCatch = false
@@ -160,44 +162,79 @@ export class FarmSession {
     this.changed(true)
   }
 
-  irrigatedAt = -Infinity
-  irrigate() {
-    if (this.status !== 'ready' || this.trading || this.fishing.locked) return ''
-    const result = irrigate(this.farm, Math.round(this.time * 1e6) / 1e6)
-    if (result.ok) {
-      this.farm = result.farm
-      this.irrigatedAt = this.time
-      this.careSound = 'pond'
-      this.changed(true)
-    }
-    return result.message
+  stopPresentation() {
+    this.contacts.stop()
+    this.effect = undefined
+    this.careSound = undefined
   }
-  gather(id: string, produced: number, held: number) {
-    if (this.status !== 'ready' || this.trading || this.fishing.locked) return ''
-    const result = collect(this.farm, id, produced, held)
-    if (result.ok) {
-      this.farm = result.farm
-      this.careSound = 'nest'
-      this.changed(true)
+
+  get writable() {
+    return this.status === 'ready' && !this.trading && !this.savingCatch &&
+      !this.farm.pendingCatch && !this.fishing.locked
+  }
+
+  private guard(intent: Intent, action: Intent['action'], id: string) {
+    if (!this.contacts.accepts(intent, action, id)) return ''
+    if (this.writable) return undefined
+    this.contacts.cancel(intent, 'denied')
+    if (this.trading) return 'Đang lưu giao dịch'
+    if (this.fishing.locked) return 'Hãy thu cần trước'
+    return 'Chưa mở được bản lưu'
+  }
+
+  // Commands have already passed the current tick's targeting and domain guards.
+  // Consume the token before changing state, notifying listeners or starting a save.
+  private apply(intent: Intent, result: Result, effect?: Effect, eye?: Pose) {
+    if (!result.ok) {
+      this.contacts.cancel(intent, 'denied')
+      return result.message
     }
+    const id = intent.id
+    const index = this.farm.herd.animals.findIndex(a => a.id === id)
+    const point = this.agents[index] ?? (id === 'gate' ? this.gate : bodies.find(b => b.id === id))
+    if (!point) {
+      this.contacts.cancel(intent, 'denied')
+      return 'Không tìm thấy mục tiêu'
+    }
+    if (!this.contacts.apply(intent, point, this.time, effect, index >= 0)) return ''
+    this.farm = result.farm
+    if (effect) this.effect = effect
+    else this.careSound = intent.action === 'gather' ? 'nest' : intent.action === 'irrigate' ? 'pond' : id
+    if (intent.action === 'irrigate') this.irrigatedAt = Math.round(this.time * 1e6) / 1e6
+    if (eye) this.agents[index]?.pet(eye)
+    this.changed(true)
     return result.message
   }
 
-  care(id: string, eye: Pose) {
-    if (this.trading) return 'Đang lưu giao dịch'
-    if (this.fishing.locked) return 'Hãy thu cần trước'
-    if (this.status !== 'ready') return 'Chưa mở được bản lưu'
+  // Standalone scenes without a repository can preview the current pick.
+  get previewEffect() {
+    return this.loaded ? undefined : this.effect
+  }
+
+  irrigatedAt = -Infinity
+  irrigate(intent = this.contacts.begin('irrigate', 'valve', 0, this.time)) {
+    const blocked = this.guard(intent, 'irrigate', 'valve')
+    if (blocked !== undefined) return blocked
+    const result = irrigate(this.farm, Math.round(this.time * 1e6) / 1e6)
+    return this.apply(intent, result)
+  }
+  gather(id: string, produced: number, held: number, intent = this.contacts.begin('gather', id, 4, this.time)) {
+    const blocked = this.guard(intent, 'gather', id)
+    if (blocked !== undefined) return blocked
+    const result = collect(this.farm, id, produced, held)
+    return this.apply(intent, result)
+  }
+
+  care(id: string, eye: Pose, intent = this.contacts.begin('care', id, 0, this.time)) {
+    const blocked = this.guard(intent, 'care', id)
+    if (blocked !== undefined) return blocked
     const index = this.farm.herd.animals.findIndex((a) => a.id === id)
-    if (index >= 0 && this.agents[index]!.mode === 'sleep')
+    if (index >= 0 && this.agents[index]!.mode === 'sleep') {
+      this.contacts.cancel(intent, 'denied')
       return 'Khẽ thôi, ' + this.farm.herd.animals[index]!.name + ' đang ngủ'
-    const result = tend(this.positions(), id, Math.round(this.time * 1e6) / 1e6, eye)
-    if (result.ok) {
-      this.farm = result.farm
-      this.agents[index]?.pet(eye)
-      this.careSound = id
-      this.changed(true)
     }
-    return result.message
+    const result = tend(this.positions(), id, Math.round(this.time * 1e6) / 1e6, eye)
+    return this.apply(intent, result, undefined, eye)
   }
 
   changeSpeed(speed: Speed) {
@@ -206,18 +243,15 @@ export class FarmSession {
     this.changed(true)
   }
 
-  perform(id: string, action: Action, crop: CropId) {
-    if (this.trading) return 'Đang lưu giao dịch'
-    if (this.fishing.locked) return 'Hãy thu cần trước'
-    if (this.status !== 'ready') return 'Chưa mở được bản lưu'
+  perform(id: string, action: Action, crop: CropId, intent = this.contacts.begin(action, id, 0, this.time)) {
+    const blocked = this.guard(intent, action, id)
+    if (blocked !== undefined) return blocked
     const previous = this.farm.plots[id]
     const result = act(this.farm, id, action, crop, Math.round(this.time * 1e6) / 1e6)
-    if (result.ok) {
-      this.farm = result.farm
-      this.effect = { id, action, crop: previous?.cropId ?? crop, phase: stage(previous!), start: this.time }
-      this.changed(true)
+    const effect: Effect | undefined = previous && {
+      id, action, crop: previous.cropId ?? crop, phase: stage(previous), start: this.time,
     }
-    return result.message
+    return this.apply(intent, result, effect)
   }
 
   visit(panel: 'shop' | 'storage') {
@@ -316,11 +350,14 @@ export class FarmSession {
   }
 
   private async drain(repository: SaveRepository<Farm>) {
+    let batch: ReturnType<Contacts['snapshot']> = []
     try {
       while (this.dirty) {
         this.dirty = false
         const snapshot = this.positions()
+        batch = this.contacts.snapshot()
         const saved = await repository.commit(snapshot, this.revision)
+        this.contacts.settle(batch, saved.revision, this.time)
         this.revision = saved.revision
         const inventoryChanged = this.committed.inventory !== snapshot.inventory
         this.committed = snapshot
@@ -334,6 +371,9 @@ export class FarmSession {
         }
       }
     } catch {
+      this.contacts.settle(batch, null, this.time)
+      this.contacts.settle(this.contacts.snapshot(), null, this.time)
+      this.stopPresentation()
       if (this.beforeDecision) this.farm = this.beforeDecision
       this.beforeDecision = undefined
       this.savingCatch = false

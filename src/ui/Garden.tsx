@@ -59,7 +59,7 @@ export function Inspector({
               <progress aria-label="Sinh trưởng" value={plot.growthMinutes} max={crop.minutes} />
               <div>
                 {phase === 'mature'
-                  ? '+' + crop.yield + ' vào túi'
+                  ? 'Sản lượng · ' + crop.yield
                   : +(speed * farm.speed).toFixed(2) + '× · ' + eta}
                 {crop.harvests > 1 && ' · Lứa ' + (plot.harvestCount + 1) + '/' + crop.harvests}
               </div>

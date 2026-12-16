@@ -1,5 +1,12 @@
 # Technical Design · Development Kit 1.1
 
+## PB-02 · Lệnh, phản hồi và lưu
+
+- [Input](../src/input/input.ts) đánh số cạnh nhấn tương tác theo vòng đời bộ điều khiển. [Interaction](../src/world/interaction.ts) loại cạnh cũ trước dispatch, dùng đích PB-01 và slot logic ở tick nhận. [Contacts](../src/world/contact.ts) cấp ID riêng theo phiên cho thao tác luống, van và đàn. Lệnh giữ lưu đích, slot, chỉ số con và sản lượng. Mỗi tick kiểm lại tầm, đường nhìn, trạng thái, quyền ghi, khả năng thu và lứa. Domain kiểm sức chứa và thực hiện thay đổi nguyên tử.
+- [FarmSession](../src/farm/session.ts) chỉ nhận intent chưa tiêu thụ của chính phiên đó. Từ started có thể cancelled, denied hoặc applied. Sau applied, từng lần ghi lấy riêng nhóm phản hồi ngay trước `repository.commit`. Chỉ snapshot đó được gắn revision và chuyển saved. Khi lỗi chuyển failed cho cả nhóm đang ghi và nhóm đợi, dừng ghi, giữ đường xuất bộ nhớ. Không lưu intent, tay, giỏ tạm hay hiệu ứng. Giữ rollback của exchange và decide, catch ID và khóa preview của giao dịch.
+- [Bộ phát](../src/render/contact.ts) đọc mốc theo thời gian active. Phản hồi có ID, loại, ô hoặc vật, tọa độ X/Z khi áp dụng, vật liệu, thời điểm và trạng thái. Mỗi hàng chờ mốc hoặc biên nhận giữ tối đa 32 bản ghi trình diễn, giỏ đợi 8 lượt hái mới nhất. Khi vượt trần bỏ phản hồi cũ nhất, dữ liệu vẫn nằm trong snapshot. Âm thanh lấy mỗi mốc đến hạn một lần, rung tối đa một lần mỗi frame khi chạm và không bật Giảm rung. Mỗi lúc chỉ có một tư thế tay và hiệu ứng luống chính. Hủy có thể bỏ phần trình diễn còn lại.
+- Giữ [D40 và D70](DECISIONS.md). Inspector, danh sách vật tư và túi đọc dữ liệu đã ghi khi kho đồ đang thay đổi. Giỏ chỉ thêm nông sản từ nhóm đã lưu thành công. Việc tắt renderer không quyết định số lượng trong túi. Xem [kiểm tra và giới hạn](evidence/06B/PB-02/README.md).
+
 ## PB-01 · Chọn đích
 
 - [TargetPicker](../src/world/target.ts) nhận pose logic, các proxy tĩnh từ lưới 5 m và [proxy động](../src/farm/session.ts) dùng lại. Tính từ mắt theo đơn vị mét. Tia chính lấy lần cắt hộp đầu tiên, vật chắn cùng khoảng cách thắng vật có nhãn. Chỉ khi hụt mới chiếu lên hộp trong tầm, tìm điểm có góc nhỏ nhất bằng chia đôi rồi kiểm lại tia đến điểm ấy. Hướng ngắm không bị kéo theo đích.
@@ -9,7 +16,7 @@
 
 ## PA-03 · Đường nhận điều khiển
 
-- [controls.ts](../src/input/controls.ts) định nghĩa phím mặc định và cấu hình hợp lệ. [App](../src/ui/App.tsx) dùng cùng ánh xạ với [browser.ts](../src/input/browser.ts) cho túi, sổ, ẩn HUD và phím chơi. Mở modal tháo listener gameplay. Sau blur, xoay hoặc reset, trạng thái cũ không được dùng lại. Mất capture riêng chỉ hủy kênh tương ứng.
+- [controls.ts](../src/input/controls.ts) định nghĩa phím mặc định và cấu hình hợp lệ. [App](../src/ui/App.tsx) dùng cùng ánh xạ với [browser.ts](../src/input/browser.ts) cho túi, sổ, ẩn HUD và phím chơi. Mở modal tháo listener gameplay. Sau blur, xoay hoặc reset, trạng thái cũ không được dùng lại. Mất capture riêng chỉ hủy kênh tương ứng. Với thao tác giữ, kiểm lại `hasPointerCapture` trước khi xử lý ngắt mỗi tick vì trình duyệt có thể bỏ qua sự kiện khi nhả trước chuyển động đầu tiên.
 - [Input](../src/input/input.ts) cộng từng delta đã nhân độ nhạy theo nguồn. Cả preview và tick dùng hệ số 1 ở Lake để giữ đúng 0,003 rad/px mặc định. Lần lấy mẫu đầu nhận cả cạnh nhấn WASD ngắn, trạng thái giữ và ý định nhảy. [Interaction](../src/world/interaction.ts) xử lý bật/tắt theo hành động. Lệnh dừng riêng không thể bắt đầu thao tác khác. Giữ nguyên đường yêu cầu xác nhận nhổ, giao dịch, quyết định cá và FSM.
 - [settings.ts](../src/persistence/settings.ts) giữ khóa và schema cũ, thêm nhóm tùy chọn, kiểm giá trị và revision trước khi ghi. Lỗi ghi giữ nguyên cấu hình cuối đã áp dụng. Tách khỏi world v5. Xem [D54–56](DECISIONS.md) và [tiêu chí WASD](../phases/06a-player.md).
 - Để giảm chặn phím và chuột đầu tiên, PA-03 chuẩn bị shader đàn ở cả hai đích và [AudioContext](../src/audio/farm.ts) tách khỏi luồng phát trong lúc tải. Khởi tạo sớm có thể bị từ chối. Chỉ sau thao tác mới mở phát âm. Xem [D57](DECISIONS.md).

@@ -25,9 +25,17 @@ export class Pour {
     if (effect !== this.seen && effect?.action === 'water' && age < 0.55 && equipped && lower < 0.15) {
       this.seen = effect
       this.target = bodies.find((b) => b.kind === 'plot' && b.id === effect.id)
-      this.elapsed = 0
+      this.elapsed = age
     }
-    this.elapsed = equipped || (lower > 0 && lower < 1) ? this.elapsed + dt : 1
+    if (!effect && equipped) {
+      this.target = undefined
+      const easeOut = Math.max(0, 1 - dt * 16)
+      this.lift *= easeOut
+      this.tilt *= easeOut
+      return
+    }
+    this.elapsed = effect && effect === this.seen && equipped ? age :
+      lower > 0 && lower < 1 ? this.elapsed + dt : 1
     const t = this.elapsed
     this.lift = smooth(t / 0.205) * (1 - smooth((t - 0.715) / 0.235)) * (1 - smooth(lower))
     this.tilt = smooth((t - 0.085) / 0.225) * (1 - smooth((t - 0.615) / 0.2)) * (1 - smooth(lower))

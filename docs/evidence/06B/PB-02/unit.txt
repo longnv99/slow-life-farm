@@ -1,0 +1,60 @@
+﻿
+> slow-life-farm@0.0.1 test
+> vitest run tests/unit/contact.test.ts --reporter=verbose
+
+
+ RUN  v4.1.12 E:/Documents/my_project/slow-life-farm
+
+ ✓ tests/unit/contact.test.ts > PB-02 consumes a press and each marker once at 1 tick(s) per frame with or without clips 27ms
+ ✓ tests/unit/contact.test.ts > PB-02 consumes a press and each marker once at 5 tick(s) per frame with or without clips 7ms
+ ✓ tests/unit/contact.test.ts > PB-02 active contact at 30 Hz is independent of farm speed and pause 72ms
+ ✓ tests/unit/contact.test.ts > PB-02 active contact at 60 Hz is independent of farm speed and pause 128ms
+ ✓ tests/unit/contact.test.ts > PB-02 active contact at 90 Hz is independent of farm speed and pause 150ms
+ ✓ tests/unit/contact.test.ts > PB-02 active contact at 144 Hz is independent of farm speed and pause 135ms
+ ✓ tests/unit/contact.test.ts > PB-02 interrupts or rejects a held action on release without a reward 90ms
+ ✓ tests/unit/contact.test.ts > PB-02 interrupts or rejects a held action on slot without a reward 8ms
+ ✓ tests/unit/contact.test.ts > PB-02 interrupts or rejects a held action on occluded without a reward 5ms
+stdout | tests/unit/contact.test.ts > PB-02 old writes cannot confirm later picks, reload before/after, failure=false
+PB-02 {"pick":{"serial":1,"press":7,"action":"pick","id":"plot-2","slot":4,"start":0,"state":"saved","revision":3},"at":0,"due":0,"reload":4}
+
+stdout | tests/unit/contact.test.ts > PB-02 old writes cannot confirm later picks, reload before/after, failure=true
+PB-02 {"pick":{"serial":1,"press":7,"action":"pick","id":"plot-2","slot":4,"start":0,"state":"failed"},"at":0,"due":0,"reload":0}
+
+ ✓ tests/unit/contact.test.ts > PB-02 interrupts or rejects a held action on produced without a reward 6ms
+ ✓ tests/unit/contact.test.ts > PB-02 interrupts or rejects a held action on pause without a reward 28ms
+ ✓ tests/unit/contact.test.ts > PB-02 interrupts or rejects a held action on locked without a reward 15ms
+ ✓ tests/unit/contact.test.ts > PB-02 interrupts or rejects a held action on full without a reward 31ms
+ ✓ tests/unit/contact.test.ts > PB-02 old writes cannot confirm later picks, reload before/after, failure=false 4ms
+ ✓ tests/unit/contact.test.ts > PB-02 old writes cannot confirm later picks, reload before/after, failure=true 2ms
+ ✓ tests/unit/contact.test.ts > PB-02 cues drain in one frame and never replay after cancel, mute or missing haptics 3ms
+ ✓ tests/unit/contact.test.ts > PB-02 bounds presentation while preserving gameplay and skips duplicate settlements 14ms
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 12 Hz
+PB-02 marker { hz: 12, slot: 1, visual: 6, sound: 6 }
+PB-02 marker { hz: 12, slot: 3, visual: 4, sound: 4 }
+
+ ✓ tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 12 Hz 702ms
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 30 Hz
+PB-02 marker { hz: 30, slot: 1, visual: 15, sound: 15 }
+PB-02 marker { hz: 30, slot: 3, visual: 9, sound: 9 }
+
+ ✓ tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 30 Hz 366ms
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 60 Hz
+PB-02 marker { hz: 60, slot: 1, visual: 30, sound: 30 }
+PB-02 marker { hz: 60, slot: 3, visual: 17, sound: 17 }
+
+ ✓ tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 60 Hz 308ms
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 90 Hz
+PB-02 marker { hz: 90, slot: 1, visual: 45, sound: 45 }
+PB-02 marker { hz: 90, slot: 3, visual: 26, sound: 26 }
+
+ ✓ tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 90 Hz 270ms
+stdout | tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 144 Hz
+PB-02 marker { hz: 144, slot: 1, visual: 72, sound: 72 }
+PB-02 marker { hz: 144, slot: 3, visual: 41, sound: 41 }
+
+ ✓ tests/unit/contact.test.ts > PB-02 stroke and flow markers within a display frame at 144 Hz 600ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  10:38:55
+   Duration  6.79s (transform 1.85s, setup 0ms, import 2.83s, tests 3.00s, environment 6ms)

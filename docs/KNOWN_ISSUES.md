@@ -1,5 +1,11 @@
 # Known issues
 
+## PB-02 · 16/12/2026
+
+- **06A PARTIAL theo [D69](DECISIONS.md).** Giữ nguyên PA02-01, PA04-01, K11-03 / P06-02 và phần playtest PB-01. Không ngoại suy từ Playwright sang người chơi hoặc điện thoại thật.
+- **P12 và G02 · Theo dõi sau sửa.** [Lượt T3 đầu](evidence/06B/PB-02/t3-first.txt) tưới thêm khi nhả capture chuột và ghi nhận tọa độ mắt trái dấu ở bến. [Chẩn đoán](evidence/06B/PB-02/README.md) phát hiện thiếu sự kiện trình duyệt và camera phụ đi qua bộ đo. Đã kiểm capture trước tick và lọc đích vẽ trong bộ đo. [T3 sau sửa](evidence/06B/PB-02/t3.txt) qua cả hai, giữ nguyên ngưỡng. Chưa có trace ở thời điểm lỗi đầu để quy nguyên nhân duy nhất.
+- **PB-02 · UNVERIFIED trên máy đích.** [Đo bằng rig](evidence/06B/PB-02/README.md) kiểm mốc gọi âm và tiếp xúc khi đã cầm đúng dụng cụ. Còn thiếu độ trễ thực từ tay đến màn, loa và mô-tơ rung, playtest thường/Giảm rung, mọi góc khi chuyển slot gấp. Các lệnh tức thời có thể đã áp dụng trước khi động tác kết thúc. Tắt trình diễn sau áp dụng không hoàn tác kết quả. Hoạt ảnh chuyên biệt vẫn thuộc PB-04, PB-05A và PB-05B.
+
 ## PB-01 · Ngoại lệ dependency ngày 16/12/2026
 
 [D67](DECISIONS.md) giữ nguyên các issue 06A bên dưới. PA02-01 tiếp tục FAIL trong giả lập, cần kiểm trên máy thật. PA04-01 tiếp tục OPEN. Chuyển phần profiling K11-03 / P06-02 chưa ảnh hưởng PB-01 sang [backlog 11](../phases/11-qa.md). Giữ kiểm tra phản hồi, khung dài và hồi quy ngay trong PB-01.

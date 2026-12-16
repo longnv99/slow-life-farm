@@ -1,0 +1,28 @@
+../../node_modules/.bin/playwright.cmd : [WebServer] (node:22484) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:238
++ ... tion $dir;  ../../node_modules/.bin/playwright.cmd test --config=../. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:51980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › ..\..\tests\browser\fishing.spec.ts:209:1 › G02 locked movement, line break and slack escape at the dock (52.4s)
+PB-01 { touch: false, id: 'plot-2', moisture: 40, revision: 6 }
+  ok 2 [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss (14.0s)
+(node:672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chromium] › ..\..\tests\browser\fishing.spec.ts:209:1 › G02 locked movement, line break and slack escape at the dock (1.1m)
+PB-01 { touch: false, id: 'plot-2', moisture: 40, revision: 6 }
+  ok 4 [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss (13.7s)
+
+  4 passed (2.5m)

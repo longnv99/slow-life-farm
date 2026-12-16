@@ -30,7 +30,8 @@ import { garden } from './garden'
 import { chickens } from './chickens'
 import { hands } from './hands'
 import { fishingSpot } from '../fishing/cast'
-import type { FarmSession, Effect } from '../farm/session'
+import { haptic, presentContacts } from './contact'
+import type { FarmSession } from '../farm/session'
 import type { FarmAudio } from '../audio/farm'
 
 type Props = CameraOptions & {
@@ -102,7 +103,6 @@ function View(props: Props) {
   const rig = useMemo(hands, [])
   const reelTime = useRef(0)
   const splashTime = useRef(0)
-  const soundPlayed = useRef<Effect | undefined>(undefined)
   const loop = useRef(new FixedLoop())
   const previous = useRef(homePose())
   const pose = useRef(homePose())
@@ -144,6 +144,7 @@ function View(props: Props) {
       motion.reset()
       session.fishing.interrupt()
       interaction.interrupt()
+      session.stopPresentation()
     }
   }, [paused, session, interaction, motion])
 
@@ -153,10 +154,12 @@ function View(props: Props) {
     const { alpha, dropped } = loop.current.advance(paused || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
       const before = line.phase
+      input.checkHolds()
       if (input.interrupted) {
         input.interrupted = false
         line.interrupt()
         interaction.interrupt()
+        session.stopPresentation()
       }
       input.setLocked(line.locked)
       const frame = input.sample(pose.current.grounded, pose.current.velocity < 0)
@@ -184,14 +187,14 @@ function View(props: Props) {
       session.step(seconds, pulse, 'normal', pose.current)
       const slot = interaction.slot
       interaction.update(pose.current, frame.command, seconds, input.holding, input.controls.toggleUse,
-        input.touchAim, input.controls.toolHelp, frame.aimId)
+        input.touchAim, input.controls.toolHelp, frame.aimId, frame.press)
       if (frame.command === 'act' && slot === 0 && interaction.slot !== 0) sound.play('equip')
       if (before !== line.phase) {
         input.setLocked(line.locked)
         if (line.locked) pose.current = stop(pose.current)
         hudTime.current = 0
         if (line.phase !== 'Idle' && line.phase !== 'Charging') sound.play(line.phase)
-        if (line.phase === 'Bite' && low && !steady) navigator.vibrate?.(55)
+        if (line.phase === 'Bite' && low && !steady) haptic(55)
       }
       motion.step(previous.current, pose.current, seconds, steady || line.locked)
       landing = Math.max(landing, pose.current.landing)
@@ -229,26 +232,23 @@ function View(props: Props) {
     }
     input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
     if (camera instanceof PerspectiveCamera) {
-      rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing)
+      rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing, interaction.collecting)
     }
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.
     const warm = !shadowReady.current && gl.extensions.has('KHR_parallel_shader_compile')
     if (warm) gl.compile(world, camera, scene)
-    if (beds.sync(session.farm, pose.current)) {
+    // Keep the recoverable in-memory farm, but show the saved plants after a failed pickup.
+    if (beds.sync(session.status === 'error' ? session.inspection : session.farm, pose.current)) {
       shadowReady.current = false
       mirror.position.y = 0
     }
     beds.animate(session)
     flock.update(session, pose.current, sound)
     if (warm) gl.compile(flock.group, camera, scene)
-    if (session.careSound && !paused) {
-      sound.care(session.careSound)
+    if (!paused) {
+      presentContacts(session.contacts, session.time, sound, input.touchAim && !steady ? haptic : undefined)
       session.careSound = undefined
-    }
-    if (session.effect && soundPlayed.current !== session.effect && !paused) {
-      sound.play(session.effect.action)
-      soundPlayed.current = session.effect
     }
     const body = paused ? undefined : interaction.target
     const id = body?.id ?? ''

@@ -1,6 +1,7 @@
 import { species } from '../animals/config'
 import { pending } from '../animals/herd'
 import { bank, sites, tools, type Body } from './layout'
+import type { Intent } from './contact'
 import { TargetPicker } from './target'
 import { stage } from '../farm/farm'
 import { nearby, type Pose } from './navigation'
@@ -57,10 +58,18 @@ export class Interaction {
   private shownSuggestion = 0
   private awaitingTool = false
   private pouring = false
-  private gathering?: { id: string; index: number; produced: number; elapsed: number; duration: number }
+  private lastPress = 0
+  private gathering?: { intent: Intent; id: string; index: number; produced: number; elapsed: number; duration: number }
+
+  get collecting() {
+    return !!this.gathering
+  }
 
   interrupt() {
-    if (this.gathering) this.farm?.agents[this.gathering.index]?.collect(false)
+    if (this.gathering) {
+      this.farm?.contacts.cancel(this.gathering.intent)
+      this.farm?.agents[this.gathering.index]?.collect(false)
+    }
     delete this.gathering
     this.pouring = false
   }
@@ -138,7 +147,11 @@ export class Interaction {
   }
 
   update(pose: Pose, command: Command | undefined, dt: number, held = false, toggleUse = false,
-    touch = false, help = false, aimId?: string) {
+    touch = false, help = false, aimId?: string, press?: number) {
+    if (command === 'act' && press !== undefined) {
+      if (press <= this.lastPress) command = undefined
+      else this.lastPress = press
+    }
     const gate = this.farm?.farm.herd.open
     const slot = this.slot
     const supply = this.supply
@@ -153,9 +166,13 @@ export class Interaction {
   private dispatch(pose: Pose, command: Command | undefined, dt: number, held: boolean, toggleUse: boolean,
     aimId: string | undefined) {
     if (!this.farm?.inventoryPending) this.remaining -= dt
+    if (command === 'cancel' || typeof command === 'number' || typeof command === 'object') {
+      this.farm?.stopPresentation()
+    }
     if (command !== undefined) this.noteId = ''
     const active = toggleUse && (this.pouring || !!this.gathering)
     if (command === 'stopTool' || (active && command === 'act')) {
+      this.farm?.stopPresentation()
       this.interrupt()
       this.message = 'Đã dừng'
       this.remaining = 1
@@ -165,7 +182,10 @@ export class Interaction {
     if (!held || command !== undefined) this.pouring = false
     const gathering = this.gathering
     if (gathering && this.farm) {
-      if (!held || command !== undefined || this.target?.id !== gathering.id) {
+      const animal = this.farm.farm.herd.animals[gathering.index]
+      if (!held || command !== undefined || this.target?.id !== gathering.id || !this.farm.writable ||
+          this.slot !== gathering.intent.slot || animal?.id !== gathering.id || animal.produced !== gathering.produced ||
+          !pending(animal) || this.farm.agents[gathering.index]?.mode === 'sleep') {
         this.interrupt()
         this.remaining = 1.1
         this.message = 'Đã dừng · Sản phẩm vẫn còn'
@@ -173,7 +193,7 @@ export class Interaction {
       } else {
         gathering.elapsed += dt
         if (gathering.elapsed + 1e-8 >= gathering.duration) {
-          this.message = this.farm.gather(gathering.id, gathering.produced, gathering.duration)
+          this.message = this.farm.gather(gathering.id, gathering.produced, gathering.duration, gathering.intent)
           this.remaining = 2
           this.interrupt()
         }
@@ -231,6 +251,10 @@ export class Interaction {
       return
     }
     if (command === undefined) {
+      if (!this.farm?.writable) {
+        this.interrupt()
+        return
+      }
       const plot = body && this.farm?.farm.plots[body.id]
       if (
         plot?.tilled &&
@@ -238,12 +262,20 @@ export class Interaction {
         this.farm &&
         this.farm.time - plot.wateredAt >= balance.cooldown
       ) {
-        this.message = this.farm.perform(plot.id, 'water', 'lettuce')
+        this.message = this.farm.perform(plot.id, 'water', 'lettuce',
+          this.farm.contacts.begin('water', plot.id, this.slot, this.farm.time, this.lastPress))
         this.remaining = 0.8
       }
       return
     }
     this.remaining = 2.8
+    const session = this.farm
+    if (session && body && !session.writable) {
+      this.message = 'Chưa thể thao tác lúc này'
+      return
+    }
+    const begin = (kind: Intent['action']) =>
+      session!.contacts.begin(kind, body!.id, this.slot, session!.time, this.lastPress)
     const index = this.farm?.farm.herd.animals.findIndex((a) => a.id === body?.id) ?? -1
     const animal = this.farm?.farm.herd.animals[index]
     if (this.farm && animal && this.slot === 4 && species[animal.species].hold) {
@@ -253,13 +285,13 @@ export class Interaction {
       else if ((!held && !toggleUse) || this.farm.status !== 'ready') this.message = 'Giữ ' + duration + ' giây để thu'
       else {
         this.farm.agents[index]!.collect(true)
-        this.gathering = { id: animal.id, produced: animal.produced, elapsed: 0, duration, index }
+        this.gathering = { intent: begin('gather'), id: animal.id, produced: animal.produced, elapsed: 0, duration, index }
         this.remaining = 0
       }
-    } else if (this.farm && body?.id === 'valve') this.message = this.farm.irrigate()
+    } else if (this.farm && body?.id === 'valve') this.message = this.farm.irrigate(begin('irrigate'))
     else if (this.farm && body?.id === 'glass-door') this.message = 'Mở nhà kính tại quầy ven đường'
     else if (body && this.farm && hint(this.farm.farm.herd, body.id)) {
-      this.message = this.farm.care(body.id, pose)
+      this.message = this.farm.care(body.id, pose, begin('care'))
       this.remaining = 1.9
     } else if (this.farm && (body?.kind === 'stall' || body?.kind === 'crate')) {
       this.remaining = 0
@@ -274,7 +306,7 @@ export class Interaction {
       this.remaining = 1.6
       this.message =
         use && this.farm
-          ? this.farm.perform(body.id, use, this.supply === 'fertilizer' ? 'lettuce' : this.supply)
+          ? this.farm.perform(body.id, use, this.supply === 'fertilizer' ? 'lettuce' : this.supply, begin(use))
           : this.slot === 5
             ? tips[5]!
             : 'Cuốc · Túi hạt · Bình tưới · Giỏ'
@@ -312,7 +344,7 @@ export class Interaction {
       ? this.farm.status === 'error'
         ? 'Chưa lưu được túi đồ'
         : 'Đang lưu túi đồ…'
-      : this.message
+      : this.farm?.status === 'error' ? 'Chưa lưu được thay đổi' : this.message
     const body = fishing ? undefined : this.target
     const animal =
       body?.kind === 'animal' ? this.farm?.farm.herd.animals.findIndex((a) => a.id === body.id) : undefined
@@ -366,6 +398,7 @@ export class Interaction {
             ? 'Đến đầu bến hoặc đứng sát bờ hồ'
             : '',
       prompt:
+        this.farm?.inventoryPending || this.farm?.status === 'error' ? '' :
         body && this.suggested
           ? 'Cầm ' + tools[this.suggested]!.toLowerCase() + ' · ' + body.label
           : activity === 'sleep'

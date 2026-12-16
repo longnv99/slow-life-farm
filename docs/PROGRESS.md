@@ -9,7 +9,7 @@
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 có trong build. [Kiểm lại 0e30cba](evidence/06A/recheck-0e30cba/README.md) ngày 16/12/2026. Vuốt giả lập 60 Hz FAIL, máy thật và playtest UNVERIFIED. Theo dõi khung dài. |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01 · Chọn đích](evidence/06B/PB-01/README.md) theo [D67](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-02. |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md) và [PB-02](evidence/06B/PB-02/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-03. |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -18,6 +18,18 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06B · PB-02 · 16/12/2026
+
+Từ `3df2ffa` trên main sạch. Chủ dự án mở rộng ngoại lệ của PB-01 sang PB-02. Đã đồng bộ [roadmap](ROADMAP.md), [nghiệm thu](ACCEPTANCE.md), [phase](../phases/06b-interaction.md), [D69–70](DECISIONS.md) và [bàn giao](../PROJECT_HANDOVER.md).
+
+- [P09–P12, F03, F06, F08, A12](evidence/06B/PB-02/README.md). Một ID cho mỗi cạnh nhấn, một lần áp dụng cho từng lệnh farm. Giữ tick lệnh tức thời. Khi đang thu, kiểm lại ID, lứa, tầm, quyền ghi và sức chứa. Chỉ xác nhận hàng và thêm rau vào giỏ khi ghi đúng snapshot. Giữ khóa câu, preview giao dịch và schema world v5.
+- Trước sửa `npm.cmd run test:plan -- --task sub-phase --scope world,hands` dự kiến T2. Sau sửa lên T3 do Lake, FarmSession và App. Typecheck đầu lỗi kiểu phase, test túi đầy phát hiện denied bị đổi thành cancelled. Đã sửa và thử lại. Đo rig phát hiện âm nước sớm 2–5 frame ở 60–144 Hz. Sau chỉnh, [22/22 unit](evidence/06B/PB-02/unit.txt) qua, lệnh phát âm trùng frame chạm trên cả 10 mẫu.
+- [Ảnh lượt đầu](evidence/06B/PB-02/failed-first.png) còn hiển thị dự báo như đã cộng đồ, cảnh trống dù lưu lỗi. Dừng T3 đang chạy để sửa. Bản mới ghi rõ sản lượng, hiển thị lại cây trong bản đã lưu, giữ bộ nhớ cho xuất. [Chạy lại riêng ca lỗi](evidence/06B/PB-02/retry.txt) qua 1/1.
+- [Lượt T3 trước sửa capture](evidence/06B/PB-02/t3-first.txt) qua 239/239 unit và 79/81 browser. [Thử lại hai ca trượt](evidence/06B/PB-02/retry-both.txt) qua 4/4. Chromium có thể bỏ qua sự kiện mất capture, khiến bình tiếp tục tưới. Nay kiểm capture ngay trước tick. [23/23 unit PB-02](evidence/06B/PB-02/unit23.txt) qua. G02 nay đo camera chính, báo lỗi nếu thiếu ma trận, giữ nguyên so sánh 4 chữ số.
+- `npm.cmd run test:changed -- --task sub-phase --scope world,hands` trên Lake-DzMYcON5, [T3 exit 0](evidence/06B/PB-02/t3.txt). Static, 11/11 test bộ chọn, typecheck, lint, 240/240 unit và build qua. 81/81 browser, 1 worker, 21,3 phút. G02 qua, P12 chuột 39,97% và touch giả lập 40%. [Lỗi lưu](evidence/06B/PB-02/after/failed.png) giữ cây, [ghi thành công](evidence/06B/PB-02/after/saved.png) giữ đúng 2 rau sau reload.
+- [So ba lượt 60 giây](evidence/06B/PB-02/README.md), FPS trung bình 59,42 → 59,65, p95 16,8 → 16,7 ms, tổng khoảng >100 ms 8 → 4. Còn khung dài lúc chọn cần cả ba lượt. [Khung xới 496 ms](evidence/06B/PB-02/after/impact.jpg) · [Clip tưới](evidence/06B/PB-02/after/water.webm).
+- 06A vẫn PARTIAL. Giữ [PA02-01, PA04-01 và K11-03 / P06-02](KNOWN_ISSUES.md), cần máy thật và playtest thường/Giảm rung. Hoàn tất nghiệm thu đầy đủ 06A rồi chờ giao bước tiếp theo. Chưa mở PB-03.
 
 ## 06B · PB-01 · 16/12/2026
 

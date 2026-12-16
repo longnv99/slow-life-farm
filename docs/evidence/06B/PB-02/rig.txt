@@ -1,0 +1,50 @@
+import { createServer } from 'vite'
+import { PerspectiveCamera,Vector3 } from 'three'
+import { writeFile } from 'node:fs/promises'
+const server=await createServer({configFile:false,server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]}})
+try {
+const load=p=>server.ssrLoadModule(p)
+const {hands}=await load('/src/render/hands.ts')
+const {FarmSession}=await load('/src/farm/session.ts')
+const {homePose}=await load('/src/core/preview.ts')
+const {Interaction}=await load('/src/world/interaction.ts')
+const {FixedLoop}=await load('/src/core/loop.ts')
+const {Input}=await load('/src/input/input.ts')
+const {land,player}=await load('/src/world/layout.ts')
+const {presentContacts}=await load('/src/render/contact.ts')
+const rig=hands(), cam=new PerspectiveCamera(70,1366/768,.04,420), tip=new Vector3(),records=[]
+for(const hz of [30,60,90,144,12]) for(const slot of [1,3]){
+ const p={...homePose(),x:11.09,z:-3.49,yaw:-Math.PI,pitch:-.834}
+ const s=new FarmSession(()=>{}),i=new Interaction(s),loop=new FixedLoop(),input=new Input()
+ s.status='ready'
+ if(slot===3)s.farm.plots['plot-2'].tilled=true
+ cam.position.set(p.x,land.level+player.eye,p.z)
+ cam.rotation.set(p.pitch,p.yaw,0,'YXZ')
+ cam.updateMatrixWorld()
+ rig.motion.reset(slot)
+ rig.water.reset()
+ i.update(p,slot,1/60)
+ rig.update(cam,p,s,slot,1/hz,0,false,0)
+ input.aimId=i.target.id
+ input.send('act')
+ const r={hz,slot,frame:0,visual:null,audio:[],haptic:[],maxSamples:0}
+ for(let f=1;f<=hz*1.5;f++){
+   r.frame=f
+   loop.advance(1/hz, dt=>{
+    const prev=input.sample()
+    s.step(dt,false,'normal')
+    i.update(p,prev.command,dt,false,false,false,false,prev.aimId,prev.press)
+   })
+   rig.update(cam,p,s,slot,1/hz,0,false,0)
+   rig.edge.getWorldPosition(tip)
+   if(!r.visual && (slot===1?tip.y<=land.level+.1501:rig.water.flow>0))r.visual={f,at:s.time,y:tip.y,flow:rig.water.flow}
+   presentContacts(s.contacts,s.time,{play(action){r.audio.push({action,f,at:s.time})}},ms=>r.haptic.push(ms))
+   r.maxSamples=Math.max(r.maxSamples,rig.water.stream.count)
+ }
+ r.intent=s.contacts.last
+ r.delta=r.visual?.f-r.audio[0]?.f
+ records.push(r)
+ console.log(hz,slot,r.visual?.f,r.audio[0]?.f,r.delta,r.maxSamples)
+}
+await writeFile('test-results/pb02-rig.json',JSON.stringify(records,null,2))
+} finally {await server.close()}

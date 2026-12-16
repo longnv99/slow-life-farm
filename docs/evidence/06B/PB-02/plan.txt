@@ -1,0 +1,187 @@
+
+> slow-life-farm@0.0.1 test:plan
+> node scripts/test-changes.mjs --plan --task sub-phase --scope world,hands
+
+npm.cmd : warning: in the working copy of 'PROJECT_HANDOVER.md', LF will be replaced by CRLF the next time Git touches
+it
+At line:3 char:1
++ npm.cmd run test:plan -- --task sub-phase --scope world,hands *> test ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ACCEPTANCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ANIMATION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ASSET_MANIFEST.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DECISIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/KNOWN_ISSUES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/PROGRESS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ROADMAP.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TECHNICAL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TEST_STRATEGY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'phases/06b-interaction.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.test.mjs', LF will be replaced by CRLF the next time Git
+touches it
+warning: in the working copy of 'src/audio/farm.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/farm/session.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/input/browser.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/input/input.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/Lake.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/garden.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/handMotion.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hands.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hoeRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/wateringRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Garden.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Inventory.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/world/interaction.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/browser/fishing.spec.ts', LF will be replaced by CRLF the next time Git touches
+it
+warning: in the working copy of 'tests/browser/support.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PROJECT_HANDOVER.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ACCEPTANCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ANIMATION.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ASSET_MANIFEST.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DECISIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/KNOWN_ISSUES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/PROGRESS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/ROADMAP.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TECHNICAL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/TEST_STRATEGY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'phases/06b-interaction.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/test-strategy.test.mjs', LF will be replaced by CRLF the next time Git
+touches it
+warning: in the working copy of 'src/audio/farm.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/farm/session.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/input/browser.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/input/input.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/Lake.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/garden.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/handMotion.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hands.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/hoeRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/render/wateringRig.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Garden.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/ui/Inventory.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/world/interaction.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/browser/fishing.spec.ts', LF will be replaced by CRLF the next time Git touches
+it
+warning: in the working copy of 'tests/browser/support.ts', LF will be replaced by CRLF the next time Git touches it
+{
+  "tier": "T3",
+  "reasons": [
+    "task=sub-phase, minimum=T0",
+    "scope -> world",
+    "scope -> hands",
+    "scripts/test-strategy.mjs -> infra",
+    "scripts/test-strategy.test.mjs -> infra",
+    "src/audio/farm.ts -> audio",
+    "src/farm/session.ts -> architecture",
+    "src/input/browser.ts -> input",
+    "src/input/input.ts -> input",
+    "src/render/Lake.tsx -> architecture",
+    "src/render/contact.ts -> scene",
+    "src/render/garden.ts -> farm",
+    "src/render/handMotion.ts -> hands",
+    "src/render/hands.ts -> hands",
+    "src/render/hoeRig.ts -> hands",
+    "src/render/wateringRig.ts -> hands",
+    "src/ui/App.tsx -> architecture",
+    "src/ui/Garden.tsx -> farm",
+    "src/ui/Inventory.tsx -> inventory",
+    "src/world/contact.ts -> world",
+    "src/world/interaction.ts -> world",
+    "tests/browser/contact.spec.ts -> direct",
+    "tests/browser/fishing.spec.ts -> direct",
+    "tests/browser/support.ts -> shared or unmapped, T3",
+    "tests/unit/contact.test.ts -> direct"
+  ],
+  "unit": "all",
+  "browser": "all",
+  "projects": [
+    "chromium",
+    "chrome",
+    "edge"
+  ],
+  "base": "HEAD",
+  "files": [
+    "PROJECT_HANDOVER.md",
+    "README.md",
+    "docs/ACCEPTANCE.md",
+    "docs/ANIMATION.md",
+    "docs/ASSET_MANIFEST.md",
+    "docs/DECISIONS.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/PROGRESS.md",
+    "docs/ROADMAP.md",
+    "docs/TECHNICAL.md",
+    "docs/TEST_STRATEGY.md",
+    "docs/evidence/06B/PB-02/README.md",
+    "docs/evidence/06B/PB-02/before/0.json",
+    "docs/evidence/06B/PB-02/before/1.json",
+    "docs/evidence/06B/PB-02/before/2.json",
+    "docs/evidence/06B/PB-02/before/3.json",
+    "docs/evidence/06B/PB-02/before/dock.png",
+    "docs/evidence/06B/PB-02/before/hoe.json",
+    "docs/evidence/06B/PB-02/before/hoe.webm",
+    "docs/evidence/06B/PB-02/before/movement.webm",
+    "docs/evidence/06B/PB-02/before/water.json",
+    "docs/evidence/06B/PB-02/before/water.webm",
+    "docs/evidence/06B/PB-02/capture.txt",
+    "docs/evidence/06B/PB-02/failed-final.webm",
+    "docs/evidence/06B/PB-02/failed-first.png",
+    "docs/evidence/06B/PB-02/failed.png",
+    "docs/evidence/06B/PB-02/failed.webm",
+    "docs/evidence/06B/PB-02/g02-first.png",
+    "docs/evidence/06B/PB-02/goat-hold.png",
+    "docs/evidence/06B/PB-02/list.txt",
+    "docs/evidence/06B/PB-02/retry.txt",
+    "docs/evidence/06B/PB-02/rig.json",
+    "docs/evidence/06B/PB-02/rig.txt",
+    "docs/evidence/06B/PB-02/saved.png",
+    "docs/evidence/06B/PB-02/saved.webm",
+    "docs/evidence/06B/PB-02/sheep-hold.png",
+    "docs/evidence/06B/PB-02/t3-interrupted.txt",
+    "docs/evidence/06B/PB-02/unit-first.txt",
+    "docs/evidence/06B/PB-02/unit.txt",
+    "phases/06b-interaction.md",
+    "scripts/test-strategy.mjs",
+    "scripts/test-strategy.test.mjs",
+    "src/audio/farm.ts",
+    "src/farm/session.ts",
+    "src/input/browser.ts",
+    "src/input/input.ts",
+    "src/render/Lake.tsx",
+    "src/render/contact.ts",
+    "src/render/garden.ts",
+    "src/render/handMotion.ts",
+    "src/render/hands.ts",
+    "src/render/hoeRig.ts",
+    "src/render/wateringRig.ts",
+    "src/ui/App.tsx",
+    "src/ui/Garden.tsx",
+    "src/ui/Inventory.tsx",
+    "src/world/contact.ts",
+    "src/world/interaction.ts",
+    "tests/browser/contact.spec.ts",
+    "tests/browser/fishing.spec.ts",
+    "tests/browser/support.ts",
+    "tests/unit/contact.test.ts"
+  ],
+  "steps": [
+    "static",
+    "test:strategy",
+    "typecheck",
+    "lint",
+    "vitest",
+    "build",
+    "playwright"
+  ],
+  "workers": "1"
+}

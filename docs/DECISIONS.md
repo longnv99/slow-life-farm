@@ -126,3 +126,13 @@ Ngày 16/12/2026, chủ dự án cho phép triển khai [PB-01](../phases/06b-in
 Dùng tia chính trước rồi mới xét nón hỗ trợ 2°/4°. Giới hạn ổn định 0,35° chỉ phân hạng bên trong nón. Không xoay hộ camera. Khi có đích mới giữa lúc nhấn và xử lý, bỏ thao tác cũ. Nếu lệnh thu mất ID thì dừng. Vẫn cho phép tưới qua các ô theo cooldown cũ. Dùng bốn góc mảnh hoặc vòng dưới chân và tên đích thay cho tô kín bề mặt. [Ảnh và phép thử](evidence/06B/PB-01/README.md).
 
 Gợi ý dụng cụ mặc định tắt và chỉ áp dụng khi tay trống. Ưu tiên lựa chọn thủ công nếu đã cầm dụng cụ. Lần tương tác đầu trang bị theo nhãn, người chơi quyết định dùng hay hủy. Giữ xác nhận nhổ và giao dịch riêng. Lưu tùy chọn trong controls của settings v1, đọc được dữ liệu cũ, giữ world v5.
+
+### D69 · Mở có điều kiện đến PB-02
+
+Ngày 16/12/2026, chủ dự án mở rộng D67 đến [PB-02](../phases/06b-interaction.md) trên PB-01 ở `3df2ffa`. 06A vẫn PARTIAL. Giữ PA02-01 FAIL ở 60 Hz giả lập, yêu cầu đo trên máy thật, PA04-01 và playtest PB-01 chưa xác minh, K11-03 / P06-02 theo [backlog 11](../phases/11-qa.md). Hồi quy ảnh hưởng trực tiếp phải xử lý trong bước này. Giữ nguyên mọi ngưỡng, test và yêu cầu nghiệm thu đầy đủ trước khi đóng 06A. Không mở PB-03.
+
+### D70 · Tách thay đổi trong phiên, mốc trình diễn và xác nhận đã lưu
+
+Áp dụng [World Interaction](WORLD_INTERACTION.md) và D40. Lệnh tức thời giữ tick áp dụng cũ. Tay và âm đọc thời gian chơi, cùng mốc lưỡi cuốc hoặc đầu vòi. Lệnh thu có thời lượng chỉ gọi domain khi đủ thời gian giữ hợp lệ trên đúng ID và lứa. Nếu đã mất giữ tại tick kiểm ngưỡng, hủy trước khi tính thêm thời gian. Sau khi áp dụng, đổi công cụ chỉ dừng trình diễn.
+
+Mỗi lần nhấn có số thứ tự. Một lượt tưới liên tục có thể phát sinh nhiều lần áp dụng, mỗi lần có ID riêng và phải qua cooldown của ô. Từng snapshot mang theo nhóm phản hồi tương ứng trong bộ nhớ. Chỉ đưa nông sản vào giỏ trình diễn khi ghi thành công. Tạm dừng, bỏ clip, phát lại phản hồi hay haptic không thể tạo giao dịch. Không đổi world v5, FSM câu, khóa giao dịch hoặc quy tắc hoàn tác khi lỗi.

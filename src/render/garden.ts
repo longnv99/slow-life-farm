@@ -1,4 +1,4 @@
-import { impactAt } from './hoeRig'
+import { impact } from '../world/contact'
 import {
   Color,
   DoubleSide,
@@ -225,7 +225,8 @@ export function garden(maps: Maps) {
     const rand = generator(266)
     for (let i = 0; i < 28; i++) {
       const u =
-        e.action === 'till' ? (t * 0.8 - impactAt - rand() * 0.06) / 0.26 : (t - 0.18 - rand() * 0.22) / 0.58
+        e.action === 'till' ? (t * 0.8 - impact.till - (i ? rand() * 0.06 : 0)) / 0.26 :
+          (t - impact.sow / 0.8 - (i ? rand() * 0.22 : 0)) / 0.58
       const dx = rand() - 0.5,
         dz = rand() - 0.5
       if (u < 0 || u > 1) continue

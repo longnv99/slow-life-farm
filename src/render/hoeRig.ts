@@ -1,11 +1,12 @@
 import type { FarmSession } from '../farm/session'
+import { impact } from '../world/contact'
 
 // Metres from the rear grip along +Y. The cutting edge projects along -Z.
 // The handle and both sockets share a single transform throughout a stroke.
 export const hoeHead = 1.315
 export const hoeEdge = 0.153
 export const guideGrip = 0.285
-export const impactAt = 0.48
+export const impactAt = impact.till
 const smooth = (value: number) => {
   const t = Math.max(0, Math.min(1, value))
   return t * t * (3 - 2 * t)
@@ -21,9 +22,18 @@ export class HoeStroke {
   frame(effect: FarmSession['effect'], age: number, equipped: boolean, lower: number, dt: number) {
     if (effect !== this.seen && effect?.action === 'till' && age < 0.5 && equipped && lower < 0.15) {
       this.seen = effect
-      this.elapsed = 0
+      this.elapsed = age
     }
-    this.elapsed = equipped || (lower > 0 && lower < 1) ? this.elapsed + dt : 1
+    if (!effect && equipped) {
+      const easeOut = Math.max(0, 1 - dt * 16)
+      this.weight *= easeOut
+      this.guide *= easeOut
+      this.strike *= easeOut
+      return
+    }
+    // Sample active time, including when several simulation ticks share a frame.
+    this.elapsed = effect && effect === this.seen && equipped ? age :
+      lower > 0 && lower < 1 ? this.elapsed + dt : 1
     const t = this.elapsed
     // Raise both hands, accelerate through the arc, stop briefly at the
     // surface. Draw the head back before releasing the guide hand.

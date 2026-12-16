@@ -162,7 +162,7 @@ export class FarmAudio {
     if (this.muted || !ctx || !this.noise) return
     const [hz, duration, volume, count] = sounds[action]
     for (let i = 0; i < count; i++) {
-      const t = ctx.currentTime + i * 0.056 + (action === 'till' ? 0.16 : 0)
+      const t = ctx.currentTime + i * 0.056
       const source = ctx.createBufferSource()
       source.buffer = this.noise
       const filter = ctx.createBiquadFilter()
@@ -177,7 +177,7 @@ export class FarmAudio {
     if (action === 'pick' || action === 'till' || action === 'Bite' || action === 'Caught') {
       const tone = ctx.createOscillator()
       const gain = ctx.createGain()
-      const t = ctx.currentTime + 0.16
+      const t = ctx.currentTime + (action === 'till' ? 0 : 0.16)
       const note = action === 'Bite' ? 880 : action === 'Caught' ? 660 : 490
       tone.frequency.setValueAtTime(action === 'till' ? 145 : note, t)
       tone.frequency.exponentialRampToValueAtTime(action === 'till' ? 70 : note * 1.337, t + 0.08)

@@ -66,6 +66,16 @@ test('PB-01 targeting follows pose, input, settings, plots and visible focus', (
   includes(fix, 'target')
 })
 
+test('PB-02 contact tests follow the input, presentation and inventory paths', () => {
+  for (const path of ['src/world/contact.ts', 'src/render/contact.ts', 'src/render/hands.ts',
+    'src/audio/farm.ts', 'src/world/interaction.ts', 'src/input/input.ts', 'src/ui/Inventory.tsx', 'src/farm/farm.ts']) {
+    const planForFile = plan([path])
+    assert.equal(planForFile.tier, 'T2')
+    includes(planForFile, 'contact')
+    assert.equal(plan([path, 'src/render/Lake.tsx']).tier, 'T3')
+  }
+})
+
 test('PA-04 rig changes exercise grip, farm actions and the existing rod', () => {
   for (const path of ['src/render/hands.ts', 'src/render/handModel.ts', 'src/render/fishingRig.ts', 'src/render/hoeRig.ts', 'src/render/wateringRig.ts', 'src/render/harvestBasket.ts', 'tests/garden-actions.mjs', 'tests/hands.mjs', 'tests/hand-cost.mjs']) {
     const result = plan([path])

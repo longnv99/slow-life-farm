@@ -266,6 +266,7 @@ export function hands() {
     breath: number,
     steady: boolean,
     landing: number,
+    collecting = false,
   ) {
     let free = session.farm.unlocks.greenhouse ? Infinity : distance(camera, glassDoor)
     if (!session.farm.herd.open) free = Math.min(free, distance(camera, gate))
@@ -286,6 +287,7 @@ export function hands() {
       steady,
       session,
       breath,
+      collecting,
     )
     const shown = motion.slot
     body.visible = session.fishing.phase !== 'Caught'
@@ -343,7 +345,10 @@ export function hands() {
       tool.visible = shown === i + 1
     }
     water.update(shown === 3 && slot === 3 && motion.pour.tilt > 0 ? motion.pour.target : undefined, dt)
-    basket.update(session.effect, session.time)
+    // A frame can cover multiple harvests. Only committed snapshots feed the basket.
+    let pick
+    while ((pick = session.contacts.takeHarvest())) basket.update(pick, session.time)
+    basket.update(session.previewEffect, session.time)
     line.update(pose, session.fishing, slot, session.time, dt)
     const assist =
       fishing.approach(session.fishing.phase, dt, shown === 5) * Math.min(1, motion.action * 1.01)
