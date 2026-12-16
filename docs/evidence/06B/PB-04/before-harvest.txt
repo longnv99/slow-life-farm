@@ -1,0 +1,72 @@
+﻿1 lettuce EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 2590.5962000000004,
+  heap: 35644764,
+  after: 40926368,
+  errors: [],
+  log: [ [ 'lettuce', 'EChưa có cây · Ô đất 02+2 xà lách vào túi', 7, 2 ] ]
+}
+2 carrot EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 2059.1211000000003,
+  heap: 40524700,
+  after: 34441660,
+  errors: [],
+  log: [ [ 'carrot', 'EChưa có cây · Ô đất 02+3 cà rốt vào túi', 8, 3 ] ]
+}
+3 tomato EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 2031.0597999999954,
+  heap: 40541040,
+  after: 32586104,
+  errors: [],
+  log: [ [ 'tomato', 'ECây đang lớn · Ô đất 02', 8, 3 ] ]
+}
+4 strawberry EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 2254.3012000000017,
+  heap: 30624836,
+  after: 40940720,
+  errors: [],
+  log: [ [ 'strawberry', 'ECây đang lớn · Ô đất 02', 8, 3 ] ]
+}
+5 cabbage EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 2058.325299999997,
+  heap: 37855632,
+  after: 30609240,
+  errors: [],
+  log: [ [ 'cabbage', 'EChưa có cây · Ô đất 02+2 bắp cải vào túi', 7, 2 ] ]
+}
+6 sunflower EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 1785.4931000000215,
+  heap: 41521584,
+  after: 34610412,
+  errors: [],
+  log: [ [ 'sunflower', 'EChưa có cây · Ô đất 02', 8, 2 ] ]
+}
+7 potato EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 1906.1590999999898,
+  heap: 39173092,
+  after: 35688720,
+  errors: [],
+  log: [ [ 'potato', 'EChưa có cây · Ô đất 02', 8, 4 ] ]
+}
+8 pumpkin EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 1933.973100000003,
+  heap: 39857412,
+  after: 34234588,
+  errors: [],
+  log: [ [ 'pumpkin', 'EChưa có cây · Ô đất 02+2 bí đỏ vào túi', 8, 2 ] ]
+}

@@ -3,6 +3,8 @@ import { crops, type CropId } from '../farm/config'
 import type { Effect } from '../farm/session'
 import { basketAngle } from './implements'
 import { harvestGeometry } from './plants'
+import { harvest } from './gardenRig'
+import { impact } from '../world/contact'
 
 // Positions in the unrotated weave, in millimetres. Leave the handle free.
 const seats = [
@@ -31,7 +33,7 @@ export function harvestBasket(options: Partial<typeof harvestDisplay> = {}) {
   // Hidden meshes stay in the rig for disposal and reuse. At most one
   // geometry per crop and one active mesh per seat, independent of yield.
   const pool: Fruit[] = []
-  const queue: { mesh: Fruit; base: number; from: number; fadeAt: number }[] = []
+  const queue: { mesh: Fruit; base: Vector3; size: number; from: number; fadeAt: number; pick: Effect; first: boolean }[] = []
   const vertex = new Vector3()
   let cursor = 0
   let seen: Effect | undefined
@@ -50,14 +52,26 @@ export function harvestBasket(options: Partial<typeof harvestDisplay> = {}) {
     return mesh
   }
 
-  function animate(now: number) {
+  function animate(now: number, gesture?: Effect, fruit?: Vector3) {
     while (queue.length && now >= queue[0]!.fadeAt + interval) queue.shift()!.mesh.visible = false
     for (const item of queue) {
       const { mesh, base, from, fadeAt } = item
-      const enter = smooth((now - last) / 0.38)
+      const age = gesture?.intent && gesture.intent === item.pick.intent && fruit ? now - gesture.start : Infinity
+      const enter = age < .81 ? smooth((age-.665)/.145) : smooth((now - last) / 0.38)
       const leave = interval > 0 ? smooth((now - fadeAt) / interval) : 0
-      const alpha = (from + (1 - from) * enter) * (1 - leave)
-      mesh.position.z = base - 0.011 * (1 - alpha)
+      let alpha = (from + (1 - from) * enter) * (1 - leave)
+      mesh.position.copy(base)
+      mesh.scale.setScalar(item.size)
+      if (item.first && fruit && age >= impact.pick && age < .81) {
+        // The very same committed mesh travels from the crop to the fingers
+        // and down into its own seat. A failed write creates no travelling mesh.
+        const style = harvest[crops[item.pick.crop].model]
+        const drop = smooth((age-.645)/.165)
+        group.worldToLocal(mesh.position.copy(fruit)).lerp(base,drop)
+        const shrink = smooth((age-impact.pick)/.245)
+        mesh.scale.setScalar((style.size*(1-shrink)+1.12*shrink)*(1-drop)+item.size*drop)
+        alpha = 1
+      } else mesh.position.z -= .011 * (1-alpha)
       mesh.material.opacity = alpha
       const fading = alpha < 1
       if (mesh.material.transparent !== fading) {
@@ -68,7 +82,7 @@ export function harvestBasket(options: Partial<typeof harvestDisplay> = {}) {
     }
   }
 
-  function update(effect: Effect | undefined, now: number) {
+  function update(effect: Effect | undefined, now: number, gesture?: Effect, fruit?: Vector3) {
     if (effect !== seen && effect?.action === 'pick' && limit > 0) {
       // Settle the previous window before restarting. A partial fade
       // reverses softly. Items already gone cannot be resurrected.
@@ -94,7 +108,7 @@ export function harvestBasket(options: Partial<typeof harvestDisplay> = {}) {
         mesh.position.set(x / 1000, y / 1000, height)
         mesh.material.opacity = 0
         mesh.visible = true
-        queue.push({ mesh, base: mesh.position.z, from: 0, fadeAt: 0 })
+        queue.push({ mesh, base: mesh.position.clone(), size: mesh.scale.x, from: 0, fadeAt: 0, pick: effect, first: !i })
         cursor = (cursor + 1) % limit
       }
       interval = Math.max(0, fadeSeconds) / queue.length
@@ -104,7 +118,7 @@ export function harvestBasket(options: Partial<typeof harvestDisplay> = {}) {
       })
     }
     seen = effect
-    if (queue.length) animate(now)
+    if (queue.length) animate(now, gesture, fruit)
   }
 
   return { group, update }

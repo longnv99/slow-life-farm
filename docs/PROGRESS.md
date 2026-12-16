@@ -9,7 +9,7 @@
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 có trong build. [Kiểm lại 0e30cba](evidence/06A/recheck-0e30cba/README.md) ngày 16/12/2026. Vuốt giả lập 60 Hz FAIL, máy thật và playtest UNVERIFIED. Theo dõi khung dài. |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md), [PB-02](evidence/06B/PB-02/README.md) và [PB-03](evidence/06B/PB-03/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-04. |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md), [PB-02](evidence/06B/PB-02/README.md), [PB-03](evidence/06B/PB-03/README.md) và [PB-04](evidence/06B/PB-04/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-05A. |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -18,6 +18,12 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06B · PB-04 · 16/12/2026
+
+**PARTIAL.** Từ `3d1d40b` trên main sạch, task sub-phase. [D69 và D73](DECISIONS.md) mở đúng PB-04. [Hồ sơ vườn](evidence/06B/PB-04/README.md) theo F01–F12. Gieo và hái theo dãy, cử chỉ hai tay, giỏ theo lứa đã ghi, đất, lá, van và dòng nước. Giữ toàn bộ issue, yêu cầu máy đích và playtest. Dừng trước PB-05A.
+
+[D71 T2](evidence/06B/PB-04/t2.txt) mới qua 269 unit và 77 Chromium, một worker. [Ảnh và 20 clip đối chiếu](evidence/06B/PB-04/compare.html) gồm tám giống, dụng cụ và van. Cùng tuyến cà chua 3 × 60 giây mỗi bản, trung vị FPS trung bình 58,60 → 57,52, khung trên 100 ms tăng từ 12 lên 16. Giữ [PB04-01/02](KNOWN_ISSUES.md) mở.
 
 ## 06B · PB-03 · 16/12/2026
 

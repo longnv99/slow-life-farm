@@ -1,0 +1,92 @@
+{
+  "browser": "160.0.8195.19",
+  "load": 2819.2517,
+  "heap": 33841604,
+  "frames": 790,
+  "ms": 15016.1,
+  "mean": 52.61019838706455,
+  "fps": 59.88023952095548,
+  "p95": 16.80000000000291,
+  "p99": 66.70000000000073,
+  "maxFrameMs": 350,
+  "longFrames100ms": 5,
+  "spikes": [
+    {
+      "afterMs": 1116.6000000000004,
+      "dt": 333.40000000000146,
+      "draw": 34,
+      "label": "EĐã xới đất · Ô đất 02Đất đã tơi · Chọn túi hạt"
+    },
+    {
+      "afterMs": 1933.199999999999,
+      "dt": 133.40000000000146,
+      "draw": 30,
+      "label": "EGieo xà lách · Ô đất 02"
+    },
+    {
+      "afterMs": 4633.1,
+      "dt": 133.40000000000146,
+      "draw": 35,
+      "label": "EGiữ để tưới · Ô đất 02Độ ẩm 40%"
+    },
+    {
+      "afterMs": 11666.199999999999,
+      "dt": 350,
+      "draw": 45,
+      "label": "Đang lưu túi đồ…"
+    },
+    {
+      "afterMs": 12182.800000000001,
+      "dt": 166.70000000000073,
+      "draw": 44,
+      "label": "ECây đang lớn · Ô đất 01+3 cà chua vào túi · Cây ra lứa mới"
+    }
+  ],
+  "medianDraws": 36,
+  "maxDraws": 141,
+  "after": 36468824,
+  "errors": [],
+  "log": [
+    [
+      "hoe",
+      "EĐã xới đất · Ô đất 02Đất đã tơi · Chọn túi hạt",
+      8
+    ],
+    [
+      "sow",
+      "EĐã có cây · Ô đất 02Đã gieo xà lách",
+      9
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Độ ẩm 40%",
+      11
+    ],
+    [
+      "guard",
+      "EĐã có cây · Ô đất 03Ô này đã có cây",
+      14
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Độ ẩm 90%",
+      15
+    ],
+    [
+      "tomato",
+      "ECây đang lớn · Ô đất 01+3 cà chua vào túi · Cây ra lứa mới",
+      17,
+      3
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Độ ẩm 100%",
+      19
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      22
+    ]
+  ]
+}

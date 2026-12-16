@@ -1,0 +1,121 @@
+﻿
+> slow-life-farm@0.0.1 test:strategy
+> node --test scripts/test-strategy.test.mjs
+
+TAP version 13
+# [reuse PASS] a C:\\Users\\longlit\\AppData\\Local\\Temp\\farm-qa-8kiDiu
+# [reuse PASS] b C:\\Users\\longlit\\AppData\\Local\\Temp\\farm-qa-8kiDiu
+# Subtest: T0 only for static files, combined changes take the higher risk
+ok 1 - T0 only for static files, combined changes take the higher risk
+  ---
+  duration_ms: 13.3185
+  ...
+# Subtest: a local fix gets direct tests, view changes also require a browser
+ok 2 - a local fix gets direct tests, view changes also require a browser
+  ---
+  duration_ms: 9.9363
+  ...
+# Subtest: new, directly changed suites are kept, even outside the domain table
+ok 3 - new, directly changed suites are kept, even outside the domain table
+  ---
+  duration_ms: 4.0535
+  ...
+# Subtest: scope adds to the diff, deduplicates and selects downstream journeys
+ok 4 - scope adds to the diff, deduplicates and selects downstream journeys
+  ---
+  duration_ms: 2.8762
+  ...
+# Subtest: T2 covers farm clock via unit, pending save and fishing via smoke
+ok 5 - T2 covers farm clock via unit, pending save and fishing via smoke
+  ---
+  duration_ms: 2.1562
+  ...
+# Subtest: PB-01 targeting follows pose, input, settings, plots and visible focus
+ok 6 - PB-01 targeting follows pose, input, settings, plots and visible focus
+  ---
+  duration_ms: 20.1228
+  ...
+# Subtest: PB-02 contact tests follow the input, presentation and inventory paths
+ok 7 - PB-02 contact tests follow the input, presentation and inventory paths
+  ---
+  duration_ms: 5.6548
+  ...
+# Subtest: PB-04 covers row gestures, growth, save receipts and visible tool contacts
+ok 8 - PB-04 covers row gestures, growth, save receipts and visible tool contacts
+  ---
+  duration_ms: 3.2189
+  ...
+# Subtest: PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio
+ok 9 - PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio
+  ---
+  duration_ms: 9.5699
+  ...
+# Subtest: PA-04 rig changes exercise grip, farm actions and the existing rod
+ok 10 - PA-04 rig changes exercise grip, farm actions and the existing rod
+  ---
+  duration_ms: 12.5008
+  ...
+# Subtest: known shared paths and phase closure select their consumers without automatic full testing
+ok 11 - known shared paths and phase closure select their consumers without automatic full testing
+  ---
+  duration_ms: 19.6529
+  ...
+# Subtest: unbounded impact, explicit request, release and high-risk architecture cannot be downgraded
+ok 12 - unbounded impact, explicit request, release and high-risk architecture cannot be downgraded
+  ---
+  duration_ms: 3.7118
+  ...
+# Subtest: invalid intent or missing targets do not silently pass
+ok 13 - invalid intent or missing targets do not silently pass
+  ---
+  duration_ms: 1.2704
+  ...
+# Subtest: module suites and smoke titles still exist on disk
+ok 14 - module suites and smoke titles still exist on disk
+  ---
+  duration_ms: 159.1882
+  ...
+# Subtest: phase and milestone CLI refuse a missing cumulative base
+ok 15 - phase and milestone CLI refuse a missing cumulative base
+  ---
+  duration_ms: 764.3665
+  ...
+# Subtest: reverse imports cross fixtures, cycles, dynamic imports and nested suites
+ok 16 - reverse imports cross fixtures, cycles, dynamic imports and nested suites
+  ---
+  duration_ms: 880.5078
+  ...
+# Subtest: future DOM-only journeys stay covered until mapped
+ok 17 - future DOM-only journeys stay covered until mapped
+  ---
+  duration_ms: 0.4725
+  ...
+# Subtest: resource limits and exclusive journeys
+ok 18 - resource limits and exclusive journeys
+  ---
+  duration_ms: 0.9117
+  ...
+# Subtest: skips, failure, unexpected IDs and incomplete runs do not certify a batch
+ok 19 - skips, failure, unexpected IDs and incomplete runs do not certify a batch
+  ---
+  duration_ms: 0.5771
+  ...
+# Subtest: reuse requires matching inputs, a fresh run invalidates stale green even if interrupted
+ok 20 - reuse requires matching inputs, a fresh run invalidates stale green even if interrupted
+  ---
+  duration_ms: 80.4588
+  ...
+# Subtest: cache ignores invocation IDs but includes test, browser and build environment
+ok 21 - cache ignores invocation IDs but includes test, browser and build environment
+  ---
+  duration_ms: 1.2565
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2447.0754

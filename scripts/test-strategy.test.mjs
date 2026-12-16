@@ -86,6 +86,17 @@ test('PB-02 contact tests follow the input, presentation and inventory paths', (
   }
 })
 
+test('PB-04 covers row gestures, growth, save receipts and visible tool contacts', () => {
+  for (const file of ['src/render/gardenRig.ts','src/render/garden.ts','src/render/harvestBasket.ts',
+      'src/world/interaction.ts','src/farm/session.ts','src/input/browser.ts','src/ui/Garden.tsx',
+      'src/render/Lake.tsx','src/persistence/save.ts','src/inventory/items.ts','src/core/loop.ts']) {
+    const result = plan([file])
+    assert.equal(result.tier,'T2')
+    includes(result,'gardening')
+    checkUnits(result,['gardening'])
+  }
+})
+
 test('PB-03 shares object guards with targeting, locomotion, AI, camera, hands, UI and audio', () => {
   for (const name of ['world','movement','session','input','animals','camera','scene','hands','ui','shell','audio']) {
     const result = plan([], { task: 'sub-phase', scope: [name] })

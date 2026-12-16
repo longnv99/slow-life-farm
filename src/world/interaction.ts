@@ -57,7 +57,13 @@ export class Interaction {
   private suggested = 0
   private shownSuggestion = 0
   private awaitingTool = false
-  private pouring = false
+  private row?: {
+    action: 'water' | 'sow' | 'pick'
+    supply: Supply
+    slot: number
+    visited: Set<string>
+    total: number
+  }
   private lastPress = 0
   private gathering?: { intent: Intent; id: string; index: number; produced: number; elapsed: number; duration: number }
 
@@ -75,7 +81,7 @@ export class Interaction {
       this.farm?.agents[this.gathering.index]?.collect(false)
     }
     delete this.gathering
-    this.pouring = false
+    delete this.row
   }
 
   constructor(farm?: FarmSession) {
@@ -196,7 +202,7 @@ export class Interaction {
       this.farm?.stopPresentation()
     }
     if (command !== undefined) this.noteId = ''
-    const active = toggleUse && (this.pouring || !!this.gathering)
+    const active = toggleUse && ((this.row && this.row.action !== 'sow') || this.gathering)
     if (command === 'stopTool' || (active && command === 'act')) {
       this.farm?.stopPresentation()
       this.interrupt()
@@ -205,7 +211,7 @@ export class Interaction {
       return
     }
     if (active) held = true
-    if (!held || command !== undefined) this.pouring = false
+    if (!held || command !== undefined) delete this.row
     const gathering = this.gathering
     if (gathering && this.farm) {
       const animal = this.farm.farm.herd.animals[gathering.index]
@@ -245,7 +251,7 @@ export class Interaction {
         return
       }
     }
-    if (command === undefined && !this.pouring) return
+    if (command === undefined && !this.row) return
     if (command === 'cancel') {
       this.slot = this.remaining = 0
       return
@@ -277,21 +283,18 @@ export class Interaction {
       return
     }
     if (command === undefined) {
-      if (!this.farm?.writable) {
+      const row = this.row
+      if (!this.farm?.writable || !row || row.slot !== this.slot || row.supply !== this.supply) {
         this.interrupt()
         return
       }
-      const plot = body && this.farm?.farm.plots[body.id]
-      if (
-        plot?.tilled &&
-        plot.moisture < 100 &&
-        this.farm &&
-        this.farm.time - plot.wateredAt >= balance.cooldown
-      ) {
-        this.message = this.farm.perform(plot.id, 'water', 'lettuce',
-          this.farm.contacts.begin('water', plot.id, this.slot, this.farm.time, this.lastPress))
-        this.remaining = 0.8
-      }
+      const plot = body?.kind === 'plot' && this.farm.farm.plots[body.id]
+      if (!plot || !plot.tilled || row.visited.has(plot.id)) return
+      if (row.action === 'water' && (plot.moisture >= 100 ||
+          Math.round(this.farm.time * 1e6) / 1e6 - plot.wateredAt < balance.cooldown)) return
+      if (row.action === 'sow' && plot.cropId) return
+      if (row.action === 'pick' && stage(plot) !== 'mature') return
+      this.workPlot(this.farm, plot.id, row.action)
       return
     }
     this.remaining = 2.8
@@ -346,17 +349,40 @@ export class Interaction {
     } else if (body?.kind === 'plot') {
       const action = [null, 'till', this.supply === 'fertilizer' ? 'feed' : 'sow', 'water', 'pick'] as const
       const use = action[this.slot]
-      this.pouring = (held || toggleUse) && use === 'water'
-      this.remaining = 1.6
-      this.message =
-        use && this.farm
-          ? this.farm.perform(body.id, use, this.supply === 'fertilizer' ? 'lettuce' : this.supply, begin(use))
-          : this.slot === 5
-            ? tips[5]!
-            : 'Cuốc · Túi hạt · Bình tưới · Giỏ'
+      if (use && session) {
+        if ((held || (toggleUse && use !== 'sow')) && (use === 'water' || use === 'sow' || use === 'pick')) {
+          this.row = { action: use, supply: this.supply, slot: this.slot, visited: new Set(), total: 0 }
+        }
+        this.workPlot(session, body.id, use)
+      } else this.message = this.slot === 5 ? tips[5]! : 'Cuốc · Túi hạt · Bình tưới · Giỏ'
     } else {
       if (body?.note) this.noteId = body.id
       this.message = body?.note || tips[this.slot]!
+    }
+  }
+
+  private workPlot(session: FarmSession, id: string, action: 'till' | 'sow' | 'feed' | 'water' | 'pick') {
+    const row = this.row
+    const crop = this.supply === 'fertilizer' ? 'lettuce' : this.supply
+    const plot = session.farm.plots[id]
+    const intent = session.contacts.begin(action, id, this.slot, session.time, this.lastPress)
+    this.message = session.perform(id, action, crop, intent)
+    this.remaining = 1.6
+    if (!row || action === 'water') return
+    if (intent.state === 'applied') {
+      row.visited.add(id)
+      if (action === 'pick' && plot?.cropId) {
+        row.total += crops[plot.cropId].yield
+        // The HUD gates the entire receipt on the committed inventory.
+        if (row.visited.size > 1) this.message = '+' + row.total + ' nông sản vào túi · ' + row.visited.size + ' ô'
+      }
+    } else if (action === 'pick' && plot && stage(plot) === 'mature') {
+      if (row.total) this.message = 'Túi đầy · Đã thu ' + row.total + ' · Cây vẫn trên luống'
+      delete this.row
+    }
+    if (action === 'sow' && !session.farm.inventory[seed(crop)]) {
+      if (intent.state === 'applied') this.message += ' · Hết hạt'
+      delete this.row
     }
   }
 
@@ -425,7 +451,7 @@ export class Interaction {
               : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem')
     return {
       placing: !!objects?.preview,
-      usingTool: !!this.gathering || this.pouring,
+      usingTool: !!this.gathering || !!this.row,
       gathering: this.gathering ? this.gathering.elapsed / this.gathering.duration : 0,
       animal: animal ?? -1,
       fishing,

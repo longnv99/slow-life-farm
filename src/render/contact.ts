@@ -7,11 +7,14 @@ export function presentContacts(contacts: Contacts, now: number, sound: Pick<Far
   vibrate?: (ms: number) => void) {
   let pulse = 0
   let contact
-  while ((contact = contacts.take(now))) {
+  while ((contact = contacts.take(now, true))) {
     const { action, id } = contact.intent
     if (action === 'care') sound.care(id)
     else if (action === 'gather') sound.care('nest')
-    else if (action === 'irrigate') sound.care('pond')
+    else if (action === 'irrigate') {
+      sound.play('click')
+      sound.play('water')
+    }
     else sound.play(action)
     if (action === 'till') pulse = 14
     else if (action === 'pick' || action === 'gather') pulse = Math.max(pulse, 9)

@@ -1,5 +1,6 @@
 import type { FarmSession } from '../farm/session'
 import { impact } from '../world/contact'
+import { bodies, type Body } from '../world/layout'
 
 // Metres from the rear grip along +Y. The cutting edge projects along -Z.
 // The handle and both sockets share a single transform throughout a stroke.
@@ -13,6 +14,7 @@ const smooth = (value: number) => {
 }
 
 export class HoeStroke {
+  target: Body | undefined
   weight = 0
   strike = 0
   guide = 0
@@ -22,6 +24,7 @@ export class HoeStroke {
   frame(effect: FarmSession['effect'], age: number, equipped: boolean, lower: number, dt: number) {
     if (effect !== this.seen && effect?.action === 'till' && age < 0.5 && equipped && lower < 0.15) {
       this.seen = effect
+      this.target = bodies.find(b => b.id === effect.id)
       this.elapsed = age
     }
     if (!effect && equipped) {

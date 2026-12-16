@@ -228,18 +228,19 @@ function View(props: Props) {
     }
     input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
     if (camera instanceof PerspectiveCamera) {
-      rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing, interaction.collecting, cabin.flowers)
+      rig.update(camera, pose.current, session, interaction.slot, paused ? 0 : dt, eye.breath, steady, landing,
+        interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current))
     }
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.
     const warm = !shadowReady.current && gl.extensions.has('KHR_parallel_shader_compile')
     if (warm) gl.compile(world, camera, scene)
     // Keep the recoverable in-memory farm, but show the saved plants after a failed pickup.
-    if (beds.sync(session.status === 'error' ? session.inspection : session.farm, pose.current)) {
+    if (beds.sync(session.status === 'error' ? session.inspection : session.farm, pose.current, session)) {
       shadowReady.current = false
       mirror.position.y = 0
     }
-    beds.animate(session)
+    beds.animate(session, rig)
     flock.update(session, pose.current, sound)
     if (warm) gl.compile(flock.group, camera, scene)
     if (!paused) {
@@ -254,6 +255,8 @@ function View(props: Props) {
       hudTime.current = 0.125
     }
     input.aimId = id
+    input.canSweep = body?.kind === 'plot' && (interaction.slot === 4 ||
+      (interaction.slot === 2 && interaction.supply !== 'fertilizer'))
     input.canPour = (interaction.slot === 3 && body?.kind === 'plot') ||
       (interaction.slot === 4 && body?.kind === 'animal')
     highlight.update(body, pose.current)

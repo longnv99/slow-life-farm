@@ -1,0 +1,14 @@
+﻿1 lettuce EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 2697.8411000000006,
+  heap: 30459320,
+  after: 44948732,
+  errors: [],
+  log: [
+    [ 'hoe', 'EĐã xới đất · Ô đất 02Đất đã tơi · Chọn túi hạt', 9 ],
+    [ 'sow', 'EĐã có cây · Ô đất 02Đã gieo xà lách', 10 ],
+    [ 'pour', 'EGiữ để tưới · Ô đất 02Độ ẩm 40%', 14 ],
+    [ 'leaves', 'EGiữ để tưới · Ô đất 03Độ ẩm 50%', 17 ]
+  ]
+}

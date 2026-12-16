@@ -1,0 +1,68 @@
+{
+  "browser": "160.0.8195.19",
+  "load": 3514.3505000000005,
+  "heap": 37140828,
+  "frames": 641,
+  "ms": 15032.7,
+  "mean": 42.6403773107958,
+  "fps": 59.88023952095548,
+  "p95": 33.400000000001455,
+  "p99": 83.39999999999782,
+  "maxFrameMs": 100.09999999999854,
+  "longFrames100ms": 1,
+  "spikes": [
+    {
+      "afterMs": 10299.5,
+      "dt": 100.09999999999854,
+      "draw": 105,
+      "label": "EXem · Ô đất 03Bàn tay"
+    }
+  ],
+  "medianDraws": 38,
+  "maxDraws": 139,
+  "after": 35635228,
+  "errors": [],
+  "log": [
+    [
+      "hoe",
+      "EĐã xới đất · Ô đất 02Đất đã tơi · Chọn túi hạt",
+      8
+    ],
+    [
+      "sow",
+      "EĐã có cây · Ô đất 02Đã gieo xà lách",
+      10
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Độ ẩm 40%",
+      12
+    ],
+    [
+      "guard",
+      "EĐã có cây · Ô đất 03Ô này đã có cây",
+      15
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Độ ẩm 90%",
+      16
+    ],
+    [
+      "tomato",
+      "ECây đang lớn · Ô đất 01+3 cà chua vào túi · Cây ra lứa mới",
+      19,
+      3
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Độ ẩm 100%",
+      21
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      24
+    ]
+  ]
+}

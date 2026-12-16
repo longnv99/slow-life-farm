@@ -1,7 +1,7 @@
 import { purchase, type Purchase } from './expansion'
 import { species } from '../animals/config'
 import type { SaveRepository } from '../persistence/save'
-import { act, advance, irrigate, createFarm, stage, type Action, type Farm, type Result } from './farm'
+import { act, advance, irrigate, createFarm, stage, type Action, type Farm, type Plot, type Result } from './farm'
 import type { CropId, Speed, Weather } from './config'
 import { adjust } from '../inventory/items'
 import { trade, relief, type Order } from '../inventory/trade'
@@ -21,6 +21,8 @@ export type Effect = {
   crop: CropId
   phase: ReturnType<typeof stage>
   start: number
+  before?: Plot
+  intent?: Intent
 }
 export class FarmSession {
   readonly contacts = new Contacts()
@@ -258,7 +260,7 @@ export class FarmSession {
     const previous = this.farm.plots[id]
     const result = act(this.farm, id, action, crop, Math.round(this.time * 1e6) / 1e6)
     const effect: Effect | undefined = previous && {
-      id, action, crop: previous.cropId ?? crop, phase: stage(previous), start: this.time,
+      id, action, crop: previous.cropId ?? crop, phase: stage(previous), start: this.time, before: previous, intent,
     }
     return this.apply(intent, result, effect)
   }

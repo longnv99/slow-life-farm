@@ -1,0 +1,46 @@
+﻿1 lettuce EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 2698.1364000000003,
+  heap: 35108408,
+  after: 32892044,
+  errors: [],
+  log: [
+    [ 'hoe', 'EĐã xới đất · Ô đất 02Đất đã tơi · Chọn túi hạt', 9 ],
+    [ 'sow', 'EĐã có cây · Ô đất 02Đã gieo xà lách', 10 ],
+    [ 'pour', 'EGiữ để tưới · Ô đất 02Độ ẩm 40%', 12 ],
+    [ 'guard', 'EĐã có cây · Ô đất 03Ô này đã có cây', 15 ],
+    [ 'leaves', 'EGiữ để tưới · Ô đất 03', 17 ],
+    [ 'lettuce', 'EChưa có cây · Ô đất 01', 22, 2 ]
+  ]
+}
+2 carrot EXem · Ô đất 02
+{
+  browser: '160.0.8195.19',
+  load: 2942.0129000000015,
+  heap: 36677584,
+  after: 31615220,
+  errors: [],
+  log: [
+    [ 'hoe', 'EĐã xới đất · Ô đất 02Đất đã tơi · Chọn túi hạt', 8 ],
+    [ 'sow', 'EĐã có cây · Ô đất 02Đã gieo xà lách', 10 ],
+    [ 'pour', 'EGiữ để tưới · Ô đất 02Độ ẩm 40%', 12 ],
+    [ 'guard', 'EĐã có cây · Ô đất 03Ô này đã có cây', 15 ],
+    [ 'leaves', 'EGiữ để tưới · Ô đất 03Độ ẩm 90%', 16 ],
+    [ 'carrot', 'Giỏ tre đựng rau đến kỳ thu hoạch.', 21, 0 ]
+  ]
+}
+node : file:///E:/Documents/my_project/slow-life-farm/test-results/pb04/probe.mjs:83
+At line:2 char:57
++ ... ing]::UTF8; node test-results/pb04/probe.mjs before clip 8 *> test-re ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///E:/Docu...04/probe.mjs:83:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+if(errors.length||!db.data.inventory[crop])throw Error('check commands')
+                                                 ^
+
+Error: check commands
+    at file:///E:/Documents/my_project/slow-life-farm/test-results/pb04/probe.mjs:83:50
+
+Node.js v22.14.0

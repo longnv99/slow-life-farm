@@ -43,7 +43,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
     if (!action || action === 'inventory' || action === 'journal' || action === 'hud') return
     if (event.type === 'keydown' && (event.altKey || event.ctrlKey || event.metaKey)) return
     event.preventDefault()
-    if (drag && (action === 'act' || action === 'cancel')) drag.distance = Infinity
+    if (drag && (action === 'act' || action === 'cancel' || action.startsWith('slot'))) drag.distance = Infinity
     if (!event.repeat) input.key(event.code, event.type === 'keydown')
   }
 
@@ -70,12 +70,24 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
         if (drag) return
         const pour = event.pointerType === 'mouse' && (input.canPour || input.rod)
         const id = event.pointerId
-        if (pour) input.hold(id, true, () => {
+        const captured = () => {
           if (area.hasPointerCapture(id)) return true
           if (drag?.id === id) drag = undefined
           return false
-        })
+        }
+        if (pour) input.hold(id, true, captured)
         drag = { id, x: event.clientX, y: event.clientY, distance: 0, pour, aimId: input.aimId }
+        // Looking around starts with the same mouse button. Only arm a row
+        // after a stationary hold. Short clicks still use the release path.
+        if (event.pointerType === 'mouse' && input.canSweep && !input.holding) {
+          const pending = drag
+          window.setTimeout(() => {
+            if (drag !== pending || pending.distance >= 5 || !input.canSweep ||
+                pending.aimId !== input.aimId || input.holding || !captured()) return
+            pending.pour = true
+            input.hold(id, true, captured)
+          }, 160)
+        }
       }
       area.setPointerCapture(event.pointerId)
     },

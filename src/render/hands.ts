@@ -10,6 +10,7 @@ import { fishingRig } from './fishingRig'
 import { guideGrip, hoeEdge, hoeHead, impactPitch } from './hoeRig'
 import { handleAngle, wateringRig } from './wateringRig'
 import { tackle } from './tackle'
+import { gardenRig } from './gardenRig'
 
 // Right-handed half-space, mirrored for the left limb. +Y is the shaft,
 // +Z points from knuckles to wrist. Carry coordinates use body yaw only.
@@ -187,7 +188,14 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
       socket.position.y = mix(socket.position.y, y, strike)
       socket.position.z = mix(socket.position.z, -0.311, strike)
       socket.rotation.x = mix(socket.rotation.x, pitch, strike)
-      socket.rotation.y = mix(socket.rotation.y, 0.39, strike)
+      const bed = motion.hoe.target
+      if (bed) {
+        const dx = bed.x-camera.position.x, dz = bed.z-camera.position.z
+        const yaw = root.parent!.rotation.y
+        const aim = Math.atan2(socket.position.x - (Math.cos(yaw)*dx-Math.sin(yaw)*dz),
+          socket.position.z - (Math.sin(yaw)*dx+Math.cos(yaw)*dz))
+        socket.rotation.y = mix(socket.rotation.y, Math.max(-1.2, Math.min(1.2, aim)), strike)
+      }
       socket.rotation.z *= 1 - action
     }
     socket.quaternion.premultiply(level)
@@ -219,7 +227,7 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
             : assist,
     )
   }
-  return { root, socket, place, solve, elbow, arm, hand, sleeve, shoulder }
+  return { root, socket, place, solve, curl: model.curl, elbow, arm, hand, sleeve, shoulder }
 }
 
 function distance(camera: PerspectiveCamera, b: Body) {
@@ -249,6 +257,7 @@ export function hands() {
   group.add(water.stream)
   const basket = harvestBasket()
   tools[3]!.add(basket.group)
+  const gardening = gardenRig(left, right, tools[1]!, tools[2]!, basket.group)
   const guide = new Object3D(),
     edge = new Object3D()
   guide.position.y = guideGrip
@@ -267,6 +276,7 @@ export function hands() {
     landing: number,
     collecting = false,
     flowers?: Object3D,
+    plant?: Object3D,
   ) {
     let free = Infinity
     for (const b of session.obstacles) free = Math.min(free, distance(camera, b))
@@ -296,13 +306,14 @@ export function hands() {
     // implement with the eyes. Hanging loads remain vertical in world space.
     const pitch = camera.rotation.x
     const grounded = shown === 1 || shown === 3
-    const follow = poses[shown]!.left || grounded ? 0 : motion.action
+    // Lift the pouch clear of the seed palette when looking down at a bed.
+    const follow = poses[shown]!.left || grounded ? 0 : motion.action * (shown === 2 ? .63 : 1)
     const lean = Math.min(0, pitch + 0.73) * (1 - (grounded ? motion.action : follow))
     // Let the player look around a pouring arm. Counter only the yaw
     // necessary to keep the spout aimed at the accepted plot.
     let yaw = camera.rotation.y
-    const bed = motion.pour.target
-    if (shown === 3 && bed) {
+    const bed = shown === 1 ? motion.hoe.target : motion.pour.target
+    if (grounded && bed) {
       const bearing = Math.atan2(camera.position.x - bed.x, camera.position.z - bed.z)
       yaw += Math.sin(bearing - yaw) * motion.action * 0.94
     }
@@ -343,10 +354,6 @@ export function hands() {
       tool.visible = shown === i + 1
     }
     water.update(shown === 3 && slot === 3 && motion.pour.tilt > 0 ? motion.pour.target : undefined, dt)
-    // A frame can cover multiple harvests. Only committed snapshots feed the basket.
-    let pick
-    while ((pick = session.contacts.takeHarvest())) basket.update(pick, session.time)
-    basket.update(session.previewEffect, session.time)
     line.update(pose, session.fishing, slot, session.time, dt)
     const assist =
       fishing.approach(session.fishing.phase, dt, shown === 5) * Math.min(1, motion.action * 1.01)
@@ -358,6 +365,11 @@ export function hands() {
       shown === 1 ? motion.hoe.guide : assist,
       shown === 1 ? guide : fishing.knob,
     )
+    gardening.update(session, shown, motion.pour.lift, motion.lower, plant)
+    // A frame can cover multiple harvests. Only committed snapshots feed the basket.
+    let pick
+    while ((pick = session.contacts.takeHarvest())) basket.update(pick, session.time)
+    basket.update(session.previewEffect, session.time, shown === 4 ? session.effect : undefined, gardening.fruit)
     const { gesture, preview } = session.fixtures
     if (carried) carried.visible = false
     if (shown !== 0) return
@@ -404,6 +416,7 @@ export function hands() {
     fishing,
     water,
     basket,
+    gardening,
     guide,
     edge,
     left,

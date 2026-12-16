@@ -18,6 +18,8 @@ FARM-01 thao tác đúng thứ tự, sai guard không mất đồ; FARM-02 growt
 
 ## Tích hợp từ 06A
 
+[PB-04](evidence/06B/PB-04/README.md) cho phép nhấp hoặc chạm để làm một ô. Để đi theo hàng, giữ E và đổi góc nhìn, giữ chuột yên một nhịp rồi rê, hoặc giữ nút tương tác và vuốt bằng ngón khác. Có thể đi qua luống trong lúc giữ. Nhả để dừng. Gieo chỉ dùng giống đang chọn. Giỏ thu được nhiều giống trong một lượt. Van và bình dùng chung mốc tưới gần nhất trên từng ô. [D73](DECISIONS.md) ghi cách ngắt và xác nhận.
+
 Phạm vi sau 06 là 24 → 36 → 48 ô ngoài và 12 ô kính mua riêng. Mỗi nhà kính dùng van cuối lối với cùng mức tưới và cooldown của bình trên từng ô. Hệ số khí hậu theo [config](../src/farm/config.ts) và D36, bón một lần qua các lứa. Điều kiện cứu trợ chính xác theo D32, cấp 3 hạt xà lách khi còn dưới 4 xu, hết hạt ở cả hai ngăn, hết cây và còn chỗ. Thu hoạch vào túi, có thể cất vào kho sau đó.
 
 [F01–F14](INTERACTION_MATRIX.md) phân biệt giữ tưới đã có với gieo/hái liên tục ở 06B. Giữ loại hạt hoặc tool khi bắt đầu, kiểm lại từng ID, dừng khi không đủ vật tư hoặc chỗ. D40 chỉ hiện đã nhận sau ghi đúng phiên bản. Animation 09.5 đọc stage và lứa, không tăng growth hoặc phát lại act. Khi 08 nối khí hậu, ETA HUD dùng cùng mẫu và nêu đây là ước tính.

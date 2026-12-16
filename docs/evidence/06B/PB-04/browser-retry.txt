@@ -1,0 +1,8 @@
+﻿../../node_modules/.bin/playwright.cmd : 'F09)' is not recognized as an internal or external command,
+At line:2 char:145
++ ... 04-browser; ../../node_modules/.bin/playwright.cmd test --config=../. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ('F09)' is not r...ternal command,:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+operable program or batch file.

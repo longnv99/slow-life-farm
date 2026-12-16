@@ -4,7 +4,7 @@
 
 ## Kiểm thử xuyên suốt
 
-Áp dụng [D71](DECISIONS.md) và [chiến lược kiểm thử](TEST_STRATEGY.md) cho mọi phiên, kể cả các bước thêm về sau. Ghi commit trước bước đầu khi mở phase. Đóng phase, gate tích hợp 09–11 hoặc milestone dùng base đó để kiểm toàn bộ thay đổi tích lũy, phụ thuộc và [AC](ACCEPTANCE.md). Đối chiếu PASS từng bước với bản hiện tại và bổ sung phần thiếu. Chỉ chạy T3 theo bốn điều kiện trong chiến lược, báo trước lý do. Hạ tầng QA độc lập với chuỗi gameplay, giữ nguyên các dependency và ngoại lệ PB-01–03.
+Áp dụng [D71](DECISIONS.md) và [chiến lược kiểm thử](TEST_STRATEGY.md) cho mọi phiên, kể cả các bước thêm về sau. Ghi commit trước bước đầu khi mở phase. Đóng phase, gate tích hợp 09–11 hoặc milestone dùng base đó để kiểm toàn bộ thay đổi tích lũy, phụ thuộc và [AC](ACCEPTANCE.md). Đối chiếu PASS từng bước với bản hiện tại và bổ sung phần thiếu. Chỉ chạy T3 theo bốn điều kiện trong chiến lược, báo trước lý do. Hạ tầng QA độc lập với chuỗi gameplay, giữ nguyên các dependency và ngoại lệ PB-01–04.
 
 ## Kết quả đã ghi nhận
 
@@ -25,7 +25,7 @@ Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12**.
 | Phase | Sau | Công việc, lý do và nguy cơ làm lại | Độ khó · phiên dự kiến |
 |---|---|---|---|
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | 06 | Chốt nền, aim, điều khiển và tay trước khi đặt socket. Đổi điểm dừng ảnh hưởng nhiều test đi bộ. | L · 4–6 |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | 06A, PB-01–03 được mở khi 06A PARTIAL theo [D67, D69](DECISIONS.md) | Chốt chọn đích, cue, guard và proxy dùng chung trước khi nhân ra nhà. Lỗi lớn nhất là mất hoặc nhân giao dịch. | XL · 6–10 |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | 06A, PB-01–04 được mở khi 06A PARTIAL theo [D67, D69](DECISIONS.md) | Chốt chọn đích, cue, guard và proxy dùng chung trước khi nhân ra nhà. Lỗi lớn nhất là mất hoặc nhân giao dịch. | XL · 6–10 |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | 06B | Nối hoạt động nhà, 4 món, 12 đồ và sổ. Mở rộng validator cá và save trước giao dịch bếp. | L · 4–7 |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | 07 | Cần vùng mái, đèn, nguồn âm và điểm vào nhà. Mock trước live để 09 có ảnh lặp được. | L · 4–7 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08 | Dựng chất liệu trên nền, tương tác và thời tiết đã ổn định. Đo lại khi ghép nhiều pass. | XL · 10–20 |

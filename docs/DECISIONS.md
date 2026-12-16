@@ -127,7 +127,11 @@ Dùng tia chính trước rồi mới xét nón hỗ trợ 2°/4°. Giới hạn
 
 Gợi ý dụng cụ mặc định tắt và chỉ áp dụng khi tay trống. Ưu tiên lựa chọn thủ công nếu đã cầm dụng cụ. Lần tương tác đầu trang bị theo nhãn, người chơi quyết định dùng hay hủy. Giữ xác nhận nhổ và giao dịch riêng. Lưu tùy chọn trong controls của settings v1, đọc được dữ liệu cũ, giữ world v5.
 
-### D69 · Mở có điều kiện đến PB-03
+### D69 · Mở có điều kiện đến PB-04
+
+**Lần duyệt PB-04 ngày 16/12/2026.** Chủ dự án cho phép triển khai riêng [PB-04](evidence/06B/PB-04/README.md) trên PB-03 tại `3d1d40b`. Dừng trước PB-05A. 06A vẫn PARTIAL. Giữ mọi issue, ngưỡng, thiết bị, playtest và yêu cầu nghiệm thu trước đó, kể cả PB03-01/02. D71 vẫn áp dụng.
+
+**Lần duyệt PB-03**
 
 **Mở rộng ngày 16/12/2026.** Chủ dự án cho phép làm riêng [PB-03](evidence/06B/PB-03/README.md) trên `4c56694` sau PB-01, PB-02 và D71. Lệnh dừng trước PB-03 của lần duyệt dưới đây được thay bằng dừng trước PB-04. Không miễn bất kỳ issue, gate, test, thiết bị hay ngưỡng nào của 06A. Tiếp tục xử lý hồi quy trực tiếp và giữ nguyên yêu cầu nghiệm thu đầy đủ.
 
@@ -150,3 +154,9 @@ Chạy tối đa hai worker chức năng theo tài nguyên và benchmark. Tách 
 ### D72 · Proxy trong phiên và trạng thái đã ghi của cổng
 
 Ngày 16/12/2026, [PB-03](evidence/06B/PB-03/README.md) giữ tick ghi đích cổng theo D70. Vị trí đang trượt thuộc phiên, dùng cho đi lại, ngắm, lái đàn và vẽ. Nếu lối bị chiếm muộn thì dừng trước khi chạm và tiếp tục khi trống. X không hoàn tác lệnh cổng đã áp dụng. Cửa, ray, nghỉ, công tắc và một khay hoa là mẫu dùng thử. Hủy cánh nhà đang chuyển động đưa về chặn trước đó khi lối trống. Chưa thêm khóa lưu nhà, điều kiện môi trường hay vật phẩm trong túi. Chi tiết tại [Technical](TECHNICAL.md).
+
+### D73 · Một lượt giữ qua nhiều ô
+
+Ngày 16/12/2026, F05 và F09 dùng một lượt giữ và nhiều lệnh tức thời theo D70. Nhấp chuột dùng lúc nhả. Giữ yên 160 ms trước khi rê để phân biệt với kéo nhìn. E và nút cảm ứng bắt đầu ngay. Khóa slot và giống hạt. Gieo và hái tối đa một lần trên mỗi ID hợp lệ, bỏ qua ô khóa hoặc sai giai đoạn. Dừng khi hết hạt hoặc không chứa trọn lứa kế tiếp. Tưới vẫn cho phép quay lại theo cooldown của từng ô, chung với van. Tùy chọn bật/tắt áp dụng cho tưới và thu. Gieo yêu cầu giữ để tránh vô tình tiêu hạt.
+
+Hình ảnh có thể kết thúc sớm khi rê nhanh. Dữ liệu đã áp dụng và từng xác nhận ghi vẫn đi qua FarmSession. Giỏ dùng chính mesh đã nhận sau ghi để diễn chuyển động, không tự sinh sản phẩm. Không đổi giá, sản lượng, nhịp farm, world v5 hay hợp đồng lưu.

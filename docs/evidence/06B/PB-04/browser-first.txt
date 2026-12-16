@@ -1,0 +1,100 @@
+﻿../../node_modules/.bin/playwright.cmd : [WebServer] (node:7012) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:171
++ ... 04-browser; ../../node_modules/.bin/playwright.cmd test --config=../. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:22140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › ..\..\tests\browser\gardening.spec.ts:8:35 › mouse › PB-04 F05 last seeds drag, revisit, release and reload (12.7s)
+(node:54532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:54532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › ..\..\tests\browser\gardening.spec.ts:8:35 › mouse › PB-04 F09 full mid-row drag, revisit, release and reload (13.1s)
+(node:51628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › ..\..\tests\browser\gardening.spec.ts:68:3 › mouse › PB-04 F01 F09 locked extension to ripe bed and back without a second reward (15.9s)
+(node:56276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [chromium] › ..\..\tests\browser\gardening.spec.ts:114:3 › mouse › PB-04 F12 only sprays eligible greenhouse beds (26.6s)
+  ok 5 [chromium] › ..\..\tests\browser\gardening.spec.ts:8:35 › touch › PB-04 F05 last seeds drag, revisit, release and reload (18.8s)
+  ok 6 [chromium] › ..\..\tests\browser\gardening.spec.ts:8:35 › touch › PB-04 F09 full mid-row drag, revisit, release and reload (19.4s)
+  ok 7 [chromium] › ..\..\tests\browser\gardening.spec.ts:68:3 › touch › PB-04 F01 F09 locked extension to ripe bed and back without a second reward (16.8s)
+  ok 8 [chromium] › ..\..\tests\browser\gardening.spec.ts:114:3 › touch › PB-04 F12 only sprays eligible greenhouse beds (22.4s)
+
+
+  1) [chromium] › ..\..\tests\browser\gardening.spec.ts:8:35 › mouse › PB-04 F05 last seeds drag, revisit, release and reload
+
+    TypeError: Cannot read properties of null (reading 'x')
+
+      30 |     const cdp = await page.context().newCDPSession(page)
+      31 |     const box = (await page.locator('.action').boundingBox())!
+    > 32 |     const hand = {id:1,x:box.x+box.width/2,y:box.y+box.height/2}
+         |                              ^
+      33 |     const eye = {id:2,x:415,y:188}
+      34 |     if (touch) {
+      35 |       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[hand]})
+        at E:\Documents\my_project\slow-life-farm\tests\browser\gardening.spec.ts:32:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    first\gardening-mouse-PB-04-F05--64a92--revisit-release-and-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: first\gardening-mouse-PB-04-F05--64a92--revisit-release-and-reload-chromium\error-context.md
+
+  2) [chromium] › ..\..\tests\browser\gardening.spec.ts:8:35 › mouse › PB-04 F09 full mid-row drag, revisit, release and reload
+
+    TypeError: Cannot read properties of null (reading 'x')
+
+      30 |     const cdp = await page.context().newCDPSession(page)
+      31 |     const box = (await page.locator('.action').boundingBox())!
+    > 32 |     const hand = {id:1,x:box.x+box.width/2,y:box.y+box.height/2}
+         |                              ^
+      33 |     const eye = {id:2,x:415,y:188}
+      34 |     if (touch) {
+      35 |       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[hand]})
+        at E:\Documents\my_project\slow-life-farm\tests\browser\gardening.spec.ts:32:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    first\gardening-mouse-PB-04-F09--f9343--revisit-release-and-reload-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: first\gardening-mouse-PB-04-F09--f9343--revisit-release-and-reload-chromium\error-context.md
+
+  3) [chromium] › ..\..\tests\browser\gardening.spec.ts:68:3 › mouse › PB-04 F01 F09 locked extension to ripe bed and back without a second reward
+
+    TypeError: Cannot read properties of null (reading 'x')
+
+      82 |     const cdp = await page.context().newCDPSession(page)
+      83 |     const box = (await page.locator('.action').boundingBox())!
+    > 84 |     const hand = {id:1,x:box.x+box.width/2,y:box.y+box.height/2}
+         |                              ^
+      85 |     const eye = {id:2,x:162,y:194}
+      86 |     if (touch) {
+      87 |       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[hand]})
+        at E:\Documents\my_project\slow-life-farm\tests\browser\gardening.spec.ts:84:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    first\gardening-mouse-PB-04-F01--3d9a0-ack-without-a-second-reward-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: first\gardening-mouse-PB-04-F01--3d9a0-ack-without-a-second-reward-chromium\error-context.md
+
+  3 failed
+    [chromium] › ..\..\tests\browser\gardening.spec.ts:8:35 › mouse › PB-04 F05 last seeds drag, revisit, release and reload
+    [chromium] › ..\..\tests\browser\gardening.spec.ts:8:35 › mouse › PB-04 F09 full mid-row drag, revisit, release and reload
+    [chromium] › ..\..\tests\browser\gardening.spec.ts:68:3 › mouse › PB-04 F01 F09 locked extension to ripe bed and back without a second reward
+  5 passed (2.6m)

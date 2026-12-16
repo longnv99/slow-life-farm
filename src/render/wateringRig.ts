@@ -21,9 +21,11 @@ export class Pour {
   lift = 0
   private seen: FarmSession['effect']
   private elapsed = 1
+  private resume = 0
   frame(effect: FarmSession['effect'], age: number, equipped: boolean, lower: number, dt: number) {
     if (effect !== this.seen && effect?.action === 'water' && age < 0.55 && equipped && lower < 0.15) {
       this.seen = effect
+      this.resume = this.tilt
       this.target = bodies.find((b) => b.kind === 'plot' && b.id === effect.id)
       this.elapsed = age
     }
@@ -37,8 +39,8 @@ export class Pour {
     this.elapsed = effect && effect === this.seen && equipped ? age :
       lower > 0 && lower < 1 ? this.elapsed + dt : 1
     const t = this.elapsed
-    this.lift = smooth(t / 0.205) * (1 - smooth((t - 0.715) / 0.235)) * (1 - smooth(lower))
-    this.tilt = smooth((t - 0.085) / 0.225) * (1 - smooth((t - 0.615) / 0.2)) * (1 - smooth(lower))
+    this.lift = Math.max(this.resume,smooth(t / 0.205)) * (1 - smooth((t - 0.715) / 0.235)) * (1 - smooth(lower))
+    this.tilt = Math.max(this.resume,smooth((t - 0.085) / 0.225)) * (1 - smooth((t - 0.615) / 0.2)) * (1 - smooth(lower))
     if (t >= 0.95) this.target = undefined
   }
 }
@@ -51,7 +53,7 @@ const strands = 7
 const samples = 100
 const up = new Vector3(0, 1, 0)
 function parcel() {
-  return { start: new Vector3(), velocity: new Vector3(), age: 0, duration: 0, width: 0 }
+  return { start: new Vector3(), velocity: new Vector3(), age: 0, duration: 0, width: 0, id: '' }
 }
 export function wateringRig(can: Object3D) {
   const outlet = new Object3D()
@@ -89,7 +91,9 @@ export function wateringRig(can: Object3D) {
     stream.count = index = flow = elapsed = 0
     stream.visible = false
   }
+  let hit = ''
   function update(target: Body | undefined, dt: number) {
+    hit = ''
     if (dt <= 0) return
     if (!target && !stream.visible) {
       flow = 0
@@ -112,7 +116,8 @@ export function wateringRig(can: Object3D) {
       const angle = ((i - 1) * Math.PI) / 3
       const x = i ? Math.cos(angle) : 0,
         y = i ? Math.sin(angle) : 0
-      if (flow > 0 && start.y > surface + 0.03) {
+      if (target && flow > 0 && start.y > surface + 0.03) {
+        head.id = target.id
         head.start.set(0.022 * x, 0.022 * y, 0).applyMatrix4(outlet.matrixWorld)
         head.width = (i ? 0.0055 : 0.007) * Math.sqrt(flow)
         head.age = 0
@@ -150,7 +155,10 @@ export function wateringRig(can: Object3D) {
         stream.setMatrixAt(stream.count++, segment.matrix)
         previous.copy(point)
         connected = true
-        if (p.age >= p.duration) p.duration = 0
+        if (p.age >= p.duration) {
+          if (!i) hit = p.id
+          p.duration = 0
+        }
       }
     }
     stream.visible = stream.count > 0
@@ -164,6 +172,7 @@ export function wateringRig(can: Object3D) {
     normal,
     update,
     reset,
+    get hit() { return hit },
     get flow() {
       return flow
     },

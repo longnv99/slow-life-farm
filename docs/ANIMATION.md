@@ -1,5 +1,11 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+### Vườn PB-04 · 16/12/2026
+
+- [Hai tay](../src/render/gardenRig.ts) nhận đích qua phản hồi của phiên. Các mốc bên dưới dùng giây chơi thực theo [D70 và D73](DECISIONS.md), độc lập với tốc độ cây. Chuyển slot hoặc tạm dừng có thể cắt phần trình diễn còn lại.
+- Cuốc xoay theo ô đã nhận. Tay trái bám cán, đất bật từ cạnh lưỡi. Khi gieo hoặc bón, tay phải nâng túi, tay trái lấy ở miệng, mở ngón và vung ra. Hạt rời tay từ 144 ms, từng hạt giữ riêng điểm thả. Bình có điểm đỡ dưới thân. Tia đã rời vòi giữ ID ô, khi chạm đất gây bắn giọt và nghiêng nhẹ từng cây rồi trở về ma trận gốc. [Van](../src/render/structures.ts) quay từ 210 ms, hồi về chặn. Chỉ các đầu phun có cùng mốc tưới thành công mới mở.
+- Khi hái, lấy ma trận cây gần người nhất trong ô. Mỗi giống có điểm lấy, góc vặn, độ khép ngón, cỡ và độ nâng riêng. Xà lách xoay nhấc, bắp cải bẻ ngang dưới đầu, cà rốt kéo thẳng, khoai bật khỏi đất, cà chua xoắn cuống, dâu bấm nhẹ, hướng dương nghiêng tách đầu, bí vặn và nâng. Tách ở 240 ms, chuyển về tay phải, thả cạnh quai lúc 645–810 ms. Tay trái nâng giỏ. Tầm với tay giới hạn theo vai. Ở xa có đoạn chuyển từ cây đến tay. [Giỏ](../src/render/harvestBasket.ts) dùng một món đại diện trong chính lứa đã ghi, hiện phần còn lại khi thả. Nếu ghi trễ hơn động tác, hiện lứa đã lưu tại chỗ. Không ghi điểm nắm hay trạng thái hình vào save.
+
 **Mẫu PB-03**. [Cánh và ray](../src/world/fixtures.ts) dùng nội suy 3t² − 2t³ theo giây active. Cổng 0,50 s, cửa nhà 0,72 s trên cung 90°, cửa sổ 0,52 s trên ray 1,64 m và ngăn kéo 0,44 s trên ray 0,56 m. [Mesh](../src/render/fixtures.ts) bám trực tiếp hộp đang di chuyển. Phát tiếng chốt hoặc trượt khi bắt đầu và tiếng gỗ khi tới chặn. Cử chỉ với tay giới hạn theo vai, không đổi tầm ngắm. Chuyển mắt khi nghỉ trong 0,46 s, Giảm rung chuyển trực tiếp. [Kiểm chứng](evidence/06B/PB-03/README.md) tách thời điểm phát lệnh khỏi độ trễ loa và cảm giác chạm thực tế.
 
 **Mốc PA-04**. [Hai tay](../src/render/hands.ts) dùng chung [chuyển động](../src/render/handMotion.ts) cho cả hai nguồn input. [Tackle](../src/render/tackle.ts) cung cấp một cần, dây, phao và hạt nước. [Garden](../src/render/garden.ts) giữ hiệu ứng tại ô trong 0,8 s. Cuốc và bình nằm trong tay, chỉ có một mẫu mỗi dụng cụ. [Gà](../src/render/chickens.ts) và [đàn](../src/render/livestock.ts) giữ khớp và nhịp cũ.

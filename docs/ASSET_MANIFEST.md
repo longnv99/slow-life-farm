@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 06B · PB-04 · 16/12/2026
+
+[Vườn](../src/render/garden.ts) dùng lại hình học luống, cây, hạt, hai bàn tay, túi vải, bình, cuốc và [giỏ tre](../src/render/harvestBasket.ts) của dự án. Vòng van và núm được dựng bằng Batch. Tiếng nước, tiếng van và lá dùng Web Audio hiện có. Không thêm dependency, tài sản bên ngoài hoặc giấy phép. [Ảnh, video và log](evidence/06B/PB-04/README.md) lấy từ bản build để kiểm thử. Chưa duyệt art và âm thanh phát hành.
+
 ## 06B · PB-03 · 16/12/2026
 
 [Mẫu nhà](../src/render/fixtures.ts) dựng trong dự án bằng Three.js và Parts, gồm cánh gỗ, cửa sổ, ngăn kéo, công tắc, khay hoa và khung đặt. Dùng lại vật liệu nhà, ghế, giường, tay và cổng. [Âm](../src/audio/farm.ts) tổng hợp bằng Web Audio. Không nhập tài sản, gói hay giấy phép mới. [Ảnh, clip và log](evidence/06B/PB-03/README.md) dùng cho QA. Chưa duyệt art hoặc âm phát hành.

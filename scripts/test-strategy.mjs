@@ -3,7 +3,7 @@
 // [minimum tier, direct unit suites, direct browser specs, dependent journeys]
 export const modules = {
   animals:   [1, 'animals', 'animals', 'depth inventory fixtures'],
-  farm:      [1, 'farm plants expansion', 'farm', 'depth animals inventory controls target contact'],
+  farm:      [1, 'farm plants expansion gardening', 'farm gardening', 'depth animals inventory controls target contact'],
   fishing:   [1, 'fishing', 'fishing', 'inventory camera movement'],
   inventory: [2, 'inventory', 'inventory', 'farm animals depth fishing contact'],
   camera:    [2, 'camera', 'camera', 'scene movement controls fishing target fixtures'],
@@ -40,7 +40,7 @@ const rules = [
   [/^src\/(inventory\/|ui\/(Inventory|inventory|Saves)\.)/, 'inventory'],
   [/^src\/audio\//, 'audio'],
   [/^src\/ui\//, 'ui'],
-  [/^src\/render\/(hands|handModel|handMotion|harvestBasket|wateringRig|hoeRig|fishingRig|implements|loft)\.ts$/, 'hands'],
+  [/^src\/render\/(hands|handModel|handMotion|harvestBasket|gardenRig|wateringRig|hoeRig|fishingRig|implements|loft)\.ts$/, 'hands'],
   [/^(src\/render\/|public\/|index\.html$)/, 'scene'],
   [/^tests\/(camera|turns)\.mjs$/, 'camera'],
   [/^tests\/movement\.mjs$/, 'movement'],
@@ -133,6 +133,10 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
     throw Error('No target. Supply --scope or --base for this task.')
   }
   for (const name of affected) {
+    if (level === 2 && ['hands','session','shell','world','input','movement','camera','ui','scene','inventory','save','audio','clock'].includes(name)) {
+      unit.add('tests/unit/gardening.test.ts')
+      browser.add('tests/browser/gardening.spec.ts')
+    }
     const [, units, direct, dependent] = modules[name]
     for (const suite of words(units)) unit.add('tests/unit/' + suite + '.test.ts')
     if (level === 2) {

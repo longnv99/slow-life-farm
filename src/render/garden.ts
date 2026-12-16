@@ -5,15 +5,19 @@ import {
   Group,
   IcosahedronGeometry,
   InstancedMesh,
+  Matrix4,
   Mesh,
   MeshStandardMaterial,
   Object3D,
   PlaneGeometry,
+  Vector3,
 } from 'three'
 import { balance, sheltered, crops, type CropId } from '../farm/config'
 import { stage, type Farm } from '../farm/farm'
 import type { FarmSession, Effect } from '../farm/session'
-import { bodies, generator } from '../world/layout'
+import { bodies, generator, land, type Point } from '../world/layout'
+import type { hands } from './hands'
+import { valveTurn } from './gardenRig'
 import { extensions } from './structures'
 import { pens } from '../animals/config'
 import { housed } from '../farm/expansion'
@@ -38,8 +42,8 @@ function ridges() {
 
 export function garden(maps: Maps) {
   const group = new Group()
-  const { parts, entry, barns } = extensions(maps)
-  group.add(entry, ...barns, ...parts)
+  const { parts, entry, barns, valve } = extensions(maps)
+  group.add(entry, ...barns, ...parts, valve)
   const earth = maps.soil
   const bed = new InstancedMesh(
     ridges(),
@@ -72,37 +76,62 @@ export function garden(maps: Maps) {
   let last = ''
   let current: Farm | undefined
   let cell = ''
-  function sync(farm: Farm, eye: { x: number; z: number }) {
+  const stems = new Map<string, { mesh: InstancedMesh; first: number; rest: Matrix4[] }>()
+  const selected = new Object3D()
+  function nearest(e: Effect | undefined, eye: Point) {
+    if (!e || e === effect || (e.action !== 'pick' && e.action !== 'remove')) return
+    const row = stems.get(e.id)
+    if (!row) return
+    let distance = Infinity
+    for (const matrix of row.rest) {
+      const d = (matrix.elements[12]-eye.x)**2 + (matrix.elements[14]-eye.z)**2
+      if (d >= distance) continue
+      selected.matrix.copy(matrix)
+      distance = d
+    }
+    return selected
+  }
+  let waiting: Effect | undefined
+  function sync(farm: Farm, eye: Point, session?: FarmSession) {
+    const e = session?.effect
+    const delay = e?.action === 'till' ? impact.till : e?.action === 'water' ? .66 :
+      e?.action === 'pick' || e?.action === 'remove' ? impact.pick : .48
+    const pending = session && e?.before && session.time-e.start < delay ? e : undefined
     const cx = Math.round(eye.x / 4) * 4,
       cz = Math.round(eye.z / 4) * 4
     const key = cx + ',' + cz
-    if (farm === current && key === cell) return false
+    if (farm === current && key === cell && pending === waiting) return false
+    waiting = pending
     const moved = cell !== key
     cell = key
     current = farm
+    // Preserve the old surface until contact, without changing the live
+    // plot, save snapshot, cooldown or targeting.
+    const plots = pending?.before ? { ...farm.plots, [pending.id]: pending.before } : farm.plots
     entry.visible = !farm.unlocks.greenhouse
     parts.forEach((p, i) => (p.visible = farm.unlocks.outside >= balance.plots + balance.extension * (i + 1)))
     barns.forEach((p, i) => (p.visible = housed(farm, pens[i]!)))
     // A moisture tick changes soil color only. It must not redraw shadows and lake reflections.
     let tilled = 0
     for (const b of beds) {
-      const plot = farm.plots[b.id]
+      const plot = plots[b.id]
       if (!plot?.tilled) continue
       bed.setColorAt(tilled++, seedling.setScalar(1.05 - 0.087 * Math.sqrt(plot.moisture)))
     }
     if (bed.instanceColor) bed.instanceColor.needsUpdate = true
     const signature =
       JSON.stringify(farm.unlocks) +
-      Object.values(farm.plots)
+      Object.values(plots)
         .map((p) => [p.cropId, stage(p), p.fertilized].join('/'))
         .join(',')
     const changed = signature !== last
     if (!changed && (!moved || !plants.size)) return false
     last = signature
     bed.count = pellets.count = 0
+    stems.clear()
     plants.forEach((m) => (m.count = 0))
     for (const [index, body] of beds.entries()) {
-      const p = farm.plots[body.id]
+      const p = plots[body.id]
       if (!p?.tilled) continue
       const rand = generator(322 + index)
       const { x, z } = body
@@ -115,6 +144,8 @@ export function garden(maps: Maps) {
       if (p.cropId && phase !== 'empty' && phase !== 'tilled') {
         const mesh = batch(p.cropId, phase, Math.hypot(x - cx, z - cz) > 10)
         const { rows, assets } = crops[p.cropId]
+        const rest: Matrix4[] = []
+        stems.set(body.id, { mesh, first: mesh.count, rest })
         for (let i = 0; i < rows; i++)
           for (let j = 0; j < rows; j++) {
             const dx = ((i + 0.5) / rows - 0.5) * 1.28
@@ -128,6 +159,7 @@ export function garden(maps: Maps) {
               crops[p.cropId].model === 'sun' ? Math.PI + (rand() - 0.5) * 1.7 : rand() * 6.28
             transform.scale.setScalar(assets[phase] * (0.92 + 0.14 * rand()))
             transform.updateMatrix()
+            rest.push(transform.matrix.clone())
             mesh.setMatrixAt(mesh.count++, transform.matrix)
           }
       }
@@ -163,82 +195,129 @@ export function garden(maps: Maps) {
     28,
   )
   particles.frustumCulled = false
-  const tomato = new Mesh(
-    new IcosahedronGeometry(0.092, 2),
-    new MeshStandardMaterial({ color: crops.tomato.color }),
-  )
-  tomato.visible = false
-  group.add(particles, tomato)
+  group.add(particles)
   let effect: Effect | undefined
-  let pickup: Mesh | undefined
+  const pulled: Mesh = new Mesh(bed.geometry, leaves)
+  pulled.visible = false
+  group.add(pulled)
+  const scatter = Array.from({length: 28}, () => new Vector3())
+  const contact = new Vector3()
+  const wet = new Map<string,number>()
+  const bend = new Matrix4(), matrix = new Matrix4()
+  function respond(now: number, id: string, start: number) {
+    const row = stems.get(id)
+    if (!row) return
+    const age = now-start
+    const amount = age >= .55 ? 0 : .068*Math.sin(age*21)*Math.exp(-age*6)
+    for (let i=0;i<row.rest.length;i++) {
+      bend.makeRotationZ(amount * (i%2 ? -1 : 1))
+      matrix.multiplyMatrices(row.rest[i]!,bend)
+      row.mesh.setMatrixAt(row.first+i,matrix)
+    }
+    row.mesh.instanceMatrix.needsUpdate = true
+  }
 
-  function animate(session: FarmSession) {
-    drops.visible = session.time - session.irrigatedAt < 1.4
+  function animate(session: FarmSession, rig: ReturnType<typeof hands>) {
+    const now = session.time
+    const spray = now-session.irrigatedAt
+    valve.rotation.y = valveTurn(spray)
+    drops.visible = spray >= impact.irrigate && spray < 1.68
     if (drops.visible) {
       drops.count = 0
       const random = generator(325)
       for (const b of beds) {
         if (!sheltered(b.id) || session.farm.plots[b.id]?.wateredAt !== session.irrigatedAt) continue
+        if (spray >= .87 && spray < 1.14 && !wet.has(b.id)) wet.set(b.id,now)
         for (let i = 0; i < 24; i++) {
-          const t = (random() + session.time * 1.5) % 1
-          transform.position.set(
-            b.x + (random() - 0.5) * 1.3 * t,
-            2.32 - 2.14 * t * t,
-            b.z + (random() - 0.5) * 1.3 * t,
-          )
-          transform.scale.set(0.012, 0.035, 0.012)
-          transform.rotation.set(0, 0, 0)
+          const t = (spray-impact.irrigate-random()*.8)/.66
+          const dx = random()-.5, dz = random()-.5
+          if (t < 0 || t > 1) continue
+          transform.position.set(b.x + dx*1.3*t, 2.32-2.16*t*t, b.z + dz*1.3*t)
+          transform.scale.set(.009,.016+.031*t,.009)
+          transform.rotation.set(-dz*.38,0,dx*.38)
           transform.updateMatrix()
           drops.setMatrixAt(drops.count++, transform.matrix)
         }
       }
       drops.instanceMatrix.needsUpdate = true
     }
+    const hit = rig.water.hit
+    if (hit && !wet.has(hit)) wet.set(hit,now)
+    for (const [id,start] of wet) {
+      respond(now,id,start)
+      if (now-start >= .55) wet.delete(id)
+    }
+
     const e = session.effect
-    const t = e ? (session.time - e.start) / 0.8 : 1
+    const age = e ? now-e.start : Infinity
+    const target = e && age < .94 && beds.find(b => b.id === e.id)
+    pulled.visible = particles.visible = false
     if (effect !== e) {
       effect = e
-      if (pickup) group.remove(pickup)
-      pickup = undefined
-      if ((e?.action === 'pick' || e?.action === 'remove') && e.phase !== 'empty' && e.phase !== 'tilled') {
-        const fruit = e.action === 'pick' && crops[e.crop].model === 'vine'
-        pickup = new Mesh(
-          fruit ? tomato.geometry : batch(e.crop, e.phase).geometry,
-          fruit ? tomato.material : leaves,
-        )
-        group.add(pickup)
+      if (target && e) {
+        contact.set(target.x,.15,target.z)
+        for (const point of scatter) point.set(0,0,0)
+        if (e.action === 'remove' && e.phase !== 'empty' && e.phase !== 'tilled') {
+          pulled.geometry = batch(e.crop, e.phase).geometry
+          pulled.position.setFromMatrixPosition(selected.matrix)
+        }
       }
     }
-    // Hand watering is emitted from the live spout, in world space.
-    const target = e && e.action !== 'water' && t < 1 && beds.find((b) => b.id === e.id)
-    if (pickup) pickup.visible = !!target
-    particles.visible = !!target
     if (!target || !e) return
-    const { x, z } = target
-    if (pickup) {
-      pickup.position.set(x, (pickup.geometry === tomato.geometry ? 0.57 : 0.15) + t * 0.85, z)
-      pickup.scale.setScalar(1 - t * t)
-      pickup.rotation.y = 1.8 * t
+    const action = e.action
+    const water = action === 'water', till = action === 'till'
+    const scatterSeeds = action === 'sow' || action === 'feed'
+    const root = e.crop === 'carrot' || e.crop === 'potato'
+    if (action === 'remove' && e.phase !== 'empty' && e.phase !== 'tilled' && age >= impact.remove) {
+      const t = Math.min(1,(age-impact.remove)/.55)
+      pulled.visible = t < 1
+      pulled.position.y = .15+.63*t
+      pulled.rotation.z = -.34*t
+      pulled.scale.setScalar(crops[e.crop].assets[e.phase]*(1-t*t))
     }
-    particles.material.color.set(e.action === 'sow' ? '#f8cf73' : e.action === 'feed' ? '#c39864' : '#77502e')
+    if (water && !wet.has(e.id)) return
+    if (till && age >= impact.till && age < .53 && rig.motion.slot === 1) {
+      rig.edge.getWorldPosition(contact)
+      contact.y -= land.level
+    }
+    if (action === 'pick' || action === 'remove') {
+      contact.copy(rig.gardening.source)
+      contact.y = root || action === 'remove' ? .15 : contact.y-land.level
+    }
+    particles.material.color.set(water ? '#b8edf8' : action === 'sow' ? '#f8cf73' :
+      action === 'feed' ? '#cb9052' : action === 'pick' && !root ? '#8fa950' : '#77502e')
     particles.count = 0
     const rand = generator(266)
-    for (let i = 0; i < 28; i++) {
-      const u =
-        e.action === 'till' ? (t * 0.8 - impact.till - (i ? rand() * 0.06 : 0)) / 0.26 :
-          (t - impact.sow / 0.8 - (i ? rand() * 0.22 : 0)) / 0.58
-      const dx = rand() - 0.5,
-        dz = rand() - 0.5
-      if (u < 0 || u > 1) continue
-      const scatter = e.action === 'till' || !!pickup
-      const height = scatter ? 1.25 * u * (1 - u) : 0.62 * (1 - u * u)
-      transform.position.set(x + dx * 1.18 * u, 0.16 + height, z + dz * 1.18 * u)
-      transform.scale.setScalar(0.019)
-      transform.rotation.set(-dz, 0, dx)
+    const elapsed = water ? now-wet.get(e.id)! : age-impact[action]
+    for (let i = 0; i < scatter.length; i++) {
+      const dx = rand()-.5, dz = rand()-.5
+      const delay = (i ? rand() : 0) * (scatterSeeds ? .23 : water ? .34 : .066)
+      const since = elapsed - delay
+      if (since < 0) continue
+      const start = scatter[i]!
+      if (scatterSeeds && !start.y) {
+        start.copy(rig.gardening.release)
+        start.y -= land.level
+        if (rig.motion.slot !== 2 || start.y < .19) start.set(target.x,1,target.z)
+      }
+      const flight = scatterSeeds ? Math.sqrt(2*(start.y-.15)/9.81) : water ? .17 : till ? .32 : .26
+      const u = since/flight
+      if (u > 1) continue
+      const radius = water ? .009 : action === 'feed' ? .014 : till ? .023 : .011
+      if (scatterSeeds) {
+        transform.position.set(target.x+dx*1.16,.15,target.z+dz*1.16).lerp(start,1-u)
+        transform.position.y = start.y-4.905*since*since
+      } else {
+        const spread = water ? .21+.5*u : .84*u
+        transform.position.set(contact.x+dx*spread,contact.y+4.905*since*(flight-since),contact.z+dz*spread)
+      }
+      transform.scale.set(radius,radius*(water ? 1.7 : .76),radius)
+      transform.rotation.set(-dz+since*4,0,dx)
       transform.updateMatrix()
       particles.setMatrixAt(particles.count++, transform.matrix)
     }
-    particles.instanceMatrix.needsUpdate = true
+    particles.visible = particles.count > 0
+    if (particles.visible) particles.instanceMatrix.needsUpdate = true
   }
-  return { group, sync, animate }
+  return { group, sync, animate, nearest }
 }

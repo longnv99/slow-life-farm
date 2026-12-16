@@ -1,0 +1,188 @@
+{
+  "browser": "160.0.8195.19",
+  "load": 3284.4748,
+  "heap": 39713368,
+  "frames": 3496,
+  "ms": 60014.2,
+  "mean": 58.25288015169743,
+  "fps": 59.880239520968516,
+  "p95": 16.799999999995634,
+  "p99": 33.299999999995634,
+  "maxFrameMs": 333.2999999999993,
+  "longFrames100ms": 6,
+  "spikes": [
+    {
+      "afterMs": 1083.2999999999993,
+      "dt": 333.2999999999993,
+      "draw": 34,
+      "label": "EĐã xới đất · Ô đất 02Đất đã tơi · Chọn túi hạt"
+    },
+    {
+      "afterMs": 1999.8999999999978,
+      "dt": 100.10000000000218,
+      "draw": 30,
+      "label": "EGieo xà lách · Ô đất 02"
+    },
+    {
+      "afterMs": 4683.0999999999985,
+      "dt": 150,
+      "draw": 35,
+      "label": "EGiữ để tưới · Ô đất 02Độ ẩm 40%"
+    },
+    {
+      "afterMs": 10799.599999999999,
+      "dt": 116.70000000000073,
+      "draw": 45,
+      "label": "EThu hoạch · Ô đất 01Giỏ tre"
+    },
+    {
+      "afterMs": 11199.599999999999,
+      "dt": 283.2999999999993,
+      "draw": 52,
+      "label": "Đang lưu túi đồ…"
+    },
+    {
+      "afterMs": 11649.5,
+      "dt": 200,
+      "draw": 51,
+      "label": "ECây đang lớn · Ô đất 01+3 cà chua vào túi · Cây ra lứa mới"
+    }
+  ],
+  "medianDraws": 69,
+  "maxDraws": 142,
+  "after": 59573972,
+  "errors": [],
+  "log": [
+    [
+      "hoe",
+      "EĐã xới đất · Ô đất 02Đất đã tơi · Chọn túi hạt",
+      8
+    ],
+    [
+      "sow",
+      "EĐã có cây · Ô đất 02Đã gieo xà lách",
+      10
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Độ ẩm 40%",
+      12
+    ],
+    [
+      "guard",
+      "EĐã có cây · Ô đất 03Ô này đã có cây",
+      15
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Độ ẩm 90%",
+      16
+    ],
+    [
+      "tomato",
+      "ECây đang lớn · Ô đất 01+3 cà chua vào túi · Cây ra lứa mới",
+      20,
+      3
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Độ ẩm 100%",
+      23
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      26
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      29
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      32
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      35
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      38
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      41
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      44
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      47
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      50
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      53
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      56
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      59
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      62
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      65
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      68
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      71
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      74
+    ],
+    [
+      "pour",
+      "EGiữ để tưới · Ô đất 02Nước đang thấm",
+      77
+    ],
+    [
+      "leaves",
+      "EGiữ để tưới · Ô đất 03Nước đang thấm",
+      80
+    ]
+  ]
+}

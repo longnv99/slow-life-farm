@@ -252,11 +252,6 @@ function furnishing(b: Batch, body: Body) {
     b.put('log', '#347268', x, 0.48, z, 0.55, 0.96, 0.55)
     for (const y of [0.12, 0.87]) b.put('log', trim, x, y, z, 0.58, 0.062, 0.58)
     b.put('log', '#bb6832', x, 1.03, z, 0.11, 0.22, 0.11)
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4
-      b.put('box', '#d26028', x + Math.cos(a) * 0.22, 1.15, z + Math.sin(a) * 0.22, 0.06, 0.04, 0.191, 0, -a)
-      if (i % 2 === 0) b.put('box', '#a7441d', x, 1.15, z, 0.43, 0.027, 0.041, 0, a)
-    }
     b.put('log', '#92613b', x, 1.26, z + 0.28, 0.07, 2.52, 0.07)
     b.put('box', '#92613b', x, 2.49, z + 0.28, 5.85, 0.067, 0.067)
     label(b, x, 0.61, z - 0.29, 0.61, 'Tưới')
@@ -416,6 +411,16 @@ export function structures(b: Batch) {
 }
 
 export function extensions(maps: Maps) {
+  const wheel = new Batch(maps)
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4
+    wheel.put('box', '#d26028', Math.cos(a) * .22, 0, Math.sin(a) * .22, .06, .04, .191, 0, -a)
+    if (i < 2) wheel.put('box', '#a7441d', 0, 0, 0, .43, .027, .041, 0, i * Math.PI / 2)
+  }
+  wheel.put('log', '#efaf59', 0, .036, -.22, .052, .08, .052)
+  const valve = wheel.finish()
+  const tap = bodies.find(b => b.id === 'valve')!
+  valve.position.set(tap.x, 1.15, tap.z)
   const parts = [25, 37].map((first) => {
     const b = new Batch(maps)
     for (const body of bodies) {
@@ -474,5 +479,5 @@ export function extensions(maps: Maps) {
     }
     return b.finish()
   })
-  return { parts, entry, barns }
+  return { parts, entry, barns, valve }
 }

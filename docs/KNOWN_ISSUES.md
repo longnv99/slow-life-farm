@@ -1,5 +1,11 @@
 # Known issues
 
+## PB-04 · 16/12/2026
+
+- **PB04-01 · UNVERIFIED.** [Ca tự động và video](evidence/06B/PB-04/README.md) chưa xác nhận cảm giác khi rê nhanh, mất capture, chuyển slot giữa động tác và tầm với ở mọi góc trên máy thật. Tay có giới hạn theo vai. Ở xa, sản phẩm đi từ cây về tay. Khi chuyển ô nhanh, cử chỉ mới có thể cắt cử chỉ cũ. Cần playtest thường và Giảm rung, tay thuận, âm và rung trên máy đích.
+- **PB04-02 · OPEN.** [Đối chứng](evidence/06B/PB-04/README.md) khi mở Chromium mới có 12 → 16 khoảng trên 100 ms qua ba lượt. Cả hai bản đều khựng ở lần xới và thu đầu. Bản mới có thêm khoảng dài khi chọn hạt ở hai lượt. Trung vị tải fixture tăng 8,03%, p99 tăng từ 16,8 lên 33,4 ms. Mẫu kính ngắn tăng 31 → 33 draw khi tách van. Chưa đạt xác nhận độ mượt. Cần tách chi phí tạo tài nguyên lần đầu, gửi lệnh vẽ và lưu trên máy đích. Giữ K11-03 / P06-02.
+- [D69](DECISIONS.md) chỉ mở tới PB-04. Giữ mọi issue trước đó kể cả PB03-01/02, PA02-01, PA04-01, K11-03 / P06-02.
+
 ## PB-03 · 16/12/2026
 
 - **PB03-02 · Hiệu năng, đang mở.** Lần mở cửa đầu trong ba lượt đo riêng có khoảng 500–683 ms. Sau khi bỏ vẽ lại phản chiếu theo tick, trung vị giảm 60 → 31 draw. Thử biên dịch sớm vật liệu tay vẫn gặp khung dài. Đo lại trên Lake-DshnqzrJ có đỉnh 83,3 / 150 / 116,7 ms tại lần mở đầu. Bản gốc không có cửa, cùng input có đỉnh 50–66,6 ms. Chưa cô lập hết phần tăng. [Phép đo, log và đối chứng](evidence/06B/PB-03/README.md). Kiểm lại cold/warm, driver, chi phí gửi lệnh và thời điểm hiện tay trên máy đích. Chưa kết luận đạt pacing hoặc chuyển lỗi này khỏi 06B.

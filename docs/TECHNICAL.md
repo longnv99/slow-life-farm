@@ -1,5 +1,11 @@
 # Technical Design · Development Kit 1.1
 
+## PB-04 · Làm vườn
+
+- [Input](../src/input/browser.ts) phân biệt nhấp, xoay và giữ rê. [Interaction](../src/world/interaction.ts) lưu loại lệnh, slot, vật tư, tập ID đã áp dụng và tổng sản lượng của lượt giữ. Mỗi bước dùng đích hiện tại đã kiểm tầm và vật cản. Gieo, tưới, hái đều gọi lại `FarmSession.perform`. Chỉ khi domain chấp nhận mới tính vào lượt. Nhả, mất capture, đổi slot, hết vật tư hoặc từ chối vì không chứa trọn lứa thì dừng theo [D73](DECISIONS.md). Tổng trên HUD dùng cùng điều kiện xác nhận túi như PB-02.
+- `Effect.before` tham chiếu ô bất biến trước lệnh, `Effect.intent` xác định đúng lượt khi đã ghi. [Garden](../src/render/garden.ts) giữ mặt luống tới mốc chạm. [Rig](../src/render/gardenRig.ts) nhận ma trận cây, trả về điểm thả và điểm cầm, không thay đổi trạng thái nông trại. [Giỏ](../src/render/harvestBasket.ts) đặt lứa đã xác nhận vào các chỗ có sẵn. Lúc nhiều lệnh chung frame, tay ưu tiên lệnh cuối, giỏ vẫn đọc nhóm đã lưu. Tiếng lá và rung theo mốc tách, độc lập với độ trễ ghi.
+- Không thêm truy vấn tia trong vòng tick, proxy vật nuôi, hàng ghi hay bản lưu. Tái dùng 7 × 100 mẫu nước, 288 giọt van và 28 hạt. Rung lá chỉ cập nhật ma trận instance của các luống bị tưới. 08 nối môi trường theo luật cũ. 09.5 đối chiếu điểm hái theo hình học cây khi thay mesh. 10.3 kiểm chiều cao bảng hạt và kích thước chữ khi thay HUD.
+
 ## PB-03 · Cánh trượt, bản lề và điểm tựa
 
 - [FarmSession](../src/farm/session.ts) sở hữu [Fixtures](../src/world/fixtures.ts). `obstacles` chọn một trong hai danh sách tạo sẵn theo quyền mở kính. `targets(out)` dùng lại các Body của đàn và thêm cùng các vật cản. Navigation và ngắm đổi trục theo `yaw`, xét chân hộp `base` cho tia và viền. Quét trước khi cho chạy rồi kiểm lại đoạn sắp đi mỗi tick. Đàn dùng vùng hợp lệ cũ và kiểm cánh cổng hiện tại khi lái.

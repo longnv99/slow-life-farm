@@ -5,7 +5,7 @@ import type { Point } from './layout'
 // Active seconds. Instant farm commands still apply on the input tick.
 // These offsets time the visible stroke, never the inventory mutation.
 // First positive flow at the rose on the sixteenth 60 Hz step after a pour.
-export const impact = { till: .48, water: 16 / 60, sow: .144, feed: .144 }
+export const impact = { till: .48, water: 16 / 60, sow: .144, feed: .144, pick: .24, remove: .24, irrigate: .21 }
 export type ObjectSound = 'latch' | 'slide' | 'wood' | 'cloth' | 'click' | 'lift'
 type Kind = ObjectSound | Action | 'care' | 'gather' | 'irrigate'
 type State = 'started' | 'cancelled' | 'denied' | 'applied' | 'saved' | 'failed'
@@ -62,7 +62,7 @@ export class Contacts {
     if (intent.state !== 'started' || !this.open.delete(intent)) return false
     intent.state = 'applied'
     const action = intent.action
-    const offset = action === 'till' || action === 'water' || action === 'sow' || action === 'feed'
+    const offset = action === 'till' || action === 'water' || action === 'sow' || action === 'feed' || action === 'irrigate'
       ? impact[action] : 0
     const contact: Contact = {
       intent, at, due: at + offset, x: point.x, z: point.z,
@@ -88,9 +88,14 @@ export class Contacts {
     this.sounds.length = 0
   }
 
-  take(now: number) {
+  take(now: number, presentation = false) {
     for (let i = 0; i < this.sounds.length; i++) {
-      if (this.sounds[i]!.due <= now + 1e-8) return this.sounds.splice(i, 1)[0]
+      const cue = this.sounds[i]!
+      const action = cue.intent.action
+      // PB-02 exposes the immediate harvest receipt. Delay just the leaf
+      // sound and haptic until detachment, independently of disk latency.
+      const delay = presentation && (action === 'pick' || action === 'remove') ? impact[action] : 0
+      if (cue.due + delay <= now + 1e-8) return this.sounds.splice(i, 1)[0]
     }
   }
 

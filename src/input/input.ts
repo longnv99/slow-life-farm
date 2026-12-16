@@ -24,6 +24,7 @@ export class Input {
   touchAim = false
   aimId = ''
   canPour = false
+  canSweep = false
   rod = false
   interrupted = false
   private holds = new Map<number, (() => boolean) | undefined>()
@@ -199,6 +200,7 @@ export class Input {
     this.holds.clear()
     this.aimId = ''
     this.canPour = false
+    this.canSweep = false
     this.commands.length = 0
     this.keys.clear()
     this.clearMotion()
