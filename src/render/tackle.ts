@@ -1,6 +1,7 @@
 import {
   BufferGeometry,
   CylinderGeometry,
+  DynamicDrawUsage,
   Float32BufferAttribute,
   Group,
   InstancedMesh,
@@ -91,7 +92,7 @@ export function tackle() {
   const thread = new BufferGeometry()
   // Bail, four guides (the last is the tip) and 32 free spans.
   const points = new Float32BufferAttribute(new Float32Array(3 * 37), 3)
-  thread.setAttribute('position', points)
+  thread.setAttribute('position', points.setUsage(DynamicDrawUsage))
   const line = new Line(thread, new LineBasicMaterial({ color: '#fff6c9', opacity: 0.78, transparent: true }))
   line.frustumCulled = false
   effects.add(line)
@@ -111,6 +112,8 @@ export function tackle() {
     24,
   )
   const dots = new InstancedMesh(new SphereGeometry(1, 6, 5), marker.material, 22)
+  dots.instanceMatrix.setUsage(DynamicDrawUsage)
+  drops.instanceMatrix.setUsage(DynamicDrawUsage)
   drops.frustumCulled = dots.frustumCulled = false
   effects.add(drops, dots)
   const matrix = new Object3D()
@@ -180,7 +183,9 @@ export function tackle() {
       }
       dots.instanceMatrix.needsUpdate = true
     }
-    bob.visible = line.visible = flying || waiting || bite || reeling
+    bob.visible = flying || waiting || bite || reeling
+    // A short cast can start before the previous tool has finished lowering.
+    line.visible = bob.visible && grip.visible
     drops.visible = false
     if (!bob.visible) return
     const nibble = waiting && f.wait - f.elapsed < 1.4

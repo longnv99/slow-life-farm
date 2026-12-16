@@ -5,11 +5,13 @@ import {
   InstancedMesh,
   Line,
   Mesh,
+  MeshBasicMaterial,
   NoToneMapping,
   PerspectiveCamera,
   Texture,
   WebGLRenderTarget,
   type Group,
+  type Object3D,
 } from 'three'
 import { cameraMotion, preview } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
@@ -233,7 +235,8 @@ function View(props: Props) {
         camera.updateProjectionMatrix()
       }
     }
-    input.rod = interaction.slot === 5 && (fishingSpot(pose.current) || line.locked)
+    input.canFish = line.locked || fishingSpot(pose.current)
+    input.rodSelected = interaction.slot === 5
     const care = session.caring
     flock.update(session, pose.current, sound, rig.care.palm)
     if (camera instanceof PerspectiveCamera) {
@@ -250,14 +253,32 @@ function View(props: Props) {
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.
     const warm = !shadowReady.current && gl.extensions.has('KHR_parallel_shader_compile')
-    if (warm) gl.compile(world, camera, scene)
+    if (warm) {
+      gl.compile(world, camera, scene)
+      gl.compile(highlight.group, camera, scene)
+      gl.compile(rig.fishing.effects, camera, scene)
+      gl.compile(rig.water.stream, camera, scene)
+      gl.compile(beds.seed, camera, scene)
+      gl.compile(beds.particles, camera, scene)
+    }
     // Keep the recoverable in-memory farm, but show the saved plants after a failed pickup.
     if (beds.sync(session.status === 'error' ? session.inspection : session.farm, pose.current, session)) {
       shadowReady.current = false
       mirror.position.y = 0
     }
     beds.animate(session, rig)
-    if (warm) gl.compile(flock.group, camera, scene)
+    if (warm) {
+      gl.compile(flock.group, camera, scene)
+      // compile() queues programs but does not upload the signs and contact
+      // shadows outside the initial frustum. Upload only the unlocked ones.
+      const uploadMap = (object: Object3D) => {
+        if (object instanceof Mesh && object.material instanceof MeshBasicMaterial && object.material.map)
+          gl.initTexture(object.material.map)
+      }
+      world.traverseVisible(uploadMap)
+      beds.group.traverseVisible(uploadMap)
+      flock.group.traverseVisible(uploadMap)
+    }
     if (!paused) {
       rhythm(care, session.time, sound)
       presentContacts(session.contacts, session.time, sound, input.touchAim && !steady ? haptic : undefined)
@@ -306,6 +327,8 @@ function View(props: Props) {
     if (warm) {
       gl.compile(world, mirror, scene)
       gl.compile(flock.group, mirror, scene)
+      gl.compile(beds.seed, mirror, scene)
+      gl.compile(beds.particles, mirror, scene)
     }
     effects.group.visible = false
     gl.render(scene, mirror)

@@ -25,7 +25,8 @@ export class Input {
   aimId = ''
   canPour = false
   canSweep = false
-  rod = false
+  canFish = false
+  rodSelected = false
   interrupted = false
   private holds = new Map<number, (() => boolean) | undefined>()
   private keys = new Set<string>()
@@ -57,6 +58,18 @@ export class Input {
 
   get holding() {
     return this.down('act') || this.holds.size > 0
+  }
+
+  // A slot key and pointerdown can arrive before the next simulation step.
+  // Only classify the gesture here. Interaction still validates the cast in order.
+  get rod() {
+    if (!this.canFish) return false
+    for (let i = this.commands.length - 1; i >= 0; i--) {
+      const { command } = this.commands[i]!
+      if (typeof command === 'number') return command === 5
+      if (command === 'cancel' || typeof command === 'object') return false
+    }
+    return this.rodSelected
   }
 
   get walkingKeys() {

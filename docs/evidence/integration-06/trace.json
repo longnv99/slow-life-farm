@@ -1,0 +1,707 @@
+{
+  "dir": "dist",
+  "mode": "trace",
+  "version": "160.0.8195.19",
+  "errors": [],
+  "gaps": [
+    [
+      66.6
+    ],
+    [
+      116.6
+    ],
+    [
+      99.9
+    ],
+    [
+      100.1
+    ],
+    [
+      150.1,
+      50
+    ]
+  ],
+  "hud": 2281.2,
+  "frames": [
+    [
+      2304.8,
+      283.5
+    ],
+    [
+      5638.1,
+      183.4
+    ],
+    [
+      12804.5,
+      66.6
+    ],
+    [
+      14254.4,
+      116.6
+    ],
+    [
+      15654.4,
+      99.9
+    ],
+    [
+      17037.6,
+      100.1
+    ],
+    [
+      20320.8,
+      150.1
+    ],
+    [
+      20487.5,
+      50
+    ]
+  ],
+  "turns": [],
+  "waits": [
+    [
+      1389,
+      "getProgramInfoLog",
+      303.6
+    ],
+    [
+      1692.7,
+      "getShaderInfoLog",
+      21.4
+    ],
+    [
+      1717.5,
+      "texSubImage2D",
+      3.7
+    ],
+    [
+      1725.1,
+      "getProgramInfoLog",
+      21.4
+    ],
+    [
+      1751.2,
+      "getProgramInfoLog",
+      9.6
+    ],
+    [
+      1766.5,
+      "getProgramInfoLog",
+      10.7
+    ],
+    [
+      1784.9,
+      "getProgramInfoLog",
+      56.8
+    ],
+    [
+      1843.6,
+      "texSubImage2D",
+      34.4
+    ],
+    [
+      1886.1,
+      "getProgramInfoLog",
+      58.4
+    ],
+    [
+      1946.4,
+      "getProgramInfoLog",
+      87.1
+    ],
+    [
+      2050.5,
+      "getProgramInfoLog",
+      62.6
+    ],
+    [
+      2115,
+      "getProgramInfoLog",
+      96.8
+    ],
+    [
+      2215.6,
+      "getProgramInfoLog",
+      53.9
+    ],
+    [
+      12760.2,
+      "getProgramInfoLog",
+      10.9
+    ],
+    [
+      13107.8,
+      "getProgramInfoLog",
+      8.1
+    ],
+    [
+      20743.3,
+      "getProgramInfoLog",
+      9.4
+    ]
+  ],
+  "events": [
+    [
+      "w",
+      2397.7000007629395,
+      2398.4
+    ],
+    [
+      "6",
+      12730.39999961853,
+      12734
+    ],
+    [
+      "1",
+      13654.79999923706,
+      13655.2
+    ],
+    [
+      "6",
+      14213,
+      14213.4
+    ],
+    [
+      "1",
+      15069,
+      15069.3
+    ],
+    [
+      "6",
+      15613.89999961853,
+      15614.7
+    ],
+    [
+      "1",
+      16461.10000038147,
+      16461.6
+    ],
+    [
+      "6",
+      17003,
+      17003.7
+    ],
+    [
+      "1",
+      17867,
+      17867.4
+    ],
+    [
+      "6",
+      20285.89999961853,
+      20286.1
+    ],
+    [
+      "e",
+      20287.60000038147,
+      20287.9
+    ],
+    [
+      "x",
+      20767.79999923706,
+      20768.6
+    ]
+  ],
+  "tasks": [
+    [
+      138.5,
+      108
+    ],
+    [
+      386.3999996185303,
+      710
+    ],
+    [
+      1096.8999996185303,
+      1174
+    ]
+  ],
+  "links": [
+    [
+      1231.3,
+      " MeshBasicMaterial USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1234.2,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP MeshStandardMaterial USE_MAP USE_COLOR OPAQUE"
+    ],
+    [
+      1236,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1238.2,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR"
+    ],
+    [
+      1241.3,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR"
+    ],
+    [
+      1243,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP USE_BUMPMAP MeshStandardMaterial USE_MAP USE_COLOR USE_BUMPMAP OPAQUE"
+    ],
+    [
+      1244.9,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1246.8,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshStandardMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1249.5,
+      " MeshStandardMaterial USE_MAP USE_BUMPMAP MeshStandardMaterial USE_MAP USE_BUMPMAP OPAQUE"
+    ],
+    [
+      1250.2,
+      " MeshBasicMaterial USE_COLOR DOUBLE_SIDED MeshBasicMaterial USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1250.6,
+      " MeshBasicMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1251,
+      " MeshBasicMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1251.3,
+      " ShaderMaterial USE_INSTANCING ShaderMaterial USE_COLOR"
+    ],
+    [
+      1251.7,
+      " MeshBasicMaterial USE_INSTANCING MeshBasicMaterial"
+    ],
+    [
+      1252.2,
+      " LineBasicMaterial LineBasicMaterial"
+    ],
+    [
+      1256.1,
+      " MeshStandardMaterial USE_COLOR MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1258.4,
+      " MeshBasicMaterial USE_MAP MeshBasicMaterial USE_MAP"
+    ],
+    [
+      1266.2,
+      " MeshBasicMaterial USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1269.4,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP MeshStandardMaterial USE_MAP USE_COLOR OPAQUE"
+    ],
+    [
+      1271.8,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1274.1,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR"
+    ],
+    [
+      1276,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR"
+    ],
+    [
+      1279.5,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP USE_BUMPMAP MeshStandardMaterial USE_MAP USE_COLOR USE_BUMPMAP OPAQUE"
+    ],
+    [
+      1283.2,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1285.1,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshStandardMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1287.7,
+      " MeshStandardMaterial USE_MAP USE_BUMPMAP MeshStandardMaterial USE_MAP USE_BUMPMAP OPAQUE"
+    ],
+    [
+      1288.2,
+      " MeshBasicMaterial USE_COLOR DOUBLE_SIDED MeshBasicMaterial USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1288.9,
+      " MeshBasicMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1290.7,
+      " MeshBasicMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1291.5,
+      " ShaderMaterial USE_INSTANCING ShaderMaterial USE_COLOR"
+    ],
+    [
+      1292,
+      " MeshBasicMaterial USE_INSTANCING MeshBasicMaterial"
+    ],
+    [
+      1292.6,
+      " LineBasicMaterial LineBasicMaterial"
+    ],
+    [
+      1294.4,
+      " MeshStandardMaterial USE_COLOR MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1296.3,
+      " MeshBasicMaterial USE_MAP MeshBasicMaterial USE_MAP"
+    ],
+    [
+      1388,
+      " MeshDepthMaterial USE_INSTANCING USE_MAP MeshDepthMaterial USE_MAP USE_COLOR OPAQUE"
+    ],
+    [
+      1725.1,
+      " MeshDepthMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshDepthMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1751.1,
+      " MeshDepthMaterial MeshDepthMaterial OPAQUE"
+    ],
+    [
+      1886.1,
+      " ShaderMaterial ShaderMaterial OPAQUE"
+    ],
+    [
+      1946.3,
+      " MeshStandardMaterial MeshStandardMaterial OPAQUE"
+    ],
+    [
+      2050.5,
+      " ShaderMaterial ShaderMaterial OPAQUE"
+    ],
+    [
+      2115,
+      " MeshStandardMaterial MeshStandardMaterial OPAQUE"
+    ],
+    [
+      2215.5,
+      " ShaderMaterial ShaderMaterial OPAQUE"
+    ],
+    [
+      12760.2,
+      " MeshBasicMaterial MeshBasicMaterial"
+    ]
+  ],
+  "changes": [
+    [
+      2281.2,
+      "Bàn tay"
+    ],
+    [
+      12779.5,
+      "Idle"
+    ],
+    [
+      13675.4,
+      "Bàn tay"
+    ],
+    [
+      14230.6,
+      "Idle"
+    ],
+    [
+      15078.9,
+      "Bàn tay"
+    ],
+    [
+      15631.5,
+      "Idle"
+    ],
+    [
+      16478.3,
+      "Bàn tay"
+    ],
+    [
+      17030.9,
+      "Idle"
+    ],
+    [
+      17880.1,
+      "Bàn tay"
+    ],
+    [
+      20297.7,
+      "Idle"
+    ],
+    [
+      20313.9,
+      "Charging"
+    ],
+    [
+      20754.6,
+      "Casting"
+    ],
+    [
+      20779.2,
+      "Idle"
+    ]
+  ],
+  "misses": [
+    [
+      2627.8,
+      13
+    ]
+  ],
+  "audio": [
+    140.8,
+    105.5
+  ],
+  "readyFrame": 2254.9,
+  "z": -18.461666384596857,
+  "start": 12631.39999961853,
+  "traceTop": [
+    [
+      "CrGpuMain",
+      "Scheduler::RunTask",
+      132.442,
+      9700038374626
+    ],
+    [
+      "CrGpuMain",
+      "GpuChannel::ExecuteDeferredRequest",
+      132.433,
+      9700038374633
+    ],
+    [
+      "CrGpuMain",
+      "WebGL",
+      132.384,
+      9700038374662
+    ],
+    [
+      "CrGpuMain",
+      "CommandBuffer::Flush",
+      132.383,
+      9700038374663
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferStub::OnAsyncFlush",
+      132.381,
+      9700038374664
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferService:PutChanged",
+      132.372,
+      9700038374669
+    ],
+    [
+      "CrGpuMain",
+      "Scheduler::RunTask",
+      119.172,
+      9700039773980
+    ],
+    [
+      "CrGpuMain",
+      "GpuChannel::ExecuteDeferredRequest",
+      119.165,
+      9700039773981
+    ],
+    [
+      "CrGpuMain",
+      "WebGL",
+      119.066,
+      9700039774021
+    ],
+    [
+      "CrGpuMain",
+      "CommandBuffer::Flush",
+      119.065,
+      9700039774022
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferStub::OnAsyncFlush",
+      119.064,
+      9700039774023
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferService:PutChanged",
+      119.048,
+      9700039774028
+    ],
+    [
+      "CrGpuMain",
+      "Scheduler::RunTask",
+      105.815,
+      9700041169392
+    ],
+    [
+      "CrGpuMain",
+      "GpuChannel::ExecuteDeferredRequest",
+      105.81,
+      9700041169395
+    ],
+    [
+      "CrGpuMain",
+      "WebGL",
+      105.764,
+      9700041169427
+    ],
+    [
+      "CrGpuMain",
+      "CommandBuffer::Flush",
+      105.762,
+      9700041169428
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferStub::OnAsyncFlush",
+      105.761,
+      9700041169429
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferService:PutChanged",
+      105.753,
+      9700041169434
+    ],
+    [
+      "CrGpuMain",
+      "Scheduler::RunTask",
+      99.601,
+      9700036909410
+    ],
+    [
+      "CrGpuMain",
+      "GpuChannel::ExecuteDeferredRequest",
+      99.594,
+      9700036909415
+    ],
+    [
+      "CrGpuMain",
+      "WebGL",
+      99.554,
+      9700036909438
+    ],
+    [
+      "CrGpuMain",
+      "CommandBuffer::Flush",
+      99.553,
+      9700036909439
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferStub::OnAsyncFlush",
+      99.551,
+      9700036909440
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferService:PutChanged",
+      99.541,
+      9700036909447
+    ],
+    [
+      "CrRendererMain",
+      "ProxyMain::BeginMainFrame",
+      34.994,
+      9700036907991
+    ],
+    [
+      "CrRendererMain",
+      "Layout",
+      29.909,
+      9700036910531
+    ],
+    [
+      "CrRendererMain",
+      "ProxyMain::BeginMainFrame",
+      20.623,
+      9700036885000
+    ],
+    [
+      "CrRendererMain",
+      "FireAnimationFrame",
+      19.768,
+      9700036885104
+    ],
+    [
+      "CrRendererMain",
+      "FunctionCall",
+      19.701,
+      9700036885108
+    ],
+    [
+      "CrGpuMain",
+      "Scheduler::RunTask",
+      16.096,
+      9700042006455
+    ],
+    [
+      "CrGpuMain",
+      "GpuChannel::ExecuteDeferredRequest",
+      16.093,
+      9700042006456
+    ],
+    [
+      "CrGpuMain",
+      "WebGL",
+      16.079,
+      9700042006458
+    ],
+    [
+      "CrGpuMain",
+      "CommandBuffer::Flush",
+      16.078,
+      9700042006459
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferStub::OnAsyncFlush",
+      16.078,
+      9700042006459
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferService:PutChanged",
+      16.075,
+      9700042006460
+    ],
+    [
+      "CrGpuMain",
+      "Scheduler::RunTask",
+      15.767,
+      9700040606870
+    ],
+    [
+      "CrGpuMain",
+      "GpuChannel::ExecuteDeferredRequest",
+      15.761,
+      9700040606873
+    ],
+    [
+      "CrGpuMain",
+      "WebGL",
+      15.737,
+      9700040606877
+    ],
+    [
+      "CrGpuMain",
+      "CommandBuffer::Flush",
+      15.736,
+      9700040606878
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferStub::OnAsyncFlush",
+      15.735,
+      9700040606878
+    ],
+    [
+      "CrGpuMain",
+      "CommandBufferService:PutChanged",
+      15.73,
+      9700040606880
+    ]
+  ]
+}

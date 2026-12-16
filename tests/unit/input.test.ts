@@ -36,6 +36,24 @@ it('consumes drag once while holding movement and releases all input on reset', 
   expect(input.sample()).toEqual(new Input().sample())
 })
 
+it('P08 classifies pending rod holds only at a fishing spot and respects a later switch or cancel', () => {
+  const input = new Input()
+  input.send(5)
+  expect(input.rod).toBe(false)
+  input.canFish = true
+  expect(input.rod).toBe(true)
+  input.send(2)
+  expect(input.rod).toBe(false)
+  expect(input.sample().command).toBe(5)
+  expect(input.sample().command).toBe(2)
+  input.rodSelected = true
+  expect(input.rod).toBe(true)
+  input.send('cancel')
+  expect(input.rod).toBe(false)
+  expect(input.sample().command).toBe('cancel')
+  expect(input.sample().command).toBeUndefined()
+})
+
 it('limits pitch and stops at the end of the new fishing dock', () => {
   const input = new Input()
   input.key('KeyW', true)

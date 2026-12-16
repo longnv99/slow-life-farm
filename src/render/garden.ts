@@ -2,6 +2,7 @@ import { impact } from '../world/contact'
 import {
   Color,
   DoubleSide,
+  DynamicDrawUsage,
   Group,
   IcosahedronGeometry,
   InstancedMesh,
@@ -51,6 +52,9 @@ export function garden(maps: Maps) {
     beds.length,
   )
   bed.receiveShadow = true
+  bed.instanceMatrix.setUsage(DynamicDrawUsage)
+  bed.setColorAt(0, seedling)
+  bed.instanceColor!.setUsage(DynamicDrawUsage)
   const plants = new Map<string, InstancedMesh>()
   const leaves = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: 0.77 })
   const pellets = new InstancedMesh(
@@ -65,6 +69,7 @@ export function garden(maps: Maps) {
     let mesh = plants.get(key)
     if (!mesh) {
       mesh = new InstancedMesh(plantGeometry(id, phase, low), leaves, beds.length * crops[id].rows ** 2)
+      mesh.instanceMatrix.setUsage(DynamicDrawUsage)
       mesh.count = 0
       mesh.castShadow = mesh.receiveShadow = true
       group.add(mesh)
@@ -125,7 +130,7 @@ export function garden(maps: Maps) {
         .map((p) => [p.cropId, stage(p), p.fertilized].join('/'))
         .join(',')
     const changed = signature !== last
-    if (!changed && (!moved || !plants.size)) return false
+    if (!changed && (!moved || !stems.size)) return false
     last = signature
     bed.count = pellets.count = 0
     stems.clear()
@@ -187,6 +192,7 @@ export function garden(maps: Maps) {
     new MeshStandardMaterial({ color: '#abdeed' }),
     288,
   )
+  drops.instanceMatrix.setUsage(DynamicDrawUsage)
   group.add(drops)
   drops.frustumCulled = false
   const particles = new InstancedMesh(
@@ -194,6 +200,7 @@ export function garden(maps: Maps) {
     new MeshStandardMaterial({ roughness: 0.38 }),
     28,
   )
+  particles.instanceMatrix.setUsage(DynamicDrawUsage)
   particles.frustumCulled = false
   group.add(particles)
   let effect: Effect | undefined
@@ -319,5 +326,7 @@ export function garden(maps: Maps) {
     particles.visible = particles.count > 0
     if (particles.visible) particles.instanceMatrix.needsUpdate = true
   }
-  return { group, sync, animate, nearest }
+  // The first seed batch shares a material with every crop. sync() keeps
+  // empty batches hidden, including on saves with no plants at all.
+  return { group, sync, animate, nearest, get seed() { return batch('lettuce', 'seeded') }, particles }
 }

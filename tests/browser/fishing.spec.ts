@@ -262,6 +262,33 @@ test('G02 locked movement, line break and slack escape at the dock', async ({ pa
   expect(errors).toEqual([])
 })
 
+test('P08 C01–03 mouse hold immediately after choosing the rod between frames', async ({ page }) => {
+  await page.addInitScript(() => {
+    const state = Object.assign(window, { freeze: false })
+    const raf = window.requestAnimationFrame.bind(window)
+    window.requestAnimationFrame = cb => raf(function frame(t) {
+      if (state.freeze) raf(frame)
+      else cb(t)
+    })
+  })
+  await trackScene(page)
+  const errors = await open(page)
+  await walk(page, 'w', -18.2)
+  await page.mouse.move(520, 300)
+  await page.evaluate(() => { Object.assign(window, { freeze: true }) })
+  await page.keyboard.press('6')
+  await page.mouse.down()
+  await page.evaluate(() => { Object.assign(window, { freeze: false }) })
+  const hud = page.locator('.line-hud')
+  await expect(hud).toHaveAttribute('data-phase', 'Charging')
+  await expect(hud.getByRole('meter')).toHaveAttribute('aria-valuenow', '100')
+  await page.mouse.up()
+  await expect(hud).toHaveAttribute('data-phase', 'Casting')
+  await page.keyboard.press('x')
+  await expect(hud).toHaveAttribute('data-phase', 'Idle')
+  expect(errors).toEqual([])
+})
+
 test('G06 switch, cancel, pause via journal, timeout and reload while casting', async ({ page }) => {
   test.setTimeout(110000)
   const errors = await open(page)

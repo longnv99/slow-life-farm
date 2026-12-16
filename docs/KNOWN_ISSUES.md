@@ -1,5 +1,14 @@
 # Known issues
 
+## Rà soát sau PB-06 · 16/12/2026 · Lake-C06pGcX6
+
+Giữ toàn bộ issue bên dưới. [Hồ sơ tích hợp và lịch sử kiểm lại](evidence/integration-06/README.md).
+
+- **PB05B-03 · Đã sửa hai lỗi liên quan, giữ OPEN.** P08/C01–03 trước đây mất giữ chuột nếu phím 6 và pointerdown tới giữa hai khung, hoặc hiện dây từ cán chưa cầm. Hồi quy mới qua. P2 bến 3 → 0 khung >100 ms, thử 10 lần đổi cần 5 → 0. HUD lần đầu vẫn mất 49 ms ở mẫu lặp. Xác nhận tiếp lần đầu, lệnh kế và biên xoay trên máy đích. PB05B-02 qua sân vịt trong cả lượt gốc và lượt mới, tiếp tục theo dõi.
+- **Còn ảnh hưởng thao tác.** PA02-01 trượt 36/36 lần vuốt 60 Hz giả lập trước listener, p95 toàn trình 50,5 ms. PB04-02 còn 4 khung >100 ms ở 3 lượt ô 02, có lần chờ chương trình bóng cây 105,8 ms trong phép thử riêng. Lần đầu chọn hạt ở hiên còn một khung 100 ms. Chưa xác nhận hết khựng khi mở cửa, chăm và thu lần đầu (PB03-02, PB05A-02, PB04-02).
+- **Thiết bị và playtest.** Giữ PA04-01, PB-01/02, PB03-01, PB04-01, PB05A-01, PB05B-01, PB06-01. Cần Android, iOS thật, chuột/phím, thường/Giảm rung, kiểm HUD, điểm chạm và mỏi, loa, tai nghe, rung. Giữ PB06-02 dù P2 hiên mới ≤33,4 ms. Chưa có kết luận máy không hỗ trợ biên dịch song song.
+- **11.0.** [K11-03 / P06-02](../phases/11-qa.md) nhận phần profiling driver, GPU, heap và khung rời rạc. Lỗi có thể tái hiện trực tiếp khi thao tác vẫn ở 06A/06B.
+
 ## PB-06 · 16/12/2026
 
 - **PB06-01 · UNVERIFIED.** [W01–07](evidence/06B/PB-06/README.md) cần playtest người chơi, thường/Giảm rung, loa và tai nghe, Android/iOS thật, độ trễ bước đầu và độ rõ tại mép mái, lối gỗ, luống và bờ ao. Mưa thử, bóng tĩnh và vật liệu nền là mẫu 06B. Chưa kiểm mọi góc, mọi điều kiện ánh sáng hay tích hợp snapshot 08. Chưa có stress và soak.

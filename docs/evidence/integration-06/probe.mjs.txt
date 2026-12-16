@@ -1,0 +1,144 @@
+﻿/* global window, document, performance, MutationObserver, requestAnimationFrame, WebGL2RenderingContext */
+import { writeFile } from 'node:fs/promises'
+import process from 'node:process'
+import { chromium } from '@playwright/test'
+import { preview } from 'vite'
+
+// Alternate builds in fresh browsers. Keep the cold turn and nine repeated turns separate.
+function instrument() {
+  const now = () => +performance.now().toFixed(2)
+  const row = { frames: [], turns: [], waits: [], events: [] }
+  new MutationObserver(() => {
+    if (!row.hud && document.querySelector('footer')) row.hud = now()
+  }).observe(document, { childList: true, subtree: true })
+  const gl = WebGL2RenderingContext.prototype
+  let drew = false, previous
+  const draw = gl.drawElementsInstanced
+  gl.drawElementsInstanced = function () {
+    if (!drew && !this.getParameter(this.FRAMEBUFFER_BINDING)) drew = true
+    return draw.apply(this, arguments)
+  }
+  function tick(t) {
+    if (drew) row.readyFrame ??= t
+    if (row.hud && t - previous > 40) row.frames.push([previous, +(t-previous).toFixed(2)])
+    previous = t
+    requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+  for (const name of ['getProgramInfoLog','getShaderInfoLog','getUniformLocation','texSubImage2D','bufferData']) {
+    const original = gl[name]
+    gl[name] = function () {
+      const start = now()
+      const result = original.apply(this, arguments)
+      const duration = now() - start
+      if (duration > 3) row.waits.push([start, name, +duration.toFixed(2)])
+      return result
+    }
+  }
+  const Audio = window.AudioContext
+  window.AudioContext = class extends Audio {
+    constructor(...args) {
+      const start = now()
+      super(...args)
+      row.audio = [start, +(now()-start).toFixed(2)]
+    }
+  }
+  for (const type of ['keydown','pointerdown','pointerup']) {
+    window.addEventListener(type, e => {
+      if (type === 'pointerdown') row.turns.push(now())
+      row.events.push([e.key,e.timeStamp,now()])
+    }, true)
+  }
+  const get=gl.getUniformLocation,set=gl.uniformMatrix4fv,views=new WeakSet()
+  gl.getUniformLocation=function(p,n){const loc=get.call(this,p,n);if(loc&&n==='viewMatrix')views.add(loc);return loc}
+  gl.uniformMatrix4fv=function(loc,transpose,m){if(views.has(loc)&&m[4]*m[12]+m[5]*m[13]+m[6]*m[14]<0){window.z=new DOMMatrix(m).inverse().m43}return set.apply(this,arguments)}
+  row.tasks=[]
+  new PerformanceObserver(list=>{for(const e of list.getEntries())row.tasks.push([e.startTime,e.duration])}).observe({type:'longtask'})
+    row.links=[]; row.changes=[]; row.misses=[]
+  const link=gl.linkProgram,ss=gl.shaderSource,att=gl.attachShader, shaders=new WeakMap(), programs=new WeakMap()
+  gl.shaderSource=function(s,code){
+    shaders.set(s,[code.match(/#define SHADER_TYPE (\w+)/)?.[1],...['USE_INSTANCING','USE_MAP','USE_COLOR','DOUBLE_SIDED','USE_BUMPMAP','OPAQUE'].filter(flag=>code.includes('#define '+flag+'\n'))].join(' '))
+    return ss.apply(this,arguments)
+  }
+  gl.attachShader=function(p,s){programs.set(p,(programs.get(p)||'')+' '+shaders.get(s));return att.apply(this,arguments)}
+  gl.linkProgram=function(p){row.links.push([now(),programs.get(p)]);return link.apply(this,arguments)}
+  let prev=''
+  new MutationObserver(()=>{
+    const tag=document.querySelector('.line-hud')?.dataset.phase||document.querySelector('footer [aria-pressed=true]')?.title
+    if(tag && tag!==prev){row.changes.push([now(),tag]);prev=tag}
+  }).observe(document,{subtree:true,attributes:true,childList:true})
+  const warn=console.warn
+  console.warn=function(...args){if(String(args[0]).includes('dropped'))row.misses.push([now(),args[1]]);warn.apply(this,args)}
+  Object.assign(window, { row })
+}
+
+const [out,dir='dist',mode='dock']=process.argv.slice(2)
+const server=await preview({build:{outDir:dir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
+const browser=await chromium.launch({args:['--enable-gpu','--enable-unsafe-swiftshader']})
+try {
+  const page=await browser.newPage({viewport:{width:1366,height:768}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  await page.addInitScript(instrument)
+  await page.goto('http://127.0.0.1:4185/')
+  await page.locator('footer').waitFor()
+  if(mode!=='porch'){
+    await page.keyboard.down('w')
+    await page.waitForFunction(()=>window.z<-18.2)
+    await page.keyboard.up('w')
+  }
+  await page.waitForTimeout(3000)
+  await page.evaluate(()=>{window.row.z=window.z;window.row.start=performance.now()})
+  if(mode==='porch'){
+    await page.mouse.move(520,320)
+    for(let i=0;i<10;i++){
+      await page.mouse.down()
+      await page.mouse.move(820,320,{steps:14})
+      await page.mouse.move(520,320,{steps:14})
+      await page.mouse.up()
+      await page.waitForTimeout(150)
+    }
+    for(const key of '234561234561'){await page.keyboard.press(key);await page.waitForTimeout(680)}
+  }else {
+    const tracing=mode==='trace'
+    const trace=[]
+    const cdp=await page.context().newCDPSession(page)
+    if(tracing){
+      cdp.on('Tracing.dataCollected',({value})=>trace.push(...value))
+      await cdp.send('Tracing.start',{categories:'devtools.timeline,blink.user_timing,gpu,viz,cc,disabled-by-default-gpu.service,disabled-by-default-gpu.device',transferMode:'ReportEvents'})
+    }
+    for(let i=0;i<(tracing?4:10);i++){
+      await page.keyboard.press('6')
+      await page.locator('[data-phase=Idle]').waitFor()
+      await page.waitForTimeout(800)
+      await page.keyboard.press('1')
+      await page.locator('.line-hud').waitFor({state:'hidden'})
+      await page.waitForTimeout(500)
+    }
+    if(tracing){
+      const done=new Promise(resolve=>cdp.once('Tracing.tracingComplete',resolve))
+      await cdp.send('Tracing.end')
+      await done
+      await writeFile(out+'.trace',JSON.stringify(trace))
+      const threads=Object.fromEntries(trace.filter(e=>e.name==='thread_name').map(e=>[e.tid,e.args.name]))
+      const top=trace.filter(e=>e.dur>15000).sort((a,b)=>b.dur-a.dur).slice(0,50).map(e=>[threads[e.tid],e.name,e.dur/1000,e.ts])
+      console.log(top.slice(0,18))
+      await page.evaluate(top=>window.row.traceTop=top,top)
+    }
+    await page.keyboard.press('6')
+    await page.keyboard.down('e')
+    await page.locator('[data-phase=Charging]').waitFor({timeout:3000})
+    await page.waitForTimeout(400)
+    await page.keyboard.up('e')
+    await page.locator('[data-phase=Casting]').waitFor({timeout:3000})
+    await page.keyboard.press('x')
+    await page.locator('[data-phase=Idle]').waitFor({timeout:3000})
+  }
+  const row=await page.evaluate(()=>window.row)
+  const six=row.events.filter(([k])=>k==='6').slice(0,10)
+  const gaps=six.map(([,t])=>row.frames.filter(([s,d])=>s+d>t&&s<t+800).map(([,d])=>d))
+  const hud=six.map(([,t])=>+(row.changes.find(([s])=>s>=t)?.[0]-t).toFixed(2))
+  await writeFile(out+'.json',JSON.stringify({dir,mode,version:browser.version(),errors,gaps,hud,...row},null,2))
+  console.log(JSON.stringify({out,errors,gaps,hud,frames:row.frames.filter(e=>e[0]>=row.start),links:row.links.filter(e=>e[0]>=row.start),waits:row.waits.filter(e=>e[0]>=row.start),misses:row.misses}))
+  if(errors.length)process.exitCode=1
+} finally {await browser.close();await server.close()}

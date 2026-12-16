@@ -168,6 +168,7 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       for (const spec of words(direct + ' ' + dependent)) browser.add('tests/browser/' + spec + '.spec.ts')
     }
   }
+  if (files.includes('src/render/tackle.ts')) unit.add('tests/unit/hands.test.ts')
   if (level === 2) {
     for (const name of ['save', 'farm-session', 'farm', 'loop', 'fishing']) unit.add('tests/unit/' + name + '.test.ts')
     browser.add('tests/browser/loading.spec.ts')

@@ -1,0 +1,120 @@
+
+> slow-life-farm@0.0.1 test:changed
+> node scripts/test-changes.mjs --baseline --perf P2 --route dock --conditions ir06-1612 --workers 1
+
+{
+  "tier": "T0",
+  "functional": "T0",
+  "target": "<15s",
+  "performance": {
+    "tier": "P2",
+    "kinds": [],
+    "reasons": [
+      "requested floor P2"
+    ],
+    "route": "dock",
+    "runs": 3,
+    "seconds": 60,
+    "target": "5–12m per route"
+  },
+  "reasons": [
+    "task=auto, minimum=T0"
+  ],
+  "smoke": [],
+  "exclude": [],
+  "unit": [],
+  "browser": [],
+  "projects": [],
+  "estimateFromPB05A": null,
+  "reuse": [],
+  "base": "b8974db6f23492dd5ee30607e6faea10688979ea",
+  "files": [],
+  "steps": [
+    "static",
+    "build",
+    "P2"
+  ],
+  "fresh": false,
+  "workers": {
+    "functional": 1,
+    "exclusive": 1
+  }
+}
+Static checks passed.
+Test output: E:\Documents\my_project\slow-life-farm\test-results\run-oOGjIW
+[reuse PASS] build E:\Documents\my_project\slow-life-farm\test-results\run-wZB5Sj
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-oOGjIW\dock-P2-1\artifacts
+npm.cmd : [WebServer] (node:10932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:4 char:3
++   npm.cmd run test:changed -- @flags *> $log
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:31768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.2m)
+
+  1 passed (1.3m)
+[exit] 0 76.8s
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-oOGjIW\dock-P2-2\artifacts
+[WebServer] (node:15928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:27604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.2m)
+
+  1 passed (1.3m)
+[exit] 0 76.8s
+> node E:\Documents\my_project\slow-life-farm\node_modules\@playwright\test\cli.js test --config E:\Documents\my_project\slow-life-farm\tests\performance\playwright.config.ts --project=chromium --reporter=list,E:\Documents\my_project\slow-life-farm\scripts\test-reporter.mjs --workers=1 --output E:\Documents\my_project\slow-life-farm\test-results\run-oOGjIW\dock-P2-3\artifacts
+[WebServer] (node:23784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:50516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[start] chromium local production scene
+[active] local production scene 14s
+[running] playwright 30s
+[active] local production scene 29s
+[active] local production scene 44s
+[running] playwright 60s
+[active] local production scene 59s
+  ok 1 [chromium] › ..\..\..\tests\performance\route.ts:6:1 › local production scene @performance (1.2m)
+
+  1 passed (1.3m)
+[exit] 0 76.7s
+P2 dock {
+  flags: [ 'repeated >100ms frames' ],
+  warnings: [],
+  comparison: 'UNVERIFIED: missing or incompatible baseline'
+}
+[elapsed] 231.15s

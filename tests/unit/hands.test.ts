@@ -168,6 +168,25 @@ describe('temporary produce in the harvest basket', () => {
 })
 
 describe('PB-05B fishing rig', () => {
+  it('keeps the cast on the live arc without drawing line from a hidden grip during a quick swap', () => {
+    const { rig, session, frame, pose } = scene(1)
+    pose.z = -18.5
+    const f = session.fishing
+    const dt = 1 / 60
+    f.step(pose, dt, true, true, 1)
+    f.step(pose, dt, false, false, 1)
+    expect(f.phase).toBe('Casting')
+    const thread = rig.fishing.effects.getObjectByProperty('isLine', true)!
+    for (let i = 0; i < 20; i++) {
+      f.step(pose, dt, false, false, 1)
+      frame(dt, false, 5)
+      expect(thread.visible).toBe(rig.fishing.grip.visible)
+      const point = arc(f.origin, f.cast, f.elapsed / flightTime(f.cast))
+      expect(rig.fishing.bob.position).toMatchObject(point)
+    }
+    expect(thread.visible).toBe(true)
+  })
+
   it.each([30, 60, 90, 144])('C05–08 constrains the full turn, pause and release at %i Hz', (hz) => {
     const { rig, session, frame, pose, camera } = scene(5)
     pose.z = -18.5

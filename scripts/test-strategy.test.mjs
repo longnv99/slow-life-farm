@@ -120,6 +120,15 @@ test('PB-03 shares object guards with targeting, locomotion, AI, camera, hands, 
   }
 })
 
+test('P08 and C01–03 keep the quick rod selection journey on input and rig changes', () => {
+  for (const file of ['src/input/input.ts','src/input/browser.ts','src/render/Lake.tsx','src/render/tackle.ts']) {
+    const result = plan([file], { task: 'sub-phase' })
+    includes(result, 'fishing')
+    checkUnits(result, core)
+    if (file.endsWith('tackle.ts')) checkUnits(result, ['hands'])
+  }
+})
+
 test('PA-04 rig changes exercise grip, farm actions and the existing rod', () => {
   for (const path of ['src/render/hands.ts', 'src/render/handModel.ts', 'src/render/fishingRig.ts', 'src/render/hoeRig.ts', 'src/render/wateringRig.ts', 'src/render/harvestBasket.ts', 'tests/garden-actions.mjs', 'tests/hands.mjs', 'tests/hand-cost.mjs']) {
     const result = plan([path], { scope: ['hands'] })

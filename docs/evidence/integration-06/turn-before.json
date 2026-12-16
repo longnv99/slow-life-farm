@@ -1,0 +1,575 @@
+{
+  "dir": "dist",
+  "mode": "porch",
+  "version": "160.0.8195.19",
+  "errors": [],
+  "gaps": [
+    [
+      166.5
+    ],
+    [
+      216.6
+    ]
+  ],
+  "hud": 2370.6,
+  "frames": [
+    [
+      2391.7,
+      250
+    ],
+    [
+      5641.6,
+      100
+    ],
+    [
+      12624.7,
+      66.6
+    ],
+    [
+      12974.6,
+      150
+    ],
+    [
+      13324.6,
+      116.7
+    ],
+    [
+      13957.9,
+      183.3
+    ],
+    [
+      14691.3,
+      183.2
+    ],
+    [
+      15341.3,
+      166.5
+    ],
+    [
+      16741.2,
+      200
+    ],
+    [
+      17424.5,
+      50
+    ],
+    [
+      18107.8,
+      183.3
+    ],
+    [
+      18857.8,
+      199.9
+    ],
+    [
+      19491.1,
+      216.6
+    ]
+  ],
+  "turns": [
+    5518.5,
+    6293,
+    6940.5,
+    7583.6,
+    8362.4,
+    8991.8,
+    9665.1,
+    10299.6,
+    10931.2,
+    11561.6
+  ],
+  "waits": [
+    [
+      1481.5,
+      "getProgramInfoLog",
+      300.7
+    ],
+    [
+      1782.2,
+      "getShaderInfoLog",
+      10.6
+    ],
+    [
+      1792.8,
+      "getShaderInfoLog",
+      3.2
+    ],
+    [
+      1797.9,
+      "texSubImage2D",
+      3.2
+    ],
+    [
+      1803.8,
+      "getProgramInfoLog",
+      21.2
+    ],
+    [
+      1829.4,
+      "getProgramInfoLog",
+      9
+    ],
+    [
+      1845.6,
+      "getProgramInfoLog",
+      10
+    ],
+    [
+      1865.9,
+      "getProgramInfoLog",
+      58.1
+    ],
+    [
+      1925.9,
+      "texSubImage2D",
+      38.1
+    ],
+    [
+      1972.8,
+      "getProgramInfoLog",
+      58.2
+    ],
+    [
+      2033.1,
+      "getProgramInfoLog",
+      91
+    ],
+    [
+      2143.2,
+      "getProgramInfoLog",
+      66.7
+    ],
+    [
+      2212.2,
+      "getProgramInfoLog",
+      90.8
+    ],
+    [
+      2305.7,
+      "getProgramInfoLog",
+      53.3
+    ],
+    [
+      5764,
+      "getProgramInfoLog",
+      14.4
+    ]
+  ],
+  "events": [
+    [
+      null,
+      5517.10000038147,
+      5518.5
+    ],
+    [
+      null,
+      6135.60000038147,
+      6136.5
+    ],
+    [
+      null,
+      6292.39999961853,
+      6293.1
+    ],
+    [
+      null,
+      6769,
+      6769.6
+    ],
+    [
+      null,
+      6939.89999961853,
+      6940.5
+    ],
+    [
+      null,
+      7416,
+      7416.2
+    ],
+    [
+      null,
+      7583.10000038147,
+      7583.6
+    ],
+    [
+      null,
+      8202.79999923706,
+      8203.1
+    ],
+    [
+      null,
+      8362.19999885559,
+      8362.5
+    ],
+    [
+      null,
+      8833.69999885559,
+      8834.1
+    ],
+    [
+      null,
+      8991.5,
+      8991.8
+    ],
+    [
+      null,
+      9470.69999885559,
+      9471.2
+    ],
+    [
+      null,
+      9664.69999885559,
+      9665.1
+    ],
+    [
+      null,
+      10135,
+      10135.4
+    ],
+    [
+      null,
+      10299.19999885559,
+      10299.6
+    ],
+    [
+      null,
+      10766.79999923706,
+      10767.4
+    ],
+    [
+      null,
+      10930.60000038147,
+      10931.2
+    ],
+    [
+      null,
+      11401.10000038147,
+      11401.3
+    ],
+    [
+      null,
+      11561.10000038147,
+      11561.6
+    ],
+    [
+      null,
+      12031.29999923706,
+      12031.6
+    ],
+    [
+      "2",
+      12195.5,
+      12196
+    ],
+    [
+      "3",
+      12899.79999923706,
+      12903.2
+    ],
+    [
+      "4",
+      13605.79999923706,
+      13606
+    ],
+    [
+      "5",
+      14289.5,
+      14289.7
+    ],
+    [
+      "6",
+      14972.79999923706,
+      14973.1
+    ],
+    [
+      "1",
+      15662.89999961853,
+      15663.4
+    ],
+    [
+      "2",
+      16362,
+      16362.3
+    ],
+    [
+      "3",
+      17057.39999961853,
+      17057.7
+    ],
+    [
+      "4",
+      17746,
+      17746.3
+    ],
+    [
+      "5",
+      18446,
+      18446.3
+    ],
+    [
+      "6",
+      19138.89999961853,
+      19139.2
+    ],
+    [
+      "1",
+      19830.79999923706,
+      19831.2
+    ]
+  ],
+  "tasks": [
+    [
+      161.60000038146973,
+      77
+    ],
+    [
+      360.79999923706055,
+      809
+    ],
+    [
+      1170.1000003814697,
+      1190
+    ]
+  ],
+  "links": [
+    [
+      1312.4,
+      " MeshBasicMaterial USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1315.8,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP MeshStandardMaterial USE_MAP USE_COLOR OPAQUE"
+    ],
+    [
+      1317.3,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1319.4,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR"
+    ],
+    [
+      1321.6,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR"
+    ],
+    [
+      1323.5,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP USE_BUMPMAP MeshStandardMaterial USE_MAP USE_COLOR USE_BUMPMAP OPAQUE"
+    ],
+    [
+      1325.6,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1328,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshStandardMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1330.2,
+      " MeshStandardMaterial USE_MAP USE_BUMPMAP MeshStandardMaterial USE_MAP USE_BUMPMAP OPAQUE"
+    ],
+    [
+      1331,
+      " MeshBasicMaterial USE_COLOR DOUBLE_SIDED MeshBasicMaterial USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1331.6,
+      " MeshBasicMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1332.2,
+      " MeshBasicMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1332.6,
+      " ShaderMaterial USE_INSTANCING ShaderMaterial USE_COLOR"
+    ],
+    [
+      1333.3,
+      " MeshBasicMaterial USE_INSTANCING MeshBasicMaterial"
+    ],
+    [
+      1333.9,
+      " LineBasicMaterial LineBasicMaterial"
+    ],
+    [
+      1337.4,
+      " MeshStandardMaterial USE_COLOR MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1339.6,
+      " MeshBasicMaterial USE_MAP MeshBasicMaterial USE_MAP"
+    ],
+    [
+      1354.2,
+      " MeshBasicMaterial USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1356.2,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP MeshStandardMaterial USE_MAP USE_COLOR OPAQUE"
+    ],
+    [
+      1358,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1360,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR"
+    ],
+    [
+      1367.9,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR"
+    ],
+    [
+      1369.6,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP USE_BUMPMAP MeshStandardMaterial USE_MAP USE_COLOR USE_BUMPMAP OPAQUE"
+    ],
+    [
+      1371.4,
+      " MeshStandardMaterial USE_INSTANCING MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1374.8,
+      " MeshStandardMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshStandardMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1376.6,
+      " MeshStandardMaterial USE_MAP USE_BUMPMAP MeshStandardMaterial USE_MAP USE_BUMPMAP OPAQUE"
+    ],
+    [
+      1377.3,
+      " MeshBasicMaterial USE_COLOR DOUBLE_SIDED MeshBasicMaterial USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1378,
+      " MeshBasicMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1379,
+      " MeshBasicMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshBasicMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1379.2,
+      " ShaderMaterial USE_INSTANCING ShaderMaterial USE_COLOR"
+    ],
+    [
+      1379.7,
+      " MeshBasicMaterial USE_INSTANCING MeshBasicMaterial"
+    ],
+    [
+      1380.4,
+      " LineBasicMaterial LineBasicMaterial"
+    ],
+    [
+      1382,
+      " MeshStandardMaterial USE_COLOR MeshStandardMaterial USE_COLOR OPAQUE"
+    ],
+    [
+      1384,
+      " MeshBasicMaterial USE_MAP MeshBasicMaterial USE_MAP"
+    ],
+    [
+      1481.2,
+      " MeshDepthMaterial USE_INSTANCING USE_MAP MeshDepthMaterial USE_MAP USE_COLOR OPAQUE"
+    ],
+    [
+      1803.7,
+      " MeshDepthMaterial USE_INSTANCING USE_MAP DOUBLE_SIDED MeshDepthMaterial USE_MAP USE_COLOR DOUBLE_SIDED OPAQUE"
+    ],
+    [
+      1829.3,
+      " MeshDepthMaterial MeshDepthMaterial OPAQUE"
+    ],
+    [
+      1972.8,
+      " ShaderMaterial ShaderMaterial OPAQUE"
+    ],
+    [
+      2033.1,
+      " MeshStandardMaterial MeshStandardMaterial OPAQUE"
+    ],
+    [
+      2143.2,
+      " ShaderMaterial ShaderMaterial OPAQUE"
+    ],
+    [
+      2212.2,
+      " MeshStandardMaterial MeshStandardMaterial OPAQUE"
+    ],
+    [
+      2305.7,
+      " ShaderMaterial ShaderMaterial OPAQUE"
+    ],
+    [
+      5764,
+      " MeshBasicMaterial DOUBLE_SIDED MeshBasicMaterial DOUBLE_SIDED OPAQUE"
+    ]
+  ],
+  "changes": [
+    [
+      2370.6,
+      "Bàn tay"
+    ],
+    [
+      12232,
+      "Cuốc"
+    ],
+    [
+      12927,
+      "Túi hạt"
+    ],
+    [
+      13614.3,
+      "Bình tưới"
+    ],
+    [
+      14296.6,
+      "Giỏ tre"
+    ],
+    [
+      14998.1,
+      "Cần câu"
+    ],
+    [
+      15680.2,
+      "Bàn tay"
+    ],
+    [
+      16380.8,
+      "Cuốc"
+    ],
+    [
+      17080.8,
+      "Túi hạt"
+    ],
+    [
+      17765,
+      "Bình tưới"
+    ],
+    [
+      18462.1,
+      "Giỏ tre"
+    ],
+    [
+      19146.1,
+      "Cần câu"
+    ],
+    [
+      19847.8,
+      "Bàn tay"
+    ]
+  ],
+  "misses": [
+    [
+      2646.7,
+      10
+    ]
+  ],
+  "audio": [
+    163,
+    76.2
+  ],
+  "readyFrame": 2358.4,
+  "z": 5.757596749512586e-9,
+  "start": 5488.199998855591
+}

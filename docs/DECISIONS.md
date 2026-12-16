@@ -184,3 +184,7 @@ Ngày 16/12/2026, [PB-05B](evidence/06B/PB-05B/README.md) dùng một cần, hai
 ### D77 · Tiếp xúc môi trường cục bộ
 
 Ngày 16/12/2026. [PB-06](evidence/06B/PB-06/README.md) đọc bước PA-01 sau va chạm. Bàn chân lệch 10,5 cm theo bên, lấy vật liệu tại điểm đặt chân. Đất đường mòn sát bến giữ ẩm cục bộ. In dấu chỉ trên đường đất ẩm, tránh luống nổi và gỗ. Ao vịt nông nhận bước và tiếp đất, hồ giữ giới hạn cũ và nguồn tiếp xúc từ phao. Dữ liệu mái theo công trình và quyền mở chuồng. Mẫu mưa, gió và độ ướt chỉ phục vụ hình và âm, không lưu. Dùng nguồn môi trường thật khi được giao 08. Xem [API](TECHNICAL.md).
+
+### D78 · Giữ lệnh khi đổi cần và chuẩn bị tài nguyên cho lần dùng đầu
+
+Ngày 16/12/2026, [kiểm tích hợp trên PB-06](evidence/integration-06/README.md). Phân loại giữ chuột theo lệnh chọn gần nhất còn chờ ở điểm câu. Interaction kiểm lại điều kiện theo thứ tự tick. Phao vẫn đi theo FSM, chỉ vẽ dây khi đã chuyển sang cán cần. Khai báo các bộ đệm cập nhật thường xuyên khi tay và hiệu ứng trở lại khung hình. Với KHR_parallel_shader_compile, chuẩn bị sớm chương trình viền, dự báo, nước và lô gieo, nạp map biển và bóng tiếp xúc đang bật. Không thêm pass, thay đổi chất lượng, tick, thời điểm giao dịch hay schema. Giữ D66 cho vuốt, tiếp tục kiểm PB04-02 và PB05B-03. D69 không mở 07.

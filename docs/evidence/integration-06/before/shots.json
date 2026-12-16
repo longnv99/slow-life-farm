@@ -1,0 +1,52 @@
+{
+  "shots": [
+    {
+      "name": "hold",
+      "time": 11562.10000038147,
+      "z": -18.461666384596857,
+      "phase": "Idle",
+      "text": "Tối đa 25.0 mGiữ để lấy lực · Thả để ném"
+    },
+    {
+      "name": "cast",
+      "time": 12132.89999961853,
+      "z": -18.46166703816276,
+      "phase": "Casting",
+      "text": "3.0 mĐang thả câu"
+    },
+    {
+      "name": "float",
+      "time": 13106.89999961853,
+      "z": -18.461666252076874,
+      "phase": "Waiting",
+      "text": "3.0 mChờ cá cắn"
+    }
+  ],
+  "changes": [
+    [
+      2323.8,
+      "Bàn tay"
+    ],
+    [
+      10817.2,
+      "Idle"
+    ],
+    [
+      11711.9,
+      "Charging"
+    ],
+    [
+      11753.9,
+      "Casting"
+    ],
+    [
+      12593.6,
+      "Waiting"
+    ],
+    [
+      13259.6,
+      "Idle"
+    ]
+  ],
+  "errors": []
+}

@@ -1,0 +1,52 @@
+..\..\node_modules\.bin\playwright.cmd : [WebServer] (node:13084) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:5 char:6
++ try {..\..\node_modules\.bin\playwright.cmd test --config=../../playw ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:11224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › ..\..\tests\browser\fishing.spec.ts:265:1 › P08 C01–03 mouse hold immediately after choosing the rod between frames (20.5s)
+
+
+  1) [chromium] › ..\..\tests\browser\fishing.spec.ts:265:1 › P08 C01–03 mouse hold immediately after choosing the rod between frames
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.line-hud')
+    Expected: "Charging"
+    Received: "Idle"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.line-hud') with timeout 10000ms
+      - waiting for locator('.line-hud')
+        23 × locator resolved to <aside class="line-hud" data-phase="Idle">…</aside>
+           - unexpected value "Idle"
+
+
+      281 |   await page.evaluate(() => { Object.assign(window, { freeze: false }) })
+      282 |   const hud = page.locator('.line-hud')
+    > 283 |   await expect(hud).toHaveAttribute('data-phase', 'Charging')
+          |                     ^
+      284 |   await expect(hud.getByRole('meter')).toHaveAttribute('aria-valuenow', '100')
+      285 |   await page.mouse.up()
+      286 |   await expect(hud).toHaveAttribute('data-phase', 'Casting')
+        at E:\Documents\my_project\slow-life-farm\tests\browser\fishing.spec.ts:283:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts-red\fishing-P08-C01–03-mouse-h-94dd1-sing-the-rod-between-frames-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts-red\fishing-P08-C01–03-mouse-h-94dd1-sing-the-rod-between-frames-chromium\error-context.md
+
+  1 failed
+    [chromium] › ..\..\tests\browser\fishing.spec.ts:265:1 › P08 C01–03 mouse hold immediately after choosing the rod between frames

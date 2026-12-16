@@ -8,8 +8,8 @@
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
-| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 có trong build. [Kiểm lại 0e30cba](evidence/06A/recheck-0e30cba/README.md) ngày 16/12/2026. Vuốt giả lập 60 Hz FAIL, máy thật và playtest UNVERIFIED. Theo dõi khung dài. |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01](evidence/06B/PB-01/README.md), [PB-02](evidence/06B/PB-02/README.md), [PB-03](evidence/06B/PB-03/README.md), [PB-04](evidence/06B/PB-04/README.md), [PB-05A](evidence/06B/PB-05A/README.md), [PB-05B](evidence/06B/PB-05B/README.md) và [PB-06](evidence/06B/PB-06/README.md) theo [D67 và D69](DECISIONS.md). 06A vẫn PARTIAL. Dừng sau PB-06. |
+| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 đã triển khai. [Tích hợp sau PB-06](evidence/integration-06/README.md) còn PA02-01 FAIL giả lập 60 Hz, PA04-01 và thiết bị thật UNVERIFIED. |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | PB-01–04, PB-05A/B và PB-06 theo [D67 và D69](DECISIONS.md). [Kiểm lại](evidence/integration-06/README.md) đã sửa giữ chuột và dây khi đổi cần, còn khựng ô 02 và thiếu playtest. |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -18,6 +18,13 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## Tích hợp 06A và 06B sau PB-06 · 16/12/2026
+
+- Từ `b8974db`, [Lake-C06pGcX6](evidence/integration-06/README.md) qua 31 selector, typecheck, lint, build, 324/324 unit, 82/82 Chromium và 8/8 ca Chrome/Edge được chọn. Xem [D78](DECISIONS.md) và [ảnh khi giữ](evidence/integration-06/after/hold.jpg). Sửa P08/C01–03, giữ FSM, save v5 và luật farm.
+- [06A từ a9f7402](evidence/integration-06/finalA.txt) và [06B từ 0e30cba](evidence/integration-06/finalB.txt) dùng chung 82 PASS trên cùng build. Đối chứng P2 chỉ hợp lệ với `b8974db`. Chi phí toàn phase từ hai mốc cũ UNVERIFIED.
+- T2 Extended, P2. Đỉnh hiên 83,3 → 33,4 ms. PB05B-03 tại bến >100 ms giảm 3 → 0, thử lặp 5/10 → 0/10. PB04-02 ở ô 02 còn 4 khung >100 ms. WASD 40/40 p95 27,7 ms. Vuốt giả lập 60 Hz p95 50,5 ms FAIL. Chưa đủ gate 06A/06B.
+- Tiếp theo kiểm trên máy thật, ưu tiên vuốt, lần đầu dùng dụng cụ, tay và phao khi đổi nhanh, phản hồi âm và rung. Giữ [issue](KNOWN_ISSUES.md) và phần profiling cho 11. Chưa mở 07.
 
 ## 06B · PB-06 · Tiếp xúc môi trường · 16/12/2026
 

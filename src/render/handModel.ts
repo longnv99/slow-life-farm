@@ -1,4 +1,4 @@
-import { Mesh, MeshStandardMaterial, Quaternion, Sphere, Vector3, type BufferGeometry } from 'three'
+import { BufferAttribute, DynamicDrawUsage, Mesh, MeshStandardMaterial, Quaternion, Sphere, Vector3, type BufferGeometry } from 'three'
 import { Loft } from './loft'
 
 const skin = '#d28e69',
@@ -254,6 +254,11 @@ export function handModels() {
   const material = new MeshStandardMaterial({ vertexColors: true, roughness: 0.69 })
   function side() {
     const hand = new Mesh(shapes[0]!.clone(), material)
+    // Flex updates both arrays, including on the first frame back in view.
+    for (const name of ['position', 'normal']) {
+      const attribute = hand.geometry.getAttribute(name)
+      if (attribute instanceof BufferAttribute) attribute.setUsage(DynamicDrawUsage)
+    }
     const arm = new Mesh(cloth, material),
       sleeve = new Mesh(upper, material)
     hand.geometry.boundingSphere = new Sphere(new Vector3(0, 0, 0.025), 0.19)

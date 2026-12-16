@@ -1,0 +1,52 @@
+
+> slow-life-farm@0.0.1 test:changed
+> node scripts/test-changes.mjs --baseline --perf P2 --route porch --conditions pb06-porch-local-1612 --workers 1
+
+{
+  "tier": "T0",
+  "functional": "T0",
+  "target": "<15s",
+  "performance": {
+    "tier": "P2",
+    "kinds": [],
+    "reasons": [
+      "requested floor P2"
+    ],
+    "route": "porch",
+    "runs": 3,
+    "seconds": 60,
+    "target": "5–12m per route"
+  },
+  "reasons": [
+    "task=auto, minimum=T0"
+  ],
+  "smoke": [],
+  "exclude": [],
+  "unit": [],
+  "browser": [],
+  "projects": [],
+  "estimateFromPB05A": null,
+  "reuse": [],
+  "base": "b8974db6f23492dd5ee30607e6faea10688979ea",
+  "files": [],
+  "steps": [
+    "static",
+    "build",
+    "P2"
+  ],
+  "fresh": false,
+  "workers": {
+    "functional": 1,
+    "exclusive": 1
+  }
+}
+Static checks passed.
+Test output: E:\Documents\my_project\slow-life-farm\test-results\run-slB4NU
+[reuse PASS] build E:\Documents\my_project\slow-life-farm\test-results\run-wZB5Sj
+[reuse measurement] E:\Documents\my_project\slow-life-farm\test-results\run-wZB5Sj
+P2 porch {
+  flags: [],
+  warnings: [],
+  comparison: 'UNVERIFIED: missing or incompatible baseline'
+}
+[elapsed] 0.90s

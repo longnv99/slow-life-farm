@@ -1,0 +1,74 @@
+[
+  {
+    "id": "before",
+    "kind": "cold",
+    "hud": 2532.6000003814697,
+    "bundle": "Lake-CkNqaxna.js"
+  },
+  {
+    "id": "before",
+    "kind": "reload",
+    "hud": 1555,
+    "bundle": "Lake-CkNqaxna.js"
+  },
+  {
+    "id": "after",
+    "kind": "cold",
+    "hud": 2280.699998855591,
+    "bundle": "Lake-C06pGcX6.js"
+  },
+  {
+    "id": "after",
+    "kind": "reload",
+    "hud": 1620,
+    "bundle": "Lake-C06pGcX6.js"
+  },
+  {
+    "id": "after",
+    "kind": "cold",
+    "hud": 2379.2000007629395,
+    "bundle": "Lake-C06pGcX6.js"
+  },
+  {
+    "id": "after",
+    "kind": "reload",
+    "hud": 1580.2000007629395,
+    "bundle": "Lake-C06pGcX6.js"
+  },
+  {
+    "id": "before",
+    "kind": "cold",
+    "hud": 2277.5,
+    "bundle": "Lake-CkNqaxna.js"
+  },
+  {
+    "id": "before",
+    "kind": "reload",
+    "hud": 1683.8000011444092,
+    "bundle": "Lake-CkNqaxna.js"
+  },
+  {
+    "id": "before",
+    "kind": "cold",
+    "hud": 2272.3999996185303,
+    "bundle": "Lake-CkNqaxna.js"
+  },
+  {
+    "id": "before",
+    "kind": "reload",
+    "hud": 1575.7999992370605,
+    "bundle": "Lake-CkNqaxna.js"
+  },
+  {
+    "id": "after",
+    "kind": "cold",
+    "hud": 2326.2000007629395,
+    "bundle": "Lake-C06pGcX6.js"
+  },
+  {
+    "id": "after",
+    "kind": "reload",
+    "hud": 1620.7000007629395,
+    "bundle": "Lake-C06pGcX6.js"
+  }
+]

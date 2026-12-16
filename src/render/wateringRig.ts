@@ -1,4 +1,4 @@
-import { IcosahedronGeometry, InstancedMesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
+import { DynamicDrawUsage, IcosahedronGeometry, InstancedMesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
 import type { FarmSession } from '../farm/session'
 import { bodies, land, type Body } from '../world/layout'
 
@@ -72,6 +72,7 @@ export function wateringRig(can: Object3D) {
     }),
     strands * samples,
   )
+  stream.instanceMatrix.setUsage(DynamicDrawUsage)
   stream.frustumCulled = false
   stream.visible = false
   stream.count = 0

@@ -1,5 +1,9 @@
 # Asset manifest
 
+## Tích hợp 06A/06B · 16/12/2026
+
+[Ảnh, clip và log trước/sau](evidence/integration-06/README.md) ghi từ hai build production của dự án bằng Chromium. Dùng lại texture biển, bóng, hạt xà lách, shader hiện có, tay và cần. Không thay model, độ chi tiết, nguồn âm, dependency hay giấy phép. Ảnh và WebM là bằng chứng kiểm thử.
+
 ## 06B · PB-06 · 16/12/2026
 
 Dùng lại batch cây, terrain, ao vịt, phao và noise Web Audio của dự án. Đá lát trên texture hiện có, dấu đế giày và gợn bằng shader, giọt và mưa bằng hình học [Three.js](../src/render/traces.ts). [Âm tiếp xúc](../src/audio/footsteps.ts) tổng hợp trong trình duyệt. [Ảnh, clip và hai bản thu Web Audio](evidence/06B/PB-06/compare.html) từ build kiểm thử, chưa duyệt hình và âm phát hành. Không thêm gói phụ thuộc, tài nguyên ngoài hay giấy phép mới.
