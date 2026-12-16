@@ -1,0 +1,58 @@
+﻿../../node_modules/.bin/playwright.cmd : [WebServer] (node:58716) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:256
++ ... _VIDEO='1'; ../../node_modules/.bin/playwright.cmd test --config=../. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:15512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss (1.0m)
+(node:43864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:43864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › ..\..\tests\browser\target.spec.ts:74:3 › mouse › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away (13.0s)
+PB-01 { touch: true, id: 'plot-2', moisture: 40, revision: 7 }
+  ok 3 [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › touch › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss (13.6s)
+  ok 4 [chromium] › ..\..\tests\browser\target.spec.ts:74:3 › touch › PB-01 P09 P11 near miss at the porch, read the lake sign and turn away (11.5s)
+
+
+  1) [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Tương tác', exact: true })
+
+
+      39 |     await expect.poll(async () => (await snapshot(page))?.data.plots['plot-2']?.tilled).toBe(true)
+      40 |     await press('Bình tưới')
+    > 41 |     const hand = (await button('Tương tác').boundingBox())
+         |                                             ^
+      42 |     const cdp = await page.context().newCDPSession(page)
+      43 |     if (touch) {
+      44 |       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart',
+        at E:\Documents\my_project\slow-life-farm\tests\browser\target.spec.ts:41:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    journey\target-mouse-PB-01-P09-P10-8c3bc-ce-and-stop-on-capture-loss-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    journey\target-mouse-PB-01-P09-P10-8c3bc-ce-and-stop-on-capture-loss-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: journey\target-mouse-PB-01-P09-P10-8c3bc-ce-and-stop-on-capture-loss-chromium\error-context.md
+
+  1 failed
+    [chromium] › ..\..\tests\browser\target.spec.ts:10:3 › mouse › PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss
+  3 passed (1.7m)

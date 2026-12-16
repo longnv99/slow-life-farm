@@ -1,4 +1,5 @@
 import { bank, bodies, land, player, type Body, type Point } from './layout'
+import { TargetPicker } from './target'
 import { groundAt, type Ground, type Surface } from './ground'
 
 const cells = new Map<number, Body[]>()
@@ -97,35 +98,7 @@ export function travel(start: Point, dx: number, dz: number, gate?: Body) {
   return { x, z }
 }
 
-// Ray against finite slabs, including solid occluders without an action.
-export function targetAt(pose: Pose, dynamic: Body[] = []) {
-  const { x, z, yaw, pitch, lift } = pose
-  const origin = [x, player.eye + lift, z]
-  const dir = [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)]
-  let nearest: Body | undefined
-  let limit: number = player.reach
-  for (const b of dynamic.length ? nearby(x, z).concat(dynamic) : nearby(x, z)) {
-    const center = [b.x, b.h / 2, b.z],
-      extent = [b.w / 2, b.h / 2, b.d / 2]
-    let enter = 0,
-      exit = limit
-    for (let i = 0; i < 3; i++) {
-      const delta = center[i]! - origin[i]!,
-        half = extent[i]!,
-        v = dir[i]!
-      if (Math.abs(v) < 1e-8) {
-        if (Math.abs(delta) > half) exit = -1
-      } else {
-        const a = (delta - half) / v,
-          end = (delta + half) / v
-        enter = Math.max(enter, Math.min(a, end))
-        exit = Math.min(exit, Math.max(a, end))
-      }
-    }
-    if (enter <= exit) {
-      limit = enter
-      nearest = b
-    }
-  }
-  return nearest?.label ? nearest : undefined
+// Stateless convenience for callers outside the live interaction.
+export function targetAt(pose: Pose, dynamic: Body[] = [], touch = false) {
+  return new TargetPicker().pick(pose, nearby(pose.x, pose.z), dynamic, touch)
 }

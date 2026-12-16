@@ -51,6 +51,21 @@ test('T2 covers farm clock via unit, pending save and fishing via smoke', () => 
   assert.ok(!match.test('chromium othermovement.spec.ts stick PA-01'))
 })
 
+test('PB-01 targeting follows pose, input, settings, plots and visible focus', () => {
+  for (const file of ['src/world/target.ts', 'src/world/interaction.ts', 'src/world/navigation.ts',
+    'src/input/browser.ts', 'src/persistence/settings.ts', 'src/core/camera.ts', 'src/farm/farm.ts',
+    'src/render/focus.ts', 'src/ui/Garden.tsx']) {
+    const result = plan([file])
+    assert.equal(result.tier, 'T2', file)
+    includes(result, 'target')
+    assert.equal(plan([file, 'src/farm/session.ts']).tier, 'T3')
+  }
+  const fix = plan(['src/world/target.ts'], { task: 'fix' })
+  assert.equal(fix.tier, 'T2')
+  assert.equal(fix.unit, 'all')
+  includes(fix, 'target')
+})
+
 test('PA-04 rig changes exercise grip, farm actions and the existing rod', () => {
   for (const path of ['src/render/hands.ts', 'src/render/handModel.ts', 'src/render/fishingRig.ts', 'src/render/hoeRig.ts', 'src/render/wateringRig.ts', 'src/render/harvestBasket.ts', 'tests/garden-actions.mjs', 'tests/hands.mjs', 'tests/hand-cost.mjs']) {
     const result = plan([path])

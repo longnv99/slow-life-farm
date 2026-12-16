@@ -1,0 +1,57 @@
+﻿../../node_modules/.bin/playwright.cmd : [WebServer] (node:4524) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:254
++ ... _VIDEO='1'; ../../node_modules/.bin/playwright.cmd test --config=../. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Cannot use({ video }) in a describe group, because it forces a new worker.
+Make it top-level in the test file or put in the configuration file.
+
+   at target.spec.ts:6
+
+  4 | for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () => {
+  5 |   const viewport = touch ? { width: 844, height: 390 } : { width: 1366, height: 768 }
+> 6 |   test.use({ viewport, hasTouch: touch, isMobile: touch,
+    |        ^
+  7 |     ...(process.env.PB01_VIDEO ? { video: { mode: 'on' as const, size: viewport } } : {}) })
+  8 |
+  9 |   test('PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss', async ({ page }) => {
+Cannot use({ video }) in a describe group, because it forces a new worker.
+Make it top-level in the test file or put in the configuration file.
+
+   at target.spec.ts:6
+
+  4 | for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () => {
+  5 |   const viewport = touch ? { width: 844, height: 390 } : { width: 1366, height: 768 }
+> 6 |   test.use({ viewport, hasTouch: touch, isMobile: touch,
+    |        ^
+  7 |     ...(process.env.PB01_VIDEO ? { video: { mode: 'on' as const, size: viewport } } : {}) })
+  8 |
+  9 |   test('PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss', async ({ page }) => {
+Cannot use({ video }) in a describe group, because it forces a new worker.
+Make it top-level in the test file or put in the configuration file.
+
+   at target.spec.ts:6
+
+  4 | for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () => {
+  5 |   const viewport = touch ? { width: 844, height: 390 } : { width: 1366, height: 768 }
+> 6 |   test.use({ viewport, hasTouch: touch, isMobile: touch,
+    |        ^
+  7 |     ...(process.env.PB01_VIDEO ? { video: { mode: 'on' as const, size: viewport } } : {}) })
+  8 |
+  9 |   test('PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss', async ({ page }) => {
+Cannot use({ video }) in a describe group, because it forces a new worker.
+Make it top-level in the test file or put in the configuration file.
+
+   at target.spec.ts:6
+
+  4 | for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () => {
+  5 |   const viewport = touch ? { width: 844, height: 390 } : { width: 1366, height: 768 }
+> 6 |   test.use({ viewport, hasTouch: touch, isMobile: touch,
+    |        ^
+  7 |     ...(process.env.PB01_VIDEO ? { video: { mode: 'on' as const, size: viewport } } : {}) })
+  8 |
+  9 |   test('PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss', async ({ page }) => {

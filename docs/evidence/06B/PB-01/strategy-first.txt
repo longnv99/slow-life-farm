@@ -1,0 +1,84 @@
+﻿
+> slow-life-farm@0.0.1 test:strategy
+> node --test scripts/test-strategy.test.mjs
+
+TAP version 13
+# Subtest: T0 only for static files, combined changes take the higher risk
+ok 1 - T0 only for static files, combined changes take the higher risk
+  ---
+  duration_ms: 7.8363
+  ...
+# Subtest: a local fix gets direct tests, view changes also require a browser
+ok 2 - a local fix gets direct tests, view changes also require a browser
+  ---
+  duration_ms: 1.9427
+  ...
+# Subtest: new, directly changed suites are kept, even outside the domain table
+ok 3 - new, directly changed suites are kept, even outside the domain table
+  ---
+  duration_ms: 0.5431
+  ...
+# Subtest: scope adds to the diff, deduplicates and selects downstream journeys
+ok 4 - scope adds to the diff, deduplicates and selects downstream journeys
+  ---
+  duration_ms: 0.556
+  ...
+# Subtest: T2 covers farm clock via unit, pending save and fishing via smoke
+ok 5 - T2 covers farm clock via unit, pending save and fishing via smoke
+  ---
+  duration_ms: 0.8454
+  ...
+# Subtest: PB-01 targeting follows pose, input, settings, plots and visible focus
+not ok 6 - PB-01 targeting follows pose, input, settings, plots and visible focus
+  ---
+  duration_ms: 24.7746
+  location: 'E:\\Documents\\my_project\\slow-life-farm\\scripts\\test-strategy.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(plan(['src/world/target.ts'], { task: 'fix' }).unit.includes('tests/unit/target.test.ts'))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Documents/my_project/slow-life-farm/scripts/test-strategy.test.mjs:63:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: PA-04 rig changes exercise grip, farm actions and the existing rod
+ok 7 - PA-04 rig changes exercise grip, farm actions and the existing rod
+  ---
+  duration_ms: 2.3272
+  ...
+# Subtest: high-risk paths, unknown code and gates cannot be downgraded
+ok 8 - high-risk paths, unknown code and gates cannot be downgraded
+  ---
+  duration_ms: 1.256
+  ...
+# Subtest: invalid intent or missing targets do not silently pass
+ok 9 - invalid intent or missing targets do not silently pass
+  ---
+  duration_ms: 1.5289
+  ...
+# Subtest: module suites and smoke titles still exist on disk
+ok 10 - module suites and smoke titles still exist on disk
+  ---
+  duration_ms: 21.6879
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 403.4319

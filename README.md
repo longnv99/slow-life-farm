@@ -3,7 +3,7 @@ A little farm. A quiet lake. A slower life.
 
 **Development Kit 1.1** · [Bàn giao](PROJECT_HANDOVER.md) · [Audit 15 nhóm](docs/PROJECT_AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Nghiệm thu](docs/ACCEPTANCE.md) · [Tiến độ](docs/PROGRESS.md)
 
-Mốc hiện hành là alpha sau 06. Game chạy local-first trên WebGL2, không tài khoản, backend riêng hay cloud save. Phase 06A đang thực hiện đến PA-03. Phiên bản 1.1 là phiên bản tài liệu.
+Mốc hiện hành là alpha sau 06. Game chạy local-first trên WebGL2, không tài khoản, backend riêng hay cloud save. 06A còn kiểm chứng sau PA-04. Đã triển khai chọn đích PB-01 theo [D67](docs/DECISIONS.md). Phiên bản 1.1 là phiên bản tài liệu.
 
 Game mô phỏng nông trại 3D góc nhìn thứ nhất trên web, khởi đầu greenfield với React, TypeScript, Vite, Three.js và R3F. Không yêu cầu mã nguồn hoặc dữ liệu Fishing Retreat.
 ## Chạy tại máy
@@ -17,6 +17,8 @@ Phase 01 mở bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, r�
 - Trong **Tạm dừng**, chỉnh riêng độ nhạy chuột và vuốt, đổi bên cần và cụm nút, rút ngắn hành trình cần hoặc chọn **Đổi phím**. Esc hủy đổi phím. Phím X cũng hủy thao tác. Khi chọn bật/tắt cho chạy hoặc tưới và thu, nhấn một lần để bắt đầu, nhấn lần nữa để dừng. Khi câu vẫn giữ và thả trực tiếp.
 - H hoặc nút mắt ẩn/hiện giao diện. Mũi tên vòng đưa người chơi về hiên. Esc mở tạm dừng. Game tự dừng khi mất focus.
 - Trong **Tạm dừng**, chỉnh độ nhạy và góc nhìn dọc 65–90° (mặc định 70°). Có thể bật mở rộng thêm tối đa 2° khi chạy. **Giảm rung** giữ nguyên góc mở khi chạy, tắt nhịp bước và độ lắc của camera, nhịp thở ở tay cầm cần, độ nảy khi đáp và rung khi cá cắn. Hỗ trợ câu hoạt động độc lập.
+- Viền vàng và nhãn cho biết vật sẽ nhận thao tác. Nếu tâm vừa lệch khỏi vật, game hỗ trợ ngắm trong 2° với chuột hoặc 4° khi chạm, vẫn trong tầm 2,5 m. Nhìn đi chỗ khác để đóng ghi chú trên biển.
+- **Tạm dừng → Gợi ý dụng cụ** mặc định tắt. Bật rồi chọn bàn tay, nhìn vào luống hoặc vật nuôi đã đến lượt thu. Khi thấy “Cầm cuốc”, nhấn tương tác để cầm cuốc, nhấn lần nữa để xới. Bỏ dụng cụ bằng X hoặc ×. Bạn vẫn tự chọn giống, xác nhận nhổ và mua bán.
 - Có thể bật/tắt đèn và xem thông tin. Từ 05 đã mở giao dịch tại quầy.
 
 ## Phase 02 · Làm vườn
@@ -77,7 +79,7 @@ Playwright tự mở Vite preview tại 127.0.0.1:4173 sau build. Lệnh theo ti
 ## Quy trình theo phase
 
 1. Đọc [AGENTS](AGENTS.md), [PROGRESS](docs/PROGRESS.md), [bàn giao](PROJECT_HANDOVER.md) và đúng file được giao trong [danh mục](docs/ROADMAP.md). Xác minh gate trước, baseline và thay đổi cục bộ.
-2. Dùng prompt trong file phase. Xem [06A](phases/06a-player.md) và chờ giao bước tiếp theo. Không tự chạy phase khác.
+2. Dùng prompt trong file phase. Xem [06A](phases/06a-player.md), [06B](phases/06b-interaction.md) và chờ giao bước tiếp theo. Không tự chạy phase khác.
 3. Kiểm [QA chung](docs/QUALITY_ASSURANCE.md), [ngân sách](docs/PERFORMANCE_BUDGET.md) và bằng chứng theo AC. Cập nhật hồ sơ và dừng.
 
 ## Đọc theo nhu cầu

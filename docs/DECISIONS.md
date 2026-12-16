@@ -112,3 +112,17 @@ Quyết định triển khai trong phạm vi được giao. Giá chưa quy đị
 - D63. Theo ảnh và chỉ đạo của chủ dự án, ưu tiên cổ tay phải đỡ từ dưới cần. Dùng lại hai bàn tay và một bộ cần. [Ràng buộc tay trái](../src/render/fishingRig.ts) bám núm quay sau khi đọc FSM. [PB-05A và PB-05B](../phases/06b-interaction.md) là hai phiên riêng, lần lượt phụ trách đàn và câu. Cả hai cần PB-01/02. Dành hoàn thiện động tác câu cho PB-05B và chất lượng model, vật liệu, hiệu ứng cho 09.4. Ảnh tham khảo chỉ dùng quan sát.
 - D64. Cuốc xoay theo trục ngang trong hệ thân, giữ cả hai điểm nắm. Bụi bám thời điểm va chạm. Nước tưới dùng neo tại tâm bát sen, phóng theo góc nghiêng tới đúng ID ô đã tưới. Dữ liệu hành động và thời điểm ghi nhận vẫn do hệ cũ quyết định.
 - D65. [Nông sản trong giỏ](ANIMATION.md#nông-sản-tạm-trong-giỏ) là hiển thị cục bộ, tối đa tám chỗ, dùng đồng hồ chơi, giữ 60 giây rồi lần lượt mờ trong 20 giây. Dùng sản lượng theo giống cây từ phản hồi thu hoạch, không suy từ biến động tồn kho. Không thêm trường save.
+
+## 16/12/2026 · Kiểm lại 06A
+
+- D66. Giữ đường pointer chung và mốc đo từ timestamp tới ma trận chính. Trong [đối chứng trên 0e30cba](evidence/06A/recheck-0e30cba/README.md), ngay cả sự kiện thô trong game cũng tới muộn hơn ngân sách ở p95. Chưa có cơ sở đổi listener hoặc dự đoán hướng vuốt. Giữ PA02-01 mở và 06A PARTIAL theo [điều kiện nghiệm thu](../phases/06a-player.md). PB-01 chờ đủ bằng chứng 06A.
+
+### D67 · Mở riêng PB-01 có điều kiện
+
+Ngày 16/12/2026, chủ dự án cho phép triển khai [PB-01](../phases/06b-interaction.md) trên nền PA-01–04 hiện có khi 06A vẫn PARTIAL. Quyết định này thay phần chờ mở PB-01 ở D66. Giữ PA02-01 FAIL ở phép đo 60 Hz giả lập, độ trễ máy thật và playtest PA04-01 UNVERIFIED. Chuyển việc phân tích hiệu năng chưa ảnh hưởng trực tiếp PB-01 vào [backlog Phase 11](../phases/11-qa.md). Nếu ảnh hưởng chọn đích, ngắt hay hồi quy thì xử lý ngay. Giữ toàn bộ test, ngưỡng, yêu cầu thiết bị thật và nghiệm thu đầy đủ gồm T3 trước khi đóng 06A. Không cấp ngoại lệ cho PB-02 hay các gate sau.
+
+### D68 · Gợi ý và giữ đích ở PB-01
+
+Dùng tia chính trước rồi mới xét nón hỗ trợ 2°/4°. Giới hạn ổn định 0,35° chỉ phân hạng bên trong nón. Không xoay hộ camera. Khi có đích mới giữa lúc nhấn và xử lý, bỏ thao tác cũ. Nếu lệnh thu mất ID thì dừng. Vẫn cho phép tưới qua các ô theo cooldown cũ. Dùng bốn góc mảnh hoặc vòng dưới chân và tên đích thay cho tô kín bề mặt. [Ảnh và phép thử](evidence/06B/PB-01/README.md).
+
+Gợi ý dụng cụ mặc định tắt và chỉ áp dụng khi tay trống. Ưu tiên lựa chọn thủ công nếu đã cầm dụng cụ. Lần tương tác đầu trang bị theo nhãn, người chơi quyết định dùng hay hủy. Giữ xác nhận nhổ và giao dịch riêng. Lưu tùy chọn trong controls của settings v1, đọc được dữ liệu cũ, giữ world v5.

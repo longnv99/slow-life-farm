@@ -1,0 +1,84 @@
+import { chromium } from '@playwright/test'
+import { preview } from 'vite'
+import { writeFile, mkdir } from 'node:fs/promises'
+const dir = 'test-results/pb01-lamp'
+await mkdir(dir,{recursive:true})
+const data = []
+for (const [i,list] of [['old','new'],['new','old'],['old','new'],['new','old']].entries()){
+  for (const name of list){
+    const server = await preview({build:{outDir:name==='old'?'test-results/pb01-base':'dist'},preview:{host:'127.0.0.1',port:4186,strictPort:true}})
+    const browser = await chromium.launch({args:['--enable-gpu','--enable-unsafe-swiftshader']})
+    try {
+      const viewport={width:1366,height:768}
+      const page = await browser.newPage({viewport,...(i===0?{recordVideo:{dir,size:{width:800,height:450}}}:{})})
+      const errors=[]
+      page.on('pageerror',e=>errors.push(e.message))
+      if(!i)await page.addInitScript(()=>{
+        Object.defineProperty(window,'AudioContext',{value:undefined})
+        Object.defineProperty(navigator,'vibrate',{value:undefined})
+      })
+      if(i)await page.addInitScript(()=>{
+        const proto = WebGL2RenderingContext.prototype
+        let draws = 0
+        for(const m of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
+          const draw=proto[m]
+          proto[m]=function(){draws++;return draw.apply(this,arguments)}
+        }
+        const raf=window.requestAnimationFrame.bind(window)
+        const state=window.probe={samples:[],gpu:[],extension:false,active:false}
+        let gl,ext
+        const queries=[]
+        window.requestAnimationFrame=cb=>raf(t=>{
+          if(!state.active)return cb(t)
+          if(!gl){
+            gl=document.querySelector('canvas').getContext('webgl2')
+            ext=gl.getExtension('EXT_disjoint_timer_query_webgl2')
+            state.extension=!!ext
+          }
+          draws=0
+          if(ext){
+            while(queries.length && gl.getQueryParameter(queries[0],gl.QUERY_RESULT_AVAILABLE)){
+              const q=queries.shift()
+              if(!gl.getParameter(ext.GPU_DISJOINT_EXT))state.gpu.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6)
+              gl.deleteQuery(q)
+            }
+            const query=gl.createQuery()
+            queries.push(query)
+            gl.beginQuery(ext.TIME_ELAPSED_EXT,query)
+          }
+          const start=performance.now()
+          cb(t)
+          if(ext)gl.endQuery(ext.TIME_ELAPSED_EXT)
+          if(draws)state.samples.push([t,performance.now()-start,draws])
+        })
+      })
+      await page.goto('http://127.0.0.1:4186/')
+      await page.locator('footer').waitFor()
+      await page.waitForTimeout(3000)
+      await page.mouse.move(430,300)
+      await page.mouse.down()
+      await page.mouse.move(588,300,{steps:12})
+      await page.mouse.up()
+      await page.waitForTimeout(650)
+      const prompt=await page.locator('.feedback').textContent()
+      if(!i){
+        await page.screenshot({path:dir+'/'+name+'.png'})
+        await page.keyboard.press('e')
+        await page.waitForTimeout(1400)
+        const response=await page.locator('.feedback').textContent()
+        const capture={name,i,prompt,response,errors}
+        console.log(capture)
+        await writeFile(dir+'/'+name+'.json',JSON.stringify(capture,null,2))
+      }else{
+        await page.evaluate(()=>window.probe.active=true)
+        await page.waitForTimeout(3000)
+        const probe=await page.evaluate(()=>{window.probe.active=false;return window.probe})
+        data.push({name,i,prompt,...probe})
+        console.log(name,i,prompt,probe.extension,probe.samples.length)
+        await writeFile(dir+'/probe.json',JSON.stringify(data))
+      }
+      await page.close()
+      if(!i)await page.video().saveAs(dir+'/'+name+'.webm')
+    }finally{await browser.close();await server.close()}
+  }
+}

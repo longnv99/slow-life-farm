@@ -1,0 +1,49 @@
+import { createServer } from 'vite'
+import { execFileSync } from 'node:child_process'
+import { relative } from 'node:path'
+import { writeFile } from 'node:fs/promises'
+const records = []
+for(const before of [true,false]){
+  const server = await createServer({configFile:false,server:{middlewareMode:true,watch:null,hmr:false},
+    optimizeDeps:{noDiscovery:true,include:[]},plugins:before?[{name:'compare-head',enforce:'pre',load(id){
+      const path=relative(process.cwd(),id).replaceAll('\\','/')
+      if(['src/world/navigation.ts','src/world/interaction.ts','src/farm/session.ts'].includes(path))
+        return execFileSync('git',['show','0e30cba:'+path],{encoding:'utf8'})
+    }}]:[]})
+  try {
+    const load = p=>server.ssrLoadModule(p)
+    const {FarmSession}=await load('/src/farm/session.ts')
+    const {Interaction}=await load('/src/world/interaction.ts')
+    const {targetAt}=await load('/src/world/navigation.ts')
+    const {homePose}=await load('/src/core/preview.ts')
+    const {expanded}=await load('/tests/fullFarm.ts')
+    const farm=new FarmSession(()=>{})
+    const data=expanded()
+    await farm.load(async()=>({load:async()=>({data,revision:1})}))
+    if(farm.agents.length!==16) throw Error('16 animals expected')
+    const i=new Interaction(farm)
+    const targets=farm.targets.bind(farm)
+    let queries=0
+    farm.targets=(...args)=>{queries++;return targets(...args)}
+    for(const [scene,x,z,pitch] of [['plot',11.09,-.5,-.8],['gap',10.36,-.5,-.8],['yard',24.97,6.7,-.6]]){
+      const p={...homePose(),x,z,pitch}
+      function run(n){
+        queries=0
+        let hits=0
+        const start=performance.now()
+        for(let t=0;t<n;t++){
+          p.yaw=.01*Math.sin(t/60)
+          i.update(p,undefined,1/60)
+          if(t%8===0)i.hud(p)
+          const b=before?targetAt(p,farm.targets()):i.target
+          if(b) hits++
+        }
+        return {us:(performance.now()-start)*1000/n,queries,hits}
+      }
+      run(3000)
+      records.push({build:before?'0e30cba':'PB-01',scene,n:12000,trials:[run(12000),run(12000),run(12000)]})
+    }
+  }finally{await server.close()}
+}
+console.log(JSON.stringify(records))
+await writeFile('test-results/pb01-cpu.json',JSON.stringify(records,null,2))

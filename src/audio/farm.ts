@@ -1,5 +1,6 @@
 import { resident, type Species } from '../animals/config'
 const sounds = {
+  equip: [1500, 0.045, 0.065, 1],
   Casting: [3400, 0.31, 0.115, 3],
   Waiting: [1080, 0.26, 0.21, 5],
   Bite: [1650, 0.17, 0.25, 3],

@@ -9,6 +9,7 @@ export type InputFrame = {
   jump: boolean
   run: boolean
   command: Command | undefined
+  aimId?: string
   right: number
   forward: number
   lookX: number
@@ -19,6 +20,8 @@ export class Input {
   controls = defaultControls
   sensitivity = 1
   stopMotion = false
+  touchAim = false
+  aimId = ''
   canPour = false
   rod = false
   interrupted = false
@@ -31,7 +34,7 @@ export class Input {
   private stickY = 0
   private dx = 0
   private dy = 0
-  private commands: { command: Command; owner?: number }[] = []
+  private commands: { command: Command; owner?: number; aimId?: string }[] = []
   private jumping = false
   private jumpTicks = 0
   private jumpUntil = 0
@@ -82,14 +85,14 @@ export class Input {
   hold(id: number, active: boolean) {
     if (active && !this.holds.has(id)) {
       this.holds.add(id)
-      this.commands.push({ command: 'act', owner: id })
+      this.commands.push({ command: 'act', owner: id, aimId: this.aimId })
     } else if (!active) this.holds.delete(id)
   }
 
   send(command: Command) {
     if (command === 'cancel') this.commands.length = 0
     if (command !== 'act') this.jumpTicks = 0
-    this.commands.push({ command })
+    this.commands.push(command === 'act' ? { command, aimId: this.aimId } : { command })
   }
 
   jump(now = performance.now()) {
@@ -125,6 +128,7 @@ export class Input {
   }
 
   look(dx: number, dy: number, touch = false) {
+    this.touchAim = touch
     const factor = touch ? this.controls.touchSensitivity : this.sensitivity
     this.dx += dx * factor
     this.dy += dy * factor
@@ -144,15 +148,17 @@ export class Input {
     if (this.jumping && descending && !grounded && now <= this.jumpUntil) {
       this.jumpTicks = Math.ceil(timing.hz * preview.jumpBufferMs / 1000)
     }
-    const frame = {
+    const intent = this.commands.shift()
+    const frame: InputFrame = {
       jump: grounded && (this.jumping || (this.jumpTicks > 0 && now <= this.jumpUntil)),
-      command: this.commands.shift()?.command,
+      command: intent?.command,
       run: this.running || (!this.controls.toggleRun && this.pressed.has('run')),
       right: right / norm,
       forward: forward / norm,
       lookX: this.dx,
       lookY: this.dy,
     }
+    if (intent?.aimId !== undefined) frame.aimId = intent.aimId
     if (grounded) this.jumpTicks = 0
     else if (this.jumpTicks) this.jumpTicks--
     this.pressed.clear()
@@ -180,6 +186,7 @@ export class Input {
   clear() {
     this.stopMotion = true
     this.holds.clear()
+    this.aimId = ''
     this.canPour = false
     this.commands.length = 0
     this.keys.clear()

@@ -35,7 +35,7 @@ export function loadSettings() {
     const data = saved?.data
     return {
       sensitivity: data?.sensitivity ?? 1,
-      controls: data?.controls ?? { ...defaultControls, touchSensitivity: data?.sensitivity ?? 1 },
+      controls: { ...defaultControls, touchSensitivity: data?.sensitivity ?? 1, ...data?.controls },
       assist: data?.assist ?? false,
       steady: data?.steady ?? steady,
       fov: data?.fov ?? player.fov,

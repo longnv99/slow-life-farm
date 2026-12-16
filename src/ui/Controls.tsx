@@ -18,7 +18,7 @@ export function ControlSettings({ controls, change }: Props) {
   const [editing, setEditing] = useState<Action>()
   const [error, setError] = useState('')
   const { bindings } = controls
-  function toggle(key: 'toggleRun' | 'toggleUse' | 'leftHanded' | 'shortStick', name: string, on: string, off: string) {
+  function toggle(key: 'toolHelp' | 'toggleRun' | 'toggleUse' | 'leftHanded' | 'shortStick', name: string, on: string, off: string) {
     return <button aria-pressed={controls[key]} onClick={() => change({ ...controls, [key]: !controls[key] })}>
       {name} · {controls[key] ? on : off}
     </button>
@@ -37,6 +37,8 @@ export function ControlSettings({ controls, change }: Props) {
       {toggle('shortStick', 'Hành trình', 'Ngắn', 'Chuẩn')}
     </div>
     <p>Chế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.</p>
+    {toggle('toolHelp', 'Gợi ý dụng cụ', 'Bật', 'Tắt')}
+    {controls.toolHelp && <p>Khi tay trống, nhấn tương tác để cầm dụng cụ gợi ý. Nhấn lần nữa để dùng, hoặc bỏ dụng cụ để hủy.</p>}
     <details onToggle={() => { setEditing(undefined); setError('') }}>
       <summary>Đổi phím</summary>
       <p>Chọn thao tác rồi nhấn chữ cái, số, mũi tên, Shift, Space hoặc Tab. Esc để hủy.</p>

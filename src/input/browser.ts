@@ -5,7 +5,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
   const controller = new AbortController()
   const { signal } = controller
   let stickId: number | undefined
-  let drag: { id: number; x: number; y: number; distance: number; pour: boolean } | undefined
+  let drag: { id: number; x: number; y: number; distance: number; pour: boolean; aimId: string } | undefined
 
   function releaseStick() {
     stickId = undefined
@@ -21,7 +21,8 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
     if (event.pointerId === drag?.id) {
       if (drag.pour && event.type !== 'pointerup') input.abortHold(drag.id)
       else if (drag.pour) input.hold(drag.id, false)
-      else if (event.type === 'pointerup' && drag.distance < 5 && event.pointerType === 'mouse')
+      else if (event.type === 'pointerup' && drag.distance < 5 && event.pointerType === 'mouse' &&
+          drag.aimId === input.aimId)
         input.send('act')
       drag = undefined
     }
@@ -46,6 +47,8 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
     if (!event.repeat) input.key(event.code, event.type === 'keydown')
   }
 
+  window.addEventListener('pointerdown', e => { input.touchAim = e.pointerType === 'touch' },
+    { signal, capture: true })
   area.addEventListener('contextmenu', (event) => event.preventDefault(), { signal })
   // A second mouse button during a drag does not emit another pointerdown.
   area.addEventListener('mousedown', (e) => {
@@ -67,7 +70,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input) {
         if (drag) return
         const pour = event.pointerType === 'mouse' && (input.canPour || input.rod)
         if (pour) input.hold(event.pointerId, true)
-        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0, pour }
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0, pour, aimId: input.aimId }
       }
       area.setPointerCapture(event.pointerId)
     },

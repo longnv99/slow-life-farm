@@ -1,5 +1,18 @@
 # Known issues
 
+## PB-01 · Ngoại lệ dependency ngày 16/12/2026
+
+[D67](DECISIONS.md) giữ nguyên các issue 06A bên dưới. PA02-01 tiếp tục FAIL trong giả lập, cần kiểm trên máy thật. PA04-01 tiếp tục OPEN. Chuyển phần profiling K11-03 / P06-02 chưa ảnh hưởng PB-01 sang [backlog 11](../phases/11-qa.md). Giữ kiểm tra phản hồi, khung dài và hồi quy ngay trong PB-01.
+
+- **PB-01 · Chờ playtest.** [Hồ sơ](evidence/06B/PB-01/README.md) có 30/30 lần hiện nhãn đèn, còn khung dài lúc xoay đầu. Chưa xác minh độ trễ thấy viền, thao tác gần hai ô và cảm giác chọn dụng cụ trên máy thật. Nếu mất lệnh hoặc đổi sai đích, xử lý tại PB-01.
+- **K11-03 / P06-02 · OPEN.** [Đối chiếu xen kẽ](evidence/06B/PB-01/turns.json) ghi khoảng >100 ms khi chọn cần 29/30 lần mỗi bản. Có một khoảng [5.349,8 ms tại bến](evidence/06B/PB-01/after/2.json), chưa tái hiện trong lượt xen kẽ. Chưa rõ nguyên nhân.
+
+## 06A · Kiểm lại 0e30cba · 16/12/2026
+
+- **PA02-01 · OPEN, cao · P03.** [36/36 lần vuốt ở 60 Hz giả lập](evidence/06A/recheck-0e30cba/touch60.json) đã quá 33,33 ms khi listener nhận sự kiện. P95 tới ma trận chính 54,8 ms. [Đối chứng](evidence/06A/recheck-0e30cba/README.md) cũng vượt ngưỡng trên trang đổi màu. Đo lại trên thiết bị đích trước khi quyết định sửa input. Giữ FAIL của phép đo tự động.
+- **PA04-01 · OPEN.** Chưa có người chơi đối chiếu thường và Giảm rung. Cần ghi mức dễ điều khiển, lệch tâm, mỏi và chóng mặt khi đi, chuyển dụng cụ, chăm vật nuôi và theo phao.
+- **K11-03 / P06-02 · Theo dõi.** [Lượt kéo chuột](evidence/06A/recheck-0e30cba/controls.json) có khoảng rAF 150,1 ms và phím W đầu mất 138,5 ms. Không mất mẫu, p95 cả lượt đạt. Cần trace riêng lần xoay đầu và chọn cần. Chưa xác định nguyên nhân.
+
 ## 06A · PA-04 · 15/12/2026
 
 - **PA04-01 · OPEN**. [Kiểm chứng tay](evidence/06A/PA-04/README.md) còn thiếu đánh giá độ mỏi, độ trễ cảm nhận và độ tự nhiên khi chơi thường so với giảm rung trên máy đích. Chưa có xác nhận mỹ thuật cuối. Không đóng PA02-01, K11-03 hay P06-02.

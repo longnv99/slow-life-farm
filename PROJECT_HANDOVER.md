@@ -1,11 +1,11 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 15/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 16/12/2026
 
-**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai PA-01, camera PA-02, [tối ưu tải cảnh](docs/evidence/06A/initial-load/README.md) và [điều khiển PA-03](docs/evidence/06A/PA-03/README.md). **06A PARTIAL**. Xem [tiến độ](docs/PROGRESS.md), [hồ sơ di chuyển](docs/evidence/06A/PA-01/) và [hồ sơ camera](docs/evidence/06A/PA-02/). Đã triển khai [PA-04](docs/evidence/06A/PA-04/README.md), còn playtest và xác minh trên máy đích. Xem [ảnh, clip và giỏ thu hoạch tạm](docs/evidence/06A/PA-04/compare.html) cùng [D60–65](docs/DECISIONS.md). Dừng trước 06B.
+**Điểm tiếp nhận** — Game ở mốc **alpha sau Phase 06**. Đã triển khai PA-01, camera PA-02, [tối ưu tải cảnh](docs/evidence/06A/initial-load/README.md) và [điều khiển PA-03](docs/evidence/06A/PA-03/README.md). **06A PARTIAL**. Xem [tiến độ](docs/PROGRESS.md), [hồ sơ di chuyển](docs/evidence/06A/PA-01/) và [hồ sơ camera](docs/evidence/06A/PA-02/). Đã triển khai [PA-04](docs/evidence/06A/PA-04/README.md), còn playtest và xác minh trên máy đích. Xem [ảnh, clip và giỏ thu hoạch tạm](docs/evidence/06A/PA-04/compare.html) cùng [D60–67](docs/DECISIONS.md). Chủ dự án đã cho phép mở riêng PB-01. [Kết quả chọn đích](docs/evidence/06B/PB-01/README.md). Dừng trước PB-02.
 
 | Phạm vi | Trạng thái tại thời điểm bàn giao |
 |---|---|
-| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, package `0.0.1`, world schema v5. |
+| Mã đang đánh giá | Nhánh `main`, PA-01 tại `e38f6d4`, PA-02 và sửa tải cảnh tại `0294a56`, PA-03 tại `edaffcb`, PA-04 tại `0e30cba`, package `0.0.1`, world schema v5. |
 | Tài liệu | Kit v1.1 và tệp bàn giao được bổ sung sau mốc `6cbf4ab`. Nếu checkout riêng mốc đó, bạn sẽ thấy bộ tài liệu cũ. |
 | Kết quả kiểm toán trước PA-01 | Typecheck, lint, build và 136/136 unit qua. Chromium 45/47 qua. Chi tiết sự cố ở mục 7, số đo và điều kiện thử ở mục 13. |
 | PA-01 · Lake-DhPs4UiX | Typecheck, lint, build và 151/151 unit qua. 46/47 Chromium và 2/2 ca di chuyển mới qua. Chạy lại riêng K11-01 trượt 2/2. Xem [số đo, ảnh và clip](docs/evidence/06A/PA-01/README.md). |
@@ -14,7 +14,10 @@
 | PA-03 | [PA-03a](phases/06a-player.md) kiểm WASD ngay khi đang kéo. Giữ lần nhấn ngắn đến tick kế, hủy theo từng pointer và biên dịch sớm shader đàn. Chạy cảm ứng, đổi phím, bên điều khiển, hành trình cần, độ nhạy riêng và kiểu giữ/bật tắt nằm trong Tạm dừng. [Kết quả](docs/evidence/06A/PA-03/README.md). |
 | PA-03 · Lake-DsCKoUVp | PARTIAL. 172 unit, 11 ca Chromium và 4 ca Chrome/Edge được chọn qua. Khi kéo chuột 40/40 mẫu WASD dịch chuyển, p95 17,2 ms. Vuốt 60 Hz giả lập p95 51,9 ms, vượt 33,33 ms. Có khung dài lúc xoay lần đầu. [Chi tiết](docs/evidence/06A/PA-03/README.md). |
 | Hạ tầng QA sau PA-03 | [D58–59](docs/DECISIONS.md) và [chiến lược kiểm thử](docs/TEST_STRATEGY.md) áp dụng từ phiên kế tiếp. Chỉ sửa cách chọn và chạy test. Không mở PA-04, không đổi trạng thái 06A. |
-| Việc còn mở | Xác minh độ trễ vuốt trên thiết bị đích, playtest thường và giảm chuyển động, theo dõi các khung hình dài. Chờ giao việc tiếp. |
+| Kiểm lại 06A · Lake-GJcCVuDV | [Đo trên HEAD 0e30cba](docs/evidence/06A/recheck-0e30cba/README.md). Đủ 144/144 góc, vuốt 60 Hz giả lập trượt 36/36 lần. WASD trong khi kéo đạt 40/40, p95 22,7 ms. K11-01 qua hai cấu hình. Giữ đường nhập hiện tại theo [D66](docs/DECISIONS.md). |
+| 06B · PB-01 | Đã nối chọn đích P09–P12. Ưu tiên vật thấy trực tiếp, khi hụt dùng 2° chuột hoặc 4° chạm. Chung ID cho nhãn, viền, lệnh và khóa thu. Tùy chọn Gợi ý dụng cụ tắt sẵn. |
+| PB-01 · Lake-CFq3L-ZM | [T3 trên build cuối](docs/evidence/06B/PB-01/t3.txt) qua 217/217 unit và 79/79 Playwright. [Bộ chọn](docs/evidence/06B/PB-01/strategy.txt) bổ sung PB-01 cho T2 qua 10/10. P09–P12 qua trong phạm vi tự động. [Ảnh và số đo](docs/evidence/06B/PB-01/README.md) có FPS trung bình lấy trung vị 59,42 → 59,10, một khoảng 5,35 s tại bến. Chờ playtest chọn đích, chưa kết luận pacing. |
+| Việc còn mở | PA02-01, PA04-01. Cần đo máy đích và playtest thường/Giảm rung rồi kiểm đầy đủ gate 06A. [Backlog Phase 11](phases/11-qa.md) nhận phần profiling chưa ảnh hưởng PB-01. Chưa làm PB-02. |
 | Mục đích tệp | Dùng độc lập để review kiến trúc, lộ trình và chất lượng, hoặc soạn prompt. Các liên kết tương đối dẫn tới mã, đặc tả và bằng chứng khi mở trong repo. |
 
 **Cách đọc trạng thái** — DONE thuộc phạm vi nghiệm thu tại thời điểm đóng phase. PASS/FAIL thuộc một phép thử trên một build cụ thể. UNVERIFIED là thiếu bằng chứng. NOT STARTED là chưa triển khai phạm vi mới. Các con số ở mục 11–12 là tiêu chí hoặc thông số dự kiến. Mục 13 ghi mốc kiểm toán trước PA-01.
@@ -71,7 +74,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 | [05 · Inventory](phases/05-inventory.md) | Túi, kho, quầy, phục hồi và đa thẻ | 15/12 · LIFE-01–02, SAVE-01–05, 99 unit |
 | [06 · Farm Expansion](phases/06-farm-depth.md) | 8 cây, đất mở rộng, nhà kính, đủ 5 loài nuôi. Mốc alpha | 15/12 · FARM-01–07, AN-01–04, AN-06, 136 unit, 24 ca Chromium qua nhiều lượt |
 
-**Đang thực hiện** — 06A đã có PA-01–04. [D60–63](docs/DECISIONS.md) mô tả tư thế tay và máy câu. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **Chưa bắt đầu** — 06B, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
+**Đang thực hiện** — 06A đã có PA-01–04. [D60–63](docs/DECISIONS.md) mô tả tư thế tay và máy câu. [D46–57](docs/DECISIONS.md) ghi cấu hình, tiếp xúc, camera, tải cảnh và điều khiển. Settings v1 bổ sung nhóm `controls` tùy chọn. Đọc dữ liệu cũ cho cả hai độ nhạy, chỉ áp dụng thay đổi khi ghi thành công. Ngữ cảnh âm thanh chuẩn bị khi tải nếu được phép, chỉ phát sau thao tác. **06B PARTIAL** — Đã triển khai PB-01 theo D67. **Chưa bắt đầu** — PB-02 trở đi, 07, 08, 09, 10, 11, 12 và toàn bộ 22 bước con của 09–11.
 
 ## 5. Gameplay đã triển khai và mức hoàn thiện
 
@@ -102,9 +105,11 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 
 ### PA02-01 · OPEN · độ trễ vuốt
 
-Ở bản cuối, 144/144 mẫu đạt đủ góc ngay khung đổi hướng đầu tiên. Ba trong bốn nhóm đạt p95 ≤2 chu kỳ. Vuốt giả lập ở 60 FPS mất 52,6 ms từ timestamp đến ma trận WebGL, vượt 33,33 ms. P95 sau khi nhận là 4,3 ms. [Đối chứng](docs/evidence/06A/PA-02/README.md) cho thấy cả trang chỉ thay màu nền theo rAF cũng có độ trễ trước listener. Cần đo thực tế trên thiết bị đích. Còn khoảng rAF dài khi xoay lần đầu. Giữ riêng phép đo phản hồi với playtest độ mỏi và chóng mặt.
+[Bản PA-02](docs/evidence/06A/PA-02/README.md) từng ghi p95 52,6 ms khi vuốt ở 60 Hz giả lập. [Đo lại PA-04](docs/evidence/06A/recheck-0e30cba/README.md) có p95 54,8 ms từ timestamp tới ma trận chính, vượt 33,33 ms. P95 trước khi nhận là 53,0 ms và sau khi nhận là 3,7 ms, tính độc lập. Trang chỉ đổi màu theo rAF cũng mất 49,8 ms trước listener. Cần đo trên thiết bị đích và ghi riêng playtest độ mỏi, độ trễ cảm nhận và chóng mặt. Khi xoay lần đầu có khoảng rAF 150,1 ms.
 
 ### K11-01 · đã qua kiểm tra hồi quy sau tối ưu tải cảnh
+
+Ngày 16/12, trên `0e30cba`, commit IndexedDB sau reload ở 4,063 s trên desktop và 4,280 s trên cảm ứng giả lập. Cả hai tăng một revision và hai giây active, giữ hai trứng cùng tên, gắn bó và sản phẩm. Giữ hạn kiểm tra 10 giây.
 
 Bản cuối `Lake-vfrxTJrr` qua typecheck, lint, build, 159 unit. [Chăm gà desktop](docs/evidence/06A/initial-load/save.txt) và [cảm ứng giả lập](docs/evidence/06A/initial-load/retry.txt) có giao dịch mới hoàn tất ở 3,954 và 5,129 giây tính từ điều hướng. Qua hạn gốc 10 giây, còn đủ hai trứng. [Hồ sơ kiểm tra](docs/evidence/06A/initial-load/README.md) tách lượt đầy đủ trên bản trung gian với các lượt kiểm lại sau khi sửa mất phím đầu. Các đoạn bên dưới ghi lịch sử trước tối ưu.
 
@@ -156,12 +161,12 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 
 **Đã đóng** — 00 → 01 → 02 → 03 → 04 (vertical slice) → 05 → 06 (alpha).
 
-**Kế hoạch** — 06A → 06B → 07 → 08 → 09 → 10 (beta) → 11 (ứng viên phát hành) → 12. Mỗi bước cần gate trước. Đóng hết bước con vẫn phải kiểm gate tích hợp của phase cha.
+**Kế hoạch** — 06A → 06B → 07 → 08 → 09 → 10 (beta) → 11 (ứng viên phát hành) → 12. Mỗi bước cần gate trước, với ngoại lệ [D67](docs/DECISIONS.md) chỉ cho PB-01. Đóng hết bước con vẫn phải kiểm gate tích hợp của phase cha.
 
 | Phase chưa đóng | Sau | Mục tiêu | Gate cấp phase |
 |---|---|---|---|
 | [06A · Player Movement & Game Feel](phases/06a-player.md) | 06 | Ổn định pose, camera, điều khiển và tay | PA-01–04, WORLD-01–04, FISH-01–05, SAVE-01–05 |
-| [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
+| [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A, ngoại lệ PB-01 theo D67 | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
 | [07 · Homestead & Daily Life](phases/07-homestead.md) | 06B | Nội thất dùng được, bếp, trang trí, sổ | LIFE-03–06, lối đi, SAVE-01–05, FISH-01–05 |
 | [08 · Weather, Time & Audio](phases/08-environment.md) | 07 | Một nguồn môi trường cho hình, âm và gameplay | ENV-01–07, UX-05, hồi quy chung |
 | [09 · Visual Overhaul & Immersion](phases/09-visuals.md) | 08 | Hình nhất quán từ cảnh xa đến tay người chơi | VA-00–09, UX-04 và UX-07, đủ quyền, hết placeholder, hồi quy qua |
@@ -173,7 +178,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 
 ## 11. Phạm vi và Acceptance Criteria của các bước kế tiếp
 
-Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. Đã triển khai PA-01–04, các phần sau còn ở trạng thái kế hoạch.
+Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã PA, PB chia việc bên trong 06A, 06B. Các mã VA, UI, PF ánh xạ 1–1 tới 22 sub-phase. Đã triển khai PA-01–04 và PB-01, các phần sau còn ở trạng thái kế hoạch.
 
 ### 06A · Chuyển động, camera và tay
 
@@ -188,7 +193,7 @@ Phần này tóm lược [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase.
 
 ### 06B · Tương tác và mô phỏng vật lý nhẹ
 
-Làm PB-01 rồi PB-02. PB-03–06 dùng chung hai nền tảng này. Kiểm cả chuột/phím và touch theo [World Interaction](docs/WORLD_INTERACTION.md) và từng ID trong ma trận.
+PB-01 đã có trên nhánh local. Cần hoàn tất 06A và được giao việc trước PB-02. PB-03–06 dùng chung hai nền tảng này. Kiểm cả chuột/phím và touch theo [World Interaction](docs/WORLD_INTERACTION.md) và từng ID trong ma trận.
 
 | Lát công việc | Phạm vi | Cách nghiệm thu |
 |---|---|---|
@@ -330,8 +335,8 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 
 ## 15. Thứ tự đề xuất và cách soạn prompt tiếp theo
 
-1. **Sau PA-03, chờ chủ dự án giao việc.** Ưu tiên kiểm tra trên chuột, bàn phím, Android và iOS thật. Đo lần xoay đầu, đổi hướng trong lúc chạy, kết hợp vuốt với nhảy và thao tác, hủy một ngón, đổi tay và quay màn hình. Thử thường và Giảm rung. Tách phản hồi trình duyệt khỏi độ trễ vật lý.
-2. **Giữ hồi quy K11-01** khi đổi cách dựng cảnh. So cả hai input, mốc khung chính, revision, activeSeconds, tên, trứng, gắn bó và sản phẩm sau reload với thời hạn 10 giây. Duy trì hồi quy PA-01–04, câu, save và farm clock. Còn playtest thường và giảm rung. Chưa mở 06B.
+1. **Hoàn tất xác minh 06A.** Dùng [quy trình trên thiết bị đích](docs/evidence/06A/recheck-0e30cba/README.md#phần-cần-kiểm-trên-thiết-bị-đích). Ghi riêng lần xoay đầu, chọn cần, cảm giác khi chơi thường và Giảm rung. Phân tích PA02-01 theo từng mốc thời gian, giữ ngưỡng hiện hành. Chạy T3 trước khi đóng phase.
+2. **Giữ hồi quy K11-01** khi đổi cách dựng cảnh. So cả hai input, mốc khung chính, revision, activeSeconds, tên, trứng, gắn bó và sản phẩm sau reload với thời hạn 10 giây. Duy trì hồi quy PA-01–04, câu, save và farm clock. Giữ thêm các ca PB-01 ở [unit](tests/unit/target.test.ts) và [browser](tests/browser/target.spec.ts). Chưa mở PB-02.
 3. **Tiếp tục theo dependency ở mục 10–11.** Chốt tay và đích trước nội thất, migration trước bếp, vùng mái trước thời tiết, mẫu hình trước sản xuất hàng loạt, luồng đầy đủ trước chỉnh UI, profiling trước tối ưu. Mỗi lượt dừng sau phần được giao.
 
 ### Tài liệu tối thiểu cho AI có repository
@@ -354,7 +359,6 @@ Sau mỗi phần triển khai, cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, A
 
 | Thời điểm | Quyết định cần có | Đề xuất để cân nhắc |
 |---|---|---|
-| Lần giao việc tới | Giới hạn thay đổi khi sửa K11-01 | Giữ kiểm tra 10 giây, dữ liệu trước/sau, luồng khởi động và tick active độc lập. |
 | Trước khi chốt chỉ tiêu | Thiết bị desktop, Android, iOS tham chiếu, mức đồ họa cần hỗ trợ và người tham gia playtest | Xác nhận máy, browser, màn hình và input thật. Giữ Iris Xe làm mốc đối chiếu lịch sử. |
 | Trước 07 | Cách ghi nhận cá đã tiêu thụ và schema đích | Xem xét bộ đếm theo loài ở mục 14 và yêu cầu test di trú v1–5. |
 | 09.0 và 09.9 | Duyệt hướng mỹ thuật mẫu, sau đó duyệt sáu góc ảnh thực | So ảnh, giá trị sử dụng, hiệu năng và quyền từng asset. Chỉ cân nhắc mua ngoài khi có nhu cầu và phê duyệt chi phí riêng. |

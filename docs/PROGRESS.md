@@ -8,8 +8,8 @@
 | 04 Fishing System Development | DONE | 15/12/2026 · FISH-01–05, WORLD-04 PASS · 90 unit · 5 ca câu và 17 ca hồi quy Chromium trên build cuối · [Ảnh và số đo](evidence/04/) |
 | 05 Inventory, Economy & Persistence | DONE | 15/12/2026 · LIFE-01–02 và SAVE-01–05 PASS · 99 unit · [Ảnh](evidence/05/) |
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
-| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | Đã triển khai [PA-01](evidence/06A/PA-01/), [PA-02](evidence/06A/PA-02/), [tối ưu tải cảnh](evidence/06A/initial-load/README.md) và [PA-03](evidence/06A/PA-03/README.md). Còn độ trễ vuốt, khung dài và playtest. [PA-04](evidence/06A/PA-04/README.md) đã có trong build, còn kiểm chứng. |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | NOT STARTED | PB-01–04, PB-05A, PB-05B, PB-06 sau 06A |
+| [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 có trong build. [Kiểm lại 0e30cba](evidence/06A/recheck-0e30cba/README.md) ngày 16/12/2026. Vuốt giả lập 60 Hz FAIL, máy thật và playtest UNVERIFIED. Theo dõi khung dài. |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | Đã triển khai [PB-01 · Chọn đích](evidence/06B/PB-01/README.md) theo [D67](DECISIONS.md). 06A vẫn PARTIAL. Dừng trước PB-02. |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | NOT STARTED | Sau 06B |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -18,6 +18,25 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 06B · PB-01 · 16/12/2026
+
+Từ `0e30cba` trên main, có sẵn thay đổi bốn hồ sơ sống, handover và chứng cứ kiểm lại 06A. Chủ dự án duyệt [D67](DECISIONS.md) cho riêng PB-01. Đã đồng bộ [roadmap](ROADMAP.md), [gate](ACCEPTANCE.md), [06B](../phases/06b-interaction.md) và [backlog 11](../phases/11-qa.md). Giữ các ngưỡng và test cũ.
+
+- **P09–P12.** Nhãn, viền và lệnh dùng chung đích trong tầm 2,5 m. Khi hụt, thử 2° chuột, 4° chạm, kiểm đường nhìn đến đúng điểm. Lệnh cũ không theo sang đích mới. Mất khóa dừng thu. Quay đi khép ghi chú. [D68](DECISIONS.md) giữ Gợi ý dụng cụ tắt sẵn, cho xem trước, cầm rồi mới dùng. Không đổi world v5.
+- **Kiểm thử.** `npm.cmd run test:plan -- --task sub-phase --scope world` dự kiến T2, lên T3 trên toàn diff do Lake và FarmSession. Typecheck đầu lỗi đoạn gợi ý trùng, lượt quay lỗi vị trí cấu hình video rồi timeout khi tìm nút cảm ứng ẩn ở desktop. Đã sửa, chạy lại riêng ca trượt qua 1/1. [Log đầu, kết quả kiểm và số đo](evidence/06B/PB-01/README.md).
+- **Kết quả tự động.** `npm.cmd run test:changed -- --task sub-phase --scope world` exit 0. [T3](evidence/06B/PB-01/t3.txt) qua kiểm tĩnh, 9/9 bộ chọn, typecheck, lint, 217/217 Vitest, build Lake-CFq3L-ZM và 79/79 Playwright, 1 worker. P09–P12 qua 21 unit và 4 ca Chromium mới. Đã bổ sung ánh xạ PB-01 cho T2. [Test bộ chọn](evidence/06B/PB-01/strategy.txt) qua 10/10 sau khi sửa kỳ vọng unit rời ở T2, lint qua. Đối chiếu danh sách T3 giữ đủ cùng 79 ca, không chạy lại game khi chỉ cập nhật ánh xạ và hồ sơ.
+- **Chi phí.** `node tests/movement.mjs pb01-before test-results/pb01-base` và `node tests/movement.mjs pb01-after` exit 0. Ba lượt 60 giây, FPS trung bình lấy trung vị 59,42 → 59,10. Tổng khoảng >100 ms 5 → 7, gồm một khoảng 5,35 giây tại bến. [Điều tra và giới hạn](evidence/06B/PB-01/README.md). Viền thêm một draw tại đèn. Chưa duyệt ngân sách hiệu năng.
+- **Còn mở.** PA02-01 FAIL ở phép đo giả lập 60 Hz trên 06A. Độ trễ máy thật, playtest thường/Giảm rung và đánh giá độ tự nhiên PB-01 UNVERIFIED. Chỉ chuyển profiling K11-03 / P06-02 chưa ảnh hưởng trực tiếp đến PB-01 sang 11. Hoàn tất nghiệm thu đầy đủ 06A trước khi đóng. Chưa mở PB-02.
+
+## 06A · Kiểm điều kiện vào PB-01 · 16/12/2026 · PARTIAL
+
+Từ `0e30cba` trên main sạch. Phase 06 DONE. [Đo lại trên Lake-GJcCVuDV](evidence/06A/recheck-0e30cba/README.md) cùng mã bản dựng [PA-04](evidence/06A/PA-04/README.md). Chỉ cập nhật bốn hồ sơ sống, [handover](../PROJECT_HANDOVER.md) và bằng chứng mới. Giữ nguyên game, test và dữ liệu lịch sử.
+
+- **Kiểm tra local PASS** cho `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run build`, [196/196 unit](evidence/06A/recheck-0e30cba/unit.txt) và [12/12 Chromium](evidence/06A/recheck-0e30cba/browser.txt) có chọn lọc, 1 worker. PA-01 và PA-03 đạt các ca đã chạy. PA-04 qua 6 slot, FOV, nhảy và reset. Có FISH-05 và SAVE-01. `npm.cmd run test:plan` và `npm.cmd run test:changed` trên toàn diff tài liệu và bằng chứng chọn T0, kiểm tĩnh qua. Chưa chạy lại T3.
+- **PA-02 · P03 FAIL.** `node tests/camera.mjs verify06a-0e30cba` exit 1. Chuột 30/60 Hz và vuốt 30 Hz đạt. Vuốt 60 Hz giả lập p95 54,8 ms so với 33,33 ms. Cả 36 lần đều đã quá hạn khi nhận sự kiện. Đủ góc cả 144 mẫu. [Đối chứng](evidence/06A/recheck-0e30cba/delivery.json) cho thấy trễ cả trên trang chỉ đổi màu. Giữ đường pointer theo [D66](DECISIONS.md).
+- **PA-03a PASS** trong [phép đo WASD](evidence/06A/recheck-0e30cba/controls.json). `node tests/controls.mjs verify06a-0e30cba` exit 0, 40/40, p95 22,7 ms. Lần W đầu 138,5 ms. **K11-01 PASS** trên desktop và touch giả lập, commit sau reload 4,063 và 4,280 giây, còn đủ hai trứng.
+- **PA-04 UNVERIFIED** về độ thoải mái. Cần đối chiếu thường và Giảm rung với người chơi, đo vuốt trên Android/iOS thật và tiếp tục kiểm lần xoay đầu, chọn cần. Giữ [PA02-01, PA04-01, K11-03 / P06-02](KNOWN_ISSUES.md). Trước khi đóng 06A phải đạt đủ PA, WORLD, SAVE, FISH và chạy T3. Dừng trước 06B.
 
 ## 06A · PA-04 · 15/12/2026 · PARTIAL
 

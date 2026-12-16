@@ -76,28 +76,32 @@ export class FarmSession {
     return this.inventoryPending ? this.committed : this.farm
   }
 
+  private readonly gates = [yardGate(false), yardGate(true)] as const
   get gate() {
-    return yardGate(this.farm.herd.open)
+    return this.gates[this.farm.herd.open ? 1 : 0]
   }
 
-  targets(): Body[] {
+  // The live picker supplies scratch storage. Other callers still get a fresh snapshot.
+  targets(out: Body[] = []): Body[] {
     const animals = this.farm.herd.animals
-    return [
-      this.gate,
-      ...(this.farm.unlocks.greenhouse ? [] : [glassDoor]),
-      ...this.agents.map(
-        ({ x, z }, i): Body => ({
-          kind: 'animal',
-          x,
-          z,
-          w: species[animals[i]!.species].radius * 1.91,
-          d: species[animals[i]!.species].radius * 1.91,
-          h: species[animals[i]!.species].height,
-          id: animals[i]!.id,
-          label: animals[i]!.name,
-        }),
-      ),
-    ]
+    for (let i = 0; i < this.agents.length; i++) {
+      const { x, z } = this.agents[i]!
+      const a = animals[i]!
+      const spec = species[a.species]
+      const body = out[i]
+      if (body?.kind === 'animal' && body.id === a.id) {
+        body.x = x
+        body.z = z
+        body.label = a.name
+      } else {
+        out[i] = { kind: 'animal', x, z, w: spec.radius * 1.91, d: spec.radius * 1.91,
+          h: spec.height, id: a.id, label: a.name }
+      }
+    }
+    out.length = this.agents.length
+    out.push(this.gate)
+    if (!this.farm.unlocks.greenhouse) out.push(glassDoor)
+    return out
   }
 
   private positions() {

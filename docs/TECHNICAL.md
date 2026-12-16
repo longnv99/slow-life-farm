@@ -1,5 +1,12 @@
 # Technical Design · Development Kit 1.1
 
+## PB-01 · Chọn đích
+
+- [TargetPicker](../src/world/target.ts) nhận pose logic, các proxy tĩnh từ lưới 5 m và [proxy động](../src/farm/session.ts) dùng lại. Tính từ mắt theo đơn vị mét. Tia chính lấy lần cắt hộp đầu tiên, vật chắn cùng khoảng cách thắng vật có nhãn. Chỉ khi hụt mới chiếu lên hộp trong tầm, tìm điểm có góc nhỏ nhất bằng chia đôi rồi kiểm lại tia đến điểm ấy. Hướng ngắm không bị kéo theo đích.
+- [Interaction](../src/world/interaction.ts) phân hạng các lần hụt hợp lệ theo dụng cụ, góc, khoảng cách và ID. Giảm 0,35° khi so sánh với đích trước sau khi kiểm nón, tầm và đường nhìn. Thu sản phẩm giữ ID cũ hoặc dừng, tưới vẫn cho phép đi qua dãy ô. Giữ quyền ưu tiên cá chờ, FSM câu và modal.
+- [Lake](../src/render/Lake.tsx) chuyển nguồn nhập và lệnh vào tick sau khi cập nhật thế giới. Một truy vấn mỗi tick thông thường. Khi đổi slot, vật tư, cổng hoặc pha câu, tính lại ngay nếu trạng thái thay đổi. HUD cập nhật khi đổi ID, có lệnh hoặc đến nhịp 125 ms. [Viền](../src/render/focus.ts) và điều kiện giữ bằng chuột đọc cùng đích. Lệnh tương tác mang ID đã thấy, bỏ lệnh nếu đích mới khác. Click chuột còn kiểm ID khi nhấn và nhả.
+- Settings v1 chấp nhận controls cũ thiếu `toolHelp`, mặc định tắt. Với tay trống và gợi ý đang hiện, lần nhấn đầu chỉ đổi slot và phát âm ngắn nếu có thể. Chờ HUD nhận slot mới trước lần dùng kế tiếp. Không đổi schema world v5, hàng ghi hoặc thời điểm áp dụng lệnh domain. [Bằng chứng](evidence/06B/PB-01/README.md).
+
 ## PA-03 · Đường nhận điều khiển
 
 - [controls.ts](../src/input/controls.ts) định nghĩa phím mặc định và cấu hình hợp lệ. [App](../src/ui/App.tsx) dùng cùng ánh xạ với [browser.ts](../src/input/browser.ts) cho túi, sổ, ẩn HUD và phím chơi. Mở modal tháo listener gameplay. Sau blur, xoay hoặc reset, trạng thái cũ không được dùng lại. Mất capture riêng chỉ hủy kênh tương ứng.
@@ -17,7 +24,7 @@
 | Lake.useFrame → FixedLoop → move → session.step → Interaction.update | 60 Hz, tối đa 5 bước, bỏ dư. Agent tự chia quyết định 4 Hz, steering 60 Hz. Farm pulse 1 Hz, câu theo bước active. | Tách tính vận tốc và camera ra hàm TS. Giữ thứ tự xử lý và điểm reset. Không thêm loop. |
 | Interaction → FarmSession → domain | Tưới, chăm, thu, ném và quyết định qua guard. Mua bán, quyết định cá và nhổ có đường gọi trực tiếp từ UI. | [06B](WORLD_INTERACTION.md) chia sẻ resolve/cancel và cue, giữ một nơi commit cho từng lệnh. |
 | FarmSession → SaveRepository | Snapshot bất biến, drain tuần tự, revision trong transaction, inspection chờ inventory ghi xong | 07 mở rộng schema có migration. Phản hồi sớm và biên nhận bền tách biệt. |
-| Pose, trạng thái, cue → Lake, App, FarmAudio | Camera nội suy, HUD mỗi 0,125 s hoặc ngay khi có lệnh, effect/careSound riêng. Một số khóa nhìn câu và rung nằm trong View. | Rút adapter từng phần, tách visual offset khỏi aim. 08 cấp mẫu chung cho domain/đèn/âm. 09–11 theo [rendering](RENDERING.md). |
+| Pose, trạng thái, cue → Lake, App, FarmAudio | Camera nội suy, HUD mỗi 0,125 s hoặc ngay khi đổi đích hay có lệnh, effect/careSound riêng. Một số khóa nhìn câu và rung nằm trong View. | Rút adapter từng phần, tách visual offset khỏi aim. 08 cấp mẫu chung cho domain/đèn/âm. 09–11 theo [rendering](RENDERING.md). |
 
 Domain TS độc lập React/Three. Giữ config cân bằng, ID ổn định, test seed và clock giả. Tách hàm ngay nơi phát sinh nhu cầu, không dựng kiến trúc thứ hai. Mỗi thay đổi cần so [audit](PROJECT_AUDIT.md), [chuẩn điều khiển](PLAYER_EXPERIENCE.md) và [QA](QUALITY_ASSURANCE.md). Các mục Phase bên dưới là ghi nhận **theo thời điểm**. Thông số mới hơn thay giới hạn cũ, không áp dụng trạng thái thiếu module của 00–05 cho 06.
 

@@ -1,9 +1,11 @@
 import { species } from '../animals/config'
 import { pending } from '../animals/herd'
-import { bank, sites, tools } from './layout'
-import { targetAt, type Pose } from './navigation'
+import { bank, sites, tools, type Body } from './layout'
+import { TargetPicker } from './target'
+import { stage } from '../farm/farm'
+import { nearby, type Pose } from './navigation'
 import type { Command, Supply } from '../input/input'
-import { balance, crops, varieties } from '../farm/config'
+import { balance, crops, seed, varieties } from '../farm/config'
 import type { FarmSession } from '../farm/session'
 import { hint } from '../animals/actions'
 import { behavior } from '../animals/ai'
@@ -47,6 +49,13 @@ export class Interaction {
   slot = 0
   supply: Supply = 'lettuce'
   private farm: FarmSession | undefined
+  target: Body | undefined
+  private readonly dynamic: Body[] = []
+  private readonly picker = new TargetPicker()
+  private noteId = ''
+  private suggested = 0
+  private shownSuggestion = 0
+  private awaitingTool = false
   private pouring = false
   private gathering?: { id: string; index: number; produced: number; elapsed: number; duration: number }
 
@@ -63,8 +72,88 @@ export class Interaction {
   private message = ''
   private remaining = 0
 
-  update(pose: Pose, command: Command | undefined, dt: number, held = false, toggleUse = false) {
+  private plotRequirement(id: string) {
+    const farm = this.farm?.farm
+    const p = farm?.plots[id]
+    if (!p || !farm) return 'Mở rộng tại quầy ven đường'
+    if (this.slot === 0 || this.slot === 5) return ''
+    if (this.slot === 1) return p.cropId ? 'Đã có cây' : p.tilled ? 'Đã xới đất' : ''
+    if (!p.tilled) return 'Cần xới đất trước'
+    if (this.slot === 2) {
+      if (this.supply !== 'fertilizer') {
+        if (p.cropId) return 'Đã có cây'
+        return farm.inventory[seed(this.supply)] ? '' : 'Hết hạt giống'
+      }
+      if (!p.cropId) return 'Chưa có cây'
+      if (p.fertilized) return 'Đã bón phân'
+      if (stage(p) === 'mature') return 'Cây đã chín'
+      return farm.inventory.fertilizer ? '' : 'Hết phân bón'
+    }
+    if (this.slot === 3) return p.moisture >= 100 ? 'Đất đã đủ ẩm' : ''
+    if (!p.cropId) return 'Chưa có cây'
+    return stage(p) === 'mature' ? '' : 'Cây đang lớn'
+  }
+
+  private preferred = (body: Body) => {
+    if (this.slot === 0) return true
+    const farm = this.farm?.farm
+    if (!farm) return false
+    if (body.kind === 'animal' && this.slot === 4) {
+      const a = farm.herd.animals.find(a => a.id === body.id)
+      return !!a && !!species[a.species].hold && !!pending(a)
+    }
+    if (body.kind !== 'plot') return this.slot === 4 && body.kind === 'nest'
+    return this.slot !== 5 && !this.plotRequirement(body.id)
+  }
+
+  private suggest(body: Body) {
+    const farm = this.farm?.farm
+    if (!farm || this.slot !== 0 || this.farm?.status !== 'ready') return 0
+    if (body.kind === 'animal') {
+      const i = farm.herd.animals.findIndex(a => a.id === body.id)
+      const a = farm.herd.animals[i]
+      return a && species[a.species].hold && pending(a) && this.farm.agents[i]?.mode !== 'sleep' ? 4 : 0
+    }
+    const p = farm.plots[body.id]
+    if (!p) return 0
+    if (!p.tilled) return 1
+    if (!p.cropId) return 2
+    if (stage(p) === 'mature') return 4
+    return p.moisture < 100 ? 3 : 0
+  }
+
+  private resolve(pose: Pose, touch: boolean, help: boolean) {
+    const previous = this.target?.id
+    const line = this.farm?.fishing
+    this.target = this.farm?.farm.pendingCatch || (line && (line.phase !== 'Idle' ||
+      (this.slot === 5 && fishingSpot(pose)))) ? undefined :
+      this.picker.pick(pose, nearby(pose.x, pose.z), this.farm?.targets(this.dynamic) ?? this.dynamic,
+        touch, previous, this.preferred, this.gathering?.id)
+    this.suggested = help && this.target ? this.suggest(this.target) : 0
+    if (previous !== this.target?.id || this.suggested !== this.shownSuggestion) this.shownSuggestion = 0
+    if (this.noteId && this.noteId !== this.target?.id) {
+      this.noteId = ''
+      this.remaining = 0
+    }
+  }
+
+  update(pose: Pose, command: Command | undefined, dt: number, held = false, toggleUse = false,
+    touch = false, help = false, aimId?: string) {
+    const gate = this.farm?.farm.herd.open
+    const slot = this.slot
+    const supply = this.supply
+    const phase = this.farm?.fishing.phase
+    this.resolve(pose, touch, help)
+    this.dispatch(pose, command, dt, held, toggleUse, aimId)
+    // A tool switch, gate movement or fishing transition invalidates this tick's result.
+    if (gate !== this.farm?.farm.herd.open || slot !== this.slot || supply !== this.supply ||
+        phase !== this.farm?.fishing.phase) this.resolve(pose, touch, help)
+  }
+
+  private dispatch(pose: Pose, command: Command | undefined, dt: number, held: boolean, toggleUse: boolean,
+    aimId: string | undefined) {
     if (!this.farm?.inventoryPending) this.remaining -= dt
+    if (command !== undefined) this.noteId = ''
     const active = toggleUse && (this.pouring || !!this.gathering)
     if (command === 'stopTool' || (active && command === 'act')) {
       this.interrupt()
@@ -76,10 +165,11 @@ export class Interaction {
     if (!held || command !== undefined) this.pouring = false
     const gathering = this.gathering
     if (gathering && this.farm) {
-      if (!held || command !== undefined || targetAt(pose, this.farm.targets())?.id !== gathering.id) {
+      if (!held || command !== undefined || this.target?.id !== gathering.id) {
         this.interrupt()
         this.remaining = 1.1
         this.message = 'Đã dừng · Sản phẩm vẫn còn'
+        if (command === 'act') return
       } else {
         gathering.elapsed += dt
         if (gathering.elapsed + 1e-8 >= gathering.duration) {
@@ -126,7 +216,20 @@ export class Interaction {
       this.remaining = 1.1
       return
     }
-    const body = targetAt(pose, this.farm?.targets())
+    const body = this.target
+    if (command === 'act' && aimId !== undefined && aimId !== (body?.id ?? '')) {
+      this.remaining = 0
+      return
+    }
+    if (command === 'act' && this.awaitingTool) return
+    if (command === 'act' && this.suggested) {
+      if (this.shownSuggestion !== this.suggested) return
+      this.awaitingTool = true
+      this.slot = this.suggested
+      if (this.slot === 2 && this.supply === 'fertilizer') this.supply = 'lettuce'
+      this.remaining = 0
+      return
+    }
     if (command === undefined) {
       const plot = body && this.farm?.farm.plots[body.id]
       if (
@@ -176,11 +279,14 @@ export class Interaction {
             ? tips[5]!
             : 'Cuốc · Túi hạt · Bình tưới · Giỏ'
     } else {
+      if (body?.note) this.noteId = body.id
       this.message = body?.note || tips[this.slot]!
     }
   }
 
   hud(pose: Pose) {
+    this.shownSuggestion = this.suggested
+    this.awaitingTool = false
     const line = this.farm?.fishing
     const ready = this.slot === 5 && fishingSpot(pose)
     const fishing =
@@ -207,7 +313,7 @@ export class Interaction {
         ? 'Chưa lưu được túi đồ'
         : 'Đang lưu túi đồ…'
       : this.message
-    const body = fishing ? undefined : targetAt(pose, this.farm?.targets())
+    const body = fishing ? undefined : this.target
     const animal =
       body?.kind === 'animal' ? this.farm?.farm.herd.animals.findIndex((a) => a.id === body.id) : undefined
     const activity = animal !== undefined ? this.farm?.agents[animal]?.mode : undefined
@@ -233,8 +339,8 @@ export class Interaction {
               ? 'Thắp'
               : 'Tắt'
             : plotId
-              ? ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
-              : 'Xem'
+              ? this.plotRequirement(plotId) || ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
+              : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem'
     return {
       usingTool: !!this.gathering || this.pouring,
       gathering: this.gathering ? this.gathering.elapsed / this.gathering.duration : 0,
@@ -260,15 +366,13 @@ export class Interaction {
             ? 'Đến đầu bến hoặc đứng sát bờ hồ'
             : '',
       prompt:
-        activity === 'sleep'
-          ? 'Để ' + body?.label + ' ngủ'
-          : care
-            ? care
-            : plotId && !this.farm?.farm.plots[plotId]
-              ? 'Mở rộng tại quầy ven đường'
-              : body
-                ? action + ' · ' + body.label
-                : '',
+        body && this.suggested
+          ? 'Cầm ' + tools[this.suggested]!.toLowerCase() + ' · ' + body.label
+          : activity === 'sleep'
+            ? 'Để ' + body?.label + ' ngủ'
+            : care
+              ? care + (body && !care.includes(body.label!) ? ' · ' + body.label : '')
+              : body ? action + ' · ' + body.label : '',
     }
   }
 }

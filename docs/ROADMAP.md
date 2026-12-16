@@ -21,7 +21,7 @@ Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12**.
 | Phase | Sau | Công việc, lý do và nguy cơ làm lại | Độ khó · phiên dự kiến |
 |---|---|---|---|
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | 06 | Chốt nền, aim, điều khiển và tay trước khi đặt socket. Đổi điểm dừng ảnh hưởng nhiều test đi bộ. | L · 4–6 |
-| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | 06A | Chốt chọn đích, cue, guard và proxy dùng chung trước khi nhân ra nhà. Lỗi lớn nhất là mất hoặc nhân giao dịch. | XL · 6–10 |
+| [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | 06A, riêng PB-01 được mở khi 06A PARTIAL theo [D67](DECISIONS.md) | Chốt chọn đích, cue, guard và proxy dùng chung trước khi nhân ra nhà. Lỗi lớn nhất là mất hoặc nhân giao dịch. | XL · 6–10 |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | 06B | Nối hoạt động nhà, 4 món, 12 đồ và sổ. Mở rộng validator cá và save trước giao dịch bếp. | L · 4–7 |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | 07 | Cần vùng mái, đèn, nguồn âm và điểm vào nhà. Mock trước live để 09 có ảnh lặp được. | L · 4–7 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08 | Dựng chất liệu trên nền, tương tác và thời tiết đã ổn định. Đo lại khi ghép nhiều pass. | XL · 10–20 |

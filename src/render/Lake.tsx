@@ -18,7 +18,7 @@ import { homePose, move, stop } from '../core/preview'
 import type { Input } from '../input/input'
 import { glassDoor, land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
-import { targetAt } from '../world/navigation'
+import { focusMark } from './focus'
 import { deck, Deck } from './Deck'
 import { createShore } from './shore'
 import { skyShader, vertexShader, waterShader } from './sky'
@@ -97,7 +97,7 @@ function View(props: Props) {
   const shadowSize = low ? 512 : 2048
   const { world, beds } = useMemo(() => build(low), [low])
   const water = useRef<Mesh>(null)
-  const highlight = useRef<Group>(null)
+  const highlight = useMemo(focusMark, [])
   const flock = useMemo(chickens, [])
   const rig = useMemo(hands, [])
   const reelTime = useRef(0)
@@ -128,6 +128,7 @@ function View(props: Props) {
   useEffect(() => () => dispose(world, beds.group), [world, beds])
   useEffect(() => () => dispose(flock.group), [flock])
   useEffect(() => () => dispose(rig.group), [rig])
+  useEffect(() => () => dispose(highlight.group), [highlight])
   useEffect(() => {
     previous.current = pose.current = homePose()
     motion.reset()
@@ -181,7 +182,10 @@ function View(props: Props) {
       )
       guideAim(pose.current, line)
       session.step(seconds, pulse, 'normal', pose.current)
-      interaction.update(pose.current, frame.command, seconds, input.holding, input.controls.toggleUse)
+      const slot = interaction.slot
+      interaction.update(pose.current, frame.command, seconds, input.holding, input.controls.toggleUse,
+        input.touchAim, input.controls.toolHelp, frame.aimId)
+      if (frame.command === 'act' && slot === 0 && interaction.slot !== 0) sound.play('equip')
       if (before !== line.phase) {
         input.setLocked(line.locked)
         if (line.locked) pose.current = stop(pose.current)
@@ -246,19 +250,17 @@ function View(props: Props) {
       sound.play(session.effect.action)
       soundPlayed.current = session.effect
     }
+    const body = paused ? undefined : interaction.target
+    const id = body?.id ?? ''
     hudTime.current -= dt
-    if (hudTime.current <= 0) {
+    if (id !== input.aimId || hudTime.current <= 0) {
       onHud(interaction.hud(pose.current))
       hudTime.current = 0.125
     }
-    if (highlight.current) {
-      const body = targetAt(pose.current, session.targets())
-      highlight.current.visible = body?.kind === 'plot' && !line.locked
-      input.canPour =
-        (interaction.slot === 3 && highlight.current.visible) ||
-        (interaction.slot === 4 && body?.kind === 'animal')
-      if (body) highlight.current.position.set(body.x, land.level + 0.18, body.z)
-    }
+    input.aimId = id
+    input.canPour = (interaction.slot === 3 && body?.kind === 'plot') ||
+      (interaction.slot === 4 && body?.kind === 'animal')
+    highlight.update(body, pose.current)
 
     if (!water.current || !(camera instanceof PerspectiveCamera)) return
     gl.shadowMap.autoUpdate = false
@@ -284,6 +286,7 @@ function View(props: Props) {
     water.current.visible = false
     const visible = rig.group.visible
     rig.group.visible = false
+    highlight.group.visible = false
     gl.setRenderTarget(target)
     if (warm) {
       gl.compile(world, mirror, scene)
@@ -291,6 +294,7 @@ function View(props: Props) {
     }
     gl.render(scene, mirror)
     rig.group.visible = visible
+    highlight.group.visible = !!body
     gl.setRenderTarget(original)
     water.current.visible = true
   })
@@ -308,20 +312,7 @@ function View(props: Props) {
         <primitive object={flock.group} />
         <Deck interaction={interaction} />
       </group>
-      <group ref={highlight} visible={false}>
-        {[-1, 1].map((s) => (
-          <group key={s}>
-            <mesh position-x={s * 0.68}>
-              <boxGeometry args={[0.018, 0.008, 1.46]} />
-              <meshBasicMaterial color="#ffe49c" />
-            </mesh>
-            <mesh position-z={s * 0.72}>
-              <boxGeometry args={[1.36, 0.008, 0.018]} />
-              <meshBasicMaterial color="#ffe49c" />
-            </mesh>
-          </group>
-        ))}
-      </group>
+      <primitive object={highlight.group} />
       <primitive object={rig.group} />
       <mesh ref={water} position-z={land.lakeZ} rotation-x={-Math.PI / 2}>
         <planeGeometry args={[56, 56]} />

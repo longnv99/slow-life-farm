@@ -1,5 +1,18 @@
 # Asset manifest
 
+## 06B · PB-01 · 16/12/2026
+
+| ID | Nguồn và quyền | Quy cách | Trạng thái |
+|---|---|---|---|
+| PB01-01 | Slow Life, [hình học tự tạo](../src/render/focus.ts) | Bốn góc vàng bo tròn hoặc vòng dưới chân, một mesh hiện tại một thời điểm, dùng depth test, không vẽ vào gương. Không texture. | [Thử trên dist](evidence/06B/PB-01/README.md), chờ đánh giá trên máy thật |
+| PB01-02 | Slow Life, [Web Audio nội bộ](../src/audio/farm.ts) | Một tiếng ngắn khi cầm dụng cụ theo gợi ý, dùng chung bộ đệm nhiễu và mute. | Chưa nghe thử trên thiết bị đích |
+
+Ảnh, clip và số đo trong thư mục bằng chứng chỉ dùng cho QA. Không nhập tài nguyên bên ngoài hoặc thêm phụ thuộc.
+
+## 06A · Kiểm lại 0e30cba · 16/12/2026
+
+[Hồ sơ kiểm lại](evidence/06A/recheck-0e30cba/README.md) gồm số đo, log QA nội bộ và ảnh từ dist của dự án. Dùng lại rig, dụng cụ và nông sản PA04-01–03. Không thêm tài sản vào game, thay quyền sử dụng hay duyệt mỹ thuật.
+
 ## 06A · PA-04 · 15/12/2026
 
 | ID | Nguồn và quyền | Quy cách | Trạng thái |
