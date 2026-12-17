@@ -15,7 +15,7 @@ import { gesture, type Gesture } from '../animals/gesture'
 import { collect, tend } from '../animals/actions'
 import type { Pose } from '../world/navigation'
 import { Contacts, type Intent } from '../world/contact'
-import { bodies, type Body } from '../world/layout'
+import { bodies, generator, type Body } from '../world/layout'
 import { Fixtures } from '../world/fixtures'
 import { prepare, type Serving, type MealOrder } from './cooking'
 import { Decor, type Ornament } from '../world/decor'
@@ -35,7 +35,9 @@ export type Effect = {
 export class FarmSession {
   readonly contacts = new Contacts()
   farm = createFarm()
-  fishing = new Fishing()
+  // Seed once before the scene mounts. Renderer UUIDs and audio variations
+  // must not advance the rolls for species, waiting time or catch size.
+  fishing = new Fishing(generator(Math.floor(Math.random() * 0x100000000)))
   savingCatch = false
   private beforeDecision: Farm | undefined
   agents = this.farm.herd.animals.map((a, i) => new Agent(a, i))

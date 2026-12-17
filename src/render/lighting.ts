@@ -19,6 +19,8 @@ export function lighting() {
   }
   const shadow = new Vector3()
   let reflected = -1
+  const reflectedSky = new Vector4()
+  let lamps: Fixtures['light'] | undefined
   const openings = new WeakMap<Fixtures['door'],number>()
   function panelMoved(panel: Fixtures['door']) {
     const step = Math.round(panel.progress*8)
@@ -51,8 +53,17 @@ export function lighting() {
     for (const panel of fixtures.store) if (panelMoved(panel)) panelsChanged = true
     const shadows = panelsChanged || shadow.distanceToSquared(axis) > (low ? .0004 : .000064)
     if (shadows) shadow.copy(axis)
-    const mirror = air.time < reflected || air.time-reflected >= (low ? .32 : .16)
-    if (mirror) reflected = air.time
+    // Refresh large weather/lighting changes immediately, pace small blends.
+    const sky = uniforms.skyState.value
+    const mirror = air.time < reflected || air.time-reflected >= (low ? .32 : .16) ||
+      lamps !== fixtures.light || Math.abs(sky.x-reflectedSky.x) > .04 ||
+      Math.abs(sky.y-reflectedSky.y) > .04 || Math.abs(sky.z-reflectedSky.z) > .04 ||
+      Math.abs(sky.w-reflectedSky.w) > .04
+    if (mirror) {
+      reflected = air.time
+      reflectedSky.copy(sky)
+      lamps = fixtures.light
+    }
     return { shadows, mirror }
   }
   return { fog, sun, dome, uniforms, update }

@@ -1,0 +1,2371 @@
+{
+  "V2": {
+    "before": [
+      {
+        "route": "V2-r1",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3581,
+        "ms": 60014.2,
+        "mean": 59.669211619916624,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 166.70000000000073,
+        "longFrames50ms": 2,
+        "longFrames100ms": 1,
+        "medianDraws": 75,
+        "maxDraws": 146,
+        "before": {
+          "usedSize": 38240448,
+          "totalSize": 85962752,
+          "embedderHeapUsedSize": 4646256,
+          "backingStorageSize": 18270716
+        },
+        "after": {
+          "usedSize": 15230820,
+          "totalSize": 26456064,
+          "embedderHeapUsedSize": 2147472,
+          "backingStorageSize": 17499252
+        },
+        "long": [
+          [
+            13682.8,
+            166.70000000000073
+          ]
+        ]
+      },
+      {
+        "route": "V2-r2",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3575,
+        "ms": 60014.200000000004,
+        "mean": 59.5692352809835,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 216.60000000000218,
+        "longFrames50ms": 3,
+        "longFrames100ms": 1,
+        "medianDraws": 75,
+        "maxDraws": 146,
+        "before": {
+          "usedSize": 33628684,
+          "totalSize": 85176320,
+          "embedderHeapUsedSize": 4675528,
+          "backingStorageSize": 18270718
+        },
+        "after": {
+          "usedSize": 20996340,
+          "totalSize": 27242496,
+          "embedderHeapUsedSize": 4428472,
+          "backingStorageSize": 17499391
+        },
+        "long": [
+          [
+            13716.000000000002,
+            216.60000000000218
+          ]
+        ]
+      },
+      {
+        "route": "V2-r3",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3582,
+        "ms": 60014.3,
+        "mean": 59.6857748903178,
+        "fps": 59.880239520968516,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 200,
+        "longFrames50ms": 2,
+        "longFrames100ms": 1,
+        "medianDraws": 75,
+        "maxDraws": 146,
+        "before": {
+          "usedSize": 43002292,
+          "totalSize": 91205632,
+          "embedderHeapUsedSize": 4662400,
+          "backingStorageSize": 18270718
+        },
+        "after": {
+          "usedSize": 33938204,
+          "totalSize": 87273472,
+          "embedderHeapUsedSize": 5083240,
+          "backingStorageSize": 17499391
+        },
+        "long": [
+          [
+            13716.099999999999,
+            200
+          ]
+        ]
+      }
+    ],
+    "after": [
+      {
+        "route": "V2-r1",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3601,
+        "ms": 60014.299999999996,
+        "mean": 60.00236610274552,
+        "fps": 59.880239520968516,
+        "p95": 16.79999999998836,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 74,
+        "maxDraws": 75,
+        "before": {
+          "usedSize": 34990968,
+          "totalSize": 94089216,
+          "embedderHeapUsedSize": 4644368,
+          "backingStorageSize": 18476846
+        },
+        "after": {
+          "usedSize": 27199672,
+          "totalSize": 37605376,
+          "embedderHeapUsedSize": 2124984,
+          "backingStorageSize": 17705455
+        },
+        "long": []
+      },
+      {
+        "route": "V2-r2",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3600,
+        "ms": 60014.200000000004,
+        "mean": 59.98580335987149,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 33.39999999999418,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 74,
+        "maxDraws": 75,
+        "before": {
+          "usedSize": 34406088,
+          "totalSize": 89370624,
+          "embedderHeapUsedSize": 4642352,
+          "backingStorageSize": 18476848
+        },
+        "after": {
+          "usedSize": 31634548,
+          "totalSize": 37867520,
+          "embedderHeapUsedSize": 4446952,
+          "backingStorageSize": 17705506
+        },
+        "long": []
+      },
+      {
+        "route": "V2-r3",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3601,
+        "ms": 60014.299999999996,
+        "mean": 60.00236610274552,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 74,
+        "maxDraws": 75,
+        "before": {
+          "usedSize": 39764768,
+          "totalSize": 88322048,
+          "embedderHeapUsedSize": 4644352,
+          "backingStorageSize": 18476848
+        },
+        "after": {
+          "usedSize": 25998184,
+          "totalSize": 37343232,
+          "embedderHeapUsedSize": 2121000,
+          "backingStorageSize": 17705369
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "delta": {
+        "mean": {
+          "before": 59.669211619916624,
+          "after": 60.00236610274552,
+          "percent": 0.5583356538226724
+        },
+        "fps": {
+          "before": 59.880239520968516,
+          "after": 59.880239520968516,
+          "percent": 0
+        },
+        "maxDraws": {
+          "before": 146,
+          "after": 75,
+          "percent": -48.63013698630137
+        },
+        "p95": {
+          "before": 16.799999999995634,
+          "after": 16.700000000004366,
+          "percent": -0.5952380951862788
+        },
+        "p99": {
+          "before": 16.80000000000291,
+          "after": 16.80000000000291,
+          "percent": 0
+        },
+        "longFrames50ms": {
+          "before": 2,
+          "after": 0,
+          "percent": -100
+        },
+        "longFrames100ms": {
+          "before": 1,
+          "after": 0,
+          "percent": -100
+        }
+      },
+      "comparison": "review against AC and preset budget"
+    }
+  },
+  "low-V4": {
+    "before": null,
+    "after": [
+      {
+        "route": "V4-one",
+        "duration": 30000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 1801,
+        "ms": 30015.500000000004,
+        "mean": 60.00233212840032,
+        "fps": 59.880239520962,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 51,
+        "maxDraws": 87,
+        "before": {
+          "usedSize": 35122564,
+          "totalSize": 62812160,
+          "embedderHeapUsedSize": 4557096,
+          "backingStorageSize": 16347088
+        },
+        "after": {
+          "usedSize": 46700564,
+          "totalSize": 76881920,
+          "embedderHeapUsedSize": 3234400,
+          "backingStorageSize": 15827936
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "comparison": "UNVERIFIED: missing or incompatible baseline"
+    }
+  },
+  "medium-V4": {
+    "before": null,
+    "after": [
+      {
+        "route": "V4-one",
+        "duration": 30000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 1801,
+        "ms": 30015.4,
+        "mean": 60.00253203355611,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 51,
+        "maxDraws": 87,
+        "before": {
+          "usedSize": 54812872,
+          "totalSize": 90681344,
+          "embedderHeapUsedSize": 4571312,
+          "backingStorageSize": 17749291
+        },
+        "after": {
+          "usedSize": 27815996,
+          "totalSize": 32100352,
+          "embedderHeapUsedSize": 2596920,
+          "backingStorageSize": 16977884
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "comparison": "UNVERIFIED: missing or incompatible baseline"
+    }
+  },
+  "high-V4": {
+    "before": null,
+    "after": [
+      {
+        "route": "V4-one",
+        "duration": 30000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 1801,
+        "ms": 30015.5,
+        "mean": 60.002332128400326,
+        "fps": 59.880239520962,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000109,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 51,
+        "maxDraws": 87,
+        "before": {
+          "usedSize": 53742620,
+          "totalSize": 85962752,
+          "embedderHeapUsedSize": 4571912,
+          "backingStorageSize": 17749289
+        },
+        "after": {
+          "usedSize": 35011804,
+          "totalSize": 89632768,
+          "embedderHeapUsedSize": 7717528,
+          "backingStorageSize": 17749371
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "comparison": "UNVERIFIED: missing or incompatible baseline"
+    }
+  },
+  "final-V2": {
+    "before": [
+      {
+        "route": "V2-r1",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3581,
+        "ms": 60014.2,
+        "mean": 59.669211619916624,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 166.70000000000073,
+        "longFrames50ms": 2,
+        "longFrames100ms": 1,
+        "medianDraws": 75,
+        "maxDraws": 146,
+        "before": {
+          "usedSize": 38240448,
+          "totalSize": 85962752,
+          "embedderHeapUsedSize": 4646256,
+          "backingStorageSize": 18270716
+        },
+        "after": {
+          "usedSize": 15230820,
+          "totalSize": 26456064,
+          "embedderHeapUsedSize": 2147472,
+          "backingStorageSize": 17499252
+        },
+        "long": [
+          [
+            13682.8,
+            166.70000000000073
+          ]
+        ]
+      },
+      {
+        "route": "V2-r2",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3575,
+        "ms": 60014.200000000004,
+        "mean": 59.5692352809835,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 216.60000000000218,
+        "longFrames50ms": 3,
+        "longFrames100ms": 1,
+        "medianDraws": 75,
+        "maxDraws": 146,
+        "before": {
+          "usedSize": 33628684,
+          "totalSize": 85176320,
+          "embedderHeapUsedSize": 4675528,
+          "backingStorageSize": 18270718
+        },
+        "after": {
+          "usedSize": 20996340,
+          "totalSize": 27242496,
+          "embedderHeapUsedSize": 4428472,
+          "backingStorageSize": 17499391
+        },
+        "long": [
+          [
+            13716.000000000002,
+            216.60000000000218
+          ]
+        ]
+      },
+      {
+        "route": "V2-r3",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3582,
+        "ms": 60014.3,
+        "mean": 59.6857748903178,
+        "fps": 59.880239520968516,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 200,
+        "longFrames50ms": 2,
+        "longFrames100ms": 1,
+        "medianDraws": 75,
+        "maxDraws": 146,
+        "before": {
+          "usedSize": 43002292,
+          "totalSize": 91205632,
+          "embedderHeapUsedSize": 4662400,
+          "backingStorageSize": 18270718
+        },
+        "after": {
+          "usedSize": 33938204,
+          "totalSize": 87273472,
+          "embedderHeapUsedSize": 5083240,
+          "backingStorageSize": 17499391
+        },
+        "long": [
+          [
+            13716.099999999999,
+            200
+          ]
+        ]
+      }
+    ],
+    "after": [
+      {
+        "route": "V2-r1",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3601,
+        "ms": 60014.40000000001,
+        "mean": 60.00226612279719,
+        "fps": 59.880239520968516,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 51,
+        "maxDraws": 51,
+        "before": {
+          "usedSize": 38057488,
+          "totalSize": 94351360,
+          "embedderHeapUsedSize": 4697472,
+          "backingStorageSize": 19485641
+        },
+        "after": {
+          "usedSize": 28943920,
+          "totalSize": 37605376,
+          "embedderHeapUsedSize": 4564168,
+          "backingStorageSize": 17997634
+        },
+        "long": []
+      },
+      {
+        "route": "V2-r2",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3599,
+        "ms": 60014.3,
+        "mean": 59.96904071196364,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 50,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 51,
+        "maxDraws": 51,
+        "before": {
+          "usedSize": 32751524,
+          "totalSize": 89370624,
+          "embedderHeapUsedSize": 4631200,
+          "backingStorageSize": 19485643
+        },
+        "after": {
+          "usedSize": 29517492,
+          "totalSize": 37081088,
+          "embedderHeapUsedSize": 4440992,
+          "backingStorageSize": 17997636
+        },
+        "long": []
+      },
+      {
+        "route": "V2-r3",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3601,
+        "ms": 60014.3,
+        "mean": 60.00236610274551,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 51,
+        "maxDraws": 51,
+        "before": {
+          "usedSize": 39538100,
+          "totalSize": 96972800,
+          "embedderHeapUsedSize": 4666632,
+          "backingStorageSize": 19485643
+        },
+        "after": {
+          "usedSize": 29849156,
+          "totalSize": 36818944,
+          "embedderHeapUsedSize": 4429296,
+          "backingStorageSize": 17997636
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "delta": {
+        "mean": {
+          "before": 59.669211619916624,
+          "after": 60.00226612279719,
+          "percent": 0.5581680968102422
+        },
+        "fps": {
+          "before": 59.880239520968516,
+          "after": 59.880239520968516,
+          "percent": 0
+        },
+        "maxDraws": {
+          "before": 146,
+          "after": 51,
+          "percent": -65.06849315068493
+        },
+        "p95": {
+          "before": 16.799999999995634,
+          "after": 16.70000000001164,
+          "percent": -0.5952380951429695
+        },
+        "p99": {
+          "before": 16.80000000000291,
+          "after": 16.80000000000291,
+          "percent": 0
+        },
+        "longFrames50ms": {
+          "before": 2,
+          "after": 0,
+          "percent": -100
+        },
+        "longFrames100ms": {
+          "before": 1,
+          "after": 0,
+          "percent": -100
+        }
+      },
+      "comparison": "review against AC and preset budget"
+    }
+  },
+  "final-low-V4": {
+    "before": null,
+    "after": [
+      {
+        "route": "V4-one",
+        "duration": 30000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 1801,
+        "ms": 30015.5,
+        "mean": 60.002332128400326,
+        "fps": 59.880239520962,
+        "p95": 16.700000000004366,
+        "p99": 16.800000000000182,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 67,
+        "maxDraws": 87,
+        "before": {
+          "usedSize": 37689840,
+          "totalSize": 64385024,
+          "embedderHeapUsedSize": 4590312,
+          "backingStorageSize": 17344678
+        },
+        "after": {
+          "usedSize": 29630496,
+          "totalSize": 64036864,
+          "embedderHeapUsedSize": 4887600,
+          "backingStorageSize": 16118826
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "comparison": "UNVERIFIED: missing or incompatible baseline"
+    }
+  },
+  "final-medium-V4": {
+    "before": null,
+    "after": [
+      {
+        "route": "V4-one",
+        "duration": 30000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 1801,
+        "ms": 30015.5,
+        "mean": 60.002332128400326,
+        "fps": 59.880239520962,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000109,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 67,
+        "maxDraws": 87,
+        "before": {
+          "usedSize": 55328224,
+          "totalSize": 87011328,
+          "embedderHeapUsedSize": 4563136,
+          "backingStorageSize": 18754957
+        },
+        "after": {
+          "usedSize": 29059036,
+          "totalSize": 32624640,
+          "embedderHeapUsedSize": 3014472,
+          "backingStorageSize": 17268670
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "comparison": "UNVERIFIED: missing or incompatible baseline"
+    }
+  },
+  "final-high-V4": {
+    "before": null,
+    "after": [
+      {
+        "route": "V4-one",
+        "duration": 30000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 1801,
+        "ms": 30015.500000000004,
+        "mean": 60.00233212840032,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 67,
+        "maxDraws": 87,
+        "before": {
+          "usedSize": 54368648,
+          "totalSize": 93040640,
+          "embedderHeapUsedSize": 4574600,
+          "backingStorageSize": 18754955
+        },
+        "after": {
+          "usedSize": 28367020,
+          "totalSize": 32100352,
+          "embedderHeapUsedSize": 3135936,
+          "backingStorageSize": 17268670
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "comparison": "UNVERIFIED: missing or incompatible baseline"
+    }
+  },
+  "glass": {
+    "before": [
+      {
+        "route": "glass",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3589,
+        "ms": 60014.2,
+        "mean": 59.80251340516078,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 50,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 56,
+        "maxDraws": 129,
+        "before": {
+          "usedSize": 56351264,
+          "totalSize": 94089216,
+          "embedderHeapUsedSize": 5281800,
+          "backingStorageSize": 22701069
+        },
+        "after": {
+          "usedSize": 21713408,
+          "totalSize": 29339648,
+          "embedderHeapUsedSize": 4241856,
+          "backingStorageSize": 21923444
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 1"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "in",
+            1701
+          ],
+          [
+            "out",
+            4973
+          ],
+          [
+            "in",
+            8235
+          ],
+          [
+            "out",
+            11502
+          ]
+        ],
+        "calls": [],
+        "long": []
+      },
+      {
+        "route": "glass",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3576,
+        "ms": 60014.3,
+        "mean": 59.58579871797222,
+        "fps": 59.880239520968516,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 133.39999999999782,
+        "longFrames50ms": 2,
+        "longFrames100ms": 1,
+        "medianDraws": 54,
+        "maxDraws": 129,
+        "before": {
+          "usedSize": 57962148,
+          "totalSize": 96186368,
+          "embedderHeapUsedSize": 5605768,
+          "backingStorageSize": 22702606
+        },
+        "after": {
+          "usedSize": 19438492,
+          "totalSize": 29601792,
+          "embedderHeapUsedSize": 2363368,
+          "backingStorageSize": 21923445
+        },
+        "spikes": [
+          [
+            10982.900000000001,
+            133.39999999999782
+          ]
+        ],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 4"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "in",
+            1686
+          ],
+          [
+            "out",
+            4954
+          ],
+          [
+            "in",
+            8219
+          ],
+          [
+            "out",
+            11562
+          ]
+        ],
+        "calls": [],
+        "long": [
+          [
+            11116.3,
+            133.39999999999782
+          ]
+        ]
+      },
+      {
+        "route": "glass",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3564,
+        "ms": 60014.2,
+        "mean": 59.38594532627278,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 233.29999999999927,
+        "longFrames50ms": 1,
+        "longFrames100ms": 1,
+        "medianDraws": 54,
+        "maxDraws": 129,
+        "before": {
+          "usedSize": 36571900,
+          "totalSize": 93827072,
+          "embedderHeapUsedSize": 5616392,
+          "backingStorageSize": 22702286
+        },
+        "after": {
+          "usedSize": 17573508,
+          "totalSize": 28815360,
+          "embedderHeapUsedSize": 2258136,
+          "backingStorageSize": 21923445
+        },
+        "spikes": [
+          [
+            11016.2,
+            233.29999999999927
+          ]
+        ],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 4"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "in",
+            1687
+          ],
+          [
+            "out",
+            4989
+          ],
+          [
+            "in",
+            8250
+          ],
+          [
+            "out",
+            11695
+          ]
+        ],
+        "calls": [],
+        "long": [
+          [
+            11249.5,
+            233.29999999999927
+          ]
+        ]
+      }
+    ],
+    "after": [
+      {
+        "route": "glass",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3578,
+        "ms": 60014.299999999996,
+        "mean": 59.619124108754086,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 49.89999999999782,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 58,
+        "maxDraws": 135,
+        "before": {
+          "usedSize": 50634384,
+          "totalSize": 95399936,
+          "embedderHeapUsedSize": 5261208,
+          "backingStorageSize": 24741300
+        },
+        "after": {
+          "usedSize": 30333760,
+          "totalSize": 40751104,
+          "embedderHeapUsedSize": 4443032,
+          "backingStorageSize": 23250843
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 5"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "in",
+            1723
+          ],
+          [
+            "out",
+            4984
+          ],
+          [
+            "in",
+            8249
+          ],
+          [
+            "out",
+            11516
+          ]
+        ],
+        "calls": [],
+        "long": []
+      },
+      {
+        "route": "glass",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3571,
+        "ms": 60014.2,
+        "mean": 59.50258438836143,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 50,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 58,
+        "maxDraws": 135,
+        "before": {
+          "usedSize": 53982912,
+          "totalSize": 92516352,
+          "embedderHeapUsedSize": 5267984,
+          "backingStorageSize": 24742966
+        },
+        "after": {
+          "usedSize": 26553468,
+          "totalSize": 40751104,
+          "embedderHeapUsedSize": 2100000,
+          "backingStorageSize": 23250708
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 5"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "in",
+            1716
+          ],
+          [
+            "out",
+            4998
+          ],
+          [
+            "in",
+            8278
+          ],
+          [
+            "out",
+            11549
+          ]
+        ],
+        "calls": [],
+        "long": []
+      },
+      {
+        "route": "glass",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3582,
+        "ms": 60014.3,
+        "mean": 59.6857748903178,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 50,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 58,
+        "maxDraws": 135,
+        "before": {
+          "usedSize": 57652964,
+          "totalSize": 94351360,
+          "embedderHeapUsedSize": 5408336,
+          "backingStorageSize": 24742134
+        },
+        "after": {
+          "usedSize": 30142308,
+          "totalSize": 40226816,
+          "embedderHeapUsedSize": 4454968,
+          "backingStorageSize": 23250845
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 4"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "in",
+            1685
+          ],
+          [
+            "out",
+            4957
+          ],
+          [
+            "in",
+            8232
+          ],
+          [
+            "out",
+            11514
+          ]
+        ],
+        "calls": [],
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "delta": {
+        "mean": {
+          "before": 59.58579871797222,
+          "after": 59.619124108754086,
+          "percent": 0.05592841163311807
+        },
+        "fps": {
+          "before": 59.880239520968516,
+          "after": 59.880239520968516,
+          "percent": 0
+        },
+        "maxDraws": {
+          "before": 129,
+          "after": 135,
+          "percent": 4.651162790697675
+        },
+        "p95": {
+          "before": 16.799999999995634,
+          "after": 16.799999999995634,
+          "percent": 0
+        },
+        "p99": {
+          "before": 16.80000000000291,
+          "after": 16.80000000000291,
+          "percent": 0
+        },
+        "longFrames50ms": {
+          "before": 1,
+          "after": 0,
+          "percent": -100
+        },
+        "longFrames100ms": {
+          "before": 1,
+          "after": 0,
+          "percent": -100
+        }
+      },
+      "comparison": "review against AC and preset budget"
+    }
+  },
+  "dock": {
+    "before": [
+      {
+        "route": "dock",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3577,
+        "ms": 60014.200000000004,
+        "mean": 59.60256072729454,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 116.69999999999709,
+        "longFrames50ms": 3,
+        "longFrames100ms": 1,
+        "medianDraws": 59,
+        "maxDraws": 85,
+        "before": {
+          "usedSize": 19088780,
+          "totalSize": 90157056,
+          "embedderHeapUsedSize": 2225272,
+          "backingStorageSize": 21922891
+        },
+        "after": {
+          "usedSize": 21696636,
+          "totalSize": 36286464,
+          "embedderHeapUsedSize": 2821800,
+          "backingStorageSize": 22372793
+        },
+        "spikes": [
+          [
+            8666.300000000001,
+            116.69999999999709
+          ]
+        ],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 2"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "Idle",
+            43
+          ],
+          [
+            "Charging",
+            106
+          ],
+          [
+            "Waiting",
+            2122
+          ],
+          [
+            "Bite",
+            8621
+          ],
+          [
+            "Reeling",
+            8780
+          ],
+          [
+            "release",
+            10598
+          ]
+        ],
+        "calls": [],
+        "long": [
+          [
+            8782.999999999998,
+            116.69999999999709
+          ]
+        ]
+      },
+      {
+        "route": "dock",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3588,
+        "ms": 60014.299999999996,
+        "mean": 59.7857510626634,
+        "fps": 59.880239520968516,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 83.30000000000291,
+        "longFrames50ms": 2,
+        "longFrames100ms": 0,
+        "medianDraws": 65,
+        "maxDraws": 85,
+        "before": {
+          "usedSize": 53698460,
+          "totalSize": 95567872,
+          "embedderHeapUsedSize": 4827488,
+          "backingStorageSize": 22694235
+        },
+        "after": {
+          "usedSize": 22108836,
+          "totalSize": 38313984,
+          "embedderHeapUsedSize": 4501592,
+          "backingStorageSize": 22859974
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 3"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "Idle",
+            31
+          ],
+          [
+            "Charging",
+            98
+          ],
+          [
+            "Waiting",
+            2105
+          ],
+          [
+            "Bite",
+            40505
+          ],
+          [
+            "Reeling",
+            40611
+          ],
+          [
+            "release",
+            42433
+          ]
+        ],
+        "calls": [],
+        "long": []
+      },
+      {
+        "route": "dock",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3581,
+        "ms": 60014.2,
+        "mean": 59.669211619916624,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 133.29999999999927,
+        "longFrames50ms": 2,
+        "longFrames100ms": 1,
+        "medianDraws": 59,
+        "maxDraws": 86,
+        "before": {
+          "usedSize": 16600476,
+          "totalSize": 84652032,
+          "embedderHeapUsedSize": 2077800,
+          "backingStorageSize": 21922843
+        },
+        "after": {
+          "usedSize": 24118224,
+          "totalSize": 36548608,
+          "embedderHeapUsedSize": 3240464,
+          "backingStorageSize": 22373329
+        },
+        "spikes": [
+          [
+            16316,
+            133.29999999999927
+          ]
+        ],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 2"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "Idle",
+            34
+          ],
+          [
+            "Charging",
+            107
+          ],
+          [
+            "Waiting",
+            2103
+          ],
+          [
+            "Bite",
+            16239
+          ],
+          [
+            "Reeling",
+            16290
+          ],
+          [
+            "release",
+            18107
+          ]
+        ],
+        "calls": [],
+        "long": [
+          [
+            16449.3,
+            133.29999999999927
+          ]
+        ]
+      }
+    ],
+    "after": [
+      {
+        "route": "dock",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3561,
+        "ms": 60014.3,
+        "mean": 59.33585828710824,
+        "fps": 59.880239520968516,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 183.29999999999563,
+        "longFrames50ms": 4,
+        "longFrames100ms": 3,
+        "medianDraws": 66,
+        "maxDraws": 88,
+        "before": {
+          "usedSize": 57151008,
+          "totalSize": 93564928,
+          "embedderHeapUsedSize": 4939136,
+          "backingStorageSize": 24736515
+        },
+        "after": {
+          "usedSize": 30592932,
+          "totalSize": 47435776,
+          "embedderHeapUsedSize": 3823568,
+          "backingStorageSize": 23701225
+        },
+        "spikes": [
+          [
+            21049.100000000002,
+            183.29999999999563
+          ],
+          [
+            21265.7,
+            150.09999999999854
+          ],
+          [
+            27932.100000000002,
+            116.69999999999709
+          ]
+        ],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 3"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "Idle",
+            67
+          ],
+          [
+            "Charging",
+            139
+          ],
+          [
+            "Waiting",
+            2174
+          ],
+          [
+            "Bite",
+            21004
+          ],
+          [
+            "Reeling",
+            21024
+          ],
+          [
+            "release",
+            22834
+          ]
+        ],
+        "calls": [],
+        "long": [
+          [
+            21232.399999999998,
+            183.29999999999563
+          ],
+          [
+            21415.8,
+            150.09999999999854
+          ],
+          [
+            28048.8,
+            116.69999999999709
+          ]
+        ]
+      },
+      {
+        "route": "dock",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3576,
+        "ms": 60014.2,
+        "mean": 59.585898004139025,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 116.69999999999709,
+        "longFrames50ms": 2,
+        "longFrames100ms": 1,
+        "medianDraws": 60,
+        "maxDraws": 88,
+        "before": {
+          "usedSize": 39549320,
+          "totalSize": 95662080,
+          "embedderHeapUsedSize": 4932704,
+          "backingStorageSize": 24736514
+        },
+        "after": {
+          "usedSize": 40219880,
+          "totalSize": 101822464,
+          "embedderHeapUsedSize": 11754192,
+          "backingStorageSize": 25191749
+        },
+        "spikes": [
+          [
+            20849.100000000002,
+            116.69999999999709
+          ]
+        ],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 2"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "Idle",
+            62
+          ],
+          [
+            "Charging",
+            138
+          ],
+          [
+            "Waiting",
+            2187
+          ],
+          [
+            "Bite",
+            16890
+          ],
+          [
+            "Reeling",
+            16907
+          ],
+          [
+            "release",
+            18725
+          ]
+        ],
+        "calls": [],
+        "long": [
+          [
+            20965.8,
+            116.69999999999709
+          ]
+        ]
+      },
+      {
+        "route": "dock",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3592,
+        "ms": 60014.200000000004,
+        "mean": 59.85250157462733,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 33.400000000001455,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 60,
+        "maxDraws": 87,
+        "before": {
+          "usedSize": 56745088,
+          "totalSize": 94089216,
+          "embedderHeapUsedSize": 4926200,
+          "backingStorageSize": 24736514
+        },
+        "after": {
+          "usedSize": 32731908,
+          "totalSize": 48484352,
+          "embedderHeapUsedSize": 3521760,
+          "backingStorageSize": 23700441
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Fixed loop dropped excess steps: 3"
+        ],
+        "errors": [],
+        "steps": [
+          [
+            "Idle",
+            41
+          ],
+          [
+            "Charging",
+            94
+          ],
+          [
+            "Waiting",
+            2101
+          ],
+          [
+            "Bite",
+            21883
+          ],
+          [
+            "Reeling",
+            21918
+          ],
+          [
+            "release",
+            23739
+          ]
+        ],
+        "calls": [],
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [
+        "repeated >100ms frames"
+      ],
+      "warnings": [],
+      "delta": {
+        "mean": {
+          "before": 59.669211619916624,
+          "after": 59.585898004139025,
+          "percent": -0.13962580284836454
+        },
+        "fps": {
+          "before": 59.880239520968516,
+          "after": 59.880239520968516,
+          "percent": 0
+        },
+        "maxDraws": {
+          "before": 85,
+          "after": 88,
+          "percent": 3.5294117647058822
+        },
+        "p95": {
+          "before": 16.799999999995634,
+          "after": 16.799999999995634,
+          "percent": 0
+        },
+        "p99": {
+          "before": 16.80000000000291,
+          "after": 16.80000000000291,
+          "percent": 0
+        },
+        "longFrames50ms": {
+          "before": 2,
+          "after": 2,
+          "percent": 0
+        },
+        "longFrames100ms": {
+          "before": 1,
+          "after": 1,
+          "percent": 0
+        }
+      },
+      "comparison": "review against AC and preset budget"
+    }
+  },
+  "feeding": {
+    "before": [
+      {
+        "route": "feeding",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3595,
+        "ms": 60014.299999999996,
+        "mean": 59.90238993039993,
+        "fps": 59.880239520968516,
+        "p95": 16.79999999998836,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 33.39999999999782,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 91,
+        "maxDraws": 222,
+        "before": {
+          "usedSize": 39676888,
+          "totalSize": 91467776,
+          "embedderHeapUsedSize": 2557400,
+          "backingStorageSize": 21926046
+        },
+        "after": {
+          "usedSize": 20562908,
+          "totalSize": 36155392,
+          "embedderHeapUsedSize": 3165032,
+          "backingStorageSize": 21925225
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ],
+        "errors": [],
+        "initial": {
+          "active": 16,
+          "bins": [
+            5,
+            3,
+            3,
+            2,
+            3
+          ],
+          "fed": 0
+        },
+        "end": {
+          "active": 76,
+          "bins": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fed": 16
+        },
+        "long": []
+      },
+      {
+        "route": "feeding",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3590,
+        "ms": 60014.200000000004,
+        "mean": 59.81917612831629,
+        "fps": 59.880239520968516,
+        "p95": 16.79999999998836,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 83.19999999999709,
+        "longFrames50ms": 1,
+        "longFrames100ms": 0,
+        "medianDraws": 90,
+        "maxDraws": 222,
+        "before": {
+          "usedSize": 45306580,
+          "totalSize": 90632192,
+          "embedderHeapUsedSize": 5987264,
+          "backingStorageSize": 22743814
+        },
+        "after": {
+          "usedSize": 51044068,
+          "totalSize": 92991488,
+          "embedderHeapUsedSize": 10242640,
+          "backingStorageSize": 22743944
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ],
+        "errors": [],
+        "initial": {
+          "active": 16,
+          "bins": [
+            5,
+            3,
+            3,
+            2,
+            3
+          ],
+          "fed": 0
+        },
+        "end": {
+          "active": 76,
+          "bins": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fed": 16
+        },
+        "long": []
+      },
+      {
+        "route": "feeding",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3586,
+        "ms": 60014.299999999996,
+        "mean": 59.75242567188154,
+        "fps": 59.880239520968516,
+        "p95": 16.79999999998836,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 50,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 91,
+        "maxDraws": 222,
+        "before": {
+          "usedSize": 21510088,
+          "totalSize": 91729920,
+          "embedderHeapUsedSize": 2633872,
+          "backingStorageSize": 21931057
+        },
+        "after": {
+          "usedSize": 26988812,
+          "totalSize": 83341312,
+          "embedderHeapUsedSize": 2457032,
+          "backingStorageSize": 21925226
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ],
+        "errors": [],
+        "initial": {
+          "active": 16,
+          "bins": [
+            5,
+            3,
+            3,
+            2,
+            3
+          ],
+          "fed": 0
+        },
+        "end": {
+          "active": 76,
+          "bins": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fed": 16
+        },
+        "long": []
+      }
+    ],
+    "after": [
+      {
+        "route": "feeding",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3597,
+        "ms": 60014.3,
+        "mean": 59.93571532118178,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 33.400000000001455,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 33,
+        "maxDraws": 36,
+        "before": {
+          "usedSize": 33368968,
+          "totalSize": 95137792,
+          "embedderHeapUsedSize": 5735672,
+          "backingStorageSize": 24769108
+        },
+        "after": {
+          "usedSize": 37070804,
+          "totalSize": 94228480,
+          "embedderHeapUsedSize": 5510312,
+          "backingStorageSize": 23255614
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ],
+        "errors": [],
+        "initial": {
+          "active": 16,
+          "bins": [
+            5,
+            3,
+            3,
+            2,
+            3
+          ],
+          "fed": 0
+        },
+        "end": {
+          "active": 76,
+          "bins": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fed": 16
+        },
+        "long": []
+      },
+      {
+        "route": "feeding",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3588,
+        "ms": 60014.299999999996,
+        "mean": 59.7857510626634,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 66.70000000000073,
+        "longFrames50ms": 1,
+        "longFrames100ms": 0,
+        "medianDraws": 33,
+        "maxDraws": 36,
+        "before": {
+          "usedSize": 58457892,
+          "totalSize": 94351360,
+          "embedderHeapUsedSize": 5734144,
+          "backingStorageSize": 24769045
+        },
+        "after": {
+          "usedSize": 33296496,
+          "totalSize": 39440384,
+          "embedderHeapUsedSize": 4307176,
+          "backingStorageSize": 23255615
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ],
+        "errors": [],
+        "initial": {
+          "active": 16,
+          "bins": [
+            5,
+            3,
+            3,
+            2,
+            3
+          ],
+          "fed": 0
+        },
+        "end": {
+          "active": 76,
+          "bins": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fed": 16
+        },
+        "long": []
+      },
+      {
+        "route": "feeding",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3601,
+        "ms": 60014.200000000004,
+        "mean": 60.00246608302701,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 16.80000000000291,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 33,
+        "maxDraws": 36,
+        "before": {
+          "usedSize": 33813892,
+          "totalSize": 95137792,
+          "embedderHeapUsedSize": 5739768,
+          "backingStorageSize": 24768916
+        },
+        "after": {
+          "usedSize": 39247752,
+          "totalSize": 94228480,
+          "embedderHeapUsedSize": 5638168,
+          "backingStorageSize": 23255614
+        },
+        "spikes": [],
+        "warnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ],
+        "errors": [],
+        "initial": {
+          "active": 16,
+          "bins": [
+            5,
+            3,
+            3,
+            2,
+            3
+          ],
+          "fed": 0
+        },
+        "end": {
+          "active": 76,
+          "bins": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fed": 16
+        },
+        "long": []
+      }
+    ],
+    "assessment": {
+      "flags": [],
+      "warnings": [],
+      "delta": {
+        "mean": {
+          "before": 59.81917612831629,
+          "after": 59.93571532118178,
+          "percent": 0.19481912057013914
+        },
+        "fps": {
+          "before": 59.880239520968516,
+          "after": 59.880239520968516,
+          "percent": 0
+        },
+        "maxDraws": {
+          "before": 222,
+          "after": 36,
+          "percent": -83.78378378378379
+        },
+        "p95": {
+          "before": 16.79999999998836,
+          "after": 16.799999999995634,
+          "percent": 4.3309271513026595e-11
+        },
+        "p99": {
+          "before": 16.80000000000291,
+          "after": 16.80000000000291,
+          "percent": 0
+        },
+        "longFrames50ms": {
+          "before": 0,
+          "after": 0,
+          "percent": null
+        },
+        "longFrames100ms": {
+          "before": 0,
+          "after": 0,
+          "percent": null
+        }
+      },
+      "comparison": "review against AC and preset budget"
+    }
+  },
+  "porch": {
+    "before": [
+      {
+        "route": "porch",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3588,
+        "ms": 60014.3,
+        "mean": 59.785751062663394,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 50,
+        "longFrames50ms": 0,
+        "longFrames100ms": 0,
+        "medianDraws": 48,
+        "maxDraws": 96,
+        "before": {
+          "usedSize": 39393884,
+          "totalSize": 62631936,
+          "embedderHeapUsedSize": 3884152,
+          "backingStorageSize": 16812991
+        },
+        "after": {
+          "usedSize": 19735452,
+          "totalSize": 25145344,
+          "embedderHeapUsedSize": 4147888,
+          "backingStorageSize": 16553801
+        },
+        "long": []
+      },
+      {
+        "route": "porch",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3585,
+        "ms": 60014.2,
+        "mean": 59.7358625125387,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 50.10000000000582,
+        "longFrames50ms": 1,
+        "longFrames100ms": 0,
+        "medianDraws": 48,
+        "maxDraws": 96,
+        "before": {
+          "usedSize": 45813080,
+          "totalSize": 64729088,
+          "embedderHeapUsedSize": 3881040,
+          "backingStorageSize": 16812992
+        },
+        "after": {
+          "usedSize": 19057744,
+          "totalSize": 25145344,
+          "embedderHeapUsedSize": 4160704,
+          "backingStorageSize": 16553802
+        },
+        "long": []
+      },
+      {
+        "route": "porch",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3590,
+        "ms": 60014.40000000001,
+        "mean": 59.81897677890639,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 66.69999999999709,
+        "longFrames50ms": 2,
+        "longFrames100ms": 0,
+        "medianDraws": 48,
+        "maxDraws": 96,
+        "before": {
+          "usedSize": 46379188,
+          "totalSize": 65159168,
+          "embedderHeapUsedSize": 3879960,
+          "backingStorageSize": 16812991
+        },
+        "after": {
+          "usedSize": 16920304,
+          "totalSize": 25145344,
+          "embedderHeapUsedSize": 4162480,
+          "backingStorageSize": 16553801
+        },
+        "long": []
+      }
+    ],
+    "after": [
+      {
+        "route": "porch",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3581,
+        "ms": 60014.200000000004,
+        "mean": 59.66921161991662,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 133.30000000000018,
+        "longFrames50ms": 1,
+        "longFrames100ms": 1,
+        "medianDraws": 50,
+        "maxDraws": 100,
+        "before": {
+          "usedSize": 46762720,
+          "totalSize": 65777664,
+          "embedderHeapUsedSize": 3883128,
+          "backingStorageSize": 18024756
+        },
+        "after": {
+          "usedSize": 29987636,
+          "totalSize": 36032512,
+          "embedderHeapUsedSize": 4028832,
+          "backingStorageSize": 17051331
+        },
+        "long": [
+          [
+            466.59999999999945,
+            133.30000000000018
+          ]
+        ]
+      },
+      {
+        "route": "porch",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3581,
+        "ms": 60014.299999999996,
+        "mean": 59.66911219492688,
+        "fps": 59.880239520968516,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 116.59999999999945,
+        "longFrames50ms": 1,
+        "longFrames100ms": 1,
+        "medianDraws": 50,
+        "maxDraws": 100,
+        "before": {
+          "usedSize": 33715856,
+          "totalSize": 74166272,
+          "embedderHeapUsedSize": 3885064,
+          "backingStorageSize": 18024756
+        },
+        "after": {
+          "usedSize": 29510252,
+          "totalSize": 35770368,
+          "embedderHeapUsedSize": 4203040,
+          "backingStorageSize": 17051331
+        },
+        "long": [
+          [
+            466.59999999999945,
+            116.59999999999945
+          ]
+        ]
+      },
+      {
+        "route": "porch",
+        "duration": 60000,
+        "browser": "160.0.8195.19",
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "frames": 3589,
+        "ms": 60014.3,
+        "mean": 59.80241375805433,
+        "fps": 59.880239520968516,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "maxFrameMs": 116.60000000000036,
+        "longFrames50ms": 1,
+        "longFrames100ms": 1,
+        "medianDraws": 50,
+        "maxDraws": 101,
+        "before": {
+          "usedSize": 45972512,
+          "totalSize": 65515520,
+          "embedderHeapUsedSize": 3885064,
+          "backingStorageSize": 18024756
+        },
+        "after": {
+          "usedSize": 29857176,
+          "totalSize": 35770368,
+          "embedderHeapUsedSize": 4004400,
+          "backingStorageSize": 17051331
+        },
+        "long": [
+          [
+            466.6999999999998,
+            116.60000000000036
+          ]
+        ]
+      }
+    ],
+    "assessment": {
+      "flags": [
+        "repeated >100ms frames"
+      ],
+      "warnings": [],
+      "delta": {
+        "mean": {
+          "before": 59.785751062663394,
+          "after": 59.66921161991662,
+          "percent": -0.1949284581615921
+        },
+        "fps": {
+          "before": 59.880239520968516,
+          "after": 59.880239520968516,
+          "percent": 0
+        },
+        "maxDraws": {
+          "before": 96,
+          "after": 100,
+          "percent": 4.166666666666667
+        },
+        "p95": {
+          "before": 16.700000000004366,
+          "after": 16.700000000004366,
+          "percent": 0
+        },
+        "p99": {
+          "before": 16.80000000000291,
+          "after": 16.80000000000291,
+          "percent": 0
+        },
+        "longFrames50ms": {
+          "before": 1,
+          "after": 1,
+          "percent": 0
+        },
+        "longFrames100ms": {
+          "before": 0,
+          "after": 1,
+          "percent": null
+        }
+      },
+      "comparison": "review against AC and preset budget"
+    }
+  }
+}

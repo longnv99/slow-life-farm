@@ -34,6 +34,25 @@ function until(f: Fishing, phase: Phase, water = daylight) {
   expect(f.phase).toBe(phase)
 }
 
+it('VA-00A keeps fishing rolls independent of rendering and audio after session creation', () => {
+  const trial = (draws: number) => {
+    const random = vi.spyOn(Math, 'random').mockImplementation(generator(900))
+    try {
+      const f = new FarmSession(() => {}).fishing
+      for (let i = 0; i < draws; i++) Math.random()
+      cast(f, 71)
+      until(f, 'Waiting')
+      for (let i = 0; i < draws; i++) Math.random()
+      until(f, 'Bite')
+      run(f, 12, true, true)
+      return [f.species, f.wait, f.force, f.phase, f.distance, f.tension]
+    } finally {
+      random.mockRestore()
+    }
+  }
+  expect(trial(1000)).toEqual(trial(0))
+})
+
 it('G01 WORLD-04 uses walkable lake edges, not cabin, airborne, railing or reverse casts', () => {
   const f = new Fishing()
   for (const p of [homePose(), { ...dock, lift: 0.01 }, { ...dock, z: -13 }]) {

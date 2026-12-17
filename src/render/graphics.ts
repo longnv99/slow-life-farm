@@ -1,0 +1,121 @@
+import {
+  Box3, Frustum, InstancedMesh, Line, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3,
+  WebGLRenderTarget, type Group, type Material, type Object3D, type Scene, type WebGLRenderer,
+} from 'three'
+import { preview } from '../config'
+import { land } from '../world/layout'
+
+const profiles = {
+  low: { shadow: 512, width: 384, height: 256, terrain: 1024, crops: 8 },
+  medium: { shadow: 1024, width: 768, height: 512, terrain: 1024, crops: 10 },
+  high: { shadow: 2048, width: 960, height: 640, terrain: 2048, crops: 12 },
+} as const
+
+// A launch option only. Never re-evaluate when input devices or settings change.
+export function graphics(search: string, memory?: number) {
+  const option = new URLSearchParams(search).get('quality')?.toLowerCase()
+  const level = option === 'low' || option === 'medium' || option === 'high'
+    ? option : memory !== undefined && memory <= 4 ? 'low' : 'medium'
+  return { level, dpr: preview.dpr[level], ...profiles[level] }
+}
+
+export type Graphics = ReturnType<typeof graphics>
+
+export const lakeWidth = 56
+export const landscapeLayer = 1
+const half = lakeWidth / 2
+// Cover the whole plane, including the buried corners and a margin for waves.
+const surface = new Box3(new Vector3(-half, -.2, land.lakeZ-half), new Vector3(half, .2, land.lakeZ+half))
+
+export class Reflection {
+  private readonly frustum = new Frustum()
+  private readonly projection = new Matrix4()
+  private readonly optics = new Matrix4()
+  private readonly forward = new Vector3()
+  private readonly clipForeground: boolean
+  private distant = false
+  readonly camera = new PerspectiveCamera()
+  readonly target: WebGLRenderTarget
+  dirty = true
+
+  constructor({ width, height, level }: Graphics) {
+    this.clipForeground = level === 'low'
+    this.target = new WebGLRenderTarget(width, height)
+  }
+
+  needsPass(camera: PerspectiveCamera, locked: boolean) {
+    camera.updateMatrixWorld()
+    this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+    if (!this.frustum.setFromProjectionMatrix(this.projection).intersectsBox(surface)) {
+      this.dirty = true
+      return false
+    }
+    const mirror = this.camera
+    return this.dirty || mirror.position.x !== camera.position.x || mirror.position.z !== camera.position.z ||
+      mirror.position.y !== -camera.position.y || mirror.rotation.y !== camera.rotation.y ||
+      Math.abs(mirror.rotation.x + camera.rotation.x) >= (locked ? .004 : 1e-10) ||
+      !this.optics.equals(camera.projectionMatrix)
+  }
+
+  draw(gl: WebGLRenderer, scene: Scene, camera: PerspectiveCamera, exclude: Object3D[], warm?: () => void) {
+    const mirror = this.camera
+    mirror.copy(camera)
+    mirror.position.y *= -1
+    mirror.rotation.set(-camera.rotation.x, camera.rotation.y, 0, 'YXZ')
+    this.optics.copy(camera.projectionMatrix)
+    if (this.clipForeground) {
+      // Terrain covers the plane beyond the bank (radius <= 26.82 m).
+      // Project a padded disk of radius 28 m onto the reflected view axis.
+      // The near plane cannot cut any ray beyond its water intersection.
+      const d = mirror.getWorldDirection(this.forward)
+      const minDepth = land.lakeZ * d.z - mirror.position.dot(d) -
+        half * Math.hypot(d.x, d.z) - .2 * Math.abs(d.y)
+      // At grazing angles the support point can be far outside the image.
+      // Any in-frame ray projects at least distance * cos(half diagonal FOV).
+      const distance = Math.hypot(mirror.position.x, mirror.position.z-land.lakeZ) - half
+      // At least 19 m of dry ground separates the eye and the water.
+      // Retain the skyline and large structures, not individual farm props.
+      this.distant = distance > (this.distant ? 19 : 22)
+      if (this.distant) mirror.layers.set(landscapeLayer)
+      const projection = mirror.projectionMatrix.elements
+      const diagonal = Math.hypot(1, 1/projection[0], 1/projection[5])
+      const near = Math.max(minDepth, distance / diagonal)
+      if (near > mirror.near && near < mirror.far) {
+        mirror.near = near
+        mirror.updateProjectionMatrix()
+      }
+    }
+    const original = gl.getRenderTarget()
+    const visible = exclude.map(object => object.visible)
+    this.dirty = true
+    try {
+      for (const object of exclude) object.visible = false
+      gl.setRenderTarget(this.target)
+      warm?.()
+      gl.render(scene, mirror)
+      this.dirty = false
+    } finally {
+      exclude.forEach((object, i) => { object.visible = visible[i]! })
+      gl.setRenderTarget(original)
+    }
+  }
+}
+
+// All imperative primitives of one View retire together. Cloned props, batches
+// and the carried flowers can share both materials and underlying buffers.
+export function disposeScene(...groups: Group[]) {
+  const resources = new Set<{ dispose(): void }>()
+  for (const group of groups) group.traverse(object => {
+    if (!(object instanceof Mesh || object instanceof Line)) return
+    if (object instanceof InstancedMesh) resources.add(object)
+    if (object instanceof SkinnedMesh) resources.add(object.skeleton)
+    resources.add(object.geometry)
+    const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
+    for (const material of materials) {
+      if (resources.has(material)) continue
+      resources.add(material)
+      for (const value of Object.values(material)) if (value instanceof Texture) resources.add(value)
+    }
+  })
+  for (const resource of resources) resource.dispose()
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "before": true,
+    "createShader": {
+      "first": 1287.2999992370605,
+      "count": 108,
+      "ms": 0.9999980926513672
+    },
+    "compileShader": {
+      "first": 1287.5,
+      "count": 108,
+      "ms": 0.2999992370605469
+    },
+    "linkProgram": {
+      "first": 1287.7000007629395,
+      "count": 54,
+      "ms": 0.6999969482421875
+    },
+    "texStorage2D": {
+      "first": 1424.6000003814697,
+      "count": 23,
+      "ms": 0
+    },
+    "drawElementsInstanced": {
+      "first": 2663.7000007629395,
+      "count": 30,
+      "ms": 0.3999977111816406
+    },
+    "drawArraysInstanced": {
+      "first": 2664.5,
+      "count": 8,
+      "ms": 0.10000038146972656
+    },
+    "drawElements": {
+      "first": 2714.7999992370605,
+      "count": 74,
+      "ms": 0
+    },
+    "hud": 3348.7000007629395,
+    "lake": 193.89999961853027,
+    "next": 3353.7999992370605,
+    "rod": 502.8999996185303
+  },
+  {
+    "before": false,
+    "createShader": {
+      "first": 1193,
+      "count": 112,
+      "ms": 0.6000003814697266
+    },
+    "compileShader": {
+      "first": 1193.2999992370605,
+      "count": 112,
+      "ms": 0.10000038146972656
+    },
+    "linkProgram": {
+      "first": 1193.6000003814697,
+      "count": 56,
+      "ms": 2.200000762939453
+    },
+    "texStorage2D": {
+      "first": 1280.6000003814697,
+      "count": 23,
+      "ms": 0.20000076293945312
+    },
+    "drawElementsInstanced": {
+      "first": 2719.199998855591,
+      "count": 34,
+      "ms": 0.09999847412109375
+    },
+    "drawArraysInstanced": {
+      "first": 2719.8999996185303,
+      "count": 8,
+      "ms": 0
+    },
+    "drawElements": {
+      "first": 2778.7999992370605,
+      "count": 74,
+      "ms": 0.10000038146972656
+    },
+    "hud": 3390,
+    "lake": 196.10000038146973,
+    "next": 3394.199998855591,
+    "rod": 475.79999923706055
+  },
+  {
+    "before": false,
+    "createShader": {
+      "first": 1349.5,
+      "count": 112,
+      "ms": 0.3999977111816406
+    },
+    "compileShader": {
+      "first": 1349.7000007629395,
+      "count": 112,
+      "ms": 0
+    },
+    "linkProgram": {
+      "first": 1350,
+      "count": 56,
+      "ms": 1.200002670288086
+    },
+    "texStorage2D": {
+      "first": 1418.3000011444092,
+      "count": 23,
+      "ms": 0.09999847412109375
+    },
+    "drawElementsInstanced": {
+      "first": 2916.5,
+      "count": 34,
+      "ms": 0.10000038146972656
+    },
+    "drawArraysInstanced": {
+      "first": 2917.1000003814697,
+      "count": 8,
+      "ms": 0.10000038146972656
+    },
+    "drawElements": {
+      "first": 2993,
+      "count": 74,
+      "ms": 0.09999847412109375
+    },
+    "hud": 3875.300001144409,
+    "lake": 253.10000038146973,
+    "next": 3881.900001525879,
+    "rod": 594.1999988555908
+  },
+  {
+    "before": true,
+    "createShader": {
+      "first": 1985,
+      "count": 108,
+      "ms": 0.7000007629394531
+    },
+    "compileShader": {
+      "first": 1985.3000011444092,
+      "count": 108,
+      "ms": 0.20000076293945312
+    },
+    "linkProgram": {
+      "first": 1985.3999996185303,
+      "count": 54,
+      "ms": 0.6000003814697266
+    },
+    "texStorage2D": {
+      "first": 2322.300001144409,
+      "count": 23,
+      "ms": 0.2999992370605469
+    },
+    "drawElementsInstanced": {
+      "first": 3487.1000003814697,
+      "count": 30,
+      "ms": 0.2999992370605469
+    },
+    "drawArraysInstanced": {
+      "first": 3487.7000007629395,
+      "count": 8,
+      "ms": 0
+    },
+    "drawElements": {
+      "first": 3538.5,
+      "count": 74,
+      "ms": 0.20000076293945312
+    },
+    "hud": 4520.10000038147,
+    "lake": 264.6000003814697,
+    "next": 4524.700000762939,
+    "rod": 633.1000003814697
+  },
+  {
+    "before": true,
+    "createShader": {
+      "first": 1382.2999992370605,
+      "count": 108,
+      "ms": 0.7000007629394531
+    },
+    "compileShader": {
+      "first": 1382.3999996185303,
+      "count": 108,
+      "ms": 0.20000076293945312
+    },
+    "linkProgram": {
+      "first": 1382.5,
+      "count": 54,
+      "ms": 1.3999977111816406
+    },
+    "texStorage2D": {
+      "first": 1460.1000003814697,
+      "count": 23,
+      "ms": 0.9999980926513672
+    },
+    "drawElementsInstanced": {
+      "first": 2783.8999996185303,
+      "count": 30,
+      "ms": 0.1999988555908203
+    },
+    "drawArraysInstanced": {
+      "first": 2784.6000003814697,
+      "count": 8,
+      "ms": 0.09999847412109375
+    },
+    "drawElements": {
+      "first": 2831.5,
+      "count": 74,
+      "ms": 0.10000038146972656
+    },
+    "hud": 3625.8999996185303,
+    "lake": 245.39999961853027,
+    "next": 3634.199998855591,
+    "rod": 1141.5
+  },
+  {
+    "before": false,
+    "createShader": {
+      "first": 3557.800001144409,
+      "count": 112,
+      "ms": 1.0000019073486328
+    },
+    "compileShader": {
+      "first": 3558.1000003814697,
+      "count": 112,
+      "ms": 0.10000038146972656
+    },
+    "linkProgram": {
+      "first": 3558.2000007629395,
+      "count": 56,
+      "ms": 0.7999973297119141
+    },
+    "texStorage2D": {
+      "first": 3695,
+      "count": 23,
+      "ms": 0.10000038146972656
+    },
+    "drawElementsInstanced": {
+      "first": 5201,
+      "count": 34,
+      "ms": 0.2999992370605469
+    },
+    "drawArraysInstanced": {
+      "first": 5201.60000038147,
+      "count": 8,
+      "ms": 0
+    },
+    "drawElements": {
+      "first": 5253.400001525879,
+      "count": 74,
+      "ms": 0.1999988555908203
+    },
+    "hud": 5782.10000038147,
+    "lake": 355.8000011444092,
+    "next": 5790.800001144409,
+    "rod": 47.400001525878906
+  }
+]

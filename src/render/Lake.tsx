@@ -1,19 +1,16 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   BackSide,
-  InstancedMesh,
-  Line,
+  Light,
   Mesh,
   MeshBasicMaterial,
   NoToneMapping,
   PerspectiveCamera,
-  Texture,
-  WebGLRenderTarget,
-  type Group,
   type Object3D,
 } from 'three'
-import { cameraMotion, preview } from '../config'
+import { disposeScene, graphics, lakeWidth, landscapeLayer, Reflection, type Graphics } from './graphics'
+import { cameraMotion } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
 import type { EnvironmentSnapshot } from '../core/environment'
@@ -55,7 +52,8 @@ type Props = CameraOptions & {
   onHud: (hud: ReturnType<Interaction['hud']>) => void
 }
 
-function build(low: boolean) {
+function build(profile: Graphics) {
+  const low = profile.level === 'low'
   const maps = createMaps()
   const b = new Batch(maps)
   structures(b)
@@ -63,25 +61,19 @@ function build(low: boolean) {
   nature(b, low)
   const flock = chickens(b)
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
-  const field = terrain(air)
+  const field = terrain(air, profile.terrain)
   const world = b.finish(field.moisture)
   const foliage = breeze(world), effects = traces(air)
-  world.add(field.mesh, createShore(maps.pine), effects.group)
-  return { world, beds: garden(maps), flock, air, field, foliage, effects }
-}
-
-function dispose(...groups: Group[]) {
-  const textures = new Set<Texture>()
-  for (const world of groups) {
-    world.traverse((obj) => {
-      if (!(obj instanceof Mesh || obj instanceof Line)) return
-      if (obj instanceof InstancedMesh) obj.dispose()
-      obj.geometry.dispose()
-      for (const value of Object.values(obj.material)) if (value instanceof Texture) textures.add(value)
-      obj.material.dispose()
-    })
+  const shore = createShore(maps.pine)
+  if (low) {
+    for (const mesh of world.children) {
+      if (['pine', 'log', 'plank', 'box', 'rock', 'bush'].includes(mesh.name)) mesh.layers.enable(landscapeLayer)
+    }
+    field.mesh.layers.enable(landscapeLayer)
+    shore.traverse(mesh => mesh.layers.enable(landscapeLayer))
   }
-  textures.forEach((texture) => texture.dispose())
+  world.add(field.mesh, shore, effects.group)
+  return { world, beds: garden(maps, profile.crops), flock, air, field, foliage, effects }
 }
 
 // Only the completed screen pass counts. The mirror renders the same scene first.
@@ -105,13 +97,13 @@ function useFirstFrame(onReady: Props['onReady']) {
   }, [scene, onReady])
 }
 
-function View(props: Props) {
+function View(props: Props & { profile: Graphics }) {
   useFirstFrame(props.onReady)
   const { input, paused, reset, steady, onHud, session, sound } = props
   const gl = useThree((state) => state.gl)
-  const low = matchMedia('(pointer: coarse)').matches
-  const shadowSize = low ? 512 : 2048
-  const { world, beds, flock, air, field, foliage, effects } = useMemo(() => build(low), [low])
+  const { profile } = props
+  const low = profile.level === 'low'
+  const { world, beds, flock, air, field, foliage, effects } = useMemo(() => build(profile), [profile])
   const light = useMemo(lighting, [])
   const water = useRef<Mesh>(null)
   const highlight = useMemo(focusMark, [])
@@ -119,10 +111,7 @@ function View(props: Props) {
   const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(furniture, [])
   const shelf = useMemo(displayCase, [])
-  useEffect(() => () => dispose(shelf.group), [shelf])
   const stove = useMemo(kitchen, [])
-  useEffect(() => () => dispose(stove.group), [stove])
-  useEffect(() => () => dispose(cabin.group), [cabin])
   const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())
   const environment = props.environment
@@ -134,36 +123,50 @@ function View(props: Props) {
   const interaction = useMemo(() => new Interaction(session), [session])
   const hudTime = useRef(0)
   const shadowReady = useRef(false)
-  const mirror = useMemo(() => new PerspectiveCamera(), [])
-  const target = useMemo(() => new WebGLRenderTarget(low ? 384 : 768, low ? 256 : 512), [low])
+  const prepared = useRef(false)
+  const reflection = useMemo(() => new Reflection(profile), [profile])
+  const sceneRoot = useThree(state => state.scene)
+  const sky = useRef<Mesh>(null)
+  useLayoutEffect(() => {
+    if (!low) return
+    sky.current!.layers.enable(landscapeLayer)
+    // Keep the same light set and full caster list even when the first
+    // render that updates the sun's shadow is a distant Low reflection.
+    sceneRoot.traverse(object => {
+      if (object instanceof Light) object.layers.enable(landscapeLayer)
+    })
+    light.sun.shadow.camera.layers.enable(landscapeLayer)
+  }, [low, light, sceneRoot])
   const uniforms = useMemo(
     () => ({
       ...light.uniforms,
-      reflection: { value: target.texture },
+      reflection: { value: reflection.target.texture },
       time: { value: 0 },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
     }),
-    [target, rig, light],
+    [reflection, rig, light],
   )
 
   useEffect(() => () => light.sun.shadow.dispose(), [light])
-  useEffect(() => () => target.dispose(), [target])
-  useEffect(() => () => dispose(world, beds.group), [world, beds])
-  useEffect(() => () => dispose(flock.group), [flock])
-  useEffect(() => () => dispose(rig.group), [rig])
-  useEffect(() => () => dispose(highlight.group), [highlight])
+  useEffect(() => () => reflection.target.dispose(), [reflection])
+  useEffect(() => () => disposeScene(world, beds.group, flock.group, rig.group,
+    highlight.group, cabin.group, shelf.group, stove.group),
+  [world, beds, flock, rig, highlight, cabin, shelf, stove])
   useEffect(() => {
     interaction.interrupt(pose.current)
     previous.current = pose.current = homePose()
     motion.reset()
     interaction.update(pose.current, 'cancel', 0)
+    hudTime.current = 0
+  }, [reset, interaction, motion])
+  useEffect(() => {
     rig.motion.reset(interaction.slot)
     rig.water.reset()
     air.reset()
     foliage.reset()
-    hudTime.current = 0
-  }, [reset, interaction, motion, rig, air, foliage])
+    reflection.dirty = true
+  }, [reset, interaction, rig, air, foliage, reflection])
   useEffect(() => {
     skip.current = true
     if (paused) {
@@ -225,7 +228,7 @@ function View(props: Props) {
         if (line.locked) pose.current = stop(pose.current)
         hudTime.current = 0
         if (line.phase !== 'Idle' && line.phase !== 'Charging') sound.play(line.phase)
-        if (line.phase === 'Bite' && low && !steady) haptic(55)
+        if (line.phase === 'Bite' && input.touchAim && !steady) haptic(55)
       }
       motion.step(previous.current, pose.current, seconds, steady || line.locked)
       landing = Math.max(landing, pose.current.landing)
@@ -237,7 +240,7 @@ function View(props: Props) {
       }
       if (frame.command !== undefined) {
         hudTime.current = 0
-        mirror.position.y = 0
+        reflection.dirty = true
       }
       uniforms.time.value += seconds
     })
@@ -280,8 +283,9 @@ function View(props: Props) {
     }
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.
-    const warm = !shadowReady.current && gl.extensions.has('KHR_parallel_shader_compile')
+    const warm = !prepared.current && gl.extensions.has('KHR_parallel_shader_compile')
     if (warm) {
+      prepared.current = true
       gl.compile(world, camera, scene)
       gl.compile(highlight.group, camera, scene)
       // Both trays share the liquid and steam shader variants. Queue them
@@ -295,7 +299,7 @@ function View(props: Props) {
     // Keep the recoverable in-memory farm, but show the saved plants after a failed pickup.
     if (beds.sync(session.status === 'error' ? session.inspection : session.farm, pose.current, session)) {
       shadowReady.current = false
-      mirror.position.y = 0
+      reflection.dirty = true
     }
     beds.animate(session, rig)
     if (warm) {
@@ -337,47 +341,21 @@ function View(props: Props) {
       gl.shadowMap.needsUpdate = true
       shadowReady.current = true
     }
-    if (
-      !refresh.mirror && !refresh.shadows &&
-      mirror.position.x === camera.position.x &&
-      mirror.position.z === camera.position.z &&
-      Math.abs(mirror.rotation.x + camera.rotation.x) < (line.locked ? 0.004 : 1e-10) &&
-      mirror.rotation.y === camera.rotation.y &&
-      mirror.aspect === camera.aspect &&
-      mirror.fov === camera.fov &&
-      mirror.near === camera.near &&
-      mirror.position.y === -camera.position.y
-    )
-      return
-    mirror.copy(camera)
-    mirror.position.y *= -1
-    mirror.rotation.set(-camera.rotation.x, camera.rotation.y, 0, 'YXZ')
-    const original = gl.getRenderTarget()
-    water.current.visible = false
-    const visible = rig.group.visible
-    rig.group.visible = false
-    highlight.group.visible = false
-    gl.setRenderTarget(target)
-    if (warm) {
-      gl.compile(world, mirror, scene)
-      gl.compile(flock.group, mirror, scene)
-      gl.compile(cabin.trays[0]!.cup, mirror, scene)
-      gl.compile(beds.seed, mirror, scene)
-      gl.compile(beds.particles, mirror, scene)
-    }
-    effects.group.visible = false
-    gl.render(scene, mirror)
-    effects.group.visible = true
-    rig.group.visible = visible
-    highlight.group.visible = !!body
-    gl.setRenderTarget(original)
-    water.current.visible = true
+    if (refresh.mirror || refresh.shadows) reflection.dirty = true
+    if (!reflection.needsPass(camera, line.locked)) return
+    reflection.draw(gl, scene, camera, [water.current, rig.group, highlight.group, effects.group], warm ? () => {
+      gl.compile(world, reflection.camera, scene)
+      gl.compile(flock.group, reflection.camera, scene)
+      gl.compile(cabin.trays[0]!.cup, reflection.camera, scene)
+      gl.compile(beds.seed, reflection.camera, scene)
+      gl.compile(beds.particles, reflection.camera, scene)
+    } : undefined)
   })
 
   return (
     <>
       <primitive attach="fog" object={light.fog} />
-      <mesh>
+      <mesh ref={sky}>
         <sphereGeometry args={[300, 48, 32]} />
         <shaderMaterial side={BackSide} vertexShader={vertexShader} fragmentShader={skyShader} uniforms={light.uniforms} />
       </mesh>
@@ -393,13 +371,13 @@ function View(props: Props) {
       <primitive object={highlight.group} />
       <primitive object={rig.group} />
       <mesh ref={water} position-z={land.lakeZ} rotation-x={-Math.PI / 2}>
-        <planeGeometry args={[56, 56]} />
+        <planeGeometry args={[lakeWidth, lakeWidth]} />
         <shaderMaterial vertexShader={vertexShader} fragmentShader={waterShader} uniforms={uniforms} />
       </mesh>
       <primitive object={light.dome} />
       <primitive object={light.sun}
-        shadow-mapSize-width={shadowSize}
-        shadow-mapSize-height={shadowSize}
+        shadow-mapSize-width={profile.shadow}
+        shadow-mapSize-height={profile.shadow}
         castShadow
         shadow-bias={-0.00032}
         shadow-normalBias={0.035}
@@ -414,16 +392,17 @@ function View(props: Props) {
 }
 
 export default function Lake(props: Props) {
-  const touch = matchMedia('(pointer: coarse)').matches
+  const [profile] = useState(() => graphics(location.search,
+    (navigator as Navigator & { deviceMemory?: number }).deviceMemory))
   return (
     <Canvas
       shadows="percentage"
       camera={{ fov: player.fov, near: cameraMotion.near, far: 420 }}
       gl={{ antialias: true, toneMapping: NoToneMapping }}
-      dpr={[1, touch ? preview.dpr.low : preview.dpr.medium]}
+      dpr={[1, profile.dpr]}
       frameloop={props.paused ? 'demand' : 'always'}
     >
-      {props.session.status !== 'loading' && <View {...props} />}
+      {props.session.status !== 'loading' && <View {...props} profile={profile} />}
     </Canvas>
   )
 }

@@ -18,14 +18,14 @@ export const modules = {
   settings:  [2, 'controls camera', 'controls', 'scene camera movement inventory target'],
   audio:     [1, 'controls audio', 'controls audio', 'loading scene fishing contact fixtures'],
   hands:     [2, 'hands', 'hands', 'scene camera movement farm fishing contact fixtures'],
-  scene:     [2, '', 'scene', 'loading camera movement animals target contact fixtures'],
+  scene:     [2, 'graphics', 'scene', 'loading camera movement animals target contact fixtures'],
   ui:        [2, '', 'scene', 'controls inventory farm fishing animals depth camera movement target contact fixtures'],
   loading:   [2, '', 'loading', 'scene animals inventory'],
   infra:     [2, '', 'loading', 'movement'],
   save:      [2, 'save farm-session inventory migration', 'inventory', 'farm animals depth fishing contact controls'],
   clock:     [2, 'loop farm-session movement', 'movement', 'farm animals depth fishing controls camera contact'],
   session:   [2, 'farm-session contact', 'farm inventory', 'animals depth fishing contact target hands controls fixtures'],
-  shell:     [2, 'input controls camera', 'scene loading', 'controls camera inventory movement target contact hands farm fishing animals depth fixtures'],
+  shell:     [2, 'input controls camera graphics', 'scene loading', 'controls camera inventory movement target contact hands farm fishing animals depth fixtures'],
   depth:     [2, 'expansion', 'depth', ''],
   gardenTool:[2, 'hands gardening contact', 'hands gardening contact target', ''],
   rod:       [2, 'hands fishing', 'hands fishing', ''],
@@ -53,7 +53,7 @@ const rules = [
   [/^src\/(core\/preview\.ts|world\/(ground|navigation)\.ts)/, 'movement'],
   [/^src\/(input\/|ui\/Controls\.)/, 'input'],
   [/^src\/world\//, 'world'],
-  [/^src\/(animals\/|render\/(chickens|livestock|response)\.)/, 'animals'],
+  [/^src\/(animals\/|render\/(animalBatch|chickens|livestock|response)\.)/, 'animals'],
   [/^src\/(farm\/|render\/(garden|plants)\.|ui\/Garden\.)/, 'farm'],
   [/^src\/(fishing\/|render\/tackle\.|ui\/Fishing\.)/, 'fishing'],
   [/^src\/(inventory\/|ui\/(Inventory|inventory|Saves)\.)/, 'inventory'],
@@ -193,6 +193,8 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       for (const spec of words(direct + ' ' + dependent)) browser.add('tests/browser/' + spec + '.spec.ts')
     }
   }
+  if (files.some(path => /^src\/render\/(animalBatch|garden|chickens|livestock)\.ts$/.test(path)))
+    unit.add('tests/unit/graphics.test.ts')
   if (files.includes('src/render/tackle.ts')) unit.add('tests/unit/hands.test.ts')
   if (level === 2) {
     // validFarm reconciles every fish ID across both stocks and the journal.

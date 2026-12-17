@@ -14,7 +14,7 @@
 
 ## Mục tiêu và cách chốt hạn mức
 
-Bảng này giữ các trần thiết kế của dự án. Low/Medium/High là đích **chưa được đo như preset**. Ultra là thử nghiệm nếu còn dư GPU và bộ nhớ, không thay High. Chưa xác nhận danh sách thiết bị hỗ trợ.
+Bảng này giữ các trần thiết kế của dự án. Low/Medium/High có [cấu hình thử](RENDERING.md) và [mẫu cục bộ 09.0A](evidence/09.0A/README.md). Chưa chốt trần thực tế từng thiết bị. Ultra là thử nghiệm nếu còn dư GPU và bộ nhớ, không thay High. Chưa xác nhận danh sách thiết bị hỗ trợ.
 
 | Chỉ số | Low · mobile | Medium | High · desktop phù hợp |
 |---|---:|---:|---:|
@@ -32,7 +32,7 @@ Bảng này giữ các trần thiết kế của dự án. Low/Medium/High là �
 - **Từ 06A** so sánh đối chứng cùng máy, cùng fixture và cùng tuyến. Vườn đã dùng 145 draw đỉnh ở mốc trên, chỉ còn 75 so với trần Medium nếu giả định cùng pass. Không suy ra dư GPU từ 75 lệnh. Mốc báo động trên cảnh 06 khi tái hiện đúng điều kiện là đỉnh draw 145/30/98 và số khung dài 34/18/0 tương ứng. Đây là mốc truy tìm regression, không phải mức giật cho phép. Dùng mốc hợp lệ tại base hoặc đo phần thiếu trước khi sửa.
 - Dùng [D75](DECISIONS.md) khi phát triển. Giữ nguyên mục tiêu và các điều kiện nghiệm thu cuối. Khi baseline đã trượt đích, giữ issue mở và đo lại trên thiết bị phù hợp.
 - **Tiêu chí pacing bổ sung cho 11.5**. Mỗi cảnh warmed đạt mục tiêu FPS cả trung bình và trung vị, p95 ≤1,25 lần thời gian mục tiêu, p99 ≤2 lần, không có khoảng >100 ms lặp lại do thao tác. Chạy lại cùng thao tác 10 lần, hai spike cùng điểm là lỗi tái hiện. Kiểm mọi khoảng >100 ms và log bước bỏ. Không làm tròn 59,88 thành 60 để PASS. Đo tần số màn, ghi hạn chế đồng bộ hiển thị, kiểm lại trên máy tham chiếu phù hợp.
-- **Chưa đo** CPU/GPU ms, tam giác thực, shader compile, VRAM, heap ổn định và thời gian tải theo thiết bị. 11.0 xác định chi phí nền và tải tăng dần cho từng preset. Tăng từng nhóm đến giới hạn frame/tải/ổn định, chọn mức cao nhất lặp lại đạt cả ba lượt, ghi phần dư và trần cho từng chỉ số. So CPU và GPU riêng vì chạy gối nhau. Thiếu bộ đếm ghi UNVERIFIED, không thay bằng 0. Chốt trước khi duyệt 11.1–11.4. Không nới mục tiêu để hợp số đo.
+- **Còn thiếu** CPU/GPU đầy đủ, tam giác toàn cảnh, shader compile, VRAM, heap ổn định và thời gian tải theo thiết bị. 11.0 xác định chi phí nền và tải tăng dần cho từng preset. Tăng từng nhóm đến giới hạn frame/tải/ổn định, chọn mức cao nhất lặp lại đạt cả ba lượt, ghi phần dư và trần cho từng chỉ số. So CPU và GPU riêng vì chạy gối nhau. Thiếu bộ đếm ghi UNVERIFIED, không thay bằng 0. Chốt trước khi duyệt 11.1–11.4. Không nới mục tiêu để hợp số đo.
 
 ## Trục hiệu năng V2
 

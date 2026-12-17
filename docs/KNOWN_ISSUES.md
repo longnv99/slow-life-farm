@@ -1,5 +1,14 @@
 # Known issues
 
+## 09.0A · VA-00A · 17/12/2026 · Lake-C0lo_B-5
+
+- **VA00-01 · OPEN** · [Điều tra giới hạn tại V2](evidence/09.0A/README.md). Thấy khoảng chờ GPU command buffer trùng nhịp cập nhật đàn sau độ ẩm. Đã loại upload màu đất lặp và gương khuất, chưa cô lập nguyên nhân duy nhất. Kiểm lại F01/F06/F13 tại đúng tick 1560–1561 với save, lệnh và tải tăng trước khi nhân rộng, sau đó ở 11.0/11.2. Không nhập issue với PB04-02.
+- **VA00-02 · OPEN** · D88 đã duyệt góc và hướng mẫu tại VA-00. Vẫn còn độ rõ ngón tay, chân, mỏ, kính, dây, phao và bếp. Chốt thử mesh tay chung sau 09.3 khi được giao. Không thay solver và anchor.
+- **VA00A-01 · OPEN** · Iris Xe 59 Hz. [Low/Medium khi lia qua đàn](evidence/09.0A/turn.json) đạt 118/209 draw trên mẫu cuối nhưng Low chỉ dư 2. Giữ lỗi lịch sử 249/251 và E08-01/02. Kiểm lại trần ở vùng chuyển gương Low 47–50 m, sát mép, camera động và trên máy thật trước nhân tải. Không làm tròn High 59,88 thành 60. Chủ nhiệm renderer xác minh lại ở 11.0 và 11.5.
+- **VA00A-02 · OPEN** · [Tải lạnh Medium](evidence/09.0A/load.json) 2.325 → 3.210 ms, reload 1.535 → 1.664 ms. Transfer chỉ tăng 1.492 B. Kiểm shader, upload và lần chọn cần đầu tiên trên các lượt lạnh cùng điều kiện ở 11.0/11.2. Giữ K11-01, PA02-01 FAIL và gate thiết bị Android/iOS thật UNVERIFIED.
+
+- **VA00A-03 · OPEN** · [P2 hiên](evidence/09.0A/performance.json) Medium khi lia chuột sau warm 3 s. Cả ba lượt mới có một khoảng 116,6–133,3 ms cùng kết thúc ở giây 0,467, cũ tối đa 66,7 ms. Giữ review-open, kiểm riêng tài nguyên mới xuất hiện và quyền điều khiển ở lần đầu và khi lặp. [Trace](evidence/09.0A/porch-draw.json) ghi GetProgramiv chờ 78,8 và khoảng 59 ms sát hai lệnh vẽ skinned đầu. Một loạt mười lần thấy khựng đầu, chín lần sau tối đa 16,8 ms. Đo lại hai biến thể và tải lạnh trước tăng chi phí. Không dùng trung vị 59,88 để đóng. Người phụ trách renderer kiểm lại trước tăng chi phí và ở 11.0/11.5.
+
 ## 09.0 · VA-00 · 17/12/2026 · Lake-Dx7u5AwA
 
 - **VA00-01 · OPEN** · Iris Xe Chromium, [V2 ô 05](evidence/09.0/PERF.md), F01/F06/F13. Khung >100 ms và cảnh báo bỏ bước tái hiện khi đứng yên. Không gộp với PB04-02 hoặc E08-01/02. Người phụ trách renderer kiểm tại V2 trước tăng tải vườn, đối chiếu lại ở 11.0/11.2, giữ riêng thời gian đầu và lặp, số bước bỏ và quyền điều khiển.

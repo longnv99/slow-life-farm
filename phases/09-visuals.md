@@ -2,7 +2,7 @@
 
 **Mục tiêu** — Đưa cả cảnh và chi tiết trong tầm tay tới chuẩn Semi-realistic Cozy Đà Lạt.
 
-**Phụ thuộc** — [08](08-environment.md) là gate trước, hiện PARTIAL. [D87](../docs/DECISIONS.md) chỉ cho phép triển khai [09.0](09.0-audit.md) sau khi hoàn tất phiên tài liệu. Ghi mốc tích lũy trước 09.0. Dừng sau VA-00 để xét lại. Chưa mở 09.0A hay các bước sau. Giữ E08-01/02 và nghĩa vụ 06A–08.
+**Phụ thuộc** — [08](08-environment.md) là gate trước, hiện PARTIAL. [D87](../docs/DECISIONS.md) chỉ cho phép triển khai [09.0](09.0-audit.md) sau khi hoàn tất phiên tài liệu. Base toàn 09 `aca5bf1`. Sau khi chủ dự án duyệt VA-00, [D88](../docs/DECISIONS.md) mở riêng 09.0A. Dừng trước 09.1. Giữ E08-01/02 và nghĩa vụ 06A–08.
 
 ## Phạm vi và cách thực hiện
 

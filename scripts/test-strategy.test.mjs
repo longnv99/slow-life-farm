@@ -21,6 +21,15 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('VA-00A covers the renderer, LOD, animal shadows and shared resources', () => {
+  for (const file of ['Lake.tsx','graphics.ts','animalBatch.ts','garden.ts','chickens.ts','livestock.ts','breeze.ts','batch.ts','lighting.ts','terrain.ts']) {
+    const p = plan(['src/render/'+file], { task: 'sub-phase' })
+    assert.equal(p.tier, 'T2')
+    checkUnits(p, [...core, 'graphics'])
+    includes(p, 'loading')
+  }
+})
+
 test('08D audio follows listener, weather, mixer, settings and shelter', () => {
   for (const path of ['audio/farm.ts','audio/mixer.ts','audio/soundscape.ts','world/shelter.ts',
     'world/surroundings.ts','core/environment.ts','persistence/settings.ts','ui/App.tsx','render/Lake.tsx']) {

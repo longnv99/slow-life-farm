@@ -13,12 +13,12 @@ import { bodies, generator, paths, trail, land, radius } from '../world/layout'
 import { paving } from '../world/ground'
 import type { Surroundings } from '../world/surroundings'
 
-export function terrain(air: Surroundings) {
+export function terrain(air: Surroundings, size: number) {
   const random = generator(613)
   const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 2048
+  canvas.width = canvas.height = size
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!
-  ctx.scale(10.24, 10.24)
+  ctx.scale(size / 200, size / 200)
   ctx.translate(100, 100)
   ctx.fillStyle = '#818d48'
   ctx.fillRect(-100, -100, 200, 200)

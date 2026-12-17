@@ -270,3 +270,13 @@ Chỉ kiểm kê, lập chuẩn, đối chứng và xin duyệt VA-00. Dừng sa
 #### Biên bản thực hiện D87 · 17/12/2026 · Chờ chủ dự án
 
 Chốt base toàn 09 `aca5bf1`, [fixture, tick và bộ ảnh VA-00](evidence/09.0/README.md) làm mốc kỹ thuật đề nghị duyệt. [Kiểm kê](evidence/09.0/ASSETS.md) đề nghị thử thay mesh tay chung, giữ điểm nắm và chuyển động. Chọn đường 09.3A sau 09.3 theo D86, chưa quyết định chi phí. Development Acceptance chỉ tới kiểm toán 09.0 PARTIAL. Chưa có quyết định mở bước mới. Release Acceptance không đổi.
+
+### D88 · Duyệt VA-00 và giao riêng 09.0A · 17/12/2026
+
+Chủ dự án duyệt [V1–V6](evidence/09.0/review.html) và [ba hướng A, B, C](evidence/09.0/ASSETS.md) tại `b5c195a`. Đồng ý hướng thử mesh tay chung, giữ solver và anchor. Chốt phạm vi 09.3A sau 09.3 trước 09.4 khi được giao. VA-00 PASS trong phạm vi kiểm toán có [sai số, 24 cặp hash, fixture và kiểm tra tải](evidence/09.0/README.md), kiểm kê nguồn và [chi phí](evidence/09.0/PERF.md). Bảo toàn hồ sơ lúc chưa duyệt. Không duyệt art cuối hoặc đóng VA00-01/02.
+
+**Development Acceptance** · Theo D85, chủ dự án mở riêng [09.0A](../phases/09.0A-graphics.md) trên 08 PARTIAL. Base bước `b5c195a`, toàn 09 `aca5bf1`, phiên `va00a-xe1217`. Điều tra VA00-01 trước tăng tải V2. Giữ P01–12, F01–14, A01–14, C01–14, H01–16, W01–13 theo tác động hình và input, SAVE, FISH và farm clock. Rủi ro mất cue, reset, culling sai, khựng và tăng draw. Chặn phần phụ thuộc khi có lỗi nghiêm trọng. Dừng xét lại sau VA-00A, không mở 09.1, không commit, push hoặc deploy.
+
+**Release Acceptance** · Chưa đạt. Giữ 06A–08 PARTIAL, PA02-01 FAIL, E08-01/02, mọi issue, ngưỡng và gate cũ. Android/iOS thật UNVERIFIED tới 11 hoặc trước release, vẫn cần duyệt hình, playtest, stress và soak.
+
+**Kết quả D88** · [VA-00A PARTIAL](evidence/09.0A/README.md). Mức khóa lúc mở theo URL để giữ một renderer và không thay trạng thái chơi giữa thao tác. Medium làm mốc, Low khi bộ nhớ báo ≤4 GiB hoặc chọn rõ. Tách nguồn ngẫu nhiên câu sau khi tái hiện lệch kết quả giữa các mức. Layer gương xa chỉ cho Low, giữ đủ đàn và cảnh chính. Chưa duyệt Auto hay UI. Hồi quy chức năng qua nhưng P2 hiên còn khựng lặp lúc lia, tải và High chưa đạt kết luận nghiệm thu. Dừng ở 09.0A. Chờ quyết định tiếp theo của chủ dự án.

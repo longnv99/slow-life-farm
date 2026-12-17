@@ -1,9 +1,16 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 17/12/2026
 
-**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PARTIAL, dừng sau kiểm toán. 09.0A–12 chưa triển khai.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. Dừng trước 09.1.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
 
-### Điểm dừng sau 09.0 · 17/12/2026
+### Sau 09.0A · 17/12/2026
+
+- [D88](docs/DECISIONS.md) xác nhận chủ dự án duyệt VA-00 tại `b5c195a`. Giữ mốc toàn 09 `aca5bf1`. [VA-00A](docs/evidence/09.0A/README.md) trên Lake-C0lo_B-5 chưa commit. [So ảnh](docs/evidence/09.0A/review.html) và [cách chạy](docs/RENDERING.md). Thêm `?env=V2&quality=medium`, thay mức bằng low hoặc high khi mở. Không có chuyển nóng hay Auto hoàn chỉnh.
+- Cùng fixture và seed, các mức khớp pose, tick, hash farm, loài cá, lúc cắn và giật. V2 đỉnh 146 → 51 draw, đàn ăn 222 → 36, lia qua đàn Low/Medium 118/209. Đã kiểm vòng đời, tải, ảnh và pass. 384 unit, 46 kiểm tra chiến lược và 105 ca Chromium qua sau sửa cách lấy mẫu W13. [P2](docs/evidence/09.0A/performance.json) còn khựng hiên, bến và [rủi ro tải](docs/KNOWN_ISSUES.md).
+- **Development Acceptance** · PARTIAL. Quyền D88 hết tại đây. Chờ chủ dự án xét VA-00A và giao riêng. Chưa mở 09.1. Chủ dự án đồng ý hướng thử mesh tay chung giữ solver và anchor. Chốt phạm vi 09.3A sau 09.3.
+- **Release Acceptance** · Chưa đạt. Giữ FAIL và UNVERIFIED của các bước trước, gồm PA02-01, E08-01/02 và thiết bị Android/iOS thật. Chưa có duyệt art cuối, playtest đầy đủ, stress hoặc soak. Không commit, push, deploy.
+
+### Lịch sử sau 09.0 · 17/12/2026
 
 - Nhận main sạch, HEAD và base tích lũy toàn 09 `aca5bf1`, phiên `va00-1217-xe`. [D87](docs/DECISIONS.md) chỉ giao kiểm toán. [VA-00 PARTIAL](docs/evidence/09.0/README.md) trên Lake-Dx7u5AwA. Không đổi runtime, asset, schema hay dependency. Không commit, push hoặc deploy.
 - **Đã làm** · [Sáu góc](docs/evidence/09.0/review.html), [fixture](docs/evidence/09.0/farm.json), [log và PNG](docs/evidence/09.0/images.json), [clip](docs/evidence/09.0/route.webm), [kiểm kê](docs/evidence/09.0/ASSETS.md). Hai lượt trên mỗi viewport, cùng pose và 24/24 cặp hash HUD. Bản 844×390 là giả lập.
@@ -204,7 +211,7 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 | [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A, ngoại lệ PB-01–04, PB-05A, PB-05B và PB-06 theo D67 và D69 | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
 | [07 · Homestead & Daily Life](phases/07-homestead.md) | D79 trên 06A/06B PARTIAL | Nội thất dùng được, bếp, trang trí, sổ | LIFE-03–06, lối đi, SAVE-01–05, FISH-01–05 |
 | [08 · Weather, Time & Audio](phases/08-environment.md) | 07 PARTIAL, D84 đã mở tới tích hợp 08 | Một nguồn môi trường cho hình, âm và gameplay | ENV-01–07, UX-05, hồi quy chung |
-| [09 · Visual Overhaul & Immersion](phases/09-visuals.md) | 08 PARTIAL, D87 riêng 09.0 | Hình nhất quán từ cảnh xa đến tay người chơi | VA-00–09, VA-00A, VA-03A, UX-04 và UX-07, đủ quyền, hết placeholder, hồi quy qua |
+| [09 · Visual Overhaul & Immersion](phases/09-visuals.md) | 08 PARTIAL, D87 riêng 09.0 và D88 riêng 09.0A | Hình nhất quán từ cảnh xa đến tay người chơi | VA-00–09, VA-00A, VA-03A, UX-04 và UX-07, đủ quyền, hết placeholder, hồi quy qua |
 | [10 · UI/UX Overhaul](phases/10-ux.md) | 09 | Luồng dễ đọc, thao tác được trên hai loại input | UI-00–05, UX-01–03 và UX-06, SAVE-01–05 |
 | [11 · Performance Optimization & QA](phases/11-qa.md) | 10 | Đo, tối ưu và thử ứng viên phát hành | PF-00–05, AN-05, QA-01–05 và mọi AC lõi |
 | [12 · Release & Deployment](phases/12-release.md) | 11 | Đóng gói, preview, hướng dẫn và phát hành khi có quyền | REL-01–04, không còn blocker nghiêm trọng |
@@ -265,7 +272,7 @@ PB-01–04, PB-05A, PB-05B và PB-06 đã triển khai. D69 mở riêng tới PB
 | Bước và mục tiêu | Sau | Phạm vi | Điều kiện nghiệm thu chính |
 |---|---|---|---|
 | [09.0 · Visual Audit & Art Direction](phases/09.0-audit.md) | 08 PARTIAL, D87 | Sáu góc V1–V6, ba cụm chuẩn, bảng màu và tỷ lệ. | **VA-00** · Đủ 6 góc tái lập trong dung sai, bảng quyết định có nguồn và chi phí, hướng mẫu được duyệt. |
-| [09.0A · Graphics Foundation & Multi-device Support](phases/09.0A-graphics.md) | 09.0 + quyết định mới | Nền ba mức, input, reset, gương, tải và tài nguyên. | **VA-00A** · Cấu hình lặp được, bảo toàn gameplay, kiểm chi phí từng pass, gương khi khuất và khi quay lại. |
+| [09.0A · Graphics Foundation & Multi-device Support](phases/09.0A-graphics.md) | 09.0 + D88 | Nền ba mức, input, reset, gương, tải và tài nguyên. | **VA-00A** · Cấu hình lặp được, bảo toàn gameplay, kiểm chi phí từng pass, gương khi khuất và khi quay lại. |
 | [09.1 · Terrain & Landscape](phases/09.1-terrain.md) | 09.0A | Đường đất, lớp đất/đá, bờ và chuyển tiếp sân–vườn. | **VA-01** · Đi đủ hai chiều và mọi nhánh không xuyên/rơi, bờ khớp cung 3–25 m, V1/V2/V4 không hở nền. |
 | [09.2 · Vegetation & Nature](phases/09.2-vegetation.md) | 09.1 | Thông, cỏ, cẩm tú cầu, bụi, lá và gió. | **VA-02** · Đi qua cụm hai chiều không thấy vật thể bật đột ngột khi đổi LOD, gốc không trôi, tiếp xúc hồi phục, V1/V3 còn rõ tuyến. |
 | [09.3 · Architecture & Interior](phases/09.3-architecture.md) | 09.2 | Nhà, hiên, kho, chuồng, kính, gỗ bến, nội thất và dụng cụ. | **VA-03** · Đi mọi lối, mở hết hành trình, 12 vật không xuyên nhau hoặc chặn lối, V3/V5/V6 không hở khe bất thường. |
@@ -376,7 +383,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 
 ## 15. Thứ tự đề xuất và cách soạn prompt tiếp theo
 
-> Chỉ thực hiện 09.0 theo D87. Đọc AGENTS, PROGRESS, PROJECT_HANDOVER và phases/09.0-audit.md. Ghi base, khóa V1–V6, kiểm kê và lập số nền Iris Xe, đánh giá 09.3A, xin duyệt ba cụm mẫu. Tuân thủ D71/D75/D80 và D85–D87. Báo VA-00, phần chưa xác minh và dừng trước 09.0A. Không commit, push hoặc deploy.
+> Sau VA-00A đọc D88, PROGRESS và báo cáo 09.0A. Rà soát các ngưỡng, nguyên nhân khựng, rủi ro trên máy yếu và quyết định mới nhất. Chỉ làm bước được giao. Không tự mở 09.1 hoặc 09.3A.
 
 **Nghĩa vụ còn mở khi có điều kiện hoặc đụng phần liên quan**
 
@@ -405,7 +412,7 @@ Sau mỗi phần triển khai, cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, A
 | Thời điểm | Quyết định cần có | Đề xuất để cân nhắc |
 |---|---|---|
 | Trước khi chốt chỉ tiêu | Thiết bị desktop, Android, iOS tham chiếu, mức đồ họa cần hỗ trợ và người tham gia playtest | Xác nhận máy, browser, màn hình và input thật. Iris Xe là máy phát triển chính. Xác nhận riêng các thiết bị phát hành. |
-| Sau VA-00 | Xét lại Development Acceptance trước 09.0A | Kiểm hướng mẫu, chi phí, dự kiến nhánh tay và rủi ro E08-01/02. Không tự chuyển bước. |
+| Sau VA-00A | Xét lại Development Acceptance trước 09.1 | Xem ngân sách, các issue mở và điều kiện kiểm lại trước khi tăng tải. Không tự chuyển bước. |
 | 09.0 và 09.9 | Duyệt hướng mỹ thuật mẫu, sau đó duyệt sáu góc ảnh thực | So ảnh, giá trị sử dụng, hiệu năng và quyền từng asset. Chỉ cân nhắc mua ngoài khi có nhu cầu và phê duyệt chi phí riêng. |
 | Trước khi đóng 11–12 | Cân bằng dựa trên playtest, mức hỗ trợ thiết bị và giới hạn chấp nhận được | Giữ Ultra tùy chọn. Liệt kê rõ ngoại lệ còn lại và ảnh hưởng trước khi xin duyệt release. |
 | Khi cần chia sẻ hoặc phát hành | Quyền tạo commit, push, dịch vụ trả phí hoặc deploy Vercel | Tách từng quyền theo nhiệm vụ. Tài liệu và các prompt mẫu không cấp các quyền này. |

@@ -20,13 +20,22 @@
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. Chỉ kiểm toán 09.0. Chưa mở 09.0A hoặc các bước sau. |
-| [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | PARTIAL | 17/12/2026 · [VA-00](evidence/09.0/README.md) · [Sáu góc](evidence/09.0/review.html) · Chờ chủ dự án duyệt. |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D88](DECISIONS.md) chỉ tới 09.0A. |
+| [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | DONE | [VA-00](evidence/09.0/README.md) PASS sau khi chủ dự án duyệt [sáu góc](evidence/09.0/review.html) và ba hướng mẫu tại `b5c195a` theo D88. |
+| [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 · Dừng trước 09.1. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 09.0A · 17/12/2026 · VA-00A PARTIAL
+
+- Nhận main sạch `b5c195a`, base toàn 09 `aca5bf1`. Chủ dự án duyệt VA-00, V1–6 và A/B/C. D88 chỉ giao 09.0A. [Báo cáo, nguồn PASS, lệnh và thời gian](evidence/09.0A/README.md) · [So ảnh](evidence/09.0A/review.html) · [Vấn đề mở](KNOWN_ISSUES.md).
+- Lake-C0lo_B-5 chưa commit. Ba mức [khóa qua URL](RENDERING.md), LOD có vùng chuyển, phân vùng cỏ, bounds gió, skin theo khớp đàn, bóng tiếp xúc instanced, culling gương, quản lý tài nguyên và warm-up. Cách ly RNG câu với renderer sau khi tái hiện lệch loài và thời gian chờ. Không đổi save, asset ngoài, chi phí hay dependency.
+- `va00a-xe1217` T2 Extended/P2, Chromium Iris Xe 1366×768 DPR 1, một worker. 46 selector, 384 unit và 105 browser qua. W13 lần đầu trượt, sửa đo bước chân, D lần hai dùng lại 94 ca và chạy 11. Save, câu và farm clock trong phạm vi. `run-nudc5B` vẫn review-open. V2 P2 max 216,6 → 50 ms, đỉnh 146 → 51 draw. Đàn ăn 222 → 36, khi lia Low/Medium 118/209. Kính mưa không còn >100 ms trong mẫu, bến mưa còn bốn khoảng, hiên ba lượt khựng. Tải lạnh và High còn phải kiểm.
+- **Development Acceptance** · Đã triển khai và kiểm phần được giao. VA-00A PARTIAL, chưa đạt điều kiện đi tiếp. Dừng trước 09.1. Không tự giao 09.3A. Chốt phạm vi thử tay chung sau 09.3, giữ solver và anchor.
+- **Release Acceptance** · Chưa đạt. Giữ 06A–08 PARTIAL, PA02-01 FAIL, VA00-01/02, VA00A-01–03, E08-01/02 và issue cũ. Máy Android/iOS thật UNVERIFIED, thiếu nghe/rung thật, playtest, phê duyệt art cuối, kiểm chi phí và ổn định dài. Không commit, push hoặc deploy.
 
 ## 09.0 · 17/12/2026 · Dừng ở VA-00
 

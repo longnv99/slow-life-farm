@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VA-00A · Đối chiếu góc chuẩn</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3e8;color:#213d33;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1430px;margin:auto;padding:1.25rem}
+header,nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem}
+header{justify-content:space-between}
+h1{font:normal clamp(1.6rem,4vw,2.6rem)/1.15 Georgia,serif;margin:.65rem 0}
+nav{padding:1rem 0;border-top:1px solid #ccc4b2;margin-top:1rem}
+button,select,a{font:inherit;color:inherit}
+button,select{border:1px solid #6d8574;border-radius:6px;min-height:44px;background:transparent;padding:.4em .85em;cursor:pointer}
+button[aria-pressed=true]{background:#244f40;color:white}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #b15428;outline-offset:2px}
+figure{margin:.5rem 0} img{display:block;width:100%;max-width:1366px;height:auto;margin:auto;background:#e6e0d0}
+figcaption{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;margin-top:.65rem}
+p{max-width:85ch}
+</style>
+<main>
+<header><div>Slow Life Farm · 09.0A<h1>Đối chiếu góc chuẩn</h1></div><a href="README.md">Hồ sơ VA-00A</a></header>
+<nav aria-label="Đối chiếu">
+<label>Góc <select id="view">
+<option value="2">V2 · Luống dâu</option>
+<option value="3">V3 · Máng và Bơ</option>
+<option value="4">V4 · Phao và dây</option>
+</select></label>
+<section aria-label="Mức đồ họa">
+<button data-level="base">Trước</button><button data-level="low">Low</button>
+<button data-level="medium" aria-pressed="true">Medium</button><button data-level="high">High</button>
+</section>
+</nav>
+<figure><img id="picture" width="1366" height="768" alt="">
+<figcaption><span aria-live="polite" id="caption"></span><a id="original">Mở PNG gốc</a></figcaption></figure>
+<p id="note"></p>
+<p><a href="medium-V3-back.png">V3 quay về hồ</a> · <a href="low-touch-V2.png">844×390 V2</a> · <a href="low-touch-V4.png">844×390 V4</a> · <a href="route.webm">Clip qua vùng chuyển LOD</a></p>
+</main>
+<script>
+const view=document.getElementById('view'), picture=document.getElementById('picture')
+const notes={
+  2:'Tick 750 · So quả chín, đất sáng và tối hai bên, ngón tay và cán bình. Kiểm vùng bóng ở mép luống.',
+  3:'Tick 1565 · So bóng sát chân, tư thế mổ và thóc trong máng. Còn một phần mỏ bị khuất.',
+  4:'Tick 653 · So phao ở 20 m, dây và rìa phản chiếu. Chú ý đường dây giữa gợn sáng khi thu nhỏ.'
+}
+let level='medium'
+function show(){
+  const id=view.value
+  const file=level==='base'?'../09.0/V'+id+'-a-hud-before.png':level+'-V'+id+'.png'
+  const caption=view.selectedOptions[0].textContent+' · '+(level==='base'?'VA-00':level)+' · 1366×768'
+  picture.src=file
+  picture.alt=caption
+  document.getElementById('caption').textContent=caption
+  document.getElementById('original').href=file
+  document.getElementById('note').textContent=notes[id]
+  for(const button of document.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.level===level))
+}
+view.onchange=show
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{level=button.dataset.level;show()}
+show()
+</script>
+</html>

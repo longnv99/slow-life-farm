@@ -41,7 +41,12 @@ function ridges() {
   return geo
 }
 
-export function garden(maps: Maps) {
+// A one-metre band on each side prevents rapid toggling on a cell boundary.
+export function distantCrop(distance: number, range: number, wasFar?: boolean) {
+  return distance > range + (wasFar === undefined ? 0 : wasFar ? -1 : 1)
+}
+
+export function garden(maps: Maps, range: number) {
   const group = new Group()
   const { parts, entry, barns, valve } = extensions(maps)
   group.add(entry, ...barns, ...parts, valve)
@@ -81,6 +86,7 @@ export function garden(maps: Maps) {
   let last = ''
   let current: Farm | undefined
   let cell = ''
+  const distant = new Map<string, boolean>()
   const stems = new Map<string, { mesh: InstancedMesh; first: number; rest: Matrix4[] }>()
   const selected = new Object3D()
   function nearest(e: Effect | undefined, eye: Point) {
@@ -102,10 +108,10 @@ export function garden(maps: Maps) {
     const delay = e?.action === 'till' ? impact.till : e?.action === 'water' ? .66 :
       e?.action === 'pick' || e?.action === 'remove' ? impact.pick : .48
     const pending = session && e?.before && session.time-e.start < delay ? e : undefined
-    const cx = Math.round(eye.x / 4) * 4,
-      cz = Math.round(eye.z / 4) * 4
+    const cx = Math.round(eye.x), cz = Math.round(eye.z)
     const key = cx + ',' + cz
     if (farm === current && key === cell && pending === waiting) return false
+    const soilChanged = current?.plots !== farm.plots || pending !== waiting
     waiting = pending
     const moved = cell !== key
     cell = key
@@ -117,20 +123,35 @@ export function garden(maps: Maps) {
     parts.forEach((p, i) => (p.visible = farm.unlocks.outside >= balance.plots + balance.extension * (i + 1)))
     barns.forEach((p, i) => (p.visible = housed(farm, pens[i]!)))
     // A moisture tick changes soil color only. It must not redraw shadows and lake reflections.
-    let tilled = 0
-    for (const b of beds) {
-      const plot = plots[b.id]
-      if (!plot?.tilled) continue
-      bed.setColorAt(tilled++, seedling.setScalar(1.05 - 0.087 * Math.sqrt(plot.moisture)))
+    // Herd consumption can follow the farm pulse by a single tick. Avoid
+    // submitting an unchanged colour buffer a second time (also on movement).
+    if (soilChanged) {
+      let tilled = 0
+      for (const b of beds) {
+        const plot = plots[b.id]
+        if (!plot?.tilled) continue
+        bed.setColorAt(tilled++, seedling.setScalar(1.05 - 0.087 * Math.sqrt(plot.moisture)))
+      }
+      if (bed.instanceColor) bed.instanceColor.needsUpdate = true
     }
-    if (bed.instanceColor) bed.instanceColor.needsUpdate = true
     const signature =
       JSON.stringify(farm.unlocks) +
       Object.values(plots)
         .map((p) => [p.cropId, stage(p), p.fertilized].join('/'))
         .join(',')
     const changed = signature !== last
-    if (!changed && (!moved || !stems.size)) return false
+    let switched = false
+    if (moved || changed) for (const { id, x, z } of beds) {
+      if (!plots[id]?.cropId) {
+        distant.delete(id)
+        continue
+      }
+      const prior = distant.get(id)
+      const far = distantCrop(Math.hypot(x - cx, z - cz), range, prior)
+      if (prior !== far) switched = true
+      distant.set(id, far)
+    }
+    if (!changed && !switched) return false
     last = signature
     bed.count = pellets.count = 0
     stems.clear()
@@ -147,7 +168,7 @@ export function garden(maps: Maps) {
       bed.setMatrixAt(bed.count++, transform.matrix)
       const phase = stage(p)
       if (p.cropId && phase !== 'empty' && phase !== 'tilled') {
-        const mesh = batch(p.cropId, phase, Math.hypot(x - cx, z - cz) > 10)
+        const mesh = batch(p.cropId, phase, distant.get(body.id))
         const { rows, assets } = crops[p.cropId]
         const rest: Matrix4[] = []
         stems.set(body.id, { mesh, first: mesh.count, rest })
@@ -182,9 +203,10 @@ export function garden(maps: Maps) {
       if (m.visible) {
         m.instanceMatrix.needsUpdate = true
         m.computeBoundingSphere()
+        if (m !== bed && m !== pellets) m.boundingSphere!.radius += .2 // watering bend
       }
     }
-    return changed
+    return changed || switched
   }
 
   const drops = new InstancedMesh(

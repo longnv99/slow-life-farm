@@ -3,19 +3,22 @@ import {
   CylinderGeometry,
   Group,
   MathUtils,
-  Mesh,
+  DynamicDrawUsage,
+  InstancedMesh,
+  Matrix4,
   MeshBasicMaterial,
   PlaneGeometry,
   CanvasTexture,
   type Vector3,
 } from 'three'
+import { batchAnimal } from './animalBatch'
 import { Parts, joint } from './parts'
 import { BatchJoint, type Batch } from './batch'
 import { duck, livestock } from './livestock'
 import { Response } from './response'
 import { progress, stations, touchAt } from '../animals/gesture'
 import { paddocks, generator } from '../world/layout'
-import { pens, resident, species } from '../animals/config'
+import { pens, resident, residents, species } from '../animals/config'
 import { inNest } from '../animals/actions'
 import type { Agent } from '../animals/ai'
 import type { FarmSession } from '../farm/session'
@@ -27,7 +30,7 @@ const plumage = [
   ['#49434a', '#252833', '#c28a5d', '#16252a'],
 ] as const
 
-function chicken(group: Group, i: number, shadow: Mesh, response: Response) {
+function chicken(group: Group, i: number, shadow: Group, response: Response) {
   const [base, shade, collar, tip] = plumage[i % plumage.length]!
   const red = '#c82a26',
     gold = '#e5942c'
@@ -238,13 +241,16 @@ export function chickens(batch: Batch) {
   gradient.addColorStop(1, '#210e0400')
   ctx.fillStyle = gradient
   ctx.fillRect(0, 0, 64, 64)
-  const shadow = new Mesh(
+  // One translucent contact batch, using the original animated anchors.
+  const shadows = new InstancedMesh(
     new PlaneGeometry(0.76, 0.93),
     new MeshBasicMaterial({ map: new CanvasTexture(canvas), transparent: true, depthWrite: false }),
+    residents.length,
   )
-  shadow.rotation.x = -Math.PI / 2
-  shadow.position.y = 0.016
-  const actors = new Map<string, { root: Group; animate: ReturnType<typeof chicken>; response: Response }>()
+  shadows.instanceMatrix.setUsage(DynamicDrawUsage)
+  group.add(shadows)
+  const local = new Matrix4()
+  const actors = new Map<string, { root: Group; shadow: Group; animate: ReturnType<typeof chicken>; response: Response }>()
   const p = new Parts()
   const brooms = new Map<string, BatchJoint>()
   let moving: string | undefined
@@ -377,6 +383,7 @@ export function chickens(batch: Batch) {
     }
     // A failed purchase can revert the just-added animal before the next update.
     for (const [id, actor] of actors) if (!herd.animals.some((a) => a.id === id)) actor.root.visible = false
+    shadows.count = 0
     for (const [i, a] of session.agents.entries()) {
       const x = a.x - eye.x,
         z = a.z - eye.z,
@@ -386,14 +393,18 @@ export function chickens(batch: Batch) {
       let actor = actors.get(r.id)
       if (!actor) {
         const root = joint(group)
+        const shadow = new Group()
+        shadow.rotation.x = -Math.PI / 2
+        shadow.position.y = .016
         const response = new Response()
         const animate =
           r.species === 'chicken'
-            ? chicken(root, r.slot, shadow.clone(), response)
+            ? chicken(root, r.slot, shadow, response)
             : r.species === 'duck'
-              ? duck(root, r, shadow.clone(), response)
-              : livestock(root, r, shadow.clone(), response)
-        actor = { root, animate, response }
+              ? duck(root, r, shadow, response)
+              : livestock(root, r, shadow, response)
+        batchAnimal(shadow.parent!)
+        actor = { root, shadow, animate, response }
         actors.set(r.id, actor)
       }
       actor.root.visible = d < 39
@@ -414,6 +425,15 @@ export function chickens(batch: Batch) {
         volume,
         pan,
       )
+      const anchor = actor.shadow
+      anchor.parent!.updateMatrix()
+      anchor.updateMatrix()
+      shadows.setMatrixAt(shadows.count++, local.multiplyMatrices(anchor.parent!.matrix, anchor.matrix))
+    }
+    shadows.visible = shadows.count > 0
+    if (shadows.visible) {
+      shadows.instanceMatrix.needsUpdate = true
+      shadows.computeBoundingSphere()
     }
   }
   function anchor(id: string, head: boolean) {

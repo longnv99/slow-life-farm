@@ -1,0 +1,181 @@
+import { describe, expect, it, vi } from 'vitest'
+import {
+  BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene,
+  Texture, Vector3, WebGLRenderTarget, type WebGLRenderer,
+} from 'three'
+import { createFarm } from '../../src/farm/farm'
+import { distantCrop, garden } from '../../src/render/garden'
+import { disposeScene, graphics, Reflection } from '../../src/render/graphics'
+import { batchAnimal } from '../../src/render/animalBatch'
+import { joint, Parts } from '../../src/render/parts'
+import { Batch } from '../../src/render/batch'
+import { breeze } from '../../src/render/breeze'
+
+// Only exclude the sign canvases and buildings. Use real crop buffers.
+vi.mock('../../src/render/structures', () => ({
+  extensions: () => ({ parts: [], barns: [], entry: new Group(), valve: new Group() }),
+}))
+
+describe('VA-00A', () => {
+  it('does not upload soil again on a herd change immediately after a farm tick', () => {
+    const map = new CanvasTexture()
+    const beds = garden({ pine: map, soil: map, wood: map }, 10)
+    const eye = { x: 17, z: -4 }
+    const farm = createFarm()
+    const plot = farm.plots['plot-5']!
+    plot.tilled = true
+    beds.sync(farm, eye)
+    const bed = beds.group.children.find(o => o instanceof InstancedMesh && o.instanceColor) as InstancedMesh
+    const colors = bed.instanceColor!
+    const version = colors.version
+    const next = { ...farm, plots: { ...farm.plots, 'plot-5': { ...plot, moisture: 60 } } }
+    expect(beds.sync(next, eye)).toBe(false)
+    expect(colors.version).toBe(version + 1)
+    expect(beds.sync({ ...next, herd: { ...next.herd, food: 2 } }, eye)).toBe(false)
+    expect(colors.version).toBe(version + 1)
+    disposeScene(beds.group)
+  })
+
+  it('locks explicit levels even on a low memory device', () => {
+    expect(graphics('?quality=Low')).toMatchObject({ shadow: 512, dpr: 1, width: 384 })
+    expect(graphics('?quality=medium', 2)).toMatchObject({ shadow: 1024, dpr: 1.5, width: 768 })
+    expect(graphics('?quality=high', 2)).toMatchObject({ shadow: 2048, dpr: 2, width: 960 })
+    expect(graphics('?quality=unknown').level).toBe('medium')
+    expect(graphics('', 4).level).toBe('low')
+  })
+
+  it.each([8, 10, 12])('retains crop detail through both sides of the %im boundary', range => {
+    let far = distantCrop(2.5, range)
+    expect(far).toBe(false)
+    for (const dx of [0, .5, -.5, 1]) {
+      far = distantCrop(range + dx, range, far)
+      expect(far).toBe(false)
+    }
+    far = distantCrop(range + 1.1, range, far)
+    expect(far).toBe(true)
+    expect(distantCrop(range - .5, range, far)).toBe(true)
+    expect(distantCrop(range - 1, range, far)).toBe(false)
+  })
+
+  it('culls distant grass separately without losing wind displacement or shared buffers', () => {
+    const map = new CanvasTexture()
+    const batch = new Batch({ pine: map, soil: map, wood: map })
+    for (const x of [-36, -35, 15]) batch.put('blade', '#ffffff', x, 0, 0, .1, .25, .1)
+    const world = batch.finish()
+    breeze(world)
+    const grass = world.children as InstancedMesh[]
+    expect(grass.map(m => m.count)).toEqual([2, 1])
+    expect(grass[0]!.geometry).toBe(grass[1]!.geometry)
+    expect(grass[0]!.material).toBe(grass[1]!.material)
+    expect(grass[1]!.boundingSphere!.radius).toBeGreaterThan(1)
+  })
+
+  it('skips only outside the lake, refreshes on return and changes to optics', () => {
+    const eye = new PerspectiveCamera(70, 16/9, .05, 420)
+    eye.position.set(0, 2, 0)
+    const pass = new Reflection(graphics(''))
+    const scene = new Scene()
+    const gl = { getRenderTarget: () => null, setRenderTarget: vi.fn(), render: vi.fn() } as unknown as WebGLRenderer
+    expect(pass.needsPass(eye, false)).toBe(true)
+    pass.draw(gl, scene, eye, [])
+    expect(pass.needsPass(eye, false)).toBe(false)
+    eye.rotation.y = Math.PI
+    expect(pass.needsPass(eye, false)).toBe(false)
+    expect(pass.needsPass(eye, true)).toBe(false)
+    eye.rotation.y = 0
+    expect(pass.needsPass(eye, false)).toBe(true)
+    pass.draw(gl, scene, eye, [])
+    eye.fov = 90
+    eye.updateProjectionMatrix()
+    expect(pass.needsPass(eye, true)).toBe(true)
+    pass.draw(gl, scene, eye, [])
+    eye.aspect = .5
+    eye.updateProjectionMatrix()
+    expect(pass.needsPass(eye, true)).toBe(true)
+    eye.rotation.y = Math.PI / 2
+    expect(pass.needsPass(eye, false)).toBe(true)
+  })
+
+  it('keeps a distant landscape layer only on Low reflections with a transition band', () => {
+    const eye = new PerspectiveCamera()
+    const gl = { getRenderTarget: () => null, setRenderTarget: vi.fn(), render: vi.fn() } as unknown as WebGLRenderer
+    for (const level of ['low', 'medium', 'high']) {
+      const pass = new Reflection(graphics('?quality=' + level))
+      const masks = [12, 15, 12, 9, 12].map(z => {
+        eye.position.z = z
+        pass.draw(gl, new Scene(), eye, [])
+        expect(eye.layers.mask).toBe(1)
+        return pass.camera.layers.mask
+      })
+      expect(masks).toEqual(level === 'low' ? [1, 2, 2, 1, 1] : [1, 1, 1, 1, 1])
+    }
+  })
+
+  it('clips the foreground only in the Low mirror and retains the dock and shore', () => {
+    const eye = new PerspectiveCamera(70, 16/9, .05, 420)
+    const pass = new Reflection(graphics('?quality=low'))
+    const gl = { getRenderTarget: () => null, setRenderTarget: vi.fn(), render: vi.fn() } as unknown as WebGLRenderer
+    eye.position.set(23.8, 2.13, 5.3)
+    eye.rotation.set(-.13, .5125, 0, 'YXZ')
+    pass.draw(gl, new Scene(), eye, [])
+    expect(pass.camera.near).toBeGreaterThan(20)
+    expect(pass.camera.near).toBeLessThan(21)
+    expect(eye.near).toBe(.05)
+    expect(pass.needsPass(eye, false)).toBe(false)
+    eye.position.set(0, 2.13, -18)
+    pass.draw(gl, new Scene(), eye, [])
+    expect(pass.camera.near).toBe(.05)
+  })
+
+  it('restores the previous target and visibility after a failed mirror pass', () => {
+    const pass = new Reflection(graphics(''))
+    const previous = new WebGLRenderTarget()
+    const hidden = new Group(), water = new Mesh()
+    hidden.visible = false
+    const restore = vi.fn()
+    const gl = { getRenderTarget: () => previous, setRenderTarget: restore, render() {
+      expect(water.visible).toBe(false)
+      throw Error('lost')
+    } } as unknown as WebGLRenderer
+    expect(() => pass.draw(gl, new Scene(), new PerspectiveCamera(), [hidden, water])).toThrow('lost')
+    expect(restore).toHaveBeenLastCalledWith(previous)
+    expect(hidden.visible).toBe(false)
+    expect(water.visible).toBe(true)
+    expect(pass.dirty).toBe(true)
+  })
+
+  it('batches the painted joints without moving the head or losing the bone texture cleanup', () => {
+    const root = new Group()
+    root.scale.setScalar(1.49)
+    root.position.set(-29, .48, 14)
+    const torso = joint(root, 0, .6, 0)
+    const p = new Parts()
+    p.oval('#895344', 0, 0, 0, .3, .2, .4)
+    const count = p.finish(torso).geometry.getAttribute('position').count
+    const head = joint(torso, 0, .3, .25)
+    p.oval('#fcfcfa', 0, .04, 0, .1, .2, .1)
+    const local = new Vector3().fromBufferAttribute(p.finish(head).geometry.getAttribute('position'), 0)
+    const skin = batchAnimal(root)
+    const dispose = vi.spyOn(skin.skeleton, 'dispose')
+    for (const angle of [0, .3, 1.5]) {
+      torso.rotation.x = angle
+      head.rotation.y = -angle
+      root.updateMatrixWorld(true)
+      const actual = skin.localToWorld(skin.getVertexPosition(count, new Vector3()))
+      expect(actual.distanceTo(head.localToWorld(local.clone()))).toBeLessThan(1e-5)
+      expect(skin.boundingSphere!.containsPoint(root.worldToLocal(actual))).toBe(true)
+    }
+    disposeScene(root)
+    expect(dispose).toHaveBeenCalledOnce()
+  })
+
+  it('retires each shared resource once with the owning scene', () => {
+    const map = new Texture()
+    const material = new MeshBasicMaterial({ map })
+    const geo = new BoxGeometry()
+    const mesh = new InstancedMesh(geo, material, 2)
+    const spies = [geo, material, map, mesh].map(obj => vi.spyOn(obj, 'dispose'))
+    disposeScene(new Group().add(mesh), new Group().add(new Mesh(geo, material)))
+    for (const spy of spies) expect(spy).toHaveBeenCalledTimes(1)
+  })
+})

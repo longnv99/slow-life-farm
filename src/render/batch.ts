@@ -219,7 +219,7 @@ export class Batch {
       bloom: [new IcosahedronGeometry(0.6), matte],
       blade: [new CylinderGeometry(0, 0.5, 1, 3, 1, true), matte],
     }
-    for (const [shape, items] of this.buckets) {
+    const add = (shape: Shape, items: Instance[]) => {
       const [geo, mat] = geometry[shape]
       const mesh = new InstancedMesh(geo, mat, items.length)
       mesh.name = shape
@@ -231,6 +231,24 @@ export class Batch {
       mesh.castShadow = !['pane', 'blade', 'bloom'].includes(shape)
       mesh.receiveShadow = shape !== 'pane' && shape !== 'pine'
       this.group.add(mesh)
+    }
+    for (const [shape, items] of this.buckets) {
+      if (shape !== 'blade') {
+        add(shape, items)
+        continue
+      }
+      // Split only the dense, static grass. Share one geometry and material.
+      const regions = new Map<number, Instance[]>()
+      for (const item of items) {
+        const m = item.matrix.elements
+        // Far bank, western pastures and the central farm. A fine grid
+        // costs more submissions than the small clumps it removes.
+        const key = m[14] < -16 ? 0 : m[12] < -13 ? 1 : 2
+        let region = regions.get(key)
+        if (!region) regions.set(key, region = [])
+        region.push(item)
+      }
+      for (const region of regions.values()) add(shape, region)
     }
     return this.group
   }

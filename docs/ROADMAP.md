@@ -22,7 +22,7 @@ Giữ mốc vertical slice sau 04 và alpha sau 06. Đây là phạm vi đã tri
 
 Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12**. Beta sau 10, ứng viên sau 11.5 và gate 11, release theo REL. Chỉ định hướng Vercel static.
 
-Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần độc lập được giao, có điểm dừng và mốc xét lại. Release Acceptance giữ nguyên mọi gate, thiết bị và ngưỡng. Chỉ hoãn phần cần máy thật tới 11 hoặc trước release, ghi UNVERIFIED theo [QA](QUALITY_ASSURANCE.md). **Quyền hiện tại chỉ tới 09.0** sau cập nhật tài liệu, xét lại sau VA-00.
+Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần độc lập được giao, có điểm dừng và mốc xét lại. Release Acceptance giữ nguyên mọi gate, thiết bị và ngưỡng. Chỉ hoãn phần cần máy thật tới 11 hoặc trước release, ghi UNVERIFIED theo [QA](QUALITY_ASSURANCE.md). **[D88](DECISIONS.md) chỉ mở 09.0A** sau khi chủ dự án duyệt VA-00 tại `b5c195a`. Dừng xét lại trước 09.1.
 
 | Phase | Sau | Công việc, lý do và nguy cơ làm lại | Độ khó · phiên dự kiến |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần đ
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | 06A, PB-01–04, PB-05A, PB-05B và PB-06 được mở khi 06A PARTIAL theo [D67, D69](DECISIONS.md) | Chốt chọn đích, cue, guard và proxy dùng chung trước khi nhân ra nhà. Lỗi lớn nhất là mất hoặc nhân giao dịch. | XL · 6–10 |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | 06A/06B PARTIAL, mở có điều kiện theo [D79](DECISIONS.md) | 07A sinh hoạt → 07B lưu và di trú → 07C nấu ăn → 07D trang trí, Creative và sổ. Base `6d02ffd`. [Kiểm tích hợp 07](evidence/integration-07/README.md) PARTIAL. Giữ gate 07. | L · 4–7 |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | 07 PARTIAL, mở đến [nghiệm thu tích hợp 08](evidence/integration-08/README.md) theo [D84](DECISIONS.md) | 08A hai đồng hồ và mock → 08B API và chế độ → 08C thời tiết và ánh sáng → 08D âm thanh không gian. Base `a67ba2e`. 08 PARTIAL. D87 chỉ mở 09.0. | L · 4–7 |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08, ngoại lệ D87 riêng 09.0 | Chốt mẫu, nền đồ họa, nâng từng nhóm và kiểm chi phí khi ghép. Thêm 09.0A và 09.3A có điều kiện. | XL · 11–18 hoặc 13–22 nếu tách tay |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08 PARTIAL, D87 cho 09.0, D88 cho 09.0A | Chốt mẫu, nền đồ họa, nâng từng nhóm và kiểm chi phí khi ghép. Thêm 09.0A và 09.3A có điều kiện. | XL · 11–18 hoặc 13–22 nếu tách tay |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | 09 | Kiểm độ đọc trên cảnh thật và mọi luồng. Trợ năng, phản hồi và input thiết yếu làm ngay từ 06A. | L · 6–10 |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | 10 | Profile lại toàn bộ nội dung trước tối ưu và preset. Giữ xác minh máy thật cho gate phát hành. | XL · 6–12 |
 | [12 · Release & Deployment](../phases/12-release.md) | 11 | Chốt dist, license, smoke, backup. Deployment cần phép riêng. | M · 1–2 |
@@ -46,7 +46,7 @@ Cột “Sau” là dependency mặc định. Phải kiểm build, [PROGRESS](PR
 | Phiên | Tên | Sau | AC | Kết quả cần có | Phiên dự kiến · quota |
 |---|---|---|---|---|---|
 | [09.0](../phases/09.0-audit.md) | Visual Audit & Art Direction | 08 PARTIAL, D87 | VA-00 | Chốt chuẩn trước khi thay thế tài nguyên. | 1–2 · Vừa |
-| [09.0A](../phases/09.0A-graphics.md) | Graphics Foundation & Multi-device Support | 09.0 + quyết định mới | VA-00A | Ba cấu hình thử, vòng đời, gương và chi phí từng pass. | 1–2 · Cao |
+| [09.0A](../phases/09.0A-graphics.md) | Graphics Foundation & Multi-device Support | 09.0 PASS + D88 | VA-00A | Ba cấu hình thử, vòng đời, gương và chi phí từng pass. | 1–2 · Cao |
 | [09.1](../phases/09.1-terrain.md) | Terrain & Landscape | 09.0A | VA-01 | Làm địa hình đọc được khi đi bộ và cúi sát đất. | 1 · Vừa |
 | [09.2](../phases/09.2-vegetation.md) | Vegetation & Nature | 09.1 | VA-02 | Tạo rừng thông và thảm cây có biến thiên, phản ứng tại chỗ. | 1–2 · Cao |
 | [09.3](../phases/09.3-architecture.md) | Architecture & Interior | 09.2 | VA-03 | Công trình có tỷ lệ, chất liệu và chi tiết sử dụng đáng tin. | 1–2 · Cao |

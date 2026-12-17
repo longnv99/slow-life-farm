@@ -1,5 +1,16 @@
 # Asset manifest
 
+## VA-00A · 17/12/2026 · `Lake-DXERN_uk`
+
+[D88](DECISIONS.md) ghi nhận chủ dự án duyệt V1–V6 và hướng A, B, C tại `b5c195a`. Thử mesh tay chung khi được giao, giữ solver và anchor, chốt nhánh sau 09.3. Chưa duyệt art cuối. [Hồ sơ 09.0A](evidence/09.0A/README.md) do dự án ghi ngoài dist, cùng fixture VA-00. Giữ nguồn, giấy phép, tỷ lệ và quyền cũ. Không nhập model, ảnh, font, âm thanh, decoder hay dependency mới.
+
+| Tài nguyên hiện có | Sở hữu và vòng đời trên [renderer](RENDERING.md) |
+|---|---|
+| Gỗ 1024×512, đất 512², thông 256×640, nền 1024² hoặc 2048², grain 512², biển và bóng tiếp xúc 64² của đàn | Canvas tạo cục bộ. Một bộ maps cho mỗi View, chia sẻ qua Batch, bờ và luống. Material giữ tham chiếu, dispose texture một lần khi cả View nghỉ. Canvas do GC thu sau khi hết tham chiếu. Không có ImageBitmap cần close. |
+| Geometry, vật liệu, chương trình và buffer | Các nhóm imperative cùng thời hạn. [disposeScene](../src/render/graphics.ts) duyệt nhóm kể cả nhánh ẩn, loại trùng theo danh tính, giải phóng từng InstancedMesh, geometry và material. Three quản lý tham chiếu chương trình. R3F giữ mesh khai báo, shader trời, nước và đèn. Dây Deck tự giải phóng tube. Không tạo cache toàn cục mới. |
+| LOD, instance và hoạt ảnh | Batch cây giới hạn bởi giống × giai đoạn × gần/xa, tái dùng khi đổi ô. Cỏ ba vùng, chung geometry và vật liệu. Một buffer bóng theo sức chứa residents, cập nhật bằng anchor của từng con. [Một SkinnedMesh mỗi con](../src/render/animalBatch.ts) ghép các phần cùng vật liệu sơn theo khớp. Mỗi đỉnh chỉ theo một xương. Gợn nước vịt giữ riêng. Các phần thô chỉ tạo lúc dựng, chưa upload. Scene giải phóng skeleton và bone texture khi hủy cùng buffer đã ghép. Mesh tay không đổi. |
+| Shadow và reflection | View sở hữu light.sun.shadow và Reflection.target riêng. Texture gương được shader nước mượn. Hủy target và shadow khi unmount. Không chuyển nóng hoặc khởi chạy tác vụ tải riêng theo mức. Trình duyệt quản lý module tải lười. Mất context yêu cầu reload. Kiểm dài hạn và VRAM còn thiếu. |
+
 ## VA-00 · 17/12/2026 · Kiểm kê trên aca5bf1
 
 [Bảng giữ, sửa, thay, nguồn và chi phí](evidence/09.0/ASSETS.md) · [Hash build và fixture](evidence/09.0/build.json) · [Manifest PNG](evidence/09.0/images.json) · [Clip](evidence/09.0/route.webm). Evidence 09.0 v1 do dự án ghi từ production, chỉ dùng QA, nằm ngoài dist. [Công thức tái hiện](evidence/09.0/replay.mjs). Không đổi asset runtime, dist hay dependency. Không lưu hoặc sử dụng ảnh tham chiếu làm tài nguyên game. Chưa duyệt hình, nguồn mới hoặc quyền phát hành riêng.

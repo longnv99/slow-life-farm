@@ -36,6 +36,10 @@ export function breeze(world: Group) {
   let leaves: MeshStandardMaterial | undefined
   for (const mesh of world.children) {
     if (!(mesh instanceof InstancedMesh) || !['bush','blade','bloom','pine'].includes(mesh.name)) continue
+    // Frustum tests run before vertex displacement. Include gusts (1.4 max),
+    // brush and trail deflection, and the vertical squash near the player.
+    mesh.computeBoundingSphere()
+    mesh.boundingSphere!.radius += 1
     const pine = mesh.name === 'pine'
     const material: MeshStandardMaterial = pine ? mesh.material : (leaves ??= mesh.material.clone())
     mesh.material = material

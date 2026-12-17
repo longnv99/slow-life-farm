@@ -55,7 +55,12 @@ test('08D UX-05 W13 unlock, mute, isolate ambience and footsteps, repeat and bac
   await expect.poll(async () => (await read()).state).toBe('running')
   await expect.poll(async () => (await read()).peak).toBeLessThan(.00001)
   await page.keyboard.down('s')
-  try { await audible() } finally { await page.keyboard.up('s') }
+  try {
+    // A footfall lasts only 125–320 ms. Poll the master on every frame
+    // while walking so increasing poll intervals cannot miss every step.
+    await page.waitForFunction(() => (window as unknown as Meter).readMix().peak > .0005,
+      undefined, { polling: 'raf', timeout: 10_000 })
+  } finally { await page.keyboard.up('s') }
   await esc()
   await suspended()
   await slider('Hiệu ứng').press('Home')

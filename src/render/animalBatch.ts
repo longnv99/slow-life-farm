@@ -1,0 +1,38 @@
+import {
+  Bone, Matrix4, Mesh, MeshStandardMaterial, Skeleton, SkinnedMesh, Sphere, BufferAttribute,
+  Vector3, type Object3D,
+} from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+
+// Parts are painted in joint-local coordinates. Keep the animated groups
+// (also used for hand contacts) and bind each vertex to exactly one joint.
+export function batchAnimal(root: Object3D) {
+  const parts: Mesh[] = []
+  root.traverse(child => {
+    if (child instanceof Mesh && child.material instanceof MeshStandardMaterial) parts.push(child)
+  })
+  const bones = parts.map((part, index) => {
+    const bone = new Bone()
+    part.parent!.add(bone)
+    const geometry = part.geometry
+    const size = geometry.getAttribute('position').count * 4
+    const indices = new Uint8Array(size), weights = new Uint8Array(size)
+    for (let i = 0; i < size; i += 4) {
+      indices[i] = index
+      weights[i] = 255
+    }
+    geometry.setAttribute('skinIndex', new BufferAttribute(indices, 4))
+    geometry.setAttribute('skinWeight', new BufferAttribute(weights, 4, true))
+    return bone
+  })
+  const geometry = mergeGeometries(parts.map(part => part.geometry))
+  const skin = new SkinnedMesh(geometry, parts[0]!.material)
+  // The original parts are private to this actor and have never been uploaded.
+  for (const part of parts) part.removeFromParent()
+  skin.bind(new Skeleton(bones, bones.map(() => new Matrix4())), new Matrix4())
+  // Enclose extended legs, head and tail in actor space. Root handles cow scale.
+  skin.boundingSphere = new Sphere(new Vector3(0, .5, 0), 1.6)
+  skin.receiveShadow = true
+  root.add(skin)
+  return skin
+}

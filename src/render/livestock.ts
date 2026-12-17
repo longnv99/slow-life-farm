@@ -29,7 +29,7 @@ function eyes(p: Parts, head: Group, width: number, y: number, z: number, r: num
   return g
 }
 
-export function duck(group: Group, r: Resident, shadow: Mesh, response: Response): Animate {
+export function duck(group: Group, r: Resident, shadow: Group, response: Response): Animate {
   const root = joint(group),
     torso = joint(root),
     neck = joint(torso, 0, 0.038, 0.146),
@@ -135,7 +135,7 @@ export function duck(group: Group, r: Resident, shadow: Mesh, response: Response
   }
 }
 
-export function livestock(group: Group, r: Resident, shadow: Mesh, response: Response): Animate {
+export function livestock(group: Group, r: Resident, shadow: Group, response: Response): Animate {
   const cow = r.species === 'cow',
     wool = r.species === 'sheep',
     goat = r.species === 'goat'
