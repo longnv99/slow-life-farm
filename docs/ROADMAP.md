@@ -22,7 +22,7 @@ Giữ mốc vertical slice sau 04 và alpha sau 06. Đây là phạm vi đã tri
 
 Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12**. Beta sau 10, ứng viên sau 11.5 và gate 11, release theo REL. Chỉ định hướng Vercel static.
 
-Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần độc lập được giao, có điểm dừng và mốc xét lại. Release Acceptance giữ nguyên mọi gate, thiết bị và ngưỡng. Chỉ hoãn phần cần máy thật tới 11 hoặc trước release, ghi UNVERIFIED theo [QA](QUALITY_ASSURANCE.md). **[D88](DECISIONS.md) chỉ mở 09.0A** sau khi chủ dự án duyệt VA-00 tại `b5c195a`. [D89](DECISIONS.md) chỉ bổ sung một lượt ổn định 09.0A từ `bff7a97`. [VA-00A PARTIAL](evidence/09.0A-stabilization/README.md). Dừng xét lại trước 09.1.
+Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần độc lập được giao, có điểm dừng và mốc xét lại. Release Acceptance giữ nguyên mọi gate, thiết bị và ngưỡng. Chỉ hoãn phần cần máy thật tới 11 hoặc trước release, ghi UNVERIFIED theo [QA](QUALITY_ASSURANCE.md). **[D88](DECISIONS.md) chỉ mở 09.0A** sau khi chủ dự án duyệt VA-00 tại `b5c195a`. [D89](DECISIONS.md) chỉ bổ sung một lượt ổn định 09.0A từ `bff7a97`. [VA-00A PARTIAL](evidence/09.0A-stabilization/README.md). [D90](DECISIONS.md) chỉ mở [mẫu 09.1A](evidence/09.1A/README.md), đã được chủ dự án duyệt hình theo [D92](DECISIONS.md). Chưa giao nhân rộng. D91 áp dụng quy tắc chọn bằng chứng cho mọi phase.
 
 | Phase | Sau | Công việc, lý do và nguy cơ làm lại | Độ khó · phiên dự kiến |
 |---|---|---|---|

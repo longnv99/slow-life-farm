@@ -12,11 +12,38 @@ import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
 import { Batch } from '../../src/render/batch'
 import { breeze } from '../../src/render/breeze'
+import { addStones, nearPier, stones } from '../../src/render/terrainDetail'
+import { bodies } from '../../src/world/layout'
 
 // Only exclude the sign canvases and buildings. Use real crop buffers.
 vi.mock('../../src/render/structures', () => ({
   extensions: () => ({ parts: [], barns: [], entry: new Group(), valve: new Group() }),
 }))
+
+describe('VA-01 terrain prototype', () => {
+  it('preserves the shoreline proxies and keeps decorative gravel out of the dock', () => {
+    const rocks = stones()
+    expect(stones()).toEqual(rocks)
+    const proxies = bodies.filter(b => b.kind === 'stone' && nearPier(b.x, b.z))
+    expect(proxies.length).toBeGreaterThan(0)
+    for (const {x,z,w,d,h} of proxies) {
+      expect(rocks.filter(r => r.x === x && r.z === z)).toEqual([{x,z,w,d,h,y:0}])
+    }
+    expect(rocks.every(r => r.z + r.w < -19 || r.z - r.w > -10.5 || Math.abs(r.x) - r.w*.65 > 1.32)).toBe(true)
+  })
+
+  it('appends finite aligned attributes and indexes only the new stone vertices', () => {
+    const xyz = [0,0,0], uv = [0,0], surface = [0,0,0], indices: number[] = []
+    addStones(stones(), xyz, uv, surface, indices)
+    const count = xyz.length / 3
+    expect(uv.length).toBe(count * 2)
+    expect(surface.length).toBe(count * 3)
+    expect([xyz, uv, surface].every(values => values.every(Number.isFinite))).toBe(true)
+    expect(indices.length).toBeGreaterThan(0)
+    expect(indices.length % 3).toBe(0)
+    expect(indices.every(i => i >= 1 && i < count)).toBe(true)
+  })
+})
 
 describe('VA-00A', () => {
   it('does not upload soil again on a herd change immediately after a farm tick', () => {

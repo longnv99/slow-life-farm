@@ -1,7 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 17/12/2026
 
-**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. Dừng trước 09.1.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. D90 chỉ cho 09.1A, dừng ở mẫu.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+
+### 09.1A · Đã duyệt mỹ thuật mẫu · 17/12/2026
+
+- [D90–D92](docs/DECISIONS.md) · từ 82705f6, bản mẫu Lake-Celrr1oB. [Duyệt mẫu](docs/evidence/09.1A/review.html) và [chi phí, lệnh, rủi ro](docs/evidence/09.1A/README.md). Chỉ thay chất liệu và đá trang trí hiên–bến, chuyển sân–vườn. T2 Extended qua 241 unit và 81 Chromium. Đi mưa vẫn khựng ở cùng ba đoạn, reload HUD tăng 8,7%. Bảy WebP mới. Áp dụng [quy tắc chọn ảnh](docs/VISUAL_QUALITY.md) cho mọi phiên sau.
+- **Development Acceptance** · [D92](docs/DECISIONS.md) ghi nhận chủ dự án đã duyệt hình. Chờ giao riêng trước khi tiếp tục. Không nhân rộng hoặc mở 09.2. **Release Acceptance** · VA-01 và VA-00A PARTIAL, giữ VA01A-01, mọi issue cũ, PA02-01 FAIL, máy thật và kiểm dài UNVERIFIED.
 
 ### Sau lượt ổn định 09.0A · 17/12/2026
 

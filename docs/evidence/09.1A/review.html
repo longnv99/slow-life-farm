@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đường ra bến · Slow Life Farm · 09.1A</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#233f35;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1430px;margin:auto;padding:24px 32px 42px}header,footer,.bar,.row,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}header{border-bottom:1px solid #c4cebf;padding-bottom:14px}
+small,.tag{font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}h1{font:normal clamp(29px,3.4vw,45px)/1.18 "Times New Roman",serif;margin:3px 0 0}
+a{color:#325e4c;text-underline-offset:4px}a:hover{color:#a34e31}p{margin:4px 0}.bar{margin:15px 0 12px}
+button,select,label{font:inherit;font-size:14px;color:inherit;cursor:pointer}
+button,select{border:1px solid #c0cbbc;border-radius:7px;padding:8px 12px;background:transparent}
+button:hover,select:hover{background:#e7eadf}button[aria-pressed=true]{background:#284c40;border-color:#284c40;color:white}
+input{accent-color:#315f48}label{display:inline-flex;align-items:center;gap:4px}select{max-width:100%}
+#stage{position:relative;border-radius:10px;overflow:hidden;background:#17362f;color:white;isolation:isolate}
+figure{margin:0;position:relative;min-width:0}#stage img{aspect-ratio:1366/768}#strip button{flex:0 0 auto;padding:8px 14px;min-width:0}#strip{padding:0 0 14px}img{display:block;width:100%}#new{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+#stage.split{display:grid;grid-template-columns:1fr 1fr;gap:2px}.split #new{position:relative;clip-path:none}
+.tag{position:absolute;top:14px;background:#142921db;padding:6px 12px;border-radius:5px;pointer-events:none}
+#old .tag{left:14px}#new .tag{right:14px;background:#fff9eaed;color:#253f33}
+#slider{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+#rule{position:absolute;top:0;bottom:0;left:var(--x);border-left:2px solid #fff8e5;pointer-events:none}
+#rule:after{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);content:'‹  ›';white-space:pre;background:#fff8e5;color:#284c40;border-radius:50%;box-shadow:0 2px 12px #182a2675;font:700 20px/40px Georgia;text-align:center;width:40px}
+#stage:focus-within #rule:after{outline:3px solid #cf845c}.split #rule,.split #slider,[hidden]{display:none!important}
+#strip{display:flex;gap:10px;flex-wrap:wrap;padding:3px 1px 10px;scrollbar-width:thin}
+
+#time{font-size:13px;font-variant-numeric:tabular-nums;color:#506659}#note{max-width:76ch}#scene{margin:0;font:normal 24px/1.4 "Times New Roman",serif}
+footer{border-top:1px solid #c4cebf;margin-top:16px;padding-top:12px;font-size:13px}
+.tools{display:flex;gap:5px}.row{gap:10px}.links{font-size:14px}
+@media(max-width:760px){main{padding:15px 12px}.bar{gap:8px}#stage.split{grid-template-columns:1fr}button,select{padding:9px 8px}.tag{font-size:9px;top:7px}#strip button{padding:8px 11px}.row{gap:6px}}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #ced6c9;padding:8px 5px}td:not(:first-child),th:not(:first-child){text-align:right}#cost{margin:32px 0 8px;font-size:19px}#cost+p{font-size:14px}
+</style>
+<main>
+<header>
+<div><small>Slow Life Farm &nbsp; / &nbsp; 09.1A &nbsp; · &nbsp; Mẫu địa hình</small><h1>Đường ra bến</h1></div>
+<nav class="links"><a href="#cost">Hiệu năng</a><a href="README.md">Hồ sơ</a><a href="cost.json">Số đo</a><a href="images.json">Dữ liệu ảnh</a></nav>
+</header>
+<div class="bar">
+<div class="row"><strong>Medium</strong> · 1366 × 768 · 15/06/2026</div>
+<div class="tools"><button id="wipe" aria-pressed="true">Kéo so sánh</button><button id="pair" aria-pressed="false">Cạnh nhau</button></div>
+</div>
+<nav id="strip" aria-label="Góc chụp"></nav>
+<div id="stage" style="--x:45%">
+<figure id="old"><img alt="Cảnh trước thay đổi"><span class="tag" id="left">Trước</span></figure>
+<figure id="new"><img alt="Cảnh sau thay đổi"><span class="tag" id="right">Sau</span></figure>
+<div id="rule"></div><input id="slider" type="range" min="0" max="100" value="45" aria-label="Tỷ lệ ảnh trước, dùng phím mũi tên để dịch">
+</div>
+<div class="bar"><div aria-live="polite"><h2 id="scene"></h2><p id="time"></p><p id="note"></p></div>
+<div class="links"><a id="a" target="_blank" rel="noopener">Gốc trước ↗</a><a id="b" target="_blank" rel="noopener">Gốc sau ↗</a></div></div>
+<h2 id="cost">Hiệu năng trên Iris Xe · Medium</h2>
+<p>Ba lượt 60 giây mỗi bản cho từng tuyến. Các khung dài khi đi mưa vẫn xuất hiện ở cả hai bản.</p>
+<table>
+<thead><tr><th>Chỉ số</th><th>Trước</th><th>Sau</th></tr></thead>
+<tbody>
+<tr><td>Hiên · FPS trung vị</td><td>59,88</td><td>59,88</td></tr>
+<tr><td>Hiên · p95 (ms)</td><td>16,7</td><td>16,8</td></tr>
+<tr><td>Đi mưa · p95 (ms)</td><td>16,8</td><td>16,8</td></tr>
+<tr><td>Đi mưa · tổng khung trên 100 ms</td><td>9</td><td>9</td></tr>
+<tr><td>Đi mưa · đỉnh (ms)</td><td>183,4</td><td>200,1</td></tr>
+<tr><td>Đàn → hồ · đỉnh draw</td><td>175</td><td>175</td></tr>
+<tr><td>Mở lại đến HUD (ms)</td><td>1.452,9</td><td>1.579,0</td></tr>
+</tbody></table>
+<footer><span>82705f6 → Lake-Celrr1oB · Iris Xe · Chromium · DPR 1 · FOV 70°</span><span>VA-01 một phần &nbsp; / &nbsp; Đã duyệt mỹ thuật mẫu · D92</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const choices=[
+ ['V1 · Hiên','05:45 · Sương nhẹ','porch-before.webp','porch-after.webp','So màu đất ở giữa lối, sỏi ở hai bên và chỗ đường rẽ về vườn.'],
+ ['V2 · Vườn','10:00 · Nắng','../09.0A/medium-V2.png','garden-after.webp','Soi vùng tiếp xúc dưới khung luống và đường đất bên phải. Độ ẩm ô 05 và 04 được giữ nguyên.'],
+ ['Cận bờ hồ','10:00 · Nắng','bank-before.webp','bank-after.webp','So mặt đá, rêu, sỏi và dải đất ẩm sát nước. Phần bờ ở xa còn dùng đá cũ.'],
+ ['V4 · Bến','18:05 · Hoàng hôn','../09.0A/medium-V4.png','../09.0A/medium-V4.png','Hai ảnh trùng SHA-256 nên dùng chung một PNG. Phao chờ ở 20 m. Chọn Cận bờ hồ để nhìn về vùng đã sửa.'],
+ ['Nắng và mưa','Mẫu mới · Cùng vị trí và hướng nhìn','bank-after.webp','bank-rain.webp','So sắc đất ẩm và độ rõ của đá khi trời chuyển từ nắng sang mưa.','Nắng · 10:00','Mưa · 14:00'],
+ ['Nắng và hoàng hôn','Mẫu mới · Cùng vị trí và hướng nhìn','bank-after.webp','bank-dusk.webp','So phần đá hứng nắng và vùng tối sát chân đá khi ánh sáng yếu đi.','Nắng · 10:00','Hoàng hôn · 18:05']
+]
+const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v))
+function render(i){
+ const [title,time,first,second,note,left='Trước',right='Sau']=choices[i]
+ el('scene').textContent=title
+ el('time').textContent=time
+ el('note').textContent=note
+ for(const [fig,link,side,file,label] of [['old','a','left',first,left],['new','b','right',second,right]]){
+   const img=el(fig).querySelector('img')
+   img.src=el(link).href=file
+   img.alt=title+' · '+label
+   el(side).textContent=label
+   el(link).textContent='Gốc · '+label+' ↗'
+ }
+ el('slider').setAttribute('aria-label','Tỷ lệ ảnh '+left+', dùng phím mũi tên để dịch')
+ Array.from(el('strip').children).forEach((button,j)=>pressed(button,i===j))
+}
+choices.forEach(([label],i)=>{
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>render(i)
+ el('strip').appendChild(b)
+})
+function split(on){
+ el('stage').classList.toggle('split',on)
+ pressed(el('wipe'),!on)
+ pressed(el('pair'),on)
+}
+el('wipe').onclick=()=>split(false)
+el('pair').onclick=()=>split(true)
+el('slider').oninput=e=>el('stage').style.setProperty('--x',e.target.value+'%')
+render(0)
+</script>
+</html>

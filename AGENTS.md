@@ -42,6 +42,9 @@ Báo cáo cuối: phase, status, file thay đổi, AC pass/fail/unverified, lệ
 
 ## Duy trì bộ tài liệu
 
+- **D91 · Bằng chứng hình ảnh cho mọi phase**. Trước khi chụp, đối chiếu AC và [quy tắc chọn ảnh](docs/VISUAL_QUALITY.md). Chỉ so Before/After ở nơi chịu tác động trực tiếp, ưu tiên 2–3 góc có toàn cảnh và cận cảnh, thường 4–8 ảnh. Tái dùng baseline tương đương và `review.html`. Không nhân góc × thời tiết × preset. Giữ đủ mọi minh chứng bắt buộc kể cả khi vượt khoảng này.
+- Ưu tiên WebP cho review, giữ PNG gốc khi cần so pixel hoặc AC yêu cầu. Ảnh thử và clip chẩn đoán ở `test-results/`. Chỉ lưu minh chứng cần dùng trong `docs/evidence/<phase>/`, ngoài build production. Không commit ảnh trung gian, bản trùng hoặc video không cần thiết. Không sửa bằng chứng lịch sử. Cập nhật bảng chi phí trước/sau và hồ sơ dự án theo tác động.
+
 - [ACCEPTANCE](docs/ACCEPTANCE.md) phân bổ gate, [QUALITY_ASSURANCE](docs/QUALITY_ASSURANCE.md) quy định minh chứng. Dùng mã AC của phase và ID [tương tác](docs/INTERACTION_MATRIX.md). Giữ hồi quy save, câu và farm clock ở T2/T3. Đánh giá các luồng dùng chung theo tác động thực tế. Không sửa bằng chứng lịch sử.
 - Từ 06A so chi phí trước/sau cho P1–P3 theo [PERFORMANCE_BUDGET](docs/PERFORMANCE_BUDGET.md). Thay đổi trải nghiệm cần ảnh từ build, clip khi có thể, playtest và giới hạn chưa xác minh. Không gọi emulation là máy thật.
 - Sau mỗi phase quan trọng, thay schema, thay gate hoặc đổi dependency, cập nhật PROJECT_HANDOVER.md cùng bốn hồ sơ sống. Ghi tách đã làm, đã thử, đang làm, kế hoạch, rủi ro và việc cần duyệt. Nếu chỉ thay tài liệu, kiểm link, mã AC, dependency và phạm vi diff. Chờ chủ dự án giao việc trước khi triển khai phase mới.

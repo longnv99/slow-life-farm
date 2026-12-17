@@ -1,5 +1,10 @@
 # Known issues
 
+## 09.1A · [D90](evidence/09.1A/README.md) · 17/12/2026 · Lake-Celrr1oB
+
+- **VA01A-01 · OPEN** · Iris Xe Medium, P01/P03/P08/W02/W07. [Hai vòng V5](evidence/09.1A/cost.json), từ hiên W tới bến rồi S về ngã rẽ. Khung >100 ms ở giây 1,1 / 13 / 45 trong 3/3 lượt cả hai bản. Đỉnh 183,4 → 200,1 ms. Trace lượt đầu trùng GPU flush. Chưa xác định tác nhân. Chủ nhiệm renderer kiểm lúc rời mái, qua mốc z −10 và quay về trước khi tăng tải. Tách riêng E08-01 khi giật cá, đo lại tại 11.0/11.2.
+- **VA00A-02 / VA00-01 · OPEN** · Reload đến HUD trung vị +8,7%, phím 6 lạnh còn 318,9 ms ở một lượt. V2 GPU main tăng trên mẫu tĩnh. Ghi riêng chi phí tạo hạt, upload và lần vẽ đầu nếu được giao nhân rộng. Kiểm lại tick 1560–1561 và Low trước tăng tải. D92 đã duyệt hình mẫu. Giữ mọi issue trước và thiết bị thật UNVERIFIED.
+
 ## 09.0A · [Ổn định D89](evidence/09.0A-stabilization/README.md) · 17/12/2026 · Lake-Brg6l4ob
 
 - **VA00A-03 · OPEN** · [Hiên](evidence/09.0A-stabilization/porch.json) không tái hiện >50 ms ở ba lượt Medium, đỉnh 33,5 ms. Mười lần lia tối đa 33,3 ms. Kiểm lại lần đầu sau đổi cảnh, driver hoặc tăng tải, còn cảnh báo bỏ bước ngoài đoạn đo.

@@ -288,3 +288,23 @@ Chủ dự án duyệt [V1–V6](evidence/09.0/review.html) và [ba hướng A, 
 **Release Acceptance** · Chưa đạt. Giữ D85–D88, issue cũ và các phần thiếu máy thật ở UNVERIFIED. Chuyển profiling sâu và phần phụ thuộc thiết bị sang 11 hoặc trước phát hành.
 
 **Kết quả D89** · [VA-00A PARTIAL](evidence/09.0A-stabilization/README.md). T2 Extended qua, ba mẫu P2 hiên không còn khung >50 ms. Bến mưa, lần chọn cần đầu và giới hạn thiết bị vẫn cần kiểm. Có thể trình chủ dự án xét mẫu 09.1 độc lập, giữ trần và kiểm VA00-01 trước tăng tải. Chưa cấp quyền mới. Release Acceptance chưa đạt.
+
+### D90 · 09.1A Terrain Visual Prototype · 17/12/2026
+
+**Development Acceptance** · Chủ dự án duyệt ngoại lệ D85 cho riêng mẫu hiên–bến, chuyển sân–vườn và bờ liền kề của [09.1](../phases/09.1-terrain.md). Main sạch tại `82705f6`, toàn 09 giữ `aca5bf1`. Phiên `terrain091a-xe`, sub-phase scene, VA-01 một phần, WORLD-01–04, P01–09, F01/F06/F13, C01–07, W02–04/W06–08, SAVE, FISH và farm clock. Đối chiếu D89, VA00-01, tải, thao tác đầu và lặp, draw, khựng, cue khi mưa và tiếp xúc. Giữ hình học đi lại, camera, gameplay, collision và save. Dừng ở mẫu chờ duyệt hình, chưa nhân rộng, đóng 09.1 hay mở 09.2. Không commit, push hoặc deploy.
+
+**Release Acceptance** · Chưa đạt. Giữ VA-00A và 06A–08 PARTIAL, mọi issue, ngưỡng, FAIL và UNVERIFIED. Thiết bị thật còn thiếu giữ tới 11 hoặc trước phát hành.
+
+**Kết quả D90** · [09.1A PARTIAL](evidence/09.1A/README.md). Thử một vật liệu chung, ba sampler, gộp đá vào nền. Hồi quy qua, còn khựng đi mưa và chi phí tải. Chủ dự án chưa duyệt mỹ thuật. Giữ điểm dừng trên.
+
+### D91 · Bằng chứng hình ảnh theo tác động · 17/12/2026
+
+Chủ dự án áp dụng từ 09.1A cho mọi phase sau. Theo [quy tắc chọn ảnh](VISUAL_QUALITY.md), chọn 2–3 góc đại diện, thường 4–8 ảnh. Dùng lại baseline tương đương, trang review phù hợp và WebP. Giữ PNG khi cần pixel chính xác. Không nhân ma trận hoặc commit ảnh trung gian, bản trùng và video thừa. Giữ ngoài production, cập nhật bảng hiệu năng và hồ sơ. Không giảm AC bắt buộc, sửa lịch sử hoặc cấp quyền mới. [AGENTS](../AGENTS.md), [QA](QUALITY_ASSURANCE.md) và [A–E](TEST_STRATEGY.md) áp dụng ngay.
+
+### D92 · Duyệt mỹ thuật mẫu 09.1A · 17/12/2026
+
+Chủ dự án chấp nhận [hình ảnh mẫu địa hình 09.1A](evidence/09.1A/review.html) trên Lake-Celrr1oB từ base `82705f6`. Dùng mẫu hiên–bến, chuyển sân–vườn và mép hồ này làm mốc mỹ thuật cho lần triển khai được giao tiếp theo.
+
+**Development Acceptance** · Đã duyệt hình trong phạm vi D90. Dừng ở mẫu, chờ giao riêng trước khi nhân rộng. Giữ 09.1 mở ở mức PARTIAL, chưa mở 09.2.
+
+**Release Acceptance** · Chưa đạt. Giữ VA-00A, VA-01 PARTIAL, toàn bộ issue, ngưỡng, FAIL và UNVERIFIED. Dùng lại [bằng chứng đã duyệt](evidence/09.1A/README.md) theo D91, không gia hạn kết quả kiểm thử.

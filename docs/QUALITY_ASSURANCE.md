@@ -27,6 +27,8 @@ Thiếu điện thoại không tự chặn phát triển độc lập. Lỗi xá
 
 ## Gate chung
 
+Theo [D91](DECISIONS.md), mọi bước áp dụng [quy tắc chọn bằng chứng](VISUAL_QUALITY.md) ngay từ A đến E. Tách việc thử các trạng thái khỏi số file cần lưu. Ưu tiên 2–3 góc trực tiếp, 4–8 ảnh, WebP và tái dùng baseline. Giữ PNG, clip, ma trận bắt buộc theo AC. Kiểm `review.html`, nguồn và chi phí, bảo đảm evidence nằm ngoài dist. Quy tắc này không giảm kiểm thử chức năng hoặc hiệu năng.
+
 | Nhóm | Thử và điều kiện đạt | Bằng chứng |
 |---|---|---|
 | Chức năng | Thử luồng chính, guard sai, mốc trước/đúng/sau, cancel, double tap, lỗi và phục hồi. Đối chiếu trạng thái và thông báo. | Test seed, clock giả và hành trình dist qua input. |

@@ -20,14 +20,21 @@
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D88](DECISIONS.md) chỉ tới 09.0A. |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D90](DECISIONS.md) chỉ tới mẫu 09.1A. |
 | [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | DONE | [VA-00](evidence/09.0/README.md) PASS sau khi chủ dự án duyệt [sáu góc](evidence/09.0/review.html) và ba hướng mẫu tại `b5c195a` theo D88. |
-| [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Dừng trước 09.1. |
+| [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Ngoại lệ D90 chỉ cho mẫu. |
+| [09.1A · Terrain Visual Prototype](../phases/09.1-terrain.md) | PARTIAL | 17/12/2026 · [VA-01 một phần](evidence/09.1A/README.md) · [So ảnh](evidence/09.1A/review.html) · [Số đo](evidence/09.1A/cost.json). [D92](DECISIONS.md) đã duyệt mỹ thuật mẫu. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 09.1A · 17/12/2026 · VA-01 PARTIAL
+
+- [D90–D91](DECISIONS.md) · base 82705f6, diff Lake-Celrr1oB, phiên terrain091a-xe. Chỉ đổi bề mặt hiên–bến và chuyển sân–vườn. [Bảy ảnh WebP, hai nguồn PNG dùng lại và log](evidence/09.1A/images.json). Từ đây ưu tiên chọn ảnh theo [tác động](VISUAL_QUALITY.md).
+- test:changed T2 Extended/P2 qua 46 kiểm tra chiến lược, 241 unit, 81 Chromium. P2 review-open, đối chiếu tay. Đỉnh draw đàn Low/Medium 106/175. Đi mưa p95 16,8 ms, vẫn 9 khung >100 ms, đỉnh 200,1 ms. Giữ [VA01A-01](KNOWN_ISSUES.md), VA00A-02 và toàn bộ issue cũ.
+- **Development Acceptance** · Chủ dự án đã duyệt mỹ thuật mẫu theo D92. Dừng chờ giao riêng. Không nhân rộng, đóng 09.1 hoặc mở 09.2. **Release Acceptance** · Chưa đạt. VA-00A, 06A–08 PARTIAL, thiết bị thật UNVERIFIED.
 
 ## 09.0A · Ổn định bổ sung · 17/12/2026 · VA-00A PARTIAL
 

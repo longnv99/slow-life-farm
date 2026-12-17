@@ -8,6 +8,8 @@
 
 ## D80 · Thứ tự thực thi A–E
 
+Áp dụng [D91](DECISIONS.md) cho mọi phase. Tại A kiểm ảnh baseline và chốt góc theo [VISUAL_QUALITY](VISUAL_QUALITY.md). Tại C chỉ chụp bổ sung theo tác động, tách clip khỏi lượt đo. Tại E lọc bản tạm và trùng của phiên, giữ đủ AC, kiểm liên kết review, nguồn, bảng chi phí và danh sách file trong dist. Không thay đổi bằng chứng lịch sử.
+
 Giữ phân tầng và sàn D71/D75. Mỗi task hoặc bước con dùng một mã riêng xuyên phiên, gồm 1–64 chữ hoặc số ASCII, dấu gạch dưới hoặc gạch ngang, bắt đầu bằng chữ hoặc số. Lệnh cũ không truyền mã dùng 12 ký tự đầu của base, có thể gộp nhiều nhiệm vụ. Ví dụ sau minh họa một bước chạm camera. Chỉ chạy các lệnh cần cho tình huống thực tế.
 
 ```sh

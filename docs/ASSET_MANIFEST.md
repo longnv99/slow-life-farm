@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 09.1A · Vật liệu thử theo D90
+
+Chủ dự án đã duyệt mỹ thuật [mẫu Lake-Celrr1oB](evidence/09.1A/review.html) theo [D92](DECISIONS.md).
+
+Tài nguyên do dự án tự sinh cục bộ từ layout và seed số, dùng và phân phối cùng mã game. Không có file nguồn bên ngoài, tải mạng, phí hay dependency mới. Mỗi View sở hữu một bộ. Địa hình dùng mét, trục Y lên, XZ theo bản đồ, màu nền sRGB và dữ liệu mặt tuyến tính. Đá lớn theo tâm và kích thước của proxy `stone`, sỏi nhỏ chỉ trang trí. Chỉ hình ảnh, không có rig, clip, điểm cầm hoặc ghi save. Ảnh, clip và log từ bản production nằm ngoài dist. Chưa duyệt art cuối.
+
 ## VA-00A · 17/12/2026 · `Lake-DXERN_uk`
 
 [D88](DECISIONS.md) ghi nhận chủ dự án duyệt V1–V6 và hướng A, B, C tại `b5c195a`. Thử mesh tay chung khi được giao, giữ solver và anchor, chốt nhánh sau 09.3. Chưa duyệt art cuối. [Hồ sơ 09.0A](evidence/09.0A/README.md) do dự án ghi ngoài dist, cùng fixture VA-00. Giữ nguồn, giấy phép, tỷ lệ và quyền cũ. Không nhập model, ảnh, font, âm thanh, decoder hay dependency mới.
@@ -244,3 +250,7 @@ Không có asset, font, âm thanh, package hay license mới. [public/lake.svg](
 | Âm, icon, font | P02-03/04, P03-03/04, P04-03/04, P05-01/02, P06-04/05 | 08/10 kiểm nguồn, mute, attribution, đọc tiếng Việt và license nếu nhúng. |
 
 Mỗi mục mới cần ID riêng, phiên bản, đường dẫn nội bộ, URL gốc hoặc mã nội bộ, tác giả, bằng chứng license và ngày kiểm, quyền chỉnh sửa/phân phối, câu ghi công và vị trí credits, biến đổi, dung lượng nén/giải nén, LOD, nền tảng, fallback, trạng thái duyệt và link ảnh/profiling. Với rig ghi thêm skeleton, số xương, clip và pivot. Không dùng ID asset thay ID issue trùng tên. Trước UX-07/REL-02 kiểm notice gói và từng asset trên dist thực.
+
+### Chi phí 09.1A · Lake-Celrr1oB
+
+[Terrain](../src/render/terrain.ts) giữ map nền và dùng [grain RGBA](../src/render/terrainDetail.ts) 512² data tuyến tính, lặp, mip và anisotropy 4. Mặt nạ cục bộ 512×384 RGBA8, clamp, mip, xấp xỉ 1 MiB mới. Material sở hữu cả ba texture, giải phóng theo disposeScene. Hình học tăng ròng 10.340 tam giác main, thêm 425.644 B buffer ở V2. Không có LOD riêng cho sỏi, chi phí nộp lệnh còn khi quay lưng. [Bảy WebP và log](evidence/09.1A/images.json) do dự án tạo từ production, dùng lại hai PNG cũ. Chỉ nằm trong docs, không giao cho client game.

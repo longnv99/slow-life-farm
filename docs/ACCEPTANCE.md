@@ -13,7 +13,7 @@
 
 ## Tiêu chí xuyên suốt
 
-Theo [D85–D87](DECISIONS.md) và [QA](QUALITY_ASSURANCE.md), Development Acceptance cho phép tiếp tục công việc độc lập theo quyết định ghi rõ phạm vi. Release Acceptance giữ đầy đủ AC và máy thật. Ghi kết quả từng AC theo môi trường, giữ FAIL và UNVERIFIED riêng. Có thể hoãn xác minh phụ thuộc Android/iOS thật tới 11 hoặc trước release. Không dùng DONE WITH LIMITATIONS, giả lập hay quyền đi tiếp thay PASS. D88 chỉ cho phép 09.0A. Dừng trước 09.1.
+Theo [D85–D87](DECISIONS.md) và [QA](QUALITY_ASSURANCE.md), Development Acceptance cho phép tiếp tục công việc độc lập theo quyết định ghi rõ phạm vi. Release Acceptance giữ đầy đủ AC và máy thật. Ghi kết quả từng AC theo môi trường, giữ FAIL và UNVERIFIED riêng. Có thể hoãn xác minh phụ thuộc Android/iOS thật tới 11 hoặc trước release. Không dùng DONE WITH LIMITATIONS, giả lập hay quyền đi tiếp thay PASS. [D90](DECISIONS.md) chỉ cho phép mẫu 09.1A khi VA-00A PARTIAL. Dừng tại mẫu. D91 giữ đủ minh chứng bắt buộc.
 
 Trạng thái và evidence theo docs/PROGRESS.md. AC domain nằm trong FARMING, ANIMALS, FISHING, LIFE_ECONOMY, TIME_WEATHER, UX_ART; phase chỉ rõ phạm vi. Evidence gồm build/commit, thiết bị/browser, bước, expected/actual, ảnh/video/log, status PASS/FAIL/UNVERIFIED. Không giảm AC để pass.
 - SAVE-01 reload giữ world và pending reward; SAVE-02 corrupt/backup/migration an toàn; SAVE-03 reset confirm/cancel; SAVE-04 export/import invalid không ghi đè; SAVE-05 multi-tab không mất dữ liệu.
