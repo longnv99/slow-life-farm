@@ -15,10 +15,10 @@
 | 07B · Persistence & Data Migration | PARTIAL | 17/12/2026 · [World v6, SAVE-01–05 và FISH-01–05](evidence/07B/README.md). Kiểm tự động đạt, còn H07B-01 và gate thiết bị. |
 | 07C · Cooking & Food Experience | PARTIAL | 17/12/2026 · [LIFE-03/05 và H09–H11](evidence/07C/README.md). Giữ world v6, H07C-01 và các gate cũ. |
 | 07D · Decoration, Creative Mode & Journal | PARTIAL | 17/12/2026 · [LIFE-04–06 và H12–16](evidence/07D/README.md). Giữ world v6, H07D-01/02/03 và các gate cũ. |
-| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. Mở có điều kiện sau review 07, đến hết 08B. |
+| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. Mở có điều kiện sau review 07, đến hết 08C. |
 | 08A · Environment Clock & Simulation Foundation | PARTIAL | [ENV-01–03 trên mock, kết quả và giới hạn](evidence/08A/README.md). T2 Extended qua, P2 review-open. |
-| 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. Dừng trước 08C. |
-| 08C · Weather Effects & Environmental Lighting | NOT STARTED | Sau 08B |
+| 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
+| 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). Dừng trước 08D. |
 | 08D · Spatial Audio & Soundscape | NOT STARTED | Sau 08C, trước nghiệm thu tích hợp 08 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
@@ -26,6 +26,12 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 08C · 17/12/2026 · PARTIAL
+
+- Main sạch `c90b486`, phiên `env08c-1217`, [D84](DECISIONS.md) mở có điều kiện riêng 08C. [Lệnh, ảnh, 6 clip và số đo](evidence/08C/README.md) · Lake-BXeUsYK3. Dùng lại snapshot 08A–B và mái 06B. Chuyển 14 s, thấm 18 s và khô 26 s active. Đèn tay giữ ưu tiên, công tắc hiên điều khiển thêm đèn trần. Giữ world v6.
+- ENV-03, H04, W05–08 và W11 qua phần kiểm tự động của 08C. ENV-06 mới kiểm phần hình và đèn. T2 Extended qua 44 selector, 385 unit và 103 Chromium. D1 timeout bếp desktop, kiểm riêng qua, D2 chạy 10 ca và dùng lại 93. P2 hiên p95/p99 16,8 ms, không còn khung >100 ms trong 3 lượt sau sửa shader. P2 mưa ở kính còn 1 khung 150 ms.
+- Giữ [E08C-01–03](KNOWN_ISSUES.md), các issue, gate và PARTIAL trước. Chờ giao 08D, chưa nghiệm thu tích hợp 08.
 
 ## 08B · 17/12/2026 · PARTIAL
 

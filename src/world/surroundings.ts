@@ -1,3 +1,5 @@
+import type { EnvironmentSnapshot } from '../core/environment'
+import { Atmosphere } from './atmosphere'
 import type { Farm } from '../farm/farm'
 import type { Pose } from './navigation'
 import { groundAt, inPond, type Surface } from './ground'
@@ -16,6 +18,7 @@ const pool = (size: number) => Array.from({length: size}, () => ({
 
 // Only transient presentation data. PB-06 overrides never feed back into gameplay.
 export class Surroundings {
+  readonly sky = new Atmosphere()
   readonly shelter = new Shelter()
   readonly prints: Trace[]
   readonly rings: Trace[]
@@ -40,14 +43,21 @@ export class Surroundings {
     for (const ring of this.rings) ring.age = Infinity
   }
 
-  tick(p: Pose, dt: number, unlocks: Farm['unlocks'], rain = false): Footfall | undefined {
+  tick(p: Pose, dt: number, unlocks: Farm['unlocks'], sample?: EnvironmentSnapshot): Footfall | undefined {
     this.time += dt
     this.shelter.sync(unlocks)
-    const raining = rain || this.sample === 'rain' || (this.sample === 'shower' && this.time < 12)
-    this.rain += (Number(raining) - this.rain) * (1 - Math.exp(-dt * 1.5))
-    this.wetness += (this.rain - this.wetness) * (1 - Math.exp(-dt * (raining ? .55 : .18)))
+    if (sample) this.sky.advance(sample,dt)
+    this.rain = this.sky.value.rain
+    this.wetness = this.sky.wetness
+    // Keep the short PB-06 diagnostic shower separate from the weather clock.
+    if (this.sample === 'rain' || this.sample === 'shower') {
+      const drying = this.sample === 'shower' ? Math.max(0,this.time-12) : 0
+      this.rain = Math.max(this.rain,Math.exp(-drying*1.5))
+      this.wetness = Math.max(this.wetness,Math.exp(-drying*.18))
+    }
     this.cover += (Number(this.shelter.height(p.x,p.z) > 0) - this.cover) * (1 - Math.exp(-dt * 6))
-    this.wind = this.sample === 'calm' ? 0 : .55 + .22*Math.sin(this.time*.81) + .22*this.rain
+    const sky = this.sky.value
+    this.wind = this.sample === 'calm' ? 0 : Math.hypot(sky.windX,sky.windZ)
     for (const mark of this.prints) mark.age += dt
     for (const ring of this.rings) ring.age += dt
     if (!p.grounded || (!p.step && !p.landing)) return

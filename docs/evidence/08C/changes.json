@@ -1,0 +1,41 @@
+{
+  "browser": "160.0.8195.19",
+  "stats": [
+    {
+      "dark": true,
+      "frames": 954,
+      "maxDraws": 113,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000109,
+      "max": 50.10000000000218,
+      "slow": [
+        13001.10000076294
+      ]
+    },
+    {
+      "dark": false,
+      "frames": 957,
+      "maxDraws": 113,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "max": 50.099999999998545,
+      "slow": [
+        11054.100001525876
+      ]
+    },
+    {
+      "dark": true,
+      "frames": 954,
+      "maxDraws": 113,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "max": 50,
+      "slow": []
+    }
+  ],
+  "warnings": [
+    "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "Fixed loop dropped excess steps: 7"
+  ],
+  "errors": []
+}

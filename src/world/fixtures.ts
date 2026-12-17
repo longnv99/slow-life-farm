@@ -123,7 +123,12 @@ export class Fixtures {
   obstacles(unlocked: boolean) { return unlocked ? this.bodies : this.locked }
   readonly lights = new Map<string, Mode>()
   get light() { return this.lights.get('porch-light') ?? 'auto' }
-  lit(id: string, automatic = true) {
+  automatic = 1
+  brightness(id: string) {
+    const mode = this.lights.get(id) ?? 'auto'
+    return mode === 'auto' ? this.automatic : Number(mode === 'on')
+  }
+  lit(id: string, automatic = this.automatic >= .5) {
     const mode = this.lights.get(id) ?? 'auto'
     return mode === 'auto' ? automatic : mode === 'on'
   }

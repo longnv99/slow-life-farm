@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 08C · 17/12/2026
+
+[Ảnh, clip và số đo](evidence/08C/README.md) ghi từ ba build production của dự án với mẫu cố định và Creative. Bầu trời, sao, gợn mưa, giọt trên kính và đèn trần tạo bằng shader và hình học trong repo. Không thêm asset ngoài, API, âm thanh hay dependency. Giữ điều kiện Open-Meteo của 08B. Ảnh này chưa phải duyệt art 09.
+
 ## 08B · 17/12/2026
 
 - Dữ liệu [Forecast API](https://open-meteo.com/en/docs) của [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Đã lọc trường, bỏ tọa độ và quy đổi thành mẫu game. Ghi nguồn cạnh dữ liệu ở HUD và panel, ghi giấy phép và thay đổi trong panel. [Log Đà Lạt, ảnh và clip](evidence/08B/README.md) do dự án ghi trên production. Không thêm tài nguyên đồ họa hoặc âm thanh.
@@ -35,7 +39,7 @@ Hai cánh cửa kho, ghế đệm, thảm, [lò gạch và lửa](../src/render/
 
 ## Tích hợp 06A/06B · 16/12/2026
 
-[Ảnh, clip và log trước/sau](evidence/integration-06/README.md) ghi từ hai build production của dự án bằng Chromium. Dùng lại texture biển, bóng, hạt xà lách, shader hiện có, tay và cần. Không thay model, độ chi tiết, nguồn âm, dependency hay giấy phép. Ảnh và WebM là bằng chứng kiểm thử.
+[Ảnh, clip và log trước/sau](evidence/integration-06/README.md) ghi từ ba build production của dự án bằng Chromium. Dùng lại texture biển, bóng, hạt xà lách, shader hiện có, tay và cần. Không thay model, độ chi tiết, nguồn âm, dependency hay giấy phép. Ảnh và WebM là bằng chứng kiểm thử.
 
 ## 06B · PB-06 · 16/12/2026
 

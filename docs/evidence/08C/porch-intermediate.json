@@ -1,0 +1,151 @@
+{
+  "flags": [
+    "repeated >100ms frames"
+  ],
+  "warnings": [
+    "more long frames"
+  ],
+  "delta": {
+    "mean": {
+      "before": 59.81907645344526,
+      "after": 59.51914793640849,
+      "percent": -0.5013927576601717
+    },
+    "fps": {
+      "before": 59.880239520968516,
+      "after": 59.880239520968516,
+      "percent": 0
+    },
+    "maxDraws": {
+      "before": 96,
+      "after": 96,
+      "percent": 0
+    },
+    "p95": {
+      "before": 16.700000000004366,
+      "after": 16.700000000004366,
+      "percent": 0
+    },
+    "p99": {
+      "before": 16.80000000000291,
+      "after": 16.80000000000291,
+      "percent": 0
+    },
+    "longFrames50ms": {
+      "before": 0,
+      "after": 1,
+      "percent": null
+    },
+    "longFrames100ms": {
+      "before": 0,
+      "after": 1,
+      "percent": null
+    }
+  },
+  "comparison": "review against AC and preset budget",
+  "samples": [
+    {
+      "route": "porch",
+      "duration": 60000,
+      "browser": "160.0.8195.19",
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "frames": 3572,
+      "ms": 60014.3,
+      "mean": 59.51914793640849,
+      "fps": 59.880239520968516,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "maxFrameMs": 316.59999999999945,
+      "longFrames50ms": 1,
+      "longFrames100ms": 1,
+      "medianDraws": 48,
+      "maxDraws": 96,
+      "before": {
+        "usedSize": 42563064,
+        "totalSize": 62369792,
+        "embedderHeapUsedSize": 3881056,
+        "backingStorageSize": 16800023
+      },
+      "after": {
+        "usedSize": 17774724,
+        "totalSize": 25145344,
+        "embedderHeapUsedSize": 4151360,
+        "backingStorageSize": 16540827
+      }
+    },
+    {
+      "route": "porch",
+      "duration": 60000,
+      "browser": "160.0.8195.19",
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "frames": 3570,
+      "ms": 60014.3,
+      "mean": 59.485822545626625,
+      "fps": 59.880239520968516,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "maxFrameMs": 366.59999999999945,
+      "longFrames50ms": 2,
+      "longFrames100ms": 1,
+      "medianDraws": 48,
+      "maxDraws": 96,
+      "before": {
+        "usedSize": 52137508,
+        "totalSize": 71897088,
+        "embedderHeapUsedSize": 3881680,
+        "backingStorageSize": 16800025
+      },
+      "after": {
+        "usedSize": 17697656,
+        "totalSize": 24621056,
+        "embedderHeapUsedSize": 4032480,
+        "backingStorageSize": 16540829
+      }
+    },
+    {
+      "route": "porch",
+      "duration": 60000,
+      "browser": "160.0.8195.19",
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "frames": 3576,
+      "ms": 60014.200000000004,
+      "mean": 59.58589800413902,
+      "fps": 59.880239520968516,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "maxFrameMs": 300,
+      "longFrames50ms": 1,
+      "longFrames100ms": 1,
+      "medianDraws": 48,
+      "maxDraws": 96,
+      "before": {
+        "usedSize": 42611108,
+        "totalSize": 61845504,
+        "embedderHeapUsedSize": 3879624,
+        "backingStorageSize": 16800024
+      },
+      "after": {
+        "usedSize": 18402836,
+        "totalSize": 24621056,
+        "embedderHeapUsedSize": 4008264,
+        "backingStorageSize": 16540828
+      }
+    }
+  ],
+  "status": "measured",
+  "run": "run-ueQcgp",
+  "build": "7bb199b8c3651cfd8aab0d328c0654f5b0605f21fe215d7b7c87e424809f8379",
+  "dist": "741fd6d897a6e7024a8a4f79d139e8e36162ecafff31b82c2b1ea74796889615",
+  "key": "fa3cb38a6c083cea720044335304ac752fb6aaf822c9dadf9ef51482014a2b27",
+  "digest": "e2630f93da94c931f2fae1e452101eb9ed42eb1f7e9e8cac67867aff641fe591",
+  "time": 1797491364850
+}

@@ -1,5 +1,11 @@
 # Technical Design · Development Kit 1.1
 
+## 08C · Trình diễn môi trường
+
+[Lake](../src/render/Lake.tsx) lấy mẫu đầu để đặt cảnh rồi chuyển cùng snapshot của mỗi tick cho [Surroundings](../src/world/surroundings.ts) và FarmSession. [Ánh sáng](../src/render/lighting.ts) điều khiển HemisphereLight, DirectionalLight, FogExp2 và uniform dùng chung của [trời và hồ](../src/render/sky.ts). Bóng cập nhật theo góc nguồn sáng và bước cửa nhà, kho, cửa sổ, giữ cập nhật luống cũ. Gương đứng yên làm mới sau 160 ms, 320 ms khi pointer coarse. Giữ render target, không thêm pass hậu kỳ. Thêm một đèn trần không tạo shadow map.
+
+[Traces](../src/render/traces.ts) dùng lại buffer 112/264 vệt, dịch theo tích phân gió, nới biên proxy theo độ nghiêng mỗi đoạn và cắt trước vẽ. [Nền](../src/render/terrain.ts) chia sẻ độ ướt cho gỗ và kính, giữ mặt nạ mái theo unlock. [Quy tắc](TIME_WEATHER.md) · [Đo và giới hạn](evidence/08C/README.md).
+
 ## 08B · Nguồn môi trường
 
 [App](../src/ui/App.tsx) sở hữu một [WeatherService](../src/core/weather.ts) cho HUD, [panel](../src/ui/Weather.tsx) và Lake. Dịch vụ quản lý yêu cầu, trạng thái mạng, quyền Local và bộ hẹn giờ riêng. Mỗi giây kiểm thời hạn và phút vùng, chỉ xuất snapshot mới khi có thay đổi. Dọn listener và hủy request khi tháo. [Adapter](../src/core/meteo.ts) chỉ trả các trường đã kiểm. Cache Đà Lạt độc lập với IndexedDB v1, world v6 và settings. Lake chỉ đọc snapshot trong tick, giữ đường truyền 08A. [Hợp đồng và giới hạn](TIME_WEATHER.md) · [Kiểm chứng](evidence/08B/README.md).

@@ -117,6 +117,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
   test.use({ hasTouch: touch, isMobile: touch, viewport: touch ? { width:844, height:390 } : { width:1366, height:768 } })
   test('07A H01 H04 switch back to auto and walk through the open store leaf', async ({page},info) => {
     await trackScene(page)
+    await page.addInitScript(() => history.replaceState(null,'','?env=V6'))
     const errors = await open(page)
     const aim = controls(page,touch)
     const hud = page.locator('.feedback')

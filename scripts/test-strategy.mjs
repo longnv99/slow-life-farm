@@ -179,7 +179,7 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       browser.add('tests/browser/animals.spec.ts')
       browser.add('tests/browser/depth.spec.ts')
     }
-    if (level === 2 && ['landscape','scene','movement','audio','shell','input','clock','settings'].includes(name)) {
+    if (level === 2 && ['environment','landscape','scene','movement','audio','shell','input','clock','settings'].includes(name)) {
       unit.add('tests/unit/surroundings.test.ts')
       browser.add('tests/browser/surroundings.spec.ts')
     }

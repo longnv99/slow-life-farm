@@ -79,7 +79,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
     const aim = controls(page, touch)
     // Three degrees outside the left edge of the porch lamp.
     await aim(Math.tan(Math.atan2(1.07, 1.99) - Math.PI / 60) * 2, -2, 1.42)
-    if (touch) await expect(feedback).toContainText('Tắt · Đèn hiên')
+    if (touch) await expect(feedback).toContainText('Thắp · Đèn hiên')
     else await expect(feedback).not.toContainText('Đèn hiên')
     await aim()
     await walk(page, 'w', -8.9, touch)

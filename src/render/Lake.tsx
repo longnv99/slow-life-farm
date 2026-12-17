@@ -27,6 +27,7 @@ import { kitchen } from './kitchen'
 import { focusMark } from './focus'
 import { deck, Deck } from './Deck'
 import { createShore } from './shore'
+import { lighting } from './lighting'
 import { skyShader, vertexShader, waterShader } from './sky'
 import { Batch, createMaps } from './batch'
 import { Surroundings } from '../world/surroundings'
@@ -61,9 +62,10 @@ function build(low: boolean) {
   deck(b)
   nature(b, low)
   const flock = chickens(b)
-  const world = b.finish()
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
-  const field = terrain(air), foliage = breeze(world), effects = traces(air)
+  const field = terrain(air)
+  const world = b.finish(field.moisture)
+  const foliage = breeze(world), effects = traces(air)
   world.add(field.mesh, createShore(maps.pine), effects.group)
   return { world, beds: garden(maps), flock, air, field, foliage, effects }
 }
@@ -110,6 +112,7 @@ function View(props: Props) {
   const low = matchMedia('(pointer: coarse)').matches
   const shadowSize = low ? 512 : 2048
   const { world, beds, flock, air, field, foliage, effects } = useMemo(() => build(low), [low])
+  const light = useMemo(lighting, [])
   const water = useRef<Mesh>(null)
   const highlight = useMemo(focusMark, [])
   const rig = useMemo(hands, [])
@@ -135,14 +138,16 @@ function View(props: Props) {
   const target = useMemo(() => new WebGLRenderTarget(low ? 384 : 768, low ? 256 : 512), [low])
   const uniforms = useMemo(
     () => ({
+      ...light.uniforms,
       reflection: { value: target.texture },
       time: { value: 0 },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
     }),
-    [target, rig],
+    [target, rig, light],
   )
 
+  useEffect(() => () => light.sun.shadow.dispose(), [light])
   useEffect(() => () => target.dispose(), [target])
   useEffect(() => () => dispose(world, beds.group), [world, beds])
   useEffect(() => () => dispose(flock.group), [flock])
@@ -174,6 +179,13 @@ function View(props: Props) {
     const line = session.fishing
     let landing = 0
     const hidden = document.hidden
+    if (!air.time) {
+      air.sky.advance(environment.read(),0)
+      air.rain = air.sky.value.rain
+      air.wetness = air.sky.wetness
+      air.shelter.sync(session.farm.unlocks)
+      session.fixtures.automatic = air.sky.value.lamps
+    }
     const { alpha, dropped } = loop.current.advance(paused || hidden || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
       const before = line.phase
@@ -197,7 +209,8 @@ function View(props: Props) {
       }
       pose.current = move(pose.current, frame, seconds, 1, session.obstacles)
       const sample = environment.read()
-      const contact = air.tick(pose.current, seconds, session.farm.unlocks, sample.rain)
+      const contact = air.tick(pose.current, seconds, session.farm.unlocks, sample)
+      session.fixtures.automatic = air.sky.value.lamps
       sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, steady),
         session.fixtures.draft, session.fixtures.crackle)
       guideAim(pose.current, line)
@@ -319,11 +332,13 @@ function View(props: Props) {
 
     if (!water.current || !(camera instanceof PerspectiveCamera)) return
     gl.shadowMap.autoUpdate = false
-    if (!shadowReady.current) {
+    const refresh = light.update(air, low, session.fixtures)
+    if (refresh.shadows || !shadowReady.current) {
       gl.shadowMap.needsUpdate = true
       shadowReady.current = true
     }
     if (
+      !refresh.mirror && !refresh.shadows &&
       mirror.position.x === camera.position.x &&
       mirror.position.z === camera.position.z &&
       Math.abs(mirror.rotation.x + camera.rotation.x) < (line.locked ? 0.004 : 1e-10) &&
@@ -361,10 +376,10 @@ function View(props: Props) {
 
   return (
     <>
-      <fogExp2 attach="fog" args={['#f7d6ac', 0.013]} />
+      <primitive attach="fog" object={light.fog} />
       <mesh>
         <sphereGeometry args={[300, 48, 32]} />
-        <shaderMaterial side={BackSide} vertexShader={vertexShader} fragmentShader={skyShader} />
+        <shaderMaterial side={BackSide} vertexShader={vertexShader} fragmentShader={skyShader} uniforms={light.uniforms} />
       </mesh>
       <group position-y={land.level}>
         <primitive object={world} />
@@ -373,7 +388,7 @@ function View(props: Props) {
         <primitive object={cabin.group} />
         <primitive object={shelf.group} />
         <primitive object={stove.group} />
-        <Deck interaction={interaction} />
+        <Deck fixtures={session.fixtures} />
       </group>
       <primitive object={highlight.group} />
       <primitive object={rig.group} />
@@ -381,14 +396,11 @@ function View(props: Props) {
         <planeGeometry args={[56, 56]} />
         <shaderMaterial vertexShader={vertexShader} fragmentShader={waterShader} uniforms={uniforms} />
       </mesh>
-      <hemisphereLight args={['#ffefd9', '#b49a87', 1.65]} />
-      <directionalLight
+      <primitive object={light.dome} />
+      <primitive object={light.sun}
         shadow-mapSize-width={shadowSize}
         shadow-mapSize-height={shadowSize}
         castShadow
-        position={[24, 46, -53]}
-        color="#ffdeac"
-        intensity={3.35}
         shadow-bias={-0.00032}
         shadow-normalBias={0.035}
         shadow-camera-far={145}

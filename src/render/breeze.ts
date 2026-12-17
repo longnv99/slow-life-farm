@@ -15,7 +15,7 @@ const bend = `
   #endif
   float phase = dot(base.xz, vec2(.58, .24));
   float wave = .54 + .31*sin(breeze.x*1.55 - phase) + .15*sin(breeze.x*3.11 - phase*1.7);
-  vec2 drift = vec2(1.,.38)*wave*breeze.y;
+  vec2 drift = breeze.yz*wave;
   #ifdef LIVING_PINE
     mvPosition.xz += drift*anchor*.15;
   #else
@@ -63,7 +63,8 @@ export function breeze(world: Group) {
     lastRustle = -Infinity
   }
   function tick(p: Pose, dt: number, air: Surroundings, steady: boolean) {
-    wind.set(air.time, air.wind * (steady ? .28 : 1), 0)
+    const gain = air.wind ? (steady ? .28 : 1) : 0
+    wind.set(air.time, air.sky.value.windX*gain, air.sky.value.windZ*gain)
     const amount = (steady ? .45 : 1) * Math.max(0, 1-p.lift*2.5)
     if (Math.abs(p.x-brush.x) + Math.abs(p.z-brush.z) > 2) {
       brush.set(p.x,0,p.z)

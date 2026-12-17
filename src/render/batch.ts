@@ -151,7 +151,7 @@ export class Batch {
     this.put('plank', color, x, y, z, w, h, d, 0, ry, rz, 0.83 + this.random() * 0.26)
   }
 
-  finish() {
+  finish(wetness?: { value: number }) {
     const matte = new MeshStandardMaterial({ roughness: 0.87 })
     const timber = new MeshStandardMaterial({ map: this.maps.wood, roughness: 0.72 })
     const needles = new MeshStandardMaterial({ map: this.maps.pine, alphaTest: 0.48, side: DoubleSide })
@@ -162,14 +162,41 @@ export class Batch {
       depthWrite: false,
       side: DoubleSide,
     })
+    // Only the main world's exposed pier planks and upper greenhouse panes.
+    // Reuse the ground's wetness uniform. Interior timber and movable doors stay dry.
+    // Share the precompiled timber program with extensions outside the initial view.
+    // Otherwise the first turn blocks on separate screen and reflection programs.
+    timber.onBeforeCompile = shader => {
+      shader.uniforms.damp = wetness ?? { value:0 }
+      shader.vertexShader = 'varying float exposed;\n' + shader.vertexShader.replace(
+        '#include <begin_vertex>', `#include <begin_vertex>
+        exposed = step(instanceMatrix[3].z, -10.5) * step(abs(instanceMatrix[3].x),1.5);`)
+      shader.fragmentShader = 'varying float exposed; uniform float damp;\n' +
+        shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+          roughnessFactor -= damp * exposed * .34;
+          diffuseColor.rgb *= 1.-damp * exposed * .22;`)
+    }
     // Grazing angles catch the sky while plants remain visible straight through the pane.
     glass.onBeforeCompile = (shader) => {
-      shader.fragmentShader = shader.fragmentShader.replace(
+      shader.uniforms.damp = wetness ?? { value:0 }
+      shader.vertexShader = 'varying vec3 pane; varying float roofFace;\n' + shader.vertexShader.replace(
+        '#include <begin_vertex>', '#include <begin_vertex>\npane = (instanceMatrix*vec4(position,1.)).xyz; roofFace = abs(normal.y)*step(.1,abs(instanceMatrix[0].y));')
+      shader.fragmentShader = 'varying vec3 pane; varying float roofFace; uniform float damp;\n' + shader.fragmentShader.replace(
         '#include <opaque_fragment>',
         `
         float edge = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0);
         outgoingLight = mix(outgoingLight, vec3(0.68,0.88,1.0), 0.26 + edge*0.42);
         diffuseColor.a += edge * 0.27;
+        if (damp > .001 && roofFace > .9) {
+          vec2 grid = pane.xz * 17.;
+          vec2 cell = floor(grid);
+          vec2 seed = fract(vec2(dot(cell,vec2(.381,.547)),dot(cell,vec2(.713,.427))));
+          vec2 p = fract(grid)-.25-.5*seed;
+          float bead = (1.-smoothstep(.04,.15,length(p))) * seed.x * step(.5,seed.y);
+          float fade = 1.-smoothstep(3.,9.,length(vViewPosition));
+          diffuseColor.a += damp*bead*fade*.42;
+          outgoingLight += vec3(.4,.55,.6)*damp*bead*fade;
+        }
         #include <opaque_fragment>
       `,
       )

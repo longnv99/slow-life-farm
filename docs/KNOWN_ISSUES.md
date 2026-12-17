@@ -1,5 +1,11 @@
 # Known issues
 
+## 08C · 17/12/2026
+
+- **E08C-01 · Hiệu năng review-open.** P2 hiên p95/p99 16,8 ms, không còn khung >100 ms trong 3 lượt sau sửa shader. P2 mưa ở kính còn 1 khung 150 ms. [Trace riêng](evidence/08C/glass-trace.json) có khung 133,4 và 133,3 ms trước đoạn qua cửa. Ba lần vào/ra sau đó không lặp >100 ms. Chưa xác định quan hệ nhân quả với renderer hay cảnh báo bỏ bước. Khi tích hợp 08 và profiling 11, đối chiếu lần đầu dọc hiên → vườn → kính với cùng V5, expanded, cờ giảm rung và trace CPU/GPU, kiểm cả bến mưa kéo cá, đàn đi ăn, tải dài, stress và soak. Không đóng PB04-02.
+- **E08C-02 · H11 theo dõi.** D1 hai worker gặp timeout 110 s chờ Thưởng thức sau khi nấu trứng desktop. [Nút có trong ảnh](evidence/08C/first-egg.png), [hết hạn](evidence/08C/first-timeout.png). Ca chạm, chạy riêng, D2 và D3 hai worker đều qua. Chưa biết nguyên nhân. Nếu tái hiện khi có tải song song, ghi thời điểm món được lưu, thời gian chụp, đọc IndexedDB và click trong cửa sổ 2,8 s. Không kéo timeout hay thay logic bếp.
+- **E08C-03 · UNVERIFIED.** [Ảnh và clip](evidence/08C/README.md) chưa thay playtest trên màn hình laptop, Android và iOS thật. Kiểm góc tối phòng, phao xa trong sương và đêm mưa, mép mái động khi gió đổi, bóng cửa, thao tác bật tay và Giảm rung. Âm và nghe dưới mái chờ 08D. Giữ E08A, E08B và các gate cũ.
+
 ## 08B · 17/12/2026
 
 - **E08B-01 · UNVERIFIED trên thiết bị đích.** [ENV-07](evidence/08B/README.md) đã gọi Đà Lạt thật. Local chỉ thử bằng tọa độ tổng hợp và quyền giả lập. Kiểm lại Android/iOS thật, từ chối, thu hồi khi đang dùng, tab bị hệ điều hành ngắt, quay lại sau chuyển mạng, cuộn ngang/dọc, focus và thao tác chạm. Nếu thiếu Permissions API, không theo dõi được thu hồi giữa hai lần chọn. Không dùng vị trí cá nhân làm bằng chứng. Giữ E08A-01/02 và toàn bộ nghĩa vụ cũ.

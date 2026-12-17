@@ -1,3 +1,6 @@
+import { resolve } from '../../src/core/environment'
+import { Atmosphere } from '../../src/world/atmosphere'
+import { expanded } from '../fullFarm'
 import { describe, expect, it } from 'vitest'
 import { homePose, move } from '../../src/core/preview'
 import { createFarm } from '../../src/farm/farm'
@@ -119,4 +122,68 @@ describe('PB-06', () => {
     expect(air.time).toBe(0)
     expect(air.prints.every(m => m.age === Infinity)).toBe(true)
   })
+})
+
+it('08C ENV-03/06 W05–08 W11 blends from the displayed state without changing farm data', () => {
+  const sky = new Atmosphere()
+  const day = resolve({ minute:0, seed:808, windMps:0 },600)
+  const rain = resolve({ minute:0, seed:808, rain:true, fog:true, direction:90, windMps:20 },1260)
+  sky.advance(day,0)
+  expect(sky.value).toMatchObject({ day:1, rain:0, mist:0, lamps:0 })
+  sky.advance(rain,7)
+  expect(sky.value).toMatchObject({ day:.5, rain:.5, mist:.5, lamps:.5 })
+  expect(sky.value.windX).toBeCloseTo(-.7)
+  expect(sky.value.windZ).toBeCloseTo(0)
+  expect(sky.wetness).toBeLessThan(.5)
+  const mid = { ...sky.value }
+  sky.advance(day,0)
+  expect(sky.value).toEqual(mid)
+  sky.advance(rain,7)
+  // A new timestamp with the same rain must not restart the transition.
+  sky.advance({ ...rain, localMinute:1261 },7)
+  expect(sky.value).toMatchObject({ day:0, rain:1, mist:1, lamps:1 })
+  sky.advance(rain,4)
+  expect(sky.wetness).toBe(1)
+  sky.advance(day,14)
+  expect(sky.value.rain).toBe(0)
+  expect(sky.wetness).toBeGreaterThan(0)
+  sky.advance(day,12)
+  expect(sky.wetness).toBe(0)
+  expect(sky.value.windX).toBeCloseTo(0)
+  const local = { minute:0, seed:808, rise:1320, set:600 }
+  sky.advance(resolve(local,0),14)
+  expect(sky.value.day).toBe(1)
+  sky.advance(resolve(local,820),14)
+  expect(sky.value.lamps).toBe(1)
+})
+
+it('08C W06 clips wind-blown segments across every enabled eave on both budgets', () => {
+  const farm = expanded()
+  const before = structuredClone(farm)
+  const storm = resolve({ minute:0, seed:808, rain:true, direction:305, windMps:20 },840)
+  for (const low of [true,false]) {
+    const air = new Surroundings(low)
+    const view = traces(air)
+    const rain = view.group.children.find(o => o instanceof LineSegments) as LineSegments
+    const points = rain.geometry.getAttribute('position')
+    for (const roof of air.shelter.zones) {
+      const p = { ...homePose(), x:roof.x+roof.halfX, z:roof.z }
+      for (let frame=0; frame<8; frame++) {
+        air.tick(p,.13,farm.unlocks,storm)
+        view.update(p,low)
+        const n = rain.geometry.drawRange.count
+        expect(n).toBeGreaterThan(0)
+        expect(n).toBeLessThanOrEqual(2*air.budget.rain)
+        for (let i=0; i<n; i+=2) {
+          for (const t of [0,.5,1]) {
+            const x = points.getX(i)*(1-t)+points.getX(i+1)*t
+            const z = points.getZ(i)*(1-t)+points.getZ(i+1)*t
+            const y = points.getY(i)*(1-t)+points.getY(i+1)*t
+            if (y+.00001 < air.shelter.height(x,z)) throw Error(roof.id+' streak under roof')
+          }
+        }
+      }
+    }
+  }
+  expect(farm).toEqual(before)
 })

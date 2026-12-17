@@ -3,7 +3,7 @@ import { CatmullRomCurve3, Color, MeshStandardMaterial, PointLight, TubeGeometry
 import { useFrame } from '@react-three/fiber'
 import { bodies } from '../world/layout'
 import type { Batch } from './batch'
-import type { Interaction } from '../world/interaction'
+import type { Fixtures } from '../world/fixtures'
 
 export function deck(b: Batch) {
   for (let i = 0; i < 25; i++)
@@ -41,18 +41,22 @@ function Rope({ x, z }: { x: number; z: number }) {
 }
 
 const glow = new Color('#ffd77b')
-function Lantern({ id, interaction }: { id: string; interaction: Interaction }) {
+function Lantern({ id, fixtures }: { id: string; fixtures: Fixtures }) {
   const light = useRef<PointLight>(null)
   const material = useRef<MeshStandardMaterial>(null)
   const { x, z, h } = bodies.find((body) => body.id === id)!
-  useFrame(() => {
-    const lit = interaction.lit(id)
-    if (material.current) material.current.emissiveIntensity = lit ? 1.6 : 0
-    if (light.current) light.current.intensity = lit ? 2.4 : 0
+  const level = useRef<number | null>(null)
+  useFrame((_,dt) => {
+    const target = fixtures.brightness(id)
+    const previous = level.current ?? target
+    const lit = previous + (target-previous)*(1-Math.exp(-dt*9))
+    level.current = lit
+    if (material.current) material.current.emissiveIntensity = lit*1.33
+    if (light.current) light.current.intensity = lit*5.2
   })
   return (
     <group position={[x, h - 0.56, z]}>
-      <pointLight ref={light} position-y={0.22} color="#ffb057" distance={2.3} intensity={2.4} />
+      <pointLight ref={light} position-y={0.22} color="#ffb057" distance={3.7} intensity={0} />
       <mesh castShadow position-y={-(h - 0.56) / 2 - 0.27}>
         <cylinderGeometry args={[0.147, 0.175, h - 0.02, 10]} />
         <meshStandardMaterial color="#865431" />
@@ -88,14 +92,14 @@ function Lantern({ id, interaction }: { id: string; interaction: Interaction }) 
   )
 }
 
-export function Deck({ interaction }: { interaction: Interaction }) {
+export function Deck({ fixtures }: { fixtures: Fixtures }) {
   return (
     <>
       {[-1.35, 1.35].map((x) => [-18.55, -15.45].map((z) => <Rope key={x + ',' + z} x={x} z={z} />))}
       {bodies
         .filter((b) => b.kind === 'lamp')
         .map((l) => (
-          <Lantern key={l.id} id={l.id} interaction={interaction} />
+          <Lantern key={l.id} id={l.id} fixtures={fixtures} />
         ))}
     </>
   )

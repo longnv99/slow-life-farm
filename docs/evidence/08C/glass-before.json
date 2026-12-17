@@ -1,0 +1,113 @@
+[
+  {
+    "route": "glass",
+    "duration": 60000,
+    "browser": "160.0.8195.19",
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1366,
+    "height": 768,
+    "dpr": 1,
+    "frames": 3592,
+    "ms": 60014.299999999996,
+    "mean": 59.85240184422713,
+    "fps": 59.880239520968516,
+    "p95": 16.799999999995634,
+    "p99": 16.80000000000291,
+    "maxFrameMs": 33.400000000001455,
+    "longFrames50ms": 0,
+    "longFrames100ms": 0,
+    "medianDraws": 56,
+    "maxDraws": 129,
+    "before": {
+      "usedSize": 52811272,
+      "totalSize": 94351360,
+      "embedderHeapUsedSize": 5367960,
+      "backingStorageSize": 22663543
+    },
+    "after": {
+      "usedSize": 19970388,
+      "totalSize": 27766784,
+      "embedderHeapUsedSize": 3759488,
+      "backingStorageSize": 21884629
+    },
+    "warnings": [
+      "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "Fixed loop dropped excess steps: 1"
+    ],
+    "errors": []
+  },
+  {
+    "route": "glass",
+    "duration": 60000,
+    "browser": "160.0.8195.19",
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1366,
+    "height": 768,
+    "dpr": 1,
+    "frames": 3585,
+    "ms": 60014.200000000004,
+    "mean": 59.735862512538695,
+    "fps": 59.880239520968516,
+    "p95": 16.79999999998836,
+    "p99": 16.80000000000291,
+    "maxFrameMs": 83.40000000000146,
+    "longFrames50ms": 2,
+    "longFrames100ms": 0,
+    "medianDraws": 56,
+    "maxDraws": 129,
+    "before": {
+      "usedSize": 44516100,
+      "totalSize": 94089216,
+      "embedderHeapUsedSize": 5466040,
+      "backingStorageSize": 22664184
+    },
+    "after": {
+      "usedSize": 18239444,
+      "totalSize": 28028928,
+      "embedderHeapUsedSize": 2250272,
+      "backingStorageSize": 21884630
+    },
+    "warnings": [
+      "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "Fixed loop dropped excess steps: 1"
+    ],
+    "errors": []
+  },
+  {
+    "route": "glass",
+    "duration": 60000,
+    "browser": "160.0.8195.19",
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1366,
+    "height": 768,
+    "dpr": 1,
+    "frames": 3588,
+    "ms": 60014.2,
+    "mean": 59.78585068200526,
+    "fps": 59.880239520968516,
+    "p95": 16.799999999995634,
+    "p99": 16.80000000000291,
+    "maxFrameMs": 50.099999999998545,
+    "longFrames50ms": 1,
+    "longFrames100ms": 0,
+    "medianDraws": 56,
+    "maxDraws": 129,
+    "before": {
+      "usedSize": 49650012,
+      "totalSize": 94613504,
+      "embedderHeapUsedSize": 5598712,
+      "backingStorageSize": 22664057
+    },
+    "after": {
+      "usedSize": 18378076,
+      "totalSize": 28028928,
+      "embedderHeapUsedSize": 2238168,
+      "backingStorageSize": 21884631
+    },
+    "warnings": [
+      "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "Fixed loop dropped excess steps: 1"
+    ],
+    "errors": []
+  }
+]

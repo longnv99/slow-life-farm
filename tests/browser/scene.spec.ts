@@ -1,11 +1,11 @@
 import { storage } from '../../src/config'
 import { expect, test, type Page } from '@playwright/test'
 
-async function openLake(page: Page) {
+async function openLake(page: Page, view = 'V2') {
   const errors: string[] = []
   page.on('pageerror', err => errors.push(err.message))
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.location().url + " " + msg.text()) })
-  await page.goto('/?env=V2')
+  await page.goto('/?env='+view)
   await expect(page.locator('canvas')).toBeVisible({timeout: 15000})
   await page.waitForFunction(() => {
     const canvas = document.querySelector('canvas')!
@@ -125,7 +125,7 @@ test.describe('touch controls', () => {
 })
 
 test('desktop movement with hotbar, targeted light, mouse click and cancel',async({page})=>{
-  const errors=await openLake(page)
+  const errors=await openLake(page,'V6')
   await page.keyboard.press('4')
   await expect(page.getByRole('button',{name:'Bình tưới'})).toHaveAttribute('aria-pressed','true')
   await page.mouse.move(430,300)
@@ -149,7 +149,7 @@ test('desktop movement with hotbar, targeted light, mouse click and cancel',asyn
 test.describe('touch action',()=>{
   test.use({ viewport: {width:667,height:375},isMobile:true,hasTouch:true })
   test('select tool, aim, move and act with three pointers',async({page})=>{
-    const errors=await openLake(page)
+    const errors=await openLake(page,'V6')
     const cdp=await page.context().newCDPSession(page)
     await page.getByRole('button',{name:'Cần câu'}).tap()
     await expect(page.getByRole('button',{name:'Cần câu'})).toHaveAttribute('aria-pressed','true')

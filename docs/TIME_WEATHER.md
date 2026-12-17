@@ -25,7 +25,14 @@ Theo [D84](DECISIONS.md), offline ở quy tắc tiến trình là thời gian ng
 - **W11**. Creative giữ giờ 00:00–23:59, mưa và gió 0–20 m/s trong bộ nhớ. Không fetch. Chỉ lần chơi active tiếp theo mới áp dụng dữ liệu cho farm. Không dùng chế độ này để bật bản nháp trang trí.
 - **W12**. [WeatherService](../src/core/weather.ts) khởi động ngoài render. Lấy mẫu khi active, online và đến hạn 15 phút, kiểm lại khi tiếp tục. Hết 8 giây hủy request. Đổi mode hủy request, loại callback vị trí và kết quả parse cũ. Nếu lỗi dùng cache hoặc mô phỏng. Đà Lạt lưu một mẫu chuẩn hóa tại `slow-life.weather.da-lat.v1` nếu có thể. `received` tính lịch refresh. Tuổi trên UI tính từ `current.time` (snapshot `sampledAtMs`), quá 60 phút ghi Stale. Live chỉ sau phản hồi hợp lệ còn hạn trong lượt chọn, Cache khi mở lại, mất mạng hoặc chờ làm mới. Mất mạng không hỗ trợ tải game mới.
 
-[Minh chứng 08B](evidence/08B/README.md) gồm dữ liệu Đà Lạt đã lọc. Chuyển hình 10–30 giây và âm vẫn thuộc 08C–D.
+[Minh chứng 08B](evidence/08B/README.md) gồm dữ liệu Đà Lạt đã lọc. Phần hình tiếp nối ở 08C. Âm thanh không gian chờ 08D.
+
+### 08C · Trời, mái và đèn
+
+- [Atmosphere](../src/world/atmosphere.ts) hiển thị ngay mẫu đầu. Khi đổi mẫu, từng giá trị đi từ mức đang thấy tới đích theo đường cong smoothstep trong 14 giây active. Bề mặt thấm trong 18 giây, khô trong 26 giây. Không khởi động lại kênh có đích giữ nguyên. Đổi giờ hoặc nguồn liên tiếp không tua FarmClock. Dừng nội suy khi tạm dừng hoặc ẩn. Không lưu quá trình chuyển.
+- W05, W08, W11 dùng giờ địa phương và phút mọc/lặn, mặc định 06:00 và 18:00. Trời chuyển quanh mỗi mốc, gió dùng hai thành phần hướng thổi tới theo trục +X đông và −Z bắc. Mây, thông, bụi và mưa dùng chung hướng. Giảm rung giảm biên độ cây và độ nổi của mưa. V1–V6 giữ seed và dữ liệu 08A.
+- W06–07 dùng [Shelter](../src/world/shelter.ts) cho nhà, hiên, kho, kính, quầy và chuồng đã mở. Đầu và đuôi vệt nghiêng đều phải ở trên mái. Mở cửa hoặc cửa sổ thay bóng và tầm nhìn, không mở lỗ trên mái. Độ ướt hình ảnh áp dụng cho nền lộ thiên, gỗ bến và giọt trên mái kính. Gợn mưa trên mặt hồ độc lập với phao. Không tạo lần tưới hoặc đổi độ ẩm trong kính.
+- H04 và W08. Đèn hiên, đường mòn và bến tự sáng khi trời tối. Nhắm đèn để thắp hoặc tắt tay, chọn “Đèn tự động” để trả về Auto. Công tắc trong nhà xoay vòng Auto → Tắt → Bật → Auto cho hiên và đèn trần. Trạng thái tay ưu tiên cho tới khi người chơi đổi hoặc hết phiên. Lò riêng. [Kết quả](evidence/08C/README.md).
 
 ### Hợp đồng tích hợp toàn phase
 

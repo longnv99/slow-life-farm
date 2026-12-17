@@ -168,5 +168,5 @@ export function terrain(air: Surroundings) {
   geo.computeVertexNormals()
   const mesh = new Mesh(geo, material)
   mesh.receiveShadow = true
-  return { mesh, update }
+  return { mesh, update, moisture }
 }

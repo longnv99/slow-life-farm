@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { expanded } from '../fullFarm'
-import { open, snapshot, trackScene, walk } from './support'
+import { controls, open, snapshot, trackScene, walk } from './support'
 
 // Observe actual one-shot buffers at the Web Audio boundary, without a game hook.
 // Existing farm cues use offsets into the shared 1 s noise buffer.
@@ -45,4 +45,46 @@ for (const touch of [false, true]) test.describe(touch ? 'stick' : 'keyboard', (
       expect(after.plots[id]!.moisture).toBe(farm.plots[id]!.moisture)
     expect(errors).toEqual([])
   })
+})
+
+test('08C ENV-06 W08 W11 H04 daylight, manual lamp through rain and Auto at night', async ({page}) => {
+  await trackScene(page)
+  await page.addInitScript(() => {
+    const proto = WebGL2RenderingContext.prototype
+    const get = proto.getUniformLocation
+    proto.getUniformLocation = function (program,name) {
+      const loc = get.call(this,program,name)
+      if (loc && name === 'skyState')
+        Object.assign(window,{ sky:() => Array.from(this.getUniform(program,loc) as Float32Array) })
+      return loc
+    }
+  })
+  const errors = await open(page)
+  const sky = () => page.evaluate(() => (window as Window & { sky?:()=>number[] }).sky!())
+  const hud = page.locator('.feedback')
+  const aim = controls(page,false)
+  await aim(1.26,-1.8,1.4)
+  await expect(hud).toContainText('Thắp · Đèn hiên')
+  await page.keyboard.press('e')
+  await expect(hud).toContainText('Tắt · Đèn hiên')
+  await page.keyboard.press('e')
+  await expect(hud).toContainText('Thắp · Đèn hiên')
+  await page.keyboard.press('Escape')
+  const click = (name:RegExp) => page.getByRole('button',{name}).click()
+  await click(/Thời tiết & giờ/)
+  await click(/Creative/)
+  await page.getByRole('slider',{name:/Giờ trời/}).press('End')
+  await click(/Mưa tắt/)
+  expect((await sky())[0]).toBe(1)
+  await click(/Tiếp tục/)
+  await expect.poll(async () => (await sky())[3]).toBeGreaterThan(.08)
+  const mid = await sky()
+  expect(mid[0]).toBeGreaterThan(0)
+  expect(mid[0]!+mid[3]!).toBeCloseTo(1)
+  await expect.poll(async () => (await sky())[3],{timeout:20000}).toBe(1)
+  expect((await sky())[0]).toBe(0)
+  await expect(hud).toContainText('Thắp · Đèn hiên')
+  await click(/Đèn tự động/)
+  await expect(hud).toContainText('Tắt · Đèn hiên')
+  expect(errors).toEqual([])
 })

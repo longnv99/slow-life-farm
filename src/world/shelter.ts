@@ -54,13 +54,13 @@ export class Shelter {
   active(i: number) { return this.enabled[i] }
 
   // A vertical sample hits the upper roof first where porch and house overlap.
-  height(x: number, z: number) {
+  height(x: number, z: number, pad = 0) {
     let height = 0
     for (let i = 0; i < roofs.length; i++) {
       const r = roofs[i]!
       const dx = Math.abs(x-r.x), dz = z-r.z
-      if (dx <= r.halfX && Math.abs(dz) <= r.halfZ && this.enabled[i])
-        height = Math.max(height, r.top - dx*r.slope + dz*r.tilt)
+      if (dx <= r.halfX+pad && Math.abs(dz) <= r.halfZ+pad && this.enabled[i])
+        height = Math.max(height, r.top - Math.max(0,dx-pad)*r.slope + dz*r.tilt + pad*Math.abs(r.tilt))
     }
     return height
   }

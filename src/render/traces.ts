@@ -58,8 +58,9 @@ export function traces(air: Surroundings) {
     b.rings*b.drops)
   drops.frustumCulled = false
   const random = generator(682)
+  const span = 12
   const seeds = Array.from({length:b.rain}, () => ({
-    x: random()*16, z: random()*16, phase: random()*8, speed: 6 + random()*2,
+    x: random()*span, z: random()*span, phase: random()*8, speed: 6 + random()*2,
   }))
   const lines = new BufferGeometry()
   const points = new BufferAttribute(new Float32Array(b.rain*6),3).setUsage(DynamicDrawUsage)
@@ -72,18 +73,25 @@ export function traces(air: Surroundings) {
   function shower(p: Point, steady: boolean) {
     rain.visible = air.rain > .015
     if (!rain.visible) return
-    rain.material.opacity = air.rain * (steady ? .13 : .3)
+    rain.material.opacity = air.rain * (steady ? .14 : .37)
+    const sky = air.sky
+    const lean = steady ? .32 : .76
+    const dx = sky.driftX*lean, dz = sky.driftZ*lean
     let count = 0
-    // Wrap only the outer edges of the field. A falling streak stays in one
-    // world column, even if the camera moves across the eave during its fall.
+    // A streak moves with the integrated breeze, not with the camera.
+    // Clip the entire segment, including sloped roofs and the outer edge of the eaves.
     for (const seed of seeds) {
-      const x = seed.x + 16*Math.round((p.x-seed.x)/16)
-      const z = seed.z + 16*Math.round((p.z-seed.z)/16)
+      const x = seed.x + dx + span*Math.round((p.x-seed.x-dx)/span)
+      const z = seed.z + dz + span*Math.round((p.z-seed.z-dz)/span)
       const y = 8 - (seed.phase + air.time*seed.speed)%8
-      const roof = air.shelter.height(x,z)
+      const length = (steady ? .09 : .18) * seed.speed/7
+      const sx = lean*sky.value.windX/seed.speed, sz = lean*sky.value.windZ/seed.speed
+      const pad = length*Math.max(Math.abs(sx),Math.abs(sz)) + .0001
+      const roof = air.shelter.height(x,z,pad)
       if (y <= roof) continue
-      points.setXYZ(count++,x,y,z)
-      points.setXYZ(count++,x,Math.max(roof,y-.16),z)
+      const fall = Math.min(length,y-roof)
+      points.setXYZ(count++,x-sx*fall,y,z-sz*fall)
+      points.setXYZ(count++,x,y-fall,z)
     }
     lines.setDrawRange(0,count)
     points.needsUpdate = true

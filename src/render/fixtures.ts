@@ -1,4 +1,4 @@
-import { BoxGeometry, Group, Mesh, MeshBasicMaterial, type Object3D } from 'three'
+import { BoxGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Object3D } from 'three'
 import { slots, teaTables, type Fixtures } from '../world/fixtures'
 import { fireplace } from './hearth'
 import { teaSet } from './tea'
@@ -36,6 +36,18 @@ export function furniture() {
     }
     return p.finish(group)
   })
+  // The porch switch also controls a warm pendant inside the cabin.
+  const pendant = new PointLight('#ffbd77',0,4,2)
+  pendant.position.set(0,2.72,6)
+  group.add(pendant)
+  box(dark,0,4.66,6,.025,3.08,.025)
+  p.oval(brass,0,3.13,6,.31,.085,.31)
+  p.oval(dark,0,2.82,6,.18,.042,.18)
+  p.finish(group)
+  p.oval('#ebce9a',0,2.97,6,.178,.17,.178)
+  const globe = p.finish(group)
+  globe.material.emissive.set('#ffcf85')
+  let last = -1
   const fire = fireplace(group)
   const trays = teaTables.map(table => teaSet(group,table))
   for (let i = 0; i < 7; i++) box(i%2 ? green : '#58816e', 0, .1+i*.183, 0, 1.6, .18, .065)
@@ -45,6 +57,7 @@ export function furniture() {
     box(brass, -.67, .6, s*.075, .045, .26, .045)
   }
   const shutter = p.finish(group)
+  for (const panel of [door, shutter, ...store]) panel.castShadow = true
   box(pine, 0, .16, 0, 1.38, .31, .067)
   box(dark, 0, .025, .3, 1.37, .05, .58)
   for (const s of [-1,1]) {
@@ -95,6 +108,11 @@ export function furniture() {
     align(door, f.door.body)
     store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
     fire(f,steady)
+    const fade = last < 0 || f.clock < last ? 1 : 1-Math.exp(-9*(f.clock-last))
+    last = f.clock
+    const target = f.brightness('porch-light')
+    pendant.intensity += (target*19-pendant.intensity)*fade
+    globe.material.emissiveIntensity = pendant.intensity*.09
     align(shutter, f.window.body)
     align(drawer, f.drawer.body)
     drawer.position.z -= f.drawer.body.d/2 - .06

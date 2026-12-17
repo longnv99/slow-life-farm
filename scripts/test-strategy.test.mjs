@@ -413,6 +413,15 @@ test('tool leaf, shared grip, view and directly modified specs have distinct pat
   ])
 })
 
+test('08C keeps W05–08 W11 across weather, lamp, roof, material and shader changes', () => {
+  for (const file of ['core/environment.ts','world/fixtures.ts','world/atmosphere.ts','world/shelter.ts',
+    'render/lighting.ts','render/sky.ts','render/Deck.tsx','render/batch.ts','render/breeze.ts','render/traces.ts']) {
+    const result = plan(['src/'+file],{task:'sub-phase'})
+    checkUnits(result,[...core,'surroundings'])
+    includes(result,'surroundings')
+  }
+})
+
 test('PB-06 follows ground, shelter, vegetation, motion, audio and the shared frame', () => {
   for (const file of ['world/ground.ts','world/shelter.ts','world/surroundings.ts','render/breeze.ts',
     'render/nature.ts','render/traces.ts','render/terrain.ts','render/Lake.tsx','audio/footsteps.ts',

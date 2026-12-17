@@ -232,3 +232,9 @@ Chủ dự án xác nhận tiếp tục tính giây active khi mất mạng. Kh�
 Chủ dự án cho phép riêng [08B](evidence/08B/README.md) trên 08A `5a337cf`. Giữ base tích lũy `a67ba2e`, toàn bộ issue, trạng thái PARTIAL và nghĩa vụ nghiệm thu trước. Dừng trước 08C. Không cam kết phát hành hoặc chi phí.
 
 Dùng [Open-Meteo](https://open-meteo.com/en/terms) miễn phí trong phạm vi thử nghiệm phi thương mại. [Giấy phép dữ liệu](https://open-meteo.com/en/licence) và giới hạn dịch vụ áp dụng riêng. Không thêm máy chủ, khóa hoặc thư viện. Chỉ lưu một mẫu Đà Lạt đã lọc, tách khỏi world và settings. Local cần thao tác có giải thích trước mỗi lần chọn, dùng vùng làm tròn 0,1° trong bộ nhớ, bỏ khi rời. Creative chỉnh môi trường độc lập với bản nháp 07D. Xem [quy tắc](TIME_WEATHER.md).
+
+#### Mở rộng D84 đến 08C · 17/12/2026
+
+Chủ dự án cho phép riêng [08C](evidence/08C/README.md) trên 08B `c90b486`. Base tích hợp 08 vẫn là `a67ba2e`. Giữ toàn bộ issue, ngưỡng, trạng thái PARTIAL, thiết bị, stress, soak và playtest đã yêu cầu. Dừng trước 08D.
+
+[Hình và đèn](TIME_WEATHER.md) dùng snapshot v1 của tick, nội suy theo giây active. Thời tiết ảnh hưởng mô phỏng theo luật 08A ngay khi nhận mẫu. Dùng lại proxy mái 06B, kênh đèn 07 và hai lượt vẽ cảnh, giới hạn cập nhật bóng và phản chiếu. Đèn trần dùng chung công tắc hiên, mỗi đèn ngoài trời giữ lựa chọn tay trong phiên. Không thêm cờ save, dịch vụ, thư viện hay chi phí.

@@ -1,0 +1,110 @@
+{
+  "flags": [],
+  "warnings": [],
+  "comparison": "UNVERIFIED: missing or incompatible baseline",
+  "samples": [
+    {
+      "route": "porch",
+      "duration": 60000,
+      "browser": "160.0.8195.19",
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "frames": 3601,
+      "ms": 60014.299999999996,
+      "mean": 60.00236610274552,
+      "fps": 59.880239520968516,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "maxFrameMs": 16.80000000000291,
+      "longFrames50ms": 0,
+      "longFrames100ms": 0,
+      "medianDraws": 48,
+      "maxDraws": 96,
+      "before": {
+        "usedSize": 36202348,
+        "totalSize": 62631936,
+        "embedderHeapUsedSize": 3872768,
+        "backingStorageSize": 16774066
+      },
+      "after": {
+        "usedSize": 16696068,
+        "totalSize": 25669632,
+        "embedderHeapUsedSize": 4021776,
+        "backingStorageSize": 16514979
+      }
+    },
+    {
+      "route": "porch",
+      "duration": 60000,
+      "browser": "160.0.8195.19",
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "frames": 3588,
+      "ms": 60014.3,
+      "mean": 59.785751062663394,
+      "fps": 59.880239520968516,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "maxFrameMs": 83.29999999999563,
+      "longFrames50ms": 1,
+      "longFrames100ms": 0,
+      "medianDraws": 48,
+      "maxDraws": 96,
+      "before": {
+        "usedSize": 35366040,
+        "totalSize": 63418368,
+        "embedderHeapUsedSize": 3869392,
+        "backingStorageSize": 16774065
+      },
+      "after": {
+        "usedSize": 43979064,
+        "totalSize": 87273472,
+        "embedderHeapUsedSize": 8097016,
+        "backingStorageSize": 17286193
+      }
+    },
+    {
+      "route": "porch",
+      "duration": 60000,
+      "browser": "160.0.8195.19",
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "frames": 3590,
+      "ms": 60014.3,
+      "mean": 59.81907645344526,
+      "fps": 59.880239520968516,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "maxFrameMs": 50,
+      "longFrames50ms": 0,
+      "longFrames100ms": 0,
+      "medianDraws": 48,
+      "maxDraws": 96,
+      "before": {
+        "usedSize": 47191564,
+        "totalSize": 66564096,
+        "embedderHeapUsedSize": 3867408,
+        "backingStorageSize": 16774066
+      },
+      "after": {
+        "usedSize": 19626308,
+        "totalSize": 24621056,
+        "embedderHeapUsedSize": 4021696,
+        "backingStorageSize": 16514979
+      }
+    }
+  ],
+  "status": "measured",
+  "run": "run-dJRIBZ",
+  "build": "abaab9ae4f024384bd32de6e5c731ac0f462e84738fce9bdb8d236466057a850",
+  "dist": "2d8b40644ed893c80bf8754f5dab9e464a14f9774cbaf2908a7faacb927ed8c0",
+  "key": "89102e50fe1f171a6eb3b1bb3aec62da97fd7afd8c0310639aedeabb56f3757b",
+  "digest": "884af10ebefeaf1682b998a227e858d457d892eb1e87be886c30fb736ad554e0",
+  "time": 1797488497769
+}
