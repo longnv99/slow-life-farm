@@ -25,6 +25,8 @@ export type Animal = Point & {
   produced: number
   collected: number
 }
+export const knownAnimal = (a: Animal) => a.bond > 0 || a.collected > 0 || a.petAt >= 0
+
 export type Bin = { food: number; water: number }
 export type Herd = {
   pens: Record<(typeof pens)[number], Bin>

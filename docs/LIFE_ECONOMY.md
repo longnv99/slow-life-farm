@@ -4,6 +4,12 @@ Inventory stack theo itemId, 24 slot × 99; kho nhà 48 slot × 99; hotbar 6 d�
 Mở cửa/cửa sổ, bật đèn Auto/On/Off, ngồi ghế, nằm nghỉ, pha trà/cà phê, lò sưởi, nấu ăn. Không hunger/stamina người chơi. Nghỉ chỉ là lựa chọn; không skip giờ thực. Nấu 4 recipe: salad (xà lách+cà chua), trứng chiên (trứng), cá nướng (cá), súp rau (cà rốt+khoai); 2–5s tương tác, cancel trước commit không mất đồ. Thức ăn dùng để thưởng thức hoặc bán, không buff bắt buộc. Trang trí 12 vật phẩm ban đầu, vị trí snap cố định, preview, rotate, confirm/cancel, không chặn cửa/lối đi. Journal cây, cá, vật nuôi, recipe; mở khóa khi lần đầu tương tác/thu hoạch. Không checklist ép buộc.
 AC LIFE-01 giao dịch atomic, kho đầy/thiếu tiền không thay đổi; LIFE-02 cứu trợ không tạo vòng lặp bán vô hạn (hạt cứu trợ không bán); LIFE-03 nấu cancel/reload không duplicate; LIFE-04 trang trí không chặn lối, save đúng; LIFE-05 mọi hoạt động tùy chọn, không penalty; LIFE-06 journal và unlock đúng.
 
+## Trang trí và nhật ký 07D
+
+- Nhìn vào mặt kệ bên phải cửa trong nhà. Dùng E, nhấp hoặc chạm Tương tác để chọn món. Rê hoặc vuốt để ngắm, tiến gần khi cần. Ô sáng kèm số và góc cho biết có thể đặt. Nếu vướng, xem lý do ở tâm nhìn. Xoay từng 90°, xác nhận bằng Tương tác. Nhắm món đã đặt để nhấc, chuyển, xoay hoặc cất. Hủy bằng nút, chuột phải hoặc phím hủy. Cất một món để đổi chỗ khi kệ đầy.
+- Thử trong Creative từ bảng chọn. Bỏ bản nháp, thoát Creative hay tải lại đều về bố trí thật. Không dùng kho hoặc xu và không bù giờ. Chỉnh môi trường vẫn thuộc 08.
+- Tab hoặc nút hình sách mở nhật ký. Vườn ghi ID ở lần thu thành công đầu, Bếp ghi khi nấu thành công. Đàn hiện từng con đã vuốt ve hoặc thu sản phẩm theo bond, petAt và collected, kèm loài, sản phẩm và gắn bó. Cá hiện loài đã bắt, kể cả thả, cùng kỷ lục. Không suy từ tồn kho hoặc yêu cầu hoàn tất trang. Dấu vàng trên sách báo mục vừa ghi trong phiên.
+
 ## Bếp 07C
 
 Mở Bàn bếp bằng E, nhấp hoặc chạm Tương tác. Chọn món để xem số có trong túi và số cần, đổi loài cá nếu muốn. Lấy hàng từ kho qua Túi & kho nhà trước khi nấu. Đóng bảng hoặc hủy trước khi gửi không tốn nguyên liệu. Dùng nút Hủy, chuột phải, phím hủy, đổi dụng cụ hoặc rời đích. Mở menu tạm dừng cũng ngắt việc nấu. Không cần giữ nút hoặc bấm theo nhịp.

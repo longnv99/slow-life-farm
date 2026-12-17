@@ -10,7 +10,7 @@ export const meals = {
 export type RecipeId = keyof typeof meals
 export const recipes = Object.keys(meals) as RecipeId[]
 
-// Persistent IDs only. Snap transforms and path clearance belong to 07D.
+// Persist stable IDs only. Transforms live in world/decor.ts.
 export const decorations = [
   'vase', 'planter', 'rug', 'cushion', 'clock', 'painting',
   'basket', 'books', 'lantern', 'teapot', 'wreath', 'figurine',
@@ -19,7 +19,7 @@ export const slots = [
   'snap-01', 'snap-02', 'snap-03', 'snap-04', 'snap-05', 'snap-06',
   'snap-07', 'snap-08', 'snap-09', 'snap-10', 'snap-11', 'snap-12',
 ] as const
-type Placement = {
+export type Placement = {
   id: (typeof decorations)[number]
   slot: (typeof slots)[number]
   rotation: 0 | 90 | 180 | 270

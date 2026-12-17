@@ -6,7 +6,7 @@ const labels: Record<Action, string> = {
   forward: 'Tiến', back: 'Lùi', left: 'Sang trái', right: 'Sang phải',
   run: 'Chạy', jump: 'Nhảy', act: 'Tương tác', cancel: 'Hủy',
   slot1: tools[0], slot2: tools[1], slot3: tools[2], slot4: tools[3], slot5: tools[4], slot6: tools[5],
-  inventory: 'Túi đồ', journal: 'Sổ câu', hud: 'Ẩn / hiện',
+  inventory: 'Túi đồ', journal: 'Nhật ký', hud: 'Ẩn / hiện',
 }
 
 type Props = {

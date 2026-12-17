@@ -30,6 +30,8 @@ Ngày 17/12/2026, D79 mở đến 07C trên `df2da33`. [D82](../docs/DECISIONS.m
 
 Sau 07C. LIFE-04–06, H12–16. Mười hai món snap, preview, xoay, đặt, hủy, nhấc lại. Dùng ID cố định, slot và góc hợp lệ. Thử Creative bằng bản nháp tách biệt. Gộp sổ cây, đàn, cá và món qua dữ liệu domain, không phục dựng lịch sử không có trong save.
 
+Ngày 17/12/2026, D79 mở đến 07D trên `26f4988`. [D83](../docs/DECISIONS.md) và [bằng chứng](../docs/evidence/07D/README.md). Giữ nguyên các issue và nghiệm thu cũ. Dừng sau 07D, chưa đóng 07, chưa mở 08.
+
 ## Ràng buộc và gate
 
 - **Luật** — LIFE-03 nấu, hủy, reload không nhân đôi. LIFE-04 trang trí lưu đúng và không chặn cửa/lối đi. LIFE-05 mọi hoạt động tùy chọn, không penalty, không skip giờ. LIFE-06 sổ và unlock đúng ID. Giữ LIFE-01–02.

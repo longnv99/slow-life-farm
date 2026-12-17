@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 07D · 17/12/2026
+
+[Hai kệ và 12 mô hình](../src/render/decor.ts) dựng trong dự án bằng Three.js và Parts. Bình cúc, sen đá, thảm dệt nhỏ, gối thêu, đồng hồ gỗ, tranh đồi thông, giỏ quýt, sách cũ, đèn bão, ấm men ngọc, vòng lá và vịt gỗ. [Đĩa đỡ](../src/render/hands.ts) dùng chung rig tay. Sổ dùng lại SVG cây, cá và món. Dùng âm tổng hợp đã có, không thêm tài sản ngoài, giấy phép hay dependency. [Ảnh và clip production](evidence/07D/README.md) từ fixture, chưa duyệt art cuối.
+
 ## 07C · 17/12/2026
 
 [Bếp, đồ dùng, nguyên liệu và món](../src/render/kitchen.ts) dựng procedural với Three.js và Parts hiện có. [Minh họa SVG](../src/ui/Kitchen.tsx) dùng chung trong bảng chọn, thành phẩm, túi và quầy. [Âm chế biến](../src/audio/farm.ts) tổng hợp Web Audio, dùng lại tiếng men và nhấp môi. Tạo trong dự án, không nhập tài sản ngoài, không thêm giấy phép hoặc dependency. Đây là hình gameplay của 07C, chưa duyệt art cuối. [Ảnh và clip](evidence/07C/README.md) từ build với dữ liệu thử.

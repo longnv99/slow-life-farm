@@ -1,5 +1,12 @@
 # Known issues
 
+## 07D · 17/12/2026
+
+- **H07D-01 · UNVERIFIED.** [H12–16](evidence/07D/README.md) cần playtest tay thật khi nhìn chéo ở sát mép kệ, cầm từng hình dạng, nhắm vật mỏng, thao tác lặp, xoay máy và đa chạm. Kiểm Giảm rung, độ trễ âm, tương phản, hỗ trợ đọc màn hình, Android/iOS thật, Chrome/Edge desktop và khôi phục sau khi đóng cưỡng bức trong lúc ghi. Theo dõi chi phí lần nâng đầu và khung dài cùng tải nền ở 11.5.
+- **H07D-02 · OPEN.** Trong [lượt D2](evidence/07D/README.md) hai worker, ca bếp 07C sau reload và lò 07A touch dừng ở bước đi ngang trước ghế, ca PB-06 touch thiếu tín hiệu bùn 230 ms. Các ca qua riêng và ở D3 trên cùng build, chưa tách nguyên nhân. Kiểm lại hướng nhìn, tọa độ dừng, nhịp khung và trạng thái AudioContext dưới tải khi nghiệm thu 07. Giữ timeout và assertion.
+- **H07D-03 · OPEN.** [Phòng 12 món](evidence/07D/README.md) trên Iris Xe, lò bật, đứng nhìn kệ. P2 có khung 133,3 và 533,3 ms ở hai mẫu riêng, chưa cô lập nguyên nhân. Khi kiểm lại cần đối chiếu với cùng cảnh kệ trống, ghi tải nền, trace main thread và GPU, kiểm khi đưa tay, xoay, đặt, lặp trên máy đích. Giữ yêu cầu 11.5.
+- Giữ nguyên H07A-01/02, H07B-01, H07C-01, K11-02, các issue 06A/06B và mọi yêu cầu thiết bị, stress, soak, duyệt hình và nghiệm thu cũ. Chưa đóng 07.
+
 ## 07C · 17/12/2026
 
 - **H07C-01 · UNVERIFIED.** [Bếp H09–H11](evidence/07C/README.md) cần playtest với chuột, bàn phím và Android/iOS thật. Kiểm độ vươn và ngón tay khi nhìn chéo từ mép bàn, đổi hướng hoặc Giảm rung, cảm giác nâng món, rung và độ trễ âm trên loa/tai nghe. Kiểm giá món qua phiên dài. Chưa duyệt art cuối, stress, soak hoặc đóng cưỡng bức đúng lúc ghi trên máy đích.

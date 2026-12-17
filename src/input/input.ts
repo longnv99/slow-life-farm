@@ -3,7 +3,7 @@ import { preview, timing } from '../config'
 import { actions, defaultControls, normalizeKey, type Action } from './controls'
 
 export type Supply = CropId | 'fertilizer'
-export type Command = 'act' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'autoLight' | number | { supply: Supply }
+export type Command = 'act' | 'putAway' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'autoLight' | number | { supply: Supply }
 
 export type InputFrame = {
   jump: boolean

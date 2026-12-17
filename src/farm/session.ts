@@ -1,4 +1,5 @@
 import { purchase, type Purchase } from './expansion'
+import { knownAnimal } from '../animals/herd'
 import { species } from '../animals/config'
 import type { SaveRepository } from '../persistence/save'
 import { act, advance, irrigate, createFarm, stage, type Action, type Farm, type Plot, type Result } from './farm'
@@ -16,9 +17,10 @@ import { Contacts, type Intent } from '../world/contact'
 import { bodies, type Body } from '../world/layout'
 import { Fixtures } from '../world/fixtures'
 import { prepare, type Serving, type MealOrder } from './cooking'
+import { Decor, type Ornament } from '../world/decor'
 import { meals } from './homestead'
 
-type Panel = 'shop' | 'storage' | 'kitchen'
+type Panel = 'shop' | 'storage' | 'kitchen' | 'decor'
 
 export type Effect = {
   id: string
@@ -88,6 +90,47 @@ export class FarmSession {
     return this.inventoryPending ? this.committed : this.farm
   }
 
+  newEntry = false
+  get journalFarm() { return this.loaded ? this.committed : this.farm }
+
+  readonly decor = new Decor()
+  get layout() { return this.decor.layout(this.farm.homestead.decorations) }
+  get creative() { return !!this.decor.draft }
+
+  tryLayout() {
+    if (!this.writable || this.decor.held || this.serving || this.inventoryPending) return
+    this.decor.draft = this.layout.map(p => ({ ...p }))
+    this.notify()
+  }
+
+  discardLayout() {
+    this.decor.cancel()
+    delete this.decor.draft
+    this.notify()
+  }
+
+  lift(id: Ornament) {
+    if ((!this.creative && !this.writable) || this.inventoryPending || this.serving) return false
+    if (!this.decor.lift(id,this.layout)) return false
+    this.contacts.local(this.decor.targets.find(b => b.id === 'decor-'+id) ?? bodies.find(b => b.id === 'shelf-front')!,
+      'lift', this.time, 0)
+    return true
+  }
+
+  place(pose: Pose, putAway = false) {
+    if (!this.creative && !this.writable) return ''
+    const next = this.decor.confirm(pose,this.layout,this.obstacles,putAway)
+    if (!next) return ''
+    this.contacts.local({ ...pose, id:'shelf' },'wood',this.time,0)
+    if (this.creative) {
+      this.decor.draft = next
+      return 'Đã thay đổi bản nháp'
+    }
+    const farm = { ...this.farm, homestead:{ ...this.farm.homestead, decorations:next } }
+    void this.commitExchange(this.farm,{ ok:true, farm, message:'' })
+    return putAway ? 'Cất vào bộ trang trí' : 'Đặt lên kệ'
+  }
+
   readonly fixtures = new Fixtures(this.contacts)
   get gate() { return this.fixtures.gate.body }
   get obstacles() { return this.fixtures.obstacles(this.farm.unlocks.greenhouse) }
@@ -110,6 +153,8 @@ export class FarmSession {
       }
     }
     out.length = this.agents.length
+    this.decor.layout(this.farm.homestead.decorations)
+    for (const b of this.decor.targets) out.push(b)
     for (const b of this.obstacles) out.push(b)
     return out
   }
@@ -125,6 +170,11 @@ export class FarmSession {
 
   step(seconds: number, pulse: boolean, weather: Weather, eye?: Pose, night = false) {
     if (this.status !== 'ready' || this.trading) return
+    if (this.decor.held) {
+      this.decor.elapsed += seconds
+      this.decor.turn = Math.max(0, this.decor.turn-seconds)
+    }
+    if (this.creative) return
     this.time += seconds
     if (this.caring && this.time - this.caring.intent.start > this.caring.duration + .48)
       this.caring = undefined
@@ -146,7 +196,7 @@ export class FarmSession {
   }
 
   angle(eye: Pose, dt: number, press: boolean, held: boolean, water?: Water) {
-    if (this.status !== 'ready' || this.savingCatch || this.trading) return
+    if (this.creative || this.status !== 'ready' || this.savingCatch || this.trading) return
     const caught = this.fishing.step(eye, dt, press, held, total(this.farm.journal) + 1, water)
     if (!caught) return
     this.farm = { ...this.farm, pendingCatch: caught, journal: record(this.farm.journal, caught) }
@@ -181,7 +231,7 @@ export class FarmSession {
   }
 
   get writable() {
-    return this.status === 'ready' && !this.trading && !this.savingCatch &&
+    return !this.creative && this.status === 'ready' && !this.trading && !this.savingCatch &&
       !this.farm.pendingCatch && !this.fishing.locked
   }
 
@@ -265,7 +315,7 @@ export class FarmSession {
   }
 
   changeSpeed(speed: Speed) {
-    if (this.status !== 'ready' || this.trading) return
+    if (this.creative || this.status !== 'ready' || this.trading) return
     this.farm = { ...this.farm, speed }
     this.changed(true)
   }
@@ -282,7 +332,7 @@ export class FarmSession {
   }
 
   visit(panel: Panel) {
-    if (this.status === 'ready' && !this.fishing.locked) this.openPanel(panel)
+    if ((panel === 'decor' || !this.creative) && this.status === 'ready' && !this.fishing.locked) this.openPanel(panel)
   }
 
   serving?: Serving
@@ -338,7 +388,7 @@ export class FarmSession {
 
   // The order references the exact preview. A second submit cannot reuse it.
   async exchange(preview: Farm, order: Order | Purchase | 'relief') {
-    if (this.status !== 'ready' || this.trading || this.savingCatch || this.serving || this.farm !== preview)
+    if (this.creative || this.status !== 'ready' || this.trading || this.savingCatch || this.serving || this.farm !== preview)
       return 'Giao dịch đã thay đổi'
     if (this.fishing.locked && (!preview.pendingCatch || order === 'relief' || order.kind !== 'deposit'))
       return 'Hãy thu cần trước'
@@ -379,7 +429,7 @@ export class FarmSession {
 
   get canReplace() {
     return (
-      !!this.repository?.replace && (this.status === 'ready' || (!this.loaded && this.status === 'error'))
+      !this.creative && !!this.repository?.replace && (this.status === 'ready' || (!this.loaded && this.status === 'error'))
     )
   }
 
@@ -389,7 +439,7 @@ export class FarmSession {
   }
 
   async manualSave() {
-    if (this.status !== 'ready' || this.trading) return false
+    if (this.creative || this.status !== 'ready' || this.trading) return false
     this.dirty = true
     await this.flush()
     return this.status === 'ready'
@@ -442,6 +492,15 @@ export class FarmSession {
         this.contacts.settle(batch, saved.revision, this.time)
         this.revision = saved.revision
         const inventoryChanged = this.committed.inventory !== snapshot.inventory
+        const previous = this.committed
+        if (snapshot.homestead.crops.length > previous.homestead.crops.length ||
+            snapshot.homestead.recipes.length > previous.homestead.recipes.length ||
+            (snapshot.journal !== previous.journal && Object.keys(snapshot.journal).length > Object.keys(previous.journal).length) ||
+            snapshot.herd.animals.some((a,i) => knownAnimal(a) &&
+              (!previous.herd.animals[i] || !knownAnimal(previous.herd.animals[i]!)))) {
+          this.newEntry = true
+          this.notify()
+        }
         this.committed = snapshot
         if (inventoryChanged) this.notify()
         this.lastSaved = saved.data.activeSeconds

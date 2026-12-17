@@ -5,7 +5,6 @@ import { Saves } from './Saves'
 import type { Farm } from '../farm/farm'
 import type { FarmSession } from '../farm/session'
 import { fish, ids, rarity, rod, type FishId } from '../fishing/config'
-import { total } from '../fishing/journal'
 import type { Interaction } from '../world/interaction'
 
 const colors = {
@@ -125,36 +124,26 @@ export function LineHud({ line, assist }: { line: Status; assist: boolean }) {
   )
 }
 
-export function Journal({ farm }: { farm: Farm }) {
+export function FishPages({ farm }: { farm: Farm }) {
   return (
     <>
-      <h2 id="pause-heading">Sổ câu cá</h2>
-      <p>
-        {Object.keys(farm.journal).length} / {ids.length} loài · {total(farm.journal)} lần bắt
-      </p>
       <section className="journal">
+        {!Object.keys(farm.journal).length && <p>Trang này dành cho cá bạn từng bắt, kể cả những con đã thả về hồ.</p>}
         {ids.map((id) => {
           const e = farm.journal[id]
+          if (!e) return null
           return (
-            <article key={id} className={e ? '' : 'unknown'}>
+            <article key={id}>
               <FishArt id={id} />
               <strong>
                 {fish[id].name} · {rarity(id)}
               </strong>
               <div>{fish[id].habitat}</div>
-              {e ? (
-                <>
-                  <div>
-                    Bắt {e.count} · Giữ {e.kept} · Thả{' '}
-                    {e.count - e.kept - Number(farm.pendingCatch?.species === id)}
-                  </div>
-                  <b>
-                    Kỷ lục · {e.cm} cm · {e.kg} kg
-                  </b>
-                </>
-              ) : (
-                <div>Chưa gặp</div>
-              )}
+              <div>
+                Bắt {e.count} · Giữ {e.kept} · Thả{' '}
+                {e.count - e.kept - Number(farm.pendingCatch?.species === id)}
+              </div>
+              <b>Kỷ lục · {e.cm} cm · {e.kg} kg</b>
             </article>
           )
         })}

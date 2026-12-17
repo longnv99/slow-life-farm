@@ -1,5 +1,10 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+### Trang trí 07D · 17/12/2026
+
+- [Tay](../src/render/hands.ts) và đĩa gỗ cùng hệ tọa độ trước mắt, dùng lại khoảng hở tay. Nâng trong 0,25 s, xoay theo góc mới trong 0,20 s, hạ tay 0,22 s sau thả. Giảm rung bỏ nội suy phụ. Vật mẫu hiện theo đúng hướng dự kiến ở ô hợp lệ. Đích tương tác lấy từ domain, không từ tay.
+- Tiếng nâng, nấc và đặt dùng hàng phản hồi hiện có. Không ghi pose, không thêm đèn cho đèn bão. [Clip và giới hạn](evidence/07D/README.md).
+
 ### Bếp 07C · 17/12/2026
 
 - [H09–H11](INTERACTION_MATRIX.md) dùng đích Bàn bếp. [Cụm bếp](../src/render/kitchen.ts) lấy gốc từ mặt bàn. Mắt chuyển tới góc nhìn gần, pose di chuyển và kiểm tra khuất vẫn dùng vị trí thật. Giảm rung vào thẳng góc nhìn, giữ mốc thao tác, bỏ dao động lửa và luồng hơi phụ. Hủy trả điều khiển ngay.

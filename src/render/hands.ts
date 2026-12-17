@@ -1,7 +1,8 @@
-import { Group, Matrix4, Object3D, Quaternion, Vector3, type PerspectiveCamera } from 'three'
+import { CylinderGeometry, Group, Matrix4, Object3D, Quaternion, Vector3, type PerspectiveCamera } from 'three'
 import type { FarmSession } from '../farm/session'
 import { land, type Body } from '../world/layout'
 import { gap, nearby, type Pose } from '../world/navigation'
+import { Parts } from './parts'
 import { HandMotion } from './handMotion'
 import { harvestBasket } from './harvestBasket'
 import { handModels } from './handModel'
@@ -256,6 +257,9 @@ export function hands() {
   const left = limb(models.left, -1),
     right = limb(models.right, 1)
   const blade = new Vector3(), handle = new Vector3()
+  let offering: Object3D | undefined
+  let source: Object3D | undefined
+  let release = 0
   let carried: Object3D | undefined
   const level = new Quaternion(),
     pitchAxis = new Vector3(1, 0, 0)
@@ -263,6 +267,11 @@ export function hands() {
     body = new Group()
   group.add(body, line.effects)
   body.add(left.root, right.root)
+  const board = new Parts()
+  board.add(new CylinderGeometry(.132,.121,.016,24),'#ba7948',0,-.008,0,1,1,1)
+  board.add(new CylinderGeometry(.133,.133,.004,24),'#f4cc86',0,-.004,0,1,1,1)
+  const platter = board.finish(body)
+  platter.visible = false
   const implementsList = implementsForHands()
   const catchRig = landingRig(body, left, line, implementsList[3]!)
   const tools: Object3D[] = [...implementsList, line.grip]
@@ -293,6 +302,7 @@ export function hands() {
     plant?: Object3D,
     animal?: Object3D,
     serving?: { anchor: Object3D; weight: number; support?: Object3D; shaft?: boolean },
+    ornament?: Object3D,
   ) {
     let free = Infinity
     for (const b of session.obstacles) free = Math.min(free, distance(camera, b))
@@ -391,7 +401,50 @@ export function hands() {
     basket.update(session.previewEffect, session.time, shown === 4 ? session.effect : undefined, gardening.fruit)
     const { gesture, preview } = session.fixtures
     if (carried) carried.visible = false
+    platter.visible = false
+    if (offering) offering.visible = false
     if (shown !== 0) return
+    if (ornament && session.decor.held) {
+      if (source !== ornament) {
+        if (offering) body.remove(offering)
+        source = ornament
+        offering = ornament.clone()
+        body.add(offering)
+      }
+      release = 1
+      const lift = steady ? 1 : Math.min(1,session.decor.elapsed/.25)
+      const turn = steady ? 0 : session.decor.turn/.2
+      const yaw = (session.decor.held.rotation - 90*turn*turn*(3-2*turn))*Math.PI/180
+      const y = -.46 + .19*lift*lift*(3-2*lift)
+      // Keep the palms and ornament in one camera-relative frame, including near walls.
+      body.rotation.x = pitch
+      platter.visible = true
+      platter.position.set(0,y,-.535)
+      offering!.visible = true
+      offering!.scale.setScalar(.48)
+      offering!.position.set(0,y,-.535)
+      offering!.rotation.set(0,yaw,0)
+      for (const hand of [left,right]) {
+        hand.socket.position.set(.14,y-.027,-.506)
+        hand.socket.rotation.set(-.42,.26,1.44-.22*Math.sin(turn*Math.PI))
+        hand.hand.rotation.set(0,0,0)
+        hand.curl(.26,1,0)
+        hand.solve(.25,.25)
+      }
+      return
+    }
+    if (release && !preview && !serving && !gesture) {
+      release = steady ? 0 : Math.max(0,release-dt/.22)
+      body.rotation.x = pitch
+      for (const hand of [left,right]) {
+        hand.socket.position.set(.14+.1*(1-release),-.297-.24*(1-release),-.506)
+        hand.socket.rotation.set(-.42,.26,1.44)
+        hand.hand.rotation.set(0,0,0)
+        hand.solve(.25,.25)
+      }
+      return
+    }
+    release = 0
     if (preview && flowers) {
       if (!carried) {
         carried = flowers.clone()

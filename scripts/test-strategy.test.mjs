@@ -21,6 +21,17 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('07D decor and journal keep real journeys and shared sources', () => {
+  for (const file of ['src/world/decor.ts','src/render/decor.ts','src/ui/Homestead.tsx','src/ui/homestead.css']) {
+    const p = plan([file])
+    assert.equal(p.tier,'T2')
+    checkUnits(p,['decor','fixtures','migration',...core])
+    for (const spec of ['decor','fixtures','inventory','cooking','fishing','farm','animals']) includes(p,spec)
+  }
+  for (const scope of ['save','farm','animals','cooking','fishing','hands','session','world','input'])
+    includes(plan([],{task:'sub-phase',scope:[scope]}),'decor')
+})
+
 test('T0 only for static files, combined changes take the higher risk', () => {
   assert.deepEqual(plan(['docs/ghi chú.md', 'README.md', '.editorconfig']).unit, [])
   assert.equal(plan(['phases/06a-player.md', '.gitignore']).tier, 'T0')
@@ -51,7 +62,8 @@ test('scope adds to the diff, deduplicates and selects downstream journeys', () 
   checkUnits(result, [...core, 'animals'])
   for (const name of ['animals', 'depth', 'inventory', 'fishing', 'movement', 'camera', 'loading', 'fixtures']) includes(result, name)
   includes(result, 'cooking')
-  assert.equal(result.browser.length, 9)
+  includes(result, 'decor')
+  assert.equal(result.browser.length, 10)
   assert.deepEqual(result.smoke, [])
   assert.deepEqual(result.projects, ['chromium'])
 })

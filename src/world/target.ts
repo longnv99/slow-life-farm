@@ -40,7 +40,7 @@ function entry(p: Pose, b: Body, dx: number, dy: number, dz: number) {
 // The placement reticle may snap away from the central ray. Check that
 // exact point against the same oriented surfaces used by the picker.
 export function clearPlacement(p: Pose, target: Body, fixed: readonly Body[], moving: readonly Body[], held: Body) {
-  const x = target.x - p.x, y = target.h/2 - player.eye - p.lift, z = target.z - p.z
+  const x = target.x - p.x, y = (target.base ?? 0) + target.h/2 - player.eye - p.lift, z = target.z - p.z
   const r = Math.hypot(x, y, z)
   for (const b of fixed) if (entry(p, b, x/r, y/r, z/r) < r) return false
   for (const b of moving) if (b !== held && entry(p, b, x/r, y/r, z/r) < r) return false

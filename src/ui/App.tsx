@@ -10,7 +10,8 @@ import { Saves } from './Saves'
 import { openWriter } from '../persistence/world'
 import type { Interaction } from '../world/interaction'
 import { activate, Bag, Inspector, Supplies } from './Garden'
-import { Journal, LineHud, Result } from './Fishing'
+import { Cabinet, Journal } from './Homestead'
+import { LineHud, Result } from './Fishing'
 import { tools } from '../world/layout'
 import { Input } from '../input/input'
 import { keyName } from '../input/controls'
@@ -83,6 +84,7 @@ export function App({ supported }: { supported: boolean }) {
     plotId: '',
     animal: -1,
     placing: false,
+    decorating: false,
     choosingDrink: false,
     sipping: false,
     manualLamp: false,
@@ -93,7 +95,7 @@ export function App({ supported }: { supported: boolean }) {
     supply: 'lettuce',
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
-  const [panel, setPanel] = useState<'shop' | 'storage' | 'kitchen' | 'save' | null>(null)
+  const [panel, setPanel] = useState<'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | null>(null)
   const [session] = useState(
     () =>
       new FarmSession(refresh, (next) => {
@@ -102,6 +104,7 @@ export function App({ supported }: { supported: boolean }) {
       }),
   )
   function resume() {
+    if (journal) session.newEntry = false
     setPanel(null)
     setJournal(false)
     setRemove('')
@@ -205,6 +208,7 @@ export function App({ supported }: { supported: boolean }) {
       if (dialog.current?.open && event.code !== 'Escape' &&
         (action !== 'inventory' || event.target instanceof HTMLInputElement ||
           (event.target instanceof Element && event.target.closest('.controls')))) return
+      if (session.creative && action === 'inventory') return
       if (action === 'journal') {
         event.preventDefault()
         setJournal(true)
@@ -220,6 +224,7 @@ export function App({ supported }: { supported: boolean }) {
         event.preventDefault()
         setPanel(action === 'inventory' && !dialog.current?.open ? 'storage' : null)
         setRemove('')
+        if (dialog.current?.classList.contains('journal-open')) session.newEntry = false
         setJournal(false)
         setPaused((value) => !value)
       }
@@ -314,6 +319,7 @@ export function App({ supported }: { supported: boolean }) {
               last.gathering === next.gathering &&
               last.mealProgress === next.mealProgress &&
               last.placing === next.placing &&
+              last.decorating === next.decorating &&
               last.choosingDrink === next.choosingDrink &&
               last.sipping === next.sipping &&
               last.manualLamp === next.manualLamp &&
@@ -441,6 +447,7 @@ export function App({ supported }: { supported: boolean }) {
           <Icon name="eye" />
         </button>
         <button
+          disabled={session.creative}
           aria-label="Mở túi đồ"
           title={'Túi & kho nhà (' + keyName(keys.inventory) + ')'}
           onClick={() => {
@@ -452,7 +459,9 @@ export function App({ supported }: { supported: boolean }) {
         </button>
         <button
           aria-label="Sổ câu cá"
-          title={'Sổ câu cá (' + keyName(keys.journal) + ')'}
+          aria-description={session.newEntry ? 'Nhật ký nông trại có trang mới' : 'Nhật ký vườn, đàn, cá và bếp'}
+          className={session.newEntry ? 'new-entry' : ''}
+          title={'Nhật ký ven hồ (' + keyName(keys.journal) + ')'}
           onClick={() => {
             setJournal(true)
             setPaused(true)
@@ -511,6 +520,17 @@ export function App({ supported }: { supported: boolean }) {
       )}
       {hud.manualLamp && (
         <button className="stop-tool" {...activate(() => input.send('autoLight'))}>Đèn tự động</button>
+      )}
+      {(hud.decorating || session.creative) && !stopped && (
+        <div className="arrange">
+          {hud.decorating && <>
+            <button {...activate(()=>input.send('rotate'))}>Xoay 90°</button>
+            {session.layout.some(p=>p.id===session.decor.held?.id) &&
+              <button {...activate(()=>input.send('putAway'))}>Cất</button>}
+            <button {...activate(()=>input.send('cancel'))}>Hủy</button>
+          </>}
+          {session.creative && <button onClick={()=>session.discardLayout()}>Thoát Creative</button>}
+        </div>
       )}
       {hud.placing && (
         <button className="stop-tool" {...activate(() => input.send('rotate'))}>Xoay 90°</button>
@@ -578,11 +598,17 @@ export function App({ supported }: { supported: boolean }) {
       </div>
       <dialog
         ref={dialog}
-        className={journal ? 'book' : panel && panel !== 'save' ? 'market' : ''}
+        className={journal ? 'book notebook journal-open' : panel === 'decor' ? 'book notebook' : panel && panel !== 'save' ? 'market' : ''}
         aria-labelledby="pause-heading"
         onCancel={resume}
       >
-        {panel === 'kitchen' ? (
+        {panel === 'decor' ? (
+          <Cabinet session={session} close={()=>{
+            input.interrupted = false
+            sound.unlock()
+            resume()
+          }}/>
+        ) : panel === 'kitchen' ? (
           <Kitchen session={session} close={resume} start={order => {
             if (!session.startMeal(farm, order)) return
             // Unbinding for the paused picker interrupted the previous gesture.
@@ -606,15 +632,16 @@ export function App({ supported }: { supported: boolean }) {
           </Inventory>
         ) : journal ? (
           <>
-            <Journal farm={farm} />
-            <button
-              onClick={() => {
-                setJournal(false)
-                setPaused(false)
-              }}
-            >
+            <Journal farm={session.journalFarm} />
+            <button onClick={resume}>
               Tiếp tục
             </button>
+          </>
+        ) : session.creative ? (
+          <>
+            <h2 id="pause-heading">Creative · Bản nháp</h2>
+            <button onClick={resume}>Tiếp tục</button>
+            <button onClick={()=>{session.discardLayout(); resume()}}>Thoát và bỏ bản nháp</button>
           </>
         ) : removing ? (
           <>
@@ -642,6 +669,7 @@ export function App({ supported }: { supported: boolean }) {
           <>
             <h2 id="pause-heading">Tạm dừng</h2>
             <Bag farm={session.inspection} />
+            <p>Để trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.</p>
             <div className="speeds options">
               <button onClick={() => setPanel('storage')}>Túi & kho nhà</button>
               <button onClick={() => setPanel('save')}>Lưu & khôi phục</button>
@@ -665,7 +693,7 @@ export function App({ supported }: { supported: boolean }) {
               Kéo chuột để nhìn · {keyName(keys.act)} hoặc nhấp để xem
               <br />
               Chuột phải hoặc {keyName(keys.cancel)} để hủy · {keyName(keys.slot3)} đổi hạt hoặc phân
-              <br />{keyName(keys.slot6)} chọn cần · Giữ chuột trái hoặc {keyName(keys.act)} để ném và kéo · {keyName(keys.journal)} mở sổ cá · {keyName(keys.inventory)} mở túi
+              <br />{keyName(keys.slot6)} chọn cần · Giữ chuột trái hoặc {keyName(keys.act)} để ném và kéo · {keyName(keys.journal)} mở nhật ký · {keyName(keys.inventory)} mở túi
             </p>
             <p className="touch">Dùng cần để đi, vuốt để nhìn. {controls.toggleRun ? 'Chạm' : 'Giữ'} nút Chạy để tăng tốc.</p>
             <label className="camera-control">

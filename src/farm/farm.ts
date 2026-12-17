@@ -183,7 +183,9 @@ export function act(f: Farm, id: string, action: Action, variety: CropId, now: n
     }
   }
   const plots = { ...f.plots, [id]: p }
-  const farm = { ...f, plots, inventory }
+  const homestead = action === 'pick' && old.cropId && !f.homestead.crops.includes(old.cropId)
+    ? { ...f.homestead, crops: [...f.homestead.crops, old.cropId] } : f.homestead
+  const farm = { ...f, plots, inventory, homestead }
   const gift = relief(farm)
   if (gift.ok) return { ...gift, message: message + ' · ' + gift.message }
   return { ok: true, message, farm }

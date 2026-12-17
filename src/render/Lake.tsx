@@ -20,6 +20,7 @@ import { homePose, move, stop } from '../core/preview'
 import type { Input } from '../input/input'
 import { land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
+import { displayCase } from './decor'
 import { furniture } from './fixtures'
 import { kitchen } from './kitchen'
 import { focusMark } from './focus'
@@ -112,6 +113,8 @@ function View(props: Props) {
   const rig = useMemo(hands, [])
   const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(furniture, [])
+  const shelf = useMemo(displayCase, [])
+  useEffect(() => () => dispose(shelf.group), [shelf])
   const stove = useMemo(kitchen, [])
   useEffect(() => () => dispose(stove.group), [stove])
   useEffect(() => () => dispose(cabin.group), [cabin])
@@ -231,6 +234,7 @@ function View(props: Props) {
     session.fixtures.view(eye, steady)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
+    const ornament = shelf.update(session)
     const mealGrip = stove.update(paused ? undefined : session.serving, camera, steady, sound)
     const grip = mealGrip ?? cabin.update(session.fixtures, camera, steady)
     if (camera instanceof PerspectiveCamera) {
@@ -251,7 +255,7 @@ function View(props: Props) {
       const quarter = Math.floor(rig.motion.rod.turn * 2 / Math.PI)
       rig.update(camera, pose.current, session, interaction.slot, paused && !showCatch ? 0 : dt, eye.breath, steady, landing,
         interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
-        care && flock.anchor(care.intent.id, care.kind === 'pet'), grip)
+        care && flock.anchor(care.intent.id, care.kind === 'pet'), grip, ornament)
       if (showCatch && rig.catchRig.lifting) invalidate()
       if (!paused && Math.floor(rig.motion.rod.turn * 2 / Math.PI) > quarter) sound.play('Reeling')
       if (!paused && rig.catchRig.cue) sound.play(rig.catchRig.cue === 'keep' ? 'cloth' : 'Waiting')
@@ -362,6 +366,7 @@ function View(props: Props) {
         <primitive object={beds.group} />
         <primitive object={flock.group} />
         <primitive object={cabin.group} />
+        <primitive object={shelf.group} />
         <primitive object={stove.group} />
         <Deck interaction={interaction} />
       </group>

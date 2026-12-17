@@ -1,0 +1,45 @@
+﻿Test output: E:\Documents\my_project\slow-life-farm\test-results\run-tHr0ex
+# pass 41
+ FAIL  tests/unit/movement.test.ts > P06 slides beside a wall, stops at a closed gate and preserves contact material
+AssertionError: expected 1.6494305555555555 to be greater than 2
+ FAIL  tests/unit/world.test.ts > walking from the porch > slides across a wall, even during long steps and jumps
+AssertionError: expected 1.6311475409836067 to be close to 3.5, received difference is 1.8688524590163933, but
+ Test Files  2 failed | 22 passed (24)
+      Tests  2 failed | 382 passed (384)
+[elapsed] 11.88s
+Test output: E:\Documents\my_project\slow-life-farm\test-results\run-Wd7H1F
+# pass 41
+ Test Files  24 passed (24)
+      Tests  384 passed (384)
+[browser forecast] 98 new, 0 reusable
+  ok 11 [chromium] › ..\..\..\tests\browser\decor.spec.ts:34:3 › desktop › 07D H12–16 shelf, journal, cancel, move, Creative and reload (27.8s)
+  ok 12 [chromium] › ..\..\..\tests\browser\decor.spec.ts:34:3 › touch › 07D H12–16 shelf, journal, cancel, move, Creative and reload (26.2s)
+  x  15 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:106:1 › 07C H09 H10 missing ingredients, pause, reload mid-action and aborted save (34.6s)
+  ok 46 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:148:3 › desktop › 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption (29.0s)
+  x  51 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:148:3 › touch › 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption (19.4s)
+  ok 82 [chromium] › ..\..\..\tests\browser\surroundings.spec.ts:10:3 › keyboard › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (21.4s)
+  x  86 [chromium] › ..\..\..\tests\browser\surroundings.spec.ts:10:3 › stick › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (7.9s)
+    TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.
+    TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.
+    Expected: ArrayContaining [170, 230]
+    Received: [170]
+  3 failed
+  86 passed (13.7m)
+[elapsed] 877.34s
+Test output: E:\Documents\my_project\slow-life-farm\test-results\run-cCAT2y
+[browser forecast] 13 new, 85 reusable
+  ok 1 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:148:3 › desktop › 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption (26.6s)
+  ok 2 [chromium] › ..\..\..\tests\browser\cooking.spec.ts:106:1 › 07C H09 H10 missing ingredients, pause, reload mid-action and aborted save (32.0s)
+  ok 3 [chromium] › ..\..\..\tests\browser\fixtures.spec.ts:148:3 › touch › 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption (21.6s)
+  ok 4 [chromium] › ..\..\..\tests\browser\surroundings.spec.ts:10:3 › stick › PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards (20.7s)
+  4 passed (55.1s)
+  ok 4 [chromium] › ..\..\..\tests\browser\decor.spec.ts:128:1 › 07D first and repeated preview @performance (12.9s)
+  ok 8 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:23:5 › mouse › G05 complete fishing cycle, reload, journal and decision (1.6m)
+  ok 9 [chromium] › ..\..\..\tests\browser\fishing.spec.ts:23:5 › touch › G05 complete fishing cycle, reload, journal and decision (52.6s)
+  9 passed (7.1m)
+Playwright PASS: 13 executed, 85 reused
+  1 passed (1.1m)
+  1 passed (1.1m)
+  1 passed (1.2m)
+P2 cabin {
+[elapsed] 696.14s

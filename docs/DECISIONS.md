@@ -197,6 +197,8 @@ Ngày 16/12/2026, chủ dự án cho phép mở [07](../phases/07-homestead.md) 
 
 **Mở rộng 07C ngày 17/12/2026.** Chủ dự án cho phép triển khai [nấu ăn](../phases/07-homestead.md) trên 07B tại `df2da33`. Mốc toàn 07 vẫn là `6d02ffd`. Giữ 06A/06B/07A/07B PARTIAL cùng mọi issue, playtest, thiết bị, stress, soak và ngưỡng nghiệm thu. Dừng trước 07D.
 
+**Mở rộng 07D ngày 17/12/2026.** Chủ dự án cho phép [07D](../phases/07-homestead.md) sau 07C tại `26f4988`. Giữ base toàn 07 `6d02ffd`, mọi issue, ngưỡng và nghiệm thu còn thiếu. Dừng sau 07D, chưa đóng 07 và chưa mở 08.
+
 ### D80 · Thời điểm kiểm thử trên toàn dự án
 
 Ngày 16/12/2026, áp dụng [A–E](TEST_STRATEGY.md) cho mọi nhiệm vụ theo yêu cầu chủ dự án. Giữ D71, D75, sàn kiểm thử, AC, ID và base tích lũy. Kiểm cục bộ trước nghiệm thu, ưu tiên phát hiện khựng lần đầu như [07A](evidence/07A/README.md). So delta bằng snapshot và chỉ tái dùng khi khóa khớp. Giữ hash E2E xuyên các lần build. Tách chụp và đo, giới hạn mềm hai vòng chỉnh lỗi hiệu năng nhẹ theo [Budget](PERFORMANCE_BUDGET.md). Theo dõi chi phí thực và mục tiêu 30–50% cho task sửa nhiều vòng, không dùng mục tiêu làm gate. Hạ tầng độc lập, giữ nguyên D79.
@@ -210,3 +212,9 @@ Ngày 17/12/2026, [world v6](TECHNICAL.md) giữ IndexedDB và settings v1, Web 
 Ngày 17/12/2026, theo D79 mở rộng và [D81](TECHNICAL.md), bếp dùng nguyên liệu trong túi. [Cấu hình](../src/farm/homestead.ts) quy định mỗi lượt làm một phần, thời lượng và giá bán thử nghiệm theo [LIFE_ECONOMY](LIFE_ECONOMY.md). Chỉ bán ở quầy. Thưởng thức một phần tại bếp là tùy chọn. Người chơi có thể mở lại bếp để ăn sau.
 
 Panel chọn món dừng mô phỏng. [Phiên](../src/farm/session.ts) chỉ đếm giây active, không lưu tiến độ. [Kiểm tra chung](../src/farm/cooking.ts) chạy khi xem, khi bắt đầu và sau kiểm hủy ở tick hạn. Trừ nguyên liệu, cộng thành phẩm, tăng consumed theo loài và thêm ID mới cùng một snapshot. Giao dịch dùng lại hàng ghi, khóa gửi chồng và chỉ báo thành công sau xác nhận. Không hoàn tác bằng việc ngắt phần trình diễn sau khi gửi. Giữ nguyên world v6, ID, cấu trúc sổ và quy tắc kỷ lục. [Kiểm chứng](evidence/07C/README.md).
+
+### D83 · Trang trí và sổ 07D
+
+Ngày 17/12/2026. Giữ D81. Cả 12 món có sẵn một bản mỗi ID, không giao dịch. Chọn kích thước để bàn để mọi cách ghép ID, slot và góc mà world v6 chấp nhận đều đặt vừa. Hai kệ cố định sát tường dùng chung vùng va chạm với lối đi. [Decor](../src/world/decor.ts) giữ vật nhấc tạm, không xóa vị trí gốc khi mới nâng. Xác nhận hoặc cất qua hàng ghi của [FarmSession](../src/farm/session.ts). Khay hoa PB-03 vẫn chỉ tồn tại trong phiên.
+
+Creative thử trên bản sao danh sách đặt đồ trong bộ nhớ. Khóa thao tác farm và dừng tiến trình khi thử, không có lệnh áp dụng nháp vào world. [Nhật ký](LIFE_ECONOMY.md) chỉ đọc dữ liệu đã ghi, giữ dấu báo trang mới trong phiên. Không thêm trường lưu, phụ thuộc, nguồn sáng hay đồng hồ. [Kiểm chứng 07D](evidence/07D/README.md).

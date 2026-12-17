@@ -4,6 +4,7 @@ import { caseExclusions, functional, performancePlan } from './test-policy.mjs'
 // dependencies such as a catch becoming inventory and surviving a reload.
 // [minimum tier, direct unit suites, direct browser specs, dependent journeys]
 export const modules = {
+  decor:     [2, 'decor fixtures migration cooking farm animals fishing', 'decor', 'fixtures inventory cooking fishing farm animals'],
   cooking:   [2, 'cooking migration inventory fixtures', 'cooking', 'fixtures inventory fishing'],
   animals:   [1, 'animals bonding', 'animals', 'depth inventory fixtures'],
   farm:      [1, 'farm plants expansion gardening', 'farm gardening', 'depth animals inventory controls target contact'],
@@ -33,6 +34,7 @@ export const modules = {
 }
 
 const rules = [
+  [/^src\/(world\/decor\.ts|render\/decor\.ts|ui\/(Homestead\.tsx|homestead\.css))$/, 'decor'],
   [/^src\/(farm\/cooking\.ts|ui\/(Kitchen\.tsx|kitchen\.css)|render\/kitchen\.ts)$/, 'cooking'],
   [/^src\/render\/(gardenRig|wateringRig|hoeRig|harvestBasket)\.ts$/, 'gardenTool'],
   [/^src\/render\/(fishingRig|landingRig)\.ts$/, 'rod'],
@@ -152,6 +154,10 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
   }
   if (level > 0 && !affected.size && !unit.size && !browser.size) {
     throw Error('No target. Supply --scope or --base for this task.')
+  }
+  if (level === 2 && [...affected].some(name => ['world','hands','scene','input','shell','ui','farm','save','session','clock','inventory','animals','fishing','cooking','movement','camera'].includes(name))) {
+    unit.add('tests/unit/decor.test.ts')
+    browser.add('tests/browser/decor.spec.ts')
   }
   for (const name of affected) {
     if (level === 2 && ['world','hands','audio','ui','shell','inventory','save','session','clock','input','camera','scene','movement','farm','fishing'].includes(name)) {
