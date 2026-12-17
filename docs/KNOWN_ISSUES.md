@@ -1,5 +1,11 @@
 # Known issues
 
+## Tích hợp 08 · 17/12/2026
+
+- **E08-01 · OPEN · nhịp khung.** [Số đo](evidence/integration-08/perf.json) và [trace](evidence/integration-08/README.md) trên Iris Xe. Kính mưa còn 133,4 và 233,3 ms khi ra lần hai. Bỏ đọc ngược WebGL trong probe riêng vẫn có 116,7 ms khi vào. Bến còn 116,7 và 133,3 ms sát giật cần. Một trace bến chờ GetProgramiv 176,2 ms. Cả hai tuyến có khung dài từ base. Giữ E08C-01, E08D-02 và PB04-02. Ở 11 kiểm lần đầu và lặp trên máy đích, đánh dấu shader, đồng bộ GPU, input và tick bỏ. Lúc đàn ăn đỉnh draw 111 → 222 do gương, cần kiểm culling và ngân sách từng preset, không hạ chất lượng.
+- **E08-02 · theo dõi PA-04.** [Lần đầu](evidence/integration-08/plot-03.png) dưới hai worker nhắm trúng xà lách ô 03 thay vì cà chua ô 02 sau kéo chuột, trước khi nhấn thu. Ca riêng và lượt D2 một ca chức năng qua. Chưa xác định nguyên nhân. Nếu lặp, ghi vị trí dừng, yaw/pitch, pointer và nhịp khung khi kéo dưới tải, giữ cả hai kiểm tra thưởng và đổi dụng cụ.
+- Giữ **E08A-01/02, E08B-01/02, E08C-01–03, E08D-01/02** và gate 06–07. ENV-07 có Live Đà Lạt từ 08B. Chưa kiểm quyền thực Local, vòng đời Android/iOS, nghe lâu trên loa/tai nghe, hình và thao tác trên thiết bị đích, stress và soak. Không đóng issue cũ.
+
 ## 08D · 17/12/2026
 
 - **E08D-01 · UNVERIFIED.** [Bốn clip stereo](evidence/08D/README.md) kiểm tín hiệu, chưa duyệt nghe thực tế. Kiểm trên loa laptop, tai nghe, Android và iOS thật. Nghe lâu tại bến, cạnh đàn và dưới hai loại mái, xoay hướng, đổi trời, lặp bật/tắt, chuyển ứng dụng và quay lại. Đánh giá tiếng lặp, độ tự nhiên của giọng tổng hợp, mức dày, mỏi tai, tiếng cắn câu bị lấn và mức đỉnh khi cùng tăng các nhóm. Giữ PA03-02 và E08C-03.

@@ -244,3 +244,7 @@ Chủ dự án cho phép riêng [08C](evidence/08C/README.md) trên 08B `c90b486
 Chủ dự án cho phép riêng [08D](evidence/08D/README.md) trên 08C `b532ea1`. Giữ base tích hợp 08 `a67ba2e`, mọi PARTIAL, issue, ngưỡng, thiết bị, stress, soak và playtest trước. Dừng trước nghiệm thu tích hợp 08.
 
 Tái sử dụng FarmAudio, vị trí vật lý, trạng thái cửa/lò và lớp nội suy môi trường. Âm không gian stereo theo hướng, khoảng cách và che phủ. Lưu tùy chọn mixer trong settings v1, giữ world v6. Chưa có nhạc nên chỉ hiển thị Tổng, Môi trường và Hiệu ứng. Không thêm dịch vụ hoặc chi phí. [Kỹ thuật](TECHNICAL.md) · [Nguồn](ASSET_MANIFEST.md).
+
+#### Mở rộng D84 đến nghiệm thu tích hợp 08 · 17/12/2026
+
+Chủ dự án cho phép [review và nghiệm thu 08A–D](evidence/integration-08/README.md) trên `3c381a5` từ base tích lũy `a67ba2e`, gồm xử lý lỗi xác nhận được trong 08. Thay điểm dừng sau 08D. Giữ D71/D75/D80, mọi PARTIAL, ngưỡng, issue, playtest, thiết bị, stress và soak. 08 vẫn PARTIAL. Quyền này kết thúc trước 09, không bao gồm commit, push hoặc deploy.

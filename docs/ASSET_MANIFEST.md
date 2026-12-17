@@ -1,5 +1,9 @@
 # Asset manifest
 
+## Tích hợp 08 · 17/12/2026
+
+[Ảnh đêm mưa, hai ảnh chẩn đoán và số đo](evidence/integration-08/README.md) ghi từ dist của dự án trong Chromium, chỉ dùng cho QA. Giữ [Live Đà Lạt đã lọc](evidence/08B/README.md), [hình 08C](evidence/08C/README.md) và [clip stereo 08D](evidence/08D/README.md). Không thêm tài nguyên game hoặc thay đổi quyền sử dụng. Chưa duyệt hình, âm và phân phối cuối.
+
 ## 08D · 17/12/2026
 
 P08D-01 v1 · [FarmAudio](../src/audio/farm.ts), [Soundscape](../src/audio/soundscape.ts), [Footsteps](../src/audio/footsteps.ts) và [Mixer](../src/audio/mixer.ts). Nguồn nội bộ Slow Life, tạo trực tiếp sau gesture bằng Web Audio. Bảy lớp nền đọc chung buffer mono float 1 s, bảy buffer bước và lá tổng 1,665 s. Ở 48 kHz khoảng 500 KiB PCM, chưa tính node và bộ nhớ trình duyệt. Dùng chung cho desktop và mobile, không tải tệp riêng, không LOD, thiếu AudioContext vẫn chơi bằng hình. Không dùng nhạc, sample, giấy phép, phí hay ghi công bên ngoài mới. Quyền chỉnh sửa nội bộ, chưa duyệt phân phối và âm thanh cuối.

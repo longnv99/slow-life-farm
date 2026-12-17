@@ -15,7 +15,7 @@
 | 07B · Persistence & Data Migration | PARTIAL | 17/12/2026 · [World v6, SAVE-01–05 và FISH-01–05](evidence/07B/README.md). Kiểm tự động đạt, còn H07B-01 và gate thiết bị. |
 | 07C · Cooking & Food Experience | PARTIAL | 17/12/2026 · [LIFE-03/05 và H09–H11](evidence/07C/README.md). Giữ world v6, H07C-01 và các gate cũ. |
 | 07D · Decoration, Creative Mode & Journal | PARTIAL | 17/12/2026 · [LIFE-04–06 và H12–16](evidence/07D/README.md). Giữ world v6, H07D-01/02/03 và các gate cũ. |
-| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. Mở có điều kiện sau review 07, đến hết 08D. Dừng trước nghiệm thu tích hợp 08. |
+| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. [Nghiệm thu tích hợp 08A–D](evidence/integration-08/README.md) trên `3c381a5`. Còn khựng ở kính và bến, playtest, thiết bị, stress và soak. Dừng trước 09. |
 | 08A · Environment Clock & Simulation Foundation | PARTIAL | [ENV-01–03 trên mock, kết quả và giới hạn](evidence/08A/README.md). T2 Extended qua, P2 review-open. |
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
@@ -26,6 +26,11 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## Tích hợp 08A–08D · 17/12/2026 · PARTIAL
+
+- Main sạch `3c381a5`, base `a67ba2e`, phiên `int08-1217`, [D84](DECISIONS.md). [AC, lệnh, ảnh, nguồn kiểm và P2](evidence/integration-08/README.md). ENV-01–05 qua phần tự động, ENV-07 dùng Live 08B, ENV-06 và UX-05 còn duyệt trên thiết bị. Không đổi game hoặc save.
+- T2 Extended qua ở D2 với 404 unit và 105 Chromium tính cả PASS hợp lệ. D1 trượt nhắm ô PA-04, qua riêng và D2. P2 review-open tại kính, bến và chi phí phản chiếu. Giữ [E08-01/02](KNOWN_ISSUES.md), issue cũ, playtest, thiết bị, stress và soak. Dừng trước 09.
 
 ## 08D · 17/12/2026 · PARTIAL
 
