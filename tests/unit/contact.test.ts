@@ -209,7 +209,9 @@ it('PB-02 cues drain in one frame and never replay after cancel, mute or missing
   expect(sound.play).not.toHaveBeenCalled()
   presentContacts(s.contacts, .5, sound, haptic)
   presentContacts(s.contacts, .5, sound, haptic)
-  expect(sound.play.mock.calls).toEqual([['till'], ['till']])
+  expect(sound.play.mock.calls).toEqual(['plot-1','plot-2'].map(id => [
+    'till',expect.objectContaining({intent:expect.objectContaining({id}),x:expect.any(Number),z:expect.any(Number)}),
+  ]))
   expect(s.farm).toBe(farm)
   s.perform('plot-1', 'water', 'lettuce')
   s.stopPresentation()

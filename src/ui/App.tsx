@@ -108,6 +108,7 @@ export function App({ supported }: { supported: boolean }) {
       }),
   )
   function resume() {
+    sound.unlock()
     if (journal) session.newEntry = false
     setPanel(null)
     setJournal(false)
@@ -115,6 +116,7 @@ export function App({ supported }: { supported: boolean }) {
     setPaused(false)
   }
   const [sound] = useState(() => new FarmAudio())
+  useLayoutEffect(() => sound.configure(settings.audio), [sound, settings.audio])
   const [remove, setRemove] = useState('')
   const farm = session.farm
   const line = hud.fishing
@@ -134,11 +136,15 @@ export function App({ supported }: { supported: boolean }) {
     weather.setActive(supported && !lost && !stopped)
   }, [weather, supported, lost, stopped])
   function configure(change: Partial<typeof settings>) {
-    if (session.status !== 'ready') return
+    if (session.status !== 'ready' && !change.audio) return
     const next = { ...settings, ...change }
-    next.available = saveSettings(next.sensitivity, next.assist, next.steady, settings.revision, next)
+    next.available = session.status === 'ready' && saveSettings(next.sensitivity, next.assist, next.steady, settings.revision, next)
     setSaveFailed(!next.available)
-    if (!next.available) return
+    if (!next.available) {
+      // Silence must remain available even when local storage is blocked.
+      if (change.audio) setSettings({ ...settings, audio: change.audio })
+      return
+    }
     next.revision++
     setSettings(next)
   }
@@ -209,7 +215,7 @@ export function App({ supported }: { supported: boolean }) {
       session.fishing.interrupt()
       input.clear()
       if (!session.farm.pendingCatch) setPaused(true)
-      else sound.pause()
+      sound.pause()
     }
     const toggle = (event: KeyboardEvent) => {
       if (!ready || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
@@ -236,6 +242,7 @@ export function App({ supported }: { supported: boolean }) {
         setRemove('')
         if (dialog.current?.classList.contains('journal-open')) session.newEntry = false
         setJournal(false)
+        if (dialog.current?.open) sound.unlock()
         setPaused((value) => !value)
       }
     }
@@ -284,13 +291,10 @@ export function App({ supported }: { supported: boolean }) {
         </button>
       ))}
       <button
-        aria-pressed={!sound.muted}
-        onClick={() => {
-          sound.muted = !sound.muted
-          refresh()
-        }}
+        aria-pressed={!settings.audio.muted}
+        onClick={() => configure({ audio: { ...settings.audio, muted: !settings.audio.muted } })}
       >
-        Âm {sound.muted ? 'tắt' : 'bật'}
+        Âm {settings.audio.muted ? 'tắt' : 'bật'}
       </button>
     </div>
   )
@@ -616,7 +620,6 @@ export function App({ supported }: { supported: boolean }) {
         {panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
             input.interrupted = false
-            sound.unlock()
             resume()
           }}/>
         ) : panel === 'kitchen' ? (
@@ -624,7 +627,6 @@ export function App({ supported }: { supported: boolean }) {
             if (!session.startMeal(farm, order)) return
             // Unbinding for the paused picker interrupted the previous gesture.
             input.interrupted = false
-            sound.unlock()
             resume()
           }} />
         ) : panel === 'weather' ? (
@@ -665,8 +667,7 @@ export function App({ supported }: { supported: boolean }) {
             <p>Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.</p>
             <button
               onClick={() => {
-                setRemove('')
-                setPaused(false)
+                resume()
               }}
             >
               Giữ cây
@@ -674,8 +675,7 @@ export function App({ supported }: { supported: boolean }) {
             <button
               onClick={() => {
                 session.perform(remove, 'remove', removing)
-                setRemove('')
-                setPaused(false)
+                resume()
               }}
             >
               Xác nhận nhổ
@@ -700,6 +700,16 @@ export function App({ supported }: { supported: boolean }) {
               Thời gian canh tác · {Math.floor(farm.farmClock / 60)} phút {farm.farmClock % 60} giây
             </p>
             {speedControls}
+            <details className="mixer">
+              <summary>Âm lượng{settings.audio.muted ? ' · Đang tắt tiếng' : ''}</summary>
+              {([['master','Tổng'],['ambient','Môi trường'],['sfx','Hiệu ứng']] as const).map(([key, title]) =>
+                <label key={key} className="camera-control">
+                  {title} <span aria-hidden="true">{settings.audio[key]}%</span>
+                  <input type="range" min="0" max="100" value={settings.audio[key]}
+                    aria-valuetext={settings.audio[key]+'%'}
+                    onChange={event => configure({ audio: { ...settings.audio, [key]: event.target.valueAsNumber } })} />
+                </label>)}
+            </details>
             <div className="speeds options">
               <button aria-pressed={settings.assist} onClick={() => configure({ assist: !settings.assist })}>
                 Hỗ trợ câu {settings.assist ? 'bật' : 'tắt'}
@@ -757,13 +767,10 @@ export function App({ supported }: { supported: boolean }) {
               </button>
             </div>
             <p>Khi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.</p>
-            {saveFailed ? <p className="settings-error" role="alert">Không lưu được. Đã giữ cài đặt trước đó.</p>
+            {saveFailed ? <p className="settings-error" role="alert">Không lưu được. Âm thanh chỉ áp dụng trong phiên này. Các cài đặt khác giữ nguyên.</p>
               : !settings.available && <p role="status">Cài đặt mặc định chỉ áp dụng cho phiên này.</p>}
             <button
-              onClick={() => {
-                if (!sound.muted) sound.unlock()
-                setPaused(false)
-              }}
+              onClick={resume}
             >
               Tiếp tục
             </button>

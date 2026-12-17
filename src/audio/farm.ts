@@ -1,3 +1,8 @@
+import { defaultMix, Mixer, type Mix } from './mixer'
+import { Soundscape, direction } from './soundscape'
+import type { Fixtures } from '../world/fixtures'
+import type { Pose } from '../world/navigation'
+import type { Point } from '../world/layout'
 import { Footsteps } from './footsteps'
 import type { Footfall, Surroundings } from '../world/surroundings'
 import { resident, type Species } from '../animals/config'
@@ -23,7 +28,7 @@ const sounds = {
   Casting: [3400, 0.31, 0.115, 3],
   Waiting: [1080, 0.26, 0.21, 5],
   Bite: [1650, 0.17, 0.25, 3],
-  Reeling: [4200, 0.042, 0.09, 2],
+  Reeling: [2850, 0.042, 0.063, 2],
   struggle: [1030, 0.16, 0.14, 4],
   Failed: [370, 0.2, 0.12, 2],
   Caught: [2050, 0.23, 0.13, 4],
@@ -45,22 +50,31 @@ export class FarmAudio {
     this.serving?.disconnect()
     delete this.serving
   }
-  private silent = false
-  get muted() { return this.silent }
-  set muted(value: boolean) {
-    this.silent = value
-    if (value) this.stopServing()
-    this.feet?.mute(value)
+  private mix: Mix = defaultMix
+  private bus?: Mixer
+  private scene?: Soundscape
+  private listener?: Pose
+  private nextCall = 0
+  private nextStep = 0
+  private nextReel = 0
+
+  get muted() { return this.mix.muted || !this.mix.master }
+  configure(mix: Mix) {
+    this.mix = mix
+    if (this.muted || !mix.sfx) this.stopServing()
+    this.bus?.apply(mix)
   }
 
-  outdoor(air: Surroundings, contact: Footfall | undefined, rustle: boolean, draft = 0, fire = 0) {
-    // A gesture can unlock the context a few ticks before resume completes.
-    // Schedule that first footfall on the audio clock, just like play().
-    if (this.silent || !this.context || !this.noise) return
-    this.feet ??= new Footsteps(this.context,this.noise)
-    this.feet.mix(air.wind,air.rain,air.cover*(1-draft),fire)
-    if (contact) this.feet.play(contact)
-    if (rustle) this.feet.play('rustle')
+  outdoor(air: Surroundings, contact: Footfall | undefined, rustle: boolean, eye: Pose, fixtures: Fixtures) {
+    if (this.muted || !this.context || !this.noise || !this.bus) return
+    this.listener = eye
+    this.scene ??= new Soundscape(this.context,this.noise,this.bus)
+    this.scene.update(air,eye,fixtures)
+    if (!this.mix.sfx) return
+    this.feet ??= new Footsteps(this.context,this.noise,this.bus.sfx)
+    const side = eye.step === 'left' ? -1 : eye.step === 'right' ? 1 : 0
+    if (contact) this.feet.play(contact,side)
+    if (rustle) this.feet.play('rustle',side)
   }
 
   // Opening the audio device can block the first input for several simulation ticks.
@@ -77,7 +91,7 @@ export class FarmAudio {
   }
 
   unlock() {
-    if (this.muted || !window.AudioContext) return
+    if (document.hidden || this.muted || !window.AudioContext) return
     if (!this.context) {
       let ctx: AudioContext
       try {
@@ -87,16 +101,17 @@ export class FarmAudio {
       }
       delete this.prepared
       this.context = ctx
+      this.bus = new Mixer(ctx,this.mix)
       this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
       const data = this.noise.getChannelData(0)
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
     }
-    if (this.context.state === 'suspended') void this.context.resume()
+    if (this.context.state !== 'running') void this.context.resume().catch(() => {})
   }
 
   pause() {
     this.stopServing()
-    if (this.context?.state === 'running') void this.context.suspend()
+    if (this.context) void this.context.suspend().catch(() => {})
   }
 
   dispose() {
@@ -106,23 +121,31 @@ export class FarmAudio {
     delete this.prepared
     delete this.noise
     delete this.feet
+    delete this.bus
+    delete this.scene
+    delete this.listener
+    this.nextCall = this.nextStep = this.nextReel = 0
   }
 
-  care(id: string) {
+  care(id: string, point?: Point) {
+    const eye = this.listener
+    const pan = point && eye ? .74*direction(eye,point.x-eye.x,point.z-eye.z) : 0
     const home = resident(id)
-    if (home && home.species !== 'chicken') this.voice(home.species, 0.71, 0)
-    else if (id.startsWith('hen-')) this.hen('purr', 0.72, 0, 1)
-    else if (id.startsWith('nest')) this.play('straw')
-    else if (id === 'pond' || id.endsWith('-water')) this.play('water')
-    else if (id === 'grain' || id === 'duck-food') this.play('sow')
-    else if (id.endsWith('-food')) this.play('straw')
-    else if (id.endsWith('broom')) this.play('sweep')
-    else this.play(id === 'gate' ? 'slide' : 'remove')
+    if (home && home.species !== 'chicken') this.voice(home.species, 0.71, pan)
+    else if (id.startsWith('hen-')) this.hen('purr', 0.72, pan, 1)
+    else if (id.startsWith('nest')) this.play('straw',point)
+    else if (id === 'pond' || id.endsWith('-water')) this.play('water',point)
+    else if (id === 'grain' || id === 'duck-food') this.play('sow',point)
+    else if (id.endsWith('-food')) this.play('straw',point)
+    else if (id.endsWith('broom')) this.play('sweep',point)
+    else this.play(id === 'gate' ? 'slide' : 'remove',point)
   }
 
   voice(k: Species, level: number, pan: number) {
     const ctx = this.context
-    if (!ctx || ctx.state !== 'running' || this.muted || k === 'chicken') return
+    if (!ctx || ctx.state !== 'running' || this.muted || !this.mix.sfx || !this.bus || k === 'chicken') return
+    if (ctx.currentTime < this.nextCall && level < .7) return
+    this.nextCall = ctx.currentTime + 2.2+Math.random()*2
     // Pitch, duration, vowel formant, tremolo rate and number of syllables.
     const [hz, length, formant, rate, count] = (
       {
@@ -134,7 +157,7 @@ export class FarmAudio {
     )[k]
     const output = ctx.createStereoPanner()
     output.pan.value = Math.max(-1, Math.min(1, pan))
-    output.connect(ctx.destination)
+    output.connect(this.bus.herd)
     const base = hz * (0.93 + Math.random() * 0.14)
     for (let j = 0; j < count; j++) {
       const start = ctx.currentTime + j * 0.237
@@ -166,10 +189,17 @@ export class FarmAudio {
 
   hen(voice: 'step' | 'peck' | 'sip' | 'cluck' | 'purr', level: number, pan: number, index: number) {
     const ctx = this.context
-    if (!ctx || this.muted || !this.noise || ctx.state !== 'running') return
+    if (!ctx || this.muted || !this.noise || !this.bus || !this.mix.sfx || ctx.state !== 'running') return
+    if (voice === 'cluck') {
+      if (ctx.currentTime < this.nextCall) return
+      this.nextCall = ctx.currentTime+1.5+Math.random()
+    } else if (voice !== 'purr') {
+      if (ctx.currentTime < this.nextStep) return
+      this.nextStep = ctx.currentTime+.093
+    }
     const output = ctx.createStereoPanner()
     output.pan.value = Math.max(-1, Math.min(1, pan))
-    output.connect(ctx.destination)
+    output.connect(this.bus.herd)
     const call = voice === 'cluck' || voice === 'purr'
     const count = voice === 'purr' ? 4 : voice === 'cluck' ? 2 : 1
     const pitch = (0.94 + index * 0.08) * (0.92 + Math.random() * 0.16)
@@ -203,29 +233,55 @@ export class FarmAudio {
     }
   }
 
-  play(action: keyof typeof sounds) {
+  play(action: keyof typeof sounds, point?: Point) {
     const ctx = this.context
-    if (this.muted || !ctx || !this.noise) return
+    if (this.muted || !ctx || !this.noise || !this.bus || !this.mix.sfx) return
+    if (action === 'Reeling') {
+      if (ctx.currentTime < this.nextReel) return
+      this.nextReel = ctx.currentTime+.09
+    }
     const [hz, duration, volume, count] = sounds[action]
     const drink = action === 'pour' || action === 'sip' || action === 'china' ||
       action === 'sizzle' || action === 'turn' || action === 'simmer' || action === 'toss'
     if (drink && !this.serving) {
       this.serving = ctx.createGain()
-      this.serving.connect(ctx.destination)
+      this.serving.connect(this.bus.sfx)
     }
-    const output = drink ? this.serving! : ctx.destination
+    const output = ctx.createStereoPanner()
+    const eye = this.listener
+    let distance = 1
+    if (point && eye) {
+      const x = point.x-eye.x, z = point.z-eye.z
+      output.pan.value = .74*direction(eye,x,z)
+      distance = 1/(1+.1*Math.max(0,Math.hypot(x,z)-1))
+    } else if (action === 'Reeling' || action === 'Casting') output.pan.value = .21
+    output.connect(drink ? this.serving! : this.bus.sfx)
     for (let i = 0; i < count; i++) {
-      const t = ctx.currentTime + i * 0.056
+      const t = ctx.currentTime + i * .056 + (i ? Math.random()*.031 : 0)
       const source = ctx.createBufferSource()
       source.buffer = this.noise
       const filter = ctx.createBiquadFilter()
       filter.frequency.value = hz * (0.8 + Math.random() * 0.4)
       const gain = ctx.createGain()
       gain.gain.setValueAtTime(0, t)
-      gain.gain.linearRampToValueAtTime(volume, t + 0.012)
+      gain.gain.linearRampToValueAtTime(volume*distance*(.68+Math.random()*.32), t + 0.012)
       gain.gain.exponentialRampToValueAtTime(0.0001, t + duration)
       source.connect(filter).connect(gain).connect(output)
       source.start(t, Math.random() * 0.6, duration)
+    }
+    if (action === 'latch' || action === 'wood') {
+      // A short strike followed by the lower resonance of the panel.
+      const body = ctx.createOscillator(), ring = ctx.createGain()
+      const t = ctx.currentTime + (action === 'wood' ? 0 : .048)
+      const hz = action === 'wood' ? 142 : 470
+      body.frequency.setValueAtTime(hz,t)
+      body.frequency.exponentialRampToValueAtTime(.72*hz,t+.097)
+      ring.gain.setValueAtTime(0,t)
+      ring.gain.linearRampToValueAtTime(.064*distance,t+.004)
+      ring.gain.exponentialRampToValueAtTime(.00001,t+.16)
+      body.connect(ring).connect(output)
+      body.start(t)
+      body.stop(t+.17)
     }
     if (action === 'china') {
       const chime = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime
@@ -242,7 +298,7 @@ export class FarmAudio {
       tone.frequency.exponentialRampToValueAtTime(680, t + .09)
       gain.gain.setValueAtTime(.024, t)
       gain.gain.exponentialRampToValueAtTime(.0001, t + .12)
-      tone.connect(gain).connect(ctx.destination)
+      tone.connect(gain).connect(output)
       tone.start(t)
       tone.stop(t + .13)
     }
@@ -254,9 +310,9 @@ export class FarmAudio {
       tone.frequency.setValueAtTime(action === 'till' ? 145 : note, t)
       tone.frequency.exponentialRampToValueAtTime(action === 'till' ? 70 : note * 1.337, t + 0.08)
       gain.gain.setValueAtTime(0, t)
-      gain.gain.linearRampToValueAtTime(0.055, t + 0.01)
+      gain.gain.linearRampToValueAtTime(action === 'till' ? .055 : .029, t + 0.01)
       gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35)
-      tone.connect(gain).connect(ctx.destination)
+      tone.connect(gain).connect(output)
       tone.start(t)
       tone.stop(t + 0.36)
     }

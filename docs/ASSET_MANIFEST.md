@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 08D · 17/12/2026
+
+P08D-01 v1 · [FarmAudio](../src/audio/farm.ts), [Soundscape](../src/audio/soundscape.ts), [Footsteps](../src/audio/footsteps.ts) và [Mixer](../src/audio/mixer.ts). Nguồn nội bộ Slow Life, tạo trực tiếp sau gesture bằng Web Audio. Bảy lớp nền đọc chung buffer mono float 1 s, bảy buffer bước và lá tổng 1,665 s. Ở 48 kHz khoảng 500 KiB PCM, chưa tính node và bộ nhớ trình duyệt. Dùng chung cho desktop và mobile, không tải tệp riêng, không LOD, thiếu AudioContext vẫn chơi bằng hình. Không dùng nhạc, sample, giấy phép, phí hay ghi công bên ngoài mới. Quyền chỉnh sửa nội bộ, chưa duyệt phân phối và âm thanh cuối.
+
+[Ảnh, clip WebM và phép đo](evidence/08D/README.md) của dự án, chỉ phục vụ QA, nằm ngoài dist. Ghi hình 3D và đầu ra mixer, không micro.
+
 ## 08C · 17/12/2026
 
 [Ảnh, clip và số đo](evidence/08C/README.md) ghi từ ba build production của dự án với mẫu cố định và Creative. Bầu trời, sao, gợn mưa, giọt trên kính và đèn trần tạo bằng shader và hình học trong repo. Không thêm asset ngoài, API, âm thanh hay dependency. Giữ điều kiện Open-Meteo của 08B. Ảnh này chưa phải duyệt art 09.

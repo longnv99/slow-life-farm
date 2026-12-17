@@ -39,7 +39,7 @@ import { structures } from './structures'
 import { garden } from './garden'
 import { chickens } from './chickens'
 import { hands } from './hands'
-import { fishingSpot } from '../fishing/cast'
+import { along, fishingSpot } from '../fishing/cast'
 import { careRhythm, haptic, presentContacts } from './contact'
 import type { FarmSession } from '../farm/session'
 import type { FarmAudio } from '../audio/farm'
@@ -212,7 +212,7 @@ function View(props: Props) {
       const contact = air.tick(pose.current, seconds, session.farm.unlocks, sample)
       session.fixtures.automatic = air.sky.value.lamps
       sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, steady),
-        session.fixtures.draft, session.fixtures.crackle)
+        pose.current, session.fixtures)
       guideAim(pose.current, line)
       session.step(seconds, pulse, sample, pose.current)
       const slot = interaction.slot
@@ -231,7 +231,7 @@ function View(props: Props) {
       landing = Math.max(landing, pose.current.landing)
       if (line.phase === 'Reeling') {
         if (line.surge > 0.23 && session.time >= splashTime.current) {
-          sound.play('struggle')
+          sound.play('struggle',along(line.origin,line.distance,line.side))
           splashTime.current = session.time + 0.64
         }
       }

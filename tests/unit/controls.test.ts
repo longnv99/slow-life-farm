@@ -10,11 +10,22 @@ import { Interaction } from '../../src/world/interaction'
 
 it.each([true, false])('PA-03 prepares silent audio and retries gesture-only browsers (allowed %s)', allowed => {
   let gesture = false
-  const created = vi.fn(), resume = vi.fn(), close = vi.fn(), buffer = vi.fn(() => ({
+  const created = vi.fn(), resume = vi.fn(async () => {}), close = vi.fn(), buffer = vi.fn(() => ({
     getChannelData: () => new Float32Array(1),
   }))
+  const route = vi.fn()
+  const visibility = { hidden:true }
+  vi.stubGlobal('document', visibility)
   class Context {
     state = 'suspended'
+    currentTime = 0
+    destination = {}
+    createGain() {
+      return {
+        context:this, connect:route,
+        gain:{value:1,cancelScheduledValues:vi.fn(),setTargetAtTime:vi.fn()},
+      }
+    }
     createBuffer = buffer
     resume = resume
     close = close
@@ -34,6 +45,11 @@ it.each([true, false])('PA-03 prepares silent audio and retries gesture-only bro
     expect(resume).not.toHaveBeenCalled()
     gesture = true
     sound.unlock()
+    expect(route).not.toHaveBeenCalled()
+    expect(resume).not.toHaveBeenCalled()
+    visibility.hidden = false
+    sound.unlock()
+    expect(route).toHaveBeenCalledTimes(4)
     expect(created).toHaveBeenCalledTimes(1)
     expect(buffer).toHaveBeenCalledTimes(1)
     expect(resume).toHaveBeenCalledOnce()

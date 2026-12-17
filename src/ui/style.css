@@ -100,6 +100,9 @@ dialog, .fallback section {
 dialog::backdrop { backdrop-filter: blur(5px); background: #11292366 }
 h2 { font-size: 33px; margin-bottom: 25px }
 label { display: block; text-align: left }
+.mixer { margin-top: 12px; border-block: 1px solid #34544738; text-align: left }
+.mixer summary { padding: 13px 0; cursor: pointer; font-weight: 600 }
+.mixer label { font-size: 15px }
 .camera-control { font-weight: 600 }
 .camera-control span { float: right; font-variant-numeric: tabular-nums }
 .camera-control input { display: block; margin: 0; height: 44px; cursor: pointer }

@@ -21,6 +21,17 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('08D audio follows listener, weather, mixer, settings and shelter', () => {
+  for (const path of ['audio/farm.ts','audio/mixer.ts','audio/soundscape.ts','world/shelter.ts',
+    'world/surroundings.ts','core/environment.ts','persistence/settings.ts','ui/App.tsx','render/Lake.tsx']) {
+    const p = plan(['src/'+path],{task:'sub-phase'})
+    assert.equal(p.tier,'T2')
+    checkUnits(p,[...core,'audio'])
+    includes(p,'audio')
+  }
+  includes(plan(['src/audio/farm.ts'],{task:'fix'}),'audio')
+})
+
 test('08B source, UI, cache and clock keep the weather journeys and regressions', () => {
   for (const path of ['core/weather.ts','core/meteo.ts','ui/Weather.tsx','ui/weather.css','ui/App.tsx','core/loop.ts']) {
     const result = plan(['src/'+path], { task:'sub-phase' })

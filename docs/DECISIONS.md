@@ -238,3 +238,9 @@ Dùng [Open-Meteo](https://open-meteo.com/en/terms) miễn phí trong phạm vi 
 Chủ dự án cho phép riêng [08C](evidence/08C/README.md) trên 08B `c90b486`. Base tích hợp 08 vẫn là `a67ba2e`. Giữ toàn bộ issue, ngưỡng, trạng thái PARTIAL, thiết bị, stress, soak và playtest đã yêu cầu. Dừng trước 08D.
 
 [Hình và đèn](TIME_WEATHER.md) dùng snapshot v1 của tick, nội suy theo giây active. Thời tiết ảnh hưởng mô phỏng theo luật 08A ngay khi nhận mẫu. Dùng lại proxy mái 06B, kênh đèn 07 và hai lượt vẽ cảnh, giới hạn cập nhật bóng và phản chiếu. Đèn trần dùng chung công tắc hiên, mỗi đèn ngoài trời giữ lựa chọn tay trong phiên. Không thêm cờ save, dịch vụ, thư viện hay chi phí.
+
+#### Mở rộng D84 đến 08D · 17/12/2026
+
+Chủ dự án cho phép riêng [08D](evidence/08D/README.md) trên 08C `b532ea1`. Giữ base tích hợp 08 `a67ba2e`, mọi PARTIAL, issue, ngưỡng, thiết bị, stress, soak và playtest trước. Dừng trước nghiệm thu tích hợp 08.
+
+Tái sử dụng FarmAudio, vị trí vật lý, trạng thái cửa/lò và lớp nội suy môi trường. Âm không gian stereo theo hướng, khoảng cách và che phủ. Lưu tùy chọn mixer trong settings v1, giữ world v6. Chưa có nhạc nên chỉ hiển thị Tổng, Môi trường và Hiệu ứng. Không thêm dịch vụ hoặc chi phí. [Kỹ thuật](TECHNICAL.md) · [Nguồn](ASSET_MANIFEST.md).

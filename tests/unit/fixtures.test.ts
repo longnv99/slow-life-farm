@@ -40,7 +40,10 @@ it.each([12, 30, 60, 90, 144])('PB-03 H01 at %i Hz matches model, collider, sigh
     presentContacts(s.contacts, s.time, sound)
     expect(sound.play.mock.calls.length).toBe(f.door.moving ? 1 : 2)
   }
-  expect(sound.play.mock.calls).toEqual([['latch'], ['wood']])
+  expect(sound.play.mock.calls).toEqual([
+    ['latch',expect.objectContaining({x:0,z:2.15})],
+    ['wood',expect.objectContaining({x:f.door.body.x,z:f.door.body.z})],
+  ])
   expect(targetAt(p, s.targets())).toBeUndefined()
   expect(targetAt({ ...p, z: 3, yaw: Math.PI/2 }, s.targets())).toBe(f.door.body)
   expect(travel(p, 0, 5, s.obstacles).z).toBeCloseTo(5)
@@ -263,7 +266,7 @@ it.each(['tea','coffee'] as const)('07A LIFE-05 H07 %s uses active seconds, retu
   expect(f.drink).toBeUndefined()
   expect(tray.stream.visible).toBe(false)
   expect(tray.cup.position).toEqual(start)
-  expect(audio.play.mock.calls.flat()).toEqual(['pour','china','sip','china'])
+  expect(audio.play.mock.calls.map(([cue])=>cue)).toEqual(['pour','china','sip','china'])
   expect(s.farm.inventory).toEqual(inventory)
   expect(s.farm.activeSeconds).toBe(0)
   expect(s.contacts.snapshot()).toEqual([])

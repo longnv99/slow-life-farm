@@ -1,5 +1,10 @@
 # Known issues
 
+## 08D · 17/12/2026
+
+- **E08D-01 · UNVERIFIED.** [Bốn clip stereo](evidence/08D/README.md) kiểm tín hiệu, chưa duyệt nghe thực tế. Kiểm trên loa laptop, tai nghe, Android và iOS thật. Nghe lâu tại bến, cạnh đàn và dưới hai loại mái, xoay hướng, đổi trời, lặp bật/tắt, chuyển ứng dụng và quay lại. Đánh giá tiếng lặp, độ tự nhiên của giọng tổng hợp, mức dày, mỏi tai, tiếng cắn câu bị lấn và mức đỉnh khi cùng tăng các nhóm. Giữ PA03-02 và E08C-03.
+- **E08D-02 · Theo dõi hiệu năng.** [P2 cabin](evidence/08D/README.md) có một khung 50,1 ms sau sửa, không còn khung >100 ms trong ba mẫu. Baseline có sáu khung >100 ms, đỉnh 950 ms. Chưa xác định nguyên nhân hay kiểm độ ổn định dài hạn. Giữ E08C-01/02, PB04-02 và các nghĩa vụ cũ. Khi tích hợp đủ 08, kiểm riêng mưa tại kính, bến, 16 con, số nguồn và listener qua lặp chuyển cảnh. Giữ stress, soak và profiling 11.
+
 ## 08C · 17/12/2026
 
 - **E08C-01 · Hiệu năng review-open.** P2 hiên p95/p99 16,8 ms, không còn khung >100 ms trong 3 lượt sau sửa shader. P2 mưa ở kính còn 1 khung 150 ms. [Trace riêng](evidence/08C/glass-trace.json) có khung 133,4 và 133,3 ms trước đoạn qua cửa. Ba lần vào/ra sau đó không lặp >100 ms. Chưa xác định quan hệ nhân quả với renderer hay cảnh báo bỏ bước. Khi tích hợp 08 và profiling 11, đối chiếu lần đầu dọc hiên → vườn → kính với cùng V5, expanded, cờ giảm rung và trace CPU/GPU, kiểm cả bến mưa kéo cá, đàn đi ăn, tải dài, stress và soak. Không đóng PB04-02.

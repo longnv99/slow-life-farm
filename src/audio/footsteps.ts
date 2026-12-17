@@ -15,35 +15,9 @@ type Cue = keyof typeof profiles
 
 export class Footsteps {
   private clips = new Map<Cue,AudioBuffer>()
-  private bus: GainNode
-  private breeze: GainNode
-  private shower: GainNode
-  private hearth: GainNode
-  private roof: BiquadFilterNode
-  private nextMix = 0
   private voices = 0
 
-  constructor(private ctx: AudioContext, noise: AudioBuffer) {
-    this.bus = ctx.createGain()
-    this.bus.connect(ctx.destination)
-    const bed = ctx.createBufferSource()
-    bed.buffer = noise
-    bed.loop = true
-    const wind = ctx.createBiquadFilter()
-    wind.frequency.value = 305
-    this.roof = ctx.createBiquadFilter()
-    this.breeze = ctx.createGain()
-    this.shower = ctx.createGain()
-    this.breeze.gain.value = this.shower.gain.value = 0
-    bed.connect(wind).connect(this.breeze).connect(this.bus)
-    bed.connect(this.roof).connect(this.shower).connect(this.bus)
-    // The fire shares the existing noise source. Switching it on never starts another loop.
-    this.hearth = ctx.createGain()
-    this.hearth.gain.value = 0
-    const flame = ctx.createBiquadFilter()
-    flame.frequency.value = 860
-    bed.connect(flame).connect(this.hearth).connect(this.bus)
-    bed.start()
+  constructor(private ctx: AudioContext, noise: AudioBuffer, private bus: GainNode) {
     const raw = noise.getChannelData(0)
     for (const key of Object.keys(profiles) as Cue[]) {
       const [length,cutoff,volume,hz,tone] = profiles[key]
@@ -67,24 +41,7 @@ export class Footsteps {
     }
   }
 
-  mute(value: boolean) {
-    this.bus.gain.setTargetAtTime(value ? 0 : 1,this.ctx.currentTime,.009)
-  }
-
-  mix(wind: number, rain: number, cover: number, fire = 0) {
-    const t = this.ctx.currentTime
-    if (t < this.nextMix) return
-    this.nextMix = t + .083
-    this.breeze.gain.setTargetAtTime(.036*wind*(1-cover),t,.13)
-    this.shower.gain.setTargetAtTime(.046*rain*(1-.24*cover),t,.12)
-    this.roof.frequency.setTargetAtTime(3750-2940*cover,t,.11)
-    if (fire > 0 && Math.random() < .19) {
-      this.hearth.gain.setTargetAtTime(.25*fire,t,.002)
-      this.hearth.gain.setTargetAtTime(.063*fire,t+.008,.012)
-    } else this.hearth.gain.setTargetAtTime(.052*fire,t,.065)
-  }
-
-  play(key: Footfall | 'rustle') {
+  play(key: Footfall | 'rustle', side: number) {
     // Also bound queued voices if the platform delays audio unlock.
     if (this.voices >= 4 || (this.ctx.state !== 'running' && this.voices > 0)) return
     const source = this.ctx.createBufferSource()
@@ -92,7 +49,11 @@ export class Footsteps {
     source.onended = () => { this.voices-- }
     source.buffer = this.clips.get(key)!
     source.playbackRate.value = .94+Math.random()*.12
-    source.connect(this.bus)
+    const pan = this.ctx.createStereoPanner()
+    pan.pan.value = side*.17
+    const weight = this.ctx.createGain()
+    weight.gain.value = .82+Math.random()*.25
+    source.connect(weight).connect(pan).connect(this.bus)
     source.start()
   }
 }

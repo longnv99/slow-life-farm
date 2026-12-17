@@ -1,0 +1,2093 @@
+{
+  "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+  "dist": "57a2107bb11693ee08dc0d56bfea03d350e4609dbae8a54f0901a4132d116abe",
+  "plan": {
+    "tier": "T2",
+    "functional": "T2 Extended",
+    "target": "15–30m",
+    "performance": {
+      "tier": "P2",
+      "kinds": [
+        "presentation",
+        "logic",
+        "visual"
+      ],
+      "reasons": [
+        "requested floor P2",
+        "local view, interaction or animation"
+      ],
+      "route": "cabin",
+      "runs": 3,
+      "seconds": 60,
+      "target": "5–12m per route"
+    },
+    "reasons": [
+      "task=sub-phase, minimum=T0",
+      "scope -> audio",
+      "scope -> settings",
+      "scope -> environment",
+      "scope -> fishing",
+      "scope -> cooking",
+      "scope -> animals",
+      "scripts/test-strategy.mjs -> infra",
+      "scripts/test-strategy.test.mjs -> infra",
+      "src/audio/farm.ts -> audio",
+      "src/audio/footsteps.ts -> audio",
+      "src/audio/mixer.ts -> audio",
+      "src/audio/soundscape.ts -> audio",
+      "src/persistence/settings.ts -> settings",
+      "src/render/Lake.tsx -> shell",
+      "src/render/contact.ts -> scene",
+      "src/ui/App.tsx -> shell",
+      "src/ui/style.css -> ui",
+      "src/world/shelter.ts -> world",
+      "tests/browser/audio.spec.ts -> direct",
+      "tests/unit/audio.test.ts -> direct",
+      "tests/unit/contact.test.ts -> direct",
+      "tests/unit/controls.test.ts -> direct",
+      "tests/unit/fixtures.test.ts -> direct",
+      "import chain -> tests/unit/camera.test.ts",
+      "import chain -> tests/unit/bonding.test.ts",
+      "import chain -> tests/unit/gardening.test.ts",
+      "import chain -> tests/unit/surroundings.test.ts"
+    ],
+    "smoke": [],
+    "exclude": [],
+    "unit": [
+      "tests/unit/animals.test.ts",
+      "tests/unit/audio.test.ts",
+      "tests/unit/bonding.test.ts",
+      "tests/unit/camera.test.ts",
+      "tests/unit/contact.test.ts",
+      "tests/unit/controls.test.ts",
+      "tests/unit/cooking.test.ts",
+      "tests/unit/decor.test.ts",
+      "tests/unit/environment.test.ts",
+      "tests/unit/expansion.test.ts",
+      "tests/unit/farm-session.test.ts",
+      "tests/unit/farm.test.ts",
+      "tests/unit/fishing.test.ts",
+      "tests/unit/fixtures.test.ts",
+      "tests/unit/gardening.test.ts",
+      "tests/unit/input.test.ts",
+      "tests/unit/inventory.test.ts",
+      "tests/unit/loop.test.ts",
+      "tests/unit/migration.test.ts",
+      "tests/unit/save.test.ts",
+      "tests/unit/surroundings.test.ts",
+      "tests/unit/target.test.ts",
+      "tests/unit/weather.test.ts",
+      "tests/unit/world.test.ts"
+    ],
+    "browser": [
+      "tests/browser/animals.spec.ts",
+      "tests/browser/audio.spec.ts",
+      "tests/browser/camera.spec.ts",
+      "tests/browser/contact.spec.ts",
+      "tests/browser/controls.spec.ts",
+      "tests/browser/cooking.spec.ts",
+      "tests/browser/decor.spec.ts",
+      "tests/browser/depth.spec.ts",
+      "tests/browser/environment.spec.ts",
+      "tests/browser/farm.spec.ts",
+      "tests/browser/fishing.spec.ts",
+      "tests/browser/fixtures.spec.ts",
+      "tests/browser/gardening.spec.ts",
+      "tests/browser/hands.spec.ts",
+      "tests/browser/inventory.spec.ts",
+      "tests/browser/loading.spec.ts",
+      "tests/browser/movement.spec.ts",
+      "tests/browser/scene.spec.ts",
+      "tests/browser/surroundings.spec.ts",
+      "tests/browser/target.spec.ts",
+      "tests/browser/weather.spec.ts"
+    ],
+    "projects": [
+      "chromium"
+    ]
+  },
+  "files": {
+    "docs/ACCEPTANCE.md": "d61254d4d1ee66b785a2483d67d5dbe82680217a31d8c2a1e2bda3448d09324f",
+    "docs/ASSET_MANIFEST.md": "04ef3580e646bc5446e989f2d0ac15e716a8634f5e03d3f606cda53ee1433613",
+    "docs/DECISIONS.md": "f0d64e413232d84582d370ca1a5b86cf9b4c7fa8c52ec69cad65af625201fd32",
+    "docs/ROADMAP.md": "db798c9821053abdfe02955167f9cca3d18249fd6aa1f7e8f204db5f4d39c971",
+    "docs/TECHNICAL.md": "9a1ea51b9557838002c55cac7c0697a5fc0818c2dab1f65d59cd53c225feb016",
+    "docs/TEST_STRATEGY.md": "b002fb8e6bd8a5e18753dea95061598c7c99181091bdcf05de8d0de1dfe5bbaf",
+    "docs/evidence/08D/README.md": "a25d131e3450ff478bac4d18d3b43787c871fcb9014cf89621624e39abc6f416",
+    "docs/evidence/08D/audio.json": "9c619d59fb4e6381ee16c05a15d42be38da09abf0f3026ae2054ff81802aa2f0",
+    "docs/evidence/08D/cabin-before.json": "66979ab561493cc329b42edea41babe398c2fa80f7a28bc934a4e2938a1a34fd",
+    "docs/evidence/08D/cabin.png": "628bf7fd01bf2541b1e85cea11df6f8e699a58c2436727f42daf768ad5d55ee1",
+    "docs/evidence/08D/cabin.webm": "65d616ded150bfcfaccd664cb3ce4b0e8672dfa15f10a321b8c5d11d126fde47",
+    "docs/evidence/08D/glass.png": "612ed974928d880095f8417379ad7476adab58c4d9d659031eb74afaf0444315",
+    "docs/evidence/08D/glass.webm": "509de11a1c50bea6f5a26c4b506347897fb781b390d03387c2bd4b63da91a08a",
+    "docs/evidence/08D/lake.png": "843973d8b5570d190866fdd2a1409d03414748dc7d83d1a84a2cd4c1184dd94d",
+    "docs/evidence/08D/lake.webm": "19b544bbad96b59621ecba5329529d7fa042fa75d4ed3ec452fe74a7e06e0ff6",
+    "docs/evidence/08D/mixer.png": "c9ebb1368f15a1295cdfd0d7814e7baae0083ba0108fbc226ebab8389dd528c6",
+    "docs/evidence/08D/night.png": "e1ec414cf891ccbb15b72935c304084ff23aedc832db910f60b548fcc3a5bfae",
+    "docs/evidence/08D/night.webm": "486d271d30eaa032438c245c5ba91b49fcd8dd2a404a7d608d066e2f5381a4b3",
+    "eslint.config.js": "58e23a45e6214a6c18e8944e6c1cde0c14bdbb398de2c1c9dfca39f4abd92707",
+    "index.html": "0de69d80818bbd56e50dcdfd544fb6113315c35bc6d04ee659ab20cc49266cec",
+    "package-lock.json": "08158d8f2689d0ba4ad29ae7cf1744ea6c5134b8d5194ebf90f461591d9c3da2",
+    "package.json": "d19bba02fc401d2785234486390a354acb187cfee28a0bc5c93c3d906fb62d9c",
+    "phases/08-environment.md": "28a69f9df61c4258237f4487082619b3586996f44975a276bf6d092f0e9142bb",
+    "playwright.config.ts": "ecd86fba8fe03e5fb972ce8736d76b991f7bf84f55f48b0f4ce00964f04c41ee",
+    "public/lake.svg": "a760a4c0af3fe0e223518fe5ea9617cdffaceb6cbdeb4a4ea6ff8c95778e1e53",
+    "scripts/test-changes.mjs": "3eebf8451a5c34bc7908f58ac9dc6ff8634abca2830b5d4c2d94a951f748f4fc",
+    "scripts/test-history.mjs": "3ae4f0d2b883df973a503064b83bcca67222ddf5701503c7833d8bfd13c8084a",
+    "scripts/test-impact.mjs": "cd1e21011fb13306ba36730cb56c2d53e4899b9d79ffb2eff623fc84a1049e35",
+    "scripts/test-lifecycle.mjs": "3bb403783a68fdc36467a0c45d9b3c877ca76adc5f9b9f8b8e1ab8f487587bb0",
+    "scripts/test-performance.mjs": "e08209d721badb01bba4c96702fee916e8f7f737170d842f907fd0f8b66ff435",
+    "scripts/test-policy.mjs": "34d5c3b38684d82e3473d046d2944848a478cc53df3dc51d412a53f767693ed0",
+    "scripts/test-reporter.mjs": "9df88ed088ec92ae10456a84680d3a5f1cccfb6d2012086fc91be1f1bfb982c7",
+    "scripts/test-runtime.mjs": "197d25ee1921cc69d5ab501b77ab89f0582440c6b51159cd9eadd58de4c277d6",
+    "scripts/test-strategy.mjs": "421e89161cafda48a64c7edec30a9b6853f1f7d60048bca94a48b9f718d22a51",
+    "scripts/test-strategy.test.mjs": "830fa0ff542accc6617076e9472a3b95fda0478ae4a5e45fc6222f730bcba514",
+    "src/animals/actions.ts": "50396af0666c134f1f68f3a0948dcb1c6af755434faf8e6c121d8ecfae593ac0",
+    "src/animals/ai.ts": "a0a6e189be2272d8a4d0e0a2c34d3185f1f7d1f446b8f4c3e1f9104b78c965fe",
+    "src/animals/config.ts": "5ec019ae9522fda0521fa97d3d479ff99293dffdc84355cddc6f04122a79e9de",
+    "src/animals/gesture.ts": "760c4916bf4c93bc15c128b7763f37fa449df35673c1adb1845ba26c5cf33a29",
+    "src/animals/herd.ts": "d678801e6d8b70ee43869ca64ee0d6c72156b884a9221604dc70b336f79afec3",
+    "src/audio/farm.ts": "15ae36424bdc511570d9a4795214f4703e494d0a28066b3458b43c00adf5150e",
+    "src/audio/footsteps.ts": "e5f3121d7aade059d7f72c2f83dc073218a88020c10f187ec59e3814c859e92c",
+    "src/audio/mixer.ts": "afa7a6149ee8070c7dfa3e7c43c33e2692579a1c5b31179e4084d51f4f447cb8",
+    "src/audio/soundscape.ts": "2d46c942e6ffff7edd8af843302c029c4d9d2446006843c34927d436f7fa8376",
+    "src/config.ts": "41a6bc312d0916176e2e9c046b111862223319f7f959f713fc05021882601cc1",
+    "src/core/camera.ts": "5b86eee4385155acad27c1a4cd0e8f05d6b20c50d2e6662113d01768cf716333",
+    "src/core/environment.ts": "ae927a06c7d8c352bb8500581d592509131da145ae29779a2d994cefe36b95fb",
+    "src/core/loop.ts": "d658b2ed0b96eed63498f09d49575e1a14809252d827860a905b0c38131e03e1",
+    "src/core/meteo.ts": "aa9a852b8140dcb9ddf3c118fb60dccf0d30ed710ccc1c4c1c4dc6b87a7a07f2",
+    "src/core/preview.ts": "3461bd3ab0294898c301b620a2d674853e042a8ac42fa8b192e9ec43ff6c345d",
+    "src/core/weather.ts": "6a03b7664e0f65bba66daecc2eec38f4f98950dfa450bfcdc3b1b450e0eff05d",
+    "src/farm/config.ts": "f3e8f2c18d4130eca0ff1b0e7b646e54ef2f3793e2a4fbbf79f6283243498dc8",
+    "src/farm/cooking.ts": "034bf50690c9da26c312fa5cefa2e8c5deb963152c11a5b608c40af8885588a3",
+    "src/farm/expansion.ts": "ed8c86f9f1a5e6a755279be706ea02bb8c66489a27461c0643d1b47cd19d02b3",
+    "src/farm/farm.ts": "e4455d78c03e9719fddd192677287d7262bb7b5d4a655394689195843878bbd0",
+    "src/farm/homestead.ts": "01be64dbadf155d8b2589d4f6ce6ec8c4560103dca66d76a01f1e528a027c5a7",
+    "src/farm/session.ts": "4acc8670f04e4405c6a63f89552bd11225c4920fd44637e424159904e44b1831",
+    "src/fishing/cast.ts": "d1f419ff7159a84faf8db083b1a092da125ff3bed2eb1067a4cd53db669b3a14",
+    "src/fishing/config.ts": "50c76daa735ee29a7f5a2299632ca8be35be1f26145446f2176a2076e9763bde",
+    "src/fishing/fishing.ts": "59db5221dd1a9b52f0ee8e9947cf8c3362d3cb1ad5a3188fb5a21cc113ae245b",
+    "src/fishing/journal.ts": "0f04e0e9052112c23e3c674f6acbed81785cb0848058f5ab41bccd26d1754758",
+    "src/input/browser.ts": "4f3eb1f29d91243d4798e47bc24bd9489961bd3f3d97a87b0ff954a15324545a",
+    "src/input/controls.ts": "d7696c3d9664d13da0f9fdda78b6ed0af084ac671466ae4a1a74dec8ca276a44",
+    "src/input/input.ts": "14b9767a7dbe46ba0391ea0c2c083f5bd7c9171c91940ba4ba34a72d78cbc99e",
+    "src/inventory/items.ts": "229e74fd47f50cd6d35edcd52edff514b11c8108db807e0cef10a6c1d7324e4b",
+    "src/inventory/trade.ts": "1902fb3a1e3a9566d056b2a7db12894ed6bbea84be531518f58ad80b3d769a26",
+    "src/main.tsx": "c05b4a3176356b1d9e9f1b5e064b2fcf11925a85118c8121bce75b8c215ca5e1",
+    "src/persistence/save.ts": "2d6c40b8479b3b8f483ac4f67fe892b203ee75b47459f2f3d3c88e69899e87b7",
+    "src/persistence/settings.ts": "2f0a9fe226868a0c1a53361318b956c587dbcfa03d500c3cd073f16992fac415",
+    "src/persistence/world.ts": "90db83ebca4eb653a19f5900669ffd856340623705bc0dacad00904cb36d88db",
+    "src/render/Deck.tsx": "22704eb0bc2f31a0a3c1b3d7c4ab5e80a5f533160e25f8a7cf5bdd6cb814c6f9",
+    "src/render/Lake.tsx": "d7954a309f9ab384a16a79bf70d9220d6d0910ee9cc736c07db5a3130c7ab82f",
+    "src/render/batch.ts": "8b5313439a4943c372dd43af9d6a1d7bd587f3d9116a0c57c7d27af8adf57e53",
+    "src/render/breeze.ts": "06fac05c528d10e2ee8527c3877f7493a6bef1bc84e215630384c1b366fe92a1",
+    "src/render/careRig.ts": "305473bd5550101e7b1429dbb0b9314c2b0544d7885424ecb27fef5ddca9009b",
+    "src/render/chickens.ts": "a31fe0196198dcf760b268e5ebfa44bcfec937459901731fc22fc39de87e5dc0",
+    "src/render/contact.ts": "308d664e0138286021a8460fe59c4906951b5a1d7e155e3c5d4282efa607a675",
+    "src/render/decor.ts": "16baacf865f2d71897d458cffaa43a9e28a9d883888bc22186911b28b64d2d12",
+    "src/render/fishingRig.ts": "6074c75389d0ee58ba485ef0c3dc97aec2203d7d71c5296ee7ca3fdeb4af9aa7",
+    "src/render/fixtures.ts": "2589a71dcca4ef9849a1c66e1dac2ff7397478f0c79dfc8edbf42808dba5f337",
+    "src/render/focus.ts": "e53b4f86ef3747bb57be5ccbc9b59cf52f6d9fed7e55289322e1e72fe3a7dc28",
+    "src/render/garden.ts": "3266229c9b5ff5a51016caa06172ef28c4f4e6f19cb0a7efa40e9f8786585373",
+    "src/render/gardenRig.ts": "72a41cd9cb311399223936d4572c3b873c4fbe4e5cc17c3cc8bc1c4c7d98edcb",
+    "src/render/handModel.ts": "80fcba9d64a5600069e04057c2c2d8616cab20e0b149c8c65b121117cc4b279c",
+    "src/render/handMotion.ts": "1b0492a799728c2eda3e25f6d135a3269990c2e9eb4151d6c8bf0fa51fe15f1c",
+    "src/render/hands.ts": "a3e7f7d4b56e777125db58d31c3f66a10d9b807493d912f84594a320d7eaf9d9",
+    "src/render/harvestBasket.ts": "089f32a888295166957ef73a5c73cd512821104bd09ca203e902de5082ceffb4",
+    "src/render/hearth.ts": "5994b5d5a0532eb5aa4aed1f25b84bf0f065c721720e12abde0c38c1bf7c27ed",
+    "src/render/hoeRig.ts": "37b2cbadb840cf9d68de822ca401333bb7b05ea435976c739c58a9b2efded6f7",
+    "src/render/implements.ts": "1ad733dd8aa884bebd833cbf70d3aaafc1669c94b9d2c1c1eac0add9226297c3",
+    "src/render/kitchen.ts": "2a401fcb509ba7cdb57aa4603a229c37176effd703034da3d7bc47ddf18c22e4",
+    "src/render/landingRig.ts": "a10042b203863865490dfea3ae27b267329183b49c30fbcf4a76e9926fbea59b",
+    "src/render/lighting.ts": "772bf912243dba07723a9773583090aa4179fb8c286b27a1381a5ae4dc553d13",
+    "src/render/livestock.ts": "fb1d4d7812ca2919c59ee07dc86fe4c2bc6ef88352d7627c6062546d44c78ffd",
+    "src/render/loft.ts": "d259d731229c06d31af5ee47d5911315893e81906510170a9b385177f0af5e55",
+    "src/render/nature.ts": "53ef98f0baa51816f7f4564677468e3b53c8d206e88b4a5ffae9cde283bd8003",
+    "src/render/parts.ts": "8981fb260eea93814232c8f42009aa2fbc4852422d72a4a470c995733d3411bb",
+    "src/render/plants.ts": "c7cd1754a4fe638af232fd054841794a8b55c0a4f7a3684bfa4acb19aa1ce9cf",
+    "src/render/response.ts": "0daa9db141ace3587ac4dda4dcbbf29826dbf51f90264fa958645ede7899c44e",
+    "src/render/shore.ts": "6b100ebf9c3b451c771a0074fadb009c29cbcc3a02fb09518b9c5fde4a041623",
+    "src/render/sky.ts": "37626052572a04f0d7bf36e24ab4136c0ea2581af40eda21ed5eca1006ed4699",
+    "src/render/structures.ts": "fda7fe77435cdba3a73b49817bfde40f4e358327f24e60ca231c4b4361a76447",
+    "src/render/tackle.ts": "5d87a41c89bc6e0b0ce13bda236e5e94a0f6147d82f684a667bb7affcad099c1",
+    "src/render/tea.ts": "2b86d504c49c5c4ece1ae6e30936c1a16b02068953cfa21ac125148578fc5650",
+    "src/render/terrain.ts": "2189800feaf22b8bf608bdb3d70b94057267ce9b476143571c860a25577e07e8",
+    "src/render/traces.ts": "8bca8ee78c9f140c276e28d2c15122526a3c79672fee882a42b0a92a8d4aa769",
+    "src/render/wateringRig.ts": "20002e113311de924d81da6db1ee9bef71a60cd3c890080182618646c084a1bb",
+    "src/ui/App.tsx": "068b70e9be95c6c15ac4c017a26feae5d56eabab6aca11a69c6e607597c542f7",
+    "src/ui/Controls.tsx": "4deb83e1d7d3a16a3fe0c5a88ea265f2b10a339a5aef03cfe4119f6adbeea2ab",
+    "src/ui/Fishing.tsx": "6375c902627cf3dcf7974a240c730d869cad4093bcfd959d67f85ac2c2a07d01",
+    "src/ui/Garden.tsx": "75e32e8d1016a96a58d137099445a6a2bef875b10c3255a3e828103d3f4e4a96",
+    "src/ui/Homestead.tsx": "4572e82d6aa37697b262d361bd71fbe7b3082cb9d8ab7b20d63d1d1bf665186d",
+    "src/ui/Inventory.tsx": "4328932f9a8ff443d0a6b7051b9e79da6d0e072466bfa9c0abd2156fb9ff1697",
+    "src/ui/Kitchen.tsx": "ac4f6959e65cad228bbfbb5231714a73a84a4ed209033affbc77a3e4b44c34eb",
+    "src/ui/Saves.tsx": "785cb201faa787ff4032f384d57c8ddd2734d34abc9673a7e4ebf2c95300a1a6",
+    "src/ui/Weather.tsx": "2016b4a2bd107fc40fed71f5c14edf61117e135cba5969ae337017f3a56fdb55",
+    "src/ui/homestead.css": "93d35382aadad2be014a02d700361cbdb71a1cde8dcd6f0a33d3a5b33b9fa091",
+    "src/ui/inventory.css": "e3cf0d6d78704e1148b0295da744ab6b61356ea6903d993938aaf97074f15756",
+    "src/ui/kitchen.css": "8ab68170a2ba3bd6a0d675aa181c53ef1057b0cf599447982d96fd120188ddb7",
+    "src/ui/style.css": "279584d88fdc41c45db8b894e1e04470500c36bb33c1695fb96b066ba3fee26f",
+    "src/ui/weather.css": "be13e7a7c5578b55de1ee0257844739560f7ec4d960e26c9e7418e3ca097a56f",
+    "src/world/atmosphere.ts": "320f5872d51a7e3d7b1ca456985a97d31d523d376b483d175fe264c5a10fb1df",
+    "src/world/contact.ts": "07e7649d7345d57ae5689f0695cb4318604f1eb810a7023ebbf10ad0c0ec7344",
+    "src/world/decor.ts": "d9e4e0e5616ef6563669bfe1a5edadbb97548607dcc9d2ce4e9b1a04ef5a3dcb",
+    "src/world/fixtures.ts": "7d07f5ae807919c13361b9557bb99bfbcf3df26b562ec0f7486f50ae59640ff4",
+    "src/world/ground.ts": "cc34fb426b4fe54e221e2e2dbaea1ba2632f0156bf0401f00e1aacf40d3f9a55",
+    "src/world/interaction.ts": "0474b909aa6a8b3fdec37665ee0f03f2f4fc6c00797418b6f29b312a814c7dcf",
+    "src/world/layout.ts": "89a4a1c6fbcf83102109b38fb21370f58835413d78f657f19e627ef1e4ac3827",
+    "src/world/navigation.ts": "dff50c9f39f9c9bddb80a88f80a6672f54a03cce92bad45eb0fa0d012d2093b4",
+    "src/world/shelter.ts": "5dcc78d15c6abbd12fb911f2f41341d16694f355ae953654896cce49d0fd4157",
+    "src/world/surroundings.ts": "78ea947724b728117cfc7239ee9a4fecf64af992d8517d5c26302df23d652b87",
+    "src/world/target.ts": "2ee216d0687eefd5854836afb6cdd0ba48d9513afb601f00a2f32490beb86129",
+    "tests/browser/animals.spec.ts": "7917f175fe8fa2dda77b1de45b177bbb43aeaed08499b61b5a1fc506e7583d75",
+    "tests/browser/audio.spec.ts": "c2792dc65ca7b232e8309d725b5aa7b6489cc4ef6e951b3e6a6ea1929f469701",
+    "tests/browser/camera.spec.ts": "186ea1c2bfcaeff2f5be9ebb16445cac46185758d83d602f61d88fc9bfc87995",
+    "tests/browser/contact.spec.ts": "a0071e0d9ce217bf284fbd1c4bef7050c83843cbd9a7a5dfec50b28ebc77ebab",
+    "tests/browser/controls.spec.ts": "288b443491016e30e4552a876efe47d66b3a48e9f637ec87718bb3c3118838cd",
+    "tests/browser/cooking.spec.ts": "4581d2f15502999e850fc1e6dfbdd6198066d3189f5970e23043251ec579ebe4",
+    "tests/browser/decor.spec.ts": "f4ce67684fdaac25e2157992aa480c4461ba23fa0fc4d5b8366864e8b7872a68",
+    "tests/browser/depth.spec.ts": "e9549639df06970b58cc070dfbbafd6283fe2251aadb50e7552af88497678688",
+    "tests/browser/environment.spec.ts": "bb45b1621799dbacae671a29dc034005c05f93bfdd68bb4fcb38bd70259b4d52",
+    "tests/browser/farm.spec.ts": "4ecd0a36217d7407c00fa540097d711999bc186fe8fe76323b24ab56010a497c",
+    "tests/browser/fishing.spec.ts": "fb0f940c1700da64f9708791f1c1cae523b61588510dc8d6bf6798f441d5c751",
+    "tests/browser/fixtures.spec.ts": "42e945f4ce3291837f3b396b2705d25fbd49ebad346beeeb2c609e6f861d74c4",
+    "tests/browser/gardening.spec.ts": "d7169eef0b696b912c653eb35b65017f83e1d088cf30751ba60dc4e609a6211b",
+    "tests/browser/hands.spec.ts": "c16c1d137df02726214d80a8c57bd5c0e4aff0972304c55ae8827e5dff77dc72",
+    "tests/browser/inventory.spec.ts": "aa5390d034d6cd51451491882dbcde46c0bcceff818bc7943f69e5c0710cfd04",
+    "tests/browser/loading.spec.ts": "347728b15b514b7a00ff213d7c787fe1478031562e1ea6c30c15ff924d414460",
+    "tests/browser/movement.spec.ts": "90340c2843083467a9fa932c999d2039a45e306ae2fd05fb76e616153e088748",
+    "tests/browser/scene.spec.ts": "e4a2345e708489deb355f18a1e09acaecae8d1c06edffe20e22da74aadf50056",
+    "tests/browser/support.ts": "254613e4835ff13ca934f2e18740318f983b3b961321a7e5b0a5d113682ea0d1",
+    "tests/browser/surroundings.spec.ts": "7b4127601dca14cf5bfa6bf7335fe6264151de427e4687fe40226df6ed686802",
+    "tests/browser/target.spec.ts": "fd57089f3ce4d2cb1bff6314fe82351e91e3a0d83bf6af916ba2d0842ff407a1",
+    "tests/browser/weather.spec.ts": "e86449f4da8e7628ab3df70ad3817024cc7289ae9ee3e8bb2ce0cbab074f18c8",
+    "tests/camera.mjs": "84d9759a7a2b3b52d6363a7fb251973c4b0a3f5cfda594d55907220af12c1efd",
+    "tests/capture.mjs": "b718b1ef0f2104f27563607a926b76de224174131c5dc041efd3c83032b51999",
+    "tests/controls.mjs": "68a57a05d275266154d18274ef3aa026cf385279d93981741f4407284980b821",
+    "tests/fullFarm.ts": "7c6bdf2ec0597a5b79047287c135518488165c9d09ad2e630df7bfee3cf56ce8",
+    "tests/garden-actions.mjs": "9f11f92944bb643f424de000cad48645172d4cec0d4a4a661ffdcc205932904d",
+    "tests/hand-cost.mjs": "f631a572067d755df6a9612626e6cee65f13c1e50f1ffba00c73f39edf082817",
+    "tests/hands.mjs": "0757cc6dfa7f40be2c44229d0e5510c3286f35b74f81415d2dc234c1b1bd4931",
+    "tests/legacy.ts": "6f79e6c5647a3f38fce94e0f51585cb5a7dca810be0960d302dcf397dc935ac9",
+    "tests/loading-profile.mjs": "452e5340d81936240484f027df47881f8ac507fca73d77eee54eb19665a4164c",
+    "tests/loading.mjs": "9c64102f9e65a7250a31d95df5edd435cc86cdec49d6e236f5ce2c0b97587302",
+    "tests/movement.mjs": "6bb80e7ce1a26297e129adcce8722993a65dc935c20be3d727b409a23411a934",
+    "tests/performance/playwright.config.ts": "d54b1f46bd48bc7106c96479e31755c16fb5d472d165b8d66f62a98b6eca60b4",
+    "tests/performance/route.ts": "6e888cdc31358b5d18e2fdcb81cb4d7fd1cb0399e999a263eaa7db0d945aad33",
+    "tests/performance/sample.ts": "876ef1152dd43864d71dcfa53e6928c804874df6d2c29b57155348d2a3733e2e",
+    "tests/turns.mjs": "606d585d9625e8a00fff3890c956e8b6add367ebc040152f762e5c50e37772b5",
+    "tests/unit/animals.test.ts": "0833c353853e6bfede26e3ee27117ce0aaa9ccfcee3b015d732f097058c32cec",
+    "tests/unit/audio.test.ts": "2c7999d419199e20ced98a86c4b53c00b6a45349cbf9f59513b0aeb2ae3ffb6c",
+    "tests/unit/bonding.test.ts": "b2fe5d0b40f1c7398f6c3161ec2484bfcbceff15d327e0cbe0ec79e9fc87c05b",
+    "tests/unit/camera.test.ts": "b924d5571c5ca3b34f442657e717d16975149fcf413f1a4a4cfe94484c2a05ab",
+    "tests/unit/contact.test.ts": "7f8e092c24b7eb502664223c72654626434224641bd47f0baa9d5b20dd238434",
+    "tests/unit/controls.test.ts": "592c47c10df2475f11d7d26477ec8717671eba6f3c1e92ec49dae2eb0e62062d",
+    "tests/unit/cooking.test.ts": "875cdb54740e8e12a2b80c543267942abc1fd8ed5bc3347ce784c4400efdcbd3",
+    "tests/unit/decor.test.ts": "170c5f294a6f0dff46dc578072eb2ed513489424b1eee2e69faf668c3c6a9e35",
+    "tests/unit/environment.test.ts": "63d9f749166df47e90c2286b76b94d8241d915607619f673bba6378b722126f7",
+    "tests/unit/expansion.test.ts": "8a529996b2c0c8cad4d8981baa50079aee88b6dc61095694ac0aeccc15e63c01",
+    "tests/unit/farm-session.test.ts": "24d210fb2184148d9be6c32ef94afe68e946f7c5e11a704273f054367aeef9f1",
+    "tests/unit/farm.test.ts": "75f859c0bb45e72173b154e4dffbe378235806835837a97d36e0af2a63b7640c",
+    "tests/unit/fishing.test.ts": "4af9bf00d283400d930097452692f3b20e524bb6f201b4616d8e7aad4f558208",
+    "tests/unit/fixtures.test.ts": "9efdcc263545c1afd6e313cea1dd3731850feb469fde440e97da9af34eb6f170",
+    "tests/unit/gardening.test.ts": "11611941f12af44a8a0a81148bbc09eb1f50512cccc066043a321110ecc41023",
+    "tests/unit/hands.test.ts": "94448ed93a15b0412cb6a9c94bc6256bd77437b66474de488990cd74e83601ff",
+    "tests/unit/input.test.ts": "47bc9b555c1d0dba86d3401415951f025854fd823f59d909fd560efa9a7a04e1",
+    "tests/unit/inventory.test.ts": "9482a90940516913b8ec04b66c41f114d4505c4c9cb929129cf6aedbd6ebb51b",
+    "tests/unit/loop.test.ts": "475216920d5021b703a88052f16e890ef68658141d33dce39c054725054337e1",
+    "tests/unit/migration.test.ts": "3b7507bde8544188deeca6e09259f021eca84aa8500a1ad1410a7dbb1e46a17b",
+    "tests/unit/movement.test.ts": "987de0570cb0030efa415a10a73e098b5491984d7238ffe5d9780958dd99b743",
+    "tests/unit/plants.test.ts": "4d21ae7e04ee26a8008d0c0cb3ef141cf283ff6091c68e2c13d777af60c24f57",
+    "tests/unit/save.test.ts": "6d615cc3e33d1f8c4193b3a106bbe91350974596c58d6100c429917e79d718f5",
+    "tests/unit/surroundings.test.ts": "d05983f10357d688848003f105f95eb3d7e9e641e557b88ff0be83eefb4e3952",
+    "tests/unit/target.test.ts": "a03c43740ad1f3c14ac10e8e1c92b563a6ebd4b2fc045954e82b35496ecbb374",
+    "tests/unit/weather.test.ts": "3c8a98e2788217dc5d6c2b304b5202b45c07091cd8377b6b60d83e8fc0cecba7",
+    "tests/unit/world.test.ts": "26b428dc82b89a103774fb96a8faa43c5da581e2a5611fc6033f2ad111f1d002",
+    "tests/weather.ts": "f61476da6a432aef3b0ab1403911c3f51ea0914262e0ec1bdf5ad03f26776bcf",
+    "tests/worldV5.ts": "273212a9804c8d0eb1ab2441b92b9b9ddb5157d74ce5bc12ff8a72cf98f06c1f",
+    "tsconfig.json": "46a8dfec486e72fb619704d26659bb5ba41a2a7b851e65fbc13103aff5f71152",
+    "vite.config.ts": "064bba653951ebb0befbdd24208f9a4125f2fa16e973f16fe1cab8d3afb34d66"
+  },
+  "runs": [
+    {
+      "session": "env08d-1217",
+      "mode": "final",
+      "stage": "A",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-I33H1N",
+      "started": 1797494914961,
+      "status": "baseline",
+      "sources": {
+        "build": "run-e296Ay"
+      },
+      "routes": [
+        {
+          "tier": "P2",
+          "route": "cabin"
+        }
+      ],
+      "measurements": 1,
+      "samples": 3,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "perf": "P2",
+        "route": "cabin",
+        "conditions": "iris08d"
+      },
+      "functional": "T0",
+      "performance": "P2",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "ms": 221232,
+      "stepsReused": 1
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "dev",
+      "stage": "B",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-KhPXqs",
+      "started": 1797495380347,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {},
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "ms": 38687,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-NzX6oe",
+      "started": 1797495428147,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "suite": [
+          "tests/unit/audio.test.ts"
+        ],
+        "name": "08D"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "unitFilesReused": 0,
+      "unitPassed": 4,
+      "ms": 3196,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-jYUy3v",
+      "started": 1797495431673,
+      "status": "failed",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "suite": [
+          "tests/unit/fixtures.test.ts"
+        ],
+        "name": "PB-03 H01|07A H0"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "unitFilesReused": 0,
+      "unitPassed": 0,
+      "ms": 3097,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-p3eHtC",
+      "started": 1797495435106,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "suite": [
+          "tests/unit/contact.test.ts"
+        ],
+        "name": "PB-02 cues drain"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "unitFilesReused": 0,
+      "unitPassed": 1,
+      "ms": 3388,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-DgDzFL",
+      "started": 1797495452375,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "suite": [
+          "tests/unit/fixtures.test.ts"
+        ],
+        "name": "PB-03 H01"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "unitFilesReused": 0,
+      "unitPassed": 5,
+      "ms": 3027,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-fqOyIK",
+      "started": 1797495455759,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 2,
+      "selection": {
+        "suite": [
+          "tests/browser/audio.spec.ts"
+        ],
+        "name": "08D"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 1,
+      "regression": false,
+      "forecast": null,
+      "browserReused": 0,
+      "ms": 25476,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-PpZycV",
+      "started": 1797495673005,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 2,
+      "selection": {
+        "suite": [
+          "tests/browser/audio.spec.ts"
+        ],
+        "name": "08D"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 1,
+      "regression": false,
+      "forecast": null,
+      "browserReused": 0,
+      "ms": 22763,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-PFzEV5",
+      "started": 1797495886854,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 2,
+      "selection": {
+        "suite": [
+          "tests/browser/audio.spec.ts"
+        ],
+        "name": "08D"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 1,
+      "regression": false,
+      "forecast": null,
+      "browserReused": 0,
+      "ms": 26883,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "final",
+      "stage": "D",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-YglJDd",
+      "started": 1797496097848,
+      "status": "failed",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "scope": [
+          "audio,settings,environment,fishing,cooking,animals"
+        ],
+        "task": "sub-phase",
+        "perf": "P2",
+        "route": "cabin",
+        "conditions": "iris08d"
+      },
+      "functional": "T2 Extended",
+      "performance": "P2",
+      "workers": 1,
+      "regression": true,
+      "forecast": {
+        "matched": 79,
+        "serialBrowserSeconds": 1458
+      },
+      "ms": 3490,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "final",
+      "stage": "D",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "reason": "D1 selector landscape over-selected mixer before unit or browser; corrected mapping, no snapshot",
+      "fresh": false,
+      "run": "run-3JivPY",
+      "started": 1797496133478,
+      "status": "failed",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "scope": [
+          "audio,settings,environment,fishing,cooking,animals"
+        ],
+        "task": "sub-phase",
+        "perf": "P2",
+        "route": "cabin",
+        "conditions": "iris08d"
+      },
+      "functional": "T2 Extended",
+      "performance": "P2",
+      "workers": 1,
+      "regression": true,
+      "forecast": {
+        "matched": 79,
+        "serialBrowserSeconds": 1458
+      },
+      "unitFilesReused": 0,
+      "unitPassed": 348,
+      "ms": 20872,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "fresh": false,
+      "run": "run-drkQSb",
+      "started": 1797496171263,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "suite": [
+          "tests/unit/controls.test.ts"
+        ],
+        "name": "prepares silent audio"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "unitFilesReused": 0,
+      "unitPassed": 2,
+      "ms": 2556,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08d-1217",
+      "mode": "final",
+      "stage": "D",
+      "base": "b532ea169ee3e82cd4c2d68834b535644c485f68",
+      "reason": "D2 PA-03 test double lacked document and Web Audio gain nodes; updated fixture only, no snapshot",
+      "fresh": false,
+      "run": "run-b0FhCo",
+      "started": 1797496183698,
+      "status": "automated",
+      "sources": {
+        "build": "run-PFzEV5"
+      },
+      "routes": [
+        {
+          "tier": "P2",
+          "route": "cabin",
+          "baseline": "run-I33H1N"
+        }
+      ],
+      "measurements": 1,
+      "samples": 3,
+      "samplesReused": 0,
+      "browserExecuted": 105,
+      "selection": {
+        "scope": [
+          "audio,settings,environment,fishing,cooking,animals"
+        ],
+        "task": "sub-phase",
+        "perf": "P2",
+        "route": "cabin",
+        "conditions": "iris08d"
+      },
+      "functional": "T2 Extended",
+      "performance": "P2",
+      "workers": 1,
+      "regression": true,
+      "forecast": {
+        "matched": 79,
+        "serialBrowserSeconds": 1458
+      },
+      "unitFilesReused": 0,
+      "unitPassed": 350,
+      "browserReused": 0,
+      "ms": 2125895,
+      "stepsReused": 1,
+      "snapshot": "snapshot.json",
+      "checksum": "e2a16a25f60439dda0a560d729430215a4cdd6ae6ad5f617f31f40c03a85d335"
+    }
+  ],
+  "unit": [
+    {
+      "file": "animals.test.ts",
+      "status": "passed",
+      "tests": 18
+    },
+    {
+      "file": "audio.test.ts",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "bonding.test.ts",
+      "status": "passed",
+      "tests": 38
+    },
+    {
+      "file": "camera.test.ts",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "file": "contact.test.ts",
+      "status": "passed",
+      "tests": 23
+    },
+    {
+      "file": "controls.test.ts",
+      "status": "passed",
+      "tests": 13
+    },
+    {
+      "file": "cooking.test.ts",
+      "status": "passed",
+      "tests": 14
+    },
+    {
+      "file": "decor.test.ts",
+      "status": "passed",
+      "tests": 24
+    },
+    {
+      "file": "environment.test.ts",
+      "status": "passed",
+      "tests": 7
+    },
+    {
+      "file": "expansion.test.ts",
+      "status": "passed",
+      "tests": 22
+    },
+    {
+      "file": "farm-session.test.ts",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "file": "farm.test.ts",
+      "status": "passed",
+      "tests": 17
+    },
+    {
+      "file": "fishing.test.ts",
+      "status": "passed",
+      "tests": 23
+    },
+    {
+      "file": "fixtures.test.ts",
+      "status": "passed",
+      "tests": 31
+    },
+    {
+      "file": "gardening.test.ts",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "file": "input.test.ts",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "inventory.test.ts",
+      "status": "passed",
+      "tests": 9
+    },
+    {
+      "file": "loop.test.ts",
+      "status": "passed",
+      "tests": 5
+    },
+    {
+      "file": "migration.test.ts",
+      "status": "passed",
+      "tests": 12
+    },
+    {
+      "file": "save.test.ts",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "file": "surroundings.test.ts",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "file": "target.test.ts",
+      "status": "passed",
+      "tests": 21
+    },
+    {
+      "file": "weather.test.ts",
+      "status": "passed",
+      "tests": 7
+    },
+    {
+      "file": "world.test.ts",
+      "status": "passed",
+      "tests": 18
+    }
+  ],
+  "browser": [
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "6ead1a02399a42553f57-38c167ec7c17b31ea163",
+      "status": "passed",
+      "duration": 91391,
+      "file": "animals.spec.ts",
+      "titles": [
+        "coop",
+        "garden migration, joystick, gate, nap and waking up"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "87be2dcdb54c25970a35-ff60550ef951cb7db5a9",
+      "status": "passed",
+      "duration": 7915,
+      "file": "audio.spec.ts",
+      "titles": [
+        "08D UX-05 W13 unlock, mute, isolate ambience and footsteps, repeat and background"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "87be2dcdb54c25970a35-f36ab0a1e4ed26daa31f",
+      "status": "passed",
+      "duration": 4593,
+      "file": "audio.spec.ts",
+      "titles": [
+        "touch",
+        "08D W13 mute survives reload, touch resumes and zero master silences rain"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "46b3768d175a3aa7b8eb-8da21a622e9421d84644",
+      "status": "passed",
+      "duration": 9771,
+      "file": "camera.spec.ts",
+      "titles": [
+        "desktop",
+        "PA-02 camera rest, projection, motion controls and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "46b3768d175a3aa7b8eb-fa11ff04fcde5ce95549",
+      "status": "passed",
+      "duration": 4768,
+      "file": "camera.spec.ts",
+      "titles": [
+        "touch",
+        "PA-02 camera rest, projection, motion controls and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+      "status": "passed",
+      "duration": 12880,
+      "file": "contact.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-02 harvest without audio or vibration, transaction outcome and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "c37ec27874a4649dbe8b-c1842624d145e210a330",
+      "status": "passed",
+      "duration": 12815,
+      "file": "contact.spec.ts",
+      "titles": [
+        "touch",
+        "PB-02 harvest without audio or vibration, transaction outcome and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "b018fb422dd9cd1fd1e5-317b4dbdc32c3aeeaa5c",
+      "status": "passed",
+      "duration": 4273,
+      "file": "controls.spec.ts",
+      "titles": [
+        "PA-03 desktop movement tap and sprint during captured mouse look"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "b018fb422dd9cd1fd1e5-0302f8d6121ecb678ad7",
+      "status": "passed",
+      "duration": 8075,
+      "file": "controls.spec.ts",
+      "titles": [
+        "PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "b018fb422dd9cd1fd1e5-dfd40b4017e0fe125196",
+      "status": "passed",
+      "duration": 12685,
+      "file": "controls.spec.ts",
+      "titles": [
+        "PA-03 hybrid",
+        "toggle watering starts once and stops without another use"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "b018fb422dd9cd1fd1e5-d217e3ee742072f4f118",
+      "status": "passed",
+      "duration": 5010,
+      "file": "controls.spec.ts",
+      "titles": [
+        "PA-03 hybrid",
+        "run, stick, swipe, independent capture loss, swap, jump and rotate"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "66862dbb792a0ea49e37-ed894f16bb7e58239122",
+      "status": "passed",
+      "duration": 53565,
+      "file": "cooking.spec.ts",
+      "titles": [
+        "desktop",
+        "07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "66862dbb792a0ea49e37-4d605f30a34a8b59b728",
+      "status": "passed",
+      "duration": 53747,
+      "file": "cooking.spec.ts",
+      "titles": [
+        "touch",
+        "07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "66862dbb792a0ea49e37-bff4adcfcd032c3a9db2",
+      "status": "passed",
+      "duration": 25820,
+      "file": "cooking.spec.ts",
+      "titles": [
+        "07C H09 H10 missing ingredients, pause, reload mid-action and aborted save"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "cddab33864c56a94b9c3-e6c3b075464efa0638b5",
+      "status": "passed",
+      "duration": 24691,
+      "file": "decor.spec.ts",
+      "titles": [
+        "desktop",
+        "07D H12–16 shelf, journal, cancel, move, Creative and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "cddab33864c56a94b9c3-9c8a658c976d96ad2eed",
+      "status": "passed",
+      "duration": 24998,
+      "file": "decor.spec.ts",
+      "titles": [
+        "touch",
+        "07D H12–16 shelf, journal, cancel, move, Creative and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "2a73a5b0bd4945be4633-b382ca7be3272b42cec6",
+      "status": "passed",
+      "duration": 38973,
+      "file": "depth.spec.ts",
+      "titles": [
+        "duck eggs and yard at capacity"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "2a73a5b0bd4945be4633-381efd66b2f6a166ffc2",
+      "status": "passed",
+      "duration": 10978,
+      "file": "depth.spec.ts",
+      "titles": [
+        "buy land, greenhouse, barn, livestock and a new seed, reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "2a73a5b0bd4945be4633-4b04b8fcac3047eaa695",
+      "status": "passed",
+      "duration": 30797,
+      "file": "depth.spec.ts",
+      "titles": [
+        "mouse",
+        "care, interrupt and hold a basket, reload the product"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "2a73a5b0bd4945be4633-109f95b5bab5172660a4",
+      "status": "passed",
+      "duration": 32503,
+      "file": "depth.spec.ts",
+      "titles": [
+        "touch",
+        "care, interrupt and hold a basket, reload the product"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "2a73a5b0bd4945be4633-ab3e89b70b03c9d6b20f",
+      "status": "passed",
+      "duration": 31523,
+      "file": "depth.spec.ts",
+      "titles": [
+        "cow mouse",
+        "PB-05A feed, interrupt eating, pet once and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "2a73a5b0bd4945be4633-47a0421ac7f8acb93bcd",
+      "status": "passed",
+      "duration": 31381,
+      "file": "depth.spec.ts",
+      "titles": [
+        "duck touch",
+        "PB-05A feed, interrupt eating, pet once and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "2a73a5b0bd4945be4633-f65c2683100806bdd857",
+      "status": "passed",
+      "duration": 9234,
+      "file": "depth.spec.ts",
+      "titles": [
+        "walk the four stages in a mixed field, select every seed on touch"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "2a84b67ca6571daf27b7-4812566e4e529d91d013",
+      "status": "passed",
+      "duration": 16432,
+      "file": "environment.spec.ts",
+      "titles": [
+        "08A ENV-01–03 mock rain, pause, hidden tab and an old save at a different hour"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-82b231e5521aab1fd379",
+      "status": "passed",
+      "duration": 14136,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e",
+      "status": "passed",
+      "duration": 1883,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "rejects corrupt farm data without overwriting the old snapshot"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-d8cc23af1365f10d0c4c",
+      "status": "passed",
+      "duration": 13294,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "1366x768 ripe crops, double pick and reload keep a single reward"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-8357f11baed23525e508",
+      "status": "passed",
+      "duration": 10354,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "full inventory preserves the plant, then explicit removal clears it"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-d96f3a1387ff5c78fb1e",
+      "status": "passed",
+      "duration": 10120,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "stage seeded"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-45b4dc97873ce85532ea",
+      "status": "passed",
+      "duration": 9990,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "stage sprout"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-75a44c46f91c2f4a4c9b",
+      "status": "passed",
+      "duration": 10228,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "stage growing"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-9343c45c64b53d6f5c1f",
+      "status": "passed",
+      "duration": 11965,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm touch",
+        "touch tools and continuous watering over adjacent plots"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "18395cc24aced0df51e8-9d029e093abff426510c",
+      "status": "passed",
+      "duration": 110408,
+      "file": "farm.spec.ts",
+      "titles": [
+        "live farm",
+        "touch lettuce from bare ground through all stages with the active 4x clock"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7",
+      "status": "passed",
+      "duration": 4001,
+      "file": "fishing.spec.ts",
+      "titles": [
+        "FISH-05 full bag retains the pending reward until explicit release"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "288f69d3561a89deb9b1-a130d8622bf39c57ad77",
+      "status": "passed",
+      "duration": 57266,
+      "file": "fishing.spec.ts",
+      "titles": [
+        "G02 locked movement, line break and slack escape at the dock"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+      "status": "passed",
+      "duration": 11073,
+      "file": "fishing.spec.ts",
+      "titles": [
+        "P08 C01–03 mouse hold immediately after choosing the rod between frames"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "288f69d3561a89deb9b1-15d4926efeb2f640d49e",
+      "status": "passed",
+      "duration": 46467,
+      "file": "fishing.spec.ts",
+      "titles": [
+        "G06 switch, cancel, pause via journal, timeout and reload while casting"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4a2f45dc9867f1ead803-f738194968929d179a98",
+      "status": "passed",
+      "duration": 16588,
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-03 F11 locked greenhouse explains the shop and blocks passage"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4a2f45dc9867f1ead803-8a086c2e459b8b2bd3eb",
+      "status": "passed",
+      "duration": 28344,
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-03 H01–06 H12–14 cabin, rest, rotate and place"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4a2f45dc9867f1ead803-548132da1dbea8615ee1",
+      "status": "passed",
+      "duration": 16555,
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "touch",
+        "PB-03 F11 locked greenhouse explains the shop and blocks passage"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4a2f45dc9867f1ead803-183d7c2b383e2e191da1",
+      "status": "passed",
+      "duration": 27831,
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "touch",
+        "PB-03 H01–06 H12–14 cabin, rest, rotate and place"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4a2f45dc9867f1ead803-6b9969cfc66c7a632119",
+      "status": "passed",
+      "duration": 18242,
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "desktop",
+        "07A H01 H04 switch back to auto and walk through the open store leaf"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4a2f45dc9867f1ead803-7490df563616a442937b",
+      "status": "passed",
+      "duration": 20585,
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "desktop",
+        "07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4a2f45dc9867f1ead803-15c28c7d1696ecd8982c",
+      "status": "passed",
+      "duration": 18390,
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "touch",
+        "07A H01 H04 switch back to auto and walk through the open store leaf"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4a2f45dc9867f1ead803-9f00d48144569bb667c8",
+      "status": "passed",
+      "duration": 19114,
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "touch",
+        "07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "aca1a2e85919c7363803-c13899a42870a0f92e93",
+      "status": "passed",
+      "duration": 13374,
+      "file": "gardening.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-04 F05 last seeds drag, revisit, release and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "aca1a2e85919c7363803-2ee208b674686b200b4e",
+      "status": "passed",
+      "duration": 13211,
+      "file": "gardening.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-04 F09 full mid-row drag, revisit, release and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "aca1a2e85919c7363803-1a0df71a176af5fb9b4e",
+      "status": "passed",
+      "duration": 13631,
+      "file": "gardening.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-04 F01 F09 locked extension to ripe bed and back without a second reward"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "aca1a2e85919c7363803-435a541b9bec3bcf6218",
+      "status": "passed",
+      "duration": 19345,
+      "file": "gardening.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-04 F12 only sprays eligible greenhouse beds"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "aca1a2e85919c7363803-655bba39ab685a30a901",
+      "status": "passed",
+      "duration": 13159,
+      "file": "gardening.spec.ts",
+      "titles": [
+        "touch",
+        "PB-04 F05 last seeds drag, revisit, release and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "aca1a2e85919c7363803-515ca98880cb045faf48",
+      "status": "passed",
+      "duration": 12799,
+      "file": "gardening.spec.ts",
+      "titles": [
+        "touch",
+        "PB-04 F09 full mid-row drag, revisit, release and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "aca1a2e85919c7363803-9e21a141849a35e8ad35",
+      "status": "passed",
+      "duration": 13563,
+      "file": "gardening.spec.ts",
+      "titles": [
+        "touch",
+        "PB-04 F01 F09 locked extension to ripe bed and back without a second reward"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "aca1a2e85919c7363803-f5c6c0de3460711ffc63",
+      "status": "passed",
+      "duration": 18844,
+      "file": "gardening.spec.ts",
+      "titles": [
+        "touch",
+        "PB-04 F12 only sprays eligible greenhouse beds"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "20adaccf75ca89e9194d-0b925453d831a1957661",
+      "status": "passed",
+      "duration": 21820,
+      "file": "hands.spec.ts",
+      "titles": [
+        "keyboard",
+        "PA-04 two arms, six slots, FOV, look, jump and reset"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "20adaccf75ca89e9194d-7451ef0c1009f09bd021",
+      "status": "passed",
+      "duration": 20760,
+      "file": "hands.spec.ts",
+      "titles": [
+        "touch",
+        "PA-04 two arms, six slots, FOV, look, jump and reset"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "20adaccf75ca89e9194d-730ed7eee30423cb6fc0",
+      "status": "passed",
+      "duration": 13958,
+      "file": "hands.spec.ts",
+      "titles": [
+        "harvest basket",
+        "PA-04 a harvest survives a tool swap and leaves only inventory in the save"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+      "status": "passed",
+      "duration": 6559,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+      "status": "passed",
+      "duration": 3916,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "07B SAVE-02 recover missing current from v5 previous"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+      "status": "passed",
+      "duration": 3985,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "07B SAVE-02 recover missing current from v5 beforeReplace"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+      "status": "passed",
+      "duration": 8552,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-2290dccb28236cad1762",
+      "status": "passed",
+      "duration": 2078,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "07B SAVE-02 denied IndexedDB never starts a writable replacement"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-b43052a4b36cb2422930",
+      "status": "passed",
+      "duration": 11905,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "1366x768",
+        "LIFE-01 sell each product, buy once, transfer, equip and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-c059cb9cb1371a59a07a",
+      "status": "passed",
+      "duration": 12486,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "667x375",
+        "LIFE-01 sell each product, buy once, transfer, equip and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+      "status": "passed",
+      "duration": 3904,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "LIFE-02 zero coins, claim once and reject full storage"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+      "status": "passed",
+      "duration": 4098,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "SAVE-01 deposit while pending, reload and keep one fish"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-5898d583b43b028f8270",
+      "status": "passed",
+      "duration": 4064,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+      "status": "passed",
+      "duration": 5786,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+      "status": "passed",
+      "duration": 6029,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "SAVE-05 Web Locks blocks a second writer until the first closes"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "491382254a121adeeb47-560557697609547f97dd",
+      "status": "passed",
+      "duration": 2167,
+      "file": "inventory.spec.ts",
+      "titles": [
+        "SAVE-05 no Web Locks, stale revision cannot overwrite another client"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+      "status": "passed",
+      "duration": 3502,
+      "file": "loading.spec.ts",
+      "titles": [
+        "spawn waits for Lake, restoration and the main frame before enabling the HUD"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+      "status": "passed",
+      "duration": 13112,
+      "file": "movement.spec.ts",
+      "titles": [
+        "keyboard",
+        "PA-01 stop, jump at dock, reset and interrupt movement"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "4f4644ce1bc9a9704a33-fd92480cd23a0a4d3b70",
+      "status": "passed",
+      "duration": 13322,
+      "file": "movement.spec.ts",
+      "titles": [
+        "stick",
+        "PA-01 stop, jump at dock, reset and interrupt movement"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+      "status": "passed",
+      "duration": 2608,
+      "file": "scene.spec.ts",
+      "titles": [
+        "1366x768",
+        "renders WebGL2 without overflow"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-91a6bef71608650701dd",
+      "status": "passed",
+      "duration": 2793,
+      "file": "scene.spec.ts",
+      "titles": [
+        "390x844",
+        "renders WebGL2 without overflow"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-c42edd3a985de2eea052",
+      "status": "passed",
+      "duration": 2780,
+      "file": "scene.spec.ts",
+      "titles": [
+        "844x390",
+        "renders WebGL2 without overflow"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+      "status": "passed",
+      "duration": 2964,
+      "file": "scene.spec.ts",
+      "titles": [
+        "667x375",
+        "renders WebGL2 without overflow"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-e051613c8413dbeeb1bf",
+      "status": "passed",
+      "duration": 3371,
+      "file": "scene.spec.ts",
+      "titles": [
+        "1024x768",
+        "renders WebGL2 without overflow"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-0397d4d31ba1d0762a48",
+      "status": "passed",
+      "duration": 5307,
+      "file": "scene.spec.ts",
+      "titles": [
+        "1920x1080",
+        "renders WebGL2 without overflow"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-cf399c815d8723b165ed",
+      "status": "passed",
+      "duration": 9055,
+      "file": "scene.spec.ts",
+      "titles": [
+        "desktop movement, drag, reset, blur and settings survive reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-78af37d8de8a98fb22cb",
+      "status": "passed",
+      "duration": 3149,
+      "file": "scene.spec.ts",
+      "titles": [
+        "touch controls",
+        "simultaneous stick and swipe, cancel releases both"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-7c10e75b52cd1d2b8ab0",
+      "status": "passed",
+      "duration": 3295,
+      "file": "scene.spec.ts",
+      "titles": [
+        "desktop movement with hotbar, targeted light, mouse click and cancel"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-ff9adbbb00d0e5555438",
+      "status": "passed",
+      "duration": 3604,
+      "file": "scene.spec.ts",
+      "titles": [
+        "touch action",
+        "select tool, aim, move and act with three pointers"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-44377fed90bdeb299a76",
+      "status": "passed",
+      "duration": 324,
+      "file": "scene.spec.ts",
+      "titles": [
+        "missing WebGL2 gives an actionable fallback"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-2ef714ea74f69c682096",
+      "status": "passed",
+      "duration": 4810,
+      "file": "scene.spec.ts",
+      "titles": [
+        "context loss stops the scene and allows a clean reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-390059565067d97c543a",
+      "status": "passed",
+      "duration": 2771,
+      "file": "scene.spec.ts",
+      "titles": [
+        "invalid local settings are preserved with session-only fallback"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "3aa4c5b91f4bbc99f382-5c6fed41c8434612e942",
+      "status": "passed",
+      "duration": 3279,
+      "file": "scene.spec.ts",
+      "titles": [
+        "fullscreen toggles and visibility loss pauses the scene"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "c929bad72bb94527dbef-be24ceeeb5b6b34b75f0",
+      "status": "passed",
+      "duration": 21216,
+      "file": "surroundings.spec.ts",
+      "titles": [
+        "keyboard",
+        "PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "c929bad72bb94527dbef-3883481953142f9fca45",
+      "status": "passed",
+      "duration": 20081,
+      "file": "surroundings.spec.ts",
+      "titles": [
+        "stick",
+        "PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "c929bad72bb94527dbef-d492425e7c0e9701932f",
+      "status": "passed",
+      "duration": 17872,
+      "file": "surroundings.spec.ts",
+      "titles": [
+        "08C ENV-06 W08 W11 H04 daylight, manual lamp through rain and Auto at night"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "0ff1946d855ac8cd33e1-2c10a2fc33b8ed45268c",
+      "status": "passed",
+      "duration": 12467,
+      "file": "target.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "0ff1946d855ac8cd33e1-5004d46eeaccdd9e7394",
+      "status": "passed",
+      "duration": 9182,
+      "file": "target.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-01 P09 P11 near miss at the porch, read the lake sign and turn away"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "0ff1946d855ac8cd33e1-707f92313f8737188cf4",
+      "status": "passed",
+      "duration": 12696,
+      "file": "target.spec.ts",
+      "titles": [
+        "touch",
+        "PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "0ff1946d855ac8cd33e1-5761e014f37ed58621b4",
+      "status": "passed",
+      "duration": 8802,
+      "file": "target.spec.ts",
+      "titles": [
+        "touch",
+        "PB-01 P09 P11 near miss at the porch, read the lake sign and turn away"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "d5f1906f292cab0ebdcd-4c375fcb3fd392f1ecc2",
+      "status": "passed",
+      "duration": 11784,
+      "file": "weather.spec.ts",
+      "titles": [
+        "desktop",
+        "08B ENV-02–05 W09–12 consent, rain, creative, offline and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "d5f1906f292cab0ebdcd-ab7d158797b0223f6bed",
+      "status": "passed",
+      "duration": 10456,
+      "file": "weather.spec.ts",
+      "titles": [
+        "touch",
+        "08B ENV-02–05 W09–12 consent, rain, creative, offline and reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "functional",
+      "id": "d5f1906f292cab0ebdcd-b5ea1aeb297daa2a86e6",
+      "status": "passed",
+      "duration": 2214,
+      "file": "weather.spec.ts",
+      "titles": [
+        "08B W10 denied falls back without transmitting a local position"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "6ead1a02399a42553f57-0779de82d4ec50f36867",
+      "status": "passed",
+      "duration": 65673,
+      "file": "animals.spec.ts",
+      "titles": [
+        "desktop",
+        "chicken care, feed, water, pet and collect across reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "6ead1a02399a42553f57-e4f1dc339392aeb016ca",
+      "status": "passed",
+      "duration": 64094,
+      "file": "animals.spec.ts",
+      "titles": [
+        "mobile",
+        "chicken care, feed, water, pet and collect across reload"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "66862dbb792a0ea49e37-ebeaa49441ad1e3bd30f",
+      "status": "passed",
+      "duration": 23872,
+      "file": "cooking.spec.ts",
+      "titles": [
+        "07C H10 first and repeated cooking @performance"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "cddab33864c56a94b9c3-53fcdf2ff361bc5af21e",
+      "status": "passed",
+      "duration": 13727,
+      "file": "decor.spec.ts",
+      "titles": [
+        "07D first and repeated preview @performance"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "2a73a5b0bd4945be4633-2f0520be984fe501a0aa",
+      "status": "passed",
+      "duration": 48409,
+      "file": "depth.spec.ts",
+      "titles": [
+        "full garden and greenhouse valve"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "2a73a5b0bd4945be4633-0230b17a09bf9f361c39",
+      "status": "passed",
+      "duration": 39831,
+      "file": "depth.spec.ts",
+      "titles": [
+        "full meadow with three herds"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "18395cc24aced0df51e8-87c29826313dca9eef79",
+      "status": "passed",
+      "duration": 24073,
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "garden overview with all twelve beds at maturity"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "288f69d3561a89deb9b1-ced3fdd1adac654347de",
+      "status": "passed",
+      "duration": 57714,
+      "file": "fishing.spec.ts",
+      "titles": [
+        "mouse",
+        "G05 complete fishing cycle, reload, journal and decision"
+      ]
+    },
+    {
+      "run": "run-b0FhCo",
+      "group": "exclusive",
+      "id": "288f69d3561a89deb9b1-a83bcaa8220af3009702",
+      "status": "passed",
+      "duration": 56588,
+      "file": "fishing.spec.ts",
+      "titles": [
+        "touch",
+        "G05 complete fishing cycle, reload, journal and decision"
+      ]
+    }
+  ],
+  "clips": {
+    "cabin.webm": "333205010ec5147aab05c109ff9d0248141a1a3ebdf0b13d1bea8d8b6e84f0d6",
+    "glass.webm": "c7a47885f42e648c794bb0f4933715a7bf221034c1f6f4bfdd92defda6523088",
+    "lake.webm": "9acedd4c9dd6fa2c48bfe9a1f29eaba091a525827695d05f2737e11f013102df",
+    "night.webm": "bd6e6e8ae546480129d08370a68e0efe3ec62dc51d77105ce71f673a55670055"
+  }
+}
