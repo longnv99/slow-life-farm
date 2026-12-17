@@ -26,7 +26,7 @@ Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12**.
 |---|---|---|---|
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | 06 | Chốt nền, aim, điều khiển và tay trước khi đặt socket. Đổi điểm dừng ảnh hưởng nhiều test đi bộ. | L · 4–6 |
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | 06A, PB-01–04, PB-05A, PB-05B và PB-06 được mở khi 06A PARTIAL theo [D67, D69](DECISIONS.md) | Chốt chọn đích, cue, guard và proxy dùng chung trước khi nhân ra nhà. Lỗi lớn nhất là mất hoặc nhân giao dịch. | XL · 6–10 |
-| [07 · Homestead & Daily Life](../phases/07-homestead.md) | 06A/06B PARTIAL, mở có điều kiện theo [D79](DECISIONS.md) | 07A sinh hoạt → 07B lưu và di trú → 07C nấu ăn → 07D trang trí, Creative và sổ. Base `6d02ffd`. D79 mở đến 07D, dừng trước nghiệm thu chung 07. | L · 4–7 |
+| [07 · Homestead & Daily Life](../phases/07-homestead.md) | 06A/06B PARTIAL, mở có điều kiện theo [D79](DECISIONS.md) | 07A sinh hoạt → 07B lưu và di trú → 07C nấu ăn → 07D trang trí, Creative và sổ. Base `6d02ffd`. [Kiểm tích hợp 07](evidence/integration-07/README.md) PARTIAL. 08 vẫn chờ gate 07. | L · 4–7 |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | 07 | Cần vùng mái, đèn, nguồn âm và điểm vào nhà. Mock trước live để 09 có ảnh lặp được. | L · 4–7 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08 | Dựng chất liệu trên nền, tương tác và thời tiết đã ổn định. Đo lại khi ghép nhiều pass. | XL · 10–20 |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | 09 | Kiểm độ đọc trên cảnh thật và mọi luồng. Trợ năng, phản hồi và input thiết yếu làm ngay từ 06A. | L · 6–10 |

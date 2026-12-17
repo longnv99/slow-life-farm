@@ -199,6 +199,8 @@ Ngày 16/12/2026, chủ dự án cho phép mở [07](../phases/07-homestead.md) 
 
 **Mở rộng 07D ngày 17/12/2026.** Chủ dự án cho phép [07D](../phases/07-homestead.md) sau 07C tại `26f4988`. Giữ base toàn 07 `6d02ffd`, mọi issue, ngưỡng và nghiệm thu còn thiếu. Dừng sau 07D, chưa đóng 07 và chưa mở 08.
 
+**Kiểm tích hợp 07 ngày 17/12/2026.** Chủ dự án giao nghiệm thu chung từ `6d02ffd` sau 07D `87a170a`. [Kết quả](evidence/integration-07/README.md) PARTIAL. D81–83 giữ nguyên. Giữ tầm chạm, va chạm và UI khi chưa cô lập lỗi cần sửa. Bổ sung kiểm đường đi và tính độc lập của Creative. Không miễn gate cũ, không mở 08.
+
 ### D80 · Thời điểm kiểm thử trên toàn dự án
 
 Ngày 16/12/2026, áp dụng [A–E](TEST_STRATEGY.md) cho mọi nhiệm vụ theo yêu cầu chủ dự án. Giữ D71, D75, sàn kiểm thử, AC, ID và base tích lũy. Kiểm cục bộ trước nghiệm thu, ưu tiên phát hiện khựng lần đầu như [07A](evidence/07A/README.md). So delta bằng snapshot và chỉ tái dùng khi khóa khớp. Giữ hash E2E xuyên các lần build. Tách chụp và đo, giới hạn mềm hai vòng chỉnh lỗi hiệu năng nhẹ theo [Budget](PERFORMANCE_BUDGET.md). Theo dõi chi phí thực và mục tiêu 30–50% cho task sửa nhiều vòng, không dùng mục tiêu làm gate. Hạ tầng độc lập, giữ nguyên D79.

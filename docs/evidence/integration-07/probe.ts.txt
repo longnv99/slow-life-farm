@@ -1,0 +1,163 @@
+﻿import { test, expect } from '@playwright/test'
+import { controls, open, trackScene, walk, snapshot } from '../../tests/browser/support'
+import { expanded } from '../../tests/fullFarm'
+import { createFarm } from '../../src/farm/farm'
+import { decorations, slots } from '../../src/farm/homestead'
+import { decodeWorld, worldVersion } from '../../src/persistence/world'
+import { writeFileSync } from 'node:fs'
+
+test.beforeEach(async({page})=>{
+  await trackScene(page)
+  await page.addInitScript(()=>{
+    const w:any=window
+    w.log=[]
+    const pos=()=>{if(!w.view)return [];const m=new DOMMatrix(w.view).inverse()
+      return [m.m41,m.m43,Math.atan2(-m.m13,m.m11)].map(v=>+v.toFixed(4))}
+    let last=performance.now()
+    const tick=(t:number)=>{if(t-last>50) w.log.push(['frame',t,t-last,...pos()]); last=t;requestAnimationFrame(tick)}
+    requestAnimationFrame(tick)
+    w.mark=(label:string)=>w.log.push([label,performance.now(),...pos()])
+    const start=AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start=function(...args){
+      if(this.buffer&&!this.loop&&this.buffer.duration<.5)w.log.push(['audio', performance.now(),this.context.state,Math.round(this.buffer.duration*1000),...pos()])
+      return start.apply(this,args)
+    }
+    for(const type of ['longtask','long-animation-frame'])
+      new PerformanceObserver(list=>list.getEntries().forEach(e=>w.log.push([type,e.startTime,e.duration]))).observe({type})
+  })
+})
+test.afterEach(async({page},info)=>{
+  const log=await page.evaluate(()=>(window as any).log)
+  writeFileSync(info.outputPath('events.json'),JSON.stringify(log))
+})
+for(const touch of [false,true])test.describe(touch?'stick':'keys',()=>{
+ test.use({hasTouch:touch,isMobile:touch,viewport:touch?{width:844,height:390}:{width:1366,height:768}})
+ test('review07-1217 full cabin @performance',async({page},info)=>{
+  test.setTimeout(110000)
+  const f=createFarm()
+  f.inventory.carp=1
+  f.journal.carp={count:2,kept:2,sold:1,consumed:0,cm:35,kg:1}
+  f.homestead.decorations=decorations.map((id,i)=>({id,slot:slots[i]!,rotation:i<5?0:270}))
+  decodeWorld({data:f,schemaVersion:worldVersion,revision:1,savedAt:1})
+  const errors=await open(page,f)
+  await page.reload()
+  const hud=page.locator('.feedback')
+  await page.waitForFunction(()=>!!(window as any).view && !!document.querySelector('footer'))
+  const mark=(label:string)=>page.evaluate(label=>(window as any).mark(label),label)
+  const aim=controls(page,touch)
+  const go=async(key:'s'|'d'|'w'|'a',n:number)=>{try{await walk(page,key,n,touch)}finally{await mark(key+n)}}
+  const act=async(label:string)=>{await expect(hud).toContainText(label);if(touch)await page.locator('.action').tap();else await page.keyboard.press('e')}
+  const pick=async(name:string)=>{const b=page.getByRole('button',{name,exact:true});if(touch)await b.tap();else await b.click()}
+  await aim(0,2.15,1.25)
+  await act('Mở · Cửa nhà')
+  await page.waitForTimeout(850)
+  await aim()
+  await go('s',4.86)
+  await go('a',-1.96)
+  await aim(-3.45,3.1,.97)
+  await act('Nhóm lửa')
+  await expect(hud).toContainText('Tắt · Lò')
+  await aim(-1.68,5.94,.58)
+  await act('Ngồi · Ghế bên lò')
+  await page.waitForTimeout(590)
+  await act('Đứng lên')
+  await expect(hud).toContainText('Ngồi')
+  await aim(-3.45,4.04,.81)
+  await act('Pha đồ uống')
+  await expect(page.getByRole('button',{name:/Trà nóng/})).toBeVisible()
+  if(touch)await page.getByRole('button',{name:/Trà nóng/}).tap();else await page.keyboard.press('1')
+  await expect(hud).toContainText('Dừng · Trà nóng')
+  await act('Dừng · Trà nóng')
+  await aim(-3.4,6,.96)
+  await act('Chọn món')
+  await pick('Cá nướng')
+  await page.getByLabel('Loài cá').selectOption('carp')
+  await pick('Nấu món này')
+  await expect(page.locator('.meal-hud')).toContainText('+1 vào túi')
+  await expect(page.locator('.meal-hud')).toHaveCount(0)
+  await aim()
+  await go('d',2.35)
+  await aim(4.54,4.16,1.12)
+  await page.screenshot({path:info.outputPath('full.png')})
+  await aim(2.2,2.42,1.15)
+  for(const pass of ['first','repeat']){
+    await mark(pass)
+    await act('Nhấc · Bình cúc')
+    await pick('Xoay 90°')
+    if(pass==='first'){
+      await expect(hud).toContainText('Đến gần kệ hơn')
+      await aim()
+      await go('w',3.65)
+      await aim(2.2,2.42,1.15)
+    }
+    await expect(hud).toContainText('Đặt · Ô 01')
+    await page.waitForTimeout(340)
+    await act('Đặt · Ô 01')
+    await expect(hud).toContainText('Nhấc · Bình cúc')
+    await expect.poll(async()=> (await snapshot(page))!.data.homestead.decorations.find(p=>p.id==='vase')?.rotation).toBe(pass==='first'?90:180)
+    await mark(pass+'-end')
+  }
+  await aim(2.2,2.42,.69)
+  await act('Trang trí')
+  await pick('Thử trong Creative')
+  const before=await snapshot(page)
+  await pick('Trở về')
+  await aim(2.2,2.42,1.15)
+  await act('Nhấc · Bình cúc')
+  await pick('Cất')
+  await expect(hud).toContainText('Đã thay đổi bản nháp')
+  if(touch)await pick('Sổ câu cá');else await page.keyboard.press('Tab')
+  await expect(page.locator('.journal')).toContainText('Bắt 2 · Giữ 2 · Thả 0')
+  await pick('Bếp')
+  await expect(page.locator('.journal')).toContainText('Cá nướng')
+  await pick('Tiếp tục')
+  expect(await snapshot(page)).toEqual(before)
+  await pick('Thoát Creative')
+  await expect(hud).toContainText('Nhấc · Bình cúc')
+  await aim()
+  await go('a',1.74)
+  await go('s',6.15)
+  await aim(3.3,7.25,.72)
+  await act('Nằm nghỉ')
+  await page.waitForTimeout(540)
+  await act('Thức dậy')
+  await expect(hud).toContainText('Nằm nghỉ')
+  await aim()
+  await go('a',.83)
+  await go('s',7.29)
+  await aim(.92,9.04,.8)
+  await act('Kéo · Ngăn kéo')
+  await page.waitForTimeout(550)
+  await aim(.92,8.48,.79)
+  await act('Đẩy · Ngăn kéo')
+  await aim()
+  await go('a',-2.51)
+  await go('s',8.12)
+  await aim(-2.6,9.77,1.62)
+  await act('Mở · Cửa sổ')
+  await page.waitForTimeout(630)
+  await aim(-1.34,9.77,1.6)
+  await act('Khép · Cửa sổ')
+  await aim()
+  await go('d',0)
+  await go('w',1.25)
+  await aim(-.92,2.65,1.25)
+  await act('Khép · Cửa nhà')
+  const after=decodeWorld(await snapshot(page)).data
+  expect(after.homestead.decorations).toEqual(before!.data.homestead.decorations)
+  expect(after.homestead.decorations).toHaveLength(12)
+  expect(after.homestead.recipes).toEqual(['grilledFish'])
+  expect(after.inventory).toMatchObject({carp:0,grilledFish:1})
+  expect(after.journal.carp).toEqual({...f.journal.carp,consumed:1})
+  expect(errors).toEqual([])
+ })
+ test('review07-1217 wet @performance',async({page})=>{
+  await page.addInitScript(()=>history.replaceState(null,'','?pb06=rain'))
+  const errors=await open(page,expanded())
+  await page.waitForTimeout(2500)
+  await walk(page,'w',-2.67,touch)
+  const log=await page.evaluate(()=>{(window as any).mark('wet');return (window as any).log})
+  expect(log.filter((e:any)=>e[0]==='audio').map((e:any)=>e[3])).toEqual(expect.arrayContaining([170,230]))
+  expect(errors).toEqual([])
+ })
+})

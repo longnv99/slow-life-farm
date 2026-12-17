@@ -1,0 +1,106 @@
+﻿import { test, expect } from '@playwright/test'
+import { controls, open, trackScene, walk, snapshot } from '../../tests/browser/support'
+import { expanded } from '../../tests/fullFarm'
+import { createFarm } from '../../src/farm/farm'
+import { decorations, slots } from '../../src/farm/homestead'
+import { decodeWorld, worldVersion } from '../../src/persistence/world'
+import { writeFileSync } from 'node:fs'
+
+test.beforeEach(async({page})=>{
+  await trackScene(page)
+  await page.addInitScript(()=>{
+    const w:any=window
+    w.log=[]
+    for(const name of ['linkProgram','getProgramInfoLog','texImage2D','texSubImage2D','getProgramParameter','bufferData','drawElements','drawArrays']){
+      const gl:any=WebGL2RenderingContext.prototype
+      const original=gl[name]
+      gl[name]=function(...args:any[]){
+        const t=performance.now()
+        const value=original.apply(this,args)
+        const dt=performance.now()-t
+        if(dt>5||name==='linkProgram')w.log.push([name,t,dt])
+        return value
+      }
+    }
+    let modal=false
+    new MutationObserver(()=>{
+      const now=!!document.querySelector('dialog[open]')
+      if(now!==modal){modal=now;w.mark('modal-'+modal)}
+    }).observe(document,{subtree:true,childList:true,attributeFilter:['open']})
+    for(const name of ['keydown','pointerdown'])window.addEventListener(name,(e:any)=>w.mark(name+':'+(e.code??e.target?.textContent?.slice(0,16))))
+
+    const pos=()=>{if(!w.view)return [];const m=new DOMMatrix(w.view).inverse()
+      return [m.m41,m.m43,Math.atan2(-m.m13,m.m11)].map(v=>+v.toFixed(4))}
+    let last=performance.now()
+    const tick=(t:number)=>{if(t-last>50) w.log.push(['frame',t,t-last,...pos()]); last=t;requestAnimationFrame(tick)}
+    requestAnimationFrame(tick)
+    w.mark=(label:string)=>w.log.push([label,performance.now(),...pos()])
+    const start=AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start=function(...args){
+      if(this.buffer&&!this.loop&&this.buffer.duration<.5)w.log.push(['audio', performance.now(),this.context.state,Math.round(this.buffer.duration*1000),...pos()])
+      return start.apply(this,args)
+    }
+    for(const type of ['longtask','long-animation-frame'])
+      new PerformanceObserver(list=>list.getEntries().forEach(e=>w.log.push([type,e.startTime,e.duration,(e as any).scripts?.map((s:any)=>[s.sourceFunctionName,s.duration,s.forcedStyleAndLayoutDuration])]))).observe({type})
+  })
+})
+test.afterEach(async({page},info)=>{
+  const log=await page.evaluate(()=>(window as any).log)
+  writeFileSync(info.outputPath('events.json'),JSON.stringify(log))
+})
+for(const touch of [false])test.describe(touch?'stick':'keys',()=>{
+ test.use({hasTouch:touch,isMobile:touch,viewport:touch?{width:844,height:390}:{width:1366,height:768}})
+ for(const variant of ['plain','original'])test(variant+' review07-1217 full cabin @performance',async({page},info)=>{
+  test.setTimeout(110000)
+  const f=createFarm()
+  f.inventory.carp=2
+  f.journal.carp={count:3,kept:3,sold:1,consumed:0,cm:35,kg:1}
+  f.homestead.decorations=decorations.map((id,i)=>({id,slot:slots[i]!,rotation:i<5?0:270}))
+  decodeWorld({data:f,schemaVersion:worldVersion,revision:1,savedAt:1})
+  const errors=await open(page,f)
+  await page.reload()
+  const hud=page.locator('.feedback')
+  await page.waitForFunction(()=>!!(window as any).view && !!document.querySelector('footer'))
+  const mark=(label:string)=>page.evaluate(label=>(window as any).mark(label),label)
+  const aim=controls(page,touch)
+  const go=async(key:'s'|'d'|'w'|'a',n:number)=>{try{await walk(page,key,n,touch)}finally{await mark(key+n)}}
+  const act=async(label:string)=>{await expect(hud).toContainText(label);if(touch)await page.locator('.action').tap();else await page.keyboard.press('e')}
+  const pick=async(name:string)=>{const b=page.getByRole('button',{name,exact:true});if(touch)await b.tap();else await b.click()}
+  await aim(0,2.15,1.25)
+  await act('Mở · Cửa nhà')
+  await page.waitForTimeout(850)
+  await aim()
+  await go('s',4.86)
+  await go('a',-1.96)
+  await aim(-3.45,3.1,.97)
+  await act('Nhóm lửa')
+  await expect(hud).toContainText('Tắt · Lò')
+  await aim(-1.68,5.94,.58)
+  await act('Ngồi · Ghế bên lò')
+  await page.waitForTimeout(590)
+  await act('Đứng lên')
+  await expect(hud).toContainText('Ngồi')
+  await aim(-3.45,4.04,.81)
+  await act('Pha đồ uống')
+  await expect(page.getByRole('button',{name:/Trà nóng/})).toBeVisible()
+  if(touch)await page.getByRole('button',{name:/Trà nóng/}).tap();else await page.keyboard.press('1')
+  await expect(hud).toContainText('Dừng · Trà nóng')
+  await act('Dừng · Trà nóng')
+  await aim(-3.4,6,.96)
+  if(variant==='plain')await page.addStyleTag({content:'dialog.market::backdrop {backdrop-filter:none}'})
+  for(let i=1;i<=2;i++){
+    await mark('opening-'+i)
+    await act('Chọn món')
+    await expect(page.getByRole('dialog')).toContainText('Bếp nhà')
+    await page.waitForTimeout(500)
+    await pick('Cá nướng')
+    await page.waitForTimeout(300)
+    await page.getByLabel('Loài cá').selectOption('carp')
+    await page.waitForTimeout(300)
+    await pick('Đóng')
+    await page.waitForTimeout(400)
+    await mark('closed-'+i)
+  }
+  expect(errors).toEqual([])
+ })
+})

@@ -1,0 +1,75 @@
+﻿import { test, expect } from '@playwright/test'
+import { controls, open, trackScene, walk, measureScene } from '../../tests/browser/support'
+import { createFarm } from '../../src/farm/farm'
+import { decorations,slots } from '../../src/farm/homestead'
+import { cpus, freemem } from 'node:os'
+import { writeFileSync } from 'node:fs'
+test.use({ viewport:{width:1366,height:768}, video:'off' })
+test('review07-1217 room trace @performance', async ({page,browser},info) => {
+  const f=createFarm()
+  f.homestead.decorations=decorations.map((id,i)=>({id,slot:slots[i]!,rotation:i<5?0:270}))
+  await trackScene(page)
+  const errors=await open(page,f)
+  const aim=controls(page,false)
+  await aim(0,2.15,1.25)
+  await page.keyboard.press('e')
+  await page.waitForTimeout(900)
+  await aim()
+  await walk(page,'s',4.86)
+  await walk(page,'a',-1.96)
+  await aim(-3.45,3.1,.97)
+  await page.keyboard.press('e')
+  await expect(page.locator('.feedback')).toContainText('Tắt · Lò')
+  await aim()
+  await walk(page,'d',2.35)
+  await aim(4.54,4.16,1.12)
+  await page.waitForTimeout(3000)
+  const cdp=await browser.newBrowserCDPSession()
+  const events:any[]=[], load:any[]=[]
+  cdp.on('Tracing.dataCollected',({value})=>{
+    for(const e of value)if(e.name==='review07' || e.ph==='M' || e.ph==='X' && e.dur>8000)events.push([e.pid,e.tid,e.ts,e.dur,e.name,e.args?.name])
+  })
+  const done=new Promise<void>(resolve=>cdp.on('Tracing.tracingComplete',()=>resolve()))
+  const host=()=>cpus().reduce((a,c)=>[a[0]+c.times.idle,a[1]+Object.values(c.times).reduce((x,y)=>x+y,0)],[0,0])
+  let prev=host(),time=Date.now()
+  await cdp.send('Tracing.start',{categories:'devtools.timeline,gpu,viz,toplevel,blink.user_timing',transferMode:'ReportEvents'})
+  const timer=setInterval(()=>{
+    const now=host()
+    load.push([Date.now()-time,Math.round(100*(1-(now[0]-prev[0])/(now[1]-prev[1]))),Math.round(freemem()/1048576)])
+    prev=now
+  },1000)
+  await page.evaluate(()=>{
+    const w:any=window
+    w.framesLong=[]
+    performance.mark('review07')
+    w.zero=performance.getEntriesByName('review07')[0].startTime
+    let last=performance.now()
+    const tick=(t:number)=>{if(t-last>48)w.framesLong.push([t-w.zero,t-last]); last=t;requestAnimationFrame(tick)}
+    requestAnimationFrame(tick)
+  })
+  const idle=await measureScene(page,30000)
+  await aim()
+  await walk(page,'w',3.65)
+  await aim(2.2,2.42,1.15)
+  const active=measureScene(page,6000)
+  for(let i=0;i<2;i++){
+    await expect(page.locator('.feedback')).toContainText('Nhấc · Bình cúc')
+    await page.keyboard.press('e')
+    await page.getByRole('button',{name:'Xoay 90°'}).click()
+    await expect(page.locator('.feedback')).toContainText('Đặt · Ô 01')
+    await page.waitForTimeout(450)
+    await page.keyboard.press('e')
+    await page.waitForTimeout(900)
+  }
+  const actions=await active
+  clearInterval(timer)
+  const gaps=await page.evaluate(()=>(window as any).framesLong)
+  await cdp.send('Tracing.end')
+  await done
+  const threads=events.filter(e=>['thread_name','process_name'].includes(e[4])).map(e=>[e[0],e[1],e[5]])
+  const slow=events.filter(e=>e[3]>16000).map(e=>e.slice(0,5))
+  const result={zero:events.find(e=>e[4]==='review07')?.[2],idle,actions,gaps,load,threads,slow}
+  writeFileSync(info.outputPath('trace.json'),JSON.stringify(result))
+  console.log(idle,actions,gaps,slow.length)
+  expect(errors).toEqual([])
+})

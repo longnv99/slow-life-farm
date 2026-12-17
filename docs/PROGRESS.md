@@ -10,7 +10,7 @@
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 đã triển khai. [Tích hợp sau PB-06](evidence/integration-06/README.md) còn PA02-01 FAIL giả lập 60 Hz, PA04-01 và thiết bị thật UNVERIFIED. |
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | PB-01–04, PB-05A/B và PB-06 theo [D67 và D69](DECISIONS.md). [Kiểm lại](evidence/integration-06/README.md) đã sửa giữ chuột và dây khi đổi cần, còn khựng ô 02 và thiếu playtest. |
-| [07 · Homestead & Daily Life](../phases/07-homestead.md) | PARTIAL | D79 mở có điều kiện tại `6d02ffd`. Mở đến 07D, giữ nguyên 06A/06B và 07A–D PARTIAL. Dừng trước nghiệm thu chung. |
+| [07 · Homestead & Daily Life](../phases/07-homestead.md) | PARTIAL | 17/12/2026 · [Kiểm tích hợp](evidence/integration-07/README.md) từ `6d02ffd` qua `87a170a`. T2 Extended qua, P2 review-open. Còn khựng lần mở bếp, H07D-02/03, playtest và thiết bị. Chưa mở 08. |
 | 07A · Home Interaction & Daily Activities | PARTIAL | 16/12/2026 · [LIFE-05, H01–08, ảnh, clip và P2](evidence/07A/README.md). Giữ world v5. Còn H07A-01 và các gate cũ. |
 | 07B · Persistence & Data Migration | PARTIAL | 17/12/2026 · [World v6, SAVE-01–05 và FISH-01–05](evidence/07B/README.md). Kiểm tự động đạt, còn H07B-01 và gate thiết bị. |
 | 07C · Cooking & Food Experience | PARTIAL | 17/12/2026 · [LIFE-03/05 và H09–H11](evidence/07C/README.md). Giữ world v6, H07C-01 và các gate cũ. |
@@ -22,6 +22,12 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 07 · Kiểm tích hợp và ổn định · 17/12/2026 · PARTIAL
+
+- [D79](DECISIONS.md), main sạch `87a170a` lúc nhận, base `6d02ffd`, phiên `review07-1217`. Mở rộng hai ca [decor](../tests/unit/decor.test.ts) để đi liên tục qua phòng 12 món sau reload và kiểm nấu, sổ, xuất JSON trong Creative. Không thay runtime hoặc schema.
+- [Lệnh, số đo, ảnh và trace](evidence/integration-07/README.md) trên Lake-C-G9I-BG. Một lượt test:changed T2 Extended/P2 trong 45,1 s. 41 selector, typecheck, lint, 24 unit mới, 23 file unit dùng lại, tổng 384 unit. 98/98 Chromium dùng lại. LIFE-01–06, H01–16, SAVE-01–05 và FISH-01–05 đạt phần tự động. Kiểm bổ sung bằng Chrome, Edge và Chromium gồm touch giả lập.
+- [H07D-02/03 và H07-01](KNOWN_ISSUES.md) vẫn cần kiểm. Chưa đủ bằng chứng để đóng 07. Giữ 06A/06B và 07A–D PARTIAL, kiểm tiếp máy đích và playtest trước quyết định vào 08.
 
 ## 07D · 17/12/2026 · PARTIAL
 

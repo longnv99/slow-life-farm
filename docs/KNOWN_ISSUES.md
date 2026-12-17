@@ -1,5 +1,10 @@
 # Known issues
 
+## Kiểm tích hợp 07 · 17/12/2026
+
+- **H07-01 · OPEN · khựng lần mở bếp H09.** [Đo và trace](evidence/integration-07/README.md) trên Lake-C-G9I-BG, phòng 12 món, lò sáng. Sau reload, ngồi, đứng, chọn rồi ngắt trà, nhắm bếp và mở bảng lần đầu. Đã thấy 100–200 ms trên desktop. Khi tách thao tác, một khung 150 ms sau mở, trước chọn cá, không lặp ở chín lượt sau. Chưa thấy mất điều khiển hoặc sai giao dịch. Không quy riêng cho hiệu ứng mờ. Kiểm lại trên máy đích với bộ nhớ đệm lạnh và ấm, ghi thời gian từ E/chạm tới bảng thao tác được và khung đầu khi quay lại game. Tách raster, bố cục và tải nền tại 11.0/11.5.
+- **H07D-02/03 · giữ OPEN.** [Ba ca dưới tải](evidence/integration-07/events.json) qua ở hai worker. Không tái hiện kẹt hoặc thiếu âm, chưa biết nguyên nhân lần trượt cũ. Cùng build, kệ trống cũng có một khung 116,7 ms. [Trace phòng đủ đồ](evidence/integration-07/timeline.json) chưa bắt lại đỉnh 533,3 ms. Cần trace trùng spike, kể cả lúc thao tác. Giữ H07D-01, mọi yêu cầu máy, âm, playtest, lưu khi đóng cưỡng bức và các issue cũ.
+
 ## 07D · 17/12/2026
 
 - **H07D-01 · UNVERIFIED.** [H12–16](evidence/07D/README.md) cần playtest tay thật khi nhìn chéo ở sát mép kệ, cầm từng hình dạng, nhắm vật mỏng, thao tác lặp, xoay máy và đa chạm. Kiểm Giảm rung, độ trễ âm, tương phản, hỗ trợ đọc màn hình, Android/iOS thật, Chrome/Edge desktop và khôi phục sau khi đóng cưỡng bức trong lúc ghi. Theo dõi chi phí lần nâng đầu và khung dài cùng tải nền ở 11.5.

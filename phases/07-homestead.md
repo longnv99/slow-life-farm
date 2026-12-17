@@ -32,6 +32,10 @@ Sau 07C. LIFE-04–06, H12–16. Mười hai món snap, preview, xoay, đặt, h
 
 Ngày 17/12/2026, D79 mở đến 07D trên `26f4988`. [D83](../docs/DECISIONS.md) và [bằng chứng](../docs/evidence/07D/README.md). Giữ nguyên các issue và nghiệm thu cũ. Dừng sau 07D, chưa đóng 07, chưa mở 08.
 
+## Kiểm tích hợp và ổn định
+
+Ngày 17/12/2026, sau 07D `87a170a`, [D79](../docs/DECISIONS.md) mở nghiệm thu chung từ `6d02ffd`. [Kết quả theo gate](../docs/evidence/integration-07/README.md) PARTIAL. Luồng nhà, save, Creative, sổ và hồi quy tự động đã kiểm. Giữ H07D-02/03 và H07-01 cùng mọi điều kiện trước. Chưa đóng 07, chưa mở 08.
+
 ## Ràng buộc và gate
 
 - **Luật** — LIFE-03 nấu, hủy, reload không nhân đôi. LIFE-04 trang trí lưu đúng và không chặn cửa/lối đi. LIFE-05 mọi hoạt động tùy chọn, không penalty, không skip giờ. LIFE-06 sổ và unlock đúng ID. Giữ LIFE-01–02.

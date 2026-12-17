@@ -1,5 +1,9 @@
 # Asset manifest
 
+## Kiểm tích hợp 07 · 17/12/2026
+
+[Ảnh desktop và touch giả lập](evidence/integration-07/README.md) ghi trên production Lake-C-G9I-BG với fixture world v6, dùng lại clip 07D cùng build. Không thêm hoặc sửa tài sản game, giấy phép, thư viện hay nguồn âm. Chưa duyệt art cuối.
+
 ## 07D · 17/12/2026
 
 [Hai kệ và 12 mô hình](../src/render/decor.ts) dựng trong dự án bằng Three.js và Parts. Bình cúc, sen đá, thảm dệt nhỏ, gối thêu, đồng hồ gỗ, tranh đồi thông, giỏ quýt, sách cũ, đèn bão, ấm men ngọc, vòng lá và vịt gỗ. [Đĩa đỡ](../src/render/hands.ts) dùng chung rig tay. Sổ dùng lại SVG cây, cá và món. Dùng âm tổng hợp đã có, không thêm tài sản ngoài, giấy phép hay dependency. [Ảnh và clip production](evidence/07D/README.md) từ fixture, chưa duyệt art cuối.

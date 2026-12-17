@@ -7,7 +7,7 @@ import { FarmSession } from '../../src/farm/session'
 import { exportWorld, importWorld, worldVersion } from '../../src/persistence/world'
 import { displayCase } from '../../src/render/decor'
 import { anchors, fits, proxy } from '../../src/world/decor'
-import { targetAt, walkable } from '../../src/world/navigation'
+import { targetAt, travel, walkable } from '../../src/world/navigation'
 
 const snap = (data: Farm) => ({ schemaVersion:worldVersion, data, revision:4, savedAt:2 })
 const aim = (i:number) => {
@@ -69,6 +69,20 @@ it('07D LIFE-04 filled world survives v6, can pick every object, keeps paths and
     }
   for (const [x,z] of [[0,0],[0,2.15],[0,3.5],[0,5],[0,7],[0,8],[.92,8],[-2.5,8.1],[-1.96,4.86],[1.74,6.15],[2.65,3.55],[2.65,5.52]] as const)
     expect(walkable(x,z,loaded.obstacles)).toBe(true)
+  // Walk the connected route, including the turn between the open door and armchair.
+  // The actual keyboard and stick stops can differ slightly from the requested z.
+  for (const turn of [4.86, 4.9, 4.99]) {
+    let point = { x: 0, z: 0 }
+    for (const [x,z] of [
+      [0,turn], [-1.96,turn], [2.35,turn], [2.35,3.65], [1.74,3.65],
+      [1.74,6.15], [.83,6.15], [.83,7.29], [-2.51,7.29], [-2.51,8.12], [0,8.12], [0,0],
+    ] as const) {
+      point = travel(point, x-point.x, z-point.z, loaded.obstacles)
+      expect(point.x).toBeCloseTo(x, 5)
+      expect(point.z).toBeCloseTo(z, 5)
+    }
+  }
+  expect(loaded.fixtures.door.toggle(homePose(),[])).toBe(true)
   expect(loaded.lift('books')).toBe(true)
   expect(loaded.place(aim(0))).toBe('')
   expect(loaded.decor.reason).toContain('đã có')
@@ -97,7 +111,11 @@ it('07D H14 rechecks range, occlusion and original after write failure', async()
 })
 
 it('07D H16 LIFE-05 creative suspends time, inventory, trades and writes until discarded',async()=>{
-  const {s,commit}=await setup()
+  const farm = createFarm()
+  farm.inventory.carp = 1
+  farm.journal.carp = { count: 3, kept: 3, sold: 1, consumed: 1, cm: 35, kg: 1 }
+  farm.homestead.recipes = ['grilledFish']
+  const {s,commit}=await setup(importWorld(exportWorld(snap(farm))).data)
   const before=structuredClone(s.farm)
   s.tryLayout()
   s.lift('vase')
@@ -105,10 +123,13 @@ it('07D H16 LIFE-05 creative suspends time, inventory, trades and writes until d
   s.step(2,true,'rain',aim(0))
   s.changeSpeed(4)
   s.perform('plot-1','till','lettuce')
+  expect(s.startMeal(s.farm, {kind:'cook', id:'grilledFish', fish:'carp'})).toBe(false)
   await s.exchange(s.farm,{kind:'buy',id:'egg',quantity:1})
   expect(await s.manualSave()).toBe(false)
   expect(s.layout).toHaveLength(1)
   expect(s.farm).toEqual(before)
+  expect(s.journalFarm).toEqual(before)
+  expect(importWorld(exportWorld(snap((await s.snapshot()).data))).data).toEqual(before)
   s.discardLayout()
   expect(s.layout).toEqual([])
   expect(s.time).toBe(0)
