@@ -15,17 +15,24 @@
 | 07B · Persistence & Data Migration | PARTIAL | 17/12/2026 · [World v6, SAVE-01–05 và FISH-01–05](evidence/07B/README.md). Kiểm tự động đạt, còn H07B-01 và gate thiết bị. |
 | 07C · Cooking & Food Experience | PARTIAL | 17/12/2026 · [LIFE-03/05 và H09–H11](evidence/07C/README.md). Giữ world v6, H07C-01 và các gate cũ. |
 | 07D · Decoration, Creative Mode & Journal | PARTIAL | 17/12/2026 · [LIFE-04–06 và H12–16](evidence/07D/README.md). Giữ world v6, H07D-01/02/03 và các gate cũ. |
-| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. [Nghiệm thu tích hợp 08A–D](evidence/integration-08/README.md) trên `3c381a5`. Còn khựng ở kính và bến, playtest, thiết bị, stress và soak. Dừng trước 09. |
+| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. [Nghiệm thu tích hợp 08A–D](evidence/integration-08/README.md) trên `3c381a5`. Còn khựng ở kính và bến, playtest, thiết bị, stress và soak. D84 kết thúc ở tích hợp 08. D87 chỉ mở 09.0. |
 | 08A · Environment Clock & Simulation Foundation | PARTIAL | [ENV-01–03 trên mock, kết quả và giới hạn](evidence/08A/README.md). T2 Extended qua, P2 review-open. |
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | [09.0](../phases/09.0-audit.md) được mở có điều kiện theo D87 cho phiên sau. 12 bước gồm [09.0A](../phases/09.0A-graphics.md) và [09.3A](../phases/09.3A-hands.md) có điều kiện. Chưa triển khai bước nào. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## Kế hoạch trước 09 · 17/12/2026 · Chỉ tài liệu
+
+- Base `f640a24`, main sạch lúc nhận, Node 22.14.0, npm 11.6.4, phiên `docs09qa-1217`. [D85–D87](DECISIONS.md) chốt [QA hai cấp](QUALITY_ASSURANCE.md), Semi-realistic Cozy Đà Lạt, pipeline chọn lọc, Iris Xe làm mốc Medium, [roadmap](ROADMAP.md) và hai AC mới VA-00A, VA-03A. Không đổi mã cũ, runtime, test, asset hay bằng chứng lịch sử.
+- **Development Acceptance** — Chỉ mở 09.0 sau kiểm tài liệu. Ghi base riêng trước 09.0, khóa V1–V6, đo nền theo phạm vi, kiểm kê, đánh giá tay và xin duyệt mẫu. Xét lại sau VA-00. Không tự mở 09.0A, không chuyển quyền sang các bước tiếp theo.
+- **Release Acceptance** — Chưa đủ. Giữ 06A, 06B, 07, 08 và các gate liên quan PARTIAL, mọi ngưỡng và [issue](KNOWN_ISSUES.md) kể cả E08-01/02. Bằng chứng mobile thật còn thiếu giữ UNVERIFIED tới 11 hoặc trước release. Không suy PASS từ Chromium, WebKit hoặc quyền phát triển.
+- **Kiểm tài liệu** — `npm.cmd run test:plan -- --session docs09qa-1217 --base f640a24 --workers 1` rồi `test:changed` cùng cờ. Lượt T0/P0 trên 40 file qua, exit 0, `run-B0MpUp` 0,387 s. Lệnh plan đầu dùng npm trong PowerShell mất cờ, đã chuyển sang npm.cmd. Sau khi đồng bộ nốt hướng sản phẩm và điều kiện vào từng bước, lượt T0/P0 cùng cờ trên 47 file qua, exit 0, `run-j4zI9p` 0,430 s. Kiểm bổ sung 1.571 liên kết nội bộ, 24 bước và AC, hai nhánh 09.4, 24 trạng thái không đổi và `git diff --check` đều qua. Báo cáo phiên dùng `npm.cmd run test:report -- --session docs09qa-1217`. Không chạy regression, E2E hoặc benchmark. Không nghiệm thu VA mới.
 
 ## Tích hợp 08A–08D · 17/12/2026 · PARTIAL
 

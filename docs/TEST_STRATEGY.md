@@ -1,5 +1,9 @@
 # Kiểm thử theo rủi ro và tác động thay đổi
 
+**Áp dụng mọi phiên theo [D85](DECISIONS.md).** Tách Development Acceptance và Release Acceptance theo [QA](QUALITY_ASSURANCE.md). Giữ D71/D75/D80. Chọn AC, ID, tuyến, browser, viewport và preset theo tác động thực tế. Không nhân mọi ca với mọi cấu hình. Không đo tuyến không bị tác động trừ khi AC hoặc điều kiện nghiệm thu yêu cầu. Kết thúc phase không tự kích hoạt T3/P3. Ưu tiên Iris Xe thực và Chromium. Giả lập theo rủi ro, WebKit chỉ với ca tương thích khi có sẵn, throttling chỉ chẩn đoán. Giữ phần cần máy thật UNVERIFIED tới 11 hoặc trước release.
+
+**Giữ khóa tái sử dụng.** Trên Iris Xe ưu tiên truyền cùng `--workers 1` cho plan, discovery (`--list`) và thực thi khi phù hợp. Nếu chọn hai worker chức năng, giữ nhất quán các bước và giữ một cho ca độc quyền. Đổi số worker khi điều kiện máy buộc phải đổi thì xem lại plan, lý do, khóa PASS và số ca phải chạy mới. Không bỏ lỗi chỉ xảy ra dưới tải. [Tích hợp 08](evidence/integration-08/README.md) từng mất khả năng dùng lại 105 ca dự kiến do đổi từ một sang hai worker. Đây là cách dùng CLI, không thay mặc định runner.
+
 Áp dụng [D71 và D75 · V2](DECISIONS.md) từ 16/12/2026 cho mọi nhiệm vụ, phase, bước con và test mới. [AGENTS](../AGENTS.md) quy định thao tác. [QA](QUALITY_ASSURANCE.md), [AC](ACCEPTANCE.md), [ma trận](INTERACTION_MATRIX.md) và phase quyết định các bằng chứng phải có.
 
 ## D80 · Thứ tự thực thi A–E

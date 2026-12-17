@@ -2,6 +2,8 @@
 
 Bộ sáu góc sau là **đặc tả chụp từ 09.0**, chưa có ảnh theo đúng đồng hồ này ở 06. [Ảnh cũ](evidence/06/) chỉ dùng kiểm tra lịch sử. Dùng build production, một save fixture đã kiểm tra, seed cảnh và thời điểm mô phỏng cố định. Khóa thời tiết bằng mô hình 08, không phụ thuộc mạng. Ghi hash fixture, seed, commit, GPU, OS, browser, preset, viewport, DPR, FOV và ma trận cuối. Nếu cần thêm harness thì chỉ đặt ở kiểm thử của phase được giao.
 
+**Điểm cần khóa tại VA-00.** [Môi trường hiện tại](../src/core/environment.ts) có mốc 17/12/2026 và gió theo seed. Tham số `?env=V1` đến `?env=V6` chỉ cố định một phần môi trường. Xác minh ngày, bình minh, hoàng hôn, hướng và tốc độ gió, trạng thái chuyển tiếp với mốc dưới đây. Ghi sai khác và phần UNVERIFIED nếu thiếu. Ảnh 08 không tự đạt VA-00. Trước 09.0A ghi cấu hình đang chạy thay vì gán preset giả định.
+
 ## Mốc máy ảnh
 
 Tọa độ dùng mét `(x,z)`, mắt cách nền 1,65 m, nhìn về điểm `(x,z,h)` với h tính **trên nền tham chiếu** Y=0,48 m, hồ h=−0,48 m. FOV dọc 70°, roll 0. Ngày thử 15/06, giờ Đà Lạt UTC+7, bình minh giả lập 05:30, hoàng hôn 18:15. Khóa trạng thái sau chuyển tiếp. Dùng mốc gió cùng hướng +X, 1 m/s trừ khi ghi khác. Ảnh đối chiếu 1366×768 DPR 1, thêm 844×390 cảm ứng và từng preset liên quan. Đo pose thực, dung sai ±0,05 m và ±0,5°, ngoài ngưỡng phải chụp lại. Nếu thay nền, giữ XZ và công bố Y mới, chụp lại hai bản.

@@ -176,6 +176,12 @@ Giữ DB v1, previous, beforeReplace, chống ghi đè, giới hạn 512 KiB và
 - Khởi động với mô phỏng tạm dừng. Lượt vẽ ra texture phản chiếu không mở khóa HUD. Sau `scene.onAfterRender` với đích màn hình, rAF tiếp theo kiểm tra context rồi mới cho phép gắn HUD và điều khiển. Dùng `useLayoutEffect` gắn phím tắt và input trong cùng lần React cập nhật DOM để không mất phím đầu. Vẫn tôn trọng các điều kiện dừng khác như mất focus hoặc cá chờ nhận. Không cộng thời gian tải vào tiến trình nông trại.
 - Tạo một bộ vân gỗ, đất và tán thông cho mỗi cảnh, giữ các map bất biến và giải phóng chung khi bỏ cảnh. Canvas 2D nhiều nét dùng gợi ý `willReadFrequently` để tránh dồn việc lên GPU trước khi tải texture. Khi có `KHR_parallel_shader_compile`, xếp biên dịch vật liệu cảnh tĩnh cho màn hình và mặt hồ trước khi vẽ. Không chờ biên dịch toàn bộ công cụ và vật nuôi. [Phép đo](evidence/06A/initial-load/README.md).
 
+## Hợp đồng đồ họa từ 09
+
+Giữ Three.js, R3F, WebGL2, local-first và một đường mô phỏng, không backend. [09.0A](../phases/09.0A-graphics.md) tách Low/Medium/High khỏi loại con trỏ, rung, input, reset pose và session. Chất lượng chỉ thay trình bày. Cùng input, seed và tick phải cho cùng trạng thái, số con, collision, hitbox, kết quả câu và giao dịch. Tùy chọn máy tách khỏi world. 10.2 chỉ đưa ra control có tác dụng. [11.4](../phases/11.4-quality.md) hoàn thiện manual và Auto.
+
+Theo [D86](DECISIONS.md), phối hợp procedural với GLB/glTF và PBR khi có lợi ích đã đối chiếu. Blender Python Automation chỉ là lựa chọn ở khâu sản xuất. Kiểm [vòng đời renderer](RENDERING.md), [nguồn và quyền](ASSET_MANIFEST.md), kích thước, nạp lười và đường dự phòng trước khi đưa model, texture hoặc decoder vào gói tĩnh. Không phụ thuộc CDN cho asset cốt lõi.
+
 ## Ngân sách và hồi quy
 
 [PERFORMANCE_BUDGET](PERFORMANCE_BUDGET.md) là nguồn duy nhất về mức đồ họa, giới hạn, ngưỡng cảnh báo và đo trước/sau. [QUALITY_ASSURANCE](QUALITY_ASSURANCE.md) giữ ma trận browser và bằng chứng cần thiết. Không suy ra FPS thiết bị từ kiểu con trỏ hoặc rAF giả lập.

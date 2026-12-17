@@ -1,5 +1,12 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## Phân trách nhiệm từ 09.0A
+
+- [09.0](../phases/09.0-audit.md) ghi cấu hình thật và baseline. [09.0A](../phases/09.0A-graphics.md) đưa ra ba cấu hình thử có thể khóa độc lập với input. Tách khả năng chạm, rung, reset phiên và chất lượng. Không để đổi mức dựng lại luồng gameplay, hủy lệnh, mất rung hoặc đưa người chơi về hiên. 11.0–11.3 chốt chi phí trên cảnh hoàn chỉnh, 11.4 mới hoàn thiện Auto.
+- Đếm tất cả pass trong cùng frame, tách main, shadow, mirror và hậu kỳ. Đánh dấu lần vẽ màn hình đầu và thời điểm nhận input, không tính gương là màn hình. Đo CPU và GPU riêng khi có thể. Không suy thời gian GPU từ rAF hoặc số draw. [E08-01](KNOWN_ISSUES.md) còn mở.
+- Gương chỉ cập nhật khi cần và có khả năng thấy mặt hồ. Dùng bounds mặt nước với biên cho sóng. Khi chắc chắn khuất, bỏ pass nhưng ghi thay đổi. Cập nhật trước khung nhìn lại, kể cả khi đổi FOV, ánh sáng, thời tiết hoặc hình học. Không bỏ pass nếu chưa chắc khuất. Khôi phục render target và visibility cả khi lỗi. Kiểm cạnh màn hình và khi kéo cá.
+- Tách hình khỏi AI, input, âm và mốc tương tác khi culling. Dùng chung geometry/material có chủ sở hữu rõ. Giới hạn cache, giải phóng sau người cuối kể cả ảnh, skeleton, instance và target. Warm-up biến thể shader có chi phí lần đầu đã xác định, theo dõi cả chi phí khởi động. Tránh thêm hệ streaming, occlusion hay pass phức tạp khi chưa có nhu cầu đo được.
+
 **Mốc 06**. [Lake](../src/render/Lake.tsx) dựng cảnh theo nhóm, một useFrame theo dõi pose, bóng tĩnh và gương riêng 768×512 hay 384×256. `pointer: coarse` chọn mức cỏ, bóng 512 thay 2048 và DPR tối đa 1 thay 1,5. Chưa có ba preset hoàn chỉnh. [sky](../src/render/sky.ts) trộn mẫu phản chiếu theo hướng nhìn, gợn và wake. Biến depth tại đây phụ thuộc góc tia, chưa phải độ sâu đáy. [garden](../src/render/garden.ts) gom theo loài, giai đoạn và LOD dựa vào ô camera 4 m. Không gắn logic thưởng vào visibility.
 
 ## Thứ tự và chi phí

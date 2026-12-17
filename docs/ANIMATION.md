@@ -1,5 +1,7 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+Tại [09.0](../phases/09.0-audit.md) đánh giá tay, điểm nắm và hai tay trên mẫu gần. Theo [09.3A](../phases/09.3A-hands.md), chỉ thay model/rig chung khi cần. Nếu phân bổ chỉnh cục bộ, lưu dấu kiểm cửa, cần, vườn và chăm đàn theo từng bước. 09.9 tổng hợp VA-03A ở cả hai nhánh. Không đổi mốc chạm, luật, đích hoặc giao dịch theo clip hay chất lượng.
+
 ### Trang trí 07D · 17/12/2026
 
 - [Tay](../src/render/hands.ts) và đĩa gỗ cùng hệ tọa độ trước mắt, dùng lại khoảng hở tay. Nâng trong 0,25 s, xoay theo góc mới trong 0,20 s, hạ tay 0,22 s sau thả. Giảm rung bỏ nội suy phụ. Vật mẫu hiện theo đúng hướng dự kiến ở ô hợp lệ. Đích tương tác lấy từ domain, không từ tay.

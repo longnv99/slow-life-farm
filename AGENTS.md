@@ -3,6 +3,13 @@
 Đầu phiên đọc [PROGRESS](docs/PROGRESS.md), file phase hoặc bước được giao và [PROJECT_HANDOVER](PROJECT_HANDOVER.md). Xác nhận dependency theo [ROADMAP](docs/ROADMAP.md). Gate cha của 09–11 chỉ tổng hợp, mỗi file con là một phiên độc lập. Nếu được giao kiểm toán/tài liệu, chỉ làm phần đó, không sửa mã nguồn game.
 Bạn là coding agent triển khai Slow Life. Đọc PROGRESS và phase được giao trước; chỉ đọc tài liệu/module liên quan. Không chạy phase khác khi chưa được giao. Không tự mở rộng scope hoặc chi phí. Nếu repo có code, khảo sát và bảo toàn thay đổi của người dùng, không reset/overwrite tùy tiện.
 
+## Quyền triển khai và nghiệm thu
+
+- Đọc [D85–D87](docs/DECISIONS.md) và [hai cấp QA](docs/QUALITY_ASSURANCE.md). Sau phiên tài liệu ngày 17/12/2026, D87 chỉ mở có điều kiện [09.0](phases/09.0-audit.md) cho phiên kế tiếp. Giữ 06A–08 PARTIAL. Dừng và xét lại sau VA-00. Không tự mở 09.0A hoặc bước sau. Kiểm quyết định mới nhất khi tiếp nhận.
+- Mọi phase hiện tại và tương lai ghi riêng Development Acceptance (phạm vi được phép đi tiếp, rủi ro, điểm dừng) và Release Acceptance (bằng chứng theo AC, build và máy). Thiếu Android/iOS thật có thể hoãn phần phụ thuộc thiết bị tới 11 hoặc trước release. Giữ UNVERIFIED, không tự chặn việc độc lập, không tự cấp quyền hoặc đóng gate. Giữ FAIL, chặn phần bị lỗi nghiêm trọng, không đổi ngưỡng. Không cần mua máy hay thuê cloud.
+- Ưu tiên Iris Xe và Chromium, touch/viewport theo tác động, WebKit tương thích khi có sẵn. Không suy PASS máy thật từ giả lập hay throttling. Giữ cùng số worker khi plan, discovery và chạy, ưu tiên `--workers 1` nếu phù hợp. Không nhân browser × preset, không đo lại tuyến ngoài tác động trừ khi AC hoặc điều kiện nghiệm thu yêu cầu.
+- Giữ [Semi-realistic Cozy Đà Lạt](docs/ART_DIRECTION.md), Three.js/R3F, local-first, không backend. Theo [manifest](docs/ASSET_MANIFEST.md), [renderer](docs/RENDERING.md) và [ngân sách](docs/PERFORMANCE_BUDGET.md), thử mẫu trước khi nhân rộng. 09.0A đặt nền ba mức, 09.3A có điều kiện, Auto hoàn chỉnh ở 11.4.
+
 Khi được giao triển khai, thực thi code thật, không chỉ viết kế hoạch. Chọn giải pháp đơn giản đáp ứng yêu cầu. Tách gameplay khỏi renderer/input; không duplicate desktop/mobile. Không thêm dependency nếu không có lý do. Dùng config cho balance. Không claim đã test khi chưa chạy. Không bỏ test hoặc hạ AC để pass.
 
 ## Kiểm thử bắt buộc cho mọi phiên

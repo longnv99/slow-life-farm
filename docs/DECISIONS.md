@@ -248,3 +248,21 @@ Tái sử dụng FarmAudio, vị trí vật lý, trạng thái cửa/lò và l�
 #### Mở rộng D84 đến nghiệm thu tích hợp 08 · 17/12/2026
 
 Chủ dự án cho phép [review và nghiệm thu 08A–D](evidence/integration-08/README.md) trên `3c381a5` từ base tích lũy `a67ba2e`, gồm xử lý lỗi xác nhận được trong 08. Thay điểm dừng sau 08D. Giữ D71/D75/D80, mọi PARTIAL, ngưỡng, issue, playtest, thiết bị, stress và soak. 08 vẫn PARTIAL. Quyền này kết thúc trước 09, không bao gồm commit, push hoặc deploy.
+
+### D85 · Development Acceptance và Release Acceptance · 17/12/2026
+
+Chủ dự án áp dụng [hai cấp quyết định](QUALITY_ASSURANCE.md) cho toàn dự án, kể cả các bước tương lai. Development Acceptance xác định có thể tiếp tục phần độc lập nào, điều kiện và điểm dừng. Release Acceptance đòi bằng chứng cho bản ứng viên trên từng nền tảng cam kết. Giữ nguyên mã AC, lịch sử, trạng thái và ngưỡng. Không dùng DONE WITH LIMITATIONS để đóng phase. Chỉ hoãn xác minh phụ thuộc thiết bị chưa tiếp cận được đến 11 hoặc trước phát hành. Ghi UNVERIFIED cho từng máy thiếu. Không hoãn lỗi đã xác nhận dưới nhãn thiếu thiết bị.
+
+Ưu tiên Iris Xe thực, Chromium và giả lập theo tác động. WebKit khi khả dụng và tương thích, throttling để chẩn đoán. Không cần mua máy hoặc dịch vụ. Giữ [D71/D75/D80](TEST_STRATEGY.md), nhất quán worker từ plan đến chạy, ưu tiên một worker khi phù hợp. Không nhân ma trận và không tự tăng lên Full Test vì hết phase. Quyết định này quy định cách xét, không tự cấp quyền triển khai.
+
+### D86 · Semi-realistic Cozy Đà Lạt và nền đồ họa · 17/12/2026
+
+Giữ Three.js, R3F, local-first, không backend. Thử mẫu rồi dùng chọn lọc procedural, GLB/glTF, PBR và Blender Python Automation tùy nhu cầu. Ưu tiên miễn phí, xác minh quyền theo [manifest](ASSET_MANIFEST.md). Giữ [ngân sách](PERFORMANCE_BUDGET.md), dùng Iris Xe làm mốc phát triển Medium, thử khoảng 5 MB đến lúc điều khiển được. Mọi mức giữ gameplay, thao tác và độ rõ.
+
+Thêm [09.0A](../phases/09.0A-graphics.md) sau 09.0 và trước 09.1 cho VA-00A. Thêm [09.3A](../phases/09.3A-hands.md) sau 09.3 và trước 09.4 cho VA-03A. Đánh giá từ 09.0, ghi lựa chọn triển khai riêng hoặc phân bổ cục bộ và kiểm đủ tại 09.9. Giữ mọi mã cũ. 11 vẫn chịu trách nhiệm đo và tối ưu trên nội dung đầy đủ, Auto hoàn chỉnh ở 11.4.
+
+### D87 · Chỉ mở có điều kiện 09.0 · 17/12/2026
+
+Sau khi hoàn tất cập nhật tài liệu và kiểm T0/P0 trên base `f640a24`, chủ dự án cho phép phiên kế tiếp triển khai riêng [09.0](../phases/09.0-audit.md) theo D85 khi [08](evidence/integration-08/README.md) còn PARTIAL. Đây là ngoại lệ cho dependency 08 của bước này, thay điểm dừng triển khai của D84. Giữ base `a67ba2e` cho tích hợp 08, ghi mốc riêng trước 09.0 cho toàn 09. Giữ 06A, 06B, 07, 08 và các gate liên quan PARTIAL, mọi issue kể cả E08-01/02, ngưỡng, playtest, thiết bị thật, stress và soak.
+
+Chỉ kiểm kê, lập chuẩn, đối chứng và xin duyệt VA-00. Dừng sau báo cáo, xét lại khi VA-00 hoàn tất. Thiếu duyệt để UNVERIFIED. Chưa cho phép 09.0A, các bước sau, commit, push hay deploy. Không thay kết quả Release Acceptance.

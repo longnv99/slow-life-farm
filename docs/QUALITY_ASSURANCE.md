@@ -2,6 +2,29 @@
 
 Áp dụng cho từng phiên được giao. [ACCEPTANCE](ACCEPTANCE.md) phân bổ mã, phase con định nghĩa kết quả riêng, domain giữ luật. Không chạy cả roadmap. Một lượt sửa tài liệu chỉ kiểm toán, baseline và kiểm chứng tài liệu. Không tự triển khai để sửa một phát hiện.
 
+## Hai cấp quyết định cho toàn dự án
+
+Áp dụng [D85](DECISIONS.md) cho mọi phase hiện tại và tương lai. Đọc “phải đạt” trong dependency là điều kiện mặc định. Chỉ quyết định Development Acceptance ghi rõ bước, rủi ro và người duyệt mới cho phép thực hiện phần độc lập khi gate trước còn PARTIAL. Giữ nguyên yêu cầu đóng gate cha, Beta, ứng viên và phát hành.
+
+| Quyết định | Cách xét | Kết quả cần ghi |
+|---|---|---|
+| Development Acceptance | Đối chiếu AC và ID chịu tác động, kết quả trên máy có sẵn, lỗi còn mở, phần thực sự cần máy khác. Làm đủ phần có thể kiểm, kể cả playtest và duyệt khi được yêu cầu. | Cho tiếp tục, tiếp tục có điều kiện hoặc chặn phần liên quan. Nêu phạm vi, người duyệt, điểm dừng và mốc xét lại. Không suy quyền cho cả chuỗi. |
+| Release Acceptance | Kiểm ứng viên theo AC gốc, QA-01–05, PF-05, [gate 11](../phases/11-qa.md) và [REL](../phases/12-release.md). Cần bằng chứng thực tế trên nền tảng cam kết. | Báo đủ hoặc còn thiếu theo build và thiết bị. Không chuyển UNVERIFIED thành PASS, không dùng DONE WITH LIMITATIONS để đóng phase. D85 không phải ngoại lệ REL-03. |
+
+Chỉ hoãn phép xác minh phụ thuộc thiết bị chưa tiếp cận được tới 11 hoặc trước release. Không cần mua thiết bị hay thuê dịch vụ. Ghi trong [issue](KNOWN_ISSUES.md) hoặc hồ sơ AC hiện có theo mẫu **AC/ID · build · máy và phần thiếu · bằng chứng hiện có · rủi ro · người phụ trách · hạn và điều kiện kiểm lại**. Khi thay input, renderer, audio, lưu trữ hoặc build, xét lại đúng các hàng bị ảnh hưởng. Không hoãn cả AC nếu chỉ thiếu một môi trường. Giữ riêng các khoản chưa có người chơi hoặc chưa duyệt.
+
+Thiếu điện thoại không tự chặn phát triển độc lập. Lỗi xác nhận vẫn là FAIL đúng phạm vi. Xử lý hoặc chặn bước phụ thuộc khi mất dữ liệu, sai thưởng, mất điều khiển, kẹt luồng, crash, regression tái hiện, lỗi tiếp cận nghiêm trọng hoặc vi phạm trần bắt buộc. Giữ các lỗi khác mở với phương án sửa và kiểm lại. Không bù bằng giảm yêu cầu.
+
+### Chọn môi trường theo rủi ro
+
+| Môi trường | Phần cần ưu tiên | Giới hạn |
+|---|---|---|
+| Iris Xe thực · Chrome/Edge | Production có cửa sổ, chuột/phím, input lần đầu và lặp, loa/tai nghe khi có, focus, chữ 200%, tương phản, Assist, Giảm rung. Ghi GPU, Hz, DPR, nguồn và tải. | Phân biệt người chơi, Chromium headless và render phần mềm. |
+| Playwright Chromium | Dùng lại hành trình phù hợp, chọn viewport ngang/dọc, touch, đa chạm, giữ/kéo/hủy, xoay, mất focus, safe area mô phỏng và vùng bấm ≥44×44 CSS px. | Chỉ chứng nhận trong giả lập. Không suy độ trễ vật lý hoặc GPU mobile. |
+| Playwright WebKit | Khi có sẵn và tương thích, chọn ca khởi động, lưu/reload, viewport hoặc audio có rủi ro khác engine. | Không phải Safari iOS thật. Không chạy ca phụ thuộc CDP hoặc cờ Chromium trên WebKit. Ghi thiếu khi không chạy được. |
+| Giới hạn CPU/mạng trên Chromium | Chỉ dùng khi cần chẩn đoán tải, giải mã, timeout hoặc offline. | Không thay phép đo chuẩn, nhiệt, GPU hoặc RAM thiết bị. |
+| Chrome Android và Safari iOS thật | Khi có điều kiện, tập trung ở 11 hoặc trước release. Gộp trồng, chăm, câu, bán, lưu và mở lại với đa chạm, trình đọc màn hình, loa/rung, quyền, bàn phím ảo, nền/khôi phục, nhiệt và áp lực bộ nhớ. | Ghi riêng từng nền tảng. Thiếu máy giữ UNVERIFIED. Không thay stress, soak, playtest, kiểm hiệu năng và toàn bộ hành trình bắt buộc bằng một lượt ngắn. |
+
 ## Gate chung
 
 | Nhóm | Thử và điều kiện đạt | Bằng chứng |
@@ -37,4 +60,4 @@
 
 Mỗi AC ghi ngày, mã, phase, commit/build hoặc hash diff, fixture, thiết bị, các bước, expected/actual, lệnh và exit, link ảnh/log/video, PASS/FAIL/UNVERIFIED, giới hạn và người duyệt khi cần. PASS đòi đủ bằng chứng trong phạm vi. FAIL khi kết quả sai. UNVERIFIED khi thiếu phép thử. DEFERRED chỉ theo dependency đã định, không chuyển thành PASS. Ghi mức độ và nơi tái kiểm trong KNOWN_ISSUES. Mất dữ liệu, nhân thưởng, kẹt luồng chính, crash hoặc mất quyền kiểm soát là blocker.
 
-Một phiên có thể đạt phần được giao trước khi phase cha đóng. Đủ AC bắt buộc và hồi quy mới DONE. Thiếu bằng chứng hoặc còn lỗi thì PARTIAL, không thể tiếp tục thì BLOCKED. Thiết bị thật là bắt buộc tại gate trải nghiệm quy định trong phase và QA-02, không hồi tố thay kết quả 00–06. Ngoại lệ release cần quyết định rõ theo REL-03, không đổi trạng thái AC cũ. Cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST và [handover](../PROJECT_HANDOVER.md), báo cáo rồi dừng.
+Một phiên có thể đạt phần được giao trước khi phase cha đóng. Đủ AC bắt buộc và hồi quy mới DONE. Thiếu bằng chứng hoặc còn lỗi thì PARTIAL, không thể tiếp tục thì BLOCKED. Có thể hoãn xác minh theo D85. Thiết bị thật vẫn bắt buộc tại gate trải nghiệm quy định trong phase và QA-02, không hồi tố thay kết quả 00–06. Ngoại lệ release cần quyết định rõ theo REL-03, không đổi trạng thái AC cũ. Cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST và [handover](../PROJECT_HANDOVER.md), báo cáo rồi dừng.

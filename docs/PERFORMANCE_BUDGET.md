@@ -14,7 +14,7 @@
 
 ## Mục tiêu và cách chốt hạn mức
 
-Giữ các trần thiết kế từ TECHNICAL. Low/Medium/High là đích **chưa được đo như preset**. Ultra là thử nghiệm nếu còn dư GPU và bộ nhớ, không thay High. Chưa xác nhận danh sách thiết bị hỗ trợ.
+Bảng này giữ các trần thiết kế của dự án. Low/Medium/High là đích **chưa được đo như preset**. Ultra là thử nghiệm nếu còn dư GPU và bộ nhớ, không thay High. Chưa xác nhận danh sách thiết bị hỗ trợ.
 
 | Chỉ số | Low · mobile | Medium | High · desktop phù hợp |
 |---|---:|---:|---:|
@@ -26,6 +26,9 @@ Giữ các trần thiết kế từ TECHNICAL. Low/Medium/High là đích **chư
 | Texture thường | 512–1024 | 1024 | 2048 |
 
 - Initial transfer ≤20 MB, tổng asset ≤100 MB. Ghi riêng JS nén, bytes thực, texture giải nén, nạp lạnh và cache, thời gian đến frame có thể điều khiển. Không che cảnh báo Vite bằng đổi ngưỡng.
+- **Mục tiêu thử nghiệm D86** — Khoảng 5 MB truyền trước khi có thể điều khiển, không phải hard gate và không thay trần 20/100 MB. Cùng điểm bắt đầu điều hướng, ghi thời gian và bytes đến khung màn hình chính đầu tiên, đến lúc nhận lệnh chơi, tách tải lạnh/ấm, khựng khi dùng lần đầu so với lần lặp. Tính decoder, parse, upload, warm-up và đỉnh bộ nhớ khi đổi tài nguyên.
+- **Mốc phát triển** — Iris Xe thực, Medium trước ở 1366×768 DPR 1, hướng tới gần 60 FPS. Low ưu tiên máy yếu, High trên máy đủ dư. Không gán mức theo touch hoặc coi kết quả Iris Xe là chứng nhận mobile. Khi quan sát Low, giảm chi tiết xa, hiệu ứng phụ, độ phân giải phản chiếu và bóng trước chi tiết cận. Giữ [độ rõ](ART_DIRECTION.md), gameplay, simulation, collision, hitbox, giao dịch, input và đủ vật nuôi.
+- **09.0A** — Lập ngân sách làm việc theo cấu hình và pass dựa trên bảng trên. Ghi draw, tam giác và byte geometry, texture sau giải mã và mip, RAM/heap, shader, target và phần dư khi có số đo. Tách CPU/GPU, ghi UNVERIFIED nếu thiếu. Đỉnh 222 draw ở góc đàn [08](evidence/integration-08/README.md) cảnh báo rủi ro, chưa đo bằng preset Medium. 11.0 xác định trần thực tế từng máy, 11.4 hoàn chỉnh Auto. Không đặt trần mới từ số giả lập.
 - **Từ 06A** so sánh đối chứng cùng máy, cùng fixture và cùng tuyến. Vườn đã dùng 145 draw đỉnh ở mốc trên, chỉ còn 75 so với trần Medium nếu giả định cùng pass. Không suy ra dư GPU từ 75 lệnh. Mốc báo động trên cảnh 06 khi tái hiện đúng điều kiện là đỉnh draw 145/30/98 và số khung dài 34/18/0 tương ứng. Đây là mốc truy tìm regression, không phải mức giật cho phép. Dùng mốc hợp lệ tại base hoặc đo phần thiếu trước khi sửa.
 - Dùng [D75](DECISIONS.md) khi phát triển. Giữ nguyên mục tiêu và các điều kiện nghiệm thu cuối. Khi baseline đã trượt đích, giữ issue mở và đo lại trên thiết bị phù hợp.
 - **Tiêu chí pacing bổ sung cho 11.5**. Mỗi cảnh warmed đạt mục tiêu FPS cả trung bình và trung vị, p95 ≤1,25 lần thời gian mục tiêu, p99 ≤2 lần, không có khoảng >100 ms lặp lại do thao tác. Chạy lại cùng thao tác 10 lần, hai spike cùng điểm là lỗi tái hiện. Kiểm mọi khoảng >100 ms và log bước bỏ. Không làm tròn 59,88 thành 60 để PASS. Đo tần số màn, ghi hạn chế đồng bộ hiển thị, kiểm lại trên máy tham chiếu phù hợp.

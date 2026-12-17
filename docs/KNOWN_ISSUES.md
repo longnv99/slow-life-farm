@@ -1,5 +1,18 @@
 # Known issues
 
+## Theo dõi theo D85–D87 · 17/12/2026
+
+Không đóng issue bằng phiên tài liệu. [D87](DECISIONS.md) chỉ mở [09.0](../phases/09.0-audit.md). Các mốc dưới đây dẫn về hồ sơ build gốc. Người thực hiện từng bước chịu trách nhiệm đối chiếu lại khi thay phần liên quan. Người phụ trách 11 tổng hợp các mục còn thiếu trên ứng viên, ghi riêng AC/ID, build, Chrome Android và Safari iOS thật theo [QA](QUALITY_ASSURANCE.md). Xét lại khi đổi input, renderer, lưu trữ, audio hoặc môi trường.
+
+| Gate giữ PARTIAL | Đã biết và việc phát triển cần giữ | Phần phụ thuộc thiết bị thật còn UNVERIFIED · 11 hoặc trước release |
+|---|---|---|
+| [06A](evidence/integration-06/README.md) | PA02-01 FAIL vuốt 60 Hz giả lập, p95 50,5 ms so với 33,33 ms. Phân biệt chờ trước listener với xử lý game. Giữ PA04-01 và playtest. | Độ trễ chạm, mỏi tay, Giảm rung và điều khiển trên màn hình thật. |
+| [06B](evidence/integration-06/README.md) | PB04-02 khựng ô 02, PB05B-03 HUD lần đầu và lệnh kế. Giữ điểm chạm, hủy, thưởng, kiểm lại khi đổi tay và dụng cụ. | Đa chạm, rung, nghe, độ rõ và thao tác đầy đủ trên từng nền tảng. |
+| [07](evidence/integration-07/README.md) | H07-01 mở bếp lần đầu 100–200 ms, H07D-02/03 gián đoạn dưới tải. Xét lại khi đổi nhà, UI, shader, world v6. | Chuyển nền, đóng cưỡng bức khi ghi, phục hồi, thao tác và âm thật. |
+| [08](evidence/integration-08/README.md) | E08-01 và E08-02 giữ nguyên bên dưới. 09.0 ghi đối chứng, 09.0A kiểm gương nếu được mở. Kiểm phần liên quan ở 09.3–09.5, 11.0/11.2/11.5. Duyệt hình và nghe desktop khi có điều kiện. | ENV-06, UX-05, quyền Local, loa/rung, chuyển ứng dụng, chuyển mạng, nhiệt và tải trên máy thật. |
+
+Bảng này chỉ tóm tắt rủi ro liên quan. Giữ toàn bộ issue, AC, playtest, stress và soak cũ. Không dùng giả lập hoặc quyền tiếp tục phát triển làm Release Acceptance.
+
 ## Tích hợp 08 · 17/12/2026
 
 - **E08-01 · OPEN · nhịp khung.** [Số đo](evidence/integration-08/perf.json) và [trace](evidence/integration-08/README.md) trên Iris Xe. Kính mưa còn 133,4 và 233,3 ms khi ra lần hai. Bỏ đọc ngược WebGL trong probe riêng vẫn có 116,7 ms khi vào. Bến còn 116,7 và 133,3 ms sát giật cần. Một trace bến chờ GetProgramiv 176,2 ms. Cả hai tuyến có khung dài từ base. Giữ E08C-01, E08D-02 và PB04-02. Ở 11 kiểm lần đầu và lặp trên máy đích, đánh dấu shader, đồng bộ GPU, input và tick bỏ. Lúc đàn ăn đỉnh draw 111 → 222 do gương, cần kiểm culling và ngân sách từng preset, không hạ chất lượng.

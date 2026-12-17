@@ -1,5 +1,19 @@
 # Asset manifest
 
+## Quy tắc từ D86 · 17/12/2026
+
+Không thêm asset, công cụ hoặc quyền phân phối trong phiên tài liệu. Theo [Art Direction](ART_DIRECTION.md) và [Budget](PERFORMANCE_BUDGET.md), ưu tiên nguồn miễn phí có giấy phép rõ ràng. Miễn phí không bảo đảm quyền sửa và phân phối. Trước khi tích hợp, xác minh từng tài nguyên, điều kiện lấy tự động, ghi công và quyền phân phối trong game. Không rõ quyền thì để ngoài build. Thử mẫu đại diện và ghi quyết định trước khi nhân rộng.
+
+| Loại | Quản lý và kiểm soát dung lượng |
+|---|---|
+| Nguồn dựng | Tách file Blender, mesh gốc, rig và quy trình Python khỏi runtime. Lưu phiên bản, hash, công cụ, tham số và nơi lưu có thể truy lại. Không đưa mọi bản trung gian hoặc bản sao lớn vào Git. |
+| Texture gốc | Lưu riêng nguồn, độ phân giải, kênh màu và quyền. Không đưa ảnh gốc vào thư mục phát hành chỉ để lưu trữ. |
+| Tài nguyên runtime | Chỉ đóng gói model GLB/glTF, biến thể LOD, mã procedural và decoder thực sự dùng. Ghi kích thước, pivot, socket, vật liệu, fallback và thời điểm nạp. |
+| Texture tối ưu | Ghi liên kết tới bản gốc, quy trình chuyển đổi, màu/dữ liệu, kích thước, mip, định dạng sau giải mã, bytes truyền và bộ nhớ ước tính theo mức. Tránh nạp đồng thời mọi biến thể. |
+| Evidence | Lưu ảnh gốc, clip, log và hash build theo [QA](QUALITY_ASSURANCE.md) ngoài dist. Giữ lịch sử và minh chứng bắt buộc, tránh chép trùng hoặc đưa cache, trace tạm vào repo. |
+
+Mỗi mục mới ghi **ID và phiên bản · tác giả và URL hoặc đường dẫn nguồn nội bộ · giấy phép và ghi công · quyền sửa/phân phối · hash nguồn và đầu ra · vị trí nguồn/runtime · quy trình biến đổi · kích thước · LOD và preset · kết quả duyệt**. Đối chiếu tăng dung lượng Git, dist, transfer ban đầu và tổng asset trước/sau riêng biệt. Chỉ theo dõi nguồn lớn cần thiết và có quyền, ưu tiên công thức tái tạo. Không tự xóa evidence hoặc sửa lịch sử Git.
+
 ## Tích hợp 08 · 17/12/2026
 
 [Ảnh đêm mưa, hai ảnh chẩn đoán và số đo](evidence/integration-08/README.md) ghi từ dist của dự án trong Chromium, chỉ dùng cho QA. Giữ [Live Đà Lạt đã lọc](evidence/08B/README.md), [hình 08C](evidence/08C/README.md) và [clip stereo 08D](evidence/08D/README.md). Không thêm tài nguyên game hoặc thay đổi quyền sử dụng. Chưa duyệt hình, âm và phân phối cuối.

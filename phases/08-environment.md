@@ -4,7 +4,7 @@
 
 **Phụ thuộc** — [07](07-homestead.md), vùng mái và bề mặt 06B, clock và input 06A. [TIME_WEATHER](../docs/TIME_WEATHER.md) giữ thời gian và luật, [UX_ART](../docs/UX_ART.md) giữ audio, [ma trận W01–W13](../docs/INTERACTION_MATRIX.md) giữ phản hồi.
 
-**Mở có điều kiện ngày 17/12/2026** — [D84](../docs/DECISIONS.md) cho phép 08A và mở rộng có điều kiện tới [08B](../docs/evidence/08B/README.md), [08C](../docs/evidence/08C/README.md) và [08D](../docs/evidence/08D/README.md) sau [review 07](../docs/evidence/integration-07/README.md). Base tích lũy `a67ba2e`. Giữ 06A/06B, 07 và 07A–D PARTIAL cùng toàn bộ issue, ngưỡng, playtest và thiết bị. D84 mở rộng đến [nghiệm thu tích hợp](../docs/evidence/integration-08/README.md) trên `3c381a5`. 08 và 08A–D PARTIAL. Dừng trước 09.
+**Mở có điều kiện ngày 17/12/2026** — [D84](../docs/DECISIONS.md) cho phép 08A và mở rộng có điều kiện tới [08B](../docs/evidence/08B/README.md), [08C](../docs/evidence/08C/README.md) và [08D](../docs/evidence/08D/README.md) sau [review 07](../docs/evidence/integration-07/README.md). Base tích lũy `a67ba2e`. Giữ 06A/06B, 07 và 07A–D PARTIAL cùng toàn bộ issue, ngưỡng, playtest và thiết bị. D84 mở rộng đến [nghiệm thu tích hợp](../docs/evidence/integration-08/README.md) trên `3c381a5`. 08 và 08A–D PARTIAL. D84 kết thúc trước 09. [D87](../docs/DECISIONS.md) chỉ cho phép phiên riêng [09.0](09.0-audit.md) theo Development Acceptance, không thay kết quả 08.
 
 ## Phạm vi và yêu cầu theo phiên
 
