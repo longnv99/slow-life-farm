@@ -1,0 +1,542 @@
+{
+  "V1-a-hud-before.png": {
+    "png": "V1-a-hud-before.png",
+    "log": "V1-a.json",
+    "sha256": "af66047076c96bcc2a63fd885ab24db5e05463cc02f00726c2ab1e3518e913dd",
+    "tick": 100
+  },
+  "V1-a-clean-before.png": {
+    "png": "V1-a-clean-before.png",
+    "log": "V1-a.json",
+    "sha256": "638981f3b71ad7e92ec4151c740061f17f392a50419702b34c9f69103e09daf2",
+    "tick": 100
+  },
+  "V1-b-hud-before.png": {
+    "png": "V1-a-hud-before.png",
+    "log": "V1-b.json",
+    "sha256": "af66047076c96bcc2a63fd885ab24db5e05463cc02f00726c2ab1e3518e913dd",
+    "tick": 100
+  },
+  "V1-b-clean-before.png": {
+    "png": "V1-a-clean-before.png",
+    "log": "V1-b.json",
+    "sha256": "638981f3b71ad7e92ec4151c740061f17f392a50419702b34c9f69103e09daf2",
+    "tick": 100
+  },
+  "V1-touch1-hud-before.png": {
+    "png": "V1-touch1-hud-before.png",
+    "log": "V1-touch1.json",
+    "sha256": "ef955af860573b71bd5cc6a073d58e3fafd7a915cf3ef1083770b49b09b3dba4",
+    "tick": 100
+  },
+  "V1-touch1-clean-before.png": {
+    "png": "V1-touch1-clean-before.png",
+    "log": "V1-touch1.json",
+    "sha256": "bdcc82b7473d7af7b58f787d974e10fb1cd4a4eb64189a86f0abb549a9bcc277",
+    "tick": 100
+  },
+  "V1-touch2-hud-before.png": {
+    "png": "V1-touch1-hud-before.png",
+    "log": "V1-touch2.json",
+    "sha256": "ef955af860573b71bd5cc6a073d58e3fafd7a915cf3ef1083770b49b09b3dba4",
+    "tick": 100
+  },
+  "V1-touch2-clean-before.png": {
+    "png": "V1-touch1-clean-before.png",
+    "log": "V1-touch2.json",
+    "sha256": "bdcc82b7473d7af7b58f787d974e10fb1cd4a4eb64189a86f0abb549a9bcc277",
+    "tick": 100
+  },
+  "V2-a-hud-before.png": {
+    "png": "V2-a-hud-before.png",
+    "log": "V2-a.json",
+    "sha256": "decb2e0405ffacadcf9bcc5aa70ca58e5fd5011145f49d44f16894ce1fb8f1ba",
+    "tick": 750
+  },
+  "V2-a-clean-before.png": {
+    "png": "V2-a-clean-before.png",
+    "log": "V2-a.json",
+    "sha256": "ea2d6d0cfa8c6f5ea3011b7ec819ede70935706cdcd1eb149085e40c0c217855",
+    "tick": 750
+  },
+  "V2-a-carry.png": {
+    "png": "V2-a-carry.png",
+    "log": "V2-a.json",
+    "sha256": "e9955abb82e68f958da7097ec69eabce8aa62138669999a2848a489faf98e941",
+    "tick": 794
+  },
+  "V2-a-tilt.png": {
+    "png": "V2-a-tilt.png",
+    "log": "V2-a.json",
+    "sha256": "ecaa727c6f321a2a0b478a54d19adca4e9851672d576a2257eb13db5e804b79b",
+    "tick": 801
+  },
+  "V2-a-pour.png": {
+    "png": "V2-a-pour.png",
+    "log": "V2-a.json",
+    "sha256": "95acf02253388a07e4653d1d0b696567e66f039f7589c36ee2e2fcf77da2e2be",
+    "tick": 829
+  },
+  "V2-a-return.png": {
+    "png": "V2-a-return.png",
+    "log": "V2-a.json",
+    "sha256": "55b4eaa301f50e4606fca04f26b79f2e7b67d0acf5bb5907559509f710367977",
+    "tick": 889
+  },
+  "V2-a-lower.png": {
+    "png": "V2-a-lower.png",
+    "log": "V2-a.json",
+    "sha256": "0842f8803d95d785b8258c5afacb0a1d10f6f4d6b93fe45e3b1fa8a712bed49a",
+    "tick": 896
+  },
+  "V2-a-raise.png": {
+    "png": "V2-a-raise.png",
+    "log": "V2-a.json",
+    "sha256": "d4f08e9ab9209af184ecd6332ed551b4988bf869baca6573a0dfda249815febb",
+    "tick": 906
+  },
+  "V2-a-hoe.png": {
+    "png": "V2-a-hoe.png",
+    "log": "V2-a.json",
+    "sha256": "1376ea48947e87a9bc7c41437ed2436cedd0d21b19085f911d2c5e0081b75f41",
+    "tick": 930
+  },
+  "V2-a-basket.png": {
+    "png": "V2-a-basket.png",
+    "log": "V2-a.json",
+    "sha256": "7d6653538b50a90e38e83049dbcdce46e40916d2fc4b45c47c1131b2b5508856",
+    "tick": 969
+  },
+  "V2-b-hud-before.png": {
+    "png": "V2-a-hud-before.png",
+    "log": "V2-b.json",
+    "sha256": "decb2e0405ffacadcf9bcc5aa70ca58e5fd5011145f49d44f16894ce1fb8f1ba",
+    "tick": 750
+  },
+  "V2-b-clean-before.png": {
+    "png": "V2-a-clean-before.png",
+    "log": "V2-b.json",
+    "sha256": "ea2d6d0cfa8c6f5ea3011b7ec819ede70935706cdcd1eb149085e40c0c217855",
+    "tick": 750
+  },
+  "V2-touch1-hud-before.png": {
+    "png": "V2-touch1-hud-before.png",
+    "log": "V2-touch1.json",
+    "sha256": "96343ef91c7d938847fce1fc323cb586f6cb667eae6cd44a732bcf2779e5ac59",
+    "tick": 750
+  },
+  "V2-touch1-clean-before.png": {
+    "png": "V2-touch1-clean-before.png",
+    "log": "V2-touch1.json",
+    "sha256": "4026c2ce7bceaf8ed5707f8cfad63880b44cf3a325bb7770440fe6cf53e68196",
+    "tick": 750
+  },
+  "V2-touch2-hud-before.png": {
+    "png": "V2-touch1-hud-before.png",
+    "log": "V2-touch2.json",
+    "sha256": "96343ef91c7d938847fce1fc323cb586f6cb667eae6cd44a732bcf2779e5ac59",
+    "tick": 750
+  },
+  "V2-touch2-clean-before.png": {
+    "png": "V2-touch1-clean-before.png",
+    "log": "V2-touch2.json",
+    "sha256": "4026c2ce7bceaf8ed5707f8cfad63880b44cf3a325bb7770440fe6cf53e68196",
+    "tick": 750
+  },
+  "V3-a-approach.png": {
+    "png": "V3-a-approach.png",
+    "log": "V3-a.json",
+    "sha256": "2d299590bf036e9fa29e804a4bb0b3271d7af84fd186cd97667047e5422d0945",
+    "tick": 1495
+  },
+  "V3-a-hud-before.png": {
+    "png": "V3-a-hud-before.png",
+    "log": "V3-a.json",
+    "sha256": "e955df190566f6608687998ad922d51ad8399943442eb3daa492ee030093a92c",
+    "tick": 1565
+  },
+  "V3-a-clean-before.png": {
+    "png": "V3-a-clean-before.png",
+    "log": "V3-a.json",
+    "sha256": "10222fc8d460f7253b8c8e73e7605d89fa87e0c217c6de307b32f98c99d8f81e",
+    "tick": 1565
+  },
+  "V3-a-lift.png": {
+    "png": "V3-a-lift.png",
+    "log": "V3-a.json",
+    "sha256": "8647f13914f3d303ca7804d2505f15575b9fb0145a1475ffe15162c157fe123b",
+    "tick": 1600
+  },
+  "V3-a-peck.png": {
+    "png": "V3-a-peck.png",
+    "log": "V3-a.json",
+    "sha256": "b0823e65d73bd9cb4d45e9b0b091a1d2910124f54f98f365036f7ddd4ef5a2d0",
+    "tick": 1616
+  },
+  "V3-a-end.png": {
+    "png": "V3-a-end.png",
+    "log": "V3-a.json",
+    "sha256": "2ad510d2a15053e414eb55a13cf26728bd90a48b65b7c41368ee579b6466d697",
+    "tick": 1806
+  },
+  "V3-b-hud-before.png": {
+    "png": "V3-a-hud-before.png",
+    "log": "V3-b.json",
+    "sha256": "e955df190566f6608687998ad922d51ad8399943442eb3daa492ee030093a92c",
+    "tick": 1565
+  },
+  "V3-b-clean-before.png": {
+    "png": "V3-a-clean-before.png",
+    "log": "V3-b.json",
+    "sha256": "10222fc8d460f7253b8c8e73e7605d89fa87e0c217c6de307b32f98c99d8f81e",
+    "tick": 1565
+  },
+  "V3-touch1-hud-before.png": {
+    "png": "V3-touch1-hud-before.png",
+    "log": "V3-touch1.json",
+    "sha256": "0842871d49e33806169458a0f0b6545a8bacc3b357dcd6662f86814a904cb98c",
+    "tick": 1565
+  },
+  "V3-touch1-clean-before.png": {
+    "png": "V3-touch1-clean-before.png",
+    "log": "V3-touch1.json",
+    "sha256": "74f28134713b9b367fdb088d4f5fee58fbd06333f65e2a3401389a14205f6faa",
+    "tick": 1565
+  },
+  "V3-touch2-hud-before.png": {
+    "png": "V3-touch1-hud-before.png",
+    "log": "V3-touch2.json",
+    "sha256": "0842871d49e33806169458a0f0b6545a8bacc3b357dcd6662f86814a904cb98c",
+    "tick": 1565
+  },
+  "V3-touch2-clean-before.png": {
+    "png": "V3-touch1-clean-before.png",
+    "log": "V3-touch2.json",
+    "sha256": "74f28134713b9b367fdb088d4f5fee58fbd06333f65e2a3401389a14205f6faa",
+    "tick": 1565
+  },
+  "V4-a-charge.png": {
+    "png": "V4-a-charge.png",
+    "log": "V4-a.json",
+    "sha256": "1b4f5244b49d17bbb6a0282e2d39434aa28f6e30b3488d413cd032df7e409586",
+    "tick": 528
+  },
+  "V4-a-splash.png": {
+    "png": "V4-a-splash.png",
+    "log": "V4-a.json",
+    "sha256": "95f4b3ccfef8e448ab6fe056ddf3a999b18cabc9470a876721c81a6967b111fd",
+    "tick": 623
+  },
+  "V4-a-hud-before.png": {
+    "png": "V4-a-hud-before.png",
+    "log": "V4-a.json",
+    "sha256": "641243d6b3843d9d93ee0ff3e654843eaba0f8d6ef0e01bb2c59818270f0ed50",
+    "tick": 653
+  },
+  "V4-a-clean-before.png": {
+    "png": "V4-a-clean-before.png",
+    "log": "V4-a.json",
+    "sha256": "e3e50fca1dce3aeb5fdd401728d265926dfaa7e6c51e51acb465322a387699e2",
+    "tick": 653
+  },
+  "V4-b-hud-before.png": {
+    "png": "V4-a-hud-before.png",
+    "log": "V4-b.json",
+    "sha256": "641243d6b3843d9d93ee0ff3e654843eaba0f8d6ef0e01bb2c59818270f0ed50",
+    "tick": 653
+  },
+  "V4-b-clean-before.png": {
+    "png": "V4-a-clean-before.png",
+    "log": "V4-b.json",
+    "sha256": "e3e50fca1dce3aeb5fdd401728d265926dfaa7e6c51e51acb465322a387699e2",
+    "tick": 653
+  },
+  "V4-touch1-hud-before.png": {
+    "png": "V4-touch1-hud-before.png",
+    "log": "V4-touch1.json",
+    "sha256": "de2a757b796ee0c997d788f29615fa8d46bf182ae97b8ad01330fd0fa9a33172",
+    "tick": 653
+  },
+  "V4-touch1-clean-before.png": {
+    "png": "V4-touch1-clean-before.png",
+    "log": "V4-touch1.json",
+    "sha256": "aaf9345240b99f33848ff56c4357aa70b83b4e1e78ad1c23f4f45b4cc8e2c17d",
+    "tick": 653
+  },
+  "V4-touch2-hud-before.png": {
+    "png": "V4-touch1-hud-before.png",
+    "log": "V4-touch2.json",
+    "sha256": "de2a757b796ee0c997d788f29615fa8d46bf182ae97b8ad01330fd0fa9a33172",
+    "tick": 653
+  },
+  "V4-touch2-clean-before.png": {
+    "png": "V4-touch1-clean-before.png",
+    "log": "V4-touch2.json",
+    "sha256": "aaf9345240b99f33848ff56c4357aa70b83b4e1e78ad1c23f4f45b4cc8e2c17d",
+    "tick": 653
+  },
+  "V5-a-hud-before.png": {
+    "png": "V5-a-hud-before.png",
+    "log": "V5-a.json",
+    "sha256": "2bf901e356fe247d616235b8922989c1bede38c53ce7ac398eca5d2e58a80e10",
+    "tick": 846
+  },
+  "V5-a-clean-before.png": {
+    "png": "V5-a-clean-before.png",
+    "log": "V5-a.json",
+    "sha256": "418e3b5f30dbe340dd0fae53882f8928304f496c5809b5e6e9837311b6b05644",
+    "tick": 846
+  },
+  "V5-a-valve.png": {
+    "png": "V5-a-valve.png",
+    "log": "V5-a.json",
+    "sha256": "841939d96ca111c83d82b64152a533ed513ac9e2a3f1cb865387399a435ac76c",
+    "tick": 987
+  },
+  "V5-a-spray.png": {
+    "png": "V5-a-spray.png",
+    "log": "V5-a.json",
+    "sha256": "e5a7e575a2ceb1f6d79705ffa8935a2f9702e4d50002ac25b741ce34262666fb",
+    "tick": 1012
+  },
+  "V5-a-end.png": {
+    "png": "V5-a-end.png",
+    "log": "V5-a.json",
+    "sha256": "92e2c4804935d46aeb356c85248c40005c2198539274a79646104537d9f026ac",
+    "tick": 1147
+  },
+  "V5-b-hud-before.png": {
+    "png": "V5-a-hud-before.png",
+    "log": "V5-b.json",
+    "sha256": "2bf901e356fe247d616235b8922989c1bede38c53ce7ac398eca5d2e58a80e10",
+    "tick": 846
+  },
+  "V5-b-clean-before.png": {
+    "png": "V5-a-clean-before.png",
+    "log": "V5-b.json",
+    "sha256": "418e3b5f30dbe340dd0fae53882f8928304f496c5809b5e6e9837311b6b05644",
+    "tick": 846
+  },
+  "V5-touch1-hud-before.png": {
+    "png": "V5-touch1-hud-before.png",
+    "log": "V5-touch1.json",
+    "sha256": "9be1c77884cbf40a712031be7b18a81fe62b1363c6413a066354c7c3bb5a1636",
+    "tick": 846
+  },
+  "V5-touch1-clean-before.png": {
+    "png": "V5-touch1-clean-before.png",
+    "log": "V5-touch1.json",
+    "sha256": "002b548719753360366fa220d7601553ed7db3a613297fdc5b15655380241d0b",
+    "tick": 846
+  },
+  "V5-touch2-hud-before.png": {
+    "png": "V5-touch1-hud-before.png",
+    "log": "V5-touch2.json",
+    "sha256": "9be1c77884cbf40a712031be7b18a81fe62b1363c6413a066354c7c3bb5a1636",
+    "tick": 846
+  },
+  "V5-touch2-clean-before.png": {
+    "png": "V5-touch1-clean-before.png",
+    "log": "V5-touch2.json",
+    "sha256": "002b548719753360366fa220d7601553ed7db3a613297fdc5b15655380241d0b",
+    "tick": 846
+  },
+  "V6-a-hud-before.png": {
+    "png": "V6-a-hud-before.png",
+    "log": "V6-a.json",
+    "sha256": "73e693b59a9e6888ed6757a13f145c213dec360cb3e75c57f6516a3a9948847f",
+    "tick": 195
+  },
+  "V6-a-clean-before.png": {
+    "png": "V6-a-clean-before.png",
+    "log": "V6-a.json",
+    "sha256": "98d6653949de196b5fa228f5fa8bd9388ff618bfe6075197d7d967eb604634ce",
+    "tick": 195
+  },
+  "V6-a-hearth.png": {
+    "png": "V6-a-hearth.png",
+    "log": "V6-a.json",
+    "sha256": "62e3a42dd8e38809e5804b8b14d6f919eb6e3694dc2034985b186862440affaa",
+    "tick": 205
+  },
+  "V6-b-hud-before.png": {
+    "png": "V6-a-hud-before.png",
+    "log": "V6-b.json",
+    "sha256": "73e693b59a9e6888ed6757a13f145c213dec360cb3e75c57f6516a3a9948847f",
+    "tick": 195
+  },
+  "V6-b-clean-before.png": {
+    "png": "V6-a-clean-before.png",
+    "log": "V6-b.json",
+    "sha256": "98d6653949de196b5fa228f5fa8bd9388ff618bfe6075197d7d967eb604634ce",
+    "tick": 195
+  },
+  "V6-touch1-hud-before.png": {
+    "png": "V6-touch1-hud-before.png",
+    "log": "V6-touch1.json",
+    "sha256": "41ca459e1b32eecd40d07338d5aaff478b3f48c3bac8539cc5cc0ca64dd1153f",
+    "tick": 195
+  },
+  "V6-touch1-clean-before.png": {
+    "png": "V6-touch1-clean-before.png",
+    "log": "V6-touch1.json",
+    "sha256": "ad210a196d2e64780864ee6af4b0ed60f195fbfae7d045e482abd0cf79c2c4af",
+    "tick": 195
+  },
+  "V6-touch2-hud-before.png": {
+    "png": "V6-touch1-hud-before.png",
+    "log": "V6-touch2.json",
+    "sha256": "41ca459e1b32eecd40d07338d5aaff478b3f48c3bac8539cc5cc0ca64dd1153f",
+    "tick": 195
+  },
+  "V6-touch2-clean-before.png": {
+    "png": "V6-touch1-clean-before.png",
+    "log": "V6-touch2.json",
+    "sha256": "ad210a196d2e64780864ee6af4b0ed60f195fbfae7d045e482abd0cf79c2c4af",
+    "tick": 195
+  },
+  "V1-day-hud-before.png": {
+    "png": "V1-day-hud-before.png",
+    "log": "V1-day.json",
+    "sha256": "93b89ba8a3f74aa941ef4d0e65e5c023edecec0755d16dbf25567645a0d996f3",
+    "tick": 100
+  },
+  "V1-day-clean-before.png": {
+    "png": "V1-day-clean-before.png",
+    "log": "V1-day.json",
+    "sha256": "04941bff10a55cbe5c17b4c245e170cba8fdf0838d8c84422e948fd00971e284",
+    "tick": 100
+  },
+  "V1-night-hud-before.png": {
+    "png": "V1-night-hud-before.png",
+    "log": "V1-night.json",
+    "sha256": "cc0398fc5f7b98ec0e1b0e8000e4fcb9d389c9ddc86a75e7b45cdfb809568746",
+    "tick": 100
+  },
+  "V1-night-clean-before.png": {
+    "png": "V1-night-clean-before.png",
+    "log": "V1-night.json",
+    "sha256": "ca244f3cf61242c44c53be1d71e9eeddfdef619a8b710e331977c7b20cfc7fad",
+    "tick": 100
+  },
+  "V2-night-hud-before.png": {
+    "png": "V2-night-hud-before.png",
+    "log": "V2-night.json",
+    "sha256": "3bb6539f434f6dff6abb3ece8a08fe57a3ae61adaa5f2bd8e96405f2bbff9bc2",
+    "tick": 750
+  },
+  "V2-night-clean-before.png": {
+    "png": "V2-night-clean-before.png",
+    "log": "V2-night.json",
+    "sha256": "0ce0dcc1212db68300bd00cdafdf2fca8ce4c8875cbd229dd313a41126411724",
+    "tick": 750
+  },
+  "V3-day-hud-before.png": {
+    "png": "V3-day-hud-before.png",
+    "log": "V3-day.json",
+    "sha256": "a19ffdf7e56186f9edd5e5c314d204b36170ca56975f211be220f570a1d7ce86",
+    "tick": 1565
+  },
+  "V3-day-clean-before.png": {
+    "png": "V3-day-clean-before.png",
+    "log": "V3-day.json",
+    "sha256": "cde4c6aea01dcd2da215696799914e263f86d7f2f2b0c4e0b4b1bac6ad87d1ff",
+    "tick": 1565
+  },
+  "V3-night-hud-before.png": {
+    "png": "V3-night-hud-before.png",
+    "log": "V3-night.json",
+    "sha256": "7c2f3506bfb22c74de3ee6d0299a9d420103c611dd6aca57c293282520fc29f3",
+    "tick": 1565
+  },
+  "V3-night-clean-before.png": {
+    "png": "V3-night-clean-before.png",
+    "log": "V3-night.json",
+    "sha256": "eb253b0670ee7878feec81e5a7d0a07b6ac3aa7cb57dce9547a1c2e13bd9723c",
+    "tick": 1565
+  },
+  "V4-day-hud-before.png": {
+    "png": "V4-day-hud-before.png",
+    "log": "V4-day.json",
+    "sha256": "3b9d7b1d385ed21fd25f1c2ba0f4f212a95b12861de13c171b2527870072e916",
+    "tick": 653
+  },
+  "V4-day-clean-before.png": {
+    "png": "V4-day-clean-before.png",
+    "log": "V4-day.json",
+    "sha256": "6b610e57c6e983c1edda9877c7801fc03556a04bb7b36121214d38db46c8fe74",
+    "tick": 653
+  },
+  "V4-night-hud-before.png": {
+    "png": "V4-night-hud-before.png",
+    "log": "V4-night.json",
+    "sha256": "a26be41bc69308651775ad7fb5ad2c74a0255adf008e8e9fa21862348edbeb30",
+    "tick": 653
+  },
+  "V4-night-clean-before.png": {
+    "png": "V4-night-clean-before.png",
+    "log": "V4-night.json",
+    "sha256": "e92754c9392179df9b2a8db4cfba6c0407a78a736e02c8e1a617d763aee94806",
+    "tick": 653
+  },
+  "V5-day-hud-before.png": {
+    "png": "V5-day-hud-before.png",
+    "log": "V5-day.json",
+    "sha256": "eb1f249b91ebb36dce64fa8d11c90f87168d99f456dc66b0b090626c60bd2f12",
+    "tick": 846
+  },
+  "V5-day-clean-before.png": {
+    "png": "V5-day-clean-before.png",
+    "log": "V5-day.json",
+    "sha256": "526e415cc3dffa76b8612eafb02dd8fafe02564301850ea49fc4d5d8d5633866",
+    "tick": 846
+  },
+  "V5-night-hud-before.png": {
+    "png": "V5-night-hud-before.png",
+    "log": "V5-night.json",
+    "sha256": "c6c194001f2e18f846b39206fca15d03569dbd29be2b15eb32d105402705df7c",
+    "tick": 846
+  },
+  "V5-night-clean-before.png": {
+    "png": "V5-night-clean-before.png",
+    "log": "V5-night.json",
+    "sha256": "72ce956afc68a8055429ecbdaf4933087fe17dc22004453052df418f2d5df60c",
+    "tick": 846
+  },
+  "V6-day-hud-before.png": {
+    "png": "V6-day-hud-before.png",
+    "log": "V6-day.json",
+    "sha256": "5940491ea12263b458cfae4c2a7e50e794de52ce3670e2acfade2919e99ebe16",
+    "tick": 195
+  },
+  "V6-day-clean-before.png": {
+    "png": "V6-day-clean-before.png",
+    "log": "V6-day.json",
+    "sha256": "c798240807b3b07c240ddcbba0b3c5a4ec26b72a474567cec8a4960d40cf6497",
+    "tick": 195
+  },
+  "V6-night-hud-before.png": {
+    "png": "V6-night-hud-before.png",
+    "log": "V6-night.json",
+    "sha256": "5fd9d25e6150e08f42fc55fe1b8927b8c6cfe2c023aa0370f3ffa40b58587f3e",
+    "tick": 195
+  },
+  "V6-night-clean-before.png": {
+    "png": "V6-night-clean-before.png",
+    "log": "V6-night.json",
+    "sha256": "f40ed71f1b98e78e0f818797eb530c9ee0b8a5ebaa31d93badd2fa8a6b7ba770",
+    "tick": 195
+  },
+  "V6-one-fire.png": {
+    "png": "V6-one-fire.png",
+    "log": "V6-one.json",
+    "sha256": "fcbf02d3a814c2115cf8986647f68b153116f25daffe364e554deda3d3f6786a",
+    "tick": 310
+  },
+  "V6-one-hand.png": {
+    "png": "V6-one-hand.png",
+    "log": "V6-one.json",
+    "sha256": "6460286d9f9b86d5a552505ff08d294409d9f4b87b252c0a67d0803017d8e443",
+    "tick": 361
+  }
+}

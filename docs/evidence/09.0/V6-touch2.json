@@ -1,0 +1,237 @@
+{
+  "state": {
+    "eye": {
+      "x": 5.573122100010794e-8,
+      "y": 2.1300000220809787,
+      "z": 4.019166689765615,
+      "yaw": 2.0720605956047677,
+      "pitch": -0.15492233059782573,
+      "roll": -2.3044117436807794e-9,
+      "fov": 69.99999907664099
+    },
+    "view": [
+      -0.4805346429347992,
+      -0.13532030582427979,
+      0.8664726614952087,
+      0,
+      -8.326672684688674e-17,
+      0.9880235195159912,
+      0.15430335700511932,
+      0,
+      -0.8769757151603699,
+      0.07414811104536057,
+      -0.47477954626083374,
+      0,
+      3.5247116088867188,
+      -2.402503728866577,
+      1.5795519351959229,
+      1
+    ],
+    "projection": [
+      0.6599262356758118,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "tick": 195,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "clear"
+      }
+    },
+    "target": "",
+    "display": [
+      844,
+      390,
+      1,
+      844,
+      390,
+      true
+    ],
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "plots": [
+      {
+        "id": "plot-5",
+        "tilled": true,
+        "cropId": "strawberry",
+        "growthMinutes": 20,
+        "moisture": 60.149999999,
+        "fertilized": false,
+        "harvestCount": 0,
+        "revision": 3,
+        "wateredAt": -1
+      },
+      {
+        "id": "plot-4",
+        "tilled": true,
+        "cropId": "lettuce",
+        "growthMinutes": 8,
+        "moisture": 10.149999999,
+        "fertilized": false,
+        "harvestCount": 0,
+        "revision": 3,
+        "wateredAt": -1
+      }
+    ],
+    "glass": 12,
+    "hen": {
+      "id": "hen-1",
+      "x": 25.858343572419194,
+      "z": 7.606221532513613,
+      "mode": "home",
+      "elapsed": 3.2333333333333267,
+      "dip": 0,
+      "count": 3,
+      "food": 3
+    },
+    "lamp": "on",
+    "fire": true,
+    "warmth": 0.9999999123575178,
+    "door": 1,
+    "line": {
+      "phase": "Idle",
+      "distance": 0,
+      "elapsed": 0,
+      "cast": 3
+    },
+    "hud": true
+  },
+  "errorsPose": {
+    "m": 0.019166689765708386,
+    "deg": 6.14612528749588e-7
+  },
+  "sky": {
+    "s": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "clear"
+      }
+    },
+    "light": {
+      "day": 0,
+      "elevation": 0,
+      "west": 0.7193398003386512,
+      "lamps": 1,
+      "mist": 0,
+      "cloud": 0.2,
+      "windX": 0.3779644730092272,
+      "windZ": -6.943094730932494e-17,
+      "rain": 0
+    },
+    "wet": 0
+  },
+  "errors": [],
+  "snaps": [
+    {
+      "file": "V6-touch2-hud-before.png",
+      "hash": "41ca459e1b32eecd40d07338d5aaff478b3f48c3bac8539cc5cc0ca64dd1153f",
+      "tick": 195,
+      "hud": true,
+      "eye": {
+        "x": 5.573122100010794e-8,
+        "y": 2.1300000220809787,
+        "z": 4.019166689765615,
+        "yaw": 2.0720605956047677,
+        "pitch": -0.15492233059782573,
+        "roll": -2.3044117436807794e-9,
+        "fov": 69.99999907664099
+      },
+      "hen": {
+        "id": "hen-1",
+        "x": 25.858343572419194,
+        "z": 7.606221532513613,
+        "mode": "home",
+        "elapsed": 3.2333333333333267,
+        "dip": 0,
+        "count": 3,
+        "food": 3
+      },
+      "line": {
+        "phase": "Idle",
+        "distance": 0,
+        "elapsed": 0,
+        "cast": 3
+      },
+      "target": ""
+    },
+    {
+      "file": "V6-touch2-clean-before.png",
+      "hash": "ad210a196d2e64780864ee6af4b0ed60f195fbfae7d045e482abd0cf79c2c4af",
+      "tick": 195,
+      "hud": false,
+      "eye": {
+        "x": 5.573122100010794e-8,
+        "y": 2.1300000220809787,
+        "z": 4.019166689765615,
+        "yaw": 2.0720605956047677,
+        "pitch": -0.15492233059782573,
+        "roll": -2.3044117436807794e-9,
+        "fov": 69.99999907664099
+      },
+      "hen": {
+        "id": "hen-1",
+        "x": 25.858343572419194,
+        "z": 7.606221532513613,
+        "mode": "home",
+        "elapsed": 3.2333333333333267,
+        "dip": 0,
+        "count": 3,
+        "food": 3
+      },
+      "line": {
+        "phase": "Idle",
+        "distance": 0,
+        "elapsed": 0,
+        "cast": 3
+      },
+      "target": ""
+    }
+  ]
+}

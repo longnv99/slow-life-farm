@@ -1,0 +1,31 @@
+{
+  "commit": "aca5bf1d1f7c155c00549ec69f2a6bf1fa459c87",
+  "build": {
+    "index.html": [
+      550,
+      "0d32b4ded78d36ca72737cdd5ee070b64f660d04e349f95d817c19db849b9d64"
+    ],
+    "lake.svg": [
+      318,
+      "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+    ],
+    "assets/index-DNdEDyKz.css": [
+      23915,
+      "50c4fac0c0eaf95d21a19a81a90f00c13a1a707a9c7e007dd19ffdcda9c42457"
+    ],
+    "assets/index-DtBDzj6R.js": [
+      388536,
+      "2ec84b496284d14ff5cc0382a92ebfbc567172be4d2192e1a4130c92a16c3e23"
+    ],
+    "assets/Lake-Dx7u5AwA.js": [
+      1091744,
+      "e16b828c485efbae80c161f6e7681f49af580bbb814bdee5b2dfd2e482774f32"
+    ]
+  },
+  "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+  "args": [
+    "--enable-gpu",
+    "--enable-unsafe-swiftshader"
+  ],
+  "chromium": "160.0.8195.19"
+}

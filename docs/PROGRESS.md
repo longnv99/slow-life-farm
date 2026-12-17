@@ -20,12 +20,19 @@
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | [09.0](../phases/09.0-audit.md) được mở có điều kiện theo D87 cho phiên sau. 12 bước gồm [09.0A](../phases/09.0A-graphics.md) và [09.3A](../phases/09.3A-hands.md) có điều kiện. Chưa triển khai bước nào. |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. Chỉ kiểm toán 09.0. Chưa mở 09.0A hoặc các bước sau. |
+| [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | PARTIAL | 17/12/2026 · [VA-00](evidence/09.0/README.md) · [Sáu góc](evidence/09.0/review.html) · Chờ chủ dự án duyệt. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 09.0 · 17/12/2026 · Dừng ở VA-00
+
+- Nhận main sạch, HEAD và base chung 09 `aca5bf1`, phiên `va00-1217-xe`. [Bằng chứng và lệnh](evidence/09.0/README.md), [ảnh và hash](evidence/09.0/images.json), [clip](evidence/09.0/route.webm), [P1 và P2](evidence/09.0/PERF.md). Production Lake-Dx7u5AwA. Không sửa game, schema, asset hay test chung.
+- **Development Acceptance** · PASS tái lập 6 góc trên 2 viewport, 24 cặp PNG trùng hash. V2 khựng lặp, giữ mở [VA00-01/02](KNOWN_ISSUES.md). Chủ dự án chưa duyệt bộ ảnh và [ba hướng mẫu](evidence/09.0/ASSETS.md). Nghiêng về thử mesh tay chung, giữ solver, chốt sau 09.3 nếu được giao. D87 kết thúc ở đây.
+- **Release Acceptance** · UNVERIFIED, không đổi 06A–08, E08-01/02 hoặc các gate cũ. Thiếu playtest, duyệt hình, máy thật và QA dài. Chưa mở 09.0A.
 
 ## Kế hoạch trước 09 · 17/12/2026 · Chỉ tài liệu
 

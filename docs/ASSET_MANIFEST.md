@@ -1,5 +1,9 @@
 # Asset manifest
 
+## VA-00 · 17/12/2026 · Kiểm kê trên aca5bf1
+
+[Bảng giữ, sửa, thay, nguồn và chi phí](evidence/09.0/ASSETS.md) · [Hash build và fixture](evidence/09.0/build.json) · [Manifest PNG](evidence/09.0/images.json) · [Clip](evidence/09.0/route.webm). Evidence 09.0 v1 do dự án ghi từ production, chỉ dùng QA, nằm ngoài dist. [Công thức tái hiện](evidence/09.0/replay.mjs). Không đổi asset runtime, dist hay dependency. Không lưu hoặc sử dụng ảnh tham chiếu làm tài nguyên game. Chưa duyệt hình, nguồn mới hoặc quyền phát hành riêng.
+
 ## Quy tắc từ D86 · 17/12/2026
 
 Không thêm asset, công cụ hoặc quyền phân phối trong phiên tài liệu. Theo [Art Direction](ART_DIRECTION.md) và [Budget](PERFORMANCE_BUDGET.md), ưu tiên nguồn miễn phí có giấy phép rõ ràng. Miễn phí không bảo đảm quyền sửa và phân phối. Trước khi tích hợp, xác minh từng tài nguyên, điều kiện lấy tự động, ghi công và quyền phân phối trong game. Không rõ quyền thì để ngoài build. Thử mẫu đại diện và ghi quyết định trước khi nhân rộng.

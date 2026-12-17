@@ -1,5 +1,10 @@
 # Known issues
 
+## 09.0 · VA-00 · 17/12/2026 · Lake-Dx7u5AwA
+
+- **VA00-01 · OPEN** · Iris Xe Chromium, [V2 ô 05](evidence/09.0/PERF.md), F01/F06/F13. Khung >100 ms và cảnh báo bỏ bước tái hiện khi đứng yên. Không gộp với PB04-02 hoặc E08-01/02. Người phụ trách renderer kiểm tại V2 trước tăng tải vườn, đối chiếu lại ở 11.0/11.2, giữ riêng thời gian đầu và lặp, số bước bỏ và quyền điều khiển.
+- **VA00-02 · OPEN** · [V1–V6 và vùng ảnh](evidence/09.0/README.md). Chưa duyệt ba cụm và sáu góc. Ngón gãy nét trên nhiều cán, chân và mỏ khó xác nhận tiếp xúc, kính mưa thiếu tách lớp, phao nhỏ và bếp tối. Chủ dự án xét hướng tại VA-00, chủ nhiệm 09.3 tổng hợp đường tay trước 09.4 nếu được giao. Kiểm lại từng nhóm và 09.9, Android/iOS thật UNVERIFIED tới 11 hoặc trước release.
+
 ## Theo dõi theo D85–D87 · 17/12/2026
 
 Không đóng issue bằng phiên tài liệu. [D87](DECISIONS.md) chỉ mở [09.0](../phases/09.0-audit.md). Các mốc dưới đây dẫn về hồ sơ build gốc. Người thực hiện từng bước chịu trách nhiệm đối chiếu lại khi thay phần liên quan. Người phụ trách 11 tổng hợp các mục còn thiếu trên ứng viên, ghi riêng AC/ID, build, Chrome Android và Safari iOS thật theo [QA](QUALITY_ASSURANCE.md). Xét lại khi đổi input, renderer, lưu trữ, audio hoặc môi trường.

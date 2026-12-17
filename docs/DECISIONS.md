@@ -266,3 +266,7 @@ Thêm [09.0A](../phases/09.0A-graphics.md) sau 09.0 và trước 09.1 cho VA-00A
 Sau khi hoàn tất cập nhật tài liệu và kiểm T0/P0 trên base `f640a24`, chủ dự án cho phép phiên kế tiếp triển khai riêng [09.0](../phases/09.0-audit.md) theo D85 khi [08](evidence/integration-08/README.md) còn PARTIAL. Đây là ngoại lệ cho dependency 08 của bước này, thay điểm dừng triển khai của D84. Giữ base `a67ba2e` cho tích hợp 08, ghi mốc riêng trước 09.0 cho toàn 09. Giữ 06A, 06B, 07, 08 và các gate liên quan PARTIAL, mọi issue kể cả E08-01/02, ngưỡng, playtest, thiết bị thật, stress và soak.
 
 Chỉ kiểm kê, lập chuẩn, đối chứng và xin duyệt VA-00. Dừng sau báo cáo, xét lại khi VA-00 hoàn tất. Thiếu duyệt để UNVERIFIED. Chưa cho phép 09.0A, các bước sau, commit, push hay deploy. Không thay kết quả Release Acceptance.
+
+#### Biên bản thực hiện D87 · 17/12/2026 · Chờ chủ dự án
+
+Chốt base toàn 09 `aca5bf1`, [fixture, tick và bộ ảnh VA-00](evidence/09.0/README.md) làm mốc kỹ thuật đề nghị duyệt. [Kiểm kê](evidence/09.0/ASSETS.md) đề nghị thử thay mesh tay chung, giữ điểm nắm và chuyển động. Chọn đường 09.3A sau 09.3 theo D86, chưa quyết định chi phí. Development Acceptance chỉ tới kiểm toán 09.0 PARTIAL. Chưa có quyết định mở bước mới. Release Acceptance không đổi.

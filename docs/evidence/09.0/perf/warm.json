@@ -1,0 +1,84 @@
+{
+  "firstDraw": 1463.7000007629395,
+  "drawResources": [
+    [
+      "/",
+      300,
+      550,
+      9
+    ],
+    [
+      "/assets/index-DtBDzj6R.js",
+      300,
+      129222,
+      70.70000076293945
+    ],
+    [
+      "/assets/index-DNdEDyKz.css",
+      300,
+      6352,
+      72.10000038146973
+    ],
+    [
+      "/assets/Lake-Dx7u5AwA.js",
+      300,
+      308997,
+      132.89999961853027
+    ]
+  ],
+  "mainSubmitted": 1479.3999996185303,
+  "mainResources": [
+    [
+      "/",
+      300,
+      550,
+      9
+    ],
+    [
+      "/assets/index-DtBDzj6R.js",
+      300,
+      129222,
+      70.70000076293945
+    ],
+    [
+      "/assets/index-DNdEDyKz.css",
+      300,
+      6352,
+      72.10000038146973
+    ],
+    [
+      "/assets/Lake-Dx7u5AwA.js",
+      300,
+      308997,
+      132.89999961853027
+    ]
+  ],
+  "control": 1534.8999996185303,
+  "bound": true,
+  "controlResources": [
+    [
+      "/",
+      300,
+      550,
+      9
+    ],
+    [
+      "/assets/index-DtBDzj6R.js",
+      300,
+      129222,
+      70.70000076293945
+    ],
+    [
+      "/assets/index-DNdEDyKz.css",
+      300,
+      6352,
+      72.10000038146973
+    ],
+    [
+      "/assets/Lake-Dx7u5AwA.js",
+      300,
+      308997,
+      132.89999961853027
+    ]
+  ]
+}

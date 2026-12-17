@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow Life · Sáu góc Đà Lạt</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1500px;padding:3vw;color:#243d33;background:#f5f1e8;font:16px/1.55 system-ui,sans-serif}
+header,nav,.controls,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #a3b18a;padding-bottom:15px}
+small,b{letter-spacing:.08em}h1,h2{font:normal clamp(30px,4vw,54px) Georgia,serif;margin:.5em 0}h2{font-size:30px}p{max-width:86ch}
+a{color:#344e41;text-underline-offset:4px}button,select,label{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1px solid #a3b18a;background:transparent;padding:8px 14px;border-radius:5px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin:24px 0 14px}nav button{padding:4px;text-align:left}nav img{width:100%;display:block;margin-bottom:5px}nav span{padding:0 6px}
+button[aria-pressed=true]{color:#fff;background:#344e41}button:hover,label:hover,select:hover{border-color:#344e41}
+.controls{justify-content:flex-start}.pair{display:flex;gap:10px;overflow:auto;background:#1a2b26;margin-top:16px}
+.pair a{display:block;flex:1 0 0;min-width:0;align-self:center}.pair img{display:block;width:100%}.pair.real a{flex:none;min-width:max-content}.pair.real img{width:auto}
+aside{padding:15px 0;border-bottom:1px solid #a3b18a}#notes{margin:5px 0}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.samples img{width:100%;display:block;margin-bottom:10px}.samples a{margin-right:10px}
+footer{border-top:1px solid #a3b18a;margin-top:30px;padding:18px 0}input{accent-color:#344e41}
+@media(max-width:760px){nav{grid-template-columns:repeat(3,1fr)}.samples{grid-template-columns:1fr}.pair:not(.real){display:grid}.pair:not(.real) a{width:100%}body{font-size:14px}}
+</style>
+<header><b>SLOW LIFE　 /　 ĐÀ LẠT</b><small>VA-00　 ·　 17.12.2026　 ·　 CHỜ DUYỆT</small></header>
+<main><h1>Sáu góc nông trại</h1>
+<p>Ảnh gốc từ bản chơi <strong>Lake-Dx7u5AwA</strong> trên Iris Xe. Chọn góc để đổi giờ, so HUD hoặc xem khung cảm ứng giả lập. Bấm ảnh để mở PNG riêng.</p>
+<nav aria-label="Góc nhìn"></nav>
+<div class="controls">
+<select aria-label="Bộ ảnh" id="set"><option value="a">Giờ chuẩn</option><option value="day">10 giờ · Quang</option><option value="night">21 giờ · Mưa</option><option value="touch1">844 × 390 · Giả lập</option></select>
+<select aria-label="HUD" id="hud"><option value="clean">Ẩn HUD</option><option value="hud">Hiện HUD</option><option value="both">So ẩn và hiện</option></select>
+<label><input type="checkbox" id="zoom"> Tỷ lệ 1:1</label>
+</div>
+<div class="pair"></div>
+<aside aria-live="polite"><b id="caption"></b><p id="notes"></p><a id="data">Ma trận và trạng thái</a></aside>
+<h2>Ba cụm cần duyệt hướng</h2>
+<p>Đây là mẫu hiện trạng. Các đề xuất dưới ảnh chưa được triển khai. Xem thêm <a href="ASSETS.md">bảng tài nguyên và đánh giá tay</a>.</p>
+<section class="samples"></section>
+</main>
+<footer><a href="README.md">Hồ sơ VA-00</a><a href="PERF.md">Số đo Iris Xe</a><a href="route.webm">Clip khảo sát</a><span>Ảnh trước thay đổi · Chưa có preset mới</span></footer>
+<script>
+const $=s=>document.querySelector(s)
+const angles=[
+ ['Hiên','05:45 · Sương','Xem thêm trời quang để phân biệt ảnh hưởng của sương với khoảng trống giữa các cây. Thử xếp tầng tán và thu gọn mép lối bằng cỏ.'],
+ ['Vườn','10:00 · Quang','Luống dâu 05 ở giữa, luống 04 bên phải khung hình. Giữ tín hiệu đất ẩm và làm rõ điểm tì ngón cái trên quai.'],
+ ['Sân gà','08:00 · Khô','Bơ ở đầu xa của máng. Chú ý mỏ sát mép gỗ, bóng chân và độ lớn hạt. Đêm mưa đàn vào chuồng.'],
+ ['Bến','18:05 · Quang','Phao đỏ giữa ảnh, cách 20 m. Ở khung hẹp, kiểm khả năng phân biệt phao với đường dây và các vệt sáng.'],
+ ['Nhà kính','14:00 · Mưa','So cạnh mái với cây sau kính. Giữ trục nhìn tới van, làm rõ giọt bên ngoài và phần nền được che.'],
+ ['Nhà gỗ','21:00 · Khô','Đèn On, lò sáng. Cánh cửa che một phần bên phải. Mặt bếp ở giữa tối hơn chiếc chén gần lò.']]
+let id=1
+function render(){
+ const variant=$('#set').value, v=id===2&&variant==='day'?'a':variant, stem='V'+id+'-'+v
+ document.querySelectorAll('nav button').forEach((btn,i)=>btn.setAttribute('aria-pressed',i+1===id))
+ const pair=$('.pair')
+ pair.classList.toggle('real',$('#zoom').checked)
+ pair.replaceChildren()
+ for(const h of $('#hud').value==='both'?['clean','hud']:[$('#hud').value]){
+  const link=document.createElement('a'),img=new Image()
+  link.href=img.src=stem+'-'+h+'-before.png'
+  img.alt=angles[id-1][0]+(h==='hud'?' · HUD bật':' · HUD ẩn')
+  link.append(img);pair.append(link)
+ }
+ pair.scrollLeft=0
+ $('#caption').textContent='V'+id+'　'+angles[id-1][0]+'　 /　'+(v==='day'?'10:00 · Quang':v==='night'?'21:00 · Mưa':angles[id-1][1])
+ $('#notes').textContent=angles[id-1][2]
+ $('#data').href=stem+'.json'
+}
+angles.forEach(([name],i)=>{
+ const btn=document.createElement('button'),img=new Image(),label=document.createElement('span')
+ img.src='V'+(i+1)+'-a-clean-before.png';img.alt=''
+ label.textContent='V'+(i+1)+' · '+name
+ btn.append(img,label);btn.onclick=()=>{id=i+1;render()};$('nav').append(btn)
+})
+for(const c of document.querySelectorAll('select,input'))c.onchange=render
+for(const [title,n,key,desc,links] of [
+ ['A · Tay và luống',2,'pour','Thử sửa hình ngón và bề mặt quai. Giữ tín hiệu chín, đất ẩm và đường nước.',{carry:'Cầm',tilt:'Nghiêng',pour:'Tưới',return:'Thu',lower:'Hạ',raise:'Nâng',hoe:'Cuốc',basket:'Giỏ'}],
+ ['B · Cột, kính và van',5,'valve','Tách kính khỏi nền rừng bằng cạnh sáng mỏng. Giữ hình van cam và lối thao tác.',{valve:'Đến gần',spray:'Xoay',end:'Nhả'}],
+ ['C · Máng và Bơ',3,'peck','Thử mảng lông có hướng, chân bám đất, mỏ chạm thóc. Giữ đúng lượng thức ăn.',{approach:'Tới máng',peck:'Mổ',lift:'Ngẩng',end:'Ăn xong'}]
+]){
+ const article=document.createElement('article'),a=document.createElement('a'),img=new Image(),b=document.createElement('b'),p=document.createElement('p')
+ const path=k=>'V'+n+'-a-'+k+'.png'
+ a.href=img.src=path(key);img.alt=title;b.textContent=title;p.textContent=desc
+ a.append(img);article.append(a,b,p)
+ for(const [k,t] of Object.entries(links)){const link=document.createElement('a');link.href=path(k);link.textContent=t;article.append(link)}
+ $('.samples').append(article)
+}
+render()
+</script></html>
