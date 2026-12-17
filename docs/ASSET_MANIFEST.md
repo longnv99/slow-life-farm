@@ -1,5 +1,10 @@
 # Asset manifest
 
+## 08B · 17/12/2026
+
+- Dữ liệu [Forecast API](https://open-meteo.com/en/docs) của [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Đã lọc trường, bỏ tọa độ và quy đổi thành mẫu game. Ghi nguồn cạnh dữ liệu ở HUD và panel, ghi giấy phép và thay đổi trong panel. [Log Đà Lạt, ảnh và clip](evidence/08B/README.md) do dự án ghi trên production. Không thêm tài nguyên đồ họa hoặc âm thanh.
+- Đối chiếu [điều khoản](https://open-meteo.com/en/terms), [giấy phép](https://open-meteo.com/en/licence) và [bảng dịch vụ](https://open-meteo.com/en/pricing) ngày 17/12/2026. API miễn phí phi thương mại, dưới 600 lượt/phút, 5.000/giờ, 10.000/ngày, bảng công bố 300.000/tháng. Giới hạn theo ứng dụng và IP. Không bảo đảm uptime. Nhà cung cấp có thể giữ log chứa tọa độ đến 90 ngày. Trước phát hành kiểm lại mục đích sử dụng, lưu lượng, điều khoản và quyền riêng tư. Thương mại hoặc vượt hạn mức cần quyết định riêng trước khi dùng. Không mua gói hay nhúng khóa.
+
 ## 08A · 17/12/2026
 
 [Ảnh, clip và dữ liệu kiểm chứng](evidence/08A/README.md) do dự án ghi từ production Lake-Ce-VpGV7. V1–V6 là tham số mô phỏng, chưa phải ảnh chuẩn 09.0. Dùng lại mưa PB-06. Không thêm tài nguyên game, API, âm thanh, thư viện hoặc giấy phép.

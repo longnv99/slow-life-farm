@@ -226,3 +226,9 @@ Creative thử trên bản sao danh sách đặt đồ trong bộ nhớ. Khóa t
 17/12/2026. Chủ dự án cho mở [08](../phases/08-environment.md) tại `a67ba2e42970392ec6c3fe1c2580305a29eb7d3b` sau [review 07](evidence/integration-07/README.md). Thay điểm dừng của D79, chỉ giao 08A. Thứ tự 08A → 08B → 08C → 08D, kiểm tích hợp toàn 08 từ cùng base trước 09. Giữ PARTIAL của 06A, 06B, 07, 07A–D, toàn bộ issue, ngưỡng, thiết bị, stress, soak và playtest.
 
 Chủ dự án xác nhận tiếp tục tính giây active khi mất mạng. Không bù thời gian ở nền hoặc đóng trang. Dùng giờ mock độc lập, không lấy chênh lệch giờ máy hoặc giờ trời để tính tiến trình. [Snapshot v1](TIME_WEATHER.md) trong bộ nhớ dùng chung cho cây, đàn và câu. Giờ, seed và pha sáng là mốc thử của 08A. Giữ world v6, không đổi luật hoặc thêm dependency. [Kiểm chứng](evidence/08A/README.md). Dừng trước 08B.
+
+#### Mở rộng D84 đến 08B · 17/12/2026
+
+Chủ dự án cho phép riêng [08B](evidence/08B/README.md) trên 08A `5a337cf`. Giữ base tích lũy `a67ba2e`, toàn bộ issue, trạng thái PARTIAL và nghĩa vụ nghiệm thu trước. Dừng trước 08C. Không cam kết phát hành hoặc chi phí.
+
+Dùng [Open-Meteo](https://open-meteo.com/en/terms) miễn phí trong phạm vi thử nghiệm phi thương mại. [Giấy phép dữ liệu](https://open-meteo.com/en/licence) và giới hạn dịch vụ áp dụng riêng. Không thêm máy chủ, khóa hoặc thư viện. Chỉ lưu một mẫu Đà Lạt đã lọc, tách khỏi world và settings. Local cần thao tác có giải thích trước mỗi lần chọn, dùng vùng làm tròn 0,1° trong bộ nhớ, bỏ khi rời. Creative chỉnh môi trường độc lập với bản nháp 07D. Xem [quy tắc](TIME_WEATHER.md).

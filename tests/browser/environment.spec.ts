@@ -7,10 +7,7 @@ test('08A ENV-01–03 mock rain, pause, hidden tab and an old save at a differen
   farm.speed = 4
   for (const id of ['plot-1', 'glass-1'])
     Object.assign(farm.plots[id]!, { tilled: true, moisture: 40, cropId: 'lettuce' })
-  await page.addInitScript(() => {
-    if (location.pathname === '/' && !location.search) history.replaceState(null, '', '?env=V5')
-  })
-  const errors = await open(page, farm)
+  const errors = await open(page, farm, 'V5')
   const saved = async () => (await snapshot(page))!.data
   const dialog = page.getByRole('dialog')
   await expect.poll(async () => (await saved()).activeSeconds).toBeGreaterThan(0)

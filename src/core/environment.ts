@@ -6,7 +6,7 @@ export type MockEnvironment = Readonly<{
   minute: number
   seed: number
   fixed?: boolean
-  mode?: 'da-lat' | 'creative'
+  mode?: 'da-lat' | 'creative' | 'local'
   rain?: boolean
   hot?: boolean
   fog?: boolean
@@ -39,9 +39,18 @@ function phase(minute: number): Water['light'] {
   return minute < 1020 ? 'day' : 'dusk'
 }
 
-function resolve(sample: MockEnvironment, minutes: number) {
+type Reading = {
+  sampledAtMs: number
+  source: 'live' | 'cache' | 'stale' | 'simulation'
+  timezone: string
+  temperature: number | undefined
+}
+
+export function resolve(sample: MockEnvironment & {
+  light?: Water['light'], cloud?: number, direction?: number, rise?: number, set?: number
+}, minutes: number, reading?: Reading) {
   const localMinute = minutes % 1440
-  const light = phase(localMinute)
+  const light = sample.light ?? phase(localMinute)
   const rain = !!sample.rain
   const hot = !!sample.hot
   const fog = !!sample.fog
@@ -49,8 +58,10 @@ function resolve(sample: MockEnvironment, minutes: number) {
   const water: Water = { light, weather: rain ? 'rain' : fog ? 'fog' : hot ? 'hot' : 'clear' }
   const windMps = sample.windMps ?? 1 + 2 * generator(sample.seed + Math.floor(minutes / 15))()
   return Object.freeze({
-    version: 1, sampledAtMs: midnight + minutes * minuteMs,
-    source: 'simulation', mode: sample.mode ?? 'da-lat', seed: sample.seed,
+    version: 1, sampledAtMs: reading?.sampledAtMs ?? midnight + minutes * minuteMs,
+    source: reading?.source ?? 'simulation', mode: sample.mode ?? 'da-lat', seed: sample.seed,
+    timezone: reading?.timezone, temperature: reading?.temperature,
+    cloud: sample.cloud, direction: sample.direction, rise: sample.rise, set: sample.set,
     localMinute, light, rain, hot, fog, windMps,
     weather, night: light === 'night', water: Object.freeze(water),
   } as const)

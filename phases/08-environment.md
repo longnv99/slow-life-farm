@@ -4,7 +4,7 @@
 
 **Phụ thuộc** — [07](07-homestead.md), vùng mái và bề mặt 06B, clock và input 06A. [TIME_WEATHER](../docs/TIME_WEATHER.md) giữ thời gian và luật, [UX_ART](../docs/UX_ART.md) giữ audio, [ma trận W01–W13](../docs/INTERACTION_MATRIX.md) giữ phản hồi.
 
-**Mở có điều kiện ngày 17/12/2026** — [D84](../docs/DECISIONS.md) cho phép riêng 08A sau [review 07](../docs/evidence/integration-07/README.md). Base tích lũy `a67ba2e`. Giữ 06A/06B, 07 và 07A–D PARTIAL cùng toàn bộ issue, ngưỡng, playtest và thiết bị. Mỗi bước sau cần giao riêng. Dừng trước 08B.
+**Mở có điều kiện ngày 17/12/2026** — [D84](../docs/DECISIONS.md) cho phép 08A và mở rộng có điều kiện tới [08B](../docs/evidence/08B/README.md) sau [review 07](../docs/evidence/integration-07/README.md). Base tích lũy `a67ba2e`. Giữ 06A/06B, 07 và 07A–D PARTIAL cùng toàn bộ issue, ngưỡng, playtest và thiết bị. 08A và 08B PARTIAL. Mỗi bước sau cần giao riêng. Dừng trước 08C.
 
 ## Phạm vi và yêu cầu theo phiên
 

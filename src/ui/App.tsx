@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
+import { WeatherService } from '../core/weather'
+import { WeatherHud, WeatherPanel } from './Weather'
 import { FarmSession } from '../farm/session'
 import { cycle, pending, slow } from '../animals/herd'
 import { care, species } from '../animals/config'
@@ -50,7 +52,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
 
 const toolIcons = ['hand', 'hoe', 'seeds', 'water', 'basket', 'rod'] as const
 
-function Title() {
+function Title({ weather }: { weather: WeatherService }) {
   return (
     <header>
       <svg aria-hidden="true" viewBox="0 0 64 60" strokeWidth="2">
@@ -60,6 +62,7 @@ function Title() {
       <h1>
         Slow Life<span>Lakeside Farm Retreat</span>
       </h1>
+      <WeatherHud service={weather} />
     </header>
   )
 }
@@ -95,7 +98,8 @@ export function App({ supported }: { supported: boolean }) {
     supply: 'lettuce',
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
-  const [panel, setPanel] = useState<'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | null>(null)
+  const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
+  const [panel, setPanel] = useState<'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | null>(null)
   const [session] = useState(
     () =>
       new FarmSession(refresh, (next) => {
@@ -115,6 +119,7 @@ export function App({ supported }: { supported: boolean }) {
   const farm = session.farm
   const line = hud.fishing
   const [ready, setReady] = useState(false)
+  const [lost, setLost] = useState(false)
   const stopped =
     !ready ||
     session.status === 'locked' ||
@@ -122,6 +127,12 @@ export function App({ supported }: { supported: boolean }) {
     paused ||
     !!farm.pendingCatch ||
     session.savingCatch
+  useEffect(() => {
+    if (supported && !lost) return weather.start()
+  }, [weather, supported, lost])
+  useEffect(() => {
+    weather.setActive(supported && !lost && !stopped)
+  }, [weather, supported, lost, stopped])
   function configure(change: Partial<typeof settings>) {
     if (session.status !== 'ready') return
     const next = { ...settings, ...change }
@@ -137,7 +148,6 @@ export function App({ supported }: { supported: boolean }) {
   const plot = session.inspection.plots[hud.plotId]
   const animal = session.inspection.herd.animals[hud.animal]
   const removing = farm.plots[remove]?.cropId
-  const [lost, setLost] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   const [reset, setReset] = useState(0)
   const [screenError, setScreenError] = useState(false)
@@ -304,6 +314,7 @@ export function App({ supported }: { supported: boolean }) {
     <div className="scene" ref={area}>
       <Suspense fallback={null}>
         <Lake
+          environment={weather}
           onReady={setReady}
           input={input}
           session={session}
@@ -391,7 +402,7 @@ export function App({ supported }: { supported: boolean }) {
           }}
         />
       ) : (
-        <Title />
+        <Title weather={weather} />
       )}
       {session.status === 'locked' && (
         <div role="alert" className="save-error">
@@ -598,7 +609,7 @@ export function App({ supported }: { supported: boolean }) {
       </div>
       <dialog
         ref={dialog}
-        className={journal ? 'book notebook journal-open' : panel === 'decor' ? 'book notebook' : panel && panel !== 'save' ? 'market' : ''}
+        className={journal ? 'book notebook journal-open' : panel === 'decor' ? 'book notebook' : panel && panel !== 'save' && panel !== 'weather' ? 'market' : ''}
         aria-labelledby="pause-heading"
         onCancel={resume}
       >
@@ -616,6 +627,11 @@ export function App({ supported }: { supported: boolean }) {
             sound.unlock()
             resume()
           }} />
+        ) : panel === 'weather' ? (
+          <WeatherPanel service={weather} back={() => {
+            setPanel(null)
+            requestAnimationFrame(() => dialog.current?.querySelector<HTMLButtonElement>('.weather-entry')?.focus())
+          }} play={resume} />
         ) : panel === 'save' ? (
           <Saves session={session} back={() => setPanel(null)} />
         ) : panel ? (
@@ -668,6 +684,12 @@ export function App({ supported }: { supported: boolean }) {
         ) : (
           <>
             <h2 id="pause-heading">Tạm dừng</h2>
+            <button className="weather-entry" onClick={() => {
+              setPanel('weather')
+              requestAnimationFrame(() => dialog.current?.querySelector<HTMLButtonElement>('.weather button')?.focus())
+            }}>
+              Thời tiết & giờ <span>{weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'} ›</span>
+            </button>
             <Bag farm={session.inspection} />
             <p>Để trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.</p>
             <div className="speeds options">

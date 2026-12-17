@@ -1,10 +1,14 @@
 # Technical Design · Development Kit 1.1
 
-## 08A · Hai đồng hồ
+## 08B · Nguồn môi trường
+
+[App](../src/ui/App.tsx) sở hữu một [WeatherService](../src/core/weather.ts) cho HUD, [panel](../src/ui/Weather.tsx) và Lake. Dịch vụ quản lý yêu cầu, trạng thái mạng, quyền Local và bộ hẹn giờ riêng. Mỗi giây kiểm thời hạn và phút vùng, chỉ xuất snapshot mới khi có thay đổi. Dọn listener và hủy request khi tháo. [Adapter](../src/core/meteo.ts) chỉ trả các trường đã kiểm. Cache Đà Lạt độc lập với IndexedDB v1, world v6 và settings. Lake chỉ đọc snapshot trong tick, giữ đường truyền 08A. [Hợp đồng và giới hạn](TIME_WEATHER.md) · [Kiểm chứng](evidence/08B/README.md).
+
+## 08A · Hai đồng hồ ở mốc mock
 
 - [Lake](../src/render/Lake.tsx) giữ một [EnvironmentClock](../src/core/environment.ts) cho View, đọc một lần trong mỗi bước [FixedLoop](../src/core/loop.ts). Không cấp delta môi trường cho loop. Chặn thêm khung ẩn bên cạnh pause và bỏ khung đầu khi trở lại. Vẫn chỉ [advance](../src/farm/farm.ts) ở xung 1 Hz mới tăng activeSeconds và farmClock theo luật cũ.
 - [FarmSession.step](../src/farm/session.ts) nhận snapshot hoặc Weather cũ. AI dùng night/rain. Cây nhận weather ở xung farm. Water dùng cho angle được giữ từ đầu tick, kể cả khi chọn mẫu khác trước khi [Interaction](../src/world/interaction.ts) xử lý lệnh. Vẫn hỗ trợ đối số Water tường minh. Chốt loài và thời gian chờ tại điểm rơi, chốt mẫu và lực tại Bite theo [FISHING](FISHING.md). Giữ nguyên FSM, schema, hàng ghi và giao dịch.
-- [Surroundings](../src/world/surroundings.ts) chỉ đọc cờ mưa. Không phát sinh thêm bộ hạt, nguồn âm, timer hay listener. [Quy ước mock](TIME_WEATHER.md) và [kiểm chứng](evidence/08A/README.md). Phần tích hợp nguồn thật, ánh sáng và mixer vẫn thuộc 08B–D.
+- [Surroundings](../src/world/surroundings.ts) chỉ đọc cờ mưa. Không phát sinh thêm bộ hạt, nguồn âm, timer hay listener. [Quy ước mock](TIME_WEATHER.md) và [kiểm chứng](evidence/08A/README.md). 08B thay nguồn mặc định. Ánh sáng và mixer ở 08C–D.
 
 ## 07B · World v6 và các bước di trú
 

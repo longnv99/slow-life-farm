@@ -15,9 +15,9 @@
 | 07B · Persistence & Data Migration | PARTIAL | 17/12/2026 · [World v6, SAVE-01–05 và FISH-01–05](evidence/07B/README.md). Kiểm tự động đạt, còn H07B-01 và gate thiết bị. |
 | 07C · Cooking & Food Experience | PARTIAL | 17/12/2026 · [LIFE-03/05 và H09–H11](evidence/07C/README.md). Giữ world v6, H07C-01 và các gate cũ. |
 | 07D · Decoration, Creative Mode & Journal | PARTIAL | 17/12/2026 · [LIFE-04–06 và H12–16](evidence/07D/README.md). Giữ world v6, H07D-01/02/03 và các gate cũ. |
-| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. Mở có điều kiện sau review 07. Chỉ giao 08A. |
+| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. Mở có điều kiện sau review 07, đến hết 08B. |
 | 08A · Environment Clock & Simulation Foundation | PARTIAL | [ENV-01–03 trên mock, kết quả và giới hạn](evidence/08A/README.md). T2 Extended qua, P2 review-open. |
-| 08B · Weather API & Reality Modes | NOT STARTED | Chờ giao sau 08A. ENV-07 UNVERIFIED. |
+| 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. Dừng trước 08C. |
 | 08C · Weather Effects & Environmental Lighting | NOT STARTED | Sau 08B |
 | 08D · Spatial Audio & Soundscape | NOT STARTED | Sau 08C, trước nghiệm thu tích hợp 08 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
@@ -26,6 +26,12 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 08B · 17/12/2026 · PARTIAL
+
+- Main sạch `5a337cf`, phiên `env08b-1217`, [D84 mở rộng](DECISIONS.md) tới 08B. [Kết quả và lệnh](evidence/08B/README.md) · Lake-YMZsgmAM. Đà Lạt mặc định, Local xin quyền sau giải thích, Creative chỉnh giờ/mưa/gió không fetch. Giữ FarmClock, world v6, IndexedDB v1, hàng ghi và Creative trang trí.
+- ENV-02–05, W09–12 qua phần nguồn, UI và mô phỏng. ENV-07 Đà Lạt thực qua Chrome và Edge. T2 Extended qua một lượt test:changed, 43 selector, typecheck, lint, 328 unit, 102 Chromium. Dùng lại build từ C. P2 hiên p95/p99 16,8 ms, không có khung >100 ms sau sửa. Khóa đối chứng đổi theo helper, chỉ so thủ công.
+- [E08B-01/02](KNOWN_ISSUES.md). Giữ các trạng thái PARTIAL, ngưỡng, issue và nghĩa vụ trước. Chưa có thiết bị đích và playtest. Chờ giao 08C.
 
 ## 08A · 17/12/2026 · PARTIAL
 

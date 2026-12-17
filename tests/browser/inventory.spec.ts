@@ -379,7 +379,7 @@ test('SAVE-05 Web Locks blocks a second writer until the first closes', async ({
   await expect(page.getByRole('dialog')).toContainText('Đã lưu nông trại')
   const saved = await snapshot(page)
   const other = await context.newPage()
-  await other.goto('/')
+  await other.goto('/?env=V2')
   await expect(other.getByRole('alert')).toContainText('Thẻ khác')
   await expect(other.locator('canvas')).toBeVisible()
   await other.screenshot({ path: folder + 'locked.png' })

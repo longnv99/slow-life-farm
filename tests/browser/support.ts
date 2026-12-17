@@ -30,7 +30,7 @@ export async function snapshot(page: Page, write?: Fixture, key = 'current') {
   )
 }
 
-export async function open(page: Page, fixture?: Fixture) {
+export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'reality' = 'V2') {
   await page.addInitScript(() => {
     for (const event of ['keydown', 'keyup'] as const)
       window.addEventListener(event, e => Object.assign(window, { sprint: e.shiftKey }))
@@ -54,7 +54,8 @@ export async function open(page: Page, fixture?: Fixture) {
     await page.goto('/farm-fixture')
     await snapshot(page, fixture)
   }
-  await page.goto('/')
+  // Keep existing journeys independent of the network, real hour and rainfall.
+  await page.goto(view === 'reality' ? '/' : '/?env=' + view)
   await page.waitForFunction(() => {
     const gl = document.querySelector('canvas')?.getContext('webgl2')
     return !!gl?.getParameter(gl.CURRENT_PROGRAM) && !!document.querySelector('footer')

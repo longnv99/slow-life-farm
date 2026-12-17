@@ -35,7 +35,7 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
     })
     observer.observe(document, { childList: true, subtree: true })
   })
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await page.goto('/?env=V2', { waitUntil: 'domcontentloaded' })
   await expect(status).toBeVisible()
   await expect(hud).toHaveCount(0)
   await page.keyboard.press('i')

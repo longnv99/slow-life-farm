@@ -15,6 +15,18 @@ Theo [D84](DECISIONS.md), offline ở quy tắc tiến trình là thời gian ng
 - `select` đặt lại mốc mock trong bộ nhớ. `read` trả snapshot v1 bất biến, dùng lại đến khi đổi phút hoặc đổi mẫu. Nguồn `simulation` (Mô phỏng). Mode `da-lat` hoặc `creative` chỉ là dữ liệu thử. Chưa có UI chọn mode, quyền, cache, tọa độ hoặc request. Creative thử kệ 07D vẫn tách biệt.
 - Mưa ưu tiên hơn nóng cho farm. Đàn nhận mưa và đêm. Water ưu tiên rain → fog → hot → clear và dùng cùng pha sáng. Hiệu ứng mưa PB-06 nhận cờ mưa, giá trị nội suy và tùy chọn `pb06` không tác động ngược. Chưa ghép gió, sương, đèn hay âm theo giờ.
 
+### 08B · Chọn nguồn trong Tạm dừng → Thời tiết & giờ
+
+Áp dụng sau [08A](evidence/08A/README.md). Đà Lạt Reality là mặc định mỗi lần tải. Dùng giờ hiện tại tại vùng do Open-Meteo trả về. Trước mẫu đầu hoặc khi dịch vụ lỗi và không có cache, mô phỏng trời khô theo giờ Đà Lạt, hoặc giờ thiết bị khi chọn Local. Các mốc V1–V6 giữ nguyên, không gọi mạng khi đang khóa mẫu.
+
+- **W09**. [Adapter](../src/core/meteo.ts) dùng Forecast API với `timezone=auto`, `timeformat=unixtime`, một ngày, kiểm timezone, offset, thời điểm, đơn vị và miền giá trị. Đọc nhiệt độ và cảm nhận °C, độ ẩm và mây %, giáng thủy và mưa mm, mã WMO, gió m/s và hướng độ, cờ ban ngày, giờ mặt trời mọc/lặn. Giờ vùng theo Intl và timestamp UTC. Pha bình minh/hoàng hôn cách mốc tương ứng dưới 60 phút, còn lại xét khoảng giữa hai mốc. Mẫu cũ giữ giờ mọc/lặn gần nhất. Thiếu mốc hợp lệ dùng fallback.
+- Mưa khi rain > 0 hoặc mã mưa phùn, mưa, rào, dông. Sương theo 45/48. Nóng từ 30 °C. Giới hạn gió trong game 20 m/s. Không tạo tuyết/bão. Ánh xạ vào cùng [resolver](../src/core/environment.ts) và giữ ưu tiên của 08A. Snapshot v1 bổ sung múi giờ, nhiệt độ, mây, hướng gió và phút mọc/lặn khi có. Không dùng giờ trời để bù tick.
+- **W10**. Chỉ nút “Dùng vị trí của tôi” mới xin quyền. HTTPS hoặc localhost. Giải thích tọa độ và [nhật ký nhà cung cấp](https://open-meteo.com/en/terms) trước khi chọn. Làm tròn tại máy đến 0,1°, gửi không kèm cookie hay referrer. Dùng lại vùng này trong lần chọn Local, không theo dõi vị trí liên tục. Không ghi vùng hay mẫu Local xuống đĩa. Từ chối, không định vị được hoặc trình duyệt báo thu hồi quyền thì quay về Đà Lạt kèm thông báo. Trình duyệt không hỗ trợ Permissions API chỉ kiểm được quyền khi xin vị trí.
+- **W11**. Creative giữ giờ 00:00–23:59, mưa và gió 0–20 m/s trong bộ nhớ. Không fetch. Chỉ lần chơi active tiếp theo mới áp dụng dữ liệu cho farm. Không dùng chế độ này để bật bản nháp trang trí.
+- **W12**. [WeatherService](../src/core/weather.ts) khởi động ngoài render. Lấy mẫu khi active, online và đến hạn 15 phút, kiểm lại khi tiếp tục. Hết 8 giây hủy request. Đổi mode hủy request, loại callback vị trí và kết quả parse cũ. Nếu lỗi dùng cache hoặc mô phỏng. Đà Lạt lưu một mẫu chuẩn hóa tại `slow-life.weather.da-lat.v1` nếu có thể. `received` tính lịch refresh. Tuổi trên UI tính từ `current.time` (snapshot `sampledAtMs`), quá 60 phút ghi Stale. Live chỉ sau phản hồi hợp lệ còn hạn trong lượt chọn, Cache khi mở lại, mất mạng hoặc chờ làm mới. Mất mạng không hỗ trợ tải game mới.
+
+[Minh chứng 08B](evidence/08B/README.md) gồm dữ liệu Đà Lạt đã lọc. Chuyển hình 10–30 giây và âm vẫn thuộc 08C–D.
+
 ### Hợp đồng tích hợp toàn phase
 
 06 chỉ truyền normal khi bước và mặc định daylight khi câu. Thử mưa, nóng và đêm trong domain chưa phải đồng bộ trực tuyến. 06B bàn giao vùng mái, 07 bàn giao trạng thái cửa, đèn và lửa. [W01–W13](INTERACTION_MATRIX.md) quy định phản hồi.

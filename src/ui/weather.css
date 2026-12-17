@@ -1,0 +1,28 @@
+.weather-hud {
+  position:absolute; top:calc(100% + 12px); left:0; width:max-content;
+  max-width:min(92vw,385px); border-radius:12px; padding:6px 12px;
+  background:#16352eed; font:14px/20px "Segoe UI",sans-serif; font-variant-numeric:tabular-nums;
+}
+.weather-hud a { color:#ffdf9d; pointer-events:auto }
+.weather a { color:inherit; text-underline-offset:3px }
+.weather h2 { margin-bottom:16px }
+.weather p { font-size:14px; line-height:1.45; text-align:left }
+.forecast {
+  color:#fff9e8; background:#244b40; padding:14px 8px; border-radius:16px;
+  font-size:14px; line-height:1.55; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.forecast strong { font:normal 28px/1.4 Georgia,serif; color:#ffdfaa }
+.modes { display:flex; gap:8px }
+.weather button { margin-top:10px; min-height:44px; height:auto; padding:8px }
+.weather button[aria-pressed=true] { background:#fae9c0; color:#234333; border:2px solid #406955 }
+.weather button[aria-pressed=true]::before { content:"✓"; margin-right:6px }
+.sky-options { margin-top:12px }
+.sky-options input { margin:0; height:44px; cursor:pointer }
+.weather-entry { margin-top:12px; gap:12px; padding:0 12px; justify-content:space-between }
+.weather-entry span { color:#ffdfaa }
+@media (max-height:500px), (max-width:850px) {
+  .weather-hud { top:calc(100% + 6px); max-width:min(46vw,340px); padding:4px 8px }
+}
+@media (max-width:639px) {
+  .weather-hud { top:126px; max-width:88vw }
+}

@@ -21,6 +21,16 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('08B source, UI, cache and clock keep the weather journeys and regressions', () => {
+  for (const path of ['core/weather.ts','core/meteo.ts','ui/Weather.tsx','ui/weather.css','ui/App.tsx','core/loop.ts']) {
+    const result = plan(['src/'+path], { task:'sub-phase' })
+    assert.equal(result.tier,'T2')
+    checkUnits(result,[...core,'environment','weather'])
+    includes(result,'weather')
+    includes(result,'environment')
+  }
+})
+
 test('08A mock snapshots cover clock, farm, herd, water, persistence and the shared frame', () => {
   for (const path of ['core/environment.ts','core/loop.ts','farm/session.ts','farm/farm.ts',
     'animals/ai.ts','fishing/fishing.ts','world/interaction.ts','render/Lake.tsx','persistence/world.ts']) {
@@ -76,7 +86,8 @@ test('scope adds to the diff, deduplicates and selects downstream journeys', () 
   includes(result, 'cooking')
   includes(result, 'decor')
   includes(result, 'environment')
-  assert.equal(result.browser.length, 11)
+  includes(result, 'weather')
+  assert.equal(result.browser.length, 12)
   assert.deepEqual(result.smoke, [])
   assert.deepEqual(result.projects, ['chromium'])
 })

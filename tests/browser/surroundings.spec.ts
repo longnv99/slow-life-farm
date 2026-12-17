@@ -10,7 +10,7 @@ for (const touch of [false, true]) test.describe(touch ? 'stick' : 'keyboard', (
   test('PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards', async ({ page }) => {
     await trackScene(page)
     await page.addInitScript(() => {
-      history.replaceState(null,'','?pb06=rain')
+      history.replaceState(null,'','?pb06=rain&env=V2')
       const state = Object.assign(window, { sounds: [] as number[] })
       const start = AudioBufferSourceNode.prototype.start
       AudioBufferSourceNode.prototype.start = function (...args) {

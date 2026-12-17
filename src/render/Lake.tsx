@@ -16,7 +16,7 @@ import {
 import { cameraMotion, preview } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
-import { EnvironmentClock, mockEnvironment } from '../core/environment'
+import type { EnvironmentSnapshot } from '../core/environment'
 import { homePose, move, stop } from '../core/preview'
 import type { Input } from '../input/input'
 import { land, player } from '../world/layout'
@@ -44,6 +44,7 @@ import type { FarmSession } from '../farm/session'
 import type { FarmAudio } from '../audio/farm'
 
 type Props = CameraOptions & {
+  environment: { read(): EnvironmentSnapshot }
   session: FarmSession
   sound: FarmAudio
   input: Input
@@ -121,8 +122,7 @@ function View(props: Props) {
   useEffect(() => () => dispose(cabin.group), [cabin])
   const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())
-  const environment = useMemo(() =>
-    new EnvironmentClock(mockEnvironment(new URLSearchParams(location.search).get('env'))), [])
+  const environment = props.environment
   const previous = useRef(homePose())
   const pose = useRef(homePose())
   const motion = useMemo(() => new EyeMotion(), [])

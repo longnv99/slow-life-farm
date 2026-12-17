@@ -1,0 +1,95 @@
+import type { WeatherService } from '../core/weather'
+import { policy } from '../core/meteo'
+import type { EnvironmentSnapshot } from '../core/environment'
+import './weather.css'
+
+function time(minute: number) {
+  return [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2, '0')).join(':')
+}
+
+const labels = { 'da-lat': 'Đà Lạt', local: 'Địa phương', creative: 'Creative' }
+const sources = { simulation: 'Mô phỏng', live: 'Live', cache: 'Cache', stale: 'Stale' }
+
+function source(s: EnvironmentSnapshot) {
+  if (s.source === 'simulation') return sources.simulation
+  const age = Math.max(0, Math.floor((Date.now() - s.sampledAtMs) / 60000))
+  return sources[s.source] + ' · ' + (age < 1440 ? age + ' phút' : Math.floor(age / 1440) + ' ngày')
+}
+
+function Credit() {
+  return <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+}
+
+export function WeatherHud({ service }: { service: WeatherService }) {
+  const s = service.read()
+  return <div className="weather-hud">
+    {time(s.localMinute)} · {labels[s.mode]} · {source(s)}
+    {s.source !== 'simulation' && <> · <Credit /></>}
+    {service.notice && <> · {service.notice}</>}
+  </div>
+}
+
+export function WeatherPanel({ service, back, play }: {
+  service: WeatherService, back: () => void, play: () => void
+}) {
+  const s = service.read()
+  const creative = service.mode === 'creative'
+  const local = service.mode === 'local'
+  const edit = service.creative
+  const access = service.access
+  const date = s.timezone && new Intl.DateTimeFormat('vi-VN', {
+    timeZone: s.timezone, day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(s.sampledAtMs)
+  return <section className="weather">
+    <h2 id="pause-heading">Thời tiết & giờ</h2>
+    <div className="forecast" aria-live="polite">
+      <div>{labels[s.mode]} · {source(s)}</div>
+      <strong>{time(s.localMinute)} · {s.rain ? 'Mưa' : s.fog ? 'Sương' : s.hot ? 'Nóng' : 'Khô'}</strong>
+      <div>{s.temperature !== undefined && s.temperature + ' °C · '}Gió {+s.windMps.toFixed(1)} m/s</div>
+      {s.rise !== undefined && s.set !== undefined &&
+        <div>Bình minh {time(s.rise)} · Hoàng hôn {time(s.set)}</div>}
+      {s.timezone && <div>{s.timezone}</div>}
+      {s.source !== 'simulation' && <div>Mẫu lúc {date} · <Credit /></div>}
+      {service.notice && <div>{service.notice}</div>}
+      {service.busy ? <div>Đang đồng bộ…</div> :
+        access === 'asking' ? <div>Đang chờ quyền vị trí…</div> :
+        !creative && s.source !== 'live' && !service.notice && <div>Đồng bộ khi chơi nếu đến hạn.</div>}
+      {access === 'denied' && <div>Quyền vị trí bị từ chối. Đã chọn Đà Lạt.</div>}
+      {access === 'unavailable' && <div>Không định vị được. Đã chọn Đà Lạt.</div>}
+      {access === 'allowed' && <div>Đã cấp quyền cho vùng này.</div>}
+    </div>
+    <div className="modes">
+      <button aria-pressed={service.mode === 'da-lat'} onClick={() => {
+        if (service.mode !== 'da-lat') service.useHome()
+      }}>Đà Lạt</button>
+      <button aria-pressed={creative} onClick={() => service.edit()}>Creative</button>
+    </div>
+    {creative && <div className="sky-options">
+      <label>Giờ trời · {time(edit.minute)}
+        <input type="range" min={0} max={1439} value={edit.minute} aria-valuetext={time(edit.minute)}
+          onChange={e => service.edit({ minute: e.target.valueAsNumber })} />
+      </label>
+      <label>Gió · {edit.windMps} m/s
+        <input type="range" min={0} max={policy.maxWind} step={0.5} value={edit.windMps}
+          onChange={e => service.edit({ windMps: e.target.valueAsNumber })} />
+      </label>
+      <button aria-pressed={edit.rain} onClick={() => service.edit({ rain: !edit.rain })}>
+        Mưa {edit.rain ? 'bật' : 'tắt'}
+      </button>
+      <p>Giờ trời đứng yên. Cây và đàn vẫn theo thời gian canh tác khi chơi.</p>
+    </div>}
+    <p id="location-info">Khi bạn chọn địa phương, game xin quyền vị trí và gửi tọa độ làm tròn đến 0,1° cho Open-Meteo.
+      Game chỉ giữ vùng trong phiên. Nhà cung cấp có thể lưu nhật ký 90 ngày. <a
+        href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer">Quyền riêng tư</a></p>
+    <button aria-pressed={local} aria-describedby="location-info" onClick={() => service.local()}>
+      {local ? 'Địa phương' : 'Dùng vị trí của tôi'}
+    </button>
+    <p>Dữ liệu từ <Credit /> · <a href="https://creativecommons.org/licenses/by/4.0/"
+      target="_blank" rel="noreferrer">CC BY 4.0</a>, quy đổi thành thời tiết trong game.</p>
+    <div className="modes">
+      <button onClick={back}>Quay lại</button>
+      <button onClick={play}>Tiếp tục</button>
+    </div>
+  </section>
+}

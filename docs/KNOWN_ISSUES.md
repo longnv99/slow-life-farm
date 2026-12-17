@@ -1,5 +1,10 @@
 # Known issues
 
+## 08B · 17/12/2026
+
+- **E08B-01 · UNVERIFIED trên thiết bị đích.** [ENV-07](evidence/08B/README.md) đã gọi Đà Lạt thật. Local chỉ thử bằng tọa độ tổng hợp và quyền giả lập. Kiểm lại Android/iOS thật, từ chối, thu hồi khi đang dùng, tab bị hệ điều hành ngắt, quay lại sau chuyển mạng, cuộn ngang/dọc, focus và thao tác chạm. Nếu thiếu Permissions API, không theo dõi được thu hồi giữa hai lần chọn. Không dùng vị trí cá nhân làm bằng chứng. Giữ E08A-01/02 và toàn bộ nghĩa vụ cũ.
+- **E08B-02 · P2 review-open.** [Đối chiếu hiên](evidence/08B/README.md) có đủ 3 × 60 giây mỗi bản, runner không ghép được vì đổi helper để khóa mẫu. Chưa xác minh tải mạng dài hạn và chi phí cập nhật theo mưa. Kiểm tích hợp 08 tại kính, bến và 16 con, đếm request, listener, kiểm máy đích, stress và soak. Không suy từ hiên sang vườn hoặc đóng PB04-02.
+
 ## 08A · 17/12/2026
 
 - **E08A-01 · UNVERIFIED.** [Kiểm 08A](evidence/08A/README.md) dùng mẫu cố định và đồng hồ giả. Kiểm thêm trên Android/iOS thật khi ẩn, hệ điều hành ngắt phiên, mở lại sau ghi và chuyển mạng. ENV-07 chưa có live. V1–V6 chỉ khóa dữ liệu môi trường, hình/âm theo giờ và thử mưa đầy tải chờ 08B–D. Giữ mọi issue và nghiệm thu cũ.

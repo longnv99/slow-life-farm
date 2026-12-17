@@ -1,0 +1,72 @@
+{
+  "channel": "msedge",
+  "version": "159.0.4402.55",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "touch": true,
+  "errors": [],
+  "requests": 1,
+  "states": [
+    "12:38 · Đà Lạt · Live · 8 phút · Open-Meteo",
+    "Đà Lạt · Live · 8 phút\n12:38 · Khô\n24.1 °C · Gió 4.1 m/s\nBình minh 05:59 · Hoàng hôn 17:24\nAsia/Ho_Chi_Minh\nMẫu lúc 12:30 17/12/2026 · Open-Meteo",
+    "03:08 · Creative · Mô phỏng",
+    "Creative · Mô phỏng\n03:08 · Mưa\nGió 2 m/s",
+    "12:38 · Đà Lạt · Cache · 8 phút · Open-Meteo · Ngoại tuyến"
+  ],
+  "latencyMs": [
+    30.100000381469727,
+    27.80000114440918
+  ],
+  "status": 200,
+  "weather": {
+    "current": {
+      "time": 1797485400,
+      "interval": 900,
+      "temperature_2m": 24.1,
+      "relative_humidity_2m": 56,
+      "apparent_temperature": 24.9,
+      "precipitation": 0,
+      "rain": 0,
+      "weather_code": 3,
+      "cloud_cover": 98,
+      "wind_speed_10m": 4.1,
+      "wind_direction_10m": 90,
+      "is_day": 1
+    },
+    "current_units": {
+      "time": "unixtime",
+      "interval": "seconds",
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%",
+      "apparent_temperature": "°C",
+      "precipitation": "mm",
+      "rain": "mm",
+      "weather_code": "wmo code",
+      "cloud_cover": "%",
+      "wind_speed_10m": "m/s",
+      "wind_direction_10m": "°",
+      "is_day": ""
+    },
+    "timezone": "Asia/Ho_Chi_Minh",
+    "daily": {
+      "time": [
+        1797440400
+      ],
+      "sunrise": [
+        1797461943
+      ],
+      "sunset": [
+        1797503096
+      ]
+    },
+    "daily_units": {
+      "time": "unixtime",
+      "sunrise": "unixtime",
+      "sunset": "unixtime"
+    },
+    "utc_offset_seconds": 25200
+  },
+  "ms": 9988
+}

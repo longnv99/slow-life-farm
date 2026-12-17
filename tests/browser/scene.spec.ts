@@ -5,7 +5,7 @@ async function openLake(page: Page) {
   const errors: string[] = []
   page.on('pageerror', err => errors.push(err.message))
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.location().url + " " + msg.text()) })
-  await page.goto('/')
+  await page.goto('/?env=V2')
   await expect(page.locator('canvas')).toBeVisible({timeout: 15000})
   await page.waitForFunction(() => {
     const canvas = document.querySelector('canvas')!
