@@ -98,6 +98,8 @@ describe('walking from the porch', () => {
       const [x, z] = path[0]!
       expect(walkable(x, z)).toBe(true)
       follow({ x, z }, path)
+      const [endX,endZ] = path.at(-1)!
+      follow({ x: endX, z: endZ }, [...path].reverse())
     }
   })
   it('allows a full circuit of the shoreline in both directions', () => {

@@ -1,7 +1,8 @@
-import { bank, bodies, generator, lakeside, paths, trail } from '../world/layout'
+import { bank, bodies, buildings, generator, lakeside, paths, trail } from '../world/layout'
+import { pond } from '../world/ground'
 
-// The same selection removes only these stones from the old instance batch.
-export const nearPier = (x: number, z: number) => Math.abs(x) < 8 && z > -18 && z < -7
+// Retain the prototype's random sequence for the rocks nearest the pier.
+const nearPier = (x: number, z: number) => Math.abs(x) < 8 && z > -18 && z < -7
 
 type Rock = { x: number; z: number; w: number; d: number; h: number; y: number }
 
@@ -35,6 +36,19 @@ export function stones() {
     }
   }
   for (let i = 0; i < 38; i++) scatter(10 + random()*8.5, -2.87 - random()*.4, .072, false)
+  // Preserve the approved pier's seeded geometry. The other coves share
+  // its silhouettes, with sparser clusters tucked into the waterline.
+  for (const {kind,x,z,w,d,h} of bodies) {
+    if (kind === 'stone' && !nearPier(x,z)) rocks.push({x,z,w,d,h,y:0})
+  }
+  for (let i=0;i<88;i++) {
+    const a = .31 + random() * (Math.PI*2 - .62)
+    const offset = random()*.95-.35
+    for (let j=0;j<3;j++) {
+      const [x,z] = lakeside(a+random()*.022, offset+random()*.33)
+      scatter(x,z,j ? .14 : .245,true)
+    }
+  }
   return rocks
 }
 
@@ -80,45 +94,73 @@ export function addStones(rocks: Rock[], positions: number[], uv: number[], surf
   }
 }
 
-// A unique local mask, 16 texels/m. R = packed earth, G = contact light.
-// Stroke the actual layout, including every crossing that touches this tile.
+// One linear mask across the playable field. Keep a margin outside the fence
+// so edge texels on the hills never stretch a path or a tree shadow.
+export const fieldSpan = 160
 export function paintVerge(canvas: HTMLCanvasElement, rocks: Rock[]) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!
-  ctx.scale(16, 16)
-  ctx.translate(9, 19)
+  const half = fieldSpan / 2
+  const scale = canvas.width / fieldSpan
+  ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2)
   ctx.fillStyle = '#00ff00'
-  ctx.fillRect(-9, -19, 32, 24)
+  ctx.fillRect(-half, -half, fieldSpan, fieldSpan)
+
+  // R: compacted soil. Stroke all branches together, widest first, so a
+  // shoulder never paints over the centre of a crossing.
   ctx.lineJoin = ctx.lineCap = 'round'
-  ctx.globalCompositeOperation = 'lighten'
+  ctx.beginPath()
   for (const line of [...paths, trail]) {
-    ctx.beginPath()
-    for (const [x,z] of line) ctx.lineTo(x,z)
-    for (let i = 1; i <= 18; i++) {
-      ctx.lineWidth = 3.34 - i * .14
-      ctx.strokeStyle = `rgb(${i * 14},255,0)`
-      ctx.stroke()
-    }
+    ctx.moveTo(...line[0]!)
+    for (let i = 1; i < line.length; i++) ctx.lineTo(...line[i]!)
   }
+  for (let i = 1; i <= 12; i++) {
+    ctx.lineWidth = 3.34 - i * .21
+    ctx.strokeStyle = `rgb(${i * 21},255,0)`
+    ctx.stroke()
+  }
+  const glass = buildings.find(b => b.id === 'glass')!
+  ctx.fillStyle = '#ffff00'
+  ctx.fillRect(glass.x-glass.w/2, glass.z-glass.d/2, glass.w, glass.d)
+
+  function patch(x: number, z: number, r: number, color: string) {
+    const fade = ctx.createRadialGradient(x,z,0,x,z,r)
+    fade.addColorStop(0,color)
+    fade.addColorStop(1,color+'00')
+    ctx.fillStyle = fade
+    ctx.fillRect(x-r,z-r,2*r,2*r)
+  }
+  // B: loose organic cover. Overlapping pine duff, worn feeding areas
+  // and tilled margins break up the meadow at a different scale than grain.
+  ctx.globalCompositeOperation = 'lighter'
+  for (const b of bodies) {
+    if (b.kind === 'pine') patch(b.x,b.z,b.h*.31,'#0000bc')
+    if (b.kind === 'trough') patch(b.x,b.z,b.w+1.2,'#0000eb')
+    if (b.kind === 'plot') patch(b.x,b.z,b.w,'#000089')
+  }
+  patch(25,7,4.9,'#000096')
+  patch(pond.x,pond.z,pond.rx+1.1,'#0000ce')
+  const random = generator(710)
+  for (let i=0;i<310;i++) {
+    patch(random()*138-69,random()*138-69,1.2+random()*6,'#000040')
+  }
+
+  // G: contact light, independent of the sun shadow and movable objects.
   ctx.globalCompositeOperation = 'multiply'
-  for (const { kind, x, z, w, d } of bodies) {
-    if (x < -9 || x > 23 || z < -19 || z > 5 || kind === 'stone' || kind === 'rope') continue
-    for (let i = 1; i <= 6; i++) {
-      const pad = i * .044
-      ctx.fillStyle = '#ff00ff1f'
+  for (const { kind, x, z, w, d, base } of bodies) {
+    if (kind === 'stone' || kind === 'rope' || base) continue
+    if (kind === 'pine') {
+      patch(x,z,w*2.8,'#ff00ff')
+      continue
+    }
+    for (let i = 1; i <= 4; i++) {
+      const pad = i * .066
+      ctx.fillStyle = '#ff00ff2e'
       ctx.fillRect(x-w/2-pad,z-d/2-pad,w+2*pad,d+2*pad)
     }
   }
-  function contact(x: number, z: number, r: number) {
-    const shade = ctx.createRadialGradient(x,z,0,x,z,r)
-    shade.addColorStop(0,'#ff00ffe0')
-    shade.addColorStop(.5,'#ff00ff79')
-    shade.addColorStop(1,'#ff00ff00')
-    ctx.fillStyle = shade
-    ctx.fillRect(x-r,z-r,2*r,2*r)
-  }
   for (const {x,z,w} of rocks) {
     ctx.globalAlpha = w < .15 ? .43 : .94
-    contact(x,z,w*.72+.025)
+    patch(x,z,w*.72+.025,'#ff00ff')
   }
   ctx.globalAlpha = 1
   for (let i=0;i<4;i++) {
@@ -126,12 +168,12 @@ export function paintVerge(canvas: HTMLCanvasElement, rocks: Rock[]) {
     ctx.fillRect(-1.3,-12.5,2.6,2.02+i*.035)
   }
   for (const s of [-1,1]) {
-    for (let i=0;i<5;i++) contact(s*(2.55+i*.86),-2.44,1.23)
-    for (let i=0;i<4;i++) contact(s*(2.28+i*.84),-7.6,1.16)
+    for (let i=0;i<5;i++) patch(s*(2.55+i*.86),-2.44,1.23,'#ff00ff')
+    for (let i=0;i<4;i++) patch(s*(2.28+i*.84),-7.6,1.16,'#ff00ff')
   }
 }
 
-// Keep the original R bump outside the sample. Fill unused channels with
+// Keep the approved R bump. Fill unused channels with
 // periodic value noise, fine grass fibres and embedded gravel, respectively.
 export function packGrain(canvas: HTMLCanvasElement) {
   const random = generator(317)

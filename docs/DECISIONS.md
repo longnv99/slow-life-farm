@@ -308,3 +308,11 @@ Chủ dự án chấp nhận [hình ảnh mẫu địa hình 09.1A](evidence/09.
 **Development Acceptance** · Đã duyệt hình trong phạm vi D90. Dừng ở mẫu, chờ giao riêng trước khi nhân rộng. Giữ 09.1 mở ở mức PARTIAL, chưa mở 09.2.
 
 **Release Acceptance** · Chưa đạt. Giữ VA-00A, VA-01 PARTIAL, toàn bộ issue, ngưỡng, FAIL và UNVERIFIED. Dùng lại [bằng chứng đã duyệt](evidence/09.1A/README.md) theo D91, không gia hạn kết quả kiểm thử.
+
+### D93 · 09.1B Terrain & Landscape Expansion · 17/12/2026
+
+**Development Acceptance** · Theo D85, chủ dự án giao phần còn lại của [09.1](../phases/09.1-terrain.md) theo mẫu đã duyệt D92. Main sạch tại `9cc1107`, base tích lũy 09.1 là `82705f6`, toàn 09 giữ `aca5bf1`. Phiên `terrain091b-xe`, phase scene,movement. Chỉ mở rộng vật liệu và đá nền, không đổi cây, công trình, gameplay, cao độ, collision, camera hay save. VA-01, WORLD-01–04, P01–09, F01/F06/F13, A01–04, C01–07, W02–04/W06–08, SAVE, FISH và farm clock theo tác động. Kiểm VA00-01, VA00A-01–03, VA01A-01, E08-01, p95 quanh hồ, tải và thao tác đầu. Giữ D91. Dừng trước 09.2 chờ duyệt, không commit, push hoặc deploy.
+
+**Release Acceptance** · Chưa đạt. Giữ VA-00A, 06A–08 PARTIAL, toàn bộ issue, ngưỡng, FAIL và UNVERIFIED. Không suy kết quả máy thật từ Iris Xe hoặc giả lập.
+
+**Kết quả D93 · 18/12/2026** · [09.1B](evidence/09.1B/README.md) đã phủ toàn bản đồ, VA-01 PARTIAL. Hồi quy tích lũy T2 Extended qua sau kiểm lại G05 chuột. P2 còn khựng ở bến, p99 mưa tăng. Giữ VA01A-01, thêm VA01B-01/02. Chờ chủ dự án [duyệt hình](evidence/09.1B/review.html). Chưa đóng 09.1, mở 09.2 hay cấp Release Acceptance.

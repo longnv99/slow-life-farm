@@ -9,79 +9,16 @@ import {
   BufferGeometry,
   Float32BufferAttribute,
   RepeatWrapping,
-  SRGBColorSpace,
 } from 'three'
-import { bodies, generator, paths, trail, land, radius } from '../world/layout'
+import { generator, land, radius } from '../world/layout'
 
 import { paving } from '../world/ground'
 import type { Surroundings } from '../world/surroundings'
-import { addStones, packGrain, paintVerge, stones } from './terrainDetail'
+import { addStones, fieldSpan, packGrain, paintVerge, stones } from './terrainDetail'
 
-function paintGround(canvas: HTMLCanvasElement, grain: HTMLCanvasElement) {
-  const random = generator(613)
-  const size = canvas.width
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!
-  ctx.scale(size / 200, size / 200)
-  ctx.translate(100, 100)
-  ctx.fillStyle = '#818d48'
-  ctx.fillRect(-100, -100, 200, 200)
-  function dab(x: number, z: number, r: number, color: string) {
-    const gradient = ctx.createRadialGradient(x, z, 0, x, z, r)
-    gradient.addColorStop(0, color)
-    gradient.addColorStop(1, color.slice(0, 7) + '00')
-    ctx.fillStyle = gradient
-    ctx.fillRect(x - r, z - r, 2 * r, 2 * r)
-  }
-  for (let i = 0; i < 5400; i++) {
-    dab(
-      random() * 180 - 90,
-      random() * 180 - 90,
-      random() * 4 + 0.3,
-      random() < 0.5 ? '#39593780' : '#c7b34d72',
-    )
-  }
-  ctx.lineCap = ctx.lineJoin = 'round'
-  for (const line of [...paths, trail]) {
-    ctx.beginPath()
-    for (const [x, z] of line) ctx.lineTo(x, z)
-    for (let i = 6; i >= 0; i--) {
-      ctx.lineWidth = 1.48 + i * 0.27
-      ctx.strokeStyle = i ? '#be915942' : '#c89c69'
-      ctx.stroke()
-    }
-    for (let j = 1; j < line.length; j++) {
-      const [a, b] = line[j - 1]!,
-        [x, z] = line[j]!
-      const length = Math.hypot(x - a, z - b)
-      for (let k = 0; k < length * 35; k++) {
-        const t = random(),
-          u = ((random() - 0.5) * 2.9) / length
-        const cx = a + (x - a) * t + (z - b) * u,
-          cz = b + (z - b) * t - (x - a) * u
-        dab(cx, cz, 0.11 + random() * 0.33, random() < 0.48 ? '#89543466' : '#ebc48880')
-      }
-    }
-  }
-  // Set the flagstones flush with the path. They share its grain, light and rain mask.
-  for (const p of paving) {
-    const left = p.x-p.w/2, front = p.z-p.d/2
-    ctx.beginPath()
-    ctx.roundRect(left,front,p.w,p.d,.095)
-    ctx.fillStyle = Math.sin(p.z*7) > 0 ? '#888678' : '#78776b'
-    ctx.fill()
-    ctx.strokeStyle = '#493928'
-    ctx.lineWidth = .057
-    ctx.stroke()
-    ctx.fillStyle = '#f3e3b981'
-    ctx.fillRect(left+.09,front+.03,p.w-.18,.054)
-  }
-  for (const b of bodies) {
-    if (b.kind === 'pine') dab(b.x, b.z, b.h * 0.32, '#352a1fce')
-    else {
-      ctx.fillStyle = '#40261855'
-      ctx.fillRect(b.x - b.w / 2 - 0.06, b.z - b.d / 2 - 0.06, b.w + 0.12, b.d + 0.12)
-    }
-  }
+function paintGrain(grain: HTMLCanvasElement) {
+  // State of the D92 grain sequence after the old colour map was painted.
+  const random = generator(411937905)
   const brush = grain.getContext('2d', { willReadFrequently: true })!
   brush.fillStyle = '#aaaaaa'
   brush.fillRect(0, 0, 512, 512)
@@ -97,18 +34,13 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
   const grain = document.createElement('canvas')
   grain.width = grain.height = 512
   const rocks = stones()
-  const mask = document.createElement('canvas')
-  mask.width = 512
-  mask.height = 384
-  const verge = new CanvasTexture(mask)
   pending.push(() => {
-    paintGround(canvas, grain)
-    paintVerge(mask, rocks)
+    paintGrain(grain)
+    paintVerge(canvas, rocks)
     detail.image.data = packGrain(grain)
     detail.needsUpdate = true
   })
   const map = new CanvasTexture(canvas)
-  map.colorSpace = SRGBColorSpace
   map.anisotropy = 4
   const detail = new DataTexture(null, 512, 512)
   detail.flipY = detail.generateMipmaps = true
@@ -117,7 +49,7 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
   detail.wrapS = detail.wrapT = RepeatWrapping
   detail.repeat.set(48, 48)
   detail.anisotropy = 4
-  const material = new MeshStandardMaterial({ map, roughnessMap: verge, bumpMap: detail, bumpScale: 0.018 })
+  const material = new MeshStandardMaterial({ map, bumpMap: detail, bumpScale: 0.018 })
   const roofs = air.shelter.zones.map(r => new Vector4(r.x,r.z,r.halfX,r.halfZ))
   const moisture = { value: 0 }
   function update() {
@@ -125,15 +57,21 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
     air.shelter.zones.forEach((r,i) => { roofs[i]!.z = air.shelter.active(i) ? r.halfX : -1 })
   }
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.slabs = { value: paving.map(p => new Vector4(p.x,p.z,p.w/2,p.d/2)) }
     shader.uniforms.roofs = { value: roofs }
     shader.uniforms.damp = moisture
-    shader.vertexShader = 'attribute vec3 ground; varying vec2 field; varying vec4 relief;\n' + shader.vertexShader.replace(
+    shader.vertexShader = 'attribute vec3 ground; varying vec2 field; varying float groundUp; varying vec4 relief;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', `#include <begin_vertex>
       field = position.xz;
+      groundUp = normal.y;
       relief = vec4(ground, position.y);`)
+    // The map stores linear weights, not albedo. Do not sample it twice.
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', '')
     shader.fragmentShader = `varying vec2 field;
+      varying float groundUp;
       varying vec4 relief;
       uniform float damp;
+      uniform vec4 slabs[${paving.length}];
       uniform vec4 roofs[${roofs.length}];
     ` + shader.fragmentShader
     shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `
@@ -147,27 +85,25 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
           wet *= smoothstep(.0,.075,max(d.x,d.y));
         }
       }
-      // Feather the two arms of the prototype back into the existing farm.
-      vec2 edge = abs(field-vec2(0.,-9.)) - vec2(5.8,6.4);
-      vec2 yard = abs(field-vec2(9.,-4.)) - vec2(10.,3.25);
-      float area = 1.-smoothstep(.0,2.9,min(max(edge.x,edge.y),max(yard.x,yard.y)));
       float rock = step(.01,relief.y);
-      area = max(area,rock);
       vec4 grain = texture2D(bumpMap,vBumpMapUv);
       vec4 fleck = texture2D(bumpMap,mat2(.8,.6,-.6,.8)*vBumpMapUv*1.79);
       float patchTone = texture2D(bumpMap,field*.091).g;
       float variation = .5*grain.g + .24*fleck.g + .26*patchTone;
-      vec2 mask = texture2D(roughnessMap,(field-vec2(-9.,5.))/vec2(32.,-24.)).rg;
+      vec3 mask = texture2D(map, .5+field*vec2(1.,-1.)/${fieldSpan}.).rgb;
+      float litter = smoothstep(.08,.91,mask.b+.55*(variation-.5));
       float wear = mask.r + .76*(variation-.5) + .24*(grain.b-.5);
       float path = smoothstep(.34,.59,wear);
       float fringe = 1.-smoothstep(.02,.36,abs(wear-.47));
       float shore = 1.-smoothstep(.06,1.14,relief.x + 1.35*(variation-.5));
-      float soil = max(path,shore);
+      float slope = 1.-smoothstep(.65,.97,groundUp);
+      float soil = max(path,max(shore,slope*.65));
       float grit = mix(grain.a,fleck.a,.39) - .5;
       float chip = smoothstep(.035,.22,grit);
       float fibre = mix(grain.b,fleck.b,.26)-.5;
       float heightNoise = .53*(grain.r-.67) + .31*(fleck.r-.67);
       vec3 turf = mix(vec3(.052,.10,.033),vec3(.245,.286,.072),smoothstep(.21,.74,variation));
+      turf = mix(turf,vec3(.149,.088,.036),litter*.78);
       turf *= 1.+1.75*fibre;
       vec3 earth = mix(vec3(.206,.084,.041),vec3(.508,.304,.154),smoothstep(.26,.73,variation+.11*wear));
       earth = mix(earth,vec3(.208,.145,.096),shore*.82);
@@ -176,25 +112,39 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
       vec3 mineral = mix(vec3(.106,.088,.078),vec3(.396,.346,.261),smoothstep(.12,.82,grain.g));
       surface = mix(surface,mineral,chip*gravel);
       float straw = smoothstep(.74,.93,grain.b)*(.12+.57*fringe+.26*(1.-path));
-      surface = mix(surface,vec3(.55,.32,.102),straw);
+      surface = mix(surface,vec3(.55,.32,.102),straw*(1.+.56*litter));
       surface *= 1.+min(0.,grit)*gravel*2.6;
+      // The joints between the five paving stones are smaller than one
+      // field texel. Resolve them against the actual footprints in metres.
+      float slab = 0.;
+      if (abs(field.x-slabs[0].x)<1. && abs(field.y-slabs[2].y)<1.5) {
+        float dist = 1.;
+        for (int i=0; i<${paving.length}; i++) {
+          vec2 q = abs(field-slabs[i].xy)-slabs[i].zw+.068;
+          dist = min(dist,length(max(q,0.))+min(max(q.x,q.y),0.)-.068);
+        }
+        slab = 1.-smoothstep(-.009,.008,dist);
+        surface *= .54+.46*smoothstep(.0,.04,abs(dist));
+        surface = mix(surface,mineral*(.72+.21*patchTone),
+          slab*(.58+.42*smoothstep(.0,.028,-dist)));
+      }
       // Rock foot occlusion and mottled lichens. The logical bank stays fixed.
       float moss = smoothstep(.51,.72,grain.g+.26*(patchTone-.5))*(1.-smoothstep(.14,.76,relief.z));
       vec3 stone = mix(mineral*relief.y, turf*.66,moss)*(.33+.67*smoothstep(-.14,.53,relief.z));
       surface = mix(surface*mask.g,stone,rock);
       surface *= .80+.34*patchTone+1.24*heightNoise;
-      diffuseColor.rgb = mix(diffuseColor.rgb*grain.r*1.48,surface,area);
+      diffuseColor.rgb = surface;
       float waterline = 1.-smoothstep(-.39,.09,relief.w+.19*relief.x+.21*(variation-.5));
-      wet = max(wet,area*waterline);
-      diffuseColor.rgb *= 1.-wet*(.31+area*(.14+.22*(.5-variation)));
-      roughnessFactor -= .47*wet + area*(.055*soil+.105*rock+.19*grit);
-      float reliefHeight = area*(.24*heightNoise+.15*variation+
-        (1.-rock)*(.35*gravel*grit+.14*fibre*(1.-soil)));
+      wet = max(wet,waterline);
+      diffuseColor.rgb *= 1.-wet*(.45+.22*(.5-variation));
+      roughnessFactor -= .47*wet + .055*soil+.105*(rock+slab)+.19*grit;
+      float reliefHeight = .24*heightNoise+.15*variation+.08*slab+
+        (1.-rock)*(.35*gravel*grit+.14*fibre*(1.-soil));
     `)
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <normal_fragment_maps>',
-      `vec2 slope = dHdxy_fwd()+vec2(dFdx(reliefHeight),dFdy(reliefHeight));
-       normal = perturbNormalArb(-vViewPosition, normal, slope, faceDirection);`,
+      `vec2 gradient = dHdxy_fwd()+vec2(dFdx(reliefHeight),dFdy(reliefHeight));
+       normal = perturbNormalArb(-vViewPosition, normal, gradient, faceDirection);`,
     )
   }
   // Concentric strips keep vertices on the irregular bank without tessellating flat fields.

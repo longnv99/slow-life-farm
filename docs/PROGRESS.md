@@ -20,15 +20,22 @@
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D90](DECISIONS.md) chỉ tới mẫu 09.1A. |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D93](DECISIONS.md) tới 09.1B, chờ duyệt trước 09.2. |
 | [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | DONE | [VA-00](evidence/09.0/README.md) PASS sau khi chủ dự án duyệt [sáu góc](evidence/09.0/review.html) và ba hướng mẫu tại `b5c195a` theo D88. |
-| [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Ngoại lệ D90 chỉ cho mẫu. |
+| [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Ngoại lệ D90 và D93 giới hạn ở 09.1. |
 | [09.1A · Terrain Visual Prototype](../phases/09.1-terrain.md) | PARTIAL | 17/12/2026 · [VA-01 một phần](evidence/09.1A/README.md) · [So ảnh](evidence/09.1A/review.html) · [Số đo](evidence/09.1A/cost.json). [D92](DECISIONS.md) đã duyệt mỹ thuật mẫu. |
+| [09.1B · Terrain & Landscape Expansion](../phases/09.1-terrain.md) | PARTIAL | 18/12/2026 · [VA-01](evidence/09.1B/README.md) · [Duyệt hình](evidence/09.1B/review.html) · [Hiệu năng](evidence/09.1B/cost.json). Dừng trước 09.2. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 09.1B · 18/12/2026 · VA-01 PARTIAL
+
+- [D93](DECISIONS.md) · 9cc1107 → Lake-FlWyyV08. Toàn địa hình dùng chung hai texture, gộp đá vào nền, giữ gameplay, save và cao độ. [Sáu cặp đối chiếu](evidence/09.1B/review.html), tám WebP mới và bốn nguồn cũ. D91 đã có trong quy định chung.
+- [Phiên terrain091b-xe](evidence/09.1B/README.md) · test:changed T2 Extended/P2 trên toàn 09.1 từ 82705f6. 242 unit, 81 Chromium qua sau khi kiểm riêng G05 chuột, dùng lại 80 ca browser. Giữ lỗi lần đầu. WORLD-01–04 qua trong phạm vi tự động. p95 vòng hồ 16,8 ms cả hai bản. Còn khựng gần bến và p99 mưa tăng, theo dõi VA01A-01 và VA01B-01/02.
+- **Development Acceptance** · Triển khai đủ vùng theo D93. VA-01 PARTIAL, dừng trước 09.2 chờ chủ dự án duyệt. **Release Acceptance** · Chưa đạt. Giữ VA-00A, 06A–08 PARTIAL, PA02-01 FAIL và mọi issue cũ. Máy Android/iOS, High trên máy đích, playtest, stress, soak, VRAM và phân bổ chi phí CPU/GPU đầy đủ còn UNVERIFIED.
 
 ## 09.1A · 17/12/2026 · VA-01 PARTIAL
 

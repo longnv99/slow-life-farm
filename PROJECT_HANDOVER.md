@@ -1,7 +1,13 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 17/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 18/12/2026
 
-**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. D90 chỉ cho 09.1A, dừng ở mẫu.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. D93 cho phép 09.1B, dừng trước 09.2.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+
+### 09.1B · Chờ duyệt địa hình · 18/12/2026
+
+- Theo [D93](docs/DECISIONS.md), từ 9cc1107 đến Lake-FlWyyV08, áp dụng chất liệu D92 trên toàn bản đồ. [Kéo so sánh](docs/evidence/09.1B/review.html) ưu tiên bờ đông, V3 và V5, giữ V1/V2/V4. [Chi phí, VA-01 và lệnh](docs/evidence/09.1B/README.md). Hai sampler thay ba, thêm 408.000 B buffer ở V2. Không đổi thế giới hoặc save.
+- 242 unit và 81 Chromium qua theo T2 Extended tích lũy. G05 chuột trượt một lần rồi qua khi kiểm riêng và ở lượt nghiệm thu. P2 vòng hồ p95 16,8 ms, vẫn có khung trên 100 ms ở bến. p99 mưa tăng. Giữ [VA01B-01/02](docs/KNOWN_ISSUES.md), VA01A-01, E08-01 và VA00A-01–03. Đối chiếu trên đúng build và cùng điều kiện trước tăng tải.
+- **Development Acceptance** · Triển khai đủ vùng theo D93. VA-01 PARTIAL, dừng trước 09.2 chờ chủ dự án duyệt. **Release Acceptance** · Chưa đạt. Giữ VA-00A, 06A–08 PARTIAL, PA02-01 FAIL và mọi issue cũ. Máy Android/iOS, High trên máy đích, playtest, stress, soak, VRAM và phân bổ chi phí CPU/GPU đầy đủ còn UNVERIFIED.
 
 ### 09.1A · Đã duyệt mỹ thuật mẫu · 17/12/2026
 

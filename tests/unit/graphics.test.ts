@@ -12,24 +12,41 @@ import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
 import { Batch } from '../../src/render/batch'
 import { breeze } from '../../src/render/breeze'
-import { addStones, nearPier, stones } from '../../src/render/terrainDetail'
-import { bodies } from '../../src/world/layout'
+import { addStones, fieldSpan, stones } from '../../src/render/terrainDetail'
+import { bank, bodies, land, paths, trail } from '../../src/world/layout'
 
 // Only exclude the sign canvases and buildings. Use real crop buffers.
 vi.mock('../../src/render/structures', () => ({
   extensions: () => ({ parts: [], barns: [], entry: new Group(), valve: new Group() }),
 }))
 
-describe('VA-01 terrain prototype', () => {
+describe('VA-01 terrain', () => {
   it('preserves the shoreline proxies and keeps decorative gravel out of the dock', () => {
     const rocks = stones()
     expect(stones()).toEqual(rocks)
-    const proxies = bodies.filter(b => b.kind === 'stone' && nearPier(b.x, b.z))
+    const proxies = bodies.filter(b => b.kind === 'stone')
     expect(proxies.length).toBeGreaterThan(0)
     for (const {x,z,w,d,h} of proxies) {
       expect(rocks.filter(r => r.x === x && r.z === z)).toEqual([{x,z,w,d,h,y:0}])
     }
     expect(rocks.every(r => r.z + r.w < -19 || r.z - r.w > -10.5 || Math.abs(r.x) - r.w*.65 > 1.32)).toBe(true)
+  })
+
+  it('covers all paths and keeps the decorative stones below the trail and away from the casting corridor', () => {
+    for (const [x,z] of [...paths.flat(), ...trail]) {
+      expect(Math.max(Math.abs(x),Math.abs(z))+2).toBeLessThan(fieldSpan/2)
+    }
+    const rocks = stones()
+    const coast = rocks.filter(r => bank(r.x,r.z)<3)
+    for (const {x,z,w,y} of coast) {
+      expect(y).toBe(Math.min(0,bank(x,z)))
+      expect(bank(x,z)+w*.65).toBeLessThan(land.trail-1)
+      expect(Math.abs(x)>w*.65 || z>-21 || z<-43).toBe(true)
+    }
+    for (const side of [-1,1]) {
+      expect(coast.some(r => side*r.x>20 && r.w<.25)).toBe(true)
+      expect(coast.some(r => side*(r.z-land.lakeZ)>20 && r.w<.25)).toBe(true)
+    }
   })
 
   it('appends finite aligned attributes and indexes only the new stone vertices', () => {

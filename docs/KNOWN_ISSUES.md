@@ -1,5 +1,11 @@
 # Known issues
 
+## 09.1B · [D93](evidence/09.1B/README.md) · 18/12/2026 · Lake-FlWyyV08
+
+- **VA01B-01 · OPEN** · P01/P03/P08, Iris Xe Medium. [P2 vòng hồ](evidence/09.1B/cost.json) xuất hiện khung trên 100 ms ở giây 38,5 gần đầu bến trong 3/3 lượt cả hai bản. Đỉnh 266,5 → 183,4 ms. Trace riêng trùng GPU flush. Renderer cần tách driver, gương và tải theo hướng nhìn ở 11.0/11.2 hoặc trước khi tăng tải khu bến.
+- **VA01B-02 · OPEN** · G05 chuột khi ném xa. [Chi tiết lần trượt](evidence/09.1B/README.md). Sau vòng điều khiển 60 s không thấy Giữ cá, HUD đã Idle. Có thể cần hơn 60 s trong mô phỏng 25 m. Chưa biết loài hoặc nguyên nhân ca đầu. Kiểm riêng và D sau qua. QA ghi độ dài ném, trạng thái, khoảng cách và tension trước khi dừng, tách chờ ảnh và thời gian kéo. Giữ ngưỡng và luật.
+- **VA01A-01 / E08-01 / VA00-01 / VA00A-01–03 · OPEN** · Đi mưa vẫn 9 khung trên 100 ms trong ba lượt, p99 từ 16,8 lên 33,3 ms. Bến V5 có khung 149,9 ms khi giật. V2 nhận cần ở tick ghi, còn biến động HUD lạnh +5,02% và lệnh đầu đến 403,2 ms. Đối chiếu lại lượt đi về khi tải ổn định, lần dùng đầu và các máy còn thiếu ở 11. Không đổi kết luận lịch sử.
+
 ## 09.1A · [D90](evidence/09.1A/README.md) · 17/12/2026 · Lake-Celrr1oB
 
 - **VA01A-01 · OPEN** · Iris Xe Medium, P01/P03/P08/W02/W07. [Hai vòng V5](evidence/09.1A/cost.json), từ hiên W tới bến rồi S về ngã rẽ. Khung >100 ms ở giây 1,1 / 13 / 45 trong 3/3 lượt cả hai bản. Đỉnh 183,4 → 200,1 ms. Trace lượt đầu trùng GPU flush. Chưa xác định tác nhân. Chủ nhiệm renderer kiểm lúc rời mái, qua mốc z −10 và quay về trước khi tăng tải. Tách riêng E08-01 khi giật cá, đo lại tại 11.0/11.2.

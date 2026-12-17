@@ -1,5 +1,12 @@
 # Asset manifest
 
+## 09.1B · Bề mặt toàn bản đồ · Lake-FlWyyV08
+
+Theo [D93](DECISIONS.md), dự án sở hữu mã tạo địa hình và [ảnh chụp production](evidence/09.1B/images.json). Dùng lại quyền, seed, đơn vị mét và quy ước XZ của mẫu D92. Không nhập tài nguyên ngoài, thêm thư viện, tải mạng hoặc đổi save. Không kèm ảnh duyệt trong dist.
+
+- [Vật liệu](../src/render/terrain.ts) · Một MeshStandardMaterial, hai sampler tuyến tính có mip và anisotropy 4. Canvas RGBA8 1024² Low/Medium, 2048² High thay bản màu và mask riêng cũ. [Vân RGBA8](../src/render/terrainDetail.ts) 512² lặp. Ước tính kể cả mip 6,67 / 6,67 / 22,67 MiB, giảm 1 MiB mỗi mức. Tạo ở bước pending, giải phóng theo disposeScene.
+- Đá và sỏi chung buffer nền, không thêm draw riêng. Giữ tâm và kích thước 136 proxy đá hồ. Không LOD riêng. So V2 tăng 408.000 B buffer quan sát, tăng 7.984 tam giác main. Góc quay ra hồ giảm số tam giác nhờ batch đá còn lại trong khu nhà và luống có bounds nhỏ hơn. [Bản đồ bề mặt và giới hạn](evidence/09.1B/README.md).
+
 ## 09.1A · Vật liệu thử theo D90
 
 Chủ dự án đã duyệt mỹ thuật [mẫu Lake-Celrr1oB](evidence/09.1A/review.html) theo [D92](DECISIONS.md).

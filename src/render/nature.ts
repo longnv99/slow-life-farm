@@ -1,6 +1,5 @@
 import { bank, bodies, generator, paths, type Body } from '../world/layout'
 import type { Batch } from './batch'
-import { nearPier } from './terrainDetail'
 
 function hydrangea(b: Batch, x: number, z: number, size: number, base = 0) {
   b.put('bush', '#35582a', x, base + 0.26 * size, z, size, 0.78 * size, size)
@@ -157,12 +156,12 @@ function lawn(b: Batch, low: boolean) {
 }
 
 export function nature(b: Batch, low: boolean) {
-  for (const { kind, x, z, w, h, d } of bodies) {
+  for (const { kind, x, z, h } of bodies) {
     if (kind === 'pine') pine(b, x, z, h, Math.abs(x) < 38 && z > -24)
     if (kind === 'stone') {
-      // Consume the original pair even when terrain now owns the mesh.
-      const yaw = b.random(), tint = .64 + b.random() * .75
-      if (!nearPier(x,z)) b.put('rock', '#78735f', x, h * .29, z, w, h * 1.3, d, .1, yaw, .13, tint)
+      // Keep the original sequence for scenery after the last shoreline rock.
+      b.random()
+      b.random()
     }
   }
   for (let i = 0; i < 200; i++) {

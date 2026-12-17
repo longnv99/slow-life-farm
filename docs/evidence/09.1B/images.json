@@ -1,0 +1,4940 @@
+{
+  "meta": {
+    "os": "Windows",
+    "driver": "30.0.101.3111",
+    "hz": 59,
+    "seed": 900,
+    "sky": 808,
+    "steady": true,
+    "before": {
+      "commit": "9cc11075a203dbfba15f88d6472a1766a56c85f0",
+      "build": {
+        "index.html": [
+          550,
+          "72a59cdefcc4e82baca9c59e68db20931d7b0bb6c4737551ba08d483f583b661"
+        ],
+        "lake.svg": [
+          318,
+          "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+        ],
+        "assets/index-CxM6_LLg.js": [
+          388599,
+          "c18ab087d1875179dec78b54051b46e95ca237d246ac740e8e97f0219899e814"
+        ],
+        "assets/index-DNdEDyKz.css": [
+          23915,
+          "50c4fac0c0eaf95d21a19a81a90f00c13a1a707a9c7e007dd19ffdcda9c42457"
+        ],
+        "assets/Lake-Celrr1oB.js": [
+          1102472,
+          "c0d41a84eee7e679fedee236d2003b306caf2346b2196e1314e9485f3f06e5e7"
+        ]
+      },
+      "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+      "args": [
+        "--enable-gpu",
+        "--enable-unsafe-swiftshader"
+      ],
+      "chromium": "160.0.8195.19"
+    },
+    "after": {
+      "commit": "9cc11075a203dbfba15f88d6472a1766a56c85f0",
+      "build": {
+        "index.html": [
+          550,
+          "f15c1483603a4013e646b70d4f6f127de527d25f7274ca1bcd96f2f1dfca20f7"
+        ],
+        "lake.svg": [
+          318,
+          "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+        ],
+        "assets/index-c72tHpvn.js": [
+          388599,
+          "ae1925722f8e186e15e9c1dbbaed90fdf72ae54677eb8a4bba7783f1e77b6011"
+        ],
+        "assets/index-DNdEDyKz.css": [
+          23915,
+          "50c4fac0c0eaf95d21a19a81a90f00c13a1a707a9c7e007dd19ffdcda9c42457"
+        ],
+        "assets/Lake-FlWyyV08.js": [
+          1102532,
+          "3a3cd8d527a19d801f8290e6f82960991a82df6f645ae8c131bed31d3133375c"
+        ]
+      },
+      "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+      "args": [
+        "--enable-gpu",
+        "--enable-unsafe-swiftshader"
+      ],
+      "chromium": "160.0.8195.19"
+    }
+  },
+  "photos": [
+    {
+      "key": "V1-sun-shore",
+      "preset": "medium",
+      "side": "before",
+      "file": "shore-before.webp",
+      "sha256": "0a8f18cf4a5c90c763f0e1c244c56cd4906725b0179177bb5315b9706daca9ad",
+      "captureSha256": "aefe7c290304e3d4de0d00bf1b29c2681b690326ca8cc02c93d7759781413b4f",
+      "bytes": 840474,
+      "lossless": true,
+      "hud": false,
+      "state": {
+        "eye": {
+          "x": 20.625914309051502,
+          "y": 2.1300001080319464,
+          "z": -20.64843505733502,
+          "yaw": 0.2399999823919677,
+          "pitch": -0.5700000345032776,
+          "roll": 3.922862051339376e-9,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          0.9713379740715027,
+          -0.1282719522714615,
+          0.20012205839157104,
+          0,
+          -1.3877787807814457e-17,
+          0.8419009447097778,
+          0.5396320223808289,
+          0,
+          -0.2377026081085205,
+          -0.5241650938987732,
+          0.8177703619003296,
+          0,
+          -24.942920684814453,
+          -9.970711708068848,
+          11.608561515808105,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 1063,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 59.916666661,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 17,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 9.916666661,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 17,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 24.00252204827555,
+          "z": 6.1828694497472725,
+          "mode": "food",
+          "elapsed": 1.6999999999999988,
+          "dip": 0.00018574865095288633,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "light": {
+          "day": 1,
+          "elevation": 0.8951632913550623,
+          "west": -0.4457383557765383,
+          "lamps": 0,
+          "mist": 0,
+          "cloud": 0.2,
+          "windX": 0.3779644730092272,
+          "windZ": -6.943094730932494e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "2a2f2ec7d479df342fae0cba79721c72d9884008ce1f82d6199828c6150b716d",
+      "memory": {
+        "buffers": 346,
+        "bytes": 8242994,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            35907
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            512,
+            384,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V1-sun-shore",
+      "preset": "medium",
+      "side": "after",
+      "file": "shore-after.webp",
+      "sha256": "08e70a9d96787b6c9e44d2cb7a04857825c6672888d04a998823ca676394117b",
+      "captureSha256": "cf912dfbe6bbd0033bf25b554e9a0446b274e1714e70bdf1d2e207c59b989e3d",
+      "bytes": 1060704,
+      "lossless": true,
+      "hud": false,
+      "state": {
+        "eye": {
+          "x": 20.625914309051502,
+          "y": 2.1300001080319464,
+          "z": -20.64843505733502,
+          "yaw": 0.2399999823919677,
+          "pitch": -0.5700000345032776,
+          "roll": 3.922862051339376e-9,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          0.9713379740715027,
+          -0.1282719522714615,
+          0.20012205839157104,
+          0,
+          -1.3877787807814457e-17,
+          0.8419009447097778,
+          0.5396320223808289,
+          0,
+          -0.2377026081085205,
+          -0.5241650938987732,
+          0.8177703619003296,
+          0,
+          -24.942920684814453,
+          -9.970711708068848,
+          11.608561515808105,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 1063,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 59.916666661,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 17,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 9.916666661,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 17,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 24.00252204827555,
+          "z": 6.1828694497472725,
+          "mode": "food",
+          "elapsed": 1.6999999999999988,
+          "dip": 0.00018574865095288633,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "light": {
+          "day": 1,
+          "elevation": 0.8951632913550623,
+          "west": -0.4457383557765383,
+          "lamps": 0,
+          "mist": 0,
+          "cloud": 0.2,
+          "windX": 0.3779644730092272,
+          "windZ": -6.943094730932494e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "2a2f2ec7d479df342fae0cba79721c72d9884008ce1f82d6199828c6150b716d",
+      "memory": {
+        "buffers": 346,
+        "bytes": 8650994,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            32856
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V3-ref-standard",
+      "preset": "medium",
+      "side": "before",
+      "file": "yard-before.webp",
+      "sha256": "9b6d7422beefebd214606949d1eef47dc60cfa1df28f528b9e5dc0c705a6b50b",
+      "captureSha256": "cae5d83003140b7bb13c559644fb9c52a168b7e65da768e5debc67f5bb173011",
+      "bytes": 1030856,
+      "lossless": true,
+      "hud": true,
+      "state": {
+        "eye": {
+          "x": 23.805832903451492,
+          "y": 2.130000129910832,
+          "z": 5.299999934786989,
+          "yaw": 2.327630805872087,
+          "pitch": -0.5146311305363923,
+          "roll": -9.844116739963207e-9,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          -0.6866235136985779,
+          -0.35784590244293213,
+          0.6328462958335876,
+          0,
+          8.326672684688674e-17,
+          0.8704743385314941,
+          0.49221378564834595,
+          0,
+          -0.7270131707191467,
+          0.33796557784080505,
+          -0.5976881980895996,
+          0,
+          20.198814392089844,
+          4.8734917640686035,
+          -12.946101188659668,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 1565,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781485200000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 480,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 59.766666658,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 26,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 9.766666658,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 26,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 21.262521272035404,
+          "z": 6.202504743048207,
+          "mode": "eat",
+          "elapsed": 1.0666666666666678,
+          "dip": 0.9984522429346901,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781485200000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 480,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "light": {
+          "day": 1,
+          "elevation": 0.5777738314082511,
+          "west": -0.8161969123562217,
+          "lamps": 0,
+          "mist": 0,
+          "cloud": 0.2,
+          "windX": 0.3779644730092272,
+          "windZ": -6.943094730932494e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "6d5631125d4ad441a374e0cbde3c6d4d08c7cf54847ad30de84787c3ec02fc16",
+      "memory": {
+        "buffers": 380,
+        "bytes": 8201254,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            35907
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            512,
+            384,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V3-ref-standard",
+      "preset": "medium",
+      "side": "after",
+      "file": "yard-after.webp",
+      "sha256": "a031c997d6b8467879463e25c53721a48f2d2817ed923fdc29388591dee590c6",
+      "captureSha256": "c27e24edb42025c8fed70bd055fcb3f352f9b74eb4f0f11b8edacc98e443095b",
+      "bytes": 1087858,
+      "lossless": true,
+      "hud": true,
+      "state": {
+        "eye": {
+          "x": 23.805832903451492,
+          "y": 2.130000129910832,
+          "z": 5.299999934786989,
+          "yaw": 2.327630805872087,
+          "pitch": -0.5146311305363923,
+          "roll": -9.844116739963207e-9,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          -0.6866235136985779,
+          -0.35784590244293213,
+          0.6328462958335876,
+          0,
+          8.326672684688674e-17,
+          0.8704743385314941,
+          0.49221378564834595,
+          0,
+          -0.7270131707191467,
+          0.33796557784080505,
+          -0.5976881980895996,
+          0,
+          20.198814392089844,
+          4.8734917640686035,
+          -12.946101188659668,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 1565,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781485200000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 480,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 59.766666658,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 26,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 9.766666658,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 26,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 21.262521272035404,
+          "z": 6.202504743048207,
+          "mode": "eat",
+          "elapsed": 1.0666666666666678,
+          "dip": 0.9984522429346901,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781485200000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 480,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "light": {
+          "day": 1,
+          "elevation": 0.5777738314082511,
+          "west": -0.8161969123562217,
+          "lamps": 0,
+          "mist": 0,
+          "cloud": 0.2,
+          "windX": 0.3779644730092272,
+          "windZ": -6.943094730932494e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "6d5631125d4ad441a374e0cbde3c6d4d08c7cf54847ad30de84787c3ec02fc16",
+      "memory": {
+        "buffers": 380,
+        "bytes": 8609254,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            32856
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V5-ref-standard",
+      "preset": "medium",
+      "side": "before",
+      "file": "../09.0A/medium-V5.png",
+      "sha256": "51ebd07b697ec3971ca2c215bf6289555801ac0d5144393829fa5d2ec9088ec7",
+      "captureSha256": "51ebd07b697ec3971ca2c215bf6289555801ac0d5144393829fa5d2ec9088ec7",
+      "bytes": 1348742,
+      "lossless": true,
+      "hud": true,
+      "state": {
+        "eye": {
+          "x": 14.000833511352537,
+          "y": 2.1300001093163474,
+          "z": 10.820832894292309,
+          "yaw": 3.141592653589793,
+          "pitch": -0.13021144300165366,
+          "roll": 1.737967629016661e-25,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          -1,
+          -1.5901280035633526e-17,
+          1.2142795663574692e-16,
+          0,
+          -3.0814879110195774e-33,
+          0.9915344715118408,
+          0.1298438012599945,
+          0,
+          -1.2246468525851679e-16,
+          0.1298438012599945,
+          -0.9915344715118408,
+          0,
+          14.000833511352539,
+          -3.516986608505249,
+          10.452661514282227,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.09954833984375,
+          -1,
+          0,
+          0,
+          -41.810298919677734,
+          0
+        ],
+        "tick": 846,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781506800000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 840,
+          "light": "day",
+          "rain": true,
+          "hot": false,
+          "fog": false,
+          "windMps": 3,
+          "weather": "rain",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "rain"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 62.066666662,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 14,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 12.066666662,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 14,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 23.413868288446075,
+          "z": 10.882248241035755,
+          "mode": "rest",
+          "elapsed": 4.583333333333322,
+          "dip": 0.35745933355537823,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781506800000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 840,
+          "light": "day",
+          "rain": true,
+          "hot": false,
+          "fog": false,
+          "windMps": 3,
+          "weather": "rain",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "rain"
+          }
+        },
+        "light": {
+          "day": 1,
+          "elevation": 0.8660254037844387,
+          "west": 0.4999999999999998,
+          "lamps": 0,
+          "mist": 0,
+          "cloud": 0.89,
+          "windX": 0.6546536707079771,
+          "windZ": -1.2025792835738842e-16,
+          "rain": 1
+        },
+        "wet": 1
+      },
+      "farm": "92f8eea3eabebc0659ddcbe800194248becf0e6cbb5f256d38a49bc00a4cca14",
+      "memory": {
+        "buffers": 295,
+        "bytes": 5884474,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            35907
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            512,
+            384,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V5-ref-standard",
+      "preset": "medium",
+      "side": "after",
+      "file": "glass-after.webp",
+      "sha256": "c98d3648db23c17c408d8d537f3fdb98762c6bfa2e77db4f675e65c052c7695c",
+      "captureSha256": "bfeb3472f20bb8c33b5c015c079c525550dbdb92e3841a8f53493ede8c766c89",
+      "bytes": 1070798,
+      "lossless": true,
+      "hud": true,
+      "state": {
+        "eye": {
+          "x": 14.000833511352537,
+          "y": 2.1300001093163474,
+          "z": 10.820832894292309,
+          "yaw": 3.141592653589793,
+          "pitch": -0.13021144300165366,
+          "roll": 1.737967629016661e-25,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          -1,
+          -1.5901280035633526e-17,
+          1.2142795663574692e-16,
+          0,
+          -3.0814879110195774e-33,
+          0.9915344715118408,
+          0.1298438012599945,
+          0,
+          -1.2246468525851679e-16,
+          0.1298438012599945,
+          -0.9915344715118408,
+          0,
+          14.000833511352539,
+          -3.516986608505249,
+          10.452661514282227,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.09954833984375,
+          -1,
+          0,
+          0,
+          -41.810298919677734,
+          0
+        ],
+        "tick": 846,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781506800000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 840,
+          "light": "day",
+          "rain": true,
+          "hot": false,
+          "fog": false,
+          "windMps": 3,
+          "weather": "rain",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "rain"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 62.066666662,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 14,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 12.066666662,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 14,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 23.413868288446075,
+          "z": 10.882248241035755,
+          "mode": "rest",
+          "elapsed": 4.583333333333322,
+          "dip": 0.35745933355537823,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781506800000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 840,
+          "light": "day",
+          "rain": true,
+          "hot": false,
+          "fog": false,
+          "windMps": 3,
+          "weather": "rain",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "rain"
+          }
+        },
+        "light": {
+          "day": 1,
+          "elevation": 0.8660254037844387,
+          "west": 0.4999999999999998,
+          "lamps": 0,
+          "mist": 0,
+          "cloud": 0.89,
+          "windX": 0.6546536707079771,
+          "windZ": -1.2025792835738842e-16,
+          "rain": 1
+        },
+        "wet": 1
+      },
+      "farm": "92f8eea3eabebc0659ddcbe800194248becf0e6cbb5f256d38a49bc00a4cca14",
+      "memory": {
+        "buffers": 295,
+        "bytes": 6292474,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            32856
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V1-ref-standard",
+      "preset": "medium",
+      "side": "before",
+      "file": "../09.1A/porch-after.webp",
+      "sha256": "025943a2642d9ddcef8d6c21da3f1880ed2c993d0ca3ef052264009aac472d4b",
+      "captureSha256": "2f2f3436fa9c46849f20b90b2a89456dd3b86444b07143a8ed93f495103b2a8e",
+      "bytes": 793072,
+      "lossless": true,
+      "hud": false,
+      "state": {
+        "eye": {
+          "x": 0,
+          "y": 2.129999941011336,
+          "z": -3.1076278591166893e-9,
+          "yaw": 0,
+          "pitch": -0.09675576187030546,
+          "roll": 0,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0.9953228235244751,
+          0.09660486876964569,
+          0,
+          0,
+          -0.09660486876964569,
+          0.9953228235244751,
+          0,
+          0,
+          -2.12003755569458,
+          -0.20576836168766022,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0445137023925781,
+          -1,
+          0,
+          0,
+          -18.695755004882812,
+          0
+        ],
+        "tick": 100,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781477100000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 345,
+          "light": "dawn",
+          "rain": false,
+          "hot": false,
+          "fog": true,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dawn",
+            "weather": "fog"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 60.183333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 1,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 10.183333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 1,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 24.090628190458894,
+          "z": 6.472490903624093,
+          "mode": "wander",
+          "elapsed": 0.6500000000000004,
+          "dip": 0,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781477100000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 345,
+          "light": "dawn",
+          "rain": false,
+          "hot": false,
+          "fog": true,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dawn",
+            "weather": "fog"
+          }
+        },
+        "light": {
+          "day": 0.6725625991821289,
+          "elevation": 0.06156090613394283,
+          "west": -0.9981033287370441,
+          "lamps": 0.07249282259608891,
+          "mist": 1,
+          "cloud": 0.55,
+          "windX": 0.3779644730092272,
+          "windZ": -6.943094730932494e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "4480738c3b1b99cd7f4432ea93574bcf8f5312b5ecba5ae54e564774d442c23c",
+      "memory": {
+        "buffers": 235,
+        "bytes": 5010534,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            35907
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            512,
+            384,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V1-ref-standard",
+      "preset": "medium",
+      "side": "after",
+      "file": "porch-after.webp",
+      "sha256": "65e78caab636e00364df0a0946105d0d3f2a1614d34d7e51d7147aed0198fb58",
+      "captureSha256": "67932bc625332661322699b9c30f1d985a32ab9cd5a756d672d90595de41af68",
+      "bytes": 799858,
+      "lossless": true,
+      "hud": false,
+      "state": {
+        "eye": {
+          "x": 0,
+          "y": 2.129999941011336,
+          "z": -3.1076278591166893e-9,
+          "yaw": 0,
+          "pitch": -0.09675576187030546,
+          "roll": 0,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0.9953228235244751,
+          0.09660486876964569,
+          0,
+          0,
+          -0.09660486876964569,
+          0.9953228235244751,
+          0,
+          0,
+          -2.12003755569458,
+          -0.20576836168766022,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0445137023925781,
+          -1,
+          0,
+          0,
+          -18.695755004882812,
+          0
+        ],
+        "tick": 100,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781477100000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 345,
+          "light": "dawn",
+          "rain": false,
+          "hot": false,
+          "fog": true,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dawn",
+            "weather": "fog"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 60.183333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 1,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 10.183333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 1,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 24.090628190458894,
+          "z": 6.472490903624093,
+          "mode": "wander",
+          "elapsed": 0.6500000000000004,
+          "dip": 0,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781477100000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 345,
+          "light": "dawn",
+          "rain": false,
+          "hot": false,
+          "fog": true,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dawn",
+            "weather": "fog"
+          }
+        },
+        "light": {
+          "day": 0.6725625991821289,
+          "elevation": 0.06156090613394283,
+          "west": -0.9981033287370441,
+          "lamps": 0.07249282259608891,
+          "mist": 1,
+          "cloud": 0.55,
+          "windX": 0.3779644730092272,
+          "windZ": -6.943094730932494e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "4480738c3b1b99cd7f4432ea93574bcf8f5312b5ecba5ae54e564774d442c23c",
+      "memory": {
+        "buffers": 235,
+        "bytes": 5418534,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            32856
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V2-ref-standard",
+      "preset": "medium",
+      "side": "before",
+      "file": "../09.1A/garden-after.webp",
+      "sha256": "30c5ef0c552ea12963da739e3f59910b7659340d110c66f08fd949edbc1af06f",
+      "captureSha256": "909a8bae7528e1072a07863ae8a856574c83bc1e6b7b98a50b1969fdb065472f",
+      "bytes": 1212090,
+      "lossless": true,
+      "hud": true,
+      "state": {
+        "eye": {
+          "x": 17.092500918281644,
+          "y": 2.129999850852563,
+          "z": -4.1074997412619965,
+          "yaw": 3.051362133141077,
+          "pitch": -0.5524848178212228,
+          "roll": -3.0047861076221582e-9,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          -0.9959319829940796,
+          -0.04728911072015762,
+          0.07670212537050247,
+          0,
+          -6.938893903907228e-18,
+          0.8512231111526489,
+          0.5248039960861206,
+          0,
+          -0.09010813385248184,
+          0.5226690769195557,
+          -0.8477603197097778,
+          0,
+          16.652849197387695,
+          1.1420471668243408,
+          -5.911038875579834,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 750,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 59.999999996,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 12,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 9.999999996,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 12,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 22.673090680796893,
+          "z": 8.295200565581894,
+          "mode": "wander",
+          "elapsed": 2.2333333333333303,
+          "dip": 0,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "light": {
+          "day": 1,
+          "elevation": 0.8951632913550623,
+          "west": -0.4457383557765383,
+          "lamps": 0,
+          "mist": 0,
+          "cloud": 0.2,
+          "windX": 0.3779644730092272,
+          "windZ": -6.943094730932494e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "c7615b0d001501d69569c729977e61fcc6023ae93d77e48993c7101eee69465c",
+      "memory": {
+        "buffers": 341,
+        "bytes": 8549806,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            35907
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            512,
+            384,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V2-ref-standard",
+      "preset": "medium",
+      "side": "after",
+      "file": "garden-after.webp",
+      "sha256": "841e1dc300a2419c47e879092561c054b422820607926f7eff2466da7af7e2db",
+      "captureSha256": "213a97cd3b0ea2e4aecf413c9b62f1a32c3519770e4366703d41e1537014ff30",
+      "bytes": 1219866,
+      "lossless": true,
+      "hud": true,
+      "state": {
+        "eye": {
+          "x": 17.092500918281644,
+          "y": 2.129999850852563,
+          "z": -4.1074997412619965,
+          "yaw": 3.051362133141077,
+          "pitch": -0.5524848178212228,
+          "roll": -3.0047861076221582e-9,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          -0.9959319829940796,
+          -0.04728911072015762,
+          0.07670212537050247,
+          0,
+          -6.938893903907228e-18,
+          0.8512231111526489,
+          0.5248039960861206,
+          0,
+          -0.09010813385248184,
+          0.5226690769195557,
+          -0.8477603197097778,
+          0,
+          16.652849197387695,
+          1.1420471668243408,
+          -5.911038875579834,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 750,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 59.999999996,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 12,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 9.999999996,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 12,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 22.673090680796893,
+          "z": 8.295200565581894,
+          "mode": "wander",
+          "elapsed": 2.2333333333333303,
+          "dip": 0,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "light": {
+          "day": 1,
+          "elevation": 0.8951632913550623,
+          "west": -0.4457383557765383,
+          "lamps": 0,
+          "mist": 0,
+          "cloud": 0.2,
+          "windX": 0.3779644730092272,
+          "windZ": -6.943094730932494e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "c7615b0d001501d69569c729977e61fcc6023ae93d77e48993c7101eee69465c",
+      "memory": {
+        "buffers": 341,
+        "bytes": 8957806,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            32856
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V4-ref-standard",
+      "preset": "medium",
+      "side": "before",
+      "file": "../09.0A/medium-V4.png",
+      "sha256": "3c3c45daf4269738e83357ec6365a17548c893d3b8c90898a66d7c475eb6f26c",
+      "captureSha256": "3c3c45daf4269738e83357ec6365a17548c893d3b8c90898a66d7c475eb6f26c",
+      "bytes": 1032075,
+      "lossless": true,
+      "hud": true,
+      "state": {
+        "eye": {
+          "x": 0,
+          "y": 2.1300000591772474,
+          "z": -18.019999484039364,
+          "yaw": 0,
+          "pitch": -0.10214328714684433,
+          "roll": 0,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0.9947879314422607,
+          0.1019657701253891,
+          0,
+          0,
+          -0.1019657701253891,
+          0.9947879314422607,
+          0,
+          0,
+          -3.9563214778900146,
+          17.708890914916992,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 653,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781521500000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 1085,
+          "light": "dusk",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 2,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dusk",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 60.03333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 10,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 10.03333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 10,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 21.498903798320086,
+          "z": 8.589718270684964,
+          "mode": "wander",
+          "elapsed": 0.6166666666666669,
+          "dip": 0,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Waiting",
+          "distance": 20,
+          "elapsed": 0.5333333333333333,
+          "cast": 20
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781521500000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 1085,
+          "light": "dusk",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 2,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dusk",
+            "weather": "clear"
+          }
+        },
+        "light": {
+          "day": 0.6162338256835938,
+          "elevation": 0.0410550287316039,
+          "west": 0.9991568868880638,
+          "lamps": 0.19689874645133276,
+          "mist": 0,
+          "cloud": 0.2,
+          "windX": 0.5345224838248488,
+          "windZ": -9.819018733325909e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "2d1b235d07d4ede41896de6327505cfeec081f2af232a9e5cd698304d8589350",
+      "memory": {
+        "buffers": 440,
+        "bytes": 5427198,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            35907
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            512,
+            384,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ]
+        ],
+        "programs": 58,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V4-ref-standard",
+      "preset": "medium",
+      "side": "after",
+      "file": "dock-after.webp",
+      "sha256": "c4f0ee46d8e9f0346abf185cf2578c99ad4f4c7692e181e35de3dbec4b245dec",
+      "captureSha256": "80f8ba3970aa0843cb063070ed9ba8effbbd2e031cbeef782e34fd14f168675e",
+      "bytes": 827300,
+      "lossless": true,
+      "hud": true,
+      "state": {
+        "eye": {
+          "x": 0,
+          "y": 2.1300000591772474,
+          "z": -18.019999484039364,
+          "yaw": 0,
+          "pitch": -0.10214328714684433,
+          "roll": 0,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0.9947879314422607,
+          0.1019657701253891,
+          0,
+          0,
+          -0.1019657701253891,
+          0.9947879314422607,
+          0,
+          0,
+          -3.9563214778900146,
+          17.708890914916992,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 653,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781521500000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 1085,
+          "light": "dusk",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 2,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dusk",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 60.03333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 10,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 10.03333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 10,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 21.498903798320086,
+          "z": 8.589718270684964,
+          "mode": "wander",
+          "elapsed": 0.6166666666666669,
+          "dip": 0,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Waiting",
+          "distance": 20,
+          "elapsed": 0.5333333333333333,
+          "cast": 20
+        },
+        "hud": true
+      },
+      "sky": {
+        "s": {
+          "version": 1,
+          "sampledAtMs": 1781521500000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 1085,
+          "light": "dusk",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 2,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dusk",
+            "weather": "clear"
+          }
+        },
+        "light": {
+          "day": 0.6162338256835938,
+          "elevation": 0.0410550287316039,
+          "west": 0.9991568868880638,
+          "lamps": 0.19689874645133276,
+          "mist": 0,
+          "cloud": 0.2,
+          "windX": 0.5345224838248488,
+          "windZ": -9.819018733325909e-17,
+          "rain": 0
+        },
+        "wet": 0
+      },
+      "farm": "2d1b235d07d4ede41896de6327505cfeec081f2af232a9e5cd698304d8589350",
+      "memory": {
+        "buffers": 440,
+        "bytes": 5835198,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            1024,
+            1024,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            32856
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ]
+        ],
+        "programs": 58,
+        "gpu": true
+      }
+    }
+  ],
+  "checks": [
+    {
+      "key": "V1-sun-shore",
+      "preset": "medium",
+      "before": {
+        "errors": [],
+        "draw": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "tri": 325202,
+        "gpuMs": [
+          5.942134,
+          5.312447,
+          5.361926,
+          5.441874,
+          5.366249
+        ],
+        "bytes": 8242994,
+        "textures": 26,
+        "programs": 57
+      },
+      "after": {
+        "errors": [],
+        "draw": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "tri": 276990,
+        "gpuMs": [
+          4.218385,
+          4.224062,
+          4.198384,
+          4.345259,
+          4.286666
+        ],
+        "bytes": 8650994,
+        "textures": 25,
+        "programs": 57
+      },
+      "samePoseSkyAndState": true
+    },
+    {
+      "key": "V3-ref-standard",
+      "preset": "medium",
+      "before": {
+        "errors": [],
+        "draw": [
+          58,
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        "tri": 497075,
+        "gpuMs": [
+          8.573854,
+          6.942551,
+          8.941457,
+          7.450833,
+          6.649738
+        ],
+        "bytes": 8201254,
+        "textures": 25,
+        "programs": 57
+      },
+      "after": {
+        "errors": [],
+        "draw": [
+          58,
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        "tri": 505059,
+        "gpuMs": [
+          6.30427,
+          9.094738,
+          6.705467,
+          8.801301,
+          6.573958
+        ],
+        "bytes": 8609254,
+        "textures": 24,
+        "programs": 57
+      },
+      "samePoseSkyAndState": true
+    },
+    {
+      "key": "V5-ref-standard",
+      "preset": "medium",
+      "before": {
+        "errors": [],
+        "draw": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "tri": 521077,
+        "gpuMs": [
+          7.956093,
+          8.237604,
+          7.958281,
+          8.046822,
+          8.165312
+        ],
+        "bytes": 5884474,
+        "textures": 24,
+        "programs": 57
+      },
+      "after": {
+        "errors": [],
+        "draw": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "tri": 529061,
+        "gpuMs": [
+          7.83552,
+          8.165885,
+          8.225781,
+          8.055156,
+          8.328125
+        ],
+        "bytes": 6292474,
+        "textures": 23,
+        "programs": 57
+      },
+      "samePoseSkyAndState": true
+    },
+    {
+      "key": "V1-ref-standard",
+      "preset": "medium",
+      "before": {
+        "errors": [],
+        "draw": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "tri": 371033,
+        "gpuMs": [
+          6.792656,
+          6.299583,
+          6.333697,
+          6.58026,
+          6.414479
+        ],
+        "bytes": 5010534,
+        "textures": 24,
+        "programs": 57
+      },
+      "after": {
+        "errors": [],
+        "draw": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "tri": 379017,
+        "gpuMs": [
+          6.358124,
+          6.446717,
+          6.23302,
+          6.099166,
+          6.27552
+        ],
+        "bytes": 5418534,
+        "textures": 23,
+        "programs": 57
+      },
+      "samePoseSkyAndState": true
+    },
+    {
+      "key": "V2-ref-standard",
+      "preset": "medium",
+      "before": {
+        "errors": [],
+        "draw": [
+          51,
+          51,
+          51,
+          51,
+          51,
+          51
+        ],
+        "tri": 692295,
+        "gpuMs": [
+          10.171145,
+          10.654582,
+          10.37802,
+          10.654687,
+          10.68052
+        ],
+        "bytes": 8549806,
+        "textures": 26,
+        "programs": 57
+      },
+      "after": {
+        "errors": [],
+        "draw": [
+          51,
+          51,
+          51,
+          51,
+          51,
+          51
+        ],
+        "tri": 700279,
+        "gpuMs": [
+          9.626822,
+          9.586145,
+          9.444895,
+          9.464842,
+          9.523437
+        ],
+        "bytes": 8957806,
+        "textures": 25,
+        "programs": 57
+      },
+      "samePoseSkyAndState": true
+    },
+    {
+      "key": "V4-ref-standard",
+      "preset": "medium",
+      "before": {
+        "errors": [],
+        "draw": [
+          68,
+          68,
+          68,
+          68,
+          68,
+          68
+        ],
+        "tri": 348018,
+        "gpuMs": [
+          4.659478,
+          4.559009,
+          4.551873,
+          4.38927,
+          4.572499
+        ],
+        "bytes": 5427198,
+        "textures": 24,
+        "programs": 58
+      },
+      "after": {
+        "errors": [],
+        "draw": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ],
+        "tri": 299806,
+        "gpuMs": [
+          4.661196,
+          4.404322,
+          4.542811,
+          4.517655,
+          4.470468
+        ],
+        "bytes": 5835198,
+        "textures": 23,
+        "programs": 58
+      },
+      "samePoseSkyAndState": true
+    },
+    {
+      "key": "V2-ref-standard",
+      "preset": "low",
+      "after": {
+        "errors": [],
+        "draw": [
+          51,
+          51,
+          51,
+          51,
+          51,
+          51
+        ],
+        "tri": 647867,
+        "gpuMs": [
+          11.903645,
+          9.635104,
+          9.373644,
+          9.685989,
+          9.177812
+        ],
+        "bytes": 7813930,
+        "textures": 25,
+        "programs": 57
+      },
+      "state": {
+        "eye": {
+          "x": 17.092500918281644,
+          "y": 2.129999850852563,
+          "z": -4.1074997412619965,
+          "yaw": 3.051362133141077,
+          "pitch": -0.5524848178212228,
+          "roll": -3.0047861076221582e-9,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          -0.9959319829940796,
+          -0.04728911072015762,
+          0.07670212537050247,
+          0,
+          -6.938893903907228e-18,
+          0.8512231111526489,
+          0.5248039960861206,
+          0,
+          -0.09010813385248184,
+          0.5226690769195557,
+          -0.8477603197097778,
+          0,
+          16.652849197387695,
+          1.1420471668243408,
+          -5.911038875579834,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 750,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781492400000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 600,
+          "light": "day",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 1,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "day",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 59.999999996,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 12,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 9.999999996,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 12,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 22.673090680796893,
+          "z": 8.295200565581894,
+          "mode": "wander",
+          "elapsed": 2.2333333333333303,
+          "dip": 0,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Idle",
+          "distance": 0,
+          "elapsed": 0,
+          "cast": 3
+        },
+        "hud": true
+      },
+      "memory": {
+        "buffers": 341,
+        "bytes": 7813930,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            512,
+            512,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            1024,
+            1024,
+            11,
+            32856
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ]
+        ],
+        "programs": 57,
+        "gpu": true
+      }
+    },
+    {
+      "key": "V4-ref-standard",
+      "preset": "high",
+      "after": {
+        "errors": [],
+        "draw": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ],
+        "tri": 299806,
+        "gpuMs": [
+          4.332551,
+          4.446197,
+          4.650936,
+          4.808749,
+          5.179009
+        ],
+        "bytes": 5835198,
+        "textures": 23,
+        "programs": 58
+      },
+      "state": {
+        "eye": {
+          "x": 0,
+          "y": 2.1300000591772474,
+          "z": -18.019999484039364,
+          "yaw": 0,
+          "pitch": -0.10214328714684433,
+          "roll": 0,
+          "fov": 69.99999907664099
+        },
+        "view": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0.9947879314422607,
+          0.1019657701253891,
+          0,
+          0,
+          -0.1019657701253891,
+          0.9947879314422607,
+          0,
+          0,
+          -3.9563214778900146,
+          17.708890914916992,
+          1
+        ],
+        "projection": [
+          0.8029412031173706,
+          0,
+          0,
+          0,
+          0,
+          1.4281480312347412,
+          0,
+          0,
+          0,
+          0,
+          -1.0001904964447021,
+          -1,
+          0,
+          0,
+          -0.08000762015581131,
+          0
+        ],
+        "tick": 653,
+        "sky": {
+          "version": 1,
+          "sampledAtMs": 1781521500000,
+          "source": "simulation",
+          "mode": "da-lat",
+          "seed": 808,
+          "timezone": "Asia/Ho_Chi_Minh",
+          "direction": 270,
+          "rise": 330,
+          "set": 1095,
+          "localMinute": 1085,
+          "light": "dusk",
+          "rain": false,
+          "hot": false,
+          "fog": false,
+          "windMps": 2,
+          "weather": "normal",
+          "night": false,
+          "water": {
+            "light": "dusk",
+            "weather": "clear"
+          }
+        },
+        "target": "",
+        "display": [
+          1366,
+          768,
+          1,
+          1366,
+          768,
+          false
+        ],
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "plots": [
+          {
+            "id": "plot-5",
+            "tilled": true,
+            "cropId": "strawberry",
+            "growthMinutes": 20,
+            "moisture": 60.03333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 10,
+            "wateredAt": -1
+          },
+          {
+            "id": "plot-4",
+            "tilled": true,
+            "cropId": "lettuce",
+            "growthMinutes": 8,
+            "moisture": 10.03333333,
+            "fertilized": false,
+            "harvestCount": 0,
+            "revision": 10,
+            "wateredAt": -1
+          }
+        ],
+        "glass": 12,
+        "hen": {
+          "id": "hen-1",
+          "x": 21.498903798320086,
+          "z": 8.589718270684964,
+          "mode": "wander",
+          "elapsed": 0.6166666666666669,
+          "dip": 0,
+          "count": 3,
+          "food": 3
+        },
+        "lamp": "auto",
+        "fire": false,
+        "warmth": 0,
+        "door": 0,
+        "line": {
+          "phase": "Waiting",
+          "distance": 20,
+          "elapsed": 0.5333333333333333,
+          "cast": 20
+        },
+        "hud": true
+      },
+      "memory": {
+        "buffers": 440,
+        "bytes": 5835198,
+        "textures": [
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            256,
+            640,
+            10.321928094887362,
+            32856
+          ],
+          [
+            512,
+            128,
+            10,
+            35907
+          ],
+          [
+            64,
+            64,
+            7,
+            32856
+          ],
+          [
+            2048,
+            2048,
+            1,
+            33190
+          ],
+          [
+            1024,
+            512,
+            11,
+            35907
+          ],
+          [
+            2048,
+            2048,
+            12,
+            32856
+          ],
+          [
+            16,
+            16,
+            1,
+            33327
+          ],
+          [
+            512,
+            512,
+            10,
+            32856
+          ],
+          [
+            512,
+            512,
+            10,
+            35907
+          ],
+          [
+            8,
+            8,
+            1,
+            34836
+          ]
+        ],
+        "programs": 58,
+        "gpu": true
+      }
+    }
+  ]
+}
