@@ -220,3 +220,9 @@ Panel chọn món dừng mô phỏng. [Phiên](../src/farm/session.ts) chỉ đ�
 Ngày 17/12/2026. Giữ D81. Cả 12 món có sẵn một bản mỗi ID, không giao dịch. Chọn kích thước để bàn để mọi cách ghép ID, slot và góc mà world v6 chấp nhận đều đặt vừa. Hai kệ cố định sát tường dùng chung vùng va chạm với lối đi. [Decor](../src/world/decor.ts) giữ vật nhấc tạm, không xóa vị trí gốc khi mới nâng. Xác nhận hoặc cất qua hàng ghi của [FarmSession](../src/farm/session.ts). Khay hoa PB-03 vẫn chỉ tồn tại trong phiên.
 
 Creative thử trên bản sao danh sách đặt đồ trong bộ nhớ. Khóa thao tác farm và dừng tiến trình khi thử, không có lệnh áp dụng nháp vào world. [Nhật ký](LIFE_ECONOMY.md) chỉ đọc dữ liệu đã ghi, giữ dấu báo trang mới trong phiên. Không thêm trường lưu, phụ thuộc, nguồn sáng hay đồng hồ. [Kiểm chứng 07D](evidence/07D/README.md).
+
+### D84 · Mở có điều kiện 08 và tách thời gian mô phỏng
+
+17/12/2026. Chủ dự án cho mở [08](../phases/08-environment.md) tại `a67ba2e42970392ec6c3fe1c2580305a29eb7d3b` sau [review 07](evidence/integration-07/README.md). Thay điểm dừng của D79, chỉ giao 08A. Thứ tự 08A → 08B → 08C → 08D, kiểm tích hợp toàn 08 từ cùng base trước 09. Giữ PARTIAL của 06A, 06B, 07, 07A–D, toàn bộ issue, ngưỡng, thiết bị, stress, soak và playtest.
+
+Chủ dự án xác nhận tiếp tục tính giây active khi mất mạng. Không bù thời gian ở nền hoặc đóng trang. Dùng giờ mock độc lập, không lấy chênh lệch giờ máy hoặc giờ trời để tính tiến trình. [Snapshot v1](TIME_WEATHER.md) trong bộ nhớ dùng chung cho cây, đàn và câu. Giờ, seed và pha sáng là mốc thử của 08A. Giữ world v6, không đổi luật hoặc thêm dependency. [Kiểm chứng](evidence/08A/README.md). Dừng trước 08B.

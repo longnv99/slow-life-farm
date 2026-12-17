@@ -10,18 +10,28 @@
 | 06 Farm Expansion & Greenhouse | DONE | 15/12/2026 · FARM-01–07, AN-01–04 và AN-06 PASS · 136 unit · 24 ca Chromium qua các lượt · [Ảnh và số đo](evidence/06/) |
 | [06A · Player Movement & Game Feel](../phases/06a-player.md) | PARTIAL | PA-01–04 đã triển khai. [Tích hợp sau PB-06](evidence/integration-06/README.md) còn PA02-01 FAIL giả lập 60 Hz, PA04-01 và thiết bị thật UNVERIFIED. |
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | PARTIAL | PB-01–04, PB-05A/B và PB-06 theo [D67 và D69](DECISIONS.md). [Kiểm lại](evidence/integration-06/README.md) đã sửa giữ chuột và dây khi đổi cần, còn khựng ô 02 và thiếu playtest. |
-| [07 · Homestead & Daily Life](../phases/07-homestead.md) | PARTIAL | 17/12/2026 · [Kiểm tích hợp](evidence/integration-07/README.md) từ `6d02ffd` qua `87a170a`. T2 Extended qua, P2 review-open. Còn khựng lần mở bếp, H07D-02/03, playtest và thiết bị. Chưa mở 08. |
+| [07 · Homestead & Daily Life](../phases/07-homestead.md) | PARTIAL | 17/12/2026 · [Kiểm tích hợp](evidence/integration-07/README.md) từ `6d02ffd` qua `87a170a`. T2 Extended qua, P2 review-open. Còn khựng lần mở bếp, H07D-02/03, playtest và thiết bị. Giữ gate 07 theo D84. |
 | 07A · Home Interaction & Daily Activities | PARTIAL | 16/12/2026 · [LIFE-05, H01–08, ảnh, clip và P2](evidence/07A/README.md). Giữ world v5. Còn H07A-01 và các gate cũ. |
 | 07B · Persistence & Data Migration | PARTIAL | 17/12/2026 · [World v6, SAVE-01–05 và FISH-01–05](evidence/07B/README.md). Kiểm tự động đạt, còn H07B-01 và gate thiết bị. |
 | 07C · Cooking & Food Experience | PARTIAL | 17/12/2026 · [LIFE-03/05 và H09–H11](evidence/07C/README.md). Giữ world v6, H07C-01 và các gate cũ. |
 | 07D · Decoration, Creative Mode & Journal | PARTIAL | 17/12/2026 · [LIFE-04–06 và H12–16](evidence/07D/README.md). Giữ world v6, H07D-01/02/03 và các gate cũ. |
-| [08 · Weather, Time & Audio](../phases/08-environment.md) | NOT STARTED | Sau 07 |
+| [08 · Weather, Time & Audio](../phases/08-environment.md) | PARTIAL | 17/12/2026 · [D84](DECISIONS.md), base `a67ba2e`. Mở có điều kiện sau review 07. Chỉ giao 08A. |
+| 08A · Environment Clock & Simulation Foundation | PARTIAL | [ENV-01–03 trên mock, kết quả và giới hạn](evidence/08A/README.md). T2 Extended qua, P2 review-open. |
+| 08B · Weather API & Reality Modes | NOT STARTED | Chờ giao sau 08A. ENV-07 UNVERIFIED. |
+| 08C · Weather Effects & Environmental Lighting | NOT STARTED | Sau 08B |
+| 08D · Spatial Audio & Soundscape | NOT STARTED | Sau 08C, trước nghiệm thu tích hợp 08 |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | NOT STARTED | 09.0–09.9 đều chưa triển khai |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 08A · 17/12/2026 · PARTIAL
+
+- Main sạch `a67ba2e`, phiên `env08a-1217`. [EnvironmentClock](../src/core/environment.ts) cấp chung snapshot cho cây, đàn và câu. Mẫu V1–V6 cố định, mặc định mô phỏng 10:00. Mất mạng khi vẫn chơi tính đúng giây active. Không bù thời gian ngoài phiên, không đổi world v6 hoặc giao dịch.
+- [Lệnh, log, ảnh và clip](evidence/08A/README.md) · Lake-Ce-VpGV7. D1 98/99 Chromium vì đổi đích khi vuốt. Kiểm lại cùng ID. D2 test:changed qua 42 selector, typecheck, lint, 391 unit, 99 Chromium (3 mới, 96 dùng lại). ENV-01–03 PASS trong mock, giữ SAVE-01–05 và FISH-01–05. P2 ô 02 p95/p99 16,8 ms, còn 4 khung >100 ms qua ba lượt.
+- [Giới hạn 08A và PB04-02](KNOWN_ISSUES.md). Giữ các gate PARTIAL, issue và nghĩa vụ nghiệm thu cũ. Chưa triển khai nguồn thật, mode UI, ánh sáng hay âm mới. Dừng trước 08B.
 
 ## 07 · Kiểm tích hợp và ổn định · 17/12/2026 · PARTIAL
 

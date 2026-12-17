@@ -16,6 +16,7 @@ import {
 import { cameraMotion, preview } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
+import { EnvironmentClock, mockEnvironment } from '../core/environment'
 import { homePose, move, stop } from '../core/preview'
 import type { Input } from '../input/input'
 import { land, player } from '../world/layout'
@@ -120,6 +121,8 @@ function View(props: Props) {
   useEffect(() => () => dispose(cabin.group), [cabin])
   const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())
+  const environment = useMemo(() =>
+    new EnvironmentClock(mockEnvironment(new URLSearchParams(location.search).get('env'))), [])
   const previous = useRef(homePose())
   const pose = useRef(homePose())
   const motion = useMemo(() => new EyeMotion(), [])
@@ -170,7 +173,8 @@ function View(props: Props) {
   useFrame(({ camera, scene, invalidate }, dt) => {
     const line = session.fishing
     let landing = 0
-    const { alpha, dropped } = loop.current.advance(paused || skip.current ? 0 : dt, (seconds, _, pulse) => {
+    const hidden = document.hidden
+    const { alpha, dropped } = loop.current.advance(paused || hidden || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
       const before = line.phase
       input.checkHolds()
@@ -192,11 +196,12 @@ function View(props: Props) {
         frame.jump = false
       }
       pose.current = move(pose.current, frame, seconds, 1, session.obstacles)
-      const contact = air.tick(pose.current, seconds, session.farm.unlocks)
+      const sample = environment.read()
+      const contact = air.tick(pose.current, seconds, session.farm.unlocks, sample.rain)
       sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, steady),
         session.fixtures.draft, session.fixtures.crackle)
       guideAim(pose.current, line)
-      session.step(seconds, pulse, 'normal', pose.current)
+      session.step(seconds, pulse, sample, pose.current)
       const slot = interaction.slot
       interaction.update(pose.current, frame.command, seconds, input.holding, input.controls.toggleUse,
         input.touchAim, input.controls.toolHelp, frame.aimId, frame.press)
@@ -223,7 +228,7 @@ function View(props: Props) {
       }
       uniforms.time.value += seconds
     })
-    skip.current = false
+    skip.current = hidden
     if (dropped && !warned.current) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true

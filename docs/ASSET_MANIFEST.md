@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 08A · 17/12/2026
+
+[Ảnh, clip và dữ liệu kiểm chứng](evidence/08A/README.md) do dự án ghi từ production Lake-Ce-VpGV7. V1–V6 là tham số mô phỏng, chưa phải ảnh chuẩn 09.0. Dùng lại mưa PB-06. Không thêm tài nguyên game, API, âm thanh, thư viện hoặc giấy phép.
+
 ## Kiểm tích hợp 07 · 17/12/2026
 
 [Ảnh desktop và touch giả lập](evidence/integration-07/README.md) ghi trên production Lake-C-G9I-BG với fixture world v6, dùng lại clip 07D cùng build. Không thêm hoặc sửa tài sản game, giấy phép, thư viện hay nguồn âm. Chưa duyệt art cuối.

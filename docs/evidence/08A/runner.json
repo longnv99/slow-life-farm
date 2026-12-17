@@ -1,0 +1,1328 @@
+{
+  "session": "env08a-1217",
+  "head": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+  "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+  "dist": "2a8dd84239827cc0ce74349650928614e77511906f47869bceca09b53b6240bf",
+  "build": "bdcdbcd508bee2a8393c33f45d24050498d1df7b1c7b4cdae1491dc11fca3b2e",
+  "files": {
+    "phases/08-environment.md": "599cd789be4eb3ba2f3a948a794f8839468fa15e9bdbea3441b806ca587d3ee4",
+    "scripts/test-strategy.mjs": "f8fac72eca0574db0e62b6158f13752a1e6410fc16793f38c54fe346abc51ccd",
+    "scripts/test-strategy.test.mjs": "7dbd24d9908631bbfdc13e5977fcd685fa759c11624f3c5eb8ed88426fba76d3",
+    "src/core/environment.ts": "66ac1745d6f39eae0f4716cb991abbf293c75b7a090642416c2d7fbf1504a14b",
+    "src/farm/session.ts": "4acc8670f04e4405c6a63f89552bd11225c4920fd44637e424159904e44b1831",
+    "src/render/Lake.tsx": "a1f93bbbdbed6dff1d58e3556d69463c835d0284fd663a11fd424a70b974406d",
+    "src/world/surroundings.ts": "493da8c3d41cb60ad675328b761380d2324fa33f8b12cb23837acbde76b0ed7d",
+    "tests/browser/animals.spec.ts": "7917f175fe8fa2dda77b1de45b177bbb43aeaed08499b61b5a1fc506e7583d75",
+    "tests/browser/environment.spec.ts": "84ec3d4fc64d37b36f08e6d9b881591cc25dd0c5652348a2d66cbcff7e2c5bcc",
+    "tests/unit/environment.test.ts": "63d9f749166df47e90c2286b76b94d8241d915607619f673bba6378b722126f7"
+  },
+  "runs": [
+    {
+      "session": "env08a-1217",
+      "mode": "final",
+      "stage": "A",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-wAxxAL",
+      "started": 1797480266719,
+      "status": "baseline",
+      "sources": {
+        "build": "run-n99lQ6"
+      },
+      "routes": [
+        {
+          "tier": "P2",
+          "route": "garden"
+        }
+      ],
+      "measurements": 1,
+      "samples": 3,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "perf": "P2",
+        "route": "garden",
+        "conditions": "env08a-local"
+      },
+      "functional": "T0",
+      "performance": "P2",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "ms": 238819,
+      "stepsReused": 1
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-E76jqA",
+      "started": 1797480526538,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "suite": [
+          "tests/unit/environment.test.ts"
+        ],
+        "name": "08A"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "unitFilesReused": 0,
+      "unitPassed": 6,
+      "ms": 2647,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "dev",
+      "stage": "B",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-uIrvNl",
+      "started": 1797480536730,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {},
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "ms": 13165,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-DnjXx3",
+      "started": 1797480559747,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 1,
+      "selection": {
+        "suite": [
+          "tests/browser/environment.spec.ts"
+        ],
+        "name": "08A"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "browserReused": 0,
+      "ms": 25892,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-M6US2c",
+      "started": 1797480633057,
+      "status": "failed",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "suite": [
+          "tests/unit/environment.test.ts"
+        ],
+        "name": "08A"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "unitFilesReused": 0,
+      "unitPassed": 6,
+      "ms": 2891,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-GvCWUJ",
+      "started": 1797480648837,
+      "status": "diagnostic",
+      "sources": {},
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 0,
+      "selection": {
+        "suite": [
+          "tests/unit/environment.test.ts"
+        ],
+        "name": "settlement"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "unitFilesReused": 0,
+      "unitPassed": 1,
+      "ms": 2704,
+      "stepsReused": 0
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-NdN2G8",
+      "started": 1797480652317,
+      "status": "diagnostic",
+      "sources": {
+        "build": "run-DnjXx3"
+      },
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 1,
+      "selection": {
+        "suite": [
+          "tests/browser/environment.spec.ts"
+        ],
+        "name": "08A"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 2,
+      "regression": false,
+      "forecast": null,
+      "browserReused": 0,
+      "ms": 24821,
+      "stepsReused": 1
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "final",
+      "stage": "D",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-um4xrD",
+      "started": 1797480731963,
+      "status": "failed",
+      "sources": {
+        "build": "run-DnjXx3"
+      },
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 99,
+      "selection": {
+        "scope": [
+          "clock,session,farm,animals,fishing,save"
+        ],
+        "task": "sub-phase",
+        "perf": "P2",
+        "route": "garden",
+        "conditions": "env08a-local"
+      },
+      "functional": "T2 Extended",
+      "performance": "P2",
+      "workers": 1,
+      "regression": true,
+      "forecast": {
+        "matched": 79,
+        "serialBrowserSeconds": 1458
+      },
+      "unitFilesReused": 0,
+      "unitPassed": 391,
+      "browserReused": 0,
+      "ms": 1797447,
+      "stepsReused": 1
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-lzLvrA",
+      "started": 1797482537655,
+      "status": "diagnostic",
+      "sources": {
+        "build": "run-DnjXx3"
+      },
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 1,
+      "selection": {
+        "suite": [
+          "tests/browser/animals.spec.ts"
+        ],
+        "name": "desktop chicken care"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 1,
+      "regression": false,
+      "forecast": null,
+      "browserReused": 0,
+      "ms": 76779,
+      "stepsReused": 1
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "targeted",
+      "stage": "C",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "fresh": false,
+      "run": "run-3eswUC",
+      "started": 1797482623566,
+      "status": "diagnostic",
+      "sources": {
+        "build": "run-DnjXx3"
+      },
+      "routes": [],
+      "measurements": 0,
+      "samples": 0,
+      "samplesReused": 0,
+      "browserExecuted": 2,
+      "selection": {
+        "suite": [
+          "tests/browser/animals.spec.ts"
+        ],
+        "name": "chicken care"
+      },
+      "functional": "T1",
+      "performance": "P0",
+      "workers": 1,
+      "regression": false,
+      "forecast": null,
+      "browserReused": 0,
+      "ms": 133119,
+      "stepsReused": 1
+    },
+    {
+      "session": "env08a-1217",
+      "mode": "final",
+      "stage": "D",
+      "base": "a67ba2e42970392ec6c3fe1c2580305a29eb7d3b",
+      "reason": "D1 98/99 Chromium, pet target changed from Me to Mo. Verify same hen, bond and missing P2. No successful snapshot.",
+      "fresh": false,
+      "run": "run-3GiVhV",
+      "started": 1797482772722,
+      "status": "review-open",
+      "sources": {
+        "tests/unit/animals.test.ts": "run-um4xrD",
+        "tests/unit/bonding.test.ts": "run-um4xrD",
+        "tests/unit/camera.test.ts": "run-um4xrD",
+        "tests/unit/contact.test.ts": "run-um4xrD",
+        "tests/unit/controls.test.ts": "run-um4xrD",
+        "tests/unit/cooking.test.ts": "run-um4xrD",
+        "tests/unit/decor.test.ts": "run-um4xrD",
+        "tests/unit/environment.test.ts": "run-um4xrD",
+        "tests/unit/expansion.test.ts": "run-um4xrD",
+        "tests/unit/farm-session.test.ts": "run-um4xrD",
+        "tests/unit/farm.test.ts": "run-um4xrD",
+        "tests/unit/fishing.test.ts": "run-um4xrD",
+        "tests/unit/fixtures.test.ts": "run-um4xrD",
+        "tests/unit/gardening.test.ts": "run-um4xrD",
+        "tests/unit/hands.test.ts": "run-um4xrD",
+        "tests/unit/input.test.ts": "run-um4xrD",
+        "tests/unit/inventory.test.ts": "run-um4xrD",
+        "tests/unit/loop.test.ts": "run-um4xrD",
+        "tests/unit/migration.test.ts": "run-um4xrD",
+        "tests/unit/movement.test.ts": "run-um4xrD",
+        "tests/unit/plants.test.ts": "run-um4xrD",
+        "tests/unit/save.test.ts": "run-um4xrD",
+        "tests/unit/surroundings.test.ts": "run-um4xrD",
+        "tests/unit/target.test.ts": "run-um4xrD",
+        "tests/unit/world.test.ts": "run-um4xrD",
+        "build": "run-DnjXx3",
+        "46b3768d175a3aa7b8eb-8da21a622e9421d84644": "run-um4xrD",
+        "46b3768d175a3aa7b8eb-fa11ff04fcde5ce95549": "run-um4xrD",
+        "c37ec27874a4649dbe8b-d16004c80de74a24b4a2": "run-um4xrD",
+        "c37ec27874a4649dbe8b-c1842624d145e210a330": "run-um4xrD",
+        "b018fb422dd9cd1fd1e5-317b4dbdc32c3aeeaa5c": "run-um4xrD",
+        "b018fb422dd9cd1fd1e5-0302f8d6121ecb678ad7": "run-um4xrD",
+        "b018fb422dd9cd1fd1e5-dfd40b4017e0fe125196": "run-um4xrD",
+        "b018fb422dd9cd1fd1e5-d217e3ee742072f4f118": "run-um4xrD",
+        "66862dbb792a0ea49e37-ed894f16bb7e58239122": "run-um4xrD",
+        "66862dbb792a0ea49e37-4d605f30a34a8b59b728": "run-um4xrD",
+        "66862dbb792a0ea49e37-bff4adcfcd032c3a9db2": "run-um4xrD",
+        "66862dbb792a0ea49e37-ebeaa49441ad1e3bd30f": "run-um4xrD",
+        "cddab33864c56a94b9c3-e6c3b075464efa0638b5": "run-um4xrD",
+        "cddab33864c56a94b9c3-9c8a658c976d96ad2eed": "run-um4xrD",
+        "cddab33864c56a94b9c3-53fcdf2ff361bc5af21e": "run-um4xrD",
+        "2a73a5b0bd4945be4633-2f0520be984fe501a0aa": "run-um4xrD",
+        "2a73a5b0bd4945be4633-0230b17a09bf9f361c39": "run-um4xrD",
+        "2a73a5b0bd4945be4633-b382ca7be3272b42cec6": "run-um4xrD",
+        "2a73a5b0bd4945be4633-381efd66b2f6a166ffc2": "run-um4xrD",
+        "2a73a5b0bd4945be4633-4b04b8fcac3047eaa695": "run-um4xrD",
+        "2a73a5b0bd4945be4633-109f95b5bab5172660a4": "run-um4xrD",
+        "2a73a5b0bd4945be4633-ab3e89b70b03c9d6b20f": "run-um4xrD",
+        "2a73a5b0bd4945be4633-47a0421ac7f8acb93bcd": "run-um4xrD",
+        "2a73a5b0bd4945be4633-f65c2683100806bdd857": "run-um4xrD",
+        "2a84b67ca6571daf27b7-4812566e4e529d91d013": "run-um4xrD",
+        "18395cc24aced0df51e8-87c29826313dca9eef79": "run-um4xrD",
+        "18395cc24aced0df51e8-82b231e5521aab1fd379": "run-um4xrD",
+        "18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e": "run-um4xrD",
+        "18395cc24aced0df51e8-d8cc23af1365f10d0c4c": "run-um4xrD",
+        "18395cc24aced0df51e8-8357f11baed23525e508": "run-um4xrD",
+        "18395cc24aced0df51e8-d96f3a1387ff5c78fb1e": "run-um4xrD",
+        "18395cc24aced0df51e8-45b4dc97873ce85532ea": "run-um4xrD",
+        "18395cc24aced0df51e8-75a44c46f91c2f4a4c9b": "run-um4xrD",
+        "18395cc24aced0df51e8-9343c45c64b53d6f5c1f": "run-um4xrD",
+        "18395cc24aced0df51e8-9d029e093abff426510c": "run-um4xrD",
+        "288f69d3561a89deb9b1-ced3fdd1adac654347de": "run-um4xrD",
+        "288f69d3561a89deb9b1-a83bcaa8220af3009702": "run-um4xrD",
+        "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7": "run-um4xrD",
+        "288f69d3561a89deb9b1-a130d8622bf39c57ad77": "run-um4xrD",
+        "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6": "run-um4xrD",
+        "288f69d3561a89deb9b1-15d4926efeb2f640d49e": "run-um4xrD",
+        "4a2f45dc9867f1ead803-f738194968929d179a98": "run-um4xrD",
+        "4a2f45dc9867f1ead803-8a086c2e459b8b2bd3eb": "run-um4xrD",
+        "4a2f45dc9867f1ead803-548132da1dbea8615ee1": "run-um4xrD",
+        "4a2f45dc9867f1ead803-183d7c2b383e2e191da1": "run-um4xrD",
+        "4a2f45dc9867f1ead803-6b9969cfc66c7a632119": "run-um4xrD",
+        "4a2f45dc9867f1ead803-7490df563616a442937b": "run-um4xrD",
+        "4a2f45dc9867f1ead803-15c28c7d1696ecd8982c": "run-um4xrD",
+        "4a2f45dc9867f1ead803-9f00d48144569bb667c8": "run-um4xrD",
+        "aca1a2e85919c7363803-c13899a42870a0f92e93": "run-um4xrD",
+        "aca1a2e85919c7363803-2ee208b674686b200b4e": "run-um4xrD",
+        "aca1a2e85919c7363803-1a0df71a176af5fb9b4e": "run-um4xrD",
+        "aca1a2e85919c7363803-435a541b9bec3bcf6218": "run-um4xrD",
+        "aca1a2e85919c7363803-655bba39ab685a30a901": "run-um4xrD",
+        "aca1a2e85919c7363803-515ca98880cb045faf48": "run-um4xrD",
+        "aca1a2e85919c7363803-9e21a141849a35e8ad35": "run-um4xrD",
+        "aca1a2e85919c7363803-f5c6c0de3460711ffc63": "run-um4xrD",
+        "20adaccf75ca89e9194d-0b925453d831a1957661": "run-um4xrD",
+        "20adaccf75ca89e9194d-7451ef0c1009f09bd021": "run-um4xrD",
+        "20adaccf75ca89e9194d-730ed7eee30423cb6fc0": "run-um4xrD",
+        "491382254a121adeeb47-3c84eafa04cd8d4240f9": "run-um4xrD",
+        "491382254a121adeeb47-b6453a32bb2eef27f9ab": "run-um4xrD",
+        "491382254a121adeeb47-bce425ca3cb530242b88": "run-um4xrD",
+        "491382254a121adeeb47-5546219c136fe38b97a1": "run-um4xrD",
+        "491382254a121adeeb47-2290dccb28236cad1762": "run-um4xrD",
+        "491382254a121adeeb47-b43052a4b36cb2422930": "run-um4xrD",
+        "491382254a121adeeb47-c059cb9cb1371a59a07a": "run-um4xrD",
+        "491382254a121adeeb47-0ff299dfde4dcf2aa066": "run-um4xrD",
+        "491382254a121adeeb47-f1c94f3f17ef9d840ef1": "run-um4xrD",
+        "491382254a121adeeb47-5898d583b43b028f8270": "run-um4xrD",
+        "491382254a121adeeb47-60facfabdd4ae4d5598b": "run-um4xrD",
+        "491382254a121adeeb47-14616a3d5fa0fa1dcbf1": "run-um4xrD",
+        "491382254a121adeeb47-560557697609547f97dd": "run-um4xrD",
+        "1be41964e0574414b0cd-ea758d8b75da22c4a2a1": "run-um4xrD",
+        "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4": "run-um4xrD",
+        "4f4644ce1bc9a9704a33-fd92480cd23a0a4d3b70": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-91a6bef71608650701dd": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-c42edd3a985de2eea052": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-e051613c8413dbeeb1bf": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-0397d4d31ba1d0762a48": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-cf399c815d8723b165ed": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-78af37d8de8a98fb22cb": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-7c10e75b52cd1d2b8ab0": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-ff9adbbb00d0e5555438": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-44377fed90bdeb299a76": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-2ef714ea74f69c682096": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-390059565067d97c543a": "run-um4xrD",
+        "3aa4c5b91f4bbc99f382-5c6fed41c8434612e942": "run-um4xrD",
+        "c929bad72bb94527dbef-be24ceeeb5b6b34b75f0": "run-um4xrD",
+        "c929bad72bb94527dbef-3883481953142f9fca45": "run-um4xrD",
+        "0ff1946d855ac8cd33e1-2c10a2fc33b8ed45268c": "run-um4xrD",
+        "0ff1946d855ac8cd33e1-5004d46eeaccdd9e7394": "run-um4xrD",
+        "0ff1946d855ac8cd33e1-707f92313f8737188cf4": "run-um4xrD",
+        "0ff1946d855ac8cd33e1-5761e014f37ed58621b4": "run-um4xrD"
+      },
+      "routes": [
+        {
+          "tier": "P2",
+          "route": "garden",
+          "baseline": "run-wAxxAL"
+        }
+      ],
+      "measurements": 1,
+      "samples": 3,
+      "samplesReused": 0,
+      "browserExecuted": 3,
+      "selection": {
+        "scope": [
+          "clock,session,farm,animals,fishing,save"
+        ],
+        "task": "sub-phase",
+        "perf": "P2",
+        "route": "garden",
+        "conditions": "env08a-local",
+        "workers": "1"
+      },
+      "functional": "T2 Extended",
+      "performance": "P2",
+      "workers": 1,
+      "regression": true,
+      "forecast": {
+        "matched": 79,
+        "serialBrowserSeconds": 1458
+      },
+      "unitFilesReused": 25,
+      "browserReused": 96,
+      "reviewOpen": true,
+      "ms": 475914,
+      "stepsReused": 1,
+      "snapshot": "run-3GiVhV\\snapshot.json",
+      "checksum": "917b09a4caaf14884391c663fe63c8a7d91f17daa0392f75a9899fcb7b60822a"
+    }
+  ],
+  "tests": [
+    {
+      "id": "6ead1a02399a42553f57-38c167ec7c17b31ea163",
+      "status": "passed",
+      "duration": 88357,
+      "from": "run-um4xrD",
+      "test": "coop / garden migration, joystick, gate, nap and waking up",
+      "file": "animals.spec.ts"
+    },
+    {
+      "id": "46b3768d175a3aa7b8eb-8da21a622e9421d84644",
+      "status": "passed",
+      "duration": 10636,
+      "from": "run-um4xrD",
+      "test": "desktop / PA-02 camera rest, projection, motion controls and reload",
+      "file": "camera.spec.ts"
+    },
+    {
+      "id": "46b3768d175a3aa7b8eb-fa11ff04fcde5ce95549",
+      "status": "passed",
+      "duration": 4818,
+      "from": "run-um4xrD",
+      "test": "touch / PA-02 camera rest, projection, motion controls and reload",
+      "file": "camera.spec.ts"
+    },
+    {
+      "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+      "status": "passed",
+      "duration": 12400,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-02 harvest without audio or vibration, transaction outcome and reload",
+      "file": "contact.spec.ts"
+    },
+    {
+      "id": "c37ec27874a4649dbe8b-c1842624d145e210a330",
+      "status": "passed",
+      "duration": 12497,
+      "from": "run-um4xrD",
+      "test": "touch / PB-02 harvest without audio or vibration, transaction outcome and reload",
+      "file": "contact.spec.ts"
+    },
+    {
+      "id": "b018fb422dd9cd1fd1e5-317b4dbdc32c3aeeaa5c",
+      "status": "passed",
+      "duration": 4006,
+      "from": "run-um4xrD",
+      "test": "PA-03 desktop movement tap and sprint during captured mouse look",
+      "file": "controls.spec.ts"
+    },
+    {
+      "id": "b018fb422dd9cd1fd1e5-0302f8d6121ecb678ad7",
+      "status": "passed",
+      "duration": 8207,
+      "from": "run-um4xrD",
+      "test": "PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload",
+      "file": "controls.spec.ts"
+    },
+    {
+      "id": "b018fb422dd9cd1fd1e5-dfd40b4017e0fe125196",
+      "status": "passed",
+      "duration": 12595,
+      "from": "run-um4xrD",
+      "test": "PA-03 hybrid / toggle watering starts once and stops without another use",
+      "file": "controls.spec.ts"
+    },
+    {
+      "id": "b018fb422dd9cd1fd1e5-d217e3ee742072f4f118",
+      "status": "passed",
+      "duration": 5045,
+      "from": "run-um4xrD",
+      "test": "PA-03 hybrid / run, stick, swipe, independent capture loss, swap, jump and rotate",
+      "file": "controls.spec.ts"
+    },
+    {
+      "id": "66862dbb792a0ea49e37-ed894f16bb7e58239122",
+      "status": "passed",
+      "duration": 53249,
+      "from": "run-um4xrD",
+      "test": "desktop / 07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload",
+      "file": "cooking.spec.ts"
+    },
+    {
+      "id": "66862dbb792a0ea49e37-4d605f30a34a8b59b728",
+      "status": "passed",
+      "duration": 54667,
+      "from": "run-um4xrD",
+      "test": "touch / 07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload",
+      "file": "cooking.spec.ts"
+    },
+    {
+      "id": "66862dbb792a0ea49e37-bff4adcfcd032c3a9db2",
+      "status": "passed",
+      "duration": 27176,
+      "from": "run-um4xrD",
+      "test": "07C H09 H10 missing ingredients, pause, reload mid-action and aborted save",
+      "file": "cooking.spec.ts"
+    },
+    {
+      "id": "cddab33864c56a94b9c3-e6c3b075464efa0638b5",
+      "status": "passed",
+      "duration": 26603,
+      "from": "run-um4xrD",
+      "test": "desktop / 07D H12–16 shelf, journal, cancel, move, Creative and reload",
+      "file": "decor.spec.ts"
+    },
+    {
+      "id": "cddab33864c56a94b9c3-9c8a658c976d96ad2eed",
+      "status": "passed",
+      "duration": 25581,
+      "from": "run-um4xrD",
+      "test": "touch / 07D H12–16 shelf, journal, cancel, move, Creative and reload",
+      "file": "decor.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-b382ca7be3272b42cec6",
+      "status": "passed",
+      "duration": 39431,
+      "from": "run-um4xrD",
+      "test": "duck eggs and yard at capacity",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-381efd66b2f6a166ffc2",
+      "status": "passed",
+      "duration": 11895,
+      "from": "run-um4xrD",
+      "test": "buy land, greenhouse, barn, livestock and a new seed, reload",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-4b04b8fcac3047eaa695",
+      "status": "passed",
+      "duration": 32206,
+      "from": "run-um4xrD",
+      "test": "mouse / care, interrupt and hold a basket, reload the product",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-109f95b5bab5172660a4",
+      "status": "passed",
+      "duration": 33268,
+      "from": "run-um4xrD",
+      "test": "touch / care, interrupt and hold a basket, reload the product",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-ab3e89b70b03c9d6b20f",
+      "status": "passed",
+      "duration": 32867,
+      "from": "run-um4xrD",
+      "test": "cow mouse / PB-05A feed, interrupt eating, pet once and reload",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-47a0421ac7f8acb93bcd",
+      "status": "passed",
+      "duration": 31897,
+      "from": "run-um4xrD",
+      "test": "duck touch / PB-05A feed, interrupt eating, pet once and reload",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-f65c2683100806bdd857",
+      "status": "passed",
+      "duration": 9291,
+      "from": "run-um4xrD",
+      "test": "walk the four stages in a mixed field, select every seed on touch",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "2a84b67ca6571daf27b7-4812566e4e529d91d013",
+      "status": "passed",
+      "duration": 16522,
+      "from": "run-um4xrD",
+      "test": "08A ENV-01–03 mock rain, pause, hidden tab and an old save at a different hour",
+      "file": "environment.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-82b231e5521aab1fd379",
+      "status": "passed",
+      "duration": 15903,
+      "from": "run-um4xrD",
+      "test": "farm desktop / 1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e",
+      "status": "passed",
+      "duration": 2652,
+      "from": "run-um4xrD",
+      "test": "farm desktop / rejects corrupt farm data without overwriting the old snapshot",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-d8cc23af1365f10d0c4c",
+      "status": "passed",
+      "duration": 16628,
+      "from": "run-um4xrD",
+      "test": "farm desktop / 1366x768 ripe crops, double pick and reload keep a single reward",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-8357f11baed23525e508",
+      "status": "passed",
+      "duration": 10816,
+      "from": "run-um4xrD",
+      "test": "farm desktop / full inventory preserves the plant, then explicit removal clears it",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-d96f3a1387ff5c78fb1e",
+      "status": "passed",
+      "duration": 10998,
+      "from": "run-um4xrD",
+      "test": "farm desktop / stage seeded",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-45b4dc97873ce85532ea",
+      "status": "passed",
+      "duration": 11461,
+      "from": "run-um4xrD",
+      "test": "farm desktop / stage sprout",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-75a44c46f91c2f4a4c9b",
+      "status": "passed",
+      "duration": 11605,
+      "from": "run-um4xrD",
+      "test": "farm desktop / stage growing",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-9343c45c64b53d6f5c1f",
+      "status": "passed",
+      "duration": 13135,
+      "from": "run-um4xrD",
+      "test": "farm touch / touch tools and continuous watering over adjacent plots",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-9d029e093abff426510c",
+      "status": "passed",
+      "duration": 111184,
+      "from": "run-um4xrD",
+      "test": "live farm / touch lettuce from bare ground through all stages with the active 4x clock",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7",
+      "status": "passed",
+      "duration": 4963,
+      "from": "run-um4xrD",
+      "test": "FISH-05 full bag retains the pending reward until explicit release",
+      "file": "fishing.spec.ts"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-a130d8622bf39c57ad77",
+      "status": "passed",
+      "duration": 46895,
+      "from": "run-um4xrD",
+      "test": "G02 locked movement, line break and slack escape at the dock",
+      "file": "fishing.spec.ts"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+      "status": "passed",
+      "duration": 11630,
+      "from": "run-um4xrD",
+      "test": "P08 C01–03 mouse hold immediately after choosing the rod between frames",
+      "file": "fishing.spec.ts"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-15d4926efeb2f640d49e",
+      "status": "passed",
+      "duration": 31471,
+      "from": "run-um4xrD",
+      "test": "G06 switch, cancel, pause via journal, timeout and reload while casting",
+      "file": "fishing.spec.ts"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-f738194968929d179a98",
+      "status": "passed",
+      "duration": 17036,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-03 F11 locked greenhouse explains the shop and blocks passage",
+      "file": "fixtures.spec.ts"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-8a086c2e459b8b2bd3eb",
+      "status": "passed",
+      "duration": 28984,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-03 H01–06 H12–14 cabin, rest, rotate and place",
+      "file": "fixtures.spec.ts"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-548132da1dbea8615ee1",
+      "status": "passed",
+      "duration": 16417,
+      "from": "run-um4xrD",
+      "test": "touch / PB-03 F11 locked greenhouse explains the shop and blocks passage",
+      "file": "fixtures.spec.ts"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-183d7c2b383e2e191da1",
+      "status": "passed",
+      "duration": 27730,
+      "from": "run-um4xrD",
+      "test": "touch / PB-03 H01–06 H12–14 cabin, rest, rotate and place",
+      "file": "fixtures.spec.ts"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-6b9969cfc66c7a632119",
+      "status": "passed",
+      "duration": 18512,
+      "from": "run-um4xrD",
+      "test": "desktop / 07A H01 H04 switch back to auto and walk through the open store leaf",
+      "file": "fixtures.spec.ts"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-7490df563616a442937b",
+      "status": "passed",
+      "duration": 21519,
+      "from": "run-um4xrD",
+      "test": "desktop / 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption",
+      "file": "fixtures.spec.ts"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-15c28c7d1696ecd8982c",
+      "status": "passed",
+      "duration": 18804,
+      "from": "run-um4xrD",
+      "test": "touch / 07A H01 H04 switch back to auto and walk through the open store leaf",
+      "file": "fixtures.spec.ts"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-9f00d48144569bb667c8",
+      "status": "passed",
+      "duration": 20185,
+      "from": "run-um4xrD",
+      "test": "touch / 07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption",
+      "file": "fixtures.spec.ts"
+    },
+    {
+      "id": "aca1a2e85919c7363803-c13899a42870a0f92e93",
+      "status": "passed",
+      "duration": 14018,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-04 F05 last seeds drag, revisit, release and reload",
+      "file": "gardening.spec.ts"
+    },
+    {
+      "id": "aca1a2e85919c7363803-2ee208b674686b200b4e",
+      "status": "passed",
+      "duration": 13765,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-04 F09 full mid-row drag, revisit, release and reload",
+      "file": "gardening.spec.ts"
+    },
+    {
+      "id": "aca1a2e85919c7363803-1a0df71a176af5fb9b4e",
+      "status": "passed",
+      "duration": 14308,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-04 F01 F09 locked extension to ripe bed and back without a second reward",
+      "file": "gardening.spec.ts"
+    },
+    {
+      "id": "aca1a2e85919c7363803-435a541b9bec3bcf6218",
+      "status": "passed",
+      "duration": 19966,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-04 F12 only sprays eligible greenhouse beds",
+      "file": "gardening.spec.ts"
+    },
+    {
+      "id": "aca1a2e85919c7363803-655bba39ab685a30a901",
+      "status": "passed",
+      "duration": 12768,
+      "from": "run-um4xrD",
+      "test": "touch / PB-04 F05 last seeds drag, revisit, release and reload",
+      "file": "gardening.spec.ts"
+    },
+    {
+      "id": "aca1a2e85919c7363803-515ca98880cb045faf48",
+      "status": "passed",
+      "duration": 12831,
+      "from": "run-um4xrD",
+      "test": "touch / PB-04 F09 full mid-row drag, revisit, release and reload",
+      "file": "gardening.spec.ts"
+    },
+    {
+      "id": "aca1a2e85919c7363803-9e21a141849a35e8ad35",
+      "status": "passed",
+      "duration": 13471,
+      "from": "run-um4xrD",
+      "test": "touch / PB-04 F01 F09 locked extension to ripe bed and back without a second reward",
+      "file": "gardening.spec.ts"
+    },
+    {
+      "id": "aca1a2e85919c7363803-f5c6c0de3460711ffc63",
+      "status": "passed",
+      "duration": 19023,
+      "from": "run-um4xrD",
+      "test": "touch / PB-04 F12 only sprays eligible greenhouse beds",
+      "file": "gardening.spec.ts"
+    },
+    {
+      "id": "20adaccf75ca89e9194d-0b925453d831a1957661",
+      "status": "passed",
+      "duration": 21097,
+      "from": "run-um4xrD",
+      "test": "keyboard / PA-04 two arms, six slots, FOV, look, jump and reset",
+      "file": "hands.spec.ts"
+    },
+    {
+      "id": "20adaccf75ca89e9194d-7451ef0c1009f09bd021",
+      "status": "passed",
+      "duration": 20511,
+      "from": "run-um4xrD",
+      "test": "touch / PA-04 two arms, six slots, FOV, look, jump and reset",
+      "file": "hands.spec.ts"
+    },
+    {
+      "id": "20adaccf75ca89e9194d-730ed7eee30423cb6fc0",
+      "status": "passed",
+      "duration": 13811,
+      "from": "run-um4xrD",
+      "test": "harvest basket / PA-04 a harvest survives a tool swap and leaves only inventory in the save",
+      "file": "hands.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+      "status": "passed",
+      "duration": 6015,
+      "from": "run-um4xrD",
+      "test": "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+      "status": "passed",
+      "duration": 4204,
+      "from": "run-um4xrD",
+      "test": "07B SAVE-02 recover missing current from v5 previous",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+      "status": "passed",
+      "duration": 3893,
+      "from": "run-um4xrD",
+      "test": "07B SAVE-02 recover missing current from v5 beforeReplace",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+      "status": "passed",
+      "duration": 7904,
+      "from": "run-um4xrD",
+      "test": "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-2290dccb28236cad1762",
+      "status": "passed",
+      "duration": 2237,
+      "from": "run-um4xrD",
+      "test": "07B SAVE-02 denied IndexedDB never starts a writable replacement",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-b43052a4b36cb2422930",
+      "status": "passed",
+      "duration": 12296,
+      "from": "run-um4xrD",
+      "test": "1366x768 / LIFE-01 sell each product, buy once, transfer, equip and reload",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-c059cb9cb1371a59a07a",
+      "status": "passed",
+      "duration": 12072,
+      "from": "run-um4xrD",
+      "test": "667x375 / LIFE-01 sell each product, buy once, transfer, equip and reload",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+      "status": "passed",
+      "duration": 3811,
+      "from": "run-um4xrD",
+      "test": "LIFE-02 zero coins, claim once and reject full storage",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+      "status": "passed",
+      "duration": 3485,
+      "from": "run-um4xrD",
+      "test": "SAVE-01 deposit while pending, reload and keep one fish",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-5898d583b43b028f8270",
+      "status": "passed",
+      "duration": 3897,
+      "from": "run-um4xrD",
+      "test": "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+      "status": "passed",
+      "duration": 5757,
+      "from": "run-um4xrD",
+      "test": "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+      "status": "passed",
+      "duration": 5899,
+      "from": "run-um4xrD",
+      "test": "SAVE-05 Web Locks blocks a second writer until the first closes",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "491382254a121adeeb47-560557697609547f97dd",
+      "status": "passed",
+      "duration": 2124,
+      "from": "run-um4xrD",
+      "test": "SAVE-05 no Web Locks, stale revision cannot overwrite another client",
+      "file": "inventory.spec.ts"
+    },
+    {
+      "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+      "status": "passed",
+      "duration": 3851,
+      "from": "run-um4xrD",
+      "test": "spawn waits for Lake, restoration and the main frame before enabling the HUD",
+      "file": "loading.spec.ts"
+    },
+    {
+      "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+      "status": "passed",
+      "duration": 12309,
+      "from": "run-um4xrD",
+      "test": "keyboard / PA-01 stop, jump at dock, reset and interrupt movement",
+      "file": "movement.spec.ts"
+    },
+    {
+      "id": "4f4644ce1bc9a9704a33-fd92480cd23a0a4d3b70",
+      "status": "passed",
+      "duration": 12082,
+      "from": "run-um4xrD",
+      "test": "stick / PA-01 stop, jump at dock, reset and interrupt movement",
+      "file": "movement.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+      "status": "passed",
+      "duration": 2488,
+      "from": "run-um4xrD",
+      "test": "1366x768 / renders WebGL2 without overflow",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-91a6bef71608650701dd",
+      "status": "passed",
+      "duration": 1873,
+      "from": "run-um4xrD",
+      "test": "390x844 / renders WebGL2 without overflow",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-c42edd3a985de2eea052",
+      "status": "passed",
+      "duration": 1709,
+      "from": "run-um4xrD",
+      "test": "844x390 / renders WebGL2 without overflow",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+      "status": "passed",
+      "duration": 1635,
+      "from": "run-um4xrD",
+      "test": "667x375 / renders WebGL2 without overflow",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-e051613c8413dbeeb1bf",
+      "status": "passed",
+      "duration": 2295,
+      "from": "run-um4xrD",
+      "test": "1024x768 / renders WebGL2 without overflow",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-0397d4d31ba1d0762a48",
+      "status": "passed",
+      "duration": 3338,
+      "from": "run-um4xrD",
+      "test": "1920x1080 / renders WebGL2 without overflow",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-cf399c815d8723b165ed",
+      "status": "passed",
+      "duration": 4490,
+      "from": "run-um4xrD",
+      "test": "desktop movement, drag, reset, blur and settings survive reload",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-78af37d8de8a98fb22cb",
+      "status": "passed",
+      "duration": 2050,
+      "from": "run-um4xrD",
+      "test": "touch controls / simultaneous stick and swipe, cancel releases both",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-7c10e75b52cd1d2b8ab0",
+      "status": "passed",
+      "duration": 2254,
+      "from": "run-um4xrD",
+      "test": "desktop movement with hotbar, targeted light, mouse click and cancel",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-ff9adbbb00d0e5555438",
+      "status": "passed",
+      "duration": 2235,
+      "from": "run-um4xrD",
+      "test": "touch action / select tool, aim, move and act with three pointers",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-44377fed90bdeb299a76",
+      "status": "passed",
+      "duration": 188,
+      "from": "run-um4xrD",
+      "test": "missing WebGL2 gives an actionable fallback",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-2ef714ea74f69c682096",
+      "status": "passed",
+      "duration": 2930,
+      "from": "run-um4xrD",
+      "test": "context loss stops the scene and allows a clean reload",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-390059565067d97c543a",
+      "status": "passed",
+      "duration": 1934,
+      "from": "run-um4xrD",
+      "test": "invalid local settings are preserved with session-only fallback",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-5c6fed41c8434612e942",
+      "status": "passed",
+      "duration": 2107,
+      "from": "run-um4xrD",
+      "test": "fullscreen toggles and visibility loss pauses the scene",
+      "file": "scene.spec.ts"
+    },
+    {
+      "id": "c929bad72bb94527dbef-be24ceeeb5b6b34b75f0",
+      "status": "passed",
+      "duration": 19788,
+      "from": "run-um4xrD",
+      "test": "keyboard / PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards",
+      "file": "surroundings.spec.ts"
+    },
+    {
+      "id": "c929bad72bb94527dbef-3883481953142f9fca45",
+      "status": "passed",
+      "duration": 20078,
+      "from": "run-um4xrD",
+      "test": "stick / PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards",
+      "file": "surroundings.spec.ts"
+    },
+    {
+      "id": "0ff1946d855ac8cd33e1-2c10a2fc33b8ed45268c",
+      "status": "passed",
+      "duration": 12417,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss",
+      "file": "target.spec.ts"
+    },
+    {
+      "id": "0ff1946d855ac8cd33e1-5004d46eeaccdd9e7394",
+      "status": "passed",
+      "duration": 8923,
+      "from": "run-um4xrD",
+      "test": "mouse / PB-01 P09 P11 near miss at the porch, read the lake sign and turn away",
+      "file": "target.spec.ts"
+    },
+    {
+      "id": "0ff1946d855ac8cd33e1-707f92313f8737188cf4",
+      "status": "passed",
+      "duration": 12527,
+      "from": "run-um4xrD",
+      "test": "touch / PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss",
+      "file": "target.spec.ts"
+    },
+    {
+      "id": "0ff1946d855ac8cd33e1-5761e014f37ed58621b4",
+      "status": "passed",
+      "duration": 8733,
+      "from": "run-um4xrD",
+      "test": "touch / PB-01 P09 P11 near miss at the porch, read the lake sign and turn away",
+      "file": "target.spec.ts"
+    },
+    {
+      "id": "6ead1a02399a42553f57-0779de82d4ec50f36867",
+      "status": "failed",
+      "duration": 31625,
+      "from": "run-um4xrD",
+      "test": "desktop / chicken care, feed, water, pet and collect across reload",
+      "file": "animals.spec.ts"
+    },
+    {
+      "id": "6ead1a02399a42553f57-e4f1dc339392aeb016ca",
+      "status": "passed",
+      "duration": 64883,
+      "from": "run-um4xrD",
+      "test": "mobile / chicken care, feed, water, pet and collect across reload",
+      "file": "animals.spec.ts"
+    },
+    {
+      "id": "66862dbb792a0ea49e37-ebeaa49441ad1e3bd30f",
+      "status": "passed",
+      "duration": 23360,
+      "from": "run-um4xrD",
+      "test": "07C H10 first and repeated cooking @performance",
+      "file": "cooking.spec.ts"
+    },
+    {
+      "id": "cddab33864c56a94b9c3-53fcdf2ff361bc5af21e",
+      "status": "passed",
+      "duration": 12879,
+      "from": "run-um4xrD",
+      "test": "07D first and repeated preview @performance",
+      "file": "decor.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-2f0520be984fe501a0aa",
+      "status": "passed",
+      "duration": 44998,
+      "from": "run-um4xrD",
+      "test": "full garden and greenhouse valve",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-0230b17a09bf9f361c39",
+      "status": "passed",
+      "duration": 39173,
+      "from": "run-um4xrD",
+      "test": "full meadow with three herds",
+      "file": "depth.spec.ts"
+    },
+    {
+      "id": "18395cc24aced0df51e8-87c29826313dca9eef79",
+      "status": "passed",
+      "duration": 23564,
+      "from": "run-um4xrD",
+      "test": "farm desktop / garden overview with all twelve beds at maturity",
+      "file": "farm.spec.ts"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-ced3fdd1adac654347de",
+      "status": "passed",
+      "duration": 56492,
+      "from": "run-um4xrD",
+      "test": "mouse / G05 complete fishing cycle, reload, journal and decision",
+      "file": "fishing.spec.ts"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-a83bcaa8220af3009702",
+      "status": "passed",
+      "duration": 51553,
+      "from": "run-um4xrD",
+      "test": "touch / G05 complete fishing cycle, reload, journal and decision",
+      "file": "fishing.spec.ts"
+    },
+    {
+      "id": "6ead1a02399a42553f57-38c167ec7c17b31ea163",
+      "status": "passed",
+      "duration": 88377,
+      "from": "run-3GiVhV",
+      "test": "coop / garden migration, joystick, gate, nap and waking up",
+      "file": "animals.spec.ts"
+    },
+    {
+      "id": "6ead1a02399a42553f57-0779de82d4ec50f36867",
+      "status": "passed",
+      "duration": 65833,
+      "from": "run-3GiVhV",
+      "test": "desktop / chicken care, feed, water, pet and collect across reload",
+      "file": "animals.spec.ts"
+    },
+    {
+      "id": "6ead1a02399a42553f57-e4f1dc339392aeb016ca",
+      "status": "passed",
+      "duration": 64346,
+      "from": "run-3GiVhV",
+      "test": "mobile / chicken care, feed, water, pet and collect across reload",
+      "file": "animals.spec.ts"
+    }
+  ]
+}

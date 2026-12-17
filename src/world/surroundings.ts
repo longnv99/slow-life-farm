@@ -14,7 +14,7 @@ const pool = (size: number) => Array.from({length: size}, () => ({
   x: 0, z: 0, yaw: 0, side: 0, age: Infinity,
 }))
 
-// Only transient presentation data. No environment sample reaches FarmSession.step.
+// Only transient presentation data. PB-06 overrides never feed back into gameplay.
 export class Surroundings {
   readonly shelter = new Shelter()
   readonly prints: Trace[]
@@ -40,10 +40,10 @@ export class Surroundings {
     for (const ring of this.rings) ring.age = Infinity
   }
 
-  tick(p: Pose, dt: number, unlocks: Farm['unlocks']): Footfall | undefined {
+  tick(p: Pose, dt: number, unlocks: Farm['unlocks'], rain = false): Footfall | undefined {
     this.time += dt
     this.shelter.sync(unlocks)
-    const raining = this.sample === 'rain' || (this.sample === 'shower' && this.time < 12)
+    const raining = rain || this.sample === 'rain' || (this.sample === 'shower' && this.time < 12)
     this.rain += (Number(raining) - this.rain) * (1 - Math.exp(-dt * 1.5))
     this.wetness += (this.rain - this.wetness) * (1 - Math.exp(-dt * (raining ? .55 : .18)))
     this.cover += (Number(this.shelter.height(p.x,p.z) > 0) - this.cover) * (1 - Math.exp(-dt * 6))

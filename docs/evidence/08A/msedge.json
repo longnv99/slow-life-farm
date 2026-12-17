@@ -1,0 +1,24 @@
+{
+  "channel": "msedge",
+  "version": "159.0.4402.55",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "touch": true,
+  "states": [
+    {
+      "revision": 2,
+      "active": 3,
+      "farm": 3
+    },
+    {
+      "revision": 4,
+      "active": 6,
+      "farm": 6
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "ms": 15349
+}

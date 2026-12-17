@@ -1,5 +1,11 @@
 # Known issues
 
+## 08A · 17/12/2026
+
+- **E08A-01 · UNVERIFIED.** [Kiểm 08A](evidence/08A/README.md) dùng mẫu cố định và đồng hồ giả. Kiểm thêm trên Android/iOS thật khi ẩn, hệ điều hành ngắt phiên, mở lại sau ghi và chuyển mạng. ENV-07 chưa có live. V1–V6 chỉ khóa dữ liệu môi trường, hình/âm theo giờ và thử mưa đầy tải chờ 08B–D. Giữ mọi issue và nghiệm thu cũ.
+- **PB04-02 · giữ OPEN.** [P2 vườn](evidence/08A/README.md) cùng ô 02 có 11 → 4 khung >100 ms qua ba lượt. [Mốc sự kiện](evidence/08A/garden.json) cho thấy hai lần chờ WebGL 164,8 và 105,8 ms. Phase 11 cần đối chiếu trace shader, input, tick bỏ và commit trên máy đích khi xới/gieo/tưới lần đầu và lặp. Không kết luận nguyên nhân toàn bộ hoặc đóng lỗi.
+- **E08A-02 · theo dõi test chăm đàn.** [D1](evidence/08A/first-pet.png) từ Mè sang Mơ ở lần nhấn kế. Kiểm lại với điều kiện cùng tên và bond từng con qua trên desktop và touch giả lập. Theo dõi khi đàn đi chéo tâm, chưa xác nhận lỗi runtime hoặc thay đổi cooldown.
+
 ## Kiểm tích hợp 07 · 17/12/2026
 
 - **H07-01 · OPEN · khựng lần mở bếp H09.** [Đo và trace](evidence/integration-07/README.md) trên Lake-C-G9I-BG, phòng 12 món, lò sáng. Sau reload, ngồi, đứng, chọn rồi ngắt trà, nhắm bếp và mở bảng lần đầu. Đã thấy 100–200 ms trên desktop. Khi tách thao tác, một khung 150 ms sau mở, trước chọn cá, không lặp ở chín lượt sau. Chưa thấy mất điều khiển hoặc sai giao dịch. Không quy riêng cho hiệu ứng mờ. Kiểm lại trên máy đích với bộ nhớ đệm lạnh và ấm, ghi thời gian từ E/chạm tới bảng thao tác được và khung đầu khi quay lại game. Tách raster, bố cục và tải nền tại 11.0/11.5.

@@ -21,6 +21,18 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('08A mock snapshots cover clock, farm, herd, water, persistence and the shared frame', () => {
+  for (const path of ['core/environment.ts','core/loop.ts','farm/session.ts','farm/farm.ts',
+    'animals/ai.ts','fishing/fishing.ts','world/interaction.ts','render/Lake.tsx','persistence/world.ts']) {
+    const result = plan(['src/'+path], { task:'sub-phase' })
+    assert.equal(result.tier,'T2')
+    checkUnits(result,[...core,'environment'])
+    includes(result,'environment')
+  }
+  const result = plan(['src/core/environment.ts'])
+  for (const spec of ['farm','animals','fishing','inventory','surroundings','scene']) includes(result,spec)
+})
+
 test('07D decor and journal keep real journeys and shared sources', () => {
   for (const file of ['src/world/decor.ts','src/render/decor.ts','src/ui/Homestead.tsx','src/ui/homestead.css']) {
     const p = plan([file])
@@ -63,7 +75,8 @@ test('scope adds to the diff, deduplicates and selects downstream journeys', () 
   for (const name of ['animals', 'depth', 'inventory', 'fishing', 'movement', 'camera', 'loading', 'fixtures']) includes(result, name)
   includes(result, 'cooking')
   includes(result, 'decor')
-  assert.equal(result.browser.length, 10)
+  includes(result, 'environment')
+  assert.equal(result.browser.length, 11)
   assert.deepEqual(result.smoke, [])
   assert.deepEqual(result.projects, ['chromium'])
 })

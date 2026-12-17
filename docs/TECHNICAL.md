@@ -1,5 +1,11 @@
 # Technical Design · Development Kit 1.1
 
+## 08A · Hai đồng hồ
+
+- [Lake](../src/render/Lake.tsx) giữ một [EnvironmentClock](../src/core/environment.ts) cho View, đọc một lần trong mỗi bước [FixedLoop](../src/core/loop.ts). Không cấp delta môi trường cho loop. Chặn thêm khung ẩn bên cạnh pause và bỏ khung đầu khi trở lại. Vẫn chỉ [advance](../src/farm/farm.ts) ở xung 1 Hz mới tăng activeSeconds và farmClock theo luật cũ.
+- [FarmSession.step](../src/farm/session.ts) nhận snapshot hoặc Weather cũ. AI dùng night/rain. Cây nhận weather ở xung farm. Water dùng cho angle được giữ từ đầu tick, kể cả khi chọn mẫu khác trước khi [Interaction](../src/world/interaction.ts) xử lý lệnh. Vẫn hỗ trợ đối số Water tường minh. Chốt loài và thời gian chờ tại điểm rơi, chốt mẫu và lực tại Bite theo [FISHING](FISHING.md). Giữ nguyên FSM, schema, hàng ghi và giao dịch.
+- [Surroundings](../src/world/surroundings.ts) chỉ đọc cờ mưa. Không phát sinh thêm bộ hạt, nguồn âm, timer hay listener. [Quy ước mock](TIME_WEATHER.md) và [kiểm chứng](evidence/08A/README.md). Phần tích hợp nguồn thật, ánh sáng và mixer vẫn thuộc 08B–D.
+
 ## 07B · World v6 và các bước di trú
 
 - [Decoder](../src/persistence/world.ts) chạy từng bước trong bộ nhớ cho cả IndexedDB và JSON. V1 nhận đàn gà và khóa trứng, v2 nhận sổ cá rỗng, khóa cá và pending rỗng, v3 nhận kho và 100 xu, v4 nhận nhóm máng, unlocks, ô 13–24 và khóa hàng v5. Bước v5 → v6 đối chiếu đủ khóa của **cả hai** ngăn theo danh sách cố định, không lấy danh mục hiện hành làm định nghĩa v5. Từ chối dữ liệu trộn phiên bản, kể cả khóa món bằng 0 hoặc consumed trong v5. Bổ sung giá trị mặc định bằng bản sao. Kiểm toàn bộ kết quả, khóa lồng nhau, giới hạn và số dư trước khi trả về.

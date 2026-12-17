@@ -4,6 +4,7 @@ import { caseExclusions, functional, performancePlan } from './test-policy.mjs'
 // dependencies such as a catch becoming inventory and surviving a reload.
 // [minimum tier, direct unit suites, direct browser specs, dependent journeys]
 export const modules = {
+  environment: [2, 'environment animals farm-session expansion', 'environment', 'scene farm animals depth fishing inventory surroundings'],
   decor:     [2, 'decor fixtures migration cooking farm animals fishing', 'decor', 'fixtures inventory cooking fishing farm animals'],
   cooking:   [2, 'cooking migration inventory fixtures', 'cooking', 'fixtures inventory fishing'],
   animals:   [1, 'animals bonding', 'animals', 'depth inventory fixtures'],
@@ -34,6 +35,7 @@ export const modules = {
 }
 
 const rules = [
+  [/^src\/core\/environment\.ts$/, 'environment'],
   [/^src\/(world\/decor\.ts|render\/decor\.ts|ui\/(Homestead\.tsx|homestead\.css))$/, 'decor'],
   [/^src\/(farm\/cooking\.ts|ui\/(Kitchen\.tsx|kitchen\.css)|render\/kitchen\.ts)$/, 'cooking'],
   [/^src\/render\/(gardenRig|wateringRig|hoeRig|harvestBasket)\.ts$/, 'gardenTool'],
@@ -190,6 +192,10 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
   if (files.includes('src/render/tackle.ts')) unit.add('tests/unit/hands.test.ts')
   if (level === 2) {
     // validFarm reconciles every fish ID across both stocks and the journal.
+    if ([...affected].some(name => ['clock','session','shell','farm','animals','fishing','save','world'].includes(name))) {
+      unit.add('tests/unit/environment.test.ts')
+      browser.add('tests/browser/environment.spec.ts')
+    }
     if (files.includes('src/farm/farm.ts')) browser.add('tests/browser/fishing.spec.ts')
     for (const name of ['save', 'farm-session', 'farm', 'loop', 'fishing']) unit.add('tests/unit/' + name + '.test.ts')
     browser.add('tests/browser/loading.spec.ts')

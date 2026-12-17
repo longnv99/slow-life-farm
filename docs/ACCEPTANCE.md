@@ -33,7 +33,7 @@ Mỗi phase cần bằng chứng typecheck, lint, unit liên quan, build, browse
 - 06A sau 06 — PA-01–04, gồm [PA-03a về WASD khi xoay](../phases/06a-player.md), WORLD-01–04, SAVE-01–05, FISH-01–05 và hồi quy chung.
 - 06B sau 06A — PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05. [D67 và D69](DECISIONS.md) cho phép triển khai PB-01–04, PB-05A, PB-05B và PB-06 khi 06A PARTIAL. 06B dừng tại PB-06, vẫn PARTIAL khi 07 mở theo D79. Giữ nguyên nghiệm thu 06A và 06B. Mẫu nhà và thời tiết ở đây không thay gate 07/08.
 - 07-homestead — [D79](DECISIONS.md) thay điểm dừng sau PB-06, cho mở 07 khi 06A/06B còn PARTIAL. Giữ mọi gate cũ. 07A LIFE-05 và H01–08 (H04 bàn giao Auto cho 08), 07B SAVE-01–05 và FISH-01–05 (nền dữ liệu LIFE-03/04/06), 07C LIFE-03/05 và H09–11, 07D LIFE-04–06 và H12–16 (D79 mở đến bước này). Nghiệm thu chung LIFE-03–06, không chặn lối, SAVE-01–05, FISH-01–05 và hồi quy chung trên toàn diff từ `6d02ffd`.
-- 08-environment sau 07 — ENV-01–07; UX-05.
+- [08-environment](../phases/08-environment.md) sau 07 — ENV-01–07 và UX-05. [D84](DECISIONS.md) chỉ mở có điều kiện 08A (ENV-01–03 trên mock). 08B kiểm nguồn và mode, 08C kiểm hình và đèn, 08D kiểm âm. Giữ đủ gate tích hợp, ENV-07 cần live thật.
 - 09-visuals sau 08 — VA-00–09, UX-04 và UX-07, không placeholder cuối; regression pass.
 - 10-ux sau 09 — UI-00–05, UX-01–03 và UX-06, SAVE-01–05.
 - 11-qa sau 10 — PF-00–05, AN-05, QA-01–05; mọi AC core pass.

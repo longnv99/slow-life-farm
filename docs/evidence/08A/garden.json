@@ -1,0 +1,112 @@
+{
+  "ms": 21149,
+  "errors": [],
+  "inspector": "Xà lách · Đã gieo\nẨm 40% · Đủ ẩm\n1× · ≈ 8 phút",
+  "log": [
+    {
+      "type": "Digit2",
+      "at": 4.7,
+      "ms": 0
+    },
+    {
+      "type": "KeyE",
+      "at": 8.9,
+      "ms": 0
+    },
+    {
+      "type": "Digit3",
+      "at": 12.4,
+      "ms": 0
+    },
+    {
+      "type": "KeyE",
+      "at": 14.2,
+      "ms": 0
+    },
+    {
+      "type": "Digit4",
+      "at": 15.9,
+      "ms": 0
+    },
+    {
+      "type": "KeyE",
+      "at": 21,
+      "ms": 0
+    },
+    {
+      "type": "put",
+      "at": 41,
+      "ms": 0
+    },
+    {
+      "type": "committed",
+      "at": 41.9,
+      "ms": 0
+    },
+    {
+      "type": "rAF",
+      "at": 66.7,
+      "ms": 183.2
+    },
+    {
+      "type": "long task",
+      "at": 67.8,
+      "ms": 189
+    },
+    {
+      "type": "getProgramInfoLog",
+      "at": 85.5,
+      "ms": 164.8
+    },
+    {
+      "type": "rAF",
+      "at": 266.7,
+      "ms": 100
+    },
+    {
+      "type": "put",
+      "at": 269.7,
+      "ms": 0
+    },
+    {
+      "type": "committed",
+      "at": 276.5,
+      "ms": 0
+    },
+    {
+      "type": "put",
+      "at": 281.4,
+      "ms": 0
+    },
+    {
+      "type": "committed",
+      "at": 283.4,
+      "ms": 0
+    },
+    {
+      "type": "rAF",
+      "at": 916.6,
+      "ms": 116.6
+    },
+    {
+      "type": "long task",
+      "at": 929.5,
+      "ms": 110
+    },
+    {
+      "type": "getProgramInfoLog",
+      "at": 931.2,
+      "ms": 105.8
+    },
+    {
+      "type": "put",
+      "at": 1961.4,
+      "ms": 0
+    },
+    {
+      "type": "committed",
+      "at": 1963,
+      "ms": 0
+    }
+  ]
+}

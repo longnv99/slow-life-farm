@@ -9,6 +9,7 @@ import { trade, relief, type Order } from '../inventory/trade'
 import { Fishing } from '../fishing/fishing'
 import { record, total } from '../fishing/journal'
 import type { Water } from '../fishing/config'
+import type { EnvironmentSnapshot } from '../core/environment'
 import { Agent } from '../animals/ai'
 import { gesture, type Gesture } from '../animals/gesture'
 import { collect, tend } from '../animals/actions'
@@ -168,20 +169,25 @@ export class FarmSession {
     return { ...this.farm, herd: { ...herd, animals } }
   }
 
-  step(seconds: number, pulse: boolean, weather: Weather, eye?: Pose, night = false) {
+  // Interaction can call angle later in this same tick, after movement and AI.
+  private tickWater: Water | undefined
+
+  step(seconds: number, pulse: boolean, sample: Weather | EnvironmentSnapshot, eye?: Pose, night = false) {
     if (this.status !== 'ready' || this.trading) return
     if (this.decor.held) {
       this.decor.elapsed += seconds
       this.decor.turn = Math.max(0, this.decor.turn-seconds)
     }
     if (this.creative) return
+    this.tickWater = typeof sample === 'string' ? undefined : sample.water
+    const weather = typeof sample === 'string' ? sample : sample.weather
     this.time += seconds
     if (this.caring && this.time - this.caring.intent.start > this.caring.duration + .48)
       this.caring = undefined
     if (eye) {
       this.fixtures.step(seconds, this.time, eye, this.agents, this.farm.herd.open)
       let herd = this.farm.herd
-      const sky = { night, rain: weather === 'rain' }
+      const sky = typeof sample === 'string' ? { night, rain: weather === 'rain' } : sample
       for (const agent of this.agents) herd = agent.step(herd, this.agents, eye, sky, this.tick, seconds, this.gate)
       this.tick++
       if (herd !== this.farm.herd) {
@@ -195,7 +201,7 @@ export class FarmSession {
     this.changed(active - this.lastSaved >= 2 || active % 30 === 0)
   }
 
-  angle(eye: Pose, dt: number, press: boolean, held: boolean, water?: Water) {
+  angle(eye: Pose, dt: number, press: boolean, held: boolean, water = this.tickWater) {
     if (this.creative || this.status !== 'ready' || this.savingCatch || this.trading) return
     const caught = this.fishing.step(eye, dt, press, held, total(this.farm.journal) + 1, water)
     if (!caught) return
