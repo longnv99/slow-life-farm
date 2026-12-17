@@ -218,6 +218,11 @@ export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tack
   }
   return {
     update, creel,
+    // The roll is already settled when the float lands. Keep the cached
+    // specimen hidden until update() actually presents it.
+    prepare(id: FishId) {
+      if (!models.has(id)) return obtain(id).mesh
+    },
     get cue() { return cue },
     get follow() { return 1 - ease((departing - .82) / .43) },
     get fish() { return current?.mesh },

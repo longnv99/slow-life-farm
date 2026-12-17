@@ -22,12 +22,18 @@
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D88](DECISIONS.md) chỉ tới 09.0A. |
 | [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | DONE | [VA-00](evidence/09.0/README.md) PASS sau khi chủ dự án duyệt [sáu góc](evidence/09.0/review.html) và ba hướng mẫu tại `b5c195a` theo D88. |
-| [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 · Dừng trước 09.1. |
+| [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Dừng trước 09.1. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 09.0A · Ổn định bổ sung · 17/12/2026 · VA-00A PARTIAL
+
+- [D89](DECISIONS.md), base `bff7a97`, Lake-Brg6l4ob. [So sánh và hồ sơ](evidence/09.0A-stabilization/README.md) · Chuẩn bị có chọn lọc shader, một thân gà và mẫu cá lúc Waiting, vẽ canvas trong lúc chờ, gom kim loại đèn, giới hạn tiền cảnh gương Medium. Giữ input, gameplay và save.
+- `test:changed` phiên `stab09a-1217`, T2 Extended/P2, 46 kiểm tra chiến lược, 299 unit và 105 Chromium qua. Hiên 133,3 → 33,5 ms, đỉnh draw đàn Low/Medium 118/209 → 106/175. Bến còn 133,3 ms, phím 6 lạnh có lượt 424 ms.
+- **Development Acceptance** · Đề xuất xét mẫu 09.1 có điều kiện sau khi chủ dự án giao riêng, kiểm VA00-01 trước tăng tải. Dừng tại D89. **Release Acceptance** · Chưa đạt. Giữ issue, 06A–08 PARTIAL và thiết bị thật UNVERIFIED.
 
 ## 09.0A · 17/12/2026 · VA-00A PARTIAL
 

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { CatmullRomCurve3, Color, MeshStandardMaterial, PointLight, TubeGeometry, Vector3 } from 'three'
+import { CatmullRomCurve3, Color, CylinderGeometry, MeshStandardMaterial, PointLight, TorusGeometry, TubeGeometry, Vector3 } from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { useFrame } from '@react-three/fiber'
 import { bodies } from '../world/layout'
 import type { Batch } from './batch'
@@ -41,7 +42,28 @@ function Rope({ x, z }: { x: number; z: number }) {
 }
 
 const glow = new Color('#ffd77b')
+// Keep the post, bulb and point light independent. Only the fixed metal
+// parts of a single lantern share both a material and a culling volume.
+export function lanternParts() {
+  const caps = mergeGeometries([
+    new CylinderGeometry(.15, .164, .09, 12).translate(0, .055, 0),
+    new CylinderGeometry(.055, .19, .09, 12).translate(0, .375, 0),
+    new CylinderGeometry(.05, .061, .09, 12).translate(0, .43, 0),
+  ])
+  const frame = mergeGeometries([
+    new CylinderGeometry(.011, .011, .28, 8).translate(-.132, .22, 0),
+    new CylinderGeometry(.011, .011, .28, 8).translate(.132, .22, 0),
+    new TorusGeometry(.095, .009, 8, 24, Math.PI).translate(0, .45, 0),
+  ])
+  return { caps, frame }
+}
+
 function Lantern({ id, fixtures }: { id: string; fixtures: Fixtures }) {
+  const { caps, frame } = useMemo(lanternParts, [])
+  useEffect(() => () => {
+    caps.dispose()
+    frame.dispose()
+  }, [caps, frame])
   const light = useRef<PointLight>(null)
   const material = useRef<MeshStandardMaterial>(null)
   const { x, z, h } = bodies.find((body) => body.id === id)!
@@ -65,27 +87,10 @@ function Lantern({ id, fixtures }: { id: string; fixtures: Fixtures }) {
         <cylinderGeometry args={[0.12, 0.126, 0.28, 12]} />
         <meshStandardMaterial ref={material} emissive={glow} color="#534930" />
       </mesh>
-      {[0.055, 0.375, 0.43].map((y, i) => (
-        <mesh key={y} position-y={y}>
-          <cylinderGeometry
-            args={[
-              i === 1 ? 0.055 : i === 0 ? 0.15 : 0.05,
-              i === 1 ? 0.19 : i === 0 ? 0.164 : 0.061,
-              0.09,
-              12,
-            ]}
-          />
-          <meshStandardMaterial color="#45352b" metalness={0.45} roughness={0.45} />
-        </mesh>
-      ))}
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[side * 0.132, 0.22, 0]}>
-          <cylinderGeometry args={[0.011, 0.011, 0.28, 8]} />
-          <meshStandardMaterial color="#473425" />
-        </mesh>
-      ))}
-      <mesh position-y={0.45}>
-        <torusGeometry args={[0.095, 0.009, 8, 24, Math.PI]} />
+      <mesh geometry={caps}>
+        <meshStandardMaterial color="#45352b" metalness={0.45} roughness={0.45} />
+      </mesh>
+      <mesh geometry={frame}>
         <meshStandardMaterial color="#473425" />
       </mesh>
     </group>

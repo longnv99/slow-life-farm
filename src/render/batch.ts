@@ -20,11 +20,8 @@ import {
 import { generator } from '../world/layout'
 import { pineTexture } from './shore'
 
-function wood() {
+function paintWood(canvas: HTMLCanvasElement) {
   const random = generator(547)
-  const canvas = document.createElement('canvas')
-  canvas.width = 1024
-  canvas.height = 512
   // Thousands of tiny paths followed by a one-time read for WebGL texture upload.
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!
   ctx.fillStyle = '#b07c55'
@@ -39,17 +36,10 @@ function wood() {
     ctx.quadraticCurveTo(x + 72, y + random() * 9, x + random() * 290, y + random() * 4)
     ctx.stroke()
   }
-  const texture = new CanvasTexture(canvas)
-  texture.wrapS = texture.wrapT = RepeatWrapping
-  texture.colorSpace = SRGBColorSpace
-  texture.anisotropy = 4
-  return texture
 }
 
-function soil() {
+function paintSoil(tile: HTMLCanvasElement) {
   const rand = generator(420)
-  const tile = document.createElement('canvas')
-  tile.width = tile.height = 512
   const c = tile.getContext('2d', { willReadFrequently: true })!
   c.fillStyle = '#67412a'
   c.fillRect(0, 0, 512, 512)
@@ -64,15 +54,23 @@ function soil() {
     c.fillStyle = '#f1bb7445'
     c.fillRect(x - size * 0.5, y - size * 0.65, size, 1)
   }
-  const map = new CanvasTexture(tile)
-  map.colorSpace = SRGBColorSpace
-  map.anisotropy = 4
-  return map
 }
 
 // Each map has a fixed seed and sampler. Own one set for the lifetime of the scene.
-export function createMaps() {
-  return { wood: wood(), pine: pineTexture(), soil: soil() }
+export function createMaps(pending: Array<() => void>) {
+  function tile(width: number, paint: (canvas: HTMLCanvasElement) => void) {
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = 512
+    const map = new CanvasTexture(canvas)
+    map.colorSpace = SRGBColorSpace
+    map.anisotropy = 4
+    pending.push(() => paint(canvas))
+    return map
+  }
+  const wood = tile(1024, paintWood)
+  wood.wrapS = wood.wrapT = RepeatWrapping
+  return { wood, pine: pineTexture(), soil: tile(512, paintSoil) }
 }
 
 export type Maps = ReturnType<typeof createMaps>

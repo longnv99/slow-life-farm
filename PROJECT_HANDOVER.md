@@ -3,6 +3,11 @@
 
 **Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. Dừng trước 09.1.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
 
+### Sau lượt ổn định 09.0A · 17/12/2026
+
+- [D89](docs/DECISIONS.md) · [VA-00A PARTIAL và bảng trước/sau](docs/evidence/09.0A-stabilization/README.md) từ `bff7a97`, diff Lake-Brg6l4ob. Một lượt T2 Extended qua 299 unit và 105 Chromium. P2 hiên hết spike >100 ms trên ba mẫu, đỉnh draw đàn Low/Medium 106/175. Tải lạnh trung vị đến khi nhận cần 2.668 → 2.327 ms. Giữ VA00A-01/02/03, nhịp bến mưa E08-01 và [issue cũ](docs/KNOWN_ISSUES.md).
+- **Development Acceptance** · D89 kết thúc. Đề xuất chủ dự án xét giao riêng mẫu địa hình V1–V2 trong 09.1, kiểm VA00-01 trước tăng tải và dừng ở mẫu. Chưa mở 09.1. **Release Acceptance** · Chưa đạt. Không giảm trần hoặc làm tròn High, không suy kết quả máy thật. Giữ 06A–08 PARTIAL. Đo sâu tải, bến và thiết bị ở 11.
+
 ### Sau 09.0A · 17/12/2026
 
 - [D88](docs/DECISIONS.md) xác nhận chủ dự án duyệt VA-00 tại `b5c195a`. Giữ mốc toàn 09 `aca5bf1`. [VA-00A](docs/evidence/09.0A/README.md) trên Lake-C0lo_B-5 chưa commit. [So ảnh](docs/evidence/09.0A/review.html) và [cách chạy](docs/RENDERING.md). Thêm `?env=V2&quality=medium`, thay mức bằng low hoặc high khi mở. Không có chuyển nóng hay Auto hoàn chỉnh.

@@ -1,5 +1,12 @@
 # Known issues
 
+## 09.0A · [Ổn định D89](evidence/09.0A-stabilization/README.md) · 17/12/2026 · Lake-Brg6l4ob
+
+- **VA00A-03 · OPEN** · [Hiên](evidence/09.0A-stabilization/porch.json) không tái hiện >50 ms ở ba lượt Medium, đỉnh 33,5 ms. Mười lần lia tối đa 33,3 ms. Kiểm lại lần đầu sau đổi cảnh, driver hoặc tăng tải, còn cảnh báo bỏ bước ngoài đoạn đo.
+- **VA00A-02 · OPEN** · [Ba cặp tải](evidence/09.0A-stabilization/loading.json) giảm trung vị mở → nhận 6, nhưng còn 424 ms sau keydown lạnh và 36,6 ms khi lặp. Kiểm riêng rAF sau HUD, CPU/GPU, cache shader và điều khiển ở 11.0/11.2.
+- **E08-01 · OPEN** · [Bến V5](evidence/09.0A-stabilization/dock.json) còn 133,3 ms sát giật, 116,6 ms sau nhả. Tách chờ driver sau draw đầu, âm thanh, input và tick ở 11. Không đóng kính hoặc E08-02.
+- **VA00A-01 · OPEN** · [Đàn → hồ](evidence/09.0A-stabilization/passes.json) Low/Medium còn dư 14/45 draw trong mẫu. Kiểm vùng chuyển Low, V2, V4, High và máy đích ở 11.0/11.5. Giữ VA00-01 trước tăng tải tại V2.
+
 ## 09.0A · VA-00A · 17/12/2026 · Lake-C0lo_B-5
 
 - **VA00-01 · OPEN** · [Điều tra giới hạn tại V2](evidence/09.0A/README.md). Thấy khoảng chờ GPU command buffer trùng nhịp cập nhật đàn sau độ ẩm. Đã loại upload màu đất lặp và gương khuất, chưa cô lập nguyên nhân duy nhất. Kiểm lại F01/F06/F13 tại đúng tick 1560–1561 với save, lệnh và tải tăng trước khi nhân rộng, sau đó ở 11.0/11.2. Không nhập issue với PB04-02.

@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
-  BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene,
+  BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SkinnedMesh,
   Texture, Vector3, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
-import { disposeScene, graphics, Reflection } from '../../src/render/graphics'
+import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
+import { lanternParts } from '../../src/render/Deck'
+import { hands } from '../../src/render/hands'
 import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
 import { Batch } from '../../src/render/batch'
@@ -111,14 +113,15 @@ describe('VA-00A', () => {
     }
   })
 
-  it('clips the foreground only in the Low mirror and retains the dock and shore', () => {
+  it.each(['low', 'medium', 'high'])('retains dock and shore with %s mirror clipping', level => {
     const eye = new PerspectiveCamera(70, 16/9, .05, 420)
-    const pass = new Reflection(graphics('?quality=low'))
+    const pass = new Reflection(graphics('?quality=' + level))
     const gl = { getRenderTarget: () => null, setRenderTarget: vi.fn(), render: vi.fn() } as unknown as WebGLRenderer
     eye.position.set(23.8, 2.13, 5.3)
     eye.rotation.set(-.13, .5125, 0, 'YXZ')
     pass.draw(gl, new Scene(), eye, [])
-    expect(pass.camera.near).toBeGreaterThan(20)
+    if (level === 'high') expect(pass.camera.near).toBe(.05)
+    else expect(pass.camera.near).toBeGreaterThan(20)
     expect(pass.camera.near).toBeLessThan(21)
     expect(eye.near).toBe(.05)
     expect(pass.needsPass(eye, false)).toBe(false)
@@ -167,6 +170,39 @@ describe('VA-00A', () => {
     }
     disposeScene(root)
     expect(dispose).toHaveBeenCalledOnce()
+  })
+
+  it('primes only one unlocked skin and skips disabled culling', () => {
+    const hidden = new Group().add(new SkinnedMesh())
+    hidden.visible = false
+    const first = new SkinnedMesh(), other = new SkinnedMesh()
+    const group = new Group().add(hidden, first, other)
+    expect(primeSkin(group)).toBe(first)
+    expect(first.frustumCulled).toBe(false)
+    expect(hidden.children[0]!.frustumCulled).toBe(true)
+    expect(other.frustumCulled).toBe(true)
+    group.remove(other)
+    expect(primeSkin(group)).toBeUndefined()
+  })
+
+  it('prepares a single hidden specimen per species without starting a catch', () => {
+    const rig = hands()
+    expect(rig.catchRig.prepare('trout')?.visible).toBe(false)
+    expect(rig.catchRig.prepare('trout')).toBeUndefined()
+    expect(rig.catchRig.prepare('tilapia')?.visible).toBe(false)
+    expect(rig.catchRig.fish).toBeUndefined()
+    expect(rig.catchRig.active).toBe(false)
+    disposeScene(rig.group)
+  })
+
+  it('keeps all cap and handle triangles when merging lantern hardware', () => {
+    const { caps, frame } = lanternParts()
+    expect(caps.index!.count / 3).toBe(3 * 12 * 4)
+    expect(frame.index!.count / 3).toBe(2 * 8 * 4 + 8 * 24 * 2)
+    frame.computeBoundingBox()
+    expect(frame.boundingBox!.max.y).toBeCloseTo(.554)
+    caps.dispose()
+    frame.dispose()
   })
 
   it('retires each shared resource once with the owning scene', () => {

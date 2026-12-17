@@ -4,6 +4,8 @@
 
 [D88](DECISIONS.md) ghi nhận chủ dự án duyệt V1–V6 và hướng A, B, C tại `b5c195a`. Thử mesh tay chung khi được giao, giữ solver và anchor, chốt nhánh sau 09.3. Chưa duyệt art cuối. [Hồ sơ 09.0A](evidence/09.0A/README.md) do dự án ghi ngoài dist, cùng fixture VA-00. Giữ nguồn, giấy phép, tỷ lệ và quyền cũ. Không nhập model, ảnh, font, âm thanh, decoder hay dependency mới.
 
+[D89](DECISIONS.md) giữ seed, kích thước và sampler của canvas. Hàng đợi vẽ thuộc cảnh, rút hết trước lần render đầu. Cụm kim loại đèn ghép thành hai geometry theo vật liệu cho từng đèn và hủy khi tháo đèn. Shader da dùng chính một con đã mở. Mẫu cá ẩn tạo lúc Waiting nếu có hỗ trợ, tối đa một mesh mỗi loài trong rig, dùng lại khi giật hoặc nâng cá, hủy theo cảnh. Không ghi cache đồ họa vào save. Ảnh, clip và log bổ sung thuộc dự án, nằm ngoài dist.
+
 | Tài nguyên hiện có | Sở hữu và vòng đời trên [renderer](RENDERING.md) |
 |---|---|
 | Gỗ 1024×512, đất 512², thông 256×640, nền 1024² hoặc 2048², grain 512², biển và bóng tiếp xúc 64² của đàn | Canvas tạo cục bộ. Một bộ maps cho mỗi View, chia sẻ qua Batch, bờ và luống. Material giữ tham chiếu, dispose texture một lần khi cả View nghỉ. Canvas do GC thu sau khi hết tham chiếu. Không có ImageBitmap cần close. |

@@ -9,7 +9,7 @@ import {
   PerspectiveCamera,
   type Object3D,
 } from 'three'
-import { disposeScene, graphics, lakeWidth, landscapeLayer, Reflection, type Graphics } from './graphics'
+import { disposeScene, graphics, lakeWidth, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
 import { cameraMotion } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
@@ -54,14 +54,15 @@ type Props = CameraOptions & {
 
 function build(profile: Graphics) {
   const low = profile.level === 'low'
-  const maps = createMaps()
+  const pending: Array<() => void> = []
+  const maps = createMaps(pending)
   const b = new Batch(maps)
   structures(b)
   deck(b)
   nature(b, low)
   const flock = chickens(b)
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
-  const field = terrain(air, profile.terrain)
+  const field = terrain(air, profile.terrain, pending)
   const world = b.finish(field.moisture)
   const foliage = breeze(world), effects = traces(air)
   const shore = createShore(maps.pine)
@@ -73,7 +74,7 @@ function build(profile: Graphics) {
     shore.traverse(mesh => mesh.layers.enable(landscapeLayer))
   }
   world.add(field.mesh, shore, effects.group)
-  return { world, beds: garden(maps, profile.crops), flock, air, field, foliage, effects }
+  return { world, beds: garden(maps, profile.crops), flock, air, field, foliage, effects, pending }
 }
 
 // Only the completed screen pass counts. The mirror renders the same scene first.
@@ -103,7 +104,7 @@ function View(props: Props & { profile: Graphics }) {
   const gl = useThree((state) => state.gl)
   const { profile } = props
   const low = profile.level === 'low'
-  const { world, beds, flock, air, field, foliage, effects } = useMemo(() => build(profile), [profile])
+  const { world, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
   const light = useMemo(lighting, [])
   const water = useRef<Mesh>(null)
   const highlight = useMemo(focusMark, [])
@@ -123,7 +124,7 @@ function View(props: Props & { profile: Graphics }) {
   const interaction = useMemo(() => new Interaction(session), [session])
   const hudTime = useRef(0)
   const shadowReady = useRef(false)
-  const prepared = useRef(false)
+  const primer = useRef<ReturnType<typeof primeSkin>>(undefined)
   const reflection = useMemo(() => new Reflection(profile), [profile])
   const sceneRoot = useThree(state => state.scene)
   const sky = useRef<Mesh>(null)
@@ -177,6 +178,20 @@ function View(props: Props & { profile: Graphics }) {
       session.stopPresentation()
     }
   }, [paused, session, interaction, motion])
+
+  function finishMaps(warm: boolean) {
+    for (const paint of pending.splice(0)) paint()
+    if (!warm) return
+    // compile() queues programs but does not upload the signs and contact
+    // shadows outside the initial frustum. Upload only the unlocked ones.
+    const uploadMap = (object: Object3D) => {
+      if (object instanceof Mesh && object.material instanceof MeshBasicMaterial && object.material.map)
+        gl.initTexture(object.material.map)
+    }
+    world.traverseVisible(uploadMap)
+    beds.group.traverseVisible(uploadMap)
+    flock.group.traverseVisible(uploadMap)
+  }
 
   useFrame(({ camera, scene, invalidate }, dt) => {
     const line = session.fishing
@@ -283,9 +298,15 @@ function View(props: Props & { profile: Graphics }) {
     }
     // Queue both output variants together, before the first draw waits for a program.
     // Include the offscreen flock and its contact shadows before the first camera turn.
-    const warm = !prepared.current && gl.extensions.has('KHR_parallel_shader_compile')
+    if (primer.current) {
+      primer.current.frustumCulled = true
+      primer.current = undefined
+    }
+    const warm = pending.length > 0 && gl.extensions.has('KHR_parallel_shader_compile')
     if (warm) {
-      prepared.current = true
+      primer.current = primeSkin(flock.group)
+      if (sky.current) gl.compile(sky.current, camera, scene)
+      if (water.current) gl.compile(water.current, camera, scene)
       gl.compile(world, camera, scene)
       gl.compile(highlight.group, camera, scene)
       // Both trays share the liquid and steam shader variants. Queue them
@@ -296,24 +317,17 @@ function View(props: Props & { profile: Graphics }) {
       gl.compile(beds.seed, camera, scene)
       gl.compile(beds.particles, camera, scene)
     }
+    if (line.phase === 'Waiting' && gl.extensions.has('KHR_parallel_shader_compile')) {
+      const fish = rig.catchRig.prepare(line.species)
+      if (fish) gl.compile(fish, camera, scene)
+    }
     // Keep the recoverable in-memory farm, but show the saved plants after a failed pickup.
     if (beds.sync(session.status === 'error' ? session.inspection : session.farm, pose.current, session)) {
       shadowReady.current = false
       reflection.dirty = true
     }
     beds.animate(session, rig)
-    if (warm) {
-      gl.compile(flock.group, camera, scene)
-      // compile() queues programs but does not upload the signs and contact
-      // shadows outside the initial frustum. Upload only the unlocked ones.
-      const uploadMap = (object: Object3D) => {
-        if (object instanceof Mesh && object.material instanceof MeshBasicMaterial && object.material.map)
-          gl.initTexture(object.material.map)
-      }
-      world.traverseVisible(uploadMap)
-      beds.group.traverseVisible(uploadMap)
-      flock.group.traverseVisible(uploadMap)
-    }
+    if (warm) gl.compile(flock.group, camera, scene)
     if (!paused) {
       rhythm(care, session.time, sound)
       presentContacts(session.contacts, session.time, sound, input.touchAim && !steady ? haptic : undefined)
@@ -334,7 +348,12 @@ function View(props: Props & { profile: Graphics }) {
       (interaction.slot === 4 && body?.kind === 'animal')
     highlight.update(body, pose.current)
 
-    if (!water.current || !(camera instanceof PerspectiveCamera)) return
+    // Paint after queuing both variants but before either scene draw.
+    // The main pass still needs its maps with no mirror or no extension.
+    if (!water.current || !(camera instanceof PerspectiveCamera)) {
+      if (pending.length) finishMaps(warm)
+      return
+    }
     gl.shadowMap.autoUpdate = false
     const refresh = light.update(air, low, session.fixtures)
     if (refresh.shadows || !shadowReady.current) {
@@ -342,13 +361,18 @@ function View(props: Props & { profile: Graphics }) {
       shadowReady.current = true
     }
     if (refresh.mirror || refresh.shadows) reflection.dirty = true
-    if (!reflection.needsPass(camera, line.locked)) return
-    reflection.draw(gl, scene, camera, [water.current, rig.group, highlight.group, effects.group], warm ? () => {
+    const mirror = reflection.needsPass(camera, line.locked)
+    if (pending.length && (!warm || !mirror)) finishMaps(warm)
+    if (mirror) reflection.draw(gl, scene, camera, [water.current, rig.group, highlight.group, effects.group], warm ? () => {
+      if (sky.current) gl.compile(sky.current, reflection.camera, scene)
       gl.compile(world, reflection.camera, scene)
       gl.compile(flock.group, reflection.camera, scene)
       gl.compile(cabin.trays[0]!.cup, reflection.camera, scene)
       gl.compile(beds.seed, reflection.camera, scene)
       gl.compile(beds.particles, reflection.camera, scene)
+      // Same plain standard material variant as the dock ropes.
+      gl.compile(rig.fishing.knob, reflection.camera, scene)
+      finishMaps(warm)
     } : undefined)
   })
 

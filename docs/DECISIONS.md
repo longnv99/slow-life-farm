@@ -280,3 +280,11 @@ Chủ dự án duyệt [V1–V6](evidence/09.0/review.html) và [ba hướng A, 
 **Release Acceptance** · Chưa đạt. Giữ 06A–08 PARTIAL, PA02-01 FAIL, E08-01/02, mọi issue, ngưỡng và gate cũ. Android/iOS thật UNVERIFIED tới 11 hoặc trước release, vẫn cần duyệt hình, playtest, stress và soak.
 
 **Kết quả D88** · [VA-00A PARTIAL](evidence/09.0A/README.md). Mức khóa lúc mở theo URL để giữ một renderer và không thay trạng thái chơi giữa thao tác. Medium làm mốc, Low khi bộ nhớ báo ≤4 GiB hoặc chọn rõ. Tách nguồn ngẫu nhiên câu sau khi tái hiện lệch kết quả giữa các mức. Layer gương xa chỉ cho Low, giữ đủ đàn và cảnh chính. Chưa duyệt Auto hay UI. Hồi quy chức năng qua nhưng P2 hiên còn khựng lặp lúc lia, tải và High chưa đạt kết luận nghiệm thu. Dừng ở 09.0A. Chờ quyết định tiếp theo của chủ dự án.
+
+### D89 · Một lượt ổn định 09.0A · 17/12/2026
+
+**Development Acceptance** · Chủ dự án cho phép một lượt bổ sung trong [09.0A](../phases/09.0A-graphics.md) từ `bff7a97`, phiên `stab09a-1217`. Ưu tiên VA00A-03, VA00A-02, E08-01, rồi VA00A-01. Đối chiếu cả tải lẫn lần thao tác đầu, không dời khựng sang khởi động hoặc hạ chất lượng. Giữ phạm vi tương tác D88, đặc biệt lia camera, chọn dụng cụ, đàn, bến mưa, đèn và gương. Bảo toàn gameplay, input, save, FISH, farm clock và ngưỡng. Dừng trước 09.1 để chủ dự án xét VA-00A. Không commit, push hoặc deploy.
+
+**Release Acceptance** · Chưa đạt. Giữ D85–D88, issue cũ và các phần thiếu máy thật ở UNVERIFIED. Chuyển profiling sâu và phần phụ thuộc thiết bị sang 11 hoặc trước phát hành.
+
+**Kết quả D89** · [VA-00A PARTIAL](evidence/09.0A-stabilization/README.md). T2 Extended qua, ba mẫu P2 hiên không còn khung >50 ms. Bến mưa, lần chọn cần đầu và giới hạn thiết bị vẫn cần kiểm. Có thể trình chủ dự án xét mẫu 09.1 độc lập, giữ trần và kiểm VA00-01 trước tăng tải. Chưa cấp quyền mới. Release Acceptance chưa đạt.

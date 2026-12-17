@@ -13,10 +13,9 @@ import { bodies, generator, paths, trail, land, radius } from '../world/layout'
 import { paving } from '../world/ground'
 import type { Surroundings } from '../world/surroundings'
 
-export function terrain(air: Surroundings, size: number) {
+function paintGround(canvas: HTMLCanvasElement, grain: HTMLCanvasElement) {
   const random = generator(613)
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = size
+  const size = canvas.width
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!
   ctx.scale(size / 200, size / 200)
   ctx.translate(100, 100)
@@ -79,11 +78,6 @@ export function terrain(air: Surroundings, size: number) {
       ctx.fillRect(b.x - b.w / 2 - 0.06, b.z - b.d / 2 - 0.06, b.w + 0.12, b.d + 0.12)
     }
   }
-  const map = new CanvasTexture(canvas)
-  map.colorSpace = SRGBColorSpace
-  map.anisotropy = 4
-  const grain = document.createElement('canvas')
-  grain.width = grain.height = 512
   const brush = grain.getContext('2d', { willReadFrequently: true })!
   brush.fillStyle = '#aaaaaa'
   brush.fillRect(0, 0, 512, 512)
@@ -91,6 +85,17 @@ export function terrain(air: Surroundings, size: number) {
     brush.fillStyle = random() < 0.45 ? '#18110a44' : '#fffffe55'
     brush.fillRect(random() * 512, random() * 512, random() * 5 + 0.6, random() * 2 + 0.5)
   }
+}
+
+export function terrain(air: Surroundings, size: number, pending: Array<() => void>) {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  const grain = document.createElement('canvas')
+  grain.width = grain.height = 512
+  pending.push(() => paintGround(canvas, grain))
+  const map = new CanvasTexture(canvas)
+  map.colorSpace = SRGBColorSpace
+  map.anisotropy = 4
   const detail = new CanvasTexture(grain)
   detail.wrapS = detail.wrapT = RepeatWrapping
   detail.repeat.set(48, 48)

@@ -23,6 +23,17 @@ export type Graphics = ReturnType<typeof graphics>
 
 export const lakeWidth = 56
 export const landscapeLayer = 1
+
+// compile() alone does not exercise skinning on the GPU. Submit just one
+// representative to the normal passes, still clipped by the hardware.
+export function primeSkin(group: Group) {
+  let first: SkinnedMesh | undefined
+  group.traverseVisible(object => {
+    if (!first && object instanceof SkinnedMesh && object.frustumCulled) first = object
+  })
+  if (first) first.frustumCulled = false
+  return first
+}
 const half = lakeWidth / 2
 // Cover the whole plane, including the buried corners and a margin for waves.
 const surface = new Box3(new Vector3(-half, -.2, land.lakeZ-half), new Vector3(half, .2, land.lakeZ+half))
@@ -33,13 +44,15 @@ export class Reflection {
   private readonly optics = new Matrix4()
   private readonly forward = new Vector3()
   private readonly clipForeground: boolean
+  private readonly low: boolean
   private distant = false
   readonly camera = new PerspectiveCamera()
   readonly target: WebGLRenderTarget
   dirty = true
 
   constructor({ width, height, level }: Graphics) {
-    this.clipForeground = level === 'low'
+    this.low = level === 'low'
+    this.clipForeground = level !== 'high'
     this.target = new WebGLRenderTarget(width, height)
   }
 
@@ -75,7 +88,7 @@ export class Reflection {
       const distance = Math.hypot(mirror.position.x, mirror.position.z-land.lakeZ) - half
       // At least 19 m of dry ground separates the eye and the water.
       // Retain the skyline and large structures, not individual farm props.
-      this.distant = distance > (this.distant ? 19 : 22)
+      this.distant = this.low && distance > (this.distant ? 19 : 22)
       if (this.distant) mirror.layers.set(landscapeLayer)
       const projection = mirror.projectionMatrix.elements
       const diagonal = Math.hypot(1, 1/projection[0], 1/projection[5])
