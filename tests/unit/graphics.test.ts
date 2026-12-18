@@ -12,6 +12,9 @@ import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
 import { Batch } from '../../src/render/batch'
 import { breeze } from '../../src/render/breeze'
+import { groundCover } from '../../src/render/nature'
+import { Surroundings } from '../../src/world/surroundings'
+import { homePose } from '../../src/core/preview'
 import { pineGeometry, PineForest } from '../../src/render/pine'
 import { addStones, fieldSpan, stones } from '../../src/render/terrainDetail'
 import { bank, bodies, land, paths, trail } from '../../src/world/layout'
@@ -20,6 +23,54 @@ import { bank, bodies, land, paths, trail } from '../../src/world/layout'
 vi.mock('../../src/render/structures', () => ({
   extensions: () => ({ parts: [], barns: [], entry: new Group(), valve: new Group() }),
 }))
+
+describe('VA-02 grass', () => {
+  it.each([true, false])('keeps roots clear and buffers static across two-way culling, low=%s', low => {
+    const map = new CanvasTexture()
+    const batch = new Batch({ pine: map, soil: map, wood: map })
+    const roots = groundCover(batch, low)
+    const world = batch.finish()
+    const wind = breeze(world, low)
+    const tiles = world.children as InstancedMesh[]
+    const visible = () => tiles.filter(tile => tile.visible)
+    const initial = visible()
+    const versions = tiles.map(tile => tile.instanceMatrix.version)
+    const air = new Surroundings(low, 'calm')
+    const pose = homePose()
+    const g = tiles[0]!.geometry
+    expect(g.index!.count / 3).toBe(40)
+    expect(tiles.every(t => t.geometry === g && t.material === tiles[0]!.material && !t.castShadow)).toBe(true)
+    expect(initial.length).toBeGreaterThan(0)
+    expect(initial.length).toBeLessThan(tiles.length)
+    let living = 0, straw = 0, wet = 0, forest = 0, blocked = 0
+    const plots = bodies.filter(s => s.kind === 'plot')
+    for (const tile of tiles) {
+      const m = tile.instanceMatrix.array
+      for (let i = 0; i < m.length; i += 16) {
+        const x = m[i+12]!, z = m[i+14]!, h = m[i+5]!
+        const shore = bank(x,z)
+        if (shore < .079 || Math.abs(shore-land.trail) < .619 ||
+          Math.abs(x) < .61 && z > -13 && z < 2 ||
+          plots.some(p => Math.abs(x-p.x) < p.w/2 && Math.abs(z-p.z) < p.d/2)) blocked++
+        if (h > .03) living++
+        else if (z > 23 && x < -17 && x > -41 && z < 31) straw++
+        else if (Math.abs(x) > 45) forest++
+        if (shore < 1 && h > .3) wet++
+      }
+    }
+    expect(blocked).toBe(0)
+    expect(Math.min(straw, wet, forest)).toBeGreaterThan(0)
+    expect(roots.length).toBe(living * 3)
+    for (const direction of [1, -1]) for (let i = 0; i <= 60; i++) {
+      const x = direction > 0 ? i * .5 : 30-i*.5
+      wind.tick({ ...pose, x }, 1/60, air, false)
+      expect(visible().length).toBeLessThanOrEqual(9)
+      expect(tiles.every(t => t.visible || t.boundingBox!.distanceToPoint(new Vector3(x,0,0)) >= (low ? 8 : 10.5))).toBe(true)
+    }
+    expect(visible()).toEqual(initial)
+    expect(tiles.map(t => t.instanceMatrix.version)).toEqual(versions)
+  })
+})
 
 describe('VA-02 pines', () => {
   const trees = bodies.filter(b => b.kind === 'pine')

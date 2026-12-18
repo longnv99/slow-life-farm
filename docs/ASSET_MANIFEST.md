@@ -1,8 +1,13 @@
 # Asset manifest
 
+## 09.2B · Cỏ và thực vật sát đất · 18/12/2026
+
+- Hình học và phân bố do dự án tạo bằng mã, đơn vị mét, gốc ở đất. Dùng chung hình học lá, màu từng instance, mặt nạ tiếp xúc nền và trạng thái môi trường. Phân phối theo mã game. Không nhập tài nguyên, texture, giấy phép bên ngoài hay dependency. Ảnh và clip từ production chỉ phục vụ QA ngoài dist.
+- [Lake-Db9bK9RB](evidence/09.2B/images.json) · [Lá](../src/render/grass.ts) dựng theo trục Y, vị trí XZ và kích thước theo mét, 56 đỉnh và 40 tam giác mỗi cụm, không UV, không texture mới. Tái dùng mặt nạ nền, giải phóng theo View. [Chi phí](evidence/09.2B/cost.json). Chờ chủ dự án duyệt hình.
+
 ## 09.2A · Thông Đà Lạt · Lake-D34zazfM
 
-- Dự án tự tạo [hình học và chất liệu](../src/render/pine.ts), [bóng thông xa](../src/render/shore.ts) và [ảnh từ build](evidence/09.2A/images.json). Mã được phân phối cùng game, bằng chứng ở ngoài dist. Không nhập GLB, texture, rig, clip, thư viện hoặc tài nguyên mạng. Chủ dự án chưa duyệt mỹ thuật cuối.
+- Dự án tự tạo [hình học và chất liệu](../src/render/pine.ts), [bóng thông xa](../src/render/shore.ts) và [ảnh từ build](evidence/09.2A/images.json). Mã được phân phối cùng game, bằng chứng ở ngoài dist. Không nhập GLB, texture, rig, clip, thư viện hoặc tài nguyên mạng. Chủ dự án duyệt hình theo D96.
 - Mét, Y lên, neo tại XZ hiện có. 376 cây có proxy và 200 cây cảnh quan. Ba dáng × hai LOD chung vật liệu. Seed 235689, 1845, 739 cho hình học, 925 cho biến thể, 103 và 171 cho vỏ và lá. Không đổi chuỗi sinh cảnh quan.
 - Canvas RGBA8 512² có mip, khoảng 1,33 MiB. Nửa trái chứa vỏ lặp theo chiều dọc, chuyển sRGB sang tuyến tính trong shader, dùng chung cho bump. Nửa phải chứa hai hướng của một chùm kim tuyến tính, cắt alpha 0,32. Hai dải chân trời dùng chung silhouette 128×256 thay 256×640. Chênh texture ước tính +0,67 MiB kể cả mip. Mặt nạ 80 byte dùng chung để loại bản xa của các cây đã có bản gần. Dọn theo disposeScene.
 

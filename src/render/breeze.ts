@@ -1,5 +1,6 @@
 import { InstancedMesh, MeshStandardMaterial, Vector3, type Group } from 'three'
 import { PineForest } from './pine'
+import { grassMaterial } from './grass'
 import type { Pose } from '../world/navigation'
 import type { Surroundings } from '../world/surroundings'
 
@@ -21,12 +22,15 @@ const bend = `
   mvPosition.y *= 1. - min(.46, .23*a+.12*b)*anchor;
 `
 
-export function breeze(world: Group) {
+export function breeze(world: Group, low = false) {
   const wind = new Vector3(), brush = new Vector3(), tail = new Vector3()
   const uniforms = { breeze: { value: wind }, brush: { value: brush }, tail: { value: tail } }
   const occupied = new Set<number>()
   const cell = (x: number, z: number) => Math.floor(x*3)*1000 + Math.floor(z*3)
   let leaves: MeshStandardMaterial | undefined
+  const tiles: InstancedMesh[] = []
+  const damp = { value: 0 }, range = low ? 8 : 10.5
+  const grass = grassMaterial(wind, brush, tail, damp, range)
   const pines = world.children.find(child => child instanceof PineForest)
   for (const mesh of world.children) {
     if (!(mesh instanceof InstancedMesh) || !['bush','blade','bloom'].includes(mesh.name)) continue
@@ -34,6 +38,18 @@ export function breeze(world: Group) {
     // brush and trail deflection, and the vertical squash near the player.
     mesh.computeBoundingSphere()
     mesh.boundingSphere!.radius += 1
+    const data = mesh.instanceMatrix.array
+    for (let i = 0; i < data.length; i += 16) {
+      // Upright tuft Y scale distinguishes ground litter from living leaves.
+      if (mesh.name === 'blade' && data[i+5]! < .03) continue
+      if (data[i+13]! < 1) occupied.add(cell(data[i+12]!, data[i+14]!))
+    }
+    if (mesh.name === 'blade') {
+      mesh.material = grass
+      mesh.computeBoundingBox()
+      tiles.push(mesh)
+      continue
+    }
     const material: MeshStandardMaterial = leaves ??= mesh.material.clone()
     mesh.material = material
     material.onBeforeCompile = shader => {
@@ -46,18 +62,29 @@ export function breeze(world: Group) {
          gl_Position = projectionMatrix * mvPosition;`,
       )
     }
-    const data = mesh.instanceMatrix.array
-    for (let i = 12; i < data.length; i += 16)
-      if (data[i+1]! < 1) occupied.add(cell(data[i]!,data[i+2]!))
   }
 
-  let lastRustle = -Infinity
+  let lastRustle = -Infinity, tileX = Infinity, tileZ = Infinity
+  function cull(x: number, z: number) {
+    if (Math.abs(tileX-x) + Math.abs(tileZ-z) < .5) return
+    tileX = x
+    tileZ = z
+    for (const mesh of tiles) {
+      const { min, max } = mesh.boundingBox!
+      const dx = Math.max(min.x-x, x-max.x, 0), dz = Math.max(min.z-z, z-max.z, 0)
+      mesh.visible = dx*dx + dz*dz <= (range+.5)**2
+    }
+  }
+  cull(0, 0)
   function reset() {
+    cull(0, 0)
     brush.set(0,0,0)
     tail.copy(brush)
     lastRustle = -Infinity
   }
   function tick(p: Pose, dt: number, air: Surroundings, steady: boolean) {
+    cull(p.x, p.z)
+    damp.value = air.wetness
     const gain = air.wind ? (steady ? .28 : 1) : 0
     wind.set(air.time, air.sky.value.windX*gain, air.sky.value.windZ*gain)
     if (pines) {

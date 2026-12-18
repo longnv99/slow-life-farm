@@ -59,12 +59,12 @@ function build(profile: Graphics) {
   const b = new Batch(maps)
   structures(b)
   deck(b)
-  nature(b, low)
+  const roots = nature(b, low)
   const flock = chickens(b)
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
-  const field = terrain(air, profile.terrain, pending)
+  const field = terrain(air, profile.terrain, pending, roots)
   const world = b.finish(field.moisture)
-  const foliage = breeze(world), effects = traces(air)
+  const foliage = breeze(world, low), effects = traces(air)
   const shore = createShore(maps.pine)
   if (low) {
     for (const mesh of world.children) {

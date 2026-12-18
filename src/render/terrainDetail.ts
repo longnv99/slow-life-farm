@@ -97,7 +97,7 @@ export function addStones(rocks: Rock[], positions: number[], uv: number[], surf
 // One linear mask across the playable field. Keep a margin outside the fence
 // so edge texels on the hills never stretch a path or a tree shadow.
 export const fieldSpan = 160
-export function paintVerge(canvas: HTMLCanvasElement, rocks: Rock[]) {
+export function paintVerge(canvas: HTMLCanvasElement, rocks: Rock[], roots: number[] = []) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!
   const half = fieldSpan / 2
   const scale = canvas.width / fieldSpan
@@ -171,6 +171,26 @@ export function paintVerge(canvas: HTMLCanvasElement, rocks: Rock[]) {
     for (let i=0;i<5;i++) patch(s*(2.55+i*.86),-2.44,1.23,'#ff00ff')
     for (let i=0;i<4;i++) patch(s*(2.28+i*.84),-7.6,1.16,'#ff00ff')
   }
+
+  // Multiply only G once on the CPU. A canvas composite for each of the
+  // thousands of small roots is expensive even before the first upload.
+  if (!roots.length) return
+  const size = canvas.width
+  const image = ctx.getImageData(0, 0, size, size)
+  const pixels = image.data
+  for (let i = 0; i < roots.length; i += 3) {
+    const x = (roots[i]!+half)*scale - .5, z = (roots[i+1]!+half)*scale - .5
+    const radius = roots[i+2]! * scale
+    for (let v = Math.ceil(z-radius); v <= z+radius; v++) {
+      for (let u = Math.ceil(x-radius); u <= x+radius; u++) {
+        const r2 = (x-u)**2 + (z-v)**2
+        if (r2 >= radius*radius) continue
+        const green = (v*size+u)*4+1
+        pixels[green] = pixels[green]! * (.425+.575*Math.sqrt(r2)/radius)
+      }
+    }
+  }
+  ctx.putImageData(image,0,0)
 }
 
 // Keep the approved R bump. Fill unused channels with

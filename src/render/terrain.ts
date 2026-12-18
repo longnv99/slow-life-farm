@@ -28,7 +28,7 @@ function paintGrain(grain: HTMLCanvasElement) {
   }
 }
 
-export function terrain(air: Surroundings, size: number, pending: Array<() => void>) {
+export function terrain(air: Surroundings, size: number, pending: Array<() => void>, roots: number[]) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
   const grain = document.createElement('canvas')
@@ -36,7 +36,7 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
   const rocks = stones()
   pending.push(() => {
     paintGrain(grain)
-    paintVerge(canvas, rocks)
+    paintVerge(canvas, rocks, roots)
     detail.image.data = packGrain(grain)
     detail.needsUpdate = true
   })

@@ -12,12 +12,13 @@ import {
   Object3D,
   RepeatWrapping,
   SRGBColorSpace,
-  type BufferGeometry,
+  BufferGeometry,
   type Material,
   Matrix4,
 } from 'three'
 import { generator } from '../world/layout'
 import { pineTexture } from './shore'
+import { grassGeometry } from './grass'
 
 function paintWood(canvas: HTMLCanvasElement) {
   const random = generator(547)
@@ -211,7 +212,7 @@ export class Batch {
       bush: [new IcosahedronGeometry(0.55), matte],
       pane: [new BoxGeometry(), glass],
       bloom: [new IcosahedronGeometry(0.6), matte],
-      blade: [new CylinderGeometry(0, 0.5, 1, 3, 1, true), matte],
+      blade: [this.buckets.has('blade') ? grassGeometry() : new BufferGeometry(), matte],
     }
     const add = (shape: Shape, items: Instance[]) => {
       const [geo, mat] = geometry[shape]
@@ -235,9 +236,7 @@ export class Batch {
       const regions = new Map<number, Instance[]>()
       for (const item of items) {
         const m = item.matrix.elements
-        // Far bank, western pastures and the central farm. A fine grid
-        // costs more submissions than the small clumps it removes.
-        const key = m[14] < -16 ? 0 : m[12] < -13 ? 1 : 2
+        const key = Math.floor(m[12] / 12) * 100 + Math.floor(m[14] / 12)
         let region = regions.get(key)
         if (!region) regions.set(key, region = [])
         region.push(item)

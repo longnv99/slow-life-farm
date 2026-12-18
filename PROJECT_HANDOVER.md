@@ -1,13 +1,19 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 18/12/2026
 
-**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. D94 duyệt hình 09.1B, VA-01 PARTIAL. D95 cho phép nhân rộng 09.2A sau tự đánh giá. Dừng chờ duyệt cuối A.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+**Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. D94 duyệt hình 09.1B, VA-01 PARTIAL. D95 cho phép nhân rộng 09.2A sau tự đánh giá. D96 duyệt hình A và mở có điều kiện B. Dừng chờ duyệt cuối B.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
+
+### 09.2B · Cỏ và thực vật tầng thấp · 18/12/2026
+
+- [D96](docs/DECISIONS.md) ghi nhận chủ dự án duyệt mỹ thuật thông, thấy production ổn định, chưa cảm nhận khựng đáng kể. Local tại bc55507 khớp 5/5 hash bản A. Không suy build chính xác của lượt chơi. Giữ VA02A-01 và số đo cũ, chuyển tối ưu sâu thông sang 11.0/11.2.
+- [Kéo so bốn góc](docs/evidence/09.2B/review.html) · [Clip](docs/evidence/09.2B/wind.webm) · [Hồ sơ kiểm và giới hạn](docs/evidence/09.2B/README.md). bc55507 → Lake-Db9bK9RB. Cỏ theo vùng, bóng gốc, gió, mưa và tiếp xúc trên toàn bản đồ. Còn mép lá mảnh và lớp xa mỏng. 271 unit, 105 Chromium qua sau hai ca lỗi lần đầu. P2 hiên, FPS trung bình 37,44 → 41,22, p95 33,4 → 33,4 ms, 1 → 1 khung >100 ms.
+- **Development Acceptance** · Đề nghị xem độ cao ở bờ, độ thưa dưới thông, mép đường và khoảng trống trước máng. Chờ duyệt B, chưa mở C. **Release Acceptance** · VA-02 PARTIAL. Giữ mọi gate cũ, [VA02B-01/02](docs/KNOWN_ISSUES.md), PA02-01 FAIL và thiết bị thật UNVERIFIED.
 
 ### 09.2A · Thông toàn bản đồ · 18/12/2026
 
 - [Xem bốn cặp ảnh](docs/evidence/09.2A/review.html) và [clip gió](docs/evidence/09.2A/wind.webm). Chủ dự án duyệt độ thoáng tán, vỏ và gốc, dải đồi, phao và phản chiếu. Có thể còn mép lá mảnh và lặp dáng xa.
 - [Hồ sơ phiên pine092a-xe](docs/evidence/09.2A/README.md) · 5697073 → Lake-D34zazfM. 576 cây, hai dải xa, giữ thế giới, collision và save. T2 Standard qua 230 unit, 68 Chromium. P2 hiên p95 16,8 → 33,4 ms. [VA02A-01](docs/KNOWN_ISSUES.md) còn giảm FPS, cần điều kiện máy ổn định khi so lại.
-- **Development Acceptance** · D95 đã triển khai hết A, dừng chờ duyệt cuối, không mở 09.2B. **Release Acceptance** · VA-02 PARTIAL, giữ VA-01, VA-00A, 06A–08 PARTIAL, PA02-01 FAIL và các vấn đề cũ.
+- **Development Acceptance** · D95 đã triển khai hết A. D96 duyệt hình và chỉ mở B. **Release Acceptance** · VA-02 PARTIAL, giữ VA-01, VA-00A, 06A–08 PARTIAL, PA02-01 FAIL và các vấn đề cũ.
 
 ### 09.1B · Đã duyệt mỹ thuật địa hình · 18/12/2026
 

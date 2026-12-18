@@ -1,5 +1,11 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## Cỏ và tầng sát đất từ 09.2B
+
+- [Phân bố theo vùng](../src/render/nature.ts) lấy khoảng cách tới bờ và đường, khoảng trống quanh proxy, tán thông và khu vực chăm sóc. Hạt giống riêng từng ô gieo 10 m. Low bỏ một phần ứng viên và rút ngắn tầm chi tiết. Giữ lịch gieo hoa dại cũ.
+- [Lá](../src/render/grass.ts) gồm ba đoạn cong, tám lá mỗi instance, vật liệu Lambert hai mặt đặc, không alpha, nhận bóng, không thêm lượt đổ bóng. [Mặt nạ nền](../src/render/terrainDetail.ts) tối kênh G dưới rễ một lần. Trời ẩm làm lá rũ và sẫm hơn. [W01/W05](../src/render/breeze.ts) dùng cùng gió, vị trí và vệt trễ. Lá khô trên đất đứng yên.
+- Ô vẽ 12 m có matrix và màu cố định, cùng geometry và material. Khoảng xa thu dần chiều cao và bề ngang từng lá, cuối cùng còn vân đất. Tính theo vị trí người chơi cả khi vẽ gương. Loại nhóm ngoài tầm theo hộp bao XZ, đệm 0,5 m cho khoảng giữa hai lần cập nhật, nới sphere 1 m cho gió và tiếp xúc. [Hồ sơ chi phí](evidence/09.2B/README.md).
+
 ## Rừng thông từ 09.2A
 
 - [PineForest](../src/render/pine.ts) giữ ba nhóm hình và hai mức chi tiết mỗi nhóm. Chia gần ở 24 m, Low 18 m, cộng 1 m khi đi ra. Xét lại sau 0,5 m. Chồi phụ thu về nhánh mẹ từ 10 đến 2 m trước ngưỡng. Bounds bao thêm 2 m trong không gian model cho gió, nghiêng và biến thiên bề rộng. Culling theo nhóm, chưa loại từng cây.
@@ -20,12 +26,12 @@
 
 | Mức | Trần DPR | Shadow | Gương · chu kỳ tĩnh | Nền · cạnh px | LOD cây · m | Mật độ cỏ và giới hạn mưa |
 |---|---:|---:|---|---:|---:|---|
-| Low | 1 | 512 | 384×256 · 0,32 s | 1024 | 8 | 1.700 + 640 lượt gieo, 112 vệt |
-| Medium | 1,5 | 1024 | 768×512 · 0,16 s | 1024 | 10 | 4.100 + 1.430, 264 vệt |
-| High | 2 | 2048 | 960×640 · 0,16 s | 2048 | 12 | 4.100 + 1.430, 264 vệt |
+| Low | 1 | 512 | 384×256 · 0,32 s | 1024 | 8 | 12.998 cụm tới 8 m, 112 vệt |
+| Medium | 1,5 | 1024 | 768×512 · 0,16 s | 1024 | 10 | 19.548 cụm tới 10,5 m, 264 vệt |
+| High | 2 | 2048 | 960×640 · 0,16 s | 2048 | 12 | 19.548 cụm tới 10,5 m, 264 vệt |
 
 - Va chạm, tick, HUD, AI đàn, âm thanh và điều khiển đi chung. Phản hồi rung khi cá cắn dựa trên nguồn nhập chạm và Giảm rung. Tách reset phiên khỏi reset phần trình bày. [FarmSession](../src/farm/session.ts) lấy một seed lúc tạo để chuỗi roll câu độc lập với UUID đồ họa và âm thanh. Không thay trọng số loài, lực hoặc thời lượng trong config. Không thay số con hoặc shader nước, vật liệu tay, luống, phao và dây theo mức.
-- Ô camera 1 m. Đổi sang xa khi vượt mốc +1 m, về gần khi đến mốc −1 m. Đổi LOD làm mới bóng và đánh dấu gương. Giữ batch theo loài và giai đoạn. Cỏ tách bờ xa, đồng phía tây và phần còn lại, dùng chung geometry và material. Nới sphere lá 1 m cho gió và tiếp xúc, cây trồng 0,2 m cho nghiêng. Bóng tiếp xúc đàn lấy ma trận từng con vào một batch động. Các phần sơn ghép theo từng con, giữ từng đỉnh ở tọa độ cục bộ của khớp gốc. Không lọc bỏ khớp khỏi pose, âm hoặc anchor khi giảm draw.
+- Ô camera 1 m. Đổi sang xa khi vượt mốc +1 m, về gần khi đến mốc −1 m. Đổi LOD làm mới bóng và đánh dấu gương. Giữ batch theo loài và giai đoạn. Nới sphere lá 1 m cho gió và tiếp xúc, cây trồng 0,2 m cho nghiêng. Bóng tiếp xúc đàn lấy ma trận từng con vào một batch động. Các phần sơn ghép theo từng con, giữ từng đỉnh ở tọa độ cục bộ của khớp gốc. Không lọc bỏ khớp khỏi pose, âm hoặc anchor khi giảm draw.
 - Gương dùng frustum máy chính và hộp bao toàn mặt nước 56×56 m, đệm cao ±0,2 m. Chỉ bỏ nếu ngoài frustum, không đoán che khuất theo vật thể. Đánh dấu bẩn suốt đoạn khuất. So ma trận chiếu, pose, lệnh, hình học, trạng thái sáng và thời tiết. Cập nhật trước pass chính, khôi phục target và từng cờ visible cả khi lỗi. Giữ ngưỡng pitch khi câu và chu kỳ nền. Bóng vẫn có thể vẽ trong pass chính khi gương nghỉ. Trên Low và Medium, chiếu đĩa bán kính 28 m có đệm theo chiều cao lên trục camera gương để bỏ tiền cảnh trước điểm nước gần nhất. [Bờ](../src/world/layout.ts) xa nhất không quá 26,82 m, [terrain](../src/render/terrain.ts) phủ các góc còn lại. Khi đổi biên hồ phải kiểm lại giới hạn này. Ở góc xiên còn dùng cận dưới từ khoảng cách tới đĩa và nửa FOV chéo. Khi ở trên nước dùng near gốc. Trên Low, xa tâm hồ hơn 50 m thì gương chỉ lấy trời, đồi, cây lớn, nền, đá và các khối kiến trúc. Trở về đầy đủ từ 47 m. Layer 1 dành cho cảnh xa này, giữ layer 0 trên camera chính và cả hai layer cho camera bóng. Tất cả nguồn sáng tham gia cả hai mức.
 - Vite tách chunk Lake. Theo [D89](DECISIONS.md), khi có KHR_parallel_shader_compile, xếp hàng shader màn hình và gương khi có pass, vẽ các canvas gỗ, đất và nền trong lúc chờ rồi upload biển và bóng đã mở. Một SkinnedMesh đang hoạt động trong đàn bỏ kiểm frustum CPU đúng khung đầu để dùng thực chương trình và texture xương, GPU vẫn cắt theo camera. Khôi phục trước khung kế. Khi chờ cá, chuẩn bị mẫu ẩn của đúng loài một lần. Thiếu extension thì vẽ canvas trước pass đầu và để Three biên dịch khi dùng. HUD vẫn đợi sau main, không thêm chờ GPU. Không lặp chuẩn bị toàn cảnh khi thay luống hoặc LOD. Không thêm nguồn tải bất đồng bộ, decoder hay asset ngoài. Khi mất context, dừng và tải lại theo App. [Vòng đời](ASSET_MANIFEST.md) và [đo trên build](evidence/09.0A/README.md).
 

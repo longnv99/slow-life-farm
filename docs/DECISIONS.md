@@ -330,3 +330,13 @@ Chủ dự án chấp nhận [hình ảnh mẫu địa hình 09.1A](evidence/09.
 **Release Acceptance** · Chủ dự án giữ quyền duyệt mỹ thuật cuối. Không nâng VA-01 hoặc các gate cũ, không đóng issue theo kết quả mẫu.
 
 **Kết quả D95** · [Lake-D34zazfM](evidence/09.2A/README.md) dùng atlas tự sinh và ba nhóm thông xa cố định, mặt nạ loại cây trùng và ba nhóm gần cập nhật riêng. Loại phương án cập nhật hai buffer và bảng texture do khựng tái hiện. Giữ VA02A-01 mở, chưa có quyết định duyệt mỹ thuật cuối hoặc mở B.
+
+### D96 · Duyệt hình thông và mở có điều kiện 09.2B · 18/12/2026
+
+Chủ dự án duyệt mỹ thuật [09.2A](evidence/09.2A/README.md). Khi chơi production, chủ dự án thấy ổn định, chưa cảm nhận giật khựng đáng kể. Đã đối chiếu SHA-256 đủ năm tệp dist tại máy ở main sạch `bc55507f3366e2ba7cc319d628cdd637ed9fe8d2` với [Lake-D34zazfM](evidence/09.2A/images.json). Chưa có hash hoặc thông tin máy của chính lượt chơi. Giữ [VA02A-01](KNOWN_ISSUES.md), toàn bộ benchmark và ngưỡng. Hoãn tối ưu sâu rừng thông tới 11.0/11.2, không mở phiên ổn định rừng riêng.
+
+**Development Acceptance** · Chủ dự án cho phép riêng [09.2B](../phases/09.2-vegetation.md) theo D85. Base bước `bc55507`, toàn 09.2 `5697073`, toàn 09 `aca5bf1`. Session `grass092b-xe`, sub-phase landscape. VA-02 một phần, W01/W05, WORLD-01–04, P01/P03/P08, V1/V3, SAVE, FISH và farm clock. Thử đoạn hiên–bến có mép đường, đá và gốc thông. Tự đánh giá hình và chi phí gia tăng, nhân rộng nếu đạt, tạm dừng riêng phần mở rộng có lỗi nghiêm trọng hoặc vượt trần chưa xử lý. Rủi ro che đích, trượt gốc, bật LOD, chi phí shader, buffer và gương. D91, P2 hiên Iris Xe, kiểm hẹp bờ và hai mật độ. Không sửa cây trồng, hoa trang trí, thông, gameplay, va chạm hay save. Dừng trước C để duyệt cuối, không commit, push hoặc deploy.
+
+**Release Acceptance** · Chưa đạt. VA-02 cần A–D, giữ VA-01, VA-00A và 06A–08 PARTIAL, PA02-01 FAIL, toàn bộ issue và phần thiếu máy thật, stress, soak ở UNVERIFIED.
+
+**Kết quả D96** · [Mẫu và bản toàn cảnh](evidence/09.2B/README.md) đã kiểm trên Iris Xe. P2 hiên, FPS trung bình 37,44 → 41,22, p95 33,4 → 33,4 ms, 1 → 1 khung >100 ms. Giữ VA-02 PARTIAL, VA02B-01/02 mở. Chờ duyệt cuối B.

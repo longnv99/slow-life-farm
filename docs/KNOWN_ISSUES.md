@@ -1,5 +1,10 @@
 # Known issues
 
+## 09.2B · [D96](evidence/09.2B/README.md) · 18/12/2026 · Lake-Db9bK9RB
+
+- **VA02B-01 · OPEN** · VA-02, W01/W05, P01/P03/P08, Iris Xe. P2 hiên, FPS trung bình 37,44 → 41,22, p95 33,4 → 33,4 ms, 1 → 1 khung >100 ms. [Số đo](evidence/09.2B/cost.json). Bến Low xoay hai chiều, FPS trung bình 43,66 / 43,16 → 40,29 / 39,71, p95 giữ 33,4 ms. Đồng tăng 18 → 24 draw chính, 382.736 → 419.117 tam giác. Theo dõi tầm cỏ xa, mép mảnh, tải đầu và khung dài. Renderer kiểm lại cùng nguồn, nhiệt, xung, góc và mật độ ở 11.0/11.2. Giữ VA02A-01, toàn bộ số đo gốc và ngưỡng. D96 chuyển tối ưu sâu thông sang 11.
+- **VA02B-02 · OPEN** · PB-03 cảm ứng giả lập thiếu lời nhắc công tắc và PA-04 thu hoạch nhắm ô 03 thay vì 02 ở lượt đầu. Ảnh không thấy cỏ che đích. Cả hai qua khi tách riêng và trong lượt D tiếp theo, chưa kết luận nguyên nhân. QA kiểm lại điểm dừng, góc nhìn và tầm tay dưới tải trước khi đóng tương tác tương ứng. Kiểm cả lần đầu H10 nấu súp (đỉnh 2.116,6 ms, không lặp khi thử lại ở trang mới) và vườn đầy cây (p95 83,4 ms tại D). Giữ mọi FAIL và issue cũ.
+
 ## 09.2A · [D95](evidence/09.2A/README.md) · 18/12/2026 · Lake-D34zazfM
 
 - **VA02A-01 · OPEN** · Iris Xe Medium, P01/P03/P08, W01/W05. [Số đo](evidence/09.2A/cost.json) · p95 hiên 16,8 → 33,4 ms. p95 xoay ở bến 16,8 ms, ở hiên 33,2 ms chiều đầu. P2 hồ và đi mưa p95 33,4 ms. Đỉnh mưa 450 ms. Sau gián đoạn, đối chiếu riêng 30 s mưa trên cùng máy 46,14 → 36,25 FPS. Chưa tách nhiệt, xung GPU và điện năng. Renderer kiểm cặp xen kẽ trên máy ổn định trước khi tăng mật độ hoặc ở 11.0/11.2. Tách số tam giác gửi, chồng alpha, tải bóng và gương. Không nhận PASS hiệu năng.
