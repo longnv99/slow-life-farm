@@ -1,3 +1,4 @@
+import { Millwork } from './timber'
 import {
   BoxGeometry,
   CylinderGeometry,
@@ -263,15 +264,27 @@ export function chickens(batch: Batch) {
     for (let i = -14; i <= 14; i++)
       brush.include(batch.put('log', i%2 ? '#d6a752' : '#f3cf80', i*.012,.245,0,.035,.48,.08,0,0,i*.028))
     brush.include(batch.put('box', '#88412d',0,.37,0,.32,.065,.11))
+    for (const y of [.316,.43]) brush.include(batch.put('box','#b99055',0,y,0,.308,.021,.094))
+    brush.include(batch.put('log','#895933',0,1.45,0,.062,.24,.062))
     brooms.set(b.id, brush)
   }
   const gate = joint(group, 23, 0, 4.5)
-  for (const s of [-1, 1]) {
-    for (const x of [-0.87, 0.87]) p.add(new BoxGeometry(), '#5f3524', x, 0.56, s * 0.116, 0.11, 1.1, 0.086)
-    for (const y of [0.34, 0.86]) p.add(new BoxGeometry(), '#945533', 0, y, s * 0.12, 1.96, 0.15, 0.08)
-    p.add(new BoxGeometry(), '#ba7841', 0, 0.6, s * 0.12, 1.8, 0.083, 0.054, 0, 0, 0.31)
-    p.add(new BoxGeometry(), '#ebb85c', 0.7, 0.84, s * 0.17, 0.22, 0.07, 0.079)
+  const timber = new Millwork()
+  for (const s of [-1,1]) {
+    timber.board('#925632',s*.87,.56,0,.124,1.1,.177)
+    for (const y of [.34,.86]) {
+      timber.board('#c98648',0,y,s*.12,1.96,.15,.08)
+      for (const x of [-.87,.87]) {
+        p.add(new BoxGeometry(), '#424441',x,y,s*.16,.061,.127,.016)
+        p.oval('#d69b5f',x,y,s*.17,.017,.017,.01,0,0,0,6)
+      }
+    }
+    p.add(new BoxGeometry(), '#986343', .7,.84,s*.164,.261,.08,.027)
+    p.oval('#efb765',.7,.84,s*.189,.109,.026,.026,0,0,0,10)
   }
+  const diagonal = new BoxGeometry()
+  p.add(diagonal,'#ba7841',0,.6,0,1.69,.096,.159,0,0,.31)
+  timber.build(gate,batch.maps.wood)
   p.finish(gate)
   const rand = generator(345)
   p.add(new BoxGeometry(), '#c88734', 0, 0, 0, 2.24, 0.04, 0.85)

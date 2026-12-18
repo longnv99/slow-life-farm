@@ -368,3 +368,31 @@ Chủ dự án duyệt [hình ảnh 09.2D và tổng thể 09.2A–D](evidence/0
 **Development Acceptance** · Dừng sau 09.2. VA-02 PARTIAL. Theo [D85](QUALITY_ASSURANCE.md), phương án cần duyệt riêng là thử một cụm cửa kho hiện có, giới hạn ở gỗ, nẹp, bản lề và vết mòn. Giữ ID, proxy, collision, socket tay, snap, lối đi và thời gian. Kiểm H01–H06, hai phía cửa, mưa/đêm, V3/V5/V6 và chi phí vật liệu, dừng xét mẫu trước khi nhân rộng. Chưa giao phần nhà kính, thay bóng, bố trí, thực vật hoặc tay dùng chung.
 
 **Release Acceptance** · Chưa đạt. Giữ ngưỡng VA-02, các FAIL lịch sử, PA02-01 FAIL, VA-01, VA-00A và 06A–08 PARTIAL. Giữ mọi [issue hiệu năng](KNOWN_ISSUES.md), phân tích sâu tại 11.0/11.2 và Auto ở 11.4. Android và iOS thật, GPU High đích, WebKit, thao tác vật lý, playtest độc lập, stress và soak còn UNVERIFIED.
+
+### D100 · Xác nhận VA02D-01 và giao mẫu cửa kho · 18/12/2026
+
+Chủ dự án xác nhận [VA02D-01](evidence/09.2D-PA01/README.md) đạt yêu cầu tại `726f8d1` trong phạm vi kiểm hiện có. Giữ FAIL lịch sử, mọi issue hiệu năng và phần chưa xác minh trên thiết bị thật.
+
+**Development Acceptance** · Ngoại lệ D85 theo đề xuất D99, chỉ giao hai cánh và phần liên kết trực tiếp của cửa kho [09.3](../phases/09.3-architecture.md). Main sạch tại `726f8d1`, session `kho093-xe`, sub-phase scene. Kiểm VA-03 cục bộ, H01–H06, V3/V5/V6, SAVE, FISH và farm clock. Rủi ro cấn khuôn khi quay, sai điểm chạm, lặp gỗ và tăng chi phí cận cảnh. Giữ nguyên gameplay, proxy, snap, socket, rig và collision. Dừng chờ duyệt mỹ thuật. Chưa giao nhân rộng, 09.3A hay 09.4.
+
+**Release Acceptance** · VA-02 PARTIAL, chưa đóng VA-03 hoặc gate trước. Giữ máy thật, playtest độc lập, stress và soak UNVERIFIED.
+
+**Kết quả D100** · [Mẫu và clip](evidence/09.3-store/review.html) trên Lake-DuVTciRl. [VA-03 PARTIAL](evidence/09.3-store/README.md), chờ duyệt hình, giữ VA03-01/02. Chưa có quyết định cho phần còn lại.
+
+### D101 · Duyệt mỹ thuật mẫu cửa kho · 18/12/2026
+
+Chủ dự án duyệt [mẫu cửa kho 09.3](evidence/09.3-store/review.html) trên build Lake-DuVTciRl, cây làm việc từ `726f8d1`. [Mã băm nguồn, build và ảnh](evidence/09.3-store/images.json) xác định phiên bản được duyệt.
+
+**Development Acceptance** · Đạt phần duyệt mỹ thuật của D100. Giữ mẫu làm tham chiếu cho công trình gỗ. Dừng tại mẫu, chưa giao phần còn lại của 09.3, 09.3A hoặc 09.4.
+
+**Release Acceptance** · [VA-03 PARTIAL](evidence/09.3-store/README.md). Giữ VA03-01/02, các FAIL lịch sử, mọi issue hiệu năng và phần UNVERIFIED trên thiết bị thật. Không thay đổi gate hoặc ngưỡng.
+
+### D102 · 18/12/2026 · Nhân rộng mẫu D101 trong 09.3
+
+Chủ dự án giao nhân rộng sau khi duyệt mẫu cửa kho. Phiên `arch093-xe` trên main, HEAD và base `726f8d1`, kế thừa diff D100–101 chưa commit (fixtures, storeDoor, storePine, hồ sơ và bằng chứng mẫu). So hình với Lake-DuVTciRl, P2 với HEAD sạch trên tuyến cabin, một worker. Phạm vi scene, decor. Rủi ro chính là khe mái, khớp tay, mặt đỡ, alpha và chi phí lặp vật liệu.
+
+**Development Acceptance** · Cho phép phần độc lập của VA-03 theo D85, nhà, hiên, kho, chuồng, kính, bến, nội thất và dụng cụ. Giữ H01–H06, proxy, snap, rig, logic và save. Dừng để duyệt mỹ thuật. Chưa giao 09.3A hay 09.4, chưa commit, push hoặc deploy.
+
+**Release Acceptance** · Không đổi ngưỡng, các gate PARTIAL, FAIL, issue hiệu năng và UNVERIFIED trên máy thật vẫn giữ nguyên.
+
+**Kết quả và nhánh tay** · [Lake-2oFcpU3W](evidence/09.3/review.html), [VA-03 PARTIAL](evidence/09.3/README.md). Chọn tách 09.3A. Qua so sánh VA-00, D101 và H01, giới hạn tay bám hình chiếu, dáng ngón và chuyển nhả xuất hiện trên nhiều loại vật. Chỉnh riêng núm cửa không đủ. VA-03A chỉ đối chiếu cục bộ H01–03, chưa kiểm đủ sáu slot và phối hợp hai tay. Phải giao riêng, đạt VA-03A rồi mới xét quyền cho 09.4. Dừng chờ duyệt công trình.

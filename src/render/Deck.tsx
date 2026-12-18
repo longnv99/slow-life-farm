@@ -7,12 +7,22 @@ import type { Batch } from './batch'
 import type { Fixtures } from '../world/fixtures'
 
 export function deck(b: Batch) {
-  for (let i = 0; i < 25; i++)
+  for (let i = 0; i < 25; i++) {
     b.board(i % 3 ? '#dbab80' : '#c39570', 0, -0.051, -18.83 + i * 0.34, 2.6, 0.14, 0.324)
+    for (const side of [-1,1])
+      b.put('pot',i%4 ? '#664931' : '#806047',side*1.104,.017,-18.83+i*.34,.027,.011,.027)
+  }
   for (const x of [-1.35, 1.35]) {
+    b.put('plank','#925732',x*.82,-.186,-14.75,.164,.143,8.5)
     for (let j = 0; j < 3; j++) {
       const z = -18.55 + j * 3.1
-      if (x > 0 || j > 0) b.put('log', '#cc9767', x, 0, z, 0.34, 2, 0.34)
+      // The lantern supplies its own post at the outer left corner.
+      if (x > 0 || j > 0) {
+        b.put('log', '#cc9767', x, 0, z, .34,2,.34)
+        b.put('pot','#535653',x,.956,z,.351,.064,.351)
+        b.put('log','#ddb07a',x,.994,z,.316,.038,.316)
+      }
+      b.put('pot','#504639',x,-.039,z,.36,.122,.36)
       for (const y of [0.73, 0.78, 0.83]) b.put('pot', '#bf9e6e', x, y, z, 0.4, 0.05, 0.4)
     }
   }

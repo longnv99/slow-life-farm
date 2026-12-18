@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 09.3 · Cửa kho v1 · 18/12/2026
+
+D100 · storePine và storeDoor do dự án tự tạo, được sửa và phân phối cùng game, không cần ghi công bên ngoài. Atlas WebP 1024² sinh ngoại tuyến với seed 31967, ánh xạ sRGB. Hai dãy mười ván và ba dải nẹp dọc thớ, dùng chung cho màu và độ nổi. Hình học theo mét, trục Y tại hai mép bản lề, mặt ngoài −Z, không đổi ID hoặc proxy. Một mức chi tiết chung Low/Medium/High. Chủ dự án đã duyệt mỹ thuật mẫu Lake-DuVTciRl theo [D101](DECISIONS.md).
+
+- [storeDoor.ts](../src/render/storeDoor.ts) và [storePine.webp](../src/render/storePine.webp) · nguồn nội bộ và runtime qua Vite. 289.740 byte, SHA-256 19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315. Vân vòng, sợi và mắt theo nhiễu có hạt giống, mòn và tối tiếp xúc theo vị trí nẹp. Không lấy ảnh ngoài. [Hash nguồn, dist và ảnh](evidence/09.3-store/images.json) · [chi phí](evidence/09.3-store/README.md). Dist tăng 294.459 byte, truyền lạnh tới điều khiển tăng 292.111 byte. 8 WebP và một WebM từ Chromium chỉ dùng QA, ngoài production. Không thêm dependency.
+
 ## 09.2D · 18/12/2026
 
 - [D99](DECISIONS.md) duyệt hình D và tổng thể A–D. [Sửa VA02D-01](evidence/09.2D-PA01/README.md) giữ toàn bộ asset và bộ D91, chỉ bổ sung số liệu ngoài dist.
@@ -284,3 +290,9 @@ Mỗi mục mới cần ID riêng, phiên bản, đường dẫn nội bộ, URL
 ### Chi phí 09.1A · Lake-Celrr1oB
 
 [Terrain](../src/render/terrain.ts) giữ map nền và dùng [grain RGBA](../src/render/terrainDetail.ts) 512² data tuyến tính, lặp, mip và anisotropy 4. Mặt nạ cục bộ 512×384 RGBA8, clamp, mip, xấp xỉ 1 MiB mới. Material sở hữu cả ba texture, giải phóng theo disposeScene. Hình học tăng ròng 10.340 tam giác main, thêm 425.644 B buffer ở V2. Không có LOD riêng cho sỏi, chi phí nộp lệnh còn khi quay lưng. [Bảy WebP và log](evidence/09.1A/images.json) do dự án tạo từ production, dùng lại hai PNG cũ. Chỉ nằm trong docs, không giao cho client game.
+
+### D102 · Gỗ công trình 09.3
+
+[highlandPine.webp](../src/render/highlandPine.webp) · nguồn nội bộ do dự án sinh ngoại tuyến, seed 31968, được sửa và phân phối cùng game. Không ảnh ngoài, không phụ thuộc runtime mới. Vân sớm/muộn, sợi, 9 mắt, nhiễu liên tục và pha biên hai chiều. Một ô 1024×512 sRGB thay canvas cùng kích thước, không chứa bóng của nẹp cửa kho. Dùng chung ba preset. Giữ nguyên atlas riêng của D101.
+
+- 123.158 byte, SHA-256 67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e. [Tiết diện và UV](../src/render/timber.ts) theo mét, [chi tiết động](../src/render/joinery.ts) theo proxy. Tổng dist tăng 132.856 byte so D101, truyền lạnh tới điều khiển tăng 126.926 byte. [Hash build và ảnh](evidence/09.3/images.json) · [chi phí](evidence/09.3/cost.json). Tám ảnh WebP và clip WebM từ gameplay chỉ cho QA, ngoài build. Không đổi giấy phép hoặc dữ liệu nguồn D101.

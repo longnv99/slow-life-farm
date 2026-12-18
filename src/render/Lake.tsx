@@ -74,7 +74,7 @@ function build(profile: Graphics) {
     shore.traverse(mesh => mesh.layers.enable(landscapeLayer))
   }
   world.add(field.mesh, shore, effects.group)
-  return { world, beds: garden(maps, profile.crops), flock, air, field, foliage, effects, pending }
+  return { world, wood: maps.wood, beds: garden(maps, profile.crops), flock, air, field, foliage, effects, pending }
 }
 
 // Only the completed screen pass counts. The mirror renders the same scene first.
@@ -105,14 +105,14 @@ function View(props: Props & { profile: Graphics }) {
   const requestDraw = useThree(state => state.invalidate)
   const { profile } = props
   const low = profile.level === 'low'
-  const { world, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
+  const { world, wood, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
   const light = useMemo(lighting, [])
   const water = useRef<Mesh>(null)
   const highlight = useMemo(focusMark, [])
   const rig = useMemo(hands, [])
   const rhythm = useMemo(careRhythm, [])
-  const cabin = useMemo(furniture, [])
-  const shelf = useMemo(displayCase, [])
+  const cabin = useMemo(() => furniture(wood), [wood])
+  const shelf = useMemo(() => displayCase(wood), [wood])
   const stove = useMemo(kitchen, [])
   const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())

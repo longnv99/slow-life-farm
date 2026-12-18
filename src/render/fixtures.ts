@@ -1,5 +1,7 @@
+import { joinery } from './joinery'
+import { storeDoors } from './storeDoor'
 import { arrangement } from './flowers'
-import { BoxGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Object3D } from 'three'
+import { BoxGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Texture, type Object3D } from 'three'
 import { slots, teaTables, type Fixtures } from '../world/fixtures'
 import { fireplace } from './hearth'
 import { teaSet } from './tea'
@@ -8,35 +10,13 @@ import { Parts, joint } from './parts'
 
 const pine = '#ad7046', dark = '#57372c', trim = '#eac993', brass = '#f6b84b', green = '#416758'
 
-export function furniture() {
+export function furniture(map: Texture | null = null) {
   const group = new Group(), p = new Parts()
   const box = (color: string, x: number, y: number, z: number, w: number, h: number, d: number) =>
     p.add(new BoxGeometry(), color, x, y, z, w, h, d)
 
-  for (let i = 0; i < 9; i++) box(i%2 ? '#476e60' : green, (i-4)*.204, 1.26, 0, .201, 2.48, .075)
-  for (const side of [-1,1]) {
-    box(dark, side*.86, 1.26, 0, .12, 2.48, .13)
-    for (const y of [.15, 1, 2.35]) box(pine, 0, y, side*.05, 1.61, .14, .04)
-    for (const y of [.36, 2.08]) box(dark, -.73, y, side*.065, .37, .075, .036)
-    box(dark, .68, 1.16, side*.05, .13, .29, .057)
-    p.oval(brass, .68, 1.17, side*.102, .063, .063, .055)
-    for (const x of [-.37, 0, .37]) {
-      box(trim, x, 1.8, side*.043, .32, .6, .028)
-      box('#719591', x, 1.8, side*.057, .26, .54, .015)
-    }
-  }
-  const door = p.finish(group)
-  const store = [-1,1].map(side => {
-    for (let i=0; i<10; i++) box(i%2 ? '#ae593f' : '#984930', (i-4.5)*.193,1.25,0,.19,2.48,.075)
-    for (const s of [-1,1]) {
-      for (const y of [.14,1.19,2.36]) box(trim,0,y,s*.056,1.92,.12,.034)
-      for (const y of [.67,1.78])
-        p.add(new BoxGeometry(),pine,0,y,s*.056,1.98,.096,.033,0,0,side*.48)
-      box(dark,-side*.79,1.17,s*.085,.12,.33,.037)
-      p.oval(brass,-side*.79,1.17,s*.14,.057,.068,.053)
-    }
-    return p.finish(group)
-  })
+  const { door, shutter, drawer } = joinery(group,map)
+  const store = storeDoors(group)
   // The porch switch also controls a warm pendant inside the cabin.
   const pendant = new PointLight('#ffbd77',0,4,2)
   pendant.position.set(0,2.72,6)
@@ -44,6 +24,11 @@ export function furniture() {
   box(dark,0,4.66,6,.025,3.08,.025)
   p.oval(brass,0,3.13,6,.31,.085,.31)
   p.oval(dark,0,2.82,6,.18,.042,.18)
+  // Sewn pillows share the opaque, stationary furnishing draw.
+  for (const s of [-1,1]) {
+    p.oval('#ffeaca',3.35+s*.46,.812,9.166,.454,.16,.393,.1,s*.06,0,16)
+    p.oval('#eed7aa',3.35+s*.46,.81,9.166,.467,.032,.402,.1,s*.06,0,16)
+  }
   p.finish(group)
   p.oval('#ebce9a',0,2.97,6,.178,.17,.178)
   const globe = p.finish(group)
@@ -51,23 +36,7 @@ export function furniture() {
   let last = -1
   const fire = fireplace(group)
   const trays = teaTables.map(table => teaSet(group,table))
-  for (let i = 0; i < 7; i++) box(i%2 ? green : '#58816e', 0, .1+i*.183, 0, 1.6, .18, .065)
-  for (const s of [-1,1]) {
-    box(pine, s*.74, .65, 0, .13, 1.3, .112)
-    box(trim, 0, .65+s*.585, 0, 1.6, .13, .115)
-    box(brass, -.67, .6, s*.075, .045, .26, .045)
-  }
-  const shutter = p.finish(group)
   for (const panel of [door, shutter, ...store]) panel.castShadow = true
-  box(pine, 0, .16, 0, 1.38, .31, .067)
-  box(dark, 0, .025, .3, 1.37, .05, .58)
-  for (const s of [-1,1]) {
-    box(pine, s*.665, .14, .31, .05, .26, .55)
-    box(brass, s*.095, .16, -.06, .035, .05, .07)
-  }
-  box(brass, 0, .16, -.094, .23, .04, .04)
-  box(pine, 0, .15, .575, 1.37, .27, .05)
-  const drawer = p.finish(group)
   box(dark, 0, .185, 0, .25, .37, .07)
   box(trim, 0, .185, .037, .2, .32, .025)
   const plate = p.finish(group)

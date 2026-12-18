@@ -1,3 +1,5 @@
+import type { Texture } from 'three'
+import { Millwork } from './timber'
 import { arrangement } from './flowers'
 import { BoxGeometry, CylinderGeometry, Group, Mesh, MeshBasicMaterial, TorusGeometry } from 'three'
 import { decorations, slots } from '../farm/homestead'
@@ -117,10 +119,9 @@ function craft(id: Ornament, group: Group) {
   return piece
 }
 
-export function displayCase() {
-  const group = new Group(), p = new Parts()
-  const board = (color:string,x:number,y:number,z:number,w:number,h:number,d:number) =>
-    p.add(new BoxGeometry(),color,x,y,z,w,h,d)
+export function displayCase(map: Texture | null = null) {
+  const group = new Group(), p = new Millwork()
+  const board = p.board.bind(p)
   for (const {x,z,h,w,d} of shelves) {
     board(pine,x,h-.046,z,w,.092,d)
     board(walnut,x,h-.112,z,w-.03,.04,d-.03)
@@ -130,7 +131,7 @@ export function displayCase() {
   }
   for (const {x,z,shelf} of anchors)
     board('#ce925b',x,shelf.h+.001,z,.41,.002,.41)
-  p.finish(group)
+  p.build(group,map)
   const pieces = new Map(decorations.map(id=>[id,craft(id,group)]))
   const marks = new Group()
   group.add(marks)

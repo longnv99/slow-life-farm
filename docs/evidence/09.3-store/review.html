@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cửa kho · Slow Life Farm · 09.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#233f35;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1430px;margin:auto;padding:24px 32px 42px}header,footer,.bar,.row,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}header{border-bottom:1px solid #c4cebf;padding-bottom:14px}
+small,.tag{font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}h1{font:normal clamp(29px,3.4vw,45px)/1.18 "Times New Roman",serif;margin:3px 0 0}
+a{color:#325e4c;text-underline-offset:4px}a:hover{color:#a34e31}p{margin:4px 0}.bar{margin:15px 0 12px}
+button,select,label{font:inherit;font-size:14px;color:inherit;cursor:pointer}
+button,select{border:1px solid #c0cbbc;border-radius:7px;padding:8px 12px;background:transparent}
+button:hover,select:hover{background:#e7eadf}button[aria-pressed=true]{background:#284c40;border-color:#284c40;color:white}
+input{accent-color:#315f48}label{display:inline-flex;align-items:center;gap:4px}select{max-width:100%}
+#stage{position:relative;border-radius:10px;overflow:hidden;background:#17362f;color:white;isolation:isolate}
+figure{margin:0;position:relative;min-width:0}#stage img{aspect-ratio:1366/768}#strip button{flex:0 0 auto;padding:8px 14px;min-width:0}#strip{padding:0 0 14px}img{display:block;width:100%}#new{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+#stage.split{display:grid;grid-template-columns:1fr 1fr;gap:2px}.split #new{position:relative;clip-path:none}
+.tag{position:absolute;top:14px;background:#142921db;padding:6px 12px;border-radius:5px;pointer-events:none}
+#old .tag{left:14px}#new .tag{right:14px;background:#fff9eaed;color:#253f33}
+#slider{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+#rule{position:absolute;top:0;bottom:0;left:var(--x);border-left:2px solid #fff8e5;pointer-events:none}
+#rule:after{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);content:'‹  ›';white-space:pre;background:#fff8e5;color:#284c40;border-radius:50%;box-shadow:0 2px 12px #182a2675;font:700 20px/40px Georgia;text-align:center;width:40px}
+#stage:focus-within #rule:after{outline:3px solid #cf845c}.split #rule,.split #slider,[hidden]{display:none!important}
+#strip{display:flex;gap:10px;flex-wrap:wrap;padding:3px 1px 10px;scrollbar-width:thin}
+
+#time{font-size:13px;font-variant-numeric:tabular-nums;color:#506659}#note{max-width:76ch}#scene{margin:0;font:normal 24px/1.4 "Times New Roman",serif}
+footer{border-top:1px solid #c4cebf;margin-top:16px;padding-top:12px;font-size:13px}
+.tools{display:flex;gap:5px}.row{gap:10px}.links{font-size:14px}
+@media(max-width:760px){main{padding:15px 12px}.bar{gap:8px}#stage.split{grid-template-columns:1fr}button,select{padding:9px 8px}.tag{font-size:9px;top:7px}#strip button{padding:8px 11px}.row{gap:6px}}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #ced6c9;padding:8px 5px}td:not(:first-child),th:not(:first-child){text-align:right}#cost{margin:32px 0 8px;font-size:19px}#cost+p{font-size:14px}
+video{width:100%;display:block;aspect-ratio:1366/768;background:#182b23;border-radius:8px}
+.motion{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(210px,1fr);gap:24px;margin:24px 0}
+.motion button{text-align:left;width:100%;display:block;margin-bottom:8px;padding:12px}
+.motion h2{margin:0 0 12px;font:normal 26px Georgia,serif}
+.motion p{line-height:1.6}.scroll{overflow:auto}.scroll td{white-space:nowrap}
+@media(max-width:760px){.motion{grid-template-columns:1fr;gap:10px}}
+</style>
+<main>
+
+<header><div><small>Slow Life Farm &nbsp; / &nbsp; 09.3 &nbsp; · &nbsp; Mẫu chờ duyệt</small><h1>Cửa kho gỗ bên vườn</h1></div>
+<nav class="links"><a href="#clip">Mở và đóng</a><a href="#cost">Chi phí</a><a href="README.md">Hồ sơ</a><a href="images.json">Dữ liệu ảnh</a></nav></header>
+<div class="bar">
+<div class="row"><strong>Medium</strong> · 1366 × 768 · 15/06/2026</div>
+<div class="tools"><button id="wipe" aria-pressed="true">Kéo so sánh</button><button id="pair" aria-pressed="false">Cạnh nhau</button></div>
+</div>
+<nav id="strip" aria-label="Góc chụp"></nav>
+<div id="stage" style="--x:45%">
+<figure id="old"><img alt="Cảnh trước thay đổi"><span class="tag" id="left">Trước</span></figure>
+<figure id="new"><img alt="Cảnh sau thay đổi"><span class="tag" id="right">Sau</span></figure>
+<div id="rule"></div><input id="slider" type="range" min="0" max="100" value="45" aria-label="Tỷ lệ ảnh trước, dùng phím mũi tên để dịch">
+</div>
+<div class="bar"><div aria-live="polite"><h2 id="scene"></h2><p id="time"></p><p id="note"></p></div>
+<div class="links"><a id="a" target="_blank" rel="noopener">Gốc trước ↗</a><a id="b" target="_blank" rel="noopener">Gốc sau ↗</a></div></div>
+
+<section class="motion" id="clip">
+<video controls muted playsinline preload="metadata" src="motion.webm" aria-label="Bốn thao tác với cửa kho từ hai phía"></video>
+<div><small>H01 &nbsp; / &nbsp; Cánh phải</small><h2>Hai phía bản lề</h2>
+<p>Chọn một đoạn để xem lại nhịp tay và hướng xoay.</p>
+<button data-at="0">00,00 &nbsp; Mở từ ngoài</button>
+<button data-at="1.55">01,55 &nbsp; Đóng từ trong</button>
+<button data-at="3.10">03,10 &nbsp; Mở từ trong</button>
+<button data-at="4.65">04,65 &nbsp; Đóng từ ngoài</button>
+<p>Ảnh từ build thật, bước mô phỏng cố định. Clip 20 hình/giây, cắt giữa các vị trí đứng. Tay dùng rig hiện tại.</p>
+<a href="motion.webm">Mở clip riêng ↗</a></div></section>
+<h2 id="cost">Cửa kho trên Iris Xe · Medium</h2>
+<p>Ba lượt 60 giây mỗi bản. Mỗi lượt mở và đóng ba lần. FPS và phân vị lấy trung vị ba lượt. Khung dài tính tổng. Mục tiêu Medium là 45 FPS trung vị.</p>
+<div class="scroll"><table><thead><tr><th>Chỉ số</th><th>726f8d1</th><th>Mẫu cửa</th></tr></thead><tbody>
+<tr><td>FPS trung bình</td><td>27,74</td><td>26,89</td></tr>
+<tr><td>FPS trung vị</td><td>30,03</td><td>30,03</td></tr>
+<tr><td>p95 (ms)</td><td>50</td><td>50</td></tr>
+<tr><td>p99 (ms)</td><td>66,7</td><td>83,3</td></tr>
+<tr><td>Khung dài nhất (ms)</td><td>650</td><td>1.083,3</td></tr>
+<tr><td>Khung trên 50 ms</td><td>270</td><td>217</td></tr>
+<tr><td>Khung trên 100 ms</td><td>4</td><td>30</td></tr>
+<tr><td>Draw trung vị</td><td>68</td><td>71</td></tr>
+<tr><td>Draw đỉnh</td><td>102</td><td>105</td></tr><tr><td>Draw chính · cận</td><td>31</td><td>34</td></tr><tr><td>Tam giác · cận</td><td>452.995</td><td>461.915</td></tr><tr><td>Chương trình WebGL · cận</td><td>61</td><td>62</td></tr><tr><td>Dung lượng dist (byte)</td><td>1.540.072</td><td>1.834.531</td></tr>
+</tbody></table></div>
+<p>Thêm một atlas 1.024² dùng chung, khoảng 5,33 MiB gồm mip. Chưa khóa xung và nhiệt. <a href="cost.json">Xem từng lượt</a></p>
+<footer><span>726f8d1 → Lake-DuVTciRl · Chromium · DPR 1 · FOV 70° · Giảm rung</span><span>VA-03 PARTIAL</span></footer></main>
+<script>
+const el=id=>document.getElementById(id)
+const choices=[
+  [
+    "Toàn cảnh",
+    "10:00 · tick 733",
+    "wide-before.webp",
+    "wide-after.webp",
+    "Xem màu gỗ bên tường đỏ và cẩm tú cầu, độ rõ của hai cánh và khe dưới đà ngang."
+  ],
+  [
+    "Vân gỗ và tay nắm",
+    "10:00 · tick 847",
+    "close-before.webp",
+    "close-after.webp",
+    "Soi thớ, mắt gỗ, đầu vít, vết mòn sát đế tay nắm và chỗ thanh chống tì lên nẹp."
+  ],
+  [
+    "Chạm tay",
+    "10:00 · tick 868",
+    "grip-before.webp",
+    "grip-after.webp",
+    "Cùng nhịp mở, 10/48 bước. Tâm nắm cách mặt giữa cánh 9,9 cm. Xem clip để theo dõi ngón tay khi cánh rời tầm với."
+  ],
+  [
+    "Từ trong kho",
+    "10:00 · tick 1025",
+    "inside-before.webp",
+    "inside-after.webp",
+    "Cánh phải đã xoay 90°. So hai mặt cửa, chân ván, trục quay và khoảng trống để đi qua."
+  ]
+]
+const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v))
+function render(i){
+ const [title,time,first,second,note,left='Trước',right='Sau']=choices[i]
+ el('scene').textContent=title
+ el('time').textContent=time
+ el('note').textContent=note
+ for(const [fig,link,side,file,label] of [['old','a','left',first,left],['new','b','right',second,right]]){
+   const img=el(fig).querySelector('img')
+   img.src=el(link).href=file
+   img.alt=title+' · '+label
+   el(side).textContent=label
+   el(link).textContent='Gốc · '+label+' ↗'
+ }
+ el('slider').setAttribute('aria-label','Tỷ lệ ảnh '+left+', dùng phím mũi tên để dịch')
+ Array.from(el('strip').children).forEach((button,j)=>pressed(button,i===j))
+}
+choices.forEach(([label],i)=>{
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>render(i)
+ el('strip').appendChild(b)
+})
+function split(on){
+ el('stage').classList.toggle('split',on)
+ pressed(el('wipe'),!on)
+ pressed(el('pair'),on)
+}
+el('wipe').onclick=()=>split(false)
+el('pair').onclick=()=>split(true)
+el('slider').oninput=e=>el('stage').style.setProperty('--x',e.target.value+'%')
+render(0)
+
+const video=document.querySelector('video')
+for(const btn of document.querySelectorAll('[data-at]'))btn.onclick=()=>{
+ video.currentTime=Number(btn.dataset.at)
+ video.play().catch(()=>{})
+}
+</script>
+</html>

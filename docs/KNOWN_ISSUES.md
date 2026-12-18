@@ -1,8 +1,18 @@
 # Known issues
 
+## 09.3 · [Nhân rộng](evidence/09.3/README.md) · 18/12/2026 · Lake-2oFcpU3W
+
+- **VA03-03 · OPEN** · [P2 cabin](evidence/09.3/cost.json) cùng máy Iris Xe Medium, ba lượt 60 s so 726f8d1. Cả hai 30,03 FPS trung vị, dưới 45. Draw đỉnh 80 → 83. Trung vị số khung trên 50 ms 28 → 35. Không lặp khung trên 100 ms ở bản mới. CLI ghép khác thư mục UNVERIFIED, kiểm thủ công bằng assess có cảnh báo. Trong kho và kính thêm khoảng 50 nghìn tam giác chính, 52.168 tam giác bóng so D101. 11.0/11.2 tách chi phí ván, bóng và áp lực RAM ở cùng điều kiện. Giữ VA03-01.
+- **VA03-04 · OPEN** · run-5VSMcc, G06 sau reload không thấy Bàn tay, H01–06 chuột hết 60 s ở screenshot, W01–07 bàn phím và cần ảo thiếu tiếng bùn 230 ms như H07D-02. Bốn ca qua riêng và tại run-ix4lOO. Chưa rõ nguyên nhân. Kiểm lại lúc tải nặng và ổn định, theo dõi AudioContext, các bước chân và thời gian tới HUD. Không đóng VA03-02. [Clip](evidence/09.3/motion.webm) giữ vấn đề ôm núm và rút tay cho 09.3A nếu được giao.
+
+## 09.3 · [Cửa kho](evidence/09.3-store/README.md) · 18/12/2026 · Lake-DuVTciRl
+
+- **VA03-01 · OPEN** · Iris Xe Medium. [P2 tại kho](evidence/09.3-store/cost.json) dưới đích cả hai bản. 4 → 30 khung trên 100 ms, p99 66,7 → 83,3 ms. Đỉnh 1.083 ms ở giây 17 lượt 2, khoảng 317 ms gần mở lần đầu. P1 cabin thêm khung 133,3 ms. 10 thao tác riêng không lặp khung trên 100 ms ở mẫu. Bộ nhớ hệ thống chịu áp lực lớn, chưa tách nguyên nhân. Kiểm lại dưới tải ổn định trước nhân rộng. 11.0/11.2 tách shader, bộ nhớ, tick và input.
+- **VA03-02 · OPEN** · Giữ FAIL W13 sau Escape, H04 chuột tại công tắc, hai timeout đồng cỏ tại depth.spec.ts dòng 130 và 142. Kiểm riêng và D tiếp theo qua, chưa xác định nguyên nhân. QA đối chiếu lại khi tích hợp trên máy đủ RAM và 11.0. Chưa nghiệm thu thiết bị thật, bàn tay xa chỉ bám theo hình chiếu. Rà tiếp xúc H01 và độ gập tay áo khi xét VA-03A.
+
 ## 09.2 · [D99 và kiểm riêng PA-01](evidence/09.2D-PA01/README.md) · 18/12/2026 · Lake-Cgy1YPot
 
-- **VA02D-01 · Đã sửa, chờ xác nhận đóng** · Khung tạm dừng có thể vẽ trước khi effect dừng vận tốc và nội suy. Sau sửa, 0/10 lệch Z khi tiếp tục so với 4/10 trên D. PA-01 qua bàn phím và joystick giả lập trên Chromium Iris Xe, kể cả nhận lệnh mới. Giữ lịch sử dưới đây. Chưa xác minh thao tác vật lý trên thiết bị đích.
+- **VA02D-01 · Chủ dự án xác nhận đạt ở 726f8d1 theo D100 trong phạm vi kiểm hiện tại** · Khung tạm dừng có thể vẽ trước khi effect dừng vận tốc và nội suy. Sau sửa, 0/10 lệch Z khi tiếp tục so với 4/10 trên D. PA-01 qua bàn phím và joystick giả lập trên Chromium Iris Xe, kể cả nhận lệnh mới. Giữ lịch sử dưới đây. Chưa xác minh thao tác vật lý trên thiết bị đích.
 - **VA02D-02 · OPEN** · [P1 hiên](evidence/09.2D-PA01/cost.json) ghi thêm một khung 650 ms kết thúc ở giây 20,249 trên bản sửa, đối chứng có đỉnh 150 ms. Không thao tác pause trên tuyến. Chưa xác định nguồn. 11.0/11.2 kiểm lại khựng, input và tick bỏ cùng các điểm cũ.
 - **A13 · Theo dõi ghi len trên touch** · run-jlE9Wu trượt khi đọc inventory.wool sau hủy rồi giữ lại, 0 thay vì 1 sau thời hạn 10 s. run-AAa593 và run-0p3EFW qua cả reload, cùng build. Chưa tái hiện ổn định hay xác định regression. Khi gặp lại đối chiếu thời gian mô phỏng, revision và giao dịch IndexedDB với mốc giữ và đọc. Giữ FAIL đầu, không thay test hoặc ngưỡng.
 

@@ -1,7 +1,10 @@
+import grain from './highlandPine.webp'
+import { timberSection } from './timber'
 import { hydrangeaGeometry, daisyGeometry } from './flowers'
 import {
   BoxGeometry,
   CanvasTexture,
+  TextureLoader,
   Color,
   CylinderGeometry,
   DodecahedronGeometry,
@@ -14,29 +17,12 @@ import {
   SRGBColorSpace,
   BufferGeometry,
   type Material,
+  type Texture,
   Matrix4,
 } from 'three'
 import { generator } from '../world/layout'
 import { pineTexture } from './shore'
 import { grassGeometry } from './grass'
-
-function paintWood(canvas: HTMLCanvasElement) {
-  const random = generator(547)
-  // Thousands of tiny paths followed by a one-time read for WebGL texture upload.
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!
-  ctx.fillStyle = '#b07c55'
-  ctx.fillRect(0, 0, 1024, 512)
-  for (let i = 0; i < 8500; i++) {
-    const x = random() * 1260 - 236,
-      y = random() * 512
-    ctx.strokeStyle = random() > 0.45 ? '#512b1b45' : '#ffe7ac38'
-    ctx.lineWidth = random() * 2
-    ctx.beginPath()
-    ctx.moveTo(x, y)
-    ctx.quadraticCurveTo(x + 72, y + random() * 9, x + random() * 290, y + random() * 4)
-    ctx.stroke()
-  }
-}
 
 function paintSoil(tile: HTMLCanvasElement) {
   const rand = generator(420)
@@ -68,7 +54,9 @@ export function createMaps(pending: Array<() => void>) {
     pending.push(() => paint(canvas))
     return map
   }
-  const wood = tile(1024, paintWood)
+  const wood: Texture = new TextureLoader().load(grain)
+  wood.colorSpace = SRGBColorSpace
+  wood.anisotropy = 4
   wood.wrapS = wood.wrapT = RepeatWrapping
   return { wood, pine: pineTexture(), soil: tile(512, paintSoil) }
 }
@@ -118,7 +106,7 @@ export class Batch {
   private buckets = new Map<Shape, Instance[]>()
   random = generator(583)
 
-  constructor(private readonly maps: Maps) {}
+  constructor(readonly maps: Maps) {}
 
   put(
     shape: Shape,
@@ -137,6 +125,16 @@ export class Batch {
     this.paint.position.set(x, y, z)
     this.paint.scale.set(w, h, d)
     this.paint.rotation.set(rx, ry, rz, 'YXZ')
+    // Rotate the unit extrusion before scaling along its longest axis.
+    if (shape === 'plank') {
+      if (h > w && h >= d) {
+        this.paint.rotateZ(Math.PI/2)
+        this.paint.scale.set(h,w,d)
+      } else if (d > w && d > h) {
+        this.paint.rotateY(-Math.PI/2)
+        this.paint.scale.set(d,h,w)
+      }
+    }
     this.paint.updateMatrix()
     if (!this.buckets.has(shape)) this.buckets.set(shape, [])
     const item: Instance = { matrix: this.paint.matrix.clone(), color: new Color(color).multiplyScalar(tint) }
@@ -166,9 +164,16 @@ export class Batch {
       shader.uniforms.damp = wetness ?? { value:0 }
       shader.vertexShader = 'varying float exposed;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', `#include <begin_vertex>
+        vec3 span = vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+        vec3 local = position * span;
+        // Round stock has a non-negative UV island offset by two in U.
+        vec2 cut = abs(normal.x) > .99 ? local.yz : vec2(local.x,local.y+local.z);
+        if (uv.x > 1.5) cut = vec2(local.y,(uv.x-2.)*span.x*3.14);
+        vMapUv = cut*vec2(.42,.84) + fract(float(gl_InstanceID)*vec2(.317,.583));
         exposed = step(instanceMatrix[3].z, -10.5) * step(abs(instanceMatrix[3].x),1.5);`)
       shader.fragmentShader = 'varying float exposed; uniform float damp;\n' +
         shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+          roughnessFactor += (.63 - sampledDiffuseColor.g)*.19;
           roughnessFactor -= damp * exposed * .34;
           diffuseColor.rgb *= 1.-damp * exposed * .22;`)
     }
@@ -182,7 +187,10 @@ export class Batch {
         `
         float edge = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0);
         outgoingLight = mix(outgoingLight, vec3(0.68,0.88,1.0), 0.26 + edge*0.42);
-        diffuseColor.a += edge * 0.27;
+        // Thin blue-green edge and a soft sky band on the sloping panes.
+        float skyBand = smoothstep(.05,.52,normal.y) * (.45 + .55*edge);
+        outgoingLight += vec3(.036,.077,.085)*skyBand;
+        diffuseColor.a += edge*.31 + skyBand*.038;
         if (damp > .001 && roofFace > .9) {
           vec2 grid = pane.xz * 17.;
           vec2 cell = floor(grid);
@@ -198,15 +206,18 @@ export class Batch {
       )
     }
     const earth = this.maps.soil
+    const post = new CylinderGeometry(0.46, 0.5, 1, 9)
+    const uv = post.getAttribute('uv')
+    for (let i=0; i<uv.count; i++) uv.setX(i,uv.getX(i)+2)
     const geometry: Record<Shape, [BufferGeometry, Material]> = {
       pool: [
         new CylinderGeometry(0.5, 0.5, 1, 56),
         new MeshStandardMaterial({ roughness: 0.18, metalness: 0.06 }),
       ],
       soil: [new BoxGeometry(), new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: 0.012 })],
-      plank: [new BoxGeometry(), timber],
+      plank: [timberSection(), timber],
       box: [new BoxGeometry(), matte],
-      log: [new CylinderGeometry(0.46, 0.5, 1, 9), timber],
+      log: [post, timber],
       pot: [new CylinderGeometry(0.5, 0.35, 1, 12), matte],
       rock: [new DodecahedronGeometry(0.56), matte],
       bush: [this.buckets.has('bush') ? hydrangeaGeometry(false) : new BufferGeometry(), matte],
