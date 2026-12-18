@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { open, trackScene, walk } from './support'
 import { land, player } from '../../src/world/layout'
 
+type Scene = typeof window & { draws: number; view: number[] }
+
 async function eye(page: Page) {
   return page.evaluate(() => {
     const matrix = (window as Window & { view?: number[] }).view
@@ -49,7 +51,11 @@ for (const touch of [false, true]) {
         await page.keyboard.down('w')
       }
       await expect.poll(async () => (await eye(page)).z).toBeLessThan(-1)
-      await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+      const beforePause = await page.evaluate(() => {
+        const draws = (window as Scene).draws
+        window.dispatchEvent(new Event('blur'))
+        return draws
+      })
       await expect(page.getByRole('dialog')).toBeVisible()
       if (touch) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
       else {
@@ -57,12 +63,40 @@ for (const touch of [false, true]) {
         await page.keyboard.up('Shift')
       }
       await cdp.detach()
-      await button('Tiếp tục').click()
+      await page.waitForFunction(n => (window as Scene).draws > n, beforePause)
+      // The dialog can appear before the paused draw. Anchor at the actual click.
+      const resume = button('Tiếp tục')
+      const watch = await resume.evaluateHandle(button => {
+        const scene = window as Scene
+        const state = { paused: [] as number[], changed: null as number[] | null, done: false }
+        function observe() {
+          if (scene.view.some((value, i) => value !== state.paused[i])) state.changed = scene.view
+          if (!state.done && !state.changed) requestAnimationFrame(observe)
+        }
+        button.addEventListener('click', () => {
+          state.paused = scene.view
+          requestAnimationFrame(observe)
+        }, { capture: true, once: true })
+        return state
+      })
+      await resume.click()
       await expect(page.getByRole('dialog')).toBeHidden()
       await expect(page.locator('footer')).toBeVisible()
+      // Three caches unchanged uniforms. Observe completed draws, not a new matrix upload.
+      const beforeResume = await page.evaluate(() => (window as Scene).draws)
+      await page.waitForFunction(n => (window as Scene).draws > n, beforeResume)
       const resumed = await eye(page)
-      await page.waitForTimeout(500)
+      const startIdle = await page.evaluate(() => ({ time: performance.now(), draws: (window as Scene).draws }))
+      await page.waitForFunction(({ time, draws }) =>
+        performance.now() - time >= 500 && (window as Scene).draws > draws, startIdle)
+      const { paused, changed } = await watch.evaluate(state => {
+        state.done = true
+        return { paused: state.paused, changed: state.changed ?? (window as Scene).view }
+      })
+      expect(changed).toEqual(paused)
       expect(await eye(page)).toEqual(resumed)
+      await walk(page, 's', resumed.z + 0.6, touch)
+      expect((await eye(page)).z).toBeGreaterThan(resumed.z)
       expect(errors).toEqual([])
     })
   })

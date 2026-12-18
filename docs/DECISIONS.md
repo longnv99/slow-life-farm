@@ -360,3 +360,11 @@ Chủ dự án duyệt mỹ thuật [09.2C](evidence/09.2C/review.html). Main s�
 **Release Acceptance** · Chưa đạt. Giữ VA-01, VA-00A và 06A–08 PARTIAL, PA02-01 FAIL. Không suy PASS cho máy thật, playtest, stress hoặc soak.
 
 **Kết quả D98** · [VA-02 A–D](evidence/09.2D/README.md) PARTIAL. P2 hiên Medium trên Iris Xe, trước A → D, FPS trung bình 59,94 → 43,25, p95 16,8 → 33,4 ms, draw đỉnh 79 → 91. C đo lại → D, 41,71 → 43,25 FPS, p95 cùng 33,4 ms, 4 → 1 khung trên 100 ms. Giữ các issue cũ, bổ sung VA02D-01/02. Đã bàn giao [clip và ảnh](evidence/09.2D/review.html). Chưa có phê duyệt đi tiếp 09.3.
+
+### D99 · Duyệt mỹ thuật 09.2D và tổng thể thực vật A–D · 18/12/2026
+
+Chủ dự án duyệt [hình ảnh 09.2D và tổng thể 09.2A–D](evidence/09.2D/review.html) tại `5e0b89b`. Quyết định này đáp ứng phần duyệt mỹ thuật của D98. Chỉ giao [kiểm và xử lý VA02D-01](evidence/09.2D-PA01/README.md) cùng rà VA-02, không cấp quyền 09.3.
+
+**Development Acceptance** · Dừng sau 09.2. VA-02 PARTIAL. Theo [D85](QUALITY_ASSURANCE.md), phương án cần duyệt riêng là thử một cụm cửa kho hiện có, giới hạn ở gỗ, nẹp, bản lề và vết mòn. Giữ ID, proxy, collision, socket tay, snap, lối đi và thời gian. Kiểm H01–H06, hai phía cửa, mưa/đêm, V3/V5/V6 và chi phí vật liệu, dừng xét mẫu trước khi nhân rộng. Chưa giao phần nhà kính, thay bóng, bố trí, thực vật hoặc tay dùng chung.
+
+**Release Acceptance** · Chưa đạt. Giữ ngưỡng VA-02, các FAIL lịch sử, PA02-01 FAIL, VA-01, VA-00A và 06A–08 PARTIAL. Giữ mọi [issue hiệu năng](KNOWN_ISSUES.md), phân tích sâu tại 11.0/11.2 và Auto ở 11.4. Android và iOS thật, GPU High đích, WebKit, thao tác vật lý, playtest độc lập, stress và soak còn UNVERIFIED.

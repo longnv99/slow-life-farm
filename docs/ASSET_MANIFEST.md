@@ -2,6 +2,8 @@
 
 ## 09.2D · 18/12/2026
 
+- [D99](DECISIONS.md) duyệt hình D và tổng thể A–D. [Sửa VA02D-01](evidence/09.2D-PA01/README.md) giữ toàn bộ asset và bộ D91, chỉ bổ sung số liệu ngoài dist.
+
 - [Gió và tiếp xúc](../src/render/foliage.ts) dùng uniform và hình học A–C tự tạo trong dự án. Thêm tâm bông và gốc lá, không thêm material alpha, texture, dependency hay giấy phép ngoài. 576 thông và hai dải đồi, 34 bụi, 12 chậu treo cao hơn 0,32 m. Low / Medium và High có 13.065 / 19.634 quạt gồm lá mục và 290 / 714 cúc dại, chưa tính 108 cành trong kính.
 - [Bằng chứng D91](evidence/09.2D/review.html) ngoài dist. Ba clip WebM, sáu WebP mới, dùng chung hai WebP của C. [Nguồn, hash và trạng thái](evidence/09.2D/images.json) · [Chi phí và số lượng theo tile](evidence/09.2D/cost.json).
 

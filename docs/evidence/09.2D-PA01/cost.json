@@ -1,0 +1,101 @@
+{
+  "run-3BSIUf": {
+    "build": "c551cb57812d2778e2592d9c858c9332fdb1c821f0e558d1d24fecd0d4501670",
+    "dist": "9809cd9ec8cf86499c8e671303c636bc2fcaeaaea6074fc1799e7fc4bc0a460e",
+    "flags": [
+      "repeated >100ms frames"
+    ],
+    "warnings": [],
+    "metrics": {
+      "route": "porch",
+      "duration": 30000,
+      "browser": "160.0.8195.19",
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "frames": 1025,
+      "ms": 30048.899999999998,
+      "mean": 34.11106562969027,
+      "fps": 30.030030030030687,
+      "p95": 33.400000000001455,
+      "p99": 50.099999999998545,
+      "maxFrameMs": 150,
+      "longFrames50ms": 16,
+      "longFrames100ms": 2,
+      "medianDraws": 43,
+      "maxDraws": 91,
+      "before": {
+        "usedSize": 34678764,
+        "totalSize": 62947328,
+        "embedderHeapUsedSize": 2681944,
+        "backingStorageSize": 24213900
+      },
+      "after": {
+        "usedSize": 23854264,
+        "totalSize": 26894336,
+        "embedderHeapUsedSize": 2042120,
+        "backingStorageSize": 19031973
+      }
+    },
+    "long": [
+      {
+        "frame": 18,
+        "endMs": 616.7,
+        "durationMs": 100.1
+      },
+      {
+        "frame": 757,
+        "endMs": 22182.5,
+        "durationMs": 150
+      }
+    ]
+  },
+  "run-0p3EFW": {
+    "build": "75e3f42d4cd6710320005e07ac6698e0b88e694e3013e58e13064fef40dcd72a",
+    "dist": "c58d2cddec18bd71bd6b2bccff03cb7893623a95df8a270137eed60bc161308c",
+    "flags": [],
+    "warnings": [
+      "single >100ms frame: check repeatability and input"
+    ],
+    "metrics": {
+      "route": "porch",
+      "duration": 30000,
+      "browser": "160.0.8195.19",
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "frames": 1147,
+      "ms": 30015.4,
+      "mean": 38.213716958627906,
+      "fps": 30.120481927710184,
+      "p95": 33.400000000001455,
+      "p99": 50,
+      "maxFrameMs": 650,
+      "longFrames50ms": 5,
+      "longFrames100ms": 1,
+      "medianDraws": 43,
+      "maxDraws": 91,
+      "before": {
+        "usedSize": 28713036,
+        "totalSize": 63995904,
+        "embedderHeapUsedSize": 2681840,
+        "backingStorageSize": 24772611
+      },
+      "after": {
+        "usedSize": 23712624,
+        "totalSize": 26632192,
+        "embedderHeapUsedSize": 2157680,
+        "backingStorageSize": 19032086
+      }
+    },
+    "long": [
+      {
+        "frame": 751,
+        "endMs": 20249.2,
+        "durationMs": 650
+      }
+    ]
+  }
+}

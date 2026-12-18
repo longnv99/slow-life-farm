@@ -1,8 +1,14 @@
 # Known issues
 
-## 09.2D · [D98 và VA-02](evidence/09.2D/README.md) · 18/12/2026 · Lake-a96ZrFDY
+## 09.2 · [D99 và kiểm riêng PA-01](evidence/09.2D-PA01/README.md) · 18/12/2026 · Lake-Cgy1YPot
 
-- **VA02D-01 · OPEN · PA-01**. Iris Xe, Chromium, movement.spec.ts:65. Mất focus khi giữ chạy rồi Tiếp tục, sai khác camera sau 500 ms 4,72 cm bàn phím, 1,85 cm stick. Tái hiện bàn phím 5,86 cm khi kiểm riêng. Giữ FAIL run-uOeEaI và run-9DFUKK dù run-NFBVGr qua. Hai ca gốc qua ở C. Chẩn đoán có khung tạm dừng khác khung tiếp tục ở cả C và D, chưa kết luận regression do thực vật. QA và renderer kiểm pose, ma trận, thời điểm dừng nội suy và hiển thị lại dưới tải trước khi nhận phần phụ thuộc. Không nới sai số, không sửa input ngoài phạm vi D.
+- **VA02D-01 · Đã sửa, chờ xác nhận đóng** · Khung tạm dừng có thể vẽ trước khi effect dừng vận tốc và nội suy. Sau sửa, 0/10 lệch Z khi tiếp tục so với 4/10 trên D. PA-01 qua bàn phím và joystick giả lập trên Chromium Iris Xe, kể cả nhận lệnh mới. Giữ lịch sử dưới đây. Chưa xác minh thao tác vật lý trên thiết bị đích.
+- **VA02D-02 · OPEN** · [P1 hiên](evidence/09.2D-PA01/cost.json) ghi thêm một khung 650 ms kết thúc ở giây 20,249 trên bản sửa, đối chứng có đỉnh 150 ms. Không thao tác pause trên tuyến. Chưa xác định nguồn. 11.0/11.2 kiểm lại khựng, input và tick bỏ cùng các điểm cũ.
+- **A13 · Theo dõi ghi len trên touch** · run-jlE9Wu trượt khi đọc inventory.wool sau hủy rồi giữ lại, 0 thay vì 1 sau thời hạn 10 s. run-AAa593 và run-0p3EFW qua cả reload, cùng build. Chưa tái hiện ổn định hay xác định regression. Khi gặp lại đối chiếu thời gian mô phỏng, revision và giao dịch IndexedDB với mốc giữ và đọc. Giữ FAIL đầu, không thay test hoặc ngưỡng.
+
+### Lịch sử 09.2D · [D98 và VA-02](evidence/09.2D/README.md) · 18/12/2026 · Lake-a96ZrFDY
+
+- **VA02D-01 · OPEN tại D98 · PA-01**. Iris Xe, Chromium, movement.spec.ts:65. Mất focus khi giữ chạy rồi Tiếp tục, sai khác camera sau 500 ms 4,72 cm bàn phím, 1,85 cm stick. Tái hiện bàn phím 5,86 cm khi kiểm riêng. Giữ FAIL run-uOeEaI và run-9DFUKK dù run-NFBVGr qua. Hai ca gốc qua ở C. Chẩn đoán có khung tạm dừng khác khung tiếp tục ở cả C và D, chưa kết luận regression do thực vật. Xem kết quả điều tra sau D ở D99.
 - **VA02D-02 · OPEN · VA-02, W01/W05**. P2 hiên Medium trên Iris Xe, trước A → D, FPS trung bình 59,94 → 43,25, p95 16,8 → 33,4 ms, draw đỉnh 79 → 91. C đo lại → D, 41,71 → 43,25 FPS, p95 cùng 33,4 ms, 4 → 1 khung trên 100 ms. [Số đo](evidence/09.2D/cost.json). Khung 133,4 ms ở giây 0,95 lượt ba. Vườn đầy p95 mẫu ngắn C → D 50 → 66,8 ms, kính 66,7 ms. Giữ rủi ro cũ VA02A-01, VA02B-01/02, VA02C-01 và các issue trước đó. Chưa tách được tác động riêng của D. 11.0/11.2 kiểm cùng xung, nhiệt, nguồn và vị trí, tách chi phí shader, alpha, gương, bóng, buffer, mưa, tải đầu và xoay. Kiểm lại lá xa, vườn đầy tải và Giảm rung khi xét Auto ở 11.4.
 
 ## 09.2C · [D97](evidence/09.2C/README.md) · 18/12/2026 · Lake-C8ZEDpro

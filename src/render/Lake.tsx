@@ -102,6 +102,7 @@ function View(props: Props & { profile: Graphics }) {
   useFirstFrame(props.onReady)
   const { input, paused, reset, steady, onHud, session, sound } = props
   const gl = useThree((state) => state.gl)
+  const requestDraw = useThree(state => state.invalidate)
   const { profile } = props
   const low = profile.level === 'low'
   const { world, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
@@ -168,7 +169,9 @@ function View(props: Props & { profile: Graphics }) {
     foliage.reset()
     reflection.dirty = true
   }, [reset, interaction, rig, air, foliage, reflection])
-  useEffect(() => {
+  // The demand loop can draw its only paused frame before passive effects run.
+  // Collapse interpolation before that draw, and skip elapsed time on resume.
+  useLayoutEffect(() => {
     skip.current = true
     if (paused) {
       previous.current = pose.current = stop(pose.current)
@@ -176,8 +179,9 @@ function View(props: Props & { profile: Graphics }) {
       session.fishing.interrupt()
       interaction.interrupt(pose.current)
       session.stopPresentation()
+      requestDraw()
     }
-  }, [paused, session, interaction, motion])
+  }, [paused, session, interaction, motion, requestDraw])
 
   function finishMaps(warm: boolean) {
     for (const paint of pending.splice(0)) paint()
