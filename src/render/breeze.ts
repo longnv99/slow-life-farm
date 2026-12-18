@@ -1,4 +1,5 @@
-import { InstancedMesh, MeshStandardMaterial, Vector3, type Group } from 'three'
+import { closeFlowers, flowerMaterial, hydrangeaGeometry } from './flowers'
+import { InstancedBufferAttribute, InstancedMesh, Vector3, type Group } from 'three'
 import { PineForest } from './pine'
 import { grassMaterial } from './grass'
 import type { Pose } from '../world/navigation'
@@ -6,32 +7,15 @@ import type { Surroundings } from '../world/surroundings'
 
 // Bend existing instances after applying their scale, in metres. Keep the root pinned.
 // Two damped positions let leaves part around a moving body and ease back behind it.
-const bend = `
-  vec3 base = instanceMatrix[3].xyz;
-  float anchor = smoothstep(0., .67, mvPosition.y);
-  if (base.y > 1.) anchor = 0.;
-  if (base.y < .28) anchor = smoothstep(0., .25, mvPosition.y);
-  float phase = dot(base.xz, vec2(.58, .24));
-  float wave = .54 + .31*sin(breeze.x*1.55 - phase) + .15*sin(breeze.x*3.11 - phase*1.7);
-  vec2 drift = breeze.yz*wave;
-  vec2 delta = mvPosition.xz - brush.xz;
-  vec2 trail = mvPosition.xz - tail.xz;
-  float a = (1. - smoothstep(.015, .72, dot(delta,delta)))*brush.y;
-  float b = (1. - smoothstep(.015, .72, dot(trail,trail)))*tail.y;
-  mvPosition.xz += (drift*.063 + .29*delta*a + .16*trail*b)*anchor;
-  mvPosition.y *= 1. - min(.46, .23*a+.12*b)*anchor;
-`
-
 export function breeze(world: Group, low = false) {
   const wind = new Vector3(), brush = new Vector3(), tail = new Vector3()
-  const uniforms = { breeze: { value: wind }, brush: { value: brush }, tail: { value: tail } }
   const occupied = new Set<number>()
   const cell = (x: number, z: number) => Math.floor(x*3)*1000 + Math.floor(z*3)
-  let leaves: MeshStandardMaterial | undefined
   const tiles: InstancedMesh[] = []
   const damp = { value: 0 }, range = low ? 8 : 10.5
   const grass = grassMaterial(wind, brush, tail, damp, range)
   const pines = world.children.find(child => child instanceof PineForest)
+  const updateFlowers: Array<(x:number,z:number)=>void> = []
   for (const mesh of world.children) {
     if (!(mesh instanceof InstancedMesh) || !['bush','blade','bloom'].includes(mesh.name)) continue
     // Frustum tests run before vertex displacement. Include gusts (1.4 max),
@@ -50,23 +34,30 @@ export function breeze(world: Group, low = false) {
       tiles.push(mesh)
       continue
     }
-    const material: MeshStandardMaterial = leaves ??= mesh.material.clone()
-    mesh.material = material
-    material.onBeforeCompile = shader => {
-      Object.assign(shader.uniforms, uniforms)
-      shader.vertexShader = 'uniform vec3 breeze, brush, tail;\n' + shader.vertexShader.replace(
-        '#include <project_vertex>',
-        `vec4 mvPosition = instanceMatrix * vec4(transformed, 1.);
-         ${bend}
-         mvPosition = modelViewMatrix * mvPosition;
-         gl_Position = projectionMatrix * mvPosition;`,
-      )
+    if (mesh.name === 'bloom') {
+      const reach = low ? 11 : 16
+      mesh.material = flowerMaterial(wind,brush,tail,damp,reach,'daisy')
+      updateFlowers.push(closeFlowers(mesh,reach))
+      continue
     }
+    mesh.material = flowerMaterial(wind,brush,tail,damp,0,'bush')
+    if (!mesh.instanceColor) continue
+    const limit = low ? 3.8 : 4.6
+    const petals = new InstancedMesh(hydrangeaGeometry(true),flowerMaterial(wind,brush,tail,damp,limit,'petals'),mesh.count)
+    petals.name = 'petals'
+    petals.instanceMatrix.copy(mesh.instanceMatrix)
+    petals.instanceColor = new InstancedBufferAttribute(mesh.instanceColor.array.slice(),3)
+    petals.receiveShadow = true
+    petals.computeBoundingSphere()
+    petals.boundingSphere!.radius += 1
+    updateFlowers.push(closeFlowers(petals,limit))
+    world.add(petals)
   }
 
   let lastRustle = -Infinity, tileX = Infinity, tileZ = Infinity
   function cull(x: number, z: number) {
     if (Math.abs(tileX-x) + Math.abs(tileZ-z) < .5) return
+    for (const update of updateFlowers) update(x,z)
     tileX = x
     tileZ = z
     for (const mesh of tiles) {

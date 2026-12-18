@@ -340,3 +340,13 @@ Chủ dự án duyệt mỹ thuật [09.2A](evidence/09.2A/README.md). Khi chơi
 **Release Acceptance** · Chưa đạt. VA-02 cần A–D, giữ VA-01, VA-00A và 06A–08 PARTIAL, PA02-01 FAIL, toàn bộ issue và phần thiếu máy thật, stress, soak ở UNVERIFIED.
 
 **Kết quả D96** · [Mẫu và bản toàn cảnh](evidence/09.2B/README.md) đã kiểm trên Iris Xe. P2 hiên, FPS trung bình 37,44 → 41,22, p95 33,4 → 33,4 ms, 1 → 1 khung >100 ms. Giữ VA-02 PARTIAL, VA02B-01/02 mở. Chờ duyệt cuối B.
+
+### D97 · Duyệt mỹ thuật thảm cỏ và giao riêng 09.2C · 18/12/2026
+
+Chủ dự án duyệt mỹ thuật [09.2B](evidence/09.2B/review.html). Trên main sạch `4abbf7a` đối chiếu khớp SHA-256 cả năm tệp production của B, gồm Lake-Db9bK9RB. Giữ VA02A-01, VA02B-01/02 và toàn bộ issue cũ. Chuyển tối ưu sâu sang [11.0 và 11.2](../phases/11-qa.md), giữ nguyên số đo và ngưỡng.
+
+**Development Acceptance** · Ngoại lệ D85 cho [09.2C](../phases/09.2-vegetation.md) khi VA-01 còn PARTIAL. Session `bloom092c-xe`, sub-phase landscape từ `4abbf7a`, toàn 09.2 từ `5697073`, toàn 09 từ `aca5bf1`. Tự thử bụi bên phải lối ra bến, xét hình cận, ba mức gió và chi phí rồi nhân rộng trong C. Kiểm phần liên quan VA-02, V1/V3, W01/W05, WORLD-01–04, P01/P03/P08, thao tác với hoa, SAVE, FISH và farm clock. Rủi ro che biển, trôi gốc, bật LOD, tăng tải vertex và bóng. P2 hiên, kiểm hẹp hai mật độ và D91. Giữ gameplay, cây trồng, va chạm và save. Dừng chờ duyệt cuối C, chưa mở D, không commit, push hoặc deploy.
+
+**Release Acceptance** · Chưa đạt. VA-02 cần A–D, giữ VA-01, VA-00A và 06A–08 PARTIAL, PA02-01 FAIL. Giữ phần thiếu thiết bị thật, stress, soak và playtest ở UNVERIFIED.
+
+**Kết quả D97** · [09.2C](evidence/09.2C/README.md) trên Lake-C8ZEDpro. T2 Extended qua 46 strategy, 265 unit và 94 Chromium. P2 hiên Medium, FPS trung bình 37,51 → 42,61, p95 33,4 → 33,4 ms, p99 50 → 33,4 ms, 8 → 3 khung >100 ms. Khựng lần đầu khi lia có ở cả hai bản. Giữ VA02C-01 mở. VA-02 PARTIAL. Chờ chủ dự án duyệt cuối C.

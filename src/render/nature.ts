@@ -1,56 +1,13 @@
+import { shrub } from './flowers'
 import { bank, bodies, generator, paths, land, buildings } from '../world/layout'
 import { pond } from '../world/ground'
 import type { Batch } from './batch'
 import { PineForest, type Pine } from './pine'
 
 function hydrangea(b: Batch, x: number, z: number, size: number, base = 0) {
-  b.put('bush', '#35582a', x, base + 0.26 * size, z, size, 0.78 * size, size)
-  const color = b.random() > 0.5 ? '#86aae0' : '#ba9bdc'
-  for (let i = 0; i < 22; i++) {
-    const a = i * 2.4,
-      r = size * (0.1 + b.random() * 0.45)
-    const y = size * (0.09 + b.random() * 0.44)
-    b.put(
-      'bush',
-      i % 3 ? '#3c6837' : '#789545',
-      x + Math.sin(a) * r,
-      base + y,
-      z + Math.cos(a) * r,
-      0.48 * size,
-      0.14 * size,
-      0.7 * size,
-      -0.52,
-      a,
-      0,
-      0.6 + y * 0.83,
-    )
-  }
-  for (let j = 0; j < 6; j++) {
-    const a = j * 2.4,
-      r = Math.sqrt(j) * size * 0.22
-    const cx = x + Math.sin(a) * r,
-      cz = z + Math.cos(a) * r,
-      cy = base + size * (0.85 - j * 0.05)
-    for (let i = 0; i < 13; i++) {
-      const angle = i * 2.4,
-        t = i / 13,
-        k = size * 0.2 * Math.sqrt(t)
-      b.put(
-        'bloom',
-        color,
-        cx + k * Math.sin(angle),
-        cy + size * 0.19 * (1 - t),
-        cz + k * Math.cos(angle),
-        size * 0.17,
-        size * 0.155,
-        size * 0.18,
-        0,
-        angle,
-        0,
-        1.55 - t * 0.97,
-      )
-    }
-  }
+  shrub(b,x,z,size,base,b.random()>.5)
+  // Preserve scenery and animal seeds after the two random draws per original leaf.
+  for (let i=0;i<44;i++) b.random()
 }
 
 const segments = paths.flatMap(line => line.slice(1).map(([x,z], i) => {
@@ -71,12 +28,15 @@ function laneDistance(x: number, z: number, shore: number, lanes = segments) {
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 
-// Match the existing flower bend even after the surrounding tuft fades out.
-function stalk(b: Batch, x: number, z: number, h: number) {
-  b.put('bloom', '#708538', x, h*.49, z, .014, h*1.06, .014)
+function daisy(b: Batch, x: number, z: number, h: number, gold: boolean) {
+  const angle = x*183+z*47
+  const scale = .97+.23*Math.cos(angle)
+  const hue = gold ? Math.sin(angle) > .3 ? '#f59538' : '#ffc64f' :
+    Math.sin(angle) > .2 ? '#ffdfbb' : '#fff9e5'
+  b.put('bloom',hue,x,0,z,scale,Math.max(.14,h+.068)/.28,scale,0,angle)
 }
 
-// Keep the existing wildflower seed and placement until the flower pass.
+// Both fields keep their original seed streams, including rejected blades.
 function wildflowers(b: Batch, low: boolean) {
   const rand = generator(901)
   const blocked = bodies.filter(s => s.kind !== 'pine' && s.kind !== 'stone')
@@ -102,17 +62,7 @@ function wildflowers(b: Batch, low: boolean) {
       const y = height * (rand() * 0.66 + 0.34)
       rand() // original blade inclination
       if (j % 13 === 1 && i < 3) {
-        stalk(b, x + r * Math.sin(a), z + r * Math.cos(a), y * .78)
-        b.put(
-          'bloom',
-          j % 2 ? '#fff2bc' : '#efad29',
-          x + r * Math.sin(a),
-          y * 0.78,
-          z + r * Math.cos(a),
-          0.08,
-          0.042,
-          0.08,
-        )
+        daisy(b,x+r*Math.sin(a),z+r*Math.cos(a),y*.78,j%2===0)
       }
     }
   }
@@ -128,8 +78,7 @@ function wildflowers(b: Batch, low: boolean) {
         pz = z + 0.09 * Math.cos(a)
       meadow()
       if (i === 1 && j % 9 === 0) {
-        stalk(b, px, pz, height * .85)
-        b.put('bloom', j % 2 ? '#fff3d1' : '#edb345', px, height * 0.85, pz, 0.064, 0.037, 0.064)
+        daisy(b,px,pz,height*.85,j%2===0)
       }
     }
   }

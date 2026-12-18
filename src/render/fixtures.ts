@@ -1,3 +1,4 @@
+import { arrangement } from './flowers'
 import { BoxGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Object3D } from 'three'
 import { slots, teaTables, type Fixtures } from '../world/fixtures'
 import { fireplace } from './hearth'
@@ -77,16 +78,7 @@ export function furniture() {
   box(dark, 0, .16, 0, .72, .26, .35)
   for (let i = 0; i < 3; i++) box(pine, 0, .08+i*.095, 0, .76, .086, .37)
   for (const s of [-1,1]) box(green, s*.28, .16, 0, .052, .29, .38)
-  for (let i = 0; i < 7; i++) {
-    const x = (i-3)*.096, z = .074*Math.cos(i*3), y = .435 + .07*Math.sin(i*4)
-    box(green, x, .35, z, .014, .22, .014)
-    p.oval('#649052', x+.03, y-.068, z, .085, .036, .041, 0, i, .55)
-    for (let j = 0; j < 5; j++) {
-      const a = j*Math.PI*.4
-      p.oval(i%2 ? '#f39269' : '#ffe9ad', x+.045*Math.cos(a), y, z+.045*Math.sin(a), .037, .029, .034)
-    }
-    p.oval(brass, x, y+.018, z, .035, .031, .035)
-  }
+  p.pieces.push(arrangement('tray'))
   const flowers = p.finish(group)
   const ghost = new Mesh(flowers.geometry, new MeshBasicMaterial({ transparent: true, opacity: .57, depthWrite: false }))
   const origin = new Mesh(flowers.geometry, new MeshBasicMaterial({ color: '#ffe4ac', transparent: true, opacity: .12, depthWrite: false }))

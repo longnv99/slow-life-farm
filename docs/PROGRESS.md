@@ -20,24 +20,31 @@
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D94](DECISIONS.md) duyệt mỹ thuật 09.1B, [D95](DECISIONS.md) cho phép toàn bộ thông trong 09.2A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). Dừng trước C. |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D94](DECISIONS.md) duyệt mỹ thuật 09.1B, [D95](DECISIONS.md) cho phép toàn bộ thông trong 09.2A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). Dừng trước D. |
 | [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | DONE | [VA-00](evidence/09.0/README.md) PASS sau khi chủ dự án duyệt [sáu góc](evidence/09.0/review.html) và ba hướng mẫu tại `b5c195a` theo D88. |
 | [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Ngoại lệ D90 và D93 giới hạn ở 09.1. |
 | [09.1A · Terrain Visual Prototype](../phases/09.1-terrain.md) | PARTIAL | 17/12/2026 · [VA-01 một phần](evidence/09.1A/README.md) · [So ảnh](evidence/09.1A/review.html) · [Số đo](evidence/09.1A/cost.json). [D92](DECISIONS.md) đã duyệt mỹ thuật mẫu. |
 | [09.1B · Terrain & Landscape Expansion](../phases/09.1-terrain.md) | PARTIAL | 18/12/2026 · [VA-01](evidence/09.1B/README.md) · [Duyệt hình](evidence/09.1B/review.html) · [Hiệu năng](evidence/09.1B/cost.json). Đã duyệt mỹ thuật, giữ VA-01 PARTIAL. |
 | [09.2A · Pine Trees & Forest](../phases/09.2-vegetation.md) | PARTIAL | [Hồ sơ](evidence/09.2A/README.md) · [Bốn cặp ảnh](evidence/09.2A/review.html) · [Chi phí](evidence/09.2A/cost.json) · Đã duyệt hình theo D96. |
-| [09.2B · Grass & Ground Vegetation](../phases/09.2-vegetation.md) | PARTIAL | [Hồ sơ](evidence/09.2B/README.md) · [Bốn cặp ảnh](evidence/09.2B/review.html) · [Chi phí](evidence/09.2B/cost.json) · Chờ duyệt B, chưa mở C. |
+| [09.2B · Grass & Ground Vegetation](../phases/09.2-vegetation.md) | PARTIAL | [Hồ sơ](evidence/09.2B/README.md) · [Bốn cặp ảnh](evidence/09.2B/review.html) · [Chi phí](evidence/09.2B/cost.json) · Đã duyệt mỹ thuật theo D97. |
+| [09.2C · Hydrangeas, Flowers & Decorative Plants](../phases/09.2-vegetation.md) | PARTIAL | [Hồ sơ](evidence/09.2C/README.md) · [Bốn cặp ảnh](evidence/09.2C/review.html) · [Chi phí](evidence/09.2C/cost.json). Chờ duyệt mỹ thuật C, chưa mở D. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
+## 09.2C · 18/12/2026 · VA-02 PARTIAL
+
+- [D97](DECISIONS.md) duyệt hình B, giao riêng C. Main sạch 4abbf7a khớp cả năm hash của B. Lake-C8ZEDpro thay hình 34 bụi, cúc dại, 12 chậu treo và bốn mẫu cây trang trí trong nhà. Không thay world hay save. Giữ mốc 5697073 cho 09.2 và aca5bf1 cho 09.
+- [Ảnh, clip, chi phí và lệnh](evidence/09.2C/README.md) · bloom092c-xe, workers 1. T2 Extended qua 46 strategy, 265 unit và 94 Chromium. P2 hiên Medium, FPS trung bình 37,51 → 42,61, p95 33,4 → 33,4 ms, p99 50 → 33,4 ms, 8 → 3 khung >100 ms. Khựng lần đầu khi lia có ở cả hai bản. Giữ VA02C-01 mở. Giữ [VA02A-01, VA02B-01/02 và VA02C-01](KNOWN_ISSUES.md). Tối ưu sâu ở 11.
+- **Development Acceptance** · Chờ duyệt cuối C. Chưa mở D. **Release Acceptance** · Chưa đạt. Giữ các gate cũ, PA02-01 FAIL, máy thật và kiểm dài UNVERIFIED.
+
 ## 09.2B · 18/12/2026 · VA-02 PARTIAL
 
 - [D96](DECISIONS.md) ghi nhận duyệt mỹ thuật A và playtest production ổn định theo chủ dự án. Tại máy, SHA-256 khớp 5/5 tệp bản A. Main sạch bc55507 → Lake-Db9bK9RB. Giữ mốc 5697073 cho 09.2, aca5bf1 cho 09. Mẫu hiên–bến đã mở rộng toàn bản đồ, giữ proxy, mô phỏng, save và thông.
 - [Lệnh, ảnh, W01/W05 và chi phí](evidence/09.2B/README.md) · grass092b-xe, workers 1, test:targeted rồi test:plan, test:final --list và test:changed. 46 strategy, 271 unit, 105 Chromium qua sau khi kiểm riêng hai ca trượt. P2 hiên, FPS trung bình 37,44 → 41,22, p95 33,4 → 33,4 ms, 1 → 1 khung >100 ms. Giữ VA02A-01 và VA02B-01/02.
-- **Development Acceptance** · Dừng chờ duyệt B. 09.2C chỉ nên thử một cụm sau khi chủ dự án giao riêng. **Release Acceptance** · Chưa đạt. Giữ VA-02, VA-01, VA-00A và 06A–08 PARTIAL, PA02-01 FAIL, máy thật, playtest độc lập và kiểm dài UNVERIFIED.
+- **Development Acceptance** · Đã duyệt hình B theo D97. Giữ phần tối ưu sâu cho 11. **Release Acceptance** · Chưa đạt. Giữ VA-02, VA-01, VA-00A và 06A–08 PARTIAL, PA02-01 FAIL, máy thật, playtest độc lập và kiểm dài UNVERIFIED.
 
 ## 09.2A · 18/12/2026 · VA-02 PARTIAL
 

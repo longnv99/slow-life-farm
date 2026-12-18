@@ -1,9 +1,14 @@
 # Asset manifest
 
+## 09.2C · Cẩm tú cầu, hoa dại và cây trang trí · 18/12/2026
+
+- [Hình học tự tạo](../src/render/flowers.ts) bằng Three.js, mét, trục Y hướng lên, gốc tại đất, chậu hoặc điểm đặt cũ. Màu đỉnh và màu instance, không texture hay alpha mới. Cành chính 429 đỉnh / 440 tam giác, cánh gần 1.472 / 1.380, cúc 104 / 108. Tái dùng buffer theo lớp trong View. [Phân bố](../src/render/nature.ts) và [chậu treo](../src/render/structures.ts).
+- [Khay](../src/render/fixtures.ts), [bình cúc, sen đá, vòng lá](../src/render/decor.ts) ghép vào khớp sẵn có. Phần cây lần lượt 1.540, 660, 1.232, 1.568 tam giác tính cả mặt sau. Giữ vật liệu, bản xem trước và điểm cầm. Phân phối cùng mã game, không nhập asset, gói hoặc giấy phép mới. [Ảnh](evidence/09.2C/images.json) và [chi phí](evidence/09.2C/cost.json) chỉ dùng cho QA ngoài dist. Chờ duyệt mỹ thuật.
+
 ## 09.2B · Cỏ và thực vật sát đất · 18/12/2026
 
 - Hình học và phân bố do dự án tạo bằng mã, đơn vị mét, gốc ở đất. Dùng chung hình học lá, màu từng instance, mặt nạ tiếp xúc nền và trạng thái môi trường. Phân phối theo mã game. Không nhập tài nguyên, texture, giấy phép bên ngoài hay dependency. Ảnh và clip từ production chỉ phục vụ QA ngoài dist.
-- [Lake-Db9bK9RB](evidence/09.2B/images.json) · [Lá](../src/render/grass.ts) dựng theo trục Y, vị trí XZ và kích thước theo mét, 56 đỉnh và 40 tam giác mỗi cụm, không UV, không texture mới. Tái dùng mặt nạ nền, giải phóng theo View. [Chi phí](evidence/09.2B/cost.json). Chờ chủ dự án duyệt hình.
+- [Lake-Db9bK9RB](evidence/09.2B/images.json) · [Lá](../src/render/grass.ts) dựng theo trục Y, vị trí XZ và kích thước theo mét, 56 đỉnh và 40 tam giác mỗi cụm, không UV, không texture mới. Tái dùng mặt nạ nền, giải phóng theo View. [Chi phí](evidence/09.2B/cost.json). Đã duyệt hình theo [D97](DECISIONS.md).
 
 ## 09.2A · Thông Đà Lạt · Lake-D34zazfM
 

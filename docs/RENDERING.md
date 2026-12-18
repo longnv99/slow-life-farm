@@ -1,5 +1,10 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## Hoa và cây trang trí từ 09.2C
+
+- [Cẩm tú cầu](../src/render/flowers.ts) dùng một nhánh cho mỗi instance, thân, lá và cụm hoa giản lược cùng đổ bóng. Lớp cánh gần dùng chung seed và biến đổi với nhánh. Hoa dại và chậu nhà kính dùng một lưới cúc. Hai lớp chi tiết nhận bóng, không đổ bóng. Cả ba dùng Lambert đặc hai mặt, ghi depth, không alpha. Dùng lại vị trí, gió, độ ẩm và vệt trễ từ [breeze](../src/render/breeze.ts). Tính độ uốn từ gốc cục bộ cả ở chậu cao. Bóng vẫn tĩnh.
+- Low thu cánh vào đầu hoa ở 3,8 m và cúc về gốc ở 11 m. Medium và High dùng 4,6 m và 16 m, tăng dần độ thu từ 69% tầm. Dùng khoảng cách XZ đến người chơi cả ở gương. Mỗi 0,5 m theo tổng hai trục, lọc lại instance với đệm 0,5 m. Giữ nguyên dung lượng, chép ma trận và màu khi danh sách đổi. Sphere của toàn tập cộng 1 m, culling theo frustum còn thô. [Số đo](evidence/09.2C/README.md).
+
 ## Cỏ và tầng sát đất từ 09.2B
 
 - [Phân bố theo vùng](../src/render/nature.ts) lấy khoảng cách tới bờ và đường, khoảng trống quanh proxy, tán thông và khu vực chăm sóc. Hạt giống riêng từng ô gieo 10 m. Low bỏ một phần ứng viên và rút ngắn tầm chi tiết. Giữ lịch gieo hoa dại cũ.

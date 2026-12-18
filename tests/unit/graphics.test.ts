@@ -13,6 +13,7 @@ import { joint, Parts } from '../../src/render/parts'
 import { Batch } from '../../src/render/batch'
 import { breeze } from '../../src/render/breeze'
 import { groundCover } from '../../src/render/nature'
+import { arrangement, shrub } from '../../src/render/flowers'
 import { Surroundings } from '../../src/world/surroundings'
 import { homePose } from '../../src/core/preview'
 import { pineGeometry, PineForest } from '../../src/render/pine'
@@ -23,6 +24,55 @@ import { bank, bodies, land, paths, trail } from '../../src/world/layout'
 vi.mock('../../src/render/structures', () => ({
   extensions: () => ({ parts: [], barns: [], entry: new Group(), valve: new Group() }),
 }))
+
+describe('VA-02 flowers', () => {
+  it.each([true,false])('returns the correct petals, tint and roots after walking both ways, low=%s', low => {
+    const map = new CanvasTexture()
+    const b = new Batch({ pine: map, soil: map, wood: map })
+    for (const x of [0,8,16]) {
+      shrub(b,x,0,1,x===8 ? 1 : 0,x!==0)
+      b.put('bloom','#ffeaa6',x,0,0,1,1,1)
+    }
+    const scene = b.finish()
+    const air = new Surroundings(low,'calm')
+    const wind = breeze(scene,low)
+    const get = (name: string) => scene.getObjectByName(name) as InstancedMesh
+    const bush = get('bush'), petals = get('petals'), flowers = get('bloom')
+    const original = bush.instanceMatrix.array.slice()
+    const active = (mesh: InstancedMesh) => mesh.instanceMatrix.array.slice(0,mesh.count*16)
+    const first = active(petals)
+    expect(first.length).toBeGreaterThan(0)
+    expect(first.length).toBeLessThan(original.length)
+    for (const x of [4,8,16,40,16,8,4,0]) {
+      wind.tick({ ...homePose(),x,z:0 },1/60,air,false)
+      for (const mesh of [petals,flowers]) expect(mesh.visible).toBe(x!==40)
+      for (let i=0; i<petals.count; i++) {
+        const pose = petals.instanceMatrix.array.subarray(i*16,i*16+16)
+        const index = original.findIndex((v,k) => k%16===12 && v===pose[12] && original[k+2]===pose[14])
+        expect(index).toBeGreaterThanOrEqual(12)
+        expect(pose).toEqual(original.slice(index-12,index+4))
+        const c = (index-12)/16*3
+        expect(petals.instanceColor!.array.slice(i*3,i*3+3)).toEqual(bush.instanceColor!.array.slice(c,c+3))
+      }
+    }
+    expect(active(petals)).toEqual(first)
+    expect(bush.instanceMatrix.array).toEqual(original)
+    expect(petals.castShadow || flowers.castShadow).toBe(false)
+    expect(bush.castShadow).toBe(true)
+  })
+
+  it('keeps the existing display, pot and tray footprints', () => {
+    for (const kind of ['tray','vase','wreath','planter'] as const) {
+      const g = arrangement(kind)
+      g.computeBoundingBox()
+      const {min,max} = g.boundingBox!
+      expect(Math.max(-min.x,max.x)).toBeLessThan(kind === 'tray' ? .39 : .2)
+      expect(Math.max(-min.z,max.z)).toBeLessThan(kind === 'tray' ? .19 : .2)
+      expect(min.y).toBeGreaterThan(0)
+      expect(max.y).toBeLessThan({ tray:.56, vase:.46, planter:.34, wreath:.39 }[kind])
+    }
+  })
+})
 
 describe('VA-02 grass', () => {
   it.each([true, false])('keeps roots clear and buffers static across two-way culling, low=%s', low => {

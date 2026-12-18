@@ -1,3 +1,4 @@
+import { arrangement } from './flowers'
 import { BoxGeometry, CylinderGeometry, Group, Mesh, MeshBasicMaterial, TorusGeometry } from 'three'
 import { decorations, slots } from '../farm/homestead'
 import type { FarmSession } from '../farm/session'
@@ -20,24 +21,13 @@ function craft(id: Ornament, group: Group) {
       pot(jade,.085,.1,.067,.17)
       pot(linen,.19,.047,.1,.045)
       pot(jade,.225,.047,.04,.04)
-      for (let i=-1;i<=1;i++) {
-        const x = i*.091, y = .41-.06*Math.abs(i), z = i*.05
-        p.add(new BoxGeometry(),leaf,x/2,(.21+y)/2,z/2,.008,y-.18,.01,i*.33,0,-i*.53)
-        for (let j=0;j<7;j++) {
-          const a = j*Math.PI*2/7
-          p.oval(i ? linen : '#ff9a57',x+.031*Math.cos(a),y+.031*Math.sin(a),z,.019,.02,.02)
-        }
-        p.oval(honey,x,y,z+.014,.023,.024,.02)
-      }
+      p.pieces.push(arrangement('vase'))
       break
     case 'planter':
       pot(rose,.075,.145,.095,.15)
       pot('#f59262',.147,.157,.157,.035)
       pot(walnut,.167,.14,.14,.01)
-      for (let i=0;i<16;i++) {
-        const a = i*2.4, r = .096-i*.005
-        p.oval(i<8 ? jade : '#9ab85e',r*Math.sin(a),.18+i*.004,r*Math.cos(a),.04,.035,.085,-.22-i*.05,a)
-      }
+      p.pieces.push(arrangement('planter'))
       break
     case 'rug':
       box(rose,0,.013,0,.35,.026,.235)
@@ -106,9 +96,9 @@ function craft(id: Ornament, group: Group) {
     case 'wreath':
       box(walnut,0,.02,0,.21,.04,.11)
       loop(leaf,0,.195,.148,.028)
+      p.pieces.push(arrangement('wreath'))
       for(let i=0;i<22;i++) {
         const a=i*Math.PI/11,x=.145*Math.sin(a),y=.195+.145*Math.cos(a)
-        p.oval(i%2?jade:leaf,x,y,0,.028,.05,.038,0,0,-a+.65)
         if(i%3===0) p.oval(rose,x,y,.037,.02,.02,.018)
       }
       break

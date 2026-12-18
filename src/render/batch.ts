@@ -1,3 +1,4 @@
+import { hydrangeaGeometry, daisyGeometry } from './flowers'
 import {
   BoxGeometry,
   CanvasTexture,
@@ -5,7 +6,6 @@ import {
   CylinderGeometry,
   DodecahedronGeometry,
   DoubleSide,
-  IcosahedronGeometry,
   Group,
   InstancedMesh,
   MeshStandardMaterial,
@@ -209,9 +209,9 @@ export class Batch {
       log: [new CylinderGeometry(0.46, 0.5, 1, 9), timber],
       pot: [new CylinderGeometry(0.5, 0.35, 1, 12), matte],
       rock: [new DodecahedronGeometry(0.56), matte],
-      bush: [new IcosahedronGeometry(0.55), matte],
+      bush: [this.buckets.has('bush') ? hydrangeaGeometry(false) : new BufferGeometry(), matte],
       pane: [new BoxGeometry(), glass],
-      bloom: [new IcosahedronGeometry(0.6), matte],
+      bloom: [this.buckets.has('bloom') ? daisyGeometry() : new BufferGeometry(), matte],
       blade: [this.buckets.has('blade') ? grassGeometry() : new BufferGeometry(), matte],
     }
     const add = (shape: Shape, items: Instance[]) => {

@@ -357,21 +357,11 @@ export function structures(b: Batch) {
       const z = 10.64 + j * 1.33
       b.board('#6d836f', 14 + s * 3.83, 2.4, z, 0.07, 0.7, 0.06, 0.7 * s)
       b.put('pot', '#ac542e', 14 + s * 3.54, 2.04, z, 0.29, 0.22, 0.29)
-      for (let n = 0; n < 13; n++) {
-        const a = n * 2.4,
-          x = 14 + s * 3.54 + Math.cos(a) * 0.132
-        b.put(
-          'bush',
-          n % 2 ? '#6d9843' : '#45773d',
-          x,
-          2.13 + 0.046 * Math.cos(n),
-          z + 0.14 * Math.sin(a),
-          0.15,
-          0.18,
-          0.17,
-        )
-        if (n % 2)
-          b.put('bloom', j % 2 ? '#ffb78d' : '#e07772', x, 2.22, z + 0.14 * Math.sin(a), 0.115, 0.107, 0.12)
+      for (let n = 0; n < 9; n++) {
+        const a = n*2.4+j*1.7, r = .038*Math.sqrt(n)
+        const w = 1.44+.23*Math.cos(a)
+        b.put('bloom', j%2 ? '#ffaf7a' : '#ef7278',14+s*3.54+Math.sin(a)*r,2.12,
+          z+Math.cos(a)*r,w,.79-.041*n+.05*Math.sin(a),w,n*.104,a)
       }
     }
   }

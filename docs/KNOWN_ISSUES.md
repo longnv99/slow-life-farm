@@ -1,5 +1,9 @@
 # Known issues
 
+## 09.2C · [D97](evidence/09.2C/README.md) · 18/12/2026 · Lake-C8ZEDpro
+
+- **VA02C-01 · OPEN** · VA-02, W01/W05, Iris Xe. P2 hiên Medium, FPS trung bình 37,51 → 42,61, p95 33,4 → 33,4 ms, p99 50 → 33,4 ms, 8 → 3 khung >100 ms. Khựng lần đầu khi lia có ở cả hai bản. Giữ VA02C-01 mở. Góc rộng cạnh bến thêm 1 draw chính và 88.144 tam giác, giảm 191.064 B buffer đã cấp. Xoay ở bến có khung dài trên cả hai bản. [Số liệu gốc và kiểm lại](evidence/09.2C/cost.json). Tách tải do cánh gần, bóng nhánh, gương, áp lực bộ nhớ và tác vụ nền khi kiểm cùng máy, nguồn và nhiệt ở 11.0/11.2. Không quy khựng sẵn có cho hoa. Giữ VA02A-01 và VA02B-01/02.
+
 ## 09.2B · [D96](evidence/09.2B/README.md) · 18/12/2026 · Lake-Db9bK9RB
 
 - **VA02B-01 · OPEN** · VA-02, W01/W05, P01/P03/P08, Iris Xe. P2 hiên, FPS trung bình 37,44 → 41,22, p95 33,4 → 33,4 ms, 1 → 1 khung >100 ms. [Số đo](evidence/09.2B/cost.json). Bến Low xoay hai chiều, FPS trung bình 43,66 / 43,16 → 40,29 / 39,71, p95 giữ 33,4 ms. Đồng tăng 18 → 24 draw chính, 382.736 → 419.117 tam giác. Theo dõi tầm cỏ xa, mép mảnh, tải đầu và khung dài. Renderer kiểm lại cùng nguồn, nhiệt, xung, góc và mật độ ở 11.0/11.2. Giữ VA02A-01, toàn bộ số đo gốc và ngưỡng. D96 chuyển tối ưu sâu thông sang 11.
