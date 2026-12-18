@@ -1,5 +1,10 @@
 # Known issues
 
+## 09.2A · [D95](evidence/09.2A/README.md) · 18/12/2026 · Lake-D34zazfM
+
+- **VA02A-01 · OPEN** · Iris Xe Medium, P01/P03/P08, W01/W05. [Số đo](evidence/09.2A/cost.json) · p95 hiên 16,8 → 33,4 ms. p95 xoay ở bến 16,8 ms, ở hiên 33,2 ms chiều đầu. P2 hồ và đi mưa p95 33,4 ms. Đỉnh mưa 450 ms. Sau gián đoạn, đối chiếu riêng 30 s mưa trên cùng máy 46,14 → 36,25 FPS. Chưa tách nhiệt, xung GPU và điện năng. Renderer kiểm cặp xen kẽ trên máy ổn định trước khi tăng mật độ hoặc ở 11.0/11.2. Tách số tam giác gửi, chồng alpha, tải bóng và gương. Không nhận PASS hiệu năng.
+- **P01-05 · Giữ mở** · Mép chùm kim có thể thành vệt khi nhìn dọc, một số dáng xa còn lặp. Xem khoảng hở tán, LOD gỗ và bóng tĩnh ở ảnh gần và quanh mốc 18/24 m khi duyệt. Giữ VA00A-01–03, VA01A-01, VA01B-01/02 và E08-01.
+
 ## 09.1B · [D93](evidence/09.1B/README.md) · 18/12/2026 · Lake-FlWyyV08
 
 - **VA01B-01 · OPEN** · P01/P03/P08, Iris Xe Medium. [P2 vòng hồ](evidence/09.1B/cost.json) xuất hiện khung trên 100 ms ở giây 38,5 gần đầu bến trong 3/3 lượt cả hai bản. Đỉnh 266,5 → 183,4 ms. Trace riêng trùng GPU flush. Renderer cần tách driver, gương và tải theo hướng nhìn ở 11.0/11.2 hoặc trước khi tăng tải khu bến.

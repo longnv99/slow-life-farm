@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SkinnedMesh,
-  Texture, Vector3, WebGLRenderTarget, type WebGLRenderer,
+  Matrix4, Texture, Vector3, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
@@ -12,6 +12,7 @@ import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
 import { Batch } from '../../src/render/batch'
 import { breeze } from '../../src/render/breeze'
+import { pineGeometry, PineForest } from '../../src/render/pine'
 import { addStones, fieldSpan, stones } from '../../src/render/terrainDetail'
 import { bank, bodies, land, paths, trail } from '../../src/world/layout'
 
@@ -19,6 +20,66 @@ import { bank, bodies, land, paths, trail } from '../../src/world/layout'
 vi.mock('../../src/render/structures', () => ({
   extensions: () => ({ parts: [], barns: [], entry: new Group(), valve: new Group() }),
 }))
+
+describe('VA-02 pines', () => {
+  const trees = bodies.filter(b => b.kind === 'pine')
+
+  it.each([false, true])('preserves every proxy through LOD changes and returns at low=%s', low => {
+    const before = structuredClone(trees)
+    const forest = new PineForest(trees, low, new CanvasTexture())
+    const meshes = forest.children as InstancedMesh[]
+    const point = (x: number, z: number) => Math.fround(x) + ',' + Math.fround(z)
+    const proxies = trees.map(b => point(b.x, b.z)).sort()
+    const snapshot = () => {
+      const locations: string[] = []
+      const m = new Matrix4()
+      for (const mesh of meshes) {
+        expect(mesh.visible).toBe(mesh.count > 0)
+        for (let i = 0; i < mesh.count; i++) {
+          const id = mesh.geometry.getAttribute('pineId').getX(i)
+          if (id >= 0 && forest.isDetailed(id)) continue
+          mesh.getMatrixAt(i, m)
+          locations.push(point(m.elements[12], m.elements[14]))
+          expect(m.elements[13]).toBe(0)
+        }
+      }
+      return locations.sort()
+    }
+    expect(meshes).toHaveLength(6)
+    expect(new Set(meshes.map(mesh => mesh.material)).size).toBe(1)
+    const ids = meshes.filter(m => m.castShadow).flatMap(m => Array.from(m.geometry.getAttribute('pineId').array))
+    expect(ids).toEqual(trees.map((_, i) => i))
+    for (const [x,z] of [[0,0], [-10,-5], [-30,-30], [-50,-35], [-30,-30], [-10,-5], [0,0]] as const) {
+      forest.updateRange(x, z)
+      expect(snapshot()).toEqual(proxies)
+    }
+    expect(trees).toEqual(before)
+    disposeScene(forest)
+  })
+
+  it('keeps primary shoots aligned between levels and leaves lower stems clear', () => {
+    for (let variant = 0; variant < 3; variant++) {
+      const primary = (detail: boolean) => {
+        const g = pineGeometry(variant, detail)
+        const p = g.getAttribute('position'), shoots = g.getAttribute('shoot')
+        expect(g.index!.array.every(i => i < p.count)).toBe(true)
+        for (const attr of Object.values(g.attributes)) {
+          expect(attr.count).toBe(p.count)
+          expect(attr.array.every(Number.isFinite)).toBe(true)
+        }
+        const tips: number[] = []
+        for (let i = 0; i < p.count; i++) {
+          if (shoots.getW(i) === 1) tips.push(p.getY(i) - shoots.getY(i))
+        }
+        expect(Math.min(...tips) * 6 / 13.38).toBeGreaterThan(1.8)
+        return tips
+      }
+      const detailed = primary(true), distant = primary(false)
+      expect(distant).toEqual(detailed)
+      expect(pineGeometry(variant, false).index!.count).toBeLessThan(pineGeometry(variant, true).index!.count)
+    }
+  })
+})
 
 describe('VA-01 terrain', () => {
   it('preserves the shoreline proxies and keeps decorative gravel out of the dock', () => {

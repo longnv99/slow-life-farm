@@ -1,5 +1,6 @@
 import { bank, bodies, generator, paths, type Body } from '../world/layout'
 import type { Batch } from './batch'
+import { PineForest, type Pine } from './pine'
 
 function hydrangea(b: Batch, x: number, z: number, size: number, base = 0) {
   b.put('bush', '#35582a', x, base + 0.26 * size, z, size, 0.78 * size, size)
@@ -49,46 +50,6 @@ function hydrangea(b: Batch, x: number, z: number, size: number, base = 0) {
       )
     }
   }
-}
-
-function pine(b: Batch, x: number, z: number, h: number, near: boolean) {
-  const random = b.random
-  b.put('log', '#73482d', x, h * 0.38, z, h * 0.042, h * 0.76, h * 0.042)
-  const hue = random() > 0.52 ? '#315744' : '#456844'
-  const a = random() * Math.PI
-  for (let j = 0; j < (near ? 3 : 2); j++) {
-    b.put(
-      'pine',
-      hue,
-      x,
-      h * 0.59,
-      z,
-      0.44 * h,
-      h * 0.94,
-      1,
-      0,
-      a + j * (near ? 1.05 : 1.57),
-      0,
-      0.78 + random() * 0.45,
-    )
-  }
-  if (near)
-    for (let i = 0; i < 16; i++) {
-      const angle = i * 2.4,
-        size = h * (0.135 - i * 0.006)
-      b.put(
-        'log',
-        '#583c29',
-        x + Math.sin(angle) * size * 0.48,
-        h * (0.29 + i * 0.031),
-        z + Math.cos(angle) * size * 0.48,
-        0.068,
-        size,
-        0.068,
-        1.32,
-        angle,
-      )
-    }
 }
 
 function besidePath(x: number, z: number) {
@@ -156,8 +117,15 @@ function lawn(b: Batch, low: boolean) {
 }
 
 export function nature(b: Batch, low: boolean) {
-  for (const { kind, x, z, h } of bodies) {
-    if (kind === 'pine') pine(b, x, z, h, Math.abs(x) < 38 && z > -24)
+  const trees: Pine[] = []
+  for (const tree of bodies) {
+    const { kind, x, z } = tree
+    if (kind === 'pine') {
+      trees.push(tree)
+      // Preserve the original hue, orientation, and two or three card draws.
+      const draws = Math.abs(x) < 38 && z > -24 ? 5 : 4
+      for (let j = 0; j < draws; j++) b.random()
+    }
     if (kind === 'stone') {
       // Keep the original sequence for scenery after the last shoreline rock.
       b.random()
@@ -168,8 +136,11 @@ export function nature(b: Batch, low: boolean) {
     const side = i % 2 ? 1 : -1,
       t = b.random() * 160 - 80,
       edge = side * (76.8 + 5 * b.random())
-    pine(b, i % 4 < 2 ? t : edge, i % 4 < 2 ? edge : t, 7 + b.random() * 11, false)
+    const x = i % 4 < 2 ? t : edge, z = i % 4 < 2 ? edge : t, h = 7 + b.random() * 11
+    trees.push({ x, z, h })
+    for (let j = 0; j < 4; j++) b.random()
   }
+  b.group.add(new PineForest(trees, low))
   for (const s of [-1, 1]) {
     for (let i = 0; i < 5; i++) hydrangea(b, (2.55 + i * 0.86) * s, -2.44, 0.76 + b.random() * 0.53)
     for (let i = 0; i < 4; i++) hydrangea(b, (2.28 + i * 0.84) * s, -7.6, 0.74 + b.random() * 0.57)

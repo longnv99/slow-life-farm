@@ -316,3 +316,17 @@ Chủ dự án chấp nhận [hình ảnh mẫu địa hình 09.1A](evidence/09.
 **Release Acceptance** · Chưa đạt. Giữ VA-00A, 06A–08 PARTIAL, toàn bộ issue, ngưỡng, FAIL và UNVERIFIED. Không suy kết quả máy thật từ Iris Xe hoặc giả lập.
 
 **Kết quả D93 · 18/12/2026** · [09.1B](evidence/09.1B/README.md) đã phủ toàn bản đồ, VA-01 PARTIAL. Hồi quy tích lũy T2 Extended qua sau kiểm lại G05 chuột. P2 còn khựng ở bến, p99 mưa tăng. Giữ VA01A-01, thêm VA01B-01/02. Chờ chủ dự án [duyệt hình](evidence/09.1B/review.html). Chưa đóng 09.1, mở 09.2 hay cấp Release Acceptance.
+
+### D94 · Duyệt mỹ thuật 09.1B và mở mẫu 09.2A · 18/12/2026
+
+**Development Acceptance** · Chủ dự án duyệt hình [09.1B](evidence/09.1B/review.html) và cho phép có điều kiện [09.2](../phases/09.2-vegetation.md) theo D85. Main sạch tại `5697073`, base 09.2, giữ base toàn 09 `aca5bf1`. Phiên `pine092a-xe`, sub-phase landscape. Chỉ thay hình một thông gần và một cụm xa. Kiểm VA-02 một phần, W01/W05, WORLD-01–04, P01/P03/P08, V1/V3, SAVE, FISH và farm clock theo tác động. Rủi ro che đường, trôi gốc, tăng chi phí alpha, tải đầu và gương. P2 hiên trên Iris Xe, Low kiểm hình. Dừng chờ chủ dự án xét lại trước nhân rộng hoặc B–D. Không commit, push hoặc deploy.
+
+**Release Acceptance** · Chưa đạt. Giữ VA-01, VA-00A, 06A–08 PARTIAL, mọi issue hiệu năng, ngưỡng, FAIL và UNVERIFIED.
+
+### D95 · Tự đánh giá và nhân rộng thông trong 09.2A · 18/12/2026
+
+**Development Acceptance** · Chủ dự án đã thay điểm dừng D94 trong phiên. Cho phép tự đánh giá mẫu ở nhiều góc, cải thiện, nhân rộng toàn hệ thống thông và xử lý lỗi trong 09.2A. Giữ base `5697073`, session `pine092a-xe`, D85 và D91. Kiểm lại chi phí shader, LOD thông, culling, alpha, gương và các vấn đề 09.0A/09.1B. Không đổi gameplay, collision hay hành lang. Dừng sau bàn giao A, không mở B–D, không commit, push, deploy, cài hệ thống hoặc mua tài nguyên.
+
+**Release Acceptance** · Chủ dự án giữ quyền duyệt mỹ thuật cuối. Không nâng VA-01 hoặc các gate cũ, không đóng issue theo kết quả mẫu.
+
+**Kết quả D95** · [Lake-D34zazfM](evidence/09.2A/README.md) dùng atlas tự sinh và ba nhóm thông xa cố định, mặt nạ loại cây trùng và ba nhóm gần cập nhật riêng. Loại phương án cập nhật hai buffer và bảng texture do khựng tái hiện. Giữ VA02A-01 mở, chưa có quyết định duyệt mỹ thuật cuối hoặc mở B.

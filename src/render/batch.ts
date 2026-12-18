@@ -10,7 +10,6 @@ import {
   InstancedMesh,
   MeshStandardMaterial,
   Object3D,
-  PlaneGeometry,
   RepeatWrapping,
   SRGBColorSpace,
   type BufferGeometry,
@@ -108,7 +107,6 @@ type Shape =
   | 'pot'
   | 'rock'
   | 'bush'
-  | 'pine'
   | 'pane'
   | 'bloom'
   | 'blade'
@@ -152,7 +150,6 @@ export class Batch {
   finish(wetness?: { value: number }) {
     const matte = new MeshStandardMaterial({ roughness: 0.87 })
     const timber = new MeshStandardMaterial({ map: this.maps.wood, roughness: 0.72 })
-    const needles = new MeshStandardMaterial({ map: this.maps.pine, alphaTest: 0.48, side: DoubleSide })
     const glass = new MeshStandardMaterial({
       transparent: true,
       opacity: 0.105,
@@ -212,7 +209,6 @@ export class Batch {
       pot: [new CylinderGeometry(0.5, 0.35, 1, 12), matte],
       rock: [new DodecahedronGeometry(0.56), matte],
       bush: [new IcosahedronGeometry(0.55), matte],
-      pine: [new PlaneGeometry(), needles],
       pane: [new BoxGeometry(), glass],
       bloom: [new IcosahedronGeometry(0.6), matte],
       blade: [new CylinderGeometry(0, 0.5, 1, 3, 1, true), matte],
@@ -227,7 +223,7 @@ export class Batch {
         item.bind?.(mesh, i)
       }
       mesh.castShadow = !['pane', 'blade', 'bloom'].includes(shape)
-      mesh.receiveShadow = shape !== 'pane' && shape !== 'pine'
+      mesh.receiveShadow = shape !== 'pane'
       this.group.add(mesh)
     }
     for (const [shape, items] of this.buckets) {

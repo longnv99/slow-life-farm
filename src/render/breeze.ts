@@ -1,4 +1,5 @@
 import { InstancedMesh, MeshStandardMaterial, Vector3, type Group } from 'three'
+import { PineForest } from './pine'
 import type { Pose } from '../world/navigation'
 import type { Surroundings } from '../world/surroundings'
 
@@ -7,25 +8,17 @@ import type { Surroundings } from '../world/surroundings'
 const bend = `
   vec3 base = instanceMatrix[3].xyz;
   float anchor = smoothstep(0., .67, mvPosition.y);
-  #ifdef LIVING_PINE
-    anchor = pow(clamp(position.y + .5, 0., 1.), 2.);
-  #else
-    if (base.y > 1.) anchor = 0.;
-    if (base.y < .28) anchor = smoothstep(0., .25, mvPosition.y);
-  #endif
+  if (base.y > 1.) anchor = 0.;
+  if (base.y < .28) anchor = smoothstep(0., .25, mvPosition.y);
   float phase = dot(base.xz, vec2(.58, .24));
   float wave = .54 + .31*sin(breeze.x*1.55 - phase) + .15*sin(breeze.x*3.11 - phase*1.7);
   vec2 drift = breeze.yz*wave;
-  #ifdef LIVING_PINE
-    mvPosition.xz += drift*anchor*.15;
-  #else
-    vec2 delta = mvPosition.xz - brush.xz;
-    vec2 trail = mvPosition.xz - tail.xz;
-    float a = (1. - smoothstep(.015, .72, dot(delta,delta)))*brush.y;
-    float b = (1. - smoothstep(.015, .72, dot(trail,trail)))*tail.y;
-    mvPosition.xz += (drift*.063 + .29*delta*a + .16*trail*b)*anchor;
-    mvPosition.y *= 1. - min(.46, .23*a+.12*b)*anchor;
-  #endif
+  vec2 delta = mvPosition.xz - brush.xz;
+  vec2 trail = mvPosition.xz - tail.xz;
+  float a = (1. - smoothstep(.015, .72, dot(delta,delta)))*brush.y;
+  float b = (1. - smoothstep(.015, .72, dot(trail,trail)))*tail.y;
+  mvPosition.xz += (drift*.063 + .29*delta*a + .16*trail*b)*anchor;
+  mvPosition.y *= 1. - min(.46, .23*a+.12*b)*anchor;
 `
 
 export function breeze(world: Group) {
@@ -34,16 +27,15 @@ export function breeze(world: Group) {
   const occupied = new Set<number>()
   const cell = (x: number, z: number) => Math.floor(x*3)*1000 + Math.floor(z*3)
   let leaves: MeshStandardMaterial | undefined
+  const pines = world.children.find(child => child instanceof PineForest)
   for (const mesh of world.children) {
-    if (!(mesh instanceof InstancedMesh) || !['bush','blade','bloom','pine'].includes(mesh.name)) continue
+    if (!(mesh instanceof InstancedMesh) || !['bush','blade','bloom'].includes(mesh.name)) continue
     // Frustum tests run before vertex displacement. Include gusts (1.4 max),
     // brush and trail deflection, and the vertical squash near the player.
     mesh.computeBoundingSphere()
     mesh.boundingSphere!.radius += 1
-    const pine = mesh.name === 'pine'
-    const material: MeshStandardMaterial = pine ? mesh.material : (leaves ??= mesh.material.clone())
+    const material: MeshStandardMaterial = leaves ??= mesh.material.clone()
     mesh.material = material
-    if (pine) material.defines = { ...material.defines, LIVING_PINE: 1 }
     material.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, uniforms)
       shader.vertexShader = 'uniform vec3 breeze, brush, tail;\n' + shader.vertexShader.replace(
@@ -54,7 +46,6 @@ export function breeze(world: Group) {
          gl_Position = projectionMatrix * mvPosition;`,
       )
     }
-    if (pine) continue
     const data = mesh.instanceMatrix.array
     for (let i = 12; i < data.length; i += 16)
       if (data[i+1]! < 1) occupied.add(cell(data[i]!,data[i+2]!))
@@ -69,6 +60,10 @@ export function breeze(world: Group) {
   function tick(p: Pose, dt: number, air: Surroundings, steady: boolean) {
     const gain = air.wind ? (steady ? .28 : 1) : 0
     wind.set(air.time, air.sky.value.windX*gain, air.sky.value.windZ*gain)
+    if (pines) {
+      pines.wind.copy(wind)
+      pines.updateRange(p.x, p.z)
+    }
     const amount = (steady ? .45 : 1) * Math.max(0, 1-p.lift*2.5)
     if (Math.abs(p.x-brush.x) + Math.abs(p.z-brush.z) > 2) {
       brush.set(p.x,0,p.z)

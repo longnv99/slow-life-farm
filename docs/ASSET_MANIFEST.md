@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 09.2A · Thông Đà Lạt · Lake-D34zazfM
+
+- Dự án tự tạo [hình học và chất liệu](../src/render/pine.ts), [bóng thông xa](../src/render/shore.ts) và [ảnh từ build](evidence/09.2A/images.json). Mã được phân phối cùng game, bằng chứng ở ngoài dist. Không nhập GLB, texture, rig, clip, thư viện hoặc tài nguyên mạng. Chủ dự án chưa duyệt mỹ thuật cuối.
+- Mét, Y lên, neo tại XZ hiện có. 376 cây có proxy và 200 cây cảnh quan. Ba dáng × hai LOD chung vật liệu. Seed 235689, 1845, 739 cho hình học, 925 cho biến thể, 103 và 171 cho vỏ và lá. Không đổi chuỗi sinh cảnh quan.
+- Canvas RGBA8 512² có mip, khoảng 1,33 MiB. Nửa trái chứa vỏ lặp theo chiều dọc, chuyển sRGB sang tuyến tính trong shader, dùng chung cho bump. Nửa phải chứa hai hướng của một chùm kim tuyến tính, cắt alpha 0,32. Hai dải chân trời dùng chung silhouette 128×256 thay 256×640. Chênh texture ước tính +0,67 MiB kể cả mip. Mặt nạ 80 byte dùng chung để loại bản xa của các cây đã có bản gần. Dọn theo disposeScene.
+
 ## 09.1B · Bề mặt toàn bản đồ · Lake-FlWyyV08
 
 Theo [D93](DECISIONS.md), dự án sở hữu mã tạo địa hình và [ảnh chụp production](evidence/09.1B/images.json). Dùng lại quyền, seed, đơn vị mét và quy ước XZ của mẫu D92. Không nhập tài nguyên ngoài, thêm thư viện, tải mạng hoặc đổi save. Không kèm ảnh duyệt trong dist.

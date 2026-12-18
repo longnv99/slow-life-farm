@@ -1,5 +1,12 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## Rừng thông từ 09.2A
+
+- [PineForest](../src/render/pine.ts) giữ ba nhóm hình và hai mức chi tiết mỗi nhóm. Chia gần ở 24 m, Low 18 m, cộng 1 m khi đi ra. Xét lại sau 0,5 m. Chồi phụ thu về nhánh mẹ từ 10 đến 2 m trước ngưỡng. Bounds bao thêm 2 m trong không gian model cho gió, nghiêng và biến thiên bề rộng. Culling theo nhóm, chưa loại từng cây.
+- Giữ cố định ba nhóm thông xa. Dùng chính ba nhóm này làm bóng tĩnh theo nhịp cập nhật ánh sáng. Trên màn hình và gương, mỗi cây có một bit trong closeTrees để ẩn bản xa khi bản gần đã thay thế. Loại thêm phần chắc chắn sau camera với biên 16 m. Vẫn gửi tam giác của nhóm qua vertex shader.
+- Chỉ cập nhật đoạn chứa cây đang dùng trong buffer gần. Gửi đều khi nhóm hiện để tránh khựng khi ghi lại buffer sau nhiều khung tĩnh trên Iris Xe. Giới hạn một khoảng cập nhật mỗi thuộc tính kể cả khi mesh bị culling. Không tải lại atlas khi đi lại.
+- [Breeze](../src/render/breeze.ts) truyền véc-tơ gió chung kể cả khi giảm chuyển động. Thân dưới neo tại gốc. Giữ hệ tiếp xúc W01 của cây thấp và chuỗi seed cảnh quan. Mật độ, hành lang và proxy trong world giữ nguyên.
+
 ## Phân trách nhiệm từ 09.0A
 
 - [09.0](../phases/09.0-audit.md) ghi cấu hình thật và baseline. [09.0A](../phases/09.0A-graphics.md) đưa ra ba cấu hình thử có thể khóa độc lập với input. Tách khả năng chạm, rung, reset phiên và chất lượng. Không để đổi mức dựng lại luồng gameplay, hủy lệnh, mất rung hoặc đưa người chơi về hiên. 11.0–11.3 chốt chi phí trên cảnh hoàn chỉnh, 11.4 mới hoàn thiện Auto.

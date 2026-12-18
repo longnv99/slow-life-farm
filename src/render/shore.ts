@@ -5,42 +5,40 @@ import {
 
 import { generator } from '../world/layout'
 
-// A jagged pine silhouette cut out once, then tinted and instanced around the lake.
+// A broken, high canopy on the two distant ridgelines. Fixed in world space.
 export function pineTexture() {
   const random = generator(87)
   const canvas = document.createElement('canvas')
-  canvas.width = 256
-  canvas.height = 640
+  canvas.width = 128
+  canvas.height = 256
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!
-  ctx.fillStyle = '#fff'
+  ctx.fillStyle = '#eee'
   ctx.beginPath()
-  ctx.moveTo(121, 640)
-  ctx.lineTo(128, 3)
-  ctx.lineTo(135, 640)
+  ctx.moveTo(60, 256)
+  ctx.lineTo(68, 14)
+  ctx.lineTo(70, 256)
   ctx.fill()
-  for (let j = 0; j < 160; j++) {
-    const height = random() ** 1.25
-    const y = 12 + height * 495
-    const width = (10 + height * 100) * (0.35 + random() * .8)
-    const side = random() < .5 ? 1 : -1
-    const tilt = 0.25 + random() * .7
-    for (let x = 0; x < width; x += 2) {
-      const tx = 128 + side * x
-      const ty = y + tilt * x - 0.003 * x * x
-      const size = (1.4 + height * 4.3) * (0.6 + random())
-      const shade = Math.round(230-80*height+25*Math.sin(j)+random()*28)
-      ctx.fillStyle = 'rgb('+shade+','+shade+','+shade+')'
-      ctx.fillRect(tx - size / 2, ty, size, size * 1.35)
+  for (let j = 0; j < 38; j++) {
+    const t = random()
+    const y = 38 + t * 127, x = 68 - t * 3
+    const dir = j % 2 ? -1 : 1
+    const span = dir * (9 + 39 * Math.sqrt(t)) * (.43 + random() * .57)
+    const lift = 24 * (1 - t) + 9 * random()
+    ctx.fillStyle = ctx.strokeStyle = 'hsl(0 0% ' + (68 + random() * 31) + '%)'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.moveTo(x, y)
+    ctx.quadraticCurveTo(x + span * .55, y + 3, x + span, y - lift)
+    ctx.stroke()
+    for (let k = 0; k < 18; k++) {
+      const f = .37 + random() * .63
       ctx.beginPath()
-      ctx.moveTo(tx, ty)
-      ctx.lineTo(tx + side * size, ty - random() * size * 1.8)
-      ctx.lineTo(tx + side * size * .65, ty + size)
+      ctx.ellipse(x + span * f + random() * 8 - 4, y - lift*f*f + random()*12-6,
+        2 + random()*4, 4 + random()*8, dir*(.2 + random()), 0, Math.PI*2)
       ctx.fill()
     }
   }
-  const texture = new CanvasTexture(canvas)
-  texture.anisotropy = 4
-  return texture
+  return new CanvasTexture(canvas)
 }
 
 export function createShore(texture: CanvasTexture) {
