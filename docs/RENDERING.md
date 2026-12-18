@@ -1,9 +1,15 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
-## Hoa và cây trang trí từ 09.2C
+## Gió và tiếp xúc từ 09.2D
+
+- [Uniform chung](../src/render/foliage.ts) theo vector gió đã chuyển tiếp của 08. Vệt gió lan theo hướng gió, trễ theo kích thước, có dao động nhỏ ở ngọn. Giảm rung giữ hướng, hạ biên độ gió còn 28% và tiếp xúc còn 45%. Chậu trong kính nhận 18% gió ngoài. Bóng tĩnh, cây nền trên đồi xa và đồ trang trí ghép cứng vào khớp trong nhà giữ nguyên.
+- [Tiếp xúc](../src/render/breeze.ts) trong hệ tọa độ nền. So khoảng từ chân đến đỉnh đầu với chiều cao thân hoa, lá cỏ hoặc điểm ngọn thông. Lực giảm dần về 0 tại biên, hai mẫu hiện tại và trễ có cao độ riêng. Gốc cố định, không ghi vào pose, proxy hay world. Đây là xấp xỉ theo nhánh, chưa xét va chạm từng cánh.
+- Cỏ thu về chân từng lá. Cánh thu về tâm từng bông, cúc về gốc, từ 62% tầm riêng so le 92–100% mốc C. Chỉ tải dải instance hoa thay đổi, gộp cả phần chờ vẽ và tính lại sphere tập đang hoạt động cộng 1 m. Thông dùng chung vị trí người chơi cho ngưỡng chuyển và lựa chọn mesh cả khi phản chiếu. Chỉ nén và tính bounds lại khi danh sách đổi. Giữ gửi đều phần đầu buffer thông gần theo D95.
+
+## Hoa và cây trang trí ở 09.2C trước điều chỉnh D
 
 - [Cẩm tú cầu](../src/render/flowers.ts) dùng một nhánh cho mỗi instance, thân, lá và cụm hoa giản lược cùng đổ bóng. Lớp cánh gần dùng chung seed và biến đổi với nhánh. Hoa dại và chậu nhà kính dùng một lưới cúc. Hai lớp chi tiết nhận bóng, không đổ bóng. Cả ba dùng Lambert đặc hai mặt, ghi depth, không alpha. Dùng lại vị trí, gió, độ ẩm và vệt trễ từ [breeze](../src/render/breeze.ts). Tính độ uốn từ gốc cục bộ cả ở chậu cao. Bóng vẫn tĩnh.
-- Low thu cánh vào đầu hoa ở 3,8 m và cúc về gốc ở 11 m. Medium và High dùng 4,6 m và 16 m, tăng dần độ thu từ 69% tầm. Dùng khoảng cách XZ đến người chơi cả ở gương. Mỗi 0,5 m theo tổng hai trục, lọc lại instance với đệm 0,5 m. Giữ nguyên dung lượng, chép ma trận và màu khi danh sách đổi. Sphere của toàn tập cộng 1 m, culling theo frustum còn thô. [Số đo](evidence/09.2C/README.md).
+- Low thu cánh vào đầu hoa ở 3,8 m và cúc về gốc ở 11 m. Medium và High dùng 4,6 m và 16 m, ở bản C tăng dần độ thu từ 69% tầm. Dùng khoảng cách XZ đến người chơi cả ở gương. Mỗi 0,5 m theo tổng hai trục, lọc lại instance với đệm 0,5 m. Giữ nguyên dung lượng, chép ma trận và màu khi danh sách đổi. Sphere của toàn tập cộng 1 m, culling theo frustum còn thô. [Số đo](evidence/09.2C/README.md).
 
 ## Cỏ và tầng sát đất từ 09.2B
 

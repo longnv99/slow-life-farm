@@ -1,6 +1,47 @@
 import { expect, test } from '@playwright/test'
 import { expanded } from '../fullFarm'
 import { controls, open, snapshot, trackScene, walk } from './support'
+import { foliageShader } from '../../src/render/foliage'
+
+test('VA-02 W01 vertical clearance under hanging flowers and over grass', async ({ page }) => {
+  // Run the shared GLSL on WebGL2. Read current and trailing force separately.
+  const samples = await page.evaluate(source => {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 1
+    const gl = canvas.getContext('webgl2',{ antialias:false })!
+    const program = gl.createProgram()!
+    function attach(type: number, code: string) {
+      const shader = gl.createShader(type)!
+      gl.shaderSource(shader, '#version 300 es\nprecision highp float;\n'+code)
+      gl.compileShader(shader)
+      if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader)!)
+      gl.attachShader(program,shader)
+    }
+    attach(gl.VERTEX_SHADER,'void main(){gl_Position=vec4(0.,0.,0.,1.);gl_PointSize=1.;}')
+    attach(gl.FRAGMENT_SHADER,source+`
+      out vec4 result;
+      void main(){
+        result=vec4(overlap(2.12,2.34),overlap(0.,.2).x,1.);
+      }`)
+    gl.linkProgram(program)
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program)!)
+    gl.useProgram(program)
+    for (const key of ['brush','tail']) gl.uniform3f(gl.getUniformLocation(program,key),0,1,0)
+    return [0,.30,.36,.42,0].map((y,i,steps) => {
+      gl.uniform2f(gl.getUniformLocation(program,'feet'),y,steps[i-1]??0)
+      gl.drawArrays(gl.POINTS,0,1)
+      const value = new Uint8Array(4)
+      gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,value)
+      return [...value]
+    })
+  },foliageShader)
+  expect(samples[0]).toEqual([0,0,255,255])
+  expect(samples[1]).toEqual([0,0,0,255])
+  expect(samples[2]![0]).toBeGreaterThan(0)
+  expect(samples[2]![0]).toBeLessThan(255)
+  expect(samples[3]![0]).toBe(255)
+  expect(samples[4]).toEqual([0,255,255,255])
+})
 
 // Observe actual one-shot buffers at the Web Audio boundary, without a game hook.
 // Existing farm cues use offsets into the shared 1 s noise buffer.

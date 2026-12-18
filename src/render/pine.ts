@@ -3,6 +3,7 @@ import {
   DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshStandardMaterial, RepeatWrapping, Vector3,
 } from 'three'
 import { landscapeLayer } from './graphics'
+import { foliageShader, foliageUniforms, type Foliage } from './foliage'
 import { generator, type Body } from '../world/layout'
 
 export type Pine = Pick<Body, 'x' | 'z' | 'h'>
@@ -255,17 +256,16 @@ export function pineGeometry(variant: number, detail: boolean) {
   return g
 }
 
-function pineMaterial(map: CanvasTexture, wind: Vector3, range: number, close: Int32Array) {
+function pineMaterial(map: CanvasTexture, motion: Foliage, range: number, close: Int32Array) {
   const material = new MeshStandardMaterial({
     vertexColors: true, map, bumpMap: map, bumpScale: .023,
     alphaTest: .32, side: DoubleSide, roughness: .93,
   })
   material.onBeforeCompile = shader => {
-    shader.uniforms.breeze = { value: wind }
+    Object.assign(shader.uniforms, motion)
     shader.uniforms.closeTrees = { value: close }
     shader.uniforms.range = { value: range }
-    shader.vertexShader = `
-      uniform vec3 breeze;
+    shader.vertexShader = foliageShader + `
       uniform float range;
       uniform ivec4 closeTrees[${close.length / 4}];
       attribute vec4 shoot;
@@ -282,7 +282,7 @@ function pineMaterial(map: CanvasTexture, wind: Vector3, range: number, close: I
         }`).replace('#include <begin_vertex>', `#include <begin_vertex>
         vec2 base = instanceMatrix[3].xz;
         float phase = dot(base, vec2(.58,.24));
-        float fade = smoothstep(range - 10., range - 2., distance(base, cameraPosition.xz));
+        float fade = smoothstep(range - 10., range - 2., distance(base, brush.xz));
         transformed -= fade * shoot.xyz;
         float age = smoothstep(2.4, 8., transformed.y);
         transformed.xz *= 1. + age * .16 * sin(phase * 2.1);
@@ -290,11 +290,17 @@ function pineMaterial(map: CanvasTexture, wind: Vector3, range: number, close: I
         if (uv.x > .5) vColor.rgb *= .85 + .25 * cos(phase * 1.46);`)
       .replace('#include <project_vertex>', `
         vec4 mvPosition = instanceMatrix * vec4(transformed, 1.);
-        float wave = .54 + .31*sin(breeze.x*1.55 - phase) + .15*sin(breeze.x*3.11 - phase*1.7);
-        float flex = shoot.w < 0. ? fade - 1. : shoot.w;
-        float tip = .035 * flex * sin(3.6*breeze.x - dot(mvPosition.xz, vec2(1.3,.9)));
+        float scale = instanceMatrix[1].y;
+        float wave = windWave(base, .53 + .48*scale, phase);
+        float flex = shoot.w < 0. ? 1. - fade : shoot.w;
+        float tip = .032 * flex * sin(2.7*breeze.x - dot(mvPosition.xz, vec2(1.3,.9)));
         float anchor = max(0., (transformed.y - 2.) / 13.38);
-        mvPosition.xz += breeze.yz * (.16 * wave * anchor * anchor + tip);
+        if (flex > 0. && mvPosition.y < max(feet.x,feet.y) + 2.) {
+          vec2 d = mvPosition.xz-brush.xz, t = mvPosition.xz-tail.xz;
+          vec2 force = pressure(d,t,.48) * overlap(mvPosition.y,mvPosition.y);
+          mvPosition.xz += flex * (.31*d*force.x + .16*t*force.y);
+        }
+        mvPosition.xz += breeze.yz * (.17 * scale * wave * anchor * anchor + tip);
         mvPosition = modelViewMatrix * mvPosition;
         gl_Position = projectionMatrix * mvPosition;`)
     shader.fragmentShader = shader.fragmentShader
@@ -333,7 +339,7 @@ function placements(trees: Pine[]) {
 // Far trees stay in immutable batches and cast a stable shadow. One bit per
 // tree excludes the detailed instances from the far pass, including the mirror.
 export class PineForest extends Group {
-  readonly wind = new Vector3()
+  readonly motion = foliageUniforms()
   private readonly stands
   private readonly range: number
   private readonly close: Int32Array
@@ -344,7 +350,7 @@ export class PineForest extends Group {
     super()
     this.range = low ? 18 : 24
     this.close = new Int32Array(Math.max(1, Math.ceil(trees.length / 128)) * 4)
-    const material = pineMaterial(map, this.wind, this.range, this.close)
+    const material = pineMaterial(map, this.motion, this.range, this.close)
     let first = 0
     this.stands = placements(trees).map((items, index) => {
       const create = (detail: boolean) => {
@@ -361,6 +367,7 @@ export class PineForest extends Group {
       const near = create(true), far = create(false)
       near.instanceMatrix.setUsage(DynamicDrawUsage)
       near.count = 0
+      near.visible = false
       if (items.length) {
         near.setColorAt(0, items[0]!.tint)
         near.instanceColor!.setUsage(DynamicDrawUsage)
@@ -389,20 +396,29 @@ export class PineForest extends Group {
     let first = 0
     for (const { items, near } of this.stands) {
       if (moved) {
-        near.count = 0
+        let changed = false
         for (let i = 0; i < items.length; i++) {
           const tree = items[i]!, id = first+i
-          const radius = this.range + Number(this.isDetailed(id))
+          const wasClose = this.isDetailed(id)
+          const radius = this.range + Number(wasClose)
           const close = (x-tree.x)**2 + (z-tree.z)**2 <= radius * radius
+          if (close === wasClose) continue
+          changed = true
           const word = id >> 5, mask = 1 << (id & 31)
           const bits = this.close[word]!
           this.close[word] = close ? bits | mask : bits & ~mask
-          if (!close) continue
-          near.setMatrixAt(near.count, tree.matrix)
-          near.setColorAt(near.count++, tree.tint)
         }
-        near.visible = near.count > 0
-        if (near.visible) near.computeBoundingSphere()
+        if (changed) {
+          near.count = 0
+          for (let i = 0; i < items.length; i++) {
+            if (!this.isDetailed(first+i)) continue
+            const tree = items[i]!
+            near.setMatrixAt(near.count, tree.matrix)
+            near.setColorAt(near.count++, tree.tint)
+          }
+          near.visible = near.count > 0
+          if (near.visible) near.computeBoundingSphere()
+        }
       }
       first += items.length
       if (!near.visible) continue

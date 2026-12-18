@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gió và thảm cây · Slow Life Farm · 09.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#233f35;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1430px;margin:auto;padding:24px 32px 42px}header,footer,.bar,.row,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}header{border-bottom:1px solid #c4cebf;padding-bottom:14px}
+small,.tag{font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}h1{font:normal clamp(29px,3.4vw,45px)/1.18 "Times New Roman",serif;margin:3px 0 0}
+a{color:#325e4c;text-underline-offset:4px}a:hover{color:#a34e31}p{margin:4px 0}.bar{margin:15px 0 12px}
+button,select,label{font:inherit;font-size:14px;color:inherit;cursor:pointer}
+button,select{border:1px solid #c0cbbc;border-radius:7px;padding:8px 12px;background:transparent}
+button:hover,select:hover{background:#e7eadf}button[aria-pressed=true]{background:#284c40;border-color:#284c40;color:white}
+input{accent-color:#315f48}label{display:inline-flex;align-items:center;gap:4px}select{max-width:100%}
+#stage{position:relative;border-radius:10px;overflow:hidden;background:#17362f;color:white;isolation:isolate}
+figure{margin:0;position:relative;min-width:0}#stage img{aspect-ratio:1366/768}#strip button{flex:0 0 auto;padding:8px 14px;min-width:0}#strip{padding:0 0 14px}img{display:block;width:100%}#new{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+#stage.split{display:grid;grid-template-columns:1fr 1fr;gap:2px}.split #new{position:relative;clip-path:none}
+.tag{position:absolute;top:14px;background:#142921db;padding:6px 12px;border-radius:5px;pointer-events:none}
+#old .tag{left:14px}#new .tag{right:14px;background:#fff9eaed;color:#253f33}
+#slider{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+#rule{position:absolute;top:0;bottom:0;left:var(--x);border-left:2px solid #fff8e5;pointer-events:none}
+#rule:after{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);content:'‹  ›';white-space:pre;background:#fff8e5;color:#284c40;border-radius:50%;box-shadow:0 2px 12px #182a2675;font:700 20px/40px Georgia;text-align:center;width:40px}
+#stage:focus-within #rule:after{outline:3px solid #cf845c}.split #rule,.split #slider,[hidden]{display:none!important}
+#strip{display:flex;gap:10px;flex-wrap:wrap;padding:3px 1px 10px;scrollbar-width:thin}
+
+#time{font-size:13px;font-variant-numeric:tabular-nums;color:#506659}#note{max-width:76ch}#scene{margin:0;font:normal 24px/1.4 "Times New Roman",serif}
+footer{border-top:1px solid #c4cebf;margin-top:16px;padding-top:12px;font-size:13px}
+.tools{display:flex;gap:5px}.row{gap:10px}.links{font-size:14px}
+@media(max-width:760px){main{padding:15px 12px}.bar{gap:8px}#stage.split{grid-template-columns:1fr}button,select{padding:9px 8px}.tag{font-size:9px;top:7px}#strip button{padding:8px 11px}.row{gap:6px}}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #ced6c9;padding:8px 5px}td:not(:first-child),th:not(:first-child){text-align:right}#cost{margin:32px 0 8px;font-size:19px}#cost+p{font-size:14px}
+video{width:100%;display:block;aspect-ratio:1366/768;background:#182b23;border-radius:8px}
+.motion{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(210px,1fr);gap:24px;margin:24px 0}
+.motion button{text-align:left;width:100%;display:block;margin-bottom:8px;padding:12px}
+.motion h2{margin:0 0 12px;font:normal 26px Georgia,serif}
+.motion p{line-height:1.6}.scroll{overflow:auto}.scroll td{white-space:nowrap}
+@media(max-width:760px){.motion{grid-template-columns:1fr;gap:10px}}
+</style>
+<main>
+<header><div><small>Slow Life Farm &nbsp; / &nbsp; 09.2 A–D</small><h1>Gió và thảm cây bên hồ</h1></div>
+<nav class="links"><a href="#still">So ảnh</a><a href="#cost">Chi phí A–D</a><a href="README.md">Hồ sơ</a><a href="cost.json">Số đo</a><a href="images.json">Dữ liệu ảnh</a></nav></header>
+<section class="motion"><video controls muted playsinline preload="metadata" aria-label="Chuyển động thực vật" src="main.webm"></video>
+<div><small>VA-02 &nbsp; / &nbsp; PARTIAL</small><h2>Kiểm chuyển động</h2>
+<button data-clip="main" aria-pressed="true">01 &nbsp; Gió, tiếp xúc và mưa</button>
+<button data-clip="range" aria-pressed="false">02 &nbsp; Thông và cỏ · Giảm rung</button>
+<button data-clip="pots" aria-pressed="false">03 &nbsp; Dưới chậu treo</button>
+<p id="cue" aria-live="polite"></p><a id="open" href="main.webm">Mở clip riêng ↗</a></div></section>
+<hr id="still">
+<div class="bar">
+<div class="row"><strong>Medium</strong> · 1366 × 768 · 15/06/2026</div>
+<div class="tools"><button id="wipe" aria-pressed="true">Kéo so sánh</button><button id="pair" aria-pressed="false">Cạnh nhau</button></div>
+</div>
+<nav id="strip" aria-label="Góc chụp"></nav>
+<div id="stage" style="--x:45%">
+<figure id="old"><img alt="Cảnh trước thay đổi"><span class="tag" id="left">Trước</span></figure>
+<figure id="new"><img alt="Cảnh sau thay đổi"><span class="tag" id="right">Sau</span></figure>
+<div id="rule"></div><input id="slider" type="range" min="0" max="100" value="45" aria-label="Tỷ lệ ảnh trước, dùng phím mũi tên để dịch">
+</div>
+<div class="bar"><div aria-live="polite"><h2 id="scene"></h2><p id="time"></p><p id="note"></p></div>
+<div class="links"><a id="a" target="_blank" rel="noopener">Gốc trước ↗</a><a id="b" target="_blank" rel="noopener">Gốc sau ↗</a></div></div>
+<h2 id="cost">Hiệu năng trên Iris Xe · Medium</h2>
+<p>Hiên · ba lượt 60 giây mỗi bản. A, B và C dùng kết quả lịch sử sau từng bước. C đo lại và D dùng cùng điều kiện phiên này. FPS và phân vị lấy trung vị ba lượt, khung dài cộng cả ba. Xung và nhiệt chưa khóa.</p>
+<div class="scroll"><table><thead><tr><th>Chỉ số</th><th>Trước A</th><th>A</th><th>B</th><th>C</th><th>C đo lại</th><th>D</th></tr></thead><tbody>
+<tr><td>FPS trung bình</td><td>59,94</td><td>38,35</td><td>41,22</td><td>42,61</td><td>41,71</td><td>43,25</td></tr>
+<tr><td>FPS trung vị</td><td>59,88</td><td>30,12</td><td>59,88</td><td>59,88</td><td>59,88</td><td>59,88</td></tr>
+<tr><td>p95 (ms)</td><td>16,8</td><td>33,4</td><td>33,4</td><td>33,4</td><td>33,4</td><td>33,4</td></tr>
+<tr><td>p99 (ms)</td><td>16,8</td><td>49,9</td><td>33,4</td><td>33,4</td><td>33,5</td><td>33,4</td></tr>
+<tr><td>Khung dài nhất (ms)</td><td>50,1</td><td>616,7</td><td>100,1</td><td>183,2</td><td>350</td><td>133,4</td></tr>
+<tr><td>Khung trên 50 ms</td><td>1</td><td>57</td><td>24</td><td>16</td><td>28</td><td>13</td></tr>
+<tr><td>Khung trên 100 ms</td><td>0</td><td>20</td><td>1</td><td>3</td><td>4</td><td>1</td></tr>
+<tr><td>Draw giữa</td><td>38</td><td>43</td><td>42</td><td>43</td><td>43</td><td>43</td></tr>
+<tr><td>Đỉnh draw</td><td>79</td><td>88</td><td>89</td><td>92</td><td>91</td><td>91</td></tr>
+</tbody></table></div>
+<p>Đối chiếu mỹ thuật đã duyệt &nbsp; <a href="../09.2A/review.html">Thông</a> · <a href="../09.2B/review.html">Cỏ</a> · <a href="../09.2C/review.html">Hoa và cây trang trí</a></p>
+<footer><span>Ảnh 5baa157 → Lake-a96ZrFDY · Chromium · DPR 1 · FOV 70° · Giảm rung</span><span>Chờ duyệt trước 09.3</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const choices=[
+  [
+    "Chậu nhà kính",
+    "10:00 · tick 983",
+    "../09.2C/glass-after.webp",
+    "glass-after.webp",
+    "Giá gỗ hướng vào chậu. Đáy chậu cao 2,25 m, qua đỉnh đầu khi nhảy. Xem thêm clip nhà kính ở trên.",
+    "09.2C · Trước",
+    "09.2D · Sau"
+  ],
+  [
+    "Cúc bên bến",
+    "10:00 · tick 507",
+    "../09.2C/wild-after.webp",
+    "wild-after.webp",
+    "Xem ba gốc cúc quanh chân đèn và khoảng trống sát ván bến.",
+    "09.2C · Trước",
+    "09.2D · Sau"
+  ],
+  [
+    "V1 · Hiên nhà",
+    "05:45 · tick 100",
+    "porch-before.webp",
+    "porch-after.webp",
+    "Lối ra hồ giữa hai hàng cẩm tú cầu, biển Bến câu và chiều sâu rừng qua sương.",
+    "09.2C · Trước",
+    "09.2D · Sau"
+  ],
+  [
+    "V3 · Sân gà",
+    "08:00 · tick 1565",
+    "yard-before.webp",
+    "yard-after.webp",
+    "Kiểm biển Thóc và khoảng trống tới máng ở cùng nhịp mổ.",
+    "09.2C · Trước",
+    "09.2D · Sau"
+  ]
+]
+const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v))
+function render(i){
+ const [title,time,first,second,note,left='Trước',right='Sau']=choices[i]
+ el('scene').textContent=title
+ el('time').textContent=time
+ el('note').textContent=note
+ for(const [fig,link,side,file,label] of [['old','a','left',first,left],['new','b','right',second,right]]){
+   const img=el(fig).querySelector('img')
+   img.src=el(link).href=file
+   img.alt=title+' · '+label
+   el(side).textContent=label
+   el(link).textContent='Gốc · '+label+' ↗'
+ }
+ el('slider').setAttribute('aria-label','Tỷ lệ ảnh '+left+', dùng phím mũi tên để dịch')
+ Array.from(el('strip').children).forEach((button,j)=>pressed(button,i===j))
+}
+choices.forEach(([label],i)=>{
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>render(i)
+ el('strip').appendChild(b)
+})
+function split(on){
+ el('stage').classList.toggle('split',on)
+ pressed(el('wipe'),!on)
+ pressed(el('pair'),on)
+}
+el('wipe').onclick=()=>split(false)
+el('pair').onclick=()=>split(true)
+el('slider').oninput=e=>el('stage').style.setProperty('--x',e.target.value+'%')
+render(0)
+const clips=[...document.querySelectorAll('[data-clip]')]
+const cues=[
+'Medium · 0–4,7 s lặng rồi gió nhẹ và mạnh. 4,7–8,4 s đi, chạy và nhảy. 8,4–11,6 s lùi và tiến. Cuối clip đổi hướng gió trong mưa. Bản trước khi nâng chậu.',
+'Low · Chạy lùi rồi tiến về phía thông. Từ 7,1 s nhìn xuống thảm cỏ sát bến khi bước vào, nhảy và rời đi.',
+'Medium · Lặng gió. Đi tới dưới chậu, nhìn lên, nhảy và lùi lại. Kiểm khoảng hở ở đỉnh nhảy.'
+]
+const video=document.querySelector('video')
+clips.forEach((b,i)=>b.onclick=()=>{
+  clips.forEach(t=>pressed(t,t===b))
+  el('cue').textContent=cues[i]
+  video.src=el('open').href=b.dataset.clip+'.webm'
+  video.play().catch(()=>{})
+})
+el('cue').textContent=cues[0]
+</script>
+</html>

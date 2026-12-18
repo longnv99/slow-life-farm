@@ -1,6 +1,7 @@
 import { shrub } from './flowers'
 import { bank, bodies, generator, paths, land, buildings } from '../world/layout'
 import { pond } from '../world/ground'
+import { gap, nearby } from '../world/navigation'
 import type { Batch } from './batch'
 import { PineForest, type Pine } from './pine'
 
@@ -28,6 +29,8 @@ function laneDistance(x: number, z: number, shore: number, lanes = segments) {
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 
+const underPier = (x: number,z: number) => Math.abs(x) < 1.45 && z < -10.3 && z >= land.dockEnd
+
 function daisy(b: Batch, x: number, z: number, h: number, gold: boolean) {
   const angle = x*183+z*47
   const scale = .97+.23*Math.cos(angle)
@@ -37,9 +40,31 @@ function daisy(b: Batch, x: number, z: number, h: number, gold: boolean) {
 }
 
 // Both fields keep their original seed streams, including rejected blades.
-function wildflowers(b: Batch, low: boolean) {
+export function wildflowers(b: Batch, low: boolean) {
   const rand = generator(901)
   const blocked = bodies.filter(s => s.kind !== 'pine' && s.kind !== 'stone')
+  // Recheck the actual stem after the cluster offset. Try the same patch
+  // without consuming any of the random stream for later clusters.
+  const stems: number[] = []
+  function plant(x: number, z: number, height: number, gold: boolean) {
+    for (let i=0; i<6; i++) {
+      const a = x*17+z*11+i*2.4
+      const px = x+.12*i*Math.sin(a), pz = z+.12*i*Math.cos(a)
+      const shore = bank(px,pz)
+      if (shore < .08 || underPier(px,pz) || laneDistance(px,pz,shore) < 1 ||
+          ((px-pond.x)/(pond.rx+.1))**2 + ((pz-pond.z)/(pond.rz+.1))**2 < 1 ||
+          buildings.some(s => Math.abs(px-s.x)<s.w/2+.1 && Math.abs(pz-s.z)<s.d/2+.1) ||
+          nearby(px,pz).some(s => gap(px,pz,s) < .06**2)) continue
+      let crowded = false
+      for (let k=0; k<stems.length; k+=2) {
+        if ((px-stems[k]!)**2+(pz-stems[k+1]!)**2 < .078**2) { crowded = true; break }
+      }
+      if (crowded) continue
+      stems.push(px,pz)
+      daisy(b,px,pz,height,gold)
+      break
+    }
+  }
   for (let j = 0; j < (low ? 1700 : 4100); j++) {
     const x = rand() * 84 - 42,
       z = rand() * 108 - 70,
@@ -62,7 +87,7 @@ function wildflowers(b: Batch, low: boolean) {
       const y = height * (rand() * 0.66 + 0.34)
       rand() // original blade inclination
       if (j % 13 === 1 && i < 3) {
-        daisy(b,x+r*Math.sin(a),z+r*Math.cos(a),y*.78,j%2===0)
+        plant(x+r*Math.sin(a),z+r*Math.cos(a),y*.78,j%2===0)
       }
     }
   }
@@ -78,7 +103,7 @@ function wildflowers(b: Batch, low: boolean) {
         pz = z + 0.09 * Math.cos(a)
       meadow()
       if (i === 1 && j % 9 === 0) {
-        daisy(b,px,pz,height*.85,j%2===0)
+        plant(px,pz,height*.85,j%2===0)
       }
     }
   }
@@ -99,12 +124,13 @@ export function groundCover(b: Batch, low: boolean) {
     const pad = tile/2 + 4
     const lanes = segments.filter(s => cx+pad >= s.left && cx-pad <= s.right &&
       cz+pad >= s.top && cz-pad <= s.bottom)
-    const nearby = bodies.filter(body => Math.abs(body.x-cx) < 11 && Math.abs(body.z-cz) < 11)
+    const neighbors = bodies.filter(body => Math.abs(body.x-cx) < Math.max(11,pad+body.w/2) &&
+      Math.abs(body.z-cz) < Math.max(11,pad+body.d/2))
     for (let j = 0; j < candidates; j++) {
       const x = (col+random())*tile, z = (row+random())*tile
       const shore = bank(x,z)
       if (Math.max(Math.abs(x), Math.abs(z)) >= land.half || shore < .08 ||
-        (Math.abs(x) < 1.45 && z < -10.3) || (Math.abs(x) < 5.2 && z > -2 && z < 10.2) ||
+        underPier(x,z) || (Math.abs(x) < 5.2 && z > -2 && z < 10.2) ||
         buildings.some(s => Math.abs(x-s.x) < s.w/2+.1 && Math.abs(z-s.z) < s.d/2+.1) ||
         ((x-pond.x)/(pond.rx+.1))**2 + ((z-pond.z)/(pond.rz+.1))**2 < 1) continue
       const pasture = x > -41 && x < -17 && z > 14 && z < 36
@@ -114,7 +140,7 @@ export function groundCover(b: Batch, low: boolean) {
       const path = laneDistance(x,z,shore,lanes)
       if (path < .62) continue
       let shade = 0, blocked = false
-      for (const s of nearby) {
+      for (const s of neighbors) {
         const dx = Math.abs(x-s.x), dz = Math.abs(z-s.z)
         if (s.kind === 'pine') shade = Math.max(shade, 1-(dx*dx+dz*dz)/(s.h*.28)**2)
         if (dx < s.w/2+.06 && dz < s.d/2+.06) { blocked = true; break }
@@ -134,7 +160,8 @@ export function groundCover(b: Batch, low: boolean) {
       const litter = straw || random() < shade*.66
       const leafy = random() < .09 + shade*.37 + wet*.16
       const dry = random() < .086*(1-wet)
-      const growth = pen ? .32 : tended ? .47 : pasture ? .55+.39*patch : 1
+      const verge = clamp(Math.min(x+41,-17-x,z-14,36-z)/1.8)
+      const growth = pen ? .32 : tended ? .47 : 1-verge*(.45-.39*patch)
       const height = litter ? .012 : leafy ? .055+.02*random() : Math.max(.05,
         (.11+.14*patch+.18*random()+.23*wet)*(.32+.68*edge)*(1-.33*shade)*growth)
       const width = litter ? .18 : leafy ? .15 : .18+.28*height

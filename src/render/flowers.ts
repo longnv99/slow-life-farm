@@ -1,7 +1,8 @@
 import {
   BufferGeometry, Color, DoubleSide, Float32BufferAttribute, InstancedMesh,
-  MeshLambertMaterial, Vector3,
+  DynamicDrawUsage, MeshLambertMaterial, Vector3,
 } from 'three'
+import { foliageShader, type Foliage } from './foliage'
 import { generator } from '../world/layout'
 import type { Batch } from './batch'
 
@@ -134,6 +135,7 @@ export function hydrangeaGeometry(detail: boolean) {
     }
   }
   const rand = generator(2901)
+  const centers: number[] = []
   for (let i = 0; i < 46; i++) {
     const h = 1-(i+.5)/30
     const normal = radial(i*2.4+.17*rand(),Math.sqrt(1-h*h),h)
@@ -142,8 +144,12 @@ export function hydrangeaGeometry(detail: boolean) {
     const side = new Vector3(1,0,0)
     shoot.flower(p.applyAxisAngle(side,.32).add(crown),normal.applyAxisAngle(side,.32),
       .052+.017*rand(),4,rand()*tau,.91+.2*h+.31*rand(),!detail)
+    // Collapse each cup onto its own coarse floret, never across its neighbours.
+    if (detail) while (centers.length < shoot.points.length) centers.push(p.x,p.y,p.z)
   }
-  return shoot.finish()
+  const g = shoot.finish()
+  if (detail) g.setAttribute('floret',new Float32BufferAttribute(centers,3))
+  return g
 }
 
 export function shrub(b: Batch, x: number, z: number, size: number, base: number, blue: boolean) {
@@ -162,17 +168,19 @@ export function shrub(b: Batch, x: number, z: number, size: number, base: number
   }
 }
 
-export function flowerMaterial(wind: Vector3, brush: Vector3, tail: Vector3, damp: { value: number }, range: number, part: 'bush' | 'petals' | 'daisy') {
+export function flowerMaterial(motion: Foliage, range: number, part: 'bush' | 'petals' | 'daisy') {
   const material = new MeshLambertMaterial({vertexColors:true,side:DoubleSide})
+  if (part === 'petals') material.defines = { ...material.defines, PETALS: 1 }
   material.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms,{ breeze:{value:wind}, brush:{value:brush}, tail:{value:tail}, damp,
-      reach:{value:range}, pivot:{value:part === 'petals' ? crown : new Vector3()},
-      bendHeight:{value:part === 'daisy' ? .28 : .72} })
-    shader.vertexShader = `attribute vec3 surface;
+    Object.assign(shader.uniforms,motion,{ reach:{value:range},
+      bud:{value:part === 'daisy' ? new Vector3(.012,.28,.043) : crown} })
+    shader.vertexShader = foliageShader + `attribute vec3 surface;
+      #ifdef PETALS
+        attribute vec3 floret;
+      #endif
       varying vec2 vein;
-      uniform vec3 breeze, brush, tail;
-      uniform float damp, reach, bendHeight;
-      uniform vec3 pivot;
+      uniform float reach;
+      uniform vec3 bud;
     ` + shader.vertexShader.replace('#include <color_vertex>',`
       #include <color_vertex>
       vColor.rgb = color.rgb * mix(vec3(1.),instanceColor,surface.z);
@@ -180,19 +188,25 @@ export function flowerMaterial(wind: Vector3, brush: Vector3, tail: Vector3, dam
     `).replace('#include <begin_vertex>',`
       vec3 root = instanceMatrix[3].xyz;
       vec3 transformed = position;
-      float lod = 1.-smoothstep(.69,1.,distance(root.xz,brush.xz)/max(1.,reach));
-      if (reach > 0.) transformed = mix(pivot,position,lod);
+      float end = reach * (.96 + .04*clamp(instanceMatrix[0].x,-1.,1.));
+      float lod = 1.-smoothstep(.62,1.,distance(root.xz,brush.xz)/max(1.,end));
+      #ifdef PETALS
+        transformed = mix(floret,position,lod);
+      #else
+        if (reach > 0.) transformed *= lod;
+      #endif
     `).replace('#include <project_vertex>',`
       vec4 mvPosition = instanceMatrix * vec4(transformed,1.);
-      float phase = dot(root.xz,vec2(.58,.24)) + .53*instanceMatrix[0].x;
-      float wave = .54+.31*sin(breeze.x*1.55-phase)+.15*sin(breeze.x*3.11-phase*1.7);
-      vec2 delta = root.xz-brush.xz, trail = root.xz-tail.xz;
-      float push = (1.-smoothstep(.015,.72,dot(delta,delta)))*brush.y;
-      float drag = (1.-smoothstep(.015,.72,dot(trail,trail)))*tail.y;
-      float flex = smoothstep(0.,bendHeight,transformed.y);
-      float lengthScale = min(1.,bendHeight*instanceMatrix[1].y*1.5);
-      mvPosition.xz += flex*lengthScale*(breeze.yz*wave*.086+delta*push*.51+trail*drag*.26);
-      mvPosition.y -= flex*(mvPosition.y-root.y)*(.21*push+.11*drag+.025*damp);
+      vec3 head = (instanceMatrix*vec4(bud,1.)).xyz;
+      float size = head.y-root.y;
+      float wave = windWave(root.xz, .15+.5*size, 2.4*instanceMatrix[0].x);
+      vec2 contact = mix(root.xz,head.xz,.72);
+      vec2 delta = contact-brush.xz, trail = contact-tail.xz;
+      vec2 force = pressure(delta,trail,.44+.32*bud.y) * overlap(root.y,head.y);
+      float flex = smoothstep(0.,bud.y,transformed.y)*min(1.,size*1.6);
+      float shelter = root.y > 2. ? .18 : 1.;
+      mvPosition.xz += flex*(breeze.yz*wave*(.13-.056*bud.y)*shelter+delta*force.x*.66+trail*force.y*.38);
+      mvPosition.y -= flex*(mvPosition.y-root.y)*(.24*force.x+.13*force.y+.025*damp*shelter);
       mvPosition = modelViewMatrix * mvPosition;
       gl_Position = projectionMatrix * mvPosition;`)
     shader.fragmentShader = 'varying vec2 vein; uniform float damp;\n'+shader.fragmentShader
@@ -211,12 +225,14 @@ export function flowerMaterial(wind: Vector3, brush: Vector3, tail: Vector3, dam
 }
 
 // Keep one draw for the foreground. Update only as the player crosses
-// the padded perimeter. Full bounds stay valid for any compacted subset.
+// the padded perimeter. Bound the live subset, including wind and contact.
 export function closeFlowers(mesh: InstancedMesh, range: number) {
   const matrices = mesh.instanceMatrix.array.slice(), colors = mesh.instanceColor!.array.slice()
   const indices = new Int32Array(mesh.count).fill(-1)
+  mesh.instanceMatrix.setUsage(DynamicDrawUsage)
+  mesh.instanceColor!.setUsage(DynamicDrawUsage)
   return (x: number, z: number) => {
-    let count = 0, changed = false
+    let count = 0, first = Infinity, last = -1
     for (let i = 0; i < matrices.length; i+=16) {
       if ((x-matrices[i+12]!)**2+(z-matrices[i+14]!)**2 > (range+.5)**2) continue
       if (indices[count] !== i) {
@@ -224,13 +240,29 @@ export function closeFlowers(mesh: InstancedMesh, range: number) {
         mesh.instanceMatrix.array.set(matrices.subarray(i,i+16),count*16)
         const k = i/16*3
         mesh.instanceColor!.array.set(colors.subarray(k,k+3),count*3)
-        changed = true
+        first = Math.min(first,count)
+        last = count
       }
       count++
     }
+    const resized = mesh.count !== count
     mesh.visible = count > 0
     mesh.count = count
-    if (changed) {
+    if (count && (resized || last >= 0)) {
+      mesh.computeBoundingSphere()
+      mesh.boundingSphere!.radius += 1
+    }
+    if (last >= 0) {
+      // A culled mesh can accumulate many ticks before its next upload.
+      const pending = mesh.instanceMatrix.updateRanges[0]
+      if (pending) {
+        first = Math.min(first,pending.start/16)
+        last = Math.max(last,(pending.start+pending.count)/16-1)
+        mesh.instanceMatrix.clearUpdateRanges()
+        mesh.instanceColor!.clearUpdateRanges()
+      }
+      mesh.instanceMatrix.addUpdateRange(first*16,(last-first+1)*16)
+      mesh.instanceColor!.addUpdateRange(first*3,(last-first+1)*3)
       mesh.instanceMatrix.needsUpdate = true
       mesh.instanceColor!.needsUpdate = true
     }

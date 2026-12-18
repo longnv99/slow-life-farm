@@ -444,12 +444,14 @@ test('08C keeps W05–08 W11 across weather, lamp, roof, material and shader cha
 
 test('PB-06 follows ground, shelter, vegetation, motion, audio and the shared frame', () => {
   for (const file of ['world/ground.ts','world/shelter.ts','world/surroundings.ts','render/breeze.ts',
-    'render/nature.ts','render/grass.ts','render/traces.ts','render/terrain.ts','render/Lake.tsx','audio/footsteps.ts',
+    'render/nature.ts','render/grass.ts','render/foliage.ts','render/pine.ts','render/flowers.ts',
+    'render/traces.ts','render/terrain.ts','render/Lake.tsx','audio/footsteps.ts',
     'audio/farm.ts','core/preview.ts','input/input.ts','core/loop.ts']) {
     const result = plan(['src/'+file],{task:'sub-phase'})
     checkUnits(result,[...core,'surroundings'])
     includes(result,'surroundings')
-    if (file === 'render/grass.ts') checkUnits(result,['graphics'])
+    if (['render/grass.ts','render/foliage.ts','render/pine.ts','render/flowers.ts'].includes(file))
+      checkUnits(result,['graphics'])
     assert.equal(result.tier,'T2')
   }
 })

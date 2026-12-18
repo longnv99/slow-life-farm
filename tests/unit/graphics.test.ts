@@ -12,7 +12,8 @@ import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
 import { Batch } from '../../src/render/batch'
 import { breeze } from '../../src/render/breeze'
-import { groundCover } from '../../src/render/nature'
+import { groundCover, wildflowers } from '../../src/render/nature'
+import { gap, nearby } from '../../src/world/navigation'
 import { arrangement, shrub } from '../../src/render/flowers'
 import { Surroundings } from '../../src/world/surroundings'
 import { homePose } from '../../src/core/preview'
@@ -24,6 +25,54 @@ import { bank, bodies, land, paths, trail } from '../../src/world/layout'
 vi.mock('../../src/render/structures', () => ({
   extensions: () => ({ parts: [], barns: [], entry: new Group(), valve: new Group() }),
 }))
+
+describe('VA-02 wind and placement', () => {
+  it('tracks wind direction, reduced motion, jump height and recovery without moving the player', () => {
+    const forest = new PineForest([],false,new CanvasTexture())
+    const field = breeze(new Group().add(forest))
+    const air = new Surroundings(false)
+    air.wind = 1
+    Object.assign(air.sky.value,{windX:-.6,windZ:.8})
+    const p = {...homePose(),x:.5,z:0,lift:.4,grounded:false}
+    const { breeze: wind, front, brush, tail, feet } = forest.motion
+    field.tick(p,1/60,air,false)
+    expect(wind.value.toArray()).toEqual([0,-.6,.8])
+    expect(feet.value.x).toBe(.4)
+    expect(feet.value.y).toBeLessThan(.4)
+    expect(brush.value.x).toBeGreaterThan(tail.value.x)
+    const direction = front.value.clone()
+    for (let i=0; i<60; i++) field.tick(p,1/60,air,true)
+    expect(front.value).toEqual(direction)
+    expect(wind.value.z).toBeCloseTo(.8*.28)
+    expect(brush.value.distanceTo(tail.value)).toBeLessThan(.002)
+    expect(p.lift).toBe(.4)
+    air.wind = 0
+    field.tick({...p,x:10,lift:0},1/60,air,false)
+    expect(wind.value.length()).toBe(0)
+    expect(tail.value.x).toBe(10)
+    expect(feet.value.y).toBe(0)
+    field.reset()
+    expect(brush.value.length()+tail.value.length()).toBe(0)
+  })
+
+  it.each([true,false])('keeps final daisy positions clear of paths, bodies and the pier, low=%s',low => {
+    const map = new CanvasTexture()
+    const b = new Batch({ pine:map, soil:map, wood:map })
+    wildflowers(b,low)
+    const mesh = b.finish().getObjectByName('bloom') as InstancedMesh
+    const m = mesh.instanceMatrix.array
+    let blocked = 0
+    for (let i=0; i<m.length; i+=16) {
+      const x=m[i+12]!, z=m[i+14]!
+      if (bank(x,z)<.079 || Math.abs(bank(x,z)-land.trail)<.999 ||
+          Math.abs(x)<1.45 && z>=land.dockEnd && z< -10.3 ||
+          nearby(x,z).some(s=>gap(x,z,s)<.059**2)) blocked++
+    }
+    expect(blocked).toBe(0)
+    expect(mesh.count).toBeGreaterThan(low ? 270 : 680)
+    expect(mesh.count).toBeLessThanOrEqual(low ? 291 : 718)
+  })
+})
 
 describe('VA-02 flowers', () => {
   it.each([true,false])('returns the correct petals, tint and roots after walking both ways, low=%s', low => {
@@ -46,6 +95,8 @@ describe('VA-02 flowers', () => {
     for (const x of [4,8,16,40,16,8,4,0]) {
       wind.tick({ ...homePose(),x,z:0 },1/60,air,false)
       for (const mesh of [petals,flowers]) expect(mesh.visible).toBe(x!==40)
+      expect(petals.instanceMatrix.updateRanges.length).toBeLessThanOrEqual(1)
+      expect(flowers.instanceColor!.updateRanges.length).toBeLessThanOrEqual(1)
       for (let i=0; i<petals.count; i++) {
         const pose = petals.instanceMatrix.array.subarray(i*16,i*16+16)
         const index = original.findIndex((v,k) => k%16===12 && v===pose[12] && original[k+2]===pose[14])
@@ -92,14 +143,16 @@ describe('VA-02 grass', () => {
     expect(tiles.every(t => t.geometry === g && t.material === tiles[0]!.material && !t.castShadow)).toBe(true)
     expect(initial.length).toBeGreaterThan(0)
     expect(initial.length).toBeLessThan(tiles.length)
-    let living = 0, straw = 0, wet = 0, forest = 0, blocked = 0
+    let living = 0, straw = 0, wet = 0, forest = 0, blocked = 0, north = 0
     const plots = bodies.filter(s => s.kind === 'plot')
     for (const tile of tiles) {
       const m = tile.instanceMatrix.array
       for (let i = 0; i < m.length; i += 16) {
         const x = m[i+12]!, z = m[i+14]!, h = m[i+5]!
         const shore = bank(x,z)
+        if (Math.abs(x)<1.45 && z< -60) north++
         if (shore < .079 || Math.abs(shore-land.trail) < .619 ||
+          nearby(x,z).some(s=>s.kind==='fence' && gap(x,z,s)===0) ||
           Math.abs(x) < .61 && z > -13 && z < 2 ||
           plots.some(p => Math.abs(x-p.x) < p.w/2 && Math.abs(z-p.z) < p.d/2)) blocked++
         if (h > .03) living++
@@ -109,7 +162,7 @@ describe('VA-02 grass', () => {
       }
     }
     expect(blocked).toBe(0)
-    expect(Math.min(straw, wet, forest)).toBeGreaterThan(0)
+    expect(Math.min(straw, wet, forest,north)).toBeGreaterThan(0)
     expect(roots.length).toBe(living * 3)
     for (const direction of [1, -1]) for (let i = 0; i <= 60; i++) {
       const x = direction > 0 ? i * .5 : 30-i*.5

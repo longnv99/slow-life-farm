@@ -355,12 +355,15 @@ export function structures(b: Batch) {
     for (let j = 0; j < 9; j++) b.board('#bd9463', 14 + s * 3.83, 0.13 + j * 0.27, 14, 0.09, 0.037, 7.9)
     for (let j = 0; j < 6; j++) {
       const z = 10.64 + j * 1.33
-      b.board('#6d836f', 14 + s * 3.83, 2.4, z, 0.07, 0.7, 0.06, 0.7 * s)
-      b.put('pot', '#ac542e', 14 + s * 3.54, 2.04, z, 0.29, 0.22, 0.29)
+      // Keep the base (2.25 m) above the head at jump apex (2.223 m).
+      // The lower end of each bracket points inwards to the pot wall.
+      const potY = 2.36
+      b.board('#6d836f', 14 + s * 3.82, potY+.16, z, 0.07, 0.51, 0.06, -0.76 * s)
+      b.put('pot', '#ac542e', 14 + s * 3.54, potY, z, 0.29, 0.22, 0.29)
       for (let n = 0; n < 9; n++) {
         const a = n*2.4+j*1.7, r = .038*Math.sqrt(n)
         const w = 1.44+.23*Math.cos(a)
-        b.put('bloom', j%2 ? '#ffaf7a' : '#ef7278',14+s*3.54+Math.sin(a)*r,2.12,
+        b.put('bloom', j%2 ? '#ffaf7a' : '#ef7278',14+s*3.54+Math.sin(a)*r,potY+.08,
           z+Math.cos(a)*r,w,.79-.041*n+.05*Math.sin(a),w,n*.104,a)
       }
     }

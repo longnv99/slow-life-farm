@@ -1,27 +1,33 @@
 import { closeFlowers, flowerMaterial, hydrangeaGeometry } from './flowers'
-import { InstancedBufferAttribute, InstancedMesh, Vector3, type Group } from 'three'
+import { InstancedBufferAttribute, InstancedMesh, type Group } from 'three'
+import { foliageUniforms } from './foliage'
 import { PineForest } from './pine'
 import { grassMaterial } from './grass'
+import { player } from '../world/layout'
 import type { Pose } from '../world/navigation'
 import type { Surroundings } from '../world/surroundings'
 
 // Bend existing instances after applying their scale, in metres. Keep the root pinned.
 // Two damped positions let leaves part around a moving body and ease back behind it.
 export function breeze(world: Group, low = false) {
-  const wind = new Vector3(), brush = new Vector3(), tail = new Vector3()
+  const pines = world.children.find(child => child instanceof PineForest)
+  const uniforms = pines?.motion ?? foliageUniforms()
+  const { breeze: { value: wind }, brush: { value: brush }, tail: { value: tail },
+    feet: { value: feet }, front: { value: front }, damp } = uniforms
   const occupied = new Set<number>()
   const cell = (x: number, z: number) => Math.floor(x*3)*1000 + Math.floor(z*3)
   const tiles: InstancedMesh[] = []
-  const damp = { value: 0 }, range = low ? 8 : 10.5
-  const grass = grassMaterial(wind, brush, tail, damp, range)
-  const pines = world.children.find(child => child instanceof PineForest)
+  const range = low ? 8 : 10.5
+  const grass = grassMaterial(uniforms, range)
   const updateFlowers: Array<(x:number,z:number)=>void> = []
   for (const mesh of world.children) {
     if (!(mesh instanceof InstancedMesh) || !['bush','blade','bloom'].includes(mesh.name)) continue
     // Frustum tests run before vertex displacement. Include gusts (1.4 max),
     // brush and trail deflection, and the vertical squash near the player.
-    mesh.computeBoundingSphere()
-    mesh.boundingSphere!.radius += 1
+    if (mesh.name !== 'bloom') {
+      mesh.computeBoundingSphere()
+      mesh.boundingSphere!.radius += 1
+    }
     const data = mesh.instanceMatrix.array
     for (let i = 0; i < data.length; i += 16) {
       // Upright tuft Y scale distinguishes ground litter from living leaves.
@@ -36,20 +42,18 @@ export function breeze(world: Group, low = false) {
     }
     if (mesh.name === 'bloom') {
       const reach = low ? 11 : 16
-      mesh.material = flowerMaterial(wind,brush,tail,damp,reach,'daisy')
+      mesh.material = flowerMaterial(uniforms,reach,'daisy')
       updateFlowers.push(closeFlowers(mesh,reach))
       continue
     }
-    mesh.material = flowerMaterial(wind,brush,tail,damp,0,'bush')
+    mesh.material = flowerMaterial(uniforms,0,'bush')
     if (!mesh.instanceColor) continue
     const limit = low ? 3.8 : 4.6
-    const petals = new InstancedMesh(hydrangeaGeometry(true),flowerMaterial(wind,brush,tail,damp,limit,'petals'),mesh.count)
+    const petals = new InstancedMesh(hydrangeaGeometry(true),flowerMaterial(uniforms,limit,'petals'),mesh.count)
     petals.name = 'petals'
     petals.instanceMatrix.copy(mesh.instanceMatrix)
     petals.instanceColor = new InstancedBufferAttribute(mesh.instanceColor.array.slice(),3)
     petals.receiveShadow = true
-    petals.computeBoundingSphere()
-    petals.boundingSphere!.radius += 1
     updateFlowers.push(closeFlowers(petals,limit))
     world.add(petals)
   }
@@ -69,6 +73,11 @@ export function breeze(world: Group, low = false) {
   cull(0, 0)
   function reset() {
     cull(0, 0)
+    pines?.updateRange(0,0)
+    feet.set(0,0)
+    damp.value = 0
+    front.set(0,0)
+    wind.set(0,0,0)
     brush.set(0,0,0)
     tail.copy(brush)
     lastRustle = -Infinity
@@ -78,19 +87,24 @@ export function breeze(world: Group, low = false) {
     damp.value = air.wetness
     const gain = air.wind ? (steady ? .28 : 1) : 0
     wind.set(air.time, air.sky.value.windX*gain, air.sky.value.windZ*gain)
-    if (pines) {
-      pines.wind.copy(wind)
-      pines.updateRange(p.x, p.z)
-    }
-    const amount = (steady ? .45 : 1) * Math.max(0, 1-p.lift*2.5)
+    // Keep the wavelength independent of the reduced motion setting.
+    const frequency = .42 / Math.max(.12,air.wind)
+    front.set(air.sky.value.windX*frequency,air.sky.value.windZ*frequency)
+    pines?.updateRange(p.x, p.z)
+    const speed = Math.min(1, Math.hypot(p.vx,p.vz) / player.run)
+    const amount = (steady ? .45 : 1) * (.78 + .32*speed)
     if (Math.abs(p.x-brush.x) + Math.abs(p.z-brush.z) > 2) {
+      feet.y = p.lift
       brush.set(p.x,0,p.z)
       tail.copy(brush)
     }
     brush.x = p.x
     brush.z = p.z
     brush.y += (amount-brush.y)*(1-Math.exp(-dt*15))
-    tail.lerp(brush, 1-Math.exp(-dt*6))
+    const decay = 1-Math.exp(-dt*7)
+    feet.x = p.lift
+    feet.y += (p.lift-feet.y)*decay
+    tail.lerp(brush, decay)
     if (!p.grounded || air.time-lastRustle < .66 || p.vx*p.vx+p.vz*p.vz < .25) return false
     const key = cell(p.x,p.z)
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {

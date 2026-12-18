@@ -1,9 +1,14 @@
 # Asset manifest
 
+## 09.2D · 18/12/2026
+
+- [Gió và tiếp xúc](../src/render/foliage.ts) dùng uniform và hình học A–C tự tạo trong dự án. Thêm tâm bông và gốc lá, không thêm material alpha, texture, dependency hay giấy phép ngoài. 576 thông và hai dải đồi, 34 bụi, 12 chậu treo cao hơn 0,32 m. Low / Medium và High có 13.065 / 19.634 quạt gồm lá mục và 290 / 714 cúc dại, chưa tính 108 cành trong kính.
+- [Bằng chứng D91](evidence/09.2D/review.html) ngoài dist. Ba clip WebM, sáu WebP mới, dùng chung hai WebP của C. [Nguồn, hash và trạng thái](evidence/09.2D/images.json) · [Chi phí và số lượng theo tile](evidence/09.2D/cost.json).
+
 ## 09.2C · Cẩm tú cầu, hoa dại và cây trang trí · 18/12/2026
 
 - [Hình học tự tạo](../src/render/flowers.ts) bằng Three.js, mét, trục Y hướng lên, gốc tại đất, chậu hoặc điểm đặt cũ. Màu đỉnh và màu instance, không texture hay alpha mới. Cành chính 429 đỉnh / 440 tam giác, cánh gần 1.472 / 1.380, cúc 104 / 108. Tái dùng buffer theo lớp trong View. [Phân bố](../src/render/nature.ts) và [chậu treo](../src/render/structures.ts).
-- [Khay](../src/render/fixtures.ts), [bình cúc, sen đá, vòng lá](../src/render/decor.ts) ghép vào khớp sẵn có. Phần cây lần lượt 1.540, 660, 1.232, 1.568 tam giác tính cả mặt sau. Giữ vật liệu, bản xem trước và điểm cầm. Phân phối cùng mã game, không nhập asset, gói hoặc giấy phép mới. [Ảnh](evidence/09.2C/images.json) và [chi phí](evidence/09.2C/cost.json) chỉ dùng cho QA ngoài dist. Chờ duyệt mỹ thuật.
+- [Khay](../src/render/fixtures.ts), [bình cúc, sen đá, vòng lá](../src/render/decor.ts) ghép vào khớp sẵn có. Phần cây lần lượt 1.540, 660, 1.232, 1.568 tam giác tính cả mặt sau. Giữ vật liệu, bản xem trước và điểm cầm. Phân phối cùng mã game, không nhập asset, gói hoặc giấy phép mới. [Ảnh](evidence/09.2C/images.json) và [chi phí](evidence/09.2C/cost.json) chỉ dùng cho QA ngoài dist. Chủ dự án đã duyệt hình C theo D98.
 
 ## 09.2B · Cỏ và thực vật sát đất · 18/12/2026
 

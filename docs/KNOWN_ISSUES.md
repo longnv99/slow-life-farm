@@ -1,5 +1,10 @@
 # Known issues
 
+## 09.2D · [D98 và VA-02](evidence/09.2D/README.md) · 18/12/2026 · Lake-a96ZrFDY
+
+- **VA02D-01 · OPEN · PA-01**. Iris Xe, Chromium, movement.spec.ts:65. Mất focus khi giữ chạy rồi Tiếp tục, sai khác camera sau 500 ms 4,72 cm bàn phím, 1,85 cm stick. Tái hiện bàn phím 5,86 cm khi kiểm riêng. Giữ FAIL run-uOeEaI và run-9DFUKK dù run-NFBVGr qua. Hai ca gốc qua ở C. Chẩn đoán có khung tạm dừng khác khung tiếp tục ở cả C và D, chưa kết luận regression do thực vật. QA và renderer kiểm pose, ma trận, thời điểm dừng nội suy và hiển thị lại dưới tải trước khi nhận phần phụ thuộc. Không nới sai số, không sửa input ngoài phạm vi D.
+- **VA02D-02 · OPEN · VA-02, W01/W05**. P2 hiên Medium trên Iris Xe, trước A → D, FPS trung bình 59,94 → 43,25, p95 16,8 → 33,4 ms, draw đỉnh 79 → 91. C đo lại → D, 41,71 → 43,25 FPS, p95 cùng 33,4 ms, 4 → 1 khung trên 100 ms. [Số đo](evidence/09.2D/cost.json). Khung 133,4 ms ở giây 0,95 lượt ba. Vườn đầy p95 mẫu ngắn C → D 50 → 66,8 ms, kính 66,7 ms. Giữ rủi ro cũ VA02A-01, VA02B-01/02, VA02C-01 và các issue trước đó. Chưa tách được tác động riêng của D. 11.0/11.2 kiểm cùng xung, nhiệt, nguồn và vị trí, tách chi phí shader, alpha, gương, bóng, buffer, mưa, tải đầu và xoay. Kiểm lại lá xa, vườn đầy tải và Giảm rung khi xét Auto ở 11.4.
+
 ## 09.2C · [D97](evidence/09.2C/README.md) · 18/12/2026 · Lake-C8ZEDpro
 
 - **VA02C-01 · OPEN** · VA-02, W01/W05, Iris Xe. P2 hiên Medium, FPS trung bình 37,51 → 42,61, p95 33,4 → 33,4 ms, p99 50 → 33,4 ms, 8 → 3 khung >100 ms. Khựng lần đầu khi lia có ở cả hai bản. Giữ VA02C-01 mở. Góc rộng cạnh bến thêm 1 draw chính và 88.144 tam giác, giảm 191.064 B buffer đã cấp. Xoay ở bến có khung dài trên cả hai bản. [Số liệu gốc và kiểm lại](evidence/09.2C/cost.json). Tách tải do cánh gần, bóng nhánh, gương, áp lực bộ nhớ và tác vụ nền khi kiểm cùng máy, nguồn và nhiệt ở 11.0/11.2. Không quy khựng sẵn có cho hoa. Giữ VA02A-01 và VA02B-01/02.

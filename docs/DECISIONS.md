@@ -350,3 +350,13 @@ Chủ dự án duyệt mỹ thuật [09.2B](evidence/09.2B/review.html). Trên m
 **Release Acceptance** · Chưa đạt. VA-02 cần A–D, giữ VA-01, VA-00A và 06A–08 PARTIAL, PA02-01 FAIL. Giữ phần thiếu thiết bị thật, stress, soak và playtest ở UNVERIFIED.
 
 **Kết quả D97** · [09.2C](evidence/09.2C/README.md) trên Lake-C8ZEDpro. T2 Extended qua 46 strategy, 265 unit và 94 Chromium. P2 hiên Medium, FPS trung bình 37,51 → 42,61, p95 33,4 → 33,4 ms, p99 50 → 33,4 ms, 8 → 3 khung >100 ms. Khựng lần đầu khi lia có ở cả hai bản. Giữ VA02C-01 mở. VA-02 PARTIAL. Chờ chủ dự án duyệt cuối C.
+
+### D98 · Duyệt mỹ thuật 09.2C và giao phần còn lại của 09.2 · 18/12/2026
+
+Chủ dự án duyệt mỹ thuật [09.2C](evidence/09.2C/review.html). Main sạch tại `5baa157` khớp năm SHA-256 production của Lake-C8ZEDpro. Giữ VA02A-01, VA02B-01/02, VA02C-01 và kế hoạch tối ưu sâu ở 11.0/11.2. Quyết định này thay điểm dừng của D97.
+
+**Development Acceptance** · Ngoại lệ D85 chỉ cho [09.2D và đánh giá tích lũy VA-02](../phases/09.2-vegetation.md). Chủ dự án cho phép tự đánh giá, chỉnh gió, tiếp xúc 3D, phân bố và LOD trong phiên. Giữ mỹ thuật A–C, gameplay, va chạm, cây trồng, save và ngưỡng. Rủi ro uốn sai độ cao, trượt gốc, che đích, bật chi tiết, khựng khi đổi vùng. Kiểm VA-02, W01/W05, ENV-06, V1/V3, WORLD-01–04, P01/P03/P08/P11, H12–16, SAVE, FISH và farm clock theo tác động. Session `wind092d-xe`, phase landscape từ `5697073`, toàn 09 từ `aca5bf1`. D91 ưu tiên clip. Dừng trước 09.3 để chủ dự án xét lại. Không commit, push hoặc deploy.
+
+**Release Acceptance** · Chưa đạt. Giữ VA-01, VA-00A và 06A–08 PARTIAL, PA02-01 FAIL. Không suy PASS cho máy thật, playtest, stress hoặc soak.
+
+**Kết quả D98** · [VA-02 A–D](evidence/09.2D/README.md) PARTIAL. P2 hiên Medium trên Iris Xe, trước A → D, FPS trung bình 59,94 → 43,25, p95 16,8 → 33,4 ms, draw đỉnh 79 → 91. C đo lại → D, 41,71 → 43,25 FPS, p95 cùng 33,4 ms, 4 → 1 khung trên 100 ms. Giữ các issue cũ, bổ sung VA02D-01/02. Đã bàn giao [clip và ảnh](evidence/09.2D/review.html). Chưa có phê duyệt đi tiếp 09.3.
