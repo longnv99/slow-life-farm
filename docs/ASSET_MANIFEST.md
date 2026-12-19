@@ -2,6 +2,7 @@
 
 ## 09.3A · Tay góc nhìn thứ nhất · 20/12/2026
 
+- [D105](DECISIONS.md) · Art Approval: APPROVED. Dùng [bản duyệt](evidence/09.3A/review.html) `d9474ca` (Lake-BVoIqD-p, tích hợp tại `dfc7562`) để so các phase sau ở cùng góc và tick. Giữ tiếp xúc 3D gần và theo hình chiếu ở xa, dáng ngón theo vật và loài, cổ tay áo, nhịp nắm–nhả khi pha trà, hồi lực cuốc, tay đỡ bình và đồng bộ hai tay theo tải guồng. Không thay asset trong D105.
 - D104 giữ lưới tay và vật liệu nội bộ, chỉnh cổ tay áo, quai cốc và thêm hai gối kê thìa procedural. Không nhập tài sản hay thêm dependency. [Chi phí và bằng chứng](evidence/09.3A/polish/README.md) ngoài dist, gồm sáu WebP mới, hai ảnh dùng lại và ba clip từ game.
 
 - [Bộ tạo hình](../src/render/handModel.ts) dựng bằng Three.js. Mã và mẫu do dự án tạo, giữ áo xanh và dụng cụ gốc, không nhập mô hình, ảnh, âm thanh hoặc dữ liệu chuyển động bên ngoài. Không cần Blender, GLB, tệp nhị phân hay thư viện mới. [Cổ túi](../src/render/implements.ts) theo bán kính cầm 17 mm.

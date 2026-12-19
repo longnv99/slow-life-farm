@@ -2,6 +2,8 @@
 
 ## 09.3A · [Bàn tay và dụng cụ](evidence/09.3A/README.md) · 20/12/2026
 
+**[D105](DECISIONS.md) · Art Approval: APPROVED** tại `d9474ca`. VA03A-01/02/03 vẫn OPEN. Còn kiểm xuyên mesh, che khuất và gián đoạn ngoài góc đã duyệt, khựng lần đầu, P2 sau sửa và các ca trượt chưa xác minh lại. Xem [phân công kiểm lại](PROGRESS.md#d105). Giữ kết quả lịch sử dưới đây.
+
 **D104 · Cả ba vẫn OPEN** · [Cập nhật sau restart](evidence/09.3A/polish/README.md). VA03A-01 đã bám hình chiếu ở xa, cần duyệt tỷ lệ tay và che khuất. VA03A-02 có P2 gốc phục hồi, còn khựng lần đầu và thiếu P2 sau sửa. VA03A-03 qua 6 ca chẩn đoán trước sửa. Trong 22 ca cũ, mới xác minh lại một ca trên bản mới khi chủ dự án yêu cầu dừng D. Dữ liệu bên dưới thuộc D103.
 
 - **VA03A-01 · OPEN** · H01–H14, A01–05, F01–10, C01–13. Gần vật, tay giải theo mốc 3D. Khi vượt tầm, cử chỉ ngắn có khoảng hở chủ ý, dễ thấy ở gà thấp hoặc bàn trà xa. Cần xem thêm nhiều góc xiên, các loài và trường hợp chuyển động bị ngắt. Chưa xác minh hết xuyên mesh giữa hai khung hình. Xem [review](evidence/09.3A/review.html).
