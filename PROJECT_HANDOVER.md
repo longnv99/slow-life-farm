@@ -7,7 +7,7 @@
 
 ### 09.4 · D106 · 20/12/2026 · VA-04 PARTIAL
 
-- **Implementation Complete** trong phạm vi A–H trên `845d25f`, nhánh `phase/09.4-water-fishing`, mã nguồn `97544b6`, build Lake-0qLaCNEW. [Hồ sơ V4 và chi phí](docs/evidence/09.4/README.md) · [So ảnh và clip](docs/evidence/09.4/review.html) · [Chromium](docs/evidence/09.4/TESTS.md).
+- **Implementation Complete** trong phạm vi A–H trên `845d25f`, nhánh `phase/09.4-water-fishing`, mã nguồn `97544b6`, build Lake-0qLaCNEW. [Hồ sơ V4 và chi phí](docs/evidence/09.4/README.md) · [So ảnh và clip](docs/evidence/09.4/review.html) · [Chromium 8 đạt, 98 trượt](docs/evidence/09.4/TESTS.md).
 - **Development Acceptance** có điều kiện theo D85, dừng ở bàn giao Draft PR. Giữ các ngoại lệ VA-03 và VA-03A. **Art Approval** của D105 vẫn áp dụng cho tay. Hình 09.4 đang chờ chủ dự án. **Release Acceptance** chưa đạt.
 - Đọc [checkpoint kiểm thử](docs/PROGRESS.md#d106) và [issue](docs/KNOWN_ISSUES.md) trước khi tiếp tục. Kiểm lỗi đi ra bến, C01–C14 và FISH-01–05, E08-01, P2 dock trên Iris Xe và thiết bị thật. Không mở 09.3B hoặc 09.5, không merge hay deploy.
 

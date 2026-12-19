@@ -1,6 +1,6 @@
 # 09.4 · Hồ và trải nghiệm câu cá
 
-[So ảnh và xem hai clip](review.html) · [Chi phí và ma trận](cost.json) · [Tái hiện](replay.mjs)
+[So ảnh và xem hai clip](review.html) · [Chi phí và ma trận](cost.json) · [Tái hiện](replay.mjs) · [Nội dung Draft PR](PR.md)
 
 **VA-04 PARTIAL** · D106 cho phép triển khai A–H trên `845d25f`. Chờ chủ dự án duyệt hình. Chưa có P2 trên máy thật hoặc Release Acceptance.
 
@@ -100,10 +100,14 @@ Session `water094-cloud`, Chromium một worker. [Kết quả theo ID](TESTS.md)
 | Mốc | Bằng chứng |
 |---|---|
 | Trước ghép | run-dIJV3I qua 94 unit tay, câu, loop, save, farm-session. run-MWHLXu dùng bộ lọc tên nhầm dạng regex, không chọn được ca. Dùng tên literal P08 C01 trên build gốc. run-ySwCjt FAIL khi walk chờ 12 s, trước khi chọn cần. |
-| Cục bộ | run-isRA4W và run-zTVr5k trượt TS2339 lần lượt ở kiểu thuộc tính động và dispose geometry trong test. Đã thu hẹp kiểu và tạo đối tượng kiểm riêng. run-V9yFN9 qua 104 unit, run-SAkgOt qua 111 gồm bảy ca mới. run-fubjOx qua typecheck và lint trước khi thay chữ Waiting. |
+| Cục bộ | run-isRA4W và run-zTVr5k trượt TS2339 lần lượt ở kiểu thuộc tính động và dispose geometry trong test. Đã thu hẹp kiểu bộ đệm và dùng geometry cùng material cụ thể trong test. run-V9yFN9 qua 104 unit, run-SAkgOt qua 111 gồm bảy ca mới. run-fubjOx qua typecheck và lint trước khi thay chữ Waiting. |
 | Sau ghép | run-AQLQpN kiểm tĩnh, typecheck, lint đạt. test:strategy 48/48. run-IA6z3v 374/374 unit thuộc đúng 22 file của plan. Build đạt. run-vfI8Jl chọn 106 ID Chromium gồm 9 ca chạy riêng, 0 dùng lại. Ước tính PB-05A 1.458 s cho 79 ca từng khớp. |
 | Lỗi chuẩn bị hồ sơ | Năm lệnh targeted đầu dừng trước browser do liên kết từ ANIMATION tới README này chưa có đích. Tạo tệp và chạy các nhóm bị chặn. Tệp replay ban đầu có hai lỗi khai báo biến toàn cục của công cụ, đã sửa và lint lại. |
 | Hình | Chạy trang review qua HTTP ở 1366 và 390 px. Thử ba góc, vị trí đầu/cuối thanh trượt, tải ảnh và phát hai clip. FFmpeg giải mã cả hai tập tin. Ảnh góc cố định và chuỗi rút gọn không loại trừ nhấp nháy, răng cưa hoặc xuyên mesh ở các góc khác. |
+
+**Chromium FAIL** · 8 đạt và 98 trượt trên 106 ID của run-vfI8Jl, đủ 97 ca thường và 9 ca riêng, không lặp ID trên bản sau. Có 35 lượt walk quá 12 s, 10 lượt chờ open quá 15 s. Các lỗi còn lại gồm timeout thao tác, chờ footer, vị trí, activeSeconds và các assertion khác. Không đủ bằng chứng để quy tất cả cho máy hoặc kết luận tất cả là hồi quy mới. [Danh sách từng ca](TESTS.md).
+
+**Nhật ký D80** · Khoảng 2 giờ 20 phút cho cả phiên Cloud, kể cả khảo sát, chỉnh hình, chạy test và bàn giao. `test:report` của water094-cloud ghi 35 lệnh, 29 lệnh lỗi, tổng 112,74 phút trong runner, 683 lượt unit tính cả các nhóm chồng lặp ở A–C, 107 lượt browser gồm P08 gốc, 0 browser dùng lại, 20 bước công cụ dùng lại. Chưa có lượt D thực thi gộp hoặc mẫu P2. Plan, discovery, chạy selector riêng, chụp hình, phân tích và kiểm thủ công nằm ngoài tổng này. Các nhóm Chromium sau ghép dùng chung build run-P7l51q kể cả sau hai checkpoint `97544b6` và `4054a09`. Plan cuối từ `845d25f` giữ đúng lựa chọn cũ. Kiểm SHA-256 sau khi kết thúc, không thay mã game hoặc test sau checkpoint.
 
 ### VA-04 và phần giao VA-03A
 
@@ -112,7 +116,6 @@ Session `water094-cloud`, Chromium một worker. [Kết quả theo ID](TESTS.md)
 - **C09–10** · Sau khi bỏ lỡ, tick 1955 Failed, ripple, wake, trail về 0. Tick 2075 Idle. Ba lượt thả phao, đổi slot cho kết quả Idle, reload không có pending hoặc kỷ lục. Đứt và tuột còn phụ thuộc G02 thời gian thật.
 - **C11–13** · Unit PB-05B cùng seed cho giữ, thả, ghi lỗi. Clip chứng minh hình khi nâng và thả. run-P7l51q qua FISH-05 túi đầy sau reload. Cần xác minh riêng trọn chu trình G05 chuột và chạm, đồng bộ âm và rung trong một khung.
 - **FISH-01–05** · Còn FAIL ở G02, P08, G06 và G05 chuột/chạm tại walk 12 s như mốc P08 gốc. Không suy nguyên nhân từ tên GPU. Không nâng kết quả unit, replay hoặc một ca FISH-05 thành PASS toàn bộ nhóm.
-
 - **PA-04** · run-YmvRgk trượt cả ba. Đổi FOV với chuột vượt 60 s ở mouse.move, chạm vượt 60 s ở locator.tap, giỏ thu hoạch trượt walk. run-Dv8LB5 qua 4/14 scene. Các ca WebGL2 390 × 844 và 667 × 375 đạt. 1366 × 768, 844 × 390, 1024 × 768 và 1920 × 1080 hết giờ. Khôi phục context và các ca input không đạt. Không tự đóng lỗi cũ.
 
 ### Phân tích các lần trượt
@@ -130,7 +133,7 @@ Session `water094-cloud`, Chromium một worker. [Kết quả theo ID](TESTS.md)
 3. Trên Android và iOS thật, Low ngang và dọc, lặp thao tác chạm, mất capture, nền và trở lại, Assist, giảm rung, đèn đêm, các FOV và tỷ lệ khung. Xem đỉnh phao, tay trái, núm quay, độ giật, nhiệt và RAM. Kiểm lại VA-03A ở 09.9 và stress, soak ở 11 hoặc trước phát hành.
 4. Chờ chủ dự án duyệt hình và xét riêng quyền triển khai bước sau theo D85. Giữ mọi gate trước. Không mở 09.3B hoặc 09.5 trong lần bàn giao này.
 
-Lệnh nghiệm thu dưới đây **chỉ dành cho máy đại diện**, với mã điều kiện đúng cấu hình thực tế. Lập lại plan trước khi chạy, cùng checkout và máy, giữ nguyên mã điều kiện và session cho hai bản. Ở Cloud đã dùng hai lệnh đầu của khối thứ hai, thêm `--list` cho test:changed, bỏ mã điều kiện và dùng session Cloud. Phần chức năng chạy qua test:dev, test:strategy, test:targeted với các suite từ plan và test:report.
+Lệnh nghiệm thu dưới đây **chỉ dành cho máy đại diện**, với mã điều kiện đúng cấu hình thực tế. Lập lại plan trước khi chạy, cùng checkout và máy, giữ nguyên mã điều kiện và session cho hai bản. Ở Cloud đã dùng test:plan và test:changed với `--list` ở bước discovery, bỏ mã điều kiện và dùng session Cloud. Phần chức năng chạy qua test:dev, test:strategy, test:targeted với các suite từ plan và test:report.
 
 ```sh
 # Trên checkout sạch 845d25f
