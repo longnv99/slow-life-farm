@@ -410,3 +410,11 @@ Chủ dự án giao nhân rộng sau khi duyệt mẫu cửa kho. Phiên `arch09
 **Development Acceptance** · Thay cử chỉ dừng xa ở D103 bằng tiếp xúc theo hình chiếu khi vượt tầm, giữ tầm thao tác và chiều dài hai đoạn tay. Chủ dự án yêu cầu dừng kiểm thử, sau đó giao agent commit và push phần 09.3A. Không deploy.
 
 **Release Acceptance** · [VA-03A PARTIAL](evidence/09.3A/polish/README.md). D bị ngắt theo yêu cầu. Chờ duyệt mỹ thuật và kết quả còn thiếu. Không mở 09.3B, 09.4 hoặc thay phạm vi 11.
+
+## D105 · 20/12/2026 · Phê duyệt mỹ thuật 09.3A
+
+**Art Approval: APPROVED** · Chủ dự án chính thức duyệt C1–C6 tại `d9474ca`, đã tích hợp vào `main` tại `dfc7562`. Giữ [hình và chuyển động đã duyệt](evidence/09.3A/review.html) làm chuẩn cho các phase sau theo [manifest](ASSET_MANIFEST.md). Quyết định này hoàn tất phần chờ duyệt hình ở D104.
+
+**Development Acceptance** · Giữ phạm vi đã giao ở 09.3A. Theo D85, có thể đề xuất ngoại lệ cho mẫu nước độc lập của [09.4](../phases/09.4-water.md) khi đã kiểm các luồng liên quan và loại trừ lỗi chặn theo [kế hoạch hồi quy](PROGRESS.md#d105). Chủ dự án cần quyết định riêng về phạm vi, rủi ro và điểm dừng khi VA-03 và VA-03A còn PARTIAL. Chưa mở 09.4. Không mở 09.3B.
+
+**Release Acceptance** · Chưa đạt. VA-03A PARTIAL, giữ yêu cầu kiểm đủ tại 09.9. Giữ nguyên [issue](KNOWN_ISSUES.md), mọi FAIL, UNVERIFIED, gate trước và ngưỡng. D105 không thay thế lượt D bị ngắt hoặc bằng chứng trên máy thật.
