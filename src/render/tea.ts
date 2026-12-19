@@ -24,6 +24,11 @@ export function teaSet(parent: Group, table: Body) {
   }
   disk(ivory,-.142,.036,.118,.019,.085)
   ring(jade,-.142,.047,.104,.004,true)
+  // Two small rests leave room to slide fingertips under the spoon.
+  for (const x of [-.183,-.075]) {
+    p.add(new BoxGeometry(),jade,x,.041,.169,.019,.028,.041)
+    p.add(new BoxGeometry(),gold,x,.055,.169,.02,.003,.04)
+  }
   p.finish(base)
 
   const pot = joint(base)
@@ -37,7 +42,7 @@ export function teaSet(parent: Group, table: Body) {
   p.add(new CylinderGeometry(.022,.049,.212,14),jade,-.161,.132,0,1,1,1,0,0,1.06)
   p.add(new CylinderGeometry(.027,.025,.052,14),gold,-.253,.192,0,1,1,1,0,0,.64)
   p.finish(pot)
-  const grip = joint(pot,.204,.129,0)
+  const grip = joint(pot,.206,.13,0)
   const cup = joint(base)
   p.add(new LatheGeometry([
     new Vector2(0,0), new Vector2(.057,0), new Vector2(.082,.134),
@@ -58,7 +63,8 @@ export function teaSet(parent: Group, table: Body) {
   const stem = joint(spoon,0,.168,0)
   const stream = new Mesh(new CylinderGeometry(.009,.006,1,8),liquid.material)
   base.add(stream)
-  const spout = joint(pot,-.268,.214,0)
+  // +Y of the rotated 52 mm lip, in the same frame as its mesh.
+  const spout = joint(pot,-.253-.026*Math.sin(.64),.192+.026*Math.cos(.64),0)
   const start = new Vector3(), end = new Vector3(), up = new Vector3(0,1,0)
   const mist = [0,1,2].map(i => {
     for (let j=0; j<6; j++) p.oval(ivory,.012*Math.sin(i+j),j*.014,0,.005+j*.001,.013,.005)
@@ -71,9 +77,13 @@ export function teaSet(parent: Group, table: Body) {
   function update(f: Fixtures, camera: Object3D | undefined, steady: boolean) {
     const drink = f.drink?.table === table ? f.drink : undefined
     const t = drink?.elapsed ?? 0
-    const pour = ease(t,.24,serving.pour)-ease(t,serving.filled,serving.stir)
-    pot.position.set(.164+.014*pour,.026+.348*pour,0)
-    pot.rotation.z = pour*.91
+    // Load the handle first, clear the tray, then roll the wrist. Reverse
+    // the order on landing so the edge never pivots through the wood.
+    const raise = ease(t,.285,.65)-ease(t,1.71,1.99)
+    const tilt = ease(t,.445,serving.pour)-ease(t,serving.filled,1.825)
+    pot.rotation.z = tilt*.91
+    const aligned = -.142 - spout.position.x*Math.cos(.91) + spout.position.y*Math.sin(.91)
+    pot.position.set(.164+(aligned-.164)*tilt,.026+.29*raise,.019*(raise-tilt))
     const lift = ease(t,serving.lift,serving.sip)-ease(t,3.91,serving.down)
     cup.position.set(-.142,.046,0)
     cup.rotation.set(0,0,0)
@@ -85,10 +95,13 @@ export function teaSet(parent: Group, table: Body) {
       cup.rotation.y = Math.atan2(Math.sin(yaw),Math.cos(yaw))*lift
       cup.rotation.x = .29*(ease(t,3.42,3.77)-ease(t,3.88,4.2))
     }
-    const stir = ease(t,1.94,2.18)-ease(t,2.51,2.73)
-    spoon.position.set(-.15+stir*(.008+.039*Math.sin(24*t)),.045+stir*.152+.105*Math.sin(stir*Math.PI),
-      .17*(1-stir)+stir*.039*Math.cos(24*t))
-    spoon.rotation.z = 1.57-stir*1.98
+    // The free (left) hand stirs while the right sets the pot down.
+    // Enter vertically from above the rim, reverse the arc before release.
+    const stir = ease(t,1.83,2.05)-ease(t,2.445,2.68)
+    const arc = Math.sin(Math.PI*stir)
+    spoon.position.set(-.055+stir*(-.087+.027*Math.sin(19*t)),.063+.016*stir+.17*arc,
+      .169*(1-stir)+stir*.027*Math.cos(19*t))
+    spoon.rotation.z = Math.PI/2-stir*1.31
     liquid.material.color.set(drink?.kind === 'coffee' ? brown : '#c88427')
     liquid.visible = t > serving.pour && t < 3.96
     const fill = ease(t,serving.pour,serving.filled)*(1-ease(t,3.61,3.96))
@@ -111,9 +124,14 @@ export function teaSet(parent: Group, table: Body) {
       m.material.opacity = .43*Math.sin(u*Math.PI)*fill*(1-lift)
     }
     if (!drink?.kind) return
-    if (t<1.98) return { anchor:grip, radius:.017, weight:ease(t,0,.24)-ease(t,1.77,1.98) }
-    if (t<2.73) return { anchor:stem, shaft:true, radius:.006, weight:ease(t,1.98,2.14)-ease(t,2.58,2.73) }
-    return { anchor:handle, radius:.008, cup, weight:ease(t,2.73,2.98)-ease(t,serving.down,serving.end) }
+    const spoonWeight = ease(t,1.51,1.765)-ease(t,2.755,2.96)
+    const spoonGrip = spoonWeight > 0 ? { anchor:stem, weight:spoonWeight,
+      close:ease(t,1.74,1.83)-ease(t,2.68,2.765) } : undefined
+    if (t < 2.27) return { anchor:grip, radius:.017, spoonGrip,
+      weight:ease(t,0,.22)-ease(t,2.09,2.27), close:ease(t,.175,.275)-ease(t,2,2.105) }
+    return { anchor:handle, radius:.008, cup, spoonGrip, cradle:ease(lift,.23,.68),
+      weight:ease(t,2.27,2.64)-ease(t,serving.down+.11,serving.end),
+      close:ease(t,2.6,serving.lift)-ease(t,serving.down,serving.down+.12) }
   }
-  return { update, cup, pot, stream, liquid }
+  return { update, cup, pot, stream, liquid, spout, spoon }
 }

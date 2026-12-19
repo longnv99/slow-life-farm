@@ -3,6 +3,10 @@
 
 **Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. D94 duyệt hình 09.1B, VA-01 PARTIAL. D95 cho phép nhân rộng 09.2A sau tự đánh giá. D96 duyệt hình A và mở có điều kiện B. D97 duyệt hình B và giao riêng C. D98 duyệt mỹ thuật C và giao D cùng nghiệm thu tích lũy VA-02. D99 duyệt hình D và A–D. VA-02 PARTIAL. D100 chỉ giao mẫu cửa kho. D101 duyệt mỹ thuật mẫu. D102 đã nhân rộng. VA-03 PARTIAL, mỹ thuật được duyệt ở 79e6c81. D103 giao riêng 09.3A. VA-03A PARTIAL, dừng chờ duyệt hình tay.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
 
+### 09.3A · D104 · 20/12/2026 · PARTIAL
+
+Đã tinh chỉnh C1–C6 trên 1d50c88. [Hồ sơ và chi phí](docs/evidence/09.3A/polish/README.md) · [Review](docs/evidence/09.3A/review.html). Dừng D theo yêu cầu chủ dự án, phiên polish093a-xe. Đã qua 420 unit, 47 selector và 2/106 Chromium. Còn 104 ca, P2 sau sửa và duyệt mỹ thuật. Khi được giao lại, lập plan tích lũy từ 1d50c88, giữ lịch sử lỗi. Development Acceptance giới hạn ở 09.3A. Release Acceptance chưa đạt. Không mở bước sau.
+
 ### 09.3A · D103 · 19–20/12/2026 · Bàn tay và dụng cụ
 
 - **Development Acceptance** · Chủ dự án duyệt mỹ thuật 09.3 trên `79e6c81` và giao riêng năm nhóm 09.3A theo D85. Đã triển khai cả năm trên cây làm việc. Xem [ảnh và clip](docs/evidence/09.3A/review.html), [kết quả, chi phí và giới hạn](docs/evidence/09.3A/README.md).

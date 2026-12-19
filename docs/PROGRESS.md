@@ -37,6 +37,10 @@
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
+## 09.3A · D104 · 20/12/2026 · PARTIAL
+
+Đã triển khai C1–C6 trên 1d50c88. [Hồ sơ mới](evidence/09.3A/polish/README.md) · [Review](evidence/09.3A/review.html). Chủ dự án dừng kiểm thử sau 420/420 unit và 2/106 Chromium. Còn 104 ca, P2 sau sửa và duyệt mỹ thuật. Chưa đạt Release Acceptance. Dừng tại 09.3A.
+
 ## 09.3A · D103 · 19–20/12/2026 · Bàn tay và dụng cụ
 
 - **Development Acceptance** · Chủ dự án duyệt mỹ thuật 09.3 trên `79e6c81` và giao riêng năm nhóm 09.3A theo D85. Đã triển khai cả năm trên cây làm việc. Xem [ảnh và clip](evidence/09.3A/review.html), [kết quả, chi phí và giới hạn](evidence/09.3A/README.md).

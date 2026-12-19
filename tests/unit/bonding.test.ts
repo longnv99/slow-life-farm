@@ -217,3 +217,36 @@ it('VA-03A • the rendered petting palm meets a near head, with bounded reach a
     expect(hand.arm.position.distanceTo(hand.elbow)).toBeCloseTo(.27,5)
   }
 })
+
+it.each(kinds)('VA-03A • the visible pads track the moving %s crown during contact', async k => {
+  const { session, eye, input, a } = await scene(k)
+  input.update(eye,'act',dt,false,false,false,false,a.id,1)
+  const camera = new PerspectiveCamera(70,16/9,.04,120)
+  camera.position.set(eye.x,land.level+player.eye,eye.z)
+  camera.rotation.set(eye.pitch,eye.yaw,0,'YXZ')
+  const rig = hands(), head = new Group(), {hand} = rig.right
+  head.scale.setScalar(k === 'cow' ? 1.49 : k === 'sheep' ? .95 : 1)
+  const bird = k === 'duck' || k === 'chicken'
+  const radius = k === 'chicken' ? .095 : k === 'duck' ? .102 : k === 'sheep' ? .2 : .159
+  const center = new Vector3(), p = new Vector3()
+  for (const t of [.32,.5,.69,.86,1.12]) {
+    session.time = t
+    head.rotation.set(.16*Math.cos(3*t),.56*t,.28*Math.sin(4*t))
+    head.position.set(a.x+.11*t,land.level+species[k].height-.15,a.z+.25)
+    rig.update(camera,eye,session,0,dt,0,t>.6,0,false,undefined,undefined,head)
+    head.localToWorld(center.set(0,0,bird ? 0 : k === 'sheep' ? .068 : .022))
+    // Map the real moving vertices back along their rays to the animal's
+    // depth. This catches a correctly placed socket with a displaced mesh.
+    const vertices = hand.geometry.attributes.position!
+    let nearest = Infinity
+    hand.updateWorldMatrix(true,false)
+    for (let i=0;i<vertices.count;i++) {
+      p.fromBufferAttribute(vertices,i).applyMatrix4(hand.matrixWorld)
+      p.sub(camera.position).divideScalar(hand.scale.x).add(camera.position)
+      nearest = Math.min(nearest, p.distanceTo(center) / head.scale.y)
+    }
+    expect(nearest-radius).toBeGreaterThanOrEqual(-.0001)
+    expect(nearest-radius).toBeLessThan(.005)
+    expect(rig.right.arm.position.distanceTo(rig.right.elbow)).toBeCloseTo(.27,5)
+  }
+})

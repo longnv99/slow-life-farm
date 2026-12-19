@@ -176,8 +176,11 @@ export function kitchen() {
     camera.rotation.x += weight*(-.69-camera.rotation.x)
 
     const ready = eating || done
-    const lift = eating ? (current.fromDish ? 1 : ease(t,.1,.48))-ease(t,.65,.94)
-      : done ? ease(elapsed,0,.46)*(1-leave) : 0
+    // Position both palms at the rim before the dish leaves the board.
+    const take = eating ? (current.fromDish ? 1 : ease(t,0,.17))-ease(t,.9,1)
+      : done ? ease(elapsed,0,.16)*(1-ease(elapsed,2.58,2.8)) : 0
+    const lift = eating ? (current.fromDish ? 1 : ease(t,.17,.48))-ease(t,.65,.9)
+      : done ? ease(elapsed,.16,.51)*(1-ease(elapsed,2.28,2.58)) : 0
     const taste = eating ? ease(t,.14,.58)-ease(t,.66,.88) : 0
     const hot = !cold && !ready
     const heat = ease(t,.13,.23)-ease(t,.8,.94)
@@ -220,7 +223,7 @@ export function kitchen() {
     utensil.visible = !ready && t < .96
     spoon.visible = mixing
     blade.visible = !mixing
-    const off = 1-(ease(t,.06,.21)-ease(t,.78,.96))
+    const off = 1-(ease(t,.06,.21)-ease(t,.78,.92))
     const shift = mixing ? .082*stir*Math.sin(cycle) : .227-.066*scoop
     const depth = mixing ? .016 : flipping ? .037+.05*arc : .015
     utensil.position.set(shift+off*.22,serving.position.y-depth+off*.136,
@@ -243,8 +246,8 @@ export function kitchen() {
       else if (!eating && pulse >= 2 && pulse <= 8)
         audio.play(cold ? 'toss' : liquid ? 'simmer' : flipping && pulse === 6 ? 'turn' : 'sizzle')
     }
-    if (ready) return { anchor:right, support, weight:lift }
-    return { anchor:grip, shaft:true, weight:ease(t,0,.12)*(1-ease(t,.84,.96)) }
+    if (ready) return { anchor:right, support, weight:take }
+    return { anchor:grip, shaft:true, weight:ease(t,0,.06)*(1-ease(t,.92,.96)) }
   }
   return { group, update }
 }

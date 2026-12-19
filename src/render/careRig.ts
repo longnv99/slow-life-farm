@@ -13,6 +13,8 @@ type Hand = {
   hand: Object3D
   curl: (amount: number, holding: number, oblique: number, style: Grasp, radius: number) => void
   solve: (grip: number, support: number) => void
+  stroke: (center: Vector3, radius: number, socket: Object3D) => void
+  contact: (point: Vector3, weight: number) => void
 }
 
 function props(group: Group) {
@@ -70,29 +72,29 @@ export function careRig(group: Group, right: Hand, left: Hand) {
   const target = new Vector3(), point = new Vector3(), palm = new Vector3(), shoulder = new Vector3()
   const rotation = new Quaternion(), angles = new Euler(), particle = new Object3D()
   const up = new Vector3(0,1,0)
-  const excess = new Vector3(), inverse = new Quaternion()
+  const size = new Vector3()
+  const normal = new Vector3(), adjust = new Quaternion(), inverse = new Quaternion()
+  const back = new Vector3(), vertical = new Vector3(1,0,0)
   const lastOffset = new Vector3(), lastPosition = new Vector3(), lastRotation = new Quaternion()
   let previous: Gesture | undefined
-  let released = 0
+  let released = 0, lastScale = 1
   let hand = right
   function reach(weight: number, yaw: number, pitch: number, roll: number, grip: number,
     style: Grasp = 'wrap', radius = .017) {
     const { root, socket } = hand
     root.worldToLocal(target)
     rotation.setFromEuler(angles.set(pitch,yaw,roll,'YXZ'))
-    socket.position.lerp(target, weight)
+    if (style === 'stroke') {
+      // Dorsum is +X. Follow the surface normal without inheriting the
+      // animal's yaw as a twist about the player's wrist.
+      back.copy(vertical).applyQuaternion(rotation)
+      normal.applyQuaternion(inverse.copy(root.parent!.quaternion).invert())
+      normal.x *= root.scale.x
+      rotation.premultiply(adjust.setFromUnitVectors(back, normal))
+    }
     socket.quaternion.slerp(rotation,weight)
-    // The animal socket is the world-space IK goal and follows its moving
-    // joint. At the outer interaction radius, make a shorter accompanying
-    // gesture. Limit the visible effector, including any object in its palm.
-    excess.subVectors(socket.position, hand.shoulder)
-    const distance = excess.length()
-    const gap = Math.max(0, distance - .61)
-    const assist = progress(gap / .36)
-    hand.hand.position.copy(excess).multiplyScalar(-gap / Math.max(distance,.001))
-    hand.hand.position.x += assist * .058
-    hand.hand.position.y -= assist * .054
-    hand.hand.position.applyQuaternion(inverse.copy(socket.quaternion).invert())
+    hand.contact(target, weight)
+    lastScale = hand.hand.scale.x
     lastOffset.copy(hand.hand.position)
     hand.hand.rotation.y *= 1-weight
     hand.curl(.18 + (grip-.18)*weight, grip > .8 ? weight : 0,0,style,radius)
@@ -116,7 +118,9 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       if (retract) {
         hand.socket.position.lerp(lastPosition,retract)
         hand.socket.quaternion.slerp(lastRotation,retract)
+        hand.hand.scale.setScalar(1 + (lastScale - 1) * retract)
         hand.hand.position.copy(lastOffset).multiplyScalar(retract)
+          .applyQuaternion(lastRotation).applyQuaternion(inverse.copy(hand.socket.quaternion).invert())
         hand.solve(0,retract*.28)
       }
       return
@@ -140,13 +144,29 @@ export function careRig(group: Group, right: Hand, left: Hand) {
     const focus = b ?? anchor?.getWorldPosition(point)
     if (!focus || Math.hypot(focus.x-body.position.x,focus.z-body.position.z) > 3.6) return
     if (kind === 'pet' && anchor) {
-      const rub = .5-.5*Math.cos(2*Math.PI*progress((age-hit)/.86))
-      const y = k === 'chicken' ? .116 : k === 'duck' ? .104 : k === 'sheep' ? .18 : .155
-      anchor.localToWorld(target.set(k === 'chicken' ? -.045 : 0, y, (bird ? .041 : .095)*(1-rub)))
-      target.y += .012
-      const sweep = bird ? .082 : .19
-      reach(weight,.32+sweep*rub,bird ? -.49+.16*rub : -.21+.085*rub,
-        1.34+.12*rub,.105+.13*rub,'stroke')
+      // A longer pass towards the neck, a light return, then lift the
+      // fingertips first. Sample the animated head after its lean/blink.
+      const travel = progress((age-hit)/.53)
+      const relax = progress((age-hit-.54)/.32)
+      const rub = travel - .47*relax
+      const crest = k === 'chicken'
+      const radius = crest ? .095 : k === 'duck' ? .102 : k === 'sheep' ? .2 : .159
+      const x = crest ? -.035 : 0
+      const z = (bird ? .05 : .111) * (1-rub) + (k === 'sheep' ? .041 : 0)
+      const along = z - (bird ? 0 : k === 'sheep' ? .068 : .022)
+      const crown = Math.sqrt(Math.max(0,radius*radius - x*x - along*along))
+      target.set(x, Math.max(.092, crown - .013) + .005*relax, z)
+      normal.set(x,crown,along).normalize()
+      anchor.getWorldQuaternion(rotation)
+      normal.applyQuaternion(rotation).lerp(up,.42).normalize()
+      anchor.localToWorld(target)
+      target.y += .067*Math.sin(Math.PI*weight)
+      reach(weight,.36+.16*rub,-.1,1.5,(crest ? .28 : .12)+.13*travel-.1*relax,'stroke')
+      if (weight > .9) {
+        anchor.localToWorld(point.set(0,0,bird ? 0 : k === 'sheep' ? .068 : .022))
+        hand.root.worldToLocal(point)
+        hand.stroke(point, radius * anchor.getWorldScale(size).y / body.scale.y, hand.socket)
+      }
     } else if (held && anchor) {
       const wool = kind === 'wool', cow = k === 'cow'
       const cycle = Math.max(0, stroke(g, Math.min(duration,age)))
@@ -180,7 +200,7 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       if (wool && age >= duration && intent.state === 'saved') {
         kit.wool.visible = true
         hand.hand.localToWorld(kit.wool.position.set(-.022,0,-.025))
-        kit.wool.scale.setScalar(.74*weight)
+        kit.wool.scale.setScalar(.74*weight*hand.hand.scale.x*body.scale.x)
       }
     } else if (kind === 'clean' && anchor && b) {
       anchor.localToWorld(target.set(0,1.11,0))
@@ -199,7 +219,7 @@ export function careRig(group: Group, right: Hand, left: Hand) {
         const egg = k === 'duck' ? kit.duck : kit.hen
         egg.visible = true
         hand.hand.localToWorld(egg.position.set(-.026,0,-.029))
-        egg.scale.setScalar(weight)
+        egg.scale.setScalar(weight*hand.hand.scale.x*body.scale.x)
       }
     } else if (b && (kind === 'water' || kind === 'food')) {
       const water = kind === 'water'
@@ -215,9 +235,10 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       const held = water ? kit.cup : bird ? kit.grain : kit.hay
       held.visible = true
       held.rotation.set(-1.58*pour,yaw,0,'YXZ')
-      held.scale.setScalar(weight*(water ? 1 : 1-progress((age-hit)/.32)))
+      const heldSize = weight*hand.hand.scale.x*body.scale.x
+      held.scale.setScalar(heldSize*(water ? 1 : 1-progress((age-hit)/.32)))
       // Pivot the cup about the outer edge of the handle, pour at its rim.
-      held.position.set(0,0,water ? -.143 : -.058).applyQuaternion(held.quaternion).multiplyScalar(weight).add(palm)
+      held.position.set(0,0,water ? -.143 : -.058).applyQuaternion(held.quaternion).multiplyScalar(heldSize).add(palm)
       if (age < hit || age > .98) return
       point.set(b.x,land.level+b.h-.049,b.z)
       if (water) held.localToWorld(target.set(0,.084,-.083))

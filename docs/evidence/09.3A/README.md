@@ -1,5 +1,7 @@
 # VA-03A · Bàn tay, dụng cụ và chuyển động
 
+**Cập nhật D104** · [Tinh chỉnh sau 1d50c88](polish/README.md) · [Review mới](review.html) · [Review cũ](review-1d50c88.html). Dừng kiểm thử theo yêu cầu. Phần dưới ghi lại lần bàn giao trước.
+
 **PARTIAL · 20/12/2026** · [Mở review ngoại tuyến](review.html) · [Chi phí trước và sau](COST.md) · [Khung hình và hash](capture.json) · [Lượt đo](cost.json)
 
 **Development Acceptance** · Theo [D103](../../DECISIONS.md), chủ dự án đã duyệt mỹ thuật **09.3** trên `79e6c81` và giao riêng năm nhóm 09.3A. Đã thực hiện cả năm nhóm trên cây làm việc, tự chọn mẫu kỹ thuật. Chờ chủ dự án duyệt mỹ thuật 09.3A. Sau bàn giao, chủ dự án cho phép commit và push 09.3A. Không mở 09.4, không deploy.

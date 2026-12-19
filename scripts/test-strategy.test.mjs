@@ -612,3 +612,11 @@ test('snapshot integrity and runtime edits preserve the cumulative gate', () => 
   includes(result,'movement')
   assert.ok(result.smoke.some(([,id]) => id === 'SAVE-01'))
 })
+
+test('VA-03A keeps live contact, tea and fishing coverage for shared hands', () => {
+  const selected = plan(['src/render/hands.ts','src/render/tea.ts','src/render/careRig.ts',
+    'src/render/fishingRig.ts'], { task:'sub-phase', scope:['hands','animals','world','fishing'] })
+  assert.equal(selected.tier,'T2')
+  checkUnits(selected,[...core,'hands','bonding','fixtures'])
+  for (const suite of ['hands','animals','fixtures','fishing']) includes(selected,suite)
+})
