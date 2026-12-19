@@ -5,6 +5,7 @@ import {
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
+import { lakeSurface } from '../../src/render/water'
 import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
 import { lanternParts } from '../../src/render/Deck'
 import { hands } from '../../src/render/hands'
@@ -473,4 +474,52 @@ describe('VA-00A', () => {
     disposeScene(new Group().add(mesh), new Group().add(new Mesh(geo, material)))
     for (const spy of spies) expect(spy).toHaveBeenCalledTimes(1)
   })
+})
+
+it('VA-04 fits every water strip to the terrain slope and faces the player above water', () => {
+  const lake = lakeSurface()
+  const p = lake.getAttribute('position'), s = lake.getAttribute('shore')
+  for (let i=1;i<p.count;i++) {
+    expect(p.getY(i)).toBe(0)
+    expect(s.getX(i)).toBeCloseTo(-bank(p.getX(i),p.getZ(i))-land.level,4)
+  }
+  lake.computeVertexNormals()
+  const n = lake.getAttribute('normal')
+  for (let i=0;i<p.count;i++) expect(n.getY(i)).toBeCloseTo(1)
+  lake.dispose()
+})
+
+it('VA-04 projects into the last completed mirror, then refreshes when the lake returns', () => {
+  const eye = new PerspectiveCamera(70, 16/9, .04, 420)
+  const mirror = new Reflection(graphics(''))
+  const scene = new Scene()
+  const hand = new Group(), lake = new Mesh(new BoxGeometry(),new MeshBasicMaterial())
+  const gl = { getRenderTarget: () => null, setRenderTarget: vi.fn(),
+    render() {
+      expect(hand.visible || lake.visible).toBe(false)
+      mirror.camera.updateMatrixWorld()
+    },
+  } as unknown as WebGLRenderer
+  eye.position.set(0,2.13,0)
+  eye.rotation.set(-.1,0,0,'YXZ')
+  for (const aspect of [16/9,844/390,.5]) {
+    eye.aspect = aspect
+    eye.fov += 5
+    eye.updateProjectionMatrix()
+    expect(mirror.needsPass(eye,true)).toBe(true)
+    mirror.draw(gl,scene,eye,[hand,lake])
+    const centre = new Vector3(-3,0,-25)
+    const main = centre.clone().project(eye)
+    const reflected = centre.applyMatrix4(mirror.worldToMirror)
+    expect(reflected.x).toBeCloseTo(main.x)
+    expect(reflected.y).toBeCloseTo(-main.y)
+    expect(hand.visible && lake.visible).toBe(true)
+    eye.rotation.y = Math.PI
+    expect(mirror.needsPass(eye,true)).toBe(false)
+    eye.rotation.y = 0
+    expect(mirror.needsPass(eye,true)).toBe(true)
+  }
+  mirror.target.dispose()
+  lake.geometry.dispose()
+  lake.material.dispose()
 })

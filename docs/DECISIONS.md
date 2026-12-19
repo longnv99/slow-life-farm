@@ -418,3 +418,11 @@ Chủ dự án giao nhân rộng sau khi duyệt mẫu cửa kho. Phiên `arch09
 **Development Acceptance** · Giữ phạm vi đã giao ở 09.3A. Theo D85, có thể đề xuất ngoại lệ cho mẫu nước độc lập của [09.4](../phases/09.4-water.md) khi đã kiểm các luồng liên quan và loại trừ lỗi chặn theo [kế hoạch hồi quy](PROGRESS.md#d105). Chủ dự án cần quyết định riêng về phạm vi, rủi ro và điểm dừng khi VA-03 và VA-03A còn PARTIAL. Chưa mở 09.4. Không mở 09.3B.
 
 **Release Acceptance** · Chưa đạt. VA-03A PARTIAL, giữ yêu cầu kiểm đủ tại 09.9. Giữ nguyên [issue](KNOWN_ISSUES.md), mọi FAIL, UNVERIFIED, gate trước và ngưỡng. D105 không thay thế lượt D bị ngắt hoặc bằng chứng trên máy thật.
+
+## D106 · 20/12/2026 · Mở có điều kiện 09.4 theo D85
+
+**Chủ dự án** giao toàn bộ [Water & Fishing Visuals](../phases/09.4-water.md) trên `845d25f`, sau D105 duyệt hình `d9474ca` đã nhập vào `dfc7562`. Đây là ngoại lệ riêng khi VA-03 và VA-03A còn PARTIAL. Cho phép tự xét mẫu V4 và ghép A–H trong một phiên. A–H là nhóm công việc nội bộ. Bảo toàn rig, socket, input, arc, thời gian, RNG, kho và save. Dừng ở báo cáo và PR vào main, không merge, deploy hay mở 09.3B/09.5.
+
+**Development Acceptance** · Nhóm phát triển kiểm phần giao với PB-05B và D105 trước khi ghép, kiểm lại VA-04 ở bản tích hợp. Rủi ro gồm đường đi và touch từng trượt, che phao, trượt tay, khựng lúc gương hiện lại hoặc giật cá và chi phí shader. Cô lập phần có lỗi nghiêm trọng, kẹt điều khiển, mất dữ liệu, sai thưởng hoặc vượt trần. Giữ phạm vi độc lập. Chủ dự án xét lại hình, lỗi và quyền đi tiếp sau bàn giao.
+
+**Release Acceptance** · Giữ mọi gate và lỗi cũ, kể cả D103 FAIL, D104 bị ngắt, PA02-01 FAIL, VA03A-01–03 và E08-01/02. Đối chiếu VA-03A và VA-04 tại 09.9. QA kiểm P2 ở bến trên máy đại diện và các nền tảng thật trước nghiệm thu tương ứng, tổng hợp ở 11 hoặc trước phát hành. Chưa duyệt mỹ thuật 09.4.

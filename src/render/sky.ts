@@ -1,5 +1,5 @@
 // Noise shared by the sky and the lake. Color ramps are authored in sRGB.
-const noise = `
+export const noise = `
   float hash(vec2 p) {
     vec3 q = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973));
     q += dot(q, q.yzx + 33.33);
@@ -59,57 +59,6 @@ export const skyShader = noise + `
     col = mix(col,horizon,.76*mist*(1.-smoothstep(.1,.82,h)));
     col += (hash(gl_FragCoord.xy)-.5)/255.;
     gl_FragColor = sRGBTransferEOTF(vec4(min(col,vec3(1.)),1.));
-    #include <colorspace_fragment>
-  }
-`
-
-export const waterShader = noise + `
-  uniform sampler2D reflection;
-  uniform vec4 ripple, wake;
-  uniform float time;
-  varying vec4 clip;
-  varying vec3 world;
-  void main() {
-    vec3 ray = normalize(world-cameraPosition);
-    vec2 uv = clip.xy/clip.w * vec2(.5,-.5) + .5;
-    vec2 p = world.xz * vec2(1.4,7.);
-    float n = noise2(p + vec2(time*.3,time*.67)) - .5;
-    float m = noise2(p*2.54 - vec2(time*.42,time*.9)) - .5;
-    float wave = (n + m*.47)*(.88+.28*skyState.w);
-    vec2 offset = vec2(m*.012, wave*.062) * smoothstep(0.,.18,-ray.y);
-    float foam = 0.;
-    if (wake.w > 0.) {
-      vec2 local = world.xz - wake.xy;
-      float r = length(local);
-      float crest = length(world.xz-ripple.xy) - ripple.z*1.55;
-      float ring = sin(crest*24.) * exp(-abs(crest)*4.) * ripple.w * max(0.,1.-ripple.z*.52);
-      float circles = sin(r*36.-time*7.) * exp(-r*3.) * wake.w;
-      offset += vec2(.009,.032)*(ring+circles);
-      foam = .46*max(0.,ring+circles*.52);
-      if (wake.w > 1.2) {
-        local.x += .16*sin(local.y*9.+time*6.) - wake.z*.22;
-        foam -= .28*(1.-smoothstep(.12,1.,length(local*vec2(6.,2.))));
-      }
-    }
-    vec3 ref = sRGBTransferOETF(texture2D(reflection, clamp(uv+offset,.002,.998))).rgb;
-    float depth = smoothstep(.0,.68,-ray.y);
-    float day = skyState.x, rain = skyState.w;
-    float light = (1.-skyState.y)*(1.-skyState.z);
-    vec3 deep = mix(vec3(.05,.115,.18),vec3(.105,.32,.326),day);
-    vec3 col = mix(ref*vec3(.87,.94,.96), deep, .15+.64*depth);
-    col += wave*vec3(.08,.11,.12) * (.58+.42*day) + foam;
-    float along = abs(ray.x - sun.x + wave*.16);
-    float glint = exp(-along*27.) * exp(-abs(ray.y+sun.y)*5.);
-    col += mix(vec3(.32,.54,.88),vec3(1.,.77,.42),day)*light*glint*(.25+1.6*smoothstep(.14,.26,wave));
-    if (rain > .001) {
-      vec2 cell = world.xz*1.9;
-      float seed = hash(floor(cell));
-      float age = fract(seed*17.+time*1.35);
-      float radius = length(fract(cell)-.32-.36*vec2(seed,fract(seed*53.)));
-      float ring = 1.-smoothstep(.008,.042,abs(radius-age*.31));
-      col += .15*rain*ring*(1.-age)*(1.-smoothstep(5.,20.,length(world-cameraPosition)));
-    }
-    gl_FragColor = sRGBTransferEOTF(vec4(col,1.));
     #include <colorspace_fragment>
   }
 `

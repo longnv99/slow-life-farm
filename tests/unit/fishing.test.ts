@@ -461,3 +461,24 @@ it('migrates v2 without mutation and rejects malformed journal, pending ID and t
   f.journal.carp!.kg = NaN
   expect(validFarm(f)).toBe(false)
 })
+
+it.each([3,25])('VA-04 post-bite rain and night preserve the full fight and reward at %i m', metres => {
+  function trial(assist: boolean, change: boolean) {
+    const f = new Fishing(generator(97))
+    f.assist = assist
+    cast(f,metres === 3 ? 0 : 90)
+    until(f,'Bite')
+    const trace: number[] = []
+    let held = false
+    for (let i=0;i<4500;i++) {
+      const next: boolean = f.phase === 'Bite' || f.tension < (held ? 68 : 40)
+      const caught = run(f,1,next,next && !held,change ? { weather: 'rain', light: 'night' } : daylight)
+      trace.push(f.force,f.surge,f.distance,f.tension)
+      held = next
+      if (caught) return { trace, caught, water: f.water }
+    }
+    throw Error('No catch')
+  }
+  const baseline = trial(false,false)
+  for (const assist of [false,true]) expect(trial(assist,true)).toEqual(baseline)
+})

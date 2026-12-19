@@ -620,3 +620,20 @@ test('VA-03A keeps live contact, tea and fishing coverage for shared hands', () 
   checkUnits(selected,[...core,'hands','bonding','fixtures'])
   for (const suite of ['hands','animals','fixtures','fishing']) includes(selected,suite)
 })
+
+test('VA-04 keeps the dock, both G05 decisions, two-hand rig and mirror tests', () => {
+  for (const file of ['water', 'rodModel']) {
+    const path = 'src/render/' + file + '.ts'
+    const result = plan([path], { patches: { [path]: ['const x = 1'] } })
+    assert.equal(result.tier, 'T2')
+    assert.equal(result.performance.route, 'dock')
+    for (const journey of ['fishing','hands']) includes(result,journey)
+    checkUnits(result,[...core,'hands'])
+    assert.ok(!result.exclude.some(([, title]) => /G05|G02 locked/.test(title)))
+    if (file === 'water') {
+      assert.equal(result.performance.tier, 'P2')
+      checkUnits(result,['graphics','surroundings'])
+      for (const journey of ['scene','surroundings']) includes(result,journey)
+    }
+  }
+})

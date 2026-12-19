@@ -373,7 +373,7 @@ export function hands() {
     pitchAxis = new Vector3(1, 0, 0)
   const group = new Group(),
     body = new Group()
-  group.add(body, line.effects)
+  group.add(body, line.effects, line.drops)
   body.add(left.root, right.root)
   const board = new Parts()
   board.add(new CylinderGeometry(.132,.121,.016,24),'#ba7948',0,-.008,0,1,1,1)

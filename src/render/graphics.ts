@@ -46,6 +46,7 @@ export class Reflection {
   private readonly clipForeground: boolean
   private readonly low: boolean
   private distant = false
+  readonly worldToMirror = new Matrix4()
   readonly camera = new PerspectiveCamera()
   readonly target: WebGLRenderTarget
   dirty = true
@@ -106,6 +107,8 @@ export class Reflection {
       gl.setRenderTarget(this.target)
       warm?.()
       gl.render(scene, mirror)
+      // Project using the last completed pass, even during sub-threshold rod motion.
+      this.worldToMirror.multiplyMatrices(mirror.projectionMatrix, mirror.matrixWorldInverse)
       this.dirty = false
     } finally {
       exclude.forEach((object, i) => { object.visible = visible[i]! })

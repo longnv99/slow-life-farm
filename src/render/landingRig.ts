@@ -190,11 +190,9 @@ export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tack
       creel.position.set(-x - .06, -.045 - .45 * (1 - offer + ease((departing - .76) / .36)), -.42)
     }
     mesh.visible = drop < 1
+    if (lift < 1) line.landing(origin,elapsed,steady,false)
     if (!mesh.visible) {
-      if (!keep) {
-        line.ripple.set(water.x, water.z, departing - .74, 1)
-        line.wake.set(water.x, water.z, 0, 1.5)
-      }
+      if (!keep) line.landing(water,departing-.74,steady,true)
       return
     }
     const onWater = 1 - lift + (keep ? 0 : drop)
