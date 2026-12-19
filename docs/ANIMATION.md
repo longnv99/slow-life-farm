@@ -1,5 +1,12 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+## 09.3A · 20/12/2026 · [Hồ sơ VA-03A](evidence/09.3A/README.md)
+
+- D103 chọn thay chung. [Tay](../src/render/hands.ts) dùng mét, +Y dọc cán, +Z về cổ tay. Mỗi ngón trộn độc lập giữa năm mẫu gập FK và các dáng nắm. Giải tam giác vai–khuỷu–cổ tay 305/270 mm sau khi đã chọn tư thế. Giữ thu đồng dạng mô hình góc nhìn gần chướng ngại cho dụng cụ. Không thay camera, va chạm, lựa chọn đích hoặc điều khiển.
+- [Tiếp xúc trong nhà](../src/render/handContact.ts) bám mặt chuyển động của vật, khóa phía tiếp cận, mở ngón khi vượt tầm và thu tay. [Chăm đàn](../src/render/careRig.ts) giữ socket đích trên con vật đang chuyển động. Trong tầm, tâm bàn tay đến socket. Ngoài tầm, giới hạn bàn tay hiển thị ở khoảng 0,61 m tính từ vai rồi lệch nhẹ sang bên. Dùng vị trí bàn tay thực cho vật đang cầm. Quy tắc này thay cách kéo dài tay áo của PB-05A.
+- [Vườn](../src/render/gardenRig.ts) rải từ điểm ở ngón, đỡ dưới bình theo trục quai và dùng điểm quả theo loại cây. [Cần](../src/render/fishingRig.ts) thêm điểm đỡ sau tay chính 193 mm. Nhả khi ném, tiếp cận núm từ dưới trong 380 ms khi cá cắn. Guồng chỉ quay khi đã khép tay và đang thu dây. Dùng thời gian active, giữ mốc gameplay và âm thanh dưới đây. Quay ảnh tách khỏi đo hiệu năng.
+
+
 Tại [09.0](../phases/09.0-audit.md) đánh giá tay, điểm nắm và hai tay trên mẫu gần. Theo [09.3A](../phases/09.3A-hands.md), chỉ thay model/rig chung khi cần. Nếu phân bổ chỉnh cục bộ, lưu dấu kiểm cửa, cần, vườn và chăm đàn theo từng bước. 09.9 tổng hợp VA-03A ở cả hai nhánh. Không đổi mốc chạm, luật, đích hoặc giao dịch theo clip hay chất lượng.
 
 ### Trang trí 07D · 17/12/2026

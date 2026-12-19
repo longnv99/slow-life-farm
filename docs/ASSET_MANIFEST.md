@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 09.3A · Tay góc nhìn thứ nhất · 20/12/2026
+
+- [Bộ tạo hình](../src/render/handModel.ts) dựng bằng Three.js. Mã và mẫu do dự án tạo, giữ áo xanh và dụng cụ gốc, không nhập mô hình, ảnh, âm thanh hoặc dữ liệu chuyển động bên ngoài. Không cần Blender, GLB, tệp nhị phân hay thư viện mới. [Cổ túi](../src/render/implements.ts) theo bán kính cầm 17 mm.
+- Hai tay dùng chung các tư thế mẫu, vật liệu da, lưới áo và vật liệu vải. Mỗi bên có lưới bàn tay động riêng. Một vân dệt RGBA8 64 × 64 sinh tại chỗ, 21.844 byte kể cả mip. Mỗi bên 3.360 + 1.728 + 864 đỉnh, 6.352 + 3.360 + 1.632 tam giác, ba mesh. Không thêm lượt vẽ cho móng, chỉ may, điểm đỡ hoặc ngón. Không tách tài sản theo preset.
+- [Bằng chứng](evidence/09.3A/README.md) nằm ngoài dist. So chi phí theo bản dựng. Chưa duyệt mỹ thuật 09.3A.
+
 ## 09.3 · Cửa kho v1 · 18/12/2026
 
 D100 · storePine và storeDoor do dự án tự tạo, được sửa và phân phối cùng game, không cần ghi công bên ngoài. Atlas WebP 1024² sinh ngoại tuyến với seed 31967, ánh xạ sRGB. Hai dãy mười ván và ba dải nẹp dọc thớ, dùng chung cho màu và độ nổi. Hình học theo mét, trục Y tại hai mép bản lề, mặt ngoài −Z, không đổi ID hoặc proxy. Một mức chi tiết chung Low/Medium/High. Chủ dự án đã duyệt mỹ thuật mẫu Lake-DuVTciRl theo [D101](DECISIONS.md).

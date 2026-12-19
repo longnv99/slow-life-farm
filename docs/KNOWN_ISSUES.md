@@ -1,5 +1,11 @@
 # Known issues
 
+## 09.3A · [Bàn tay và dụng cụ](evidence/09.3A/README.md) · 20/12/2026
+
+- **VA03A-01 · OPEN** · H01–H14, A01–05, F01–10, C01–13. Gần vật, tay giải theo mốc 3D. Khi vượt tầm, cử chỉ ngắn có khoảng hở chủ ý, dễ thấy ở gà thấp hoặc bàn trà xa. Cần xem thêm nhiều góc xiên, các loài và trường hợp chuyển động bị ngắt. Chưa xác minh hết xuyên mesh giữa hai khung hình. Xem [review](evidence/09.3A/review.html).
+- **VA03A-02 · OPEN** · P2 Medium trên Iris Xe ghi số khung trên 100 ms ở nhà 338 → 358, vườn 79 → 30, bến 97 → 111. Cả ba dưới mục tiêu 45 FPS. Giữ PA02-01 FAIL và mọi issue trước cho 11. Xem [chi phí](evidence/09.3A/COST.md). Chưa đóng VA-03A hoặc cấp quyền cho 09.4.
+- **VA03A-03 · OPEN · D FAIL** · [22/106 ca Chromium trượt](evidence/09.3A/TESTS.md) gồm 17 lượt đi bộ vượt 12 s, trang trí quá 60 s, thiếu phản hồi công tắc, Ô đất 06, Vuốt ve lại và trời đêm chưa đạt 1. Bản gốc cũng gặp lỗi đi bộ và trời đêm. Kiểm hẹp ứng viên tái hiện Ô đất 06, chăm gà qua mốc vuốt rồi trượt ở nước. Chưa loại trừ hồi quy. Cần ghi điểm dừng, hướng ngắm, tick và HUD cùng tình huống trên hai build. Giữ timeout và assertion hiện hành. Xem [đối chứng](evidence/09.3A/README.md).
+
 ## 09.3 · [Nhân rộng](evidence/09.3/README.md) · 18/12/2026 · Lake-2oFcpU3W
 
 - **VA03-03 · OPEN** · [P2 cabin](evidence/09.3/cost.json) cùng máy Iris Xe Medium, ba lượt 60 s so 726f8d1. Cả hai 30,03 FPS trung vị, dưới 45. Draw đỉnh 80 → 83. Trung vị số khung trên 50 ms 28 → 35. Không lặp khung trên 100 ms ở bản mới. CLI ghép khác thư mục UNVERIFIED, kiểm thủ công bằng assess có cảnh báo. Trong kho và kính thêm khoảng 50 nghìn tam giác chính, 52.168 tam giác bóng so D101. 11.0/11.2 tách chi phí ván, bóng và áp lực RAM ở cùng điều kiện. Giữ VA03-01.

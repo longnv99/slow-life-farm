@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Life · Bàn tay và dụng cụ · 09.3A</title>
+<style>
+:root{color-scheme:light;--ink:#183b33;--faint:#586b60;--rule:#c8cebc;--clay:#973f27;--paper:#f6f3e8;--sky:#d7e5d9}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:16px/1.57 system-ui,sans-serif}body{max-width:1120px;padding:0 clamp(16px,4vw,52px) 48px;margin:auto}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font:500 2.15rem/1.18 Georgia,'Times New Roman',serif;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.85rem);margin:.45em 0 .22em}
+p{color:var(--faint);max-width:78ch}strong{color:var(--ink)}
+header,nav,footer,.toolbar,.lead{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--rule);font-size:.86rem}
+header strong,.eyebrow{letter-spacing:.12em;font-weight:750;font-size:.76rem;text-transform:uppercase}
+header strong{display:flex;gap:10px;align-items:center}
+svg{width:30px;height:24px}a{color:var(--ink);text-underline-offset:4px}nav a{text-decoration:none}a:hover{color:var(--clay);text-decoration:underline}
+section{margin-top:48px;padding-top:24px;border-top:1px solid var(--rule)}
+.eyebrow{color:var(--clay)}.lead{align-items:flex-end;margin-top:10px}
+button{font:inherit;background:transparent;color:var(--ink);padding:8px 17px;border:none;border-radius:24px;cursor:pointer}
+button:hover{background:var(--sky)}[aria-pressed=true],[aria-pressed=true]:hover{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #bd6032;outline-offset:4px}
+#scenes{display:flex;flex-wrap:wrap;gap:5px;margin:22px 0 12px}
+#stage{position:relative;aspect-ratio:1366/768;background:#263b32;overflow:hidden;--split:50%;isolation:isolate;border-radius:10px}
+#stage img,#drag{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+#new{clip-path:inset(0 0 0 var(--split))}#guide{background:#fff5da;width:2px;position:absolute;left:var(--split);top:0;bottom:0;box-shadow:0 0 2px #35291f}
+#guide:after{content:"‹  ›";display:grid;place-items:center;position:absolute;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);background:var(--paper);border-radius:100%;font:700 24px/1 Georgia;color:var(--ink);box-shadow:0 0 10px #181e1580}
+#drag{opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+#stage:focus-within{outline:3px solid #bd6032;outline-offset:3px}
+.badge{position:absolute;top:14px;background:#142620dc;color:white;font-size:.83rem;border-radius:6px;padding:4px 10px;pointer-events:none}
+#before{left:14px}#after{right:14px}
+.toolbar{padding:13px 0;gap:10px;font-size:.9rem}.toolbar button{padding:5px 12px}.toolbar div{border:1px solid var(--rule);border-radius:24px;padding:2px}
+#caption{max-width:69ch}.hint{font-size:.88rem}h2{margin:6px 0 10px}.clips{display:grid;grid-template-columns:1fr 1fr;gap:32px 22px;margin-top:24px}
+video{width:100%;display:block;aspect-ratio:16/9;background:#20382f;border-radius:8px}
+h3{font-size:1.56rem;margin:13px 0 6px}.clips p{font-size:.92rem}
+.watch{display:flex;align-items:center;justify-content:space-between;gap:18px}.watch button{font-variant-numeric:tabular-nums;border:1px solid var(--rule);font-size:.81rem;padding:3px 11px;white-space:nowrap}
+#angling{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) 1fr;align-items:center;gap:22px}
+#angling p+p{margin-top:14px}footer{border-top:1px solid var(--rule);padding-top:22px;margin-top:36px;font-size:.85rem}
+.note{padding:18px 20px;border-left:4px solid var(--clay);background:#ebe9da;margin-top:22px}
+@media(max-width:730px){header{gap:7px}nav{gap:18px}section{margin-top:30px}#scenes{display:grid;grid-template-columns:1fr 1fr;gap:2px}button{font-size:.9rem;padding:8px 3px}.clips,#angling{display:block}.clips article{margin-bottom:28px}.badge{font-size:.72rem;padding:3px 6px}#before{left:7px}#after{right:7px}.badge{top:7px}.toolbar{font-size:.83rem}.toolbar button{padding:6px 10px}h3{font-size:1.38rem}}
+</style>
+<header><strong><svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"><path d="M2 20 12 6l8 12 7-10 11 12M2 24q5-3 10 0t10 0 10 0l5 0M9 30h21"/><circle cx="21" cy="5" r="3.4" stroke="#973f27"/></svg>Slow Life · 09.3A</strong><nav><a href="#compare">So sánh</a><a href="#motion">Chuyển động</a><a href="README.md">Hồ sơ QA</a></nav></header>
+<main>
+<div id="compare">
+<h1>Bàn tay và dụng cụ</h1>
+<p>Kéo vạch giữa ảnh để xem thay đổi ở cùng góc máy và thời điểm. Chọn một cảnh để kiểm tra cách các ngón tay tiếp xúc với vật.</p>
+<div id="scenes" role="group" aria-label="Chọn cảnh">
+<button aria-pressed="true">Cửa nhà</button><button aria-pressed="false">Cửa kho</button><button aria-pressed="false">Bình tưới</button><button aria-pressed="false">Guồng câu</button>
+</div>
+<figure>
+<div id="stage"><img id="old" src="house-before.webp" alt="Cửa nhà trước khi sửa"><img id="new" src="house-after.webp" alt="Cửa nhà sau khi sửa">
+<span id="guide" aria-hidden="true"></span>
+<span class="badge" id="before">Trước · 79e6c81</span><span class="badge" id="after">Sau · 09.3A</span>
+<input id="drag" aria-label="Tỷ lệ ảnh trước khi sửa" type="range" min="0" max="100" value="50"></div>
+<div class="toolbar"><div><button data-split="100">Trước</button><button data-split="50">Đặt cạnh nhau</button><button data-split="0">Sau</button></div>
+<nav><a id="linkOld" href="house-before.webp">Ảnh gốc</a><a id="linkNew" href="house-after.webp">Ảnh mới</a></nav></div>
+<figcaption aria-live="polite"><strong id="title"></strong> <span id="caption"></span></figcaption>
+</figure></div>
+<section id="motion"><div class="eyebrow">Chuyển động trong game</div>
+<h2>Từ lúc đưa tay đến khi buông</h2>
+<p class="hint">Bản production · Medium · FOV 70° · Giảm rung · 20 khung hình/giây. Các clip ghép từ khung hình trong game, không có âm thanh. Đã cắt thời gian đi lại và chờ. Bấm nút tốc độ để xem chậm.</p>
+<div class="clips">
+<article id="angling"><video controls playsinline preload="metadata" poster="fish-after.webp" src="fish.webm" aria-label="Ném, thu dây và thả cá"></video><div>
+<h3>Câu cá bằng hai tay</h3><p>Quan sát tay trái đỡ đuôi cần khi lấy đà, buông lúc vung và nắm núm quay khi cá cắn. Lúc ngừng thu dây, guồng dừng theo tay.</p>
+<p>Phần cuối chuyển tới lúc đưa cá lên. Đối chiếu bàn tay đỡ thân cá và lúc thả về hồ.</p></div></article>
+<article><video controls playsinline preload="metadata" poster="store-after.webp" src="doors.webm" aria-label="Cửa nhà và kho"></video><h3>Mở cửa</h3><p>Núm tròn ở nhà, tay kéo đứng ở kho và một lượt đứng xa. Khi cánh cửa đi quá tầm, các ngón mở và tay rút lại.</p></article>
+<article><video controls playsinline preload="metadata" poster="garden-after.webp" src="garden.webm" aria-label="Cuốc, gieo, tưới, hái"></video><h3>Chăm luống rau</h3><p>Nhìn hướng lưỡi cuốc, hạt rời tay, dòng nước ở đầu vòi và quả dâu trong giỏ sau khi hái.</p></article>
+<article><video controls playsinline preload="metadata" src="tea.webm#t=0.4" aria-label="Pha và nâng cốc trà"></video><h3>Pha trà</h3><p>Ở xa ấm, tay chỉ ra hiệu. Khi cốc đến gần, tay phải ôm quai, tay trái đỡ dưới đáy.</p></article>
+<article><video controls playsinline preload="metadata" src="care.webm#t=0.35" aria-label="Vuốt gà và rải thóc"></video><h3>Chăm đàn gà</h3><p>Gà đứng ngoài tầm với. Tay đưa theo hướng đầu gà rồi hạ xuống. Đoạn sau cho thấy cách lòng bàn tay nghiêng khi rải thóc.</p></article>
+</div></section>
+<div class="note"><strong>VA-03A · PARTIAL</strong><p>Chờ duyệt mỹ thuật. Clip phát theo thời gian mô phỏng. Trên Iris Xe ở mức Medium, FPS trung vị là 6 trong nhà và khoảng 12 ở vườn và bến. Có <a href="TESTS.md">22/106 ca Chromium chưa đạt</a>. Xem <a href="COST.md">số đo trước và sau</a>.</p></div></main>
+<footer><span>Lakeside Farm Retreat · 20/12/2026</span><nav><a href="README.md">Báo cáo</a><a href="capture.json">Dữ liệu khung hình</a><a href="#compare">Lên đầu trang ↑</a></nav></footer>
+<script>
+const el=id=>document.getElementById(id)
+const scenes=[
+ ['house','Núm tròn · 136','Ngón cái ở dưới núm, các ngón phía trên khép theo mặt cong.'],
+ ['store','Tay kéo · 747','Xem khoảng hở giữa tay, thanh kéo đứng và mặt gỗ khi cửa bắt đầu xoay.'],
+ ['garden','Bình tưới · 758','Cổ tay phải nghiêng theo quai. Lòng bàn tay trái đỡ đáy bình.'],
+ ['fish','Thu dây · 2079','Tay trái theo trục núm quay. Ngón cái phải tựa dọc cán. Phao vẫn nằm trong tầm nhìn.']
+]
+const drag=el('drag')
+function slide(p){
+ drag.value=p
+ el('stage').style.setProperty('--split',p+'%')
+ el('before').hidden=p<25
+ el('after').hidden=p>75
+ drag.setAttribute('aria-valuetext',p+'% trước, '+(100-p)+'% sau')
+}
+const tabs=Array.from(document.querySelectorAll('#scenes button'))
+function choose(i){
+ const [id,title,text]=scenes[i]
+ tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',i===j))
+ el('title').textContent=title.replace(' · ',' · Tick ')+' · '
+ el('caption').textContent=text
+ el('old').src=el('linkOld').href=id+'-before.webp'
+ el('new').src=el('linkNew').href=id+'-after.webp'
+ el('old').alt=tabs[i].textContent+' trước khi sửa'
+ el('new').alt=tabs[i].textContent+' sau khi sửa'
+ slide(50)
+}
+drag.addEventListener('input',()=>slide(drag.valueAsNumber))
+tabs.forEach((tab,i)=>tab.onclick=()=>choose(i))
+document.querySelectorAll('[data-split]').forEach(btn=>btn.onclick=()=>slide(Number(btn.dataset.split)))
+const videos=Array.from(document.querySelectorAll('video'))
+for(const video of videos){
+ const title=video.parentElement.querySelector('h3'),bar=document.createElement('div'),button=document.createElement('button')
+ bar.className='watch'
+ title.replaceWith(bar)
+ bar.append(title,button)
+ button.textContent='1×'
+ button.title='Đổi tốc độ phát'
+ button.setAttribute('aria-label','Đổi tốc độ phát '+title.textContent)
+ button.onclick=()=>{video.playbackRate=video.playbackRate===1 ? .5 : video.playbackRate===.5 ? .25 : 1;button.textContent=video.playbackRate+'×'}
+ video.onplay=()=>videos.forEach(other=>{if(other!==video)other.pause()})
+}
+choose(0)
+</script>
+</html>

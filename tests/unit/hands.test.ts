@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three'
+import { Group, Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three'
 import { homePose } from '../../src/core/preview'
 import { crops, varieties } from '../../src/farm/config'
 import { harvestBasket } from '../../src/render/harvestBasket'
@@ -619,4 +619,214 @@ describe('PA-04 P01–08', () => {
     })
     expect(far).toBeLessThan(1.9)
   })
+})
+
+describe('VA-03A • contact and continuity', () => {
+  it.each(['door', 'store-door1', 'store-door-1', 'window'])(
+    'tracks %s on its moving 3D frame before releasing', id => {
+      const { rig, frame, session, pose } = scene(0)
+      const fixtures = session.fixtures
+      const panel = fixtures.panels.find(p => p.body.id === id)!
+      const b = panel.body
+      const x = id === 'door' ? .68 : id === 'window' ? -.67 : id.endsWith('-1') ? .79 : -.79
+      const z = id === 'door' ? -.104 : -.099
+      const y = id === 'window' ? 1.65 : 1.17
+      Object.assign(pose, { x: b.x + x + .17, z: b.z - .422, yaw: Math.PI, pitch: -.76 })
+      for (let i = 0; i < 20; i++) frame()
+      expect(fixtures.use(b, pose, [], 1)).toBe('')
+      const point = new Vector3(), target = new Vector3()
+      const pad = new Vector3()
+      const radius = id === 'door' ? .044 : id === 'window' ? .017 : .013
+      const previous = rig.right.socket.getWorldPosition(new Vector3())
+      let jump = 0
+      for (let i = 1; i <= 90; i++) {
+        session.time = i / 90
+        fixtures.step(1 / 90, session.time, pose, [], false)
+        frame(1 / 90)
+        const a = b.yaw ?? 0
+        target.set(b.x + x*Math.cos(a) + z*Math.sin(a), land.level + y, b.z - x*Math.sin(a) + z*Math.cos(a))
+        rig.right.socket.getWorldPosition(point)
+        jump = Math.max(jump, previous.distanceTo(point))
+        previous.copy(point)
+        if (i === 9 || i === 10) {
+          expect(point.distanceTo(target)).toBeLessThan(.001)
+          expect(rig.right.curls[1]).toBeGreaterThan(.74)
+        }
+        if (point.distanceTo(target) < .14) {
+          // Test the actual moving pads, not just the socket centre.
+          const hand = rig.right.hand
+          const p = hand.geometry.attributes.position!
+          let nearest = Infinity
+          for (let k = 0; k < p.count; k++) {
+            pad.fromBufferAttribute(p, k).applyMatrix4(hand.matrixWorld).sub(target)
+            const localZ = pad.x * Math.sin(a) + pad.z * Math.cos(a)
+            const localX = pad.x * Math.cos(a) - pad.z * Math.sin(a)
+            const d = id === 'door' ? Math.hypot(localX, pad.y, localZ * .044 / .032) :
+              Math.hypot(localX, localZ)
+            nearest = Math.min(nearest, d)
+          }
+          expect(nearest).toBeGreaterThanOrEqual(radius)
+          if (i === 9 || i === 10) expect(nearest - radius).toBeLessThan(.002)
+        }
+        expect(rig.right.elbow.distanceTo(rig.right.arm.position)).toBeCloseTo(.27, 5)
+        expect(rig.right.elbow.distanceTo(rig.right.shoulder)).toBeCloseTo(.305, 5)
+      }
+      expect(jump).toBeLessThan(.14)
+      expect(point.distanceTo(target)).toBeGreaterThan(.25)
+      expect(rig.right.curls[1]).toBeLessThan(.2)
+    },
+  )
+
+  it('does not grab air beyond reach or resume a cancelled gesture', () => {
+    const { rig, frame, session, pose } = scene(0)
+    pose.yaw = Math.PI
+    const { fixtures } = session
+    fixtures.use(fixtures.door.body, pose, [], 1)
+    session.time = .18
+    for (let i = 0; i < 12; i++) frame()
+    const { right } = rig
+    expect(right.socket.position.distanceTo(right.shoulder)).toBeLessThan(.58)
+    expect(Math.max(...right.curls)).toBeLessThan(.25)
+    const held = right.socket.position.clone()
+    for (let i = 0; i < 20; i++) frame(0)
+    expect(right.socket.position.distanceTo(held)).toBeLessThan(.00001)
+    delete fixtures.gesture
+    frame()
+    expect(right.socket.position.distanceTo(held)).toBeLessThan(.035)
+    for (let i = 0; i < 40; i++) frame()
+    expect(right.socket.position.y).toBeLessThan(-.58)
+  })
+
+  it('bounds shoulder and forearm lengths through rapid swaps at the pitch limits', () => {
+    const { rig, pose, frame } = scene(0, 90)
+    for (let i = 0; i < 200; i++) {
+      pose.pitch = Math.sin(i / 21) * player.pitchLimit
+      pose.yaw += .043
+      frame(1/60, false, Math.floor(i/17) % 6)
+      expect(rig.tools.filter(t => t.visible).length).toBeLessThanOrEqual(1)
+      for (const limb of [rig.left, rig.right]) {
+        expect(limb.elbow.distanceTo(limb.arm.position)).toBeCloseTo(.27, 5)
+        expect(limb.elbow.distanceTo(limb.shoulder)).toBeCloseTo(.305, 5)
+        expect(limb.curls.every(c => c >= 0 && c <= 1)).toBe(true)
+      }
+    }
+  })
+})
+
+it('VA-03A • an out-of-reach serving stays open, then cups both palms at the sip', () => {
+  const { rig, camera, pose, session } = scene(0)
+  const cup = new Group(), anchor = new Group()
+  cup.add(anchor)
+  anchor.position.set(.112,.071,0)
+  function serve(distance: number) {
+    cup.position.copy(camera.position)
+    cup.position.y -= .22
+    cup.position.z -= distance
+    rig.update(camera,pose,session,0,1/60,0,false,0,false,undefined,undefined,undefined,
+      { anchor, weight: 1, radius: .008, cup })
+  }
+  serve(1.7)
+  expect(Math.max(...rig.right.curls)).toBeLessThan(.32)
+  serve(.35)
+  const p = new Vector3(), q = new Vector3()
+  expect(rig.right.socket.getWorldPosition(p).distanceTo(anchor.getWorldPosition(q))).toBeLessThan(.00001)
+  expect(rig.left.socket.getWorldPosition(p).distanceTo(cup.position)).toBeLessThan(.05)
+  expect(rig.right.curls[0]).toBeGreaterThan(.86)
+})
+
+it('VA-03A • same farm snapshot and contact ticks with hands enabled or omitted', () => {
+  function replay(render: boolean) {
+    const { session, frame, pose } = scene(0)
+    session.status = 'ready'
+    Object.assign(pose, { x: 11.09, z: -3.49, pitch: -.83, yaw: -Math.PI })
+    for (const [i, action] of (['till','sow','water','pick'] as const).entries()) {
+      if (action === 'pick') session.farm.plots['plot-2']!.growthMinutes = 20
+      session.perform('plot-2', action, 'lettuce')
+      expect(session.effect?.action).toBe(action)
+      for (let j = 0; j < 70; j++) {
+        session.step(1/60, false, 'normal', pose)
+        if (render) frame(1/60, i === 2, i + 1)
+      }
+    }
+    return { farm: session.farm, events: session.contacts.snapshot(), time: session.time }
+  }
+  expect(replay(true)).toEqual(replay(false))
+})
+
+it('VA-03A • fingers open from the pouch and the support palm follows the tilted base', () => {
+  const { session, frame, rig, pose } = scene(2)
+  Object.assign(pose, { x: 11.09, z: -3.49, pitch: -.83, yaw: -Math.PI })
+  session.effect = { id:'plot-2', crop:'lettuce', phase:'tilled', action:'sow', start:0 }
+  const point = new Vector3()
+  session.time = .15
+  frame()
+  const curls = rig.left.curls.slice()
+  expect(curls[0]).toBeGreaterThan(curls[3]!)
+  expect(rig.gardening.release.distanceTo(rig.left.socket.localToWorld(point.set(.01,0,-.046)))).toBeLessThan(.00001)
+  session.time = .42
+  frame()
+  expect(rig.left.curls[0]).toBeLessThan(curls[0]! / 2)
+  rig.motion.reset(3)
+  session.effect = { ...session.effect, start: .5, action: 'water' }
+  for(let i=0;i<35;i++) {
+    session.time = .5 + i / 60
+    frame(1/60, false, 3)
+    if (i > 15) {
+      rig.gardening.support.getWorldPosition(point)
+      expect(rig.left.socket.getWorldPosition(new Vector3()).distanceTo(point)).toBeLessThan(.001)
+    }
+  }
+})
+
+it('VA-03A • no free crank rotation during a fast hook, hold, pause or release', () => {
+  const { session, pose, frame, rig } = scene(5)
+  pose.z = -18.5
+  const line = session.fishing
+  line.origin = { ...pose }
+  line.phase = 'Reeling'
+  line.winding = true
+  line.distance = line.cast = 12
+  line.tension = 51
+  const knob = new Vector3(), palm = new Vector3()
+  for (let i = 1; i <= 70; i++) {
+    line.elapsed = i / 60
+    frame(1/60, true)
+    if (rig.motion.rod.contact < 1) expect(rig.fishing.crank.rotation.x).toBe(0)
+    if (rig.fishing.crank.rotation.x > 0) {
+      expect(rig.left.hand.getWorldPosition(palm).distanceTo(rig.fishing.knob.getWorldPosition(knob))).toBeLessThan(.00001)
+      expect(Math.min(...rig.left.curls)).toBeGreaterThan(.94)
+    }
+  }
+  const angle = rig.motion.rod.turn
+  expect(angle).toBeGreaterThan(1)
+  for (let i = 0; i < 6; i++) frame(0, true)
+  expect(rig.motion.rod.turn).toBe(angle)
+  line.interrupt()
+  frame()
+  expect(rig.motion.rod.turn).toBe(angle)
+  line.cancel()
+  for (let i = 0; i < 35; i++) frame()
+  expect(rig.motion.rod.contact).toBe(0)
+})
+
+it.each([3,25])('VA-03A • the second palm takes the butt, then releases before waiting at %i m', distance => {
+  const {session,pose,rig,frame} = scene(5)
+  const line = session.fishing
+  pose.z = -18.5
+  line.origin = {...pose}
+  line.cast = line.distance = distance
+  line.phase = 'Charging'
+  const contact = new Vector3(), palm = new Vector3()
+  const separation = () => rig.left.hand.getWorldPosition(palm).distanceTo(rig.butt.getWorldPosition(contact))
+  for (let i=0; i<30; i++) frame()
+  expect(separation()).toBeLessThan(.00001)
+  expect(clearance(rig.left.hand)).toBeGreaterThanOrEqual(.017)
+  line.phase = 'Casting'
+  for (let i=0; i<30; i++) {
+    line.elapsed = i / 60
+    frame()
+    if (i < 5) expect(separation()).toBeLessThan(.00001)
+  }
+  expect(separation()).toBeGreaterThan(.2)
+  expect(rig.fishing.crank.rotation.x).toBe(0)
 })

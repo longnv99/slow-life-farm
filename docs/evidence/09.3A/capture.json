@@ -1,0 +1,613 @@
+{
+  "baseline": {
+    "commit": "79e6c81b4aad1785c07bb59f951ff984ef1ede92",
+    "build": {
+      "index.html": [
+        550,
+        "c5eca4de6d79cd7020413191f4fcb891861d760e489b6c5a0624da5344745fba"
+      ],
+      "lake.svg": [
+        318,
+        "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+      ],
+      "assets/highlandPine-nDhTnBy7.webp": [
+        123158,
+        "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e"
+      ],
+      "assets/index-aJBgp4Au.js": [
+        388599,
+        "0a413e9fff1d4d2cf8557afbc69ceab6f1cdf8e709f612fb25380f85b963a52b"
+      ],
+      "assets/index-DNdEDyKz.css": [
+        23915,
+        "50c4fac0c0eaf95d21a19a81a90f00c13a1a707a9c7e007dd19ffdcda9c42457"
+      ],
+      "assets/Lake-2oFcpU3W.js": [
+        1141107,
+        "9be3a929c42cb85ee89ee6d438797bcacd09866ff317564c003ef6c412638fd5"
+      ],
+      "assets/storePine-D3Ses7la.webp": [
+        289740,
+        "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+      ]
+    },
+    "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+    "args": [
+      "--enable-gpu",
+      "--enable-unsafe-swiftshader"
+    ],
+    "chromium": "160.0.8195.19"
+  },
+  "candidate": {
+    "commit": "79e6c81b4aad1785c07bb59f951ff984ef1ede92",
+    "build": {
+      "index.html": [
+        550,
+        "8dcb308bf4e4dd8dd82b32b6f675e279071ea472a267979a19a1d026a90eff20"
+      ],
+      "lake.svg": [
+        318,
+        "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+      ],
+      "assets/highlandPine-nDhTnBy7.webp": [
+        123158,
+        "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e"
+      ],
+      "assets/index-BxTUGBkC.js": [
+        388599,
+        "2e0324f5faf86b3559ceb3a4f7b5e50c4e8a213e9468b29c6dc3df98ca64bb04"
+      ],
+      "assets/index-DNdEDyKz.css": [
+        23915,
+        "50c4fac0c0eaf95d21a19a81a90f00c13a1a707a9c7e007dd19ffdcda9c42457"
+      ],
+      "assets/Lake-ClehdcYQ.js": [
+        1147886,
+        "82487c070144d50afaec89ede7237fe4f1c3e88248a6e6cbd724a9c5ca086188"
+      ],
+      "assets/storePine-D3Ses7la.webp": [
+        289740,
+        "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+      ]
+    },
+    "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+    "args": [
+      "--enable-gpu",
+      "--enable-unsafe-swiftshader"
+    ],
+    "chromium": "160.0.8195.19"
+  },
+  "device": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "pairs": [
+    {
+      "area": "house",
+      "key": "open-5",
+      "before": {
+        "target": "house-before.webp",
+        "sha256": "a39824a0be5e908c6ee6af5632cd9e1a39002ae1a037b80ab22d1f689df47d4e",
+        "png": "3991d777541d5d2f2840f9da922df67fef00a31b0c948e47e288d9464edda6e0",
+        "draw": 44,
+        "tri": 636217,
+        "buffers": 367,
+        "bytes": 5402358,
+        "programs": 64,
+        "textures": 24
+      },
+      "after": {
+        "target": "house-after.webp",
+        "sha256": "f25a049ffaa5a1849f12d779d23929fc3e60c791bbf6bbce391456c4a17f4dcb",
+        "png": "ad8c4f9ec481aa8a8053c0e5b4ea9a7cc929bd118e4cea7bdc70a2db520a326e",
+        "draw": 46,
+        "tri": 645657,
+        "buffers": 369,
+        "bytes": 5483862,
+        "programs": 65,
+        "textures": 25
+      },
+      "eye": {
+        "x": 0.6625000017956967,
+        "y": 2.1300000275643622,
+        "z": 1.7225000083672255,
+        "yaw": -3.08754958247372,
+        "pitch": -0.9770853122323897,
+        "roll": -1.394018157026925e-9,
+        "fov": 69.99999907664099
+      },
+      "tick": 136,
+      "display": [
+        1366,
+        768,
+        1,
+        1366,
+        768,
+        false
+      ],
+      "view": [
+        -0.9985400438308716,
+        0.04477289319038391,
+        -0.03021918796002865,
+        0,
+        3.469446951953614e-18,
+        0.5594408512115479,
+        0.8288702368736267,
+        0,
+        0.05401676893234253,
+        0.8276601433753967,
+        -0.5586240887641907,
+        0,
+        0.5684888958930969,
+        -2.6469156742095947,
+        -0.7832434177398682,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0001904964447021,
+        -1,
+        0,
+        0,
+        -0.08000762015581131,
+        0
+      ],
+      "door": 0.18518518518518517,
+      "line": {
+        "phase": "Idle",
+        "distance": 0,
+        "elapsed": 0,
+        "cast": 3
+      },
+      "hud": false,
+      "target": "door",
+      "farm": "47dadaa6cc30069180fda84f46acc6e8c56441cd9ad5684ed7a8b14008959dc6"
+    },
+    {
+      "area": "store",
+      "key": "open-4",
+      "before": {
+        "target": "store-before.webp",
+        "sha256": "0897619ae49d30d54054fea186a5ea890c96d2b46da9d82c95a8249007e7d6c0",
+        "png": "f2b45629211d17d6c1b1f4be53d74464e3ab711b625aeccc919ee087a82e57a5",
+        "draw": 32,
+        "tri": 514181,
+        "buffers": 346,
+        "bytes": 5550990,
+        "programs": 63,
+        "textures": 25
+      },
+      "after": {
+        "target": "store-after.webp",
+        "sha256": "76baee708901c8dc55f3388b1ebe9a0084b35844306067310971fa0dbcbb6b3f",
+        "png": "69b8454bc5ba92e534c7e572876e6bfcdb0c115c377924bbffb651836b23b5de",
+        "draw": 34,
+        "tri": 523621,
+        "buffers": 348,
+        "bytes": 5632494,
+        "programs": 64,
+        "textures": 26
+      },
+      "eye": {
+        "x": -17.57833354023997,
+        "y": 2.129999863309541,
+        "z": 1.2366668136836518,
+        "yaw": 2.552721360342932,
+        "pitch": -0.8448108416701509,
+        "roll": 1.1662754688662564e-8,
+        "fov": 69.99999907664099
+      },
+      "tick": 747,
+      "display": [
+        1366,
+        768,
+        1,
+        1366,
+        768,
+        false
+      ],
+      "view": [
+        -0.8315681219100952,
+        -0.41537046432495117,
+        0.3687300682067871,
+        0,
+        5.551115123125783e-17,
+        0.6638727784156799,
+        0.7478455305099487,
+        0,
+        -0.5554227828979492,
+        0.6218845248222351,
+        -0.5520554184913635,
+        0,
+        -13.930708885192871,
+        -9.484633445739746,
+        5.571457862854004,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0001904964447021,
+        -1,
+        0,
+        0,
+        -0.08000762015581131,
+        0
+      ],
+      "door": 0,
+      "line": {
+        "phase": "Idle",
+        "distance": 0,
+        "elapsed": 0,
+        "cast": 3
+      },
+      "hud": false,
+      "target": "store-door1",
+      "farm": "c7615b0d001501d69569c729977e61fcc6023ae93d77e48993c7101eee69465c"
+    },
+    {
+      "area": "garden",
+      "key": "pour-11",
+      "before": {
+        "target": "garden-before.webp",
+        "sha256": "61b8a1e8682e403163c666a23d5af84b76d6b85f66829a3543b0ea6a78ecfff3",
+        "png": "656113182f9d5e3386dbebdf30eb3859b51eea10ea81864d847398a684f3706c",
+        "draw": 50,
+        "tri": 753589,
+        "buffers": 411,
+        "bytes": 7651698,
+        "programs": 63,
+        "textures": 25
+      },
+      "after": {
+        "target": "garden-after.webp",
+        "sha256": "aaaa0a90de745754f66f6958fe60a702391514c823d311a794fe979ded0db27b",
+        "png": "8ea22b14ebb123d3bdc5fa34fbe43c2d1529be49e65740f4d0fb34043748c024",
+        "draw": 50,
+        "tri": 756501,
+        "buffers": 413,
+        "bytes": 7733202,
+        "programs": 64,
+        "textures": 26
+      },
+      "eye": {
+        "x": 11.041666577439523,
+        "y": 2.130000133920721,
+        "z": -3.533333341985214,
+        "yaw": -3.110081555862004,
+        "pitch": -0.7774830691461982,
+        "roll": -1.9272370473465725e-9,
+        "fov": 69.99999907664099
+      },
+      "tick": 758,
+      "display": [
+        1366,
+        768,
+        1,
+        1366,
+        768,
+        false
+      ],
+      "view": [
+        -0.9995035529136658,
+        0.022100994363427162,
+        -0.022453658282756805,
+        0,
+        -6.938893903907228e-18,
+        0.7126814126968384,
+        0.7014878392219543,
+        0,
+        0.03150588274002075,
+        0.7011396288871765,
+        -0.7123275995254517,
+        0,
+        11.147505760192871,
+        0.7153167128562927,
+        -3.763134241104126,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0001904964447021,
+        -1,
+        0,
+        0,
+        -0.08000762015581131,
+        0
+      ],
+      "door": 0,
+      "line": {
+        "phase": "Idle",
+        "distance": 0,
+        "elapsed": 0,
+        "cast": 3
+      },
+      "hud": false,
+      "target": "plot-2",
+      "farm": "a892e41ab9d2638ffce55915c16a54cc1a3027f558784a18c4f6e8bc94bb00e7"
+    },
+    {
+      "area": "fish",
+      "key": "reel-15",
+      "before": {
+        "target": "fish-before.webp",
+        "sha256": "2ea34c9554cb9df7be62c81765918deb34ed79e34f625cd23fa2fddb4e5d7eda",
+        "png": "c67732e6ecc993bbf8051e3fa341ece8d9d5f232c93714be113c082a875b1f3f",
+        "draw": 72,
+        "tri": 461121,
+        "buffers": 512,
+        "bytes": 5695018,
+        "programs": 64,
+        "textures": 24
+      },
+      "after": {
+        "target": "fish-after.webp",
+        "sha256": "74df772b13301e2d8d219af93bc2d7a1bf335efc1fce0db6044f6742495f9140",
+        "png": "bb708d2821e068f83a338889a1f2d9b582491e53e5d26a77a490471141fcab79",
+        "draw": 72,
+        "tri": 464033,
+        "buffers": 514,
+        "bytes": 5776522,
+        "programs": 65,
+        "textures": 25
+      },
+      "eye": {
+        "x": 0,
+        "y": 2.130000210559421,
+        "z": -18.019999617961044,
+        "yaw": 0,
+        "pitch": -0.22692483525383816,
+        "roll": 0,
+        "fov": 69.99999907664099
+      },
+      "tick": 2079,
+      "display": [
+        1366,
+        768,
+        1,
+        1366,
+        768,
+        false
+      ],
+      "view": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.974362850189209,
+        0.22498226165771484,
+        0,
+        0,
+        -0.22498226165771484,
+        0.974362850189209,
+        0,
+        0,
+        -6.129573345184326,
+        17.078805923461914,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0001904964447021,
+        -1,
+        0,
+        0,
+        -0.08000762015581131,
+        0
+      ],
+      "door": 0,
+      "line": {
+        "phase": "Reeling",
+        "distance": 16.573047343900768,
+        "elapsed": 0.7833333333333341,
+        "cast": 17.422222222222242
+      },
+      "hud": false,
+      "target": "",
+      "farm": "1a056f572ad578d750e67f77bd08b4c5430ca15eb86ae6bfaace84dfb321d286"
+    }
+  ],
+  "clips": [
+    {
+      "path": "doors.webm",
+      "sha256": "d8d61aa1d15655149900d0a04ff4e26154ef737473ccdcdc76597293c065055d",
+      "frames": 71,
+      "seconds": 3.55,
+      "cuts": [
+        {
+          "area": "house",
+          "label": "open",
+          "start": 0,
+          "first": 121,
+          "last": 190,
+          "end": 1.2
+        },
+        {
+          "area": "store",
+          "label": "open",
+          "start": 1.2,
+          "first": 735,
+          "last": 804,
+          "end": 2.4
+        },
+        {
+          "area": "house",
+          "label": "wide",
+          "start": 2.4,
+          "first": 348,
+          "last": 414,
+          "end": 3.55
+        }
+      ]
+    },
+    {
+      "path": "garden.webm",
+      "sha256": "c844769b6d72f4835ebe685262ed65e27201412bb2f8fef4fea923ffc6eaf9f2",
+      "frames": 101,
+      "seconds": 5.05,
+      "cuts": [
+        {
+          "area": "garden",
+          "label": "hoe",
+          "start": 0,
+          "first": 503,
+          "last": 575,
+          "end": 1.25
+        },
+        {
+          "area": "garden",
+          "label": "sow",
+          "start": 1.25,
+          "first": 614,
+          "last": 686,
+          "end": 2.5
+        },
+        {
+          "area": "garden",
+          "label": "pour",
+          "start": 2.5,
+          "first": 725,
+          "last": 797,
+          "end": 3.75
+        },
+        {
+          "area": "garden",
+          "label": "pick",
+          "start": 3.75,
+          "first": 1006,
+          "last": 1081,
+          "end": 5.05
+        }
+      ]
+    },
+    {
+      "path": "care.webm",
+      "sha256": "b6a74f01713b698f1d5d2e71ed367e1120807ae21dc16378c56b6a5547482308",
+      "frames": 52,
+      "seconds": 2.6,
+      "cuts": [
+        {
+          "area": "care",
+          "label": "pet",
+          "start": 0,
+          "first": 1568,
+          "last": 1649,
+          "end": 1.4
+        },
+        {
+          "area": "care",
+          "label": "feed",
+          "start": 1.4,
+          "first": 1682,
+          "last": 1751,
+          "end": 2.6
+        }
+      ]
+    },
+    {
+      "path": "tea.webm",
+      "sha256": "8cbdf4f4b70839b81d21abdc42e16d7a21866e4cd2dcdf278a78f31f8a29edd1",
+      "frames": 103,
+      "seconds": 5.15,
+      "cuts": [
+        {
+          "area": "tea",
+          "label": "cup",
+          "start": 0,
+          "first": 295,
+          "last": 601,
+          "end": 5.15
+        }
+      ]
+    },
+    {
+      "path": "fish.webm",
+      "sha256": "41a340b498a7389c7d06b877a16625ccd1460acfe42c7345acb62d37af6a0c29",
+      "frames": 150,
+      "seconds": 7.5,
+      "cuts": [
+        {
+          "area": "fish",
+          "label": "wind",
+          "start": 0,
+          "first": 483,
+          "last": 540,
+          "end": 1
+        },
+        {
+          "area": "fish",
+          "label": "cast",
+          "start": 1,
+          "first": 543,
+          "last": 609,
+          "end": 2.15
+        },
+        {
+          "area": "fish",
+          "label": "bite",
+          "start": 2.15,
+          "first": 2001,
+          "last": 2031,
+          "end": 2.7
+        },
+        {
+          "area": "fish",
+          "label": "reel",
+          "start": 2.7,
+          "first": 2034,
+          "last": 2139,
+          "end": 4.5
+        },
+        {
+          "area": "fish",
+          "label": "land",
+          "start": 4.5,
+          "first": 4249,
+          "last": 4249,
+          "end": 5.95
+        },
+        {
+          "area": "fish",
+          "label": "letgo",
+          "start": 5.95,
+          "first": 4249,
+          "last": 4339,
+          "end": 7.5
+        }
+      ]
+    }
+  ]
+}

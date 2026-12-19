@@ -193,3 +193,27 @@ it.each(['nest-1','nest1','nest-duck','broom','pond','cow-food','duck-water'])(
     await session.flush()
     expect(g.intent).toMatchObject({state:'saved',revision:2})
   })
+
+it('VA-03A • the rendered petting palm meets a near head, with bounded reach at a distant head', async () => {
+  const {session,eye,input,a} = await scene('goat')
+  input.update(eye,'act',dt,false,false,false,false,a.id,1)
+  const rig = hands(), head = new Group(), hand = rig.right
+  const camera = new PerspectiveCamera(70,16/9,.04,120)
+  camera.position.set(eye.x,land.level+player.eye,eye.z)
+  session.time = .5
+  const palm = new Vector3(), goal = new Vector3()
+  for (const distance of [.43,1.52,.45]) {
+    head.position.copy(camera.position)
+    head.position.z -= distance
+    head.position.y -= .48
+    rig.update(camera,eye,session,0,dt,0,true,0,false,undefined,undefined,head)
+    hand.hand.getWorldPosition(palm)
+    hand.socket.getWorldPosition(goal)
+    expect(palm.distanceTo(rig.care.palm)).toBeLessThan(.00001)
+    if (distance < .5) expect(palm.distanceTo(goal)).toBeLessThan(.00001)
+    else expect(palm.distanceTo(goal)).toBeGreaterThan(.5)
+    expect(hand.root.worldToLocal(palm).distanceTo(hand.shoulder)).toBeLessThan(.7)
+    expect(hand.sleeve.scale.z).toBe(1)
+    expect(hand.arm.position.distanceTo(hand.elbow)).toBeCloseTo(.27,5)
+  }
+})

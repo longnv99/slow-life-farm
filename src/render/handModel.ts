@@ -1,42 +1,47 @@
-import { BufferAttribute, DynamicDrawUsage, Mesh, MeshStandardMaterial, Quaternion, Sphere, Vector3, type BufferGeometry } from 'three'
+import { BufferAttribute, DataTexture, DynamicDrawUsage, Float32BufferAttribute, LinearMipmapLinearFilter, RepeatWrapping, Mesh, MeshStandardMaterial, Quaternion, Sphere, Vector3, type BufferGeometry, type Object3D } from 'three'
 import { Loft } from './loft'
 
-const skin = '#d28e69',
-  joint = '#cc8262',
-  pad = '#e49878'
+const skin = '#c98b6b',
+  joint = '#c57d60',
+  pad = '#da9075'
+const clamp = (n: number) => Math.max(0, Math.min(1, n))
+const ease = (n: number) => clamp(n) ** 2 * (3 - 2 * clamp(n))
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
 // Wrist to metacarpal heads. The dorsal ridges fan towards the knuckles.
 // Each section is [depth, centre x/y, dorsal radius, half breadth].
 const palm = [
-  [139, 43, -8, 32, 35],
-  [119, 43, -8, 30, 33],
-  [104, 43, -8, 28, 32],
-  [92, 43, -8, 26, 31],
-  [83, 43, -8, 25, 30],
-  [75, 43, -8, 24, 30],
-  [69, 43, -8, 23, 30],
-  [62, 42, -7, 22, 31],
-  [57, 42, -6, 21, 32],
-  [53, 41, -5, 22, 33],
-  [46, 39, -4, 23, 36],
-  [37, 37, -3, 23, 39],
-  [27, 36, -2, 21, 41],
+  [134, 43, -8, 28, 34],
+  [118, 43, -8, 26, 33],
+  [103, 43, -8, 24, 31],
+  [94, 43, -8, 23, 30],
+  [87, 43, -8, 22, 30],
+  [80, 43, -8, 21, 29],
+  [74, 43, -8, 21, 29],
+  [69, 43, -8, 21, 30],
+  [63, 42, -7, 20, 31],
+  [59, 42, -6, 20, 32],
+  [56, 41, -5, 20, 33],
+  [53, 41, -5, 21, 34],
+  [46, 40, -4, 22, 36],
+  [37, 38, -3, 22, 39],
+  [27, 37, -2, 20, 41],
   [16, 36, -1, 18, 42],
-  [7, 35, 0, 17, 43],
-  [0, 34, 0, 16, 43],
-  [-7, 33, 0, 16, 43],
-  [-12, 32, 1, 15, 42],
-  [-17, 31, 2, 12, 38],
-  [-20, 30, 4, 7, 32],
-  [-21, 30, 6, 0, 0],
+  [8, 36, 0, 17, 42],
+  [2, 35, 0, 16, 42],
+  [-4, 34, 0, 15, 42],
+  [-9, 33, 0, 14, 41],
+  [-14, 32, 1, 12, 39],
+  [-18, 31, 2, 9, 36],
+  [-21, 30, 4, 4, 32],
+  [-22, 30, 6, 0, 0],
 ] as const
 const fingers = [
   // metacarpal head, half width, phalange lengths, splay and resting bend
-  [31, -12, 10.1, 32, 21, 17, 0.105, 0.08],
-  [10, -15, 10.3, 34, 22, 18, 0.022, 0.16],
-  [-10, -12, 9.7, 32, 21, 17, -0.052, 0.24],
-  [-29, -6, 8.6, 28, 17, 15, -0.18, 0.35],
+  [30.2, -12, 10.1, 32, 21, 16, 0.11, 0.06],
+  [9.9, -16, 10.4, 35, 23, 17, 0.017, 0.12],
+  [-10.2, -13, 9.8, 33, 22, 16, -0.036, 0.18],
+  [-28.7, -6, 8.55, 28, 17, 14, -0.16, 0.29],
 ] as const
 
 // Slightly convex nail plate, cuticle and a narrow pale free edge.
@@ -44,36 +49,34 @@ function nail(body: Loft, center: Vector3, tangent: Vector3, dorsal: Vector3, ra
   const across = new Vector3().crossVectors(tangent, dorsal)
   const p = new Vector3()
   const shape = [
-    [-0.78, 0.05],
-    [-0.7, 0.45],
-    [-0.47, 0.61],
-    [0.3, 0.62],
-    [0.51, 0.56],
-    [0.63, 0.31],
-    [0.65, 0],
+    [-.83, .12], [-.74, .4], [-.55, .55], [-.29, .58],
+    [.33, .56], [.49, .48], [.56, .34], [.6, .12], [.6, 0],
   ] as const
-  body.strip(shape.length, 16, (i, a) => {
+  body.strip(shape.length, 12, (i, a) => {
     const [d, w] = shape[i]!
     const side = w * Math.sin(a)
     p.copy(center)
       .addScaledVector(tangent, d * radius)
       .addScaledVector(across, side * radius)
-      .addScaledVector(dorsal, radius * (0.765 + 0.097 * Math.cos(a) - 0.46 * side * side - 0.1 * d * d))
-    body.vertex(p.x, p.y, p.z, i >= 5 ? '#f7d4b7' : i === 0 ? joint : '#edb29b')
+      .addScaledVector(dorsal, radius * (.754 + .098 * Math.cos(a) - .38 * side * side - .105 * d * d))
+    body.vertex(p.x, p.y, p.z, i >= 6 ? '#e7bfa6' : i === 0 ? joint : i < 3 ? '#dc9a83' : '#e5a891')
   })
 }
 
-function digit(body: Loft, index: number, grip: number) {
+function digit(body: Loft, index: number, grip: number, round = false) {
   const [y, z, r, proximal, middle, distal, splay, bend] = fingers[index]!
   // Stagger MCP, PIP and DIP. Closed angles circumscribe a 34 mm shaft.
   const t = grip + (index - 1.5) * 0.15 * grip * (1 - grip)
   const base = new Vector3(index === 3 ? 27 : 29, y, z)
-  const angles = [
-    mix(bend, index === 3 ? 0.81 : 1.01, t),
-    mix(bend + 0.32, index === 3 ? 1.69 : 1.93, t),
-    mix(bend + 0.53, index === 3 ? 2.34 : 2.77, t),
-  ]
-  const bones = angles.map((a) => new Vector3(-Math.sin(a), splay * (1 - t), -Math.cos(a)).normalize())
+  // Flexion in radians at each joint. In a power grip the pads converge
+  // toward the scaphoid, with less travel on the shorter fifth ray.
+  const mcp = mix(bend, [1.005, .985, 1.014, .84][index]!, t)
+  const pipAngle = mix(.24 + bend * .27, [.96, 1.02, .96, .94][index]!, t)
+  const dipAngle = mix(.145, [.77, .83, .83, .73][index]!, t)
+  const angles = round
+    ? [index === 3 ? .39 : .24, index === 3 ? .94 : .86, 1.58]
+    : [mcp, mcp + pipAngle, mcp + pipAngle + dipAngle]
+  const bones = angles.map((a) => new Vector3(-Math.sin(a), splay * (1 - t) + (.012 * index - .011) * t, -Math.cos(a)).normalize())
   const pip = base.clone().addScaledVector(bones[0]!, proximal)
   const dip = pip.clone().addScaledVector(bones[1]!, middle)
   const tip = dip.clone().addScaledVector(bones[2]!, distal)
@@ -84,24 +87,31 @@ function digit(body: Loft, index: number, grip: number) {
     p = new Vector3()
   // Soft tissue bulges across each hinge, with a compression fold below it.
   const sections = [
-    [base, 0, -8, 0.92, 0],
-    [base, 0, 0, 1.07, 0],
-    [base, 0, 9, 0.98, 0],
-    [pip, 0, -10, 0.91, 0],
-    [pip, 0, -5, 0.95, 0.18],
-    [pip, 0, 0, 0.99, 0.5],
-    [pip, 1, 5, 0.93, 0.82],
-    [pip, 1, 9, 0.855, 1],
-    [dip, 1, -7, 0.83, 1],
-    [dip, 1, -3.5, 0.86, 1.2],
-    [dip, 1, 0, 0.9, 1.5],
-    [dip, 2, 4, 0.83, 1.85],
-    [tip, 2, -7, 0.83, 2],
-    [tip, 2, -2, 0.81, 2],
-    [tip, 2, 1.5, 0.74, 2],
-    [tip, 2, 4.4, 0.54, 2],
-    [tip, 2, 5.9, 0.29, 2],
-    [tip, 2, 6.4, 0, 2],
+    [base, 0, -14, 0, 0],
+    [base, 0, -9, 1.055, 0],
+    [base, 0, 0, 1.075, 0],
+    [base, 0, 7, .99, 0],
+    [pip, 0, -12, .885, 0],
+    [pip, 0, -7, .88, .09],
+    [pip, 0, -4, .94, .21],
+    [pip, 0, -1.6, .97, .36],
+    [pip, 0, 0, .956, .5],
+    [pip, 1, 1.7, .965, .64],
+    [pip, 1, 4.4, .903, .83],
+    [pip, 1, 8, .837, 1],
+    [dip, 1, -7, .799, 1],
+    [dip, 1, -4, .815, 1.1],
+    [dip, 1, -1.5, .869, 1.35],
+    [dip, 1, 0, .854, 1.5],
+    [dip, 2, 1.7, .859, 1.65],
+    [dip, 2, 4, .817, 1.9],
+    [tip, 2, -7, .783, 2],
+    [tip, 2, -2.8, .774, 2],
+    [tip, 2, .6, .73, 2],
+    [tip, 2, 2.6, .629, 2],
+    [tip, 2, 4.1, .49, 2],
+    [tip, 2, 5.3, .28, 2],
+    [tip, 2, 5.7, 0, 2],
   ] as const
   body.strip(sections.length, 16, (j, a) => {
     const [origin, bone, distance, width, h] = sections[j]!
@@ -115,21 +125,21 @@ function digit(body: Loft, index: number, grip: number) {
       v.crossVectors(tangent, u)
     }
     const c = Math.cos(a),
-      crease = j === 5 || j === 10
+      crease = j === 8 || j === 15
     const scale = r * width
     p.copy(origin)
       .addScaledVector(bones[bone]!, distance)
-      .addScaledVector(u, scale * c * (c < 0 && crease ? 0.8 : 1))
+      .addScaledVector(u, scale * c * (c < 0 ? (crease ? .78 : j > 17 ? 1.14 : 1) : 1))
       .addScaledVector(v, scale * Math.sin(a))
     body.vertex(
       p.x,
       p.y,
       p.z,
-      crease || j === 1 ? joint : j > 11 ? pad : skin,
-      (crease ? 0.89 : 1) * (1 - 0.19 * Math.sin(a) ** 6),
+      crease || j === 2 ? joint : j > 17 && c < 0 ? pad : skin,
+      (crease ? (c < 0 ? .73 : .91) : 1) * (1 - .2 * Math.sin(a) ** 6 - .08 * Math.max(-c, 0) * t),
     )
   })
-  nail(body, tip.clone().addScaledVector(tangent, -3), tangent, u, r)
+  nail(body, tip.clone().addScaledVector(tangent, -2.7), tangent, u, r)
 }
 
 function thumb(body: Loft, grip: number, aroundHandle = false, rod = false) {
@@ -153,34 +163,34 @@ function thumb(body: Loft, grip: number, aroundHandle = false, rod = false) {
   // across the fingertips as on the basket and watering can.
   const closed = rod
     ? ([
-        [61, -60, 29],
-        [51, -43, 26],
-        [42, -27, 25],
-        [31, -12, 24],
-        [19, 3, 25],
-        [7, 14, 27],
-        [-4, 22, 29],
-        [-14, 27, 26],
-        [-21, 32, 22],
-        [-25, 36, 17],
-        [-27, 39, 14],
-        [-28, 41, 12],
-        [-28, 42, 11],
+        [51, -47, 39],
+        [40, -34, 32],
+        [33, -21, 29],
+        [25, -6, 27],
+        [19, 6, 24],
+        [12, 17, 25],
+        [4, 26, 28],
+        [-6, 34, 26],
+        [-10, 42, 25],
+        [-12, 47, 24],
+        [-13, 50, 23],
+        [-14, 52, 22],
+        [-14, 53, 22],
       ] as const)
     : ([
-        [40, -21, 48],
-        [32, -10, 43],
-        [25, 4, 37],
-        [17, 17, 33],
-        [7, 26, 30],
-        [-5, 29, 28],
-        [-14, 25, 26],
-        [-20, 19, 23],
-        [-23, 12, 20],
-        [-24, 8, 16],
-        [-25, 5, 13],
-        [-25, 3, 11],
-        [-25, 2, 10],
+        [43, -18, 47],
+        [35, -8, 42],
+        [27, 4, 36],
+        [18, 15, 32],
+        [7, 25, 30],
+        [-4, 29, 28],
+        [-13, 29, 25],
+        [-20, 25, 21],
+        [-24, 19, 17],
+        [-26, 15, 14],
+        [-27, 12, 11],
+        [-27, 10, 9],
+        [-27, 9, 8],
       ] as const)
   // A releasing thumb abducts to the outside of the handle before
   // uncurling. Interpolating directly to idle would cut through the grip.
@@ -196,21 +206,27 @@ function thumb(body: Loft, grip: number, aroundHandle = false, rod = false) {
     u = new Vector3(),
     v = new Vector3(),
     p = new Vector3()
-  const outward = rod ? new Vector3(-0.28, 0.47, 0.97) : new Vector3(-0.55, 0.75, 0.6)
+  const outward = rod ? new Vector3(-.39, .07, 1) : new Vector3(-.72, .64, .49)
+  const plateAxis = new Vector3(), plateNormal = new Vector3()
   body.strip(path.length, 20, (i, a) => {
     const center = centers[i]!
     if (!a) {
       tangent.subVectors(centers[i + 1] ?? center, centers[i - 1] ?? center).normalize()
       v.crossVectors(tangent, outward).normalize()
       u.crossVectors(v, tangent)
+      if (i === 8) {
+        plateAxis.copy(tangent)
+        plateNormal.copy(u)
+      }
     }
-    const width = rod ? (i < 2 ? .93 : i < 5 ? 1.45 : 1.12) : 1
+    const width = i < 4 ? 1.08 : 1
     p.copy(center)
       .addScaledVector(u, Math.cos(a) * path[i]![3] * width)
       .addScaledVector(v, Math.sin(a) * path[i]![4] * width)
-    body.vertex(p.x, p.y, p.z, i === 6 ? joint : i > 7 ? pad : skin, i === 6 ? 0.93 : 1)
+    body.vertex(p.x, p.y, p.z, i === 6 ? joint : i > 7 ? pad : skin,
+      (i === 6 ? .91 : 1) * (1 - .08 * Math.sin(a) ** 4))
   })
-  nail(body, centers[8]!, tangent, u, rod ? 13.1 : 11.8)
+  nail(body, centers[8]!, plateAxis, plateNormal, 12.2)
 }
 
 // A power grip runs obliquely across the palm. The fifth metacarpal
@@ -219,22 +235,26 @@ function heel(z: number, grip: number) {
   return -grip * 31 * Math.min(1, Math.max(0, (z - 10) / 59))
 }
 
-function handShape(grip: number) {
+function handShape(grip: number, round = false) {
   const body = new Loft()
   body.strip(palm.length, 40, (i, a) => {
     const [z, x, y, depth, width] = palm[i]!
     const c = Math.cos(a),
       s = -Math.sin(a)
-    const tendon = Math.max(0, 1 - z / 53) * Math.max(0, c) ** 2 * Math.cos(s * 4 * Math.PI + Math.PI)
+    const distal = ease((57 - z) / 50)
+    const arch = Math.cos(s * 4 * Math.PI + Math.PI)
+    const tendon = distal * Math.max(0, c) ** 2 * arch
+    const pad = (1 - c) * .5 * Math.max(s, 0) * ease((z + 12) / 30) * ease((67 - z) / 28)
+    const crease = z === 59 || z === 8
     body.vertex(
-      x + c * depth + tendon * 1.15,
+      x + c * depth * (1 + .15 * distal * s * s) + tendon * 1.48 - 4 * pad,
       y + s * width + heel(z, grip),
-      z + Math.max(0, -s - 0.4) * 9 * Math.max(0, 1 - z / 40),
-      z < 0 ? joint : skin,
-      1 + 0.05 * tendon - 0.09 * s * s,
+      z + (Math.max(0, -s - .28) * 12 + s * s * 3 - arch * 1.9) * distal,
+      z < 0 && arch > .3 ? joint : skin,
+      (crease && c < 0 ? .87 : 1) * (1 + .058 * tendon - .103 * s * s - .12 * pad),
     )
   })
-  fingers.forEach((_, i) => digit(body, i, grip))
+  fingers.forEach((_, i) => digit(body, i, grip, round))
   thumb(body, grip)
   return body.finish()
 }
@@ -242,7 +262,8 @@ function handShape(grip: number) {
 // Bake the curved joint trajectories once. Blend only adjacent samples,
 // including normals, with no per-frame geometry construction or shader variant.
 export function handModels() {
-  const shapes = [0, 0.25, 0.5, 0.75, 1].map(handShape)
+  const shapes = [0, 0.25, 0.5, 0.75, 1].map(t => handShape(t))
+  const cupped = handShape(1, true)
   const thumbStrip = new Loft()
   thumb(thumbStrip, 0, true)
   const openThumb = thumbStrip.finish()
@@ -251,7 +272,11 @@ export function handModels() {
   const rodThumb = rodStrip.finish()
   const cloth = forearm(),
     upper = upperSleeve()
-  const material = new MeshStandardMaterial({ vertexColors: true, roughness: 0.69 })
+  const material = new MeshStandardMaterial({ vertexColors: true, roughness: .81 })
+  const fabric = new MeshStandardMaterial({ vertexColors: true, roughness: .95, map: twill() })
+  const fingerStart = palm.length * 40
+  const thumbStart = shapes[0]!.attributes.position!.count - openThumb.attributes.position!.count
+  const fingerCount = (thumbStart - fingerStart) / 4
   function side() {
     const hand = new Mesh(shapes[0]!.clone(), material)
     // Flex updates both arrays, including on the first frame back in view.
@@ -259,32 +284,49 @@ export function handModels() {
       const attribute = hand.geometry.getAttribute(name)
       if (attribute instanceof BufferAttribute) attribute.setUsage(DynamicDrawUsage)
     }
-    const arm = new Mesh(cloth, material),
-      sleeve = new Mesh(upper, material)
+    const arm = new Mesh(cloth, fabric),
+      sleeve = new Mesh(upper, fabric)
     hand.geometry.boundingSphere = new Sphere(new Vector3(0, 0, 0.025), 0.19)
     const bend = new Quaternion(),
       point = new Vector3()
     const wrist = new Vector3(0.043, -0.008, 0.069)
     const bind = wrist.clone()
-    const diagonalWrist = new Vector3(0.068, -0.071, 0.033)
+    const diagonalWrist = new Vector3(.057, -.060, .048)
     const center = new Vector3(),
       offset = new Vector3()
     const diagonal = new Quaternion().setFromUnitVectors(
       new Vector3(0, 0, 1),
-      new Vector3(0.35, -0.77, 0.53).normalize(),
+      new Vector3(.26, -.66, .72).normalize(),
     )
     const orient = new Quaternion(),
       axis = new Vector3()
     // Skin the proximal rings of the same surface into the sleeve. Read
     // bind coordinates even on a frame where the fingers didn't change.
+    const lastBend = new Quaternion()
+    let dirty = true
+    const toGrip = new Quaternion(), toHand = new Quaternion(), origin = new Vector3()
+    let surface = 0, rounded = false
+    // The panel starts moving before the fingers close. Transform the actual
+    // hardware into hand space for those partial frames, including withdrawal.
+    function guard(target: Vector3, rotation: Quaternion, radius: number, ball: boolean, socket: Object3D) {
+      toGrip.copy(rotation).invert()
+      origin.subVectors(socket.position, target).applyQuaternion(toGrip)
+      toGrip.multiply(socket.quaternion).multiply(hand.quaternion)
+      toHand.copy(toGrip).invert()
+      surface = radius
+      rounded = ball
+    }
     function flex(rotation: Quaternion) {
+      if (!dirty && lastBend.angleTo(rotation) < .0001) return
+      lastBend.copy(rotation)
+      dirty = false
       const out = hand.geometry.attributes
       const rest = shapes[0]!.attributes
       // Let the rod pass obliquely under the heel. Rotate each section
       // gradually, then blend to the solved forearm through the wrist.
       offset.subVectors(wrist, bind)
-      for (let j = 0; j < 15; j++) {
-        const weight = Math.min(1, Math.max(0, (palm[j]![0] - 44) / 48))
+      for (let j = 0; palm[j]![0] >= 8; j++) {
+        const weight = clamp((palm[j]![0] - 39) / 50)
         const [z, x, y] = palm[j]!
         center.set(x / 1000, (y + heel(z, last)) / 1000, z / 1000)
         const t = Math.min(1, Math.max(0, (z - 4) / 65))
@@ -292,8 +334,12 @@ export function handModels() {
         bend.copy(orient).slerp(rotation, weight * weight * (3 - 2 * weight))
         if (z >= 69)
           center.copy(wrist).addScaledVector(axis.set(0, 0, 1).applyQuaternion(bend), (z - 69) / 1000)
-        else center.addScaledVector(offset, t)
-        const breadth = 1 + 0.31 * diagonalWeight * Math.sin(Math.PI * t)
+        else {
+          center.addScaledVector(offset, ease(t))
+          center.x += (1 - ease(t)) * seatX
+          center.z += (1 - ease(t)) * Math.max(0, wrist.z - bind.z)
+        }
+        const breadth = 1 + .19 * diagonalWeight * Math.sin(Math.PI * t)
         for (let i = j * 40; i < (j + 1) * 40; i++) {
           point.fromBufferAttribute(rest.position!, i)
           point.x -= x / 1000
@@ -307,144 +353,203 @@ export function handModels() {
           out.normal!.setXYZ(i, point.x, point.y, point.z)
         }
       }
+      if (surface) {
+        const p = out.position!
+        const r = surface + .0013
+        const ratio = rounded ? (surface > .05 ? .056/.048 : .044/.032) : 1
+        for (let i = 0; i < p.count; i++) {
+          point.fromBufferAttribute(p, i).applyQuaternion(toGrip).add(origin)
+          const d2 = point.x**2 + (rounded ? point.y**2 : 0) + (point.z * ratio)**2
+          if (d2 >= r*r) continue
+          const k = r / Math.max(.000001, Math.sqrt(d2))
+          point.x *= k
+          if (rounded) point.y *= k
+          point.z *= k
+          point.sub(origin).applyQuaternion(toHand)
+          p.setXYZ(i, point.x, point.y, point.z)
+        }
+        // Re-sample the unmodified poses next time, even at the same curl.
+        surface = 0
+        last = -1
+      }
       out.position!.needsUpdate = out.normal!.needsUpdate = true
     }
-    let last = -1
+    let last = -1, seatX = 0
     let onHandle = 0
     let diagonalWeight = 0
-    function curl(amount: number, holding: number, oblique = 0) {
-      if (last === amount && onHandle === holding && diagonalWeight === amount * oblique) return
+    let lastStyle: Grasp = 'wrap'
+    let lastRadius = 0
+    const curls = new Float32Array(5)
+    function curl(amount: number, holding: number, oblique = 0, style: Grasp = 'wrap', radius = .017) {
+      amount = clamp(amount)
+      holding = clamp(holding)
+      if (!surface && last === amount && onHandle === holding && diagonalWeight === amount * oblique &&
+          style === lastStyle && radius === lastRadius) return
+      dirty = true
       diagonalWeight = amount * oblique
       onHandle = holding
       last = amount
-      bind.y = -0.008 - 0.031 * amount
+      lastStyle = style
+      lastRadius = radius
+      bind.y = -.008 - .031 * amount
       wrist.copy(bind).lerp(diagonalWrist, diagonalWeight)
-      const index = Math.min(3, Math.floor(amount * 4))
-      blend(hand.geometry, shapes[index]!, shapes[index + 1]!, amount * 4 - index)
+      // A wide knob seats in the palm. Smaller pulls sit further between
+      // the phalanges. Keep the wrist, pads and web in the same frame.
+      const seat = (radius - .017) * holding
+      const ball = style === 'round'
+      seatX = seat * (ball ? 1.18 : .88)
+      const seatZ = Math.max(0, seat) * 1.21
+      wrist.x += seatX
+      wrist.z += seatZ
+      const geometry = hand.geometry
+      const positions = geometry.attributes.position!
+      const pattern = grasps[style]
+      for (let i = 0; i < 5; i++) {
+        const t = clamp(amount * pattern[i]!)
+        curls[i] = t
+        const k = Math.min(3, Math.floor(t * 4))
+        const from = fingerStart + i * fingerCount
+        const to = i < 4 ? from + fingerCount : positions.count
+        if (ball && i < 4) blend(geometry, shapes[0]!, cupped, holding, from, to)
+        else blend(geometry, shapes[k]!, shapes[k + 1]!, t * 4 - k, from, to)
+      }
       if (holding) {
-        if (amount < 1 || oblique) {
-          for (const name of ['position', 'normal']) {
-            const out = hand.geometry.attributes[name]!.array
+        const t = curls[4]!
+        if (t < 1 || oblique) {
+          for (const name of channels) {
+            const out = geometry.attributes[name]!.array
             const open = openThumb.attributes[name]!.array
             const closed = shapes[4]!.attributes[name]!.array
             const diagonal = rodThumb.attributes[name]!.array
-            const start = out.length - open.length
+            const start = thumbStart * 3
             for (let i = start; i < out.length; i++) {
               const end = mix(closed[i]!, diagonal[i - start]!, oblique)
-              const value = mix(open[i - start]!, end, amount)
-              out[i] = mix(out[i]!, value, holding)
+              out[i] = mix(out[i]!, mix(open[i - start]!, end, t), holding)
             }
           }
         }
-        // Flatten the pads against the common 17 mm grip. Allow for chords
-        // between adjacent vertices even between baked phalanx poses.
-        const p = hand.geometry.attributes.position!
-        for (let i = palm.length * 40; i < p.count; i++) {
-          const x = p.getX(i),
-            z = p.getZ(i),
-            d2 = x * x + z * z
-          // The opposed thumb has longer chords across the rod.
-          const radius =
-            i >= p.count - rodThumb.attributes.position!.count ? 0.0185 + oblique * 0.001 : 0.0185
-          if (d2 >= radius ** 2) continue
-          const k = mix(1, radius / Math.max(1e-8, Math.sqrt(d2)), holding)
-          p.setX(i, x * k)
-          p.setZ(i, z * k)
+      }
+      // Rebuild the distal palm from bind before shaping a new grip.
+      const start = (palm.length - 7) * 40
+      blend(geometry, shapes[0]!, shapes[4]!, amount, start, fingerStart)
+      if (!holding) return
+      const min = radius + .00155
+      for (let i = start; i < positions.count; i++) {
+        let x = positions.getX(i), z = positions.getZ(i)
+        const y = positions.getY(i)
+        if (seat) {
+          const thumb = i >= thumbStart
+          const web = thumb ? ease((z - .017) / .029) : 1
+          x += seatX * web
+          z += seatZ * (.76 + .24 * web)
         }
+        // Cupped fingers follow an ellipsoid on the knob. A small allowance
+        // on cylinders clears the chords between adjacent skin vertices.
+        const d2 = ball ? x*x + y*y + z*z*1.89 : x*x + z*z
+        if (d2 < min * min) {
+          const k = mix(1, min / Math.max(1e-8, Math.sqrt(d2)), holding)
+          x *= k
+          z *= k
+          if (ball) positions.setY(i, y * k)
+        }
+        positions.setX(i, x)
+        positions.setZ(i, z)
       }
     }
-    return { hand, arm, sleeve, curl, flex, wrist }
+    return { hand, arm, sleeve, curl, flex, wrist, curls, guard }
   }
   return { left: side(), right: side() }
 }
 
-function blend(out: BufferGeometry, a: BufferGeometry, b: BufferGeometry, t: number) {
-  for (const name of ['position', 'normal']) {
+// Index, middle, ring, little and thumb. Joint limits come from the
+// authored open/closed poses, even during interrupted transitions.
+const grasps = {
+  wrap: [1, 1, 1, 1, 1],
+  round: [.96, .91, .97, 1.08, 1.09],
+  point: [.065, .74, .9, 1, .69],
+  pinch: [.95, .72, .56, .48, 1.21],
+  cradle: [.73, .9, 1.02, 1.22, .64],
+  stroke: [.5, .65, .8, .93, .26],
+} as const
+export type Grasp = keyof typeof grasps
+const channels = ['position', 'normal'] as const
+
+function blend(out: BufferGeometry, a: BufferGeometry, b: BufferGeometry, t: number, start: number, end: number) {
+  for (const name of channels) {
     const attr = out.attributes[name]!,
       x = a.attributes[name]!.array,
       y = b.attributes[name]!.array
-    for (let i = 0; i < x.length; i++) attr.array[i] = mix(x[i]!, y[i]!, t)
-    attr.needsUpdate = true
+    for (let i = start * 3; i < end * 3; i++) attr.array[i] = mix(x[i]!, y[i]!, t)
   }
 }
 
-function upperSleeve() {
-  const body = new Loft()
-  const sections = [
-    [-51, 0],
-    [-47, 27],
-    [-34, 45],
-    [-11, 56],
-    [21, 57],
-    [34, 53],
-    [48, 55],
-    [87, 57],
-    [124, 60],
-    [180, 67],
-    [226, 70],
-    [268, 69],
-    [315, 74],
-    [340, 70],
-    [366, 47],
-    [380, 0],
-  ] as const
-  body.strip(sections.length, 32, (i, a) => {
-    const [z, r] = sections[i]!
-    const fold = Math.sin(a * 6 + z * 0.04)
-    body.vertex(Math.cos(a) * r, Math.sin(a) * r, z + 3 * fold, '#416d62', 1 + 0.07 * fold)
-  })
-  return body.finish()
+// Linear monochrome warp/weft. The tile and material are shared by all
+// four sleeve pieces. Mipmaps keep the weave still as a hand moves away.
+function twill() {
+  const n = 64
+  const bytes = new Uint8Array(n * n * 4)
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const i = 4 * (n * y + x)
+      const thread = (x + y) % 8 < 4 ? x : y
+      const value = 222 + (thread % 2 ? 10 : -10) + Math.sin(x * 13 + y * 7) * 7
+      bytes[i] = bytes[i+1] = bytes[i+2] = value
+      bytes[i+3] = 255
+    }
+  }
+  const map = new DataTexture(bytes, n, n)
+  map.wrapS = map.wrapT = RepeatWrapping
+  map.generateMipmaps = true
+  map.minFilter = LinearMipmapLinearFilter
+  map.needsUpdate = true
+  return map
 }
 
-// Wrist to elbow. Rolled twill, a folded hem, two rows of topstitching.
-function forearm() {
+const cloth = '#497569', hem = '#6e927f', welt = '#365a51'
+type Course = readonly [z: number, radius: number, color?: string]
+
+function tailoring(sections: readonly Course[], upper: boolean) {
   const body = new Loft()
-  const cloth = '#416d62',
-    hem = '#618876'
-  const sections = [
-    [74, 27, cloth],
-    [74, 34, cloth],
-    [54, 34, cloth],
-    [49, 36, hem],
-    [48, 39, hem],
-    [50, 41, hem],
-    [54, 42, cloth],
-    [56, 42, cloth],
-    [57, 42, cloth],
-    [58, 42, cloth],
-    [64, 42, cloth],
-    [65, 42, cloth],
-    [66, 42, cloth],
-    [88, 40, cloth],
-    [91, 43, hem],
-    [96, 44, hem],
-    [100, 41, cloth],
-    [104, 44, cloth],
-    [116, 48, cloth],
-    [130, 46, cloth],
-    [153, 51, cloth],
-    [165, 50, cloth],
-    [199, 55, cloth],
-    [222, 53, cloth],
-    [243, 58, cloth],
-    [269, 55, cloth],
-    [288, 51, cloth],
-    [303, 42, cloth],
-    [319, 21, cloth],
-    [322, 0, cloth],
-  ] as const
-  body.strip(sections.length, 64, (i, a) => {
-    const [z, r, color] = sections[i]!
-    const seam = (i === 8 || i === 11) && Math.cos(a * 32) > 0
-    const fold = Math.sin(5 * a + z * 0.047) + 0.53 * Math.cos(9 * a - z * 0.02)
-    const radius = r + (z > 102 ? 2.1 : 0.39) * fold
+  const sides = 48, uv: number[] = []
+  body.strip(sections.length, sides, (i,a) => {
+    const [z, r, color = cloth] = sections[i]!
+    const cuff = !upper && z < 88
+    const crease = Math.sin(a * 3 + z * .028) + .62 * Math.cos(a * 5 - z * .053)
+    const fold = Math.sin(a * 6 + z * .034) + .5 * Math.cos(a * 9 - z * .018)
+    const ridge = !cuff && Math.cos(a - .42) > .994
+    const stitch = cuff && (z === 51 || z === 76) && Math.cos(a * 24) > 0
+    const radius = r && r + (cuff ? .47 : 1.68) * fold + (ridge ? 1 : 0)
     body.vertex(
-      Math.cos(a) * radius,
-      Math.sin(a) * radius * 1.04,
-      z + (z > 102 ? 2.6 : 0.9) * fold - 23 * Math.min(1, Math.max(0, (200 - z) / 96)),
-      seam ? '#c9b184' : color,
-      i === 1 || i === 16 ? 0.59 : 1,
+      Math.cos(a) * radius * (upper ? 1 : .94),
+      Math.sin(a) * radius * (upper ? .98 : 1.04),
+      z + (cuff ? 1.3 : 4.3) * crease,
+      stitch ? '#cfb98a' : ridge ? hem : color,
+      1 + .058 * fold + .043 * crease - .09 * Math.max(0, -Math.cos(a + .32)),
     )
+    uv.push(a * .42, z * .009)
   })
-  return body.finish()
+  const mesh = body.finish()
+  mesh.setAttribute('uv', new Float32BufferAttribute(uv, 2))
+  return mesh
+}
+
+function upperSleeve() {
+  return tailoring([
+    [-32, 0], [-26, 28], [-18, 41], [-8, 46], [7, 48], [18, 47],
+    [24, 44, welt], [29, 48], [36, 50], [46, 48], [65, 50],
+    [96, 53], [148, 56], [197, 60], [248, 63], [305, 66], [342, 60], [370, 0],
+  ], true)
+}
+
+function forearm() {
+  return tailoring([
+    [61, 25, welt], [55, 28, welt], [46, 30, welt], [43, 31, hem],
+    [43, 34, hem], [45, 36, hem], [48, 37], [50, 37], [51, 37],
+    [52, 37], [74, 38], [76, 38], [77, 38], [79, 39, hem],
+    [81, 39, hem], [84, 37, welt], [87, 35, welt], [91, 38],
+    [96, 40], [104, 40], [110, 39], [121, 42], [139, 43],
+    [167, 46], [189, 47], [211, 46], [219, 44], [224, 45],
+    [230, 48], [239, 47], [248, 44], [259, 47], [272, 45],
+    [283, 39], [295, 26], [300, 0],
+  ], false)
 }

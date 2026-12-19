@@ -17,6 +17,7 @@ export class HoeStroke {
   target: Body | undefined
   weight = 0
   strike = 0
+  load = 0
   guide = 0
   private elapsed = 1
   private seen: FarmSession['effect']
@@ -28,7 +29,8 @@ export class HoeStroke {
       this.elapsed = age
     }
     if (!effect && equipped) {
-      const easeOut = Math.max(0, 1 - dt * 16)
+      const easeOut = Math.exp(-dt * 19)
+      this.load *= easeOut
       this.weight *= easeOut
       this.guide *= easeOut
       this.strike *= easeOut
@@ -43,6 +45,7 @@ export class HoeStroke {
     const live = 1 - smooth(lower)
     this.weight = smooth(t / 0.24) * (1 - smooth((t - 0.56) / 0.34)) * live
     this.guide = smooth(t / 0.215) * (1 - smooth((t - 0.655) / 0.235)) * live
+    this.load = smooth(t / .22) * (1 - smooth((t - .24) / .16)) * live
     const arc = Math.min(1, Math.max(0, (t - 0.24) / (impactAt - 0.24)))
     this.strike = smooth(arc * arc) * (1 - smooth((t - 0.52) / 0.33))
   }

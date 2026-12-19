@@ -20,7 +20,7 @@
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D94](DECISIONS.md) duyệt mỹ thuật 09.1B, [D95](DECISIONS.md) cho phép toàn bộ thông trong 09.2A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). [D98](DECISIONS.md) duyệt mỹ thuật C, cho phép D và xét VA-02 tích lũy. [D99](DECISIONS.md) duyệt D và tổng thể A–D. [VA-02 PARTIAL](evidence/09.2D-PA01/README.md). [D100](DECISIONS.md) xác nhận VA02D-01 tại 726f8d1 trong phạm vi đã thử, chỉ giao [mẫu cửa kho](evidence/09.3-store/README.md) theo D85. [D101](DECISIONS.md) duyệt mỹ thuật mẫu. [D102](DECISIONS.md) giao nhân rộng theo D85. [VA-03 PARTIAL](evidence/09.3/README.md), dừng duyệt mỹ thuật. Chọn tách 09.3A, chưa mở 09.3A hoặc 09.4. |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D94](DECISIONS.md) duyệt mỹ thuật 09.1B, [D95](DECISIONS.md) cho phép toàn bộ thông trong 09.2A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). [D98](DECISIONS.md) duyệt mỹ thuật C, cho phép D và xét VA-02 tích lũy. [D99](DECISIONS.md) duyệt D và tổng thể A–D. [VA-02 PARTIAL](evidence/09.2D-PA01/README.md). [D100](DECISIONS.md) xác nhận VA02D-01 tại 726f8d1 trong phạm vi đã thử, chỉ giao [mẫu cửa kho](evidence/09.3-store/README.md) theo D85. [D101](DECISIONS.md) duyệt mỹ thuật mẫu. [D102](DECISIONS.md) giao nhân rộng theo D85. [VA-03 PARTIAL](evidence/09.3/README.md), đã duyệt hình tại 79e6c81. [D103](DECISIONS.md) giao riêng 09.3A theo D85. [VA-03A PARTIAL](evidence/09.3A/README.md), chờ duyệt hình tay. Chưa mở 09.4. |
 | [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | DONE | [VA-00](evidence/09.0/README.md) PASS sau khi chủ dự án duyệt [sáu góc](evidence/09.0/review.html) và ba hướng mẫu tại `b5c195a` theo D88. |
 | [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Ngoại lệ D90 và D93 giới hạn ở 09.1. |
 | [09.1A · Terrain Visual Prototype](../phases/09.1-terrain.md) | PARTIAL | 17/12/2026 · [VA-01 một phần](evidence/09.1A/README.md) · [So ảnh](evidence/09.1A/review.html) · [Số đo](evidence/09.1A/cost.json). [D92](DECISIONS.md) đã duyệt mỹ thuật mẫu. |
@@ -29,12 +29,19 @@
 | [09.2B · Grass & Ground Vegetation](../phases/09.2-vegetation.md) | PARTIAL | [Hồ sơ](evidence/09.2B/README.md) · [Bốn cặp ảnh](evidence/09.2B/review.html) · [Chi phí](evidence/09.2B/cost.json) · Đã duyệt mỹ thuật theo D97. |
 | [09.2C · Hydrangeas, Flowers & Decorative Plants](../phases/09.2-vegetation.md) | PARTIAL | [Hồ sơ](evidence/09.2C/README.md) · [Bốn cặp ảnh](evidence/09.2C/review.html) · [Chi phí](evidence/09.2C/cost.json). Đã duyệt mỹ thuật C theo D98. |
 | [09.2D · Wind, Environmental Interaction, Distribution & LOD](../phases/09.2-vegetation.md) | PARTIAL | [VA-02 tích lũy](evidence/09.2D/README.md) · [Clip và so ảnh](evidence/09.2D/review.html) · [Chi phí](evidence/09.2D/cost.json) · [PA-01 sau mất focus](evidence/09.2D-PA01/README.md). D99 duyệt mỹ thuật A–D. D100 xác nhận bản sửa tại 726f8d1. |
-| [09.3 · Architecture & Interior](../phases/09.3-architecture.md) | PARTIAL | D101 duyệt [mẫu cửa kho](evidence/09.3-store/review.html). D102 đã nhân rộng, [chờ duyệt hình](evidence/09.3/review.html). |
+| [09.3 · Architecture & Interior](../phases/09.3-architecture.md) | PARTIAL | D101 duyệt [mẫu cửa kho](evidence/09.3-store/review.html). D102 đã nhân rộng, [duyệt hình](evidence/09.3/review.html) tại 79e6c81 theo D103. |
+| [09.3A · First-person Hands, Tools & Animation](../phases/09.3A-hands.md) | PARTIAL | [VA-03A](evidence/09.3A/README.md) · 5 nhóm đã triển khai. [Chờ duyệt hình](evidence/09.3A/review.html). |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+## 09.3A · D103 · 19–20/12/2026 · Bàn tay và dụng cụ
+
+- **Development Acceptance** · Chủ dự án duyệt mỹ thuật 09.3 trên `79e6c81` và giao riêng năm nhóm 09.3A theo D85. Đã triển khai cả năm trên cây làm việc. Xem [ảnh và clip](evidence/09.3A/review.html), [kết quả, chi phí và giới hạn](evidence/09.3A/README.md).
+- **QA · hands093a-xe** · D T2 Extended FAIL run-BSOeUF. Typecheck, lint, 46 kiểm tra chọn ca và 409 unit đạt. Chromium 79/97 đạt ở D và 5/9 đạt ở C bổ sung. Giữ [22 lỗi lần đầu](evidence/09.3A/TESTS.md) trong VA03A-03. [P2 trên Iris Xe](evidence/09.3A/COST.md) ghi FPS trung vị nhà 6, vườn 12 và bến 11,99. Tiếp theo cần đối chứng đường đi và phản hồi touch trên hai build.
+- **Release Acceptance** · VA-03A PARTIAL. Giữ các issue hiệu năng, VA03-01/02, PA02-01 FAIL và các gate cũ. Chưa xác minh Android/iOS thật, máy High đích, playtest độc lập, stress và soak. Chờ duyệt mỹ thuật 09.3A. Chủ dự án đã cho phép commit và push. Chưa mở 09.4, không deploy.
 
 ## 09.3 · D102 · 18/12/2026 · Nhân rộng sau D101
 

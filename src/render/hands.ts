@@ -1,11 +1,11 @@
-import { CylinderGeometry, Group, Matrix4, Object3D, Quaternion, Vector3, type PerspectiveCamera } from 'three'
+import { CylinderGeometry, Euler, Group, Matrix4, Object3D, Quaternion, Vector3, type PerspectiveCamera } from 'three'
 import type { FarmSession } from '../farm/session'
 import { land, type Body } from '../world/layout'
 import { gap, nearby, type Pose } from '../world/navigation'
 import { Parts } from './parts'
 import { HandMotion } from './handMotion'
 import { harvestBasket } from './harvestBasket'
-import { handModels } from './handModel'
+import { handModels, type Grasp } from './handModel'
 import { landingRig } from './landingRig'
 import { implementsForHands } from './implements'
 import { guideGrip, hoeEdge, hoeHead, impactPitch } from './hoeRig'
@@ -13,6 +13,8 @@ import { handleAngle, wateringRig } from './wateringRig'
 import { tackle } from './tackle'
 import { gardenRig } from './gardenRig'
 import { careRig } from './careRig'
+import { fixtureReach } from './handContact'
+import { ease } from './fishingRig'
 
 // Right-handed half-space, mirrored for the left limb. +Y is the shaft,
 // +Z points from knuckles to wrist. Carry coordinates use body yaw only.
@@ -26,9 +28,17 @@ type Hold = readonly [
   twist: number,
   curl: number,
 ]
-const idle: Hold = [0.27, -0.607, -0.176, -1.09, 0.16, 0.18, 0.04, 0.18]
+const idle: Hold = [0.252, -0.615, -0.147, -1.19, 0.11, 0.12, 0.02, 0.135]
 const stowed: Hold = [0.315, -0.627, 0.082, -1.44, 0, 0, 0, 0.08]
-const reach: Hold = [0.23, -0.215, -0.51, -0.06, 0.51, 1.16, 0, 0.08]
+const reach: Hold = [0.242, -0.285, -0.408, -0.34, 0.35, 0.73, 0, 0.095]
+type ServingGrip = {
+  anchor: Object3D
+  weight: number
+  support?: Object3D
+  shaft?: boolean
+  radius?: number
+  cup?: Object3D
+}
 type Stance = { left?: boolean; carry: Hold; action: Hold; swing: number; hanging?: boolean }
 const poses: readonly Stance[] = [
   { carry: idle, action: reach, swing: 1 },
@@ -44,7 +54,7 @@ const poses: readonly Stance[] = [
   },
   {
     carry: [0.306, -0.47, -0.357, -handleAngle, 0.18, 0, 0.19, 1],
-    action: [0.335, -0.34, -0.397, -handleAngle, 0.29, 0, 0.46, 1],
+    action: [0.285, -0.316, -0.397, -handleAngle, 0.29, 0, 0.46, 1],
     swing: 0.24,
     hanging: true,
   },
@@ -95,29 +105,68 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
   const line = new Vector3(),
     elbow = new Vector3()
   const local = new Quaternion()
-  // Two-link IK with an outward elbow pole. The wrist is the forearm origin.
-  function solve(grip: number, support: number) {
-    arm.position
-      .copy(model.wrist)
-      .applyQuaternion(hand.quaternion)
-      .applyQuaternion(socket.quaternion)
-      .add(socket.position)
+  const palmAxis = new Vector3(), pole = new Vector3()
+  // Only resolve the winning pose. A garden, care or interior gesture can
+  // override either carry pose without skinning that limb twice per frame.
+  let grasp = .15, hold = 0, slant = 0, style: Grasp = 'wrap', size = .017
+  let grip = 0, support = 0, guided = false, recovering = 0, reset = -1
+  const offset = new Vector3(), from = new Vector3(), rotation = new Quaternion(), twist = new Quaternion()
+  let fromGrip = 0
+  function curl(amount: number, holding: number, oblique = 0, kind: Grasp = 'wrap', radius = .017) {
+    grasp = amount
+    hold = holding
+    slant = oblique
+    style = kind
+    size = radius
+  }
+  function solve(power: number, assist: number) {
+    grip = power
+    support = assist
+    guided = true
+  }
+  function finish(dt: number) {
+    if (guided) {
+      offset.copy(hand.position)
+      from.copy(socket.position)
+      rotation.copy(socket.quaternion)
+      twist.copy(hand.quaternion)
+      fromGrip = grasp
+      recovering = 1
+    } else if (recovering) {
+      recovering = Math.max(0, recovering - dt / .19)
+      const t = ease(recovering)
+      hand.position.copy(offset).multiplyScalar(t)
+      socket.position.lerp(from, t)
+      socket.quaternion.slerp(rotation, t)
+      hand.quaternion.slerp(twist, t)
+      grasp = mix(grasp, fromGrip, t)
+    }
+    model.curl(grasp, hold, slant, style, size)
+    local.multiplyQuaternions(socket.quaternion, hand.quaternion)
+    arm.position.copy(model.wrist).applyQuaternion(hand.quaternion).add(hand.position)
+      .applyQuaternion(socket.quaternion).add(socket.position)
+    // Two-link triangle, 305 + 270 mm. Move the shoulder girdle at the
+    // reach limit instead of solving with a clipped distance and a stretched ulna.
     line.subVectors(arm.position, shoulder)
-    const d = Math.min(0.575, Math.max(0.04, line.length()))
-    line.normalize()
-    const along = (d * d + 0.305 ** 2 - 0.27 ** 2) / (2 * d)
-    elbow.set(1 - support * 0.43, -0.68 + grip * 0.91 - support * 0.87, 0.86)
-    elbow
-      .addScaledVector(line, -elbow.dot(line))
-      .setLength(Math.sqrt(Math.max(0, 0.305 ** 2 - along ** 2)))
-      .addScaledVector(line, along)
-      .add(shoulder)
+    const actual = line.length()
+    const d = Math.min(.571, Math.max(.095, actual))
+    if (actual < 1e-6) line.set(0, 0, -1)
+    else line.multiplyScalar(1 / actual)
+    shoulder.addScaledVector(line, actual - d)
+    const along = (d*d + .305**2 - .27**2) / (2*d)
+    // Bias the elbow toward the metacarpal axis without bringing it up
+    // across the eye. The chosen pole stays on the outside during a twist.
+    palmAxis.copy(model.wrist).sub(pole.set(.032,0,-.01)).normalize().applyQuaternion(local)
+    pole.set(.88 - support * .29, -.97 + grip * .31 - support * .31, .62)
+    pole.addScaledVector(palmAxis, .62)
+    pole.addScaledVector(line, -pole.dot(line))
+    if (pole.lengthSq() < .0001) pole.crossVectors(line, axis)
+    elbow.copy(pole).setLength(Math.sqrt(Math.max(0, .305**2 - along**2)))
+      .addScaledVector(line, along).add(shoulder)
     arm.quaternion.setFromUnitVectors(axis, line.subVectors(elbow, arm.position).normalize())
     sleeve.position.copy(elbow)
     sleeve.quaternion.setFromUnitVectors(axis, line.subVectors(shoulder, elbow).normalize())
-    line.subVectors(elbow, arm.position).normalize()
-    local.multiplyQuaternions(socket.quaternion, hand.quaternion).invert()
-    line.applyQuaternion(local)
+    line.subVectors(elbow, arm.position).normalize().applyQuaternion(local.invert())
     model.flex(local.setFromUnitVectors(axis, line))
   }
   function place(
@@ -128,6 +177,11 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
     assist = 0,
     anchor?: Object3D,
   ) {
+    if (reset !== motion.generation) {
+      recovering = 0
+      reset = motion.generation
+    }
+    hand.position.set(0, 0, 0)
     const main = stance.left ? sign === -1 : sign === 1
     const rest = main ? stance.carry : idle
     const use = main ? stance.action : reach
@@ -171,10 +225,16 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
       socket.rotation.y += rod.yaw * action
       socket.rotation.z += rod.roll * action
       socket.position.x += (rod.offset * narrow + (1 - narrow) * .17) * action
-      socket.position.y += (rod.lift - .025) * action
-      socket.position.z += rod.extension * action
+      // Bring the rear grip into view during the two-handed backswing.
+      // Release it before following through, leaving the float lane clear.
+      socket.position.y += (rod.lift - .025 + .089 * rod.brace) * action
+      socket.position.z += (rod.extension - .115 * rod.brace) * action
     }
-    if (!main && motion.slot === 3) socket.position.z += 0.26 * motion.action
+    if (!main && motion.slot === 5) {
+      // The supporting arm sweeps out and down as the rod clears the cast.
+      socket.position.x += .104 * rod.release * (1 - lower)
+      socket.rotation.z += .24 * rod.release * (1 - lower)
+    }
     const target = motion.pour.target
     if (main && motion.slot === 3 && target) {
       // Turn the top handle toward the committed bed. Account for the
@@ -193,6 +253,10 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
     if (hoe && main && action > 0) {
       // Pivot from the rear hand. The blade travels in one vertical plane.
       const y = -0.506
+      const load = motion.hoe.load * action
+      socket.position.z += .051 * load
+      socket.position.y += .042 * load
+      socket.rotation.x += .135 * load
       const pitch = impactPitch(camera.position.y - land.level - 0.15 + y)
       socket.position.x = mix(socket.position.x, 0.19, strike)
       socket.position.y = mix(socket.position.y, y, strike)
@@ -213,14 +277,18 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
       const reach = Math.min(1, assist / 0.85)
       constrain(anchor, socket, root, reach * reach * (3 - 2 * reach))
     }
+    const brace = !main && motion.slot === 5 && rod.brace > 0
     const wrist = motion.slot === 5 ? .065 * Math.sin(rod.turn) - .04 * rod.load : 0
     const twist = main && motion.slot === 5 ? action * (.07 * rod.load - .045 * rod.pitch) : 0
-    hand.rotation.y = mix(blend(6) + twist, hoe ? 1.12 : -1.92 + wrist, assist)
+    hand.rotation.y = mix(blend(6) + twist, hoe ? 1.12 : brace ? .91 : -1.92 + wrist, assist)
     const lean = hoe && !main ? assist * motion.hoe.strike : 0
     shoulder.set(0.175, -0.215 - lean * 0.215, 0.05 - lean * 0.079)
     if (!main && motion.slot === 5) shoulder.z -= rod.offset * assist * .32
-    if (!main && motion.slot === 3) shoulder.z += 0.15 * motion.action
-    model.curl(
+    if (!main && motion.slot === 3) {
+      shoulder.x -= .084 * motion.action
+      shoulder.z -= .075 * motion.action
+    }
+    curl(
       assist
         ? mix(0.18, 1, Math.max(0, (assist - 0.81) / 0.19))
         : holding
@@ -239,8 +307,9 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
             ? (main ? -0.17 : 0.46) * action
             : assist,
     )
+    guided = false
   }
-  return { ...model, root, socket, place, solve, elbow, shoulder }
+  return { ...model, root, socket, place, curl, solve, finish, elbow, shoulder }
 }
 
 function distance(camera: PerspectiveCamera, b: Body) {
@@ -254,9 +323,14 @@ export function hands() {
   const motion = new HandMotion(),
     models = handModels()
   const line = tackle()
+  const butt = new Object3D()
+  butt.position.y = -.193
+  line.grip.add(butt)
   const left = limb(models.left, -1),
     right = limb(models.right, 1)
   const blade = new Vector3(), handle = new Vector3()
+  const interact = fixtureReach(right)
+  const orient = new Quaternion(), inverse = new Quaternion(), angles = new Euler()
   let offering: Object3D | undefined
   let source: Object3D | undefined
   let release = 0
@@ -301,7 +375,7 @@ export function hands() {
     flowers?: Object3D,
     plant?: Object3D,
     animal?: Object3D,
-    serving?: { anchor: Object3D; weight: number; support?: Object3D; shaft?: boolean },
+    serving?: ServingGrip,
     ornament?: Object3D,
   ) {
     let free = Infinity
@@ -334,7 +408,8 @@ export function hands() {
     const grounded = shown === 1 || shown === 3
     // Lift the pouch clear of the seed palette when looking down at a bed.
     const presenting = catchRig.active && shown === 5 && slot === 5 && session.fishing.phase === 'Idle'
-    const follow = presenting ? catchRig.follow : poses[shown]!.left || grounded ? 0 : motion.action * (shown === 2 ? .63 : 1)
+    const follow = presenting ? catchRig.follow : poses[shown]!.left || grounded ? 0 :
+      motion.action * (shown === 2 ? .63 : 1) * (1 - motion.reaching)
     const lean = Math.min(0, pitch + 0.73) * (1 - (grounded ? motion.action : follow))
     // Let the player look around a pouring arm. Counter only the yaw
     // necessary to keep the spout aimed at the accepted plot.
@@ -375,21 +450,24 @@ export function hands() {
       const floorLimit = drop > 0 ? (p.y - land.level - 0.13) / drop : 1
       clearance = Math.min(clearance, extent[1]! * floorLimit)
     }
-    body.scale.setScalar(Math.max(0.085, Math.min(1, clearance / extent[shown]!)))
+    const bare = shown === 0 && !session.decor.held && !session.fixtures.preview
+    const nearScale = bare ? 1 : Math.max(.085, Math.min(1, clearance / extent[shown]!))
+    body.scale.setScalar(mix(nearScale, 1, motion.reaching))
     for (let i = 0; i < tools.length; i++) {
       const tool = tools[i]!
       tool.visible = shown === i + 1
     }
     water.update(shown === 3 && slot === 3 && motion.pour.tilt > 0 ? motion.pour.target : undefined, dt)
     line.update(pose, session.fishing, slot, session.time, motion.rod, steady)
-    const assist = motion.rod.contact * Math.min(1, motion.action * 1.01)
+    const bracing = motion.rod.brace
+    const assist = (bracing || motion.rod.contact) * (1 - motion.lower)
     left.place(
       poses[shown]!,
       motion,
       camera,
       level,
       shown === 1 ? motion.hoe.guide : assist,
-      shown === 1 ? guide : line.knob,
+      shown === 1 ? guide : bracing ? butt : line.knob,
     )
     catchRig.update(session, camera, shown === 5 && slot === 5, dt, steady)
     if (catchRig.active) line.effects.visible = false
@@ -399,11 +477,21 @@ export function hands() {
     let pick
     while ((pick = session.contacts.takeHarvest())) basket.update(pick, session.time)
     basket.update(session.previewEffect, session.time, shown === 4 ? session.effect : undefined, gardening.fruit)
-    const { gesture, preview } = session.fixtures
+    if (shown === 0) interior(session, dt, steady, pitch, flowers, serving, ornament)
+    else hideCarried()
+    left.finish(dt)
+    right.finish(dt)
+  }
+  function hideCarried() {
     if (carried) carried.visible = false
     platter.visible = false
     if (offering) offering.visible = false
-    if (shown !== 0) return
+  }
+  function interior(session: FarmSession, dt: number, steady: boolean, pitch: number,
+    flowers?: Object3D, serving?: ServingGrip,
+    ornament?: Object3D) {
+    hideCarried()
+    const { gesture, preview } = session.fixtures
     if (ornament && session.decor.held) {
       if (source !== ornament) {
         if (offering) body.remove(offering)
@@ -425,10 +513,11 @@ export function hands() {
       offering!.position.set(0,y,-.535)
       offering!.rotation.set(0,yaw,0)
       for (const hand of [left,right]) {
-        hand.socket.position.set(.14,y-.027,-.506)
-        hand.socket.rotation.set(-.42,.26,1.44-.22*Math.sin(turn*Math.PI))
+        const swivel = Math.sin(turn * Math.PI) * (hand === right ? 1 : -1)
+        hand.socket.position.set(.135, y - .008, -.503 + swivel * .033)
+        hand.socket.rotation.set(-.28, .43 + .22 * swivel, -1.22, 'YXZ')
         hand.hand.rotation.set(0,0,0)
-        hand.curl(.26,1,0)
+        hand.curl(.32,0,0,'cradle')
         hand.solve(.25,.25)
       }
       return
@@ -437,8 +526,9 @@ export function hands() {
       release = steady ? 0 : Math.max(0,release-dt/.22)
       body.rotation.x = pitch
       for (const hand of [left,right]) {
-        hand.socket.position.set(.14+.1*(1-release),-.297-.24*(1-release),-.506)
-        hand.socket.rotation.set(-.42,.26,1.44)
+        hand.socket.position.set(.135 + .1*(1-release), -.278 - .24*(1-release), -.503)
+        hand.socket.rotation.set(-.28,.43,-1.22,'YXZ')
+        hand.curl(.14+.18*release,0,0,'cradle')
         hand.hand.rotation.set(0,0,0)
         hand.solve(.25,.25)
       }
@@ -458,54 +548,51 @@ export function hands() {
       carried.scale.setScalar(.55)
       for (const hand of [left, right]) {
         hand.socket.position.set(.22, y + .06, -.45)
-        hand.socket.rotation.set(-.45, .25, 1.25)
+        hand.socket.rotation.set(-.32, .31, -.28)
+        hand.curl(.24 + .31 * lift, 0, 0, 'cradle')
         hand.solve(0, 0)
       }
     } else if (gesture || serving) {
-      let weight
-      if (serving) {
-        serving.anchor.getWorldPosition(handle)
-        weight = serving.weight
-      } else if (gesture) {
-        const b = gesture.body, yaw = b.yaw ?? 0
-        const store = b.id.startsWith('store-door')
-        const x = store ? (b.id.endsWith('-1') ? .79 : -.79) : b.id === 'hearth' ? .72-(session.fixtures.warmth-.5)*.17
-          : b.id === 'door' ? .68 : b.id === 'window' ? -.67 : b.id === 'gate' ? .7 : 0
-        const side = Math.sign((pose.x-b.x)*Math.sin(yaw) + (pose.z-b.z)*Math.cos(yaw))
-        const z = side*(b.d/2 + (b.id === 'drawer' ? .043 : .029))
-        const height = store || b.id === 'door' ? 1.17 : b.id === 'hearth' ? 1.095
-          : b.kind === 'lamp' ? b.h-.34 : b.id === 'gate' ? .84 : b.h/2
-        handle.set(b.x + x*Math.cos(yaw) + z*Math.sin(yaw),
-          land.level + (b.base ?? 0) + height,
-          b.z - x*Math.sin(yaw) + z*Math.cos(yaw))
-        const age = session.time - gesture.start
-        const panel = session.fixtures.panels.find(p => p.body === b)
-        const release = panel ? (panel.open ? 1-panel.progress : panel.progress)*5 : (.48-age)/.19
-        weight = Math.min(1,age/.12,Math.max(0,release))
-        weight = weight*weight*(3-2*weight)
-      } else return
-      if (serving?.support) {
-        serving.support.getWorldPosition(blade)
+      if (!serving) {
+        interact(session, motion.lower)
+        return
+      }
+      const weight = serving.weight * (1 - motion.lower)
+      serving.anchor.getWorldPosition(handle)
+      if (serving.support || serving.cup) {
+        const support = serving.support ?? serving.cup!
+        support.localToWorld(blade.set(0, serving.cup ? -.004 : -.03, 0))
         left.root.worldToLocal(blade)
-        left.socket.position.lerp(blade.clampLength(0,.55), weight)
-        left.socket.rotation.set(mix(left.socket.rotation.x,.42,weight),.42,.32,'YXZ')
-        left.curl(.12+weight*.72,weight,0)
-        left.solve(weight*.36, weight*.36)
+        const lift = serving.cup ? weight * ease((.82 - blade.distanceTo(left.shoulder)) / .19) : weight
+        if (serving.cup) blade.x += .046
+        blade.sub(left.shoulder).clampLength(0,.65).add(left.shoulder)
+        left.socket.position.lerp(blade, lift)
+        left.socket.quaternion.slerp(orient.setFromEuler(angles.set(-.15,.3,-1.28,'YXZ')),lift)
+        left.curl(.12 + lift*.24, 0, 0, 'cradle')
+        left.solve(.26 * lift, .49 * lift)
       }
       right.root.worldToLocal(handle)
       if (handle.z > 0) return
-      // Preserve screen-space contact for distant handles without stretching the arm.
-      handle.clampLength(0,.55)
+      const rim = !!serving.support
+      if (rim) handle.y -= .03
+      const close = ease((.84 - handle.distanceTo(right.shoulder)) / .18)
+      const distant = 1 - close
+      handle.sub(right.shoulder).clampLength(0, .66 - .16 * distant).add(right.shoulder)
+      handle.y -= .12 * distant
       right.socket.position.lerp(handle, weight)
-      if (serving?.shaft) {
-        const shaft = serving.anchor.parent!
-        right.socket.rotation.set(mix(right.socket.rotation.x,shaft.rotation.x,weight),0,shaft.rotation.z,'YXZ')
-        right.hand.rotation.y = weight*.66
-      } else if (serving?.support) {
-        right.socket.rotation.set(mix(right.socket.rotation.x,.42,weight),.42,.32,'YXZ')
-      } else right.socket.rotation.z -= weight*.68
-      right.curl(.12+weight*(serving?.shaft ? .88 : .72),weight,0)
-      right.solve(weight*.36, weight*.36)
+      if (rim) orient.setFromEuler(angles.set(-.15,.3,-1.28,'YXZ'))
+      else {
+        serving.anchor.getWorldQuaternion(orient)
+        orient.premultiply(inverse.copy(body.quaternion).invert())
+        orient.slerp(inverse.setFromEuler(angles.set(-.37,.39,.77,'YXZ')), distant)
+      }
+      right.socket.quaternion.slerp(orient, weight)
+      right.hand.rotation.y = close * weight * (rim ? 0 : serving.shaft ? .52 : .21)
+      const radius = serving.radius ?? .015
+      const pinch = radius < .011
+      right.curl(.13 + weight * (rim ? .26 : .07 + close * .8), rim ? 0 : weight * close, 0,
+        rim ? 'cradle' : pinch ? 'pinch' : 'wrap', radius)
+      right.solve(.36 * weight, .43 * weight)
     }
   }
 
@@ -521,6 +608,7 @@ export function hands() {
     gardening,
     care,
     guide,
+    butt,
     edge,
     left,
     right,

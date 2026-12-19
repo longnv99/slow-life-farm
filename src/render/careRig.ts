@@ -3,15 +3,15 @@ import { BoxGeometry, CylinderGeometry, DoubleSide, Euler, Group, InstancedMesh,
 import { progress, stations, stroke, touchAt, type Gesture } from '../animals/gesture'
 import type { FarmSession } from '../farm/session'
 import { land } from '../world/layout'
+import type { Grasp } from './handModel'
 import { Parts } from './parts'
 
 type Hand = {
   root: Group
   socket: Group
-  hand: Object3D
   shoulder: Vector3
-  sleeve: Object3D
-  curl: (amount: number, holding: number) => void
+  hand: Object3D
+  curl: (amount: number, holding: number, oblique: number, style: Grasp, radius: number) => void
   solve: (grip: number, support: number) => void
 }
 
@@ -70,44 +70,40 @@ export function careRig(group: Group, right: Hand, left: Hand) {
   const target = new Vector3(), point = new Vector3(), palm = new Vector3(), shoulder = new Vector3()
   const rotation = new Quaternion(), angles = new Euler(), particle = new Object3D()
   const up = new Vector3(0,1,0)
-  const forward = new Vector3(0,0,1)
-  const lastPosition = new Vector3(), lastRotation = new Quaternion()
+  const excess = new Vector3(), inverse = new Quaternion()
+  const lastOffset = new Vector3(), lastPosition = new Vector3(), lastRotation = new Quaternion()
   let previous: Gesture | undefined
   let released = 0
   let hand = right
-  function reach(weight: number, yaw: number, pitch: number, roll: number, grip: number) {
+  function reach(weight: number, yaw: number, pitch: number, roll: number, grip: number,
+    style: Grasp = 'wrap', radius = .017) {
     const { root, socket } = hand
     root.worldToLocal(target)
     rotation.setFromEuler(angles.set(pitch,yaw,roll,'YXZ'))
     socket.position.lerp(target, weight)
     socket.quaternion.slerp(rotation,weight)
+    // The animal socket is the world-space IK goal and follows its moving
+    // joint. At the outer interaction radius, make a shorter accompanying
+    // gesture. Limit the visible effector, including any object in its palm.
+    excess.subVectors(socket.position, hand.shoulder)
+    const distance = excess.length()
+    const gap = Math.max(0, distance - .61)
+    const assist = progress(gap / .36)
+    hand.hand.position.copy(excess).multiplyScalar(-gap / Math.max(distance,.001))
+    hand.hand.position.x += assist * .058
+    hand.hand.position.y -= assist * .054
+    hand.hand.position.applyQuaternion(inverse.copy(socket.quaternion).invert())
+    lastOffset.copy(hand.hand.position)
     hand.hand.rotation.y *= 1-weight
-    hand.curl(.18 + (grip-.18)*weight, grip > .8 ? weight : 0)
-    solve(weight)
+    hand.curl(.18 + (grip-.18)*weight, grip > .8 ? weight : 0,0,style,radius)
+    hand.solve(0,weight*.28)
     lastPosition.copy(socket.position)
     lastRotation.copy(socket.quaternion)
-    socket.getWorldPosition(palm)
+    hand.hand.getWorldPosition(palm)
   }
 
-  function solve(weight: number) {
-    const { socket } = hand
-    // Lean the shoulder along the reach, keeping the wrist and cuff together.
-    // The upper sleeve continues out of frame towards its original shoulder.
-    shoulder.copy(hand.shoulder)
-    point.subVectors(socket.position, shoulder)
-    const lean = Math.max(0, point.length()-.54)
-    hand.shoulder.addScaledVector(point.normalize(), lean)
-    hand.solve(0,weight*.28)
-    if (lean) {
-      point.subVectors(shoulder,hand.sleeve.position)
-      hand.sleeve.scale.z = point.length()/.305
-      hand.sleeve.quaternion.setFromUnitVectors(forward,point.normalize())
-      hand.shoulder.copy(shoulder)
-    }
-  }
 
   function update(session: FarmSession, slot: number, lower: number, anchor?: Object3D) {
-    hand.sleeve.scale.z = 1
     objects.visible = false
     const g = session.caring
     if (!g || g.intent.slot !== slot || g.intent.state === 'failed') {
@@ -120,7 +116,8 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       if (retract) {
         hand.socket.position.lerp(lastPosition,retract)
         hand.socket.quaternion.slerp(lastRotation,retract)
-        solve(retract)
+        hand.hand.position.copy(lastOffset).multiplyScalar(retract)
+        hand.solve(0,retract*.28)
       }
       return
     }
@@ -147,7 +144,9 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       const y = k === 'chicken' ? .116 : k === 'duck' ? .104 : k === 'sheep' ? .18 : .155
       anchor.localToWorld(target.set(k === 'chicken' ? -.045 : 0, y, (bird ? .041 : .095)*(1-rub)))
       target.y += .012
-      reach(weight,.41,-.27+.16*rub,1.45,.065+.09*rub)
+      const sweep = bird ? .082 : .19
+      reach(weight,.32+sweep*rub,bird ? -.49+.16*rub : -.21+.085*rub,
+        1.34+.12*rub,.105+.13*rub,'stroke')
     } else if (held && anchor) {
       const wool = kind === 'wool', cow = k === 'cow'
       const cycle = Math.max(0, stroke(g, Math.min(duration,age)))
@@ -176,10 +175,11 @@ export function careRig(group: Group, right: Hand, left: Hand) {
           kit.stream.quaternion.setFromUnitVectors(up,point.sub(target).normalize())
         }
       }
-      reach(weight,.43,wool ? -.31 : -.48,wool ? .73 : .16,wool ? .33+.39*press : .46+.45*press)
+      reach(weight,.43 + (wool ? .21*press*flank : 0),wool ? -.31-.23*press : -.48+.15*press,
+        wool ? .73 : .16,wool ? .33+.39*press : .46+.45*press, wool ? 'pinch' : 'wrap')
       if (wool && age >= duration && intent.state === 'saved') {
         kit.wool.visible = true
-        hand.socket.localToWorld(kit.wool.position.set(-.022,0,-.025))
+        hand.hand.localToWorld(kit.wool.position.set(-.022,0,-.025))
         kit.wool.scale.setScalar(.74*weight)
       }
     } else if (kind === 'clean' && anchor && b) {
@@ -194,11 +194,11 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       target.set(b.x-.09,land.level+(k === 'duck' ? .85 : 1.2),b.z-.17)
       target.lerp(point.set(.26,-.33,-.47).applyAxisAngle(up,yaw).add(body.position), lift)
       target.y += .051+.26*Math.sin(lift*Math.PI)
-      reach(weight,.32,-.27,.98-1.67*lift,.15+.27*progress(age/hit))
+      reach(weight,.32,-.27,.98-2.17*lift,.15+.33*progress(age/hit),'cradle')
       if (age >= hit) {
         const egg = k === 'duck' ? kit.duck : kit.hen
         egg.visible = true
-        hand.socket.localToWorld(egg.position.set(-.026,0,-.029))
+        hand.hand.localToWorld(egg.position.set(-.026,0,-.029))
         egg.scale.setScalar(weight)
       }
     } else if (b && (kind === 'water' || kind === 'food')) {
@@ -209,7 +209,9 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       target.x += .18*side*Math.cos(yaw)
       target.z -= .18*side*Math.sin(yaw)
       target.y += .062
-      reach(weight,.28,water ? -.1 : -.12-.52*pour,water ? -.04 : -1.23+2.53*pour,water ? .96 : .48-.31*pour)
+      reach(weight,water ? 0 : .28,water ? -1.58*pour : -.12-.52*pour,
+        water ? 0 : -1.23+2.53*pour,water ? .96 : .48-.31*pour,
+        water ? 'wrap' : bird ? 'cradle' : 'pinch',water ? .01 : .017)
       const held = water ? kit.cup : bird ? kit.grain : kit.hay
       held.visible = true
       held.rotation.set(-1.58*pour,yaw,0,'YXZ')

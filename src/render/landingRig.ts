@@ -181,8 +181,8 @@ export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tack
     left.socket.quaternion.slerp(rotation, support)
     left.hand.rotation.y *= 1 - support
     if (support) {
-      left.curl(.16 + .28 * lift * (1 - offer), 0)
-      left.solve(0, .46)
+      left.curl(.15 + .29 * lift * (1 - offer), 0, 0, 'cradle')
+      left.solve(.17 * lift, .46 * support)
     }
     const { mesh, flex, depth } = current
     if (keep) {

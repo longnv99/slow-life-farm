@@ -111,9 +111,9 @@ export function teaSet(parent: Group, table: Body) {
       m.material.opacity = .43*Math.sin(u*Math.PI)*fill*(1-lift)
     }
     if (!drink?.kind) return
-    if (t<1.98) return { anchor:grip, weight:ease(t,0,.24)-ease(t,1.77,1.98) }
-    if (t<2.73) return { anchor:stem, weight:ease(t,1.98,2.14)-ease(t,2.58,2.73) }
-    return { anchor:handle, weight:ease(t,2.73,2.98)-ease(t,serving.down,serving.end) }
+    if (t<1.98) return { anchor:grip, radius:.017, weight:ease(t,0,.24)-ease(t,1.77,1.98) }
+    if (t<2.73) return { anchor:stem, shaft:true, radius:.006, weight:ease(t,1.98,2.14)-ease(t,2.58,2.73) }
+    return { anchor:handle, radius:.008, cup, weight:ease(t,2.73,2.98)-ease(t,serving.down,serving.end) }
   }
   return { update, cup, pot, stream, liquid }
 }

@@ -1,0 +1,1307 @@
+{
+  "base": "79e6c81b4aad1785c07bb59f951ff984ef1ede92",
+  "session": "hands093a-xe",
+  "conditions": "hands093a-xe-med",
+  "routes": {
+    "cabin": {
+      "source": [
+        "test-results/run-QRc2Bv",
+        "test-results/hands093a/p2/cabin"
+      ],
+      "before": {
+        "build": "fcce3cbb033151e0bfa843c565eaeeab98c2e3101ef36f033e2e9ecc5b44d6ae",
+        "dist": "b828afa95ef1b1998574c9516e6ff4a97bd579c58112336d6ac0fccbc4b34edb",
+        "samples": [
+          {
+            "route": "cabin",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 357,
+            "ms": 60114.299999999996,
+            "mean": 5.938686801642871,
+            "fps": 5.998800239952114,
+            "p95": 200,
+            "p99": 250,
+            "maxFrameMs": 316.59999999999854,
+            "longFrames50ms": 356,
+            "longFrames100ms": 356,
+            "medianDraws": 52,
+            "maxDraws": 83,
+            "before": {
+              "usedSize": 40056712,
+              "totalSize": 93712384,
+              "embedderHeapUsedSize": 3038240,
+              "backingStorageSize": 26082723
+            },
+            "after": {
+              "usedSize": 27128284,
+              "totalSize": 28278784,
+              "embedderHeapUsedSize": 2393720,
+              "backingStorageSize": 20390162
+            }
+          },
+          {
+            "route": "cabin",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 342,
+            "ms": 60064.299999999996,
+            "mean": 5.693898039267919,
+            "fps": 5.998800239952114,
+            "p95": 216.70000000000437,
+            "p99": 299.89999999999964,
+            "maxFrameMs": 500,
+            "longFrames50ms": 338,
+            "longFrames100ms": 338,
+            "medianDraws": 52,
+            "maxDraws": 83,
+            "before": {
+              "usedSize": 48218180,
+              "totalSize": 99471360,
+              "embedderHeapUsedSize": 3032952,
+              "backingStorageSize": 26763539
+            },
+            "after": {
+              "usedSize": 26522128,
+              "totalSize": 27492352,
+              "embedderHeapUsedSize": 2392528,
+              "backingStorageSize": 20390162
+            }
+          },
+          {
+            "route": "cabin",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 313,
+            "ms": 60097.6,
+            "mean": 5.208194670003461,
+            "fps": 5.455537370430901,
+            "p95": 266.6999999999971,
+            "p99": 300,
+            "maxFrameMs": 383.2999999999993,
+            "longFrames50ms": 310,
+            "longFrames100ms": 310,
+            "medianDraws": 52,
+            "maxDraws": 83,
+            "before": {
+              "usedSize": 37624680,
+              "totalSize": 77996032,
+              "embedderHeapUsedSize": 2910528,
+              "backingStorageSize": 26082467
+            },
+            "after": {
+              "usedSize": 26248996,
+              "totalSize": 27230208,
+              "embedderHeapUsedSize": 2321568,
+              "backingStorageSize": 20390162
+            }
+          }
+        ]
+      },
+      "after": {
+        "build": "541c8444cbe4a9f7b912cee3a7402d5f40ad83a2c232124080253bca173bf1c0",
+        "dist": "70ebee4d189fb29acc0d674155bd9a1f1e6bbe78551e74fa4e3e348431b1a147",
+        "samples": [
+          {
+            "route": "cabin",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 360,
+            "ms": 60097.7,
+            "mean": 5.990245882953924,
+            "fps": 5.998800239952114,
+            "p95": 183.3000000000029,
+            "p99": 183.40000000000873,
+            "maxFrameMs": 450,
+            "longFrames50ms": 358,
+            "longFrames100ms": 358,
+            "medianDraws": 52,
+            "maxDraws": 83,
+            "before": {
+              "usedSize": 47207516,
+              "totalSize": 97951744,
+              "embedderHeapUsedSize": 3036936,
+              "backingStorageSize": 27166489
+            },
+            "after": {
+              "usedSize": 26670240,
+              "totalSize": 28016640,
+              "embedderHeapUsedSize": 2366168,
+              "backingStorageSize": 20793112
+            }
+          },
+          {
+            "route": "cabin",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 358,
+            "ms": 60080.899999999994,
+            "mean": 5.958632443921447,
+            "fps": 5.998800239952114,
+            "p95": 183.39999999999782,
+            "p99": 183.40000000000146,
+            "maxFrameMs": 466.60000000000036,
+            "longFrames50ms": 356,
+            "longFrames100ms": 356,
+            "medianDraws": 52,
+            "maxDraws": 83,
+            "before": {
+              "usedSize": 47312668,
+              "totalSize": 97583104,
+              "embedderHeapUsedSize": 2896968,
+              "backingStorageSize": 26445473
+            },
+            "after": {
+              "usedSize": 26602804,
+              "totalSize": 27754496,
+              "embedderHeapUsedSize": 2350864,
+              "backingStorageSize": 20793112
+            }
+          },
+          {
+            "route": "cabin",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 361,
+            "ms": 60114.2,
+            "mean": 6.005236699481986,
+            "fps": 5.998800239952114,
+            "p95": 183.3000000000029,
+            "p99": 183.40000000000146,
+            "maxFrameMs": 433.3000000000011,
+            "longFrames50ms": 359,
+            "longFrames100ms": 359,
+            "medianDraws": 52,
+            "maxDraws": 83,
+            "before": {
+              "usedSize": 37343224,
+              "totalSize": 76423168,
+              "embedderHeapUsedSize": 3034320,
+              "backingStorageSize": 26445217
+            },
+            "after": {
+              "usedSize": 26657908,
+              "totalSize": 28016640,
+              "embedderHeapUsedSize": 2347280,
+              "backingStorageSize": 20793112
+            }
+          }
+        ]
+      },
+      "comparison": {
+        "flags": [
+          "repeated >100ms frames"
+        ],
+        "warnings": [
+          "more long frames"
+        ],
+        "delta": {
+          "mean": {
+            "before": 5.693898039267919,
+            "after": 5.990245882953924,
+            "percent": 5.204656663014425
+          },
+          "fps": {
+            "before": 5.998800239952114,
+            "after": 5.998800239952114,
+            "percent": 0
+          },
+          "maxDraws": {
+            "before": 83,
+            "after": 83,
+            "percent": 0
+          },
+          "p95": {
+            "before": 216.70000000000437,
+            "after": 183.3000000000029,
+            "percent": -15.41301338255689
+          },
+          "p99": {
+            "before": 299.89999999999964,
+            "after": 183.40000000000146,
+            "percent": -38.846282094030784
+          },
+          "longFrames50ms": {
+            "before": 338,
+            "after": 358,
+            "percent": 5.9171597633136095
+          },
+          "longFrames100ms": {
+            "before": 338,
+            "after": 358,
+            "percent": 5.9171597633136095
+          }
+        },
+        "comparison": "review against AC and preset budget"
+      }
+    },
+    "garden": {
+      "source": [
+        "test-results/run-FtcnW2",
+        "test-results/hands093a/p2/garden"
+      ],
+      "before": {
+        "build": "fcce3cbb033151e0bfa843c565eaeeab98c2e3101ef36f033e2e9ecc5b44d6ae",
+        "dist": "b828afa95ef1b1998574c9516e6ff4a97bd579c58112336d6ac0fccbc4b34edb",
+        "samples": [
+          {
+            "route": "garden",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 630,
+            "ms": 60031,
+            "mean": 10.49457780146924,
+            "fps": 11.990407673859655,
+            "p95": 133.29999999999563,
+            "p99": 166.59999999999854,
+            "maxFrameMs": 316.70000000000437,
+            "longFrames50ms": 622,
+            "longFrames100ms": 139,
+            "medianDraws": 39,
+            "maxDraws": 64,
+            "before": {
+              "usedSize": 36095208,
+              "totalSize": 90406912,
+              "embedderHeapUsedSize": 2843360,
+              "backingStorageSize": 20389877
+            },
+            "after": {
+              "usedSize": 28616360,
+              "totalSize": 30113792,
+              "embedderHeapUsedSize": 3229224,
+              "backingStorageSize": 20390228
+            }
+          },
+          {
+            "route": "garden",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 685,
+            "ms": 60031,
+            "mean": 11.410771101597508,
+            "fps": 12.004801920767887,
+            "p95": 100.09999999999854,
+            "p99": 133.40000000000146,
+            "maxFrameMs": 233.40000000000146,
+            "longFrames50ms": 675,
+            "longFrames100ms": 46,
+            "medianDraws": 39,
+            "maxDraws": 64,
+            "before": {
+              "usedSize": 46415408,
+              "totalSize": 98533376,
+              "embedderHeapUsedSize": 2942680,
+              "backingStorageSize": 20390478
+            },
+            "after": {
+              "usedSize": 28603224,
+              "totalSize": 30900224,
+              "embedderHeapUsedSize": 3198776,
+              "backingStorageSize": 20390133
+            }
+          },
+          {
+            "route": "garden",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 662,
+            "ms": 60014.399999999994,
+            "mean": 11.030685968700846,
+            "fps": 11.990407673861748,
+            "p95": 116.69999999999709,
+            "p99": 166.70000000000073,
+            "maxFrameMs": 400.09999999999854,
+            "longFrames50ms": 655,
+            "longFrames100ms": 79,
+            "medianDraws": 39,
+            "maxDraws": 64,
+            "before": {
+              "usedSize": 33100732,
+              "totalSize": 99319808,
+              "embedderHeapUsedSize": 2858784,
+              "backingStorageSize": 20389177
+            },
+            "after": {
+              "usedSize": 28451168,
+              "totalSize": 31162368,
+              "embedderHeapUsedSize": 3454112,
+              "backingStorageSize": 20390199
+            }
+          }
+        ]
+      },
+      "after": {
+        "build": "541c8444cbe4a9f7b912cee3a7402d5f40ad83a2c232124080253bca173bf1c0",
+        "dist": "70ebee4d189fb29acc0d674155bd9a1f1e6bbe78551e74fa4e3e348431b1a147",
+        "samples": [
+          {
+            "route": "garden",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 702,
+            "ms": 60014.2,
+            "mean": 11.697231655174942,
+            "fps": 12.004801920767887,
+            "p95": 100,
+            "p99": 100.10000000000582,
+            "maxFrameMs": 250,
+            "longFrames50ms": 696,
+            "longFrames100ms": 18,
+            "medianDraws": 39,
+            "maxDraws": 65,
+            "before": {
+              "usedSize": 36756016,
+              "totalSize": 85950464,
+              "embedderHeapUsedSize": 2735032,
+              "backingStorageSize": 20792128
+            },
+            "after": {
+              "usedSize": 28328448,
+              "totalSize": 31162368,
+              "embedderHeapUsedSize": 3573248,
+              "backingStorageSize": 20793179
+            }
+          },
+          {
+            "route": "garden",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 703,
+            "ms": 60064.299999999996,
+            "mean": 11.704123747384054,
+            "fps": 12.004801920767887,
+            "p95": 100,
+            "p99": 116.69999999999709,
+            "maxFrameMs": 233.20000000000073,
+            "longFrames50ms": 694,
+            "longFrames100ms": 30,
+            "medianDraws": 38,
+            "maxDraws": 64,
+            "before": {
+              "usedSize": 33102736,
+              "totalSize": 98897920,
+              "embedderHeapUsedSize": 3106192,
+              "backingStorageSize": 20795868
+            },
+            "after": {
+              "usedSize": 29682892,
+              "totalSize": 33259520,
+              "embedderHeapUsedSize": 3463768,
+              "backingStorageSize": 20793179
+            }
+          },
+          {
+            "route": "garden",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 579,
+            "ms": 60114.200000000004,
+            "mean": 9.631667725761966,
+            "fps": 9.990009990010135,
+            "p95": 133.39999999999418,
+            "p99": 133.40000000000873,
+            "maxFrameMs": 350,
+            "longFrames50ms": 574,
+            "longFrames100ms": 291,
+            "medianDraws": 40,
+            "maxDraws": 106,
+            "before": {
+              "usedSize": 26046576,
+              "totalSize": 98009088,
+              "embedderHeapUsedSize": 3039592,
+              "backingStorageSize": 20794328
+            },
+            "after": {
+              "usedSize": 27830220,
+              "totalSize": 31424512,
+              "embedderHeapUsedSize": 3051368,
+              "backingStorageSize": 20792974
+            }
+          }
+        ]
+      },
+      "comparison": {
+        "flags": [
+          "repeated >100ms frames"
+        ],
+        "warnings": [
+          "more long frames"
+        ],
+        "delta": {
+          "mean": {
+            "before": 11.030685968700846,
+            "after": 11.697231655174942,
+            "percent": 6.042649463191995
+          },
+          "fps": {
+            "before": 11.990407673861748,
+            "after": 12.004801920767887,
+            "percent": 0.12004801919719363
+          },
+          "maxDraws": {
+            "before": 64,
+            "after": 65,
+            "percent": 1.5625
+          },
+          "p95": {
+            "before": 116.69999999999709,
+            "after": 100,
+            "percent": -14.310197086544564
+          },
+          "p99": {
+            "before": 166.59999999999854,
+            "after": 116.69999999999709,
+            "percent": -29.95198079231806
+          },
+          "longFrames50ms": {
+            "before": 655,
+            "after": 694,
+            "percent": 5.9541984732824424
+          },
+          "longFrames100ms": {
+            "before": 79,
+            "after": 30,
+            "percent": -62.0253164556962
+          }
+        },
+        "comparison": "review against AC and preset budget"
+      }
+    },
+    "dock": {
+      "source": [
+        "test-results/run-ZwNX0r",
+        "test-results/hands093a/p2/dock"
+      ],
+      "before": {
+        "build": "fcce3cbb033151e0bfa843c565eaeeab98c2e3101ef36f033e2e9ecc5b44d6ae",
+        "dist": "b828afa95ef1b1998574c9516e6ff4a97bd579c58112336d6ac0fccbc4b34edb",
+        "samples": [
+          {
+            "route": "dock",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 648,
+            "ms": 60064.399999999994,
+            "mean": 10.78842042873982,
+            "fps": 11.990407673860702,
+            "p95": 116.70000000000437,
+            "p99": 133.39999999999418,
+            "maxFrameMs": 266.7000000000007,
+            "longFrames50ms": 644,
+            "longFrames100ms": 176,
+            "medianDraws": 49,
+            "maxDraws": 67,
+            "before": {
+              "usedSize": 25833412,
+              "totalSize": 95576064,
+              "embedderHeapUsedSize": 2157552,
+              "backingStorageSize": 20387748
+            },
+            "after": {
+              "usedSize": 26919772,
+              "totalSize": 35356672,
+              "embedderHeapUsedSize": 4203328,
+              "backingStorageSize": 20388312
+            }
+          },
+          {
+            "route": "dock",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 688,
+            "ms": 60047.59999999999,
+            "mean": 11.457576988922124,
+            "fps": 11.990407673861748,
+            "p95": 116.69999999999709,
+            "p99": 116.79999999999563,
+            "maxFrameMs": 233.29999999999927,
+            "longFrames50ms": 684,
+            "longFrames100ms": 97,
+            "medianDraws": 49,
+            "maxDraws": 67,
+            "before": {
+              "usedSize": 37305740,
+              "totalSize": 77312000,
+              "embedderHeapUsedSize": 2950064,
+              "backingStorageSize": 26085866
+            },
+            "after": {
+              "usedSize": 29496740,
+              "totalSize": 35356672,
+              "embedderHeapUsedSize": 4181064,
+              "backingStorageSize": 20388311
+            }
+          },
+          {
+            "route": "dock",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 690,
+            "ms": 60064.3,
+            "mean": 11.487689026593166,
+            "fps": 11.990407673861748,
+            "p95": 116.69999999999709,
+            "p99": 116.70000000000437,
+            "maxFrameMs": 183.29999999999927,
+            "longFrames50ms": 685,
+            "longFrames100ms": 97,
+            "medianDraws": 49,
+            "maxDraws": 67,
+            "before": {
+              "usedSize": 42511944,
+              "totalSize": 97759232,
+              "embedderHeapUsedSize": 2889680,
+              "backingStorageSize": 27094114
+            },
+            "after": {
+              "usedSize": 28676748,
+              "totalSize": 35094528,
+              "embedderHeapUsedSize": 3669032,
+              "backingStorageSize": 20388311
+            }
+          }
+        ]
+      },
+      "after": {
+        "build": "541c8444cbe4a9f7b912cee3a7402d5f40ad83a2c232124080253bca173bf1c0",
+        "dist": "70ebee4d189fb29acc0d674155bd9a1f1e6bbe78551e74fa4e3e348431b1a147",
+        "samples": [
+          {
+            "route": "dock",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 675,
+            "ms": 60030.9,
+            "mean": 11.244209232245394,
+            "fps": 11.990407673860702,
+            "p95": 116.70000000000073,
+            "p99": 116.80000000000291,
+            "maxFrameMs": 200,
+            "longFrames50ms": 669,
+            "longFrames100ms": 117,
+            "medianDraws": 48,
+            "maxDraws": 66,
+            "before": {
+              "usedSize": 44168964,
+              "totalSize": 79704064,
+              "embedderHeapUsedSize": 2949448,
+              "backingStorageSize": 28222496
+            },
+            "after": {
+              "usedSize": 28204944,
+              "totalSize": 35356672,
+              "embedderHeapUsedSize": 4090832,
+              "backingStorageSize": 20791261
+            }
+          },
+          {
+            "route": "dock",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 689,
+            "ms": 60031,
+            "mean": 11.477403341606836,
+            "fps": 11.990407673861748,
+            "p95": 116.69999999999709,
+            "p99": 116.79999999999563,
+            "maxFrameMs": 200,
+            "longFrames50ms": 684,
+            "longFrames100ms": 111,
+            "medianDraws": 48,
+            "maxDraws": 66,
+            "before": {
+              "usedSize": 29747756,
+              "totalSize": 95838208,
+              "embedderHeapUsedSize": 2034216,
+              "backingStorageSize": 20791475
+            },
+            "after": {
+              "usedSize": 26822364,
+              "totalSize": 35618816,
+              "embedderHeapUsedSize": 4108768,
+              "backingStorageSize": 20791262
+            }
+          },
+          {
+            "route": "dock",
+            "duration": 60000,
+            "browser": "160.0.8195.19",
+            "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "width": 1366,
+            "height": 768,
+            "dpr": 1,
+            "frames": 694,
+            "ms": 60014.2,
+            "mean": 11.563929869930783,
+            "fps": 12.004801920767887,
+            "p95": 116.60000000000582,
+            "p99": 116.70000000000437,
+            "maxFrameMs": 266.6999999999971,
+            "longFrames50ms": 689,
+            "longFrames100ms": 84,
+            "medianDraws": 48,
+            "maxDraws": 66,
+            "before": {
+              "usedSize": 24742704,
+              "totalSize": 95838208,
+              "embedderHeapUsedSize": 1953024,
+              "backingStorageSize": 20790697
+            },
+            "after": {
+              "usedSize": 28964424,
+              "totalSize": 35356672,
+              "embedderHeapUsedSize": 4189832,
+              "backingStorageSize": 20791261
+            }
+          }
+        ]
+      },
+      "comparison": {
+        "flags": [
+          "repeated >100ms frames"
+        ],
+        "warnings": [],
+        "delta": {
+          "mean": {
+            "before": 11.457576988922124,
+            "after": 11.477403341606836,
+            "percent": 0.17304140922536318
+          },
+          "fps": {
+            "before": 11.990407673861748,
+            "after": 11.990407673861748,
+            "percent": 0
+          },
+          "maxDraws": {
+            "before": 67,
+            "after": 66,
+            "percent": -1.492537313432836
+          },
+          "p95": {
+            "before": 116.69999999999709,
+            "after": 116.69999999999709,
+            "percent": 0
+          },
+          "p99": {
+            "before": 116.79999999999563,
+            "after": 116.79999999999563,
+            "percent": 0
+          },
+          "longFrames50ms": {
+            "before": 684,
+            "after": 684,
+            "percent": 0
+          },
+          "longFrames100ms": {
+            "before": 97,
+            "after": 111,
+            "percent": 14.43298969072165
+          }
+        },
+        "comparison": "review against AC and preset budget"
+      }
+    }
+  },
+  "cpu": {
+    "before": {
+      "buildMs": 127.2029,
+      "columns": "vertices, triangles (each)",
+      "hand": [
+        2812,
+        5216
+      ],
+      "arm": [
+        1920,
+        3712
+      ],
+      "upper": [
+        512,
+        960
+      ],
+      "tools": [
+        [
+          1640,
+          3072
+        ],
+        [
+          1784,
+          3008
+        ],
+        [
+          1760,
+          3192
+        ],
+        [
+          9448,
+          16248
+        ]
+      ],
+      "angle": [
+        {
+          "slot": 1,
+          "active": 0,
+          "wrist": [
+            0.3225,
+            -0.54979,
+            -0.14833
+          ],
+          "elbow": [
+            0.37392,
+            -0.44202,
+            0.09383
+          ],
+          "elbowAngle": 92.52274,
+          "bend": 30.95471
+        },
+        {
+          "slot": 1,
+          "active": 1,
+          "wrist": [
+            0.28596,
+            -0.17569,
+            -0.46481
+          ],
+          "elbow": [
+            0.33276,
+            -0.24806,
+            -0.20893
+          ],
+          "elbowAngle": 133.30223,
+          "bend": 37.62141
+        },
+        {
+          "slot": 2,
+          "active": 0,
+          "wrist": [
+            0.35038,
+            -0.42973,
+            -0.2757
+          ],
+          "elbow": [
+            0.44279,
+            -0.32688,
+            -0.04379
+          ],
+          "elbowAngle": 95.93275,
+          "bend": 38.34076
+        },
+        {
+          "slot": 2,
+          "active": 1,
+          "wrist": [
+            0.22851,
+            -0.46897,
+            -0.22212
+          ],
+          "elbow": [
+            0.41294,
+            -0.37974,
+            -0.04627
+          ],
+          "elbowAngle": 81.44088,
+          "bend": 30.70989
+        },
+        {
+          "slot": 3,
+          "active": 0,
+          "wrist": [
+            0.35215,
+            -0.44548,
+            -0.31712
+          ],
+          "elbow": [
+            0.42242,
+            -0.33708,
+            -0.08003
+          ],
+          "elbowAngle": 108.90042,
+          "bend": 40.88203
+        },
+        {
+          "slot": 3,
+          "active": 1,
+          "wrist": [
+            0.35569,
+            -0.22281,
+            -0.39643
+          ],
+          "elbow": [
+            0.41625,
+            -0.19172,
+            -0.13515
+          ],
+          "elbowAngle": 113.65699,
+          "bend": 34.91915
+        },
+        {
+          "slot": 4,
+          "active": 0,
+          "wrist": [
+            0.37246,
+            -0.44732,
+            -0.30045
+          ],
+          "elbow": [
+            0.43217,
+            -0.33409,
+            -0.06272
+          ],
+          "elbowAngle": 107.61837,
+          "bend": 13.67092
+        },
+        {
+          "slot": 4,
+          "active": 1,
+          "wrist": [
+            0.38495,
+            -0.28917,
+            -0.34179
+          ],
+          "elbow": [
+            0.44621,
+            -0.21491,
+            -0.08953
+          ],
+          "elbowAngle": 103.03691,
+          "bend": 41.29506
+        },
+        {
+          "slot": 5,
+          "active": 0,
+          "wrist": [
+            0.34322,
+            -0.45703,
+            -0.24119
+          ],
+          "elbow": [
+            0.44283,
+            -0.34475,
+            -0.01676
+          ],
+          "elbowAngle": 91.99922,
+          "bend": 17.39126
+        },
+        {
+          "slot": 5,
+          "active": 1,
+          "wrist": [
+            0.33,
+            -0.35151,
+            -0.3362
+          ],
+          "elbow": [
+            0.43404,
+            -0.27831,
+            -0.09804
+          ],
+          "elbowAngle": 99.04232,
+          "bend": 26.824
+        },
+        {
+          "slot": 6,
+          "active": 0,
+          "wrist": [
+            0.33612,
+            -0.46304,
+            -0.26459
+          ],
+          "elbow": [
+            0.43308,
+            -0.35114,
+            -0.0388
+          ],
+          "elbowAngle": 97.15899,
+          "bend": 11.17166
+        },
+        {
+          "slot": 6,
+          "active": 1,
+          "wrist": [
+            0.22608,
+            -0.19235,
+            -0.32471
+          ],
+          "elbow": [
+            0.36623,
+            -0.34319,
+            -0.15006
+          ],
+          "elbowAngle": 82.18627,
+          "bend": 4.30176
+        }
+      ],
+      "ticks": [
+        {
+          "slot": 1,
+          "p50": 0.1291,
+          "p95": 0.2339,
+          "max": 0.9096
+        },
+        {
+          "slot": 2,
+          "p50": 0.0919,
+          "p95": 0.1385,
+          "max": 0.5467
+        },
+        {
+          "slot": 3,
+          "p50": 0.0771,
+          "p95": 0.1038,
+          "max": 0.4795
+        },
+        {
+          "slot": 4,
+          "p50": 0.0766,
+          "p95": 0.1055,
+          "max": 0.4703
+        },
+        {
+          "slot": 5,
+          "p50": 0.0769,
+          "p95": 0.1,
+          "max": 0.4465
+        },
+        {
+          "slot": 6,
+          "p50": 0.0915,
+          "p95": 0.1316,
+          "max": 0.5672
+        }
+      ]
+    },
+    "after": {
+      "buildMs": 186.8234,
+      "columns": "vertices, triangles (each)",
+      "hand": [
+        3360,
+        6352
+      ],
+      "arm": [
+        1728,
+        3360
+      ],
+      "upper": [
+        864,
+        1632
+      ],
+      "tools": [
+        [
+          1640,
+          3072
+        ],
+        [
+          1784,
+          3008
+        ],
+        [
+          1760,
+          3192
+        ],
+        [
+          9448,
+          16248
+        ]
+      ],
+      "angle": [
+        {
+          "slot": 1,
+          "active": 0,
+          "wrist": [
+            0.30071,
+            -0.55428,
+            -0.12057
+          ],
+          "elbow": [
+            0.38145,
+            -0.43231,
+            0.10638
+          ],
+          "elbowAngle": 87.93962,
+          "bend": 31.24836
+        },
+        {
+          "slot": 1,
+          "active": 1,
+          "wrist": [
+            0.29892,
+            -0.24264,
+            -0.36681
+          ],
+          "elbow": [
+            0.39822,
+            -0.32155,
+            -0.12846
+          ],
+          "elbowAngle": 98.35307,
+          "bend": 36.21711
+        },
+        {
+          "slot": 2,
+          "active": 0,
+          "wrist": [
+            0.35038,
+            -0.42973,
+            -0.2757
+          ],
+          "elbow": [
+            0.43158,
+            -0.36045,
+            -0.02769
+          ],
+          "elbowAngle": 95.93275,
+          "bend": 46.42634
+        },
+        {
+          "slot": 2,
+          "active": 1,
+          "wrist": [
+            0.23787,
+            -0.46252,
+            -0.24049
+          ],
+          "elbow": [
+            0.39253,
+            -0.41549,
+            -0.02424
+          ],
+          "elbowAngle": 84.31333,
+          "bend": 36.26998
+        },
+        {
+          "slot": 3,
+          "active": 0,
+          "wrist": [
+            0.35215,
+            -0.44548,
+            -0.31712
+          ],
+          "elbow": [
+            0.37677,
+            -0.42101,
+            -0.04936
+          ],
+          "elbowAngle": 108.90042,
+          "bend": 26.38034
+        },
+        {
+          "slot": 3,
+          "active": 1,
+          "wrist": [
+            0.35569,
+            -0.22281,
+            -0.39643
+          ],
+          "elbow": [
+            0.4006,
+            -0.29335,
+            -0.13971
+          ],
+          "elbowAngle": 113.65699,
+          "bend": 26.33555
+        },
+        {
+          "slot": 4,
+          "active": 0,
+          "wrist": [
+            0.37246,
+            -0.44732,
+            -0.30045
+          ],
+          "elbow": [
+            0.40721,
+            -0.39184,
+            -0.03851
+          ],
+          "elbowAngle": 107.61837,
+          "bend": 21.38642
+        },
+        {
+          "slot": 4,
+          "active": 1,
+          "wrist": [
+            0.33472,
+            -0.26517,
+            -0.34158
+          ],
+          "elbow": [
+            0.44015,
+            -0.2626,
+            -0.09303
+          ],
+          "elbowAngle": 95.37824,
+          "bend": 54.56481
+        },
+        {
+          "slot": 5,
+          "active": 0,
+          "wrist": [
+            0.34322,
+            -0.45703,
+            -0.24119
+          ],
+          "elbow": [
+            0.4188,
+            -0.3939,
+            0.01021
+          ],
+          "elbowAngle": 91.99922,
+          "bend": 28.31197
+        },
+        {
+          "slot": 5,
+          "active": 1,
+          "wrist": [
+            0.33,
+            -0.35151,
+            -0.3362
+          ],
+          "elbow": [
+            0.42203,
+            -0.33471,
+            -0.08292
+          ],
+          "elbowAngle": 99.04232,
+          "bend": 39.32999
+        },
+        {
+          "slot": 6,
+          "active": 0,
+          "wrist": [
+            0.33203,
+            -0.4461,
+            -0.27738
+          ],
+          "elbow": [
+            0.40563,
+            -0.40135,
+            -0.02148
+          ],
+          "elbowAngle": 96.73535,
+          "bend": 22.15754
+        },
+        {
+          "slot": 6,
+          "active": 1,
+          "wrist": [
+            0.23362,
+            -0.17215,
+            -0.32321
+          ],
+          "elbow": [
+            0.36635,
+            -0.33587,
+            -0.15445
+          ],
+          "elbowAngle": 82.54697,
+          "bend": 13.90646
+        }
+      ],
+      "ticks": [
+        {
+          "slot": 1,
+          "p50": 0.1362,
+          "p95": 0.1643,
+          "max": 0.5502
+        },
+        {
+          "slot": 2,
+          "p50": 0.0889,
+          "p95": 0.1411,
+          "max": 0.5635
+        },
+        {
+          "slot": 3,
+          "p50": 0.0849,
+          "p95": 0.1246,
+          "max": 0.4747
+        },
+        {
+          "slot": 4,
+          "p50": 0.0857,
+          "p95": 0.1023,
+          "max": 0.9001
+        },
+        {
+          "slot": 5,
+          "p50": 0.0846,
+          "p95": 0.1034,
+          "max": 0.4435
+        },
+        {
+          "slot": 6,
+          "p50": 0.1001,
+          "p95": 0.125,
+          "max": 0.5858
+        }
+      ]
+    }
+  }
+}

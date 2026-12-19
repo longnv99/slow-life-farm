@@ -396,3 +396,11 @@ Chủ dự án giao nhân rộng sau khi duyệt mẫu cửa kho. Phiên `arch09
 **Release Acceptance** · Không đổi ngưỡng, các gate PARTIAL, FAIL, issue hiệu năng và UNVERIFIED trên máy thật vẫn giữ nguyên.
 
 **Kết quả và nhánh tay** · [Lake-2oFcpU3W](evidence/09.3/review.html), [VA-03 PARTIAL](evidence/09.3/README.md). Chọn tách 09.3A. Qua so sánh VA-00, D101 và H01, giới hạn tay bám hình chiếu, dáng ngón và chuyển nhả xuất hiện trên nhiều loại vật. Chỉnh riêng núm cửa không đủ. VA-03A chỉ đối chiếu cục bộ H01–03, chưa kiểm đủ sáu slot và phối hợp hai tay. Phải giao riêng, đạt VA-03A rồi mới xét quyền cho 09.4. Dừng chờ duyệt công trình.
+
+## D103 · 19–20/12/2026 · 09.3A riêng sau D102
+
+**Quyền và phạm vi** · Chủ dự án phê duyệt mỹ thuật 09.3 tại `79e6c81`, giữ issue và phần nghiệm thu còn thiếu. Ngoại lệ Development Acceptance theo D85 cho phép tự chọn kỹ thuật, tự duyệt mẫu trung gian và triển khai liên tục 09.3A.1–5. Sau bàn giao, chủ dự án cho phép commit và push 09.3A. Không mở 09.4, không deploy.
+
+**Lựa chọn** · Giới hạn tay và ngón lặp trên nhiều vật. Dùng lưới procedural, tư thế FK và IK hai đoạn của Three.js để giữ socket, cách tính tác động, dữ liệu và dụng cụ hiện có. Blender không có trong các vị trí đã kiểm. Không cần nhập bộ xương hoặc chương trình tạo hình khác. Không kéo dài tay áo khi đích ở xa. Chấp nhận cử chỉ hỗ trợ có khoảng cách ở ngoài tầm vật lý. Giữ toàn bộ phạm vi tương tác.
+
+**Release Acceptance** · [VA-03A PARTIAL](evidence/09.3A/README.md). Giữ PA02-01 FAIL, VA-03 PARTIAL và các gate cũ. [Ảnh và clip](evidence/09.3A/review.html) chờ chủ dự án duyệt. Việc duyệt hình và nghiệm thu phát hành tách riêng.

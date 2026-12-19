@@ -219,7 +219,7 @@ test('P08 and C01–03 keep the quick rod selection journey on input and rig cha
 })
 
 test('PA-04 rig changes exercise grip, farm actions and the existing rod', () => {
-  for (const path of ['src/render/hands.ts', 'src/render/handModel.ts', 'src/render/fishingRig.ts', 'src/render/hoeRig.ts', 'src/render/wateringRig.ts', 'src/render/harvestBasket.ts', 'tests/garden-actions.mjs', 'tests/hands.mjs', 'tests/hand-cost.mjs']) {
+  for (const path of ['src/render/hands.ts', 'src/render/handModel.ts', 'src/render/handContact.ts', 'src/render/handMotion.ts', 'src/render/fishingRig.ts', 'src/render/hoeRig.ts', 'src/render/wateringRig.ts', 'src/render/harvestBasket.ts', 'tests/garden-actions.mjs', 'tests/hands.mjs', 'tests/hand-cost.mjs']) {
     const result = plan([path], { scope: ['hands'] })
     assert.equal(result.tier, 'T2')
     for (const name of ['hands', 'camera', 'movement', 'farm', 'fishing']) includes(result, name)

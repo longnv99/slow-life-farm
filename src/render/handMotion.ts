@@ -13,6 +13,8 @@ const damp = (x: number, target: number, rate: number, dt: number) =>
 // Render-only. No input sampling, ray selection, gameplay events or ownership
 // of the selected slot. Keep the old socket until it is below the frame.
 export class HandMotion {
+  generation = 0
+  reaching = 0
   slot = 0
   lower = 0
   closing = 1
@@ -40,7 +42,7 @@ export class HandMotion {
   private fresh = true
 
   reset(slot: number) {
-    Object.assign(this, new HandMotion())
+    Object.assign(this, new HandMotion(), { generation: this.generation + 1 })
     this.slot = slot
   }
 
@@ -71,7 +73,8 @@ export class HandMotion {
     this.lower = ease(this.travel)
     this.closing = 1 - ease(Math.min(1, Math.max(0, (this.travel - 0.29) / 0.6)))
     this.tuck = damp(this.tuck, proximity, proximity > this.tuck ? 20 : 10, dt)
-    const dx = yaw - this.lastYaw,
+    const delta = yaw - this.lastYaw
+    const dx = Math.atan2(Math.sin(delta), Math.cos(delta)),
       dy = pitch - this.lastPitch
     this.lastYaw = yaw
     this.lastPitch = pitch
@@ -88,8 +91,13 @@ export class HandMotion {
       age < 0.8 &&
       ((slot === 2 && (effect.action === 'sow' || effect.action === 'feed')) ||
         (slot === 4 && effect.action === 'pick'))
+    const gesture = session.fixtures.gesture
+    const world = this.slot === 0 && ((gesture && !session.fixtures.preview) || session.fixtures.drink?.kind || session.serving)
+    this.reaching = damp(this.reaching, world ? 1 : 0, world ? 48 : 14, dt)
+    if (this.reaching > .99) this.reaching = 1
+    if (this.reaching < .001) this.reaching = 0
     const usingRod = slot === 5 && f.locked
-    const active = !!session.fixtures.gesture || !!session.fixtures.drink?.kind || !!session.fixtures.preview ||
+    const active = (gesture && session.time - gesture.start < .23) || !!session.fixtures.drink?.kind || !!session.fixtures.preview ||
       usingRod || collecting || (this.cue > 0 && (slot === 0 || slot === 4)) || (farm && age < (slot === 4 ? .79 : .57))
     const target = active && slot === this.slot ? 1 : 0
     this.action = damp(this.action, target, target ? 17 : 11, dt)
@@ -122,7 +130,7 @@ export class HandMotion {
       this.angularSpeed += (force - 46 * Math.sin(this.pendulum) - 6 * this.angularSpeed) * step
       this.pendulum = clamp(this.pendulum + this.angularSpeed * step, 0.2)
     }
-    this.idle = damp(this.idle, breath, 10, dt)
+    this.idle = damp(this.idle, breath * (1 - .72 * this.action), 10, dt)
     const rate = Math.max(dt, 1 / 240)
     this.sway = damp(this.sway, f.locked ? 0 : clamp(dx / rate, 5) * 0.0045, 12, dt)
     this.nod = damp(this.nod, f.locked ? 0 : -clamp(dy / rate, 5) * 0.0034, 12, dt)
@@ -134,6 +142,6 @@ export class HandMotion {
     const t = this.elapsed / 0.32
     const recoil = t < 1 ? this.impact * Math.sin(t * 2 * Math.PI) * (1 - t) ** 2 : 0
     const air = pose.grounded ? 0 : 0.012 - 0.031 * clamp(pose.velocity / player.jump)
-    this.lift = damp(this.lift, air - 0.076 * recoil, 24, dt)
+    this.lift = damp(this.lift, air - .069 * recoil, 24, dt)
   }
 }

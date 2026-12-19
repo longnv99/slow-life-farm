@@ -3,6 +3,7 @@ import type { Effect, FarmSession } from '../farm/session'
 import { crops } from '../farm/config'
 import { impact } from '../world/contact'
 import { bodies, land } from '../world/layout'
+import type { Grasp } from './handModel'
 import { gripY, handleAngle } from './wateringRig'
 
 const valve = bodies.find(b => b.id === 'valve')!
@@ -32,7 +33,7 @@ type Hand = {
   root: Object3D
   socket: Object3D
   shoulder: Vector3
-  curl: (amount: number, holding: number) => void
+  curl: (amount: number, holding: number, oblique: number, style: Grasp) => void
   solve: (grip: number, support: number) => void
 }
 
@@ -47,16 +48,17 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
   const turn = new Quaternion(), angles = new Euler()
   let seen: Effect | undefined
   const source = new Vector3(), fruit = new Vector3()
-  function reach(hand: Hand, weight: number, pitch: number, yaw: number, roll: number, grip: number) {
+  function reach(hand: Hand, weight: number, pitch: number, yaw: number, roll: number, grip: number,
+    style: Grasp = 'wrap', fixed = false) {
     if (weight <= 0) return
     const { socket, shoulder } = hand
     // Keep the wrist reachable at the far edge of a bed. The produce
     // travels the remaining distance in world space, never stretch the arm.
-    target.sub(shoulder).clampLength(0,.595).add(shoulder)
+    if (!fixed) target.sub(shoulder).clampLength(0,.625).add(shoulder)
     socket.position.lerp(target, weight)
     turn.setFromEuler(angles.set(pitch,yaw,roll,'YXZ'))
     socket.quaternion.slerp(turn, weight)
-    hand.curl(.18 + weight*(grip-.18),0)
+    hand.curl(.18 + weight*(grip-.18),0,0,style)
     hand.solve(0, weight*.35)
   }
 
@@ -77,16 +79,19 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
     } else if (slot === 3 && lift > 0) {
       support.getWorldPosition(target)
       left.root.worldToLocal(target)
-      reach(left,lift,-.11,-.53,-1.1,.27)
+      // The can is modelled about the wooden handle. Counter-rotate the
+      // mirrored palm under the base as the main wrist tips the vessel.
+      reach(left,lift,can.parent!.rotation.x + handleAngle, -can.parent!.rotation.y,
+        -1.44,.25,'cradle',true)
     } else if (slot === 2 && e && age < .8 && (e.action === 'sow' || e.action === 'feed')) {
       const sweep = smooth((age-impact.sow)/.29)
       mouth.getWorldPosition(target)
       left.root.worldToLocal(target)
-      target.x += .064 + sweep * (e.action === 'feed' ? .38 : .29)
-      target.y += .028 - .091*sweep
-      target.z -= .12*sweep
+      target.x += .035 + sweep * (e.action === 'feed' ? .38 : .29)
+      target.y += .035 - .091*sweep + .058*Math.sin(sweep*Math.PI)
+      target.z += .024 - .156*sweep
       reach(left, live*smooth(age/impact.sow)*(1-smooth((age-.425)/.32)),
-        -.36-.44*sweep,-.86+.97*sweep,-.67+1.98*sweep,.8-.71*sweep)
+        -.36-.44*sweep,-.86+.97*sweep,-.67+1.98*sweep,.84-.76*smooth(sweep/.81),'pinch')
       left.socket.localToWorld(release.set(.01,0,-.046))
     } else if (e && age < 1 && ((slot === 4 && e.action === 'pick') || (slot === 0 && e.action === 'remove'))) {
       const style = harvest[crops[e.crop].model]
@@ -104,7 +109,6 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
       const weight = live*smooth(age/impact.pick)*(1-smooth((age-.704)/.285))
       target.copy(source)
       right.root.worldToLocal(target)
-      target.setLength(.628)
       target.y += .024
       target.lerp(position.set(.104,-.31,-.466),pull)
       // Approach the near pocket from above, beside the handle.
@@ -115,7 +119,8 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
       target.y += .048*Math.sin(Math.PI*pass)
       const twist = style.twist * smooth((age-.16)/.18)*(1-pass)
       reach(right,weight,-.73+.63*pull,.2+.88*pass,.7+twist,
-        .12+(style.pinch-.12)*smooth((age-.135)/.11)*(1-smooth((age-.61)/.1)))
+        .12+(style.pinch-.12)*smooth((age-.135)/.11)*(1-smooth((age-.61)/.1)),
+        style.pinch > .55 ? 'pinch' : 'cradle')
       right.socket.getWorldPosition(fruit)
       fruit.y -= .018
       position.copy(source)

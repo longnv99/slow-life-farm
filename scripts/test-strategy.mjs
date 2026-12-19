@@ -59,7 +59,7 @@ const rules = [
   [/^src\/(inventory\/|ui\/(Inventory|inventory|Saves)\.)/, 'inventory'],
   [/^src\/audio\//, 'audio'],
   [/^src\/ui\//, 'ui'],
-  [/^src\/render\/(hands|handModel|handMotion|harvestBasket|gardenRig|careRig|wateringRig|hoeRig|fishingRig|implements|loft)\.ts$/, 'hands'],
+  [/^src\/render\/(hands|handModel|handMotion|handContact|harvestBasket|gardenRig|careRig|wateringRig|hoeRig|fishingRig|implements|loft)\.ts$/, 'hands'],
   [/^(src\/render\/|public\/|index\.html$)/, 'scene'],
   [/^tests\/(camera|turns)\.mjs$/, 'camera'],
   [/^tests\/movement\.mjs$/, 'movement'],
