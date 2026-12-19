@@ -45,6 +45,10 @@ Chọn độc lập với T. Đọc `performance.reasons`, `route`, `seconds` v�
 | P2 · 5–12 phút một tuyến | Đổi đáng kể model, shader, camera, lighting, AI, hệ animation, render, loop hoặc cần xác minh bất thường P1 | Ba lượt 60 s độc lập mỗi bản cùng tuyến, lưu từng lượt và so trung vị. Tách CPU/GPU, memory hoặc input khi cần. Không nhân ra vùng độc lập. |
 | P3 | Nghiệm thu toàn diện 11, chuẩn bị release, kiến trúc render lớn hoặc chủ dự án yêu cầu | Báo lý do. Chạy các tuyến cùng kiểm toàn cảnh, stress, leak, ổn định dài hạn, preset, thao tác và thiết bị đích quy định dưới đây. |
 
+### Điều kiện máy đo
+
+Trước cả baseline và sau sửa, kiểm [máy và renderer](CLOUD_DEVELOPMENT.md). Trên Cloud không đại diện, SwiftShader hoặc renderer chưa xác minh, giữ mức P cần đo và chuyển lệnh benchmark sang máy thật, kể cả P1 có thể tự lên P2. Không so FPS hay frame time phần mềm với Iris Xe để kết luận regression. Vẫn đối chiếu draw gồm pass phụ, geometry, texture, shader, transfer và bộ nhớ quan sát được trong cùng điều kiện. Ghi UNVERIFIED cho chi phí phần cứng chưa đo. Giữ nguyên trần, số mẫu và giao thức dưới đây.
+
 ### Chạy và đối chiếu
 
 - Chọn tuyến sát thay đổi. `porch` xoay ở hiên, `garden` xới gieo tưới 02, `dock` chọn cần, `cabin` mở cửa, `inventory` mở túi, `full-garden`, `interior` và `meadow` tại các điểm đầy tải của depth. Đây là các tuyến mẫu. Nếu không mô tả đúng hành động, bổ sung tuyến chuyên biệt và bằng chứng theo AC. Một tuyến không đại diện mọi thay đổi liên thông.

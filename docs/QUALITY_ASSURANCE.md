@@ -19,6 +19,7 @@ Thiếu điện thoại không tự chặn phát triển độc lập. Lỗi xá
 
 | Môi trường | Phần cần ưu tiên | Giới hạn |
 |---|---|---|
+| [Cloud Development](CLOUD_DEVELOPMENT.md) | Phát triển, regression theo tác động, ảnh/clip, kiểm hình và tài nguyên. Ghi browser và renderer thật của lượt chạy. | SwiftShader không chứng nhận GPU đích, input latency, nhiệt hay áp lực bộ nhớ thiết bị. Giữ playtest và duyệt cuối trên máy thật. |
 | Iris Xe thực · Chrome/Edge | Production có cửa sổ, chuột/phím, input lần đầu và lặp, loa/tai nghe khi có, focus, chữ 200%, tương phản, Assist, Giảm rung. Ghi GPU, Hz, DPR, nguồn và tải. | Phân biệt người chơi, Chromium headless và render phần mềm. |
 | Playwright Chromium | Dùng lại hành trình phù hợp, chọn viewport ngang/dọc, touch, đa chạm, giữ/kéo/hủy, xoay, mất focus, safe area mô phỏng và vùng bấm ≥44×44 CSS px. | Chỉ chứng nhận trong giả lập. Không suy độ trễ vật lý hoặc GPU mobile. |
 | Playwright WebKit | Khi có sẵn và tương thích, chọn ca khởi động, lưu/reload, viewport hoặc audio có rủi ro khác engine. | Không phải Safari iOS thật. Không chạy ca phụ thuộc CDP hoặc cờ Chromium trên WebKit. Ghi thiếu khi không chạy được. |
