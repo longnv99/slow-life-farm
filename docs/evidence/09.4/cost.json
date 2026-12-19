@@ -1,0 +1,838 @@
+{
+  "base": "845d25fd7ab46450b3e231220730c3bc194c7b01",
+  "chromium": "156.0.8078.79",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "fixtureSha256": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+  "builds": {
+    "before": {
+      "assets/Lake-BVoIqD-p.js": [1150518, "0cdcf94518da3020bfa7adf9e9a5782193022f94d40ffc4ab9b8a1fb826cd43d"],
+      "assets/index-rLoikvB8.js": [388599, "a08be1a9c5672c4d87f94c25ea2070feac923b3345c9d82ebd31665cd81d6c82"]
+    },
+    "after": {
+      "assets/Lake-0qLaCNEW.js": [1161039, "cbf2ed5e2359ec00005e49ac69fc12ee62b4faa3af8d3084d34223a21657e58c"],
+      "assets/index-CHN-KOPp.js": [388569, "2e25a780910db7e1f65aa46ce09a5b36bbb231fa05dd1f0647408deb29e2c68b"]
+    },
+    "motion": {
+      "assets/Lake-DO9BSCKV.js": [1161039, "b9bdb44f3803d10e0e935f28fe88f27be5a62e96f6e49efea3211ea542b00f11"],
+      "assets/index-tL2ySmeC.js": [388599, "9da35834dcb9c249fd55c7ba9d64b32b3a90f6ea7e99467325920b8323384787"]
+    }
+  },
+  "pairs": {
+    "dusk-waiting": {
+      "tick": 653,
+      "phase": "Waiting",
+      "elapsed": 0.5333333333333333,
+      "quality": "medium",
+      "size": [1366, 768, 1],
+      "steady": true,
+      "distance": 20,
+      "cast": 20,
+      "eye": {"x": 0, "y": 2.13, "z": -18.020000000000053, "yaw": 0, "pitch": -0.10214328243111431, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781521500000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 1085,
+        "light": "dusk",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 2,
+        "weather": "normal",
+        "night": false,
+        "water": {"light": "dusk", "weather": "clear"}
+      },
+      "view": [1, 0, 0, 0, 0, 0.9947879314422607, 0.1019657626748085, 0, 0, -0.1019657626748085, 0.9947879314422607, 0, 0, -3.9563212394714355, 17.708890914916992, 1],
+      "projection": [0.8029412031173706, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [{"target": null, "frame": 9, "calls": 69, "triangles": 423905, "points": 0, "lines": 36}],
+        "latestMirror": {"target": [768, 512], "frame": 7, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+        "programs": 33,
+        "geometries": 100,
+        "textures": 13,
+        "glBuffers": 478,
+        "bufferBytes": 4143250,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 17673908,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 45011174,
+        "observedTransfer": 884013,
+        "pngSha256": "9e8a0a8bce69f1c32d46e636bbf8556893ed046355cc78679257008ce6c8954b"
+      },
+      "after": {
+        "frame": [{"target": null, "frame": 9, "calls": 42, "triangles": 439487, "points": 0, "lines": 108}],
+        "latestMirror": {"target": [768, 512], "frame": 7, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+        "programs": 34,
+        "geometries": 73,
+        "textures": 13,
+        "glBuffers": 371,
+        "bufferBytes": 4475902,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 17673908,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 43250830,
+        "observedTransfer": 888122,
+        "pngSha256": "6abf1360e1c826fab8f34f054dfb75c5e042d53e454a8bc3bb9db8586bb03f2d"
+      }
+    },
+    "day-waiting": {
+      "tick": 545,
+      "phase": "Waiting",
+      "elapsed": 0.6000000000000002,
+      "quality": "medium",
+      "size": [1366, 768, 1],
+      "steady": true,
+      "distance": 3,
+      "cast": 3,
+      "eye": {"x": 0, "y": 2.13, "z": -18.020000000000053, "yaw": 0, "pitch": -0.5994524848417374, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781492400000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 600,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {"light": "day", "weather": "clear"}
+      },
+      "view": [1, 0, 0, 0, 0, 0.8256446123123169, 0.5641905069351196, 0, 0, -0.5641905069351196, 0.8256446123123169, 0, 0, -11.925335884094238, 13.676390647888184, 1],
+      "projection": [0.8029412031173706, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [{"target": null, "frame": 10, "calls": 71, "triangles": 433779, "points": 0, "lines": 36}],
+        "latestMirror": {"target": [768, 512], "frame": 8, "calls": 20, "triangles": 415295, "points": 0, "lines": 0},
+        "programs": 34,
+        "geometries": 101,
+        "textures": 13,
+        "glBuffers": 484,
+        "bufferBytes": 4144910,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 17673908,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 54242540,
+        "observedTransfer": 884013,
+        "pngSha256": "7506442476f849d735947ac770415d02dfc4aca40db140074cb15cd5229a7e0a"
+      },
+      "after": {
+        "frame": [{"target": null, "frame": 10, "calls": 43, "triangles": 449361, "points": 0, "lines": 108}],
+        "latestMirror": {"target": [768, 512], "frame": 8, "calls": 20, "triangles": 415295, "points": 0, "lines": 0},
+        "programs": 35,
+        "geometries": 74,
+        "textures": 13,
+        "glBuffers": 377,
+        "bufferBytes": 4477562,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 17673908,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 45716882,
+        "observedTransfer": 888122,
+        "pngSha256": "553850308b4314f85941f9d04bcb111c2c102095dc6c23440615dbdd229ef355"
+      }
+    },
+    "night-waiting": {
+      "tick": 689,
+      "phase": "Waiting",
+      "elapsed": 0.5666666666666668,
+      "quality": "high",
+      "size": [1366, 768, 1],
+      "steady": true,
+      "distance": 25,
+      "cast": 25,
+      "eye": {"x": 0, "y": 2.13, "z": -18.020000000000053, "yaw": 0, "pitch": -0.08181694860365454, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781532000000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 1260,
+        "light": "night",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": true,
+        "water": {"light": "night", "weather": "clear"}
+      },
+      "view": [1, 0, 0, 0, 0, 0.9966548681259155, 0.08172570168972015, 0, 0, -0.08172570168972015, 0.9966548681259155, 0, 0, -3.595571994781494, 17.78564453125, 1],
+      "projection": [0.8029412031173706, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [
+          {"target": [960, 640], "frame": 9, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 10, "calls": 67, "triangles": 423289, "points": 0, "lines": 36}
+        ],
+        "latestMirror": {"target": [960, 640], "frame": 9, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+        "programs": 35,
+        "geometries": 100,
+        "textures": 13,
+        "glBuffers": 478,
+        "bufferBytes": 4143250,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 47034036,
+        "estimatedMirrorBytes": 4915200,
+        "jsHeapSample": 75028772,
+        "observedTransfer": 884013,
+        "pngSha256": "346a1e6914ef396cd170252a6046c5b0a6be014979b7291a92cf48ba455685e2"
+      },
+      "after": {
+        "frame": [
+          {"target": [960, 640], "frame": 9, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 10, "calls": 40, "triangles": 438871, "points": 0, "lines": 108}
+        ],
+        "latestMirror": {"target": [960, 640], "frame": 9, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+        "programs": 36,
+        "geometries": 73,
+        "textures": 13,
+        "glBuffers": 371,
+        "bufferBytes": 4475902,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 47034036,
+        "estimatedMirrorBytes": 4915200,
+        "jsHeapSample": 60221883,
+        "observedTransfer": 888122,
+        "pngSha256": "5984d537052fa64a8107be8e61685d1f9ef59a6d4ab6f1b06100688462ac2a2b"
+      }
+    },
+    "rain-waiting": {
+      "tick": 689,
+      "phase": "Waiting",
+      "elapsed": 0.5666666666666668,
+      "quality": "low",
+      "size": [844, 390, 1],
+      "steady": true,
+      "distance": 25,
+      "cast": 25,
+      "eye": {"x": 0, "y": 2.13, "z": -18.020000000000053, "yaw": 0, "pitch": -0.08181694860365454, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781506800000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 840,
+        "light": "day",
+        "rain": true,
+        "hot": false,
+        "fog": false,
+        "windMps": 3,
+        "weather": "rain",
+        "night": false,
+        "water": {"light": "day", "weather": "rain"}
+      },
+      "view": [1, 0, 0, 0, 0, 0.9966548681259155, 0.08172570168972015, 0, 0, -0.08172570168972015, 0.9966548681259155, 0, 0, -3.595571994781494, 17.78564453125, 1],
+      "projection": [0.6599262356758118, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [
+          {"target": [384, 256], "frame": 8, "calls": 16, "triangles": 396759, "points": 0, "lines": 0},
+          {"target": null, "frame": 9, "calls": 69, "triangles": 412513, "points": 0, "lines": 148}
+        ],
+        "latestMirror": {"target": [384, 256], "frame": 8, "calls": 16, "triangles": 396759, "points": 0, "lines": 0},
+        "programs": 33,
+        "geometries": 100,
+        "textures": 13,
+        "glBuffers": 474,
+        "bufferBytes": 4068630,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 14528180,
+        "estimatedMirrorBytes": 786432,
+        "jsHeapSample": 61179016,
+        "observedTransfer": 884013,
+        "pngSha256": "48a646e58772e50ba3f7ee8d6fc212f892cf81f4559ceffb869751131b16d137"
+      },
+      "after": {
+        "frame": [
+          {"target": [384, 256], "frame": 8, "calls": 16, "triangles": 396759, "points": 0, "lines": 0},
+          {"target": null, "frame": 9, "calls": 42, "triangles": 428095, "points": 0, "lines": 220}
+        ],
+        "latestMirror": {"target": [384, 256], "frame": 8, "calls": 16, "triangles": 396759, "points": 0, "lines": 0},
+        "programs": 35,
+        "geometries": 73,
+        "textures": 13,
+        "glBuffers": 367,
+        "bufferBytes": 4401282,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 14528180,
+        "estimatedMirrorBytes": 786432,
+        "jsHeapSample": 52809931,
+        "observedTransfer": 888122,
+        "pngSha256": "f599fd0f2b9f7cb3eddcc21a39c479e65d1ba7a1229c22007b34e6e1cf949e7d"
+      }
+    },
+    "cove-edge": {
+      "tick": 399,
+      "phase": "Idle",
+      "elapsed": 0,
+      "quality": "medium",
+      "size": [1366, 768, 1],
+      "steady": true,
+      "distance": 0,
+      "cast": 3,
+      "eye": {"x": 4.195833333333326, "y": 2.13, "z": -9.267638888888886, "yaw": 0.05, "pitch": -0.8799999999999999, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781492400000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 600,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {"light": "day", "weather": "clear"}
+      },
+      "view": [0.9987502694129944, -0.03852088749408722, 0.031844284385442734, 0, -3.469446951953614e-18, 0.6371511220932007, 0.7707388997077942, 0, -0.04997916892170906, -0.7697756290435791, 0.6363548636436462, 0, -4.653778553009033, -8.329507827758789, 4.122220039367676, 1],
+      "projection": [0.8029412031173706, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [{"target": null, "frame": 6, "calls": 39, "triangles": 580653, "points": 0, "lines": 0}],
+        "latestMirror": {"target": [768, 512], "frame": 4, "calls": 41, "triangles": 559287, "points": 0, "lines": 0},
+        "programs": 32,
+        "geometries": 57,
+        "textures": 13,
+        "glBuffers": 314,
+        "bufferBytes": 4181362,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 17673908,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 60270447,
+        "observedTransfer": 884013,
+        "pngSha256": "24eeb5fed820c5c1e76ff5a215b841809d2ebe2e3b8ec5d81417792204652b0d"
+      },
+      "after": {
+        "frame": [{"target": null, "frame": 6, "calls": 39, "triangles": 581803, "points": 0, "lines": 0}],
+        "latestMirror": {"target": [768, 512], "frame": 4, "calls": 41, "triangles": 559287, "points": 0, "lines": 0},
+        "programs": 32,
+        "geometries": 57,
+        "textures": 13,
+        "glBuffers": 313,
+        "bufferBytes": 4200438,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 17673908,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 62145904,
+        "observedTransfer": 888122,
+        "pngSha256": "b1cbdf7cca882a465e5a61593c319be2d747f928cc88afb379cb21e085d1399d"
+      }
+    },
+    "cove-away": {
+      "tick": 411,
+      "phase": "Idle",
+      "elapsed": 0,
+      "quality": "medium",
+      "size": [1366, 768, 1],
+      "steady": true,
+      "distance": 0,
+      "cast": 3,
+      "eye": {"x": 4.195833333333326, "y": 2.13, "z": -9.267638888888886, "yaw": 3.1415926535897927, "pitch": 0.44999999999999996, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781492400000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 600,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {"light": "day", "weather": "clear"}
+      },
+      "view": [-1, 2.4643142463031146e-16, 5.101517975657081e-16, 0, 0, 0.9004471302032471, -0.4349655210971832, 0, -5.665538686387998e-16, -0.4349655210971832, -0.9004471302032471, 0, 4.195833206176758, -5.9490556716918945, -7.41854190826416, 1],
+      "projection": [0.8029412031173706, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [{"target": null, "frame": 8, "calls": 73, "triangles": 677931, "points": 0, "lines": 0}],
+        "latestMirror": {"target": [768, 512], "frame": 4, "calls": 41, "triangles": 559287, "points": 0, "lines": 0},
+        "programs": 39,
+        "geometries": 89,
+        "textures": 21,
+        "glBuffers": 476,
+        "bufferBytes": 6717562,
+        "texStorage2DCount": 19,
+        "estimatedStorageBytes": 19793200,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 59893380,
+        "observedTransfer": 884013,
+        "pngSha256": "50bd57670d21c4b44b349c129351ea6681fb35eae245d44e63445c0b2609d8e6"
+      },
+      "after": {
+        "frame": [{"target": null, "frame": 8, "calls": 73, "triangles": 679081, "points": 0, "lines": 0}],
+        "latestMirror": {"target": [768, 512], "frame": 4, "calls": 41, "triangles": 559287, "points": 0, "lines": 0},
+        "programs": 39,
+        "geometries": 89,
+        "textures": 21,
+        "glBuffers": 475,
+        "bufferBytes": 6736638,
+        "texStorage2DCount": 19,
+        "estimatedStorageBytes": 19793200,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 56669101,
+        "observedTransfer": 888122,
+        "pngSha256": "50bd57670d21c4b44b349c129351ea6681fb35eae245d44e63445c0b2609d8e6"
+      }
+    },
+    "cove-return": {
+      "tick": 416,
+      "phase": "Idle",
+      "elapsed": 0,
+      "quality": "medium",
+      "size": [1366, 768, 1],
+      "steady": true,
+      "distance": 0,
+      "cast": 3,
+      "eye": {"x": 4.195833333333326, "y": 2.13, "z": -9.267638888888886, "yaw": 0.04999999999999982, "pitch": -0.8800000000000001, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781492400000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 600,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {"light": "day", "weather": "clear"}
+      },
+      "view": [0.9987502694129944, -0.03852088749408722, 0.031844284385442734, 0, 0, 0.6371511220932007, 0.7707388997077942, 0, -0.04997916892170906, -0.7697756290435791, 0.6363548636436462, 0, -4.653778553009033, -8.329507827758789, 4.122220039367676, 1],
+      "projection": [0.8029412031173706, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [
+          {"target": [768, 512], "frame": 9, "calls": 41, "triangles": 559287, "points": 0, "lines": 0},
+          {"target": null, "frame": 10, "calls": 39, "triangles": 580653, "points": 0, "lines": 0}
+        ],
+        "latestMirror": {"target": [768, 512], "frame": 9, "calls": 41, "triangles": 559287, "points": 0, "lines": 0},
+        "programs": 39,
+        "geometries": 89,
+        "textures": 21,
+        "glBuffers": 476,
+        "bufferBytes": 6717562,
+        "texStorage2DCount": 19,
+        "estimatedStorageBytes": 19793200,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 42331219,
+        "observedTransfer": 884013,
+        "pngSha256": "e06c0eae46b0cc737fe952c8bd57f78cb30679b535e826f50d2e098650188e25"
+      },
+      "after": {
+        "frame": [
+          {"target": [768, 512], "frame": 9, "calls": 41, "triangles": 559287, "points": 0, "lines": 0},
+          {"target": null, "frame": 10, "calls": 39, "triangles": 581803, "points": 0, "lines": 0}
+        ],
+        "latestMirror": {"target": [768, 512], "frame": 9, "calls": 41, "triangles": 559287, "points": 0, "lines": 0},
+        "programs": 39,
+        "geometries": 89,
+        "textures": 21,
+        "glBuffers": 475,
+        "bufferBytes": 6736638,
+        "texStorage2DCount": 19,
+        "estimatedStorageBytes": 19793200,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 44104529,
+        "observedTransfer": 888122,
+        "pngSha256": "86c19912bd2f186347c86b483bc49335c3e0275f02bad6f7da4c1bbda0a5b8e0"
+      }
+    },
+    "dusk-ripples": {
+      "tick": 665,
+      "phase": "Waiting",
+      "elapsed": 0.733333333333334,
+      "quality": "medium",
+      "size": [1366, 768, 1],
+      "steady": true,
+      "distance": 20,
+      "cast": 20,
+      "eye": {"x": 0, "y": 2.13, "z": -18.020000000000053, "yaw": 0, "pitch": -0.10214328243111431, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781521500000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 1085,
+        "light": "dusk",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 2,
+        "weather": "normal",
+        "night": false,
+        "water": {"light": "dusk", "weather": "clear"}
+      },
+      "view": [1, 0, 0, 0, 0, 0.9947879314422607, 0.1019657626748085, 0, 0, -0.1019657626748085, 0.9947879314422607, 0, 0, -3.9563212394714355, 17.708890914916992, 1],
+      "projection": [0.8029412031173706, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [{"target": null, "frame": 13, "calls": 68, "triangles": 423809, "points": 0, "lines": 36}],
+        "latestMirror": {"target": [768, 512], "frame": 10, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+        "programs": 33,
+        "geometries": 100,
+        "textures": 13,
+        "glBuffers": 478,
+        "bufferBytes": 4143250,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 17673908,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 47753522,
+        "observedTransfer": 884013,
+        "pngSha256": "e764972b0388f2f9329539072ce6f4dba56fa0dee57fb8b0a7abc19ff9ef41b3"
+      },
+      "after": {
+        "frame": [{"target": null, "frame": 13, "calls": 41, "triangles": 439439, "points": 0, "lines": 108}],
+        "latestMirror": {"target": [768, 512], "frame": 10, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+        "programs": 34,
+        "geometries": 73,
+        "textures": 13,
+        "glBuffers": 371,
+        "bufferBytes": 4475902,
+        "texStorage2DCount": 11,
+        "estimatedStorageBytes": 17673908,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 43167227,
+        "observedTransfer": 888122,
+        "pngSha256": "36b375a724b89389b3cc906f2b998b3e0d53f0650cb97f8a3f4e6186fcb84405"
+      }
+    },
+    "dusk-bank": {
+      "tick": 712,
+      "phase": "Idle",
+      "elapsed": 0,
+      "quality": "medium",
+      "size": [1366, 768, 1],
+      "steady": true,
+      "distance": 20,
+      "cast": 20,
+      "eye": {"x": 0, "y": 2.13, "z": -18.020000000000053, "yaw": -1.95, "pitch": -0.8, "roll": 0, "fov": 70},
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781521500000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 1085,
+        "light": "dusk",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 2,
+        "weather": "normal",
+        "night": false,
+        "water": {"light": "dusk", "weather": "clear"}
+      },
+      "view": [-0.3701808452606201, 0.6663948893547058, -0.6472124457359314, 0, -2.7755575615628914e-16, 0.6967067122459412, 0.7173560857772827, 0, 0.9289597272872925, 0.26555147767066956, -0.2579074800014496, 0, 16.73985481262207, 3.3012523651123047, -6.175461292266846, 1],
+      "projection": [0.8029412031173706, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.0001904964447021, -1, 0, 0, -0.08000762015581131, 0],
+      "before": {
+        "frame": [
+          {"target": [768, 512], "frame": 15, "calls": 44, "triangles": 577527, "points": 0, "lines": 0},
+          {"target": null, "frame": 16, "calls": 42, "triangles": 591545, "points": 0, "lines": 0}
+        ],
+        "latestMirror": {"target": [768, 512], "frame": 15, "calls": 44, "triangles": 577527, "points": 0, "lines": 0},
+        "programs": 40,
+        "geometries": 107,
+        "textures": 17,
+        "glBuffers": 512,
+        "bufferBytes": 4399106,
+        "texStorage2DCount": 15,
+        "estimatedStorageBytes": 19072036,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 44920478,
+        "observedTransfer": 884013,
+        "pngSha256": "e553027e457142e42c6a9d1c2d0633907c50366f94cc9d462352d16f8af10884"
+      },
+      "after": {
+        "frame": [
+          {"target": [768, 512], "frame": 15, "calls": 44, "triangles": 577527, "points": 0, "lines": 0},
+          {"target": null, "frame": 16, "calls": 42, "triangles": 592695, "points": 0, "lines": 0}
+        ],
+        "latestMirror": {"target": [768, 512], "frame": 15, "calls": 44, "triangles": 577527, "points": 0, "lines": 0},
+        "programs": 41,
+        "geometries": 80,
+        "textures": 17,
+        "glBuffers": 405,
+        "bufferBytes": 4731758,
+        "texStorage2DCount": 15,
+        "estimatedStorageBytes": 19072036,
+        "estimatedMirrorBytes": 3145728,
+        "jsHeapSample": 45051516,
+        "observedTransfer": 888122,
+        "pngSha256": "6c50d36e04b1dca9542a31e31b31d5efd43bc816ed3ab03620fd7f165b586e9c"
+      }
+    }
+  },
+  "texStorage2D": {
+    "medium": [
+      [1024, 1024, 1, 33190],
+      [512, 512, 10, 32856],
+      [512, 128, 10, 35907],
+      [512, 128, 10, 35907],
+      [16, 16, 1, 33327],
+      [1024, 1024, 11, 32856],
+      [512, 512, 10, 32856],
+      [128, 256, 9, 32856],
+      [512, 512, 10, 35907],
+      [1024, 512, 11, 35907],
+      [64, 64, 7, 32856]
+    ],
+    "high": [
+      [2048, 2048, 1, 33190],
+      [512, 512, 10, 32856],
+      [512, 128, 10, 35907],
+      [512, 128, 10, 35907],
+      [16, 16, 1, 33327],
+      [2048, 2048, 12, 32856],
+      [512, 512, 10, 32856],
+      [512, 512, 10, 35907],
+      [128, 256, 9, 32856],
+      [1024, 512, 11, 35907],
+      [64, 64, 7, 32856]
+    ],
+    "low": [
+      [512, 512, 1, 33190],
+      [512, 512, 10, 32856],
+      [512, 128, 10, 35907],
+      [512, 128, 10, 35907],
+      [16, 16, 1, 33327],
+      [1024, 1024, 11, 32856],
+      [512, 512, 10, 32856],
+      [128, 256, 9, 32856],
+      [512, 512, 10, 35907],
+      [1024, 512, 11, 35907],
+      [64, 64, 7, 32856]
+    ]
+  },
+  "clips": {
+    "fps": 15,
+    "step": 4,
+    "viewport": [960, 540],
+    "quality": "medium",
+    "steady": false,
+    "castMetres": 12.533333333333339,
+    "release": {
+      "before": {"id": 1, "species": "trout", "cm": 42.5, "kg": 1.15},
+      "after": null,
+      "journal": {"trout": {"count": 1, "kept": 0, "consumed": 0, "cm": 42.5, "kg": 1.15}},
+      "inventoryMatch": true,
+      "errors": []
+    },
+    "frames": {
+      "cast-000": {
+        "tick": 471,
+        "phase": "Idle",
+        "passes": [{"target": null, "frame": 8, "calls": 35, "triangles": 430877, "points": 0, "lines": 0}],
+        "ripple": [0, 0, 0, 0],
+        "wake": [0, 0, 0, 0],
+        "trail": [0, 0, 0, 0]
+      },
+      "cast-001": {
+        "tick": 475,
+        "phase": "Charging",
+        "passes": [
+          {"target": [768, 512], "frame": 9, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 10, "calls": 41, "triangles": 438181, "points": 0, "lines": 0}
+        ],
+        "ripple": [0, 0, 0, 0],
+        "wake": [0, 0, 0, 0],
+        "trail": [0, 0, 0, 0]
+      },
+      "cast-011": {
+        "tick": 515,
+        "phase": "Casting",
+        "passes": [
+          {"target": [768, 512], "frame": 23, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 24, "calls": 42, "triangles": 449803, "points": 0, "lines": 108}
+        ],
+        "ripple": [0, 0, 0, 0],
+        "wake": [0, 0, 0, 0],
+        "trail": [0, 0, 0, 0]
+      },
+      "cast-029": {
+        "tick": 587,
+        "phase": "Waiting",
+        "passes": [
+          {"target": [768, 512], "frame": 48, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 49, "calls": 42, "triangles": 440015, "points": 0, "lines": 108}
+        ],
+        "ripple": [0, -30.55333333333339, 0.016666666666667496, 0.8404266666666668],
+        "wake": [0, -30.55333333333339, 0, 0.46],
+        "trail": [0, 0, 0, 0]
+      },
+      "cast-033": {
+        "tick": 603,
+        "phase": "Waiting",
+        "passes": [{"target": null, "frame": 54, "calls": 42, "triangles": 440255, "points": 0, "lines": 108}],
+        "ripple": [0, -30.55333333333339, 0.2833333333333474, 0.8404266666666668],
+        "wake": [0, -30.55333333333339, 0, 0.46],
+        "trail": [0, 0, 0, 0]
+      },
+      "fight-000": {
+        "tick": 2019,
+        "phase": "Waiting",
+        "passes": [
+          {"target": [768, 512], "frame": 72, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 73, "calls": 41, "triangles": 439439, "points": 0, "lines": 108}
+        ],
+        "ripple": [0, -30.55333333333339, 23.883333333332644, 0],
+        "wake": [0, -30.55333333333339, 0, 0.46],
+        "trail": [0, 0, 0, 0]
+      },
+      "fight-003": {
+        "tick": 2031,
+        "phase": "Bite",
+        "passes": [
+          {"target": [768, 512], "frame": 76, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 77, "calls": 41, "triangles": 439439, "points": 0, "lines": 108}
+        ],
+        "ripple": [0, -30.55333333333339, 0, 0.76],
+        "wake": [0, -30.55333333333339, 0, 1.86],
+        "trail": [0, 0, 0, 0]
+      },
+      "fight-014": {
+        "tick": 2075,
+        "phase": "Reeling",
+        "passes": [
+          {"target": [768, 512], "frame": 92, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 93, "calls": 45, "triangles": 479359, "points": 0, "lines": 108}
+        ],
+        "ripple": [0.05005808278518537, -30.480906025465096, 0, 0.8104523085940882],
+        "wake": [0.05005808278518537, -30.480906025465096, 0.05005808278518537, 1.8212923102688232],
+        "trail": [0, 1, 0.40129231026882334, 0.7404610971817454]
+      },
+      "fight-023": {
+        "tick": 2111,
+        "phase": "Reeling",
+        "passes": [{"target": null, "frame": 108, "calls": 45, "triangles": 479359, "points": 0, "lines": 108}],
+        "ripple": [0.05005808278518537, -30.480906025465096, 0.5999999999999659, 0.8104523085940882],
+        "wake": [0.7396959963307936, -30.388893831559336, 0.7396959963307936, 2.040377485643374],
+        "trail": [0, -1, 0.620377485643374, 0.4342642399503618]
+      },
+      "fight-033": {
+        "tick": 2223,
+        "phase": "Reeling",
+        "passes": [
+          {"target": [768, 512], "frame": 121, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 122, "calls": 46, "triangles": 480367, "points": 0, "lines": 108}
+        ],
+        "ripple": [-0.07712020192867233, -30.40070525523387, 0.06666666666666288, 0.7628624374590784],
+        "wake": [-0.16376713945998356, -30.304133858092435, -0.16376713945998356, 1.8391270867338685],
+        "trail": [0, 1, 0.41912708673386856, 0.730108104640095]
+      },
+      "fight-045": {
+        "tick": 3719,
+        "phase": "Reeling",
+        "passes": [
+          {"target": [768, 512], "frame": 138, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 139, "calls": 46, "triangles": 479647, "points": 0, "lines": 108}
+        ],
+        "ripple": [-0.17809758260957817, -21.300313428890007, 0.39999999999997726, 0.758923476204426],
+        "wake": [-0.17365448940215883, -21.01656376797696, -0.17365448940215883, 1.865911452952308],
+        "trail": [0, 1, 0.44591145295230805, 0.7638676659801555]
+      },
+      "fight-085": {
+        "tick": 3879,
+        "phase": "Caught",
+        "passes": [
+          {"target": [768, 512], "frame": 193, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 194, "calls": 44, "triangles": 479471, "points": 0, "lines": 0}
+        ],
+        "ripple": [0.006150943414219689, -19.814655655444465, 0.06666666666666667, 0.6094057841001325],
+        "wake": [0.006150943414219689, -19.814655655444465, 0, 0.9141086761501986],
+        "trail": [0, 1, 0.3021455172473415, 0]
+      },
+      "fight-103": {
+        "tick": 3883,
+        "phase": "Idle",
+        "passes": [{"target": null, "frame": 212, "calls": 41, "triangles": 473567, "points": 0, "lines": 0}],
+        "ripple": [0.006150943414219689, -19.814655655444465, 0.4666666666666666, 0],
+        "wake": [0.006150943414219689, -19.814655655444465, 0, 0],
+        "trail": [0, 1, 0.3021455172473415, 0]
+      },
+      "fight-114": {
+        "tick": 3927,
+        "phase": "Idle",
+        "passes": [
+          {"target": [768, 512], "frame": 226, "calls": 18, "triangles": 408295, "points": 0, "lines": 0},
+          {"target": null, "frame": 227, "calls": 31, "triangles": 428879, "points": 0, "lines": 0}
+        ],
+        "ripple": [0, -21.020000000000053, 0.05999999999999994, 0.986159169550173],
+        "wake": [0, -21.020000000000053, 0, 1.4792387543252596],
+        "trail": [0, 1, 0.3021455172473415, 0]
+      },
+      "fight-125": {
+        "tick": 3971,
+        "phase": "Idle",
+        "passes": [{"target": null, "frame": 241, "calls": 42, "triangles": 446159, "points": 0, "lines": 0}],
+        "ripple": [0, -21.020000000000053, 0.45999999999999996, 0],
+        "wake": [0, -21.020000000000053, 0, 0],
+        "trail": [0, 1, 0.3021455172473415, 0]
+      }
+    }
+  },
+  "mediaSha256": {
+    "cast.mp4": "6f99b8400a760ffed572888c4002ce582a4d99349bfcc808780b0c041aa53309",
+    "cove-after.webp": "79f15c2deebfbb7760c72431cb552291981c790e2b6e46f75ac802370f246102",
+    "cove-before.webp": "e0d4842e3867d18fcca7d617ab4ba4473d6f3e5814f22099c2eee34b10bb22ef",
+    "day-after.webp": "cafdeb47269732a31603d3532ed4e89b01ebab94d47925f4f99f7114a4b70a30",
+    "day-before.webp": "03e71da8a3c160cc53d06c7af8037d1dc746d590410c28a693faf4159f20b7f1",
+    "dusk-after.webp": "871a4b0cf03ee1dec1b848f7cd3db983d3b6236344e4de4f9c8a3c6eb7d0252c",
+    "dusk-before.webp": "2fd9821453e512a318e05e31de930034f582d60aaa5c65153c33f68762d3c0a8",
+    "fight.mp4": "ffdca039654b8fe91e6b91d8292cfaa017667b37af9e69a4ea5c3c8dddad9dce",
+    "night-after.webp": "bdbd9d1722de329c9479373e899834f1ff0ff6fbb8eead364a0bf1a17221a115",
+    "rain-after.webp": "3f8d845d8c534c69acd5dbb2a8856901b6c5840b4bf023d8e627a5900da7cbbf"
+  },
+  "touch": {
+    "setup": "Low 844x390 DPR 1, Assist enabled after initial cancel, reduced motion on",
+    "events": [{"label": "cancel", "tick": 701, "steady": true, "phase": "Idle", "assist": false, "force": 0, "water": {"weather": "clear", "light": "day"}, "sky": "rain", "wake": [0, -43.02000000000005, 0, 0], "ripple": [0, -43.02000000000005, 0.5666666666666913, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 75, "textures": 13}, "programs": 37, "buffers": 376, "hud": "Tối đa 25.0 m\nGiữ để lấy lực · Thả để ném"}, {"label": "charging", "tick": 724, "steady": true, "phase": "Charging", "assist": true, "force": 0, "water": {"weather": "clear", "light": "day"}, "sky": "rain", "wake": [0, -43.02000000000005, 0, 0], "ripple": [0, -43.02000000000005, 0.5666666666666913, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 75, "textures": 13}, "programs": 37, "buffers": 376, "hud": "Hỗ trợ · 4.0 m · Lực 4%\nThả để ném"}, {"label": "touchCancel", "tick": 732, "steady": true, "phase": "Idle", "assist": true, "force": 0, "water": {"weather": "clear", "light": "day"}, "sky": "rain", "wake": [0, -43.02000000000005, 0, 0], "ripple": [0, -43.02000000000005, 0.5666666666666913, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 75, "textures": 13}, "programs": 37, "buffers": 376, "hud": "Hỗ trợ · Tối đa 25.0 m\nGiữ để lấy lực · Thả để ném"}, {"label": "touch", "tick": 806, "steady": true, "phase": "Waiting", "assist": true, "force": 0, "water": {"weather": "clear", "light": "day"}, "sky": "rain", "wake": [0, -21.020000000000053, 0, 0.46], "ripple": [0, -21.020000000000053, 0.36666666666668135, 0.7184], "trail": [0, 0, 0, 0], "memory": {"geometries": 75, "textures": 13}, "programs": 37, "buffers": 376, "hud": "Hỗ trợ · 3.0 m\nChờ cá cắn"}, {"label": "before bite", "tick": 1487, "steady": true, "phase": "Waiting", "assist": true, "force": 0, "water": {"weather": "clear", "light": "day"}, "sky": "rain", "wake": [0, -21.020000000000053, 0, 0.46], "ripple": [0, -21.020000000000053, 11.716666666666308, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 75, "textures": 13}, "programs": 37, "buffers": 376, "hud": "Hỗ trợ · 3.0 m\nChờ cá cắn"}, {"label": "bite", "tick": 1515, "steady": true, "phase": "Bite", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "rain", "wake": [0, -21.020000000000053, 0, 1.86], "ripple": [0, -21.020000000000053, 0.21666666666665435, 0.76], "trail": [0, 0, 0, 0], "memory": {"geometries": 76, "textures": 13}, "programs": 37, "buffers": 380, "hud": "Hỗ trợ · 3.0 m\nCá cắn! Kéo ngay · 6.8 s"}, {"label": "journal", "tick": 1515, "steady": true, "phase": "Bite", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "rain", "wake": [0, -21.020000000000053, 0, 1.86], "ripple": [0, -21.020000000000053, 0.21666666666665435, 0.76], "trail": [0, 0, 0, 0], "memory": {"geometries": 76, "textures": 13}, "programs": 37, "buffers": 380, "hud": "Hỗ trợ · 3.0 m\nCá cắn! Kéo ngay · 6.8 s"}, {"label": "night", "tick": 1645, "steady": true, "phase": "Bite", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 1.86], "ripple": [0, -21.020000000000053, 2.383333333333198, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 76, "textures": 13}, "programs": 37, "buffers": 380, "hud": "Hỗ trợ · 3.0 m\nCá cắn! Kéo ngay · 4.7 s"}, {"label": "miss", "tick": 1955, "steady": true, "phase": "Failed", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 0], "ripple": [0, -21.020000000000053, 6.966666666666271, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 76, "textures": 13}, "programs": 40, "buffers": 380, "hud": "Hỗ trợ · 3.0 m\nCá đã nhả mồi"}, {"label": "recover", "tick": 2075, "steady": true, "phase": "Idle", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 0], "ripple": [0, -21.020000000000053, 6.966666666666271, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 76, "textures": 13}, "programs": 40, "buffers": 380, "hud": "Hỗ trợ · Tối đa 25.0 m\nGiữ để lấy lực · Thả để ném"}, {"label": "repeat0", "tick": 2210, "steady": true, "phase": "Waiting", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 0.46], "ripple": [0, -21.020000000000053, 0.38333333333331865, 0.7184], "trail": [0, 0, 0, 0], "memory": {"geometries": 76, "textures": 13}, "programs": 40, "buffers": 380, "hud": "Hỗ trợ · 3.0 m\nChờ cá cắn"}, {"label": "swap0", "tick": 2245, "steady": true, "phase": "Idle", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 0], "ripple": [0, -21.020000000000053, 0.38333333333331865, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 77, "textures": 13}, "programs": 40, "buffers": 384}, {"label": "repeat1", "tick": 2380, "steady": true, "phase": "Waiting", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 0.46], "ripple": [0, -21.020000000000053, 0.38333333333331865, 0.7184], "trail": [0, 0, 0, 0], "memory": {"geometries": 77, "textures": 13}, "programs": 40, "buffers": 384, "hud": "Hỗ trợ · 3.0 m\nChờ cá cắn"}, {"label": "swap1", "tick": 2415, "steady": true, "phase": "Idle", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 0], "ripple": [0, -21.020000000000053, 0.38333333333331865, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 77, "textures": 13}, "programs": 40, "buffers": 384}, {"label": "repeat2", "tick": 2550, "steady": true, "phase": "Waiting", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 0.46], "ripple": [0, -21.020000000000053, 0.38333333333331865, 0.7184], "trail": [0, 0, 0, 0], "memory": {"geometries": 77, "textures": 13}, "programs": 40, "buffers": 384, "hud": "Hỗ trợ · 3.0 m\nChờ cá cắn"}, {"label": "swap2", "tick": 2585, "steady": true, "phase": "Idle", "assist": true, "force": 41.458993915405124, "water": {"light": "day", "weather": "rain"}, "sky": "normal", "wake": [0, -21.020000000000053, 0, 0], "ripple": [0, -21.020000000000053, 0.38333333333331865, 0], "trail": [0, 0, 0, 0], "memory": {"geometries": 77, "textures": 13}, "programs": 40, "buffers": 384}],
+    "reload": {"journal": {}, "pending": null, "errors": []}
+  }
+}

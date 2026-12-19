@@ -20,7 +20,7 @@
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D94](DECISIONS.md) duyệt mỹ thuật 09.1B, [D95](DECISIONS.md) cho phép toàn bộ thông trong 09.2A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). [D98](DECISIONS.md) duyệt mỹ thuật C, cho phép D và xét VA-02 tích lũy. [D99](DECISIONS.md) duyệt D và tổng thể A–D. [VA-02 PARTIAL](evidence/09.2D-PA01/README.md). [D100](DECISIONS.md) xác nhận VA02D-01 tại 726f8d1 trong phạm vi đã thử, chỉ giao [mẫu cửa kho](evidence/09.3-store/README.md) theo D85. [D101](DECISIONS.md) duyệt mỹ thuật mẫu. [D102](DECISIONS.md) giao nhân rộng theo D85. [VA-03 PARTIAL](evidence/09.3/README.md), đã duyệt hình tại 79e6c81. [D103](DECISIONS.md) giao riêng 09.3A theo D85. [VA-03A PARTIAL](evidence/09.3A/README.md). [D105](DECISIONS.md) duyệt hình tay. Chưa mở 09.4. |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D94](DECISIONS.md) duyệt mỹ thuật 09.1B, [D95](DECISIONS.md) cho phép toàn bộ thông trong 09.2A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). [D98](DECISIONS.md) duyệt mỹ thuật C, cho phép D và xét VA-02 tích lũy. [D99](DECISIONS.md) duyệt D và tổng thể A–D. [VA-02 PARTIAL](evidence/09.2D-PA01/README.md). [D100](DECISIONS.md) xác nhận VA02D-01 tại 726f8d1 trong phạm vi đã thử, chỉ giao [mẫu cửa kho](evidence/09.3-store/README.md) theo D85. [D101](DECISIONS.md) duyệt mỹ thuật mẫu. [D102](DECISIONS.md) giao nhân rộng theo D85. [VA-03 PARTIAL](evidence/09.3/README.md), đã duyệt hình tại 79e6c81. [D103](DECISIONS.md) giao riêng 09.3A theo D85. [VA-03A PARTIAL](evidence/09.3A/README.md). [D105](DECISIONS.md) duyệt hình tay. [D106](DECISIONS.md) chỉ cho 09.4 có điều kiện. [VA-04 PARTIAL](evidence/09.4/README.md). |
 | [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | DONE | [VA-00](evidence/09.0/README.md) PASS sau khi chủ dự án duyệt [sáu góc](evidence/09.0/review.html) và ba hướng mẫu tại `b5c195a` theo D88. |
 | [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Ngoại lệ D90 và D93 giới hạn ở 09.1. |
 | [09.1A · Terrain Visual Prototype](../phases/09.1-terrain.md) | PARTIAL | 17/12/2026 · [VA-01 một phần](evidence/09.1A/README.md) · [So ảnh](evidence/09.1A/review.html) · [Số đo](evidence/09.1A/cost.json). [D92](DECISIONS.md) đã duyệt mỹ thuật mẫu. |
@@ -31,11 +31,22 @@
 | [09.2D · Wind, Environmental Interaction, Distribution & LOD](../phases/09.2-vegetation.md) | PARTIAL | [VA-02 tích lũy](evidence/09.2D/README.md) · [Clip và so ảnh](evidence/09.2D/review.html) · [Chi phí](evidence/09.2D/cost.json) · [PA-01 sau mất focus](evidence/09.2D-PA01/README.md). D99 duyệt mỹ thuật A–D. D100 xác nhận bản sửa tại 726f8d1. |
 | [09.3 · Architecture & Interior](../phases/09.3-architecture.md) | PARTIAL | D101 duyệt [mẫu cửa kho](evidence/09.3-store/review.html). D102 đã nhân rộng, [duyệt hình](evidence/09.3/review.html) tại 79e6c81 theo D103. |
 | [09.3A · First-person Hands, Tools & Animation](../phases/09.3A-hands.md) | PARTIAL | [VA-03A](evidence/09.3A/README.md) · 5 nhóm đã triển khai. [Art Approval: APPROVED · D105](evidence/09.3A/review.html). |
+| [09.4 · Water & Fishing Visuals](../phases/09.4-water.md) | PARTIAL | [VA-04](evidence/09.4/README.md) · A–H đã triển khai. [Ảnh và clip](evidence/09.4/review.html). Chờ duyệt hình và nghiệm thu. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d106"></a>
+
+## 09.4 · D106 · 20/12/2026 · VA-04 PARTIAL
+
+**Implementation Complete · A–H.** Base `845d25f` sau D105, mã nguồn `97544b6`, production Lake-0qLaCNEW. [Mẫu V4, chi phí và lệnh kiểm](evidence/09.4/README.md). Mặt hồ theo dốc bờ, khúc xạ nền sỏi, gương theo ma trận đã vẽ, gió và mưa. Cần và máy câu mới trên rig D105, dây qua khoen, phao và giọt theo mốc câu. Bỏ gợi ý trước Bite. Giữ luật chơi, đầu vào và lưu trữ.
+
+**Development Acceptance · Có điều kiện và dừng tại đây.** Chủ dự án giao riêng 09.4 theo [D106](DECISIONS.md). Trước ghép, 94 unit về tay, câu, save và tick qua, P08 trên main trượt ở walk 12 s. Tách kiểm bằng replay qua input. Phiên `water094-cloud`, plan T2 Extended/P2 dock, một worker. Kiểm tĩnh, typecheck, lint, 48 selector, 374 unit trong 22 file và build đạt. [106 ca Chromium](evidence/09.4/TESTS.md) có FAIL. P08, G02, G06 và G05 chuột/chạm trên bản mới hết hạn ở walk. Giữ [VA04-01/02](KNOWN_ISSUES.md). Không dùng C thay D.
+
+**Art Approval** · D105 duyệt riêng hình tay. [Ba cặp so và hai clip](evidence/09.4/review.html) của 09.4 chờ chủ dự án xét. **Release Acceptance** · Chưa đạt. Không thay gate D103–105, E08-01, PA02-01 hoặc các FAIL, PARTIAL, UNVERIFIED cũ. QA đối chứng P2 bến và hồi quy trên máy thật. Xét lại VA-03A và VA-04 tại 09.9, kiểm thiết bị và soak ở 11 hoặc trước phát hành. Cần quyết định riêng trước 09.5.
 
 <a id="d105"></a>
 

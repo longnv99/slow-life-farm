@@ -1,0 +1,532 @@
+{
+  "build": "97544b6 · Lake-0qLaCNEW",
+  "walkColumns": [
+    "event",
+    "performanceNowMs",
+    "tick",
+    "z",
+    "session",
+    "footer"
+  ],
+  "walk": {
+    "trace": [
+      [
+        "frame",
+        17344,
+        0,
+        0,
+        "ready",
+        true
+      ],
+      [
+        "frame",
+        21405,
+        5,
+        0,
+        "ready",
+        true
+      ],
+      [
+        "keydown",
+        25486,
+        5,
+        0,
+        "ready",
+        true
+      ],
+      [
+        "frame",
+        25551,
+        10,
+        -0.0531,
+        "ready",
+        true
+      ],
+      [
+        "frame",
+        30575,
+        15,
+        -0.1986,
+        "ready",
+        true
+      ],
+      [
+        "frame",
+        35604,
+        20,
+        -0.4066,
+        "ready",
+        true
+      ],
+      [
+        "frame",
+        40500,
+        25,
+        -0.6261,
+        "ready",
+        true
+      ],
+      [
+        "keyup",
+        45245,
+        25,
+        -0.6261,
+        "ready",
+        true
+      ],
+      [
+        "frame",
+        45261,
+        30,
+        -0.785,
+        "ready",
+        true
+      ]
+    ],
+    "errors": [],
+    "outcome": "page.waitForFunction: Timeout 12000ms exceeded."
+  },
+  "storeTiming": [
+    "performanceNowMs",
+    "firstMutationMs"
+  ],
+  "save": [
+    {
+      "legacy": false,
+      "stage": "seed",
+      "schemaVersion": 6,
+      "revision": 1,
+      "pending": {
+        "id": 1,
+        "species": "carp",
+        "kg": 2,
+        "cm": 40
+      },
+      "kept": 0,
+      "inventory": 0,
+      "stored": 0,
+      "seeds": 0,
+      "timing": [
+        261,
+        {}
+      ],
+      "errors": []
+    },
+    {
+      "legacy": false,
+      "stage": "before",
+      "schemaVersion": 6,
+      "revision": 1,
+      "pending": {
+        "id": 1,
+        "species": "carp",
+        "kg": 2,
+        "cm": 40
+      },
+      "kept": 0,
+      "inventory": 0,
+      "stored": 0,
+      "seeds": 0,
+      "timing": [
+        14689,
+        {
+          "hud": 14524,
+          "keep": 14524
+        }
+      ],
+      "errors": []
+    },
+    {
+      "legacy": false,
+      "stage": "deposit",
+      "schemaVersion": 6,
+      "revision": 2,
+      "pending": {
+        "id": 1,
+        "species": "carp",
+        "kg": 2,
+        "cm": 40
+      },
+      "kept": 0,
+      "inventory": 0,
+      "stored": 0,
+      "seeds": 6,
+      "timing": [
+        15499,
+        {
+          "hud": 14524,
+          "keep": 14524
+        }
+      ],
+      "errors": []
+    },
+    {
+      "legacy": false,
+      "stage": "reload storage",
+      "schemaVersion": 6,
+      "revision": 2,
+      "pending": {
+        "id": 1,
+        "species": "carp",
+        "kg": 2,
+        "cm": 40
+      },
+      "kept": 0,
+      "inventory": 0,
+      "stored": 0,
+      "seeds": 6,
+      "timing": [
+        610,
+        {}
+      ],
+      "errors": []
+    },
+    {
+      "legacy": false,
+      "stage": "reload UI",
+      "schemaVersion": 6,
+      "revision": 2,
+      "pending": {
+        "id": 1,
+        "species": "carp",
+        "kg": 2,
+        "cm": 40
+      },
+      "kept": 0,
+      "inventory": 0,
+      "stored": 0,
+      "seeds": 6,
+      "timing": [
+        16266,
+        {
+          "hud": 16075,
+          "keep": 16075
+        }
+      ],
+      "errors": []
+    },
+    {
+      "legacy": false,
+      "stage": "kept",
+      "schemaVersion": 6,
+      "revision": 3,
+      "pending": null,
+      "kept": 1,
+      "inventory": 1,
+      "stored": 0,
+      "seeds": 6,
+      "timing": [
+        44257,
+        {
+          "hud": 16075,
+          "keep": 16075
+        }
+      ],
+      "errors": []
+    },
+    {
+      "legacy": true,
+      "stage": "seed",
+      "schemaVersion": 5,
+      "revision": 13,
+      "pending": {
+        "id": 5,
+        "species": "carp",
+        "cm": 42,
+        "kg": 2
+      },
+      "kept": 3,
+      "inventory": 1,
+      "stored": 1,
+      "seeds": 0,
+      "timing": [
+        377,
+        {}
+      ],
+      "errors": []
+    },
+    {
+      "legacy": true,
+      "stage": "before",
+      "schemaVersion": 5,
+      "revision": 13,
+      "pending": {
+        "id": 5,
+        "species": "carp",
+        "cm": 42,
+        "kg": 2
+      },
+      "kept": 3,
+      "inventory": 1,
+      "stored": 1,
+      "seeds": 0,
+      "timing": [
+        15378,
+        {
+          "hud": 14892,
+          "keep": 14893
+        }
+      ],
+      "errors": []
+    },
+    {
+      "legacy": true,
+      "stage": "abort",
+      "schemaVersion": 5,
+      "revision": 13,
+      "pending": {
+        "id": 5,
+        "species": "carp",
+        "cm": 42,
+        "kg": 2
+      },
+      "kept": 3,
+      "inventory": 1,
+      "stored": 1,
+      "seeds": 0,
+      "timing": [
+        15555,
+        {
+          "hud": 14892,
+          "keep": 14893
+        }
+      ],
+      "errors": []
+    },
+    {
+      "legacy": true,
+      "stage": "reload storage",
+      "schemaVersion": 5,
+      "revision": 13,
+      "pending": {
+        "id": 5,
+        "species": "carp",
+        "cm": 42,
+        "kg": 2
+      },
+      "kept": 3,
+      "inventory": 1,
+      "stored": 1,
+      "seeds": 0,
+      "timing": [
+        309,
+        {}
+      ],
+      "errors": []
+    },
+    {
+      "legacy": true,
+      "stage": "reload UI",
+      "schemaVersion": 5,
+      "revision": 13,
+      "pending": {
+        "id": 5,
+        "species": "carp",
+        "cm": 42,
+        "kg": 2
+      },
+      "kept": 3,
+      "inventory": 1,
+      "stored": 1,
+      "seeds": 0,
+      "timing": [
+        11500,
+        {
+          "hud": 11056,
+          "keep": 11056
+        }
+      ],
+      "errors": []
+    },
+    {
+      "legacy": true,
+      "stage": "kept",
+      "schemaVersion": 6,
+      "revision": 14,
+      "pending": null,
+      "kept": 4,
+      "inventory": 2,
+      "stored": 1,
+      "seeds": 0,
+      "timing": [
+        15767,
+        {
+          "hud": 11056,
+          "keep": 11056
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "dock": {
+    "away": {
+      "tick": 472,
+      "phase": "Idle",
+      "distance": 0,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": -18.020000000000053,
+        "yaw": 3.141592653589793,
+        "pitch": 1.36,
+        "roll": 0,
+        "fov": 70
+      },
+      "passes": [
+        {
+          "target": null,
+          "frame": 5,
+          "calls": 29,
+          "triangles": 500413,
+          "points": 0,
+          "lines": 0
+        }
+      ],
+      "errors": []
+    },
+    "first": {
+      "tick": 477,
+      "phase": "Idle",
+      "distance": 0,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": -18.020000000000053,
+        "yaw": 0,
+        "pitch": -0.0818169486,
+        "roll": 0,
+        "fov": 70
+      },
+      "passes": [
+        {
+          "target": [
+            768,
+            512
+          ],
+          "frame": 6,
+          "calls": 18,
+          "triangles": 408295,
+          "points": 0,
+          "lines": 0
+        },
+        {
+          "target": null,
+          "frame": 7,
+          "calls": 31,
+          "triangles": 428381,
+          "points": 0,
+          "lines": 0
+        }
+      ],
+      "errors": []
+    },
+    "waiting": {
+      "tick": 709,
+      "phase": "Waiting",
+      "distance": 25,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": -18.020000000000053,
+        "yaw": 0,
+        "pitch": -0.08181694860365454,
+        "roll": 0,
+        "fov": 70
+      },
+      "passes": [
+        {
+          "target": [
+            768,
+            512
+          ],
+          "frame": 13,
+          "calls": 18,
+          "triangles": 408295,
+          "points": 0,
+          "lines": 0
+        },
+        {
+          "target": null,
+          "frame": 14,
+          "calls": 40,
+          "triangles": 438871,
+          "points": 0,
+          "lines": 108
+        }
+      ],
+      "errors": []
+    },
+    "move": {
+      "tick": 719,
+      "phase": "Waiting",
+      "distance": 25,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": -18.020000000000053,
+        "yaw": 0.13,
+        "pitch": -0.1,
+        "roll": 0,
+        "fov": 70
+      },
+      "passes": [
+        {
+          "target": [
+            768,
+            512
+          ],
+          "frame": 17,
+          "calls": 18,
+          "triangles": 408295,
+          "points": 0,
+          "lines": 0
+        },
+        {
+          "target": null,
+          "frame": 18,
+          "calls": 42,
+          "triangles": 439723,
+          "points": 0,
+          "lines": 108
+        }
+      ],
+      "errors": []
+    },
+    "rest": {
+      "tick": 729,
+      "phase": "Waiting",
+      "distance": 25,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": -18.020000000000053,
+        "yaw": 0,
+        "pitch": -0.0818169486,
+        "roll": 0,
+        "fov": 70
+      },
+      "passes": [
+        {
+          "target": [
+            768,
+            512
+          ],
+          "frame": 21,
+          "calls": 18,
+          "triangles": 408295,
+          "points": 0,
+          "lines": 0
+        },
+        {
+          "target": null,
+          "frame": 22,
+          "calls": 39,
+          "triangles": 438823,
+          "points": 0,
+          "lines": 108
+        }
+      ],
+      "errors": []
+    }
+  }
+}
