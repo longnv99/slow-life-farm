@@ -32,48 +32,45 @@ button:hover{background:var(--sky)}[aria-pressed=true],[aria-pressed=true]:hover
 #caption{max-width:69ch}.hint{font-size:.88rem}h2{margin:6px 0 10px}.clips{display:grid;grid-template-columns:1fr 1fr;gap:32px 22px;margin-top:24px}
 video{width:100%;display:block;aspect-ratio:16/9;background:#20382f;border-radius:8px}
 h3{font-size:1.56rem;margin:13px 0 6px}.clips p{font-size:.92rem}
-.watch{display:flex;align-items:center;justify-content:space-between;gap:18px}.watch button{font-variant-numeric:tabular-nums;border:1px solid var(--rule);font-size:.81rem;padding:3px 11px;white-space:nowrap}
+.watch div{display:flex;gap:6px}.watch{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:18px}.watch button{font-variant-numeric:tabular-nums;border:1px solid var(--rule);font-size:.81rem;padding:3px 11px;white-space:nowrap}
 #angling{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) 1fr;align-items:center;gap:22px}
 #angling p+p{margin-top:14px}footer{border-top:1px solid var(--rule);padding-top:22px;margin-top:36px;font-size:.85rem}
 .note{padding:18px 20px;border-left:4px solid var(--clay);background:#ebe9da;margin-top:22px}
-@media(max-width:730px){header{gap:7px}nav{gap:18px}section{margin-top:30px}#scenes{display:grid;grid-template-columns:1fr 1fr;gap:2px}button{font-size:.9rem;padding:8px 3px}.clips,#angling{display:block}.clips article{margin-bottom:28px}.badge{font-size:.72rem;padding:3px 6px}#before{left:7px}#after{right:7px}.badge{top:7px}.toolbar{font-size:.83rem}.toolbar button{padding:6px 10px}h3{font-size:1.38rem}}
+@media(max-width:730px){header{gap:7px}nav{gap:18px}section{margin-top:30px}#scenes{display:grid;grid-template-columns:1fr 1fr;gap:2px}button{font-size:.9rem;padding:8px 3px}.clips,#angling{display:block}.clips article{margin-bottom:28px}.badge{font-size:.72rem;padding:3px 6px}#before{left:7px}#after{right:7px}.badge{top:7px}.toolbar{font-size:.83rem}.toolbar button{padding:6px 10px}h3{font-size:1.38rem}.watch{gap:4px;margin-bottom:6px}}
 </style>
-<header><strong><svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"><path d="M2 20 12 6l8 12 7-10 11 12M2 24q5-3 10 0t10 0 10 0l5 0M9 30h21"/><circle cx="21" cy="5" r="3.4" stroke="#973f27"/></svg>Slow Life · 09.3A</strong><nav><a href="#compare">So sánh</a><a href="#motion">Chuyển động</a><a href="README.md">Hồ sơ QA</a></nav></header>
+<header><strong><svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"><path d="M2 20 12 6l8 12 7-10 11 12M2 24q5-3 10 0t10 0 10 0l5 0M9 30h21"/><circle cx="21" cy="5" r="3.4" stroke="#973f27"/></svg>Slow Life · 09.3A</strong><nav><a href="#compare">So sánh</a><a href="#motion">Chuyển động</a><a href="review-1d50c88.html">Lần trước</a><a href="polish/README.md">Hồ sơ QA</a></nav></header>
 <main>
 <div id="compare">
-<h1>Bàn tay và dụng cụ</h1>
-<p>Kéo vạch giữa ảnh để xem thay đổi ở cùng góc máy và thời điểm. Chọn một cảnh để kiểm tra cách các ngón tay tiếp xúc với vật.</p>
+<h1>Vuốt gà, rót trà và thu dây</h1>
+<p>Kéo vạch để so cùng một khoảnh khắc, hoặc chọn Trước và Sau để thấy trọn bàn tay. Trong mỗi clip, bạn có thể đổi bản dựng ở cùng giai đoạn thao tác.</p>
 <div id="scenes" role="group" aria-label="Chọn cảnh">
-<button aria-pressed="true">Cửa nhà</button><button aria-pressed="false">Cửa kho</button><button aria-pressed="false">Bình tưới</button><button aria-pressed="false">Guồng câu</button>
+<button aria-pressed="true">Vuốt gà</button><button aria-pressed="false">Pha trà</button><button aria-pressed="false">Bình tưới</button><button aria-pressed="false">Guồng câu</button>
 </div>
 <figure>
-<div id="stage"><img id="old" src="house-before.webp" alt="Cửa nhà trước khi sửa"><img id="new" src="house-after.webp" alt="Cửa nhà sau khi sửa">
+<div id="stage"><img id="old" src="polish/care-before.webp" alt="Vuốt gà trước khi sửa"><img id="new" src="polish/care-after.webp" alt="Vuốt gà sau khi sửa">
 <span id="guide" aria-hidden="true"></span>
-<span class="badge" id="before">Trước · 79e6c81</span><span class="badge" id="after">Sau · 09.3A</span>
+<span class="badge" id="before">Trước · 1d50c88</span><span class="badge" id="after">Sau · Tinh chỉnh</span>
 <input id="drag" aria-label="Tỷ lệ ảnh trước khi sửa" type="range" min="0" max="100" value="50"></div>
 <div class="toolbar"><div><button data-split="100">Trước</button><button data-split="50">Đặt cạnh nhau</button><button data-split="0">Sau</button></div>
-<nav><a id="linkOld" href="house-before.webp">Ảnh gốc</a><a id="linkNew" href="house-after.webp">Ảnh mới</a></nav></div>
+<nav><a id="linkOld" href="polish/care-before.webp">Ảnh gốc</a><a id="linkNew" href="polish/care-after.webp">Ảnh mới</a></nav></div>
 <figcaption aria-live="polite"><strong id="title"></strong> <span id="caption"></span></figcaption>
 </figure></div>
 <section id="motion"><div class="eyebrow">Chuyển động trong game</div>
 <h2>Từ lúc đưa tay đến khi buông</h2>
 <p class="hint">Bản production · Medium · FOV 70° · Giảm rung · 20 khung hình/giây. Các clip ghép từ khung hình trong game, không có âm thanh. Đã cắt thời gian đi lại và chờ. Bấm nút tốc độ để xem chậm.</p>
 <div class="clips">
-<article id="angling"><video controls playsinline preload="metadata" poster="fish-after.webp" src="fish.webm" aria-label="Ném, thu dây và thả cá"></video><div>
-<h3>Câu cá bằng hai tay</h3><p>Quan sát tay trái đỡ đuôi cần khi lấy đà, buông lúc vung và nắm núm quay khi cá cắn. Lúc ngừng thu dây, guồng dừng theo tay.</p>
-<p>Phần cuối chuyển tới lúc đưa cá lên. Đối chiếu bàn tay đỡ thân cá và lúc thả về hồ.</p></div></article>
-<article><video controls playsinline preload="metadata" poster="store-after.webp" src="doors.webm" aria-label="Cửa nhà và kho"></video><h3>Mở cửa</h3><p>Núm tròn ở nhà, tay kéo đứng ở kho và một lượt đứng xa. Khi cánh cửa đi quá tầm, các ngón mở và tay rút lại.</p></article>
-<article><video controls playsinline preload="metadata" poster="garden-after.webp" src="garden.webm" aria-label="Cuốc, gieo, tưới, hái"></video><h3>Chăm luống rau</h3><p>Nhìn hướng lưỡi cuốc, hạt rời tay, dòng nước ở đầu vòi và quả dâu trong giỏ sau khi hái.</p></article>
-<article><video controls playsinline preload="metadata" src="tea.webm#t=0.4" aria-label="Pha và nâng cốc trà"></video><h3>Pha trà</h3><p>Ở xa ấm, tay chỉ ra hiệu. Khi cốc đến gần, tay phải ôm quai, tay trái đỡ dưới đáy.</p></article>
-<article><video controls playsinline preload="metadata" src="care.webm#t=0.35" aria-label="Vuốt gà và rải thóc"></video><h3>Chăm đàn gà</h3><p>Gà đứng ngoài tầm với. Tay đưa theo hướng đầu gà rồi hạ xuống. Đoạn sau cho thấy cách lòng bàn tay nghiêng khi rải thóc.</p></article>
+<article><video controls playsinline preload="metadata" poster="polish/care-after.webp" src="polish/care.webm" aria-label="Vuốt gà và rải thóc"></video><h3>Vuốt gà và rải thóc</h3><p>Xem lúc tay đặt lên đầu Mè ở 0,65 giây. Ngón tay đi theo mào, sau đó nhấc lên. Đoạn rải thóc bắt đầu ở 1,70 giây trên bản mới và 1,40 giây trên bản cũ.</p></article>
+<article><video controls playsinline preload="metadata" poster="polish/tea-after.webp" src="polish/tea.webm" aria-label="Rót trà, khuấy và uống"></video><h3>Rót một tách trà</h3><p>Xem tay phải cầm quai ấm ở 1,05 giây. Tay trái nhấc thìa khi ấm hạ xuống, rồi chuyển sang đỡ cốc lúc uống.</p></article>
+<article id="angling"><video controls playsinline preload="metadata" poster="polish/fish-after.webp" src="polish/fish.webm" aria-label="Ném, thu dây và thả cá"></video><div>
+<h3>Câu cá bằng hai tay</h3><p>Ở 2,70 giây, quan sát tay trái ở núm quay. So với lúc tay này đỡ đuôi cần khi lấy đà và lúc buông để nâng cá ở 4,50 giây.</p></div></article>
 </div></section>
-<div class="note"><strong>VA-03A · PARTIAL</strong><p>Chờ duyệt mỹ thuật. Clip phát theo thời gian mô phỏng. Trên Iris Xe ở mức Medium, FPS trung vị là 6 trong nhà và khoảng 12 ở vườn và bến. Có <a href="TESTS.md">22/106 ca Chromium chưa đạt</a>. Xem <a href="COST.md">số đo trước và sau</a>.</p></div></main>
-<footer><span>Lakeside Farm Retreat · 20/12/2026</span><nav><a href="README.md">Báo cáo</a><a href="capture.json">Dữ liệu khung hình</a><a href="#compare">Lên đầu trang ↑</a></nav></footer>
+<div class="note"><strong>VA-03A · PARTIAL · Chờ duyệt mỹ thuật</strong><p>Với vật ở xa, bàn tay được đưa về gần theo hướng nhìn để khớp hình chiếu. Hãy kiểm tra tỷ lệ cổ tay, ống tay áo và độ che mặt con vật. Clip phát theo thời gian mô phỏng. Lượt nghiệm thu đã dừng theo yêu cầu. Xem <a href="polish/README.md">số đo và kết quả đã có</a>.</p></div></main>
+<footer><span>Lakeside Farm Retreat · 20/12/2026</span><nav><a href="polish/README.md">Báo cáo</a><a href="polish/capture.json">Dữ liệu khung hình</a><a href="#compare">Lên đầu trang ↑</a></nav></footer>
 <script>
 const el=id=>document.getElementById(id)
 const scenes=[
- ['house','Núm tròn · 136','Ngón cái ở dưới núm, các ngón phía trên khép theo mặt cong.'],
- ['store','Tay kéo · 747','Xem khoảng hở giữa tay, thanh kéo đứng và mặt gỗ khi cửa bắt đầu xoay.'],
+ ['care','Vuốt Mè · 1607','Đối chiếu vị trí lòng bàn tay với đầu gà và khoảng cách đến cổ tay áo.'],
+ ['tea','Nghiêng ấm · 358','Kiểm tra khoảng hở ở quai ấm, đầu vòi và dòng trà đi xuống tách.'],
  ['garden','Bình tưới · 758','Cổ tay phải nghiêng theo quai. Lòng bàn tay trái đỡ đáy bình.'],
  ['fish','Thu dây · 2079','Tay trái theo trục núm quay. Ngón cái phải tựa dọc cán. Phao vẫn nằm trong tầm nhìn.']
 ]
@@ -91,11 +88,11 @@ function choose(i){
  tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',i===j))
  el('title').textContent=title.replace(' · ',' · Tick ')+' · '
  el('caption').textContent=text
- el('old').src=el('linkOld').href=id+'-before.webp'
- el('new').src=el('linkNew').href=id+'-after.webp'
+ el('old').src=el('linkOld').href=['garden','fish'].includes(id) ? id+'-after.webp' : 'polish/'+id+'-before.webp'
+ el('new').src=el('linkNew').href='polish/'+id+'-after.webp'
  el('old').alt=tabs[i].textContent+' trước khi sửa'
  el('new').alt=tabs[i].textContent+' sau khi sửa'
- slide(50)
+ slide(32)
 }
 drag.addEventListener('input',()=>slide(drag.valueAsNumber))
 tabs.forEach((tab,i)=>tab.onclick=()=>choose(i))
@@ -105,7 +102,34 @@ for(const video of videos){
  const title=video.parentElement.querySelector('h3'),bar=document.createElement('div'),button=document.createElement('button')
  bar.className='watch'
  title.replaceWith(bar)
- bar.append(title,button)
+ const swap=document.createElement('button'),actions=document.createElement('div')
+ const path=video.getAttribute('src')
+ swap.textContent='Xem bản trước'
+ swap.setAttribute('aria-label','So sánh '+title.textContent)
+ swap.setAttribute('aria-pressed','false')
+ swap.onclick=()=>{
+   const old=swap.getAttribute('aria-pressed')==='false'
+   const rate=video.playbackRate,playing=!video.paused
+   let time=video.currentTime
+   // The longer cut includes the full withdrawal before the switch to the trough.
+   if(path.endsWith('care.webm')){
+     if(old)time=time>=1.7 ? time-.3 : Math.min(time,1.35)
+     else if(time>=1.4)time+=.3
+   }
+   swap.disabled=true
+   video.removeAttribute('poster')
+   video.onloadedmetadata=()=>{
+     video.currentTime=Math.min(time,video.duration-.05)
+     video.playbackRate=rate
+     swap.setAttribute('aria-pressed',String(old))
+     swap.textContent=old?'Xem bản mới':'Xem bản trước'
+     swap.disabled=false
+     if(playing)video.play().catch(()=>{})
+   }
+   video.src=old?path.slice(7):path
+ }
+ actions.append(button,swap)
+ bar.append(title,actions)
  button.textContent='1×'
  button.title='Đổi tốc độ phát'
  button.setAttribute('aria-label','Đổi tốc độ phát '+title.textContent)

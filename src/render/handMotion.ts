@@ -104,7 +104,7 @@ export class HandMotion {
     if (this.action < 1e-5) this.action = 0
     if (this.slot === 1) this.action = this.hoe.weight
     if (this.slot === 3) this.action = this.pour.lift
-    this.rod.frame(f, dt, steady, this.slot === 5, yaw)
+    this.rod.frame(f, dt, steady, this.slot === 5, yaw, this.lower === 0 && slot === 5)
 
     if (steady) {
       this.pendulum = this.angularSpeed = this.speed = 0

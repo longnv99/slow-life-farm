@@ -8,6 +8,7 @@ type Arm = ReturnType<typeof handModels>['right'] & {
   root: Group
   socket: Group
   shoulder: Vector3
+  contact: (point: Vector3, weight: number) => void
   solve: (power: number, assist: number) => void
 }
 
@@ -33,7 +34,11 @@ export function fixtureReach(hand: Arm) {
     else if (id === 'drawer') goal.set(0, .16, -.103 - (b.d / 2 - .06))
     else if (id === 'gate') goal.set(.7, .84, face * .189)
     else if (id === 'hearth') goal.set(.72 - .129 * Math.sin(rotation), .99 + .129 * Math.cos(rotation), .503)
-    else if (id === 'switch') goal.set(0, .185, face * .102)
+    else if (id === 'switch') {
+      const tilt = session.fixtures.light === 'auto' ? 0 : session.fixtures.light === 'on' ? -.41 : .41
+      goal.set(0, .185 + .065*Math.cos(tilt) - .04*Math.sin(tilt),
+        .064 + .065*Math.sin(tilt) + .04*Math.cos(tilt))
+    }
     else goal.set(0, b.h - .34, face * b.d / 2)
     goal.applyAxisAngle(axis, yaw)
     goal.x += b.x
@@ -53,6 +58,7 @@ export function fixtureReach(hand: Arm) {
     if (first) {
       const eye = root.parent!.position
       face = (eye.x-b.x)*Math.sin(yaw) + (eye.z-b.z)*Math.cos(yaw) < 0 ? -1 : 1
+      if (id === 'switch') face = 1
       start.copy(socket.position)
       startTurn.copy(socket.quaternion)
       released = Infinity
@@ -61,10 +67,11 @@ export function fixtureReach(hand: Arm) {
     hardware(b, session)
     const distance = goal.distanceTo(shoulder) * root.parent!.scale.x
     if (first) near = distance <= .68
-    // The latch/slide starts immediately. Reach as the panel starts moving,
-    // then let go before extension. Distant objects get a short open gesture.
+    // Let a swinging leaf go as it leaves reach. A slide, lever or
+    // drawer stays in the moving grip frame through the push or pull.
+    const swing = id === 'door' || id.startsWith('store-door')
     if (goal.z > 0 || (near && distance > .69) || panel?.blocked) released = Math.min(released, age)
-    const far = !near
+    const far = !near && swing
     const approach = ease(age / (far ? .183 : .091))
     const progress = panel ? (panel.open ? panel.progress : 1 - panel.progress) : 0
     const end = far ? .21 : panel ? .39 : .26
@@ -81,19 +88,18 @@ export function fixtureReach(hand: Arm) {
     const radius = id === 'door' ? .044 : id === 'hearth' ? .056 :
       id === 'gate' ? .026 : id === 'drawer' ? .019 : id === 'window' ? .017 : .013
     if (far) {
-      // Offset below and to the right of the target. Never draw a second
-      // projected handle or use the animation to decide whether a press works.
-      goal.x += .12
-      goal.y -= .13
-      goal.sub(shoulder).clampLength(0, .485).add(shoulder)
-      turn.setFromEuler(angles.set(-.46, .41, .64, 'YXZ'))
+      // Give the moving leaf a short open push along the sightline.
+      goal.clampLength(0,.52)
+      turn.setFromEuler(angles.set(-.19,.32,.64,'YXZ'))
+      goal.sub(grip.set(.01,.01,-.065).applyQuaternion(turn))
     } else {
       grip.copy(goal)
-      goal.addScaledVector(normal, tap ? .09 : .058 * (1 - close))
-      goal.sub(shoulder).clampLength(0, .69).add(shoulder)
+      goal.addScaledVector(normal, .058 * (1 - close))
+      if (swing || near) goal.sub(shoulder).clampLength(0,.69).add(shoulder)
       const roll = flat ? -Math.PI / 2 : tap ? .92 : round ? .74 + .21 * close : 0
       turn.setFromEuler(angles.set(0, yaw + (face < 0 ? Math.PI : 0), roll, 'YXZ')).premultiply(inverse)
       gripTurn.copy(turn)
+      if (tap) goal.sub(grip.set(.011,.035,-.081).applyQuaternion(turn))
     }
     // Stop tracking the leaf once the palm has let go. Continuing along
     // its arc would swing the wrist sideways across the opposite handle.
@@ -103,8 +109,9 @@ export function fixtureReach(hand: Arm) {
     goal.y += .036 * Math.sin(approach * Math.PI)
     goal.z += .038 * Math.sin(retreat * Math.PI)
     turn.slerp(startTurn, 1 - approach)
-    socket.position.lerp(goal, weight)
     socket.quaternion.slerp(turn, weight)
+    if (swing || near) socket.position.lerp(goal, weight)
+    else hand.contact(goal, weight)
     hand.hand.rotation.y *= 1 - weight
     if (!far && !tap && socket.position.distanceToSquared(grip) < .15**2) {
       hand.guard(grip, gripTurn, radius, round, socket)

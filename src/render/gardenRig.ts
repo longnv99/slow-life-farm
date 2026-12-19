@@ -35,11 +35,13 @@ type Hand = {
   shoulder: Vector3
   curl: (amount: number, holding: number, oblique: number, style: Grasp) => void
   solve: (grip: number, support: number) => void
+  contact: (point: Vector3, weight: number) => void
 }
 
 export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3D, basket: Object3D) {
   const support = new Object3D()
-  support.position.set(-.076, -.103-gripY, 0).applyAxisAngle(new Vector3(1,0,0), handleAngle)
+  // Seat the pad, 17 mm below the socket, against the 102 mm base.
+  support.position.set(-.035, -.085-gripY, 0).applyAxisAngle(new Vector3(1,0,0), handleAngle)
   can.add(support)
   const mouth = new Object3D()
   mouth.position.y = .083
@@ -49,15 +51,14 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
   let seen: Effect | undefined
   const source = new Vector3(), fruit = new Vector3()
   function reach(hand: Hand, weight: number, pitch: number, yaw: number, roll: number, grip: number,
-    style: Grasp = 'wrap', fixed = false) {
+    style: Grasp = 'wrap', mode: 'free' | 'support' | 'pick' = 'free') {
     if (weight <= 0) return
     const { socket, shoulder } = hand
-    // Keep the wrist reachable at the far edge of a bed. The produce
-    // travels the remaining distance in world space, never stretch the arm.
-    if (!fixed) target.sub(shoulder).clampLength(0,.625).add(shoulder)
-    socket.position.lerp(target, weight)
+    if (mode === 'free') target.sub(shoulder).clampLength(0,.625).add(shoulder)
     turn.setFromEuler(angles.set(pitch,yaw,roll,'YXZ'))
     socket.quaternion.slerp(turn, weight)
+    if (mode === 'pick') hand.contact(target,weight)
+    else socket.position.lerp(target,weight)
     hand.curl(.18 + weight*(grip-.18),0,0,style)
     hand.solve(0, weight*.35)
   }
@@ -82,16 +83,16 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
       // The can is modelled about the wooden handle. Counter-rotate the
       // mirrored palm under the base as the main wrist tips the vessel.
       reach(left,lift,can.parent!.rotation.x + handleAngle, -can.parent!.rotation.y,
-        -1.44,.25,'cradle',true)
+        -1.56,.17,'cradle','support')
     } else if (slot === 2 && e && age < .8 && (e.action === 'sow' || e.action === 'feed')) {
       const sweep = smooth((age-impact.sow)/.29)
       mouth.getWorldPosition(target)
       left.root.worldToLocal(target)
-      target.x += .035 + sweep * (e.action === 'feed' ? .38 : .29)
-      target.y += .035 - .091*sweep + .058*Math.sin(sweep*Math.PI)
-      target.z += .024 - .156*sweep
+      target.x += .015 + sweep * (e.action === 'feed' ? .38 : .29)
+      target.y += .024 - .08*sweep + .071*Math.sin(sweep*Math.PI)
+      target.z += .034 - .166*sweep
       reach(left, live*smooth(age/impact.sow)*(1-smooth((age-.425)/.32)),
-        -.36-.44*sweep,-.86+.97*sweep,-.67+1.98*sweep,.84-.76*smooth(sweep/.81),'pinch')
+        -.36-.44*sweep,-.86+.97*sweep,-.67+1.98*sweep,.84-.76*smooth((sweep-.05)/.67),'pinch')
       left.socket.localToWorld(release.set(.01,0,-.046))
     } else if (e && age < 1 && ((slot === 4 && e.action === 'pick') || (slot === 0 && e.action === 'remove'))) {
       const style = harvest[crops[e.crop].model]
@@ -116,16 +117,16 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
       basket.localToWorld(position)
       right.root.worldToLocal(position)
       target.lerp(position,pass)
-      target.y += .048*Math.sin(Math.PI*pass)
+      target.y += style.lift * Math.sin(Math.PI*pull) + .048*Math.sin(Math.PI*pass)
       const twist = style.twist * smooth((age-.16)/.18)*(1-pass)
       reach(right,weight,-.73+.63*pull,.2+.88*pass,.7+twist,
         .12+(style.pinch-.12)*smooth((age-.135)/.11)*(1-smooth((age-.61)/.1)),
-        style.pinch > .55 ? 'pinch' : 'cradle')
+        style.pinch > .55 ? 'pinch' : 'cradle','pick')
       right.socket.getWorldPosition(fruit)
-      fruit.y -= .018
-      position.copy(source)
-      position.y += style.lift*smooth((age-.24)/.15)
-      fruit.lerp(position,1-pull)
+      fruit.y -= .018 * (1-pass)
+      // Hand off above the weave. Do not drag the descending mesh
+      // sideways when the wrist has already started retracting.
+      if (age >= .68) basket.localToWorld(fruit.set(-.076,.038,-.044))
     }
   }
   return { update, support, mouth, release, fruit, source }

@@ -5,6 +5,8 @@ import { crops, varieties } from '../../src/farm/config'
 import { harvestBasket } from '../../src/render/harvestBasket'
 import { FarmSession } from '../../src/farm/session'
 import { arc, flightTime } from '../../src/fishing/cast'
+import { teaSet } from '../../src/render/tea'
+import { teaTables, serving } from '../../src/world/fixtures'
 import { hands } from '../../src/render/hands'
 import { land, player } from '../../src/world/layout'
 
@@ -829,4 +831,73 @@ it.each([3,25])('VA-03A • the second palm takes the butt, then releases before
   }
   expect(separation()).toBeGreaterThan(.2)
   expect(rig.fishing.crank.rotation.x).toBe(0)
+})
+
+it.each([65,70,90])('VA-03A • pot, spoon and cup wait for the fingers at %i°', fov => {
+  const {rig,session,pose,camera} = scene(0,fov)
+  const table = teaTables[1]!, parent = new Group()
+  parent.position.y = land.level
+  const tray = teaSet(parent,table)
+  Object.assign(pose,{ x:table.x+1.84, z:table.z+.79, yaw:1.15, pitch:-.5 })
+  camera.position.set(pose.x,land.level+player.eye,pose.z)
+  camera.rotation.set(pose.pitch,pose.yaw,0,'YXZ')
+  camera.updateMatrixWorld()
+  session.fixtures.drink = { table, kind:fov === 65 ? 'coffee' : 'tea', elapsed:0 }
+  const grip = new Vector3(), p = new Vector3()
+  const check = (limb: typeof rig.right, anchor: Group) => {
+    anchor.getWorldPosition(grip).project(camera)
+    limb.hand.getWorldPosition(p).project(camera)
+    expect(Math.hypot(p.x-grip.x,p.y-grip.y)).toBeLessThan(.00001)
+    expect(limb.curls[0]).toBeGreaterThan(.9)
+    expect(limb.curls[4]).toBeGreaterThan(.9)
+    expect(limb.arm.position.distanceTo(limb.elbow)).toBeCloseTo(.27,5)
+  }
+  for (let frame=0;frame<150;frame++) {
+    const t = frame/30
+    session.fixtures.drink.elapsed = t
+    const gripPose = tray.update(session.fixtures,camera,fov === 90)!
+    rig.update(camera,pose,session,0,1/30,0,fov === 90,0,false,undefined,undefined,undefined,gripPose)
+    if (t <= .285 || t >= 1.99) expect(tray.pot.position.y).toBeCloseTo(.026,6)
+    if (tray.pot.position.y > .026 || tray.cup.position.y > .046) check(rig.right,gripPose.anchor)
+    if (t > 1.83 && t < 2.68) check(rig.left,gripPose.spoonGrip!.anchor)
+    if (t > serving.pour && t < serving.filled) {
+      expect(tray.stream.visible).toBe(true)
+      const outlet = tray.spout.getWorldPosition(grip)
+      expect(tray.stream.localToWorld(p.set(0,.5,0)).distanceTo(outlet)).toBeLessThan(.00001)
+      expect(tray.stream.localToWorld(p.set(0,-.5,0)).distanceTo(tray.liquid.getWorldPosition(grip))).toBeLessThan(.00001)
+    }
+    if (t > serving.down+.18) expect(rig.right.curls[0]).toBeLessThan(.2)
+  }
+})
+
+it.each(['window','drawer','gate'] as const)('VA-03A • follow the sliding %s at an angle and release on cancel', id => {
+  const {session,pose,camera,frame,rig} = scene(0)
+  const f = session.fixtures, panel = f[id], b = panel.body
+  panel.reset(false)
+  Object.assign(pose,{ x:b.x+.29,z:b.z-1.42,yaw:Math.PI-.14,pitch:-.39 })
+  for (let i=0;i<15;i++) frame()
+  expect(f.use(b,pose,[],1)).toBe('')
+  const palm = new Vector3(), goal = new Vector3()
+  for(let i=1;i<=12;i++) {
+    session.time = i/60
+    f.step(1/60,session.time,pose,[],true)
+    frame()
+    if (i<7) continue
+    if (id==='gate') goal.set(.7,.84,-.189)
+    else if (id==='window') goal.set(-.67,.65,-.099)
+    else goal.set(0,.16,-.103-(b.d/2-.06))
+    goal.x += b.x
+    goal.y += land.level+(b.base??0)
+    goal.z += b.z
+    goal.project(camera)
+    rig.right.hand.getWorldPosition(palm).project(camera)
+    expect(Math.hypot(goal.x-palm.x,goal.y-palm.y)).toBeLessThan(.00001)
+  }
+  delete f.gesture
+  rig.right.hand.getWorldPosition(palm)
+  frame()
+  expect(rig.right.hand.getWorldPosition(goal).distanceTo(palm)).toBeLessThan(.04)
+  for (let i=0;i<30;i++) frame()
+  expect(rig.right.hand.scale.x).toBe(1)
+  expect(rig.right.socket.position.y).toBeLessThan(-.58)
 })

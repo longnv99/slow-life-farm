@@ -2,6 +2,8 @@
 
 ## 09.3A · [Bàn tay và dụng cụ](evidence/09.3A/README.md) · 20/12/2026
 
+**D104 · Cả ba vẫn OPEN** · [Cập nhật sau restart](evidence/09.3A/polish/README.md). VA03A-01 đã bám hình chiếu ở xa, cần duyệt tỷ lệ tay và che khuất. VA03A-02 có P2 gốc phục hồi, còn khựng lần đầu và thiếu P2 sau sửa. VA03A-03 qua 6 ca chẩn đoán trước sửa. Trong 22 ca cũ, mới xác minh lại một ca trên bản mới khi chủ dự án yêu cầu dừng D. Dữ liệu bên dưới thuộc D103.
+
 - **VA03A-01 · OPEN** · H01–H14, A01–05, F01–10, C01–13. Gần vật, tay giải theo mốc 3D. Khi vượt tầm, cử chỉ ngắn có khoảng hở chủ ý, dễ thấy ở gà thấp hoặc bàn trà xa. Cần xem thêm nhiều góc xiên, các loài và trường hợp chuyển động bị ngắt. Chưa xác minh hết xuyên mesh giữa hai khung hình. Xem [review](evidence/09.3A/review.html).
 - **VA03A-02 · OPEN** · P2 Medium trên Iris Xe ghi số khung trên 100 ms ở nhà 338 → 358, vườn 79 → 30, bến 97 → 111. Cả ba dưới mục tiêu 45 FPS. Giữ PA02-01 FAIL và mọi issue trước cho 11. Xem [chi phí](evidence/09.3A/COST.md). Chưa đóng VA-03A hoặc cấp quyền cho 09.4.
 - **VA03A-03 · OPEN · D FAIL** · [22/106 ca Chromium trượt](evidence/09.3A/TESTS.md) gồm 17 lượt đi bộ vượt 12 s, trang trí quá 60 s, thiếu phản hồi công tắc, Ô đất 06, Vuốt ve lại và trời đêm chưa đạt 1. Bản gốc cũng gặp lỗi đi bộ và trời đêm. Kiểm hẹp ứng viên tái hiện Ô đất 06, chăm gà qua mốc vuốt rồi trượt ở nước. Chưa loại trừ hồi quy. Cần ghi điểm dừng, hướng ngắm, tick và HUD cùng tình huống trên hai build. Giữ timeout và assertion hiện hành. Xem [đối chứng](evidence/09.3A/README.md).

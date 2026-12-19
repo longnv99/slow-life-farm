@@ -404,3 +404,9 @@ Chủ dự án giao nhân rộng sau khi duyệt mẫu cửa kho. Phiên `arch09
 **Lựa chọn** · Giới hạn tay và ngón lặp trên nhiều vật. Dùng lưới procedural, tư thế FK và IK hai đoạn của Three.js để giữ socket, cách tính tác động, dữ liệu và dụng cụ hiện có. Blender không có trong các vị trí đã kiểm. Không cần nhập bộ xương hoặc chương trình tạo hình khác. Không kéo dài tay áo khi đích ở xa. Chấp nhận cử chỉ hỗ trợ có khoảng cách ở ngoài tầm vật lý. Giữ toàn bộ phạm vi tương tác.
 
 **Release Acceptance** · [VA-03A PARTIAL](evidence/09.3A/README.md). Giữ PA02-01 FAIL, VA-03 PARTIAL và các gate cũ. [Ảnh và clip](evidence/09.3A/review.html) chờ chủ dự án duyệt. Việc duyệt hình và nghiệm thu phát hành tách riêng.
+
+## D104 · 20/12/2026 · Tinh chỉnh riêng 09.3A trên 1d50c88
+
+**Development Acceptance** · Thay cử chỉ dừng xa ở D103 bằng tiếp xúc theo hình chiếu khi vượt tầm, giữ tầm thao tác và chiều dài hai đoạn tay. Chủ dự án yêu cầu dừng kiểm thử, sau đó giao agent commit và push phần 09.3A. Không deploy.
+
+**Release Acceptance** · [VA-03A PARTIAL](evidence/09.3A/polish/README.md). D bị ngắt theo yêu cầu. Chờ duyệt mỹ thuật và kết quả còn thiếu. Không mở 09.3B, 09.4 hoặc thay phạm vi 11.

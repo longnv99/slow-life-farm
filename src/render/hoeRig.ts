@@ -47,7 +47,8 @@ export class HoeStroke {
     this.guide = smooth(t / 0.215) * (1 - smooth((t - 0.655) / 0.235)) * live
     this.load = smooth(t / .22) * (1 - smooth((t - .24) / .16)) * live
     const arc = Math.min(1, Math.max(0, (t - 0.24) / (impactAt - 0.24)))
-    this.strike = smooth(arc * arc) * (1 - smooth((t - 0.52) / 0.33))
+    const rebound = smooth((t-.52)/.05) * (1-smooth((t-.57)/.075))
+    this.strike = smooth(arc * arc) * (1 - .027*rebound) * (1 - smooth((t - 0.52) / 0.33))
   }
 }
 

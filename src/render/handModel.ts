@@ -1,9 +1,9 @@
 import { BufferAttribute, DataTexture, DynamicDrawUsage, Float32BufferAttribute, LinearMipmapLinearFilter, RepeatWrapping, Mesh, MeshStandardMaterial, Quaternion, Sphere, Vector3, type BufferGeometry, type Object3D } from 'three'
 import { Loft } from './loft'
 
-const skin = '#c98b6b',
-  joint = '#c57d60',
-  pad = '#da9075'
+const skin = '#ca8d70',
+  joint = '#bd795e',
+  pad = '#da9278'
 const clamp = (n: number) => Math.max(0, Math.min(1, n))
 const ease = (n: number) => clamp(n) ** 2 * (3 - 2 * clamp(n))
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
@@ -136,7 +136,7 @@ function digit(body: Loft, index: number, grip: number, round = false) {
       p.y,
       p.z,
       crease || j === 2 ? joint : j > 17 && c < 0 ? pad : skin,
-      (crease ? (c < 0 ? .73 : .91) : 1) * (1 - .2 * Math.sin(a) ** 6 - .08 * Math.max(-c, 0) * t),
+      (crease ? (c < 0 ? .8 : .95) : 1) * (1 - .15 * Math.sin(a) ** 6 - .08 * Math.max(-c, 0) * t),
     )
   })
   nail(body, tip.clone().addScaledVector(tangent, -2.7), tangent, u, r)
@@ -272,7 +272,7 @@ export function handModels() {
   const rodThumb = rodStrip.finish()
   const cloth = forearm(),
     upper = upperSleeve()
-  const material = new MeshStandardMaterial({ vertexColors: true, roughness: .81 })
+  const material = new MeshStandardMaterial({ vertexColors: true, roughness: .86 })
   const fabric = new MeshStandardMaterial({ vertexColors: true, roughness: .95, map: twill() })
   const fingerStart = palm.length * 40
   const thumbStart = shapes[0]!.attributes.position!.count - openThumb.attributes.position!.count
@@ -303,9 +303,9 @@ export function handModels() {
     // Skin the proximal rings of the same surface into the sleeve. Read
     // bind coordinates even on a frame where the fingers didn't change.
     const lastBend = new Quaternion()
-    let dirty = true
+    let dirty = true, lastScale = 1
     const toGrip = new Quaternion(), toHand = new Quaternion(), origin = new Vector3()
-    let surface = 0, rounded = false
+    let surface = 0, rounded = false, ratio = 1
     // The panel starts moving before the fingers close. Transform the actual
     // hardware into hand space for those partial frames, including withdrawal.
     function guard(target: Vector3, rotation: Quaternion, radius: number, ball: boolean, socket: Object3D) {
@@ -315,9 +315,21 @@ export function handModels() {
       toHand.copy(toGrip).invert()
       surface = radius
       rounded = ball
+      ratio = rounded ? (surface > .05 ? .056/.048 : .044/.032) : 1
+    }
+    // The head moves under the pads. Fit only the contacting skin to its
+    // crown, in the full-size socket frame, before the near-view transform.
+    function stroke(center: Vector3, radius: number, socket: Object3D) {
+      origin.subVectors(socket.position, center)
+      toGrip.multiplyQuaternions(socket.quaternion, hand.quaternion)
+      toHand.copy(toGrip).invert()
+      rounded = true
+      ratio = 1
+      surface = radius
     }
     function flex(rotation: Quaternion) {
-      if (!dirty && lastBend.angleTo(rotation) < .0001) return
+      if (!dirty && lastScale === hand.scale.x && lastBend.angleTo(rotation) < .0001) return
+      lastScale = hand.scale.x
       lastBend.copy(rotation)
       dirty = false
       const out = hand.geometry.attributes
@@ -333,7 +345,7 @@ export function handModels() {
         orient.identity().slerp(diagonal, t * diagonalWeight)
         bend.copy(orient).slerp(rotation, weight * weight * (3 - 2 * weight))
         if (z >= 69)
-          center.copy(wrist).addScaledVector(axis.set(0, 0, 1).applyQuaternion(bend), (z - 69) / 1000)
+          center.copy(wrist).addScaledVector(axis.set(0, 0, 1).applyQuaternion(bend), (z - 69) / (1000 * lastScale))
         else {
           center.addScaledVector(offset, ease(t))
           center.x += (1 - ease(t)) * seatX
@@ -356,7 +368,6 @@ export function handModels() {
       if (surface) {
         const p = out.position!
         const r = surface + .0013
-        const ratio = rounded ? (surface > .05 ? .056/.048 : .044/.032) : 1
         for (let i = 0; i < p.count; i++) {
           point.fromBufferAttribute(p, i).applyQuaternion(toGrip).add(origin)
           const d2 = point.x**2 + (rounded ? point.y**2 : 0) + (point.z * ratio)**2
@@ -456,7 +467,7 @@ export function handModels() {
         positions.setZ(i, z)
       }
     }
-    return { hand, arm, sleeve, curl, flex, wrist, curls, guard }
+    return { hand, arm, sleeve, curl, flex, wrist, curls, guard, stroke }
   }
   return { left: side(), right: side() }
 }
@@ -518,13 +529,14 @@ function tailoring(sections: readonly Course[], upper: boolean) {
     const fold = Math.sin(a * 6 + z * .034) + .5 * Math.cos(a * 9 - z * .018)
     const ridge = !cuff && Math.cos(a - .42) > .994
     const stitch = cuff && (z === 51 || z === 76) && Math.cos(a * 24) > 0
-    const radius = r && r + (cuff ? .47 : 1.68) * fold + (ridge ? 1 : 0)
+    const gather = !upper && z >= 90 && z < 140 ? Math.sin((z-90)*.19 + a*2) : 0
+    const radius = r && r + (cuff ? .47 : 1.68) * fold + (ridge ? 1 : 0) + 1.95*gather
     body.vertex(
       Math.cos(a) * radius * (upper ? 1 : .94),
       Math.sin(a) * radius * (upper ? .98 : 1.04),
-      z + (cuff ? 1.3 : 4.3) * crease,
+      z + (cuff ? 1.3 : 4.3) * crease - (upper ? 0 : 13 * (1 - ease(clamp((z - 87) / 57)))),
       stitch ? '#cfb98a' : ridge ? hem : color,
-      1 + .058 * fold + .043 * crease - .09 * Math.max(0, -Math.cos(a + .32)),
+      1 + .058 * fold + .043 * crease + .081*gather - .09 * Math.max(0, -Math.cos(a + .32)),
     )
     uv.push(a * .42, z * .009)
   })

@@ -29,7 +29,7 @@ export class RodMotion {
   get brace() { return ease(this.bracing) }
   get contact() { return ease(this.reach) }
 
-  frame(f: Fishing, dt: number, steady: boolean, equipped: boolean, yaw: number) {
+  frame(f: Fishing, dt: number, steady: boolean, equipped: boolean, yaw: number, seated = true) {
     if (!equipped) {
       this.bracing = this.reach = this.speed = this.turn = this.offset = 0
       this.release = this.pitch = this.yaw = this.roll = this.lift = this.extension = this.bend = this.load = 0
@@ -66,7 +66,7 @@ export class RodMotion {
     const follow = 1 - Math.exp(-dt * (cast || reel || bite ? 32 : 15))
     this.pitch += (rise + .17 * this.load - .09 * surge - .09 - this.pitch) * follow
     this.yaw += (.13 * side - .22 * windup + .055 * send - this.yaw) * response
-    const crank = steady || !reel ? 0 : .021 * Math.sin(this.turn) * this.load
+    const crank = steady || !reel ? 0 : .026 * Math.sin(this.turn) * this.load
     this.roll += (-.08 * side + .12 * windup - .07 * surge + crank - this.roll) * response
     this.lift += (.047 * rise - .024 * this.load - this.lift) * response
     this.extension += (.115 * windup - .08 * send + .055 * strike - .027 * surge - this.extension) * response
@@ -84,7 +84,7 @@ export class RodMotion {
     this.reach = Math.min(1, Math.max(0, this.reach + (bite || reel ? 1 : -1) * dt / .38))
     // A fast hook can arrive before the supporting fingers are closed.
     // No freewheeling on release or while an input is interrupted.
-    if (reel && f.winding && this.reach === 1) {
+    if (reel && f.winding && seated && this.reach === 1 && !this.bracing) {
       const rate = 11.6 - 3 * this.load - 1.8 * surge
       // Only integrate time after the fingers have seated, even on a long
       // display frame. Use the integral of the exponential approach to speed.
