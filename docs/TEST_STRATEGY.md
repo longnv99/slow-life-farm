@@ -6,6 +6,14 @@
 
 Áp dụng [D71 và D75 · V2](DECISIONS.md) từ 16/12/2026 cho mọi nhiệm vụ, phase, bước con và test mới. [AGENTS](../AGENTS.md) quy định thao tác. [QA](QUALITY_ASSURANCE.md), [AC](ACCEPTANCE.md), [ma trận](INTERACTION_MATRIX.md) và phase quyết định các bằng chứng phải có.
 
+## Kiểm tra môi trường trước khi thực thi
+
+Áp dụng [quy trình Cloud](CLOUD_DEVELOPMENT.md) cho cả A, C, D và E. Ghi riêng môi trường Cloud/local và renderer của browser. Chọn T theo tác động và P theo rủi ro trước khi xét máy. Runner không tự nhận diện SwiftShader.
+
+- P0 chạy theo plan. Giữ ca chức năng có assertion thời gian, kể cả khi cần chạy độc quyền. Không tự mở full test lúc nhận phiên.
+- Nếu máy không đại diện hoặc chưa rõ renderer, không chạy benchmark P2/P3. P1 có thể tự lên P2. Khi plan gộp đo với kiểm chức năng, dùng plan và discovery để chạy đủ phần chức năng trên Cloud theo hướng dẫn tách lượt, giữ danh sách ca, sàn T và mức P gốc. Bàn giao lệnh nghiệm thu đầy đủ cùng baseline cho máy thật. Không dùng `--perf P0` để né sàn, không coi C là D.
+- Ghi log và giữ FAIL khi timeout. Kiểm mốc frame, input, trạng thái gameplay và đối chứng trước khi kết luận nguyên nhân. Không chuyển PASS giữa các máy hoặc renderer. Giữ quy tắc cache, delta và quyền nghiệm thu bên dưới.
+
 ## D80 · Thứ tự thực thi A–E
 
 Áp dụng [D91](DECISIONS.md) cho mọi phase. Tại A kiểm ảnh baseline và chốt góc theo [VISUAL_QUALITY](VISUAL_QUALITY.md). Tại C chỉ chụp bổ sung theo tác động, tách clip khỏi lượt đo. Tại E lọc bản tạm và trùng của phiên, giữ đủ AC, kiểm liên kết review, nguồn, bảng chi phí và danh sách file trong dist. Không thay đổi bằng chứng lịch sử.

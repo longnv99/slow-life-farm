@@ -37,6 +37,12 @@
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
+## 20/12/2026 · Tích hợp quy trình Cloud
+
+- Phạm vi tài liệu và xác minh môi trường tại `1d50c88`, khớp `origin/main`. [Hướng dẫn](CLOUD_DEVELOPMENT.md) áp dụng xuyên phase. Không đổi gameplay, AC, selector hay gate. Máy có Node 24.22.3, npm 11.19.1, Playwright 1.66.0, Chromium hệ thống 156.0.8078.79 và FFmpeg 7.1.5. Dùng lại dependency, không cài mới.
+- Phiên `cloud-flow-1d50c88`, `npm run test:targeted` T1/P0, một worker, ca WebGL2 1366×768 trong scene.spec.ts. Lần đầu Playwright qua nhưng runner FAIL khi Vite tạo cache làm đổi mtime node_modules. Lượt sau FAIL trước khi chạy ca do khóa preview của PID zombie. Sau kiểm tra PID, cổng và cách ly khóa cũ, `run-fFCuks` exit 0, 1/1 chạy mới, 68,02 s tổng, không đo hiệu năng. [Ảnh production](evidence/cloud/webgl2-1366x768.webp) · Lake-ClehdcYQ · ANGLE Vulkan SwiftShader.
+- Open-Meteo trả 403 qua proxy, chưa có tên miền trong quyền mạng hiệu lực. Kiểm lại dự báo Đà Lạt khi cấu hình áp dụng. Giữ mọi checkpoint D103, lỗi và quyết định duyệt đang mở. Phần cứng chưa kiểm vẫn UNVERIFIED.
+
 ## 09.3A · D103 · 19–20/12/2026 · Bàn tay và dụng cụ
 
 - **Development Acceptance** · Chủ dự án duyệt mỹ thuật 09.3 trên `79e6c81` và giao riêng năm nhóm 09.3A theo D85. Đã triển khai cả năm trên cây làm việc. Xem [ảnh và clip](evidence/09.3A/review.html), [kết quả, chi phí và giới hạn](evidence/09.3A/README.md).

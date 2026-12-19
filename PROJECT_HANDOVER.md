@@ -1,6 +1,8 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+**Nhận phiên Cloud** · Bắt đầu với [quy trình Cloud](docs/CLOUD_DEVELOPMENT.md) và [lịch sử kiểm chứng](docs/PROGRESS.md). Xác nhận SHA nhánh nguồn và diff trước khi chọn việc. Tận dụng công cụ có sẵn. Cloud phục vụ phát triển và kiểm chức năng. Đo GPU, độ trễ, nhiệt, bộ nhớ thiết bị, playtest và duyệt cuối trên máy thật. Khi runner gộp đo với regression, áp dụng hướng dẫn tách lượt trước các lệnh trong tài liệu này. Giữ riêng hai cấp nghiệm thu theo D85.
+
 **Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. D94 duyệt hình 09.1B, VA-01 PARTIAL. D95 cho phép nhân rộng 09.2A sau tự đánh giá. D96 duyệt hình A và mở có điều kiện B. D97 duyệt hình B và giao riêng C. D98 duyệt mỹ thuật C và giao D cùng nghiệm thu tích lũy VA-02. D99 duyệt hình D và A–D. VA-02 PARTIAL. D100 chỉ giao mẫu cửa kho. D101 duyệt mỹ thuật mẫu. D102 đã nhân rộng. VA-03 PARTIAL, mỹ thuật được duyệt ở 79e6c81. D103 giao riêng 09.3A. VA-03A PARTIAL, dừng chờ duyệt hình tay.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).
 
 ### 09.3A · D103 · 19–20/12/2026 · Bàn tay và dụng cụ
@@ -447,7 +449,7 @@ Các mục sau là đánh giá để sắp việc. Chúng chưa phải kết lu�
 
 ## 15. Thứ tự đề xuất và cách soạn prompt tiếp theo
 
-> Sau VA-00A đọc D88, PROGRESS và báo cáo 09.0A. Rà soát các ngưỡng, nguyên nhân khựng, rủi ro trên máy yếu và quyết định mới nhất. Chỉ làm bước được giao. Không tự mở 09.1 hoặc 09.3A.
+> Đối chiếu checkpoint mới nhất trong PROGRESS, DECISIONS và hồ sơ bước được giao. Tại D103, VA-03A PARTIAL chờ duyệt hình tay. Giữ VA03A-03 và PA02-01 FAIL, chưa mở 09.4. Không suy quyền triển khai từ prompt mẫu hay việc thiết lập Cloud.
 
 **Nghĩa vụ còn mở khi có điều kiện hoặc đụng phần liên quan**
 
@@ -475,7 +477,7 @@ Sau mỗi phần triển khai, cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, A
 
 | Thời điểm | Quyết định cần có | Đề xuất để cân nhắc |
 |---|---|---|
-| Trước khi chốt chỉ tiêu | Thiết bị desktop, Android, iOS tham chiếu, mức đồ họa cần hỗ trợ và người tham gia playtest | Xác nhận máy, browser, màn hình và input thật. Iris Xe là máy phát triển chính. Xác nhận riêng các thiết bị phát hành. |
+| Trước khi chốt chỉ tiêu | Thiết bị desktop, Android, iOS tham chiếu, mức đồ họa cần hỗ trợ và người tham gia playtest | Xác nhận máy, browser, màn hình và input thật. Cloud là môi trường phát triển chính. Iris Xe là máy đối chứng thực. Xác nhận riêng các thiết bị phát hành. |
 | Sau VA-00A | Xét lại Development Acceptance trước 09.1 | Xem ngân sách, các issue mở và điều kiện kiểm lại trước khi tăng tải. Không tự chuyển bước. |
 | 09.0 và 09.9 | Duyệt hướng mỹ thuật mẫu, sau đó duyệt sáu góc ảnh thực | So ảnh, giá trị sử dụng, hiệu năng và quyền từng asset. Chỉ cân nhắc mua ngoài khi có nhu cầu và phê duyệt chi phí riêng. |
 | Trước khi đóng 11–12 | Cân bằng dựa trên playtest, mức hỗ trợ thiết bị và giới hạn chấp nhận được | Giữ Ultra tùy chọn. Liệt kê rõ ngoại lệ còn lại và ảnh hưởng trước khi xin duyệt release. |
