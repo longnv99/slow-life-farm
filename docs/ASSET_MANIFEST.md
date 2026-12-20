@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 09.5 · 20/12/2026 · Cây trồng và luống
+
+[32 mẫu](evidence/09.5/catalog.webp) và [chi phí](evidence/09.5/README.md) · Lưới procedural, màu đỉnh và shader do dự án tạo trong [plants](../src/render/plants.ts) và [garden](../src/render/garden.ts). Dùng lại canvas đất, sỏi, uniform gió, dụng cụ, giỏ và âm thanh nội bộ. Không thêm texture ngoài, thư viện, âm thanh hoặc điều kiện giấy phép. WebP và MP4 trong docs chỉ phục vụ review. Chưa duyệt hình.
+
 ## D108 · Hạ tầng kiểm thử · 20/12/2026
 
 [Bổ sung kiểm tra GPU theo project](evidence/testing/gpu-projects/README.md) gồm báo cáo và danh sách công việc ngoài dist. Không thêm tài sản hoặc giấy phép mới.

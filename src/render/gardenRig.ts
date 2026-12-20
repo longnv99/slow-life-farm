@@ -22,8 +22,8 @@ export function valveTurn(age: number) {
 export const harvest = {
   rosette: { point: [0,.107,0], size: 6, twist: .51, lift: .10, pinch: .40 },
   root: { point: [0,-.016,0], size: 2.7, twist: -.13, lift: .32, pinch: .84 },
-  vine: { point: [.016+.25*Math.cos(9.6),.399,.25*Math.sin(9.6)], size: 1.94, twist: -.86, lift: .055, pinch: .58 },
-  berry: { point: [.164*Math.cos(.86),.107,.164*Math.sin(.86)], size: 1.24, twist: .37, lift: .047, pinch: .8 },
+  vine: { point: [.016+.25*Math.cos(9.6),.419,.25*Math.sin(9.6)], size: 1.94, twist: -.86, lift: .055, pinch: .58 },
+  berry: { point: [.164*Math.cos(.86),.116,.164*Math.sin(.86)], size: 1.24, twist: .37, lift: .047, pinch: .8 },
   head: { point: [0,.18,0], size: 5.6, twist: -.66, lift: .13, pinch: .32 },
   sun: { point: [0,1.28,0], size: 5.1, twist: 1.04, lift: .02, pinch: .67 },
   tuber: { point: [.157,-.017,0], size: 2.42, twist: -.43, lift: .21, pinch: .63 },

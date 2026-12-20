@@ -1,5 +1,10 @@
 # Known issues
 
+## 09.5 · 20/12/2026 · VA-05 PARTIAL
+
+- **VA05-01 · OPEN · Chromium FAIL** · [Nhật ký D108 và hàng đợi](evidence/09.5/TESTS.md). Ca túi đầy dừng ở W trước ô 02. Giữ riêng các FAIL của lượt D. Đối chứng trên GPU thật cùng VA04-01, kiểm dữ liệu sau reload, nhắm ô dưới tải (E08-02), chuyển ô và khựng (PB04-02), không đóng issue cũ.
+- **VA05-02 · OPEN · Hình và thiết bị** · [Review](evidence/09.5/review.html) chưa được chủ dự án duyệt. Hạt nhỏ khó phân biệt giống ở xa. Cần kiểm cận mép lá, tay với quả, bóng, van và đầu phun khi di chuyển, Low/Medium/High, P06-02 với 60 ô và P2 vườn trên Iris Xe, touch và thiết bị thật. Giữ VA-03A, stress và soak.
+
 ## D108 · Hạ tầng kiểm thử · 20/12/2026
 
 - **D108 · Bổ sung theo project** · Lỗi loại nhầm Chrome và Edge khi thiếu Chromium đã được sửa và kiểm bằng ma trận giả lập. [Hồ sơ mới](evidence/testing/gpu-projects/README.md) ghi kết quả Cloud và [hàng đợi hiện hành](evidence/testing/gpu-projects/remaining.json). GPU và browser thương hiệu trên Windows còn UNVERIFIED. Giữ QA108-01 dưới đây là mốc lịch sử của `f1e83fe`.

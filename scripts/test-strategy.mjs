@@ -200,7 +200,7 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       for (const spec of words(direct + ' ' + dependent)) browser.add('tests/browser/' + spec + '.spec.ts')
     }
   }
-  if (files.some(path => /^src\/render\/(animalBatch|garden|chickens|livestock)\.ts$/.test(path)))
+  if (files.some(path => /^src\/render\/(animalBatch|garden|plants|chickens|livestock)\.ts$/.test(path)))
     unit.add('tests/unit/graphics.test.ts')
   if (files.includes('src/render/tackle.ts')) unit.add('tests/unit/hands.test.ts')
   if (level === 2) {

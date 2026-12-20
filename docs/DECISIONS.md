@@ -440,3 +440,7 @@ Chủ dự án giao hạ tầng độc lập trên `ac9c65e`. Áp dụng [chiế
 **Development Acceptance** · Triển khai runner và hồ sơ, chỉ bàn giao phạm vi đã kiểm. Kiểm lại Windows thật, không trì hoãn lỗi chặn hoặc nguy cơ dữ liệu. **Release Acceptance** · Không thay đổi. Các phase PARTIAL, quyền duyệt hình của chủ dự án và yêu cầu máy thật vẫn giữ nguyên. Không mở 09.5, không merge hoặc deploy.
 
 **Bổ sung D108 sau review** · [Kiểm theo project](evidence/testing/gpu-projects/README.md) cho Chromium, Chrome và Edge. Xét GPU của từng browser được chọn, giữ điều kiện Chromium riêng cho P1–P3. Khóa kết quả từng ca theo project, xác nhận đủ tập project khi resume, giữ riêng checkpoint và tệp còn thiếu của lượt bù. Không thay đổi sàn T/P, điều kiện nghiệm thu hoặc quyền mở phase.
+
+## D109 · 09.5 · Development Acceptance có điều kiện theo D85
+
+Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5](../phases/09.5-crops.md) từ main `3ab06c7` sạch, dù VA-04 PARTIAL. Tự xét mẫu xà lách và cà chua trước khi nhân rộng. Giữ giao dịch, yield, thời gian, save, thời tiết và điều khiển. Cô lập hoặc xử lý ngay lỗi nghiêm trọng. D108, session `dalat095`, sub-phase farm,gardenTool,hands, VA-05, FARM-01–07, F03–13, VA-03A, E08-02, PB04-02, P06-02. Rủi ro nhắm ô, khựng đổi stage, tiếp xúc tay và phản hồi trước ghi. Giữ nguyên mọi issue, FAIL, UNVERIFIED và hàng đợi cũ. Art Approval 09.4 và 09.5 thuộc chủ dự án. Release Acceptance chưa đạt. Dừng ở PR vào main, không merge, deploy hay mở 09.6.

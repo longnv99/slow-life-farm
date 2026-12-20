@@ -75,7 +75,7 @@ function build(profile: Graphics) {
     shore.traverse(mesh => mesh.layers.enable(landscapeLayer))
   }
   world.add(field.mesh, shore, effects.group)
-  return { world, wood: maps.wood, beds: garden(maps, profile.crops), flock, air, field, foliage, effects, pending }
+  return { world, wood: maps.wood, beds: garden(maps, profile.crops, foliage.uniforms), flock, air, field, foliage, effects, pending }
 }
 
 // Only the completed screen pass counts. The mirror renders the same scene first.
