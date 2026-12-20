@@ -317,7 +317,8 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
     )
   }
   p.finish(hide)
-  if (!wool) {
+  const udder = wool ? null : joint(torso)
+  if (udder) {
     p.roughness = 0.61
     p.oval(
       '#daa389',
@@ -346,7 +347,7 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
           0,
           side * 0.13,
         )
-    p.finish(torso)
+    p.finish(udder)
   }
   const tail = joint(torso, 0, 0.169, goat ? -0.397 : -0.463)
   p.roughness = 0.87
@@ -543,13 +544,16 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
     const fleece = wool ? response.fleece : 1
     hide.scale.set(fleece + breath * 0.014, fleece + breath * 0.009, 0.6 + 0.4 * fleece)
     if (wool) torso.position.y -= (1 - fleece) * down * 0.24
+    // Tuck soft tissue as the belly approaches the ground. Keep the
+    // standing milking position and the torso anchor unchanged.
+    if (udder) udder.position.y = (cow ? 0.052 : 0.127) * down
     tail.rotation.z =
       (0.11 * Math.sin(t * 1.62) + (cow ? 0.78 : 0.36) * pulse(t, 5.8 + r.slot, 1.21) * Math.sin(t * 9)) *
       (1 - down) *
       extra
     tail.rotation.x = 0.77 * down
     neck.rotation.set(
-      0.08 + down * 0.74 + pet * (goat ? -0.21 : wool ? 0.12 : 0.23) - response.lift + 0.041 * beat,
+      0.08 + down * (goat ? 0.34 : 0.74) + pet * (goat ? -0.21 : wool ? 0.12 : 0.23) - response.lift + 0.041 * beat,
       down * 1.78 + 0.082 * Math.sin(t * 1.32) * extra + response.yaw,
       0,
       'YXZ',
@@ -561,7 +565,7 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
     lowerHead(
       neck,
       head,
-      0.012 + 0.023 * (1 - Math.sin(bite)),
+      0.026 + 0.023 * (1 - Math.sin(bite)),
       0.88,
       -0.154,
       0.269,

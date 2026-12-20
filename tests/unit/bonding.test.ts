@@ -317,7 +317,8 @@ it.each(kinds)('VA-06 %s keeps one skin, reaches the feed and wakes without muta
     last = new Vector3()
   response.surface = level / scale
   Object.assign(agent, { x: 0, z: 0, yaw: 0, facing: 0 })
-  for (const mode of ['idle', 'eat', 'drink', 'sleep', 'idle'] as const) {
+  const graze = k === 'goat' ? 'browse' : k === 'duck' || k === 'chicken' ? 'forage' : 'graze'
+  for (const mode of ['idle', 'eat', 'drink', 'sleep', 'idle', graze] as const) {
     agent.mode = mode
     let min = Infinity
     const surface = mode === 'drink' ? level - 0.045 : level
@@ -326,6 +327,17 @@ it.each(kinds)('VA-06 %s keeps one skin, reaches the feed and wakes without muta
       session.time += dt
       agent.elapsed = frame * dt
       animate(agent, session.time, dt, {} as FarmAudio, 0, 0)
+      if (frame % 15 === 0 && (mode === 'sleep' || mode === 'idle' || mode === graze)) {
+        // Joint centres can clear the floor while the mesh cuts through it.
+        root.updateMatrixWorld()
+        const position = skin.geometry.getAttribute('position')
+        let floor = Infinity
+        for (let i = 0; i < position.count; i++) {
+          skin.getVertexPosition(i, point).applyMatrix4(skin.matrixWorld)
+          floor = Math.min(floor, point.y)
+        }
+        expect(floor).toBeGreaterThanOrEqual(0)
+      }
       response.head.localToWorld(point.copy(tip))
       if (session.time > dt) expect(point.distanceTo(last)).toBeLessThan(0.14)
       last.copy(point)
