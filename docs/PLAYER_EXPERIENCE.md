@@ -1,6 +1,6 @@
 # Cảm giác người chơi · chuẩn 06A
 
-Mục tiêu “Simple controls, believable interactions, immersive feedback.” Từ hiên, người mới có thể đi đến một hoạt động, nhìn, dùng tay hoặc dụng cụ, hủy và nghỉ mà không phải học chuỗi tổ hợp. [UX_ART](UX_ART.md) giữ phím mặc định. [Ma trận](INTERACTION_MATRIX.md) tra cứu từng hành động. Các trị số thử mới dưới đây là mục tiêu thiết kế để đo, chưa phải kết quả.
+Mục tiêu “Simple controls, believable interactions, immersive feedback.” Từ cạnh giường sau [09.8C](../phases/09.8C-wake.md) hoặc từ hiên sau P07, người mới có thể đi đến một hoạt động, nhìn, dùng tay hoặc dụng cụ, hủy và nghỉ mà không phải học chuỗi tổ hợp. [UX_ART](UX_ART.md) giữ phím mặc định. [Ma trận](INTERACTION_MATRIX.md) tra cứu từng hành động. Các trị số thử mới dưới đây là mục tiêu thiết kế để đo, chưa phải kết quả.
 
 ## Chuyển động và nền
 
@@ -11,7 +11,9 @@ Mục tiêu “Simple controls, believable interactions, immersive feedback.” 
 
 ## Nhìn, tay và tiện nghi
 
-Đối chiếu [PA-03a](../phases/06a-player.md) khi thử đồng thời hướng đi và kéo chuột. Khởi động lại từ hiên, kiểm từng hướng trước và sau khi giữ chuột, thử nhấn ngắn giữa hai khung, tiếp tục kéo khi nhả, rồi thử với chạy, nhảy và tương tác. Ghi cả thời gian đến thay đổi vị trí đầu tiên và những lần khựng khi lần đầu nhìn về phía sân gà. Chuyển giữa chuột và vuốt trong cùng phiên để kiểm tra độ nhạy độc lập.
+Theo [10.1A](../phases/10.1A-mouse-look.md), kiểm lại PA-03a với cả Kéo và Mouse Look không giữ nút. Thử rê, WASD, giữ dụng cụ, Escape rồi mở túi và quay lại, không xoay khi UI nhận focus. Giữ độ nhạy touch riêng. Trong H17, Space chỉ bỏ qua, không nhảy khi nhả. Giảm rung giữ tầm mắt ổn định. Tắt hoạt cảnh vẫn đến cùng điểm an toàn.
+
+Đối chiếu [PA-03a](../phases/06a-player.md) khi thử đồng thời hướng đi và kéo chuột. Dùng P07 để lấy mốc hiên, kiểm từng hướng trước và sau khi giữ chuột, thử nhấn ngắn giữa hai khung, tiếp tục kéo khi nhả, rồi thử với chạy, nhảy và tương tác. Ghi cả thời gian đến thay đổi vị trí đầu tiên và những lần khựng khi lần đầu nhìn về phía sân gà. Chuyển giữa chuột và vuốt trong cùng phiên để kiểm tra độ nhạy độc lập.
 
 - Giữ yaw tự do, pitch ±1,42 rad, FOV dọc mặc định 70°, chỉnh 65–90°. Delta nhìn cộng một lần giữa hai mẫu, không nhân thêm dt. Không lọc đường vào mặc định. Chỉ làm mượt dịch chuyển mắt do bậc, đáp và các offset trang trí. Phân biệt pose ngắm, pose render, khớp tay và nguồn âm. Chặn camera và tay gần tường, mái, trần. Không để offset vượt vật cản, đổi ô hoặc đổi cung ném.
 - Bob theo bước, sway theo gia tốc, thở khi nghỉ, đáp theo vận tốc tiếp đất, FOV động tùy chọn và tắt mặc định. Mở đầu với biên độ nhỏ, hiệu ứng nghỉ ưu tiên ở tay. Khi không nhập giữ nguyên ma trận đứng yên mặc định. Reduced motion tắt bob/sway/rung, FOV động, nảy khi đáp và haptic liên quan. Không roll hoặc blur mặc định. Tôn trọng steady cũ và hỗ trợ câu độc lập.

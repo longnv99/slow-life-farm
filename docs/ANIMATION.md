@@ -105,3 +105,7 @@ Sau `rig.update`, đọc `left.socket` và `right.socket` bằng `getWorldPositi
 | Đàn 09.6 | Đặt chân theo stride thực, giữ tiếp xúc chân trụ, trọng tâm theo dáng. Nhìn và tai/đuôi có giới hạn. Gà mổ, vịt mò nước, dê bứt lá, cừu gặm cỏ, bò nhai lại. Blend nghỉ, ngủ, ăn uống, chăm và trú. | Cho từng loài đi thẳng/quay/dừng, đầu tới máng, chân chạm sàn, không trượt rõ hoặc bật tư thế ở LOD. Kiểm 16 con, một cảnh cận và một cảnh xa. |
 
 **Ngân sách**. Ưu tiên tái dùng khớp, vật liệu và clip. Chỉ cập nhật xương chi tiết trong tầm cần thấy, phục hồi theo thời gian active khi trở lại. Không giảm tần số AI để tiết kiệm hoạt ảnh. Lưu số xương/đỉnh, số bộ trộn, ms CPU, draw và chi phí bóng theo lớp. Giữ clip ngắn hoặc chuỗi frame có timestamp trước/sau cùng input, log marker và phản hồi playtest. Không coi một ảnh là bằng chứng blend.
+
+## H17 · [Thức giấc đầu phiên](../phases/09.8C-wake.md)
+
+Dùng lại rig tay 09.3A, ẩn dụng cụ và đồng bộ gối, vai, lòng bàn tay, mép chăn và sàn với `bed`. Mở mắt → chạm vải → đẩy chăn → ngồi nhìn cửa sổ → đứng. Nội suy khớp, cho mép chăn theo điểm chạm rồi hạ tự nhiên. Không dịch cả căn phòng theo mắt. Đối chiếu mốc trước/chạm/rời và clip desktop/touch. Dừng giữa động tác giữ mốc, skip bỏ cue tương lai, không phát bù. Giảm chuyển động bỏ lắc/đổi FOV, ưu tiên chuyển sáng nhẹ. Tắt vẫn trả cùng pose và không đổi trạng thái farm.

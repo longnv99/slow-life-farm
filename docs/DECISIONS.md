@@ -508,3 +508,13 @@ Chủ dự án giao đối chứng ba ca đổi trạng thái và xử lý rủi
 **Art Approval** · Chủ dự án duyệt mỹ thuật 09.8 tại `c0ffdac` (mã `af5972e`). **Development Acceptance** · Cho phép nhập [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) vào `main`. Quyết định này thay điểm dừng trước merge của D115–D116 và chuyển phần kiểm thử phần cứng còn mở của 09.8 sang [Phase 11](../phases/11-qa.md#va08).
 
 **Release Acceptance** · Chưa đạt. VA-08 vẫn PARTIAL. Giữ kết quả gốc, các lỗi mở và hai hàng đợi riêng theo bản dựng. Không thay ngưỡng nghiệm thu hay mở phase mới.
+
+<a id="d118"></a>
+
+## D118 · 20/12/2026 · Lakeside Cozy Cabin và Mouse Look
+
+**Quyết định về phạm vi** · [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) đã merge tại `ec82cf8`. Giữ [D117](#d117). Chèn [09.8A](../phases/09.8A-interior.md) → [09.8B](../phases/09.8B-exterior.md) → [09.8C](../phases/09.8C-wake.md) trước 09.9. Sau 10.1 có [10.1A · Mouse Look](../phases/10.1A-mouse-look.md), rồi [10.2](../phases/10.2-shell.md) nối Chơi mới và Tiếp tục với H17. Giữ phương án Kéo và touch.
+
+**Art Approval** · Chủ dự án duyệt [hai ảnh concept](art-references/lakeside-cozy-cabin/README.md), góc ngủ riêng và ý tưởng thức giấc đầu phiên. Chưa duyệt bản dựng. Nội thất, mặt tiền và góc mắt dùng chung [mặt bằng](TECHNICAL.md#cabin). H17 một lần khi mở phiên hợp lệ, không chạy lại khi resume. Giữ H06, P07, D76 về cá chờ và hai đồng hồ. Mốc hiên của bản cũ còn dùng cho hồi vị trí và đối chứng.
+
+**Development Acceptance** · Chỉ tài liệu, ảnh tham chiếu, T0/P0 và PR. Không mở 09.8A hay cấp ngoại lệ D85. Chờ giao riêng. **Release Acceptance** · Chưa đạt. Giữ D91, D108, mọi quyết định trước, VA-08 PARTIAL, FAIL, UNVERIFIED và [hai hàng đợi tại 11](../phases/11-qa.md#va08). Không merge hoặc deploy.

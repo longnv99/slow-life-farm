@@ -69,6 +69,18 @@ Giới hạn mềm **hai vòng sửa và kiểm lại cho cùng vấn đề nh�
 - Xem từng khung >100 ms. Một khung rời rạc cần ghi lại thao tác và khả năng tái hiện. Lặp lại hoặc ảnh hưởng thao tác phải điều tra ngay. Đọc p95, p99, số >50/100 ms, input latency, tick bỏ và thời gian tải riêng. Tăng p95/p99, input hoặc tải trên 5% cần kiểm nguyên nhân. Thiếu bộ đếm ghi UNVERIFIED. Heap hai đầu không chứng minh hết leak.
 - Ưu tiên ngay crash, treo, mất dữ liệu/input/quyền điều khiển, leak, regression gameplay tái hiện và vượt trần bắt buộc. Cô lập đúng chỉ số và khu vực. Phần nhỏ trong ngân sách chưa ảnh hưởng trải nghiệm ghi số đo, baseline, nguyên nhân nếu biết, điều kiện tái kiểm và ID trong [backlog 11](../phases/11-qa.md). Tách vấn đề có sẵn khỏi regression mới, không tự đóng issue. Không lặp tối ưu vi mô khi đang triển khai gameplay.
 
+<a id="cabin"></a>
+
+## Chi phí nhà và mở phiên · kế hoạch D118
+
+Giữ trần trên cho cả cảnh, không cấp thêm draw hoặc MB riêng. [Tuyến CLI](../tests/performance/route.ts) `cabin` hiện ngắm (0, 2.15, 1.25) từ hiên rồi mở cửa. `porch` xoay bằng kéo chuột. [interior](../tests/browser/depth.spec.ts) đo trong **nhà kính**. Khi dời cửa hoặc đổi điểm xuất phát, cập nhật setup của test ở bước triển khai, xác nhận cùng tư thế, hành động và warm-up rồi mới so. Nếu tuyến mất tương đương, ghi UNVERIFIED và lập mốc mới. Không dùng số ở hiên để kết luận chi phí trong phòng.
+
+- **A/B** — P2 `cabin` cho cửa, `porch` cho mặt ngoài khi chịu tác động. Bổ sung đối chứng cùng pose tại giường, qua kính từ bến và đi qua mái theo AC. Đếm draw cả bóng và gương, triangle, bộ nhớ geometry/texture/mip, chương trình, overdraw kính/khói, thời gian compile và tài nguyên còn lại sau rời scene. Giảm trang trí xa, lớp trong suốt và bóng phụ trước khi giảm chi tiết tương tác.
+- **C và 10.2** — Ngoài phép đo ổn định, trace lạnh/ấm từ điều hướng qua frame chính, dữ liệu sẵn sàng, menu hoặc kết quả cá, bắt đầu/kết thúc H17, HUD chơi và lệnh đầu. Ghi bytes và thời gian tổng, tách chờ người dùng, thời lượng hoạt cảnh chủ ý, khựng lần đầu và lặp. So đủ, skip và tắt, kiểm heap và listener sau lặp H06/đổi UI. [D116](evidence/09.8/stabilization/TESTS.md) là rủi ro tải nền cần đối chứng.
+- **10.1A** — Đối chứng cùng quãng quay, cùng độ nhạy với Kéo và Pointer Lock thực. Ghi input p95, frame p95/p99, khung >50/100 ms, mất lệnh và chi phí mở túi. Phép kéo tự động không chứng minh quyền Pointer Lock.
+
+Theo [D108](TEST_STRATEGY.md#cabin), P1 một lượt 30 s, P2 ba lượt 60 s mỗi bản trên tuyến liên quan khi đủ điều kiện. Ghi riêng trace bổ sung và số đo máy thật. P0 ở PR này. Không đổi ngưỡng, không dùng SwiftShader để kết luận GPU.
+
 ## Quy trình chung
 
 1. Build production, tắt tác vụ nền gây tải, ghi commit, thiết bị, GPU/driver, OS, browser, Hz, nguồn/nhiệt, DPR thật, viewport, preset, cờ và fixture. Đo cold start riêng, sau đó chờ 3 s sau khi cảnh sẵn sàng. P2 và P3 dùng 3 × 60 s độc lập mỗi tuyến. P1 theo bảng trên. Không quay video hoặc mở profiler nặng trong lượt so FPS. Thu trace chẩn đoán riêng.

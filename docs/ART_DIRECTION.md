@@ -2,6 +2,12 @@
 
 **Đích** là **Semi-realistic Cozy Đà Lạt**, chân thực về chất liệu và chiều sâu, dịu mắt và thư giãn khi chơi lâu. Người đứng ở hiên nhìn ra được bến, hàng thông và các lối rẽ. Khi lại gần, nhận ra đất vừa tưới, độ chín và vật có thể cầm nhờ vật liệu, hình khối và ánh sáng. Giữ vẻ yên tĩnh ở mọi preset. Chưa phê duyệt art cuối. [Đánh giá ảnh hiện hành](PROJECT_AUDIT.md) và [góc duyệt](VISUAL_QUALITY.md) là mốc so sánh.
 
+## Lakeside Cozy Cabin · [Hai concept được duyệt](art-references/lakeside-cozy-cabin/README.md)
+
+- **Trong nhìn ra** — Trần dốc lộ xà dẫn mắt tới hồ. Tách sắc xanh xô thơm của bếp trái khỏi thớ thông, kem sofa và đá lò bên phải. Ánh cửa sổ làm rõ nếp đệm, chân ghế và bóng tiếp xúc. Góc ngủ riêng có giường đôi, đèn và cửa sổ hướng hồ. Chưa có ảnh riêng, cần duyệt từ tư thế nằm, ngồi và đứng.
+- **Ngoài nhìn vào** — Cửa và ống khói bên trái khung kính lớn. Thấy chiều sâu, ghế, đèn và cùng nhịp đố kính. Giữ hình mái, chân cột đá, lối cỏ xen đá và cụm cẩm tú cầu ngay cả ở Low. Kiểm bóng xiên, mưa và đêm, không nung sẵn nắng chiều hoặc khói lò vào texture.
+- **Duyệt** — Theo [mặt bằng](TECHNICAL.md#cabin), [D91](VISUAL_QUALITY.md) và [VA-09](../phases/09.9-review.md). Duyệt concept không thay duyệt build. Chất lượng phải đạt trong lúc di chuyển và sử dụng, kể cả khi tắt lò hoặc giảm chuyển động.
+
 ## Ba lớp khoảng cách
 
 | Tầm | Dấu hiệu chính | Tránh |

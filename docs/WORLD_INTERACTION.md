@@ -26,3 +26,7 @@
 - Cửa dùng bản lề, cửa sổ và ngăn kéo dùng hành trình giới hạn. Ghế và giường có điểm vào, góc nhìn giới hạn và điểm ra hợp lệ dự phòng. Đồ được phép nâng dùng điểm nắm, kiểm footprint khi xoay và snap. Preview không thay đồ thật. Hủy khôi phục nguyên vị trí. Không thả vật phẩm tồn kho tự do. 06B kiểm bằng mẫu đại diện, 07 nối nội dung, quy tắc nhà và save.
 - Gió, cỏ, bụi lá, dấu chân, giọt, gợn là phản hồi cục bộ có tuổi thọ và giới hạn theo preset, không lưu. Vùng mái là dữ liệu hình học chung cho mưa, âm và ánh sáng. Trạng thái ướt trang trí không đổi moisture. 06B thử bằng mẫu và proxy, 08 nối snapshot, 09 hoàn thiện hình.
 - Mọi hành động có log thử từ input đến commit và cue. Thử nhấn đúp, giữ rồi đổi tool, chạm biên, vật đi khỏi tầm, nhả đúng ngưỡng, skip clip, 5 bước/frame, lost capture, pause, load, không âm/rung. Đối chiếu [QA](QUALITY_ASSURANCE.md).
+
+## Đồng bộ nhà theo [D118](TECHNICAL.md#cabin)
+
+A/B giữ điểm nắm theo cánh động, chặn ray qua kính và tường, kiểm footprint trước khi đặt đồ, cả khi khôi phục 12 snap cũ. H06 nghỉ tự chọn dùng điểm vào nếu còn trống. H17 mở phiên dùng điểm đứng cạnh `bed`. Cả hai kiểm lại lối dự phòng trước khi trả điều khiển. P07 vẫn về hiên. Trong H17, UI hoặc chuyển quyền P13, chặn lệnh lọt xuống đích sau và xóa hold cũ. Kiểm lại slot, tầm và LOS tại lệnh hợp lệ kế tiếp.

@@ -1,5 +1,15 @@
 # Known issues
 
+## D118 · Rủi ro kế hoạch, chưa kiểm trên bản dựng mới
+
+| Bước xét lại | Nguy cơ từ [source hiện tại](TECHNICAL.md#cabin) | Điều kiện cần kiểm |
+|---|---|---|
+| 09.8A/B | Kính đặt trên tường đặc, cánh và proxy lệch, kệ chặn đường, ánh hắt hoặc âm phát ở chỗ cũ. | Kiểm hai hướng trước nhân chi tiết, 12 snap cũ, H01–08, tầm mắt và lối cạnh giường. |
+| 09.8C và 10.2 | Reset lúc mount, reload sau thay thế hoặc pageshow có thể mở lặp, che lỗi ghi hay nuốt quyết định cá. | Đối chiếu H17/H06/P07, revision, pending, hai clock và đường phục hồi. Chặn phần liên quan ngay nếu mất dữ liệu hoặc sai thưởng. |
+| 10.1A | Escape, mất khóa và nhả chuột có thể tạo lệnh muộn hoặc kẹt focus. | Thử blur lúc giữ, đổi menu khi đang xin quyền, thiết bị lai và Kéo khi API bị chặn. |
+
+Không thay trạng thái issue cũ. VA08-01/02/03 vẫn OPEN theo [D117](DECISIONS.md#d117). Các rủi ro mới là đầu vào kiểm tra, chưa phải kết quả tái hiện.
+
 ## 09.8 · 20/12/2026 · VA-08 PARTIAL
 
 - **VA08-01 · OPEN** · Chủ dự án duyệt 09.7 và 09.7A theo [D115](DECISIONS.md), giữ VA07-01 và nghĩa vụ kiểm tay. Chủ dự án đã duyệt mỹ thuật [09.8](evidence/09.8/review.html) theo [D117](DECISIONS.md#d117). Kiểm độ sáng đèn, thóc, phao, rung viền kính, giọt xiên và rìa mái trên máy đích. Vật liệu tĩnh lấy mẫu tâm, chưa chia chi tiết tại biên mái.

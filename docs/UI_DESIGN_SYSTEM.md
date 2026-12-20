@@ -12,11 +12,11 @@
 
 ## Bản đồ luồng và tiêu chí giảm thao tác
 
-1. **Vào game**. Continue hoặc New có xác nhận nếu thay thế. Settings và Credits dùng được bằng phím, Loading cho biết đang tải hoặc cách xử lý lỗi. Nếu có pending, về quyết định cá trước chơi tự do.
+1. **Vào game**. [10.2](../phases/10.2-shell.md) cho Chơi mới (xác nhận khi thay thế) hoặc Tiếp tục (world hợp lệ). Settings và Credits dùng được bằng phím. Loading chỉ rõ cách xử lý lỗi. Phục hồi và quyết định cá ưu tiên trước H17. Sau đó mở mắt một lần hoặc đứng cạnh giường khi đã tắt. Nút Bỏ qua có nhãn, nhận Space hoặc chạm, không kích hoạt nút nằm dưới. Trả HUD trước tutorial.
 2. **Chơi**. Tâm và một gợi ý ưu tiên. Chỉ mở bảng giống khi chọn hạt. Hiển thị giờ, nguồn thời tiết và cảnh báo lưu ở rìa. Khi câu dành hành lang giữa cho phao và bên cạnh cho tension. Ẩn HUD luôn có nút phục hồi. Tín hiệu quan trọng có chữ khi mute. Tutorial ngữ cảnh 3–5 phút, bỏ qua và phát lại.
 3. **Đồ**. Túi từ cảnh bằng một lệnh, sang kho trong cùng panel. Xem tên, tồn hai bên, giá và lượng trước xác nhận. Chuyển, mua và bán có trạng thái chờ, không báo thưởng trước commit. Đang chờ cá chỉ cho cất bớt và quay lại. Sổ bốn tab có trạng thái chưa khám phá.
 4. **Nhà**. Hiển thị thiếu nguyên liệu ngay ở công thức, preview vị trí trang trí cho biết vì sao không hợp lệ. Không che vật đang đặt. Hủy luôn trong tầm và không tốn đồ.
-5. **Dừng**. Menu dừng simulation, có điều khiển, đồ họa, âm, giờ, tiện nghi, lưu và khôi phục. Phân biệt backup luân phiên và trước thay thế. Hiển thị bản sẽ thay, ngày, nguồn và cảnh báo. Hủy mặc định an toàn, không xóa dữ liệu lỗi. Dialog giữ focus, Esc/back đóng lớp trên trước, không nuốt Tab trong panel.
+5. **Dừng**. [Mouse Look](../phases/10.1A-mouse-look.md) trả con trỏ khi mở UI. Escape nhả khóa trước. Sau đóng panel chỉ khóa lại bằng gesture mới. Resume không gọi H17. Menu dừng simulation, có điều khiển, đồ họa, âm, giờ, tiện nghi, lưu và khôi phục. Phân biệt backup luân phiên và trước thay thế. Hiển thị bản sẽ thay, ngày, nguồn và cảnh báo. Hủy mặc định an toàn, không xóa dữ liệu lỗi. Dialog giữ focus, Esc/back đóng lớp trên trước, không nuốt Tab trong panel.
 6. **Chạm**. Joystick, vuốt và action ba ngón độc lập. Cho đổi vị trí, cỡ và reset. Portrait vẫn vào settings. Không để cuộn menu tác động cảnh. Thử trên máy có cả chuột và cảm ứng.
 
 10.0 ghi số lần nhấn, thời gian, lỗi và số bước quay lui của từng luồng trước khi sửa. Đếm từ cùng điểm đầu đến cùng kết quả đã lưu, tách thời gian chờ gameplay. Luồng có bước thừa phải ít hơn sau đổi, luồng còn lại không tăng nếu không có lý do an toàn được ghi nhận. Không bỏ xác nhận nhổ, nhập hay reset để giảm bước. Đo lại cùng kịch bản ở 10.5.

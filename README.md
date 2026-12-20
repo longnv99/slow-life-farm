@@ -30,7 +30,7 @@ Từ hiên đi thẳng tới đường ngang, rẽ phải, qua biển Vườn ra
 - Dùng bình tưới (4). Giữ E, chuột trái khi đang nhắm luống hoặc nút tương tác và di chuyển dọc luống để tưới liên tục. Đất khô dưới 20% làm cây lớn chậm. Mỗi lượt tưới thêm 40 điểm ẩm.
 - Dùng giỏ (5) để hái. Xà lách và cà rốt để lại đất đã xới. Cà chua cho tối đa ba lứa. Chọn tay (1) nếu muốn nhổ cây, cần xác nhận trước khi mất cây.
 - I hoặc Tạm dừng để xem túi, đổi tốc độ canh tác 1×, 2×, 4× hay bật tắt âm dụng cụ. Thời gian còn lại ước tính theo tốc độ và độ ẩm hiện tại. Tạm dừng, chuyển thẻ hoặc đóng trang đều dừng tiến trình.
-- Cây và túi lưu chung trong IndexedDB theo địa chỉ web và hồ sơ trình duyệt. Khi quay lại, người chơi ở hiên nhà. Chơi trong một thẻ. Nếu không đọc hoặc ghi được dữ liệu, game báo lỗi và dừng làm vườn.
+- Cây và túi lưu chung trong IndexedDB theo địa chỉ web và hồ sơ trình duyệt. Bản hiện tại trở về hiên khi tải lại. [Kế hoạch D118](docs/DECISIONS.md#d118) chuyển đầu phiên sang giường từ 09.8C và giữ nút về hiên. Chơi trong một thẻ. Nếu không đọc hoặc ghi được dữ liệu, game báo lỗi và dừng làm vườn.
 
 ## Phase 03 · Sân gà
 

@@ -39,11 +39,26 @@
 | [09.7 · Lighting & Atmosphere](../phases/09.7-lighting.md) | PARTIAL | [D113](#d113) · [So ba cặp ảnh](evidence/09.7/review.html) · [VA-07 và ENV-06](evidence/09.7/TESTS.md) |
 | [09.7A · Cinematic Lighting & Atmosphere Polish](../phases/09.7-lighting.md) | PARTIAL | [D114](#d114) · [So ảnh](evidence/09.7A/review.html) · [VA-07, ENV-06](evidence/09.7A/TESTS.md) · [Chi phí và heap](evidence/09.7A/README.md) |
 | [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D117 · Đã duyệt mỹ thuật](#d117) · [Kiểm phần cứng ở 11](../phases/11-qa.md#va08) · [D116](#d116) · [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
-| [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
+| [09.8A · Interior Overhaul](../phases/09.8A-interior.md) | NOT STARTED | VA-08A · Sau 09.8, chờ giao riêng theo D85. |
+| [09.8B · Exterior Overhaul](../phases/09.8B-exterior.md) | NOT STARTED | VA-08B · Sau 09.8A. |
+| [09.8C · Wake-up & Rest Experience](../phases/09.8C-wake.md) | NOT STARTED | VA-08C · Sau 09.8B. |
+| [09.9 · Visual Consistency & Quality Review](../phases/09.9-review.md) | NOT STARTED | VA-09 · Sau 09.8C, trước gate 09. |
+| [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 gồm cả 10.1A chưa triển khai. |
+| [10.1A · Mouse Look](../phases/10.1A-mouse-look.md) | NOT STARTED | UI-01A · Sau 10.1. |
+| [10.2 · Main Menu, HUD & Settings](../phases/10.2-shell.md) | NOT STARTED | UI-02 · Sau 10.1A và 09.8C. |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d118"></a>
+
+## D118 · 20/12/2026 · Kế hoạch cabin, mở phiên và Mouse Look
+
+- **Base** · [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) đã merge tại `ec82cf8`. Base gate 09 vẫn là `aca5bf1`. [D117](#d117) giữ VA-08 PARTIAL, [hai queue riêng tại 11](../phases/11-qa.md#va08) và mọi issue trước.
+- **Đã lập kế hoạch** · [D118](DECISIONS.md#d118), [ước lượng và dependency](ROADMAP.md), [source và mặt bằng](TECHNICAL.md#cabin), P13 và H17 trong [ma trận](INTERACTION_MATRIX.md). [Hai PNG gốc](art-references/lakeside-cozy-cabin/README.md) chỉ là concept. VA-08A, VA-08B, VA-08C, UI-01A và phần tích hợp UI-02 UNVERIFIED.
+- **Phạm vi kiểm** · `npm run test:plan` và `npm run test:changed` với `--session cabinplan118 --base ec82cf8 --workers 1 --perf P0`, sau đó `npm run test:report -- --session cabinplan118`. T0/P0 PASS tĩnh (0,18 s ở lượt D, 0 browser, 0 phép đo). Đã kiểm 28 dòng bước 09–11, 118 cặp ID, đường dẫn và anchor mới, SHA-256 hai PNG so với ZIP và diff chỉ tài liệu. Không có số đo hoặc minh chứng game mới.
+- **Điểm dừng** · PR tài liệu. Chưa triển khai hay duyệt bản dựng mới. Chờ giao riêng 09.8A theo D85, không merge, deploy hoặc tự mở bước sau.
 
 <a id="d117"></a>
 
