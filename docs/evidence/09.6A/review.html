@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09.6A · Từ đường đi đến máng ăn</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw 4vw 8vw;max-width:1360px;background:#f6f2e9;color:#263d34;font:16px/1.55 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav,header{border-bottom:1px solid #c8ccbb;padding-bottom:1rem}nav{font-size:.87rem}nav strong,.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.eyebrow{color:#88582c}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:.4em 0}
+h1{font-size:clamp(2.2rem,5vw,4.8rem);max-width:15em}h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+h3{font-size:1.6rem}section,header{margin-top:2.5rem}a{color:inherit;text-underline-offset:.22em}
+p{max-width:74ch;margin:.6rem 0 1.2rem}figure{margin:0}img,video{display:block;width:100%;height:auto;border-radius:.55rem;aspect-ratio:16/9;background:#292d23;object-fit:contain}
+#pair{position:relative;--cut:48%}#pair img+img{position:absolute;top:0;clip-path:inset(0 0 0 var(--cut))}
+#pair:after{position:absolute;content:'';left:var(--cut);top:0;bottom:0;width:2px;background:#fffbed;pointer-events:none}
+input{display:block;width:100%;margin:1rem auto;accent-color:#366450;cursor:ew-resize}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45rem}
+figcaption,.note{font-size:.91rem;color:#4b6153}figcaption{margin-top:.6rem}button{font:inherit;font-size:.92rem;padding:.6rem 1.2rem;background:#304f40;color:#fff;border:0;border-radius:2rem;cursor:pointer}button:hover{background:#5c3925}
+dialog{max-width:min(94vw,1100px);padding:1rem;background:#f6f2e9;color:inherit;border:none;border-radius:1rem}dialog::backdrop{background:#192821d9}dialog video{max-height:62vh}footer{border-top:1px solid #c8ccbb;margin-top:3rem;padding-top:1rem}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.row{gap:.5rem}body{font-size:15px}nav{gap:.45rem}button{padding:.5rem .82rem}}
+
+#pair img{user-select:none}.metrics{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:.55rem;border-bottom:1px solid #d2d2be;white-space:nowrap;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+nav{flex-wrap:wrap}button:focus-visible,a:focus-visible{outline:3px solid #cc681e;outline-offset:3px}
+</style>
+<nav><strong>Slow Life · Lakeside Farm Retreat</strong><a href="#flock">Năm loài và clip</a><a href="#care">Bàn tay</a><a href="#cost">Chi phí</a><a href="TESTS.md">Kiểm thử</a></nav>
+<header><div class="eyebrow">09.6A &nbsp; / &nbsp; Đà Lạt · V3 · Medium</div>
+<h1>Từ đường đi đến máng ăn</h1>
+<p>VA-06 PARTIAL · Chờ chủ dự án duyệt mỹ thuật. Chọn từng clip để xem lúc đặt chân, dừng bước và cúi đầu. Dùng nút chậm 0,5× để kiểm tra tiếp xúc.</p></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Cận cảnh</div>
+<h2>Vân lông và ranh giới mảng màu</h2>
+<p>Đối chiếu phần cổ, vai và sườn bò ở cùng góc máy. Kéo thanh về trái để xem thêm bản tinh chỉnh.</p>
+<div id="pair"><img src="cow-before.webp" alt="Bò ở đầu PR 6"><img src="cow.webp" alt="Cùng góc máy sau 09.6A"></div>
+<input type="range" aria-label="Phần ảnh trước tinh chỉnh" value="48" min="0" max="100">
+<div class="row"><span>09.6 · a8da2c1</span><span>09.6A · Medium</span></div></section>
+<section id="flock"><div class="eyebrow">02 &nbsp; / &nbsp; Chuyển động</div>
+<h2>Năm loài trong khu nuôi</h2>
+<p>Mở ảnh để xem kích thước gốc. Clip dùng phiên chơi có điều kiện đầu được đặt sẵn, lấy mẫu 15 khung/giây. Mỗi khung có bốn bước mô phỏng. Máy quay đứng yên, tái sử dụng màu và độ sâu của cảnh tĩnh.</p>
+<div class="grid" id="cards"></div></section>
+<section id="care"><div class="eyebrow">03 &nbsp; / &nbsp; PB-05A · VA-03A</div><h2>Vuốt trán và thả tay</h2>
+<p>Quan sát khoảng hở dưới lòng bàn tay khi mào gà nghiêng và lớp len xẹp xuống. Đo riêng ở 35 mốc với camera chuyển động và Reduced Motion trong <a href="README.md">báo cáo</a>.</p>
+<p class="note">Đoạn vuốt dùng lệnh chăm sóc của game. Đoạn nghỉ lần lượt đặt trạng thái thức, ngủ và thức để so chuyển tư thế ở gà và bò.</p>
+<button data-clip="pet" data-title="Vuốt ve">Xem tay chạm đầu ▷</button>
+<button data-clip="rest" data-title="Nghỉ và đứng dậy">Xem tư thế nghỉ ▷</button>
+<h3>Vắt sữa và thu len</h3>
+<figure><a href="gather.webp"><img src="gather.webp" style="aspect-ratio:1932/360" alt="Bàn tay khi vắt sữa dê, bò và thu len cừu"></a>
+<figcaption>Từ trái sang phải · Sữa dê, sữa bò, len. Mở ảnh để xem chi tiết ở bước 43 khi vẫn đang giữ tay.</figcaption></figure></section>
+<section id="cost"><div class="eyebrow">04 &nbsp; / &nbsp; 16 cá thể</div>
+<h2>Chi phí khi cả đàn cùng vào khung</h2>
+<p>Đặt 16 cá thể thành hai hàng để kiểm tải. Giữ đủ model và bóng tiếp xúc. Số lần vẽ tính cho cảnh chính. Tam giác chỉ tính phần da của đàn.</p>
+<div class="metrics"><table><thead><tr><th>Mức</th><th>Draw trước → sau</th><th>Tam giác trước → sau</th><th>Bóng sau</th></tr></thead><tbody><tr><td>Low</td><td>50 → 50</td><td>83.536 → 83.536</td><td>16</td></tr><tr><td>Medium</td><td>50 → 50</td><td>180.344 → 180.344</td><td>64</td></tr><tr><td>High</td><td>50 → 50</td><td>180.344 → 180.344</td><td>64</td></tr></tbody></table></div>
+<p>Đo cấu trúc khung hình trên Cloud. P2 meadow, độ mượt và chi phí GPU còn chờ máy thật.</p></section>
+<dialog><div class="row"><h3></h3><button id="close">Đóng ×</button></div><video playsinline controls preload="none"></video>
+<div class="row"><button id="slow">Chậm 0,5×</button><button id="normal">Tốc độ gốc</button><a id="movie">Mở MP4</a></div></dialog>
+<footer>Chromium · Linux Cloud · SwiftShader · <a href="README.md">Báo cáo</a> · <a href="cost.json">Dữ liệu đo</a> · <a href="../09.6/review.html">Hồ sơ gốc 09.6</a></footer>
+<script>
+const get=q=>document.querySelector(q),d=get('dialog'),v=get('video')
+get('input').oninput=e=>get('#pair').style.setProperty('--cut',e.target.value+'%')
+for(const [key,title,note] of [
+ ['chicken','Gà · Bơ','Quan sát nhịp giữ đầu, mổ và thu cánh.'],
+ ['duck','Vịt · Sen','Theo dõi chân màng và chuyển trọng lượng sang bên.'],
+ ['goat','Dê · Mận','Xem tai, cằm và độ cong của sừng khi quay đầu.'],
+ ['sheep','Cừu · Mây','Xem khớp chân và mép len khi cúi cổ.'],
+ ['cow','Bò · Mật','Quan sát bước cuối cùng và chuyển động hàm dưới.'],
+ ['stress','Cả đàn','16 cá thể được xếp lại để kiểm tải, cùng nhìn thấy trong khung.']
+]){
+const card=document.createElement('figure')
+card.innerHTML='<a href="'+key+'.webp"><img alt="'+title+'" src="'+key+'.webp"></a><div class="row"><h3>'+title+'</h3></div><figcaption>'+note+'</figcaption>'
+if(key!=='stress'){
+ const b=document.createElement('button')
+ b.textContent='Xem clip ▷'
+ b.setAttribute('aria-label','Xem clip '+title)
+ b.onclick=()=>{get('dialog h3').textContent=title;v.src=get('#movie').href=key+'.mp4';d.showModal();v.play()}
+ card.querySelector('.row').append(b)
+}
+get('#cards').append(card)
+}
+for(const b of document.querySelectorAll('[data-clip]')){
+  b.onclick=()=>{get('dialog h3').textContent=b.dataset.title;v.src=get('#movie').href=b.dataset.clip+'.mp4';d.showModal();v.play()}
+}
+get('#close').onclick=()=>d.close()
+d.onclose=()=>v.pause()
+get('#slow').onclick=()=>v.playbackRate=.5
+get('#normal').onclick=()=>v.playbackRate=1
+</script>
+</html>
