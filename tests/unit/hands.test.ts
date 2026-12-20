@@ -967,3 +967,37 @@ describe('VA-04 · water and tackle', () => {
     expect(ripple.w).toBe(0)
   })
 })
+
+it.each([[1366,768],[844,390]])('VA-05 basket clears aim at %i × %i with a full load and Reduced Motion', (w,h) => {
+  const { rig, camera, pose, frame, session } = scene(4)
+  camera.aspect = w / h
+  camera.updateProjectionMatrix()
+  const basket = rig.basket
+  expect(basket.load(0,false)).toBe(0)
+  for (let i = 0; i < 3; i++)
+    basket.update({
+      action:'pick', crop:'tomato', id:'plot-5', phase:'mature', start:i,
+      intent:{ action:'pick', id:'plot-5', slot:4, serial:i, press:i, start:i, state:'saved', revision:i+1 },
+    }, i + .84)
+  expect(basket.load(3,true)).toBeCloseTo(.016)
+  expect(basket.load(2.84,false)).toBeGreaterThan(basket.load(2.84,true))
+  expect(basket.group.children.filter(m => m.visible)).toHaveLength(8)
+  session.time = 4
+  pose.vz = -player.speed
+  for (const pitch of [-.76,-1.17,-player.pitchLimit]) {
+    pose.pitch = pitch
+    for (const steady of [false,true]) {
+      for (let i = 0; i < 20; i++) frame(1/60,steady)
+      expect(closestToSight(rig.tools[3] as Mesh,camera)).toBeGreaterThan(.12)
+      for (const fruit of basket.group.children) {
+        const point = fruit.getWorldPosition(new Vector3()).project(camera)
+        expect(point.x).toBeLessThan(-.08)
+        expect(point.x).toBeGreaterThan(-1)
+        expect(Math.abs(point.y)).toBeLessThan(1)
+      }
+    }
+  }
+  for (let i = 0; i < 40; i++) frame(1/60,true,2)
+  expect(rig.tools[3]!.visible).toBe(false)
+  expect(basket.group.children.filter(m => m.visible)).toHaveLength(8)
+})

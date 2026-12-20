@@ -10,7 +10,7 @@ import { description, distHash, exclusive, fingerprint, json, receipts, run, dig
 import { changedLines, estimate, softwareEstimate } from './test-history.mjs'
 import { measure, perfContext } from './test-performance.mjs'
 import { deltaPlan, fileHashes, finishRun, history, localPlan, previousSnapshot,
-  summarize, testKey, validateMode, verifyUnits } from './test-lifecycle.mjs'
+  runStorage, summarize, testKey, validateMode, verifyUnits } from './test-lifecycle.mjs'
 
 import { browserRuns, discover, prepare } from './test-browser.mjs'
 import { detect, verifiedProject } from './test-environment.mjs'
@@ -113,7 +113,8 @@ async function execute(plan, options, diff) {
   const unitKey = path => testKey(path,dependencies.get(path) ?
     digest(dependencies.get(path),unitCommon) : hash.shared,options)
   const initialDist = build && distHash()
-  const cache = receipts('test-results/pass.json',fresh,cwd,cost?.sources)
+  const {receiptFile,resumable} = runStorage(options)
+  const cache = receipts(receiptFile,fresh,cwd,cost?.sources)
   const ready = initialDist && cache.reusable('build',hash.build + initialDist)
   if (!fresh && hash) {
     for (const step of checks) if (cache.reusable(step, hash.tests)) reuse.push(step)
@@ -188,7 +189,6 @@ async function execute(plan, options, diff) {
     return
   }
   const progress = pendingPath(options.session)
-  const resumable = !options.local && !options.baseline && !options.diagnostic
   if (resumable) checkResume(existsSync(progress) && json(progress),{
     resume:options.resume, fresh, key, dist:initialDist, queue:!!options.queuePlan,
   })

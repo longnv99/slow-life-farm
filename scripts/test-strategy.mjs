@@ -70,7 +70,7 @@ const rules = [
   [/^tests\/(hands|garden-actions|hand-cost)\.mjs$/, 'hands'],
   [/^tests\/controls\.mjs$/, 'input'],
   [/^tests\/(loading(-profile)?|capture)\.mjs$/, 'loading'],
-  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter|policy|performance|history|lifecycle|hybrid|environment|handoff|browser|simulation|hybrid\.test)\.mjs)$/, 'infra'],
+  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter|policy|performance|history|lifecycle|hybrid|environment|probe|handoff|browser|simulation|hybrid\.test)\.mjs)$/, 'infra'],
 ]
 
 const tasks = { auto: 0, fix: 1, 'sub-phase': 2, phase: 2, milestone: 2, release: 3, architecture: 3, unknown: 3, 'render-architecture': 3, phase11: 2 }
@@ -200,7 +200,7 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       for (const spec of words(direct + ' ' + dependent)) browser.add('tests/browser/' + spec + '.spec.ts')
     }
   }
-  if (files.some(path => /^src\/render\/(animalBatch|garden|chickens|livestock)\.ts$/.test(path)))
+  if (files.some(path => /^src\/render\/(animalBatch|garden|plants|chickens|livestock)\.ts$/.test(path)))
     unit.add('tests/unit/graphics.test.ts')
   if (files.includes('src/render/tackle.ts')) unit.add('tests/unit/hands.test.ts')
   if (level === 2) {

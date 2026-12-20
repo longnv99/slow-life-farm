@@ -121,5 +121,20 @@ export function harvestBasket(options: Partial<typeof harvestDisplay> = {}) {
     if (queue.length) animate(now, gesture, fruit)
   }
 
-  return { group, update }
+  // Lower the grip as committed produce settles, then release its weight
+  // with the same active-time fade. No impulse in Reduced Motion.
+  function load(now: number, steady: boolean) {
+    if (!queue.length || queue[queue.length - 1]!.pick.intent?.state !== 'saved') return 0
+    const age = now - last
+    const dip = steady || age < .72 || age >= .96 ? 0 : .009 * Math.sin(Math.PI * (age - .72) / .24) ** 2
+    let weight = 0
+    for (const item of queue) {
+      if (item.pick.intent?.state !== 'saved') continue
+      const settled = smooth((now - item.pick.start - .69) / .18)
+      weight += settled * item.mesh.material.opacity
+    }
+    return .002 * weight + dip
+  }
+
+  return { group, update, load }
 }

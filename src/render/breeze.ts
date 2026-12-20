@@ -115,5 +115,5 @@ export function breeze(world: Group, low = false) {
     }
     return false
   }
-  return { tick, reset }
+  return { tick, reset, uniforms }
 }

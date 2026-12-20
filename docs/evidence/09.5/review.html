@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09.5 · Vườn ven hồ</title>
+<style>
+:root{background:#f7f2e7;color:#243b33;font:17px/1.5 system-ui}body{max-width:1170px;width:92%;margin:3rem auto}h1,h2{font:normal clamp(30px,4.8vw,68px)/1.1 Georgia,serif;margin:.5em 0 .3em}h2{font-size:clamp(26px,3.1vw,42px);margin-top:1.5em}header{border-bottom:1px solid #b9b7a4;padding-bottom:1rem}a{color:#395d40}small{color:#804827;letter-spacing:.08em}img,video{display:block;width:100%;height:auto}figure{margin:0}figcaption{padding:.6em 0}section{position:relative;background:#16271e;overflow:hidden}section img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}section:after{content:"";position:absolute;inset:0 auto 0 var(--cut,50%);border-left:2px solid ivory;pointer-events:none}label{display:flex;align-items:center;gap:12px;padding:.7rem 0}input{flex:1;accent-color:#a45629}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:1rem}p{max-width:79ch}video{max-width:850px}nav{display:flex;gap:1.3em;flex-wrap:wrap}
+</style>
+<header><small>SLOW LIFE &nbsp; / &nbsp; LAKESIDE FARM RETREAT &nbsp; · &nbsp; 09.5</small>
+<h1>Vườn ven hồ</h1>
+<p>VA-05 còn PARTIAL. Chủ dự án chưa duyệt mỹ thuật. Kéo thanh trượt để so với main 3ab06c7 ở cùng góc máy.</p>
+<nav><a href="#garden">Luống ngoài trời</a><a href="#glass">Nhà kính</a><a href="#clip">Thao tác</a><a href="#sheet">32 mẫu</a><a href="README.md">Hồ sơ kiểm thử</a></nav></header>
+<h2 id="garden">V2 · 10 giờ, trời quang</h2>
+<p>Ô 05 có xà lách chín ở độ ẩm 60%. Ô cà chua bên phải ở 10%. Quan sát phần đất giữa các gốc và vai củ cà rốt bên trái.</p>
+<section><img src="V2-base.webp" alt="Vườn trước"><img src="V2-after.webp" alt="Vườn sau"></section>
+<label>Trước<input aria-label="So sánh vườn" type="range" value="50">Sau</label>
+<aside><figure><a href="lettuce.webp"><img src="lettuce.webp" alt="Xà lách"></a><figcaption>Lá ngoài trải rộng quanh lõi non.</figcaption></figure>
+<figure><a href="tomato.webp"><img src="tomato.webp" alt="Cà chua"></a><figcaption>Lá kép, trái chuyển màu và đài xanh.</figcaption></figure></aside>
+<h2 id="glass">V5 · 14 giờ, trời mưa</h2>
+<p>Van tắt. So ánh sáng trên 12 luống khô với màn mưa và tán cây ngoài vách kính.</p>
+<section><img src="V5-base.webp" alt="Kính trước"><img src="V5-after.webp" alt="Kính sau"></section>
+<label>Trước<input aria-label="So sánh nhà kính" type="range" value="50">Sau</label>
+<h2 id="clip">Từ nhát cuốc đến giỏ thu hoạch</h2>
+<video src="farm.mp4" controls playsinline muted preload="metadata"></video>
+<p>Clip chẩn đoán không âm thanh. Đồng hồ mô phỏng chạy theo bước cố định. Cảnh chuyển tới cây chín trước khi hái. Quả xanh đánh dấu lứa tiếp theo.</p>
+<h2 id="sheet">Tám giống qua bốn giai đoạn</h2>
+<p>Tách luống khỏi cảnh để so dáng. Mở ảnh để xem ở kích thước gốc. Góc hướng dương chín lùi xa hơn để thấy cả hoa.</p>
+<a href="catalog.webp"><img src="catalog.webp" alt="Tám hàng cây, từ gieo hạt đến chín"></a>
+<script>
+for (const slider of document.querySelectorAll('input')) {
+  slider.oninput = () => slider.parentElement.previousElementSibling.style.setProperty('--cut',slider.value+'%')
+}
+</script>
+</html>

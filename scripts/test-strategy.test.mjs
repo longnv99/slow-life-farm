@@ -182,6 +182,15 @@ test('PB-05A covers care gestures, species, holds, save receipts and audio', () 
   }
 })
 
+test('VA-05 covers crop models and the shared garden renderer', () => {
+  for (const file of ['plants','garden']) {
+    const p = plan(['src/render/'+file+'.ts'], { task: 'sub-phase' })
+    checkUnits(p, [...core, 'plants','gardening','graphics'])
+    includes(p,'farm')
+    includes(p,'gardening')
+  }
+})
+
 test('PB-04 covers row gestures, growth, save receipts and visible tool contacts', () => {
   for (const file of ['src/render/gardenRig.ts','src/render/garden.ts','src/render/harvestBasket.ts',
       'src/world/interaction.ts','src/farm/session.ts','src/input/browser.ts','src/ui/Garden.tsx',

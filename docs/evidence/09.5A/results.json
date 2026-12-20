@@ -1,0 +1,229 @@
+{
+  "run": "run-2Yst6c",
+  "source": "19cf4c7b3d616c1242fd27a1e845881d8e6412b874425a308f506e51b5c08c68",
+  "browser": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "156.0.8078.79",
+    "type": "software",
+    "unavailable": false,
+    "hardware": false
+  },
+  "checks": {
+    "static": "PASS",
+    "test:strategy": "PASS",
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "vitest": "PASS",
+    "build": "PASS",
+    "measurement": "DEFERRED_HARDWARE"
+  },
+  "counts": {
+    "PASS": 11,
+    "FAIL": 11,
+    "BLOCKED_ENVIRONMENT": 42,
+    "DEFERRED_HARDWARE": 42,
+    "UNVERIFIED": 0,
+    "CACHED_PASS": 0
+  },
+  "executed": [
+    {
+      "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+      "file": "contact.spec.ts",
+      "title": "mouse / PB-02 harvest without audio or vibration, transaction outcome and reload",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 36917,
+      "hardware": true
+    },
+    {
+      "id": "18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e",
+      "file": "farm.spec.ts",
+      "title": "farm desktop / rejects corrupt farm data without overwriting the old snapshot",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 19505,
+      "hardware": false
+    },
+    {
+      "id": "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7",
+      "file": "fishing.spec.ts",
+      "title": "FISH-05 full bag retains the pending reward until explicit release",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 20168,
+      "hardware": false
+    },
+    {
+      "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+      "file": "fishing.spec.ts",
+      "title": "P08 C01–03 mouse hold immediately after choosing the rod between frames",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 35864,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+      "file": "inventory.spec.ts",
+      "title": "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 45299,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+      "file": "inventory.spec.ts",
+      "title": "07B SAVE-02 recover missing current from v5 previous",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 28496,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+      "file": "inventory.spec.ts",
+      "title": "07B SAVE-02 recover missing current from v5 beforeReplace",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 28816,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+      "file": "inventory.spec.ts",
+      "title": "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 28930,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-2290dccb28236cad1762",
+      "file": "inventory.spec.ts",
+      "title": "07B SAVE-02 denied IndexedDB never starts a writable replacement",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 28876,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+      "file": "inventory.spec.ts",
+      "title": "LIFE-02 zero coins, claim once and reject full storage",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 25926,
+      "hardware": false
+    },
+    {
+      "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+      "file": "inventory.spec.ts",
+      "title": "SAVE-01 deposit while pending, reload and keep one fish",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 24424,
+      "hardware": false
+    },
+    {
+      "id": "491382254a121adeeb47-5898d583b43b028f8270",
+      "file": "inventory.spec.ts",
+      "title": "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 41614,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+      "file": "inventory.spec.ts",
+      "title": "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 29731,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+      "file": "inventory.spec.ts",
+      "title": "SAVE-05 Web Locks blocks a second writer until the first closes",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 29402,
+      "hardware": true
+    },
+    {
+      "id": "491382254a121adeeb47-560557697609547f97dd",
+      "file": "inventory.spec.ts",
+      "title": "SAVE-05 no Web Locks, stale revision cannot overwrite another client",
+      "previous": "FAIL",
+      "current": "FAIL",
+      "elapsedMs": 28371,
+      "hardware": true
+    },
+    {
+      "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+      "file": "loading.spec.ts",
+      "title": "spawn waits for Lake, restoration and the main frame before enabling the HUD",
+      "previous": "FAIL",
+      "current": "PASS",
+      "elapsedMs": 52166,
+      "hardware": true
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+      "file": "scene.spec.ts",
+      "title": "1366x768 / renders WebGL2 without overflow",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 48772,
+      "hardware": false
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+      "file": "scene.spec.ts",
+      "title": "667x375 / renders WebGL2 without overflow",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 32575,
+      "hardware": false
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-44377fed90bdeb299a76",
+      "file": "scene.spec.ts",
+      "title": "missing WebGL2 gives an actionable fallback",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 1182,
+      "hardware": false
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-390059565067d97c543a",
+      "file": "scene.spec.ts",
+      "title": "invalid local settings are preserved with session-only fallback",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 13306,
+      "hardware": false
+    },
+    {
+      "id": "c929bad72bb94527dbef-ec73a763d345ca3d4b08",
+      "file": "surroundings.spec.ts",
+      "title": "VA-02 W01 vertical clearance under hanging flowers and over grass",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 342,
+      "hardware": false
+    },
+    {
+      "id": "d5f1906f292cab0ebdcd-b5ea1aeb297daa2a86e6",
+      "file": "weather.spec.ts",
+      "title": "08B W10 denied falls back without transmitting a local position",
+      "previous": "UNVERIFIED",
+      "current": "PASS",
+      "elapsedMs": 17279,
+      "hardware": false
+    }
+  ]
+}

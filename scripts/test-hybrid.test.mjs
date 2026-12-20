@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { mkdtempSync, readFileSync, writeFileSync, unlinkSync, rmdirSync } from 'node:fs'
+import { mkdirSync, rmSync, mkdtempSync, readFileSync, writeFileSync, unlinkSync, rmdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { args, detect, location, rendererType, slowTicks, verifiedProject } from './test-environment.mjs'
+import { args, isolatedProbe, detect, location, rendererType, slowTicks, verifiedProject } from './test-environment.mjs'
 import { allocate, classify, counts, failureGroup, forecast, repeatWalk, stopWalk } from './test-hybrid.mjs'
 import { batches, prepare, checkWalkGroup } from './test-browser.mjs'
 import { checkResume, combine, guard, handoff, portableSource, resolveCases, retryAllowed } from './test-handoff.mjs'
 import { selectTests } from './test-strategy.mjs'
-import { localPlan, validateMode } from './test-lifecycle.mjs'
+import { localPlan, runStorage, validateMode } from './test-lifecycle.mjs'
 import { unitDependencies } from './test-impact.mjs'
 import { measure, perfContext } from './test-performance.mjs'
-import { digest, json, verifyCoverage } from './test-runtime.mjs'
+import { digest, distHash, fingerprint, json, receipts, verifyCoverage } from './test-runtime.mjs'
 
 const trace = json('docs/evidence/09.4/stabilization/trace.json')
 const swift = trace.events.find(e => e.event === 'ready').renderer
@@ -72,7 +72,8 @@ test('preserve risk floors for documents, assets, unknown code, phase and releas
   assert.ok(image.smoke.some(([,name]) => name === 'SAVE-01'))
   assert.equal(selectTests({files:docs,task:'release'}).tier,'T3')
   assert.equal(selectTests({files:['src/mystery.ts']}).tier,'T3')
-  assert.equal(selectTests({files:['scripts/test-browser.mjs']}).tier,'T2')
+  for (const file of ['scripts/test-browser.mjs','scripts/test-probe.mjs'])
+    assert.equal(selectTests({files:[file]}).tier,'T2')
   assert.equal(selectTests({files:['src/render/water.ts'],task:'phase'}).performance.tier,'P2')
 })
 
@@ -355,4 +356,79 @@ test('resume requires the same queue, observed project inputs, dist and intact c
     assert.throws(() => checkResume(checkpoint,{...resume,...changes}))
   assert.throws(() => checkResume({...checkpoint,active:false},resume),/Damaged/)
   assert.throws(() => checkResume(null,resume))
+})
+
+test('Vite SSR cannot drift the parent fingerprint on success, failure or interruption', async () => {
+  const dir = mkdtempSync(join(tmpdir(),'probe-'))
+  const module = join(dir,'vite.mjs')
+  const original = process.env.NODE_ENV
+  const setMode = value => {
+    if (value === undefined) delete process.env.NODE_ENV
+    else process.env.NODE_ENV = value
+  }
+  try {
+    writeFileSync(module,`
+      import { createServer } from '${import.meta.resolve('vite')}'
+      const initial = process.env.NODE_ENV
+      const server = await createServer({ configFile:false, server:{middlewareMode:true,hmr:false,ws:false},
+        optimizeDeps:{noDiscovery:true} })
+      await server.close()
+      process.send({ changed:process.env.NODE_ENV !== initial }, () => {
+        if (process.argv[2] === 'fail') process.exitCode = 1
+        if (process.argv[2] === 'interrupt') process.kill(process.pid,'SIGKILL')
+      })
+    `)
+    const keys = new Set()
+    for (const value of [undefined,'development','production']) {
+      setMode(value)
+      const hash = fingerprint().tests
+      keys.add(hash)
+      const dist = distHash()
+      assert.equal((await isolatedProbe(['ok'],{module})).changed,value === undefined)
+      for (const cause of ['fail','interrupt'])
+        await assert.rejects(isolatedProbe([cause],{module}),/failed or interrupted/)
+      assert.equal(fingerprint().tests,hash)
+      assert.equal(distHash(),dist)
+    }
+    assert.equal(keys.size,3)
+  } finally {
+    setMode(original)
+    rmSync(dir,{recursive:true})
+  }
+})
+
+test('diagnostics cannot reuse or evict acceptance receipts or replace checkpoints', () => {
+  const {receiptFile,resumable} = runStorage({diagnostic:true})
+  assert.equal(receiptFile,null)
+  assert.equal(resumable,false)
+  const cache = receipts(receiptFile,false,'.')
+  cache.passed(['case'],'key')
+  cache.commit()
+  assert.deepEqual(receipts(receiptFile,false,'.').pending(['case'],'key'),['case'])
+  assert.equal(runStorage({}).resumable,true)
+})
+
+test('real source, dependency, build, suite and dist changes still revoke PASS', () => {
+  const cwd = process.cwd()
+  const dir = mkdtempSync(join(tmpdir(),'receipt-'))
+  try {
+    process.chdir(dir)
+    for (const path of ['node_modules','src','tests','public','scripts','dist']) mkdirSync(path)
+    const files = ['src/a.ts','node_modules/.package-lock.json','package-lock.json','vite.config.ts',
+      'playwright.config.ts','scripts/test-probe.mjs','tests/a.test.ts','dist/index.html']
+    for (const path of [...files,'index.html','package.json','tsconfig.json','eslint.config.js']) writeFileSync(path,'a')
+    const key = () => digest([],[fingerprint().tests,distHash()])
+    const cache = receipts('pass.json',false,dir)
+    cache.passed(['case'],key())
+    cache.commit()
+    for (const path of files) {
+      assert.equal(cache.reusable('case',key()),true)
+      writeFileSync(path,'b')
+      assert.equal(cache.reusable('case',key()),false,path)
+      writeFileSync(path,'a')
+    }
+  } finally {
+    process.chdir(cwd)
+    rmSync(dir,{recursive:true})
+  }
 })

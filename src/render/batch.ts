@@ -40,6 +40,23 @@ function paintSoil(tile: HTMLCanvasElement) {
     c.fillStyle = '#f1bb7445'
     c.fillRect(x - size * 0.5, y - size * 0.65, size, 1)
   }
+  // Bake scattered grit, a dark contact edge and a small lit facet into
+  // the existing soil/bump tile. No geometry or per-frame texture updates.
+  for (let i = 0; i < 290; i++) {
+    const x = rand() * 512, y = rand() * 512
+    const size = 1 + 3.5 * rand() ** 3
+    const angle = Math.PI * rand()
+    c.fillStyle = '#2414089c'
+    c.beginPath()
+    c.ellipse(x, y + .7, size * 1.21, size * .86, angle, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = rand() > .8 ? '#b6a186b0' : '#ac7a51ae'
+    c.beginPath()
+    c.ellipse(x, y, size, size * .72, angle, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = '#f1d7a480'
+    c.fillRect(x - .45 * size, y - .48 * size, size * .7, .8)
+  }
 }
 
 // Each map has a fixed seed and sampler. Own one set for the lifetime of the scene.

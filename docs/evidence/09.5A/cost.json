@@ -1,0 +1,209 @@
+{
+  "base": "5367d0e84ef4fb7621d96fe58d23592d723fe302",
+  "head": "2da186559711edc66edd0b744c75f91c5ac879d0",
+  "diagnostic": true,
+  "fixtureSha256": "327bd8ade3c73cdb097414485de25cad820c2968c449ce2904250fe69bc56f02",
+  "production": {
+    "index-Oxbf-MzJ.js": "fbe79493b32b0ac9c953282b62d8344f877f16740144eb97d79a5b7f9f5769de",
+    "Lake-oYZogZd3.js": "6cf6b582a74b365a68997a1f9f2a2222d346201654c69cdfedc56ccaee65cf85"
+  },
+  "runtime": {
+    "src/render/batch.ts": "adb20474bbc7a9c00f5a4394c29b1312d132c2e540918da10b2073cae45591fd",
+    "src/render/garden.ts": "cf2fab35bbb5fd6472a8eb7a6551b92a3666e682224d43a8493653dc922d94ad",
+    "src/render/gardenRig.ts": "8a9085315dbbc4cca1917db1394d07de65306c08164bb2b86ace4904e3b11e77",
+    "src/render/hands.ts": "314cd0c096a07ada35704d07b87ac1923c4480bffbe1c93fe93efafd7a53fa3e",
+    "src/render/harvestBasket.ts": "7473ac99544269f0b562a843a52bc078f81ad1e04ab8b6be5c36537c7481f230",
+    "src/render/plants.ts": "95820d4ca351c2f58e7e1af937d70d9cb8c005d2cbffa0c88aaad224e5e0c240"
+  },
+  "review": {
+    "V2": {
+      "cameraMatrixWorld": [
+        -0.9959319878910518,
+        3.469446951953614e-18,
+        -0.09010813223776244,
+        0,
+        -0.04728910838698289,
+        0.8512230963536969,
+        0.5226690926982283,
+        0,
+        0.07670212333007652,
+        0.524804001732099,
+        -0.8477603104903138,
+        0,
+        17.1,
+        2.13,
+        -4.1,
+        1
+      ],
+      "renderInfo": {
+        "frame": 4,
+        "calls": 71,
+        "triangles": 1889563,
+        "points": 0,
+        "lines": 0
+      },
+      "bedAndCropTriangles": 1297910
+    },
+    "lettuce": {
+      "cameraMatrixWorld": [
+        -0.9999999999999998,
+        0,
+        0,
+        0,
+        0,
+        0.744381793197777,
+        0.6677542556627116,
+        0,
+        0,
+        0.6677542556627116,
+        -0.7443817931977768,
+        0,
+        16.91,
+        1.35,
+        -3,
+        1
+      ],
+      "renderInfo": {
+        "frame": 7,
+        "calls": 55,
+        "triangles": 1879827,
+        "points": 0,
+        "lines": 0
+      },
+      "bedAndCropTriangles": 1306850
+    },
+    "tomato": {
+      "cameraMatrixWorld": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0.9325680982740896,
+        0.360994102557712,
+        0,
+        0,
+        0.360994102557712,
+        -0.9325680982740896,
+        0,
+        15.45,
+        1.53,
+        -3.24,
+        1
+      ],
+      "renderInfo": {
+        "frame": 10,
+        "calls": 71,
+        "triangles": 1918591,
+        "points": 0,
+        "lines": 0
+      },
+      "bedAndCropTriangles": 1322162
+    },
+    "cabbage": {
+      "cameraMatrixWorld": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0.8669063030575352,
+        0.49847112425808265,
+        0,
+        0,
+        0.49847112425808265,
+        -0.8669063030575352,
+        0,
+        9.63,
+        1.6,
+        -3.2,
+        1
+      ],
+      "renderInfo": {
+        "frame": 13,
+        "calls": 65,
+        "triangles": 1691875,
+        "points": 0,
+        "lines": 0
+      },
+      "bedAndCropTriangles": 1107544
+    },
+    "V5": {
+      "cameraMatrixWorld": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0.9915344613221523,
+        0.1298437985064723,
+        0,
+        0,
+        0.1298437985064723,
+        -0.9915344613221522,
+        0,
+        14,
+        2.13,
+        10.8,
+        1
+      ],
+      "renderInfo": {
+        "frame": 4,
+        "calls": 36,
+        "triangles": 1162771,
+        "points": 0,
+        "lines": 215
+      },
+      "bedAndCropTriangles": 927134
+    }
+  },
+  "media": {
+    "V2.webp": "f13e25c342486cd29b3fdf944456efd5e61f5ed9323b3a1daca83e4574873a34",
+    "V5.webp": "b492483fb0413113d2f6e66d2cd9907c2b9f5aa8d74f823f2249ce976d9cfd8d",
+    "basket.mp4": "c56fb3445b895944729f4f5b2e4c0a650081148298afdddeb8687a96063c0cd8",
+    "cabbage.webp": "93da9e9e4993799e5099f3f41b3bcffac90e2c80b901e0c5b268d6940ecc17dd",
+    "lettuce.webp": "47ae81e33258eb03cff07effd882215419e68a1b75c0da2463f758cb2cda9d59",
+    "tomato.webp": "fcfa5bf860ffc24d9e17bc4a9f53c0c061f0de794f0938c50ed97d0dd51fe010"
+  },
+  "probe": {
+    "before": [
+      {
+        "stage": "detect",
+        "changed": [],
+        "hashChanges": [],
+        "source": "a099ee1971d522ede75ee74e5e0d1a8e093d5feee119ac2698f97ed49da00bf3"
+      },
+      {
+        "stage": "walkControl",
+        "changed": [
+          "NODE_ENV"
+        ],
+        "hashChanges": [
+          "environment",
+          "build",
+          "shared",
+          "tests"
+        ],
+        "source": "a099ee1971d522ede75ee74e5e0d1a8e093d5feee119ac2698f97ed49da00bf3"
+      }
+    ],
+    "after": [
+      {
+        "stage": "detect",
+        "changed": [],
+        "hashChanges": [],
+        "source": "18e7b7ef8ca6132a41a0c5fde548b3f449a514775ca437ccce43fa0aa30a291e"
+      },
+      {
+        "stage": "walkControl",
+        "changed": [],
+        "hashChanges": [],
+        "source": "18e7b7ef8ca6132a41a0c5fde548b3f449a514775ca437ccce43fa0aa30a291e"
+      }
+    ]
+  },
+  "meshBytesBoth": {
+    "near": 2759328,
+    "far": 625488
+  }
+}

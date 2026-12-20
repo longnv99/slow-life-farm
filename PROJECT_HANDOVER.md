@@ -1,6 +1,16 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### 09.5A · D110 · VA-05 PARTIAL
+
+**Implementation** · Trên PR #5, `2490bb1` cô lập Vite và trình duyệt khi chẩn đoán D108. `2da1865` chỉnh cây, đất và giỏ. [Tiến độ](docs/PROGRESS.md#d110) · [So sánh](docs/evidence/09.5A/review.html) · [Kết quả và nghĩa vụ máy thật](docs/evidence/09.5A/README.md).
+
+**Development Acceptance** · D85 cho phép phần bổ sung đến cập nhật PR #5. Giữ D109, các issue, gate và báo cáo gốc. **Art Approval** · Đợi chủ dự án duyệt. **Release Acceptance** · Chưa đạt. Giữ riêng hàng đợi theo source và baseline. Không mở 09.6, merge hoặc deploy.
+
+### 09.5 · D109 · VA-05 PARTIAL
+
+**Implementation** · Đã triển khai phần hình ảnh độc lập trên `3ab06c7`. Xem [checkpoint](docs/PROGRESS.md#d109), [ảnh và clip](docs/evidence/09.5/review.html), [lỗi và hàng đợi D108](docs/evidence/09.5/TESTS.md). **Development Acceptance** · Chủ dự án cho phép theo D85 trong phạm vi 09.5, dừng tại PR. **Art Approval** · 09.4 và 09.5 chờ chủ dự án. **Release Acceptance** · Chưa đạt. Giữ mọi issue, FAIL và UNVERIFIED trước đó. Các điểm dừng dưới đây là lịch sử. Không merge, deploy hay chạy 09.6.
+
 **Nhận phiên Cloud** · Bắt đầu với [quy trình Cloud](docs/CLOUD_DEVELOPMENT.md) và [lịch sử kiểm chứng](docs/PROGRESS.md). Xác nhận SHA nhánh nguồn và diff trước khi chọn việc. Tận dụng công cụ có sẵn. Cloud phục vụ phát triển và kiểm chức năng. Đo GPU, độ trễ, nhiệt, bộ nhớ thiết bị, playtest và duyệt cuối trên máy thật. D108 tự phân bổ regression và phép đo. Xem phần hạ tầng kiểm thử dưới đây trước các lệnh lịch sử. Giữ riêng hai cấp nghiệm thu theo D85.
 
 **Điểm tiếp nhận** — Alpha sau Phase 06, đã triển khai PA-01–04, PB-01–04, PB-05A/B và PB-06. [Rà soát tích hợp](docs/evidence/integration-06/README.md) trên `b8974db` và cây làm việc Lake-C06pGcX6. **06A và 06B PARTIAL. 07 đã mở có điều kiện theo [D79](docs/DECISIONS.md). [Nghiệm thu chung 07](docs/evidence/integration-07/README.md) và 07A–07D PARTIAL. [D84](docs/DECISIONS.md) mở 08 có điều kiện. [08A](docs/evidence/08A/README.md), [08B](docs/evidence/08B/README.md), [08C](docs/evidence/08C/README.md) và [08D](docs/evidence/08D/README.md) PARTIAL. [Nghiệm thu tích hợp 08](docs/evidence/integration-08/README.md) PARTIAL. 09.0 PASS theo [D88](docs/DECISIONS.md), 09.0A PARTIAL. D94 duyệt hình 09.1B, VA-01 PARTIAL. D95 cho phép nhân rộng 09.2A sau tự đánh giá. D96 duyệt hình A và mở có điều kiện B. D97 duyệt hình B và giao riêng C. D98 duyệt mỹ thuật C và giao D cùng nghiệm thu tích lũy VA-02. D99 duyệt hình D và A–D. VA-02 PARTIAL. D100 chỉ giao mẫu cửa kho. D101 duyệt mỹ thuật mẫu. D102 đã nhân rộng. VA-03 PARTIAL, mỹ thuật được duyệt ở 79e6c81. D103 giao riêng 09.3A. D105 duyệt hình tay. D106 giao 09.4 có điều kiện. VA-03A và VA-04 PARTIAL.** Giữ [nghiệm thu](docs/ACCEPTANCE.md) và [issue mở](docs/KNOWN_ISSUES.md). Xem [tiến độ](docs/PROGRESS.md), [D78](docs/DECISIONS.md) và [hồ sơ tay](docs/evidence/06A/PA-04/compare.html).

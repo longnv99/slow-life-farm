@@ -4,6 +4,15 @@ import { digest, json } from './test-runtime.mjs'
 import { browserProjects } from './test-environment.mjs'
 import { performancePlan } from './test-policy.mjs'
 
+// Even receipts.pending() evicts real passes. An explicit diagnostic has
+// neither a persistent receipt file nor permission to replace a checkpoint.
+export function runStorage(options) {
+  return {
+    receiptFile: options.diagnostic ? null : 'test-results/pass.json',
+    resumable: !options.local && !options.baseline && !options.diagnostic,
+  }
+}
+
 export function validateMode(options) {
   const { mode, session, name, suite } = options
   if (!['dev','targeted','final','delta','report'].includes(mode)) throw Error('Unknown --mode')

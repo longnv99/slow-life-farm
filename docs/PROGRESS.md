@@ -32,11 +32,29 @@
 | [09.3 · Architecture & Interior](../phases/09.3-architecture.md) | PARTIAL | D101 duyệt [mẫu cửa kho](evidence/09.3-store/review.html). D102 đã nhân rộng, [duyệt hình](evidence/09.3/review.html) tại 79e6c81 theo D103. |
 | [09.3A · First-person Hands, Tools & Animation](../phases/09.3A-hands.md) | PARTIAL | [VA-03A](evidence/09.3A/README.md) · 5 nhóm đã triển khai. [Art Approval: APPROVED · D105](evidence/09.3A/review.html). |
 | [09.4 · Water & Fishing Visuals](../phases/09.4-water.md) | PARTIAL | [VA-04](evidence/09.4/README.md) · A–H đã triển khai. [Điều tra D107](#d107). [Ảnh và clip](evidence/09.4/review.html). Chờ duyệt hình và nghiệm thu. |
+| [09.5 · Farming Visuals & Effects](../phases/09.5-crops.md) | PARTIAL | [D109](#d109) · [Ảnh và clip](evidence/09.5/review.html) · [VA-05](evidence/09.5/README.md) |
+| [09.5A · Farming Visual Polish & Test Stability](evidence/09.5A/README.md) | PARTIAL | [D110](#d110) · [So hình](evidence/09.5A/review.html) |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d110"></a>
+
+## 09.5A · D110 · 20/12/2026 · VA-05 PARTIAL
+
+**Implementation** · PR #5 từ `5367d0e`, hai commit `2490bb1` và `2da1865`. [So ảnh, clip](evidence/09.5A/review.html) · [Bằng chứng, lệnh và chi phí](evidence/09.5A/README.md). Đã chỉnh cây, luống và giỏ. Chi phí draw và tam giác V2/V5 giữ nguyên. D108 chạy probe riêng, khóa input ổn định. T2 Extended một worker, 77 kiểm tra chiến lược và 395 unit đạt. Chromium 22 ca thực thi, 11 PASS mới gồm cả 10 ID từng UNVERIFIED, 11 FAIL. Còn 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE. [96 ID và P2 vườn](evidence/09.5A/hardware.json) cần máy thật.
+
+**Development Acceptance** · [D110](DECISIONS.md) theo D85 cho phép tới cập nhật PR #5. Không đổi các kết quả cũ. **Art Approval** · Chủ dự án chưa duyệt. **Release Acceptance** · Chưa đạt. Xét lại sau đối chứng lỗi, GPU thật, thiết bị và playtest. Không merge, deploy hoặc mở 09.6.
+
+<a id="d109"></a>
+
+## 09.5 · D109 · 20/12/2026 · VA-05 PARTIAL
+
+**Implementation** · Nhánh `phase/09.5-farming-visuals` từ main `3ab06c7`. [Hồ sơ](evidence/09.5/README.md), [kết quả D108](evidence/09.5/TESTS.md), [so hình](evidence/09.5/review.html). Đã triển khai 32 tổ hợp, tái sinh, độ ẩm, tiếp xúc và phản hồi dụng cụ, giữ quy tắc game và save. Session `dalat095`, một worker, T2 Extended, P2 vườn chưa đo trên GPU thật.
+
+**Development Acceptance** · [D109](DECISIONS.md) cho phép phần độc lập theo D85. Dừng ở PR. Giữ tất cả gate, lỗi và hàng đợi cũ. **Art Approval** · 09.4 và 09.5 chờ chủ dự án. **Release Acceptance** · Chưa đạt. Cần đối chứng lỗi Chromium, kiểm trên Iris Xe, thiết bị thật, playtest và duyệt hình trước khi xét nghiệm thu. Không mở 09.6.
 
 <a id="d108"></a>
 
