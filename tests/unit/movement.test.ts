@@ -227,3 +227,25 @@ it('P06 slides beside a wall, stops at a closed gate and preserves contact mater
   expect(groundAt(0, -6).material).toBe('soil')
   expect(groundAt(-6, -10).material).toBe('grass')
 })
+
+it('VA-08B P05 P06 follows the flagstones and both treads in either direction without falling', () => {
+  let p=homePose()
+  expect(groundAt(.38,-3.25).material).toBe('stone')
+  for (const sign of [1,-1]) {
+    const reached=new Set<number>()
+    for(let n=0;n<390;n++) {
+      const previous=p.lift
+      p=advance(p,1,{...idle,forward:sign})
+      expect(p.grounded).toBe(true)
+      expect(p.lift).toBeCloseTo(p.surface.height)
+      expect(Math.abs(p.lift-previous)).toBeLessThanOrEqual(.18)
+      expect(p.surface.normal.y).toBeGreaterThanOrEqual(Math.cos(25*Math.PI/180))
+      reached.add(p.lift)
+    }
+    expect(reached.has(.075) && reached.has(.15)).toBe(true)
+    p=advance(p,18)
+    if(sign===1) expect(p.surface.support).toBe('dock')
+  }
+  expect(Math.abs(p.z)).toBeLessThan(.55)
+  expect(p.surface.support).toBe('porch')
+})

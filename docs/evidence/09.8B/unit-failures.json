@@ -1,0 +1,34 @@
+[
+  {
+    "run": "run-0ZwjHi",
+    "file": "/workspace/slow-life-farm/tests/unit/movement.test.ts",
+    "test": "VA-08B P05 P06 follows the flagstones and both treads in either direction without falling",
+    "error": [
+      "AssertionError: expected 0.6404166666666662 to be less than 0.55\n    at /workspace/slow-life-farm/tests/unit/movement.test.ts:248:25\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+    ]
+  },
+  {
+    "run": "run-0ZwjHi",
+    "file": "/workspace/slow-life-farm/tests/unit/surroundings.test.ts",
+    "test": "PB-06 W04 handles every PA-01 step even across five ticks, wall, jump and rest",
+    "error": [
+      "AssertionError: expected [ 'wood', 'wood', 'stone', …(12) ] to deeply equal ArrayContaining [\"wood\", \"soil\", \"mud\"]\n    at /workspace/slow-life-farm/tests/unit/surroundings.test.ts:83:20\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+    ]
+  },
+  {
+    "run": "run-I2qe5J",
+    "file": "/workspace/slow-life-farm/tests/unit/surroundings.test.ts",
+    "test": "PB-06 W04 handles every PA-01 step even across five ticks, wall, jump and rest",
+    "error": [
+      "AssertionError: expected [ 'wood', 'wood', 'stone', …(12) ] to deeply equal ArrayContaining [\"wood\", \"soil\", \"mud\"]\n    at /workspace/slow-life-farm/tests/unit/surroundings.test.ts:83:20\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+    ]
+  },
+  {
+    "run": "run-o9Z3Wl",
+    "file": "/workspace/slow-life-farm/tests/unit/camera.test.ts",
+    "test": "P01–04 bounds bob, inertia, sprint and landing while reduced motion follows only the body",
+    "error": [
+      "AssertionError: expected 0.05743340491864046 to be less than or equal to 0.009\n    at /workspace/slow-life-farm/tests/unit/camera.test.ts:65:16\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+    ]
+  }
+]

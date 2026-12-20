@@ -4,6 +4,9 @@ import { bodies, buildings, paddocks } from './layout'
 // Dimensions in metres above land.level. Also consumed by the scenery builder.
 export const gable = { slope: .52, eave: .66, overhang: .73 }
 export const awning = { x: 0, z: .08, width: 10.55, depth: 4.7, height: 3.49, pitch: -.09 }
+export const canopy = {
+  halfZ: awning.depth/2*Math.cos(awning.pitch), top: awning.height+.085, tilt: -Math.tan(awning.pitch),
+}
 export const barnRoof = (duck: boolean) => ({
   z: duck ? 12.6 : 33, h: duck ? 2.38 : 3.15, pitch: .232,
 })
@@ -25,8 +28,7 @@ const roofs: Roof[] = buildings.map(b => ({
 }))
 roofs.push({
   id: 'porch', x: awning.x, z: awning.z, halfX: awning.width/2,
-  halfZ: awning.depth/2 * Math.cos(awning.pitch), top: awning.height + .085,
-  slope: 0, tilt: -Math.tan(awning.pitch),
+  ...canopy, slope: 0,
 }, {
   id: 'stall', x: stall.x, z: stall.z, halfX: 1.76, halfZ: 1.15, top: stall.h + .05,
   slope: 0, tilt: Math.tan(.13),

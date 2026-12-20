@@ -73,6 +73,8 @@ Giới hạn mềm **hai vòng sửa và kiểm lại cho cùng vấn đề nh�
 
 ## Chi phí nhà và mở phiên · D118–D120
 
+[Đối chiếu 09.8B](evidence/09.8B/README.md) · Bến Medium 210 → 208 draw, cận hiên 102 → 101 draw. Tăng 29.740 byte buffer mỗi góc, texture giữ nguyên. P2 porch theo [D122](DECISIONS.md#d122). Giữ trần từng preset và tính cả pass phụ.
+
 [Đối chiếu D120](evidence/09.8A/refinement/README.md) · Phòng Medium tại tick 185 giảm 9.301.845 → 6.848.481 byte buffer, 143 → 141 draw, tăng 1.676 tam giác. Low 109 draw và High 178 ở hai khung khác giờ. Giữ tất cả trần. [Phase 11](../phases/11-qa.md#va08a) tiếp nhận đo P2 cabin đúng cặp bản và máy. Không suy ra hiệu năng GPU từ các ảnh SwiftShader.
 
 [Chi phí 09.8A](evidence/09.8A/README.md) · Ảnh phòng Medium 131 → 143 draw, giường 127 → 144, V6 72 → 77, bến nhìn vào 125 → 124. Hai texture mip thêm 436.904 byte. Low phòng 111 draw tại 17:49. Chưa có đỉnh tuyến hay bằng chứng P2 trên GPU thật.

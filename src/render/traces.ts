@@ -2,9 +2,10 @@ import {
   BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, Group, InstancedMesh,
   LineSegments, MeshBasicMaterial, Object3D, PlaneGeometry, ShaderMaterial, SphereGeometry,
 } from 'three'
+import { awning, canopy } from '../world/shelter'
 import { ambient } from './ambient'
 import type { Graphics } from './graphics'
-import { groundAt, pond } from '../world/ground'
+import { groundAt, landing, pond, rainImpactHeight } from '../world/ground'
 import { bank, generator, type Point } from '../world/layout'
 import { limits, type Surroundings } from '../world/surroundings'
 
@@ -50,6 +51,13 @@ function decals(size: number) {
   mesh.setColorAt(0,new Color())
   mesh.frustumCulled = false
   return mesh
+}
+
+// A slanting drop can exit the footprint below the drip edge after it
+// would already have hit the canopy. Back-project to the upper skin.
+function hitCanopy(x:number,y:number,z:number,sx:number,sz:number) {
+  const dy=(canopy.top+(z-awning.z)*canopy.tilt-y)/(1+sz*canopy.tilt)
+  return dy>0 && Math.abs(x-sx*dy-awning.x)<=awning.width/2 && Math.abs(z-sz*dy-awning.z)<=canopy.halfZ
 }
 
 export function traces(air: Surroundings, level: Graphics['level'] = air.budget===limits.low ? 'low' : 'medium') {
@@ -110,40 +118,44 @@ export function traces(air: Surroundings, level: Graphics['level'] = air.budget=
       const z = dz + span*Math.round((p.z-dz)/span)
       const y = 6.4 - (seed.phase + air.time*speed)%8
       const sx = lean*sky.value.windX/speed, sz = lean*sky.value.windZ/speed
-      // The same slot becomes a short ballistic spray on exposed hard ground.
-      // Rewind the drift to impact, including the entire arc in the roof test.
-      if (y <= 0) {
+      if (hitCanopy(x,y,z,sx,sz)) continue
+      const length = (steady ? .009 : .022)*speed*(.55+seed.size)
+      const h = y<2*landing.rise+length ? rainImpactHeight(x+sx*y,z+sz*y,sx,sz) : 0
+      // A slot changes from a clipped streak to a short ballistic arc.
+      // Rewind along the same line, including the horizontal displacement.
+      if (y <= h) {
         if (steady || seed.size < .32) continue
-        const age = -y/speed
+        const age = (h-y)/speed
         if (age > .16) continue
-        const u = x+sx*y, v = z+sz*y
+        const u = x+sx*(y-h), v = z+sz*(y-h)
         if (air.shelter.height(u,v,.12)) continue
         const floor = groundAt(u,v)
+        if (Math.abs(floor.height-h)>.00001) continue // vertical riser
         if (floor.support !== 'dock' && (bank(u,v)<.6 || floor.material==='grass' || floor.support==='garden')) continue
-        const lift = .025 + age*(.81-4.905*age)
-        const side = seed.x-.5
+        const side = seed.x-.5, end = u+(age+.04)*side
+        if (rainImpactHeight(end,v+.009,0,0)!==h || rainImpactHeight(u+age*side,v,0,0)!==h) continue
+        const lift = h+.004+age*(.81-4.905*age)
         points.setXYZ(count,u+age*side,lift,v)
         alpha.setX(count++,opacity)
-        points.setXYZ(count,u+(age+.04)*side,lift+.024-age*.2,v+.009)
+        points.setXYZ(count,end,Math.max(h+.004,lift+.024-age*.2),v+.009)
         alpha.setX(count++,opacity*.42)
         continue
       }
-      const length = (steady ? .009 : .022)*speed*(.55+seed.size)
       const pad = length*Math.max(Math.abs(sx),Math.abs(sz)) + .0001
       const roof = air.shelter.height(x,z,pad)
       if (y <= roof) continue
-      const fall = Math.min(length,y-roof)
-      points.setXYZ(count,x-sx*fall,y,z-sz*fall)
+      const fall = Math.min(length,y-Math.max(h,roof))
+      points.setXYZ(count,x,y,z)
       alpha.setX(count++,opacity*.13)
-      points.setXYZ(count,x,y-fall,z)
+      points.setXYZ(count,x+sx*fall,y-fall,z+sz*fall)
       alpha.setX(count++,opacity)
     }
     lines.setDrawRange(0,count)
     points.needsUpdate = alpha.needsUpdate = true
   }
-  function update(p: Point, steady: boolean) {
+  function update(p: Point, steady: boolean, smoke = 0) {
     shower(p,steady)
-    motes.update(p,steady)
+    motes.update(p,steady,smoke)
     marks.count = drops.count = 0
     for (const m of air.prints) {
       const t = m.age/limits.printLife

@@ -1,5 +1,13 @@
 # Asset manifest
 
+## 09.8B · Refinement
+
+[Đối chiếu](evidence/09.8B/refinement/review.html) · [Chi phí](evidence/09.8B/refinement/README.md) · [Hash](evidence/09.8B/refinement/SHA256SUMS). Đầu kèo, nẹp gỗ, phiến đá, vân dệt và lớp rêu do dự án dựng bằng Three.js và GLSL. Dùng lại vật liệu hiện có, kênh G của mặt đất cho bóng sát chân và màu đỉnh trên hình học đá dùng chung. Dữ liệu 14 hàng đá dùng chung giữa CPU và shader, 14 vec4 khi nạp vật liệu. Không thêm file asset tải lúc chơi, đèn động, pass, texture hay bộ giải mã. Ảnh WebP trích từ production, chỉ dùng trong hồ sơ. Giữ quyền sử dụng theo source và từng tài nguyên gốc.
+
+## 09.8B · Ngoại thất
+
+[Khung ngoài](../src/render/shell.ts), [hiên và ống khói](../src/render/structures.ts), [đá lát](../src/render/terrain.ts) và [khói](../src/render/ambient.ts) do dự án dựng bằng Three.js và GLSL, cùng quyền với source. Dùng lại highlandPine, hình học đá, chậu, cẩm tú cầu, vật liệu và âm có sẵn. Không nhập ảnh concept vào game, không thêm texture, decoder, bản đồ bóng hoặc gương. Hoa gần dùng LOD sẵn có. Khói mượn tối đa 5/9/9 ô hạt, cắt từ 32 m. [Bằng chứng production](evidence/09.8B/review.html) nằm ngoài dist. [Chi phí](evidence/09.8B/README.md).
+
 ## 09.8A · Nội thất
 
 Hình học, UV, vải, hoa văn và chuyển động mới do dự án tự dựng bằng TypeScript/Three.js, dùng cùng quyền phân phối với source. Dùng lại thớ thông highlandPine, hệ tay, âm và hoa trong dự án. Không nhập tài nguyên bên ngoài. [Mặt bằng](../src/world/cabin.ts) dùng mét, sàn Y=0, bản lề bên phải, +Z hướng đầu giường. Không lấy pixel concept vào runtime.

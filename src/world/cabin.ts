@@ -4,7 +4,7 @@ export const entry = { x: 2.18, z: 2.15, width: 2, leaf: 1.84, grip: -.68 }
 export const picture = { left: -3.58, right: .82, sill: .56, head: 3.06, z: 2, bars: [-2.89, -1.63, .52], rail: 2.71 }
 export const sash = { x: -2.6, z: 9.77, travel: 1.64 }
 export const dresser = { x: .12, z: 9.5 }
-export const chimney = { x: 4.36, z: 4.04 }
+export const chimney = { x: 4.36, z: 4.04, outlet: 6.74 }
 export const diningChairs = [
   {id:'spindle-front', z:5.105}, {id:'spindle', z:5.84}, {id:'spindle-back', z:6.575},
 ]

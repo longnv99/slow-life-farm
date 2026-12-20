@@ -538,3 +538,25 @@ Chủ dự án giao đối chứng ba ca đổi trạng thái và xử lý rủi
 **Quyết định của chủ dự án** · Chuyển kiểm GPU thật, Iris Xe, Android/iOS thật và P2 phần cứng còn thiếu của 09.8A sang [Phase 11](../phases/11-qa.md#va08a). Giữ danh sách test, trạng thái và bằng chứng [cabin098a](evidence/09.8A/TESTS.md) và [cabinrefine](evidence/09.8A/refinement/TESTS.md) ở từng build. Không gộp queue khác hash, không đổi ngưỡng hoặc kéo dài PASS. Giữ lịch D117 riêng. Mọi FAIL vẫn cần phân loại. Lỗi chức năng xác nhận thuộc phạm vi hiện tại phải sửa tại đây, nhất là nguy cơ mất save hoặc nhân thưởng.
 
 **Development Acceptance** · Giao kết quả trong giới hạn Cloud. Chủ dự án giữ quyền duyệt mỹ thuật cuối. Dừng ở 09.8A. Chưa cấp quyền triển khai B, C hoặc 11. **Release Acceptance** · VA-08A PARTIAL, vẫn cần hồi quy, phê duyệt hình và bằng chứng máy thật theo AC.
+
+<a id="d121"></a>
+
+## D121 · 20/12/2026 · Phê duyệt Refinement và giao ngoại thất
+
+Chủ dự án duyệt mỹ thuật [09.8A Refinement](evidence/09.8A/refinement/review.html) sau khi [PR #12](https://github.com/longnv99/slow-life-farm/pull/12) vào main tại `c17eec9`. VA-08 và VA-08A vẫn PARTIAL. Giữ [D120](#d120), toàn bộ FAIL và nghĩa vụ của từng build.
+
+**Development Acceptance** · Theo D85, chủ dự án giao riêng [09.8B](../phases/09.8B-exterior.md). Dùng lại [neo D120](evidence/09.8A/refinement/LAYOUT.md), giữ v6, giờ nông trại, P07, H01–H16 và bến. Bản [ngoại thất](evidence/09.8B/review.html) chờ chủ dự án duyệt. Được commit, push nhánh và mở PR vào main. Dừng trước 09.8C, Mouse Look và Phase 10. Không tự merge hay deploy.
+
+<a id="d122"></a>
+
+## D122 · 20/12/2026 · Lịch thiết bị của 09.8B
+
+**Release Acceptance** · VA-08B PARTIAL. Chủ dự án chuyển phần cần GPU thật, Iris Xe, Android/iOS thật và P2 phần cứng chưa đo sang [Phase 11](../phases/11-qa.md#va08b). [Hồ sơ B](evidence/09.8B/README.md) giữ base, queue và kết quả tách D117/D120. Không đổi ngưỡng, ngân sách, trạng thái FAIL hoặc thời hạn PASS. Không dùng tốc độ SwiftShader để duyệt phần cứng. Mọi lỗi chức năng đã xác nhận phải xử lý tại phase gây lỗi. Chặn ngay luồng có nguy cơ mất dữ liệu hoặc nhân thưởng.
+
+<a id="d123"></a>
+
+## D123 · 20/12/2026 · Tinh chỉnh ngoại thất trên PR #13
+
+**Development Acceptance** · Theo giao việc của chủ dự án, tiếp tục đúng [PR #13](https://github.com/longnv99/slow-life-farm/pull/13) từ `72a8f0b`. [So ảnh](evidence/09.8B/refinement/review.html) dùng mốc B gốc. Giữ nội thất và mắt H06 theo D120. Cạnh đá nhìn thấy và tiếng chân dùng chung dữ liệu. Thời điểm, vị trí mưa và nước bắn theo giao điểm đầu tiên với mặt đỡ. Giữ cấu hình và lịch kiểm [D122](#d122). Chủ dự án duyệt mỹ thuật cuối. Dừng trước C, không mở H17, Mouse Look hay Phase 10.
+
+**Release Acceptance** · VA-08, VA-08A và VA-08B vẫn PARTIAL. [Hồ sơ Refinement](evidence/09.8B/refinement/README.md) tách kết quả, lỗi và hàng đợi theo build. Giữ các lỗi, ngưỡng và bằng chứng gốc. Chưa đủ kết quả GPU thật, P2, thao tác trên Android/iOS và kiểm tay hai chiều.

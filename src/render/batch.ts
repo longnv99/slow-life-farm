@@ -1,15 +1,16 @@
+import { awning, canopy } from '../world/shelter'
 import { chimney, entry, mattress, picture, sash } from '../world/cabin'
 import grain from './highlandPine.webp'
 import { timberSection } from './timber'
 import { hydrangeaGeometry, daisyGeometry } from './flowers'
 import {
   BoxGeometry,
+  BufferAttribute,
   CanvasTexture,
   TextureLoader,
   Color,
   CylinderGeometry,
   DodecahedronGeometry,
-  DoubleSide,
   Group,
   InstancedMesh,
   InstancedBufferAttribute,
@@ -200,7 +201,12 @@ export class Batch {
       shader.fragmentShader = 'uniform vec3 dayRay; uniform vec4 conditions; uniform vec4 room; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
         shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           roughnessFactor += (.63 - sampledDiffuseColor.g)*.19;
-          float film = damp*exposed*(.73+.27*(1.-sampledDiffuseColor.g));
+          float weather = exposed;
+          // One tread straddles the drip line. Use the same footprint as rain
+          // and audio instead of the plank's centre sample.
+          if (abs(timber.x)<1.6 && timber.z< -2. && timber.z> -3. && timber.y<.17)
+            weather = 1.-smoothstep(-.01,.01,timber.z+${canopy.halfZ-awning.z});
+          float film = damp*weather*(.73+.27*(1.-sampledDiffuseColor.g));
           roughnessFactor = max(.37,roughnessFactor-film*.35);
           diffuseColor.rgb *= 1.-film*vec3(.32,.34,.31);
           // The plank floor hides the terrain. Reuse its baked green channel
@@ -210,6 +216,39 @@ export class Batch {
             float shade = .33*walker.w*(1.-smoothstep(.0,.32,dot(offset,offset)));
             float contact = texture2D(contactMap,.5+timber.xz*vec2(1.,-1.)/${fieldSpan}.).g;
             diffuseColor.rgb *= (1.-shade)*(.24+.76*contact);
+          }
+          if (timber.z<1.994 && timber.z> -3. && abs(timber.x)<5.25) {
+            // Raised threads in the coir runner. Fade the weave at distance.
+            vec2 mat = abs(timber.xz-vec2(${entry.x},1.314));
+            if (timber.y>.005 && timber.y<.019 && mat.x<.796 && mat.y<.39) {
+              float edge = min(.796-mat.x,.39-mat.y);
+              float border = step(.038,edge)*step(edge,.083)+step(.099,edge)*step(edge,.113);
+              float weave = sin(mat.y*295.)*cos(mat.x*204.)*(1.-smoothstep(.9,3.,length(vViewPosition)));
+              float braid = step(.35,cos(mat.x*29.+mat.y*32.)*cos(mat.x*29.-mat.y*32.));
+              diffuseColor.rgb = mix(vec3(.42,.231,.097),vec3(.115,.104,.045),max(border,.35*braid))
+                *(.69+.53*sampledDiffuseColor.g+.16*weave);
+            }
+            float grain = clamp(sampledDiffuseColor.g-.61,-.37,.24);
+            diffuseColor.rgb *= 1.+grain*.71;
+            vec2 post = vec2(min(abs(abs(timber.x)-2.1),abs(abs(timber.x)-4.8)),timber.z+1.45);
+            vec2 planter = vec2(abs(timber.x)-3.61,timber.z+1.14);
+            float foot = min(dot(post,post),dot(planter,planter));
+            diffuseColor.rgb *= .58+.42*smoothstep(.01,.21,foot+timber.y*timber.y);
+            // Two broad pools of indirect light from the real room. Distance
+            // falloff keeps the apron legible without another light or pass.
+            vec2 windowGap = vec2(max(0.,abs(timber.x-(${(picture.left+picture.right)/2}))-1.68),1.94-timber.z);
+            vec2 doorGap = vec2(timber.x-${entry.x},1.84-timber.z);
+            float spill = (room.x+.24*room.y)/(1.+1.32*dot(windowGap,windowGap))
+              + room.x*(.56+.37*openingsLight.x)/(1.+dot(doorGap,doorGap));
+            float envelope = 1.-smoothstep(2.82,3.61,timber.y);
+            totalEmissiveRadiance += vec3(1.,.54,.23)*diffuseColor.rgb*spill*envelope*(.83-.54*room.z);
+
+            vec3 offset = abs(timber-vec3(3.58,2.57,1.51));
+            float bulb = float(all(lessThan(offset,vec3(.12,.16,.12))));
+            float halo = 1./(1.+dot(offset,offset)*5.);
+            totalEmissiveRadiance += vec3(1.,.46,.12)*room.x*(bulb*3.3+diffuseColor.rgb*halo*1.78);
+            float corner = smoothstep(.0,.38,abs(timber.z-1.918));
+            diffuseColor.rgb *= .69+.31*max(corner,smoothstep(0.,.45,timber.y));
           }
           // Diffuse interreflection in the two enclosed timber rooms only.
           // Gate at the wall midplanes, including the front and back gables.
@@ -295,14 +334,16 @@ export class Batch {
         float skyBand = smoothstep(.05,.52,normal.y) * (.45 + .55*edge);
         outgoingLight += vec3(.036,.077,.085)*skyBand;
         diffuseColor.a += edge*.31 + skyBand*.038;
-        if (abs(pane.z-${picture.z}.)<.01 && pane.x>${picture.left} && pane.x<${picture.right})
-          diffuseColor.a *= .27+.47*edge;
+        if (abs(pane.z-${picture.z}.)<.01 && pane.x>${picture.left} && pane.x<${picture.right}) {
+          diffuseColor.a = .032+.34*edge;
+          outgoingLight = mix(outgoingLight,vec3(.52,.69,.81)*lightState.x,.42*edge);
+        }
         // Only the outside skin of each pane. World coordinates keep the
         // menisci attached as the camera passes through the doorway.
         bool roof = paneNormal.y > .8;
         vec2 grid = (roof ? pane.xz : vec2(pane.x+pane.z,pane.y*.81))*12.;
         float aa = min(.14,length(fwidth(grid))*.39);
-        if (damp > .001 && (roof || dot(paneNormal.xz,pane.xz-14.) > 3.8)) {
+        if (damp > .001 && (roof || (pane.x>8. && dot(paneNormal.xz,pane.xz-14.) > 3.8))) {
           vec3 h = fract(floor(grid).xyx*vec3(.1031,.103,.0973));
           h += dot(h,h.yzx+33.33);
           vec2 seed = fract((h.xx+h.yz)*h.zy);
@@ -321,13 +362,19 @@ export class Batch {
       )
     }
     const finishGround: Material['onBeforeCompile'] = shader => {
+      shader.uniforms.room = light?.room ?? { value:[0,0,0,0] }
       shader.uniforms.film = wetness ?? {value:0}
-      shader.vertexShader = 'attribute float exposure; varying float exposed;\n'+shader.vertexShader.replace(
-        '#include <begin_vertex>','#include <begin_vertex>\nexposed = exposure;')
-      shader.fragmentShader = 'varying float exposed; uniform float film;\n'+shader.fragmentShader.replace(
+      shader.vertexShader = 'attribute float exposure; varying vec3 rockPoint; varying float exposed;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>','#include <begin_vertex>\nexposed = exposure; rockPoint = (instanceMatrix*vec4(position,1.)).xyz;')
+      shader.fragmentShader = 'uniform vec4 room; varying vec3 rockPoint; varying float exposed; uniform float film;\n'+shader.fragmentShader.replace(
         '#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
         diffuseColor.rgb *= 1.-.32*film*exposed;
-        roughnessFactor -= .38*film*exposed;`)
+        roughnessFactor -= .38*film*exposed;
+        if (abs(rockPoint.z+1.45)<.23 && rockPoint.y<.38) {
+          float foot = smoothstep(.01,.29,rockPoint.y);
+          diffuseColor.rgb *= .61+.39*foot;
+          totalEmissiveRadiance += vec3(.12,.054,.021)*room.x*diffuseColor.rgb;
+        }`)
     }
     const wood = () => {
       if (!timber) {
@@ -346,7 +393,7 @@ export class Batch {
       },
       pane: () => {
         const glass = new MeshStandardMaterial({
-          transparent: true, opacity: .105, roughness: .23, depthWrite: false, side: DoubleSide,
+          transparent: true, opacity: .198, roughness: .23, depthWrite: false,
         })
         glass.onBeforeCompile = finishGlass
         return [new BoxGeometry(), glass]
@@ -358,9 +405,17 @@ export class Batch {
         return [new BoxGeometry(), soil]
       },
       rock: () => {
-        const stone = new MeshStandardMaterial({ roughness: .87 })
+        const stone = new MeshStandardMaterial({ roughness: .87, vertexColors:true })
         stone.onBeforeCompile = finishGround
-        return [new DodecahedronGeometry(.56), stone]
+        const block = new DodecahedronGeometry(.56)
+        const points = block.getAttribute('position')
+        const colors = new Float32Array(points.count*3)
+        for(let i=0;i<points.count;i++) {
+          const t=.84+points.getY(i)*.56
+          colors.fill(t,i*3,i*3+3)
+        }
+        block.setAttribute('color',new BufferAttribute(colors,3))
+        return [block, stone]
       },
       pool: () => [
         new CylinderGeometry(.5, .5, 1, 56),

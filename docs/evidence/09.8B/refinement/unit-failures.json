@@ -1,0 +1,34 @@
+[
+  {
+    "run": "run-UhOu38",
+    "file": "/workspace/slow-life-farm/tests/unit/surroundings.test.ts",
+    "test": "VA-08B wind-driven rain stops on both treads before the spray",
+    "error": [
+      "AssertionError: expected Set{} to deeply equal Set{ 0.075, 0.15 }\n    at /workspace/slow-life-farm/tests/unit/surroundings.test.ts:327:16\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+    ]
+  },
+  {
+    "run": "run-wdCqIB",
+    "file": "/workspace/slow-life-farm/tests/unit/surroundings.test.ts",
+    "test": "VA-08B wind-driven rain stops on both treads before the spray",
+    "error": [
+      "Error: Rain at (-0.6403980851173401, 0.04044489189982414, -2.2899529933929443) below 0.15\n    at /workspace/slow-life-farm/tests/unit/surroundings.test.ts:324:29\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+    ]
+  },
+  {
+    "run": "run-4bZM6b",
+    "file": "/workspace/slow-life-farm/tests/unit/surroundings.test.ts",
+    "test": "VA-08B wind-driven rain stops on both treads before the spray",
+    "error": [
+      "AssertionError: expected Set{ 0.075 } to deeply equal Set{ 0.075, 0.15 }\n    at /workspace/slow-life-farm/tests/unit/surroundings.test.ts:328:16\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+    ]
+  },
+  {
+    "run": "run-4bZM6b",
+    "file": "/workspace/slow-life-farm/tests/unit/surroundings.test.ts",
+    "test": "VA-08B intersects the first support, even across a riser or incline in wind",
+    "error": [
+      "AssertionError: expected 0.15 to be close to 0.11666666666666667, received difference is 0.033333333333333326, but expected 5e-7\n    at /workspace/slow-life-farm/tests/unit/surroundings.test.ts:338:42\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 import { Color, DynamicDrawUsage, InstancedMesh, Matrix4, PlaneGeometry, ShaderMaterial } from 'three'
+import { chimney } from '../world/cabin'
 import { bank, bodies, generator, type Point } from '../world/layout'
 import type { Surroundings } from '../world/surroundings'
 import type { Graphics } from './graphics'
@@ -64,7 +65,7 @@ export function ambient(air: Surroundings, level: Graphics['level']) {
     mesh.setMatrixAt(mesh.count,matrix)
     mesh.instanceColor!.setXYZ(mesh.count++,r,g,b)
   }
-  function update(p: Point,steady: boolean) {
+  function update(p: Point,steady: boolean, heat = 0) {
     mesh.visible = false
     mesh.count = 0
     if (steady) return
@@ -72,6 +73,25 @@ export function ambient(air: Surroundings, level: Graphics['level']) {
     const dry = 1-air.rain
     const sun = day*(1-cloud)*(1-mist)*dry
     const t = air.time
+    // Borrow soft quads from the existing pool. Zero heat releases all
+    // slots immediately. The mirror already excludes transient effects.
+    const range = Math.hypot(p.x-chimney.x,p.z-chimney.z)
+    if (heat>0 && range<32) {
+      const n = level==='low' ? 5 : 9
+      const strength = heat*Math.min(1,(32-range)/7)
+      const grey = .23+.51*day
+      for (let i=0;i<n;i++) {
+        const age = (t*.29+i/n)%1
+        const drift = age*age*1.08
+        const x = chimney.x+windX*drift+.21*age*Math.sin(t*2+i)
+        const z = chimney.z+windZ*drift+.16*age*Math.cos(t+i)
+        const w = .28+age*.96
+        const opacity = strength*(1-age)**2*Math.min(1,age*17)*.47
+        matrix.set(w,0,0,x,0,w*1.36,0,chimney.outlet+age*2.45,0,0,opacity,z,0,0,0,1)
+        mesh.setMatrixAt(mesh.count,matrix)
+        mesh.instanceColor!.setXYZ(mesh.count++,grey,grey*.97,grey*.91)
+      }
+    }
     const cx = Math.floor(p.x/4), cz = Math.floor(p.z/4)
     if (cx!==cellX || cz!==cellZ) {
       nearby.length = 0
@@ -80,7 +100,7 @@ export function ambient(air: Surroundings, level: Graphics['level']) {
       for (const tree of trees)
         if (Math.abs(tree.x-cx*4-2)<16 && Math.abs(tree.z-cz*4-2)<16) nearby.push(tree)
     }
-    const litter = size/4
+    const litter = Math.min(size,mesh.count+size/4)
     for (let i=0; i<nearby.length && mesh.count<litter; i++) {
       const tree = nearby[i]!
       const seed = tree.x*3.43+tree.z*5.71
