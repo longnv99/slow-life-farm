@@ -23,7 +23,7 @@ const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
 test('VA-00A covers the renderer, LOD, animal shadows and shared resources', () => {
-  for (const file of ['Lake.tsx','graphics.ts','animalBatch.ts','garden.ts','chickens.ts','livestock.ts','breeze.ts','batch.ts','lighting.ts','terrain.ts','flowers.ts']) {
+  for (const file of ['Lake.tsx','graphics.ts','animalBatch.ts','garden.ts','chickens.ts','livestock.ts','breeze.ts','batch.ts','lighting.ts','Deck.tsx','fixtures.ts','hearth.ts','terrainDetail.ts','terrain.ts','flowers.ts']) {
     const p = plan(['src/render/'+file], { task: 'sub-phase' })
     assert.equal(p.tier, 'T2')
     checkUnits(p, [...core, 'graphics'])
@@ -441,6 +441,14 @@ test('tool leaf, shared grip, view and directly modified specs have distinct pat
   assert.deepEqual(landscape.browser,[
     'tests/browser/loading.spec.ts','tests/browser/scene.spec.ts','tests/browser/surroundings.spec.ts',
   ])
+})
+
+test('VA-07 checks celestial occlusion and ridge disposal on landscape changes', () => {
+  for (const file of ['sky','shore','lighting','water']) {
+    const result = plan(['src/render/'+file+'.ts'],{task:'sub-phase'})
+    checkUnits(result,['graphics','surroundings'])
+    includes(result,'scene')
+  }
 })
 
 test('08C keeps W05–08 W11 across weather, lamp, roof, material and shader changes', () => {

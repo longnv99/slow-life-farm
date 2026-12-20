@@ -146,14 +146,28 @@ export function paintVerge(canvas: HTMLCanvasElement, rocks: Rock[], roots: numb
 
   // G: contact light, independent of the sun shadow and movable objects.
   ctx.globalCompositeOperation = 'multiply'
-  for (const { kind, x, z, w, d, base } of bodies) {
+  for (const { id, kind, x, z, w, d, base } of bodies) {
     if (kind === 'stone' || kind === 'rope' || base) continue
     if (kind === 'pine') {
-      patch(x,z,w*2.8,'#ff00ff')
+      patch(x,z,w*3.6,'#ff00ff')
+      patch(x,z,w*1.18,'#ff00ff')
       continue
     }
+    // Match the foot positions of the boards in structures.ts, even on the rug.
+    if (kind === 'table' || kind === 'counter' || kind === 'bench' || kind === 'stall') {
+      const dx = w/2 - (id === 'cabinet' ? .064 : .1)
+      const dz = d/2 - .1
+      for (const side of [-1,1]) for (const end of [-1,1])
+        patch(x+side*dx,z+end*dz,.273,'#ff00ff')
+    }
+    // Two scales: tight at the foot, broad and faint under the eave.
+    if (kind === 'wall' || kind === 'post' || kind === 'lamp') {
+      patch(x,z,.56,'#ff00ff')
+      ctx.fillStyle = '#ff00ff20'
+      ctx.fillRect(x-w/2-.42,z-d/2-.42,w+.84,d+.84)
+    }
     for (let i = 1; i <= 4; i++) {
-      const pad = i * .066
+      const pad = i * i * .023
       ctx.fillStyle = '#ff00ff2e'
       ctx.fillRect(x-w/2-pad,z-d/2-pad,w+2*pad,d+2*pad)
     }

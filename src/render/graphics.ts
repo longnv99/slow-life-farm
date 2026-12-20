@@ -46,6 +46,7 @@ export class Reflection {
   private readonly clipForeground: boolean
   private readonly low: boolean
   private distant = false
+  private readonly visibility: boolean[] = []
   readonly worldToMirror = new Matrix4()
   readonly camera = new PerspectiveCamera()
   readonly target: WebGLRenderTarget
@@ -100,10 +101,13 @@ export class Reflection {
       }
     }
     const original = gl.getRenderTarget()
-    const visible = exclude.map(object => object.visible)
+    const visible = this.visibility
     this.dirty = true
     try {
-      for (const object of exclude) object.visible = false
+      for (let i = 0; i < exclude.length; i++) {
+        visible[i] = exclude[i]!.visible
+        exclude[i]!.visible = false
+      }
       gl.setRenderTarget(this.target)
       warm?.()
       gl.render(scene, mirror)
@@ -111,7 +115,7 @@ export class Reflection {
       this.worldToMirror.multiplyMatrices(mirror.projectionMatrix, mirror.matrixWorldInverse)
       this.dirty = false
     } finally {
-      exclude.forEach((object, i) => { object.visible = visible[i]! })
+      for (let i = 0; i < exclude.length; i++) exclude[i]!.visible = visible[i]!
       gl.setRenderTarget(original)
     }
   }

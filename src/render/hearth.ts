@@ -58,14 +58,15 @@ export function fireplace(parent: Group) {
   glow.position.set(0,.66,.46)
   glow.scale.set(.54,.41,.16)
   // Keep a single fixed light count across toggles to avoid recompiling the scene.
-  const light = new PointLight('#ff9a41',0,3.9,2)
-  light.position.set(0,.97,.82)
+  // Stop before the nearest outside wall. Timber carries the softer bounce.
+  const light = new PointLight('#ff994f',0,1.52,2)
+  light.position.set(0,.86,.93)
   stove.add(light,glow)
   return (f: Fixtures, steady: boolean) => {
     const t = f.clock, heat = f.warmth
     lever.rotation.z = heat*1.48-.74
     const flicker = steady ? 0 : .08*Math.sin(13*t)+.06*Math.sin(19.1*t)+.04*Math.sin(7*t)
-    light.intensity = 5.4*heat*(1+flicker)
+    light.intensity = 4.3*heat*(1+flicker)
     glow.visible = heat > .01
     glow.material.opacity = heat*(.12+flicker*.24)
     flames.forEach((node,i) => {

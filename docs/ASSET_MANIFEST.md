@@ -1,5 +1,15 @@
 # Asset manifest
 
+## 09.7A · 20/12/2026 · Trời, núi và ánh đèn
+
+Mây, sao, trăng, ánh hắt, sương và màu mặt nước là mã GLSL do dự án tự tạo. Đường núi sinh từ hàm tuần hoàn, rừng dùng lại CanvasTexture thông xa, AO dùng map đất hiện có. Không thêm texture vào game, dependency, tệp bên ngoài hoặc đổi giấy phép, model và collision.
+
+[Ảnh nghiệm thu](evidence/09.7A/review.html) do dự án chụp từ build `89d5dff`, WebP 1366×768 ngoài dist. Dùng lại năm ảnh trước của 09.7. Giữ nguyên hồ sơ và giấy phép cũ. Chờ chủ dự án duyệt.
+
+## 09.7 · 20/12/2026 · Ánh sáng
+
+GLSL trời, sương tán thông, tán sắc kính đèn và AO cục bộ do dự án tự viết. Tái dùng Three.js, texture sân, kênh G, UV, đèn, bóng và gương hiện có. Vòng đời View và disposeScene không đổi. Không có file tài sản game, giấy phép hoặc dependency mới. [Tám WebP](evidence/09.7/review.html) xuất từ Chromium trên hai build, nằm ngoài dist cùng [dữ liệu chẩn đoán](evidence/09.7/cost.json).
+
 ## 09.6A · 20/12/2026 · Bề mặt và tiếp xúc
 
 [Ô vân lông](../src/render/animalBatch.ts) sinh cục bộ từ seed 4711, R8 128 × 128 với mipmap, dùng lại trên cả đàn. Tiết diện, màu đỉnh, mào, râu, chỏm len và rig do dự án tạo bằng Three.js. Không thêm asset bên ngoài, thư viện, CDN hoặc file trong public. [Ảnh, clip và số đo](evidence/09.6A/README.md) do dự án dựng từ game, chỉ để review, ngoài dist.

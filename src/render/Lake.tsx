@@ -64,9 +64,10 @@ function build(profile: Graphics) {
   const flock = chickens(b, profile.level)
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
   const field = terrain(air, profile.terrain, pending, roots)
-  const world = b.finish(field.moisture)
+  const light = lighting()
+  const world = b.finish(field.moisture, field.contact, light)
   const foliage = breeze(world, low), effects = traces(air)
-  const shore = createShore(maps.pine)
+  const shore = createShore(maps.pine, light.highland, low)
   if (low) {
     for (const mesh of world.children) {
       if (['pine', 'log', 'plank', 'box', 'rock', 'bush'].includes(mesh.name)) mesh.layers.enable(landscapeLayer)
@@ -75,7 +76,7 @@ function build(profile: Graphics) {
     shore.traverse(mesh => mesh.layers.enable(landscapeLayer))
   }
   world.add(field.mesh, shore, effects.group)
-  return { world, wood: maps.wood, beds: garden(maps, profile.crops, foliage.uniforms), flock, air, field, foliage, effects, pending }
+  return { light, world, wood: maps.wood, beds: garden(maps, profile.crops, foliage.uniforms), flock, air, field, foliage, effects, pending }
 }
 
 // Only the completed screen pass counts. The mirror renders the same scene first.
@@ -106,10 +107,10 @@ function View(props: Props & { profile: Graphics }) {
   const requestDraw = useThree(state => state.invalidate)
   const { profile } = props
   const low = profile.level === 'low'
-  const { world, wood, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
-  const light = useMemo(lighting, [])
+  const { light, world, wood, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
   const water = useRef<Mesh>(null)
   const surface = useMemo(lakeSurface, [])
+  const skyFragment = useMemo(() => skyShader(profile.level), [profile.level])
   const waterFragment = useMemo(() => waterShader(profile.level), [profile.level])
   useEffect(() => () => surface.dispose(), [surface])
   const highlight = useMemo(focusMark, [])
@@ -131,6 +132,7 @@ function View(props: Props & { profile: Graphics }) {
   const shadowReady = useRef(false)
   const primer = useRef<ReturnType<typeof primeSkin>>(undefined)
   const reflection = useMemo(() => new Reflection(profile), [profile])
+  const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group], [rig, highlight, effects])
   const sceneRoot = useThree(state => state.scene)
   const sky = useRef<Mesh>(null)
   useLayoutEffect(() => {
@@ -275,14 +277,15 @@ function View(props: Props & { profile: Graphics }) {
       warned.current = true
     }
     effects.update(pose.current,steady)
-    field.update()
+    field.update(pose.current)
     const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     session.fixtures.view(eye, steady)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
     const mealGrip = stove.update(paused ? undefined : session.serving, camera, steady, sound)
-    const grip = mealGrip ?? cabin.update(session.fixtures, camera, steady)
+    const teaGrip = cabin.update(session.fixtures, camera, steady)
+    const grip = mealGrip ?? teaGrip
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)
       if (camera.fov !== eye.fov || camera.near !== near) {
@@ -365,7 +368,7 @@ function View(props: Props & { profile: Graphics }) {
       return
     }
     gl.shadowMap.autoUpdate = false
-    const refresh = light.update(air, low, session.fixtures)
+    const refresh = light.update(air, low, session.fixtures, cabin.pendant.intensity/24)
     if (refresh.shadows || !shadowReady.current) {
       gl.shadowMap.needsUpdate = true
       shadowReady.current = true
@@ -373,7 +376,8 @@ function View(props: Props & { profile: Graphics }) {
     if (refresh.mirror || refresh.shadows) reflection.dirty = true
     const mirror = reflection.needsPass(camera, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
-    if (mirror) reflection.draw(gl, scene, camera, [water.current, rig.group, highlight.group, effects.group], warm ? () => {
+    if (mirror) excluded[3] = water.current
+    if (mirror) reflection.draw(gl, scene, camera, excluded, warm ? () => {
       if (sky.current) gl.compile(sky.current, reflection.camera, scene)
       gl.compile(world, reflection.camera, scene)
       gl.compile(flock.group, reflection.camera, scene)
@@ -389,9 +393,9 @@ function View(props: Props & { profile: Graphics }) {
   return (
     <>
       <primitive attach="fog" object={light.fog} />
-      <mesh ref={sky}>
+      <mesh ref={sky} renderOrder={100}>
         <sphereGeometry args={[300, 48, 32]} />
-        <shaderMaterial side={BackSide} vertexShader={vertexShader} fragmentShader={skyShader} uniforms={light.uniforms} />
+        <shaderMaterial side={BackSide} vertexShader={vertexShader} depthWrite={false} fragmentShader={skyFragment} uniforms={light.uniforms} />
       </mesh>
       <group position-y={land.level}>
         <primitive object={world} />
@@ -412,8 +416,9 @@ function View(props: Props & { profile: Graphics }) {
         shadow-mapSize-width={profile.shadow}
         shadow-mapSize-height={profile.shadow}
         castShadow
-        shadow-bias={-0.00032}
-        shadow-normalBias={0.035}
+        shadow-bias={-0.00016}
+        shadow-normalBias={low ? .039 : profile.level === 'high' ? .014 : .024}
+        shadow-radius={profile.shadow / 1024 + .45}
         shadow-camera-far={145}
         shadow-camera-left={-36}
         shadow-camera-right={36}

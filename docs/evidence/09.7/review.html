@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09.7 · Ánh sáng bên hồ</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw 4vw 8vw;max-width:1360px;background:#f6f2e9;color:#263d34;font:16px/1.55 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav,header{border-bottom:1px solid #c8ccbb;padding-bottom:1rem}nav{font-size:.87rem}nav strong,.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.eyebrow{color:#88582c}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:.4em 0}
+h1{font-size:clamp(2.2rem,5vw,4.8rem);max-width:15em}h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+h3{font-size:1.6rem}section,header{margin-top:2.5rem}a{color:inherit;text-underline-offset:.22em}
+p{max-width:74ch;margin:.6rem 0 1.2rem}figure{margin:0}img,video{display:block;width:100%;height:auto;border-radius:.55rem;aspect-ratio:16/9;background:#292d23;object-fit:contain}
+.pair{position:relative;--cut:48%}.pair img+img{position:absolute;top:0;clip-path:inset(0 0 0 var(--cut))}
+.pair:after{position:absolute;content:'';left:var(--cut);top:0;bottom:0;width:2px;background:#fffbed;pointer-events:none}
+input{display:block;width:100%;margin:1rem auto;accent-color:#366450;cursor:ew-resize}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45rem}
+figcaption,.note{font-size:.91rem;color:#4b6153}figcaption{margin-top:.6rem}button{font:inherit;font-size:.92rem;padding:.6rem 1.2rem;background:#304f40;color:#fff;border:0;border-radius:2rem;cursor:pointer}button:hover{background:#5c3925}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.row{gap:.5rem}body{font-size:15px}nav{gap:.45rem}button{padding:.5rem .82rem}}
+
+.pair img{user-select:none}.metrics{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:.55rem;border-bottom:1px solid #d2d2be;white-space:nowrap;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+nav{flex-wrap:wrap}button:focus-visible,a:focus-visible{outline:3px solid #cc681e;outline-offset:3px}
+</style>
+<nav><strong>Slow Life · Lakeside Farm Retreat</strong><a href="#dawn">Hiên</a><a href="#dusk">Bến</a><a href="#home">Nhà gỗ</a><a href="#hours">Trưa và đêm</a><a href="README.md">Chi phí</a></nav>
+<header><div class="eyebrow">09.7 &nbsp; / &nbsp; Đà Lạt · 15 tháng 6</div>
+<h1>Ánh sáng bên hồ</h1>
+<p>VA-07 PARTIAL · Chờ chủ dự án duyệt mỹ thuật. Kéo thanh về trái để xem bản mới. Mở liên kết dưới mỗi ảnh để soi kích thước gốc.</p></header>
+<main></main>
+<section id="hours"><div class="eyebrow">04 &nbsp; / &nbsp; Cùng góc hiên V1 · 09.7</div><h2>Từ nắng trưa đến đèn đêm</h2>
+<div class="grid">
+<figure><a href="day.webp"><img src="day.webp" alt="Lối xuống hồ lúc trưa"></a><figcaption>12:00 · Trời quang. Kiểm vùng nắng ở lối đi và bóng cây trên đất.</figcaption></figure>
+<figure><a href="night.webp"><img src="night.webp" alt="Đèn hiên và bến trong đêm"></a><figcaption>21:00 · Auto. Theo dõi biển Bến câu và ba vùng sáng dẫn xuống bến.</figcaption></figure>
+</div></section>
+<section><div class="eyebrow">05 &nbsp; / &nbsp; H04 · W08 · Mẫu chuyển giờ</div>
+<h2>Từ trưa sang đêm mưa</h2>
+<p>Người chơi tắt đèn hiên trước khi đổi giờ. Hai đèn ngoài đường sáng dần theo trời. Đèn hiên và đèn treo trong nhà chỉ sáng lại sau lệnh Auto.</p>
+<div class="metrics"><table>
+<thead><tr><th scope="col">Mốc</th><th scope="col">Nắng</th><th scope="col">Đèn hiên</th><th scope="col">Đèn bến</th><th scope="col">Đèn nhà</th></tr></thead>
+<tbody>
+<tr><td>Trưa · Off</td><td>3,13</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>3 giây</td><td>2,63</td><td>0</td><td>0,96</td><td>0</td></tr>
+<tr><td>7 giây</td><td>1,28</td><td>0</td><td>4,35</td><td>0</td></tr>
+<tr><td>11 giây</td><td>0,39</td><td>0</td><td>7,83</td><td>0</td></tr>
+<tr><td>14 giây</td><td>0,21</td><td>0</td><td>9,00</td><td>0</td></tr>
+<tr><td>Đêm · Auto</td><td>0,21</td><td>7</td><td>9</td><td>24</td></tr>
+</tbody></table></div>
+<p class="note">Cường độ từng nguồn trong Three.js, làm tròn đến hai chữ số. <a href="journey.json">Tuyến chẩn đoán</a> theo tick cố định. Không đo độ sáng màn hình hoặc độ trễ máy thật.</p></section>
+<footer>Chromium · 1366 × 768 · Medium · DPR 1 · SwiftShader · <a href="cost.json">Máy ảnh và bộ đếm</a> · <a href="TESTS.md">D108</a></footer>
+<script>
+for(const [id,title,context,note] of [
+ ['dawn','Sương sớm trên lối ra hồ','01 · V1 · 05:45 · Auto','Soi tán và gốc thông qua sương, khoảng trống giữa hai hàng hoa và độ rõ của biển.'],
+ ['dusk','Nắng cuối ngày ở bến','02 · V4 · 18:05 · Quang','Phao cách 20 m, cùng pha chờ. So vệt vàng trên hồ với dây, tay và hàng cây bờ bên kia.'],
+ ['home','Ánh đèn trên bàn bếp','03 · V6 · 21:00 · Đèn bật, lò sáng','So mặt gỗ, bóng chân bàn, chén trà và sắc tường cạnh cửa. Lò nằm ngoài khung hình.']
+]){
+ const section=document.createElement('section')
+ section.id=id
+ section.innerHTML='<div class="eyebrow">'+context+'</div><h2>'+title+'</h2><p>'+note+'</p>'+
+ '<div class="pair"><img src="'+id+'-before.webp" alt="'+title+' trước 09.7"><img src="'+id+'.webp" alt="'+title+' sau 09.7"></div>'+
+ '<input type="range" aria-label="Tỷ lệ ảnh trước tại '+title+'" value="48" min="0" max="100">'+
+ '<div class="row"><a href="'+id+'-before.webp">Trước · 32a36af</a><a href="'+id+'.webp">Sau · e254f04</a></div>'
+ section.querySelector('input').oninput=e=>section.querySelector('.pair').style.setProperty('--cut',e.target.value+'%')
+ document.querySelector('main').append(section)
+}
+</script></html>

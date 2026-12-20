@@ -12,6 +12,7 @@ import {
 } from 'three'
 import { generator, land, radius } from '../world/layout'
 
+import type { Pose } from '../world/navigation'
 import { paving } from '../world/ground'
 import type { Surroundings } from '../world/surroundings'
 import { addStones, fieldSpan, packGrain, paintVerge, stones } from './terrainDetail'
@@ -52,11 +53,14 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
   const material = new MeshStandardMaterial({ map, bumpMap: detail, bumpScale: 0.018 })
   const roofs = air.shelter.zones.map(r => new Vector4(r.x,r.z,r.halfX,r.halfZ))
   const moisture = { value: 0 }
-  function update() {
+  const contact = { map, feet: { value: new Vector4() } }
+  function update(pose: Pose) {
+    contact.feet.value.set(pose.x, pose.z, 1, 1-Math.min(1,Math.max(0,pose.lift-pose.surface.height)*2))
     moisture.value = air.wetness
     air.shelter.zones.forEach((r,i) => { roofs[i]!.z = air.shelter.active(i) ? r.halfX : -1 })
   }
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.walker = contact.feet
     shader.uniforms.slabs = { value: paving.map(p => new Vector4(p.x,p.z,p.w/2,p.d/2)) }
     shader.uniforms.roofs = { value: roofs }
     shader.uniforms.damp = moisture
@@ -70,6 +74,7 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
     shader.fragmentShader = `varying vec2 field;
       varying float groundUp;
       varying vec4 relief;
+      uniform vec4 walker;
       uniform float damp;
       uniform vec4 slabs[${paving.length}];
       uniform vec4 roofs[${roofs.length}];
@@ -132,8 +137,12 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
       float moss = smoothstep(.51,.72,grain.g+.26*(patchTone-.5))*(1.-smoothstep(.14,.76,relief.z));
       vec3 stone = mix(mineral*relief.y, turf*.66,moss)*(.33+.67*smoothstep(-.14,.53,relief.z));
       surface = mix(surface*mask.g,stone,rock);
+      vec2 offset = field-walker.xy;
+      surface *= 1.-.33*walker.w*(1.-smoothstep(.0,.32,dot(offset,offset)));
       surface *= .80+.34*patchTone+1.24*heightNoise;
-      diffuseColor.rgb = surface;
+      // Fade the non-playable grass bank into the pine belt beyond the trail.
+      float hills = smoothstep(75.,93.,max(abs(field.x),abs(field.y)));
+      diffuseColor.rgb = mix(surface,vec3(.044,.088,.093)*(.61+variation),hills);
       float waterline = 1.-smoothstep(-.39,.09,relief.w+.19*relief.x+.21*(variation-.5));
       wet = max(wet,waterline);
       diffuseColor.rgb *= 1.-wet*(.45+.22*(.5-variation));
@@ -189,5 +198,5 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
   geo.computeVertexNormals()
   const mesh = new Mesh(geo, material)
   mesh.receiveShadow = true
-  return { mesh, update, moisture }
+  return { mesh, update, moisture, contact }
 }

@@ -1,0 +1,1261 @@
+{
+  "diagnostic": true,
+  "metadata": {
+    "base": {
+      "commit": "32a36afb0461fa96ee7d7db316bde736b8738f23",
+      "build": {
+        "index.html": [
+          550,
+          "1f9a8b43ca80e069fd58811a13ebef6f60aef7319254bec90545d24fcb62def4"
+        ],
+        "lake.svg": [
+          318,
+          "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+        ],
+        "assets/Lake-C4uUcUuI.js": [
+          1181759,
+          "561b12c2c7abc987e8c3970acacea10d49e5994279b221d0fa4d110a6150d8c2"
+        ],
+        "assets/highlandPine-nDhTnBy7.webp": [
+          123158,
+          "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e"
+        ],
+        "assets/index-DNdEDyKz.css": [
+          23915,
+          "50c4fac0c0eaf95d21a19a81a90f00c13a1a707a9c7e007dd19ffdcda9c42457"
+        ],
+        "assets/index-zu2Gqkjs.js": [
+          388569,
+          "8ffd59d2a823ccf594a30dde3efb04637177cdf1e9343d4c96f520598aa4ed49"
+        ],
+        "assets/storePine-D3Ses7la.webp": [
+          289740,
+          "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+        ]
+      },
+      "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+      "args": [
+        "--enable-gpu",
+        "--enable-unsafe-swiftshader"
+      ],
+      "chromium": "156.0.8078.79"
+    },
+    "after": {
+      "commit": "e254f04940712d14237851c58d666543258d9310",
+      "build": {
+        "index.html": [
+          550,
+          "914b36aed040c5f15193c214080599be0ba37778928233683464bb76fdd38794"
+        ],
+        "lake.svg": [
+          318,
+          "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+        ],
+        "assets/Lake-DMwTFudI.js": [
+          1184805,
+          "592f8cb092dd72aa15d1cab512b25ef7320a430bf44afbcf08cedf0513d99b1c"
+        ],
+        "assets/highlandPine-nDhTnBy7.webp": [
+          123158,
+          "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e"
+        ],
+        "assets/index-CRIBMV2m.js": [
+          388569,
+          "6277595e5bca5263da4ed1538bd27b1d53aa25a4374ea4c02c4a337d8ac777af"
+        ],
+        "assets/index-DNdEDyKz.css": [
+          23915,
+          "50c4fac0c0eaf95d21a19a81a90f00c13a1a707a9c7e007dd19ffdcda9c42457"
+        ],
+        "assets/storePine-D3Ses7la.webp": [
+          289740,
+          "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+        ]
+      },
+      "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+      "args": [
+        "--enable-gpu",
+        "--enable-unsafe-swiftshader"
+      ],
+      "chromium": "156.0.8078.79"
+    }
+  },
+  "scenes": {
+    "dawn": {
+      "tick": 100,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": 0,
+        "yaw": 0,
+        "pitch": -0.09675575656434143,
+        "roll": 0,
+        "fov": 70
+      },
+      "view": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9953228235244751,
+        0.0966048613190651,
+        0,
+        0,
+        -0.0966048613190651,
+        0.9953228235244751,
+        0,
+        0,
+        -2.12003755569458,
+        -0.20576836168766022,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0445137023925781,
+        -1,
+        0,
+        0,
+        -18.695755004882812,
+        0
+      ],
+      "quality": "medium",
+      "size": [
+        1366,
+        768,
+        1
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "steady": true,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781477100000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 345,
+        "light": "dawn",
+        "rain": false,
+        "hot": false,
+        "fog": true,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "dawn",
+          "weather": "fog"
+        }
+      },
+      "phase": "Idle",
+      "cast": 3,
+      "elapsed": 0,
+      "before": {
+        "main": 43,
+        "mirror": 36,
+        "shadow": 29,
+        "total": 108,
+        "triangles": 1541457,
+        "staticCalls": 43,
+        "staticShadow": 0,
+        "programs": 30,
+        "geometries": 53,
+        "textures": 12,
+        "bufferBytes": 3728722,
+        "texStorageBytes": 16603488,
+        "heapSample": 66169778,
+        "transfer": 896510,
+        "lights": {
+          "points": [
+            1.3773636293256892,
+            0,
+            0.37696415287797114,
+            0.37696415287797114,
+            0.37696415287797114
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.0297,
+          "sun": [
+            33.59809902939161,
+            17.58678342058288,
+            -61.203535768194854
+          ],
+          "intensity": 0.06265812357480818
+        },
+        "png": "7ff1c4bc53690b746251b26b1481b479ef1846ddf4188e62136b367126b6e60c"
+      },
+      "after": {
+        "main": 43,
+        "mirror": 36,
+        "shadow": 29,
+        "total": 108,
+        "triangles": 1541457,
+        "staticCalls": 43,
+        "staticShadow": 0,
+        "programs": 32,
+        "geometries": 53,
+        "textures": 12,
+        "bufferBytes": 3728722,
+        "texStorageBytes": 16603488,
+        "heapSample": 61918797,
+        "transfer": 897583,
+        "lights": {
+          "points": [
+            1.739827742306134,
+            0,
+            0.5074517442588072,
+            0.6524379569041808,
+            0.6524379569041808
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.019063964620152647,
+          "sun": [
+            31.656585303962554,
+            17.728597048935367,
+            -62.189689286644786
+          ],
+          "intensity": 0.48609697388734047
+        },
+        "png": "463e0a68cc3e7949e04178c6c39ab5fb9b19d075253beb740e7a9301e819f49b"
+      }
+    },
+    "low": {
+      "tick": 100,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": 0,
+        "yaw": 0,
+        "pitch": -0.09675575656434143,
+        "roll": 0,
+        "fov": 70
+      },
+      "view": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9953228235244751,
+        0.0966048613190651,
+        0,
+        0,
+        -0.0966048613190651,
+        0.9953228235244751,
+        0,
+        0,
+        -2.12003755569458,
+        -0.20576836168766022,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0445137023925781,
+        -1,
+        0,
+        0,
+        -18.695755004882812,
+        0
+      ],
+      "quality": "low",
+      "size": [
+        1366,
+        768,
+        1
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "steady": true,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781477100000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 345,
+        "light": "dawn",
+        "rain": false,
+        "hot": false,
+        "fog": true,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "dawn",
+          "weather": "fog"
+        }
+      },
+      "phase": "Idle",
+      "cast": 3,
+      "elapsed": 0,
+      "before": {
+        "main": 42,
+        "mirror": 35,
+        "shadow": 29,
+        "total": 106,
+        "triangles": 1495049,
+        "staticCalls": 42,
+        "staticShadow": 0,
+        "programs": 30,
+        "geometries": 52,
+        "textures": 12,
+        "bufferBytes": 3650426,
+        "texStorageBytes": 14244192,
+        "heapSample": 41854752,
+        "transfer": 896510,
+        "lights": {
+          "points": [
+            1.3773636293256892,
+            0,
+            0.37696415287797114,
+            0.37696415287797114,
+            0.37696415287797114
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.0297,
+          "sun": [
+            33.59809902939161,
+            17.58678342058288,
+            -61.203535768194854
+          ],
+          "intensity": 0.06265812357480818
+        },
+        "png": "02e63122509314a597a06d211a028f0a7ccb7639b723ca61d0d6eacef6ecc9bc"
+      },
+      "after": {
+        "main": 42,
+        "mirror": 35,
+        "shadow": 29,
+        "total": 106,
+        "triangles": 1495049,
+        "staticCalls": 42,
+        "staticShadow": 0,
+        "programs": 32,
+        "geometries": 52,
+        "textures": 12,
+        "bufferBytes": 3650426,
+        "texStorageBytes": 14244192,
+        "heapSample": 64087234,
+        "transfer": 897583,
+        "lights": {
+          "points": [
+            1.739827742306134,
+            0,
+            0.5074517442588072,
+            0.6524379569041808,
+            0.6524379569041808
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.019063964620152647,
+          "sun": [
+            31.656585303962554,
+            17.728597048935367,
+            -62.189689286644786
+          ],
+          "intensity": 0.48609697388734047
+        },
+        "png": "24fcae0d87fd455a7e66c10195b6ab3c901443ec9a541231e1f6dea04d8a4e4e"
+      }
+    },
+    "high": {
+      "tick": 100,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": 0,
+        "yaw": 0,
+        "pitch": -0.09675575656434143,
+        "roll": 0,
+        "fov": 70
+      },
+      "view": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9953228235244751,
+        0.0966048613190651,
+        0,
+        0,
+        -0.0966048613190651,
+        0.9953228235244751,
+        0,
+        0,
+        -2.12003755569458,
+        -0.20576836168766022,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0001904964447021,
+        -1,
+        0,
+        0,
+        -0.08000762015581131,
+        0
+      ],
+      "quality": "high",
+      "size": [
+        1366,
+        768,
+        1
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "steady": true,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781477100000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 345,
+        "light": "dawn",
+        "rain": false,
+        "hot": false,
+        "fog": true,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "dawn",
+          "weather": "fog"
+        }
+      },
+      "phase": "Idle",
+      "cast": 3,
+      "elapsed": 0,
+      "before": {
+        "main": 43,
+        "mirror": 38,
+        "shadow": 29,
+        "total": 110,
+        "triangles": 1601229,
+        "staticCalls": 43,
+        "staticShadow": 0,
+        "programs": 32,
+        "geometries": 53,
+        "textures": 12,
+        "bufferBytes": 3728722,
+        "texStorageBytes": 42817888,
+        "heapSample": 63991952,
+        "transfer": 896510,
+        "lights": {
+          "points": [
+            1.3773636293256892,
+            0,
+            0.37696415287797114,
+            0.37696415287797114,
+            0.37696415287797114
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.0297,
+          "sun": [
+            33.59809902939161,
+            17.58678342058288,
+            -61.203535768194854
+          ],
+          "intensity": 0.06265812357480818
+        },
+        "png": "3ba229c8d93c22c1dac276c8896db27f55667008e5fa0b45cc35188092ffa164"
+      },
+      "after": {
+        "main": 43,
+        "mirror": 38,
+        "shadow": 29,
+        "total": 110,
+        "triangles": 1601229,
+        "staticCalls": 43,
+        "staticShadow": 0,
+        "programs": 34,
+        "geometries": 53,
+        "textures": 12,
+        "bufferBytes": 3728722,
+        "texStorageBytes": 42817888,
+        "heapSample": 66943761,
+        "transfer": 897583,
+        "lights": {
+          "points": [
+            1.739827742306134,
+            0,
+            0.5074517442588072,
+            0.6524379569041808,
+            0.6524379569041808
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.019063964620152647,
+          "sun": [
+            31.656585303962554,
+            17.728597048935367,
+            -62.189689286644786
+          ],
+          "intensity": 0.48609697388734047
+        },
+        "png": "47a898be37cf1041b4b505094e67c72267f57ff75b9b8b006bffd3f494ab7b3f"
+      }
+    },
+    "dusk": {
+      "tick": 653,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": -18.020000000000053,
+        "yaw": 0,
+        "pitch": -0.10214328243111431,
+        "roll": 0,
+        "fov": 70
+      },
+      "view": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9947879314422607,
+        0.1019657626748085,
+        0,
+        0,
+        -0.1019657626748085,
+        0.9947879314422607,
+        0,
+        0,
+        -3.9563212394714355,
+        17.708890914916992,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0001904964447021,
+        -1,
+        0,
+        0,
+        -0.08000762015581131,
+        0
+      ],
+      "quality": "medium",
+      "size": [
+        1366,
+        768,
+        1
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "steady": true,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781521500000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 1085,
+        "light": "dusk",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 2,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "dusk",
+          "weather": "clear"
+        }
+      },
+      "phase": "Waiting",
+      "cast": 20,
+      "elapsed": 0.5333333333333333,
+      "before": {
+        "main": 42,
+        "mirror": 18,
+        "shadow": 29,
+        "total": 89,
+        "triangles": 1321133,
+        "staticCalls": 42,
+        "staticShadow": 0,
+        "programs": 35,
+        "geometries": 73,
+        "textures": 13,
+        "bufferBytes": 4512538,
+        "texStorageBytes": 16625332,
+        "heapSample": 55689284,
+        "transfer": 896810,
+        "lights": {
+          "points": [
+            3.7410761825753225,
+            0,
+            1.0238734815469304,
+            1.0238734815469304,
+            1.0238734815469304
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.0123,
+          "sun": [
+            -33.622399750320334,
+            17.611013332454103,
+            -61.18322028492603
+          ],
+          "intensity": 1.7944273335930738
+        },
+        "png": "6abf1360e1c826fab8f34f054dfb75c5e042d53e454a8bc3bb9db8586bb03f2d"
+      },
+      "after": {
+        "main": 42,
+        "mirror": 18,
+        "shadow": 29,
+        "total": 89,
+        "triangles": 1321133,
+        "staticCalls": 42,
+        "staticShadow": 0,
+        "programs": 37,
+        "geometries": 73,
+        "textures": 13,
+        "bufferBytes": 4512538,
+        "texStorageBytes": 16625332,
+        "heapSample": 59891879,
+        "transfer": 897883,
+        "lights": {
+          "points": [
+            4.725569914831986,
+            0,
+            1.3782912251593293,
+            1.7720887180619949,
+            1.7720887180619949
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.010176457485907349,
+          "sun": [
+            -31.847406670175374,
+            16.23789040994585,
+            -62.49858881142083
+          ],
+          "intensity": 1.5663748230126202
+        },
+        "png": "d3e0d49c284ccfc8653e2474d3a6369a96cf14fd382ca0cfe42d11812f36941b"
+      }
+    },
+    "home": {
+      "tick": 195,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": 4.019166666666659,
+        "yaw": 2.072060591666479,
+        "pitch": -0.15492231987081348,
+        "roll": 0,
+        "fov": 70
+      },
+      "view": [
+        -0.4805346429347992,
+        -0.1353202909231186,
+        0.8664726614952087,
+        0,
+        0,
+        0.9880235195159912,
+        0.15430335700511932,
+        0,
+        -0.8769757151603699,
+        0.07414810359477997,
+        -0.47477954626083374,
+        0,
+        3.5247116088867188,
+        -2.402503728866577,
+        1.5795519351959229,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0001904964447021,
+        -1,
+        0,
+        0,
+        -0.08000762015581131,
+        0
+      ],
+      "quality": "medium",
+      "size": [
+        1366,
+        768,
+        1
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "steady": true,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781532000000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 1260,
+        "light": "night",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": true,
+        "water": {
+          "light": "night",
+          "weather": "clear"
+        }
+      },
+      "phase": "Idle",
+      "cast": 3,
+      "elapsed": 0,
+      "before": {
+        "main": 48,
+        "mirror": 0,
+        "shadow": 29,
+        "total": 77,
+        "triangles": 967318,
+        "staticCalls": 48,
+        "staticShadow": 0,
+        "programs": 34,
+        "geometries": 72,
+        "textures": 16,
+        "bufferBytes": 5165478,
+        "texStorageBytes": 23244488,
+        "heapSample": 54357716,
+        "transfer": 896810,
+        "lights": {
+          "points": [
+            19,
+            5.399999526730596,
+            5.2,
+            5.2,
+            5.2
+          ],
+          "mode": "on",
+          "fire": 0.9999999123575178,
+          "door": 1,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.0123,
+          "sun": [
+            -24.353748861580584,
+            28.315672158511415,
+            -61.55580904024221
+          ],
+          "intensity": 0.54016
+        },
+        "png": "640bb5b3377aad6bf88c0644541d92b048626bf9d641cdf0322d3b7ea2afe405"
+      },
+      "after": {
+        "main": 48,
+        "mirror": 0,
+        "shadow": 29,
+        "total": 77,
+        "triangles": 967318,
+        "staticCalls": 48,
+        "staticShadow": 0,
+        "programs": 36,
+        "geometries": 72,
+        "textures": 16,
+        "bufferBytes": 5165478,
+        "texStorageBytes": 23244488,
+        "heapSample": 57016653,
+        "transfer": 897883,
+        "lights": {
+          "points": [
+            24,
+            4.299999623137326,
+            7,
+            9,
+            9
+          ],
+          "mode": "on",
+          "fire": 0.9999999123575178,
+          "door": 1,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.011099999999999999,
+          "sun": [
+            -20.803904799188786,
+            39.18489063321823,
+            -56.70751177021451
+          ],
+          "intensity": 0.5282399999999999
+        },
+        "png": "fe4bc57e72838648f0760c5d574b680d08a1f5cc61f1a62fbf50c64605741a7e"
+      }
+    },
+    "day": {
+      "tick": 100,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": 0,
+        "yaw": 0,
+        "pitch": -0.09675575656434143,
+        "roll": 0,
+        "fov": 70
+      },
+      "view": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9953228235244751,
+        0.0966048613190651,
+        0,
+        0,
+        -0.0966048613190651,
+        0.9953228235244751,
+        0,
+        0,
+        -2.12003755569458,
+        -0.20576836168766022,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0445137023925781,
+        -1,
+        0,
+        0,
+        -18.695755004882812,
+        0
+      ],
+      "quality": "medium",
+      "size": [
+        1366,
+        768,
+        1
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "steady": true,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781499600000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 720,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "phase": "Idle",
+      "cast": 3,
+      "elapsed": 0,
+      "after": {
+        "main": 43,
+        "mirror": 36,
+        "shadow": 29,
+        "total": 108,
+        "triangles": 1541457,
+        "staticCalls": 43,
+        "staticShadow": 0,
+        "programs": 32,
+        "geometries": 53,
+        "textures": 12,
+        "bufferBytes": 3728722,
+        "texStorageBytes": 16603488,
+        "heapSample": 43206597,
+        "transfer": 897583,
+        "lights": {
+          "points": [
+            0,
+            0,
+            2.1413162435127792e-06,
+            2.753120884516431e-06,
+            2.753120884516431e-06
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.0096,
+          "sun": [
+            -0.5016525737155411,
+            64.5252294748962,
+            -31.941244589202743
+          ],
+          "intensity": 3.1348912593071137
+        },
+        "png": "e55d6d52a5cd1ca68d0775d97da35d0b88166618c0f80c5dc2ac0c2900901f21"
+      }
+    },
+    "night": {
+      "tick": 100,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": 0,
+        "yaw": 0,
+        "pitch": -0.09675575656434143,
+        "roll": 0,
+        "fov": 70
+      },
+      "view": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9953228235244751,
+        0.0966048613190651,
+        0,
+        0,
+        -0.0966048613190651,
+        0.9953228235244751,
+        0,
+        0,
+        -2.12003755569458,
+        -0.20576836168766022,
+        1
+      ],
+      "projection": [
+        0.8029412031173706,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0445137023925781,
+        -1,
+        0,
+        0,
+        -18.695755004882812,
+        0
+      ],
+      "quality": "medium",
+      "size": [
+        1366,
+        768,
+        1
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "steady": true,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781532000000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 1260,
+        "light": "night",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": true,
+        "water": {
+          "light": "night",
+          "weather": "clear"
+        }
+      },
+      "phase": "Idle",
+      "cast": 3,
+      "elapsed": 0,
+      "after": {
+        "main": 43,
+        "mirror": 36,
+        "shadow": 29,
+        "total": 108,
+        "triangles": 1541457,
+        "staticCalls": 43,
+        "staticShadow": 0,
+        "programs": 32,
+        "geometries": 53,
+        "textures": 12,
+        "bufferBytes": 3728722,
+        "texStorageBytes": 16603488,
+        "heapSample": 41858786,
+        "transfer": 897583,
+        "lights": {
+          "points": [
+            24,
+            0,
+            7,
+            9,
+            9
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.011099999999999999,
+          "sun": [
+            -20.803904799188786,
+            39.18489063321823,
+            -56.70751177021451
+          ],
+          "intensity": 0.5282399999999999
+        },
+        "png": "4ddead340c5a00582ec5bcd8a6c033c176c71b107ed91fb1f8d436e636e1335f"
+      }
+    },
+    "touch": {
+      "tick": 100,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": 0,
+        "yaw": 0,
+        "pitch": -0.09675575656434143,
+        "roll": 0,
+        "fov": 70
+      },
+      "view": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9953228235244751,
+        0.0966048613190651,
+        0,
+        0,
+        -0.0966048613190651,
+        0.9953228235244751,
+        0,
+        0,
+        -2.12003755569458,
+        -0.20576836168766022,
+        1
+      ],
+      "projection": [
+        0.6599262356758118,
+        0,
+        0,
+        0,
+        0,
+        1.4281480312347412,
+        0,
+        0,
+        0,
+        0,
+        -1.0445137023925781,
+        -1,
+        0,
+        0,
+        -18.695755004882812,
+        0
+      ],
+      "quality": "low",
+      "size": [
+        844,
+        390,
+        1
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "steady": true,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781477100000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 345,
+        "light": "dawn",
+        "rain": false,
+        "hot": false,
+        "fog": true,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "dawn",
+          "weather": "fog"
+        }
+      },
+      "phase": "Idle",
+      "cast": 3,
+      "elapsed": 0,
+      "after": {
+        "main": 43,
+        "mirror": 35,
+        "shadow": 29,
+        "total": 107,
+        "triangles": 1497889,
+        "staticCalls": 43,
+        "staticShadow": 0,
+        "programs": 32,
+        "geometries": 52,
+        "textures": 12,
+        "bufferBytes": 3655822,
+        "texStorageBytes": 14244192,
+        "heapSample": 58676063,
+        "transfer": 897583,
+        "lights": {
+          "points": [
+            1.739827742306134,
+            0,
+            0.5074517442588072,
+            0.6524379569041808,
+            0.6524379569041808
+          ],
+          "mode": "auto",
+          "fire": 0,
+          "door": 0,
+          "store": [
+            0,
+            0
+          ],
+          "density": 0.019063964620152647,
+          "sun": [
+            31.656585303962554,
+            17.728597048935367,
+            -62.189689286644786
+          ],
+          "intensity": 0.48609697388734047
+        },
+        "png": "bf60900a81f5e9dfc1043250422458ae3b411e2e34a21bb44f6f0cb853b590f9"
+      }
+    }
+  }
+}

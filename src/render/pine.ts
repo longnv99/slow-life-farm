@@ -301,8 +301,14 @@ function pineMaterial(map: CanvasTexture, motion: Foliage, range: number, close:
           mvPosition.xz += flex * (.31*d*force.x + .16*t*force.y);
         }
         mvPosition.xz += breeze.yz * (.17 * scale * wave * anchor * anchor + tip);
+        float crown = smoothstep(1.,13.,mvPosition.y);
         mvPosition = modelViewMatrix * mvPosition;
         gl_Position = projectionMatrix * mvPosition;`)
+      .replace('#include <fog_vertex>', `#include <fog_vertex>
+        #ifdef USE_FOG
+          // Valley fog sits below the crowns. Retain distance haze above it.
+          vFogDepth *= 1.06 - .32*crown;
+        #endif`)
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <map_fragment>', `#include <map_fragment>
         if (vMapUv.x < .5) diffuseColor.rgb = sRGBTransferEOTF(vec4(diffuseColor.rgb, 1.)).rgb;`)

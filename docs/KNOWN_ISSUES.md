@@ -1,5 +1,17 @@
 # Known issues
 
+## 09.7A · 20/12/2026 · VA-07 PARTIAL
+
+- **VA07-01 · OPEN** · [Năm cặp ảnh và hai góc phụ](evidence/09.7A/review.html) chờ chủ dự án duyệt cả 09.7 và 09.7A. Kiểm khi đang lia và di chuyển, đặc biệt độ ổn định của sao, đỉnh rừng và bóng, che khuất của mây, khả năng đọc biển, dây và phao, mép mái, cửa và chân đồ. Tia giả gây vệt khi khuất nắng đã bỏ.
+- **VA07-02 · OPEN** · [Đối chứng Low](evidence/09.7A/README.md). Ba mẫu/build sau GC có trung vị 19,52 → 19,59 → 19,56 MB, không tái hiện chênh 22 MB. Sau ba vòng mới vẫn tăng 0,64 MB từ lần về đầu. Tài nguyên đếm được ổn định sau lượt đầu. Khi chuyển nhanh trưa mưa → đêm mưa trong 14 s, yêu cầu bóng tăng 21 → 31 Low, 53 → 76 Medium/High. Cần phiên dài, cold compile và P2 trên GPU thật.
+- **VA07-03 · OPEN** · [D108](evidence/09.7A/TESTS.md) còn 14 FAIL trong D, [queue riêng](evidence/09.7A/hardware.json) 98 ID, 20 ưu tiên. ENV-06 targeted vẫn FAIL ở dòng 108. [Probe 80f0ba0](evidence/09.7A/hud.json) thấy gợi ý đúng sau 64,447 s. Không kéo dài timeout. Giữ toàn bộ lỗi, dữ liệu và hàng đợi cũ riêng.
+
+## 09.7 · 20/12/2026 · VA-07 PARTIAL
+
+- **VA07-01 · OPEN** · [Ba cặp và bốn buổi](evidence/09.7/review.html) chờ chủ dự án duyệt. Kiểm chuyển tiếp liên tục trên màn hình thật, da tay, biển, phao, chân đàn, bóng khi lia, lò, cửa khép, nhìn ra ngoài từ mái khi mưa và lọt sáng đèn xuyên vách. Chưa có đối chứng đủ cho chuồng và kính ở bốn buổi.
+- **VA07-02 · OPEN** · [Chi phí](evidence/09.7/README.md) tăng hai chương trình, heap Low cần đối chứng cùng điều kiện thu gom. P2 porch, khựng lần đầu, shader, VRAM, CPU/GPU từng phần và máy đích chưa xác minh. Xét lại trên Iris Xe và tại 11 trước phát hành.
+- **VA07-03 · OPEN** · [Kết quả D108](evidence/09.7/TESTS.md). ENV-06 chờ gợi ý đèn lần đầu hết 60 s. Kiểm các FAIL theo ID, ưu tiên SAVE, thưởng, điều khiển và vào cảnh. Giữ toàn bộ nghĩa vụ cũ riêng. Chẩn đoán theo tick không đóng các lỗi thời gian thực.
+
 ## 09.6A · 20/12/2026 · VA-06 PARTIAL
 
 - **VA06-01 · OPEN** · [Tư thế và tiếp xúc](evidence/09.6A/README.md) đã chỉnh bước xoay, dừng, cổ, râu, ngực, mào, chỏm len và đường tay. Đã loại giao vùng ván gần trong 72 tổ hợp lấy mẫu. Chưa khẳng định mọi tam giác, đầu hồi, sừng, vách, chen đàn hoặc chạm khi với xa. Đo tay còn −1,1…+4,7 mm theo phép chiếu. Cần chủ dự án duyệt [hình và clip](evidence/09.6A/review.html).
