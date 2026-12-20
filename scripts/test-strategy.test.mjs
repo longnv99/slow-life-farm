@@ -649,3 +649,10 @@ test('VA-04 keeps the dock, both G05 decisions, two-hand rig and mirror tests', 
     }
   }
 })
+
+test('VA-06 animal surface and motion affect care and herd journeys', () => {
+  for (const file of ['animalCoat','animalMotion']) {
+    const result = plan(['src/render/' + file + '.ts'], { task:'sub-phase' })
+    for (const spec of ['animals','depth']) includes(result,spec)
+  }
+})

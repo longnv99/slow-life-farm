@@ -6,7 +6,19 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Parts are painted in joint-local coordinates. Keep the animated groups
 // (also used for hand contacts) and bind each vertex to exactly one joint.
-export function batchAnimal(root: Object3D) {
+export function animalMaterial() {
+  const material = new MeshStandardMaterial({ vertexColors: true })
+  // Animal paint packs per-vertex roughness into the otherwise unused UV.
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = 'varying float finish;\n' + shader.vertexShader.replace(
+      '#include <uv_vertex>', '#include <uv_vertex>\n finish = uv.y;')
+    shader.fragmentShader = 'varying float finish;\n' + shader.fragmentShader.replace(
+      '#include <roughnessmap_fragment>', 'float roughnessFactor = finish;')
+  }
+  return material
+}
+
+export function batchAnimal(root: Object3D, material?: MeshStandardMaterial) {
   const parts: Mesh[] = []
   root.traverse(child => {
     if (child instanceof Mesh && child.material instanceof MeshStandardMaterial) parts.push(child)
@@ -26,7 +38,18 @@ export function batchAnimal(root: Object3D) {
     return bone
   })
   const geometry = mergeGeometries(parts.map(part => part.geometry))
-  const skin = new SkinnedMesh(geometry, parts[0]!.material)
+  const skin = new SkinnedMesh(geometry, material ?? parts[0]!.material)
+  if (material) {
+    // Concentric detail ranges share a single vertex buffer, skin and bounds.
+    const uv = geometry.getAttribute('uv'), index = geometry.index!
+    const ordered: number[][] = [[], [], []]
+    for (let i=0; i<index.count; i+=3) {
+      const a = index.getX(i)
+      ordered[uv.getX(a)]!.push(a,index.getX(i+1),index.getX(i+2))
+    }
+    geometry.setIndex(ordered.flat())
+    skin.userData.ranges = [ordered[0]!.length, ordered[0]!.length+ordered[1]!.length, index.count]
+  }
   // The original parts are private to this actor and have never been uploaded.
   for (const part of parts) part.removeFromParent()
   skin.bind(new Skeleton(bones, bones.map(() => new Matrix4())), new Matrix4())

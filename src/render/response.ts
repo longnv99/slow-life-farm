@@ -9,6 +9,8 @@ import type { Point } from '../world/layout'
 export class Response {
   head!: Group
   torso!: Group
+  extra = 1
+  surface = .2
   yaw = 0
   lift = 0
   lean = 0

@@ -57,7 +57,7 @@ const rules = [
   [/^src\/(core\/preview\.ts|world\/(ground|navigation)\.ts)/, 'movement'],
   [/^src\/(input\/|ui\/Controls\.)/, 'input'],
   [/^src\/world\//, 'world'],
-  [/^src\/(animals\/|render\/(animalBatch|chickens|livestock|response)\.)/, 'animals'],
+  [/^src\/(animals\/|render\/(animalBatch|animalCoat|animalMotion|chickens|livestock|response)\.)/, 'animals'],
   [/^src\/(farm\/|render\/(garden|plants)\.|ui\/Garden\.)/, 'farm'],
   [/^src\/(fishing\/|render\/tackle\.|ui\/Fishing\.)/, 'fishing'],
   [/^src\/(inventory\/|ui\/(Inventory|inventory|Saves)\.)/, 'inventory'],
@@ -200,7 +200,7 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       for (const spec of words(direct + ' ' + dependent)) browser.add('tests/browser/' + spec + '.spec.ts')
     }
   }
-  if (files.some(path => /^src\/render\/(animalBatch|garden|plants|chickens|livestock)\.ts$/.test(path)))
+  if (files.some(path => /^src\/render\/(animalBatch|animalCoat|animalMotion|garden|plants|chickens|livestock)\.ts$/.test(path)))
     unit.add('tests/unit/graphics.test.ts')
   if (files.includes('src/render/tackle.ts')) unit.add('tests/unit/hands.test.ts')
   if (level === 2) {
