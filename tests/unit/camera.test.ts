@@ -38,18 +38,27 @@ it.each([30, 60, 90, 144])('P03 immediate look at %i FPS, including frames witho
   expect(motion.frame(p, p, 0, input, 2, normal, line, 0, false).yaw).toBe(p.yaw)
 })
 
-it('P01–04 bounds bob, inertia, sprint and landing while reduced motion follows only the body', () => {
+it.each(['flat','porch'])('P01–04 bounds bob, inertia, sprint and landing while reduced motion follows only the body on %s', route => {
   const motion = new EyeMotion(), line = new Fishing()
   let p = homePose(), peak = 0, sway = 0, dip = 0, widest = 0
+  const floor = p.surface
+  let supportY = 0
   for (let i = 0; i < 240; i++) {
     const before = p
-    p = move(before, { ...idle, forward: i < 90 ? 1 : 0, run: true, jump: i === 100 }, dt, 1)
+    p = move(before, { ...idle, forward: i < 90 ? 1 : 0, run: true, jump: i === 100 }, dt, 1, undefined,
+      route==='flat' ? () => floor : undefined)
     motion.step(before, p, dt, false)
     const view = (options = normal) => motion.frame(before, p, 1, idle, 1, options, line, i * dt, false)
     const y = player.eye + land.level + p.lift
     const eye = view()
     expect(eye.fov).toBe(70)
-    if (i < 90) peak = Math.max(peak, Math.abs(eye.y - y))
+    if (i < 90) {
+      // Compare bob to the filtered support height (P05), not the raw
+      // discontinuity at a riser. The flat control keeps the original datum.
+      supportY += (p.lift-supportY)*(1-Math.exp(-dt*cameraMotion.stepDecay))
+      if (Math.abs(supportY-p.lift)<.00001) supportY=p.lift
+      peak = Math.max(peak,Math.abs(eye.y-(player.eye+land.level+supportY)))
+    }
     if (i > 130) dip = Math.max(dip, y - eye.y)
     sway = Math.max(sway, Math.hypot(eye.x - p.x, eye.z - p.z))
     widest = Math.max(widest, view(dynamic).fov)
