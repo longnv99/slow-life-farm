@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09.6 · Một buổi sáng ở khu nuôi</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw 4vw 8vw;max-width:1360px;background:#f6f2e9;color:#263d34;font:16px/1.55 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav,header{border-bottom:1px solid #c8ccbb;padding-bottom:1rem}nav{font-size:.87rem}nav strong,.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.eyebrow{color:#88582c}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:.4em 0}
+h1{font-size:clamp(2.2rem,5vw,4.8rem);max-width:15em}h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+h3{font-size:1.6rem}section,header{margin-top:2.5rem}a{color:inherit;text-underline-offset:.22em}
+p{max-width:74ch;margin:.6rem 0 1.2rem}figure{margin:0}img,video{display:block;width:100%;height:auto;border-radius:.55rem;aspect-ratio:16/9;background:#292d23;object-fit:contain}
+#pair{position:relative;--cut:48%}#pair img+img{position:absolute;top:0;clip-path:inset(0 0 0 var(--cut))}
+#pair:after{position:absolute;content:'';left:var(--cut);top:0;bottom:0;width:2px;background:#fffbed;pointer-events:none}
+input{display:block;width:100%;margin:1rem auto;accent-color:#366450;cursor:ew-resize}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45rem}
+figcaption,.note{font-size:.91rem;color:#4b6153}figcaption{margin-top:.6rem}button{font:inherit;font-size:.92rem;padding:.6rem 1.2rem;background:#304f40;color:#fff;border:0;border-radius:2rem;cursor:pointer}button:hover{background:#5c3925}
+dialog{max-width:min(94vw,1100px);padding:1rem;background:#f6f2e9;color:inherit;border:none;border-radius:1rem}dialog::backdrop{background:#192821d9}dialog video{max-height:62vh}footer{border-top:1px solid #c8ccbb;margin-top:3rem;padding-top:1rem}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.row{gap:.5rem}body{font-size:15px}nav{gap:.45rem}button{padding:.5rem .82rem}}
+</style>
+<nav><strong>Slow Life · Lakeside Farm Retreat</strong><a href="#flock">Năm loài và clip</a><a href="README.md">Kết quả kiểm tra</a></nav>
+<header><div><div class="eyebrow">09.6 &nbsp; / &nbsp; Đà Lạt · 08 giờ</div><h1>Một buổi sáng ở khu nuôi</h1></div>
+<p>VA-06 PARTIAL · Chờ chủ dự án duyệt mỹ thuật. Ảnh và clip dùng để xem chuyển động. Hiệu năng trên GPU thật và thao tác trực tiếp còn cần đối chứng.</p></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; V3 · Sân gà</div>
+<h2>Bơ mổ thóc bên thành máng</h2>
+<p>Kéo thanh bên dưới để so vị trí mỏ, chân trụ, cánh và bóng tiếp xúc. Hai bản cùng góc nhìn 70°, trời khô, ba gà và cùng nhịp mổ.</p>
+<div id="pair"><img src="before.webp" alt="Trước 09.6"><img src="after.webp" alt="Bản 09.6"></div>
+<input type="range" aria-label="Tỷ lệ phần ảnh trước 09.6" value="48" min="0" max="100">
+<div class="row"><a href="before.webp">Trước · d74400f</a><a href="after.webp">Sau · 1db0fec</a></div></section>
+<section id="flock"><div class="row"><div class="eyebrow">02 &nbsp; / &nbsp; Quan sát gần</div><a href="contact.webp">Tải bảng ảnh</a></div>
+<h2>Từ sân gà đến đồng cỏ</h2>
+<p>Chọn ảnh để mở kích thước gốc. Mỗi clip gồm đi, ăn, nghỉ, đứng dậy và phản ứng khi vuốt. Dùng nút phát chậm để quan sát bàn chân.</p>
+<div class="grid" id="cards"></div></section>
+<section id="hands"><div class="eyebrow">03 &nbsp; / &nbsp; PB-05A · VA-03A</div>
+<h2>Tay chạm đầu khi vuốt</h2>
+<p>Hai khung hình ở cùng mốc vuốt, có bật giảm chuyển động. Camera nghiêng xuống và tiến ngang trên màn hình cảm ứng giả lập. <a href="TESTS.md">Cách kiểm và giới hạn</a></p>
+<div class="grid"><figure><a href="chicken-palm.webp"><img style="aspect-ratio:844/390" alt="Tay chạm đầu gà Bơ cạnh mào" src="chicken-palm.webp"></a><figcaption>Bơ · Sân gà</figcaption></figure>
+<figure><a href="cow-palm.webp"><img style="aspect-ratio:844/390" alt="Tay vuốt trán bò giữa hai sừng" src="cow-palm.webp"></a><figcaption>Mật · Đồng cỏ</figcaption></figure></div></section>
+<dialog><div class="row"><h3></h3><button id="close">Đóng ×</button></div><video playsinline controls preload="none"></video>
+<p class="note">0–1,2 s · Đi &nbsp; / &nbsp; 1,2–3,2 s · Ăn &nbsp; / &nbsp; 3,2–4,9 s · Nghỉ &nbsp; / &nbsp; 5,5–7,2 s · Vuốt</p>
+<div class="row"><button id="slow">Chậm 0,5×</button><button id="normal">Tốc độ gốc</button><a id="movie">Mở MP4</a></div></dialog>
+<footer>Chromium · Cloud Linux · SwiftShader · Medium. Clip lấy mẫu 15 hình/giây với nền cố định, không HUD hoặc tay. <a href="cost.json">Dữ liệu đo</a></footer>
+<script>
+const get=q=>document.querySelector(q),d=get('dialog'),v=get('video')
+get('input').oninput=e=>get('#pair').style.setProperty('--cut',e.target.value+'%')
+for(const [key,title,note] of [
+ ['chicken','Gà · Bơ','Quan sát nhịp giữ đầu, mổ và thu cánh.'],
+ ['duck','Vịt · Sen','Theo dõi chân màng và chuyển trọng lượng sang bên.'],
+ ['goat','Dê · Mận','Xem tai, cằm và độ cong của sừng khi quay đầu.'],
+ ['sheep','Cừu · Mây','Xem lớp lông và chuyển động tựa đầu.'],
+ ['cow','Bò · Mật','Quan sát bước chân, hàm dưới và đuôi khi nghỉ.'],
+ ['meadow','Đồng cỏ','Fixture 16 con. Góc nhìn người chơi hướng ra xa hồ, chỉ một phần đàn nằm trong khung.']
+]){
+const card=document.createElement('figure')
+card.innerHTML='<a href="'+key+'.webp"><img alt="'+title+'" src="'+key+'.webp"></a><div class="row"><h3>'+title+'</h3></div><figcaption>'+note+'</figcaption>'
+if(key!=='meadow'){
+ const b=document.createElement('button')
+ b.textContent='Xem clip ▷'
+ b.setAttribute('aria-label','Xem clip '+title)
+ b.onclick=()=>{get('dialog h3').textContent=title;v.src=get('#movie').href=key+'.mp4';d.showModal();v.play()}
+ card.querySelector('.row').append(b)
+}
+get('#cards').append(card)
+}
+get('#close').onclick=()=>d.close()
+d.onclose=()=>v.pause()
+get('#slow').onclick=()=>v.playbackRate=.5
+get('#normal').onclick=()=>v.playbackRate=1
+</script>
+</html>
