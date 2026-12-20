@@ -97,23 +97,38 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
 })
 
 test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',async ({page})=>{
+  // Trigger at the first visible opening, not after a second trip through
+  // CDP. On a slow renderer that can already be a different player state.
+  await page.addInitScript(()=>{
+    let button: HTMLElement | null = null
+    new MutationObserver(()=>{
+      const skip=document.querySelector<HTMLElement>('.wake-skip')
+      if(!skip || button===skip || !skip.getBoundingClientRect().height) return
+      button=skip
+      const canvas = document.querySelector('canvas')!
+      if(!sessionStorage.lost){
+        sessionStorage.lost='yes'
+        const extension=canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!
+        canvas.addEventListener('webglcontextlost',()=>window.addEventListener('recover',
+          ()=>extension.restoreContext(),{once:true}),{once:true})
+        extension.loseContext()
+      }else{
+        const event=new KeyboardEvent('keydown',{code:'Space',cancelable:true})
+        window.dispatchEvent(event)
+        window.dispatchEvent(new KeyboardEvent('keyup',{code:'Space'}))
+        document.documentElement.dataset.skipped=String(event.defaultPrevented)
+      }
+    }).observe(document,{childList:true,subtree:true})
+  })
   await page.goto('/?quality=low&env=V6')
   const skip = page.locator('.wake-skip'), hud = page.locator('footer')
-  await skip.waitFor()
-  await page.evaluate(()=>{
-    const canvas = document.querySelector('canvas')!
-    const extension = canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!
-    canvas.addEventListener('webglcontextlost',()=>window.addEventListener('recover',()=>extension.restoreContext(),{once:true}),{once:true})
-    extension.loseContext()
-  })
   await expect(page.getByRole('alert')).toContainText('Mất kết nối')
   await expect(hud).toHaveCount(0)
   await page.evaluate(()=>window.dispatchEvent(new Event('recover')))
-  await skip.waitFor()
-  await page.keyboard.press('Space')
   await hud.waitFor()
+  await expect(page.locator('html')).toHaveAttribute('data-skipped','true')
   await page.getByRole('button',{name:'Đặt lại góc nhìn'}).click()
-  await expect(page.locator('.place')).not.toContainText('Nhà gỗ')
+  await expect(page.locator('.place')).toContainText('Hiên nhà')
   await page.evaluate(()=>{
     window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}))
     window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))
@@ -122,22 +137,35 @@ test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',
   await expect(skip).toHaveCount(0)
   expect(await page.evaluate(()=>performance.getEntriesByName('H17:complete').length)).toBe(1)
   await page.reload()
-  await skip.waitFor()
-  await page.keyboard.press('Space')
+  await hud.waitFor()
+  await expect(page.locator('html')).toHaveAttribute('data-skipped','true')
   await expect(page.locator('.place')).toContainText('Nhà gỗ')
 })
 
 test.describe('touch H17',()=>{
   test.use({viewport:{width:844,height:390},isMobile:true,hasTouch:true})
   test('VA-08C repeated taps, disabled audio and animation off', async ({page})=>{
-    await page.addInitScript(()=>Object.defineProperty(window,'AudioContext',{value:undefined}))
-    await page.goto('/?env=V5')
     const skip = page.locator('.wake-skip')
-    await skip.waitFor()
-    const box = (await skip.boundingBox())!
+    let send!: (box: DOMRect)=>void
+    const position=new Promise<DOMRect>(resolve=>{send=resolve})
+    await page.exposeFunction('firstButton',send)
+    await page.addInitScript(()=>{
+      Object.defineProperty(window,'AudioContext',{value:undefined})
+      new MutationObserver((_,obs)=>{
+        const el=document.querySelector('.wake-skip')
+        if(!el) return
+        obs.disconnect()
+        el.addEventListener('click',()=>{document.documentElement.dataset.tapped='true'},{once:true})
+        const report=(window as Window & {firstButton?:(box:DOMRect)=>void}).firstButton!
+        report(el.getBoundingClientRect().toJSON())
+      }).observe(document,{subtree:true,childList:true})
+    })
+    await page.goto('/?env=V5')
+    const box=await position
     expect(box.height).toBeGreaterThanOrEqual(48)
     for (let i=0;i<3;i++) await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
     await page.locator('footer').waitFor()
+    await expect(page.locator('html')).toHaveAttribute('data-tapped','true')
     await expect(page.locator('.place')).toContainText('Nhà gỗ')
     await expect(page.locator('footer [aria-pressed=true]')).toHaveAccessibleName('Bàn tay')
     await page.getByRole('button',{name:'Tạm dừng'}).tap()
