@@ -1,4 +1,5 @@
 import { MathUtils, type Group, type Vector3 } from 'three'
+import { species } from '../animals/config'
 import { progress, stations, touchAt } from '../animals/gesture'
 import type { Agent } from '../animals/ai'
 import type { FarmSession } from '../farm/session'
@@ -9,6 +10,8 @@ import type { Point } from '../world/layout'
 export class Response {
   head!: Group
   torso!: Group
+  feet: Group[] = []
+  fleece = 1
   extra = 1
   surface = .2
   yaw = 0
@@ -24,17 +27,23 @@ export class Response {
     const speed = k === 'cow' ? 5 : k === 'sheep' ? 7 : k === 'duck' ? 9 : 11
     const station = g && g.species === k && (g.kind === 'food' || g.kind === 'water') &&
       age < g.duration && stations.get(g.intent.id)
-    const notice = station && Math.hypot(a.x-station.x, a.z-station.z) < 6 &&
+    if (k==='sheep') {
+      const sheep = session.inspection.herd.animals[a.index]!
+      const length = sheep.collected && sheep.produced===sheep.collected ? .78+.22*sheep.progress/(species.sheep.minutes*60) : 1
+      this.fleece = MathUtils.damp(this.fleece,length,6,dt)
+    }
+    const notice = station && age > .055*a.home.slot && Math.hypot(a.x-station.x, a.z-station.z) < 6 &&
       !['sleep', 'rest', 'home', 'pet', 'collect', 'eat', 'drink'].includes(a.mode)
+    const look = a.mode==='look' && a.elapsed>.09*a.home.slot && a.elapsed<2.86-.24*a.home.slot
     let direction = 0
-    if (notice || a.mode === 'look' || a.mode === 'pet') {
+    if (notice || look || a.mode === 'pet') {
       const scoop = age > .08 && hand ? hand : eye
       const point = notice ? (age < .64 ? scoop : station) : eye
       const angle = Math.atan2(point.x-a.x, point.z-a.z) - a.yaw
       direction = MathUtils.clamp(Math.atan2(Math.sin(angle), Math.cos(angle)), -.72, .72)
     }
     this.yaw = MathUtils.damp(this.yaw, direction, speed, dt)
-    this.look = MathUtils.damp(this.look, +(a.mode === 'look' || !!notice), speed, dt)
+    this.look = MathUtils.damp(this.look, +(look || !!notice), speed, dt)
     this.lift = MathUtils.damp(this.lift, notice && age < .64 ? .34 : .13*this.look, speed, dt)
     const pet = a.mode === 'pet' && g?.intent.id === a.home.id && g.kind === 'pet'
     const stroke = pet ? progress((age-touchAt.pet+.09)/.26) * (1-progress((age-1.16)/.6)) : 0
