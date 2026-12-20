@@ -1,0 +1,134 @@
+import { homePose } from '../core/preview'
+import type { FarmSession } from '../farm/session'
+import { bedside, mattress } from './cabin'
+import { groundAt } from './ground'
+import { land, player, type Point } from './layout'
+import { traverse, walkable, type Obstacles } from './navigation'
+
+const aisle = mattress.z - mattress.length/2 - .45
+
+// Require a continuous capsule path down the side of the bed and into
+// the open aisle. Recheck dynamic bodies when actually handing over.
+function clear(p: Point, obstacles: Obstacles, porch = false) {
+  const floor = groundAt(p.x,p.z)
+  if (floor.support !== (porch ? 'porch' : 'cabin') || floor.height !== 0 ||
+      floor.ceiling < player.height || !walkable(p.x,p.z,obstacles)) return false
+  const z = porch ? -.75 : aisle
+  const path = traverse(p,0,z-p.z,obstacles,0,true,groundAt)
+  if (!path.grounded || Math.abs(path.z-z) > .001) return false
+  if (porch) return true
+  const across = traverse(path,1-path.x,0,obstacles,0,true,groundAt)
+  return across.grounded && Math.abs(across.x-1) < .001
+}
+
+export function bedExit(obstacles: Obstacles, entry?: Point) {
+  if (entry && clear(entry,obstacles)) return entry
+  for (const p of bedside.exits) if (clear(p,obstacles)) return p
+  for (const x of [bedside.exits[0]!.x, bedside.exits[1]!.x, mattress.x]) {
+    const p = { x, z: aisle }
+    if (clear(p,obstacles)) return p
+  }
+  for (const x of [0,1,-1]) if (clear({x,z:0},obstacles,true)) return {x,z:0}
+}
+
+function standing(obstacles: Obstacles) {
+  const p = bedExit(obstacles)
+  if (!p) return
+  const pose = homePose()
+  Object.assign(pose,p,{surface:groundAt(p.x,p.z)})
+  if (p.z) {
+    pose.yaw = Math.atan2(p.x+.43,p.z-2)
+    pose.pitch = -.085
+  }
+  return pose
+}
+
+export function ease(t: number) {
+  t = Math.max(0,Math.min(1,t))
+  return t*t*t*(10+t*(-15+6*t))
+}
+
+export const touchTime = 2.31
+export const push = (t:number) => ease((t-touchTime)/.58)
+export const release = (t:number) => ease((t-2.92)/.55)
+export const fold = (t:number) => Math.sin(Math.PI*push(t))*(1-release(t))
+
+// One instance per explicit play request, owned outside React. Retain the
+// player sample across View remounts, never serialize it with the farm.
+export class Wake {
+  readonly pose = {current: homePose()}
+  readonly eye = {x:0,y:0,z:0,yaw:0,pitch:0,fov:70,breath:0}
+  elapsed = 0
+  started = false
+  done = false
+  skip = false
+  suspended = false
+  private fresh = true
+  private steady = false
+  contact = false
+  reset = 0
+
+  phase(session: FarmSession, frame: boolean) {
+    if (session.status === 'loading') return 'loading'
+    if (session.status !== 'ready' || this.suspended) return 'waiting'
+    if (session.farm.pendingCatch || session.savingCatch) return 'recovery'
+    if (!frame || !this.started) return 'ready'
+    if (this.done) return 'play'
+    return this.elapsed < 3 ? 'waking' : this.elapsed < 4 ? 'sitting' : 'standing'
+  }
+
+  freeze() { this.fresh = true }
+
+  advance(session: FarmSession, dt: number, enabled: boolean, steady: boolean) {
+    this.contact = false
+    if (this.done || this.suspended || !session.writable) {
+      this.freeze()
+      return false
+    }
+    if (!this.started) {
+      const pose = standing(session.obstacles)
+      if (!pose) return false
+      this.pose.current = pose
+      this.started = true
+      this.steady = steady
+      performance.mark('H17:start')
+    }
+    const before = this.elapsed
+    if (!this.fresh) this.elapsed += dt
+    this.fresh = false
+    if (this.skip || !enabled || this.elapsed >= (this.steady ? .85 : 5) - 1e-9) {
+      const pose = standing(session.obstacles)
+      if (!pose) return false
+      this.pose.current = pose
+      this.done = true
+      performance.mark('H17:complete')
+      return true
+    }
+    this.contact = !this.steady && before < touchTime && this.elapsed >= touchTime && this.elapsed < 2.88
+    return false
+  }
+
+  get time() { return this.steady || this.done || (this.started && !this.pose.current.z) ? 5 : this.elapsed }
+  get darkness() { return 1-ease(this.elapsed/(this.steady ? .85 : 1.08)) }
+
+  view(fov: number) {
+    const t = this.time, p = this.pose.current, eye = this.eye
+    const lie = bedside.lying, sit = bedside.sitting
+    const side = p.x > mattress.x ? 1 : -1
+    const edge = mattress.x + side*(mattress.x-sit.x)
+    const lift = ease((t-2.76)/1.28), roll = ease((t-2.85)/1.29)
+    const lean = ease((t-3.77)/1.12), rise = ease((t-4.11)/.89)
+    const glance = ease((t-.55)/1.16), down = ease((t-1.09)/1.34)
+    const look = ease((t-2.73)/1.18), turn = ease((t-3.8)/1.18)
+    const seatedYaw = Math.atan2(edge+.49,sit.z-2)
+    const arc = Math.sin(Math.PI*lean)
+    eye.x = lie.x+(edge-lie.x)*roll+(p.x-edge)*lean
+    eye.z = lie.z+(sit.z-lie.z)*roll+(p.z-sit.z)*lean-.083*arc
+    eye.y = land.level+lie.y+(sit.y-lie.y)*lift+.068*Math.sin(Math.PI*lift)
+      -.047*arc+(player.eye+p.lift-sit.y)*rise
+    eye.pitch = .39-.081*glance-.977*down+.594*look-.048*arc+(p.pitch+.074)*turn
+    eye.yaw = lie.yaw+.064*glance-(lie.yaw+.064)*down+seatedYaw*look+(p.yaw-seatedYaw)*turn
+    eye.fov = fov
+    return eye
+  }
+}

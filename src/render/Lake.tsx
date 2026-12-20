@@ -40,6 +40,8 @@ import { hands } from './hands'
 import { along, fishingSpot } from '../fishing/cast'
 import { careRhythm, haptic, presentContacts } from './contact'
 import type { FarmSession } from '../farm/session'
+import type { Wake } from '../world/wake'
+import type { RefObject } from 'react'
 import type { FarmAudio } from '../audio/farm'
 
 type Props = CameraOptions & {
@@ -47,6 +49,11 @@ type Props = CameraOptions & {
   session: FarmSession
   sound: FarmAudio
   input: Input
+  wake: Wake
+  enabled: boolean
+  veil: RefObject<HTMLDivElement | null>
+  complete: () => void
+  lost: boolean
   reset: number
   paused: boolean
   onReady: (ready: true) => void
@@ -80,14 +87,15 @@ function build(profile: Graphics) {
 }
 
 // Only the completed screen pass counts. The mirror renders the same scene first.
-function useFirstFrame(onReady: Props['onReady']) {
+function useFirstFrame(onReady: Props['onReady'], lost: boolean) {
   const scene = useThree((state) => state.scene)
   useLayoutEffect(() => {
+    if (lost) return
     const previous = scene.onAfterRender
     let frame = 0
     scene.onAfterRender = function (renderer, ...args) {
       previous.call(this, renderer, ...args)
-      if (renderer.getRenderTarget() !== null) return
+      if (renderer.getRenderTarget() !== null || renderer.getContext().isContextLost()) return
       scene.onAfterRender = previous
       frame = requestAnimationFrame(() => {
         if (!renderer.getContext().isContextLost()) onReady(true)
@@ -97,12 +105,12 @@ function useFirstFrame(onReady: Props['onReady']) {
       scene.onAfterRender = previous
       cancelAnimationFrame(frame)
     }
-  }, [scene, onReady])
+  }, [scene, onReady, lost])
 }
 
 function View(props: Props & { profile: Graphics }) {
-  useFirstFrame(props.onReady)
-  const { input, paused, reset, steady, onHud, session, sound } = props
+  useFirstFrame(props.onReady, props.lost)
+  const { input, wake, paused, reset, steady, onHud, session, sound } = props
   const gl = useThree((state) => state.gl)
   const requestDraw = useThree(state => state.invalidate)
   const { profile } = props
@@ -122,8 +130,8 @@ function View(props: Props & { profile: Graphics }) {
   const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())
   const environment = props.environment
-  const previous = useRef(homePose())
-  const pose = useRef(homePose())
+  const pose = wake.pose
+  const previous = useRef(pose.current)
   const motion = useMemo(() => new EyeMotion(), [])
   const skip = useRef(true)
   const warned = useRef(false)
@@ -164,13 +172,16 @@ function View(props: Props & { profile: Graphics }) {
   useEffect(() => () => disposeScene(world, effects.group, beds.group, flock.group, rig.group,
     highlight.group, cabin.group, shelf.group, stove.group),
   [world, effects, beds, flock, rig, highlight, cabin, shelf, stove])
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (wake.reset === reset) return
+    wake.reset = reset
+    input.clear()
     interaction.interrupt(pose.current)
     previous.current = pose.current = homePose()
     motion.reset()
     interaction.update(pose.current, 'cancel', 0)
     hudTime.current = 0
-  }, [reset, interaction, motion])
+  }, [reset, interaction, motion, input, wake, pose])
   useEffect(() => {
     rig.motion.reset(interaction.slot)
     rig.water.reset()
@@ -182,7 +193,8 @@ function View(props: Props & { profile: Graphics }) {
   // Collapse interpolation before that draw, and skip elapsed time on resume.
   useLayoutEffect(() => {
     skip.current = true
-    if (paused) {
+    wake.freeze()
+    if (paused && wake.done) {
       previous.current = pose.current = stop(pose.current)
       motion.reset()
       session.fishing.interrupt()
@@ -190,7 +202,16 @@ function View(props: Props & { profile: Graphics }) {
       session.stopPresentation()
       requestDraw()
     }
-  }, [paused, session, interaction, motion, requestDraw])
+  }, [paused, session, interaction, motion, requestDraw, pose, wake])
+
+  useLayoutEffect(() => {
+    if (!props.lost) {
+      reflection.dirty = true
+      shadowReady.current = false
+      if (wake.done) cabin.drape(5)
+      requestDraw()
+    }
+  }, [props.lost, reflection, wake, cabin, requestDraw])
 
   function finishMaps(warm: boolean) {
     for (const paint of pending.splice(0)) paint()
@@ -207,6 +228,7 @@ function View(props: Props & { profile: Graphics }) {
   }
 
   useFrame(({ camera, scene, invalidate }, dt) => {
+    if (props.lost || (!wake.done && gl.getContext().isContextLost())) return
     const line = session.fishing
     let landing = 0
     const hidden = document.hidden
@@ -217,7 +239,34 @@ function View(props: Props & { profile: Graphics }) {
       air.shelter.sync(session.farm.unlocks)
       session.fixtures.automatic = air.sky.value.lamps
     }
-    const { alpha, dropped } = loop.current.advance(paused || hidden || skip.current ? 0 : dt, (seconds, _, pulse) => {
+    const opening = !wake.done
+    const blocked = paused || hidden || wake.suspended || session.status !== 'ready' ||
+      session.savingCatch || !!session.farm.pendingCatch
+    if (opening && !blocked) {
+      const before = wake.elapsed
+      if (wake.advance(session,dt,props.enabled,steady)) {
+        previous.current = pose.current
+        motion.reset()
+        rig.motion.reset(0)
+        input.clear()
+        input.interrupted = false
+        input.stopMotion = false
+        sound.stopBlanket()
+        hudTime.current = 0
+        props.complete()
+      } else if (wake.started) {
+        const delta = wake.elapsed-before
+        air.tick(pose.current,delta,session.farm.unlocks,environment.read())
+        session.fixtures.automatic = air.sky.value.lamps
+        session.fixtures.room(delta,pose.current)
+        uniforms.time.value += delta
+        foliage.tick(pose.current,delta,air,steady)
+        sound.outdoor(air,undefined,false,pose.current,session.fixtures)
+        if (wake.contact) sound.rustle()
+      }
+      if (props.veil.current) props.veil.current.style.opacity = String(wake.darkness)
+    }
+    const { alpha, dropped } = opening ? {alpha:0,dropped:0} : loop.current.advance(blocked || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
       const before = line.phase
       input.checkHolds()
@@ -272,7 +321,7 @@ function View(props: Props & { profile: Graphics }) {
       }
       uniforms.time.value += seconds
     })
-    skip.current = hidden
+    skip.current = blocked || opening
     if (dropped && !warned.current) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
@@ -280,8 +329,8 @@ function View(props: Props & { profile: Graphics }) {
     effects.update(pose.current,steady,session.fixtures.fire ? session.fixtures.warmth : 0)
     uniforms.ringGain.value = steady ? .42 : 1
     field.update(pose.current)
-    const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
-    session.fixtures.view(eye, steady)
+    const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
+    if (!opening) session.fixtures.view(eye, steady)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
@@ -304,7 +353,13 @@ function View(props: Props & { profile: Graphics }) {
       // The pending decision pauses simulation. Only the view model lifts the fish.
       const showCatch = line.phase === 'Caught' && !document.hidden
       const quarter = Math.floor(rig.motion.rod.turn * 2 / Math.PI)
-      rig.update(camera, pose.current, session, interaction.slot, paused && !showCatch ? 0 : dt, eye.breath, steady, landing,
+      if (opening) cabin.drape(wake.time)
+      else if (session.fixtures.rest?.body.kind === 'bed' && !steady) {
+        cabin.drape(2.89-.58*session.fixtures.rest.amount)
+      } else cabin.drape(5)
+      if (opening && !wake.done) {
+        rig.uncover(wake.time)
+      } else rig.update(camera, pose.current, session, interaction.slot, opening || (paused && !showCatch) ? 0 : dt, eye.breath, steady, landing,
         interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
         care && flock.anchor(care.intent.id, care.kind === 'pet'), grip, ornament)
       if (showCatch && rig.catchRig.lifting) invalidate()
@@ -346,16 +401,16 @@ function View(props: Props & { profile: Graphics }) {
     }
     beds.animate(session, rig)
     if (warm) gl.compile(flock.group, camera, scene)
-    if (!paused) {
+    if (!paused && !opening) {
       rhythm(care, session.time, sound)
       presentContacts(session.contacts, session.time, sound, input.touchAim && !steady ? haptic : undefined)
       if (!session.fixtures.drink && !session.serving) sound.stopServing()
       session.careSound = undefined
     }
-    const body = paused || session.serving ? undefined : interaction.target
-    const id = paused ? '' : interaction.aimId
+    const body = opening || paused || session.serving ? undefined : interaction.target
+    const id = opening || paused ? '' : interaction.aimId
     hudTime.current -= dt
-    if (id !== input.aimId || hudTime.current <= 0) {
+    if ((!opening || wake.done) && (id !== input.aimId || hudTime.current <= 0)) {
       onHud(interaction.hud(pose.current))
       hudTime.current = 0.125
     }

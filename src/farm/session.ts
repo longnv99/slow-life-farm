@@ -84,6 +84,26 @@ export class FarmSession {
     this.notify()
   }
 
+  // pagehide releases the Web Lock. Never replace in-memory state during
+  // a persisted restore or let a stale page write over another tab.
+  async reacquire(open: () => Promise<SaveRepository<Farm>>) {
+    await this.flush()
+    if (this.status !== 'ready' && this.status !== 'locked') return
+    try {
+      const repository = await open()
+      if (repository.readOnly) this.status = 'locked'
+      else {
+        const current = await repository.load()
+        if (!this.loaded || (current?.revision ?? null) !== this.revision) throw Error('Revision conflict')
+        this.repository = repository
+        this.status = 'ready'
+      }
+    } catch {
+      this.status = 'error'
+    }
+    this.notify()
+  }
+
   // Stock changes are immutable. An older in-flight save cannot confirm a newer pickup.
   get inventoryPending() {
     return this.loaded && this.committed.inventory !== this.farm.inventory

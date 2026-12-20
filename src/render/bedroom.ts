@@ -1,3 +1,5 @@
+import type { Mesh } from 'three'
+import { ease, fold, push } from '../world/wake'
 import { bedside, dresser, mattress } from '../world/cabin'
 import { body, dark, oak, honey, flax, cream, brass, half, type Workshop, type V } from './workshop'
 import { Upholstery } from './upholstery'
@@ -90,9 +92,10 @@ export function bedroom(a:Workshop) {
   const cuff=(u:number,v:number):V=>{
     const [cx,y,cz]=surface(u,.87+.13*v)
     const curl=Math.sin(v*Math.PI)
-    const pin=Math.exp(-((u-.1875)**2+(v-.5)**2)*106)
+    const targetX=u<.303 ? hem.x : 2*bedside.lying.x-hem.x
+    const pin=Math.exp(-((u-(u<.303 ? .1875 : .421875))**2+(v-.5)**2)*106)
     return [
-      cx+.022*(u-.5)+(hem.x-cx-.022*(u-.5))*pin,
+      cx+.022*(u-.5)+(targetX-cx-.022*(u-.5))*pin,
       y+.009+curl*.052+(hem.y-y-.009-curl*.052)*pin,
       cz+.028*curl+(hem.z-cz-.028*curl)*pin,
     ]
@@ -103,4 +106,32 @@ export function bedroom(a:Workshop) {
     return [cx+.009*(u-.5),y+.005,cz]
   })
   return quilt
+}
+
+// Precompute the falloff in the undeformed sheet once. The folded edge,
+// embroidery and lining all follow the same displacement, including H06.
+export function drape(mesh: Mesh) {
+  const positions = mesh.geometry.getAttribute('position')
+  const base = positions.array.slice()
+  const weights = new Float32Array(positions.count)
+  for (let i=0;i<positions.count;i++) {
+    const dx = positions.getX(i)-bedside.lying.x
+    const z = positions.getZ(i)
+    weights[i] = ease((z-7.91)/.81)*ease((.94-Math.abs(dx))/.64)
+  }
+  let last = 0
+  return (time:number) => {
+    if (time >= 2.89 && last === 1) return
+    const slide = push(time)
+    if (last === slide) return
+    last = slide
+    const lift = .052*fold(time)
+    for (let i=0;i<positions.count;i++) {
+      const w = weights[i]!
+      if (!w) continue
+      positions.setY(i,base[3*i+1]!+w*(lift+.062*(1-w)*slide))
+      positions.setZ(i,base[3*i+2]!-.18*w*slide)
+    }
+    positions.needsUpdate = true
+  }
 }

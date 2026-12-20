@@ -46,6 +46,14 @@ export class FarmAudio {
   private noise?: AudioBuffer
   private feet?: Footsteps
   private serving?: GainNode
+  private blanket: StereoPannerNode | undefined
+  stopBlanket() {
+    this.blanket?.disconnect()
+    this.blanket = undefined
+  }
+  rustle() {
+    if (this.context?.state === 'running') this.blanket = this.emit('cloth')
+  }
   stopServing() {
     this.serving?.disconnect()
     delete this.serving
@@ -115,6 +123,7 @@ export class FarmAudio {
   }
 
   dispose() {
+    this.stopBlanket()
     this.stopServing()
     void (this.context ?? this.prepared)?.close()
     delete this.context
@@ -234,6 +243,10 @@ export class FarmAudio {
   }
 
   play(action: keyof typeof sounds, point?: Point) {
+    this.emit(action,point)
+  }
+
+  private emit(action: keyof typeof sounds, point?: Point) {
     const ctx = this.context
     if (this.muted || !ctx || !this.noise || !this.bus || !this.mix.sfx) return
     if (action === 'Reeling') {
@@ -316,5 +329,6 @@ export class FarmAudio {
       tone.start(t)
       tone.stop(t + 0.36)
     }
+    return output
   }
 }

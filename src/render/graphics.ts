@@ -88,9 +88,10 @@ export class Reflection {
       // At grazing angles the support point can be far outside the image.
       // Any in-frame ray projects at least distance * cos(half diagonal FOV).
       const distance = Math.hypot(mirror.position.x, mirror.position.z-land.lakeZ) - half
-      // At least 19 m of dry ground separates the eye and the water.
+      // From the back of the cabin the sofa and sill also hide the near bank.
       // Retain the skyline and large structures, not individual farm props.
-      this.distant = this.low && distance > (this.distant ? 19 : 22)
+      this.distant = this.low && (distance > (this.distant ? 19 : 22) ||
+        (mirror.position.z > 7 && mirror.position.z < 10 && Math.abs(mirror.position.x) < 5))
       if (this.distant) mirror.layers.set(landscapeLayer)
       const projection = mirror.projectionMatrix.elements
       const diagonal = Math.hypot(1, 1/projection[0], 1/projection[5])

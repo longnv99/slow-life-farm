@@ -321,3 +321,14 @@ main:has(.line-hud:is([data-phase=Waiting],[data-phase=Casting])) .action { visi
 @media (any-pointer:coarse) and (max-width:639px) {
   .stop-tool { bottom:calc(max(140px,env(safe-area-inset-bottom) + 130px) + 124px) }
 }
+
+.wake-veil, .fallback { position: fixed; inset: 0; background: #0c100f }
+.scene:has(.wake-veil)::after { display: none }
+@media (pointer: coarse) { main .wake-skip { top: max(85px, 29vh); bottom: auto } }
+.wake-skip {
+  position: absolute; right: max(var(--gutter),env(safe-area-inset-right));
+  bottom: max(24px,env(safe-area-inset-bottom)); min-height: 48px; min-width: 108px;
+  justify-content: center; gap: 12px; padding: 0 20px; width: auto; white-space: nowrap; background: #182922d9;
+  color: #fff3d5; border: 1px solid #f9eaca66; border-radius: 28px;
+  touch-action: manipulation;
+}

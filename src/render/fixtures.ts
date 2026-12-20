@@ -69,7 +69,7 @@ export function furniture(map: Texture | null = null) {
     // The side and rear walls hide the dense interior from the farm.
     const behind=camera && range>9 && camera.position.z>2.6
     fire(f,steady,!behind && range<29)
-    room(pendant.intensity/24, behind ? Infinity : range, day, f.warmth)
+    room.illuminate(pendant.intensity/24, behind ? Infinity : range, day, f.warmth)
     china.visible=!behind && range<16
     align(shutter, f.window.body)
     align(drawer, f.drawer.body)
@@ -92,5 +92,5 @@ export function furniture(map: Texture | null = null) {
     if (china.visible) for (const tray of trays) grip = tray.update(f,camera,steady) ?? grip
     return grip
   }
-  return { group, update, pendant, flowers, door, drawer, shutter, trays, store }
+  return { group, drape: room.drape, update, pendant, flowers, door, drawer, shutter, trays, store }
 }
