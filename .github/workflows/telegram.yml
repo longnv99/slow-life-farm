@@ -1,7 +1,7 @@
 name: Thông báo PR qua Telegram
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, edited, closed]
   workflow_dispatch:
 
@@ -9,12 +9,13 @@ permissions: {}
 
 jobs:
   notify:
-    # Không gửi lại khi chạy lại workflow, đóng không merge hoặc sửa PR đã đóng.
+    # Chỉ báo PR cùng kho ở lần chạy đầu. Bỏ qua PR đóng không merge và chỉnh sửa sau khi đóng.
     if: >-
       github.run_attempt == '1' &&
       (github.event_name == 'workflow_dispatch' ||
-       (github.event.action == 'closed' && github.event.pull_request.merged) ||
-       (github.event.action != 'closed' && github.event.pull_request.state == 'open'))
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        ((github.event.action == 'closed' && github.event.pull_request.merged) ||
+         (github.event.action != 'closed' && github.event.pull_request.state == 'open'))))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
