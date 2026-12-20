@@ -27,7 +27,10 @@ export default class Reporter {
 
   onTestEnd(test, result) {
     this.started.delete(test)
-    this.finished.push({ id: test.id, status: result.status, duration: result.duration })
+    const error = result.errors.map(e => e.stack ?? e.message ?? '').join('\n').slice(0, 8000)
+    this.finished.push({ id:test.id, status:result.status, duration:result.duration, error:error || undefined })
+    // A killed group is never a receipt. Preserve completed evidence for triage.
+    writeFileSync('progress.json', JSON.stringify(this.finished))
   }
 
   onEnd(result) {

@@ -51,3 +51,39 @@ export function impact(files, paths = [...tree('src'), ...tree('tests')],
   }
   return { catalog, helpers, related: [...related] }
 }
+
+// Narrow unit receipts only when the complete local import closure is known.
+// Runtime assets, configuration, tooling, test helpers and environment stay
+// global. E2E receipts always depend on the entire build and dist.
+export function unitDependencies(suites, paths, read = path => readFileSync(path,'utf8')) {
+  const available = new Set(paths)
+  const { preProcessFile } = createRequire(import.meta.url)('typescript')
+  const edges = new Map()
+  function imports(path) {
+    if (edges.has(path)) return edges.get(path)
+    const source = read(path)
+    const links = []
+    let bounded = !/\b(?:require|readFileSync|readFile|fetch)\s*\(|import\.meta\.(glob|url)|\bimport\s*\(\s*[^'"\s]/.test(source)
+    for (const {fileName} of preProcessFile(source).importedFiles) {
+      if (!fileName.startsWith('.')) {
+        if (!/^(vitest|react|three|@react-three\/fiber)(\/|$)/.test(fileName)) bounded = false
+        continue
+      }
+      const base = posix.join(posix.dirname(path),fileName).replace(/\.jsx?$/,'')
+      const dependency = ['', '.ts','.tsx','/index.ts','/index.tsx'].map(s => base+s).find(f => available.has(f))
+      if (!dependency) bounded = false
+      else if (/\.tsx?$/.test(dependency)) links.push(dependency)
+    }
+    edges.set(path,bounded ? links : null)
+    return edges.get(path)
+  }
+  return new Map(suites.map(suite => {
+    const visited = new Set([suite])
+    for (const path of visited) {
+      const next = imports(path)
+      if (!next) return [suite,null]
+      for (const link of next) visited.add(link)
+    }
+    return [suite,[...visited].sort()]
+  }))
+}

@@ -30,12 +30,14 @@ export const modules = {
   gardenTool:[2, 'hands gardening contact', 'hands gardening contact target', ''],
   rod:       [2, 'hands fishing', 'hands fishing', ''],
   water:     [2, 'graphics surroundings hands fishing', 'scene surroundings fishing hands', ''],
+  artwork:   [2, 'graphics surroundings', 'scene surroundings', ''],
   landscape: [2, 'world', 'scene', ''],
   bagView:   [2, 'inventory', 'inventory', 'scene'],
   architecture: [3],
 }
 
 const rules = [
+  [/^(src\/(render|assets)\/|public\/).*\.(webp|jpe?g|png|avif|ktx2)$/i, 'artwork'],
   [/^src\/(core\/(environment|weather|meteo)\.ts|ui\/(Weather\.tsx|weather\.css))$/, 'environment'],
   [/^src\/(world\/decor\.ts|render\/decor\.ts|ui\/(Homestead\.tsx|homestead\.css))$/, 'decor'],
   [/^src\/(farm\/cooking\.ts|ui\/(Kitchen\.tsx|kitchen\.css)|render\/kitchen\.ts)$/, 'cooking'],
@@ -68,7 +70,7 @@ const rules = [
   [/^tests\/(hands|garden-actions|hand-cost)\.mjs$/, 'hands'],
   [/^tests\/controls\.mjs$/, 'input'],
   [/^tests\/(loading(-profile)?|capture)\.mjs$/, 'loading'],
-  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter|policy|performance|history|lifecycle)\.mjs)$/, 'infra'],
+  [/^(package\.json|playwright\.config\.ts|eslint\.config\.js|scripts\/test-(changes|strategy|strategy\.test|impact|runtime|reporter|policy|performance|history|lifecycle|hybrid|environment|handoff|browser|simulation|hybrid\.test)\.mjs)$/, 'infra'],
 ]
 
 const tasks = { auto: 0, fix: 1, 'sub-phase': 2, phase: 2, milestone: 2, release: 3, architecture: 3, unknown: 3, 'render-architecture': 3, phase11: 2 }
@@ -102,7 +104,10 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
   related = [], helpers = [], catalog = [], patches, perf, route }) {
   const performance = performancePlan({ files, scope, task, perf, route, patches })
   if (!Object.hasOwn(tasks, task) || !/^T[0-3]$/.test(tier)) throw Error('Invalid --task or --tier')
-  let level = Math.max(tasks[task], Number(tier[1]))
+  const docsOnly = !scope.length && files.length && files.every(f =>
+    /^(docs\/|phases\/|[^/]+\.md$|\.gitignore$|\.editorconfig$)/.test(f))
+  const floor = docsOnly && ['fix','sub-phase'].includes(task) ? 0 : tasks[task]
+  let level = Math.max(floor, Number(tier[1]))
   const reasons = ['task=' + task + ', minimum=' + tier]
   const fullReasons = []
   if (tier === 'T3') fullReasons.push('explicit full regression request')

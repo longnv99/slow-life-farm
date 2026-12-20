@@ -9,11 +9,12 @@ export async function sample(page: Page, route: string, browser: string) {
     throw Error('Invalid sample protocol')
   const cdp = await page.context().newCDPSession(page)
   const before = await cdp.send('Runtime.getHeapUsage')
-  const metrics = await page.evaluate(async ms => {
+  const metrics = await page.evaluate(async ({ms, expected}) => {
     const state = window as Window & { draws?: number }
     const gl = document.querySelector('canvas')!.getContext('webgl2')!
     const ext = gl.getExtension('WEBGL_debug_renderer_info')
     const gpu = ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
+    if (expected && gpu !== expected) throw Error('Game GPU differs from the verified renderer')
     const deltas: number[] = [], calls: number[] = []
     let last = await new Promise<number>(requestAnimationFrame)
     const start = last
@@ -33,7 +34,7 @@ export async function sample(page: Page, route: string, browser: string) {
       fps: 1000 / quantile(.5), p95: quantile(.95), p99: quantile(.99), maxFrameMs: sorted.at(-1),
       longFrames50ms: deltas.filter(t => t > 50).length, longFrames100ms: deltas.filter(t => t > 100).length,
       medianDraws: calls[Math.floor(calls.length / 2)], maxDraws: calls.at(-1) }
-  }, duration)
+  }, { ms:duration, expected:process.env.FARM_EXPECTED_GPU })
   const after = await cdp.send('Runtime.getHeapUsage')
   await cdp.detach()
   if (!metrics.medianDraws || !metrics.gpu) throw Error('Incomplete frame or GPU data')

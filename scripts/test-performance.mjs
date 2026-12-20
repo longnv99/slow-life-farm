@@ -52,13 +52,13 @@ export function compatible(record, key, now = Date.now()) {
 }
 
 export function perfContext(plan, options, diff, build, dist) {
-  if (plan.tier === 'P0' || plan.tier === 'P3') return null
+  if (plan.tier === 'P0' || plan.tier === 'P3' || !options.machine?.hardware) return null
   const conditions = options.conditions
   const protocol = browserKey(require('@playwright/test').chromium, digest([
     ...tree('tests/performance'), 'tests/browser/depth.spec.ts', 'tests/browser/support.ts',
     'tests/fullFarm.ts', 'playwright.config.ts','package-lock.json','scripts/test-performance.mjs',
   ], [environmentInputs(process.env), process.version, process.arch, hostname(), release(),
-    Intl.DateTimeFormat().resolvedOptions().timeZone, conditions, plan.route, plan.seconds]), 1)
+    Intl.DateTimeFormat().resolvedOptions().timeZone, conditions, plan.route, plan.seconds, options.machine.browsers.chromium]), 1)
   const key = digest([], [protocol, build, dist])
   const index = 'test-results/performance-' + protocol
   function read(suffix, expected) {
@@ -73,11 +73,12 @@ export function perfContext(plan, options, diff, build, dist) {
   const previous = read('-before.json', digest([], [diff.base,protocol]))
   const current = read('-current.json',key)
   return { key, index, protocol, previous, current, capture: !current && depth[plan.route],
-    env: { ...process.env, FARM_ROUTE: plan.route, FARM_SAMPLE_MS: String(plan.seconds * 1000) } }
+    env: { ...process.env, FARM_EXPECTED_GPU: options.machine.browsers.chromium.renderer, FARM_ROUTE: plan.route, FARM_SAMPLE_MS: String(plan.seconds * 1000) } }
 }
 
 export async function measure(plan, options, diff, build, dist, cwd, ctx) {
   if (plan.tier === 'P0') return
+  if (!options.machine?.hardware) throw Error('Measurement requires a verified local hardware renderer')
   if (plan.tier === 'P3') {
     console.log('P3:', ...plan.reasons)
     for (const route of routes) {

@@ -18,6 +18,8 @@
     "test:final": "node scripts/test-changes.mjs --mode final",
     "test:delta": "node scripts/test-changes.mjs --mode delta",
     "test:report": "node scripts/test-changes.mjs --mode report",
+    "test:hardware": "node scripts/test-changes.mjs --hardwareOnly",
+    "test:simulate": "node scripts/test-simulation.mjs",
     "test:phase": "node scripts/test-changes.mjs --task phase",
     "test:milestone": "node scripts/test-changes.mjs --task milestone",
     "test:release": "node scripts/test-changes.mjs --task release",
