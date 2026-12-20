@@ -1,6 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### 09.6 · D111 · VA-06 PARTIAL
+
+**Implementation** · [Bản hình ảnh và chuyển động](docs/evidence/09.6/README.md) tại `99c4261` từ main `d74400f` đã chứa PR #5. [Bảng ảnh và clip](docs/evidence/09.6/review.html) · [Kết quả và lệnh máy thật](docs/evidence/09.6/TESTS.md).
+
+**Development Acceptance** · Chủ dự án cho phép riêng hình ảnh và hoạt ảnh 09.6 theo D85 dù VA-05 PARTIAL. [D111](docs/DECISIONS.md) dừng tại PR vào main. **Art Approval** · Chủ dự án đã duyệt 09.5 và 09.5A. 09.4 và 09.6 chưa được duyệt. **Release Acceptance** · Chưa đạt. Giữ mọi issue, FAIL, UNVERIFIED và các queue riêng theo nguồn, gồm 96 ID 09.5A. Không tự merge, deploy hay mở 09.7. Các trạng thái và điểm dừng bên dưới là lịch sử.
+
 ### 09.5A · D110 · VA-05 PARTIAL
 
 **Implementation** · Trên PR #5, `2490bb1` cô lập Vite và trình duyệt khi chẩn đoán D108. `2da1865` chỉnh cây, đất và giỏ. [Tiến độ](docs/PROGRESS.md#d110) · [So sánh](docs/evidence/09.5A/review.html) · [Kết quả và nghĩa vụ máy thật](docs/evidence/09.5A/README.md).

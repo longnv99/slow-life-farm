@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 09.6 · 20/12/2026 · Đàn
+
+Hình học, màu đỉnh, rig, chuyển động và shader do dự án tạo bằng Three.js trong [animalCoat](../src/render/animalCoat.ts), [animalBatch](../src/render/animalBatch.ts), [animalMotion](../src/render/animalMotion.ts), [chickens](../src/render/chickens.ts) và [livestock](../src/render/livestock.ts). Giữ texture bóng tiếp xúc tạo ở runtime. Không thêm asset bên ngoài, decoder, dependency hoặc CDN. [WebP, MP4 và dữ liệu](evidence/09.6/README.md) chỉ trong hồ sơ. D111 cập nhật duyệt mỹ thuật 09.5/09.5A, 09.6 đang chờ.
+
 ## 09.5A · 20/12/2026 · Vườn và giỏ
 
 [Ảnh đối chiếu và clip](evidence/09.5A/review.html) · Tài sản do dự án tạo bằng Three.js. [Lưới cây](../src/render/plants.ts), [tile đất](../src/render/batch.ts) và [shader luống](../src/render/garden.ts) dùng lại hệ thống 09.5. Quả trên cây và trong giỏ dùng cùng hàm tạo hình. Giữ giỏ đan và vật liệu dùng chung. Không thêm texture ngoài, thư viện, giấy phép hoặc dữ liệu save. Ảnh WebP, MP4 và JSON chỉ trong hồ sơ. [Chi phí](evidence/09.5A/cost.json), mỹ thuật chưa duyệt.

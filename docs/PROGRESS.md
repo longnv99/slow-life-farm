@@ -34,6 +34,7 @@
 | [09.4 · Water & Fishing Visuals](../phases/09.4-water.md) | PARTIAL | [VA-04](evidence/09.4/README.md) · A–H đã triển khai. [Điều tra D107](#d107). [Ảnh và clip](evidence/09.4/review.html). Chờ duyệt hình và nghiệm thu. |
 | [09.5 · Farming Visuals & Effects](../phases/09.5-crops.md) | PARTIAL | [D109](#d109) · [Ảnh và clip](evidence/09.5/review.html) · [VA-05](evidence/09.5/README.md) · Art Approval APPROVED · D111 |
 | [09.5A · Farming Visual Polish & Test Stability](evidence/09.5A/README.md) | PARTIAL | [D110](#d110) · [So hình](evidence/09.5A/review.html) · Art Approval APPROVED · D111 |
+| [09.6 · Animal Models & Animation](../phases/09.6-animals.md) | PARTIAL | [D111](#d111) · [Năm loài](evidence/09.6/review.html) · [VA-06](evidence/09.6/TESTS.md) |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
@@ -42,9 +43,15 @@ Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, ne
 
 <a id="d111"></a>
 
-## 09.6 · D111 · VA-06 PARTIAL
+## 09.6 · D111 · 20/12/2026 · VA-06 PARTIAL
 
 [D111](DECISIONS.md) · Chủ dự án duyệt mỹ thuật 09.5 và 09.5A tại PR #5, merge `d74400f`. Mở riêng hình ảnh và hoạt ảnh 09.6. Giữ VA-05 PARTIAL. Các điểm dừng bên dưới là lịch sử.
+
+**Implementation** · [Năm loài](evidence/09.6/README.md) từ `d74400f` đến `99c4261`. Gà và bò làm mẫu trước khi nhân rộng. Giữ Agent, nhịp farm và giao dịch. Có kiểm thử mới cho chân trụ, đỉnh lưới, tiếp xúc máng, culling và lông sau thu. [So V3 và xem clip](evidence/09.6/review.html).
+
+**Kiểm thử** · [D108 dalat096](evidence/09.6/TESTS.md) T2 Extended / P2 meadow. test:changed run-Iua9J7 408 unit đạt, 19 Chromium FAIL. test:delta run-w8eR67 đạt strategy 78, typecheck, lint, 68 unit mới, dùng lại 20 tệp, build Lake-DtRFsHXp.js. Chromium 3 PASS, 20 FAIL, 0 BLOCKED_ENVIRONMENT, 83 DEFERRED_HARDWARE, 0 UNVERIFIED, 0 CACHED_PASS. [Queue](evidence/09.6/hardware.json) 103 ID, 26 ưu tiên. Còn VA06-01–03, P2, input, thiết bị, stress, soak và playtest. Giữ các issue, FAIL, UNVERIFIED và queue trước theo nguồn.
+
+**Development Acceptance** · D111 có điều kiện đến PR vào main. **Art Approval** · 09.5 và 09.5A đã duyệt, 09.6 chờ chủ dự án. **Release Acceptance** · Chưa đạt. Không merge, deploy hoặc mở 09.7.
 
 <a id="d110"></a>
 

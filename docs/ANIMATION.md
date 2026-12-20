@@ -1,5 +1,11 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+## 09.6 · Locomotion và chăm đàn
+
+- [Chân](../src/render/animalMotion.ts) lấy bước theo quãng đường Agent đã đi trong không gian thế giới, chia tỷ lệ hiển thị một lần. Thêm quãng cung khi xoay. Trụ 55% chu kỳ ở chim, 62% ở thú. Điểm trụ khóa trong hệ sân, bàn chân di chuyển theo đường cong trơn khi nhấc. Hai đoạn giải bằng trung điểm và cực gập đối nhau ở cổ chân sau và gối trước. Có bước thu ngắn khi dừng. Khi mất mẫu lâu, dựng lại tại vị trí logic và pha hiện hành.
+- Gà và vịt có khớp cánh riêng. Cổ và đầu quay độc lập khi nghỉ, mổ hoặc rỉa. Bò, dê và cừu có hàm và hai tai độc lập. Khi hướng đã gần máng, giải góc cổ theo độ cao đích và góc mỏ/mõm, giữ điểm xoay vai. Trạng thái rest và sleep thấp dần về nền. Dùng giờ chơi và slot cho chớp mắt, nhai, đuôi và nghỉ giữa các lần chuyển động.
+- [Tay](../src/render/careRig.ts) giữ mốc và giới hạn VA-03A, cập nhật vị trí theo sườn khi xén, theo núm trước khi vắt. Độ dày lông đọc trạng thái đã ghi từ inspection. Không khóa gameplay vào pose hay nhịp render. Xem [giới hạn và phép thử](evidence/09.6/README.md).
+
 ## 09.4 · Cần và tác động lên nước
 
 - [Cần](../src/render/rodModel.ts) dùng nguyên trục và hệ tọa độ của [rig](../src/render/fishingRig.ts). Truyền tiết diện dọc 18 đoạn lên một ống biến dạng. Bốn khoen theo tiếp tuyến, dây đi từ quai máy qua tâm khoen cuối rồi tới phao. Lấy độ võng theo tải, giới hạn theo chênh cao. Ba nét lệch trong không gian màn hình dùng chung bộ đỉnh, kiểm chiều sâu.

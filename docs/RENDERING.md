@@ -1,5 +1,11 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## 09.6 · Đàn
+
+[Batch](../src/render/animalBatch.ts) giữ một skin mỗi con. Ba dải chỉ số dùng chung vị trí và skeleton. LOD xa gộp vòng và đỉnh liền kề trên tiết diện, bỏ bớt chi tiết nhỏ. LOD giữa loại lớp phụ nếu có. Material chung nhận độ nhám qua UV. Chỉ chia sẻ các thuộc tính hoặc index khớp hoàn toàn trong cùng loài, cùng vòng đời. Bóng dưới thân và mỗi bàn chân gần dùng chung một InstancedMesh, texture radial có sẵn.
+
+[Ngưỡng](../src/render/chickens.ts) gần và xa lần lượt là 4/10 m Low, 6/15 m Medium, 8/20 m High, có vùng trễ 0,65 và 1 m. Trong 10 m cập nhật mỗi khung. Ngoài 10 m lấy mẫu khoảng 30 hoặc 15 Hz theo LOD. Giữ cắt 39 m và frustum của Three cho từng pass. Không đổi tick AI, HUD, cue hoặc điểm neo khi đổi mức. [Chi phí](evidence/09.6/README.md).
+
 ## 09.4 · Mặt hồ và gương
 
 - [Mặt hồ](../src/render/water.ts) ở y = 0. Hai vòng 384 hướng theo bán kính bờ, vành rộng 8 m. Thuộc tính `shore` nội suy khoảng cách có dấu đến đường nước trên mái dốc 1:1. Dùng làm xấp xỉ độ sâu và độ đục. Tọa độ khúc xạ chỉ lấy mẫu nền đất và sỏi sinh theo vị trí thế giới. Giữ đất ẩm và đá của 09.1B, không thêm lưới va chạm, bản sao màu hay depth pass.

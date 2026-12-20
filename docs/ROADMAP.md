@@ -53,7 +53,7 @@ Cột “Sau” là dependency mặc định. Phải kiểm build, [PROGRESS](PR
 | [09.3A](../phases/09.3A-hands.md) | First-person Hands, Tools & Animation | 09.3 | VA-03A | D103 chọn thay chung. [VA-03A PARTIAL](evidence/09.3A/README.md), D105 duyệt hình. | Gộp hoặc 2–4 · Cao |
 | [09.4](../phases/09.4-water.md) | Water & Fishing Visuals | 09.3A hoặc 09.3 + quyết định phân bổ | VA-04 | Đọc được phao trên nước có chiều sâu ở mọi thời điểm. | 1–2 · Cao |
 | [09.5](../phases/09.5-crops.md) | Farming Visuals & Effects | 09.4 | VA-05 | Nhìn ra giống, giai đoạn và nhu cầu nước trước khi mở bảng. | 1 · Vừa |
-| [09.6](../phases/09.6-animals.md) | Animal Models & Animation | 09.5 | VA-06 | Từng loài có tỷ lệ tự nhiên và chuyển trọng lượng đúng. | 1–2 · Cao |
+| [09.6](../phases/09.6-animals.md) | Animal Models & Animation | 09.5 · [D111](PROGRESS.md#d111) | [VA-06 PARTIAL](evidence/09.6/TESTS.md) | Từng loài có tỷ lệ tự nhiên và chuyển trọng lượng đúng. | 1–2 · Cao |
 | [09.7](../phases/09.7-lighting.md) | Lighting & Atmosphere | 09.6 | VA-07 | Giữ khả năng định hướng từ sớm đến đêm, cả hai phía cửa. | 1 · Cao |
 | [09.8](../phases/09.8-effects.md) | Environmental VFX & Post-processing | 09.7 | VA-08 | Cảnh phản hồi thời tiết mà vẫn giữ rõ thao tác. | 1 · Vừa |
 | [09.9](../phases/09.9-review.md) | Visual Consistency & Quality Review | 09.8 | VA-09 | Chốt chất lượng tổng thể và ghi lại mọi điểm chưa đạt. | 1–2 · Cao |
