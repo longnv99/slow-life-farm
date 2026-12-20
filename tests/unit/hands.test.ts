@@ -6,7 +6,7 @@ import { harvestBasket } from '../../src/render/harvestBasket'
 import { FarmSession } from '../../src/farm/session'
 import { arc, flightTime } from '../../src/fishing/cast'
 import { teaSet } from '../../src/render/tea'
-import { teaTables, serving } from '../../src/world/fixtures'
+import { hearth, teaTables, serving } from '../../src/world/fixtures'
 import { hands } from '../../src/render/hands'
 import { land, player } from '../../src/world/layout'
 
@@ -1001,4 +1001,25 @@ it.each([[1366,768],[844,390]])('VA-05 basket clears aim at %i × %i with a full
   for (let i = 0; i < 40; i++) frame(1/60,true,2)
   expect(rig.tools[3]!.visible).toBe(false)
   expect(basket.group.children.filter(m => m.visible)).toHaveLength(8)
+})
+
+it.each([65,90])('VA-08A H08 tracks the moving brass knob at %i° in both directions',fov=>{
+  const {rig,session,frame,pose,camera}=scene(0,fov)
+  const f=session.fixtures, palm=new Vector3(), knob=new Vector3()
+  Object.assign(pose,{x:2.18,z:4.12,yaw:-1.91,pitch:-.31})
+  for(let n=0;n<16;n++)frame()
+  for(const lit of [true,false]){
+    expect(f.use(hearth,pose,[],1)).toBe('')
+    expect(f.fire).toBe(lit)
+    for(let i=0;i<60;i++){
+      session.time+=1/60
+      f.step(1/60,session.time,pose,[],false)
+      frame()
+      if(i<6 || i>12)continue
+      const angle=f.warmth*1.48-.74
+      knob.set(hearth.x-.503,land.level+.99+.129*Math.cos(angle),hearth.z+.72-.129*Math.sin(angle)).project(camera)
+      rig.right.hand.getWorldPosition(palm).project(camera)
+      expect(Math.hypot(knob.x-palm.x,knob.y-palm.y)).toBeLessThan(.00001)
+    }
+  }
 })

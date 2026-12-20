@@ -1,3 +1,4 @@
+import { diningChairs } from '../world/cabin'
 import { CylinderGeometry, LatheGeometry, Vector2 } from 'three'
 import { body, brass, blue, cream, dark, flax, half, honey, oak, type Workshop } from './workshop'
 
@@ -97,8 +98,8 @@ export function dining(a:Workshop) {
       for(const h of [.118,.526]) a.ring(dark,leg,h,at,.064,.012)
     }
   }
-  for(let i=-1;i<=1;i++) {
-    const at=table.z+i*.735, cx=body('spindle').x
+  for(const {id} of diningChairs) {
+    const {x:cx,z:at}=body(id)
     a.rod(oak,cx,.479,at,.26,.072)
     for (const s of [-1,1]) for(const t of [-1,1])
       a.rod(oak,cx+s*.161,.244,at+t*.154,.028,.464,t*-.12,s*.11,.019)

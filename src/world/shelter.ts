@@ -3,7 +3,7 @@ import { bodies, buildings, paddocks } from './layout'
 
 // Dimensions in metres above land.level. Also consumed by the scenery builder.
 export const gable = { slope: .52, eave: .66, overhang: .73 }
-export const awning = { x: 0, z: .08, width: 10.55, depth: 4.7, height: 3.26, pitch: -.18 }
+export const awning = { x: 0, z: .08, width: 10.55, depth: 4.7, height: 3.49, pitch: -.09 }
 export const barnRoof = (duck: boolean) => ({
   z: duck ? 12.6 : 33, h: duck ? 2.38 : 3.15, pitch: .232,
 })

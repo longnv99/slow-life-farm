@@ -63,20 +63,20 @@ export function parlor(a:Workshop,parent:Group) {
       board(honey,end,.633,0,.104,.073,.832)
       cloth.cushion(c,end-s*.044,.544,.015,.158,.24,.671)
     }
-    const count=sofa ? 3 : 1
+    const count=sofa ? 2 : 1
     const width=(w-.232)/count
     for (let i=0;i<count;i++) {
       const u=(i-(count-1)/2)*width
       cloth.cushion(c,u,.422,-.038,width,.214,.739)
-      cloth.cushion(c,u,.703,.293,width+.028,.245,.648,-1.309)
+      cloth.cushion(c,u,sofa ? .627 : .703,.293,width+.028,.245,sofa ? .515 : .648,-1.309)
     }
-    cloth.cushion(sofa ? '#b15429' : '#e69733',sofa ? -.577 : .071,.698,.025,.475,.214,.438,-1.29,-.21,.13,true)
+    cloth.cushion(sofa ? '#b15429' : '#e69733',sofa ? -.452 : .071,sofa ? .66 : .698,.025,.475,.214,sofa ? .399 : .438,-1.29,-.21,.13,true)
     if(sofa){
-      cloth.cushion('#a8a05c',.642,.731,.021,.508,.21,.537,-1.16,.36,.18,true)
+      cloth.cushion('#a8a05c',.486,.676,.021,.494,.21,.414,-1.16,.36,.18,true)
       // A checked throw follows the arm, bending at each edge.
       const cover=(u:number,v:number):[number,number,number]=>{
         const t=Math.min(1,Math.max(0,(u-.38)*3.6))
-        return [-1.104+.37*t+.065*Math.sin(u*3),.704-.54*Math.max(0,.38-u,u-.66)+.014*Math.cos(v*19+u),
+        return [-w/2-.024+.37*t+.065*Math.sin(u*3),.704-.54*Math.max(0,.38-u,u-.66)+.014*Math.cos(v*19+u),
           -.365+.556*v+.027*Math.cos(u*7)]
       }
       cloth.sheet('#617553',20,18,.89,.55,cover)

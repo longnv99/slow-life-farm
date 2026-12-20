@@ -5,7 +5,7 @@ import { arrangement } from './flowers'
 import { BoxGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Texture, type Object3D } from 'three'
 import { slots, teaTables, type Fixtures } from '../world/fixtures'
 import { fireplace } from './hearth'
-import { teaSet } from './tea'
+import { chinaPattern, teaSet } from './tea'
 import type { Body } from '../world/layout'
 import { Parts, joint } from './parts'
 
@@ -27,7 +27,8 @@ export function furniture(map: Texture | null = null) {
   let last = -1
   const fire = fireplace(group)
   const china = joint(group)
-  const trays = teaTables.map(table => teaSet(china,table))
+  const pattern=chinaPattern()
+  const trays = teaTables.map(table => teaSet(china,table,pattern))
   for (const panel of [door, shutter, ...store]) panel.castShadow = true
   box(dark, 0, .185, 0, .25, .37, .07)
   box(trim, 0, .185, .037, .2, .32, .025)
@@ -60,7 +61,6 @@ export function furniture(map: Texture | null = null) {
   function update(f: Fixtures, camera?: Object3D, steady = false, day=1) {
     align(door, f.door.body)
     store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
-    fire(f,steady)
     const fade = last < 0 || f.clock < last ? 1 : 1-Math.exp(-9*(f.clock-last))
     last = f.clock
     const target = f.brightness('porch-light')
@@ -68,6 +68,7 @@ export function furniture(map: Texture | null = null) {
     const range=camera ? Math.hypot(camera.position.x,camera.position.z-6) : 0
     // The side and rear walls hide the dense interior from the farm.
     const behind=camera && range>9 && camera.position.z>2.6
+    fire(f,steady,!behind && range<29)
     room(pendant.intensity/24, behind ? Infinity : range, day, f.warmth)
     china.visible=!behind && range<16
     align(shutter, f.window.body)

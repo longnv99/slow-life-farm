@@ -1,7 +1,8 @@
 import { parlor } from './parlor'
 import { dining } from './dining'
 import { Group, Vector4, type Texture, type MeshStandardMaterial } from 'three'
-import { chimney, picture } from '../world/cabin'
+import { packCabin } from './cabinBuffers'
+import { chimney, mattress, picture } from '../world/cabin'
 import { body, Workshop, brass, dark, honey, oak, flax, cream, half, moss, type V } from './workshop'
 import { linen } from './upholstery'
 import { bedroom } from './bedroom'
@@ -134,6 +135,8 @@ export function interior(parent:Group,map:Texture|null) {
   const radiance={ value:new Vector4() }
   for (const m of [wood,cloth,paint,fittings,quilt,rug]) windowLight(m.material,radiance)
   const bulb=a.bulbs.finish(group)
+  for (const mesh of [wood,cloth,quilt,paint,fittings,bulb])
+    packCabin(mesh.geometry,mesh===wood || mesh===cloth || mesh===quilt)
   bulb.material.emissive.set('#ffab40')
   return (level:number, distance:number,day:number,fire:number) => {
     radiance.value.set(level,day,fire,0)
@@ -178,13 +181,16 @@ function windowLight(material:MeshStandardMaterial,lights:{value:Vector4}) {
         float tray = length(max(abs(table)-vec2(.24,.378),0.));
         float china = min(length(table-vec2(0.,.683))-.16,length(table+vec2(0.,.675))-.09);
         occlusion -= .54*(1.-smoothstep(.0,.093,min(tray,china)));
-        float linen = length(max(abs(roomPos.xz-vec2(2.68,9.252))-vec2(.647,.236),0.));
-        occlusion -= .46*(1.-smoothstep(.0,.16,linen))*(1.-smoothstep(.62,.74,roomPos.y));
+        float linen = length(max(abs(roomPos.xz-vec2(${mattress.x},${mattress.z+.612}))-vec2(.647,.236),0.));
+        occlusion -= .58*(1.-smoothstep(.0,.13,linen))*(1.-smoothstep(.635,.753,roomPos.y));
       }
       float edge = pow(1.-max(0.,dot(normal,normalize(vViewPosition))),3.);
-      vec3 fill = localLight.y*(vec3(1.03,.793,.52)*(skylight+.27*edge)+vec3(.089,.061,.048));
-      fill += vec3(1.,.48,.136)*(lamp*.48*localLight.x+mantle*1.48*localLight.z);
-      outgoingLight = (outgoingLight*.74 + diffuseColor.rgb*fill)*(.49+.51*contact)*occlusion;
+      // Sky-facing linen stays lighter. Let the rear and low parts of
+      // deep furniture fall away from the window.
+      float depth = 1.-.33*smoothstep(2.6,8.8,roomPos.z);
+      vec3 fill = localLight.y*depth*(vec3(1.15,1.002,.82)*(skylight+.29*edge)+vec3(.12,.109,.101));
+      fill += vec3(1.,.48,.136)*(lamp*.49*localLight.x+mantle*1.43*localLight.z);
+      outgoingLight = (outgoingLight*.69 + diffuseColor.rgb*fill)*(.49+.51*contact)*occlusion;
       #include <opaque_fragment>`)
   }
 }

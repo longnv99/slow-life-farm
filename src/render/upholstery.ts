@@ -43,16 +43,18 @@ export class Upholstery extends Parts {
   // Dimensions are full widths. Local +Y is the cushion normal.
   cushion(color:string,x:number,y:number,z:number,w:number,h:number,d:number,
     rx=0,ry=0,rz=0,soft=false) {
-    const g = new SphereGeometry(1,32,10)
+    const g = new SphereGeometry(1,32,soft ? 16 : 10)
     const p = g.getAttribute('position'), uv = g.getAttribute('uv')
-    const shape = soft ? .49 : .31
+    const shape = soft ? .43 : .31
     const edge = (a:number) => [power(-Math.cos(a),shape),power(Math.sin(a),shape)] as const
     for (let i=0;i<p.count;i++) {
       const a = uv.getX(i)*Math.PI*2, t = p.getY(i)
       const [u,v] = edge(a)
       const crease = Math.sin(13*a+2*t)*Math.sin(7*a-t)*Math.sin(3*a)
+      const gather = soft ? Math.pow(Math.max(0,Math.cos(9*a+Math.sin(a*5)+t)),5) : 0
       const r = (1-t*t)**(soft ? .34 : .17)*(1+(soft ? .042 : .012)*crease-.036*Math.exp(-t*t*75))
-      const lift = power(t,soft ? .71 : .44)*(1+crease*(1-t*t)*(soft ? .142 : .068))
+      const hollow = soft ? .155*Math.max(0,t)**24 : 0
+      const lift = power(t,soft ? .78 : .44)*(1+(crease*.11-gather*.21)*(1-t*t))-hollow
       p.setXYZ(i,u*r*.5,lift*.5,v*r*.5)
       uv.setXY(i,u*r*4*w,v*r*4*d+t*h*2)
     }
@@ -63,8 +65,10 @@ export class Upholstery extends Parts {
     }
     this.add(g,color,x,y,z,w,h,d,rx,ry,rz)
     const points = Array.from({length:40},(_,i)=>{
-      const [u,v] = edge(i*Math.PI/20)
-      return new Vector3(u*w*.492,0,v*d*.492)
+      const a = i*Math.PI/20
+      const [u,v] = edge(a)
+      const seam = .484+(soft ? .017 : .005)*Math.sin(13*a)*Math.sin(7*a)*Math.sin(3*a)
+      return new Vector3(u*w*seam,0,v*d*seam)
     })
     this.add(new TubeGeometry(new CatmullRomCurve3(points,true),40,.006,4,true),
       color,x,y,z,1,1,1,rx,ry,rz)

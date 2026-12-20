@@ -1,4 +1,4 @@
-import { chimney, dresser, entry, mattress, picture } from './cabin'
+import { chimney, diningChairs, dresser, entry, mattress, picture } from './cabin'
 
 export const land = { half: 75, level: 0.48, lakeZ: -37, radius: 24, dockEnd: -19, trail: 4.8 }
 export const player = {
@@ -191,7 +191,7 @@ for (const { id, x, z, w, d, h, door } of buildings) {
   }
 }
 for (const s of [-1, 1]) {
-  for (const x of [2.1, 4.8]) add('post', 'porch' + s * x, x * s, -1.45, 0.22, 0.22, 3)
+  for (const x of [2.1, 4.8]) add('post', 'porch' + s * x, x * s, -1.45, 0.22, 0.22, 3.19)
   add('planter', 'flowerpot' + s, 3.61 * s, -1.14, 0.69, 0.69, 1.04)
   add('fence', 'porch-side' + s, 4.8 * s, 0.22, 0.13, 3.3, 0.9)
   add('fence', 'porch-front' + s, 3.45 * s, -1.45, 2.7, 0.14, 0.9)
@@ -215,18 +215,18 @@ add('bench', 'porch-seat', 3.7, 1.28, 1.76, .74, 1.1, 'Ghế hiên')
 add('bench', 'window-seat', (picture.left+picture.right)/2, 2.55, 4.23, .82, .61, 'Ghế cửa sổ')
 add('fixture', 'library', -4.16, 2.45, 1.07, .53, 2.98)
 add('bench', 'fireside', 1.23, 5, .93, .93, .98, 'Ghế bên lò')
-add('bench', 'sofa', 2.37, 6.24, 2.16, .92, 1.04, 'Sofa')
+add('bench', 'sofa', 2.56, 6.055, 1.86, .92, .89, 'Sofa')
 add('fixture', 'hearth', chimney.x, chimney.z, 1.02, 2.06, 1.72, 'Lò sưởi')
 add('table', 'coffee-table', 2.86, 5.06, 1.12, 1, .52, 'Bàn trà')
-add('fixture', 'shelf-front', 4.58, 6.68, .5, 2.58, .94, 'Kệ bên giường')
+add('fixture', 'shelf-front', 4.64, 6.68, .46, 2.58, .94, 'Kệ bên giường')
 add('fixture', 'shelf-side', -2.99, 9.4, 3.6, .5, .94, 'Kệ cửa sổ')
 add('table', 'cabinet', dresser.x, dresser.z, 1.65, .76, 1.06)
 add('bed', 'bed', mattress.x, mattress.z, mattress.width, mattress.length, .84, 'Giường gỗ', 'Từ gối nhìn ra hồ qua khung kính.')
 add('fixture', 'nightstand', 4.23, 9.43, .62, .6, 1.14)
 add('table', 'kitchen', -4.36, 5.36, 1.03, 4.44, .95, 'Bàn bếp', 'Kệ bếp bằng gỗ thông, mặt bàn còn thơm mùi gỗ.')
 add('table', 'dining', -1.73, 5.84, 1, 2.14, .78, 'Bàn ăn')
-add('bench', 'spindle', -2.59, 5.84, .57, 2.1, 1.02, 'Ghế bàn ăn')
-add('bench', 'woven', -.92, 5.84, .48, 1.78, .52, 'Ghế dài')
+for (const {id,z} of diningChairs) add('bench', id, -2.515, z, .55, .53, 1.055, 'Ghế bàn ăn')
+add('bench', 'woven', -.97, 5.84, .48, 1.78, .52, 'Ghế dài')
 add('counter', 'bench', -18, 9.5, 4, 1, 2.64, 'Bàn dụng cụ', 'Cuốc để sửa đất, bình tưới để chăm luống rau.')
 for (const s of [-1, 1]) {
   add('crate', 'crate' + s, -18 + s * 3, 6, 1.7, 3, 1.55, 'Thùng gỗ', 'Thùng thoáng khí để cất nông sản.')

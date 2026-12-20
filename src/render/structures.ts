@@ -183,13 +183,15 @@ function building(b: Batch, house: (typeof buildings)[number]) {
     b.put('box', '#60473a', chimney.x, 6.35, chimney.z, 1.05, .22, 1.28)
     for (let i = 0; i < 13; i++) b.board('#c48a53', 0, -0.043, -1.84 + i * 0.31, 10.2, 0.12, 0.31)
     b.put('box', '#365354', awning.x, awning.height, awning.z, awning.width, 0.16, awning.depth, awning.pitch)
-    for (let i = 0; i < 18; i++) b.put('plank', beam, -5.1 + i * 0.6, 3.11, 0.08, 0.11, 0.2, 4.64, -0.18)
-    b.put('plank','#b5713d',0,2.745,-2.195,10.48,.204,.142)
-    b.put('plank',trim,0,2.655,-2.216,10.52,.052,.165)
+    // Keep the high edge at the wall. The wood lining masks the underside of the metal skin.
+    b.put('plank','#daab73',0,awning.height-.088,awning.z,10.48,.034,4.67,awning.pitch)
+    for (let i=-5;i<=5;i++) b.put('plank',beam,i*.988,awning.height-.167,awning.z,.092,.14,4.64,awning.pitch)
+    b.put('plank','#b5713d',0,3.191,-2.22,10.48,.177,.142)
+    b.put('plank',trim,0,3.11,-2.236,10.52,.052,.165)
     for (const s of [-1,1])
-      b.put('plank',beam,4.446*s,2.44,-1.45,.98,.156,.17,0,0,.79*s)
-    b.board(beam, 0, 2.79, -1.45, 10.19, 0.28, 0.28)
-    for (const s of [-1, 1]) b.board('#975932', 2.48 * s, 2.49, -1.45, 1.04, 0.15, 0.16, 0.74 * s)
+      b.put('plank',beam,4.446*s,2.731,-1.45,.98,.156,.17,0,0,.79*s)
+    b.board(beam, 0, 3.048, -1.45, 10.19, .196, .225)
+    for (const s of [-1, 1]) b.board('#975932', 2.48 * s, 2.757, -1.45, 1.04, 0.15, 0.16, 0.74 * s)
   }
 }
 
@@ -207,7 +209,7 @@ function fence(b: Batch, body: Body) {
 
 function furnishing(b: Batch, body: Body) {
   const { x, z, w, d, h, kind, id } = body
-  if (['window-seat','fireside','sofa','coffee-table','kitchen','dining','spindle','woven'].includes(id)) return
+  if (['window-seat','fireside','sofa','coffee-table','kitchen','dining','spindle-front','spindle','spindle-back','woven'].includes(id)) return
   if (kind === 'broom') {
     for (const bed of id === 'broom' ? yard.beds : [])
       for (let i = 0; i < 75; i++) {
@@ -233,11 +235,11 @@ function furnishing(b: Batch, body: Body) {
   if (kind === 'post') {
     b.board(beam, x, h / 2, z, w, h, d)
     b.put('plank',dark,x,.185,z,w+.067,.35,d+.067)
-    for (const y of [.375,2.615]) {
+    for (const y of [.375,2.878]) {
       b.put('plank',trim,x,y,z,w+.105,.054,d+.105)
       strap(b,x,y+(y<1?.074:-.074),z,w,d)
     }
-    b.put('plank',beam,x,2.681,z,w+.24,.104,d+.09)
+    b.put('plank',beam,x,2.941,z,w+.24,.104,d+.09)
   }
   if (kind === 'fence') fence(b, body)
   if (kind === 'sign') {

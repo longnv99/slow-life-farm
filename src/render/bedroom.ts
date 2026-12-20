@@ -20,14 +20,14 @@ export function bedroom(a:Workshop) {
   for (let i=-7;i<=7;i++) {
     const u=i/7
     const h=.824-.106*u*u
-    board(i%2 ? honey : '#ba773d',x+i*.101,.365+h/2,head,.1,h,.069)
+    board(i%2 ? honey : '#ba773d',x+i*.097,.365+h/2,head,.1,h,.069)
   }
-  a.curve(dark,.039,[[x-.8,1.089,head],[x-.44,1.168,head],[x,1.2,head],[x+.44,1.168,head],[x+.8,1.089,head]])
+  a.curve(dark,.039,[[x-.76,1.089,head],[x-.44,1.168,head],[x,1.2,head],[x+.44,1.168,head],[x+.76,1.089,head]])
   cloth.cushion(cream,x,top-.112,z-.044,w,.252,d-.08)
   const p=bedside.pillow
   for(const s of [-1,1]) {
-    cloth.cushion('#f1bd86',x+s*.385,p.y+.047,p.z+.125,.754,.266,.513,-.55,s*.06,0,true)
-    cloth.cushion('#fff3d8',x+s*(x-p.x),p.y-.022,p.z-.081,.799,.242,.554,-.21,s*.09,0,true)
+    cloth.cushion('#f1bd86',x+s*.385,p.y+.076,p.z+.112,.754,.301,.486,-.71+s*.084,s*.079,s*.062,true)
+    cloth.cushion('#fff3d8',x+s*(x-p.x),p.y+.005,p.z-.081+.019*s,.812,.283,.568,-.22+s*.032,s*.111,-s*.037,true)
   }
   // Bound albums and a posy sit behind the drawer's moving grip.
   for(let i=0;i<3;i++) {
@@ -58,24 +58,49 @@ export function bedroom(a:Workshop) {
   // The quilt stays a separate mesh. Its free edge, in mattress space,
   // terminates at the contact height reserved for the hand.
   const quilt=new Upholstery()
+  const hem=bedside.hem
+  // A rolled edge turns down at the sides and foot. The ridges run
+  // obliquely from the gathered corners and relax over the centre.
   const surface=(u:number,v:number):V=>{
-    const side=u*2-1
-    const sag=Math.max(0,Math.abs(side)-.805)*5.13
-    const foot=Math.max(0,.15-v)/.15
-    const ripple=.017*Math.sin(36*u+v*6)+.009*Math.cos(73*u+v*4)+.013*Math.sin(16*u-9*v)
-    return [x+side*(w*.612-.135*sag)+ripple*sag,
-      top+.107+ripple-.263*sag**1.56-.223*foot**1.75+.045*Math.sin(v*17)*v*v,
-      z-d/2+1.627*(v-.15)-.042+.248*foot+.034*Math.sin(11*u)*v]
+    const side=2*u-1, dist=Math.abs(side)
+    const drop=Math.max(0,(dist-.8)*5), foot=Math.max(0,1-v*6)
+    const seam=Math.sin(31*u+6*v)+.56*Math.sin(63*u-5*v)
+    const fold=.022*Math.sin(11*u+4*v)+.011*Math.cos(27*u-5*v)+.009*seam
+      +.026*Math.exp(-((v-.19-.32*dist)**2)*178)
+      -.027*Math.exp(-((v-.25-.32*dist)**2)*192)
+    const edge=.029*Math.cos(31*v+side)+.012*Math.sin(48*v-side*4)
+    const radius=w/2-.048
+    const span=radius*Math.min(1,dist/.8)+.122*Math.sin(drop*1.97)+edge*drop
+    const reach=(hem.z-z+d/2-.05)/5
+    return [
+      x+Math.sign(side)*span,
+      top+.114+fold-.382*drop**1.52-.342*foot**1.52+.19*foot*drop,
+      hem.z+Math.max(-5,(v-1)*6)*reach-.116*Math.sin(foot*1.84)
+        +.017*seam*foot+.039*v*Math.sin(9*u+.12),
+    ]
   }
-  quilt.sheet('#739389',48,26,2.1,1.8,surface)
-  for (const band of [.24,.29,.33,.85,.891,.96])
-    quilt.sheet(band===.891 ? '#994435' : flax,48,2,2.1,.032,(u,v)=>{
-      const [x,y,z]=surface(u,band+v*.016)
-      return [x+(u-.5)*.014,y+.008,z]
+  quilt.sheet('#688b80',56,36,2.25,1.96,surface)
+  for (const band of [.231,.265,.295,.78,.82])
+    quilt.sheet(band===.82 ? '#994435' : flax,56,1,2.25,.023,(u,v)=>{
+      const [cx,y,cz]=surface(u,band+v*.011)
+      return [cx+(u-.5)*.016,y+.006,cz]
     })
-  quilt.sheet('#ffdfad',48,7,2.1,.19,(u,v)=>{
-    const [x,y,z]=surface(u,.914+.1*v)
-    return [x+.021*(u-.5),y+.016+.022*Math.sin(v*Math.PI),z+.018]
+  // Curl the lined cuff back underneath itself. Keep the contact vertex
+  // pinned to the shared hand target while the rest of the edge undulates.
+  const cuff=(u:number,v:number):V=>{
+    const [cx,y,cz]=surface(u,.87+.13*v)
+    const curl=Math.sin(v*Math.PI)
+    const pin=Math.exp(-((u-.1875)**2+(v-.5)**2)*106)
+    return [
+      cx+.022*(u-.5)+(hem.x-cx-.022*(u-.5))*pin,
+      y+.009+curl*.052+(hem.y-y-.009-curl*.052)*pin,
+      cz+.028*curl+(hem.z-cz-.028*curl)*pin,
+    ]
+  }
+  quilt.sheet('#ffe9c6',64,10,2.25,.27,cuff)
+  for(const band of [.12,.19]) quilt.sheet('#c89563',64,1,2.25,.008,(u,v)=>{
+    const [cx,y,cz]=cuff(u,band+.026*v)
+    return [cx+.009*(u-.5),y+.005,cz]
   })
   return quilt
 }

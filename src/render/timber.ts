@@ -43,7 +43,7 @@ export class Millwork extends Parts {
     for (let i=0; i<p.count; i++) {
       const u = i < 32 ? length*p.getX(i) : a*p.getY(i)
       const v = (i < 32 ? a*p.getY(i) : 0) + b*p.getZ(i)
-      uv.setXY(i, u*.42+seed*.317, v*.84+seed*.583)
+      uv.setXY(i, u*.42+(seed*.317)%1, v*.84+(seed*.583)%1)
     }
     if (vertical) g.rotateZ(Math.PI/2)
     if (deep) g.rotateY(-Math.PI/2)

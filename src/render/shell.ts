@@ -22,15 +22,17 @@ export function shell(b: Batch, height: number) {
   b.board(oak,x,sill/2,z,w,sill,.2)
   b.board(pine,x,(height+head)/2,z,w,height-head,.2)
   b.put('pane','#dbefed',x,(sill+head)/2,z,w,head-sill,.012)
-  for (let i=0;i<=6;i++) {
-    const jamb = i===0 || i===6
-    b.board(jamb ? oak : dark,left+w*i/6,(sill+head)/2,z,jamb ? .112 : .044,head-sill,jamb ? .27 : .073)
+  for (const at of [left,...picture.bars,right]) {
+    const jamb = at===left || at===right
+    b.board(jamb ? oak : dark,at,(sill+head)/2,z,jamb ? .112 : .035,head-sill,jamb ? .27 : .073)
   }
-  for (const y of [sill,2.42,head]) {
-    b.board(oak,x,y,z,w+.12,y===2.42 ? .045 : .124,y===2.42 ? .09 : .29)
+  for (const y of [sill,picture.rail,head]) {
+    b.board(oak,x,y,z,w+.12,y===picture.rail ? .045 : .124,y===picture.rail ? .09 : .29)
   }
   b.board(dark,x,head+.106,z+.1,w+.46,.074,.18)
   b.board(oak,0,3.62,z+.284,9.74,.35,.186)
+  b.put('plank',dark,0,3.69,z+.445,9.62,.211,.09)
+  b.put('plank',oak,0,3.806,z+.43,9.46,.055,.126)
   for(const side of [-1,1])for(const at of [2.23,5.055,8.835,9.766])
     b.board(oak,side*4.82,1.726,at,.157,3.45,.164)
   b.board(oak,entry.x,(height+2.5)/2,z,entry.width,height-2.5,.23)

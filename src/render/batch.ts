@@ -1,4 +1,4 @@
-import { chimney, entry, picture, sash } from '../world/cabin'
+import { chimney, entry, mattress, picture, sash } from '../world/cabin'
 import grain from './highlandPine.webp'
 import { timberSection } from './timber'
 import { hydrangeaGeometry, daisyGeometry } from './flowers'
@@ -213,17 +213,33 @@ export class Batch {
           }
           // Diffuse interreflection in the two enclosed timber rooms only.
           // Gate at the wall midplanes, including the front and back gables.
-          if (walker.z > .5 && timber.y < 3.57 && abs(timber.z-6.) < 4.5) {
+          if (walker.z > .5 && timber.y < 6.1 && abs(timber.z-6.) < 4.5) {
             vec2 pos = timber.xz-vec2(0.,6.);
             bool cabin = abs(pos.x) < 5. && abs(pos.y) < 4.;
             bool store = abs(pos.x+18.) < 4.5;
-            if (cabin || store) {
+            if (cabin || (store && timber.y < 3.57)) {
               if (store) pos.x += 18.;
               vec2 gap = (cabin ? vec2(5.,4.) : vec2(4.5))-abs(pos);
               float edge = smoothstep(0.,.46,min(gap.x,gap.y));
               float foot = smoothstep(.0,.47,timber.y);
               diffuseColor.rgb *= .69+.31*max(edge,foot);
               float fade = 1.-smoothstep(2.46,3.57,timber.y);
+              if (cabin) {
+                float underRoof = 1.-smoothstep(5.75,6.0,timber.y+.52*abs(timber.x));
+                fade = (.34+.66*fade)*underRoof;
+                float junction = smoothstep(.02,.23,min(gap.x,gap.y));
+                diffuseColor.rgb *= .8+.2*max(junction,1.-foot);
+                if (timber.y<.04) {
+                  vec2 bed = abs(timber.xz-vec2(${mattress.x},${mattress.z}))-vec2(${mattress.width/2},${mattress.length/2});
+                  float base = length(max(bed,vec2(0.)));
+                  float leg = length(bed+.075);
+                  vec2 table = abs(timber.xz-vec2(-1.73,5.84));
+                  float chair = length(vec2(abs(timber.x+.97)-.161,table.y-.79));
+                  float oak = length(table-vec2(.396,.943));
+                  diffuseColor.rgb *= .48+.52*smoothstep(.033,.165,min(chair,oak));
+                  diffuseColor.rgb *= (.56+.44*smoothstep(0.,.29,base))*(.45+.55*smoothstep(.038,.172,leg));
+                }
+              }
               float entry = cabin ? openingsLight.x : dot(openingsLight.yz,vec2(.5));
               vec2 threshold = pos+vec2(cabin ? -${entry.x} : 0.,4.);
               float sky = (.07+.49*room.z)*entry/(1.+.18*dot(threshold,threshold));
@@ -235,9 +251,15 @@ export class Batch {
                 bounce += vec3(1.,.39,.11)*room.y*.65/(1.+.42*dot(fire,fire));
                 // Low-frequency window fill and a filtered projection of
                 // the muntins onto the floor. Follow sun, porch and cloud
-                // cover even when the shadow map cannot resolve 44 mm bars.
+                // cover even when the shadow map cannot resolve 35 mm bars.
                 vec2 windowGap = vec2(timber.x-(${(picture.left+picture.right)/2}),timber.z-2.);
-                bounce += vec3(1.,.85,.69)*room.z*1.04/(1.+.21*dot(windowGap,windowGap));
+                bounce += vec3(.98,.93,.87)*room.z*1.29/(1.+.185*dot(windowGap,windowGap));
+                // A soft sky reflection on the floor follows the opening
+                // even when the direct sun is above the overhang.
+                if (abs(timber.y)<.04) {
+                  vec2 glow = vec2(windowGap.x-.14*windowGap.y,windowGap.y-1.15);
+                  bounce += vec3(1.05,.94,.83)*room.z/(1.+dot(glow,glow)*.39);
+                }
                 if (abs(timber.y)<.04 && dayRay.z<-.01) {
                   vec2 ray = dayRay.xy/(-dayRay.z);
                   vec2 at = vec2(timber.x,timber.y)+ray*windowGap.y;
@@ -245,11 +267,12 @@ export class Batch {
                   float blur = .019+.009*windowGap.y;
                   float pane = smoothstep(.014,.05,min(u,1.-u))
                     *smoothstep(${picture.sill},${picture.sill+.08},at.y)
-                    *(1.-smoothstep(2.48,2.69,at.y+ray.y*4.15));
-                  float grid = abs(fract(u*6.+.5)-.5)*.733;
-                  float bars = smoothstep(.0,.047+blur,grid)*smoothstep(.0,.049+blur,abs(at.y-2.42));
+                    *(1.-smoothstep(2.86,3.19,at.y+ray.y*4.22));
+                  vec3 dividers = abs(at.x-vec3(${picture.bars.join(',')}));
+                  float grid = min(dividers.x,min(dividers.y,dividers.z));
+                  float bars = smoothstep(.0,.035+blur,grid)*smoothstep(.0,.049+blur,abs(at.y-${picture.rail}));
                   float dapple = .8+.2*sin(11.*at.x+sin(7.*at.y))*sin(23.*at.y+at.x*5.);
-                  bounce += vec3(3.6,2.12,1.12)*bars*pane*dapple*conditions.x*(1.-conditions.y);
+                  bounce += vec3(3.37,2.20,1.38)*bars*pane*dapple*conditions.x*(1.-conditions.y);
                 }
                 bounce += vec3(1.,.605,.31)*room.x*(.18+.27*foot)/(1.+.046*dot(pos,pos));
               }
@@ -272,6 +295,8 @@ export class Batch {
         float skyBand = smoothstep(.05,.52,normal.y) * (.45 + .55*edge);
         outgoingLight += vec3(.036,.077,.085)*skyBand;
         diffuseColor.a += edge*.31 + skyBand*.038;
+        if (abs(pane.z-${picture.z}.)<.01 && pane.x>${picture.left} && pane.x<${picture.right})
+          diffuseColor.a *= .27+.47*edge;
         // Only the outside skin of each pane. World coordinates keep the
         // menisci attached as the camera passes through the doorway.
         bool roof = paneNormal.y > .8;

@@ -1,4 +1,4 @@
-import { bedside, picture, traySlots } from '../../src/world/cabin'
+import { bedside, diningChairs, picture, traySlots } from '../../src/world/cabin'
 import { nearPlane } from '../../src/core/camera'
 import { worldVersion } from '../../src/persistence/world'
 import { expect, it, vi } from 'vitest'
@@ -431,4 +431,117 @@ it.each([false,true])('VA-08A sight lines along the interior journey with the do
   aim('window',-2.51,8.12,-2.6,9.77,1.62)
   f.window.reset(true)
   aim('window',-2.51,8.12,-1.34,9.77,1.6)
+})
+
+it.each([false,true])('VA-08A H05 selects each spindle chair separately, touch %s',touch=>{
+  for(const {id,z} of diningChairs){
+    const {s,f,i}=scene()
+    const seat=bodies.find(b=>b.id===id)!
+    const p={...homePose(),x:-3.36,z:z+.084,yaw:Math.atan2(-3.36-seat.x,.084),
+      pitch:Math.atan2(.56-player.eye,Math.hypot(-3.36-seat.x,.084))}
+    expect(walkable(p.x,p.z,s.obstacles)).toBe(true)
+    expect(targetAt(p,s.targets(),touch)).toBe(seat)
+    const entry={x:p.x,z:p.z}
+    for(let pass=0;pass<2;pass++){
+      i.update(p,'act',dt,false,false,touch)
+      expect(f.rest?.body).toBe(seat)
+      let eye={...p,y:land.level+player.eye}
+      for(let n=0;n<30;n++){
+        f.step(dt,dt*n,p,[],false)
+        const next={...p,y:land.level+player.eye}
+        f.view(next,false)
+        expect(Math.hypot(eye.x-next.x,eye.y-next.y,eye.z-next.z)).toBeLessThan(.065)
+        expect(next.y-land.level).toBeGreaterThan(seat.h+.1)
+        eye=next
+      }
+      expect(eye.x).toBeCloseTo(seat.x)
+      expect(eye.z).toBeCloseTo(z)
+      expect(eye.yaw).toBeCloseTo(-Math.PI/2)
+      expect(eye.pitch).toBeLessThan(0)
+      i.update(p,'act',dt,false,false,touch)
+      for(let n=0;n<30;n++)f.step(dt,1+n*dt,p,[],false)
+      expect(f.rest).toBeUndefined()
+      expect(p).toMatchObject(entry)
+    }
+  }
+})
+
+it('VA-08A H06 H03 walks both bedside aisles and behind the sofa with the drawer out',()=>{
+  const {s,f}=scene()
+  f.drawer.reset(true)
+  for(const {x,z} of bedside.exits){
+    const from=travel({x:.18,z:7.11},x-.18,0,s.obstacles)
+    expect(from.x).toBeCloseTo(x)
+    const foot=travel(from,0,z-from.z,s.obstacles)
+    expect(foot.z).toBeCloseTo(z)
+    expect(foot.x).toBeCloseTo(x)
+    expect(walkable(foot.x,foot.z,s.obstacles)).toBe(true)
+  }
+})
+
+it('VA-08A anchors the cuff on the separate quilt and keeps contact positions in metres',async()=>{
+  const {Mesh}=await import('three')
+  const room=furniture().group.getObjectByName('cabin interior')!
+  const quilt=room.getObjectByName('bed quilt')
+  if(!(quilt instanceof Mesh)) throw Error('missing quilt')
+  const attr=quilt.geometry.attributes
+  expect(attr.position.array).toBeInstanceOf(Float32Array)
+  expect(attr.normal.normalized).toBe(true)
+  expect(attr.normal.array).toBeInstanceOf(Int8Array)
+  const {x,y,z}=bedside.hem
+  let dist=Infinity
+  for(let i=0;i<attr.position.count;i++){
+    const p=attr.position
+    dist=Math.min(dist,Math.hypot(p.getX(i)-x,p.getY(i)-y,p.getZ(i)-z))
+    expect(Number.isFinite(attr.uv.getY(i)+attr.color.getX(i))).toBe(true)
+  }
+  expect(dist).toBeLessThan(.001)
+})
+
+it('VA-08A H05 H06 keeps the central ray between glazing bars and porch posts',()=>{
+  for(const id of ['bed','window-seat','standing']){
+    const {f}=scene()
+    const p={...homePose(),yaw:0,pitch:-.085,x:-.36,z:8.22}
+    if(id!=='standing'){
+      Object.assign(p,id==='bed' ? bedside.exits[0] : {x:-1.07,z:4.04})
+      f.use(bodies.find(b=>b.id===id)!,p,[],1)
+      expect(f.rest?.body.id).toBe(id)
+    }
+    const eye={...p,y:land.level+player.eye}
+    f.view(eye,true)
+    const at=(z:number)=>eye.x-(eye.z-z)*Math.tan(eye.yaw)
+    expect(at(2)).toBeGreaterThan(picture.bars[1]!+.15)
+    expect(at(2)).toBeLessThan(picture.bars[2]!-.15)
+    expect(Math.abs(at(-1.45))).toBeLessThan(1.89)
+    const sofa=bodies.find(b=>b.id==='sofa')!
+    if(id==='bed')expect(eye.y-land.level).toBeGreaterThan(sofa.h+.2)
+  }
+})
+
+it('VA-08A H07 H08 shares static porcelain while joints, heat and motion stay local',()=>{
+  const {f}=scene(), model=furniture()
+  const [one,two]=model.trays
+  const a=one!.pot.children[0]!, b=two!.pot.children[0]!
+  expect(one!.pot).not.toBe(two!.pot)
+  expect(a).not.toBe(b)
+  expect(a).toHaveProperty('geometry')
+  expect(Reflect.get(a,'geometry')).toBe(Reflect.get(b,'geometry'))
+  expect(one!.liquid.material).not.toBe(two!.liquid.material)
+  const flame=model.group.getObjectByName('cabin flame')!
+  const p=homePose()
+  f.warmth=1
+  f.fire=true
+  model.update(f,undefined,true)
+  expect(flame.visible).toBe(true)
+  const material=Reflect.get(flame,'material')
+  const steady=material.uniforms.time.value
+  f.step(dt,4,p,[],false)
+  model.update(f,undefined,true)
+  expect(material.uniforms.time.value).toBe(steady)
+  model.update(f)
+  expect(material.uniforms.time.value).toBe(4)
+  model.group.position.z=32
+  model.update(f,model.group)
+  for (const name of ['cabin interior','cabin stone','cabin flame'])
+    expect(model.group.getObjectByName(name)?.visible).toBe(false)
 })
