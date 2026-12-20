@@ -13,7 +13,7 @@ import {
   Vector3,
 } from 'three'
 import { Coat } from './animalCoat'
-import { legs, lowerHead, pulse } from './animalMotion'
+import { feedingReach, legs, lowerHead, pulse } from './animalMotion'
 import { animalMaterial, batchAnimal } from './animalBatch'
 import { Parts, joint } from './parts'
 import { BatchJoint, type Batch } from './batch'
@@ -134,13 +134,13 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
   p.sweep(
     base,
     [
-      [-0.128, -0.025, 0, 0],
-      [-0.064, -0.042, 0.101, 0.092],
-      [0.021, -0.041, 0.121, 0.127],
-      [0.108, 0.018, 0.094, 0.095],
-      [0.177, 0.057, 0.074, 0.081],
-      [0.245, 0.088, 0.061, 0.062],
-      [0.282, 0.088, 0, 0],
+      [-0.062, -0.012, 0, 0],
+      [-0.024, -0.008, 0.098, 0.088],
+      [0.025, -0.013, 0.12, 0.113],
+      [0.101, -0.009, 0.091, 0.079],
+      [0.16, 0.031, 0.079, 0.076],
+      [0.198, 0.061, 0.059, 0.06],
+      [0.229, 0.085, 0, 0],
     ],
     true,
     28,
@@ -151,24 +151,29 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
       return 1 + 0.012 * streak
     },
   )
-  p.finish(neck)
+  const profile = joint(neck)
+  p.finish(profile)
   const head = joint(neck, 0, 0.213, 0.084)
+  const reach = feedingReach(neck, head, profile)
   response.head = head
   response.torso = body
-  p.oval(base, 0, 0, 0, 0.087, 0.094, 0.1, 0, 0, 0, 22)
+  const comb = joint(head, 0, 0.077, 0)
   p.roughness = 0.72
-  p.oval(red, 0, 0.085, 0.002, 0.014, 0.028, 0.084)
+  p.oval(red, 0, 0.008, 0.002, 0.014, 0.028, 0.084)
   for (let j = 0; j < 6; j++)
     p.oval(
       j % 2 ? red : '#cc3a2a',
       0,
-      0.098,
+      0.021,
       0.069 - j * 0.028,
       0.011,
       0.021 + 0.02 * Math.sin(j * 0.65),
       0.019,
       -0.51,
     )
+  p.finish(comb)
+  p.roughness = 0.91
+  p.oval(base, 0, 0, 0, 0.087, 0.094, 0.1, 0, 0, 0, 22)
   p.roughness = 0.48
   p.sweep(
     '#efaa43',
@@ -226,12 +231,13 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
     dip = MathUtils.damp(dip, progress((Math.sin(beat * elapsed + i * 0.43) + 0.32) / 1.2), 26, dt)
     const like = response.lean,
       breath = Math.sin(t * 3.25) * extra
-    root.position.y = a.z > 9.5 ? 0.015 : 0
+    root.position.y = 0.015 * MathUtils.smoothstep(a.z, 9.39, 9.61)
     gait.step(a, dt, down, 0.235 - 0.12 * down)
     const wave = gait.beat
     const preen =
       pulse(t + 3, 12 + i * 0.36, 1.68) * (1 - down) * (1 - gait.walk) * (1 - response.look) * (1 - like) * extra
-    body.position.z = 0.038 * feeding
+    body.position.z = 0.01 * feeding
+    neck.position.z = 0.148 + 0.026 * feeding
     body.position.y = 0.314 - down * 0.119 + 0.003 * breath + 0.012 * wave * wave - like * 0.031
     body.scale.x = 1 + 0.012 * breath
     body.rotation.z = wave * 0.041 + like * 0.044 * extra
@@ -244,8 +250,11 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
     head.rotation.x = -0.31 * tuck + 0.035 * breath - 0.09 * wave - 0.28 * like + preen * 0.68
     head.rotation.z = like * 0.4 + response.look * 0.21
     head.rotation.y = 0.34 * Math.sin(t * 1.47) * Math.cos(t * 0.93) * (1 - gait.walk) * extra
+    // The soft comb yields away from the stroking hand.
+    comb.rotation.z = -1.16 * response.press
+    const align = reach(a, feeding, dt, 0.104, 0.044)
     lowerHead(neck, head, 0.012 + 0.21 * (1 - dip), 1.02, -0.032, 0.158, forage)
-    lowerHead(neck, head, response.surface + (drink ? 0.19 : 0.107) * (1 - dip), 0.97, -0.032, 0.158, feeding)
+    lowerHead(neck, head, response.surface + (drink ? 0.19 : 0.107) * (1 - dip), 0.73, -0.032, 0.158, feeding, align)
     eyes.scale.y = Math.max(0.04, 1 - Math.max(response.closed, tuck, pulse(t, 4.3 + i * 0.29, 0.16)))
     tail.rotation.x = 0.046 * breath - 0.103 * wave + 0.084 * like * Math.sin(t * 12) * extra
     tail.rotation.y = 0.052 * Math.sin(t * 4) * extra
@@ -303,6 +312,7 @@ export function chickens(batch: Batch, quality: string) {
       skin: ReturnType<typeof batchAnimal>
       lod: number
       sampled: number
+      behind: boolean
     }
   >()
   const p = new Parts()
@@ -450,6 +460,7 @@ export function chickens(batch: Batch, quality: string) {
     }
     // A failed purchase can revert the just-added animal before the next update.
     for (const [id, actor] of actors) if (!herd.animals.some((a) => a.id === id)) actor.root.visible = false
+    const sin = Math.sin(eye.yaw), cos = Math.cos(eye.yaw)
     shadows.count = 0
     for (const [i, a] of session.agents.entries()) {
       const x = a.x - eye.x,
@@ -472,7 +483,7 @@ export function chickens(batch: Batch, quality: string) {
               : livestock(root, r, shadow, response)
         const skin = batchAnimal(shadow.parent!, material, references.get(r.species))
         if (!references.has(r.species)) references.set(r.species, skin.geometry)
-        actor = { root, shadow, animate, response, skin, lod: -1, sampled: session.time - dt }
+        actor = { root, shadow, animate, response, skin, lod: -1, behind: false, sampled: session.time - dt }
         actors.set(r.id, actor)
       }
       actor.root.visible = d < 39
@@ -485,7 +496,13 @@ export function chickens(batch: Batch, quality: string) {
         const ranges = actor.skin.userData.ranges
         actor.skin.geometry.setDrawRange(lod === 0 ? ranges[2] : 0, ranges[lod])
       }
-      if (changed || d < 10 || agePose < 0 || agePose >= (lod === 0 ? 1 / 15 : 1 / 30)) {
+      // Keep nearby sound and hand anchors at full rate. Outside the
+      // audio radius, a rear actor still needs a pose for reflections.
+      const behind = d >= 10 && x * sin + z * cos > 3
+      const visibleAgain = actor.behind && !behind
+      actor.behind = behind
+      const interval = behind ? 1 / 8 : lod === 0 ? 1 / 15 : 1 / 30
+      if (changed || visibleAgain || d < 10 || agePose < 0 || agePose >= interval) {
         const delta = agePose < 0 ? 1 : agePose
         actor.sampled = session.time
         actor.response.extra = steady ? 0 : 1
@@ -498,7 +515,7 @@ export function chickens(batch: Batch, quality: string) {
             actor.shadow.parent!.scale.x
         }
         actor.response.update(a, session, eye, hand, delta)
-        const pan = (x * Math.cos(eye.yaw) - z * Math.sin(eye.yaw)) / Math.max(1, d)
+        const pan = (x * cos - z * sin) / Math.max(1, d)
         if (
           volume &&
           g?.kind === 'food' &&

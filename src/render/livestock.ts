@@ -1,6 +1,6 @@
 import { Color, CylinderGeometry, Group, MathUtils, MeshBasicMaterial, RingGeometry, Mesh } from 'three'
 import { Coat } from './animalCoat'
-import { legs, lowerHead, pulse } from './animalMotion'
+import { feedingReach, legs, lowerHead, pulse } from './animalMotion'
 import { progress } from '../animals/gesture'
 import { joint } from './parts'
 import { type Resident } from '../animals/config'
@@ -35,7 +35,7 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
   const p = new Coat(),
     cap = ['#21594b', '#f6f0da', '#674335'][r.slot]!
   const cream = r.slot === 1 ? '#fff4dd' : '#c7bba4'
-  const chest = new Color(r.slot === 1 ? '#ead2a4' : '#874530')
+  const chest = new Color(r.slot === 1 ? '#ead2a4' : '#814730')
   p.sweep(
     cream,
     [
@@ -45,14 +45,16 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
       [-0.063, 0, 0.17, 0.143],
       [0.097, 0.006, 0.166, 0.159],
       [0.221, 0.026, 0.143, 0.14],
-      [0.316, 0.046, 0.081, 0.08],
-      [0.341, 0.046, 0, 0],
+      [0.306, 0.046, 0.081, 0.08],
+      [0.333, 0.046, 0, 0],
     ],
     false,
     28,
     4,
     (c, x, y, z) => {
-      c.lerp(chest, progress((z + 0.6 * y - 0.014) * 6)).multiplyScalar(0.965 + 0.066 * Math.sin(y * 87 + 33 * x))
+      c.lerp(chest, progress((z + 0.54 * y + 0.045 + 0.009 * Math.sin(91 * y)) * 4.4)).multiplyScalar(
+        0.965 + 0.066 * Math.sin(y * 87 + 33 * x),
+      )
       return 1
     },
   )
@@ -76,13 +78,14 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
       32,
       6,
       (c, x, y, z) => {
-        const seam = y + z * 0.24 + 0.055
+        const scallop = Math.cos(108 * z + 65 * y)
+        const seam = y + z * 0.24 + 0.045 + 0.006 * scallop
         const band = progress((-z - 0.037) * 13)
-        c.lerp(mantle, 0.76)
+        c.lerp(mantle, 0.61 + 0.22 * progress((-z + 0.05) * 6))
           .lerp(blue, band * progress(-seam * 70))
           .lerp(border, band * progress(1 - Math.abs(seam) * 100))
         const vane = Math.sin((y + 0.18 * z + 0.06 * x) * 175)
-        c.multiplyScalar(0.96 + 0.067 * vane)
+        c.multiplyScalar(0.93 + 0.091 * vane + 0.072 * scallop)
         return 1 + 0.025 * vane
       },
     )
@@ -105,11 +108,13 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
     24,
     4,
     (c, _x, y) => {
-      c.lerp(chest, progress((0.092 - y) * 31)).lerp(ivory, progress(2 - Math.abs(y - 0.088) * 96))
+      c.lerp(chest, progress((0.142 - y) * 21)).lerp(ivory, progress(2 - Math.abs(y - 0.116) * 86))
       return 1
     },
   )
-  p.finish(neck)
+  const profile = joint(neck)
+  p.finish(profile)
+  const reach = feedingReach(neck, head, profile)
   p.oval(cap, 0, 0, 0, 0.094, 0.101, 0.111, 0, 0, 0, 20)
   p.roughness = 0.47
   p.sweep(
@@ -176,7 +181,7 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
     torso.position.set(
       0.016 * beat,
       0.275 - 0.106 * down + 0.009 * beat * beat + 0.004 * Math.sin(t * 4) * extra,
-      0.026 * dip,
+      -0.02 * dip,
     )
     torso.rotation.z = beat * 0.099 + pet * 0.062 * Math.sin(t * 7) * extra
     torso.scale.x = 1 + 0.011 * Math.sin(t * 3.7) * extra
@@ -188,8 +193,9 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
     )
     head.rotation.x = -beat * 0.097 + preen * 0.56
     head.rotation.z = pet * 0.34 + response.look * 0.15
+    const align = reach(a, dip, dt, 0.186, 0.034)
     lowerHead(neck, head, 0.047 + 0.055 * (1 - Math.sin(nibble)), 0.73, -0.05, 0.225, forage)
-    lowerHead(neck, head, response.surface + 0.051 * (1 - Math.sin(nibble)), 0.69, -0.05, 0.225, dip)
+    lowerHead(neck, head, response.surface + 0.051 * (1 - Math.sin(nibble)), 0.9, -0.05, 0.225, dip, align)
     gaze.scale.y = Math.max(0.04, 1 - Math.max(response.closed, pulse(t, 4.7 + r.slot * 0.3, 0.2)))
     for (let j = 0; j < 2; j++) wings[j]!.rotation.z = (j * 2 - 1) * (0.18 * preen + pet * 0.07)
     const cycle = Math.floor(nibble / tau)
@@ -232,6 +238,7 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
         : '#503c33'
       : '#533527'
   const patch = new Color(shade)
+  const flank = new Color(goat ? '#f5d8ad' : '#dcb894')
   root.add(shadow)
   root.scale.setScalar(cow ? 1.49 : wool ? 0.95 : 1)
   shadow.scale.set(1.64, 1.82, 1)
@@ -262,9 +269,10 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
           0.73 * Math.sin(12 * y - 6 * x + 4 * z) +
           0.25 * Math.cos(25 * z - 17 * y + 13 * x) +
           0.14 * Math.cos(46 * y + 32 * z)
-        c.lerp(patch, MathUtils.smoothstep(spot, -0.35, 0.17)).multiplyScalar(
-          0.94 + 0.05 * Math.cos(61 * z + 23 * y),
-        )
+        c.lerp(
+          patch,
+          MathUtils.smoothstep(spot + 0.076 * Math.sin(82 * z - 49 * y), -0.32, 0.22),
+        ).multiplyScalar(0.96 + 0.062 * Math.cos(61 * z + 23 * y) - 0.13 * progress((-y - 0.08) * 6))
         return 1
       },
     )
@@ -285,7 +293,10 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
       30,
       4,
       (c, x, y, z) => {
-        c.lerp(patch, MathUtils.smoothstep(y - 0.21 * Math.abs(x) + 0.032 * Math.sin(z * 12), 0.122, 0.214))
+        const edge = y - 0.22 * Math.abs(x) + 0.024 * Math.sin(z * 12) + 0.008 * Math.sin(z * 83 + 36 * x)
+        c.lerp(flank, 0.53 * progress((-edge - 0.106) * 8))
+          .lerp(patch, 0.8 * MathUtils.smoothstep(edge, 0.075, 0.215))
+          .multiplyScalar(0.953 + 0.059 * Math.cos(58 * z + 37 * y))
         return 1
       },
     )
@@ -383,38 +394,21 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
     24,
     3,
     (c, _x, _y, _z, t) => {
-      c.lerp(patch, progress((t - 0.27) * 2.1))
+      c.lerp(patch, progress((t - 0.26) * 1.85)).multiplyScalar(0.94 + 0.06 * Math.cos(t * 25))
       return 1
     },
   )
   p.oval('#905332', 0, 0.157, 0.141, 0.16, 0.028, 0.169, 0.63, 0, 0, 20)
-  const ruff = p.finish(neck)
+  const profile = joint(neck)
+  const ruff = p.finish(profile)
   if (goat) ruff.geometry.scale(0.79, 1, 0.93)
   const head = joint(neck, 0, 0.242, 0.247)
+  const reach = feedingReach(neck, head, profile)
 
   response.head = head
   response.torso = torso
-  const cream = new Color(coat)
-  p.sweep(
-    shade,
-    [
-      [-0.146, 0.019, 0, 0],
-      [-0.081, 0.01, 0.126, 0.13],
-      [0.009, 0, 0.146, 0.159],
-      [0.092, -0.019, 0.135, 0.149],
-      [0.151, -0.05, 0.114, 0.127],
-      [0.22, -0.087, 0.094, 0.089],
-      [0.262, -0.1, 0, 0],
-    ],
-    false,
-    28,
-    4,
-    (c, x, y, z) => {
-      c.lerp(cream, progress((0.056 + 0.014 * Math.sin(25 * z + r.slot) - Math.abs(x) + y * 0.17) * 32))
-      return 1
-    },
-  )
-  if (wool) {
+  const forelock = wool ? joint(head) : null
+  if (forelock) {
     p.sweep(
       coat,
       [
@@ -433,22 +427,29 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
         return 1 + 0.09 * curl
       },
     )
+    p.finish(forelock)
   }
-  if (goat) p.oval(shade, 0, -0.183, 0.156, 0.046, 0.06, 0.043)
-  if (goat)
-    for (let i = -2; i <= 2; i++) {
-      p.feather(
-        i % 2 ? coat : shade,
-        i * 0.011,
-        -0.213,
-        0.155,
-        0.022,
-        0.106 - 0.012 * Math.abs(i),
-        Math.PI + 0.18,
-        0,
-        i * 0.053,
-      )
-    }
+  const cream = new Color(coat)
+  p.sweep(
+    shade,
+    [
+      [-0.146, 0.019, 0, 0],
+      [-0.081, 0.005, 0.126, 0.123],
+      [0.009, 0, 0.146, 0.158],
+      [0.092, -0.011, 0.135, 0.154],
+      [0.151, -0.044, 0.114, 0.127],
+      [0.22, -0.087, 0.094, 0.089],
+      [0.262, -0.1, 0, 0],
+    ],
+    false,
+    28,
+    4,
+    (c, x, y, z) => {
+      c.lerp(cream, progress((0.057 + 0.015 * Math.sin(25 * z + r.slot) - Math.abs(x) + y * 0.17) * 22))
+      c.multiplyScalar(1 - 0.21 * Math.exp(-((z - 0.08) ** 2 + (y - 0.024) ** 2) * 166))
+      return 1
+    },
+  )
   p.roughness = 0.44
   p.oval(
     cow ? '#cc8d7a' : '#49352e',
@@ -499,6 +500,25 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
       )
   }
   p.finish(head)
+  const beard = goat ? joint(head, 0, -0.169, 0.156) : null
+  if (beard) {
+    p.roughness = 0.94
+    p.oval(shade, 0, -0.014, 0, 0.046, 0.06, 0.043)
+    for (let i = -2; i <= 2; i++) {
+      p.feather(
+        i % 2 ? coat : shade,
+        i * 0.011,
+        -0.044,
+        -0.001,
+        0.022,
+        0.106 - 0.012 * Math.abs(i),
+        Math.PI + 0.18,
+        0,
+        i * 0.053,
+      )
+    }
+    p.finish(beard)
+  }
   const ears = sides.map((s) => {
     const ear = joint(head, s * 0.106, 0.075, -0.039)
     ear.rotation.y = -s * 0.32
@@ -553,13 +573,18 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
       extra
     tail.rotation.x = 0.77 * down
     neck.rotation.set(
-      0.08 + down * (goat ? 0.34 : 0.74) + pet * (goat ? -0.21 : wool ? 0.12 : 0.23) - response.lift + 0.041 * beat,
+      0.08 +
+        down * (goat ? 0.34 : 0.74) +
+        pet * (goat ? -0.21 : wool ? 0.12 : 0.23) -
+        response.lift +
+        0.041 * beat,
       down * 1.78 + 0.082 * Math.sin(t * 1.32) * extra + response.yaw,
       0,
       'YXZ',
     )
     head.rotation.x = 0.09 - 0.074 * beat + 0.025 * breath - pet * 0.06
     head.rotation.z = pet * (cow ? 0.16 : 0.31) + 0.041 * Math.sin(t * 1.6) * extra
+    const align = reach(a, feed, dt, cow ? 0 : goat ? 0.15 : 0.122, cow ? 0.014 : 0.054)
     const bite = t * (cow ? 5 : wool ? 7 : 9),
       pause = pulse(t, 3.52, 0.93)
     lowerHead(
@@ -575,11 +600,14 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
       neck,
       head,
       response.surface + 0.013 * (1 - Math.sin(bite)) + 0.094 * pause,
-      0.76,
+      cow ? 0.76 : 0.53,
       -0.171,
       0.269,
       feed,
+      align,
     )
+    if (forelock) forelock.scale.y = 1 - 0.1 * response.press
+    if (beard) beard.rotation.x = feed * 1.14 + graze * 0.68
     jaw.rotation.x = chew * 0.117 * (1 - Math.sin(bite)) * (1 - pause)
     jaw.position.x = chew * 0.014 * Math.cos(bite)
     gaze.scale.y = Math.max(0.035, 1 - Math.max(response.closed, pulse(t, 4.25 + r.slot * 0.35, 0.22)))

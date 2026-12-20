@@ -24,7 +24,7 @@ export function legs(p: Coat, root: Group, k: Species, coat: string, shade: stri
     const side = i < (bird ? 1 : 2) ? -1 : 1
     const end = bird ? 0 : i % 2 ? 1 : -1
     const x = side * width,
-      z = end * 0.296
+      z = end * (k === 'cow' && end === 1 ? 0.259 : 0.296)
     const upper = joint(root),
       lower = joint(root),
       foot = joint(root, x, base, z)
@@ -91,7 +91,21 @@ export function legs(p: Coat, root: Group, k: Species, coat: string, shade: stri
       p.oval(shade, 0, 0.039, 0, w * 1.32, 0.029, w * 1.42)
     }
     p.finish(foot)
-    return { x, z, phase, end, upper, lower, foot, plant: new Vector3(), last: -1, settle: 0 }
+    return {
+      x,
+      z,
+      phase,
+      end,
+      upper,
+      lower,
+      foot,
+      plant: new Vector3(),
+      last: -1,
+      settle: 1,
+      heading: 0,
+      lift: 0,
+      gather: 0,
+    }
   })
   const target = new Vector3(),
     axis = new Vector3(),
@@ -109,7 +123,7 @@ export function legs(p: Coat, root: Group, k: Species, coat: string, shade: stri
       const snap = walked < 0 || dt > 0.32 || Math.hypot(root.position.x - a.x, root.position.z - a.z) > 0.6
       const turn = snap ? 0 : a.yaw - yaw
       const distance = Math.max(0, a.walked - Math.max(0, walked)) / scale
-      const arc = Math.abs(turn) * (bird ? 0.108 : 0.46)
+      const arc = Math.abs(turn) * (bird ? 0.155 : 0.46)
       const moving = snap ? a.speed > 0 : distance + arc > 0.00001
       if (dt > 0 || snap) speed = MathUtils.damp(speed, +moving, 16, snap ? 1 : dt)
       phase += (distance + arc) / stride
@@ -123,51 +137,73 @@ export function legs(p: Coat, root: Group, k: Species, coat: string, shade: stri
       gait.beat = Math.sin(phase * tau) * speed
       const c = Math.cos(yaw),
         s = Math.sin(yaw)
+      const advance = distance / (distance + arc || 1)
+      const stance = bird ? 0.55 : 0.62
+      const reach = stride * stance * 0.5 * advance * speed
+      const lead = MathUtils.clamp((turn / (distance + arc || 1)) * stride * stance * 0.5, -0.42, 0.42)
+      const cr = Math.cos(lead),
+        sr = Math.sin(lead)
       for (const f of feet) {
-        const u = (phase + f.phase) % 1,
-          stance = bird ? 0.55 : 0.62
+        const u = (phase + f.phase) % 1
         const swing = Math.max(0, (u - stance) / (1 - stance))
-        const advance = distance / (distance + arc || 1)
-        const reach = stride * stance * 0.5 * advance * speed
-        const lead = MathUtils.clamp((turn / (distance + arc || 1)) * stride * stance * 0.5, -0.42, 0.42)
-        const dx = f.x * Math.cos(lead) + f.z * Math.sin(lead)
-        const dz = f.z * Math.cos(lead) - f.x * Math.sin(lead) + reach
+        const dx = f.x * cr + f.z * sr
+        const dz = f.z * cr - f.x * sr + reach
         target.set(root.position.x + scale * (dx * c + dz * s), 0, root.position.z + scale * (dz * c - dx * s))
         // Cap the landing, not the planted foot, as the front hoof
         // approaches the near board. The last step can end mid-stride.
-        if (f.end === 1 && (a.mode === 'food' || a.mode === 'water' || a.mode === 'eat' || a.mode === 'drink')) {
+        if (
+          f.end === 1 &&
+          (a.mode === 'food' || a.mode === 'water' || a.mode === 'eat' || a.mode === 'drink')
+        ) {
           const row = a.zone[a.mode === 'food' || a.mode === 'eat' ? 'food' : 'water'][a.home.slot]!
           if (a.z <= row.z + 0.08 && Math.abs(a.x - row.x) < 0.7) {
             target.z = Math.min(target.z, row.z + species[k].radius - 0.127 * scale)
           }
         }
-        if (snap || f.last < 0) f.plant.copy(target)
-        else if (swing || u < f.last) {
+        // Lock toe direction as well as position through stance. The
+        // Agent keeps yaw continuous, including through the ±π boundary.
+        if (snap || f.last < 0) {
+          f.plant.copy(target)
+          f.heading = yaw
+          f.settle = 1
+          f.lift = 0
+        } else if (moving && (swing || u < f.last)) {
           const from = progress((f.last - stance) / (1 - stance))
           const to = u < f.last ? 1 : progress(swing)
-          f.plant.lerp(target, (to - from) / Math.max(1e-8, 1 - from))
+          const fraction = (to - from) / Math.max(1e-8, 1 - from)
+          f.plant.lerp(target, fraction)
+          f.heading = MathUtils.lerp(f.heading, yaw + lead, fraction)
         }
-        let settling = 0
-        if (moving) f.settle = 0
-        else if (dt > 0 && f.settle < 1) {
-          // Stagger the last short step so the body can fold over the
-          // planted feet without leaving a leg extended through the rail.
+        if (moving) {
+          f.settle = 0
+          f.lift = Math.sin(Math.PI * swing) ** 2 * speed
+        } else if (dt > 0 && f.settle < 1) {
+          // Finish the airborne foot first, then gather the planted
+          // feet in sequence. Fix the arc height at takeoff so it
+          // doesn't disappear when the remaining distance gets small.
           const from = f.settle
           f.settle = Math.min(1, from + dt * 2.3)
-          const start = f.phase * 0.53
+          const start = swing ? 0 : f.phase * 0.53
           const prior = progress((from - start) / 0.52)
           const now = progress((f.settle - start) / 0.52)
-          if (now > prior && target.distanceToSquared(f.plant) > 0.000025) {
-            settling = Math.sin(Math.PI * now)
-            f.plant.lerp(target, (now - prior) / (1 - prior))
+          if (now > prior) {
+            if (!prior) {
+              const step = Math.max(target.distanceTo(f.plant) / scale, Math.abs(yaw - f.heading) * 0.1)
+              f.gather = Math.max(0, 0.52 - f.lift) * progress(step / (bird ? 0.06 : 0.12))
+            }
+            const fraction = (now - prior) / (1 - prior)
+            f.plant.lerp(target, fraction)
+            f.heading = MathUtils.lerp(f.heading, yaw, fraction)
+            const arcBefore = f.gather * Math.sin(Math.PI * prior)
+            f.lift = (f.lift - arcBefore) * (1 - fraction) + f.gather * Math.sin(Math.PI * now)
           }
         }
         f.last = u
         const x = (f.plant.x - root.position.x) / scale,
           z = (f.plant.z - root.position.z) / scale
-        const lift = Math.sin(Math.PI * swing) ** 2 * speed + 0.49 * settling
+        const lift = f.lift
         f.foot.position.set(x * c - z * s, base + lift * (bird ? 0.057 : 0.083), x * s + z * c)
-        f.foot.rotation.x = lift * 0.21 * Math.cos(swing * Math.PI)
+        f.foot.rotation.set(lift * 0.21 * Math.cos(swing * Math.PI), f.heading - yaw, 0, 'YXZ')
         const reach2 = (f.foot.position.x - f.x) ** 2 + (f.foot.position.z - f.z) ** 2
         const hip = Math.sqrt(Math.max(0.001, 4 * length * length - reach2))
         f.upper.position.set(f.x, Math.min(height, f.foot.position.y + hip), f.z)
@@ -185,7 +221,10 @@ export function legs(p: Coat, root: Group, k: Species, coat: string, shade: stri
           down,
           axis.subVectors(f.lower.position, f.upper.position).normalize(),
         )
-        f.lower.quaternion.setFromUnitVectors(down, axis.subVectors(f.foot.position, f.lower.position).normalize())
+        f.lower.quaternion.setFromUnitVectors(
+          down,
+          axis.subVectors(f.foot.position, f.lower.position).normalize(),
+        )
         // A folded leg stays above the floor. The feathered thigh nests
         // inside the breast as the animal settles.
         f.upper.scale.y = 1 - 0.025 * sit
@@ -205,6 +244,7 @@ export function lowerHead(
   tipY: number,
   tipZ: number,
   weight: number,
+  align = 0,
 ) {
   if (!weight) return
   const p = head.position
@@ -212,7 +252,58 @@ export function lowerHead(
   const angle = Math.acos(MathUtils.clamp(y / Math.hypot(p.y, p.z), -0.999, 0.999)) - Math.atan2(p.z, p.y)
   neck.rotation.x = MathUtils.lerp(neck.rotation.x, angle, weight)
   head.rotation.x = MathUtils.lerp(head.rotation.x, pitch - angle, weight)
-  neck.rotation.y *= 1 - weight
+  neck.rotation.y = MathUtils.lerp(neck.rotation.y, align, weight)
   head.rotation.y *= 1 - weight
   head.rotation.z *= 1 - weight
+}
+
+// Keep the shoulder fixed. The neck opens out along its axis before
+// dipping over the board. Only the neck mesh changes length, never the
+// skull or the hand anchor. Account for the Agent's arrival tolerance.
+export function feedingReach(neck: Group, head: Group, profile: Group) {
+  const bindY = head.position.y,
+    bindZ = head.position.z
+  const length = Math.hypot(bindY, bindZ)
+  const y = bindY / length,
+    z = bindZ / length
+  profile.matrixAutoUpdate = false
+  let miss = 0
+  return (a: Agent, weight: number, dt: number, extra: number, rise: number) => {
+    let yaw = 0
+    if (a.mode === 'eat' || a.mode === 'drink') {
+      const row = a.zone[a.mode === 'drink' ? 'water' : 'food'][a.home.slot]!
+      const dz = row.z - a.z
+      const reverse = a.home.species === 'chicken' && a.home.slot >= 3
+      if (Math.abs(dz) < 0.15) {
+        miss = MathUtils.damp(miss, reverse ? -dz : dz, 18, dt)
+        yaw = MathUtils.clamp(Math.sin(a.facing - a.yaw), -0.28, 0.28)
+      } else miss = 0
+    }
+    const ratio = 1 + (weight * Math.max(0, extra + miss)) / length
+    head.position.set(0, bindY * ratio, bindZ * ratio)
+    // Stretch along the bind direction, keeping the throat narrow.
+    const cross = 1 - weight * 0.16
+    const off = weight * rise
+    const mixed = (ratio - cross) * y * z
+    profile.matrix.set(
+      1,
+      0,
+      0,
+      0,
+      0,
+      ratio * y * y + cross * z * z,
+      mixed,
+      z * off,
+      0,
+      mixed,
+      ratio * z * z + cross * y * y,
+      -y * off,
+      0,
+      0,
+      0,
+      1,
+    )
+    profile.matrixWorldNeedsUpdate = true
+    return yaw
+  }
 }

@@ -5,6 +5,12 @@ import type { Agent } from '../animals/ai'
 import type { FarmSession } from '../farm/session'
 import type { Point } from '../world/layout'
 
+// Distance along the crown, including the shorter return pass.
+export function petTravel(age: number) {
+  const t = age - touchAt.pet
+  return progress(t / 0.53) - 0.47 * progress((t - 0.54) / 0.32)
+}
+
 // One small set of weights per actor. The hand reads the animated joints
 // after the pose is solved. Looking at a scoop never reserves a portion.
 export class Response {
@@ -17,6 +23,7 @@ export class Response {
   yaw = 0
   lift = 0
   lean = 0
+  press = 0
   closed = 0
   look = 0
 
@@ -57,6 +64,11 @@ export class Response {
     this.lift = MathUtils.damp(this.lift, notice && age < 0.64 ? 0.34 : 0.13 * this.look, speed, dt)
     const pet = a.mode === 'pet' && g?.intent.id === a.home.id && g.kind === 'pet'
     const stroke = pet ? progress((age - touchAt.pet + 0.09) / 0.26) * (1 - progress((age - 1.16) / 0.6)) : 0
+    // Contact starts before the animal has fully leaned into the palm.
+    const pressure = pet ? progress((age - 0.16) / (touchAt.pet - 0.16)) * (1 - progress((age - 1.18) / 0.2)) : 0
+    this.press = pet
+      ? pressure * (k === 'sheep' ? 0.44 + 0.56 * petTravel(age) : 1)
+      : MathUtils.damp(this.press, 0, 16, dt)
     this.lean = MathUtils.damp(this.lean, stroke, speed * 2, dt)
     this.closed = MathUtils.damp(this.closed, a.mode === 'sleep' ? 0.96 : this.lean * 0.88, speed, dt)
   }
