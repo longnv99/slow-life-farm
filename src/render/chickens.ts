@@ -31,157 +31,249 @@ const plumage = [
   ['#fff1ce', '#f1d5a1', '#ce945d', '#875037'],
   ['#d77c36', '#ab4f23', '#f2b458', '#372c30'],
   ['#49434a', '#252833', '#c28a5d', '#16252a'],
-  ['#b28466','#854937','#dea85a','#353339'],
-  ['#eee0bf','#bcb4a6','#846b59','#272832'],
+  ['#b28466', '#854937', '#dea85a', '#353339'],
+  ['#eee0bf', '#bcb4a6', '#846b59', '#272832'],
 ] as const
 
 export function chicken(group: Group, i: number, shadow: Group, response: Response) {
   const [base, shade, collar, tip] = plumage[i % plumage.length]!
-  const p = new Coat(), root = joint(group), body = joint(root)
-  const red = '#be3427', honey = new Color(collar), dark = new Color(tip)
+  const p = new Coat(),
+    root = joint(group),
+    body = joint(root)
+  const red = '#be3427',
+    honey = new Color(collar),
+    dark = new Color(tip)
   root.add(shadow)
-  const mottling = (c: Color,x: number,y: number,z: number) => {
-    const stripe = Math.sin(78*z+21*y+i)*Math.cos(47*x+92*y)
-    c.lerp(honey,Math.max(0,z+.09)*.7).multiplyScalar(.96+.055*stripe)
-    return 1+.008*stripe
+  const mottling = (c: Color, x: number, y: number, z: number) => {
+    const stripe = Math.sin(78 * z + 21 * y + i) * Math.cos(47 * x + 92 * y)
+    c.lerp(honey, Math.max(0, z + 0.09) * 0.7).multiplyScalar(0.96 + 0.055 * stripe)
+    return 1 + 0.008 * stripe
   }
-  p.sweep(base,[[-.307,.069,0,0],[-.25,.032,.094,.083],[-.164,0,.144,.142],
-    [-.04,-.01,.169,.173],[.076,-.006,.164,.181],[.17,.017,.129,.152],
-    [.239,.034,.084,.094],[.269,.043,0,0]],false,32,4,mottling)
+  p.sweep(
+    base,
+    [
+      [-0.307, 0.069, 0, 0],
+      [-0.25, 0.032, 0.094, 0.083],
+      [-0.164, 0, 0.144, 0.142],
+      [-0.04, -0.01, 0.169, 0.173],
+      [0.076, -0.006, 0.164, 0.181],
+      [0.17, 0.017, 0.129, 0.152],
+      [0.239, 0.034, 0.084, 0.094],
+      [0.269, 0.043, 0, 0],
+    ],
+    false,
+    32,
+    4,
+    mottling,
+  )
   p.finish(body)
-  const tail = joint(body,0,.052,-.169)
-  for (let j=-4; j<=4; j++) {
-    const r=Math.abs(j)
-    p.detail=r%2
-    p.feather(r%2 ? shade : tip,j*.017,.065-r*.01,-.088,.036,
-      .154-r*.011+i*.002,-.83-r*.117,-j*.09)
-    p.detail=2
-    p.feather(base,j*.019,.037-r*.008,-.065,.036,.108,-1.16,-j*.1)
+  const tail = joint(body, 0, 0.052, -0.169)
+  for (let j = -4; j <= 4; j++) {
+    const r = Math.abs(j)
+    p.detail = r % 2
+    p.feather(
+      r % 2 ? shade : tip,
+      j * 0.017,
+      0.065 - r * 0.01,
+      -0.088,
+      0.036,
+      0.154 - r * 0.011 + i * 0.002,
+      -0.83 - r * 0.117,
+      -j * 0.09,
+    )
+    p.detail = 2
+    p.feather(base, j * 0.019, 0.037 - r * 0.008, -0.065, 0.036, 0.108, -1.16, -j * 0.1)
   }
   p.finish(tail)
-  const wings = [-1,1].map(s=>{
-    const wing=joint(body,s*.126,.062,.058)
-    p.detail=0
-    p.sweep(shade,[[-.345,-.032,0,0],[-.265,-.054,.027,.055],[-.16,-.063,.055,.10],
-      [-.065,-.043,.056,.106],[.007,-.029,.038,.072],[.039,-.03,0,0]],false,24,5,
-      (c,_x,y,z,t)=>{
-        c.lerp(dark,.79*(1-t)**2)
-        const vane=Math.sin((y-z*.22)*164)
-        c.multiplyScalar(.94+vane*.084)
-        return 1+.024*vane
-      })
-    for(let row=0;row<3;row++) for(let j=0;j<7;j++) {
-      const t=j/6
-      p.detail=row ? 2 : 1
-      p.oval(row ? (j%3 ? base : shade) : j%3 ? shade : collar,
-        s*(.043-.026*t*t+row*.002),-.121+row*.043+t*.029+.017*Math.cos(t*5),
-        -.092-t*.18,.008,.022,.075-row*.01,-.41+.36*t,s*(.03+.19*t),0,8)
-    }
+  const wings = [-1, 1].map((s) => {
+    const wing = joint(body, s * 0.126, 0.062, 0.058)
+    p.detail = 0
+    p.sweep(
+      shade,
+      [
+        [-0.345, -0.032, 0, 0],
+        [-0.265, -0.054, 0.027, 0.055],
+        [-0.16, -0.063, 0.055, 0.1],
+        [-0.065, -0.043, 0.056, 0.106],
+        [0.007, -0.029, 0.038, 0.072],
+        [0.039, -0.03, 0, 0],
+      ],
+      false,
+      24,
+      5,
+      (c, _x, y, z, t) => {
+        c.lerp(dark, 0.79 * (1 - t) ** 2)
+        const vane = Math.sin((y - z * 0.22) * 164)
+        c.multiplyScalar(0.94 + vane * 0.084)
+        return 1 + 0.024 * vane
+      },
+    )
+    for (let row = 0; row < 3; row++)
+      for (let j = 0; j < 7; j++) {
+        const t = j / 6
+        p.detail = row ? 2 : 1
+        p.oval(
+          row ? (j % 3 ? base : shade) : j % 3 ? shade : collar,
+          s * (0.043 - 0.026 * t * t + row * 0.002),
+          -0.121 + row * 0.043 + t * 0.029 + 0.017 * Math.cos(t * 5),
+          -0.092 - t * 0.18,
+          0.008,
+          0.022,
+          0.075 - row * 0.01,
+          -0.41 + 0.36 * t,
+          s * (0.03 + 0.19 * t),
+          0,
+          8,
+        )
+      }
     p.finish(wing)
     return wing
   })
-  const neck = joint(body,0,.045,.148)
-  p.detail=0
-  p.sweep(base,[[-.128,-.025,0,0],[-.064,-.042,.101,.092],[.021,-.041,.121,.127],
-    [.108,.018,.094,.095],[.177,.057,.074,.081],[.245,.088,.061,.062],[.282,.088,0,0]],true,28,4,
-    (c,x,y,z,t)=>{
-      const streak=Math.pow(.5+.5*Math.sin(Math.atan2(x,z-y*.46+.03)*19),3)
-      c.lerp(honey,(.41+.52*streak)*Math.sin(Math.PI*t)**2)
-      return 1+.012*streak
-    })
+  const neck = joint(body, 0, 0.045, 0.148)
+  p.detail = 0
+  p.sweep(
+    base,
+    [
+      [-0.128, -0.025, 0, 0],
+      [-0.064, -0.042, 0.101, 0.092],
+      [0.021, -0.041, 0.121, 0.127],
+      [0.108, 0.018, 0.094, 0.095],
+      [0.177, 0.057, 0.074, 0.081],
+      [0.245, 0.088, 0.061, 0.062],
+      [0.282, 0.088, 0, 0],
+    ],
+    true,
+    28,
+    4,
+    (c, x, y, z, t) => {
+      const streak = Math.pow(0.5 + 0.5 * Math.sin(Math.atan2(x, z - y * 0.46 + 0.03) * 19), 3)
+      c.lerp(honey, (0.41 + 0.52 * streak) * Math.sin(Math.PI * t) ** 2)
+      return 1 + 0.012 * streak
+    },
+  )
   p.finish(neck)
-  const head = joint(neck,0,.213,.084)
-  response.head=head
-  response.torso=body
-  p.oval(base,0,0,0,.087,.094,.1,0,0,0,22)
-  p.roughness=.72
-  p.oval(red,0,.085,.002,.014,.028,.084)
-  for(let j=0;j<6;j++)
-    p.oval(j%2 ? red : '#cc3a2a',0,.098,.069-j*.028,.011,.021+.02*Math.sin(j*.65),.019,-.51)
-  p.roughness=.48
-  p.sweep('#efaa43',[[.07,-.009,0,0],[.089,-.008,.036,.023],[.124,-.013,.022,.016],
-    [.151,-.024,.009,.008],[.158,-.032,0,0]],false,12,2)
-  p.oval('#b66122',0,-.031,.109,.028,.01,.037,.04)
-  for(const s of [-1,1]){
-    p.oval(red,s*.017,-.063,.073,.014,.041,.023,.19,0,s*.2)
-    p.detail=1
-    p.oval('#ca5037',s*.067,-.006,.04,.017,.036,.041)
-    p.oval('#ebbe94',s*.079,-.036,.009,.009,.018,.015)
-    p.oval('#763912',s*.022,.001,.111,.004,.004,.008)
-    p.detail=0
+  const head = joint(neck, 0, 0.213, 0.084)
+  response.head = head
+  response.torso = body
+  p.oval(base, 0, 0, 0, 0.087, 0.094, 0.1, 0, 0, 0, 22)
+  p.roughness = 0.72
+  p.oval(red, 0, 0.085, 0.002, 0.014, 0.028, 0.084)
+  for (let j = 0; j < 6; j++)
+    p.oval(
+      j % 2 ? red : '#cc3a2a',
+      0,
+      0.098,
+      0.069 - j * 0.028,
+      0.011,
+      0.021 + 0.02 * Math.sin(j * 0.65),
+      0.019,
+      -0.51,
+    )
+  p.roughness = 0.48
+  p.sweep(
+    '#efaa43',
+    [
+      [0.07, -0.009, 0, 0],
+      [0.089, -0.008, 0.036, 0.023],
+      [0.124, -0.013, 0.022, 0.016],
+      [0.151, -0.024, 0.009, 0.008],
+      [0.158, -0.032, 0, 0],
+    ],
+    false,
+    12,
+    2,
+  )
+  p.oval('#b66122', 0, -0.031, 0.109, 0.028, 0.01, 0.037, 0.04)
+  for (const s of [-1, 1]) {
+    p.oval(red, s * 0.017, -0.063, 0.073, 0.014, 0.041, 0.023, 0.19, 0, s * 0.2)
+    p.detail = 1
+    p.oval('#ca5037', s * 0.067, -0.006, 0.04, 0.017, 0.036, 0.041)
+    p.oval('#ebbe94', s * 0.079, -0.036, 0.009, 0.009, 0.018, 0.015)
+    p.oval('#763912', s * 0.022, 0.001, 0.111, 0.004, 0.004, 0.008)
+    p.detail = 0
   }
   p.finish(head)
-  const eyes=joint(head,0,.011,.049)
-  p.roughness=.29
-  for(const s of [-1,1]){
-    p.oval('#76321a',s*.08,0,0,.01,.018,.018)
-    p.oval('#d67d29',s*.083,0,0,.01,.015,.015)
-    p.oval('#211817',s*.088,0,.003,.008,.012,.012)
-    p.detail=1
-    p.oval('#fffbee',s*.095,.005,.007,.0025,.003,.003)
-    p.detail=0
+  const eyes = joint(head, 0, 0.011, 0.049)
+  p.roughness = 0.29
+  for (const s of [-1, 1]) {
+    p.oval('#76321a', s * 0.08, 0, 0, 0.01, 0.018, 0.018)
+    p.oval('#d67d29', s * 0.083, 0, 0, 0.01, 0.015, 0.015)
+    p.oval('#211817', s * 0.088, 0, 0.003, 0.008, 0.012, 0.012)
+    p.detail = 1
+    p.oval('#fffbee', s * 0.095, 0.005, 0.007, 0.0025, 0.003, 0.003)
+    p.detail = 0
   }
   p.finish(eyes)
-  const gait=legs(p,root,'chicken',base,shade)
-  response.feet=gait.feet.map(f=>f.foot)
-  let down=0,tuck=0,feeding=0,forage=0,dip=0,lastStep=0,nextSound=0
-  return (a: Agent,time: number,dt: number,audio: FarmAudio,volume: number,pan: number)=>{
-    const {mode,elapsed}=a
-    const t=time+i*4.31, extra=response.extra
-    down=MathUtils.damp(down,+(mode==='rest'||mode==='sleep'),4,dt)
-    tuck=MathUtils.damp(tuck,+(mode==='sleep'),3,dt)
-    const drink=mode==='drink'
-    feeding=MathUtils.damp(feeding,+((mode==='eat'||drink) && Math.cos(a.yaw-a.facing)>.96),8,dt)
-    forage=MathUtils.damp(forage,+(mode==='forage'),7,dt)
-    const beat=mode==='forage'?9:drink?4.6:7.4
-    dip=MathUtils.damp(dip,progress((Math.sin(beat*elapsed+i*.43)+.32)/1.2),26,dt)
-    const like=response.lean, breath=Math.sin(t*3.25)*extra
-    root.position.y=a.z>9.5?.015:0
-    gait.step(a,dt,down,.235-.12*down)
-    const wave=gait.beat
-    const preen=pulse(t+3,12+i*.36,1.68)*(1-down)*(1-gait.walk)*(1-response.look)*(1-like)*extra
-    body.position.z=.038*feeding
-    body.position.y=.314-down*.119+.003*breath+.012*wave*wave-like*.031
-    body.scale.x=1+.012*breath
-    body.rotation.z=wave*.041+like*.044*extra
+  const gait = legs(p, root, 'chicken', base, shade)
+  response.feet = gait.feet.map((f) => f.foot)
+  let down = 0,
+    tuck = 0,
+    feeding = 0,
+    forage = 0,
+    dip = 0,
+    lastStep = 0,
+    nextSound = 0
+  return (a: Agent, time: number, dt: number, audio: FarmAudio, volume: number, pan: number) => {
+    const { mode, elapsed } = a
+    const t = time + i * 4.31,
+      extra = response.extra
+    down = MathUtils.damp(down, +(mode === 'rest' || mode === 'sleep'), 4, dt)
+    tuck = MathUtils.damp(tuck, +(mode === 'sleep'), 3, dt)
+    const drink = mode === 'drink'
+    feeding = MathUtils.damp(feeding, +((mode === 'eat' || drink) && Math.cos(a.yaw - a.facing) > 0.96), 8, dt)
+    forage = MathUtils.damp(forage, +(mode === 'forage'), 7, dt)
+    const beat = mode === 'forage' ? 9 : drink ? 4.6 : 7.4
+    dip = MathUtils.damp(dip, progress((Math.sin(beat * elapsed + i * 0.43) + 0.32) / 1.2), 26, dt)
+    const like = response.lean,
+      breath = Math.sin(t * 3.25) * extra
+    root.position.y = a.z > 9.5 ? 0.015 : 0
+    gait.step(a, dt, down, 0.235 - 0.12 * down)
+    const wave = gait.beat
+    const preen =
+      pulse(t + 3, 12 + i * 0.36, 1.68) * (1 - down) * (1 - gait.walk) * (1 - response.look) * (1 - like) * extra
+    body.position.z = 0.038 * feeding
+    body.position.y = 0.314 - down * 0.119 + 0.003 * breath + 0.012 * wave * wave - like * 0.031
+    body.scale.x = 1 + 0.012 * breath
+    body.rotation.z = wave * 0.041 + like * 0.044 * extra
     // The head holds while the breast travels, then catches up quickly.
-    const step=(gait.phase*2)%1
-    neck.rotation.order="YXZ"
-    neck.rotation.x=tuck*.96+like*.27-response.lift+
-      (progress((step-.61)/.39)-step+.27)*.55*gait.walk
-    neck.rotation.y=tuck*2.34+response.yaw+preen*2.1
-    head.rotation.x=-.31*tuck+.035*breath-.09*wave-.28*like+preen*.68
-    head.rotation.z=like*.4+response.look*.21
-    head.rotation.y=.34*Math.sin(t*1.47)*Math.cos(t*.93)*(1-gait.walk)*extra
-    lowerHead(neck,head,.012+.21*(1-dip),1.02,-.032,.158,forage)
-    lowerHead(neck,head,response.surface+(drink?.19:.107)*(1-dip),.97,-.032,.158,feeding)
-    eyes.scale.y=Math.max(.04,1-Math.max(response.closed,tuck,pulse(t,4.3+i*.29,.16)))
-    tail.rotation.x=.046*breath-.103*wave+.084*like*Math.sin(t*12)*extra
-    tail.rotation.y=.052*Math.sin(t*4)*extra
-    for(let j=0;j<2;j++) wings[j]!.rotation.z=(j*2-1)*(.027*breath+like*.22+preen*.26)
-    if(!volume)return
-    const stride=a.walked/species.chicken.stride
-    if(a.speed && Math.floor(stride*2)!==lastStep){
-      lastStep=Math.floor(stride*2)
-      audio.hen('step',volume,pan,i)
+    const step = (gait.phase * 2) % 1
+    neck.rotation.order = 'YXZ'
+    neck.rotation.x =
+      tuck * 0.96 + like * 0.27 - response.lift + (progress((step - 0.61) / 0.39) - step + 0.27) * 0.55 * gait.walk
+    neck.rotation.y = tuck * 2.34 + response.yaw + preen * 2.1
+    head.rotation.x = -0.31 * tuck + 0.035 * breath - 0.09 * wave - 0.28 * like + preen * 0.68
+    head.rotation.z = like * 0.4 + response.look * 0.21
+    head.rotation.y = 0.34 * Math.sin(t * 1.47) * Math.cos(t * 0.93) * (1 - gait.walk) * extra
+    lowerHead(neck, head, 0.012 + 0.21 * (1 - dip), 1.02, -0.032, 0.158, forage)
+    lowerHead(neck, head, response.surface + (drink ? 0.19 : 0.107) * (1 - dip), 0.97, -0.032, 0.158, feeding)
+    eyes.scale.y = Math.max(0.04, 1 - Math.max(response.closed, tuck, pulse(t, 4.3 + i * 0.29, 0.16)))
+    tail.rotation.x = 0.046 * breath - 0.103 * wave + 0.084 * like * Math.sin(t * 12) * extra
+    tail.rotation.y = 0.052 * Math.sin(t * 4) * extra
+    for (let j = 0; j < 2; j++) wings[j]!.rotation.z = (j * 2 - 1) * (0.027 * breath + like * 0.22 + preen * 0.26)
+    if (!volume) return
+    const stride = a.walked / species.chicken.stride
+    if (a.speed && Math.floor(stride * 2) !== lastStep) {
+      lastStep = Math.floor(stride * 2)
+      audio.hen('step', volume, pan, i)
     }
-    if(time>=nextSound){
-      if((feeding+forage)*dip>.78){
-        audio.hen(drink?'sip':'peck',volume,pan,i)
-        nextSound=time+.39
-      }else if(mode==='look'||mode==='idle'){
-        audio.hen('cluck',volume,pan,i)
-        nextSound=time+4.2+i*1.4
+    if (time >= nextSound) {
+      if ((feeding + forage) * dip > 0.78) {
+        audio.hen(drink ? 'sip' : 'peck', volume, pan, i)
+        nextSound = time + 0.39
+      } else if (mode === 'look' || mode === 'idle') {
+        audio.hen('cluck', volume, pan, i)
+        nextSound = time + 4.2 + i * 1.4
       }
     }
   }
 }
 
 export function chickens(batch: Batch, quality: string) {
-  const near = quality==='low'?4:quality==='high'?8:6
-  const far = near*2.5
+  const near = quality === 'low' ? 4 : quality === 'high' ? 8 : 6
+  const far = near * 2.5
   const group = new Group()
   const material = animalMaterial()
+  const references = new Map<string, ReturnType<typeof batchAnimal>['geometry']>()
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 64
   const ctx = canvas.getContext('2d')!
@@ -194,13 +286,25 @@ export function chickens(batch: Batch, quality: string) {
   const shadows = new InstancedMesh(
     new PlaneGeometry(0.76, 0.93),
     new MeshBasicMaterial({ map: new CanvasTexture(canvas), transparent: true, depthWrite: false }),
-    residents.length*5,
+    residents.length * 5,
   )
   shadows.instanceMatrix.setUsage(DynamicDrawUsage)
   group.add(shadows)
-  const local = new Matrix4(), footprint = new Matrix4(), footprintScale = new Vector3()
-  const actors = new Map<string, { root: Group; shadow: Group; animate: ReturnType<typeof chicken>; response: Response
-    skin: ReturnType<typeof batchAnimal>; lod: number; sampled: number }>()
+  const local = new Matrix4(),
+    footprint = new Matrix4(),
+    footprintScale = new Vector3()
+  const actors = new Map<
+    string,
+    {
+      root: Group
+      shadow: Group
+      animate: ReturnType<typeof chicken>
+      response: Response
+      skin: ReturnType<typeof batchAnimal>
+      lod: number
+      sampled: number
+    }
+  >()
   const p = new Parts()
   const brooms = new Map<string, BatchJoint>()
   let moving: string | undefined
@@ -298,6 +402,7 @@ export function chickens(batch: Batch, quality: string) {
       )
     return { k, drink, food: p.finish(group) }
   })
+  const bySpecies=new Map(bins.map(b=>[b.k,b]))
   let last = 0
   let called = 0
   function update(session: FarmSession, eye: { x: number; z: number; yaw: number }, sound: FarmAudio, hand?: Vector3, steady = false) {
@@ -357,7 +462,7 @@ export function chickens(batch: Batch, quality: string) {
         const root = joint(group)
         const shadow = new Group()
         shadow.rotation.x = -Math.PI / 2
-        shadow.position.y = .016
+        shadow.position.y = 0.016
         const response = new Response()
         const animate =
           r.species === 'chicken'
@@ -365,58 +470,66 @@ export function chickens(batch: Batch, quality: string) {
             : r.species === 'duck'
               ? duck(root, r, shadow, response)
               : livestock(root, r, shadow, response)
-        const skin=batchAnimal(shadow.parent!,material)
-        actor = { root, shadow, animate, response, skin, lod:-1, sampled:session.time-dt }
+        const skin = batchAnimal(shadow.parent!, material, references.get(r.species))
+        if (!references.has(r.species)) references.set(r.species, skin.geometry)
+        actor = { root, shadow, animate, response, skin, lod: -1, sampled: session.time - dt }
         actors.set(r.id, actor)
       }
       actor.root.visible = d < 39
       if (!actor.root.visible) continue
-      const agePose = session.time-actor.sampled
-      const lod = d < near+(actor.lod===2?.65:-.65) ? 2 : d < far+(actor.lod===0?-1:1) ? 1 : 0
-      const changed = actor.lod!==lod
+      const agePose = session.time - actor.sampled
+      const lod = d < near + (actor.lod === 2 ? 0.65 : -0.65) ? 2 : d < far + (actor.lod === 0 ? -1 : 1) ? 1 : 0
+      const changed = actor.lod !== lod
       if (changed) {
-        actor.lod=lod
-        const ranges=actor.skin.userData.ranges
-        actor.skin.geometry.setDrawRange(lod===0?ranges[2]:0,ranges[lod])
+        actor.lod = lod
+        const ranges = actor.skin.userData.ranges
+        actor.skin.geometry.setDrawRange(lod === 0 ? ranges[2] : 0, ranges[lod])
       }
-      if (changed || d<10 || agePose<0 || agePose>=(lod===0?1/15:1/30) || actor.sampled===0) {
-      const delta=agePose<0?1:agePose
-      actor.sampled=session.time
-      actor.response.extra = steady ? 0 : 1
-      actor.response.surface = (a.mode==='drink' ? water.position.y+.02 : grain.position.y+.043)
-      if (r.species!=='chicken') {
-        const bin=bins.find(b=>b.k===r.species)!
-        const height=r.species==='cow'?.48:r.species==='duck'?.156:.31
-        actor.response.surface=(height+(a.mode==='drink'?bin.drink.position.y+.033:bin.food.position.y+.058))/actor.shadow.parent!.scale.x
-      }
-      actor.response.update(a, session, eye, hand, delta)
-      const pan = (x * Math.cos(eye.yaw) - z * Math.sin(eye.yaw)) / Math.max(1, d)
-      if (volume && g?.kind === 'food' && g.species === r.species && g.intent.serial !== called &&
-        age >= touchAt.food && age < .8 && a.mode !== 'sleep' && a.mode !== 'rest' && a.mode !== 'home') {
-        called = g.intent.serial
-        if (r.species === 'chicken') sound.hen('cluck',volume*.38,pan,r.slot)
-        else sound.voice(r.species,volume*.34,pan)
-      }
-      actor.animate(
-        a,
-        session.time,
-        delta,
-        sound,
-        volume,
-        pan,
-      )
+      if (changed || d < 10 || agePose < 0 || agePose >= (lod === 0 ? 1 / 15 : 1 / 30)) {
+        const delta = agePose < 0 ? 1 : agePose
+        actor.sampled = session.time
+        actor.response.extra = steady ? 0 : 1
+        actor.response.surface = a.mode === 'drink' ? water.position.y + 0.02 : grain.position.y + 0.043
+        if (r.species !== 'chicken') {
+          const bin = bySpecies.get(r.species)!
+          const height = r.species === 'cow' ? 0.48 : r.species === 'duck' ? 0.156 : 0.31
+          actor.response.surface =
+            (height + (a.mode === 'drink' ? bin.drink.position.y + 0.033 : bin.food.position.y + 0.058)) /
+            actor.shadow.parent!.scale.x
+        }
+        actor.response.update(a, session, eye, hand, delta)
+        const pan = (x * Math.cos(eye.yaw) - z * Math.sin(eye.yaw)) / Math.max(1, d)
+        if (
+          volume &&
+          g?.kind === 'food' &&
+          g.species === r.species &&
+          g.intent.serial !== called &&
+          age >= touchAt.food &&
+          age < 0.8 &&
+          a.mode !== 'sleep' &&
+          a.mode !== 'rest' &&
+          a.mode !== 'home'
+        ) {
+          called = g.intent.serial
+          if (r.species === 'chicken') sound.hen('cluck', volume * 0.38, pan, r.slot)
+          else sound.voice(r.species, volume * 0.34, pan)
+        }
+        actor.animate(a, session.time, delta, sound, volume, pan)
       }
       const anchor = actor.shadow
       anchor.parent!.updateMatrix()
       anchor.updateMatrix()
       shadows.setMatrixAt(shadows.count++, local.multiplyMatrices(anchor.parent!.matrix, anchor.matrix))
-      if (lod>0) for(const foot of actor.response.feet) {
-        const bird=actor.response.feet.length===2
-        const size=(bird?.18:.28)*Math.max(.4,1-foot.position.y*5)
-        footprint.makeRotationX(-Math.PI/2).scale(footprintScale.set(size,size*1.26,1))
-          .setPosition(foot.position.x,.012,foot.position.z+.021)
-        shadows.setMatrixAt(shadows.count++,local.multiplyMatrices(anchor.parent!.matrix,footprint))
-      }
+      if (lod > 0)
+        for (const foot of actor.response.feet) {
+          const bird = actor.response.feet.length === 2
+          const size = (bird ? 0.18 : 0.28) * Math.max(0.4, 1 - foot.position.y * 5)
+          footprint
+            .makeRotationX(-Math.PI / 2)
+            .scale(footprintScale.set(size, size * 1.26, 1))
+            .setPosition(foot.position.x, 0.012, foot.position.z + 0.021)
+          shadows.setMatrixAt(shadows.count++, local.multiplyMatrices(anchor.parent!.matrix, footprint))
+        }
     }
     shadows.visible = shadows.count > 0
     if (shadows.visible) {
@@ -426,7 +539,7 @@ export function chickens(batch: Batch, quality: string) {
   }
   function anchor(id: string, head: boolean) {
     const actor = actors.get(id)
-    return actor ? head ? actor.response.head : actor.response.torso : brooms.get(id)
+    return actor ? (head ? actor.response.head : actor.response.torso) : brooms.get(id)
   }
   return { group, update, anchor }
 }
