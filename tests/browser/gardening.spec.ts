@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { createFarm, validFarm } from '../../src/farm/farm'
-import { controls, open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, controls, snapshot, trackScene, walk } from './support'
 import { expanded } from '../fullFarm'
 
 for (const touch of [false,true]) test.describe(touch ? 'touch' : 'mouse', () => {
@@ -16,7 +16,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'mouse', () =>
     else f.inventory.lettuce = 20*99-4
     expect(validFarm(f)).toBe(true)
     await trackScene(page)
-    const errors = await open(page,f)
+    const errors = await openAtPorch(page,f)
     await walk(page,'w',-4.83,touch)
     await walk(page,'d',11.09,touch)
     await walk(page,'s',-3.36,touch)
@@ -70,7 +70,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'mouse', () =>
     Object.assign(f.plots['plot-6']!,{tilled:true,cropId:'tomato',growthMinutes:18})
     expect(validFarm(f)).toBe(true)
     await trackScene(page)
-    const errors = await open(page,f)
+    const errors = await openAtPorch(page,f)
     await walk(page,'w',-4.83,touch)
     await walk(page,'d',19.45,touch)
     await walk(page,'s',-3.82,touch)
@@ -116,7 +116,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'mouse', () =>
     f.plots['glass-1']!.tilled = f.plots['plot-1']!.tilled = true
     expect(validFarm(f)).toBe(true)
     await trackScene(page)
-    const errors = await open(page,f)
+    const errors = await openAtPorch(page,f)
     await walk(page,'w',-4.83,touch)
     await walk(page,'d',14,touch)
     await walk(page,'s',15.95,touch)

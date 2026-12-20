@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { createFarm } from '../../src/farm/farm'
-import { controls, measureScene, open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, porch, controls, measureScene, snapshot, trackScene, walk } from './support'
 
 const button = (page:Page,name:string)=>page.getByRole('button',{name,exact:true})
 function keepsakes() {
@@ -38,7 +38,7 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
   test('07D H12–16 shelf, journal, cancel, move, Creative and reload',async({page},info)=>{
     await trackScene(page)
     const f=keepsakes()
-    const errors=await open(page,f)
+    const errors=await openAtPorch(page,f)
     const shot=(name:string)=>page.screenshot({path:info.outputPath(name+'.png')})
     const choose=async(name:string)=>touch?button(page,name).tap():button(page,name).click()
     const hud=page.locator('.feedback')
@@ -114,6 +114,7 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     await expect(hud).toContainText('Đã thay đổi bản nháp')
     await page.reload()
     await expect(button(page,'Mở túi đồ')).toBeVisible()
+    await porch(page)
     const data=(await snapshot(page))!.data
     expect(data.homestead.decorations).toEqual(saved)
     expect(data.inventory).toEqual(f.inventory)
@@ -131,7 +132,7 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
 
 test('07D first and repeated preview @performance',async({page},info)=>{
   await trackScene(page)
-  const errors=await open(page,keepsakes())
+  const errors=await openAtPorch(page,keepsakes())
   const {act}=await visit(page)
   for(const pass of ['first','repeat']){
     await act('Trang trí')

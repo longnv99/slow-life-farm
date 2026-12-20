@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { controls, open, trackScene, walk } from '../browser/support'
+import { controls, open, porch, trackScene, walk } from '../browser/support'
 import { sample } from './sample'
 
 test.use({ viewport: { width: 1366, height: 768 }, video: 'off' })
@@ -7,6 +7,7 @@ test('local production scene', { tag: '@performance' }, async ({ page, browser }
   const route = process.env.FARM_ROUTE
   await trackScene(page)
   const errors = await open(page)
+  if (route !== 'inventory') await porch(page)
   const aim = controls(page, false)
   switch (route) {
     case 'garden':

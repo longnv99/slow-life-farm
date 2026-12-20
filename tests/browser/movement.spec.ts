@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { open, trackScene, walk } from './support'
+import { openAtPorch, trackScene, walk } from './support'
 import { land, player } from '../../src/world/layout'
 
 type Scene = typeof window & { draws: number; view: number[] }
@@ -21,7 +21,7 @@ for (const touch of [false, true]) {
     })
     test('PA-01 stop, jump at dock, reset and interrupt movement', async ({ page }) => {
       await trackScene(page)
-      const errors = await open(page)
+      const errors = await openAtPorch(page)
       const start = await eye(page)
       const button = (name: string) => page.getByRole('button', { name, exact: true })
       await walk(page, 'w', -18.2, touch)

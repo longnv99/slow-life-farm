@@ -69,6 +69,7 @@ export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
   // Keep existing journeys independent of the network, real hour and rainfall.
   await page.goto(view === 'reality' ? '/' : '/?env=' + view)
   await waitForWorld(page)
+  if (await page.locator('.wake-skip').count()) await waitForControls(page)
   return errors
 }
 
@@ -77,10 +78,44 @@ export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
 // in both cases. Never create the game's context from a test before R3F does.
 export async function waitForWorld(page: Page) {
   await page.waitForFunction(() => {
-    if (!document.querySelector('footer')) return false
+    if (!document.querySelector('footer, .wake-skip, .landed, .save-error')) return false
     const gl = document.querySelector('canvas')?.getContext('webgl2')
     return !!gl && !gl.isContextLost() && !!gl.getParameter(gl.CURRENT_PROGRAM)
   })
+}
+
+export async function waitForControls(page: Page) {
+  await page.locator('footer').waitFor({state:'visible'})
+}
+
+export async function waitForCatch(page: Page) {
+  await waitForWorld(page)
+  await page.locator('.landed').waitFor({state:'visible'})
+}
+
+// Only journeys defined relative to homePose use P07. Verify both the
+// default standing camera and the rendered reset before sending movement.
+export async function porch(page: Page) {
+  await waitForControls(page)
+  const at = (x:number,z:number,yaw:number) => page.waitForFunction(([x,z,yaw]) => {
+    const gl = document.querySelector('canvas')!.getContext('webgl2')!
+    const program = gl.getParameter(gl.CURRENT_PROGRAM)
+    const loc = program && gl.getUniformLocation(program,'viewMatrix')
+    const matrix = loc ? gl.getUniform(program,loc) : (window as Window & {view?:number[]}).view
+    if (!matrix) return false
+    const eye = new DOMMatrix(matrix).inverse()
+    return Math.abs(eye.m41-x!)<.001 && Math.abs(eye.m43-z!)<.001 &&
+      Math.abs(Math.atan2(eye.m31,eye.m33)-yaw!)<.001
+  },[x,z,yaw])
+  await at(1.35,8.51,Math.atan2(1.78,6.51))
+  await page.getByRole('button',{name:'Đặt lại góc nhìn'}).click()
+  await at(0,0,0)
+}
+
+export async function openAtPorch(...args: Parameters<typeof open>) {
+  const errors = await open(...args)
+  await porch(args[0])
+  return errors
 }
 
 // Follow the normal path using WASD. Read the eye position from the live view matrix.

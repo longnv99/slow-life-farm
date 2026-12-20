@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { open, trackScene, walk } from './support'
+import { open, porch, trackScene, walk } from './support'
 
 type Probe = { outputs: number; state?: string; peak: number }
 type Meter = Window & { readMix: () => Probe }
@@ -44,6 +44,7 @@ test('08D UX-05 W13 unlock, mute, isolate ambience and footsteps, repeat and bac
   await suspended()
   await button('Âm bật').click()
   await esc()
+  await porch(page)
   await walk(page,'w',-2.8)
   await suspended()
   await esc()

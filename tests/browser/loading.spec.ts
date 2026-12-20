@@ -24,8 +24,9 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
       if (!main && !this.getParameter(this.FRAMEBUFFER_BINDING)) main = true
     }
     const observer = new MutationObserver(() => {
-      if (!document.querySelector('footer')) return
-      observer.disconnect()
+      const footer = document.querySelector('footer')
+      if (!footer && !document.querySelector('dialog[open]')) return
+      if (footer) observer.disconnect()
       document.documentElement.dataset.firstFrame = String(main)
       // Probe the very first key at HUD commit, before passive effects can run.
       const shift = new KeyboardEvent('keydown', { code: 'ShiftLeft', cancelable: true })
@@ -43,7 +44,15 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   await page.screenshot({ path: 'test-results/scene/opening.png' })
   resume()
   const ready = async () => {
+    await expect(page.locator('.wake-skip')).toBeVisible()
+    await expect(page.locator('footer')).toHaveCount(0)
+    await page.keyboard.down('Space')
     await expect(page.locator('footer')).toBeVisible()
+    await page.keyboard.down('Space')
+    await page.keyboard.up('Space')
+    await expect(page.locator('.place')).toContainText('Nhà gỗ')
+    await expect(page.locator('.wake-skip')).toHaveCount(0)
+    await expect(page.locator('html')).toHaveAttribute('data-bound', 'true')
     await expect(page.locator('.aim')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('data-first-frame', 'true')
     await expect(status).toHaveCount(0)
@@ -85,4 +94,60 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   await ready()
   await page.keyboard.press('i')
   await expect(page.getByRole('dialog')).toBeVisible()
+})
+
+test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',async ({page})=>{
+  await page.goto('/?quality=low&env=V6')
+  const skip = page.locator('.wake-skip'), hud = page.locator('footer')
+  await skip.waitFor()
+  await page.evaluate(()=>{
+    const canvas = document.querySelector('canvas')!
+    const extension = canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!
+    canvas.addEventListener('webglcontextlost',()=>window.addEventListener('recover',()=>extension.restoreContext(),{once:true}),{once:true})
+    extension.loseContext()
+  })
+  await expect(page.getByRole('alert')).toContainText('Mất kết nối')
+  await expect(hud).toHaveCount(0)
+  await page.evaluate(()=>window.dispatchEvent(new Event('recover')))
+  await skip.waitFor()
+  await page.keyboard.press('Space')
+  await hud.waitFor()
+  await page.getByRole('button',{name:'Đặt lại góc nhìn'}).click()
+  await expect(page.locator('.place')).not.toContainText('Nhà gỗ')
+  await page.evaluate(()=>{
+    window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}))
+    window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))
+  })
+  await hud.waitFor()
+  await expect(skip).toHaveCount(0)
+  expect(await page.evaluate(()=>performance.getEntriesByName('H17:complete').length)).toBe(1)
+  await page.reload()
+  await skip.waitFor()
+  await page.keyboard.press('Space')
+  await expect(page.locator('.place')).toContainText('Nhà gỗ')
+})
+
+test.describe('touch H17',()=>{
+  test.use({viewport:{width:844,height:390},isMobile:true,hasTouch:true})
+  test('VA-08C repeated taps, disabled audio and animation off', async ({page})=>{
+    await page.addInitScript(()=>Object.defineProperty(window,'AudioContext',{value:undefined}))
+    await page.goto('/?env=V5')
+    const skip = page.locator('.wake-skip')
+    await skip.waitFor()
+    const box = (await skip.boundingBox())!
+    expect(box.height).toBeGreaterThanOrEqual(48)
+    for (let i=0;i<3;i++) await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
+    await page.locator('footer').waitFor()
+    await expect(page.locator('.place')).toContainText('Nhà gỗ')
+    await expect(page.locator('footer [aria-pressed=true]')).toHaveAccessibleName('Bàn tay')
+    await page.getByRole('button',{name:'Tạm dừng'}).tap()
+    await page.getByRole('button',{name:'Thức giấc bật'}).tap()
+    await page.reload()
+    await page.locator('footer').waitFor()
+    await expect(skip).toHaveCount(0)
+    const duration=await page.evaluate(()=>performance.getEntriesByName('H17:complete')[0]!.startTime-
+      performance.getEntriesByName('H17:start')[0]!.startTime)
+    expect(duration).toBeLessThan(100)
+    await expect(page.locator('.place')).toContainText('Nhà gỗ')
+  })
 })

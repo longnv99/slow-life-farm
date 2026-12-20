@@ -2,7 +2,7 @@ import { legacy } from '../legacy'
 import { expect, test } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { advance, createFarm } from '../../src/farm/farm'
-import { open, snapshot, walk, controls, trackScene, measureScene } from './support'
+import { openAtPorch, snapshot, walk, controls, trackScene, measureScene } from './support'
 
 import { ids } from '../../src/fishing/config'
 import { worldVersion } from '../../src/persistence/world'
@@ -22,7 +22,7 @@ test.describe('coop', () => {
     garden.farmClock = 240
     garden.activeSeconds = 120
     await trackScene(page)
-    const errors = await open(page, garden)
+    const errors = await openAtPorch(page, garden)
     await expect.poll(async () => (await snapshot(page))?.schemaVersion).toBe(worldVersion)
     const first = (await snapshot(page))!
     expect(first.data.plots['plot-2']!.tilled).toBe(true)
@@ -84,7 +84,7 @@ for (const touch of [false, true]) {
       // Transparent contact shadows can be the last draw and have no viewMatrix.
       await trackScene(page)
       for (let i = 0; i < 120; i++) f = advance(f, 4, 'normal')
-      const errors = await open(page, f)
+      const errors = await openAtPorch(page, f)
       await page.keyboard.down('Shift')
       await walk(page, 'w', -4.85)
       await walk(page, 'd', 24.93)

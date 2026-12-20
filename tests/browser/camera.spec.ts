@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { open, trackScene } from './support'
+import { openAtPorch, porch, trackScene } from './support'
 
 async function camera(page: Page) {
   return page.evaluate(() => {
@@ -33,7 +33,7 @@ for (const touch of [false, true]) {
           return set.apply(this, args)
         }
       })
-      const errors = await open(page)
+      const errors = await openAtPorch(page)
       const prefix = 'test-results/camera/' + (touch ? 'touch-' : '')
       const button = (name: string | RegExp) => page.getByRole('button', { name, exact: true })
       const press = (name: string | RegExp) => touch ? button(name).tap() : button(name).click()
@@ -71,6 +71,7 @@ for (const touch of [false, true]) {
       await page.reload()
       await page.waitForFunction(() => 'view' in window && 'fov' in window)
       await expect(page.locator('footer')).toBeVisible()
+      await porch(page)
       await expectFov(65)
       if (!touch) {
         await page.keyboard.down('Shift')

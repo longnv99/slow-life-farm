@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
-import { measureScene, open, saveReader, snapshot, trackScene, waitForWorld, walk } from './support'
+import { openAtPorch, open, waitForCatch, measureScene, saveReader, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
 import { record } from '../../src/fishing/journal'
 
@@ -25,7 +25,7 @@ for (const touch of [false, true])
       const prefix = folder + (touch ? 'touch-' : '')
       const shot = (name: string) => page.screenshot({ path: prefix + name + '.png' })
       await trackScene(page)
-      const errors = await open(page)
+      const errors = await openAtPorch(page)
       const cdp = await page.context().newCDPSession(page)
       const action = page.locator('.action')
       const hud = page.locator('.line-hud')
@@ -207,7 +207,7 @@ test('FISH-05 full bag retains the pending reward until explicit release', async
   const full = (await snapshot(reader))!
   expect(full.data.pendingCatch).toEqual(f.pendingCatch)
   await page.reload()
-  await waitForWorld(page)
+  await waitForCatch(page)
   expect(await snapshot(reader)).toEqual(full)
   await button(page, 'Thả cá').click()
   await expect.poll(async () => (await snapshot(reader))!.data.pendingCatch).toBeNull()
@@ -221,7 +221,7 @@ test('G02 locked movement, line break and slack escape at the dock', async ({ pa
   test.setTimeout(240000)
   await page.setViewportSize({ width: 1366, height: 768 })
   await trackScene(page)
-  const errors = await open(page)
+  const errors = await openAtPorch(page)
   await dock(page, false)
   const hud = page.locator('.line-hud')
   if (process.env.FISH_EVIDENCE) {
@@ -277,7 +277,7 @@ test('P08 C01–03 mouse hold immediately after choosing the rod between frames'
     })
   })
   await trackScene(page)
-  const errors = await open(page)
+  const errors = await openAtPorch(page)
   await walk(page, 'w', -18.2)
   await page.mouse.move(520, 300)
   await page.evaluate(() => { Object.assign(window, { freeze: true }) })
@@ -296,7 +296,7 @@ test('P08 C01–03 mouse hold immediately after choosing the rod between frames'
 
 test('G06 switch, cancel, pause via journal, timeout and reload while casting', async ({ page }) => {
   test.setTimeout(110000)
-  const errors = await open(page)
+  const errors = await openAtPorch(page)
   await dock(page, false)
   const hud = page.locator('.line-hud')
   await page.mouse.move(520, 300)

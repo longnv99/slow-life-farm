@@ -1,3 +1,4 @@
+import { porch } from './support'
 import { storage } from '../../src/config'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -72,6 +73,7 @@ async function frames(page: Page, count = 3) {
 
 test('desktop movement, drag, reset, blur and settings survive reload', async ({ page }) => {
   const errors = await openLake(page)
+  await porch(page)
   const initial = await view(page)
   await page.keyboard.down('w')
   await expect.poll(async () => (await view(page))[14]).toBeGreaterThan(initial[14]!)
@@ -103,6 +105,7 @@ test.describe('touch controls', () => {
   test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true })
   test('simultaneous stick and swipe, cancel releases both', async ({ page }) => {
     const errors = await openLake(page)
+    await porch(page)
     const session = await page.context().newCDPSession(page)
     const stick = await page.locator('.stick').boundingBox()
     const left = { id: 1, x: stick!.x + 56, y: stick!.y + 18 }
@@ -126,6 +129,7 @@ test.describe('touch controls', () => {
 
 test('desktop movement with hotbar, targeted light, mouse click and cancel',async({page})=>{
   const errors=await openLake(page,'V6')
+  await porch(page)
   await page.keyboard.press('4')
   await expect(page.getByRole('button',{name:'Bình tưới'})).toHaveAttribute('aria-pressed','true')
   await page.mouse.move(430,300)
@@ -150,6 +154,7 @@ test.describe('touch action',()=>{
   test.use({ viewport: {width:667,height:375},isMobile:true,hasTouch:true })
   test('select tool, aim, move and act with three pointers',async({page})=>{
     const errors=await openLake(page,'V6')
+    await porch(page)
     const cdp=await page.context().newCDPSession(page)
     await page.getByRole('button',{name:'Cần câu'}).tap()
     await expect(page.getByRole('button',{name:'Cần câu'})).toHaveAttribute('aria-pressed','true')

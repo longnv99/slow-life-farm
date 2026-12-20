@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { createFarm } from '../../src/farm/farm'
 import { meals, recipes } from '../../src/farm/homestead'
-import { controls, measureScene, open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, porch, controls, measureScene, snapshot, trackScene, walk } from './support'
 
 function pantry() {
   const f = createFarm()
@@ -36,7 +36,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
   test('07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload',async ({page},info) => {
     test.setTimeout(110000)
     await trackScene(page)
-    const errors = await open(page,pantry())
+    const errors = await openAtPorch(page,pantry())
     const pick = (name:string) => touch ? button(page,name).tap() : button(page,name).click()
     const shot = (key:string) => page.screenshot({path:info.outputPath(key+'.png')})
     const act = await visit(page,touch)
@@ -80,6 +80,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
     }
     await page.reload()
     await expect(button(page,'Mở túi đồ')).toBeVisible()
+    await porch(page)
     const after = (await snapshot(page))!.data
     expect(after.inventory).toMatchObject({salad:1,grilledFish:1,friedEgg:0,vegetableSoup:1,egg:1,carp:0,tilapia:1})
     expect(after.homestead.recipes).toEqual(recipes)
@@ -110,7 +111,7 @@ test('07C H09 H10 missing ingredients, pause, reload mid-action and aborted save
   await trackScene(page)
   const f = pantry()
   f.inventory.tomato = 0
-  const errors = await open(page,f)
+  const errors = await openAtPorch(page,f)
   const act = await visit(page)
   await act()
   await expect(button(page,'Nấu món này')).toBeDisabled()
@@ -152,6 +153,7 @@ test('07C H09 H10 missing ingredients, pause, reload mid-action and aborted save
   await page.waitForTimeout(1230)
   await page.reload()
   await expect(button(page,'Mở túi đồ')).toBeVisible()
+  await porch(page)
   expect((await snapshot(page))!.data.inventory).toEqual(f.inventory)
   await (await visit(page))()
   await page.evaluate(() => {
@@ -176,7 +178,7 @@ test('07C H09 H10 missing ingredients, pause, reload mid-action and aborted save
 
 test('07C H10 first and repeated cooking @performance',async ({page},info) => {
   await trackScene(page)
-  const errors = await open(page,pantry())
+  const errors = await openAtPorch(page,pantry())
   const act = await visit(page)
   for (const pass of ['first','repeat']) {
     await act()
