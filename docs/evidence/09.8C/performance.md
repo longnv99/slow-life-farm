@@ -17,8 +17,21 @@ Chromium 156.0.8078.79 Linux, SwiftShader, một worker, preview Vite trên loop
 
 - Đọc IDB là lần get thành công đầu. Mốc phiên lấy từ farm:loaded sau load writer. Bản cũ thiếu mark phiên. Draw đầu là drawElementsInstanced trên framebuffer mặc định, chưa kể thời gian hoàn tất pass và rAF. HUD đo khi footer vào DOM. Phím là ShiftLeft tổng hợp được binding nhận ngay trong observer. Clip 01 kiểm riêng W và tọa độ.
 - Thời gian H17 thực trên máy ghi là 6.446 và 5.355 ms cho cold/warm. Mốc 5 s là độ dài timeline, không cộng vào tải. Render ở đây có thể mất vài giây một frame. Chênh từ đầu H17 đến HUD còn gồm khoảng 1,6–1,7 s từ mark hoàn tất tới commit DOM. Bỏ qua và OFF hoàn tất cùng callback, vẫn chịu thời gian render đó.
-- So cold/warm trước, đến lúc bắt đầu H17 chậm hơn mốc HUD cũ lần lượt 1.887/2.335 ms. OFF đến HUD chậm hơn warm cũ 3.977 ms. Cần profile CPU/GPU, tải mesh cabin và lịch render trên máy thật. Transfer cold tăng 919.542 → 922.413 B, warm 1.800 B. Dist 2.067.914 → 2.076.516 B, JS 1.630.233 → 1.638.316 B, JS gzip Vite 502,90 → 505,68 kB.
+- So cold/warm trước, đến lúc bắt đầu H17 chậm hơn mốc HUD cũ lần lượt 1.887/2.335 ms. OFF đến HUD chậm hơn warm cũ 3.977 ms. Cần profile CPU/GPU, tải mesh cabin và lịch render trên máy thật. Transfer cold tăng 919.542 → 922.413 B, warm 1.800 B. Bản 295ba48 có dist 2.067.914 → 2.076.516 B, JS 1.630.233 → 1.638.316 B, JS gzip Vite 502,90 → 505,68 kB.
 - rAF navigation đến HUD gồm cả shell, chỉ 15/25 và 20/29 khoảng. p50 ~16,7 ms ở cả bốn, p95 cold/warm 4399,8/16,8 → 6349,7/1850 ms. Đuôi từ rAF đầu tới frame cuối có thể bị cắt khi HUD commit. Không sử dụng làm p50/p95 gameplay. P2 cabin vẫn cần GPU.
+
+## Runtime cuối 7e9d76d
+
+[Đo lại startup](load-final.json) sau thay đổi vùng phản chiếu Low. Cùng cách lấy mẫu, một lần mỗi đường. Các mốc tính bằng ms từ điều hướng. Với Skip, nút Bỏ qua xuất hiện ở 9.116 ms. Observer bấm ngay bằng click tổng hợp. H17 xử lý ở callback tiếp theo. Tách riêng [video thời gian thực](live.mp4) có chi phí ghi hình.
+
+| Đường | IDB đọc | Phiên đã tải | Draw chính đầu | Đầu H17 | Cuối H17 | HUD | Phím đầu | rAF n · p50 / p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cold | 343 | 343 | 1869 | 7032 | 13793 | 17157 | 17160 | 19 · 16,7 / 6599,7 |
+| Warm | 2278 | 2279 | 3992 | 9097 | 15474 | 17707 | 17708 | 30 · 16,7 / 2433,3 |
+| Warm, bỏ ngay | 2088 | 2090 | 3773 | 11459 | 11459 | 13828 | 13829 | 28 · 16,7 / 2333,2 |
+| Warm, tắt | 2081 | 2082 | 3902 | 8813 | 8814 | 11228 | 11229 | 27 · 16,7 / 16,8 |
+
+Thời gian đến HUD khi tắt tăng 5.977 ms so với warm cũ dù H17 hoàn tất trong 0,2 ms. Khi xem đủ, trước H17 mất 7.032 / 9.097 ms, bản thân H17 mất 6.761 / 6.376 ms, từ hoàn tất tới HUD thêm 3.363 / 2.234 ms. Tách cả ba khoản khi phân tích chậm tải. Không coi độ trễ này là đạt AC. Cần phân biệt chi phí tải và vẽ từ giường, mức nghẽn scheduler và cấp quyền writer trong lần đối chứng tiếp theo. Transfer cold 922.556 B, warm 1.800 B. Dist cuối 2.076.565 B (+8.651 B), JS 1.638.365 B (+8.132 B), JS gzip 505,71 kB (+2,81 kB).
 
 ## Render và bộ nhớ
 

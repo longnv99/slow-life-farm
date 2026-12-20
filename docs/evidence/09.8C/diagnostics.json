@@ -1,0 +1,82 @@
+{
+  "C": {
+    "run-167fvU": [
+      {
+        "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+        "duration": 66794,
+        "status": "timedOut",
+        "error": "Test timeout of 60000ms exceeded.\nError: locator.waitFor: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for locator('.wake-skip') to be visible\n\n    at tests/browser/loading.spec.ts:112:14"
+      },
+      {
+        "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+        "duration": 26112,
+        "status": "failed",
+        "error": "TypeError: Cannot read properties of null (reading 'height')\n    at tests/browser/loading.spec.ts:138:16"
+      }
+    ],
+    "run-uSRpbb": [
+      {
+        "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+        "duration": 70535,
+        "status": "timedOut",
+        "error": "Test timeout of 60000ms exceeded.\nError: locator.waitFor: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for locator('footer') to be visible\n\n    at tests/browser/loading.spec.ts:140:13"
+      },
+      {
+        "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+        "duration": 66534,
+        "status": "timedOut",
+        "error": "Test timeout of 60000ms exceeded.\nError: locator.waitFor: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for locator('footer') to be visible\n\n    at tests/browser/loading.spec.ts:174:34"
+      }
+    ]
+  },
+  "D": {
+    "run-Wy7wB0": {
+      "counts": {
+        "pass": 499,
+        "fail": 1
+      },
+      "failed": {
+        "ancestorTitles": [
+          "VA-00A"
+        ],
+        "fullName": "VA-00A keeps a distant landscape layer only on Low reflections with a transition band",
+        "status": "failed",
+        "title": "keeps a distant landscape layer only on Low reflections with a transition band",
+        "duration": 6.811251000000084,
+        "failureMessages": [
+          "AssertionError: expected [ 1, 2, 2, 2, 2 ] to deeply equal [ 1, 2, 2, 1, 1 ]\n    at /workspace/slow-life-farm/tests/unit/graphics.test.ts:378:21\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///workspace/slow-life-farm/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    },
+    "trace": [
+      "38 [wake] document 19",
+      "292 [wake] farm:loaded 277",
+      "16883 [wake] H17:start 16868",
+      "16885 [wake] H17:complete 16868",
+      "16896 [wake] footer 16882",
+      "62577 [wake] document 1317",
+      "62672 [wake] farm:loaded 1417",
+      "58 [wake] document 18",
+      "229 [wake] farm:loaded 199",
+      "9203 [wake] H17:start 9173",
+      "17582 [wake] H17:complete 17553",
+      "17597 [wake] footer 17568"
+    ]
+  },
+  "handDistanceMetres": [
+    "2.2 L 0.0126 1781 [ '2.000', '1.272', '8.870' ]",
+    "2.2 R 0.0215 1846 [ '2.461', '1.287', '8.861' ]",
+    "2.31 L 0.0027 1781 [ '2.004', '1.260', '8.854' ]",
+    "2.31 R 0.0024 1846 [ '2.457', '1.276', '8.844' ]",
+    "2.55 L 0.0013 1781 [ '2.004', '1.305', '8.794' ]",
+    "2.55 R 0.0011 1846 [ '2.457', '1.319', '8.784' ]",
+    "2.7 L 0.0017 1781 [ '2.004', '1.290', '8.711' ]",
+    "2.7 R 0.0015 1846 [ '2.457', '1.305', '8.701' ]",
+    "2.9 L 0.0027 1781 [ '2.004', '1.260', '8.674' ]",
+    "2.9 R 0.0024 1846 [ '2.457', '1.276', '8.664' ]",
+    "3 L 0.0092 1781 [ '2.002', '1.267', '8.683' ]",
+    "3 R 0.0131 1846 [ '2.459', '1.282', '8.674' ]"
+  ]
+}
