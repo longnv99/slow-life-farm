@@ -460,3 +460,13 @@ Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5]
 **Implementation** · Theo [tiến độ](PROGRESS.md#d111), D108 một worker, session `dalat096`, sub-phase animals,hands, P2 meadow / iris096. Kiểm VA-06, A02–13, AN-01–04/06, PB-05A, VA-03A. Rủi ro trượt chân, xuyên máng, tay lệch khớp, thu lặp, chuyển LOD và chi phí 16 con.
 
 **Release Acceptance** · Chưa đạt. Giữ riêng mọi issue, FAIL, UNVERIFIED, checkpoint, hàng đợi và nghĩa vụ thiết bị của từng bản. Xét lại với bằng chứng thật theo D85/D108.
+
+## D112 · 09.6A · Animal Refinement & Validation trên PR #6
+
+**Development Acceptance** · Ngày 20/12/2026, theo D85 và yêu cầu tiếp theo của chủ dự án, được tinh chỉnh và xác minh năm loài, chuyển động, tiếp xúc, LOD và các FAIL 09.6 trên `codex/phase-09-6-animals` từ `a8da2c1`. Giữ D111 và mọi giới hạn trước. Dừng khi cập nhật [PR #6](https://github.com/longnv99/slow-life-farm/pull/6). Không mở PR mới, merge, deploy hoặc bắt đầu 09.7.
+
+**Implementation** · D108 một worker, session `dalat096a`, sub-phase animals,hands, P2 meadow / iris096a. Đối chứng riêng theo giả thuyết, không cấp PASS từ chẩn đoán. Giữ nguyên giao dịch, save, mô phỏng và ngưỡng kiểm thử. Xem [tiến độ](PROGRESS.md#d112).
+
+**Art Approval** · 09.5 và 09.5A được duyệt theo D111. 09.6 và 09.6A chờ chủ dự án.
+
+**Release Acceptance** · Chưa đạt. Giữ VA-05 và VA-06 PARTIAL, toàn bộ issue, FAIL, UNVERIFIED, checkpoint và nghĩa vụ thiết bị từng bản. Xét lại khi có bằng chứng khớp build, ID, điều kiện trên máy thật và quyết định của chủ dự án.
