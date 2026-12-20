@@ -31,7 +31,7 @@ export const modules = {
   rod:       [2, 'hands fishing', 'hands fishing', ''],
   water:     [2, 'graphics surroundings hands fishing', 'scene surroundings fishing hands', ''],
   artwork:   [2, 'graphics surroundings', 'scene surroundings', ''],
-  landscape: [2, 'world', 'scene', ''],
+  landscape: [2, 'world graphics', 'scene', ''],
   bagView:   [2, 'inventory', 'inventory', 'scene'],
   architecture: [3],
 }

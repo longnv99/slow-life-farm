@@ -1,3 +1,4 @@
+import { createShore } from '../../src/render/shore'
 import { lighting } from '../../src/render/lighting'
 import { resolve } from '../../src/core/environment'
 import { FarmSession } from '../../src/farm/session'
@@ -657,6 +658,57 @@ describe('VA-07 ENV-06 lighting', () => {
         expect(sun.color.r).toBeGreaterThan(sun.color.b)
       }
     }
+  })
+
+  it.each([330,1095])('fades one disc at a time around local minute %i, including cloud cover', event => {
+    const air = new Surroundings(false)
+    const { fixtures } = new FarmSession(() => {})
+    const { update, uniforms } = lighting()
+    const discs = uniforms.celestial.value
+    const axis = uniforms.sun.value
+    const morning = event === 330
+    air.sky.advance(sample(event-64),0)
+    const work = update(air,false,fixtures)
+    expect(discs.toArray()).toEqual(morning ? [0,1] : [1,0])
+    const previous = axis.clone(), last = discs.clone()
+    let overlap = 0, maxTurn = 0, maxBlend = 0
+    for (let minute=event-63; minute<=event+64; minute++) {
+      const next = sample(minute)
+      // Use the actual 14 s presentation blend and 60 Hz step at each change.
+      for (let i=0; i<840; i++) {
+        air.sky.advance(next,1/60)
+        update(air,false,fixtures)
+        maxTurn = Math.max(maxTurn,axis.distanceTo(previous))
+        maxBlend = Math.max(maxBlend,discs.distanceTo(last))
+        overlap = Math.max(overlap,Math.min(discs.x,discs.y))
+        previous.copy(axis)
+        last.copy(discs)
+      }
+    }
+    expect(maxTurn).toBeLessThan(.001)
+    expect(maxBlend).toBeLessThan(.004)
+    expect(overlap).toBe(0)
+    expect(discs.toArray()).toEqual(morning ? [1,0] : [0,1])
+    air.sky.advance(sample(event+64,true),14)
+    expect(update(air,false,fixtures)).toBe(work)
+    expect(discs.toArray()).toEqual([0,0])
+  })
+
+  it.each([true,false])('closes and retires both distant forest belts together (low %s)', low => {
+    const texture = new CanvasTexture()
+    const world = createShore(texture,lighting().highland,low)
+    const [mountains,trees] = world.children as [Mesh,InstancedMesh]
+    expect(world.children).toHaveLength(2)
+    const p = mountains.geometry.getAttribute('position')
+    const stride = p.count/3
+    expect(trees.count).toBe(stride-2)
+    for (let i=0; i<p.count; i+=stride) {
+      const start = new Vector3().fromBufferAttribute(p,i+1)
+      expect(start.toArray()).toEqual(new Vector3().fromBufferAttribute(p,i+stride-1).toArray())
+    }
+    const listeners = [texture,trees,trees.geometry,mountains.geometry].map(resource => vi.spyOn(resource,'dispose'))
+    disposeScene(world)
+    for (const listener of listeners) expect(listener).toHaveBeenCalledTimes(1)
   })
 
   it.each([true,false])('separates caster, reflection and lamp invalidation (low %s)', low => {

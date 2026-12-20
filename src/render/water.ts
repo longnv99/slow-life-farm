@@ -46,7 +46,7 @@ export const waterVertex = varyings + `
 export function waterShader(level: Graphics['level']) {
   return '#define ' + level.toUpperCase() + '_WATER\n' + noise + varyings + `
   uniform sampler2D reflection;
-  uniform vec2 wind;
+  uniform vec2 wind, twilight, celestial;
   uniform vec4 ripple, wake, trail;
   uniform float time;
 
@@ -189,13 +189,15 @@ export function waterShader(level: Graphics['level']) {
     float alignment = max(0.,dot(reflected,sun));
     float path = dot(reflected.xz,sun.xz);
     float spread = reflected.x*sun.z-reflected.z*sun.x;
-    float ribbon = exp(-spread*spread*170.-abs(reflected.y-sun.y)*5.)*max(path,0.);
+    float ribbon = exp(-spread*spread*156.-abs(reflected.y-sun.y)*4.3)*max(path,0.);
     float glint = pow(alignment,175.)*.19 + pow(alignment,670.)*.29 + .23*ribbon;
     glint *= .77+.42*smoothstep(-.17,.21,slope.y);
     color += .044*nearDetail*smoothstep(.11,.45,slope.y-.37*slope.x)*(.4+.6*day);
-    float warmth = 4.*day*(1.-day);
-    vec3 beam = mix(vec3(.45,.65,.88),mix(vec3(1.,.96,.76),vec3(1.,.64,.28),warmth),smoothstep(.03,.52,day));
-    color += direct * beam * glint;
+    // Compress the brightest ripples against the available colour range.
+    // Leave a blue path under the moon and a copper one below the setting sun.
+    vec3 beam = mix(vec3(1.,.96,.76),vec3(1.,.593,.245),twilight.x);
+    beam = beam*celestial.x + vec3(.395,.615,.928)*celestial.y;
+    color += (1.-color)*beam*(glint+.084*ribbon);
     gl_FragColor = sRGBTransferEOTF(vec4(clamp(color,0.,1.),1.));
     #include <colorspace_fragment>
   }

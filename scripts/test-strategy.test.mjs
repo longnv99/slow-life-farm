@@ -443,6 +443,14 @@ test('tool leaf, shared grip, view and directly modified specs have distinct pat
   ])
 })
 
+test('VA-07 checks celestial occlusion and ridge disposal on landscape changes', () => {
+  for (const file of ['sky','shore','lighting','water']) {
+    const result = plan(['src/render/'+file+'.ts'],{task:'sub-phase'})
+    checkUnits(result,['graphics','surroundings'])
+    includes(result,'scene')
+  }
+})
+
 test('08C keeps W05–08 W11 across weather, lamp, roof, material and shader changes', () => {
   for (const file of ['core/environment.ts','world/fixtures.ts','world/atmosphere.ts','world/shelter.ts',
     'render/lighting.ts','render/sky.ts','render/Deck.tsx','render/batch.ts','render/breeze.ts','render/traces.ts']) {

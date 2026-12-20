@@ -18,7 +18,7 @@ export function furniture(map: Texture | null = null) {
   const { door, shutter, drawer } = joinery(group,map)
   const store = storeDoors(group)
   // The porch switch also controls a warm pendant inside the cabin.
-  const pendant = new PointLight('#ffce91',0,5.45,2)
+  const pendant = new PointLight('#ffca86',0,3.98,2)
   pendant.position.set(0,2.72,6)
   group.add(pendant)
   box(dark,0,4.66,6,.025,3.08,.025)
@@ -95,5 +95,5 @@ export function furniture(map: Texture | null = null) {
     for (const tray of trays) grip = tray.update(f,camera,steady) ?? grip
     return grip
   }
-  return { group, update, flowers, door, drawer, shutter, trays, store }
+  return { group, update, pendant, flowers, door, drawer, shutter, trays, store }
 }

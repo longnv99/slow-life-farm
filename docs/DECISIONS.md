@@ -478,3 +478,11 @@ Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5]
 **Development Acceptance** · Theo D85, dù VA-06 PARTIAL, chủ dự án giao riêng toàn bộ phần hình ảnh độc lập [09.7](../phases/09.7-lighting.md) trên main sạch `32a36af`. D108 một worker, phiên `dalat097`, sub-phase scene,environment,world, P2 porch / iris097. Kiểm VA-07, ENV-06, H01–04 và W05–08, đặc biệt chuyển giờ, mái, mưa, manual, phao và bóng. Giữ nguyên mô phỏng, input, đồng hồ, save và model. Dừng tại PR vào main, không merge, deploy hay mở 09.8.
 
 **Release Acceptance** · Chưa đạt. Giữ các gate PARTIAL, mọi issue, kết quả, FAIL, UNVERIFIED, checkpoint và nghĩa vụ máy thật trước đó, kể cả [89 ID của 09.6A](evidence/09.6A/hardware.json). Không chạy lại hay gộp các queue cũ. Xét lại theo đúng nguồn, môi trường và thiết bị trước khi đóng gate.
+
+### D114 · 09.7A — Cinematic Lighting & Atmosphere Polish
+
+**Art Approval** · Chủ dự án giữ quyền duyệt cuối 09.7 và 09.7A. Mốc duyệt gần nhất vẫn là 09.6/09.6A tại `68b5b8c`.
+
+**Development Acceptance** · Theo D85, chủ dự án cho phép tinh chỉnh hình ảnh độc lập trên `phase-09.7-lighting` từ `80f0ba0` của [PR #7](https://github.com/longnv99/slow-life-farm/pull/7). Phạm vi gồm trời, mây, cảnh xa, chiếu sáng và phản chiếu, nội thất, kiểm tra heap Low và điều tra ENV-06. D108 một worker, phiên `dalat097a`, scene,environment,water, P2 porch / iris097a. Giữ mô phỏng, thời gian, thời tiết, mặt bằng, model, thao tác và save. Dừng ở cập nhật PR #7, không merge, deploy hoặc mở 09.8.
+
+**Release Acceptance** · VA-06 và VA-07 vẫn PARTIAL. Bảo lưu D113, toàn bộ issue, FAIL, UNVERIFIED, kết quả, checkpoint, [hàng đợi 09.7](evidence/09.7/hardware.json) và nghĩa vụ máy thật cũ. Không chạy lại hoặc gộp hàng đợi cũ trên Cloud.

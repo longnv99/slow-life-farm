@@ -140,7 +140,9 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
       vec2 offset = field-walker.xy;
       surface *= 1.-.33*walker.w*(1.-smoothstep(.0,.32,dot(offset,offset)));
       surface *= .80+.34*patchTone+1.24*heightNoise;
-      diffuseColor.rgb = surface;
+      // Fade the non-playable grass bank into the pine belt beyond the trail.
+      float hills = smoothstep(75.,93.,max(abs(field.x),abs(field.y)));
+      diffuseColor.rgb = mix(surface,vec3(.044,.088,.093)*(.61+variation),hills);
       float waterline = 1.-smoothstep(-.39,.09,relief.w+.19*relief.x+.21*(variation-.5));
       wet = max(wet,waterline);
       diffuseColor.rgb *= 1.-wet*(.45+.22*(.5-variation));

@@ -26,46 +26,109 @@ export const vertexShader = `
   }
 `
 
-export const skyShader = noise + `
+// Two wind-advected cloud decks. Rotate successive octaves to break up the
+// lattice. Only the low-frequency mass casts shade on the sunward sample.
+export function skyShader(level: string) {
+  const quality = level === 'low' ? 0 : level === 'high' ? 2 : 1
+  return noise + `#define SKY_DETAIL ${quality}
   uniform vec2 twilight;
+  uniform vec2 celestial;
   varying vec3 world;
+
+  const mat2 turn = mat2(.8,.6,-.6,.8);
+  float mass(vec2 p) {
+    return .62*noise2(p) + .38*noise2(turn*p*2.13);
+  }
+  float starlight(vec3 d) {
+    // Equal apparent radii within a small patch, including at the pole.
+    vec2 grid = d.xz/(1.+max(0.,d.y))*147.;
+    vec2 cell = floor(grid);
+    vec2 offset = vec2(hash(cell+3.4), hash(cell-8.7))-.5;
+    float band = 1.-smoothstep(.03,.46,abs(dot(d,vec3(.4,.68,.59))-.23));
+    float mag = smoothstep(.946-.046*band,1.,hash(cell));
+    float width = min(.28,length(fwidth(grid))*.53);
+    float size = .027+.075*mag*mag;
+    float radius = length(fract(grid)-.5-.44*offset);
+    return (.28+.62*mag)*mag*(1.-smoothstep(size-width,size+width,radius))
+         * min(1.,size/max(width,.001));
+  }
   void main() {
     vec3 d = normalize(world-cameraPosition);
     float h = max(0., d.y);
     float r = length(sun-d);
     float day = skyState.x, cover = skyState.y, mist = skyState.z;
     float warm = twilight.x, evening = twilight.y;
-    vec3 top = mix(vec3(.045,.077,.171), vec3(.19,.49,.75),day);
-    top = mix(top,vec3(.255,.32,.53),warm*.71);
-    top = mix(top, mix(vec3(.13,.18,.26),vec3(.57,.65,.71),day),cover*cover);
-    // A narrow apricot band falls away to mauve on the antisolar side.
-    float scatter = warm*(1.-.78*cover);
     float toward = max(0.,dot(d,sun));
-    vec3 middle = mix(vec3(.67,.60,.71),vec3(.98,.64,.43),toward*toward*evening);
-    vec3 lower = mix(horizon, middle, scatter*smoothstep(.0,.23,h));
-    vec3 col = mix(lower,top,smoothstep(.0,.57,h));
-    vec2 p = d.xz / (h+.09) * vec2(2.4,5.2) - drift*vec2(.012,.024);
-    float cloud = noise2(p)*.5 + noise2(p*2.15)*.27 + noise2(p*4.6)*.14
-                + noise2(p*9.6)*.07 + noise2(p*19.)*.04;
-    float layer = smoothstep(.56-cover*.34,.78-cover*.29,cloud)*smoothstep(.03,.24,h);
-    vec3 tint = mix(vec3(.15,.20,.30),vec3(1.,.95,.89),day);
-    vec3 fringe = mix(vec3(1.,.81,.73),vec3(1.,.72,.43),evening);
-    tint = mix(tint,fringe,scatter*(.4+.58*toward));
-    tint *= 1.-(.1+cover*.25+.16*scatter)*smoothstep(.38,.82,cloud);
-    col = mix(col,tint,layer*.91);
-    float beam = (1.-smoothstep(.32,1.,cover))*(1.-.67*mist)*(1.-layer*.84);
-    vec3 glow = mix(vec3(.49,.66,1.),vec3(1.,.71,.38),day);
-    col += (1.-col)*glow*beam*(.32+day)*(.68*exp(-r*3.)+.77*exp(-r*14.));
-    col = mix(col, mix(vec3(.9,.95,1.),vec3(1.,.99,.91),day),
-              sqrt(beam)*(1.-smoothstep(.023,.026,r)));
-    // Stable direction-space pinpoints, softened near the horizon and behind clouds.
-    vec2 stars = d.xz/(.55+h)*235.;
-    float star = smoothstep(.987,1.,hash(floor(stars))) *
-                 (1.-smoothstep(.04,.28,length(fract(stars)-.5)));
-    col += star*(1.-smoothstep(.04,.46,day))*beam*smoothstep(.08,.46,h)*.7;
+    float scatter = warm*(1.-.77*cover);
+    vec3 top = mix(vec3(.023,.042,.124), vec3(.15,.42,.716),day);
+    top = mix(top,vec3(.21,.265,.495),warm*.8);
+    top = mix(top, mix(vec3(.10,.15,.23),vec3(.57,.65,.71),day),cover*cover);
+    vec3 blue = mix(vec3(.105,.166,.315),vec3(.37,.66,.85),day);
+    vec3 violet = mix(vec3(.61,.55,.72),vec3(.54,.45,.66),evening);
+    vec3 peach = mix(vec3(1.,.736,.62),vec3(1.,.59,.29),evening);
+    vec3 belt = mix(violet,peach,toward*toward*(1.-smoothstep(.11,.48,h)));
+    vec3 mid = mix(blue, belt, scatter);
+    vec3 col = mix(horizon, mid, smoothstep(.01,.32,h));
+    col = mix(col,top,smoothstep(.19,.82,h));
+    col = mix(col,peach,scatter*.48*exp(-4.2*r));
+    float light = celestial.x+celestial.y;
+    vec3 glow = mix(vec3(.45,.66,1.),vec3(1.,.67,.34),day);
+    // Broad forward scattering lies behind both cloud layers and all trees.
+    col += (1.-col)*glow*light*(.36+.54*day)*exp(-r*3.4);
+
+    vec2 plane = d.xz/(h+.16);
+    vec2 cirrus = (turn*plane-drift*.009)*vec2(1.36,6.8);
+    float veil = mass(cirrus);
+    #if SKY_DETAIL == 2
+      veil += .093*(noise2(turn*cirrus*4.8)-.5);
+    #endif
+    veil = smoothstep(.44-cover*.24,.82,veil)*smoothstep(.055,.34,h);
+    vec3 high = mix(vec3(.19,.26,.37),vec3(.93,.94,1.),day);
+    col = mix(col,mix(high,vec3(1.,.73,.68),scatter),veil*.36);
+
+    vec2 p = (plane-drift*.005)*vec2(2.34,3.55);
+    float body = mass(p);
+    vec2 detail = turn*(turn*p)*4.57;
+    float billow = .765*body+.235*noise2(detail);
+    #if SKY_DETAIL > 0
+      billow += .125*(noise2(turn*detail*2.17)-.5);
+    #endif
+    #if SKY_DETAIL == 2
+      billow += .042*(noise2(detail*4.43)-.5);
+    #endif
+    float density = smoothstep(.523-cover*.28,.698-cover*.275,billow-.061*mist*(1.-skyState.w));
+    float layer = density*smoothstep(.026,.189,h);
+    vec2 face = (sun.xz-plane*sun.y)*vec2(.31,.46);
+    float edge = clamp(.42+2.8*(body-mass(p+face)),0.,1.);
+    float rim = (1.-density*.82)*toward*toward;
+    vec3 shade = mix(vec3(.072,.114,.22),vec3(.70,.764,.836),day);
+    shade = mix(shade,vec3(.556,.464,.554),scatter*.84);
+    vec3 lit = mix(vec3(.296,.40,.576),vec3(1.,.975,.932),day);
+    lit = mix(lit,mix(vec3(1.,.765,.71),vec3(1.,.726,.416),evening),scatter);
+    vec3 cloud = mix(shade,lit,clamp(edge*.77+rim*.93-.14*density,0.,1.)*(1.-.64*cover));
+    col = mix(col,cloud*(1.-.22*cover*cover),layer*.96);
+    float transmission = (1.-layer*.93)*(1.-veil*.36);
+    // In the morning, diffuse the solar halo through the wet cloud deck.
+    float aureole = celestial.x*mist*exp(-r*5.);
+    col = mix(col,vec3(1.,.825,.65),aureole*.84);
+    transmission += (1.-transmission)*aureole*.78;
+    col += (1.-col)*glow*light*transmission*(.46+.62*day)*exp(-r*13.);
+    float aa = max(.0006,fwidth(r));
+    float disc = 1.-smoothstep(.026-aa,.026+aa,r);
+    if (day < .46) {
+      col += starlight(d)*celestial.y*transmission*smoothstep(.055,.28,h)*(1.-disc);
+      if (r < .04) {
+        vec2 uv = vec2(dot(d-sun,vec3(-sun.z,0.,sun.x)),d.y-sun.y)*97.;
+        float maria = smoothstep(.28,.68,mass(uv));
+        vec3 moon = vec3(.91,.95,1.)*(.81+.17*maria+.035*uv.x);
+        col = mix(col,moon,disc*celestial.y*transmission);
+      }
+    }
+    col = mix(col,vec3(1.,.976,.842),disc*celestial.x*transmission);
     col = mix(col,horizon,.38*mist*(1.-smoothstep(.0,.56,h)));
     col += (hash(gl_FragCoord.xy)-.5)/255.;
     gl_FragColor = sRGBTransferEOTF(vec4(min(col,vec3(1.)),1.));
     #include <colorspace_fragment>
   }
 `
+}

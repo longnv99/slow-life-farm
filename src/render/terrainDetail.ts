@@ -146,12 +146,19 @@ export function paintVerge(canvas: HTMLCanvasElement, rocks: Rock[], roots: numb
 
   // G: contact light, independent of the sun shadow and movable objects.
   ctx.globalCompositeOperation = 'multiply'
-  for (const { kind, x, z, w, d, base } of bodies) {
+  for (const { id, kind, x, z, w, d, base } of bodies) {
     if (kind === 'stone' || kind === 'rope' || base) continue
     if (kind === 'pine') {
       patch(x,z,w*3.6,'#ff00ff')
       patch(x,z,w*1.18,'#ff00ff')
       continue
+    }
+    // Match the foot positions of the boards in structures.ts, even on the rug.
+    if (kind === 'table' || kind === 'counter' || kind === 'bench' || kind === 'stall') {
+      const dx = w/2 - (id === 'cabinet' ? .064 : .1)
+      const dz = d/2 - .1
+      for (const side of [-1,1]) for (const end of [-1,1])
+        patch(x+side*dx,z+end*dz,.273,'#ff00ff')
     }
     // Two scales: tight at the foot, broad and faint under the eave.
     if (kind === 'wall' || kind === 'post' || kind === 'lamp') {
