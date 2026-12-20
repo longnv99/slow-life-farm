@@ -86,7 +86,7 @@ export async function browserRuns(options, prepared, workerCount, cache, perf, c
   }
   // Identical probes can refer to an existing control, never to two
   // unrelated failures on different builds or renderers.
-  const prior = rows.filter(t => t.pilot && t.failure === 'walk-timeout').map(t => t.previous)
+  const prior = rows.filter(t => t.group === 'walk' && t.failure === 'walk-timeout').map(t => t.previous)
   if (repeatWalk(rows) && prior.every(p => p && p === prior[0])) {
     const path = resolve(prior[0],'control.json')
     if (existsSync(path)) cost.stopWalk = stopWalk(rows,json(path),machine.browsers.chromium.renderer)
@@ -153,16 +153,22 @@ export async function browserRuns(options, prepared, workerCount, cache, perf, c
     }
     if (capture && report.status === 'passed') perf.captured = resolve(folder,'measurement.json')
     checkpoint()
-    if (stage === 'pilot' && machine.renderer === 'software' && repeatWalk(rows)) {
-      let trace
-      try { trace = await walkControl() }
-      catch (error) { trace = { diagnostic:true,errors:[error.message] } }
-      store(resolve(cost.run,'control.json'),trace)
-      cost.stopWalk = stopWalk(rows,trace,machine.browsers.chromium.renderer)
-      console.log('[walk control]',cost.stopWalk ? 'shared prerequisite blocked' : 'inconclusive')
-      checkpoint()
-    }
+    if (await checkWalkGroup(rows,machine,cost,stage)) checkpoint()
     for (const t of report.finished.sort((a,b) => b.duration-a.duration).slice(0,3))
       console.log('[slowest]',t.duration + 'ms',description(group.find(item => item.id === t.id)))
   }
+}
+
+// A second matching timeout may arrive only in the extra sample, after
+// a different failure (e.g. touchEnd). Probe once per unchanged launch.
+export async function checkWalkGroup(rows,machine,cost,stage,control = walkControl) {
+  if (!['pilot','followup'].includes(stage) || machine.renderer !== 'software' ||
+    cost.stopWalk !== undefined || !repeatWalk(rows)) return false
+  let trace
+  try { trace = await control() }
+  catch (error) { trace = { diagnostic:true,errors:[error.message] } }
+  store(resolve(cost.run,'control.json'),trace)
+  cost.stopWalk = stopWalk(rows,trace,machine.browsers.chromium.renderer)
+  console.log('[walk control]',cost.stopWalk ? 'shared prerequisite blocked' : 'inconclusive')
+  return true
 }

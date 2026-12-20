@@ -39,7 +39,7 @@ export function allocate(cases, environment, options = {}) {
     const run = verified || (!options.hardwareOnly && t.project === 'chromium' &&
       (!localOnly || pilot || focused || candidates[2]?.id === t.id))
     return { ...t, group, pilot:!!(!verified && pilot), run, urgent:critical(t),
-      requireHardware:localOnly && !verified,
+      requireHardware:!!(localOnly || options.hardwareOnly) && !verified,
       result:run ? 'UNVERIFIED' : 'DEFERRED_HARDWARE' }
   })
 }
@@ -57,7 +57,7 @@ export function failureGroup(result) {
 }
 
 export function repeatWalk(rows) {
-  return new Set(rows.filter(r => r.pilot && r.group === 'walk' && r.result === 'FAIL' &&
+  return new Set(rows.filter(r => r.project === 'chromium' && r.group === 'walk' && r.result === 'FAIL' &&
     r.failure === 'walk-timeout').map(r => r.id)).size >= 2
 }
 

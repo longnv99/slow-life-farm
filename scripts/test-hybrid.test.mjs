@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { args, detect, location, rendererType, slowTicks } from './test-environment.mjs'
 import { allocate, classify, counts, failureGroup, forecast, repeatWalk, stopWalk } from './test-hybrid.mjs'
-import { batches, prepare } from './test-browser.mjs'
+import { batches, prepare, checkWalkGroup } from './test-browser.mjs'
 import { combine, guard, handoff, portableSource, resolveCases, retryAllowed } from './test-handoff.mjs'
 import { selectTests } from './test-strategy.mjs'
 import { unitDependencies } from './test-impact.mjs'
@@ -84,6 +84,8 @@ test('D107 groups retain the authoritative ID set and run critical paths indepen
   assert.deepEqual(groups.find(g => g.stage === 'integrity').batch.map(t => t.id),saving.map(t => t.id))
   assert.ok(rows.filter(t => !t.run).every(t => t.requireHardware))
   assert.ok(rows.filter(t => t.group === 'timing').every(t => !t.run))
+  const gated = allocate(selected,await machine(),{hardwareOnly:true})
+  assert.ok(gated.every(t => !t.run && t.requireHardware))
   const local = allocate(selected,await machine(gpu,'local'))
   assert.ok(local.every(t => t.run && !t.requireHardware))
   assert.equal(batches(local,false).flatMap(t => t.batch).length,selected.length)
@@ -190,4 +192,31 @@ test('handoff source normalizes Windows text line endings but detects content ch
     writeFileSync(path,'const a = 2\n')
     assert.notEqual(portableSource([path]),hash)
   } finally { unlinkSync(path); rmdirSync(dir) }
+})
+
+test('a third walk can complete the pair after a touch teardown failure, with only one control', async () => {
+  const env = await machine()
+  const run = mkdtempSync(join(tmpdir(),'walk-control-'))
+  const cost = { run }
+  const rows = allocate(selected,env)
+  const [first,touch] = rows.filter(t => t.group === 'walk' && t.pilot)
+  const extra = rows.find(t => t.group === 'walk' && !t.pilot && t.run)
+  Object.assign(first,{ result:'FAIL',failure:'walk-timeout' })
+  Object.assign(touch,{ result:'FAIL',failure:'other-timeout' })
+  let calls = 0
+  const control = () => { calls++; return trace }
+  try {
+    assert.equal(await checkWalkGroup(rows,env,cost,'pilot',control),false)
+    Object.assign(extra,{ result:'FAIL',failure:'walk-timeout' })
+    assert.equal(await checkWalkGroup(rows,env,cost,'followup',control),true)
+    assert.equal(await checkWalkGroup(rows,env,cost,'followup',control),false)
+    assert.equal(calls,1)
+    assert.equal(cost.stopWalk,true)
+    assert.equal(counts(rows).FAIL,3)
+    assert.equal(counts(rows).BLOCKED_ENVIRONMENT,1)
+    assert.ok(batches(rows,true).some(b => b.stage === 'integrity'))
+  } finally {
+    unlinkSync(join(run,'control.json'))
+    rmdirSync(run)
+  }
 })
