@@ -573,3 +573,40 @@ it('VA-05 keeps 60 plots rooted across moisture changes and sprays only eligible
   expect(JSON.stringify(s.farm)).toBe(before)
   disposeScene(view.group,rig.group)
 })
+
+it.each(['low','medium','high'])('VA-05 %s keeps the same 60-bed layout across growth, LOD and reload', quality => {
+  const map = new CanvasTexture()
+  const farm = expanded()
+  const { crops: range } = graphics('?quality=' + quality)
+  const near = { x: 17, z: -4 }
+  const far = { x: -30, z: -30 }
+  const make = () => garden({ pine: map, soil: map, wood: map }, range)
+  const view = make()
+  const matrix = new Matrix4()
+  function roots(scene: ReturnType<typeof make>, eye: typeof near) {
+    scene.sync({ ...farm, plots: { ...farm.plots } }, eye)
+    const rows: number[][] = []
+    for (const m of scene.group.children) {
+      if (!(m instanceof InstancedMesh && m.visible && m.geometry.attributes.compliance)) continue
+      for (let i = 0; i < m.count; i++) {
+        m.getMatrixAt(i, matrix)
+        rows.push([...matrix.elements.slice(12,15), ...m.instanceColor!.array.slice(i*3,i*3+3)])
+      }
+    }
+    return rows.sort(([x],[y]) => x! - y!)
+  }
+  const plots = Object.values(farm.plots)
+  plots.forEach((p, i) => Object.assign(p, {
+    tilled: true, cropId: varieties[i % varieties.length], growthMinutes: 0,
+  }))
+  const seeded = roots(view, near)
+  expect(seeded.length).toBe(plots.reduce((n,p) => n + crops[p.cropId!].rows ** 2, 0))
+  for (const ratio of [.3,.65,1]) {
+    for (const p of plots) p.growthMinutes = ratio * crops[p.cropId!].minutes
+    expect(roots(view, near)).toEqual(seeded)
+  }
+  expect(roots(view, far)).toEqual(seeded)
+  const fresh = make()
+  expect(roots(fresh, near)).toEqual(seeded)
+  disposeScene(view.group, fresh.group)
+})

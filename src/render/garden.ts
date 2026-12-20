@@ -39,7 +39,7 @@ const seedling = new Color('#ffffff')
 // Leave a small lip over the flat, unworked soil (top at 116 mm).
 function soilHeight(x: number, z: number) {
   const lip = Math.min(1, Math.max(0, Math.min(.665-Math.abs(x), .7025-Math.abs(z))*14))
-  const rake = Math.cos(28.35*x + .38*Math.sin(8*z+x))
+  const rake = Math.cos(28.35*x + .54*Math.sin(8*z+x) + .17*Math.sin(25*z-11*x))
   return .115 + lip*(.029 + .016*rake + .004*Math.sin(18*z+9*x))
 }
 
@@ -59,13 +59,20 @@ function soilMaterial(earth: Maps['soil']) {
   const material = new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: .011 })
   material.onBeforeCompile = shader => {
     shader.vertexShader = 'attribute vec2 planting; varying vec2 earthTone;\n' +
-      shader.vertexShader.replace('#include <begin_vertex>', `
+      shader.vertexShader.replace('#include <uv_vertex>', `
+        #include <uv_vertex>
+        // Crop and mirror a different region per bed, including bump UVs.
+        vec2 seed = fract(instanceMatrix[3].xz * vec2(.73,.49) + instanceMatrix[3].zx * .31);
+        vec2 tile = mix(uv, 1.-uv, step(.5,seed));
+        vMapUv = tile * .83 + .17 * fract(seed * 5.);
+        vBumpMapUv = vMapUv;
+      `).replace('#include <begin_vertex>', `
         #include <begin_vertex>
         vec2 grid = (position.xz / vec2(1.28,1.31) + .5) * planting.x;
-        float radius = length(fract(grid)-.5);
+        float radius = length(fract(grid)-.5 + .05*(seed-.5));
         float shade = planting.y * (1.-smoothstep(.04,.51,radius));
         float rim = smoothstep(.11,.16,position.y);
-        earthTone = vec2((.68+.37*rim)*(1.-shade), instanceColor.r);
+        earthTone = vec2((.67+.38*rim)*(.93+.14*seed.x)*(1.-shade), instanceColor.r);
       `)
     shader.fragmentShader = 'varying vec2 earthTone;\n' + shader.fragmentShader
       .replace('#include <color_fragment>', `
@@ -73,7 +80,7 @@ function soilMaterial(earth: Maps['soil']) {
         diffuseColor.rgb *= earthTone.x;
       `).replace('#include <roughnessmap_fragment>', `
         #include <roughnessmap_fragment>
-        roughnessFactor = clamp(.34+.52*earthTone.y,.42,.97);
+        roughnessFactor = clamp(.44+.37*earthTone.y+.5*diffuseColor.r,.54,.98);
       `)
   }
   return material
@@ -83,9 +90,15 @@ function cropMaterial(motion: Foliage) {
   const leaves = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: .84 })
   leaves.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, motion)
+    shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `
+      #include <roughnessmap_fragment>
+      roughnessFactor -= .15 * smoothstep(.1,.48,vColor.r-vColor.g);
+    `)
     // Also used on the non-instanced plant lifted out of a bed.
-    shader.vertexShader = foliageShader + 'attribute float compliance;\n' + shader.vertexShader.replace('#include <project_vertex>', `
+    shader.vertexShader = foliageShader + 'attribute vec2 compliance;\n' + shader.vertexShader.replace('#include <project_vertex>', `
       #ifdef USE_INSTANCING
+        // Open the cabbage wrapper leaves without distorting the core.
+        transformed.xz *= 1. + compliance.y * smoothstep(.14,.27,length(position.xz));
         vec4 mvPosition = instanceMatrix * vec4(transformed,1.);
         vec3 base = instanceMatrix[3].xyz;
         float h = max(0.,mvPosition.y-base.y-.03);
@@ -93,7 +106,7 @@ function cropMaterial(motion: Foliage) {
         vec2 delta = base.xz-brush.xz, trail = base.xz-tail.xz;
         vec2 push = pressure(delta,trail,.51) * overlap(base.y,base.y+h);
         float wave = windWave(base.xz,instanceMatrix[0].x+h,position.x*9.+position.z*7.);
-        mvPosition.xz += flex*(breeze.yz*wave*.022*compliance
+        mvPosition.xz += flex*(breeze.yz*wave*.022*compliance.x
           + delta*push.x*.39 + trail*push.y*.21);
         mvPosition = modelViewMatrix * mvPosition;
         gl_Position = projectionMatrix * mvPosition;
@@ -140,7 +153,7 @@ export function garden(maps: Maps, range: number, motion = foliageUniforms()) {
     let mesh = plants.get(key)
     if (!mesh) {
       mesh = new InstancedMesh(plantGeometry(id, phase, low, harvestCount), leaves, beds.length * crops[id].rows ** 2)
-      mesh.geometry.setAttribute('compliance', new InstancedBufferAttribute(new Float32Array(mesh.count),1))
+      mesh.geometry.setAttribute('compliance', new InstancedBufferAttribute(new Float32Array(mesh.count*2),2))
       mesh.instanceMatrix.setUsage(DynamicDrawUsage)
       mesh.setColorAt(0, seedling.setScalar(1))
       mesh.count = 0
@@ -198,7 +211,7 @@ export function garden(maps: Maps, range: number, motion = foliageUniforms()) {
       for (const b of beds) {
         const plot = plots[b.id]
         if (!plot?.tilled) continue
-        bed.setColorAt(tilled++, seedling.setScalar(1.34 - 1.21 * Math.sqrt(plot.moisture/100)))
+        bed.setColorAt(tilled++, seedling.setScalar(1.31 - 1.02 * Math.sqrt(plot.moisture/100)))
       }
       if (bed.instanceColor) bed.instanceColor.needsUpdate = true
     }
@@ -245,16 +258,24 @@ export function garden(maps: Maps, range: number, motion = foliageUniforms()) {
         stems.set(body.id, { mesh, first: mesh.count, rest })
         for (let i = 0; i < rows; i++)
           for (let j = 0; j < rows; j++) {
-            const dx = ((i + 0.5) / rows - 0.5) * 1.28 + (rand()-.5)*.036
-            const dz = ((j + 0.5) / rows - 0.5) * 1.31 + (rand()-.5)*.036
-            transform.position.set(x+dx, soilHeight(dx,dz)-.005, z+dz)
-            const tone = .88+.2*rand()
-            mesh.geometry.attributes.compliance!.setX(mesh.count,
-              flexibility[p.cropId]*tone*(sheltered(body.id) ? .12 : 1))
-            mesh.setColorAt(mesh.count, seedling.setRGB(tone, tone*(.96+.08*rand()), tone))
+            // Always consume the same sequence, across stages, LOD and flushes.
+            const spread = rows === 2 ? .042 : .062
+            const dx = ((i + 0.5) / rows - 0.5) * 1.28 + (rand()-.5)*spread
+            const dz = ((j + 0.5) / rows - 0.5) * 1.31 + (rand()-.5)*spread
+            transform.position.set(x+dx, soilHeight(dx,dz)-.007, z+dz)
+            const tone = .82+.29*rand()
+            const open = rand()-.5
+            const head = p.cropId === 'cabbage'
+            mesh.geometry.attributes.compliance!.setXY(mesh.count,
+              flexibility[p.cropId]*tone*(sheltered(body.id) ? .12 : 1), head ? .13*open : 0)
+            mesh.setColorAt(mesh.count, seedling.setRGB(tone*(1-.15*open), tone*(.95+.10*rand()), tone*(1+.24*open)))
+            const lean = rows === 3 || head ? .12 : .046
+            transform.rotation.x = (rand()-.5)*lean
+            transform.rotation.z = (rand()-.5)*lean
             transform.rotation.y =
-              crops[p.cropId].model === 'sun' ? Math.PI + (rand() - 0.5) * 1.7 : rand() * 6.28
-            transform.scale.setScalar(scale * (0.92 + 0.14 * rand()))
+              crops[p.cropId].model === 'sun' ? Math.PI + (rand() - 0.5) * .83 : rand() * 6.28
+            const size = scale * (.91 + .14 * rand())
+            transform.scale.set(size, size * (.91 + .18 * rand()), size * (.96 + .07 * rand()))
             transform.updateMatrix()
             rest.push(transform.matrix.clone())
             mesh.setMatrixAt(mesh.count++, transform.matrix)

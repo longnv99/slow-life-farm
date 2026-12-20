@@ -108,18 +108,31 @@ function rosette(p: Plant, mature: boolean) {
   const leaves = mature ? 18 : 8
   for (let i = 0; i < leaves; i++) {
     const inner = i / leaves
-    const base = radial(i * 2.4, 0.012, 0.02 * inner)
-    const color = inner < 0.35 ? '#417834' : inner < 0.68 ? '#76aa38' : '#b6cf53'
-    p.leaf(
-      base,
-      i * 2.4,
-      0.233 - inner * 0.19 + .012*Math.sin(i*5),
-      0.043 + 0.15 * inner + .019*Math.cos(i*4),
-      0.106 - 0.057 * inner,
-      color,
-      0.049 - inner * 0.064,
-      true,
-    )
+    const drift = Math.sin(i * 11.2 + .3)
+    const a = i * 2.4 + .27 * drift
+    const length = .196 - .132 * inner + .016 * drift
+    const height = .042 + .119 * inner + .022 * Math.sin(i * 4)
+    const blade = new Color('#387637').lerp(new Color('#94bf44'), inner ** .84)
+      .lerp(new Color('#d4db68'), inner ** 3)
+    // Spoon-shaped blades. The young heart stands upright, with softer
+    // margins than the older, outward folding leaves.
+    p.patch(14, 8, (t, u) => {
+      const side = 2 * u - 1
+      const edge = side * side
+      const wave = Math.sin(16 * t + 4 * side + a)
+      const along = t * (1 - .17 * edge * t ** 2 + .036 * Math.sin(10 * side + a) * t ** 4)
+      const arch = Math.sin(Math.PI * along)
+      const width = (.103 - .051 * inner) * Math.sin(2.44 * t) ** .79
+      const roll = edge * (.31 + .18 * inner + .17 * wave)
+      const y = .016 * inner + height * along + (.048 - .063 * inner) * arch
+        + width * (roll + .34 * drift * side * t + .1 * t ** 3 * Math.sin(13 * side + a))
+      const point = radial(a, .008 + length * along + .027 * arch - .012 * inner * t ** 3, y)
+        .add(radial(a + Math.PI / 2, width * side * (1 + .068 * wave) + .032 * drift * t ** 2, 0))
+      const tint = blade.clone().multiplyScalar((.34 + .78 * t + .11 * drift) * (1 + .1 * wave))
+      const vein = Math.max(0, Math.cos(23 * (t - .25 * Math.abs(side)))) ** 5
+      tint.lerp(new Color('#d1e28c'), (side === 0 ? .29 : .081 * vein) * (1 - .83 * t))
+      return [point, tint]
+    })
   }
 }
 
@@ -140,6 +153,32 @@ function root(p: Plant, mature: boolean, color: string) {
       }
     }
   }
+}
+
+// The fruit hangs from a dimple just below the shoulders. Keep its
+// centre independent of ribbing, tilt and the calyx (also used in hand).
+function tomato(p: Plant, center: Vector3, r: number, color: string, phase: number) {
+  const height = r * (.88 + .11 * Math.cos(phase))
+  const lean = radial(phase, .19 * r, 0)
+  const blush = new Color('#d5aa43')
+  p.patch(8, 14, (t, u) => {
+    const a = tau * u
+    const y = -Math.cos(Math.PI * t)
+    const rib = Math.sin(5 * a + phase)
+    const width = r * Math.sin(Math.PI * t) ** .86 *
+      (1 + .097 * y + .058 * Math.cos(2 * a + phase) + (.034 + .033 * t) * rib)
+    const pt = radial(a, width, height * (y - .19 * t ** 10 + .056 * (1 - t) ** 8))
+      .addScaledVector(lean, y).add(center)
+    const tint = new Color(color).lerp(blush, (.22 + .09 * rib) * t ** 4)
+      .multiplyScalar(.49 + .52 * t + .046 * rib + .066 * Math.sin(a + phase))
+    return [pt, tint]
+  })
+  const calyx = center.clone().add(lean)
+  calyx.y += height * .91
+  for (let k = 0; k < 5; k++)
+    p.leaf(calyx, phase + k * tau / 5, r * (.74 + .15 * Math.sin(phase + k)),
+      -.13 * r, .148 * r, k % 2 ? '#477333' : '#689037', .17 * r)
+  return calyx
 }
 
 function vine(p: Plant, mature: boolean, color: string, flush: number) {
@@ -173,19 +212,12 @@ function vine(p: Plant, mature: boolean, color: string, flush: number) {
         .clone()
         .addScaledVector(branch, 0.9)
         .add(radial(a + j * 2.1, 0.071, -0.09 - j * 0.033))
-      p.stem(base.clone().addScaledVector(branch, 0.7), center, 0.004)
-      const r = mature ? 0.064 - j * 0.007 : 0.033
-      p.bulb(center, r, r * 0.94, mature ? (j === 2 ? '#e88735' : j ? color : '#c73420') : '#98b941', 6)
-      for (let k = 0; k < 5; k++)
-        p.leaf(
-          center.clone().add(new Vector3(0, r, 0)),
-          k * 1.257,
-          r * 0.74,
-          -0.012,
-          0.009,
-          mature ? '#548036' : '#ffce42',
-          0.008,
-        )
+      const angle = 1.74 * i + 2.37 * j
+      const r = (mature ? .062 - .006 * j : .033) * (1 + .12 * Math.sin(angle))
+      const skin = j === 2 ? (i % 2 ? '#ef9035' : '#e6662b') :
+        j ? color : (i % 3 ? '#c83322' : '#ab3020')
+      const calyx = tomato(p, center, r, mature ? skin : '#98b941', angle)
+      p.stem(base.clone().addScaledVector(branch, .74), calyx, .004, '#648331')
     }
   }
 }
@@ -224,28 +256,35 @@ function berries(p: Plant, mature: boolean, flush: number) {
 }
 
 function cabbage(p: Plant, mature: boolean) {
-  for (let i = 0; i < 12; i++)
-    p.leaf(
-      origin,
-      i * 2.4,
-      0.313 - i * 0.009,
-      0.09 + i * 0.017,
-      0.145,
-      i % 2 ? '#427860' : '#689b77',
-      -0.025,
-      true,
-    )
+  // Flat blue-green guard leaves surround the tighter overlapping cup.
+  for (let i = 0; i < 12; i++) {
+    const a = i * 2.4
+    const spread = .315 - .006 * i + .014 * Math.sin(i * 5)
+    const tip = .066 + .017 * i + .026 * Math.cos(i * 2)
+    p.patch(14, 8, (t, u) => {
+      const side = 2 * u - 1
+      const along = t * (1 - .22 * side ** 2 * t ** 2)
+      const w = .129 * Math.sin(2.57 * t) ** .73
+      const r = spread * along + .041 * Math.sin(Math.PI * along)
+      const y = tip * along + w * (.42 * side ** 2 + .105 * Math.sin(12 * t + side * 5 + a))
+      const pt = radial(a, r, y).add(radial(a + Math.PI / 2, w * side, 0))
+      const tint = new Color(i % 2 ? '#407b59' : '#65926a').multiplyScalar(.34 + .71 * t)
+      const vein = .13 * Math.max(0, Math.cos(22 * (t - .31 * Math.abs(side)))) ** 5
+      return [pt, tint.lerp(new Color('#c1daa1'), (side === 0 ? .46 : vein) * (1 - .73 * t))]
+    })
+  }
   if (!mature) return
   p.bulb(new Vector3(0, 0.213, 0), 0.162, 0.17, '#b3d670', 5)
   for (let i = 0; i < 9; i++)
     p.patch(12, 12, (t, u) => {
       const side = u * 2 - 1
       const a = i * 2.4 + side * 1.29 * Math.sin(t * Math.PI) ** 0.54
-      const r = (0.265 - i * 0.01 + 0.017 * Math.cos(3 * side)) * Math.sin(t * (1.69 + 0.12 * i) + 0.33)
+      const angle = t * (1.81 + .115 * i + .067 * Math.sin(3 * i + side)) + .33
+      const r = (.231 - i * .006 + .01 * Math.cos(3 * side)) * Math.sin(angle)
       const pt = radial(
         a,
         r,
-        0.228 - 0.215 * Math.cos(t * (1.69 + 0.12 * i) + 0.33) + 0.019 * Math.sin(a * 7) * t,
+        0.213 - 0.193 * Math.cos(angle) + .009 * Math.sin(a * 5) * t,
       )
       return [
         pt,
@@ -367,11 +406,9 @@ export function harvestGeometry(id: CropId) {
   if (model === 'head') cabbage(p, true)
   if (model === 'berry') berry(p, origin, color)
   if (model === 'vine' || model === 'squash') {
-    p.bulb(origin, 0.034, 0.029, color, model === 'vine' ? 6 : 12)
+    if (model === 'vine') tomato(p, origin, .034, color, .68)
+    else p.bulb(origin, .034, .029, color, 12)
     p.stem(new Vector3(0, 0.025, 0), new Vector3(0.005, 0.042, 0), 0.004, '#546e24')
-    if (model === 'vine')
-      for (let i = 0; i < 6; i++)
-        p.leaf(new Vector3(0, 0.03, 0), (i * tau) / 6, 0.024, -0.008, 0.005, '#78942b', 0.004)
   }
   if (model === 'tuber') p.bulb(origin, 0.032, 0.024, color, 3)
   if (model === 'root') {

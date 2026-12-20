@@ -113,11 +113,13 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
       target.y += .024
       target.lerp(position.set(.104,-.31,-.466),pull)
       // Approach the near pocket from above, beside the handle.
-      position.set(-.076,.038,-.044)
+      position.set(-.069,.018,-.036)
       basket.localToWorld(position)
       right.root.worldToLocal(position)
       target.lerp(position,pass)
-      target.y += style.lift * Math.sin(Math.PI*pull) + .048*Math.sin(Math.PI*pass)
+      const arc = Math.sin(Math.PI * pass)
+      target.y += style.lift * Math.sin(Math.PI*pull) + .067 * arc
+      target.z += .046 * arc
       const twist = style.twist * smooth((age-.16)/.18)*(1-pass)
       reach(right,weight,-.73+.63*pull,.2+.88*pass,.7+twist,
         .12+(style.pinch-.12)*smooth((age-.135)/.11)*(1-smooth((age-.61)/.1)),
@@ -126,7 +128,7 @@ export function gardenRig(left: Hand, right: Hand, pouch: Object3D, can: Object3
       fruit.y -= .018 * (1-pass)
       // Hand off above the weave. Do not drag the descending mesh
       // sideways when the wrist has already started retracting.
-      if (age >= .68) basket.localToWorld(fruit.set(-.076,.038,-.044))
+      if (age >= .68) basket.localToWorld(fruit.set(-.069,.018,-.036))
     }
   }
   return { update, support, mouth, release, fruit, source }

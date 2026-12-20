@@ -63,9 +63,11 @@ const poses: readonly Stance[] = [
   },
   {
     left: true,
-    carry: [0.29, -0.506, -0.295, -1.28, 0.03, 0, 0.13, 1],
-    action: [0.26, -0.393, -0.375, -1.28, 0.22, 0, 0.27, 1],
-    swing: 0.47,
+    // Turn the handle along the sightline and lift from the elbow.
+    // Keep the hanging axis vertical, including through camera pitch.
+    carry: [0.345, -0.472, -0.39, -1.28, -0.34, 0, 0.19, 1],
+    action: [0.344, -0.366, -0.416, -1.28, -0.31, 0, 0.23, 1],
+    swing: 0.31,
     hanging: true,
   },
   {
@@ -204,6 +206,7 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
     level: Quaternion,
     assist = 0,
     anchor?: Object3D,
+    load = 0,
   ) {
     if (reset !== motion.generation) {
       recovering = 0
@@ -235,7 +238,7 @@ function limb(model: ReturnType<typeof handModels>['right'], sign: number) {
         dy +
         Math.abs(swing) * 0.025 +
         run * 0.06 -
-        tuck * 0.04,
+        tuck * 0.04 - load * (1 - lower),
       blend(2) + tuck * 0.105 + swing * (0.112 + 0.045 * run) - run * 0.065,
     )
     socket.rotation.set(
@@ -502,6 +505,7 @@ export function hands() {
       level,
       shown === 1 ? motion.hoe.guide : assist,
       shown === 1 ? guide : bracing ? butt : line.knob,
+      shown === 4 ? basket.load(session.time, steady) : 0,
     )
     catchRig.update(session, camera, shown === 5 && slot === 5, dt, steady)
     if (catchRig.active) line.effects.visible = false
