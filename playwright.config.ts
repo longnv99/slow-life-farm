@@ -20,7 +20,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4173',
     launchOptions: { args: ['--enable-gpu', '--enable-unsafe-swiftshader'] },
-    screenshot: 'only-on-failure',
+    screenshot: process.env.FARM_REVIEW ? 'on' : 'only-on-failure',
+    video: process.env.FARM_REVIEW ? 'on' : 'off',
   },
   webServer: {
     reuseExistingServer: false,

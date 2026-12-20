@@ -1,0 +1,169 @@
+{
+  "session": "gpu108",
+  "base": "d0b5a4fd035ef28fb3f617c0631a8d99f08127ac",
+  "head": "3bfac0128835374909f75992bf008e959b72eedb",
+  "run": "run-2JgmSB",
+  "ms": 310971,
+  "machine": {
+    "host": "cloud",
+    "renderer": "software",
+    "requested": "auto",
+    "browsers": {
+      "chromium": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "version": "156.0.8078.79",
+        "type": "software",
+        "unavailable": false,
+        "hardware": false
+      }
+    },
+    "hardware": false,
+    "reasons": [
+      "CODEX_ENVIRONMENT_ID",
+      "chromium: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "profile": "guarded"
+  },
+  "allocation": {
+    "projects": {
+      "chromium": {
+        "required": 6,
+        "now": 6,
+        "hardware": 3
+      }
+    },
+    "required": 6,
+    "now": 6,
+    "hardware": 3,
+    "groups": {
+      "integrity": {
+        "required": 3,
+        "now": 3,
+        "hardware": 0
+      },
+      "startup": {
+        "required": 1,
+        "now": 1,
+        "hardware": 1
+      },
+      "walk": {
+        "required": 2,
+        "now": 2,
+        "hardware": 2
+      }
+    },
+    "probes": [
+      "spawn waits for Lake, restoration and the main frame before enabling the HUD",
+      "keyboard PA-01 stop, jump at dock, reset and interrupt movement",
+      "stick PA-01 stop, jump at dock, reset and interrupt movement"
+    ],
+    "new": 6,
+    "reusable": 0,
+    "estimateFromD107": {
+      "matched": 6,
+      "serialSeconds": 242
+    },
+    "measurement": "none"
+  },
+  "checks": {
+    "static": "PASS",
+    "test:strategy": "PASS",
+    "typecheck": "CACHED_PASS",
+    "lint": "CACHED_PASS",
+    "vitest": "PASS",
+    "build": "CACHED_PASS"
+  },
+  "counts": {
+    "PASS": 1,
+    "FAIL": 5,
+    "BLOCKED_ENVIRONMENT": 0,
+    "DEFERRED_HARDWARE": 0,
+    "UNVERIFIED": 0,
+    "CACHED_PASS": 0
+  },
+  "workers": 1,
+  "unitPassed": 65,
+  "measurements": 0,
+  "cases": [
+    {
+      "id": "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7",
+      "project": "chromium",
+      "file": "fishing.spec.ts",
+      "titles": [
+        "FISH-05 full bag retains the pending reward until explicit release"
+      ],
+      "group": "integrity",
+      "duration": 36453,
+      "result": "PASS",
+      "requireHardware": false
+    },
+    {
+      "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+      "project": "chromium",
+      "file": "inventory.spec.ts",
+      "titles": [
+        "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once"
+      ],
+      "group": "integrity",
+      "duration": 74330,
+      "result": "FAIL",
+      "failure": "other-timeout",
+      "requireHardware": false
+    },
+    {
+      "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+      "project": "chromium",
+      "file": "inventory.spec.ts",
+      "titles": [
+        "SAVE-01 deposit while pending, reload and keep one fish"
+      ],
+      "group": "integrity",
+      "duration": 18623,
+      "result": "FAIL",
+      "failure": "readiness-timeout",
+      "requireHardware": false
+    },
+    {
+      "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+      "project": "chromium",
+      "file": "loading.spec.ts",
+      "titles": [
+        "spawn waits for Lake, restoration and the main frame before enabling the HUD"
+      ],
+      "group": "startup",
+      "duration": 17573,
+      "result": "FAIL",
+      "failure": "hud-timeout",
+      "requireHardware": true
+    },
+    {
+      "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+      "project": "chromium",
+      "file": "movement.spec.ts",
+      "titles": [
+        "keyboard",
+        "PA-01 stop, jump at dock, reset and interrupt movement"
+      ],
+      "group": "walk",
+      "duration": 62956,
+      "result": "FAIL",
+      "failure": "walk-timeout",
+      "requireHardware": true
+    },
+    {
+      "id": "4f4644ce1bc9a9704a33-fd92480cd23a0a4d3b70",
+      "project": "chromium",
+      "file": "movement.spec.ts",
+      "titles": [
+        "stick",
+        "PA-01 stop, jump at dock, reset and interrupt movement"
+      ],
+      "group": "walk",
+      "duration": 70637,
+      "result": "FAIL",
+      "failure": "other-timeout",
+      "requireHardware": true
+    }
+  ]
+}

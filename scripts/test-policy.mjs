@@ -79,7 +79,7 @@ export function performancePlan({ files, scope = [], task = 'auto', perf = 'P0',
   const kinds = [...new Set(runtime.map(category))]
   const major = runtime.filter(f => /^(src\/(core\/(camera|loop)|animals\/ai|render\/(batch|parts|sky|water|terrain|handModel|handMotion|lighting|shader))\.|.*\.(glsl|frag|vert|glb|gltf)$)/i.test(f) ||
     (patches[f] ?? []).some(l => /\b(ShaderMaterial|useFrame|shadowMap|WebGLRenderer|requestAnimationFrame|DirectionalLight)\b/.test(l)))
-  const local = runtime.filter(f => /^(src\/(render|ui|audio|input|world)\/|src\/(core\/preview|animals\/gesture|config)\.|public\/|index\.html)/.test(f))
+  const local = runtime.filter(f => /^(src\/(render|assets|ui|audio|input|world)\/|src\/(core\/preview|animals\/gesture|config)\.|public\/|index\.html)/.test(f))
   if (major.length || scope.includes('camera') || scope.includes('clock')) {
     level = Math.max(2, level)
     reasons.push('rendering, camera, AI or loop: ' + (major.join(', ') || scope.join(', ')))

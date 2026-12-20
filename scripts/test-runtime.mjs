@@ -49,11 +49,18 @@ export function description({ project, file, titles }) {
   return ['[' + project + ']', file, ...titles].join(' › ')
 }
 
-export function verifyCases(expected, report) {
+export function verifyCoverage(expected,report) {
   const ids = new Set(expected.map(t => t.id))
-  if (report.status !== 'passed' || !ids.size || ids.size !== report.cases.length ||
-    !report.cases.every(t => ids.has(t.id)) ||
-    !report.finished.every(t => t.status === 'passed' && ids.delete(t.id)) || ids.size) {
+  if (!ids.size || ids.size !== expected.length || ids.size !== report.cases.length ||
+      new Set(report.cases.map(t => t.id)).size !== ids.size ||
+      !report.cases.every(t => ids.has(t.id)) ||
+      !report.finished.every(t => ids.delete(t.id)) || ids.size)
+    throw Error('Missing, extra or retried Playwright cases. Inspect cases.json.')
+}
+
+export function verifyCases(expected, report) {
+  verifyCoverage(expected,report)
+  if (report.status !== 'passed' || !report.finished.every(t => t.status === 'passed')) {
     throw Error('Missing, extra, skipped, retried or unsuccessful Playwright cases. Inspect cases.json.')
   }
 }
@@ -132,6 +139,7 @@ export function receipts(file, fresh, run, sources = {}) {
     commit() {
       for (const [id, result] of staged) records[id] = result
       if (staged.size) persist()
+      staged.clear()
     },
   }
 }

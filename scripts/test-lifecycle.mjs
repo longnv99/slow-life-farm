@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { digest, json } from './test-runtime.mjs'
+import { browserProjects } from './test-environment.mjs'
 import { performancePlan } from './test-policy.mjs'
 
 export function validateMode(options) {
@@ -9,6 +10,10 @@ export function validateMode(options) {
   if (session !== undefined && !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(session)) throw Error('Invalid --session')
   if (['delta','report'].includes(mode) && !session) throw Error('Supply --session <task-id>')
   const local = mode === 'dev' || mode === 'targeted'
+  if (options.resume && (mode !== 'final' || options.baseline || options.diagnostic))
+    throw Error('--resume needs the original final or hardware run')
+  if (options.hardwareOnly && mode !== 'final') throw Error('Use test:hardware for a hardware run')
+  if (options.project && mode !== 'targeted') throw Error('--project requires test:targeted with a browser suite')
   if (!local && (name !== undefined || suite)) throw Error('--suite and --name are local only')
   if (name !== undefined && (!name.trim() || suite?.length !== 1)) throw Error('--name needs exactly one --suite and a nonempty name')
   if (mode !== 'final' && options.baseline) throw Error('Baseline requires the standard runner')
@@ -17,15 +22,17 @@ export function validateMode(options) {
   return local
 }
 
-export function localPlan({ mode, suite = [] }, catalog) {
+export function localPlan({ mode, suite = [], project }, catalog) {
   const paths = [...new Set(suite)]
   if (mode === 'targeted' && !paths.length) throw Error('Supply --suite tests/unit/...test.ts or tests/browser/...spec.ts')
   for (const path of paths) if (!catalog.includes(path)) throw Error('Not a registered test path: ' + path)
   const unit = paths.filter(f => f.startsWith('tests/unit/'))
   const browser = paths.filter(f => f.startsWith('tests/browser/'))
+  if (project && !browser.length) throw Error('--project needs a browser suite')
+  const projects = project ? browserProjects(project.flatMap(p => p.split(','))) : ['chromium']
   return { tier:'T1', functional:'T1', performance:performancePlan({files:[]}),
     reasons:['Local diagnostic only. No acceptance or snapshot.'], unit, browser, smoke:[],
-    projects:browser.length ? ['chromium'] : [] }
+    projects:browser.length ? projects : [] }
 }
 
 export function selectCases(cases, name) {

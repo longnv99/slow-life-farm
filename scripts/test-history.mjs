@@ -67,3 +67,15 @@ export function replay() {
   })
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) console.log(JSON.stringify(replay(), null, 2))
+
+// Wall time in the archived one-worker software run, not a hardware forecast.
+// Match exact names only. Leave new cases and startup overhead unpriced.
+export function softwareEstimate(rows) {
+  const path = 'docs/evidence/09.4/TESTS.md'
+  if (!existsSync(path)) return null
+  const entries = readFileSync(path,'utf8').split('\n').filter(line => /^\| \d+ \|/.test(line))
+    .map(line => line.split('|').map(t => t.trim()))
+  const known = new Map(entries.map(([, ,spec,title,,seconds]) => [spec + '.spec.ts ' + title,Number(seconds)]))
+  const durations = rows.filter(t => t.project === 'chromium').map(t => known.get(t.file + ' ' + t.titles.join(' · '))).filter(Number.isFinite)
+  return { matched:durations.length, serialSeconds:Math.round(durations.reduce((a,b) => a+b,0)) }
+}
