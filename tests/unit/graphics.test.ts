@@ -379,6 +379,19 @@ describe('VA-00A', () => {
     }
   })
 
+  it.each(['low','medium','high'])('VA-08C bed occlusion is local and leaves the %s distance band intact',level=>{
+    const pass = new Reflection(graphics('?quality='+level))
+    const gl = { getRenderTarget: () => null, setRenderTarget: vi.fn(), render: vi.fn() } as unknown as WebGLRenderer
+    const eye = new PerspectiveCamera()
+    const masks = [[2.23,9.3],[3.89,8.51],[1.35,8.51],[0,9],[0,12]].map(([x,z])=>{
+      eye.position.set(x!,2,z!)
+      pass.draw(gl,new Scene(),eye,[])
+      expect(eye.layers.mask).toBe(1)
+      return pass.camera.layers.mask
+    })
+    expect(masks).toEqual(level==='low' ? [2,2,2,1,1] : [1,1,1,1,1])
+  })
+
   it.each(['low', 'medium', 'high'])('retains dock and shore with %s mirror clipping', level => {
     const eye = new PerspectiveCamera(70, 16/9, .05, 420)
     const pass = new Reflection(graphics('?quality=' + level))
