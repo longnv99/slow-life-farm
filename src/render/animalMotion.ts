@@ -260,7 +260,7 @@ export function lowerHead(
 // Keep the shoulder fixed. The neck opens out along its axis before
 // dipping over the board. Only the neck mesh changes length, never the
 // skull or the hand anchor. Account for the Agent's arrival tolerance.
-export function feedingReach(neck: Group, head: Group, profile: Group) {
+export function feedingReach(head: Group, profile: Group) {
   const bindY = head.position.y,
     bindZ = head.position.z
   const length = Math.hypot(bindY, bindZ)

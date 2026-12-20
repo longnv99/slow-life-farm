@@ -114,7 +114,7 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
   )
   const profile = joint(neck)
   p.finish(profile)
-  const reach = feedingReach(neck, head, profile)
+  const reach = feedingReach(head, profile)
   p.oval(cap, 0, 0, 0, 0.094, 0.101, 0.111, 0, 0, 0, 20)
   p.roughness = 0.47
   p.sweep(
@@ -403,7 +403,7 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
   const ruff = p.finish(profile)
   if (goat) ruff.geometry.scale(0.79, 1, 0.93)
   const head = joint(neck, 0, 0.242, 0.247)
-  const reach = feedingReach(neck, head, profile)
+  const reach = feedingReach(head, profile)
 
   response.head = head
   response.torso = torso

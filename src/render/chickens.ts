@@ -154,7 +154,7 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
   const profile = joint(neck)
   p.finish(profile)
   const head = joint(neck, 0, 0.213, 0.084)
-  const reach = feedingReach(neck, head, profile)
+  const reach = feedingReach(head, profile)
   response.head = head
   response.torso = body
   const comb = joint(head, 0, 0.077, 0)
