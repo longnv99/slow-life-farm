@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createRequire } from 'node:module'
 import { browserKey, digest, environmentInputs, json, run, verifyCases } from './test-runtime.mjs'
+import { verifiedProject } from './test-environment.mjs'
 import { routes } from './test-policy.mjs'
 import { tree } from './test-impact.mjs'
 import { hostname, release } from 'node:os'
@@ -11,8 +12,8 @@ const depth = { 'full-garden': 'full garden', interior: 'full garden', meadow: '
 const median = values => [...values].sort((a,b) => a-b)[Math.floor(values.length/2)]
 const signature = m => JSON.stringify([m.route, m.duration, m.gpu, m.browser, m.width, m.height, m.dpr])
 
-export function validateSamples(samples, plan) {
-  if (samples.length !== plan.runs || samples.some(m => !m?.browser || !m.gpu ||
+export function validateSamples(samples, plan, expectedGPU) {
+  if (samples.length !== plan.runs || samples.some(m => !m?.browser || !m.gpu || (expectedGPU && m.gpu !== expectedGPU) ||
     m.route !== plan.route || m.duration !== plan.seconds * 1000 || m.ms < m.duration ||
     m.width !== 1366 || m.height !== 768 || m.dpr !== 1 || signature(m) !== signature(samples[0]) ||
     !['ms','fps','mean','p95','p99','maxFrameMs','medianDraws','maxDraws'].every(k => Number.isFinite(m[k]) && m[k] > 0) ||
@@ -52,7 +53,7 @@ export function compatible(record, key, now = Date.now()) {
 }
 
 export function perfContext(plan, options, diff, build, dist) {
-  if (plan.tier === 'P0' || plan.tier === 'P3' || !options.machine?.hardware) return null
+  if (plan.tier === 'P0' || plan.tier === 'P3' || !verifiedProject(options.machine,'chromium')) return null
   const conditions = options.conditions
   const protocol = browserKey(require('@playwright/test').chromium, digest([
     ...tree('tests/performance'), 'tests/browser/depth.spec.ts', 'tests/browser/support.ts',
@@ -66,7 +67,7 @@ export function perfContext(plan, options, diff, build, dist) {
     try {
       const record = json(index + suffix)
       if (!compatible(record, expected) || !record.run || !existsSync(record.run)) return
-      validateSamples(record.samples, plan)
+      validateSamples(record.samples, plan, options.machine.browsers.chromium.renderer)
       return record
     } catch { return undefined }
   }
@@ -78,7 +79,7 @@ export function perfContext(plan, options, diff, build, dist) {
 
 export async function measure(plan, options, diff, build, dist, cwd, ctx) {
   if (plan.tier === 'P0') return
-  if (!options.machine?.hardware) throw Error('Measurement requires a verified local hardware renderer')
+  if (!verifiedProject(options.machine,'chromium')) throw Error('Measurement requires a verified local Chromium hardware renderer')
   if (plan.tier === 'P3') {
     console.log('P3:', ...plan.reasons)
     for (const route of routes) {
@@ -116,7 +117,7 @@ export async function measure(plan, options, diff, build, dist, cwd, ctx) {
     samples.push(json(resolve(folder,'measurement.json')))
     if (cost) cost.samples++
   }
-  validateSamples(samples, plan)
+  validateSamples(samples, plan, options.machine.browsers.chromium.renderer)
   const result = assess(options.baseline ? null : ctx.previous?.samples, samples)
   const report = { ...result, samples, status: 'measured', run: ctx.current?.run ?? cwd, build, dist,
     key: ctx.key, digest: digest([],samples), time: ctx.current?.time ?? Date.now() }

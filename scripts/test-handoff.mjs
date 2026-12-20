@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { basename } from 'node:path'
+import { relative } from 'node:path'
 import { createHash } from 'node:crypto'
 import { digest, json } from './test-runtime.mjs'
 import { routes } from './test-policy.mjs'
@@ -69,7 +69,8 @@ export function resolveCases(discovered, queue) {
     const t = byId.get(item.id)
     if (!t || item.file !== t.file || item.project !== t.project ||
       JSON.stringify(item.titles) !== JSON.stringify(t.titles)) throw Error('Hardware case missing or changed: ' + item.id)
-    return t
+    // Preserve priority, never transfer an earlier result or receipt.
+    return item.urgent || item.result === 'FAIL' ? { ...t,urgent:true } : t
   })
 }
 
@@ -77,9 +78,23 @@ export function writeQueue(path, rows, meta) {
   const queue = handoff(rows,meta)
   store(path,queue)
   if (!queue.cases.length && !queue.measurement) return
-  const command = 'npm run test:hardware -- --queue "test-results/' + basename(path) + '" --workers 1'
+  const command = 'npm run test:hardware -- --queue "' + relative('.',path).replaceAll('\\','/') + '" --workers 1'
   return { path, command, cases:queue.cases.length, urgent:queue.cases.filter(c => c.urgent).length,
     measurement:queue.measurement }
+}
+
+// Queue follow-ups can resume their own work but cannot become acceptance
+// snapshots. Verify the observed project set, source, request and dist.
+export function checkResume(previous, { resume, fresh, key, dist, queue }) {
+  if (previous) {
+    const {checksum,...data} = previous
+    if (digest([],data) !== checksum) throw Error('Damaged checkpoint. Inspect and use a new session.')
+    if (!!previous.queue !== queue) throw Error('Keep hardware queues and final validation in separate sessions.')
+  }
+  if (resume && fresh) throw Error('Fresh runs cannot resume from receipts. Inspect the checkpoint before replanning.')
+  if (resume && (!previous || previous.key !== key || (previous.state.dist && previous.state.dist !== dist)))
+    throw Error('Missing or incompatible checkpoint. Replan with the original inputs and renderer.')
+  if (previous?.active && !resume) throw Error('Interrupted run. Inspect the checkpoint, then use --resume with matching inputs.')
 }
 
 // Never auto-retry. A new hypothesis is a manual, bounded retry of one

@@ -1,5 +1,5 @@
 import { exclusive } from './test-runtime.mjs'
-import { slowTicks } from './test-environment.mjs'
+import { slowTicks, verifiedProject } from './test-environment.mjs'
 
 export const statuses = ['PASS','FAIL','BLOCKED_ENVIRONMENT','DEFERRED_HARDWARE','UNVERIFIED','CACHED_PASS']
 export const counts = rows => Object.fromEntries(statuses.map(s => [s,rows.filter(r => r.result === s).length]))
@@ -33,14 +33,20 @@ export function allocate(cases, environment, options = {}) {
   const focused = options.local && options.name && cases.length <= 2
   return cases.map(t => {
     const group = family(t)
-    const verified = environment.hardware && environment.browsers[t.project]?.type === 'hardware'
+    const browser = environment.browsers[t.project]
+    const verified = verifiedProject(environment,t.project)
     const localOnly = t.project !== 'chromium' || ['walk','timing','realtime','startup'].includes(group)
     const pilot = probes.has(t.id) || group === 'startup'
-    const run = verified || (!options.hardwareOnly && t.project === 'chromium' &&
+    const unavailable = !browser || browser.unavailable
+    const run = verified || (!unavailable && !options.hardwareOnly && t.project === 'chromium' &&
       (!localOnly || pilot || focused || candidates[2]?.id === t.id))
-    return { ...t, group, pilot:!!(!verified && pilot), run, urgent:critical(t),
-      requireHardware:!!(localOnly || options.hardwareOnly) && !verified,
-      result:run ? 'UNVERIFIED' : 'DEFERRED_HARDWARE' }
+    const unknown = unavailable || browser.type === 'unknown'
+    const reason = unavailable ? 'Browser probe failed' : unknown ? 'Renderer not verified' :
+      browser?.type === 'software' ? 'Software renderer' : 'Local hardware verification required'
+    return { ...t, group, verified, pilot:!!(run && !verified && pilot), run, urgent:!!t.urgent || critical(t),
+      requireHardware:!verified && (!run || localOnly || !!options.hardwareOnly),
+      result:run || unknown ? 'UNVERIFIED' : 'DEFERRED_HARDWARE',
+      ...(!run ? { reason } : {}) }
   })
 }
 
@@ -86,7 +92,12 @@ export function forecast(rows) {
     if (row.run) group.now++
     if (row.requireHardware) group.hardware++
   }
-  return { required:rows.length, now:rows.filter(t => t.run).length,
+  const projects = [...new Set(rows.map(t => t.project))].map(project => {
+    const selected = rows.filter(t => t.project === project)
+    return [project,{ required:selected.length, now:selected.filter(t => t.run).length,
+      hardware:selected.filter(t => t.requireHardware).length }]
+  })
+  return { projects:Object.fromEntries(projects), required:rows.length, now:rows.filter(t => t.run).length,
     hardware:rows.filter(t => t.requireHardware).length, groups,
     probes:rows.filter(t => t.run && t.pilot).map(title) }
 }

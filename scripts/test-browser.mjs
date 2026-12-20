@@ -2,9 +2,10 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
+import { chromium } from '@playwright/test'
 import { browserFilter } from './test-strategy.mjs'
 import { selectCases, testKey } from './test-lifecycle.mjs'
-import { description, digest, exclusive, json, run, verifyCases, verifyCoverage } from './test-runtime.mjs'
+import { browserKey, description, digest, exclusive, json, run, verifyCases, verifyCoverage } from './test-runtime.mjs'
 import { allocate, classify, counts, failureGroup, forecast, repeatWalk, stopWalk } from './test-hybrid.mjs'
 import { resolveCases, store } from './test-handoff.mjs'
 import { walkControl } from './test-environment.mjs'
@@ -37,24 +38,33 @@ export function discover(plan, options = {}, cwd) {
 
 export function prepare(cases, options, key, cache) {
   const rows = allocate(cases,options.machine,options)
-  const keys = new Map(rows.map(t => [t.id,testKey('tests/browser/' + t.file,key,options)]))
+  // A change to another channel must neither grant nor invalidate this
+  // project's receipt. Only bundled Chromium uses chromium.executablePath().
+  const keys = new Map(rows.map(t => {
+    const workers = t.verified && !exclusive(t) ? options.functionalWorkers ?? 1 : 1
+    const context = digest([], [key, resolve('.'), t.project, options.machine.host,
+      options.machine.browsers[t.project], t.verified, workers])
+    const projectKey = t.project === 'chromium' ? browserKey(chromium,context,workers) : context
+    return [t.id,testKey('tests/browser/' + t.file,projectKey,options)]
+  }))
   const reuse = rows.filter(t => t.run && cache?.reusable(t.id,keys.get(t.id))).length
   const info = forecast(rows)
   return { rows, keys, preview:{ ...info, new:info.now-reuse,reusable:reuse } }
 }
 
 // Split *before* launching workers. Never cancel a test or change its budget.
-export function batches(rows, guarded) {
+export function batches(rows) {
   const groups = []
   const split = (group, size, stage) => {
     for (let i = 0; i < group.length; i += size) groups.push({ stage, batch:group.slice(i,i+size) })
   }
   const pending = rows.filter(t => t.run && t.result === 'UNVERIFIED')
-  if (guarded) split(pending.filter(t => t.pilot),3,'pilot')
   for (const project of new Set(pending.map(t => t.project))) {
+    const selected = pending.filter(t => t.project === project)
+    split(selected.filter(t => t.pilot),3,'pilot')
     for (const isolated of [false,true]) {
-      const group = pending.filter(t => t.project === project && !t.pilot && exclusive(t) === isolated)
-      if (guarded) {
+      const group = selected.filter(t => !t.pilot && exclusive(t) === isolated)
+      if (!selected[0].verified) {
         split(group.filter(t => t.group === 'walk'),1,'followup')
         split(group.filter(t => t.group === 'integrity'),4,'integrity')
         split(group.filter(t => !['walk','integrity'].includes(t.group)),5,'independent')
@@ -89,17 +99,17 @@ export async function browserRuns(options, prepared, workerCount, cache, perf, c
   const prior = rows.filter(t => t.group === 'walk' && t.failure === 'walk-timeout').map(t => t.previous)
   if (repeatWalk(rows) && prior.every(p => p && p === prior[0])) {
     const path = resolve(prior[0],'control.json')
-    if (existsSync(path)) cost.stopWalk = stopWalk(rows,json(path),machine.browsers.chromium.renderer)
+    if (existsSync(path)) cost.stopWalk = stopWalk(rows,json(path),machine.browsers.chromium?.renderer)
   }
   cost.browserReused = counts(rows).CACHED_PASS
   checkpoint()
-  for (const {stage,batch} of batches(rows,!machine.hardware)) {
+  for (const {stage,batch} of batches(rows)) {
     const group = batch.filter(t => t.run)
     if (!group.length) continue
     const project = group[0].project
     const isolated = exclusive(group[0])
     const folder = resolve(cost.run, project + '-' + stage + '-' + (seen.length + 1))
-    const count = isolated || !machine.hardware ? 1 : Math.min(workerCount,group.length)
+    const count = isolated || !group[0].verified ? 1 : Math.min(workerCount,group.length)
     mkdirSync(folder)
     const list = resolve(folder,'selected.txt')
     writeFileSync(list,group.map(description).join('\n'))
@@ -112,7 +122,7 @@ export async function browserRuns(options, prepared, workerCount, cache, perf, c
     try {
       await attempts.check('playwright-group',batchKey,cost.run,async () => {
         try {
-          await run([...args, '--output', resolve(folder,'artifacts'), '--reporter=list,' + reporter,
+          await run([...args, '--project=' + project, '--output', resolve(folder,'artifacts'), '--reporter=list,' + reporter,
             '--workers=' + count, '--test-list',list],folder,120000 + group.length * 420000,capture ? perf.env : options.review ? { ...process.env, FARM_REVIEW:'1' } : process.env)
           report = json(output)
           verifyCases(group,report)
@@ -162,13 +172,13 @@ export async function browserRuns(options, prepared, workerCount, cache, perf, c
 // A second matching timeout may arrive only in the extra sample, after
 // a different failure (e.g. touchEnd). Probe once per unchanged launch.
 export async function checkWalkGroup(rows,machine,cost,stage,control = walkControl) {
-  if (!['pilot','followup'].includes(stage) || machine.renderer !== 'software' ||
+  if (!['pilot','followup'].includes(stage) || machine.browsers.chromium?.type !== 'software' ||
     cost.stopWalk !== undefined || !repeatWalk(rows)) return false
   let trace
   try { trace = await control() }
   catch (error) { trace = { diagnostic:true,errors:[error.message] } }
   store(resolve(cost.run,'control.json'),trace)
-  cost.stopWalk = stopWalk(rows,trace,machine.browsers.chromium.renderer)
+  cost.stopWalk = stopWalk(rows,trace,machine.browsers.chromium?.renderer)
   console.log('[walk control]',cost.stopWalk ? 'shared prerequisite blocked' : 'inconclusive')
   return true
 }

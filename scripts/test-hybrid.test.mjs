@@ -3,14 +3,15 @@ import { test } from 'node:test'
 import { mkdtempSync, readFileSync, writeFileSync, unlinkSync, rmdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { args, detect, location, rendererType, slowTicks } from './test-environment.mjs'
+import { args, detect, location, rendererType, slowTicks, verifiedProject } from './test-environment.mjs'
 import { allocate, classify, counts, failureGroup, forecast, repeatWalk, stopWalk } from './test-hybrid.mjs'
 import { batches, prepare, checkWalkGroup } from './test-browser.mjs'
-import { combine, guard, handoff, portableSource, resolveCases, retryAllowed } from './test-handoff.mjs'
+import { checkResume, combine, guard, handoff, portableSource, resolveCases, retryAllowed } from './test-handoff.mjs'
 import { selectTests } from './test-strategy.mjs'
+import { localPlan, validateMode } from './test-lifecycle.mjs'
 import { unitDependencies } from './test-impact.mjs'
-import { measure } from './test-performance.mjs'
-import { json, verifyCoverage } from './test-runtime.mjs'
+import { measure, perfContext } from './test-performance.mjs'
+import { digest, json, verifyCoverage } from './test-runtime.mjs'
 
 const trace = json('docs/evidence/09.4/stabilization/trace.json')
 const swift = trace.events.find(e => e.event === 'ready').renderer
@@ -79,7 +80,7 @@ test('D107 groups retain the authoritative ID set and run critical paths indepen
   const rows = allocate(selected,await machine())
   assert.deepEqual(rows.map(t => t.id),selected.map(t => t.id))
   assert.equal(forecast(rows).probes.length,3)
-  const groups = batches(rows,true)
+  const groups = batches(rows)
   assert.equal(groups[0].stage,'pilot')
   assert.deepEqual(groups.find(g => g.stage === 'integrity').batch.map(t => t.id),saving.map(t => t.id))
   assert.ok(rows.filter(t => !t.run).every(t => t.requireHardware))
@@ -88,9 +89,9 @@ test('D107 groups retain the authoritative ID set and run critical paths indepen
   assert.ok(gated.every(t => !t.run && t.requireHardware))
   const local = allocate(selected,await machine(gpu,'local'))
   assert.ok(local.every(t => t.run && !t.requireHardware))
-  assert.equal(batches(local,false).flatMap(t => t.batch).length,selected.length)
+  assert.equal(batches(local).flatMap(t => t.batch).length,selected.length)
   const chrome = allocate([{...pilot[0],project:'chrome'}],await machine(gpu,'local'))
-  assert.equal(chrome[0].result,'DEFERRED_HARDWARE')
+  assert.equal(chrome[0].result,'UNVERIFIED')
 })
 
 test('D107 exact control plus two distinct walk timeouts stops only unattempted walks', async () => {
@@ -112,7 +113,7 @@ test('D107 exact control plus two distinct walk timeouts stops only unattempted 
   assert.equal(counts(rows).BLOCKED_ENVIRONMENT,2)
   assert.ok(rows.filter(r => r.group === 'integrity' || r.group === 'shader').every(t => t.run))
   assert.equal(rows.find(t => t.file === 'camera.spec.ts').result,'DEFERRED_HARDWARE')
-  assert.ok(!batches(rows,true).some(t => t.stage === 'followup'))
+  assert.ok(!batches(rows).some(t => t.stage === 'followup'))
 })
 
 test('data failures and diagnostic output are never promoted or relabelled', () => {
@@ -214,9 +215,144 @@ test('a third walk can complete the pair after a touch teardown failure, with on
     assert.equal(cost.stopWalk,true)
     assert.equal(counts(rows).FAIL,3)
     assert.equal(counts(rows).BLOCKED_ENVIRONMENT,1)
-    assert.ok(batches(rows,true).some(b => b.stage === 'integrity'))
+    assert.ok(batches(rows).some(b => b.stage === 'integrity'))
   } finally {
     unlinkSync(join(run,'control.json'))
     rmdirSync(run)
   }
+})
+
+const desktop = ['chromium','chrome','edge']
+const scene = project => ({ ...item('scene','1366x768','renders WebGL2 without overflow'), project, id:project+'-scene' })
+const local = {environment:'local'}
+const probe = (renderer = gpu, version = '1.0') => ({renderer,webgl2:true,version})
+const hardwareOnly = {hardwareOnly:true}
+
+for (const projects of [['chromium'],['chrome'],['edge'],['chrome','edge'],desktop]) {
+  test('P0 hardware queue probes and runs exactly ' + projects.join('+'), async () => {
+    const calls = []
+    const env = await detect(local,[...projects,projects[0]],false,p => { calls.push(p); return probe() })
+    assert.deepEqual(calls,projects)
+    assert.equal(env.profile,'local-hardware')
+    assert.equal(env.hardware,true)
+    const rows = allocate(projects.map(scene),env,hardwareOnly)
+    assert.ok(rows.every(t => t.verified && t.run && !t.requireHardware))
+    assert.deepEqual(batches(rows).map(b => b.batch.map(t => t.project)),projects.map(p => [p]))
+    assert.equal(forecast(rows).hardware,0)
+  })
+}
+
+test('targeted project flags cannot narrow acceptance or silently fall back to Chromium', () => {
+  const suite = ['tests/browser/scene.spec.ts']
+  const plan = project => localPlan({mode:'targeted',suite,project},suite)
+  assert.deepEqual(plan(['chrome,edge','chrome']).projects,['chrome','edge'])
+  assert.deepEqual(plan().projects,['chromium'])
+  for (const value of ['msedge','chrome,','constructor','__proto__']) assert.throws(() => plan([value]))
+  for (const mode of ['final','dev','delta']) assert.throws(() => validateMode({mode,project:['chrome'],session:'x'}))
+  assert.throws(() => localPlan({mode:'targeted',suite:['tests/unit/x.test.ts'],project:['chrome']},['tests/unit/x.test.ts']))
+  assert.throws(() => validateMode({mode:'targeted',resume:true}))
+})
+
+test('mixed renderers retain guarded Chromium pilots and independent hardware groups', async () => {
+  const env = await detect({...local,renderer:'hardware'},desktop,false,p =>
+    probe({chromium:swift,chrome:gpu,edge:'Mesa llvmpipe (Intel)'}[p]))
+  assert.equal(env.profile,'mixed')
+  assert.equal(env.renderer,'mixed')
+  const rows = allocate([...pilot,...desktop.map(scene)],env)
+  assert.deepEqual(batches(rows).map(g => g.stage),['pilot','independent','functional'])
+  assert.ok(rows.filter(t => t.pilot).every(t => t.requireHardware && t.project === 'chromium'))
+  assert.equal(rows.at(-1).result,'DEFERRED_HARDWARE')
+  const queue = allocate(desktop.map(scene),env,hardwareOnly)
+  assert.deepEqual(queue.map(t => t.run),[false,true,false])
+  assert.deepEqual(forecast(queue).projects.edge,{required:1,now:0,hardware:1})
+  const inverse = await detect(local,desktop,false,p => probe(p === 'chrome' ? 'softpipe' : gpu))
+  assert.deepEqual(allocate(desktop.map(scene),inverse,hardwareOnly).map(t => t.run),[true,false,true])
+})
+
+test('unknown, failed and masked probes cannot borrow a sibling GPU or a manual hint', async () => {
+  for (const failure of [null, {renderer:null},probe('WebKit WebGL'),{...probe(),webgl2:false},new Error('missing')]) {
+    const env = await detect({...local,renderer:'hardware'},['edge','chrome'],false,p => {
+      if (p === 'chrome') return probe()
+      if (failure instanceof Error) throw failure
+      return failure
+    })
+    const [edge,chrome] = allocate(['edge','chrome'].map(scene),env,hardwareOnly)
+    assert.ok(!edge.run && edge.requireHardware && edge.result === 'UNVERIFIED')
+    assert.ok(chrome.run && !chrome.requireHardware)
+  }
+  for (const options of [{renderer:'software'},{renderer:'unknown'},{environment:'cloud'},
+    {environment:'unknown'},{diagnostic:true}]) {
+    const env = await detect({...local,...options},desktop,false,() => probe())
+    assert.ok(allocate(desktop.map(scene),env,hardwareOnly).every(t => !t.run && t.requireHardware))
+  }
+})
+
+test('P1–P3 are bound to verified Chromium even with hardware Chrome and Edge', async () => {
+  for (const renderer of [swift,null,'missing']) {
+    const calls = []
+    const env = await detect(local,['chrome','edge'],true,p => {
+      calls.push(p)
+      if (p === 'chromium' && renderer === 'missing') throw Error('missing')
+      return probe(p === 'chromium' ? renderer : gpu)
+    })
+    assert.deepEqual(calls,['chrome','edge','chromium'])
+    assert.ok(verifiedProject(env,'edge') && !verifiedProject(env,'chromium'))
+    for (const tier of ['P1','P2','P3']) {
+      assert.equal(perfContext({tier},{machine:env}),null)
+      await assert.rejects(measure({tier},{machine:env}),/verified local Chromium/)
+    }
+  }
+  const env = await detect(local,['edge','chromium'],true,p => probe(p === 'edge' ? swift : gpu))
+  const context = perfContext({tier:'P1',route:'dock',seconds:30},{machine:env},{base:'base'},'build','dist')
+  assert.equal(context.env.FARM_EXPECTED_GPU,gpu)
+})
+
+test('hardware cache isolates project, version, renderer, workers and scope', async () => {
+  const options = { ...hardwareOnly, functionalWorkers:2,
+    machine:await detect(local,desktop,false,() => probe()) }
+  const cases = desktop.map(scene)
+  const old = prepare(cases,options,'build')
+  const cache = { reusable:(id,key) => old.keys.get(id) === key }
+  const reuse = changes => prepare(cases,{...options,...changes},'build',cache).preview.reusable
+  assert.equal(reuse({}),3)
+  assert.equal(reuse({functionalWorkers:1}),0)
+  assert.equal(reuse({local:true}),0)
+  assert.equal(new Set(old.keys.values()).size,3)
+  for (const changed of [probe(gpu,'2.0'),probe('NVIDIA RTX'),probe(swift),probe(null)]) {
+    const machine = await detect(local,desktop,false,p => p === 'edge' ? changed : probe())
+    assert.equal(reuse({machine}),2)
+  }
+  const chrome = await detect(local,['chrome'],false,() => probe())
+  assert.equal(prepare([scene('chrome')],{...options,machine:chrome},'build',cache).preview.reusable,1)
+  assert.equal(prepare(cases,{...options,machine:await machine()},'build',{reusable:() => true}).preview.reusable,0)
+})
+
+test('partial queue preserves unverified and failed priorities without transferring PASS', async () => {
+  const cases = desktop.map(scene)
+  const meta = {session:'first',tier:'T2',source:'same'}
+  const input = handoff(cases.map(t => ({...t,result:t.project === 'edge' ? 'FAIL' : 'UNVERIFIED'})),meta)
+  const selected = resolveCases(cases,combine([input,input],'same'))
+  const env = await detect(local,desktop,false,p => probe({chromium:swift,chrome:gpu,edge:null}[p]))
+  const rows = allocate(selected,env,hardwareOnly)
+  const chrome = rows.find(t => t.project === 'chrome')
+  assert.ok(chrome.run)
+  chrome.result = 'PASS'
+  const remaining = handoff(rows,{...meta,session:'second'})
+  assert.equal(remaining.cases.length,2)
+  assert.deepEqual(remaining.cases.map(t => t.project),['edge','chromium'])
+  assert.ok(remaining.cases[0].urgent)
+  assert.equal(remaining.cases[0].result,'UNVERIFIED')
+  assert.equal(input.cases[0].result,'FAIL')
+  assert.equal(combine([remaining],'same').cases.length,2)
+})
+
+test('resume requires the same queue, observed project inputs, dist and intact checkpoint', () => {
+  const state = {key:'project-set',queue:true,active:true,state:{dist:'build'}}
+  const checkpoint = {...state,checksum:digest([],state)}
+  const resume = {resume:true,key:state.key,queue:true,dist:'build'}
+  checkResume(checkpoint,resume)
+  for (const changes of [{queue:false},{resume:false},{fresh:true},{key:'changed GPU'},{dist:'changed'}])
+    assert.throws(() => checkResume(checkpoint,{...resume,...changes}))
+  assert.throws(() => checkResume({...checkpoint,active:false},resume),/Damaged/)
+  assert.throws(() => checkResume(null,resume))
 })

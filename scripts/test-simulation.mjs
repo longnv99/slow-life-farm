@@ -26,7 +26,7 @@ export function simulate(cases) {
       const key = [t.project,t.file,...t.titles,...t.tags].join(' ')
       return new RegExp(allow).test(key) && !(omit && new RegExp(omit).test(key))
     })
-    const rows = allocate(selected,{hardware:false,browsers:{}})
+    const rows = allocate(selected,{host:'cloud',browsers:{chromium:{type:'software'}}})
     const {required,now,hardware} = forecast(rows)
     const omitted = rows.filter(t => !t.run)
     const past = softwareEstimate(omitted)

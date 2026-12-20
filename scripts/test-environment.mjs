@@ -23,8 +23,17 @@ export function rendererType(value) {
   return 'unknown'
 }
 
+const channels = { chromium:undefined, chrome:'chrome', edge:'msedge' }
+
+export function browserProjects(names) {
+  for (const name of names) if (!Object.hasOwn(channels,name)) throw Error('Unknown browser project: ' + name)
+  return [...new Set(names)]
+}
+
+// A channel is an independent browser. Never fall back to the default
+// executable when a branded channel is missing or unknown.
 async function contextProbe(project) {
-  const browser = await chromium.launch({ args, channel: {chrome:'chrome',edge:'msedge'}[project] })
+  const browser = await chromium.launch({ args, channel:channels[project] })
   try {
     const page = await browser.newPage()
     const info = await page.evaluate(() => {
@@ -44,24 +53,35 @@ export async function detect(options, projects, needsTiming, probe = contextProb
   const browsers = {}
   const reasons = [reason]
   if (options.diagnostic) reasons.push('diagnostic only, no acceptance or reuse')
-  const needed = [...new Set([...projects, ...(needsTiming ? ['chromium'] : [])])]
+  const needed = browserProjects([...projects, ...(needsTiming ? ['chromium'] : [])])
+  const permitted = host === 'local' && !options.diagnostic && ['auto','hardware'].includes(requested)
   for (const project of needed) {
-    if (project !== 'chromium' && host !== 'local') continue
     let observed
     try { observed = await probe(project) }
-    catch (error) { observed = { error:String(error.message).split('\n')[0] } }
-    const type = rendererType(observed.renderer)
-    browsers[project] = { ...observed, type }
-    reasons.push(project + ': ' + (observed.renderer || observed.error || 'WebGL2 unavailable or renderer masked'))
+    catch (error) { observed = { error:String(error?.message ?? error).split('\n')[0] || 'Browser probe failed' } }
+    const unavailable = !observed || !!observed.error || !!observed.unavailable
+    const type = unavailable || observed.webgl2 === false ? 'unknown' : rendererType(observed.renderer)
+    const hardware = permitted && type === 'hardware'
+    browsers[project] = { ...observed, type, unavailable, hardware }
+    reasons.push(project + ': ' + (observed?.error || (observed?.webgl2 !== false && observed?.renderer) || 'WebGL2 unavailable or renderer masked'))
   }
-  const renderer = browsers.chromium?.type ?? 'unknown'
-  const restricted = ['software','unknown'].includes(requested)
-  const hardware = host === 'local' && renderer === 'hardware' && !restricted && !options.diagnostic
+  const types = new Set(needed.map(p => browsers[p].type))
+  const renderer = types.size > 1 ? 'mixed' : types.values().next().value ?? 'unknown'
+  // Summary for display only. Eligibility belongs to
+  // each individual project, including the benchmark's Chromium probe.
+  const hardware = needed.some(p => browsers[p].hardware)
+  const all = hardware && needed.every(p => browsers[p].hardware)
   if (!needed.length) reasons.push('No browser or measurement required. Probe omitted.')
-  else if (requested !== 'auto') reasons.push(requested === 'hardware' && !hardware ?
-    'Hardware request not verified. Retaining guarded execution.' : '--renderer ' + requested)
+  else if (requested !== 'auto') reasons.push(requested === 'hardware' && !all ?
+    'Hardware request not verified for all projects. Unverified projects remain guarded.' : '--renderer ' + requested)
   return { host, renderer, requested, browsers, hardware, reasons,
-    profile:!needed.length ? 'static/unit' : hardware ? 'local-hardware' : 'guarded' }
+    profile:!needed.length ? 'static/unit' : all ? 'local-hardware' : hardware ? 'mixed' : 'guarded' }
+}
+
+export function verifiedProject(machine,project) {
+  const info = machine?.browsers?.[project]
+  return machine?.host === 'local' && info?.hardware === true && info.type === 'hardware' &&
+    !info.unavailable && !info.error && info.webgl2 !== false && rendererType(info.renderer) === 'hardware'
 }
 
 // A clean page under the same build and rendering flags is the independent

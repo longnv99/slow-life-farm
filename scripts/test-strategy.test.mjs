@@ -487,6 +487,8 @@ test('performance integrity, conditions, expiration and investigation boundaries
   const samples = [m]
   const spec = { runs:1, seconds:30, route:'dock' }
   validateSamples(samples,spec)
+  validateSamples(samples,spec,'iris')
+  assert.throws(()=>validateSamples([{...m,gpu:'SwiftShader'}],spec,'iris'))
   for (const change of [{ms:10000},{gpu:null},{p99:null},{dpr:2},{route:'garden'},{frames:1}])
     assert.throws(()=>validateSamples([{...m,...change}],spec))
   assert.throws(()=>validateSamples(samples,{...spec,runs:3,seconds:60}))

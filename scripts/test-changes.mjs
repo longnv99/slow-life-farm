@@ -1,12 +1,11 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { selectTests } from './test-strategy.mjs'
 
 import { impact, unitDependencies } from './test-impact.mjs'
-import { browserKey, description, distHash, exclusive, fingerprint, json, receipts, run, digest, workers, loadSample } from './test-runtime.mjs'
+import { description, distHash, exclusive, fingerprint, json, receipts, run, digest, workers, loadSample } from './test-runtime.mjs'
 
 import { changedLines, estimate, softwareEstimate } from './test-history.mjs'
 import { measure, perfContext } from './test-performance.mjs'
@@ -14,15 +13,14 @@ import { deltaPlan, fileHashes, finishRun, history, localPlan, previousSnapshot,
   summarize, testKey, validateMode, verifyUnits } from './test-lifecycle.mjs'
 
 import { browserRuns, discover, prepare } from './test-browser.mjs'
-import { detect } from './test-environment.mjs'
+import { detect, verifiedProject } from './test-environment.mjs'
 import { counts } from './test-hybrid.mjs'
-import { combine, guard, portableSource, store, writeQueue } from './test-handoff.mjs'
+import { checkResume, combine, guard, portableSource, store, writeQueue } from './test-handoff.mjs'
 import { performancePlan } from './test-policy.mjs'
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 ** 2 })
 const read = path => readFileSync(path, 'utf8')
 const names = (...args) => git(...args).split('\0').filter(Boolean)
-const require = createRequire(import.meta.url)
 
 // Only additions to the test command surface stay at infra risk.
 function packageChanged(base) {
@@ -77,11 +75,6 @@ function queuePlan({ cases, measurement, full }) {
     projects:[...new Set(cases.map(t => t.project))], browser:[], unit:[], smoke:[] }
 }
 
-function browserHash(hash, dist, count, machine) {
-  return browserKey(require('@playwright/test').chromium,
-    digest([], [hash.shared,dist,machine.host,machine.profile,machine.browsers]),count)
-}
-
 const pendingPath = session => 'test-results/checkpoint-' + session + '.json'
 const noPass = status => !['PASS','CACHED_PASS'].includes(status)
 
@@ -91,9 +84,12 @@ async function execute(plan, options, diff) {
   const benchmark = plan.performance.tier !== 'P0'
   const build = plan.projects.length > 0 || benchmark
   const machine = options.machine = await detect(options,plan.projects,benchmark)
-  const load = !options.workers && plan.projects.length && machine.hardware ? await loadSample() : undefined
+  const canMeasure = benchmark && verifiedProject(machine,'chromium')
+  const capable = plan.projects.some(p => verifiedProject(machine,p))
+  const load = !options.workers && capable ? await loadSample() : undefined
   if (options.workers && !['1','2'].includes(options.workers)) throw Error('Use --workers 1 or 2')
-  const count = machine.hardware ? (options.workers ?? String(workers(undefined,undefined,undefined,load))) : '1'
+  const count = options.functionalWorkers = capable ?
+    Number(options.workers ?? workers(undefined,undefined,undefined,load)) : 1
   const units = full && !options.queuePlan ? diff.catalog.filter(path => path.startsWith('tests/unit/')) : plan.unit
   const specs = full ? [] : plan.browser
   if (options.baseline && (!['P1','P2'].includes(plan.performance.tier) || diff.files.length ||
@@ -132,7 +128,8 @@ async function execute(plan, options, diff) {
   const forecast = options.name || options.queuePlan ? null : estimate(plan)
   const prior = regression && history(options.session).findLast(r => r.regression)
   const key = digest([], [hash?.tests,machine,options.intent,options.name,options.suite,options.queuePlan,
-    diff.base,plan.tier,plan.unit,plan.browser,count,options.baseline,options.diagnostic])
+    diff.base,plan.tier,plan.unit,plan.browser,plan.projects,plan.smoke,plan.exclude,plan.performance,
+    count,options.baseline,options.diagnostic,!!options.hardwareOnly])
   if (cost) Object.assign(cost, { functional:plan.functional, performance:plan.performance.tier,
     workers:Number(count), regression, forecast, staticOnly:options.delta?.staticOnly, machine,
     diagnostic:!!options.diagnostic, checks:{}, queueSessions:options.queuePlan?.sessions })
@@ -149,15 +146,15 @@ async function execute(plan, options, diff) {
     }
   }
   if (options.review && cases.length > 2) throw Error('Narrow --name to one or two review cases')
-  const selected = prepare(cases,options,build && browserHash(hash,initialDist,count,machine),ready ? cache : null)
+  const selected = prepare(cases,options,build && digest([],[hash.shared,initialDist]),ready ? cache : null)
   const allocation = { ...selected.preview,
-    estimateFromD107:machine.renderer === 'software' ? softwareEstimate(selected.rows.filter(t => t.run)) : undefined,
-    measurement:!benchmark ? 'none' : machine.hardware ? 'local' : 'DEFERRED_HARDWARE' }
+    estimateFromD107:machine.browsers.chromium?.type === 'software' ? softwareEstimate(selected.rows.filter(t => t.run && t.project === 'chromium')) : undefined,
+    measurement:!benchmark ? 'none' : canMeasure ? 'local' : 'DEFERRED_HARDWARE' }
   console.log(JSON.stringify({stage:options.stage, mode:options.mode, session:options.session,
     previousRegression:prior ? {run:prior.run,status:prior.status,ms:prior.ms,
       browserExecuted:prior.browserExecuted,browserReused:prior.browserReused,unitPassed:prior.unitPassed} : undefined,
     delta:options.delta, name:options.name, ...plan, estimateFromPB05A:forecast, reuse, load, base:diff.base, files:diff.files, steps, fresh,
-    workers:{ functional:machine.hardware ? Number(count) : 1, exclusive:1 }, machine, allocation },null,2))
+    workers:{ functional:count, exclusive:1 }, machine, allocation },null,2))
   if (options.plan) return
   const changedSuites = diff.files.filter(f => /^tests\/.+\.(test|spec)\.ts$/.test(f))
   for (const file of [...changedSuites,...specs,...units]) {
@@ -171,11 +168,10 @@ async function execute(plan, options, diff) {
     console.log('[browser forecast]',allocation.new,'new,',allocation.reusable,'reusable,',allocation.hardware,'require hardware')
   }
   if (options.list) {
-    if (!plan.projects.length) throw Error('No browser tests in this plan')
+    if (!plan.projects.length && !benchmark) throw Error('No browser tests in this plan')
     for (const t of selected.rows) console.log(t.run ? '[run]' : '[hardware]',description(t))
     return
   }
-  if (options.hardwareOnly && !machine.hardware) throw Error('Hardware runner requires verified local Chromium. No queue consumed.')
   if (!benchmark && !diff.files.length && plan.tier === 'T0' && !options.delta) throw Error('Empty diff. Supply --base or --scope.')
   const step = async (name,inputs,fn) => {
     cost.checks[name] = 'FAIL'
@@ -192,19 +188,16 @@ async function execute(plan, options, diff) {
     return
   }
   const progress = pendingPath(options.session)
-  const resume = existsSync(progress) && json(progress)
-  if (resume) {
-    const {checksum,...data} = resume
-    if (digest([],data) !== checksum) throw Error('Damaged checkpoint. Inspect and use a new session.')
-  }
-  if (!options.local && !options.baseline && !options.queuePlan && !options.diagnostic) {
-    if (options.resume && fresh) throw Error('Fresh runs cannot resume from receipts. Inspect the checkpoint before replanning.')
-    if (options.resume && resume?.key !== key) throw Error('Missing or incompatible checkpoint. Replan from the cumulative base.')
-    if (resume?.active && !options.resume) throw Error('Interrupted run. Inspect the checkpoint, then use --resume with matching inputs.')
-  }
+  const resumable = !options.local && !options.baseline && !options.diagnostic
+  if (resumable) checkResume(existsSync(progress) && json(progress),{
+    resume:options.resume, fresh, key, dist:initialDist, queue:!!options.queuePlan,
+  })
   const head = git('rev-parse','HEAD').trim()
   const inputs = fileHashes([...hash.inputs,...diff.files])
-  const transferable = !options.local && !options.diagnostic && !options.baseline && !options.queuePlan
+  // Never mutate an input queue. A partial follow-up gets a new file
+  // containing only its outstanding IDs and measurement.
+  const queuePath = options.queuePlan ? resolve(cwd,'remaining.json') :
+    resolve('test-results','hardware-' + options.session + '.json')
   const state = { base:diff.base,head,intent:options.intent,files:inputs,hashes:hash,plan,related:diff.related,
     helpers:diff.helpers,evidence:cwd,sources:cost.sources,browserCases:cases.map(t => t.id) }
   const meta = { session:options.session,base:diff.base,head,source:portableSource(hash.inputs),tier:plan.tier,
@@ -218,9 +211,9 @@ async function execute(plan, options, diff) {
     cost.failuresByGroup = Object.fromEntries([...new Set(rows.filter(t => t.result === 'FAIL').map(t => t.failure ?? 'previous'))]
       .map(g => [g,rows.filter(t => t.result === 'FAIL' && (t.failure ?? 'previous') === g).length]))
     store(reportPath,{ machine,allocation,checks:cost.checks,counts:cost.classification,cases:rows })
-    if (transferable) {
-      if (build && !discoveryError) cost.hardware = writeQueue(resolve('test-results','hardware-' + options.session + '.json'),rows,meta)
-      const data = { active, key, run:cwd, results:reportPath, hardware:cost.hardware, completed,
+    if (resumable) {
+      if (build && !discoveryError) cost.hardware = writeQueue(queuePath,rows,meta)
+      const data = { active, key, queue:!!options.queuePlan, run:cwd, results:reportPath, hardware:cost.hardware, completed,
         state:{...state,dist:expectedDist,partial:!completed} }
       store(progress,{ ...data,checksum:digest([],data) })
     }
@@ -253,7 +246,11 @@ async function execute(plan, options, diff) {
         for (const path of pending) cache.passed([path],unitKey(path))
       } else cost.checks.vitest = 'CACHED_PASS'
     }
-    if (build) {
+    if (build && options.hardwareOnly && !capable && !canMeasure && !discoveryError) {
+      // No eligible project. Preserve the queue and return incomplete, not
+      // a build failure or an empty success.
+      if (benchmark) cost.checks.measurement = 'DEFERRED_HARDWARE'
+    } else if (build) {
       let dist = distHash()
       if (cache.pending(['build'],hash.build + dist).length) {
         await step('build',hash.build,async () => {
@@ -264,7 +261,7 @@ async function execute(plan, options, diff) {
         cache.passed(['build'],hash.build + dist)
       } else cost.checks.build = 'CACHED_PASS'
       expectedDist = dist
-      runKey = browserHash(hash,dist,count,machine)
+      runKey = digest([],[hash.shared,dist])
       perf = perfContext(plan.performance,options,diff,hash.build,dist)
       if (discoveryError) throw discoveryError
       if (cases.length) {
@@ -272,10 +269,10 @@ async function execute(plan, options, diff) {
         await browserRuns(options,selected,Number(count),cache,perf,checkpoint)
       }
       if (benchmark) {
-        if (!machine.hardware) cost.checks.measurement = 'DEFERRED_HARDWARE'
+        if (!canMeasure) cost.checks.measurement = 'DEFERRED_HARDWARE'
         else if (cost.incomplete || selected.rows.some(t => noPass(t.result))) cost.checks.measurement = 'UNVERIFIED'
         else {
-          await step('measurement',digest([], [runKey,plan.performance,diff.base,options.conditions,options.baseline]),() =>
+          await step('measurement',digest([], [runKey,machine.browsers.chromium,plan.performance,diff.base,options.conditions,options.baseline]),() =>
             measure(plan.performance,options,diff,hash.build,dist,cwd,perf))
           if (cost.reviewOpen) cost.checks.measurement = 'UNVERIFIED'
           else if (perf?.current && !cost.samples) cost.checks.measurement = 'CACHED_PASS'
@@ -284,7 +281,7 @@ async function execute(plan, options, diff) {
       }
     }
     completed = !cost.incomplete && !options.diagnostic && !selected.rows.some(t => noPass(t.result) ||
-      (!options.local && t.requireHardware)) && (!benchmark || machine.hardware)
+      (!options.local && t.requireHardware)) && (!benchmark || canMeasure)
   } finally {
     changed = !stable()
     if (changed) {
@@ -304,7 +301,7 @@ async function execute(plan, options, diff) {
     return
   }
   perf?.publish?.()
-  if (transferable) return { ...state,dist:expectedDist,browserHash:runKey,reviewOpen:cost.reviewOpen,routes:cost.routes }
+  if (resumable && !options.queuePlan) return { ...state,dist:expectedDist,browserHash:digest([],[runKey,machine.browsers,count]),reviewOpen:cost.reviewOpen,routes:cost.routes }
 }
 
 async function main(started) {
@@ -312,7 +309,7 @@ async function main(started) {
   const flag = { type: 'boolean' }
   const { values, tokens } = parseArgs({ tokens:true, options: {
     review:flag, environment:string, renderer:string, diagnostic:flag, resume:flag, hardwareOnly:flag,
-    queue:{type:'string',multiple:true}, mode:string, session:string, reason:string, name:string, suite:{ type:'string', multiple:true },
+    project:{type:'string',multiple:true}, queue:{type:'string',multiple:true}, mode:string, session:string, reason:string, name:string, suite:{ type:'string', multiple:true },
     baseline: flag, perf: string, route: string, conditions: string,
     fresh: flag, plan: flag, list: flag, base: string, tier: string, task: string, workers: string,
     scope: { type: 'string', multiple: true },
@@ -360,6 +357,7 @@ async function main(started) {
     if (existsSync(path)) {
       const {checksum,...last} = json(path)
       if (digest([],last) !== checksum || last.active) throw Error('Interrupted or damaged checkpoint. Inspect before resuming.')
+      if (last.queue) throw Error('Queue checkpoints require test:hardware with the original --queue, not delta.')
       if (!last.completed) previous = last.state
     }
     previous ??= previousSnapshot(history(values.session))
@@ -371,7 +369,7 @@ async function main(started) {
   const diff = changes(values.base)
   if (values.queuePlan?.measurement && values.base !== diff.base) throw Error('Hardware baseline is not an ancestor')
   values.session ??= diff.base.slice(0,12)
-  values.intent = Object.fromEntries(['scope','task','tier','perf','route','conditions','workers']
+  values.intent = Object.fromEntries(['scope','task','tier','perf','route','conditions','workers','hardwareOnly']
     .filter(k => values[k] !== undefined).map(k => [k,values[k]]))
   if (previous) {
     if (previous.base !== diff.base) throw Error('Base changed. Plan a new final validation.')
@@ -400,7 +398,7 @@ async function main(started) {
     reason:values.reason, fresh:!!(values.fresh || process.env.CI || plan.tier === 'T3'),
     run:mkdtempSync(resolve('test-results/run-')), started, status:'failed', sources:{}, routes:[],
     measurements:0, samples:0, samplesReused:0, browserExecuted:0, delta:values.delta?.changed,
-    selection:values.local ? {suite:values.suite,name:values.name} : values.intent }
+    selection:values.local ? {suite:values.suite,name:values.name,projects:plan.projects} : values.intent }
   if (values.list) return execute(plan,values,diff)
   let snapshot
   try {
