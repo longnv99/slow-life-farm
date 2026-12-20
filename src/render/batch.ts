@@ -11,6 +11,7 @@ import {
   DoubleSide,
   Group,
   InstancedMesh,
+  InstancedBufferAttribute,
   MeshStandardMaterial,
   Object3D,
   RepeatWrapping,
@@ -177,8 +178,8 @@ export class Batch {
       depthWrite: false,
       side: DoubleSide,
     })
-    // Only the main world's exposed pier planks and upper greenhouse panes.
-    // Reuse the ground's wetness uniform. Interior timber and movable doors stay dry.
+    // Classify stationary pieces once, before upload. Moving doors have
+    // local transforms and no weather uniform.
     // Share the precompiled timber program with extensions outside the initial view.
     // Otherwise the first turn blocks on separate screen and reflection programs.
     timber.onBeforeCompile = shader => {
@@ -187,7 +188,7 @@ export class Batch {
       shader.uniforms.openingsLight = light?.openingsLight ?? { value: [0,0,0] }
       shader.uniforms.contactMap = { value: contact?.map ?? null }
       shader.uniforms.walker = contact?.feet ?? { value: [0,0,0,0] }
-      shader.vertexShader = 'varying vec3 timber; varying float exposed;\n' + shader.vertexShader.replace(
+      shader.vertexShader = 'attribute float exposure; varying vec3 timber; varying float exposed;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', `#include <begin_vertex>
         timber = (instanceMatrix*vec4(position,1.)).xyz;
         vec3 span = vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
@@ -196,12 +197,13 @@ export class Batch {
         vec2 cut = abs(normal.x) > .99 ? local.yz : vec2(local.x,local.y+local.z);
         if (uv.x > 1.5) cut = vec2(local.y,(uv.x-2.)*span.x*3.14);
         vMapUv = cut*vec2(.42,.84) + fract(float(gl_InstanceID)*vec2(.317,.583));
-        exposed = step(instanceMatrix[3].z, -10.5) * step(abs(instanceMatrix[3].x),1.5);`)
+        exposed = exposure;`)
       shader.fragmentShader = 'uniform vec4 room; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
         shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           roughnessFactor += (.63 - sampledDiffuseColor.g)*.19;
-          roughnessFactor -= damp * exposed * .34;
-          diffuseColor.rgb *= 1.-damp * exposed * .22;
+          float film = damp*exposed*(.73+.27*(1.-sampledDiffuseColor.g));
+          roughnessFactor = max(.37,roughnessFactor-film*.35);
+          diffuseColor.rgb *= 1.-film*vec3(.32,.34,.31);
           // The plank floor hides the terrain. Reuse its baked green channel
           // under furniture and jambs without another decal or render pass.
           if (walker.z > .5 && abs(timber.y) < .038) {
@@ -240,9 +242,10 @@ export class Batch {
     // Grazing angles catch the sky while plants remain visible straight through the pane.
     glass.onBeforeCompile = (shader) => {
       shader.uniforms.damp = wetness ?? { value:0 }
-      shader.vertexShader = 'varying vec3 pane; varying float roofFace;\n' + shader.vertexShader.replace(
-        '#include <begin_vertex>', '#include <begin_vertex>\npane = (instanceMatrix*vec4(position,1.)).xyz; roofFace = abs(normal.y)*step(.1,abs(instanceMatrix[0].y));')
-      shader.fragmentShader = 'varying vec3 pane; varying float roofFace; uniform float damp;\n' + shader.fragmentShader.replace(
+      shader.uniforms.lightState = light?.uniforms.skyState ?? { value:[1,0,0,0] }
+      shader.vertexShader = 'varying vec3 pane; varying vec3 paneNormal;\n' + shader.vertexShader.replace(
+        '#include <begin_vertex>', '#include <begin_vertex>\npane = (instanceMatrix*vec4(position,1.)).xyz; paneNormal = normalize(mat3(instanceMatrix)*normal);')
+      shader.fragmentShader = 'uniform vec4 lightState; varying vec3 pane; varying vec3 paneNormal; uniform float damp;\n' + shader.fragmentShader.replace(
         '#include <opaque_fragment>',
         `
         float edge = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0);
@@ -251,21 +254,41 @@ export class Batch {
         float skyBand = smoothstep(.05,.52,normal.y) * (.45 + .55*edge);
         outgoingLight += vec3(.036,.077,.085)*skyBand;
         diffuseColor.a += edge*.31 + skyBand*.038;
-        if (damp > .001 && roofFace > .9) {
-          vec2 grid = pane.xz * 17.;
-          vec2 cell = floor(grid);
-          vec2 seed = fract(vec2(dot(cell,vec2(.381,.547)),dot(cell,vec2(.713,.427))));
-          vec2 p = fract(grid)-.25-.5*seed;
-          float bead = (1.-smoothstep(.04,.15,length(p))) * seed.x * step(.5,seed.y);
-          float fade = 1.-smoothstep(3.,9.,length(vViewPosition));
-          diffuseColor.a += damp*bead*fade*.42;
-          outgoingLight += vec3(.4,.55,.6)*damp*bead*fade;
+        // Only the outside skin of each pane. World coordinates keep the
+        // menisci attached as the camera passes through the doorway.
+        bool roof = paneNormal.y > .8;
+        vec2 grid = (roof ? pane.xz : vec2(pane.x+pane.z,pane.y*.81))*12.;
+        float aa = min(.14,length(fwidth(grid))*.39);
+        if (damp > .001 && (roof || dot(paneNormal.xz,pane.xz-14.) > 3.8)) {
+          vec3 h = fract(floor(grid).xyx*vec3(.1031,.103,.0973));
+          h += dot(h,h.yzx+33.33);
+          vec2 seed = fract((h.xx+h.yz)*h.zy);
+          vec2 p = fract(grid)-.2-.6*fract(h.xz*17.);
+          float radius = (.047+.115*seed.x)*damp;
+          float d = length(p);
+          float bead = 1.-smoothstep(radius-aa,radius+aa,d);
+          float fade = (1.-smoothstep(5.,13.,length(vViewPosition)))*
+            smoothstep(.41,.7,seed.y)*damp;
+          float glint = 1.-smoothstep(.0,.083+aa,length(p+vec2(.038,.055)));
+          diffuseColor.a += fade*bead*.59;
+          outgoingLight = mix(outgoingLight,vec3(.056,.107,.14)+glint*(.18+.59*lightState.x),fade*bead);
         }
         #include <opaque_fragment>
       `,
       )
     }
     const earth = this.maps.soil
+    const soil = new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: 0.012 })
+    const stone = new MeshStandardMaterial({ roughness:.87 })
+    for (const mat of [soil,stone]) mat.onBeforeCompile = shader => {
+      shader.uniforms.film = wetness ?? {value:0}
+      shader.vertexShader = 'attribute float exposure; varying float exposed;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>','#include <begin_vertex>\nexposed = exposure;')
+      shader.fragmentShader = 'varying float exposed; uniform float film;\n'+shader.fragmentShader.replace(
+        '#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+        diffuseColor.rgb *= 1.-.32*film*exposed;
+        roughnessFactor -= .38*film*exposed;`)
+    }
     const post = new CylinderGeometry(0.46, 0.5, 1, 9)
     const uv = post.getAttribute('uv')
     for (let i=0; i<uv.count; i++) uv.setX(i,uv.getX(i)+2)
@@ -274,12 +297,12 @@ export class Batch {
         new CylinderGeometry(0.5, 0.5, 1, 56),
         new MeshStandardMaterial({ roughness: 0.18, metalness: 0.06 }),
       ],
-      soil: [new BoxGeometry(), new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: 0.012 })],
+      soil: [new BoxGeometry(), soil],
       plank: [timberSection(), timber],
       box: [new BoxGeometry(), matte],
       log: [post, timber],
       pot: [new CylinderGeometry(0.5, 0.35, 1, 12), matte],
-      rock: [new DodecahedronGeometry(0.56), matte],
+      rock: [new DodecahedronGeometry(0.56), stone],
       bush: [this.buckets.has('bush') ? hydrangeaGeometry(false) : new BufferGeometry(), matte],
       pane: [new BoxGeometry(), glass],
       bloom: [this.buckets.has('bloom') ? daisyGeometry() : new BufferGeometry(), matte],
@@ -288,6 +311,14 @@ export class Batch {
     const add = (shape: Shape, items: Instance[]) => {
       const [geo, mat] = geometry[shape]
       const mesh = new InstancedMesh(geo, mat, items.length)
+      if (mat===timber || mat===soil || mat===stone) {
+        const mask = new Uint8Array(items.length)
+        for (let i=0; i<items.length; i++) {
+          const m = items[i]!.matrix.elements
+          if (wetness && !contact?.shelter.height(m[12],m[14])) mask[i] = 255
+        }
+        geo.setAttribute('exposure',new InstancedBufferAttribute(mask,1,true))
+      }
       mesh.name = shape
       for (const [i, item] of items.entries()) {
         mesh.setMatrixAt(i, item.matrix)

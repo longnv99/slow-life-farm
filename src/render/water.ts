@@ -48,7 +48,7 @@ export function waterShader(level: Graphics['level']) {
   uniform sampler2D reflection;
   uniform vec2 wind, twilight, celestial;
   uniform vec4 ripple, wake, trail;
-  uniform float time;
+  uniform float time, ringGain;
 
   // Two crossing trains of short wind waves, with an independent capillary
   // layer close to the viewer. Advect by integrated wind to avoid phase jumps.
@@ -96,13 +96,19 @@ export function waterShader(level: Graphics['level']) {
 
   float rainRing(vec2 p, float rain, float pixel) {
     float seed = hash(floor(p));
-    float clock = time*1.12+seed*23.;
+    float clock = time*(.87+.67*seed)+seed*23.;
     float age = fract(clock);
     float pick = hash(floor(p)+floor(clock)*13.);
-    vec2 centre = vec2(fract(pick*43.),seed)*.38+.31;
-    float d = length(fract(p)-centre)-.296*age;
+    vec2 centre = fract(vec2(pick*43.,pick*17.+seed))*.44+.28;
+    vec2 local = fract(p)-centre;
+    float r = length(local);
+    float d = r-.27*age*(1.36-.36*age);
     float width = .017+pixel;
-    return (1.-smoothstep(.0,width,abs(d))-.52*(1.-smoothstep(.0,width,abs(d+.04))))*
+    float rim = 1.-smoothstep(.0,width,abs(d));
+    float wake = 1.-smoothstep(.0,width,abs(d+.047));
+    float echo = 1.-smoothstep(.0,width,abs(d+.098));
+    return (rim-.61*wake+.37*echo*smoothstep(.21,.56,age))*
+      (1.-smoothstep(.22,.28,r))*
       (1.-age)*(1.-smoothstep(rain,rain+.13,pick));
   }
 
@@ -123,9 +129,9 @@ export function waterShader(level: Graphics['level']) {
       #ifdef HIGH_WATER
         beads += .64*rainRing(lake*2.62+15.6,rain,footprint);
       #endif
-      beads *= nearDetail * smoothstep(0.,.16,rain);
+      beads *= ringGain * nearDetail * smoothstep(0.,.16,rain);
       slope.y += .13*beads;
-      foam += .115*beads;
+      foam += (.065+.088*day)*beads;
     }
 
     // Two pairs of wet pilings. The third row is on land.

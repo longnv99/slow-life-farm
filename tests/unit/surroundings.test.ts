@@ -1,7 +1,8 @@
+import { disposeScene } from '../../src/render/graphics'
 import { resolve } from '../../src/core/environment'
 import { Atmosphere } from '../../src/world/atmosphere'
 import { expanded } from '../fullFarm'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { homePose, move } from '../../src/core/preview'
 import { createFarm } from '../../src/farm/farm'
 import { groundAt, pond } from '../../src/world/ground'
@@ -186,4 +187,86 @@ it('08C W06 clips wind-blown segments across every enabled eave on both budgets'
     }
   }
   expect(farm).toEqual(before)
+})
+
+describe('VA-08', () => {
+  it.each(['low','medium','high'] as const)('W06/W07 fixed pools through ten showers and disposal on %s', level => {
+    const air = new Surroundings(level==='low')
+    const view = traces(air,level)
+    const line = view.group.getObjectByName('shower') as LineSegments
+    const motes = view.group.getObjectByName('litter and insects') as InstancedMesh
+    const storage = line.geometry.getAttribute('strength')
+    const matrix = motes.instanceMatrix
+    const farm = expanded(), before = structuredClone(farm)
+    const wet = resolve({minute:840,seed:808,rain:true,direction:270,windMps:7},840)
+    const dry = resolve({minute:600,seed:808,rain:false},600)
+    const p = {...homePose(),x:-4,z:-6}
+    const advance = (sample:typeof wet,dt:number) => {
+      air.tick(p,dt,farm.unlocks,sample)
+      view.update(p,false)
+      expect(motes.count).toBeLessThanOrEqual(matrix.count)
+      expect(line.geometry.drawRange.count).toBeLessThanOrEqual(2*air.budget.rain)
+    }
+    advance(dry,1)
+    for (let cycle=0;cycle<10;cycle++) {
+      advance(wet,7)
+      const drizzle = line.geometry.drawRange.count
+      expect(drizzle).toBeGreaterThan(0)
+      expect(air.wetness).toBeGreaterThan(0)
+      advance(wet,11)
+      expect(air.wetness).toBe(1)
+      expect(line.geometry.drawRange.count).toBeGreaterThan(drizzle)
+      view.update(p,true)
+      expect(motes.visible).toBe(false)
+      for (let i=0;i<line.geometry.drawRange.count;i++) expect(storage.getX(i)).toBeLessThan(.24)
+      advance(dry,14)
+      expect(air.wetness).toBeGreaterThan(0)
+      expect(line.geometry.drawRange.count).toBe(0)
+      advance(dry,12)
+      expect(air.wetness).toBe(0)
+      expect(motes.count).toBeGreaterThan(0)
+      expect(motes.instanceMatrix).toBe(matrix)
+      expect(line.geometry.getAttribute('strength')).toBe(storage)
+    }
+    expect(farm).toEqual(before)
+    const retired = [line.geometry,line.material,motes,motes.geometry,motes.material].map(resource => {
+      if (Array.isArray(resource)) throw Error('unexpected multi material')
+      return vi.spyOn(resource,'dispose')
+    })
+    disposeScene(view.group)
+    for (const spy of retired) expect(spy).toHaveBeenCalledTimes(1)
+  })
+
+  it('W06 follows a moving observer across each eave, including oblique spray', () => {
+    const air = new Surroundings(false)
+    const view = traces(air)
+    const line = view.group.getObjectByName('shower') as LineSegments
+    const pos = line.geometry.getAttribute('position')
+    const alpha = line.geometry.getAttribute('strength')
+    const {unlocks} = expanded()
+    const p = homePose()
+    let impacts = 0
+    for (const direction of [45,135,225,315]) {
+      const sample = resolve({minute:1260,seed:808,direction,rain:true,windMps:20},1260)
+      air.tick(p,14,unlocks,sample)
+      for (const roof of air.shelter.zones) {
+        for (let j=-12;j<=12;j++) {
+          p.x = roof.x + (direction<180 ? 1 : -1)*(roof.halfX+j*.09)
+          p.z = roof.z + (direction%180<90 ? 1 : -1)*roof.halfZ
+          air.tick(p,.033,unlocks,sample)
+          view.update(p,false)
+          for (let i=0;i<line.geometry.drawRange.count;i+=2) {
+            if (alpha.getX(i)>alpha.getX(i+1)) impacts++
+            for (let k=0;k<=8;k++) {
+              const x = pos.getX(i)+(pos.getX(i+1)-pos.getX(i))*k/8
+              const y = pos.getY(i)+(pos.getY(i+1)-pos.getY(i))*k/8
+              const z = pos.getZ(i)+(pos.getZ(i+1)-pos.getZ(i))*k/8
+              if (y+.00001<air.shelter.height(x,z)) throw Error(roof.id)
+            }
+          }
+        }
+      }
+    }
+    expect(impacts).toBeGreaterThan(0)
+  })
 })

@@ -66,7 +66,7 @@ function build(profile: Graphics) {
   const field = terrain(air, profile.terrain, pending, roots)
   const light = lighting()
   const world = b.finish(field.moisture, field.contact, light)
-  const foliage = breeze(world, low), effects = traces(air)
+  const foliage = breeze(world, low), effects = traces(air,profile.level)
   const shore = createShore(maps.pine, light.highland, low)
   if (low) {
     for (const mesh of world.children) {
@@ -151,6 +151,7 @@ function View(props: Props & { profile: Graphics }) {
       worldToMirror: { value: reflection.worldToMirror },
       reflection: { value: reflection.target.texture },
       time: { value: 0 },
+      ringGain: { value: 1 },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },
@@ -277,6 +278,7 @@ function View(props: Props & { profile: Graphics }) {
       warned.current = true
     }
     effects.update(pose.current,steady)
+    uniforms.ringGain.value = steady ? .42 : 1
     field.update(pose.current)
     const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     session.fixtures.view(eye, steady)

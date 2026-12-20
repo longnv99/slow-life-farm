@@ -53,7 +53,7 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
   const material = new MeshStandardMaterial({ map, bumpMap: detail, bumpScale: 0.018 })
   const roofs = air.shelter.zones.map(r => new Vector4(r.x,r.z,r.halfX,r.halfZ))
   const moisture = { value: 0 }
-  const contact = { map, feet: { value: new Vector4() } }
+  const contact = { shelter:air.shelter, map, feet: { value: new Vector4() } }
   function update(pose: Pose) {
     contact.feet.value.set(pose.x, pose.z, 1, 1-Math.min(1,Math.max(0,pose.lift-pose.surface.height)*2))
     moisture.value = air.wetness
@@ -145,8 +145,13 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
       diffuseColor.rgb = mix(surface,vec3(.044,.088,.093)*(.61+variation),hills);
       float waterline = 1.-smoothstep(-.39,.09,relief.w+.19*relief.x+.21*(variation-.5));
       wet = max(wet,waterline);
-      diffuseColor.rgb *= 1.-wet*(.45+.22*(.5-variation));
-      roughnessFactor -= .47*wet + .055*soil+.105*(rock+slab)+.19*grit;
+      // Pores and joints hold water longer than the crowns of the stones.
+      float hard = max(rock,slab);
+      float film = wet*(.73+.27*smoothstep(.21,.69,1.-variation-.36*grit));
+      float stain = mix(.29+.24*soil,.37,hard)*film;
+      diffuseColor.rgb *= 1.-stain*vec3(1.03,1.,.94);
+      roughnessFactor -= .055*soil+.105*(rock+slab)+.19*grit;
+      roughnessFactor = max(.36,roughnessFactor-film*(.24+.13*soil+.15*hard));
       float reliefHeight = .24*heightNoise+.15*variation+.08*slab+
         (1.-rock)*(.35*gravel*grit+.14*fibre*(1.-soil));
     `)
