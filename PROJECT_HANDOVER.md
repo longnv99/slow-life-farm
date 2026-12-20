@@ -1,6 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### D123 · 09.8B Refinement · PARTIAL
+
+**Development Acceptance** · [PR #13](https://github.com/longnv99/slow-life-farm/pull/13) từ `72a8f0b`, runtime `663f273`. [Ảnh trước và sau](docs/evidence/09.8B/refinement/review.html) · [Hồ sơ](docs/evidence/09.8B/refinement/README.md). Sửa mưa xiên xuyên bậc, đường đá và khe đồng bộ tiếng chân, chi tiết kiến trúc và ánh hắt. Giữ D120. Từ gối còn hẹp. Chờ chủ dự án duyệt, dừng trước C.
+
+**Release Acceptance** · [D123](docs/DECISIONS.md#d123) giữ nguyên [D122](docs/DECISIONS.md#d122). D108 T2 Extended, 81 kiểm thử công cụ, typecheck, lint và build đạt. 516 ca unit mới đạt và 13 ca tái dùng. Chromium có 11 PASS, 0 CACHED_PASS, 11 FAIL, 33 BLOCKED_ENVIRONMENT, 38 DEFERRED_HARDWARE, 0 UNVERIFIED. 11/11 lỗi trùng ID và dòng lỗi đầu với bản B gốc. Giữ FAIL và 83 ID cần máy thật, chưa đủ điều kiện phát hành. Tách [queue mới](docs/evidence/09.8B/refinement/hardware.json) ở 11. Giữ các mục dưới làm lịch sử.
+
 ### D121–122 · Ngoại thất 09.8B · PARTIAL
 
 [PR #12](https://github.com/longnv99/slow-life-farm/pull/12) vào main tại `c17eec9`. Chủ dự án duyệt mỹ thuật Refinement và giao riêng B theo [D121](docs/DECISIONS.md#d121). Giữ VA-08A PARTIAL và hai queue theo D120. Nhánh `phase/09.8b-exterior-overhaul`, runtime `ba6ddd1`, test `6076f51`.
