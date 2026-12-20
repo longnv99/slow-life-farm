@@ -1,6 +1,14 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### D121–122 · Ngoại thất 09.8B · PARTIAL
+
+[PR #12](https://github.com/longnv99/slow-life-farm/pull/12) vào main tại `c17eec9`. Chủ dự án duyệt mỹ thuật Refinement và giao riêng B theo [D121](docs/DECISIONS.md#d121). Giữ VA-08A PARTIAL và hai queue theo D120. Nhánh `phase/09.8b-exterior-overhaul`, runtime `ba6ddd1`, test `6076f51`.
+
+**Development Acceptance** · [Hình đối chiếu và clip](docs/evidence/09.8B/review.html) · [Neo, hành trình, kiểm thử, chi phí](docs/evidence/09.8B/README.md). Giữ vỏ, cửa, bến và vị trí H06 của D120. Đã sửa khe sáng H01, thêm bậc có mặt đỡ, đèn và khói theo trạng thái nhà. Bến 210 → 208 draw, buffer tăng 29.740 byte. Chờ duyệt ngoại thất, dừng trước 09.8C. Không đổi save v6 hay Telegram.
+
+**Release Acceptance** · Chưa đạt. T2 Extended 526/526 unit, Chromium 10 PASS, 1 CACHED_PASS, 11 FAIL, 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE, 0 UNVERIFIED. [VA08B-01–03](docs/KNOWN_ISSUES.md#va08b) còn mở. [D122](docs/DECISIONS.md#d122) giao [96 ID và P2 porch](docs/evidence/09.8B/hardware.json) cho máy thật ở 11, tách riêng các queue cũ. Các mục dưới là lịch sử.
+
 ### D120 · 20/12/2026 · Tinh chỉnh 09.8A, VA-08A PARTIAL
 
 [PR #12](https://github.com/longnv99/slow-life-farm/pull/12) · `phase/09.8a-interior-overhaul`, `7c11db4` → `9de7c60` cho mã chạy và test. [Ảnh trước/sau và clip](docs/evidence/09.8A/refinement/review.html) · [Mặt bằng hiện hành](docs/evidence/09.8A/refinement/LAYOUT.md) · [Chi phí](docs/evidence/09.8A/refinement/README.md).

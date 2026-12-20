@@ -14,6 +14,8 @@
 | Góc ngủ | Tâm đệm (2.62, 8.64), 1.68 × 2.18. [Hình](../src/render/bedroom.ts) tách chăn. `bedside` định nghĩa gối, mép chăn, mắt nằm/ngồi, chân và hai điểm đứng. H06 kiểm chỗ trống ngay trước khi dậy. Không tự gọi luồng này khi tải. |
 | Ánh và âm | [Batch](../src/render/batch.ts) nhận tọa độ kính, cửa, lò và hướng nắng. [Âm](../src/audio/soundscape.ts) theo độ mở và khoảng cách đến ngưỡng mới. Không đổi quy tắc thời tiết, vùng che hoặc tốc độ mô phỏng. |
 
+[Ngoại thất D121](evidence/09.8B/README.md) giữ bảng trên. [Ground](../src/world/ground.ts) chia sẻ landing, treads và flags với hiên và shader nền. Từ Z −2,92 lên hai bậc 0,075 m rồi dốc về cao độ cũ tại Z −1,06. Đèn treo dùng envelope H04. H08 cấp độ ấm khi bật cho [ambient](../src/render/ambient.ts), hạt từ chimney.outlet theo windX/Z và dừng khi tắt lò.
+
 ### Mở phiên và phân quyền nhập
 
 1. [App](../src/ui/App.tsx) gọi [FarmSession.load](../src/farm/session.ts) song song tải [Lake](../src/render/Lake.tsx). `useFirstFrame` báo đã vẽ màn hình sau rAF, chưa bảo đảm `status === 'ready'`. `stopped` chưa bao hết `error`. Giữ đường lỗi, chỉ vào khi có yêu cầu chơi hợp lệ, môi trường sẵn sàng, main frame và context tốt. [10.2](../phases/10.2-shell.md) cấp yêu cầu từ menu, thay lối tự vào của C.

@@ -1,12 +1,20 @@
 # Known issues
 
+<a id="va08b"></a>
+
+## 09.8B · VA-08B PARTIAL
+
+- **VA08B-01 · OPEN** · [Ngoại thất](evidence/09.8B/review.html) chờ chủ dự án duyệt. Hướng từ ghế thoáng hơn, từ gối còn bị bờ che. Kiểm góc xiên qua kính, mép mái, bước ngang bậc, giỏ hoa, âm và vệt ướt theo tâm ván trên máy đích.
+- **VA08B-02 · OPEN** · [11 FAIL](evidence/09.8B/failures.json) đều có tại D120, hai walk timeout và chín click timeout. Giữ [từng ID](evidence/09.8B/results.json), 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE. Ưu tiên SAVE, PB-02 và P08. Lỗi chức năng đã xác nhận phải sửa ngay ở phạm vi phát sinh.
+- **VA08B-03 · OPEN** · Tăng 29.740 byte buffer và 47.964 tam giác ở hiên. Kiểm [P2 porch và thiết bị](evidence/09.8B/README.md) theo [D122](DECISIONS.md#d122), không dùng FPS Cloud.
+
 <a id="va08a"></a>
 
 ## 09.8A · 20/12/2026 · VA-08A PARTIAL
 
 | ID · OPEN | Quan sát | Người kiểm và điều kiện xét lại |
 |---|---|---|
-| VA08A-01 | [Bản tinh chỉnh](evidence/09.8A/refinement/review.html) đang chờ duyệt. Đố và xà bớt che bến, hoa và bờ vẫn che một phần mặt nước. Khoảng dư sau sofa 39,5 cm và cạnh kệ 31 cm sau khi trừ đường kính người. | Chủ dự án duyệt hình. Kiểm điều hướng nhanh, lối và vật cản khi xoay, FOV biên, từng ghế, lửa và vải trên máy thật. |
+| VA08A-01 | [Bản tinh chỉnh](evidence/09.8A/refinement/review.html) đã được duyệt mỹ thuật theo [D121](DECISIONS.md#d121). Đố và xà bớt che bến, hoa và bờ vẫn che một phần mặt nước. Khoảng dư sau sofa 39,5 cm và cạnh kệ 31 cm sau khi trừ đường kính người. | Giữ phần thiết bị. Kiểm điều hướng nhanh, lối và vật cản khi xoay, FOV biên, từng ghế, lửa và vải trên máy thật. |
 | VA08A-02 | [D119](evidence/09.8A/TESTS.md) có 11 FAIL và hai FAIL review PB-03. [D120](evidence/09.8A/refinement/TESTS.md) có 11 PASS, 11 FAIL, 34 BLOCKED_ENVIRONMENT, 38 DEFERRED_HARDWARE, 0 UNVERIFIED, 0 CACHED_PASS. Các ID timeout chưa đủ căn cứ kết luận nguyên nhân. | Giữ FAIL và nghĩa vụ từng ID. Theo [D120](DECISIONS.md#d120), QA đối chứng trên [máy thật ở 11](../phases/11-qa.md#va08a). Ưu tiên SAVE, PB, FISH. Không hoãn lỗi chức năng đã xác nhận. Ngừng luồng liên quan khi có mất dữ liệu hoặc nhân thưởng. |
 | VA08A-03 | [Phòng Medium](evidence/09.8A/refinement/README.md) còn cao hơn trước A 2,14 MB buffer, số tam giác tăng nhẹ so với D119. Không có P2 trên GPU thật. | Kiểm Iris Xe, Low, Medium, High, đỉnh pass, heap, VRAM, rời nhà, chuyển preset và hủy cảnh. Giữ ngưỡng cũ và tách từng baseline. |
 

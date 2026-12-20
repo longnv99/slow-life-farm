@@ -39,8 +39,8 @@
 | [09.7 · Lighting & Atmosphere](../phases/09.7-lighting.md) | PARTIAL | [D113](#d113) · [So ba cặp ảnh](evidence/09.7/review.html) · [VA-07 và ENV-06](evidence/09.7/TESTS.md) |
 | [09.7A · Cinematic Lighting & Atmosphere Polish](../phases/09.7-lighting.md) | PARTIAL | [D114](#d114) · [So ảnh](evidence/09.7A/review.html) · [VA-07, ENV-06](evidence/09.7A/TESTS.md) · [Chi phí và heap](evidence/09.7A/README.md) |
 | [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D117 · Đã duyệt mỹ thuật](#d117) · [Kiểm phần cứng ở 11](../phases/11-qa.md#va08) · [D116](#d116) · [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
-| [09.8A · Interior Overhaul](../phases/09.8A-interior.md) | PARTIAL | 20/12/2026 · [Tinh chỉnh](evidence/09.8A/refinement/README.md), [ảnh và clip](evidence/09.8A/refinement/review.html), [D120](DECISIONS.md#d120). Chờ duyệt hình, kiểm phần cứng ở 11. |
-| [09.8B · Exterior Overhaul](../phases/09.8B-exterior.md) | NOT STARTED | VA-08B · Sau 09.8A. |
+| [09.8A · Interior Overhaul](../phases/09.8A-interior.md) | PARTIAL | 20/12/2026 · [Tinh chỉnh](evidence/09.8A/refinement/README.md), [ảnh và clip](evidence/09.8A/refinement/review.html), [D120](DECISIONS.md#d120). Đã duyệt hình sau PR #12, giữ kiểm phần cứng ở 11. |
+| [09.8B · Exterior Overhaul](../phases/09.8B-exterior.md) | PARTIAL | VA-08B · [Ảnh và clip](evidence/09.8B/review.html), [chi phí và kiểm thử](evidence/09.8B/README.md). Chờ duyệt hình, phần cứng theo [D122](DECISIONS.md#d122). |
 | [09.8C · Wake-up & Rest Experience](../phases/09.8C-wake.md) | NOT STARTED | VA-08C · Sau 09.8B. |
 | [09.9 · Visual Consistency & Quality Review](../phases/09.9-review.md) | NOT STARTED | VA-09 · Sau 09.8C, trước gate 09. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 gồm cả 10.1A chưa triển khai. |
@@ -52,6 +52,11 @@
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
 <a id="d120"></a>
+
+## D121–122 · 20/12/2026 · VA-08B PARTIAL
+
+- [D121](DECISIONS.md#d121) · Chủ dự án duyệt mỹ thuật Refinement sau PR #12 tại `c17eec9`, giao riêng 09.8B. [Bản dựng](evidence/09.8B/review.html) tại `ba6ddd1`, test tại `6076f51`. Chờ duyệt ngoại thất. VA-08 và VA-08A vẫn PARTIAL.
+- [T2 Extended](evidence/09.8B/README.md) · 526/526 unit, Chromium 10 PASS, 1 CACHED_PASS, 11 FAIL, 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE, 0 UNVERIFIED. [D122](DECISIONS.md#d122) chuyển kiểm máy thật và P2 porch tới 11, giữ nguyên [vấn đề](KNOWN_ISSUES.md#va08b). Dừng trước C. Các mục dưới là lịch sử.
 
 ## D120 · 20/12/2026 · VA-08A Refinement PARTIAL
 

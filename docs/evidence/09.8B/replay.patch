@@ -1,0 +1,126 @@
+--- refinement/replay.mjs
++++ porch/replay.mjs
+@@ -45,0 +46,4 @@
++  if(variant==='wet')v=views.V5
++  if(variant==='flue')v=views.V6
++  if(variant==='walk')v=views.V5
++  if(variant==='touch')v=views.V6
+@@ -192,12 +196,14 @@
+- if(variant==='day'){
+-   await pose(-.36,8.22,0,-.085)
+-   await shot('main')
+-   await pose(.35,5.22,.61,-.235)
+-   await shot('corner')
+-   await pose(-.85,8.19,-1.73,-.29)
+-   await shot('bed')
+-   await pose(0,-17,Math.PI,.04)
+-   await shot('dock')
+-   if(mode!=='before'){
+-     await pose(-.17,-4.2,Math.PI,.038)
+-     await shot('threshold')
++ if(['day','night','rain','high','low','sample'].includes(variant)){
++   if(['day','sample'].includes(variant)){
++     await pose(0,-17,Math.PI,.04,true,false)
++     await shot('dock')
++     await pose(-2.7,-8.5,-Math.PI+.275,.113,true,false)
++     await shot('path')
++   }
++   await pose(-.17,-4.2,Math.PI,.038,true,false)
++   await shot(variant)
++   if(variant==='night'){
++     await pose(-.17,-4.2,Math.PI,.038,false,false)
++     await shot('off')
++   }
++   if(variant==='day'){
+@@ -217,12 +223 @@
+- }else if(variant==='night'){
+-   await pose(0,4,Math.atan2(3.65,-2),Math.atan2(-.65,Math.hypot(3.65,2)),true,false)
+-   await shot('v6')
+-   if(mode!=='before'){
+-     await pose(2.12,4.02,-1.62,-.154,true,false)
+-     await shot('hearth')
+-     for(const [name,fire,mode] of [['night',true,'on'],['off',false,'off'],['auto',false,'auto']]){
+-       await pose(-.36,8.22,0,-.085,fire,false,mode)
+-       await shot(name)
+-     }
+-   }
+- }else if(variant==='low'||variant==='gold'||variant==='rain'||variant==='high'){
++ }else if(variant==='main'){
+@@ -230 +225,24 @@
+-   await shot(variant)
++   await shot('main')
++ }else if(['flue','wet'].includes(variant)){
++   for(const fire of variant==='wet'?[true]:[true,false]){
++     await pose(3.84,-8.98,Math.PI-.31,.18,fire,false)
++     const key=fire?variant:'cold'
++     await shot(key)
++     json(key+'-coverage',await page.evaluate(()=>{
++       const {scene,camera}=audit
++       const m=scene.getObjectByName('litter and insects')
++       const V=camera.position.constructor
++       const v=(x,y,z)=>new V(x,y,z).applyMatrix4(m.matrixWorld).applyMatrix4(camera.matrixWorldInverse)
++       const screen=p=>p.applyMatrix4(camera.projectionMatrix)
++       const polygon=ps=>Math.abs(ps.reduce((n,a,i)=>{const b=ps[(i+1)%ps.length];return n+a.x*b.y-b.x*a.y},0))/8
++       const pane=polygon([[-3.58,.56],[.82,.56],[.82,3.06],[-3.58,3.06]].map(([x,y])=>screen(v(x,y,2))))
++       const smoke=[]
++       for(let j=0;j<m.count;j++){
++         const a=m.instanceMatrix.array.slice(j*16,j*16+16)
++         if(a[13]<6.74)continue
++         const p=v(a[12],a[13],a[14])
++         smoke.push(polygon([[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>screen(new V(p.x+x*a[0]/2,p.y+y*a[5]/2,p.z)))))
++       }
++       return {pane,smoke}
++     }))
++   }
+@@ -248,15 +266,10 @@
+-   for(const [id,eye,n] of [
+-     ['spindle-front',[-3.36,5.105,-Math.PI/2,-.87],15],
+-     ['bed',[1.36,8.51,-1.57,-.75],15],
+-     ['hearth',[2.12,4.02,-1.62,-.154,false,false],31],
+-   ]){
+-     await pose(...eye)
+-     await expectId(id)
+-     await capture(id,3)
+-     await command('act',1)
+-     await capture(id,n)
+-     if(id!=='hearth'){
+-       await command('act',1)
+-       await capture('up',12)
+-     }
+-   }
++   await pose(2.18,0,Math.PI,-.14,true,false)
++   await expectId('door')
++   await capture('closed',4)
++   await page.keyboard.press('e')
++   await capture('opening',12)
++   await page.keyboard.down('w')
++   await capture('crossing',23)
++   await page.keyboard.up('w')
++   await capture('inside',6)
++   if(frames.at(-1).eye.z<3)throw Error('blocked')
+@@ -307,0 +321 @@
++   await walk('w',-17);await walk('s',0)
+@@ -311,13 +325 @@
+-   await walk('s',4.04);await walk('a',-3.36);await walk('s',5.36)
+-   await look(-4.25,5.36,.89);await expectId('kitchen');await record('kitchen');await look()
+-   await walk('w',4.04)
+-   for(const [id,z] of [['spindle-front',5.105],['spindle',5.84],['spindle-back',6.575]]){
+-     await walk('s',z)
+-     await look(-2.515,z,.56)
+-     await expectId(id)
+-     await act()
+-     const seat=await record('seated')
+-     if(seat.rest!==id||Math.abs(seat.eye.z-z)>.001||Math.abs(seat.eye.x+2.515)>.001)throw Error(JSON.stringify(seat))
+-     await act();await look()
+-   }
+-   await walk('w',4.04);await walk('d',.18);await walk('s',7.11)
++   await walk('s',4.04);await walk('a',.18);await walk('s',7.11)
+@@ -328,0 +331,8 @@
++   await walk('a',0);await walk('w',-17)
++   if(!coarse)await page.keyboard.press('h')
++   const reset=page.getByRole('button',{name:'Đặt lại góc nhìn'})
++   if(coarse)await reset.tap()
++   else await reset.click()
++   await step(30)
++   const home=await record('P07')
++   if(Math.hypot(home.eye.x,home.eye.z)>.001)throw Error('P07')
