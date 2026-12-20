@@ -66,7 +66,7 @@ function build(profile: Graphics) {
   const field = terrain(air, profile.terrain, pending, roots)
   const light = lighting()
   const world = b.finish(field.moisture, field.contact, light)
-  const foliage = breeze(world, low), effects = traces(air)
+  const foliage = breeze(world, low), effects = traces(air,profile.level)
   const shore = createShore(maps.pine, light.highland, low)
   if (low) {
     for (const mesh of world.children) {
@@ -75,7 +75,7 @@ function build(profile: Graphics) {
     field.mesh.layers.enable(landscapeLayer)
     shore.traverse(mesh => mesh.layers.enable(landscapeLayer))
   }
-  world.add(field.mesh, shore, effects.group)
+  world.add(field.mesh, shore)
   return { light, world, wood: maps.wood, beds: garden(maps, profile.crops, foliage.uniforms), flock, air, field, foliage, effects, pending }
 }
 
@@ -151,6 +151,7 @@ function View(props: Props & { profile: Graphics }) {
       worldToMirror: { value: reflection.worldToMirror },
       reflection: { value: reflection.target.texture },
       time: { value: 0 },
+      ringGain: { value: 1 },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },
@@ -160,9 +161,9 @@ function View(props: Props & { profile: Graphics }) {
 
   useEffect(() => () => light.sun.shadow.dispose(), [light])
   useEffect(() => () => reflection.target.dispose(), [reflection])
-  useEffect(() => () => disposeScene(world, beds.group, flock.group, rig.group,
+  useEffect(() => () => disposeScene(world, effects.group, beds.group, flock.group, rig.group,
     highlight.group, cabin.group, shelf.group, stove.group),
-  [world, beds, flock, rig, highlight, cabin, shelf, stove])
+  [world, effects, beds, flock, rig, highlight, cabin, shelf, stove])
   useEffect(() => {
     interaction.interrupt(pose.current)
     previous.current = pose.current = homePose()
@@ -277,6 +278,7 @@ function View(props: Props & { profile: Graphics }) {
       warned.current = true
     }
     effects.update(pose.current,steady)
+    uniforms.ringGain.value = steady ? .42 : 1
     field.update(pose.current)
     const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     session.fixtures.view(eye, steady)
@@ -321,6 +323,9 @@ function View(props: Props & { profile: Graphics }) {
       if (sky.current) gl.compile(sky.current, camera, scene)
       if (water.current) gl.compile(water.current, camera, scene)
       gl.compile(world, camera, scene)
+      // compile() traverses even invisible descendants. Keep screen-only
+      // effects outside world so the mirror never primes their shaders.
+      gl.compile(effects.group, camera, scene)
       gl.compile(highlight.group, camera, scene)
       // Both trays share the liquid and steam shader variants. Queue them
       // before the first pour, including the normally hidden cup contents.
@@ -399,6 +404,7 @@ function View(props: Props & { profile: Graphics }) {
       </mesh>
       <group position-y={land.level}>
         <primitive object={world} />
+        <primitive object={effects.group} />
         <primitive object={beds.group} />
         <primitive object={flock.group} />
         <primitive object={cabin.group} />

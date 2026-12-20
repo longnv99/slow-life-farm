@@ -1,6 +1,24 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### 09.8 · D117 · Đã duyệt mỹ thuật và cho phép merge
+
+Chủ dự án duyệt [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) tại `c0ffdac`. [D117](docs/DECISIONS.md#d117) thay điểm dừng của D116. [Phase 11](phases/11-qa.md#va08) tiếp nhận kiểm thử phần cứng 09.8, gồm cả hai hàng đợi và các ca kiểm tay. VA-08 vẫn PARTIAL, chưa nghiệm thu phát hành. Các mục bên dưới ghi lại trạng thái tại thời điểm từng lần kiểm.
+
+### 09.8 · D116 · Rà soát [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) · VA-08 PARTIAL
+
+[Đối chứng và bàn giao máy thật](docs/evidence/09.8/stabilization/TESTS.md) · `af5972e` trên `d039910`. Giảm cấp phát ban đầu và bỏ chuẩn bị shader VFX cho gương. Không thay đổi workflow Telegram trên main `7b08f99`. Dưới đây giữ lịch sử từng build.
+
+SAVE-01 pending, 667×375 và PA-01 keyboard hết thời hạn cùng bước trên cả 09.7A lẫn PR trước sửa. Bản sau sửa qua phần kiểm dữ liệu, biên và điều khiển khi cô lập chi phí vẽ. Khởi động vẫn chậm trên SwiftShader. D đạt 309 unit, 106 ID chuyển máy thật trong [queue riêng](docs/evidence/09.8/stabilization/hardware.json). Kiểm ba ca và khởi động trên Iris Xe trước khi xét merge. Development Acceptance giới hạn tới cập nhật PR. Art Approval 09.8 chờ chủ dự án. Release Acceptance chưa đạt. Không mở 09.8A hay bước khác.
+
+### 09.8 · D115 · VA-08 PARTIAL
+
+**Implementation** · `phase-09.8-effects` từ main `baaa426` sau [PR #7](https://github.com/longnv99/slow-life-farm/pull/7), code `7b60f43`. [Ảnh và clip](docs/evidence/09.8/review.html) · [Bảng chi phí](docs/evidence/09.8/README.md) · [Kiểm thử](docs/evidence/09.8/TESTS.md) · [Tiến độ](docs/PROGRESS.md#d115). Thay đổi renderer mưa, ướt và hạt môi trường. Giữ Shelter, đồng hồ, thời tiết, save, thưởng và tương tác. Không thêm dependency hay pass.
+
+**Development Acceptance** · [D115](docs/DECISIONS.md) theo D85 giới hạn tới tạo PR. **Art Approval** · Chủ dự án duyệt 09.7 và 09.7A, chưa duyệt 09.8. Các ghi chú chờ duyệt hai bản trước bên dưới là lịch sử. **Release Acceptance** · Chưa đạt. Giữ nguyên VA-07 PARTIAL và mọi gate, issue, FAIL, UNVERIFIED cùng nghĩa vụ phần cứng cũ. Dừng ở PR, không merge, deploy hoặc mở 09.9.
+
+**Kiểm tiếp** · D108 dalat098, một worker. D đạt 423 unit. Chromium 6 PASS, 17 FAIL, 83 DEFERRED_HARDWARE. [Queue 09.8](docs/evidence/09.8/hardware.json) 100 ID, 23 ưu tiên. SAVE-01 pending và 667×375 từ PASS sang timeout, PA-01 keyboard từ bị chặn sang FAIL. Kiểm tay W06/W07, V4–V6, AA, độ tương phản, thao tác và hiệu năng Iris Xe, touch thật, compile lần đầu, heap dài hạn và P2 porch / iris098. Không gộp queue cũ.
+
 ### 09.7A · D114 · VA-07 PARTIAL
 
 **Implementation** · [PR #7](https://github.com/longnv99/slow-life-farm/pull/7), `phase-09.7-lighting`, từ `80f0ba0` đến code `89d5dff`. [So ảnh](docs/evidence/09.7A/review.html) · [Chi phí, heap và rủi ro](docs/evidence/09.7A/README.md) · [Hồ sơ 09.7](docs/evidence/09.7/README.md). Giữ mây hai tầng, núi và tán xa, ánh trăng, phản chiếu và ánh hắt trong phòng. Đã bỏ tia giả. Không sửa mô phỏng, model, save hoặc điều khiển.

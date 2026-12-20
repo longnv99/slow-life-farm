@@ -7,7 +7,7 @@ import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import {
   BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SkinnedMesh,
-  Matrix4, Texture, Vector3, WebGLRenderTarget, type WebGLRenderer,
+  Matrix4, Texture, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
@@ -749,5 +749,55 @@ describe('VA-07 ENV-06 lighting', () => {
         expect(update().shadows).toBe(false)
       }
     }
+  })
+})
+
+describe('VA-08 weather batches', () => {
+  it('creates only the geometry required by a dry moving door', () => {
+    const map = new CanvasTexture()
+    const batch = new Batch({pine:map,soil:map,wood:map})
+    for (const x of [-1,1]) batch.board('#dbab80',x,1,0,.5,.15,.2)
+    const before = new BoxGeometry()
+    const door = batch.finish()
+    const after = new BoxGeometry()
+    // Three assigns sequential BufferGeometry IDs during synchronous construction.
+    expect(after.id-before.id-1).toBe(1)
+    const board = door.getObjectByName('plank') as InstancedMesh
+    expect(board.count).toBe(2)
+    const exposure = board.geometry.getAttribute('exposure')
+    expect(exposure.array.byteLength).toBe(1)
+    expect(exposure).toMatchObject({meshPerAttribute:2,normalized:true})
+    expect(exposure.getX(0)).toBe(0)
+    disposeScene(door)
+    before.dispose()
+    after.dispose()
+    map.dispose()
+  })
+
+  it('keeps the per-piece roof mask and the uniform outdoor mask distinct', () => {
+    const map = new CanvasTexture()
+    const air = new Surroundings(true)
+    const contact = {shelter:air.shelter,map,feet:{value:new Vector4()}}
+    const damp = {value:1}
+    const make = () => {
+      const batch = new Batch({pine:map,soil:map,wood:map})
+      for (const z of [-2.1,-2.6,6]) {
+        batch.board('#dbab80',0,0,z,.5,.15,.2)
+        batch.put('rock','#666666',0,0,z,.5,.15,.2)
+        batch.put('soil','#754231',0,0,z,.5,.15,.2)
+      }
+      return batch
+    }
+    const world = make().finish(damp,contact)
+    const outside = make().finish(damp)
+    for (const name of ['plank','rock','soil']) {
+      const mixed = (world.getObjectByName(name) as InstancedMesh).geometry.getAttribute('exposure')
+      const wet = (outside.getObjectByName(name) as InstancedMesh).geometry.getAttribute('exposure')
+      expect(Array.from(mixed.array)).toEqual([0,255,0])
+      expect(wet).toMatchObject({meshPerAttribute:3,normalized:true})
+      expect(wet.getX(0)).toBe(1)
+    }
+    disposeScene(world,outside)
+    map.dispose()
   })
 })

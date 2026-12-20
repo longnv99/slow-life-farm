@@ -515,7 +515,7 @@ export function structures(b: Batch) {
   }
 }
 
-export function extensions(maps: Maps) {
+export function extensions(maps: Maps, damp?: { value:number }) {
   const wheel = new Batch(maps)
   for (let i = 0; i < 8; i++) {
     const a = i * Math.PI / 4
@@ -532,7 +532,7 @@ export function extensions(maps: Maps) {
       const n = Number(body.id.slice(5))
       if (body.id.startsWith('plot-') && n >= first && n < first + 12) furnishing(b, body)
     }
-    return b.finish()
+    return b.finish(damp)
   })
   const door = new Batch(maps)
   for (const s of [-1, 1]) {

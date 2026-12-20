@@ -486,3 +486,25 @@ Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5]
 **Development Acceptance** · Theo D85, chủ dự án cho phép tinh chỉnh hình ảnh độc lập trên `phase-09.7-lighting` từ `80f0ba0` của [PR #7](https://github.com/longnv99/slow-life-farm/pull/7). Phạm vi gồm trời, mây, cảnh xa, chiếu sáng và phản chiếu, nội thất, kiểm tra heap Low và điều tra ENV-06. D108 một worker, phiên `dalat097a`, scene,environment,water, P2 porch / iris097a. Giữ mô phỏng, thời gian, thời tiết, mặt bằng, model, thao tác và save. Dừng ở cập nhật PR #7, không merge, deploy hoặc mở 09.8.
 
 **Release Acceptance** · VA-06 và VA-07 vẫn PARTIAL. Bảo lưu D113, toàn bộ issue, FAIL, UNVERIFIED, kết quả, checkpoint, [hàng đợi 09.7](evidence/09.7/hardware.json) và nghĩa vụ máy thật cũ. Không chạy lại hoặc gộp hàng đợi cũ trên Cloud.
+
+## D115 · 20/12/2026 · Duyệt 09.7, 09.7A và giao 09.8
+
+**Art Approval** · Chủ dự án xác nhận duyệt 09.7 và 09.7A. [PR #7](https://github.com/longnv99/slow-life-farm/pull/7) đã nhập main ở `baaa426`. Các dòng chờ duyệt của D113–114 ghi nhận thời điểm cũ. Chủ dự án giữ quyền duyệt cuối [09.8](evidence/09.8/review.html).
+
+**Development Acceptance** · Theo D85, dù VA-07 và các gate trước vẫn PARTIAL, chủ dự án cho phép toàn bộ phần hình ảnh độc lập của [09.8](../phases/09.8-effects.md), từ main sạch `baaa426` đến PR của `phase-09.8-effects`. Giữ Shelter và thời gian ướt/khô, không đổi mô phỏng, tương tác, thưởng hay lưu trữ. D108, một worker, phiên dalat098, P2 porch / iris098. Giữ AA và màu đã duyệt sau [thử mẫu](evidence/09.8/README.md). Không thêm pass. Dừng ở PR, không tự merge, triển khai production hoặc mở 09.9.
+
+**Release Acceptance** · Chưa đạt. Bảo lưu từng gate, issue, FAIL, UNVERIFIED, checkpoint và nghĩa vụ máy thật, kể cả [09.7A](evidence/09.7A/TESTS.md). Tách riêng từng build. Xét lại VA-08 với [kết quả và hàng đợi](evidence/09.8/TESTS.md), kiểm tay và máy đích.
+
+## D116 · 20/12/2026 · Ổn định 09.8 trên PR #8
+
+Chủ dự án giao đối chứng ba ca đổi trạng thái và xử lý rủi ro khởi tạo, bảo toàn workflow Telegram từ PR #9. Chọn [đối chứng cùng điều kiện và kiểm hẹp](evidence/09.8/stabilization/TESTS.md) theo D108. Giữ nguyên thời hạn và tiêu chí. Cắt cấp phát thừa trong Batch và bỏ bước chuẩn bị VFX cho gương. Giữ nguyên chất lượng, dữ liệu và tương tác. Không lặp T2 Extended trình duyệt trên Cloud.
+
+**Development Acceptance** · Chỉ cập nhật nhánh và PR #8. VA-08 PARTIAL, ưu tiên kiểm SAVE-01, 667×375, PA-01 và khởi động trên máy thật trước khi xét merge. Giữ nguyên VA-07, lỗi, checkpoint và nghĩa vụ trước đó. **Art Approval** · 09.7 và 09.7A đã duyệt, 09.8 chờ chủ dự án. **Release Acceptance** · Chưa đạt. Không merge, deploy, mở 09.8A hoặc bước kế tiếp.
+
+<a id="d117"></a>
+
+## D117 · 20/12/2026 · Duyệt mỹ thuật 09.8 và chuyển kiểm thử phần cứng sang Phase 11
+
+**Art Approval** · Chủ dự án duyệt mỹ thuật 09.8 tại `c0ffdac` (mã `af5972e`). **Development Acceptance** · Cho phép nhập [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) vào `main`. Quyết định này thay điểm dừng trước merge của D115–D116 và chuyển phần kiểm thử phần cứng còn mở của 09.8 sang [Phase 11](../phases/11-qa.md#va08).
+
+**Release Acceptance** · Chưa đạt. VA-08 vẫn PARTIAL. Giữ kết quả gốc, các lỗi mở và hai hàng đợi riêng theo bản dựng. Không thay ngưỡng nghiệm thu hay mở phase mới.

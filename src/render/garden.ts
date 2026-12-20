@@ -55,10 +55,11 @@ function ridges() {
   return geo
 }
 
-function soilMaterial(earth: Maps['soil']) {
+function soilMaterial(earth: Maps['soil'], damp: { value:number }) {
   const material = new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: .011 })
   material.onBeforeCompile = shader => {
-    shader.vertexShader = 'attribute vec2 planting; varying vec2 earthTone;\n' +
+    shader.uniforms.film = damp
+    shader.vertexShader = 'attribute vec3 planting; varying vec3 earthTone;\n' +
       shader.vertexShader.replace('#include <uv_vertex>', `
         #include <uv_vertex>
         // Crop and mirror a different region per bed, including bump UVs.
@@ -72,15 +73,15 @@ function soilMaterial(earth: Maps['soil']) {
         float radius = length(fract(grid)-.5 + .05*(seed-.5));
         float shade = planting.y * (1.-smoothstep(.04,.51,radius));
         float rim = smoothstep(.11,.16,position.y);
-        earthTone = vec2((.67+.38*rim)*(.93+.14*seed.x)*(1.-shade), instanceColor.r);
+        earthTone = vec3((.67+.38*rim)*(.93+.14*seed.x)*(1.-shade), instanceColor.r, planting.z);
       `)
-    shader.fragmentShader = 'varying vec2 earthTone;\n' + shader.fragmentShader
+    shader.fragmentShader = 'uniform float film; varying vec3 earthTone;\n' + shader.fragmentShader
       .replace('#include <color_fragment>', `
         #include <color_fragment>
-        diffuseColor.rgb *= earthTone.x;
+        diffuseColor.rgb *= earthTone.x*(1.-.16*film*earthTone.z);
       `).replace('#include <roughnessmap_fragment>', `
         #include <roughnessmap_fragment>
-        roughnessFactor = clamp(.44+.37*earthTone.y+.5*diffuseColor.r,.54,.98);
+        roughnessFactor = clamp(.44+.37*earthTone.y+.5*diffuseColor.r,.54,.98)-.12*film*earthTone.z;
       `)
   }
   return material
@@ -125,15 +126,15 @@ export function distantCrop(distance: number, range: number, wasFar?: boolean) {
 
 export function garden(maps: Maps, range: number, motion = foliageUniforms()) {
   const group = new Group()
-  const { parts, entry, barns, valve } = extensions(maps)
+  const { parts, entry, barns, valve } = extensions(maps,motion.damp)
   group.add(entry, ...barns, ...parts, valve)
   const earth = maps.soil
   const bed = new InstancedMesh(
     ridges(),
-    soilMaterial(earth),
+    soilMaterial(earth,motion.damp),
     beds.length,
   )
-  const planting = new InstancedBufferAttribute(new Float32Array(beds.length*2), 2)
+  const planting = new InstancedBufferAttribute(new Float32Array(beds.length*3), 3)
   bed.geometry.setAttribute('planting', planting)
   bed.receiveShadow = true
   bed.instanceMatrix.setUsage(DynamicDrawUsage)
@@ -248,7 +249,7 @@ export function garden(maps: Maps, range: number, motion = foliageUniforms()) {
       transform.updateMatrix()
       const phase = stage(p)
       const shade = phase === 'mature' ? .58 : phase === 'growing' ? .44 : .21
-      planting.setXY(bed.count, p.cropId ? crops[p.cropId].rows : 0, p.cropId ? shade : 0)
+      planting.setXYZ(bed.count, p.cropId ? crops[p.cropId].rows : 0, p.cropId ? shade : 0, sheltered(body.id) ? 0 : 1)
       bed.setMatrixAt(bed.count++, transform.matrix)
       if (p.cropId && phase !== 'empty' && phase !== 'tilled') {
         const mesh = batch(p.cropId, phase, distant.get(body.id), p.harvestCount)

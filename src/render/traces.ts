@@ -1,9 +1,11 @@
 import {
-  BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, Group, InstancedMesh, LineBasicMaterial,
+  BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, Group, InstancedMesh,
   LineSegments, MeshBasicMaterial, Object3D, PlaneGeometry, ShaderMaterial, SphereGeometry,
 } from 'three'
-import { pond } from '../world/ground'
-import { generator, type Point } from '../world/layout'
+import { ambient } from './ambient'
+import type { Graphics } from './graphics'
+import { groundAt, pond } from '../world/ground'
+import { bank, generator, type Point } from '../world/layout'
 import { limits, type Surroundings } from '../world/surroundings'
 
 // One quad batch for both soft boot impressions and rings clipped to the shallows.
@@ -50,54 +52,98 @@ function decals(size: number) {
   return mesh
 }
 
-export function traces(air: Surroundings) {
+export function traces(air: Surroundings, level: Graphics['level'] = air.budget===limits.low ? 'low' : 'medium') {
   const group = new Group(), b = air.budget, transform = new Object3D()
   const marks = decals(b.prints + b.rings)
   const drops = new InstancedMesh(new SphereGeometry(1,5,4),
     new MeshBasicMaterial({ color: '#d5f4f1', transparent: true, opacity: .72, depthWrite: false }),
     b.rings*b.drops)
   drops.frustumCulled = false
+  const contacts = [marks,drops]
   const random = generator(682)
-  const span = 12
-  const seeds = Array.from({length:b.rain}, () => ({
-    x: random()*span, z: random()*span, phase: random()*8, speed: 6 + random()*2,
+  const seeds = Array.from({length:b.rain}, (_,i) => ({
+    span: i%3 ? 11 : 22, x: random(), z: random(), phase: random()*8,
+    speed: 5.6 + random()*4, size: random(), drift: .86+random()*.65, onset:random()*.83,
   }))
   const lines = new BufferGeometry()
   const points = new BufferAttribute(new Float32Array(b.rain*6),3).setUsage(DynamicDrawUsage)
+  const alpha = new BufferAttribute(new Float32Array(b.rain*2),1).setUsage(DynamicDrawUsage)
   lines.setAttribute('position',points)
-  const rain = new LineSegments(lines, new LineBasicMaterial({
-    transparent:true, depthWrite:false, color:'#e0f2ff',
+  lines.setAttribute('strength',alpha)
+  const rain = new LineSegments(lines, new ShaderMaterial({
+    transparent:true, depthWrite:false,
+    uniforms:{ daylight:{ value:1 } },
+    vertexShader:`
+      attribute float strength;
+      varying float fade;
+      void main(){
+        vec4 eye = modelViewMatrix*vec4(position,1.);
+        fade = strength*smoothstep(.7,1.65,-eye.z)*(1.-smoothstep(4.,11.,-eye.z));
+        gl_Position = projectionMatrix*eye;
+      }`,
+    fragmentShader:`
+      uniform float daylight;
+      varying float fade;
+      void main(){
+        gl_FragColor = vec4(mix(vec3(.19,.29,.42),vec3(.62,.78,.87),daylight),fade);
+        #include <colorspace_fragment>
+      }`,
   }))
   rain.frustumCulled = false
-  group.add(marks, drops, rain)
+  rain.name = 'shower'
+  const motes = ambient(air,level)
+  group.add(marks, drops, rain, motes.mesh)
   function shower(p: Point, steady: boolean) {
     rain.visible = air.rain > .015
+    lines.setDrawRange(0,0)
     if (!rain.visible) return
-    rain.material.opacity = air.rain * (steady ? .14 : .37)
     const sky = air.sky
-    const lean = steady ? .32 : .76
-    const dx = sky.driftX*lean, dz = sky.driftZ*lean
+    rain.material.uniforms.daylight!.value = sky.value.day
     let count = 0
-    // A streak moves with the integrated breeze, not with the camera.
-    // Clip the entire segment, including sloped roofs and the outer edge of the eaves.
     for (const seed of seeds) {
-      const x = seed.x + dx + span*Math.round((p.x-seed.x-dx)/span)
-      const z = seed.z + dz + span*Math.round((p.z-seed.z-dz)/span)
-      const y = 8 - (seed.phase + air.time*seed.speed)%8
-      const length = (steady ? .09 : .18) * seed.speed/7
-      const sx = lean*sky.value.windX/seed.speed, sz = lean*sky.value.windZ/seed.speed
+      const opacity = Math.min(1,(air.rain-seed.onset)*6)*(steady ? .23 : .64)*(.48+.52*seed.size)
+      if (opacity <= 0) continue
+      const { span, speed } = seed
+      const lean = seed.drift*(steady ? .48 : 1)
+      const dx = seed.x*span + sky.driftX*lean, dz = seed.z*span + sky.driftZ*lean
+      const x = dx + span*Math.round((p.x-dx)/span)
+      const z = dz + span*Math.round((p.z-dz)/span)
+      const y = 6.4 - (seed.phase + air.time*speed)%8
+      const sx = lean*sky.value.windX/speed, sz = lean*sky.value.windZ/speed
+      // The same slot becomes a short ballistic spray on exposed hard ground.
+      // Rewind the drift to impact, including the entire arc in the roof test.
+      if (y <= 0) {
+        if (steady || seed.size < .32) continue
+        const age = -y/speed
+        if (age > .16) continue
+        const u = x+sx*y, v = z+sz*y
+        if (air.shelter.height(u,v,.12)) continue
+        const floor = groundAt(u,v)
+        if (floor.support !== 'dock' && (bank(u,v)<.6 || floor.material==='grass' || floor.support==='garden')) continue
+        const lift = .025 + age*(.81-4.905*age)
+        const side = seed.x-.5
+        points.setXYZ(count,u+age*side,lift,v)
+        alpha.setX(count++,opacity)
+        points.setXYZ(count,u+(age+.04)*side,lift+.024-age*.2,v+.009)
+        alpha.setX(count++,opacity*.42)
+        continue
+      }
+      const length = (steady ? .009 : .022)*speed*(.55+seed.size)
       const pad = length*Math.max(Math.abs(sx),Math.abs(sz)) + .0001
       const roof = air.shelter.height(x,z,pad)
       if (y <= roof) continue
       const fall = Math.min(length,y-roof)
-      points.setXYZ(count++,x-sx*fall,y,z-sz*fall)
-      points.setXYZ(count++,x,y-fall,z)
+      points.setXYZ(count,x-sx*fall,y,z-sz*fall)
+      alpha.setX(count++,opacity*.13)
+      points.setXYZ(count,x,y-fall,z)
+      alpha.setX(count++,opacity)
     }
     lines.setDrawRange(0,count)
-    points.needsUpdate = true
+    points.needsUpdate = alpha.needsUpdate = true
   }
   function update(p: Point, steady: boolean) {
     shower(p,steady)
+    motes.update(p,steady)
     marks.count = drops.count = 0
     for (const m of air.prints) {
       const t = m.age/limits.printLife
@@ -128,8 +174,7 @@ export function traces(air: Surroundings) {
         drops.setMatrixAt(drops.count++,transform.matrix)
       }
     }
-    for (const mesh of group.children) {
-      if (!(mesh instanceof InstancedMesh)) continue
+    for (const mesh of contacts) {
       mesh.visible = mesh.count > 0
       if (mesh.visible) mesh.instanceMatrix.needsUpdate = true
     }

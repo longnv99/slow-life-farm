@@ -1,0 +1,194 @@
+{
+  "model/sample-still": {
+    "hash": "82ce639c3de72c32c65cc53e463af20bac100b6e87e1eaec7f8851e743138a6c",
+    "raw": {
+      "minMax": [
+        6,
+        251
+      ],
+      "mean": [
+        97.5,
+        98.76000213623047,
+        89.73999786376953
+      ],
+      "channelClip": 0,
+      "black": 0,
+      "lowLuma": 1
+    },
+    "warmContrast": {
+      "minMax": [
+        0,
+        255
+      ],
+      "mean": [
+        99.4,
+        97.79,
+        84.09
+      ],
+      "channelClip": 4,
+      "black": 0,
+      "lowLuma": 375
+    },
+    "changed": 0
+  },
+  "model/aa-still": {
+    "hash": "c8e60782d3a01a2cdcecdee3a1d29edc9b0190068401e5ace57af763c38dfc7d",
+    "raw": {
+      "minMax": [
+        6,
+        251
+      ],
+      "mean": [
+        97.4800033569336,
+        98.76000213623047,
+        89.75
+      ],
+      "channelClip": 0,
+      "black": 0,
+      "lowLuma": 1
+    },
+    "warmContrast": {
+      "minMax": [
+        0,
+        255
+      ],
+      "mean": [
+        99.38,
+        97.8,
+        84.1
+      ],
+      "channelClip": 5,
+      "black": 0,
+      "lowLuma": 438
+    },
+    "changed": 78789
+  },
+  "model/sample-norain": {
+    "hash": "60c4389871f38031030966da882ed9332198cfd8051e41a357bbf4540b1a70e1",
+    "raw": {
+      "minMax": [
+        6,
+        251
+      ],
+      "mean": [
+        97.48999786376953,
+        98.75,
+        89.7300033569336
+      ],
+      "channelClip": 0,
+      "black": 0,
+      "lowLuma": 1
+    },
+    "warmContrast": {
+      "minMax": [
+        0,
+        255
+      ],
+      "mean": [
+        99.39,
+        97.79,
+        84.08
+      ],
+      "channelClip": 4,
+      "black": 0,
+      "lowLuma": 375
+    },
+    "changed": 557
+  },
+  "model/sample-dry": {
+    "hash": "0913f1be2e7a100b279e5611fce03c15861923048cd5fa4b8fbcbdf1fc2cc08c",
+    "raw": {
+      "minMax": [
+        8,
+        255
+      ],
+      "mean": [
+        105.36000061035156,
+        106.05999755859375,
+        94.69999694824219
+      ],
+      "channelClip": 3,
+      "black": 0,
+      "lowLuma": 0
+    },
+    "warmContrast": {
+      "minMax": [
+        0,
+        255
+      ],
+      "mean": [
+        107.87,
+        105.63,
+        89.42
+      ],
+      "channelClip": 11,
+      "black": 0,
+      "lowLuma": 82
+    },
+    "changed": 438744
+  },
+  "model/sample-contrast": {
+    "hash": "91655d79867cf58bd2b45f5b65c82118f082e009970e8fb5fa90d4d279acf2aa",
+    "raw": {
+      "minMax": [
+        7,
+        251
+      ],
+      "mean": [
+        99.18000030517578,
+        100.18000030517578,
+        90.77999877929688
+      ],
+      "channelClip": 0,
+      "black": 0,
+      "lowLuma": 0
+    },
+    "warmContrast": {
+      "minMax": [
+        0,
+        255
+      ],
+      "mean": [
+        101.21,
+        99.33,
+        85.21
+      ],
+      "channelClip": 4,
+      "black": 0,
+      "lowLuma": 301
+    },
+    "changed": 339794
+  },
+  "before/storm-still": {
+    "hash": "f4e54a182ac104e378dc66b26b402b40308409ad68eca67fadc177f3e6eb29c3",
+    "raw": {
+      "minMax": [
+        3,
+        255
+      ],
+      "mean": [
+        47.04999923706055,
+        50.4900016784668,
+        55.0099983215332
+      ],
+      "channelClip": 377,
+      "black": 0,
+      "lowLuma": 4549
+    },
+    "warmContrast": {
+      "minMax": [
+        0,
+        255
+      ],
+      "mean": [
+        45.17,
+        45.9,
+        46.73
+      ],
+      "channelClip": 1344,
+      "black": 44,
+      "lowLuma": 16354
+    },
+    "changed": 1047746
+  }
+}

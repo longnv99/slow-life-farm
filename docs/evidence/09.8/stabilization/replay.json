@@ -1,0 +1,202 @@
+{
+  "stabilized": {
+    "browser": "156.0.8078.79",
+    "errors": [
+      [
+        "save",
+        "Please use browser.newContext()"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "walk",
+        "event": "HUD",
+        "values": {
+          "aa": true,
+          "programs": 33,
+          "geometries": 50,
+          "textures": 11,
+          "calls": 41,
+          "triangles": 564893,
+          "lines": 0
+        }
+      },
+      {
+        "kind": "walk",
+        "event": "dock",
+        "values": [
+          0,
+          2.13,
+          -18.196666666666715
+        ]
+      },
+      {
+        "kind": "walk",
+        "event": "jump",
+        "values": [
+          0,
+          2.532638888888889,
+          -18.196666666666715
+        ]
+      },
+      {
+        "kind": "walk",
+        "event": "interrupt",
+        "values": {
+          "start": [
+            0,
+            2.13,
+            0
+          ],
+          "running": [
+            0,
+            2.13453337374473,
+            -1.8100917633108864
+          ],
+          "paused": [
+            0,
+            2.13,
+            -1.8902083333333337
+          ],
+          "resumed": [
+            0,
+            2.13,
+            -1.8902083333333337
+          ]
+        }
+      },
+      {
+        "kind": "layout",
+        "event": "HUD",
+        "values": {
+          "msHUD": 15920,
+          "msDraw": 4888,
+          "aa": true,
+          "programs": 33,
+          "geometries": 50,
+          "textures": 11,
+          "calls": 41,
+          "triangles": 564893,
+          "lines": 0
+        }
+      },
+      {
+        "kind": "layout",
+        "event": "bounds",
+        "values": {
+          "n": 13,
+          "overflow": false,
+          "overlap": false
+        }
+      }
+    ]
+  },
+  "stable-save": {
+    "browser": "156.0.8078.79",
+    "errors": [
+      [
+        "save",
+        "f is not defined"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "save",
+        "event": "HUD",
+        "values": {
+          "msHUD": 22687,
+          "msDraw": 5522,
+          "aa": true,
+          "programs": 33,
+          "geometries": 50,
+          "textures": 11,
+          "calls": 41,
+          "triangles": 564893,
+          "lines": 0
+        }
+      },
+      {
+        "kind": "save",
+        "event": "deposited",
+        "values": {
+          "revision": 2,
+          "pending": {
+            "id": 1,
+            "species": "carp",
+            "kg": 2,
+            "cm": 40
+          },
+          "kept": 0,
+          "fish": 0,
+          "stored": 6,
+          "seeds": 0
+        }
+      }
+    ]
+  },
+  "stable-reload": {
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "events": [
+      {
+        "kind": "save",
+        "event": "HUD",
+        "values": {
+          "msHUD": 26344,
+          "msDraw": 5811,
+          "aa": true,
+          "programs": 33,
+          "geometries": 50,
+          "textures": 11,
+          "calls": 41,
+          "triangles": 564893,
+          "lines": 0
+        }
+      },
+      {
+        "kind": "save",
+        "event": "deposited",
+        "values": {
+          "revision": 2,
+          "pending": {
+            "id": 1,
+            "species": "carp",
+            "kg": 2,
+            "cm": 40
+          },
+          "kept": 0,
+          "fish": 0,
+          "stored": 6,
+          "seeds": 0
+        }
+      },
+      {
+        "kind": "save",
+        "event": "reload",
+        "values": {
+          "msHUD": 20453,
+          "msDraw": 4010,
+          "aa": true,
+          "programs": 33,
+          "geometries": 50,
+          "textures": 11,
+          "calls": 41,
+          "triangles": 564893,
+          "lines": 0
+        }
+      },
+      {
+        "kind": "save",
+        "event": "keep",
+        "values": {
+          "revision": 3,
+          "pending": null,
+          "kept": 1,
+          "fish": 1,
+          "stored": 6,
+          "seeds": 0
+        }
+      }
+    ]
+  }
+}
