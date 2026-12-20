@@ -10,7 +10,7 @@ import {
   MeshBasicMaterial,
   PlaneGeometry,
   CanvasTexture,
-  type Vector3,
+  Vector3,
 } from 'three'
 import { Coat } from './animalCoat'
 import { legs, lowerHead, pulse } from './animalMotion'
@@ -63,14 +63,19 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
     const wing=joint(body,s*.126,.062,.058)
     p.detail=0
     p.sweep(shade,[[-.345,-.032,0,0],[-.265,-.054,.027,.055],[-.16,-.063,.055,.10],
-      [-.065,-.043,.056,.106],[.007,-.029,.038,.072],[.039,-.03,0,0]],false,16,3,
-      (c,_x,_y,_z,t)=>{c.lerp(dark,.75*(1-t)**3);return 1})
+      [-.065,-.043,.056,.106],[.007,-.029,.038,.072],[.039,-.03,0,0]],false,24,5,
+      (c,_x,y,z,t)=>{
+        c.lerp(dark,.79*(1-t)**2)
+        const vane=Math.sin((y-z*.22)*164)
+        c.multiplyScalar(.94+vane*.084)
+        return 1+.024*vane
+      })
     for(let row=0;row<3;row++) for(let j=0;j<7;j++) {
       const t=j/6
       p.detail=row ? 2 : 1
-      p.oval(row ? (j%3 ? base : shade) : j%3 ? shade : tip,
-        s*(.045-.023*t*t+row*.002),-.121+row*.043+t*.029+.017*Math.cos(t*5),
-        -.092-t*.18,.01,.028,.075-row*.012,-.41+.36*t,s*(.03+.19*t),0,8)
+      p.oval(row ? (j%3 ? base : shade) : j%3 ? shade : collar,
+        s*(.043-.026*t*t+row*.002),-.121+row*.043+t*.029+.017*Math.cos(t*5),
+        -.092-t*.18,.008,.022,.075-row*.01,-.41+.36*t,s*(.03+.19*t),0,8)
     }
     p.finish(wing)
     return wing
@@ -118,6 +123,7 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
   }
   p.finish(eyes)
   const gait=legs(p,root,'chicken',base,shade)
+  response.feet=gait.feet.map(f=>f.foot)
   let down=0,tuck=0,feeding=0,forage=0,dip=0,lastStep=0,nextSound=0
   return (a: Agent,time: number,dt: number,audio: FarmAudio,volume: number,pan: number)=>{
     const {mode,elapsed}=a
@@ -171,7 +177,9 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
   }
 }
 
-export function chickens(batch: Batch) {
+export function chickens(batch: Batch, quality: string) {
+  const near = quality==='low'?4:quality==='high'?8:6
+  const far = near*2.5
   const group = new Group()
   const material = animalMaterial()
   const canvas = document.createElement('canvas')
@@ -186,12 +194,13 @@ export function chickens(batch: Batch) {
   const shadows = new InstancedMesh(
     new PlaneGeometry(0.76, 0.93),
     new MeshBasicMaterial({ map: new CanvasTexture(canvas), transparent: true, depthWrite: false }),
-    residents.length,
+    residents.length*5,
   )
   shadows.instanceMatrix.setUsage(DynamicDrawUsage)
   group.add(shadows)
-  const local = new Matrix4()
-  const actors = new Map<string, { root: Group; shadow: Group; animate: ReturnType<typeof chicken>; response: Response }>()
+  const local = new Matrix4(), footprint = new Matrix4(), footprintScale = new Vector3()
+  const actors = new Map<string, { root: Group; shadow: Group; animate: ReturnType<typeof chicken>; response: Response
+    skin: ReturnType<typeof batchAnimal>; lod: number; sampled: number }>()
   const p = new Parts()
   const brooms = new Map<string, BatchJoint>()
   let moving: string | undefined
@@ -356,12 +365,23 @@ export function chickens(batch: Batch) {
             : r.species === 'duck'
               ? duck(root, r, shadow, response)
               : livestock(root, r, shadow, response)
-        batchAnimal(shadow.parent!, r.species==='chicken'||r.species==='cow' ? material : undefined)
-        actor = { root, shadow, animate, response }
+        const skin=batchAnimal(shadow.parent!,material)
+        actor = { root, shadow, animate, response, skin, lod:-1, sampled:session.time-dt }
         actors.set(r.id, actor)
       }
       actor.root.visible = d < 39
       if (!actor.root.visible) continue
+      const agePose = session.time-actor.sampled
+      const lod = d < near+(actor.lod===2?.65:-.65) ? 2 : d < far+(actor.lod===0?-1:1) ? 1 : 0
+      const changed = actor.lod!==lod
+      if (changed) {
+        actor.lod=lod
+        const ranges=actor.skin.userData.ranges
+        actor.skin.geometry.setDrawRange(lod===0?ranges[2]:0,ranges[lod])
+      }
+      if (changed || d<10 || agePose<0 || agePose>=(lod===0?1/15:1/30) || actor.sampled===0) {
+      const delta=agePose<0?1:agePose
+      actor.sampled=session.time
       actor.response.extra = steady ? 0 : 1
       actor.response.surface = (a.mode==='drink' ? water.position.y+.02 : grain.position.y+.043)
       if (r.species!=='chicken') {
@@ -369,7 +389,7 @@ export function chickens(batch: Batch) {
         const height=r.species==='cow'?.48:r.species==='duck'?.156:.31
         actor.response.surface=(height+(a.mode==='drink'?bin.drink.position.y+.033:bin.food.position.y+.058))/actor.shadow.parent!.scale.x
       }
-      actor.response.update(a, session, eye, hand, dt)
+      actor.response.update(a, session, eye, hand, delta)
       const pan = (x * Math.cos(eye.yaw) - z * Math.sin(eye.yaw)) / Math.max(1, d)
       if (volume && g?.kind === 'food' && g.species === r.species && g.intent.serial !== called &&
         age >= touchAt.food && age < .8 && a.mode !== 'sleep' && a.mode !== 'rest' && a.mode !== 'home') {
@@ -380,15 +400,23 @@ export function chickens(batch: Batch) {
       actor.animate(
         a,
         session.time,
-        dt,
+        delta,
         sound,
         volume,
         pan,
       )
+      }
       const anchor = actor.shadow
       anchor.parent!.updateMatrix()
       anchor.updateMatrix()
       shadows.setMatrixAt(shadows.count++, local.multiplyMatrices(anchor.parent!.matrix, anchor.matrix))
+      if (lod>0) for(const foot of actor.response.feet) {
+        const bird=actor.response.feet.length===2
+        const size=(bird?.18:.28)*Math.max(.4,1-foot.position.y*5)
+        footprint.makeRotationX(-Math.PI/2).scale(footprintScale.set(size,size*1.26,1))
+          .setPosition(foot.position.x,.012,foot.position.z+.021)
+        shadows.setMatrixAt(shadows.count++,local.multiplyMatrices(anchor.parent!.matrix,footprint))
+      }
     }
     shadows.visible = shadows.count > 0
     if (shadows.visible) {

@@ -50,6 +50,13 @@ export class Coat extends Parts {
     g.setIndex(indices)
     g.computeVertexNormals()
     this.add(g,color,0,0,0,1,1,1)
+    // Collapse alternate rings and spokes only at distance. Store a local
+    // index delta in the high bits until the private pieces are merged.
+    const uv = g.getAttribute('uv')
+    for (let j=0; j<=last; j++) for (let i=0; i<sides; i++) {
+      const offset = (j===last ? 0 : j%2*sides) + (sides>=16 ? i%2 : 0)
+      uv.setX(j*sides+i,this.detail+4*offset)
+    }
     g.setAttribute('color', new Float32BufferAttribute(colors,3))
   }
 }

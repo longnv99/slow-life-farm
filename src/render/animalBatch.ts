@@ -42,13 +42,21 @@ export function batchAnimal(root: Object3D, material?: MeshStandardMaterial) {
   if (material) {
     // Concentric detail ranges share a single vertex buffer, skin and bounds.
     const uv = geometry.getAttribute('uv'), index = geometry.index!
-    const ordered: number[][] = [[], [], []]
+    const ordered: number[][] = [[], [], []], far: number[] = []
+    const collapse = (v: number) => v - (uv.getX(v) >> 2)
     for (let i=0; i<index.count; i+=3) {
       const a = index.getX(i)
-      ordered[uv.getX(a)]!.push(a,index.getX(i+1),index.getX(i+2))
+      const detail = uv.getX(a) & 3
+      const b=index.getX(i+1), c=index.getX(i+2)
+      ordered[detail]!.push(a,b,c)
+      if (detail===0) {
+        const x=collapse(a), y=collapse(b), z=collapse(c)
+        if (x!==y && x!==z && y!==z) far.push(x,y,z)
+      }
     }
-    geometry.setIndex(ordered.flat())
-    skin.userData.ranges = [ordered[0]!.length, ordered[0]!.length+ordered[1]!.length, index.count]
+    geometry.setIndex(ordered.flat().concat(far))
+    geometry.setDrawRange(0,index.count)
+    skin.userData.ranges = [far.length, ordered[0]!.length+ordered[1]!.length, index.count]
   }
   // The original parts are private to this actor and have never been uploaded.
   for (const part of parts) part.removeFromParent()
