@@ -667,8 +667,8 @@ test('VA-06 animal surface and motion affect care and herd journeys', () => {
 })
 
 test('VA-08 keeps rain and ambient changes on W06/W07 and the scene smoke', () => {
-  for (const name of ['ambient','traces','water','batch','terrain']) {
-    const result = plan(['src/render/'+name+'.ts'],{task:'sub-phase'})
+  for (const name of ['ambient.ts','traces.ts','water.ts','batch.ts','terrain.ts','Lake.tsx']) {
+    const result = plan(['src/render/'+name],{task:'sub-phase'})
     checkUnits(result,['surroundings','graphics'])
     includes(result,'scene')
     includes(result,'surroundings')

@@ -16,7 +16,7 @@ import {
   Object3D,
   RepeatWrapping,
   SRGBColorSpace,
-  BufferGeometry,
+  type BufferGeometry,
   type Material,
   type Texture,
   Matrix4,
@@ -169,20 +169,16 @@ export class Batch {
 
   finish(wetness?: { value: number }, contact?: ReturnType<typeof terrain>['contact'],
     light?: ReturnType<typeof lighting>) {
-    const matte = new MeshStandardMaterial({ roughness: 0.87 })
-    const timber = new MeshStandardMaterial({ map: this.maps.wood, roughness: 0.72 })
-    const glass = new MeshStandardMaterial({
-      transparent: true,
-      opacity: 0.105,
-      roughness: 0.23,
-      depthWrite: false,
-      side: DoubleSide,
-    })
+    // A valve or a sliding door only uses a few shapes. Do not allocate
+    // the other meshes' geometry, masks or shader materials for every batch.
+    let matte: MeshStandardMaterial | undefined
+    let timber: MeshStandardMaterial | undefined
+    const plain = () => matte ??= new MeshStandardMaterial({ roughness: .87 })
     // Classify stationary pieces once, before upload. Moving doors have
     // local transforms and no weather uniform.
     // Share the precompiled timber program with extensions outside the initial view.
     // Otherwise the first turn blocks on separate screen and reflection programs.
-    timber.onBeforeCompile = shader => {
+    const finishTimber: Material['onBeforeCompile'] = shader => {
       shader.uniforms.damp = wetness ?? { value:0 }
       shader.uniforms.room = light?.room ?? { value: [0,0,0,0] }
       shader.uniforms.openingsLight = light?.openingsLight ?? { value: [0,0,0] }
@@ -240,7 +236,7 @@ export class Batch {
           }`)
     }
     // Grazing angles catch the sky while plants remain visible straight through the pane.
-    glass.onBeforeCompile = (shader) => {
+    const finishGlass: Material['onBeforeCompile'] = shader => {
       shader.uniforms.damp = wetness ?? { value:0 }
       shader.uniforms.lightState = light?.uniforms.skyState ?? { value:[1,0,0,0] }
       shader.vertexShader = 'varying vec3 pane; varying vec3 paneNormal;\n' + shader.vertexShader.replace(
@@ -277,10 +273,7 @@ export class Batch {
       `,
       )
     }
-    const earth = this.maps.soil
-    const soil = new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: 0.012 })
-    const stone = new MeshStandardMaterial({ roughness:.87 })
-    for (const mat of [soil,stone]) mat.onBeforeCompile = shader => {
+    const finishGround: Material['onBeforeCompile'] = shader => {
       shader.uniforms.film = wetness ?? {value:0}
       shader.vertexShader = 'attribute float exposure; varying float exposed;\n'+shader.vertexShader.replace(
         '#include <begin_vertex>','#include <begin_vertex>\nexposed = exposure;')
@@ -289,35 +282,63 @@ export class Batch {
         diffuseColor.rgb *= 1.-.32*film*exposed;
         roughnessFactor -= .38*film*exposed;`)
     }
-    const post = new CylinderGeometry(0.46, 0.5, 1, 9)
-    const uv = post.getAttribute('uv')
-    for (let i=0; i<uv.count; i++) uv.setX(i,uv.getX(i)+2)
-    const geometry: Record<Shape, [BufferGeometry, Material]> = {
-      pool: [
-        new CylinderGeometry(0.5, 0.5, 1, 56),
-        new MeshStandardMaterial({ roughness: 0.18, metalness: 0.06 }),
-      ],
-      soil: [new BoxGeometry(), soil],
-      plank: [timberSection(), timber],
-      box: [new BoxGeometry(), matte],
-      log: [post, timber],
-      pot: [new CylinderGeometry(0.5, 0.35, 1, 12), matte],
-      rock: [new DodecahedronGeometry(0.56), stone],
-      bush: [this.buckets.has('bush') ? hydrangeaGeometry(false) : new BufferGeometry(), matte],
-      pane: [new BoxGeometry(), glass],
-      bloom: [this.buckets.has('bloom') ? daisyGeometry() : new BufferGeometry(), matte],
-      blade: [this.buckets.has('blade') ? grassGeometry() : new BufferGeometry(), matte],
+    const wood = () => {
+      if (!timber) {
+        timber = new MeshStandardMaterial({ map: this.maps.wood, roughness: .72 })
+        timber.onBeforeCompile = finishTimber
+      }
+      return timber
     }
-    const add = (shape: Shape, items: Instance[]) => {
-      const [geo, mat] = geometry[shape]
+    const create: Record<Shape, () => [BufferGeometry, Material]> = {
+      plank: () => [timberSection(), wood()],
+      log: () => {
+        const post = new CylinderGeometry(.46, .5, 1, 9)
+        const uv = post.getAttribute('uv')
+        for (let i=0; i<uv.count; i++) uv.setX(i,uv.getX(i)+2)
+        return [post, wood()]
+      },
+      pane: () => {
+        const glass = new MeshStandardMaterial({
+          transparent: true, opacity: .105, roughness: .23, depthWrite: false, side: DoubleSide,
+        })
+        glass.onBeforeCompile = finishGlass
+        return [new BoxGeometry(), glass]
+      },
+      soil: () => {
+        const earth = this.maps.soil
+        const soil = new MeshStandardMaterial({ map: earth, bumpMap: earth, bumpScale: .012 })
+        soil.onBeforeCompile = finishGround
+        return [new BoxGeometry(), soil]
+      },
+      rock: () => {
+        const stone = new MeshStandardMaterial({ roughness: .87 })
+        stone.onBeforeCompile = finishGround
+        return [new DodecahedronGeometry(.56), stone]
+      },
+      pool: () => [
+        new CylinderGeometry(.5, .5, 1, 56),
+        new MeshStandardMaterial({ roughness: .18, metalness: .06 }),
+      ],
+      box: () => [new BoxGeometry(), plain()],
+      pot: () => [new CylinderGeometry(.5, .35, 1, 12), plain()],
+      bush: () => [hydrangeaGeometry(false), plain()],
+      bloom: () => [daisyGeometry(), plain()],
+      blade: () => [grassGeometry(), plain()],
+    }
+    const add = (shape: Shape, items: Instance[], geo: BufferGeometry, mat: Material) => {
       const mesh = new InstancedMesh(geo, mat, items.length)
-      if (mat===timber || mat===soil || mat===stone) {
-        const mask = new Uint8Array(items.length)
-        for (let i=0; i<items.length; i++) {
-          const m = items[i]!.matrix.elements
-          if (wetness && !contact?.shelter.height(m[12],m[14])) mask[i] = 255
-        }
-        geo.setAttribute('exposure',new InstancedBufferAttribute(mask,1,true))
+      if (shape==='plank' || shape==='log' || shape==='soil' || shape==='rock') {
+        // Extensions without a shelter map are uniformly exposed (outdoor
+        // plots) or dry (doors and stalls). Repeat one byte for the batch.
+        const shelter = wetness && contact?.shelter
+        const mask = new Uint8Array(shelter ? items.length : 1)
+        if (shelter) {
+          for (let i=0; i<items.length; i++) {
+            const m = items[i]!.matrix.elements
+            if (!shelter.height(m[12],m[14])) mask[i] = 255
+          }
+        } else if (wetness) mask[0] = 255
+        geo.setAttribute('exposure',new InstancedBufferAttribute(mask,1,true,shelter ? 1 : items.length))
       }
       mesh.name = shape
       for (const [i, item] of items.entries()) {
@@ -330,8 +351,9 @@ export class Batch {
       this.group.add(mesh)
     }
     for (const [shape, items] of this.buckets) {
+      const [geo, mat] = create[shape]()
       if (shape !== 'blade') {
-        add(shape, items)
+        add(shape, items, geo, mat)
         continue
       }
       // Split only the dense, static grass. Share one geometry and material.
@@ -343,7 +365,7 @@ export class Batch {
         if (!region) regions.set(key, region = [])
         region.push(item)
       }
-      for (const region of regions.values()) add(shape, region)
+      for (const region of regions.values()) add(shape, region, geo, mat)
     }
     return this.group
   }
