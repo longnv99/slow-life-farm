@@ -113,16 +113,6 @@ export function interior(parent:Group,map:Texture|null) {
   }
   a.vase(chimney.x-.384,1.713,chimney.z-.639,1.13)
   a.vine(chimney.x-.378,1.713,chimney.z+.652,.829)
-  a.board(dark,chimney.x-.409,2.179,chimney.z,.066,.92,.672)
-  a.box('#ebce94',chimney.x-.454,2.179,chimney.z,.031,.819,.581)
-  for(let i=0;i<18;i++){
-    const r=.042*Math.sqrt(i), t=i*2.4
-    a.paint.oval(i%2 ? '#657eb1' : '#879bc0',chimney.x-.476,2.288+r*Math.sin(t),chimney.z+r*Math.cos(t),
-      .011,.048,.049,0,0,0,6)
-  }
-  a.rod('#4e6434',chimney.x-.477,2.008,chimney.z,.008,.367)
-  for(const s of [-1,1]) a.paint.oval('#718642',chimney.x-.486,2.017,chimney.z+s*.105,
-    .014,.055,.132,s*.427,0,0,7)
   const quilt=bedroom(a).sew(group,textile)
   quilt.name="bed quilt"
   const wood=a.wood.build(group,map)
