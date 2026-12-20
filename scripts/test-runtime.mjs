@@ -102,7 +102,7 @@ export const distHash = () => existsSync('dist/index.html') ? digest(tree('dist'
 // a failure, a kill or a partial report can never expose a stale green result.
 export function receipts(file, fresh, run, sources = {}) {
   let records = {}
-  if (existsSync(file)) {
+  if (file && existsSync(file)) {
     try {
       const saved = json(file)
       if (saved && typeof saved === 'object' && !Array.isArray(saved)) records = saved
@@ -115,7 +115,7 @@ export function receipts(file, fresh, run, sources = {}) {
       Number.isFinite(record.time) && Date.now() >= record.time && Date.now() - record.time < 86400000 &&
       typeof record.run === 'string' && existsSync(record.run)
   }
-  const persist = () => writeFileSync(file, JSON.stringify(records, null, 2))
+  const persist = () => file && writeFileSync(file, JSON.stringify(records, null, 2))
   return {
     reusable,
     pending(ids, key) {

@@ -1,7 +1,7 @@
-/* global document, window, requestAnimationFrame */
+import { fork } from 'node:child_process'
+
 // Location and rendering are independent. A hint can restrict execution, never
 // promote a masked, missing or software context to a physical GPU.
-import { chromium } from '@playwright/test'
 
 export const args = ['--enable-gpu', '--enable-unsafe-swiftshader']
 
@@ -23,27 +23,33 @@ export function rendererType(value) {
   return 'unknown'
 }
 
-const channels = { chromium:undefined, chrome:'chrome', edge:'msedge' }
+export const channels = { chromium:undefined, chrome:'chrome', edge:'msedge' }
 
 export function browserProjects(names) {
   for (const name of names) if (!Object.hasOwn(channels,name)) throw Error('Unknown browser project: ' + name)
   return [...new Set(names)]
 }
 
-// A channel is an independent browser. Never fall back to the default
-// executable when a branded channel is missing or unknown.
-async function contextProbe(project) {
-  const browser = await chromium.launch({ args, channel:channels[project] })
-  try {
-    const page = await browser.newPage()
-    const info = await page.evaluate(() => {
-      const gl = document.createElement('canvas').getContext('webgl2')
-      const ext = gl?.getExtension('WEBGL_debug_renderer_info')
-      return { webgl2:!!gl, renderer:ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null }
+// Accept only a clean exit with a report. In particular a killed probe must
+// never release a partial trace or leak arbitrary child output into the log.
+export function isolatedProbe(args, { signal, module = new URL('./test-probe.mjs',import.meta.url) } = {}) {
+  return new Promise((resolve,reject) => {
+    const child = fork(module,args,{ execArgv:[], stdio:['ignore','ignore','ignore','ipc'], signal, timeout:120000 })
+    let report
+    const stop = () => child.kill()
+    process.once('exit',stop)
+    child.once('message',value => { report = value })
+    child.once('error',reject)
+    child.once('close',code => {
+      process.off('exit',stop)
+      if (code === 0 && report) resolve(report)
+      else reject(Error('Browser probe failed or interrupted: ' + args[0]))
     })
-    return { ...info, version:browser.version() }
-  } finally { await browser.close() }
+  })
 }
+
+const contextProbe = project => isolatedProbe(['context',project])
+export const walkControl = () => isolatedProbe(['walk'])
 
 export async function detect(options, projects, needsTiming, probe = contextProbe,
   env = process.env, platform = process.platform) {
@@ -82,65 +88,6 @@ export function verifiedProject(machine,project) {
   const info = machine?.browsers?.[project]
   return machine?.host === 'local' && info?.hardware === true && info.type === 'hardware' &&
     !info.unavailable && !info.error && info.webgl2 !== false && rendererType(info.renderer) === 'hardware'
-}
-
-// A clean page under the same build and rendering flags is the independent
-// control for two walk failures. This observation never grants a test PASS.
-export async function walkControl() {
-  const { createServer, preview } = await import('vite')
-  const vite = await createServer({ configFile:false, server:{ middlewareMode:true, hmr:false }, optimizeDeps:{ noDiscovery:true } })
-  let support
-  try { support = await vite.ssrLoadModule('/tests/browser/support.ts') }
-  finally { await vite.close() }
-  const server = await preview({ preview:{ host:'127.0.0.1', port:4173, strictPort:true } })
-  const report = { diagnostic:true, events:[], errors:[] }
-  let browser
-  try {
-    browser = await chromium.launch({ args })
-    const page = await browser.newPage({ baseURL:'http://127.0.0.1:4173' })
-    page.setDefaultTimeout(15000)
-    await support.trackScene(page)
-    await page.addInitScript(() => {
-      const events = window.trace = []
-      const hud = new window.MutationObserver(() => {
-        if (document.querySelector('footer')) {
-          events.push({ event:'HUD', ms:performance.now() })
-          hud.disconnect()
-        }
-      })
-      hud.observe(document, { subtree:true, childList:true })
-      window.addEventListener('keydown', e => {
-        if (e.code !== 'KeyW') return
-        const canvas = document.querySelector('.scene canvas')
-        const gl = canvas.getContext('webgl2')
-        const ext = gl.getExtension('WEBGL_debug_renderer_info')
-        events.push({ event:'ready', renderer:ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) })
-        // D107 observation, read only. A missing field means inconclusive.
-        let node = canvas[Object.keys(canvas).find(k => k.startsWith('__reactFiber'))]
-        while (node && !node.memoizedProps?.session) node = node.return
-        const session = node?.memoizedProps?.session
-        function record(event) {
-          const z = window.view && new window.DOMMatrix(window.view).inverse().m43
-          events.push({ event, ms:performance.now(), tick:session?.tick, status:session?.status, z })
-        }
-        record('keydown')
-        requestAnimationFrame(function frame() {
-          record('frame')
-          if (events.length < 1024) requestAnimationFrame(frame)
-        })
-      })
-    })
-    try {
-      report.errors = await support.open(page)
-      await support.walk(page, 'w', -18.2)
-      report.outcome = 'arrived'
-    } catch (error) { report.outcome = error.message }
-    report.events = await page.evaluate(() => window.trace)
-  } finally {
-    await browser?.close()
-    await server.close()
-  }
-  return report
 }
 
 export function slowTicks(trace, observed) {
