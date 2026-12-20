@@ -1,6 +1,15 @@
 import { bank, bodies, buildings, generator, lakeside, paths, trail } from '../world/layout'
 import { pond } from '../world/ground'
 
+// Frame the steps and leave an opening in the bank from H05/H06.
+// The plant positions and baked contact shadows use the same footprint.
+export const borders = [
+  [[-1.88,-2.71,.46],[-2.49,-3.22,.57],[-3.16,-2.68,.8],[-4.64,-2.51,.92],[-5.34,-3.12,.63],
+    [-2.15,-6.83,.38],[-2.94,-7.2,.54],[-5.16,-6.91,.89]],
+  [[1.57,-2.6,.45],[2.42,-2.56,.74],[3.02,-3.12,.52],[4.87,-2.79,.82],[5.63,-2.44,.88],
+    [2.48,-7.19,.46],[3.14,-6.77,.63],[5.67,-7.48,.86]],
+] as const
+
 // Retain the prototype's random sequence for the rocks nearest the pier.
 const nearPier = (x: number, z: number) => Math.abs(x) < 8 && z > -18 && z < -7
 
@@ -181,9 +190,10 @@ export function paintVerge(canvas: HTMLCanvasElement, rocks: Rock[], roots: numb
     ctx.fillStyle = '#ff00ff2a'
     ctx.fillRect(-1.3,-12.5,2.6,2.02+i*.035)
   }
-  for (const s of [-1,1]) {
-    for (let i=0;i<5;i++) patch(s*(2.55+i*.86),-2.44,1.23,'#ff00ff')
-    for (let i=0;i<4;i++) patch(s*(2.28+i*.84),-7.6,1.16,'#ff00ff')
+  for (const border of borders) for(const [x,z,size] of border)
+    patch(x,z,.27+size*1.12,'#ff00ff')
+  for (const { kind,x,z } of bodies) {
+    if (kind==='post' || kind==='planter') patch(x,z,kind==='post' ? .46 : .72,'#ff00ff')
   }
 
   // Multiply only G once on the CPU. A canvas composite for each of the

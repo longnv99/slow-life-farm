@@ -5,7 +5,8 @@ import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import { homePose, move } from '../../src/core/preview'
 import { createFarm } from '../../src/farm/farm'
-import { groundAt, pond } from '../../src/world/ground'
+import { generator } from '../../src/world/layout'
+import { groundAt, pond, rainImpactHeight } from '../../src/world/ground'
 import { walkable } from '../../src/world/navigation'
 import { limits, Surroundings } from '../../src/world/surroundings'
 import { traces } from '../../src/render/traces'
@@ -300,5 +301,81 @@ it.each(['low','medium','high'] as const)('VA-08B H08 borrows bounded wind-drive
   expect(motes.count).toBe(0)
   view.update({x:0,z:-40},false,1)
   expect(smoke()).toHaveLength(0)
+  disposeScene(view.group)
+})
+
+it('VA-08B wind-driven rain stops on both treads before the spray', () => {
+  const air = new Surroundings(false,'shower'), view = traces(air)
+  const line = view.group.getObjectByName('shower') as LineSegments
+  const points = line.geometry.getAttribute('position')
+  const p = { ...homePose(), x:0, z:-2.6 }
+  const hits = new Set<number>()
+  air.rain = 1
+  for (const wind of [-.8,.8]) for (let frame=0; frame<160; frame++) {
+    air.time = frame/60
+    air.sky.value.windX = 1.1
+    air.sky.value.windZ = wind
+    air.sky.driftX = air.time*1.1
+    air.sky.driftZ = air.time*wind
+    view.update(p,false)
+    for (let i=0; i<line.geometry.drawRange.count; i++) {
+      const x=points.getX(i), y=points.getY(i), z=points.getZ(i)
+      if (Math.abs(x+.26)>1.27 || z< -2.92 || z> -2 || y>.25) continue
+      const h=groundAt(x,z).height
+      if (y<h-.00001) throw Error(`Rain at (${x}, ${y}, ${z}) below ${h}`)
+      if (Math.abs(y-h)<.00001) hits.add(h)
+    }
+  }
+  expect(hits).toEqual(new Set([.075,.15]))
+  disposeScene(view.group)
+})
+
+it('VA-08B intersects the first support, even across a riser or incline in wind', () => {
+  for (const z of [-2.91,-2.47,-2.45,-2.01,-1.97,-1.66,-1.09]) {
+    const h=groundAt(0,z).height
+    for (const sz of [-.24,0,.24]) {
+      const hit=rainImpactHeight(.13*h,z+sz*h,.13,sz)
+      // On approach from the higher tread the upper edge can occlude a lower one.
+      if (z===-2.47 && sz<0) expect(hit).toBeCloseTo(.15,6)
+      else expect(hit).toBeCloseTo(h,6)
+    }
+  }
+  expect(rainImpactHeight(1.04,-2.3,.2,0)).toBeCloseTo(.15)
+  expect(rainImpactHeight(1,-2.3,-.2,0)).toBeCloseTo(.1)
+  expect(rainImpactHeight(1.04,-2.3,-.2,0)).toBe(0)
+})
+
+it('VA-08B resets spray age and drift at contact, including under the eave', () => {
+  const air = new Surroundings(false), view = traces(air)
+  const line = view.group.getObjectByName('shower') as LineSegments
+  const points = line.geometry.getAttribute('position')
+  // Place the first seeded drop over the exposed lip at time T, then
+  // inspect both sides of T without integrating a frame-sized overshoot.
+  const r=generator(682), x=r(), z=r(), phase=r()*8, speed=5.6+r()*4
+  r() // size
+  const lean=.86+r()*.65
+  const time=(6.4+8-phase-.15)/speed
+  air.rain=1
+  air.sky.value.windX=1.1
+  function frame(dt:number,wind:number) {
+    air.time=time+dt
+    air.sky.value.windZ=wind
+    air.sky.driftX=(-.54-x*22)/lean+dt*1.1
+    air.sky.driftZ=(-2.4-z*22)/lean+dt*wind
+    view.update({ ...homePose(), x:0, z:-2.6 },false)
+  }
+  frame(-.01,.6)
+  expect(points.getX(0)).toBeCloseTo(-.54-.011*lean,6)
+  expect(points.getY(0)).toBeCloseTo(.15+.01*speed,6)
+  expect(points.getZ(0)).toBeCloseTo(-2.4-.006*lean,6)
+  expect(points.getX(1)).toBeCloseTo(-.54,6)
+  expect(points.getY(1)).toBeCloseTo(.15,6)
+  expect(points.getZ(1)).toBeCloseTo(-2.4,6)
+  frame(.01,.6)
+  expect(points.getX(0)).toBeCloseTo(-.54+.01*(x-.5),6)
+  expect(points.getY(0)).toBeCloseTo(.154+.01*(.81-.04905),6)
+  expect(points.getZ(0)).toBeCloseTo(-2.4,6)
+  frame(.01,-.6)
+  expect(points.getZ(0)).not.toBeCloseTo(-2.4,6)
   disposeScene(view.group)
 })

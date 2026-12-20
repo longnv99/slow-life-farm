@@ -1,6 +1,7 @@
 import { shrub } from './flowers'
 import { bank, bodies, generator, paths, land, buildings } from '../world/layout'
-import { pond } from '../world/ground'
+import { borders } from './terrainDetail'
+import { groundAt, pond } from '../world/ground'
 import { gap, nearby } from '../world/navigation'
 import type { Batch } from './batch'
 import { PineForest, type Pine } from './pine'
@@ -170,6 +171,7 @@ export function groundCover(b: Batch, low: boolean) {
       const angle = patch * Math.PI + random() * (wet > .5 ? 3.3 : 6.28)
       const tint = .73+random()*.51
       if (low && j % 3 === 0) continue
+      if (Math.abs(x)<1.6 && z>-10.5 && z< -2 && groundAt(x,z).material!=='soil') continue
       b.put('blade',color,x,-.002,z,width,height,width,0,angle,0,tint)
       if (!litter) roots.push(x,z,width*1.27)
     }
@@ -203,11 +205,32 @@ export function nature(b: Batch, low: boolean) {
   }
   b.group.add(new PineForest(trees, low))
   for (const s of [-1, 1]) {
-    for (let i = 0; i < 5; i++) hydrangea(b, (2.49 + i * .92) * s, -2.62-.41*Math.sin(i*2+s), .41+i*.07+b.random()*.27)
-    for (let i = 0; i < 4; i++) hydrangea(b, (2.64 + i * .89) * s, -7.48+.57*Math.cos(i+s), .36+i*.1+b.random()*.29)
+    for (const [x,z,size] of borders[s<0 ? 0 : 1])
+      hydrangea(b,x,z,size*(.91+.18*b.random()))
+    // One fewer shrub per bank, preserving the downstream farm sequence.
+    for (let i=0;i<46;i++) b.random()
     for (let i = 0; i < 3; i++) hydrangea(b, 14 + s * 4.1, 5.1 + i, 0.91)
     for (let i = 0; i < 4; i++) hydrangea(b, -18 + s * (2.59 + i * 0.66), 0.96, 0.79)
     hydrangea(b, s * 3.61, -1.14, .54, .68)
+  }
+  // Low ribbons of sedge, scattered daisies and mossy pebbles below
+  // the shrub canopy. Keep the east-west crossing and sign clear.
+  const verge=generator(433)
+  for(const [u,v] of [[-1.6,-3.35],[1.43,-3.14],[3.93,-2.66],[-3.99,-2.95],
+    [-1.52,-6.73],[1.86,-6.84],[-3.57,-7.22],[1.39,-9.17]] as const) {
+    for(let i=0;i<19;i++) {
+      const x=u+(verge()-.5)*.86, z=v+(verge()-.5)*.79
+      const h=.14+verge()*.26
+      if(i<3) b.put('rock',i ? '#71624b':'#72704e',x,.01,z,h,.44*h,h*.78,.1,6*x)
+      if(i%4===0) daisy(b,x,z,h*.81,i===4)
+      b.put('blade',i%3 ? '#84913c':'#657638',x,0,z,.23,h,.23,0,verge()*6)
+    }
+  }
+  for(let i=0;i<135;i++) {
+    const x=verge()*2.12-1.06,z=-3.04-verge()*7.3
+    if (groundAt(x,z).material!=='soil') continue
+    if (i%3) b.put('blade','#778341',x,0,z,.072,.027+.043*verge(),.072,0,i)
+    else b.put('rock','#927758',x,0,z,.061,.025,.043,.2,i)
   }
   wildflowers(b, low)
   return groundCover(b, low)

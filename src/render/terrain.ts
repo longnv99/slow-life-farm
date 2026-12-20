@@ -13,7 +13,7 @@ import {
 import { generator, land, radius } from '../world/layout'
 
 import type { Pose } from '../world/navigation'
-import { flags, landing, paving } from '../world/ground'
+import { flags, landing, pathStart, paving } from '../world/ground'
 import type { Surroundings } from '../world/surroundings'
 import { addStones, fieldSpan, packGrain, paintVerge, stones } from './terrainDetail'
 
@@ -61,6 +61,7 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
   }
   material.onBeforeCompile = (shader) => {
     shader.uniforms.walker = contact.feet
+    shader.uniforms.beds = { value: flags.map(row => new Vector4(...row)) }
     shader.uniforms.slabs = { value: paving.map(p => new Vector4(p.x,p.z,p.w/2,p.d/2)) }
     shader.uniforms.roofs = { value: roofs }
     shader.uniforms.damp = moisture
@@ -76,6 +77,7 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
       varying vec4 relief;
       uniform vec4 walker;
       uniform float damp;
+      uniform vec4 beds[${flags.length}];
       uniform vec4 slabs[${paving.length}];
       uniform vec4 roofs[${roofs.length}];
     ` + shader.fragmentShader
@@ -122,19 +124,36 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
       // The joints between the five paving stones are smaller than one
       // field texel. Resolve them against the actual footprints in metres.
       float slab = 0.;
-      // Flush flagstones with grass in the joints. Match the rounded
-      // footprint in groundAt, perturb only the chipped edges and colour.
-      if (abs(field.x)<1.12 && field.y>${flags.start} && field.y<${landing.front} && abs(field.y-(${flags.crossing.toFixed(1)}))>=.5) {
-        float row = floor((field.y-(${flags.start}))/${flags.row});
-        float u = abs(field.x-(${flags.bend})*sin(row*1.26));
-        vec2 q = abs(vec2(u-${flags.width/2},field.y-(${flags.start})-(row+.5)*${flags.row}))
-          -vec2(${flags.width/2},${flags.row/2})+.13;
-        float edge = length(max(q,0.))+min(max(q.x,q.y),0.)-.13+${flags.joint}+.086*(variation-.5);
-        slab = 1.-smoothstep(-.012,.012,edge);
-        float tone = fract(sin(row*14.51+step(${flags.bend}*sin(row*1.26),field.x)*9.1)*174.31);
-        vec3 slate = mix(mineral,vec3(.39,.30,.24),tone*.57)*(.74+.52*patchTone);
-        surface = mix(surface,turf*.69,(1.-smoothstep(.81,1.11,u))*.72);
-        surface = mix(surface,slate,slab)*(.48+.52*smoothstep(0.,.048,abs(edge)));
+      // Oblique beds match groundAt. Keep mineral flecks and moss out
+      // of the contact decision so wet boot marks stay on the dirt.
+      if (abs(field.x)<1.15 && field.y>${pathStart} && field.y<${landing.front}) {
+        float front = ${pathStart};
+        for (int i=0; i<${flags.length}; i++) {
+          vec4 bed = beds[i];
+          float back = bed.x+field.x*bed.y;
+          if (field.y>back+.34) continue;
+          if (bed.y!=0.) back += .053*sin(field.x*6.3+bed.x*5.);
+          if (field.y>back) { front = back; continue; }
+          float skew = (field.y-bed.x+.27)*(.14+bed.y*2.)+.035*sin(13.*field.y);
+          float split = field.x-bed.z-skew;
+          float rim = bed.w-abs(field.x-.39*bed.z+.38*skew);
+          float side = min(rim,abs(split));
+          float endGap = min(field.y-front,back-field.y);
+          float corner = .114+.038*sin(field.y*7.+field.x*6.);
+          float edge = min(min(side,endGap),.7*(side+endGap)-corner)-.034;
+          float tone = fract(bed.z*7.3+float(i)*.37+.41*step(0.,split));
+          float bevel = smoothstep(.0,.046,edge+.058*(variation-.5)+.02*grit);
+          slab = smoothstep(-.009,.009,edge);
+          vec3 slate = mix(vec3(.19,.164,.14),vec3(.44,.32,.23),tone);
+          slate = mix(slate,mineral,.32)*(.58+.79*variation+grit*.54);
+          slate *= .53+.47*bevel+.34*(1.-bevel)*step(endGap,field.y-front);
+          float growth = smoothstep(.2,.68,grain.g+.19*fibre+.14*patchTone);
+          vec3 mossBed = mix(earth*.54,turf*.89,growth);
+          mossBed = mix(mossBed,mineral,chip*.83);
+          surface = mix(surface,mossBed,smoothstep(-.21,.055,rim+.14*fibre));
+          surface = mix(surface,slate,slab)*(.64+.36*smoothstep(.0,.027,abs(edge)));
+          break;
+        }
       }
       if (abs(field.x-slabs[0].x)<1. && abs(field.y-slabs[2].y)<1.5) {
         float dist = 1.;
