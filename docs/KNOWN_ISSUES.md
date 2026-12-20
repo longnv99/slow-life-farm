@@ -1,5 +1,11 @@
 # Known issues
 
+## 09.8 · 20/12/2026 · VA-08 PARTIAL
+
+- **VA08-01 · OPEN** · Chủ dự án duyệt 09.7 và 09.7A theo [D115](DECISIONS.md), giữ VA07-01 và nghĩa vụ kiểm tay. [09.8](evidence/09.8/review.html) chờ duyệt. Kiểm độ sáng đèn, thóc, phao, rung viền kính, giọt xiên và rìa mái trên máy đích. Vật liệu tĩnh lấy mẫu tâm, chưa chia chi tiết tại biên mái.
+- **VA08-02 · OPEN** · [Chi phí](evidence/09.8/README.md) tăng chương trình và buffer. Sau tải đầu tài nguyên ổn định nhưng heap JS cần kiểm dài hơn và sau khi thoát scene. P2 Iris Xe, fill, thời gian GPU theo pass, mobile thật và mức thoải mái còn UNVERIFIED.
+- **VA08-03 · OPEN** · [D108](evidence/09.8/TESTS.md). D đạt 423 unit. Chromium 6 PASS, 17 FAIL, 83 DEFERRED_HARDWARE. [Queue 09.8](evidence/09.8/hardware.json) 100 ID, 23 ưu tiên. SAVE-01 pending và 667×375 từ PASS sang timeout, PA-01 keyboard từ bị chặn sang FAIL. Bảo lưu lần lọc sai tại C, trạng thái D và các lỗi lịch sử theo build. Ưu tiên nguy cơ save, thưởng và kẹt tương tác trước khi xét gate.
+
 ## 09.7A · 20/12/2026 · VA-07 PARTIAL
 
 - **VA07-01 · OPEN** · [Năm cặp ảnh và hai góc phụ](evidence/09.7A/review.html) chờ chủ dự án duyệt cả 09.7 và 09.7A. Kiểm khi đang lia và di chuyển, đặc biệt độ ổn định của sao, đỉnh rừng và bóng, che khuất của mây, khả năng đọc biển, dây và phao, mép mái, cửa và chân đồ. Tia giả gây vệt khi khuất nắng đã bỏ.

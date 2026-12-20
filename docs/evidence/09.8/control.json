@@ -1,0 +1,11 @@
+{
+  "diagnostic": true,
+  "events": [
+    {
+      "event": "HUD",
+      "ms": 17956.600000000093
+    }
+  ],
+  "errors": [],
+  "outcome": "page.waitForFunction: Timeout 15000ms exceeded."
+}

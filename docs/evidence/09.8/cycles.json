@@ -1,0 +1,382 @@
+[
+  {
+    "cycle": 1,
+    "condition": "day",
+    "tick": 1660,
+    "usedSize": 20527848,
+    "bytes": 3591281,
+    "buffers": 286,
+    "programs": 35,
+    "memory": {
+      "geometries": 51,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 1,
+    "condition": "low",
+    "tick": 2740,
+    "usedSize": 20974828,
+    "bytes": 3591281,
+    "buffers": 286,
+    "programs": 35,
+    "memory": {
+      "geometries": 51,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 52,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 2,
+    "condition": "day",
+    "tick": 4300,
+    "usedSize": 21338964,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 3,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 2,
+    "condition": "low",
+    "tick": 5380,
+    "usedSize": 21438432,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 60,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 3,
+    "condition": "day",
+    "tick": 6940,
+    "usedSize": 21529816,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 2,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 3,
+    "condition": "low",
+    "tick": 8020,
+    "usedSize": 21575588,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 45,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 4,
+    "condition": "day",
+    "tick": 9580,
+    "usedSize": 21628404,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 4,
+    "condition": "low",
+    "tick": 10660,
+    "usedSize": 21701528,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 55,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 5,
+    "condition": "day",
+    "tick": 12220,
+    "usedSize": 21756560,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 2,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 5,
+    "condition": "low",
+    "tick": 13300,
+    "usedSize": 21766920,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 64,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 6,
+    "condition": "day",
+    "tick": 14860,
+    "usedSize": 21740324,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 6,
+    "condition": "low",
+    "tick": 15940,
+    "usedSize": 21791300,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 52,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 7,
+    "condition": "day",
+    "tick": 17500,
+    "usedSize": 21856224,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 2,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 7,
+    "condition": "low",
+    "tick": 18580,
+    "usedSize": 21813020,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 58,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 8,
+    "condition": "day",
+    "tick": 20140,
+    "usedSize": 21841504,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 1,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 8,
+    "condition": "low",
+    "tick": 21220,
+    "usedSize": 21847332,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 63,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 9,
+    "condition": "day",
+    "tick": 22780,
+    "usedSize": 21870400,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 9,
+    "condition": "low",
+    "tick": 23860,
+    "usedSize": 21872064,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 51,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 10,
+    "condition": "day",
+    "tick": 25420,
+    "usedSize": 22206760,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 0,
+      "motes": 1,
+      "materials": 215
+    },
+    "errors": []
+  },
+  {
+    "cycle": 10,
+    "condition": "low",
+    "tick": 26500,
+    "usedSize": 21854132,
+    "bytes": 3592941,
+    "buffers": 292,
+    "programs": 36,
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "particles": {
+      "lines": 61,
+      "motes": 0,
+      "materials": 215
+    },
+    "errors": []
+  }
+]

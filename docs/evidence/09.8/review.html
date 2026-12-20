@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09.8 · Mưa bên hồ</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw 4vw 8vw;max-width:1360px;background:#f6f2e9;color:#263d34;font:16px/1.55 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav,header{border-bottom:1px solid #c8ccbb;padding-bottom:1rem}nav{font-size:.87rem}nav strong,.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.eyebrow{color:#88582c}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:.4em 0}
+h1{font-size:clamp(2.2rem,5vw,4.8rem);max-width:15em}h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+h3{font-size:1.6rem}section,header{margin-top:2.5rem}a{color:inherit;text-underline-offset:.22em}
+p{max-width:74ch;margin:.6rem 0 1.2rem}figure{margin:0}img,video{display:block;width:100%;height:auto;border-radius:.55rem;aspect-ratio:16/9;background:#292d23;object-fit:contain}
+.pair{position:relative;--cut:48%}.pair img+img{position:absolute;top:0;clip-path:inset(0 0 0 var(--cut))}
+.pair:after{position:absolute;content:'';left:var(--cut);top:0;bottom:0;width:2px;background:#fffbed;pointer-events:none}
+input{display:block;width:100%;margin:1rem auto;accent-color:#366450;cursor:ew-resize}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45rem}
+figcaption,.note{font-size:.91rem;color:#4b6153}figcaption{margin-top:.6rem}button{font:inherit;font-size:.92rem;padding:.6rem 1.2rem;background:#304f40;color:#fff;border:0;border-radius:2rem;cursor:pointer}button:hover{background:#5c3925}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.row{gap:.5rem}body{font-size:15px}nav{gap:.45rem}button{padding:.5rem .82rem}}
+
+.pair img{user-select:none}.metrics{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:.55rem;border-bottom:1px solid #d2d2be;white-space:nowrap;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+nav,header,.row{flex-wrap:wrap}header .row{gap:.7rem}header h1{width:100%}button:focus-visible,a:focus-visible{outline:3px solid #cc681e;outline-offset:3px}
+</style>
+<nav><strong>Slow Life · Lakeside Farm Retreat</strong><a href="#clip">Chuyển động</a><a href="#glass">Nhà kính</a><a href="#dock">Bến câu</a><a href="#low">Hiên</a><a href="#storm">Đêm</a></nav>
+<header><div class="eyebrow">09.8 &nbsp; / &nbsp; Mưa và mặt nước</div>
+<h1>Mưa bên hồ Đà Lạt</h1>
+<p>VA-08 PARTIAL · Chờ chủ dự án duyệt mỹ thuật. Mỗi cặp dùng cùng camera, giờ, thời tiết và tick. Kéo vạch về trái để xem bản mới hoặc đổi cả bốn cặp bằng các nút bên dưới.</p>
+<div class="row" role="group" aria-label="Chọn ảnh cho cả trang"><button data-cut="100">Trước</button><button data-cut="50">So đôi</button><button data-cut="0">Sau</button></div></header>
+<section id="clip"><div class="eyebrow">Chuyển động · Low</div><h2>Dưới tán thông</h2>
+<video controls playsinline preload="metadata" src="rain.webm"></video>
+<p class="note">Mưa xiên, lá rơi và cây lay gần lối ra bến. Ghép khung hình gameplay theo tick cố định. Không dùng clip để đo tốc độ máy.</p></section>
+<main></main>
+<footer>Chromium · 1366 × 768 · DPR 1 · SwiftShader · <a href="cost.json">Máy ảnh và bộ đếm</a> · <a href="README.md">Chi phí</a> · <a href="TESTS.md">D108</a></footer>
+<script>
+for(const [id,title,context,note] of [
+ ['glass','Giọt nước trên mái kính','01 · V5 · 14:00 · Medium','Nhìn hàng cây qua vách cuối nhà, rồi đối chiếu vệt sáng trên kính với đất và lối gỗ bên trong.'],
+ ['dock','Phao giữa những gợn mưa','02 · V4 · 14:00 · Medium','Phao cách 20 m ở pha chờ. So vệt mưa trên nền rừng, gợn ở tiền cảnh và dây câu.'],
+ ['low','Lối đất trước hiên','03 · 14:00 · Low','So độ ẩm giữa lối đi, cỏ, bậc gỗ và đá cạnh hoa cẩm tú cầu.'],
+ ['storm','Mưa dưới đèn hiên','04 · 21:00 · Medium','Kiểm độ sáng của mưa, biển chỉ đường và vệt ướt ở rìa mái.']
+]){
+ const section=document.createElement('section')
+ section.id=id
+ section.innerHTML='<div class="eyebrow">'+context+'</div><h2>'+title+'</h2><p>'+note+'</p>'+
+ '<div class="pair"><img src="before-'+id+'.webp" alt="'+title+' bản 09.7A"><img src="'+id+'.webp" alt="'+title+' bản 09.8"></div>'+
+ '<input type="range" aria-label="Tỷ lệ ảnh trước tại '+title+'" value="48" min="0" max="100">'+
+ '<div class="row"><a href="before-'+id+'.webp">09.7A · baaa426</a><a href="'+id+'.webp">09.8 · 7b60f43</a></div>'
+ section.querySelector('input').oninput=e=>section.querySelector('.pair').style.setProperty('--cut',e.target.value+'%')
+ document.querySelector('main').append(section)
+}
+for(const button of document.querySelectorAll('[data-cut]'))button.onclick=()=>{
+ for(const range of document.querySelectorAll('input')){
+   range.value=button.dataset.cut
+   range.dispatchEvent(new Event('input'))
+ }
+}
+</script></html>

@@ -38,11 +38,22 @@
 | [09.6A · Animal Refinement & Validation](evidence/09.6A/README.md) | PARTIAL | [D112](#d112) · [So ảnh và clip](evidence/09.6A/review.html) · [20 FAIL cũ](evidence/09.6A/INVESTIGATION.md) · [D108](evidence/09.6A/TESTS.md) |
 | [09.7 · Lighting & Atmosphere](../phases/09.7-lighting.md) | PARTIAL | [D113](#d113) · [So ba cặp ảnh](evidence/09.7/review.html) · [VA-07 và ENV-06](evidence/09.7/TESTS.md) |
 | [09.7A · Cinematic Lighting & Atmosphere Polish](../phases/09.7-lighting.md) | PARTIAL | [D114](#d114) · [So ảnh](evidence/09.7A/review.html) · [VA-07, ENV-06](evidence/09.7A/TESTS.md) · [Chi phí và heap](evidence/09.7A/README.md) |
+| [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d115"></a>
+
+## 09.8 · D115 · 20/12/2026 · VA-08 PARTIAL
+
+**Implementation** · Từ main `baaa426` sau [PR #7](https://github.com/longnv99/slow-life-farm/pull/7) đến code `7b60f43`. Vệt mưa, tia bắn, gợn hồ, kính, gỗ, đá và đất ướt, lá, bụi và côn trùng. [Bốn cặp và clip](evidence/09.8/review.html). [Bộ đếm](evidence/09.8/README.md) giữ pass và draw trong bốn cặp, thêm tối đa một draw khi có hạt môi trường.
+
+**Kiểm thử** · [D108 dalat098](evidence/09.8/TESTS.md), một worker. D đạt 423 unit. Chromium 6 PASS, 17 FAIL, 83 DEFERRED_HARDWARE. [Queue 09.8](evidence/09.8/hardware.json) 100 ID, 23 ưu tiên. SAVE-01 pending và 667×375 từ PASS sang timeout, PA-01 keyboard từ bị chặn sang FAIL. C ghi nhận lượt lọc sai, sau đó 12/12 unit qua. Đã xem V1–V6. Low 10 chu kỳ không tăng tài nguyên WebGL sau khi tải batch hạt. Cần đo heap dài hạn và P2 porch trên máy thật.
+
+**Development Acceptance** · [D115](DECISIONS.md) theo D85 chỉ cho phép phần hình ảnh độc lập tới PR vào main. **Art Approval** · Chủ dự án đã duyệt 09.7 và 09.7A, chờ duyệt 09.8. **Release Acceptance** · Chưa đạt. Giữ mọi issue, FAIL, UNVERIFIED, checkpoint và queue trước, kể cả VA-07 PARTIAL. Dừng tại PR, không merge, deploy hay mở 09.9.
 
 <a id="d114"></a>
 

@@ -1,5 +1,12 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## 09.8 · Mưa và môi trường
+
+- [Vệt mưa](../src/render/traces.ts) dùng buffer vị trí và độ mờ động. Hai vùng 11 và 22 m cuốn theo gió tích lũy. Giới hạn 112/264/264 slot gồm cả tia bắn. Mỗi đoạn hỏi Shelter với biên bao độ xiên, không dùng trạng thái trong nhà của camera để ẩn toàn bộ mưa. Tia bắn kiểm mặt đỡ và cả quỹ đạo. [Gợn hồ](../src/render/water.ts) lệch nhịp theo ô, giảm theo footprint và Reduced Motion.
+- [Hạt môi trường](../src/render/ambient.ts) dùng một mặt phẳng instanced, tối đa 20/36/52. Vị trí lá dựa trên cây, xét lại danh sách theo ô 4 m. Bụi theo ánh sáng, côn trùng ở vườn hoặc gần bờ, đom đóm gần bờ lúc tối. Loại vùng mái, ngoài 7 m và toàn bộ batch khi giảm chuyển động. Không đổ bóng, không vào gương. Thu hồi cùng world qua disposeScene.
+- Wetness của Atmosphere đi vào [đất](../src/render/terrain.ts), [vật liệu](../src/render/batch.ts) và [luống](../src/render/garden.ts). Nền dùng biên mái động, chi tiết tĩnh lấy mẫu ở tâm instance khi dựng. Luống có cờ lộ thiên riêng, giữ nguyên kênh moisture. Giọt tĩnh trên mặt ngoài kính nhà vườn co lại khi khô. Chưa mô phỏng dòng chảy hay hình học vi giọt.
+- [Đối chứng AA, màu và chi phí](evidence/09.8/README.md). Giữ NoToneMapping, antialias của context và HUD DOM. Không thêm pass hay texture.
+
 ## 09.7A · Trời, đường núi và ánh sáng phản xạ
 
 - [Bầu trời](../src/render/sky.ts) vẽ sau vật đục với depth test, trước vật trong suốt, không ghi depth. Hai mặt phẳng mây theo hướng nhìn nhận drift tích phân từ gió. Lớp cao kéo dài, lớp thấp có nhiễu xoay và mẫu lệch về phía nguồn sáng để tạo viền. Low dùng 7 mẫu noise2 cho mây, Medium thêm một octave, High thêm hai mẫu so với Medium. Biên độ chi tiết phụ thuộc preset khi dựng scene, không đổi shader theo giờ.

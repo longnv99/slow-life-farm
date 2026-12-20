@@ -1,0 +1,2474 @@
+{
+  "dawn-day": {
+    "hash": "7bd9c40841d226b9b35d9cbb5965be21b99425cc46ebd58b6d579a129bc283c6",
+    "tick": 1660,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 0,
+      "yaw": 0,
+      "pitch": -0.09675575656434143,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9953228235244751,
+      0.0966048613190651,
+      0,
+      0,
+      -0.0966048613190651,
+      0.9953228235244751,
+      0,
+      0,
+      -2.12003755569458,
+      -0.20576836168766022,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781499600000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 720,
+      "light": "day",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "clear"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 7,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 11,
+        "calls": 41,
+        "triangles": 564893,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "programs": 35,
+    "black": 0,
+    "clipChannel": 14
+  },
+  "dawn-still": {
+    "hash": "908d691360715028e7e54b4fbbdcdb15ef9976893a4658c83a6f7014034e7266",
+    "tick": 100,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 0,
+      "yaw": 0,
+      "pitch": -0.09675575656434143,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9953228235244751,
+      0.0966048613190651,
+      0,
+      0,
+      -0.0966048613190651,
+      0.9953228235244751,
+      0,
+      0,
+      -2.12003755569458,
+      -0.20576836168766022,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0445137023925781,
+      -1,
+      0,
+      0,
+      -18.695755004882812,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781477100000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 345,
+      "light": "dawn",
+      "rain": false,
+      "hot": false,
+      "fog": true,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "dawn",
+        "weather": "fog"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 40,
+        "triangles": 564879,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 51,
+      "textures": 12
+    },
+    "programs": 34,
+    "black": 0,
+    "clipChannel": 20
+  },
+  "dawn-storm": {
+    "hash": "8e72309929cad6c974a55aca5587e4017a13481340abf841181ff95eeeee330f",
+    "tick": 3220,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 0,
+      "yaw": 0,
+      "pitch": -0.09675575656434143,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9953228235244751,
+      0.0966048613190651,
+      0,
+      0,
+      -0.0966048613190651,
+      0.9953228235244751,
+      0,
+      0,
+      -2.12003755569458,
+      -0.20576836168766022,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "rain",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 134,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 14,
+        "calls": 41,
+        "triangles": 564879,
+        "points": 0,
+        "lines": 134
+      }
+    ],
+    "memory": {
+      "geometries": 53,
+      "textures": 12
+    },
+    "programs": 36,
+    "black": 0,
+    "clipChannel": 373
+  },
+  "dock-still": {
+    "hash": "774603f40d3ad5b3273dd0f3c3c383f7bc91f2ef507949150e8a8d64a6b24ddf",
+    "tick": 653,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": -18.020000000000053,
+      "yaw": 0,
+      "pitch": -0.10214328243111431,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9947879314422607,
+      0.1019657626748085,
+      0,
+      0,
+      -0.1019657626748085,
+      0.9947879314422607,
+      0,
+      0,
+      -3.9563212394714355,
+      17.708890914916992,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781506800000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 840,
+      "light": "day",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 3,
+      "weather": "rain",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "rain"
+      }
+    },
+    "phase": "Waiting",
+    "particles": {
+      "lines": 219,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 7,
+        "calls": 40,
+        "triangles": 439631,
+        "points": 0,
+        "lines": 327
+      }
+    ],
+    "memory": {
+      "geometries": 72,
+      "textures": 13
+    },
+    "programs": 40,
+    "black": 0,
+    "clipChannel": 25
+  },
+  "dusk-day": {
+    "hash": "3d22be34c8bbf8740dc9e009663a314a97bdbb39070b010bc524580e0ef2572a",
+    "tick": 2213,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": -18.020000000000053,
+      "yaw": 0,
+      "pitch": -0.10214328243280743,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9947879314422607,
+      0.1019657626748085,
+      0,
+      0,
+      -0.1019657626748085,
+      0.9947879314422607,
+      0,
+      0,
+      -3.9563212394714355,
+      17.708890914916992,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781499600000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 720,
+      "light": "day",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "clear"
+      }
+    },
+    "phase": "Bite",
+    "particles": {
+      "lines": 0,
+      "motes": 12,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 9,
+        "calls": 42,
+        "triangles": 450807,
+        "points": 0,
+        "lines": 108
+      }
+    ],
+    "memory": {
+      "geometries": 73,
+      "textures": 13
+    },
+    "programs": 40,
+    "black": 0,
+    "clipChannel": 397
+  },
+  "dusk-still": {
+    "hash": "e2a8e315f35ab0a060bbd2b8fe093e984d807cd973c5c90e62873171ceac2b05",
+    "tick": 653,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": -18.020000000000053,
+      "yaw": 0,
+      "pitch": -0.10214328243111431,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9947879314422607,
+      0.1019657626748085,
+      0,
+      0,
+      -0.1019657626748085,
+      0.9947879314422607,
+      0,
+      0,
+      -3.9563212394714355,
+      17.708890914916992,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781521500000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1085,
+      "light": "dusk",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 2,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "dusk",
+        "weather": "clear"
+      }
+    },
+    "phase": "Waiting",
+    "particles": {
+      "lines": 0,
+      "motes": 13,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 7,
+        "calls": 40,
+        "triangles": 439657,
+        "points": 0,
+        "lines": 108
+      }
+    ],
+    "memory": {
+      "geometries": 72,
+      "textures": 13
+    },
+    "programs": 40,
+    "black": 0,
+    "clipChannel": 281
+  },
+  "dusk-storm": {
+    "hash": "588d4701c5ec374a113e84129365046cd7a1239fe523e8aa55d23cb998455806",
+    "tick": 3773,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": -18.020000000000053,
+      "yaw": 0,
+      "pitch": -0.10214328243111431,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9947879314422607,
+      0.1019657626748085,
+      0,
+      0,
+      -0.1019657626748085,
+      0.9947879314422607,
+      0,
+      0,
+      -3.9563212394714355,
+      17.708890914916992,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "rain",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 224,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 11,
+        "calls": 30,
+        "triangles": 428991,
+        "points": 0,
+        "lines": 224
+      }
+    ],
+    "memory": {
+      "geometries": 76,
+      "textures": 13
+    },
+    "programs": 43,
+    "black": 0,
+    "clipChannel": 0
+  },
+  "garden-day": {
+    "hash": "615339e868112a7a44ec25c105af23324c4d6c34b76f697621b3995024626fb2",
+    "tick": 2310,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 17.092500000000076,
+      "y": 2.13,
+      "z": -4.10749999999999,
+      "yaw": 3.0513621351904856,
+      "pitch": -0.5524848418737679,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.9959319829940796,
+      -0.047289106994867325,
+      0.07670212537050247,
+      0,
+      1.3877787807814457e-17,
+      0.8512231111526489,
+      0.5248039960861206,
+      0,
+      -0.09010813385248184,
+      0.5226690769195557,
+      -0.8477603197097778,
+      0,
+      16.652849197387695,
+      1.1420471668243408,
+      -5.911038875579834,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781499600000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 720,
+      "light": "day",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "clear"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 22,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 58,
+        "triangles": 810385,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 78,
+      "textures": 23
+    },
+    "programs": 45,
+    "black": 0,
+    "clipChannel": 191
+  },
+  "garden-still": {
+    "hash": "79e668310f3e60986ca6f5a687a832f93fcf1ed167471bde00ae8650117f1b7f",
+    "tick": 750,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 17.092500000000076,
+      "y": 2.13,
+      "z": -4.10749999999999,
+      "yaw": 3.0513621351904856,
+      "pitch": -0.5524848418737679,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.9959319829940796,
+      -0.047289106994867325,
+      0.07670212537050247,
+      0,
+      1.3877787807814457e-17,
+      0.8512231111526489,
+      0.5248039960861206,
+      0,
+      -0.09010813385248184,
+      0.5226690769195557,
+      -0.8477603197097778,
+      0,
+      16.652849197387695,
+      1.1420471668243408,
+      -5.911038875579834,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781492400000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 600,
+      "light": "day",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "clear"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 22,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 6,
+        "calls": 58,
+        "triangles": 810385,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 78,
+      "textures": 23
+    },
+    "programs": 45,
+    "black": 0,
+    "clipChannel": 118
+  },
+  "garden-storm": {
+    "hash": "2d0fc8519dd69c733ff45768077004f868f5f34ab3a874e5253114b7b0aed6f5",
+    "tick": 3870,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 17.092500000000076,
+      "y": 2.13,
+      "z": -4.10749999999999,
+      "yaw": 3.0513621351904856,
+      "pitch": -0.5524848418737679,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.9959319829940796,
+      -0.047289106994867325,
+      0.07670212537050247,
+      0,
+      1.3877787807814457e-17,
+      0.8512231111526489,
+      0.5248039960861206,
+      0,
+      -0.09010813385248184,
+      0.5226690769195557,
+      -0.8477603197097778,
+      0,
+      16.652849197387695,
+      1.1420471668243408,
+      -5.911038875579834,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "rain",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 215,
+      "motes": 1,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 10,
+        "calls": 59,
+        "triangles": 789307,
+        "points": 0,
+        "lines": 215
+      }
+    ],
+    "memory": {
+      "geometries": 79,
+      "textures": 23
+    },
+    "programs": 46,
+    "black": 0,
+    "clipChannel": 0
+  },
+  "glass-day": {
+    "hash": "3d12ad8b20d93dfe36b91bc2482983c00e9b9e9607566d0d0f03708544bb76e1",
+    "tick": 2406,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 14.000833333333397,
+      "y": 2.13,
+      "z": 10.820833333333345,
+      "yaw": 3.141592653589793,
+      "pitch": -0.1302114429643964,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -1,
+      -1.5901280035633526e-17,
+      1.2142795663574692e-16,
+      0,
+      0,
+      0.9915344715118408,
+      0.1298438012599945,
+      0,
+      -1.2246468525851679e-16,
+      0.1298438012599945,
+      -0.9915344715118408,
+      0,
+      14.000833511352539,
+      -3.516986608505249,
+      10.452661514282227,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781499600000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 720,
+      "light": "day",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "clear"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 11,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 33,
+        "triangles": 707799,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 60,
+      "textures": 13
+    },
+    "programs": 41,
+    "black": 0,
+    "clipChannel": 7
+  },
+  "glass-still": {
+    "hash": "f7718fa734ea387c63b1ea4c9334c373e23d3715226780ce11c7ce4ea663d945",
+    "tick": 846,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 14.000833333333397,
+      "y": 2.13,
+      "z": 10.820833333333345,
+      "yaw": 3.141592653589793,
+      "pitch": -0.1302114429643964,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -1,
+      -1.5901280035633526e-17,
+      1.2142795663574692e-16,
+      0,
+      0,
+      0.9915344715118408,
+      0.1298438012599945,
+      0,
+      -1.2246468525851679e-16,
+      0.1298438012599945,
+      -0.9915344715118408,
+      0,
+      14.000833511352539,
+      -3.516986608505249,
+      10.452661514282227,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781506800000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 840,
+      "light": "day",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 3,
+      "weather": "rain",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 138,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 6,
+        "calls": 34,
+        "triangles": 707793,
+        "points": 0,
+        "lines": 138
+      }
+    ],
+    "memory": {
+      "geometries": 59,
+      "textures": 13
+    },
+    "programs": 40,
+    "black": 0,
+    "clipChannel": 0
+  },
+  "glass-storm": {
+    "hash": "b41aacd144e3b5262027264c62ce5c11bb3cf0b7cad1af4265d77d705b69a43a",
+    "tick": 3966,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 14.000833333333397,
+      "y": 2.13,
+      "z": 10.820833333333345,
+      "yaw": 3.141592653589793,
+      "pitch": -0.1302114429643964,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -1,
+      -1.5901280035633526e-17,
+      1.2142795663574692e-16,
+      0,
+      0,
+      0.9915344715118408,
+      0.1298438012599945,
+      0,
+      -1.2246468525851679e-16,
+      0.1298438012599945,
+      -0.9915344715118408,
+      0,
+      14.000833511352539,
+      -3.516986608505249,
+      10.452661514282227,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "rain",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 154,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 10,
+        "calls": 33,
+        "triangles": 707777,
+        "points": 0,
+        "lines": 154
+      }
+    ],
+    "memory": {
+      "geometries": 60,
+      "textures": 13
+    },
+    "programs": 41,
+    "black": 0,
+    "clipChannel": 0
+  },
+  "hens-day": {
+    "hash": "9ce78b38e805e1e1f4425fca9232b9e1b89e6497a8acb7f085325a50979ed5a2",
+    "tick": 3125,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 23.805833333333233,
+      "y": 2.13,
+      "z": 5.2999999999999865,
+      "yaw": 2.327630832353585,
+      "pitch": -0.5146311266635686,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.6866235136985779,
+      -0.35784590244293213,
+      0.6328462958335876,
+      0,
+      8.326672684688674e-17,
+      0.8704743385314941,
+      0.49221378564834595,
+      0,
+      -0.7270131707191467,
+      0.33796557784080505,
+      -0.5976881980895996,
+      0,
+      20.198814392089844,
+      4.8734917640686035,
+      -12.946101188659668,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781499600000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 720,
+      "light": "day",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "clear"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 11,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 67,
+        "triangles": 650467,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 89,
+      "textures": 23
+    },
+    "programs": 45,
+    "black": 0,
+    "clipChannel": 8396
+  },
+  "hens-still": {
+    "hash": "f433ad8225d811bbfe1e15e901d65ddbaf496b4abeb4a0342d9bd63385b4ab77",
+    "tick": 1565,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 23.805833333333233,
+      "y": 2.13,
+      "z": 5.2999999999999865,
+      "yaw": 2.327630832353585,
+      "pitch": -0.5146311266635686,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.6866235136985779,
+      -0.35784590244293213,
+      0.6328462958335876,
+      0,
+      8.326672684688674e-17,
+      0.8704743385314941,
+      0.49221378564834595,
+      0,
+      -0.7270131707191467,
+      0.33796557784080505,
+      -0.5976881980895996,
+      0,
+      20.198814392089844,
+      4.8734917640686035,
+      -12.946101188659668,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781485200000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 480,
+      "light": "day",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "clear"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 12,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 6,
+        "calls": 68,
+        "triangles": 665397,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 89,
+      "textures": 23
+    },
+    "programs": 45,
+    "black": 0,
+    "clipChannel": 6217
+  },
+  "hens-storm": {
+    "hash": "08186492c9db8b96e5bdebf47cdad01154ab62abaeb0530a5060b2fa1a678520",
+    "tick": 4685,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 23.805833333333233,
+      "y": 2.13,
+      "z": 5.2999999999999865,
+      "yaw": 2.327630832353585,
+      "pitch": -0.5146311266635686,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.6866235136985779,
+      -0.35784590244293213,
+      0.6328462958335876,
+      0,
+      8.326672684688674e-17,
+      0.8704743385314941,
+      0.49221378564834595,
+      0,
+      -0.7270131707191467,
+      0.33796557784080505,
+      -0.5976881980895996,
+      0,
+      20.198814392089844,
+      4.8734917640686035,
+      -12.946101188659668,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "rain",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 208,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 10,
+        "calls": 68,
+        "triangles": 662321,
+        "points": 0,
+        "lines": 208
+      }
+    ],
+    "memory": {
+      "geometries": 91,
+      "textures": 24
+    },
+    "programs": 46,
+    "black": 0,
+    "clipChannel": 0
+  },
+  "high-still": {
+    "hash": "7ba16a893f85ec7926ec756f6e51c231aecd521d46745414bf03157b5fcf5083",
+    "tick": 100,
+    "quality": "high",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 0,
+      "yaw": 0,
+      "pitch": -0.09675575656434143,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9953228235244751,
+      0.0966048613190651,
+      0,
+      0,
+      -0.0966048613190651,
+      0.9953228235244751,
+      0,
+      0,
+      -2.12003755569458,
+      -0.20576836168766022,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781506800000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 840,
+      "light": "day",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 3,
+      "weather": "rain",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 142,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 41,
+        "triangles": 564879,
+        "points": 0,
+        "lines": 142
+      }
+    ],
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "programs": 37,
+    "black": 0,
+    "clipChannel": 0
+  },
+  "home-day": {
+    "hash": "fc6010bc49013c0786552a2353477a01151832b49b3945628cdcd64c6c1899cf",
+    "tick": 1755,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 4.019166666666659,
+      "yaw": 2.072060591666479,
+      "pitch": -0.15492231987081348,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.4805346429347992,
+      -0.1353202909231186,
+      0.8664726614952087,
+      0,
+      0,
+      0.9880235195159912,
+      0.15430335700511932,
+      0,
+      -0.8769757151603699,
+      0.07414810359477997,
+      -0.47477954626083374,
+      0,
+      3.5247116088867188,
+      -2.402503728866577,
+      1.5795519351959229,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781499600000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 720,
+      "light": "day",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "clear"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 1,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 46,
+        "triangles": 494017,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 71,
+      "textures": 16
+    },
+    "programs": 39,
+    "black": 0,
+    "clipChannel": 1065
+  },
+  "home-still": {
+    "hash": "25f56fbed1c75d39484cb076c9ee50f614d9fadb1050a30460d7e6d07484385f",
+    "tick": 195,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 4.019166666666659,
+      "yaw": 2.072060591666479,
+      "pitch": -0.15492231987081348,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.4805346429347992,
+      -0.1353202909231186,
+      0.8664726614952087,
+      0,
+      0,
+      0.9880235195159912,
+      0.15430335700511932,
+      0,
+      -0.8769757151603699,
+      0.07414810359477997,
+      -0.47477954626083374,
+      0,
+      3.5247116088867188,
+      -2.402503728866577,
+      1.5795519351959229,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": false,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "normal",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "clear"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 0,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 6,
+        "calls": 45,
+        "triangles": 494015,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "memory": {
+      "geometries": 70,
+      "textures": 16
+    },
+    "programs": 38,
+    "black": 0,
+    "clipChannel": 511
+  },
+  "home-storm": {
+    "hash": "8aa7dec3baf91e474126b80f78a23276201317c0d24c18868a762e9857073493",
+    "tick": 3315,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 4.019166666666659,
+      "yaw": 2.072060591666479,
+      "pitch": -0.15492231987081348,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      -0.4805346429347992,
+      -0.1353202909231186,
+      0.8664726614952087,
+      0,
+      0,
+      0.9880235195159912,
+      0.15430335700511932,
+      0,
+      -0.8769757151603699,
+      0.07414810359477997,
+      -0.47477954626083374,
+      0,
+      3.5247116088867188,
+      -2.402503728866577,
+      1.5795519351959229,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0001904964447021,
+      -1,
+      0,
+      0,
+      -0.08000762015581131,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "rain",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 102,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 10,
+        "calls": 46,
+        "triangles": 494015,
+        "points": 0,
+        "lines": 102
+      }
+    ],
+    "memory": {
+      "geometries": 72,
+      "textures": 16
+    },
+    "programs": 40,
+    "black": 0,
+    "clipChannel": 573
+  },
+  "low-still": {
+    "hash": "46591fbd4aa9f5bd3015e160b2e045a74d42d617d73ebae0b5c2cebc2e3d9ef6",
+    "tick": 100,
+    "quality": "low",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 0,
+      "yaw": 0,
+      "pitch": -0.09675575656434143,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9953228235244751,
+      0.0966048613190651,
+      0,
+      0,
+      -0.0966048613190651,
+      0.9953228235244751,
+      0,
+      0,
+      -2.12003755569458,
+      -0.20576836168766022,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0445137023925781,
+      -1,
+      0,
+      0,
+      -18.695755004882812,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781506800000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 840,
+      "light": "day",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 3,
+      "weather": "rain",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 58,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 40,
+        "triangles": 530705,
+        "points": 0,
+        "lines": 58
+      }
+    ],
+    "memory": {
+      "geometries": 51,
+      "textures": 12
+    },
+    "programs": 35,
+    "black": 0,
+    "clipChannel": 0
+  },
+  "reduced-still": {
+    "hash": "e33bb500592d7a9981beb3a32be86a50125420f9be5acc609d5bb19a6dfb0260",
+    "tick": 100,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 0,
+      "yaw": 0,
+      "pitch": -0.09675575656434143,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9953228235244751,
+      0.0966048613190651,
+      0,
+      0,
+      -0.0966048613190651,
+      0.9953228235244751,
+      0,
+      0,
+      -2.12003755569458,
+      -0.20576836168766022,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0445137023925781,
+      -1,
+      0,
+      0,
+      -18.695755004882812,
+      0
+    ],
+    "steady": true,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781506800000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 840,
+      "light": "day",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 3,
+      "weather": "rain",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 133,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 41,
+        "triangles": 564879,
+        "points": 0,
+        "lines": 133
+      }
+    ],
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "programs": 35,
+    "black": 0,
+    "clipChannel": 0
+  },
+  "storm-still": {
+    "hash": "2457f4564c18f90598b94e6bcd27aa60ac7fb95986f19e8cb445fc659a49170d",
+    "tick": 100,
+    "quality": "medium",
+    "size": [
+      1366,
+      768,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 0,
+      "yaw": 0,
+      "pitch": -0.09675575656434143,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9953228235244751,
+      0.0966048613190651,
+      0,
+      0,
+      -0.0966048613190651,
+      0.9953228235244751,
+      0,
+      0,
+      -2.12003755569458,
+      -0.20576836168766022,
+      1
+    ],
+    "projection": [
+      0.8029412031173706,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0445137023925781,
+      -1,
+      0,
+      0,
+      -18.695755004882812,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781532000000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 1260,
+      "light": "night",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 1,
+      "weather": "rain",
+      "night": true,
+      "water": {
+        "light": "night",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 137,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 41,
+        "triangles": 564879,
+        "points": 0,
+        "lines": 137
+      }
+    ],
+    "memory": {
+      "geometries": 52,
+      "textures": 12
+    },
+    "programs": 35,
+    "black": 0,
+    "clipChannel": 373
+  },
+  "touch-still": {
+    "hash": "71a67d666e835bfa872b77e86c9ac6ec50989513b55425cd00f361eee96f6594",
+    "tick": 100,
+    "quality": "low",
+    "size": [
+      844,
+      390,
+      1
+    ],
+    "eye": {
+      "x": 0,
+      "y": 2.13,
+      "z": 0,
+      "yaw": 0,
+      "pitch": -0.09675575656434143,
+      "roll": 0,
+      "fov": 70
+    },
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.9953228235244751,
+      0.0966048613190651,
+      0,
+      0,
+      -0.0966048613190651,
+      0.9953228235244751,
+      0,
+      0,
+      -2.12003755569458,
+      -0.20576836168766022,
+      1
+    ],
+    "projection": [
+      0.6599262356758118,
+      0,
+      0,
+      0,
+      0,
+      1.4281480312347412,
+      0,
+      0,
+      0,
+      0,
+      -1.0445137023925781,
+      -1,
+      0,
+      0,
+      -18.695755004882812,
+      0
+    ],
+    "steady": false,
+    "sky": {
+      "version": 1,
+      "sampledAtMs": 1781506800000,
+      "source": "simulation",
+      "mode": "da-lat",
+      "seed": 808,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "direction": 270,
+      "rise": 330,
+      "set": 1095,
+      "localMinute": 840,
+      "light": "day",
+      "rain": true,
+      "hot": false,
+      "fog": false,
+      "windMps": 3,
+      "weather": "rain",
+      "night": false,
+      "water": {
+        "light": "day",
+        "weather": "rain"
+      }
+    },
+    "phase": "Idle",
+    "particles": {
+      "lines": 58,
+      "motes": 0,
+      "materials": 215
+    },
+    "passes": [
+      {
+        "target": null,
+        "shadow": 0,
+        "frame": 8,
+        "calls": 41,
+        "triangles": 533545,
+        "points": 0,
+        "lines": 58
+      }
+    ],
+    "memory": {
+      "geometries": 51,
+      "textures": 12
+    },
+    "programs": 35,
+    "black": 0,
+    "clipChannel": 0
+  }
+}

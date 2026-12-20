@@ -486,3 +486,11 @@ Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5]
 **Development Acceptance** · Theo D85, chủ dự án cho phép tinh chỉnh hình ảnh độc lập trên `phase-09.7-lighting` từ `80f0ba0` của [PR #7](https://github.com/longnv99/slow-life-farm/pull/7). Phạm vi gồm trời, mây, cảnh xa, chiếu sáng và phản chiếu, nội thất, kiểm tra heap Low và điều tra ENV-06. D108 một worker, phiên `dalat097a`, scene,environment,water, P2 porch / iris097a. Giữ mô phỏng, thời gian, thời tiết, mặt bằng, model, thao tác và save. Dừng ở cập nhật PR #7, không merge, deploy hoặc mở 09.8.
 
 **Release Acceptance** · VA-06 và VA-07 vẫn PARTIAL. Bảo lưu D113, toàn bộ issue, FAIL, UNVERIFIED, kết quả, checkpoint, [hàng đợi 09.7](evidence/09.7/hardware.json) và nghĩa vụ máy thật cũ. Không chạy lại hoặc gộp hàng đợi cũ trên Cloud.
+
+## D115 · 20/12/2026 · Duyệt 09.7, 09.7A và giao 09.8
+
+**Art Approval** · Chủ dự án xác nhận duyệt 09.7 và 09.7A. [PR #7](https://github.com/longnv99/slow-life-farm/pull/7) đã nhập main ở `baaa426`. Các dòng chờ duyệt của D113–114 ghi nhận thời điểm cũ. Chủ dự án giữ quyền duyệt cuối [09.8](evidence/09.8/review.html).
+
+**Development Acceptance** · Theo D85, dù VA-07 và các gate trước vẫn PARTIAL, chủ dự án cho phép toàn bộ phần hình ảnh độc lập của [09.8](../phases/09.8-effects.md), từ main sạch `baaa426` đến PR của `phase-09.8-effects`. Giữ Shelter và thời gian ướt/khô, không đổi mô phỏng, tương tác, thưởng hay lưu trữ. D108, một worker, phiên dalat098, P2 porch / iris098. Giữ AA và màu đã duyệt sau [thử mẫu](evidence/09.8/README.md). Không thêm pass. Dừng ở PR, không tự merge, triển khai production hoặc mở 09.9.
+
+**Release Acceptance** · Chưa đạt. Bảo lưu từng gate, issue, FAIL, UNVERIFIED, checkpoint và nghĩa vụ máy thật, kể cả [09.7A](evidence/09.7A/TESTS.md). Tách riêng từng build. Xét lại VA-08 với [kết quả và hàng đợi](evidence/09.8/TESTS.md), kiểm tay và máy đích.
