@@ -2,6 +2,7 @@
 
 ## D108 · Hạ tầng kiểm thử · 20/12/2026
 
+- **D108 · Bổ sung theo project** · Lỗi loại nhầm Chrome và Edge khi thiếu Chromium đã được sửa và kiểm bằng ma trận giả lập. [Hồ sơ mới](evidence/testing/gpu-projects/README.md) ghi kết quả Cloud và [hàng đợi hiện hành](evidence/testing/gpu-projects/remaining.json). GPU và browser thương hiệu trên Windows còn UNVERIFIED. Giữ QA108-01 dưới đây là mốc lịch sử của `f1e83fe`.
 - **QA108-01 · OPEN** · Cần đối chiếu [13 ca còn lại](evidence/testing/hybrid-hardware.json) trên Windows có GPU thật. Năm ca FAIL gồm loading, hai PA-01, depth và thao tác cuối SAVE-01 v5. Sáu ca chưa chạy vướng cùng điều kiện đi bộ, hai ca cần đo riêng. Xem [kết quả, lệnh và rủi ro](evidence/testing/hybrid.md). Chưa chạy đối chứng P1–P3, khôi phục khi ngắt trên Windows hay máy thật. Người phụ trách kiểm máy đích xác minh trước khi xét phần bị ảnh hưởng. Chặn ngay khi phát hiện mất dữ liệu, sai thưởng, crash hoặc kẹt luồng. Giữ VA04-01 và mọi FAIL cũ.
 
 ## 09.4 · [Nước và câu cá](evidence/09.4/README.md) · 20/12/2026

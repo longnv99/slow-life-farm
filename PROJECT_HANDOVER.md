@@ -9,6 +9,7 @@
 
 - Mốc mới là main `ac9c65e` đã tích hợp PR #3. D107 và trạng thái VA-04 PARTIAL vẫn giữ nguyên. Không dùng thay đổi hạ tầng để kết luận 09.4, duyệt mỹ thuật hoặc mở 09.5.
 - Đọc [chiến lược](docs/TEST_STRATEGY.md), [hồ sơ đối chứng](docs/evidence/testing/hybrid.md) và [checkpoint](docs/PROGRESS.md#d108). Tất cả task dùng CLI A–E và cùng session. Đọc số bắt buộc, số chạy hiện tại, cache và việc cần Local. Lệnh bù danh sách chạy trên máy thật, giữ cả lỗi gốc. Không gộp PASS giữa thiết bị.
+- [Bổ sung D108 trên `3bfac01`](docs/evidence/testing/gpu-projects/README.md) sửa Chrome và Edge độc lập. Đọc `machine.browsers` theo project. GPU thật, Windows, kênh Chrome và Edge thật và P1–P3 còn UNVERIFIED. Khi cần bù dùng [hàng đợi cùng phiên bản runner](docs/evidence/testing/gpu-projects/remaining.json), không dùng lại checksum của bản cũ.
 - Kiểm lại [D107](docs/evidence/09.4/stabilization/README.md) trên GPU thật cho HUD, mở túi sau reload, W ra bến, P08, PB-02, câu, phần thưởng và P2 dock. Giữ quyền duyệt của chủ dự án. Các mục dưới đây ghi trạng thái lịch sử tại thời điểm bàn giao.
 
 ### 09.4 · D106 · 20/12/2026 · VA-04 PARTIAL

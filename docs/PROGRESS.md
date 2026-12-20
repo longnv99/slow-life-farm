@@ -42,6 +42,8 @@ Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, ne
 
 ## D108 · 20/12/2026 · Hạ tầng kiểm thử toàn dự án
 
+**Bổ sung sau review · PARTIAL** · [Đối chứng theo project](evidence/testing/gpu-projects/README.md) từ `d0b5a4f` đến `3bfac01`. Chrome, Edge và cả hai cùng lúc đã được phân bổ đúng trong mô phỏng, không cần Chromium cho P0. Xác nhận hàng đợi và resume với hai kênh bị thiếu trên Cloud. Kiểm tĩnh, 73/73 chiến lược, 65/65 unit, một ca WebGL2 đạt. D T2 Standard/P0 trên SwiftShader chạy 6 ca, 1 PASS, 5 FAIL trong 310,971 s. V6 trượt ở lần chờ thế giới đầu tiên, cả khi chạy riêng. [14 ID còn lại](evidence/testing/gpu-projects/remaining.json) gồm 13 mục cũ và v6. Không có snapshot nghiệm thu mới. Windows, GPU thật và P1–P3 UNVERIFIED. Hồ sơ đợt đầu ở dưới.
+
 **Phạm vi** · Nhánh `infra/hybrid-testing-strategy` từ main `ac9c65e`. [Chiến lược](TEST_STRATEGY.md) · [Bằng chứng, mô phỏng và lệnh](evidence/testing/hybrid.md) · [Đối chứng tick](evidence/testing/hybrid-control.json). CLI tự nhận diện host và WebGL, phân bổ Cloud và Local, kiểm cache và nhóm lỗi, lưu checkpoint và xuất hàng đợi Windows. Không thay đổi game hoặc đồ họa.
 
 **Đã thử** · Session `hybrid108`. T2 Standard/P0 tại `85cad37`, 60/60 chiến lược, 65/65 unit, static, typecheck, lint và build đạt. Trong 15 ca bắt buộc chạy 7 ca trên SwiftShader. Lượt D 393,932 s, 2 PASS và 5 FAIL. Dùng log này và một lượt đối chứng W trên cùng build để kiểm sửa `f1e83fe`. Giữ hai kết quả đạt và năm lỗi, còn 6 BLOCKED_ENVIRONMENT và 2 DEFERRED_HARDWARE. Runner mới qua 61/61 chiến lược, typecheck và lint. Discovery giữ đủ ID. Mô phỏng D107 giảm từ 106 xuống tối đa 23 ca trên Cloud, giữ đủ 106 nghĩa vụ.

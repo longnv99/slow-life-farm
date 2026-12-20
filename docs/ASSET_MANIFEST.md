@@ -2,6 +2,8 @@
 
 ## D108 · Hạ tầng kiểm thử · 20/12/2026
 
+[Bổ sung kiểm tra GPU theo project](evidence/testing/gpu-projects/README.md) gồm báo cáo và danh sách công việc ngoài dist. Không thêm tài sản hoặc giấy phép mới.
+
 Không thêm hoặc đổi tài sản game. [Hồ sơ kiểm thử](evidence/testing/hybrid.md) chỉ lưu báo cáo, trace và danh sách ca ngoài dist. Ảnh và video từ `--review` ở thư mục riêng của lượt chạy, không tự ghi vào bằng chứng lịch sử hay thay duyệt mỹ thuật.
 
 ## 09.4 · Mặt nước và dụng cụ câu · 20/12/2026

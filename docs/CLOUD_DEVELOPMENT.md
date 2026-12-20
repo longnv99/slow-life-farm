@@ -69,10 +69,13 @@ Theo [D108 và cách đọc plan](TEST_STRATEGY.md), chạy A–E cùng CLI trê
 | T0 và kiểm công cụ | Không khởi động browser | Như Cloud |
 | Unit, integration, dữ liệu | Theo diff và sàn, chặn ngay khi sai trạng thái hay có nguy cơ mất dữ liệu | Xác nhận phần liên quan và bản đích |
 | Chromium | Smoke WebGL2, shader, fallback, kho/lưu và mẫu tải, di chuyển. Dừng đúng nhóm khi đủ đối chứng, giữ FAIL, chạy nhóm độc lập. | Đủ các ca còn thiếu, camera, chạm, hoạt ảnh, tương tác thời gian thực, loading và nhịp khung |
+| Chrome và Edge | Thu ID theo cấu hình desktop. Giữ mục chưa xác minh khi thiếu kênh, chuyển phần cần GPU sang hàng đợi. | Từng kênh chạy khi probe riêng xác nhận GPU. P0 không cần cài Chromium nếu chỉ chọn hai kênh này. |
 | P1–P3 | Ghi DEFERRED_HARDWARE, không đo hoặc tự nâng P1 trên máy này | Baseline và bản sau cùng máy, cùng điều kiện theo Budget. P3 còn kiểm thủ công |
 | Ảnh và clip | Targeted với `--name` và `--review`, hoặc replay riêng theo phase | Playtest, máy thật và duyệt cuối |
 
 Host và renderer là hai quan sát riêng. `machine.browsers` ghi WebGL2 cùng cờ khởi động Playwright và phiên bản browser. ANGLE, Vulkan, cờ GPU hay WebGL2 hoạt động chưa xác nhận GPU thật. Trước phép đo, kiểm lại chuỗi renderer của canvas game. Trên laptop render phần mềm, giữ nguyên giới hạn Cloud. Nếu probe không mở được browser, xem lỗi, sửa cài đặt hoặc môi trường và xác minh lại.
+
+Kiểm riêng `machine.browsers.chromium`, `.chrome` và `.edge` theo tập được chọn. Trạng thái tổng hợp không cấp quyền chạy ca hoặc đo. Khi có cả GPU thật lẫn phần mềm, giữ giới hạn theo từng project. P1–P3 luôn kiểm Chromium. Hàng đợi chạy dở ghi tệp `remaining.json`, không ghi đè bản nhập. Dùng mã riêng và cùng lệnh với `--resume` nếu tiếp tục trong cùng điều kiện.
 
 Dùng `test:report -- --session <mã>` xem checkpoint và `hardware.command`. Bàn giao tệp JSON cùng nguồn cho máy Windows. Ví dụ `npm run test:hardware -- --queue test-results/hardware-water01.json --workers 1`. Nhiều tệp tương thích dùng nhiều cờ `--queue`. [Hướng dẫn tiếp tục](TEST_STRATEGY.md) mô tả khóa nguồn, trường hợp không được gộp, exit 1/2 và xử lý sau khi bị ngắt. Không sao chép PASS hay khởi động lại toàn bộ phạm vi vì đổi máy. Đối chiếu lại các ID với AC và ghi phần cần playtest, điện thoại, stress và duyệt hình.
 

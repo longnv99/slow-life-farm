@@ -19,6 +19,8 @@ Thiếu điện thoại không tự chặn phát triển độc lập. Lỗi xá
 
 Áp dụng [D108](TEST_STRATEGY.md) trước mỗi lượt. Đối chiếu ba tập riêng gồm ID bắt buộc, ID đã chạy trên máy hiện tại và ID cần máy thật. Một ID hoàn thành trong mẫu Cloud vẫn có thể cần kiểm thời gian thực trên máy đích. Không cộng chồng hai tập.
 
+Ghi project, kênh, phiên bản và renderer theo từng ID. Chrome hoặc Edge độc lập có thể đạt yêu cầu phần cứng của chính kênh đó. P1–P3 cần xác minh riêng Chromium và đối chiếu renderer canvas. Không dùng GPU của project khác, cờ thủ công hoặc kết quả mô phỏng để xác nhận. Khi thiếu kênh hay renderer bị ẩn, giữ phần máy thật UNVERIFIED. Một lượt bù chỉ cập nhật hồ sơ của các ID thực sự được kiểm. Giữ FAIL trước đó trong hồ sơ nguồn.
+
 | Trạng thái | Bằng chứng và cách xử lý |
 |---|---|
 | PASS | Đã thực thi, đủ assertion và báo cáo đúng phạm vi, giữ hồ sơ gốc. |
