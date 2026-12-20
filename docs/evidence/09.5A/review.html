@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09.5A · Một vòng quanh vườn</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f3e7;color:#233d32;font:16px/1.6 system-ui;max-width:1150px;width:92%;margin:3rem auto}
+header{border-bottom:1px solid #b7b8a4;padding-bottom:1.3em}
+h1,h2{font:normal clamp(32px,5.7vw,72px)/1.1 Georgia,serif;margin:.3em 0}
+h2{font-size:clamp(26px,3.5vw,43px);margin-top:1.3em}
+small{color:#884222;letter-spacing:.09em}
+a{color:#385d40;text-underline-offset:.25em}
+nav,label,footer{display:flex;flex-wrap:wrap;gap:1em;align-items:center}
+nav{gap:.6em 1.6em}
+figure{margin:0}
+img,video{display:block;width:100%;height:auto}
+section{position:relative;overflow:hidden;background:#22372c}
+section img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}
+section::after{content:"";position:absolute;inset:0 auto 0 var(--cut,50%);border-left:2px solid ivory;pointer-events:none}
+label,figcaption{padding:.55em 0}
+input{flex:1;accent-color:#934f28;min-width:6rem}
+aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1em}
+video{max-width:800px}
+p{max-width:78ch}
+footer{margin-top:2em;border-top:1px solid #b7b8a4;padding-top:1em}
+</style>
+<header>
+<small>SLOW LIFE &nbsp; / &nbsp; LAKESIDE FARM RETREAT &nbsp; · &nbsp; 09.5A</small>
+<h1>Một vòng quanh vườn</h1>
+<p>Kéo thanh trượt sang trái để xem trọn bản mới. Hai bản dùng cùng 60 ô, góc nhìn, seed và ánh sáng ở mức Medium. VA-05 còn PARTIAL, chờ chủ dự án duyệt hình.</p>
+<nav><a href="#garden">Ngoài trời</a><a href="#glass">Nhà kính</a><a href="#close">Cận cảnh</a><a href="#pick">Thu hoạch</a><a href="README.md">Kết quả kiểm tra</a></nav>
+</header>
+<main>
+<h2 id="garden">V2 · Nắng lúc 10 giờ</h2>
+<p>So các hàng xà lách trên nền đất ẩm ở ô 05 với cụm cà chua bên phải. Hai bản cùng 71 draw call và 1.889.563 tam giác trong khung hình này.</p>
+<section><img src="../09.5/V2-after.webp" alt="Vườn ngoài trời bản 09.5"><img src="V2.webp" alt="Vườn ngoài trời bản 09.5A"></section>
+<label>09.5<input type="range" value="50" aria-label="So sánh luống ngoài trời">09.5A</label>
+<h2 id="glass">V5 · Mưa lúc 14 giờ</h2>
+<p>Van đang đóng. Quan sát ánh sáng trên lá và đất khô dưới mái kính. Hai bản cùng 36 draw call và 1.162.771 tam giác.</p>
+<section><img src="../09.5/V5-after.webp" alt="Nhà kính bản 09.5"><img src="V5.webp" alt="Nhà kính bản 09.5A"></section>
+<label>09.5<input type="range" value="50" aria-label="So sánh nhà kính">09.5A</label>
+<h2 id="close">Đến gần luống</h2>
+<p>Chọn ảnh để xem kích thước gốc.</p>
+<aside>
+<figure><a href="tomato.webp"><img src="tomato.webp" alt="Các chùm cà chua chín đỏ và cam"></a><figcaption>Cà chua · Vai quả và đài xanh<br><a href="../09.5/tomato.webp">Xem góc cũ</a></figcaption></figure>
+<figure><a href="lettuce.webp"><img src="lettuce.webp" alt="Lá xà lách cuộn nhẹ quanh lá non"></a><figcaption>Xà lách · Tầng lá non và lá già<br><a href="../09.5/lettuce.webp">Xem góc cũ</a></figcaption></figure>
+<figure><a href="cabbage.webp"><img src="cabbage.webp" alt="Bốn bắp cải với độ mở lá khác nhau"></a><figcaption>Bắp cải · Lá xanh xám ôm búp</figcaption></figure>
+</aside>
+<h2 id="pick">Từ tay đến giỏ</h2>
+<p>Hái cà chua, dâu tây rồi nhổ cà rốt. Cảnh thử đổi cây chín giữa các lần thu. Clip không âm thanh, trích khung từ mô phỏng bước cố định.</p>
+<video controls playsinline muted preload="metadata" src="basket.mp4"></video>
+</main>
+<footer><a href="../09.5/review.html">Hồ sơ hình ảnh 09.5</a><a href="cost.json">Số đo</a><a href="hardware.json">Hàng đợi máy thật</a></footer>
+<script>
+for(const slider of document.querySelectorAll('input')){
+  const update = () => slider.parentElement.previousElementSibling.style.setProperty('--cut',slider.value+'%')
+  slider.addEventListener('input',update)
+  update()
+}
+</script>
+</html>

@@ -1,6 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### 09.5A · D110 · VA-05 PARTIAL
+
+**Implementation** · Trên PR #5, `2490bb1` cô lập Vite và trình duyệt khi chẩn đoán D108. `2da1865` chỉnh cây, đất và giỏ. [Tiến độ](docs/PROGRESS.md#d110) · [So sánh](docs/evidence/09.5A/review.html) · [Kết quả và nghĩa vụ máy thật](docs/evidence/09.5A/README.md).
+
+**Development Acceptance** · D85 cho phép phần bổ sung đến cập nhật PR #5. Giữ D109, các issue, gate và báo cáo gốc. **Art Approval** · Đợi chủ dự án duyệt. **Release Acceptance** · Chưa đạt. Giữ riêng hàng đợi theo source và baseline. Không mở 09.6, merge hoặc deploy.
+
 ### 09.5 · D109 · VA-05 PARTIAL
 
 **Implementation** · Đã triển khai phần hình ảnh độc lập trên `3ab06c7`. Xem [checkpoint](docs/PROGRESS.md#d109), [ảnh và clip](docs/evidence/09.5/review.html), [lỗi và hàng đợi D108](docs/evidence/09.5/TESTS.md). **Development Acceptance** · Chủ dự án cho phép theo D85 trong phạm vi 09.5, dừng tại PR. **Art Approval** · 09.4 và 09.5 chờ chủ dự án. **Release Acceptance** · Chưa đạt. Giữ mọi issue, FAIL và UNVERIFIED trước đó. Các điểm dừng dưới đây là lịch sử. Không merge, deploy hay chạy 09.6.

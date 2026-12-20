@@ -10,6 +10,8 @@
 
 Áp dụng cho mọi phiên, từ bước sửa nhỏ tới release. Giữ D71, D75, D80, D85, D91 và các sàn bên dưới. [Chính sách chọn](../scripts/test-strategy.mjs) xác định nghĩa vụ tích lũy trước. [Phân bổ](../scripts/test-hybrid.mjs) chỉ quyết định nơi chạy. D107 là [đối chứng](evidence/09.4/stabilization/README.md). Xem [kết quả kiểm chứng runner](evidence/testing/hybrid.md).
 
+**Cô lập chẩn đoán từ [09.5A](evidence/09.5A/README.md)** · Probe context theo project và đối chứng walk chạy trong tiến trình Node riêng. Chỉ dùng báo cáo khi tiến trình kết thúc thành công. Lỗi hoặc ngắt đối chứng không chứng minh blocker chung. CLI Playwright và build vẫn chạy ở tiến trình con. Giữ `NODE_ENV` trong fingerprint, so lại input và dist sau lượt. Nếu hash đổi, giữ UNVERIFIED, xác định thành phần đổi mà không ghi giá trị môi trường. Lượt `--diagnostic` dùng cache tạm, không đọc, ghi hay loại PASS bền vững và không thay checkpoint. Áp dụng cho mọi phase, không sửa hồi tố lịch sử.
+
 ### Đọc plan
 
 - Dùng cùng mã phiên, base, worker, scope, điều kiện và tuyến từ plan đến chạy. `functional`, `performance`, `projects`, `smoke`, `exclude`, `steps` là yêu cầu. `machine` ghi host, dấu hiệu nhận diện, phiên bản và renderer WebGL2 thực của browser. `allocation.required` đếm ID Playwright duy nhất. `now` là trần lượt hiện tại, gồm `new` và `reusable`. `hardware` gồm cả mẫu điều khiển cần xác nhận lại trên GPU. Hai cột này có giao nhau. Thêm vào danh sách máy thật những ca Cloud chưa đạt. Đọc cả `measurement`, nhóm và tên các mẫu trước khi chạy.

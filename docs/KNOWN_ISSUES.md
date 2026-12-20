@@ -1,5 +1,11 @@
 # Known issues
 
+## 09.5A · 20/12/2026 · VA-05 PARTIAL
+
+- **VA05-01 · OPEN** · [22 ca Chromium mới](evidence/09.5A/results.json). 2 walk timeout và 9 click timeout vẫn FAIL. Giữ riêng ca túi đầy 09.5, kiểm PB-02, P08 và SAVE-01–05 trên GPU thật. Chưa kết luận lỗi lưu hoặc điều khiển từ các timeout. [96 ID, 17 ưu tiên và P2](evidence/09.5A/hardware.json).
+- **VA05-02 · OPEN** · [Hình và clip](evidence/09.5A/review.html) chờ chủ dự án. Kiểm cạnh lá, giao lá, chuyển LOD, độ rõ hạt, HUD sát giỏ trên màn hình nhỏ, độ êm và thao tác lặp trên thiết bị thật.
+- **D108** · [Tái hiện và sửa](evidence/09.5A/README.md) thay đổi NODE_ENV do probe Vite. Đủ 11 receipt trên build mới. Giữ nguyên lịch sử 10 UNVERIFIED của 09.5 và yêu cầu QA108-01.
+
 ## 09.5 · 20/12/2026 · VA-05 PARTIAL
 
 - **VA05-01 · OPEN · Chromium FAIL** · [Nhật ký D108 và hàng đợi](evidence/09.5/TESTS.md). Ca túi đầy dừng ở W trước ô 02. Giữ riêng các FAIL của lượt D. Đối chứng trên GPU thật cùng VA04-01, kiểm dữ liệu sau reload, nhắm ô dưới tải (E08-02), chuyển ô và khựng (PB04-02), không đóng issue cũ.

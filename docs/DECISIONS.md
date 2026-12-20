@@ -444,3 +444,9 @@ Chủ dự án giao hạ tầng độc lập trên `ac9c65e`. Áp dụng [chiế
 ## D109 · 09.5 · Development Acceptance có điều kiện theo D85
 
 Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5](../phases/09.5-crops.md) từ main `3ab06c7` sạch, dù VA-04 PARTIAL. Tự xét mẫu xà lách và cà chua trước khi nhân rộng. Giữ giao dịch, yield, thời gian, save, thời tiết và điều khiển. Cô lập hoặc xử lý ngay lỗi nghiêm trọng. D108, session `dalat095`, sub-phase farm,gardenTool,hands, VA-05, FARM-01–07, F03–13, VA-03A, E08-02, PB04-02, P06-02. Rủi ro nhắm ô, khựng đổi stage, tiếp xúc tay và phản hồi trước ghi. Giữ nguyên mọi issue, FAIL, UNVERIFIED và hàng đợi cũ. Art Approval 09.4 và 09.5 thuộc chủ dự án. Release Acceptance chưa đạt. Dừng ở PR vào main, không merge, deploy hay mở 09.6.
+
+## D110 · 09.5A · Farming Visual Polish & Test Stability · 20/12/2026
+
+**Development Acceptance** · Chủ dự án cho phép theo D85 bổ sung mỹ thuật vườn, giỏ và sửa độ ổn định D108 trực tiếp trên nhánh PR #5 từ `5367d0e`. Giữ D109 và mọi điểm dừng trước đó. Phạm vi kỹ thuật gồm cô lập probe cho các phase hiện tại và tương lai, bảo toàn fingerprint, cache, checkpoint, quy tắc chống lặp và hồ sơ gốc. Phạm vi hình ảnh giữ nguyên luật, giao dịch, thời gian, save và nhắm ô. Dừng ở cập nhật PR #5, không merge, deploy hoặc triển khai 09.6.
+
+**Implementation** · [Hồ sơ 09.5A](evidence/09.5A/README.md), session `dalat095a`, VA-05 PARTIAL. **Art Approval** · Chủ dự án chưa duyệt 09.4, 09.5 hoặc 09.5A. **Release Acceptance** · Chưa đạt. Bảo toàn các issue và kết quả cũ, kể cả 10 UNVERIFIED của 09.5, các ca cần máy thật và mốc kiểm lại theo D108.
