@@ -195,6 +195,7 @@ function View(props: Props & { profile: Graphics }) {
     skip.current = true
     wake.freeze()
     if (paused && wake.done) {
+      hudTime.current = 0
       previous.current = pose.current = stop(pose.current)
       motion.reset()
       session.fishing.interrupt()

@@ -62,6 +62,7 @@ export class Wake {
   started = false
   done = false
   skip = false
+  spaceHeld = false
   suspended = false
   private fresh = true
   private steady = false

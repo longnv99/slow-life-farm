@@ -128,6 +128,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [lost, setLost] = useState(false)
   const opening = !wake.done
   const playing = ready && !opening && !lost && session.status === 'ready' && !wake.suspended
+  // Preserve the committed inspector and failed pickup feedback (PB-02).
+  // A boot failure has no previous game HUD to show.
+  const inspecting = playing || (wake.done && session.status === 'error')
   const veil = useRef<HTMLDivElement>(null)
   const stopped =
     !ready || lost || wake.suspended || session.status !== 'ready' ||
@@ -171,6 +174,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     const contextLost = (event: Event) => {
       event.preventDefault()
       wake.freeze()
+      wake.spaceHeld = false
       input.clear()
       sound.pause()
       setLost(true)
@@ -193,6 +197,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     const save = () => {
       wake.suspended = true
       wake.freeze()
+      wake.spaceHeld = false
       input.clear()
       sound.pause()
       refresh()
@@ -237,10 +242,19 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     if (!supported || lost) return
     const pause = () => {
       wake.freeze()
+      wake.spaceHeld = false
       session.fishing.interrupt()
       input.clear()
       if (!session.farm.pendingCatch) setPaused(true)
       sound.pause()
+    }
+    // Capture precedes bindInput, even across the HUD commit. A release
+    // from Skip must not reach an action remapped to Space either.
+    const releaseSkip = (event: KeyboardEvent) => {
+      if (event.code !== 'Space' || !wake.spaceHeld) return
+      if (event.type === 'keyup') wake.spaceHeld = false
+      event.preventDefault()
+      event.stopImmediatePropagation()
     }
     const toggle = (event: KeyboardEvent) => {
       if (!ready || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
@@ -248,6 +262,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         if (opening && !stopped && event.code === 'Space') {
           event.preventDefault()
           wake.skip = true
+          wake.spaceHeld = true
           sound.stopBlanket()
         } else if (opening && !stopped && event.code === 'Escape') pause()
         return
@@ -286,11 +301,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         void session.flush()
       }
     }
+    window.addEventListener('keydown', releaseSkip, true)
+    window.addEventListener('keyup', releaseSkip, true)
     window.addEventListener('keydown', toggle)
     window.addEventListener('blur', pause)
     document.addEventListener('visibilitychange', visibility)
     document.addEventListener('fullscreenchange', updateScreen)
     return () => {
+      window.removeEventListener('keydown', releaseSkip, true)
+      window.removeEventListener('keyup', releaseSkip, true)
       window.removeEventListener('keydown', toggle)
       window.removeEventListener('blur', pause)
       document.removeEventListener('visibilitychange', visibility)
@@ -338,7 +357,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <h2>{lost ? 'Mất kết nối đồ họa' : 'Cần WebGL 2'}</h2>
           <p>
             {lost
-              ? 'Cảnh 3D đã dừng. Tải lại để kết nối lại với GPU.'
+              ? 'Cảnh 3D đã dừng. Nếu kết nối không tự phục hồi, hãy tải lại.'
               : 'Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt hỗ trợ WebGL 2.'}
           </p>
           <button onClick={() => location.reload()}>Tải lại</button>
@@ -412,7 +431,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           sound.stopBlanket()
         }}>Bỏ qua <kbd className="keyboard">Space</kbd></button>
       )}
-      {playing && (animal ? (
+      {inspecting && (animal ? (
         <aside className="inspector">
           <strong>
             {animal.name} · {hud.activity}
@@ -472,7 +491,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         </div>
       )}
       {session.status !== 'locked' && farm.pendingCatch && <Result session={session} />}
-      {playing && <>
+      {inspecting && <>
       <div className="place">
         {hud.area}
         {farm.speed !== 1 && ' · ' + farm.speed + '×'}
@@ -498,6 +517,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         )}
         {hud.message && <span>{hud.message}</span>}
       </div>
+      </>}
+      {playing && <>
       <nav>
         <button
           aria-label={hidden ? 'Hiện giao diện' : 'Ẩn giao diện'}
