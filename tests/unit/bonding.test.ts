@@ -263,6 +263,8 @@ it.each(kinds)('VA-06 %s plants the stance foot in world space through straight 
   root.scale.setScalar(k === 'cow' ? 1.49 : k === 'sheep' ? 0.95 : 1)
   const gait = legs(new Coat(), root, k, '#cc9988', '#663322')
   const p = new Vector3(),
+    toe = new Vector3(),
+    toes = gait.feet.map(() => new Vector3()),
     previous = gait.feet.map(() => new Vector3())
   let locked = 0,
     turning = 0
@@ -276,13 +278,16 @@ it.each(kinds)('VA-06 %s plants the stance foot in world space through straight 
     for (const [i, f] of gait.feet.entries()) {
       const last = previous[i]!
       f.foot.getWorldPosition(p)
+      f.foot.localToWorld(toe.set(0, 0, 0.06))
       if (frame && f.last > 0.1 && f.last < 0.49) {
         expect(p.distanceTo(last)).toBeLessThan(1e-6)
+        expect(toe.distanceTo(toes[i]!)).toBeLessThan(1e-6)
         if (frame < 150) locked++
         else turning++
       }
       expect(p.y).toBeGreaterThanOrEqual(0)
       last.copy(p)
+      toes[i]!.copy(toe)
     }
   }
   expect(locked).toBeGreaterThan(60)
@@ -349,6 +354,52 @@ it.each(kinds)('VA-06 %s keeps one skin, reaches the feed and wakes without muta
     if (mode === 'eat' || mode === 'drink') expect(Math.abs(min - surface)).toBeLessThan(0.012)
   }
   expect(session.farm).toEqual(state)
+})
+
+it.each(kinds)('VA-06 %s clears the near board with a full and almost empty trough', async (k) => {
+  const { agent } = await scene(k)
+  const root = new Group(), shadow = new Group(), response = new Response()
+  const hen = k === 'chicken', duckling = k === 'duck', cow = k === 'cow'
+  const animate = hen ? chicken(root, 0, shadow, response)
+    : (duckling ? duck : livestock)(root, agent.home, shadow, response)
+  const skin = batchAnimal(shadow.parent!, animalMaterial())
+  const g = skin.geometry, position = g.getAttribute('position'), joint = g.getAttribute('skinIndex')
+  const headIndex = skin.skeleton.bones.findIndex(b => b.parent === response.head)
+  const rim = hen ? 6.54 : duckling ? 8.6 : 24.6
+  const top = (hen ? 0.24 : duckling ? 0.22 : cow ? 0.56 : 0.38) + 0.026
+  const point = new Vector3()
+  for (const kind of ['food', 'water'] as const) {
+    const station = agent.zone[kind][agent.home.slot]!
+    const food = kind === 'food'
+    for (const count of [1, species[k].capacity]) {
+      // Opposite limits of the arrival window, including residual yaw.
+      const short = count === 1
+      const level = hen ? 0.096 + count * 0.021 + (food ? 0.043 : 0.02)
+        : (duckling ? 0.156 : cow ? 0.48 : 0.31)
+          + (duckling ? 0.09 : 0.19) * (count / species[k].capacity - 1) + (food ? 0.058 : 0.033)
+      response.surface = level / shadow.parent!.scale.x
+      Object.assign(agent, {
+        x: station.x, z: station.z + (short ? -0.068 : 0.035),
+        yaw: short ? -0.19 : 0.19, facing: 0, mode: food ? 'eat' : 'drink',
+      })
+      let clearance = Infinity, mouth = Infinity
+      for (let frame = 0; frame <= 180; frame++) {
+        agent.elapsed = frame * dt
+        animate(agent, 7 + agent.elapsed, frame ? dt : 1, {} as FarmAudio, 0, 0)
+        if (frame < 40 || frame % 6) continue
+        root.updateMatrixWorld()
+        for (let i = 0; i < position.count; i++) {
+          // The production batch binds each vertex rigidly to one bone.
+          const index = joint.getX(i)
+          point.fromBufferAttribute(position, i).applyMatrix4(skin.skeleton.bones[index]!.matrixWorld)
+          if (Math.abs(point.z - rim) < 0.0485) clearance = Math.min(clearance, point.y - top)
+          if (index === headIndex && point.z > rim + 0.05) mouth = Math.min(mouth, point.y)
+        }
+      }
+      expect(clearance).toBeGreaterThanOrEqual(0)
+      expect(Math.abs(mouth - level)).toBeLessThan(0.012)
+    }
+  }
 })
 
 it('VA-06 fleece follows committed collection and the existing growth clock', async () => {
