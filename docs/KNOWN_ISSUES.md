@@ -6,9 +6,9 @@
 
 | ID · OPEN | Quan sát | Người kiểm và điều kiện xét lại |
 |---|---|---|
-| VA08A-01 | [Bản dựng](evidence/09.8A/review.html) còn chờ duyệt. Hiên che phần trời, sofa che phần thấp ở tầm gối, chất đá và ngọn lửa còn cách điệu. Lối sau sofa dư 18 cm và lối giữa giường với kệ dư 14 cm sau khi trừ đường kính người. | Chủ dự án xem ảnh, clip và di chuyển trên build. Kiểm cả hai lối bằng chuột và touch, FOV biên, cánh mở, ghế, khay, kệ v6 đủ đồ. Xét trước khi chốt hình và chuyển B. |
-| VA08A-02 | [Phiên cabin098a](evidence/09.8A/TESTS.md) có 11 PASS, 11 FAIL, 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE, 0 UNVERIFIED. Hai ca review PB-03 hết hạn khi đi/ngắm. Chưa đủ căn cứ kết luận nguyên nhân hoặc chứng nhận toàn bộ save và giao dịch. | QA dùng [hàng đợi](evidence/09.8A/hardware.json) trên Chromium GPU thật trước Release Acceptance. Ưu tiên FAIL, SAVE, PB và FISH. Dừng luồng liên quan nếu tái hiện mất dữ liệu hoặc nhân thưởng. |
-| VA08A-03 | Chưa có P2 đồng điều kiện. [Ảnh Low](evidence/09.8A/low.webp) ghi 111 draw, Medium cận lò 146. Buffer ở bến tăng khoảng 4.73 MB dù ẩn bộ trà. | QA đồ họa đo cửa đã dời, thêm trace phòng, giường và bến. Xét đỉnh pass, VRAM, đổi preset và tháo cảnh ở máy yếu và Iris Xe trước khi kết luận ngân sách. |
+| VA08A-01 | [Bản tinh chỉnh](evidence/09.8A/refinement/review.html) đang chờ duyệt. Đố và xà bớt che bến, hoa và bờ vẫn che một phần mặt nước. Khoảng dư sau sofa 39,5 cm và cạnh kệ 31 cm sau khi trừ đường kính người. | Chủ dự án duyệt hình. Kiểm điều hướng nhanh, lối và vật cản khi xoay, FOV biên, từng ghế, lửa và vải trên máy thật. |
+| VA08A-02 | [D119](evidence/09.8A/TESTS.md) có 11 FAIL và hai FAIL review PB-03. [D120](evidence/09.8A/refinement/TESTS.md) có 11 PASS, 11 FAIL, 34 BLOCKED_ENVIRONMENT, 38 DEFERRED_HARDWARE, 0 UNVERIFIED, 0 CACHED_PASS. Các ID timeout chưa đủ căn cứ kết luận nguyên nhân. | Giữ FAIL và nghĩa vụ từng ID. Theo [D120](DECISIONS.md#d120), QA đối chứng trên [máy thật ở 11](../phases/11-qa.md#va08a). Ưu tiên SAVE, PB, FISH. Không hoãn lỗi chức năng đã xác nhận. Ngừng luồng liên quan khi có mất dữ liệu hoặc nhân thưởng. |
+| VA08A-03 | [Phòng Medium](evidence/09.8A/refinement/README.md) còn cao hơn trước A 2,14 MB buffer, số tam giác tăng nhẹ so với D119. Không có P2 trên GPU thật. | Kiểm Iris Xe, Low, Medium, High, đỉnh pass, heap, VRAM, rời nhà, chuyển preset và hủy cảnh. Giữ ngưỡng cũ và tách từng baseline. |
 
 ## D118 · Rủi ro kế hoạch, chưa kiểm trên bản dựng mới
 

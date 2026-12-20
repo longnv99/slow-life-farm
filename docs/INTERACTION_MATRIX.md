@@ -202,7 +202,7 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | H02 | Mới | 07 | Cửa sổ trượt sau nhà | Mở/khép | Gần | A | A |
 | H03 | Mới | 07 | Ngăn tủ | Kéo/đẩy | Lối trống | A | A |
 | H04 | Nâng | 07A → 08 | Đèn porch/dock/trail, công tắc | Bật/tắt/Auto, 08 nối trời | Gần | A/chọn | A/chạm |
-| H05 | Nâng | 07 | Ghế north/east, hiên, ghế cửa sổ, bên lò, sofa, ghế ăn và ghế dài | Ngồi/đứng | Có điểm ra | A | A |
+| H05 | Nâng | 07 | Ghế north/east, hiên, ghế cửa sổ, bên lò, sofa, [ba ghế ăn riêng](evidence/09.8A/refinement/LAYOUT.md) và ghế dài | Ngồi/đứng | Có điểm ra | A | A |
 | H06 | Nâng | 07 → 09.8C | bed | Nằm/dậy chủ động | Gần | A | A |
 | H07 | Nâng | 07 → 09.8A | tea, coffee-table, dining | Pha trà/cà phê | Tại bàn | A, chọn | A, chạm |
 | H08 | Mới | 07 | Lò sưởi | Bật/tắt | Gần | A | A |

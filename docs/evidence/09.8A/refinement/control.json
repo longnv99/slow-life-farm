@@ -1,0 +1,92 @@
+{
+  "diagnostic": true,
+  "events": [
+    {
+      "event": "HUD",
+      "ms": 6083.5
+    },
+    {
+      "event": "ready",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "event": "keydown",
+      "ms": 8842.199999999255,
+      "tick": 0,
+      "status": "ready",
+      "z": 5.757596749512586e-9
+    },
+    {
+      "event": "frame",
+      "ms": 8871.699999999255,
+      "tick": 5,
+      "status": "ready",
+      "z": -0.04670591316259769
+    },
+    {
+      "event": "frame",
+      "ms": 10583.899999999441,
+      "tick": 10,
+      "status": "ready",
+      "z": -0.17788028267283343
+    },
+    {
+      "event": "frame",
+      "ms": 12147,
+      "tick": 15,
+      "status": "ready",
+      "z": -0.3833564720658058
+    },
+    {
+      "event": "frame",
+      "ms": 13623.799999999814,
+      "tick": 20,
+      "status": "ready",
+      "z": -0.6369727494842258
+    },
+    {
+      "event": "frame",
+      "ms": 15024.699999999255,
+      "tick": 25,
+      "status": "ready",
+      "z": -0.8175503700420811
+    },
+    {
+      "event": "frame",
+      "ms": 16526.5,
+      "tick": 30,
+      "status": "ready",
+      "z": -1.0408208979795213
+    },
+    {
+      "event": "frame",
+      "ms": 18072.89999999944,
+      "tick": 35,
+      "status": "ready",
+      "z": -1.3007068920450717
+    },
+    {
+      "event": "frame",
+      "ms": 19746.5,
+      "tick": 40,
+      "status": "ready",
+      "z": -1.487091292945931
+    },
+    {
+      "event": "frame",
+      "ms": 21446.199999999255,
+      "tick": 45,
+      "status": "ready",
+      "z": -1.7369865242734825
+    },
+    {
+      "event": "frame",
+      "ms": 23330.699999999255,
+      "tick": 50,
+      "status": "ready",
+      "z": -1.8862912842019133
+    }
+  ],
+  "errors": [],
+  "outcome": "page.waitForFunction: Timeout 12000ms exceeded."
+}

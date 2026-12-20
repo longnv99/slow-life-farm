@@ -4,14 +4,14 @@
 
 ## Lakeside Cozy Cabin · Mặt bằng sau 09.8A
 
-[Sơ đồ, bảng neo và tọa độ kiểm](evidence/09.8A/LAYOUT.md) là hợp đồng A → B → C tại [D119](DECISIONS.md#d119). Các phần kế hoạch mở phiên bên dưới vẫn theo D118. Giữ một scene liên tục, một FarmSession. Độ dài theo mét. Y tương đối so với sàn, world cộng 0.48.
+[Sơ đồ, bảng neo và tọa độ kiểm](evidence/09.8A/refinement/LAYOUT.md) là hợp đồng A → B → C tại [D120](DECISIONS.md#d120). Các phần kế hoạch mở phiên bên dưới vẫn theo D118. Giữ một scene liên tục, một FarmSession. Độ dài theo mét. Y tương đối so với sàn, world cộng 0.48.
 
 | Vùng | Tọa độ và nguồn |
 |---|---|
 | Vỏ nhà | [Layout](../src/world/layout.ts) X −5…5, Z 2…10, cao 3.60. Đỉnh Y 6.20. Hiên (0, 0), hồ −Z, bên phải phòng +X thành bên trái khi nhìn từ bến. [Khung](../src/render/shell.ts) và [mái](../src/world/shelter.ts) chung độ dốc. |
 | Cửa và kính | [Cabin](../src/world/cabin.ts) chia ô cố định X −3.58…0.82 và cửa X 1.18…3.18. [Panel](../src/world/fixtures.ts) bản lề (3.10, 2.15), công tắc (1, 2.18). Cửa sổ trượt H02 vẫn ở sau nhà. Proxy kính không có nhãn, chặn ray và người. |
-| Đồ đạc | Bếp (−4.36, 5.36), lò (4.36, 4.04). [Nội thất](../src/render/interior.ts) dùng cùng body với cụm tương tác. [Decor](../src/world/decor.ts) giữ 5 + 7 snap ở kệ cạnh giường và kệ sau. Bốn neo khay hoa độc lập. |
-| Góc ngủ | Tâm đệm (2.68, 8.64), 1.74 × 2.24. [Hình](../src/render/bedroom.ts) tách chăn. `bedside` định nghĩa gối, mép chăn, mắt nằm/ngồi, chân và hai điểm đứng. H06 kiểm chỗ trống ngay trước khi dậy. Không tự gọi luồng này khi tải. |
+| Đồ đạc | Bếp (−4.36, 5.36), lò (4.36, 4.04). [Nội thất](../src/render/interior.ts) dùng cùng body với cụm tương tác. [Decor](../src/world/decor.ts) giữ 5 + 7 snap ở kệ cạnh giường và kệ sau. Bốn neo khay hoa độc lập. Ba ghế ăn dùng từng body riêng, giữ ID giữa `spindle`. |
+| Góc ngủ | Tâm đệm (2.62, 8.64), 1.68 × 2.18. [Hình](../src/render/bedroom.ts) tách chăn. `bedside` định nghĩa gối, mép chăn, mắt nằm/ngồi, chân và hai điểm đứng. H06 kiểm chỗ trống ngay trước khi dậy. Không tự gọi luồng này khi tải. |
 | Ánh và âm | [Batch](../src/render/batch.ts) nhận tọa độ kính, cửa, lò và hướng nắng. [Âm](../src/audio/soundscape.ts) theo độ mở và khoảng cách đến ngưỡng mới. Không đổi quy tắc thời tiết, vùng che hoặc tốc độ mô phỏng. |
 
 ### Mở phiên và phân quyền nhập
