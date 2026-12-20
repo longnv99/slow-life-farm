@@ -4,7 +4,7 @@ import { createFarm } from '../../src/farm/farm'
 import { record } from '../../src/fishing/journal'
 import { importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
 import { storage } from '../../src/config'
-import { open, snapshot, trackScene, walk } from './support'
+import { open, saveReader, snapshot, trackScene, waitForWorld, walk } from './support'
 import { worldV5 } from '../worldV5'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -48,6 +48,7 @@ async function seedV5(page: Page, key: 'current' | 'previous' | 'beforeReplace')
 }
 
 test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once', async ({ page }) => {
+  const reader = await saveReader(page)
   await seedV5(page, 'current')
   const errors = await open(page)
   await expect(button(page, 'Giữ cá')).toBeEnabled()
@@ -64,17 +65,21 @@ test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly
   expect(await snapshot(page)).toEqual(worldV5.snapshot)
   expect(await snapshot(page, undefined, 'previous')).toBeUndefined()
   await page.reload()
+  await waitForWorld(page)
+  expect(await snapshot(reader)).toEqual(worldV5.snapshot)
   await expect(page.getByRole('dialog')).toContainText('60 cm · 4 kg')
   await button(page, 'Giữ cá').dblclick()
-  await expect.poll(async () => (await snapshot(page))?.data.pendingCatch).toBeNull()
-  expect(await snapshot(page, undefined, 'previous')).toEqual(worldV5.snapshot)
+  await expect.poll(async () => (await snapshot(reader))?.data.pendingCatch).toBeNull()
+  expect(await snapshot(reader, undefined, 'previous')).toEqual(worldV5.snapshot)
   await page.reload()
-  await button(page, 'Mở túi đồ').click()
-  const saved = (await snapshot(page))!
+  await waitForWorld(page)
+  const saved = (await snapshot(reader))!
   expect(saved.schemaVersion).toBe(6)
   expect(saved.data.inventory.carp).toBe(2)
   expect(saved.data.storage.carp).toBe(1)
   expect(saved.data.journal.carp).toEqual({ ...worldV5.snapshot.data.journal.carp, kept: 4, consumed: 0 })
+  await button(page, 'Mở túi đồ').click()
+  await expect(button(page, 'Chép')).toContainText('×2')
   expect(errors).toEqual([])
 })
 
@@ -266,6 +271,7 @@ test('LIFE-02 zero coins, claim once and reject full storage', async ({ page }) 
 })
 
 test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page }) => {
+  const reader = await saveReader(page)
   const f = createFarm()
   f.pendingCatch = { id: 1, species: 'carp', kg: 2, cm: 40 }
   f.journal = record({}, f.pendingCatch)
@@ -277,11 +283,18 @@ test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page })
   await button(page, 'Tất cả').click()
   await button(page, 'Cất vào kho').click()
   await expect(page.locator('.receipt')).toContainText('Đã cất 6')
+  const deposited = (await snapshot(page))!
+  expect(deposited.data).toMatchObject({
+    pendingCatch: f.pendingCatch, journal: f.journal,
+    inventory: { carp: 0, 'seed-carrot': 0 }, storage: { 'seed-carrot': 6 },
+  })
   await page.reload()
+  await waitForWorld(page)
+  expect(await snapshot(reader)).toEqual(deposited)
   await expect(button(page, 'Giữ cá')).toBeEnabled()
   await button(page, 'Giữ cá').dblclick()
-  await expect.poll(async () => (await snapshot(page))?.data.pendingCatch).toBeNull()
-  const data = (await snapshot(page))!.data
+  await expect.poll(async () => (await snapshot(reader))?.data.pendingCatch).toBeNull()
+  const data = (await snapshot(reader))!.data
   expect(data.inventory.carp).toBe(1)
   expect(data.storage['seed-carrot']).toBe(6)
   expect(data.journal.carp).toMatchObject({ count: 1, kept: 1 })

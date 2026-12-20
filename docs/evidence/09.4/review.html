@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hồ lúc chiều muộn · Slow Life 09.4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e8;color:#153c35;font:16px/1.55 system-ui,sans-serif}
+main{margin:0 auto;width:min(1366px,94%);padding:clamp(22px,4vw,62px) 0}
+header,nav,.row,.tune,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+header,footer{justify-content:space-between}
+header{border-bottom:1px solid #acb5a4;padding-bottom:.9rem}
+header strong{font-size:.8rem;letter-spacing:.15em}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15}
+h1{font-size:clamp(31px,5vw,62px);margin:1.4rem 0 .55rem;letter-spacing:-.03em}
+h2{font-size:2.1rem;margin:2.5rem 0 1rem}
+h3{font-size:1.55rem;margin:.6rem 0}
+p{margin:.4rem 0 1rem}
+a{color:inherit;text-underline-offset:.24em}
+nav{margin:1.4rem 0 1rem}
+button{color:inherit;border:1px solid #859a87;border-radius:2rem;padding:.5rem 1rem;background:transparent;font:inherit;cursor:pointer}
+button:hover{border-color:#143d35}
+button[aria-pressed=true]{color:#fffaf1;background:#173f36}
+#window{--split:38%;position:relative;margin:0;background:#263d36;overflow:hidden;isolation:isolate}
+img,video{display:block;width:100%;height:auto}
+#new{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+#window::after{content:"";position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#fff1d5;pointer-events:none}
+.tune{margin:.45rem 0}
+input{flex:1;min-width:35px;accent-color:#205a4e;cursor:ew-resize;height:34px}
+label,.tune button{font-size:.9rem}
+.tune button{border:0;text-decoration:underline;text-underline-offset:4px;padding:.3rem}
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(2,1fr)}
+section{min-width:0}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #acb5a4}
+small{font-size:.9rem}video{background:#183a33;aspect-ratio:16/9}
+:focus-visible{outline:3px solid #b35a1c;outline-offset:3px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}button{font-size:14px;padding:.4rem .8rem}.tune{gap:.3rem}}
+</style>
+<main>
+<header><strong>SLOW LIFE　 /　ĐÀ LẠT</strong><span>09.4　·　VA-04 PARTIAL</span></header>
+<h1>Mặt hồ và bộ cần câu</h1>
+<p>Kéo thanh trượt để đối chiếu hai bản ở cùng khung hình. Bấm Trước hoặc Sau để xem toàn ảnh.</p>
+<nav aria-label="Góc so sánh">
+<button aria-pressed="true" data-scene="dusk">V4 · Hoàng hôn</button>
+<button aria-pressed="false" data-scene="day">Cận cảnh · 3 m</button>
+<button aria-pressed="false" data-scene="cove">Ven bờ · Quay lại</button>
+</nav>
+<figure id="window">
+<img id="old" src="dusk-before.webp" alt="Hồ lúc hoàng hôn, bản gốc">
+<img id="new" src="dusk-after.webp" alt="Hồ lúc hoàng hôn, bản 09.4">
+</figure>
+<div class="tune">
+<button id="before">Trước</button>
+<input type="range" min="0" max="100" value="38" aria-label="Tỷ lệ phần trăm ảnh gốc bên trái">
+<button id="after">Sau</button>
+</div>
+<div class="row"><strong id="caption" aria-live="polite"></strong><a id="full" href="dusk-after.webp">Mở ảnh 09.4</a></div>
+<p id="details"></p>
+<h2>Phao xa 25 m</h2>
+<div class="grid">
+<section><a href="rain-after.webp"><img src="rain-after.webp" alt="Phao dưới trời mưa và điều khiển cảm ứng"></a>
+<h3>Mưa · Low</h3><p>14:00 · 844 × 390, cảm ứng giả lập. Mở ảnh gốc để xem chóp phao và nét viền dây ở giữa màn hình.</p></section>
+<section><a href="night-after.webp"><img src="night-after.webp" alt="Mặt hồ đêm với dây và phao"></a>
+<h3>Đêm · High</h3><p>21:00 · 1366 × 768. Đối chiếu độ sáng của thân phao và bóng thông trên hồ.</p></section>
+</div>
+<h2>Từ lúc ném đến khi thả cá</h2>
+<div class="grid">
+<section><video controls playsinline preload="auto" src="cast.mp4" aria-label="Lấy đà và ném"></video>
+<h3>Quăng cần</h3><p>Quan sát tay đỡ, dây theo khoen khi cần bật về trước, giọt và vòng sóng lúc phao chạm nước.</p></section>
+<section><video controls playsinline preload="auto" src="fight.mp4" aria-label="Giật cần, kéo và thả cá"></video>
+<h3>Cá cắn và thu dây</h3><p>Đã cắt ngắn thời gian chờ và đoạn giữa khi kéo. Xem tay quay, độ cong, lúc nâng cá và sóng khi thả.</p></section>
+</div>
+<p><small>Ảnh từ Chromium WebGL2 với SwiftShader, bật giảm rung. Clip chỉ có hình từ canvas, tắt giảm rung, 15 hình/giây theo tick mô phỏng. Nhịp phát không thể hiện tốc độ máy. Chờ chủ dự án duyệt mỹ thuật.</small></p>
+<footer><span>845d25f　→　09.4</span><a href="README.md">Phép thử và giới hạn</a><a href="cost.json">Số liệu dựng hình</a></footer>
+</main>
+<script>
+const text={
+  dusk:['18:05 · Gió 2 m/s · 20 m · Medium','Theo dải nắng bên trái đến bóng thông. Kiểm tra điểm dây gặp phao trên vùng phản chiếu.'],
+  day:['10:00 · Gió 1 m/s · 3 m · Medium','Xem vòng sơn trên phao, thân cần, cán bần, quai máy và đường dây qua các khoen.'],
+  cove:['10:00 · Gió 1 m/s · Medium','Khung trở lại đầu tiên sau khi quay lưng. So đường nước, màu đáy sát bờ và bóng bến.']
+}
+const find=id=>document.getElementById(id)
+const range=document.querySelector('input')
+function split(value){
+  range.value=value
+  find('window').style.setProperty('--split',value+'%')
+  range.setAttribute('aria-valuetext',value+'% ảnh gốc')
+}
+function change(button){
+  const name=button.dataset.scene
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  for (const [id,suffix] of [['old','before'],['new','after']]){
+    find(id).src=name+'-'+suffix+'.webp'
+    find(id).alt=button.textContent+(id==='old'?' · gốc':' · 09.4')
+  }
+  find('caption').textContent=text[name][0]
+  find('details').textContent=text[name][1]
+  find('full').href=find('new').src
+  split(38)
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>change(b))
+range.oninput=()=>split(range.value)
+find('before').onclick=()=>split(100)
+find('after').onclick=()=>split(0)
+change(document.querySelector('nav button'))
+</script>
+</html>

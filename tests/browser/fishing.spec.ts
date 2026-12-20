@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
-import { measureScene, open, snapshot, trackScene, walk } from './support'
+import { measureScene, open, saveReader, snapshot, trackScene, waitForWorld, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
 import { record } from '../../src/fishing/journal'
 
@@ -195,6 +195,7 @@ for (const touch of [false, true])
   })
 
 test('FISH-05 full bag retains the pending reward until explicit release', async ({ page }) => {
+  const reader = await saveReader(page)
   const f = createFarm()
   f.inventory.lettuce = 1980
   f.pendingCatch = { id: 1, species: 'trout', cm: 44, kg: 1.27 }
@@ -203,10 +204,14 @@ test('FISH-05 full bag retains the pending reward until explicit release', async
   await expect(button(page, 'Giữ cá')).toBeDisabled()
   await expect(page.getByRole('dialog')).toContainText('Túi đầy')
   await page.screenshot({ path: folder + 'full.png' })
+  const full = (await snapshot(reader))!
+  expect(full.data.pendingCatch).toEqual(f.pendingCatch)
   await page.reload()
+  await waitForWorld(page)
+  expect(await snapshot(reader)).toEqual(full)
   await button(page, 'Thả cá').click()
-  await expect.poll(async () => (await snapshot(page))!.data.pendingCatch).toBeNull()
-  const saved = (await snapshot(page))!.data
+  await expect.poll(async () => (await snapshot(reader))!.data.pendingCatch).toBeNull()
+  const saved = (await snapshot(reader))!.data
   expect(saved.inventory).toEqual(f.inventory)
   expect(saved.journal).toEqual(f.journal)
   expect(errors).toEqual([])

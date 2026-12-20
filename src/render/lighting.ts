@@ -15,6 +15,7 @@ export function lighting() {
     skyState: { value: new Vector4() },
     sun: { value: new Vector3() },
     horizon: { value: new Color() },
+    wind: { value: new Vector2() },
     drift: { value: new Vector2() },
   }
   const shadow = new Vector3()
@@ -38,6 +39,7 @@ export function lighting() {
     fog.color.copy(clear).lerp(twilight,warmth).lerp(haze,veil).lerp(night,1-day)
     uniforms.horizon.value.copyLinearToSRGB(fog.color)
     uniforms.skyState.value.set(day,overcast,mist,air.rain)
+    uniforms.wind.value.set(air.sky.value.windX, air.sky.value.windZ)
     uniforms.drift.value.set(air.sky.driftX,air.sky.driftZ)
     const axis = uniforms.sun.value
     axis.set(-west*.55,.12+elevation*.91+(1-day)*.34,-1).normalize()

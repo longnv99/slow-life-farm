@@ -84,7 +84,7 @@ export function LineHud({ line, assist }: { line: Status; assist: boolean }) {
     Idle: line.valid ? 'Giữ để lấy lực · Thả để ném' : 'Đổi hướng hoặc ném gần hơn',
     Charging: line.valid ? 'Thả để ném' : 'Vướng bờ · Đổi hướng',
     Casting: 'Đang thả câu',
-    Waiting: line.nibble ? 'Phao khẽ rung…' : 'Chờ cá cắn',
+    Waiting: 'Chờ cá cắn',
     Bite: 'Cá cắn! Kéo ngay · ' + Math.max(0, line.remaining).toFixed(1) + ' s',
     Reeling: high
       ? 'Thả ngay · Dây sắp đứt'

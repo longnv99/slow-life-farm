@@ -1,5 +1,11 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+## 09.4 · Cần và tác động lên nước
+
+- [Cần](../src/render/rodModel.ts) dùng nguyên trục và hệ tọa độ của [rig](../src/render/fishingRig.ts). Truyền tiết diện dọc 18 đoạn lên một ống biến dạng. Bốn khoen theo tiếp tuyến, dây đi từ quai máy qua tâm khoen cuối rồi tới phao. Lấy độ võng theo tải, giới hạn theo chênh cao. Ba nét lệch trong không gian màn hình dùng chung bộ đỉnh, kiểm chiều sâu.
+- [Phao và giọt](../src/render/tackle.ts) dùng arc và thời gian bay của mô phỏng. Phóng đại phao theo khoảng cách, bù phần chìm khi Bite. Waiting và HUD không dùng thời gian còn lại để báo trước. Chỉ tạo gợn tại lần vào Waiting, Bite hoặc đợt giật có cách quãng. Vệt kéo theo hướng thu/nhả, giảm rung bỏ nhấp nhô phụ và giới hạn 8 giọt thay vì 24.
+- [Nâng và thả](../src/render/landingRig.ts) dùng chung bộ giọt. Bắt đầu nâng ở phao cuối, chỉ diễn quyết định sau khi ghi thành công, mốc âm thanh và chạm khi thả vẫn 0,74 s. Hủy, trượt, cất cần xóa hiệu ứng đang câu. [Hồ sơ VA-04](evidence/09.4/README.md).
+
 ## 09.3A · 20/12/2026 · [Hồ sơ VA-03A](evidence/09.3A/README.md)
 
 - D103 chọn thay chung. [Tay](../src/render/hands.ts) dùng mét, +Y dọc cán, +Z về cổ tay. Mỗi ngón trộn độc lập giữa năm mẫu gập FK và các dáng nắm. Giải tam giác vai–khuỷu–cổ tay 305/270 mm sau khi đã chọn tư thế. Giữ thu đồng dạng mô hình góc nhìn gần chướng ngại cho dụng cụ. Không thay camera, va chạm, lựa chọn đích hoặc điều khiển.

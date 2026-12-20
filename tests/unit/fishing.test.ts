@@ -1,6 +1,6 @@
 import { legacy } from '../legacy'
 import { describe, expect, it, vi } from 'vitest'
-import { homePose } from '../../src/core/preview'
+import { homePose, move } from '../../src/core/preview'
 import { FixedLoop } from '../../src/core/loop'
 import { Fishing, type Phase } from '../../src/fishing/fishing'
 import { clearCast, arc, fishingSpot } from '../../src/fishing/cast'
@@ -460,4 +460,74 @@ it('migrates v2 without mutation and rejects malformed journal, pending ID and t
   expect(validFarm({ ...f, inventory: { ...f.inventory, carp: 1 } })).toBe(false)
   f.journal.carp!.kg = NaN
   expect(validFarm(f)).toBe(false)
+})
+
+it.each([3,25])('VA-04 post-bite rain and night preserve the full fight and reward at %i m', metres => {
+  function trial(assist: boolean, change: boolean) {
+    const f = new Fishing(generator(97))
+    f.assist = assist
+    cast(f,metres === 3 ? 0 : 90)
+    until(f,'Bite')
+    const trace: number[] = []
+    let held = false
+    for (let i=0;i<4500;i++) {
+      const next: boolean = f.phase === 'Bite' || f.tension < (held ? 68 : 40)
+      const caught = run(f,1,next,next && !held,change ? { weather: 'rain', light: 'night' } : daylight)
+      trace.push(f.force,f.surge,f.distance,f.tension)
+      held = next
+      if (caught) return { trace, caught, water: f.water }
+    }
+    throw Error('No catch')
+  }
+  const baseline = trial(false,false)
+  for (const assist of [false,true]) expect(trial(assist,true)).toEqual(baseline)
+})
+
+it('P08 reaches the dock by active tick and accepts slot + hold after a stalled frame', async () => {
+  const session = new FarmSession(() => {})
+  const repo = repository(createFarm())
+  await session.load(async () => repo)
+  const loop = new FixedLoop()
+  const input = new Input()
+  const interaction = new Interaction(session)
+  let ticks = 0
+  let pose = homePose()
+  const frame = (elapsed: number) => loop.advance(elapsed, (seconds, _, pulse) => {
+    ticks++
+    input.setLocked(session.fishing.locked)
+    const sample = input.sample()
+    pose = move(pose, sample, seconds, 1, session.obstacles)
+    session.step(seconds, pulse, 'normal', pose)
+    interaction.update(pose, sample.command, seconds, input.holding)
+    input.canFish = fishingSpot(pose)
+    input.rodSelected = interaction.slot === 5
+  })
+  input.key('KeyW', true)
+  for (let i = 0; i < 4; i++) expect(frame(4).dropped).toBe(235)
+  expect(ticks).toBe(20)
+  expect(session.time).toBeCloseTo(ticks * dt, 8)
+  expect(pose.z).toBeCloseTo(-.6404, 3)
+  expect(session.farm.activeSeconds).toBe(0)
+  expect(input.canFish).toBe(false)
+
+  for (let i = 0; i < 400 && pose.z > -18; i++) frame(dt)
+  input.key('KeyW', false)
+  for (let i = 0; i < 12; i++) frame(dt)
+  expect(pose.vz).toBe(0)
+  expect(input.canFish).toBe(true)
+  expect(session.farm.activeSeconds).toBe(Math.floor(ticks / 60))
+  input.key('Digit6', true)
+  input.key('Digit6', false)
+  expect(input.rod).toBe(true)
+  input.hold(7, true)
+  frame(4)
+  expect(session.fishing.phase).toBe('Charging')
+  input.hold(7, false)
+  frame(dt)
+  expect(session.fishing.phase).toBe('Casting')
+  input.key('KeyX', true)
+  frame(dt)
+  expect(session.fishing.phase).toBe('Idle')
+  await session.flush()
+  expect((await repo.load()).data).toMatchObject({ journal: {}, pendingCatch: null })
 })

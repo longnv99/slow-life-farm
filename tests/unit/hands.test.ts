@@ -901,3 +901,69 @@ it.each(['window','drawer','gate'] as const)('VA-03A • follow the sliding %s a
   expect(rig.right.hand.scale.x).toBe(1)
   expect(rig.right.socket.position.y).toBeLessThan(-.58)
 })
+
+describe('VA-04 · water and tackle', () => {
+  it.each([false,true])('does not signal the wait deadline, steady=%s', steady => {
+    const { rig, pose, session, frame } = scene(5)
+    const f = session.fishing
+    pose.z = -18
+    f.origin = { ...pose }
+    f.phase = 'Waiting'
+    f.cast = f.distance = 25
+    f.elapsed = 4
+    session.time = 7
+    const { bob, points, wake, trail, drops } = rig.fishing
+    function sample(wait: number) {
+      f.wait = wait
+      frame(0,steady)
+      return [bob.position.toArray(),bob.rotation.toArray(),wake.toArray(),points.array.slice()]
+    }
+    expect(sample(4.001)).toEqual(sample(8))
+    expect(drops.visible).toBe(false)
+    f.phase = 'Bite'
+    f.elapsed = .16
+    frame(1/60,steady)
+    expect(bob.position.y).toBeLessThan(-.25)
+    expect(bob.localToWorld(new Vector3(0,.26,0)).y).toBeGreaterThan(.1)
+    expect(drops.visible).toBe(true)
+    expect(drops.count).toBeLessThanOrEqual(steady ? 8 : 24)
+    f.phase = 'Reeling'
+    f.winding = true
+    frame()
+    expect(trail.w).toBeGreaterThan(0)
+    expect(trail.y).toBeCloseTo(1)
+    f.phase = 'Failed'
+    frame()
+    expect([rig.ripple.w,wake.w,trail.w]).toEqual([0,0,0])
+    expect(drops.visible || bob.visible).toBe(false)
+  })
+
+  it('C04 C10 C13 reuses a single spray pool and clears it on cancel or swap', () => {
+    const { rig, pose, session, frame } = scene(5)
+    const f = session.fishing
+    pose.z = -18
+    f.origin = { ...pose }
+    const { drops, bob, ripple, wake, effects } = rig.fishing
+    const pool = drops.instanceMatrix
+    for (const m of [3,25,3,25]) {
+      f.phase = 'Waiting'
+      f.elapsed = .1
+      f.cast = f.distance = m
+      frame()
+      expect(ripple.toArray().slice(0,2)).toEqual([0,-18-m])
+      expect(ripple.z).toBeCloseTo(.1)
+      expect(drops.instanceMatrix).toBe(pool)
+      expect(drops.visible).toBe(true)
+      f.cancel()
+      frame()
+      expect([ripple.w,wake.w]).toEqual([0,0])
+      expect(drops.visible || bob.visible || effects.getObjectByProperty('isLine',true)!.visible).toBe(false)
+    }
+    rig.fishing.landing(new Vector3(0,0,-21),.15,false,true)
+    expect(drops.visible).toBe(true)
+    expect(ripple.y).toBe(-21)
+    frame(1/60,false,1)
+    expect(drops.visible || effects.visible).toBe(false)
+    expect(ripple.w).toBe(0)
+  })
+})

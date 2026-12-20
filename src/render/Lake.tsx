@@ -9,7 +9,7 @@ import {
   PerspectiveCamera,
   type Object3D,
 } from 'three'
-import { disposeScene, graphics, lakeWidth, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
+import { disposeScene, graphics, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
 import { cameraMotion } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
@@ -25,7 +25,8 @@ import { focusMark } from './focus'
 import { deck, Deck } from './Deck'
 import { createShore } from './shore'
 import { lighting } from './lighting'
-import { skyShader, vertexShader, waterShader } from './sky'
+import { skyShader, vertexShader } from './sky'
+import { lakeSurface, waterShader, waterVertex } from './water'
 import { Batch, createMaps } from './batch'
 import { Surroundings } from '../world/surroundings'
 import { traces } from './traces'
@@ -108,6 +109,9 @@ function View(props: Props & { profile: Graphics }) {
   const { world, wood, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
   const light = useMemo(lighting, [])
   const water = useRef<Mesh>(null)
+  const surface = useMemo(lakeSurface, [])
+  const waterFragment = useMemo(() => waterShader(profile.level), [profile.level])
+  useEffect(() => () => surface.dispose(), [surface])
   const highlight = useMemo(focusMark, [])
   const rig = useMemo(hands, [])
   const rhythm = useMemo(careRhythm, [])
@@ -142,10 +146,12 @@ function View(props: Props & { profile: Graphics }) {
   const uniforms = useMemo(
     () => ({
       ...light.uniforms,
+      worldToMirror: { value: reflection.worldToMirror },
       reflection: { value: reflection.target.texture },
       time: { value: 0 },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
+      trail: { value: rig.fishing.trail },
     }),
     [reflection, rig, light],
   )
@@ -398,9 +404,8 @@ function View(props: Props & { profile: Graphics }) {
       </group>
       <primitive object={highlight.group} />
       <primitive object={rig.group} />
-      <mesh ref={water} position-z={land.lakeZ} rotation-x={-Math.PI / 2}>
-        <planeGeometry args={[lakeWidth, lakeWidth]} />
-        <shaderMaterial vertexShader={vertexShader} fragmentShader={waterShader} uniforms={uniforms} />
+      <mesh ref={water} geometry={surface}>
+        <shaderMaterial vertexShader={waterVertex} fragmentShader={waterFragment} uniforms={uniforms} />
       </mesh>
       <primitive object={light.dome} />
       <primitive object={light.sun}
