@@ -94,7 +94,9 @@ export function legs(p: Coat, root: Group, k: Species, coat: string, shade: stri
         const lift = Math.sin(Math.PI*swing)**2*speed
         f.foot.position.set(x*c-z*s,base+lift*(bird ? .057 : .083),x*s+z*c)
         f.foot.rotation.x = lift*.21*Math.cos(swing*Math.PI)
-        f.upper.position.set(f.x,height,f.z)
+        const reach2 = (f.foot.position.x-f.x)**2 + (f.foot.position.z-f.z)**2
+        const hip = Math.sqrt(Math.max(.001,4*length*length-reach2))
+        f.upper.position.set(f.x,Math.min(height,f.foot.position.y+hip),f.z)
         // Two equal links, opposite bend poles for carpus and hock.
         axis.subVectors(f.foot.position,f.upper.position)
         const span=axis.length()

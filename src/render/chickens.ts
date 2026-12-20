@@ -356,7 +356,7 @@ export function chickens(batch: Batch) {
             : r.species === 'duck'
               ? duck(root, r, shadow, response)
               : livestock(root, r, shadow, response)
-        batchAnimal(shadow.parent!, r.species==='chicken' ? material : undefined)
+        batchAnimal(shadow.parent!, r.species==='chicken'||r.species==='cow' ? material : undefined)
         actor = { root, shadow, animate, response }
         actors.set(r.id, actor)
       }
@@ -364,6 +364,11 @@ export function chickens(batch: Batch) {
       if (!actor.root.visible) continue
       actor.response.extra = steady ? 0 : 1
       actor.response.surface = (a.mode==='drink' ? water.position.y+.02 : grain.position.y+.043)
+      if (r.species!=='chicken') {
+        const bin=bins.find(b=>b.k===r.species)!
+        const height=r.species==='cow'?.48:r.species==='duck'?.156:.31
+        actor.response.surface=(height+(a.mode==='drink'?bin.drink.position.y+.033:bin.food.position.y+.058))/actor.shadow.parent!.scale.x
+      }
       actor.response.update(a, session, eye, hand, dt)
       const pan = (x * Math.cos(eye.yaw) - z * Math.sin(eye.yaw)) / Math.max(1, d)
       if (volume && g?.kind === 'food' && g.species === r.species && g.intent.serial !== called &&

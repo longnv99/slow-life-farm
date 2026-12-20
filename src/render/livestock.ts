@@ -1,4 +1,5 @@
 import {
+  Color,
   CylinderGeometry,
   Group,
   MathUtils,
@@ -7,6 +8,9 @@ import {
   Mesh,
   SphereGeometry,
 } from 'three'
+import { Coat } from './animalCoat'
+import { legs, lowerHead, pulse } from './animalMotion'
+import { progress } from '../animals/gesture'
 import { Parts, joint } from './parts'
 import { species, type Resident } from '../animals/config'
 import type { Agent } from '../animals/ai'
@@ -136,6 +140,7 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
 }
 
 export function livestock(group: Group, r: Resident, shadow: Group, response: Response): Animate {
+  if (r.species==='cow') return dairy(group,r,shadow,response)
   const cow = r.species === 'cow',
     wool = r.species === 'sheep',
     goat = r.species === 'goat'
@@ -314,6 +319,118 @@ export function livestock(group: Group, r: Resident, shadow: Group, response: Re
     if (volume && time >= next && !sleep && feeding < .1 && a.mode !== 'pet' && a.mode !== 'collect') {
       sound.voice(r.species, volume, pan)
       next = time + 8 + 3.24 * r.slot + (cow ? 5 : 0)
+    }
+  }
+}
+function dairy(group: Group, r: Resident, shadow: Group, response: Response): Animate {
+  const p=new Coat(), root=joint(group), torso=joint(root)
+  const coat='#f6e7cd', shade=['#40302b','#934728','#5b4033'][r.slot]!
+  const patch=new Color(shade)
+  root.add(shadow)
+  root.scale.setScalar(1.49)
+  shadow.scale.set(1.64,1.82,1)
+  shadow.position.y=.028
+  const hide=joint(torso)
+  p.sweep(coat,[[-.547,.062,0,0],[-.511,.036,.153,.165],[-.404,.014,.228,.24],
+    [-.287,.008,.247,.257],[-.115,-.027,.266,.282],[.06,-.023,.263,.266],
+    [.214,.012,.235,.254],[.341,.029,.211,.245],[.437,.046,.136,.158],
+    [.468,.066,0,0]],false,44,5,(c,x,y,z)=>{
+      // Broad asymmetric islands with softer, irregular edges on the flank.
+      const spot=Math.sin(11*z+2*y+3*x+r.slot*2.4)+.73*Math.sin(12*y-6*x+4*z)+
+        .25*Math.cos(25*z-17*y+13*x)+.14*Math.cos(46*y+32*z)
+      c.lerp(patch,MathUtils.smoothstep(spot,-.35,.17)).multiplyScalar(.94+.05*Math.cos(61*z+23*y))
+      return 1
+    })
+  p.finish(hide)
+  p.roughness=.61
+  p.oval('#daa389',0,-.222,-.214,.151,.101,.153,.14,0,0,16)
+  for(const side of sides) for(const z of [-.265,-.171])
+    p.oval('#bf826e',side*.087,-.308,z,.019,.054,.019,.14,0,side*.13)
+  p.finish(torso)
+  const tail=joint(torso,0,.169,-.463)
+  p.roughness=.87
+  p.sweep(coat,[[-.48,-.138,0,0],[-.418,-.128,.018,.016],[-.135,-.098,.021,.024],
+    [-.012,-.042,.032,.046],[.043,0,0,0]],true,12)
+  p.oval(shade,0,-.466,-.145,.039,.102,.036,.19)
+  p.finish(tail)
+  const neck=joint(torso,0,.037,.282)
+  p.sweep(coat,[[-.164,-.033,0,0],[-.06,.026,.185,.194],[.038,.066,.192,.189],
+    [.139,.128,.152,.172],[.226,.207,.121,.135],[.309,.241,.083,.092],[.337,.252,0,0]],
+    true,24,3,(c,_x,_y,_z,t)=>{c.lerp(patch,progress((t-.27)*2.1));return 1})
+  p.oval('#905332',0,.157,.141,.16,.028,.169,.63,0,0,20)
+  p.finish(neck)
+  const head=joint(neck,0,.242,.247)
+  response.head=head
+  response.torso=torso
+  const cream=new Color(coat)
+  p.sweep(shade,[[-.146,.019,0,0],[-.081,.01,.126,.13],[.009,0,.146,.159],
+    [.092,-.019,.135,.149],[.151,-.05,.114,.127],[.22,-.087,.094,.089],
+    [.262,-.1,0,0]],false,28,4,(c,x,y,z)=>{
+      c.lerp(cream,progress((.056+.014*Math.sin(25*z+r.slot)-Math.abs(x)+y*.17)*32))
+      return 1
+    })
+  p.roughness=.44
+  p.oval('#cc8d7a',0,-.114,.234,.121,.069,.069,.17,0,0,20)
+  for(const s of sides){
+    p.oval('#562f29',s*.062,-.101,.289,.023,.014,.009,-.15,s*.32,s*.31)
+    p.roughness=.62
+    p.add(new CylinderGeometry(.009,.036,1,10),'#d7bc92',s*.112,.143,-.04,1,.129,1,-.18,0,-s*.8)
+  }
+  p.finish(head)
+  const ears=sides.map(s=>{
+    const ear=joint(head,s*.106,.075,-.039)
+    p.roughness=.86
+    p.oval(shade,s*.077,0,0,.107,.05,.036)
+    p.detail=1
+    p.oval('#bd806f',s*.087,0,.019,.078,.033,.02)
+    p.detail=0
+    p.finish(ear)
+    return ear
+  })
+  p.roughness=.25
+  const gaze=eyes(p,head,.13,.026,.082,.025)
+  const jaw=joint(head,0,-.149,.129)
+  p.roughness=.79
+  p.oval('#d4bc9e',0,-.016,.035,.092,.036,.113,.046)
+  p.finish(jaw)
+  const gait=legs(p,root,r.species,coat,shade)
+  let down=0, feed=0, graze=0, chew=0, next=r.slot*2, lastBite=-1
+  return (a,time,dt,sound,volume,pan)=>{
+    const k=a.mode, t=time+2.157*r.slot+1.51
+    const eating=k==='eat'||k==='drink'
+    const pet=response.lean, extra=response.extra
+    down=MathUtils.damp(down,+(k==='sleep'||k==='rest'),3,dt)
+    feed=MathUtils.damp(feed,+(eating && Math.cos(a.yaw-a.facing)>.97),5,dt)
+    graze=MathUtils.damp(graze,+(k==='graze'),4,dt)
+    chew=MathUtils.damp(chew,+(k==='chew'||eating||k==='graze'),5,dt)
+    gait.step(a,dt,down,.542-.343*down)
+    const beat=gait.beat, breath=Math.sin(t*2.43)*extra
+    torso.position.y=.585-.26*down+.013*beat*beat+.003*breath
+    torso.rotation.z=.026*beat+pet*.029+.014*Math.sin(t*.77)*extra
+    torso.rotation.x=.021*Math.cos(gait.phase*tau)*gait.walk
+    hide.scale.set(1+breath*.014,1+breath*.009,1)
+    tail.rotation.z=(.11*Math.sin(t*1.62)+.78*pulse(t,5.8+r.slot,1.21)*Math.sin(t*9))*(1-down)*extra
+    tail.rotation.x=.77*down
+    neck.rotation.set(.08+down*.74+pet*.23-response.lift+.041*beat,
+      down*1.78+.082*Math.sin(t*1.32)*extra+response.yaw,0,'YXZ')
+    head.rotation.x=.09-.074*beat+.025*breath-pet*.06
+    head.rotation.z=pet*.16+.041*Math.sin(t*1.6)*extra
+    const bite=t*5, pause=pulse(t,3.52,.93)
+    lowerHead(neck,head,.012+.023*(1-Math.sin(bite)),.88,-.154,.269,graze)
+    lowerHead(neck,head,response.surface+.013*(1-Math.sin(bite))+.094*pause,.76,-.171,.269,feed)
+    jaw.rotation.x=chew*.117*(1-Math.sin(bite))*(1-pause)
+    jaw.position.x=chew*.014*Math.cos(bite)
+    gaze.scale.y=Math.max(.035,1-Math.max(response.closed,pulse(t,4.25+r.slot*.35,.22)))
+    for(let i=0;i<2;i++) ears[i]!.rotation.z=(2*i-1)*(.09-down*.36+response.look*.26+
+      extra*(.29*pulse(t+i*2.4,5.2+r.slot,.37)+.05*Math.sin(t*2.43+i)))
+    const cycle=Math.floor(bite/tau)
+    if(volume && eating && feed>.8 && Math.sin(bite)>.85 && cycle!==lastBite){
+      sound.hen(k==='drink'?'sip':'peck',volume*.45,pan,r.slot)
+      lastBite=cycle
+    }
+    if(volume && time>=next && k!=='sleep' && feed<.1 && k!=='pet' && k!=='collect'){
+      sound.voice(r.species,volume,pan)
+      next=time+13+3.24*r.slot
     }
   }
 }
