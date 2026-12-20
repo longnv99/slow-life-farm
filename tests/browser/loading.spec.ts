@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 test('spawn waits for Lake, restoration and the main frame before enabling the HUD', async ({ page }) => {
   const hud = page.locator('header, nav, footer, .aim, .actions, .stick, .place, .feedback, dialog')
@@ -96,7 +96,29 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   await expect(page.getByRole('dialog')).toBeVisible()
 })
 
+// Preserve the timing of both navigations, even if the test deadline
+// interrupts the second one before the next footer becomes observable.
+async function traceOpening(page: Page) {
+  const start=Date.now()
+  page.on('console',msg=>{
+    if(msg.text().startsWith('[wake]')) console.log(Date.now()-start,msg.text())
+  })
+  await page.addInitScript(()=>{
+    const trace=(stage:string)=>console.log('[wake]',stage,Math.round(performance.now()))
+    trace('document')
+    new PerformanceObserver(list=>{
+      for(const mark of list.getEntries()) trace(mark.name)
+    }).observe({entryTypes:['mark']})
+    new MutationObserver((_,observer)=>{
+      if(!document.querySelector('footer')) return
+      trace('footer')
+      observer.disconnect()
+    }).observe(document,{childList:true,subtree:true})
+  })
+}
+
 test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',async ({page})=>{
+  await traceOpening(page)
   // Trigger at the first visible opening, not after a second trip through
   // CDP. On a slow renderer that can already be a different player state.
   await page.addInitScript(()=>{
@@ -146,6 +168,7 @@ test.describe('touch H17',()=>{
   test.use({viewport:{width:844,height:390},isMobile:true,hasTouch:true})
   test('VA-08C repeated taps, disabled audio and animation off', async ({page})=>{
     const skip = page.locator('.wake-skip')
+    await traceOpening(page)
     let send!: (box: DOMRect)=>void
     const position=new Promise<DOMRect>(resolve=>{send=resolve})
     await page.exposeFunction('firstButton',send)
