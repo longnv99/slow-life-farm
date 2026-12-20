@@ -40,8 +40,8 @@
 | [09.7A · Cinematic Lighting & Atmosphere Polish](../phases/09.7-lighting.md) | PARTIAL | [D114](#d114) · [So ảnh](evidence/09.7A/review.html) · [VA-07, ENV-06](evidence/09.7A/TESTS.md) · [Chi phí và heap](evidence/09.7A/README.md) |
 | [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D117 · Đã duyệt mỹ thuật](#d117) · [Kiểm phần cứng ở 11](../phases/11-qa.md#va08) · [D116](#d116) · [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
 | [09.8A · Interior Overhaul](../phases/09.8A-interior.md) | PARTIAL | 20/12/2026 · [Tinh chỉnh](evidence/09.8A/refinement/README.md), [ảnh và clip](evidence/09.8A/refinement/review.html), [D120](DECISIONS.md#d120). Đã duyệt hình sau PR #12, giữ kiểm phần cứng ở 11. |
-| [09.8B · Exterior Overhaul](../phases/09.8B-exterior.md) | PARTIAL | VA-08B · [Refinement](evidence/09.8B/refinement/review.html) · [Báo cáo](evidence/09.8B/refinement/README.md) · [D123](DECISIONS.md#d123). Chờ duyệt hình, phần cứng theo [D122](DECISIONS.md#d122). |
-| [09.8C · Wake-up & Rest Experience](../phases/09.8C-wake.md) | NOT STARTED | VA-08C · Sau 09.8B. |
+| [09.8B · Exterior Overhaul](../phases/09.8B-exterior.md) | PARTIAL | VA-08B · [Refinement](evidence/09.8B/refinement/review.html) · [Báo cáo](evidence/09.8B/refinement/README.md) · [D123](DECISIONS.md#d123). Đã duyệt hình và merge theo [D124](DECISIONS.md#d124). Giữ queue D122 và D123. |
+| [09.8C · Wake-up & Rest Experience](../phases/09.8C-wake.md) | PARTIAL | [VA-08C](evidence/09.8C/README.md) · [Clip và ảnh](evidence/09.8C/review.html) · [D125](DECISIONS.md#d125). Chờ chủ dự án duyệt trải nghiệm và xác minh thiết bị. |
 | [09.9 · Visual Consistency & Quality Review](../phases/09.9-review.md) | NOT STARTED | VA-09 · Sau 09.8C, trước gate 09. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 gồm cả 10.1A chưa triển khai. |
 | [10.1A · Mouse Look](../phases/10.1A-mouse-look.md) | NOT STARTED | UI-01A · Sau 10.1. |
@@ -51,11 +51,19 @@
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
+<a id="d125"></a>
+
+## D124–125 · 20/12/2026 · VA-08C PARTIAL
+
+- [D124](DECISIONS.md#d124) · Chủ dự án duyệt HEAD 77cf3e0 của PR #13, runtime 663f273, merge tại 1256eb4 rồi giao riêng 09.8C. Giữ VA-08/08A/08B PARTIAL và mọi hàng đợi Phase 11.
+- [D125](DECISIONS.md#d125) · [Bàn giao H17 và H06](evidence/09.8C/README.md), [clip](evidence/09.8C/review.html), [snapshot](evidence/09.8C/snapshots.json), [chi phí](evidence/09.8C/performance.md). Runtime 7e9d76d, giữ P07 và world v6. Các nhánh kết thúc trùng pose và farm trước tick đầu.
+- [D108](evidence/09.8C/tests.md) · 81 kiểm thử công cụ, typecheck, lint, build và 503 unit đạt trên delta. Chromium 11 PASS, 0 CACHED_PASS, 14 FAIL, 0 BLOCKED_ENVIRONMENT, 83 DEFERRED_HARDWARE, 0 UNVERIFIED. [Máy thật](evidence/09.8C/hardware.json) · 97 ID, 20 ưu tiên, P2 cabin. Dừng chờ chủ dự án duyệt cuối, chưa thực hiện 09.9.
+
 <a id="d123"></a>
 
 ## D123 · 20/12/2026 · 09.8B Refinement PARTIAL
 
-- [PR #13](https://github.com/longnv99/slow-life-farm/pull/13) · [Ảnh](evidence/09.8B/refinement/review.html) · [Kiểm thử và chi phí](evidence/09.8B/refinement/README.md). Runtime `663f273` trên `72a8f0b`. Mặt tiền, hiên, lối đá, ánh hắt H04/H08 và giao điểm mưa tại bậc. Giữ D120, D122 và mọi FAIL cũ. Chờ duyệt mỹ thuật, dừng trước C.
+- [PR #13](https://github.com/longnv99/slow-life-farm/pull/13) · [Ảnh](evidence/09.8B/refinement/review.html) · [Kiểm thử và chi phí](evidence/09.8B/refinement/README.md). Runtime `663f273` trên `72a8f0b`. Mặt tiền, hiên, lối đá, ánh hắt H04/H08 và giao điểm mưa tại bậc. Giữ D120, D122 và mọi FAIL cũ. Quyết định sau mốc này ở [D124](DECISIONS.md#d124).
 - D108 T2 Extended, 81 kiểm thử công cụ, typecheck, lint và build đạt. 516 ca unit mới đạt và 13 ca tái dùng. Chromium có 11 PASS, 0 CACHED_PASS, 11 FAIL, 33 BLOCKED_ENVIRONMENT, 38 DEFERRED_HARDWARE, 0 UNVERIFIED. 11/11 lỗi trùng ID và dòng lỗi đầu với bản B gốc. Giữ FAIL và 83 ID cần máy thật, chưa đủ điều kiện phát hành.
 
 <a id="d120"></a>

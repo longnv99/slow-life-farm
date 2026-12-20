@@ -109,3 +109,5 @@ Sau `rig.update`, đọc `left.socket` và `right.socket` bằng `getWorldPositi
 ## H17 · [Thức giấc đầu phiên](../phases/09.8C-wake.md)
 
 Dùng lại rig tay 09.3A, ẩn dụng cụ và đồng bộ gối, vai, lòng bàn tay, mép chăn và sàn với `bed`. Mở mắt → chạm vải → đẩy chăn → ngồi nhìn cửa sổ → đứng. Nội suy khớp, cho mép chăn theo điểm chạm rồi hạ tự nhiên. Không dịch cả căn phòng theo mắt. Đối chiếu mốc trước/chạm/rời và clip desktop/touch. Dừng giữa động tác giữ mốc, skip bỏ cue tương lai, không phát bù. Giảm chuyển động bỏ lắc/đổi FOV, ưu tiên chuyển sáng nhẹ. Tắt vẫn trả cùng pose và không đổi trạng thái farm.
+
+[Timeline 09.8C](evidence/09.8C/README.md) · [Clip kiểm nhịp](evidence/09.8C/review.html). H17 nội suy bậc năm trên từng khoảng chồng nhau của góc đầu, mắt, vai và cổ tay. Mắt dùng YXZ với yaw và pitch liên tục trong miền hẹp, không roll. Từ 2,31 đến 2,89 s tay và vải dùng chung hàm trượt 18 cm, đỉnh gấp thêm 5,2 cm. Hạ tay tới 3,47 s. H06 giữ 0,52 s mỗi chiều, có mốc ngồi giữa cạnh và gối. Reduced Motion cho H17 đứng yên và sáng trong 0,85 s. P07 trả về hiên.

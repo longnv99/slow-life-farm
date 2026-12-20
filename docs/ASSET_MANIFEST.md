@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 09.8C · Thức giấc và nghỉ
+
+[Chăn](../src/render/bedroom.ts) biến dạng lưới có sẵn theo trọng số, [tay 09.3A](../src/render/hands.ts) dùng chung hai cánh tay và đích cổ tay, [âm vải](../src/audio/farm.ts) dùng lại mixer và cue của dự án. Không thêm mô hình, texture, nhạc, font, thư viện hoặc giấy phép ngoài. Màn tối CSS, một cabin, một camera. [Các bản ghi và ảnh](evidence/09.8C/review.html) do dự án xuất từ bản production, chỉ dùng xét duyệt, không nhập vào dist. [Chi phí](evidence/09.8C/performance.md) · [Nguồn và hash](evidence/09.8C/SHA256SUMS).
+
 ## 09.8B · Refinement
 
 [Đối chiếu](evidence/09.8B/refinement/review.html) · [Chi phí](evidence/09.8B/refinement/README.md) · [Hash](evidence/09.8B/refinement/SHA256SUMS). Đầu kèo, nẹp gỗ, phiến đá, vân dệt và lớp rêu do dự án dựng bằng Three.js và GLSL. Dùng lại vật liệu hiện có, kênh G của mặt đất cho bóng sát chân và màu đỉnh trên hình học đá dùng chung. Dữ liệu 14 hàng đá dùng chung giữa CPU và shader, 14 vec4 khi nạp vật liệu. Không thêm file asset tải lúc chơi, đèn động, pass, texture hay bộ giải mã. Ảnh WebP trích từ production, chỉ dùng trong hồ sơ. Giữ quyền sử dụng theo source và từng tài nguyên gốc.

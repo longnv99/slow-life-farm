@@ -115,10 +115,12 @@ Giữ nguyên D108 và quy trình A–E. Chọn lại theo diff, các mức dư�
 | 10.1A · UI-01A | [controls](../tests/browser/controls.spec.ts), [camera](../tests/browser/camera.spec.ts), movement, target, giữ tưới, cần, UI và đa ngón. Kiểm trình duyệt thực nhận rồi nhả khóa và trường hợp không hỗ trợ. | T2 Standard/Extended, P1 porch hoặc P2 theo rủi ro camera |
 | 10.2 · UI-02 | Chơi mới xác nhận/hủy, Tiếp tục, backup, import, thẻ khác, pending, menu, U04 và P13. Kiểm cả đường bàn phím và touch. | T2 Extended, P1 inventory và trace mở phiên, xét P2 nếu đổi loop |
 
-### Giả định xuất phát cần tách khi sửa game
+### Kiểm điểm xuất phát từ 09.8C
+
+[Hồ sơ VA-08C](evidence/09.8C/tests.md) giữ riêng trace đầu phiên, snapshot trước tick, ca mất context và chạm liên tiếp. So ID và bước lỗi với D123, luôn giữ kết quả gốc.
 
 - [loading.spec.ts](../tests/browser/loading.spec.ts) trì hoãn chunk Lake và IndexedDB, kiểm main frame và phím Shift đầu lúc footer xuất hiện. Giữ các assertion đó cho HUD chơi. Bổ sung mốc riêng cho loading → phục hồi/kết quả → H17 → điều khiển. Trong H17 chỉ nhận lệnh hợp lệ, không dùng chờ cố định 5 giây.
-- [support.open/waitForWorld](../tests/browser/support.ts) đang đợi footer và WebGL. Tách helper đợi world, đợi panel pending và đợi điều khiển. Kiểm luồng mặc định từ giường **trước** khi cố định fixture khác. Chỉ tuyến cần hiên mới dùng P07 và xác minh pose (0,0) nhìn −Z. Không tự reset hoặc skip toàn suite.
+- [support.open/waitForWorld](../tests/browser/support.ts) phân biệt scene WebGL và nhánh giao diện đầu tiên. waitForCatch đợi panel kết quả, waitForControls đợi HUD, openAtPorch đi qua P07. Kiểm luồng mặc định từ giường **trước** khi cố định fixture khác. Chỉ tuyến cần hiên mới dùng P07 và xác minh pose (0,0) nhìn −Z. Không tự reset hoặc skip toàn suite.
 - Rà [scene](../tests/browser/scene.spec.ts), [target](../tests/browser/target.spec.ts), fixtures, movement, surroundings, các lệnh `walk/aim` tuyệt đối, [inventory](../tests/browser/inventory.spec.ts), [fishing](../tests/browser/fishing.spec.ts) và đo tuyến. Hiệu chỉnh đích theo sơ đồ mới, giữ kiểm LOS, pending, timeout gốc và hành trình thật. Tách ca drag cũ khỏi Mouse Look. Kiểm click xin khóa không gửi lệnh gameplay.
 - 09.9 xét lại từng AC trên diff tích lũy. [D117](../phases/11-qa.md#va08) giữ nguyên hai hàng đợi và FAIL của đúng source. Không dùng sửa fixture mới để đổi kết quả lịch sử. PR chỉ tài liệu và PNG tham chiếu dùng T0/P0, kiểm thêm link, anchor, dependency, ID và phạm vi.
 
