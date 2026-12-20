@@ -1,0 +1,124 @@
+[
+  {
+    "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+    "file": "inventory.spec.ts",
+    "title": [
+      "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Mở túi đồ', exact: true })\n    - locator resolved to <button aria-label=\"Mở túi đồ\" title=\"Túi & kho nhà (I)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n\n    at tests/browser/inventory.spec.ts:81:35"
+  },
+  {
+    "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+    "file": "inventory.spec.ts",
+    "title": [
+      "07B SAVE-02 recover missing current from v5 previous"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lưu & khôi phục', exact: true })\n    - locator resolved to <button>Lưu & khôi phục</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n\n    at tests/browser/inventory.spec.ts:90:43"
+  },
+  {
+    "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+    "file": "inventory.spec.ts",
+    "title": [
+      "07B SAVE-02 recover missing current from v5 beforeReplace"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lưu & khôi phục', exact: true })\n    - locator resolved to <button>Lưu & khôi phục</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n\n    at tests/browser/inventory.spec.ts:90:43"
+  },
+  {
+    "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+    "file": "inventory.spec.ts",
+    "title": [
+      "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Mở túi đồ', exact: true })\n    - locator resolved to <button aria-label=\"Mở túi đồ\" title=\"Túi & kho nhà (I)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n\n    at tests/browser/inventory.spec.ts:113:37"
+  },
+  {
+    "id": "491382254a121adeeb47-2290dccb28236cad1762",
+    "file": "inventory.spec.ts",
+    "title": [
+      "07B SAVE-02 denied IndexedDB never starts a writable replacement"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lưu & khôi phục', exact: true })\n    - locator resolved to <button>Lưu & khôi phục</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n\n    at tests/browser/inventory.spec.ts:150:41"
+  },
+  {
+    "id": "491382254a121adeeb47-5898d583b43b028f8270",
+    "file": "inventory.spec.ts",
+    "title": [
+      "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lưu & khôi phục', exact: true })\n    - locator resolved to <button>Lưu & khôi phục</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n\n    at tests/browser/inventory.spec.ts:314:41"
+  },
+  {
+    "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+    "file": "inventory.spec.ts",
+    "title": [
+      "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n\n    at tests/browser/inventory.spec.ts:338:34"
+  },
+  {
+    "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+    "file": "inventory.spec.ts",
+    "title": [
+      "SAVE-05 Web Locks blocks a second writer until the first closes"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n\n    at saves (tests/browser/inventory.spec.ts:24:34)\n    at tests/browser/inventory.spec.ts:390:9"
+  },
+  {
+    "id": "491382254a121adeeb47-560557697609547f97dd",
+    "file": "inventory.spec.ts",
+    "title": [
+      "SAVE-05 no Web Locks, stale revision cannot overwrite another client"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n\n    at saves (tests/browser/inventory.spec.ts:24:34)\n    at tests/browser/inventory.spec.ts:415:9"
+  },
+  {
+    "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+    "file": "contact.spec.ts",
+    "title": [
+      "mouse",
+      "PB-02 harvest without audio or vibration, transaction outcome and reload"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:104:16)\n    at tests/browser/contact.spec.ts:29:5"
+  },
+  {
+    "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+    "file": "fishing.spec.ts",
+    "title": [
+      "P08 C01–03 mouse hold immediately after choosing the rod between frames"
+    ],
+    "09.8": "FAIL",
+    "D119": "FAIL",
+    "D120": "FAIL",
+    "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:104:16)\n    at tests/browser/fishing.spec.ts:281:3"
+  }
+]

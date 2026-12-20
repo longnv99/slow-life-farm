@@ -1,0 +1,69 @@
+--- a/docs/evidence/09.8A/replay.mjs
++++ b/docs/evidence/09.8A/replay.mjs
+@@ -42,6 +42,7 @@
+   if(variant!=='night')v={minute:['low','gold'].includes(variant)?1069:1028}
+   if(variant==='night'||variant==='views')v=views.V6
+   if(variant==='rain')v=views.V5
++  if(variant==='high')v={minute:720}
+   if(variant==='storm')v={...views.V6,rain:true}
+   const s=resolve({...v,seed:808,fixed:true,direction:270,windMps:v.windMps??1,rise:330,set:1095},v.minute,
+     {sampledAtMs:Date.parse('2026-06-15T00:00:00+07:00')+60000*v.minute,timezone:'Asia/Ho_Chi_Minh',source:'simulation'})
+@@ -224,7 +225,7 @@
+        await shot(name)
+      }
+    }
+- }else if(variant==='low'||variant==='gold'||variant==='rain'){
++ }else if(variant==='low'||variant==='gold'||variant==='rain'||variant==='high'){
+    await pose(-.36,8.22,0,-.085)
+    await shot(variant)
+  }else if(variant==='clip'){
+@@ -235,7 +236,7 @@
+          audit.step(4,1)
+          const f=audit.session.fixtures
+          return [audit.renderer.domElement.toDataURL(),{tick:audit.session.tick,
+-           eye:audit.eye(),door:f.door.progress,rest:f.rest?.amount,drawer:f.drawer.progress}]
++           eye:audit.eye(),door:f.door.progress,rest:f.rest?.amount,heat:f.warmth,drawer:f.drawer.progress}]
+        })
+        const bytes=Buffer.from(data.split(',')[1],'base64')
+        writeFileSync(out+'frame-'+frames.length+'.png',bytes)
+@@ -245,18 +246,18 @@
+      if(errors.length)throw Error(errors.join())
+    }
+    for(const [id,eye,n] of [
+-     ['door',[1.67,1.641,Math.PI,-.72,false,false],14],
+-     ['drawer',[.12,8.076,Math.PI,-.714],11],
+-     ['bed',[1.36,8.51,-1.57,-.75],10],
++     ['spindle-front',[-3.36,5.105,-Math.PI/2,-.87],15],
++     ['bed',[1.36,8.51,-1.57,-.75],15],
++     ['hearth',[2.12,4.02,-1.62,-.154,false,false],31],
+    ]){
+      await pose(...eye)
+      await expectId(id)
+      await capture(id,3)
+      await command('act',1)
+      await capture(id,n)
+-     if(id==='bed'){
++     if(id!=='hearth'){
+        await command('act',1)
+-       await capture('up',10)
++       await capture('up',12)
+      }
+    }
+  }else if(variant==='touch'||variant==='walk'){
+@@ -309,6 +310,16 @@
+    await expectId('door');await act();await look()
+    await walk('s',4.04);await walk('a',-3.36);await walk('s',5.36)
+    await look(-4.25,5.36,.89);await expectId('kitchen');await record('kitchen');await look()
++   await walk('w',4.04)
++   for(const [id,z] of [['spindle-front',5.105],['spindle',5.84],['spindle-back',6.575]]){
++     await walk('s',z)
++     await look(-2.515,z,.56)
++     await expectId(id)
++     await act()
++     const seat=await record('seated')
++     if(seat.rest!==id||Math.abs(seat.eye.z-z)>.001||Math.abs(seat.eye.x+2.515)>.001)throw Error(JSON.stringify(seat))
++     await act();await look()
++   }
+    await walk('w',4.04);await walk('d',.18);await walk('s',7.11)
+    await walk('d',1.36);await walk('s',8.41)
+    await look(2.32,8.56,.64);await expectId('bed');await act()

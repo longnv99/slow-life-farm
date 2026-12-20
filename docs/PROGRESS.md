@@ -39,7 +39,7 @@
 | [09.7 · Lighting & Atmosphere](../phases/09.7-lighting.md) | PARTIAL | [D113](#d113) · [So ba cặp ảnh](evidence/09.7/review.html) · [VA-07 và ENV-06](evidence/09.7/TESTS.md) |
 | [09.7A · Cinematic Lighting & Atmosphere Polish](../phases/09.7-lighting.md) | PARTIAL | [D114](#d114) · [So ảnh](evidence/09.7A/review.html) · [VA-07, ENV-06](evidence/09.7A/TESTS.md) · [Chi phí và heap](evidence/09.7A/README.md) |
 | [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D117 · Đã duyệt mỹ thuật](#d117) · [Kiểm phần cứng ở 11](../phases/11-qa.md#va08) · [D116](#d116) · [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
-| [09.8A · Interior Overhaul](../phases/09.8A-interior.md) | NOT STARTED | VA-08A · Sau 09.8, chờ giao riêng theo D85. |
+| [09.8A · Interior Overhaul](../phases/09.8A-interior.md) | PARTIAL | 20/12/2026 · [Tinh chỉnh](evidence/09.8A/refinement/README.md), [ảnh và clip](evidence/09.8A/refinement/review.html), [D120](DECISIONS.md#d120). Chờ duyệt hình, kiểm phần cứng ở 11. |
 | [09.8B · Exterior Overhaul](../phases/09.8B-exterior.md) | NOT STARTED | VA-08B · Sau 09.8A. |
 | [09.8C · Wake-up & Rest Experience](../phases/09.8C-wake.md) | NOT STARTED | VA-08C · Sau 09.8B. |
 | [09.9 · Visual Consistency & Quality Review](../phases/09.9-review.md) | NOT STARTED | VA-09 · Sau 09.8C, trước gate 09. |
@@ -50,6 +50,23 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d120"></a>
+
+## D120 · 20/12/2026 · VA-08A Refinement PARTIAL
+
+- [PR #12](https://github.com/longnv99/slow-life-farm/pull/12) · `7c11db4` → `9de7c60`. Bỏ tranh hoa và khung trên lò theo yêu cầu. Trục kính, H05 từng ghế, H06 và viền chăn, lối ra, đèn, lò. [Sơ đồ mới](evidence/09.8A/refinement/LAYOUT.md) · [D91](evidence/09.8A/refinement/review.html) · [Buffer phòng giảm 26,4%](evidence/09.8A/refinement/README.md).
+- [Kiểm thử](evidence/09.8A/refinement/TESTS.md) · `cabinrefine`, test:targeted, test:plan, test:changed, test:delta, test:report. T2 Extended/P2, 81 ca chiến lược đạt, 521/521 unit (lượt đầu 508 mới và 13 dùng lại, bản bỏ tranh 55 mới và 466 dùng lại). Trên 94 ID Chromium có 11 PASS, 11 FAIL, 34 BLOCKED_ENVIRONMENT, 38 DEFERRED_HARDWARE, 0 UNVERIFIED, 0 CACHED_PASS. Hai đường đi theo tick qua cả ba ghế và giường, chưa chứng nhận thời gian thực. D exit 1. E T0/P0 kiểm tĩnh đạt, exit 2 do D còn mở. Không đo P2 trên SwiftShader.
+- [D120](DECISIONS.md#d120) · Development Acceptance giới hạn ở nội thất, chờ chủ dự án duyệt. Release Acceptance còn thiếu. [Kiểm thiết bị ở 11](../phases/11-qa.md#va08a) giữ riêng 96 ID D119 và 84 ID D120. [VA08A-01–03](KNOWN_ISSUES.md#va08a) còn mở. Dừng trước B/C.
+
+<a id="d119"></a>
+
+## D119 · 20/12/2026 · VA-08A PARTIAL
+
+- Từ `9807d7a` sau PR #11 đến `dc705ed` và `7427c36` trên `phase/09.8a-interior-overhaul`. Quyền D85 riêng cho 09.8A. [Mặt bằng](evidence/09.8A/LAYOUT.md), góc ngủ, mẫu cửa sổ, nội thất và tương tác dùng chung proxy. H06 chủ động, không thêm H17.
+- [Ảnh D91](evidence/09.8A/review.html) có ba cặp khớp góc, hai hướng qua kính, H05/H06, Low, bếp, lò và đêm. [Clip tay và chuyển mắt](evidence/09.8A/contact.webm), [hash](evidence/09.8A/SHA256SUMS), [chi phí](evidence/09.8A/README.md).
+- [Nhật ký lệnh](evidence/09.8A/TESTS.md) · `cabin098a`, `test:targeted` → `test:changed` → `test:delta` → `--resume`, T2 Extended/P2. Chiến lược 81/81, unit 513/513, lint/typecheck/build đạt. Chromium 11 PASS, 11 FAIL, 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE, 0 UNVERIFIED. Giữ cả lỗi review chuột và touch. [Tệp bù](evidence/09.8A/hardware.json) cần GPU thật và kiểm tay.
+- Development Acceptance chỉ thực hiện A. Release Acceptance chưa đạt. Chờ chủ dự án duyệt mỹ thuật, chưa sang B/C. VA-08 theo D117 vẫn PARTIAL, không chạy lại backlog cũ.
 
 <a id="d118"></a>
 

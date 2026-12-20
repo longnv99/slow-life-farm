@@ -1,0 +1,186 @@
+import { parlor } from './parlor'
+import { dining } from './dining'
+import { Group, Vector4, type Texture, type MeshStandardMaterial } from 'three'
+import { packCabin } from './cabinBuffers'
+import { chimney, mattress, picture } from '../world/cabin'
+import { body, Workshop, brass, dark, honey, oak, flax, cream, half, moss, type V } from './workshop'
+import { linen } from './upholstery'
+import { bedroom } from './bedroom'
+function readingNook(a:Workshop) {
+  const { board, cloth, paint, random } = a
+  const { left,right,head } = picture
+  const seat = body('window-seat')
+  const { x, z, w } = seat
+  board(dark,x,.223,z,w,.416,.766)
+  board(honey,x,.427,z,w+.03,.055,.812)
+  for(let j=0;j<4;j++) {
+    const cx = x+w*((j+.5)/4-.5)
+    board(oak,cx,.238,z+.39,w/4-.019,.318,.053)
+    board('#b77541',cx,.235,z+.417,w/4-.126,.225,.024)
+    a.curve(brass,.014,[[cx-.07,.262,z+.433],[cx-.061,.266,z+.48],[cx+.061,.266,z+.48],[cx+.07,.262,z+.433]])
+  }
+  cloth.cushion(moss,x,.537,z,w-.08,.207,.779)
+  for(const [i,c] of ['#c87622',flax,'#da9130'].entries())
+    cloth.cushion(c,left+.62+i*.443,.843,z-.105+.087*(i%2),.543,.213,.547,1.22,(i-1)*.45,-.245+i*.185,true)
+  a.lamp(left+.19,.609,z+.072,.18)
+  a.vase(right-.38,.605,z-.088,1.21)
+  // Small open book and striped wool throw fall over the front roll.
+  for(const s of [-1,1]) {
+    a.box('#663836',x+.28+s*.123,.652,z+.056,.254,.018,.309,.02,0,s*.125)
+    for(let i=0;i<4;i++)
+      a.box(i%2 ? cream : '#d0ac70',x+.28+s*.117,.662+i*.008,z+.056,.246,.008,.295,.02,0,s*(.118-.054*i))
+    for(let i=0;i<8;i++) a.box('#79583c',x+.28+s*.124,.695,z-.036+i*.023,.143,.002,.005,0,0,-s*.04)
+  }
+  function throwAt(u:number,v:number):V {
+    const t = Math.min(1,v*1.64)
+    return [x+.82+u*.54+.042*v,.678-.34*Math.max(0,v*2.56-1.56)-.016*t+.011*Math.cos(24*u+v*2),
+      z-.31+.763*t+.008*Math.sin(25*u+v)]
+  }
+  cloth.sheet('#56715a',23,16,.54,1.08,throwAt)
+  for(const i of [.04,.1,.32,.66,.81,.89,.94])
+    cloth.sheet(flax,1,16,.01,1.08,(u,v)=>{
+      const [x,y,z]=throwAt(i+u*.017,v)
+      return [x,y+.003,z+.005]
+    })
+  for(let i=0;i<28;i++){
+    const [x,y,z]=throwAt(i/27,1)
+    a.rod(flax,x,y-.034,z,.004,.07+random()*.032,.045,.08)
+  }
+
+  a.rod(dark,x,head+.105,2.34,.023,w+.56,0,half)
+  for(const s of [-1,1]) {
+    const side = x+s*(w/2-.128)
+    const fold = (u:number,v:number):V=>{
+      const pull = Math.exp(-((v-.317)**2)*14)
+      const wave = Math.sin(33*u+v*.66)
+      return [side+s*((u-.5)*(.64-.44*pull)+.096*pull),.114+v*3.01+.026*wave*(1-v),
+        2.332+.091*wave*(1-.64*pull)+.039*Math.sin(12*u)-.035*v]
+    }
+    cloth.sheet('#efd5ad',44,20,.68,3.01,fold)
+    for(let j=0;j<7;j++){
+      const [cx]=fold(j/6,1)
+      a.ring(brass,cx,3.139,2.34,.041,.008,0)
+    }
+    for(let i=0;i<3;i++) a.curve(honey,.012,[[side-.05,1.1+i*.015,2.285],
+      [side+s*.096,1.028+i*.015,2.45],[side+s*.244,1.103+i*.015,2.37]])
+  }
+  const rack = body('library')
+  board(dark,rack.x,1.5,2.211,rack.w,2.94,.064)
+  for(const s of [-1,1]) {
+    board(oak,rack.x+s*.503,1.5,2.45,.092,2.94,.483)
+    board(honey,rack.x+s*.489,1.5,2.69,.051,2.94,.026)
+  }
+  board(honey,rack.x,2.944,2.444,1.16,.097,.54)
+  const colors = ['#605048','#ae6a37','#844338','#496465','#b58e52','#44493b']
+  for(let row=0;row<=6;row++) {
+    const y=.147+.46*row
+    board(oak,rack.x,y,2.45,1.035,.068,.49)
+    if(row===6)break
+    let left=rack.x-.447
+    for(let i=0;i<12;i++) {
+      const thick=.041+.053*random(), h=.21+.163*random()
+      if(left+thick>rack.x+(row===2 ? .037 : .437))break
+      const cx=left+thick/2, depth=2.54+.035*random()
+      const c=colors[Math.floor(random()*colors.length)]!
+      a.box(c,cx,y+.034+h/2,depth,thick,h,.192)
+      a.box('#edd7ad',cx,y+.034+h,depth-.012,thick*.78,.004,.164)
+      for(const v of [.19,.78,.84]) a.box('#e3b674',cx,y+.034+v*h,depth+.098,thick*.77,.009,.004)
+      left+=thick+.004
+    }
+  }
+  a.vine(rack.x+.228,2.993,2.462,.77)
+  paint.oval(brass,-3.94,1.197,2.508,.116,.094,.109)
+}
+
+export function interior(parent:Group,map:Texture|null) {
+  const group = new Group(), a = new Workshop(), textile=linen()
+  group.name='cabin interior'
+  parent.add(group)
+  readingNook(a)
+  dining(a)
+  const rug=parlor(a,group)
+  // The basket sits on the front lip, left of the grate.
+  const basketX=chimney.x-.562, basketZ=chimney.z-.789
+  for(let i=0;i<14;i++)a.ring(i%2 ? oak : honey,basketX,.219+i*.019,basketZ,.161+.002*i,.012)
+  for(let j=0;j<14;j++){
+    const t=j*Math.PI/7
+    a.rod(oak,basketX+.172*Math.cos(t),.344,basketZ+.172*Math.sin(t),.01,.257)
+  }
+  for(let i=-1;i<2;i++){
+    const len=.471+i*.074, cx=basketX+.087*i
+    a.rod(dark,cx,.221+len/2,basketZ,.054,len,i*.31,-i*.164)
+    a.rod(flax,cx+.04*i,.22+len*.975,basketZ+.07*i,.041,.009,i*.31,-i*.164)
+  }
+  a.vase(chimney.x-.384,1.713,chimney.z-.639,1.13)
+  a.vine(chimney.x-.378,1.713,chimney.z+.652,.829)
+  const quilt=bedroom(a).sew(group,textile)
+  quilt.name="bed quilt"
+  const wood=a.wood.build(group,map)
+  const cloth=a.cloth.sew(group,textile)
+  const paint=a.paint.finish(group)
+  const fittings=a.metal.finish(group)
+  wood.castShadow=true
+  fittings.material.metalness=.29
+  fittings.material.roughness=.45
+  const radiance={ value:new Vector4() }
+  for (const m of [wood,cloth,paint,fittings,quilt,rug]) windowLight(m.material,radiance)
+  const bulb=a.bulbs.finish(group)
+  for (const mesh of [wood,cloth,quilt,paint,fittings,bulb])
+    packCabin(mesh.geometry,mesh===wood || mesh===cloth || mesh===quilt)
+  bulb.material.emissive.set('#ffab40')
+  return (level:number, distance:number,day:number,fire:number) => {
+    radiance.value.set(level,day,fire,0)
+    group.visible=distance<29
+    bulb.material.emissiveIntensity=level*1.32
+  }
+}
+
+// Soft light from the picture window, fire and shades, evaluated only
+// on interior surfaces. No extra light variants for the rest of the farm.
+function windowLight(material:MeshStandardMaterial,lights:{value:Vector4}) {
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.localLight=lights
+    shader.vertexShader='varying vec3 roomPos;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>','#include <begin_vertex>\nroomPos=position;')
+    shader.fragmentShader=`
+      varying vec3 roomPos;
+      uniform vec4 localLight;
+      float shadeLight(vec3 source,vec3 n) {
+        vec3 v=source-roomPos;
+        return (.19+.81*max(0.,dot(n,normalize(v))))/(.19+dot(v,v));
+      }
+    `+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec3 nRoom=normalize(normal*mat3(viewMatrix));
+      vec3 windowRay=normalize(vec3(-1.,2.75,1.75)-roomPos);
+      float skylight = max(0.,dot(nRoom,windowRay));
+      float mantle = shadeLight(vec3(${chimney.x-.89},.76,${chimney.z}),nRoom);
+      float lamp = shadeLight(vec3(-3.39,1.12,2.61),nRoom)
+        +shadeLight(vec3(4.23,1.09,9.43),nRoom)
+        +1.15*shadeLight(vec3(-4.46,2.11,4.006),nRoom);
+      float contact = smoothstep(.01,.42,roomPos.y);
+      // Contact directly beneath pillows, ceramics and the open book.
+      float occlusion = 1.;
+      if (nRoom.y>.36 && roomPos.y<.82) {
+        vec2 onSeat = roomPos.xz-vec2(-1.38,2.55);
+        float book = length(max(abs(onSeat-vec2(.28,.056))-vec2(.20,.127),0.));
+        float pillows = length(max(abs(onSeat+vec2(1.15,.09))-vec2(.57,.11),0.));
+        float pot = length(onSeat-vec2(1.82,-.088));
+        float touch = min(min(book,pillows),pot-.076);
+        occlusion -= .57*(1.-smoothstep(.0,.094,touch))*(1.-smoothstep(.64,.675,roomPos.y));
+        vec2 table = roomPos.xz-vec2(-1.73,5.84);
+        float tray = length(max(abs(table)-vec2(.24,.378),0.));
+        float china = min(length(table-vec2(0.,.683))-.16,length(table+vec2(0.,.675))-.09);
+        occlusion -= .54*(1.-smoothstep(.0,.093,min(tray,china)));
+        float linen = length(max(abs(roomPos.xz-vec2(${mattress.x},${mattress.z+.612}))-vec2(.647,.236),0.));
+        occlusion -= .58*(1.-smoothstep(.0,.13,linen))*(1.-smoothstep(.635,.753,roomPos.y));
+      }
+      float edge = pow(1.-max(0.,dot(normal,normalize(vViewPosition))),3.);
+      // Sky-facing linen stays lighter. Let the rear and low parts of
+      // deep furniture fall away from the window.
+      float depth = 1.-.33*smoothstep(2.6,8.8,roomPos.z);
+      vec3 fill = localLight.y*depth*(vec3(1.15,1.002,.82)*(skylight+.29*edge)+vec3(.12,.109,.101));
+      fill += vec3(1.,.48,.136)*(lamp*.49*localLight.x+mantle*1.43*localLight.z);
+      outgoingLight = (outgoingLight*.69 + diffuseColor.rgb*fill)*(.49+.51*contact)*occlusion;
+      #include <opaque_fragment>`)
+  }
+}

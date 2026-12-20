@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1152" width="1160" height="1152" role="img" aria-labelledby="title desc">
+<title id="title">09.8A · Cabin 10 × 8 m, nhìn từ trên</title>
+<desc id="desc">Hồ phía trên. Bếp bên trái. Từ hiên vào cửa bên phải kính, có lối đến bếp và hai bên giường, cả khi mở ngăn tủ.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="100" height="100" x="80" y="0"><path d="M0 100V0H100" fill="none" stroke="#e2daca" stroke-width="2"/></pattern></defs>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#332e25;text-anchor:middle;font-size:17px} .lab{font-size:15px;font-weight:bold} .coord{font-size:15px;fill:#736851} .path{stroke:#236757;stroke-width:6;stroke-linejoin:round;fill:none;stroke-linecap:round}</style>
+<rect width="1160" height="1152" rx="14" fill="#faf6ed"/>
+<path fill="#d9e7df" d="M0 0H1160V94H0Z"/><text x="580" y="33" style="font-weight:bold;font-size:22px;letter-spacing:2px">↑  HỒ VÀ BẾN  ·  −Z</text>
+<text x="208" y="37">09.8A   /   Mặt bằng</text><text x="965" y="37">+X  →</text>
+<rect x="80" y="200" width="1000" height="800" fill="url(#grid)" stroke="#563e31" stroke-width="14"/>
+<path stroke="#458296" stroke-width="14" d="M222 200H662M240 1000H400"/>
+<path stroke="#faf6ed" stroke-width="18" d="M698 200H898"/>
+<path stroke="#b15738" stroke-width="6" fill="none" d="M706 215H890V399"/>
+<path stroke="#b15738" stroke-dasharray="6 5" stroke-width="3" fill="#f4e4d9" d="M706 215A184 184 0 0 0 890 399L890 215Z"/>
+<rect x="523" y="843" width="138" height="68" fill="#f4e4d9" stroke="#b15738" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="411" y="178">Kính cố định 4,40 m</text>
+<text x="732" y="173">Cửa 2 m</text>
+<text x="320" y="1032">Cửa trượt 1,64 m →</text>
+<text x="592" y="889" class="coord">Kéo</text><text x="592" y="868" class="coord">0,56 m</text>
+<text x="80" y="79" class="coord">-5</text>
+<text x="180" y="79" class="coord">-4</text>
+<text x="280" y="79" class="coord">-3</text>
+<text x="380" y="79" class="coord">-2</text>
+<text x="480" y="79" class="coord">-1</text>
+<text x="580" y="79" class="coord">0</text>
+<text x="680" y="79" class="coord">1</text>
+<text x="780" y="79" class="coord">2</text>
+<text x="880" y="79" class="coord">3</text>
+<text x="980" y="79" class="coord">4</text>
+<text x="1080" y="79" class="coord">5</text>
+<text x="42" y="205" class="coord">2</text>
+<text x="42" y="305" class="coord">3</text>
+<text x="42" y="405" class="coord">4</text>
+<text x="42" y="505" class="coord">5</text>
+<text x="42" y="605" class="coord">6</text>
+<text x="42" y="705" class="coord">7</text>
+<text x="42" y="805" class="coord">8</text>
+<text x="42" y="905" class="coord">9</text>
+<text x="42" y="1005" class="coord">10</text>
+<rect x="110.5" y="218.5" width="107" height="53" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(164.0,245.0) rotate(0)" y="6">Sách</text>
+<rect x="230.5" y="214.0" width="423" height="82" rx="8" stroke="#846648" stroke-width="2" fill="#c2ca9f"/><text class="lab" transform="translate(442.0,255.0) rotate(0)" y="6">Ghế cửa sổ</text>
+<rect x="862.0" y="91.0" width="176" height="74" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(950.0,128.0) rotate(0)" y="6">Ghế hiên</text>
+<rect x="92.5" y="314.0" width="103" height="444" rx="8" stroke="#846648" stroke-width="2" fill="#c2ca9f"/><text class="lab" transform="translate(144.0,536.0) rotate(-90)" y="6">Bếp</text>
+<rect x="292.5" y="479.0" width="57" height="210" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(321.0,584.0) rotate(-90)" y="6">Ghế tựa</text>
+<rect x="357.0" y="477.0" width="100" height="214" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(407.0,584.0) rotate(-90)" y="6">Bàn ăn</text>
+<rect x="464.0" y="495.0" width="48" height="178" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(488.0,584.0) rotate(-90)" y="6">Ghế dài</text>
+<rect x="656.5" y="453.5" width="93" height="93" rx="8" stroke="#846648" stroke-width="2" fill="#c2ca9f"/><text class="lab" transform="translate(703.0,500) rotate(0)" y="6">Ghế lò</text>
+<rect x="810.0" y="456.0" width="112" height="100" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(866.0,506.0) rotate(0)" y="6">Bàn trà</text>
+<rect x="709.0" y="578.0" width="216" height="92" rx="8" stroke="#846648" stroke-width="2" fill="#c2ca9f"/><text class="lab" transform="translate(817.0,624.0) rotate(0)" y="6">Sofa</text>
+<rect x="965.0" y="301.0" width="102" height="206" rx="8" stroke="#846648" stroke-width="2" fill="#d99a7c"/><text class="lab" transform="translate(1016.0,404.0) rotate(-90)" y="6">Lò sưởi</text>
+<rect x="1013.0" y="539.0" width="50" height="258" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(1038.0,668.0) rotate(-90)" y="6">Kệ 01–05</text>
+<rect x="101.0" y="915.0" width="360" height="50" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(281.0,940.0) rotate(0)" y="6">Kệ 06–12</text>
+<rect x="509.5" y="912.0" width="165" height="76" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(592.0,950.0) rotate(0)" y="6">Tủ ngăn kéo</text>
+<rect x="761.0" y="752.0" width="174" height="224" rx="8" stroke="#846648" stroke-width="2" fill="#aac7c4"/><text class="lab" transform="translate(848.0,864.0) rotate(0)" y="6">Giường đôi</text>
+<rect x="972.0" y="913.0" width="62" height="60" rx="8" stroke="#846648" stroke-width="2" fill="#e9c897"/><text class="lab" transform="translate(1003.0,943.0) rotate(0)" y="6">Đèn</text>
+<rect x="257.0" y="319.0" width="78" height="38" rx="8" stroke="#b67b1b" stroke-width="2" stroke-dasharray="5 3" fill="#fbeac7"/><text x="296.0" y="343.0" class="coord">Khay</text>
+<rect x="349.0" y="319.0" width="78" height="38" rx="8" stroke="#b67b1b" stroke-width="2" stroke-dasharray="5 3" fill="#fbeac7"/><text x="388.0" y="343.0" class="coord">Khay</text>
+<rect x="627.0" y="329.0" width="78" height="38" rx="8" stroke="#b67b1b" stroke-width="2" stroke-dasharray="5 3" fill="#fbeac7"/><text x="666.0" y="353.0" class="coord">Khay</text>
+<rect x="447.0" y="721.0" width="78" height="38" rx="8" stroke="#b67b1b" stroke-width="2" stroke-dasharray="5 3" fill="#fbeac7"/><text x="486.0" y="745.0" class="coord">Khay</text>
+<path d="M580 112H798V404H244V536M598 404V711H980V851M716 711V851" class="path"/>
+<path d="M809 930L420 200" stroke-dasharray="5 6" stroke="#3b6589" stroke-width="3"/>
+<path d="M580 113H798V404H598V711H716V851" stroke="#a5c2b4" fill="none" stroke-width="2" stroke-dasharray="4 7"/>
+<g fill="#236757" stroke="#fffef5" stroke-width="3"><circle cx="244" cy="536" r="10"/><circle cx="580" cy="112" r="10"/><circle cx="716" cy="851" r="10"/><circle cx="980" cy="851" r="10"/></g>
+<circle cx="809" cy="930" r="9" fill="#3b6589"/>
+<text x="866" y="937" class="coord">Gối</text>
+
+<text x="580" y="1080" style="font-weight:bold">10 × 8 m   ·   Mỗi ô 1 m   ·   Sàn Y = 0   ·   +Z ↓</text>
+<path d="M107 1120h53" class="path"/><text x="267" y="1126">Lối đi hai chiều</text>
+<path d="M432 1120h53" stroke="#3b6589" stroke-width="3" stroke-dasharray="5 6"/><text x="600" y="1126">Từ gối tới kính</text>
+<path d="M759 1120h53" stroke="#b15738" stroke-width="4"/><text x="930" y="1126">Khoảng mở cánh</text>
+</svg>

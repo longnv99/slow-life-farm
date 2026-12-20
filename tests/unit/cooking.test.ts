@@ -136,7 +136,7 @@ it.each([cook,{kind:'enjoy',id:'salad'}] as const)('07C H10 H11 rollback $kind o
 it('07C H09 H10 target, look away, switch tool and cancel take precedence over last tick', async () => {
   const {s,commit} = await setup()
   const i = new Interaction(s)
-  const pose = {...homePose(),x:-2,z:4.9,yaw:2.16,pitch:-.45}
+  const pose = {...homePose(),x:-3.36,z:5.36,yaw:Math.PI/2,pitch:-.72}
   i.update(pose,undefined,0)
   expect(i.target?.id).toBe('kitchen')
   for (const command of ['cancel',2,undefined] as const) {

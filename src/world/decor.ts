@@ -1,3 +1,4 @@
+import { entry } from './cabin'
 import { decorations, slots, type Placement } from '../farm/homestead'
 import { bodies, player, type Body } from './layout'
 import { gap, nearby, type Pose } from './navigation'
@@ -16,7 +17,7 @@ const heights: Record<Ornament, number> = {
 export const shelves = bodies.filter(b => b.id.startsWith('shelf-'))
 export const anchors = slots.map((slot,i) => {
   const shelf = shelves[i < 5 ? 0 : 1]!
-  return { slot, shelf, x: i < 5 ? 2.2 + .54*i : shelf.x, z: i < 5 ? shelf.z : 3 + .55*(i-5) }
+  return { slot, shelf, x: i < 5 ? shelf.x : shelf.x + .51*(i-8), z: i < 5 ? shelf.z + .51*(i-2) : shelf.z }
 })
 
 // A square envelope includes the turn as well as every supported v6 orientation.
@@ -27,7 +28,7 @@ export function proxy(p: Placement): Body {
 }
 
 export function fits(b: Body, shelf: Body) {
-  return b.x-b.w/2 > 1.8 && b.z-b.d/2 > 2.15 &&
+  return b.z-b.d/2 > entry.z+entry.leaf &&
     Math.abs(b.x-shelf.x)*2+b.w <= shelf.w && Math.abs(b.z-shelf.z)*2+b.d <= shelf.d
 }
 
@@ -94,7 +95,7 @@ export class Decor {
     const support = anchors[slots.indexOf(held.slot)]!.shelf
     const origin = this.targets[layout.findIndex(p => p.id === held.id)]
     const range = Math.hypot(b.x-pose.x,b.z-pose.z,y-support.h-b.h/2)
-    const door = dz < 0 && pose.z > 2 && Math.abs(pose.x + dx*(2.15-pose.z)/dz) < 1.35
+    const door = dz < 0 && pose.z > 2 && Math.abs(pose.x-entry.x + dx*(entry.z-pose.z)/dz) < 1.35
     this.marked = best <= .31
     this.reason = !this.marked ? door ? 'Chừa lối cửa' : 'Nhắm vào ô trên kệ'
       : !pose.grounded || range > player.reach ? 'Đến gần kệ hơn'

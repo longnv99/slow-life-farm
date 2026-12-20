@@ -1,4 +1,5 @@
 import { BoxGeometry, CylinderGeometry, Group, LatheGeometry, Mesh, MeshBasicMaterial, TorusGeometry, Vector2, Vector3, type Object3D } from 'three'
+import { packCabin } from './cabinBuffers'
 import { serving, type Fixtures } from '../world/fixtures'
 import type { Body } from '../world/layout'
 import { joint, Parts } from './parts'
@@ -8,11 +9,12 @@ const ease = (t: number, start: number, end: number) => {
   return x*x*(3-2*x)
 }
 
-export function teaSet(parent: Group, table: Body) {
-  const base = joint(parent,table.x,table.h,table.z)
-  base.rotation.y = Math.PI/2
+// One set of immutable meshes per cabin. Each table gets independent
+// joints, liquid and steam opacity, including when more than one is visible.
+export function chinaPattern() {
+  const models=new Group()
   const p = new Parts()
-  const ivory = '#fff0ca', jade = '#487468', gold = '#e3a659', brown = '#642f20'
+  const ivory = '#fff0ca', jade = '#487468', gold = '#e3a659'
   const disk = (c:string,x:number,y:number,r:number,h:number,foot=r) =>
     p.add(new CylinderGeometry(r,foot,h,24),c,x,y,0,1,1,1)
   const ring = (c:string,x:number,y:number,r:number,w:number,flat=false) =>
@@ -29,9 +31,8 @@ export function teaSet(parent: Group, table: Body) {
     p.add(new BoxGeometry(),jade,x,.041,.169,.019,.028,.041)
     p.add(new BoxGeometry(),gold,x,.055,.169,.02,.003,.04)
   }
-  p.finish(base)
+  const base=p.finish(models)
 
-  const pot = joint(base)
   p.oval(jade,0,.128,0,.129,.115,.121)
   disk(jade,0,.037,.078,.052)
   disk(gold,0,.218,.082,.015)
@@ -41,9 +42,7 @@ export function teaSet(parent: Group, table: Body) {
   ring(gold,0,.128,.124,.004,true)
   p.add(new CylinderGeometry(.022,.049,.212,14),jade,-.161,.132,0,1,1,1,0,0,1.06)
   p.add(new CylinderGeometry(.027,.025,.052,14),gold,-.253,.192,0,1,1,1,0,0,.64)
-  p.finish(pot)
-  const grip = joint(pot,.206,.13,0)
-  const cup = joint(base)
+  const pot=p.finish(models)
   p.add(new LatheGeometry([
     new Vector2(0,0), new Vector2(.057,0), new Vector2(.082,.134),
     new Vector2(.075,.134), new Vector2(.05,.012), new Vector2(0,.012),
@@ -52,22 +51,35 @@ export function teaSet(parent: Group, table: Body) {
   p.add(new TorusGeometry(.041,.008,8,16,Math.PI),ivory,.071,.071,0,1,1,1,0,0,-Math.PI/2-.17)
   ring(jade,0,.118,.08,.006,true)
   ring(gold,0,.135,.081,.004,true)
-  p.finish(cup)
+  const cup=p.finish(models)
+  p.add(new CylinderGeometry(.006,.005,.2,8),gold,0,.096,0,1,1,1)
+  p.oval(gold,0,0,0,.017,.026,.008)
+  const spoon=p.finish(models)
+  for(const mesh of [base,pot,cup,spoon]) packCabin(mesh.geometry,false)
+  return {base,pot,cup,spoon}
+}
+
+export function teaSet(parent: Group, table: Body, pattern=chinaPattern()) {
+  const base = joint(parent,table.x,table.h,table.z)
+  base.rotation.y = Math.PI/2
+  const pot = joint(base), cup = joint(base), spoon = joint(base)
+  base.add(pattern.base.clone())
+  pot.add(pattern.pot.clone())
+  cup.add(pattern.cup.clone())
+  spoon.add(pattern.spoon.clone())
+  const grip = joint(pot,.206,.13,0)
   const handle = joint(cup,.112,.071,0)
   const liquid = new Mesh(new CylinderGeometry(.075,.075,.003,24),new MeshBasicMaterial())
   cup.add(liquid)
-  const spoon = joint(base)
-  p.add(new CylinderGeometry(.006,.005,.2,8),gold,0,.096,0,1,1,1)
-  p.oval(gold,0,0,0,.017,.026,.008)
-  p.finish(spoon)
   const stem = joint(spoon,0,.168,0)
   const stream = new Mesh(new CylinderGeometry(.009,.006,1,8),liquid.material)
   base.add(stream)
   // +Y of the rotated 52 mm lip, in the same frame as its mesh.
   const spout = joint(pot,-.253-.026*Math.sin(.64),.192+.026*Math.cos(.64),0)
   const start = new Vector3(), end = new Vector3(), up = new Vector3(0,1,0)
+  const p = new Parts()
   const mist = [0,1,2].map(i => {
-    for (let j=0; j<6; j++) p.oval(ivory,.012*Math.sin(i+j),j*.014,0,.005+j*.001,.013,.005)
+    for (let j=0; j<6; j++) p.oval('#fff0ca',.012*Math.sin(i+j),j*.014,0,.005+j*.001,.013,.005)
     const wisp = p.finish(cup)
     wisp.material.transparent = true
     wisp.material.depthWrite = false
@@ -102,7 +114,7 @@ export function teaSet(parent: Group, table: Body) {
     spoon.position.set(-.055+stir*(-.087+.027*Math.sin(19*t)),.063+.016*stir+.17*arc,
       .169*(1-stir)+stir*.027*Math.cos(19*t))
     spoon.rotation.z = Math.PI/2-stir*1.31
-    liquid.material.color.set(drink?.kind === 'coffee' ? brown : '#c88427')
+    liquid.material.color.set(drink?.kind === 'coffee' ? '#642f20' : '#c88427')
     liquid.visible = t > serving.pour && t < 3.96
     const fill = ease(t,serving.pour,serving.filled)*(1-ease(t,3.61,3.96))
     liquid.position.y = .016+.097*fill

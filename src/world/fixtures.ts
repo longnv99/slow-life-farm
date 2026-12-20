@@ -1,4 +1,5 @@
-import { bodies, glassDoor, player, yardGate, type Body, type Point } from './layout'
+import { bedside, diningChairs, dresser, entry, sash, traySlots } from './cabin'
+import { land, bodies, glassDoor, player, yardGate, type Body, type Point } from './layout'
 import { gap, nearby, walkable, type Pose } from './navigation'
 import { clearPlacement } from './target'
 import { groundAt } from './ground'
@@ -10,9 +11,9 @@ const fixture = (id: string, label: string, x: number, z: number, w: number, d: 
   ({ kind: 'fixture', id, label, x, z, w, d, h, base })
 
 function hinge(b: Body, t: number) {
-  b.yaw = -t * Math.PI/2
-  b.x = -.92 + Math.cos(b.yaw)*b.w/2
-  b.z = 2.15 - Math.sin(b.yaw)*b.w/2
+  b.yaw = t * Math.PI/2
+  b.x = entry.x + (1-Math.cos(b.yaw))*b.w/2
+  b.z = entry.z + Math.sin(b.yaw)*b.w/2
 }
 
 export class Panel {
@@ -84,10 +85,7 @@ export class Panel {
   }
 }
 
-export const slots = [
-  { x: 3.35, z: 4.25 }, { x: 2.18, z: 4.25 },
-  { x: 1.24, z: 3.12 }, { x: 3.35, z: 5.52 },
-]
+export const slots = traySlots
 
 type Rest = {
   body: Body; entry: Point; yaw: number; pitch: number; amount: number; leaving: boolean
@@ -101,7 +99,7 @@ function storeLeaf(side: number) {
   })
 }
 
-export const teaTables = bodies.filter(b => b.id === 'tea' || b.id === 'coffee-table')
+export const teaTables = bodies.filter(b => b.id === 'tea' || b.id === 'coffee-table' || b.id === 'dining')
 export const hearth = bodies.find(b => b.id === 'hearth')!
 export const serving = { pour: .72, filled: 1.56, stir: 2, lift: 2.72, sip: 3.54, down: 4.53, end: 4.93 }
 type Mode = 'auto' | 'on' | 'off'
@@ -109,14 +107,14 @@ type Drink = 'tea' | 'coffee'
 
 export class Fixtures {
   readonly gate = new Panel(yardGate(false), .5, (b, t) => { b.x = 25 - 2*t })
-  readonly door = new Panel(fixture('door', 'Cửa nhà', 0, 2.15, 1.84, .15, 2.5), .72, hinge)
-  readonly window = new Panel(fixture('window', 'Cửa sổ', -2.6, 9.77, 1.62, .14, 1.3, 1), .52,
-    (b, t) => { b.x = -2.6 + 1.64*t })
-  readonly drawer = new Panel(fixture('drawer', 'Ngăn kéo', .92, 9.05, 1.38, .12, .32, .62), .44,
-    (b, t) => { b.d = .12 + .56*t; b.z = 9.11 - b.d/2 })
+  readonly door = new Panel(fixture('door', 'Cửa nhà', entry.x, entry.z, entry.leaf, .15, 2.5), .72, hinge)
+  readonly window = new Panel(fixture('window', 'Cửa sổ', sash.x, sash.z, 1.62, .14, 1.3, 1), .52,
+    (b, t) => { b.x = sash.x + sash.travel*t })
+  readonly drawer = new Panel(fixture('drawer', 'Ngăn kéo', dresser.x, dresser.z-.45, 1.38, .12, .32, .62), .44,
+    (b, t) => { b.d = .12 + .56*t; b.z = dresser.z-.39 - b.d/2 })
   readonly store = [storeLeaf(-1), storeLeaf(1)]
   readonly panels = [this.gate, this.door, this.window, this.drawer, ...this.store]
-  readonly switch = fixture('switch', 'Công tắc hiên', 1.6, 2.18, .26, .14, .37, 1.18)
+  readonly switch = fixture('switch', 'Công tắc hiên', 1, 2.18, .26, .14, .37, 1.18)
   readonly flowers = fixture('flowers', 'Khay hoa', slots[0]!.x, slots[0]!.z, .78, .38, .56)
   private readonly bodies = [...this.panels.map(p => p.body), this.switch, this.flowers]
   private readonly locked = [...this.bodies, glassDoor]
@@ -166,7 +164,7 @@ export class Fixtures {
     this.time = time
     this.warmth += (Number(this.fire) - this.warmth)*(1-Math.exp(-dt*5))
     const inside = Math.abs(eye.x) < 5 && eye.z > 2 && eye.z < 10
-    this.draft = inside ? this.window.progress*clamp(1-Math.hypot(eye.x+2.6,eye.z-10)/5) : 0
+    this.draft = inside ? this.window.progress*clamp(1-Math.hypot(eye.x-sash.x,eye.z-10)/5) : 0
     this.crackle = inside && this.fire ? clamp(1-Math.hypot(eye.x-hearth.x,eye.z-hearth.z)/7) : 0
     const cup = this.drink
     if (cup?.kind) {
@@ -188,7 +186,7 @@ export class Fixtures {
       const r = this.rest
       eye.yaw = r.yaw + Math.max(-1.1, Math.min(1.1, eye.yaw-r.yaw))
       eye.pitch = r.pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch))
-      r.amount = clamp(r.amount + (r.leaving ? -dt : dt)/.46)
+      r.amount = clamp(r.amount + (r.leaving ? -dt : dt)/(r.body.kind === 'bed' ? .52 : .46))
       if (r.leaving && !r.amount) delete this.rest
     }
   }
@@ -250,7 +248,7 @@ export class Fixtures {
     const r = this.rest
     if (!r) return
     const b = r.body
-    const exits = [r.entry, { x: b.x, z: b.z - b.d/2 - .6 }, { x: b.x, z: b.z + b.d/2 + .6 },
+    const exits = [r.entry, ...(b.kind === 'bed' ? bedside.exits : []), { x: b.x, z: b.z - b.d/2 - .6 }, { x: b.x, z: b.z + b.d/2 + .6 },
       { x: b.x - b.w/2 - .6, z: b.z }, { x: b.x + b.w/2 + .6, z: b.z }, { x: 0, z: 0 }]
     const exit = exits.find(p => walkable(p.x, p.z, this.bodies))!
     Object.assign(pose, exit, { surface: groundAt(exit.x, exit.z), vx: 0, vz: 0 })
@@ -263,17 +261,43 @@ export class Fixtures {
     const r = this.rest
     if (!r) return
     const b = r.body, bed = b.kind === 'bed'
-    const t = steady ? Number(!r.leaving) : smooth(r.amount)
+    const progress = steady ? Number(!r.leaving) : r.amount
+    const t = smooth(progress)
     const delta = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
-    const facing = b.id === 'fireside' ? Math.atan2(b.x-hearth.x,b.z-hearth.z)
+    const dining = diningChairs.some(chair => b.id === chair.id)
+    const atWindow = b.id === 'window-seat'
+    const windowOffset = Math.max(-.26,Math.min(.71,r.entry.x-b.x+.25))
+    const facing = bed ? bedside.lying.yaw
+      : atWindow ? Math.atan2(b.x+windowOffset,b.z+17)
+      : b.id === 'sofa' ? -.43 : dining ? -Math.PI/2 : b.id === 'woven' ? Math.PI/2
+      : b.id === 'fireside' ? Math.atan2(b.x-hearth.x,b.z-hearth.z)
       : b.kind === 'bench' && b.id !== 'porch-seat' ? Math.PI : 0
     const turn = delta(facing - r.yaw)
     const pan = Math.max(-1.1, Math.min(1.1, eye.yaw - r.yaw))
-    eye.x += (b.x - eye.x)*t
-    eye.z += (b.z + (bed ? .95 : 0) - eye.z)*t
-    eye.y -= (bed ? .55 : .42)*t
+    if (bed) {
+      // Pass through the seated posture before settling onto the pillow.
+      const side = (r.leaving ? eye.x : r.entry.x) > b.x ? 1 : -1
+      const sit = bedside.sitting, lie = bedside.lying
+      const up = smooth(Math.min(1,progress*2)), down = smooth(Math.max(0,progress*2-1))
+      eye.x += (b.x+side*(b.x-sit.x)-eye.x)*up
+      eye.z += (sit.z-eye.z)*up
+      eye.y += (land.level+sit.y-eye.y)*up
+      eye.x += (lie.x-eye.x)*down
+      eye.z += (lie.z-eye.z)*down
+      eye.y += (land.level+lie.y-eye.y)*down
+    } else {
+      // Approach the nearer cushion from either end of a long seat.
+      const dx = atWindow ? windowOffset
+        : b.id === 'sofa' ? (r.entry.x<b.x ? -.375 : .375) : 0
+      const dz = b.id === 'woven' ? Math.max(-.59,Math.min(.59,r.entry.z-b.z)) : 0
+      eye.x += (b.x + dx - eye.x)*t
+      eye.z += (b.z + dz - eye.z)*t
+      eye.y -= (atWindow ? .29 : .42)*t
+    }
     eye.yaw = r.yaw + pan + turn*t
-    eye.pitch += ((bed ? .28 : -.08) + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch)) - eye.pitch)*t
+    const pitch = bed ? bedside.lying.pitch + (bedside.sitting.pitch-bedside.lying.pitch)*(1-t)
+      : dining ? -.24 : -.08
+    eye.pitch += (pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch)) - eye.pitch)*t
   }
 
   aim(pose: Pose) {
@@ -293,7 +317,7 @@ export class Fixtures {
     this.reason = best > .85**2 || pose.pitch > -.22 ? 'Nhắm vào một khung trên sàn'
       : !pose.grounded || Math.hypot(pose.x-b.x, pose.z-b.z, player.eye-b.h/2) > player.reach
         || pose.z < 2.45 || pose.z > 9.55 || Math.abs(pose.x) > 4.55 ? 'Ngoài tầm đặt'
-      : b.x-w < 1 && b.z-d < 4.5 ? 'Vướng lối cửa'
+      : b.x+w > entry.x-entry.width/2 && b.x-w < entry.x+entry.width/2 && b.z-d < entry.z+entry.leaf+.1 ? 'Vướng lối cửa'
       : !clearPlacement(pose, b, nearby(pose.x, pose.z), this.bodies, this.flowers) ? 'Có vật che vị trí đặt'
       : gap(pose.x, pose.z, b) < (player.radius+.08)**2 ? 'Lùi khỏi vị trí đặt'
       : nearby(b.x, b.z).some(o => Math.abs(o.x-b.x) < w+o.w/2 && Math.abs(o.z-b.z) < d+o.d/2)

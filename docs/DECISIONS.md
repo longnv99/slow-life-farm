@@ -518,3 +518,23 @@ Chủ dự án giao đối chứng ba ca đổi trạng thái và xử lý rủi
 **Art Approval** · Chủ dự án duyệt [hai ảnh concept](art-references/lakeside-cozy-cabin/README.md), góc ngủ riêng và ý tưởng thức giấc đầu phiên. Chưa duyệt bản dựng. Nội thất, mặt tiền và góc mắt dùng chung [mặt bằng](TECHNICAL.md#cabin). H17 một lần khi mở phiên hợp lệ, không chạy lại khi resume. Giữ H06, P07, D76 về cá chờ và hai đồng hồ. Mốc hiên của bản cũ còn dùng cho hồi vị trí và đối chứng.
 
 **Development Acceptance** · Chỉ tài liệu, ảnh tham chiếu, T0/P0 và PR. Không mở 09.8A hay cấp ngoại lệ D85. Chờ giao riêng. **Release Acceptance** · Chưa đạt. Giữ D91, D108, mọi quyết định trước, VA-08 PARTIAL, FAIL, UNVERIFIED và [hai hàng đợi tại 11](../phases/11-qa.md#va08). Không merge hoặc deploy.
+
+<a id="d119"></a>
+
+## D119 · 20/12/2026 · 09.8A và ranh giới bàn giao
+
+**Quyền triển khai** · Chủ dự án giao riêng 09.8A theo D85 sau PR #11 tại `9807d7a`, dù VA-08 PARTIAL. Cho phép tự chọn giải pháp và duyệt mẫu trung gian. Giữ [D117](#d117) cho tồn phần cứng cũ và [D118](#d118) cho hai concept. Phê duyệt nghệ thuật cuối cùng thuộc chủ dự án.
+
+**Kỹ thuật** · Chốt [bảng neo](evidence/09.8A/LAYOUT.md) trong vỏ 10 × 8 m. Dời trục cửa tới X 2.18, kính cố định bên trái, lò và ống khói cùng trục bên phải. Giữ cửa trượt H02 sau nhà. Hai kệ dùng ID cũ, không thay đổi v6 hay tự ghi lại save. H06 ưu tiên điểm vào và có lối dự phòng hai bên. Tách chăn và điểm tiếp xúc cho C, chưa triển khai H17.
+
+**Development Acceptance** · Đã thực hiện A, giao [review](evidence/09.8A/review.html) và [kiểm thử](evidence/09.8A/TESTS.md). Chờ duyệt bản dựng và kiểm các mục VA08A-01–03. Không cấp quyền triển khai B/C, merge hay deploy. **Release Acceptance** · VA-08A PARTIAL, chưa đạt. Giữ mọi FAIL, P2 và hồi quy chưa có chứng cứ. Không đổi tiêu chuẩn.
+
+<a id="d120"></a>
+
+## D120 · 20/12/2026 · Tinh chỉnh 09.8A và lịch kiểm phần cứng
+
+**Phạm vi** · Chủ dự án giao lượt tinh chỉnh trên [PR #12](https://github.com/longnv99/slow-life-farm/pull/12) từ `7c11db4`. [Bản dựng](evidence/09.8A/refinement/review.html) và [mặt bằng D120](evidence/09.8A/refinement/LAYOUT.md) thay mốc D119 cho tọa độ đã đổi. Giữ các neo cánh, công tắc, trục lò, thế giới v6 và H01–H16. Chỉ thay phần mái và khung cần cho tầm nhìn. Không đổi điểm vào, chưa thêm H17.
+
+**Quyết định của chủ dự án** · Chuyển kiểm GPU thật, Iris Xe, Android/iOS thật và P2 phần cứng còn thiếu của 09.8A sang [Phase 11](../phases/11-qa.md#va08a). Giữ danh sách test, trạng thái và bằng chứng [cabin098a](evidence/09.8A/TESTS.md) và [cabinrefine](evidence/09.8A/refinement/TESTS.md) ở từng build. Không gộp queue khác hash, không đổi ngưỡng hoặc kéo dài PASS. Giữ lịch D117 riêng. Mọi FAIL vẫn cần phân loại. Lỗi chức năng xác nhận thuộc phạm vi hiện tại phải sửa tại đây, nhất là nguy cơ mất save hoặc nhân thưởng.
+
+**Development Acceptance** · Giao kết quả trong giới hạn Cloud. Chủ dự án giữ quyền duyệt mỹ thuật cuối. Dừng ở 09.8A. Chưa cấp quyền triển khai B, C hoặc 11. **Release Acceptance** · VA-08A PARTIAL, vẫn cần hồi quy, phê duyệt hình và bằng chứng máy thật theo AC.

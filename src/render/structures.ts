@@ -1,3 +1,6 @@
+import { generator } from '../world/layout'
+import { chimney } from '../world/cabin'
+import { shell } from './shell'
 import { CanvasTexture, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace } from 'three'
 import { awning, barnRoof, gable } from '../world/shelter'
 import { pond } from '../world/ground'
@@ -113,58 +116,59 @@ function building(b: Batch, house: (typeof buildings)[number]) {
   const { x, z, w, d, h, id, color, door } = house
   const front = z - d / 2,
     glass = id === 'glass'
-  for (const wall of bodies.filter((item) => item.kind === 'wall' && item.id.startsWith(id + '-'))) {
-    const { h, base = 0 } = wall
-    const horizontal = wall.w > wall.d
-    const count = glass ? 1 : Math.ceil(h / 0.24)
-    for (let i = 0; i < count; i++)
-      b.put(
-        glass ? 'pane' : 'plank',
-        glass ? '#b2e8e1' : color,
-        wall.x,
-        base + ((i + 0.5) * h) / count,
-        wall.z,
-        glass && !horizontal ? .032 : wall.w,
-        h / count,
-        glass && horizontal ? .032 : wall.d,
-        0,
-        0,
-        0,
-        0.84 + b.random() * 0.26,
-      )
-    if (!base) {
-      b.put('plank',glass ? '#436158' : '#79472c',wall.x,.106,wall.z,
-        horizontal ? wall.w : .225,.18,horizontal ? .225 : wall.d)
-      if (glass) b.put('box','#89a594',wall.x,.223,wall.z,
-        horizontal ? wall.w : .105,.051,horizontal ? .105 : wall.d)
+  if (id === 'cabin') shell(b, h)
+  else {
+    for (const wall of bodies.filter((item) => item.kind === 'wall' && item.id.startsWith(id + '-'))) {
+      const { h, base = 0 } = wall
+      const horizontal = wall.w > wall.d
+      const count = glass ? 1 : Math.ceil(h / 0.24)
+      for (let i = 0; i < count; i++)
+        b.put(
+          glass ? 'pane' : 'plank',
+          glass ? '#b2e8e1' : color,
+          wall.x,
+          base + ((i + 0.5) * h) / count,
+          wall.z,
+          glass && !horizontal ? .032 : wall.w,
+          h / count,
+          glass && horizontal ? .032 : wall.d,
+          0,
+          0,
+          0,
+          0.84 + b.random() * 0.26,
+        )
+      if (!base) {
+        b.put('plank',glass ? '#436158' : '#79472c',wall.x,.106,wall.z,
+          horizontal ? wall.w : .225,.18,horizontal ? .225 : wall.d)
+        if (glass) b.put('box','#89a594',wall.x,.223,wall.z,
+          horizontal ? wall.w : .105,.051,horizontal ? .105 : wall.d)
+      }
+      const n = Math.ceil(Math.max(wall.w, wall.d) / 1.5)
+      for (let i = 0; i <= n; i++)
+        b.board(
+          glass ? '#436158' : beam,
+          wall.x + (horizontal ? wall.w * (i / n - 0.5) : 0),
+          base + h / 2,
+          wall.z + (horizontal ? 0 : wall.d * (i / n - 0.5)),
+          0.25,
+          h,
+          .25,
+        )
     }
-    const n = wall.id === 'cabin-lintel' || wall.id === 'cabin-sill' ? 1 : Math.ceil(Math.max(wall.w, wall.d) / 1.5)
-    for (let i = 0; i <= n; i++)
-      b.board(
-        glass ? '#436158' : beam,
-        wall.x + (horizontal ? wall.w * (i / n - 0.5) : 0)
-          + (id === 'cabin' && wall.id.startsWith('cabin-front') && (wall.x>0 ? i===0 : i===n) ? Math.sign(wall.x)*.12 : 0),
-        base + h / 2,
-        wall.z + (horizontal ? 0 : wall.d * (i / n - 0.5)),
-        0.25,
-        h,
-        wall.id.startsWith('cabin-back') ? .214 : .25,
-      )
-  }
-  for (const s of [-1, 1]) {
-    b.board(trim, x + (s * (door + 0.12)) / 2, h / 2, front, .16, h, id === 'cabin' ? .27 : .34)
+    for (const s of [-1, 1]) {
+      b.board(trim, x + (s * (door + 0.12)) / 2, h / 2, front, .16, h, .34)
+      if (id !== 'store') {
+        b.put('plank',beam,x+s*(door/2+.12),.168,front,.244,.324,.388)
+        b.put('plank',trim,x+s*(door/2+.12),.342,front,.258,.04,.405)
+      }
+      if (!glass && id !== 'coop') windowFrame(b, x + (s * (w + door)) / 4, front - 0.19, 1.6)
+    }
+    const clearance = Math.min(2.58, h - 0.04)
+    b.board(beam, x, (clearance + h) / 2, front, door + 0.3, h - clearance + 0.06, 0.24)
     if (id !== 'store') {
-      b.put('plank',beam,x+s*(door/2+.12),.168,front,.244,.324,.388)
-      b.put('plank',trim,x+s*(door/2+.12),.342,front,.258,.04,.405)
+      b.put('plank',trim,x,clearance-.012,front-.103,door+.6,.142,.204)
+      b.put('plank',beam,x,clearance+.084,front-.12,door+.7,.058,.23)
     }
-    if (!glass && id !== 'coop') windowFrame(b, x + (s * (w + door)) / 4, front - 0.19, 1.6)
-    if (id === 'cabin' && s === 1) windowFrame(b, x + s * 2.6, z + d / 2 - 0.18, 1.65)
-  }
-  const clearance = Math.min(2.58, h - 0.04)
-  b.board(beam, x, (clearance + h) / 2, front, door + 0.3, h - clearance + 0.06, 0.24)
-  if (id !== 'store') {
-    b.put('plank',trim,x,clearance-.012,front-.103,door+.6,.142,.204)
-    b.put('plank',beam,x,clearance+.084,front-.12,door+.7,.058,.23)
   }
   if (!glass) {
     const count = Math.ceil(d / 0.32)
@@ -175,59 +179,19 @@ function building(b: Batch, house: (typeof buildings)[number]) {
   if (id !== 'cabin') label(b, x, h + 0.22, front - 0.22, 2.1, name)
   roof(b, house)
   if (id === 'cabin') {
-    // Hinge straps bridge the fixed jamb and the rotating pin at (-.92,2.15).
-    for (const y of [.32,2.16]) {
-      b.put('box',iron,-.99,y,2.143,.149,.16,.025)
-      b.put('pot',copper,-1.024,y,2.16,.022,.016,.022,Math.PI/2)
-    }
-    // Recessed door stops and a pair of tracks behind the sliding shutter.
-    for (const s of [-1,1]) {
-      b.put('plank',dark,s*.944,1.27,2.045,.13,2.52,.072)
-      b.put('plank','#804924',s*.966,1.27,2.093,.079,2.52,.052)
-      b.put('plank',trim,-1.78,1.65+s*.7,9.82,3.5,.094,.193)
-      b.put('box',iron,-1.78,1.65+s*.651,9.77,3.36,.008,.079)
-      for (const x of [-3.47,-1.8,-.099]) {
-        b.put('box',iron,x,1.65+s*.7,9.715,.088,.11,.025)
-        b.put('pot',copper,x,1.65+s*.7,9.7,.026,.014,.026,Math.PI/2)
-      }
-    }
-    b.put('plank',dark,0,2.505,2.055,1.88,.066,.058)
-    for (let j = 0; j < 16; j++) {
-      const angle = (j * Math.PI) / 8
-      b.board(trim, Math.sin(angle) * 0.54, 4.52 + Math.cos(angle) * 0.54, 1.72, 0.23, 0.095, 0.16, -angle)
-    }
-    b.put('pot', '#486565', 0, 4.52, 1.79, 1.08, 0.12, 1.08, -Math.PI / 2)
-    b.board(trim, 0, 4.52, 1.69, 0.06, 1, 0.08)
-    b.board(trim, 0, 4.52, 1.69, 1, 0.06, 0.08)
-    for (const s of [-1, 1]) {
-      for (const t of [-1,1]) {
-        b.put('plank','#799477',s*1.55+t*.413,1.3,1.67,.074,2.55,.051)
-        b.put('box',iron,s*1.55,1.3+t*1.123,1.628,.887,.087,.041)
-        for (const u of [-1,1]) b.put('pot',copper,s*1.55+u*.396,1.3+t*1.123,1.604,.032,.016,.032,Math.PI/2)
-      }
-      b.board(beam, s * 1.55, 1.31, 1.8, 0.96, 2.58, 0.15)
-      b.put('plank',dark,x,h+1.006,z,.169,.178,5.592)
-    for (const s of [-1,1]) {
-      b.put('plank',beam,x+s*4,h-.019,z,.155,.181,5.487)
-      for (const t of [-1,1]) {
-        strap(b,x+s*3.8,h-.224,z+t*2,.17,.17)
-        b.put('plank',dark,x+s*3.8,.136,z+t*2,.209,.271,.209)
-      }
-    }
-    for (let j = 0; j < 8; j++) b.board('#507363', s * 1.55, 0.18 + j * 0.32, 1.71, 0.9, 0.3, 0.05)
-      b.board(trim, s * 1.55, 1.29, 1.653, 2.28, 0.09, 0.05, 1.25 * s)
-    }
-    b.put('box', '#866455', -3.45, 4.85, 2.67, 1.04, 3.1, 0.89)
-    b.put('box', '#60473a', -3.45, 6.35, 2.67, 1.26, 0.22, 1.05)
+    b.put('box', '#866455', chimney.x, 4.85, chimney.z, .86, 3.1, 1.13)
+    b.put('box', '#60473a', chimney.x, 6.35, chimney.z, 1.05, .22, 1.28)
     for (let i = 0; i < 13; i++) b.board('#c48a53', 0, -0.043, -1.84 + i * 0.31, 10.2, 0.12, 0.31)
     b.put('box', '#365354', awning.x, awning.height, awning.z, awning.width, 0.16, awning.depth, awning.pitch)
-    for (let i = 0; i < 18; i++) b.put('plank', beam, -5.1 + i * 0.6, 3.11, 0.08, 0.11, 0.2, 4.64, -0.18)
-    b.put('plank','#b5713d',0,2.745,-2.195,10.48,.204,.142)
-    b.put('plank',trim,0,2.655,-2.216,10.52,.052,.165)
+    // Keep the high edge at the wall. The wood lining masks the underside of the metal skin.
+    b.put('plank','#daab73',0,awning.height-.088,awning.z,10.48,.034,4.67,awning.pitch)
+    for (let i=-5;i<=5;i++) b.put('plank',beam,i*.988,awning.height-.167,awning.z,.092,.14,4.64,awning.pitch)
+    b.put('plank','#b5713d',0,3.191,-2.22,10.48,.177,.142)
+    b.put('plank',trim,0,3.11,-2.236,10.52,.052,.165)
     for (const s of [-1,1])
-      b.put('plank',beam,4.446*s,2.44,-1.45,.98,.156,.17,0,0,.79*s)
-    b.board(beam, 0, 2.79, -1.45, 10.19, 0.28, 0.28)
-    for (const s of [-1, 1]) b.board('#975932', 2.48 * s, 2.49, -1.45, 1.04, 0.15, 0.16, 0.74 * s)
+      b.put('plank',beam,4.446*s,2.731,-1.45,.98,.156,.17,0,0,.79*s)
+    b.board(beam, 0, 3.048, -1.45, 10.19, .196, .225)
+    for (const s of [-1, 1]) b.board('#975932', 2.48 * s, 2.757, -1.45, 1.04, 0.15, 0.16, 0.74 * s)
   }
 }
 
@@ -245,6 +209,7 @@ function fence(b: Batch, body: Body) {
 
 function furnishing(b: Batch, body: Body) {
   const { x, z, w, d, h, kind, id } = body
+  if (['window-seat','fireside','sofa','coffee-table','kitchen','dining','spindle-front','spindle','spindle-back','woven'].includes(id)) return
   if (kind === 'broom') {
     for (const bed of id === 'broom' ? yard.beds : [])
       for (let i = 0; i < 75; i++) {
@@ -270,11 +235,11 @@ function furnishing(b: Batch, body: Body) {
   if (kind === 'post') {
     b.board(beam, x, h / 2, z, w, h, d)
     b.put('plank',dark,x,.185,z,w+.067,.35,d+.067)
-    for (const y of [.375,2.615]) {
+    for (const y of [.375,2.878]) {
       b.put('plank',trim,x,y,z,w+.105,.054,d+.105)
       strap(b,x,y+(y<1?.074:-.074),z,w,d)
     }
-    b.put('plank',beam,x,2.681,z,w+.24,.104,d+.09)
+    b.put('plank',beam,x,2.941,z,w+.24,.104,d+.09)
   }
   if (kind === 'fence') fence(b, body)
   if (kind === 'sign') {
@@ -304,21 +269,6 @@ function furnishing(b: Batch, body: Body) {
       b.board('#aa7951', x, 0.063, z + (s * d) / 2, w, 0.15, 0.045)
       b.board('#aa7951', x + (s * w) / 2, 0.063, z, 0.045, 0.15, d)
     }
-  }
-  if (kind === 'bed') {
-    b.board(dark, x, 0.29, z, w, 0.5, d)
-    b.board(beam, x, 0.57, z + d / 2, w, 1.14, 0.1)
-    b.put('box', '#eee2bd', x, 0.63, z, w, 0.23, d)
-    b.put('box', '#6f9182', x, 0.75, z - 0.49, w + 0.05, 0.16, d - 0.93)
-    b.put('plank','#dca164',x,1.134,z+d/2,w+.04,.077,.16)
-    for (const s of [-1,1]) {
-      b.put('plank',dark,x+s*(w/2-.07),.585,z+d/2,.13,1.17,.147)
-      b.put('plank','#dca164',x,.431,z+s*(d/2-.06),w+.02,.12,.137)
-      if (s<0) for (const y of [.321,.527]) b.put('box','#d79558',x,y,z-d/2-.005,w-.063,.022,.022)
-    }
-    for (const offset of [-.09,.04,.11])
-      b.put('box',offset>0 ? '#f8dca2' : '#416156',x,.83,z+.27+offset,w+.03,.009,.032)
-    b.put('box','#97b29a',x,.84,z+.452,w+.06,.053,.18)
   }
   if (id === 'valve') {
     b.put('log', '#347268', x, 0.48, z, 0.55, 0.96, 0.55)
@@ -394,24 +344,14 @@ function furnishing(b: Batch, body: Body) {
     }
     for (const s of [-1, 1])
       for (const t of [-1, 1]) {
-        const height = kind === 'stall' || (kind === 'bench' && t === (id === 'porch-seat' || id === 'fireside' ? 1 : -1)) ? h : top
+        const height = kind === 'stall' || (kind === 'bench' && t === (id === 'porch-seat' ? 1 : -1)) ? h : top
         const leg = height === top ? top-.107 : height
         b.board(beam, x + s * (w / 2 - (id === 'cabinet' ? .064 : .1)), leg/2, z + t * (d / 2 - .1), .12,leg,.12)
       }
     for (let i = 0; i < 5; i++)
       b.board('#b97c4b', x, top - 0.055, z + ((i - 2) * d) / 5, w, 0.11, d / 5 - 0.009)
     if (kind === 'bench')
-      for (let i = 0; i < 2; i++) b.board('#a76132', x, 0.83 + 0.18 * i, z + (id === 'porch-seat' || id === 'fireside' ? d : -d) / 2, w, 0.16, 0.1)
-    if (id === 'fireside') {
-      b.board('#914936', x, .57, z, 1.06, .12, .72)
-      for (const s of [-1, 1]) b.board('#edbf7a', x+s*.41, .635, z, .034, .015, .69)
-      b.board('#99432f', -1.87, .024, 5.07, 1.75, .014, 2.1)
-      for (const s of [-1,1]) {
-        b.board('#e1ad6a', -1.87+s*.79, .033, 5.07, .028, .004, 1.98)
-        for (const offset of [.82,.95]) b.board('#e1ad6a',-1.87,.033,5.07+s*offset,1.68,.004,.037)
-        for (let i=-12;i<=12;i++) b.board('#d3ab85',-1.87+i*.067,.024,5.07+s*1.09,.037,.011,.085)
-      }
-    }
+      for (let i = 0; i < 2; i++) b.board('#a76132', x, 0.83 + 0.18 * i, z + (id === 'porch-seat' ? d : -d) / 2, w, 0.16, 0.1)
     if (kind === 'stall') {
       for (let i = 0; i < 11; i++) {
         const color = i % 2 ? '#a94731' : '#ffe5af'
@@ -464,9 +404,20 @@ function furnishing(b: Batch, body: Body) {
 }
 
 export function structures(b: Batch) {
-  buildings.forEach((house) => building(b, house))
+  // Keep the 09.8 scenery seed outside the cabin. The previous shell
+  // consumed 287 draws, and the four replaced furniture groups 71+9+2+9.
+  const scenery = b.random
+  b.random = generator(981)
+  for (const house of buildings) {
+    building(b,house)
+    if (house.id === 'cabin') {
+      b.random = scenery
+      for (let i=0;i<287;i++) scenery()
+    }
+  }
   bodies.forEach((body) => {
     if (body.kind === 'plot' && body.x > 19) return
+    if (body.id === 'fireside') for (let i=0;i<91;i++) scenery()
     furnishing(b, body)
   })
   for (const s of [-1, 1]) {

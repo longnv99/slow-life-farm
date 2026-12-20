@@ -12,7 +12,7 @@ describe('08D', () => {
   it('W06 W07 exposure follows enabled upper roofs, door, draft and fire', () => {
     const air = new Surroundings(false)
     air.cover = air.rain = air.wind = 1
-    const eye = {x:0,z:2.5,yaw:0}
+    const eye = {x:2.18,z:2.5,yaw:0}
     const cabin = soundField(air,eye,room)
     expect(cabin).toMatchObject({cabin:true,glass:false,roof:1,fire:0})
     expect(cabin.rain).toBeLessThan(.2)
@@ -20,7 +20,7 @@ describe('08D', () => {
     const warm = soundField(air,eye,{...room,draft:1,crackle:.8})
     expect(warm.breeze).toBeGreaterThan(cabin.breeze)
     expect(warm.fire).toBe(.8)
-    expect(warm.firePan).toBeLessThan(0)
+    expect(warm.firePan).toBeGreaterThan(0)
     expect(soundField(air,{...eye,x:14,z:14},room)).toMatchObject({glass:true,roof:1})
     expect(air.shelter.roofAt(-21,33)).toBe('')
     air.shelter.sync(expanded().unlocks)

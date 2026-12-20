@@ -210,8 +210,12 @@ it('P04–06 counts alternating footfalls only for real supported travel up to t
 })
 
 it('P06 slides beside a wall, stops at a closed gate and preserves contact material', () => {
-  const p = advance({ ...homePose(), x: 1.5, z: 3 }, 45, { ...idle, right: 0.6, forward: 0.8 })
-  expect(p.x).toBeGreaterThan(2)
+  // This fixture exercises the static wall without loading the moving door.
+  const start = { ...homePose(), x: 3.43, z: 3 }
+  expect(walkable(start.x,start.z)).toBe(true)
+  const p = advance(start, 45, { ...idle, right: 0.6, forward: 0.8 })
+  expect(p.x - start.x).toBeGreaterThan(.5)
+  expect(p.z).toBeLessThan(2.43)
   expect(p.z).toBeGreaterThan(2.4)
   let q = { ...homePose(), x: 25, z: 3 }
   const gate = yardGate(false)

@@ -1,3 +1,5 @@
+import { chimney, diningChairs, dresser, entry, mattress, picture } from './cabin'
+
 export const land = { half: 75, level: 0.48, lakeZ: -37, radius: 24, dockEnd: -19, trail: 4.8 }
 export const player = {
   fov: 70,
@@ -43,7 +45,9 @@ export function lakeside(angle: number, offset: number): [number, number] {
 
 export const paths: [number, number][][] = [
   [
-    [0, 2],
+    [entry.x, 2],
+    [entry.x, 0],
+    [0, 0],
     [0, -12],
   ],
   [
@@ -111,7 +115,7 @@ export const sites = [
 ]
 
 export const buildings = [
-  { id: 'cabin', x: 0, z: 6, w: 10, d: 8, h: 3.6, door: 2, color: '#a46841', roof: '#365354' },
+  { id: 'cabin', x: 0, z: 6, w: 10, d: 8, h: 3.6, door: entry.width, color: '#a46841', roof: '#365354' },
   { id: 'store', x: -18, z: 6, w: 9, d: 9, h: 4, door: 4, color: '#9f4730', roof: '#41494a' },
   { id: 'glass', x: 14, z: 14, w: 8, d: 8, h: 2.8, door: 2, color: '#647969', roof: '#a5ccc0' },
   { id: 'coop', x: 25, z: 12, w: 6, d: 5, h: 2.55, door: 1.7, color: '#c58a47', roof: '#873f30' },
@@ -168,6 +172,14 @@ function add(
 
 for (const { id, x, z, w, d, h, door } of buildings) {
   if (id === 'cabin') {
+    const { left, right, z: face } = picture
+    const jamb = entry.x-entry.width/2, stop = entry.x+entry.width/2
+    add('wall', 'cabin-cheek', (-5+left)/2, face, left+5, .2, h)
+    add('wall', 'cabin-mullion', (right+jamb)/2, face, jamb-right, .2, h)
+    add('wall', 'cabin-return', (5+stop)/2, face, 5-stop, .2, h)
+    // One continuous, unlabelled LOS and movement proxy. Only the two
+    // spandrels are opaque. The doorway has no floor-level static proxy.
+    add('wall', 'cabin-picture', (right+left)/2, face, right-left, .2, h)
     add('wall', 'cabin-back-left', -4.2, 10, 1.6, .2, h)
     add('wall', 'cabin-back-right', 1.6, 10, 6.8, .2, h)
     add('wall', 'cabin-sill', -2.6, 10, 1.6, .2, 1)
@@ -175,11 +187,11 @@ for (const { id, x, z, w, d, h, door } of buildings) {
   } else add('wall', id + '-back', x, z + d / 2, w, 0.2, h)
   for (const s of [-1, 1]) {
     add('wall', id + '-side' + s, x + (s * w) / 2, z, 0.2, d, h)
-    add('wall', id + '-front' + s, x + (s * (w + door)) / 4, z - d / 2, (w - door) / 2, 0.2, h)
+    if (id !== 'cabin') add('wall', id + '-front' + s, x + (s * (w + door)) / 4, z - d / 2, (w - door) / 2, 0.2, h)
   }
 }
 for (const s of [-1, 1]) {
-  for (const x of [2.1, 4.8]) add('post', 'porch' + s * x, x * s, -1.45, 0.22, 0.22, 3)
+  for (const x of [2.1, 4.8]) add('post', 'porch' + s * x, x * s, -1.45, 0.22, 0.22, 3.19)
   add('planter', 'flowerpot' + s, 3.61 * s, -1.14, 0.69, 0.69, 1.04)
   add('fence', 'porch-side' + s, 4.8 * s, 0.22, 0.13, 3.3, 0.9)
   add('fence', 'porch-front' + s, 3.45 * s, -1.45, 2.7, 0.14, 0.9)
@@ -199,15 +211,22 @@ add(
   'Bàn trà',
   'Từ hiên nhìn thẳng ra bến, con đường đất ôm trọn vòng hồ.',
 )
-add('bench', 'porch-seat', 3.36, 1.28, 1.96, .74, 1.1, 'Ghế hiên')
-add('bench', 'fireside', -1.68, 5.94, 1.12, .78, 1.1, 'Ghế bên lò')
-add('fixture', 'hearth', -3.45, 2.67, 1.92, 1.02, 1.66, 'Lò sưởi')
-add('table', 'coffee-table', -3.81, 4.04, 1.12, .86, .84, 'Bàn trà')
-add('fixture', 'shelf-front', 2.92, 2.42, 3.38, .48, .94, 'Kệ cửa sổ')
-add('fixture', 'shelf-side', 4.65, 4.65, .44, 3.84, .94, 'Kệ bên giường')
-add('table', 'cabinet', .92, 9.5, 1.65, .76, 1.06)
-add('bed', 'bed', 3.35, 8.2, 2, 3, 1, 'Giường gỗ', 'Cửa sổ đầu giường đón nắng sớm.')
-add('table', 'kitchen', -3.65, 6, 1.4, 3, 0.95, 'Bàn bếp', 'Kệ bếp bằng gỗ thông, mặt bàn còn thơm mùi gỗ.')
+add('bench', 'porch-seat', 3.7, 1.28, 1.76, .74, 1.1, 'Ghế hiên')
+add('bench', 'window-seat', (picture.left+picture.right)/2, 2.55, 4.23, .82, .61, 'Ghế cửa sổ')
+add('fixture', 'library', -4.16, 2.45, 1.07, .53, 2.98)
+add('bench', 'fireside', 1.23, 5, .93, .93, .98, 'Ghế bên lò')
+add('bench', 'sofa', 2.56, 6.055, 1.86, .92, .89, 'Sofa')
+add('fixture', 'hearth', chimney.x, chimney.z, 1.02, 2.06, 1.72, 'Lò sưởi')
+add('table', 'coffee-table', 2.86, 5.06, 1.12, 1, .52, 'Bàn trà')
+add('fixture', 'shelf-front', 4.64, 6.68, .46, 2.58, .94, 'Kệ bên giường')
+add('fixture', 'shelf-side', -2.99, 9.4, 3.6, .5, .94, 'Kệ cửa sổ')
+add('table', 'cabinet', dresser.x, dresser.z, 1.65, .76, 1.06)
+add('bed', 'bed', mattress.x, mattress.z, mattress.width, mattress.length, .84, 'Giường gỗ', 'Từ gối nhìn ra hồ qua khung kính.')
+add('fixture', 'nightstand', 4.23, 9.43, .62, .6, 1.14)
+add('table', 'kitchen', -4.36, 5.36, 1.03, 4.44, .95, 'Bàn bếp', 'Kệ bếp bằng gỗ thông, mặt bàn còn thơm mùi gỗ.')
+add('table', 'dining', -1.73, 5.84, 1, 2.14, .78, 'Bàn ăn')
+for (const {id,z} of diningChairs) add('bench', id, -2.515, z, .55, .53, 1.055, 'Ghế bàn ăn')
+add('bench', 'woven', -.97, 5.84, .48, 1.78, .52, 'Ghế dài')
 add('counter', 'bench', -18, 9.5, 4, 1, 2.64, 'Bàn dụng cụ', 'Cuốc để sửa đất, bình tưới để chăm luống rau.')
 for (const s of [-1, 1]) {
   add('crate', 'crate' + s, -18 + s * 3, 6, 1.7, 3, 1.55, 'Thùng gỗ', 'Thùng thoáng khí để cất nông sản.')

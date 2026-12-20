@@ -1,6 +1,24 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### D120 · 20/12/2026 · Tinh chỉnh 09.8A, VA-08A PARTIAL
+
+[PR #12](https://github.com/longnv99/slow-life-farm/pull/12) · `phase/09.8a-interior-overhaul`, `7c11db4` → `9de7c60` cho mã chạy và test. [Ảnh trước/sau và clip](docs/evidence/09.8A/refinement/review.html) · [Mặt bằng hiện hành](docs/evidence/09.8A/refinement/LAYOUT.md) · [Chi phí](docs/evidence/09.8A/refinement/README.md).
+
+**Đã làm** · Mở tầm kính, sửa mái và vùng che mưa tương ứng, hạ sofa, nới lối, tách ba ghế ăn, chỉnh H05/H06, chăn gối, lò đá để trống mảng tường phía trên, than, lửa và ánh hắt. Giữ H01–H16 và save v6. Buffer phòng 9,30 → 6,85 MB, 143 → 141 draw. Không đổi ngân sách.
+
+**Đã kiểm** · [Phiên cabinrefine](docs/evidence/09.8A/refinement/TESTS.md) T2 Extended/P2. 521/521 unit. Bản bỏ tranh kiểm mới 55 ca, dùng lại 466. Chromium 11 PASS, 11 FAIL, 34 BLOCKED_ENVIRONMENT, 38 DEFERRED_HARDWARE, 0 UNVERIFIED, 0 CACHED_PASS. Không dùng SwiftShader xác nhận GPU. [Vấn đề mở](docs/KNOWN_ISSUES.md#va08a).
+
+**Điểm dừng** · Theo [D120](docs/DECISIONS.md#d120), chờ chủ dự án duyệt mỹ thuật. Kiểm GPU thật, Iris Xe, Android/iOS và P2 chuyển tới [11](phases/11-qa.md#va08a), giữ hai queue 09.8A độc lập và toàn bộ FAIL. Lỗi chức năng đã xác nhận xử lý ngay ở bước gây lỗi. Release Acceptance chưa đạt. Chưa triển khai 09.8B/C, chưa merge hoặc deploy. Các mục dưới là lịch sử.
+
+### D119 · 20/12/2026 · 09.8A đã triển khai, VA-08A PARTIAL
+
+[PR #11](https://github.com/longnv99/slow-life-farm/pull/11) vào main tại `9807d7a`. Chủ dự án đã giao riêng 09.8A theo D85. [Bản dựng](docs/evidence/09.8A/review.html) `dc705ed`, bản kiểm P06 `7427c36`. Giữ world v6 và H01–H16. [Mặt bằng dùng chung](docs/evidence/09.8A/LAYOUT.md) có cửa phải, bếp trái, kính nhìn bến, trục lò và hai lối xuống giường.
+
+**Đã thử** · [T2 Extended/P2 cabin](docs/evidence/09.8A/TESTS.md), 513 unit đạt. Chromium Cloud trên 106 ID có 11 PASS, 11 FAIL, 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE, 0 UNVERIFIED. Không đo GPU bằng SwiftShader. Giữ [hàng đợi riêng](docs/evidence/09.8A/hardware.json) và lỗi gốc, không thay lịch D117.
+
+**Điểm dừng** · Chờ chủ dự án duyệt mỹ thuật bản dựng và xử lý [các mục mở](docs/KNOWN_ISSUES.md#va08a). Development Acceptance giới hạn ở A. Release Acceptance chưa đạt. Chưa giao B/C, không thay luồng vào game, không tự mở phase khác. Các mốc bên dưới là lịch sử.
+
 ### D118 · Kế hoạch sau merge 09.8
 
 **Hiện trạng** — [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) đã vào main `ec82cf8`. [D117](docs/DECISIONS.md#d117) duyệt hình 09.8, giữ VA-08 PARTIAL và [kiểm phần cứng tại 11](phases/11-qa.md#va08). Giữ 17 FAIL D115, hai queue 100 và 106 ID riêng và toàn bộ nghĩa vụ trước. Hướng dẫn dừng của từng build bên dưới là lịch sử.

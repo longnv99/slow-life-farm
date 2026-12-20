@@ -39,9 +39,9 @@ Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần đ
 
 ## Lakeside Cozy Cabin · [D118](DECISIONS.md#d118)
 
-[09.8 đã merge](https://github.com/longnv99/slow-life-farm/pull/8) tại `ec82cf8`, mỹ thuật đã duyệt, VA-08 PARTIAL. [D117](DECISIONS.md#d117) chuyển kiểm phần cứng tới [11](../phases/11-qa.md#va08). Bước kế tiếp theo dependency là 09.8A, chưa được giao triển khai. Giữ base tích lũy 09 `aca5bf1`.
+[09.8 đã merge](https://github.com/longnv99/slow-life-farm/pull/8) tại `ec82cf8`, mỹ thuật đã duyệt, VA-08 PARTIAL. [D117](DECISIONS.md#d117) chuyển kiểm phần cứng tới [11](../phases/11-qa.md#va08). [09.8A](evidence/09.8A/README.md) đã được giao riêng và triển khai theo [D119](DECISIONS.md#d119), VA-08A PARTIAL. [Tinh chỉnh D120](evidence/09.8A/refinement/README.md) chờ chủ dự án duyệt. [Phần cứng 09.8A](../phases/11-qa.md#va08a) chuyển tới 11 theo [quyết định riêng](DECISIONS.md#d120). Chưa giao 09.8B/C. Giữ base tích lũy 09 `aca5bf1`.
 
-**Khả thi có điều kiện.** [Khảo sát source](TECHNICAL.md#cabin) cho thấy có thể dùng lại vỏ nhà, Panel, H06, rig tay và save v6. Ba bước trong gói dự kiến 6–12, 4–8 và 2–4 giờ. Dự toán dưới đây tính cả kiểm tương tác và tích hợp. A/B/C tổng **18–32 giờ**, thêm 10.1A **4–8 giờ**. Riêng 10.2 **5–9 giờ** đã tính phần nối menu. 09.9 dự kiến 2–8 giờ gồm rà soát cabin. Chưa tính sửa lỗi ngoài phạm vi.
+**Khả thi có điều kiện.** [Mặt bằng A](TECHNICAL.md#cabin) đã dùng lại vỏ nhà, Panel, H06, rig tay và save v6. Ba bước trong gói dự kiến 6–12, 4–8 và 2–4 giờ. Dự toán dưới đây tính cả kiểm tương tác và tích hợp. A/B/C tổng **18–32 giờ**, thêm 10.1A **4–8 giờ**. Riêng 10.2 **5–9 giờ** đã tính phần nối menu. 09.9 dự kiến 2–8 giờ gồm rà soát cabin. Chưa tính sửa lỗi ngoài phạm vi.
 
 Giữ bốn file phase mới, chia việc trong từng file. Chỉ đề xuất tách thêm sau khi có bằng chứng và chủ dự án đồng ý. Nếu khối thử không chứa được lối ra thứ hai, cửa nhìn hồ và 12 snap, tách phần mặt bằng/collision của A trước khi dựng chi tiết. Nếu logic mở phiên và khôi phục không thể kiểm độc lập với clip, tách C thành điều phối dữ liệu trước, trình diễn sau. Nếu cần đổi schema, vỏ nhà hoặc mua model, dừng để đánh giá lại phạm vi. Không thêm dependency runtime vào dự toán.
 

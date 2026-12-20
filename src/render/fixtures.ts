@@ -1,10 +1,11 @@
+import { interior } from './interior'
 import { joinery } from './joinery'
 import { storeDoors } from './storeDoor'
 import { arrangement } from './flowers'
 import { BoxGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Texture, type Object3D } from 'three'
 import { slots, teaTables, type Fixtures } from '../world/fixtures'
 import { fireplace } from './hearth'
-import { teaSet } from './tea'
+import { chinaPattern, teaSet } from './tea'
 import type { Body } from '../world/layout'
 import { Parts, joint } from './parts'
 
@@ -17,25 +18,17 @@ export function furniture(map: Texture | null = null) {
 
   const { door, shutter, drawer } = joinery(group,map)
   const store = storeDoors(group)
+  const room = interior(group,map)
   // The porch switch also controls a warm pendant inside the cabin.
   const pendant = new PointLight('#ffca86',0,3.98,2)
-  pendant.position.set(0,2.72,6)
+  const dining = teaTables.find(t=>t.id==='dining')!
+  pendant.position.set(dining.x,2.47,dining.z)
   group.add(pendant)
-  box(dark,0,4.66,6,.025,3.08,.025)
-  p.oval(brass,0,3.13,6,.31,.085,.31)
-  p.oval(dark,0,2.82,6,.18,.042,.18)
-  // Sewn pillows share the opaque, stationary furnishing draw.
-  for (const s of [-1,1]) {
-    p.oval('#ffeaca',3.35+s*.46,.812,9.166,.454,.16,.393,.1,s*.06,0,16)
-    p.oval('#eed7aa',3.35+s*.46,.81,9.166,.467,.032,.402,.1,s*.06,0,16)
-  }
-  p.finish(group)
-  p.oval('#ebce9a',0,2.97,6,.178,.17,.178)
-  const globe = p.finish(group)
-  globe.material.emissive.set('#ffcf85')
   let last = -1
   const fire = fireplace(group)
-  const trays = teaTables.map(table => teaSet(group,table))
+  const china = joint(group)
+  const pattern=chinaPattern()
+  const trays = teaTables.map(table => teaSet(china,table,pattern))
   for (const panel of [door, shutter, ...store]) panel.castShadow = true
   box(dark, 0, .185, 0, .25, .37, .07)
   box(trim, 0, .185, .037, .2, .32, .025)
@@ -65,15 +58,19 @@ export function furniture(map: Texture | null = null) {
     node.position.set(b.x, b.base ?? 0, b.z)
     node.rotation.y = b.yaw ?? 0
   }
-  function update(f: Fixtures, camera?: Object3D, steady = false) {
+  function update(f: Fixtures, camera?: Object3D, steady = false, day=1) {
     align(door, f.door.body)
     store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
-    fire(f,steady)
     const fade = last < 0 || f.clock < last ? 1 : 1-Math.exp(-9*(f.clock-last))
     last = f.clock
     const target = f.brightness('porch-light')
     pendant.intensity += (target*24-pendant.intensity)*fade
-    globe.material.emissiveIntensity = Math.sqrt(pendant.intensity/24)*.84
+    const range=camera ? Math.hypot(camera.position.x,camera.position.z-6) : 0
+    // The side and rear walls hide the dense interior from the farm.
+    const behind=camera && range>9 && camera.position.z>2.6
+    fire(f,steady,!behind && range<29)
+    room(pendant.intensity/24, behind ? Infinity : range, day, f.warmth)
+    china.visible=!behind && range<16
     align(shutter, f.window.body)
     align(drawer, f.drawer.body)
     drawer.position.z -= f.drawer.body.d/2 - .06
@@ -92,7 +89,7 @@ export function furniture(map: Texture | null = null) {
       ghost.material.color.set(f.reason ? '#ff775b' : '#a4ffd1')
     }
     let grip
-    for (const tray of trays) grip = tray.update(f,camera,steady) ?? grip
+    if (china.visible) for (const tray of trays) grip = tray.update(f,camera,steady) ?? grip
     return grip
   }
   return { group, update, pendant, flowers, door, drawer, shutter, trays, store }

@@ -674,3 +674,12 @@ test('VA-08 keeps rain and ambient changes on W06/W07 and the scene smoke', () =
     includes(result,'surroundings')
   }
 })
+
+test('VA-08A layout, panel, decorations and kitchen retain the cabin journeys',()=>{
+  const p=plan(['src/world/cabin.ts','src/render/interior.ts','src/world/decor.ts','src/render/kitchen.ts'],
+    {task:'sub-phase',perf:'P2',route:'cabin'})
+  assert.equal(p.tier,'T2')
+  assert.equal(p.performance.route,'cabin')
+  checkUnits(p,[...core,'fixtures','world','decor','cooking'])
+  for(const suite of ['fixtures','decor','cooking','target','loading']) includes(p,suite)
+})
