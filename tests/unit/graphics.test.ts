@@ -1,3 +1,5 @@
+import { lighting } from '../../src/render/lighting'
+import { resolve } from '../../src/core/environment'
 import { FarmSession } from '../../src/farm/session'
 import { crops, varieties } from '../../src/farm/config'
 import { expanded } from '../fullFarm'
@@ -609,4 +611,91 @@ it.each(['low','medium','high'])('VA-05 %s keeps the same 60-bed layout across g
   const fresh = make()
   expect(roots(fresh, near)).toEqual(seeded)
   disposeScene(view.group, fresh.group)
+})
+
+describe('VA-07 ENV-06 lighting', () => {
+  const sample = (minute: number, rain = false) =>
+    resolve({ seed:808, minute, rise:330, set:1095, rain, fog: minute === 345 }, minute)
+
+  it('tracks the solar arc, keeps the fishing lane clear and blends from the displayed sky', () => {
+    const air = new Surroundings(false)
+    const { fixtures } = new FarmSession(() => {})
+    const light = lighting()
+    const { sun, dome, fog, uniforms } = light
+    const pose = homePose(), unlocks = createFarm().unlocks
+    const display = () => {
+      light.update(air,false,fixtures)
+      expect(uniforms.sun.value.distanceTo(sun.position.clone().normalize())).toBeLessThan(1e-6)
+      expect(uniforms.horizon.value.toArray()).toEqual(fog.color.clone().convertLinearToSRGB().toArray())
+      return [...uniforms.sun.value.toArray(), ...uniforms.horizon.value.toArray(),
+        ...dome.color.toArray(), sun.intensity, dome.intensity, fog.density]
+    }
+    air.sky.advance(sample(345),0)
+    let previous = display()
+    expect(sun.position.x).toBeGreaterThan(0)
+    const mist = fog.density
+    expect(Math.exp(-((mist*20)**2))).toBeGreaterThan(.8)
+    for (const target of [sample(720), sample(1085), sample(1260,true), sample(720)]) {
+      air.sky.advance(target,0)
+      expect(display()).toEqual(previous)
+      let peak = 0
+      for(let i=0;i<14*60;i++) {
+        air.tick(pose,1/60,unlocks,target)
+        const values = display()
+        for(const [j,v] of values.entries()) peak = Math.max(peak,Math.abs(v-previous[j]!))
+        previous = values
+      }
+      expect(peak).toBeLessThan(.025)
+      if (target.localMinute === 720) {
+        expect(fog.density).toBeLessThan(mist)
+        expect(uniforms.sun.value.y).toBeGreaterThan(.8)
+      } else if (target.rain) {
+        expect(uniforms.skyState.value.toArray()).toEqual([0,.89,0,1])
+        expect(dome.intensity).toBeGreaterThan(0)
+      } else {
+        expect(sun.position.x).toBeLessThan(0)
+        expect(sun.color.r).toBeGreaterThan(sun.color.b)
+      }
+    }
+  })
+
+  it.each([true,false])('separates caster, reflection and lamp invalidation (low %s)', low => {
+    const { fixtures } = new FarmSession(() => {})
+    const air = new Surroundings(low)
+    const light = lighting()
+    const update = () => light.update(air,low,fixtures)
+    air.sky.advance(sample(720),0)
+    fixtures.automatic = 0
+    expect(update()).toEqual({shadows:true,mirror:true})
+    let count = 0
+    for (let i=0;i<600;i++) {
+      air.time += 1/60
+      air.sky.driftX += .01
+      air.wetness = i/600
+      if (update().shadows) count++
+    }
+    expect(count).toBe(0)
+    for (const lamp of bodies.filter(b=>b.kind==='lamp')) {
+      fixtures.setLight(lamp,'on',1)
+      expect(update()).toEqual({shadows:false,mirror:true})
+      expect(update().mirror).toBe(false)
+      fixtures.setLight(lamp,'off',2)
+      expect(update()).toEqual({shadows:false,mirror:true})
+    }
+    air.sky.advance(sample(1260,true),14)
+    fixtures.automatic = air.sky.value.lamps
+    expect(update().shadows).toBe(true)
+    expect(fixtures.light).toBe('off')
+    expect(fixtures.brightness('porch-light')).toBe(0)
+    fixtures.setLight(fixtures.switch,'auto',3)
+    expect(update()).toEqual({shadows:false,mirror:true})
+    expect(fixtures.brightness('porch-light')).toBe(1)
+    for (const panel of [fixtures.door,fixtures.window,...fixtures.store]) {
+      for (const progress of [.01,.99,1,.99,.01,0]) {
+        panel.progress = progress
+        expect(update().shadows).toBe(true)
+        expect(update().shadows).toBe(false)
+      }
+    }
+  })
 })

@@ -470,3 +470,11 @@ Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5]
 **Art Approval** · 09.5 và 09.5A được duyệt theo D111. 09.6 và 09.6A chờ chủ dự án.
 
 **Release Acceptance** · Chưa đạt. Giữ VA-05 và VA-06 PARTIAL, toàn bộ issue, FAIL, UNVERIFIED, checkpoint và nghĩa vụ thiết bị từng bản. Xét lại khi có bằng chứng khớp build, ID, điều kiện trên máy thật và quyết định của chủ dự án.
+
+## D113 · 09.7 · Lighting & Atmosphere
+
+**Art Approval** · Chủ dự án duyệt 09.6 và 09.6A tại `68b5b8c`, đã nhập qua [PR #6](https://github.com/longnv99/slow-life-farm/pull/6) ở `32a36af`. Quyền duyệt cuối 09.7 thuộc chủ dự án.
+
+**Development Acceptance** · Theo D85, dù VA-06 PARTIAL, chủ dự án giao riêng toàn bộ phần hình ảnh độc lập [09.7](../phases/09.7-lighting.md) trên main sạch `32a36af`. D108 một worker, phiên `dalat097`, sub-phase scene,environment,world, P2 porch / iris097. Kiểm VA-07, ENV-06, H01–04 và W05–08, đặc biệt chuyển giờ, mái, mưa, manual, phao và bóng. Giữ nguyên mô phỏng, input, đồng hồ, save và model. Dừng tại PR vào main, không merge, deploy hay mở 09.8.
+
+**Release Acceptance** · Chưa đạt. Giữ các gate PARTIAL, mọi issue, kết quả, FAIL, UNVERIFIED, checkpoint và nghĩa vụ máy thật trước đó, kể cả [89 ID của 09.6A](evidence/09.6A/hardware.json). Không chạy lại hay gộp các queue cũ. Xét lại theo đúng nguồn, môi trường và thiết bị trước khi đóng gate.

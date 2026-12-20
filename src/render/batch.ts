@@ -20,6 +20,8 @@ import {
   type Texture,
   Matrix4,
 } from 'three'
+import { fieldSpan } from './terrainDetail'
+import type { terrain } from './terrain'
 import { generator } from '../world/layout'
 import { pineTexture } from './shore'
 import { grassGeometry } from './grass'
@@ -163,7 +165,7 @@ export class Batch {
     this.put('plank', color, x, y, z, w, h, d, 0, ry, rz, 0.83 + this.random() * 0.26)
   }
 
-  finish(wetness?: { value: number }) {
+  finish(wetness?: { value: number }, contact?: ReturnType<typeof terrain>['contact']) {
     const matte = new MeshStandardMaterial({ roughness: 0.87 })
     const timber = new MeshStandardMaterial({ map: this.maps.wood, roughness: 0.72 })
     const glass = new MeshStandardMaterial({
@@ -179,8 +181,11 @@ export class Batch {
     // Otherwise the first turn blocks on separate screen and reflection programs.
     timber.onBeforeCompile = shader => {
       shader.uniforms.damp = wetness ?? { value:0 }
-      shader.vertexShader = 'varying float exposed;\n' + shader.vertexShader.replace(
+      shader.uniforms.contactMap = { value: contact?.map ?? null }
+      shader.uniforms.walker = contact?.feet ?? { value: [0,0,0,0] }
+      shader.vertexShader = 'varying vec3 timber; varying float exposed;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', `#include <begin_vertex>
+        timber = (instanceMatrix*vec4(position,1.)).xyz;
         vec3 span = vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
         vec3 local = position * span;
         // Round stock has a non-negative UV island offset by two in U.
@@ -188,11 +193,19 @@ export class Batch {
         if (uv.x > 1.5) cut = vec2(local.y,(uv.x-2.)*span.x*3.14);
         vMapUv = cut*vec2(.42,.84) + fract(float(gl_InstanceID)*vec2(.317,.583));
         exposed = step(instanceMatrix[3].z, -10.5) * step(abs(instanceMatrix[3].x),1.5);`)
-      shader.fragmentShader = 'varying float exposed; uniform float damp;\n' +
+      shader.fragmentShader = 'varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
         shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           roughnessFactor += (.63 - sampledDiffuseColor.g)*.19;
           roughnessFactor -= damp * exposed * .34;
-          diffuseColor.rgb *= 1.-damp * exposed * .22;`)
+          diffuseColor.rgb *= 1.-damp * exposed * .22;
+          // The plank floor hides the terrain. Reuse its baked green channel
+          // under furniture and jambs without another decal or render pass.
+          if (walker.z > .5 && abs(timber.y) < .032) {
+            vec2 offset = timber.xz-walker.xy;
+            float shade = .33*walker.w*(1.-smoothstep(.0,.32,dot(offset,offset)));
+            float contact = texture2D(contactMap,.5+timber.xz*vec2(1.,-1.)/${fieldSpan}.).g;
+            diffuseColor.rgb *= (1.-shade)*(.29+.71*contact);
+          }`)
     }
     // Grazing angles catch the sky while plants remain visible straight through the pane.
     glass.onBeforeCompile = (shader) => {

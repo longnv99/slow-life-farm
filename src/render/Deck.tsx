@@ -51,7 +51,19 @@ function Rope({ x, z }: { x: number; z: number }) {
   )
 }
 
-const glow = new Color('#ffd77b')
+const glow = new Color('#ffce83')
+// Shape emission in the existing glass draw. The rim stays amber while
+// the central diffuser catches more light. No transparent halo or sprite.
+const diffuser: MeshStandardMaterial['onBeforeCompile'] = shader => {
+  shader.vertexShader = 'varying float lampHeight;\n' + shader.vertexShader.replace(
+    '#include <begin_vertex>', '#include <begin_vertex>\nlampHeight = uv.y;')
+  shader.fragmentShader = 'varying float lampHeight;\n' + shader.fragmentShader.replace(
+    '#include <emissivemap_fragment>', `
+      float centre = 1.-smoothstep(.06,.53,abs(lampHeight-.52));
+      float facing = max(0.,dot(normal,normalize(vViewPosition)));
+      totalEmissiveRadiance *= mix(vec3(.62,.35,.18),vec3(1.,1.22,1.84),centre*facing);
+    `)
+}
 // Keep the post, bulb and point light independent. Only the fixed metal
 // parts of a single lantern share both a material and a culling volume.
 export function lanternParts() {
@@ -83,19 +95,19 @@ function Lantern({ id, fixtures }: { id: string; fixtures: Fixtures }) {
     const previous = level.current ?? target
     const lit = previous + (target-previous)*(1-Math.exp(-dt*9))
     level.current = lit
-    if (material.current) material.current.emissiveIntensity = lit*1.33
-    if (light.current) light.current.intensity = lit*5.2
+    if (material.current) material.current.emissiveIntensity = Math.sqrt(lit)*.92
+    if (light.current) light.current.intensity = lit*(id === 'porch-light' ? 7 : 9)
   })
   return (
     <group position={[x, h - 0.56, z]}>
-      <pointLight ref={light} position-y={0.22} color="#ffb057" distance={3.7} intensity={0} />
+      <pointLight ref={light} position-y={0.22} color="#ffc179" distance={id === 'porch-light' ? 3.65 : 5.1} intensity={0} />
       <mesh castShadow position-y={-(h - 0.56) / 2 - 0.27}>
         <cylinderGeometry args={[0.147, 0.175, h - 0.02, 10]} />
         <meshStandardMaterial color="#865431" />
       </mesh>
       <mesh position-y={0.21}>
         <cylinderGeometry args={[0.12, 0.126, 0.28, 12]} />
-        <meshStandardMaterial ref={material} emissive={glow} color="#534930" />
+        <meshStandardMaterial ref={material} onBeforeCompile={diffuser} emissive={glow} color="#534930" />
       </mesh>
       <mesh geometry={caps}>
         <meshStandardMaterial color="#45352b" metalness={0.45} roughness={0.45} />

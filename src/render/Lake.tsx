@@ -64,7 +64,7 @@ function build(profile: Graphics) {
   const flock = chickens(b, profile.level)
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
   const field = terrain(air, profile.terrain, pending, roots)
-  const world = b.finish(field.moisture)
+  const world = b.finish(field.moisture, field.contact)
   const foliage = breeze(world, low), effects = traces(air)
   const shore = createShore(maps.pine)
   if (low) {
@@ -275,14 +275,15 @@ function View(props: Props & { profile: Graphics }) {
       warned.current = true
     }
     effects.update(pose.current,steady)
-    field.update()
+    field.update(pose.current)
     const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     session.fixtures.view(eye, steady)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
     const mealGrip = stove.update(paused ? undefined : session.serving, camera, steady, sound)
-    const grip = mealGrip ?? cabin.update(session.fixtures, camera, steady)
+    const teaGrip = cabin.update(session.fixtures, camera, steady)
+    const grip = mealGrip ?? teaGrip
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)
       if (camera.fov !== eye.fov || camera.near !== near) {
@@ -412,8 +413,9 @@ function View(props: Props & { profile: Graphics }) {
         shadow-mapSize-width={profile.shadow}
         shadow-mapSize-height={profile.shadow}
         castShadow
-        shadow-bias={-0.00032}
-        shadow-normalBias={0.035}
+        shadow-bias={-0.00016}
+        shadow-normalBias={low ? .039 : profile.level === 'high' ? .014 : .024}
+        shadow-radius={profile.shadow / 1024 + .45}
         shadow-camera-far={145}
         shadow-camera-left={-36}
         shadow-camera-right={36}

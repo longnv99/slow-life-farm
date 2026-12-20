@@ -1,17 +1,18 @@
-import { Color, DirectionalLight, FogExp2, HemisphereLight, Vector2, Vector3, Vector4 } from 'three'
+import { Color, DirectionalLight, FogExp2, HemisphereLight, MathUtils, Vector2, Vector3, Vector4 } from 'three'
 import type { Fixtures } from '../world/fixtures'
 import type { Surroundings } from '../world/surroundings'
 
-const night = new Color('#344967'), clear = new Color('#f9dfba'), haze = new Color('#b7c9ce')
-const twilight = new Color('#ffb284'), amber = new Color('#ffaf78'), noon = new Color('#fff1d6')
-const moon = new Color('#a5cafa'), diffuse = new Color('#dfecff')
-
+const night = new Color('#40567c'), clear = new Color('#c6dfec'), haze = new Color('#a8bbc8')
+const blush = new Color('#ffceaf'), gold = new Color('#ffb870'), noon = new Color('#fff3dd')
+const moon = new Color('#accaff'), diffuse = new Color('#e0edff'), bounce = new Color('#d7bd9f')
+const shade = new Color('#9fb3da'), dusk = new Color('#ffbe80')
 // Reuse the existing sky, water, shadow map and reflection target.
 export function lighting() {
   const fog = new FogExp2(clear)
   const sun = new DirectionalLight()
   const dome = new HemisphereLight()
   const uniforms = {
+    twilight: { value: new Vector2() },
     skyState: { value: new Vector4() },
     sun: { value: new Vector3() },
     horizon: { value: new Color() },
@@ -21,50 +22,70 @@ export function lighting() {
   const shadow = new Vector3()
   let reflected = -1
   const reflectedSky = new Vector4()
-  let lamps: Fixtures['light'] | undefined
+  let porch = -1, trail = -1, dock = -1
   const openings = new WeakMap<Fixtures['door'],number>()
   function panelMoved(panel: Fixtures['door']) {
-    const step = Math.round(panel.progress*8)
+    // Always render both end stops, even after the last tiny easing step.
+    const t = panel.progress
+    const step = t === 0 ? -1 : Math.floor(t*t*(3-2*t)*6)
     if (openings.get(panel) === step) return false
     openings.set(panel,step)
     return true
   }
   function update(air: Surroundings, low: boolean, fixtures: Fixtures) {
     const { day, elevation, west, cloud, mist } = air.sky.value
-    const warmth = 4*day*(1-day)
+    // Keep the low sun warm past the end of civil twilight. The same axis
+    // drives the disc, lake glints, surface lighting and orthographic shadow.
+    const lowSun = 1-MathUtils.smoothstep(elevation,0,.53)
+    const daylight = MathUtils.smoothstep(day,0,.68)
+    const warmth = lowSun*daylight
+    const evening = .5+.5*west
     const overcast = Math.max(cloud, .76*air.rain)
-    const veil = Math.min(1,overcast*.78 + mist*.51)
-    const beam = (1-veil)*(1-mist*.55)
-    fog.density = .0115+.004*overcast+.016*mist+.005*air.rain
-    fog.color.copy(clear).lerp(twilight,warmth).lerp(haze,veil).lerp(night,1-day)
+    const veil = Math.min(1,overcast*.74 + mist*.23)
+    const beam = (1-veil)*(1-mist*.32)
+    const morning = warmth*(1-evening)
+    fog.density = .009+.003*overcast+.006*mist+.005*air.rain+.002*morning+.0015*(1-day)
+    fog.color.copy(clear).lerp(haze,overcast).lerp(night,1-day)
+      .lerp(blush,warmth*(1-overcast*.64-mist*.19)).lerp(gold,warmth*evening*.53*(1-veil))
     uniforms.horizon.value.copyLinearToSRGB(fog.color)
+    uniforms.twilight.value.set(warmth,evening)
     uniforms.skyState.value.set(day,overcast,mist,air.rain)
     uniforms.wind.value.set(air.sky.value.windX, air.sky.value.windZ)
     uniforms.drift.value.set(air.sky.driftX,air.sky.driftZ)
     const axis = uniforms.sun.value
-    axis.set(-west*.55,.12+elevation*.91+(1-day)*.34,-1).normalize()
+    axis.set(-west*.51,.171+elevation*1.85+(1-daylight)*.52,-1).normalize()
     sun.position.copy(axis).multiplyScalar(72)
-    sun.color.copy(amber).lerp(noon,elevation).lerp(moon,1-day)
-    sun.intensity = (.64+day*(2.35+elevation*1.5))*beam
-    dome.color.copy(noon).lerp(diffuse,veil).lerp(moon,1-day)
-    dome.groundColor.set('#b59d86').lerp(night,1-day)
-    dome.intensity = .97+day*(.57+veil*.82)
+    sun.color.copy(noon).lerp(dusk,lowSun).lerp(moon,1-daylight)
+    sun.intensity = (.62+day*1.9+elevation*1.16)*beam
+    dome.color.copy(diffuse).lerp(shade,.48*warmth).lerp(moon,1-day)
+    dome.groundColor.copy(bounce).lerp(blush,.6*warmth).lerp(shade,1-day)
+    dome.intensity = 1.04+day*(.62+veil*.83)
+    sun.shadow.intensity = .82+.16*beam
     // Quantize shadow work by angular displacement, independently of wind and wetness.
     let panelsChanged = panelMoved(fixtures.door)
     if (panelMoved(fixtures.window)) panelsChanged = true
     for (const panel of fixtures.store) if (panelMoved(panel)) panelsChanged = true
-    const shadows = panelsChanged || shadow.distanceToSquared(axis) > (low ? .0004 : .000064)
+    // In diffuse light a moving penumbra is less visible. Accumulate the
+    // drift against the last submitted axis, then tighten again in sunlight.
+    const tolerance = (low ? .02 : .008)*(2-Math.min(1,sun.intensity))
+    const shadows = panelsChanged || shadow.distanceToSquared(axis) > tolerance*tolerance
     if (shadows) shadow.copy(axis)
     // Refresh large weather/lighting changes immediately, pace small blends.
     const sky = uniforms.skyState.value
+    const porchLevel = fixtures.brightness('porch-light')
+    const trailLevel = fixtures.brightness('trail-light')
+    const dockLevel = fixtures.brightness('dock-light')
     const mirror = air.time < reflected || air.time-reflected >= (low ? .32 : .16) ||
-      lamps !== fixtures.light || Math.abs(sky.x-reflectedSky.x) > .04 ||
+      Math.max(Math.abs(porch-porchLevel),Math.abs(trail-trailLevel),Math.abs(dock-dockLevel)) > .08 ||
+      Math.abs(sky.x-reflectedSky.x) > .04 ||
       Math.abs(sky.y-reflectedSky.y) > .04 || Math.abs(sky.z-reflectedSky.z) > .04 ||
       Math.abs(sky.w-reflectedSky.w) > .04
     if (mirror) {
       reflected = air.time
       reflectedSky.copy(sky)
-      lamps = fixtures.light
+      porch = porchLevel
+      trail = trailLevel
+      dock = dockLevel
     }
     return { shadows, mirror }
   }
