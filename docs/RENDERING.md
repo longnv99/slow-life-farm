@@ -1,5 +1,9 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## A/B/C · Kế hoạch sau 09.8
+
+Theo [hợp đồng nhà](TECHNICAL.md#cabin), thay từng cụm cabin trong `structures` và `fixtures`, giữ Batch cho gỗ và chi tiết lặp, tách cánh, bàn tay và chăn. Giữ luồng RNG cảnh khác ổn định. Chỉ thử GLB/PBR cho vật cận sau khi kiểm nguồn, tỷ lệ, UV, tải, fallback và dispose. So gộp theo vật liệu với chi phí vẽ đồ trong nhà từ ngoài. Dùng lại kính, bóng, ánh hắt và gương 09.7A. Kiểm depth và thứ tự kính với hạt mưa, không vẽ tay hoặc lớp mở mắt vào gương. Không làm mất tối ưu khởi tạo D116. Đối chiếu [Budget](PERFORMANCE_BUDGET.md#cabin) trước khi nhân rộng.
+
 ## 09.8 · Mưa và môi trường
 
 - [Vệt mưa](../src/render/traces.ts) dùng buffer vị trí và độ mờ động. Hai vùng 11 và 22 m cuốn theo gió tích lũy. Giới hạn 112/264/264 slot gồm cả tia bắn. Mỗi đoạn hỏi Shelter với biên bao độ xiên, không dùng trạng thái trong nhà của camera để ẩn toàn bộ mưa. Tia bắn kiểm mặt đỡ và cả quỹ đạo. [Gợn hồ](../src/render/water.ts) lệch nhịp theo ô, giảm theo footprint và Reduced Motion.

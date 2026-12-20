@@ -6,6 +6,10 @@
 2. Kiểm hồ sơ cũ trước khi chụp. Dùng lại ảnh baseline khi nội dung render, máy, build hoặc đầu vào liên quan, fixture, seed, pose, tick, ánh sáng, thời tiết, preset, viewport, DPR và HUD tương đương. Ghi nguồn, hash và cơ sở đối chiếu, dẫn cùng một file nếu ảnh trùng. Không gia hạn PASS. Nếu thiếu mốc tương đương, chụp riêng phần thiếu.
 3. Khi kiểm cục bộ, giữ ảnh thử và video chẩn đoán ở `test-results/`. Khi bàn giao, chỉ giữ file cần nghiệm thu ngoài production trong `docs/evidence/<phase>/`. Ưu tiên WebP, dùng lossless khi cần giữ nguyên hình. Giữ PNG gốc khi so pixel hoặc được yêu cầu. Không chỉnh sửa nội dung, không commit bản thử, ảnh trùng hay video thừa. Không dọn hồ sơ lịch sử. Tận dụng trang `review.html` có sẵn khi phù hợp, cập nhật liên kết ảnh và kiểm mở offline, đường dẫn, hash và dist. Ghi kết luận, điều kiện chưa kiểm, [bảng hiệu năng](PERFORMANCE_BUDGET.md) và tài liệu dự án.
 
+## Đối chiếu cabin theo D118
+
+Giữ nguyên V1 tại hiên và V6 tại góc lịch sử kể cả khi bếp đổi vị trí. Sau H17, dùng P07 cho V1. Nếu V6 không còn thấy bếp, ghi kết quả thật và bổ sung góc hướng bếp mới với ma trận riêng. Nếu điểm cũ bị chắn, ghi rõ giới hạn và đề nghị duyệt mốc thay trước khi dùng để so. Không ghi đè ảnh cũ. A/B cần hai hướng qua cùng ô kính, ghi ID cửa, ghế, đèn và trục khói. C cần clip mắt nằm → tay chạm chăn → đứng và skip trên desktop/touch. 09.9 tổng hợp cùng bộ V1–V6, không dùng PNG [concept](art-references/lakeside-cozy-cabin/README.md) làm Before hay After.
+
 ## Bộ chuẩn khi AC yêu cầu
 
 Bộ sáu góc sau là **đặc tả chụp từ 09.0**, chưa có ảnh theo đúng đồng hồ này ở 06. [Ảnh cũ](evidence/06/) chỉ dùng kiểm tra lịch sử. Dùng build production, một save fixture đã kiểm tra, seed cảnh và thời điểm mô phỏng cố định. Khóa thời tiết bằng mô hình 08, không phụ thuộc mạng. Ghi hash fixture, seed, commit, GPU, OS, browser, preset, viewport, DPR, FOV và ma trận cuối. Nếu cần thêm harness thì chỉ đặt ở kiểm thử của phase được giao.

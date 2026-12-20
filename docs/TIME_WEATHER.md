@@ -41,3 +41,7 @@ Theo [D84](DECISIONS.md), offline ở quy tắc tiến trình là thời gian ng
 - Một snapshot có version, thời điểm lấy, trạng thái nguồn, mode, giờ tại vùng, pha sáng, mưa, nóng, sương và gió. Chọn một lần cho mỗi tick. Ánh xạ farm thành rain nếu mưa, hot nếu nóng khô, còn lại normal. Vật nuôi nhận night/rain. Water dùng clear/fog/rain/hot và dawn/day/dusk/night, giữ mốc chốt [câu cá](FISHING.md). Hiệu ứng chuyển dần không cộng thêm lần tưới.
 - Đối chiếu [trường dữ liệu tham khảo](../reference/fishing/TECHNICAL.md) khi triển khai, xác minh đơn vị, điều khoản và ghi nguồn tại thời điểm đó. Mốc 10–30 s của Farm Retreat ưu tiên. Đà Lạt có thể cache, Local chỉ trong phiên sau opt-in và giải thích chuyển tọa độ cho nhà cung cấp. Không lưu tọa độ chính xác vào world, settings, log hoặc ảnh thử.
 - Gắn nhãn Live, Cache (kèm tuổi), Stale hoặc Mô phỏng. Mất mạng khi đã mở vẫn có fallback. Không suy thành khả năng tải game mới khi offline. Hủy request cũ khi đổi mode, kiểm generation sau parse và trước khi áp dụng. Creative không fetch, thử đồ dùng bản nháp tách biệt.
+
+## Đầu phiên H17 theo [09.8C](../phases/09.8C-wake.md)
+
+Dùng nguồn EnvironmentClock đang chọn kể cả ban đêm, ngoại tuyến hoặc fallback. Không ghi đè giờ bằng mốc ảnh concept. Lấy cùng mẫu cho cửa sổ, đèn, mưa và âm mái. Tôn trọng mute, gesture và trạng thái lò thực tế. Không bù thời gian tải, ẩn tab hoặc hoạt cảnh vào FarmClock, không phát lại cue khi resume. So farmClock, activeSeconds và trạng thái cây/đàn trước tick chơi đầu ở cả ba đường xem đủ, bỏ qua và tắt.

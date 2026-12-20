@@ -30,18 +30,26 @@ Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần đ
 | [06B · World Interaction & Physical Simulation](../phases/06b-interaction.md) | 06A, PB-01–04, PB-05A, PB-05B và PB-06 được mở khi 06A PARTIAL theo [D67, D69](DECISIONS.md) | Chốt chọn đích, cue, guard và proxy dùng chung trước khi nhân ra nhà. Lỗi lớn nhất là mất hoặc nhân giao dịch. | XL · 6–10 |
 | [07 · Homestead & Daily Life](../phases/07-homestead.md) | 06A/06B PARTIAL, mở có điều kiện theo [D79](DECISIONS.md) | 07A sinh hoạt → 07B lưu và di trú → 07C nấu ăn → 07D trang trí, Creative và sổ. Base `6d02ffd`. [Kiểm tích hợp 07](evidence/integration-07/README.md) PARTIAL. Giữ gate 07. | L · 4–7 |
 | [08 · Weather, Time & Audio](../phases/08-environment.md) | 07 PARTIAL, mở đến [nghiệm thu tích hợp 08](evidence/integration-08/README.md) theo [D84](DECISIONS.md) | 08A hai đồng hồ và mock → 08B API và chế độ → 08C thời tiết và ánh sáng → 08D âm thanh không gian. Base `a67ba2e`. 08 PARTIAL. D87 chỉ mở 09.0. | L · 4–7 |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08 PARTIAL, D87 cho 09.0, D88 cho 09.0A | Chốt mẫu, nền đồ họa, nâng từng nhóm và kiểm chi phí khi ghép. Thêm 09.0A và 09.3A có điều kiện. | XL · 11–18 hoặc 13–22 nếu tách tay |
-| [10 · UI/UX Overhaul](../phases/10-ux.md) | 09 | Kiểm độ đọc trên cảnh thật và mọi luồng. Trợ năng, phản hồi và input thiết yếu làm ngay từ 06A. | L · 6–10 |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08 PARTIAL, D87 cho 09.0, D88 cho 09.0A | Chốt mẫu, nền đồ họa, nâng từng nhóm và kiểm chi phí khi ghép. Đã tách 09.3A. Bổ sung nhà và mở phiên trước 09.9. | XL · 20–32 |
+| [10 · UI/UX Overhaul](../phases/10-ux.md) | 09 | Kiểm độ đọc trên cảnh thật và mọi luồng. Thêm Mouse Look, nối menu với H17. | L · 9–14 |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | 10 | Profile lại toàn bộ nội dung trước tối ưu và preset. Giữ xác minh máy thật cho gate phát hành. | XL · 6–12 |
 | [12 · Release & Deployment](../phases/12-release.md) | 11 | Chốt dist, license, smoke, backup. Deployment cần phép riêng. | M · 1–2 |
 
-Ước tính cho các bước 09–12 theo phương án kết hợp chọn lọc là **24–42 phiên** khi phân bổ tay cục bộ hoặc **26–46 phiên** khi tách 09.3A. Một phiên quy ước 2–4 giờ tập trung. Quota tương đối dựa trên số vòng đọc mã, dựng mẫu, so hình, sửa và kiểm chứng, không quy đổi thành số token hoặc tiền. Thời gian chờ duyệt, thiết bị, làm asset ngoài và các phiên bổ sung để xử lý lỗi hay xét gate cha tính riêng. Đánh giá lại sau VA-00. Không gộp quyền thực hiện các bước để khớp ước tính.
+Ước tính quy mô 09–12 theo danh mục hiện tại là **36–60 phiên**. Từ 09.8A đến hết 12 còn **24–40 phiên** theo kế hoạch, gồm 7–10 cho A/B/C, 1–2 cho review 09.9, 9–14 cho 10, 6–12 cho 11 và 1–2 cho 12. Một phiên quy ước 2–4 giờ tập trung. Quota tương đối dựa trên số vòng đọc mã, dựng mẫu, so hình, sửa và kiểm chứng, không quy đổi thành số token hoặc tiền. Thời gian chờ duyệt, thiết bị, làm asset ngoài và các phiên bổ sung để xử lý lỗi hay xét gate cha tính riêng. Ước tính lại sau mẫu mặt bằng A và trước mỗi bước. Không gộp quyền thực hiện các bước để khớp ước tính.
+
+## Lakeside Cozy Cabin · [D118](DECISIONS.md#d118)
+
+[09.8 đã merge](https://github.com/longnv99/slow-life-farm/pull/8) tại `ec82cf8`, mỹ thuật đã duyệt, VA-08 PARTIAL. [D117](DECISIONS.md#d117) chuyển kiểm phần cứng tới [11](../phases/11-qa.md#va08). Bước kế tiếp theo dependency là 09.8A, chưa được giao triển khai. Giữ base tích lũy 09 `aca5bf1`.
+
+**Khả thi có điều kiện.** [Khảo sát source](TECHNICAL.md#cabin) cho thấy có thể dùng lại vỏ nhà, Panel, H06, rig tay và save v6. Ba bước trong gói dự kiến 6–12, 4–8 và 2–4 giờ. Dự toán dưới đây tính cả kiểm tương tác và tích hợp. A/B/C tổng **18–32 giờ**, thêm 10.1A **4–8 giờ**. Riêng 10.2 **5–9 giờ** đã tính phần nối menu. 09.9 dự kiến 2–8 giờ gồm rà soát cabin. Chưa tính sửa lỗi ngoài phạm vi.
+
+Giữ bốn file phase mới, chia việc trong từng file. Chỉ đề xuất tách thêm sau khi có bằng chứng và chủ dự án đồng ý. Nếu khối thử không chứa được lối ra thứ hai, cửa nhìn hồ và 12 snap, tách phần mặt bằng/collision của A trước khi dựng chi tiết. Nếu logic mở phiên và khôi phục không thể kiểm độc lập với clip, tách C thành điều phối dữ liệu trước, trình diễn sau. Nếu cần đổi schema, vỏ nhà hoặc mua model, dừng để đánh giá lại phạm vi. Không thêm dependency runtime vào dự toán.
 
 ## Danh mục bước độc lập
 
 Cột “Sau” là dependency mặc định. Phải kiểm build, [PROGRESS](PROGRESS.md), quyền được giao và ngoại lệ Development Acceptance đã ghi trước khi thực hiện. Sau 09.9, 10.5 và 11.5 phải xét gate cha riêng. Chỉ một quyết định có giới hạn mới cho phép bắt đầu việc độc lập khi gate trước PARTIAL. Không thay điều kiện Release Acceptance.
 
-Đánh giá tay tại 09.0, chốt sau 09.3. Nếu thay model hoặc rig chung, thực hiện 09.3A riêng. Nếu đủ bằng chỉnh cục bộ, ghi quyết định phân bổ theo [09.3A](../phases/09.3A-hands.md) trước 09.4, không cần phiên riêng. Đối chiếu đủ VA-03A tại 09.9 ở cả hai đường. Cột cuối ghi số phiên và quota tương đối.
+D103 đã chọn thực hiện [09.3A](../phases/09.3A-hands.md) riêng. Đối chiếu đủ VA-03A tại 09.9, gồm cả tay chạm chăn của C. Cột cuối ghi số phiên và quota tương đối.
 
 | Phiên | Tên | Sau | AC | Kết quả cần có | Phiên dự kiến · quota |
 |---|---|---|---|---|---|
@@ -50,16 +58,20 @@ Cột “Sau” là dependency mặc định. Phải kiểm build, [PROGRESS](PR
 | [09.1](../phases/09.1-terrain.md) | Terrain & Landscape | 09.0A | VA-01 | Làm địa hình đọc được khi đi bộ và cúi sát đất. | 1 · Vừa |
 | [09.2](../phases/09.2-vegetation.md) | Vegetation & Nature | 09.1 | VA-02 | Tạo rừng thông và thảm cây có biến thiên, phản ứng tại chỗ. | 1–2 · Cao |
 | [09.3](../phases/09.3-architecture.md) | Architecture & Interior | 09.2 | VA-03 | Công trình có tỷ lệ, chất liệu và chi tiết sử dụng đáng tin. | 1–2 · Cao |
-| [09.3A](../phases/09.3A-hands.md) | First-person Hands, Tools & Animation | 09.3 | VA-03A | D103 chọn thay chung. [VA-03A PARTIAL](evidence/09.3A/README.md), D105 duyệt hình. | Gộp hoặc 2–4 · Cao |
+| [09.3A](../phases/09.3A-hands.md) | First-person Hands, Tools & Animation | 09.3 | VA-03A | D103 chọn thay chung. [VA-03A PARTIAL](evidence/09.3A/README.md), D105 duyệt hình. | 2–4 · Cao |
 | [09.4](../phases/09.4-water.md) | Water & Fishing Visuals | 09.3A hoặc 09.3 + quyết định phân bổ | VA-04 | Đọc được phao trên nước có chiều sâu ở mọi thời điểm. | 1–2 · Cao |
 | [09.5](../phases/09.5-crops.md) | Farming Visuals & Effects | 09.4 | VA-05 | Nhìn ra giống, giai đoạn và nhu cầu nước trước khi mở bảng. | 1 · Vừa |
 | [09.6](../phases/09.6-animals.md) | Animal Models & Animation | 09.5 · [D111](PROGRESS.md#d111) | [VA-06 PARTIAL](evidence/09.6/TESTS.md) | Từng loài có tỷ lệ tự nhiên và chuyển trọng lượng đúng. | 1–2 · Cao |
 | [09.7](../phases/09.7-lighting.md) | Lighting & Atmosphere | 09.6 | VA-07 | Giữ khả năng định hướng từ sớm đến đêm, cả hai phía cửa. | 1 · Cao |
 | [09.8](../phases/09.8-effects.md) | Environmental VFX & Post-processing | 09.7 | VA-08 | Cảnh phản hồi thời tiết mà vẫn giữ rõ thao tác. | 1 · Vừa |
-| [09.9](../phases/09.9-review.md) | Visual Consistency & Quality Review | 09.8 | VA-09 | Chốt chất lượng tổng thể và ghi lại mọi điểm chưa đạt. | 1–2 · Cao |
+| [09.8A](../phases/09.8A-interior.md) | Interior Overhaul | 09.8 | VA-08A | Phòng chính, góc ngủ, neo dùng chung và lối ra an toàn. | 3–4 · 8–14 giờ · Cao |
+| [09.8B](../phases/09.8B-exterior.md) | Exterior Overhaul | 09.8A | VA-08B | Mặt hồ, hiên, kính, mái và lò khớp từ hai phía. | 2–3 · 5–9 giờ · Cao |
+| [09.8C](../phases/09.8C-wake.md) | Wake-up & Rest Experience | 09.8B | VA-08C | H17 một lần mỗi phiên, H06 và P07 riêng, giữ save và hai clock. | 2–3 · 5–9 giờ · Cao |
+| [09.9](../phases/09.9-review.md) | Visual Consistency & Quality Review | 09.8C | VA-09 | Rà soát cả nhà và mở phiên trên build ghép. | 1–2 · Cao |
 | [10.0](../phases/10.0-audit.md) | UI/UX Audit | 09 | UI-00 | Tìm điểm lạc hướng và thao tác dư trước thiết kế lại. | 1 · Thấp |
 | [10.1](../phases/10.1-design.md) | Cozy Design System | 10.0 | UI-01 | Đồng bộ chữ, màu, icon, khoảng cách và trạng thái. | 1 · Vừa |
-| [10.2](../phases/10.2-shell.md) | Main Menu, HUD & Settings | 10.1 | UI-02 | Cho phép vào, nghỉ và tiếp tục an toàn với ít lớp che cảnh. | 1–2 · Vừa |
+| [10.1A](../phases/10.1A-mouse-look.md) | Mouse Look | 10.1 | UI-01A | Pointer Lock, Escape, Kéo và touch. | 2–3 · 4–8 giờ · Cao |
+| [10.2](../phases/10.2-shell.md) | Main Menu, HUD & Settings | 10.1A + 09.8C | UI-02 | Chơi mới và Tiếp tục qua H17, bảo vệ pending, HUD, settings. | 2–3 · 5–9 giờ · Cao |
 | [10.3](../phases/10.3-gameplay.md) | Gameplay UI | 10.2 | UI-03 | Hoàn tất hoạt động và xem kết quả mà không phải đoán giao dịch. | 1–2 · Cao |
 | [10.4](../phases/10.4-mobile.md) | Mobile Controls & Responsive Design | 10.3 | UI-04 | Dùng được bằng hai tay và các kiểu cầm khác nhau. | 1–2 · Cao |
 | [10.5](../phases/10.5-accessibility.md) | Accessibility & Interaction Polish | 10.4 | UI-05 | Kiểm tra khả năng tiếp cận và giảm thao tác dư trên toàn luồng. | 1–2 · Vừa |

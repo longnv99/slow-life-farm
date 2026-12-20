@@ -97,6 +97,27 @@ npm run test:report -- --session camera01
 - `test:report` đọc `test-results/lifecycle-<mã>.jsonl`. Báo tổng ms các lệnh thực thi, lần thử T2/T3, đợt đo mới và số mẫu, ca browser chạy/dùng lại, unit qua mới và **file** unit dùng lại, bước công cụ dùng lại. Một mẫu E2E ghép vào phép đo chỉ tính thời gian một lần. Thiếu báo cáo con có thể thiếu số ca, xem log gốc. Plan/list, lệnh thủ công và tiến trình bị hủy trước khi ghi nhật ký cần ghi riêng. Tách số đo thật khỏi dự báo. Trước lượt rộng tiếp theo, xem `previousRegression`, ghi số đã chạy, nguyên nhân mất hiệu lực, phần thu hẹp được và lý do kiểm cục bộ chưa đủ qua `--reason`.
 - Mục tiêu giảm 30–50% tổng thời gian kiểm thử ở nhiệm vụ nhiều vòng sửa có log tương đương. So cùng AC, thiết bị, worker, điều kiện và phạm vi, cộng cả thời gian debug. Không dùng tỷ lệ này để cắt gate hoặc tuyên bố hiệu quả khi thiếu dữ liệu.
 
+<a id="cabin"></a>
+
+## D118 · Kế hoạch kiểm khi triển khai, không chạy ở PR tài liệu
+
+Giữ nguyên D108 và quy trình A–E. Chọn lại theo diff, các mức dưới là dự kiến. Giữ sàn T2, kể cả unit session/save/farm/loop/fishing, loading, SAVE-01 và FISH-05. Bổ sung selector, kiểm collection và ghi ca tay nếu harness không tái hiện được. Không nhân browser × preset. Không đổi kỳ vọng cũ chỉ để qua.
+
+| Bước | Rủi ro và kiểm trọng tâm | T/P dự kiến |
+|---|---|---|
+| A · VA-08A | Unit khoảng mở, LOS, socket, snap và exit. [fixtures](../tests/browser/fixtures.spec.ts), [cooking](../tests/browser/cooking.spec.ts), [decor](../tests/browser/decor.spec.ts) trên save cũ và Creative. | T2 Extended, P2 cabin |
+| B · VA-08B | H01–08, P07, [surroundings](../tests/browser/surroundings.spec.ts), môi trường, âm, mép mái hai chiều và đối chiếu A. | T2 Extended, P2 porch |
+| C · VA-08C | Đồng hồ giả, state theo từng pha, so snapshot trước tick đầu khi đủ/bỏ qua/tắt. Cùng save và seed, có/không pending, hết chỗ, lỗi ghi, reload giữa quyết định, mất focus và mất context. Giữ H06/P07 riêng. | T2 Extended, P2 cabin và trace đầu phiên |
+| 10.1A · UI-01A | [controls](../tests/browser/controls.spec.ts), [camera](../tests/browser/camera.spec.ts), movement, target, giữ tưới, cần, UI và đa ngón. Kiểm trình duyệt thực nhận rồi nhả khóa và trường hợp không hỗ trợ. | T2 Standard/Extended, P1 porch hoặc P2 theo rủi ro camera |
+| 10.2 · UI-02 | Chơi mới xác nhận/hủy, Tiếp tục, backup, import, thẻ khác, pending, menu, U04 và P13. Kiểm cả đường bàn phím và touch. | T2 Extended, P1 inventory và trace mở phiên, xét P2 nếu đổi loop |
+
+### Giả định xuất phát cần tách khi sửa game
+
+- [loading.spec.ts](../tests/browser/loading.spec.ts) trì hoãn chunk Lake và IndexedDB, kiểm main frame và phím Shift đầu lúc footer xuất hiện. Giữ các assertion đó cho HUD chơi. Bổ sung mốc riêng cho loading → phục hồi/kết quả → H17 → điều khiển. Trong H17 chỉ nhận lệnh hợp lệ, không dùng chờ cố định 5 giây.
+- [support.open/waitForWorld](../tests/browser/support.ts) đang đợi footer và WebGL. Tách helper đợi world, đợi panel pending và đợi điều khiển. Kiểm luồng mặc định từ giường **trước** khi cố định fixture khác. Chỉ tuyến cần hiên mới dùng P07 và xác minh pose (0,0) nhìn −Z. Không tự reset hoặc skip toàn suite.
+- Rà [scene](../tests/browser/scene.spec.ts), [target](../tests/browser/target.spec.ts), fixtures, movement, surroundings, các lệnh `walk/aim` tuyệt đối, [inventory](../tests/browser/inventory.spec.ts), [fishing](../tests/browser/fishing.spec.ts) và đo tuyến. Hiệu chỉnh đích theo sơ đồ mới, giữ kiểm LOS, pending, timeout gốc và hành trình thật. Tách ca drag cũ khỏi Mouse Look. Kiểm click xin khóa không gửi lệnh gameplay.
+- 09.9 xét lại từng AC trên diff tích lũy. [D117](../phases/11-qa.md#va08) giữ nguyên hai hàng đợi và FAIL của đúng source. Không dùng sửa fixture mới để đổi kết quả lịch sử. PR chỉ tài liệu và PNG tham chiếu dùng T0/P0, kiểm thêm link, anchor, dependency, ID và phạm vi.
+
 ## Mỗi phiên
 
 1. Ghi HEAD, trạng thái Git, base, task, module, AC và ID liên quan. Đọc [tiến độ](PROGRESS.md) và [roadmap](ROADMAP.md). Trước sửa xem plan, dùng lại PASS hợp lệ, chỉ tái hiện lỗi hoặc đo baseline cần so sánh.

@@ -1,6 +1,16 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### D118 · Kế hoạch sau merge 09.8
+
+**Hiện trạng** — [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) đã vào main `ec82cf8`. [D117](docs/DECISIONS.md#d117) duyệt hình 09.8, giữ VA-08 PARTIAL và [kiểm phần cứng tại 11](phases/11-qa.md#va08). Giữ 17 FAIL D115, hai queue 100 và 106 ID riêng và toàn bộ nghĩa vụ trước. Hướng dẫn dừng của từng build bên dưới là lịch sử.
+
+**Đã duyệt** — [D118](docs/DECISIONS.md#d118) ghi nhận [hai concept](docs/art-references/lakeside-cozy-cabin/README.md), góc ngủ và ý tưởng thức giấc. Chưa duyệt bản dựng. Phiên này chỉ lập kế hoạch và kiểm tài liệu [T0/P0](docs/PROGRESS.md#d118). Không đổi game, test, dependency hoặc runtime.
+
+**Thứ tự mới** — [09.8A](phases/09.8A-interior.md) → [09.8B](phases/09.8B-exterior.md) → [09.8C](phases/09.8C-wake.md) → [09.9](phases/09.9-review.md) → gate 09. Giữ base `aca5bf1`. Sau 10.1, [10.1A](phases/10.1A-mouse-look.md) xử lý Pointer Lock rồi [10.2](phases/10.2-shell.md) nối Chơi mới/Tiếp tục. [Ước lượng](docs/ROADMAP.md) và [điểm cần kiểm](docs/KNOWN_ISSUES.md).
+
+**Bàn giao phiên tới** — Dừng trước 09.8A, chờ giao riêng theo D85. Khi được giao, xác nhận base mới, đọc [khảo sát source](docs/TECHNICAL.md#cabin) và [giả định test](docs/TEST_STRATEGY.md#cabin). Chốt lỗ cửa, kính, trục khói, kệ, giường và hai lối thoát ngay ở mẫu đầu. Giữ D91/D108, xin duyệt bản dựng riêng, không tự đóng gate.
+
 ### 09.8 · D117 · Đã duyệt mỹ thuật và cho phép merge
 
 Chủ dự án duyệt [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) tại `c0ffdac`. [D117](docs/DECISIONS.md#d117) thay điểm dừng của D116. [Phase 11](phases/11-qa.md#va08) tiếp nhận kiểm thử phần cứng 09.8, gồm cả hai hàng đợi và các ca kiểm tay. VA-08 vẫn PARTIAL, chưa nghiệm thu phát hành. Các mục bên dưới ghi lại trạng thái tại thời điểm từng lần kiểm.
@@ -230,7 +240,7 @@ Phiên bản theo [package.json](package.json) và [lockfile](package-lock.json)
 
 **Hai miền thời gian.** FarmClock chỉ tiến khi phiên chơi active. Hệ số 1×/2×/4× tác động tăng trưởng, nhu cầu và sản lượng, giữ nguyên nhịp câu. Pause, nền, thời gian đóng trang và đổi giờ máy không được bù tiến trình. [EnvironmentClock](src/core/environment.ts) chỉ cấp mẫu cho tick hiện tại. Mất mạng nhưng đang chơi vẫn tính giây active. Không dùng giờ trời tính tăng trưởng. Giữ mốc chốt khi phao chạm nước và Bite, world v6 và hàng ghi hiện có.
 
-**Dữ liệu bền vững.** World v6 trong IndexedDB v1 có `current`, `previous` và `beforeReplace`, đọc dữ liệu Farm Retreat v1–5 hợp lệ. Revision được kiểm khi ghi, kết hợp Web Locks nếu hỗ trợ. Các thay đổi quan trọng yêu cầu ghi sớm, các lần ghi nối tiếp dùng snapshot. Khôi phục, nhập JSON tối đa 512 KiB và tạo mới có kiểm tra, xác nhận thay thế. LocalStorage settings v1 chứa sensitivity, assist, steady, fov và dynamicFov, tương thích bản cũ. Reload khôi phục tiến trình và phần thưởng cá đang chờ. Người chơi trở về hiên.
+**Dữ liệu bền vững.** World v6 trong IndexedDB v1 có `current`, `previous` và `beforeReplace`, đọc dữ liệu Farm Retreat v1–5 hợp lệ. Revision được kiểm khi ghi, kết hợp Web Locks nếu hỗ trợ. Các thay đổi quan trọng yêu cầu ghi sớm, các lần ghi nối tiếp dùng snapshot. Khôi phục, nhập JSON tối đa 512 KiB và tạo mới có kiểm tra, xác nhận thay thế. LocalStorage settings v1 chứa sensitivity, assist, steady, fov và dynamicFov, tương thích bản cũ. Reload khôi phục tiến trình và phần thưởng cá đang chờ. Tại `ec82cf8` người chơi trở về hiên. Sau 09.8C, xử lý cá chờ trước H17, P07 vẫn về hiên.
 
 ## 3. Bản đồ thư mục và trách nhiệm
 
@@ -267,7 +277,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 
 | Hệ thống | Chơi được ở mốc hiện tại | Giới hạn nghiệm thu |
 |---|---|---|
-| Thế giới | Bản đồ 150 × 150 m, xuất phát ở hiên, đường ra hồ và bến, vườn, chuồng, kho, quầy, đồng cỏ. Đi, chạy bằng Shift, nhảy, kéo nhìn, nhấp hoặc E và điều khiển touch. Hotbar 6 slot. | Tuyến di chuyển đã có test. Chuyển động, chạm vật và nội thất còn các bước 06A–07. |
+| Thế giới | Bản đồ 150 × 150 m, xuất phát ở hiên trước 09.8C, đường ra hồ và bến, vườn, chuồng, kho, quầy, đồng cỏ. Đi, chạy bằng Shift, nhảy, kéo nhìn, nhấp hoặc E và điều khiển touch. Hotbar 6 slot. | Tuyến di chuyển đã có test. Chuyển động, chạm vật và nội thất còn các bước 06A–07. |
 | [Vườn](docs/FARMING.md) | Mở 24 → 36 → 48 ô ngoài, 100 xu mỗi 12 ô. Nhà kính 12 ô mua riêng 200 xu, khô chậm, cách mưa và có van. Xà lách, cà rốt, cà chua, dâu tây, bắp cải, hướng dương, khoai tây, bí đỏ. Cà chua và dâu có 3 lứa. | Có cuốc, bón, gieo, tưới và hái giữ qua ô, nhổ có xác nhận. Tưới +40, tối đa 100, cooldown 1 giây mỗi ô. Mốc hình cây 25/55/100%. Khô làm chậm, túi đầy giữ cây. 08 đã nối thời tiết, còn xác minh quyền Local và thiết bị. |
 | [Chăn nuôi](docs/ANIMALS.md) | Khởi đầu 3 gà. Tối đa 5 gà, 3 vịt, 3 dê, 2 cừu, 3 bò. Máng ăn, nước, nghỉ, vuốt, dọn, gắn bó và thu. Lấy trứng tại ổ, giữ 2 giây lấy sữa, 3 giây xén len. | Tích tối đa 2 lượt, kiểm ID sản phẩm đã thu. Thiếu ăn hoặc nước làm chậm sản xuất. Giữ hồi quy reload K11-01 đã qua sau tối ưu. AN-05 stress 16 con còn chờ 11.5. |
 | [Câu cá](docs/FISHING.md) | Rô phi, chép, trắm cỏ, hồi vân. Tích lực 1,5 giây, tầm 3–25 m, chờ, cắn, kéo, giữ/thả, kỷ lục. Cửa sổ giật 4 giây, Assist 7 giây. Quá căng >80% liên tục 2 giây hoặc quá chùng <20% trong 3 giây sẽ mất cá, Assist nhân đôi thời hạn. | Có hồi quy FSM và pending. Chốt loài/thời gian chờ khi phao chạm nước, thông số kéo khi bite. Không khôi phục giữa lúc quăng/kéo. Chưa kiểm với nguồn môi trường live. |
@@ -338,11 +348,11 @@ Nợ kiến trúc tập trung tại `Lake` đang điều phối simulation, khó
 | Trước v1.1 | Thay đổi trong v1.1 |
 |---|---|
 | 13 phase 00–12, từ 06 sang 07 | 15 phase cấp chính. Chèn 06A và 06B, giữ mục tiêu nhà, môi trường và release. |
-| 09 Art polish, 10 UX, 11 Optimization & QA là ba phase tổng | Ban đầu tách 10, 6, 6 bước. D86 nâng lên 12, 6, 6, gồm 09.3A có điều kiện. Mỗi bước có file, dependency, AC, cách kiểm, phạm vi loại trừ và prompt. Phase cha còn gate tích hợp. |
+| 09 Art polish, 10 UX, 11 Optimization & QA là ba phase tổng | Ban đầu tách 10, 6, 6 bước. D86 nâng lên 12, 6, 6, gồm 09.3A có điều kiện. D118 đưa số bước trong danh mục lên 15, 7, 6. Mỗi bước có file, dependency, AC, cách kiểm, phạm vi loại trừ và prompt. Phase cha còn gate tích hợp. |
 | Luật theo domain và gate tổng | Bổ sung kiểm toán 15 nhóm, [ma trận tương tác](docs/INTERACTION_MATRIX.md), chuẩn tay, camera, vật liệu, hình, UI, profiling và QA. |
 | Đã có yêu cầu ảnh, license và hiệu năng | Quy định sáu góc so sánh, duyệt ảnh thật, đo trước/sau từ 06A, frame pacing, stress, chơi thử và điều kiện dừng. |
 
-Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có nền và thiếu một phần, 30 “Mới” chưa có hành vi đó. Một dòng có thể áp dụng nhiều đối tượng. Cột phản hồi đích là yêu cầu cho tương lai. Không dùng tổng số ID làm số tính năng hoàn thành.
+Ma trận có **118 ID** sau khi thêm H17 và P13. 45 “Có” cần hồi quy, 41 “Nâng” đã có nền và thiếu một phần, 32 “Mới” chưa có hành vi đó ở mốc phân loại. Một dòng có thể áp dụng nhiều đối tượng. Cột phản hồi đích là yêu cầu cho tương lai. Không dùng tổng số ID làm số tính năng hoàn thành.
 
 ## 10. Roadmap v1.1 và dependency
 
@@ -356,16 +366,16 @@ Ma trận có **116 ID**. 45 “Có” cần hồi quy, 41 “Nâng” đã có 
 | [06B · World Interaction & Physical Simulation](phases/06b-interaction.md) | 06A, ngoại lệ PB-01–04, PB-05A, PB-05B và PB-06 theo D67 và D69 | Chọn đúng đích, tác động một lần, phản hồi khớp vật | PB-01–04, PB-05A, PB-05B, PB-06, WORLD-01–04, FARM-01–07, AN-01–04 và AN-06, FISH-01–05, SAVE-01–05 |
 | [07 · Homestead & Daily Life](phases/07-homestead.md) | D79 trên 06A/06B PARTIAL | Nội thất dùng được, bếp, trang trí, sổ | LIFE-03–06, lối đi, SAVE-01–05, FISH-01–05 |
 | [08 · Weather, Time & Audio](phases/08-environment.md) | 07 PARTIAL, D84 đã mở tới tích hợp 08 | Một nguồn môi trường cho hình, âm và gameplay | ENV-01–07, UX-05, hồi quy chung |
-| [09 · Visual Overhaul & Immersion](phases/09-visuals.md) | 08 PARTIAL, D87 riêng 09.0 và D88 riêng 09.0A | Hình nhất quán từ cảnh xa đến tay người chơi | VA-00–09, VA-00A, VA-03A, UX-04 và UX-07, đủ quyền, hết placeholder, hồi quy qua |
-| [10 · UI/UX Overhaul](phases/10-ux.md) | 09 | Luồng dễ đọc, thao tác được trên hai loại input | UI-00–05, UX-01–03 và UX-06, SAVE-01–05 |
+| [09 · Visual Overhaul & Immersion](phases/09-visuals.md) | 08 PARTIAL, D87 riêng 09.0 và D88 riêng 09.0A | Hình nhất quán từ cảnh xa đến tay người chơi | VA-00–09, VA-00A, VA-03A, VA-08A, VA-08B, VA-08C, UX-04 và UX-07, đủ quyền, hết placeholder, hồi quy qua |
+| [10 · UI/UX Overhaul](phases/10-ux.md) | 09 | Luồng dễ đọc, thao tác được trên hai loại input | UI-00–05, UI-01A, UX-01–03 và UX-06, SAVE-01–05 |
 | [11 · Performance Optimization & QA](phases/11-qa.md) | 10 | Đo, tối ưu và thử ứng viên phát hành | PF-00–05, AN-05, QA-01–05 và mọi AC lõi |
 | [12 · Release & Deployment](phases/12-release.md) | 11 | Đóng gói, preview, hướng dẫn và phát hành khi có quyền | REL-01–04, không còn blocker nghiêm trọng |
 
-[Roadmap](docs/ROADMAP.md) ghi ước tính từng bước và quota tương đối. 09–12 khoảng 24–42 phiên nếu chỉnh tay cục bộ hoặc 26–46 phiên nếu tách 09.3A. Xét lại sau VA-00. Thời gian chờ duyệt, thiết bị, công việc ngoài và phiên bổ sung tính riêng.
+[Roadmap](docs/ROADMAP.md) ghi ước tính từng bước và quota tương đối. Quy mô danh mục 09–12 khoảng 36–60 phiên, từ 09.8A còn 24–40 phiên. Xét lại sau mẫu mặt bằng A. Thời gian chờ duyệt, thiết bị, công việc ngoài và phiên bổ sung tính riêng.
 
 ## 11. Phạm vi và Acceptance Criteria của các bước kế tiếp
 
-Đối chiếu [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã VA, UI, PF ánh xạ tới 24 bước. Giữ nguyên AC cũ. Dù tách hay gộp 09.3A, tổng hợp đủ VA-03A tại 09.9.
+Đối chiếu [ACCEPTANCE](docs/ACCEPTANCE.md) và từng file phase. Các mã VA, UI, PF ánh xạ tới 28 bước trong danh mục 09–11. Giữ nguyên AC cũ. Dù tách hay gộp 09.3A, tổng hợp đủ VA-03A tại 09.9.
 
 ### 06A · Chuyển động, camera và tay
 
@@ -427,7 +437,10 @@ PB-01–04, PB-05A, PB-05B và PB-06 đã triển khai. D69 mở riêng tới PB
 | [09.6 · Animal Models & Animation](phases/09.6-animals.md) | 09.5 | Gà, vịt, dê, cừu, bò. Chất liệu da/lông, rig xương, blend và cue chăm. | **VA-06** · Năm loài qua checklist ANIMATION ở gần/xa, thu đúng mốc, 16 con không thay chu kỳ, V3 được so. |
 | [09.7 · Lighting & Atmosphere](phases/09.7-lighting.md) | 09.6 | Trời động, ánh môi trường, đèn, bóng mềm, bóng tiếp xúc, AO và sương. | **VA-07** · Không nhảy sáng hoặc đè override. Đọc được biển và thao tác ở 4 buổi, bóng không rời chân. |
 | [09.8 · Environmental VFX & Post-processing](phases/09.8-effects.md) | 09.7 | Mưa, giọt, nền ướt, bụi, lá rụng, côn trùng/đom đóm khi hợp cảnh, AA và màu. | **VA-08** · V5/V6 không có giọt trong nhà. W06/W07 phân biệt mái che và bề mặt ướt. Chuyển màu một lần, thu hồi hiệu ứng sau mưa. |
-| [09.9 · Visual Consistency & Quality Review](phases/09.9-review.md) | 09.8 | Sáu góc, đường đi, giờ, thời tiết, cận/xa, toàn bộ manifest. | **VA-09** · Đủ V1–V6, người dùng duyệt UX-04, đủ quyền UX-07, hết lỗi hình nghiêm trọng, hồi quy qua. |
+| [09.8A · Interior Overhaul](phases/09.8A-interior.md) | 09.8 | Phòng chính, góc ngủ và neo cho B/C. | **VA-08A** · Lối ra, LOS, H01–16 và snap cũ hoạt động. |
+| [09.8B · Exterior Overhaul](phases/09.8B-exterior.md) | 09.8A | Mặt nhà, cửa kính, mái, hiên và đường về. | **VA-08B** · Hai hướng khớp, mưa, lò và P07 đúng. |
+| [09.8C · Wake-up & Rest Experience](phases/09.8C-wake.md) | 09.8B | H17, H06 và P07 độc lập. | **VA-08C** · Một lần, bỏ qua an toàn, giữ pending và hai clock. |
+| [09.9 · Visual Consistency & Quality Review](phases/09.9-review.md) | 09.8C | Nhà, mở phiên, sáu góc, đường đi, giờ, thời tiết, cận/xa, toàn bộ manifest. | **VA-09** · Đủ V1–V6, người dùng duyệt UX-04, đủ quyền UX-07, hết lỗi hình nghiêm trọng, hồi quy qua. |
 
 ### 10 · UI/UX Overhaul
 
@@ -435,7 +448,8 @@ PB-01–04, PB-05A, PB-05B và PB-06 đã triển khai. D69 mở riêng tới PB
 |---|---|---|---|
 | [10.0 · UI/UX Audit](phases/10.0-audit.md) | 09 | Từ mở trang tới rời phiên, gồm lỗi, mobile, pause, pending và nội dung 07/08. | **UI-00** · Mỗi màn có luồng hoàn tất, hủy và lỗi liên quan, bằng chứng trước sửa, chỉ số và nơi xử lý 10.1–10.5. |
 | [10.1 · Cozy Design System](phases/10.1-design.md) | 10.0 | Token và thành phần chung trên các màn đại diện ở 10.0. | **UI-01** · Đủ trạng thái, đo tương phản ≥4,5:1 cho chữ thường và ≥3:1 cho chữ lớn/thành phần, vùng chạm ≥44×44 px, phóng chữ 200% dùng được. |
-| [10.2 · Main Menu, HUD & Settings](phases/10.2-shell.md) | 10.1 | Menu mới/tiếp tục, credits, loading, pause, cài đặt, tutorial, HUD, tooltip và thông báo. | **UI-02** · Tiếp tục giữ world và pending, hủy tạo mới bảo toàn dữ liệu, pause dừng tick. Kiểm credits, ẩn HUD, toàn màn hình và bỏ qua/xem lại hướng dẫn (U01–U05/U08). |
+| [10.1A · Mouse Look](phases/10.1A-mouse-look.md) | 10.1 | P13, Pointer Lock, Escape và Kéo. | **UI-01A** · Không giữ nút, nhả đúng, không ảnh hưởng UI và touch. |
+| [10.2 · Main Menu, HUD & Settings](phases/10.2-shell.md) | 10.1A + 09.8C | Chơi mới/Tiếp tục qua H17, credits, loading, pause, cài đặt, tutorial, HUD, tooltip và thông báo. | **UI-02** · Tiếp tục giữ world và pending, hủy tạo mới bảo toàn dữ liệu, pause dừng tick. Kiểm credits, ẩn HUD, toàn màn hình và bỏ qua/xem lại hướng dẫn (U01–U05/U08). |
 | [10.3 · Gameplay UI](phases/10.3-gameplay.md) | 10.2 | Túi, kho, quầy, trồng, nuôi, câu, sổ bốn tab, bếp, trang trí, save/load. | **UI-03** · Kiểm các luồng bên trái, cả xác nhận nhổ và sổ đàn. Không mất hàng hoặc thêm bước thừa (I01–I14, F10, A14, C11–C14, H09–H16, S02–S06). |
 | [10.4 · Mobile Controls & Responsive Design](phases/10.4-mobile.md) | 10.3 | Joystick, camera, nút chạy, nhảy, hold, slot, menu, bàn phím ảo, hướng và safe area. | **UI-04** · Ba ngón đi/nhìn/dùng đồng thời, hủy giải phóng độc lập, không kẹt sau xoay, bố trí lưu và reset được trên máy thật. |
 | [10.5 · Accessibility & Interaction Polish](phases/10.5-accessibility.md) | 10.4 | Focus, remap, Assist, giảm chuyển động, mute/cue, micro-interaction, độ đọc và playtest. | **UI-05** · UX-01–03 và UX-06 đạt, luồng thừa bước đã giảm, không mất xác nhận an toàn, SAVE-01–05 qua. |

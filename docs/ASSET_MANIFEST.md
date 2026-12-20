@@ -1,5 +1,14 @@
 # Asset manifest
 
+## Lakeside Cozy Cabin · 20/12/2026 · Chỉ tham chiếu
+
+Chủ dự án cung cấp `Slow_Life_Cabin_09.8A-C.zip`, duyệt hai [concept](art-references/lakeside-cozy-cabin/README.md) theo [D118](DECISIONS.md#d118). Giữ nguyên PNG sRGB 1672 × 941. Chưa xác minh tác giả, giấy phép phân phối trong game hoặc quyền dùng làm texture. Chỉ dùng trong tài liệu, ngoài `src`, `public`, đồ thị import và dist. Không tính vào transfer game hoặc bằng chứng production. Model, vật liệu và âm mới khi triển khai phải khai nguồn và quyền riêng theo UX-07.
+
+| Tệp gốc | Byte | SHA-256 |
+|---|---:|---|
+| [references/interior.png](art-references/lakeside-cozy-cabin/interior.png) | 2975335 | `8ae425ffffb5b546db2bcf09a207540f16f0afb2bf9450f34cd3f8fd9d31e63e` |
+| [references/exterior.png](art-references/lakeside-cozy-cabin/exterior.png) | 3416605 | `239f40e148537616e27d8ee3ac491b932c4379b018d4f1345df38eaf97bd2269` |
+
 ## 09.8 · 20/12/2026 · Hạt và đáp ứng ẩm
 
 Mã nội bộ, không nhập asset hay thư viện mới. [Lá và côn trùng](../src/render/ambient.ts), [vệt mưa](../src/render/traces.ts), giọt kính và gợn hồ tạo trong shader hoặc buffer khi chơi. Tái dùng texture đất, gỗ và giấy phép hiện hành. [WebP và WebM](evidence/09.8/review.html) do dự án kết xuất từ gameplay production, chỉ phục vụ review ngoài dist. [Nguồn và số đếm](evidence/09.8/README.md).

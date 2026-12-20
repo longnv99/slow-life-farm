@@ -29,3 +29,7 @@ Món đã lưu ở trong túi. Thưởng thức ngay hoặc chọn lại món �
 - V5 kiểm từng loài với `inventory + storage = kept − sold`. [World v6 của 07B](TECHNICAL.md) thêm bộ đếm consumed theo loài mặc định 0, kiểm số nguyên an toàn không âm, `sold + consumed ≤ kept ≤ count` và `inventory + storage = kept − sold − consumed`. Ở 07C, nấu dùng đúng loài chọn, tăng consumed cùng giao dịch tạo món, giữ count, kept, kỷ lục và ID. Bán món không tăng sold của cá. Không nhận consumed khi tệp tự khai là v5. [D81](DECISIONS.md) chỉ mở dữ liệu ở 07B.
 - Kiểm thử một cá đã giữ chuyển qua kho về túi, nấu, bán món và reload. Thử lại khi còn một cá khác cùng loài chờ quyết định, không cho nấu qua modal. Kiểm fixture v1–5, v5 có sold, import sai tổng, lỗi ghi và hủy ngay trước hạn. Cập nhật validators theo [TECHNICAL](TECHNICAL.md).
 - Sổ tổng đọc sổ cá và đàn đã có. Các mở khóa cây và món cần mốc rõ theo ID, lưu một lần, không suy ngược giao dịch cũ khi thiếu bằng chứng. [H01–H16](INTERACTION_MATRIX.md) mô tả từng luồng nhà. Hành vi nháp Creative không ghi thay thế save thật.
+
+## Nghỉ và mở phiên
+
+Giữ LIFE-05 và H06 tự nguyện trên cùng `bed` theo [09.8C](../phases/09.8C-wake.md). H17 là trình diễn đầu phiên, không phải giao dịch nghỉ, không thêm món, buff, ngày mới hay thưởng. Ưu tiên khôi phục cá chờ và chờ commit trước H17. Giữ ID và góc xoay đồ trang trí của world v6 khi thay mặt bằng.

@@ -1,14 +1,14 @@
 # Ma trận tương tác · Development Kit 1.1
 
-Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo ID. Bảng đầu ghi trạng thái tại `6cbf4ab`, phase chịu trách nhiệm và đường vào. Bảng sau quy định phản hồi **đích** và cách nghiệm thu, kể cả phần chưa xây. **Có** giữ và hồi quy, **Nâng** đã có nền nhưng thiếu một phần, **Mới** chưa có hành vi đó. Phase là nơi hoàn thành hoặc kiểm lại, không phải tuyên bố PASS. Biến thể chung một ID phải thử riêng từng đối tượng trong tập. Tổng 116 ID gồm 45 Có, 41 Nâng và 30 Mới. Phân loại dựa trên hành vi chính, không khẳng định mọi cue đích đã có.
+Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo ID. Bảng đầu giữ mốc `6cbf4ab` cho 116 ID gốc, bổ sung P13 và H17 theo [D118](DECISIONS.md#d118), ghi phase chịu trách nhiệm và đường vào đích. Bảng sau quy định phản hồi **đích** và cách nghiệm thu, kể cả phần chưa xây. **Có** giữ và hồi quy, **Nâng** đã có nền nhưng thiếu một phần, **Mới** chưa có hành vi đó. Phase là nơi hoàn thành hoặc kiểm lại, không phải tuyên bố PASS. Biến thể chung một ID phải thử riêng từng đối tượng trong tập. Tổng 118 ID gồm 45 Có, 41 Nâng và 32 Mới. Phân loại dựa trên hành vi chính, không khẳng định mọi cue đích đã có.
 
 | Nhóm ID | Nguồn luật và gate liên quan |
 |---|---|
-| P01–P12 | [Người chơi](PLAYER_EXPERIENCE.md), PA-01–04, PB-01–02, WORLD-01–04 |
+| P01–P13 | [Người chơi](PLAYER_EXPERIENCE.md), PA-01–04, PB-01–02, WORLD-01–04, UI-01A |
 | F01–F14 | [Vườn](FARMING.md), FARM-01–07, PB-04 |
 | A01–A14 | [Đàn](ANIMALS.md), AN-01–06, PB-03, PB-05A |
 | C01–C14 | [Cá](FISHING.md), FISH-01–05, PB-05B |
-| I01–I14, H01–H16 | [Đời sống](LIFE_ECONOMY.md), LIFE-01–06, PB-03 |
+| I01–I14, H01–H17 | [Đời sống](LIFE_ECONOMY.md), LIFE-01–06, PB-03, VA-08A, VA-08B, VA-08C, UI-02 |
 | W01–W13 | [Môi trường](TIME_WEATHER.md), ENV-01–07, PB-06, UX-05 |
 | U01–U09, S01–S10 | [Giao diện](UI_DESIGN_SYSTEM.md), [save và QA](ACCEPTANCE.md), UX-01–03/06, SAVE-01–05, QA-01–05 |
 
@@ -22,16 +22,17 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 |---|---|---|---|---|---|---|---|
 | P01 | Nâng | 06A | Người chơi | Đi/dừng/đổi hướng | Active | WASD | Stick |
 | P02 | Nâng | 06A | Người chơi | Chạy | Không khóa | Shift | Nút chạy |
-| P03 | Nâng | 06A | Mắt | Xoay | Không modal | Kéo | Vuốt |
+| P03 | Nâng | 06A → 10.1A | Mắt | Xoay | Được điều khiển | Kéo hoặc rê khi khóa | Vuốt |
 | P04 | Nâng | 06A | Chân | Nhảy/đáp | Có nền | Space | ↑ |
 | P05 | Mới | 06A | Dốc, bậc | Tiến | Nền đỡ | WASD | Stick |
 | P06 | Nâng | 06A | Biên, hồ, dây, đá, cây, tường, cột, chậu, rào | Va | Trong tuyến | Đi | Stick |
 | P07 | Có | 06A | Hiên | Reset | Cho phép | Nút vòng | Nút vòng |
 | P08 | Nâng | 06A | Tay và 6 slot | Đổi | Không pending | 1–6 | Slot |
-| P09 | Nâng | 06B | Vật gần | Nhắm | Có LOS | Kéo | Vuốt |
+| P09 | Nâng | 06B | Vật gần | Nhắm | Có LOS | Kéo hoặc rê khi khóa | Vuốt |
 | P10 | Mới | 06B | Gợi ý tool | Nhắm | Bật hỗ trợ | A | A |
 | P11 | Có | 06B | Biển garden/barn/lake, bàn bench | Đọc | Gần | A | A |
 | P12 | Nâng | 06B | Lệnh giữ | Ngắt | Đang giữ | X/nhả | ×/nhả |
+| P13 | Mới | 10.1A | Con trỏ | Vào/thoát Mouse Look | Gameplay, có API | Chọn khóa/Escape | Giữ vuốt, không khóa |
 
 | ID | Hoạt ảnh | Vật lý | Hình | Âm | Thay đổi | Hủy | Ca biên | AC quan sát được | Chi phí |
 |---|---|---|---|---|---|---|---|---|---|
@@ -41,12 +42,13 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | P04 | Hạ tay | Trọng lực, trần | Nảy tùy chọn | Đáp | Lift | Pause | Mép bến | Một lần đáp, không vượt rào | T B |
 | P05 | Bước lên | Kiểm dốc, đầu | Nâng mắt | Theo mặt | Cao độ | Lùi | Bậc cao | Chỉ lên bậc hợp lệ | Q |
 | P06 | Thu tay | Trượt | Không xuyên | Dừng bước | Pose an toàn | Lùi | Góc hẹp | Đi vòng hai chiều không lọt | Q |
-| P07 | Cắt pose | Về spawn | Góc gốc | — | Reset input | — | Đang giữ | Không tự dùng đồ | T |
+| P07 | Cắt pose | Về hiên, không chạy H17 | Góc gốc | — | Reset input | — | Đang giữ | Không tự dùng đồ | T |
 | P08 | Hạ/nâng | Bám cán | Slot sáng | Cầm | Slot phiên | X | Đổi nhanh | Chỉ một tool hoạt động | K U |
 | P09 | Tay hướng đích | Ray có dung sai | Viền, động từ | — | ID tạm | Nhìn đi | Đích sát | Nhãn trùng nơi nhận lệnh | Q |
 | P10 | Đưa tool | Chưa chạm | Xem trước | Click | Chọn slot | X | Hai lệnh | Không tự nhổ/mua | Q U |
 | P11 | — | Hộp chắn | Ghi chú | — | Tin tạm | Rời | Sau tường | Đúng nội dung, không giao dịch | Q U |
 | P12 | Rút tay | Giải khóa | Dừng thanh | Tắt loop | Hủy intent | Ngay | Mất capture | Không tự tiếp tục | T |
+| P13 | — | Delta tương đối | Tâm hoặc con trỏ | — | Khóa tạm | Esc/UI/blur | Từ chối, fullscreen, thiết bị lai | Không nuốt click hợp lệ, không tự khóa lại, có Kéo | T U |
 
 ## Vườn ngoài và nhà kính
 
@@ -201,7 +203,7 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | H03 | Mới | 07 | Ngăn tủ | Kéo/đẩy | Lối trống | A | A |
 | H04 | Nâng | 07A → 08 | Đèn porch/dock/trail, công tắc | Bật/tắt/Auto, 08 nối trời | Gần | A/chọn | A/chạm |
 | H05 | Nâng | 07 | Ghế north/east, hiên | Ngồi/đứng | Có điểm ra | A | A |
-| H06 | Nâng | 07 | bed | Nằm/dậy | Gần | A | A |
+| H06 | Nâng | 07 → 09.8C | bed | Nằm/dậy chủ động | Gần | A | A |
 | H07 | Nâng | 07 | tea | Pha trà/cà phê | Tại bàn | A, chọn | A, chạm |
 | H08 | Mới | 07 | Lò sưởi | Bật/tắt | Gần | A | A |
 | H09 | Nâng | 07 | kitchen | Chọn một trong 4 món | Tại bếp | A, chọn | A, chạm |
@@ -212,6 +214,7 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | H14 | Mới | 07 | Vật đang cầm | Đặt | Snap còn trống | Xác nhận | Chạm đặt |
 | H15 | Nâng | 07 | Sổ cây/đàn/cá/món | Mở khóa, xem | Đạt mốc | Tự/Tab | Tự/nút sổ |
 | H16 | Mới | 07 | Thử trang trí | Vào/thoát | Chế độ thử | Chọn | Chạm |
+| H17 | Mới | 09.8C → 10.2 | bed | Mở phiên | Đã tải, qua phục hồi và pending | Tự, Space bỏ qua | Tự, chạm bỏ qua |
 
 | ID | Hoạt ảnh | Vật lý | Hình | Âm | Thay đổi | Hủy | Ca biên | AC quan sát được | Chi phí |
 |---|---|---|---|---|---|---|---|---|---|
@@ -231,6 +234,9 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | H14 | Thả | Neo slot | Vị trí mới | Đặt | ID, slot, góc | Hủy | Reload | Một bản duy nhất hoặc giữ vị trí cũ | S |
 | H15 | — | — | Mục mới | Nhẹ | Unlock theo ID | Đóng | Lặp thành tích | Không mở đôi hay ép checklist | S U |
 | H16 | Preview | Snap | Nhãn thử | — | Bản nháp riêng | Thoát | Reload | Không ghi vật thử vào world chính | U |
+| H17 | Mở mắt, đẩy chăn, ngồi, đứng | Neo H06, kiểm lối ra | Giờ hiện hành | Theo mixer | Chỉ trạng thái phiên | Bỏ qua/tắt | Mất focus, lối bị chặn | Một lần, không jump, lọt lệnh, tua giờ hoặc đổi thưởng | K T U |
+
+[VA-08A](../phases/09.8A-interior.md) kiểm H01–H16 gồm cả ghế đệm, bàn trong phòng, khay hoa và 12 snap. [VA-08B](../phases/09.8B-exterior.md) kiểm lại H01–H08, P05–P07 và W05–W08 hai phía ngưỡng cửa. H06 giữ lệnh nghỉ tự chọn, H17 dùng cùng vị trí giường.
 
 ## Bề mặt, môi trường và âm thanh
 
@@ -270,7 +276,7 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 
 | ID | Mốc | Phase | Đối tượng | Kích hoạt | Điều kiện | Desktop | Mobile |
 |---|---|---|---|---|---|---|---|
-| U01 | Mới | 10.2 | Menu chính | Continue, tải | Save hợp lệ | Chọn | Chạm |
+| U01 | Mới | 10.2 | Menu chính | Chơi mới/Tiếp tục | S06 hoặc save hợp lệ | Chọn | Chạm |
 | U02 | Mới | 10.2 | Credits | Xem | Menu | Chọn | Chạm |
 | U03 | Có | 10.2 | HUD | Ẩn/hiện | Đang chơi | H/mắt | Mắt |
 | U04 | Có | 10.2 | Pause | Dừng/tiếp | Không pending | Esc/nút | Nút |
@@ -292,10 +298,10 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 
 | ID | Hoạt ảnh | Vật lý | Hình | Âm | Thay đổi | Hủy | Ca biên | AC quan sát được | Chi phí |
 |---|---|---|---|---|---|---|---|---|---|
-| U01 | Chuyển cảnh | Spawn hiên | Tiến độ | Sau gesture | Mở world | Quay lại | Save lỗi | Đi tới phục hồi, không reset ngầm | U |
+| U01 | Chuyển cảnh | H17 sau pending | Tiến độ | Sau gesture | Mở world | Quay lại | Save lỗi | Đi tới phục hồi, không reset ngầm | U |
 | U02 | Cuộn | — | Nguồn | — | Panel | Back | Màn nhỏ | Đọc hết attribution | U |
 | U03 | Fade | — | Còn nút hiện | — | Hidden | Lặp | Đang câu | Lấy lại HUD được | U |
-| U04 | Mở panel | Dừng tick | Tiếp tục | Suspend | Paused | Tiếp | Giữ lệnh | Không tự cast | T U |
+| U04 | Mở panel | Nhả P13, dừng tick | Tiếp tục | Suspend | Paused | Tiếp | Giữ lệnh | Không tự cast hay lặp H17 | T U |
 | U05 | Resize | — | Khung mới | — | Fullscreen | Thoát | Từ chối | Thông báo, không kẹt | U |
 | U06 | Preview | — | Giá trị | — | Cài đặt máy | Reset | Trùng phím | Khôi phục được, không mất world | U |
 | U07 | Giảm rung | Không đổi lực | Nhãn | Cue thay thế | Cài đặt | Đổi lại | Reload | Hỗ trợ không giảm thưởng | U |
@@ -305,8 +311,8 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | S02 | — | — | Đang lưu/xong | — | Flush | Trước gửi | Thiếu dung lượng | Không báo thành công sai | S |
 | S03 | — | — | Tệp tải | — | Không đổi world | Đóng | Dữ liệu lỗi | Xuất riêng bản hỏng, không lẫn settings | S |
 | S04 | — | — | Preview | — | Replace | Hủy | Quá 512 KiB | Chặn trước ghi | S |
-| S05 | — | Spawn | Mốc khôi phục | — | Revision mới | Hủy | Current hỏng | Không ghi đè bản tốt bằng dữ liệu hỏng | S |
-| S06 | Tải | Hiên | Cảnh báo | — | Farm mới | Hủy | Có save | Giữ settings và checkpoint hợp lệ | S |
+| S05 | — | H17 sau phục hồi nếu mở phiên | Mốc khôi phục | — | Revision mới | Hủy | Current hỏng | Không ghi đè bản tốt bằng dữ liệu hỏng | S |
+| S06 | Tải | H17 sau ghi | Cảnh báo | — | Farm mới | Hủy | Có save | Giữ settings và checkpoint hợp lệ | S |
 | S07 | Dừng | Xóa input | Pause | Suspend | Flush cố gắng | Trở lại | Kill tab | Không cộng offline, chỉ cam kết bản đã ghi | T S |
 | S08 | — | Chặn ghi | Báo khóa | — | Read-only hoặc từ chối revision cũ | Đóng thẻ | Thiếu Web Locks | Không ghi đè world mới | S |
 | S09 | Dừng | Ngắt lệnh | Hướng xử lý | Dừng | Reload | — | Đang giữ | Không tự cấp thưởng khi trở lại | R S |
