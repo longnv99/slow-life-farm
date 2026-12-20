@@ -479,7 +479,7 @@ Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5]
 
 **Release Acceptance** · Chưa đạt. Giữ các gate PARTIAL, mọi issue, kết quả, FAIL, UNVERIFIED, checkpoint và nghĩa vụ máy thật trước đó, kể cả [89 ID của 09.6A](evidence/09.6A/hardware.json). Không chạy lại hay gộp các queue cũ. Xét lại theo đúng nguồn, môi trường và thiết bị trước khi đóng gate.
 
-### D114 · 09.7A — Cinematic Lighting & Atmosphere Polish
+## D114 · 09.7A · Cinematic Lighting & Atmosphere Polish
 
 **Art Approval** · Chủ dự án giữ quyền duyệt cuối 09.7 và 09.7A. Mốc duyệt gần nhất vẫn là 09.6/09.6A tại `68b5b8c`.
 

@@ -1,0 +1,64 @@
+{
+  "diagnostic": true,
+  "events": [
+    {
+      "event": "HUD",
+      "ms": 9922.69999999972
+    },
+    {
+      "event": "ready",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "event": "keydown",
+      "ms": 16041.399999999907,
+      "tick": 0,
+      "status": "ready",
+      "z": 5.757596749512586e-9
+    },
+    {
+      "event": "frame",
+      "ms": 16109,
+      "tick": 5,
+      "status": "ready",
+      "z": -0.05233685718105456
+    },
+    {
+      "event": "frame",
+      "ms": 19758.69999999972,
+      "tick": 10,
+      "status": "ready",
+      "z": -0.19784116622358935
+    },
+    {
+      "event": "frame",
+      "ms": 23367,
+      "tick": 15,
+      "status": "ready",
+      "z": -0.4157803992089253
+    },
+    {
+      "event": "frame",
+      "ms": 26944,
+      "tick": 20,
+      "status": "ready",
+      "z": -0.6226279761327563
+    },
+    {
+      "event": "frame",
+      "ms": 30347.899999999907,
+      "tick": 25,
+      "status": "ready",
+      "z": -0.828685075621304
+    },
+    {
+      "event": "frame",
+      "ms": 33775,
+      "tick": 30,
+      "status": "ready",
+      "z": -0.9968123014783523
+    }
+  ],
+  "errors": [],
+  "outcome": "page.waitForFunction: Timeout 12000ms exceeded."
+}

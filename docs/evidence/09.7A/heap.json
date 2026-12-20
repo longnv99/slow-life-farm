@@ -1,0 +1,512 @@
+{
+  "32a36af": {
+    "lake": "561b12c2c7abc987e8c3970acacea10d49e5994279b221d0fa4d110a6150d8c2",
+    "samples": [
+      {
+        "pageHeap": 39042691,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 22547880,
+              "totalSize": 28848128,
+              "embedderHeapUsedSize": 2167952,
+              "backingStorageSize": 18144771
+            },
+            "gc": {
+              "usedSize": 19511388,
+              "totalSize": 20721664,
+              "embedderHeapUsedSize": 1783216,
+              "backingStorageSize": 18144553
+            },
+            "programs": 30,
+            "memory": {
+              "geometries": 52,
+              "textures": 12
+            },
+            "buffers": 286,
+            "bytes": 3650426,
+            "z": 0,
+            "door": 0
+          },
+          {
+            "label": "return1",
+            "tick": 2112,
+            "raw": {
+              "usedSize": 24048988,
+              "totalSize": 28061696,
+              "embedderHeapUsedSize": 2466280,
+              "backingStorageSize": 18439752
+            },
+            "gc": {
+              "usedSize": 21135964,
+              "totalSize": 22556672,
+              "embedderHeapUsedSize": 1813960,
+              "backingStorageSize": 18438738
+            },
+            "programs": 34,
+            "memory": {
+              "geometries": 70,
+              "textures": 16
+            },
+            "buffers": 379,
+            "bytes": 5048782,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          },
+          {
+            "label": "return2",
+            "tick": 4124,
+            "raw": {
+              "usedSize": 23553576,
+              "totalSize": 27537408,
+              "embedderHeapUsedSize": 2156960,
+              "backingStorageSize": 18438915
+            },
+            "gc": {
+              "usedSize": 21480896,
+              "totalSize": 22556672,
+              "embedderHeapUsedSize": 1718648,
+              "backingStorageSize": 18438738
+            },
+            "programs": 34,
+            "memory": {
+              "geometries": 70,
+              "textures": 16
+            },
+            "buffers": 379,
+            "bytes": 5048782,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          },
+          {
+            "label": "return3",
+            "tick": 6136,
+            "raw": {
+              "usedSize": 22678236,
+              "totalSize": 28061696,
+              "embedderHeapUsedSize": 2121712,
+              "backingStorageSize": 18438915
+            },
+            "gc": {
+              "usedSize": 21672916,
+              "totalSize": 22556672,
+              "embedderHeapUsedSize": 1753864,
+              "backingStorageSize": 18438738
+            },
+            "programs": 34,
+            "memory": {
+              "geometries": 70,
+              "textures": 16
+            },
+            "buffers": 379,
+            "bytes": 5048782,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          }
+        ]
+      },
+      {
+        "pageHeap": 43643950,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 27157708,
+              "totalSize": 58994688,
+              "embedderHeapUsedSize": 2170368,
+              "backingStorageSize": 18144802
+            },
+            "gc": {
+              "usedSize": 19641756,
+              "totalSize": 20721664,
+              "embedderHeapUsedSize": 1767104,
+              "backingStorageSize": 18144553
+            },
+            "programs": 30,
+            "memory": {
+              "geometries": 52,
+              "textures": 12
+            },
+            "buffers": 286,
+            "bytes": 3650426,
+            "z": 0,
+            "door": 0
+          }
+        ]
+      },
+      {
+        "pageHeap": 40509043,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 23957108,
+              "totalSize": 60567552,
+              "embedderHeapUsedSize": 2171448,
+              "backingStorageSize": 18144795
+            },
+            "gc": {
+              "usedSize": 19517696,
+              "totalSize": 20721664,
+              "embedderHeapUsedSize": 1767352,
+              "backingStorageSize": 18144553
+            },
+            "programs": 30,
+            "memory": {
+              "geometries": 52,
+              "textures": 12
+            },
+            "buffers": 286,
+            "bytes": 3650426,
+            "z": 0,
+            "door": 0
+          }
+        ]
+      }
+    ]
+  },
+  "80f0ba0": {
+    "lake": "592f8cb092dd72aa15d1cab512b25ef7320a430bf44afbcf08cedf0513d99b1c",
+    "samples": [
+      {
+        "pageHeap": 39566630,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 23067020,
+              "totalSize": 62140416,
+              "embedderHeapUsedSize": 2160704,
+              "backingStorageSize": 18147838
+            },
+            "gc": {
+              "usedSize": 19586436,
+              "totalSize": 20721664,
+              "embedderHeapUsedSize": 1761792,
+              "backingStorageSize": 18147620
+            },
+            "programs": 32,
+            "memory": {
+              "geometries": 52,
+              "textures": 12
+            },
+            "buffers": 286,
+            "bytes": 3650426,
+            "z": 0,
+            "door": 0
+          },
+          {
+            "label": "return1",
+            "tick": 2112,
+            "raw": {
+              "usedSize": 23564068,
+              "totalSize": 30158848,
+              "embedderHeapUsedSize": 2446664,
+              "backingStorageSize": 18442819
+            },
+            "gc": {
+              "usedSize": 21146952,
+              "totalSize": 22294528,
+              "embedderHeapUsedSize": 1804440,
+              "backingStorageSize": 18441805
+            },
+            "programs": 36,
+            "memory": {
+              "geometries": 70,
+              "textures": 16
+            },
+            "buffers": 379,
+            "bytes": 5048782,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          },
+          {
+            "label": "return2",
+            "tick": 4124,
+            "raw": {
+              "usedSize": 22650616,
+              "totalSize": 25702400,
+              "embedderHeapUsedSize": 2145376,
+              "backingStorageSize": 18441982
+            },
+            "gc": {
+              "usedSize": 21651788,
+              "totalSize": 22556672,
+              "embedderHeapUsedSize": 1739144,
+              "backingStorageSize": 18441805
+            },
+            "programs": 36,
+            "memory": {
+              "geometries": 70,
+              "textures": 16
+            },
+            "buffers": 379,
+            "bytes": 5048782,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          },
+          {
+            "label": "return3",
+            "tick": 6136,
+            "raw": {
+              "usedSize": 23923484,
+              "totalSize": 28061696,
+              "embedderHeapUsedSize": 2081560,
+              "backingStorageSize": 18441982
+            },
+            "gc": {
+              "usedSize": 21719752,
+              "totalSize": 22556672,
+              "embedderHeapUsedSize": 1691896,
+              "backingStorageSize": 18441805
+            },
+            "programs": 36,
+            "memory": {
+              "geometries": 70,
+              "textures": 16
+            },
+            "buffers": 379,
+            "bytes": 5048782,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          }
+        ]
+      },
+      {
+        "pageHeap": 52982304,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 21006360,
+              "totalSize": 31731712,
+              "embedderHeapUsedSize": 1793000,
+              "backingStorageSize": 24415235
+            },
+            "gc": {
+              "usedSize": 19600116,
+              "totalSize": 20197376,
+              "embedderHeapUsedSize": 1754952,
+              "backingStorageSize": 18147618
+            },
+            "programs": 32,
+            "memory": {
+              "geometries": 52,
+              "textures": 12
+            },
+            "buffers": 286,
+            "bytes": 3650426,
+            "z": 0,
+            "door": 0
+          }
+        ]
+      },
+      {
+        "pageHeap": 60789196,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 38063684,
+              "totalSize": 61997056,
+              "embedderHeapUsedSize": 2757384,
+              "backingStorageSize": 24416760
+            },
+            "gc": {
+              "usedSize": 19550656,
+              "totalSize": 20983808,
+              "embedderHeapUsedSize": 1743696,
+              "backingStorageSize": 18147618
+            },
+            "programs": 32,
+            "memory": {
+              "geometries": 52,
+              "textures": 12
+            },
+            "buffers": 286,
+            "bytes": 3650426,
+            "z": 0,
+            "door": 0
+          }
+        ]
+      }
+    ]
+  },
+  "89d5dff": {
+    "lake": "ff1a47d5c52c805856825e3223f9e07302334830f93b68e8fee8e12d5078b168",
+    "samples": [
+      {
+        "pageHeap": 59990678,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 37368204,
+              "totalSize": 63602688,
+              "embedderHeapUsedSize": 2757176,
+              "backingStorageSize": 24342638
+            },
+            "gc": {
+              "usedSize": 19558140,
+              "totalSize": 20721664,
+              "embedderHeapUsedSize": 1743184,
+              "backingStorageSize": 18033270
+            },
+            "programs": 32,
+            "memory": {
+              "geometries": 50,
+              "textures": 12
+            },
+            "buffers": 278,
+            "bytes": 3584026,
+            "z": 0,
+            "door": 0
+          },
+          {
+            "label": "return1",
+            "tick": 2112,
+            "raw": {
+              "usedSize": 23284796,
+              "totalSize": 27799552,
+              "embedderHeapUsedSize": 2435568,
+              "backingStorageSize": 18328469
+            },
+            "gc": {
+              "usedSize": 21115156,
+              "totalSize": 22032384,
+              "embedderHeapUsedSize": 1780472,
+              "backingStorageSize": 18327455
+            },
+            "programs": 36,
+            "memory": {
+              "geometries": 68,
+              "textures": 16
+            },
+            "buffers": 371,
+            "bytes": 4982382,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          },
+          {
+            "label": "return2",
+            "tick": 4124,
+            "raw": {
+              "usedSize": 22723256,
+              "totalSize": 27537408,
+              "embedderHeapUsedSize": 2125760,
+              "backingStorageSize": 18327632
+            },
+            "gc": {
+              "usedSize": 21511344,
+              "totalSize": 22294528,
+              "embedderHeapUsedSize": 1735184,
+              "backingStorageSize": 18327455
+            },
+            "programs": 36,
+            "memory": {
+              "geometries": 68,
+              "textures": 16
+            },
+            "buffers": 371,
+            "bytes": 4982382,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          },
+          {
+            "label": "return3",
+            "tick": 6136,
+            "raw": {
+              "usedSize": 22903064,
+              "totalSize": 28323840,
+              "embedderHeapUsedSize": 2078640,
+              "backingStorageSize": 18327632
+            },
+            "gc": {
+              "usedSize": 21755604,
+              "totalSize": 22818816,
+              "embedderHeapUsedSize": 1771920,
+              "backingStorageSize": 18327455
+            },
+            "programs": 36,
+            "memory": {
+              "geometries": 68,
+              "textures": 16
+            },
+            "buffers": 371,
+            "bytes": 4982382,
+            "z": -9.540979117872439e-17,
+            "door": 0
+          }
+        ]
+      },
+      {
+        "pageHeap": 39149048,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 22865712,
+              "totalSize": 58994688,
+              "embedderHeapUsedSize": 2166520,
+              "backingStorageSize": 18033488
+            },
+            "gc": {
+              "usedSize": 19568012,
+              "totalSize": 20197376,
+              "embedderHeapUsedSize": 1761168,
+              "backingStorageSize": 18033270
+            },
+            "programs": 32,
+            "memory": {
+              "geometries": 50,
+              "textures": 12
+            },
+            "buffers": 278,
+            "bytes": 3584026,
+            "z": 0,
+            "door": 0
+          }
+        ]
+      },
+      {
+        "pageHeap": 66961322,
+        "rows": [
+          {
+            "label": "porch",
+            "tick": 100,
+            "raw": {
+              "usedSize": 21042716,
+              "totalSize": 60305408,
+              "embedderHeapUsedSize": 1860848,
+              "backingStorageSize": 24300791
+            },
+            "gc": {
+              "usedSize": 19554892,
+              "totalSize": 20721664,
+              "embedderHeapUsedSize": 1742352,
+              "backingStorageSize": 18033270
+            },
+            "programs": 32,
+            "memory": {
+              "geometries": 50,
+              "textures": 12
+            },
+            "buffers": 278,
+            "bytes": 3584026,
+            "z": 0,
+            "door": 0
+          }
+        ]
+      }
+    ]
+  }
+}

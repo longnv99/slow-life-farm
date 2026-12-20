@@ -1,0 +1,83 @@
+{
+  "machine": {
+    "host": "cloud",
+    "renderer": "software",
+    "requested": "auto",
+    "browsers": {
+      "chromium": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "version": "156.0.8078.79",
+        "type": "software",
+        "unavailable": false,
+        "hardware": false
+      }
+    },
+    "hardware": false,
+    "reasons": [
+      "CODEX_ENVIRONMENT_ID",
+      "chromium: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "profile": "guarded"
+  },
+  "allocation": {
+    "projects": {
+      "chromium": {
+        "required": 1,
+        "now": 1,
+        "hardware": 1
+      }
+    },
+    "required": 1,
+    "now": 1,
+    "hardware": 1,
+    "groups": {
+      "realtime": {
+        "required": 1,
+        "now": 1,
+        "hardware": 1
+      }
+    },
+    "probes": [],
+    "new": 1,
+    "reusable": 0,
+    "estimateFromD107": {
+      "matched": 1,
+      "serialSeconds": 71
+    },
+    "measurement": "none"
+  },
+  "checks": {
+    "static": "PASS",
+    "build": "PASS"
+  },
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED_ENVIRONMENT": 0,
+    "DEFERRED_HARDWARE": 0,
+    "UNVERIFIED": 0,
+    "CACHED_PASS": 0
+  },
+  "cases": [
+    {
+      "id": "c929bad72bb94527dbef-d492425e7c0e9701932f",
+      "project": "chromium",
+      "file": "surroundings.spec.ts",
+      "titles": [
+        "08C ENV-06 W08 W11 H04 daylight, manual lamp through rain and Auto at night"
+      ],
+      "tags": [],
+      "group": "realtime",
+      "verified": false,
+      "pilot": false,
+      "run": true,
+      "urgent": false,
+      "requireHardware": true,
+      "result": "FAIL",
+      "duration": 70586,
+      "evidence": "/workspace/slow-life-farm/test-results/run-5omu32/chromium-independent-1",
+      "failure": "other-timeout"
+    }
+  ]
+}

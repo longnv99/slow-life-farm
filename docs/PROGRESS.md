@@ -37,11 +37,22 @@
 | [09.6 · Animal Models & Animation](../phases/09.6-animals.md) | PARTIAL | [D111](#d111) · [Năm loài](evidence/09.6/review.html) · [VA-06](evidence/09.6/TESTS.md) |
 | [09.6A · Animal Refinement & Validation](evidence/09.6A/README.md) | PARTIAL | [D112](#d112) · [So ảnh và clip](evidence/09.6A/review.html) · [20 FAIL cũ](evidence/09.6A/INVESTIGATION.md) · [D108](evidence/09.6A/TESTS.md) |
 | [09.7 · Lighting & Atmosphere](../phases/09.7-lighting.md) | PARTIAL | [D113](#d113) · [So ba cặp ảnh](evidence/09.7/review.html) · [VA-07 và ENV-06](evidence/09.7/TESTS.md) |
+| [09.7A · Cinematic Lighting & Atmosphere Polish](../phases/09.7-lighting.md) | PARTIAL | [D114](#d114) · [So ảnh](evidence/09.7A/review.html) · [VA-07, ENV-06](evidence/09.7A/TESTS.md) · [Chi phí và heap](evidence/09.7A/README.md) |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d114"></a>
+
+## 09.7A · D114 · 20/12/2026 · VA-07 PARTIAL
+
+**Implementation** · Trên [PR #7](https://github.com/longnv99/slow-life-farm/pull/7), nhánh phase-09.7-lighting, baseline xác nhận `80f0ba0` → code `89d5dff`. [Mây, trăng, hồ, chân trời và nội thất](evidence/09.7A/review.html). Giữ lối đi và gameplay. Bỏ tia giả. [Chi phí](evidence/09.7A/README.md) giảm 6 draw ở V1/V4, 3 ở V6 khi làm mới. Đổi nhanh sang đêm tăng yêu cầu bóng. Chênh heap thô cũ không lặp sau GC, cần phiên dài.
+
+**Kiểm thử** · [Lệnh, kết quả, thời gian và đối chứng](evidence/09.7A/TESTS.md) D108 một worker `dalat097a`. C đạt 7 VA-07, ENV-06 còn FAIL tại HUD. D `run-OU0Iu9` T2 Extended, P2 porch hoãn, 79 strategy, typecheck, lint và 415 unit qua, tái dùng build. Chromium 8 PASS, 14 FAIL, 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE. [Hàng đợi 09.7A](evidence/09.7A/hardware.json) 98 ID, 20 ưu tiên. Không chạy lại queue cũ.
+
+**Development Acceptance** · [D114](DECISIONS.md) theo D85 chỉ đến cập nhật PR #7. **Art Approval** · Chờ chủ dự án duyệt cả 09.7 và 09.7A, giữ duyệt 09.6 và 09.6A ở `68b5b8c`. **Release Acceptance** · Chưa đạt. Giữ VA-06/07 PARTIAL, các gate, issue, FAIL và nghĩa vụ phần cứng cũ. Dừng chờ duyệt và máy thật. Không mở 09.8.
 
 <a id="d113"></a>
 

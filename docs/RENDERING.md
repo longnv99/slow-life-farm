@@ -1,5 +1,13 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## 09.7A · Trời, đường núi và ánh sáng phản xạ
+
+- [Bầu trời](../src/render/sky.ts) vẽ sau vật đục với depth test, trước vật trong suốt, không ghi depth. Hai mặt phẳng mây theo hướng nhìn nhận drift tích phân từ gió. Lớp cao kéo dài, lớp thấp có nhiễu xoay và mẫu lệch về phía nguồn sáng để tạo viền. Low dùng 7 mẫu noise2 cho mây, Medium thêm một octave, High thêm hai mẫu so với Medium. Biên độ chi tiết phụ thuộc preset khi dựng scene, không đổi shader theo giờ.
+- [Lighting](../src/render/lighting.ts) giữ một hướng chính liên tục cho địa hình, PCF, đĩa sáng và [lấp lánh trên hồ](../src/render/water.ts). Mặt trăng là mô phỏng thị giác, không tính lịch thiên văn. Hai hệ số hiện mặt trời và trăng không chồng nhau. Mưa dày triệt cả hai, mây cục bộ che đĩa và sao, mặt nước dùng gương thật và kìm vệt sáng theo độ sáng còn lại. Gương dùng lại mảng loại trừ và trạng thái visible, ánh sáng dùng lại hai cờ invalidation.
+- [Cảnh xa](../src/render/shore.ts) dùng ba dải liền mép ở bán kính danh nghĩa 120, 146, 188 m, một mesh và một lô thông hai tầng dùng chung atlas hiện có. Độ dày khí quyển theo khoảng cách đến mắt và cao độ trên dải. Chỉ đổi màu cỏ ngoài biên ±75 m. Các lớp cùng được vẽ trong gương Low. Tài nguyên được thu hồi qua disposeScene.
+- [Gỗ](../src/render/batch.ts) nhận ánh hắt của đèn và lửa theo cường độ thực, ánh trời theo độ mở cửa và cửa sổ. Giới hạn theo mặt phẳng tường và cao độ, không theo vị trí người chơi. Giảm tầm đèn treo từ 5,45 xuống 3,98 m và lửa từ 3,35 xuống 1,52 m. Bổ sung AO chân đồ vào kênh G của map nền. Đây là xấp xỉ, chưa có bản đồ bóng cho đèn điểm. Kiểm lại mái, mép cửa và góc khuất trên thiết bị thật.
+- [Đối chứng](evidence/09.7A/README.md) · Giữ resolution gương, bóng, preset và pipeline. Không thêm target, pass toàn màn hình, volumetric, bloom hoặc hiệu ứng 09.8.
+
 ## 09.7 · Ánh sáng theo snapshot và bóng tiếp xúc
 
 - [Lighting](../src/render/lighting.ts) chỉ đọc Atmosphere đã chuyển tiếp ở 08 và brightness của Fixtures. Dùng cùng trục cho đĩa sáng trên [trời](../src/render/sky.ts), hướng chiếu và vệt phản chiếu trên hồ. Tính horizon bằng cách chuyển màu FogExp2 từ linear sang sRGB. Màu ấm phụ thuộc cao độ và phía đông/tây, giảm khi nhiều mây. [Thông](../src/render/pine.ts) điều chỉnh vFogDepth ở vertex theo cao độ, vẫn giữ sương khoảng cách. Không thêm pass thể tích, bloom hay chỉnh phơi sáng toàn màn hình khi qua cửa.
