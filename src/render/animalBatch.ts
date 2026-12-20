@@ -1,6 +1,11 @@
 import {
   type BufferGeometry,
   Bone,
+  DataTexture,
+  RedFormat,
+  RepeatWrapping,
+  LinearFilter,
+  LinearMipmapLinearFilter,
   Matrix4,
   Mesh,
   MeshStandardMaterial,
@@ -13,16 +18,62 @@ import {
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
+// One tile for the flock. Short overlapping strokes soften to neutral
+// grey in the mip chain. Project in bind space so the grain follows each
+// articulated piece and does not crawl as an animal turns.
+function coatGrain() {
+  const size = 128
+  const value = new Float32Array(size * size)
+  let state = 4711
+  const random = () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296
+  for (let i = 0; i < 7200; i++) {
+    const x = Math.floor(random() * size),
+      y = Math.floor(random() * size)
+    const shade = (random() - 0.5) * 132,
+      slope = random() * 0.48 - 0.24
+    for (let j = -4; j <= 4; j++) {
+      const row = y + slope * j
+      const at = Math.floor(row)
+      const v = shade * (1 - Math.abs(j) / 5)
+      const col = (x + j) & 127
+      value[(at & 127) * size + col]! += v * (1 - (row - at))
+      value[((at + 1) & 127) * size + col]! += v * (row - at)
+    }
+  }
+  const pixels = Uint8Array.from(value, (n) => Math.min(255, Math.max(0, 128 + n)))
+  const grain = new DataTexture(pixels, size, size, RedFormat)
+  grain.wrapS = grain.wrapT = RepeatWrapping
+  grain.generateMipmaps = true
+  grain.minFilter = LinearMipmapLinearFilter
+  grain.magFilter = LinearFilter
+  grain.needsUpdate = true
+  return grain
+}
+
 export function animalMaterial() {
-  const material = new MeshStandardMaterial({ vertexColors: true })
-  // Animal paint packs per-vertex roughness into the otherwise unused UV.
+  const material = new MeshStandardMaterial({ vertexColors: true, map: coatGrain() })
   material.onBeforeCompile = (shader) => {
     shader.vertexShader =
       'varying float finish;\n' +
-      shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n finish = uv.y;')
+      shader.vertexShader.replace(
+        '#include <uv_vertex>',
+        `#include <uv_vertex>
+        finish = uv.y;
+        vMapUv = vec2(position.z + .67 * position.x, position.y + .32 * position.z - .13 * position.x) * vec2(2.7, 3.8);`,
+      )
     shader.fragmentShader =
       'varying float finish;\n' +
-      shader.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = finish;')
+      shader.fragmentShader
+        .replace(
+          '#include <map_fragment>',
+          `
+          float fibres = (texture2D(map, vMapUv).r - .502) * smoothstep(.80, .90, finish);
+          diffuseColor.rgb *= 1.0 + .64 * fibres;`,
+        )
+        .replace(
+          '#include <roughnessmap_fragment>',
+          'float roughnessFactor = clamp(finish - .12 * fibres, .2, 1.);',
+        )
   }
   return material
 }
