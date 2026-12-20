@@ -1,5 +1,9 @@
 # Asset manifest
 
+## D108 · Hạ tầng kiểm thử · 20/12/2026
+
+Không thêm hoặc đổi tài sản game. [Hồ sơ kiểm thử](evidence/testing/hybrid.md) chỉ lưu báo cáo, trace và danh sách ca ngoài dist. Ảnh và video từ `--review` ở thư mục riêng của lượt chạy, không tự ghi vào bằng chứng lịch sử hay thay duyệt mỹ thuật.
+
 ## 09.4 · Mặt nước và dụng cụ câu · 20/12/2026
 
 - Mã GLSL, vành nước, sỏi, gợn mưa, ánh phản xạ, thân cần graphite, cán bần, khoen, guồng, phao và giọt do dự án tạo trong [water](../src/render/water.ts), [rodModel](../src/render/rodModel.ts) và [tackle](../src/render/tackle.ts). Tái dùng Loft, vân nhiễu bầu trời và mã sinh hiện có. Vân bần theo hạt riêng 932. Không nhập GLB, ảnh, âm thanh, phông hay thư viện ngoài. Không có giấy phép mới.

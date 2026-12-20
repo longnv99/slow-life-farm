@@ -432,3 +432,9 @@ Chủ dự án giao nhân rộng sau khi duyệt mẫu cửa kho. Phiên `arch09
 **Development Acceptance** · Chủ dự án giao điều tra, sửa và kiểm lại trên nhánh PR #3 theo [D106](PROGRESS.md#d106). Giữ VA-04 PARTIAL. Đối chứng cùng ca, cùng Chromium và một worker trên main `845d25f` và PR `051c296`. Giữ toàn bộ [kết quả ban đầu](evidence/09.4/TESTS.md). [Hồ sơ ổn định](evidence/09.4/stabilization/README.md) tách lần chạy đủ cảnh, thăm dò ở viewport khác và phép cô lập chi phí dựng hình. Thêm kiểm tra giao dịch đã commit, không đổi giới hạn thời gian, chất lượng hay mô phỏng. Chưa cho phép tích hợp khi các luồng bắt buộc còn FAIL.
 
 **Release Acceptance** · Chưa đạt. Phép cô lập chỉ phục vụ chẩn đoán. Giữ các lỗi trước, kiểm tương tác thật và P2 dock theo cùng điều kiện trên hai bản bằng GPU đại diện. D105 chỉ duyệt tay. Chủ dự án giữ quyền duyệt hình 09.4 và quyết định tiếp theo. Không merge, deploy hoặc mở 09.5.
+
+## D108 · 20/12/2026 · Kiểm thử kết hợp Cloud và Local
+
+Chủ dự án giao hạ tầng độc lập trên `ac9c65e`. Áp dụng [chiến lược kết hợp](TEST_STRATEGY.md) cho mọi task và phase, thay cách tách lệnh thủ công trước đây. Giữ D71, D75, D80, D85, D91 và [D107](evidence/09.4/stabilization/README.md). Xác định T/P trước, phân bổ sau. Tách máy và renderer, giữ trọn bộ ID, kiểm mẫu, dừng đúng nhóm đủ bằng chứng, tiếp tục nhóm độc lập, kiểm khóa trước khi bù trên máy thật. Giữ lỗi và báo cáo gốc, không cộng PASS xuyên máy. [Hồ sơ D108](evidence/testing/hybrid.md).
+
+**Development Acceptance** · Triển khai runner và hồ sơ, chỉ bàn giao phạm vi đã kiểm. Kiểm lại Windows thật, không trì hoãn lỗi chặn hoặc nguy cơ dữ liệu. **Release Acceptance** · Không thay đổi. Các phase PARTIAL, quyền duyệt hình của chủ dự án và yêu cầu máy thật vẫn giữ nguyên. Không mở 09.5, không merge hoặc deploy.

@@ -56,26 +56,25 @@ npm run test:targeted -- --session cloud01 --workers 1 --suite tests/browser/sce
 npm run test:report -- --session cloud01
 ```
 
-Đối chiếu `Selected: 1`, exit của runner, `chromium-functional/cases.json` trong lượt mới, ảnh và dòng phiên bản/renderer do [scene.spec.ts](../tests/browser/scene.spec.ts) in ra. Ca này kiểm context WebGL2, chương trình shader, HUD và bố cục. Không suy kết quả từ số ca discovery. Chụp và quay riêng theo [quy tắc hình ảnh](VISUAL_QUALITY.md). Có thể dùng helper của môi trường `node /workspace/.cache/slow-life/smoke.cjs 4173` khi có preview riêng và thư mục `test-results/`. Kiểm tra ảnh và giải mã clip bằng ffprobe. Helper không thay runner.
+Đối chiếu `Selected: 1`, exit của runner, `results.json` và `chromium-*/cases.json` trong lượt mới, ảnh và dòng phiên bản/renderer do [scene.spec.ts](../tests/browser/scene.spec.ts) in ra. Ca này kiểm context WebGL2, chương trình shader, HUD và bố cục. Không suy kết quả từ số ca discovery. Chụp và quay riêng theo [quy tắc hình ảnh](VISUAL_QUALITY.md). Có thể dùng helper của môi trường `node /workspace/.cache/slow-life/smoke.cjs 4173` khi có preview riêng và thư mục `test-results/`. Kiểm tra ảnh và giải mã clip bằng ffprobe. Helper không thay runner.
 
 Khi cần thời tiết thật, kiểm tra quyền mạng **đang áp dụng** cho `api.open-meteo.com`, yêu cầu forecast Đà Lạt của [meteo.ts](../src/core/meteo.ts) và trạng thái trong game. Phân biệt dữ liệu mới, cache, fixture, mô phỏng và lỗi proxy. HTTP 403 qua proxy chưa chứng minh dịch vụ hỏng. Ghi UNVERIFIED cho đường trực tuyến nếu bị chặn. npm dùng `registry.npmjs.org`. Không mở rộng quyền mạng chỉ để xử lý lỗi test.
 
 ## Chọn nơi chạy kiểm thử
 
-Xác định Cloud từ phiên làm việc và trạng thái máy. Xác định renderer riêng từ context của game trong đúng browser đang kiểm, qua `WEBGL_debug_renderer_info` nếu có. `SwiftShader`, `llvmpipe` hay `softpipe` là render phần mềm, kể cả trên laptop. `ANGLE`, `Vulkan`, cờ GPU hay WebGL2 hoạt động chưa xác nhận GPU vật lý. Nếu thiếu thông tin, ghi renderer chưa xác minh. Khi chưa chứng minh được máy đại diện, dùng cột Cloud dưới đây.
+Theo [D108 và cách đọc plan](TEST_STRATEGY.md), chạy A–E cùng CLI trên Cloud và Local. Dùng `test:plan` trước mỗi phạm vi mới và `test:changed` hoặc `test:final` cùng cờ tại D. Không tách thủ công hàng loạt E2E qua targeted. Không tự chạy lại cùng lỗi. Cờ hiệu năng chỉ nâng sàn.
 
-| Plan | Cloud hoặc renderer phần mềm | Máy đại diện |
+| Phần | Cloud, SwiftShader, llvmpipe, softpipe hoặc chưa rõ | Local với GPU thật |
 |---|---|---|
-| P0 | Thực thi mức T đã chọn theo [TEST_STRATEGY](TEST_STRATEGY.md), gồm các ca chức năng có assertion thời gian. | Kiểm lại phần cần thiết bị thật theo AC. |
-| P1, P2, P3 | Giữ mức P yêu cầu trong hồ sơ. Tách chức năng như dưới đây. Không chạy benchmark phần cứng P2/P3. P1 tự động có thể nâng lên P2, nên chuyển cả lệnh đo đó sang máy đại diện. | Lấy baseline đúng base, chạy đủ plan cùng cờ, tuyến và điều kiện theo Budget. Báo trước khi cần T3/P3. |
+| T0 và kiểm công cụ | Không khởi động browser | Như Cloud |
+| Unit, integration, dữ liệu | Theo diff và sàn, chặn ngay khi sai trạng thái hay có nguy cơ mất dữ liệu | Xác nhận phần liên quan và bản đích |
+| Chromium | Smoke WebGL2, shader, fallback, kho/lưu và mẫu tải, di chuyển. Dừng đúng nhóm khi đủ đối chứng, giữ FAIL, chạy nhóm độc lập. | Đủ các ca còn thiếu, camera, chạm, hoạt ảnh, tương tác thời gian thực, loading và nhịp khung |
+| P1–P3 | Ghi DEFERRED_HARDWARE, không đo hoặc tự nâng P1 trên máy này | Baseline và bản sau cùng máy, cùng điều kiện theo Budget. P3 còn kiểm thủ công |
+| Ảnh và clip | Targeted với `--name` và `--review`, hoặc replay riêng theo phase | Playtest, máy thật và duyệt cuối |
 
-### Khi runner gộp chức năng và đo
+Host và renderer là hai quan sát riêng. `machine.browsers` ghi WebGL2 cùng cờ khởi động Playwright và phiên bản browser. ANGLE, Vulkan, cờ GPU hay WebGL2 hoạt động chưa xác nhận GPU thật. Trước phép đo, kiểm lại chuỗi renderer của canvas game. Trên laptop render phần mềm, giữ nguyên giới hạn Cloud. Nếu probe không mở được browser, xem lỗi, sửa cài đặt hoặc môi trường và xác minh lại.
 
-CLI hiện chọn theo diff, không tự phát hiện SwiftShader. `--perf` chỉ nâng sàn. Kiểm tra cả plan delta trước khi thực thi. Trên Cloud không chạy lệnh gộp có benchmark như `test:changed`, `test:final` hoặc `test:delta` khi máy không đại diện.
-
-1. Lưu plan đủ cờ, base, T/P, lý do, tuyến và AC/ID. Dùng `test:changed -- --list` cùng cờ khi có browser để kiểm danh sách. Không dùng số ca trước lọc làm kết quả chạy.
-2. Thực hiện đủ phần chức năng của plan. Dùng `npm run test:dev -- --session <mã> --workers 1` cho static, typecheck, lint khi cần, `npm run test:strategy` theo mức T, `test:targeted` với các `--suite` unit/browser và `--name` khi chọn từng smoke. Build production nếu plan yêu cầu mà chưa có build khớp. Đối chiếu `unit`, `browser`, `smoke`, `exclude`, project và ID thực thi với discovery. Giữ sàn T2, gồm SAVE-01, FISH-05 và farm clock. Giữ cả ca hỗn hợp có assertion, chạy độc quyền theo runner. Không biến lọc chẩn đoán thành PASS toàn suite.
-3. Ghi kết quả từng phần và phần chưa chạy, kể cả project thiếu. Các lượt C không tạo snapshot D. Bàn giao lệnh D đầy đủ cho máy phù hợp, gồm các ca còn thiếu. Không tuyên bố hoàn tất D hay tự giảm T/P. Không chạy full mỗi phiên. Giữ điều kiện T3, A–E, một mã phiên cho nhiệm vụ, worker nhất quán, cache PASS đúng khóa và delta hợp lệ. Không chuyển log Cloud thành cache máy thật.
+Dùng `test:report -- --session <mã>` xem checkpoint và `hardware.command`. Bàn giao tệp JSON cùng nguồn cho máy Windows. Ví dụ `npm run test:hardware -- --queue test-results/hardware-water01.json --workers 1`. Nhiều tệp tương thích dùng nhiều cờ `--queue`. [Hướng dẫn tiếp tục](TEST_STRATEGY.md) mô tả khóa nguồn, trường hợp không được gộp, exit 1/2 và xử lý sau khi bị ngắt. Không sao chép PASS hay khởi động lại toàn bộ phạm vi vì đổi máy. Đối chiếu lại các ID với AC và ghi phần cần playtest, điện thoại, stress và duyệt hình.
 
 ### Chi phí kỹ thuật
 

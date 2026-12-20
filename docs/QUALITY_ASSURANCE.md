@@ -17,6 +17,19 @@ Thiếu điện thoại không tự chặn phát triển độc lập. Lỗi xá
 
 ### Chọn môi trường theo rủi ro
 
+Áp dụng [D108](TEST_STRATEGY.md) trước mỗi lượt. Đối chiếu ba tập riêng gồm ID bắt buộc, ID đã chạy trên máy hiện tại và ID cần máy thật. Một ID hoàn thành trong mẫu Cloud vẫn có thể cần kiểm thời gian thực trên máy đích. Không cộng chồng hai tập.
+
+| Trạng thái | Bằng chứng và cách xử lý |
+|---|---|
+| PASS | Đã thực thi, đủ assertion và báo cáo đúng phạm vi, giữ hồ sơ gốc. |
+| CACHED_PASS | PASS cục bộ đúng khóa và thời hạn, trỏ tới lượt nguồn. Không gia hạn, không chuyển máy. |
+| FAIL | Lỗi ca hoặc hạ tầng được ghi nhận. Giữ lần đầu và kết quả từng lần sau. Không đổi nhãn cũ khi tìm được nguyên nhân. |
+| BLOCKED_ENVIRONMENT | Chỉ ca chưa thực thi cùng điều kiện bị chặn, có lỗi mẫu lặp lại và đối chứng cùng máy phù hợp. Ghi dấu vết, chuyển kiểm trên môi trường đáp ứng. |
+| DEFERRED_HARDWARE | Cần cấu hình phần cứng đại diện hoặc quy trình đo thực tế. Ghi tuyến, máy, người phụ trách và lệnh. |
+| UNVERIFIED | Chưa có đủ chứng cứ, gồm ca chưa hoàn thành hoặc chỉ quan sát. Ghi lý do và điều kiện kiểm lại. |
+
+Các trạng thái thiếu không đạt AC. Mọi lỗi dữ liệu, thưởng kép, mất điều khiển, crash hay kẹt luồng chặn phần phụ thuộc ngay cả khi đang đợi máy. Thí nghiệm tắt hình học, bỏ render, giả lập thời gian hay phần cứng không chứng minh nghiệm thu thiết bị hoặc thay thế lượt chuẩn. Hồ sơ D107 giữ nguyên 98 FAIL. Không lấy bảng mô phỏng hoặc trạng thái thành công của tác vụ tĩnh để đổi chúng.
+
 | Môi trường | Phần cần ưu tiên | Giới hạn |
 |---|---|---|
 | [Cloud Development](CLOUD_DEVELOPMENT.md) | Phát triển, regression theo tác động, ảnh/clip, kiểm hình và tài nguyên. Ghi browser và renderer thật của lượt chạy. | SwiftShader không chứng nhận GPU đích, input latency, nhiệt hay áp lực bộ nhớ thiết bị. Giữ playtest và duyệt cuối trên máy thật. |
@@ -61,6 +74,6 @@ Theo [D91](DECISIONS.md), mọi bước áp dụng [quy tắc chọn bằng ch�
 
 ## Hồ sơ và điều kiện dừng
 
-Mỗi AC ghi ngày, mã, phase, commit/build hoặc hash diff, fixture, thiết bị, các bước, expected/actual, lệnh và exit, link ảnh/log/video, PASS/FAIL/UNVERIFIED, giới hạn và người duyệt khi cần. PASS đòi đủ bằng chứng trong phạm vi. FAIL khi kết quả sai. UNVERIFIED khi thiếu phép thử. DEFERRED chỉ theo dependency đã định, không chuyển thành PASS. Ghi mức độ và nơi tái kiểm trong KNOWN_ISSUES. Mất dữ liệu, nhân thưởng, kẹt luồng chính, crash hoặc mất quyền kiểm soát là blocker.
+Mỗi AC ghi ngày, mã, phase, commit/build hoặc hash diff, fixture, thiết bị, các bước, expected/actual, lệnh và exit, link ảnh/log/video, trạng thái D108, giới hạn và người duyệt khi cần. PASS đòi đủ bằng chứng trong phạm vi. FAIL khi kết quả sai. UNVERIFIED khi thiếu phép thử. DEFERRED chỉ theo dependency đã định, không chuyển thành PASS. Ghi mức độ và nơi tái kiểm trong KNOWN_ISSUES. Mất dữ liệu, nhân thưởng, kẹt luồng chính, crash hoặc mất quyền kiểm soát là blocker.
 
 Một phiên có thể đạt phần được giao trước khi phase cha đóng. Đủ AC bắt buộc và hồi quy mới DONE. Thiếu bằng chứng hoặc còn lỗi thì PARTIAL, không thể tiếp tục thì BLOCKED. Có thể hoãn xác minh theo D85. Thiết bị thật vẫn bắt buộc tại gate trải nghiệm quy định trong phase và QA-02, không hồi tố thay kết quả 00–06. Ngoại lệ release cần quyết định rõ theo REL-03, không đổi trạng thái AC cũ. Cập nhật PROGRESS, DECISIONS, KNOWN_ISSUES, ASSET_MANIFEST và [handover](../PROJECT_HANDOVER.md), báo cáo rồi dừng.

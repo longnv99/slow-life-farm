@@ -1,5 +1,9 @@
 # Known issues
 
+## D108 · Hạ tầng kiểm thử · 20/12/2026
+
+- **QA108-01 · OPEN** · Cần đối chiếu [13 ca còn lại](evidence/testing/hybrid-hardware.json) trên Windows có GPU thật. Năm ca FAIL gồm loading, hai PA-01, depth và thao tác cuối SAVE-01 v5. Sáu ca chưa chạy vướng cùng điều kiện đi bộ, hai ca cần đo riêng. Xem [kết quả, lệnh và rủi ro](evidence/testing/hybrid.md). Chưa chạy đối chứng P1–P3, khôi phục khi ngắt trên Windows hay máy thật. Người phụ trách kiểm máy đích xác minh trước khi xét phần bị ảnh hưởng. Chặn ngay khi phát hiện mất dữ liệu, sai thưởng, crash hoặc kẹt luồng. Giữ VA04-01 và mọi FAIL cũ.
+
 ## 09.4 · [Nước và câu cá](evidence/09.4/README.md) · 20/12/2026
 
 - **VA04-01 · OPEN · Chromium FAIL** · Trên `845d25f`, P08 chưa đến bến trước mốc 12 s ở support.ts:84. Trên Lake-0qLaCNEW, G02, P08, G06 và G05 chuột/chạm cùng trượt ở walk. [Chromium 8/106 đạt, 98 trượt, gồm 35 ca walk ở support.ts:84 và 10 ca chờ mở ở support.ts:59](evidence/09.4/TESTS.md). [Trace](evidence/09.4/diagnostics.json) theo đồng hồ thật ghi z −0,63 m sau 15 s giữ W. SAVE-01 trượt hai ca. Khi thăm dò riêng, nút Giữ cá sau reload v6 hiện ở 16,075 s, kho và pending khớp nhưng chưa đạt ngưỡng thời gian. QA và nhóm phát triển đối chứng cùng build trên Chromium GPU thật, ghi vị trí, tick, input, HUD, lưu và lỗi đầu. Giữ FISH-01–05, SAVE-01, PB-05B, VA03A-03 và các lỗi cũ. Nếu có kẹt, mất dữ liệu hoặc sai thưởng, cô lập luồng trước khi tích hợp.
