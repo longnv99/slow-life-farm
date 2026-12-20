@@ -35,11 +35,22 @@
 | [09.5 · Farming Visuals & Effects](../phases/09.5-crops.md) | PARTIAL | [D109](#d109) · [Ảnh và clip](evidence/09.5/review.html) · [VA-05](evidence/09.5/README.md) · Art Approval APPROVED · D111 |
 | [09.5A · Farming Visual Polish & Test Stability](evidence/09.5A/README.md) | PARTIAL | [D110](#d110) · [So hình](evidence/09.5A/review.html) · Art Approval APPROVED · D111 |
 | [09.6 · Animal Models & Animation](../phases/09.6-animals.md) | PARTIAL | [D111](#d111) · [Năm loài](evidence/09.6/review.html) · [VA-06](evidence/09.6/TESTS.md) |
+| [09.6A · Animal Refinement & Validation](evidence/09.6A/README.md) | PARTIAL | [D112](#d112) · [So ảnh và clip](evidence/09.6A/review.html) · [20 FAIL cũ](evidence/09.6A/INVESTIGATION.md) · [D108](evidence/09.6A/TESTS.md) |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d112"></a>
+
+## 09.6A · D112 · 20/12/2026 · VA-06 PARTIAL
+
+**Implementation** · [Bản tinh chỉnh](evidence/09.6A/README.md) của [PR #6](https://github.com/longnv99/slow-life-farm/pull/6) từ `a8da2c1` tới `f6dd1aa`. Khóa vị trí và hướng chân trụ, chỉnh cổ, ngực vịt, tầm với, vân lông, phản ứng tay và tần suất pose sau lưng. Không sửa gameplay.
+
+**Kiểm thử** · [D108 dalat096a](evidence/09.6A/TESTS.md), T2 Standard, P2 meadow hoãn. run-nKCKA0 dừng ở TS6133, run-yBWh7i đạt strategy 78, typecheck, lint, build, 222 unit mới và 154 dùng lại. Chromium 3 PASS, 19 FAIL, 70 DEFERRED_HARDWARE. [Hàng đợi](evidence/09.6A/hardware.json) 89 ID, 25 ưu tiên. [Đối chiếu 20 FAIL cũ](evidence/09.6A/INVESTIGATION.md).
+
+**Development Acceptance** · [D112](DECISIONS.md) cho phép cập nhật PR #6 rồi dừng. **Art Approval** · [Ảnh và clip](evidence/09.6A/review.html) 09.6 và 09.6A chờ chủ dự án, 09.5 và 09.5A đã duyệt. **Release Acceptance** · Chưa đạt. VA-05, VA-06 và nghĩa vụ cũ giữ nguyên. Không mở 09.7.
 
 <a id="d111"></a>
 

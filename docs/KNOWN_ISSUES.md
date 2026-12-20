@@ -1,5 +1,11 @@
 # Known issues
 
+## 09.6A · 20/12/2026 · VA-06 PARTIAL
+
+- **VA06-01 · OPEN** · [Tư thế và tiếp xúc](evidence/09.6A/README.md) đã chỉnh bước xoay, dừng, cổ, râu, ngực, mào, chỏm len và đường tay. Đã loại giao vùng ván gần trong 72 tổ hợp lấy mẫu. Chưa khẳng định mọi tam giác, đầu hồi, sừng, vách, chen đàn hoặc chạm khi với xa. Đo tay còn −1,1…+4,7 mm theo phép chiếu. Cần chủ dự án duyệt [hình và clip](evidence/09.6A/review.html).
+- **VA06-02 · OPEN** · [Số đếm](evidence/09.6A/cost.json) giữ tam giác, draw và byte geometry. Thêm 10 xương, 1 texture R8 dùng chung. Cần kiểm shader, LOD, bóng và P2 meadow trên Iris Xe, kiểm Android/iOS thật trước release.
+- **VA06-03 · OPEN** · [So 20 ID](evidence/09.6A/INVESTIGATION.md). SAVE-01 dừng cùng điểm cả trước 09.6, chưa xác định nguyên nhân từng timeout. Lượt mới 3 PASS, 19 FAIL, 70 DEFERRED_HARDWARE. [Queue](evidence/09.6A/hardware.json) 89 ID. Ưu tiên khôi phục, ghi dữ liệu, túi đầy, nhận lặp và lỗi tải HUD. Bảo toàn cả lỗi typecheck của lượt đầu cùng kết quả sửa tại [TESTS](evidence/09.6A/TESTS.md).
+
 ## 09.6 · 20/12/2026 · VA-06 PARTIAL
 
 - **VA06-01 · OPEN** · [Hình và clip](evidence/09.6/review.html) chờ chủ dự án. Kiểm chân trụ khi tránh nhau, tiếp xúc móng, chuyển hướng sát vách, mỏ/mõm ở hai mép máng khi cạn, râu và sừng, nối cổ khi cúi sâu. Chưa xác minh toàn bộ góc tay, khoảng với xa, HUD, âm, rung và đổi slot trên thiết bị. Giữ PB05A-01/02 và VA-03A.

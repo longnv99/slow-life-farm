@@ -1,5 +1,11 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+## 09.6A · Chuyển hướng, tới máng và vuốt
+
+- [Chân trụ](../src/render/animalMotion.ts) khóa tọa độ và hướng ngón trong không gian thế giới. Khi dừng, hạ chân đang đưa rồi thu các chân lệch theo thứ tự. Độ cao cung được chốt lúc nhấc. Giữ tốc độ và pha dựa trên quãng đường Agent.
+- Giải cao độ mỏ/mõm cùng với chiều dài theo trục cổ, góc đến, hàng máng và khoảng dừng. Giữ đầu cứng và gốc tay. Râu dê gập trước ván. Kiểm thêm đỉnh lưới gần thành trong [VA-06](../tests/unit/bonding.test.ts).
+- [Tay](../src/render/careRig.ts) vuốt phía trước chân sừng. [Response](../src/render/response.ts) tách tiếp xúc khỏi độ trễ nghiêng đầu. Mào lật sang bên, chỏm len nén dần theo cùng đường vuốt. Giữ Reduced Motion, mốc sự kiện và quyền quyết định giao dịch ở FarmSession. [Chẩn đoán](evidence/09.6A/README.md).
+
 ## 09.6 · Locomotion và chăm đàn
 
 - [Chân](../src/render/animalMotion.ts) lấy bước theo quãng đường Agent đã đi trong không gian thế giới, chia tỷ lệ hiển thị một lần. Thêm quãng cung khi xoay. Trụ 55% chu kỳ ở chim, 62% ở thú. Điểm trụ khóa trong hệ sân, bàn chân di chuyển theo đường cong trơn khi nhấc. Hai đoạn giải bằng trung điểm và cực gập đối nhau ở cổ chân sau và gối trước. Có bước thu ngắn khi dừng. Khi mất mẫu lâu, dựng lại tại vị trí logic và pha hiện hành.

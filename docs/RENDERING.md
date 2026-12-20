@@ -1,5 +1,9 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## 09.6A · Chi tiết gần và cập nhật ngoài tầm nhìn
+
+[Animal batch](../src/render/animalBatch.ts) lấy một mẫu R8 theo tọa độ nghỉ trong cùng shader, dùng roughness theo đỉnh để giới hạn ảnh hưởng lên phần lông. Một map chung có mipmap, giải phóng theo vật liệu của đàn. [Cập nhật](../src/render/chickens.ts) giữ ngưỡng LOD 09.6, pose đầy đủ trong 10 m. Ngoài 10 m và sau mặt phẳng mắt hơn 3 m, giới hạn 8 Hz, cập nhật ngay khi quay lại và giữ pose cho phản chiếu. Vẫn để Three.js cull theo từng camera và bỏ vẽ từ 39 m. [Số đo](evidence/09.6A/README.md) giữ một skin/con và cùng số tam giác.
+
 ## 09.6 · Đàn
 
 [Batch](../src/render/animalBatch.ts) giữ một skin mỗi con. Ba dải chỉ số dùng chung vị trí và skeleton. LOD xa gộp vòng và đỉnh liền kề trên tiết diện, bỏ bớt chi tiết nhỏ. LOD giữa loại lớp phụ nếu có. Material chung nhận độ nhám qua UV. Chỉ chia sẻ các thuộc tính hoặc index khớp hoàn toàn trong cùng loài, cùng vòng đời. Bóng dưới thân và mỗi bàn chân gần dùng chung một InstancedMesh, texture radial có sẵn.

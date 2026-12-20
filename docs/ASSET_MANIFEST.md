@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 09.6A · 20/12/2026 · Bề mặt và tiếp xúc
+
+[Ô vân lông](../src/render/animalBatch.ts) sinh cục bộ từ seed 4711, R8 128 × 128 với mipmap, dùng lại trên cả đàn. Tiết diện, màu đỉnh, mào, râu, chỏm len và rig do dự án tạo bằng Three.js. Không thêm asset bên ngoài, thư viện, CDN hoặc file trong public. [Ảnh, clip và số đo](evidence/09.6A/README.md) do dự án dựng từ game, chỉ để review, ngoài dist.
+
 ## 09.6 · 20/12/2026 · Đàn
 
 Hình học, màu đỉnh, rig, chuyển động và shader do dự án tạo bằng Three.js trong [animalCoat](../src/render/animalCoat.ts), [animalBatch](../src/render/animalBatch.ts), [animalMotion](../src/render/animalMotion.ts), [chickens](../src/render/chickens.ts) và [livestock](../src/render/livestock.ts). Giữ texture bóng tiếp xúc tạo ở runtime. Không thêm asset bên ngoài, decoder, dependency hoặc CDN. [WebP, MP4 và dữ liệu](evidence/09.6/README.md) chỉ trong hồ sơ. D111 cập nhật duyệt mỹ thuật 09.5/09.5A, 09.6 đang chờ.

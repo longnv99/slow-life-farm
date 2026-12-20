@@ -1,6 +1,14 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### 09.6A · D112 · VA-06 PARTIAL
+
+**Implementation** · Trên [PR #6](https://github.com/longnv99/slow-life-farm/pull/6), nhánh `codex/phase-09-6-animals`, từ `a8da2c1` đến `f6dd1aa`. [Bản tinh chỉnh và chi phí](docs/evidence/09.6A/README.md) · [Review ảnh và clip](docs/evidence/09.6A/review.html) · [Điều tra 20 FAIL](docs/evidence/09.6A/INVESTIGATION.md).
+
+**Development Acceptance** · [D112](docs/DECISIONS.md) chỉ cho phép tới cập nhật PR hiện tại. Dừng tại đây. **Art Approval** · 09.5 và 09.5A giữ phê duyệt D111. 09.6 và 09.6A chờ chủ dự án. **Release Acceptance** · Chưa đạt. Giữ VA-05, VA-06 PARTIAL và toàn bộ issue, FAIL, UNVERIFIED các bản trước.
+
+**Kiểm tiếp** · [D108](docs/evidence/09.6A/TESTS.md) `dalat096a`, một worker. Sau sửa TS6133 có 222 unit mới đạt, dùng lại 154. Chromium 3 PASS, 19 FAIL, 70 DEFERRED_HARDWARE. [Queue đúng bản](docs/evidence/09.6A/hardware.json) 89 ID với 25 ưu tiên. Kiểm Chromium Iris Xe, P2 meadow với baseline `a8da2c1`, điều kiện iris096a, chuột và cảm ứng thật. Giữ riêng queue cũ và từng checkpoint. Chờ chủ dự án quyết định sau khi kiểm lại. Chưa merge, deploy hoặc triển khai 09.7.
+
 ### 09.6 · D111 · VA-06 PARTIAL
 
 **Implementation** · [Bản hình ảnh và chuyển động](docs/evidence/09.6/README.md) tại `99c4261` từ main `d74400f` đã chứa PR #5. [Bảng ảnh và clip](docs/evidence/09.6/review.html) · [Kết quả và lệnh máy thật](docs/evidence/09.6/TESTS.md).
