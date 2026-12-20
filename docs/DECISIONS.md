@@ -450,3 +450,13 @@ Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5]
 **Development Acceptance** · Chủ dự án cho phép theo D85 bổ sung mỹ thuật vườn, giỏ và sửa độ ổn định D108 trực tiếp trên nhánh PR #5 từ `5367d0e`. Giữ D109 và mọi điểm dừng trước đó. Phạm vi kỹ thuật gồm cô lập probe cho các phase hiện tại và tương lai, bảo toàn fingerprint, cache, checkpoint, quy tắc chống lặp và hồ sơ gốc. Phạm vi hình ảnh giữ nguyên luật, giao dịch, thời gian, save và nhắm ô. Dừng ở cập nhật PR #5, không merge, deploy hoặc triển khai 09.6.
 
 **Implementation** · [Hồ sơ 09.5A](evidence/09.5A/README.md), session `dalat095a`, VA-05 PARTIAL. **Art Approval** · Chủ dự án chưa duyệt 09.4, 09.5 hoặc 09.5A. **Release Acceptance** · Chưa đạt. Bảo toàn các issue và kết quả cũ, kể cả 10 UNVERIFIED của 09.5, các ca cần máy thật và mốc kiểm lại theo D108.
+
+## D111 · 09.6 · Development Acceptance có điều kiện theo D85
+
+**Art Approval** · Chủ dự án xác nhận duyệt mỹ thuật 09.5 và 09.5A của PR #5 đã nhập vào main tại `d74400f`. Cập nhật này thay trạng thái chờ duyệt tương ứng của D109 và D110. 09.4 vẫn chờ. Duyệt cuối 09.6 thuộc chủ dự án.
+
+**Development Acceptance** · Dù VA-05 PARTIAL, cho phép toàn bộ phần hình ảnh và hoạt ảnh độc lập 09.6 từ main sạch `d74400f`, tự đánh giá gà rồi bò trước khi nhân rộng. Giữ Agent, đồng hồ, giao dịch, cue, save, collision và quyền điều khiển. Dừng phần liên quan nếu có rủi ro sai thưởng hoặc mất dữ liệu. Dừng ở PR vào main, không merge, deploy hoặc mở 09.7.
+
+**Implementation** · Theo [tiến độ](PROGRESS.md#d111), D108 một worker, session `dalat096`, sub-phase animals,hands, P2 meadow / iris096. Kiểm VA-06, A02–13, AN-01–04/06, PB-05A, VA-03A. Rủi ro trượt chân, xuyên máng, tay lệch khớp, thu lặp, chuyển LOD và chi phí 16 con.
+
+**Release Acceptance** · Chưa đạt. Giữ riêng mọi issue, FAIL, UNVERIFIED, checkpoint, hàng đợi và nghĩa vụ thiết bị của từng bản. Xét lại với bằng chứng thật theo D85/D108.

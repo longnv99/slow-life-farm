@@ -32,13 +32,19 @@
 | [09.3 · Architecture & Interior](../phases/09.3-architecture.md) | PARTIAL | D101 duyệt [mẫu cửa kho](evidence/09.3-store/review.html). D102 đã nhân rộng, [duyệt hình](evidence/09.3/review.html) tại 79e6c81 theo D103. |
 | [09.3A · First-person Hands, Tools & Animation](../phases/09.3A-hands.md) | PARTIAL | [VA-03A](evidence/09.3A/README.md) · 5 nhóm đã triển khai. [Art Approval: APPROVED · D105](evidence/09.3A/review.html). |
 | [09.4 · Water & Fishing Visuals](../phases/09.4-water.md) | PARTIAL | [VA-04](evidence/09.4/README.md) · A–H đã triển khai. [Điều tra D107](#d107). [Ảnh và clip](evidence/09.4/review.html). Chờ duyệt hình và nghiệm thu. |
-| [09.5 · Farming Visuals & Effects](../phases/09.5-crops.md) | PARTIAL | [D109](#d109) · [Ảnh và clip](evidence/09.5/review.html) · [VA-05](evidence/09.5/README.md) |
-| [09.5A · Farming Visual Polish & Test Stability](evidence/09.5A/README.md) | PARTIAL | [D110](#d110) · [So hình](evidence/09.5A/review.html) |
+| [09.5 · Farming Visuals & Effects](../phases/09.5-crops.md) | PARTIAL | [D109](#d109) · [Ảnh và clip](evidence/09.5/review.html) · [VA-05](evidence/09.5/README.md) · Art Approval APPROVED · D111 |
+| [09.5A · Farming Visual Polish & Test Stability](evidence/09.5A/README.md) | PARTIAL | [D110](#d110) · [So hình](evidence/09.5A/review.html) · Art Approval APPROVED · D111 |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d111"></a>
+
+## 09.6 · D111 · VA-06 PARTIAL
+
+[D111](DECISIONS.md) · Chủ dự án duyệt mỹ thuật 09.5 và 09.5A tại PR #5, merge `d74400f`. Mở riêng hình ảnh và hoạt ảnh 09.6. Giữ VA-05 PARTIAL. Các điểm dừng bên dưới là lịch sử.
 
 <a id="d110"></a>
 
