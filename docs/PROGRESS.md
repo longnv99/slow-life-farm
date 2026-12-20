@@ -36,11 +36,22 @@
 | [09.5A · Farming Visual Polish & Test Stability](evidence/09.5A/README.md) | PARTIAL | [D110](#d110) · [So hình](evidence/09.5A/review.html) · Art Approval APPROVED · D111 |
 | [09.6 · Animal Models & Animation](../phases/09.6-animals.md) | PARTIAL | [D111](#d111) · [Năm loài](evidence/09.6/review.html) · [VA-06](evidence/09.6/TESTS.md) |
 | [09.6A · Animal Refinement & Validation](evidence/09.6A/README.md) | PARTIAL | [D112](#d112) · [So ảnh và clip](evidence/09.6A/review.html) · [20 FAIL cũ](evidence/09.6A/INVESTIGATION.md) · [D108](evidence/09.6A/TESTS.md) |
+| [09.7 · Lighting & Atmosphere](../phases/09.7-lighting.md) | PARTIAL | [D113](#d113) · [So ba cặp ảnh](evidence/09.7/review.html) · [VA-07 và ENV-06](evidence/09.7/TESTS.md) |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d113"></a>
+
+## 09.7 · D113 · 20/12/2026 · VA-07 PARTIAL
+
+**Implementation** · Main `32a36af` → `e254f04` trên phase-09.7-lighting. [Trời và sương, đèn, PCF, bóng tiếp xúc và chi phí](evidence/09.7/README.md). Không đổi đồng hồ, gameplay, save, input, logic thời tiết hay model đã duyệt.
+
+**Kiểm thử** · [D108 dalat097](evidence/09.7/TESTS.md) một worker. T2 Extended, P2 porch hoãn. run-1cd87P qua static, 78 strategy, typecheck, lint, 401 unit, dùng lại build. Chromium 8 PASS, 14 FAIL, 42 BLOCKED_ENVIRONMENT sau đối chứng, 42 DEFERRED_HARDWARE. [Queue](evidence/09.7/hardware.json) 98 ID, 20 ưu tiên. ENV-06 targeted FAIL khi chờ HUD đèn. [Chẩn đoán](evidence/09.7/journey.json) chuyển mưa đêm, manual và Auto, vào/ra nhà và kho không thay PASS.
+
+**Development Acceptance** · [D113](DECISIONS.md) cho riêng phần độc lập 09.7 theo D85, dừng ở PR. **Art Approval** · Chủ dự án duyệt 09.6 và 09.6A tại `68b5b8c` đã nhập qua PR #6. [V1, V4, V6 và bốn buổi](evidence/09.7/review.html) 09.7 chờ duyệt. **Release Acceptance** · Chưa đạt. Giữ VA-06, VA-07 PARTIAL, mọi nghĩa vụ và lỗi cũ. Xét lại trên máy thật. Không merge, deploy hoặc mở 09.8.
 
 <a id="d112"></a>
 

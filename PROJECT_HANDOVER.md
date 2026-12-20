@@ -1,6 +1,14 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### 09.7 · D113 · VA-07 PARTIAL
+
+**Implementation** · Từ main `32a36af` sau [PR #6](https://github.com/longnv99/slow-life-farm/pull/6), renderer và test ở `e254f04`. [Tiến độ](docs/PROGRESS.md#d113) · [Ảnh và chuyển tiếp](docs/evidence/09.7/review.html) · [Chi phí](docs/evidence/09.7/README.md).
+
+**Development Acceptance** · [D113](docs/DECISIONS.md) chỉ cho phép phần hình ảnh độc lập 09.7 đến PR vào main. **Art Approval** · Chủ dự án đã duyệt 09.6 và 09.6A tại `68b5b8c`, chờ duyệt 09.7. **Release Acceptance** · Chưa đạt. Giữ mọi gate, issue, FAIL, UNVERIFIED và queue các bản trước, kể cả VA-06 PARTIAL. Các điểm dừng bên dưới là lịch sử.
+
+**Kiểm tiếp** · [D108 dalat097](docs/evidence/09.7/TESTS.md) một worker. 401 unit đạt, Chromium D có 8 PASS, 14 FAIL và 84 ca chưa chạy. ENV-06 targeted hết thời gian. [98 ID](docs/evidence/09.7/hardware.json) gồm 20 ưu tiên. Kiểm trước SAVE, thưởng, nhập liệu, HUD và chuyển giờ trên Chromium Iris Xe, P2 porch từ `32a36af` điều kiện iris097, sau đó máy đích và duyệt hình. Không tự merge, deploy hoặc mở 09.8.
+
 ### 09.6A · D112 · VA-06 PARTIAL
 
 **Implementation** · Trên [PR #6](https://github.com/longnv99/slow-life-farm/pull/6), nhánh `codex/phase-09-6-animals`, từ `a8da2c1` đến `f6dd1aa`. [Bản tinh chỉnh và chi phí](docs/evidence/09.6A/README.md) · [Review ảnh và clip](docs/evidence/09.6A/review.html) · [Điều tra 20 FAIL](docs/evidence/09.6A/INVESTIGATION.md).

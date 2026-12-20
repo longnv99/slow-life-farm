@@ -1,5 +1,12 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## 09.7 · Ánh sáng theo snapshot và bóng tiếp xúc
+
+- [Lighting](../src/render/lighting.ts) chỉ đọc Atmosphere đã chuyển tiếp ở 08 và brightness của Fixtures. Dùng cùng trục cho đĩa sáng trên [trời](../src/render/sky.ts), hướng chiếu và vệt phản chiếu trên hồ. Tính horizon bằng cách chuyển màu FogExp2 từ linear sang sRGB. Màu ấm phụ thuộc cao độ và phía đông/tây, giảm khi nhiều mây. [Thông](../src/render/pine.ts) điều chỉnh vFogDepth ở vertex theo cao độ, vẫn giữ sương khoảng cách. Không thêm pass thể tích, bloom hay chỉnh phơi sáng toàn màn hình khi qua cửa.
+- Đèn có vùng ảnh hưởng trong không gian, không bật theo vị trí camera. Không tạo hoặc xóa light khi đổi mode. [Kính đèn](../src/render/Deck.tsx) có sắc hổ phách ở rìa, dùng UV và góc nhìn. Giữ khoảng chiếu đèn hiên nhỏ hơn khoảng cách tới tường trước. Đèn treo chiếu đến bàn bếp, lò theo warmth và Reduced Motion. Vẫn cập nhật ánh sáng trong nhà khi tay cầm món. Gương để ý cả ba đèn, vẫn theo frustum và chu kỳ nền.
+- [Lake](../src/render/Lake.tsx) giữ PCF và độ phân giải ba mức. Bán kính lọc 0,95 / 1,45 / 2,45 texel, normalBias 0,039 / 0,024 / 0,014 m. So khoảng cách hai vector đơn vị với trục lần làm mới cuối, ngưỡng cơ sở 0,02 Low và 0,008 Medium/High, nới dần tới gấp đôi khi ánh trực tiếp yếu. Cửa nhà, cửa sổ và hai cánh kho có sáu khoảng theo quãng đường easing, cập nhật cả hai điểm dừng. Cây trồng giữ đường invalidation riêng.
+- [Đất](../src/render/terrainDetail.ts) bổ sung khoảng tối mềm ở chân tường, cột, đèn và thông. Sàn [ván](../src/render/batch.ts) lấy lại kênh G theo tọa độ thế giới của map nền. Bóng gần người chơi mờ theo độ cao khi nhảy. Không đưa chân người, vật di động hoặc LOD vào bản đồ AO tĩnh. Giữ batch động sát chân đàn. [Chi phí và giới hạn](evidence/09.7/README.md).
+
 ## 09.6A · Chi tiết gần và cập nhật ngoài tầm nhìn
 
 [Animal batch](../src/render/animalBatch.ts) lấy một mẫu R8 theo tọa độ nghỉ trong cùng shader, dùng roughness theo đỉnh để giới hạn ảnh hưởng lên phần lông. Một map chung có mipmap, giải phóng theo vật liệu của đàn. [Cập nhật](../src/render/chickens.ts) giữ ngưỡng LOD 09.6, pose đầy đủ trong 10 m. Ngoài 10 m và sau mặt phẳng mắt hơn 3 m, giới hạn 8 Hz, cập nhật ngay khi quay lại và giữ pose cho phản chiếu. Vẫn để Three.js cull theo từng camera và bỏ vẽ từ 39 m. [Số đo](evidence/09.6A/README.md) giữ một skin/con và cùng số tam giác.

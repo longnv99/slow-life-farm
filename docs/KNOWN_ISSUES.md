@@ -1,5 +1,11 @@
 # Known issues
 
+## 09.7 · 20/12/2026 · VA-07 PARTIAL
+
+- **VA07-01 · OPEN** · [Ba cặp và bốn buổi](evidence/09.7/review.html) chờ chủ dự án duyệt. Kiểm chuyển tiếp liên tục trên màn hình thật, da tay, biển, phao, chân đàn, bóng khi lia, lò, cửa khép, nhìn ra ngoài từ mái khi mưa và lọt sáng đèn xuyên vách. Chưa có đối chứng đủ cho chuồng và kính ở bốn buổi.
+- **VA07-02 · OPEN** · [Chi phí](evidence/09.7/README.md) tăng hai chương trình, heap Low cần đối chứng cùng điều kiện thu gom. P2 porch, khựng lần đầu, shader, VRAM, CPU/GPU từng phần và máy đích chưa xác minh. Xét lại trên Iris Xe và tại 11 trước phát hành.
+- **VA07-03 · OPEN** · [Kết quả D108](evidence/09.7/TESTS.md). ENV-06 chờ gợi ý đèn lần đầu hết 60 s. Kiểm các FAIL theo ID, ưu tiên SAVE, thưởng, điều khiển và vào cảnh. Giữ toàn bộ nghĩa vụ cũ riêng. Chẩn đoán theo tick không đóng các lỗi thời gian thực.
+
 ## 09.6A · 20/12/2026 · VA-06 PARTIAL
 
 - **VA06-01 · OPEN** · [Tư thế và tiếp xúc](evidence/09.6A/README.md) đã chỉnh bước xoay, dừng, cổ, râu, ngực, mào, chỏm len và đường tay. Đã loại giao vùng ván gần trong 72 tổ hợp lấy mẫu. Chưa khẳng định mọi tam giác, đầu hồi, sừng, vách, chen đàn hoặc chạm khi với xa. Đo tay còn −1,1…+4,7 mm theo phép chiếu. Cần chủ dự án duyệt [hình và clip](evidence/09.6A/review.html).

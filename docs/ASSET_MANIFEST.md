@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 09.7 · 20/12/2026 · Ánh sáng
+
+GLSL trời, sương tán thông, tán sắc kính đèn và AO cục bộ do dự án tự viết. Tái dùng Three.js, texture sân, kênh G, UV, đèn, bóng và gương hiện có. Vòng đời View và disposeScene không đổi. Không có file tài sản game, giấy phép hoặc dependency mới. [Tám WebP](evidence/09.7/review.html) xuất từ Chromium trên hai build, nằm ngoài dist cùng [dữ liệu chẩn đoán](evidence/09.7/cost.json).
+
 ## 09.6A · 20/12/2026 · Bề mặt và tiếp xúc
 
 [Ô vân lông](../src/render/animalBatch.ts) sinh cục bộ từ seed 4711, R8 128 × 128 với mipmap, dùng lại trên cả đàn. Tiết diện, màu đỉnh, mào, râu, chỏm len và rig do dự án tạo bằng Three.js. Không thêm asset bên ngoài, thư viện, CDN hoặc file trong public. [Ảnh, clip và số đo](evidence/09.6A/README.md) do dự án dựng từ game, chỉ để review, ngoài dist.
