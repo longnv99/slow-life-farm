@@ -203,11 +203,11 @@ export function nature(b: Batch, low: boolean) {
   }
   b.group.add(new PineForest(trees, low))
   for (const s of [-1, 1]) {
-    for (let i = 0; i < 5; i++) hydrangea(b, (2.55 + i * 0.86) * s, -2.44, 0.76 + b.random() * 0.53)
-    for (let i = 0; i < 4; i++) hydrangea(b, (2.28 + i * 0.84) * s, -7.6, 0.74 + b.random() * 0.57)
+    for (let i = 0; i < 5; i++) hydrangea(b, (2.49 + i * .92) * s, -2.62-.41*Math.sin(i*2+s), .41+i*.07+b.random()*.27)
+    for (let i = 0; i < 4; i++) hydrangea(b, (2.64 + i * .89) * s, -7.48+.57*Math.cos(i+s), .36+i*.1+b.random()*.29)
     for (let i = 0; i < 3; i++) hydrangea(b, 14 + s * 4.1, 5.1 + i, 0.91)
     for (let i = 0; i < 4; i++) hydrangea(b, -18 + s * (2.59 + i * 0.66), 0.96, 0.79)
-    hydrangea(b, s * 3.61, -1.14, 0.72, 1)
+    hydrangea(b, s * 3.61, -1.14, .54, .68)
   }
   wildflowers(b, low)
   return groundCover(b, low)

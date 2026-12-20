@@ -96,6 +96,12 @@ export function joinery(group: Group, map: Texture | null) {
     side:DoubleSide, color:'#bbdedf', transparent:true, opacity:.085, depthWrite:false,
   }))
   pane.material.forceSinglePass = true
+  pane.material.onBeforeCompile = shader => {
+    shader.vertexShader = 'varying float facing;\n'+shader.vertexShader.replace(
+      '#include <project_vertex>', '#include <project_vertex>\nfacing=abs(dot(normalize(mvPosition.xyz),normalize(normalMatrix*normal)));')
+    shader.fragmentShader = 'varying float facing;\n'+shader.fragmentShader.replace(
+      '#include <opaque_fragment>', 'diffuseColor.a=.043+.29*pow(1.-facing,3.);\n#include <opaque_fragment>')
+  }
   pane.position.y = 1.773
   door.add(pane)
 

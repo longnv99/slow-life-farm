@@ -13,7 +13,7 @@ import {
 import { generator, land, radius } from '../world/layout'
 
 import type { Pose } from '../world/navigation'
-import { paving } from '../world/ground'
+import { flags, landing, paving } from '../world/ground'
 import type { Surroundings } from '../world/surroundings'
 import { addStones, fieldSpan, packGrain, paintVerge, stones } from './terrainDetail'
 
@@ -122,6 +122,20 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
       // The joints between the five paving stones are smaller than one
       // field texel. Resolve them against the actual footprints in metres.
       float slab = 0.;
+      // Flush flagstones with grass in the joints. Match the rounded
+      // footprint in groundAt, perturb only the chipped edges and colour.
+      if (abs(field.x)<1.12 && field.y>${flags.start} && field.y<${landing.front} && abs(field.y-(${flags.crossing.toFixed(1)}))>=.5) {
+        float row = floor((field.y-(${flags.start}))/${flags.row});
+        float u = abs(field.x-(${flags.bend})*sin(row*1.26));
+        vec2 q = abs(vec2(u-${flags.width/2},field.y-(${flags.start})-(row+.5)*${flags.row}))
+          -vec2(${flags.width/2},${flags.row/2})+.13;
+        float edge = length(max(q,0.))+min(max(q.x,q.y),0.)-.13+${flags.joint}+.086*(variation-.5);
+        slab = 1.-smoothstep(-.012,.012,edge);
+        float tone = fract(sin(row*14.51+step(${flags.bend}*sin(row*1.26),field.x)*9.1)*174.31);
+        vec3 slate = mix(mineral,vec3(.39,.30,.24),tone*.57)*(.74+.52*patchTone);
+        surface = mix(surface,turf*.69,(1.-smoothstep(.81,1.11,u))*.72);
+        surface = mix(surface,slate,slab)*(.48+.52*smoothstep(0.,.048,abs(edge)));
+      }
       if (abs(field.x-slabs[0].x)<1. && abs(field.y-slabs[2].y)<1.5) {
         float dist = 1.;
         for (int i=0; i<${paving.length}; i++) {

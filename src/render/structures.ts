@@ -1,9 +1,9 @@
 import { generator } from '../world/layout'
 import { chimney } from '../world/cabin'
-import { shell } from './shell'
+import { facade, shell } from './shell'
 import { CanvasTexture, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace } from 'three'
 import { awning, barnRoof, gable } from '../world/shelter'
-import { pond } from '../world/ground'
+import { landing, pond, treads } from '../world/ground'
 import { paddocks, bodies, buildings, type Body } from '../world/layout'
 import { Batch, type Maps } from './batch'
 import { yard, regions, pens, species } from '../animals/config'
@@ -179,8 +179,8 @@ function building(b: Batch, house: (typeof buildings)[number]) {
   if (id !== 'cabin') label(b, x, h + 0.22, front - 0.22, 2.1, name)
   roof(b, house)
   if (id === 'cabin') {
-    b.put('box', '#866455', chimney.x, 4.85, chimney.z, .86, 3.1, 1.13)
-    b.put('box', '#60473a', chimney.x, 6.35, chimney.z, 1.05, .22, 1.28)
+    facade(b,h)
+    verandah(b)
     for (let i = 0; i < 13; i++) b.board('#c48a53', 0, -0.043, -1.84 + i * 0.31, 10.2, 0.12, 0.31)
     b.put('box', '#365354', awning.x, awning.height, awning.z, awning.width, 0.16, awning.depth, awning.pitch)
     // Keep the high edge at the wall. The wood lining masks the underside of the metal skin.
@@ -231,10 +231,15 @@ function furnishing(b: Batch, body: Body) {
       }
     // The handle and bristles move together in the flock pass.
   }
-  if (kind === 'planter') b.put('pot', '#a75b34', x, h / 2, z, w, h, d)
+  if (kind === 'planter') {
+    b.put('pot', '#b76642', x, h/2, z, w, h, d)
+    b.put('pot','#733f2a',x,h-.045,z,w+.042,.074,d+.042)
+    b.put('pot','#e8a776',x,h-.113,z,w,.038,d)
+    b.put('pot','#3d3223',x,h,z,w-.069,.012,d-.069)
+  }
   if (kind === 'post') {
-    b.board(beam, x, h / 2, z, w, h, d)
-    b.put('plank',dark,x,.185,z,w+.067,.35,d+.067)
+    b.board(beam, x, h / 2, z, .22, h, .22)
+    masonry(b,x,z,.302,.302,.018,3,.111)
     for (const y of [.375,2.878]) {
       b.put('plank',trim,x,y,z,w+.105,.054,d+.105)
       strap(b,x,y+(y<1?.074:-.074),z,w,d)
@@ -352,6 +357,13 @@ function furnishing(b: Batch, body: Body) {
       b.board('#b97c4b', x, top - 0.055, z + ((i - 2) * d) / 5, w, 0.11, d / 5 - 0.009)
     if (kind === 'bench')
       for (let i = 0; i < 2; i++) b.board('#a76132', x, 0.83 + 0.18 * i, z + (id === 'porch-seat' ? d : -d) / 2, w, 0.16, 0.1)
+    if (id==='porch-seat') {
+      for (const s of [-1,1]) {
+        b.put('plank','#c48350',x+s*.788,.762,z,.139,.073,.703)
+        b.put('plank',beam,x+s*.788,.61,z-.25,.083,.229,.082)
+        b.put('plank','#83916a',x+s*.351,.557,z-.019,.696,.089,.541)
+      }
+    }
     if (kind === 'stall') {
       for (let i = 0; i < 11; i++) {
         const color = i % 2 ? '#a94731' : '#ffe5af'
@@ -539,4 +551,67 @@ export function extensions(maps: Maps, damp?: { value:number }) {
     return b.finish()
   })
   return { parts, entry, barns, valve }
+}
+
+// Recessed mortar with alternating joints. The same weathered stone
+// and timber batches serve the chimney, pier feet and porch furniture.
+function masonry(b:Batch,x:number,z:number,w:number,d:number,y:number,rows:number,rise:number) {
+  const palette=['#9d806d','#bb9981','#876e5f','#af8c6d','#927562']
+  b.put('box','#5c5046',x,y+rows*rise/2,z,w,rows*rise,d)
+  for(let i=0;i<rows;i++) {
+    for(const s of [-1,1]){
+      const n=rows>3 ? 2+i%2 : 1
+      for(let j=0;j<n;j++){
+        const at=(j+.5)/n-.5
+        const tint=palette[(i*3+j+s+1)%palette.length]!
+        b.put('rock',tint,x+w*at,y+(i+.5)*rise,z+s*d*.48,w/n*1.15,rise*1.17,rise*.61,0,0,at*.22)
+        b.put('rock',tint,x+s*w*.48,y+(i+.5)*rise,z+d*at,rise*.62,rise*1.19,d/n*1.14)
+      }
+    }
+  }
+}
+
+function verandah(b:Batch) {
+  const {x,z,outlet}=chimney
+  masonry(b,x,z,.877,1.058,3.87,10,.242)
+  b.put('box','#715747',x,6.318,z,1.127,.154,1.292)
+  b.put('box','#3f3833',x,6.467,z,.612,.171,.699)
+  for(const s of [-1,1]) b.put('box',iron,x+s*.327,6.592,z,.036,.275,.49)
+  b.put('box','#403739',x,outlet-.04,z,.926,.08,.98)
+  const {width,run,rise,tread}=landing
+  for(const step of treads) {
+    b.board('#894728',landing.x,step.height/2,step.z,width,step.height,tread)
+    b.board('#d69257',landing.x,step.height-.019,step.z-tread/2,width,.038,.036)
+  }
+  const pitch=Math.atan2(2*rise,run)
+  b.put('plank','#c58149',landing.x,rise-.049,-2+run/2-.05*Math.sin(pitch),
+    width,.1,Math.hypot(run,2*rise),pitch)
+  // Hanging lantern above the bench. Its diffuser and the reflected
+  // light on the boards share the H04 pendant envelope.
+  const lx=3.58, lz=1.51
+  b.put('box',iron,lx,3.082,lz,.021,.601,.021)
+  b.put('plank','#ffdb91',lx,2.57,lz,.234,.313,.234)
+  for(const side of [-1,1]){
+    b.put('box',iron,lx,2.57+side*.171,lz,.319,.036,.319)
+    for(const t of [-1,1]) b.put('box',iron,lx+side*.121,2.57,lz+.121*t,.023,.343,.023)
+  }
+  b.put('pot',iron,lx,2.807,lz,.12,.109,.441,Math.PI)
+  // The stack is tucked under the tea planks, inside the table proxy.
+  for(let j=0;j<3;j++) for(let i=0;i<5-j;i++) {
+    const u=-3.35+(i-2+j*.5)*.216, v=.122+j*.181
+    b.put('log',i%2 ? '#60432b':'#744926',u,v,.32,.216,.61,.216,Math.PI/2)
+    b.put('pot','#e4ab6b',u,v,.011,.176,.013,.176,-Math.PI/2)
+    b.put('pot','#b57a46',u+.012,v,.003,.092,.01,.092,-Math.PI/2)
+  }
+  for(const side of [-1,1]){
+    const u=side*3.23
+    for(const s of [-1,1]) b.put('box',iron,u+s*.138,2.673,-1.45,.015,.65,.015,0,0,s*.414)
+    b.put('pot','#70452d',u,2.346,-1.45,.521,.222,.521)
+    for(let j=0;j<4;j++) b.put('pot','#c68754',u,2.269+j*.051,-1.45,.431+j*.033,.025,.431+j*.033)
+    for(let i=0;i<7;i++) {
+      const a=i*2.4
+      b.put('bush',i%3 ? '#ea85aa':'#fff3cd',u+.084*Math.sin(a),2.322,-1.45+.084*Math.cos(a),
+        .57,.351+.066*Math.cos(a*3),.57,0,a)
+    }
+  }
 }

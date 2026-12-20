@@ -277,7 +277,7 @@ function View(props: Props & { profile: Graphics }) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
-    effects.update(pose.current,steady)
+    effects.update(pose.current,steady,session.fixtures.fire ? session.fixtures.warmth : 0)
     uniforms.ringGain.value = steady ? .42 : 1
     field.update(pose.current)
     const eye = motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)

@@ -270,3 +270,35 @@ describe('VA-08', () => {
     expect(impacts).toBeGreaterThan(0)
   })
 })
+
+it.each(['low','medium','high'] as const)('VA-08B H08 borrows bounded wind-driven smoke slots through ten showers on %s',level=>{
+  const air=new Surroundings(level==='low')
+  const view=traces(air,level)
+  const motes=view.group.getObjectByName('litter and insects') as InstancedMesh
+  const matrix=motes.instanceMatrix
+  const p=foot(0,-17)
+  const smoke=()=>Array.from({length:motes.count},(_,i)=>new Matrix4().fromArray(matrix.array,i*16).elements)
+    .filter(m=>m[13]!>=6.74)
+  const n=level==='low' ? 5 : 9
+  for(let cycle=0;cycle<10;cycle++){
+    air.time+=.75
+    air.rain=cycle%2
+    air.sky.value.windX=1
+    view.update(p,false,1)
+    const east=smoke()
+    expect(east).toHaveLength(n)
+    expect(motes.count).toBeLessThanOrEqual(matrix.count)
+    air.sky.value.windX=-1
+    view.update(p,false,1)
+    const west=smoke()
+    expect(west.some((m,i)=>east[i]![12]!-m[12]!>.6)).toBe(true)
+    view.update(p,false,0)
+    expect(smoke()).toHaveLength(0)
+    expect(motes.instanceMatrix).toBe(matrix)
+  }
+  view.update(p,true,1)
+  expect(motes.count).toBe(0)
+  view.update({x:0,z:-40},false,1)
+  expect(smoke()).toHaveLength(0)
+  disposeScene(view.group)
+})

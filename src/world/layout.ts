@@ -191,8 +191,8 @@ for (const { id, x, z, w, d, h, door } of buildings) {
   }
 }
 for (const s of [-1, 1]) {
-  for (const x of [2.1, 4.8]) add('post', 'porch' + s * x, x * s, -1.45, 0.22, 0.22, 3.19)
-  add('planter', 'flowerpot' + s, 3.61 * s, -1.14, 0.69, 0.69, 1.04)
+  for (const x of [2.1, 4.8]) add('post', 'porch' + s * x, x * s, -1.45, .35, .35, 3.19)
+  add('planter', 'flowerpot' + s, 3.61 * s, -1.14, 0.69, 0.69, .72)
   add('fence', 'porch-side' + s, 4.8 * s, 0.22, 0.13, 3.3, 0.9)
   add('fence', 'porch-front' + s, 3.45 * s, -1.45, 2.7, 0.14, 0.9)
   add('rope', 'dock' + s, 1.35 * s, -15.35, 0.34, 6.65, 1)

@@ -120,7 +120,7 @@ export function traces(air: Surroundings, level: Graphics['level'] = air.budget=
         if (air.shelter.height(u,v,.12)) continue
         const floor = groundAt(u,v)
         if (floor.support !== 'dock' && (bank(u,v)<.6 || floor.material==='grass' || floor.support==='garden')) continue
-        const lift = .025 + age*(.81-4.905*age)
+        const lift = floor.height + .025 + age*(.81-4.905*age)
         const side = seed.x-.5
         points.setXYZ(count,u+age*side,lift,v)
         alpha.setX(count++,opacity)
@@ -141,9 +141,9 @@ export function traces(air: Surroundings, level: Graphics['level'] = air.budget=
     lines.setDrawRange(0,count)
     points.needsUpdate = alpha.needsUpdate = true
   }
-  function update(p: Point, steady: boolean) {
+  function update(p: Point, steady: boolean, smoke = 0) {
     shower(p,steady)
-    motes.update(p,steady)
+    motes.update(p,steady,smoke)
     marks.count = drops.count = 0
     for (const m of air.prints) {
       const t = m.age/limits.printLife

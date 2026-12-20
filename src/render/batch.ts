@@ -9,7 +9,6 @@ import {
   Color,
   CylinderGeometry,
   DodecahedronGeometry,
-  DoubleSide,
   Group,
   InstancedMesh,
   InstancedBufferAttribute,
@@ -211,6 +210,14 @@ export class Batch {
             float contact = texture2D(contactMap,.5+timber.xz*vec2(1.,-1.)/${fieldSpan}.).g;
             diffuseColor.rgb *= (1.-shade)*(.24+.76*contact);
           }
+          if (abs(timber.z)<2. && abs(timber.x)<5.2) {
+            vec3 offset = abs(timber-vec3(3.58,2.57,1.51));
+            float bulb = float(all(lessThan(offset,vec3(.12,.16,.12))));
+            float halo = 1./(1.+dot(offset,offset)*5.);
+            totalEmissiveRadiance += vec3(1.,.46,.12)*room.x*(bulb*3.3+diffuseColor.rgb*halo*1.78);
+            float corner = smoothstep(.0,.38,abs(timber.z-1.918));
+            diffuseColor.rgb *= .69+.31*max(corner,smoothstep(0.,.45,timber.y));
+          }
           // Diffuse interreflection in the two enclosed timber rooms only.
           // Gate at the wall midplanes, including the front and back gables.
           if (walker.z > .5 && timber.y < 6.1 && abs(timber.z-6.) < 4.5) {
@@ -295,14 +302,16 @@ export class Batch {
         float skyBand = smoothstep(.05,.52,normal.y) * (.45 + .55*edge);
         outgoingLight += vec3(.036,.077,.085)*skyBand;
         diffuseColor.a += edge*.31 + skyBand*.038;
-        if (abs(pane.z-${picture.z}.)<.01 && pane.x>${picture.left} && pane.x<${picture.right})
-          diffuseColor.a *= .27+.47*edge;
+        if (abs(pane.z-${picture.z}.)<.01 && pane.x>${picture.left} && pane.x<${picture.right}) {
+          diffuseColor.a = .032+.34*edge;
+          outgoingLight = mix(outgoingLight,vec3(.52,.69,.81)*lightState.x,.42*edge);
+        }
         // Only the outside skin of each pane. World coordinates keep the
         // menisci attached as the camera passes through the doorway.
         bool roof = paneNormal.y > .8;
         vec2 grid = (roof ? pane.xz : vec2(pane.x+pane.z,pane.y*.81))*12.;
         float aa = min(.14,length(fwidth(grid))*.39);
-        if (damp > .001 && (roof || dot(paneNormal.xz,pane.xz-14.) > 3.8)) {
+        if (damp > .001 && (roof || (pane.x>8. && dot(paneNormal.xz,pane.xz-14.) > 3.8))) {
           vec3 h = fract(floor(grid).xyx*vec3(.1031,.103,.0973));
           h += dot(h,h.yzx+33.33);
           vec2 seed = fract((h.xx+h.yz)*h.zy);
@@ -346,7 +355,7 @@ export class Batch {
       },
       pane: () => {
         const glass = new MeshStandardMaterial({
-          transparent: true, opacity: .105, roughness: .23, depthWrite: false, side: DoubleSide,
+          transparent: true, opacity: .198, roughness: .23, depthWrite: false,
         })
         glass.onBeforeCompile = finishGlass
         return [new BoxGeometry(), glass]

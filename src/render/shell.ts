@@ -60,3 +60,47 @@ export function shell(b: Batch, height: number) {
     for (const s of [-1,1]) b.board(oak,s*3.34,3.954,at,2.05,.143,.135,-s*.574)
   }
 }
+
+// Outside faces only. The picture window, door swing and ridge all
+// remain cuts in the same shell as the room.
+export function facade(b:Batch, height:number) {
+  const oak='#9e5a31', light='#d29659', umber='#66351e'
+  const ridge=height+5*gable.slope
+  const angle=Math.atan(gable.slope)
+  const face=picture.z-gable.overhang-.13
+  const peak=ridge-.22
+  // Recessed gable boards, double bargeboards and a pegged king post.
+  for(let i=-17;i<=17;i++){
+    const h=peak-3.63-Math.abs(i*.247)*gable.slope
+    b.board(i%3 ? '#c1814a' : '#ce8952',i*.247,3.63+h/2,1.866,.244,h,.088)
+  }
+  b.board(oak,0,3.81,face,8.96,.22,.22)
+  b.board(oak,0,4.93,face,.253,2.31,.252)
+  for(const s of [-1,1]){
+    const span=5+gable.eave
+    b.board(oak,s*span/2,ridge-span*gable.slope/2,face,span/Math.cos(angle),.284,.21,-s*angle)
+    b.board(light,s*span/2,ridge-span*gable.slope/2+.065,face-.114,span/Math.cos(angle),.053,.041,-s*angle)
+    b.board(umber,s*1.07,4.415,face,2.316,.19,.186,s*.476)
+    for(const [x,y] of [[.07,3.82],[.07,5.86],[2.04,4.91],[3.98,3.82]] as const)
+      b.put('pot','#45362c',s*x,y,face-.141,.067,.035,.067,Math.PI/2)
+    // Overlapping slate courses follow the slope, sharing the box batch.
+    for(let i=0;i<19;i++){
+      const u=span*(i+.5)/19
+      b.put('box',i%3 ? '#41464b':'#4e5053',s*u,ridge-u*gable.slope+.088,6,
+        span/19/Math.cos(angle)+.018,.043,9.48,0,0,-s*angle+.05*s)
+    }
+    b.board(umber,s*5.09,1.72,2,.235,3.45,.31)
+    b.board(oak,entry.x+s*1.003,1.295,1.836,.167,2.59,.178)
+    b.board(light,entry.x+s*.935,1.26,1.74,.037,2.52,.033)
+  }
+  for(let i=-5;i<=5;i++) b.board('#bc7849',entry.x+i*.182,3.044,1.85,.18,.86,.103)
+  b.board(umber,entry.x,2.599,1.82,2.297,.188,.21)
+  b.board(light,entry.x,2.71,1.785,2.376,.056,.25)
+  const centre=(picture.left+picture.right)/2
+  for(const x of [picture.left,picture.right]) b.board(oak,x,1.81,1.842,.129,2.58,.156)
+  for(const y of [picture.sill,picture.head]){
+    b.board(umber,centre,y,1.808,4.684,.135,.209)
+    b.board(light,centre,y+.061,1.776,4.746,.041,.251)
+  }
+  for(let i=0;i<16;i++) b.board(oak,picture.left+.14+i*.275,.25,1.87,.272,.479,.088)
+}

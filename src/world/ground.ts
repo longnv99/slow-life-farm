@@ -26,6 +26,26 @@ export const paving = Array.from({ length: 5 }, (_, i) => ({
   x: 14 + (i%2 ? .036 : -.036), z: 7.13 + i*.47, w: 1.24, d: .45,
 }))
 const stone = flat('stone', 'paving')
+// The existing room and pier share a datum. Two shallow treads rise
+// above the exposed approach, then drain back to deck level under cover.
+export const landing = { x: -.26, width: 2.56, front: -2.92, tread: .46, rise: .075, run: .94 }
+const pitch = 2*landing.rise/landing.run
+const length = Math.hypot(1,pitch)
+const ramp = { ...porch, normal: { x:0, y:1/length, z:pitch/length } }
+export const treads = [1,2].map(i => ({
+  ...porch, height:i*landing.rise, z:landing.front+(i-.5)*landing.tread,
+}))
+export const flags = { start:-10.5, crossing:-5, row:.5, width:.79, bend:-.18, joint:.038 }
+function flagstone(x:number,z:number) {
+  if (Math.abs(z-flags.crossing)<.5) return false
+  const row = Math.floor((z-flags.start)/flags.row)
+  const v = Math.abs(z-flags.start-(row+.5)*flags.row)
+  const u = Math.abs(x-flags.bend*Math.sin(row*1.26))
+  const dx = Math.max(0,Math.abs(u-flags.width*.5)-flags.width*.5+.13)
+  const dz = Math.max(0,v-flags.row*.5+.13)
+  return dx*dx+dz*dz < (.13-flags.joint)**2
+}
+const wetStone = { ...stone, wet:true }
 const waterside = { ...path, wet: true }
 const shallows = { ...grass, wet: true, support: 'pond' }
 const plots = bodies.filter(b => b.kind === 'plot' && b.id.startsWith('plot-'))
@@ -63,6 +83,11 @@ export const groundAt: Ground = (x, z) => {
     if (Math.abs(z - front) <= player.radius + 0.12) return board ? b.threshold : b.entrance
     if (z > front && z <= b.z + b.d / 2) return board ? b.board : b.floor
   }
+  if (Math.abs(x-landing.x) <= landing.width/2 && z >= landing.front && z < -2+landing.run) {
+    if (z < -2) return treads[z < landing.front+landing.tread ? 0 : 1]!
+    return { ...ramp, height: pitch*(landing.run-2-z) }
+  }
+  if (Math.abs(x)<1 && z>flags.start && z<landing.front && flagstone(x,z)) return z < -7 ? wetStone : stone
   if (Math.abs(x) <= 5.1 && z >= -2 && z < 2) return porch
   if (x > 8 && x < 31 && z > -4 && z < 5)
     for (const plot of plots)
