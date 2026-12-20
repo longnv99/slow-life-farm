@@ -426,3 +426,9 @@ Chủ dự án giao nhân rộng sau khi duyệt mẫu cửa kho. Phiên `arch09
 **Development Acceptance** · Nhóm phát triển kiểm phần giao với PB-05B và D105 trước khi ghép, kiểm lại VA-04 ở bản tích hợp. Rủi ro gồm đường đi và touch từng trượt, che phao, trượt tay, khựng lúc gương hiện lại hoặc giật cá và chi phí shader. Cô lập phần có lỗi nghiêm trọng, kẹt điều khiển, mất dữ liệu, sai thưởng hoặc vượt trần. Giữ phạm vi độc lập. Chủ dự án xét lại hình, lỗi và quyền đi tiếp sau bàn giao.
 
 **Release Acceptance** · Giữ mọi gate và lỗi cũ, kể cả D103 FAIL, D104 bị ngắt, PA02-01 FAIL, VA03A-01–03 và E08-01/02. Đối chiếu VA-03A và VA-04 tại 09.9. QA kiểm P2 ở bến trên máy đại diện và các nền tảng thật trước nghiệm thu tương ứng, tổng hợp ở 11 hoặc trước phát hành. Chưa duyệt mỹ thuật 09.4.
+
+## D107 · 20/12/2026 · Điều tra hồi quy trong 09.4
+
+**Development Acceptance** · Chủ dự án giao điều tra, sửa và kiểm lại trên nhánh PR #3 theo [D106](PROGRESS.md#d106). Giữ VA-04 PARTIAL. Đối chứng cùng ca, cùng Chromium và một worker trên main `845d25f` và PR `051c296`. Giữ toàn bộ [kết quả ban đầu](evidence/09.4/TESTS.md). [Hồ sơ ổn định](evidence/09.4/stabilization/README.md) tách lần chạy đủ cảnh, thăm dò ở viewport khác và phép cô lập chi phí dựng hình. Thêm kiểm tra giao dịch đã commit, không đổi giới hạn thời gian, chất lượng hay mô phỏng. Chưa cho phép tích hợp khi các luồng bắt buộc còn FAIL.
+
+**Release Acceptance** · Chưa đạt. Phép cô lập chỉ phục vụ chẩn đoán. Giữ các lỗi trước, kiểm tương tác thật và P2 dock theo cùng điều kiện trên hai bản bằng GPU đại diện. D105 chỉ duyệt tay. Chủ dự án giữ quyền duyệt hình 09.4 và quyết định tiếp theo. Không merge, deploy hoặc mở 09.5.

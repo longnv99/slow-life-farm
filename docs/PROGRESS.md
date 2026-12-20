@@ -31,12 +31,24 @@
 | [09.2D · Wind, Environmental Interaction, Distribution & LOD](../phases/09.2-vegetation.md) | PARTIAL | [VA-02 tích lũy](evidence/09.2D/README.md) · [Clip và so ảnh](evidence/09.2D/review.html) · [Chi phí](evidence/09.2D/cost.json) · [PA-01 sau mất focus](evidence/09.2D-PA01/README.md). D99 duyệt mỹ thuật A–D. D100 xác nhận bản sửa tại 726f8d1. |
 | [09.3 · Architecture & Interior](../phases/09.3-architecture.md) | PARTIAL | D101 duyệt [mẫu cửa kho](evidence/09.3-store/review.html). D102 đã nhân rộng, [duyệt hình](evidence/09.3/review.html) tại 79e6c81 theo D103. |
 | [09.3A · First-person Hands, Tools & Animation](../phases/09.3A-hands.md) | PARTIAL | [VA-03A](evidence/09.3A/README.md) · 5 nhóm đã triển khai. [Art Approval: APPROVED · D105](evidence/09.3A/review.html). |
-| [09.4 · Water & Fishing Visuals](../phases/09.4-water.md) | PARTIAL | [VA-04](evidence/09.4/README.md) · A–H đã triển khai. [Ảnh và clip](evidence/09.4/review.html). Chờ duyệt hình và nghiệm thu. |
+| [09.4 · Water & Fishing Visuals](../phases/09.4-water.md) | PARTIAL | [VA-04](evidence/09.4/README.md) · A–H đã triển khai. [Điều tra D107](#d107). [Ảnh và clip](evidence/09.4/review.html). Chờ duyệt hình và nghiệm thu. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d107"></a>
+
+## 09.4 · D107 · 20/12/2026 · Điều tra hồi quy · VA-04 PARTIAL
+
+**Phạm vi** · [PR #3](https://github.com/longnv99/slow-life-farm/pull/3), main `845d25f`, trước điều tra `051c296`, session `stable094`, một worker. [Hồ sơ đối chứng](evidence/09.4/stabilization/README.md). Giữ [kết quả ban đầu](evidence/09.4/TESTS.md) và D106. Cùng 5 ca có 0 PASS khi vẽ đủ và 5 qua trong phép cô lập không có hình học trên mỗi bản. Điều này khoanh vùng ảnh hưởng của dựng hình phần mềm trong mẫu đã thử. Chưa loại trừ lỗi mới ở ca khác.
+
+**Kết quả tại `cf4b7c7`** · Mẫu 5 ca sau sửa đạt 1/5. Tính thêm FISH-05, 2 PASS và 4 FAIL với cảnh đầy đủ. SAVE-01 v6 và FISH-05 qua. V5 kiểm đúng dữ liệu, trượt click mở túi. P08 và PB-02 chuột trượt walk. Loading trượt chờ footer. 27 ca đi hết ở các lượt cô lập trên PR, chỉ phục vụ chẩn đoán. Static, typecheck, lint, build, 48 selector, 375 unit đạt. T2 Extended, discovery đủ 106 ID. Chưa chạy lại toàn bộ hoặc đo P2 trên Cloud.
+
+**Development Acceptance** · Giới hạn trong [D107](DECISIONS.md). Đã đồng bộ lúc khôi phục, kiểm SAVE-01 từ một trang cùng origin và thêm unit P08 theo tick khi khung dài. Không đổi game hay dữ liệu. Giữ VA04-01 OPEN, các lỗi cũ và điểm dừng tại PR.
+
+**Release Acceptance** · Chưa đạt. Cần Chromium vẽ đủ trên GPU thật, P2 ở bến với baseline phù hợp, thiết bị thật và quyết định mỹ thuật của chủ dự án. Giữ hình D105 và [hồ sơ D106](evidence/09.4/review.html), không mở 09.5.
 
 <a id="d106"></a>
 

@@ -1,6 +1,6 @@
 ## 09.4 · Hồ và trải nghiệm câu cá
 
-**Draft · VA-04 PARTIAL**. Nhánh `phase/09.4-water-fishing` từ `845d25f`, so với main. D106 cho triển khai A–H có điều kiện. Giữ duyệt tay D105, các FAIL cũ và điểm dừng trước 09.5.
+**PR #3 · VA-04 PARTIAL · Chưa sẵn sàng merge**. Nhánh `phase/09.4-water-fishing` từ `845d25f`, so với main. D106 cho triển khai A–H có điều kiện. Giữ duyệt tay D105, các FAIL cũ và điểm dừng trước 09.5.
 
 - Mặt hồ theo bờ, Fresnel, phản xạ theo gương gần nhất, nền sỏi khúc xạ cục bộ, hướng gió và vòng mưa. Không thêm render target hay pass toàn cảnh.
 - Cần graphite, cán bần, máy câu, bốn khoen và dây có viền. Giữ socket, rig và quỹ đạo. Phao không báo trước Bite. Dùng chung giọt cho điểm rơi, cá vùng, nâng và thả sau khi ghi.
@@ -14,7 +14,16 @@
 
 Ở V4, draw chính 69 → 42, lượt gương gần nhất giữ 18, tam giác chính 423.905 → 439.487. Buffer +332.652 byte, một chương trình shader thêm, texture giữ 13. Chưa đo p99 hay GPU trên Iris Xe.
 
-Typecheck, lint, build, 48 selector và 374 unit đạt. Chromium 8/106 đạt, 98 trượt, gồm 35 ca walk ở support.ts:84 và 10 ca chờ mở ở support.ts:59. SAVE-01 còn FAIL. Hai luồng kiểm trực tiếp qua IndexedDB ghi nhận đúng một cá khi bấm đúp. FISH-05 túi đầy qua. Giữ VA03A-03, E08-01 và PA02-01. Chưa có nghiệm thu phần cứng P2, duyệt hình 09.4 hoặc Release Acceptance.
+### Điều tra hồi quy
+
+[Chi tiết đối chứng và kết quả sau sửa](https://github.com/longnv99/slow-life-farm/blob/phase/09.4-water-fishing/docs/evidence/09.4/stabilization/README.md)
+
+- Lượt gốc D106 có 8/106 Chromium đạt, 98 trượt. 44 ca dừng trong walk, 12 khi ngắm, 15 khi mở cảnh hoặc chờ UI, 6 khi chờ di chuyển hay dữ liệu và 21 ca khác. FISH-05 qua, cả hai SAVE-01 trượt.
+- Trước sửa kiểm thử, cùng 5 ca đạt 0/5 trên main và 0/5 trên PR với SwiftShader, một worker. Lần thăm dò riêng không xử lý hình học đạt 5/5 trên mỗi bản. Trên bốn khung kéo dài, input W đã nhận nhưng chỉ tiến 20 tick. Mesa llvmpipe cũng trượt walk. Không dùng phép cô lập, ảnh hoặc FPS của nó để nghiệm thu.
+- Sửa cách chờ sau reload, quan sát giao dịch từ một tài liệu cùng origin và kiểm toàn bộ snapshot trước quyết định. Thêm unit P08 qua khung trễ, nhấn slot và giữ chuột trước tick tiếp theo. Không tăng timeout hoặc giảm độ chi tiết.
+- Phép cô lập qua G02, G05 chuột/chạm, G06, P08, FISH-05, SAVE-01, hái hai lần và giao dịch bị hủy. Không thấy mất dữ liệu hay thưởng lặp trong mẫu này. Giữ VA04-01, VA04-02, VA03A-03, E08-01 và PA02-01. Chưa có nghiệm thu P2 trên phần cứng, duyệt hình 09.4 hoặc Release Acceptance.
+
+**Sau sửa kiểm thử `cf4b7c7`** · Cùng mẫu 5 ca trên SwiftShader đạt 1/5. Thêm FISH-05, kết quả từng ca cuối là 2 PASS và 4 FAIL. SAVE-01 v6 và FISH-05 qua. V5 xác nhận đúng dữ liệu nhưng trượt thao tác mở túi. Loading trượt chờ HUD, P08 và PB-02 chuột trượt walk. 27 ca đi hết ở các lượt cô lập trên nhánh, không tính vào nghiệm thu. Static, typecheck, lint, build, 48/48 selector và 375/375 unit qua. Discovery khớp 106 ID. Giữ T2 Extended và P2 dock cho máy đại diện. Chưa chạy lại toàn bộ 106 ca.
 
 ### Playtest
 

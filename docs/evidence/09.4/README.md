@@ -4,6 +4,8 @@
 
 **VA-04 PARTIAL** · D106 cho phép triển khai A–H trên `845d25f`. Chờ chủ dự án duyệt hình. Chưa có P2 trên máy thật hoặc Release Acceptance.
 
+**Cập nhật sau D106** · [Điều tra và ổn định trên PR #3](stabilization/README.md). Phần dưới ghi kết quả ở mốc triển khai ban đầu.
+
 ## Xem tại bến
 
 | Trước · 845d25f | Sau · 09.4 |

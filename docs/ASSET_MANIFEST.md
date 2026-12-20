@@ -5,6 +5,8 @@
 - Mã GLSL, vành nước, sỏi, gợn mưa, ánh phản xạ, thân cần graphite, cán bần, khoen, guồng, phao và giọt do dự án tạo trong [water](../src/render/water.ts), [rodModel](../src/render/rodModel.ts) và [tackle](../src/render/tackle.ts). Tái dùng Loft, vân nhiễu bầu trời và mã sinh hiện có. Vân bần theo hạt riêng 932. Không nhập GLB, ảnh, âm thanh, phông hay thư viện ngoài. Không có giấy phép mới.
 - Dùng màu đỉnh, vật liệu Three và bộ đệm động. Không thêm texture hay render target. Thu hồi bằng vòng đời View, disposeScene và dispose hình học mặt hồ. Giữ nguyên chuẩn tay D105. [Ảnh và clip](evidence/09.4/review.html) do dự án chụp từ build, ngoài dist. [Chi phí](evidence/09.4/README.md) · Chờ duyệt hình 09.4.
 
+- [Điều tra hồi quy](evidence/09.4/stabilization/README.md) giữ nguyên tài sản và bản dựng hình D106. Không dùng ảnh của phiên chẩn đoán tách hình học làm minh chứng mỹ thuật.
+
 ## 09.3A · Tay góc nhìn thứ nhất · 20/12/2026
 
 - [D105](DECISIONS.md) · Art Approval: APPROVED. Dùng [bản duyệt](evidence/09.3A/review.html) `d9474ca` (Lake-BVoIqD-p, tích hợp tại `dfc7562`) để so các phase sau ở cùng góc và tick. Giữ tiếp xúc 3D gần và theo hình chiếu ở xa, dáng ngón theo vật và loài, cổ tay áo, nhịp nắm–nhả khi pha trà, hồi lực cuốc, tay đỡ bình và đồng bộ hai tay theo tải guồng. Không thay asset trong D105.

@@ -1,0 +1,154 @@
+{
+  "diagnostic": true,
+  "head": "051c296a612443f3cf43d8aff29a7351e3152b23",
+  "chunk": "Lake-0qLaCNEW.js",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "outcome": "page.waitForFunction: Timeout 12000ms exceeded.",
+  "events": [
+    {
+      "ms": 1075,
+      "event": "db-open",
+      "name": "slow-life-farm:world"
+    },
+    {
+      "ms": 13476,
+      "event": "HUD"
+    },
+    {
+      "ms": 18800,
+      "event": "ready",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "lakeLoadedMs": 844.1999999992549,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "ms": 18800,
+      "event": "start",
+      "tick": 0,
+      "status": "ready",
+      "z": 5.757596749512586e-9,
+      "draws": 149
+    },
+    {
+      "ms": 18830,
+      "event": "frame",
+      "tick": 0,
+      "status": "ready",
+      "z": 5.757596749512586e-9,
+      "draws": 192
+    },
+    {
+      "ms": 23169,
+      "event": "frame",
+      "tick": 5,
+      "status": "ready",
+      "z": 5.757596749512586e-9,
+      "draws": 235
+    },
+    {
+      "ms": 27393,
+      "event": "keydown",
+      "tick": 5,
+      "status": "ready",
+      "z": 5.757596749512586e-9,
+      "draws": 235
+    },
+    {
+      "ms": 27495,
+      "event": "frame",
+      "tick": 10,
+      "status": "ready",
+      "z": -0.054153274164100894,
+      "draws": 314
+    },
+    {
+      "ms": 32867,
+      "event": "getParameter",
+      "duration": 0.10000000149011612
+    },
+    {
+      "ms": 32867,
+      "event": "getUniformLocation",
+      "duration": 0
+    },
+    {
+      "ms": 32869,
+      "event": "getUniform",
+      "duration": 1.8999999985098839
+    },
+    {
+      "ms": 32893,
+      "event": "frame",
+      "tick": 15,
+      "status": "ready",
+      "z": -0.19660722184986296,
+      "draws": 393
+    },
+    {
+      "ms": 32893,
+      "event": "getParameter",
+      "duration": 0
+    },
+    {
+      "ms": 32893,
+      "event": "getUniformLocation",
+      "duration": 0.09999999776482582
+    },
+    {
+      "ms": 32931,
+      "event": "getUniform",
+      "duration": 38.30000000074506
+    },
+    {
+      "ms": 37609,
+      "event": "frame",
+      "tick": 20,
+      "status": "ready",
+      "z": -0.3786093093020537,
+      "draws": 472
+    },
+    {
+      "ms": 37609,
+      "event": "getParameter",
+      "duration": 0
+    },
+    {
+      "ms": 37609,
+      "event": "getUniformLocation",
+      "duration": 0
+    },
+    {
+      "ms": 37612,
+      "event": "getUniform",
+      "duration": 2.899999998509884
+    },
+    {
+      "ms": 42523,
+      "event": "frame",
+      "tick": 25,
+      "status": "ready",
+      "z": -0.6329880932547155,
+      "draws": 551
+    },
+    {
+      "ms": 47314,
+      "event": "keyup",
+      "tick": 25,
+      "status": "ready",
+      "z": -0.6329880932547155,
+      "draws": 551
+    },
+    {
+      "ms": 47333,
+      "event": "frame",
+      "tick": 30,
+      "status": "ready",
+      "z": -0.7886017857974966,
+      "draws": 630
+    }
+  ]
+}

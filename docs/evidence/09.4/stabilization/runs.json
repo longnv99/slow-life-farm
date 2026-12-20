@@ -1,0 +1,331 @@
+{
+  "fields": [
+    "testNumberInOriginalTESTS.md",
+    "status",
+    "durationMs"
+  ],
+  "session": "stable094",
+  "browser": "Chromium 156.0.8078.79",
+  "workers": 1,
+  "retries": 0,
+  "stages": {
+    "main": "845d25f",
+    "before": "051c296",
+    "readiness": "051c296 + readiness and snapshot checks",
+    "after": "Changes leading to cf4b7c7. SAVE-01 used the separate reader before it moved to the shared helper. FISH-05 first used the reader in fullbag and run-xYe6hI."
+  },
+  "runs": [
+    {
+      "run": "run-2w7Sxo",
+      "stage": "main",
+      "mode": "standard",
+      "results": [
+        [66, "failed", 19594],
+        [74, "failed", 18235]
+      ]
+    },
+    {
+      "run": "run-mkhzxx",
+      "stage": "main",
+      "mode": "standard",
+      "results": [
+        [45, "failed", 51455]
+      ]
+    },
+    {
+      "run": "run-wWkrOC",
+      "stage": "main",
+      "mode": "standard",
+      "results": [
+        [79, "failed", 17221]
+      ]
+    },
+    {
+      "run": "run-qsCgC9",
+      "stage": "main",
+      "mode": "standard",
+      "results": [
+        [8, "failed", 57906]
+      ]
+    },
+    {
+      "run": "run-xAhdVV",
+      "stage": "before",
+      "mode": "standard",
+      "results": [
+        [66, "failed", 29958],
+        [74, "failed", 29074]
+      ]
+    },
+    {
+      "run": "run-wh91XD",
+      "stage": "before",
+      "mode": "standard",
+      "results": [
+        [45, "failed", 49759]
+      ]
+    },
+    {
+      "run": "run-5sDvax",
+      "stage": "before",
+      "mode": "standard",
+      "results": [
+        [79, "failed", 17398]
+      ]
+    },
+    {
+      "run": "run-S780C0",
+      "stage": "before",
+      "mode": "standard",
+      "results": [
+        [8, "failed", 55601]
+      ]
+    },
+    {
+      "run": "run-qejDBG",
+      "stage": "readiness",
+      "mode": "standard",
+      "results": [
+        [66, "failed", 84168],
+        [74, "failed", 16915]
+      ]
+    },
+    {
+      "run": "run-OcGYGk",
+      "stage": "after",
+      "mode": "standard",
+      "results": [
+        [66, "failed", 66926],
+        [74, "passed", 34687]
+      ]
+    },
+    {
+      "run": "run-YIh8zI",
+      "stage": "after",
+      "mode": "standard",
+      "results": [
+        [45, "failed", 53090]
+      ]
+    },
+    {
+      "run": "run-7V9e55",
+      "stage": "after",
+      "mode": "standard",
+      "results": [
+        [8, "failed", 59914]
+      ]
+    },
+    {
+      "run": "run-cFUPYG",
+      "stage": "after",
+      "mode": "standard",
+      "results": [
+        [43, "failed", 44741]
+      ]
+    },
+    {
+      "run": "run-xYe6hI",
+      "stage": "after",
+      "mode": "standard",
+      "results": [
+        [43, "passed", 34197]
+      ]
+    },
+    {
+      "run": "run-DqGDM1",
+      "stage": "after",
+      "mode": "standard",
+      "results": [
+        [79, "failed", 17417]
+      ]
+    },
+    {
+      "run": "fullbag",
+      "stage": "after",
+      "mode": "no-geometry",
+      "results": [
+        [43, "passed", 10773]
+      ]
+    },
+    {
+      "run": "line",
+      "stage": "readiness",
+      "mode": "no-geometry",
+      "results": [
+        [41, "passed", 54316],
+        [42, "passed", 81534],
+        [44, "passed", 56582],
+        [46, "passed", 58773]
+      ]
+    },
+    {
+      "run": "main-control",
+      "stage": "main",
+      "mode": "no-geometry",
+      "results": [
+        [8, "passed", 20979],
+        [45, "passed", 14101],
+        [66, "passed", 15096],
+        [74, "passed", 11355],
+        [79, "passed", 12183]
+      ]
+    },
+    {
+      "run": "money",
+      "stage": "readiness",
+      "mode": "no-geometry",
+      "results": [
+        [9, "passed", 20185],
+        [10, "passed", 8428],
+        [30, "passed", 21784],
+        [34, "passed", 18893],
+        [43, "passed", 8782],
+        [66, "passed", 12109],
+        [74, "passed", 9076]
+      ]
+    },
+    {
+      "run": "persistence",
+      "stage": "after",
+      "mode": "no-geometry",
+      "results": [
+        [66, "passed", 14062],
+        [74, "passed", 9227]
+      ]
+    },
+    {
+      "run": "pr-control",
+      "stage": "before",
+      "mode": "no-geometry",
+      "results": [
+        [8, "passed", 21302],
+        [66, "passed", 12734],
+        [74, "passed", 9125]
+      ]
+    },
+    {
+      "run": "pr1",
+      "stage": "before",
+      "mode": "partial-gl-flag",
+      "results": [
+        [8, "failed", 44484],
+        [9, "timedOut", 67694],
+        [34, "failed", 43481],
+        [43, "failed", 37244],
+        [45, "failed", 41744],
+        [66, "failed", 23220],
+        [74, "passed", 41990],
+        [79, "failed", 17034]
+      ]
+    },
+    {
+      "run": "probe2",
+      "stage": "before",
+      "mode": "no-geometry",
+      "results": [
+        [45, "passed", 15606],
+        [79, "passed", 9171]
+      ]
+    },
+    {
+      "run": "short",
+      "stage": "readiness",
+      "mode": "667x375",
+      "results": [
+        [66, "failed", 40245],
+        [74, "passed", 38000],
+        [79, "failed", 18573]
+      ]
+    },
+    {
+      "run": "short2",
+      "stage": "after",
+      "mode": "667x375",
+      "results": [
+        [66, "failed", 59588],
+        [74, "passed", 29647]
+      ]
+    },
+    {
+      "run": "warehouse",
+      "stage": "after",
+      "mode": "no-geometry",
+      "results": [
+        [67, "passed", 13226],
+        [68, "passed", 10770],
+        [69, "passed", 18496],
+        [70, "passed", 5560],
+        [71, "passed", 22800],
+        [72, "passed", 21388],
+        [73, "passed", 10180],
+        [75, "passed", 10732],
+        [76, "passed", 15679],
+        [77, "passed", 13969],
+        [78, "passed", 5492],
+        [80, "passed", 15825],
+        [81, "passed", 16603]
+      ]
+    }
+  ],
+  "fishing": [
+    {
+      "run": "line",
+      "input": "mouse",
+      "phases": [
+        "Charging",
+        "Casting",
+        "Waiting",
+        "Bite",
+        "Reeling",
+        "Caught"
+      ],
+      "changes": 12,
+      "pending": {
+        "id": 1,
+        "species": "tilapia",
+        "cm": 24.4,
+        "kg": 0.42
+      },
+      "after": {
+        "tilapia": {
+          "count": 1,
+          "kept": 1,
+          "consumed": 0,
+          "cm": 24.4,
+          "kg": 0.42
+        }
+      },
+      "inBag": 1
+    },
+    {
+      "run": "line",
+      "input": "touch",
+      "phases": [
+        "Charging",
+        "Casting",
+        "Waiting",
+        "Bite",
+        "Reeling",
+        "Caught"
+      ],
+      "changes": 16,
+      "pending": {
+        "id": 1,
+        "species": "grass",
+        "cm": 58.2,
+        "kg": 2.61
+      },
+      "after": {
+        "grass": {
+          "count": 1,
+          "kept": 0,
+          "consumed": 0,
+          "cm": 58.2,
+          "kg": 2.61
+        }
+      },
+      "inBag": 0
+    }
+  ],
+  "note": "The results are separate observations. Only standard runs exercise the default test setup. No-geometry and partial-gl-flag runs are diagnostic only. No performance or visual acceptance."
+}
