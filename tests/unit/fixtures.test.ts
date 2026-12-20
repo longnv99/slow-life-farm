@@ -1,3 +1,5 @@
+import { bedside, picture, traySlots } from '../../src/world/cabin'
+import { nearPlane } from '../../src/core/camera'
 import { worldVersion } from '../../src/persistence/world'
 import { expect, it, vi } from 'vitest'
 import { homePose } from '../../src/core/preview'
@@ -7,7 +9,7 @@ import { createFarm } from '../../src/farm/farm'
 import { allowed } from '../../src/animals/ai'
 import { Interaction } from '../../src/world/interaction'
 import { gap, targetAt, travel, walkable } from '../../src/world/navigation'
-import { bodies, glassDoor, player } from '../../src/world/layout'
+import { bodies, glassDoor, land, player } from '../../src/world/layout'
 import { furniture } from '../../src/render/fixtures'
 import { presentContacts } from '../../src/render/contact'
 import { expanded } from '../fullFarm'
@@ -18,7 +20,7 @@ function scene() {
   s.status = 'ready'
   return { s, f: s.fixtures, i: new Interaction(s) }
 }
-const front = () => ({ ...homePose(), yaw: Math.PI, pitch: 0 })
+const front = () => ({ ...homePose(), x:2.18, yaw: Math.PI, pitch: 0 })
 it.each([12, 30, 60, 90, 144])('PB-03 H01 at %i Hz matches model, collider, sight and stop cue, independent of farm speed', hz => {
   const { s, f, i } = scene()
   s.changeSpeed(4)
@@ -27,7 +29,7 @@ it.each([12, 30, 60, 90, 144])('PB-03 H01 at %i Hz matches model, collider, sigh
   i.update(p, 'act', dt, false, false, false, false, 'door', 1)
   i.update(p, 'act', dt, false, false, false, false, 'door', 1)
   expect(f.door.open).toBe(true)
-  expect(travel(p, 0, 5, s.obstacles).z).toBeLessThan(2)
+  expect(travel(p, 0, 4, s.obstacles).z).toBeLessThan(2)
   for (let frame = 0; frame < hz; frame++) {
     loop.advance(1/hz, () => s.step(dt, false, 'normal', p))
     model.update(f)
@@ -41,17 +43,17 @@ it.each([12, 30, 60, 90, 144])('PB-03 H01 at %i Hz matches model, collider, sigh
     expect(sound.play.mock.calls.length).toBe(f.door.moving ? 1 : 2)
   }
   expect(sound.play.mock.calls).toEqual([
-    ['latch',expect.objectContaining({x:0,z:2.15})],
+    ['latch',expect.objectContaining({x:2.18,z:2.15})],
     ['wood',expect.objectContaining({x:f.door.body.x,z:f.door.body.z})],
   ])
   expect(targetAt(p, s.targets())).toBeUndefined()
-  expect(targetAt({ ...p, z: 3, yaw: Math.PI/2 }, s.targets())).toBe(f.door.body)
-  expect(travel(p, 0, 5, s.obstacles).z).toBeCloseTo(5)
+  expect(targetAt({ ...p, z: 3, yaw: -Math.PI/2 }, s.targets())).toBe(f.door.body)
+  expect(travel(p, 0, 4, s.obstacles).z).toBeCloseTo(4)
   expect(s.contacts.snapshot()).toEqual([])
 })
 
 it('H01 refuses the swept arc and pauses for late entrants, then releases both sides', () => {
-  const { s, f } = scene(), p = front(), mid = { ...p, x: .1, z: 3.16 }
+  const { s, f } = scene(), p = front(), mid = { ...p, x: 2.08, z: 3.16 }
   expect(f.door.toggle(mid, [])).toBe(false)
   expect(f.door.toggle(p, [mid])).toBe(false)
   expect(f.door.toggle(p, [])).toBe(true)
@@ -60,7 +62,7 @@ it('H01 refuses the swept arc and pauses for late entrants, then releases both s
     expect(gap(mid.x, mid.z, f.door.body)).toBeGreaterThan(player.radius**2)
   }
   expect(f.door.blocked).toBe(true)
-  expect(travel(mid, 0, 2, s.obstacles).z).toBeGreaterThan(5)
+  expect(travel(mid, 0, 1.12, s.obstacles).z).toBeGreaterThan(4.25)
   for (let t = 0; t < 60; t++) s.step(dt, false, 'normal', p)
   expect(f.door.moving).toBe(false)
   expect(f.door.toggle(p, [])).toBe(true)
@@ -146,14 +148,14 @@ it.each(['drawer','window'] as const)('H02 H03 %s stops on its rail and can reve
   expect(b).toEqual(start)
   expect(panel.toggle(p, [])).toBe(true)
   for (let n = 0; n < 60; n++) s.step(dt, false, 'normal', p)
-  expect(b.x).toBeCloseTo(id === 'window' ? -.96 : .92)
+  expect(b.x).toBeCloseTo(id === 'window' ? -.96 : .12)
   expect(b.d).toBeCloseTo(id === 'window' ? .14 : .68)
   expect(panel.progress).toBe(1)
 })
 
 it('H04 requires write access, follows the visible switch and keeps manual until reset', () => {
   const { s, f, i } = scene()
-  const p = { ...homePose(), x: 1.6, z: 3.6, pitch: -.2 }
+  const p = { ...homePose(), x: 1, z: 3.6, pitch: -.2 }
   s.status = 'locked'
   i.update(p, 'act', dt)
   expect(f.light).toBe('auto')
@@ -169,7 +171,7 @@ it('H04 requires write access, follows the visible switch and keeps manual until
 it.each(['porch-seat','east','north','bed'])('H05 H06 %s exits even if entry is obstructed, no farm time skip', id => {
   const { f, s } = scene()
   const b = bodies.find(b => b.id === id)!
-  const p = { ...homePose(), x: b.x, z: b.z - b.d/2 - .65 }
+  const p = { ...homePose(), x: b.x, z: id==='bed' ? 7.1 : b.z - b.d/2 - .65 }
   f.use(b, p, [], 1)
   expect(f.rest).toBeDefined()
   const eye = { ...p, y: player.eye }
@@ -184,13 +186,14 @@ it.each(['porch-seat','east','north','bed'])('H05 H06 %s exits even if entry is 
 
 it.each(['cancel', 'interrupt', 'place'])('H12–14 %s reserves origin, checks rotated footprint at doorway and keeps a single object', op => {
   const { f, s, i } = scene()
-  const p = { ...homePose(), x: 1.72, z: 4.25, yaw: -Math.PI/2, pitch: -.69 }
+  const p = { ...homePose(), x: -1.36, z: 3.61, yaw: 1.416, pitch: -.739 }
   const origin = { ...f.flowers }
   i.update(p, 'act', dt)
   expect(f.preview).toBeDefined()
-  p.x = 1.24
-  p.z = 4.8
-  p.yaw = 0
+  p.x = .35
+  p.z = 4.16
+  p.pitch = -1.016
+  p.yaw = -.644
   i.update(p, 'act', dt)
   expect(f.reason).toContain('cửa')
   expect(f.flowers).toEqual(origin)
@@ -202,7 +205,7 @@ it.each(['cancel', 'interrupt', 'place'])('H12–14 %s reserves origin, checks r
   if (op === 'interrupt') i.interrupt(p)
   else i.update(p, op === 'place' ? 'act' : 'cancel', dt)
   expect(f.preview).toBeUndefined()
-  if (op === 'place') expect(f.flowers).toMatchObject({ x: 1.24, z: 3.12, yaw: Math.PI/2 })
+  if (op === 'place') expect(f.flowers).toMatchObject({ x: .86, z: 3.48, yaw: Math.PI/2 })
   else expect(f.flowers).toEqual(origin)
   expect(s.targets().filter(b => b.id === 'flowers')).toEqual([f.flowers])
   expect(s.contacts.snapshot()).toEqual([])
@@ -274,7 +277,7 @@ it.each(['tea','coffee'] as const)('07A LIFE-05 H07 %s uses active seconds, retu
 
 it.each(['cancel','blur','turn','tool','locked'] as const)('07A H07 %s during a pour does not resume or grant anything', how => {
   const { s,f,i } = scene()
-  const p = { ...homePose(),x:-2.05,z:4.04,yaw:Math.PI/2,pitch:-.5 }
+  const p = { ...homePose(),x:2.16,z:4.08,yaw:Math.atan2(-.7,-.98),pitch:-.82 }
   i.update(p,'act',dt)
   i.update(p,'coffee',dt)
   for (let j=0;j<60;j++) s.step(dt,false,'normal',p)
@@ -290,16 +293,16 @@ it.each(['cancel','blur','turn','tool','locked'] as const)('07A H07 %s during a 
 
 it('07A H02 H05 H08 window and fire respond locally, seat leaves on safe ground', () => {
   const { s,f,i } = scene()
-  const p = { ...homePose(),x:-2.73,z:3.78,pitch:-.42 }
+  const p = { ...homePose(),x:2.47,z:4.22,pitch:-.42 }
   const b = bodies.find(b => b.id==='hearth')!
   f.use(b,p,[],1)
   s.step(dt,false,'normal',p)
   expect(f.crackle).toBeGreaterThan(.7)
   f.window.reset(true)
-  Object.assign(p,{x:-2.6,z:8.86})
+  Object.assign(p,{x:-2.6,z:8.55})
   s.step(dt,false,'normal',p)
   expect(f.draft).toBeGreaterThan(.7)
-  Object.assign(p,{x:-1.68,z:4.91})
+  Object.assign(p,{x:1.23,z:4.02})
   f.use(bodies.find(b => b.id==='fireside')!,p,[],2)
   expect(f.rest).toBeDefined()
   i.interrupt(p)
@@ -309,4 +312,123 @@ it('07A H02 H05 H08 window and fire respond locally, seat leaves on safe ground'
   s.step(dt,false,'normal',p)
   expect(f.draft+f.crackle).toBe(0)
   expect(f.fire).toBe(true)
+})
+
+it.each([false,true])('VA-08A picture glass blocks reach and movement in both directions, touch %s',touch=>{
+  const {s,f,i}=scene()
+  f.door.reset(true)
+  for (const sign of [-1,1]) {
+    const p={...homePose(),x:.04,z:2+sign*1.6,yaw:sign===1 ? 0 : Math.PI,pitch:-.12}
+    Object.assign(f.flowers,{x:p.x,z:2-sign*.56,base:1.1})
+    i.update(p,'act',dt,false,false,touch)
+    expect(f.preview).toBeUndefined()
+    expect(targetAt(p,s.targets(),touch)).toBeUndefined()
+    expect((travel(p,0,-sign*3,s.obstacles).z-2)*sign).toBeGreaterThan(.4)
+  }
+})
+
+it.each([65,90])('VA-08A H06 reaches the pillow at FOV %i, exits either side with drawer open',fov=>{
+  const bed=bodies.find(b=>b.id==='bed')!
+  for(const [i,point] of bedside.exits.entries()) {
+    const {s,f}=scene()
+    f.drawer.reset(true)
+    const p={...homePose(),...point,yaw:i ? Math.PI/2 : -Math.PI/2,pitch:-.75}
+    expect(targetAt(p,s.targets())).toBe(bed)
+    f.use(bed,p,[],1)
+    expect(f.rest).toBeDefined()
+    const view=()=>{
+      const eye={...p,y:land.level+player.eye}
+      f.view(eye,false)
+      // Stand-in for the entire near rectangle, even on wide phones.
+      const margin=nearPlane(fov,844/390)*Math.hypot(1,Math.tan(fov*Math.PI/360)*Math.hypot(1,844/390))
+      expect(eye.y-land.level-margin).toBeGreaterThan(.89)
+      expect(eye.z+margin).toBeLessThan(9.65)
+      expect(eye.x-margin).toBeGreaterThan(.97)
+      expect(eye.x+margin).toBeLessThan(4.33)
+      return eye
+    }
+    for(let n=0;n<32;n++){ f.step(dt,n*dt,p,[],false);view() }
+    const eye=view(), run=eye.z-picture.z
+    const x=eye.x-run*Math.tan(eye.yaw)
+    const y=eye.y-land.level+run*Math.tan(eye.pitch)/Math.cos(eye.yaw)
+    expect(x).toBeGreaterThan(picture.left)
+    expect(x).toBeLessThan(picture.right)
+    expect(y).toBeGreaterThan(picture.sill)
+    expect(y).toBeLessThan(picture.head)
+    Object.assign(f.flowers,point)
+    f.leave(p)
+    expect(p).toMatchObject(bedside.exits[1-i]!)
+    for(let n=0;n<32;n++){ f.step(dt,1+n*dt,p,[],false);view() }
+    expect(f.rest).toBeUndefined()
+    expect(walkable(p.x,p.z,s.obstacles)).toBe(true)
+    expect(s.farm.activeSeconds).toBe(0)
+  }
+})
+
+it.each(['window-seat','sofa','spindle','woven'])('VA-08A H05 %s has a usable seat and keeps its return point',id=>{
+  const {s,f}=scene()
+  const seat=bodies.find(b=>b.id===id)!
+  const point=id==='window-seat' ? {x:-.8,z:4.05} : id==='spindle' ? {x:-3.37,z:5.84}
+    : id==='woven' ? {x:0,z:5.84} : {x:2.5,z:7.09}
+  const p={...homePose(),...point,yaw:Math.atan2(point.x-seat.x,point.z-seat.z),
+    pitch:Math.atan2(seat.h*.78-player.eye,Math.hypot(point.x-seat.x,point.z-seat.z))}
+  expect(targetAt(p,s.targets())).toBe(seat)
+  f.use(seat,p,[],1)
+  expect(f.rest?.body).toBe(seat)
+  if(id==='window-seat') {
+    const eye={...p,y:land.level+player.eye}
+    f.view(eye,true)
+    expect(Math.abs(eye.x-(eye.z+17)*Math.tan(eye.yaw))).toBeLessThan(1)
+  }
+  f.leave(p,true)
+  expect(p).toMatchObject(point)
+  expect(walkable(p.x,p.z,s.obstacles)).toBe(true)
+})
+
+it('VA-08A H12–14 checks the flower tray in all 16 positions and keeps the door clear',()=>{
+  for (const [i,slot] of traySlots.entries()) for(let turn=0;turn<4;turn++) {
+    const {s,f}=scene()
+    const dx=i===3 ? 1.12 : i===2 ? -.51 : .91
+    const dz=i===3 ? .61 : .68
+    const p={...homePose(),x:slot.x+dx,z:slot.z+dz,yaw:Math.atan2(dx,dz),
+      pitch:Math.atan2(f.flowers.h/2-player.eye,Math.hypot(dx,dz))}
+    expect(walkable(p.x,p.z,s.obstacles)).toBe(true)
+    f.use(f.flowers,p,[],1)
+    for(let j=0;j<turn;j++)f.rotate(p)
+    expect(f.preview).toMatchObject(slot)
+    if(i===2 && turn%2===0) {
+      expect(f.place(p,2)).toContain('cửa')
+      expect(f.flowers).toMatchObject(traySlots[0]!)
+    } else {
+      expect(f.place(p,2)).toContain('Đã đặt')
+      expect(f.flowers).toMatchObject({...slot,yaw:turn*Math.PI/2})
+    }
+    f.door.reset(true)
+    expect(walkable(2.18,3.41,s.obstacles)).toBe(true)
+  }
+})
+
+it.each([false,true])('VA-08A sight lines along the interior journey with the door open, touch %s',touch=>{
+  const {s,f}=scene()
+  const aim=(id:string,x:number,z:number,tx:number,tz:number,h:number)=>{
+    const p={...homePose(),x,z,yaw:Math.atan2(x-tx,z-tz),pitch:Math.atan2(h-player.eye,Math.hypot(x-tx,z-tz))}
+    expect(walkable(x,z,s.obstacles),id).toBe(true)
+    expect(targetAt(p,s.targets(),touch)?.id,id).toBe(id)
+  }
+  aim('porch-seat',1.74,0,3.7,1.28,.6)
+  aim('door',2.18,0,2.18,2.15,1.25)
+  f.door.reset(true)
+  aim('switch',2.18,3.54,1,2.18,1.34)
+  aim('hearth',2.18,4.1,3.88,4.4,.97)
+  aim('fireside',2.18,4.1,1.23,5,.58)
+  aim('coffee-table',2.18,4.1,2.86,5.06,.48)
+  aim('flowers',-1.14,4.04,-2.84,3.38,.3)
+  aim('kitchen',-3.36,5.36,-4.25,5.36,.89)
+  aim('dining',0,5.84,-1.73,5.84,.78)
+  aim('drawer',.12,7.61,.12,9.04,.8)
+  f.drawer.reset(true)
+  aim('drawer',.12,7.61,.12,8.48,.79)
+  aim('window',-2.51,8.12,-2.6,9.77,1.62)
+  f.window.reset(true)
+  aim('window',-2.51,8.12,-1.34,9.77,1.6)
 })

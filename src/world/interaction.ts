@@ -567,7 +567,7 @@ export class Interaction {
       prompt:
         this.farm?.inventoryPending || this.farm?.status === 'error' ? '' :
         held ? this.farm!.decor.reason || 'Đặt · Ô ' + held.slot.slice(-2) + ' · ' + held.rotation + '°' :
-        this.farm?.creative && (!body || (!shelves.includes(body) && !body.id.startsWith('decor-'))) ? 'Đến kệ bên phải cửa' :
+        this.farm?.creative && (!body || (!shelves.includes(body) && !body.id.startsWith('decor-'))) ? 'Đến kệ cạnh giường hoặc cửa sổ sau' :
         objects?.drink ? objects.drink.kind ? 'Dừng · ' + (objects.drink.kind === 'tea' ? 'Trà nóng' : 'Cà phê') : '' :
         objects?.rest ? (objects.rest.body.kind === 'bed' ? 'Thức dậy' : 'Đứng lên') :
         objects?.preview ? objects.reason || 'Đặt khay hoa' :

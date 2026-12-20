@@ -14,7 +14,7 @@ const turn = Math.PI * 2
 export function kitchen() {
   const table = bodies.find(b => b.id === 'kitchen')!
   const group = new Group()
-  group.position.set(table.x+.24,table.h,table.z)
+  group.position.set(table.x+.108,table.h,table.z)
   group.rotation.y = Math.PI/2
   const p = new Parts()
   const disk = (color:string, y:number, r:number, h:number, bottom=r) =>
@@ -41,7 +41,7 @@ export function kitchen() {
     p.add(new BoxGeometry(),'#f8cb90',-.57,.011,i*.061,.512,.002,.006)
   }
   // A rail at the back of the counter, two spice jars and a sprig of herbs.
-  p.add(new BoxGeometry(),'#7a4126',0,.046,-.793,2.8,.092,.18)
+  p.add(new BoxGeometry(),'#7a4126',0,.046,-.49,2.8,.092,.18)
   for (const s of [-1,1]) {
     p.add(new BoxGeometry(),iron,s*.128,.15,0,.034,.036,.33)
     p.add(new BoxGeometry(),iron,0,.15,s*.128,.33,.036,.034)
@@ -49,14 +49,14 @@ export function kitchen() {
   for (const [i,color] of [ivory,jade,'#b85c37'].entries()) {
     const x = i === 2 ? .46 : -.55+i*.21
     const h = .16+i*.04
-    p.add(new CylinderGeometry(.084,.082,h,18),color,x,.092+h/2,-.79,1,1,1)
-    p.add(new CylinderGeometry(.088,.088,.025,18),copper,x,.092+h-.01,-.79,1,1,1)
+    p.add(new CylinderGeometry(.084,.082,h,18),color,x,.092+h/2,-.49,1,1,1)
+    p.add(new CylinderGeometry(.088,.088,.025,18),copper,x,.092+h-.01,-.49,1,1,1)
     if (i<2) {
-      p.add(new CylinderGeometry(.072,.083,.039,18),'#965832',x,.105+h,-.79,1,1,1)
-      p.add(new BoxGeometry(),'#f4d598',x,.09+h/2,-.707,.083,.053,.006)
+      p.add(new CylinderGeometry(.072,.083,.039,18),'#965832',x,.105+h,-.49,1,1,1)
+      p.add(new BoxGeometry(),'#f4d598',x,.09+h/2,-.407,.083,.053,.006)
     } else for (let j=0;j<12;j++) {
       const a = j*2.4
-      p.oval(j%2 ? '#81a444' : '#437b39',x+.059*Math.sin(a),.35+.012*j,-.79+.065*Math.cos(a),
+      p.oval(j%2 ? '#81a444' : '#437b39',x+.059*Math.sin(a),.35+.012*j,-.49+.065*Math.cos(a),
         .039,.118,.025,.72,a,.22)
     }
   }

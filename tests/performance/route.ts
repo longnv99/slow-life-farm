@@ -17,7 +17,8 @@ test('local production scene', { tag: '@performance' }, async ({ page, browser }
       await expect(page.locator('.feedback')).toContainText('Ô đất 02')
       break
     case 'cabin':
-      await aim(0, 2.15, 1.25)
+      await walk(page, 'd', 2.18)
+      await aim(2.18, 2.15, 1.25)
       await expect(page.locator('.feedback')).toContainText('Cửa nhà')
       break
     case 'dock':

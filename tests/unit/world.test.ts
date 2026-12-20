@@ -6,7 +6,7 @@ import { targetAt, travel, walkable } from '../../src/world/navigation'
 import { Interaction } from '../../src/world/interaction'
 
 const routes: Record<string, [number, number][]> = {
-  'Nhà gỗ': [[0, 6]],
+  'Nhà gỗ': [[2.18,0],[2.18,4],[0,4],[0,6]],
   'Bến câu': [[0, -17]],
   'Vườn rau': [
     [0, -5],
@@ -127,19 +127,19 @@ describe('walking from the porch', () => {
     }
   })
   it('slides across a wall, even during long steps and jumps', () => {
-    const end = travel({ x: 1.5, z: 3 }, 2, -3)
-    expect(end.x).toBeCloseTo(3.5)
-    expect(end.z).toBeGreaterThan(2.4)
+    const end = travel({ x: -1.35, z: 1.23 }, 2, 3)
+    expect(end.x).toBeCloseTo(.65)
+    expect(end.z).toBeLessThan(1.6)
     const input = new Input()
     input.key('ShiftLeft', true)
-    input.key('KeyW', true)
+    input.key('KeyS', true)
     input.jump()
-    let p = { ...homePose(), x: 1.5, z: 3 }
+    let p = { ...homePose(), x: -1.35, z: 1.23 }
     p = move(p, input.sample(), 1 / 60, 1)
     expect(p.lift).toBeGreaterThan(0)
     for (let i = 0; i < 90; i++) p = move(p, input.sample(), 1 / 60, 1)
     expect(p.lift).toBe(0)
-    expect(p.z).toBeGreaterThan(2.4)
+    expect(p.z).toBeLessThan(1.6)
   })
 })
 
@@ -153,11 +153,11 @@ it('has stable unique IDs and allows targeting every outdoor and greenhouse plot
 })
 
 it('occludes through walls and respects distance and view direction', () => {
-  const p = { ...homePose(), x: 3.35, z: 10.6, pitch: -0.55 }
+  const p = { ...homePose(), x: 2.68, z: 10.6, pitch: -.76 }
   expect(targetAt(p)).toBeUndefined()
-  expect(targetAt({ ...p, z: 5.6, yaw: Math.PI })?.id).toBe('bed')
-  expect(targetAt({ ...p, z: 4, yaw: Math.PI })).toBeUndefined()
-  expect(targetAt({ ...p, z: 5.6 })).toBeUndefined()
+  expect(targetAt({ ...p, z: 7.1, yaw: Math.PI })?.id).toBe('bed')
+  expect(targetAt({ ...p, x:0,z:5.4, yaw: Math.PI })).toBeUndefined()
+  expect(targetAt({ ...p, x:0,z:6.4 })).toBeUndefined()
 })
 
 it('selects all six slots including returning to the first by number', () => {

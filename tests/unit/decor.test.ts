@@ -12,8 +12,8 @@ import { targetAt, travel, walkable } from '../../src/world/navigation'
 const snap = (data: Farm) => ({ schemaVersion:worldVersion, data, revision:4, savedAt:2 })
 const aim = (i:number) => {
   const {x,z} = anchors[i]!
-  return { ...homePose(), x:i<5?x:x-1.85, z:i<5?z+1:z, yaw:i<5?0:-Math.PI/2,
-    pitch:Math.atan2(-.6,i<5?1:1.85) }
+  return { ...homePose(), x:i<5?3.9:x, z:i<5?z:8.43, yaw:i<5?-Math.PI/2:Math.PI,
+    pitch:Math.atan2(-.6,i<5?.68:.97) }
 }
 async function setup(f=createFarm()) {
   const s = new FarmSession(()=>{})
@@ -24,7 +24,7 @@ async function setup(f=createFarm()) {
 
 it.each(decorations)('07D H12–14 LIFE-04 %s never fits the door, fits every slot, rotates and cancels',async id=>{
   const {s,commit} = await setup()
-  const door = {...homePose(),z:3.6,pitch:-.42}
+  const door = {...homePose(),x:2.18,z:3.6,pitch:-.42}
   expect(s.lift(id)).toBe(true)
   expect(s.place(door)).toBe('')
   expect(s.decor.reason).toBe('Chừa lối cửa')
@@ -33,7 +33,7 @@ it.each(decorations)('07D H12–14 LIFE-04 %s never fits the door, fits every sl
     expect(s.decor.reason).toBe('')
     expect(s.decor.held).toEqual({id,slot:slots[i],rotation})
     expect(fits(b,anchors[i]!.shelf)).toBe(true)
-    expect(fits({...b,x:0,z:2.15},anchors[i]!.shelf)).toBe(false)
+    expect(fits({...b,x:2.18,z:2.15},anchors[i]!.shelf)).toBe(false)
   }
   s.decor.cancel()
   expect(s.layout).toEqual([])
@@ -67,16 +67,14 @@ it('07D LIFE-04 filled world survives v6, can pick every object, keeps paths and
       pose.pitch = Math.atan2(b.base!+b.h/2-1.65,Math.hypot(pose.x-b.x,pose.z-b.z))
       expect(targetAt(pose,loaded.targets())?.id).toBe('decor-'+id)
     }
-  for (const [x,z] of [[0,0],[0,2.15],[0,3.5],[0,5],[0,7],[0,8],[.92,8],[-2.5,8.1],[-1.96,4.86],[1.74,6.15],[2.65,3.55],[2.65,5.52]] as const)
-    expect(walkable(x,z,loaded.obstacles)).toBe(true)
-  // Walk the connected route, including the turn between the open door and armchair.
-  // The actual keyboard and stick stops can differ slightly from the requested z.
-  for (const turn of [4.86, 4.9, 4.99]) {
+  loaded.fixtures.drawer.reset(true)
+  for (const turn of [3.96, 4.04, 4.12]) {
     let point = { x: 0, z: 0 }
-    for (const [x,z] of [
-      [0,turn], [-1.96,turn], [2.35,turn], [2.35,3.65], [1.74,3.65],
-      [1.74,6.15], [.83,6.15], [.83,7.29], [-2.51,7.29], [-2.51,8.12], [0,8.12], [0,0],
-    ] as const) {
+    const route = [[2.18,0],[2.18,turn],[-3.36,turn],[-3.36,5.36],[-3.36,turn],
+      [0,turn],[0,7.11],[1.36,7.11],[1.36,8.51],[1.36,7.11],[3.94,7.11],
+      [3.94,8.51],[3.94,5.66],[3.94,7.11],[0,7.11],[0,7.72],[-2.51,7.72],[-2.51,8.4]] as const
+    for (const [x,z] of [...route,...[...route].reverse(),[0,0] as const]) {
+      expect(walkable(x,z,loaded.obstacles)).toBe(true)
       point = travel(point, x-point.x, z-point.z, loaded.obstacles)
       expect(point.x).toBeCloseTo(x, 5)
       expect(point.z).toBeCloseTo(z, 5)
@@ -100,7 +98,7 @@ it('07D H14 rechecks range, occlusion and original after write failure', async()
   s.decor.aim(aim(1),s.layout,s.obstacles)
   expect(s.place({...aim(1),grounded:false})).toBe('')
   expect(s.decor.reason).toContain('gần')
-  expect(s.decor.confirm(aim(1),s.layout,[{...proxy(original),x:anchors[1]!.x,z:2.9,h:1.5}])).toBeUndefined()
+  expect(s.decor.confirm(aim(1),s.layout,[{...proxy(original),x:4.21,z:anchors[1]!.z,h:1.5}])).toBeUndefined()
   expect(s.decor.reason).toContain('che')
   commit.mockRejectedValueOnce(Error('quota'))
   s.place(aim(1))
@@ -162,5 +160,23 @@ it.each(varieties)('07D H15 LIFE-06 %s unlock once, only on successful harvest',
     if (!result.ok) throw Error(result.message)
     f=importWorld(exportWorld(snap(result.farm))).data
     expect(f.homestead.crops).toEqual([id])
+  }
+})
+
+it('VA-08A legacy v6 with all shelves full stays readable in each orientation',async()=>{
+  for(const rotation of [0,90,180,270] as const) {
+    const farm=createFarm()
+    const layout=decorations.map((id,i)=>({id,slot:slots[i]!,rotation}))
+    farm.homestead.decorations=layout
+    const saved=exportWorld(snap(farm))
+    const {s,commit}=await setup(importWorld(saved).data)
+    expect(s.layout).toEqual(layout)
+    for(const [i,p] of layout.entries()){
+      const pose=aim(i), b=proxy(p)
+      pose.pitch=Math.atan2(b.base!+b.h/2-1.65,Math.hypot(pose.x-b.x,pose.z-b.z))
+      expect(walkable(pose.x,pose.z,s.obstacles)).toBe(true)
+      for(const touch of [false,true])expect(targetAt(pose,s.targets(),touch)?.id).toBe(b.id)
+    }
+    expect(commit).not.toHaveBeenCalled()
   }
 })

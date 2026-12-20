@@ -286,7 +286,7 @@ function View(props: Props & { profile: Graphics }) {
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
     const mealGrip = stove.update(paused ? undefined : session.serving, camera, steady, sound)
-    const teaGrip = cabin.update(session.fixtures, camera, steady)
+    const teaGrip = cabin.update(session.fixtures, camera, steady, air.sky.value.day)
     const grip = mealGrip ?? teaGrip
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)

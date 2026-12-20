@@ -1,3 +1,4 @@
+import { entry } from '../world/cabin'
 import type { Surroundings } from '../world/surroundings'
 import { bank, land, type Point } from '../world/layout'
 import { pond } from '../world/ground'
@@ -18,7 +19,7 @@ export function soundField(air: Surroundings, eye: Listener, room: Room) {
   const roof = air.shelter.roofAt(x,z)
   const glass = roof === 'glass'
   const cabin = roof === 'cabin'
-  const doorway = cabin ? room.door.progress*Math.max(0,1-Math.hypot(x,z-2.15)/4) : 0
+  const doorway = cabin ? room.door.progress*Math.max(0,1-Math.hypot(x-entry.x,z-entry.z)/4) : 0
   const exposure = 1-air.cover*(cabin ? .86-.46*doorway-.52*room.draft : glass ? .62 : .36)
   const lake = Math.max(0,1-Math.max(0,bank(x,z))/14)
   const pool = Math.max(0,1-Math.hypot(x-pond.x,z-pond.z)/8)

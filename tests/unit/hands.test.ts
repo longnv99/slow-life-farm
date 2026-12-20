@@ -606,7 +606,7 @@ describe('PA-04 P01–08', () => {
   it('retracts at the cabin wall, including the tip of the pole', () => {
     const { rig, pose, frame } = scene(5)
     const z = rig.right.socket.position.z
-    pose.x = 2
+    pose.x = .28
     pose.z = 1.57
     pose.yaw = Math.PI
     for (let i = 0; i < 15; i++) frame()
@@ -630,7 +630,7 @@ describe('VA-03A • contact and continuity', () => {
       const fixtures = session.fixtures
       const panel = fixtures.panels.find(p => p.body.id === id)!
       const b = panel.body
-      const x = id === 'door' ? .68 : id === 'window' ? -.67 : id.endsWith('-1') ? .79 : -.79
+      const x = id === 'door' ? -.68 : id === 'window' ? -.67 : id.endsWith('-1') ? .79 : -.79
       const z = id === 'door' ? -.104 : -.099
       const y = id === 'window' ? 1.65 : 1.17
       Object.assign(pose, { x: b.x + x + .17, z: b.z - .422, yaw: Math.PI, pitch: -.76 })
@@ -681,6 +681,7 @@ describe('VA-03A • contact and continuity', () => {
 
   it('does not grab air beyond reach or resume a cancelled gesture', () => {
     const { rig, frame, session, pose } = scene(0)
+    pose.x = session.fixtures.door.body.x
     pose.yaw = Math.PI
     const { fixtures } = session
     fixtures.use(fixtures.door.body, pose, [], 1)

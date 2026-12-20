@@ -1,3 +1,4 @@
+import { entry } from '../world/cabin'
 import { Euler, Quaternion, Vector3, type Group } from 'three'
 import type { FarmSession } from '../farm/session'
 import { land, type Body } from '../world/layout'
@@ -26,10 +27,10 @@ export function fixtureReach(hand: Arm) {
   function hardware(b: Body, session: FarmSession) {
     const id = b.id
     const store = id.startsWith('store-door')
-    const yaw = b.yaw ?? 0
+    const yaw = id === 'hearth' ? -Math.PI/2 : b.yaw ?? 0
     const rotation = session.fixtures.warmth * 1.48 - .74
     if (store) goal.set(id.endsWith('-1') ? .79 : -.79, 1.17, face * .099)
-    else if (id === 'door') goal.set(.68, 1.17, face * .104)
+    else if (id === 'door') goal.set(entry.grip, 1.17, face * .104)
     else if (id === 'window') goal.set(-.67, .65, face * .099)
     else if (id === 'drawer') goal.set(0, .16, -.103 - (b.d / 2 - .06))
     else if (id === 'gate') goal.set(.7, .84, face * .189)
@@ -51,7 +52,7 @@ export function fixtureReach(hand: Arm) {
 
   return (session: FarmSession, lower: number) => {
     const g = session.fixtures.gesture!
-    const b = g.body, id = b.id, yaw = b.yaw ?? 0
+    const b = g.body, id = b.id, yaw = id === 'hearth' ? -Math.PI/2 : b.yaw ?? 0
     const age = session.time - g.start
     const first = last !== g
     const panel = session.fixtures.panels.find(p => p.body === b)

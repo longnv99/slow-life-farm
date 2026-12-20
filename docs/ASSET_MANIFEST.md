@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 09.8A · Nội thất
+
+Hình học, UV, vải, hoa văn và chuyển động mới do dự án tự dựng bằng TypeScript/Three.js, dùng cùng quyền phân phối với source. Dùng lại thớ thông highlandPine, hệ tay, âm và hoa trong dự án. Không nhập tài nguyên bên ngoài. [Mặt bằng](../src/world/cabin.ts) dùng mét, sàn Y=0, bản lề bên phải, +Z hướng đầu giường. Không lấy pixel concept vào runtime.
+
 ## Lakeside Cozy Cabin · 20/12/2026 · Chỉ tham chiếu
 
 Chủ dự án cung cấp `Slow_Life_Cabin_09.8A-C.zip`, duyệt hai [concept](art-references/lakeside-cozy-cabin/README.md) theo [D118](DECISIONS.md#d118). Giữ nguyên PNG sRGB 1672 × 941. Chưa xác minh tác giả, giấy phép phân phối trong game hoặc quyền dùng làm texture. Chỉ dùng trong tài liệu, ngoài `src`, `public`, đồ thị import và dist. Không tính vào transfer game hoặc bằng chứng production. Model, vật liệu và âm mới khi triển khai phải khai nguồn và quyền riêng theo UX-07.

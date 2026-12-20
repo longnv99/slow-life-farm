@@ -1,8 +1,8 @@
-﻿import { BoxGeometry, CylinderGeometry, Vector2, type MeshStandardMaterial, type Group, type Texture } from 'three'
+﻿import { Mesh, MeshBasicMaterial, DoubleSide, PlaneGeometry, BoxGeometry, CylinderGeometry, Vector2, type MeshStandardMaterial, type Group, type Texture } from 'three'
 import { Parts } from './parts'
 import { Millwork } from './timber'
 
-const sage = '#639081', green = '#426958', honey = '#ce9159', cream = '#f8dda2'
+const sage = '#b27446', green = '#9c6037', honey = '#ce9159', cream = '#c58953'
 const iron = '#414643', patina = '#846049', brass = '#e8a654', polish = '#ffe195'
 const quarter = Math.PI/2
 
@@ -47,28 +47,16 @@ export function joinery(group: Group, map: Texture | null) {
 
   // Pine stiles, lower tongue-and-groove field and three coloured lights.
   for (let i=-4;i<=4;i++)
-    wood.board(i%2 ? sage : '#729685',i*.16,.664,0,.16,.852,.069)
+    wood.board(i%2 ? sage : '#c18352',i*.16,.664,0,.16,.852,.069)
   for (const s of [-1,1]) wood.board(green,s*.812,1.256,0,.184,2.47,.114)
   for (const [y,h] of [[.13,.218],[1.184,.188],[2.38,.222]] as const)
     wood.board(green,0,y,0,1.44,h,.11)
   for (const x of [-.48,0,.48]) {
-    // Layered colour in the textured glass. Opaque backing maintains the
-    // existing door silhouette and avoids another sorted alpha pass.
-    const light = new BoxGeometry(1,1,1,2,6,1)
-    metal.add(light,'#92c4cb',x,1.773,0,.48,.994,.041)
-    const color = light.getAttribute('color'), position = light.getAttribute('position')
-    for (let i=0;i<position.count;i++) {
-      const h = position.getY(i)-1.773, dx = position.getX(i)-x
-      const gleam = Math.exp(-Math.abs(h-.48*dx-.12)*14)
-      color.setXYZ(i,.21+.2*h+.32*gleam,.44+.29*h+.36*gleam,.44+.48*h+.4*gleam)
-    }
     for (const s of [-1,1]) {
       for (const t of [-1,1]) {
         wood.board(cream,x+t*.216,1.773,s*.032,.048,.992,.035)
         wood.board(cream,x,1.773+t*.473,s*.032,.384,.046,.035)
         plate(x,1.773+t*.27,s*.025,.39,.018,.012,patina)
-        for (const k of [-1,1])
-          plate(x+k*.095,1.773+t*.135,s*.026,.335,.015,.012,brass,t*k*-.96)
       }
     }
   }
@@ -76,7 +64,7 @@ export function joinery(group: Group, map: Texture | null) {
     for (const y of [.258,1.07,1.29,2.255])
       wood.board(honey,0,y,s*.05,1.44,.04,.035)
     for (const t of [-1,1])
-      wood.board('#89ab91',t*.699,.664,s*.043,.041,.775,.023)
+      wood.board('#d59c62',t*.699,.664,s*.043,.041,.775,.023)
     wood.board('#b67d46',0,.088,s*.057,1.796,.094,.018)
     for (const y of [.32,2.16]) {
       plate(-.816,y,s*.059,.194,.097,.012,iron)
@@ -103,6 +91,13 @@ export function joinery(group: Group, map: Texture | null) {
     }
   }
   const door = finish(.68,1.17)
+  door.scale.x = -1 // hinge on the right of the lake view
+  const pane = new Mesh(new PlaneGeometry(1.42,.99),new MeshBasicMaterial({
+    side:DoubleSide, color:'#bbdedf', transparent:true, opacity:.085, depthWrite:false,
+  }))
+  pane.material.forceSinglePass = true
+  pane.position.y = 1.773
+  door.add(pane)
 
   for (let i=0;i<7;i++) wood.board(i%2 ? sage : green,0,.105+i*.181,0,1.34,.181,.067)
   for (const s of [-1,1]) {
