@@ -38,12 +38,18 @@
 | [09.6A · Animal Refinement & Validation](evidence/09.6A/README.md) | PARTIAL | [D112](#d112) · [So ảnh và clip](evidence/09.6A/review.html) · [20 FAIL cũ](evidence/09.6A/INVESTIGATION.md) · [D108](evidence/09.6A/TESTS.md) |
 | [09.7 · Lighting & Atmosphere](../phases/09.7-lighting.md) | PARTIAL | [D113](#d113) · [So ba cặp ảnh](evidence/09.7/review.html) · [VA-07 và ENV-06](evidence/09.7/TESTS.md) |
 | [09.7A · Cinematic Lighting & Atmosphere Polish](../phases/09.7-lighting.md) | PARTIAL | [D114](#d114) · [So ảnh](evidence/09.7A/review.html) · [VA-07, ENV-06](evidence/09.7A/TESTS.md) · [Chi phí và heap](evidence/09.7A/README.md) |
-| [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D116](#d116) · [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
+| [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D117 · Đã duyệt mỹ thuật](#d117) · [Kiểm phần cứng ở 11](../phases/11-qa.md#va08) · [D116](#d116) · [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d117"></a>
+
+## 09.8 · D117 · 20/12/2026 · VA-08 PARTIAL
+
+Chủ dự án duyệt mỹ thuật và cho phép merge [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) tại `c0ffdac` theo [D117](DECISIONS.md#d117). [Phase 11](../phases/11-qa.md#va08) tiếp nhận phần cứng và kiểm tay. Giữ 17 FAIL của D115, 106 DEFERRED_HARDWARE của D116 và các checkpoint cũ. Chỉ cập nhật tài liệu, kiểm tra liên kết, mã VA-08 và phạm vi thay đổi. Chưa nghiệm thu phát hành.
 
 <a id="d116"></a>
 

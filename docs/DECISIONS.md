@@ -500,3 +500,11 @@ Chủ dự án cho phép triển khai toàn bộ hình ảnh độc lập [09.5]
 Chủ dự án giao đối chứng ba ca đổi trạng thái và xử lý rủi ro khởi tạo, bảo toàn workflow Telegram từ PR #9. Chọn [đối chứng cùng điều kiện và kiểm hẹp](evidence/09.8/stabilization/TESTS.md) theo D108. Giữ nguyên thời hạn và tiêu chí. Cắt cấp phát thừa trong Batch và bỏ bước chuẩn bị VFX cho gương. Giữ nguyên chất lượng, dữ liệu và tương tác. Không lặp T2 Extended trình duyệt trên Cloud.
 
 **Development Acceptance** · Chỉ cập nhật nhánh và PR #8. VA-08 PARTIAL, ưu tiên kiểm SAVE-01, 667×375, PA-01 và khởi động trên máy thật trước khi xét merge. Giữ nguyên VA-07, lỗi, checkpoint và nghĩa vụ trước đó. **Art Approval** · 09.7 và 09.7A đã duyệt, 09.8 chờ chủ dự án. **Release Acceptance** · Chưa đạt. Không merge, deploy, mở 09.8A hoặc bước kế tiếp.
+
+<a id="d117"></a>
+
+## D117 · 20/12/2026 · Duyệt mỹ thuật 09.8 và chuyển kiểm thử phần cứng sang Phase 11
+
+**Art Approval** · Chủ dự án duyệt mỹ thuật 09.8 tại `c0ffdac` (mã `af5972e`). **Development Acceptance** · Cho phép nhập [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) vào `main`. Quyết định này thay điểm dừng trước merge của D115–D116 và chuyển phần kiểm thử phần cứng còn mở của 09.8 sang [Phase 11](../phases/11-qa.md#va08).
+
+**Release Acceptance** · Chưa đạt. VA-08 vẫn PARTIAL. Giữ kết quả gốc, các lỗi mở và hai hàng đợi riêng theo bản dựng. Không thay ngưỡng nghiệm thu hay mở phase mới.

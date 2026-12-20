@@ -1,6 +1,10 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### 09.8 · D117 · Đã duyệt mỹ thuật và cho phép merge
+
+Chủ dự án duyệt [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) tại `c0ffdac`. [D117](docs/DECISIONS.md#d117) thay điểm dừng của D116. [Phase 11](phases/11-qa.md#va08) tiếp nhận kiểm thử phần cứng 09.8, gồm cả hai hàng đợi và các ca kiểm tay. VA-08 vẫn PARTIAL, chưa nghiệm thu phát hành. Các mục bên dưới ghi lại trạng thái tại thời điểm từng lần kiểm.
+
 ### 09.8 · D116 · Rà soát [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) · VA-08 PARTIAL
 
 [Đối chứng và bàn giao máy thật](docs/evidence/09.8/stabilization/TESTS.md) · `af5972e` trên `d039910`. Giảm cấp phát ban đầu và bỏ chuẩn bị shader VFX cho gương. Không thay đổi workflow Telegram trên main `7b08f99`. Dưới đây giữ lịch sử từng build.

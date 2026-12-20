@@ -4,6 +4,8 @@
 
 Mã nội bộ, không nhập asset hay thư viện mới. [Lá và côn trùng](../src/render/ambient.ts), [vệt mưa](../src/render/traces.ts), giọt kính và gợn hồ tạo trong shader hoặc buffer khi chơi. Tái dùng texture đất, gỗ và giấy phép hiện hành. [WebP và WebM](evidence/09.8/review.html) do dự án kết xuất từ gameplay production, chỉ phục vụ review ngoài dist. [Nguồn và số đếm](evidence/09.8/README.md).
 
+[D117](DECISIONS.md#d117) · Chủ dự án duyệt mỹ thuật 09.8 ở `c0ffdac`. Giữ nguyên bộ ảnh và clip tham chiếu, không thêm tài sản vào game.
+
 [D116](evidence/09.8/stabilization/TESTS.md) · Chỉ đổi cách tạo và chuẩn bị tài nguyên. Không đổi hình học sử dụng, shader, texture, giấy phép hay thêm ảnh. Script và JSON chẩn đoán nội bộ nằm ngoài dist.
 
 ## 09.7A · 20/12/2026 · Trời, núi và ánh đèn
