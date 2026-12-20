@@ -90,11 +90,13 @@ export function facade(b:Batch, height:number) {
         span/19/Math.cos(angle)+.018,.043,9.48,0,0,-s*angle+.05*s)
     }
     b.board(umber,s*5.09,1.72,2,.235,3.45,.31)
-    b.board(oak,entry.x+s*1.003,1.295,1.836,.167,2.59,.178)
+    b.board(oak,entry.x+s*1.003,1.295,1.886,.229,2.59,.244)
     b.board(light,entry.x+s*.935,1.26,1.74,.037,2.52,.033)
   }
   for(let i=-5;i<=5;i++) b.board('#bc7849',entry.x+i*.182,3.044,1.85,.18,.86,.103)
-  b.board(umber,entry.x,2.599,1.82,2.297,.188,.21)
+  // Overlap the bevel at the head and stop short of the swept leaf
+  // (closed front Z 2.075). This seals both bright upper corners.
+  b.board(umber,entry.x,2.567,1.881,2.297,.252,.347)
   b.board(light,entry.x,2.71,1.785,2.376,.056,.25)
   const centre=(picture.left+picture.right)/2
   for(const x of [picture.left,picture.right]) b.board(oak,x,1.81,1.842,.129,2.58,.156)
