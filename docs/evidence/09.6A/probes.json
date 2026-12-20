@@ -1,0 +1,65 @@
+[
+  {
+    "diagnostic": true,
+    "name": "main",
+    "build": "Lake-oYZogZd3.js",
+    "browser": "156.0.8078.79",
+    "elapsed": 26252,
+    "result": "page.waitForFunction: Timeout 15000ms exceeded.",
+    "obs": {
+      "canvas": 1680,
+      "read": 1686,
+      "main": 9441,
+      "chunk": 1212,
+      "bound": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "end": 25751
+    },
+    "errors": [],
+    "revision": 1,
+    "pending": 1,
+    "carp": 0
+  },
+  {
+    "diagnostic": true,
+    "name": "base",
+    "build": "Lake-DtRFsHXp.js",
+    "browser": "156.0.8078.79",
+    "elapsed": 24818,
+    "result": "page.waitForFunction: Timeout 15000ms exceeded.",
+    "obs": {
+      "canvas": 1652,
+      "read": 1660,
+      "main": 8720,
+      "chunk": 1120,
+      "bound": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "end": 24218
+    },
+    "errors": [],
+    "revision": 1,
+    "pending": 1,
+    "carp": 0
+  },
+  {
+    "diagnostic": true,
+    "name": "last",
+    "build": "Lake-CxHt9zQG.js",
+    "browser": "156.0.8078.79",
+    "elapsed": 26355,
+    "result": "page.waitForFunction: Timeout 15000ms exceeded.",
+    "obs": {
+      "canvas": 1641,
+      "read": 1650,
+      "main": 9878,
+      "chunk": 1175,
+      "bound": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "end": 25774
+    },
+    "errors": [],
+    "revision": 1,
+    "pending": 1,
+    "carp": 0
+  }
+]

@@ -1,5 +1,17 @@
 # Chuẩn hoạt ảnh và tiếp xúc
 
+## 09.6A · Chuyển hướng, tới máng và vuốt
+
+- [Chân trụ](../src/render/animalMotion.ts) khóa tọa độ và hướng ngón trong không gian thế giới. Khi dừng, hạ chân đang đưa rồi thu các chân lệch theo thứ tự. Độ cao cung được chốt lúc nhấc. Giữ tốc độ và pha dựa trên quãng đường Agent.
+- Giải cao độ mỏ/mõm cùng với chiều dài theo trục cổ, góc đến, hàng máng và khoảng dừng. Giữ đầu cứng và gốc tay. Râu dê gập trước ván. Kiểm thêm đỉnh lưới gần thành trong [VA-06](../tests/unit/bonding.test.ts).
+- [Tay](../src/render/careRig.ts) vuốt phía trước chân sừng. [Response](../src/render/response.ts) tách tiếp xúc khỏi độ trễ nghiêng đầu. Mào lật sang bên, chỏm len nén dần theo cùng đường vuốt. Giữ Reduced Motion, mốc sự kiện và quyền quyết định giao dịch ở FarmSession. [Chẩn đoán](evidence/09.6A/README.md).
+
+## 09.6 · Locomotion và chăm đàn
+
+- [Chân](../src/render/animalMotion.ts) lấy bước theo quãng đường Agent đã đi trong không gian thế giới, chia tỷ lệ hiển thị một lần. Thêm quãng cung khi xoay. Trụ 55% chu kỳ ở chim, 62% ở thú. Điểm trụ khóa trong hệ sân, bàn chân di chuyển theo đường cong trơn khi nhấc. Hai đoạn giải bằng trung điểm và cực gập đối nhau ở cổ chân sau và gối trước. Có bước thu ngắn khi dừng. Khi mất mẫu lâu, dựng lại tại vị trí logic và pha hiện hành.
+- Gà và vịt có khớp cánh riêng. Cổ và đầu quay độc lập khi nghỉ, mổ hoặc rỉa. Bò, dê và cừu có hàm và hai tai độc lập. Khi hướng đã gần máng, giải góc cổ theo độ cao đích và góc mỏ/mõm, giữ điểm xoay vai. Trạng thái rest và sleep thấp dần về nền. Dùng giờ chơi và slot cho chớp mắt, nhai, đuôi và nghỉ giữa các lần chuyển động.
+- [Tay](../src/render/careRig.ts) giữ mốc và giới hạn VA-03A, cập nhật vị trí theo sườn khi xén, theo núm trước khi vắt. Độ dày lông đọc trạng thái đã ghi từ inspection. Không khóa gameplay vào pose hay nhịp render. Xem [giới hạn và phép thử](evidence/09.6/README.md).
+
 ## 09.4 · Cần và tác động lên nước
 
 - [Cần](../src/render/rodModel.ts) dùng nguyên trục và hệ tọa độ của [rig](../src/render/fishingRig.ts). Truyền tiết diện dọc 18 đoạn lên một ống biến dạng. Bốn khoen theo tiếp tuyến, dây đi từ quai máy qua tâm khoen cuối rồi tới phao. Lấy độ võng theo tải, giới hạn theo chênh cao. Ba nét lệch trong không gian màn hình dùng chung bộ đỉnh, kiểm chiều sâu.

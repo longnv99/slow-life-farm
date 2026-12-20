@@ -1,15 +1,28 @@
 # Known issues
 
+## 09.6A · 20/12/2026 · VA-06 PARTIAL
+
+- **VA06-01 · OPEN** · [Tư thế và tiếp xúc](evidence/09.6A/README.md) đã chỉnh bước xoay, dừng, cổ, râu, ngực, mào, chỏm len và đường tay. Đã loại giao vùng ván gần trong 72 tổ hợp lấy mẫu. Chưa khẳng định mọi tam giác, đầu hồi, sừng, vách, chen đàn hoặc chạm khi với xa. Đo tay còn −1,1…+4,7 mm theo phép chiếu. Cần chủ dự án duyệt [hình và clip](evidence/09.6A/review.html).
+- **VA06-02 · OPEN** · [Số đếm](evidence/09.6A/cost.json) giữ tam giác, draw và byte geometry. Thêm 10 xương, 1 texture R8 dùng chung. Cần kiểm shader, LOD, bóng và P2 meadow trên Iris Xe, kiểm Android/iOS thật trước release.
+- **VA06-03 · OPEN** · [So 20 ID](evidence/09.6A/INVESTIGATION.md). SAVE-01 dừng cùng điểm cả trước 09.6, chưa xác định nguyên nhân từng timeout. Lượt mới 3 PASS, 19 FAIL, 70 DEFERRED_HARDWARE. [Queue](evidence/09.6A/hardware.json) 89 ID. Ưu tiên khôi phục, ghi dữ liệu, túi đầy, nhận lặp và lỗi tải HUD. Bảo toàn cả lỗi typecheck của lượt đầu cùng kết quả sửa tại [TESTS](evidence/09.6A/TESTS.md).
+
+## 09.6 · 20/12/2026 · VA-06 PARTIAL
+
+- **VA06-01 · OPEN** · [Hình và clip](evidence/09.6/review.html) chờ chủ dự án. Kiểm chân trụ khi tránh nhau, tiếp xúc móng, chuyển hướng sát vách, mỏ/mõm ở hai mép máng khi cạn, râu và sừng, nối cổ khi cúi sâu. Chưa xác minh toàn bộ góc tay, khoảng với xa, HUD, âm, rung và đổi slot trên thiết bị. Giữ PB05A-01/02 và VA-03A.
+- **VA06-02 · OPEN** · [Kiểm thử](evidence/09.6/TESTS.md) và [chi phí](evidence/09.6/README.md). 267 xương thay 143 và thêm tam giác cận. Xét lại trên Iris Xe, thiết bị đích, stress và soak. Không gộp queue hoặc thay kết quả cũ. D111 chỉ cập nhật duyệt mỹ thuật vườn trong VA05-02, giữ tất cả nghĩa vụ kỹ thuật.
+
+- **VA06-03 · OPEN** · Chromium trên Cloud. [Lượt đầu](evidence/09.6/1db0fec/results.json) có 19 FAIL. [Delta](evidence/09.6/results.json) còn 20 FAIL. Kiểm vào cảnh, input, SAVE, PB-02, P08, PA-01, bố cục desktop và touch trên GPU thật trước khi xét lại. Xử lý 26 ID ưu tiên trong [hàng đợi 103 ID](evidence/09.6/hardware.json). Timeout chưa xác định nguyên nhân. Không đóng QA108-01.
+
 ## 09.5A · 20/12/2026 · VA-05 PARTIAL
 
 - **VA05-01 · OPEN** · [22 ca Chromium mới](evidence/09.5A/results.json). 2 walk timeout và 9 click timeout vẫn FAIL. Giữ riêng ca túi đầy 09.5, kiểm PB-02, P08 và SAVE-01–05 trên GPU thật. Chưa kết luận lỗi lưu hoặc điều khiển từ các timeout. [96 ID, 17 ưu tiên và P2](evidence/09.5A/hardware.json).
-- **VA05-02 · OPEN** · [Hình và clip](evidence/09.5A/review.html) chờ chủ dự án. Kiểm cạnh lá, giao lá, chuyển LOD, độ rõ hạt, HUD sát giỏ trên màn hình nhỏ, độ êm và thao tác lặp trên thiết bị thật.
+- **VA05-02 · OPEN** · [Hình và clip](evidence/09.5A/review.html) đã được chủ dự án duyệt theo D111. Kiểm cạnh lá, giao lá, chuyển LOD, độ rõ hạt, HUD sát giỏ trên màn hình nhỏ, độ êm và thao tác lặp trên thiết bị thật.
 - **D108** · [Tái hiện và sửa](evidence/09.5A/README.md) thay đổi NODE_ENV do probe Vite. Đủ 11 receipt trên build mới. Giữ nguyên lịch sử 10 UNVERIFIED của 09.5 và yêu cầu QA108-01.
 
 ## 09.5 · 20/12/2026 · VA-05 PARTIAL
 
 - **VA05-01 · OPEN · Chromium FAIL** · [Nhật ký D108 và hàng đợi](evidence/09.5/TESTS.md). Ca túi đầy dừng ở W trước ô 02. Giữ riêng các FAIL của lượt D. Đối chứng trên GPU thật cùng VA04-01, kiểm dữ liệu sau reload, nhắm ô dưới tải (E08-02), chuyển ô và khựng (PB04-02), không đóng issue cũ.
-- **VA05-02 · OPEN · Hình và thiết bị** · [Review](evidence/09.5/review.html) chưa được chủ dự án duyệt. Hạt nhỏ khó phân biệt giống ở xa. Cần kiểm cận mép lá, tay với quả, bóng, van và đầu phun khi di chuyển, Low/Medium/High, P06-02 với 60 ô và P2 vườn trên Iris Xe, touch và thiết bị thật. Giữ VA-03A, stress và soak.
+- **VA05-02 · OPEN · Hình và thiết bị** · [Review](evidence/09.5/review.html) đã được chủ dự án duyệt theo D111. Hạt nhỏ khó phân biệt giống ở xa. Cần kiểm cận mép lá, tay với quả, bóng, van và đầu phun khi di chuyển, Low/Medium/High, P06-02 với 60 ô và P2 vườn trên Iris Xe, touch và thiết bị thật. Giữ VA-03A, stress và soak.
 
 ## D108 · Hạ tầng kiểm thử · 20/12/2026
 

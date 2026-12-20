@@ -4,6 +4,7 @@ import { progress, stations, stroke, touchAt, type Gesture } from '../animals/ge
 import type { FarmSession } from '../farm/session'
 import { land } from '../world/layout'
 import type { Grasp } from './handModel'
+import { petTravel } from './response'
 import { Parts } from './parts'
 
 type Hand = {
@@ -148,11 +149,12 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       // fingertips first. Sample the animated head after its lean/blink.
       const travel = progress((age-hit)/.53)
       const relax = progress((age-hit-.54)/.32)
-      const rub = travel - .47*relax
+      const rub = petTravel(age)
       const crest = k === 'chicken'
       const radius = crest ? .095 : k === 'duck' ? .102 : k === 'sheep' ? .2 : .159
       const x = crest ? -.035 : 0
-      const z = (bird ? .05 : .111) * (1-rub) + (k === 'sheep' ? .041 : 0)
+      // Keep the heel of the palm in front of the horn roots.
+      const z = bird ? .05*(1-rub) : k === 'sheep' ? .152-.111*rub : .082-.029*rub
       const along = z - (bird ? 0 : k === 'sheep' ? .068 : .022)
       const crown = Math.sqrt(Math.max(0,radius*radius - x*x - along*along))
       target.set(x, Math.max(.092, crown - .013) + .005*relax, z)
@@ -174,8 +176,13 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       // Work in torso coordinates so the hand follows the same patch as
       // the animal settles. Negative Z runs back towards the hind legs.
       const flank = Math.sign(anchor.worldToLocal(point.copy(body.position)).x) || 1
-      if (wool) target.set(flank*(.30+.04*press),.211-.095*press,.09-.29*press)
-      else target.set(flank*(cow ? .255 : .21),-.19-.054*press,-.175)
+      // Trace the curved fleece, then lift. On dairy animals keep the
+      // selected flank and longitudinal station, closing on the front teat.
+      if (wool) {
+        const y=.185-.109*press
+        target.set(flank*(.018+.324*Math.sqrt(1-(y/.315)**2)),y,.09-.29*press)
+      }
+      else target.set(flank*(cow ? .128 : .102),(cow ? -.295 : -.269)-.039*press,-.175)
       anchor.localToWorld(target)
       const lift = progress((age-duration)/.32)
       if (wool) target.y += lift*.32

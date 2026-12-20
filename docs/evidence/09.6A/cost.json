@@ -1,0 +1,919 @@
+{
+  "diagnostic": true,
+  "levels": "Production Chromium, Lake-DtRFsHXp.js → Lake-CxHt9zQG.js. Only textures changed, given as [before, after]. Counts for main pass. xyz = eye and aim, y relative to floor.",
+  "fixture": "ddedb04221bfcb605490cc2f430a5b8a673758f76106600e7de83ff614a329dd",
+  "scenes": {
+    "low": [
+      {
+        "key": "lakeHidden",
+        "xyz": [
+          -29,
+          1.65,
+          14.5,
+          -28.6,
+          0.86,
+          24
+        ],
+        "actors": 16,
+        "drawn": 3,
+        "tri": 37464,
+        "shadows": 36,
+        "draw": 33,
+        "total": 382105,
+        "programs": 32,
+        "textures": [
+          19,
+          20
+        ],
+        "reflection": false
+      },
+      {
+        "key": "herd",
+        "xyz": [
+          -29,
+          5.6,
+          8,
+          -29,
+          0.72,
+          18
+        ],
+        "actors": 16,
+        "drawn": 8,
+        "tri": 71532,
+        "shadows": 24,
+        "draw": 42,
+        "total": 513527,
+        "programs": 32,
+        "textures": [
+          26,
+          27
+        ],
+        "reflection": false
+      },
+      {
+        "key": "stress",
+        "xyz": [
+          -29,
+          4,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 50,
+        "total": 525515,
+        "programs": 32,
+        "textures": [
+          34,
+          35
+        ],
+        "reflection": false
+      },
+      {
+        "key": "away",
+        "xyz": [
+          -29,
+          4,
+          8,
+          -29,
+          0.64,
+          -2
+        ],
+        "actors": 16,
+        "drawn": 0,
+        "tri": 0,
+        "shadows": 16,
+        "draw": 30,
+        "total": 430869,
+        "programs": 33,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": true
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          14,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 186448,
+        "shadows": 64,
+        "draw": 46,
+        "total": 531145,
+        "programs": 33,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 136840,
+        "shadows": 32,
+        "draw": 50,
+        "total": 578851,
+        "programs": 33,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          0,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 52,
+        "total": 535263,
+        "programs": 33,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          -10,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 62,
+        "total": 602633,
+        "programs": 35,
+        "textures": [
+          36,
+          37
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          -25,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 0,
+        "tri": 0,
+        "shadows": 0,
+        "draw": 81,
+        "total": 603223,
+        "programs": 37,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": true
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          0,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 52,
+        "total": 535263,
+        "programs": 37,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 50,
+        "total": 525515,
+        "programs": 37,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          14,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 186448,
+        "shadows": 64,
+        "draw": 46,
+        "total": 531145,
+        "programs": 37,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      }
+    ],
+    "medium": [
+      {
+        "key": "lakeHidden",
+        "xyz": [
+          -29,
+          1.65,
+          14.5,
+          -28.6,
+          0.86,
+          24
+        ],
+        "actors": 16,
+        "drawn": 3,
+        "tri": 37464,
+        "shadows": 40,
+        "draw": 33,
+        "total": 382113,
+        "programs": 32,
+        "textures": [
+          19,
+          20
+        ],
+        "reflection": false
+      },
+      {
+        "key": "herd",
+        "xyz": [
+          -29,
+          5.6,
+          8,
+          -29,
+          0.72,
+          18
+        ],
+        "actors": 16,
+        "drawn": 8,
+        "tri": 90700,
+        "shadows": 40,
+        "draw": 42,
+        "total": 532727,
+        "programs": 32,
+        "textures": [
+          26,
+          27
+        ],
+        "reflection": false
+      },
+      {
+        "key": "stress",
+        "xyz": [
+          -29,
+          4,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 180344,
+        "shadows": 64,
+        "draw": 50,
+        "total": 622419,
+        "programs": 32,
+        "textures": [
+          34,
+          35
+        ],
+        "reflection": false
+      },
+      {
+        "key": "away",
+        "xyz": [
+          -29,
+          4,
+          8,
+          -29,
+          0.64,
+          -2
+        ],
+        "actors": 16,
+        "drawn": 0,
+        "tri": 0,
+        "shadows": 64,
+        "draw": 31,
+        "total": 445103,
+        "programs": 33,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": true
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          14,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 192552,
+        "shadows": 64,
+        "draw": 46,
+        "total": 537249,
+        "programs": 33,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 180344,
+        "shadows": 64,
+        "draw": 50,
+        "total": 622419,
+        "programs": 33,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          0,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 52,
+        "total": 535355,
+        "programs": 33,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          -10,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 62,
+        "total": 612499,
+        "programs": 35,
+        "textures": [
+          36,
+          37
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          -25,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 0,
+        "tri": 0,
+        "shadows": 0,
+        "draw": 81,
+        "total": 637629,
+        "programs": 37,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": true
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          0,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 52,
+        "total": 535355,
+        "programs": 37,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 180344,
+        "shadows": 64,
+        "draw": 50,
+        "total": 622419,
+        "programs": 37,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          14,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 192552,
+        "shadows": 64,
+        "draw": 46,
+        "total": 537249,
+        "programs": 37,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      }
+    ],
+    "high": [
+      {
+        "key": "lakeHidden",
+        "xyz": [
+          -29,
+          1.65,
+          14.5,
+          -28.6,
+          0.86,
+          24
+        ],
+        "actors": 16,
+        "drawn": 3,
+        "tri": 37464,
+        "shadows": 40,
+        "draw": 33,
+        "total": 382113,
+        "programs": 34,
+        "textures": [
+          19,
+          20
+        ],
+        "reflection": false
+      },
+      {
+        "key": "herd",
+        "xyz": [
+          -29,
+          5.6,
+          8,
+          -29,
+          0.72,
+          18
+        ],
+        "actors": 16,
+        "drawn": 8,
+        "tri": 90700,
+        "shadows": 40,
+        "draw": 42,
+        "total": 532727,
+        "programs": 34,
+        "textures": [
+          26,
+          27
+        ],
+        "reflection": false
+      },
+      {
+        "key": "stress",
+        "xyz": [
+          -29,
+          4,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 180344,
+        "shadows": 64,
+        "draw": 50,
+        "total": 622419,
+        "programs": 34,
+        "textures": [
+          34,
+          35
+        ],
+        "reflection": false
+      },
+      {
+        "key": "away",
+        "xyz": [
+          -29,
+          4,
+          8,
+          -29,
+          0.64,
+          -2
+        ],
+        "actors": 16,
+        "drawn": 0,
+        "tri": 0,
+        "shadows": 64,
+        "draw": 31,
+        "total": 445103,
+        "programs": 35,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": true
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          14,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 195604,
+        "shadows": 64,
+        "draw": 46,
+        "total": 540301,
+        "programs": 35,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 180344,
+        "shadows": 64,
+        "draw": 50,
+        "total": 622419,
+        "programs": 35,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          0,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 180344,
+        "shadows": 64,
+        "draw": 52,
+        "total": 632259,
+        "programs": 35,
+        "textures": [
+          35,
+          36
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          -10,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 83536,
+        "shadows": 16,
+        "draw": 62,
+        "total": 612499,
+        "programs": 37,
+        "textures": [
+          36,
+          37
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          -25,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 0,
+        "tri": 0,
+        "shadows": 0,
+        "draw": 81,
+        "total": 637629,
+        "programs": 39,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": true
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          0,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 136840,
+        "shadows": 32,
+        "draw": 52,
+        "total": 588691,
+        "programs": 39,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          8,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 180344,
+        "shadows": 64,
+        "draw": 50,
+        "total": 622419,
+        "programs": 39,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      },
+      {
+        "key": "lod",
+        "xyz": [
+          -29,
+          2,
+          14,
+          -29,
+          0.64,
+          18
+        ],
+        "actors": 16,
+        "drawn": 16,
+        "tri": 195604,
+        "shadows": 64,
+        "draw": 46,
+        "total": 540301,
+        "programs": 39,
+        "textures": [
+          39,
+          40
+        ],
+        "reflection": false
+      }
+    ]
+  },
+  "pose": {
+    "current": {
+      "cow": {
+        "skins": 1,
+        "bones": 21,
+        "near": 11480,
+        "mid": 11480,
+        "far": 5772,
+        "geometryBytes": 464756,
+        "poseMs": [
+          0.026,
+          0.0269,
+          0.0119,
+          0.0196,
+          0.0128,
+          0.0179,
+          0.017
+        ],
+        "medianMs": 0.0179
+      },
+      "herd": {
+        "skins": 16,
+        "bones": 277,
+        "near": 195604,
+        "mid": 180344,
+        "far": 83536,
+        "geometryBytes": 4424248,
+        "poseMs": [
+          0.2159,
+          0.1829,
+          0.2667,
+          0.2196,
+          0.21,
+          0.1919,
+          0.2003
+        ],
+        "medianMs": 0.21
+      }
+    },
+    "a8da2c1": {
+      "cow": {
+        "skins": 1,
+        "bones": 21,
+        "near": 11480,
+        "mid": 11480,
+        "far": 5772,
+        "geometryBytes": 464756,
+        "poseMs": [
+          0.0585,
+          0.0329,
+          0.0249,
+          0.0086,
+          0.0216,
+          0.0085,
+          0.0139
+        ],
+        "medianMs": 0.0216
+      },
+      "herd": {
+        "skins": 16,
+        "bones": 267,
+        "near": 195604,
+        "mid": 180344,
+        "far": 83536,
+        "geometryBytes": 4424248,
+        "poseMs": [
+          0.2165,
+          0.2191,
+          0.6333,
+          0.2671,
+          0.1723,
+          0.2076,
+          0.145
+        ],
+        "medianMs": 0.2165
+      }
+    }
+  }
+}

@@ -61,7 +61,7 @@ function build(profile: Graphics) {
   structures(b)
   deck(b)
   const roots = nature(b, low)
-  const flock = chickens(b)
+  const flock = chickens(b, profile.level)
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
   const field = terrain(air, profile.terrain, pending, roots)
   const world = b.finish(field.moisture)
@@ -294,7 +294,7 @@ function View(props: Props & { profile: Graphics }) {
     input.canFish = line.locked || fishingSpot(pose.current)
     input.rodSelected = interaction.slot === 5
     const care = session.caring
-    flock.update(session, pose.current, sound, rig.care.palm)
+    flock.update(session, pose.current, sound, rig.care.palm, steady)
     if (camera instanceof PerspectiveCamera) {
       // The pending decision pauses simulation. Only the view model lifts the fish.
       const showCatch = line.phase === 'Caught' && !document.hidden
