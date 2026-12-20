@@ -174,8 +174,13 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       // Work in torso coordinates so the hand follows the same patch as
       // the animal settles. Negative Z runs back towards the hind legs.
       const flank = Math.sign(anchor.worldToLocal(point.copy(body.position)).x) || 1
-      if (wool) target.set(flank*(.30+.04*press),.211-.095*press,.09-.29*press)
-      else target.set(flank*(cow ? .255 : .21),-.19-.054*press,-.175)
+      // Trace the curved fleece, then lift. On dairy animals keep the
+      // selected flank and longitudinal station, closing on the front teat.
+      if (wool) {
+        const y=.185-.109*press
+        target.set(flank*(.018+.324*Math.sqrt(1-(y/.315)**2)),y,.09-.29*press)
+      }
+      else target.set(flank*(cow ? .128 : .102),(cow ? -.295 : -.269)-.039*press,-.175)
       anchor.localToWorld(target)
       const lift = progress((age-duration)/.32)
       if (wool) target.y += lift*.32
