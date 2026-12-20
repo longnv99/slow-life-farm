@@ -1,5 +1,15 @@
 # Known issues
 
+<a id="va08a"></a>
+
+## 09.8A · 20/12/2026 · VA-08A PARTIAL
+
+| ID · OPEN | Quan sát | Người kiểm và điều kiện xét lại |
+|---|---|---|
+| VA08A-01 | [Bản dựng](evidence/09.8A/review.html) còn chờ duyệt. Hiên che phần trời, sofa che phần thấp ở tầm gối, chất đá và ngọn lửa còn cách điệu. Lối sau sofa dư 18 cm và lối giữa giường với kệ dư 14 cm sau khi trừ đường kính người. | Chủ dự án xem ảnh, clip và di chuyển trên build. Kiểm cả hai lối bằng chuột và touch, FOV biên, cánh mở, ghế, khay, kệ v6 đủ đồ. Xét trước khi chốt hình và chuyển B. |
+| VA08A-02 | [Phiên cabin098a](evidence/09.8A/TESTS.md) có 11 PASS, 11 FAIL, 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE, 0 UNVERIFIED. Hai ca review PB-03 hết hạn khi đi/ngắm. Chưa đủ căn cứ kết luận nguyên nhân hoặc chứng nhận toàn bộ save và giao dịch. | QA dùng [hàng đợi](evidence/09.8A/hardware.json) trên Chromium GPU thật trước Release Acceptance. Ưu tiên FAIL, SAVE, PB và FISH. Dừng luồng liên quan nếu tái hiện mất dữ liệu hoặc nhân thưởng. |
+| VA08A-03 | Chưa có P2 đồng điều kiện. [Ảnh Low](evidence/09.8A/low.webp) ghi 111 draw, Medium cận lò 146. Buffer ở bến tăng khoảng 4.73 MB dù ẩn bộ trà. | QA đồ họa đo cửa đã dời, thêm trace phòng, giường và bến. Xét đỉnh pass, VRAM, đổi preset và tháo cảnh ở máy yếu và Iris Xe trước khi kết luận ngân sách. |
+
 ## D118 · Rủi ro kế hoạch, chưa kiểm trên bản dựng mới
 
 | Bước xét lại | Nguy cơ từ [source hiện tại](TECHNICAL.md#cabin) | Điều kiện cần kiểm |

@@ -99,7 +99,9 @@ npm run test:report -- --session camera01
 
 <a id="cabin"></a>
 
-## D118 · Kế hoạch kiểm khi triển khai, không chạy ở PR tài liệu
+## D118 · Kế hoạch kiểm cabin
+
+[D119](DECISIONS.md#d119) áp dụng dòng A tại [phiên cabin098a](evidence/09.8A/TESTS.md). Chọn T2 Extended/P2 cabin với sàn hồi quy cũ. Khi tái hiện, đọc bảng neo mới và giữ ngưỡng cũ. Chỉ dùng [hàng đợi A](evidence/09.8A/hardware.json) cho các ca còn thiếu của A.
 
 Giữ nguyên D108 và quy trình A–E. Chọn lại theo diff, các mức dưới là dự kiến. Giữ sàn T2, kể cả unit session/save/farm/loop/fishing, loading, SAVE-01 và FISH-05. Bổ sung selector, kiểm collection và ghi ca tay nếu harness không tái hiện được. Không nhân browser × preset. Không đổi kỳ vọng cũ chỉ để qua.
 

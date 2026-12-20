@@ -199,12 +199,12 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | ID | Mốc | Phase | Đối tượng | Kích hoạt | Điều kiện | Desktop | Mobile |
 |---|---|---|---|---|---|---|---|
 | H01 | Mới | 07 | Cửa nhà/kho | Mở/đóng | Gần, không vướng | A | A |
-| H02 | Mới | 07 | Cửa sổ | Mở/khép | Gần | A | A |
+| H02 | Mới | 07 | Cửa sổ trượt sau nhà | Mở/khép | Gần | A | A |
 | H03 | Mới | 07 | Ngăn tủ | Kéo/đẩy | Lối trống | A | A |
 | H04 | Nâng | 07A → 08 | Đèn porch/dock/trail, công tắc | Bật/tắt/Auto, 08 nối trời | Gần | A/chọn | A/chạm |
-| H05 | Nâng | 07 | Ghế north/east, hiên | Ngồi/đứng | Có điểm ra | A | A |
+| H05 | Nâng | 07 | Ghế north/east, hiên, ghế cửa sổ, bên lò, sofa, ghế ăn và ghế dài | Ngồi/đứng | Có điểm ra | A | A |
 | H06 | Nâng | 07 → 09.8C | bed | Nằm/dậy chủ động | Gần | A | A |
-| H07 | Nâng | 07 | tea | Pha trà/cà phê | Tại bàn | A, chọn | A, chạm |
+| H07 | Nâng | 07 → 09.8A | tea, coffee-table, dining | Pha trà/cà phê | Tại bàn | A, chọn | A, chạm |
 | H08 | Mới | 07 | Lò sưởi | Bật/tắt | Gần | A | A |
 | H09 | Nâng | 07 | kitchen | Chọn một trong 4 món | Tại bếp | A, chọn | A, chạm |
 | H10 | Mới | 07 | Salad, trứng chiên, cá nướng, súp rau | Nấu | Đủ đầu vào và chỗ sau nấu | Chọn nấu | Chạm nấu |

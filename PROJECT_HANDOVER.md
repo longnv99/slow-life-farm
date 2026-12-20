@@ -1,6 +1,14 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### D119 · 20/12/2026 · 09.8A đã triển khai, VA-08A PARTIAL
+
+[PR #11](https://github.com/longnv99/slow-life-farm/pull/11) vào main tại `9807d7a`. Chủ dự án đã giao riêng 09.8A theo D85. [Bản dựng](docs/evidence/09.8A/review.html) `dc705ed`, bản kiểm P06 `7427c36`. Giữ world v6 và H01–H16. [Mặt bằng dùng chung](docs/evidence/09.8A/LAYOUT.md) có cửa phải, bếp trái, kính nhìn bến, trục lò và hai lối xuống giường.
+
+**Đã thử** · [T2 Extended/P2 cabin](docs/evidence/09.8A/TESTS.md), 513 unit đạt. Chromium Cloud trên 106 ID có 11 PASS, 11 FAIL, 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE, 0 UNVERIFIED. Không đo GPU bằng SwiftShader. Giữ [hàng đợi riêng](docs/evidence/09.8A/hardware.json) và lỗi gốc, không thay lịch D117.
+
+**Điểm dừng** · Chờ chủ dự án duyệt mỹ thuật bản dựng và xử lý [các mục mở](docs/KNOWN_ISSUES.md#va08a). Development Acceptance giới hạn ở A. Release Acceptance chưa đạt. Chưa giao B/C, không thay luồng vào game, không tự mở phase khác. Các mốc bên dưới là lịch sử.
+
 ### D118 · Kế hoạch sau merge 09.8
 
 **Hiện trạng** — [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) đã vào main `ec82cf8`. [D117](docs/DECISIONS.md#d117) duyệt hình 09.8, giữ VA-08 PARTIAL và [kiểm phần cứng tại 11](phases/11-qa.md#va08). Giữ 17 FAIL D115, hai queue 100 và 106 ID riêng và toàn bộ nghĩa vụ trước. Hướng dẫn dừng của từng build bên dưới là lịch sử.

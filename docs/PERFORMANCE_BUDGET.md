@@ -71,15 +71,17 @@ Giới hạn mềm **hai vòng sửa và kiểm lại cho cùng vấn đề nh�
 
 <a id="cabin"></a>
 
-## Chi phí nhà và mở phiên · kế hoạch D118
+## Chi phí nhà và mở phiên · D118 và D119
 
-Giữ trần trên cho cả cảnh, không cấp thêm draw hoặc MB riêng. [Tuyến CLI](../tests/performance/route.ts) `cabin` hiện ngắm (0, 2.15, 1.25) từ hiên rồi mở cửa. `porch` xoay bằng kéo chuột. [interior](../tests/browser/depth.spec.ts) đo trong **nhà kính**. Khi dời cửa hoặc đổi điểm xuất phát, cập nhật setup của test ở bước triển khai, xác nhận cùng tư thế, hành động và warm-up rồi mới so. Nếu tuyến mất tương đương, ghi UNVERIFIED và lập mốc mới. Không dùng số ở hiên để kết luận chi phí trong phòng.
+[Chi phí 09.8A](evidence/09.8A/README.md) · Ảnh phòng Medium 131 → 143 draw, giường 127 → 144, V6 72 → 77, bến nhìn vào 125 → 124. Hai texture mip thêm 436.904 byte. Low phòng 111 draw tại 17:49. Chưa có đỉnh tuyến hay bằng chứng P2 trên GPU thật.
+
+Giữ trần trên cho cả cảnh, không cấp thêm draw hoặc MB riêng. [Tuyến CLI](../tests/performance/route.ts) `cabin` tại 09.8A dịch ngang tới X 2.18 trước khi ngắm (2.18, 2.15, 1.25) và mở cửa. Base `9807d7a` mở tại X 0. Kiểm khoảng cách, hướng, trạng thái và warm-up trước khi so. `porch` xoay bằng kéo chuột. [interior](../tests/browser/depth.spec.ts) đo trong **nhà kính**. Khi dời cửa hoặc đổi điểm xuất phát, cập nhật setup của test ở bước triển khai, xác nhận cùng tư thế, hành động và warm-up rồi mới so. Nếu tuyến mất tương đương, ghi UNVERIFIED và lập mốc mới. Không dùng số ở hiên để kết luận chi phí trong phòng.
 
 - **A/B** — P2 `cabin` cho cửa, `porch` cho mặt ngoài khi chịu tác động. Bổ sung đối chứng cùng pose tại giường, qua kính từ bến và đi qua mái theo AC. Đếm draw cả bóng và gương, triangle, bộ nhớ geometry/texture/mip, chương trình, overdraw kính/khói, thời gian compile và tài nguyên còn lại sau rời scene. Giảm trang trí xa, lớp trong suốt và bóng phụ trước khi giảm chi tiết tương tác.
 - **C và 10.2** — Ngoài phép đo ổn định, trace lạnh/ấm từ điều hướng qua frame chính, dữ liệu sẵn sàng, menu hoặc kết quả cá, bắt đầu/kết thúc H17, HUD chơi và lệnh đầu. Ghi bytes và thời gian tổng, tách chờ người dùng, thời lượng hoạt cảnh chủ ý, khựng lần đầu và lặp. So đủ, skip và tắt, kiểm heap và listener sau lặp H06/đổi UI. [D116](evidence/09.8/stabilization/TESTS.md) là rủi ro tải nền cần đối chứng.
 - **10.1A** — Đối chứng cùng quãng quay, cùng độ nhạy với Kéo và Pointer Lock thực. Ghi input p95, frame p95/p99, khung >50/100 ms, mất lệnh và chi phí mở túi. Phép kéo tự động không chứng minh quyền Pointer Lock.
 
-Theo [D108](TEST_STRATEGY.md#cabin), P1 một lượt 30 s, P2 ba lượt 60 s mỗi bản trên tuyến liên quan khi đủ điều kiện. Ghi riêng trace bổ sung và số đo máy thật. P0 ở PR này. Không đổi ngưỡng, không dùng SwiftShader để kết luận GPU.
+Theo [D108](TEST_STRATEGY.md#cabin), P1 một lượt 30 s, P2 ba lượt 60 s mỗi bản trên tuyến liên quan khi đủ điều kiện. Ghi riêng trace bổ sung và số đo máy thật. P0 chỉ áp dụng PR kế hoạch D118. A dùng P2 cabin. Không đổi ngưỡng, không dùng SwiftShader để kết luận GPU.
 
 ## Quy trình chung
 

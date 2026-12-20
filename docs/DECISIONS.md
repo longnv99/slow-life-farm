@@ -518,3 +518,13 @@ Chủ dự án giao đối chứng ba ca đổi trạng thái và xử lý rủi
 **Art Approval** · Chủ dự án duyệt [hai ảnh concept](art-references/lakeside-cozy-cabin/README.md), góc ngủ riêng và ý tưởng thức giấc đầu phiên. Chưa duyệt bản dựng. Nội thất, mặt tiền và góc mắt dùng chung [mặt bằng](TECHNICAL.md#cabin). H17 một lần khi mở phiên hợp lệ, không chạy lại khi resume. Giữ H06, P07, D76 về cá chờ và hai đồng hồ. Mốc hiên của bản cũ còn dùng cho hồi vị trí và đối chứng.
 
 **Development Acceptance** · Chỉ tài liệu, ảnh tham chiếu, T0/P0 và PR. Không mở 09.8A hay cấp ngoại lệ D85. Chờ giao riêng. **Release Acceptance** · Chưa đạt. Giữ D91, D108, mọi quyết định trước, VA-08 PARTIAL, FAIL, UNVERIFIED và [hai hàng đợi tại 11](../phases/11-qa.md#va08). Không merge hoặc deploy.
+
+<a id="d119"></a>
+
+## D119 · 20/12/2026 · 09.8A và ranh giới bàn giao
+
+**Quyền triển khai** · Chủ dự án giao riêng 09.8A theo D85 sau PR #11 tại `9807d7a`, dù VA-08 PARTIAL. Cho phép tự chọn giải pháp và duyệt mẫu trung gian. Giữ [D117](#d117) cho tồn phần cứng cũ và [D118](#d118) cho hai concept. Phê duyệt nghệ thuật cuối cùng thuộc chủ dự án.
+
+**Kỹ thuật** · Chốt [bảng neo](evidence/09.8A/LAYOUT.md) trong vỏ 10 × 8 m. Dời trục cửa tới X 2.18, kính cố định bên trái, lò và ống khói cùng trục bên phải. Giữ cửa trượt H02 sau nhà. Hai kệ dùng ID cũ, không thay đổi v6 hay tự ghi lại save. H06 ưu tiên điểm vào và có lối dự phòng hai bên. Tách chăn và điểm tiếp xúc cho C, chưa triển khai H17.
+
+**Development Acceptance** · Đã thực hiện A, giao [review](evidence/09.8A/review.html) và [kiểm thử](evidence/09.8A/TESTS.md). Chờ duyệt bản dựng và kiểm các mục VA08A-01–03. Không cấp quyền triển khai B/C, merge hay deploy. **Release Acceptance** · VA-08A PARTIAL, chưa đạt. Giữ mọi FAIL, P2 và hồi quy chưa có chứng cứ. Không đổi tiêu chuẩn.

@@ -2,23 +2,17 @@
 
 <a id="cabin"></a>
 
-## Lakeside Cozy Cabin · Thiết kế dự kiến sau `ec82cf8`
+## Lakeside Cozy Cabin · Mặt bằng sau 09.8A
 
-Các mục theo phase bên dưới mô tả source tại mốc tương ứng. [D118](DECISIONS.md#d118) bổ sung kế hoạch. Giữ một scene liên tục, một bộ tọa độ theo mét và một FarmSession. Chưa thay đổi runtime.
+[Sơ đồ, bảng neo và tọa độ kiểm](evidence/09.8A/LAYOUT.md) là hợp đồng A → B → C tại [D119](DECISIONS.md#d119). Các phần kế hoạch mở phiên bên dưới vẫn theo D118. Giữ một scene liên tục, một FarmSession. Độ dài theo mét. Y tương đối so với sàn, world cộng 0.48.
 
-### Hợp đồng mặt bằng A → B → C
-
-[Layout](../src/world/layout.ts) đặt nhà tại (0,6), X từ −5 tới +5, Z từ 2 tới 10, tường cao 3,6 m. Hiên tại (0,0), hồ về −Z. Nhìn từ phòng ra hồ, +X là bên phải. Từ hồ nhìn ngược, +X là bên trái. Vì vậy **x cửa > x tâm kính** và trục lò bên phải phòng khớp ống khói bên trái ảnh mặt tiền. Không phản chiếu toàn bộ sơ đồ hoặc dịch hồ để khớp phối cảnh.
-
-[A](../phases/09.8A-interior.md) lập bảng neo có ID, XZ, cao độ so với sàn, yaw, kích thước, khoảng quét, điểm chạm và tư thế kiểm. [B](../phases/09.8B-exterior.md) dùng lại bảng và ghi sai khác hai chiều. [C](../phases/09.8C-wake.md) đọc điểm nằm → ngồi → đứng, không tự đặt tọa độ mới. Chốt bằng khối thử và đường đi thực trước khi khóa model. Ưu tiên giữ vỏ 10 × 8 m và lỗ cửa 2 m hiện hành nếu bố cục cho phép. Tọa độ dưới đây là mốc khảo sát, chưa chốt mặt bằng mới.
-
-| Điểm đồng bộ | Source và nguy cơ | Cách thực hiện và kiểm lại |
-|---|---|---|
-| Cửa, ô kính, công tắc | [structures](../src/render/structures.ts) đặt khung trước tường đặc. [Fixtures](../src/world/fixtures.ts) dùng chốt (−0,92, 2,15), cánh 1,84 m. `window` trượt ở (−2,6, 9,77), phía sau. | Chia thân tường ở lỗ mở thật. Giữ ID cánh động và H02, phân biệt với kính cố định. Kính cho nhìn xuyên nhưng chặn người và ray thao tác. Đồng bộ Panel, khung, tay nắm [handContact](../src/render/handContact.ts), công tắc và âm cửa. Thử cánh quét khi người đi vào muộn. |
-| Bếp, lò, kệ, ghế | `kitchen` (−3,65, 6), `hearth` (−3,45, 2,67) và ống khói cố định. [Bếp](../src/render/kitchen.ts) cộng offset và xoay riêng. [Decor](../src/world/decor.ts) chia 5 + 7 neo và giới hạn vị trí theo cửa cũ. | Dẫn hình, điểm rót, ghế hướng lò, tay chạm và ống khói theo cùng transform. Đối chiếu [tea](../src/render/tea.ts), [hearth](../src/render/hearth.ts), [joinery](../src/render/joinery.ts). Giữ `snap-01` đến `snap-12`, rotation và ID vật của [homestead](../src/farm/homestead.ts). Bốn điểm khay hoa của Fixtures là tập khác. Kiểm cả `fits`, LOS và Creative. |
-| Giường và lối xuống | `bed` (3,35, 8,2), footprint 2 × 3 m. Chăn nằm trong batch tĩnh của [structures](../src/render/structures.ts), gối dùng tọa độ cố định trong [render/fixtures](../src/render/fixtures.ts). Tách phần chăn cần chuyển động, tránh vẽ hai lớp. `Fixtures.view` hiện dịch Z thêm 0,95 m và hạ mắt 0,55 m. `leave` ưu tiên điểm vào, thử bốn cạnh rồi (0,0). | Theo trục giường lưu neo gối, tay–mép chăn, mắt nằm/ngồi, chân và hướng nhìn cửa sổ. Chừa hai phía ra. H06 vẫn ưu tiên điểm vào. H17 không có điểm vào cũ, chọn điểm cạnh giường hợp lệ. Kiểm lại ngay trước khi đứng. |
-| Mặt đỡ và vật cản | [Navigation](../src/world/navigation.ts) lập lưới tĩnh một lần. Hộp tĩnh xét theo trục, `gap` hỗ trợ hộp động xoay. [Ground](../src/world/ground.ts) phân hiên theo tọa độ. | Tạo proxy trước lập lưới, không sửa mesh rồi bỏ lại hộp cũ. Dùng proxy đơn giản cho đồ xiên, kiểm với [TargetPicker](../src/world/target.ts). Người bán kính 0,32 m, cao 1,8 m, mắt 1,65 m, tầm 2,5 m. Thử đi hai chiều và đứng dậy cả khi mở tủ, xoay khay, đóng cửa. |
-| Ánh hắt, che và âm | [batch](../src/render/batch.ts) tính vùng phòng, cửa trước, cửa sổ sau và ánh lò theo hằng số. [lighting](../src/render/lighting.ts) đọc tiến độ cánh, warmth và đèn. [soundscape](../src/audio/soundscape.ts) đo khoảng cách tới (0, 2,15), Fixtures tính gió cửa sau. | Truyền neo từ mặt bằng cho ánh hắt, độ mở, tiếng mưa, lò và gió. Đổi mái đồng thời với `gable` và `awning` trong [Shelter](../src/world/shelter.ts), kiểm vùng chồng mái, giọt và nền ướt. Không sửa mái kho theo thay đổi riêng của nhà. Kiểm khói theo `Fixtures.fire`, không suy trạng thái từ màu lửa. |
+| Vùng | Tọa độ và nguồn |
+|---|---|
+| Vỏ nhà | [Layout](../src/world/layout.ts) X −5…5, Z 2…10, cao 3.60. Đỉnh Y 6.20. Hiên (0, 0), hồ −Z, bên phải phòng +X thành bên trái khi nhìn từ bến. [Khung](../src/render/shell.ts) và [mái](../src/world/shelter.ts) chung độ dốc. |
+| Cửa và kính | [Cabin](../src/world/cabin.ts) chia ô cố định X −3.58…0.82 và cửa X 1.18…3.18. [Panel](../src/world/fixtures.ts) bản lề (3.10, 2.15), công tắc (1, 2.18). Cửa sổ trượt H02 vẫn ở sau nhà. Proxy kính không có nhãn, chặn ray và người. |
+| Đồ đạc | Bếp (−4.36, 5.36), lò (4.36, 4.04). [Nội thất](../src/render/interior.ts) dùng cùng body với cụm tương tác. [Decor](../src/world/decor.ts) giữ 5 + 7 snap ở kệ cạnh giường và kệ sau. Bốn neo khay hoa độc lập. |
+| Góc ngủ | Tâm đệm (2.68, 8.64), 1.74 × 2.24. [Hình](../src/render/bedroom.ts) tách chăn. `bedside` định nghĩa gối, mép chăn, mắt nằm/ngồi, chân và hai điểm đứng. H06 kiểm chỗ trống ngay trước khi dậy. Không tự gọi luồng này khi tải. |
+| Ánh và âm | [Batch](../src/render/batch.ts) nhận tọa độ kính, cửa, lò và hướng nắng. [Âm](../src/audio/soundscape.ts) theo độ mở và khoảng cách đến ngưỡng mới. Không đổi quy tắc thời tiết, vùng che hoặc tốc độ mô phỏng. |
 
 ### Mở phiên và phân quyền nhập
 
