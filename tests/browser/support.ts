@@ -30,6 +30,18 @@ export async function snapshot(page: Page, write?: Fixture, key = 'current') {
   )
 }
 
+// Read committed data from a separate document in the same storage partition.
+// A slow WebGL frame in the game can otherwise stall the poll itself. Open
+// this tab before boot so it cannot interrupt input or pause a running farm.
+export async function saveReader(page: Page) {
+  const reader = await page.context().newPage()
+  await reader.route('/save-reader', route =>
+    route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Save observer</title>' }))
+  await reader.goto('/save-reader')
+  await page.bringToFront()
+  return reader
+}
+
 export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'reality' = 'V2') {
   await page.addInitScript(() => {
     for (const event of ['keydown', 'keyup'] as const)
@@ -56,11 +68,19 @@ export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
   }
   // Keep existing journeys independent of the network, real hour and rainfall.
   await page.goto(view === 'reality' ? '/' : '/?env=' + view)
-  await page.waitForFunction(() => {
-    const gl = document.querySelector('canvas')?.getContext('webgl2')
-    return !!gl?.getParameter(gl.CURRENT_PROGRAM) && !!document.querySelector('footer')
-  })
+  await waitForWorld(page)
   return errors
+}
+
+// A load event only covers the HTML shell. Restoration and the first screen
+// pass also run on reload. Use the same readiness barrier and action budget
+// in both cases. Never create the game's context from a test before R3F does.
+export async function waitForWorld(page: Page) {
+  await page.waitForFunction(() => {
+    if (!document.querySelector('footer')) return false
+    const gl = document.querySelector('canvas')?.getContext('webgl2')
+    return !!gl && !gl.isContextLost() && !!gl.getParameter(gl.CURRENT_PROGRAM)
+  })
 }
 
 // Follow the normal path using WASD. Read the eye position from the live view matrix.
