@@ -6,6 +6,10 @@
 - **VA08-02 · OPEN** · [Chi phí](evidence/09.8/README.md) tăng chương trình và buffer. Sau tải đầu tài nguyên ổn định nhưng heap JS cần kiểm dài hơn và sau khi thoát scene. P2 Iris Xe, fill, thời gian GPU theo pass, mobile thật và mức thoải mái còn UNVERIFIED.
 - **VA08-03 · OPEN** · [D108](evidence/09.8/TESTS.md). D đạt 423 unit. Chromium 6 PASS, 17 FAIL, 83 DEFERRED_HARDWARE. [Queue 09.8](evidence/09.8/hardware.json) 100 ID, 23 ưu tiên. SAVE-01 pending và 667×375 từ PASS sang timeout, PA-01 keyboard từ bị chặn sang FAIL. Bảo lưu lần lọc sai tại C, trạng thái D và các lỗi lịch sử theo build. Ưu tiên nguy cơ save, thưởng và kẹt tương tác trước khi xét gate.
 
+### D116 · VA08-02 và VA08-03 vẫn OPEN
+
+[Ba cặp chẩn đoán](evidence/09.8/stabilization/TESTS.md) đều FAIL trước giao dịch SAVE-01, tại screenshot 667×375 và khi đi bộ PA-01. Cả hai mốc cùng lỗi, HUD trên PR đến muộn hơn trong ba mẫu. `af5972e` giảm đối tượng tạo thừa và tránh warm VFX bên gương. Replay cô lập giữ đúng một cá, biên HUD và điều khiển đúng ở các mốc kiểm. Vẫn có độ trễ HUD và chưa đo nhánh KHR trên GPU thật. Không đóng lỗi hoặc đổi kết quả cũ. Ưu tiên ba ca trên Iris Xe, [106 ID của diff sửa](evidence/09.8/stabilization/hardware.json) và P2 còn mở.
+
 ## 09.7A · 20/12/2026 · VA-07 PARTIAL
 
 - **VA07-01 · OPEN** · [Năm cặp ảnh và hai góc phụ](evidence/09.7A/review.html) chờ chủ dự án duyệt cả 09.7 và 09.7A. Kiểm khi đang lia và di chuyển, đặc biệt độ ổn định của sao, đỉnh rừng và bóng, che khuất của mây, khả năng đọc biển, dây và phao, mép mái, cửa và chân đồ. Tia giả gây vệt khi khuất nắng đã bỏ.

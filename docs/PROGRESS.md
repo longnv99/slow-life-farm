@@ -38,12 +38,20 @@
 | [09.6A · Animal Refinement & Validation](evidence/09.6A/README.md) | PARTIAL | [D112](#d112) · [So ảnh và clip](evidence/09.6A/review.html) · [20 FAIL cũ](evidence/09.6A/INVESTIGATION.md) · [D108](evidence/09.6A/TESTS.md) |
 | [09.7 · Lighting & Atmosphere](../phases/09.7-lighting.md) | PARTIAL | [D113](#d113) · [So ba cặp ảnh](evidence/09.7/review.html) · [VA-07 và ENV-06](evidence/09.7/TESTS.md) |
 | [09.7A · Cinematic Lighting & Atmosphere Polish](../phases/09.7-lighting.md) | PARTIAL | [D114](#d114) · [So ảnh](evidence/09.7A/review.html) · [VA-07, ENV-06](evidence/09.7A/TESTS.md) · [Chi phí và heap](evidence/09.7A/README.md) |
-| [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
+| [09.8 · Environmental VFX & Post-processing](../phases/09.8-effects.md) | PARTIAL | [D116](#d116) · [D115](#d115) · [Ảnh và clip](evidence/09.8/review.html) · [VA-08, W06/W07](evidence/09.8/TESTS.md) · [Chi phí](evidence/09.8/README.md) |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 đều chưa triển khai |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d116"></a>
+
+## 09.8 · D116 · 20/12/2026 · Ổn định PR #8 · PARTIAL
+
+[Phiên stabilize098](evidence/09.8/stabilization/TESTS.md) · `d039910` → `af5972e`. Ba ID đổi trạng thái cùng FAIL trên cả hai checkout khi đối chứng. Tách khởi tạo hiệu ứng khỏi gương và chỉ cấp phát theo hình sử dụng. Không thấy nhân cá, tràn màn hình hoặc trôi sau resume trong replay cô lập sau sửa.
+
+`test:targeted` 2 + 12 unit đạt. `test:changed` cho diff sửa đạt 309 unit, 80 strategy, lint và typecheck. Build qua tại C. D exit 2, 106 DEFERRED_HARDWARE, P2 porch / iris098s chờ Iris Xe. Giữ mọi lỗi D115. Chưa khuyến nghị merge trước khi đối chiếu ba ca trên máy thật. [D116](DECISIONS.md) giới hạn công việc tới cập nhật PR, chờ chủ dự án duyệt mỹ thuật, chưa nghiệm thu phát hành.
 
 <a id="d115"></a>
 

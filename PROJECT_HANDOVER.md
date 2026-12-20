@@ -1,6 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
 
+### 09.8 · D116 · Rà soát [PR #8](https://github.com/longnv99/slow-life-farm/pull/8) · VA-08 PARTIAL
+
+[Đối chứng và bàn giao máy thật](docs/evidence/09.8/stabilization/TESTS.md) · `af5972e` trên `d039910`. Giảm cấp phát ban đầu và bỏ chuẩn bị shader VFX cho gương. Không thay đổi workflow Telegram trên main `7b08f99`. Dưới đây giữ lịch sử từng build.
+
+SAVE-01 pending, 667×375 và PA-01 keyboard hết thời hạn cùng bước trên cả 09.7A lẫn PR trước sửa. Bản sau sửa qua phần kiểm dữ liệu, biên và điều khiển khi cô lập chi phí vẽ. Khởi động vẫn chậm trên SwiftShader. D đạt 309 unit, 106 ID chuyển máy thật trong [queue riêng](docs/evidence/09.8/stabilization/hardware.json). Kiểm ba ca và khởi động trên Iris Xe trước khi xét merge. Development Acceptance giới hạn tới cập nhật PR. Art Approval 09.8 chờ chủ dự án. Release Acceptance chưa đạt. Không mở 09.8A hay bước khác.
+
 ### 09.8 · D115 · VA-08 PARTIAL
 
 **Implementation** · `phase-09.8-effects` từ main `baaa426` sau [PR #7](https://github.com/longnv99/slow-life-farm/pull/7), code `7b60f43`. [Ảnh và clip](docs/evidence/09.8/review.html) · [Bảng chi phí](docs/evidence/09.8/README.md) · [Kiểm thử](docs/evidence/09.8/TESTS.md) · [Tiến độ](docs/PROGRESS.md#d115). Thay đổi renderer mưa, ướt và hạt môi trường. Giữ Shelter, đồng hồ, thời tiết, save, thưởng và tương tác. Không thêm dependency hay pass.

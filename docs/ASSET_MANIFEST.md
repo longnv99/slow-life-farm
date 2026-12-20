@@ -4,6 +4,8 @@
 
 Mã nội bộ, không nhập asset hay thư viện mới. [Lá và côn trùng](../src/render/ambient.ts), [vệt mưa](../src/render/traces.ts), giọt kính và gợn hồ tạo trong shader hoặc buffer khi chơi. Tái dùng texture đất, gỗ và giấy phép hiện hành. [WebP và WebM](evidence/09.8/review.html) do dự án kết xuất từ gameplay production, chỉ phục vụ review ngoài dist. [Nguồn và số đếm](evidence/09.8/README.md).
 
+[D116](evidence/09.8/stabilization/TESTS.md) · Chỉ đổi cách tạo và chuẩn bị tài nguyên. Không đổi hình học sử dụng, shader, texture, giấy phép hay thêm ảnh. Script và JSON chẩn đoán nội bộ nằm ngoài dist.
+
 ## 09.7A · 20/12/2026 · Trời, núi và ánh đèn
 
 Mây, sao, trăng, ánh hắt, sương và màu mặt nước là mã GLSL do dự án tự tạo. Đường núi sinh từ hàm tuần hoàn, rừng dùng lại CanvasTexture thông xa, AO dùng map đất hiện có. Không thêm texture vào game, dependency, tệp bên ngoài hoặc đổi giấy phép, model và collision.

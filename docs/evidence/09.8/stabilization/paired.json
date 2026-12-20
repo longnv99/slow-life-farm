@@ -1,0 +1,602 @@
+{
+  "compare098-inventory": {
+    "base": "baaa426dfbd5885fb2c5eb955b4e721039848328",
+    "session": "stabilize098",
+    "run": "run-o1kkNX",
+    "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+    "titles": [
+      "SAVE-01 deposit while pending, reload and keep one fish"
+    ],
+    "result": "FAIL",
+    "ms": 32497,
+    "reason": "Paired compare098 trace of first draw, shader links, HUD and input progress",
+    "machine": {
+      "webgl2": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "156.0.8078.79",
+      "type": "software",
+      "unavailable": false,
+      "hardware": false
+    },
+    "events": [
+      {
+        "event": "renderer",
+        "ms": 990,
+        "parallel": false
+      },
+      {
+        "event": "mirror",
+        "ms": 5041,
+        "start": 3955,
+        "programs": 15,
+        "geometries": 44,
+        "textures": 10,
+        "calls": 60,
+        "bytes": 3322406,
+        "warm": 0,
+        "count": {
+          "compileShader": 30,
+          "linkProgram": 15,
+          "createTexture": 14,
+          "createBuffer": 247,
+          "bufferData": 247
+        },
+        "duration": {
+          "compileShader": 0.20000000018626451,
+          "linkProgram": 0.10000000009313226,
+          "createTexture": 0.10000000009313226,
+          "createBuffer": 1.2000000006519258,
+          "bufferData": 9.700000000186265
+        }
+      },
+      {
+        "event": "screen",
+        "ms": 7112,
+        "start": 5042,
+        "programs": 30,
+        "geometries": 49,
+        "textures": 11,
+        "calls": 40,
+        "bytes": 3477138,
+        "warm": 0,
+        "count": {
+          "compileShader": 60,
+          "linkProgram": 30,
+          "createTexture": 15,
+          "createBuffer": 270,
+          "bufferData": 270
+        },
+        "duration": {
+          "compileShader": 0.6000000000931323,
+          "linkProgram": 0.3000000002793968,
+          "createTexture": 0.10000000009313226,
+          "createBuffer": 1.2000000006519258,
+          "bufferData": 10.099999999627471
+        }
+      },
+      {
+        "event": "HUD",
+        "ms": 16892,
+        "screen": 1
+      }
+    ],
+    "failure": [
+      "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+    ]
+  },
+  "compare098-movement": {
+    "base": "baaa426dfbd5885fb2c5eb955b4e721039848328",
+    "session": "stabilize098",
+    "run": "run-UH6D7H",
+    "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+    "titles": [
+      "keyboard",
+      "PA-01 stop, jump at dock, reset and interrupt movement"
+    ],
+    "result": "FAIL",
+    "ms": 86447,
+    "reason": "Paired compare098 trace of first draw, shader links, HUD and input progress",
+    "machine": {
+      "webgl2": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "156.0.8078.79",
+      "type": "software",
+      "unavailable": false,
+      "hardware": false
+    },
+    "events": [
+      {
+        "event": "renderer",
+        "ms": 1991,
+        "parallel": false
+      },
+      {
+        "event": "mirror",
+        "ms": 7133,
+        "start": 5473,
+        "programs": 15,
+        "geometries": 44,
+        "textures": 10,
+        "calls": 60,
+        "bytes": 3322406,
+        "warm": 0,
+        "count": {
+          "compileShader": 30,
+          "linkProgram": 15,
+          "createTexture": 14,
+          "createBuffer": 247,
+          "bufferData": 247
+        },
+        "duration": {
+          "compileShader": 0,
+          "linkProgram": 0.39999999990686774,
+          "createTexture": 0.19999999972060323,
+          "createBuffer": 1,
+          "bufferData": 13.5
+        }
+      },
+      {
+        "event": "screen",
+        "ms": 10498,
+        "start": 7140,
+        "programs": 30,
+        "geometries": 49,
+        "textures": 11,
+        "calls": 40,
+        "bytes": 3477138,
+        "warm": 0,
+        "count": {
+          "compileShader": 60,
+          "linkProgram": 30,
+          "createTexture": 15,
+          "createBuffer": 270,
+          "bufferData": 270
+        },
+        "duration": {
+          "compileShader": 0.2999999998137355,
+          "linkProgram": 0.39999999990686774,
+          "createTexture": 0.19999999972060323,
+          "createBuffer": 1,
+          "bufferData": 13.700000000186265
+        }
+      },
+      {
+        "event": "HUD",
+        "ms": 21560,
+        "screen": 1
+      },
+      {
+        "event": "currentProgram",
+        "ms": 21563,
+        "screen": 1
+      },
+      {
+        "event": "keydown",
+        "ms": 41719,
+        "screen": 4
+      },
+      {
+        "event": "move",
+        "ms": 41897,
+        "screen": 5,
+        "z": -0.048013750414242426,
+        "view": -0.048013735238158786
+      },
+      {
+        "event": "move",
+        "ms": 49978,
+        "screen": 6,
+        "z": -0.16742805447135065,
+        "view": -0.16742803828221423
+      },
+      {
+        "event": "move",
+        "ms": 57828,
+        "screen": 7,
+        "z": -0.39043242339744477,
+        "view": -0.3904324024316532
+      },
+      {
+        "event": "keyup",
+        "ms": 65535,
+        "screen": 7
+      }
+    ],
+    "failure": [
+      "Test timeout of 60000ms exceeded.",
+      "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded."
+    ]
+  },
+  "compare098-scene": {
+    "base": "baaa426dfbd5885fb2c5eb955b4e721039848328",
+    "session": "stabilize098",
+    "run": "run-0iJi7a",
+    "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+    "titles": [
+      "667x375",
+      "renders WebGL2 without overflow"
+    ],
+    "result": "FAIL",
+    "ms": 81381,
+    "reason": "Paired compare098 trace of first draw, shader links, HUD and input progress",
+    "machine": {
+      "webgl2": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "156.0.8078.79",
+      "type": "software",
+      "unavailable": false,
+      "hardware": false
+    },
+    "events": [
+      {
+        "event": "renderer",
+        "ms": 1374,
+        "parallel": false
+      },
+      {
+        "event": "mirror",
+        "ms": 5434,
+        "start": 4248,
+        "programs": 15,
+        "geometries": 44,
+        "textures": 10,
+        "calls": 60,
+        "bytes": 3322406,
+        "warm": 0,
+        "count": {
+          "compileShader": 30,
+          "linkProgram": 15,
+          "createTexture": 14,
+          "createBuffer": 247,
+          "bufferData": 247
+        },
+        "duration": {
+          "compileShader": 0.19999999972060323,
+          "linkProgram": 0.10000000009313226,
+          "createTexture": 0.7999999998137355,
+          "createBuffer": 2.1999999983236194,
+          "bufferData": 8.299999999813735
+        }
+      },
+      {
+        "event": "screen",
+        "ms": 7221,
+        "start": 5438,
+        "programs": 30,
+        "geometries": 49,
+        "textures": 11,
+        "calls": 40,
+        "bytes": 3477138,
+        "warm": 0,
+        "count": {
+          "compileShader": 60,
+          "linkProgram": 30,
+          "createTexture": 15,
+          "createBuffer": 270,
+          "bufferData": 270
+        },
+        "duration": {
+          "compileShader": 0.2999999998137355,
+          "linkProgram": 0.10000000009313226,
+          "createTexture": 0.7999999998137355,
+          "createBuffer": 2.499999998603016,
+          "bufferData": 8.5
+        }
+      },
+      {
+        "event": "HUD",
+        "ms": 14773,
+        "screen": 1
+      },
+      {
+        "event": "currentProgram",
+        "ms": 14779,
+        "screen": 1
+      }
+    ],
+    "failure": [
+      "Test timeout of 60000ms exceeded.",
+      "Error: page.screenshot: Test timeout of 60000ms exceeded."
+    ]
+  },
+  "pr098-inventory": {
+    "base": "d0399108d3f988e357eeb8903ba1048b0768f5ca",
+    "session": "stabilize098",
+    "run": "run-0UaoQn",
+    "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+    "titles": [
+      "SAVE-01 deposit while pending, reload and keep one fish"
+    ],
+    "result": "FAIL",
+    "ms": 34033,
+    "reason": "Paired pr098 trace of first draw, shader links, HUD and input progress",
+    "machine": {
+      "webgl2": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "156.0.8078.79",
+      "type": "software",
+      "unavailable": false,
+      "hardware": false
+    },
+    "events": [
+      {
+        "event": "renderer",
+        "ms": 1299,
+        "parallel": false
+      },
+      {
+        "event": "mirror",
+        "ms": 7433,
+        "start": 5599,
+        "programs": 16,
+        "geometries": 44,
+        "textures": 10,
+        "calls": 60,
+        "bytes": 3326091,
+        "warm": 0,
+        "count": {
+          "compileShader": 32,
+          "linkProgram": 16,
+          "createTexture": 14,
+          "createBuffer": 254,
+          "bufferData": 254
+        },
+        "duration": {
+          "compileShader": 0,
+          "linkProgram": 0.20000000018626451,
+          "createTexture": 1.099999999627471,
+          "createBuffer": 0.5,
+          "bufferData": 5.000000000931323
+        }
+      },
+      {
+        "event": "screen",
+        "ms": 10116,
+        "start": 7436,
+        "programs": 33,
+        "geometries": 50,
+        "textures": 11,
+        "calls": 41,
+        "bytes": 3483699,
+        "warm": 0,
+        "count": {
+          "compileShader": 66,
+          "linkProgram": 33,
+          "createTexture": 15,
+          "createBuffer": 283,
+          "bufferData": 283
+        },
+        "duration": {
+          "compileShader": 0.3999999985098839,
+          "linkProgram": 1.299999998882413,
+          "createTexture": 1.099999999627471,
+          "createBuffer": 0.6000000005587935,
+          "bufferData": 5.1000000005587935
+        }
+      },
+      {
+        "event": "HUD",
+        "ms": 19408,
+        "screen": 1
+      }
+    ],
+    "failure": [
+      "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+    ]
+  },
+  "pr098-movement": {
+    "base": "d0399108d3f988e357eeb8903ba1048b0768f5ca",
+    "session": "stabilize098",
+    "run": "run-uw6iAI",
+    "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+    "titles": [
+      "keyboard",
+      "PA-01 stop, jump at dock, reset and interrupt movement"
+    ],
+    "result": "FAIL",
+    "ms": 83302,
+    "reason": "Paired pr098 trace of first draw, shader links, HUD and input progress",
+    "machine": {
+      "webgl2": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "156.0.8078.79",
+      "type": "software",
+      "unavailable": false,
+      "hardware": false
+    },
+    "events": [
+      {
+        "event": "renderer",
+        "ms": 1967,
+        "parallel": false
+      },
+      {
+        "event": "mirror",
+        "ms": 9192,
+        "start": 6568,
+        "programs": 16,
+        "geometries": 44,
+        "textures": 10,
+        "calls": 60,
+        "bytes": 3326091,
+        "warm": 0,
+        "count": {
+          "compileShader": 32,
+          "linkProgram": 16,
+          "createTexture": 14,
+          "createBuffer": 254,
+          "bufferData": 254
+        },
+        "duration": {
+          "compileShader": 0.19999999925494194,
+          "linkProgram": 0.20000000018626451,
+          "createTexture": 0.6999999992549419,
+          "createBuffer": 2.400000000372529,
+          "bufferData": 32.60000000242144
+        }
+      },
+      {
+        "event": "screen",
+        "ms": 11140,
+        "start": 9199,
+        "programs": 33,
+        "geometries": 50,
+        "textures": 11,
+        "calls": 41,
+        "bytes": 3483699,
+        "warm": 0,
+        "count": {
+          "compileShader": 66,
+          "linkProgram": 33,
+          "createTexture": 15,
+          "createBuffer": 283,
+          "bufferData": 283
+        },
+        "duration": {
+          "compileShader": 0.39999999944120646,
+          "linkProgram": 0.40000000037252903,
+          "createTexture": 0.6999999992549419,
+          "createBuffer": 2.5,
+          "bufferData": 33.00000000279397
+        }
+      },
+      {
+        "event": "HUD",
+        "ms": 22027,
+        "screen": 1
+      },
+      {
+        "event": "currentProgram",
+        "ms": 22029,
+        "screen": 1
+      },
+      {
+        "event": "keydown",
+        "ms": 43624,
+        "screen": 4
+      },
+      {
+        "event": "move",
+        "ms": 43782,
+        "screen": 5,
+        "z": -0.040602698881663075,
+        "view": -0.04060267897108824
+      },
+      {
+        "event": "move",
+        "ms": 51825,
+        "screen": 6,
+        "z": -0.16430689968880943,
+        "view": -0.16430688715229622
+      },
+      {
+        "event": "move",
+        "ms": 59917,
+        "screen": 7,
+        "z": -0.37637011296691336,
+        "view": -0.37637008412671447
+      },
+      {
+        "event": "keyup",
+        "ms": 68203,
+        "screen": 7
+      }
+    ],
+    "failure": [
+      "Test timeout of 60000ms exceeded.",
+      "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded."
+    ]
+  },
+  "pr098-scene": {
+    "base": "d0399108d3f988e357eeb8903ba1048b0768f5ca",
+    "session": "stabilize098",
+    "run": "run-sGlW2a",
+    "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+    "titles": [
+      "667x375",
+      "renders WebGL2 without overflow"
+    ],
+    "result": "FAIL",
+    "ms": 83394,
+    "reason": "Paired pr098 trace of first draw, shader links, HUD and input progress",
+    "machine": {
+      "webgl2": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "156.0.8078.79",
+      "type": "software",
+      "unavailable": false,
+      "hardware": false
+    },
+    "events": [
+      {
+        "event": "renderer",
+        "ms": 1931,
+        "parallel": false
+      },
+      {
+        "event": "mirror",
+        "ms": 8980,
+        "start": 6242,
+        "programs": 16,
+        "geometries": 44,
+        "textures": 10,
+        "calls": 60,
+        "bytes": 3326091,
+        "warm": 0,
+        "count": {
+          "compileShader": 32,
+          "linkProgram": 16,
+          "createTexture": 14,
+          "createBuffer": 254,
+          "bufferData": 254
+        },
+        "duration": {
+          "compileShader": 0.4999999990686774,
+          "linkProgram": 0.20000000018626451,
+          "createTexture": 0.4000000013038516,
+          "createBuffer": 1.299999998882413,
+          "bufferData": 22.600000001490116
+        }
+      },
+      {
+        "event": "screen",
+        "ms": 12426,
+        "start": 8983,
+        "programs": 33,
+        "geometries": 50,
+        "textures": 11,
+        "calls": 41,
+        "bytes": 3483699,
+        "warm": 0,
+        "count": {
+          "compileShader": 66,
+          "linkProgram": 33,
+          "createTexture": 15,
+          "createBuffer": 283,
+          "bufferData": 283
+        },
+        "duration": {
+          "compileShader": 0.5999999986961484,
+          "linkProgram": 0.2999999998137355,
+          "createTexture": 0.4000000013038516,
+          "createBuffer": 1.4999999981373549,
+          "bufferData": 22.900000003166497
+        }
+      },
+      {
+        "event": "HUD",
+        "ms": 19749,
+        "screen": 1
+      },
+      {
+        "event": "currentProgram",
+        "ms": 19750,
+        "screen": 1
+      }
+    ],
+    "failure": [
+      "Test timeout of 60000ms exceeded.",
+      "Error: page.screenshot: Test timeout of 60000ms exceeded."
+    ]
+  }
+}
