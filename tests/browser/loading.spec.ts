@@ -60,7 +60,7 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
       if (!requested && skip?.checkVisibility() && skip.getBoundingClientRect().height) {
         requested = true
         document.documentElement.dataset.skipFrame = String(main && !document.querySelector('footer'))
-        void (window as Window & { skipOpening: () => Promise<void> }).skipOpening()
+        void (window as Window & { skipOpening?: () => Promise<void> }).skipOpening!()
       }
       const footer = document.querySelector('footer')
       if (!footer && !document.querySelector('dialog[open], .opening-status, .wake-skip')) return
