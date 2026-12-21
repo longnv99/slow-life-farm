@@ -6,6 +6,7 @@
 
 - **V99-01/02 · P2 đã sửa** · [Điều kiện, đối chứng và kiểm lại](evidence/09.9/issues.md). Khay hoa tại các socket D120 và sự kiện âm C08. Cần chủ dự án duyệt hình. Không đóng VA04-01/02.
 - **V99-03 · P3 theo dõi** · Tay vặn van V5 khó thấy khi thu nhỏ trong đêm mưa. B và C cùng PNG Low. Kiểm lại cự ly thao tác trên điện thoại ở 11, không thêm đèn.
+- **VA09-01 · Mở, kiểm hồi quy** · Trên Chromium SwiftShader, [điểm dừng](evidence/09.9/failures.json) và [đối chiếu D126](evidence/09.9/browser-ids.md) · 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. Rủi ro tải và ghi chưa giải quyết. GPU thật kiểm cold, H17, save hỏng, v5 beforeReplace và FISH-05 trước. Không xác nhận mất dữ liệu, không xóa FAIL. [Lịch 11](../phases/11-qa.md#va09).
 - **D128 · Mở** · [Kết quả theo ID](evidence/09.9/tests.md), [rủi ro CPU và GPU](evidence/09.9/performance.md) và [UX-07](evidence/09.9/asset-audit.md) còn nghĩa vụ xác minh. Không chuyển trạng thái của D125–127 hoặc gộp receipt khác nguồn.
 
 <a id="va08c"></a>

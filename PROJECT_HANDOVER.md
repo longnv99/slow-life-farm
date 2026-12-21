@@ -7,6 +7,8 @@
 
 **Development Acceptance** · [Duyệt ảnh và clip](docs/evidence/09.9/review.html) · [Hướng dẫn](docs/evidence/09.9/README.md) · [AC tích lũy](docs/evidence/09.9/acceptance.md). Runtime 7436568 sửa khay hoa và đồng bộ âm cá vùng. Chờ chủ dự án xét hình 09.4 và tổng thể. Không tự chuyển 10.
 
+**D128** · T3, 558 unit PASS. [Trình duyệt](docs/evidence/09.9/browser-ids.md) · 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. [Queue C](phases/11-qa.md#va09) gồm 122 ID, 33 ưu tiên kèm P2 cabin, tách D126.
+
 **Release Acceptance** · [Theo ID](docs/evidence/09.9/tests.md) · [Chi phí](docs/evidence/09.9/performance.md) · [Quyền](docs/evidence/09.9/asset-audit.md). Giữ các issue cũ, gồm queue Refinement 102 ID, 25 ưu tiên, 19 FAIL, 83 hoãn. Chỉ kiểm thiết bị thật ở Phase 11 theo lịch.
 
 ### D126 · Tinh chỉnh 09.8C · PARTIAL

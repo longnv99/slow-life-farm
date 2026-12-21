@@ -36,6 +36,10 @@ Hai P2 tái hiện được trong mã tích hợp và một P3 theo dõi. Chưa 
 
 [Clip thời gian thực](clips/live.mp4) và [log](clips/live.json) có quãng rAF 40,43 s trước H17 và hai quãng trên 5 s trong H17 ở Chromium Low dùng CPU. Trên máy này gần như mất cả hoạt cảnh. HUD vẫn mở, có nhận W. [Bối cảnh và hạn chế](performance.md) chưa cho phép kết luận lỗi mới trên thiết bị đích hoặc quy nguyên nhân cho thay đổi B → C. Không đổi thời lượng, timeout hoặc cơ chế mở phiên. Giữ kiểm startup và nhận input trong nhóm ưu tiên ở 11.
 
+## VA09-01 · Kiểm thử tích hợp còn mở
+
+[Điểm dừng của 23 ID](failures.json) · [Đối chiếu D126](browser-ids.md) · [Lệnh chạy](tests.md) · [Queue](hardware.json). Chromium SwiftShader. 17 timeout ở bước sẵn sàng, 1 khi đợi HUD, 5 loại khác. Bao gồm cả phục hồi, SAVE-01–05, FISH-05, H17 và W10. Dấu hiệu này cùng tồn tại với [quãng dừng trên llvmpipe](performance.md). Hai renderer khác nhau, chưa có căn cứ xác định chung nguyên nhân. Ưu tiên kiểm máy thật, chưa gán thêm mức lỗi sản phẩm P0–P3. Chưa sửa runtime cho rủi ro này.
+
 ## Phân luồng
 
 - Chỉ loại ảnh thử sai điều kiện ra khỏi ma trận, giữ lỗi runner trong [nhật ký](tests.md). Ảnh khớp không chứng minh tốc độ, tải lại hay độ trễ âm.

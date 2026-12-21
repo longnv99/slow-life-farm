@@ -1,0 +1,346 @@
+{
+ "tests/unit/fixtures.test.ts": [
+  {
+   "title": "PB-03 H01 at 12 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "passed",
+   "duration": 1799.9673890000004,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-03 H01 at 30 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-03 H01 at 60 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-03 H01 at 90 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-03 H01 at 144 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H01 refuses the swept arc and pauses for late entrants, then releases both sides",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "A01 guards the entire slide and keeps the moving rail shared by agents, player and picker",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "A01 reload uses only persisted open, even mid-slide or on write failure false",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "A01 reload uses only persisted open, even mid-slide or on write failure true",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "F11 locked glass door shares LOS and movement, disappears after unlock, touch true",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "F11 locked glass door shares LOS and movement, disappears after unlock, touch false",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H02 H03 drawer stops on its rail and can reverse or cancel halfway",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H02 H03 window stops on its rail and can reverse or cancel halfway",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H04 requires write access, follows the visible switch and keeps manual until reset",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H05 H06 porch-seat exits even if entry is obstructed, no farm time skip",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H05 H06 east exits even if entry is obstructed, no farm time skip",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H05 H06 north exits even if entry is obstructed, no farm time skip",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H05 H06 bed exits even if entry is obstructed, no farm time skip",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H12–14 cancel reserves origin, checks rotated footprint at doorway and keeps a single object",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H12–14 interrupt reserves origin, checks rotated footprint at doorway and keeps a single object",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "H12–14 place reserves origin, checks rotated footprint at doorway and keeps a single object",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H01 both store leaves hinge independently, reject a blocked sweep and clear the route",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H04 each lamp keeps its manual state when the ambient request changes",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A LIFE-05 H07 tea uses active seconds, returns cup once and costs nothing",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A LIFE-05 H07 coffee uses active seconds, returns cup once and costs nothing",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 cancel during a pour does not resume or grant anything",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 blur during a pour does not resume or grant anything",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 turn during a pour does not resume or grant anything",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 tool during a pour does not resume or grant anything",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 locked during a pour does not resume or grant anything",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H02 H05 H08 window and fire respond locally, seat leaves on safe ground",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A picture glass blocks reach and movement in both directions, touch false",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A picture glass blocks reach and movement in both directions, touch true",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H06 reaches the pillow at FOV 65, exits either side with drawer open",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H06 reaches the pillow at FOV 90, exits either side with drawer open",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 window-seat has a usable seat and keeps its return point",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 sofa has a usable seat and keeps its return point",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 spindle has a usable seat and keeps its return point",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 woven has a usable seat and keeps its return point",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H12–14 checks the flower tray in all 16 positions and keeps the door clear",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A sight lines along the interior journey with the door open, touch false",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A sight lines along the interior journey with the door open, touch true",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 selects each spindle chair separately, touch false",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 selects each spindle chair separately, touch true",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H06 H03 walks both bedside aisles and behind the sofa with the drawer out",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A anchors the cuff on the separate quilt and keeps contact positions in metres",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 H06 keeps the central ray between glazing bars and porch posts",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H07 H08 shares static porcelain while joints, heat and motion stay local",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H17 continuous camera, no simulation at 30 Hz",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H17 continuous camera, no simulation at 60 Hz",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H17 continuous camera, no simulation at 120 Hz",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H17 rechecks both exits, dynamic obstruction, aisle, porch and no safe support",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H06 and P07 never consume or recreate a request",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C OFF draws the final view before binding, with a fresh support and writer check",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C late presentation samples the push, respects freeze, and yields to Skip immediately",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C cuff only yields after touch, travels with both hands and stays folded after release",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-09 H12–14 the movable flower tray rests on the floor at each D120 socket",
+   "status": "skipped",
+   "duration": null,
+   "failureMessages": []
+  }
+ ]
+}

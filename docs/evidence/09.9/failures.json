@@ -1,0 +1,324 @@
+[
+ {
+  "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+  "title": "mouse / PB-02 harvest without audio or vibration, transaction outcome and reload",
+  "file": "contact.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+   "status": "timedOut",
+   "duration": 70843,
+   "error": "Test timeout of 60000ms exceeded.\nError: locator.count: Test timeout of 60000ms exceeded.\n    at open (tests/browser/support.ts:72:40)\n    at openAtPorch (tests/browser/support.ts:120:18)\n    at tests/browser/contact.spec.ts:28:20"
+  }
+ },
+ {
+  "id": "18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e",
+  "title": "farm desktop / rejects corrupt farm data without overwriting the old snapshot",
+  "file": "farm.spec.ts",
+  "D126": "PASS",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e",
+   "status": "timedOut",
+   "duration": 67215,
+   "error": "Test timeout of 60000ms exceeded.\nError: locator.count: Test timeout of 60000ms exceeded.\n    at open (tests/browser/support.ts:72:40)\n    at tests/browser/farm.spec.ts:155:5"
+  }
+ },
+ {
+  "id": "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7",
+  "title": "FISH-05 full bag retains the pending reward until explicit release",
+  "file": "fishing.spec.ts",
+  "D126": "PASS",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7",
+   "status": "timedOut",
+   "duration": 61824,
+   "error": "Test timeout of 60000ms exceeded.\nError: page.waitForFunction: Test timeout of 60000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at waitForCatch (tests/browser/support.ts:92:9)\n    at tests/browser/fishing.spec.ts:210:9"
+  }
+ },
+ {
+  "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+  "title": "P08 C01–03 mouse hold immediately after choosing the rod between frames",
+  "file": "fishing.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+   "status": "timedOut",
+   "duration": 70822,
+   "error": "Test timeout of 60000ms exceeded.\nError: locator.count: Test timeout of 60000ms exceeded.\n    at open (tests/browser/support.ts:72:40)\n    at openAtPorch (tests/browser/support.ts:120:18)\n    at tests/browser/fishing.spec.ts:280:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+  "title": "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+   "status": "failed",
+   "duration": 63636,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:53:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+  "title": "07B SAVE-02 recover missing current from v5 previous",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+   "status": "failed",
+   "duration": 57864,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:89:20"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+  "title": "07B SAVE-02 recover missing current from v5 beforeReplace",
+  "file": "inventory.spec.ts",
+  "D126": "PASS",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+   "status": "failed",
+   "duration": 55938,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:89:20"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+  "title": "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+   "status": "failed",
+   "duration": 66863,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:111:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-2290dccb28236cad1762",
+  "title": "07B SAVE-02 denied IndexedDB never starts a writable replacement",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-2290dccb28236cad1762",
+   "status": "failed",
+   "duration": 59524,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:149:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+  "title": "LIFE-02 zero coins, claim once and reject full storage",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+   "status": "failed",
+   "duration": 66182,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:259:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+  "title": "SAVE-01 deposit while pending, reload and keep one fish",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+   "status": "failed",
+   "duration": 54746,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:282:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-5898d583b43b028f8270",
+  "title": "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-5898d583b43b028f8270",
+   "status": "failed",
+   "duration": 56492,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:312:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+  "title": "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+   "status": "failed",
+   "duration": 68329,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:340:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+  "title": "SAVE-05 Web Locks blocks a second writer until the first closes",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+   "status": "failed",
+   "duration": 66869,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:392:18"
+  }
+ },
+ {
+  "id": "491382254a121adeeb47-560557697609547f97dd",
+  "title": "SAVE-05 no Web Locks, stale revision cannot overwrite another client",
+  "file": "inventory.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "491382254a121adeeb47-560557697609547f97dd",
+   "status": "failed",
+   "duration": 67083,
+   "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at waitForWorld (tests/browser/support.ts:80:14)\n    at open (tests/browser/support.ts:71:9)\n    at tests/browser/inventory.spec.ts:417:18"
+  }
+ },
+ {
+  "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+  "title": "spawn waits for Lake, restoration and the main frame before enabling the HUD",
+  "file": "loading.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "other-timeout",
+  "observed": {
+   "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+   "status": "failed",
+   "duration": 19675,
+   "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.wake-skip')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.wake-skip') with timeout 10000ms\n  - waiting for locator('.wake-skip')\n\n    at ready (tests/browser/loading.spec.ts:53:46)\n    at tests/browser/loading.spec.ts:68:9"
+  }
+ },
+ {
+  "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+  "title": "VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload",
+  "file": "loading.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "hud-timeout",
+  "observed": {
+   "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+   "status": "timedOut",
+   "duration": 71034,
+   "error": "Test timeout of 60000ms exceeded.\nError: locator.waitFor: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for locator('footer') to be visible\n\n    at tests/browser/loading.spec.ts:141:13"
+  }
+ },
+ {
+  "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+  "title": "touch H17 / VA-08C repeated taps, disabled audio and animation off",
+  "file": "loading.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "other-timeout",
+  "observed": {
+   "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+   "status": "timedOut",
+   "duration": 71189,
+   "error": "Test timeout of 60000ms exceeded.\nError: touchscreen.tap: Test timeout of 60000ms exceeded.\n    at from (tests/browser/loading.spec.ts:188:66)\n    at tests/browser/loading.spec.ts:188:29"
+  }
+ },
+ {
+  "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+  "title": "keyboard / PA-01 stop, jump at dock, reset and interrupt movement",
+  "file": "movement.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+   "status": "timedOut",
+   "duration": 71519,
+   "error": "Test timeout of 60000ms exceeded.\nError: locator.count: Test timeout of 60000ms exceeded.\n    at open (tests/browser/support.ts:72:40)\n    at openAtPorch (tests/browser/support.ts:120:18)\n    at tests/browser/movement.spec.ts:25:22"
+  }
+ },
+ {
+  "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+  "title": "1366x768 / renders WebGL2 without overflow",
+  "file": "scene.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "other-timeout",
+  "observed": {
+   "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+   "status": "timedOut",
+   "duration": 70945,
+   "error": "Test timeout of 60000ms exceeded.\nError: page.waitForFunction: Test timeout of 60000ms exceeded.\n    at openLake (tests/browser/scene.spec.ts:11:14)\n    at tests/browser/scene.spec.ts:27:22"
+  }
+ },
+ {
+  "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+  "title": "667x375 / renders WebGL2 without overflow",
+  "file": "scene.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "other-timeout",
+  "observed": {
+   "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+   "status": "timedOut",
+   "duration": 71495,
+   "error": "Test timeout of 60000ms exceeded.\nError: page.waitForFunction: Test timeout of 60000ms exceeded.\n    at openLake (tests/browser/scene.spec.ts:11:14)\n    at tests/browser/scene.spec.ts:27:22"
+  }
+ },
+ {
+  "id": "3aa4c5b91f4bbc99f382-390059565067d97c543a",
+  "title": "invalid local settings are preserved with session-only fallback",
+  "file": "scene.spec.ts",
+  "D126": "FAIL",
+  "result": "FAIL",
+  "group": "other-timeout",
+  "observed": {
+   "id": "3aa4c5b91f4bbc99f382-390059565067d97c543a",
+   "status": "timedOut",
+   "duration": 71194,
+   "error": "Test timeout of 60000ms exceeded.\nError: page.waitForFunction: Test timeout of 60000ms exceeded.\n    at openLake (tests/browser/scene.spec.ts:11:14)\n    at tests/browser/scene.spec.ts:212:3"
+  }
+ },
+ {
+  "id": "d5f1906f292cab0ebdcd-b5ea1aeb297daa2a86e6",
+  "title": "08B W10 denied falls back without transmitting a local position",
+  "file": "weather.spec.ts",
+  "D126": "PASS",
+  "result": "FAIL",
+  "group": "readiness-timeout",
+  "observed": {
+   "id": "d5f1906f292cab0ebdcd-b5ea1aeb297daa2a86e6",
+   "status": "timedOut",
+   "duration": 71176,
+   "error": "Test timeout of 60000ms exceeded.\nError: locator.count: Test timeout of 60000ms exceeded.\n    at open (tests/browser/support.ts:72:40)\n    at tests/browser/weather.spec.ts:113:18"
+  }
+ }
+]

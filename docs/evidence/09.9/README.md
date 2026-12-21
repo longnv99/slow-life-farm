@@ -10,6 +10,10 @@
 4. Để xét nhịp thức giấc, xem [J01](clips/J01.mp4) cùng [realtime](clips/live.mp4). Xem [J03](clips/J03.mp4) ở đoạn thu dây, [J04](clips/J04.mp4) lúc đứng dậy bên kính và xoay khay, [J05](clips/J05.mp4) khi nhìn từ bến về trong nhà, [J06](clips/J06.mp4) lúc phục hồi. Phát video bằng điều khiển gốc của trình duyệt. Bản chọn khung giữ thứ tự thao tác, không có âm và không biểu diễn FPS.
 5. Khi phản hồi, ghi góc, mốc A/B/C, mức đồ họa, thời tiết hoặc số clip kèm thời điểm. Cần quyết định riêng với hình câu 09.4 và hình tích hợp. Không cần kiểm máy thật trong phiên này.
 
+## Hồi quy trên C
+
+[558 unit PASS](units-D.json) và [124 ID trình duyệt](browser-ids.md) · 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. [Hồ sơ trượt](failures.json) · [Hàng đợi riêng](hardware.json) gồm 122 ID, 33 ưu tiên và P2 cabin. Giữ VA-09 PARTIAL.
+
 ## Căn cứ
 
 | Mốc | Nguồn và cách sử dụng |

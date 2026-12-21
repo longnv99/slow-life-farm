@@ -57,6 +57,7 @@ Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, ne
 
 - **Development Acceptance** · Giao riêng theo D85 sau D127 tại b9a6e01. [So ảnh và phát clip](evidence/09.9/review.html) từ A aca5bf1 và B b9a6e01 tới runtime C 7436568. [Hai P2](evidence/09.9/issues.md) sửa đáy khay H12–14 và âm gợn C08. Giữ V99-03 để xem trên màn hình nhỏ.
 - **Bằng chứng** · [V1–V6](evidence/09.9/visual-matrix.md) đủ 54 góc × mức × thời tiết, thêm 18 D91 và 18 đêm mưa. [PNG và số đo](evidence/09.9/measurements.json) · [Clip và trace](evidence/09.9/clips/index.json) · [Chi phí](evidence/09.9/performance.md) · [Manifest](evidence/09.9/asset-audit.md).
+- **D128** · T3/P2. 558 unit PASS. [124 ID](evidence/09.9/browser-ids.md) · 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. [Queue C](evidence/09.9/hardware.json) riêng 122 ID, 33 ưu tiên.
 - **Release Acceptance** · [Hồi quy](evidence/09.9/tests.md) và [bảng từng AC](evidence/09.9/acceptance.md) giữ quyền duyệt hình 09.4, 09.9, phần UX và máy thật. D125–127 không đổi. Không mở 10.
 
 <a id="d125"></a>
