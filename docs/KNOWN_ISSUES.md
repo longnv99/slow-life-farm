@@ -1,5 +1,9 @@
 # Known issues
 
+## 10.1 · D130 · Chưa nghiệm thu
+
+[UX01–20](evidence/10.1/concepts/ux-issue-mapping.md) đều còn mở trong sản phẩm. Đã khắc phục các lỗi phát hiện riêng trên mẫu về cỡ chữ, bấm lặp và vùng hạt. [Giới hạn](evidence/10.1/concepts/accessibility.md) gồm tầm ngón, zoom thật, nền động, số lệnh còn thiếu trên HUD, chuyển tiếp sang guard, H17 và dữ liệu thật. [Chi phí](evidence/10.1/concepts/performance.md) cần đo lại khi tích hợp. Không đổi gate hoặc queue.
+
 ## 10.0 · UI-00 PARTIAL
 
 [UX01–20](evidence/10.0/issues.md) có 0 P0, 1 P1, 16 P2 và 3 P3. UX01 cần kéo lại ở mép, chưa đủ bằng chứng WASD giảm tốc mạnh. UX02/03/04 liên quan Back, focus và cá chờ. [UX20](evidence/10.0/motion.md) ảnh hưởng H17, lò và haptic. UX18 là giả thuyết. Chưa sửa hoặc đóng vấn đề. [Phân công và kế hoạch kiểm lại](evidence/10.0/recommendations.md). Dữ liệu thật, mất điện khi ghi, thiết bị thật và chơi lâu chưa được kiểm ở lượt này.

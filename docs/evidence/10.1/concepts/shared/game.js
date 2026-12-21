@@ -433,4 +433,3 @@ window.addEventListener('message',e=>{
   }
 })
 draw('','open',false)
-

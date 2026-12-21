@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 10.1 vòng 1 · D130 · Chỉ dùng trong hồ sơ
+
+[Nguồn và giấy phép](evidence/10.1/concepts/references.md) · 3 bảng 26 ký hiệu chính tự vẽ và 5 tiện ích mỗi hướng, SVG minh họa dùng chung, Nunito 5.3.1, Fraunces 5.3.2, Lora 5.3.1 WOFF2 Latin/Vietnamese theo SIL OFL 1.1, bản quyền kèm tại [fonts](evidence/10.1/concepts/shared/fonts/). 8 nền High chụp sạch từ dist, tham chiếu lại 3 ảnh 09.8B, [24 ảnh WebP](evidence/10.1/concepts/comparison.md). Tất cả ngoài bundle, không nhập asset Astra.
+
 ## 10.0 · Ảnh trước sửa
 
 [83 WebP](evidence/10.0/screenshots/) từ bản chạy của dự án, Chromium DPR 1 và fixture thử riêng. Giữ nguyên kích thước và pixel từ PNG, gồm cặp cùng góc khác tick để so chuyển động. [Build](evidence/10.0/measurements/build.json) và giấy phép tài nguyên không đổi. Ảnh, công cụ và báo cáo chỉ nằm trong docs. [Astra](evidence/10.0/visual-audit.md) dùng để tham khảo nguyên tắc, không nhập tài nguyên ngoài.
