@@ -1,6 +1,16 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
 
+### D128 · 09.9 · Visual Consistency & Quality Review · PARTIAL
+
+**Mốc** · Chủ dự án đã duyệt 09.8C, gồm Refinement và Startup Optimization, PR #14 merge ở b9a6e01 theo D127. Sau đó [D128](docs/DECISIONS.md#d128) mở riêng 09.9 trên nhánh `phase/09.9-visual-consistency-review`. Các dòng bên dưới là lịch sử theo từng mốc.
+
+**Development Acceptance** · [Duyệt ảnh và clip](docs/evidence/09.9/review.html) · [Hướng dẫn](docs/evidence/09.9/README.md) · [AC tích lũy](docs/evidence/09.9/acceptance.md). Runtime 7436568 sửa khay hoa và đồng bộ âm cá vùng. Chờ chủ dự án xét hình 09.4 và tổng thể. Không tự chuyển 10.
+
+**D128** · T3, 558 unit PASS. [Trình duyệt](docs/evidence/09.9/browser-ids.md) · 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. [Queue C](phases/11-qa.md#va09) gồm 122 ID, 33 ưu tiên kèm P2 cabin, tách D126.
+
+**Release Acceptance** · [Theo ID](docs/evidence/09.9/tests.md) · [Chi phí](docs/evidence/09.9/performance.md) · [Quyền](docs/evidence/09.9/asset-audit.md). Giữ các issue cũ, gồm queue Refinement 102 ID, 25 ưu tiên, 19 FAIL, 83 hoãn. Chỉ kiểm thiết bị thật ở Phase 11 theo lịch.
+
 ### D126 · Tinh chỉnh 09.8C · PARTIAL
 
 **Development Acceptance** · [PR #14](https://github.com/longnv99/slow-life-farm/pull/14) chờ chủ dự án duyệt [chuyển động, tay, chăn và chuyển giao](docs/evidence/09.8C/refinement/review.html). [Báo cáo](docs/evidence/09.8C/refinement/README.md) cho runtime 5e9a0da, test 936cc5e. OFF chuẩn bị góc đứng, Skip chốt sớm. Không đổi world v6, H06 hoặc P07. [Đo lại](docs/evidence/09.8C/refinement/performance.md) cho thấy HUD warm giảm 36,44 → 27,61 s trên SwiftShader. Bước đầu sau Skip tính từ điều hướng chậm thêm 0,58 s.

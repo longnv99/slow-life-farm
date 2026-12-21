@@ -1,5 +1,13 @@
 # Asset manifest
 
+## 09.9 · 21/12/2026 · Tích hợp
+
+[Đối chiếu 32 ID, các nhóm hiện hành, nguồn, quyền, LOD và fallback](evidence/09.9/asset-audit.md) · [Tệp và SHA-256](evidence/09.9/assets.json) · [Kích thước build](evidence/09.9/builds.json).
+
+- R06 · [Khay hoa H12–14](../src/render/fixtures.ts) dùng chung tại các điểm D120. Đáy sát nền và đất bên trong, 1.608 tam giác, 47.664 B gồm index và thuộc tính. Không thêm tệp, texture hay material.
+- R12/R14 · [C08](evidence/09.9/cue.svg) lấy vị trí từ phao hiện tại khi sinh gợn. Không thêm mẫu âm, hình hay pass. Nguồn nội bộ như VA-04.
+- QA99 · Bằng chứng và công cụ nằm ngoài production. W1/W2 không đổi. UX-07 còn bước rà notice MIT và BSD, điều kiện Open-Meteo và quyền phân phối. X1–3 chỉ tham khảo. Không có concept trong dist.
+
 ## 09.8C · Refinement
 
 [So sánh D126](evidence/09.8C/refinement/review.html) · [Hash](evidence/09.8C/refinement/SHA256SUMS). Dùng lại lưới chăn, rig 09.3A, gối và âm vải. Thêm một mảng Float32 trọng số lòng bàn tay cho mỗi lưới chăn, bốn byte mỗi đỉnh trên CPU. Không thêm texture, buffer GPU, shader, đèn, model, âm thanh hay thư viện runtime. Ảnh bìa, WebP OFF chung cho hai ảnh trùng pixel và clip MP4 do dự án thu từ build production trên Cloud, cùng quyền với source. Dùng lại clip D125 bằng liên kết tương đối. Không đóng gói bằng chứng trong dist.

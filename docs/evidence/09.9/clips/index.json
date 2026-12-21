@@ -1,0 +1,112 @@
+[
+  {
+    "name": "J01",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "15.500000",
+    "nb_frames": "31",
+    "bytes": 1947293,
+    "sha256": "bc3b2a3993ecad3624e30aba47471ba4ae7522149f3aa95466dce7fff0ea469e"
+  },
+  {
+    "name": "J02",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "7.000000",
+    "nb_frames": "14",
+    "bytes": 1041391,
+    "sha256": "33d17c4a8e6857f0661ecad3e29d5394dd29a7d7a16d2f72df82081599f8bb60"
+  },
+  {
+    "name": "J03",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "19.500000",
+    "nb_frames": "39",
+    "bytes": 2081782,
+    "sha256": "8f2e2e38a7d454e54b2133585cd65535823ca59d723021d717717a0b6e38f6fc"
+  },
+  {
+    "name": "J04",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "17.500000",
+    "nb_frames": "35",
+    "bytes": 2262336,
+    "sha256": "02b69f1e57a1900f5e2614cea81c1d27b4cb0e5203b045050e50551ae1d04814"
+  },
+  {
+    "name": "J05",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "16.000000",
+    "nb_frames": "32",
+    "bytes": 1823179,
+    "sha256": "a9109aae51f9d154f9f6c86c17505bf1be64f2a77e9ff9b4818849f9b460ef07"
+  },
+  {
+    "name": "J06",
+    "codec_name": "h264",
+    "width": 844,
+    "height": 390,
+    "duration": "3.500000",
+    "nb_frames": "7",
+    "bytes": 344417,
+    "sha256": "7aad97a891c95f17de81d74ebf4ad4e444c579ee14b875cd27f1091aea73810e"
+  },
+  {
+    "name": "J07",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "12.000000",
+    "nb_frames": "24",
+    "bytes": 1748103,
+    "sha256": "311080365f1cff023649114f8fee12826dc8d4dfce90de111dc816ff80a9be46"
+  },
+  {
+    "name": "J08",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "14.000000",
+    "nb_frames": "28",
+    "bytes": 1988294,
+    "sha256": "c259f50f630dee1317378e35555b7f7e6b8576bd4aef9e0cab09f77cc66d9c10"
+  },
+  {
+    "name": "J09",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "6.000000",
+    "nb_frames": "12",
+    "bytes": 696628,
+    "sha256": "d20a41cb8afbde3090fae9352faa55e2b1b133d705a51a41a7a3b358b5962666"
+  },
+  {
+    "name": "J10",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "7.000000",
+    "nb_frames": "14",
+    "bytes": 551395,
+    "sha256": "6934ab573d1edf9bf87c9e418850652b1abfbfd96d76b93f4acce2dbefe55376"
+  },
+  {
+    "name": "live",
+    "codec_name": "h264",
+    "width": 768,
+    "height": 432,
+    "duration": "64.080000",
+    "nb_frames": "1602",
+    "bytes": 334740,
+    "sha256": "53ae0f1079926e8f35c039f710e28420e0ef697c57ace9d56c1780001a6a3baa"
+  }
+]

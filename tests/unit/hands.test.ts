@@ -1023,3 +1023,35 @@ it.each([65,90])('VA-08A H08 tracks the moving brass knob at %i° in both direct
     }
   }
 })
+
+it('VA-09 C08 emits one spatial cue per visible struggle at the retracted float', () => {
+  const {rig, pose, session, frame} = scene(5)
+  const f = session.fishing, tackle = rig.fishing
+  pose.z = -18
+  f.origin = {...pose}
+  f.phase = 'Bite'
+  f.cast = f.distance = 20
+  f.elapsed = .1
+  frame()
+  f.phase = 'Reeling'
+  f.distance = .4
+  f.side = .06
+  f.surge = .7
+  session.time = .2
+  frame()
+  expect(tackle.struggle).toBeUndefined() // Bite spray is still active.
+  session.time = .6
+  frame()
+  expect(tackle.struggle).toBe(tackle.bob.position)
+  expect(tackle.struggle!.x).toBe(tackle.ripple.x)
+  expect(tackle.struggle!.z).toBe(tackle.ripple.y)
+  expect(tackle.struggle!.z).toBeLessThan(-19)
+  frame(0)
+  expect(tackle.struggle).toBeUndefined()
+  session.time = 1.3
+  frame()
+  expect(tackle.struggle).toBeDefined()
+  f.cancel()
+  frame()
+  expect(tackle.struggle).toBeUndefined()
+})

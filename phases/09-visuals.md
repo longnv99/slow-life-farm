@@ -4,7 +4,7 @@
 
 **Phụ thuộc** — [08](08-environment.md) là gate trước, hiện PARTIAL. [D87](../docs/DECISIONS.md) chỉ cho phép triển khai [09.0](09.0-audit.md) sau khi hoàn tất phiên tài liệu. Base toàn 09 `aca5bf1`. Sau khi chủ dự án duyệt VA-00, [D88](../docs/DECISIONS.md) mở riêng 09.0A. Dừng trước 09.1. Giữ E08-01/02 và nghĩa vụ 06A–08.
 
-**Hiện tại** — 09.8 đã merge, VA-08 PARTIAL theo [D117](../docs/DECISIONS.md#d117). [D118](../docs/DECISIONS.md#d118) đặt 09.8A → B → C trước 09.9. Dừng trước A đến khi được giao riêng. D87–88 ở trên là các mốc mở ban đầu.
+**Hiện tại** — Chủ dự án đã duyệt 09.8A, B, C gồm Refinement và Startup Optimization theo D121, D124, D127. Sau merge #14 tại b9a6e01, [D128](../docs/DECISIONS.md#d128) mở riêng [09.9](09.9-review.md). [Kết quả tích lũy](../docs/evidence/09.9/acceptance.md) PARTIAL. Dừng trước 10. Giữ lịch thiết bị Phase 11.
 
 ## Phạm vi và cách thực hiện
 

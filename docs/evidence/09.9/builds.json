@@ -1,0 +1,142 @@
+{
+  "A": {
+    "version": "A",
+    "args": [
+      "--enable-gpu",
+      "--use-gl=angle",
+      "--use-angle=gl-egl",
+      "--ignore-gpu-blocklist"
+    ],
+    "chromium": "156.0.8078.79",
+    "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+    "files": {
+      "index.html": "0d32b4ded78d36ca72737cdd5ee070b64f660d04e349f95d817c19db849b9d64",
+      "lake.svg": "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe",
+      "assets/Lake-Dx7u5AwA.js": "e16b828c485efbae80c161f6e7681f49af580bbb814bdee5b2dfd2e482774f32",
+      "assets/index-DNdEDyKz.css": "50c4fac0c0eaf95d21a19a81a90f00c13a1a707a9c7e007dd19ffdcda9c42457",
+      "assets/index-DtBDzj6R.js": "2ec84b496284d14ff5cc0382a92ebfbc567172be4d2192e1a4130c92a16c3e23"
+    },
+    "sizes": {
+      "index.html": [
+        550,
+        344
+      ],
+      "lake.svg": [
+        318,
+        235
+      ],
+      "assets/Lake-Dx7u5AwA.js": [
+        1091744,
+        308997
+      ],
+      "assets/index-DNdEDyKz.css": [
+        23915,
+        6352
+      ],
+      "assets/index-DtBDzj6R.js": [
+        388536,
+        129222
+      ]
+    }
+  },
+  "B": {
+    "version": "B",
+    "args": [
+      "--enable-gpu",
+      "--use-gl=angle",
+      "--use-angle=gl-egl",
+      "--ignore-gpu-blocklist"
+    ],
+    "chromium": "156.0.8078.79",
+    "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+    "files": {
+      "index.html": "f155a2e3f17401678f40457cefaf6e3d219bace9498b7fefa6995a8273ae8aad",
+      "lake.svg": "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe",
+      "assets/Lake-BMUlOYlo.js": "b60875371b1345f940e635a111b1293907fef2afa3b0562d55d1410e50ea819d",
+      "assets/highlandPine-nDhTnBy7.webp": "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e",
+      "assets/index-BPj8pFo8.js": "8f0423618f5b5b6fc0bdb9b00570dffae0edc41db093e3c1b7b525f9821010e3",
+      "assets/index-DtJT2rsS.css": "6887344be2e8528436622ce602ade676bab64bad62fd37139a16870f5ad69f85",
+      "assets/storePine-D3Ses7la.webp": "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+    },
+    "sizes": {
+      "index.html": [
+        550,
+        343
+      ],
+      "lake.svg": [
+        318,
+        235
+      ],
+      "assets/Lake-BMUlOYlo.js": [
+        1239634,
+        367897
+      ],
+      "assets/highlandPine-nDhTnBy7.webp": [
+        123158,
+        123216
+      ],
+      "assets/index-BPj8pFo8.js": [
+        400398,
+        133848
+      ],
+      "assets/index-DtJT2rsS.css": [
+        24434,
+        6470
+      ],
+      "assets/storePine-D3Ses7la.webp": [
+        289740,
+        289848
+      ]
+    }
+  },
+  "C": {
+    "version": "C",
+    "args": [
+      "--enable-gpu",
+      "--use-gl=angle",
+      "--use-angle=gl-egl",
+      "--ignore-gpu-blocklist"
+    ],
+    "chromium": "156.0.8078.79",
+    "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+    "files": {
+      "index.html": "a8876ee8d5e2609715adb424e89dc6f879f4f691298be9ae5c4d5bce4f566867",
+      "lake.svg": "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe",
+      "assets/Lake-DXW5zdix.js": "12d265ae646bda004e20b9ce961e195933a2375a3d25a06b8b414c216fdefea6",
+      "assets/highlandPine-nDhTnBy7.webp": "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e",
+      "assets/index-DtJT2rsS.css": "6887344be2e8528436622ce602ade676bab64bad62fd37139a16870f5ad69f85",
+      "assets/index-Dy-YQJqr.js": "2a984a5155d20bcce79de9bf86d42cbb55c222fc6095a3505ddb90fdbbb46549",
+      "assets/storePine-D3Ses7la.webp": "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+    },
+    "sizes": {
+      "index.html": [
+        550,
+        341
+      ],
+      "lake.svg": [
+        318,
+        235
+      ],
+      "assets/Lake-DXW5zdix.js": [
+        1239942,
+        368065
+      ],
+      "assets/highlandPine-nDhTnBy7.webp": [
+        123158,
+        123216
+      ],
+      "assets/index-DtJT2rsS.css": [
+        24434,
+        6470
+      ],
+      "assets/index-Dy-YQJqr.js": [
+        400398,
+        133848
+      ],
+      "assets/storePine-D3Ses7la.webp": [
+        289740,
+        289848
+      ]
+    }
+  }
+}

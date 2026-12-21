@@ -20,7 +20,7 @@
 | 08B · Weather API & Reality Modes | PARTIAL | [ENV-02–05, ENV-07, W09–12](evidence/08B/README.md). Đà Lạt Live trên Chrome và Edge. |
 | 08C · Weather Effects & Environmental Lighting | PARTIAL | [ENV-03, phần hình ENV-06, H04, W05–08 và W11](evidence/08C/README.md). |
 | 08D · Spatial Audio & Soundscape | PARTIAL | [Phần âm ENV-06, UX-05, W01–08, W13 và bốn clip stereo](evidence/08D/README.md). |
-| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D94](DECISIONS.md) duyệt mỹ thuật 09.1B, [D95](DECISIONS.md) cho phép toàn bộ thông trong 09.2A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). [D98](DECISIONS.md) duyệt mỹ thuật C, cho phép D và xét VA-02 tích lũy. [D99](DECISIONS.md) duyệt D và tổng thể A–D. [VA-02 PARTIAL](evidence/09.2D-PA01/README.md). [D100](DECISIONS.md) xác nhận VA02D-01 tại 726f8d1 trong phạm vi đã thử, chỉ giao [mẫu cửa kho](evidence/09.3-store/README.md) theo D85. [D101](DECISIONS.md) duyệt mỹ thuật mẫu. [D102](DECISIONS.md) giao nhân rộng theo D85. [VA-03 PARTIAL](evidence/09.3/README.md), đã duyệt hình tại 79e6c81. [D103](DECISIONS.md) giao riêng 09.3A theo D85. [VA-03A PARTIAL](evidence/09.3A/README.md). [D105](DECISIONS.md) duyệt hình tay. [D106](DECISIONS.md) chỉ cho 09.4 có điều kiện. [VA-04 PARTIAL](evidence/09.4/README.md). |
+| [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | PARTIAL | Base toàn 09 `aca5bf1`. [D94](DECISIONS.md) duyệt mỹ thuật 09.1B, [D95](DECISIONS.md) cho phép toàn bộ thông trong 09.2A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). [D98](DECISIONS.md) duyệt mỹ thuật C, cho phép D và xét VA-02 tích lũy. [D99](DECISIONS.md) duyệt D và tổng thể A–D. [VA-02 PARTIAL](evidence/09.2D-PA01/README.md). [D100](DECISIONS.md) xác nhận VA02D-01 tại 726f8d1 trong phạm vi đã thử, chỉ giao [mẫu cửa kho](evidence/09.3-store/README.md) theo D85. [D101](DECISIONS.md) duyệt mỹ thuật mẫu. [D102](DECISIONS.md) giao nhân rộng theo D85. [VA-03 PARTIAL](evidence/09.3/README.md), đã duyệt hình tại 79e6c81. [D103](DECISIONS.md) giao riêng 09.3A theo D85. [VA-03A PARTIAL](evidence/09.3A/README.md). [D105](DECISIONS.md) duyệt hình tay. [D106](DECISIONS.md) chỉ cho 09.4 có điều kiện. [VA-04 PARTIAL](evidence/09.4/README.md). [D128 · Gate tích lũy sau 09.9](evidence/09.9/acceptance.md) giữ cả các refinement, UX-04 và UX-07. |
 | [09.0 · Visual Audit & Art Direction](../phases/09.0-audit.md) | DONE | [VA-00](evidence/09.0/README.md) PASS sau khi chủ dự án duyệt [sáu góc](evidence/09.0/review.html) và ba hướng mẫu tại `b5c195a` theo D88. |
 | [09.0A · Graphics Foundation](../phases/09.0A-graphics.md) | PARTIAL | [VA-00A](evidence/09.0A/README.md) · D88 và [ổn định D89](evidence/09.0A-stabilization/README.md) · Ngoại lệ D90 và D93 giới hạn ở 09.1. |
 | [09.1A · Terrain Visual Prototype](../phases/09.1-terrain.md) | PARTIAL | 17/12/2026 · [VA-01 một phần](evidence/09.1A/README.md) · [So ảnh](evidence/09.1A/review.html) · [Số đo](evidence/09.1A/cost.json). [D92](DECISIONS.md) đã duyệt mỹ thuật mẫu. |
@@ -42,7 +42,7 @@
 | [09.8A · Interior Overhaul](../phases/09.8A-interior.md) | PARTIAL | 20/12/2026 · [Tinh chỉnh](evidence/09.8A/refinement/README.md), [ảnh và clip](evidence/09.8A/refinement/review.html), [D120](DECISIONS.md#d120). Đã duyệt hình sau PR #12, giữ kiểm phần cứng ở 11. |
 | [09.8B · Exterior Overhaul](../phases/09.8B-exterior.md) | PARTIAL | VA-08B · [Refinement](evidence/09.8B/refinement/review.html) · [Báo cáo](evidence/09.8B/refinement/README.md) · [D123](DECISIONS.md#d123). Đã duyệt hình và merge theo [D124](DECISIONS.md#d124). Giữ queue D122 và D123. |
 | [09.8C · Wake-up & Rest Experience](../phases/09.8C-wake.md) | PARTIAL | [VA-08C](evidence/09.8C/refinement/README.md) · [Duyệt trước và sau](evidence/09.8C/refinement/review.html) · [D126](DECISIONS.md#d126). [D127](DECISIONS.md#d127) · Đã duyệt trải nghiệm. Kiểm thiết bị thật tại [Phase 11](../phases/11-qa.md#va08c), giữ 19 FAIL và 83 hoãn. |
-| [09.9 · Visual Consistency & Quality Review](../phases/09.9-review.md) | NOT STARTED | VA-09 · Sau 09.8C, trước gate 09. |
+| [09.9 · Visual Consistency & Quality Review](../phases/09.9-review.md) | PARTIAL | [VA-09](evidence/09.9/README.md) theo [D128](DECISIONS.md#d128) · [Tổng duyệt](evidence/09.9/review.html) và [AC](evidence/09.9/acceptance.md). Dừng trước 10. |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 gồm cả 10.1A chưa triển khai. |
 | [10.1A · Mouse Look](../phases/10.1A-mouse-look.md) | NOT STARTED | UI-01A · Sau 10.1. |
 | [10.2 · Main Menu, HUD & Settings](../phases/10.2-shell.md) | NOT STARTED | UI-02 · Sau 10.1A và 09.8C. |
@@ -50,6 +50,15 @@
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d128"></a>
+
+## D128 · 21/12/2026 · VA-09 PARTIAL
+
+- **Development Acceptance** · Giao riêng theo D85 sau D127 tại b9a6e01. [So ảnh và phát clip](evidence/09.9/review.html) từ A aca5bf1 và B b9a6e01 tới runtime C 7436568. [Hai P2](evidence/09.9/issues.md) sửa đáy khay H12–14 và âm gợn C08. Giữ V99-03 để xem trên màn hình nhỏ.
+- **Bằng chứng** · [V1–V6](evidence/09.9/visual-matrix.md) đủ 54 góc × mức × thời tiết, thêm 18 D91 và 18 đêm mưa. [PNG và số đo](evidence/09.9/measurements.json) · [Clip và trace](evidence/09.9/clips/index.json) · [Chi phí](evidence/09.9/performance.md) · [Manifest](evidence/09.9/asset-audit.md).
+- **D128** · T3/P2. 558 unit PASS. [124 ID](evidence/09.9/browser-ids.md) · 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. [Queue C](evidence/09.9/hardware.json) riêng 122 ID, 33 ưu tiên.
+- **Release Acceptance** · [Hồi quy](evidence/09.9/tests.md) và [bảng từng AC](evidence/09.9/acceptance.md) giữ quyền duyệt hình 09.4, 09.9, phần UX và máy thật. D125–127 không đổi. Không mở 10.
 
 <a id="d125"></a>
 

@@ -1,0 +1,683 @@
+{
+  "version": "7436568ed55cedcdd825fa2b4728216f42251f6d",
+  "manifestIDs": [
+    "PB01-01",
+    "PB01-02",
+    "PA04-01",
+    "PA04-02",
+    "PA04-03",
+    "P00-01",
+    "P00-02",
+    "P00-03",
+    "P00-04",
+    "P01-01",
+    "P01-02",
+    "P01-03",
+    "P01-04",
+    "P02-01",
+    "P02-02",
+    "P02-03",
+    "P02-04",
+    "P03-01",
+    "P03-02",
+    "P03-03",
+    "P03-04",
+    "P04-01",
+    "P04-02",
+    "P04-03",
+    "P04-04",
+    "P05-01",
+    "P05-02",
+    "P06-01",
+    "P06-02",
+    "P06-03",
+    "P06-04",
+    "P06-05"
+  ],
+  "sources": [
+    {
+      "path": "public/lake.svg",
+      "bytes": 318,
+      "sha256": "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+    },
+    {
+      "path": "src/audio/farm.ts",
+      "bytes": 13240,
+      "sha256": "2a1f0c1a6ad4d60aca5dd18892473616de9840b8053903d90bc59d9accfb387d"
+    },
+    {
+      "path": "src/audio/footsteps.ts",
+      "bytes": 2415,
+      "sha256": "ee83a27506965b9a70abd6d662576eb6c39408c95717c4bb148804a5c98341dd"
+    },
+    {
+      "path": "src/audio/mixer.ts",
+      "bytes": 1468,
+      "sha256": "9b29867b3d7da05167921107640a206bfd4e1d4c45a7c04b8e059cdec99eb701"
+    },
+    {
+      "path": "src/audio/soundscape.ts",
+      "bytes": 7583,
+      "sha256": "3694bed4f19805b5c974d9fcfa59e81c5125098315f84b257157583d50dbbd70"
+    },
+    {
+      "path": "src/render/Deck.tsx",
+      "bytes": 5224,
+      "sha256": "824c46c01716ec12ec8a1165c855c913db4e9292011a53cda1c7f73ca746a1d2"
+    },
+    {
+      "path": "src/render/Lake.tsx",
+      "bytes": 22874,
+      "sha256": "0250234321b0dc8d3447df69241525bf345252114abae5f468ea0ef2f9e33ffc"
+    },
+    {
+      "path": "src/render/ambient.ts",
+      "bytes": 6052,
+      "sha256": "5264ad4f121409ac9fc9940c8ad90f6248aca3f1de09690e119deb98d98470bb"
+    },
+    {
+      "path": "src/render/animalBatch.ts",
+      "bytes": 5630,
+      "sha256": "062dbf399e9dd0549e69b7633e757b8519c2b7b6ef63b54aa2c357af23250bc6"
+    },
+    {
+      "path": "src/render/animalCoat.ts",
+      "bytes": 3257,
+      "sha256": "d8811f5e72aadc7926c95d1eeae02cabe93d43a2f349543e1f0cf3c5e0213482"
+    },
+    {
+      "path": "src/render/animalMotion.ts",
+      "bytes": 11595,
+      "sha256": "3c51c2fc23ad6bbe5e201141b6ee5ff5fc14009664fce9794b21a7e8b6853e85"
+    },
+    {
+      "path": "src/render/batch.ts",
+      "bytes": 22906,
+      "sha256": "0e6736e9329edf1a631bcf425e72a0be1367cd96ee4f80f23d71041be00b2988"
+    },
+    {
+      "path": "src/render/bedroom.ts",
+      "bytes": 6183,
+      "sha256": "9528fa622f1be8e9f87b4e7d27f8361c047df14a23cb99562cfb529ab98758b7"
+    },
+    {
+      "path": "src/render/breeze.ts",
+      "bytes": 4785,
+      "sha256": "d05a8c4a63403334a129b9015f30fc5e23d4bfdadf566c611c6eb20d28bb997f"
+    },
+    {
+      "path": "src/render/cabinBuffers.ts",
+      "bytes": 808,
+      "sha256": "38bb8a114b4e464efb85ec3e8c272363a4d079e61fd3a8cee51369bcce387478"
+    },
+    {
+      "path": "src/render/careRig.ts",
+      "bytes": 13180,
+      "sha256": "6043ae52f4edf4004a560bed278bee8dab1017a1cce4a4f8ca68d5bd4f4cebec"
+    },
+    {
+      "path": "src/render/chickens.ts",
+      "bytes": 21037,
+      "sha256": "4132e394839c7e410faf63bd14b09e0d5d1403b267aa7fac434ca6f3e8b2338f"
+    },
+    {
+      "path": "src/render/contact.ts",
+      "bytes": 1870,
+      "sha256": "1096993a90f5bf43bc45b27f8e9e578736b2699b8b59dd27cab3006a927de75e"
+    },
+    {
+      "path": "src/render/decor.ts",
+      "bytes": 6617,
+      "sha256": "a37688a4a96dfbe2358da9a9304d46ddd59d944c9c9e511e40f3620d43efb3db"
+    },
+    {
+      "path": "src/render/dining.ts",
+      "bytes": 6271,
+      "sha256": "9432f0c5147aaa36fdc508ab6a64668bde9a4bd49f2d361853a32764b96bf971"
+    },
+    {
+      "path": "src/render/fishingRig.ts",
+      "bytes": 4909,
+      "sha256": "5716e4d32d540d8016c3f545a388991c0d161dcdfbe3f88ad7364367e0eca7ee"
+    },
+    {
+      "path": "src/render/fixtures.ts",
+      "bytes": 4959,
+      "sha256": "35553306cb98589d3f334788449beb8708bf26971516d45e87b07f241dccceb6"
+    },
+    {
+      "path": "src/render/flowers.ts",
+      "bytes": 13865,
+      "sha256": "e08076febbc00cb927fabe27087930779b9c57b9c7ee4013817025501ffde113"
+    },
+    {
+      "path": "src/render/focus.ts",
+      "bytes": 2233,
+      "sha256": "f4a15cf74de3b294c545b8da90e94dd3c12e08099e232a3af69cff89d5046003"
+    },
+    {
+      "path": "src/render/foliage.ts",
+      "bytes": 1542,
+      "sha256": "81f5832fb59298fea8f85687fdbee64c9fe6ed097547d27f542e92e62cde8dd0"
+    },
+    {
+      "path": "src/render/garden.ts",
+      "bytes": 20740,
+      "sha256": "d1cc929620b21c5f1e1c13fc4bf453a2d42a8f059d9a7427e617e4cd0e40f7ad"
+    },
+    {
+      "path": "src/render/gardenRig.ts",
+      "bytes": 6497,
+      "sha256": "8a9085315dbbc4cca1917db1394d07de65306c08164bb2b86ace4904e3b11e77"
+    },
+    {
+      "path": "src/render/graphics.ts",
+      "bytes": 6522,
+      "sha256": "5e546c9dc453efbc7eff6b08d19861b8b4c53778446b56aebb952a95da1849ba"
+    },
+    {
+      "path": "src/render/grass.ts",
+      "bytes": 4958,
+      "sha256": "85c573db5b09c7adad8983a2ce2ca3d6431c0d8f9ae63cc468abdffb61e74c30"
+    },
+    {
+      "path": "src/render/handContact.ts",
+      "bytes": 6011,
+      "sha256": "9852c9f03bd408e99d1c15b55e61bd8ff870bc4b865a4f7d153b2ef0867acf4c"
+    },
+    {
+      "path": "src/render/handModel.ts",
+      "bytes": 22363,
+      "sha256": "9b4bbe306476fee08caf00b8b17259dd845519d1cedcd9ad11cb2e8131f7253f"
+    },
+    {
+      "path": "src/render/handMotion.ts",
+      "bytes": 6059,
+      "sha256": "ad43c8c10d81b40c7abc266a5474d6e6cc3a89f7c6285f06d94023906d271327"
+    },
+    {
+      "path": "src/render/hands.ts",
+      "bytes": 29595,
+      "sha256": "cb076e2b91de085deb06ba6cedd84ad8faac9f77dce1753233345d255d753b4c"
+    },
+    {
+      "path": "src/render/harvestBasket.ts",
+      "bytes": 6187,
+      "sha256": "7473ac99544269f0b562a843a52bc078f81ad1e04ab8b6be5c36537c7481f230"
+    },
+    {
+      "path": "src/render/hearth.ts",
+      "bytes": 8561,
+      "sha256": "b95049ddd4eb586f8e87870a59a09b8bf3aebdc2604e478773d4d1169b1db2f0"
+    },
+    {
+      "path": "src/render/highlandPine.webp",
+      "bytes": 123158,
+      "sha256": "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e"
+    },
+    {
+      "path": "src/render/hoeRig.ts",
+      "bytes": 2435,
+      "sha256": "ffab771ac71c47a0ad9735b16775cd174eefe96ab3fb3cddbc0843880fb88ec7"
+    },
+    {
+      "path": "src/render/implements.ts",
+      "bytes": 6688,
+      "sha256": "6784e4afd98d488685fc6f8edb6494c65645386ce53f422f410d4ffa6d553ece"
+    },
+    {
+      "path": "src/render/interior.ts",
+      "bytes": 8615,
+      "sha256": "98cf3b0d2f3d0849dff6edee4a935a9173c1f1ea9bdf3a32cdeeeca3c2721811"
+    },
+    {
+      "path": "src/render/joinery.ts",
+      "bytes": 6209,
+      "sha256": "81235a5ee015c9688c774085d3caaee17627bcb57f799341a0cc33fc9a91920e"
+    },
+    {
+      "path": "src/render/kitchen.ts",
+      "bytes": 11048,
+      "sha256": "ae83f7a5cd6f5b697b3ee0993a7fca6dfeb6cd82644fe1f9ab9923d96e0e7600"
+    },
+    {
+      "path": "src/render/landingRig.ts",
+      "bytes": 9805,
+      "sha256": "375deb45297b15aec402fde292c8f0f6a8e04d33c621f4d21156b4a9149e3ea7"
+    },
+    {
+      "path": "src/render/lighting.ts",
+      "bytes": 5592,
+      "sha256": "42319f35e3c29ed7f31f735f7a709366565596dd1b6c568357ed5abdc5b90f03"
+    },
+    {
+      "path": "src/render/livestock.ts",
+      "bytes": 19941,
+      "sha256": "f8789d4c92a24ee946ac117b0d9e689a747ba60e46fdf8f1cbd6b9c51698184d"
+    },
+    {
+      "path": "src/render/loft.ts",
+      "bytes": 2256,
+      "sha256": "b5898e473b62b77e17ade9ca4cb44b0d027529d581b4e74d0468b368fb837615"
+    },
+    {
+      "path": "src/render/nature.ts",
+      "bytes": 10457,
+      "sha256": "41e950d1bf1c1a4c9362dbc55ef0b70a8bfc354a0a5d4a0767fff4a96f76a726"
+    },
+    {
+      "path": "src/render/parlor.ts",
+      "bytes": 4665,
+      "sha256": "1bcde9cf9dc659b59a7511d28634fa90c6d3ff0411eb2b43dc75be404c5c667f"
+    },
+    {
+      "path": "src/render/parts.ts",
+      "bytes": 2205,
+      "sha256": "8ad5a5cf7488cba9c41e8e5cd894f1b2e1e1908087facfe2a0a90126e0e8489c"
+    },
+    {
+      "path": "src/render/pine.ts",
+      "bytes": 18999,
+      "sha256": "78c9df8f741c196724024e8646cafbdccef122d1b0443a3ca45d0bb7fc6fbb8d"
+    },
+    {
+      "path": "src/render/plants.ts",
+      "bytes": 18752,
+      "sha256": "95820d4ca351c2f58e7e1af937d70d9cb8c005d2cbffa0c88aaad224e5e0c240"
+    },
+    {
+      "path": "src/render/response.ts",
+      "bytes": 3233,
+      "sha256": "2f61086314af906e08ce9dc2b8f108a9279959170f2288d9fbad287e8e0a08f9"
+    },
+    {
+      "path": "src/render/rodModel.ts",
+      "bytes": 7050,
+      "sha256": "fa5d4d3bd74551c9fc8bb17638f65d7948b7b2eec5264b90d1a75e1cb7e8f233"
+    },
+    {
+      "path": "src/render/shell.ts",
+      "bytes": 6908,
+      "sha256": "771678a78059e7f7087aff0531550b5c30730594b85fc60f558139eb034524f4"
+    },
+    {
+      "path": "src/render/shore.ts",
+      "bytes": 4874,
+      "sha256": "4e51962a8e074e18cf0a68b58bff105ca1500907906030cfb5ff299279183aec"
+    },
+    {
+      "path": "src/render/sky.ts",
+      "bytes": 5674,
+      "sha256": "0d9daf6b7e8173284c2b15ec8db8a0caacaac525fe5247fca077be635676abbb"
+    },
+    {
+      "path": "src/render/storeDoor.ts",
+      "bytes": 8039,
+      "sha256": "c033176f5b770f184b551222d3ec17ca0c1a06a08a0752832eb01c4156e52a16"
+    },
+    {
+      "path": "src/render/storePine.webp",
+      "bytes": 289740,
+      "sha256": "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+    },
+    {
+      "path": "src/render/structures.ts",
+      "bytes": 27730,
+      "sha256": "549290c516364409df1e5c4e858502fdc93780b45616f5602bdb242f788cbb0a"
+    },
+    {
+      "path": "src/render/tackle.ts",
+      "bytes": 11052,
+      "sha256": "55983f673385d179cd24ac05eebb9c6305296c8412bcfdbfdd6cf16fc95dbb7e"
+    },
+    {
+      "path": "src/render/tea.ts",
+      "bytes": 7190,
+      "sha256": "1b5f27e42c45a4ca7c2c2ad5854650733745fbb96889b6a1d2a1abb6e5aade75"
+    },
+    {
+      "path": "src/render/terrain.ts",
+      "bytes": 11428,
+      "sha256": "85a2cddc36ab2c8a028ab97fa6488356c3b6ff0bdcdff469e7cc0528bae8304c"
+    },
+    {
+      "path": "src/render/terrainDetail.ts",
+      "bytes": 11141,
+      "sha256": "a4304fb45d5bef7824990f253decec48c1d77145f2ce5cd2e1e5a5470a1744db"
+    },
+    {
+      "path": "src/render/timber.ts",
+      "bytes": 2242,
+      "sha256": "e209c96b673f4742ab67ab12e32f66ee87228a02e76fe1d6d63286ff1de358a3"
+    },
+    {
+      "path": "src/render/traces.ts",
+      "bytes": 8634,
+      "sha256": "e57458770aec68085261c49b4e5f7de3e5093bd21f13d181f19c3adcc99f0179"
+    },
+    {
+      "path": "src/render/upholstery.ts",
+      "bytes": 3501,
+      "sha256": "ab9fa8979e1000cff525db2df2c63684760543d43d0edf8a2a61ebe871e4af20"
+    },
+    {
+      "path": "src/render/water.ts",
+      "bytes": 8971,
+      "sha256": "1c4dcfe443fadedb075cd1f7ff3d905aa1728aea1e112dbb3b7be66d47ced1a0"
+    },
+    {
+      "path": "src/render/wateringRig.ts",
+      "bytes": 6419,
+      "sha256": "9c607e4b81756f638d7cb578f193ea5b7f3cf6455aecb9dd4e8f042f27715096"
+    },
+    {
+      "path": "src/render/workshop.ts",
+      "bytes": 3133,
+      "sha256": "59c2cad7cea6540595ad63173a176737d1ec06b0b9dcd82b5fec3f7c13e9cf30"
+    },
+    {
+      "path": "src/ui/App.tsx",
+      "bytes": 34604,
+      "sha256": "5b5c6b5ef7bb786b6f16cdbbd0f07f9d15ba5c87aae2c9ea61ccbb37f209138b"
+    },
+    {
+      "path": "src/ui/Controls.tsx",
+      "bytes": 3940,
+      "sha256": "69e181791aa0466eca7e107caca052acf45fcc3b66bab312007db15c8c1a1f6d"
+    },
+    {
+      "path": "src/ui/Fishing.tsx",
+      "bytes": 8173,
+      "sha256": "fb9a58e334f96336784e6b4875a22bb71d3a7b0d4ecf525e6ba8db4b0d95857d"
+    },
+    {
+      "path": "src/ui/Garden.tsx",
+      "bytes": 6470,
+      "sha256": "cf727ecef19cb786f145b4693642b792223f2b722c30dd158bcacdbb169aac45"
+    },
+    {
+      "path": "src/ui/Homestead.tsx",
+      "bytes": 3292,
+      "sha256": "a9cac52f1cb898280258bac61f7313221f0e126b861fb315c8fca6aee32a3f28"
+    },
+    {
+      "path": "src/ui/Inventory.tsx",
+      "bytes": 12351,
+      "sha256": "e31f24bd43e6281e4b73d22b337a3bafdd05759a8779ff046d5c4ea0b96dbf49"
+    },
+    {
+      "path": "src/ui/Kitchen.tsx",
+      "bytes": 5750,
+      "sha256": "edb941fea80222e0b4189fc8e2bd6258101b7ad355b1387bbdd1bfea49b43339"
+    },
+    {
+      "path": "src/ui/Saves.tsx",
+      "bytes": 6138,
+      "sha256": "82e5e84f6d6badc05ca88fda951ec009152f7f46eecd708099ea49aa47d74a59"
+    },
+    {
+      "path": "src/ui/Weather.tsx",
+      "bytes": 4942,
+      "sha256": "b8f150f291826e4ded90706b022be17213bf952e88c0d247292cdc2617eb776a"
+    },
+    {
+      "path": "src/ui/homestead.css",
+      "bytes": 3191,
+      "sha256": "7e13e551b3fe89d916947d36f92a86022190ddabdfac691680061cb42c052db4"
+    },
+    {
+      "path": "src/ui/inventory.css",
+      "bytes": 4144,
+      "sha256": "c0e4bfc5773befd2945f7e70009b1dfe1c7aa17614a0ef4417efcdb63e55c932"
+    },
+    {
+      "path": "src/ui/kitchen.css",
+      "bytes": 2538,
+      "sha256": "2c1918b0cc328738cc3ea20d31ab32d91daf2387cdf1a99d706f9e3be0765a60"
+    },
+    {
+      "path": "src/ui/play.ts",
+      "bytes": 956,
+      "sha256": "d9a82af89070ce0077b51187678c6d86a035488fb691522623f24fb8b0e8335c"
+    },
+    {
+      "path": "src/ui/style.css",
+      "bytes": 16347,
+      "sha256": "e1851e930773834ce9e9096c018369edab707ed28c1e9d6518b4c935d33c30f4"
+    },
+    {
+      "path": "src/ui/weather.css",
+      "bytes": 1438,
+      "sha256": "fb2b0524f9e729f73a9db50803085e112415687938340bb7444bbf19be707b10"
+    }
+  ],
+  "references": [
+    {
+      "path": "docs/art-references/lakeside-cozy-cabin/README.md",
+      "bytes": 1337,
+      "sha256": "6aa6f278ec7a09cfc19fb030f9ed134374f18eaab53e45cc4ca90c0ad4916232"
+    },
+    {
+      "path": "docs/art-references/lakeside-cozy-cabin/exterior.png",
+      "bytes": 3416605,
+      "sha256": "239f40e148537616e27d8ee3ac491b932c4379b018d4f1345df38eaf97bd2269"
+    },
+    {
+      "path": "docs/art-references/lakeside-cozy-cabin/interior.png",
+      "bytes": 2975335,
+      "sha256": "8ae425ffffb5b546db2bcf09a207540f16f0afb2bf9450f34cd3f8fd9d31e63e"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "@babel/runtime",
+      "version": "7.29.19",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/@babel/runtime/LICENSE",
+          "bytes": 1106,
+          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+        }
+      ]
+    },
+    {
+      "name": "@react-three/fiber",
+      "version": "9.8.2",
+      "license": "MIT",
+      "notices": []
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.3",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/@types/react/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "name": "@types/react-reconciler",
+      "version": "0.28.9",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/@types/react-reconciler/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "name": "@types/webxr",
+      "version": "0.5.24",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/@types/webxr/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/base64-js/LICENSE",
+          "bytes": 1081,
+          "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+        }
+      ]
+    },
+    {
+      "name": "buffer",
+      "version": "6.0.3",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/buffer/LICENSE",
+          "bytes": 1106,
+          "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+        }
+      ]
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.4",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/csstype/LICENSE",
+          "bytes": 1062,
+          "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+        }
+      ]
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "license": "BSD-3-Clause",
+      "notices": [
+        {
+          "path": "node_modules/ieee754/LICENSE",
+          "bytes": 1465,
+          "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+        }
+      ]
+    },
+    {
+      "name": "its-fine",
+      "version": "2.1.1",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/its-fine/LICENSE",
+          "bytes": 1072,
+          "sha256": "643123eeb38f154d93cb8323e1289a648d3f343b411a9340453c010e325d0c82"
+        }
+      ]
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/react/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ]
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/react-dom/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ]
+    },
+    {
+      "name": "react-use-measure",
+      "version": "2.1.7",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/react-use-measure/LICENSE",
+          "bytes": 1093,
+          "sha256": "1f9038eff8dbd6505a26f9d6830cc6da2b87ab1a9305d1100884986e9c11a31a"
+        }
+      ]
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/scheduler/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ]
+    },
+    {
+      "name": "suspend-react",
+      "version": "0.1.3",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/suspend-react/LICENSE",
+          "bytes": 1070,
+          "sha256": "997e79b828d8b85d6f18730c8dbf58074811360a199506bd84e1263e17c227a2"
+        }
+      ]
+    },
+    {
+      "name": "three",
+      "version": "0.187.0",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/three/LICENSE",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        }
+      ]
+    },
+    {
+      "name": "use-sync-external-store",
+      "version": "1.7.0",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/use-sync-external-store/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ]
+    },
+    {
+      "name": "zustand",
+      "version": "5.1.0",
+      "license": "MIT",
+      "notices": [
+        {
+          "path": "node_modules/zustand/LICENSE",
+          "bytes": 1070,
+          "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417"
+        }
+      ]
+    }
+  ]
+}

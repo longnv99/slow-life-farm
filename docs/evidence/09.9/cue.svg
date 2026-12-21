@@ -1,0 +1,11 @@
+<svg viewBox="0 0 760 358" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" fill="#193b35" aria-label="C08. Độ lệch từ nguồn âm tới phao theo tick, đơn vị mét.">
+<rect width="760" height="358" rx="14" fill="#f3f4eb"/>
+<text x="25" y="38" font-size="23" font-weight="600">C08 · Khoảng cách từ nguồn âm tới phao</text>
+<text x="25" y="69" font-size="16">Tick</text><text x="120" y="69" font-size="16">B · b9a6e01</text><text x="576" y="69" font-size="16">C · 7436568</text>
+<path d="M25 81H735 M25 305H735" stroke="#bbcfc1"/>
+<text x="25" y="111">535</text><rect fill="#b05d38" x="120" y="98" width="1.2" rx="4" height="14"/><text x="134.2" y="111" fill="#884024">Phát khi chưa có gợn</text><text fill="#165b48" x="576" y="111">Không phát</text>
+<text x="25" y="153">757</text><rect fill="#b05d38" x="120" y="140" width="157.1" rx="4" height="14"/><text x="290.1" y="153" fill="#884024">0,823 m</text><text fill="#165b48" x="576" y="153">Trùng gợn · 0 m</text>
+<text x="25" y="195">796</text><rect fill="#b05d38" x="120" y="182" width="147.0" rx="4" height="14"/><text x="280.0" y="195" fill="#884024">0,770 m</text><text fill="#165b48" x="576" y="195">Trùng gợn · 0 m</text>
+<text x="25" y="237">1043</text><rect fill="#b05d38" x="120" y="224" width="312.9" rx="4" height="14"/><text x="445.9" y="237" fill="#884024">1,638 m</text><text fill="#165b48" x="576" y="237">Trùng gợn · 0 m</text>
+<text x="25" y="279">1082</text><rect fill="#b05d38" x="120" y="266" width="319.9" rx="4" height="14"/><text x="452.9" y="279" fill="#884024">1,675 m</text><text fill="#165b48" x="576" y="279">Trùng gợn · 0 m</text>
+<text x="25" y="334" font-size="15">Mô phỏng 60 Hz · seed 89 · 36 tick lấy lực · cùng kết quả cá rô phi 30,2 cm</text></svg>

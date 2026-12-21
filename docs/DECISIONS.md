@@ -592,3 +592,13 @@ Chủ dự án duyệt mỹ thuật [09.8A Refinement](evidence/09.8A/refinement
 Chủ dự án duyệt 09.8C gồm Refinement tại `b6dd4ca` của [PR #14](https://github.com/longnv99/slow-life-farm/pull/14) và cho phép merge vào main. Runtime `5e9a0da`. Chuyển kiểm thử trên máy thật và P2 cabin sang [Phase 11](../phases/11-qa.md#va08c). Giữ [D126](evidence/09.8C/refinement/tests.md) và các hàng đợi theo build.
 
 **Release Acceptance** vẫn chưa đạt. VA-08C PARTIAL, Chromium 6 PASS, 19 FAIL, 83 DEFERRED_HARDWARE. Không quy mọi lỗi cho SwiftShader. Chưa thực hiện 09.9 hoặc mở Phase 10.
+
+<a id="d128"></a>
+
+## D128 · 21/12/2026 · Giao riêng 09.9 theo D85
+
+**Development Acceptance** · Sau D127 và merge PR #14 tại b9a6e01, chủ dự án giao riêng [09.9](../phases/09.9-review.md) dù các VA còn PARTIAL. Đối chiếu aca5bf1 → bản tích hợp và b9a6e01 → bản tích hợp riêng. Cho phép tự kiểm, sửa lỗi hình ảnh có bằng chứng, push nhánh phase/09.9-visual-consistency-review và tạo Draft PR vào main. Chủ dự án duyệt hình cuối và quyết định gate 09. Dừng ở bàn giao, không merge, deploy, mở 10 hoặc thực hiện 11.
+
+**Release Acceptance** · Giữ D125–127, 19 FAIL, 83 DEFERRED_HARDWARE, 102 ID Refinement, 25 ID ưu tiên và mọi queue trước. Thiết bị thật ở 11. Không nhập kết quả khác build, không tự đóng AC.
+
+**Kết quả kỹ thuật, chờ quyết định của chủ dự án** · [VA-09](evidence/09.9/acceptance.md) PARTIAL. C 7436568, [54/54 tổ hợp và tuyến](evidence/09.9/visual-matrix.md). Sửa hai P2, giữ V99-03. [D108](evidence/09.9/tests.md) T3, 558 unit PASS, browser 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. [Queue riêng](evidence/09.9/hardware.json) tại 677d3a5 gồm 122 ID, 33 ưu tiên, P2 cabin. Chưa có phê duyệt mới cho 09.4, 09.9 hay UX-04. Giữ UX-07 và gate phát hành mở.

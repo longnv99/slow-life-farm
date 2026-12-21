@@ -1,0 +1,1178 @@
+{
+ "tests/unit/audio.test.ts": [
+  {
+   "title": "W06 W07 exposure follows enabled upper roofs, door, draft and fire",
+   "status": "passed",
+   "duration": 73.42896300000007,
+   "failureMessages": []
+  },
+  {
+   "title": "ENV-06 W08 birds yield to insects on the same 14 second fade as light",
+   "status": "passed",
+   "duration": 8.519031999999925,
+   "failureMessages": []
+  },
+  {
+   "title": "W03 water falls off at both shores and pans with the listener",
+   "status": "passed",
+   "duration": 3.4602820000000065,
+   "failureMessages": []
+  },
+  {
+   "title": "UX-05 W13 reads legacy settings and guards revisions and invalid levels",
+   "status": "passed",
+   "duration": 16.58123300000011,
+   "failureMessages": []
+  }
+ ],
+ "tests/unit/fishing.test.ts": [
+  {
+   "title": "VA-00A keeps fishing rolls independent of rendering and audio after session creation",
+   "status": "passed",
+   "duration": 56.92381599999999,
+   "failureMessages": []
+  },
+  {
+   "title": "G01 WORLD-04 uses walkable lake edges, not cabin, airborne, railing or reverse casts",
+   "status": "passed",
+   "duration": 50.39941899999985,
+   "failureMessages": []
+  },
+  {
+   "title": "G01 fixed loop at 30 fps charges 1.5s then clamps distance",
+   "status": "passed",
+   "duration": 11.32595100000026,
+   "failureMessages": []
+  },
+  {
+   "title": "G01 fixed loop at 60 fps charges 1.5s then clamps distance",
+   "status": "passed",
+   "duration": 3.282818000000134,
+   "failureMessages": []
+  },
+  {
+   "title": "G01 fixed loop at 144 fps charges 1.5s then clamps distance",
+   "status": "passed",
+   "duration": 10.044623000000229,
+   "failureMessages": []
+  },
+  {
+   "title": "G02 timeout exactly at window, early hold never hooks",
+   "status": "passed",
+   "duration": 7.604816999999912,
+   "failureMessages": []
+  },
+  {
+   "title": "G02 continuous danger only, winding true",
+   "status": "passed",
+   "duration": 5.521024000000125,
+   "failureMessages": []
+  },
+  {
+   "title": "G02 continuous danger only, winding false",
+   "status": "passed",
+   "duration": 10.188183000000208,
+   "failureMessages": []
+  },
+  {
+   "title": "G02 timeout exactly at window, early hold never hooks",
+   "status": "passed",
+   "duration": 12.284894999999779,
+   "failureMessages": []
+  },
+  {
+   "title": "G02 continuous danger only, winding true",
+   "status": "passed",
+   "duration": 10.178174000000126,
+   "failureMessages": []
+  },
+  {
+   "title": "G02 continuous danger only, winding false",
+   "status": "passed",
+   "duration": 2.810609999999997,
+   "failureMessages": []
+  },
+  {
+   "title": "G03 even the minimum cast fails when the player only holds reel",
+   "status": "passed",
+   "duration": 16.824513000000024,
+   "failureMessages": []
+  },
+  {
+   "title": "G02 resets danger on recovery, ignores late hold after an interruption",
+   "status": "passed",
+   "duration": 1.4236869999999726,
+   "failureMessages": []
+  },
+  {
+   "title": "G02 G06 cancels all active phases, interrupt drops charge without release",
+   "status": "passed",
+   "duration": 11.013672000000042,
+   "failureMessages": []
+  },
+  {
+   "title": "G03 FISH-03 wins every species by managing tension in all conditions with equal Assist results",
+   "status": "passed",
+   "duration": 782.177752,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-05B C11–13 same seed, five ticks/frame and keep",
+   "status": "passed",
+   "duration": 1745.1317470000004,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-05B C11–13 same seed, five ticks/frame and release",
+   "status": "passed",
+   "duration": 1064.8901400000004,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-05B C11–13 same seed, five ticks/frame and reject",
+   "status": "passed",
+   "duration": 888.7408690000002,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps the same fishing timeline while crops and hens advance at 4x",
+   "status": "passed",
+   "duration": 270.11005900000055,
+   "failureMessages": []
+  },
+  {
+   "title": "G04 FISH-02 serializes catch and choices, keeps records after release and rejects duplicate IDs",
+   "status": "passed",
+   "duration": 344.0289899999998,
+   "failureMessages": []
+  },
+  {
+   "title": "does not show a phantom inventory credit if the decision commit fails",
+   "status": "passed",
+   "duration": 63.231056999999964,
+   "failureMessages": []
+  },
+  {
+   "title": "FISH-05 preserves pending on overflow, permits release or filling an existing stack",
+   "status": "passed",
+   "duration": 56.025172000000566,
+   "failureMessages": []
+  },
+  {
+   "title": "FISH-04 blocks farming, switching cancels, pointer loss clears charge, reload drops cast",
+   "status": "passed",
+   "duration": 18.463394999999764,
+   "failureMessages": []
+  },
+  {
+   "title": "migrates v2 without mutation and rejects malformed journal, pending ID and tampered inventory",
+   "status": "passed",
+   "duration": 22.218009999999595,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-04 post-bite rain and night preserve the full fight and reward at 3 m",
+   "status": "passed",
+   "duration": 12.65907100000004,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-04 post-bite rain and night preserve the full fight and reward at 25 m",
+   "status": "passed",
+   "duration": 30.668908999999985,
+   "failureMessages": []
+  },
+  {
+   "title": "P08 reaches the dock by active tick and accepts slot + hold after a stalled frame",
+   "status": "passed",
+   "duration": 150.34080499999982,
+   "failureMessages": []
+  }
+ ],
+ "tests/unit/fixtures.test.ts": [
+  {
+   "title": "PB-03 H01 at 12 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "failed",
+   "duration": 6560.242977,
+   "failureMessages": [
+    "Error: STACK_TRACE_ERROR\n    at task (file://node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at Object.chain (file://node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at file://node_modules/@vitest/runner/dist/chunk-artifact.js:2027:7\n    at Array.forEach (<anonymous>)\n    at file://node_modules/@vitest/runner/dist/chunk-artifact.js:2021:10\n    at tests/unit/fixtures.test.ts:25:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async VitestModuleEvaluator._runInlinedModule (file://node_modules/vitest/dist/module-evaluator.js:206:4)"
+   ]
+  },
+  {
+   "title": "PB-03 H01 at 30 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "passed",
+   "duration": 3032.674101999999,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-03 H01 at 60 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "passed",
+   "duration": 2012.6598759999997,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-03 H01 at 90 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "passed",
+   "duration": 2215.8374769999973,
+   "failureMessages": []
+  },
+  {
+   "title": "PB-03 H01 at 144 Hz matches model, collider, sight and stop cue, independent of farm speed",
+   "status": "passed",
+   "duration": 3502.0737550000013,
+   "failureMessages": []
+  },
+  {
+   "title": "H01 refuses the swept arc and pauses for late entrants, then releases both sides",
+   "status": "passed",
+   "duration": 41.09308900000178,
+   "failureMessages": []
+  },
+  {
+   "title": "A01 guards the entire slide and keeps the moving rail shared by agents, player and picker",
+   "status": "passed",
+   "duration": 27.396441000000777,
+   "failureMessages": []
+  },
+  {
+   "title": "A01 reload uses only persisted open, even mid-slide or on write failure false",
+   "status": "passed",
+   "duration": 16.920422999999573,
+   "failureMessages": []
+  },
+  {
+   "title": "A01 reload uses only persisted open, even mid-slide or on write failure true",
+   "status": "passed",
+   "duration": 10.208905999999843,
+   "failureMessages": []
+  },
+  {
+   "title": "F11 locked glass door shares LOS and movement, disappears after unlock, touch true",
+   "status": "passed",
+   "duration": 80.12074500000017,
+   "failureMessages": []
+  },
+  {
+   "title": "F11 locked glass door shares LOS and movement, disappears after unlock, touch false",
+   "status": "passed",
+   "duration": 34.99202800000057,
+   "failureMessages": []
+  },
+  {
+   "title": "H02 H03 drawer stops on its rail and can reverse or cancel halfway",
+   "status": "passed",
+   "duration": 18.098259000002145,
+   "failureMessages": []
+  },
+  {
+   "title": "H02 H03 window stops on its rail and can reverse or cancel halfway",
+   "status": "passed",
+   "duration": 17.63414599999669,
+   "failureMessages": []
+  },
+  {
+   "title": "H04 requires write access, follows the visible switch and keeps manual until reset",
+   "status": "passed",
+   "duration": 13.554771999999502,
+   "failureMessages": []
+  },
+  {
+   "title": "H05 H06 porch-seat exits even if entry is obstructed, no farm time skip",
+   "status": "passed",
+   "duration": 6.592962000002444,
+   "failureMessages": []
+  },
+  {
+   "title": "H05 H06 east exits even if entry is obstructed, no farm time skip",
+   "status": "passed",
+   "duration": 6.040987000000314,
+   "failureMessages": []
+  },
+  {
+   "title": "H05 H06 north exits even if entry is obstructed, no farm time skip",
+   "status": "passed",
+   "duration": 1.0829160000030242,
+   "failureMessages": []
+  },
+  {
+   "title": "H05 H06 bed exits even if entry is obstructed, no farm time skip",
+   "status": "passed",
+   "duration": 4.048985000001267,
+   "failureMessages": []
+  },
+  {
+   "title": "H12–14 cancel reserves origin, checks rotated footprint at doorway and keeps a single object",
+   "status": "passed",
+   "duration": 17.62377099999867,
+   "failureMessages": []
+  },
+  {
+   "title": "H12–14 interrupt reserves origin, checks rotated footprint at doorway and keeps a single object",
+   "status": "passed",
+   "duration": 6.43082300000242,
+   "failureMessages": []
+  },
+  {
+   "title": "H12–14 place reserves origin, checks rotated footprint at doorway and keeps a single object",
+   "status": "passed",
+   "duration": 12.80250999999771,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H01 both store leaves hinge independently, reject a blocked sweep and clear the route",
+   "status": "passed",
+   "duration": 1876.633758,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H04 each lamp keeps its manual state when the ambient request changes",
+   "status": "passed",
+   "duration": 17.433264999999665,
+   "failureMessages": []
+  },
+  {
+   "title": "07A LIFE-05 H07 tea uses active seconds, returns cup once and costs nothing",
+   "status": "passed",
+   "duration": 1922.5024889999986,
+   "failureMessages": []
+  },
+  {
+   "title": "07A LIFE-05 H07 coffee uses active seconds, returns cup once and costs nothing",
+   "status": "passed",
+   "duration": 1245.285319999999,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 cancel during a pour does not resume or grant anything",
+   "status": "passed",
+   "duration": 10.58976199999961,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 blur during a pour does not resume or grant anything",
+   "status": "passed",
+   "duration": 1.0273889999989478,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 turn during a pour does not resume or grant anything",
+   "status": "passed",
+   "duration": 0.4882760000000417,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 tool during a pour does not resume or grant anything",
+   "status": "passed",
+   "duration": 5.623530999997456,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H07 locked during a pour does not resume or grant anything",
+   "status": "passed",
+   "duration": 3.950925000001007,
+   "failureMessages": []
+  },
+  {
+   "title": "07A H02 H05 H08 window and fire respond locally, seat leaves on safe ground",
+   "status": "passed",
+   "duration": 1.0492880000019795,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A picture glass blocks reach and movement in both directions, touch false",
+   "status": "passed",
+   "duration": 8.681500999999116,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A picture glass blocks reach and movement in both directions, touch true",
+   "status": "passed",
+   "duration": 0.8034420000003593,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H06 reaches the pillow at FOV 65, exits either side with drawer open",
+   "status": "passed",
+   "duration": 79.0656999999992,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H06 reaches the pillow at FOV 90, exits either side with drawer open",
+   "status": "passed",
+   "duration": 41.57927600000039,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 window-seat has a usable seat and keeps its return point",
+   "status": "passed",
+   "duration": 1.028599999997823,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 sofa has a usable seat and keeps its return point",
+   "status": "passed",
+   "duration": 0.4734730000018317,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 spindle has a usable seat and keeps its return point",
+   "status": "passed",
+   "duration": 0.3507239999999001,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 woven has a usable seat and keeps its return point",
+   "status": "passed",
+   "duration": 0.35525399999824003,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H12–14 checks the flower tray in all 16 positions and keeps the door clear",
+   "status": "passed",
+   "duration": 49.16981200000009,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A sight lines along the interior journey with the door open, touch false",
+   "status": "passed",
+   "duration": 1.3350009999994654,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A sight lines along the interior journey with the door open, touch true",
+   "status": "passed",
+   "duration": 4.340014999997948,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 selects each spindle chair separately, touch false",
+   "status": "passed",
+   "duration": 40.16602800000328,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 selects each spindle chair separately, touch true",
+   "status": "passed",
+   "duration": 39.51979299999948,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H06 H03 walks both bedside aisles and behind the sofa with the drawer out",
+   "status": "passed",
+   "duration": 1.523735000002489,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A anchors the cuff on the separate quilt and keeps contact positions in metres",
+   "status": "passed",
+   "duration": 1557.6421469999987,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H05 H06 keeps the central ray between glazing bars and porch posts",
+   "status": "passed",
+   "duration": 0.8761220000014873,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H07 H08 shares static porcelain while joints, heat and motion stay local",
+   "status": "passed",
+   "duration": 1159.590859,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H17 continuous camera, no simulation at 30 Hz",
+   "status": "passed",
+   "duration": 70.50181299999895,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H17 continuous camera, no simulation at 60 Hz",
+   "status": "passed",
+   "duration": 64.13861099999849,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H17 continuous camera, no simulation at 120 Hz",
+   "status": "passed",
+   "duration": 223.19197500000155,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H17 rechecks both exits, dynamic obstruction, aisle, porch and no safe support",
+   "status": "passed",
+   "duration": 33.975203999998485,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C H06 and P07 never consume or recreate a request",
+   "status": "passed",
+   "duration": 1.4136409999991884,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C OFF draws the final view before binding, with a fresh support and writer check",
+   "status": "passed",
+   "duration": 4.876055000000633,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C late presentation samples the push, respects freeze, and yields to Skip immediately",
+   "status": "passed",
+   "duration": 7.091537000000244,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C cuff only yields after touch, travels with both hands and stays folded after release",
+   "status": "passed",
+   "duration": 2571.346496000002,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-09 H12–14 the movable flower tray rests on the floor at each D120 socket",
+   "status": "passed",
+   "duration": 1428.202983999996,
+   "failureMessages": []
+  }
+ ],
+ "tests/unit/graphics.test.ts": [
+  {
+   "title": "tracks wind direction, reduced motion, jump height and recovery without moving the player",
+   "status": "passed",
+   "duration": 752.3856480000004,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps final daisy positions clear of paths, bodies and the pier, low=true",
+   "status": "passed",
+   "duration": 169.01288899999963,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps final daisy positions clear of paths, bodies and the pier, low=false",
+   "status": "passed",
+   "duration": 198.821371,
+   "failureMessages": []
+  },
+  {
+   "title": "returns the correct petals, tint and roots after walking both ways, low=true",
+   "status": "passed",
+   "duration": 250.35869400000047,
+   "failureMessages": []
+  },
+  {
+   "title": "returns the correct petals, tint and roots after walking both ways, low=false",
+   "status": "passed",
+   "duration": 139.49935300000016,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps the existing display, pot and tray footprints",
+   "status": "passed",
+   "duration": 78.03583799999979,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps roots clear and buffers static across two-way culling, low=true",
+   "status": "passed",
+   "duration": 3649.8276269999997,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps roots clear and buffers static across two-way culling, low=false",
+   "status": "passed",
+   "duration": 1103.1213100000004,
+   "failureMessages": []
+  },
+  {
+   "title": "preserves every proxy through LOD changes and returns at low=false",
+   "status": "passed",
+   "duration": 1028.8970910000007,
+   "failureMessages": []
+  },
+  {
+   "title": "preserves every proxy through LOD changes and returns at low=true",
+   "status": "passed",
+   "duration": 679.1756529999984,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps primary shoots aligned between levels and leaves lower stems clear",
+   "status": "passed",
+   "duration": 401.9921059999997,
+   "failureMessages": []
+  },
+  {
+   "title": "preserves the shoreline proxies and keeps decorative gravel out of the dock",
+   "status": "passed",
+   "duration": 89.72338500000114,
+   "failureMessages": []
+  },
+  {
+   "title": "covers all paths and keeps the decorative stones below the trail and away from the casting corridor",
+   "status": "passed",
+   "duration": 110.30418099999952,
+   "failureMessages": []
+  },
+  {
+   "title": "appends finite aligned attributes and indexes only the new stone vertices",
+   "status": "passed",
+   "duration": 175.3245279999992,
+   "failureMessages": []
+  },
+  {
+   "title": "does not upload soil again on a herd change immediately after a farm tick",
+   "status": "passed",
+   "duration": 99.997331999999,
+   "failureMessages": []
+  },
+  {
+   "title": "locks explicit levels even on a low memory device",
+   "status": "passed",
+   "duration": 18.705800000001545,
+   "failureMessages": []
+  },
+  {
+   "title": "retains crop detail through both sides of the 8m boundary",
+   "status": "passed",
+   "duration": 4.010346000000936,
+   "failureMessages": []
+  },
+  {
+   "title": "retains crop detail through both sides of the 10m boundary",
+   "status": "passed",
+   "duration": 0.5769679999993969,
+   "failureMessages": []
+  },
+  {
+   "title": "retains crop detail through both sides of the 12m boundary",
+   "status": "passed",
+   "duration": 1.9606490000005579,
+   "failureMessages": []
+  },
+  {
+   "title": "culls distant grass separately without losing wind displacement or shared buffers",
+   "status": "passed",
+   "duration": 4.762027999999191,
+   "failureMessages": []
+  },
+  {
+   "title": "skips only outside the lake, refreshes on return and changes to optics",
+   "status": "passed",
+   "duration": 45.026896999999735,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps a distant landscape layer only on Low reflections with a transition band",
+   "status": "passed",
+   "duration": 26.129557000000204,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C bed occlusion is local and leaves the low distance band intact",
+   "status": "passed",
+   "duration": 7.390470999998797,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C bed occlusion is local and leaves the medium distance band intact",
+   "status": "passed",
+   "duration": 12.009589999999662,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08C bed occlusion is local and leaves the high distance band intact",
+   "status": "passed",
+   "duration": 2.1432260000001406,
+   "failureMessages": []
+  },
+  {
+   "title": "retains dock and shore with low mirror clipping",
+   "status": "passed",
+   "duration": 0.6611609999999928,
+   "failureMessages": []
+  },
+  {
+   "title": "retains dock and shore with medium mirror clipping",
+   "status": "passed",
+   "duration": 0.36945600000035483,
+   "failureMessages": []
+  },
+  {
+   "title": "retains dock and shore with high mirror clipping",
+   "status": "passed",
+   "duration": 5.547855000000709,
+   "failureMessages": []
+  },
+  {
+   "title": "restores the previous target and visibility after a failed mirror pass",
+   "status": "passed",
+   "duration": 17.882900000000518,
+   "failureMessages": []
+  },
+  {
+   "title": "batches the painted joints without moving the head or losing the bone texture cleanup",
+   "status": "passed",
+   "duration": 26.040820999998687,
+   "failureMessages": []
+  },
+  {
+   "title": "primes only one unlocked skin and skips disabled culling",
+   "status": "passed",
+   "duration": 0.8407320000005711,
+   "failureMessages": []
+  },
+  {
+   "title": "prepares a single hidden specimen per species without starting a catch",
+   "status": "passed",
+   "duration": 1201.2878830000009,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps all cap and handle triangles when merging lantern hardware",
+   "status": "passed",
+   "duration": 14.949648000001616,
+   "failureMessages": []
+  },
+  {
+   "title": "retires each shared resource once with the owning scene",
+   "status": "passed",
+   "duration": 0.9700440000015078,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-04 fits every water strip to the terrain slope and faces the player above water",
+   "status": "passed",
+   "duration": 152.38269500000024,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-04 projects into the last completed mirror, then refreshes when the lake returns",
+   "status": "passed",
+   "duration": 15.972083000000566,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-05 keeps 60 plots rooted across moisture changes and sprays only eligible glass beds",
+   "status": "passed",
+   "duration": 1533.0288949999995,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-05 low keeps the same 60-bed layout across growth, LOD and reload",
+   "status": "passed",
+   "duration": 1920.8251390000005,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-05 medium keeps the same 60-bed layout across growth, LOD and reload",
+   "status": "passed",
+   "duration": 1843.943181999999,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-05 high keeps the same 60-bed layout across growth, LOD and reload",
+   "status": "passed",
+   "duration": 1472.1219239999991,
+   "failureMessages": []
+  },
+  {
+   "title": "tracks the solar arc, keeps the fishing lane clear and blends from the displayed sky",
+   "status": "passed",
+   "duration": 961.9215470000017,
+   "failureMessages": []
+  },
+  {
+   "title": "fades one disc at a time around local minute 330, including cloud cover",
+   "status": "passed",
+   "duration": 1120.2489480000004,
+   "failureMessages": []
+  },
+  {
+   "title": "fades one disc at a time around local minute 1095, including cloud cover",
+   "status": "passed",
+   "duration": 718.1617639999968,
+   "failureMessages": []
+  },
+  {
+   "title": "closes and retires both distant forest belts together (low true)",
+   "status": "passed",
+   "duration": 55.16585100000157,
+   "failureMessages": []
+  },
+  {
+   "title": "closes and retires both distant forest belts together (low false)",
+   "status": "passed",
+   "duration": 67.02592100000038,
+   "failureMessages": []
+  },
+  {
+   "title": "separates caster, reflection and lamp invalidation (low true)",
+   "status": "passed",
+   "duration": 30.358092999998917,
+   "failureMessages": []
+  },
+  {
+   "title": "separates caster, reflection and lamp invalidation (low false)",
+   "status": "passed",
+   "duration": 38.303546999999526,
+   "failureMessages": []
+  },
+  {
+   "title": "creates only the geometry required by a dry moving door",
+   "status": "passed",
+   "duration": 37.901418999997986,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps the per-piece roof mask and the uniform outdoor mask distinct",
+   "status": "passed",
+   "duration": 22.01634799999738,
+   "failureMessages": []
+  }
+ ],
+ "tests/unit/hands.test.ts": [
+  {
+   "title": "fits every variety inside all eight pockets, including the lower end of a fade",
+   "status": "passed",
+   "duration": 622.6684529999993,
+   "failureMessages": []
+  },
+  {
+   "title": "takes only successful yields and observes active time across pause, swap and failed pick",
+   "status": "passed",
+   "duration": 1692.4376540000003,
+   "failureMessages": []
+  },
+  {
+   "title": "restarts the idle window at the next pick without reviving a vanished item",
+   "status": "passed",
+   "duration": 28.967923000000155,
+   "failureMessages": []
+  },
+  {
+   "title": "bounds the pool, reuses all varieties, honors custom timing and never changes held slots on other actions",
+   "status": "passed",
+   "duration": 161.75346199999967,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps the cast on the live arc without drawing line from a hidden grip during a quick swap",
+   "status": "passed",
+   "duration": 967.4189809999998,
+   "failureMessages": []
+  },
+  {
+   "title": "C05–08 constrains the full turn, pause and release at 30 Hz",
+   "status": "passed",
+   "duration": 983.613582,
+   "failureMessages": []
+  },
+  {
+   "title": "C05–08 constrains the full turn, pause and release at 60 Hz",
+   "status": "passed",
+   "duration": 1048.5979069999994,
+   "failureMessages": []
+  },
+  {
+   "title": "C05–08 constrains the full turn, pause and release at 90 Hz",
+   "status": "passed",
+   "duration": 936.5811540000013,
+   "failureMessages": []
+  },
+  {
+   "title": "C05–08 constrains the full turn, pause and release at 144 Hz",
+   "status": "passed",
+   "duration": 684.5292289999998,
+   "failureMessages": []
+  },
+  {
+   "title": "C02–08 aligns arc, guides and float at 3 m",
+   "status": "passed",
+   "duration": 1159.5408020000013,
+   "failureMessages": []
+  },
+  {
+   "title": "C02–08 aligns arc, guides and float at 25 m",
+   "status": "passed",
+   "duration": 873.2198970000009,
+   "failureMessages": []
+  },
+  {
+   "title": "six sockets clear the reticle and keep a single implement at 65°",
+   "status": "passed",
+   "duration": 706.745594,
+   "failureMessages": []
+  },
+  {
+   "title": "six sockets clear the reticle and keep a single implement at 70°",
+   "status": "passed",
+   "duration": 703.1151959999988,
+   "failureMessages": []
+  },
+  {
+   "title": "six sockets clear the reticle and keep a single implement at 90°",
+   "status": "passed",
+   "duration": 570.1840590000011,
+   "failureMessages": []
+  },
+  {
+   "title": "low idle, carry by the side, then a single action and recovery",
+   "status": "passed",
+   "duration": 2283.304234999998,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps a hanging basket vertical through pitch, with restrained pendulum and steady mode",
+   "status": "passed",
+   "duration": 258.1081290000002,
+   "failureMessages": []
+  },
+  {
+   "title": "switches at the bottom, reverses from the current pose and cancels on reset",
+   "status": "passed",
+   "duration": 284.28459099999964,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps a diagonal grip clear during release and close to slot index 3 at 120 Hz",
+   "status": "passed",
+   "duration": 472.885588000001,
+   "failureMessages": []
+  },
+  {
+   "title": "keeps a diagonal grip clear during release and close to slot index 5 at 120 Hz",
+   "status": "passed",
+   "duration": 418.47349400000166,
+   "failureMessages": []
+  },
+  {
+   "title": "tracks step phase, jump, landing, sway and breath without changing aim",
+   "status": "passed",
+   "duration": 400.5663999999997,
+   "failureMessages": []
+  },
+  {
+   "title": "plants the hoe edge first with both grips locked at 30 Hz",
+   "status": "passed",
+   "duration": 293.672641000001,
+   "failureMessages": []
+  },
+  {
+   "title": "plants the hoe edge first with both grips locked at 60 Hz",
+   "status": "passed",
+   "duration": 347.287644,
+   "failureMessages": []
+  },
+  {
+   "title": "plants the hoe edge first with both grips locked at 120 Hz",
+   "status": "passed",
+   "duration": 358.30533099999957,
+   "failureMessages": []
+  },
+  {
+   "title": "plants the hoe edge first with both grips locked at 144 Hz",
+   "status": "passed",
+   "duration": 380.7726010000006,
+   "failureMessages": []
+  },
+  {
+   "title": "anchors a gravity-fed stream to the rose through a camera turn at 30 Hz",
+   "status": "passed",
+   "duration": 471.16444000000047,
+   "failureMessages": []
+  },
+  {
+   "title": "anchors a gravity-fed stream to the rose through a camera turn at 60 Hz",
+   "status": "passed",
+   "duration": 321.93399900000077,
+   "failureMessages": []
+  },
+  {
+   "title": "anchors a gravity-fed stream to the rose through a camera turn at 144 Hz",
+   "status": "passed",
+   "duration": 423.7593380000035,
+   "failureMessages": []
+  },
+  {
+   "title": "shares one rod and follows the reel from below at 65°",
+   "status": "passed",
+   "duration": 873.2549809999982,
+   "failureMessages": []
+  },
+  {
+   "title": "shares one rod and follows the reel from below at 70°",
+   "status": "passed",
+   "duration": 753.9006010000012,
+   "failureMessages": []
+  },
+  {
+   "title": "shares one rod and follows the reel from below at 90°",
+   "status": "passed",
+   "duration": 1116.7060920000004,
+   "failureMessages": []
+  },
+  {
+   "title": "retracts at the cabin wall, including the tip of the pole",
+   "status": "passed",
+   "duration": 320.1806660000002,
+   "failureMessages": []
+  },
+  {
+   "title": "tracks door on its moving 3D frame before releasing",
+   "status": "passed",
+   "duration": 492.132791,
+   "failureMessages": []
+  },
+  {
+   "title": "tracks store-door1 on its moving 3D frame before releasing",
+   "status": "passed",
+   "duration": 682.4425600000031,
+   "failureMessages": []
+  },
+  {
+   "title": "tracks store-door-1 on its moving 3D frame before releasing",
+   "status": "passed",
+   "duration": 583.7973640000018,
+   "failureMessages": []
+  },
+  {
+   "title": "tracks window on its moving 3D frame before releasing",
+   "status": "passed",
+   "duration": 403.01936299999943,
+   "failureMessages": []
+  },
+  {
+   "title": "does not grab air beyond reach or resume a cancelled gesture",
+   "status": "passed",
+   "duration": 272.05897099999856,
+   "failureMessages": []
+  },
+  {
+   "title": "bounds shoulder and forearm lengths through rapid swaps at the pitch limits",
+   "status": "passed",
+   "duration": 455.28027700000166,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • an out-of-reach serving stays open, then cups both palms at the sip",
+   "status": "passed",
+   "duration": 927.644140999997,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • same farm snapshot and contact ticks with hands enabled or omitted",
+   "status": "passed",
+   "duration": 993.4032969999971,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • fingers open from the pouch and the support palm follows the tilted base",
+   "status": "passed",
+   "duration": 246.01329800000167,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • no free crank rotation during a fast hook, hold, pause or release",
+   "status": "passed",
+   "duration": 319.49604199999885,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • the second palm takes the butt, then releases before waiting at 3 m",
+   "status": "passed",
+   "duration": 211.67036899999948,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • the second palm takes the butt, then releases before waiting at 25 m",
+   "status": "passed",
+   "duration": 275.7094539999998,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • pot, spoon and cup wait for the fingers at 65°",
+   "status": "passed",
+   "duration": 501.34301499999856,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • pot, spoon and cup wait for the fingers at 70°",
+   "status": "passed",
+   "duration": 406.69407400000273,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • pot, spoon and cup wait for the fingers at 90°",
+   "status": "passed",
+   "duration": 419.0241160000005,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • follow the sliding window at an angle and release on cancel",
+   "status": "passed",
+   "duration": 239.37965899999836,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • follow the sliding drawer at an angle and release on cancel",
+   "status": "passed",
+   "duration": 236.38531499999954,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-03A • follow the sliding gate at an angle and release on cancel",
+   "status": "passed",
+   "duration": 240.02579200000037,
+   "failureMessages": []
+  },
+  {
+   "title": "does not signal the wait deadline, steady=false",
+   "status": "passed",
+   "duration": 296.30251000000135,
+   "failureMessages": []
+  },
+  {
+   "title": "does not signal the wait deadline, steady=true",
+   "status": "passed",
+   "duration": 413.5886889999965,
+   "failureMessages": []
+  },
+  {
+   "title": "C04 C10 C13 reuses a single spray pool and clears it on cancel or swap",
+   "status": "passed",
+   "duration": 292.1197059999977,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-05 basket clears aim at 1366 × 768 with a full load and Reduced Motion",
+   "status": "passed",
+   "duration": 650.8956040000048,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-05 basket clears aim at 844 × 390 with a full load and Reduced Motion",
+   "status": "passed",
+   "duration": 536.1955650000018,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H08 tracks the moving brass knob at 65° in both directions",
+   "status": "passed",
+   "duration": 312.10653199999797,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-08A H08 tracks the moving brass knob at 90° in both directions",
+   "status": "passed",
+   "duration": 632.3275900000008,
+   "failureMessages": []
+  },
+  {
+   "title": "VA-09 C08 emits one spatial cue per visible struggle at the retracted float",
+   "status": "passed",
+   "duration": 226.89032800000132,
+   "failureMessages": []
+  }
+ ]
+}

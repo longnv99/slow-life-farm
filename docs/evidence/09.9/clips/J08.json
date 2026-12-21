@@ -1,0 +1,9265 @@
+{
+  "id": 8,
+  "fixture": "bfdf040deabddaaf06d905b35b80a9f18979cd38da393d1b401b13ceffdaabcb",
+  "touch": false,
+  "enabled": false,
+  "errors": [],
+  "frames": [
+    {
+      "label": "meadow far",
+      "tick": 834,
+      "sha": "8a33c025affeb33f4b6aa181e17d83072e4ad528ee89242b290e5c365788c979"
+    },
+    {
+      "label": "LOD w 0",
+      "tick": 940,
+      "sha": "4506f3d7edd29591fbdce6d91c7c5e77d88d8eda72959d58203e2431b528d5dd"
+    },
+    {
+      "label": "LOD w 1",
+      "tick": 1046,
+      "sha": "ce031b81f69b3e502fa814ae4c250707af3781e1957a518f597de2e2fe70d47d"
+    },
+    {
+      "label": "LOD w 2",
+      "tick": 1152,
+      "sha": "e2c80be8750d7bb6f58067dea2435f7d752c44a9f34136b3f167987d42865aba"
+    },
+    {
+      "label": "LOD w 3",
+      "tick": 1258,
+      "sha": "4e2afaa757f3a971cb4efbe56918f322fb71099011fc89931970d0fc8e0f6084"
+    },
+    {
+      "label": "LOD s 0",
+      "tick": 1379,
+      "sha": "1618e67961dfab2dc42144592e8984695e7be003a741c3d0e91ca4c7a97c532b"
+    },
+    {
+      "label": "LOD s 1",
+      "tick": 1485,
+      "sha": "4655e75e3687c2315f315555632301031d673b413282b5a6e6d530c04600d4fc"
+    },
+    {
+      "label": "LOD s 2",
+      "tick": 1591,
+      "sha": "197568f530d1a37fe18da170f22318148425287276cf715d9862cf4328bca814"
+    },
+    {
+      "label": "LOD s 3",
+      "tick": 1697,
+      "sha": "e80e2cba34ffdb7a7aeb977bd9567143aa02215908c36841fb62023cc6cd84f2"
+    },
+    {
+      "label": "LOD w 0",
+      "tick": 1818,
+      "sha": "2349803f54f32126b8edfe61729f1b0c49ab999fdd85af9c5180954a3c35c0ac"
+    },
+    {
+      "label": "LOD w 1",
+      "tick": 1924,
+      "sha": "db318aaccf1d9ca1074478e280340a17f45963625373e4f8c88a86083b03017c"
+    },
+    {
+      "label": "LOD w 2",
+      "tick": 2030,
+      "sha": "c0cc05c763fdf92419d23cbc1453008f44870ec3358699f7a142b2d460be0bed"
+    },
+    {
+      "label": "LOD w 3",
+      "tick": 2136,
+      "sha": "d6b87b60d148b7eba7ef8d527dfe86b18cd5c513c4c63e685845f770eecf81b1"
+    },
+    {
+      "label": "meadow",
+      "tick": 2219,
+      "sha": "58e9a69748dfc431c7fdedade8442df372b8351a45caf6e3bdad3a018fed5ddd"
+    },
+    {
+      "label": "sheep 0",
+      "tick": 2387,
+      "sha": "956fe27e963055a6e6c412c50808602bd9d63468109b56990e3730fe95646e94"
+    },
+    {
+      "label": "sheep 1",
+      "tick": 2403,
+      "sha": "ee81f2569a10509889fd433b7b14c3bb09a361893c0968c438e839a17f2e5f7d"
+    },
+    {
+      "label": "sheep 2",
+      "tick": 2419,
+      "sha": "87793f3747dacee725c36bcdc9d049ed4ddf019d9bb5bb8b4dfa963542cfed15"
+    },
+    {
+      "label": "goat 0",
+      "tick": 2653,
+      "sha": "640a0a91ab2becd03337b45896a80c551c20e2829c34e3b981f4010a37a23dec"
+    },
+    {
+      "label": "goat 1",
+      "tick": 2669,
+      "sha": "57c9c05157bd22b5df7ff56adb2493fdd8cfc868177f8d56801c9b87ddf4dc18"
+    },
+    {
+      "label": "goat 2",
+      "tick": 2685,
+      "sha": "b104779f0a6a7ddefc9bbcda3a8eaa65888c753e2fe57da27bebcbc42928b679"
+    },
+    {
+      "label": "cow 0",
+      "tick": 3101,
+      "sha": "2ebe349e55e07dfcd47e3d5deb3d3a50b1bcf999f246728b105d9bdef3686810"
+    },
+    {
+      "label": "cow 1",
+      "tick": 3117,
+      "sha": "1d8081587440185fecf39757ddbd6ba5b591dae9bcc6511b254c706c2ade0889"
+    },
+    {
+      "label": "cow 2",
+      "tick": 3133,
+      "sha": "3a861ad640cf98be4739667e06699a46913a211606428f60bfb2a4f47a327345"
+    },
+    {
+      "label": "duck 0",
+      "tick": 5724,
+      "sha": "be11409b6072f33badf67248f119b22eead4ec5be9cbad9a50a44fbece7d0684"
+    },
+    {
+      "label": "duck 1",
+      "tick": 5740,
+      "sha": "8f3d8b673c175b85c5281252a3f0a7c2e009b99bdbc650eda2e1906b336a40c2"
+    },
+    {
+      "label": "duck 2",
+      "tick": 5756,
+      "sha": "9138288add5fc512762cd3a3eb6504bf05446f4ae776c1d67bf0408e8179bcc7"
+    },
+    {
+      "label": "chicken",
+      "tick": 6570,
+      "sha": "c19d5e26bbc95f81ad89614b66fd111264ac499c54441a9b0705684707ab13a8"
+    },
+    {
+      "label": "full yard",
+      "tick": 6601,
+      "sha": "64bf861f6710dd38cff2963a8d2e7f0693714e6fff47f915ac6fd5282583b989"
+    }
+  ],
+  "events": [
+    {
+      "label": "move z -5",
+      "tick": 140,
+      "eye": {
+        "x": 0,
+        "y": 2.13,
+        "z": -4.990833333333322,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.012947262432803,
+        "z": 6.965609868399321,
+        "mode": "wander",
+        "elapsed": 1.3166666666666669,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 2,
+      "status": "ready",
+      "pending": false,
+      "clock": 2,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "paving",
+      "activeTime": 2.33333333333333,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.012947262432803,
+          6.965609868399321
+        ],
+        [
+          "hen-2",
+          "idle",
+          25.85,
+          6.8
+        ],
+        [
+          "hen-3",
+          "idle",
+          24.95,
+          8.1
+        ],
+        [
+          "hen-4",
+          "idle",
+          21.1,
+          8.5
+        ],
+        [
+          "hen-5",
+          "idle",
+          28.7,
+          5.6
+        ],
+        [
+          "duck-1",
+          "wander",
+          34.24126517399321,
+          4.886462488025773
+        ],
+        [
+          "duck-2",
+          "idle",
+          36,
+          4.05
+        ],
+        [
+          "duck-3",
+          "idle",
+          38.3,
+          4.05
+        ],
+        [
+          "goat-1",
+          "wander",
+          -38.08218013783843,
+          16.45699176009227
+        ],
+        [
+          "goat-2",
+          "idle",
+          -37,
+          16.7
+        ],
+        [
+          "goat-3",
+          "idle",
+          -34.7,
+          16.7
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -30.08446167958404,
+          17.425062715760426
+        ],
+        [
+          "sheep-2",
+          "idle",
+          -27.85,
+          16.7
+        ],
+        [
+          "cow-1",
+          "wander",
+          -22.546863171307717,
+          17.11092490911355
+        ],
+        [
+          "cow-2",
+          "idle",
+          -21,
+          16.7
+        ],
+        [
+          "cow-3",
+          "idle",
+          -18.7,
+          16.7
+        ]
+      ]
+    },
+    {
+      "label": "move x -29",
+      "tick": 824,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.13,
+        "z": -4.990833333333322,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.48013670152636,
+        "z": 8.090574631207597,
+        "mode": "wander",
+        "elapsed": 3.21666666666666,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 3,
+      "status": "ready",
+      "pending": false,
+      "clock": 13,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 8,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 13.733333333333595,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.48013670152636,
+          8.090574631207597
+        ],
+        [
+          "hen-2",
+          "wander",
+          27.087044265704368,
+          5.439493014278521
+        ],
+        [
+          "hen-3",
+          "wander",
+          21.08346937716844,
+          5.5634833159829675
+        ],
+        [
+          "hen-4",
+          "wander",
+          24.682782251214853,
+          5.620697067873329
+        ],
+        [
+          "hen-5",
+          "wander",
+          24.214927819084057,
+          6.215052449840854
+        ],
+        [
+          "duck-1",
+          "idle",
+          33.68036239355238,
+          10.599890738935638
+        ],
+        [
+          "duck-2",
+          "dabble",
+          36.000414327495484,
+          5.215573588656849
+        ],
+        [
+          "duck-3",
+          "dabble",
+          35.13148573026441,
+          5.195212063436027
+        ],
+        [
+          "goat-1",
+          "browse",
+          -34.40884895684223,
+          22.579985495113238
+        ],
+        [
+          "goat-2",
+          "wander",
+          -39.495777563472544,
+          22.084202458393587
+        ],
+        [
+          "goat-3",
+          "browse",
+          -36.99560813032368,
+          26.580879713436932
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.28619132297661,
+          26.59763463777848
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -30.115614038248943,
+          16.700084300472266
+        ],
+        [
+          "cow-1",
+          "graze",
+          -21.01887599074326,
+          17.891132887250656
+        ],
+        [
+          "cow-2",
+          "graze",
+          -18.711072704842287,
+          16.670543551338298
+        ],
+        [
+          "cow-3",
+          "graze",
+          -20.98954173137706,
+          16.639385710347113
+        ]
+      ]
+    },
+    {
+      "label": "meadow far",
+      "tick": 834,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.13,
+        "z": -4.990833333333322,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.601354919175467,
+        "z": 8.060889892536526,
+        "mode": "wander",
+        "elapsed": 3.383333333333326,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 4,
+      "status": "ready",
+      "pending": false,
+      "clock": 13,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 8,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 13.90000000000027,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.601354919175467,
+          8.060889892536526
+        ],
+        [
+          "hen-2",
+          "wander",
+          27.196087929747836,
+          5.445334189842854
+        ],
+        [
+          "hen-3",
+          "forage",
+          21.059776506283733,
+          5.559656062497686
+        ],
+        [
+          "hen-4",
+          "wander",
+          24.817165423844095,
+          5.6185703534818074
+        ],
+        [
+          "hen-5",
+          "wander",
+          24.116713105389568,
+          6.157174388246567
+        ],
+        [
+          "duck-1",
+          "idle",
+          33.68036239355238,
+          10.599890738935638
+        ],
+        [
+          "duck-2",
+          "dabble",
+          36.000414327495484,
+          5.215573588656849
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.13148573026441,
+          5.195212063436027
+        ],
+        [
+          "goat-1",
+          "browse",
+          -34.40884895684223,
+          22.579985495113238
+        ],
+        [
+          "goat-2",
+          "wander",
+          -39.53077440946122,
+          22.25740208532982
+        ],
+        [
+          "goat-3",
+          "browse",
+          -36.99560813032368,
+          26.580879713436932
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.429524148742654,
+          26.598016085507258
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -30.115614038248943,
+          16.700084300472266
+        ],
+        [
+          "cow-1",
+          "graze",
+          -21.01887599074326,
+          17.891132887250656
+        ],
+        [
+          "cow-2",
+          "graze",
+          -18.711072704842287,
+          16.670543551338298
+        ],
+        [
+          "cow-3",
+          "graze",
+          -20.98954173137706,
+          16.639385710347113
+        ]
+      ]
+    },
+    {
+      "label": "LOD w 0",
+      "tick": 940,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.1321459839012267,
+        "z": -0.5962500000000004,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.54819668183294,
+        "z": 7.256718746579283,
+        "mode": "wander",
+        "elapsed": 5.149999999999987,
+        "dip": 0.15953930639609348,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 4,
+      "status": "ready",
+      "pending": false,
+      "clock": 15,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 15.666666666667025,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.54819668183294,
+          7.256718746579283
+        ],
+        [
+          "hen-2",
+          "wander",
+          28.351950768608607,
+          5.50725065082479
+        ],
+        [
+          "hen-3",
+          "forage",
+          21.059776506283733,
+          5.559656062497686
+        ],
+        [
+          "hen-4",
+          "wander",
+          26.241627053714062,
+          5.596027180931677
+        ],
+        [
+          "hen-5",
+          "wander",
+          23.860357095591862,
+          6.733997541816619
+        ],
+        [
+          "duck-1",
+          "idle",
+          33.68036239355238,
+          10.599890738935638
+        ],
+        [
+          "duck-2",
+          "dabble",
+          36.000414327495484,
+          5.215573588656849
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.97203181126292,
+          4.48718011768794
+        ],
+        [
+          "goat-1",
+          "browse",
+          -34.40884895684223,
+          22.579985495113238
+        ],
+        [
+          "goat-2",
+          "browse",
+          -39.593768732240854,
+          22.569161413815035
+        ],
+        [
+          "goat-3",
+          "browse",
+          -36.99560813032368,
+          26.580879713436932
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -30.14618827757288,
+          26.599923324151163
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -30.020047617384165,
+          17.69253228944563
+        ],
+        [
+          "cow-1",
+          "chew",
+          -21.01887599074326,
+          17.891132887250656
+        ],
+        [
+          "cow-2",
+          "chew",
+          -18.711072704842287,
+          16.670543551338298
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.98954173137706,
+          16.639385710347113
+        ]
+      ]
+    },
+    {
+      "label": "LOD w 1",
+      "tick": 1046,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.1388229392093008,
+        "z": 4.085416666666657,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 25.456033824049456,
+        "z": 6.294511275390089,
+        "mode": "wander",
+        "elapsed": 6.916666666666647,
+        "dip": 0.6309089966766253,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 5,
+      "status": "ready",
+      "pending": false,
+      "clock": 17,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 7,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 17.433333333333625,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          25.456033824049456,
+          6.294511275390089
+        ],
+        [
+          "hen-2",
+          "forage",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "forage",
+          21.059776506283733,
+          5.559656062497686
+        ],
+        [
+          "hen-4",
+          "wander",
+          27.66608868358403,
+          5.573484008381546
+        ],
+        [
+          "hen-5",
+          "wander",
+          23.85047157330468,
+          7.942357106039601
+        ],
+        [
+          "duck-1",
+          "wander",
+          34.5557424407627,
+          10.60935782093383
+        ],
+        [
+          "duck-2",
+          "dabble",
+          36.000414327495484,
+          5.215573588656849
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.891791043269116,
+          5.225571232144284
+        ],
+        [
+          "goat-1",
+          "wander",
+          -35.02692114563261,
+          22.817308824303797
+        ],
+        [
+          "goat-2",
+          "browse",
+          -39.593768732240854,
+          22.569161413815035
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.18936822612539,
+          25.865070577183573
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -30.14618827757288,
+          26.599923324151163
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -29.859289443786103,
+          19.09633757865827
+        ],
+        [
+          "cow-1",
+          "chew",
+          -21.01887599074326,
+          17.891132887250656
+        ],
+        [
+          "cow-2",
+          "chew",
+          -18.711072704842287,
+          16.670543551338298
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.98954173137706,
+          16.639385710347113
+        ]
+      ]
+    },
+    {
+      "label": "LOD w 2",
+      "tick": 1152,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.1353612937404427,
+        "z": 8.767083333333318,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 26.26109695016598,
+        "z": 5.441232951882698,
+        "mode": "forage",
+        "elapsed": 0.18333333333333332,
+        "dip": 0.9548450054013033,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 7,
+      "status": "ready",
+      "pending": false,
+      "clock": 19,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 8,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 19.20000000000019,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "forage",
+          26.26109695016598,
+          5.441232951882698
+        ],
+        [
+          "hen-2",
+          "forage",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "rest",
+          21.059776506283733,
+          5.559656062497686
+        ],
+        [
+          "hen-4",
+          "wander",
+          28.508257889332974,
+          5.157586703640687
+        ],
+        [
+          "hen-5",
+          "wander",
+          24.83807051510316,
+          8.126900689709394
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.97321268715976,
+          10.600173563832334
+        ],
+        [
+          "duck-2",
+          "wander",
+          36.13825796572447,
+          5.437141953759994
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.891791043269116,
+          5.225571232144284
+        ],
+        [
+          "goat-1",
+          "wander",
+          -36.71745097177711,
+          23.324068019703386
+        ],
+        [
+          "goat-2",
+          "wander",
+          -39.593768732240854,
+          22.569161413815035
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.66862211220826,
+          23.724117836377633
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -30.14618827757288,
+          26.599923324151163
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -29.69853127018804,
+          20.500142867870913
+        ],
+        [
+          "cow-1",
+          "chew",
+          -21.01887599074326,
+          17.891132887250656
+        ],
+        [
+          "cow-2",
+          "chew",
+          -18.711072704842287,
+          16.670543551338298
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.98954173137706,
+          16.639385710347113
+        ]
+      ]
+    },
+    {
+      "label": "LOD w 3",
+      "tick": 1258,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.125738887600702,
+        "z": 13.448750000000057,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 26.26109695016598,
+        "z": 5.441232951882698,
+        "mode": "forage",
+        "elapsed": 1.949999999999998,
+        "dip": 0.916672035585952,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 7,
+      "status": "ready",
+      "pending": false,
+      "clock": 20,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 5,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 20.966666666666757,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "forage",
+          26.26109695016598,
+          5.441232951882698
+        ],
+        [
+          "hen-2",
+          "forage",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "rest",
+          21.059776506283733,
+          5.559656062497686
+        ],
+        [
+          "hen-4",
+          "wander",
+          28.56171376098588,
+          5.145526663933444
+        ],
+        [
+          "hen-5",
+          "wander",
+          26.033380797364256,
+          8.3042813231534
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.80083876484651,
+          9.481516885916943
+        ],
+        [
+          "duck-2",
+          "wander",
+          37.23811237617028,
+          6.107885972860339
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.891791043269116,
+          5.225571232144284
+        ],
+        [
+          "goat-1",
+          "wander",
+          -37.00808383081714,
+          24.035384039057025
+        ],
+        [
+          "goat-2",
+          "wander",
+          -39.25595393495455,
+          20.96379202634671
+        ],
+        [
+          "goat-3",
+          "wander",
+          -38.16526066414263,
+          21.585773473013123
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -30.14618827757288,
+          26.599923324151163
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -29.53777309658998,
+          21.903948157083555
+        ],
+        [
+          "cow-1",
+          "wander",
+          -21.0041907086699,
+          17.896590628071753
+        ],
+        [
+          "cow-2",
+          "chew",
+          -18.711072704842287,
+          16.670543551338298
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.98954173137706,
+          16.639385710347113
+        ]
+      ]
+    },
+    {
+      "label": "LOD s 0",
+      "tick": 1379,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.1211688523920684,
+        "z": 9.297083333333324,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 26.26109695016598,
+        "z": 5.441232951882698,
+        "mode": "wander",
+        "elapsed": 0.21666666666666665,
+        "dip": 0.9989417167375247,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 7,
+      "status": "ready",
+      "pending": false,
+      "clock": 22,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 5,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 22.98333333333331,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          26.26109695016598,
+          5.441232951882698
+        ],
+        [
+          "hen-2",
+          "forage",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "rest",
+          21.059776506283733,
+          5.559656062497686
+        ],
+        [
+          "hen-4",
+          "wander",
+          28.61428746492568,
+          5.151289964253492
+        ],
+        [
+          "hen-5",
+          "wander",
+          27.397838761077395,
+          8.506762989631936
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.530224157108,
+          7.8705885870535575
+        ],
+        [
+          "duck-2",
+          "idle",
+          38.56058195725216,
+          6.585756407930294
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.891791043269116,
+          5.225571232144284
+        ],
+        [
+          "goat-1",
+          "wander",
+          -37.0008372742145,
+          26.33437261828426
+        ],
+        [
+          "goat-2",
+          "wander",
+          -38.841123974365374,
+          18.866350864192892
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.8108191438128,
+          19.126588046789387
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.689778348706653,
+          26.61292888767386
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -29.35426612484125,
+          23.50640513816591
+        ],
+        [
+          "cow-1",
+          "wander",
+          -19.84579868225337,
+          17.473386401891116
+        ],
+        [
+          "cow-2",
+          "chew",
+          -18.711072704842287,
+          16.670543551338298
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.98954173137706,
+          16.639385710347113
+        ]
+      ]
+    },
+    {
+      "label": "LOD s 1",
+      "tick": 1485,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.1246725596011538,
+        "z": 4.615416666666653,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 25.516321224383226,
+        "z": 6.245695566395656,
+        "mode": "wander",
+        "elapsed": 1.9833333333333312,
+        "dip": 0.7361052850415256,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 9,
+      "status": "ready",
+      "pending": false,
+      "clock": 24,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 4,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 24.749999999999876,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          25.516321224383226,
+          6.245695566395656
+        ],
+        [
+          "hen-2",
+          "forage",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "wander",
+          21.557475644021284,
+          5.627085744410795
+        ],
+        [
+          "hen-4",
+          "wander",
+          28.61428746492568,
+          5.151289964253492
+        ],
+        [
+          "hen-5",
+          "wander",
+          28.593149043338492,
+          8.684143623075947
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.2931568147919,
+          6.4593621434211705
+        ],
+        [
+          "duck-2",
+          "idle",
+          38.56058195725216,
+          6.585756407930294
+        ],
+        [
+          "duck-3",
+          "wander",
+          36.83646991016836,
+          5.24491286651763
+        ],
+        [
+          "goat-1",
+          "browse",
+          -37.00005871854645,
+          26.581371391259086
+        ],
+        [
+          "goat-2",
+          "browse",
+          -38.655993248152065,
+          17.93030274223995
+        ],
+        [
+          "goat-3",
+          "wander",
+          -38.04338584001344,
+          17.11414619177064
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -28.170481530709402,
+          26.602395293739352
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -29.193507951243188,
+          24.91021042737855
+        ],
+        [
+          "cow-1",
+          "wander",
+          -19.492045560812908,
+          17.70493453128758
+        ],
+        [
+          "cow-2",
+          "chew",
+          -18.711072704842287,
+          16.670543551338298
+        ],
+        [
+          "cow-3",
+          "wander",
+          -20.973046713623923,
+          17.50714421875095
+        ]
+      ]
+    },
+    {
+      "label": "LOD s 2",
+      "tick": 1591,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.1342981259872653,
+        "z": -0.06625000000000239,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.605265354303242,
+        "z": 7.204855978418986,
+        "mode": "wander",
+        "elapsed": 3.7499999999999916,
+        "dip": 0.2506368910468096,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 10,
+      "status": "ready",
+      "pending": false,
+      "clock": 26,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 4,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 26.516666666666442,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.605265354303242,
+          7.204855978418986
+        ],
+        [
+          "hen-2",
+          "rest",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "wander",
+          22.812973841439263,
+          5.8313117865301285
+        ],
+        [
+          "hen-4",
+          "wander",
+          28.61428746492568,
+          5.151289964253492
+        ],
+        [
+          "hen-5",
+          "idle",
+          28.6269785796289,
+          8.689163829682856
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.09410970662091,
+          5.2744644690505815
+        ],
+        [
+          "duck-2",
+          "wander",
+          38.17846148871408,
+          6.738840870583231
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.0272838818829,
+          5.24991375521267
+        ],
+        [
+          "goat-1",
+          "wander",
+          -37.0617113824799,
+          26.40439109818371
+        ],
+        [
+          "goat-2",
+          "wander",
+          -38.655993248152065,
+          17.93030274223995
+        ],
+        [
+          "goat-3",
+          "browse",
+          -39.26701487574436,
+          16.708741749600215
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -27.855155776030728,
+          26.600209076130305
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -29.032749777645012,
+          26.314015716591193
+        ],
+        [
+          "cow-1",
+          "wander",
+          -19.74663856696921,
+          17.350152483037085
+        ],
+        [
+          "cow-2",
+          "wander",
+          -18.755654072022004,
+          16.633399576330458
+        ],
+        [
+          "cow-3",
+          "wander",
+          -20.982626442810215,
+          19.317245535850912
+        ]
+      ]
+    },
+    {
+      "label": "LOD s 3",
+      "tick": 1697,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.138984637208188,
+        "z": -4.747916666666657,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.67771330179367,
+        "z": 8.044085997217284,
+        "mode": "wander",
+        "elapsed": 5.516666666666652,
+        "dip": 0.0003017269643080031,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 12,
+      "status": "ready",
+      "pending": false,
+      "clock": 28,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 5,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 28.283333333333008,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.67771330179367,
+          8.044085997217284
+        ],
+        [
+          "hen-2",
+          "rest",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "wander",
+          23.92482053643594,
+          6.108125414529003
+        ],
+        [
+          "hen-4",
+          "wander",
+          28.61428746492568,
+          5.151289964253492
+        ],
+        [
+          "hen-5",
+          "wander",
+          28.00208115399253,
+          8.41533576959277
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.09410970662091,
+          5.2744644690505815
+        ],
+        [
+          "duck-2",
+          "wander",
+          36.92211245224989,
+          7.177811925978506
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.0272838818829,
+          5.24991375521267
+        ],
+        [
+          "goat-1",
+          "wander",
+          -37.43145504369498,
+          24.424622014428763
+        ],
+        [
+          "goat-2",
+          "wander",
+          -38.300709829420796,
+          19.693787625998134
+        ],
+        [
+          "goat-3",
+          "browse",
+          -39.26701487574436,
+          16.708741749600215
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -27.855155776030728,
+          26.600209076130305
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.727795437905968,
+          25.9390214599503
+        ],
+        [
+          "cow-1",
+          "wander",
+          -18.707337626505147,
+          17.00613096627027
+        ],
+        [
+          "cow-2",
+          "wander",
+          -19.958505481244526,
+          16.55772704123364
+        ],
+        [
+          "cow-3",
+          "wander",
+          -20.99220617199652,
+          21.127346852950875
+        ]
+      ]
+    },
+    {
+      "label": "LOD w 0",
+      "tick": 1818,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.135293470623473,
+        "z": -0.5962500000000022,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 22.210695365265067,
+        "z": 8.402136245511237,
+        "mode": "wander",
+        "elapsed": 7.533333333333312,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 12,
+      "status": "ready",
+      "pending": false,
+      "clock": 30,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 5,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 30.29999999999956,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          22.210695365265067,
+          8.402136245511237
+        ],
+        [
+          "hen-2",
+          "rest",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "idle",
+          24.5694474572111,
+          6.959641787250016
+        ],
+        [
+          "hen-4",
+          "wander",
+          28.61428746492568,
+          5.151289964253492
+        ],
+        [
+          "hen-5",
+          "wander",
+          26.728496904025057,
+          7.885498513225797
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.09410970662091,
+          5.2744644690505815
+        ],
+        [
+          "duck-2",
+          "wander",
+          36.006022138129424,
+          7.917271454256522
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.0272838818829,
+          5.24991375521267
+        ],
+        [
+          "goat-1",
+          "wander",
+          -38.089838852567496,
+          22.44823117063493
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.666221603390866,
+          21.536381655520458
+        ],
+        [
+          "goat-3",
+          "browse",
+          -39.26701487574436,
+          16.708741749600215
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -27.855155776030728,
+          26.600209076130305
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.627366338072022,
+          25.867923438072925
+        ],
+        [
+          "cow-1",
+          "graze",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "graze",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "graze",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "LOD w 1",
+      "tick": 1924,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.1256649543623904,
+        "z": 4.085416666666656,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 21.422627878700116,
+        "z": 8.59447728798319,
+        "mode": "idle",
+        "elapsed": 0.55,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 13,
+      "status": "ready",
+      "pending": false,
+      "clock": 32,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 5,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 32.06666666666613,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "idle",
+          21.422627878700116,
+          8.59447728798319
+        ],
+        [
+          "hen-2",
+          "forage",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "idle",
+          24.5694474572111,
+          6.959641787250016
+        ],
+        [
+          "hen-4",
+          "wander",
+          27.851183647047847,
+          5.30008419138259
+        ],
+        [
+          "hen-5",
+          "wander",
+          25.612794999094874,
+          7.421343561367199
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.09410970662091,
+          5.2744644690505815
+        ],
+        [
+          "duck-2",
+          "wander",
+          36.00303472372739,
+          9.24809810121525
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.5162127685942,
+          4.665673518789525
+        ],
+        [
+          "goat-1",
+          "wander",
+          -38.49329372095712,
+          20.581629202614597
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.26461857789604,
+          23.26908614382385
+        ],
+        [
+          "goat-3",
+          "wander",
+          -38.68223081160311,
+          17.45554942587598
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -28.811154537733824,
+          26.707683515583227
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -27.980218270872715,
+          26.01271810620735
+        ],
+        [
+          "cow-1",
+          "graze",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "graze",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "graze",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "LOD w 2",
+      "tick": 2030,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.1210179183117996,
+        "z": 8.767083333333316,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 21.422627878700116,
+        "z": 8.59447728798319,
+        "mode": "idle",
+        "elapsed": 2.3166666666666633,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 14,
+      "status": "ready",
+      "pending": false,
+      "clock": 33,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 4,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 33.833333333332696,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "idle",
+          21.422627878700116,
+          8.59447728798319
+        ],
+        [
+          "hen-2",
+          "forage",
+          29.11525641691289,
+          5.5481388797751245
+        ],
+        [
+          "hen-3",
+          "wander",
+          24.75486969880283,
+          6.810062112188523
+        ],
+        [
+          "hen-4",
+          "wander",
+          26.447852496052562,
+          5.545564965061038
+        ],
+        [
+          "hen-5",
+          "wander",
+          24.513409541542934,
+          7.574325894776033
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.31969293511766,
+          5.25196243455798
+        ],
+        [
+          "duck-2",
+          "wander",
+          36.00007549248009,
+          10.566369779806449
+        ],
+        [
+          "duck-3",
+          "wander",
+          34.039409909124856,
+          4.164376426594686
+        ],
+        [
+          "goat-1",
+          "wander",
+          -38.67857193489876,
+          18.60065082049443
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.116287147211736,
+          25.136223446506982
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.27779108111999,
+          19.142770665382194
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.12474648428063,
+          25.481735130746245
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -27.83046019773523,
+          26.573951675389377
+        ],
+        [
+          "cow-1",
+          "graze",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "graze",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "graze",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "LOD w 3",
+      "tick": 2136,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.126692356570642,
+        "z": 13.448750000000055,
+        "yaw": 3.141592653589793,
+        "pitch": -0.075,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 21.830046774086632,
+        "z": 8.48262239106792,
+        "mode": "wander",
+        "elapsed": 1.0833333333333344,
+        "dip": 0.9737662481996592,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 14,
+      "status": "ready",
+      "pending": false,
+      "clock": 35,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 5,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 35.59999999999926,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          21.830046774086632,
+          8.48262239106792
+        ],
+        [
+          "hen-2",
+          "wander",
+          28.898995200106498,
+          5.560070885690793
+        ],
+        [
+          "hen-3",
+          "wander",
+          25.72062204105241,
+          6.201322366993712
+        ],
+        [
+          "hen-4",
+          "wander",
+          25.04505562134119,
+          5.770918287372404
+        ],
+        [
+          "hen-5",
+          "idle",
+          24.57855656751287,
+          7.024927369136964
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.96769023910015,
+          5.250093201724079
+        ],
+        [
+          "duck-2",
+          "wander",
+          34.83465064795742,
+          10.590116108705523
+        ],
+        [
+          "duck-3",
+          "forage",
+          33.73263050045427,
+          4.0609960255714945
+        ],
+        [
+          "goat-1",
+          "browse",
+          -38.65070216928787,
+          17.917218836925564
+        ],
+        [
+          "goat-2",
+          "browse",
+          -37.001540191399414,
+          26.580612680658085
+        ],
+        [
+          "goat-3",
+          "wander",
+          -35.87335135063705,
+          20.829991904888765
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.30092957769036,
+          23.972651536184983
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -27.83046019773523,
+          26.573951675389377
+        ],
+        [
+          "cow-1",
+          "graze",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "graze",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "graze",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "move z 14.45",
+      "tick": 2195,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.13,
+        "z": 14.44250000000006,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 22.546208923045157,
+        "z": 8.311511553307588,
+        "mode": "wander",
+        "elapsed": 2.066666666666664,
+        "dip": 0.16228912955596927,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 16,
+      "status": "ready",
+      "pending": false,
+      "clock": 36,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 4,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 36.58333333333254,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          22.546208923045157,
+          8.311511553307588
+        ],
+        [
+          "hen-2",
+          "wander",
+          28.25475904140616,
+          5.552554887880914
+        ],
+        [
+          "hen-3",
+          "wander",
+          26.13545286599384,
+          5.627580799144232
+        ],
+        [
+          "hen-4",
+          "wander",
+          24.26627489827431,
+          5.920203742053834
+        ],
+        [
+          "hen-5",
+          "wander",
+          24.545312928207593,
+          6.929402859785204
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.96769023910015,
+          5.250093201724079
+        ],
+        [
+          "duck-2",
+          "wander",
+          34.09393142846043,
+          10.596296148582985
+        ],
+        [
+          "duck-3",
+          "forage",
+          33.73263050045427,
+          4.0609960255714945
+        ],
+        [
+          "goat-1",
+          "browse",
+          -38.65070216928787,
+          17.917218836925564
+        ],
+        [
+          "goat-2",
+          "browse",
+          -37.001540191399414,
+          26.580612680658085
+        ],
+        [
+          "goat-3",
+          "wander",
+          -35.09163489687771,
+          21.769105613670735
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.398993752323967,
+          23.13268991279711
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -27.83046019773523,
+          26.573951675389377
+        ],
+        [
+          "cow-1",
+          "graze",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "graze",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "graze",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "meadow",
+      "tick": 2219,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.13,
+        "z": 14.44250000000006,
+        "yaw": -3.1400784864580014,
+        "pitch": -0.07513400852601716,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 22.837529119231675,
+        "z": 8.241907144727113,
+        "mode": "wander",
+        "elapsed": 2.466666666666663,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 16,
+      "status": "ready",
+      "pending": false,
+      "clock": 36,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 36.98333333333252,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          22.837529119231675,
+          8.241907144727113
+        ],
+        [
+          "hen-2",
+          "wander",
+          27.992696875155175,
+          5.549497532839608
+        ],
+        [
+          "hen-3",
+          "wander",
+          26.28310451554927,
+          5.42336769872323
+        ],
+        [
+          "hen-4",
+          "wander",
+          23.94948273973863,
+          5.9809300287039076
+        ],
+        [
+          "hen-5",
+          "wander",
+          24.358176949198025,
+          6.748801856516825
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.96769023910015,
+          5.250093201724079
+        ],
+        [
+          "duck-2",
+          "wander",
+          33.792621915444705,
+          10.59881006310941
+        ],
+        [
+          "duck-3",
+          "wander",
+          33.73263050045427,
+          4.0609960255714945
+        ],
+        [
+          "goat-1",
+          "browse",
+          -38.65070216928787,
+          17.917218836925564
+        ],
+        [
+          "goat-2",
+          "browse",
+          -37.001540191399414,
+          26.580612680658085
+        ],
+        [
+          "goat-3",
+          "wander",
+          -34.773648542806114,
+          22.151117969785435
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.438884264039338,
+          22.791010608368147
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -27.83046019773523,
+          26.573951675389377
+        ],
+        [
+          "cow-1",
+          "graze",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "chew",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "graze",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "move z 19.53",
+      "tick": 2361,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.99830740339285,
+        "z": 7.477192727051969,
+        "mode": "wander",
+        "elapsed": 4.8333333333333215,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 18,
+      "status": "ready",
+      "pending": false,
+      "clock": 39,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 7,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 39.34999999999905,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.99830740339285,
+          7.477192727051969
+        ],
+        [
+          "hen-2",
+          "wander",
+          26.615571000705586,
+          5.9822679277278485
+        ],
+        [
+          "hen-3",
+          "wander",
+          26.28310451554927,
+          5.42336769872323
+        ],
+        [
+          "hen-4",
+          "wander",
+          24.938414445510062,
+          7.028973187858599
+        ],
+        [
+          "hen-5",
+          "wander",
+          23.735763821560287,
+          5.6552541493567725
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.96769023910015,
+          5.250093201724079
+        ],
+        [
+          "duck-2",
+          "forage",
+          33.717294537190774,
+          10.599438541741016
+        ],
+        [
+          "duck-3",
+          "wander",
+          34.94776572882367,
+          5.437030500982562
+        ],
+        [
+          "goat-1",
+          "wander",
+          -37.47806358576762,
+          17.53968781471945
+        ],
+        [
+          "goat-2",
+          "browse",
+          -37.001540191399414,
+          26.580612680658085
+        ],
+        [
+          "goat-3",
+          "browse",
+          -34.442412757314884,
+          22.549047507404886
+        ],
+        [
+          "sheep-1",
+          "look",
+          -29.63168840399694,
+          21.139560636961484
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -27.960761241180204,
+          26.59281332631582
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "chew",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "sheep 0",
+      "tick": 2387,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": 2.778775849153023,
+        "pitch": -0.5743990849128664,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "sheep-1",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.09108799136004,
+        "z": 7.166260205600041,
+        "mode": "wander",
+        "elapsed": 5.266666666666653,
+        "dip": 0.9145921025082132,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 18,
+      "status": "ready",
+      "pending": false,
+      "clock": 39,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 5,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 39.78333333333236,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "E\nVuốt ve · Mây",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.09108799136004,
+          7.166260205600041
+        ],
+        [
+          "hen-2",
+          "wander",
+          26.346743891232443,
+          6.071258454524654
+        ],
+        [
+          "hen-3",
+          "wander",
+          26.164691622452814,
+          5.4133039725347505
+        ],
+        [
+          "hen-4",
+          "wander",
+          25.157306336725377,
+          7.3013601434203075
+        ],
+        [
+          "hen-5",
+          "idle",
+          23.747214456525356,
+          5.530378038915673
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.96769023910015,
+          5.250093201724079
+        ],
+        [
+          "duck-2",
+          "wander",
+          33.717294537190774,
+          10.599438541741016
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.20445364620154,
+          5.720731789615845
+        ],
+        [
+          "goat-1",
+          "wander",
+          -37.00519209456359,
+          17.396759326283657
+        ],
+        [
+          "goat-2",
+          "browse",
+          -37.001540191399414,
+          26.580612680658085
+        ],
+        [
+          "goat-3",
+          "browse",
+          -34.442412757314884,
+          22.549047507404886
+        ],
+        [
+          "sheep-1",
+          "look",
+          -29.63168840399694,
+          21.139560636961484
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.307332954451756,
+          26.595209982320334
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "chew",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "sheep 1",
+      "tick": 2403,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": 2.778775849153023,
+        "pitch": -0.5743990849128664,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "sheep-1",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.14818373780139,
+        "z": 6.974917115475778,
+        "mode": "wander",
+        "elapsed": 5.533333333333319,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 18,
+      "status": "ready",
+      "pending": false,
+      "clock": 40,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 5,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 40.04999999999901,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "E\nVuốt ve · Mây",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.14818373780139,
+          6.974917115475778
+        ],
+        [
+          "hen-2",
+          "wander",
+          26.177416331176737,
+          6.11430237887908
+        ],
+        [
+          "hen-3",
+          "wander",
+          25.972758837441155,
+          5.418383936871324
+        ],
+        [
+          "hen-4",
+          "wander",
+          25.292009039011724,
+          7.468982885304424
+        ],
+        [
+          "hen-5",
+          "idle",
+          23.747214456525356,
+          5.530378038915673
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.96769023910015,
+          5.250093201724079
+        ],
+        [
+          "duck-2",
+          "wander",
+          33.717294537190774,
+          10.599438541741016
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.362415441511004,
+          5.895317198005548
+        ],
+        [
+          "goat-1",
+          "wander",
+          -36.71419425382265,
+          17.308803333400093
+        ],
+        [
+          "goat-2",
+          "browse",
+          -37.001540191399414,
+          26.580612680658085
+        ],
+        [
+          "goat-3",
+          "browse",
+          -34.442412757314884,
+          22.549047507404886
+        ],
+        [
+          "sheep-1",
+          "look",
+          -29.63168840399694,
+          21.139560636961484
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.520607854926556,
+          26.59668484755388
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "chew",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "sheep 2",
+      "tick": 2419,
+      "eye": {
+        "x": -29.01749999999978,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": 2.778775849153023,
+        "pitch": -0.5743990849128664,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "sheep-1",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.205279484242737,
+        "z": 6.783574025351514,
+        "mode": "wander",
+        "elapsed": 5.799999999999985,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 18,
+      "status": "ready",
+      "pending": false,
+      "clock": 40,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 40.31666666666566,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "E\nVuốt ve · Mây",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.205279484242737,
+          6.783574025351514
+        ],
+        [
+          "hen-2",
+          "wander",
+          26.00599856896126,
+          6.1448747081289765
+        ],
+        [
+          "hen-3",
+          "wander",
+          25.780826052429497,
+          5.423463901207898
+        ],
+        [
+          "hen-4",
+          "wander",
+          25.42671174129807,
+          7.6366056271885405
+        ],
+        [
+          "hen-5",
+          "idle",
+          23.747214456525356,
+          5.530378038915673
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.96769023910015,
+          5.250093201724079
+        ],
+        [
+          "duck-2",
+          "wander",
+          33.87727532063179,
+          10.618126528758062
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.520377236820465,
+          6.069902606395251
+        ],
+        [
+          "goat-1",
+          "wander",
+          -36.423196413081705,
+          17.220847340516528
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.001540191399414,
+          26.580612680658085
+        ],
+        [
+          "goat-3",
+          "browse",
+          -34.442412757314884,
+          22.549047507404886
+        ],
+        [
+          "sheep-1",
+          "look",
+          -29.63168840399694,
+          21.139560636961484
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.733882755401357,
+          26.598159712787428
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "chew",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "move x -37",
+      "tick": 2627,
+      "eye": {
+        "x": -37.01166666666664,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": 0,
+        "pitch": -0.10499999999999998,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.421865539678006,
+        "z": 6.00411944490047,
+        "mode": "wander",
+        "elapsed": 9.266666666666707,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 19,
+      "status": "ready",
+      "pending": false,
+      "clock": 43,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 43.78333333333213,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.421865539678006,
+          6.00411944490047
+        ],
+        [
+          "hen-2",
+          "wander",
+          24.997698887156496,
+          5.481438899133877
+        ],
+        [
+          "hen-3",
+          "wander",
+          24.318677299134844,
+          5.052266607356032
+        ],
+        [
+          "hen-4",
+          "wander",
+          26.337159471524114,
+          8.392060653579808
+        ],
+        [
+          "hen-5",
+          "wander",
+          23.77383850769309,
+          5.857872358094137
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.11943134794932,
+          5.249468523945089
+        ],
+        [
+          "duck-2",
+          "wander",
+          36.4886938754533,
+          10.6075432809781
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.98439001054211,
+          6.582747243539967
+        ],
+        [
+          "goat-1",
+          "look",
+          -34.731771463774976,
+          16.709603131880897
+        ],
+        [
+          "goat-2",
+          "wander",
+          -36.99983643676757,
+          23.52666102141893
+        ],
+        [
+          "goat-3",
+          "look",
+          -34.442412757314884,
+          22.549047507404886
+        ],
+        [
+          "sheep-1",
+          "look",
+          -29.63168840399694,
+          21.139560636961484
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.997333007166237,
+          24.29617002036073
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "chew",
+          -20.985659468789546,
+          17.88151799465912
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "goat 0",
+      "tick": 2653,
+      "eye": {
+        "x": -37.01166666666664,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": -0.6812646864974027,
+        "pitch": -0.30003794259964045,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.436120732749323,
+        "z": 5.943369552139251,
+        "mode": "wander",
+        "elapsed": 9.700000000000061,
+        "dip": 0.21048670752323195,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 20,
+      "status": "ready",
+      "pending": false,
+      "clock": 44,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 44.21666666666544,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.436120732749323,
+          5.943369552139251
+        ],
+        [
+          "hen-2",
+          "wander",
+          24.905993559116393,
+          5.28151876370025
+        ],
+        [
+          "hen-3",
+          "wander",
+          24.00991543272873,
+          5.095580715078739
+        ],
+        [
+          "hen-4",
+          "wander",
+          26.683669155530996,
+          8.437219844111446
+        ],
+        [
+          "hen-5",
+          "wander",
+          23.784370098512763,
+          6.154085196429704
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.11943134794932,
+          5.249468523945089
+        ],
+        [
+          "duck-2",
+          "wander",
+          36.81512119480599,
+          10.606220375005604
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.818042122942344,
+          6.307819066015169
+        ],
+        [
+          "goat-1",
+          "look",
+          -34.731771463774976,
+          16.709603131880897
+        ],
+        [
+          "goat-2",
+          "look",
+          -37.090641598153475,
+          23.4738986199327
+        ],
+        [
+          "goat-3",
+          "look",
+          -34.442412757314884,
+          22.549047507404886
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.62904382063797,
+          21.09674170607225
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.998493966718584,
+          23.949591964833626
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "wander",
+          -21.092426007681876,
+          18.072175080393496
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "goat 1",
+      "tick": 2669,
+      "eye": {
+        "x": -37.01166666666664,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": -0.6812646864974027,
+        "pitch": -0.30003794259964045,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.409940524125872,
+        "z": 5.8872039930311635,
+        "mode": "wander",
+        "elapsed": 9.966666666666741,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 20,
+      "status": "ready",
+      "pending": false,
+      "clock": 44,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 7,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 44.48333333333209,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.409940524125872,
+          5.8872039930311635
+        ],
+        [
+          "hen-2",
+          "wander",
+          24.7940577793423,
+          5.222841396414456
+        ],
+        [
+          "hen-3",
+          "wander",
+          23.820066868535644,
+          5.124242931912434
+        ],
+        [
+          "hen-4",
+          "wander",
+          26.896905884150616,
+          8.46501011520784
+        ],
+        [
+          "hen-5",
+          "wander",
+          23.790851077478717,
+          6.336370020020822
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.11943134794932,
+          5.249468523945089
+        ],
+        [
+          "duck-2",
+          "wander",
+          37.015999545176875,
+          10.60540627902253
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.684560051439504,
+          6.1138744084777255
+        ],
+        [
+          "goat-1",
+          "look",
+          -34.731771463774976,
+          16.709603131880897
+        ],
+        [
+          "goat-2",
+          "look",
+          -37.090641598153475,
+          23.4738986199327
+        ],
+        [
+          "goat-3",
+          "look",
+          -34.442412757314884,
+          22.549047507404886
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.53849852851581,
+          20.886405980931947
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.999208403366183,
+          23.73631316143233
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "wander",
+          -21.20536762959647,
+          18.27610919828283
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "goat 2",
+      "tick": 2685,
+      "eye": {
+        "x": -37.01166666666664,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": -0.6812646864974027,
+        "pitch": -0.30003794259964045,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.285120851494103,
+        "z": 5.80755772896501,
+        "mode": "wander",
+        "elapsed": 10.233333333333421,
+        "dip": 0.10405116609170784,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 20,
+      "status": "ready",
+      "pending": false,
+      "clock": 44,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 8,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 44.74999999999874,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.285120851494103,
+          5.80755772896501
+        ],
+        [
+          "hen-2",
+          "wander",
+          24.622320430331424,
+          5.1909522526801055
+        ],
+        [
+          "hen-3",
+          "wander",
+          23.63021830434256,
+          5.152905148746129
+        ],
+        [
+          "hen-4",
+          "wander",
+          27.110142612770236,
+          8.492800386304232
+        ],
+        [
+          "hen-5",
+          "wander",
+          23.79733205644467,
+          6.51865484361194
+        ],
+        [
+          "duck-1",
+          "dabble",
+          35.11943134794932,
+          5.249468523945089
+        ],
+        [
+          "duck-2",
+          "wander",
+          37.21687789554776,
+          10.604592183039456
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.5036262926934,
+          6.042335089909027
+        ],
+        [
+          "goat-1",
+          "look",
+          -34.731771463774976,
+          16.709603131880897
+        ],
+        [
+          "goat-2",
+          "look",
+          -37.090641598153475,
+          23.4738986199327
+        ],
+        [
+          "goat-3",
+          "look",
+          -34.442412757314884,
+          22.549047507404886
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.44325009845752,
+          20.677787874456946
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.99992284001378,
+          23.523034358031037
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.700307618012374,
+          16.72441847315229
+        ],
+        [
+          "cow-2",
+          "wander",
+          -21.318309251511053,
+          18.48004331617216
+        ],
+        [
+          "cow-3",
+          "chew",
+          -20.999888030306433,
+          22.57884319213481
+        ]
+      ]
+    },
+    {
+      "label": "move x -21",
+      "tick": 3075,
+      "eye": {
+        "x": -20.979166666666647,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": 0,
+        "pitch": -0.10500000000000001,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "cow-1",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.83464665955156,
+        "z": 6.083670698072204,
+        "mode": "wander",
+        "elapsed": 16.733333333333665,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 21,
+      "status": "ready",
+      "pending": false,
+      "clock": 51,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 9,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 51.24999999999837,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "E\nVuốt ve · Mật",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.83464665955156,
+          6.083670698072204
+        ],
+        [
+          "hen-2",
+          "forage",
+          23.76981816169059,
+          5.4331524850121395
+        ],
+        [
+          "hen-3",
+          "forage",
+          21.031666081949712,
+          5.545219241657299
+        ],
+        [
+          "hen-4",
+          "forage",
+          28.669436190801207,
+          8.69601674369668
+        ],
+        [
+          "hen-5",
+          "wander",
+          26.562674160559283,
+          8.381939477243748
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.11943134794932,
+          5.249468523945089
+        ],
+        [
+          "duck-2",
+          "forage",
+          38.32170882258763,
+          10.600114655132549
+        ],
+        [
+          "duck-3",
+          "wander",
+          34.61502271282612,
+          4.764658322110175
+        ],
+        [
+          "goat-1",
+          "wander",
+          -39.26832409761293,
+          16.70025636896347
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.29029132387597,
+          24.921270234213903
+        ],
+        [
+          "goat-3",
+          "wander",
+          -36.97470398882509,
+          23.484693893388176
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -28.187161427063998,
+          17.926636595317873
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -30.24677805230137,
+          22.636795851185052
+        ],
+        [
+          "cow-1",
+          "wander",
+          -20.420674126427283,
+          16.701346083305356
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.58420054117238,
+          22.57147155632689
+        ],
+        [
+          "cow-3",
+          "graze",
+          -18.42438940012592,
+          22.5999924942492
+        ]
+      ]
+    },
+    {
+      "label": "cow 0",
+      "tick": 3101,
+      "eye": {
+        "x": -20.979166666666647,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": -0.1954953096970111,
+        "pitch": -0.27783227459021076,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "cow-1",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.858551455716,
+        "z": 6.07656567547425,
+        "mode": "wander",
+        "elapsed": 17.166666666666973,
+        "dip": 0.9600739550233733,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 22,
+      "status": "ready",
+      "pending": false,
+      "clock": 51,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 9,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 51.68333333333168,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "E\nVuốt ve · Mật",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.858551455716,
+          6.07656567547425
+        ],
+        [
+          "hen-2",
+          "forage",
+          23.76981816169059,
+          5.4331524850121395
+        ],
+        [
+          "hen-3",
+          "rest",
+          21.031666081949712,
+          5.545219241657299
+        ],
+        [
+          "hen-4",
+          "forage",
+          28.669436190801207,
+          8.69601674369668
+        ],
+        [
+          "hen-5",
+          "wander",
+          26.855845775440777,
+          8.42556703995122
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.39963700199193,
+          5.2669233331794025
+        ],
+        [
+          "duck-2",
+          "forage",
+          38.32170882258763,
+          10.600114655132549
+        ],
+        [
+          "duck-3",
+          "wander",
+          34.71017410096959,
+          4.69559390313455
+        ],
+        [
+          "goat-1",
+          "browse",
+          -39.26832409761293,
+          16.70025636896347
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.21200874570928,
+          25.373971652762176
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.002880697801295,
+          24.018518484678214
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -28.187161427063998,
+          17.926636595317873
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -30.24677805230137,
+          22.636795851185052
+        ],
+        [
+          "cow-1",
+          "wander",
+          -20.828006360207514,
+          16.700399633052335
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.58420054117238,
+          22.57147155632689
+        ],
+        [
+          "cow-3",
+          "graze",
+          -18.42438940012592,
+          22.5999924942492
+        ]
+      ]
+    },
+    {
+      "label": "cow 1",
+      "tick": 3117,
+      "eye": {
+        "x": -20.979166666666647,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": -0.1954953096970111,
+        "pitch": -0.27783227459021076,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "cow-1",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.858551455716,
+        "z": 6.07656567547425,
+        "mode": "wander",
+        "elapsed": 17.433333333333625,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 22,
+      "status": "ready",
+      "pending": false,
+      "clock": 51,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 8,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 51.94999999999833,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "E\nVuốt ve · Mật",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.858551455716,
+          6.07656567547425
+        ],
+        [
+          "hen-2",
+          "forage",
+          23.76981816169059,
+          5.4331524850121395
+        ],
+        [
+          "hen-3",
+          "rest",
+          21.031666081949712,
+          5.545219241657299
+        ],
+        [
+          "hen-4",
+          "rest",
+          28.669436190801207,
+          8.69601674369668
+        ],
+        [
+          "hen-5",
+          "wander",
+          27.036259076906312,
+          8.452414770848128
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.6156234441053,
+          5.264503245738876
+        ],
+        [
+          "duck-2",
+          "forage",
+          38.32170882258763,
+          10.600114655132549
+        ],
+        [
+          "duck-3",
+          "wander",
+          34.75239056247833,
+          4.850525447850403
+        ],
+        [
+          "goat-1",
+          "browse",
+          -39.26832409761293,
+          16.70025636896347
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.16383485145285,
+          25.652557141099575
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.00251093050938,
+          24.349878278364987
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -28.187161427063998,
+          17.926636595317873
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -30.24677805230137,
+          22.636795851185052
+        ],
+        [
+          "cow-1",
+          "wander",
+          -20.96900597959298,
+          16.700072015657057
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.58420054117238,
+          22.57147155632689
+        ],
+        [
+          "cow-3",
+          "graze",
+          -18.42438940012592,
+          22.5999924942492
+        ]
+      ]
+    },
+    {
+      "label": "cow 2",
+      "tick": 3133,
+      "eye": {
+        "x": -20.979166666666647,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": -0.1954953096970111,
+        "pitch": -0.27783227459021076,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "cow-1",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.847029355907534,
+        "z": 6.071770718122642,
+        "mode": "wander",
+        "elapsed": 17.700000000000276,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 22,
+      "status": "ready",
+      "pending": false,
+      "clock": 52,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 8,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 52.216666666664985,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "E\nVuốt ve · Mật",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.847029355907534,
+          6.071770718122642
+        ],
+        [
+          "hen-2",
+          "forage",
+          23.76981816169059,
+          5.4331524850121395
+        ],
+        [
+          "hen-3",
+          "rest",
+          21.031666081949712,
+          5.545219241657299
+        ],
+        [
+          "hen-4",
+          "rest",
+          28.669436190801207,
+          8.69601674369668
+        ],
+        [
+          "hen-5",
+          "wander",
+          27.216672378371847,
+          8.479262501745033
+        ],
+        [
+          "duck-1",
+          "wander",
+          35.83160988621868,
+          5.262083158298349
+        ],
+        [
+          "duck-2",
+          "forage",
+          38.32170882258763,
+          10.600114655132549
+        ],
+        [
+          "duck-3",
+          "wander",
+          34.880566979101864,
+          5.041137418740007
+        ],
+        [
+          "goat-1",
+          "browse",
+          -39.26832409761293,
+          16.70025636896347
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.115660957196425,
+          25.931142629436955
+        ],
+        [
+          "goat-3",
+          "wander",
+          -36.91321254498829,
+          24.6625658197637
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -28.187161427063998,
+          17.926636595317873
+        ],
+        [
+          "sheep-2",
+          "graze",
+          -30.24677805230137,
+          22.636795851185052
+        ],
+        [
+          "cow-1",
+          "graze",
+          -20.96900597959298,
+          16.700072015657057
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.58420054117238,
+          22.57147155632689
+        ],
+        [
+          "cow-3",
+          "graze",
+          -18.42438940012592,
+          22.5999924942492
+        ]
+      ]
+    },
+    {
+      "label": "move x -29",
+      "tick": 3342,
+      "eye": {
+        "x": -29.017499999999792,
+        "y": 2.13,
+        "z": 19.521666666666665,
+        "yaw": 5.551115123125783e-17,
+        "pitch": -0.10499999999999998,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.87812176457548,
+        "z": 4.817289440057809,
+        "mode": "home",
+        "elapsed": 0.6833333333333338,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 23,
+      "status": "ready",
+      "pending": false,
+      "clock": 55,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 55.69999999999812,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "home",
+          24.87812176457548,
+          4.817289440057809
+        ],
+        [
+          "hen-2",
+          "wander",
+          24.565017077277222,
+          6.600028374589757
+        ],
+        [
+          "hen-3",
+          "rest",
+          21.031666081949712,
+          5.545219241657299
+        ],
+        [
+          "hen-4",
+          "rest",
+          28.669436190801207,
+          8.69601674369668
+        ],
+        [
+          "hen-5",
+          "wander",
+          29.256531714019616,
+          8.329863134605691
+        ],
+        [
+          "duck-1",
+          "dabble",
+          36.88454379152139,
+          5.250285232025769
+        ],
+        [
+          "duck-2",
+          "wander",
+          36.942632008447504,
+          10.59435355236783
+        ],
+        [
+          "duck-3",
+          "dabble",
+          35.0681135915303,
+          5.228173204264113
+        ],
+        [
+          "goat-1",
+          "wander",
+          -38.550542096232356,
+          18.61807705930772
+        ],
+        [
+          "goat-2",
+          "browse",
+          -39.315856496076464,
+          26.599945620774964
+        ],
+        [
+          "goat-3",
+          "wander",
+          -35.98384340576128,
+          26.61754991420778
+        ],
+        [
+          "sheep-1",
+          "look",
+          -28.187161427063998,
+          17.926636595317873
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -29.956695726484316,
+          22.61607179383246
+        ],
+        [
+          "cow-1",
+          "graze",
+          -20.96900597959298,
+          16.700072015657057
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.58420054117238,
+          22.57147155632689
+        ],
+        [
+          "cow-3",
+          "graze",
+          -18.42438940012592,
+          22.5999924942492
+        ]
+      ]
+    },
+    {
+      "label": "move z -5",
+      "tick": 3924,
+      "eye": {
+        "x": -29.017499999999792,
+        "y": 2.13,
+        "z": -4.99083333333334,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 26.28615647821104,
+        "z": 7.779826629975631,
+        "mode": "home",
+        "elapsed": 10.383333333333429,
+        "dip": 0.9825846396513769,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 26,
+      "status": "ready",
+      "pending": false,
+      "clock": 65,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 8,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 65.39999999999758,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "home",
+          26.28615647821104,
+          7.779826629975631
+        ],
+        [
+          "hen-2",
+          "rest",
+          25.984471304581433,
+          8.331062648250494
+        ],
+        [
+          "hen-3",
+          "forage",
+          23.71685979061308,
+          5.500743076579062
+        ],
+        [
+          "hen-4",
+          "wander",
+          26.199837661794785,
+          8.932029497247191
+        ],
+        [
+          "hen-5",
+          "home",
+          26.90601896172856,
+          8.468276325504291
+        ],
+        [
+          "duck-1",
+          "wander",
+          36.004961121542536,
+          10.577601838063673
+        ],
+        [
+          "duck-2",
+          "wander",
+          37.82774086894298,
+          6.376400712521344
+        ],
+        [
+          "duck-3",
+          "forage",
+          38.5725434803979,
+          6.586289521406004
+        ],
+        [
+          "goat-1",
+          "wander",
+          -36.98918416378644,
+          19.928111224549124
+        ],
+        [
+          "goat-2",
+          "wander",
+          -36.73096623059674,
+          25.20293286302218
+        ],
+        [
+          "goat-3",
+          "wander",
+          -39.06133265389025,
+          26.74239631097474
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -29.803434971813285,
+          17.900084655695718
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -27.770631164818784,
+          22.600503022851417
+        ],
+        [
+          "cow-1",
+          "chew",
+          -20.96900597959298,
+          16.700072015657057
+        ],
+        [
+          "cow-2",
+          "chew",
+          -23.58420054117238,
+          22.57147155632689
+        ],
+        [
+          "cow-3",
+          "chew",
+          -18.42438940012592,
+          22.5999924942492
+        ]
+      ]
+    },
+    {
+      "label": "move x 36",
+      "tick": 5423,
+      "eye": {
+        "x": 35.99583333333323,
+        "y": 2.13,
+        "z": -4.99083333333334,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.371902509664924,
+        "z": 10.926914662557067,
+        "mode": "sleep",
+        "elapsed": 9.616666666666724,
+        "dip": 0.7888054992690513,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 27,
+      "status": "ready",
+      "pending": false,
+      "clock": 90,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 7,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 90.38333333332949,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "sleep",
+          23.371902509664924,
+          10.926914662557067
+        ],
+        [
+          "hen-2",
+          "wander",
+          25.01306984741972,
+          5.693265642452758
+        ],
+        [
+          "hen-3",
+          "wander",
+          28.08587562906689,
+          8.43991445950053
+        ],
+        [
+          "hen-4",
+          "forage",
+          23.750757228442065,
+          5.530367349161691
+        ],
+        [
+          "hen-5",
+          "sleep",
+          25.611082574607416,
+          11.308972038525958
+        ],
+        [
+          "duck-1",
+          "wander",
+          36.40478292547639,
+          5.845218963178848
+        ],
+        [
+          "duck-2",
+          "dabble",
+          36.934724084908154,
+          5.269605963402747
+        ],
+        [
+          "duck-3",
+          "dabble",
+          35.113296039459996,
+          5.250007104332792
+        ],
+        [
+          "goat-1",
+          "sleep",
+          -39.144469277205346,
+          32.57658055535009
+        ],
+        [
+          "goat-2",
+          "browse",
+          -34.40119214704862,
+          22.57748859644041
+        ],
+        [
+          "goat-3",
+          "wander",
+          -36.99096891282172,
+          18.293309066782786
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -30.113824485003935,
+          26.59980597131527
+        ],
+        [
+          "sheep-2",
+          "home",
+          -28.632866401774685,
+          27.570826310178184
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.684085249254238,
+          26.59978555647858
+        ],
+        [
+          "cow-2",
+          "wander",
+          -22.796319056804172,
+          17.629407588800763
+        ],
+        [
+          "cow-3",
+          "wander",
+          -19.28127765788377,
+          19.13934808476183
+        ]
+      ]
+    },
+    {
+      "label": "move z 5.98",
+      "tick": 5698,
+      "eye": {
+        "x": 35.99583333333323,
+        "y": 2.13,
+        "z": 5.962499999999966,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.86210128564978,
+        "z": 10.396336390565299,
+        "mode": "wander",
+        "elapsed": 0.9500000000000013,
+        "dip": 0.4614548104255977,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 29,
+      "status": "ready",
+      "pending": false,
+      "clock": 94,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "pond",
+      "activeTime": 94.96666666666256,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.86210128564978,
+          10.396336390565299
+        ],
+        [
+          "hen-2",
+          "home",
+          25.99439217166076,
+          7.871323772705102
+        ],
+        [
+          "hen-3",
+          "wander",
+          25.177380718291968,
+          7.5484574528873765
+        ],
+        [
+          "hen-4",
+          "rest",
+          23.750757228442065,
+          5.530367349161691
+        ],
+        [
+          "hen-5",
+          "sleep",
+          25.611082574607416,
+          11.308972038525958
+        ],
+        [
+          "duck-1",
+          "look",
+          36.88646847536138,
+          5.256986539885512
+        ],
+        [
+          "duck-2",
+          "wander",
+          35.75723375872493,
+          4.764313713993286
+        ],
+        [
+          "duck-3",
+          "look",
+          33.724900687816,
+          4.071662191776568
+        ],
+        [
+          "goat-1",
+          "sleep",
+          -39.144469277205346,
+          32.57658055535009
+        ],
+        [
+          "goat-2",
+          "wander",
+          -36.65910449880922,
+          23.947847426652284
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.68565830568401,
+          23.857191011907176
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.805089705362004,
+          26.05342886476646
+        ],
+        [
+          "sheep-2",
+          "home",
+          -28.121940837452573,
+          31.200795749473617
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.684085249254238,
+          26.59978555647858
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "wander",
+          -20.335508936431932,
+          23.715568696242606
+        ]
+      ]
+    },
+    {
+      "label": "duck 0",
+      "tick": 5724,
+      "eye": {
+        "x": 35.99583333333323,
+        "y": 2.13,
+        "z": 5.962499999999966,
+        "yaw": 0.8764755751861221,
+        "pitch": -0.4144421977569326,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.086171795877387,
+        "z": 10.161645792444371,
+        "mode": "wander",
+        "elapsed": 1.3833333333333333,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 30,
+      "status": "ready",
+      "pending": false,
+      "clock": 95,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "pond",
+      "activeTime": 95.39999999999587,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.086171795877387,
+          10.161645792444371
+        ],
+        [
+          "hen-2",
+          "home",
+          25.786891014723466,
+          8.065111894811915
+        ],
+        [
+          "hen-3",
+          "wander",
+          24.951170286033015,
+          7.333578788666793
+        ],
+        [
+          "hen-4",
+          "rest",
+          23.750757228442065,
+          5.530367349161691
+        ],
+        [
+          "hen-5",
+          "sleep",
+          25.611082574607416,
+          11.308972038525958
+        ],
+        [
+          "duck-1",
+          "look",
+          36.88646847536138,
+          5.256986539885512
+        ],
+        [
+          "duck-2",
+          "wander",
+          35.770801606281886,
+          5.090461622790314
+        ],
+        [
+          "duck-3",
+          "look",
+          33.724900687816,
+          4.071662191776568
+        ],
+        [
+          "goat-1",
+          "sleep",
+          -39.144469277205346,
+          32.57658055535009
+        ],
+        [
+          "goat-2",
+          "wander",
+          -36.719101538393346,
+          23.764690790392972
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.7744908647193,
+          24.10949058646415
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.611120978700175,
+          25.73522047782231
+        ],
+        [
+          "sheep-2",
+          "home",
+          -28.073635147734848,
+          31.543992860097912
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.684085249254238,
+          26.59978555647858
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "wander",
+          -20.43518171185832,
+          24.148229554055334
+        ]
+      ]
+    },
+    {
+      "label": "duck 1",
+      "tick": 5740,
+      "eye": {
+        "x": 35.99583333333323,
+        "y": 2.13,
+        "z": 5.962499999999966,
+        "yaw": 0.8764755751861221,
+        "pitch": -0.4144421977569326,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.22406134063284,
+        "z": 10.01722080898534,
+        "mode": "wander",
+        "elapsed": 1.649999999999999,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 30,
+      "status": "ready",
+      "pending": false,
+      "clock": 95,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 7,
+      "rain": 0,
+      "groundedAt": "pond",
+      "activeTime": 95.66666666666252,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.22406134063284,
+          10.01722080898534
+        ],
+        [
+          "hen-2",
+          "home",
+          25.659197995069743,
+          8.184366123800723
+        ],
+        [
+          "hen-3",
+          "wander",
+          24.81196386618135,
+          7.20134576453105
+        ],
+        [
+          "hen-4",
+          "rest",
+          23.750757228442065,
+          5.530367349161691
+        ],
+        [
+          "hen-5",
+          "sleep",
+          25.611082574607416,
+          11.308972038525958
+        ],
+        [
+          "duck-1",
+          "look",
+          36.88646847536138,
+          5.256986539885512
+        ],
+        [
+          "duck-2",
+          "wander",
+          35.740441078291916,
+          5.2848271950824355
+        ],
+        [
+          "duck-3",
+          "look",
+          33.724900687816,
+          4.071662191776568
+        ],
+        [
+          "goat-1",
+          "sleep",
+          -39.144469277205346,
+          32.57658055535009
+        ],
+        [
+          "goat-2",
+          "wander",
+          -36.901991172793196,
+          23.54987863775916
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.758365806203564,
+          24.147603866438985
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.49175560844674,
+          25.539399932010525
+        ],
+        [
+          "sheep-2",
+          "home",
+          -28.043908569447016,
+          31.755191082020556
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.684085249254238,
+          26.59978555647858
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "wander",
+          -20.496518804428405,
+          24.414482389632397
+        ]
+      ]
+    },
+    {
+      "label": "duck 2",
+      "tick": 5756,
+      "eye": {
+        "x": 35.99583333333323,
+        "y": 2.13,
+        "z": 5.962499999999966,
+        "yaw": 0.8764755751861221,
+        "pitch": -0.4144421977569326,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 24.361950885388293,
+        "z": 9.872795825526307,
+        "mode": "wander",
+        "elapsed": 1.9166666666666647,
+        "dip": 0.9978701780002991,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 30,
+      "status": "ready",
+      "pending": false,
+      "clock": 95,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 7,
+      "rain": 0,
+      "groundedAt": "pond",
+      "activeTime": 95.93333333332917,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          24.361950885388293,
+          9.872795825526307
+        ],
+        [
+          "hen-2",
+          "home",
+          25.531504975416023,
+          8.303620352789531
+        ],
+        [
+          "hen-3",
+          "wander",
+          24.672757446329687,
+          7.0691127403953065
+        ],
+        [
+          "hen-4",
+          "rest",
+          23.750757228442065,
+          5.530367349161691
+        ],
+        [
+          "hen-5",
+          "idle",
+          25.611082574607416,
+          11.308972038525958
+        ],
+        [
+          "duck-1",
+          "look",
+          36.88646847536138,
+          5.256986539885512
+        ],
+        [
+          "duck-2",
+          "wander",
+          35.643205764166545,
+          5.459249001188723
+        ],
+        [
+          "duck-3",
+          "look",
+          33.724900687816,
+          4.071662191776568
+        ],
+        [
+          "goat-1",
+          "sleep",
+          -39.144469277205346,
+          32.57658055535009
+        ],
+        [
+          "goat-2",
+          "wander",
+          -37.120733450181255,
+          23.37895395406831
+        ],
+        [
+          "goat-3",
+          "wander",
+          -37.54095698598257,
+          24.396706766760925
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.372390238193308,
+          25.34357938619874
+        ],
+        [
+          "sheep-2",
+          "home",
+          -28.014181991159184,
+          31.9663893039432
+        ],
+        [
+          "cow-1",
+          "chew",
+          -18.684085249254238,
+          26.59978555647858
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "wander",
+          -20.55785589699849,
+          24.68073522520946
+        ]
+      ]
+    },
+    {
+      "label": "move z -5",
+      "tick": 6031,
+      "eye": {
+        "x": 35.99583333333323,
+        "y": 2.13,
+        "z": -4.99083333333334,
+        "yaw": 0,
+        "pitch": -0.10499999999999998,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 25.826780572363376,
+        "z": 8.048001613158752,
+        "mode": "wander",
+        "elapsed": 6.499999999999982,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 32,
+      "status": "ready",
+      "pending": false,
+      "clock": 100,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 8,
+      "rain": 0,
+      "groundedAt": "field",
+      "activeTime": 100.51666666666225,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          25.826780572363376,
+          8.048001613158752
+        ],
+        [
+          "hen-2",
+          "home",
+          24.76177772489219,
+          10.637094922760609
+        ],
+        [
+          "hen-3",
+          "wander",
+          24.618669064923296,
+          7.0334404654652385
+        ],
+        [
+          "hen-4",
+          "rest",
+          23.750757228442065,
+          5.530367349161691
+        ],
+        [
+          "hen-5",
+          "wander",
+          25.02612304154165,
+          8.994166961904469
+        ],
+        [
+          "duck-1",
+          "wander",
+          36.74214120525802,
+          6.037783064209654
+        ],
+        [
+          "duck-2",
+          "wander",
+          35.83753050136619,
+          8.878020289991326
+        ],
+        [
+          "duck-3",
+          "wander",
+          35.01864054425457,
+          5.496564209233043
+        ],
+        [
+          "goat-1",
+          "wander",
+          -38.25319617716603,
+          28.804444997713045
+        ],
+        [
+          "goat-2",
+          "browse",
+          -39.58193482413078,
+          22.605675848034696
+        ],
+        [
+          "goat-3",
+          "wander",
+          -36.99774042563906,
+          26.229145680526734
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -27.71619572592685,
+          22.62656931306023
+        ],
+        [
+          "sheep-2",
+          "sleep",
+          -27.930575989724634,
+          32.56038430310078
+        ],
+        [
+          "cow-1",
+          "wander",
+          -20.996408033151706,
+          26.16868617517106
+        ],
+        [
+          "cow-2",
+          "graze",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "graze",
+          -23.330920597470513,
+          26.599998806232826
+        ]
+      ]
+    },
+    {
+      "label": "move x 25",
+      "tick": 6307,
+      "eye": {
+        "x": 24.998333333333193,
+        "y": 2.13,
+        "z": -4.99083333333334,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.633747817337042,
+        "z": 7.4197246104531365,
+        "mode": "wander",
+        "elapsed": 11.100000000000131,
+        "dip": 0.19597012849411996,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 34,
+      "status": "ready",
+      "pending": false,
+      "clock": 105,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 12,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 105.11666666666198,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.633747817337042,
+          7.4197246104531365
+        ],
+        [
+          "hen-2",
+          "sleep",
+          24.99510006868388,
+          12.412710832321997
+        ],
+        [
+          "hen-3",
+          "forage",
+          23.669953126131535,
+          8.224614821343687
+        ],
+        [
+          "hen-4",
+          "forage",
+          23.750757228442065,
+          5.530367349161691
+        ],
+        [
+          "hen-5",
+          "wander",
+          24.200860713025563,
+          6.888343444115015
+        ],
+        [
+          "duck-1",
+          "home",
+          35.501692644485765,
+          9.542566207112852
+        ],
+        [
+          "duck-2",
+          "wander",
+          34.454873166257435,
+          10.593228742416045
+        ],
+        [
+          "duck-3",
+          "wander",
+          36.0068172734324,
+          6.079786241807638
+        ],
+        [
+          "goat-1",
+          "wander",
+          -37.00154828355119,
+          25.911792084660775
+        ],
+        [
+          "goat-2",
+          "wander",
+          -38.963229070016254,
+          19.436355550245082
+        ],
+        [
+          "goat-3",
+          "browse",
+          -39.332893881062446,
+          26.584148637115426
+        ],
+        [
+          "sheep-1",
+          "graze",
+          -27.71619572592685,
+          22.62656931306023
+        ],
+        [
+          "sheep-2",
+          "sleep",
+          -27.930575989724634,
+          32.56038430310078
+        ],
+        [
+          "cow-1",
+          "wander",
+          -22.338426194234923,
+          23.037568777421246
+        ],
+        [
+          "cow-2",
+          "chew",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "graze",
+          -23.330920597470513,
+          26.599998806232826
+        ]
+      ]
+    },
+    {
+      "label": "move z 4.98",
+      "tick": 6560,
+      "eye": {
+        "x": 24.998333333333193,
+        "y": 2.13,
+        "z": 4.9908333333333035,
+        "yaw": 0,
+        "pitch": -0.105,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.692526906563774,
+        "z": 8.038029745030688,
+        "mode": "wander",
+        "elapsed": 15.316666666667007,
+        "dip": 0.05930404128738863,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 37,
+      "status": "ready",
+      "pending": false,
+      "clock": 109,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 109.33333333332841,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.692526906563774,
+          8.038029745030688
+        ],
+        [
+          "hen-2",
+          "sleep",
+          24.99510006868388,
+          12.412710832321997
+        ],
+        [
+          "hen-3",
+          "look",
+          24.581482552320466,
+          6.937103493619863
+        ],
+        [
+          "hen-4",
+          "look",
+          23.975877002075286,
+          5.526058512670628
+        ],
+        [
+          "hen-5",
+          "look",
+          23.74599595448085,
+          6.172456602578839
+        ],
+        [
+          "duck-1",
+          "sleep",
+          34.64878653624736,
+          11.77466419343208
+        ],
+        [
+          "duck-2",
+          "forage",
+          33.676490711026155,
+          10.599777138267916
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.000168327780415,
+          5.270488554212573
+        ],
+        [
+          "goat-1",
+          "wander",
+          -38.947972683507636,
+          22.824212034488635
+        ],
+        [
+          "goat-2",
+          "home",
+          -38.408244554710436,
+          18.701182319267158
+        ],
+        [
+          "goat-3",
+          "wander",
+          -36.99328779595211,
+          26.023699603762367
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.001732973676067,
+          23.5549904690134
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.061430648820643,
+          31.44834442874216
+        ],
+        [
+          "cow-1",
+          "graze",
+          -23.566960919180033,
+          22.61145939312901
+        ],
+        [
+          "cow-2",
+          "chew",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "graze",
+          -23.330920597470513,
+          26.599998806232826
+        ]
+      ]
+    },
+    {
+      "label": "chicken",
+      "tick": 6570,
+      "eye": {
+        "x": 24.998333333333193,
+        "y": 2.13,
+        "z": 4.9908333333333035,
+        "yaw": 2.1611682906628222,
+        "pitch": -0.35549415811392726,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.571315541561827,
+        "z": 8.06774245265488,
+        "mode": "wander",
+        "elapsed": 15.483333333333682,
+        "dip": 0.9916574224493828,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 38,
+      "status": "ready",
+      "pending": false,
+      "clock": 109,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 6,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 109.49999999999507,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.571315541561827,
+          8.06774245265488
+        ],
+        [
+          "hen-2",
+          "sleep",
+          24.99510006868388,
+          12.412710832321997
+        ],
+        [
+          "hen-3",
+          "look",
+          24.581482552320466,
+          6.937103493619863
+        ],
+        [
+          "hen-4",
+          "look",
+          23.975877002075286,
+          5.526058512670628
+        ],
+        [
+          "hen-5",
+          "look",
+          23.74599595448085,
+          6.172456602578839
+        ],
+        [
+          "duck-1",
+          "sleep",
+          34.64878653624736,
+          11.77466419343208
+        ],
+        [
+          "duck-2",
+          "forage",
+          33.676490711026155,
+          10.599777138267916
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.000168327780415,
+          5.270488554212573
+        ],
+        [
+          "goat-1",
+          "wander",
+          -39.127646558768056,
+          22.76242774401855
+        ],
+        [
+          "goat-2",
+          "home",
+          -38.35848893692649,
+          18.87073251389678
+        ],
+        [
+          "goat-3",
+          "wander",
+          -36.99345891219861,
+          25.816599674454714
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.002235210857545,
+          23.698311132982337
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.07706258990535,
+          31.315964171838317
+        ],
+        [
+          "cow-1",
+          "graze",
+          -23.566960919180033,
+          22.61145939312901
+        ],
+        [
+          "cow-2",
+          "chew",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "graze",
+          -23.330920597470513,
+          26.599998806232826
+        ]
+      ]
+    },
+    {
+      "label": "full yard",
+      "tick": 6601,
+      "eye": {
+        "x": 24.998333333333193,
+        "y": 2.13,
+        "z": 4.9908333333333035,
+        "yaw": 2.1611682906628222,
+        "pitch": -0.35549415811392726,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.19556031005579,
+        "z": 8.159851846289875,
+        "mode": "wander",
+        "elapsed": 16.000000000000373,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 38,
+      "status": "ready",
+      "pending": false,
+      "clock": 110,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 7,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 110.0166666666617,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.19556031005579,
+          8.159851846289875
+        ],
+        [
+          "hen-2",
+          "sleep",
+          24.99510006868388,
+          12.412710832321997
+        ],
+        [
+          "hen-3",
+          "look",
+          24.581482552320466,
+          6.937103493619863
+        ],
+        [
+          "hen-4",
+          "look",
+          23.975877002075286,
+          5.526058512670628
+        ],
+        [
+          "hen-5",
+          "look",
+          23.74599595448085,
+          6.172456602578839
+        ],
+        [
+          "duck-1",
+          "sleep",
+          34.64878653624736,
+          11.77466419343208
+        ],
+        [
+          "duck-2",
+          "forage",
+          33.676490711026155,
+          10.599777138267916
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.000168327780415,
+          5.270488554212573
+        ],
+        [
+          "goat-1",
+          "wander",
+          -39.576831246919106,
+          22.60796701784333
+        ],
+        [
+          "goat-2",
+          "home",
+          -38.204246521796264,
+          19.396338117248607
+        ],
+        [
+          "goat-3",
+          "wander",
+          -36.99398937256278,
+          25.17458989360099
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.001892934879027,
+          24.142644334485777
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.125521607267963,
+          30.905585375436402
+        ],
+        [
+          "cow-1",
+          "graze",
+          -23.566960919180033,
+          22.61145939312901
+        ],
+        [
+          "cow-2",
+          "chew",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "graze",
+          -23.330920597470513,
+          26.599998806232826
+        ]
+      ]
+    },
+    {
+      "label": "end",
+      "tick": 6601,
+      "eye": {
+        "x": 24.998333333333193,
+        "y": 2.13,
+        "z": 4.9908333333333035,
+        "yaw": 2.1611682906628222,
+        "pitch": -0.35549415811392726,
+        "roll": 0,
+        "fov": 70
+      },
+      "steady": false,
+      "sky": {
+        "version": 1,
+        "sampledAtMs": 1781485200000,
+        "source": "simulation",
+        "mode": "da-lat",
+        "seed": 808,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "direction": 270,
+        "rise": 330,
+        "set": 1095,
+        "localMinute": 480,
+        "light": "day",
+        "rain": false,
+        "hot": false,
+        "fog": false,
+        "windMps": 1,
+        "weather": "normal",
+        "night": false,
+        "water": {
+          "light": "day",
+          "weather": "clear"
+        }
+      },
+      "aim": "",
+      "hen": {
+        "id": "hen-1",
+        "x": 23.19556031005579,
+        "z": 8.159851846289875,
+        "mode": "wander",
+        "elapsed": 16.000000000000373,
+        "dip": 0,
+        "count": 16,
+        "food": 0
+      },
+      "moisture": [
+        0,
+        0
+      ],
+      "glass": 12,
+      "door": 0,
+      "light": "auto",
+      "fire": false,
+      "warmth": 0,
+      "phase": "Idle",
+      "elapsed": 0,
+      "cast": 3,
+      "distance": 0,
+      "tension": 50,
+      "revision": 38,
+      "status": "ready",
+      "pending": false,
+      "clock": 110,
+      "starts": 1,
+      "ends": 1,
+      "salad": 0,
+      "recipes": [],
+      "creative": false,
+      "layout": [],
+      "motes": 7,
+      "rain": 0,
+      "groundedAt": "path",
+      "activeTime": 110.0166666666617,
+      "cues": [],
+      "window": 0,
+      "drawer": 0,
+      "flowers": {
+        "kind": "fixture",
+        "id": "flowers",
+        "label": "Khay hoa",
+        "x": -2.84,
+        "z": 3.38,
+        "w": 0.78,
+        "d": 0.38,
+        "h": 0.56,
+        "base": 0
+      },
+      "hud": "",
+      "food": 0,
+      "water": 0,
+      "egg": 0,
+      "bond": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "berries": 0,
+      "plot": null,
+      "tilled": false,
+      "seed": null,
+      "wake": 0,
+      "ground": true,
+      "slot": "Bàn tay",
+      "animals": [
+        [
+          "hen-1",
+          "wander",
+          23.19556031005579,
+          8.159851846289875
+        ],
+        [
+          "hen-2",
+          "sleep",
+          24.99510006868388,
+          12.412710832321997
+        ],
+        [
+          "hen-3",
+          "look",
+          24.581482552320466,
+          6.937103493619863
+        ],
+        [
+          "hen-4",
+          "look",
+          23.975877002075286,
+          5.526058512670628
+        ],
+        [
+          "hen-5",
+          "look",
+          23.74599595448085,
+          6.172456602578839
+        ],
+        [
+          "duck-1",
+          "sleep",
+          34.64878653624736,
+          11.77466419343208
+        ],
+        [
+          "duck-2",
+          "forage",
+          33.676490711026155,
+          10.599777138267916
+        ],
+        [
+          "duck-3",
+          "dabble",
+          36.000168327780415,
+          5.270488554212573
+        ],
+        [
+          "goat-1",
+          "wander",
+          -39.576831246919106,
+          22.60796701784333
+        ],
+        [
+          "goat-2",
+          "home",
+          -38.204246521796264,
+          19.396338117248607
+        ],
+        [
+          "goat-3",
+          "wander",
+          -36.99398937256278,
+          25.17458989360099
+        ],
+        [
+          "sheep-1",
+          "wander",
+          -29.001892934879027,
+          24.142644334485777
+        ],
+        [
+          "sheep-2",
+          "wander",
+          -28.125521607267963,
+          30.905585375436402
+        ],
+        [
+          "cow-1",
+          "graze",
+          -23.566960919180033,
+          22.61145939312901
+        ],
+        [
+          "cow-2",
+          "chew",
+          -23.289210209179057,
+          16.71990965432786
+        ],
+        [
+          "cow-3",
+          "graze",
+          -23.330920597470513,
+          26.599998806232826
+        ]
+      ]
+    }
+  ]
+}
