@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 10.0 · Ảnh trước sửa
+
+[83 WebP](evidence/10.0/screenshots/) từ bản chạy của dự án, Chromium DPR 1 và fixture thử riêng. Giữ nguyên kích thước và pixel từ PNG, gồm cặp cùng góc khác tick để so chuyển động. [Build](evidence/10.0/measurements/build.json) và giấy phép tài nguyên không đổi. Ảnh, công cụ và báo cáo chỉ nằm trong docs. [Astra](evidence/10.0/visual-audit.md) dùng để tham khảo nguyên tắc, không nhập tài nguyên ngoài.
+
 ## 09.9 · 21/12/2026 · Tích hợp
 
 [Đối chiếu 32 ID, các nhóm hiện hành, nguồn, quyền, LOD và fallback](evidence/09.9/asset-audit.md) · [Tệp và SHA-256](evidence/09.9/assets.json) · [Kích thước build](evidence/09.9/builds.json).

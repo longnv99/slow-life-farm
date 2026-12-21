@@ -1,5 +1,9 @@
 # Known issues
 
+## 10.0 · UI-00 PARTIAL
+
+[UX01–20](evidence/10.0/issues.md) có 0 P0, 1 P1, 16 P2 và 3 P3. UX01 cần kéo lại ở mép, chưa đủ bằng chứng WASD giảm tốc mạnh. UX02/03/04 liên quan Back, focus và cá chờ. [UX20](evidence/10.0/motion.md) ảnh hưởng H17, lò và haptic. UX18 là giả thuyết. Chưa sửa hoặc đóng vấn đề. [Phân công và kế hoạch kiểm lại](evidence/10.0/recommendations.md). Dữ liệu thật, mất điện khi ghi, thiết bị thật và chơi lâu chưa được kiểm ở lượt này.
+
 <a id="va09"></a>
 
 ## 09.9 · VA-09 PARTIAL

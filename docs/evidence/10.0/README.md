@@ -1,5 +1,22 @@
 # 10.0 · Kiểm tra luồng giao diện trước thiết kế
 
+**UI-00 · PARTIAL** · [Review tương tác](review.html) · [Nghiệm thu và cách tái lập](acceptance.md) · [20 vấn đề theo ưu tiên](issues.md)
+
+Bản chạy giữ nguyên game tại `57d690f`. Khảo sát 44 màn, bảng và trạng thái, 14 hành trình, sáu kích thước, 83 ảnh trước sửa. Phát hiện đáng chú ý nhất là camera cần kéo lại khi tới mép. Khi Esc ở Lưu, người chơi ra thẳng cảnh. Khi quay lại bằng nút, focus rơi về body. Khi túi đầy, cất rồi Giữ và tải lại cho đúng một cá. [Giảm rung](motion.md) cũng rút H17 từ 5 xuống 0,85 giây và làm lửa tĩnh.
+
+|Cần xem|Tài liệu và dữ liệu|
+|---|---|
+|Đi đâu và làm gì|[Kiểm kê](screen-inventory.md) · [Điều hướng và lỗi](navigation-flow.md) · [J01–J14](user-journeys.md) · [Ma sát](friction-matrix.md)|
+|Điều khiển|[Desktop và P13](desktop-controls.md) · [Mobile](mobile-audit.md) · [Trợ năng](accessibility.md) · [Thử riêng steady](motion.md)|
+|Thiết kế|[Thị giác và Astra](visual-audit.md) · [Hai phương án menu và thứ tự 10.1–11](recommendations.md)|
+|Đo lường|[Chi phí](performance.md) · [Ảnh](screenshots/) · [JSON](measurements/) · [Kiểm trang review](check-review.mjs)|
+
+Mở review.html cùng thư mục screenshots và các tệp đi kèm. Nếu trình duyệt chặn file cục bộ, phục vụ thư mục này trên localhost. Không cần dịch vụ bên ngoài. Các đoạn “chưa đo” dưới đây thuộc bản khởi tạo được giữ nguyên để đối chiếu.
+
+---
+
+## Hồ sơ ban đầu trước đo
+
 **UI-00 đang thực hiện.** Mốc đọc mã [57d690f](https://github.com/longnv99/slow-life-farm/commit/57d690f217fc6209f76749235619d5f2e6bce54b) sau PR #20. Đây là khảo sát mã ban đầu. Các bước dưới đây chưa được đo trên trình duyệt. Không dùng làm kết quả playtest.
 
 ## Ba điểm cần thử trước

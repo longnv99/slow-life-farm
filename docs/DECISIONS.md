@@ -608,3 +608,5 @@ Chủ dự án duyệt 09.8C gồm Refinement tại `b6dd4ca` của [PR #14](htt
 Chủ dự án duyệt hình tích hợp 09.9 tại `a65df6d`, cho phép tạo và merge [PR #20](https://github.com/longnv99/slow-life-farm/pull/20) vào main tại `57d690f`. Theo D85, bắt đầu riêng [10.0](../phases/10.0-audit.md) với [khảo sát luồng](evidence/10.0/README.md). Chưa thay đổi UI, gameplay hoặc mở 10.1.
 
 VA-09 và gate 09 vẫn PARTIAL. Không cấp PASS riêng cho VA-04, UX-04, UX-07 hoặc hồi quy từ quyết định duyệt hình tích hợp. Giữ nguyên [D128](evidence/09.9/tests.md), gồm 23 FAIL, 83 hoãn, 16 chưa xác minh và [122 ID](evidence/09.9/hardware.json) theo build cho Phase 11.
+
+**Kết quả trong phạm vi D129** · [UI-00 PARTIAL](evidence/10.0/acceptance.md). [Ưu tiên](evidence/10.0/recommendations.md) và [kết quả chuyển động](evidence/10.0/motion.md) là đầu vào cho các bước sau. Chưa duyệt thiết kế, đổi runtime hay cấp quyền triển khai mới.
