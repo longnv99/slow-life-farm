@@ -274,6 +274,9 @@ it('VA-08C PlayRequest survives duplicate effects, a new view and a restored pag
   const restore=s.reacquire.bind(s)
   const resume=vi.spyOn(s,'reacquire').mockImplementation(()=>restore(async()=>repo))
   await Promise.all([request.load(),request.load()])
+  expect(request.entered).toBe(false)
+  expect(request.wake.started).toBe(false)
+  expect(await Promise.all([request.start(false),request.start(false)])).toEqual([true,false])
   const wake=request.wake
   wake.advance(s,0,true,false)
   wake.advance(s,2.5,true,false)

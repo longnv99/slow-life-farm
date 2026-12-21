@@ -1,3 +1,4 @@
+import { enterFarm } from './support'
 import { expect, test } from '@playwright/test'
 import { expanded } from '../fullFarm'
 import { open, snapshot } from './support'
@@ -41,6 +42,7 @@ test('08A ENV-01–03 mock rain, pause, hidden tab and an old save at a differen
   // Reopen a day later in the dry night fixture. Only new active pulses may dry the soil.
   await page.clock.setFixedTime(new Date(Date.now() + 86400000))
   await page.goto('/?env=V6')
+  await enterFarm(page)
   await expect.poll(async () => (await saved()).activeSeconds, { timeout: 30000 })
     .toBeGreaterThan(hidden.activeSeconds)
   await page.keyboard.press('Escape')

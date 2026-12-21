@@ -1,3 +1,4 @@
+import { enterFarm } from './support'
 import { legacy } from '../legacy'
 import { expect, test } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
@@ -136,6 +137,8 @@ for (const touch of [false, true]) {
       await expect(feedback).toContainText('Rơm mới')
       await expect.poll(async () => (await snapshot(page))!.data.herd.animals[2]!.comfort).toBeGreaterThan(99)
       await page.getByRole('button', { name: 'Tạm dừng' }).click()
+      await page.getByRole('button',{name:'Túi đồ',exact:true}).click()
+      await page.locator('.wallet').click()
       await expect(page.locator('.bag')).toContainText('2 quả')
       await page.waitForTimeout(400)
       const saved = (await snapshot(page))!
@@ -171,6 +174,7 @@ for (const touch of [false, true]) {
         if (msg.text().startsWith('reload') || msg.text().includes('dropped')) console.log(msg.text())
       })
       await page.reload()
+      await enterFarm(page)
       await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
       let first = true
       await expect.poll(async () => {

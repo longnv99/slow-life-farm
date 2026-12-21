@@ -1,3 +1,4 @@
+import { enterFarm, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { openAtPorch, porch, trackScene } from './support'
 
@@ -46,9 +47,11 @@ for (const touch of [false, true]) {
       await page.waitForTimeout(500)
       expect(await camera(page)).toEqual(initial)
       await press('Tạm dừng')
+      await settingsGroup(page, 'Đồ họa')
       await fov.press('Home')
       await press(/Mở rộng góc khi chạy/)
       await page.screenshot({ path: prefix + 'settings.png' })
+      await page.keyboard.press('Escape')
       await press('Tiếp tục')
       await expectFov(65)
       expect((await camera(page)).view).toEqual(initial.view)
@@ -64,11 +67,20 @@ for (const touch of [false, true]) {
         await expect.poll(async () => (await camera(page)).view).toEqual(initial.view)
       }
       await press('Tạm dừng')
-      await press('Giảm rung tắt')
+      await settingsGroup(page, 'Chuyển động')
+      await press('Giảm rung camera')
+      await settingsGroup(page, 'Đồ họa')
+      await expect(button(/Mở rộng góc khi chạy/)).toBeEnabled()
+      await settingsGroup(page, 'Chuyển động')
+      await page.getByLabel('Giảm chuyển động toàn cục').selectOption('on')
+      await settingsGroup(page, 'Đồ họa')
       await expect(button(/Mở rộng góc khi chạy/)).toBeDisabled()
-      await expect(button('Hỗ trợ câu tắt')).toBeVisible()
+      await settingsGroup(page, 'Chung')
+      await expect(button('Hỗ trợ câu')).toHaveAttribute('aria-pressed','false')
+      await page.keyboard.press('Escape')
       await press('Tiếp tục')
       await page.reload()
+      await enterFarm(page)
       await page.waitForFunction(() => 'view' in window && 'fov' in window)
       await expect(page.locator('footer')).toBeVisible()
       await porch(page)
@@ -88,9 +100,12 @@ for (const touch of [false, true]) {
         await press('Đặt lại góc nhìn')
       }
       await press('Tạm dừng')
-      await expect(button('Giảm rung bật')).toBeVisible()
+      await settingsGroup(page, 'Chuyển động')
+      await expect(button('Giảm rung camera')).toHaveAttribute('aria-pressed','true')
+      await settingsGroup(page, 'Đồ họa')
       await expect(button(/Mở rộng góc khi chạy/)).toHaveAttribute('aria-pressed', 'true')
       await fov.press('End')
+      await page.keyboard.press('Escape')
       await press('Tiếp tục')
       await expectFov(90)
       await expect.poll(async () => (await camera(page)).view).toEqual(initial.view)

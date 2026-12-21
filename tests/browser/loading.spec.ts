@@ -1,3 +1,4 @@
+import { enterFarm, settingsGroup } from './support'
 import { traceOpening } from './support'
 import { expect, test } from '@playwright/test'
 
@@ -42,6 +43,7 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
     observer.observe(document, { childList: true, subtree: true })
   })
   await page.goto('/?env=V2', { waitUntil: 'domcontentloaded' })
+  await enterFarm(page)
   await expect(status).toBeVisible()
   await expect(hud).toHaveCount(0)
   await page.keyboard.press('i')
@@ -89,7 +91,7 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   })
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-reading', 'true')
-  await expect(page.locator('canvas')).toBeVisible()
+  await expect(page.locator('canvas')).toHaveCount(0)
   await expect(status).toBeVisible()
   await expect(hud).toHaveCount(0)
   await page.keyboard.press('Tab')
@@ -131,6 +133,7 @@ test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',
     }).observe(document,{childList:true,subtree:true})
   })
   await page.goto('/?quality=low&env=V6')
+  await enterFarm(page)
   const skip = page.locator('.wake-skip'), hud = page.locator('footer')
   // The failure is injected only after the first screen pass. The alert
   // deadline belongs to WebGL loss, not to the start of navigation.
@@ -150,6 +153,7 @@ test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',
   await expect(skip).toHaveCount(0)
   expect(await page.evaluate(()=>performance.getEntriesByName('H17:complete').length)).toBe(1)
   await page.reload()
+  await enterFarm(page)
   await hud.waitFor()
   await expect(page.locator('html')).toHaveAttribute('data-skipped','true')
   await expect(page.locator('.place')).toContainText('Nhà gỗ')
@@ -181,6 +185,7 @@ test.describe('touch H17',()=>{
       }).observe(document,{subtree:true,childList:true})
     })
     await page.goto('/?env=V5')
+    await enterFarm(page)
     const box=await position
     expect(box.height).toBeGreaterThanOrEqual(48)
     // Send the burst while the same target is on screen. A protocol
@@ -192,8 +197,10 @@ test.describe('touch H17',()=>{
     await expect(page.locator('.place')).toContainText('Nhà gỗ')
     await expect(page.locator('footer [aria-pressed=true]')).toHaveAccessibleName('Bàn tay')
     await page.getByRole('button',{name:'Tạm dừng'}).tap()
-    await page.getByRole('button',{name:'Thức giấc bật'}).tap()
+    await settingsGroup(page, 'Chuyển động')
+    await page.getByRole('button',{name:'Hoạt cảnh thức giấc'}).tap()
     await page.reload()
+    await enterFarm(page)
     await page.locator('footer').waitFor()
     await expect(skip).toHaveCount(0)
     const duration=await page.evaluate(()=>performance.getEntriesByName('H17:complete')[0]!.startTime-

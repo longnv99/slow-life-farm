@@ -6,7 +6,7 @@ import { homePose, move } from '../../src/core/preview'
 import { arc, clearCast } from '../../src/fishing/cast'
 import { Fishing } from '../../src/fishing/fishing'
 import { Input } from '../../src/input/input'
-import { loadSettings, saveSettings } from '../../src/persistence/settings'
+import { appliedMotion, loadSettings, saveSettings } from '../../src/persistence/settings'
 import { land, player } from '../../src/world/layout'
 import { targetAt } from '../../src/world/navigation'
 
@@ -170,4 +170,28 @@ it('VA-08C older settings enable wake by default, preserve off and reject invali
   value=value.replace('"wake":false','"wake":0')
   expect(loadSettings().available).toBe(false)
   expect(saveSettings(1)).toBe(false)
+})
+
+it('10.1 separates legacy steady, OS preference, camera motion and independent effects',()=>{
+  let value = JSON.stringify({schemaVersion:1,revision:1,savedAt:1,data:{sensitivity:1,steady:true}})
+  vi.stubGlobal('localStorage',{getItem:()=>value,setItem:(_:string,v:string)=>{value=v}})
+  const before = value
+  expect(loadSettings().reduction).toBe('on')
+  expect(value).toBe(before)
+  expect(saveSettings(1,false,false,1,{reduction:'off',cameraStill:true,wake:true,hearth:true,dynamicFov:true})).toBe(true)
+  const prefs=loadSettings()
+  expect(prefs).toMatchObject({wake:true,dynamicFov:true,cameraStill:true})
+  expect(appliedMotion(prefs,true)).toEqual({global:false,camera:true,nature:false,hearth:false,hands:false})
+  expect(appliedMotion({...prefs,reduction:'system'},true)).toEqual({global:true,camera:true,nature:true,hearth:true,hands:true})
+  expect(appliedMotion({...prefs,cameraStill:false,hands:false},true)).toEqual({global:false,camera:false,nature:false,hearth:false,hands:true})
+  const motion = new EyeMotion(), line = new Fishing()
+  let p=homePose()
+  for(let i=0;i<45;i++){
+    const previous=p
+    p=move(p,{...idle,forward:1,run:true},dt,1)
+    motion.step(previous,p,dt,false)
+  }
+  const eye=motion.frame(p,p,1,idle,1,{...dynamic,reductions:{camera:true}},line,1,false)
+  expect(eye.fov).toBeGreaterThan(70)
+  expect(eye.y).toBeCloseTo(land.level+player.eye+p.lift,5)
 })

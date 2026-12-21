@@ -1,3 +1,4 @@
+import { enterFarm } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { createFarm } from '../../src/farm/farm'
 import { meals, recipes } from '../../src/farm/homestead'
@@ -79,6 +80,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
       await expect(meal(page)).toHaveCount(0)
     }
     await page.reload()
+    await enterFarm(page)
     await expect(button(page,'Mở túi đồ')).toBeVisible()
     await porch(page)
     const after = (await snapshot(page))!.data
@@ -97,6 +99,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
     await pick('Bán · 18 xu')
     await expect(page.locator('.receipt')).toContainText('Đã bán')
     await page.reload()
+    await enterFarm(page)
     await expect(button(page,'Mở túi đồ')).toBeVisible()
     const sold = (await snapshot(page))!.data
     expect(sold.journal).toEqual(after.journal)
@@ -152,6 +155,7 @@ test('07C H09 H10 missing ingredients, pause, reload mid-action and aborted save
   await start()
   await page.waitForTimeout(1230)
   await page.reload()
+  await enterFarm(page)
   await expect(button(page,'Mở túi đồ')).toBeVisible()
   await porch(page)
   expect((await snapshot(page))!.data.inventory).toEqual(f.inventory)
@@ -168,6 +172,7 @@ test('07C H09 H10 missing ingredients, pause, reload mid-action and aborted save
   await expect(page.getByRole('alert')).toBeVisible()
   await page.screenshot({path:info.outputPath('rollback.png')})
   await page.reload()
+  await enterFarm(page)
   await expect(button(page,'Mở túi đồ')).toBeVisible()
   const data = (await snapshot(page))!.data
   expect(data.inventory).toEqual(f.inventory)

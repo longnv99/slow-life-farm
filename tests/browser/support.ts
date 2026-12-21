@@ -42,6 +42,27 @@ export async function saveReader(page: Page) {
   return reader
 }
 
+// Use the real menu on normal boots. Recovery screens take precedence
+// and must never implicitly confirm a choice.
+export async function enterFarm(page: Page) {
+  await page.locator('.landing .primary,canvas,.save-error,.landed').first().waitFor({state:'attached'})
+  const start = page.locator('.landing .primary')
+  if (await start.count()) await start.click()
+}
+
+export async function settingsGroup(page: Page, name: string) {
+  const panel = page.locator('.settings-pane')
+  if (!await panel.count()) await page.getByRole('button',{name:'Cài đặt',exact:true}).click()
+  const select = panel.locator('select[aria-label="Nhóm cài đặt"]')
+  if (await select.isVisible()) await select.selectOption({label:name})
+  else await panel.locator('.settings-nav').getByRole('button',{name,exact:true}).click()
+}
+
+export async function utilities(page: Page) {
+  const more = page.getByRole('button',{name:'Tiện ích'})
+  if (await more.isVisible() && await more.getAttribute('aria-expanded')==='false') await more.click()
+}
+
 export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'reality' = 'V2') {
   await page.addInitScript(() => {
     for (const event of ['keydown', 'keyup'] as const)
@@ -68,6 +89,7 @@ export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
   }
   // Keep existing journeys independent of the network, real hour and rainfall.
   await page.goto(view === 'reality' ? '/' : '/?env=' + view)
+  await enterFarm(page)
   await waitForWorld(page)
   if (await page.locator('.wake-skip').count()) await waitForControls(page)
   return errors
@@ -78,7 +100,8 @@ export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
 // in both cases. Never create the game's context from a test before R3F does.
 export async function waitForWorld(page: Page) {
   await page.waitForFunction(() => {
-    if (!document.querySelector('footer, .wake-skip, .landed, .save-error')) return false
+    if (document.querySelector('.landed, .save-error')) return true
+    if (!document.querySelector('footer, .wake-skip')) return false
     const gl = document.querySelector('canvas')?.getContext('webgl2')
     return !!gl && !gl.isContextLost() && !!gl.getParameter(gl.CURRENT_PROGRAM)
   })
@@ -112,7 +135,10 @@ export async function porch(page: Page) {
       Math.abs(Math.atan2(eye.m31,eye.m33)-yaw!)<.001
   },[x,z,yaw])
   await at(1.35,8.51,Math.atan2(1.78,6.51))
+  await utilities(page)
   await page.getByRole('button',{name:'Đặt lại góc nhìn'}).click()
+  const more=page.getByRole('button',{name:'Tiện ích'})
+  if(await more.isVisible())await more.click()
   await at(0,0,0)
 }
 

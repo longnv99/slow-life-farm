@@ -1,3 +1,4 @@
+import { utilities } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { openAtPorch, trackScene, traceOpening, walk } from './support'
 import { land, player } from '../../src/world/layout'
@@ -35,6 +36,7 @@ for (const touch of [false, true]) {
       else await page.keyboard.press('Space')
       await expect.poll(async () => (await eye(page)).y, { intervals: [16] }).toBeGreaterThan(dock.y + 0.2)
       await expect.poll(() => eye(page)).toEqual(dock)
+      await utilities(page)
       const reset = button('Đặt lại góc nhìn')
       if (touch) await reset.tap()
       else await reset.click()

@@ -1,3 +1,4 @@
+import { enterFarm } from './support'
 import { test, expect } from '@playwright/test'
 import { createFarm, validFarm } from '../../src/farm/farm'
 import { openAtPorch, controls, snapshot, trackScene, walk } from './support'
@@ -57,6 +58,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'mouse', () =>
     else await page.mouse.up()
     await cdp.detach()
     await page.reload()
+    await enterFarm(page)
     await page.locator('footer').waitFor()
     const after = await read()
     expect(after.inventory['seed-lettuce']).toBe(sow?0:6)

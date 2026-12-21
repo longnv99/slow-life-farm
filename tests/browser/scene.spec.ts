@@ -1,3 +1,4 @@
+import { enterFarm, settingsGroup, utilities } from './support'
 import { porch, traceOpening } from './support'
 import { storage } from '../../src/config'
 import { expect, test, type Page } from '@playwright/test'
@@ -7,6 +8,7 @@ async function openLake(page: Page, view = 'V2') {
   page.on('pageerror', err => errors.push(err.message))
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.location().url + " " + msg.text()) })
   await page.goto('/?env='+view)
+  await enterFarm(page)
   await expect(page.locator('canvas')).toBeVisible({timeout: 15000})
   await page.waitForFunction(() => {
     const canvas = document.querySelector('canvas')!
@@ -82,7 +84,9 @@ test('desktop movement, drag, reset, blur and settings survive reload', async ({
   await page.evaluate(() => window.dispatchEvent(new Event('blur')))
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.up('w')
+  await settingsGroup(page, 'Điều khiển')
   await page.getByRole('slider', { name: /Độ nhạy camera/ }).press('ArrowRight')
+  await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Tiếp tục' }).click()
   await frames(page)
   const resumed = await view(page)
@@ -96,8 +100,11 @@ test('desktop movement, drag, reset, blur and settings survive reload', async ({
   await page.getByRole('button', { name: 'Đặt lại góc nhìn' }).click()
   await expect.poll(() => view(page)).toEqual(initial)
   await page.reload()
+  await enterFarm(page)
   await page.getByRole('button', { name: 'Tạm dừng' }).click()
+  await settingsGroup(page, 'Điều khiển')
   await expect(page.getByRole('slider', { name: /Độ nhạy camera/ })).toHaveValue('1.1')
+  await page.keyboard.press('Escape')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toBeHidden()
   expect(errors).toEqual([])
@@ -123,6 +130,7 @@ test.describe('touch controls', () => {
     expect(stopped[14]).toBeGreaterThan(initial[14]!)
     await frames(page)
     expect(await view(page)).toEqual(stopped)
+    await utilities(page)
     await page.getByRole('button', { name: 'Đặt lại góc nhìn' }).tap()
     await expect.poll(() => view(page)).toEqual(initial)
     expect(errors).toEqual([])

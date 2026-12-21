@@ -1,3 +1,4 @@
+import { settingsGroup, utilities } from './support'
 import { expect, test } from '@playwright/test'
 import { createFarm } from '../../src/farm/farm'
 import { openAtPorch, snapshot, trackScene, walk } from './support'
@@ -56,8 +57,10 @@ for (const touch of [false, true]) {
       for (const fov of [70, 65, 90]) {
         if (fov !== 70) {
           await press('Tạm dừng')
+          await settingsGroup(page, 'Đồ họa')
           await page.getByRole('slider', { name: /Góc nhìn dọc/ }).press(fov === 65 ? 'Home' : 'End')
-          if (fov === 90) await press('Giảm rung tắt')
+          if (fov === 90) { await settingsGroup(page, 'Chuyển động'); await press('Giảm rung camera') }
+          await page.keyboard.press('Escape')
           await press('Tiếp tục')
         }
         if (fov === 70) {
@@ -95,6 +98,7 @@ for (const touch of [false, true]) {
           } else await walk(page, 'w', -2.8, true)
         }
       }
+      await utilities(page)
       await press('Đặt lại góc nhìn')
       await expect(button(tools[0])).toHaveAttribute('aria-pressed', 'true')
       await expect.poll(async () => (await eye()).pitch).toBeCloseTo(-0.105, 4)

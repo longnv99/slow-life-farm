@@ -1,3 +1,4 @@
+import { enterFarm, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { openAtPorch, open, waitForCatch, measureScene, saveReader, snapshot, trackScene, walk } from './support'
@@ -46,8 +47,11 @@ for (const touch of [false, true])
       }
       if (touch) {
         await button(page, 'Tạm dừng').tap()
-        await button(page, 'Hỗ trợ câu tắt').tap()
-        await button(page, 'Giảm rung tắt').tap()
+        await settingsGroup(page, 'Chung')
+        await button(page, 'Hỗ trợ câu').tap()
+        await settingsGroup(page, 'Chuyển động')
+        await button(page, 'Giảm rung camera').tap()
+        await page.keyboard.press('Escape')
         await button(page, 'Tiếp tục').tap()
       }
       await dock(page, touch)
@@ -147,8 +151,9 @@ for (const touch of [false, true])
       const tones = await page.evaluate(() => (window as Window & { calls?: number }).calls)
       expect(tones).toBeGreaterThan(0)
       await page.reload()
+      await enterFarm(page)
       await expect(keep).toBeEnabled()
-      await expect(page.locator('.landed .fish-art')).toBeVisible()
+      await expect(page.locator('.landed .catch-info :is(svg,img)')).toBeVisible()
       await page.keyboard.press('Escape')
       await expect(keep).toBeVisible()
       expect((await snapshot(page))!.data.pendingCatch).toEqual(pending)
@@ -156,6 +161,7 @@ for (const touch of [false, true])
       else await keep.dblclick()
       await expect.poll(async () => (await snapshot(page))!.data.pendingCatch).toBeNull()
       await page.reload()
+      await enterFarm(page)
       await button(page, 'Sổ câu cá').click()
       await expect(page.locator('.journal')).toContainText(
         touch ? 'Bắt 1 · Giữ 0 · Thả 1' : 'Bắt 1 · Giữ 1 · Thả 0',
@@ -168,8 +174,10 @@ for (const touch of [false, true])
       expect(after.inventory[id]).toBe(touch ? 0 : 1)
       expect(after.journal[id]).toEqual({ ...data.journal[id], kept: touch ? 0 : 1 })
       if (touch) {
-        await expect(button(page, 'Hỗ trợ câu bật')).toBeVisible()
-        await expect(button(page, 'Giảm rung bật')).toBeVisible()
+        await settingsGroup(page, 'Chung')
+        await expect(button(page, 'Hỗ trợ câu')).toHaveAttribute('aria-pressed','true')
+        await settingsGroup(page, 'Chuyển động')
+        await expect(button(page, 'Giảm rung camera')).toHaveAttribute('aria-pressed','true')
       }
       await shot('bag')
       expect(errors).toEqual([])
@@ -201,12 +209,13 @@ test('FISH-05 full bag retains the pending reward until explicit release', async
   f.pendingCatch = { id: 1, species: 'trout', cm: 44, kg: 1.27 }
   f.journal = record({}, f.pendingCatch)
   const errors = await open(page, f)
-  await expect(button(page, 'Giữ cá')).toBeDisabled()
+  await expect(button(page, 'Giữ cá')).toHaveCount(0)
   await expect(page.getByRole('dialog')).toContainText('Túi đầy')
   await page.screenshot({ path: folder + 'full.png' })
   const full = (await snapshot(reader))!
   expect(full.data.pendingCatch).toEqual(f.pendingCatch)
   await page.reload()
+  await enterFarm(page)
   await waitForCatch(page)
   expect(await snapshot(reader)).toEqual(full)
   await button(page, 'Thả cá').click()
@@ -326,6 +335,7 @@ test('G06 switch, cancel, pause via journal, timeout and reload while casting', 
   await page.mouse.click(520, 300)
   await expect(hud).toHaveAttribute('data-phase', 'Casting')
   await page.reload()
+  await enterFarm(page)
   await expect(button(page, 'Bàn tay')).toHaveAttribute('aria-pressed', 'true')
   expect((await snapshot(page))!.data.journal).toEqual({})
   expect(errors).toEqual([])

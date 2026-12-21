@@ -1,3 +1,4 @@
+import { enterFarm } from './support'
 import { expect, test } from '@playwright/test'
 import { forecast, now } from '../weather'
 import { open, snapshot } from './support'
@@ -33,7 +34,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
       Object.assign(farm.plots[id]!, { tilled:true, moisture:40, cropId:'lettuce' })
     const errors = await open(page,farm,'reality')
     const hud = page.locator('.weather-hud')
-    const panel = page.locator('.weather')
+    const panel = page.locator('.sky')
     const button = (name:RegExp) => page.getByRole('button',{name})
     const choose = (name:RegExp) => touch ? button(name).tap() : button(name).click()
     const menu = async () => {
@@ -93,6 +94,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
     expect(stored+JSON.stringify(after)).not.toMatch(/35\.12345|138\.67891|latitude|longitude/)
     await context.setOffline(false)
     await page.reload()
+    await enterFarm(page)
     await expect(hud).toContainText('Đà Lạt · Cache')
     await expect(page.locator('html')).not.toHaveAttribute('data-asked','yes')
     expect(calls).toHaveLength(2)
@@ -113,11 +115,11 @@ test('08B W10 denied falls back without transmitting a local position', async ({
   const errors = await open(page,undefined,'reality')
   await expect(page.locator('.weather-hud')).toContainText('Live')
   await page.keyboard.press('Escape')
-  await page.locator('.weather-entry').press('Enter')
+  await page.locator('[data-return=weather]').press('Enter')
   await page.getByRole('button',{name:/Dùng vị trí/}).press('Enter')
-  await expect(page.locator('.forecast')).toContainText('bị từ chối')
+  await expect(page.locator('.sync')).toContainText('bị từ chối')
   await page.getByRole('button',{name:'Quay lại'}).press('Enter')
-  await expect(page.locator('.weather-entry')).toBeFocused()
+  await expect(page.locator('[data-return=weather]')).toBeFocused()
   await page.keyboard.press('Escape')
   await expect(page.locator('.weather-hud')).toContainText('Đà Lạt · Cache')
   expect(calls).toBe(1)

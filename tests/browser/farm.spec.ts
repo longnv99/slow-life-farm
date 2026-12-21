@@ -1,3 +1,4 @@
+import { enterFarm, settingsGroup } from './support'
 import { test, expect, type Page } from '@playwright/test'
 import { openAtPorch, open, snapshot, walk } from './support'
 import { act, advance, createFarm } from '../../src/farm/farm'
@@ -130,19 +131,26 @@ test.describe('farm desktop', () => {
     await page.getByRole('button', { name: 'Nhổ cây' }).click()
     await page.getByRole('button', { name: 'Giữ cây' }).click()
     await expect(panel).toContainText('Cà rốt')
-    await press('i')
-    await page.getByRole('button', { name: '4×' }).click()
+    await press('Escape')
+    await settingsGroup(page, 'Chung')
+    await page.getByLabel('Tốc độ nông trại').selectOption({label:'4×'})
     await expect.poll(async () => (await snapshot(page))?.data.speed).toBe(4)
     const saved = (await snapshot(page))!
     await page.waitForTimeout(1300)
     expect(await snapshot(page)).toEqual(saved)
     await snap(page, 'bag')
     await page.reload()
+    await enterFarm(page)
     await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
     await expect(page.locator('footer')).toBeVisible()
     await press('i')
+    await page.locator('.wallet').click()
     await expect(page.locator('.bag')).toContainText('5 hạt · 0 rau')
-    await expect(page.getByRole('button', { name: '4×' })).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Escape')
+    await settingsGroup(page, 'Chung')
+    await expect(page.getByLabel('Tốc độ nông trại')).toHaveValue('4')
     expect((await snapshot(page))!.data.plots['plot-2']!.growthMinutes).toBeLessThanOrEqual(
       saved.data.plots['plot-2']!.growthMinutes + 0.08,
     )
@@ -153,9 +161,9 @@ test.describe('farm desktop', () => {
     const bad = createFarm()
     bad.inventory.fertilizer = -1
     await open(page, bad)
-    await expect(page.getByRole('alert')).toContainText('Đã dừng làm vườn')
+    await expect(page.locator('.save-error')).toContainText('Đã dừng ghi')
     await page.keyboard.press('i')
-    await page.getByRole('button', { name: '4×' }).click()
+    await expect(page.locator('.stock-foot .primary')).toBeDisabled()
     expect((await snapshot(page))?.data).toEqual(bad)
   })
 
@@ -170,6 +178,7 @@ test.describe('farm desktop', () => {
     await page.keyboard.press('e')
     await expect(page.locator('.inspector')).toContainText('Đã xới')
     await page.reload()
+    await enterFarm(page)
     await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
     const after = (await snapshot(page))!.data
     expect(after.inventory.lettuce).toBe(2)
@@ -283,7 +292,9 @@ test.describe('live farm', () => {
     await expect(panel).toContainText('Ẩm 40%')
     await expect(page.locator('html')).toHaveAttribute('data-audio-played', 'true')
     await tap('Tạm dừng')
-    await tap('4×')
+    await settingsGroup(page, 'Chung')
+    await page.getByLabel('Tốc độ nông trại').selectOption({label:'4×'})
+    await page.keyboard.press('Escape')
     await tap('Tiếp tục')
     const start = Date.now()
     for (const [phase, label] of [
