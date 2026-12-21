@@ -457,7 +457,7 @@ test('SAVE-05 no Web Locks, stale revision cannot overwrite another client', asy
 })
 
 for (const viewport of [{ width: 667, height: 375 }, { width: 1366, height: 768 }])
-test('UI-01 Pause focus, quantity and committed round trip' + (viewport.width === 667 ? '' : ' desktop 1366 × 768'), { tag: '@cloud' }, async ({ page }) => {
+test((viewport.width === 667 ? 'UI-01' : 'UI-01 desktop 1366 × 768') + ' Pause focus, quantity and committed round trip', { tag: '@cloud' }, async ({ page }) => {
   await page.setViewportSize(viewport)
   const farm = createFarm()
   farm.inventory.strawberry = 12
