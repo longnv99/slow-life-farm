@@ -41,3 +41,9 @@ node measurements/perf.mjs
 ```
 
 PNG nguồn trong test-results/ui101, chuyển WebP bằng ImageMagick quality 93 cho nền và 94 cho ảnh màn hình. Fontconfig kiểm glyph. Kiểm cú pháp node --check, Lightning CSS và html5lib riêng. Bản HTML đơn nhúng CSS, JS, ảnh, font và giấy phép, phát sinh bên ngoài repo để tránh nhân bản ảnh. Probe offline dùng trang rỗng setContent không kết nối mạng.
+
+### Kết quả D và E
+
+Trên e3249ea, chạy `npm run test:plan -- --session ui101r1 --base 0ab52eb --workers 1` rồi `npm run test:changed -- --session ui101r1 --base 0ab52eb --workers 1`. T0/P0 static PASS 138 ms, exit 0. `npm run test:report -- --session ui101r1` xác nhận một lượt tĩnh, 0 ca browser runner, 0 tái dùng, không queue mới. Kiểm riêng 120 tham chiếu tài liệu nội bộ, 32 WebP trong thư mục, 4 HTML, 5 CSS, JS/MJS và JSON. Không đổi src, public, tests, package, workflow hoặc hồ sơ cũ trong evidence. Bản bổ sung sau D chỉ ghi biên bản.
+
+Plan E `--mode delta --session ui101r1` báo thiếu snapshot final hợp lệ sau T0. Theo D108 dùng lại cặp plan và changed trên base tích lũy, vẫn chỉ kiểm tĩnh. Không dùng lượt này thay thế số đo hay mở gate.
