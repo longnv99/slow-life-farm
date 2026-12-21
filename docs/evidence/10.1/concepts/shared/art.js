@@ -27,6 +27,8 @@ const drawings={
   tomato:'<path fill="#df5e39" d="M6 33C7 14 22 13 32 17C50 10 59 22 58 36C57 60 7 64 6 33Z"/><path fill="#64873d" d="M30 17L28 6L34 5L33 17L51 15L40 21L48 28L33 24L22 30L24 23L14 18Z"/><path stroke="#ffd99c" d="M15 28L13 34"/>',
   egg:'<path fill="#e9bc87" d="M12 37C12 22 26 5 32 6C46 8 54 28 52 40C47 64 11 61 12 37Z"/><path stroke="#fff6df" stroke-width="5" d="M21 33Q22 24 29 18"/>',
   seed:'<path fill="#e7bd7d" d="M14 6H50V57H14Z"/><path fill="#fff3ce" d="M14 13H50V48H14Z"/><path fill="#759950" d="M31 40Q14 20 43 19Q45 34 31 40Z"/><path d="M26 44L37 27"/>',
+  carrotSeed:'<path fill="#f7db9a" d="M14 6H50V57H14Z"/><path fill="#fdeccb" d="M14 13H50V48H14Z"/><path fill="#78a345" d="M33 26L32 16L38 21L45 19L39 28Z"/><path fill="#df802f" d="M21 44L31 24Q39 21 40 30Z"/>',
+  fertilizer:'<path fill="#966742" d="M23 19L15 8L31 12L48 9L40 19Q69 55 37 55H23Q-1 54 23 19Z"/><path fill="#f9d294" d="M21 17H42V22H21ZM19 30H45V47H19Z"/><path fill="#5f8548" d="M28 42Q23 33 38 32Q38 44 28 42Z"/>',
   hen:'<path fill="#e3a554" d="M12 26Q10 10 24 12Q34 12 35 31Q49 34 56 21Q62 52 32 53Q11 51 12 26Z"/><path fill="#b44633" d="M18 12Q14 3 23 8Q33 1 29 14Z"/><path fill="#fff2ce" d="M14 24L3 28L14 31ZM26 32Q33 26 47 38Q32 52 26 32Z"/><circle cx="20" cy="22" r="2"/>',
   salad:'<path fill="#8daf5b" d="M10 31Q6 14 21 19Q29 4 35 15Q53 7 54 30Z"/><circle cx="24" cy="25" r="8" fill="#e46a48"/><path fill="#e1b87a" d="M4 29H60Q55 52 32 52Q9 52 4 29Z"/><path d="M10 37H54M20 53H44"/>'
 }

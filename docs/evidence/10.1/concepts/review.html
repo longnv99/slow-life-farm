@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slow Life · Phòng duyệt giao diện</title>
+<link rel="stylesheet" href="shared/review.css">
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg width="50" height="48" viewBox="0 0 50 48" aria-hidden="true"><circle cx="29" cy="17" r="11" fill="#e4b361"/><path fill="#407162" d="M4 31L18 4L32 31ZM23 31L34 12L45 31Z"/><path d="M3 34H47M11 38H37M18 42H29" stroke="#407162" stroke-width="2" stroke-linecap="round"/></svg>
+    <div>Slow Life<small>Phòng duyệt giao diện</small></div>
+  </div>
+  <nav aria-label="Hướng thiết kế" id="themes"></nav>
+  <label class="compare">So sánh<select id="compare" aria-label="So sánh"><option value="">Từng mẫu</option><option>AB</option><option>AC</option><option>BC</option><option>ABC</option></select></label>
+</header>
+<div id="tools">
+  <label>Màn hình<select id="screen" aria-label="Màn hình"></select></label>
+  <label>Trạng thái<select id="state" aria-label="Trạng thái"></select></label>
+  <label>Cảnh<select id="sky" aria-label="Cảnh"><option value="day">Ban ngày</option><option value="night">Ban đêm</option><option value="rain">Mưa</option></select></label>
+  <label>Khung nhìn<select id="size" aria-label="Khung nhìn"><optgroup label="Desktop"><option>1920×1080</option><option selected>1366×768</option><option>1024×768</option></optgroup><optgroup label="Mobile"><option>844×390</option><option>667×375</option><option>390×844</option></optgroup></select></label>
+  <div class="toolbar">
+    <button id="reset" aria-label="Đặt lại mẫu" title="Đặt lại mẫu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+    <button id="motion" aria-pressed="true">Chuyển động</button>
+    <button id="pixel" aria-pressed="false">1:1</button>
+    <button id="full" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button>
+  </div>
+</div>
+<main id="wall" aria-label="Prototype tương tác"></main>
+<footer><div id="notes"></div><button id="kit">Màu · Chữ · Icon · Thành phần</button></footer>
+<div id="mobile"><button id="options" aria-expanded="false">Tùy chọn</button><button id="prev" aria-label="Mẫu trước">←</button><button id="next" aria-label="Mẫu sau">→</button></div>
+<script src="shared/review.js"></script>
+</body></html>
