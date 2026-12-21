@@ -111,7 +111,13 @@ document.addEventListener('keydown',e=>{
   }
 })
 window.addEventListener('message',event=>{
-  if(!frames().some(f=>f.contentWindow===event.source)||event.data?.kind!=='sl-view')return
+  if(!frames().some(f=>f.contentWindow===event.source))return
+  if(event.data?.kind==='sl-focus'){
+    shrink()
+    by('themes').querySelector('button[aria-pressed=true]').focus()
+    return
+  }
+  if(event.data?.kind!=='sl-view')return
   saved={...event.data,kind:'sl-sync'}
   for(const f of frames())if(f.contentWindow!==event.source)f.contentWindow.postMessage(saved,'*')
 })

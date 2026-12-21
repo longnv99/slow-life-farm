@@ -393,6 +393,11 @@ app.addEventListener('input',e=>{
   else draw(id)
 })
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&e.shiftKey&&parent!==window){
+    e.preventDefault()
+    parent.postMessage({kind:'sl-focus'},'*')
+    return
+  }
   if(e.ctrlKey||e.metaKey||e.altKey||s.busy)return
   if(e.repeat&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return}
   if(e.key==='Escape'){e.preventDefault();return leave()}
