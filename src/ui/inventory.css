@@ -13,38 +13,8 @@
   border: 1px solid #d5b278; border-radius: 20px; white-space: nowrap;
 }
 .stock-title button { width: auto; }
-.stock-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-.stock-grid {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; padding: 6px;
-  margin: 6px -6px 0; overflow-y: auto; max-height: min(325px,46dvh);
-}
-.stock-grid button, .quiet, .stock-tabs button[aria-pressed=false] {
-  color: #2a4a3b; background: #fffaf1; border: 1px solid #d4d3bd;
-}
-.stock-grid button {
-  flex-direction: column; padding: 8px 2px; font-size: 14px; line-height: 1.3; min-height: 95px;
-}
-.stock-grid svg { width: 54px; height: 36px; margin-bottom: 4px; }
-.stock-grid span { color: #725027; }
-.stock-grid button[aria-pressed=true] { background: #e0e8d2; border-color: #486647; box-shadow: inset 0 0 0 1px #486647; }
-.stock-grid button:hover, .quiet:hover, .stock-tabs button[aria-pressed=false]:hover { background: #f5e8ca; }
-.stock-grid p { grid-column: 1/-1; text-align: center; }
-.stock-detail {
-  background: #e7e5d6; border-radius: 16px; padding: 18px; display: flex;
-  flex-direction: column; gap: 7px; font-size: 14px; min-width: 0;
-}
-.stock-detail strong { font: 23px/1.2 Cambria,serif; }
-.stock-detail button { font-size: 15px; }
-.quantity { margin: 6px 0; gap: 4px; }
-.quantity button { width: auto; min-width: 44px; white-space: nowrap; flex-shrink: 0; }
-.quantity input {
-  margin: 0; min-width: 0; height: 44px; text-align: center; font: inherit; font-size: 16px;
-  border-radius: 10px; border: 1px solid #98a58d; background: #fffbf4; color: #23433a;
-}
-.stock-extra { margin-top: 12px; border-top: 1px solid #cccbb8; padding-top: 12px; flex-wrap: wrap; }
-.stock-extra .speeds { flex: 1; }
-.stock-extra .speeds button { white-space: nowrap; min-width: 44px; }
-.stock-summary { font-size: 12px; gap: 2px 10px; }
+.kitchen .quiet { background:#fffaf1; color:#2a4a3b; border:1px solid #d4d3bd }
+.kitchen .quiet:hover { background:#f5e8ca }
 .receipt { font-weight: 600; }
 .receipt:empty { display: none; }
 .inventory .stock-detail p { margin: 0; }
@@ -56,30 +26,95 @@
   .market { padding: 10px 14px; font-size: 13px; }
   .stock-title h2 { font-size: 25px; }
   .stock-title { margin-bottom: 6px; }
-  .stock-body { gap: 10px; grid-template-columns: 1.3fr 1fr; }
-  .stock-grid { gap: 5px; margin-top: 1px; max-height: 47dvh; }
-  .stock-grid button { font-size: 12px; min-height: 76px; padding: 4px 1px; }
-  .stock-grid svg { height: 27px; }
-  .stock-detail { padding: 10px; gap: 4px; font-size: 13px; }
-  .stock-detail strong { font-size: 19px; }
-  .stock-detail button { font-size: 14px; }
-  .stock-detail .quantity { margin: 0; }
-  .stock-extra { padding-top: 6px; margin-top: 6px; }
 }
-@media (max-width:600px) {
-  .stock-body { grid-template-columns: 1fr; }
-  .stock-title h2 { font-size: 21px; }
-  .stock-title b { padding: 5px 8px; }
-  .stock-grid { max-height: 32dvh; }
-  .stock-detail { padding: 14px; gap: 6px; }
-  .stock-summary { width: 100%; }
-}
-
 @media (min-width:640px) and (max-width:750px) {
   .place { top: 87px; }
 }
 
-.herd-book { flex-basis:100%; line-height:1.7 }
-.herd-book summary { cursor:pointer; font-weight:600 }
-.stock-tabs button { font-size:14px; padding-inline:4px }
-@media(max-width:760px){.stock-tabs button{font-size:12px}}
+
+dialog.cozy.market { width:min(85vw,151dvh,1590px) }
+.cozy .inventory { max-height:min(89dvh,var(--available) - 4px); padding:0 var(--gap) var(--gap) }
+.cozy .stock-title {
+  gap:12px; margin:0 0 var(--gap); padding:6px 1%; flex-wrap:wrap;
+  background:var(--line) bottom/100% 1px no-repeat;
+}
+.cozy .stock-title :is(b,h2) { display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0 }
+.cozy .stock-title h2 { font-size:clamp(24px,3.25vw,60px) }
+.cozy .stock-title h2 img { width:clamp(42px,6vw,112px) }
+.cozy .stock-title b {
+  font-size:clamp(16px,2.1vw,38px); color:inherit; white-space:normal;
+  border:1px solid var(--edge); border-radius:60px; box-shadow:var(--rim),var(--lift); background:var(--paper);
+}
+.cozy .stock-title b img { width:1.4em }
+dialog.cozy .close-stock { width:max(44px,5vw); height:max(44px,5vw); border-radius:50%; padding:0 }
+.cozy .close-stock svg { width:55%; stroke-width:3.5 }
+.stock-body { display:grid; grid-template-columns:minmax(0,1.61fr) minmax(0,1fr); gap:var(--gap) }
+.stock-tabs { flex-wrap:wrap; gap:6px }
+dialog.cozy .stock-tabs button { flex:1 1 108px; font-size:clamp(16px,2vw,38px); padding:6px; flex-wrap:wrap }
+.stock-grid {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(6px,.72vw,14px);
+  margin:var(--gap) 0 10px;
+}
+.cozy .stock-grid :is(button,i) {
+  min-width:44px; min-height:44px; aspect-ratio:1; padding:0; border-radius:clamp(12px,1.5vw,28px);
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr);
+  align-items:center; justify-items:center;
+}
+dialog.cozy .stock-grid :is(button:not([aria-pressed=true]),i) {
+  background:#ffefc53d; border:1px solid #fff4d3a6; box-shadow:var(--rim),0 5px 10px #41240947;
+}
+.cozy .stock-grid :is(img,svg,span) { grid-area:1/1; width:80%; height:80% }
+.cozy :is(.stock-grid,.portrait) img + img { width:50%; height:50%; place-self:end start; transform:translate(10%,-10%) rotate(-10deg) }
+.cozy .stock-grid:not(.offers) span {
+  place-self:end; width:auto; height:auto; max-width:100%; color:var(--ink); z-index:1;
+  background:#fff4dbf7; border-radius:.6em; padding:0 .24em; font-size:clamp(14px,1.55vw,28px); line-height:1.28;
+}
+.cozy .stock-grid:not(.offers) [aria-pressed=true] span { background:var(--forest); color:var(--cream) }
+.stock-grid p { grid-column:1/-1; text-align:center }
+.stock-grid.offers { grid-template-columns:repeat(auto-fit,minmax(min(182px,100%),1fr)) }
+dialog.cozy .offers button { display:flex; aspect-ratio:auto; flex-direction:column; padding:10px }
+.cozy .offers span { color:inherit; width:auto; height:auto; font-weight:500 }
+.totals { padding:0 8px }
+.stock-detail {
+  display:flex; flex-direction:column; justify-content:center; text-align:center; min-width:0; gap:6px;
+  padding:clamp(10px,1.25vw,24px); border-radius:clamp(20px,2.5vw,44px);
+  box-shadow:var(--rim),inset 0 0 20px #fff1d664; background:radial-gradient(ellipse at 45% 39%,#fff4d987,transparent 69%),#ffefcc73;
+}
+.stock-detail strong { font-size:clamp(22px,2.7vw,52px); background:var(--line) bottom/100% 1px no-repeat; padding-bottom:5px }
+.stock-detail .portrait { display:grid; width:min(100%,14vw,24dvh); aspect-ratio:1; align-self:center }
+.stock-detail .portrait :is(svg,img) { grid-area:1/1; width:100%; height:100%; filter:drop-shadow(8px 11px 8px #45210961) }
+.quantity { flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:8px }
+.quantity b { flex-basis:100%; font-size:1.15em }
+dialog.cozy .quantity button { width:auto; padding:6px 10px }
+dialog.cozy .quantity :is(input,button[aria-label]) { font-size:1.35em; min-height:max(44px,3.6vw) }
+dialog.cozy .quantity input { width:4.8em; max-width:100%; text-align:center; padding:4px; border:1px solid var(--forest) }
+dialog.cozy .stock-detail .primary { font-size:clamp(18px,2vw,38px); flex-wrap:wrap }
+.stock-extra { margin-top:var(--gap); border-top:1px solid var(--edge); padding-top:12px; flex-wrap:wrap; gap:12px }
+.stock-extra .speeds { flex:1 1 320px }
+.herd-book { flex:1 1 270px; line-height:1.7 }
+.cozy .herd-book summary { padding:12px }
+.cozy .stock-summary { flex-basis:100%; grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr)) }
+@media (max-height:550px), (max-width:950px) {
+  dialog.cozy.market { width:96vw }
+  .cozy .inventory { max-height:calc(var(--available) - 4px) }
+  .cozy .stock-title { gap:6px; padding:5px; margin-bottom:8px }
+  .cozy .stock-title b { padding:4px 8px }
+  .cozy .stock-title h2 img { width:40px }
+  .stock-body { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) }
+  .cozy .stock-detail,.cozy .totals { font-size:14px }
+  .cozy .stock-detail { justify-content:start; gap:4px }
+  .cozy .stock-detail .portrait { width:min(90px,16dvh) }
+  .cozy .quantity { gap:4px }
+  dialog.cozy .quantity button { padding:4px }
+  dialog.cozy .quantity input { width:3.6em }
+  dialog.cozy .stock-detail .primary { padding:4px }
+}
+@media (max-width:620px) {
+  .stock-body { grid-template-columns:minmax(0,1fr) }
+  .cozy .stock-title h2 { font-size:20px }
+  .cozy .stock-detail .portrait { width:106px }
+  .cozy .stock-detail { padding:10px }
+  .cozy .stock-tabs .picture { width:28px }
+  .cozy .totals { text-align:center }
+}
+@media (max-width:345px) { .stock-grid { grid-template-columns:repeat(4,minmax(0,1fr)) } }

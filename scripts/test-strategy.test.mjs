@@ -683,3 +683,13 @@ test('VA-08A layout, panel, decorations and kitchen retain the cabin journeys',(
   checkUnits(p,[...core,'fixtures','world','decor','cooking'])
   for(const suite of ['fixtures','decor','cooking','target','loading']) includes(p,suite)
 })
+
+test('UI-01 cozy panel and local artwork retain inventory, controls and save coverage', () => {
+  for (const file of ['cozy/Cozy.tsx', 'cozy/theme.css', 'cozy/bag.webp', 'cozy/fonts/be-vietnam-pro-latin-500-normal.woff2']) {
+    const result = plan(['src/ui/' + file], { task: 'sub-phase' })
+    assert.equal(result.tier, 'T2')
+    checkUnits(result, core)
+    includes(result, 'inventory')
+    includes(result, 'controls')
+  }
+})

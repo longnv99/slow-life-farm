@@ -158,6 +158,10 @@ export function Result({ session }: { session: FarmSession }) {
   useEffect(() => {
     ref.current?.showModal()
   }, [])
+  useEffect(() => {
+    if (panel) ref.current?.querySelector('button')?.focus()
+    else ref.current?.querySelector<HTMLButtonElement>('button:enabled')?.focus()
+  }, [panel])
   const { inventory, journal, pendingCatch } = session.farm
   const c = pendingCatch!
   const id = c.species
@@ -168,11 +172,11 @@ export function Result({ session }: { session: FarmSession }) {
     return (
       <dialog
         ref={ref}
-        className={panel === 'storage' ? 'market' : ''}
+        className={panel === 'storage' ? 'cozy market' : 'cozy'}
         aria-labelledby="pause-heading"
         onCancel={(event) => {
           event.preventDefault()
-          setPanel(null)
+          if (!session.exchanging && !ref.current?.querySelector('[aria-busy=true]')) setPanel(null)
         }}
       >
         {panel === 'storage' ? (

@@ -1,6 +1,6 @@
 # Giao diện Cozy · chuẩn Phase 10
 
-**Đích**. Từ cảnh chơi luôn biết đang cầm gì, sẽ tác động vào đâu, đã ghi chưa và cách hủy. Kế thừa [UX_ART](UX_ART.md) và [ma trận](INTERACTION_MATRIX.md). [D131](DECISIONS.md#d131) chốt **Cozy Soft Glass**. [Sáu màn](evidence/10.1/soft-glass/README.md) · [Tất cả token và thành phần](evidence/10.1/soft-glass/system.md) · [Kiểm chứng](evidence/10.1/soft-glass/verification.md). Đã áp dụng trong prototype vòng 2. Chưa đổi CSS game.
+**Đích**. Từ cảnh chơi luôn biết đang cầm gì, sẽ tác động vào đâu, đã ghi chưa và cách hủy. Kế thừa [UX_ART](UX_ART.md) và [ma trận](INTERACTION_MATRIX.md). [D131](DECISIONS.md#d131) chốt **Cozy Soft Glass**. [Sáu màn](evidence/10.1/soft-glass/README.md) · [Tất cả token và thành phần](evidence/10.1/soft-glass/system.md) · [Kiểm chứng](evidence/10.1/soft-glass/verification.md). Đã duyệt vòng 2 tại 1ac21a6. [D133](DECISIONS.md#d133) áp dụng giới hạn trong game. [Bản đồ thành phần và phép đo](evidence/10.1/implementation/README.md). Chỉ Tạm dừng, Túi, Kho, quầy dùng chung, cảnh báo và xác nhận sử dụng bảng mới. HUD chỉ thêm dấu chọn và focus.
 
 | Nhóm | Quy ước | Kiểm thử |
 |---|---|---|

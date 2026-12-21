@@ -1,0 +1,45 @@
+import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react'
+import type { CropId } from '../../farm/config'
+import './theme.css'
+
+const images = import.meta.glob<string>('./*.webp', { eager: true, import: 'default' })
+type Icon = CropId | 'gear' | 'book' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
+
+export function Picture({ name }: { name: Icon }) {
+  return <img className="picture" alt="" draggable={false} src={images['./' + name + '.webp']} />
+}
+
+export function Choice({ selected, ...props }: ComponentProps<'button'> & { selected: boolean }) {
+  return <button type="button" aria-pressed={selected} {...props} />
+}
+
+export function Slider(props: ComponentProps<'input'>) {
+  return <input type="range" {...props} />
+}
+
+export function Toast({ children }: { children: ReactNode }) {
+  return <div role="status" className="receipt">{children}</div>
+}
+
+export function Warning() {
+  return <svg className="warning" viewBox="0 0 24 24" aria-hidden="true" strokeWidth="2">
+    <path d="M12 2 1 22H23ZM12 9v5m0 4v.1" />
+  </svg>
+}
+
+export function SaveAlert({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => { ref.current?.showModal() }, [])
+  return <dialog ref={ref} className="cozy save-error" aria-label="Cảnh báo lưu"
+    onCancel={event => event.preventDefault()}>
+    <Warning />
+    <div role="alert">{children}</div>
+  </dialog>
+}
+
+export function PauseTitle() {
+  return <>
+    <div className="lake-mark" aria-hidden="true" />
+    <h2 id="pause-heading">Tạm dừng</h2>
+  </>
+}

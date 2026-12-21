@@ -1,3 +1,4 @@
+import { Slider } from './cozy/Cozy'
 import { useState } from 'react'
 import { actions, allowed, defaultControls, keyName, normalizeKey, type Action, type Controls } from '../input/controls'
 import { tools } from '../world/layout'
@@ -26,7 +27,7 @@ export function ControlSettings({ controls, change }: Props) {
   return <section className="controls">
     <label className="camera-control">
       Độ nhạy vuốt <span aria-hidden="true">{controls.touchSensitivity.toFixed(1)}×</span>
-      <input type="range" min=".5" max="2" step=".1" value={controls.touchSensitivity}
+      <Slider min=".5" max="2" step=".1" value={controls.touchSensitivity}
         aria-valuetext={controls.touchSensitivity.toFixed(1) + '×'}
         onChange={e => change({ ...controls, touchSensitivity: e.target.valueAsNumber })} />
     </label>

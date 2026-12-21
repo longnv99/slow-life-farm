@@ -1,54 +1,57 @@
 import { offers, type Purchase } from '../farm/expansion'
 import { species } from '../animals/config'
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { balance, crops, seed, type CropId } from '../farm/config'
 import type { FarmSession } from '../farm/session'
 import { ids, type FishId } from '../fishing/config'
 import { catalog, slots, type Item } from '../inventory/items'
 import { needsSeeds, relief, trade, type Order } from '../inventory/trade'
 import type { Supply } from '../input/input'
-import { Produce } from './Garden'
+import { Choice, Picture, Toast } from './cozy/Cozy'
 import { FishArt } from './Fishing'
 import { Dish } from './Kitchen'
 import type { RecipeId } from '../farm/homestead'
 import './inventory.css'
 
-function Art({ item }: { item: Item }) {
+function Art({ item, detail = false }: { item: Item; detail?: boolean }) {
   if (item.category === 'meal') return <Dish id={item.id as RecipeId} />
   const icon = item.icon
   if (ids.includes(icon as FishId)) return <FishArt id={icon as FishId} />
-  if (icon === 'milk' || icon === 'goatMilk' || icon === 'wool' || icon === 'duckEgg')
+  if (icon === 'wool' || icon === 'duckEgg' || icon === 'goatMilk')
     return (
       <svg viewBox="0 0 32 32" stroke="#755031" strokeWidth="1.3" fill="#fff9df" aria-hidden="true">
         {icon === 'wool' ? (
-          <path
-            fill="#fff9df"
-            d="M5 14Q1 6 10 7Q14 0 20 6Q30 5 27 15Q34 22 24 24Q20 31 14 26Q5 29 5 22Q0 18 5 14 M10 16q6-10 11 0t-8 3"
-          />
+          <path fill="#fff9df" d="M5 14Q1 6 10 7Q14 0 20 6Q30 5 27 15Q34 22 24 24Q20 31 14 26Q5 29 5 22Q0 18 5 14 M10 16q6-10 11 0t-8 3" />
         ) : icon === 'duckEgg' ? (
           <ellipse fill="#c8e6d3" cx="16" cy="16" rx="10" ry="13" />
         ) : (
           <>
             <path fill="#fffaf1" d="M12 4h8v6l4 6v12H8V16l4-6Z" />
-            <path fill={icon === 'milk' ? '#78adc2' : '#af7953'} d="M11 3h10v4H11ZM8 17h16v7H8Z" />
+            <path fill="#af7953" d="M11 3h10v4H11ZM8 17h16v7H8Z" />
           </>
         )}
       </svg>
     )
-  if (icon === 'egg' || icon === 'fertilizer')
-    return (
-      <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#805939" strokeWidth="1.3">
-        {icon === 'egg' ? (
-          <path d="M16 2C7 2 0 29 16 29S25 2 16 2Z" fill="#edb882" />
-        ) : (
-          <>
-            <path fill="#cfa46f" d="M11 8 8 3h16l-3 5c12 18 8 21-5 21S-1 26 11 8Z" />
-            <path d="M10 8h12M9 10h14M12 23q-1-9 9-9 0 9-9 9Z" fill="#98ba6a" />
-          </>
-        )}
-      </svg>
-    )
-  return <Produce id={icon as CropId} />
+  return <>
+    <Picture name={detail && item.id === 'strawberry' ? 'berries' : icon as CropId | 'egg' | 'milk' | 'fertilizer'} />
+    {item.category === 'seed' && <Picture name="seed" />}
+  </>
+}
+
+function Quantity({ number, change, maximum, busy }: {
+  number: string; change: (value: string) => void; maximum: number; busy: boolean
+}) {
+  const value = /^\d+$/.test(number) ? Number(number) : 0
+  return <div className="quantity">
+    <b>Số lượng</b>
+    <button aria-label="Giảm" aria-disabled={busy || value <= 1} title="Tối thiểu 1"
+      onClick={() => { if (!busy && value > 1) change(String(value - 1)) }}>−</button>
+    <input aria-label="Số lượng" inputMode="numeric" maxLength={6} value={number} disabled={busy}
+      onChange={e => change(e.target.value)} />
+    <button aria-label="Tăng" aria-disabled={busy || value >= maximum} title={'Tối đa ' + maximum}
+      onClick={() => { if (!busy && value < maximum) change(String(value + 1)) }}>+</button>
+    <button disabled={busy || !maximum} onClick={() => change(String(maximum))}>Tất cả</button>
+  </div>
 }
 
 type Props = {
@@ -68,6 +71,7 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
   const [selected, select] = useState<string | undefined>()
   const [number, setNumber] = useState('1')
   const [message, setMessage] = useState('')
+  const receipt = useRef<HTMLDivElement>(null)
   const [busy, setBusy] = useState(false)
   const kind = shop ? (second ? 'sell' : 'buy') : second ? 'withdraw' : 'deposit'
   const stock = kind === 'withdraw' ? farm.storage : farm.inventory
@@ -89,32 +93,35 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
     setMessage('')
   }
   async function submit(next: Order | Purchase | 'relief') {
+    if (!ready || session.exchanging) return
     setBusy(true)
     const result = await session.exchange(farm, next)
-    choose('')
+    if (session.status === 'ready') choose('')
     setMessage(result)
     setBusy(false)
+    receipt.current?.focus()
   }
   const gift = needsSeeds(farm) && mode !== 'pending' && relief(farm)
   const bag = 'Túi · ' + slots(farm.inventory) + '/' + balance.slots + ' ô'
   const home = 'Kho · ' + slots(farm.storage) + '/' + balance.storageSlots + ' ô'
 
   return (
-    <div className="inventory">
+    <div className="inventory" aria-busy={busy}>
       <div className="stock-title">
-        <h2 id="pause-heading">{shop ? 'Quầy nông sản' : 'Túi & kho nhà'}</h2>
-        <b>{farm.money} xu</b>
-        <button className="quiet" onClick={close} disabled={busy}>
-          {mode === 'pending' ? 'Quay lại' : 'Tiếp tục'}
+        <h2 id="pause-heading"><Picture name={shop ? 'coin' : 'bag'} />{shop ? 'Quầy nông sản' : 'Túi đồ'}</h2>
+        <b><Picture name="coin" />{farm.money} xu</b>
+        <button className="close-stock" onClick={close} disabled={busy}
+          aria-label={mode === 'pending' ? 'Quay lại' : 'Tiếp tục'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" /></svg>
         </button>
       </div>
       <div className="stock-body">
         <div className="stock-list">
-          <div className="stock-tabs">
+          <div className="stock-tabs" role="group" aria-label={shop ? 'Giao dịch' : 'Nơi cất đồ'}>
             {(shop ? ['Mua vật tư', 'Bán từ túi', 'Mở rộng'] : [bag, home]).map((label, index) => (
-              <button
-                key={index}
-                aria-pressed={index === (expanding ? 2 : +second)}
+              <Choice
+                key={index} aria-label={label}
+                selected={index === (expanding ? 2 : +second)}
                 disabled={busy || (mode === 'pending' && !!index)}
                 onClick={() => {
                   expand(index === 2)
@@ -122,37 +129,42 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
                   choose()
                 }}
               >
-                {label}
-              </button>
+                {shop ? label : <><Picture name={index ? 'chest' : 'bag'} />{index ? 'Kho nhà' : 'Túi của tôi'}</>}
+              </Choice>
             ))}
           </div>
-          <div className="stock-grid">
+          {mode === 'pending' && <p>Cá đang chờ. Chỉ có thể cất bớt đồ, sau đó quay lại bằng nút đóng.</p>}
+          <div className={expanding ? 'stock-grid offers' : 'stock-grid'}>
             {options.map((o) => (
-              <button key={o.id} disabled={busy} aria-pressed={option === o} onClick={() => choose(o.id)}>
+              <Choice key={o.id} disabled={busy} selected={option === o} onClick={() => choose(o.id)}>
                 <strong>{o.name}</strong>
                 <span>{o.blocked || o.price + ' xu'}</span>
-              </button>
+              </Choice>
             ))}
             {!expanding &&
               list.map((i) => (
-                <button
+                <Choice
                   key={i.id}
                   disabled={busy}
-                  aria-pressed={item === i}
+                  selected={item === i}
                   aria-label={i.name}
+                  aria-description={kind === 'buy' ? i.buy + ' xu' : 'Số lượng ' + stock[i.id]}
+                  title={i.name}
                   onClick={() => choose(i.id)}
                 >
                   <Art item={i} />
-                  <strong>{i.name}</strong>
                   <span>
                     {kind === 'buy'
                       ? i.buy + ' xu'
                       : '×' + stock[i.id] + (kind === 'sell' ? ' · ' + i.sell + ' xu' : '')}
                   </span>
-                </button>
+                </Choice>
               ))}
-            {!list.length && <p>{shop ? 'Túi chưa có món nào để bán.' : 'Chưa có vật phẩm.'}</p>}
+            {!expanding && !shop && list.length > 0 &&
+              Array.from({ length: Math.max(0, 15 - list.length) }, (_, i) => <i aria-hidden="true" key={i} />)}
+            {!expanding && !list.length && <p>{shop ? 'Túi chưa có món nào để bán.' : 'Chưa có vật phẩm.'}</p>}
           </div>
+          <div className="totals">{bag} · {home}</div>
         </div>
         <div className="stock-detail">
           {expanding ? (
@@ -179,6 +191,7 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
             )
           ) : item && order ? (
             <>
+              <div className="portrait"><Art item={item} detail /></div>
               <strong>{item.name}</strong>
               {item.category === 'meal' && kind === 'deposit' && <div>Thưởng thức ở bàn bếp hoặc bán tại quầy.</div>}
               {item.category === 'seed' && <div>{seedNotes(item.icon as CropId)}</div>}
@@ -194,37 +207,10 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
                   {Math.ceil(stock[item.id]! / item.stackLimit)} chồng · Tối đa {item.stackLimit} mỗi ô
                 </div>
               )}
-              <div className="quantity">
-                <button
-                  disabled={busy || quantity <= 1}
-                  aria-label="Giảm"
-                  onClick={() => setNumber(String(quantity - 1))}
-                >
-                  −
-                </button>
-                <input
-                  aria-label="Số lượng"
-                  inputMode="numeric"
-                  maxLength={6}
-                  value={number}
-                  disabled={busy}
-                  onChange={(e) => setNumber(e.target.value)}
-                />
-                <button
-                  disabled={busy || quantity >= maximum}
-                  aria-label="Tăng"
-                  onClick={() => setNumber(String(quantity + 1))}
-                >
-                  +
-                </button>
-                <button
-                  disabled={busy || !maximum}
-                  onClick={() => setNumber(String(Math.min(maximum, balance.slots * item.stackLimit)))}
-                >
-                  Tất cả
-                </button>
-              </div>
-              <button disabled={!ready || !preview?.ok} onClick={() => void submit(order)}>
+              <Quantity number={number} busy={busy} change={setNumber}
+                maximum={Math.min(maximum, balance.slots * item.stackLimit)} />
+              <button className="primary" disabled={!ready || !preview?.ok} onClick={() => void submit(order)}>
+                <Picture name={kind === 'deposit' ? 'chest' : kind === 'withdraw' ? 'bag' : 'coin'} />
                 {verbs[kind]}
                 {price && preview?.ok ? ' · ' + quantity * price + ' xu' : ''}
               </button>
@@ -252,10 +238,10 @@ export function Inventory({ session, mode, close, equip, children }: Props) {
             ) : (
               <div>{gift.message}</div>
             ))}
-          <div role="status" className="receipt">
-            {busy ? 'Đang lưu…' : message}
+          <div ref={receipt} tabIndex={-1}>
+            <Toast>{busy || session.inventoryPending ? 'Đang lưu…' : message}</Toast>
           </div>
-          {session.status === 'error' && <div>Đã dừng ghi. Mở Tạm dừng để kiểm tra bản lưu.</div>}
+          {session.status === 'error' && <div>Đã dừng ghi. Đóng bảng để kiểm tra bản lưu.</div>}
           {session.status === 'locked' && <div>Chỉ xem · Thẻ khác đang quản lý nông trại.</div>}
           {session.fishing.locked && mode !== 'pending' && <div>Thu cần để chuyển đồ.</div>}
         </div>

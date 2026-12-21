@@ -629,3 +629,12 @@ Chủ dự án cho phép nghiên cứu, dựng và kiểm [ba prototype độc l
 ## D132 · 21/12/2026 · Góc nhìn từ hồ vào nhà
 
 Theo yêu cầu sau D131, [Menu chính và mẫu Tạm dừng](evidence/10.1/soft-glass/README.md) nhìn chéo từ ngoài hồ vào cầu gỗ và cabin. Giữ góc nhìn ra hồ trong bộ chọn. Khi mở Tạm dừng từ cảnh chơi vẫn giữ nguyên cảnh. Chỉ cập nhật prototype độc lập và ảnh chụp, không thêm camera vào game. Phạm vi D85, điểm dừng và UI-01 PARTIAL giữ nguyên.
+
+<a id="d133"></a>
+## D133 · 21/12/2026 · Tích hợp Cozy Soft Glass
+
+Chủ dự án duyệt [vòng 2](evidence/10.1/soft-glass/review.html) tại `1ac21a69afd125b73063731cf37d31c3070345bc`, gồm D132. PR #21 và #22 đã merge. Mốc triển khai trên main là `89eb5ebe9e3974f432a9c12b653689be7a67cd50`.
+
+**Development Acceptance** · Theo D85, cho phép độc lập [10.1](evidence/10.1/implementation/README.md) trong game dù UI-00 PARTIAL. Dùng mẫu 03 và 04 cho Túi, Kho và Tạm dừng trên cảnh hiện tại. Dùng chung thành phần cho cảnh báo lưu và nhổ cây. Xử lý UX06, UX11, UX18 và UX19. Giữ luật giao dịch, phím, camera, H17, steady, local-first và schema. Rủi ro gồm mất focus, nhấn lặp, chậm khi chuyển bảng và chữ phóng lớn. Cho phép commit, push nhánh `phase/10.1-cozy-design-implementation` và một Draft PR vào main. Dừng để chủ dự án duyệt tích hợp. Không mở 10.1A, 10.2 hoặc 10.3, không đổi workflow, merge hay deploy.
+
+**Release Acceptance** · UI-00 và UI-01 PARTIAL. Giữ mọi FAIL, D126/D128 và hàng đợi. QA và chủ dự án kiểm lại phần cứng, zoom hệ thống và trải nghiệm thật ở 11 hoặc trước phát hành.

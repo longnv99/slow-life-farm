@@ -1,0 +1,72 @@
+{
+  "shop": {
+    "errors": [],
+    "buy": {
+      "revision": 6,
+      "pending": null,
+      "trout": 0,
+      "carrot": 5,
+      "tomato": 8,
+      "money": 280,
+      "seed": 6,
+      "storage": 0
+    },
+    "sell": {
+      "revision": 7,
+      "pending": null,
+      "trout": 0,
+      "carrot": 4,
+      "tomato": 8,
+      "money": 284,
+      "seed": 6,
+      "storage": 0
+    },
+    "option": "+12 ô vườn\nPhía sân gà · Đã mở 24/48\nXác nhận · 100 xu"
+  },
+  "pending": {
+    "errors": [],
+    "full": {
+      "revision": 1,
+      "pending": {
+        "id": 1,
+        "species": "trout",
+        "cm": 44,
+        "kg": 1.27
+      },
+      "trout": 0,
+      "kept": 0,
+      "carrot": 0,
+      "tomato": 6,
+      "money": 100,
+      "seed": 6,
+      "storage": 0
+    },
+    "deposited": {
+      "revision": 2,
+      "pending": {
+        "id": 1,
+        "species": "trout",
+        "cm": 44,
+        "kg": 1.27
+      },
+      "trout": 0,
+      "kept": 0,
+      "carrot": 0,
+      "tomato": 6,
+      "money": 100,
+      "seed": 0,
+      "storage": 6
+    },
+    "kept": {
+      "revision": 3,
+      "pending": null,
+      "trout": 1,
+      "kept": 1,
+      "carrot": 0,
+      "tomato": 6,
+      "money": 100,
+      "seed": 0,
+      "storage": 6
+    }
+  }
+}

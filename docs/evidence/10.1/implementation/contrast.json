@@ -1,0 +1,175 @@
+{
+ "focus": 14.38008643792486,
+ "slider": 10.504603185803724,
+ "results": {
+  "day": {
+   "pause": {
+    "large": {
+     "label": "Tiếp tục",
+     "ratio": 6.203797148349503
+    },
+    "normal": {
+     "label": "Đà Lạt",
+     "ratio": 8.176281910413575
+    }
+   },
+   "bag": {
+    "large": {
+     "label": "−",
+     "ratio": 5.737693523527651
+    },
+    "normal": {
+     "label": "Túi · 5/24 ô",
+     "ratio": 7.6857667613926255
+    }
+   },
+   "uproot": {
+    "large": {
+     "label": "dâu tây",
+     "ratio": 7.30103896724958
+    },
+    "normal": {
+     "label": "Giữ cây",
+     "ratio": 6.772656357453709
+    }
+   },
+   "save": {
+    "large": {
+     "label": "Tạo nông trại mới?",
+     "ratio": 7.305784271612745
+    },
+    "normal": {
+     "label": "Thay toàn bộ nông trại hiện tại và trở về hiên nhà. Cài đặt trên máy vẫn giữ nguyên.",
+     "ratio": 7.036297455578555
+    }
+   }
+  },
+  "night": {
+   "pause": {
+    "large": {
+     "label": "Tiếp tục",
+     "ratio": 6.203797148349503
+    },
+    "normal": {
+     "label": "Đà Lạt",
+     "ratio": 7.0443336762108135
+    }
+   },
+   "bag": {
+    "large": {
+     "label": "−",
+     "ratio": 5.737693523527651
+    },
+    "normal": {
+     "label": "Túi · 5/24 ô",
+     "ratio": 6.695031310378246
+    }
+   },
+   "uproot": {
+    "large": {
+     "label": "dâu tây",
+     "ratio": 6.484348786892756
+    },
+    "normal": {
+     "label": "Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.",
+     "ratio": 6.431917158030602
+    }
+   },
+   "save": {
+    "large": {
+     "label": "Tạo nông trại mới?",
+     "ratio": 6.431917158030602
+    },
+    "normal": {
+     "label": "Thay toàn bộ nông trại hiện tại và trở về hiên nhà. Cài đặt trên máy vẫn giữ nguyên.",
+     "ratio": 6.358594727936257
+    }
+   }
+  },
+  "rain": {
+   "pause": {
+    "large": {
+     "label": "Tiếp tục",
+     "ratio": 6.203797148349503
+    },
+    "normal": {
+     "label": "Đà Lạt",
+     "ratio": 7.6623187814487475
+    }
+   },
+   "bag": {
+    "large": {
+     "label": "−",
+     "ratio": 5.737693523527651
+    },
+    "normal": {
+     "label": "Túi · 5/24 ô",
+     "ratio": 7.3156453963236485
+    }
+   },
+   "uproot": {
+    "large": {
+     "label": "dâu tây",
+     "ratio": 7.106127279352155
+    },
+    "normal": {
+     "label": "Giữ cây",
+     "ratio": 6.772656357453709
+    }
+   },
+   "save": {
+    "large": {
+     "label": "Tạo nông trại mới?",
+     "ratio": 7.050520588390907
+    },
+    "normal": {
+     "label": "Thay toàn bộ nông trại hiện tại và trở về hiên nhà. Cài đặt trên máy vẫn giữ nguyên.",
+     "ratio": 6.940505751386633
+    }
+   }
+  },
+  "solid": {
+   "pause": {
+    "large": {
+     "label": "Tiếp tục",
+     "ratio": 6.203797148349503
+    },
+    "normal": {
+     "label": "Đà Lạt",
+     "ratio": 10.958176306960551
+    }
+   },
+   "bag": {
+    "large": {
+     "label": "−",
+     "ratio": 5.737693523527651
+    },
+    "normal": {
+     "label": "Túi · 5/24 ô",
+     "ratio": 10.87875205683569
+    }
+   },
+   "uproot": {
+    "large": {
+     "label": "Nhổ",
+     "ratio": 10.958176306960551
+    },
+    "normal": {
+     "label": "Giữ cây",
+     "ratio": 6.772656357453709
+    }
+   },
+   "save": {
+    "large": {
+     "label": "Tạo nông trại mới?",
+     "ratio": 10.958176306960551
+    },
+    "normal": {
+     "label": "Xác nhận thay thế",
+     "ratio": 8.164423041406025
+    }
+   }
+  }
+ },
+ "errors": []
+}

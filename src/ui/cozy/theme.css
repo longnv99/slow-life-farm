@@ -1,0 +1,169 @@
+/* be-vietnam-pro-vietnamese-500-normal */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./fonts/be-vietnam-pro-vietnamese-500-normal.woff2) format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+
+/* be-vietnam-pro-latin-500-normal */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./fonts/be-vietnam-pro-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* be-vietnam-pro-vietnamese-700-normal */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+
+/* be-vietnam-pro-latin-700-normal */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./fonts/be-vietnam-pro-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* One compositor surface, confined to the modal. The inner sheet scrolls. */
+dialog.cozy {
+  --ink:#162f1c; --cream:#fff4db; --forest:#283f26; --sage:#a3b18a; --gold:#ffcf77;
+  --edge:#fffae7e0; --line:linear-gradient(90deg,transparent,var(--edge) 8% 92%,transparent);
+  --rim:inset 2px 2px 3px #fffbeeab,inset -1px -3px 5px #875e2c4d;
+  --lift:0 4px 5px #37230845,0 8px 14px #3a230d32;
+  --paper:linear-gradient(150deg,#fff6e263,#fff2cf34),#ffedce91;
+  --speed:145ms;
+  --left:max(10px,env(safe-area-inset-left)); --right:max(10px,env(safe-area-inset-right));
+  --top:max(10px,env(safe-area-inset-top)); --bottom:max(10px,env(safe-area-inset-bottom));
+  --available:calc(100dvh - var(--top) - var(--bottom));
+  --round:clamp(24px,4vw,58px);
+  --gap:clamp(10px,1.6vw,32px);
+  position:fixed; inset:var(--top) var(--right) var(--bottom) var(--left);
+  margin:auto; transform:none; width:min(92vw,510px); max-width:calc(100vw - var(--left) - var(--right));
+  max-height:var(--available); padding:var(--gap); overscroll-behavior:contain;
+  background:linear-gradient(135deg,#fff6db54,transparent 40%,#ffe8b72e),rgba(239,226,201,.73);
+  backdrop-filter:blur(17px) saturate(.92); border:1px solid var(--edge); border-top:2px solid #fffef6;
+  border-radius:var(--round); box-shadow:0 6px 0 -1px #e6d2b49c,0 18px 35px #180f0057,inset 0 2px 3px white,inset 0 -2px 5px #ffedc3a6,inset 0 0 26px #fff9df61;
+  font:500 clamp(16px,1.2vw,21px)/1.4 'Be Vietnam Pro',sans-serif;
+  color:var(--ink); overflow-wrap:anywhere;
+}
+dialog.cozy::backdrop { background:transparent; backdrop-filter:none }
+@supports not (backdrop-filter:blur(1px)) { dialog.cozy { background:#eddfc6 } }
+[data-glass=solid] dialog.cozy { background:#eddfc6; backdrop-filter:none }
+@media (prefers-reduced-transparency:reduce) { dialog.cozy { background:#eddfc6; backdrop-filter:none } }
+@media (prefers-reduced-motion:reduce) { dialog.cozy { --speed:0ms } }
+dialog.cozy h2 { font:700 clamp(26px,2.5vw,40px)/1.2 'Be Vietnam Pro',sans-serif; margin:0; letter-spacing:-.025em }
+dialog.cozy.save-error button { width:100% }
+.cozy .warning { display:block; margin:auto; width:48px; color:#783019 }
+.cozy .picture { display:block; width:clamp(32px,4vw,78px); aspect-ratio:1; object-fit:contain; pointer-events:none;
+  filter:drop-shadow(2px 5px 4px #43200761) }
+dialog.cozy :is(button,summary,input) {
+  font:700 1em/1.32 'Be Vietnam Pro',sans-serif; min-width:44px; min-height:44px; height:auto;
+  margin:0; touch-action:manipulation; cursor:pointer; scroll-margin:10px;
+}
+dialog.cozy button, .cozy input:not([type=range]) {
+  position:relative; padding:8px 12px; gap:8px; border:1px solid var(--edge); border-top:2px solid #fffef6;
+  border-radius:clamp(13px,1.6vw,28px); background:var(--paper); color:var(--ink);
+  box-shadow:var(--rim),0 2px 0 #a8794199,var(--lift); backdrop-filter:none;
+  transition:box-shadow var(--speed),transform var(--speed),background-color var(--speed);
+}
+dialog.cozy :is(.primary,.danger,button[aria-pressed=true],.save-error button),
+.cozy.save-error button, .cozy.confirm button:first-of-type, .cozy .danger + button {
+  background:radial-gradient(ellipse at 10% 0,#96a35c59,transparent 45%),linear-gradient(177deg,#4e663c,#354e2d 60%,#223822);
+  border-color:#fbe6ad #9b7540 #ba8341 #e0b16f; color:var(--cream); text-shadow:0 2px 3px #142111;
+  box-shadow:inset 2px 3px 5px #fff3bd83,inset 0 -2px 2px #182710,0 2px 0 #9c6d32,0 6px 8px #3f280c68;
+}
+dialog.cozy button.danger { background:#7a351c }
+.cozy.save-error button, .cozy.confirm button { margin-top:14px }
+.cozy .saves { gap:12px }
+.cozy .receipt:not(:empty) { padding:10px; border-radius:16px; background:var(--forest); color:var(--cream) }
+.cozy button[aria-pressed=true] { outline:2px solid var(--gold); outline-offset:-2px }
+.cozy button[aria-pressed=true]::after {
+  content:''; position:absolute; top:7px; right:8px; width:7px; height:7px; background:var(--gold);
+  transform:rotate(45deg); box-shadow:0 0 0 1px var(--ink);
+}
+dialog.cozy :is(:disabled,[aria-disabled=true]) { opacity:1; background:#e5dcc6; color:#565242; box-shadow:none; cursor:default; text-shadow:none }
+@media (hover:hover) {
+  dialog.cozy button:enabled:not([aria-disabled=true]):hover { box-shadow:var(--rim),inset 0 0 0 2px #987035,var(--lift); transform:translateY(-1px) }
+}
+dialog.cozy button:enabled:not([aria-disabled=true]):active { transition:none; transform:translateY(2px); box-shadow:inset 0 3px 6px #402a1344 }
+dialog.cozy input[type=range] { appearance:none; background:transparent; accent-color:var(--forest) }
+.cozy input[type=range]::-webkit-slider-runnable-track { height:10px; background:var(--forest); border-radius:12px }
+.cozy input[type=range]::-webkit-slider-thumb { appearance:none; width:28px; height:28px; border:3px solid var(--forest);
+  border-radius:50%; background:var(--cream); margin-top:-9px; box-shadow:var(--lift) }
+dialog.cozy[open] :is(summary,button,input,h3,[tabindex]):focus-visible,
+main :is(footer,.supplies,nav) button:focus-visible {
+  outline:3px solid #102b19; outline-offset:3px; box-shadow:0 0 0 3px #fff9df; z-index:2;
+}
+.supplies button { position:relative }
+:is(footer,.supplies) button[aria-pressed=true]::after {
+  content:''; position:absolute; right:4px; top:4px; width:7px; height:7px; transform:rotate(45deg);
+  border:1px solid #fff4db; background:#162f1c; pointer-events:none;
+}
+
+dialog.cozy:is(.pause,.market) { padding:0; overflow:visible }
+.cozy :is(.pause-scroll,.inventory) {
+  overflow:auto; max-height:calc(var(--available) - 4px); border-radius:inherit; scrollbar-width:thin;
+  padding:var(--gap); scrollbar-color:#4b6043aa transparent; overscroll-behavior:contain;
+}
+.cozy .weather-entry::after,.cozy .totals::after {
+  content:''; display:block; flex:none; width:min(18%,8dvh); aspect-ratio:1; margin-left:auto;
+  background:url(./flowers.webp) center/contain no-repeat; filter:drop-shadow(4px 6px 5px #42260080);
+}
+.cozy .totals { display:flex; align-items:center; flex-wrap:wrap }
+.cozy .totals::after { width:min(12%,7dvh) }
+dialog.cozy.pause { margin-left:max(0px,calc(8.3vw - var(--left))); width:clamp(355px,33vw,640px) }
+.cozy .pause-scroll { padding:clamp(10px,1.4vw,26px); max-height:min(84dvh,var(--available) - 4px) }
+.cozy.pause h2 { font-size:clamp(30px,3.7vw,68px); margin-bottom:1.7dvh }
+.cozy .lake-mark {
+  display:flex; justify-content:space-between; align-items:center; margin:auto; width:84%;
+  background:url(./crest.svg) center/contain no-repeat; height:7dvh;
+}
+.cozy .lake-mark::before,.cozy .lake-mark::after { content:''; width:22%; height:2px; background:#ffd789; box-shadow:0 2px 3px #7a4b15 }
+dialog.cozy .menu-row {
+  padding:4px 6%; gap:7%; text-align:left; justify-content:start; min-height:max(44px,10.4dvh);
+  font-size:clamp(18px,1.93vw,38px); border:0;
+}
+dialog.cozy .menu-row:not(.primary) { background:transparent; box-shadow:none }
+.cozy .menu-row:not(.primary) + .menu-row::before { content:''; position:absolute; inset:0 1% auto; height:1px; background:var(--line) }
+.cozy .menu-row .picture,.cozy .menu-row svg { flex:none; width:min(16%,8dvh); height:auto }
+.cozy .menu-row svg { height:5dvh; stroke-width:2 }
+.cozy .menu-row svg:last-child { width:1em; margin-left:auto }
+.cozy .weather-entry span { color:inherit; min-width:0 }
+.cozy .weather-entry small { display:block; position:static; font-size:max(14px,.65em); font-weight:500 }
+.cozy.pause h3 { margin:4dvh 0 12px; scroll-margin-top:24px }
+.cozy .speeds { flex-wrap:wrap; gap:10px }
+.cozy .speeds button { flex:1 1 64px; white-space:normal }
+.cozy .bag { grid-template-columns:1fr; gap:8px; font-size:1em }
+.cozy .bag div { flex-wrap:wrap }
+.cozy .controls button { width:100% }
+.cozy .controls :is(.bindings,.switches) { grid-template-columns:repeat(auto-fit,minmax(min(154px,100%),1fr)); gap:10px }
+.cozy .bindings button { flex-wrap:wrap }
+.cozy .bindings kbd { height:auto; min-height:24px; font:inherit; border-color:currentColor }
+.cozy .settings-error { position:static }
+.cozy .camera-control span { float:none }
+@media(max-width:600px) {
+  dialog.cozy.pause { margin:auto; width:89vw }
+  .cozy .pause-scroll { max-height:min(68dvh,var(--available) - 4px); padding:14px }
+  dialog.cozy .menu-row { min-height:max(44px,8.5dvh); font-size:20px }
+  .cozy .lake-mark { height:5dvh }
+}
+@media(max-height:530px) {
+  dialog.cozy.pause { margin-left:0; width:min(365px,85vw) }
+  .cozy .pause-scroll { max-height:calc(var(--available) - 4px) }
+  .cozy.pause h2 { font-size:24px; margin-bottom:4px }
+  dialog.cozy .menu-row { min-height:44px }
+}
