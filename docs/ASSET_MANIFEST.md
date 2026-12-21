@@ -1,5 +1,10 @@
 # Asset manifest
 
+## 10.1 · D133 · Phạm vi trong game
+
+- [20 WebP](../src/ui/cozy/) lấy theo tọa độ [icons.js](evidence/10.1/soft-glass/icons.js) từ tools, produce và details trong [nguồn đã duyệt](evidence/10.1/soft-glass/system.md). Cắt từng ô giữ alpha, thu cạnh dài tối đa 208 px, riêng hoa 204 và cặp dâu 310, WebP 87. Huy hiệu [crest.svg](../src/ui/cozy/crest.svg) dùng hình học gốc. ImageGen và SVG theo quyền ở vòng 2. Không bổ sung tranh bên thứ ba. Giữ hình game cho cá, món ăn, trứng vịt, len, sữa dê. Xét lại quyền phát hành và độ rõ trên thiết bị đích trước release.
+- [Be Vietnam Pro](../src/ui/cozy/fonts/) 500/700, mỗi độ đậm gồm Latin và Vietnamese từ Fontsource 5.3.1, giữ nguyên WOFF2 và [SIL OFL 1.1](../public/Be-Vietnam-Pro.txt). Vite phân giải URL trong CSS và hình theo nội dung đã mở. Không dùng Lobster Two, nền tĩnh hay mã review. [Chi phí](evidence/10.1/implementation/README.md).
+
 ## 10.1 vòng 2 · D131 · Cozy Soft Glass
 
 [Danh mục và quyền sử dụng](evidence/10.1/soft-glass/system.md) · 3 atlas WebP gồm 36 minh họa tạo mới bằng ImageGen, SVG điều khiển và huy hiệu riêng. Be Vietnam Pro 500/700 và Lobster Two Bold Italic cho logo, Fontsource 5.3.1 theo [SIL OFL 1.1](evidence/10.1/soft-glass/assets/fonts/). 12 nền High từ build giữ nguyên, gồm 6 ảnh nhìn từ hồ vào nhà theo [D132](DECISIONS.md#d132). [6 PNG và 5 WebP mobile](evidence/10.1/soft-glass/README.md). Tất cả dùng cho duyệt ngoài sản phẩm. Chưa chốt asset phát hành.

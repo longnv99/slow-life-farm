@@ -1,0 +1,419 @@
+{
+ "browser": "156.0.8078.79",
+ "name": "glass",
+ "bytes": {
+  "Lake-BmxuCmd0.js": [
+   1239942,
+   368066
+  ],
+  "bag-CkyydJsS.webp": [
+   17440,
+   17468
+  ],
+  "be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2": [
+   21892,
+   21920
+  ],
+  "be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2": [
+   22152,
+   22180
+  ],
+  "be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2": [
+   12172,
+   12195
+  ],
+  "be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2": [
+   12468,
+   12491
+  ],
+  "berries-CYU8vdD_.webp": [
+   39476,
+   39509
+  ],
+  "book-CBZ7wenB.webp": [
+   17298,
+   17326
+  ],
+  "cabbage-CRbgnF4l.webp": [
+   17828,
+   17856
+  ],
+  "carrot-BQYVashv.webp": [
+   17490,
+   17508
+  ],
+  "chest-DYu34b1k.webp": [
+   16294,
+   16317
+  ],
+  "coin-BZ7n8hrf.webp": [
+   15718,
+   15741
+  ],
+  "egg-BCMLUEJN.webp": [
+   10188,
+   10211
+  ],
+  "fertilizer-Dsc_gdCl.webp": [
+   19186,
+   19214
+  ],
+  "flowers-Wj9uaBd5.webp": [
+   15816,
+   15839
+  ],
+  "gear-DnMR_BdJ.webp": [
+   18808,
+   18836
+  ],
+  "highlandPine-nDhTnBy7.webp": [
+   123158,
+   123216
+  ],
+  "index-BCoDQImj.css": [
+   39155,
+   10231
+  ],
+  "index-CqqTV25W.js": [
+   405127,
+   135562
+  ],
+  "lettuce-CDPVTT8j.webp": [
+   16996,
+   17024
+  ],
+  "milk-CuZJOQ7v.webp": [
+   10136,
+   10159
+  ],
+  "potato-DTWHvxW3.webp": [
+   12944,
+   12967
+  ],
+  "pumpkin-3bx4ddvu.webp": [
+   17040,
+   17068
+  ],
+  "seed-jh8rCQ5l.webp": [
+   12478,
+   12501
+  ],
+  "storePine-D3Ses7la.webp": [
+   289740,
+   289848
+  ],
+  "strawberry-DDrVBzPq.webp": [
+   15730,
+   15753
+  ],
+  "sun-DZYfogRH.webp": [
+   15256,
+   15279
+  ],
+  "sunflower-DkLryZVV.webp": [
+   20108,
+   20136
+  ],
+  "tomato-C1yIrBYG.webp": [
+   15248,
+   15271
+  ]
+ },
+ "runs": [
+  {
+   "key": "open0",
+   "dom": 71.40000000002328,
+   "frame": 83.60000000009313,
+   "next": 2194.600000000093,
+   "commits": 3,
+   "Layout": [
+    3,
+    53.91
+   ],
+   "Paint": [
+    5,
+    4.24
+   ],
+   "UpdateLayoutTree": [
+    5,
+    12.77
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    51,
+    83.23
+   ]
+  },
+  {
+   "key": "hover",
+   "commits": 0,
+   "Layout": [
+    1,
+    0.42
+   ],
+   "Paint": [
+    3,
+    1.08
+   ],
+   "UpdateLayoutTree": [
+    2,
+    1.51
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    18,
+    3.65
+   ]
+  },
+  {
+   "key": "hold",
+   "commits": 0,
+   "Layout": [
+    1,
+    0.31
+   ],
+   "Paint": [
+    0,
+    0
+   ],
+   "UpdateLayoutTree": [
+    3,
+    1
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    12,
+    0.26
+   ]
+  },
+  {
+   "key": "close0",
+   "dom": 6.599999999976717,
+   "frame": 224.20000000006985,
+   "next": 440.30000000004657,
+   "commits": 3,
+   "Layout": [
+    1,
+    0.11
+   ],
+   "Paint": [
+    2,
+    0.29
+   ],
+   "UpdateLayoutTree": [
+    6,
+    2.28
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    29,
+    63.1
+   ]
+  },
+  {
+   "key": "open1",
+   "dom": 14.899999999906868,
+   "frame": 1180.1999999999534,
+   "next": 1183.5999999999767,
+   "commits": 3,
+   "Layout": [
+    3,
+    2.03
+   ],
+   "Paint": [
+    5,
+    2.75
+   ],
+   "UpdateLayoutTree": [
+    5,
+    4.94
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    63,
+    20.76
+   ]
+  },
+  {
+   "key": "close1",
+   "dom": 3.900000000023283,
+   "frame": 1084.4000000000233,
+   "next": 2799.9000000000233,
+   "commits": 3,
+   "Layout": [
+    3,
+    0.2
+   ],
+   "Paint": [
+    3,
+    1.07
+   ],
+   "UpdateLayoutTree": [
+    7,
+    1.71
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    31,
+    21.59
+   ]
+  },
+  {
+   "key": "open2",
+   "dom": 15,
+   "frame": 60.40000000002328,
+   "next": 1249.9000000000233,
+   "commits": 3,
+   "Layout": [
+    3,
+    2.85
+   ],
+   "Paint": [
+    5,
+    5.01
+   ],
+   "UpdateLayoutTree": [
+    5,
+    2.97
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    63,
+    21.57
+   ]
+  },
+  {
+   "key": "close2",
+   "dom": 5.5,
+   "frame": 1135.0999999999767,
+   "next": 2720.70000000007,
+   "commits": 3,
+   "Layout": [
+    1,
+    0.08
+   ],
+   "Paint": [
+    2,
+    0.31
+   ],
+   "UpdateLayoutTree": [
+    5,
+    1.03
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    31,
+    30.75
+   ]
+  },
+  {
+   "key": "open3",
+   "dom": 32,
+   "frame": 74.79999999993015,
+   "next": 1090.2999999999302,
+   "commits": 3,
+   "Layout": [
+    3,
+    18.02
+   ],
+   "Paint": [
+    5,
+    7.76
+   ],
+   "UpdateLayoutTree": [
+    5,
+    5.27
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    63,
+    37.87
+   ]
+  },
+  {
+   "key": "close3",
+   "dom": 5.100000000093132,
+   "frame": 1069.4000000000233,
+   "next": 2740.100000000093,
+   "commits": 3,
+   "Layout": [
+    1,
+    0.11
+   ],
+   "Paint": [
+    2,
+    0.38
+   ],
+   "UpdateLayoutTree": [
+    6,
+    1.52
+   ],
+   "Decode Image": [
+    0,
+    0
+   ],
+   "FunctionCall": [
+    31,
+    27.31
+   ]
+  }
+ ],
+ "errors": [],
+ "startup": [
+  "index-CqqTV25W.js",
+  "index-BCoDQImj.css",
+  "Lake-BmxuCmd0.js",
+  "lake.svg",
+  "highlandPine-nDhTnBy7.webp",
+  "storePine-D3Ses7la.webp"
+ ],
+ "hudMs": 26230.900000000023,
+ "bag": [
+  "index-CqqTV25W.js",
+  "index-BCoDQImj.css",
+  "Lake-BmxuCmd0.js",
+  "lake.svg",
+  "highlandPine-nDhTnBy7.webp",
+  "storePine-D3Ses7la.webp",
+  "flowers-Wj9uaBd5.webp",
+  "be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2",
+  "be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2",
+  "be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2",
+  "be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2",
+  "bag-CkyydJsS.webp",
+  "coin-BZ7n8hrf.webp",
+  "chest-DYu34b1k.webp",
+  "lettuce-CDPVTT8j.webp",
+  "seed-jh8rCQ5l.webp",
+  "carrot-BQYVashv.webp",
+  "tomato-C1yIrBYG.webp",
+  "fertilizer-Dsc_gdCl.webp"
+ ]
+}

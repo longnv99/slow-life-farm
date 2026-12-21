@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { Toast, Warning } from './cozy/Cozy'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { createFarm, type Farm } from '../farm/farm'
 import type { FarmSession } from '../farm/session'
 import { exportWorld, importWorld, maxSaveBytes, worldVersion } from '../persistence/world'
@@ -18,6 +19,22 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const file = useRef<HTMLInputElement>(null)
+  const cancel = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  // The choice replaces the original buttons. Resolve the new node on return.
+  const previous = useRef('')
+  useLayoutEffect(() => {
+    if (choice) cancel.current?.focus()
+    else if (previous.current) {
+      panel.current?.querySelector<HTMLButtonElement>('[data-source="' + previous.current + '"]')?.focus()
+      previous.current = ''
+    }
+  }, [choice])
+  function dismiss() {
+    if (busy) return
+    setChoice(undefined)
+    setMessage('')
+  }
   if (session.status === 'locked')
     return (
       <div className="saves">
@@ -50,7 +67,18 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
     })
   }
   return (
-    <div className="saves">
+    <div ref={panel} className="saves" aria-busy={busy}
+      onClickCapture={event => {
+        if (!choice && event.target instanceof HTMLButtonElement) previous.current = event.target.dataset.source ?? ''
+      }}
+      onKeyDown={event => {
+        if (choice && event.key === 'Escape') {
+          event.preventDefault()
+          event.stopPropagation()
+          dismiss()
+        }
+      }}>
+      {(failed || choice) && <Warning />}
       <h2 id="pause-heading">{choice?.title ?? 'Lưu & khôi phục'}</h2>
       {choice ? (
         <>
@@ -64,14 +92,12 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           <button
             className="quiet"
             disabled={busy}
-            onClick={() => {
-              setChoice(undefined)
-              setMessage('')
-            }}
+            ref={cancel}
+            onClick={dismiss}
           >
             Hủy
           </button>
-          <button
+          <button className="danger"
             disabled={busy}
             onClick={() =>
               void run(async () => {
@@ -138,16 +164,17 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                     })
                 }}
               />
-              <button disabled={busy} onClick={() => file.current?.click()}>
+              <button data-source="import" disabled={busy} onClick={() => file.current?.click()}>
                 Nhập bản lưu
               </button>
-              <button disabled={busy} className="quiet" onClick={() => restore(false)}>
+              <button data-source="previous" disabled={busy} className="quiet" onClick={() => restore(false)}>
                 Bản lưu liền trước
               </button>
-              <button disabled={busy} className="quiet" onClick={() => restore(true)}>
+              <button data-source="checkpoint" disabled={busy} className="quiet" onClick={() => restore(true)}>
                 Bản trước khi thay thế
               </button>
               <button
+                data-source="new"
                 disabled={busy}
                 className="quiet"
                 onClick={() => {
@@ -164,7 +191,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           </button>
         </>
       )}
-      <div role="status">{busy ? 'Đang xử lý…' : message}</div>
+      <Toast>{busy ? 'Đang xử lý…' : message}</Toast>
     </div>
   )
 }

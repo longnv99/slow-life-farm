@@ -8,6 +8,7 @@ import { care, species } from '../animals/config'
 import { speeds, crops } from '../farm/config'
 import { Inventory } from './Inventory'
 import { Kitchen, MealHud } from './Kitchen'
+import { PauseTitle, Picture, SaveAlert, Slider, Warning } from './cozy/Cozy'
 import { Saves } from './Saves'
 import type { Interaction } from '../world/interaction'
 import { activate, Bag, Inspector, Supplies } from './Garden'
@@ -174,6 +175,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const knob = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
 
+  const settingsStart = useRef<HTMLHeadingElement>(null)
+  const backToSave = useRef(false)
   useEffect(() => {
     const container = area.current
     const contextLost = (event: Event) => {
@@ -272,6 +275,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         } else if (opening && !stopped && event.code === 'Escape') pause()
         return
       }
+      if (dialog.current?.querySelector('[aria-busy=true]') || (event.code === 'Escape' && !paused &&
+        (session.status === 'locked' || session.status === 'error'))) return
       if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
       const action = input.action(event.code)
       if (dialog.current?.open && event.code !== 'Escape' &&
@@ -320,7 +325,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound, ready, playing, opening, stopped, wake])
+  }, [supported, lost, session, input, sound, ready, playing, opening, stopped, wake, paused])
 
   useLayoutEffect(() => {
     if (!ready || !area.current || lost) return
@@ -330,6 +335,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       if (playing && !stopped && knob.current) return bindInput(area.current, knob.current, input)
     }
   }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status])
+
+  useLayoutEffect(() => {
+    const node = dialog.current
+    if (!node?.open || !paused || panel === 'weather' || panel === 'kitchen' || panel === 'decor') return
+    node.scrollTop = 0
+    const target = backToSave.current ? '.save-entry' : 'button:enabled'
+    backToSave.current = false
+    node.querySelector<HTMLButtonElement>(target)?.focus()
+  }, [panel, paused, journal])
 
   async function toggleScreen() {
     try {
@@ -478,14 +492,14 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       ) : (
         <Title weather={weather} />
       ))}
-      {session.status === 'locked' && (
-        <div role="alert" className="save-error">
+      {session.status === 'locked' && !paused && (
+        <SaveAlert>
           Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại để chơi.
           <button onClick={() => location.reload()}>Tải lại</button>
-        </div>
+        </SaveAlert>
       )}
       {session.status === 'error' && !farm.pendingCatch && !paused && (
-        <div role="alert" className="save-error">
+        <SaveAlert>
           Đã dừng làm vườn, nấu ăn và câu cá vì lỗi lưu hoặc xung đột. Kiểm tra thẻ khác trước khi tải lại.
           <button
             onClick={() => {
@@ -495,7 +509,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           >
             Lưu & khôi phục
           </button>
-        </div>
+        </SaveAlert>
       )}
       {session.status !== 'locked' && farm.pendingCatch && <Result session={session} />}
       {inspecting && <>
@@ -687,11 +701,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </>}
       <dialog
         ref={dialog}
-        className={journal ? 'book notebook journal-open' : panel === 'decor' ? 'book notebook' : panel && panel !== 'save' && panel !== 'weather' ? 'market' : ''}
+        className={journal ? 'book notebook journal-open' : panel === 'decor' ? 'book notebook' : panel === 'kitchen' ? 'market' :
+          panel === 'weather' || session.creative ? '' : panel === 'save' ? 'cozy' :
+          panel ? 'cozy market' : removing ? 'cozy confirm' : 'cozy pause'}
         aria-labelledby="pause-heading"
-        onCancel={resume}
+        onCancel={event => {
+          event.preventDefault()
+          if (!session.exchanging && !dialog.current?.querySelector('[aria-busy=true]')) resume()
+        }}
       >
-        {opening && session.status === 'ready' ? <>
+        {!paused ? null : opening && session.status === 'ready' ? <>
           <h2 id="pause-heading">Tạm dừng</h2>
           <button onClick={resume}>Tiếp tục</button>
         </> : panel === 'decor' ? (
@@ -712,7 +731,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             requestAnimationFrame(() => dialog.current?.querySelector<HTMLButtonElement>('.weather-entry')?.focus())
           }} play={resume} />
         ) : panel === 'save' ? (
-          <Saves session={session} back={() => setPanel(null)} />
+          <Saves session={session} back={() => { backToSave.current = true; setPanel(null) }} />
         ) : panel ? (
           <Inventory
             mode={panel}
@@ -740,6 +759,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           </>
         ) : removing ? (
           <>
+            <Warning />
             <h2 id="pause-heading">Nhổ {crops[removing].name.toLowerCase()}?</h2>
             <p>Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.</p>
             <button
@@ -749,7 +769,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             >
               Giữ cây
             </button>
-            <button
+            <button className="danger"
               onClick={() => {
                 session.perform(remove, 'remove', removing)
                 resume()
@@ -759,20 +779,33 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             </button>
           </>
         ) : (
-          <>
-            <h2 id="pause-heading">Tạm dừng</h2>
-            <button className="weather-entry" onClick={() => {
+          <div className="pause-scroll">
+            <PauseTitle />
+            <button className="menu-row primary" onClick={resume}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9Z" /></svg>
+              Tiếp tục
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <button className="menu-row" onClick={() => setPanel('storage')}>
+              <Picture name="bag" /> Túi &amp; kho nhà
+            </button>
+            <button className="menu-row" onClick={() => setJournal(true)}>
+              <Picture name="book" /> Nhật ký
+            </button>
+            <button className="menu-row" onClick={() => settingsStart.current?.focus()}>
+              <Picture name="gear" /> Cài đặt
+            </button>
+            <button className="menu-row save-entry" onClick={() => setPanel('save')}>
+              <Picture name="chest" /> Lưu &amp; khôi phục
+            </button>
+            <button className="menu-row weather-entry" onClick={() => {
               setPanel('weather')
               requestAnimationFrame(() => dialog.current?.querySelector<HTMLButtonElement>('.weather button')?.focus())
             }}>
-              Thời tiết & giờ <span>{weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'} ›</span>
+              <Picture name="sun" />
+              <span>Thời tiết &amp; giờ <small>{weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'} ›</small></span>
             </button>
-            <Bag farm={session.inspection} />
-            <p>Để trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.</p>
-            <div className="speeds options">
-              <button onClick={() => setPanel('storage')}>Túi & kho nhà</button>
-              <button onClick={() => setPanel('save')}>Lưu & khôi phục</button>
-            </div>
+            <h3 ref={settingsStart} tabIndex={-1}>Cài đặt</h3>
             <p>
               Thời gian canh tác · {Math.floor(farm.farmClock / 60)} phút {farm.farmClock % 60} giây
             </p>
@@ -782,7 +815,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               {([['master','Tổng'],['ambient','Môi trường'],['sfx','Hiệu ứng']] as const).map(([key, title]) =>
                 <label key={key} className="camera-control">
                   {title} <span aria-hidden="true">{settings.audio[key]}%</span>
-                  <input type="range" min="0" max="100" value={settings.audio[key]}
+                  <Slider min="0" max="100" value={settings.audio[key]}
                     aria-valuetext={settings.audio[key]+'%'}
                     onChange={event => configure({ audio: { ...settings.audio, [key]: event.target.valueAsNumber } })} />
                 </label>)}
@@ -810,8 +843,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             <p className="touch">Dùng cần để đi, vuốt để nhìn. {controls.toggleRun ? 'Chạm' : 'Giữ'} nút Chạy để tăng tốc.</p>
             <label className="camera-control">
               Độ nhạy camera chuột <span aria-hidden="true">{settings.sensitivity.toFixed(1)}×</span>
-              <input
-                type="range"
+              <Slider
                 aria-valuetext={settings.sensitivity.toFixed(1) + '×'}
                 min="0.5"
                 max="2"
@@ -827,8 +859,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               configure({ controls, sensitivity })} />
             <label className="camera-control">
               Góc nhìn dọc <span aria-hidden="true">{settings.fov}°</span>
-              <input
-                type="range"
+              <Slider
                 aria-valuetext={settings.fov + '°'}
                 min={cameraMotion.minFov}
                 max={cameraMotion.maxFov}
@@ -849,12 +880,12 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             <p>Khi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.</p>
             {saveFailed ? <p className="settings-error" role="alert">Không lưu được. Âm thanh chỉ áp dụng trong phiên này. Các cài đặt khác giữ nguyên.</p>
               : !settings.available && <p role="status">Cài đặt mặc định chỉ áp dụng cho phiên này.</p>}
-            <button
-              onClick={resume}
-            >
-              Tiếp tục
+            <Bag farm={session.inspection} />
+            <p>Để trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.</p>
+            <button onClick={() => dialog.current?.querySelector<HTMLButtonElement>('.primary')?.focus()}>
+              Về đầu bảng
             </button>
-          </>
+          </div>
         )}
       </dialog>
     </main>

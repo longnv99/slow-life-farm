@@ -1,0 +1,1013 @@
+{
+ "results": [
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    446.5625,
+    46.71875
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    446.5625,
+    74.4375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    464.3125,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    464.3125,
+    62.265625
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    475.25,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    475.25,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    481,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    481,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    486.65625,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    486.65625,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    336.796875,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Nhổ dâu tây?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    336.796875,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Tạm dừng",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    137.390625,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Tạm dừng",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    137.390625,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Tạm dừng",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    95.125,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Tạm dừng",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    95.125,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Tạm dừng",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    73.578125,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Tạm dừng",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    73.578125,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Tạm dừng",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    77.34375,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Tạm dừng",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    77.34375,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Tạm dừng",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    78.25,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Tạm dừng",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    78.25,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Tạm dừng",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    71.765625,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Tạm dừng",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    71.765625,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 1,
+   "controls": 7,
+   "min": [
+    446.5625,
+    46.71875
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 2,
+   "controls": 7,
+   "min": [
+    446.5625,
+    74.4375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 1,
+   "controls": 7,
+   "min": [
+    464.3125,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 2,
+   "controls": 7,
+   "min": [
+    464.3125,
+    62.265625
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 1,
+   "controls": 7,
+   "min": [
+    475.25,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 2,
+   "controls": 7,
+   "min": [
+    475.25,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 1,
+   "controls": 7,
+   "min": [
+    481,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 2,
+   "controls": 7,
+   "min": [
+    481,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 1,
+   "controls": 7,
+   "min": [
+    486.65625,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 2,
+   "controls": 7,
+   "min": [
+    486.65625,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 1,
+   "controls": 7,
+   "min": [
+    336.796875,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Lưu & khôi phục",
+   "scale": 2,
+   "controls": 7,
+   "min": [
+    336.796875,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    446.5625,
+    46.71875
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    446.5625,
+    74.4375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    464.3125,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    464.3125,
+    62.265625
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    475.25,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    475.25,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    481,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    481,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    486.65625,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    486.65625,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 1,
+   "controls": 2,
+   "min": [
+    336.796875,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Tạo nông trại mới?",
+   "scale": 2,
+   "controls": 2,
+   "min": [
+    336.796875,
+    61.234375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    58.96875,
+    70.4375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    50.859375,
+    58.265625
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    50.171875,
+    51.1875
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 26,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 8,
+   "min": [
+    96,
+    46.71875
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 8,
+   "min": [
+    96,
+    74.4375
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 8,
+   "min": [
+    68.296875,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1366,
+    768
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 8,
+   "min": [
+    68.296875,
+    67.265625
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 8,
+   "min": [
+    51.1875,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    1024,
+    768
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 8,
+   "min": [
+    51.1875,
+    51.1875
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 8,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    844,
+    390
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 8,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 8,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    667,
+    375
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 8,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Túi đồ",
+   "scale": 1,
+   "controls": 8,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  },
+  {
+   "size": [
+    390,
+    844
+   ],
+   "view": "Túi đồ",
+   "scale": 2,
+   "controls": 8,
+   "min": [
+    44,
+    44
+   ],
+   "issues": []
+  }
+ ],
+ "errors": []
+}

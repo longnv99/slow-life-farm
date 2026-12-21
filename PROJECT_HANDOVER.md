@@ -1,9 +1,15 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
 
-### D131 · 10.1 vòng 2 · Cozy Soft Glass
+### D133 · 10.1 trong game · Chờ duyệt tích hợp
 
-**Development Acceptance** · Chủ dự án đã chọn hướng mỹ thuật. Từ `3b1f197` của [Draft #22](https://github.com/longnv99/slow-life-farm/pull/22) trên #21, giao [phòng duyệt](docs/evidence/10.1/soft-glass/review.html), [sáu ảnh đối chiếu và năm ảnh mobile](docs/evidence/10.1/soft-glass/README.md), [thành phần](docs/evidence/10.1/soft-glass/system.md) và [kết quả đo](docs/evidence/10.1/soft-glass/verification.md). [D132](docs/DECISIONS.md#d132) chỉnh Menu và mẫu Tạm dừng từ hồ nhìn vào cầu gỗ và cabin. Dừng để duyệt độ giống. Giữ A/B/C bên dưới làm lịch sử. Chưa cho tích hợp hoặc mở 10.1A, 10.2, 10.3, merge hay deploy.
+**Development Acceptance** · Chủ dự án duyệt vòng 2 tại 1ac21a6 gồm D132 và giao riêng tích hợp từ 89eb5eb theo [D133](docs/DECISIONS.md#d133). PR #21 và #22 đã merge. [Ảnh thực tế](docs/evidence/10.1/implementation/review.html) và [kiểm thử, chi phí, phần còn mở](docs/evidence/10.1/implementation/README.md). Giữ scene, giao dịch, H17 và schema. D108 bị chặn ở lint bằng chứng lịch sử. C đạt 373 unit, UI-01 bàn phím và SAVE-01 pending. Giữ FAIL click trên cả hai bản và [hàng đợi 109 ID cùng P1](docs/evidence/10.1/implementation/hardware.json). Dừng ở Draft PR. Chưa mở 10.1A, 10.2, 10.3 hay triển khai phát hành.
+
+**Release Acceptance** · UI-00 và UI-01 PARTIAL. Giữ FAIL, hàng đợi D126/D128 và nghĩa vụ Phase 11. Xét lại UX06/11/18/19 trên thiết bị thật, khả năng phân biệt, thời gian mở và đóng Túi. Giữ mốc HUD mẫu 12,14% tại 1366×768 cho 10.2.
+
+### D131 · 10.1 vòng 2 · Lịch sử trước D133
+
+**Development Acceptance** · Chủ dự án đã chọn hướng mỹ thuật. Từ `3b1f197` của [Draft #22](https://github.com/longnv99/slow-life-farm/pull/22) trên #21, giao [phòng duyệt](docs/evidence/10.1/soft-glass/review.html), [sáu ảnh đối chiếu và năm ảnh mobile](docs/evidence/10.1/soft-glass/README.md), [thành phần](docs/evidence/10.1/soft-glass/system.md) và [kết quả đo](docs/evidence/10.1/soft-glass/verification.md). [D132](docs/DECISIONS.md#d132) chỉnh Menu và mẫu Tạm dừng từ hồ nhìn vào cầu gỗ và cabin. Đã duyệt theo D133. Giữ A/B/C bên dưới làm lịch sử.
 
 **Release Acceptance** · UI-01 và UI-00 PARTIAL. HUD lớn hơn mục tiêu đề xuất trên desktop và ngang 667. Cảnh hồ, logo và độ sâu của tranh còn khác mẫu. Cần kiểm chuyển panel lần đầu và nền động khi tích hợp. Giữ [UX01–20](docs/evidence/10.1/concepts/ux-issue-mapping.md), D126, D128 và thiết bị thật ở Phase 11.
 

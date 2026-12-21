@@ -1,8 +1,12 @@
 # Known issues
 
+## 10.1 · D133 · Chờ duyệt tích hợp
+
+[UI-01 PARTIAL](evidence/10.1/implementation/README.md) · Đã sửa UX06/11/18/19 trong phạm vi giao diện. Giữ vấn đề gốc và lịch kiểm lại. Click Tạm dừng ngay sau khi chơi tiếp FAIL trên Cloud ở viewport mặc định và 667×375. Tái hiện trên main ở 667×375. Lỗi mới trả focus sau Hủy đã sửa và kiểm lại. Khựng lúc đóng Túi còn cả với nền đặc. D FAIL lint tại 29 tệp bằng chứng cũ, 480 lỗi. Giữ [109 ID và P1 Inventory](evidence/10.1/implementation/hardware.json). QA và chủ dự án kiểm lại trên Iris Xe, Android, iOS ở Phase 11 hoặc trước release, gồm tương phản cảnh động, chạm, phóng chữ hệ thống, phản hồi đầu và lặp. Không đóng các issue cũ.
+
 ## 10.1 · D131 · Vòng 2
 
-[UI-01 PARTIAL](evidence/10.1/soft-glass/verification.md) · Khắc phục lỗi bố cục chữ lớn, nút tạm dừng và độ tương phản số lượng trên mẫu. HUD thường che 9,23–12,14% desktop và 21,05% ngang 667, vượt mục tiêu đề xuất. Có một rAF đóng túi đầu 319,6 ms với kính trên Cloud. Chưa xác nhận nguyên nhân hay chi phí trên GPU thật. [D132](DECISIONS.md#d132) đã đổi hướng nhìn vào cầu và cabin. Cần duyệt lại khung ngang, dọc, logo và icon. Chưa có kiểm tích hợp, thiết bị hoặc playtest. Các vấn đề sản phẩm, FAIL và queue cũ giữ nguyên.
+[UI-01 PARTIAL](evidence/10.1/soft-glass/verification.md) · Khắc phục lỗi bố cục chữ lớn, nút tạm dừng và độ tương phản số lượng trên mẫu. HUD thường che 9,23–12,14% desktop và 21,05% ngang 667, vượt mục tiêu đề xuất. Có một rAF đóng túi đầu 319,6 ms với kính trên Cloud. Chưa xác nhận nguyên nhân hay chi phí trên GPU thật. [D132](DECISIONS.md#d132) đã đổi hướng nhìn vào cầu và cabin. Đã duyệt mẫu theo D133. Số đo này chỉ áp dụng cho prototype. Các vấn đề sản phẩm, FAIL và queue cũ giữ nguyên.
 
 ## 10.1 · D130 · Chưa nghiệm thu
 
