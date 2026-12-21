@@ -5,9 +5,9 @@ main nav button {width:50px;height:50px;background:var(--hud);border-color:#ffe8
 main nav button:hover,main footer button:hover {box-shadow:0 0 0 2px #ffcf77}
 main nav img {width:33px}
 main nav .utilities {display:none}
-main.hidden nav {opacity:1}
+main.hidden nav {opacity:1;right:max(2.64vw,env(safe-area-inset-right));top:max(3.39dvh,env(safe-area-inset-top))}
 main.hidden nav button {display:none}
-main.hidden nav button[aria-label="Hiện giao diện"] {display:flex}
+main.hidden nav button[aria-label="Hiện giao diện"] {display:flex;width:52px;height:52px}
 main.hidden :is(.card,.inspector,.supplies,.plot-actions,.show-actions) {display:none}
 main header,main:not(.hidden):has(.line-hud) header {display:flex;position:absolute;top:var(--y);left:var(--x);gap:6px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}
 main.hidden header {display:none}

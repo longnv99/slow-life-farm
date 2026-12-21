@@ -75,6 +75,11 @@ dialog.cozy .saves.checking {display:flex;flex-direction:column;justify-content:
 dialog.cozy .checking h2 {margin-bottom:10px}
 dialog.cozy .checking p {max-width:420px}
 @media(min-width:720px) and (min-height:540px){
+ .cozy.shelf .bar {padding:10px 29px 22px}
+ dialog.cozy.shelf .bar button {flex:0 0 260px;min-height:48px}
+ dialog.cozy .relief {display:flex;flex-direction:column;min-height:204px}
+ dialog.cozy .relief .pair {margin-top:auto}
+ .fallback .missing p {margin-bottom:22px}
  .saves .now {min-height:104px}
  .cozy .saves .pages>.pair {margin-bottom:16px}
  .cozy .saves .pages>.pair:last-of-type {margin-bottom:5px}
