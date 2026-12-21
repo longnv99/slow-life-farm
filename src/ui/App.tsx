@@ -101,6 +101,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const journal = panel === 'journal'
   const parents = useRef<(Panel | null)[]>([])
   const focus = useRef<string>('')
+  const pauseButton = useRef<HTMLButtonElement>(null)
+  const returnToPauseButton = useRef(false)
   function visit(next: Panel) {
     parents.current.push(panel)
     setPanel(next)
@@ -143,6 +145,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     }
   }, [play, wake])
   function resume() {
+    // Escape opens Pause without a focused launcher. The native dialog would
+    // otherwise restore focus to body and the next Enter would be lost.
+    returnToPauseButton.current = paused && !home && wake.done && !panel && !remove
     if (home && panel) {
       const origin = panel
       requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(
@@ -382,6 +387,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     if (paused && (!farm.pendingCatch || session.status === 'locked')) dialog.current?.showModal()
     else {
       dialog.current?.close()
+      if (returnToPauseButton.current) {
+        returnToPauseButton.current = false
+        pauseButton.current?.focus({ preventScroll: true })
+      }
       if (playing && !stopped && knob.current && area.current) return bindInput(area.current, knob.current, input)
     }
   }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status, home])
@@ -622,7 +631,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         >
           <Icon name="reset" />
         </button>
-        <button aria-label="Tạm dừng" title="Tạm dừng (Esc)" onClick={() => setPaused(true)}>
+        <button ref={pauseButton} aria-label="Tạm dừng" title="Tạm dừng (Esc)" onClick={() => setPaused(true)}>
           <Icon name="pause" />
         </button>
         {document.fullscreenEnabled && !screenError && (

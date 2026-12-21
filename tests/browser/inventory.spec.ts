@@ -1,4 +1,4 @@
-import { enterFarm, settingsGroup } from './support'
+import { boot, enterFarm, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createFarm } from '../../src/farm/farm'
@@ -456,19 +456,43 @@ test('SAVE-05 no Web Locks, stale revision cannot overwrite another client', asy
   expect(errors).toEqual([])
 })
 
-test('UI-01 Pause focus, quantity and committed round trip', { tag: '@cloud' }, async ({ page }) => {
-  await page.setViewportSize({ width: 667, height: 375 })
+for (const viewport of [{ width: 667, height: 375 }, { width: 1366, height: 768 }])
+test('UI-01 Pause focus, quantity and committed round trip' + (viewport.width === 667 ? '' : ' desktop 1366 × 768'), { tag: '@cloud' }, async ({ page }) => {
+  await page.setViewportSize(viewport)
   const farm = createFarm()
   farm.inventory.strawberry = 12
-  const errors = await open(page, farm)
+  const errors = await boot(page, farm, 'V2', true)
+  await expect(page.locator('.landing .primary')).toHaveAccessibleName('Tiếp tục')
+  await enterFarm(page)
+  // Shader compilation and H17 are startup, not a single HUD action. Watch
+  // the actual handoff within the test deadline, without polling slow rAFs.
+  const started = await page.evaluate(() => new Promise<boolean>(resolve => {
+    const observer = new MutationObserver(check)
+    function check() {
+      if (!document.querySelector('footer, .save-error, .missing')) return
+      observer.disconnect()
+      const gl = document.querySelector('canvas')?.getContext('webgl2')
+      resolve(!!gl && !gl.isContextLost() && !!gl.getParameter(gl.CURRENT_PROGRAM) &&
+        performance.getEntriesByName('H17:complete').length === 1)
+    }
+    observer.observe(document.body, { childList: true, subtree: true })
+    check()
+  }))
+  expect(started).toBe(true)
+  await expect(page.locator('footer')).toBeVisible()
   const press = (key: string) => page.keyboard.press(key)
   const get = (name: string) => button(page, name)
   await press('Escape')
   await expect(get('Tiếp tục')).toBeFocused()
   await press('Enter')
-  await expect(page.getByRole('dialog')).toBeHidden()
-  await expect(get('Tạm dừng')).toBeVisible()
-  await get('Tạm dừng').press('Enter')
+  await Promise.all([
+    expect(page.getByRole('dialog')).toBeHidden(),
+    expect(get('Tạm dừng')).toBeVisible(),
+    expect(get('Tạm dừng')).toBeFocused(),
+  ])
+  // Send a real first key. Locator.press would refocus the launcher itself.
+  await press('Enter')
+  await expect(get('Tiếp tục')).toBeFocused()
   await get('Lưu & khôi phục').click()
   await get('Tạo nông trại mới').click()
   await expect(get('Hủy')).toBeFocused()
@@ -497,6 +521,8 @@ test('UI-01 Pause focus, quantity and committed round trip', { tag: '@cloud' }, 
   await press('i')
   await expect(get('Dâu tây')).toContainText('×12')
   expect((await snapshot(page))!.data).toMatchObject({ inventory: farm.inventory, storage: farm.storage })
+  expect(await page.evaluate(() => ['H17:start', 'H17:complete'].map(name =>
+    performance.getEntriesByName(name).length))).toEqual([1, 1])
   expect(errors).toEqual([])
 })
 

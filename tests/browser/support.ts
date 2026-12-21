@@ -63,7 +63,7 @@ export async function utilities(page: Page) {
   if (await more.isVisible() && await more.getAttribute('aria-expanded')==='false') await more.click()
 }
 
-export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'reality' = 'V2') {
+export async function boot(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'reality' = 'V2', low = false) {
   await page.addInitScript(() => {
     for (const event of ['keydown', 'keyup'] as const)
       window.addEventListener(event, e => Object.assign(window, { sprint: e.shiftKey }))
@@ -88,7 +88,12 @@ export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
     await snapshot(page, fixture)
   }
   // Keep existing journeys independent of the network, real hour and rainfall.
-  await page.goto(view === 'reality' ? '/' : '/?env=' + view)
+  await page.goto(view === 'reality' ? '/' : '/?env=' + view + (low ? '&quality=low' : ''))
+  return errors
+}
+
+export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'reality' = 'V2') {
+  const errors = await boot(page, fixture, view)
   await enterFarm(page)
   await waitForWorld(page)
   if (await page.locator('.wake-skip').count()) await waitForControls(page)
