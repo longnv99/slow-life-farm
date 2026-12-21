@@ -42,8 +42,9 @@
 | [09.8A · Interior Overhaul](../phases/09.8A-interior.md) | PARTIAL | 20/12/2026 · [Tinh chỉnh](evidence/09.8A/refinement/README.md), [ảnh và clip](evidence/09.8A/refinement/review.html), [D120](DECISIONS.md#d120). Đã duyệt hình sau PR #12, giữ kiểm phần cứng ở 11. |
 | [09.8B · Exterior Overhaul](../phases/09.8B-exterior.md) | PARTIAL | VA-08B · [Refinement](evidence/09.8B/refinement/review.html) · [Báo cáo](evidence/09.8B/refinement/README.md) · [D123](DECISIONS.md#d123). Đã duyệt hình và merge theo [D124](DECISIONS.md#d124). Giữ queue D122 và D123. |
 | [09.8C · Wake-up & Rest Experience](../phases/09.8C-wake.md) | PARTIAL | [VA-08C](evidence/09.8C/refinement/README.md) · [Duyệt trước và sau](evidence/09.8C/refinement/review.html) · [D126](DECISIONS.md#d126). [D127](DECISIONS.md#d127) · Đã duyệt trải nghiệm. Kiểm thiết bị thật tại [Phase 11](../phases/11-qa.md#va08c), giữ 19 FAIL và 83 hoãn. |
-| [09.9 · Visual Consistency & Quality Review](../phases/09.9-review.md) | PARTIAL | [VA-09](evidence/09.9/README.md) theo [D128](DECISIONS.md#d128) · [Tổng duyệt](evidence/09.9/review.html) và [AC](evidence/09.9/acceptance.md). Dừng trước 10. |
-| [10 · UI/UX Overhaul](../phases/10-ux.md) | NOT STARTED | 10.0–10.5 gồm cả 10.1A chưa triển khai. |
+| [09.9 · Visual Consistency & Quality Review](../phases/09.9-review.md) | PARTIAL | [VA-09](evidence/09.9/README.md) theo [D128](DECISIONS.md#d128) · [Tổng duyệt](evidence/09.9/review.html) và [AC](evidence/09.9/acceptance.md). [D129](DECISIONS.md#d129) duyệt hình tích hợp, PR #20 đã merge. |
+| [10 · UI/UX Overhaul](../phases/10-ux.md) | IN PROGRESS | [D129](DECISIONS.md#d129) mở riêng 10.0. Chưa triển khai 10.1–10.5. |
+| [10.0 · UI/UX Audit](../phases/10.0-audit.md) | IN PROGRESS | [UI-00 · Khảo sát luồng](evidence/10.0/README.md) trên 57d690f. Chờ đo tương tác, focus và ảnh sáu viewport. |
 | [10.1A · Mouse Look](../phases/10.1A-mouse-look.md) | NOT STARTED | UI-01A · Sau 10.1. |
 | [10.2 · Main Menu, HUD & Settings](../phases/10.2-shell.md) | NOT STARTED | UI-02 · Sau 10.1A và 09.8C. |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
