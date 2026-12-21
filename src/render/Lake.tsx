@@ -165,7 +165,7 @@ function View(props: Props & { profile: Graphics }) {
     if (prepared.current && props.preparing && !props.enabled && !document.hidden &&
         wake.advance(session, 0, false, steady, true)) handoff()
     props.onReady(true)
-  })
+  }, props.lost)
   const sky = useRef<Mesh>(null)
   useLayoutEffect(() => {
     if (!low) return
