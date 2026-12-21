@@ -3,20 +3,22 @@ import { porch, traceOpening } from './support'
 import { storage } from '../../src/config'
 import { expect, test, type Page } from '@playwright/test'
 
-async function openLake(page: Page, view = 'V2') {
+async function openLake(page: Page, view = 'V2', low = false) {
   const errors: string[] = []
   page.on('pageerror', err => errors.push(err.message))
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.location().url + " " + msg.text()) })
-  await page.goto('/?env='+view)
+  await page.goto('/?env='+view+(low ? '&quality=low' : ''))
   await enterFarm(page)
-  await expect(page.locator('canvas')).toBeVisible({timeout: 15000})
   await page.waitForFunction(() => {
-    const canvas = document.querySelector('canvas')!
-    const gl = canvas.getContext('webgl2')
-    return gl && !gl.isContextLost() && gl.getParameter(gl.CURRENT_PROGRAM) && !!document.querySelector('footer')
+    if (!document.querySelector('footer')) return false
+    const gl = document.querySelector('canvas')?.getContext('webgl2')
+    if (!gl || gl.isContextLost() || !gl.getParameter(gl.CURRENT_PROGRAM)) return false
+    return new Promise<boolean>(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))
   })
-  await page.evaluate(() => new Promise<void>(resolve =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+  // Probe visibility after the first screen passes. The canvas can mount
+  // before shader compilation blocks Playwright's actionability checks.
+  await expect(page.locator('canvas')).toBeVisible({timeout: 15000})
   expect(errors).toEqual([])
   return errors
 }
@@ -25,10 +27,24 @@ for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768
   test.describe(`${width}x${height}`, () => {
     test.use({ viewport: { width, height }, hasTouch: width <= 844, isMobile: width <= 844 })
     test('renders WebGL2 without overflow', async ({ page, browser }, info) => {
+      // On software WebGL the frame and screenshot took up to 74 s together.
+      test.setTimeout(120_000)
       if (width === 1366) await traceOpening(page)
-      const errors = await openLake(page)
-      const elements = await page.locator('header, footer, nav, .stick:visible, .actions:visible, .place, footer button, canvas').evaluateAll(nodes =>
-        nodes.map(n => n.getBoundingClientRect().toJSON()))
+      // This is a HUD geometry check. Keep both rendered frames and read
+      // the GL renderer and bounds together before another expensive frame.
+      const errors = await openLake(page, 'V2', true)
+      const { elements, gpu, overlaps } = await page.locator('header, footer, nav, .stick:visible, .actions:visible, .place, footer button, canvas').evaluateAll((nodes, mobile) => {
+        const gl = document.querySelector('canvas')!.getContext('webgl2')!
+        const extension = gl.getExtension('WEBGL_debug_renderer_info')
+        const gpu = gl.getParameter(extension ? extension.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
+        const bounds = mobile ? ['.stick', 'footer', '.actions'].map(css => document.querySelector(css)!.getBoundingClientRect()) : []
+        return {
+          elements: nodes.map(n => n.getBoundingClientRect().toJSON()),
+          gpu,
+          overlaps: bounds.some((a,i) => bounds.some((b,j) =>
+            i !== j && a.bottom > b.top && b.bottom > a.top && a.right > b.left && b.right > a.left)),
+        }
+      }, width <= 844)
       if (width === 1366) console.log('[wake] checking bounds',elements.length)
       for (const rect of elements) {
         expect(rect.left).toBeGreaterThanOrEqual(0)
@@ -36,21 +52,9 @@ for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768
         expect(rect.bottom).toBeLessThanOrEqual(height)
         expect(rect.right).toBeLessThanOrEqual(width)
       }
-      if(width<=844) {
-        const overlaps = await page.evaluate(()=>{
-          const bounds = ['.stick','footer','.actions'].map(css=>document.querySelector(css)!.getBoundingClientRect())
-          return bounds.some((a,i)=>bounds.some((b,j)=>i!==j && a.bottom>b.top && b.bottom>a.top &&
-            a.right>b.left && b.right>a.left))
-        })
-        expect(overlaps).toBe(false)
-      }
+      if (width <= 844) expect(overlaps).toBe(false)
       const name = info.project.name
       const prefix = name === 'chromium' ? '' : name + '-'
-      const gpu = await page.locator('canvas').evaluate(element => {
-        const gl = (element as HTMLCanvasElement).getContext('webgl2')!
-        const extension = gl.getExtension('WEBGL_debug_renderer_info')
-        return extension ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)
-      })
       if (width === 1366) console.log(name, browser.version(), gpu)
       await page.screenshot({ path: `test-results/scene/${prefix}${width}x${height}.png` })
       expect(errors).toEqual([])
@@ -217,8 +221,9 @@ test('context loss stops the scene and allows a clean reload', async ({ page }) 
 
 test('invalid local settings are preserved with session-only fallback', async ({ page }) => {
   await page.addInitScript(key => localStorage.setItem(key, '{bad'), storage.settings)
-  await openLake(page)
+  await openLake(page, 'V2', true)
   await page.keyboard.press('Escape')
+  await settingsGroup(page, 'Điều khiển')
   await expect(page.getByRole('dialog')).toContainText('chỉ áp dụng cho phiên này')
   await page.getByRole('slider', { name: /Độ nhạy camera/ }).press('ArrowRight')
   expect(await page.evaluate(key => localStorage.getItem(key), storage.settings)).toBe('{bad')
