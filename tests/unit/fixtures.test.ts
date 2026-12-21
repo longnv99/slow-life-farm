@@ -1,3 +1,4 @@
+import { bedExit, Wake } from '../../src/world/wake'
 import { bedside, diningChairs, picture, traySlots } from '../../src/world/cabin'
 import { nearPlane } from '../../src/core/camera'
 import { worldVersion } from '../../src/persistence/world'
@@ -544,4 +545,140 @@ it('VA-08A H07 H08 shares static porcelain while joints, heat and motion stay lo
   model.update(f,model.group)
   for (const name of ['cabin interior','cabin stone','cabin flame'])
     expect(model.group.getObjectByName(name)?.visible).toBe(false)
+})
+
+it.each([30,60,120])('VA-08C H17 continuous camera, no simulation at %i Hz', hz => {
+  const {s} = scene(), wake = new Wake()
+  const before = structuredClone(s.farm)
+  let handovers = 0, cues = 0
+  let previous = {...wake.view(70)}
+  for(let i=0;i<=5*hz;i++){
+    if (i === hz || i === 2*hz || i === 3*hz || i === 4*hz) {
+      wake.freeze()
+      const t = wake.elapsed
+      wake.advance(s,800,true,false)
+      expect(wake.elapsed).toBe(t)
+    }
+    handovers += Number(wake.advance(s,1/hz,true,false))
+    cues += Number(wake.contact)
+    const eye = wake.view(70)
+    expect(eye.y-land.level).toBeGreaterThan(1.11)
+    expect(eye.z).toBeLessThan(9.5)
+    expect(Math.hypot(eye.x-previous.x,eye.y-previous.y,eye.z-previous.z)*hz).toBeLessThan(1.8)
+    expect(Math.hypot(eye.yaw-previous.yaw,eye.pitch-previous.pitch)*hz).toBeLessThan(1.6)
+    previous = {...eye}
+  }
+  expect(cues).toBe(1)
+  expect(handovers).toBe(1)
+  expect(wake.elapsed).toBeCloseTo(5,7)
+  expect(wake.pose.current).toMatchObject({...bedside.exits[0],grounded:true,surface:{support:'cabin'}})
+  expect(previous.y).toBeCloseTo(land.level+player.eye,8)
+  expect(previous.pitch).toBeCloseTo(wake.pose.current.pitch,8)
+  expect(previous.yaw).toBeCloseTo(wake.pose.current.yaw,8)
+  expect(s.farm).toEqual(before)
+  expect(s.time).toBe(0)
+})
+
+it('VA-08C H17 rechecks both exits, dynamic obstruction, aisle, porch and no safe support',()=>{
+  const obstacle = (x:number,z:number,w=.1,d=.1) => ({...bodies[0]!,x,z,w,d})
+  const left = obstacle(1.35,8.51), right = obstacle(3.89,8.51)
+  expect(bedExit([left])).toEqual(bedside.exits[1])
+  expect(bedExit([obstacle(1.35,7.9)])).toEqual(bedside.exits[1])
+  expect(bedExit([left,right])?.z).toBeCloseTo(7.1)
+  expect(bedExit([obstacle(2,7.1,5)])).toEqual({x:0,z:0})
+  expect(bedExit([obstacle(0,4,12,12)])).toBeUndefined()
+  const {s,f}=scene(), wake = new Wake()
+  wake.advance(s,0,true,false)
+  Object.assign(f.flowers,bedside.exits[0])
+  wake.skip = true
+  expect(wake.advance(s,dt,true,false)).toBe(true)
+  expect(wake.pose.current).toMatchObject(bedside.exits[1]!)
+})
+
+it('VA-08C H06 and P07 never consume or recreate a request',()=>{
+  const {s,f,i}=scene(), wake = new Wake()
+  const p = {...homePose(),...bedside.exits[0]}
+  f.use(bodies.find(b=>b.id==='bed')!,p,[],1)
+  expect(f.rest).toBeDefined()
+  i.update(p,'cancel',dt)
+  expect(f.rest?.leaving).toBe(true)
+  expect(wake.started).toBe(false)
+  i.interrupt(p)
+  expect(wake.advance(s,0,false,false)).toBe(true)
+  wake.pose.current = homePose()
+  expect(wake.advance(s,1,true,false)).toBe(false)
+  expect(wake.pose.current).toEqual(homePose())
+})
+
+it('VA-08C OFF draws the final view before binding, with a fresh support and writer check',()=>{
+  const {s} = scene(), wake = new Wake()
+  const before = structuredClone(s.farm)
+  s.status = 'locked'
+  expect(wake.prepare(s,true)).toBe(false)
+  s.status = 'ready'
+  expect(wake.prepare(s,true)).toBe(true)
+  expect(wake.started).toBe(false)
+  expect(wake.time).toBe(5)
+  const first = {...wake.view(73)}
+  wake.suspended = true
+  expect(wake.advance(s,3,false,false,true)).toBe(false)
+  wake.suspended = false
+  expect(wake.advance(s,3,false,false,true)).toBe(true)
+  expect(wake.view(73)).toEqual(first)
+  expect(wake.contact).toBe(false)
+  expect(wake.elapsed).toBe(0)
+  expect(s.farm).toEqual(before)
+})
+
+it('VA-08C late presentation samples the push, respects freeze, and yields to Skip immediately',()=>{
+  const {s} = scene()
+  for (const skip of [false,true]) {
+    const wake = new Wake()
+    wake.present(s,60,true,false)
+    expect(wake.present(s,5,true,false)).toBe(false)
+    expect(wake.contact).toBe(true)
+    expect(wake.time).toBeCloseTo(2.57)
+    wake.freeze()
+    expect(wake.present(s,90,true,false)).toBe(false)
+    expect(wake.time).toBeCloseTo(2.57)
+    wake.skip = skip
+    expect(wake.present(s,.1,true,false)).toBe(skip)
+    if (!skip) {
+      expect(wake.time).toBeCloseTo(3.96)
+      expect(wake.present(s,.1,true,false)).toBe(true)
+    }
+    expect(wake.contact).toBe(false)
+    expect(s.time).toBe(0)
+  }
+})
+
+it('VA-08C cuff only yields after touch, travels with both hands and stays folded after release', async()=>{
+  const {Mesh}=await import('three')
+  const room=furniture()
+  const quilt=room.group.getObjectByName('bed quilt')
+  if (!(quilt instanceof Mesh)) throw Error('missing quilt')
+  const p=quilt.geometry.attributes.position
+  for (const x of [bedside.hem.x,2*bedside.lying.x-bedside.hem.x]) {
+    room.drape(0,true)
+    const {y,z}=bedside.hem
+    let pin=-1
+    for(let i=0;i<p.count;i++){
+      if(Math.hypot(p.getX(i)-x,p.getY(i)-y,p.getZ(i)-z)<.001) pin=i
+    }
+    expect(pin).toBeGreaterThan(-1)
+    room.drape(2.31,true)
+    expect(p.getY(pin)).toBeCloseTo(y,4)
+    room.drape(2.38,true)
+    expect(p.getY(pin)).toBeCloseTo(y-.0055,4)
+    expect(p.getZ(pin)).toBeCloseTo(z,4)
+    room.drape(2.635,true)
+    expect(p.getZ(pin)).toBeCloseTo(z-.09,4)
+    expect(p.getY(pin)).toBeGreaterThan(y+.04)
+    room.drape(2.94,true)
+    expect(p.getZ(pin)).toBeCloseTo(z-.18,4)
+    expect(p.getY(pin)).toBeGreaterThan(y)
+    room.drape(5)
+    expect(p.getZ(pin)).toBeCloseTo(z-.18,4)
+    expect(p.getY(pin)).toBeCloseTo(y,4)
+  }
 })

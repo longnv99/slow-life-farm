@@ -5,7 +5,7 @@ import { packCabin } from './cabinBuffers'
 import { chimney, mattress, picture } from '../world/cabin'
 import { body, Workshop, brass, dark, honey, oak, flax, cream, half, moss, type V } from './workshop'
 import { linen } from './upholstery'
-import { bedroom } from './bedroom'
+import { bedroom, drape } from './bedroom'
 function readingNook(a:Workshop) {
   const { board, cloth, paint, random } = a
   const { left,right,head } = picture
@@ -128,11 +128,12 @@ export function interior(parent:Group,map:Texture|null) {
   for (const mesh of [wood,cloth,quilt,paint,fittings,bulb])
     packCabin(mesh.geometry,mesh===wood || mesh===cloth || mesh===quilt)
   bulb.material.emissive.set('#ffab40')
-  return (level:number, distance:number,day:number,fire:number) => {
+  function illuminate(level:number, distance:number,day:number,fire:number) {
     radiance.value.set(level,day,fire,0)
     group.visible=distance<29
     bulb.material.emissiveIntensity=level*1.32
   }
+  return { illuminate, drape: drape(quilt) }
 }
 
 // Soft light from the picture window, fire and shades, evaluated only

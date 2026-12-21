@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { createFarm } from '../../src/farm/farm'
-import { controls, open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, controls, snapshot, trackScene, walk } from './support'
 
 if (process.env.PB02_VIDEO) test.use({ video: { mode: 'on', size: { width: 1024, height: 576 } } })
 
@@ -25,7 +25,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
         }
       }
     }, !touch)
-    const errors = await open(page, data)
+    const errors = await openAtPorch(page, data)
     await walk(page, 'w', -4.83, touch)
     await walk(page, 'd', 10.96, touch)
     await walk(page, 's', -3.53, touch)

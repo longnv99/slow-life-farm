@@ -1,0 +1,47 @@
+{
+  "run-ZQEGop": [
+    {
+      "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+      "status": "failed",
+      "duration": 16434,
+      "error": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByRole('alert')\nExpected substring: \"Mất kết nối\"\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" getByRole('alert') with timeout 10000ms\n  - waiting for getByRole('alert')\n\n    at tests/browser/loading.spec.ts:133:41"
+    },
+    {
+      "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+      "status": "timedOut",
+      "duration": 70746,
+      "error": "Test timeout of 60000ms exceeded.\nError: touchscreen.tap: Test timeout of 60000ms exceeded.\n    at tests/browser/loading.spec.ts:175:50"
+    }
+  ],
+  "trace": [
+    "128 [wake] 57 document",
+    "129 [wake] 62  ",
+    "426 [wake] 301 pageshow",
+    "695 [wake] 643 frame gap 274",
+    "833 [wake] 783 canvas ",
+    "1217 [wake] 1170 frame gap 312",
+    "1309 [wake] 1262 farm:loaded@1258",
+    "3399 [wake] 3352 frame gap 2090",
+    "252 [wake] 65 document",
+    "279 [wake] 89  ",
+    "515 [wake] 338 pageshow",
+    "718 [wake] 546 farm:loaded@543",
+    "864 [wake] 689 canvas ",
+    "2373 [wake] 2203 frame gap 1458",
+    "18457 [wake] 18278 frame gap 16076",
+    "18464 [wake] 18283 canvas .wake-skip ",
+    "23182 [wake] 23007 H17:start@18291",
+    "23190 [wake] 23009 frame gap 4719",
+    "25804 [wake] 25634 frame gap 2624",
+    "25833 [wake] 25663 canvas footer Nhà gỗ",
+    "29463 [wake] 29292 H17:complete@25634",
+    "29471 [wake] 29294 frame gap 3660",
+    "32760 [wake] 32587 frame gap 3293",
+    "36518 [wake] 36344 frame gap 3757",
+    "41496 [wake] 41315 frame gap 4971",
+    "47361 [wake] 47187 frame gap 5872",
+    "54124 [wake] 53951 frame gap 6764",
+    "60911 [wake] 60731 frame gap 6780",
+    "66028 [wake] 65849 frame gap 5118"
+  ]
+}

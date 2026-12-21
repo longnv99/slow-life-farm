@@ -69,6 +69,7 @@ export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
   // Keep existing journeys independent of the network, real hour and rainfall.
   await page.goto(view === 'reality' ? '/' : '/?env=' + view)
   await waitForWorld(page)
+  if (await page.locator('.wake-skip').count()) await waitForControls(page)
   return errors
 }
 
@@ -77,10 +78,48 @@ export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
 // in both cases. Never create the game's context from a test before R3F does.
 export async function waitForWorld(page: Page) {
   await page.waitForFunction(() => {
-    if (!document.querySelector('footer')) return false
+    if (!document.querySelector('footer, .wake-skip, .landed, .save-error')) return false
     const gl = document.querySelector('canvas')?.getContext('webgl2')
     return !!gl && !gl.isContextLost() && !!gl.getParameter(gl.CURRENT_PROGRAM)
   })
+}
+
+export async function waitForControls(page: Page) {
+  await page.locator('footer').waitFor({state:'visible'})
+}
+
+export async function waitForCatch(page: Page) {
+  await waitForWorld(page)
+  await page.locator('.landed').waitFor({state:'visible'})
+}
+
+// Only journeys defined relative to homePose use P07. Verify both the
+// default standing camera and the rendered reset before sending movement.
+export async function porch(page: Page) {
+  await waitForControls(page)
+  const at = (x:number,z:number,yaw:number) => page.waitForFunction(([x,z,yaw]) => {
+    // trackScene already intercepted the actual non-mirror matrix.
+    let matrix = (window as Window & {view?:number[]}).view
+    if (!matrix) {
+      const gl = document.querySelector('canvas')!.getContext('webgl2')!
+      const program = gl.getParameter(gl.CURRENT_PROGRAM)
+      const loc = program && gl.getUniformLocation(program,'viewMatrix')
+      if (loc) matrix = gl.getUniform(program,loc)
+    }
+    if (!matrix) return false
+    const eye = new DOMMatrix(matrix).inverse()
+    return Math.abs(eye.m41-x!)<.001 && Math.abs(eye.m43-z!)<.001 &&
+      Math.abs(Math.atan2(eye.m31,eye.m33)-yaw!)<.001
+  },[x,z,yaw])
+  await at(1.35,8.51,Math.atan2(1.78,6.51))
+  await page.getByRole('button',{name:'Đặt lại góc nhìn'}).click()
+  await at(0,0,0)
+}
+
+export async function openAtPorch(...args: Parameters<typeof open>) {
+  const errors = await open(...args)
+  await porch(args[0])
+  return errors
 }
 
 // Follow the normal path using WASD. Read the eye position from the live view matrix.
@@ -282,4 +321,41 @@ export function controls(page: Page, touch: boolean) {
     await cdp?.detach()
     await page.waitForTimeout(200)
   }
+}
+
+// Retain a timeline even if a later navigation or action exhausts the
+// original test deadline. Never poll a synchronous WebGL getter per frame.
+export async function traceOpening(page: Page) {
+  const start = Date.now()
+  page.on('console', msg => {
+    if (msg.text().startsWith('[wake]')) console.log(Date.now()-start,msg.text())
+  })
+  await page.addInitScript(() => {
+    const trace = (stage:string) => console.log('[wake]',Math.round(performance.now()),stage)
+    trace('document')
+    new PerformanceObserver(list => {
+      for (const mark of list.getEntries()) trace(mark.name+'@'+Math.round(mark.startTime))
+    }).observe({entryTypes:['mark']})
+    let previous = ''
+    new MutationObserver(() => {
+      const state = ['canvas','.wake-skip','footer','dialog[open]','.landed','.save-error','[role=alert]']
+        .filter(selector => document.querySelector(selector)).join(' ')+' '+(document.querySelector('.place')?.textContent ?? '')
+      if (state !== previous) trace(previous=state)
+    }).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['open']})
+    for (const event of ['webglcontextlost','webglcontextrestored','pageshow','pagehide','blur','visibilitychange']) {
+      window.addEventListener(event,()=>trace(event),true)
+    }
+    window.addEventListener('click',event=>{
+      const button = event.target instanceof Element && event.target.closest('button')
+      if (button) trace('click '+(button.ariaLabel || button.textContent))
+    },true)
+    let last=performance.now(), count=0
+    function frame() {
+      const now=performance.now()
+      if (now-last>250 && count++<16) trace('frame gap '+Math.round(now-last))
+      last=now
+      requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+  })
 }

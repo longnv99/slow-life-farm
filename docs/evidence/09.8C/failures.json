@@ -1,0 +1,223 @@
+[
+  {
+    "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+    "title": "mouse / PB-02 harvest without audio or vibration, transaction outcome and reload",
+    "file": "contact.spec.ts",
+    "result": "FAIL",
+    "D123": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:104:16)\n    at tests/browser/contact.spec.ts:29:5",
+    "observed": {
+      "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+      "duration": 67108,
+      "status": "timedOut",
+      "error": "Test timeout of 60000ms exceeded.\nError: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Đặt lại góc nhìn' })\n    - locator resolved to <button title=\"Về hiên nhà\" aria-label=\"Đặt lại góc nhìn\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n\n    at porch (tests/browser/support.ts:111:60)\n    at openAtPorch (tests/browser/support.ts:117:3)\n    at tests/browser/contact.spec.ts:28:20"
+    }
+  },
+  {
+    "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+    "title": "P08 C01–03 mouse hold immediately after choosing the rod between frames",
+    "file": "fishing.spec.ts",
+    "result": "FAIL",
+    "D123": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:104:16)\n    at tests/browser/fishing.spec.ts:281:3",
+    "observed": {
+      "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+      "duration": 67108,
+      "status": "timedOut",
+      "error": "Test timeout of 60000ms exceeded.\nError: keyboard.up: Target page, context or browser has been closed\n    at walk (tests/browser/support.ts:162:32)\n    at tests/browser/fishing.spec.ts:281:3"
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+    "title": "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once",
+    "file": "inventory.spec.ts",
+    "result": "FAIL",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Mở túi đồ', exact: true })\n    - locator resolved to <button aria-label=\"Mở túi đồ\" title=\"Túi & kho nhà (I)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n",
+    "observed": {
+      "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+      "duration": 50502,
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Mở túi đồ', exact: true })\n    - locator resolved to <button aria-label=\"Mở túi đồ\" title=\"Túi & kho nhà (I)\">…</button>\n\n    at tests/browser/inventory.spec.ts:81:35"
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+    "title": "07B SAVE-02 recover missing current from v5 previous",
+    "file": "inventory.spec.ts",
+    "result": "PASS",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lưu & khôi phục', exact: true })\n    - locator resolved to <button>Lưu & khôi phục</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - pe",
+    "observed": {
+      "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+      "duration": 21713,
+      "status": "passed",
+      "error": ""
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+    "title": "07B SAVE-02 recover missing current from v5 beforeReplace",
+    "file": "inventory.spec.ts",
+    "result": "PASS",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lưu & khôi phục', exact: true })\n    - locator resolved to <button>Lưu & khôi phục</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - pe",
+    "observed": {
+      "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+      "duration": 20890,
+      "status": "passed",
+      "error": ""
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+    "title": "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint",
+    "file": "inventory.spec.ts",
+    "result": "FAIL",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Mở túi đồ', exact: true })\n    - locator resolved to <button aria-label=\"Mở túi đồ\" title=\"Túi & kho nhà (I)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n",
+    "observed": {
+      "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+      "duration": 50087,
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Mở túi đồ', exact: true })\n    - locator resolved to <button aria-label=\"Mở túi đồ\" title=\"Túi & kho nhà (I)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n\n    at tests/browser/inventory.spec.ts:113:37"
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-2290dccb28236cad1762",
+    "title": "07B SAVE-02 denied IndexedDB never starts a writable replacement",
+    "file": "inventory.spec.ts",
+    "result": "PASS",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lưu & khôi phục', exact: true })\n    - locator resolved to <button>Lưu & khôi phục</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n\n    at ",
+    "observed": {
+      "id": "491382254a121adeeb47-2290dccb28236cad1762",
+      "duration": 8637,
+      "status": "passed",
+      "error": ""
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+    "title": "LIFE-02 zero coins, claim once and reject full storage",
+    "file": "inventory.spec.ts",
+    "result": "FAIL",
+    "D123": null,
+    "observed": {
+      "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+      "duration": 53138,
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Mở túi đồ', exact: true })\n\n    at tests/browser/inventory.spec.ts:266:35"
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-5898d583b43b028f8270",
+    "title": "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous",
+    "file": "inventory.spec.ts",
+    "result": "FAIL",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lưu & khôi phục', exact: true })\n    - locator resolved to <button>Lưu & khôi phục</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - pe",
+    "observed": {
+      "id": "491382254a121adeeb47-5898d583b43b028f8270",
+      "duration": 33000,
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Mở túi đồ', exact: true })\n\n    at tests/browser/inventory.spec.ts:325:35"
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+    "title": "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport",
+    "file": "inventory.spec.ts",
+    "result": "FAIL",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    -",
+    "observed": {
+      "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+      "duration": 42603,
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n\n    at tests/browser/inventory.spec.ts:338:34"
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+    "title": "SAVE-05 Web Locks blocks a second writer until the first closes",
+    "file": "inventory.spec.ts",
+    "result": "FAIL",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    -",
+    "observed": {
+      "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+      "duration": 42557,
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n\n    at saves (tests/browser/inventory.spec.ts:24:34)\n    at tests/browser/inventory.spec.ts:390:9"
+    }
+  },
+  {
+    "id": "491382254a121adeeb47-560557697609547f97dd",
+    "title": "SAVE-05 no Web Locks, stale revision cannot overwrite another client",
+    "file": "inventory.spec.ts",
+    "result": "FAIL",
+    "D123": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    -",
+    "observed": {
+      "id": "491382254a121adeeb47-560557697609547f97dd",
+      "duration": 48111,
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tạm dừng', exact: true })\n    - locator resolved to <button aria-label=\"Tạm dừng\" title=\"Tạm dừng (Esc)\">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n\n    at saves (tests/browser/inventory.spec.ts:24:34)\n    at tests/browser/inventory.spec.ts:415:9"
+    }
+  },
+  {
+    "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+    "title": "spawn waits for Lake, restoration and the main frame before enabling the HUD",
+    "file": "loading.spec.ts",
+    "result": "FAIL",
+    "D123": null,
+    "observed": {
+      "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+      "duration": 15981,
+      "status": "failed",
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.wake-skip')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.wake-skip') with timeout 10000ms\n  - waiting for locator('.wake-skip')\n\n    at ready (tests/browser/loading.spec.ts:47:46)\n    at tests/browser/loading.spec.ts:61:9"
+    }
+  },
+  {
+    "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+    "title": "VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload",
+    "file": "loading.spec.ts",
+    "result": "FAIL",
+    "D123": null,
+    "observed": {
+      "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+      "duration": 62801,
+      "status": "timedOut",
+      "error": "Test timeout of 60000ms exceeded.\nError: locator.waitFor: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for locator('footer') to be visible\n\n    at tests/browser/loading.spec.ts:162:13"
+    }
+  },
+  {
+    "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+    "title": "touch H17 / VA-08C repeated taps, disabled audio and animation off",
+    "file": "loading.spec.ts",
+    "result": "FAIL",
+    "D123": null,
+    "observed": {
+      "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+      "duration": 70551,
+      "status": "timedOut",
+      "error": "Test timeout of 60000ms exceeded.\nError: locator.tap: Target page, context or browser has been closed\n    at tests/browser/loading.spec.ts:195:59"
+    }
+  },
+  {
+    "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+    "title": "keyboard / PA-01 stop, jump at dock, reset and interrupt movement",
+    "file": "movement.spec.ts",
+    "result": "FAIL",
+    "D123": null,
+    "observed": {
+      "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+      "duration": 67499,
+      "status": "timedOut",
+      "error": "Test timeout of 60000ms exceeded.\nError: page.waitForFunction: Target page, context or browser has been closed\n    at at (tests/browser/support.ts:100:53)\n    at porch (tests/browser/support.ts:112:9)\n    at openAtPorch (tests/browser/support.ts:117:3)\n    at tests/browser/movement.spec.ts:24:22"
+    }
+  },
+  {
+    "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+    "title": "1366x768 / renders WebGL2 without overflow",
+    "file": "scene.spec.ts",
+    "result": "FAIL",
+    "D123": null,
+    "observed": {
+      "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+      "duration": 73128,
+      "status": "timedOut",
+      "error": "Test timeout of 60000ms exceeded."
+    }
+  }
+]

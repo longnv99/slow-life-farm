@@ -1,3 +1,6 @@
+import { PlayRequest } from '../../src/ui/play'
+import { Wake } from '../../src/world/wake'
+import { record } from '../../src/fishing/journal'
 import { expanded } from '../fullFarm'
 import { Interaction } from '../../src/world/interaction'
 import { species } from '../../src/animals/config'
@@ -178,4 +181,113 @@ it('only confirms a greenhouse harvest after the queued inventory write commits'
   const saved = (await repo.load())!.data
   expect(saved.plots['glass-11']?.harvestCount).toBe(1)
   expect(saved.inventory.tomato).toBe(3)
+})
+
+it('VA-08C identical pre-tick farm and pose for full, skip, off and steady',async()=>{
+  const farm = expanded()
+  farm.activeSeconds = 600
+  farm.farmClock = 1200
+  const results = []
+  for (const mode of ['full','off','steady',0,2.31,4.99999]) {
+    const repo = memory(structuredClone(farm))
+    const s = new FarmSession(()=>{}), wake = new Wake()
+    await s.load(async()=>repo)
+    const run = (dt:number)=>wake.advance(s,dt,mode!=='off',mode==='steady')
+    run(1)
+    if(typeof mode === 'number'){
+      run(mode)
+      wake.skip = true
+      expect(run(.001)).toBe(true)
+      expect(wake.contact).toBe(false)
+    } else if (mode==='steady'){
+      const still={...wake.view(80)}
+      run(.5)
+      expect(wake.view(80)).toEqual(still)
+      expect(run(.35)).toBe(true)
+    } else if (mode==='full') expect(run(5)).toBe(true)
+    expect(wake.done).toBe(true)
+    expect(run(10)).toBe(false)
+    await s.flush()
+    expect((await repo.load())?.revision).toBe(1)
+    expect(s.farm).toEqual(farm)
+    expect(s.time).toBe(600)
+    results.push(wake.pose.current)
+  }
+  for(const pose of results) expect(pose).toEqual(results[0])
+})
+
+it.each([true,false])('VA-08C full bag waits through pending decision, commit succeeds %s', async success=>{
+  const data=createFarm()
+  data.inventory.lettuce=1980
+  data.pendingCatch={id:1,species:'trout',cm:44,kg:1.27}
+  data.journal=record({},data.pendingCatch)
+  const repo=memory(data),s=new FarmSession(()=>{}), wake=new Wake()
+  if(!success) repo.commit=async()=>{throw Error('write')}
+  await s.load(async()=>repo)
+  s.decide(1,true)
+  expect(s.farm.pendingCatch).toBeTruthy()
+  expect(wake.phase(s,true)).toBe('recovery')
+  s.decide(1,false)
+  expect(s.farm.pendingCatch).toBeNull()
+  expect(s.savingCatch).toBe(true)
+  expect(wake.advance(s,0,false,false)).toBe(false)
+  await s.flush()
+  expect(wake.advance(s,0,false,false)).toBe(success)
+  expect(s.farm.pendingCatch).toEqual(success?null:data.pendingCatch)
+  expect((await repo.load())?.revision).toBe(success?2:1)
+})
+
+it('VA-08C persisted writer restore retains progress, rejects stale revision and failed reads',async()=>{
+  const repo=memory(createFarm()),s=new FarmSession(()=>{}), wake=new Wake()
+  for(const status of ['loading','locked','error','replacing'] as const) {
+    s.status=status
+    expect(wake.advance(s,10,false,false)).toBe(false)
+  }
+  await s.load(async()=>repo)
+  wake.advance(s,0,true,false)
+  wake.advance(s,2,true,false)
+  wake.suspended=true
+  expect(wake.advance(s,100,true,false)).toBe(false)
+  await s.reacquire(async()=>repo)
+  wake.suspended=false
+  wake.advance(s,100,true,false)
+  expect(wake.elapsed).toBe(2)
+  await s.reacquire(async()=>({...repo,readOnly:true}))
+  expect(s.status).toBe('locked')
+  await repo.commit({...createFarm(),money:42},1)
+  await s.reacquire(async()=>repo)
+  expect(s.status).toBe('error')
+  expect(wake.advance(s,1,false,false)).toBe(false)
+  expect((await repo.load())?.data.money).toBe(42)
+  const other=new FarmSession(()=>{})
+  await other.load(async()=>repo)
+  await other.reacquire(async()=>{throw Error('read')})
+  expect(other.status).toBe('error')
+})
+
+it('VA-08C PlayRequest survives duplicate effects, a new view and a restored page',async()=>{
+  const request=new PlayRequest()
+  const repo=memory(createFarm())
+  const s=request.session
+  const load=s.load.bind(s)
+  const loader=vi.spyOn(s,'load').mockImplementation(()=>load(async()=>repo))
+  const restore=s.reacquire.bind(s)
+  const resume=vi.spyOn(s,'reacquire').mockImplementation(()=>restore(async()=>repo))
+  await Promise.all([request.load(),request.load()])
+  const wake=request.wake
+  wake.advance(s,0,true,false)
+  wake.advance(s,2.5,true,false)
+  wake.freeze()
+  await request.load()
+  request.wake.advance(s,80,true,false)
+  expect(wake.elapsed).toBe(2.5)
+  wake.suspended=true
+  await Promise.all([request.resumePage(),request.resumePage()])
+  expect(loader).toHaveBeenCalledTimes(1)
+  expect(resume).toHaveBeenCalledTimes(1)
+  expect(wake.suspended).toBe(false)
+  expect(wake.advance(s,2.5,true,false)).toBe(true)
+  await request.load()
+  expect(wake.advance(s,0,true,false)).toBe(false)
+  expect(new PlayRequest().wake.started).toBe(false)
 })

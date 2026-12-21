@@ -1,12 +1,25 @@
 # Known issues
 
+<a id="va08c"></a>
+
+## 09.8C · VA-08C PARTIAL
+
+- **D126 · OPEN** · [Duyệt lại](evidence/09.8C/refinement/review.html) sau chỉnh tay, chăn và camera. [Chi phí](evidence/09.8C/refinement/performance.md) đã tách thời gian tải, vẽ và commit. HUD lên sớm hơn nhưng frame dài vẫn làm mất nhịp và có thể khiến tap đến sau khi nút biến mất. Kiểm riêng độ trễ đến bước đầu trên thiết bị.
+- **D126 · OPEN** · [19 FAIL](evidence/09.8C/refinement/tests.md) gồm 14 ID của D125 và 5 ID chuyển từ PASS. Kiểm khôi phục, lưu, thiết lập, pending, P07 và thời gian khởi động trên [máy thật](evidence/09.8C/refinement/hardware.json). Chưa đủ dữ liệu loại trừ hồi quy.
+
+### Vấn đề ghi nhận ở D125
+
+- **VA08C-01 · OPEN** · [Trải nghiệm](evidence/09.8C/review.html) cần chủ dự án xét nhịp đầu, khớp tay và cách nhìn qua cửa. Từ gối và lúc ngồi, bờ và vật tiền cảnh vẫn che một phần nước. Kiểm FOV, âm phòng, tiếng vải, đèn và gió trên máy thật trước phát hành.
+- **VA08C-02 · OPEN** · [D108 và đối chiếu theo ID](evidence/09.8C/tests.md). Giữ hai ca chẩn đoán hết hạn khi chờ HUD sau reload. Kiểm trên thiết bị bfcache thật, Web Locks, phục hồi context, pending, tap liên tiếp, giữ Space và lệnh đầu. Chặn phần liên quan ngay nếu tái hiện thưởng sai hay mất dữ liệu.
+- **VA08C-03 · OPEN** · [Chi phí](evidence/09.8C/performance.md) cần tách tải scene, shader, H17 và commit DOM. Trên SwiftShader, OFF vẫn tốn thêm thời gian tới HUD. Bộ nhớ ở hiên có thêm tài nguyên căn nhà, heap tăng sau 10 lần nghỉ. Kiểm P2 cabin và soak trên GPU thật ở 11. Không thay ngưỡng hoặc xóa FAIL trước.
+
 <a id="va08b"></a>
 
 ## 09.8B · VA-08B PARTIAL
 
 - **VA08B-04 · Đã sửa trong Refinement** · [Mưa ở bậc](evidence/09.8B/refinement/README.md) từng lọt tới Y 0,0404 m trên bậc 0,15 m. Đã sửa thời điểm và vị trí, kiểm hồi quy mặt trên, cạnh, dốc và gió ngược. Kiểm nhìn/nghe máy thật vẫn thuộc VA08B-01.
 - **D123 · Theo dõi** · [Kết quả Refinement](evidence/09.8B/refinement/results.json) · 11 PASS, 0 CACHED_PASS, 11 FAIL, 33 BLOCKED_ENVIRONMENT, 38 DEFERRED_HARDWARE, 0 UNVERIFIED. Giữ [lỗi](evidence/09.8B/refinement/failures.json) và [queue](evidence/09.8B/refinement/hardware.json) theo D122. So B gốc, bến +32.892 tam giác, cận hiên Low +1 draw, +74.816 byte buffer. Xem [chi phí](evidence/09.8B/refinement/README.md).
-- **VA08B-01 · OPEN** · [Ngoại thất](evidence/09.8B/refinement/review.html) chờ chủ dự án duyệt. Hướng từ ghế thoáng hơn, từ gối còn bị bờ che. Kiểm góc xiên qua kính, mép mái, bước ngang bậc, giỏ hoa, âm và vệt ướt theo mép mái trên máy đích.
+- **VA08B-01 · OPEN** · [Ngoại thất](evidence/09.8B/refinement/review.html) đã duyệt mỹ thuật theo D124. Giữ kiểm thiết bị thật tại Phase 11. Hướng từ ghế thoáng hơn, từ gối còn bị bờ che. Kiểm góc xiên qua kính, mép mái, bước ngang bậc, giỏ hoa, âm và vệt ướt theo mép mái trên máy đích.
 - **VA08B-02 · OPEN** · [11 FAIL](evidence/09.8B/failures.json) đều có tại D120, hai walk timeout và chín click timeout. Giữ [từng ID](evidence/09.8B/results.json), 42 BLOCKED_ENVIRONMENT, 42 DEFERRED_HARDWARE. Ưu tiên SAVE, PB-02 và P08. Lỗi chức năng đã xác nhận phải sửa ngay ở phạm vi phát sinh.
 - **VA08B-03 · OPEN** · Tăng 29.740 byte buffer và 47.964 tam giác ở hiên. Kiểm [P2 porch và thiết bị](evidence/09.8B/README.md) theo [D122](DECISIONS.md#d122), không dùng FPS Cloud.
 

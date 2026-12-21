@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { sample } from '../performance/sample'
 import { expanded } from '../fullFarm'
-import { open, snapshot, trackScene, walk, measureScene, controls } from './support'
+import { openAtPorch, snapshot, trackScene, walk, measureScene, controls } from './support'
 import { act, advance, createFarm, stage, validFarm } from '../../src/farm/farm'
 import { crops, seed, varieties } from '../../src/farm/config'
 import { trade } from '../../src/inventory/trade'
@@ -71,7 +71,7 @@ async function profile(page: Page, name: string, browser: string) {
 
 test('full garden and greenhouse valve', { tag: '@performance' }, async ({ page, browser }) => {
   await trackScene(page)
-  const errors = await open(page, peak())
+  const errors = await openAtPorch(page, peak())
   const aim = controls(page, false)
   await page.keyboard.down('Shift')
   await walk(page, 'w', -5.6)
@@ -122,7 +122,7 @@ test('full garden and greenhouse valve', { tag: '@performance' }, async ({ page,
 
 test('full meadow with three herds', { tag: '@performance' }, async ({ page, browser }) => {
   await trackScene(page)
-  const errors = await open(page, peak())
+  const errors = await openAtPorch(page, peak())
   const aim = controls(page, false)
   await page.keyboard.down('Shift')
   await walk(page, 'w', -4.95)
@@ -168,7 +168,7 @@ async function centerAisle(page: Page, x: number) {
 
 test('duck eggs and yard at capacity', async ({ page }) => {
   await trackScene(page)
-  const errors = await open(page, peak())
+  const errors = await openAtPorch(page, peak())
   const aim = controls(page, false)
   await page.keyboard.down('Shift')
   await walk(page, 'w', -4.95)
@@ -205,7 +205,7 @@ test('buy land, greenhouse, barn, livestock and a new seed, reload', async ({ pa
   const f = createFarm()
   f.money = 650
   await trackScene(page)
-  const errors = await open(page, f)
+  const errors = await openAtPorch(page, f)
   const aim = controls(page, false)
   await walk(page, 'w', -4.76)
   await walk(page, 'a', -9.9)
@@ -258,7 +258,7 @@ for (const touch of [false, true])
       animal.produced = 1
       animal.hunger = 55
       await trackScene(page)
-      const errors = await open(page, f)
+      const errors = await openAtPorch(page, f)
       const aim = controls(page, touch)
       await page.keyboard.down('Shift')
       await walk(page, 'w', -4.92)
@@ -328,7 +328,7 @@ for (const touch of [false,true]) test.describe(touch ? 'duck touch' : 'cow mous
       Object.defineProperty(window,'AudioContext',{value:undefined})
       Object.defineProperty(navigator,'vibrate',{value:undefined})
     })
-    const errors = await open(page,farm)
+    const errors = await openAtPorch(page,farm)
     const aim = controls(page,touch)
     const action = page.getByRole('button',{ name:'Tương tác',exact:true })
     const tap = () => touch ? action.tap() : page.mouse.click(630,300)
@@ -391,7 +391,7 @@ test('walk the four stages in a mixed field, select every seed on touch', async 
     p.cropId = lineup[i % 6]!
     p.growthMinutes = [0, 0.3, 0.64, 1][Math.floor(i / 6)]! * crops[p.cropId].minutes
   }
-  const errors = await open(page, f)
+  const errors = await openAtPorch(page, f)
   await page.keyboard.down('Shift')
   await walk(page, 'w', -4.25)
   await walk(page, 'd', 14)

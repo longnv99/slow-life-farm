@@ -4,7 +4,7 @@ import { createFarm } from '../../src/farm/farm'
 import { record } from '../../src/fishing/journal'
 import { importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
 import { storage } from '../../src/config'
-import { open, saveReader, snapshot, trackScene, waitForWorld, walk } from './support'
+import { openAtPorch, open, traceOpening, waitForControls, waitForWorld, waitForCatch, saveReader, snapshot, trackScene, walk } from './support'
 import { worldV5 } from '../worldV5'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -65,7 +65,7 @@ test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly
   expect(await snapshot(page)).toEqual(worldV5.snapshot)
   expect(await snapshot(page, undefined, 'previous')).toBeUndefined()
   await page.reload()
-  await waitForWorld(page)
+  await waitForCatch(page)
   expect(await snapshot(reader)).toEqual(worldV5.snapshot)
   await expect(page.getByRole('dialog')).toContainText('60 cm · 4 kg')
   await button(page, 'Giữ cá').dblclick()
@@ -169,7 +169,7 @@ for (const touch of [false, true])
       f.journal.carp = { count: 1, kept: 1, consumed: 0, kg: 2, cm: 45 }
       const prefix = touch ? 'touch-' : ''
       await trackScene(page)
-      const errors = await open(page, f)
+      const errors = await openAtPorch(page, f)
       const use = (name: string) => (touch ? button(page, name).tap() : button(page, name).click())
       await walk(page, 'w', -4.8, touch)
       await walk(page, 'a', -9.85, touch)
@@ -251,6 +251,7 @@ for (const touch of [false, true])
   })
 
 test('LIFE-02 zero coins, claim once and reject full storage', async ({ page }) => {
+  await traceOpening(page)
   const f = createFarm()
   for (const id in f.inventory) if (id.startsWith('seed-')) f.inventory[id] = 0
   f.money = 0
@@ -263,6 +264,8 @@ test('LIFE-02 zero coins, claim once and reject full storage', async ({ page }) 
   await button(page, 'Nhận 3 hạt xà lách miễn phí').dblclick()
   await expect(page.locator('.receipt')).toContainText('Tặng 3')
   await page.reload()
+  await waitForWorld(page)
+  await waitForControls(page)
   await button(page, 'Mở túi đồ').click()
   await expect(button(page, 'Hạt xà lách')).toContainText('×3')
   await expect(button(page, 'Nhận 3 hạt xà lách miễn phí')).toHaveCount(0)
@@ -289,7 +292,7 @@ test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page })
     inventory: { carp: 0, 'seed-carrot': 0 }, storage: { 'seed-carrot': 6 },
   })
   await page.reload()
-  await waitForWorld(page)
+  await waitForCatch(page)
   expect(await snapshot(reader)).toEqual(deposited)
   await expect(button(page, 'Giữ cá')).toBeEnabled()
   await button(page, 'Giữ cá').dblclick()

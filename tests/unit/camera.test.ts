@@ -159,3 +159,15 @@ it('loads legacy v1, respects steady and rejects invalid FOV or stale settings w
   expect(saveSettings(1)).toBe(false)
   expect(values.get(storage.settings)).toBe(broken)
 })
+
+it('VA-08C older settings enable wake by default, preserve off and reject invalid wake',()=>{
+  let value = JSON.stringify({schemaVersion:1,revision:1,savedAt:1,data:{sensitivity:1}})
+  vi.stubGlobal('localStorage',{getItem:()=>value,setItem:(_:string,v:string)=>{value=v}})
+  expect(loadSettings().wake).toBe(true)
+  expect(saveSettings(1,false,false,1,{wake:false})).toBe(true)
+  expect(saveSettings(1,true,true,2)).toBe(true)
+  expect(loadSettings()).toMatchObject({wake:false,steady:true})
+  value=value.replace('"wake":false','"wake":0')
+  expect(loadSettings().available).toBe(false)
+  expect(saveSettings(1)).toBe(false)
+})

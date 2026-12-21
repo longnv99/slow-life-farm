@@ -1,0 +1,219 @@
+{
+  "[start] chromium PB-02 harvest without audio or vibration, transaction outcome and reload": [
+    "[active] PB-02 harvest without audio or vibration, transaction outcome and reload 13s",
+    "[active] PB-02 harvest without audio or vibration, transaction outcome and reload 28s",
+    "[active] PB-02 harvest without audio or vibration, transaction outcome and reload 43s",
+    "[active] PB-02 harvest without audio or vibration, transaction outcome and reload 58s"
+  ],
+  "[start] chromium P08 C01–03 mouse hold immediately after choosing the rod between frames": [
+    "[active] P08 C01–03 mouse hold immediately after choosing the rod between frames 1s",
+    "[active] P08 C01–03 mouse hold immediately after choosing the rod between frames 16s",
+    "[active] P08 C01–03 mouse hold immediately after choosing the rod between frames 32s",
+    "[active] P08 C01–03 mouse hold immediately after choosing the rod between frames 47s",
+    "[active] P08 C01–03 mouse hold immediately after choosing the rod between frames 62s"
+  ],
+  "[start] chromium spawn waits for Lake, restoration and the main frame before enabling the HUD": [
+    "81 [wake] 40 document",
+    "94 [wake] 48  ",
+    "265 [wake] 213 pageshow",
+    "480 [wake] 428 farm:loaded@427",
+    "[wake] release Lake",
+    "762 [wake] 726 canvas ",
+    "2812 [wake] 2773 frame gap 1989",
+    "[active] spawn waits for Lake, restoration and the main frame before enabling the HUD 9s"
+  ],
+  "[start] chromium VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload": [
+    "131 [wake] 63 document",
+    "133 [wake] 66  ",
+    "267 [wake] 226 pageshow",
+    "640 [wake] 601 canvas ",
+    "647 [wake] 614 farm:loaded@613",
+    "1894 [wake] 1862 frame gap 1206",
+    "[active] VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload 14s",
+    "16382 [wake] 16347 frame gap 14485",
+    "16407 [wake] 16373 canvas .wake-skip ",
+    "16594 [wake] 16561 webglcontextlost",
+    "16617 [wake] 16564 canvas [role=alert] ",
+    "16732 [wake] 16698 webglcontextrestored",
+    "16757 [wake] 16723 canvas ",
+    "[active] VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload 29s",
+    "34915 [wake] 34880 frame gap 18141",
+    "34916 [wake] 34882 canvas .wake-skip ",
+    "34950 [wake] 34916 canvas footer Nhà gỗ",
+    "39685 [wake] 39639 H17:start@34890",
+    "39686 [wake] 39639 H17:complete@34890",
+    "39686 [wake] 39641 frame gap 4752",
+    "[active] VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload 44s",
+    "44910 [wake] 44872 frame gap 5231",
+    "50479 [wake] 50403 frame gap 5531",
+    "56240 [wake] 56191 frame gap 5788",
+    "[active] VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload 59s",
+    "63054 [wake] 63021 frame gap 6830",
+    "68162 [wake] 68117 frame gap 5097"
+  ],
+  "[start] chromium VA-08C repeated taps, disabled audio and animation off": [
+    "84 [wake] 28 document",
+    "86 [wake] 41  ",
+    "265 [wake] 224 pageshow",
+    "370 [wake] 325 farm:loaded@323",
+    "600 [wake] 558 canvas ",
+    "1963 [wake] 1918 frame gap 1296",
+    "[active] VA-08C repeated taps, disabled audio and animation off 4s",
+    "15869 [wake] 15828 frame gap 13910",
+    "15873 [wake] 15832 canvas .wake-skip ",
+    "[active] VA-08C repeated taps, disabled audio and animation off 19s",
+    "19738 [wake] 19691 H17:start@15839",
+    "19741 [wake] 19693 frame gap 3854",
+    "22840 [wake] 22795 frame gap 3102",
+    "26579 [wake] 26532 frame gap 3738",
+    "26614 [wake] 26573 canvas footer Nhà gỗ",
+    "29932 [wake] 29867 frame gap 3335",
+    "33438 [wake] 33372 frame gap 3505",
+    "[active] VA-08C repeated taps, disabled audio and animation off 34s",
+    "35884 [wake] 35841 H17:complete@26533",
+    "35886 [wake] 35842 test:touch-1@29832",
+    "35886 [wake] 35842 test:touch-2@29862",
+    "35886 [wake] 35842 test:touch-3@29865",
+    "35899 [wake] 35856 frame gap 2484",
+    "39407 [wake] 39357 frame gap 3501",
+    "42983 [wake] 42937 frame gap 3580",
+    "47542 [wake] 47499 frame gap 4562",
+    "[active] VA-08C repeated taps, disabled audio and animation off 49s",
+    "52459 [wake] 52411 frame gap 4912",
+    "57107 [wake] 57060 frame gap 4649",
+    "60418 [wake] 60373 frame gap 3313",
+    "[active] VA-08C repeated taps, disabled audio and animation off 64s",
+    "64869 [wake] 64822 frame gap 4450"
+  ],
+  "[start] chromium PA-01 stop, jump at dock, reset and interrupt movement": [
+    "123 [wake] 79 document",
+    "155 [wake] 118  ",
+    "428 [wake] 372 pageshow",
+    "677 [wake] 637 canvas ",
+    "678 [wake] 637 farm:loaded@633",
+    "2140 [wake] 2103 frame gap 1400",
+    "[active] PA-01 stop, jump at dock, reset and interrupt movement 14s",
+    "17801 [wake] 17763 frame gap 15661",
+    "17804 [wake] 17767 canvas .wake-skip ",
+    "24711 [wake] 24670 H17:start@17779",
+    "24723 [wake] 24686 frame gap 6908",
+    "[active] PA-01 stop, jump at dock, reset and interrupt movement 29s",
+    "33449 [wake] 33408 frame gap 8722",
+    "33471 [wake] 33433 canvas footer Nhà gỗ",
+    "41708 [wake] 41660 H17:complete@33409",
+    "41725 [wake] 41678 frame gap 8270",
+    "[active] PA-01 stop, jump at dock, reset and interrupt movement 44s",
+    "49319 [wake] 49278 frame gap 7600",
+    "56265 [wake] 56226 frame gap 6947",
+    "[active] PA-01 stop, jump at dock, reset and interrupt movement 59s",
+    "62752 [wake] 62707 frame gap 6481",
+    "69147 [wake] 69104 frame gap 6397"
+  ],
+  "[start] chromium rejects corrupt farm data without overwriting the old snapshot": [
+    "[active] rejects corrupt farm data without overwriting the old snapshot 14s"
+  ],
+  "[start] chromium FISH-05 full bag retains the pending reward until explicit release": [
+    "[active] FISH-05 full bag retains the pending reward until explicit release 7s",
+    "[active] FISH-05 full bag retains the pending reward until explicit release 22s",
+    "[active] FISH-05 full bag retains the pending reward until explicit release 37s"
+  ],
+  "[start] chromium 07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once": [
+    "[active] 07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once 11s"
+  ],
+  "[start] chromium 07B SAVE-02 recover missing current from v5 previous": [
+    "[active] 07B SAVE-02 recover missing current from v5 previous 14s"
+  ],
+  "[start] chromium 07B SAVE-02 recover missing current from v5 beforeReplace": [
+    "[active] 07B SAVE-02 recover missing current from v5 beforeReplace 14s",
+    "[active] 07B SAVE-02 recover missing current from v5 beforeReplace 29s",
+    "[active] 07B SAVE-02 recover missing current from v5 beforeReplace 44s",
+    "[active] 07B SAVE-02 recover missing current from v5 beforeReplace 59s"
+  ],
+  "[start] chromium 07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint": [
+    "[active] 07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint 6s",
+    "[active] 07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint 21s"
+  ],
+  "[start] chromium 07B SAVE-02 denied IndexedDB never starts a writable replacement": [
+    "[active] 07B SAVE-02 denied IndexedDB never starts a writable replacement 4s",
+    "[active] 07B SAVE-02 denied IndexedDB never starts a writable replacement 19s"
+  ],
+  "[start] chromium LIFE-02 zero coins, claim once and reject full storage": [
+    "96 [wake] 39 document",
+    "100 [wake] 42  ",
+    "110 [wake] 45 pageshow",
+    "219 [wake] 40 document",
+    "222 [wake] 47  ",
+    "312 [wake] 133 pageshow",
+    "594 [wake] 414 canvas ",
+    "594 [wake] 414 farm:loaded@409",
+    "1859 [wake] 1624 frame gap 1154",
+    "[active] LIFE-02 zero coins, claim once and reject full storage 9s",
+    "18840 [wake] 18652 frame gap 17029",
+    "18846 [wake] 18657 canvas .wake-skip ",
+    "[active] LIFE-02 zero coins, claim once and reject full storage 24s",
+    "27245 [wake] 27069 H17:start@18679",
+    "27266 [wake] 27090 frame gap 8412"
+  ],
+  "[start] chromium SAVE-01 deposit while pending, reload and keep one fish": [
+    "[active] SAVE-01 deposit while pending, reload and keep one fish 14s"
+  ],
+  "[start] chromium SAVE-02 corrupted current preserved, exported and explicitly repaired from previous": [
+    "[active] SAVE-02 corrupted current preserved, exported and explicitly repaired from previous 11s"
+  ],
+  "[start] chromium SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport": [
+    "[active] SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport 6s",
+    "[active] SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport 21s"
+  ],
+  "[start] chromium SAVE-05 Web Locks blocks a second writer until the first closes": [
+    "[active] SAVE-05 Web Locks blocks a second writer until the first closes 1s",
+    "[active] SAVE-05 Web Locks blocks a second writer until the first closes 16s",
+    "[active] SAVE-05 Web Locks blocks a second writer until the first closes 31s"
+  ],
+  "[start] chromium SAVE-05 no Web Locks, stale revision cannot overwrite another client": [
+    "[active] SAVE-05 no Web Locks, stale revision cannot overwrite another client 14s",
+    "[active] SAVE-05 no Web Locks, stale revision cannot overwrite another client 29s",
+    "[active] SAVE-05 no Web Locks, stale revision cannot overwrite another client 44s"
+  ],
+  "[start] chromium renders WebGL2 without overflow": [
+    "104 [wake] 42 document",
+    "107 [wake] 46  ",
+    "296 [wake] 248 pageshow",
+    "669 [wake] 631 canvas ",
+    "690 [wake] 655 farm:loaded@652",
+    "2361 [wake] 2325 frame gap 1622",
+    "[active] renders WebGL2 without overflow 14s",
+    "16396 [wake] 16363 frame gap 14038",
+    "16401 [wake] 16368 canvas .wake-skip ",
+    "22517 [wake] 22481 H17:start@16380",
+    "22519 [wake] 22483 frame gap 6103",
+    "27917 [wake] 27884 frame gap 5401",
+    "27942 [wake] 27909 canvas footer Nhà gỗ",
+    "[active] renders WebGL2 without overflow 29s",
+    "34965 [wake] 34930 H17:complete@27884",
+    "34971 [wake] 34936 frame gap 7052",
+    "40881 [wake] 40840 frame gap 5904",
+    "[active] renders WebGL2 without overflow 44s",
+    "46578 [wake] 46543 frame gap 5704",
+    "53759 [wake] 53677 frame gap 7134",
+    "[active] renders WebGL2 without overflow 59s",
+    "[wake] checking bounds 11",
+    "60410 [wake] 60251 frame gap 6574",
+    "66505 [wake] 66466 frame gap 6215",
+    "[active] renders WebGL2 without overflow 6s",
+    "[active] renders WebGL2 without overflow 21s",
+    "[active] renders WebGL2 without overflow 36s",
+    "[active] renders WebGL2 without overflow 51s",
+    "[active] renders WebGL2 without overflow 66s"
+  ],
+  "[start] chromium invalid local settings are preserved with session-only fallback": [
+    "[active] invalid local settings are preserved with session-only fallback 9s",
+    "[active] invalid local settings are preserved with session-only fallback 24s",
+    "[active] invalid local settings are preserved with session-only fallback 39s",
+    "[active] invalid local settings are preserved with session-only fallback 54s"
+  ],
+  "[start] chromium 08B W10 denied falls back without transmitting a local position": [
+    "[active] 08B W10 denied falls back without transmitting a local position 14s",
+    "[active] 08B W10 denied falls back without transmitting a local position 29s",
+    "[active] 08B W10 denied falls back without transmitting a local position 44s"
+  ]
+}

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { controls, open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, controls, snapshot, trackScene, walk } from './support'
 
 if (process.env.PB01_VIDEO) test.use({ video: { mode: 'on', size: { width: 1024, height: 576 } } })
 
@@ -9,7 +9,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
 
   test('PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss', async ({ page }) => {
     await trackScene(page)
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     const button = (name: string) => page.getByRole('button', { name, exact: true })
     const press = (name: string) => touch ? button(name).tap() : button(name).click()
     const act = () => touch ? press('Tương tác') : page.keyboard.press('e')
@@ -74,7 +74,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
 
   test('PB-01 P09 P11 near miss at the porch, read the lake sign and turn away', async ({ page }) => {
     await trackScene(page)
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     const feedback = page.locator('.feedback')
     const aim = controls(page, touch)
     // Three degrees outside the left edge of the porch lamp.

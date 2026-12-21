@@ -3,6 +3,7 @@ import {
   WebGLRenderTarget, type Group, type Material, type Object3D, type Scene, type WebGLRenderer,
 } from 'three'
 import { preview } from '../config'
+import { mattress } from '../world/cabin'
 import { land } from '../world/layout'
 
 const profiles = {
@@ -88,10 +89,12 @@ export class Reflection {
       // At grazing angles the support point can be far outside the image.
       // Any in-frame ray projects at least distance * cos(half diagonal FOV).
       const distance = Math.hypot(mirror.position.x, mirror.position.z-land.lakeZ) - half
-      // At least 19 m of dry ground separates the eye and the water.
-      // Retain the skyline and large structures, not individual farm props.
+      // Keep the distance hysteresis independent of local occlusion. The
+      // sill and sofa hide the near bank at the bed and its side aisles.
       this.distant = this.low && distance > (this.distant ? 19 : 22)
-      if (this.distant) mirror.layers.set(landscapeLayer)
+      const atBed = this.low && Math.abs(mirror.position.x-mattress.x) <= mattress.width/2+.85 &&
+        mirror.position.z >= mattress.z-mattress.length/2 && mirror.position.z < 10
+      if (this.distant || atBed) mirror.layers.set(landscapeLayer)
       const projection = mirror.projectionMatrix.elements
       const diagonal = Math.hypot(1, 1/projection[0], 1/projection[5])
       const near = Math.max(minDepth, distance / diagonal)

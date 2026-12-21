@@ -1,3 +1,4 @@
+import { bedExit } from './wake'
 import { bedside, diningChairs, dresser, entry, sash, traySlots } from './cabin'
 import { land, bodies, glassDoor, player, yardGate, type Body, type Point } from './layout'
 import { gap, nearby, walkable, type Pose } from './navigation'
@@ -160,12 +161,16 @@ export class Fixtures {
     if (sound !== 'wood' && sound !== 'cloth') this.gesture = { body, start: this.time }
   }
 
-  step(dt: number, time: number, eye: Pose, agents: readonly Point[], open: boolean) {
-    this.time = time
+  room(dt: number, eye: Point) {
     this.warmth += (Number(this.fire) - this.warmth)*(1-Math.exp(-dt*5))
     const inside = Math.abs(eye.x) < 5 && eye.z > 2 && eye.z < 10
     this.draft = inside ? this.window.progress*clamp(1-Math.hypot(eye.x-sash.x,eye.z-10)/5) : 0
     this.crackle = inside && this.fire ? clamp(1-Math.hypot(eye.x-hearth.x,eye.z-hearth.z)/7) : 0
+  }
+
+  step(dt: number, time: number, eye: Pose, agents: readonly Point[], open: boolean) {
+    this.time = time
+    this.room(dt,eye)
     const cup = this.drink
     if (cup?.kind) {
       const before = cup.elapsed
@@ -176,6 +181,7 @@ export class Fixtures {
       if (crossed(serving.sip)) this.contacts.local(cup.table,'sip',time,0)
       if (cup.elapsed >= serving.end) delete this.drink
     }
+
     this.gate.open = open
     for (const panel of this.panels) {
       if (panel.step(dt, eye, agents) && !panel.moving) this.cue(panel.body, 'wood')
@@ -248,9 +254,10 @@ export class Fixtures {
     const r = this.rest
     if (!r) return
     const b = r.body
-    const exits = [r.entry, ...(b.kind === 'bed' ? bedside.exits : []), { x: b.x, z: b.z - b.d/2 - .6 }, { x: b.x, z: b.z + b.d/2 + .6 },
+    const exits = [r.entry, { x: b.x, z: b.z - b.d/2 - .6 }, { x: b.x, z: b.z + b.d/2 + .6 },
       { x: b.x - b.w/2 - .6, z: b.z }, { x: b.x + b.w/2 + .6, z: b.z }, { x: 0, z: 0 }]
-    const exit = exits.find(p => walkable(p.x, p.z, this.bodies))!
+    const exit = b.kind === 'bed' ? bedExit(this.bodies,r.entry) : exits.find(p => walkable(p.x, p.z, this.bodies))
+    if (!exit) return
     Object.assign(pose, exit, { surface: groundAt(exit.x, exit.z), vx: 0, vz: 0 })
     if (!r.leaving && !instant) this.cue(b, b.kind === 'bed' ? 'cloth' : 'wood')
     r.leaving = true
@@ -284,7 +291,7 @@ export class Fixtures {
       eye.y += (land.level+sit.y-eye.y)*up
       eye.x += (lie.x-eye.x)*down
       eye.z += (lie.z-eye.z)*down
-      eye.y += (land.level+lie.y-eye.y)*down
+      eye.y += (land.level+lie.y-eye.y)*down + .05*Math.sin(Math.PI*down)
     } else {
       // Approach the nearer cushion from either end of a long seat.
       const dx = atWindow ? windowOffset

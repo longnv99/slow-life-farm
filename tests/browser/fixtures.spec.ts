@@ -1,13 +1,13 @@
 import { worldVersion } from '../../src/persistence/world'
 import { expect, test } from '@playwright/test'
-import { controls, open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, controls, snapshot, trackScene, walk } from './support'
 
 for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () => {
   test.use({ hasTouch: touch, isMobile: touch, viewport: touch ? { width: 844, height: 390 } : { width: 1366, height: 768 } })
 
   test('PB-03 F11 locked greenhouse explains the shop and blocks passage', async ({ page }, info) => {
     await trackScene(page)
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     const aim = controls(page, touch)
     await walk(page, 'w', -4.9, touch)
     await walk(page, 'd', 14, touch)
@@ -34,7 +34,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
 
   test('PB-03 H01–06 H12–14 cabin, rest, rotate and place', async ({ page }, info) => {
     await trackScene(page)
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     const aim = controls(page, touch)
     const hud = page.locator('.feedback')
     const act = async (prompt: string) => {
@@ -128,7 +128,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
   test('07A H01 H04 switch back to auto and walk through the open store leaf', async ({page},info) => {
     await trackScene(page)
     await page.addInitScript(() => history.replaceState(null,'','?env=V6'))
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     const aim = controls(page,touch)
     const hud = page.locator('.feedback')
     const use = () => touch ? page.locator('.action').tap() : page.keyboard.press('e')
@@ -158,7 +158,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
 
   test('07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption', async ({page},info) => {
     await trackScene(page)
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     const aim = controls(page,touch)
     const hud = page.locator('.feedback')
     const shot = (name:string) => page.screenshot({ path:info.outputPath(name+'.png') })

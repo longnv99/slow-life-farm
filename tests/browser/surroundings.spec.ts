@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { expanded } from '../fullFarm'
-import { controls, open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, controls, snapshot, trackScene, walk } from './support'
 import { foliageShader } from '../../src/render/foliage'
 
 test('VA-02 W01 vertical clearance under hanging flowers and over grass', async ({ page }) => {
@@ -61,7 +61,7 @@ for (const touch of [false, true]) test.describe(touch ? 'stick' : 'keyboard', (
       }
     })
     const farm = expanded()
-    const errors = await open(page,farm)
+    const errors = await openAtPorch(page,farm)
     const cues = () => page.evaluate(() => (window as Window & { sounds?: number[] }).sounds!.splice(0))
     // Start on a wet path after the local shower has settled, without unlocking audio early.
     await page.waitForTimeout(2500)
@@ -100,7 +100,7 @@ test('08C ENV-06 W08 W11 H04 daylight, manual lamp through rain and Auto at nigh
       return loc
     }
   })
-  const errors = await open(page)
+  const errors = await openAtPorch(page)
   const sky = () => page.evaluate(() => (window as Window & { sky?:()=>number[] }).sky!())
   const hud = page.locator('.feedback')
   const aim = controls(page,false)

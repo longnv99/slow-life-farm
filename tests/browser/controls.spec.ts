@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { controls, open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, open, porch, controls, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
 
 async function eye(page: Page) {
@@ -20,7 +20,7 @@ test('PA-03 desktop movement tap and sprint during captured mouse look', async (
     })
   })
   await trackScene(page)
-  const errors = await open(page)
+  const errors = await openAtPorch(page)
   await page.mouse.move(410,320)
   await page.mouse.down()
   await page.mouse.move(490,320)
@@ -83,6 +83,7 @@ test('PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload'
   await page.screenshot({ path: 'test-results/controls/bindings.png' })
   await page.reload()
   await expect(page.locator('footer')).toBeVisible()
+  await porch(page)
   const start = await eye(page)
   await page.keyboard.press('Shift')
   await expect(page.locator('.place')).toContainText('Chạy')
@@ -102,6 +103,7 @@ test('PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload'
   await expect(button('Chạy · Bật/tắt')).toBeVisible()
   await page.reload()
   await expect(page.locator('footer')).toBeVisible()
+  await porch(page)
   await page.keyboard.press('Escape')
   await button('Khôi phục điều khiển mặc định').click()
   await expect(button('Chạy · Giữ')).toBeVisible()
@@ -118,7 +120,7 @@ test.describe('PA-03 hybrid', () => {
     const f = createFarm()
     f.plots['plot-2']!.tilled = true
     await trackScene(page)
-    const errors = await open(page, f)
+    const errors = await openAtPorch(page, f)
     const tap = (name: string) => page.getByRole('button', { name, exact: true }).tap()
     await tap('Tạm dừng')
     await tap('Tưới và thu · Giữ')
@@ -150,7 +152,7 @@ test.describe('PA-03 hybrid', () => {
 
   test('run, stick, swipe, independent capture loss, swap, jump and rotate', async ({ page }) => {
     await trackScene(page)
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     const button = (name: string) => page.getByRole('button', { name, exact: true })
     await button('Tạm dừng').tap()
     await button('Cần đi · Bên trái').tap()

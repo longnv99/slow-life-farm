@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { open, snapshot, walk } from './support'
+import { openAtPorch, open, snapshot, walk } from './support'
 import { act, advance, createFarm } from '../../src/farm/farm'
 import { crops, type CropId } from '../../src/farm/config'
 
@@ -69,7 +69,7 @@ test.describe('farm desktop', () => {
       f.plots[id] = planted(crop, id, 1080).plots[id]!
       f.inventory['seed-' + crop]!--
     }
-    const errors = await open(page, f)
+    const errors = await openAtPorch(page, f)
     await walk(page, 'w', -5.53)
     await walk(page, 'd', 13.88)
     await page.mouse.move(110, 270)
@@ -102,7 +102,7 @@ test.describe('farm desktop', () => {
     expect(errors).toEqual([])
   })
   test('1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload', async ({ page }) => {
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     await garden(page)
     const press = (k: string) => page.keyboard.press(k)
     const panel = page.locator('.inspector')
@@ -160,7 +160,7 @@ test.describe('farm desktop', () => {
   })
 
   test('1366x768 ripe crops, double pick and reload keep a single reward', async ({ page }) => {
-    const errors = await open(page, rows(1080))
+    const errors = await openAtPorch(page, rows(1080))
     await garden(page)
     await expect(page.locator('.inspector')).toContainText('Có thể hái')
     await page.keyboard.press('5')
@@ -181,7 +181,7 @@ test.describe('farm desktop', () => {
   test('full inventory preserves the plant, then explicit removal clears it', async ({ page }) => {
     const f = rows(1080)
     f.inventory.lettuce = 20 * 99 - 1
-    const errors = await open(page, f)
+    const errors = await openAtPorch(page, f)
     await garden(page)
     await page.keyboard.press('5')
     await page.keyboard.press('e')
@@ -209,7 +209,7 @@ test.describe('farm desktop', () => {
         const scale = crops[p.cropId].minutes / crops.tomato.minutes
         f.plots[id] = planted(p.cropId, id, Math.round(scale * seconds)).plots[id]!
       }
-      const errors = await open(page, f)
+      const errors = await openAtPorch(page, f)
       await garden(page)
       await expect(page.locator('.inspector')).toContainText(label)
       await snap(page, name)
@@ -223,7 +223,7 @@ test.describe('farm touch', () => {
   test('touch tools and continuous watering over adjacent plots', async ({ page }) => {
     const f = createFarm()
     f.plots['plot-1']!.tilled = f.plots['plot-3']!.tilled = true
-    const errors = await open(page, f)
+    const errors = await openAtPorch(page, f)
     await garden(page, true)
     const tap = (name: string | RegExp) => page.getByRole('button', { name }).tap()
     await tap('Cuốc')
@@ -264,7 +264,7 @@ test.describe('live farm', () => {
         return Reflect.apply(start, this, args)
       }
     })
-    const errors = await open(page)
+    const errors = await openAtPorch(page)
     await garden(page, true)
     const tap = (name: string | RegExp) => page.getByRole('button', { name }).tap()
     const use = () => tap('Tương tác')

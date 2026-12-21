@@ -2,14 +2,13 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useReducer, useRef, useStat
 import { FarmAudio } from '../audio/farm'
 import { WeatherService } from '../core/weather'
 import { WeatherHud, WeatherPanel } from './Weather'
-import { FarmSession } from '../farm/session'
+import type { PlayRequest } from './play'
 import { cycle, pending, slow } from '../animals/herd'
 import { care, species } from '../animals/config'
 import { speeds, crops } from '../farm/config'
 import { Inventory } from './Inventory'
 import { Kitchen, MealHud } from './Kitchen'
 import { Saves } from './Saves'
-import { openWriter } from '../persistence/world'
 import type { Interaction } from '../world/interaction'
 import { activate, Bag, Inspector, Supplies } from './Garden'
 import { Cabinet, Journal } from './Homestead'
@@ -67,7 +66,7 @@ function Title({ weather }: { weather: WeatherService }) {
   )
 }
 
-export function App({ supported }: { supported: boolean }) {
+export function App({ supported, play }: { supported: boolean; play: PlayRequest }) {
   const [input] = useState(() => new Input())
   const [settings, setSettings] = useState(loadSettings)
   const [running, setRunning] = useState(false)
@@ -100,13 +99,18 @@ export function App({ supported }: { supported: boolean }) {
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
   const [panel, setPanel] = useState<'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | null>(null)
-  const [session] = useState(
-    () =>
-      new FarmSession(refresh, (next) => {
-        setPanel(next)
-        setPaused(true)
-      }),
-  )
+  const { session, wake } = play
+  useLayoutEffect(() => {
+    play.refresh = refresh
+    play.panel = next => {
+      setPanel(next)
+      setPaused(true)
+    }
+    return () => {
+      play.refresh = play.panel = () => {}
+      wake.freeze()
+    }
+  }, [play, wake])
   function resume() {
     sound.unlock()
     if (journal) session.newEntry = false
@@ -122,13 +126,22 @@ export function App({ supported }: { supported: boolean }) {
   const line = hud.fishing
   const [ready, setReady] = useState(false)
   const [lost, setLost] = useState(false)
+  const opening = !wake.done
+  const playing = ready && !opening && !lost && session.status === 'ready' && !wake.suspended
+  // Preserve the committed inspector and failed pickup feedback (PB-02).
+  // A boot failure has no previous game HUD to show.
+  const inspecting = playing || (wake.done && session.status === 'error')
+  const canPresent = useRef(false)
+  const veil = useRef<HTMLDivElement>(null)
   const stopped =
-    !ready ||
-    session.status === 'locked' ||
-    session.status === 'replacing' ||
+    !ready || lost || wake.suspended || session.status !== 'ready' ||
     paused ||
     !!farm.pendingCatch ||
     session.savingCatch
+  useLayoutEffect(() => {
+    canPresent.current = opening && !stopped
+    return () => { canPresent.current = false }
+  }, [opening, stopped])
   useEffect(() => {
     if (supported && !lost) return weather.start()
   }, [weather, supported, lost])
@@ -155,7 +168,7 @@ export function App({ supported }: { supported: boolean }) {
   const animal = session.inspection.herd.animals[hud.animal]
   const removing = farm.plots[remove]?.cropId
   const [fullscreen, setFullscreen] = useState(false)
-  const [reset, setReset] = useState(0)
+  const [reset, setReset] = useState(wake.reset)
   const [screenError, setScreenError] = useState(false)
   const area = useRef<HTMLDivElement>(null)
   const knob = useRef<HTMLDivElement>(null)
@@ -163,20 +176,41 @@ export function App({ supported }: { supported: boolean }) {
 
   useEffect(() => {
     const container = area.current
-    const contextLost = () => setLost(true)
+    const contextLost = (event: Event) => {
+      event.preventDefault()
+      wake.freeze()
+      wake.spaceHeld = false
+      input.clear()
+      sound.pause()
+      setLost(true)
+      setReady(false)
+    }
+    const restored = () => setLost(false)
+    container?.addEventListener('webglcontextrestored', restored, true)
     // The canvas can lose its context while IndexedDB is still opening.
     container?.addEventListener('webglcontextlost', contextLost, true)
-    return () => container?.removeEventListener('webglcontextlost', contextLost, true)
-  }, [lost])
+    return () => {
+      container?.removeEventListener('webglcontextlost', contextLost, true)
+      container?.removeEventListener('webglcontextrestored', restored, true)
+    }
+  }, [wake,input,sound])
 
   useEffect(() => {
     if (!supported) return
-    void session.load(openWriter)
+    void play.load()
     sound.prepare()
-    const save = () => void session.flush()
+    const save = () => {
+      wake.suspended = true
+      wake.freeze()
+      wake.spaceHeld = false
+      input.clear()
+      sound.pause()
+      refresh()
+      void session.flush()
+    }
     window.addEventListener('pagehide', save)
     const restorePage = (event: PageTransitionEvent) => {
-      if (event.persisted) location.reload()
+      if (event.persisted) void play.resumePage()
     }
     window.addEventListener('pageshow', restorePage)
     return () => {
@@ -184,10 +218,10 @@ export function App({ supported }: { supported: boolean }) {
       window.removeEventListener('pagehide', save)
       window.removeEventListener('pageshow', restorePage)
     }
-  }, [session, sound, supported])
+  }, [session, sound, supported, play, wake, input])
 
   useEffect(() => {
-    if (paused || lost) {
+    if (paused || lost || wake.suspended) {
       sound.pause()
       void session.flush()
       return
@@ -199,7 +233,7 @@ export function App({ supported }: { supported: boolean }) {
       window.removeEventListener('pointerdown', unlock)
       window.removeEventListener('keydown', unlock)
     }
-  }, [sound, session, paused, lost])
+  }, [sound, session, paused, lost, wake.suspended])
 
   // Install controls in the same commit as the HUD, including the first key after reload.
   useLayoutEffect(() => {
@@ -212,13 +246,32 @@ export function App({ supported }: { supported: boolean }) {
   useLayoutEffect(() => {
     if (!supported || lost) return
     const pause = () => {
+      wake.freeze()
+      wake.spaceHeld = false
       session.fishing.interrupt()
       input.clear()
       if (!session.farm.pendingCatch) setPaused(true)
       sound.pause()
     }
+    // Capture precedes bindInput, even across the HUD commit. A release
+    // from Skip must not reach an action remapped to Space either.
+    const releaseSkip = (event: KeyboardEvent) => {
+      if (event.code !== 'Space' || !wake.spaceHeld) return
+      if (event.type === 'keyup') wake.spaceHeld = false
+      event.preventDefault()
+      event.stopImmediatePropagation()
+    }
     const toggle = (event: KeyboardEvent) => {
       if (!ready || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
+      if (!playing && session.status !== 'locked' && session.status !== 'error') {
+        if (opening && !stopped && event.code === 'Space') {
+          event.preventDefault()
+          wake.skip = true
+          wake.spaceHeld = true
+          sound.stopBlanket()
+        } else if (opening && !stopped && event.code === 'Escape') pause()
+        return
+      }
       if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
       const action = input.action(event.code)
       if (dialog.current?.open && event.code !== 'Escape' &&
@@ -253,26 +306,30 @@ export function App({ supported }: { supported: boolean }) {
         void session.flush()
       }
     }
+    window.addEventListener('keydown', releaseSkip, true)
+    window.addEventListener('keyup', releaseSkip, true)
     window.addEventListener('keydown', toggle)
     window.addEventListener('blur', pause)
     document.addEventListener('visibilitychange', visibility)
     document.addEventListener('fullscreenchange', updateScreen)
     return () => {
+      window.removeEventListener('keydown', releaseSkip, true)
+      window.removeEventListener('keyup', releaseSkip, true)
       window.removeEventListener('keydown', toggle)
       window.removeEventListener('blur', pause)
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound, ready])
+  }, [supported, lost, session, input, sound, ready, playing, opening, stopped, wake])
 
   useLayoutEffect(() => {
-    if (!ready || !area.current || !knob.current || lost) return
+    if (!ready || !area.current || lost) return
     if (paused && (!farm.pendingCatch || session.status === 'locked')) dialog.current?.showModal()
     else {
       dialog.current?.close()
-      if (!stopped) return bindInput(area.current, knob.current, input)
+      if (playing && !stopped && knob.current) return bindInput(area.current, knob.current, input)
     }
-  }, [ready, paused, input, lost, reset, stopped, farm.pendingCatch, session.status])
+  }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status])
 
   async function toggleScreen() {
     try {
@@ -299,26 +356,33 @@ export function App({ supported }: { supported: boolean }) {
     </div>
   )
 
-  if (!supported || lost)
-    return (
-      <main className="fallback">
+  const fallback = (
+      <div className="fallback">
         <section role="alert">
           <h2>{lost ? 'Mất kết nối đồ họa' : 'Cần WebGL 2'}</h2>
           <p>
             {lost
-              ? 'Cảnh 3D đã dừng. Tải lại để kết nối lại với GPU.'
+              ? 'Cảnh 3D đã dừng. Nếu kết nối không tự phục hồi, hãy tải lại.'
               : 'Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt hỗ trợ WebGL 2.'}
           </p>
           <button onClick={() => location.reload()}>Tải lại</button>
         </section>
-      </main>
+      </div>
     )
+  if (!supported) return <main>{fallback}</main>
 
   const scene = (
     <div className="scene" ref={area}>
       <Suspense fallback={null}>
         <Lake
           environment={weather}
+          wake={wake}
+          veil={veil}
+          enabled={settings.wake}
+          preparing={!ready && !paused && !lost}
+          canPresent={canPresent}
+          complete={refresh}
+          lost={lost}
           onReady={setReady}
           input={input}
           session={session}
@@ -354,21 +418,27 @@ export function App({ supported }: { supported: boolean }) {
           reset={reset}
         />
       </Suspense>
-      {ready ? (
+      {playing && (
         <div className="stick" aria-label="Cần di chuyển">
           <div ref={knob} />
         </div>
-      ) : (
-        <span role="status">Đang mở khung cảnh…</span>
       )}
+      {(opening || !ready) && <div ref={veil} className="wake-veil" />}
+      {!ready && !lost && <span role="status">Đang mở khung cảnh…</span>}
     </div>
   )
-  if (!ready) return <main>{scene}</main>
+  if (!ready) return <main>{scene}{lost && fallback}</main>
 
   return (
     <main className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
-      {animal ? (
+      {opening && !stopped && settings.wake && (
+        <button className="wake-skip" onClick={() => {
+          wake.skip = true
+          sound.stopBlanket()
+        }}>Bỏ qua <kbd className="keyboard">Space</kbd></button>
+      )}
+      {inspecting && (animal ? (
         <aside className="inspector">
           <strong>
             {animal.name} · {hud.activity}
@@ -407,7 +477,7 @@ export function App({ supported }: { supported: boolean }) {
         />
       ) : (
         <Title weather={weather} />
-      )}
+      ))}
       {session.status === 'locked' && (
         <div role="alert" className="save-error">
           Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại để chơi.
@@ -427,6 +497,8 @@ export function App({ supported }: { supported: boolean }) {
           </button>
         </div>
       )}
+      {session.status !== 'locked' && farm.pendingCatch && <Result session={session} />}
+      {inspecting && <>
       <div className="place">
         {hud.area}
         {farm.speed !== 1 && ' · ' + farm.speed + '×'}
@@ -437,7 +509,6 @@ export function App({ supported }: { supported: boolean }) {
       ) : (
         <div className={hud.prompt ? 'aim active' : 'aim'} />
       )}
-      {session.status !== 'locked' && farm.pendingCatch && <Result session={session} />}
       <div
         className={
           'feedback' + (hud.plotId || animal ? ' farming' : '') + (hud.slot === 2 ? ' choosing' : '') +
@@ -453,6 +524,8 @@ export function App({ supported }: { supported: boolean }) {
         )}
         {hud.message && <span>{hud.message}</span>}
       </div>
+      </>}
+      {playing && <>
       <nav>
         <button
           aria-label={hidden ? 'Hiện giao diện' : 'Ẩn giao diện'}
@@ -611,13 +684,17 @@ export function App({ supported }: { supported: boolean }) {
           )}
         </button>
       </div>
+      </>}
       <dialog
         ref={dialog}
         className={journal ? 'book notebook journal-open' : panel === 'decor' ? 'book notebook' : panel && panel !== 'save' && panel !== 'weather' ? 'market' : ''}
         aria-labelledby="pause-heading"
         onCancel={resume}
       >
-        {panel === 'decor' ? (
+        {opening && session.status === 'ready' ? <>
+          <h2 id="pause-heading">Tạm dừng</h2>
+          <button onClick={resume}>Tiếp tục</button>
+        </> : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
             input.interrupted = false
             resume()
@@ -713,6 +790,9 @@ export function App({ supported }: { supported: boolean }) {
             <div className="speeds options">
               <button aria-pressed={settings.assist} onClick={() => configure({ assist: !settings.assist })}>
                 Hỗ trợ câu {settings.assist ? 'bật' : 'tắt'}
+              </button>
+              <button aria-pressed={settings.wake} onClick={() => configure({ wake: !settings.wake })}>
+                Thức giấc {settings.wake ? 'bật' : 'tắt'}
               </button>
               <button aria-pressed={settings.steady} onClick={() => configure({ steady: !settings.steady })}>
                 Giảm rung {settings.steady ? 'bật' : 'tắt'}

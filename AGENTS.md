@@ -45,6 +45,13 @@ Trước lượt rộng báo bước, T/P, số dự kiến mới/dùng lại (g
 
 Báo cáo cuối: phase, status, file thay đổi, AC pass/fail/unverified, lệnh và kết quả thực, screenshot/metrics nếu có, blocker, quyết định mới, bước tiếp theo. Không lặp lại toàn bộ tài liệu. Khi yêu cầu xung đột, RULES/TECHNICAL làm rõ GDD; nếu thay đổi phạm vi hoặc chi phí, hỏi người dùng.
 
+## Pull request và lỗi HTTP 403 trên Cloud
+
+- Trong phạm vi được giao, sau khi push hãy đối chiếu SHA local với HEAD nhánh remote. Tìm PR mở theo đúng repo, nhánh nguồn và nhánh đích. Nếu đã có PR, giữ trạng thái Draft hoặc Ready hiện tại và xác nhận PR nhận commit mới. Chỉ cập nhật mô tả khi được giao. Ưu tiên công cụ PR tích hợp nếu có. Chỉ tạo PR mới khi được phép và đã xác minh chưa có PR tương ứng.
+- Khi gặp 403, ghi bước thất bại (push, tra cứu, tạo hay cập nhật PR), công cụ, phương thức và đường dẫn bỏ query, mã HTTP, thông báo đã lọc và các header nếu có `X-GitHub-Request-Id`, `X-Accepted-GitHub-Permissions`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`, `Retry-After`. Không ghi token, cookie, Authorization, URL chứa thông tin xác thực hoặc toàn bộ log thô.
+- Phân biệt proxy chặn domain/phương thức, thiếu quyền Pull requests (write) và giới hạn API theo phản hồi thực tế. Thiếu bằng chứng thì ghi chưa rõ nguyên nhân. Không tự mở quyền mạng, thay thông tin xác thực, nới quyền hoặc thử lặp. Chỉ thử lại sau khi nguyên nhân được xử lý hoặc hết thời gian chờ do dịch vụ yêu cầu, kiểm tra PR trùng trước mỗi lần tạo.
+- Nếu thao tác ghi thất bại hoặc kết quả chưa rõ, dùng truy vấn đọc được phép để kiểm tra lại HEAD và PR. Nếu đã push nhưng chưa thể tạo hoặc cập nhật PR, báo `PR_PENDING_EXTERNAL` kèm SHA, base/head, link PR hiện có hoặc link compare, tiêu đề và nội dung đề xuất. Nếu chưa xác minh push, ghi rõ tình trạng đó. Báo kết quả kiểm thử và nghiệm thu riêng. Không tự merge hoặc deploy.
+
 ## Farm-specific
 Đọc docs/GAME_DESIGN.md và tài liệu domain của phase. Luật Farm Retreat ưu tiên khi khác reference/fishing. Không đồng nhất thời gian môi trường với tiến trình nông trại. Không thêm cơ chế phạt offline, chết vật nuôi, nợ, nhiệm vụ bắt buộc. Giữ API module Farm Retreat ổn định khi có thể. Không tạo asset giả làm bản cuối; kiểm tra license. Dự án khởi đầu greenfield. Không nhập mã hoặc save Fishing Retreat. Bảo toàn mã và khả năng đọc save Farm Retreat đã phát hành, có migration và fixture khi đổi schema. reference/fishing chỉ để đối chiếu.
 

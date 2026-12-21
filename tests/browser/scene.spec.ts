@@ -1,3 +1,4 @@
+import { porch, traceOpening } from './support'
 import { storage } from '../../src/config'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -22,9 +23,11 @@ for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768
   test.describe(`${width}x${height}`, () => {
     test.use({ viewport: { width, height }, hasTouch: width <= 844, isMobile: width <= 844 })
     test('renders WebGL2 without overflow', async ({ page, browser }, info) => {
+      if (width === 1366) await traceOpening(page)
       const errors = await openLake(page)
       const elements = await page.locator('header, footer, nav, .stick:visible, .actions:visible, .place, footer button, canvas').evaluateAll(nodes =>
         nodes.map(n => n.getBoundingClientRect().toJSON()))
+      if (width === 1366) console.log('[wake] checking bounds',elements.length)
       for (const rect of elements) {
         expect(rect.left).toBeGreaterThanOrEqual(0)
         expect(rect.top).toBeGreaterThanOrEqual(0)
@@ -72,6 +75,7 @@ async function frames(page: Page, count = 3) {
 
 test('desktop movement, drag, reset, blur and settings survive reload', async ({ page }) => {
   const errors = await openLake(page)
+  await porch(page)
   const initial = await view(page)
   await page.keyboard.down('w')
   await expect.poll(async () => (await view(page))[14]).toBeGreaterThan(initial[14]!)
@@ -103,6 +107,7 @@ test.describe('touch controls', () => {
   test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true })
   test('simultaneous stick and swipe, cancel releases both', async ({ page }) => {
     const errors = await openLake(page)
+    await porch(page)
     const session = await page.context().newCDPSession(page)
     const stick = await page.locator('.stick').boundingBox()
     const left = { id: 1, x: stick!.x + 56, y: stick!.y + 18 }
@@ -126,6 +131,7 @@ test.describe('touch controls', () => {
 
 test('desktop movement with hotbar, targeted light, mouse click and cancel',async({page})=>{
   const errors=await openLake(page,'V6')
+  await porch(page)
   await page.keyboard.press('4')
   await expect(page.getByRole('button',{name:'Bình tưới'})).toHaveAttribute('aria-pressed','true')
   await page.mouse.move(430,300)
@@ -150,6 +156,7 @@ test.describe('touch action',()=>{
   test.use({ viewport: {width:667,height:375},isMobile:true,hasTouch:true })
   test('select tool, aim, move and act with three pointers',async({page})=>{
     const errors=await openLake(page,'V6')
+    await porch(page)
     const cdp=await page.context().newCDPSession(page)
     await page.getByRole('button',{name:'Cần câu'}).tap()
     await expect(page.getByRole('button',{name:'Cần câu'})).toHaveAttribute('aria-pressed','true')

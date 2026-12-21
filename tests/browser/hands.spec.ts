@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { createFarm } from '../../src/farm/farm'
-import { open, snapshot, trackScene, walk } from './support'
+import { openAtPorch, snapshot, trackScene, walk } from './support'
 import { tools } from '../../src/world/layout'
 import { handModels } from '../../src/render/handModel'
 
@@ -26,7 +26,7 @@ for (const touch of [false, true]) {
           return draw.apply(this, args)
         }
       }, handModels().right.hand.geometry.index!.count)
-      const errors = await open(page)
+      const errors = await openAtPorch(page)
       const button = (name: string) => page.getByRole('button', { name, exact: true })
       const press = async (name: string) => (touch ? button(name).tap() : button(name).click())
       const slot = async (i: number) => (touch ? press(tools[i]!) : page.keyboard.press(String(i + 1)))
@@ -111,7 +111,7 @@ test.describe('harvest basket', () => {
     const farm = createFarm()
     Object.assign(farm.plots['plot-2']!, { tilled: true, cropId: 'tomato', growthMinutes: 18, moisture: 70 })
     Object.assign(farm.plots['plot-3']!, { tilled: true, cropId: 'lettuce', growthMinutes: 8, moisture: 70 })
-    const errors = await open(page, farm)
+    const errors = await openAtPorch(page, farm)
     await walk(page, 'w', -4.83)
     await walk(page, 'd', 10.96)
     await walk(page, 's', -3.53)

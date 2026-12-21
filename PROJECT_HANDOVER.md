@@ -1,9 +1,21 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
+
+### D126 · Tinh chỉnh 09.8C · PARTIAL
+
+**Development Acceptance** · [PR #14](https://github.com/longnv99/slow-life-farm/pull/14) chờ chủ dự án duyệt [chuyển động, tay, chăn và chuyển giao](docs/evidence/09.8C/refinement/review.html). [Báo cáo](docs/evidence/09.8C/refinement/README.md) cho runtime 5e9a0da, test 936cc5e. OFF chuẩn bị góc đứng, Skip chốt sớm. Không đổi world v6, H06 hoặc P07. [Đo lại](docs/evidence/09.8C/refinement/performance.md) cho thấy HUD warm giảm 36,44 → 27,61 s trên SwiftShader. Bước đầu sau Skip tính từ điều hướng chậm thêm 0,58 s.
+
+**Release Acceptance** · [Kiểm thử](docs/evidence/09.8C/refinement/tests.md) có 506 unit đạt, Chromium 6 PASS, 19 FAIL và 83 DEFERRED_HARDWARE. [Queue mới](docs/evidence/09.8C/refinement/hardware.json) gồm 102 ID. Giữ mọi queue cũ và P2 cabin, thiết bị, âm, soak ở Phase 11. Không tự duyệt, merge, deploy hay sang bước tiếp theo. Phần D124–125 dưới đây ghi lại lần bàn giao trước.
+
+### D124–125 · Thức giấc và nghỉ 09.8C · PARTIAL
+
+**Development Acceptance** · [D124](docs/DECISIONS.md#d124) xác nhận chủ dự án duyệt mỹ thuật 09.8B ở 77cf3e0, runtime 663f273, và yêu cầu merge trước. Nhánh phase/09.8c-wake-rest-experience từ main 1256eb4. [D125](docs/DECISIONS.md#d125) bàn giao runtime 7e9d76d, [video và bảy mốc](docs/evidence/09.8C/review.html), [vòng đời và AC](docs/evidence/09.8C/README.md). Mở phiên hợp lệ đi qua PlayRequest, ngủ dậy trên giường, Space hoặc chạm để bỏ qua. Giảm rung dùng góc tĩnh. Settings v1 có wake. H06 tự nguyện, P07 về hiên. Không đổi world v6, không cộng thời gian trình diễn cho farm.
+
+**Release Acceptance** · [D108](docs/evidence/09.8C/tests.md) · 503 unit đạt, Chromium 11 PASS, 0 CACHED_PASS, 14 FAIL, 0 BLOCKED_ENVIRONMENT, 83 DEFERRED_HARDWARE, 0 UNVERIFIED. [Chi phí](docs/evidence/09.8C/performance.md) và [queue riêng](docs/evidence/09.8C/hardware.json) · 97 ID và P2 cabin sang Phase 11 cùng các queue gốc. [Vấn đề mở](docs/KNOWN_ISSUES.md#va08c) gồm chậm lúc tải và trả quyền, độ rõ mặt hồ, âm và thiết bị. VA-08, VA-08A, VA-08B, VA-08C vẫn PARTIAL. Chờ chủ dự án duyệt trải nghiệm, không tự merge C, deploy hay sang 09.9.
 
 ### D123 · 09.8B Refinement · PARTIAL
 
-**Development Acceptance** · [PR #13](https://github.com/longnv99/slow-life-farm/pull/13) từ `72a8f0b`, runtime `663f273`. [Ảnh trước và sau](docs/evidence/09.8B/refinement/review.html) · [Hồ sơ](docs/evidence/09.8B/refinement/README.md). Sửa mưa xiên xuyên bậc, đường đá và khe đồng bộ tiếng chân, chi tiết kiến trúc và ánh hắt. Giữ D120. Từ gối còn hẹp. Chờ chủ dự án duyệt, dừng trước C.
+**Development Acceptance** · [PR #13](https://github.com/longnv99/slow-life-farm/pull/13) từ `72a8f0b`, runtime `663f273`. [Ảnh trước và sau](docs/evidence/09.8B/refinement/review.html) · [Hồ sơ](docs/evidence/09.8B/refinement/README.md). Sửa mưa xiên xuyên bậc, đường đá và khe đồng bộ tiếng chân, chi tiết kiến trúc và ánh hắt. Giữ D120. Từ gối còn hẹp. Chủ dự án duyệt sau mốc này theo D124.
 
 **Release Acceptance** · [D123](docs/DECISIONS.md#d123) giữ nguyên [D122](docs/DECISIONS.md#d122). D108 T2 Extended, 81 kiểm thử công cụ, typecheck, lint và build đạt. 516 ca unit mới đạt và 13 ca tái dùng. Chromium có 11 PASS, 0 CACHED_PASS, 11 FAIL, 33 BLOCKED_ENVIRONMENT, 38 DEFERRED_HARDWARE, 0 UNVERIFIED. 11/11 lỗi trùng ID và dòng lỗi đầu với bản B gốc. Giữ FAIL và 83 ID cần máy thật, chưa đủ điều kiện phát hành. Tách [queue mới](docs/evidence/09.8B/refinement/hardware.json) ở 11. Giữ các mục dưới làm lịch sử.
 
@@ -309,7 +321,7 @@ Theo [PROGRESS](docs/PROGRESS.md). Số unit là kết quả của bộ test t�
 
 | Hệ thống | Chơi được ở mốc hiện tại | Giới hạn nghiệm thu |
 |---|---|---|
-| Thế giới | Bản đồ 150 × 150 m, xuất phát ở hiên trước 09.8C, đường ra hồ và bến, vườn, chuồng, kho, quầy, đồng cỏ. Đi, chạy bằng Shift, nhảy, kéo nhìn, nhấp hoặc E và điều khiển touch. Hotbar 6 slot. | Tuyến di chuyển đã có test. Chuyển động, chạm vật và nội thất còn các bước 06A–07. |
+| Thế giới | Bản đồ 150 × 150 m, mở phiên ở giường từ 09.8C, P07 về hiên, đường ra hồ và bến, vườn, chuồng, kho, quầy, đồng cỏ. Đi, chạy bằng Shift, nhảy, kéo nhìn, nhấp hoặc E và điều khiển touch. Hotbar 6 slot. | Tuyến di chuyển đã có test. Chuyển động, chạm vật và nội thất còn các bước 06A–07. |
 | [Vườn](docs/FARMING.md) | Mở 24 → 36 → 48 ô ngoài, 100 xu mỗi 12 ô. Nhà kính 12 ô mua riêng 200 xu, khô chậm, cách mưa và có van. Xà lách, cà rốt, cà chua, dâu tây, bắp cải, hướng dương, khoai tây, bí đỏ. Cà chua và dâu có 3 lứa. | Có cuốc, bón, gieo, tưới và hái giữ qua ô, nhổ có xác nhận. Tưới +40, tối đa 100, cooldown 1 giây mỗi ô. Mốc hình cây 25/55/100%. Khô làm chậm, túi đầy giữ cây. 08 đã nối thời tiết, còn xác minh quyền Local và thiết bị. |
 | [Chăn nuôi](docs/ANIMALS.md) | Khởi đầu 3 gà. Tối đa 5 gà, 3 vịt, 3 dê, 2 cừu, 3 bò. Máng ăn, nước, nghỉ, vuốt, dọn, gắn bó và thu. Lấy trứng tại ổ, giữ 2 giây lấy sữa, 3 giây xén len. | Tích tối đa 2 lượt, kiểm ID sản phẩm đã thu. Thiếu ăn hoặc nước làm chậm sản xuất. Giữ hồi quy reload K11-01 đã qua sau tối ưu. AN-05 stress 16 con còn chờ 11.5. |
 | [Câu cá](docs/FISHING.md) | Rô phi, chép, trắm cỏ, hồi vân. Tích lực 1,5 giây, tầm 3–25 m, chờ, cắn, kéo, giữ/thả, kỷ lục. Cửa sổ giật 4 giây, Assist 7 giây. Quá căng >80% liên tục 2 giây hoặc quá chùng <20% trong 3 giây sẽ mất cá, Assist nhân đôi thời hạn. | Có hồi quy FSM và pending. Chốt loài/thời gian chờ khi phao chạm nước, thông số kéo khi bite. Không khôi phục giữa lúc quăng/kéo. Chưa kiểm với nguồn môi trường live. |
