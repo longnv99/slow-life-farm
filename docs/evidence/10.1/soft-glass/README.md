@@ -4,6 +4,10 @@
 
 Chủ dự án đã duyệt **hướng mỹ thuật** theo sáu ảnh. [D131](../../../DECISIONS.md#d131) cho phép dựng bản tương tác riêng để duyệt độ giống. UI-00 và UI-01 còn PARTIAL. Mọi thao tác dưới đây dùng dữ liệu trong bộ nhớ, không đọc hoặc ghi thế giới thật.
 
+**Điều chỉnh sau lần duyệt 2922e83** · Menu chính và mẫu Tạm dừng mặc định nhìn chéo từ ngoài hồ vào mặt tiền cabin. Đầu cầu gỗ ở tiền cảnh, căn nhà và hoa ven hiên ở phía sau. Trên điện thoại dọc, khung chụp riêng chừa nước phía dưới cho bảng kính. [Menu dọc](screenshots/390-01-main-menu.webp) · [Tạm dừng dọc](screenshots/390-04-pause-menu.webp).
+
+Mở ✦ Duyệt → Phong cảnh để so **Từ hồ nhìn vào nhà** với **Từ bờ nhìn ra hồ**. Tạm dừng từ HUD vẫn giữ cảnh đang chơi. Ảnh 01 và 04 dưới đây phản ánh hướng nhìn mới do chủ dự án yêu cầu sau sáu ảnh tham chiếu.
+
 ## Mở và thử
 
 Mở **Slow-Life-10.1-Cozy-Soft-Glass.html** được giao kèm hoặc [review.html](review.html) cùng thư mục tài nguyên. GitHub hiển thị mã nguồn HTML. Để xem qua localhost, từ gốc repo chạy `python -m http.server 4411 --directory docs/evidence --bind 127.0.0.1` rồi mở [phòng duyệt](http://127.0.0.1:4411/10.1/soft-glass/review.html).
@@ -32,11 +36,11 @@ Mở **Slow-Life-10.1-Cozy-Soft-Glass.html** được giao kèm hoặc [review.h
 
 |Màn|Phần đã bám mẫu và chỉnh sau khi xem|Phần cần chủ dự án xem|
 |---|---|---|
-|01|Bảng rộng 490 px, khoảng 29,3% màn. Logo trên trái, nhánh lá, mặt trời, hồ và thông. Cabin nhô lên khỏi nút chính. Đổi vị trí chụp vì góc đầu bị cột hiên che hồ. Chỉnh bóng logo và viền kính.|Bờ hồ có cầu ở gần giữa, cột đèn lớn hơn, đường đá ngắn, thiếu mái hiên và tán hoa sát máy. Núi và phản chiếu đơn giản hơn. Nét chữ logo dùng Lobster Two, chưa phải bản vẽ chữ riêng cuối cùng.|
+|01|Bảng rộng 490 px, khoảng 29,3% màn. Logo trên trái, nhánh lá, mặt trời, hồ và thông. Cabin nhô lên khỏi nút chính. Góc mới từ trên mặt hồ, cầu chéo lên phía hiên, logo và kính ở bên trái.|Theo yêu cầu mới, mặt tiền và biển Bến câu hiện bên phải. Núi và phản chiếu đơn giản hơn tranh mẫu. Nét chữ logo dùng Lobster Two, chưa phải bản vẽ chữ riêng cuối cùng.|
 |02|Luống 05, hai tay, bình tưới ô 4 và sáu vật thể nổi. Khôi phục hai vạch tạm dừng bị va tên CSS, tăng cỡ dụng cụ, giảm lớp sáng trên rau. Tâm không bị thanh che.|12:00 theo cảnh ngày. Thêm mũi tên mở lựa chọn. Mép tay sát thanh hơn, tay bị cắt khi crop dọc. Chất đất, lá và ánh nắng còn khác tranh mẫu.|
 |03|Hai tab, 5×3, dâu đang chọn có hai quả minh họa lớn, chuyển hai chiều. Căn cột số, tăng cỡ vật thể và thêm nền đỡ sau số. Hiện tồn hai bên, số ô và giới hạn.|Dùng hướng dương, bí đỏ, khoai và phân theo danh mục thật thay các món minh họa. Lưới gom theo loại. Khung bên phải dành chỗ cho dữ liệu nên dâu nhỏ hơn. Mép cảnh vẫn rõ để giới hạn blur.|
-|04|Bảng dọc lệch trái, biểu tượng hồ, năm hàng và nút tiếp tục. Căn lại nhà và rương, dùng chung ba lô và sổ. Thử từ HUD vẫn giữ vườn, mở trực tiếp mới đặt hồ.|Tranh có vùng hoa phía dưới và ánh chiều sâu hơn. Giờ và thời tiết nằm trong Cài đặt → Chung. Mẫu chỉ theo dõi lượt vào, chưa phát H17.|
-|05|Hai cột, năm mục với vật thể riêng. Giảm rung bật, bốn nhóm còn bật, toàn cục Tắt như mẫu. Thêm giải thích khi bị giới hạn, cuộn nội bộ khi chữ lớn.|Khung nhìn lấy cùng ảnh hồ với menu. Tông nền phụ thuộc màu cảnh sau kính. Trên dọc các mục xếp phía trên. Chưa điều khiển máy ảnh, âm thanh hay shader thật.|
+|04|Bảng dọc lệch trái, biểu tượng hồ, năm hàng và nút tiếp tục. Căn lại nhà và rương, dùng chung ba lô và sổ. Thử từ HUD vẫn giữ vườn, mở trực tiếp mới đặt hồ.|Bảng dọc thu gọn bên dưới đầu cầu trên điện thoại. Góc mới nhìn vào bờ thay cho góc nhìn ra hồ trong tranh. Giờ và thời tiết nằm trong Cài đặt → Chung. Mẫu chỉ theo dõi lượt vào, chưa phát H17.|
+|05|Hai cột, năm mục với vật thể riêng. Giảm rung bật, bốn nhóm còn bật, toàn cục Tắt như mẫu. Thêm giải thích khi bị giới hạn, cuộn nội bộ khi chữ lớn.|Mở riêng vẫn dùng ảnh bờ nhìn ra hồ. Mở từ menu hoặc Tạm dừng sẽ giữ nền màn cha. Tông nền phụ thuộc màu cảnh sau kính. Trên dọc các mục xếp phía trên. Chưa điều khiển máy ảnh, âm thanh hay shader thật.|
 |06|Bảng 479 px bên phải, đường vàng mảnh tới luống, dâu và hoa nổi. Loại lệnh khi đã ẩm hoặc đã bón. Ở sát phải, chuyển bảng sang trái. Trên dọc đưa xuống dưới tâm.|Hai vị trí crop mô phỏng một đích. Chưa kiểm chiếu 3D, che khuất, giữ tưới theo dãy hoặc phao động. Lúc phóng chữ 200% trên màn hẹp, ẩn thanh nhanh trong danh sách để dành chỗ cuộn.|
 
 ## Điểm dừng

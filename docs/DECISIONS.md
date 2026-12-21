@@ -624,3 +624,8 @@ Chủ dự án cho phép nghiên cứu, dựng và kiểm [ba prototype độc l
 **Development Acceptance** · Theo D85, chủ dự án cho cập nhật tài liệu, tài nguyên và prototype độc lập, kiểm, commit, push và sửa mô tả Draft [PR #22](https://github.com/longnv99/slow-life-farm/pull/22) từ 3b1f197 trên base của #21 tại 0ab52eb. Dừng để duyệt độ giống. Chưa cho tích hợp, đổi steady, schema, gameplay, dependency, workflow, làm 10.1A, 10.2 hoặc 10.3, merge hay deploy.
 
 **Release Acceptance** · [UI-01 PARTIAL](evidence/10.1/soft-glass/verification.md), UI-00 PARTIAL. Tách quyết định chọn phong cách khỏi nghiệm thu bản mẫu và nghiệm thu sản phẩm. Bảo toàn FAIL, hàng đợi và nghĩa vụ thiết bị của các bước trước.
+
+<a id="d132"></a>
+## D132 · 21/12/2026 · Góc nhìn từ hồ vào nhà
+
+Theo yêu cầu sau D131, [Menu chính và mẫu Tạm dừng](evidence/10.1/soft-glass/README.md) nhìn chéo từ ngoài hồ vào cầu gỗ và cabin. Giữ góc nhìn ra hồ trong bộ chọn. Khi mở Tạm dừng từ cảnh chơi vẫn giữ nguyên cảnh. Chỉ cập nhật prototype độc lập và ảnh chụp, không thêm camera vào game. Phạm vi D85, điểm dừng và UI-01 PARTIAL giữ nguyên.

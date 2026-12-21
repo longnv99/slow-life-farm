@@ -8,7 +8,7 @@ function weight(...files){
   const sum=files.reduce(([raw,gzip],f)=>[raw+Buffer.byteLength(f),gzip+gzipSync(f).length],[0,0])
   return {raw:sum[0],gzip:sum[1]}
 }
-const photos=[...readdirSync("assets").filter(f=>/^(lake|garden)-/.test(f)).map(f=>"assets/"+f)]
+const photos=[...readdirSync("assets").filter(f=>/^(lake|garden|landing)-/.test(f)).map(f=>"assets/"+f)]
 const report={browser:b.version(),backgrounds:Object.fromEntries(photos.map(f=>[f,statSync(f).size]))}
 const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)]
 try{

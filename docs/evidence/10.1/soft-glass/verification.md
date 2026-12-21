@@ -6,7 +6,16 @@
 
 **Release Acceptance** · **UI-01 PARTIAL**, [UI-00 PARTIAL](../../10.0/acceptance.md). Các kết quả dưới đây chỉ cho prototype. Giữ nguyên FAIL và hàng đợi D126/D128. Không suy ra PASS gameplay, trợ năng toàn hệ thống hoặc phần cứng.
 
-## Ghi nhận UI-01
+## Điều chỉnh góc nhìn · D132
+
+Phiên `ui101lake`, từ `2922e83` trên cùng Draft #22. Đổi hai ảnh 01 và 04, thêm hai ảnh dọc, giữ ảnh và đường mở góc cũ. Tái dùng dist High chưa đổi game. So các vị trí trong cảnh thực, chọn khung lệch trái từ hồ để thấy cầu và mặt tiền bên phải bảng kính. Thử trên sáu cỡ của UI-01.
+
+- `CASES=menu,menu-broken,menu-none,menu-pending,pause,hud,hud-seeds node measurements/layout.mjs /tmp/lake.json`. 84 tổ hợp, 3 cảnh báo icon cabin vượt nút Tiếp tục khi chưa có save trên desktop. Thu riêng icon ở nút khóa, kiểm lại `CASES=menu-none,hud,hud-seeds`, 36/36 qua, đích nhỏ nhất 44×44 px. Giữ các kết quả vòng trước ở dưới.
+- `CASES=menu,pause node measurements/contrast.mjs /tmp/lake-contrast.json` trên ngày, đêm, mưa. Cập nhật phần tương ứng trong JSON. Mẫu chữ lớn thấp nhất 5,371:1. Đã kiểm HUD → Tạm dừng giữ vườn, trở về menu, Cài đặt quay lại cùng góc, ba thời tiết và chọn lại góc cũ trên Chromium 1366×768 cùng HTML offline dọc 390×844. Không có request ngoài ở lượt offline.
+- CSS 43.159 / 11.222 B, JS 31.325 / 13.191 B, HTML 2.447 / 1.147 B gốc / gzip. Sáu ảnh nền bổ sung 1.445.274 B, bản tự chứa 7.709.068 B. Trang nguồn chỉ dùng một ảnh theo cảnh và hướng. Giữ nguyên chi phí blur theo cấu hình, không thêm lớp. Phép đo thời gian mở túi bên dưới thuộc bản 2922e83, chưa đo GPU hay điện thoại thật.
+- Dựng lại ảnh bằng `node docs/evidence/10.1/soft-glass/measurements/landing.mjs C` từ gốc với dist hiện hành. Đổi các ảnh `test-results/lakeview/landing*.png` thành WebP 86 trong assets. Chụp riêng bằng `node measurements/shots.mjs screenshots 0 14` và `node measurements/shots.mjs /tmp 3 14 --touch` trong thư mục bản duyệt. Dùng WebP 94 cho ảnh dọc.
+
+## Ghi nhận UI-01 · Mốc 2922e83
 
 |Hạng mục|Bằng chứng|Kết luận cục bộ|
 |---|---|---|
@@ -15,7 +24,7 @@
 |Hành trình|[Script](measurements/flows.mjs) · [Kết quả](measurements/flows.json)|Đi qua màn, ngăn xếp, trả focus, phím Tab/I/E/X/Esc/H/1–6, chuột, chạm mô phỏng, chuyển hai chiều, chống gọi lặp, thử lại, ngăn thay bản lưu, cá đầy túi, hai vị trí đích, thiết lập chuyển động và thư viện. Thử iframe 390×844, F2, nền đặc và HTML tự chứa. Kiểm bổ sung giữ focus nút tăng sau Enter và đường A/B/C → vòng 2.|
 |Chuyển động|[Phát hiện gốc](../../10.0/motion.md) · [Đặc tả](../../../../phases/10.2-shell.md#motion)|Thử mặc định mới, demo như ảnh, OS giảm, Bật, Tắt, camera riêng, lửa, H17 bật/tắt, hạn chế tạm thời và trả lựa chọn. Kiểm giá trị áp dụng trong bộ nhớ. UNVERIFIED khi đi, đáp, câu hoặc xem H17 thật.|
 |Hình ảnh|[Sáu cặp và ba ảnh mobile](README.md)|Xem hai lượt, sửa icon tạm dừng, vật liệu, kích thước, chồng lấn, số lượng và crop. Chưa có duyệt bản kết quả từ chủ dự án.|
-|Offline|[Đóng gói](measurements/offline.mjs)|5.779.770 B gồm nền, mã, font và giấy phép. Chromium `setContent` trong context offline, đã thao tác và đổi cỡ. Không có yêu cầu ngoài. Chưa xác nhận mở `file://` trực tiếp trên máy đích.|
+|Offline|[Đóng gói](measurements/offline.mjs)|Bản đầu 5.779.770 B gồm nền, mã, font và giấy phép. Chromium `setContent` trong context offline, đã thao tác và đổi cỡ. Không có yêu cầu ngoài. Chưa xác nhận mở `file://` trực tiếp trên máy đích.|
 
 **Quá trình sửa** · Lượt đầu 48 tổ hợp có cảnh báo, gồm vươn ra ngoài hàng của cabin, bảng cá vượt màn, icon đóng và bảng thao tác ở 200%. Lượt tiếp 33, trong đó trang trí góc túi tác động cả icon ba lô vì trùng class. Giới hạn bằng selector cho panel, bố trí lại vùng cuộn và vị trí ảnh nhô. Lượt sau hết cảnh báo. Giữ ngưỡng và kiểm vùng chạm. Các lượt đầu của công cụ có lỗi ghép script và đường dẫn PNG nội bộ, đã sửa trước khi đo. Chỉ đo lại nhóm liên quan khi thay chữ số. Chữ lớn do trang tự phóng, không mô phỏng trọn zoom trình duyệt. Ô cuộn có thể cần cuộn để tới điều khiển.
 
@@ -25,9 +34,9 @@
 
 |Cảnh|Chữ thường|Chữ lớn|Điều khiển|Focus|
 |---|---:|---:|---:|---:|
-|Ngày|7,186|5,122|4,535|12,633|
-|Đêm|5,676|5,122|4,535|12,206|
-|Mưa|6,424|5,122|4,535|12,633|
+|Ngày|7,186|5,122|4,535|12,677|
+|Đêm|5,676|5,122|4,535|12,231|
+|Mưa|6,424|5,122|4,535|12,659|
 
 Lỗi ban đầu **2,216:1** ở số 1 chồng hình vật phẩm trên cả ba nền. Bổ sung quầng kem hoặc nền xanh trên ô chọn, đo lại và kiểm riêng các màn có chữ số sau khi ổn định độ rộng. Không bao gồm logo, tùy chọn trong menu native, mọi trạng thái hover/disabled, chi tiết mọi icon hoặc nền động. Không tính việc lấy mẫu là chứng nhận WCAG.
 
@@ -46,7 +55,7 @@ Cùng cách lấy hợp các hình chữ nhật theo bước 4 CSS px từ tọa
 
 Tâm 44×44 không có mẫu bị che. Tại 667 còn 20,98 / 25,88 khi dùng CDP cho inset trái và phải 44, đáy 21. Giữ vị trí điểm tì và thanh nhanh khi mở vật tư. **Vượt mục tiêu đề xuất** 8% desktop và 20% ở 667 khi đóng bảng. Dải vật tư mobile dưới 30%. Giữ cỡ minh họa và tỷ lệ đã duyệt, không đổi AC. Cần chủ dự án xem đánh đổi này. Chưa đo cánh tay, quỹ đạo phao, joystick thật hoặc ba ngón.
 
-## Tải và chi phí vẽ
+## Tải và chi phí vẽ · Mốc 2922e83
 
 [Trace và cân tệp](measurements/perf.mjs) · [Số thô](measurements/performance.json) · [Đối chiếu vòng 1](../concepts/performance.md). Byte gốc / gzip từng tệp. Cột mã tính cả phòng duyệt vòng 2. Vòng 1 A đo lõi riêng. Không coi đây là phép đo tăng bundle sản phẩm.
 

@@ -2,7 +2,7 @@
 
 ## 10.1 vòng 2 · D131 · Cozy Soft Glass
 
-[Danh mục và quyền sử dụng](evidence/10.1/soft-glass/system.md) · 3 atlas WebP gồm 36 minh họa tạo mới bằng ImageGen, SVG điều khiển và huy hiệu riêng. Be Vietnam Pro 500/700 và Lobster Two Bold Italic cho logo, Fontsource 5.3.1 theo [SIL OFL 1.1](evidence/10.1/soft-glass/assets/fonts/). 6 nền High từ build giữ nguyên. [6 PNG và 3 WebP mobile](evidence/10.1/soft-glass/README.md). Tất cả dùng cho duyệt ngoài sản phẩm. Chưa chốt asset phát hành.
+[Danh mục và quyền sử dụng](evidence/10.1/soft-glass/system.md) · 3 atlas WebP gồm 36 minh họa tạo mới bằng ImageGen, SVG điều khiển và huy hiệu riêng. Be Vietnam Pro 500/700 và Lobster Two Bold Italic cho logo, Fontsource 5.3.1 theo [SIL OFL 1.1](evidence/10.1/soft-glass/assets/fonts/). 12 nền High từ build giữ nguyên, gồm 6 ảnh nhìn từ hồ vào nhà theo [D132](DECISIONS.md#d132). [6 PNG và 5 WebP mobile](evidence/10.1/soft-glass/README.md). Tất cả dùng cho duyệt ngoài sản phẩm. Chưa chốt asset phát hành.
 
 ## 10.1 vòng 1 · D130 · Chỉ dùng trong hồ sơ
 

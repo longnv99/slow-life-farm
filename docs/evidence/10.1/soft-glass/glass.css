@@ -598,6 +598,7 @@ iframe{position:absolute;border:0;transform-origin:0 0}
 }
 
 @media(min-width:961px) and (min-height:656px){
+ [data-scale="1"] .menu .row:disabled:not(.primary) .home{--sz:8.3rem}
  [data-scale="1"] .menu .primary .home{position:relative;bottom:1.6rem}
  [data-scale="1"] .pause .home{position:relative;bottom:1.2rem}
  [data-scale="1"] .settings .home{--sz:10.2rem}
@@ -624,4 +625,40 @@ iframe{position:absolute;border:0;transform-origin:0 0}
 @media(min-width:961px) and (min-height:656px){
  .status{padding-inline:2.35rem;gap:1.5rem}
  .status .coins{padding-left:1.9rem}
+}
+
+/* Look back from the water. The dock starts near 45% of the wide frame. */
+@media(min-aspect-ratio:2/1){#world.landing{background-position:center 56%}}
+#world.landing.day{background-image:url(assets/landing-day.webp)}
+#world.landing.night{background-image:url(assets/landing-night.webp)}
+#world.landing.rain{background-image:url(assets/landing-rain.webp)}
+#world.landing.day::after{
+ background:radial-gradient(ellipse at 66% 4%,#ffeab46b,transparent 44%),
+ linear-gradient(155deg,#ffdc9921,transparent 55%);
+}
+@media(min-width:571px) and (max-width:960px) and (orientation:landscape){
+ [data-scale="1"] #world.landing + #app .pause .corner{--sz:58px;right:-9px;bottom:-12px}
+ [data-scale="1"] #world.landing + #app :is(.mainMenu,.glass.pause){
+   left:max(var(--sl),3vw);width:min(40vw,350px)
+ }
+}
+@media(orientation:portrait){
+ #world.landing.day{background-image:url(assets/landing-tall-day.webp)}
+ #world.landing.night{background-image:url(assets/landing-tall-night.webp)}
+ #world.landing.rain{background-image:url(assets/landing-tall-rain.webp)}
+ #world.landing{background-position:center 39%}
+}
+@media(max-width:570px) and (orientation:portrait){
+ [data-screen=menu] #world.landing::before{background:radial-gradient(ellipse 80% 29% at 50% 6%,#11261ced,transparent)}
+ [data-scale="1"] #world.landing + #app .mainMenu{padding:3dvh 0 4dvh}
+ [data-scale="1"] #world.landing + #app .menu{height:clamp(231px,36dvh,335px)}
+ [data-scale="1"] #world.landing + #app .glass.pause{
+   top:auto;bottom:max(2dvh,var(--sb));transform:translateX(-50%);height:min(var(--safeH),clamp(342px,41dvh,455px))
+ }
+ [data-scale="1"] #world.landing + #app .pause .inside{padding:6px 15px 10px}
+ [data-scale="1"] #world.landing + #app .pause .lakeMark .crest{width:70px}
+ [data-scale="1"] #world.landing + #app .pause h1{font-size:25px;margin:0 0 4px}
+ [data-scale="1"] #world.landing + #app .pause .row{font-size:18px}
+ [data-scale="1"] #world.landing + #app .pause .picture{--sz:38px;width:65px}
+ [data-scale="1"] #world.landing + #app .pause .home{--sz:44px;bottom:0}
 }

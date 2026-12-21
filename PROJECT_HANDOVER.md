@@ -3,7 +3,7 @@
 
 ### D131 · 10.1 vòng 2 · Cozy Soft Glass
 
-**Development Acceptance** · Chủ dự án đã chọn hướng mỹ thuật. Từ `3b1f197` của [Draft #22](https://github.com/longnv99/slow-life-farm/pull/22) trên #21, giao [phòng duyệt](docs/evidence/10.1/soft-glass/review.html), [sáu ảnh đối chiếu và ba ảnh mobile](docs/evidence/10.1/soft-glass/README.md), [thành phần](docs/evidence/10.1/soft-glass/system.md) và [kết quả đo](docs/evidence/10.1/soft-glass/verification.md). Dừng để duyệt độ giống. Giữ A/B/C bên dưới làm lịch sử. Chưa cho tích hợp hoặc mở 10.1A, 10.2, 10.3, merge hay deploy.
+**Development Acceptance** · Chủ dự án đã chọn hướng mỹ thuật. Từ `3b1f197` của [Draft #22](https://github.com/longnv99/slow-life-farm/pull/22) trên #21, giao [phòng duyệt](docs/evidence/10.1/soft-glass/review.html), [sáu ảnh đối chiếu và năm ảnh mobile](docs/evidence/10.1/soft-glass/README.md), [thành phần](docs/evidence/10.1/soft-glass/system.md) và [kết quả đo](docs/evidence/10.1/soft-glass/verification.md). [D132](docs/DECISIONS.md#d132) chỉnh Menu và mẫu Tạm dừng từ hồ nhìn vào cầu gỗ và cabin. Dừng để duyệt độ giống. Giữ A/B/C bên dưới làm lịch sử. Chưa cho tích hợp hoặc mở 10.1A, 10.2, 10.3, merge hay deploy.
 
 **Release Acceptance** · UI-01 và UI-00 PARTIAL. HUD lớn hơn mục tiêu đề xuất trên desktop và ngang 667. Cảnh hồ, logo và độ sâu của tranh còn khác mẫu. Cần kiểm chuyển panel lần đầu và nền động khi tích hợp. Giữ [UX01–20](docs/evidence/10.1/concepts/ux-issue-mapping.md), D126, D128 và thiết bị thật ở Phase 11.
 

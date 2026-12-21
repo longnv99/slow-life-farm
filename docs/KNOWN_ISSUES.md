@@ -2,7 +2,7 @@
 
 ## 10.1 · D131 · Vòng 2
 
-[UI-01 PARTIAL](evidence/10.1/soft-glass/verification.md) · Khắc phục lỗi bố cục chữ lớn, nút tạm dừng và độ tương phản số lượng trên mẫu. HUD thường che 9,23–12,14% desktop và 21,05% ngang 667, vượt mục tiêu đề xuất. Có một rAF đóng túi đầu 319,6 ms với kính trên Cloud. Chưa xác nhận nguyên nhân hay chi phí trên GPU thật. Cần duyệt khoảng cách cảnh Three.js, logo và icon. Chưa có kiểm tích hợp, thiết bị hoặc playtest. Các vấn đề sản phẩm, FAIL và queue cũ giữ nguyên.
+[UI-01 PARTIAL](evidence/10.1/soft-glass/verification.md) · Khắc phục lỗi bố cục chữ lớn, nút tạm dừng và độ tương phản số lượng trên mẫu. HUD thường che 9,23–12,14% desktop và 21,05% ngang 667, vượt mục tiêu đề xuất. Có một rAF đóng túi đầu 319,6 ms với kính trên Cloud. Chưa xác nhận nguyên nhân hay chi phí trên GPU thật. [D132](DECISIONS.md#d132) đã đổi hướng nhìn vào cầu và cabin. Cần duyệt lại khung ngang, dọc, logo và icon. Chưa có kiểm tích hợp, thiết bị hoặc playtest. Các vấn đề sản phẩm, FAIL và queue cũ giữ nguyên.
 
 ## 10.1 · D130 · Chưa nghiệm thu
 

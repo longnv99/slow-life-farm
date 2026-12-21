@@ -44,7 +44,8 @@ function reset(cfg){
  const screen=Object.hasOwn(screens,cfg.screen)?cfg.screen:'menu'
  const v=Object.hasOwn(variants[screen]||{},cfg.state)?cfg.state:''
  const demo=screen==='settings'&&v!=='defaults'
- s={screen,stack:[],place:cfg.place||(['hud','action','bag'].includes(screen)?'garden':'lake'),
+ const place=cfg.place||(['menu','pause'].includes(screen)?'landing':['hud','action','bag'].includes(screen)?'garden':'lake')
+ s={screen,stack:[],place,
    sky:cfg.sky||'day',slot:v==='seeds'?2:3,seed:0,picking:v==='seeds',targetX:v==='edge'?.7:.5,wet:['wet','single'].includes(v),fed:['fed','single'].includes(v),
    hidden:false,stocks:[2,3].map(i=>inventory.map(row=>row[i])),source:0,qty:1,selected:0,
    pending:screen==='fish',dialog:'',busy:false,failNext:v==='error',long:v==='long',
@@ -287,9 +288,9 @@ function confirm(){
  const id=s.dialog
  if(id==='error')return s.retry?.()
  commit(()=>{
-   if(id==='home'){s.stack=[];s.screen='menu';s.place='lake';return draw('resume')}
+   if(id==='home'){s.stack=[];s.screen='menu';s.place='landing';return draw('resume')}
    if(id==='release')return enter()
-   if(id==='restore'){s.screen='menu';s.stack=[];s.menu='';draw('resume');return say('Đã phục hồi bản mẫu')}
+   if(id==='restore'){s.screen='menu';s.place='landing';s.stack=[];s.menu='';draw('resume');return say('Đã phục hồi bản mẫu')}
    if(id==='new'){
      if(s.screen==='kit'){draw('new');return say('Đã xác nhận')}
      s.stocks=[2,3].map(i=>inventory.map(x=>x[i]));s.wet=s.fed=false
