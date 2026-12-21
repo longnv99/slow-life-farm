@@ -4,7 +4,7 @@
 
 **Development Acceptance** đang chờ chủ dự án đánh giá chuyển động, cảm giác điều khiển và âm. [D125](../README.md) là hồ sơ lịch sử. Runtime 5e9a0da, cập nhật kiểm thử ở 936cc5e, dựa trên 8a97960 của nhánh PR #14. Chưa mở bước tiếp theo.
 
-**Release Acceptance** chưa đạt. Giữ nguyên [hàng đợi D125](../hardware.json) và hàng đợi riêng của lần tinh chỉnh. Không dùng SwiftShader để công nhận GPU, cảm ứng thật hay độ trễ thiết bị.
+**Release Acceptance** chưa đạt. Giữ nguyên [hàng đợi D125](../hardware.json) và [hàng đợi riêng](hardware.json) của lần tinh chỉnh. Không dùng SwiftShader để công nhận GPU, cảm ứng thật hay độ trễ thiết bị.
 
 ## Đọc clip
 

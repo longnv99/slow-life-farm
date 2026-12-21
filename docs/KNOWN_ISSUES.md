@@ -4,6 +4,11 @@
 
 ## 09.8C · VA-08C PARTIAL
 
+- **D126 · OPEN** · [Duyệt lại](evidence/09.8C/refinement/review.html) sau chỉnh tay, chăn và camera. [Chi phí](evidence/09.8C/refinement/performance.md) đã tách thời gian tải, vẽ và commit. HUD lên sớm hơn nhưng frame dài vẫn làm mất nhịp và có thể khiến tap đến sau khi nút biến mất. Kiểm riêng độ trễ đến bước đầu trên thiết bị.
+- **D126 · OPEN** · [19 FAIL](evidence/09.8C/refinement/tests.md) gồm 14 ID của D125 và 5 ID chuyển từ PASS. Kiểm khôi phục, lưu, thiết lập, pending, P07 và thời gian khởi động trên [máy thật](evidence/09.8C/refinement/hardware.json). Chưa đủ dữ liệu loại trừ hồi quy.
+
+### Vấn đề ghi nhận ở D125
+
 - **VA08C-01 · OPEN** · [Trải nghiệm](evidence/09.8C/review.html) cần chủ dự án xét nhịp đầu, khớp tay và cách nhìn qua cửa. Từ gối và lúc ngồi, bờ và vật tiền cảnh vẫn che một phần nước. Kiểm FOV, âm phòng, tiếng vải, đèn và gió trên máy thật trước phát hành.
 - **VA08C-02 · OPEN** · [D108 và đối chiếu theo ID](evidence/09.8C/tests.md). Giữ hai ca chẩn đoán hết hạn khi chờ HUD sau reload. Kiểm trên thiết bị bfcache thật, Web Locks, phục hồi context, pending, tap liên tiếp, giữ Space và lệnh đầu. Chặn phần liên quan ngay nếu tái hiện thưởng sai hay mất dữ liệu.
 - **VA08C-03 · OPEN** · [Chi phí](evidence/09.8C/performance.md) cần tách tải scene, shader, H17 và commit DOM. Trên SwiftShader, OFF vẫn tốn thêm thời gian tới HUD. Bộ nhớ ở hiên có thêm tài nguyên căn nhà, heap tăng sau 10 lần nghỉ. Kiểm P2 cabin và soak trên GPU thật ở 11. Không thay ngưỡng hoặc xóa FAIL trước.

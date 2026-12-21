@@ -1,5 +1,11 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 20/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
+
+### D126 · Tinh chỉnh 09.8C · PARTIAL
+
+**Development Acceptance** · [PR #14](https://github.com/longnv99/slow-life-farm/pull/14) chờ chủ dự án duyệt [chuyển động, tay, chăn và chuyển giao](docs/evidence/09.8C/refinement/review.html). [Báo cáo](docs/evidence/09.8C/refinement/README.md) cho runtime 5e9a0da, test 936cc5e. OFF chuẩn bị góc đứng, Skip chốt sớm. Không đổi world v6, H06 hoặc P07. [Đo lại](docs/evidence/09.8C/refinement/performance.md) cho thấy HUD warm giảm 36,44 → 27,61 s trên SwiftShader. Bước đầu sau Skip tính từ điều hướng chậm thêm 0,58 s.
+
+**Release Acceptance** · [Kiểm thử](docs/evidence/09.8C/refinement/tests.md) có 506 unit đạt, Chromium 6 PASS, 19 FAIL và 83 DEFERRED_HARDWARE. [Queue mới](docs/evidence/09.8C/refinement/hardware.json) gồm 102 ID. Giữ mọi queue cũ và P2 cabin, thiết bị, âm, soak ở Phase 11. Không tự duyệt, merge, deploy hay sang bước tiếp theo. Phần D124–125 dưới đây ghi lại lần bàn giao trước.
 
 ### D124–125 · Thức giấc và nghỉ 09.8C · PARTIAL
 

@@ -1,0 +1,379 @@
+{
+  "events": [
+    {
+      "key": "1366:document",
+      "t": 81.20000000018626
+    },
+    {
+      "key": "release",
+      "t": 758.1000000005588,
+      "footer": false
+    },
+    {
+      "key": "1366:main",
+      "t": 10711.800000000745
+    },
+    {
+      "key": "1366:skip",
+      "t": 21786.700000000186
+    },
+    {
+      "key": "1366:hud",
+      "t": 37492,
+      "bag": {
+        "x": 1040.9375,
+        "y": 35.3125,
+        "width": 48,
+        "height": 48,
+        "top": 35.3125,
+        "right": 1088.9375,
+        "bottom": 83.3125,
+        "left": 1040.9375
+      },
+      "marks": [
+        [
+          "farm:loaded",
+          751.8000000007451
+        ],
+        [
+          "H17:start",
+          21800.900000000373
+        ],
+        [
+          "H17:complete",
+          37440.800000000745
+        ]
+      ]
+    },
+    {
+      "key": "1366:sample",
+      "t": 51933.700000000186,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1366,
+          "height": 768,
+          "top": 0,
+          "right": 1366,
+          "bottom": 768,
+          "left": 0
+        },
+        {
+          "x": 45.0625,
+          "y": 35.3125,
+          "width": 248.140625,
+          "height": 61.15625,
+          "top": 35.3125,
+          "right": 293.203125,
+          "bottom": 96.46875,
+          "left": 45.0625
+        },
+        {
+          "x": 639.75,
+          "y": 42.9375,
+          "width": 86.5,
+          "height": 37,
+          "top": 42.9375,
+          "right": 726.25,
+          "bottom": 79.9375,
+          "left": 639.75
+        },
+        {
+          "x": 982.9375,
+          "y": 35.3125,
+          "width": 338,
+          "height": 48,
+          "top": 35.3125,
+          "right": 1320.9375,
+          "bottom": 83.3125,
+          "left": 982.9375
+        },
+        {
+          "x": 492.5,
+          "y": 668.28125,
+          "width": 381,
+          "height": 69,
+          "top": 668.28125,
+          "right": 873.5,
+          "bottom": 737.28125,
+          "left": 492.5
+        },
+        {
+          "x": 499.5,
+          "y": 675.28125,
+          "width": 57,
+          "height": 55,
+          "top": 675.28125,
+          "right": 556.5,
+          "bottom": 730.28125,
+          "left": 499.5
+        },
+        {
+          "x": 561.5,
+          "y": 675.28125,
+          "width": 57,
+          "height": 55,
+          "top": 675.28125,
+          "right": 618.5,
+          "bottom": 730.28125,
+          "left": 561.5
+        },
+        {
+          "x": 623.5,
+          "y": 675.28125,
+          "width": 57,
+          "height": 55,
+          "top": 675.28125,
+          "right": 680.5,
+          "bottom": 730.28125,
+          "left": 623.5
+        },
+        {
+          "x": 685.5,
+          "y": 675.28125,
+          "width": 57,
+          "height": 55,
+          "top": 675.28125,
+          "right": 742.5,
+          "bottom": 730.28125,
+          "left": 685.5
+        },
+        {
+          "x": 747.5,
+          "y": 675.28125,
+          "width": 57,
+          "height": 55,
+          "top": 675.28125,
+          "right": 804.5,
+          "bottom": 730.28125,
+          "left": 747.5
+        },
+        {
+          "x": 809.5,
+          "y": 675.28125,
+          "width": 57,
+          "height": 55,
+          "top": 675.28125,
+          "right": 866.5,
+          "bottom": 730.28125,
+          "left": 809.5
+        }
+      ],
+      "context": true,
+      "overflow": false
+    },
+    {
+      "key": "390:click Nhận 3 hạt xà lách miễn phí",
+      "t": 65020.90000000037
+    },
+    {
+      "key": "390:receipt",
+      "t": 65041.5
+    },
+    {
+      "key": "390:document",
+      "t": 128
+    },
+    {
+      "key": "390:main",
+      "t": 7358.9000000003725
+    },
+    {
+      "key": "390:skip",
+      "t": 12823.299999999814
+    },
+    {
+      "key": "390:hud",
+      "t": 21067.799999999814,
+      "bag": {
+        "x": 148,
+        "y": 38.8125,
+        "width": 44,
+        "height": 44,
+        "top": 38.8125,
+        "right": 192,
+        "bottom": 82.8125,
+        "left": 148
+      },
+      "marks": [
+        [
+          "farm:loaded",
+          258.6000000005588
+        ],
+        [
+          "H17:start",
+          12850.900000000373
+        ],
+        [
+          "H17:complete",
+          21045.900000000373
+        ]
+      ]
+    },
+    {
+      "key": "390:click Mở túi đồ",
+      "t": 24519.299999999814
+    },
+    {
+      "key": "390:sample",
+      "t": 26760.60000000056,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        {
+          "x": 18,
+          "y": 8,
+          "width": 77.859375,
+          "height": 22.53125,
+          "top": 8,
+          "right": 95.859375,
+          "bottom": 30.53125,
+          "left": 18
+        },
+        {
+          "x": 156.125,
+          "y": 91.5,
+          "width": 77.75,
+          "height": 33,
+          "top": 91.5,
+          "right": 233.875,
+          "bottom": 124.5,
+          "left": 156.125
+        },
+        {
+          "x": 103,
+          "y": 38.8125,
+          "width": 269,
+          "height": 44,
+          "top": 38.8125,
+          "right": 372,
+          "bottom": 82.8125,
+          "left": 103
+        },
+        {
+          "x": 48,
+          "y": 778,
+          "width": 294,
+          "height": 54,
+          "top": 778,
+          "right": 342,
+          "bottom": 832,
+          "left": 48
+        },
+        {
+          "x": 53,
+          "y": 783,
+          "width": 44,
+          "height": 44,
+          "top": 783,
+          "right": 97,
+          "bottom": 827,
+          "left": 53
+        },
+        {
+          "x": 101,
+          "y": 783,
+          "width": 44,
+          "height": 44,
+          "top": 783,
+          "right": 145,
+          "bottom": 827,
+          "left": 101
+        },
+        {
+          "x": 149,
+          "y": 783,
+          "width": 44,
+          "height": 44,
+          "top": 783,
+          "right": 193,
+          "bottom": 827,
+          "left": 149
+        },
+        {
+          "x": 197,
+          "y": 783,
+          "width": 44,
+          "height": 44,
+          "top": 783,
+          "right": 241,
+          "bottom": 827,
+          "left": 197
+        },
+        {
+          "x": 245,
+          "y": 783,
+          "width": 44,
+          "height": 44,
+          "top": 783,
+          "right": 289,
+          "bottom": 827,
+          "left": 245
+        },
+        {
+          "x": 293,
+          "y": 783,
+          "width": 44,
+          "height": 44,
+          "top": 783,
+          "right": 337,
+          "bottom": 827,
+          "left": 293
+        }
+      ],
+      "context": true,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "full": true,
+  "seed": "Hạt xà lách×3",
+  "grantCount": 0,
+  "saved": {
+    "version": 6,
+    "revision": 2,
+    "storage": {
+      "seed-lettuce": 0,
+      "lettuce": 0,
+      "seed-carrot": 0,
+      "carrot": 0,
+      "seed-tomato": 0,
+      "tomato": 0,
+      "seed-strawberry": 0,
+      "strawberry": 0,
+      "seed-cabbage": 0,
+      "cabbage": 0,
+      "seed-sunflower": 0,
+      "sunflower": 0,
+      "seed-potato": 0,
+      "potato": 0,
+      "seed-pumpkin": 0,
+      "pumpkin": 0,
+      "fertilizer": 0,
+      "egg": 4752,
+      "duckEgg": 0,
+      "goatMilk": 0,
+      "wool": 0,
+      "milk": 0,
+      "tilapia": 0,
+      "carp": 0,
+      "grass": 0,
+      "trout": 0,
+      "salad": 0,
+      "friedEgg": 0,
+      "grilledFish": 0,
+      "vegetableSoup": 0
+    },
+    "money": 0,
+    "seeds": 3
+  }
+}
