@@ -1,26 +1,26 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
 import { WeatherService } from '../core/weather'
 import { WeatherHud, WeatherPanel } from './Weather'
 import type { PlayRequest } from './play'
 import { cycle, pending, slow } from '../animals/herd'
 import { care, species } from '../animals/config'
-import { speeds, crops } from '../farm/config'
+import { crops } from '../farm/config'
 import { Inventory } from './Inventory'
 import { Kitchen, MealHud } from './Kitchen'
-import { PauseTitle, Picture, SaveAlert, Slider, Warning } from './cozy/Cozy'
+import { PauseTitle, Picture, SaveAlert, Warning } from './cozy/Cozy'
 import { Saves } from './Saves'
 import type { Interaction } from '../world/interaction'
-import { activate, Bag, Inspector, Supplies } from './Garden'
+import { activate, Inspector, Supplies } from './Garden'
 import { Cabinet, Journal } from './Homestead'
 import { LineHud, Result } from './Fishing'
 import { tools } from '../world/layout'
 import { Input } from '../input/input'
 import { keyName } from '../input/controls'
 import { ControlSettings } from './Controls'
-import { cameraMotion } from '../config'
+import { Settings } from './Settings'
 import { bindInput } from '../input/browser'
-import { loadSettings, saveSettings } from '../persistence/settings'
+import { appliedMotion, loadSettings, saveSettings } from '../persistence/settings'
 
 const Lake = lazy(() => import('../render/Lake'))
 
@@ -76,7 +76,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const keys = controls.bindings
   const toggled = controls.toggleUse
   const [paused, setPaused] = useState(false)
-  const [journal, setJournal] = useState(false)
+  const [group, setGroup] = useState(0)
+  const [system, setSystem] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setSystem(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+  const reduce = appliedMotion(settings, system)
+  const [quality, setQuality] = useState('')
   const [hidden, setHidden] = useState(false)
   const [hud, setHud] = useState<ReturnType<Interaction['hud']>>({
     slot: 0,
@@ -99,7 +108,21 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
-  const [panel, setPanel] = useState<'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | null>(null)
+  type Panel = 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'keys' | 'journal' | 'return'
+  const [panel, setPanel] = useState<Panel | null>(null)
+  const journal = panel === 'journal'
+  const parents = useRef<(Panel | null)[]>([])
+  const focus = useRef<string>('')
+  function visit(next: Panel) {
+    parents.current.push(panel)
+    setPanel(next)
+  }
+  function back() {
+    if (journal) session.newEntry = false
+    if (!parents.current.length) return resume()
+    focus.current = '[data-return="' + panel + '"]'
+    setPanel(parents.current.pop() ?? null)
+  }
   const { session, wake } = play
   useLayoutEffect(() => {
     play.refresh = refresh
@@ -116,7 +139,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     sound.unlock()
     if (journal) session.newEntry = false
     setPanel(null)
-    setJournal(false)
+    parents.current = []
     setRemove('')
     setPaused(false)
   }
@@ -152,7 +175,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   function configure(change: Partial<typeof settings>) {
     if (session.status !== 'ready' && !change.audio) return
     const next = { ...settings, ...change }
-    next.available = session.status === 'ready' && saveSettings(next.sensitivity, next.assist, next.steady, settings.revision, next)
+    next.available = session.status === 'ready' && saveSettings(next.sensitivity, next.assist, appliedMotion(next,system).global, settings.revision, next)
     setSaveFailed(!next.available)
     if (!next.available) {
       // Silence must remain available even when local storage is blocked.
@@ -174,9 +197,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const area = useRef<HTMLDivElement>(null)
   const knob = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+  const navigateBack = useEffectEvent(back)
 
-  const settingsStart = useRef<HTMLHeadingElement>(null)
-  const backToSave = useRef(false)
+
   useEffect(() => {
     const container = area.current
     const contextLost = (event: Event) => {
@@ -266,6 +289,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     }
     const toggle = (event: KeyboardEvent) => {
       if (!ready || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
+      if (dialog.current?.open) {
+        if (dialog.current.querySelector('[aria-busy=true]') || session.exchanging) return
+        if ((event.code === 'Escape' && !document.fullscreenElement) ||
+          (panel === 'storage' && input.action(event.code) === 'inventory' && !(event.target instanceof HTMLInputElement))) {
+          event.preventDefault()
+          navigateBack()
+        }
+        return
+      }
       if (!playing && session.status !== 'locked' && session.status !== 'error') {
         if (opening && !stopped && event.code === 'Space') {
           event.preventDefault()
@@ -279,13 +311,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         (session.status === 'locked' || session.status === 'error'))) return
       if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
       const action = input.action(event.code)
-      if (dialog.current?.open && event.code !== 'Escape' &&
-        (action !== 'inventory' || event.target instanceof HTMLInputElement ||
-          (event.target instanceof Element && event.target.closest('.controls')))) return
       if (session.creative && action === 'inventory') return
       if (action === 'journal') {
         event.preventDefault()
-        setJournal(true)
+        setPanel('journal')
         setPaused(true)
       }
       if (action === 'hud') {
@@ -299,7 +328,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         setPanel(action === 'inventory' && !dialog.current?.open ? 'storage' : null)
         setRemove('')
         if (dialog.current?.classList.contains('journal-open')) session.newEntry = false
-        setJournal(false)
+        parents.current = []
         if (dialog.current?.open) sound.unlock()
         setPaused((value) => !value)
       }
@@ -325,7 +354,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound, ready, playing, opening, stopped, wake, paused])
+  }, [supported, lost, session, input, sound, ready, playing, opening, stopped, wake, paused, panel])
 
   useLayoutEffect(() => {
     if (!ready || !area.current || lost) return
@@ -340,8 +369,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     const node = dialog.current
     if (!node?.open || !paused || panel === 'weather' || panel === 'kitchen' || panel === 'decor') return
     node.scrollTop = 0
-    const target = backToSave.current ? '.save-entry' : 'button:enabled'
-    backToSave.current = false
+    const target = focus.current || (node.querySelector('.resume') ? '.resume' : 'button:enabled')
+    focus.current = ''
     node.querySelector<HTMLButtonElement>(target)?.focus()
   }, [panel, paused, journal])
 
@@ -353,22 +382,6 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       setScreenError(true)
     }
   }
-
-  const speedControls = (
-    <div className="speeds">
-      {speeds.map((n) => (
-        <button key={n} aria-pressed={farm.speed === n} onClick={() => session.changeSpeed(n)}>
-          {n}×
-        </button>
-      ))}
-      <button
-        aria-pressed={!settings.audio.muted}
-        onClick={() => configure({ audio: { ...settings.audio, muted: !settings.audio.muted } })}
-      >
-        Âm {settings.audio.muted ? 'tắt' : 'bật'}
-      </button>
-    </div>
-  )
 
   const fallback = (
       <div className="fallback">
@@ -426,7 +439,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             )
           }
           paused={stopped}
-          steady={settings.steady}
+          steady={reduce.global}
+          reductions={reduce}
+          onQuality={setQuality}
           fov={settings.fov}
           dynamicFov={settings.dynamicFov}
           reset={reset}
@@ -444,7 +459,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   if (!ready) return <main>{scene}{lost && fallback}</main>
 
   return (
-    <main className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
+    <main data-reduced={reduce.global} data-modal={paused || !!farm.pendingCatch} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {opening && !stopped && settings.wake && (
         <button className="wake-skip" onClick={() => {
@@ -565,7 +580,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           className={session.newEntry ? 'new-entry' : ''}
           title={'Nhật ký ven hồ (' + keyName(keys.journal) + ')'}
           onClick={() => {
-            setJournal(true)
+            setPanel('journal')
             setPaused(true)
           }}
         >
@@ -701,18 +716,22 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </>}
       <dialog
         ref={dialog}
-        className={journal ? 'book notebook journal-open' : panel === 'decor' ? 'book notebook' : panel === 'kitchen' ? 'market' :
+        className={panel === 'settings' || panel === 'keys' ? 'cozy sheet '+panel :
+          panel === 'return' || (opening && session.status === 'ready') ? 'cozy question' :
+          journal ? 'book notebook journal-open' : panel === 'decor' ? 'book notebook' : panel === 'kitchen' ? 'market' :
           panel === 'weather' || session.creative ? '' : panel === 'save' ? 'cozy' :
           panel ? 'cozy market' : removing ? 'cozy confirm' : 'cozy pause'}
         aria-labelledby="pause-heading"
         onCancel={event => {
           event.preventDefault()
-          if (!session.exchanging && !dialog.current?.querySelector('[aria-busy=true]')) resume()
+          if (!session.exchanging && !dialog.current?.querySelector('[aria-busy=true]')) back()
         }}
       >
         {!paused ? null : opening && session.status === 'ready' ? <>
+          <b className="pause-symbol">Ⅱ</b>
           <h2 id="pause-heading">Tạm dừng</h2>
-          <button onClick={resume}>Tiếp tục</button>
+          <p>Tiếp tục từ cảnh đang xem.</p>
+          <button className="primary resume" onClick={resume}>Tiếp tục</button>
         </> : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
             input.interrupted = false
@@ -726,31 +745,30 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             resume()
           }} />
         ) : panel === 'weather' ? (
-          <WeatherPanel service={weather} back={() => {
-            setPanel(null)
-            requestAnimationFrame(() => dialog.current?.querySelector<HTMLButtonElement>('.weather-entry')?.focus())
-          }} play={resume} />
+          <WeatherPanel service={weather} back={back} play={resume} />
+        ) : panel === 'settings' ? (
+          <Settings session={session} configure={configure} settings={settings} group={group} select={setGroup}
+            keys={()=>visit('keys')} back={back} weather={()=>visit('weather')} limited={reduce.global}
+            source={weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'}
+            error={saveFailed || screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality} inMenu={false}/>
+        ) : panel === 'keys' ? (
+          <ControlSettings controls={controls} back={back} change={(controls, sensitivity = settings.sensitivity) =>
+            configure({ controls, sensitivity })}/>
+        ) : panel === 'return' ? (
+          <ReturnHome session={session} back={back} />
         ) : panel === 'save' ? (
-          <Saves session={session} back={() => { backToSave.current = true; setPanel(null) }} />
-        ) : panel ? (
-          <Inventory
-            mode={panel}
-            close={resume}
-            session={session}
-            equip={(supply) => {
-              input.send({ supply })
-              resume()
-            }}
-          >
-            {panel === 'storage' ? speedControls : null}
-          </Inventory>
-        ) : journal ? (
+          <Saves session={session} back={back} />
+        ) : panel === 'journal' ? (
           <>
             <Journal farm={session.journalFarm} />
-            <button onClick={resume}>
-              Tiếp tục
-            </button>
+            <button onClick={back}>Quay lại</button>
+            <button onClick={resume}>Tiếp tục</button>
           </>
+        ) : panel ? (
+          <Inventory mode={panel} close={back} session={session} equip={supply => {
+            input.send({ supply })
+            resume()
+          }}/>
         ) : session.creative ? (
           <>
             <h2 id="pause-heading">Creative · Bản nháp</h2>
@@ -779,115 +797,38 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             </button>
           </>
         ) : (
-          <div className="pause-scroll">
+          <>
             <PauseTitle />
-            <button className="menu-row primary" onClick={resume}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9Z" /></svg>
+            <div className="pause-grid">
+              {([['storage','bag','Túi đồ'],['journal','book','Nhật ký'],['settings','gear','Cài đặt'],
+                ['save','chest','Lưu & khôi phục'],['weather','sun','Thời tiết & giờ'],['return','home','Về menu chính']] as const)
+                .map(([id, icon, title])=><button key={id} data-return={id} onClick={()=>visit(id)}>
+                  <Picture name={icon}/>{title}</button>)}
+            </div>
+            <button className="primary resume" onClick={resume}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9Z"/></svg>
               Tiếp tục
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
             </button>
-            <button className="menu-row" onClick={() => setPanel('storage')}>
-              <Picture name="bag" /> Túi &amp; kho nhà
-            </button>
-            <button className="menu-row" onClick={() => setJournal(true)}>
-              <Picture name="book" /> Nhật ký
-            </button>
-            <button className="menu-row" onClick={() => settingsStart.current?.focus()}>
-              <Picture name="gear" /> Cài đặt
-            </button>
-            <button className="menu-row save-entry" onClick={() => setPanel('save')}>
-              <Picture name="chest" /> Lưu &amp; khôi phục
-            </button>
-            <button className="menu-row weather-entry" onClick={() => {
-              setPanel('weather')
-              requestAnimationFrame(() => dialog.current?.querySelector<HTMLButtonElement>('.weather button')?.focus())
-            }}>
-              <Picture name="sun" />
-              <span>Thời tiết &amp; giờ <small>{weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'} ›</small></span>
-            </button>
-            <h3 ref={settingsStart} tabIndex={-1}>Cài đặt</h3>
-            <p>
-              Thời gian canh tác · {Math.floor(farm.farmClock / 60)} phút {farm.farmClock % 60} giây
-            </p>
-            {speedControls}
-            <details className="mixer">
-              <summary>Âm lượng{settings.audio.muted ? ' · Đang tắt tiếng' : ''}</summary>
-              {([['master','Tổng'],['ambient','Môi trường'],['sfx','Hiệu ứng']] as const).map(([key, title]) =>
-                <label key={key} className="camera-control">
-                  {title} <span aria-hidden="true">{settings.audio[key]}%</span>
-                  <Slider min="0" max="100" value={settings.audio[key]}
-                    aria-valuetext={settings.audio[key]+'%'}
-                    onChange={event => configure({ audio: { ...settings.audio, [key]: event.target.valueAsNumber } })} />
-                </label>)}
-            </details>
-            <div className="speeds options">
-              <button aria-pressed={settings.assist} onClick={() => configure({ assist: !settings.assist })}>
-                Hỗ trợ câu {settings.assist ? 'bật' : 'tắt'}
-              </button>
-              <button aria-pressed={settings.wake} onClick={() => configure({ wake: !settings.wake })}>
-                Thức giấc {settings.wake ? 'bật' : 'tắt'}
-              </button>
-              <button aria-pressed={settings.steady} onClick={() => configure({ steady: !settings.steady })}>
-                Giảm rung {settings.steady ? 'bật' : 'tắt'}
-              </button>
-            </div>
-            <p>Hỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.</p>
-            <p className="keyboard">
-              {[keys.forward, keys.left, keys.back, keys.right].map(keyName).join(' ')} di chuyển · {keyName(keys.run)} chạy · {keyName(keys.jump)} nhảy
-              <br />
-              Kéo chuột để nhìn · {keyName(keys.act)} hoặc nhấp để xem
-              <br />
-              Chuột phải hoặc {keyName(keys.cancel)} để hủy · {keyName(keys.slot3)} đổi hạt hoặc phân
-              <br />{keyName(keys.slot6)} chọn cần · Giữ chuột trái hoặc {keyName(keys.act)} để ném và kéo · {keyName(keys.journal)} mở nhật ký · {keyName(keys.inventory)} mở túi
-            </p>
-            <p className="touch">Dùng cần để đi, vuốt để nhìn. {controls.toggleRun ? 'Chạm' : 'Giữ'} nút Chạy để tăng tốc.</p>
-            <label className="camera-control">
-              Độ nhạy camera chuột <span aria-hidden="true">{settings.sensitivity.toFixed(1)}×</span>
-              <Slider
-                aria-valuetext={settings.sensitivity.toFixed(1) + '×'}
-                min="0.5"
-                max="2"
-                step="0.1"
-                value={settings.sensitivity}
-                onChange={(event) => {
-                  const sensitivity = event.target.valueAsNumber
-                  configure({ sensitivity })
-                }}
-              />
-            </label>
-            <ControlSettings controls={controls} change={(controls, sensitivity = settings.sensitivity) =>
-              configure({ controls, sensitivity })} />
-            <label className="camera-control">
-              Góc nhìn dọc <span aria-hidden="true">{settings.fov}°</span>
-              <Slider
-                aria-valuetext={settings.fov + '°'}
-                min={cameraMotion.minFov}
-                max={cameraMotion.maxFov}
-                value={settings.fov}
-                onChange={(event) => configure({ fov: event.target.valueAsNumber })}
-              />
-            </label>
-            <div className="speeds options">
-              <button
-                disabled={settings.steady || settings.fov === cameraMotion.maxFov}
-                aria-pressed={settings.dynamicFov}
-                onClick={() => configure({ dynamicFov: !settings.dynamicFov })}
-              >
-                Mở rộng góc khi chạy · {settings.steady || settings.fov === cameraMotion.maxFov
-                  ? 'tạm ngưng' : settings.dynamicFov ? 'bật' : 'tắt'}
-              </button>
-            </div>
-            <p>Khi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.</p>
-            {saveFailed ? <p className="settings-error" role="alert">Không lưu được. Âm thanh chỉ áp dụng trong phiên này. Các cài đặt khác giữ nguyên.</p>
-              : !settings.available && <p role="status">Cài đặt mặc định chỉ áp dụng cho phiên này.</p>}
-            <Bag farm={session.inspection} />
-            <p>Để trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.</p>
-            <button onClick={() => dialog.current?.querySelector<HTMLButtonElement>('.primary')?.focus()}>
-              Về đầu bảng
-            </button>
-          </div>
+          </>
         )}
       </dialog>
     </main>
   )
+}
+
+function ReturnHome({session,back}:{session:PlayRequest['session'];back:()=>void}) {
+  const [busy,setBusy] = useState(false)
+  const [error,setError] = useState(false)
+  async function leave() {
+    if (busy || session.exchanging || session.farm.pendingCatch) return
+    setBusy(true)
+    if (await session.manualSave()) location.reload()
+    else { setBusy(false); setError(true) }
+  }
+  return <div aria-busy={busy}>
+    <Picture name="home"/><h2 id="pause-heading">Về menu chính?</h2>
+    <p>{error?'Không thể lưu. Hãy ở lại để kiểm tra bản lưu.':'Lưu xong nông trại trước khi về menu.'}</p>
+    <div className="pair"><button disabled={busy} onClick={back}>Ở lại</button>
+      <button className="primary" disabled={busy || error} onClick={leave}>{busy?'Đang lưu…':'Lưu và về menu'}</button></div>
+  </div>
 }

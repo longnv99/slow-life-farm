@@ -68,7 +68,7 @@ export function ambient(air: Surroundings, level: Graphics['level']) {
   function update(p: Point,steady: boolean, heat = 0) {
     mesh.visible = false
     mesh.count = 0
-    if (steady) return
+    if (steady && !heat) return
     const { day, cloud, mist, windX, windZ } = air.sky.value
     const dry = 1-air.rain
     const sun = day*(1-cloud)*(1-mist)*dry
@@ -91,6 +91,11 @@ export function ambient(air: Surroundings, level: Graphics['level']) {
         mesh.setMatrixAt(mesh.count,matrix)
         mesh.instanceColor!.setXYZ(mesh.count++,grey,grey*.97,grey*.91)
       }
+    }
+    if (steady) {
+      mesh.visible = !!mesh.count
+      mesh.instanceMatrix.needsUpdate = mesh.instanceColor!.needsUpdate = true
+      return
     }
     const cx = Math.floor(p.x/4), cz = Math.floor(p.z/4)
     if (cx!==cellX || cz!==cellZ) {

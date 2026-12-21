@@ -40,22 +40,22 @@
 
 /* One compositor surface, confined to the modal. The inner sheet scrolls. */
 dialog.cozy {
-  --ink:#162f1c; --cream:#fff4db; --forest:#283f26; --sage:#a3b18a; --gold:#ffcf77;
+  --ink:#19351f; --cream:#fff8de; --forest:#283f26; --sage:#a3b18a; --gold:#ffcf77;
   --edge:#fffae7e0; --line:linear-gradient(90deg,transparent,var(--edge) 8% 92%,transparent);
   --rim:inset 2px 2px 3px #fffbeeab,inset -1px -3px 5px #875e2c4d;
-  --lift:0 4px 5px #37230845,0 8px 14px #3a230d32;
-  --paper:linear-gradient(150deg,#fff6e263,#fff2cf34),#ffedce91;
+  --lift:0 3px 5px #543c1e21,0 6px 13px #543c1e19;
+  --paper:linear-gradient(#fff8e7d9,#e9d9bcd9);
   --speed:145ms;
   --left:max(10px,env(safe-area-inset-left)); --right:max(10px,env(safe-area-inset-right));
   --top:max(10px,env(safe-area-inset-top)); --bottom:max(10px,env(safe-area-inset-bottom));
   --available:calc(100dvh - var(--top) - var(--bottom));
-  --round:clamp(24px,4vw,58px);
+  --round:30px;
   --gap:clamp(10px,1.6vw,32px);
   position:fixed; inset:var(--top) var(--right) var(--bottom) var(--left);
   margin:auto; transform:none; width:min(92vw,510px); max-width:calc(100vw - var(--left) - var(--right));
   max-height:var(--available); padding:var(--gap); overscroll-behavior:contain;
-  background:linear-gradient(135deg,#fff6db54,transparent 40%,#ffe8b72e),rgba(239,226,201,.73);
-  backdrop-filter:blur(17px) saturate(.92); border:1px solid var(--edge); border-top:2px solid #fffef6;
+  background:linear-gradient(135deg,#fff6db54,transparent 40%,#ffe8b72e),rgba(255,243,218,.84);
+  backdrop-filter:blur(16px) saturate(.92); border:1px solid var(--edge); border-top:2px solid #fffef6;
   border-radius:var(--round); box-shadow:0 6px 0 -1px #e6d2b49c,0 18px 35px #180f0057,inset 0 2px 3px white,inset 0 -2px 5px #ffedc3a6,inset 0 0 26px #fff9df61;
   font:500 clamp(16px,1.2vw,21px)/1.4 'Be Vietnam Pro',sans-serif;
   color:var(--ink); overflow-wrap:anywhere;
@@ -76,14 +76,14 @@ dialog.cozy :is(button,summary,input) {
 }
 dialog.cozy button, .cozy input:not([type=range]) {
   position:relative; padding:8px 12px; gap:8px; border:1px solid var(--edge); border-top:2px solid #fffef6;
-  border-radius:clamp(13px,1.6vw,28px); background:var(--paper); color:var(--ink);
+  border-radius:16px; background:var(--paper); color:var(--ink);
   box-shadow:var(--rim),0 2px 0 #a8794199,var(--lift); backdrop-filter:none;
   transition:box-shadow var(--speed),transform var(--speed),background-color var(--speed);
 }
 dialog.cozy :is(.primary,.danger,button[aria-pressed=true],.save-error button),
-.cozy.save-error button, .cozy.confirm button:first-of-type, .cozy .danger + button {
-  background:radial-gradient(ellipse at 10% 0,#96a35c59,transparent 45%),linear-gradient(177deg,#4e663c,#354e2d 60%,#223822);
-  border-color:#fbe6ad #9b7540 #ba8341 #e0b16f; color:var(--cream); text-shadow:0 2px 3px #142111;
+.cozy.save-error button, .cozy .danger + button {
+  background:radial-gradient(ellipse at 10% 0,#96a35c59,transparent 45%),linear-gradient(177deg,#758750,#485f35 55%,#263f25);
+  border-color:#ffcf77; color:var(--cream); text-shadow:0 2px 3px #142111;
   box-shadow:inset 2px 3px 5px #fff3bd83,inset 0 -2px 2px #182710,0 2px 0 #9c6d32,0 6px 8px #3f280c68;
 }
 dialog.cozy button.danger { background:#7a351c }
@@ -114,56 +114,135 @@ main :is(footer,.supplies,nav) button:focus-visible {
   border:1px solid #fff4db; background:#162f1c; pointer-events:none;
 }
 
-dialog.cozy:is(.pause,.market) { padding:0; overflow:visible }
-.cozy :is(.pause-scroll,.inventory) {
-  overflow:auto; max-height:calc(var(--available) - 4px); border-radius:inherit; scrollbar-width:thin;
-  padding:var(--gap); scrollbar-color:#4b6043aa transparent; overscroll-behavior:contain;
+main[data-reduced=false] dialog.cozy { --speed:145ms }
+main[data-reduced=true] dialog.cozy { --speed:0ms }
+main[data-modal=true] > :not(dialog,.scene), main[data-modal=true] .stick {visibility:hidden;pointer-events:none}
+dialog.cozy {font-size:17px; --line:linear-gradient(90deg,transparent,#976e3945 6% 94%,transparent)}
+dialog.cozy .picture {width:42px;flex:none}
+dialog.cozy :is(button,select) {color:inherit}
+dialog.cozy :is(.primary,button[aria-pressed=true],button.danger) {color:var(--cream)}
+dialog.cozy :is(.primary,button[aria-pressed=true]) {border:2px solid var(--gold)}
+dialog.cozy.sheet,dialog.cozy.market,dialog.cozy.pause {padding:0;overflow:hidden}
+dialog.cozy.sheet[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+.cozy :is(.panel-title,.stock-title) {display:flex;align-items:center;gap:12px;min-height:82px;padding:6px 24px;
+  background:var(--line) bottom/100% 1px no-repeat}
+dialog.cozy :is(.panel-title,.stock-title) h2 {font-size:33px;display:flex;align-items:center;gap:13px;margin-right:auto;text-align:left}
+dialog.cozy :is(.panel-title,.stock-title) h2 img {width:54px}
+dialog.cozy button.back {width:143px;min-height:46px;border-radius:30px;font-size:18px;flex:none}
+.back svg {width:20px;stroke-width:3}
+dialog.cozy.pause[open] {display:grid;width:496px;height:min(538px,var(--available));margin-left:max(0px,min(104px,8vw) - var(--left));
+  margin-top:max(0px,min(115px,50dvh - 269px) - var(--top));padding:22px 24px 26px;grid-template-rows:40px 60px minmax(0,1fr) auto}
+.cozy .lake-mark {background:url(./crest.svg) center/96px auto no-repeat;position:relative}
+.lake-mark::before,.lake-mark::after {content:'';position:absolute;top:50%;width:14%;height:3px;left:21%;background:#ffd789;box-shadow:0 1px 3px #9a763c75}
+.lake-mark::after {left:auto;right:21%}
+.cozy.pause h2 {font-size:32px;align-self:center}
+.pause-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-rows:minmax(min-content,1fr);overflow:auto;padding:5px;margin:-5px}
+dialog.cozy .pause-grid button {font-size:18px;flex-direction:column;gap:1px;padding:5px;min-height:64px}
+dialog.cozy .pause-grid img {width:48px}
+dialog.cozy.pause .resume {min-height:57px;font-size:21px;margin-top:30px}
+.resume svg {width:21px}
+dialog.cozy.question,dialog.cozy.confirm {width:548px;min-height:min(251px,var(--available));padding:24px}
+dialog.cozy:is(.question,.confirm) :is(img,.warning) {width:62px;margin:0 auto 8px}
+dialog.cozy:is(.question,.confirm) h2 {font-size:25px}
+.cozy .pair {display:flex;gap:14px}
+.pause-symbol {font-size:42px}
+dialog.cozy.settings {width:964px;height:548px}
+.settings-pane {display:grid;min-height:0;grid-template-columns:298px minmax(0,1fr)}
+.settings-nav {padding:23px 21px 26px;border-right:1px solid #976e3936;overflow:auto;display:grid;gap:8px;grid-auto-rows:minmax(min-content,1fr)}
+dialog.cozy .settings-nav button {justify-content:start;font-size:20px;gap:14px;padding:6px 13px;min-height:76px}
+dialog.cozy .settings-nav button[aria-pressed=false] {background:var(--line) bottom/100% 1px no-repeat;box-shadow:none;border:0}
+dialog.cozy .settings-nav img {width:58px}
+.settings-body {text-align:left;overflow:auto;padding:23px 34px 24px 26px;min-height:0}
+.settings-body h3 {font-size:25px;margin:0 0 8px;min-height:53px}
+.settings-body p,.cozy .restore span {font-size:15px;color:#465838}
+.setting-row {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:72px;font-size:18px;
+  background:var(--line) bottom/100% 1px no-repeat}
+.setting-row small {display:block;font-weight:500;color:#465838}
+.group-4 .setting-row {min-height:59px}
+.group-0 .setting-row {min-height:70px}
+.group-3 .setting-row {min-height:50px}
+.group-3 h3 {min-height:44px}
+dialog.cozy .group-3 > button {margin-top:13px;padding:0;min-height:46px}
+dialog.cozy .group-3 > button img {width:32px}
+dialog.cozy .setting-row button,.cozy select {flex:none;width:130px;min-height:44px;font-size:16px;border-radius:24px}
+.cozy select {font:inherit;font-size:16px;padding:0 10px;border:1px solid #fffbe9;background:var(--paper);color:inherit;box-shadow:var(--rim),var(--lift)}
+.cozy select:focus-visible {outline:3px solid #102b19;outline-offset:2px}
+dialog.cozy button.rocker {background:none;border:none;box-shadow:none;width:56px;outline-offset:0}
+dialog.cozy button.rocker::before {content:'';position:absolute;inset:8px 0;background:#baa88b;box-shadow:inset 0 3px 6px #56371064;border-radius:25px}
+dialog.cozy button.rocker[aria-pressed=true]::before {background:linear-gradient(#94a34d,#405931)}
+dialog.cozy button.rocker::after {content:'';position:absolute;top:9px;right:auto;left:2px;width:26px;height:26px;background:linear-gradient(#fffdee,#ebdfc7);border-radius:50%;box-shadow:0 2px 5px #37210f88;transform:none;transition:left var(--speed)}
+dialog.cozy button.rocker[aria-pressed=true]::after {left:28px}
+.meter {display:flex;align-items:center;gap:12px;flex:none}
+.cozy .meter input {width:146px}
+.cozy .category {display:none}
+dialog.cozy.keys {width:884px;height:548px;grid-template-rows:minmax(0,1fr)}
+.cozy .controls {display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;margin:0}
+.cozy .bindings {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,minmax(min-content,1fr));grid-auto-flow:column;gap:8px 16px;padding:15px 28px 36px;overflow:auto}
+dialog.cozy .bindings button {padding:0 5px;font-size:16px;background:none;box-shadow:none;border:none;color:var(--ink);text-shadow:none;text-align:left}
+.cozy .bindings kbd {display:grid;place-content:center;background:var(--paper);box-shadow:var(--rim),var(--lift);font:inherit;border-radius:12px;min-height:44px;width:83px}
+.cozy .restore {display:flex;justify-content:space-between;align-items:center;padding:12px 26px 26px;gap:10px}
+dialog.cozy .restore button {width:300px}
+@media(max-width:850px),(max-height:570px) {
+  dialog.cozy {--round:22px;font-size:15px}
+  .cozy :is(.panel-title,.stock-title) {min-height:66px;gap:6px;padding:4px 16px}
+  dialog.cozy :is(.panel-title,.stock-title) h2 {font-size:22px;gap:8px}
+  dialog.cozy :is(.panel-title,.stock-title) h2 img {width:38px}
+  dialog.cozy button.back {width:125px;min-height:44px;font-size:15px}
+  dialog.cozy.settings {width:calc(100vw - 28px);height:calc(100dvh - 26px)}
+  .settings-pane {grid-template-columns:200px minmax(0,1fr)}
+  .settings-nav {padding:11px 13px 15px;gap:2px}
+  dialog.cozy .settings-nav button {font-size:15px;padding:2px;gap:7px;min-height:49px}
+  dialog.cozy .settings-nav img {width:34px}
+  .settings-body {padding:13px 28px 14px 16px}
+  .settings-body h3 {font-size:18px;margin:0;min-height:34px}
+  .settings-body .setting-row {font-size:15px;min-height:44px}
+  .setting-row select,dialog.cozy .setting-row button:not(.rocker) {width:98px;font-size:14px}
+  .cozy .meter input {width:98px}
+  .cozy .bindings {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 14px}
+  .cozy .restore {padding:8px 14px}
 }
-.cozy .weather-entry::after,.cozy .totals::after {
-  content:''; display:block; flex:none; width:min(18%,8dvh); aspect-ratio:1; margin-left:auto;
-  background:url(./flowers.webp) center/contain no-repeat; filter:drop-shadow(4px 6px 5px #42260080);
-}
-.cozy .totals { display:flex; align-items:center; flex-wrap:wrap }
-.cozy .totals::after { width:min(12%,7dvh) }
-dialog.cozy.pause { margin-left:max(0px,calc(8.3vw - var(--left))); width:clamp(355px,33vw,640px) }
-.cozy .pause-scroll { padding:clamp(10px,1.4vw,26px); max-height:min(84dvh,var(--available) - 4px) }
-.cozy.pause h2 { font-size:clamp(30px,3.7vw,68px); margin-bottom:1.7dvh }
-.cozy .lake-mark {
-  display:flex; justify-content:space-between; align-items:center; margin:auto; width:84%;
-  background:url(./crest.svg) center/contain no-repeat; height:7dvh;
-}
-.cozy .lake-mark::before,.cozy .lake-mark::after { content:''; width:22%; height:2px; background:#ffd789; box-shadow:0 2px 3px #7a4b15 }
-dialog.cozy .menu-row {
-  padding:4px 6%; gap:7%; text-align:left; justify-content:start; min-height:max(44px,10.4dvh);
-  font-size:clamp(18px,1.93vw,38px); border:0;
-}
-dialog.cozy .menu-row:not(.primary) { background:transparent; box-shadow:none }
-.cozy .menu-row:not(.primary) + .menu-row::before { content:''; position:absolute; inset:0 1% auto; height:1px; background:var(--line) }
-.cozy .menu-row .picture,.cozy .menu-row svg { flex:none; width:min(16%,8dvh); height:auto }
-.cozy .menu-row svg { height:5dvh; stroke-width:2 }
-.cozy .menu-row svg:last-child { width:1em; margin-left:auto }
-.cozy .weather-entry span { color:inherit; min-width:0 }
-.cozy .weather-entry small { display:block; position:static; font-size:max(14px,.65em); font-weight:500 }
-.cozy.pause h3 { margin:4dvh 0 12px; scroll-margin-top:24px }
-.cozy .speeds { flex-wrap:wrap; gap:10px }
-.cozy .speeds button { flex:1 1 64px; white-space:normal }
-.cozy .bag { grid-template-columns:1fr; gap:8px; font-size:1em }
-.cozy .bag div { flex-wrap:wrap }
-.cozy .controls button { width:100% }
-.cozy .controls :is(.bindings,.switches) { grid-template-columns:repeat(auto-fit,minmax(min(154px,100%),1fr)); gap:10px }
-.cozy .bindings button { flex-wrap:wrap }
-.cozy .bindings kbd { height:auto; min-height:24px; font:inherit; border-color:currentColor }
-.cozy .settings-error { position:static }
-.cozy .camera-control span { float:none }
-@media(max-width:600px) {
-  dialog.cozy.pause { margin:auto; width:89vw }
-  .cozy .pause-scroll { max-height:min(68dvh,var(--available) - 4px); padding:14px }
-  dialog.cozy .menu-row { min-height:max(44px,8.5dvh); font-size:20px }
-  .cozy .lake-mark { height:5dvh }
+@media(max-width:620px){
+  dialog.cozy.pause[open] {width:352px;height:500px;margin:auto;padding:14px 17px 22px;grid-template-rows:40px 60px minmax(0,1fr) auto}
+  .pause-grid {gap:11px 10px}
+  dialog.cozy .pause-grid button {font-size:15px;padding:3px}
+  dialog.cozy .pause-grid img {width:42px}
+  dialog.cozy.pause .resume {min-height:55px;margin-top:29px;font-size:18px}
+  dialog.cozy.settings {width:364px;height:624px}
+  .settings-pane {display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
+  .settings-nav {display:none}
+  .cozy .category {display:flex;align-items:center;position:relative;margin:19px 18px 0}
+  .cozy .category img {position:absolute;left:12px;z-index:1;width:34px}
+  .category select {width:100%;height:55px;background:linear-gradient(#758750,#263f25);color:#fff8de;padding-left:60px;font-weight:bold}
+  .category option {color:#19351f;background:#fff8e7}
+  .settings-body {padding:26px 18px 12px}
+  .settings-body h3 {min-height:36px}
+  .settings-body .setting-row {min-height:65px}
+  .setting-row select {width:111px}
+  .cozy .bindings {grid-template-columns:100%}
+  .cozy .restore {flex-wrap:wrap}
 }
 @media(max-height:530px) {
-  dialog.cozy.pause { margin-left:0; width:min(365px,85vw) }
-  .cozy .pause-scroll { max-height:calc(var(--available) - 4px) }
-  .cozy.pause h2 { font-size:24px; margin-bottom:4px }
-  dialog.cozy .menu-row { min-height:44px }
+  dialog.cozy.pause[open] {width:420px;height:calc(100dvh - 36px);margin:auto auto auto max(0px,30px - var(--left));padding:10px 17px 20px;grid-template-rows:51px minmax(0,1fr) auto}
+  .cozy.pause h2 {font-size:24px}
+  .lake-mark {display:none}
+  .pause-grid {gap:11px 10px}
+  dialog.cozy .pause-grid button {flex-direction:row;justify-content:start;gap:6px;font-size:15px;padding:2px 8px;min-height:55px}
+  dialog.cozy .pause-grid img {width:39px}
+  dialog.cozy.pause .resume {min-height:49px;margin-top:19px;font-size:18px}
+}
+.setting-row small {position:static;font-size:14px}
+.cozy .category select {color:#fff8de}
+dialog.cozy button.rocker[aria-pressed] {outline:none;border:none}
+dialog.cozy .settings-body h3 {font-size:25px;min-height:44px}
+.cozy .group-3 h3 {min-height:42px}
+.cozy .settings-body {padding-right:33px}
+.cozy .group-3 .meter input,.cozy .group-1 .meter input {width:80px}
+.cozy .bindings button[aria-pressed=true] kbd {background:#36542d;color:var(--cream)}
+@media(max-width:850px),(max-height:570px){
+ dialog.cozy .settings-body h3 {font-size:18px;min-height:34px}
+ .cozy .settings-body {padding-right:27px}
+}
+@media(max-width:620px) {
+ .cozy .settings-body {padding-right:18px}
+ dialog.cozy .settings-body h3 {min-height:36px}
 }

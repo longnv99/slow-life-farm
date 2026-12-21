@@ -4,7 +4,17 @@ import { player } from '../world/layout'
 import { decode } from './save'
 import { defaultControls, validControls, type Controls } from '../input/controls'
 
-type Settings = { wake?: boolean; audio?: Mix; sensitivity: number; assist?: boolean; steady?: boolean; fov?: number; dynamicFov?: boolean; controls?: Controls }
+export type Reduction = 'system' | 'on' | 'off'
+type Motion = { reduction: Reduction; cameraStill: boolean; nature: boolean; hearth: boolean; hands: boolean }
+const defaultsMotion: Motion = { reduction: 'system', cameraStill: false, nature: true, hearth: true, hands: true }
+
+export function appliedMotion(m: Motion, system: boolean) {
+  const global = m.reduction === 'system' ? system : m.reduction === 'on'
+  return { global, camera: global || m.cameraStill, nature: global || !m.nature,
+    hearth: global || !m.hearth, hands: global || !m.hands }
+}
+
+type Settings = Partial<Motion> & { wake?: boolean; audio?: Mix; sensitivity: number; assist?: boolean; steady?: boolean; fov?: number; dynamicFov?: boolean; controls?: Controls }
 
 function valid(data: unknown): data is Settings {
   return (
@@ -21,6 +31,8 @@ function valid(data: unknown): data is Settings {
     (!('dynamicFov' in data) || typeof data.dynamicFov === 'boolean') &&
     (!('wake' in data) || typeof data.wake === 'boolean') &&
     (!('assist' in data) || typeof data.assist === 'boolean') &&
+    (!('reduction' in data) || ['system', 'on', 'off'].includes(String(data.reduction)) && typeof data.reduction === 'string') &&
+    (['cameraStill','nature','hearth','hands'] as const).every(k => !(k in data) || typeof (data as Settings)[k] === 'boolean') &&
     (!('steady' in data) || typeof data.steady === 'boolean')
   )
 }
@@ -32,11 +44,16 @@ function read() {
 
 export function loadSettings() {
   const steady = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  const defaults = { wake: true, audio: defaultMix, sensitivity: 1, assist: false, steady, fov: player.fov, dynamicFov: false, controls: defaultControls }
+  const defaults = { ...defaultsMotion, wake: true, audio: defaultMix, sensitivity: 1, assist: false, steady, fov: player.fov, dynamicFov: false, controls: defaultControls }
   try {
     const saved = read()
     const data = saved?.data
+    // Older releases saved the effective OS preference as steady. Preserve that
+    // choice as a global override until the user explicitly chooses System.
+    const reduction: Reduction = data?.reduction ?? (data?.steady === undefined ? 'system' : data.steady ? 'on' : 'off')
     return {
+      reduction, cameraStill: data?.cameraStill ?? false, nature: data?.nature ?? true,
+      hearth: data?.hearth ?? true, hands: data?.hands ?? true,
       wake: data?.wake ?? true,
       audio: data?.audio ?? defaultMix,
       sensitivity: data?.sensitivity ?? 1,
@@ -54,7 +71,7 @@ export function loadSettings() {
 }
 
 export function saveSettings(sensitivity: number, assist = false, steady = false, expected?: number,
-  camera?: Pick<Settings, 'wake' | 'fov' | 'dynamicFov' | 'controls' | 'audio'>) {
+  camera?: Pick<Settings, keyof Motion | 'wake' | 'fov' | 'dynamicFov' | 'controls' | 'audio'>) {
   try {
     const previous = read()
     if (expected !== undefined && expected !== (previous?.revision ?? 0)) return false
@@ -63,7 +80,13 @@ export function saveSettings(sensitivity: number, assist = false, steady = false
         schemaVersion: storage.schemaVersion,
         revision: (previous?.revision ?? 0) + 1,
         savedAt: Date.now(),
-        data: { sensitivity, assist, steady, wake: camera?.wake ?? previous?.data.wake ?? true,
+        data: { sensitivity, assist, steady,
+          reduction: camera?.reduction ?? previous?.data.reduction ?? (steady ? 'on' : 'off'),
+          cameraStill: camera?.cameraStill ?? previous?.data.cameraStill ?? false,
+          nature: camera?.nature ?? previous?.data.nature ?? true,
+          hearth: camera?.hearth ?? previous?.data.hearth ?? true,
+          hands: camera?.hands ?? previous?.data.hands ?? true,
+          wake: camera?.wake ?? previous?.data.wake ?? true,
           audio: camera?.audio ?? previous?.data.audio ?? defaultMix,
           controls: camera?.controls ?? previous?.data.controls ??
             { ...defaultControls, touchSensitivity: previous?.data.sensitivity ?? sensitivity },

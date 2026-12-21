@@ -47,6 +47,8 @@ import type { FarmAudio } from '../audio/farm'
 
 type Props = CameraOptions & {
   environment: { read(): EnvironmentSnapshot }
+  reductions: ReturnType<typeof import('../persistence/settings').appliedMotion>
+  onQuality: (level: string) => void
   session: FarmSession
   sound: FarmAudio
   input: Input
@@ -117,7 +119,8 @@ function View(props: Props & { profile: Graphics }) {
   const { input, wake, paused, reset, steady, onHud, session, sound } = props
   const gl = useThree((state) => state.gl)
   const requestDraw = useThree(state => state.invalidate)
-  const { profile } = props
+  const { profile, reductions, onQuality } = props
+  useLayoutEffect(() => onQuality({low:'Thấp',medium:'Vừa',high:'Cao'}[profile.level]!), [profile.level, onQuality])
   const low = profile.level === 'low'
   const { light, world, wood, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
   const water = useRef<Mesh>(null)
@@ -284,8 +287,8 @@ function View(props: Props & { profile: Graphics }) {
         air.tick(pose.current,delta,session.farm.unlocks,environment.read())
         session.fixtures.automatic = air.sky.value.lamps
         session.fixtures.room(delta,pose.current)
-        uniforms.time.value += delta
-        foliage.tick(pose.current,delta,air,steady)
+        if (!reductions.nature) uniforms.time.value += delta
+        foliage.tick(pose.current,delta,air,reductions.nature)
         sound.outdoor(air,undefined,false,pose.current,session.fixtures)
         if (wake.contact) sound.rustle()
       }
@@ -316,7 +319,7 @@ function View(props: Props & { profile: Graphics }) {
       const sample = environment.read()
       const contact = air.tick(pose.current, seconds, session.farm.unlocks, sample)
       session.fixtures.automatic = air.sky.value.lamps
-      sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, steady),
+      sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, reductions.nature),
         pose.current, session.fixtures)
       guideAim(pose.current, line)
       session.step(seconds, pulse, sample, pose.current)
@@ -338,23 +341,23 @@ function View(props: Props & { profile: Graphics }) {
         hudTime.current = 0
         reflection.dirty = true
       }
-      uniforms.time.value += seconds
+      if (!reductions.nature) uniforms.time.value += seconds
     })
     skip.current = blocked || opening
     if (dropped && !warned.current) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
-    effects.update(pose.current,steady,session.fixtures.fire ? session.fixtures.warmth : 0)
-    uniforms.ringGain.value = steady ? .42 : 1
+    effects.update(pose.current,reductions.nature,!reductions.hearth && session.fixtures.fire ? session.fixtures.warmth : 0)
+    uniforms.ringGain.value = reductions.nature ? .42 : 1
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     if (!opening) session.fixtures.view(eye, steady)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
-    const mealGrip = stove.update(paused ? undefined : session.serving, camera, steady, sound)
-    const teaGrip = cabin.update(session.fixtures, camera, steady, air.sky.value.day)
+    const mealGrip = stove.update(paused ? undefined : session.serving, camera, reductions.hands, sound, reductions.hearth)
+    const teaGrip = cabin.update(session.fixtures, camera, reductions.hands, air.sky.value.day, reductions.hearth)
     const grip = mealGrip ?? teaGrip
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)
@@ -378,7 +381,7 @@ function View(props: Props & { profile: Graphics }) {
       } else cabin.drape(5)
       if (opening && !wake.stationary) {
         rig.uncover(wake.time)
-      } else rig.update(camera, pose.current, session, interaction.slot, opening || (paused && !showCatch) ? 0 : dt, eye.breath, steady, landing,
+      } else rig.update(camera, pose.current, session, interaction.slot, opening || (paused && !showCatch) ? 0 : dt, eye.breath, reductions.hands, landing,
         interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
         care && flock.anchor(care.intent.id, care.kind === 'pet'), grip, ornament)
       if (showCatch && rig.catchRig.lifting) invalidate()

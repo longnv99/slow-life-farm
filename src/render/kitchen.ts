@@ -153,7 +153,7 @@ export function kitchen() {
   const focus = new Vector3(group.position.x+.64,land.level+table.h+.77,group.position.z)
   let previous: Serving | undefined
   let beat = -1
-  function update(current: Serving | undefined, camera: Camera, steady: boolean, audio: FarmAudio) {
+  function update(current: Serving | undefined, camera: Camera, steady: boolean, audio: FarmAudio, calmFire=steady) {
     scene.visible = !!current
     if (!current) {
       previous = undefined
@@ -185,7 +185,7 @@ export function kitchen() {
     const hot = !cold && !ready
     const heat = ease(t,.13,.23)-ease(t,.8,.94)
     fire.visible = hot && heat > 0
-    fire.scale.y = heat*(steady ? 1 : 1+.09*Math.sin(elapsed*26))
+    fire.scale.y = heat*(calmFire ? 1 : 1+.09*Math.sin(elapsed*26))
     vessel.visible = !ready || mixing
     pan.visible = !mixing
     pot.visible = mixing
@@ -233,7 +233,7 @@ export function kitchen() {
       const cloud = steam[i]!
       cloud.visible = !cold && serving.visible && (ready || t>.23)
       if (!cloud.visible) continue
-      const u = steady ? .5 : (elapsed*.93+i/4)%1
+      const u = calmFire ? .5 : (elapsed*.93+i/4)%1
       cloud.position.set((i-1.5)*.057+.019*Math.sin(u*5),serving.position.y+.045+u*.201,serving.position.z-.035)
       cloud.material.opacity = .27*Math.sin(u*Math.PI)*(ready ? .7 : ease(t,.2,.43))
     }

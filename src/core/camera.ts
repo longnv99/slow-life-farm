@@ -5,7 +5,7 @@ import { land, player } from '../world/layout'
 import type { Pose } from '../world/navigation'
 import { lookPitch, lookYaw } from './preview'
 
-export type CameraOptions = { steady: boolean; fov: number; dynamicFov: boolean }
+export type CameraOptions = { reductions?: { camera: boolean }; steady: boolean; fov: number; dynamicFov: boolean }
 
 // The existing float guide belongs to aim. Apply once per fixed tick, before the FSM.
 export function guideAim(p: Pose, line: Fishing) {
@@ -78,22 +78,23 @@ export class EyeMotion {
     sensitivity: number, options: CameraOptions, line: Fishing, time: number, paused: boolean) {
     const eye = this.eye
     const off = paused || options.steady || line.locked
-    const a = off ? neutral : this.from, b = off ? neutral : this.to
+    const still = off || options.reductions?.camera
+    const a = still ? neutral : this.from, b = still ? neutral : this.to
     // Even the longest PA-01 tick plus sway and the near plane fit inside the player radius.
     eye.x = mix(previous.x, p.x, alpha) + mix(a.x, b.x, alpha)
     eye.z = mix(previous.z, p.z, alpha) + mix(a.z, b.z, alpha)
     const y = player.eye + land.level + mix(previous.lift, p.lift, alpha) + mix(a.y, b.y, alpha)
     const ceiling = Math.min(previous.surface.ceiling, p.surface.ceiling)
     eye.y = Math.min(y, land.level + ceiling - config.clearance)
-    eye.breath = mix(a.breath, b.breath, alpha)
+    eye.breath = off ? 0 : mix(this.from.breath, this.to.breath, alpha)
     eye.fov = options.dynamicFov
-      ? Math.min(config.maxFov, options.fov + config.sprintDegrees * mix(a.sprint, b.sprint, alpha))
+      ? Math.min(config.maxFov, options.fov + config.sprintDegrees * (off ? 0 : mix(this.from.sprint, this.to.sprint, alpha)))
       : options.fov
     // No angular interpolation or extrapolation. Pending deltas are read-only between ticks.
     const preview = !paused && !line.locked
     eye.yaw = preview ? lookYaw(p.yaw, input.lookX, sensitivity) : p.yaw
     eye.pitch = preview ? lookPitch(p.pitch, input.lookY, sensitivity) : p.pitch
-    if (!paused && !options.steady) {
+    if (!paused && !options.steady && !options.reductions?.camera) {
       const shake = line.phase === 'Reeling' ? line.surge : line.phase === 'Bite' ? Math.exp(-line.elapsed * 6) : 0
       eye.pitch += shake * 0.005 * Math.sin(time * 24)
     }

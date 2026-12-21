@@ -3,7 +3,7 @@ import type { CropId } from '../../farm/config'
 import './theme.css'
 
 const images = import.meta.glob<string>('./*.webp', { eager: true, import: 'default' })
-type Icon = CropId | 'gear' | 'book' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
+export type Icon = 'home' | 'sprout' | 'hand' | 'hoe' | 'water' | 'basket' | 'rod' | 'inspect' | 'hen' | 'fish' | 'graphics' | 'sound' | 'controls' | 'feather' | 'leaves' | CropId | 'gear' | 'book' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
 
 export function Picture({ name }: { name: Icon }) {
   return <img className="picture" alt="" draggable={false} src={images['./' + name + '.webp']} />
@@ -42,4 +42,13 @@ export function PauseTitle() {
     <div className="lake-mark" aria-hidden="true" />
     <h2 id="pause-heading">Tạm dừng</h2>
   </>
+}
+
+export function PanelTitle({ name, title, back, label = 'Quay lại' }: {
+  name: Icon; title: string; back: () => void; label?: string
+}) {
+  return <div className="panel-title">
+    <h2 id="pause-heading"><Picture name={name}/>{title}</h2>
+    <button className="back" onClick={back}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>{label}</button>
+  </div>
 }
