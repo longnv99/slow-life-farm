@@ -1,0 +1,20 @@
+{
+  "version": "C",
+  "args": [
+    "--enable-gpu",
+    "--use-gl=angle",
+    "--use-angle=gl-egl",
+    "--ignore-gpu-blocklist"
+  ],
+  "chromium": "156.0.8078.79",
+  "fixture": "b57b95d0ec0f37dc1bda298ae80490bcdeca46504f62caf5d2a298297fabb316",
+  "files": {
+    "index.html": "a8876ee8d5e2609715adb424e89dc6f879f4f691298be9ae5c4d5bce4f566867",
+    "lake.svg": "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe",
+    "assets/Lake-DXW5zdix.js": "12d265ae646bda004e20b9ce961e195933a2375a3d25a06b8b414c216fdefea6",
+    "assets/highlandPine-nDhTnBy7.webp": "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e",
+    "assets/index-DtJT2rsS.css": "6887344be2e8528436622ce602ade676bab64bad62fd37139a16870f5ad69f85",
+    "assets/index-Dy-YQJqr.js": "2a984a5155d20bcce79de9bf86d42cbb55c222fc6095a3505ddb90fdbbb46549",
+    "assets/storePine-D3Ses7la.webp": "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+  }
+}

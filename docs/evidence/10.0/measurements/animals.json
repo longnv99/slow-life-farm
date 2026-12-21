@@ -1,0 +1,732 @@
+{
+ "mode": "animals",
+ "errors": [],
+ "events": [
+  {
+   "label": "feed",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nThêm thóc · 3/3 · Máng thóc\nĐã đổ thóc vào máng",
+   "tick": 1075,
+   "aim": "grain",
+   "yaw": 2.4574859909830007,
+   "x": 23.805833333333233,
+   "z": 5.2999999999999865,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 7,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "pet",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nVuốt ve · Mè\nMè rúc vào tay bạn",
+   "tick": 1330,
+   "aim": "hen-3",
+   "yaw": 2.256821281814948,
+   "x": 23.805833333333233,
+   "z": 5.2999999999999865,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 10,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    5
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "refill",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nChâm nước · 3/3 · Máng nước\nĐã châm nước sạch",
+   "tick": 1490,
+   "aim": "pond",
+   "yaw": -2.5340195952007103,
+   "x": 26.367499999999847,
+   "z": 5.2999999999999865,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 10,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    5
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "eggs",
+   "focus": "Đặt lại góc nhìn",
+   "message": "Đang lưu túi đồ…",
+   "tick": 1798,
+   "aim": "nest-1",
+   "yaw": 2.169759875112642,
+   "x": 24.998333333333203,
+   "z": 11.704166666666696,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 16,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    5
+   ],
+   "egg": 2,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "saved",
+   "extra": {
+    "revision": 16,
+    "pending": null,
+    "trout": 0,
+    "lettuce": 0,
+    "storage": 0,
+    "journal": {},
+    "seed": 6,
+    "money": 100
+   },
+   "focus": "Đặt lại góc nhìn",
+   "message": "Đang lưu túi đồ…",
+   "tick": 1798,
+   "aim": "nest-1",
+   "yaw": 2.169759875112642,
+   "x": 24.998333333333203,
+   "z": 11.704166666666696,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 16,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    5
+   ],
+   "egg": 2,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  }
+ ],
+ "layout": {
+  "hen": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Đặt lại góc nhìn",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Mè · Ăn thóc\nNo 65% · Nước 75%\nThoải mái 8",
+     "x": 45,
+     "y": 35,
+     "w": 191,
+     "h": 130,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Sân gà",
+     "x": 642,
+     "y": 43,
+     "w": 83,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "E\nVuốt ve · Mè",
+     "x": 609,
+     "y": 615,
+     "w": 148,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 6.92,
+   "centerPx": 0,
+   "text": "Mè · Ăn thóc\nNo 65% · Nước 75%\nThoải mái 80 · Gắn bó 0\nTrong ổ · 1 trứng\nSân gà\nE\nVuốt ve · Mè\n1\n2\n3\n4\n5\n6"
+  },
+  "nest": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Đặt lại góc nhìn",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n08:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sân gà",
+     "x": 642,
+     "y": 43,
+     "w": 83,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "E\nNhặt trứng · 2 · Ổ rơm",
+     "x": 576,
+     "y": 457,
+     "w": 214,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 6.3,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n08:00 · Đà Lạt · Mô phỏng\nSân gà\nE\nNhặt trứng · 2 · Ổ rơm\n1\n2\n3\n4\n5\n6"
+  }
+ }
+}

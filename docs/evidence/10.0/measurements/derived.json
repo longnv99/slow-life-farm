@@ -1,0 +1,176 @@
+{
+ "contrast": {
+  "23433a f5f1e8": 9.63,
+  "ffffff 254e40": 9.36,
+  "edb263 f5f1e8": 1.67,
+  "edb263 254e40": 4.97,
+  "314d42 f7e7ba": 7.53,
+  "ffe4ad 854417": 5.98,
+  "fff9e8 244b40": 9.26,
+  "234333 fae9c0": 9.09
+ },
+ "masks": {
+  "1920x1080-hud": {
+   "pct": 2.86,
+   "centerPx": 0
+  },
+  "1920x1080-seed": {
+   "pct": 6.53,
+   "centerPx": 0
+  },
+  "1366x768-hud": {
+   "pct": 5.86,
+   "centerPx": 0
+  },
+  "1366x768-seed": {
+   "pct": 12.79,
+   "centerPx": 0
+  },
+  "1024x768-hud": {
+   "pct": 7.88,
+   "centerPx": 0
+  },
+  "1024x768-seed": {
+   "pct": 17.59,
+   "centerPx": 0
+  },
+  "844x390-hud": {
+   "pct": 18.32,
+   "centerPx": 0
+  },
+  "844x390-seed": {
+   "pct": 32.16,
+   "centerPx": 0
+  },
+  "667x375-hud": {
+   "pct": 25.57,
+   "centerPx": 0
+  },
+  "667x375-seed": {
+   "pct": 37.53,
+   "centerPx": 0
+  },
+  "390x844-hud": {
+   "pct": 17.73,
+   "centerPx": 0
+  },
+  "390x844-seed": {
+   "pct": 33.51,
+   "centerPx": 0
+  },
+  "844x390-float": {
+   "pct": 13.1,
+   "centerPx": 0,
+   "target": [
+    422,
+    174.7047821247572,
+    "Waiting",
+    2.164102564102564
+   ],
+   "boxPx": 0
+  },
+  "667x375-float": {
+   "pct": 17.81,
+   "centerPx": 0,
+   "target": [
+    333.5,
+    167.98536742765117,
+    "Waiting",
+    1.7786666666666666
+   ],
+   "boxPx": 0
+  },
+  "390x844-float": {
+   "pct": 13.24,
+   "centerPx": 0,
+   "target": [
+    195,
+    378.0790669571669,
+    "Waiting",
+    0.46208530805687204
+   ],
+   "boxPx": 0
+  },
+  "1920x1080-float": {
+   "pct": 2.83,
+   "centerPx": 0,
+   "target": [
+    960,
+    483.7978581916354,
+    "Waiting",
+    1.7777777777777777
+   ],
+   "boxPx": 0
+  },
+  "1366x768-float": {
+   "pct": 5.57,
+   "centerPx": 0,
+   "target": [
+    683,
+    344.0340324918296,
+    "Waiting",
+    1.7786458333333333
+   ],
+   "boxPx": 0
+  },
+  "1024x768-float": {
+   "pct": 7.46,
+   "centerPx": 0,
+   "target": [
+    512,
+    344.0340324918296,
+    "Waiting",
+    1.3333333333333333
+   ],
+   "boxPx": 0
+  },
+  "bite": {
+   "pct": 5.57,
+   "centerPx": 0
+  },
+  "reel": {
+   "pct": 6.31,
+   "centerPx": 0
+  },
+  "night": {
+   "pct": 5.57,
+   "centerPx": 0
+  },
+  "rain": {
+   "pct": 5.57,
+   "centerPx": 0
+  },
+  "door": {
+   "pct": 6.14,
+   "centerPx": 0
+  },
+  "chair": {
+   "pct": 5.97,
+   "centerPx": 0
+  },
+  "flowers": {
+   "pct": 6.5,
+   "centerPx": 0
+  },
+  "rest": {
+   "pct": 5.97,
+   "centerPx": 0
+  },
+  "hen": {
+   "pct": 6.92,
+   "centerPx": 0
+  },
+  "nest": {
+   "pct": 6.3,
+   "centerPx": 0
+  },
+  "water": {
+   "pct": 7.22,
+   "centerPx": 0
+  },
+  "harvest": {
+   "pct": 7.32,
+   "centerPx": 0
+  }
+ }
+}

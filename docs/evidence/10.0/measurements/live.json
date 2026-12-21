@@ -1,0 +1,1543 @@
+{
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "events": [
+    {
+      "label": "wake",
+      "t": 15095.699999999983,
+      "focus": "BODY Bỏ qua\nSpace",
+      "position": [
+        1.35,
+        8.51,
+        0.26690182163907694
+      ],
+      "tick": 0,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 53208185,
+      "dom": 22,
+      "commits": 12,
+      "long": 5,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 15,
+      "skip": 13240.100000000006,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ]
+      ]
+    },
+    {
+      "label": "firstHUD",
+      "t": 23419.199999999983,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.35,
+        8.51,
+        0.26690182163907694
+      ],
+      "tick": 5,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 59152276,
+      "dom": 257,
+      "commits": 15,
+      "long": 6,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 21,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "firstMove",
+      "t": 26819.699999999983,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2966101095649618,
+        8.314736973746014,
+        0.26690182163907694
+      ],
+      "tick": 15,
+      "rev": null,
+      "walking": true,
+      "held": false,
+      "heap": 49108684,
+      "dom": 257,
+      "commits": 15,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 23,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyW",
+      "start": 23430.699999999983,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "rest",
+      "t": 28730.79999999999,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 25,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 50740017,
+      "dom": 257,
+      "commits": 15,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 25,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyW",
+      "start": 23430.699999999983,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "idle",
+      "t": 30807.100000000006,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 35,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 42981113,
+      "dom": 257,
+      "commits": 15,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 27,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyW",
+      "start": 23430.699999999983,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 32683,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 35,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 43581461,
+      "dom": 153,
+      "commits": 18,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 29,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyI",
+      "start": 30813.100000000006,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 33683.899999999994,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 36,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 43563792,
+      "dom": 257,
+      "commits": 21,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 31,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 32688.899999999994,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "moving-open",
+      "t": 36265.399999999994,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 36,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44050696,
+      "dom": 153,
+      "commits": 25,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 33,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyI",
+      "start": 33692.29999999999,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "moving-close",
+      "t": 37338.399999999994,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 37,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44117475,
+      "dom": 257,
+      "commits": 28,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 35,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 36271.69999999998,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 39629.399999999994,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 37,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 43332298,
+      "dom": 153,
+      "commits": 31,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 37,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyI",
+      "start": 37345.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 41563.69999999998,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 43,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 43606700,
+      "dom": 257,
+      "commits": 34,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 40,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 39638.399999999994,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "moving-open",
+      "t": 43840.100000000006,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 43,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 43920764,
+      "dom": 153,
+      "commits": 37,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 42,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyI",
+      "start": 41572.69999999998,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "moving-close",
+      "t": 46061.899999999994,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 48,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44052984,
+      "dom": 257,
+      "commits": 40,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 44,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 43855.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 48139.899999999994,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 48,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44345907,
+      "dom": 153,
+      "commits": 43,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 46,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyI",
+      "start": 46069.399999999994,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 49287.19999999998,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 48,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44329359,
+      "dom": 257,
+      "commits": 46,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 49,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 48147.19999999998,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "moving-open",
+      "t": 51083.29999999999,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 49,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44173415,
+      "dom": 153,
+      "commits": 49,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 52,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyI",
+      "start": 49327.19999999998,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "moving-close",
+      "t": 51995,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44152303,
+      "dom": 257,
+      "commits": 52,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 54,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 51092.29999999999,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "pause",
+      "t": 53989.5,
+      "focus": "BUTTON Thời tiết & giờ\nĐà Lạt ›",
+      "panel": "Tạm dừng",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44438139,
+      "dom": 257,
+      "commits": 55,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0,
+      "frames": 56,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 52003.19999999998,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "weather",
+      "t": 56206.899999999994,
+      "focus": "BUTTON Đà Lạt",
+      "panel": "Thời tiết & giờ",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44689661,
+      "dom": 104,
+      "commits": 58,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 58,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Enter",
+      "start": 53996.79999999999,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "deny",
+      "t": 56582.79999999999,
+      "focus": "BUTTON Dùng vị trí của tôi",
+      "panel": "Thời tiết & giờ",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44623314,
+      "dom": 105,
+      "commits": 62,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 65,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Enter",
+      "start": 53996.79999999999,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "weatherBack",
+      "t": 57196.399999999994,
+      "focus": "BUTTON Thời tiết & giờ\nĐà Lạt ›",
+      "panel": "Tạm dừng",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 45178343,
+      "dom": 257,
+      "commits": 68,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 89,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Enter",
+      "start": 53996.79999999999,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "nextWeather",
+      "t": 57299.600000000006,
+      "focus": "BUTTON Túi & kho nhà",
+      "panel": "Tạm dừng",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44635102,
+      "dom": 257,
+      "commits": 68,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 91,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Tab",
+      "start": 57201.19999999998,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "toSave",
+      "t": 57364,
+      "focus": "BUTTON Lưu & khôi phục",
+      "panel": "Tạm dừng",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44689453,
+      "dom": 257,
+      "commits": 68,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 93,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Tab",
+      "start": 57304.100000000006,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "save",
+      "t": 57431.899999999994,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "panel": "Lưu & khôi phục",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44844972,
+      "dom": 96,
+      "commits": 70,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 95,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Enter",
+      "start": 57375.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "firstSaveTab",
+      "t": 57504.69999999998,
+      "focus": "BUTTON Lưu ngay",
+      "panel": "Lưu & khôi phục",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44898648,
+      "dom": 96,
+      "commits": 70,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 97,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Tab",
+      "start": 57435.899999999994,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "saveBack",
+      "t": 57709.399999999994,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "panel": "Tạm dừng",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 45215103,
+      "dom": 257,
+      "commits": 72,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 103,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Tab",
+      "start": 57435.899999999994,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "nextSave",
+      "t": 57747.19999999998,
+      "focus": "BUTTON Thời tiết & giờ\nĐà Lạt ›",
+      "panel": "Tạm dừng",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 50,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 45269819,
+      "dom": 257,
+      "commits": 72,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 106,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Tab",
+      "start": 57714.29999999999,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "saveEsc",
+      "t": 58694.399999999994,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 56,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 45392338,
+      "dom": 257,
+      "commits": 81,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 111,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 57822.600000000006,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "remapEsc",
+      "t": 62634.600000000006,
+      "focus": "BUTTON Đổi phím Tiến",
+      "panel": "Tạm dừng",
+      "scroll": 945,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 56,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 45357829,
+      "dom": 257,
+      "commits": 94,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 143,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 62600.399999999994,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "resume",
+      "t": 62759.600000000006,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 57,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 45317034,
+      "dom": 257,
+      "commits": 97,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 147,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "Escape",
+      "start": 62600.399999999994,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "blur",
+      "t": 64626.29999999999,
+      "focus": "BUTTON Thời tiết & giờ\nĐà Lạt ›",
+      "panel": "Tạm dừng",
+      "scroll": 0,
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 57,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 45571603,
+      "dom": 257,
+      "commits": 100,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 149,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyW",
+      "start": 62768.600000000006,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "blurResume",
+      "t": 65798.29999999999,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 58,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 45438019,
+      "dom": 257,
+      "commits": 103,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "frames": 154,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyW",
+      "start": 62768.600000000006,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    },
+    {
+      "label": "lost",
+      "t": 67785.4,
+      "focus": "BODY Mất kết nối đồ họa\n\nCảnh 3D đã d",
+      "position": [
+        1.2608874192375183,
+        8.18408825799789,
+        0.26690182163907694
+      ],
+      "tick": 63,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 45428232,
+      "dom": 22,
+      "commits": 106,
+      "long": 7,
+      "maxTask": 10604,
+      "cls": 0.023755207451301105,
+      "actions": [
+        {
+          "key": "KeyI",
+          "start": 30813.100000000006,
+          "open": true,
+          "dom": 30853.29999999999,
+          "commits": 17,
+          "frame": 31787.699999999983,
+          "ready": true,
+          "next": 32673.100000000006
+        },
+        {
+          "key": "Escape",
+          "start": 32688.899999999994,
+          "open": false,
+          "dom": 32704.100000000006,
+          "commits": 19,
+          "frame": 33672.5,
+          "ready": true,
+          "next": 33681.100000000006
+        },
+        {
+          "key": "KeyI",
+          "start": 33692.29999999999,
+          "open": true,
+          "dom": 33709.19999999998,
+          "commits": 23,
+          "frame": 35217.399999999994,
+          "ready": true,
+          "next": 36262.29999999999
+        },
+        {
+          "key": "Escape",
+          "start": 36271.69999999998,
+          "open": false,
+          "dom": 36279.19999999998,
+          "commits": 26,
+          "frame": 37330.100000000006,
+          "ready": true,
+          "next": 37334.79999999999
+        },
+        {
+          "key": "KeyI",
+          "start": 37345.5,
+          "open": true,
+          "dom": 37353.399999999994,
+          "commits": 30,
+          "frame": 38566.69999999998,
+          "ready": true,
+          "next": 39623.79999999999
+        },
+        {
+          "key": "Escape",
+          "start": 39638.399999999994,
+          "open": false,
+          "dom": 39644.100000000006,
+          "commits": 32,
+          "frame": 40539.79999999999,
+          "ready": true,
+          "next": 41552.899999999994
+        },
+        {
+          "key": "KeyI",
+          "start": 41572.69999999998,
+          "open": true,
+          "dom": 41580.899999999994,
+          "commits": 36,
+          "frame": 42633.29999999999,
+          "ready": true,
+          "next": 43834
+        },
+        {
+          "key": "Escape",
+          "start": 43855.5,
+          "open": false,
+          "dom": 43861.399999999994,
+          "commits": 38,
+          "frame": 44922.600000000006,
+          "ready": true,
+          "next": 46058.899999999994
+        },
+        {
+          "key": "KeyI",
+          "start": 46069.399999999994,
+          "open": true,
+          "dom": 46075.600000000006,
+          "commits": 42,
+          "frame": 47071.5,
+          "ready": true,
+          "next": 48135.79999999999
+        },
+        {
+          "key": "Escape",
+          "start": 48147.19999999998,
+          "open": false,
+          "dom": 48153.100000000006,
+          "commits": 44,
+          "frame": 49280.19999999998,
+          "ready": true,
+          "next": 49284.79999999999
+        },
+        {
+          "key": "KeyI",
+          "start": 49327.19999999998,
+          "open": true,
+          "dom": 49341.399999999994,
+          "commits": 48,
+          "frame": 50221.600000000006,
+          "ready": true,
+          "next": 51079.79999999999
+        },
+        {
+          "key": "Escape",
+          "start": 51092.29999999999,
+          "open": false,
+          "dom": 51096.899999999994,
+          "commits": 50,
+          "frame": 51976.5,
+          "ready": true,
+          "next": 51992.100000000006
+        },
+        {
+          "key": "Escape",
+          "start": 52003.19999999998,
+          "open": true,
+          "dom": 52023.79999999999,
+          "commits": 55,
+          "frame": 52918.29999999999,
+          "ready": true,
+          "next": 53983.399999999994
+        },
+        {
+          "key": "Escape",
+          "start": 57822.600000000006,
+          "open": false,
+          "dom": 57825.29999999999,
+          "commits": 75,
+          "frame": 57831,
+          "ready": true,
+          "next": 57846.899999999994
+        },
+        {
+          "key": "Escape",
+          "start": 58703.79999999999,
+          "open": true,
+          "dom": 58709.5,
+          "commits": 84,
+          "frame": 59715.5,
+          "ready": true,
+          "next": 59718
+        },
+        {
+          "key": "Escape",
+          "start": 62600.399999999994,
+          "open": false,
+          "dom": 62718.29999999999,
+          "commits": 97,
+          "frame": 62731.79999999999,
+          "ready": true,
+          "next": 62748.69999999998
+        },
+        {
+          "key": "KeyW",
+          "start": 62768.600000000006,
+          "open": true,
+          "dom": 62788.19999999998,
+          "commits": 99,
+          "frame": 63567.29999999999,
+          "ready": true,
+          "next": 64619.79999999999
+        },
+        {
+          "key": "KeyW",
+          "start": 62768.600000000006,
+          "open": false,
+          "dom": 65770.4,
+          "commits": 102,
+          "frame": 65780.4,
+          "ready": true,
+          "next": 65796.29999999999
+        }
+      ],
+      "frames": 157,
+      "skip": 13240.100000000006,
+      "hud": 21141.899999999994,
+      "key": "KeyW",
+      "start": 62768.600000000006,
+      "marks": [
+        [
+          "farm:loaded",
+          1474
+        ],
+        [
+          "H17:start",
+          13279.299999999988
+        ],
+        [
+          "H17:complete",
+          21117.79999999999
+        ]
+      ]
+    }
+  ],
+  "resources": [
+    [
+      "index-Dy-YQJqr.js",
+      102.60000000000582,
+      134148
+    ],
+    [
+      "index-DtJT2rsS.css",
+      71.60000000000582,
+      6770
+    ],
+    [
+      "Lake-DXW5zdix.js",
+      1006,
+      368365
+    ],
+    [
+      "lake.svg",
+      1029.2999999999884,
+      618
+    ],
+    [
+      "highlandPine-nDhTnBy7.webp",
+      2578.399999999994,
+      123458
+    ],
+    [
+      "storePine-D3Ses7la.webp",
+      2581.1999999999825,
+      290040
+    ],
+    [
+      "forecast?latitude=11.94&longitude=108.44&current=temperature_2m%2Crelative_humidity_2m%2Capparent_temperature%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cwind_speed_10m%2Cwind_direction_10m%2Cis_day&daily=sunrise%2Csunset&timezone=auto&timeformat=unixtime&wind_speed_unit=ms&temperature_unit=celsius&precipitation_unit=mm&forecast_days=1",
+      13269.199999999983,
+      0
+    ]
+  ],
+  "offline": "Đà Lạt · Mô phỏng\n13:44 · Khô\nGió 2.1 m/s\nAsia/Ho_Chi_Minh\nNgoại tuyến\nQuyền vị trí bị từ chối. Đã chọn Đà Lạt.",
+  "online": "Đà Lạt · Mô phỏng\n13:44 · Khô\nGió 2.1 m/s\nAsia/Ho_Chi_Minh\nĐồng bộ khi chơi nếu đến hạn.\nQuyền vị trí bị từ chối. Đã chọn Đà Lạt.",
+  "conflict": "Tiến\n…\nI đã dùng cho Túi đồ\nSang trái\nA\nLùi\nS\nSang phải\nD\nChạy\nShift\nNhảy\nSpace\nTương tác\nE\nHủy\nX\nBàn tay\n1\nCuốc\n2\nTúi hạt\n3\nBình tưới\n4\nGiỏ tre\n5\nCần câu\n6\nTúi đồ\nI\nNhật ký\nTab\nẨn / hiện\nH",
+  "settings": "{\"schemaVersion\":1,\"revision\":3,\"savedAt\":1797835468626,\"data\":{\"sensitivity\":1,\"assist\":false,\"steady\":true,\"wake\":true,\"audio\":{\"master\":79,\"ambient\":75,\"sfx\":70,\"muted\":false},\"controls\":{\"toolHelp\":false,\"touchSensitivity\":1,\"toggleRun\":true,\"toggleUse\":false,\"leftHanded\":false,\"shortStick\":false,\"bindings\":{\"forward\":\"KeyW\",\"left\":\"KeyA\",\"back\":\"KeyS\",\"right\":\"KeyD\",\"run\":\"ShiftLeft\",\"jump\":\"Space\",\"act\":\"KeyE\",\"cancel\":\"KeyX\",\"slot1\":\"Digit1\",\"slot2\":\"Digit2\",\"slot3\":\"Digit3\",\"slot4\":\"Digit4\",\"slot5\":\"Digit5\",\"slot6\":\"Digit6\",\"inventory\":\"KeyI\",\"journal\":\"Tab\",\"hud\":\"KeyH\"}},\"fov\":70,\"dynamicFov\":false}}"
+}

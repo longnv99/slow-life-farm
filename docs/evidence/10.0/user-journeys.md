@@ -1,0 +1,22 @@
+# 03 · Từ thức giấc đến rời trang
+
+Chromium headless, Low, hồ sơ riêng từng nhóm. **Live** dùng đồng hồ thật và WebGL phần mềm. **Dựng** dùng [studio](../09.9/studio.mjs) trên dist, snapshot hợp lệ và điều khiển bước 60 Hz, hướng nhìn qua Input.look, di chuyển bằng WASD, gửi sự kiện trình duyệt và đọc IndexedDB. Không sửa tồn kho giữa đường. Không dùng thời gian dựng để suy cảm giác người chơi. [Cách đếm](friction-matrix.md).
+
+|ID · bối cảnh|Đường đã thực hiện và điểm cuối|Đối chiếu và nhánh bên|
+|---|---|---|
+|J01 · mới|[Live](measurements/live.json) hồ sơ trống → loading → H17 tự hết → W đổi XZ. [Dựng](measurements/first.json) createFarm → H17 → đi quanh giường → ngắm door, E mở.|Handoff có điều khiển. Hai đoạn độc lập. Tìm cửa có hỗ trợ tọa độ, chưa biết người mới tự tìm được không.|
+|J02 · quay lại|[desk](measurements/desk.json) world có 300 xu → Space → I ngay tick 0 → xem 4/24 → Esc → W và kéo.|Không nhảy sau Space, có di chuyển. Dừng sau thả. H17 không phát khi thoát túi.|
+|J03 · trồng|[first](measurements/first.json) plot-2 → 2 E → 3 E → 4 giữ E → chờ cùng cây đạt 8 → 5 E → I → Xà lách → Cất → Tiếp tục.|Ẩm 40, 28.800 tick giữa water và ripe, r116 còn 5 hạt, 1 rau mỗi bên. [garden](measurements/garden.json) kiểm thêm hủy nhổ và thu 3 dâu ô 05.|
+|J04 · nuôi|[animals](measurements/animals.json) P07 → máng grain → gà Mè ăn → vuốt → châm nước → nest-1.|Thóc 3/3, bond +5, trứng 2. Hai lứa chuẩn bị trong fixture, không quy sản lượng cho lần vuốt.|
+|J05 · câu|[lake](measurements/lake.json) bến z ≈ −18 → 6 → giữ E 36 tick, nhả → Waiting → Bite → E theo độ căng → Giữ.|20 lần bắt đầu kéo theo chính sách dưới 55, nhả trên 65. Cá hồi vân 42,5 cm, 1,15 kg, r34 kept=1. Nhánh Thả xem mã S27. [phone](measurements/phone.json) đo phao với layout touch, ném bằng phím.|
+|J06 · túi|[touch](measurements/touch.json) 667 ngang → túi → hạt cà rốt → + → Cất → Kho → + → Lấy → Tiếp tục.|Hai biên nhận ×2, r5. Số lượng về 1 sau đổi tab. Kho đầy kiểm riêng.|
+|J07 · quầy|[garden](measurements/garden.json) đi tới stall → E → xem giá → thử 999, sửa 1 → mua hạt xà lách → Bán từ túi → bán dâu → Mở rộng → đóng.|300 → 296 → 302 xu, hạt 5→6, dâu trong túi 2→1. Không dùng chính hạt đã mua để bán.|
+|J08 · bếp|[kitchen](measurements/kitchen.json) từ cửa tới bàn bếp → E → xem món thiếu trứng → Salad → Nấu → Thưởng thức → Tab → Bếp.|2 xà lách và 2 cà chua ban đầu. Salad 0→1→0, r8 rồi r10. [Lượt đầu](measurements/home-first.json) từ ghế dừng sai tọa độ, timeout 30 s trước khi mở được bếp. Tách tuyến qua cửa, giữ lỗi công cụ.|
+|J09 · trang trí|[home](measurements/home.json) ngắm khay hoa → E nâng → Xoay 90° → chọn điểm, E đặt. [kitchen](measurements/kitchen.json) kệ → thử Creative → Vịt gỗ → Hủy → thoát.|Đặt thật r7→8, hoa ở x≈−1,92. Nháp kệ r16→16. Chưa reload kiểm biến đổi góc.|
+|J10 · sinh hoạt|[home](measurements/home.json) cửa → công tắc Auto→Tắt→Bật → ghế cửa sổ → đứng → giường → dậy.|door=1, rest window-seat rồi bed và xóa. Có J09 xen giữa hai điểm nghỉ. Không tính H06 là mở phiên.|
+|J11 · thiết lập|[live](measurements/live.json) Esc → Âm lượng, giảm Tổng → đổi chạy → Giảm rung → thử gán I cho Tiến → Esc hủy → Tiếp tục.|Lưu máy r3, tổng 79, toggleRun và steady bật. Báo phím trùng. Đồ họa chỉ có tham số URL cho preset. Không tính chọn preset thành thao tác thành công.|
+|J12 · cứu dữ liệu|[recovery](measurements/recovery.json) Lưu → xuất JSON v6 10.233 B → danh sách tệp trống → JSON sai → nhập hợp lệ, hủy → nhập lại xác nhận → reload → bản trước thay thế → xác nhận → reload.|r1→2→3→4, previous và beforeReplace cùng r3 ở cuối. Cùng nội dung, kiểm revision và trường chọn lọc. [faults](measurements/faults.json) tách hai tab, lỗi ghi, dữ liệu hỏng. Không kiểm hết v1–5.|
+|J13 · túi đầy|[pending](measurements/pending.json) pending + 1.980 xà lách → Esc → Cất đồ → quay lại không cất → vào lại → Tất cả 6 hạt đầu → Cất → Quay lại → Giữ → reload.|r1 không đổi khi hủy, r2 còn cá chờ, r3 và reload cùng 1 trout, count=kept=1. H17 chỉ có sau quyết định.|
+|J14 · offline|[live](measurements/live.json) Esc → Thời tiết → Dùng vị trí → từ chối → offline → online → Quay lại.|Đà Lạt, Mô phỏng, “Ngoại tuyến” rồi “Đồng bộ khi chơi nếu đến hạn”. Chặn request meteo trong profile, không chứng minh Live tải lại.|
+
+**Rời phiên** · Kiểm pause sau blur tổng hợp, xóa W, đóng profile sau quan sát. Theo App, pagehide đặt suspended, dừng âm, clear và yêu cầu flush. Không có bảo đảm chờ xong khi OS kill. Xem [điểm dừng](acceptance.md).

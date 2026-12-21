@@ -602,3 +602,11 @@ Chủ dự án duyệt 09.8C gồm Refinement tại `b6dd4ca` của [PR #14](htt
 **Release Acceptance** · Giữ D125–127, 19 FAIL, 83 DEFERRED_HARDWARE, 102 ID Refinement, 25 ID ưu tiên và mọi queue trước. Thiết bị thật ở 11. Không nhập kết quả khác build, không tự đóng AC.
 
 **Kết quả kỹ thuật, chờ quyết định của chủ dự án** · [VA-09](evidence/09.9/acceptance.md) PARTIAL. C 7436568, [54/54 tổ hợp và tuyến](evidence/09.9/visual-matrix.md). Sửa hai P2, giữ V99-03. [D108](evidence/09.9/tests.md) T3, 558 unit PASS, browser 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. [Queue riêng](evidence/09.9/hardware.json) tại 677d3a5 gồm 122 ID, 33 ưu tiên, P2 cabin. Chưa có phê duyệt mới cho 09.4, 09.9 hay UX-04. Giữ UX-07 và gate phát hành mở.
+
+## D129 · 21/12/2026 · Duyệt hình 09.9 và bắt đầu kiểm tra UI/UX
+
+Chủ dự án duyệt hình tích hợp 09.9 tại `a65df6d`, cho phép tạo và merge [PR #20](https://github.com/longnv99/slow-life-farm/pull/20) vào main tại `57d690f`. Theo D85, bắt đầu riêng [10.0](../phases/10.0-audit.md) với [khảo sát luồng](evidence/10.0/README.md). Chưa thay đổi UI, gameplay hoặc mở 10.1.
+
+VA-09 và gate 09 vẫn PARTIAL. Không cấp PASS riêng cho VA-04, UX-04, UX-07 hoặc hồi quy từ quyết định duyệt hình tích hợp. Giữ nguyên [D128](evidence/09.9/tests.md), gồm 23 FAIL, 83 hoãn, 16 chưa xác minh và [122 ID](evidence/09.9/hardware.json) theo build cho Phase 11.
+
+**Kết quả trong phạm vi D129** · [UI-00 PARTIAL](evidence/10.0/acceptance.md). [Ưu tiên](evidence/10.0/recommendations.md) và [kết quả chuyển động](evidence/10.0/motion.md) là đầu vào cho các bước sau. Chưa duyệt thiết kế, đổi runtime hay cấp quyền triển khai mới.

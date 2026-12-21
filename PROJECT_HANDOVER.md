@@ -1,6 +1,14 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
 
+### D129 · 10.0 · UI/UX Audit · PARTIAL
+
+PR #20 đã merge tại `57d690f`, mỹ thuật tích hợp 09.9 đã được duyệt. [D129](docs/DECISIONS.md#d129) chỉ mở 10.0. [PR #21](https://github.com/longnv99/slow-life-farm/pull/21) · [Review](docs/evidence/10.0/review.html) · [Hồ sơ](docs/evidence/10.0/README.md).
+
+**Development Acceptance** · Đã lập bản đồ 44 bề mặt, khảo sát J01–14 trên build giữ nguyên và phân bổ [20 vấn đề](docs/evidence/10.0/issues.md). Ưu tiên điều khiển ở mép màn, đường quay lại, tách Giảm rung khỏi H17 và lò. [Hai hướng menu](docs/evidence/10.0/recommendations.md) đang đề xuất. Dừng ở audit. Chưa sửa game, chưa mở 10.1 hoặc P13.
+
+**Release Acceptance** · [UI-00 PARTIAL](docs/evidence/10.0/acceptance.md). Chưa có playtest, số đo GPU đích hay touch thật. Giữ D126, D128, gate 09 và kế hoạch Phase 11. Các mốc cũ bên dưới phản ánh thời điểm ghi.
+
 ### D128 · 09.9 · Visual Consistency & Quality Review · PARTIAL
 
 **Mốc** · Chủ dự án đã duyệt 09.8C, gồm Refinement và Startup Optimization, PR #14 merge ở b9a6e01 theo D127. Sau đó [D128](docs/DECISIONS.md#d128) mở riêng 09.9 trên nhánh `phase/09.9-visual-consistency-review`. Các dòng bên dưới là lịch sử theo từng mốc.

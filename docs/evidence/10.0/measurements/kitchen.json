@@ -1,0 +1,1137 @@
+{
+ "mode": "kitchen",
+ "errors": [],
+ "events": [
+  {
+   "label": "open",
+   "focus": "Đặt lại góc nhìn",
+   "message": "",
+   "tick": 140,
+   "aim": "",
+   "yaw": -3.11369291810734,
+   "x": 2.1200000000000006,
+   "z": 0,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 2,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 0,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "counter",
+   "focus": "Đóng",
+   "panel": "Bếp nhà",
+   "message": "Bếp nhà\nĐóng\nSalad\nĐủ nguyên liệu\nTrứng chiên\nThiếu nguyên liệu\nCá nướng\nThiếu nguyên liệu\nSúp rau\nThiếu nguyên liệu\nSalad ×1\n3 giây · Bán tại quầy 12 xu\nXà lách\n2 / 1\nCà chua\n2 / 1\nDùng nguyên liệu trong túi\nNấu món này",
+   "tick": 514,
+   "aim": "kitchen",
+   "yaw": 1.5885183518389954,
+   "x": -3.356666666666662,
+   "z": 5.344166666666658,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 6,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 0,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "served",
+   "focus": "Đặt lại góc nhìn",
+   "message": "",
+   "tick": 694,
+   "aim": "kitchen",
+   "yaw": 1.5885183518389954,
+   "x": -3.356666666666662,
+   "z": 5.344166666666658,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 8,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 0,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 1,
+   "light": "auto",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "taste",
+   "focus": "body",
+   "message": "",
+   "tick": 838,
+   "aim": "kitchen",
+   "yaw": 1.5885183518389954,
+   "x": -3.356666666666662,
+   "z": 5.344166666666658,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 10,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 0,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "shelf",
+   "focus": "Bình cúc",
+   "panel": "Góc nhỏ của mình",
+   "message": "Góc nhỏ của mình\n\nChọn một món rồi nhìn vào ô trên kệ. Muốn nhấc lại, hãy nhắm vào món đã đặt.\n\nBình cúc\nSen đá\nThảm dệt nhỏ\nGối thêu\nĐồng hồ gỗ\nTranh đồi thông\nGiỏ quýt\nSách cũ\nĐèn bão\nẤm men ngọc\nVòng lá\nVịt gỗ\nThử trong Creative\nTrở về\n\nCreative tạm dừng nông trại. Bản nháp biến mất khi thoát hoặc tải lại.",
+   "tick": 1455,
+   "aim": "",
+   "yaw": -1.5502600614978745,
+   "x": 3.9308333333333265,
+   "z": 6.1833333333333185,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 16,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 0,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "discard",
+   "extra": {
+    "revision": 16,
+    "pending": null,
+    "trout": 0,
+    "lettuce": 1,
+    "storage": 0,
+    "journal": {},
+    "seed": 6,
+    "money": 100
+   },
+   "focus": "body",
+   "message": "E\nTrang trí · Kệ bên giường",
+   "tick": 1455,
+   "aim": "shelf-front",
+   "yaw": -1.5502600614978745,
+   "x": 3.9308333333333265,
+   "z": 6.1833333333333185,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 16,
+   "money": 100,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 0,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  }
+ ],
+ "layout": {
+  "kitchen": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Đóng",
+   "panel": "Bếp nhà",
+   "scroll": [
+    780,
+    780,
+    387,
+    387,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Đóng",
+     "x": 987,
+     "y": 212,
+     "w": 60,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Salad",
+     "x": 319,
+     "y": 272,
+     "w": 186,
+     "h": 137,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Trứng chiên",
+     "x": 514,
+     "y": 272,
+     "w": 186,
+     "h": 137,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cá nướng",
+     "x": 319,
+     "y": 419,
+     "w": 186,
+     "h": 137,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Súp rau",
+     "x": 514,
+     "y": 419,
+     "w": 186,
+     "h": 137,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Nấu món này",
+     "x": 736,
+     "y": 478,
+     "w": 293,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Bếp nhà\nĐóng\nSalad\nĐủ nguyên liệu\nTrứng chiên\nThiếu nguyên liệu\nCá nướng\nThiếu nguyên liệu\nSúp rau\nThiếu nguyên liệu\nSalad ×1\n3 giây · Bán tại quầy 12 xu\nXà lách\n2 / 1\nCà chua\n2 / 1\nDùng nguyên liệu trong túi\nNấu món này"
+  },
+  "ingredients": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Trứng chiên",
+   "panel": "Bếp nhà",
+   "scroll": [
+    780,
+    780,
+    387,
+    387,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Đóng",
+     "x": 987,
+     "y": 212,
+     "w": 60,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Salad",
+     "x": 319,
+     "y": 272,
+     "w": 186,
+     "h": 137,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Trứng chiên",
+     "x": 514,
+     "y": 272,
+     "w": 186,
+     "h": 137,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cá nướng",
+     "x": 319,
+     "y": 419,
+     "w": 186,
+     "h": 137,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Súp rau",
+     "x": 514,
+     "y": 419,
+     "w": 186,
+     "h": 137,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Nấu món này",
+     "x": 736,
+     "y": 459,
+     "w": 293,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Bếp nhà\nĐóng\nSalad\nĐủ nguyên liệu\nTrứng chiên\nThiếu nguyên liệu\nCá nướng\nThiếu nguyên liệu\nSúp rau\nThiếu nguyên liệu\nTrứng chiên ×1\n3.5 giây · Bán tại quầy 8 xu\nTrứng gà\nThiếu 1\nCòn thiếu trứng gà\nNấu món này"
+  },
+  "cook": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Đặt lại góc nhìn",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hủy",
+     "x": 702,
+     "y": 674,
+     "w": 59,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [
+    [
+     "Bình tưới",
+     "Hủy",
+     41,
+     47
+    ],
+    [
+     "Giỏ tre",
+     "Hủy",
+     13,
+     47
+    ]
+   ],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "place",
+     "x": 640,
+     "y": 43,
+     "w": 87,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 582,
+     "y": 457,
+     "w": 202,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 6.28,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nTrộn salad\nHủy"
+  },
+  "journal": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Bếp",
+   "panel": "Nhật ký ven hồ",
+   "scroll": [
+    636,
+    636,
+    357,
+    357,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Vườn",
+     "x": 392,
+     "y": 279,
+     "w": 140,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đàn",
+     "x": 539,
+     "y": 279,
+     "w": 140,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cá",
+     "x": 687,
+     "y": 279,
+     "w": 140,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bếp",
+     "x": 834,
+     "y": 279,
+     "w": 140,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tiếp tục",
+     "x": 543,
+     "y": 488,
+     "w": 280,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Nhật ký ven hồ\nVườn\nĐàn\nCá\nBếp\nSalad\nXà lách · Cà chua\nTiếp tục"
+  },
+  "shelf": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Bình cúc",
+   "panel": "Góc nhỏ của mình",
+   "scroll": [
+    636,
+    636,
+    451,
+    451,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Bình cúc",
+     "x": 392,
+     "y": 263,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sen đá",
+     "x": 588,
+     "y": 263,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thảm dệt nhỏ",
+     "x": 785,
+     "y": 263,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Gối thêu",
+     "x": 392,
+     "y": 318,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đồng hồ gỗ",
+     "x": 588,
+     "y": 318,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tranh đồi thông",
+     "x": 785,
+     "y": 318,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ quýt",
+     "x": 392,
+     "y": 373,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sách cũ",
+     "x": 588,
+     "y": 373,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đèn bão",
+     "x": 785,
+     "y": 373,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ấm men ngọc",
+     "x": 392,
+     "y": 428,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Vòng lá",
+     "x": 588,
+     "y": 428,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Vịt gỗ",
+     "x": 785,
+     "y": 428,
+     "w": 189,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thử trong Creative",
+     "x": 392,
+     "y": 490,
+     "w": 280,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Trở về",
+     "x": 744,
+     "y": 490,
+     "w": 230,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Góc nhỏ của mình\n\nChọn một món rồi nhìn vào ô trên kệ. Muốn nhấc lại, hãy nhắm vào món đã đặt.\n\nBình cúc\nSen đá\nThảm dệt nhỏ\nGối thêu\nĐồng hồ gỗ\nTranh đồi thông\nGiỏ quýt\nSách cũ\nĐèn bão\nẤm men ngọc\nVòng lá\nVịt gỗ\nThử trong Creative\nTrở về\n\nCreative tạm dừng nông trại. Bản nháp biến mất khi thoát hoặc tải lại."
+  },
+  "draft": {
+   "width": 1366,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Xoay 90°",
+     "x": 50,
+     "y": 701,
+     "w": 91,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hủy",
+     "x": 146,
+     "y": 701,
+     "w": 57,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thoát Creative",
+     "x": 208,
+     "y": 701,
+     "w": 128,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "E\nĐặt · Ô 02 · 0°",
+     "x": 603,
+     "y": 104,
+     "w": 161,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Xoay 90°\nHủy\nThoát Creative",
+     "x": 45,
+     "y": 696,
+     "w": 296,
+     "h": 58,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 4.87,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nE\nĐặt · Ô 02 · 0°\nXoay 90°\nHủy\nThoát Creative"
+  }
+ }
+}
