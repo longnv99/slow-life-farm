@@ -1,7 +1,13 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
 
-### D134 · 10.1 Refinement · Dừng chờ duyệt
+### D134 · PR #24 · Sau sửa lỗi · Chờ chủ dự án thử lại
+
+**Development Acceptance · PARTIAL.** [Draft PR #24](https://github.com/longnv99/slow-life-farm/pull/24) trên `phase/10.1-ui-refinement`. Giữ thiết kế Cozy Soft Glass đã duyệt. So với c5f754e, đã sửa focus Pause, đồng bộ UI-01, tách Xem cây và Xem đất khỏi lệnh tương tác, căn 11 vùng, xử lý lint lịch sử và sửa các kiểm thử phục hồi. [Sửa lỗi và đối chiếu](docs/evidence/10.1/refinement/stabilization.md) · [28 ca Cloud](docs/evidence/10.1/refinement/browser.md) · [63 cặp](docs/evidence/10.1/refinement/review.html). Chưa nghiệm thu 10.1. Không mở 10.1A, 10.2, merge hoặc deploy.
+
+**Release Acceptance · PARTIAL.** Còn sáu FAIL thăm dò trên SwiftShader. [Hàng đợi mới](docs/evidence/10.1/refinement/hardware-stable24.json) giữ 91 ID và P1 Inventory cần máy thật. Không thay các mốc D126, D128, D133, D134 và P2 cũ. Giữ lịch sử bên dưới theo từng mốc.
+
+### D134 · 10.1 Refinement · Mốc c5f754e trước sửa lỗi
 
 **Development Acceptance · PARTIAL.** PR #23 đã merge trên main db77a5c. [D134](docs/DECISIONS.md#d134) thay phạm vi chờ của D133 theo D85. [63 cặp](docs/evidence/10.1/refinement/review.html) · [Tái hiện](docs/evidence/10.1/refinement/matrix.md) · [D108](docs/evidence/10.1/refinement/README.md). Kiểm trước khi duyệt bằng hồ sơ mới và hồ sơ có save. Mở Menu → Cài đặt → Chuyển động, vào game rồi thử Esc, I, chuyển kho, Tab, lưu và về menu. Nhánh phase/10.1-ui-refinement. Dừng ở Draft PR, tạm dừng 10.1A.
 

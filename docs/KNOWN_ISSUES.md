@@ -1,5 +1,9 @@
 # Known issues
 
+## 10.1 Refinement · PR #24 sau sửa lỗi · PARTIAL
+
+[Sửa lỗi và đối chiếu](evidence/10.1/refinement/stabilization.md) · [28 ca Cloud](evidence/10.1/refinement/browser.md) · [63 cặp](evidence/10.1/refinement/review.html). ESLint và UI-01 đã qua trên bản sửa. Sáu ca thăm dò vẫn FAIL trên Cloud trước hoặc trong bước mở cảnh, định vị ở hiên và H17. Giữ lỗi để đối chứng trên GPU thật, kể cả burst chạm tới sau khi HUD đã hiện. Các cặp chưa ghép nhãn không có kết luận hình học. Chờ chủ dự án thử lại, không tự đóng issue. Các kết quả dưới đây thuộc mốc trước.
+
 ## 10.1 Refinement · D134 · PARTIAL
 
 [Chi tiết](evidence/10.1/refinement/README.md). Chromium SwiftShader 667×375 UI-01 FAIL chờ HUD rồi FAIL ở Enter trên Tạm dừng khi chạy riêng. Ảnh lỗi lần hai cho thấy focus Tiếp tục. Thao tác tương ứng trên game điều khiển bước được, cần kiểm lại thời gian phản hồi và chi phí kính. Lint toàn repo FAIL tại 480 lỗi trong bằng chứng lịch sử. H08 đã sửa sau FAIL và kiểm lại 18 ca. [110 ID, P2 Inventory](evidence/10.1/refinement/hardware.json) và bàn phím ảo, zoom thật, safe area, độ tương phản động UNVERIFIED cho QA và chủ dự án ở 11. Không thay queue hay xóa FAIL của D133.

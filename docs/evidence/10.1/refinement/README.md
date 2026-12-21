@@ -2,6 +2,14 @@
 
 [Đối chiếu 63 cặp](review.html) · [Đường mở, dữ liệu và khác biệt](matrix.md) · [Hình học](geometry.json) · [Vùng bấm](stress.json) · [D134](../../../DECISIONS.md#d134)
 
+## PR #24 · Sau sửa lỗi
+
+[Sửa lỗi và đối chiếu](stabilization.md) · [28 ca Cloud](browser.md) · [63 cặp](review.html) · [Thông tin luống](inspection.webp) · [Đo responsive](responsive.json). Development Acceptance và Release Acceptance đều PARTIAL. UI-01 và lint đã PASS sau sửa. 22 ca Cloud PASS gồm bốn kết quả tái dùng, sáu FAIL còn giữ từ thăm dò. [Hàng đợi D108](hardware-stable24.json) có 91 ID và P1. Chờ chủ dự án thử lại.
+
+## Lịch sử D134 tại c5f754e
+
+Các con số và trạng thái dưới đây thuộc lần bàn giao trước. Mở [thư mục tại c5f754e](https://github.com/longnv99/slow-life-farm/tree/c5f754e8597c6db54949db4c05364bdf5a8d39f9/docs/evidence/10.1/refinement) để xem bộ ảnh, tọa độ và hàng đợi cũ đúng phiên bản.
+
 **Development Acceptance · PARTIAL, chờ chủ dự án thử.** Nhánh `phase/10.1-ui-refinement` từ main `db77a5c9f9fd6a0ec3a5cfdc9ed0cd8a29cf8aa5` (#23). D85 cho phép triển khai 44 mã S01–S44 theo 63 mẫu. Mốc mã cuối `da3f86c`. Dừng ở Draft PR. Giữ D132, D133 và [bằng chứng trước](../implementation/README.md).
 
 **Release Acceptance · PARTIAL.** Giữ FAIL lint, UI-01 và các gate cũ. Chưa nghiệm thu 10.1, 10.2 hoặc phát hành. Phần phụ thuộc máy thật UNVERIFIED tới 11. Tạm dừng 10.1A.
