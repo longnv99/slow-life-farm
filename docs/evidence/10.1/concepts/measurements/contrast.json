@@ -1,0 +1,449 @@
+{
+  "a": {
+    "text ink paper": {
+      "colors": [
+        "#283630",
+        "#F6F1E5"
+      ],
+      "ratio": 11.22
+    },
+    "text ink surface": {
+      "colors": [
+        "#283630",
+        "#fffdf8"
+      ],
+      "ratio": 12.44
+    },
+    "text ink tint": {
+      "colors": [
+        "#283630",
+        "#e2e9db"
+      ],
+      "ratio": 10.185
+    },
+    "text ink hover-bg": {
+      "colors": [
+        "#283630",
+        "#d9e5d6"
+      ],
+      "ratio": 9.713
+    },
+    "text on main": {
+      "colors": [
+        "#fffdf7",
+        "#28483D"
+      ],
+      "ratio": 9.904
+    },
+    "text onbad bad": {
+      "colors": [
+        "#ffffff",
+        "#94392e"
+      ],
+      "ratio": 7.282
+    },
+    "text muted off": {
+      "colors": [
+        "#465848",
+        "#e7e7dc"
+      ],
+      "ratio": 6.132
+    },
+    "text muted paper": {
+      "colors": [
+        "#465848",
+        "#F6F1E5"
+      ],
+      "ratio": 6.776
+    },
+    "text muted tint": {
+      "colors": [
+        "#465848",
+        "#e2e9db"
+      ],
+      "ratio": 6.15
+    },
+    "text hud-ink hud": {
+      "colors": [
+        "#fffdf5",
+        "#203e35"
+      ],
+      "ratio": 11.444
+    },
+    "text hud-line hud": {
+      "colors": [
+        "#f4d395",
+        "#203e35"
+      ],
+      "ratio": 8.102
+    },
+    "text accent paper": {
+      "colors": [
+        "#88531c",
+        "#F6F1E5"
+      ],
+      "ratio": 5.645
+    },
+    "control line surface": {
+      "colors": [
+        "#697b68",
+        "#fffdf8"
+      ],
+      "ratio": 4.458
+    },
+    "control line tint": {
+      "colors": [
+        "#697b68",
+        "#e2e9db"
+      ],
+      "ratio": 3.65
+    },
+    "control line paper": {
+      "colors": [
+        "#697b68",
+        "#F6F1E5"
+      ],
+      "ratio": 4.021
+    },
+    "control main paper": {
+      "colors": [
+        "#28483D",
+        "#F6F1E5"
+      ],
+      "ratio": 8.938
+    },
+    "control main tint": {
+      "colors": [
+        "#28483D",
+        "#e2e9db"
+      ],
+      "ratio": 8.113
+    },
+    "control hud-line hud": {
+      "colors": [
+        "#f4d395",
+        "#203e35"
+      ],
+      "ratio": 8.102
+    },
+    "control #ffffff #102921": {
+      "colors": [
+        "#ffffff",
+        "#102921"
+      ],
+      "ratio": 15.428
+    }
+  },
+  "b": {
+    "text ink paper": {
+      "colors": [
+        "#453D32",
+        "#F1E4C9"
+      ],
+      "ratio": 8.482
+    },
+    "text ink surface": {
+      "colors": [
+        "#453D32",
+        "#fff1d2"
+      ],
+      "ratio": 9.542
+    },
+    "text ink tint": {
+      "colors": [
+        "#453D32",
+        "#e7d6b2"
+      ],
+      "ratio": 7.454
+    },
+    "text ink hover-bg": {
+      "colors": [
+        "#453D32",
+        "#ffedb9"
+      ],
+      "ratio": 9.187
+    },
+    "text on main": {
+      "colors": [
+        "#fff8df",
+        "#4b6034"
+      ],
+      "ratio": 6.534
+    },
+    "text onbad bad": {
+      "colors": [
+        "#fff5dd",
+        "#923c27"
+      ],
+      "ratio": 6.68
+    },
+    "text muted off": {
+      "colors": [
+        "#5a482f",
+        "#e9ddc5"
+      ],
+      "ratio": 6.498
+    },
+    "text muted paper": {
+      "colors": [
+        "#5a482f",
+        "#F1E4C9"
+      ],
+      "ratio": 6.943
+    },
+    "text muted tint": {
+      "colors": [
+        "#5a482f",
+        "#e7d6b2"
+      ],
+      "ratio": 6.101
+    },
+    "text hud-ink hud": {
+      "colors": [
+        "#4b3725",
+        "#f6e6c6"
+      ],
+      "ratio": 9.108
+    },
+    "text hud-line hud": {
+      "colors": [
+        "#64452c",
+        "#f6e6c6"
+      ],
+      "ratio": 7.019
+    },
+    "text accent paper": {
+      "colors": [
+        "#8d482c",
+        "#F1E4C9"
+      ],
+      "ratio": 5.388
+    },
+    "text main paper": {
+      "colors": [
+        "#4b6034",
+        "#F1E4C9"
+      ],
+      "ratio": 5.52
+    },
+    "text main tint": {
+      "colors": [
+        "#4b6034",
+        "#e7d6b2"
+      ],
+      "ratio": 4.851
+    },
+    "control line surface": {
+      "colors": [
+        "#866749",
+        "#fff1d2"
+      ],
+      "ratio": 4.633
+    },
+    "control line tint": {
+      "colors": [
+        "#866749",
+        "#e7d6b2"
+      ],
+      "ratio": 3.62
+    },
+    "control line paper": {
+      "colors": [
+        "#866749",
+        "#F1E4C9"
+      ],
+      "ratio": 4.119
+    },
+    "control main paper": {
+      "colors": [
+        "#4b6034",
+        "#F1E4C9"
+      ],
+      "ratio": 5.52
+    },
+    "control main tint": {
+      "colors": [
+        "#4b6034",
+        "#e7d6b2"
+      ],
+      "ratio": 4.851
+    },
+    "control hud-line hud": {
+      "colors": [
+        "#64452c",
+        "#f6e6c6"
+      ],
+      "ratio": 7.019
+    },
+    "control #ffffff #102921": {
+      "colors": [
+        "#ffffff",
+        "#102921"
+      ],
+      "ratio": 15.428
+    }
+  },
+  "c": {
+    "text ink paper": {
+      "colors": [
+        "#F4E9D6",
+        "#192E29"
+      ],
+      "ratio": 11.934
+    },
+    "text ink surface": {
+      "colors": [
+        "#F4E9D6",
+        "#233b34"
+      ],
+      "ratio": 10.004
+    },
+    "text ink tint": {
+      "colors": [
+        "#F4E9D6",
+        "#142923"
+      ],
+      "ratio": 12.743
+    },
+    "text ink hover-bg": {
+      "colors": [
+        "#F4E9D6",
+        "#304d44"
+      ],
+      "ratio": 7.695
+    },
+    "text on main": {
+      "colors": [
+        "#142721",
+        "#D6B67D"
+      ],
+      "ratio": 8.083
+    },
+    "text onbad bad": {
+      "colors": [
+        "#311909",
+        "#f0b198"
+      ],
+      "ratio": 8.988
+    },
+    "text muted off": {
+      "colors": [
+        "#d0cbb9",
+        "#253831"
+      ],
+      "ratio": 7.654
+    },
+    "text muted paper": {
+      "colors": [
+        "#d0cbb9",
+        "#192E29"
+      ],
+      "ratio": 8.828
+    },
+    "text muted tint": {
+      "colors": [
+        "#d0cbb9",
+        "#142923"
+      ],
+      "ratio": 9.426
+    },
+    "text hud-ink hud": {
+      "colors": [
+        "#f7ecd9",
+        "#172a25"
+      ],
+      "ratio": 12.877
+    },
+    "text hud-line hud": {
+      "colors": [
+        "#e1c18d",
+        "#172a25"
+      ],
+      "ratio": 8.76
+    },
+    "text accent paper": {
+      "colors": [
+        "#D6B67D",
+        "#192E29"
+      ],
+      "ratio": 7.408
+    },
+    "text ink c1": {
+      "colors": [
+        "#F4E9D6",
+        "#3C3028"
+      ],
+      "ratio": 10.618
+    },
+    "text main c1": {
+      "colors": [
+        "#D6B67D",
+        "#3C3028"
+      ],
+      "ratio": 6.591
+    },
+    "text ink #233b34": {
+      "colors": [
+        "#F4E9D6",
+        "#233b34"
+      ],
+      "ratio": 10.004
+    },
+    "text main #233b34": {
+      "colors": [
+        "#D6B67D",
+        "#233b34"
+      ],
+      "ratio": 6.21
+    },
+    "control line surface": {
+      "colors": [
+        "#97a79a",
+        "#233b34"
+      ],
+      "ratio": 4.758
+    },
+    "control line tint": {
+      "colors": [
+        "#97a79a",
+        "#142923"
+      ],
+      "ratio": 6.06
+    },
+    "control line paper": {
+      "colors": [
+        "#97a79a",
+        "#192E29"
+      ],
+      "ratio": 5.676
+    },
+    "control main paper": {
+      "colors": [
+        "#D6B67D",
+        "#192E29"
+      ],
+      "ratio": 7.408
+    },
+    "control main tint": {
+      "colors": [
+        "#D6B67D",
+        "#142923"
+      ],
+      "ratio": 7.91
+    },
+    "control hud-line hud": {
+      "colors": [
+        "#e1c18d",
+        "#172a25"
+      ],
+      "ratio": 8.76
+    },
+    "control #ffffff #102921": {
+      "colors": [
+        "#ffffff",
+        "#102921"
+      ],
+      "ratio": 15.428
+    }
+  }
+}

@@ -1,14 +1,14 @@
 # Giao diện Cozy · chuẩn Phase 10
 
-**Đích**. Từ cảnh chơi luôn biết đang cầm gì, sẽ tác động vào đâu, đã ghi chưa và cách hủy. Kế thừa [UX_ART](UX_ART.md) và [ma trận](INTERACTION_MATRIX.md). Hệ token bên dưới là đặc tả, CSS hiện tại chưa áp dụng đồng bộ.
+**Đích**. Từ cảnh chơi luôn biết đang cầm gì, sẽ tác động vào đâu, đã ghi chưa và cách hủy. Kế thừa [UX_ART](UX_ART.md) và [ma trận](INTERACTION_MATRIX.md). [D131](DECISIONS.md#d131) chốt **Cozy Soft Glass**. [Sáu màn](evidence/10.1/soft-glass/README.md) · [Tất cả token và thành phần](evidence/10.1/soft-glass/system.md) · [Kiểm chứng](evidence/10.1/soft-glass/verification.md). Đã áp dụng trong prototype vòng 2. Chưa đổi CSS game.
 
 | Nhóm | Quy ước | Kiểm thử |
 |---|---|---|
-| Màu | Nền kem #F5F1E8, chữ/hành động xanh rừng #344E41, phụ xô thơm #A3B18A, gỗ #BC9B78, nhấn vàng #DDAE72. Nền tối đặc đủ cho HUD. Cảnh báo có icon và câu hướng dẫn. | Đo trên nền sáng nhất, tối nhất, mưa, đủ 4,5:1 chữ thường và 3:1 chữ lớn, viền focus và thành phần cần nhận diện. Không dựa vào màu. |
-| Chữ | Serif hệ thống cho tiêu đề 24/30, sans hệ thống cho nội dung 16/24, nhãn gọn 14/20 CSS px. Số thẳng cột khi so lượng/giá. | Dấu tiếng Việt đủ, không cắt dòng, tên dài, số lớn, phóng chữ 200% vẫn thao tác và cuộn được. |
-| Khoảng và cỡ | Đơn vị 4, khoảng 8/12/16/24/32, icon 20–24, vùng bấm ≥44×44 CSS px. Tách hai thao tác trái nghĩa. | Đo rect gồm vùng bấm thực, mép safe area, bàn phím ảo, xoay ngang/dọc. |
+| Màu | Kính kem rgba(239,226,201,.66), chữ #162F1C, kem #FFF4DB, xanh rừng #283F26, sage #A3B18A, gỗ #BC9B78, champagne #FFCF77. Một lớp blur khu trú mỗi bảng. Fallback đặc #EDDFC6 và gợi ý #233F29. Cảnh báo có icon và câu hướng dẫn. | Đo trên nền sáng nhất, tối nhất, mưa, đủ 4,5:1 chữ thường và 3:1 chữ lớn, viền focus và thành phần cần nhận diện. Không dựa vào màu. |
+| Chữ | Be Vietnam Pro 500/700 cho toàn bộ chữ chức năng. Ở 1672×940, tiêu đề khoảng 57–64 px, nhãn 31–39, giải thích 18–26. Thu gọn theo màn. Số so lượng dùng ô 0,72 em. Logo viết tay riêng với huy hiệu hồ và thông. | Dấu tiếng Việt đủ, không cắt dòng, tên dài, số lớn, phóng chữ 200% vẫn thao tác và cuộn được. |
+| Khoảng và cỡ | Đơn vị 4, khoảng 8/12/16/24/32, minh họa vật thể nổi theo tỷ lệ của slot, ký hiệu thao tác nét gọn, vùng bấm ≥44×44 CSS px. Tách hai thao tác trái nghĩa. | Đo rect gồm vùng bấm thực, mép safe area, bàn phím ảo, xoay ngang/dọc. |
 | Thành phần | Nút chính, phụ, nguy hiểm, icon có tên, slot, item, tabs, bộ đếm, slider, progress, toast, tooltip, inspector, dialog. | Default, hover nếu có, focus-visible, pressed, selected, disabled có lý do, pending, success, empty, error và retry an toàn. |
-| Chuyển động | Thử 120–200 ms cho mở/đóng, press phản hồi ngay. Tắt trượt và zoom khi giảm chuyển động. | Nhiều thao tác nhanh chỉ gửi một lệnh. Đóng trả focus đúng vị trí. |
+| Chuyển động | Phản hồi 145 ms, nhấn tức thì. Giảm rung camera độc lập với H17, môi trường, lò và tay. Giảm toàn cục theo OS/Bật/Tắt giữ lựa chọn riêng theo [10.2](../phases/10.2-shell.md#motion). | Nhiều thao tác nhanh chỉ gửi một lệnh. Đóng trả focus đúng vị trí. |
 
 ## Bản đồ luồng và tiêu chí giảm thao tác
 

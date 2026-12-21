@@ -1,0 +1,463 @@
+{
+  "browser": "156.0.8078.79",
+  "backgrounds": {
+    "shared/V2-day.webp": 351516,
+    "shared/V2-night.webp": 210176,
+    "shared/V2-rain.webp": 289804,
+    "shared/V4-day.webp": 221900,
+    "shared/V4-night.webp": 122904,
+    "shared/V4-rain.webp": 178708,
+    "shared/flowers.webp": 222850,
+    "shared/hen.webp": 293858,
+    "../../09.8B/refinement/path.webp": 235694,
+    "../../09.8B/refinement/night.webp": 134356,
+    "../../09.8B/refinement/wet.webp": 223992
+  },
+  "a": {
+    "css": {
+      "raw": 17860,
+      "gzip": 5672
+    },
+    "js": {
+      "raw": 34270,
+      "gzip": 13729
+    },
+    "sprite": {
+      "raw": 3823,
+      "gzip": 1238
+    },
+    "artIncludedInJS": {
+      "raw": 6049,
+      "gzip": 2847
+    },
+    "font": {
+      "raw": 52224,
+      "gzip": 52280
+    },
+    "html": {
+      "raw": 4313,
+      "gzip": 1519
+    },
+    "off": {
+      "layout": 16.648,
+      "paint": 7.64,
+      "style": 26.391,
+      "samples": [
+        {
+          "open": true,
+          "dom": 21.9,
+          "raf": 30.8,
+          "settled": 30.9,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 7.6,
+          "raf": 19.9,
+          "settled": 20.1,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 5.7,
+          "raf": 21.7,
+          "settled": 21.8,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 4,
+          "raf": 17.3,
+          "settled": 17.4,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 11.4,
+          "raf": 17,
+          "settled": 17,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 8,
+          "raf": 24.6,
+          "settled": 24.9,
+          "elements": 134
+        }
+      ],
+      "dom": [
+        11.4,
+        7.6
+      ],
+      "raf": [
+        21.7,
+        19.9
+      ],
+      "settled": [
+        21.8,
+        20.1
+      ]
+    },
+    "hoverPressChildChanges": 0,
+    "on": {
+      "layout": 11.749,
+      "paint": 15.843,
+      "style": 21.985,
+      "samples": [
+        {
+          "open": true,
+          "dom": 19.8,
+          "raf": 23,
+          "settled": 240.3,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 5,
+          "raf": 12.8,
+          "settled": 175.6,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 4.9,
+          "raf": 18,
+          "settled": 183.7,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 4.8,
+          "raf": 17.1,
+          "settled": 150.1,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 5,
+          "raf": 16.5,
+          "settled": 183.3,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 5.8,
+          "raf": 19.7,
+          "settled": 150.3,
+          "elements": 134
+        }
+      ],
+      "dom": [
+        5,
+        5
+      ],
+      "raf": [
+        18,
+        17.1
+      ],
+      "settled": [
+        183.7,
+        150.3
+      ]
+    }
+  },
+  "b": {
+    "css": {
+      "raw": 21371,
+      "gzip": 7059
+    },
+    "js": {
+      "raw": 34270,
+      "gzip": 13729
+    },
+    "sprite": {
+      "raw": 4132,
+      "gzip": 1370
+    },
+    "artIncludedInJS": {
+      "raw": 6049,
+      "gzip": 2847
+    },
+    "font": {
+      "raw": 100344,
+      "gzip": 100456
+    },
+    "html": {
+      "raw": 4624,
+      "gzip": 1660
+    },
+    "off": {
+      "layout": 46.73,
+      "paint": 9.114,
+      "style": 47.199,
+      "samples": [
+        {
+          "open": true,
+          "dom": 54.2,
+          "raf": 59.3,
+          "settled": 59.4,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 27.8,
+          "raf": 33,
+          "settled": 33.2,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 13.8,
+          "raf": 51.8,
+          "settled": 52,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 4.7,
+          "raf": 16.6,
+          "settled": 16.8,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 5.9,
+          "raf": 16.8,
+          "settled": 16.8,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 3.6,
+          "raf": 17.1,
+          "settled": 17.1,
+          "elements": 134
+        }
+      ],
+      "dom": [
+        13.8,
+        4.7
+      ],
+      "raf": [
+        51.8,
+        17.1
+      ],
+      "settled": [
+        52,
+        17.1
+      ]
+    },
+    "hoverPressChildChanges": 0,
+    "on": {
+      "layout": 25.041,
+      "paint": 25.127,
+      "style": 33.594,
+      "samples": [
+        {
+          "open": true,
+          "dom": 25.7,
+          "raf": 34.3,
+          "settled": 341.9,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 6.3,
+          "raf": 16.4,
+          "settled": 199.3,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 7.3,
+          "raf": 16.9,
+          "settled": 290.1,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 10.8,
+          "raf": 13.2,
+          "settled": 204.2,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 5.7,
+          "raf": 16.7,
+          "settled": 308.1,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 5.5,
+          "raf": 18.2,
+          "settled": 200.2,
+          "elements": 134
+        }
+      ],
+      "dom": [
+        7.3,
+        6.3
+      ],
+      "raf": [
+        16.9,
+        16.4
+      ],
+      "settled": [
+        308.1,
+        200.2
+      ]
+    }
+  },
+  "c": {
+    "css": {
+      "raw": 20388,
+      "gzip": 6667
+    },
+    "js": {
+      "raw": 34270,
+      "gzip": 13729
+    },
+    "sprite": {
+      "raw": 3574,
+      "gzip": 1104
+    },
+    "artIncludedInJS": {
+      "raw": 6049,
+      "gzip": 2847
+    },
+    "font": {
+      "raw": 99004,
+      "gzip": 99020
+    },
+    "html": {
+      "raw": 4067,
+      "gzip": 1385
+    },
+    "off": {
+      "layout": 41.406,
+      "paint": 7.177,
+      "style": 29.194,
+      "samples": [
+        {
+          "open": true,
+          "dom": 50.1,
+          "raf": 53.9,
+          "settled": 54.4,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 19.5,
+          "raf": 22.8,
+          "settled": 22.9,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 7,
+          "raf": 16.9,
+          "settled": 17,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 5.3,
+          "raf": 16.6,
+          "settled": 16.8,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 7.3,
+          "raf": 25.7,
+          "settled": 25.8,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 5.1,
+          "raf": 16.2,
+          "settled": 16.2,
+          "elements": 134
+        }
+      ],
+      "dom": [
+        7.3,
+        5.3
+      ],
+      "raf": [
+        25.7,
+        16.6
+      ],
+      "settled": [
+        25.8,
+        16.8
+      ]
+    },
+    "hoverPressChildChanges": 0,
+    "on": {
+      "layout": 22.219,
+      "paint": 16.919,
+      "style": 31.383,
+      "samples": [
+        {
+          "open": true,
+          "dom": 22.3,
+          "raf": 25.1,
+          "settled": 299.9,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 5.9,
+          "raf": 16.7,
+          "settled": 3467.8,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 10.7,
+          "raf": 17.2,
+          "settled": 289.8,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 6.8,
+          "raf": 17.1,
+          "settled": 3466.3,
+          "elements": 134
+        },
+        {
+          "open": true,
+          "dom": 4.8,
+          "raf": 21.2,
+          "settled": 281.9,
+          "elements": 207
+        },
+        {
+          "open": false,
+          "dom": 5,
+          "raf": 14.4,
+          "settled": 3464.3,
+          "elements": 134
+        }
+      ],
+      "dom": [
+        10.7,
+        5.9
+      ],
+      "raf": [
+        21.2,
+        16.7
+      ],
+      "settled": [
+        289.8,
+        3466.3
+      ]
+    }
+  }
+}

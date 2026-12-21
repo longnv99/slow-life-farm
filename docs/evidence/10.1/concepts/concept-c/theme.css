@@ -1,0 +1,84 @@
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(../shared/fonts/lora-vietnamese-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(../shared/fonts/lora-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+ --c0:#192E29;--c1:#3C3028;--c2:#D6B67D;--c3:#F4E9D6;--c4:#829A9A;
+ --paper:var(--c0);--ink:var(--c3);--main:var(--c2);--on:#142721;--highlight:#fff9e9;
+ --line:#97a79a;--surface:#233b34;--hover-bg:#304d44;--accent:var(--main);--tint:#142923;
+ --muted:#d0cbb9;--off:#253831;--bad:#f0b198;--onbad:#311909;
+ --hud:#172a25;--hud-ink:#f7ecd9;--hud-line:#e1c18d;
+ --display:Lora,Georgia,serif;--weight:520;--radius:2px;--corner:2px;--gap:12px;
+ --border:1px solid var(--main);--shadow:0 12px 28px #150c0938;--ghost:.5;
+ --icon:22px;--stroke:1.45;--cap:round;--joint:miter;--overlay:#06160f66;
+ --panel-z:2;--modal-z:5;--toast-z:7;--hover:150ms;--press:100ms;--open:260ms;--close:210ms;--tab:190ms;--toast:245ms;
+ --ease:cubic-bezier(.16,.82,.3,1);--from:translateX(23px);--to:translateX(-16px);--turn:translateX(10px)
+}
+.paper{background:#192e29;background:rgba(18,38,33,.965);outline:1px solid #d6b67d55;outline-offset:-7px}
+h1,h2{color:var(--ink)}
+h2,.vista,.edition,.metadata,.brand div{color:var(--c2)}
+header{padding-bottom:12px;border-bottom:1px solid #d6b67d6e}
+.cover,.stopped{width:min(100%,480px)}
+.cover .brand h1{font-size:clamp(2.55rem,5vw,4.8rem);letter-spacing:.01em}
+.cover .brand div{letter-spacing:.23em;font-weight:600}
+.cover .vista{width:174px}
+.menuitems button:not(.primary),.categories button:not([aria-pressed=true]),.record:not([aria-pressed=true]){
+ background:none;border-color:transparent;border-bottom-color:#d6b67d66;font-weight:600}
+.menuitems button:hover,.categories button:hover{color:var(--c2)}
+.menuitems button.primary{color:var(--on)}
+.menuitems button:after{content:"";width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg);margin-left:auto}
+.hud .mask{background:#142721f5;border-width:0 0 1px}
+.hud .prompt{border-width:1px 0}
+.hud .hotbar{border:0;background:none;gap:6px}
+.hud .hotbar button{background:var(--hud);border:1px solid var(--hud-line)}
+.entry{background:var(--c1);border:1px solid var(--c2)}
+aside{border-left:1px solid var(--main)}
+.itemhead{flex-direction:row}
+.tab{background:none;border-width:0 0 1px}
+.tab[aria-pressed=true]{background:var(--main)}
+@media(min-width:901px) and (min-height:531px){
+ #app.menu{justify-content:flex-start;background:linear-gradient(90deg,#0a1b18fa 0%,#122722f2 29%,#132420ed 42%,transparent 68%);padding-left:6%}
+ .cover{background:none;border:none;outline:0;box-shadow:none;width:35vw;max-width:510px;padding:24px 0}
+ .cover .menuitems{margin:36px auto 0;width:80%;gap:5px}
+ .cover .menuitems button{font-size:1.125rem}
+ .cover .edition{letter-spacing:.18em}
+ #app:is(.pause,.settings,.journal,.bag){justify-content:flex-end;padding-right:3vw;background:linear-gradient(90deg,#121b1111,#0c1615a8)}
+ .pausehead .vista{margin-bottom:20px}
+ .pausehead h1{font-size:2.25rem}
+ .stopped{width:410px}
+ .wide{width:min(850px,80vw)}
+ .inventory .spread,.journal .spread{grid-template-columns:1fr 1.25fr}
+ .inventory aside,.journal .entry{order:-1}
+ .inventory .itemhead{flex-direction:column}
+ .inventory .itemhead .art{width:154px}
+ .fishing{width:720px}
+ .fishing .catch{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:18px 0}
+ .hud .clock{left:30px;top:24px}
+ .hud nav{right:30px;top:24px}
+ .hud .hotbar{bottom:26px}
+ .hud .seeds{bottom:104px}
+ .hud .prompt{top:58%}
+}
+@media(max-height:530px){
+ .cover .brand h1{font-size:2rem}
+ .cover .brand div{letter-spacing:.08em}
+ .menuitems{gap:6px}
+}
+@media(max-width:900px){.hud .hotbar{gap:3px}}
+@keyframes settle{to{opacity:.95}}
+@media(hover:hover){
+ .hud .clock,.hud nav:not(:hover,:focus-within){animation:settle 450ms ease 3s both}
+}

@@ -1,5 +1,13 @@
 # Known issues
 
+## 10.1 · D131 · Vòng 2
+
+[UI-01 PARTIAL](evidence/10.1/soft-glass/verification.md) · Khắc phục lỗi bố cục chữ lớn, nút tạm dừng và độ tương phản số lượng trên mẫu. HUD thường che 9,23–12,14% desktop và 21,05% ngang 667, vượt mục tiêu đề xuất. Có một rAF đóng túi đầu 319,6 ms với kính trên Cloud. Chưa xác nhận nguyên nhân hay chi phí trên GPU thật. [D132](DECISIONS.md#d132) đã đổi hướng nhìn vào cầu và cabin. Cần duyệt lại khung ngang, dọc, logo và icon. Chưa có kiểm tích hợp, thiết bị hoặc playtest. Các vấn đề sản phẩm, FAIL và queue cũ giữ nguyên.
+
+## 10.1 · D130 · Chưa nghiệm thu
+
+[UX01–20](evidence/10.1/concepts/ux-issue-mapping.md) đều còn mở trong sản phẩm. Đã khắc phục các lỗi phát hiện riêng trên mẫu về cỡ chữ, bấm lặp và vùng hạt. [Giới hạn](evidence/10.1/concepts/accessibility.md) gồm tầm ngón, zoom thật, nền động, số lệnh còn thiếu trên HUD, chuyển tiếp sang guard, H17 và dữ liệu thật. [Chi phí](evidence/10.1/concepts/performance.md) cần đo lại khi tích hợp. Không đổi gate hoặc queue.
+
 ## 10.0 · UI-00 PARTIAL
 
 [UX01–20](evidence/10.0/issues.md) có 0 P0, 1 P1, 16 P2 và 3 P3. UX01 cần kéo lại ở mép, chưa đủ bằng chứng WASD giảm tốc mạnh. UX02/03/04 liên quan Back, focus và cá chờ. [UX20](evidence/10.0/motion.md) ảnh hưởng H17, lò và haptic. UX18 là giả thuyết. Chưa sửa hoặc đóng vấn đề. [Phân công và kế hoạch kiểm lại](evidence/10.0/recommendations.md). Dữ liệu thật, mất điện khi ghi, thiết bị thật và chơi lâu chưa được kiểm ở lượt này.
