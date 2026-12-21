@@ -91,19 +91,26 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   resume()
   const ready = async () => {
     await page.locator('footer').waitFor({state: 'visible'})
-    await expect(page.locator('html')).toHaveAttribute('data-skip-frame', 'true')
-    await expect(page.locator('html')).toHaveAttribute('data-accepted', 'true')
-    expect(await page.evaluate(() => ['test:main', 'H17:start', 'H17:complete'].map(name =>
-      performance.getEntriesByName(name).length))).toEqual([1, 1, 1])
+    // Observe the handoff together. On software, each serial protocol
+    // round trip can spend another 5–9 seconds waiting on the renderer.
+    const handoff = await page.evaluate(() => ({
+      skipFrame: document.documentElement.dataset.skipFrame,
+      accepted: document.documentElement.dataset.accepted,
+      marks: ['test:main', 'H17:start', 'H17:complete'].map(name =>
+        performance.getEntriesByName(name).length),
+    }))
+    expect(handoff).toEqual({ skipFrame: 'true', accepted: 'true', marks: [1, 1, 1] })
     await page.keyboard.down('Space')
     await page.keyboard.up('Space')
-    await expect(page.locator('.place')).toContainText('Nhà gỗ')
-    await expect(page.locator('.wake-skip')).toHaveCount(0)
-    await expect(page.locator('html')).toHaveAttribute('data-bound', 'true')
-    await expect(page.locator('.aim')).toBeVisible()
-    await expect(page.locator('html')).toHaveAttribute('data-first-frame', 'true')
-    await expect(status).toHaveCount(0)
-    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await Promise.all([
+      expect(page.locator('.place')).toContainText('Nhà gỗ'),
+      expect(page.locator('.wake-skip')).toHaveCount(0),
+      expect(page.locator('html')).toHaveAttribute('data-bound', 'true'),
+      expect(page.locator('.aim')).toBeVisible(),
+      expect(page.locator('html')).toHaveAttribute('data-first-frame', 'true'),
+      expect(status).toHaveCount(0),
+      expect(page.getByRole('dialog')).toHaveCount(0),
+    ])
   }
   await ready()
   await expect(page.locator('html')).toHaveAttribute('data-bound', 'true')
