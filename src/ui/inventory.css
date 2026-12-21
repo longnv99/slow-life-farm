@@ -140,3 +140,10 @@ dialog.cozy .quantity button[aria-label] {font-size:20px;padding-block:3px;line-
 @media(max-width:620px) and (min-height:650px){
  dialog.cozy .stock-detail button {margin-top:16px;min-height:44px}
 }
+@media(min-width:851px) and (min-height:541px){
+ .stock-list {margin-bottom:-15px}
+ .stock-grid {padding-bottom:3px}
+}
+@media(min-width:621px) and (max-height:540px){
+ dialog.cozy .stock-detail button {margin-right:10px}
+}

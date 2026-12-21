@@ -1,3 +1,4 @@
+import { adjust } from '../inventory/items'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
 import type { Input, Supply } from '../input/input'
@@ -209,6 +210,7 @@ export function PlotActions({plot,farm,input,time}:{plot:Plot;farm:Farm;input:In
   const [closed,setClosed]=useState(false)
   const crop=plot.cropId
   const ripe=stage(plot)==='mature'
+  const canPick=ripe && crop && !!adjust(farm.inventory,{[crop]:crops[crop].yield})
   const water=plot.tilled && plot.moisture<100 && time-plot.wateredAt>=balance.cooldown
   const feed=crop && !ripe && !plot.fertilized && farm.inventory.fertilizer!>0
   function run(tool?:number | {supply:Supply}) {
@@ -222,8 +224,8 @@ export function PlotActions({plot,farm,input,time}:{plot:Plot;farm:Farm;input:In
     <div><Picture name={crop || 'sprout'}/><b>{crop ? crops[crop].name : names[stage(plot)]}</b>
       <button aria-label="Đóng thao tác" onClick={()=>setClosed(true)}>×</button></div>
     {!plot.tilled && <button onClick={()=>run(1)}><Picture name="hoe"/>Xới đất</button>}
-    {plot.tilled && !crop && <button onClick={()=>input.send(2)}><Picture name="seed"/>Chọn hạt</button>}
-    {ripe && <button onClick={()=>run(4)}><Picture name="basket"/>Thu hoạch</button>}
+    {plot.tilled && !crop && varieties.some(id=>farm.inventory[seed(id)]) && <button onClick={()=>input.send(2)}><Picture name="seed"/>Chọn hạt</button>}
+    {canPick && <button onClick={()=>run(4)}><Picture name="basket"/>Thu hoạch</button>}
     {water && <button onClick={()=>run(3)}><Picture name="water"/>Tưới nước</button>}
     {feed && <button onClick={()=>run({supply:'fertilizer'})}><Picture name="fertilizer"/>Bón phân</button>}
     <button onClick={()=>run()}><Picture name="inspect"/>{crop?'Xem cây':'Xem đất'}</button>
