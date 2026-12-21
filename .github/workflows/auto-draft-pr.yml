@@ -5,13 +5,19 @@ on:
     branches:
       - 'phase/**'
       - 'codex/**'
+      - 'feature/**'
+      - 'fix/**'
+      - 'chore/**'
+      - 'refactor/**'
+      - 'docs/**'
+      - 'perf/**'
+      - 'test/**'
   workflow_dispatch:
     inputs:
       source:
         description: Nhánh nguồn trong cùng repo (chạy workflow từ main)
         required: true
         type: string
-        default: chore/integrate-astra-reference-skill
       title:
         description: Tiêu đề nếu cần thay tên nhánh
         type: string
@@ -40,9 +46,12 @@ jobs:
        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    outputs:
+      created_draft: ${{ steps.create.outputs.created_draft }}
     steps:
       # Chỉ dùng metadata của GitHub. Không checkout hay chạy mã từ nhánh nguồn.
       - name: Kiểm tra nhánh và tạo Draft PR vào main
+        id: create
         shell: python
         env:
           GH_TOKEN: ${{ github.token }}
@@ -72,8 +81,10 @@ jobs:
                   print(message, file=out)
               sys.exit(0)
 
-          if branch != astra and not re.fullmatch(r"(phase|codex)/[A-Za-z0-9._/-]+", branch):
-              sys.exit("Chỉ hỗ trợ phase/*, codex/* và nhánh Astra đã chỉ định.")
+          prefixes = ("phase", "codex", "feature", "fix", "chore", "refactor", "docs", "perf", "test")
+          prefix, _, name = branch.partition("/")
+          if prefix not in prefixes or not re.fullmatch(r"[A-Za-z0-9._-][A-Za-z0-9._/-]*", name):
+              sys.exit("Tên nhánh không hợp lệ. Dùng một trong các tiền tố " + ", ".join(prefixes))
           if ".." in branch or "//" in branch or branch.endswith("/"):
               sys.exit("Tên nhánh không hợp lệ.")
 
@@ -114,6 +125,14 @@ jobs:
                       or pr["head"]["ref"] != branch or pr["head"]["sha"] != sha
                       or (created and not pr["draft"])):
                   sys.exit("PR hoặc SHA đã thay đổi. Kiểm tra trên GitHub trước khi tiếp tục.")
+              # Chỉ báo khi POST trả về Draft đã xác minh. Không báo lại PR tìm thấy qua GET.
+              if created:
+                  notice = {
+                      "number": pr["number"], "title": pr["title"],
+                      "head": {"ref": branch, "sha": sha}, "base": {"ref": "main"},
+                  }
+                  with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                      print("created_draft=" + json.dumps(notice), file=out)
               status = "Draft" if pr["draft"] else "Ready for review"
               finish(("Đã tạo " if created else "Giữ nguyên ") + status + " · " + pr["html_url"])
 
@@ -153,3 +172,14 @@ jobs:
                   verify(existing)
               raise
           verify(result, created=True)
+
+  notify-draft:
+    needs: draft
+    if: needs.draft.outputs.created_draft != ''
+    permissions: {}
+    uses: ./.github/workflows/telegram.yml
+    with:
+      created_draft: ${{ needs.draft.outputs.created_draft }}
+    secrets:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
