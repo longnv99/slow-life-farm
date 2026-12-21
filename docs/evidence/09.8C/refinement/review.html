@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Một sáng bên hồ · 09.8C</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e7;color:#1f392f;font:16px/1.55 system-ui,sans-serif}
+main,header,footer{max-width:1380px;margin:auto;padding:0 clamp(14px,4vw,64px)}
+header{padding-block:24px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;font-size:.85rem;font-weight:650;letter-spacing:.06em}
+a{color:#784825;text-underline-offset:4px}
+h1{font:normal clamp(32px,5vw,58px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:.2em 0 .3em}
+nav,.controls,footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav{margin-block:20px}button,select{background:#fffaf1;color:inherit;min-height:48px;border-radius:9px;border:1px solid #cfc5ad;font:inherit;padding:8px 14px;cursor:pointer;font-size:15px}
+button:hover{border-color:#265c47}button[aria-pressed=true],#play{background:#245543;border-color:#245543;color:white}
+:focus-visible{outline:3px solid #bb6526;outline-offset:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0;min-width:0}figcaption{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14px}
+.panel{aspect-ratio:854/480;border-radius:10px;overflow:hidden;background:#101a16;display:grid;place-items:center}
+video,img{width:100%;height:100%;object-fit:contain;min-height:0;display:block}.close video{transform:scale(1.45);transform-origin:50% 76%}
+[hidden]{display:none!important}input{min-width:80px;accent-color:#245543;flex:1;height:48px;cursor:pointer}
+output{font-variant-numeric:tabular-nums;min-width:72px;text-align:center}
+.controls{margin-top:8px}#note{margin:12px 0 0;max-width:90ch}#kind{color:#704829;font-size:14px;margin:8px 0}
+footer{border-top:1px solid #cfc5ad;margin-block:24px;padding-block:18px;gap:18px}
+@media(max-width:760px){header{padding-block:12px}nav{flex-wrap:nowrap;overflow-x:auto;padding-block:5px;margin-block:6px}nav button{white-space:nowrap}.pair{grid-template-columns:1fr;gap:8px}.controls{gap:6px}.controls button,select{padding:6px 11px}input{order:5;flex-basis:75%}output{order:6}figcaption{font-size:13px}h1{font-size:31px}}
+</style>
+<header><span>SLOW LIFE　 /　 LAKESIDE FARM RETREAT</span><a href="../review.html">Hồ sơ D125</a></header>
+<main>
+<h1>Một sáng bên hồ</h1>
+<div>09.8C　·　So sánh chuyển động trong cabin　·　Chờ chủ dự án duyệt</div>
+<nav aria-label="Các đoạn so sánh"></nav>
+<div class="pair">
+<figure><figcaption><b>Trước　·　D125</b><a>Video gốc</a></figcaption><div class="panel"><video playsinline muted preload="metadata"></video><img hidden alt="Tư thế đứng khi tắt hoạt cảnh trên 7e9d76d"></div></figure>
+<figure><figcaption><b>Sau　·　D126</b><a>Video gốc</a></figcaption><div class="panel"><video playsinline muted preload="metadata"></video><img hidden alt="Tư thế đứng ngay khi tắt hoạt cảnh trên bản mới"></div></figure>
+</div>
+<div class="controls">
+<button id="play">Phát cả hai</button>
+<button id="back" aria-label="Lùi một phần mười giây">−0,1 s</button>
+<button id="next" aria-label="Tiến một phần mười giây">+0,1 s</button>
+<select aria-label="Tốc độ"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select>
+<input aria-label="Vị trí trên timeline" type="range" min="0" max="5.4" step=".01" value="0">
+<output>0,00 s</output>
+</div>
+<p id="note" aria-live="polite"></p>
+<p id="kind"></p>
+</main>
+<footer><a href="README.md">Hướng dẫn</a><a href="performance.md">Đo khởi động</a><a href="timeline.md">Timeline</a><a href="tests.md">Kiểm thử</a><a href="snapshots.json">Snapshot</a></footer>
+<script>
+const chapters=[
+ ['Toàn cảnh','full',0,5.43,'Từ gối đến bước đầu tiên. Mốc 5 giây là lúc giao điều khiển. Hai bản giữ nguyên góc nhìn đã đặt.'],
+ ['Tay và chăn','full',1.65,3.55,'Phóng cả hai khung 1,45× để xem lòng bàn tay ép mép chăn, đẩy về phía chân rồi nhả. Thử 0,25× quanh giây 2,31.'],
+ ['Ngồi và đứng','full',2.7,5.1,'Nhìn về cửa kính trước khi xoay hông. Chú ý độ hạ đầu khi dồn trọng lượng lên bàn chân.'],
+ ['Giao điều khiển','full',4.5,5.43,'Theo dõi cạnh cửa sổ và đường chân tường khi HUD xuất hiện. Sau đó người chơi giữ W.'],
+ ['Bỏ qua','tap',1.7,2.93,'Chạm thật trong Chromium giả lập ở giây 2,5. Số đo độ trễ Skip riêng dùng lệnh click ngay khi nút xuất hiện.'],
+ ['Tắt hoạt cảnh','off',0,0,'Ảnh trùng pixel từ hai runtime khi HUD đã gắn, chưa có bước mô phỏng. Đọc trace để kiểm tra khung hình đầu nằm hay đứng.'],
+ ['Cảm ứng','touch',0,5.13,'Khung ngang 844 × 390, V5. Hai lần chèn khung tạm dừng và tiếp tục quanh giây 3 khiến hai bản lệch nhẹ từ đoạn này.'],
+ ['Ban đêm','night',0,3.2,'V6, bỏ qua bằng Space khi chạm chăn, giữ Space rồi tiến lên. Ánh sáng theo trạng thái trong game.'],
+ ['Giảm chuyển động','steady',0,.9,'Máy quay đứng yên và sáng dần trong khoảng 0,85 giây.'],
+ ['Nghỉ H06','rest',0,2.8,'Dùng E nằm nghỉ rồi rời giường. So sánh tư thế và trạng thái HUD. Thời điểm thao tác giữa hai lần thu hơi khác nhau.'],
+ ['Thời gian thực','live',0,0,'Dùng điều khiển riêng của mỗi video. Hai phiên khác thời gian tải và chi phí ghi hình. Quan sát các khoảng đứng hình, đối chiếu với số đo không ghi video.']
+]
+const find=s=>document.querySelector(s),videos=[...document.querySelectorAll('video')],slider=find('input'),play=find('#play')
+let end=0,start=0,running=false,generation=0
+function pause(){running=false;videos.forEach(v=>v.pause());play.textContent='Phát cả hai'}
+function label(t){slider.value=t;find('output').textContent=t.toFixed(2).replace('.',',')+' s'}
+function seek(t){pause();t=Math.max(start,Math.min(end,t));videos.forEach(v=>v.currentTime=t);label(t)}
+function choose(i){
+ pause();generation++
+ const [title,file,from,to,note]=chapters[i],live=file==='live',image=file==='off'
+ start=from;end=to
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+ find('.pair').classList.toggle('close',i===1)
+ find('.controls').hidden=image||live
+ slider.min=from;slider.max=to;label(from)
+ videos.forEach((v,j)=>{
+  const pic=v.nextElementSibling,a=v.closest('figure').querySelector('a')
+  v.hidden=image;pic.hidden=!image;v.controls=live
+  if(image)pic.src=a.href='off.webp'
+  else{
+   const path=(j?'':'../')+file+'.mp4'
+   if(v.getAttribute('src')!==path)v.src=path
+   a.href=path
+   if(i===0){
+    v.poster=j?'contact.webp':'../touch.webp'
+    v.load()
+   }else{
+    v.removeAttribute('poster')
+    v.currentTime=from
+   }
+  }
+  a.textContent=image?'Ảnh gốc':'Video gốc'
+ })
+ find('#note').textContent=note
+ find('#kind').textContent='Chromium · SwiftShader · '+(image?'Ảnh tĩnh':live?'Ghi realtime':'Lấy mẫu theo timeline, không dùng để kết luận FPS')+' · Không có track âm thanh.'
+ play.setAttribute('aria-label','Phát hoặc dừng cả hai video '+title)
+}
+chapters.forEach(([title],i)=>{const b=document.createElement('button');b.textContent=title;b.onclick=()=>choose(i);find('nav').append(b)})
+play.onclick=async()=>{
+ if(running)return pause()
+ if(videos[0].currentTime>=end-.025||videos.some(v=>v.ended))seek(start)
+ running=true;play.textContent='Tạm dừng'
+ const id=generation
+ try{await Promise.all(videos.map(v=>v.play()))}catch{if(id===generation)pause();return}
+ function tick(){
+  if(!running||id!==generation)return
+  const [a,b]=videos,t=a.currentTime
+  if(t>=end||a.ended||b.ended)return seek(end)
+  if(Math.abs(t-b.currentTime)>.12&&!b.seeking)b.currentTime=t
+  label(t);requestAnimationFrame(tick)
+ }
+ tick()
+}
+slider.oninput=()=>seek(Number(slider.value))
+find('#back').onclick=()=>seek(videos[0].currentTime-.1)
+find('#next').onclick=()=>seek(videos[0].currentTime+.1)
+find('select').onchange=e=>videos.forEach(v=>v.playbackRate=Number(e.target.value))
+choose(0)
+</script>
+</html>

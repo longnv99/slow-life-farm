@@ -578,3 +578,11 @@ Chủ dự án duyệt mỹ thuật [09.8A Refinement](evidence/09.8A/refinement
 **Development Acceptance** · Theo [D124](#d124), đã triển khai riêng [H17](evidence/09.8C/README.md) trên một PlayRequest ngoài React. Chỉ sau khi đọc đúng quyền và dữ liệu, xử lý xong cá cùng giao dịch và có main frame hợp lệ mới trình diễn. Mọi đường kết thúc dùng cùng điểm ra, pose, HUD và binding. Không lưu cờ, không chạy FarmClock vì hoạt cảnh. H06 giữ nghỉ tự chọn, P07 về hiên. [Chủ dự án duyệt trải nghiệm cuối](evidence/09.8C/review.html). Dừng trước 09.9.
 
 **Release Acceptance** · VA-08C PARTIAL. Runtime 7e9d76d. [D108](evidence/09.8C/tests.md) ghi nhận lỗi chuyển lớp phản chiếu Low ở lượt đầu, đã sửa và kiểm lại nguyên điều kiện. 503/503 unit trên delta. Chromium 11 PASS, 0 CACHED_PASS, 14 FAIL, 0 BLOCKED_ENVIRONMENT, 83 DEFERRED_HARDWARE, 0 UNVERIFIED. [Queue riêng](evidence/09.8C/hardware.json) có 97 ca và P2 cabin. Giữ lỗi và hàng đợi cũ theo D117/D120/D122/D123. Không có quyết định duyệt cuối hoặc mở bước sau.
+
+<a id="d126"></a>
+
+## D126 · 21/12/2026 · Refinement 09.8C
+
+**Development Acceptance** · Theo yêu cầu riêng của chủ dự án, giữ PR #14 và phạm vi 09.8C. [Refinement](evidence/09.8C/refinement/README.md) cho OFF dựng trực tiếp tư thế đứng đã kiểm, chuyển giao HUD và input đồng bộ, cập nhật nhịp đầu và ép mép chăn. Không đổi schema v6, FOV, mặt bằng, preset, ngân sách hoặc mixer. Chủ dự án chưa duyệt trải nghiệm.
+
+**Release Acceptance** · VA-08C PARTIAL. [Đối chứng production](evidence/09.8C/refinement/performance.md) và [D108](evidence/09.8C/refinement/tests.md) giữ riêng các lỗi, số liệu Cloud và phần cứng. Hình realtime SwiftShader vẫn rơi nhiều nhịp. Bảo toàn các quyết định và hàng đợi trước đó. Dừng trước 09.9.
