@@ -1,7 +1,15 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
 
-### D134 · PR #24 · Sau sửa lỗi · Chờ chủ dự án thử lại
+### D134 · Draft PR #24 · Final QA · Chờ quyết định của chủ dự án
+
+[Final QA](docs/evidence/10.1/refinement/final-qa.md) · [Browser](docs/evidence/10.1/refinement/browser.md) · [Hàng đợi hiện hành](docs/evidence/10.1/refinement/hardware-final24.json). Từ 96010ac chỉ đổi test và hồ sơ. Chủ dự án đã duyệt thiết kế. READY_WITH_DOCUMENTED_HARDWARE_RISKS.
+
+**Development Acceptance · PARTIAL.** 25/28 ca Cloud PASS. PB-02, P08, PA-01 và hai ca P10 riêng dừng ở bước đi bộ. H17 touch giữa hai frame PASS, nhịp tự nhiên còn lỗi giao sự kiện muộn trên SwiftShader. Kiểm lại khi có GPU thật, đặc biệt kết quả giao dịch PB-02. Chưa phát hiện hồi quy gameplay. Giữ PR Draft, chưa tự nghiệm thu, merge, deploy hay mở 10.1A hoặc 10.2.
+
+**Release Acceptance · PARTIAL.** 91 ID và P1 Inventory chờ phần cứng. Giữ các nghĩa vụ thiết bị và đo hiệu năng cho Phase 11 theo phạm vi được duyệt.
+
+### D134 · PR #24 · Lịch sử tại 96010ac
 
 **Development Acceptance · PARTIAL.** [Draft PR #24](https://github.com/longnv99/slow-life-farm/pull/24) trên `phase/10.1-ui-refinement`. Giữ thiết kế Cozy Soft Glass đã duyệt. So với c5f754e, đã sửa focus Pause, đồng bộ UI-01, tách Xem cây và Xem đất khỏi lệnh tương tác, căn 11 vùng, xử lý lint lịch sử và sửa các kiểm thử phục hồi. [Sửa lỗi và đối chiếu](docs/evidence/10.1/refinement/stabilization.md) · [28 ca Cloud](docs/evidence/10.1/refinement/browser.md) · [63 cặp](docs/evidence/10.1/refinement/review.html). Chưa nghiệm thu 10.1. Không mở 10.1A, 10.2, merge hoặc deploy.
 

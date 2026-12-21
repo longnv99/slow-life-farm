@@ -2,7 +2,11 @@
 
 [Đối chiếu 63 cặp](review.html) · [Đường mở, dữ liệu và khác biệt](matrix.md) · [Hình học](geometry.json) · [Vùng bấm](stress.json) · [D134](../../../DECISIONS.md#d134)
 
-## PR #24 · Sau sửa lỗi
+## PR #24 · Final QA
+
+[Phân tích, kết quả và rủi ro](final-qa.md) · [Ma trận browser](browser.md) · [Đối chứng W](walk-control.json) · [Queue hiện hành](hardware-final24.json). Chủ dự án đã duyệt thiết kế. 25/28 PASS trên Cloud. Ba FAIL còn lại ở bước di chuyển. Hai ca P10 riêng cũng dừng ở bước này. Chờ duyệt merge, Development và Release PARTIAL.
+
+## PR #24 · Lịch sử sau sửa lỗi
 
 [Sửa lỗi và đối chiếu](stabilization.md) · [28 ca Cloud](browser.md) · [63 cặp](review.html) · [Thông tin luống](inspection.webp) · [Đo responsive](responsive.json). Development Acceptance và Release Acceptance đều PARTIAL. UI-01 và lint đã PASS sau sửa. 22 ca Cloud PASS gồm bốn kết quả tái dùng, sáu FAIL còn giữ từ thăm dò. [Hàng đợi D108](hardware-stable24.json) có 91 ID và P1. Chờ chủ dự án thử lại.
 

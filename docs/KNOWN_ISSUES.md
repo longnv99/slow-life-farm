@@ -1,6 +1,10 @@
 # Known issues
 
-## 10.1 Refinement · PR #24 sau sửa lỗi · PARTIAL
+## 10.1 Refinement · Final QA · PARTIAL
+
+[Ma trận](evidence/10.1/refinement/browser.md) · [Đối chứng và rủi ro](evidence/10.1/refinement/final-qa.md). Loading, recovery H17 và chạm giữa hai khung hình PASS. Chạm tự nhiên trên SwiftShader tới sau khi nút đã biến mất. Ba FAIL D và hai FAIL P10 ở C đều dừng trong bước đi bộ. Không suy PASS hành trình còn lại từ đối chứng chức năng. Đối chiếu trên Iris Xe, touch thật và [queue final24](evidence/10.1/refinement/hardware-final24.json) ở Phase 11 hoặc trước release. Giữ chặn phần liên quan nếu có sai dữ liệu hoặc tái hiện lỗi trên GPU.
+
+## 10.1 Refinement · PR #24 sau sửa lỗi · Lịch sử 96010ac · PARTIAL
 
 [Sửa lỗi và đối chiếu](evidence/10.1/refinement/stabilization.md) · [28 ca Cloud](evidence/10.1/refinement/browser.md) · [63 cặp](evidence/10.1/refinement/review.html). ESLint và UI-01 đã qua trên bản sửa. Sáu ca thăm dò vẫn FAIL trên Cloud trước hoặc trong bước mở cảnh, định vị ở hiên và H17. Giữ lỗi để đối chứng trên GPU thật, kể cả burst chạm tới sau khi HUD đã hiện. Các cặp chưa ghép nhãn không có kết luận hình học. Chờ chủ dự án thử lại, không tự đóng issue. Các kết quả dưới đây thuộc mốc trước.
 
