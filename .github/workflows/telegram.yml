@@ -2,18 +2,32 @@ name: Thông báo PR qua Telegram
 
 on:
   pull_request:
-    types: [opened, synchronize, edited, closed]
+    types: [opened, ready_for_review, synchronize, edited, closed]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      created_draft:
+        type: string
+        required: true
+    secrets:
+      TELEGRAM_BOT_TOKEN:
+        required: true
+      TELEGRAM_CHAT_ID:
+        required: true
 
 permissions: {}
 
 jobs:
   notify:
-    # Chỉ báo PR cùng kho ở lần chạy đầu. Bỏ qua PR đóng không merge và chỉnh sửa sau khi đóng.
+    # Auto Draft PR báo trực tiếp khi tạo thành công. Bỏ qua opened tương ứng của bot.
     if: >-
       github.run_attempt == '1' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.pull_request.head.repo.full_name == github.repository &&
+      (inputs.created_draft != '' || github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        !(github.event.action == 'opened' && github.event.pull_request.draft &&
+          github.event.pull_request.user.login == 'github-actions[bot]' &&
+          github.event.pull_request.base.ref == 'main') &&
         ((github.event.action == 'closed' && github.event.pull_request.merged) ||
          (github.event.action != 'closed' && github.event.pull_request.state == 'open'))))
     runs-on: ubuntu-latest
@@ -22,6 +36,7 @@ jobs:
       # Chỉ đọc dữ liệu sự kiện. Không checkout hoặc chạy mã từ PR.
       - name: Gửi tin nhắn
         env:
+          CREATED_DRAFT: ${{ inputs.created_draft }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         shell: python
@@ -41,19 +56,27 @@ jobs:
 
           repo = env["GITHUB_REPOSITORY"]
           url = f"{env['GITHUB_SERVER_URL']}/{repo}"
-          if env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+          # Khi được gọi lại, GITHUB_EVENT_NAME vẫn là sự kiện của workflow gọi.
+          created = env.get("CREATED_DRAFT")
+          if not created and env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
               status = "Kiểm tra thủ công"
               branch = env["GITHUB_REF_NAME"]
               title = "Không áp dụng"
               sha = env["GITHUB_SHA"]
               link = f"{url}/actions/runs/{env['GITHUB_RUN_ID']}"
           else:
-              with open(env["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
-                  event = json.load(file)
-              pr = event["pull_request"]
-              action = event["action"]
+              if created:
+                  pr = json.loads(created)
+                  action = "draft_created"
+              else:
+                  with open(env["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
+                      event = json.load(file)
+                  pr = event["pull_request"]
+                  action = event["action"]
               status = {
-                  "opened": "Đã tạo PR",
+                  "draft_created": "Đã tạo Draft PR",
+                  "opened": "Đã tạo Draft PR" if pr.get("draft") else "Đã tạo PR",
+                  "ready_for_review": "Sẵn sàng review (Ready for Review)",
                   "synchronize": "Đã cập nhật commit",
                   "edited": "Đã chỉnh sửa PR",
                   "closed": "Đã merge PR",

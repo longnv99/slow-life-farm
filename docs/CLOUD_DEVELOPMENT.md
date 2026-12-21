@@ -42,6 +42,14 @@ Dùng `engines` trong [package.json](../package.json) và lockfile hiện hành.
 
 4. Chọn mã `--session` duy nhất theo [chiến lược](TEST_STRATEGY.md). Xem plan trước sửa và trước nghiệm thu. Không tự build, chạy smoke, regression hoặc benchmark chỉ vì mở phiên. Nếu chỉ đọc trạng thái và không đổi gì, dừng sau kiểm tra liên quan. Không coi cache dependency hoặc snapshot Cloud là PASS kiểm thử.
 
+## Draft PR và Telegram
+
+[Auto Draft PR](../.github/workflows/auto-draft-pr.yml) chạy khi push lên nhánh có tiền tố `phase/`, `codex/`, `feature/`, `fix/`, `chore/`, `refactor/`, `docs/`, `perf/` hoặc `test/`. Nhánh nguồn phải chứa cả hai workflow mới. Nếu chỉ muốn lưu nhánh mà chưa mở PR, dùng tiền tố ngoài danh sách như `ci/`. Với nhánh cũ, có thể chạy từ `main` trong Actions, nhập tên nhánh nguồn thuộc danh sách và giữ chế độ kiểm tra cho lượt đầu.
+
+Khi có diff với `main` và chưa có PR mở tương ứng, workflow tạo Draft PR. Nếu đã có PR mở, GitHub cập nhật commit và workflow giữ nguyên mô tả cùng trạng thái. Kiểm tra Summary và danh sách PR sau push trước khi tạo thủ công.
+
+[Telegram](../.github/workflows/telegram.yml) nhận thông báo trực tiếp khi Auto Draft PR xác nhận tạo thành công. Sự kiện mở Draft của `github-actions[bot]` vào `main` được bỏ qua để tránh trùng. Chuyển từ Draft sang Ready for Review có tin riêng. Lượt chạy lại không gửi tin. Nếu gửi lỗi hoặc mất kết nối, kiểm tra PR và cuộc trò chuyện trước khi xử lý tiếp.
+
 ## Tra cứu Astra trên Cloud và Local
 
 Khi cần nghiên cứu hình ảnh, hoạt ảnh, tương tác, UI hay hiệu năng, [skill Astra](../.agents/skills/gpt-6-3-astra-cases/SKILL.md) tìm trong bản rút gọn đã có trong repo. Bỏ qua công việc thường kỳ và phần đã có đặc tả đủ dùng. Từ gốc repo, thử offline với Node.
