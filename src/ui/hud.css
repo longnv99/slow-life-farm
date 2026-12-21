@@ -42,6 +42,8 @@ main .plot-actions {left:min(calc(50% + 111px),100% - 356px);top:clamp(90px,26.4
 main .plot-actions>div button {width:44px;border-radius:50%;margin-left:auto;font-size:25px}
 main .plot-actions>button {justify-content:start;margin:9px 0 0;padding:6px 14px;height:auto;min-height:55px;font-size:18px}
 main .plot-actions>button:not(:first-of-type) {background:transparent;border:none;color:inherit;box-shadow:none}
+.plot-facts {padding:8px 4px;line-height:1.55}
+.plot-facts progress {display:block;width:100%;accent-color:var(--forest)}
 main .show-actions {position:absolute;width:130px;top:47%;right:var(--x)}
 main .supplies {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(44px,1fr));
  width:min(636px,94vw);height:196px;left:50%;top:auto;bottom:calc(3.25dvh + 92px);gap:8px;padding:12px}

@@ -535,14 +535,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <Inspector
           plot={plot}
           farm={session.inspection}
-          hand={hud.slot === 0}
+          hand={!stopped && session.writable && !session.inventoryPending && !session.serving && hud.slot === 0}
           remove={() => {
+            if (input.aimId !== plot.id || !session.writable || session.inventoryPending) return
             setRemove(plot.id)
             setPaused(true)
           }}
         />
       ) : null)}
-      {playing && !stopped && plot && !hud.slot && !session.inventoryPending && !session.creative && !session.serving &&
+      {playing && !stopped && plot && !hud.slot && !session.inventoryPending && session.writable && !session.serving &&
         <PlotActions key={plot.id} plot={plot} farm={farm} input={input} time={session.time}/>}
       {session.status === 'locked' && !paused && (
         <SaveAlert locked>

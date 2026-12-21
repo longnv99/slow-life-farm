@@ -7,7 +7,8 @@ import { teaTables } from './fixtures'
 import { TargetPicker } from './target'
 import { stage } from '../farm/farm'
 import { nearby, type Pose } from './navigation'
-import type { Command, Supply } from '../input/input'
+import { isPlotAction, type Command, type Supply } from '../input/input'
+import { plotActions } from '../farm/plotActions'
 import { balance, crops, seed, varieties } from '../farm/config'
 import type { FarmSession } from '../farm/session'
 import { hint } from '../animals/actions'
@@ -171,12 +172,36 @@ export class Interaction {
 
   update(pose: Pose, command: Command | undefined, dt: number, held = false, toggleUse = false,
     touch = false, help = false, aimId?: string, press?: number) {
-    if (command === 'act' && press !== undefined) {
+    if ((command === 'act' || isPlotAction(command)) && press !== undefined) {
       if (press <= this.lastPress) command = undefined
       else this.lastPress = press
     }
     const objects = this.farm?.fixtures
     const session = this.farm
+    if (isPlotAction(command)) {
+      // The camera may have moved since the click. Validate before changing
+      // tools, then perform exactly one action in this same simulation tick.
+      if (!session?.writable || session.inventoryPending || session.serving || session.decor.held ||
+          this.slot !== 0 || !aimId) return
+      this.resolve(pose, touch, help)
+      const plot = session.farm.plots[aimId]
+      if (this.target?.kind !== 'plot' || this.aimId !== aimId || !plot ||
+          !plotActions(session.farm, plot, session.time)[command]) return
+      if (command === 'plot:seeds') {
+        const available = varieties.find(id => session.farm.inventory[seed(id)])
+        if (!available) return
+        const supply = this.supply !== 'fertilizer' && session.farm.inventory[seed(this.supply)]
+          ? this.supply : available
+        this.dispatch(pose, { supply }, dt, false, false, aimId)
+      } else {
+        const action = ({ 'plot:till': 'till', 'plot:feed': 'feed', 'plot:water': 'water', 'plot:pick': 'pick' } as const)[command]
+        const tool = action === 'feed' ? { supply: 'fertilizer' as const } : action === 'till' ? 1 : action === 'water' ? 3 : 4
+        this.dispatch(pose, tool, dt, false, false, aimId)
+        this.workPlot(session, aimId, action)
+      }
+      this.resolve(pose, touch, help)
+      return
+    }
     if (session?.decor.held) {
       this.remaining = 0
       this.target = undefined

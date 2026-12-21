@@ -233,3 +233,72 @@ it('P10 never removes a crop and cannot buy when help is on', () => {
   expect(perform).not.toHaveBeenCalled()
   expect(farm.farm.plots['plot-1']!.cropId).toBe('lettuce')
 })
+
+for (const help of [false, true]) {
+  it('P10 commits one contextual action against the current plot only, toolHelp=' + help, () => {
+    const session = new FarmSession(() => {})
+    session.status = 'ready'
+    const interaction = new Interaction(session)
+    const input = new Input()
+    const p = { ...eye, x: 9.63, z: -.5, pitch: -.8 }
+    const act = (pose = p) => {
+      const frame = input.sample()
+      interaction.update(pose, frame.command, dt, false, false, false, help, frame.aimId, frame.press)
+      return interaction.hud(pose)
+    }
+    const perform = vi.spyOn(session, 'perform')
+    input.aimId = act().plotId
+    expect(input.aimId).toBe('plot-1')
+    input.send('plot:till')
+    expect(act({ ...p, x: 11.09 }).slot).toBe(0)
+    expect(perform).not.toHaveBeenCalled()
+    input.aimId = act().plotId
+    input.send('plot:water')
+    expect(act().slot).toBe(0)
+    expect(perform).not.toHaveBeenCalled()
+    input.send('plot:till')
+    expect(act().slot).toBe(1)
+    expect(perform).toHaveBeenCalledTimes(1)
+    expect(session.farm.plots['plot-1']!.tilled).toBe(true)
+    expect(session.farm.plots['plot-2']!.tilled).toBe(false)
+    input.send('cancel')
+    act()
+    input.send('plot:seeds')
+    expect(act().slot).toBe(2)
+    expect(perform).toHaveBeenCalledTimes(1)
+    expect(session.farm.plots['plot-1']!.cropId).toBeNull()
+  })
+}
+
+it('P10 rechecks crop, moisture, supply, harvest capacity and repeated presses at dispatch', () => {
+  const session = new FarmSession(() => {})
+  session.status = 'ready'
+  const here = { ...eye, x: 9.63, z: -.5, pitch: -.8 }
+  const interaction = new Interaction(session)
+  const plot = session.farm.plots['plot-1']!
+  Object.assign(plot, { tilled: true, cropId: 'lettuce', moisture: 100 })
+  const run = (command: 'plot:water' | 'plot:feed' | 'plot:pick', press: number) =>
+    interaction.update(here, command, dt, false, false, false, true, plot.id, press)
+  const perform = vi.spyOn(session, 'perform')
+  run('plot:water', 1)
+  run('plot:pick', 2)
+  session.farm.inventory.fertilizer = 0
+  run('plot:feed', 3)
+  expect(perform).not.toHaveBeenCalled()
+  session.farm.inventory.fertilizer = 1
+  run('plot:feed', 4)
+  run('plot:feed', 4)
+  expect(perform).toHaveBeenCalledTimes(1)
+  expect(perform).toHaveBeenCalledWith(plot.id, 'feed', expect.any(String), expect.any(Object))
+  expect(session.farm.inventory.fertilizer).toBe(0)
+  interaction.update(here, 'cancel', dt)
+  session.farm.plots[plot.id]!.growthMinutes = 8
+  session.farm.inventory.lettuce = 21 * 99
+  run('plot:pick', 5)
+  expect(perform).toHaveBeenCalledTimes(1)
+  expect(interaction.slot).toBe(0)
+  session.farm.inventory.lettuce = 0
+  run('plot:pick', 6)
+  expect(perform).toHaveBeenCalledTimes(2)
+  expect(session.farm.inventory.lettuce).toBe(2)
+})

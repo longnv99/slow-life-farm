@@ -693,3 +693,9 @@ test('UI-01 cozy panel and local artwork retain inventory, controls and save cov
     includes(result, 'controls')
   }
 })
+
+test('P10 plot actions retain gardening, input targeting and inventory journeys', () => {
+  const p = plan(['src/farm/plotActions.ts', 'src/ui/Garden.tsx', 'src/input/input.ts', 'src/world/interaction.ts'])
+  checkUnits(p, ['farm', 'gardening', 'target', 'input'])
+  for (const suite of ['gardening', 'target', 'inventory']) includes(p, suite)
+})

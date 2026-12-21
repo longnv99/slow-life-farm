@@ -1,3 +1,5 @@
+import { defaultControls } from '../../src/input/controls'
+import { storage } from '../../src/config'
 import { enterFarm } from './support'
 import { test, expect } from '@playwright/test'
 import { createFarm, validFarm } from '../../src/farm/farm'
@@ -134,3 +136,38 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'mouse', () =>
     expect(errors).toEqual([])
   })
 })
+
+for (const toolHelp of [false, true]) {
+  test('P10 inspecting soil and crops is read-only with toolHelp=' + toolHelp, async ({ page }) => {
+    const farm = createFarm()
+    Object.assign(farm.plots['plot-2']!, { tilled: true, cropId: 'lettuce', moisture: 10 })
+    await page.addInitScript(({ controls, key }) => {
+      localStorage.setItem(key, JSON.stringify({
+        schemaVersion: 1, savedAt: 1, revision: 1, data: { sensitivity: 1, controls },
+      }))
+    }, { controls: { ...defaultControls, toolHelp }, key: storage.settings })
+    await trackScene(page)
+    const errors = await openAtPorch(page, farm)
+    await walk(page, 'w', -4.83)
+    await walk(page, 'd', 11.09)
+    await walk(page, 's', -3.36)
+    const aim = controls(page, false)
+    const menu = page.getByRole('complementary', { name: 'Thao tác trên luống' })
+    const hand = page.getByRole('button', { name: 'Bàn tay', exact: true })
+    for (const [x, label, expected] of [[11.09, 'Xem cây', 'Xà lách'], [9.63, 'Xem đất', 'Đất trống']] as const) {
+      await aim(x, -2, .13)
+      await menu.getByRole('button', { name: label }).click()
+      await expect(menu.locator('.plot-facts')).toContainText(expected)
+      await expect(hand).toHaveAttribute('aria-pressed', 'true')
+      await menu.getByRole('button', { name: 'Quay lại thao tác' }).click()
+      await expect(menu.getByRole('button', { name: label })).toBeVisible()
+      await expect(hand).toHaveAttribute('aria-pressed', 'true')
+    }
+    const data = (await snapshot(page))!.data
+    expect(data.inventory).toEqual(farm.inventory)
+    for (const id of ['plot-1', 'plot-2']) {
+      expect(data.plots[id]!.revision).toBe(farm.plots[id]!.revision)
+    }
+    expect(errors).toEqual([])
+  })
+}
