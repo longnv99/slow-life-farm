@@ -3,57 +3,79 @@
   content:''; position:absolute; width:10px; height:10px; top:1px; right:1px;
   border-radius:50%; background:#ffd683; border:2px solid #244634;
 }
-dialog.notebook {
-  width:min(640px,95vw); padding:clamp(13px,3vw,27px); color:#403627;
-  background:linear-gradient(95deg,#ede0bf 8px,#fffae9 9px,#f6ebd1 100%);
-  border:2px solid #bb8653;
+dialog.cozy.sheet:is(.shelf,.ledger,.sky)[open] {grid-template-rows:auto minmax(0,1fr) auto}
+dialog.cozy.ledger {width:782px;height:456px}
+dialog.cozy.shelf {width:822px;height:486px}
+.cozy .pages {overflow:auto;overscroll-behavior:contain;padding:20px 27px 12px;text-align:left}
+.cozy .pages p {margin:4px 0 12px}
+.cozy .bar {background:var(--line) top/100% 1px no-repeat;padding:14px 28px 20px;display:flex;align-items:center;gap:12px;font-size:14px;text-align:left}
+dialog.cozy .bar button {width:auto;min-width:min(195px,42%);margin-left:auto;font-size:17px;min-height:46px}
+.cozy .bar a,.cozy .pages a {color:inherit}
+.cozy .collection,.cozy .chapters,.cozy .journal {display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cozy .collection {padding-top:4px;grid-auto-rows:minmax(49px,auto)}
+.cozy .collection span {font-size:14px}
+.cozy .chapters {grid-template-columns:repeat(4,minmax(0,1fr))}
+dialog.cozy .chapters button,.cozy .modes button,.cozy .records button {min-height:46px}
+.cozy .journal {margin:18px 0 0;text-align:center;font-size:15px}
+.cozy .journal article {background:#fff8e79c;box-shadow:var(--lift);padding:10px;display:grid;place-items:center;gap:4px;border-radius:20px}
+.cozy .journal strong {font-size:19px}
+dialog.cozy .journal :is(img,svg) {height:80px;width:98px;stroke:none}
+.cozy .journal p {grid-column:1/-1;text-align:center;padding:26px}
+dialog.cozy.records {width:686px;height:476px;padding:0;overflow:hidden}
+.cozy .saves {display:grid;height:100%;grid-template-rows:auto minmax(0,1fr) auto;gap:0}
+.cozy .saves .pages {padding:13px 28px 6px;display:flex;flex-direction:column;gap:9px}
+.saves .now {display:flex;align-items:start;gap:6px;background:var(--line) bottom/100% 1px no-repeat;margin-bottom:5px}
+.saves .now p {font-size:14px}
+dialog.cozy .now button {margin-left:auto;width:166px;flex:none;min-height:46px}
+.saves .pair {margin-bottom:12px}
+dialog.cozy .saves [data-source=new] {background:transparent;color:#823615;border:none;box-shadow:none}
+dialog.cozy:is(.records:has(.checking),.market:has(.relief),.missing,.confirm,.question:has(.danger)) {width:548px;height:fit-content;min-height:min(282px,var(--available));padding:21px 23px 23px;overflow:auto}
+dialog.cozy :is(.checking,.inventory:has(.relief)) {display:block;height:auto;text-align:center}
+.inventory.nested>.relief {padding:0}
+dialog.cozy:is(.market:has(.relief),.save-error) {min-height:min(251px,var(--available))}
+dialog.cozy :is(.relief,.checking) :is(img,.warning) {width:62px;margin:0 auto 9px}
+dialog.cozy :is(.relief,.checking) h2 {font-size:25px}
+dialog.cozy .pair button {min-height:48px;margin:0}
+dialog.cozy .pair {display:flex;gap:14px}
+dialog.cozy :is(.relief,.checking) p {margin:10px auto 14px}
+dialog.cozy :is(.relief,.checking) .pair {margin:0}
+dialog.cozy.save-error button:first-child {background:var(--paper);color:var(--ink);text-shadow:none;box-shadow:var(--lift)}
+.fallback .missing section {display:contents}
+.fallback .missing button {background:linear-gradient(#758750,#263f25);color:#fff8de;border-color:#ffcf77}
+dialog.cozy.landed {width:416px;min-height:min(260px,var(--available));margin-right:max(0px,40px - var(--right));margin-top:max(0px,min(50dvh - 116px,var(--available) - 260px) - var(--top));padding:18px 19px;font-size:15px}
+dialog.cozy .catch-info {min-height:172px}
+dialog.cozy .catch-info img {width:110px;height:60px;margin:auto}
+dialog.cozy .catch-info h2 {font-size:23px}
+@media(max-width:720px),(max-height:540px) {
+ .cozy .pages,.cozy .saves .pages {padding:12px 16px}
+ .cozy .bar {padding:9px 15px 14px}
+ .cozy .collection,.cozy .journal {grid-template-columns:repeat(2,minmax(0,1fr))}
+ dialog.cozy .chapters button {padding:3px}
+ .cozy .chapters {gap:4px}
+ dialog.cozy .now button {width:auto}
+ dialog.cozy.landed {margin:auto}
 }
-.notebook h2 { font:600 28px 'Segoe UI',sans-serif; letter-spacing:-.6px; color:#295546; margin:0 }
-.notebook p { margin:10px 0 }
-.book.notebook button { margin:0; border-radius:13px; min-height:44px; font-weight:600 }
-.collection,.chapters,.cabinet-tools { display:grid; gap:7px; margin:14px 0; grid-template-columns:repeat(3,1fr) }
-.chapters { grid-template-columns:repeat(4,1fr) }
-.cabinet-tools { grid-template-columns:1.5fr 1fr }
-.collection button,.chapters button[aria-pressed=false],.cabinet-tools button:first-child {
-  background:#eeddb8; color:#4f3827; border:1px solid #ccaa71; box-shadow:none; flex-direction:column;
-}
-.collection button:disabled { opacity:1; cursor:default; border-style:dashed; background:transparent }
-.collection span { font-size:12px }
-.collection button:enabled:hover,.chapters button[aria-pressed=false]:hover { background:#fbd192 }
-.book.notebook > button { margin:14px auto 0 }
-.notebook .journal article { background:#fffaf2bd; border-bottom:2px solid #e3ccaa; padding:10px }
-.notebook .journal strong { font: bold 17px 'Segoe UI',sans-serif; color:#69442c; margin-bottom:5px }
-.notebook .journal p { grid-column:1/-1; padding:16px; font:italic 18px/1.6 Georgia,serif }
-.notebook .notes svg { width:64px; height:60px }
-.arrange {
-  display:flex; position:absolute; gap:5px; left:50%; transform:translateX(-50%);
-  bottom:max(14px,env(safe-area-inset-bottom)); padding:5px; border-radius:25px; background:#173931ec;
-}
-.arrange button { width:auto; min-width:48px; padding:0 14px; touch-action:none; white-space:nowrap }
-.arrange button:first-child { color:#332b24; background:#ffe3ab }
-main:has(.arrange) footer,main:has(.arrange) .place { display:none }
-main:has(.arrange) .feedback { top:16% }
-@media(min-width:751px) and (min-height:501px) {
-  .arrange { left:max(var(--gutter),env(safe-area-inset-left)); transform:none }
-}
-@media(max-width:750px),(max-height:500px) {
-  .book.notebook button,.arrange button { font-size:13px; height:44px }
-  .notebook h2 { font-size:24px }
-  .notebook p { font-size:13px; margin:5px 0 }
-  .collection,.chapters,.cabinet-tools { margin:7px 0; gap:4px }
-  .arrange button { padding:0 8px }
-  main:has(.arrange) header { display:none }
-}
-@media(max-height:500px) and (orientation:landscape) {
-  .collection { grid-template-columns:repeat(4,1fr) }
-  main:has(.arrange) .feedback { top:22% }
-  .arrange { left:max(8px,env(safe-area-inset-left)); top:max(12px,env(safe-area-inset-top)); bottom:auto; transform:none }
-  @media (max-width:720px) {
-    main:has(.arrange) nav button:nth-child(n+2):nth-child(-n+4) { display:none }
-  }
-  dialog.notebook { padding:12px 18px }
-}
-@media(max-width:430px) {
-  .arrange { max-width:98vw; flex-wrap:wrap; justify-content:center; width:max-content }
-  .arrange button { padding:0 6px }
+dialog.cozy .saves [data-source=new] {width:min(100%,296px);align-self:center}
+.saves .now {min-height:83px}
+.saves .pair:first-of-type {margin-bottom:18px}
+dialog.cozy .checking {display:flex;flex-direction:column;justify-content:space-between;min-height:235px}
+dialog.cozy .checking p {margin:1px 0 5px;font-size:16px}
+.cozy .bar {padding-bottom:16px}
+dialog.cozy .stock-detail>img {width:112px;margin-inline:auto}
+.cozy .journal article {min-height:183px}
+.cozy .collection button:focus-visible {background:linear-gradient(#758750,#263f25);color:var(--cream)}
+dialog.cozy.confirm p {max-width:360px;margin:14px auto 17px}
+dialog.cozy.confirm[open] {display:flex;flex-direction:column;gap:8px}
+dialog.cozy.confirm .pair {margin-top:auto}
+dialog.cozy.confirm p {margin:6px auto}
+dialog.cozy.confirm .warning {flex:none}
+dialog.cozy.landed .fish-art {height:60px;width:116px}
+dialog.cozy .saves.checking {display:flex;flex-direction:column;justify-content:space-between}
+.cozy .saves.checking .pair {margin-top:auto}
+dialog.cozy .checking h2 {margin-bottom:10px}
+dialog.cozy .checking p {max-width:420px}
+@media(min-width:720px) and (min-height:540px){
+ .saves .now {min-height:104px}
+ .cozy .saves .pages>.pair {margin-bottom:16px}
+ .cozy .saves .pages>.pair:last-of-type {margin-bottom:5px}
 }

@@ -8,13 +8,14 @@ import type { FarmSession } from '../farm/session'
 import { items } from '../inventory/items'
 import { names } from '../world/decor'
 import { FishPages } from './Fishing'
-import { Produce } from './Garden'
+import { Picture,PanelTitle } from './cozy/Cozy'
 import { Dish } from './Kitchen'
 import './homestead.css'
 
 export function Cabinet({session,close}:{session:FarmSession;close:()=>void}) {
   return <>
-    <h2 id="pause-heading">{session.creative ? 'Creative · Bản nháp' : 'Góc nhỏ của mình'}</h2>
+    <PanelTitle name="flowers" title={session.creative ? 'Creative · Bản nháp' : 'Góc nhỏ của mình'} label="Trở về" back={close}/>
+    <div className="pages">
     <p>Chọn một món rồi nhìn vào ô trên kệ. Muốn nhấc lại, hãy nhắm vào món đã đặt.</p>
     <div className="collection">
       {decorations.map(id=>{
@@ -24,39 +25,40 @@ export function Cabinet({session,close}:{session:FarmSession;close:()=>void}) {
         </button>
       })}
     </div>
-    <div className="cabinet-tools">
-      <button onClick={()=> session.creative ? session.discardLayout() : session.tryLayout()}>
+    </div><div className="bar">
+      <span>Creative tạm dừng nông trại. Bản nháp mất khi thoát hoặc tải lại.</span>
+      <button className={session.creative?"danger":"primary"} onClick={()=> session.creative ? session.discardLayout() : session.tryLayout()}>
         {session.creative ? 'Bỏ bản nháp' : 'Thử trong Creative'}
       </button>
-      <button onClick={close}>Trở về</button>
     </div>
-    <p>Creative tạm dừng nông trại. Bản nháp biến mất khi thoát hoặc tải lại.</p>
   </>
 }
 
 const pages = ['Vườn','Đàn','Cá','Bếp'] as const
-export function Journal({farm}:{farm:Farm}) {
+export function Journal({farm,back,resume}:{farm:Farm;back:()=>void;resume:()=>void}) {
   const [page,setPage] = useState<typeof pages[number]>('Cá')
   const friends = farm.herd.animals.filter(knownAnimal)
   return <>
-    <h2 id="pause-heading">Nhật ký ven hồ</h2>
+    <PanelTitle name="book" title="Nhật ký ven hồ" back={back}/><div className="pages">
     <div className="chapters" role="group" aria-label="Trang nhật ký">
       {pages.map(name=><button key={name} aria-pressed={page===name} onClick={()=>setPage(name)}>{name}</button>)}
     </div>
     {page==='Cá' ? <FishPages farm={farm}/> :
       <section className="journal notes">
         {page==='Vườn' && (farm.homestead.crops.length ? farm.homestead.crops.map(id=>
-          <article key={id}><Produce id={id}/><strong>{crops[id].name}</strong>
+          <article key={id}><Picture name={id}/><strong>{crops[id].name}</strong>
             <div>{crops[id].minutes} phút tới lứa đầu · {crops[id].yield} mỗi lứa</div>
           </article>) : <p>Hương luống rau đầu tiên sẽ ở lại đây sau ngày thu hoạch.</p>)}
         {page==='Đàn' && (friends.length ? friends.map(a=>
-          <article key={a.id}><strong>{a.name} · {species[a.species].name}</strong>
-            <div>{species[a.species].goods} · Gắn bó {a.bond}</div></article>) :
+          <article key={a.id}><Picture name={a.species==='chicken'?'hen':'basket'}/><strong>{a.name} · {species[a.species].name}</strong>
+            <div>{species[a.species].goods} · Gắn bó {a.bond}</div></article>).concat(<article key="herd"><Picture name="egg"/><strong>Đàn vật nuôi</strong>{farm.herd.animals.length}/16 con · Đã thu {farm.herd.animals.reduce((n,a)=>n+a.collected*species[a.species].yield,0)} sản phẩm</article>) :
           <p>Vuốt ve một người bạn hoặc đón lứa sản phẩm đầu tiên để ghi lại kỷ niệm.</p>)}
         {page==='Bếp' && (farm.homestead.recipes.length ? farm.homestead.recipes.map(id=>
           <article key={id}><Dish id={id}/><strong>{meals[id].name}</strong>
             <div>{meals[id].ingredients.map(k=>k==='fish'?'Cá':items.get(k)!.name).join(' · ')}</div>
           </article>) : <p>Khi căn bếp thơm mùi món đầu tiên, công thức sẽ được ghi ở đây.</p>)}
       </section>}
+    </div>
+    <div className="bar"><span>Nông trại ven hồ</span><button className="primary" onClick={resume}>Tiếp tục</button></div>
   </>
 }

@@ -27,13 +27,13 @@ export function Warning() {
   </svg>
 }
 
-export function SaveAlert({ children }: { children: ReactNode }) {
+export function SaveAlert({ children, locked }: { children: ReactNode; locked?:boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => { ref.current?.showModal() }, [])
-  return <dialog ref={ref} className="cozy save-error" aria-label="Cảnh báo lưu"
+  return <dialog ref={ref} className="cozy question save-error" aria-label="Cảnh báo lưu"
     onCancel={event => event.preventDefault()}>
-    <Warning />
-    <div role="alert">{children}</div>
+    {locked?<Picture name="book"/>:<Warning />}
+    <h2>{locked?'Chỉ xem':'Đã dừng ghi'}</h2><div role="alert">{children}</div>
   </dialog>
 }
 

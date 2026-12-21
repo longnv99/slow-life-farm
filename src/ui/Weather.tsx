@@ -1,5 +1,5 @@
 import type { WeatherService } from '../core/weather'
-import { Picture } from './cozy/Cozy'
+import { Picture,PanelTitle } from './cozy/Cozy'
 import { policy } from '../core/meteo'
 import type { EnvironmentSnapshot } from '../core/environment'
 import './weather.css'
@@ -42,23 +42,13 @@ export function WeatherPanel({ service, back, play }: {
     timeZone: s.timezone, day: '2-digit', month: '2-digit', year: 'numeric',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).format(s.sampledAtMs)
-  return <section className="weather">
-    <h2 id="pause-heading">Thời tiết & giờ</h2>
+  return <>
+    <PanelTitle name="sun" title="Thời tiết & giờ" back={back}/>
+    <section className="pages weather" data-creative={creative}>
     <div className="forecast" aria-live="polite">
-      <div>{labels[s.mode]} · {source(s)}</div>
+      <Picture name="sun"/><div>{labels[s.mode]} · {source(s)}</div>
       <strong>{time(s.localMinute)} · {s.rain ? 'Mưa' : s.fog ? 'Sương' : s.hot ? 'Nóng' : 'Khô'}</strong>
       <div>{s.temperature !== undefined && s.temperature + ' °C · '}Gió {+s.windMps.toFixed(1)} m/s</div>
-      {s.rise !== undefined && s.set !== undefined &&
-        <div>Bình minh {time(s.rise)} · Hoàng hôn {time(s.set)}</div>}
-      {s.timezone && <div>{s.timezone}</div>}
-      {s.source !== 'simulation' && <div>Mẫu lúc {date} · <Credit /></div>}
-      {service.notice && <div>{service.notice}</div>}
-      {service.busy ? <div>Đang đồng bộ…</div> :
-        access === 'asking' ? <div>Đang chờ quyền vị trí…</div> :
-        !creative && s.source !== 'live' && !service.notice && <div>Đồng bộ khi chơi nếu đến hạn.</div>}
-      {access === 'denied' && <div>Quyền vị trí bị từ chối. Đã chọn Đà Lạt.</div>}
-      {access === 'unavailable' && <div>Không định vị được. Đã chọn Đà Lạt.</div>}
-      {access === 'allowed' && <div>Đã cấp quyền cho vùng này.</div>}
     </div>
     <div className="modes">
       <button aria-pressed={service.mode === 'da-lat'} onClick={() => {
@@ -75,22 +65,33 @@ export function WeatherPanel({ service, back, play }: {
         <input type="range" min={0} max={policy.maxWind} step={0.5} value={edit.windMps}
           onChange={e => service.edit({ windMps: e.target.valueAsNumber })} />
       </label>
-      <button aria-pressed={edit.rain} onClick={() => service.edit({ rain: !edit.rain })}>
-        Mưa {edit.rain ? 'bật' : 'tắt'}
-      </button>
+      <label>Mưa<button className="rocker" aria-label={edit.rain?'Mưa bật':'Mưa tắt'} aria-pressed={edit.rain} onClick={() => service.edit({ rain: !edit.rain })}/></label>
       <p>Giờ trời đứng yên. Cây và đàn vẫn theo thời gian canh tác khi chơi.</p>
     </div>}
+    {!creative && <div className="region">
     <p id="location-info">Khi bạn chọn địa phương, game xin quyền vị trí và gửi tọa độ làm tròn đến 0,1° cho Open-Meteo.
-      Game chỉ giữ vùng trong phiên. Nhà cung cấp có thể lưu nhật ký 90 ngày. <a
-        href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer">Quyền riêng tư</a></p>
+      Game chỉ giữ vùng trong phiên. Nhà cung cấp có thể lưu nhật ký 90 ngày.</p>
     <button aria-pressed={local} aria-describedby="location-info" onClick={() => service.local()}>
       {local ? 'Địa phương' : 'Dùng vị trí của tôi'}
     </button>
-    <p>Dữ liệu từ <Credit /> · <a href="https://creativecommons.org/licenses/by/4.0/"
-      target="_blank" rel="noreferrer">CC BY 4.0</a>, quy đổi thành thời tiết trong game.</p>
-    <div className="modes">
-      <button onClick={back}>Quay lại</button>
-      <button onClick={play}>Tiếp tục</button>
+    <a href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer">Quyền riêng tư</a>
+    </div>}
+    {!creative && <div className="sync" aria-live="polite">      {s.rise !== undefined && s.set !== undefined &&
+        <div>Bình minh {time(s.rise)} · Hoàng hôn {time(s.set)}</div>}
+      {s.timezone && <div>{s.timezone}</div>}
+      {s.source !== 'simulation' && <div>Mẫu lúc {date} · <Credit /></div>}
+      {service.notice && <div>{service.notice}</div>}
+      {service.busy ? <div>Đang đồng bộ…</div> :
+        access === 'asking' ? <div>Đang chờ quyền vị trí…</div> :
+        !creative && s.source !== 'live' && !service.notice && <div>Đồng bộ khi chơi nếu đến hạn.</div>}
+      {access === 'denied' && <div>Quyền vị trí bị từ chối. Đã chọn Đà Lạt.</div>}
+      {access === 'unavailable' && <div>Không định vị được. Đã chọn Đà Lạt.</div>}
+      {access === 'allowed' && <div>Đã cấp quyền cho vùng này.</div>}
+    </div>}
+    </section>
+    <div className="bar">
+      <span><Credit /> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></span>
+      <button className="primary" onClick={play}>Tiếp tục</button>
     </div>
-  </section>
+  </>
 }

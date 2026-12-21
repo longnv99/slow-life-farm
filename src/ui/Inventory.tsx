@@ -110,7 +110,7 @@ export function Inventory({ session, mode, close, equip }: Props) {
     setBusy(true)
     const result = await session.exchange(farm, next)
     if (session.status === 'ready') {
-      choose('')
+      choose(next==='relief'||next.kind==='expand' ? '' : next.id)
       if (next === 'relief') showSupport(false)
     }
     setMessage(result)
@@ -132,15 +132,15 @@ export function Inventory({ session, mode, close, equip }: Props) {
     event.preventDefault()
     if (!busy) returnToItems()
   }}>
-    <div className="panel-title"><h2 id="pause-heading">{summary?'Tổng hợp nông trại':'Hạt giống hỗ trợ'}</h2>
-      <button ref={dismiss} className="back" disabled={busy} onClick={returnToItems}>Quay lại</button></div>
+    {summary && <div className="panel-title"><h2 id="pause-heading">Tổng hợp nông trại</h2>
+      <button ref={dismiss} className="back" disabled={busy} onClick={returnToItems}>Quay lại</button></div>}
     {summary ? <div className="stock-summary">
       <Bag farm={farm}/>
       <h3>Đàn vật nuôi · {farm.herd.animals.length}/16</h3>
       {farm.herd.animals.map(a=><p key={a.id}>{species[a.species].name} {a.name} · Gắn bó {a.bond} · {species[a.species].goods} ×{a.collected * species[a.species].yield} đã thu</p>)}
-    </div> : <div><Picture name="sprout"/><p>Bạn có thể nhận hạt để gieo trồng trở lại.</p>
-      <button className="primary" disabled={!ready || !gift || !gift.ok} onClick={()=>void submit('relief')}>
-        Nhận {balance.relief} hạt xà lách miễn phí</button><Toast>{status}</Toast></div>}
+    </div> : <div className="relief"><Picture name="lettuce"/><h2 id="pause-heading">Hạt giống hỗ trợ</h2><p>Bạn có thể nhận {balance.relief} hạt xà lách miễn phí.</p>
+      <div className="pair"><button ref={dismiss} disabled={busy} onClick={returnToItems}>Quay lại</button><button className="primary" disabled={!ready || !gift || !gift.ok} onClick={()=>void submit('relief')}>
+        Nhận {balance.relief} hạt xà lách</button></div><Toast>{busy?"Đang lưu…":message}</Toast></div>}
   </div>
   return (
     <div className="inventory" aria-busy={busy}>
@@ -258,7 +258,7 @@ export function Inventory({ session, mode, close, equip }: Props) {
         {item && order && <>
           <Quantity number={number} busy={busy} change={setNumber}
             maximum={Math.min(maximum, balance.slots * item.stackLimit)} />
-          <button className="primary" disabled={!ready || !preview?.ok} onClick={() => void submit(order)}>
+          <button className="primary" disabled={!ready || !preview?.ok} onClick={event => { if(event.detail<2) void submit(order) }}>
             <Picture name={kind === 'deposit' ? 'chest' : kind === 'withdraw' ? 'bag' : 'coin'} />
             {verbs[kind]}{price && preview?.ok ? ' · ' + quantity * price + ' xu' : ''}
           </button>

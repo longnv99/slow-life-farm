@@ -15,9 +15,6 @@ export class PlayRequest {
 
   load() {
     this.loading ??= this.session.load(openWriter).then(() => {
-      // Recovery precedes the normal menu and remains in this session after
-      // the player resolves a pending catch.
-      this.entered = this.session.status !== 'ready' || !!this.session.farm.pendingCatch
       performance.mark('farm:loaded')
       this.refresh()
     })
@@ -29,7 +26,7 @@ export class PlayRequest {
     this.starting = true
     try {
       const ok = fresh ? await this.session.createBeforePlay() : this.session.hasSave
-      this.entered = ok || this.session.status !== 'ready'
+      this.entered = ok
       if (ok) performance.mark('farm:enter')
       return ok
     } finally {

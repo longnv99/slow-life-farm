@@ -122,3 +122,32 @@ main.hidden nav .utilities {display:none}
 @media(min-width:981px) and (min-height:521px){
  main .inspector:not(.animal-info) button {top:118px}
 }
+main :is(.line-hud,.arrange,.drinks,.meal-hud,.animal-info).card {transform:none;display:flow-root;min-height:min(186px,26dvh);padding:18px 20px}
+main .card .options {display:flex;gap:10px;flex-wrap:wrap;clear:both}
+main .card .options button {flex:1;min-width:70px;padding:5px}
+main .card .options button:nth-child(2) {background:linear-gradient(#758750,#263f25);color:#fff8de}
+main .card:is(.animal-info,.meal-hud,.line-hud)>button {margin:12px 0 0;min-height:48px}
+main .card:is(.meal-hud,.line-hud) strong {display:block;margin:3px 0 7px}
+main .drinks.card,.arrange.card {font-size:15px}
+main .line-hud .line-meter {margin:10px 0 0}
+main .card .options,.meal-hud progress {margin-top:20px}
+@media(max-width:620px) and (min-height:690px) {
+ main:not(.swapped) .actions button:is(:nth-child(2),:nth-child(3)) {left:9px;position:relative}
+}
+@media(max-height:510px){
+ main :is(.line-hud,.arrange,.drinks,.meal-hud,.animal-info).card {padding:9px;font-size:14px}
+ main .card strong {font-size:16px}
+}
+@media(min-height:620px) and (min-width:981px){
+ main :is(.line-hud,.arrange,.drinks,.meal-hud,.animal-info).card {display:flex;flex-direction:column;align-items:stretch;padding:18px;gap:3px}
+ main :is(.line-hud,.arrange,.drinks,.meal-hud,.animal-info).card>img {position:absolute;top:20px;left:18px}
+ main :is(.line-hud,.arrange,.drinks,.meal-hud,.animal-info).card>:is(strong,div:not(.options,.risk,.line-meter)) {padding-left:72px}
+ main .card:is(.animal-info,.meal-hud,.line-hud)>button,main .card>.options {margin-top:auto;min-height:48px}
+ main .card.animal-info {font-size:13px;gap:0}
+ main .animal-info progress {height:6px;width:74%;margin-left:auto}
+ main .line-hud .line-meter {margin:9px 0}
+ main .line-hud.card strong {font-size:18px}
+ main .card .options button {min-height:48px}
+ main .card .options {gap:14px}
+ main .drinks.card {white-space:normal}
+}

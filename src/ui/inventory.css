@@ -9,7 +9,7 @@ dialog.cozy .close-stock {width:46px;height:46px;border-radius:50%;padding:0;fle
 .stock-tabs {display:flex;gap:12px}
 dialog.cozy .stock-tabs button {flex:1;min-height:46px;padding:2px;font-size:17px}
 dialog.cozy .stock-tabs img {width:33px}
-.stock-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;align-content:start;
+.stock-grid {display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;align-content:start;
   min-height:0;padding:3px 0 6px;overflow:auto;scrollbar-width:thin}
 .cozy .stock-grid :is(button,i) {aspect-ratio:1;min-width:44px;min-height:44px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;border-radius:15px}
 dialog.cozy .stock-grid :is(button[aria-pressed=false],i) {background:#ffefc530;border:1px solid #fff4d3bb;box-shadow:var(--rim),0 2px 3px #41240929}
@@ -107,4 +107,36 @@ dialog.cozy .stock-foot .primary img {width:39px}
  .stock-grid i:nth-child(n+11) {display:none}
  .totals {padding-top:7px}
  .stock-detail {align-content:safe center}
+}
+dialog.cozy .quantity button {height:auto;min-height:44px;line-height:1.14}
+dialog.cozy .quantity button:last-child {padding:2px}
+dialog.cozy .quantity input {height:max(44px,1.4em)}
+.inventory {grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px) and (max-height:600px) {
+ .stock-body {display:block;overflow:auto}
+ .stock-list {display:block}
+ .stock-grid {max-height:190px}
+ .stock-detail {margin-top:12px}
+}
+@media(max-width:290px) {
+ .cozy .stock-title {padding:3px;gap:3px}
+ dialog.cozy .stock-title .picture,.cozy .stock-title .wallet img {display:none}
+ dialog.cozy .stock-title h2 {font-size:16px}
+ .stock-tabs {flex-wrap:wrap;gap:4px}
+ .stock-body {padding:6px}
+ .stock-grid {grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+ .quantity {grid-template-columns:44px minmax(44px,1fr) 44px;width:100%}
+ .quantity button:last-child {grid-column:1/-1}
+ .stock-detail,.stock-detail .portrait {display:flex;flex-direction:column}
+ dialog.cozy .stock-detail button {width:100%}
+}
+dialog.cozy .quantity button[aria-label] {font-size:20px;padding-block:3px;line-height:1.35}
+@media(min-width:621px) and (max-height:540px){
+ .stock-grid i:nth-child(n+11) {display:none}
+ .stock-detail {gap:9px;padding:7px 6px}
+ dialog.cozy .stock-detail button {margin-top:8px}
+ .stock-foot {gap:23px;padding-inline:18px}
+}
+@media(max-width:620px) and (min-height:650px){
+ dialog.cozy .stock-detail button {margin-top:16px;min-height:44px}
 }

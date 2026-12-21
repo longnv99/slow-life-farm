@@ -1,4 +1,4 @@
-import { Toast, Warning } from './cozy/Cozy'
+import { PanelTitle,Toast, Warning } from './cozy/Cozy'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createFarm, type Farm } from '../farm/farm'
 import type { FarmSession } from '../farm/session'
@@ -67,7 +67,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
     })
   }
   return (
-    <div ref={panel} className="saves" aria-busy={busy}
+    <div ref={panel} className={choice?"saves checking":"saves"} aria-busy={busy}
       onClickCapture={event => {
         if (!choice && event.target instanceof HTMLButtonElement) previous.current = event.target.dataset.source ?? ''
       }}
@@ -78,10 +78,9 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           dismiss()
         }
       }}>
-      {(failed || choice) && <Warning />}
-      <h2 id="pause-heading">{choice?.title ?? 'Lưu & khôi phục'}</h2>
       {choice ? (
         <>
+          <Warning/><h2 id="pause-heading">{choice.title}</h2>
           {choice.savedAt !== undefined && (
             <p>
               {new Date(choice.savedAt).toLocaleString('vi-VN')} · {choice.data.money} xu ·{' '}
@@ -89,7 +88,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
             </p>
           )}
           <p>Thay toàn bộ nông trại hiện tại và trở về hiên nhà. Cài đặt trên máy vẫn giữ nguyên.</p>
-          <button
+          <div className="pair"><button
             className="quiet"
             disabled={busy}
             ref={cancel}
@@ -107,18 +106,19 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
             }
           >
             Xác nhận thay thế
-          </button>
+          </button></div>
         </>
       ) : (
         <>
-          <p>
+          <PanelTitle name="chest" title="Lưu & khôi phục" back={()=>{ if(!busy) back() }}/>
+          <div className="pages"><div className="now"><div><strong>Tiến trình</strong><p>
             {failed
               ? 'Đã dừng ghi. Hãy xuất dữ liệu trước khi khôi phục hoặc tải lại.'
               : 'Tự lưu khi chơi và sau mỗi giao dịch. Tệp JSON chỉ chứa tiến trình nông trại.'}
-          </p>
+          </p></div>
           {failed && <button onClick={() => location.reload()}>Tải lại</button>}
           {!failed && (
-            <button
+            <button className="primary"
               disabled={busy}
               onClick={() =>
                 void run(async () =>
@@ -129,6 +129,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
               Lưu ngay
             </button>
           )}
+          </div><strong>Bản lưu trên máy</strong><div className="pair">
           {session.damaged !== undefined ? (
             <button onClick={() => download(session.damaged!, 'damaged')}>Xuất dữ liệu lỗi</button>
           ) : (
@@ -167,12 +168,17 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
               <button data-source="import" disabled={busy} onClick={() => file.current?.click()}>
                 Nhập bản lưu
               </button>
+            </>
+          )}
+          </div>
+          {session.canReplace && <>
+            <strong>Khôi phục</strong><div className="pair">
               <button data-source="previous" disabled={busy} className="quiet" onClick={() => restore(false)}>
                 Bản lưu liền trước
               </button>
               <button data-source="checkpoint" disabled={busy} className="quiet" onClick={() => restore(true)}>
                 Bản trước khi thay thế
-              </button>
+              </button></div>
               <button
                 data-source="new"
                 disabled={busy}
@@ -185,10 +191,8 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                 Tạo nông trại mới
               </button>
             </>
-          )}
-          <button className="quiet" disabled={busy} onClick={back}>
-            Quay lại
-          </button>
+          }
+          </div>
         </>
       )}
       <Toast>{busy ? 'Đang xử lý…' : message}</Toast>

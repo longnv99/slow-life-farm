@@ -169,7 +169,7 @@ export function Result({ session }: { session: FarmSession }) {
   }, [])
   useEffect(() => {
     if (panel) ref.current?.querySelector('button')?.focus()
-    else ref.current?.querySelector<HTMLButtonElement>('button:enabled')?.focus()
+    else ref.current?.querySelector<HTMLButtonElement>('button.primary:enabled, button:enabled:only-of-type')?.focus()
   }, [panel])
   const { inventory, journal, pendingCatch } = session.farm
   const c = pendingCatch!
@@ -181,7 +181,7 @@ export function Result({ session }: { session: FarmSession }) {
     return (
       <dialog
         ref={ref}
-        className={panel === 'storage' ? 'cozy market' : 'cozy'}
+        className={panel === 'storage' ? 'cozy market' : 'cozy records'}
         aria-labelledby="pause-heading"
         onCancel={(event) => {
           event.preventDefault()
@@ -196,38 +196,26 @@ export function Result({ session }: { session: FarmSession }) {
       </dialog>
     )
   return (
-    <dialog ref={ref} className={session.fishing.origin ? 'landed live' : 'landed'}
+    <dialog ref={ref} className={session.fishing.origin ? "cozy landed live" : "cozy landed"}
       aria-labelledby="species" onCancel={(e) => e.preventDefault()}>
-      <div>
-        {rarity(id)} · Lần bắt thứ {best.count}
+      <div className="catch-info">
+        {id==="trout" ? <Picture name="fish"/> : <FishArt id={id}/>}
+        <h2 id="species">{full?'Túi đầy · Cá vẫn chờ':fish[id].name}</h2>
+        {full && fish[id].name+' · '}{c.cm} cm · {c.kg} kg
+        <div>{rarity(id)} · Lần bắt thứ {best.count}</div>
+        <div>Kỷ lục · {best.cm} cm · {best.kg} kg</div>
+        {full && <span role="status">Thả cá vẫn giữ kỷ lục.</span>}
       </div>
-      <h2 id="species">{fish[id].name}</h2>
-      {!session.fishing.origin && <FishArt id={id} />}
-      <strong>
-        {c.cm} cm · {c.kg} kg
-      </strong>
-      <div>
-        Kỷ lục · {best.cm} cm · {best.kg} kg
-      </div>
-      {full && <p role="status">Túi đầy · Cá vẫn chờ. Thả cá vẫn giữ kỷ lục.</p>}
       {session.status === 'error' ? (
         <p role="alert">Không lưu được. Kiểm tra dung lượng hoặc thẻ khác.</p>
       ) : (
         session.savingCatch && <p>Đang ghi vào sổ…</p>
       )}
-      {full && (
-        <button disabled={blocked} onClick={() => setPanel('storage')}>
-          Cất đồ vào kho
-        </button>
-      )}
-      {session.status === 'error' && <button onClick={() => setPanel('save')}>Lưu & khôi phục</button>}
-      <div className="choices">
-        <button disabled={blocked || full} onClick={() => session.decide(c.id, true)}>
-          Giữ cá
-        </button>
-        <button disabled={blocked} onClick={() => session.decide(c.id, false)}>
-          Thả cá
-        </button>
+      <div className="pair">
+        <button disabled={blocked} onClick={() => session.decide(c.id, false)}>Thả cá</button>
+        {session.status === 'error' ? <button onClick={() => setPanel('save')}>Lưu & khôi phục</button> :
+          full ? <button className="primary" disabled={blocked} onClick={() => setPanel('storage')}>Cất đồ vào kho</button> :
+          <button className="primary" disabled={blocked} onClick={() => session.decide(c.id, true)}>Giữ cá</button>}
       </div>
     </dialog>
   )
