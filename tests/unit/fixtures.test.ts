@@ -609,3 +609,45 @@ it('VA-08C H06 and P07 never consume or recreate a request',()=>{
   expect(wake.advance(s,1,true,false)).toBe(false)
   expect(wake.pose.current).toEqual(homePose())
 })
+
+it('VA-08C OFF draws the final view before binding, with a fresh support and writer check',()=>{
+  const {s} = scene(), wake = new Wake()
+  const before = structuredClone(s.farm)
+  s.status = 'locked'
+  expect(wake.prepare(s,true)).toBe(false)
+  s.status = 'ready'
+  expect(wake.prepare(s,true)).toBe(true)
+  expect(wake.started).toBe(false)
+  expect(wake.time).toBe(5)
+  const first = {...wake.view(73)}
+  wake.suspended = true
+  expect(wake.advance(s,3,false,false,true)).toBe(false)
+  wake.suspended = false
+  expect(wake.advance(s,3,false,false,true)).toBe(true)
+  expect(wake.view(73)).toEqual(first)
+  expect(wake.contact).toBe(false)
+  expect(wake.elapsed).toBe(0)
+  expect(s.farm).toEqual(before)
+})
+
+it('VA-08C late presentation samples the push, respects freeze, and yields to Skip immediately',()=>{
+  const {s} = scene()
+  for (const skip of [false,true]) {
+    const wake = new Wake()
+    wake.present(s,60,true,false)
+    expect(wake.present(s,5,true,false)).toBe(false)
+    expect(wake.contact).toBe(true)
+    expect(wake.time).toBeCloseTo(2.57)
+    wake.freeze()
+    expect(wake.present(s,90,true,false)).toBe(false)
+    expect(wake.time).toBeCloseTo(2.57)
+    wake.skip = skip
+    expect(wake.present(s,.1,true,false)).toBe(skip)
+    if (!skip) {
+      expect(wake.time).toBeCloseTo(3.96)
+      expect(wake.present(s,.1,true,false)).toBe(true)
+    }
+    expect(wake.contact).toBe(false)
+    expect(s.time).toBe(0)
+  }
+})

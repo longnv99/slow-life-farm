@@ -131,12 +131,17 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   // Preserve the committed inspector and failed pickup feedback (PB-02).
   // A boot failure has no previous game HUD to show.
   const inspecting = playing || (wake.done && session.status === 'error')
+  const canPresent = useRef(false)
   const veil = useRef<HTMLDivElement>(null)
   const stopped =
     !ready || lost || wake.suspended || session.status !== 'ready' ||
     paused ||
     !!farm.pendingCatch ||
     session.savingCatch
+  useLayoutEffect(() => {
+    canPresent.current = opening && !stopped
+    return () => { canPresent.current = false }
+  }, [opening, stopped])
   useEffect(() => {
     if (supported && !lost) return weather.start()
   }, [weather, supported, lost])
@@ -374,6 +379,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           wake={wake}
           veil={veil}
           enabled={settings.wake}
+          preparing={!ready && !paused && !lost}
+          canPresent={canPresent}
           complete={refresh}
           lost={lost}
           onReady={setReady}

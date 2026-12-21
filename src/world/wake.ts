@@ -66,6 +66,8 @@ export class Wake {
   suspended = false
   private fresh = true
   private steady = false
+  private lead = 0
+  private primed = false
   contact = false
   reset = 0
 
@@ -80,16 +82,47 @@ export class Wake {
 
   freeze() { this.fresh = true }
 
-  advance(session: FarmSession, dt: number, enabled: boolean, steady: boolean) {
+  // Prepare the stationary view under the loading veil. No transfer of
+  // control or animation time until the screen pass has been confirmed.
+  prepare(session: FarmSession, stationary: boolean) {
+    if (this.started || this.suspended || !session.writable) return false
+    const pose = standing(session.obstacles)
+    if (!pose) return false
+    this.pose.current = pose
+    this.primed = stationary
+    return true
+  }
+
+  get stationary() { return this.primed || this.steady || this.done }
+
+  // Only the presentation clock can carry time across a late frame. After
+  // a stall show contact or the seated view before catching up. At worst
+  // two extra samples, even on a renderer slower than the whole sequence.
+  present(session: FarmSession, dt: number, enabled: boolean, steady: boolean) {
+    if (!this.fresh && !this.steady && enabled && !this.skip && !this.done &&
+        !this.suspended && session.writable) {
+      const end = this.elapsed + dt + this.lead
+      const stop = this.elapsed < touchTime && end > 2.89 ? 2.57
+        : this.elapsed < 3.65 && end > 4.4 && end < 7 ? 3.96 : end
+      this.lead = end - stop
+      dt = stop - this.elapsed
+    }
+    return this.advance(session, dt, enabled, steady)
+  }
+
+  advance(session: FarmSession, dt: number, enabled: boolean, steady: boolean, requirePrepared = false) {
     this.contact = false
     if (this.done || this.suspended || !session.writable) {
       this.freeze()
       return false
     }
-    if (!this.started) {
+    const first = !this.started
+    if (first) {
       const pose = standing(session.obstacles)
       if (!pose) return false
+      if (requirePrepared && (!this.primed || pose.x !== this.pose.current.x || pose.z !== this.pose.current.z)) return false
       this.pose.current = pose
+      this.primed = false
       this.started = true
       this.steady = steady
       performance.mark('H17:start')
@@ -98,9 +131,11 @@ export class Wake {
     if (!this.fresh) this.elapsed += dt
     this.fresh = false
     if (this.skip || !enabled || this.elapsed >= (this.steady ? .85 : 5) - 1e-9) {
-      const pose = standing(session.obstacles)
-      if (!pose) return false
-      this.pose.current = pose
+      if (!first) {
+        const pose = standing(session.obstacles)
+        if (!pose) return false
+        this.pose.current = pose
+      }
       this.done = true
       performance.mark('H17:complete')
       return true
@@ -109,7 +144,7 @@ export class Wake {
     return false
   }
 
-  get time() { return this.steady || this.done || (this.started && !this.pose.current.z) ? 5 : this.elapsed }
+  get time() { return this.stationary || (this.started && !this.pose.current.z) ? 5 : this.elapsed }
   get darkness() { return 1-ease(this.elapsed/(this.steady ? .85 : 1.08)) }
 
   view(fov: number) {

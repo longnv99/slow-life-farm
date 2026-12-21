@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -51,6 +52,8 @@ type Props = CameraOptions & {
   input: Input
   wake: Wake
   enabled: boolean
+  preparing: boolean
+  canPresent: RefObject<boolean>
   veil: RefObject<HTMLDivElement | null>
   complete: () => void
   lost: boolean
@@ -87,7 +90,9 @@ function build(profile: Graphics) {
 }
 
 // Only the completed screen pass counts. The mirror renders the same scene first.
-function useFirstFrame(onReady: Props['onReady'], lost: boolean) {
+function useFirstFrame(onReady: () => void, lost: boolean) {
+  const ready = useRef(onReady)
+  useLayoutEffect(() => { ready.current = onReady })
   const scene = useThree((state) => state.scene)
   useLayoutEffect(() => {
     if (lost) return
@@ -98,18 +103,17 @@ function useFirstFrame(onReady: Props['onReady'], lost: boolean) {
       if (renderer.getRenderTarget() !== null || renderer.getContext().isContextLost()) return
       scene.onAfterRender = previous
       frame = requestAnimationFrame(() => {
-        if (!renderer.getContext().isContextLost()) onReady(true)
+        if (!renderer.getContext().isContextLost()) flushSync(ready.current)
       })
     }
     return () => {
       scene.onAfterRender = previous
       cancelAnimationFrame(frame)
     }
-  }, [scene, onReady, lost])
+  }, [scene, lost])
 }
 
 function View(props: Props & { profile: Graphics }) {
-  useFirstFrame(props.onReady, props.lost)
   const { input, wake, paused, reset, steady, onHud, session, sound } = props
   const gl = useThree((state) => state.gl)
   const requestDraw = useThree(state => state.invalidate)
@@ -142,6 +146,26 @@ function View(props: Props & { profile: Graphics }) {
   const reflection = useMemo(() => new Reflection(profile), [profile])
   const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group], [rig, highlight, effects])
   const sceneRoot = useThree(state => state.scene)
+  const prepared = useRef(false)
+  function handoff() {
+    previous.current = pose.current
+    motion.reset()
+    rig.motion.reset(0)
+    input.clear()
+    input.interrupted = false
+    input.stopMotion = false
+    sound.stopBlanket()
+    hudTime.current = 0
+    onHud(interaction.hud(pose.current))
+    props.complete()
+  }
+  useFirstFrame(() => {
+    // The ready callback is the first safe opportunity for OFF. Verify
+    // support again, in case recovery changed the exit during the draw.
+    if (prepared.current && props.preparing && !props.enabled && !document.hidden &&
+        wake.advance(session, 0, false, steady, true)) handoff()
+    props.onReady(true)
+  })
   const sky = useRef<Mesh>(null)
   useLayoutEffect(() => {
     if (!low) return
@@ -243,18 +267,19 @@ function View(props: Props & { profile: Graphics }) {
     const opening = !wake.done
     const blocked = paused || hidden || wake.suspended || session.status !== 'ready' ||
       session.savingCatch || !!session.farm.pendingCatch
-    if (opening && !blocked) {
+    if (opening && props.preparing && !hidden) {
+      prepared.current = wake.prepare(session, !props.enabled || steady)
+    }
+    // DOM and R3F have separate roots. A Skip accepted at the first
+    // paint may precede the Canvas commit that clears the loading pause.
+    const earlySkip = props.preparing && props.canPresent.current && wake.skip &&
+      !hidden && !wake.suspended && session.writable
+    if (opening && (!blocked || earlySkip)) {
       const before = wake.elapsed
-      if (wake.advance(session,dt,props.enabled,steady)) {
-        previous.current = pose.current
-        motion.reset()
-        rig.motion.reset(0)
-        input.clear()
-        input.interrupted = false
-        input.stopMotion = false
-        sound.stopBlanket()
-        hudTime.current = 0
-        props.complete()
+      if (wake.present(session,dt,props.enabled,steady)) {
+        // Commit the actual HUD and bind its first key in this frame.
+        // A normal queued update can otherwise sit behind another GPU pass.
+        flushSync(handoff)
       } else if (wake.started) {
         const delta = wake.elapsed-before
         air.tick(pose.current,delta,session.farm.unlocks,environment.read())
@@ -358,7 +383,7 @@ function View(props: Props & { profile: Graphics }) {
       else if (session.fixtures.rest?.body.kind === 'bed' && !steady) {
         cabin.drape(2.89-.58*session.fixtures.rest.amount)
       } else cabin.drape(5)
-      if (opening && !wake.done) {
+      if (opening && !wake.stationary) {
         rig.uncover(wake.time)
       } else rig.update(camera, pose.current, session, interaction.slot, opening || (paused && !showCatch) ? 0 : dt, eye.breath, steady, landing,
         interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
@@ -411,7 +436,7 @@ function View(props: Props & { profile: Graphics }) {
     const body = opening || paused || session.serving ? undefined : interaction.target
     const id = opening || paused ? '' : interaction.aimId
     hudTime.current -= dt
-    if ((!opening || wake.done) && (id !== input.aimId || hudTime.current <= 0)) {
+    if (!opening && (id !== input.aimId || hudTime.current <= 0)) {
       onHud(interaction.hud(pose.current))
       hudTime.current = 0.125
     }
