@@ -2,7 +2,7 @@ import { interior } from './interior'
 import { joinery } from './joinery'
 import { storeDoors } from './storeDoor'
 import { arrangement } from './flowers'
-import { BoxGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Texture, type Object3D } from 'three'
+import { BoxGeometry, PlaneGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Texture, type Object3D } from 'three'
 import { slots, teaTables, type Fixtures } from '../world/fixtures'
 import { fireplace } from './hearth'
 import { chinaPattern, teaSet } from './tea'
@@ -37,9 +37,22 @@ export function furniture(map: Texture | null = null) {
   box(brass, 0, .065, .035, .064, .024, .01)
   const lever = p.finish(group)
 
-  box(dark, 0, .16, 0, .72, .26, .35)
-  for (let i = 0; i < 3; i++) box(pine, 0, .08+i*.095, 0, .76, .086, .37)
-  for (const s of [-1,1]) box(green, s*.28, .16, 0, .052, .29, .38)
+  // Ground the planter at its socket. Leave the top open around the stems.
+  // Only the exposed faces of the upper boards and straps need triangles.
+  box('#543522', 0, .134, 0, .70, .268, .31)
+  for (const y of [.054, .156]) box(pine, 0, y, 0, .76, .094, .37)
+  const half = Math.PI / 2
+  for (let side = 0; side < 4; side++) {
+    const yaw = side * half, dx = Math.sin(yaw), dz = Math.cos(yaw)
+    const width = side % 2 ? .37 : .76, depth = side % 2 ? .38 : .185
+    p.add(new PlaneGeometry(), pine, dx*depth, .258, dz*depth, width, .11, 1, 0, yaw)
+    p.add(new PlaneGeometry(), dark, dx*(depth-.03), .29, dz*(depth-.03), width-.06, .046, 1, 0, yaw+Math.PI)
+    p.add(new PlaneGeometry(), '#d89b65', dx*(depth-.015), .313, dz*(depth-.015),
+      side % 2 ? .03 : .76, side % 2 ? .31 : .03, 1, -half)
+  }
+  for (const s of [-1,1]) for (const x of [-.28,.28]) {
+    p.add(new PlaneGeometry(), green, x, .15, s*.186, .052, .3, 1, 0, s < 0 ? Math.PI : 0)
+  }
   p.pieces.push(arrangement('tray'))
   const flowers = p.finish(group)
   const ghost = new Mesh(flowers.geometry, new MeshBasicMaterial({ transparent: true, opacity: .57, depthWrite: false }))

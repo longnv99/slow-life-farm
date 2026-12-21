@@ -682,3 +682,20 @@ it('VA-08C cuff only yields after touch, travels with both hands and stays folde
     expect(p.getY(pin)).toBeCloseTo(y,4)
   }
 })
+
+it('VA-09 H12–14 the movable flower tray rests on the floor at each D120 socket', () => {
+  const { f } = scene()
+  const room = furniture()
+  const g = room.flowers.geometry
+  g.computeBoundingBox()
+  expect(g.index!.count / 3).toBeLessThanOrEqual(1612)
+  for (const slot of traySlots) for (const yaw of [0,Math.PI/2]) {
+    Object.assign(f.flowers, slot, {yaw})
+    room.update(f)
+    expect(room.flowers.position.y + g.boundingBox!.min.y).toBeCloseTo(0,6)
+    expect(g.boundingBox!.max.y).toBeLessThanOrEqual(f.flowers.h)
+    expect(g.boundingBox!.max.x).toBeLessThanOrEqual(f.flowers.w / 2)
+    expect(g.boundingBox!.max.z).toBeLessThanOrEqual(f.flowers.d / 2)
+    expect(room.flowers.rotation.y).toBe(yaw)
+  }
+})
