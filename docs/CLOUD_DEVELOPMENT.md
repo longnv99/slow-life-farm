@@ -42,6 +42,20 @@ Dùng `engines` trong [package.json](../package.json) và lockfile hiện hành.
 
 4. Chọn mã `--session` duy nhất theo [chiến lược](TEST_STRATEGY.md). Xem plan trước sửa và trước nghiệm thu. Không tự build, chạy smoke, regression hoặc benchmark chỉ vì mở phiên. Nếu chỉ đọc trạng thái và không đổi gì, dừng sau kiểm tra liên quan. Không coi cache dependency hoặc snapshot Cloud là PASS kiểm thử.
 
+## Tra cứu Astra trên Cloud và Local
+
+Khi cần nghiên cứu hình ảnh, hoạt ảnh, tương tác, UI hay hiệu năng, [skill Astra](../.agents/skills/gpt-6-3-astra-cases/SKILL.md) tìm trong bản rút gọn đã có trong repo. Bỏ qua công việc thường kỳ và phần đã có đặc tả đủ dùng. Từ gốc repo, thử offline với Node.
+
+```sh
+node .agents/skills/gpt-6-3-astra-cases/scripts/search.mjs --query "Three.js mountain lake cabin" --limit 3
+```
+
+Trong phiên Cloud mới trên nhánh có skill, kiểm tra danh sách skill được phát hiện **trước khi** đọc tệp thủ công. Yêu cầu tìm mẫu cabin bằng Astra và xác nhận phiên chọn đúng skill. Nếu thiếu, dùng đường dẫn trong [AGENTS](../AGENTS.md) và lệnh trên. Kết quả `itsmeajaykv-456556` chỉ xác nhận tìm kiếm và dữ liệu cục bộ.
+
+Chỉ khi có yêu cầu cập nhật, làm theo [hướng dẫn](../.agents/skills/gpt-6-3-astra-cases/README.md) và [quy trình duyệt SHA](../.agents/skills/gpt-6-3-astra-cases/SOURCE.md). Nếu nguồn bị chặn, dùng bản sẵn có hoặc `scripts/update.mjs --file /path/to/cases.jsonl --dry-run` từ thư mục skill, kiểm tra rồi bỏ `--dry-run`. Không mở quyền mạng.
+
+Để tạm bỏ qua, yêu cầu phiên không dùng Astra. Để gỡ, xóa thư mục `.agents/skills/gpt-6-3-astra-cases/` cùng mục Astra trong AGENTS và trang này, rồi mở phiên mới. Game không phụ thuộc skill.
+
 ## Khi cần chạy game
 
 - Dùng `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` để phát triển. Xem bản production bằng `npm run build` khi cần cập nhật dist rồi `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Kiểm tra HTTP, cảnh và HUD. Các tiến trình không được đảm bảo tồn tại qua các task.

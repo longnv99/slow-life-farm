@@ -45,6 +45,11 @@ Trước lượt rộng báo bước, T/P, số dự kiến mới/dùng lại (g
 
 Báo cáo cuối: phase, status, file thay đổi, AC pass/fail/unverified, lệnh và kết quả thực, screenshot/metrics nếu có, blocker, quyết định mới, bước tiếp theo. Không lặp lại toàn bộ tài liệu. Khi yêu cầu xung đột, RULES/TECHNICAL làm rõ GDD; nếu thay đổi phạm vi hoặc chi phí, hỏi người dùng.
 
+## Astra Reference Skill
+
+- Khi được yêu cầu hoặc cần nghiên cứu visual, mỹ thuật, môi trường, asset, hoạt ảnh, shader/render, thiết kế lại UI/UX, tương tác lớn hay tối ưu hiệu năng, dùng `gpt-6-3-astra-cases`. Nếu Cloud không tự nhận, đọc [.agents/skills/gpt-6-3-astra-cases/SKILL.md](.agents/skills/gpt-6-3-astra-cases/SKILL.md) rồi dùng `scripts/search.mjs` của skill.
+- Bỏ qua khi mở phiên, sửa lỗi thường lệ, tài liệu, Git/PR, dependency, kiểm thử, refactor nhỏ, logic không liên quan hoặc đặc tả đã đủ. Tìm 3–5 mục, không đọc cả dataset, chỉ đọc recipe khi cần và dùng lại kết quả cùng phạm vi. Không có ví dụ thì tiếp tục bình thường. Không tự cập nhật hoặc mở rộng phase.
+
 ## Pull request và lỗi HTTP 403 trên Cloud
 
 - Trong phạm vi được giao, sau khi push hãy đối chiếu SHA local với HEAD nhánh remote. Tìm PR mở theo đúng repo, nhánh nguồn và nhánh đích. Nếu đã có PR, giữ trạng thái Draft hoặc Ready hiện tại và xác nhận PR nhận commit mới. Chỉ cập nhật mô tả khi được giao. Ưu tiên công cụ PR tích hợp nếu có. Chỉ tạo PR mới khi được phép và đã xác minh chưa có PR tương ứng.
