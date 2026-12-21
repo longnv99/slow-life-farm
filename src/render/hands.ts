@@ -1,7 +1,7 @@
 import { CylinderGeometry, Euler, Group, Matrix4, Object3D, Quaternion, Vector3, type PerspectiveCamera } from 'three'
 import type { FarmSession } from '../farm/session'
 import { bedside } from '../world/cabin'
-import { ease as smooth, push, fold, release as withdraw } from '../world/wake'
+import { ease as smooth, push, fold, pressure, settle, release as withdraw } from '../world/wake'
 import { land, type Body } from '../world/layout'
 import { gap, nearby, type Pose } from '../world/navigation'
 import { Parts } from './parts'
@@ -407,9 +407,8 @@ export function hands() {
     body.visible = t > 1.62 && t < 3.5
     if (!body.visible) return
     for (const tool of tools) tool.visible = false
-    const reach = smooth((t-1.7)/.61)
-    const contact = reach-withdraw(t)
     const slide = push(t)
+    const cuff = fold(slide)+settle(t)-pressure(t)
     const lie = bedside.lying, hem = bedside.hem
     body.position.set(lie.x,land.level+lie.y,lie.z)
     body.rotation.set(0,0,0)
@@ -418,13 +417,17 @@ export function hands() {
     placePalm(right)
 
     function placePalm(arm: typeof left) {
-      const lag = arm === right ? .023*(1-contact) : 0
+      const rightHand = arm === right
+      const contact = smooth((t-(rightHand ? 1.74 : 1.70))/(rightHand ? .57 : .61))-withdraw(t)
+      const lag = rightHand ? .023*(1-contact) : 0
+      // The curled fingertip reaches slightly below the flat hand.
+      const knuckle = (rightHand ? .0011 : .0019)*Math.sin(slide*Math.PI)
       arm.shoulder.set(.204,-.146,.186)
       arm.hand.position.set(0,0,0)
       arm.hand.rotation.set(0,0,0)
       arm.hand.scale.setScalar(1)
       arm.socket.position.set(lie.x-hem.x+.108*(1-contact),
-        hem.y-lie.y+(arm === right ? .017 : .003)+.052*fold(t)+.093*(1-contact)+.057*Math.sin(contact*Math.PI),
+        hem.y-lie.y+(rightHand ? .017 : .003)+cuff+knuckle+.093*(1-contact)+.057*Math.sin(contact*Math.PI),
         hem.z-lie.z+.054-.18*slide+.36*(1-contact)+lag)
       arm.socket.rotation.set(-.13*(1-contact),.13*(1-contact),Math.PI/2-.23*(1-contact),'YXZ')
       arm.curl(.12*(1-contact)+.024*Math.sin(slide*Math.PI),0)

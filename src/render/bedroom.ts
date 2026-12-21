@@ -1,5 +1,5 @@
 import type { Mesh } from 'three'
-import { ease, fold, push } from '../world/wake'
+import { ease, fold, pressure, push, settle, touchTime } from '../world/wake'
 import { bedside, dresser, mattress } from '../world/cabin'
 import { body, dark, oak, honey, flax, cream, brass, half, type Workshop, type V } from './workshop'
 import { Upholstery } from './upholstery'
@@ -114,22 +114,29 @@ export function drape(mesh: Mesh) {
   const positions = mesh.geometry.getAttribute('position')
   const base = positions.array.slice()
   const weights = new Float32Array(positions.count)
+  const palms = new Float32Array(positions.count)
+  const span = bedside.lying.x-bedside.hem.x
   for (let i=0;i<positions.count;i++) {
     const dx = positions.getX(i)-bedside.lying.x
     const z = positions.getZ(i)
     weights[i] = ease((z-7.91)/.81)*ease((.94-Math.abs(dx))/.64)
+    palms[i] = (1-ease((Math.abs(Math.abs(dx)-span)-.065)/.1)) *
+      (1-ease((Math.abs(z-bedside.hem.z)-.105)/.12))
   }
-  let last = 0
-  return (time:number) => {
-    if (time >= 2.89 && last === 1) return
-    const slide = push(time)
-    if (last === slide) return
+  let last = 0, lastLift = 0, lastPress = 0
+  return (time:number, waking = false) => {
+    if (time >= 3.44 && last === 1 && !lastLift && !lastPress) return
+    const slide = waking ? push(time) : ease((time-touchTime)/.58)
+    const lift = fold(slide)+(waking ? settle(time) : 0)
+    const press = waking ? pressure(time) : 0
+    if (last === slide && lastLift === lift && lastPress === press) return
     last = slide
-    const lift = .052*fold(time)
+    lastLift = lift
+    lastPress = press
     for (let i=0;i<positions.count;i++) {
       const w = weights[i]!
       if (!w) continue
-      positions.setY(i,base[3*i+1]!+w*(lift+.062*(1-w)*slide))
+      positions.setY(i,base[3*i+1]!+w*(lift+.062*(1-w)*slide)-palms[i]!*press)
       positions.setZ(i,base[3*i+2]!-.18*w*slide)
     }
     positions.needsUpdate = true

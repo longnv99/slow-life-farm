@@ -49,9 +49,13 @@ export function ease(t: number) {
 }
 
 export const touchTime = 2.31
-export const push = (t:number) => ease((t-touchTime)/.58)
+export const push = (t:number) => ease((t-touchTime-.07)/.51)
+// Let the palms load the cuff before it travels, then let the ridge
+// settle independently of the withdrawing fingers.
+export const pressure = (t:number) => .011*ease((t-touchTime)/.14)*(1-ease((t-2.92)/.32))
+export const settle = (t:number) => .014*push(t)*(1-ease((t-2.94)/.5))
 export const release = (t:number) => ease((t-2.92)/.55)
-export const fold = (t:number) => Math.sin(Math.PI*push(t))*(1-release(t))
+export const fold = (slide:number) => slide >= 1 ? 0 : .052*Math.sin(Math.PI*slide)
 
 // One instance per explicit play request, owned outside React. Retain the
 // player sample across View remounts, never serialize it with the farm.
@@ -145,24 +149,27 @@ export class Wake {
   }
 
   get time() { return this.stationary || (this.started && !this.pose.current.z) ? 5 : this.elapsed }
-  get darkness() { return 1-ease(this.elapsed/(this.steady ? .85 : 1.08)) }
+  get darkness() { return 1-ease(this.elapsed/(this.steady ? .85 : .94)) }
 
   view(fov: number) {
     const t = this.time, p = this.pose.current, eye = this.eye
     const lie = bedside.lying, sit = bedside.sitting
     const side = p.x > mattress.x ? 1 : -1
     const edge = mattress.x + side*(mattress.x-sit.x)
-    const lift = ease((t-2.76)/1.28), roll = ease((t-2.85)/1.29)
-    const lean = ease((t-3.77)/1.12), rise = ease((t-4.11)/.89)
-    const glance = ease((t-.55)/1.16), down = ease((t-1.09)/1.34)
-    const look = ease((t-2.73)/1.18), turn = ease((t-3.8)/1.18)
+    // The gaze leads the shoulder turn. Transfer weight to the near
+    // hip, then tip forward over the feet before extending the knees.
+    const brace = Math.sin(Math.PI*ease((t-1.45)/1.97))
+    const lift = ease((t-2.72)/1.32), roll = ease((t-2.89)/1.32)
+    const lean = ease((t-3.77)/1.18), rise = ease((t-4.08)/.92)
+    const glance = ease((t-.48)/1.16), down = ease((t-1.04)/1.39)
+    const look = ease((t-2.69)/1.21), turn = ease((t-3.82)/1.16)
     const seatedYaw = Math.atan2(edge+.49,sit.z-2)
     const arc = Math.sin(Math.PI*lean)
     eye.x = lie.x+(edge-lie.x)*roll+(p.x-edge)*lean
-    eye.z = lie.z+(sit.z-lie.z)*roll+(p.z-sit.z)*lean-.083*arc
+    eye.z = lie.z+(sit.z-lie.z)*roll+(p.z-sit.z)*lean-.087*arc-.022*brace
     eye.y = land.level+lie.y+(sit.y-lie.y)*lift+.068*Math.sin(Math.PI*lift)
-      -.047*arc+(player.eye+p.lift-sit.y)*rise
-    eye.pitch = .39-.081*glance-.977*down+.594*look-.048*arc+(p.pitch+.074)*turn
+      -.038*arc-.014*brace+(player.eye+p.lift-sit.y)*rise
+    eye.pitch = .39-.081*glance-.977*down+.594*look-.038*arc+(p.pitch+.074)*turn
     eye.yaw = lie.yaw+.064*glance-(lie.yaw+.064)*down+seatedYaw*look+(p.yaw-seatedYaw)*turn
     eye.fov = fov
     return eye

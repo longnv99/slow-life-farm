@@ -379,7 +379,7 @@ function View(props: Props & { profile: Graphics }) {
       // The pending decision pauses simulation. Only the view model lifts the fish.
       const showCatch = line.phase === 'Caught' && !document.hidden
       const quarter = Math.floor(rig.motion.rod.turn * 2 / Math.PI)
-      if (opening) cabin.drape(wake.time)
+      if (opening) cabin.drape(wake.time, true)
       else if (session.fixtures.rest?.body.kind === 'bed' && !steady) {
         cabin.drape(2.89-.58*session.fixtures.rest.amount)
       } else cabin.drape(5)

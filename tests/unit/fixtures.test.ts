@@ -651,3 +651,34 @@ it('VA-08C late presentation samples the push, respects freeze, and yields to Sk
     expect(s.time).toBe(0)
   }
 })
+
+it('VA-08C cuff only yields after touch, travels with both hands and stays folded after release', async()=>{
+  const {Mesh}=await import('three')
+  const room=furniture()
+  const quilt=room.group.getObjectByName('bed quilt')
+  if (!(quilt instanceof Mesh)) throw Error('missing quilt')
+  const p=quilt.geometry.attributes.position
+  for (const x of [bedside.hem.x,2*bedside.lying.x-bedside.hem.x]) {
+    room.drape(0,true)
+    const {y,z}=bedside.hem
+    let pin=-1
+    for(let i=0;i<p.count;i++){
+      if(Math.hypot(p.getX(i)-x,p.getY(i)-y,p.getZ(i)-z)<.001) pin=i
+    }
+    expect(pin).toBeGreaterThan(-1)
+    room.drape(2.31,true)
+    expect(p.getY(pin)).toBeCloseTo(y,4)
+    room.drape(2.38,true)
+    expect(p.getY(pin)).toBeCloseTo(y-.0055,4)
+    expect(p.getZ(pin)).toBeCloseTo(z,4)
+    room.drape(2.635,true)
+    expect(p.getZ(pin)).toBeCloseTo(z-.09,4)
+    expect(p.getY(pin)).toBeGreaterThan(y+.04)
+    room.drape(2.94,true)
+    expect(p.getZ(pin)).toBeCloseTo(z-.18,4)
+    expect(p.getY(pin)).toBeGreaterThan(y)
+    room.drape(5)
+    expect(p.getZ(pin)).toBeCloseTo(z-.18,4)
+    expect(p.getY(pin)).toBeCloseTo(y,4)
+  }
+})
