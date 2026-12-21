@@ -615,3 +615,12 @@ VA-09 và gate 09 vẫn PARTIAL. Không cấp PASS riêng cho VA-04, UX-04, UX-0
 ## D130 · 21/12/2026 · 10.1 vòng 1, ba hướng giao diện
 
 Chủ dự án cho phép nghiên cứu, dựng và kiểm [ba prototype độc lập](evidence/10.1/concepts/README.md) theo D85 trên kết quả [10.0](evidence/10.0/acceptance.md). Bắt đầu từ 0ab52eb trên PR #21 đang mở. Cho phép commit, push và Draft PR phụ thuộc nhánh audit. Giữ UI-00 PARTIAL, mọi vấn đề và nghĩa vụ cũ. Rủi ro chính là chuyển từ dữ liệu mẫu sang guard thật, tay trên màn nhỏ, phóng chữ và chuyển động. Dừng để chủ dự án chọn hướng, chưa cho áp dụng vào game, triển khai 10.1A, 10.2, merge hay deploy. UI-01 chưa nghiệm thu.
+
+<a id="d131"></a>
+## D131 · 21/12/2026 · 10.1 vòng 2, duyệt hướng Cozy Soft Glass
+
+**Mỹ thuật** · Chủ dự án chọn Cozy Soft Glass theo sáu ảnh, thay đề xuất Forest Whisper của [vòng 1](evidence/10.1/concepts/README.md). Giữ A/B/C làm lịch sử. Dùng [hệ thiết kế](UI_DESIGN_SYSTEM.md) và [bản duyệt](evidence/10.1/soft-glass/review.html) làm mốc đối chiếu. Dữ liệu, điều kiện thao tác, xác nhận và phím lấy theo repo.
+
+**Development Acceptance** · Theo D85, chủ dự án cho cập nhật tài liệu, tài nguyên và prototype độc lập, kiểm, commit, push và sửa mô tả Draft [PR #22](https://github.com/longnv99/slow-life-farm/pull/22) từ 3b1f197 trên base của #21 tại 0ab52eb. Dừng để duyệt độ giống. Chưa cho tích hợp, đổi steady, schema, gameplay, dependency, workflow, làm 10.1A, 10.2 hoặc 10.3, merge hay deploy.
+
+**Release Acceptance** · [UI-01 PARTIAL](evidence/10.1/soft-glass/verification.md), UI-00 PARTIAL. Tách quyết định chọn phong cách khỏi nghiệm thu bản mẫu và nghiệm thu sản phẩm. Bảo toàn FAIL, hàng đợi và nghĩa vụ thiết bị của các bước trước.

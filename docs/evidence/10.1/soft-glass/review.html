@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Slow Life · Cozy Soft Glass · 10.1</title>
+<link rel="stylesheet" href="glass.css">
+</head>
+<body>
+<div id="world"></div>
+<main id="app" aria-label="Slow Life"></main>
+<div id="toast" role="status"></div>
+<button id="review" aria-label="Phòng duyệt (F2)" title="Phòng duyệt · F2" aria-haspopup="dialog">✦ Duyệt</button>
+<dialog id="lab" aria-labelledby="labTitle">
+ <h1 id="labTitle">Cozy Soft Glass</h1>
+ <p>Slow Life · 10.1 · Vòng 2 · Dữ liệu mô phỏng</p>
+ <form id="choices">
+  <label>Màn hình<select name="screen"></select></label>
+  <label>Trạng thái<select name="state"></select></label>
+  <label>Phong cảnh<select name="place"><option value="">Theo màn</option><option value="lake">Bờ hồ</option><option value="garden">Vườn dâu</option></select></label>
+  <label>Ánh sáng<select name="sky"><option value="day">Ban ngày</option><option value="rain">Mưa</option><option value="night">Đêm</option></select></label>
+  <label>Khung nhìn<select name="size"><option value="">Theo cửa sổ</option><option>1920×1080</option><option>1366×768</option><option>1024×768</option><option>844×390</option><option>667×375</option><option>390×844</option></select></label>
+  <label>Cỡ chữ<select name="scale"><option value="1">100%</option><option value="2">200%</option></select></label>
+  <label>Vật liệu<select name="blur"><option value="on">Kính mờ</option><option value="off">Kem đặc</option></select></label>
+  <label>Trình bày<select name="fit"><option value="fit">Vừa khung</option><option value="pixel">1:1 · Cuộn</option></select></label>
+  <button type="button" id="cancelLab">Quay lại</button><button class="primary">Mở mẫu</button>
+ </form>
+ <p>F2 mở bảng này. Tab mở nhật ký khi đang ngắm. Nhấn I để mở túi, E để dùng, X để hủy, H ẩn HUD. Mở danh sách bằng dấu mũi tên cạnh gợi ý. Mỗi lần mở mẫu sẽ đặt lại dữ liệu.</p>
+ <a id="history" href="../concepts/review.html">Lịch sử vòng 1 · A / B / C</a>
+</dialog>
+<script src="icons.js"></script>
+<script src="prototype.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

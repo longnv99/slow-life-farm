@@ -1,0 +1,166 @@
+{
+  "browser": "156.0.8078.79",
+  "backgrounds": {
+    "assets/garden-day.webp": 530582,
+    "assets/garden-night.webp": 276692,
+    "assets/garden-rain.webp": 426584,
+    "assets/lake-day.webp": 444770,
+    "assets/lake-night.webp": 273952,
+    "assets/lake-rain.webp": 324942
+  },
+  "glass": {
+    "css": {
+      "raw": 41034,
+      "gzip": 10760
+    },
+    "js": {
+      "raw": 31247,
+      "gzip": 13174
+    },
+    "atlas": {
+      "raw": 1476170,
+      "gzip": 1475299
+    },
+    "font": {
+      "raw": 114192,
+      "gzip": 113801
+    },
+    "html": {
+      "raw": 2375,
+      "gzip": 1122
+    },
+    "off": {
+      "layout": 69.838,
+      "paint": 47.831,
+      "style": 38.198,
+      "samples": [
+        {
+          "open": true,
+          "dom": 74.5,
+          "raf": 92.9,
+          "settled": 93.2,
+          "elements": 190
+        },
+        {
+          "open": false,
+          "dom": 6.7,
+          "raf": 258.6,
+          "settled": 258.9,
+          "elements": 132
+        },
+        {
+          "open": true,
+          "dom": 16.4,
+          "raf": 22.5,
+          "settled": 22.6,
+          "elements": 190
+        },
+        {
+          "open": false,
+          "dom": 6.8,
+          "raf": 16.2,
+          "settled": 16.3,
+          "elements": 132
+        },
+        {
+          "open": true,
+          "dom": 9.9,
+          "raf": 16.9,
+          "settled": 17,
+          "elements": 190
+        },
+        {
+          "open": false,
+          "dom": 8.9,
+          "raf": 22.6,
+          "settled": 22.6,
+          "elements": 132
+        }
+      ],
+      "dom": [
+        16.4,
+        6.8
+      ],
+      "raf": [
+        22.5,
+        22.6
+      ],
+      "settled": [
+        22.6,
+        22.6
+      ],
+      "quantity": {
+        "dom": 1,
+        "retained": true,
+        "qty": 1
+      }
+    },
+    "hoverPressChildChanges": 0,
+    "on": {
+      "layout": 65.658,
+      "paint": 49.389,
+      "style": 38.708,
+      "samples": [
+        {
+          "open": true,
+          "dom": 38,
+          "raf": 63.8,
+          "settled": 63.9,
+          "elements": 190
+        },
+        {
+          "open": false,
+          "dom": 36.1,
+          "raf": 319.6,
+          "settled": 319.8,
+          "elements": 132
+        },
+        {
+          "open": true,
+          "dom": 15.3,
+          "raf": 34.5,
+          "settled": 34.5,
+          "elements": 190
+        },
+        {
+          "open": false,
+          "dom": 19.7,
+          "raf": 27.9,
+          "settled": 28,
+          "elements": 132
+        },
+        {
+          "open": true,
+          "dom": 10,
+          "raf": 16,
+          "settled": 16.1,
+          "elements": 190
+        },
+        {
+          "open": false,
+          "dom": 16,
+          "raf": 25.6,
+          "settled": 25.7,
+          "elements": 132
+        }
+      ],
+      "dom": [
+        15.3,
+        19.7
+      ],
+      "raf": [
+        34.5,
+        27.9
+      ],
+      "settled": [
+        34.5,
+        28
+      ],
+      "quantity": {
+        "dom": 6.5,
+        "retained": true,
+        "qty": 1
+      }
+    }
+  }
+}

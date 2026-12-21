@@ -1,4 +1,6 @@
-# Đề xuất để chủ dự án duyệt
+# Lịch sử đề xuất vòng 1 · Đã được thay thế
+
+[D131 · Cozy Soft Glass](../soft-glass/README.md) là hướng chính thức. Phần dưới lưu nguyên đề xuất trước khi duyệt.
 
 **Ưu tiên Forest Whisper làm nền.** Nút chính luôn dễ phân biệt, chữ Nunito chỉ cần một family và menu vòm giữ phần lớn khung cảnh cabin. Ở 667×375 chỉ còn 18,54% HUD và 23,61% khi chọn vật tư. C thấp hơn một chút, nhưng riêng gói tài nguyên A nhẹ hơn khoảng 48 kB và không phải căn lại vùng chữ theo nền tối. B nổi bật nhất về cảm giác cầm cuốn sổ.
 

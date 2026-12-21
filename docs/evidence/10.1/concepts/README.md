@@ -1,5 +1,7 @@
 # Slow Life · Cozy Design System
 
+**Hướng đã duyệt từ D131** · [Cozy Soft Glass vòng 2](../soft-glass/review.html) · [Đối chiếu sáu màn](../soft-glass/README.md). A/B/C bên dưới là hồ sơ vòng 1.
+
 **10.1 · Vòng 1**　[Phòng duyệt tương tác](review.html)　[24 ảnh theo màn](comparison.md#so-theo-màn)　[Nghiệm thu](acceptance.md)
 
 Ba hướng cùng một nông trại, cùng dữ liệu mẫu. Bấm ảnh để xem lớn. Mở HTML trong trình duyệt để thao tác. GitHub chỉ hiển thị mã HTML trong trang file.

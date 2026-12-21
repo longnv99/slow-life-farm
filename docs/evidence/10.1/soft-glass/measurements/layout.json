@@ -1,0 +1,396 @@
+{
+  "browser": "156.0.8078.79",
+  "checks": 192,
+  "errors": [],
+  "hud": {
+    "390": {
+      "default": {
+        "pct": 15.62,
+        "center": 0,
+        "grip": [
+          {
+            "x": 10,
+            "y": 689,
+            "width": 60,
+            "height": 60,
+            "top": 689,
+            "right": 70,
+            "bottom": 749,
+            "left": 10
+          },
+          {
+            "x": 10,
+            "y": 769,
+            "width": 370,
+            "height": 65,
+            "top": 769,
+            "right": 380,
+            "bottom": 834,
+            "left": 10
+          }
+        ]
+      },
+      "seeds": {
+        "pct": 16.64,
+        "center": 0,
+        "grip": [
+          {
+            "x": 10,
+            "y": 689,
+            "width": 60,
+            "height": 60,
+            "top": 689,
+            "right": 70,
+            "bottom": 749,
+            "left": 10
+          },
+          {
+            "x": 10,
+            "y": 769,
+            "width": 370,
+            "height": 65,
+            "top": 769,
+            "right": 380,
+            "bottom": 834,
+            "left": 10
+          }
+        ]
+      }
+    },
+    "667": {
+      "default": {
+        "pct": 21.05,
+        "center": 0,
+        "grip": [
+          {
+            "x": 10,
+            "y": 305,
+            "width": 60,
+            "height": 60,
+            "top": 305,
+            "right": 70,
+            "bottom": 365,
+            "left": 10
+          },
+          {
+            "x": 153,
+            "y": 300,
+            "width": 361,
+            "height": 65,
+            "top": 300,
+            "right": 514,
+            "bottom": 365,
+            "left": 153
+          }
+        ]
+      },
+      "defaultInset": {
+        "pct": 20.98,
+        "center": 0,
+        "grip": [
+          {
+            "x": 44,
+            "y": 294,
+            "width": 60,
+            "height": 60,
+            "top": 294,
+            "right": 104,
+            "bottom": 354,
+            "left": 44
+          },
+          {
+            "x": 153,
+            "y": 289,
+            "width": 361,
+            "height": 65,
+            "top": 289,
+            "right": 514,
+            "bottom": 354,
+            "left": 153
+          }
+        ]
+      },
+      "seeds": {
+        "pct": 25.95,
+        "center": 0,
+        "grip": [
+          {
+            "x": 10,
+            "y": 305,
+            "width": 60,
+            "height": 60,
+            "top": 305,
+            "right": 70,
+            "bottom": 365,
+            "left": 10
+          },
+          {
+            "x": 153,
+            "y": 300,
+            "width": 361,
+            "height": 65,
+            "top": 300,
+            "right": 514,
+            "bottom": 365,
+            "left": 153
+          }
+        ]
+      },
+      "seedsInset": {
+        "pct": 25.88,
+        "center": 0,
+        "grip": [
+          {
+            "x": 44,
+            "y": 294,
+            "width": 60,
+            "height": 60,
+            "top": 294,
+            "right": 104,
+            "bottom": 354,
+            "left": 44
+          },
+          {
+            "x": 153,
+            "y": 289,
+            "width": 361,
+            "height": 65,
+            "top": 289,
+            "right": 514,
+            "bottom": 354,
+            "left": 153
+          }
+        ]
+      }
+    },
+    "844": {
+      "default": {
+        "pct": 16.07,
+        "center": 0,
+        "grip": [
+          {
+            "x": 10,
+            "y": 320,
+            "width": 60,
+            "height": 60,
+            "top": 320,
+            "right": 70,
+            "bottom": 380,
+            "left": 10
+          },
+          {
+            "x": 241.5,
+            "y": 315,
+            "width": 361,
+            "height": 65,
+            "top": 315,
+            "right": 602.5,
+            "bottom": 380,
+            "left": 241.5
+          }
+        ]
+      },
+      "seeds": {
+        "pct": 19.79,
+        "center": 0,
+        "grip": [
+          {
+            "x": 10,
+            "y": 320,
+            "width": 60,
+            "height": 60,
+            "top": 320,
+            "right": 70,
+            "bottom": 380,
+            "left": 10
+          },
+          {
+            "x": 241.5,
+            "y": 315,
+            "width": 361,
+            "height": 65,
+            "top": 315,
+            "right": 602.5,
+            "bottom": 380,
+            "left": 241.5
+          }
+        ]
+      }
+    },
+    "1024": {
+      "default": {
+        "pct": 9.23,
+        "center": 0,
+        "grip": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 0,
+            "top": 0,
+            "right": 1024,
+            "bottom": 0,
+            "left": 0
+          },
+          {
+            "x": 279.25,
+            "y": 661.15625,
+            "width": 465.5,
+            "height": 86.953125,
+            "top": 661.15625,
+            "right": 744.75,
+            "bottom": 748.109375,
+            "left": 279.25
+          }
+        ]
+      },
+      "seeds": {
+        "pct": 12.02,
+        "center": 0,
+        "grip": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 0,
+            "top": 0,
+            "right": 1024,
+            "bottom": 0,
+            "left": 0
+          },
+          {
+            "x": 279.25,
+            "y": 661.15625,
+            "width": 465.5,
+            "height": 86.953125,
+            "top": 661.15625,
+            "right": 744.75,
+            "bottom": 748.109375,
+            "left": 279.25
+          }
+        ]
+      }
+    },
+    "1366": {
+      "default": {
+        "pct": 12.14,
+        "center": 0,
+        "grip": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1366,
+            "height": 0,
+            "top": 0,
+            "right": 1366,
+            "bottom": 0,
+            "left": 0
+          },
+          {
+            "x": 372.8515625,
+            "y": 625.453125,
+            "width": 620.296875,
+            "height": 116,
+            "top": 625.453125,
+            "right": 993.1484375,
+            "bottom": 741.453125,
+            "left": 372.8515625
+          }
+        ]
+      },
+      "seeds": {
+        "pct": 15.08,
+        "center": 0,
+        "grip": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1366,
+            "height": 0,
+            "top": 0,
+            "right": 1366,
+            "bottom": 0,
+            "left": 0
+          },
+          {
+            "x": 372.8515625,
+            "y": 625.453125,
+            "width": 620.296875,
+            "height": 116,
+            "top": 625.453125,
+            "right": 993.1484375,
+            "bottom": 741.453125,
+            "left": 372.8515625
+          }
+        ]
+      }
+    },
+    "1920": {
+      "default": {
+        "pct": 12.13,
+        "center": 0,
+        "grip": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1920,
+            "height": 0,
+            "top": 0,
+            "right": 1920,
+            "bottom": 0,
+            "left": 0
+          },
+          {
+            "x": 524.421875,
+            "y": 879.640625,
+            "width": 871.15625,
+            "height": 163.046875,
+            "top": 879.640625,
+            "right": 1395.578125,
+            "bottom": 1042.6875,
+            "left": 524.421875
+          }
+        ]
+      },
+      "seeds": {
+        "pct": 15.15,
+        "center": 0,
+        "grip": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1920,
+            "height": 0,
+            "top": 0,
+            "right": 1920,
+            "bottom": 0,
+            "left": 0
+          },
+          {
+            "x": 524.421875,
+            "y": 879.640625,
+            "width": 871.15625,
+            "height": 163.046875,
+            "top": 879.640625,
+            "right": 1395.578125,
+            "bottom": 1042.6875,
+            "left": 524.421875
+          }
+        ]
+      }
+    }
+  },
+  "issues": [],
+  "min": [
+    44,
+    44
+  ],
+  "finalNumerals": {
+    "checks": 72,
+    "min": [
+      44,
+      44
+    ],
+    "issues": []
+  }
+}

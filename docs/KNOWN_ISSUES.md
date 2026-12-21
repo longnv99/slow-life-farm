@@ -1,5 +1,9 @@
 # Known issues
 
+## 10.1 · D131 · Vòng 2
+
+[UI-01 PARTIAL](evidence/10.1/soft-glass/verification.md) · Khắc phục lỗi bố cục chữ lớn, nút tạm dừng và độ tương phản số lượng trên mẫu. HUD thường che 9,23–12,14% desktop và 21,05% ngang 667, vượt mục tiêu đề xuất. Có một rAF đóng túi đầu 319,6 ms với kính trên Cloud. Chưa xác nhận nguyên nhân hay chi phí trên GPU thật. Cần duyệt khoảng cách cảnh Three.js, logo và icon. Chưa có kiểm tích hợp, thiết bị hoặc playtest. Các vấn đề sản phẩm, FAIL và queue cũ giữ nguyên.
+
 ## 10.1 · D130 · Chưa nghiệm thu
 
 [UX01–20](evidence/10.1/concepts/ux-issue-mapping.md) đều còn mở trong sản phẩm. Đã khắc phục các lỗi phát hiện riêng trên mẫu về cỡ chữ, bấm lặp và vùng hạt. [Giới hạn](evidence/10.1/concepts/accessibility.md) gồm tầm ngón, zoom thật, nền động, số lệnh còn thiếu trên HUD, chuyển tiếp sang guard, H17 và dữ liệu thật. [Chi phí](evidence/10.1/concepts/performance.md) cần đo lại khi tích hợp. Không đổi gate hoặc queue.

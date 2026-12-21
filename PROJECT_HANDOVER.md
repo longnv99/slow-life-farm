@@ -1,6 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
 
+### D131 · 10.1 vòng 2 · Cozy Soft Glass
+
+**Development Acceptance** · Chủ dự án đã chọn hướng mỹ thuật. Từ `3b1f197` của [Draft #22](https://github.com/longnv99/slow-life-farm/pull/22) trên #21, giao [phòng duyệt](docs/evidence/10.1/soft-glass/review.html), [sáu ảnh đối chiếu và ba ảnh mobile](docs/evidence/10.1/soft-glass/README.md), [thành phần](docs/evidence/10.1/soft-glass/system.md) và [kết quả đo](docs/evidence/10.1/soft-glass/verification.md). Dừng để duyệt độ giống. Giữ A/B/C bên dưới làm lịch sử. Chưa cho tích hợp hoặc mở 10.1A, 10.2, 10.3, merge hay deploy.
+
+**Release Acceptance** · UI-01 và UI-00 PARTIAL. HUD lớn hơn mục tiêu đề xuất trên desktop và ngang 667. Cảnh hồ, logo và độ sâu của tranh còn khác mẫu. Cần kiểm chuyển panel lần đầu và nền động khi tích hợp. Giữ [UX01–20](docs/evidence/10.1/concepts/ux-issue-mapping.md), D126, D128 và thiết bị thật ở Phase 11.
+
 ### D130 · 10.1 vòng 1 · Chờ duyệt hướng thiết kế
 
 **Development Acceptance** · Theo D85 chỉ nghiên cứu và [dựng ba prototype](docs/evidence/10.1/concepts/README.md) trên 0ab52eb của PR #21. [Duyệt tương tác](docs/evidence/10.1/concepts/review.html) · [Ảnh và so sánh](docs/evidence/10.1/concepts/comparison.md) · [Đề xuất](docs/evidence/10.1/concepts/recommendations.md). Chủ dự án chọn hướng. Dừng trước Implementation, 10.1A và 10.2. Các dòng dưới là lịch sử.

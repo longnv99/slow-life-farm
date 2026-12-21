@@ -1,0 +1,191 @@
+{
+  "browser": "156.0.8078.79",
+  "results": {
+    "day": {
+      "menu": {
+        "large": {
+          "label": "Tiếp tục",
+          "ratio": 5.527
+        },
+        "focus": {
+          "label": "outline / rim",
+          "ratio": 12.633
+        }
+      },
+      "hud": {
+        "large": {
+          "label": "Tưới dâu tây",
+          "ratio": 8.447
+        },
+        "normal": {
+          "label": "2",
+          "ratio": 9.526
+        },
+        "component": {
+          "label": "pause",
+          "ratio": 6.671
+        }
+      },
+      "bag": {
+        "large": {
+          "label": "Túi của tôi",
+          "ratio": 5.122
+        },
+        "normal": {
+          "label": "/",
+          "ratio": 7.186
+        }
+      },
+      "pause": {
+        "large": {
+          "label": "Tiếp tục",
+          "ratio": 5.371
+        }
+      },
+      "settings": {
+        "large": {
+          "label": "Chuyển động",
+          "ratio": 5.723
+        },
+        "component": {
+          "label": "switch",
+          "ratio": 4.535
+        }
+      },
+      "action": {
+        "large": {
+          "label": "Tưới nước",
+          "ratio": 5.459
+        },
+        "normal": {
+          "label": "2",
+          "ratio": 9.526
+        }
+      }
+    },
+    "night": {
+      "menu": {
+        "large": {
+          "label": "Tiếp tục",
+          "ratio": 5.527
+        },
+        "focus": {
+          "label": "outline / rim",
+          "ratio": 12.206
+        }
+      },
+      "hud": {
+        "large": {
+          "label": "0",
+          "ratio": 6.92
+        },
+        "normal": {
+          "label": "2",
+          "ratio": 9.526
+        },
+        "component": {
+          "label": "pause",
+          "ratio": 5.629
+        }
+      },
+      "bag": {
+        "large": {
+          "label": "Túi của tôi",
+          "ratio": 5.122
+        },
+        "normal": {
+          "label": "/",
+          "ratio": 5.676
+        }
+      },
+      "pause": {
+        "large": {
+          "label": "Tiếp tục",
+          "ratio": 5.371
+        }
+      },
+      "settings": {
+        "large": {
+          "label": "Điều khiển",
+          "ratio": 5.595
+        },
+        "component": {
+          "label": "switch",
+          "ratio": 4.535
+        }
+      },
+      "action": {
+        "large": {
+          "label": "Tưới nước",
+          "ratio": 5.459
+        },
+        "normal": {
+          "label": "2",
+          "ratio": 9.526
+        }
+      }
+    },
+    "rain": {
+      "menu": {
+        "large": {
+          "label": "Tiếp tục",
+          "ratio": 5.527
+        },
+        "focus": {
+          "label": "outline / rim",
+          "ratio": 12.633
+        }
+      },
+      "hud": {
+        "large": {
+          "label": "0",
+          "ratio": 7.429
+        },
+        "normal": {
+          "label": "2",
+          "ratio": 9.526
+        },
+        "component": {
+          "label": "pause",
+          "ratio": 6.095
+        }
+      },
+      "bag": {
+        "large": {
+          "label": "Túi của tôi",
+          "ratio": 5.122
+        },
+        "normal": {
+          "label": "/",
+          "ratio": 6.424
+        }
+      },
+      "pause": {
+        "large": {
+          "label": "Tiếp tục",
+          "ratio": 5.371
+        }
+      },
+      "settings": {
+        "large": {
+          "label": "Chuyển động",
+          "ratio": 5.723
+        },
+        "component": {
+          "label": "switch",
+          "ratio": 4.535
+        }
+      },
+      "action": {
+        "large": {
+          "label": "Tưới nước",
+          "ratio": 5.459
+        },
+        "normal": {
+          "label": "2",
+          "ratio": 9.526
+        }
+      }
+    }
+  }
+}
