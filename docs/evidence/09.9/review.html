@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163c36">
+<title>Slow Life · Tổng duyệt hình ảnh 09.9</title>
+<link rel="stylesheet" href="review.css">
+<header>
+ <nav>
+  <a class="brand" href="#views">
+   <svg viewBox="0 0 60 48" width="51" height="43" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <circle cx="43" cy="11" r="7" fill="#ffd489" stroke="none"/>
+    <path d="M4 30h13L10 21h4l-5-6h4L9 9 5 15h3l-5 6h4l-5 9M19 21 31 11l14 10M22 19v12h19V19m-12 12v-8h5v8m11-1h12l-4-6h2l-4-7-4 7h2zM5 36h49M14 41h15m6 0h9m-21 4h11"/>
+   </svg><span>Slow Life<small>Lakeside Farm Retreat</small></span>
+  </a>
+  <div class="links"><a href="#views">Góc nhìn</a><a href="#films">Hành trình</a><a href="#gate">Nghiệm thu</a></div>
+ </nav>
+</header>
+<main>
+<section id="views">
+ <div class="title"><div><div class="kicker">Phase 09.9 &nbsp; / &nbsp; Đà Lạt</div><h1>Nông trại ven hồ</h1></div><span class="pill partial">PARTIAL · Chờ duyệt</span></div>
+ <div id="angles" class="angles"></div>
+ <div class="work">
+  <div class="viewer">
+   <div id="stage" class="stage">
+    <img id="after" alt=""><img id="before" alt="">
+    <span id="l" class="tag"></span><span id="r" class="tag"></span>
+    <div class="divider"><b>‹ &nbsp; ›</b></div>
+    <input aria-label="Kéo để so sánh ảnh" id="split" type="range" min="0" max="100" value="42">
+   </div>
+   <div class="caption"><span id="capture"></span><button id="zoom" type="button">⛶ &nbsp; Phóng to</button></div>
+  </div>
+  <aside>
+   <h2 id="place"></h2>
+   <div class="label">Bản dựng</div><div id="pair" class="group"></div>
+   <div class="label">Chất lượng</div><div id="level" class="group"></div>
+   <div class="label">Ánh sáng và thời tiết</div><div id="time" class="group times"></div>
+   <p id="hint" aria-live="polite"></p>
+  </aside>
+ </div>
+ <div class="readout">
+  <div><div class="kicker">Điểm cần soi</div><p id="focus"></p><div id="issue"></div></div>
+  <div><div class="kicker">Chi phí khung đang xem</div><div id="cost"></div><small id="costnote"></small></div>
+ </div>
+ <details id="proof"><summary>Hai lỗi đã sửa · Khay hoa và gợn nước</summary>
+  <div class="proof">
+   <div>
+    <h3>V6 · Khay hoa</h3>
+    <p>Đáy khay từng cách mặt sàn 15 mm. Ở bản C, đáy đã chạm sàn, thân hoa cắm vào đất giữa vành gỗ. Dùng chế độ 1:1 để soi góc phải phía dưới.</p>
+    <button id="tray">So khay B ↔ C</button>
+   </div>
+   <div>
+    <h3>V4 · Âm thanh khi thu dây</h3>
+    <p>Vị trí phát âm đã theo đúng phao và gợn. Dữ liệu dưới đây đo tọa độ sự kiện trong game. Âm nghe trên loa và tai nghe vẫn cần kiểm tra riêng.</p>
+    <a href="cue.svg"><img src="cue.svg" alt="B từng lệch 1,675 m. C có bốn lần cùng vị trí và bỏ một tiếng phát thừa."></a>
+   </div>
+  </div>
+ </details>
+ <details><summary>Điều kiện đối chiếu A, B và C</summary>
+  <p><b>A · aca5bf1</b> là bản trước nâng cấp, chỉ có cấu hình gốc. Xem A ở mốc D91 để đối chiếu bố cục và thay đổi mỹ thuật. A không có ba preset nên không tính chênh lệch hiệu năng.</p>
+  <p><b>B · b9a6e01</b> là main sau 09.8C. Đối chiếu trực tiếp với <b>C · 7436568</b> ở Low. Chọn Medium hoặc High để xem riêng C. Mỗi ảnh ghi đúng bản dựng, không thay thế ảnh còn thiếu.</p>
+  <p>Chromium 156 · Mesa llvmpipe · 1366 × 768 · DPR 1 · FOV 70° · 15/06/2026 (UTC+7). D91 khóa riêng từng góc. Các lượt còn lại chuyển trời sau mốc đó. Kéo vạch bằng tay hoặc phím mũi tên. Nút phóng to mở ảnh gốc của trang duyệt.</p>
+  <a href="visual-matrix.md">Ma trận và giới hạn</a> · <a href="performance.md">Chi phí</a> · <a href="issues.md">Hồ sơ lỗi</a>
+ </details>
+</section>
+<section id="films">
+ <div class="kicker">Từ góc nhìn người chơi</div><h2 class="heading">Một ngày ở nông trại</h2>
+ <div class="screening">
+  <div><video controls playsinline preload="metadata" id="movie"></video><p id="story" aria-live="polite"></p></div>
+  <div id="chapters"></div>
+ </div>
+</section>
+<section id="gate">
+ <div class="kicker">VA-00 → VA-09 &nbsp; / &nbsp; UX-04 · UX-07</div><h2 class="heading">Tình trạng nghiệm thu</h2>
+ <div class="gate">
+ <div><span class="pill pass">PASS</span><h3>Phạm vi đã xác minh</h3><p>VA-00 được duyệt theo D88. Hai ca hồi quy mới kiểm khay hoa và vị trí âm thanh C08 đã qua.</p></div>
+ <div><span class="pill partial">PARTIAL</span><h3>VA-09 · Phát triển</h3><p>Chờ duyệt sáu góc, câu cá 09.4 và trải nghiệm tích hợp. D128 dừng ở bàn giao.</p></div>
+ <div><span class="pill fail">FAIL</span><h3>Hồi quy trình duyệt</h3><p id="failures">Giữ 19 ca trượt của D126. Xét lỗi theo từng build và từng ID.</p></div>
+ <div><span class="pill open">UNVERIFIED</span><h3>Phát hành</h3><p>Thiết bị thật, độ trễ, âm thực, P2 và chạy dài chuyển sang Phase 11. Chưa đủ điều kiện đóng Phase 09.</p></div>
+ </div>
+ <p class="doclinks"><a href="acceptance.md">Bảng AC</a><a href="tests.md">Kết quả theo ID</a><a href="asset-audit.md">Quyền tài nguyên</a><a href="README.md">Hướng dẫn</a></p>
+</section>
+</main>
+<footer>Slow Life &nbsp; / &nbsp; 09.9 &nbsp; · &nbsp; Hồ sơ nội bộ ngoài bản phát hành</footer>
+<dialog id="lightbox"><div class="bar"><button id="fit">Xem 1:1</button><button id="close">Đóng ✕</button></div><div class="scroll"></div></dialog>
+<script src="gallery.js"></script>
+<script>
+const media=name=>name
+const $=id=>document.getElementById(id)
+const titles=['Hiên nhà','Vườn rau','Sân gà','Bến câu','Nhà kính','Trong cabin']
+const notes=[
+ 'Nhìn dọc lối đá ra bến. So độ tách của thân thông, lớp sương và quầng đèn ở bên phải.',
+ 'So đất dưới dâu với ô bên cạnh. Quan sát lá ở mép luống và bàn tay ôm quai bình.',
+ 'Ở D91, Bơ cúi mỏ vào máng. So chân, mép gỗ, hạt thóc và bóng dưới thân. Khi trời đổi, đàn vẫn di chuyển.',
+ 'D91 giữ phao 20 m lúc 18:05. Lần theo dây từ máy qua bốn khoen. Các góc đổi trời đã cất cần.',
+ 'Nhìn van giữa nhà kính, đường nối mái và mặt sàn. So giọt mưa ở ngoài với các luống dưới mái.',
+ 'Giữ góc bếp lịch sử. Kéo qua khay hoa dưới kệ bên phải, quan sát lớp đất giữa các thanh gỗ và chân khay.'
+]
+const areas=['Đối chiếu V1 và đường về nhà trong clip 05.','Kiểm thao tác tưới và hái ở clip 01.','Kiểm cho ăn, vuốt và nhặt trứng ở clip 02.','P2 · V99-02 · Âm thanh cá vùng đã khớp gợn. Phao xa vẫn cần duyệt.','Kiểm tiếp nước dưới mái khi di chuyển trên máy thật.','P2 · V99-01 · Đáy khay đã chạm sàn. So B với C ở Low.']
+const modes={d91:'D91',day:'Ngày',night:'Đêm',rain:'Mưa',storm:'Đêm mưa'}
+const presets={low:'Low',medium:'Medium',high:'High',touch:'Chạm'}
+const builds={AC:'A ↔ C',BC:'B ↔ C',A:'A',B:'B',C:'C'}
+let view=1,pair='AC',level='low',mode='d91'
+const buttons=(id,items,fn)=>{
+ for(const [k,label] of Object.entries(items)){
+  const btn=document.createElement('button')
+  btn.type='button';btn.dataset.key=k;btn.textContent=label
+  btn.onclick=()=>{fn(k);render()};$(id).append(btn)
+ }
+}
+function active(id,val){
+ for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.key===String(val)))
+}
+buttons('angles',Object.fromEntries(titles.map((s,i)=>[i+1,s])),k=>view=Number(k))
+for(const b of $('angles').children){
+ const img=document.createElement('img')
+ img.src=media('shots/'+gallery['C-V'+b.dataset.key+'-low-d91'].file+'.webp');img.alt=''
+ b.prepend(img);b.innerHTML+='<i>V'+b.dataset.key+'</i>'
+}
+buttons('level',presets,k=>{level=k;if(k==='touch'){pair='C';mode='d91'}if(pair.includes('B')&&k!=='low'||pair==='A')pair='C'})
+buttons('pair',builds,k=>{pair=k;if(k.includes('A')){mode='d91';if(level==='touch')level='low'};if(k.includes('B'))level='low'})
+buttons('time',modes,k=>{mode=k;if(k!=='d91'&&level==='touch')level='low';if(pair.includes('A')&&mode!=='d91')pair='C'})
+const slider=$('split'),stage=$('stage'),light=$('lightbox')
+slider.oninput=()=>stage.style.setProperty('--split',slider.value+'%')
+const number=n=>n.toLocaleString('vi-VN')
+function render(){
+ active('angles',view);active('pair',pair);active('level',pair==='A'?'':level);active('time',mode)
+ const key=b=>b+'-V'+view+'-'+(b==='A'?'native':level)+'-'+mode
+ const two=pair.length===2,left=pair[0],right=pair.at(-1)
+ const a=gallery[key(left)],c=gallery[key(right)]
+ const label=b=>b+' · '+(b==='A'?'Gốc':presets[level])
+ $('place').textContent='V'+view+' · '+titles[view-1]
+ $('focus').textContent=notes[view-1];$('issue').textContent=areas[view-1]
+ stage.classList.toggle('wide',level==='touch')
+ $('before').src=media('shots/'+a.file+'.webp');$('after').src=media('shots/'+c.file+'.webp')
+ $('before').alt=label(left)+' — '+titles[view-1];$('after').alt=label(right)+' — '+titles[view-1]
+ $('l').textContent=label(left);$('r').textContent=label(right)
+ stage.classList.toggle('single',!two);slider.disabled=!two
+ if(two){slider.value=view===6&&pair==='BC'?82:42;slider.oninput()}
+ const hh=String(Math.floor(c.minute/60)).padStart(2,'0'),mm=String(c.minute%60).padStart(2,'0')
+ $('capture').textContent=hh+':'+mm+' · '+modes[mode]+' · tick '+c.tick
+ $('hint').textContent=level==='touch'?'C · Low, 844 × 390, DPR 1, cảm ứng giả lập ở D91. Chọn giờ khác để xem desktop.':pair.includes('A')?'A chỉ có cấu hình gốc và mốc D91. Chọn thời tiết khác để xem C.':pair.includes('B')?'B có đủ sáu góc ở Low. Chọn mức cao hơn để xem C.':'Ảnh từ bản 09.9. Chọn B ↔ C để xem riêng hai sửa đổi.'
+ const labels=[['Lệnh vẽ','calls'],['Tam giác','triangles'],['Buffer MiB','mb']]
+ $('cost').replaceChildren()
+ for(const [name,k] of labels){
+   const line=document.createElement('div')
+   const delta=c[k]-a[k]
+   const value=(two?number(a[k])+' → ':'')+number(c[k])+(pair==='BC'?' ('+(delta>0?'+':'')+number(Number(delta.toFixed(4)))+')':'')
+   line.innerHTML='<small>'+name+'</small><b>'+value+'</b>';$('cost').append(line)
+ }
+ $('costnote').textContent=pair==='AC'?'Hai cấu hình khác nhau. Số đếm riêng từng bản, không suy chênh lệch tốc độ.':'Gồm lượt vẽ phụ khi cập nhật bóng. Số đếm phần mềm, chưa đo FPS máy thật.'
+}
+$('tray').onclick=()=>{view=6;pair='BC';mode='d91';level='low';render();stage.scrollIntoView({block:'center'})}
+const viewer=stage.parentElement
+$('zoom').onclick=()=>{light.querySelector('.scroll').append(stage);light.showModal()}
+$('close').onclick=()=>light.close()
+$('fit').onclick=()=>{$('fit').textContent=stage.classList.toggle('pixel')?'Vừa màn hình':'Xem 1:1'}
+light.onclose=()=>{stage.classList.remove('pixel');$('fit').textContent='Xem 1:1';viewer.prepend(stage)}
+const films=[
+ ['Buổi sáng','Thức giấc, đi qua phòng chính, ra vườn tưới và hái dâu.'],
+ ['Chăm đàn','Tới chuồng gà, đổ thóc, vuốt ve và lấy trứng từ ổ.'],
+ ['Câu cá lúc chiều','Từ cabin tới bến, lấy lực, chờ cá đớp, thu dây và chọn giữ cá.'],
+ ['Trú mưa','Từ ngoài mưa vào hiên, mở cửa, tắt rồi bật đèn và nằm nghỉ.'],
+ ['Đêm bên hồ','Từ bến trở về nhà, nhóm lò sưởi, ngồi ghế rồi nghỉ trên giường.'],
+ ['Khôi phục phiên','Chạm giả lập. Xử lý cá chờ trước H17, bỏ qua, bước đi, về hiên và tải lại.'],
+ ['Một vòng khép kín','Giảm chuyển động. Giường → hiên → bến → ghế → giường, đi hai chiều.'],
+ ['Đồng cỏ và sân vịt','Cùng một đàn đủ năm loài. Đi qua sân cừu, dê, bò rồi trở về khu vịt và gà.'],
+ ['Ba lần quăng cần','Cùng bến và thời lượng lấy lực, thay đổi ánh sáng và mưa trong fixture.'],
+ ['Bếp và kệ trang trí','Trộn salad, thưởng thức, xem công thức rồi thử và bỏ bản nháp trang trí.'],
+ ['Chạy thời gian thực','Mở phiên và bước đi trên Chromium, Linux, Low. Dựng bằng CPU nên có quãng dừng dài.']
+]
+function play(i){
+ const video=$('movie')
+ const file=i===10?'live':'J'+String(i+1).padStart(2,'0')
+ video.pause();video.src=media('clips/'+file+'.mp4');video.poster=media('clips/'+file+'.webp');video.load()
+ active('chapters',i)
+ $('story').textContent=films[i][1]+(i===10?' Giữ thời gian gốc, không thu âm.':' Phát lại theo tick, chọn khung, không thu âm. Không dùng để đo độ trễ.')
+}
+films.forEach(([title],i)=>{
+ const b=document.createElement('button');b.dataset.key=i
+ b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+title;b.onclick=()=>play(i);$('chapters').append(b)
+})
+render();play(0)
+</script>
+</html>

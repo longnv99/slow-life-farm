@@ -1,0 +1,173 @@
+[
+  {
+    "path": "docs/evidence/09.5/hardware.json",
+    "sha256": "0395452251e162f936a45ff9cb679e7396caeab1595cd8b15e0706ae47c06116",
+    "head": "3ab06c78f471aadd4192a20f094cb28d79e1b347",
+    "source": "a099ee1971d522ede75ee74e5e0d1a8e093d5feee119ac2698f97ed49da00bf3",
+    "session": "dalat095",
+    "count": 106,
+    "urgent": 22
+  },
+  {
+    "path": "docs/evidence/09.5A/hardware.json",
+    "sha256": "c03f61c0811105797ee3e9a6d9759cc790207b3aa4773b1beda813d01d0e299f",
+    "head": "2da186559711edc66edd0b744c75f91c5ac879d0",
+    "source": "19cf4c7b3d616c1242fd27a1e845881d8e6412b874425a308f506e51b5c08c68",
+    "session": "dalat095a",
+    "count": 96,
+    "urgent": 17
+  },
+  {
+    "path": "docs/evidence/09.6/1db0fec/hardware.json",
+    "sha256": "d01301adcefa41b013fcd4339ecaca2136edfb7cd45608abaa3a93ebe05d6f52",
+    "head": "1db0fecc3ac4d95ae30020636e4ec47accd3da2b",
+    "source": "ac8719c50cec214a5f00e65b045afa878b841ce01a84cf23014f33d024a286a7",
+    "session": "dalat096",
+    "count": 102,
+    "urgent": 25
+  },
+  {
+    "path": "docs/evidence/09.6/hardware.json",
+    "sha256": "eb2e12497e775135396a7d9170c7024326e0ce964a8d7ffb9096307599aa50bb",
+    "head": "99c4261a60046eb09097e4446410c29eab954096",
+    "source": "c5b16e6ae4c1d57e1d4c3323827f37e7eff1a214df6932bac8b453aafb5b5c26",
+    "session": "dalat096",
+    "count": 103,
+    "urgent": 26
+  },
+  {
+    "path": "docs/evidence/09.6A/114181e/hardware.json",
+    "sha256": "cc67eadb90140e128b63431b72aa2b2ca43dfba027d6d7e5a5bde39a9e4d2482",
+    "head": "114181ec9ce877b426cbe4865b53eabb3a71a85e",
+    "source": "63b209ec5816ec6356d5adcf42ab559d8c30af149f18eb860acc5b01fe7e21b3",
+    "session": "dalat096a",
+    "count": 92,
+    "urgent": 20
+  },
+  {
+    "path": "docs/evidence/09.6A/hardware.json",
+    "sha256": "c33f1abf0d598df5f70a8b84df7795b3f104e81d841fe82dc525a79e770567cd",
+    "head": "f6dd1aaaa19b68478d69dfc354c8fb7042a64f16",
+    "source": "1da5720b6f316482d92df32dc96c16ca46298c9a3199eac6fb875b5e520213db",
+    "session": "dalat096a",
+    "count": 89,
+    "urgent": 25
+  },
+  {
+    "path": "docs/evidence/09.7/hardware.json",
+    "sha256": "921867c97b8647885cf73d4df5360a9095eb85655ba9c84be5cc649d9e392f35",
+    "head": "e254f04940712d14237851c58d666543258d9310",
+    "source": "f3f144a23e5b8af53bd4fcab26a7ffc47cd43a3ff5d0e1bf765e510cd0c8a704",
+    "session": "dalat097",
+    "count": 98,
+    "urgent": 20
+  },
+  {
+    "path": "docs/evidence/09.7A/hardware.json",
+    "sha256": "1d2411e78e1629698a1f6e619ced2a2d1281f3a3e54690d5d12655b0f068ac54",
+    "head": "89d5dffe418045a6bdd5890feb6bf8f51b23be7d",
+    "source": "f30d882811387363cda735fbdb9d0cc5b0c49c196e7c0d37f6c60d08113b0627",
+    "session": "dalat097a",
+    "count": 98,
+    "urgent": 20
+  },
+  {
+    "path": "docs/evidence/09.8/hardware.json",
+    "sha256": "a2b2eea101c545e45a6ee1d6d93826c1aa05e441255bc4ff58b86cc0e599d834",
+    "head": "7b60f4325cb907a53d812a676e8f806348837114",
+    "source": "9bd3c04f33ce7dcdf92177fe1b8a3307663b3d54e91aaff9bbb6e936f0d66c20",
+    "session": "dalat098",
+    "count": 100,
+    "urgent": 23
+  },
+  {
+    "path": "docs/evidence/09.8/stabilization/hardware.json",
+    "sha256": "3a3d972ad4d90351ad187b42850c4b43073758c71d64da327e26a36c02bc43e4",
+    "head": "af5972eff3018dbcd63323289829917e2a2bdf53",
+    "source": "9b3fa7882a46bff38cff9743a2b19f96d8a8f40a1ad664965a68ee3dcb111a37",
+    "session": "stabilize098",
+    "count": 106,
+    "urgent": 20
+  },
+  {
+    "path": "docs/evidence/09.8A/hardware.json",
+    "sha256": "2f08f419e25e0dddbec8ef3918ac17ee8b749281073249894d87b1a14e842bf7",
+    "head": "7427c36bbef53fa01336369b4b34eb4a5f1d8c26",
+    "source": "680e55889ae30210cf0737bf6a28e0fe722ef112b41239efa966d33eb3869172",
+    "session": "cabin098a",
+    "count": 96,
+    "urgent": 17
+  },
+  {
+    "path": "docs/evidence/09.8A/refinement/hardware.json",
+    "sha256": "70c95880668fcbdd79f41bbbfa1a9d976b6a04ded1d299b098c615a0fd7bfe56",
+    "head": "9de7c6034ebbcee30a3859170f01b68e0da1eafb",
+    "source": "abd161ee07f372a193a6b47ca45398ec45646889bfb76662e6bcbbf52fc0711d",
+    "session": "cabinrefine",
+    "count": 84,
+    "urgent": 17
+  },
+  {
+    "path": "docs/evidence/09.8A/refinement/pre-mantel/hardware.json",
+    "sha256": "4989f3a010d6f1c7b55b4eeeaf33587324eeb144540edfd88137d7f3ffa40cad",
+    "head": "6ea170e939ed232c3b9ada9af02e8c605a59b105",
+    "source": "aa6fb6257eded1cdf740baf6e41e90518e6668d2dbf2cba84c6a3d7e2bb1c0e6",
+    "session": "cabinrefine",
+    "count": 84,
+    "urgent": 17
+  },
+  {
+    "path": "docs/evidence/09.8B/hardware.json",
+    "sha256": "eb6b49d2731e149dd1330baadfdee9b56c6acc089044d50723cdd4ac31aa37b5",
+    "head": "6076f5105891451b2fa04ea2b076398fea977fb8",
+    "source": "04d85cb02ee22b2370442fb5112d19e9be8f931323c5ce384a2e37bca71d97de",
+    "session": "porch098b",
+    "count": 96,
+    "urgent": 17
+  },
+  {
+    "path": "docs/evidence/09.8B/interrupted/hardware.json",
+    "sha256": "319763fe900366ab6e31b23cf740e5d9759fcb255c686fc4ba474a5130042f17",
+    "head": "6076f5105891451b2fa04ea2b076398fea977fb8",
+    "source": "04d85cb02ee22b2370442fb5112d19e9be8f931323c5ce384a2e37bca71d97de",
+    "session": "porch098b",
+    "count": 106,
+    "urgent": 21
+  },
+  {
+    "path": "docs/evidence/09.8B/refinement/hardware.json",
+    "sha256": "f339da1df74948844f915cdbb48249a26f3a1e4ff6ca530fb314a13306ad4a96",
+    "head": "663f2731dafaad6f81a202c61b0e72b1b95fe229",
+    "source": "2ad121f1ab5613adbbe3230fd799fc7bfff3e1e1dc8266a02937ddf1c777b788",
+    "session": "porchrefine",
+    "count": 83,
+    "urgent": 17
+  },
+  {
+    "path": "docs/evidence/09.8C/hardware-Wy7wB0.json",
+    "sha256": "798439a6734b5d126a8d3b4a11862f3f76a46f90b27ae26f526de1610850a37c",
+    "head": "076d97d2b585de84799f3f5f25740dd4424aa7f0",
+    "source": "8d230492846aece36321fcb32cb90553c23d1f6a29c30820b0b2d9b9cbb9a727",
+    "session": "wake098c",
+    "count": 108,
+    "urgent": 20
+  },
+  {
+    "path": "docs/evidence/09.8C/hardware.json",
+    "sha256": "52c44c988b82feaa8ebd8e15e0522ec40492a22644fed1395470b1097c64ba76",
+    "head": "7e9d76d593a9b12165d1738206d5b103da3a7341",
+    "source": "e2f1766a517952e2e23162d83bf543b35ab04ca8d5d012762756c94532161196",
+    "session": "wake098c",
+    "count": 97,
+    "urgent": 20
+  },
+  {
+    "path": "docs/evidence/09.8C/refinement/hardware.json",
+    "sha256": "51d75188bcd04d4c88a472c5530dfbc5d389f9766084acdb1f251ee58387988b",
+    "head": "15382401a68834dc59dd738ef123099795343a19",
+    "source": "7001efebd57743db868e8c3600c88a370a2636f7bbf708e53be4e98c68a8d0f7",
+    "session": "refine98c",
+    "count": 102,
+    "urgent": 25
+  }
+]

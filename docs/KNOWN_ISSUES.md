@@ -1,5 +1,13 @@
 # Known issues
 
+<a id="va09"></a>
+
+## 09.9 · VA-09 PARTIAL
+
+- **V99-01/02 · P2 đã sửa** · [Điều kiện, đối chứng và kiểm lại](evidence/09.9/issues.md). Khay hoa tại các socket D120 và sự kiện âm C08. Cần chủ dự án duyệt hình. Không đóng VA04-01/02.
+- **V99-03 · P3 theo dõi** · Tay vặn van V5 khó thấy khi thu nhỏ trong đêm mưa. B và C cùng PNG Low. Kiểm lại cự ly thao tác trên điện thoại ở 11, không thêm đèn.
+- **D128 · Mở** · [Kết quả theo ID](evidence/09.9/tests.md), [rủi ro CPU và GPU](evidence/09.9/performance.md) và [UX-07](evidence/09.9/asset-audit.md) còn nghĩa vụ xác minh. Không chuyển trạng thái của D125–127 hoặc gộp receipt khác nguồn.
+
 <a id="va08c"></a>
 
 ## 09.8C · VA-08C PARTIAL
