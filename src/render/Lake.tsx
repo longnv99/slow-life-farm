@@ -38,7 +38,7 @@ import { structures } from './structures'
 import { garden } from './garden'
 import { chickens } from './chickens'
 import { hands } from './hands'
-import { along, fishingSpot } from '../fishing/cast'
+import { fishingSpot } from '../fishing/cast'
 import { careRhythm, haptic, presentContacts } from './contact'
 import type { FarmSession } from '../farm/session'
 import type { Wake } from '../world/wake'
@@ -131,7 +131,6 @@ function View(props: Props & { profile: Graphics }) {
   const cabin = useMemo(() => furniture(wood), [wood])
   const shelf = useMemo(() => displayCase(wood), [wood])
   const stove = useMemo(kitchen, [])
-  const splashTime = useRef(0)
   const loop = useRef(new FixedLoop())
   const environment = props.environment
   const pose = wake.pose
@@ -335,12 +334,6 @@ function View(props: Props & { profile: Graphics }) {
       }
       motion.step(previous.current, pose.current, seconds, steady || line.locked)
       landing = Math.max(landing, pose.current.landing)
-      if (line.phase === 'Reeling') {
-        if (line.surge > 0.23 && session.time >= splashTime.current) {
-          sound.play('struggle',along(line.origin,line.distance,line.side))
-          splashTime.current = session.time + 0.64
-        }
-      }
       if (frame.command !== undefined) {
         hudTime.current = 0
         reflection.dirty = true
@@ -389,6 +382,8 @@ function View(props: Props & { profile: Graphics }) {
         interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
         care && flock.anchor(care.intent.id, care.kind === 'pet'), grip, ornament)
       if (showCatch && rig.catchRig.lifting) invalidate()
+      // The float can be offset from the logical line end near shore.
+      if (!opening && !paused && rig.fishing.struggle) sound.play('struggle', rig.fishing.struggle)
       if (!paused && Math.floor(rig.motion.rod.turn * 2 / Math.PI) > quarter) sound.play('Reeling')
       if (!paused && rig.catchRig.cue) sound.play(rig.catchRig.cue === 'keep' ? 'cloth' : 'Waiting')
     }

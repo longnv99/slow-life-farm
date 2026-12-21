@@ -131,6 +131,7 @@ export function tackle() {
   const start = new Vector3(),
     delta = new Vector3()
   let lastSplash = -Infinity
+  let struggle: Vector3 | undefined
   let previous: Fishing['phase'] = 'Idle'
 
   // Shared ballistic pool for entry, struggle, lift and the committed release.
@@ -166,6 +167,7 @@ export function tackle() {
 
   let power = 1
   function update(p: Pose, f: Fishing, slot: number, time: number, motion: RodMotion, steady: boolean) {
+    struggle = undefined
     const state = f.phase,
       charging = state === 'Charging',
       reeling = state === 'Reeling'
@@ -247,6 +249,7 @@ export function tackle() {
     thread.update()
     if (flying || !openWater(pos)) return
     const burst = reeling && f.surge > .23 && time-lastSplash >= .64
+    if (burst) struggle = bob.position
     if (((waiting || bite) && entered) || burst) {
       power = waiting ? .68 + .32*cast/rod.max : bite ? .76 : .67+.35*f.surge
       lastSplash = time - (reeling ? 0 : f.elapsed)
@@ -263,5 +266,5 @@ export function tackle() {
     }
     spray(ripple.x,ripple.y,age,power,steady)
   }
-  return { effects, grip, reelSeat, bail, crank, knob, update, ripple, wake, trail, bob, eyes, points, drops, landing }
+  return { get struggle() { return struggle }, effects, grip, reelSeat, bail, crank, knob, update, ripple, wake, trail, bob, eyes, points, drops, landing }
 }
