@@ -586,3 +586,9 @@ Chủ dự án duyệt mỹ thuật [09.8A Refinement](evidence/09.8A/refinement
 **Development Acceptance** · Theo yêu cầu riêng của chủ dự án, giữ PR #14 và phạm vi 09.8C. [Refinement](evidence/09.8C/refinement/README.md) cho OFF dựng trực tiếp tư thế đứng đã kiểm, chuyển giao HUD và input đồng bộ, cập nhật nhịp đầu và ép mép chăn. Không đổi schema v6, FOV, mặt bằng, preset, ngân sách hoặc mixer. Chủ dự án chưa duyệt trải nghiệm.
 
 **Release Acceptance** · VA-08C PARTIAL. [Đối chứng production](evidence/09.8C/refinement/performance.md) và [D108](evidence/09.8C/refinement/tests.md) giữ riêng các lỗi, số liệu Cloud và phần cứng. Hình realtime SwiftShader vẫn rơi nhiều nhịp. Bảo toàn các quyết định và hàng đợi trước đó. Dừng trước 09.9.
+
+## D127 · 21/12/2026 · Duyệt trải nghiệm 09.8C và chuyển kiểm thiết bị sang Phase 11
+
+Chủ dự án duyệt 09.8C gồm Refinement tại `b6dd4ca` của [PR #14](https://github.com/longnv99/slow-life-farm/pull/14) và cho phép merge vào main. Runtime `5e9a0da`. Chuyển kiểm thử trên máy thật và P2 cabin sang [Phase 11](../phases/11-qa.md#va08c). Giữ [D126](evidence/09.8C/refinement/tests.md) và các hàng đợi theo build.
+
+**Release Acceptance** vẫn chưa đạt. VA-08C PARTIAL, Chromium 6 PASS, 19 FAIL, 83 DEFERRED_HARDWARE. Không quy mọi lỗi cho SwiftShader. Chưa thực hiện 09.9 hoặc mở Phase 10.
