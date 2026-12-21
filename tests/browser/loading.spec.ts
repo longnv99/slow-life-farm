@@ -117,8 +117,10 @@ test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',
       if(!sessionStorage.lost){
         sessionStorage.lost='yes'
         const extension=canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!
-        canvas.addEventListener('webglcontextlost',()=>window.addEventListener('recover',
-          ()=>extension.restoreContext(),{once:true}),{once:true})
+        canvas.addEventListener('webglcontextlost',()=>{
+          document.documentElement.dataset.contextLost='true'
+          window.addEventListener('recover',()=>extension.restoreContext(),{once:true})
+        },{once:true})
         extension.loseContext()
       }else{
         const event=new KeyboardEvent('keydown',{code:'Space',cancelable:true})
@@ -130,6 +132,9 @@ test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',
   })
   await page.goto('/?quality=low&env=V6')
   const skip = page.locator('.wake-skip'), hud = page.locator('footer')
+  // The failure is injected only after the first screen pass. The alert
+  // deadline belongs to WebGL loss, not to the start of navigation.
+  await page.waitForFunction(()=>document.documentElement.dataset.contextLost==='true')
   await expect(page.getByRole('alert')).toContainText('Mất kết nối')
   await expect(hud).toHaveCount(0)
   await page.evaluate(()=>window.dispatchEvent(new Event('recover')))
@@ -160,6 +165,12 @@ test.describe('touch H17',()=>{
     await page.exposeFunction('firstButton',send)
     await page.addInitScript(()=>{
       Object.defineProperty(window,'AudioContext',{value:undefined})
+      let taps = 0
+      window.addEventListener('touchstart',event=>{
+        if (!event.isTrusted) return
+        document.documentElement.dataset.tapCount=String(++taps)
+        performance.mark('test:touch-'+taps)
+      },{capture:true,passive:true})
       new MutationObserver((_,obs)=>{
         const el=document.querySelector('.wake-skip')
         if(!el) return
@@ -172,7 +183,10 @@ test.describe('touch H17',()=>{
     await page.goto('/?env=V5')
     const box=await position
     expect(box.height).toBeGreaterThanOrEqual(48)
-    for (let i=0;i<3;i++) await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
+    // Send the burst while the same target is on screen. A protocol
+    // round-trip after each gesture can outlast the entire animation.
+    await Promise.all(Array.from({length:3},()=>page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)))
+    await expect(page.locator('html')).toHaveAttribute('data-tap-count','3')
     await page.locator('footer').waitFor()
     await expect(page.locator('html')).toHaveAttribute('data-tapped','true')
     await expect(page.locator('.place')).toContainText('Nhà gỗ')
