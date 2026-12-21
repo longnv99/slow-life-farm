@@ -63,6 +63,19 @@ export class FarmSession {
     this.notify = notify
   }
 
+  get hasSave() { return this.revision !== null }
+
+  // Only before entering the scene. Keep the same writer lock through the
+  // checkpoint transaction and re-read the committed world before H17.
+  async createBeforePlay() {
+    if (!this.writable || this.writing || this.dirty || !this.repository) return false
+    if (!this.hasSave) return this.manualSave()
+    const writer = this.repository
+    if (!await this.replace(createFarm())) return false
+    await this.load(async () => writer)
+    return this.status === 'ready'
+  }
+
   async load(open: () => Promise<SaveRepository<Farm>>) {
     try {
       this.repository = await open()

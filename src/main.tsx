@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { App } from './ui/App'
 import { PlayRequest } from './ui/play'
 import './ui/style.css'
+import "./ui/hud.css"
 
 const probe = document.createElement('canvas').getContext('webgl2')
 probe?.getExtension('WEBGL_lose_context')?.loseContext()

@@ -1,4 +1,5 @@
 import type { WeatherService } from '../core/weather'
+import { Picture } from './cozy/Cozy'
 import { policy } from '../core/meteo'
 import type { EnvironmentSnapshot } from '../core/environment'
 import './weather.css'
@@ -23,7 +24,7 @@ function Credit() {
 export function WeatherHud({ service }: { service: WeatherService }) {
   const s = service.read()
   return <div className="weather-hud">
-    {time(s.localMinute)} · {labels[s.mode]} · {source(s)}
+    <Picture name="sun"/><b>{time(s.localMinute)}</b><span>{labels[s.mode]} · {source(s)}</span>
     {s.source !== 'simulation' && <> · <Credit /></>}
     {service.notice && <> · {service.notice}</>}
   </div>

@@ -1,0 +1,124 @@
+main {--hud:#152f26ed;--light:#fff8de;--dark:#19351f;--x:max(2.34vw,env(safe-area-inset-left));--y:max(3.9dvh,env(safe-area-inset-top));font:500 16px/1.4 'Be Vietnam Pro',sans-serif}
+main .picture {display:block;object-fit:contain;width:36px;aspect-ratio:1;filter:drop-shadow(1px 3px 2px #33180054);pointer-events:none}
+main nav {right:var(--x);top:var(--y);gap:9px}
+main nav button {width:50px;height:50px;background:var(--hud);border-color:#ffe8b5ac;color:var(--light)}
+main nav button:hover,main footer button:hover {box-shadow:0 0 0 2px #ffcf77}
+main nav img {width:33px}
+main nav .utilities {display:none}
+main.hidden nav {opacity:1}
+main.hidden nav button {display:none}
+main.hidden nav button[aria-label="Hiện giao diện"] {display:flex}
+main.hidden :is(.card,.inspector,.supplies,.plot-actions,.show-actions) {display:none}
+main header,main:not(.hidden):has(.line-hud) header {display:flex;position:absolute;top:var(--y);left:var(--x);gap:6px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}
+main.hidden header {display:none}
+main header :is(.weather-hud,header>b),main .place {display:flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;min-height:50px;position:static;
+ border-radius:50px;background:var(--hud);border:1px solid #ffe7aa91;color:var(--light);font:500 14px/1.35 'Be Vietnam Pro',sans-serif}
+main .weather-hud b {font-size:20px}
+main .place,main:not(.hidden):has(.line-hud) .place {display:flex;position:absolute;top:var(--y);transform:translateX(-50%);padding:6px 20px;min-width:135px;min-height:44px;justify-content:center;font-weight:bold}
+main.hidden .place {display:none}
+main footer {bottom:max(3.25dvh,env(safe-area-inset-bottom));padding:6px 9px;gap:8px;background:var(--hud);border-radius:24px;border-color:#ffe7aa91}
+main footer button {width:56px;height:56px;border-radius:14px;border:0;background:none;box-shadow:none;backdrop-filter:none}
+main footer img {width:42px}
+main footer button small {left:auto;right:4px;font-size:12px;font-weight:700}
+main footer button[aria-pressed=true] {background:linear-gradient(#fff8e7,#e9d9bc);color:#19351f;border-color:#ffcf77}
+main footer button[aria-pressed=true]::after {top:auto;bottom:3px}
+main .feedback {top:auto;bottom:calc(3.25dvh + 80px);transform:translateX(-50%);font-size:15px}
+main .feedback span {padding:9px 18px}
+main .feedback.choosing {display:none}
+main .inspector {top:calc(var(--y) + 67px);left:var(--x);width:min(256px,34vw);font-size:15px;background:var(--hud)}
+main .inspector:not(.animal-info) button {position:absolute;top:100%;left:0;width:157px;background:#fff4d7;color:#19351f;font-weight:bold}
+main .card,main .supplies {position:absolute;left:max(40px,env(safe-area-inset-left));top:120px;bottom:auto;width:358px;
+ border-radius:25px;border:2px solid #fff8e7;padding:18px;color:var(--dark);background:linear-gradient(#fff8e7eb,#ecdabcdb);backdrop-filter:blur(16px);
+ box-shadow:0 4px 0 #c1ad8e,0 10px 20px #31190752;pointer-events:auto;font-size:16px;overflow:auto;max-height:calc(100dvh - 230px)}
+main .card strong {color:inherit;font-size:20px}
+main .card>img {float:left;margin-right:10px;width:56px}
+main .card button,main .supplies button,main .show-actions {width:100%;background:linear-gradient(#fff8e7,#e9d9bc);border:1px solid #fff8de;
+ color:#19351f;font-weight:bold;border-radius:14px;min-height:44px;gap:10px;box-shadow:0 3px 6px #37230833;backdrop-filter:none}
+main .card>button,main .supplies button[aria-pressed=true] {background:linear-gradient(#758750,#485f35,#263f25);color:#fff8de;border:2px solid #ffcf77;margin-top:16px}
+main .card button:hover {outline:2px solid #9f7337}
+main .card button:focus-visible,main button:focus-visible {outline:3px solid #102b19;outline-offset:3px;box-shadow:0 0 0 3px #fff9df}
+main .plot-actions {left:min(calc(50% + 111px),100% - 356px);top:clamp(90px,26.4dvh,100dvh - 419px);width:340px;padding:12px 17px 21px}
+.plot-actions>div {display:flex;align-items:center;gap:12px;min-height:60px;font-size:20px}
+main .plot-actions>div button {width:44px;border-radius:50%;margin-left:auto;font-size:25px}
+main .plot-actions>button {justify-content:start;margin:9px 0 0;padding:6px 14px;height:auto;min-height:55px;font-size:18px}
+main .plot-actions>button:not(:first-of-type) {background:transparent;border:none;color:inherit;box-shadow:none}
+main .show-actions {position:absolute;width:130px;top:47%;right:var(--x)}
+main .supplies {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(44px,1fr));
+ width:min(636px,94vw);height:196px;left:50%;top:auto;bottom:calc(3.25dvh + 92px);gap:8px;padding:12px}
+main .supplies button,main .supplies button:last-child {grid-area:auto;margin:0;height:100%;font-size:15px;justify-content:flex-start;padding:3px 9px;white-space:normal}
+main .supplies button[aria-pressed=true]::after {background:#ffcf77}
+main .supplies img {width:34px}
+[data-glass=solid] main .card,[data-glass=solid] main .supplies {background:#eddfc6;backdrop-filter:none}
+@media (prefers-reduced-transparency:reduce){main .card,main .supplies{background:#eddfc6;backdrop-filter:none}}
+@media(max-width:980px),(max-height:520px){
+ main nav {gap:5px}
+ main nav button {width:47px;height:47px}
+ main .place {display:none}
+ main header :is(.weather-hud,header>b) {font-size:12px;gap:3px;min-height:44px;padding:3px 8px}
+ main header .picture {width:26px}
+ main .weather-hud b {font-size:16px}
+ main .card,main .inspector {top:calc(var(--y) + 54px);left:var(--x);font-size:13px;padding:8px;width:min(300px,43vw);max-height:calc(100dvh - 154px)}
+ main .plot-actions {left:auto;right:var(--x);width:min(272px,41vw)}
+ main .plot-actions>button,main .plot-actions>div {min-height:44px;font-size:15px;padding:0 5px;margin-top:1px}
+ main footer {bottom:max(8px,env(safe-area-inset-bottom));padding:4px;gap:4px}
+ main footer button {width:46px;height:46px}
+ main footer .picture {width:35px}
+ main .feedback {bottom:70px;max-width:46vw}
+ main .supplies {bottom:72px;width:min(490px,94vw);height:168px;max-height:55dvh;gap:4px;padding:8px}
+ main .supplies button,main .supplies button:last-child {font-size:13px;gap:3px;padding:3px}
+ main .supplies img {width:25px}
+}
+@media(max-width:760px),(pointer:coarse){
+ main nav .utilities {display:flex}
+ main nav:not([data-more=true]) button:is([aria-label="Đặt lại góc nhìn"],[aria-label*="toàn màn hình" i],[aria-label="Ẩn giao diện"]) {display:none}
+ main nav[data-more=true] {flex-wrap:wrap;max-width:210px;justify-content:end;z-index:3}
+ main .stick {bottom:max(12dvh,70px)}
+ main .actions {bottom:max(12dvh,70px)}
+ main .actions .action {background:linear-gradient(#758750,#263f25);border:2px solid #ffcf77}
+ main .actions .action img {width:48px}
+ main .actions button:not(.action) {color:var(--dark);background:linear-gradient(#fff8e7,#e9d9bc)}
+ main .actions .run[aria-pressed=true] {outline:3px solid #ffcf77}
+}
+@media(max-width:620px) {
+ main {--x:max(14px,env(safe-area-inset-left));--y:max(5dvh,env(safe-area-inset-top))}
+ main nav {width:152px;justify-content:end}
+ main nav .utilities {position:absolute;right:0;top:51px}
+ main nav[data-more=true] {padding-top:102px}
+ main nav[data-more=true] .utilities {top:0}
+ main .weather-hud span {position:absolute;top:50px;left:0;white-space:nowrap;background:var(--hud);padding:6px 12px;border-radius:20px}
+ main header b span {display:none}
+ main .card,main .inspector {width:min(84vw,318px);top:calc(var(--y) + 97px);max-height:28dvh}
+ main .plot-actions {top:auto;bottom:35%;width:66%;max-height:30dvh}
+ main .actions {bottom:max(14dvh,env(safe-area-inset-bottom) + 90px);gap:10px}
+ main footer {bottom:max(4.75dvh,env(safe-area-inset-bottom));gap:6px;padding:6px 10px}
+ main footer button {width:clamp(44px,12.8vw,50px);height:50px}
+ main .feedback {bottom:calc(14dvh + 170px);max-width:68vw}
+ main .supplies {bottom:calc(4.75dvh + 78px);height:196px}
+ main:has(.supplies) :is(.actions,.stick) {bottom:calc(4.75dvh + 285px)}
+}
+@media(max-height:510px) and (pointer:coarse){
+ main .actions {bottom:12px}
+ main .stick {bottom:12px}
+ main .plot-actions {right:155px;width:190px;max-height:calc(100dvh - 150px)}
+ main .supplies {width:53vw}
+ main .supplies img {width:20px}
+}
+@media(min-width:981px) and (min-height:521px){
+ main .plot-actions>div {align-items:start;padding-top:1px;min-height:64px}
+ main .plot-actions>div b {padding-top:8px}
+ main .plot-actions>div button {padding:0;height:44px}
+ main .inspector:not(.animal-info) button {margin-top:6px}
+}
+main.hidden nav .utilities {display:none}
+@media(max-width:620px) and (min-height:690px){
+ main:not(.hidden):not(:has(.inspector,.card)) .place {display:flex;top:calc(var(--y) + 110px);min-width:114px}
+ main .actions {grid-template-columns:48px 74px;gap:11px;right:max(23px,env(safe-area-inset-right));bottom:max(14.6dvh,env(safe-area-inset-bottom))}
+ main .actions .run {width:74px}
+ main .actions button:nth-child(2),main .actions button:nth-child(3) {width:48px;height:48px}
+ main .actions .action {width:68px;height:68px;justify-self:end}
+ main .stick {bottom:max(15.8dvh,env(safe-area-inset-bottom))}
+ main .feedback {bottom:33dvh}
+}
+@media(min-width:981px) and (min-height:521px){
+ main .inspector:not(.animal-info) button {top:118px}
+}

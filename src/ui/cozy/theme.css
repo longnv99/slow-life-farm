@@ -116,7 +116,7 @@ main :is(footer,.supplies,nav) button:focus-visible {
 
 main[data-reduced=false] dialog.cozy { --speed:145ms }
 main[data-reduced=true] dialog.cozy { --speed:0ms }
-main[data-modal=true] > :not(dialog,.scene), main[data-modal=true] .stick {visibility:hidden;pointer-events:none}
+main[data-modal=true] > :not(dialog,.scene,.entrance), main[data-modal=true] .stick {visibility:hidden;pointer-events:none}
 dialog.cozy {font-size:17px; --line:linear-gradient(90deg,transparent,#976e3945 6% 94%,transparent)}
 dialog.cozy .picture {width:42px;flex:none}
 dialog.cozy :is(button,select) {color:inherit}
@@ -246,3 +246,8 @@ dialog.cozy .settings-body h3 {font-size:25px;min-height:44px}
  .cozy .settings-body {padding-right:18px}
  dialog.cozy .settings-body h3 {min-height:36px}
 }
+.pause-symbol svg {width:58px;height:58px;stroke:currentColor;display:block;margin:0 auto 7px}
+dialog.cozy.question:has(.pause-symbol)::backdrop {background:#141d1870}
+dialog.cozy:is(.question,.confirm) {padding:21px 23px 23px}
+dialog.cozy:is(.question,.confirm) button {min-height:48px}
+.cozy .pair button {flex:1}

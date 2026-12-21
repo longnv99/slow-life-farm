@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { adjust } from '../inventory/items'
+import { Picture } from './cozy/Cozy'
+import type { Input } from '../input/input'
 import { Inventory } from './Inventory'
 import { Saves } from './Saves'
 import type { Farm } from '../farm/farm'
@@ -75,7 +77,7 @@ export function FishArt({ id }: { id: FishId }) {
 }
 
 type Status = NonNullable<ReturnType<Interaction['hud']>['fishing']>
-export function LineHud({ line, assist }: { line: Status; assist: boolean }) {
+export function LineHud({ line, assist, input }: { input:Input; line: Status; assist: boolean }) {
   const { phase, tension, distance, danger } = line
   const high = tension > rod.high,
     low = tension < rod.low
@@ -99,7 +101,9 @@ export function LineHud({ line, assist }: { line: Status; assist: boolean }) {
     Caught: 'Đã bắt được cá',
   }
   return (
-    <aside className="line-hud" data-phase={phase}>
+    <aside className="line-hud card" data-phase={phase}>
+      <Picture name="rod"/>
+      <strong aria-live="polite">{instructions[phase]}</strong>
       <div>
         {assist && 'Hỗ trợ · '}
         {phase === 'Idle' && 'Tối đa '}
@@ -118,7 +122,12 @@ export function LineHud({ line, assist }: { line: Status; assist: boolean }) {
           <i style={{ left: amount + '%' }} />
         </div>
       )}
-      <strong aria-live="polite">{instructions[phase]}</strong>
+      {phase === 'Waiting' && <button onClick={()=>input.send('cancel')}>Hủy câu</button>}
+      {(phase === 'Bite' || phase === 'Reeling') && <button
+        onPointerDown={e=>{ e.currentTarget.setPointerCapture(e.pointerId); input.hold(e.pointerId,true) }}
+        onPointerUp={e=>input.hold(e.pointerId,false)}
+        onLostPointerCapture={e=>input.abortHold(e.pointerId)}
+        onClick={e=>{if(!e.detail)input.send('act')}}>{phase==='Bite'?'Giật cần':'Thu dây'}</button>}
       {phase === 'Reeling' && danger > 0 && <div className="risk" style={{ width: danger * 100 + '%' }} />}
     </aside>
   )

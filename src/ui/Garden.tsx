@@ -1,6 +1,8 @@
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
 import type { Input, Supply } from '../input/input'
+import { useState } from 'react'
+import { Picture } from './cozy/Cozy'
 import type { PointerEvent, MouseEvent } from 'react'
 import { ids, fish } from '../fishing/config'
 import { FishArt } from './Fishing'
@@ -150,7 +152,7 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
           aria-pressed={supply === id}
           {...activate(() => input.send({ supply: id }))}
         >
-          <Produce id={id} />
+          <Picture name={id} />
           <span>
             {crops[id].name} · {farm.inventory[seed(id)]}
           </span>
@@ -160,7 +162,7 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
         aria-pressed={supply === 'fertilizer'}
         {...activate(() => input.send({ supply: 'fertilizer' }))}
       >
-        Phân · {farm.inventory.fertilizer}
+        <Picture name="fertilizer"/>Phân · {farm.inventory.fertilizer}
       </button>
     </div>
   )
@@ -199,4 +201,31 @@ export function Bag({ farm }: { farm: Farm }) {
       ))}
     </section>
   )
+}
+
+// Only the current ray target can receive an action. Queue through the same
+// input stream as the hotbar, retaining its aim id and transaction guards.
+export function PlotActions({plot,farm,input,time}:{plot:Plot;farm:Farm;input:Input;time:number}) {
+  const [closed,setClosed]=useState(false)
+  const crop=plot.cropId
+  const ripe=stage(plot)==='mature'
+  const water=plot.tilled && plot.moisture<100 && time-plot.wateredAt>=balance.cooldown
+  const feed=crop && !ripe && !plot.fertilized && farm.inventory.fertilizer!>0
+  function run(tool?:number | {supply:Supply}) {
+    if (input.aimId !== plot.id) return
+    if (tool !== undefined) input.send(tool)
+    input.send('act')
+    setClosed(true)
+  }
+  if (closed) return <button className="show-actions" onClick={()=>setClosed(false)}>Thao tác</button>
+  return <aside className="plot-actions card" aria-label="Thao tác trên luống">
+    <div><Picture name={crop || 'sprout'}/><b>{crop ? crops[crop].name : names[stage(plot)]}</b>
+      <button aria-label="Đóng thao tác" onClick={()=>setClosed(true)}>×</button></div>
+    {!plot.tilled && <button onClick={()=>run(1)}><Picture name="hoe"/>Xới đất</button>}
+    {plot.tilled && !crop && <button onClick={()=>input.send(2)}><Picture name="seed"/>Chọn hạt</button>}
+    {ripe && <button onClick={()=>run(4)}><Picture name="basket"/>Thu hoạch</button>}
+    {water && <button onClick={()=>run(3)}><Picture name="water"/>Tưới nước</button>}
+    {feed && <button onClick={()=>run({supply:'fertilizer'})}><Picture name="fertilizer"/>Bón phân</button>}
+    <button onClick={()=>run()}><Picture name="inspect"/>{crop?'Xem cây':'Xem đất'}</button>
+  </aside>
 }
