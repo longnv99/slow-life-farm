@@ -1,3 +1,4 @@
+import { enterFarm } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { sample } from '../performance/sample'
@@ -113,6 +114,7 @@ test('full garden and greenhouse valve', { tag: '@performance' }, async ({ page,
   await page.keyboard.press('e')
   await expect(page.locator('.feedback')).toContainText('+3 cà chua vào túi')
   await page.reload()
+  await enterFarm(page)
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
   const saved = (await snapshot(page))!.data
   expect(saved.plots['glass-11']).toMatchObject({ cropId: 'tomato', harvestCount: 1 })
@@ -228,6 +230,7 @@ test('buy land, greenhouse, barn, livestock and a new seed, reload', async ({ pa
     await expect(page.locator('.receipt')).toContainText('−' + price)
   }
   await page.reload()
+  await enterFarm(page)
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
   const after = (await snapshot(page))!.data
   expect(after).toMatchObject({
@@ -303,6 +306,7 @@ for (const touch of [false, true])
       else await page.mouse.up()
       await cdp.detach()
       await page.reload()
+      await enterFarm(page)
       await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
       const saved = (await snapshot(page))!.data
       expect(saved.inventory[item]).toBe(1)
@@ -365,6 +369,7 @@ for (const touch of [false,true]) test.describe(touch ? 'duck touch' : 'cow mous
       await page.mouse.up()
     }
     await page.reload()
+    await enterFarm(page)
     await page.locator('footer').waitFor()
     const saved = (await snapshot(page))!
     expect(saved.data.herd.animals.find(a => a.id === animal.id)).toMatchObject({

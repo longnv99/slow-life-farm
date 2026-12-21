@@ -1,3 +1,4 @@
+import { utilities } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { openAtPorch, trackScene, traceOpening, walk } from './support'
 import { land, player } from '../../src/world/layout'
@@ -22,7 +23,9 @@ for (const touch of [false, true]) {
     test('PA-01 stop, jump at dock, reset and interrupt movement', async ({ page }) => {
       if (!touch) await traceOpening(page)
       await trackScene(page)
-      const errors = await openAtPorch(page)
+      // Measured 100 s to the rendered P07 pose on software. Keep walk at 12 s.
+      if (!touch) test.setTimeout(180_000)
+      const errors = await test.step('H17 standing pose and rendered P07 reset', () => openAtPorch(page))
       const start = await eye(page)
       const button = (name: string) => page.getByRole('button', { name, exact: true })
       await walk(page, 'w', -18.2, touch)
@@ -35,6 +38,7 @@ for (const touch of [false, true]) {
       else await page.keyboard.press('Space')
       await expect.poll(async () => (await eye(page)).y, { intervals: [16] }).toBeGreaterThan(dock.y + 0.2)
       await expect.poll(() => eye(page)).toEqual(dock)
+      await utilities(page)
       const reset = button('Đặt lại góc nhìn')
       if (touch) await reset.tap()
       else await reset.click()

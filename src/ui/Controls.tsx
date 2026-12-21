@@ -1,4 +1,4 @@
-import { Slider } from './cozy/Cozy'
+import { PanelTitle } from './cozy/Cozy'
 import { useState } from 'react'
 import { actions, allowed, defaultControls, keyName, normalizeKey, type Action, type Controls } from '../input/controls'
 import { tools } from '../world/layout'
@@ -11,40 +11,19 @@ const labels: Record<Action, string> = {
 }
 
 type Props = {
+  back: () => void
   controls: Controls
   change: (next: Controls, sensitivity?: number) => void
 }
 
-export function ControlSettings({ controls, change }: Props) {
+export function ControlSettings({ controls, change, back }: Props) {
   const [editing, setEditing] = useState<Action>()
   const [error, setError] = useState('')
   const { bindings } = controls
-  function toggle(key: 'toolHelp' | 'toggleRun' | 'toggleUse' | 'leftHanded' | 'shortStick', name: string, on: string, off: string) {
-    return <button aria-pressed={controls[key]} onClick={() => change({ ...controls, [key]: !controls[key] })}>
-      {name} · {controls[key] ? on : off}
-    </button>
-  }
   return <section className="controls">
-    <label className="camera-control">
-      Độ nhạy vuốt <span aria-hidden="true">{controls.touchSensitivity.toFixed(1)}×</span>
-      <Slider min=".5" max="2" step=".1" value={controls.touchSensitivity}
-        aria-valuetext={controls.touchSensitivity.toFixed(1) + '×'}
-        onChange={e => change({ ...controls, touchSensitivity: e.target.valueAsNumber })} />
-    </label>
-    <div className="switches">
-      {toggle('toggleRun', 'Chạy', 'Bật/tắt', 'Giữ')}
-      {toggle('toggleUse', 'Tưới và thu', 'Bật/tắt', 'Giữ')}
-      {toggle('leftHanded', 'Cần đi', 'Bên phải', 'Bên trái')}
-      {toggle('shortStick', 'Hành trình', 'Ngắn', 'Chuẩn')}
-    </div>
-    <p>Chế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.</p>
-    {toggle('toolHelp', 'Gợi ý dụng cụ', 'Bật', 'Tắt')}
-    {controls.toolHelp && <p>Khi tay trống, nhấn tương tác để cầm dụng cụ gợi ý. Nhấn lần nữa để dùng, hoặc bỏ dụng cụ để hủy.</p>}
-    <details onToggle={() => { setEditing(undefined); setError('') }}>
-      <summary>Đổi phím</summary>
-      <p>Chọn thao tác rồi nhấn chữ cái, số, mũi tên, Shift, Space hoặc Tab. Esc để hủy.</p>
+    <PanelTitle name="controls" title="Đổi phím" back={back}/>
       <div className="bindings">
-        {actions.map(a => <div key={a}>
+        {([ 'forward' as const,'back' as const,'left' as const,'right' as const,...actions.slice(4,8), ...actions.slice(14), ...actions.slice(8, 14) ]).map(a => <div key={a}>
           <button aria-label={'Đổi phím ' + labels[a]} aria-pressed={editing === a}
             onClick={() => { setEditing(editing === a ? undefined : a); setError('') }}
             onBlur={() => { setEditing(undefined); setError('') }}
@@ -67,7 +46,7 @@ export function ControlSettings({ controls, change }: Props) {
           {editing === a && error && <span role="alert">{error}</span>}
         </div>)}
       </div>
-    </details>
+    <div className="restore"><span>Chọn thao tác, sau đó nhấn phím mới. Esc để hủy.</span>
     <button onClick={() => change(defaultControls, 1)}>Khôi phục điều khiển mặc định</button>
-  </section>
+  </div></section>
 }

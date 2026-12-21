@@ -1,9 +1,14 @@
+import type { PlotAction } from '../farm/plotActions'
 import type { CropId } from '../farm/config'
 import { preview, timing } from '../config'
 import { actions, defaultControls, normalizeKey, type Action } from './controls'
 
 export type Supply = CropId | 'fertilizer'
-export type Command = 'act' | 'putAway' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'autoLight' | number | { supply: Supply }
+export function isPlotAction(command: Command | undefined): command is PlotAction {
+  return typeof command === 'string' && command.startsWith('plot:')
+}
+
+export type Command = PlotAction | 'act' | 'putAway' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'autoLight' | number | { supply: Supply }
 
 export type InputFrame = {
   jump: boolean
@@ -116,7 +121,7 @@ export class Input {
   send(command: Command) {
     if (command === 'cancel') this.commands.length = 0
     if (command !== 'act') this.jumpTicks = 0
-    this.commands.push(command === 'act' || command === 'autoLight' ? { command, aimId: this.aimId, press: ++this.press } : { command })
+    this.commands.push(command === 'act' || command === 'autoLight' || isPlotAction(command) ? { command, aimId: this.aimId, press: ++this.press } : { command })
   }
 
   jump(now = performance.now()) {

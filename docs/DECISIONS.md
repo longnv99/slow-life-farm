@@ -638,3 +638,12 @@ Chủ dự án duyệt [vòng 2](evidence/10.1/soft-glass/review.html) tại `1a
 **Development Acceptance** · Theo D85, cho phép độc lập [10.1](evidence/10.1/implementation/README.md) trong game dù UI-00 PARTIAL. Dùng mẫu 03 và 04 cho Túi, Kho và Tạm dừng trên cảnh hiện tại. Dùng chung thành phần cho cảnh báo lưu và nhổ cây. Xử lý UX06, UX11, UX18 và UX19. Giữ luật giao dịch, phím, camera, H17, steady, local-first và schema. Rủi ro gồm mất focus, nhấn lặp, chậm khi chuyển bảng và chữ phóng lớn. Cho phép commit, push nhánh `phase/10.1-cozy-design-implementation` và một Draft PR vào main. Dừng để chủ dự án duyệt tích hợp. Không mở 10.1A, 10.2 hoặc 10.3, không đổi workflow, merge hay deploy.
 
 **Release Acceptance** · UI-00 và UI-01 PARTIAL. Giữ mọi FAIL, D126/D128 và hàng đợi. QA và chủ dự án kiểm lại phần cứng, zoom hệ thống và trải nghiệm thật ở 11 hoặc trước phát hành.
+
+<a id="d134"></a>
+## D134 · 21/12/2026 · 10.1 Refinement theo 63 mẫu đã duyệt
+
+Chủ dự án duyệt trọn bộ Slow-Life-10.1-Refinement, 63 ảnh cho S01–S44. Khi có khác biệt, [bộ mới](evidence/10.1/refinement/matrix.md) thay mẫu trước. Giữ góc riêng D132 và lịch sử D133. Mốc tích hợp PR #23 trên main là `db77a5c9f9fd6a0ec3a5cfdc9ed0cd8a29cf8aa5`.
+
+**Development Acceptance · PARTIAL.** Theo D85, thay điểm dừng D133 trong phạm vi 63 ảnh. Được triển khai độc lập menu trước game, HUD, thao tác ngữ cảnh, các bảng, điều hướng và tùy chọn chuyển động trực tiếp liên quan. Giữ world, local-first, luật giao dịch, H17 và điều khiển kéo. Bản lưu chặn được ưu tiên trước khi chơi. Quyền gồm commit, push nhánh `phase/10.1-ui-refinement` và một Draft PR vào main. Dừng chờ duyệt [bản chạy](evidence/10.1/refinement/README.md). Tạm dừng 10.1A. Không triển khai tutorial, Pointer Lock, Auto 11.4, hạ tầng hay workflow. Không merge, deploy hoặc chuyển phase.
+
+**Release Acceptance · PARTIAL.** Duyệt thiết kế chưa nghiệm thu game. Giữ gate 10.0, 10.1, 10.2 và mọi FAIL trước. Rủi ro gồm độ trễ sau Tiếp tục, blur, focus, bảo toàn bản lưu, quyền vị trí và điều khiển khi bàn phím mở. QA và chủ dự án kiểm lại các phần phụ thuộc phần cứng ở Phase 11 hoặc trước phát hành, xem [queue riêng](evidence/10.1/refinement/hardware.json).

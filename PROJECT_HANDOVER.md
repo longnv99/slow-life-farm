@@ -1,6 +1,26 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
 
+### D134 · Draft PR #24 · Final QA · Chờ quyết định của chủ dự án
+
+[Final QA](docs/evidence/10.1/refinement/final-qa.md) · [Browser](docs/evidence/10.1/refinement/browser.md) · [Hàng đợi hiện hành](docs/evidence/10.1/refinement/hardware-final24.json). Từ 96010ac chỉ đổi test và hồ sơ. Chủ dự án đã duyệt thiết kế. READY_WITH_DOCUMENTED_HARDWARE_RISKS.
+
+**Development Acceptance · PARTIAL.** 25/28 ca Cloud PASS. PB-02, P08, PA-01 và hai ca P10 riêng dừng ở bước đi bộ. H17 touch giữa hai frame PASS, nhịp tự nhiên còn lỗi giao sự kiện muộn trên SwiftShader. Kiểm lại khi có GPU thật, đặc biệt kết quả giao dịch PB-02. Chưa phát hiện hồi quy gameplay. Giữ PR Draft, chưa tự nghiệm thu, merge, deploy hay mở 10.1A hoặc 10.2.
+
+**Release Acceptance · PARTIAL.** 91 ID và P1 Inventory chờ phần cứng. Giữ các nghĩa vụ thiết bị và đo hiệu năng cho Phase 11 theo phạm vi được duyệt.
+
+### D134 · PR #24 · Lịch sử tại 96010ac
+
+**Development Acceptance · PARTIAL.** [Draft PR #24](https://github.com/longnv99/slow-life-farm/pull/24) trên `phase/10.1-ui-refinement`. Giữ thiết kế Cozy Soft Glass đã duyệt. So với c5f754e, đã sửa focus Pause, đồng bộ UI-01, tách Xem cây và Xem đất khỏi lệnh tương tác, căn 11 vùng, xử lý lint lịch sử và sửa các kiểm thử phục hồi. [Sửa lỗi và đối chiếu](docs/evidence/10.1/refinement/stabilization.md) · [28 ca Cloud](docs/evidence/10.1/refinement/browser.md) · [63 cặp](docs/evidence/10.1/refinement/review.html). Chưa nghiệm thu 10.1. Không mở 10.1A, 10.2, merge hoặc deploy.
+
+**Release Acceptance · PARTIAL.** Còn sáu FAIL thăm dò trên SwiftShader. [Hàng đợi mới](docs/evidence/10.1/refinement/hardware-stable24.json) giữ 91 ID và P1 Inventory cần máy thật. Không thay các mốc D126, D128, D133, D134 và P2 cũ. Giữ lịch sử bên dưới theo từng mốc.
+
+### D134 · 10.1 Refinement · Mốc c5f754e trước sửa lỗi
+
+**Development Acceptance · PARTIAL.** PR #23 đã merge trên main db77a5c. [D134](docs/DECISIONS.md#d134) thay phạm vi chờ của D133 theo D85. [63 cặp](docs/evidence/10.1/refinement/review.html) · [Tái hiện](docs/evidence/10.1/refinement/matrix.md) · [D108](docs/evidence/10.1/refinement/README.md). Kiểm trước khi duyệt bằng hồ sơ mới và hồ sơ có save. Mở Menu → Cài đặt → Chuyển động, vào game rồi thử Esc, I, chuyển kho, Tab, lưu và về menu. Nhánh phase/10.1-ui-refinement. Dừng ở Draft PR, tạm dừng 10.1A.
+
+**Release Acceptance · PARTIAL.** UI-01 timeout và lint bằng chứng cũ còn FAIL. UI-02 targeted qua. Giữ [110 ID và P2](docs/evidence/10.1/refinement/hardware.json) riêng, máy thật UNVERIFIED đến 11. Không đóng gate hay mở phase mới.
+
 ### D133 · 10.1 trong game · Chờ duyệt tích hợp
 
 **Development Acceptance** · Chủ dự án duyệt vòng 2 tại 1ac21a6 gồm D132 và giao riêng tích hợp từ 89eb5eb theo [D133](docs/DECISIONS.md#d133). PR #21 và #22 đã merge. [Ảnh thực tế](docs/evidence/10.1/implementation/review.html) và [kiểm thử, chi phí, phần còn mở](docs/evidence/10.1/implementation/README.md). Giữ scene, giao dịch, H17 và schema. D108 bị chặn ở lint bằng chứng lịch sử. C đạt 373 unit, UI-01 bàn phím và SAVE-01 pending. Giữ FAIL click trên cả hai bản và [hàng đợi 109 ID cùng P1](docs/evidence/10.1/implementation/hardware.json). Dừng ở Draft PR. Chưa mở 10.1A, 10.2, 10.3 hay triển khai phát hành.

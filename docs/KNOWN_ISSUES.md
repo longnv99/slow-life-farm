@@ -1,5 +1,17 @@
 # Known issues
 
+## 10.1 Refinement · Final QA · PARTIAL
+
+[Ma trận](evidence/10.1/refinement/browser.md) · [Đối chứng và rủi ro](evidence/10.1/refinement/final-qa.md). Loading, recovery H17 và chạm giữa hai khung hình PASS. Chạm tự nhiên trên SwiftShader tới sau khi nút đã biến mất. Ba FAIL D và hai FAIL P10 ở C đều dừng trong bước đi bộ. Không suy PASS hành trình còn lại từ đối chứng chức năng. Đối chiếu trên Iris Xe, touch thật và [queue final24](evidence/10.1/refinement/hardware-final24.json) ở Phase 11 hoặc trước release. Giữ chặn phần liên quan nếu có sai dữ liệu hoặc tái hiện lỗi trên GPU.
+
+## 10.1 Refinement · PR #24 sau sửa lỗi · Lịch sử 96010ac · PARTIAL
+
+[Sửa lỗi và đối chiếu](evidence/10.1/refinement/stabilization.md) · [28 ca Cloud](evidence/10.1/refinement/browser.md) · [63 cặp](evidence/10.1/refinement/review.html). ESLint và UI-01 đã qua trên bản sửa. Sáu ca thăm dò vẫn FAIL trên Cloud trước hoặc trong bước mở cảnh, định vị ở hiên và H17. Giữ lỗi để đối chứng trên GPU thật, kể cả burst chạm tới sau khi HUD đã hiện. Các cặp chưa ghép nhãn không có kết luận hình học. Chờ chủ dự án thử lại, không tự đóng issue. Các kết quả dưới đây thuộc mốc trước.
+
+## 10.1 Refinement · D134 · PARTIAL
+
+[Chi tiết](evidence/10.1/refinement/README.md). Chromium SwiftShader 667×375 UI-01 FAIL chờ HUD rồi FAIL ở Enter trên Tạm dừng khi chạy riêng. Ảnh lỗi lần hai cho thấy focus Tiếp tục. Thao tác tương ứng trên game điều khiển bước được, cần kiểm lại thời gian phản hồi và chi phí kính. Lint toàn repo FAIL tại 480 lỗi trong bằng chứng lịch sử. H08 đã sửa sau FAIL và kiểm lại 18 ca. [110 ID, P2 Inventory](evidence/10.1/refinement/hardware.json) và bàn phím ảo, zoom thật, safe area, độ tương phản động UNVERIFIED cho QA và chủ dự án ở 11. Không thay queue hay xóa FAIL của D133.
+
 ## 10.1 · D133 · Chờ duyệt tích hợp
 
 [UI-01 PARTIAL](evidence/10.1/implementation/README.md) · Đã sửa UX06/11/18/19 trong phạm vi giao diện. Giữ vấn đề gốc và lịch kiểm lại. Click Tạm dừng ngay sau khi chơi tiếp FAIL trên Cloud ở viewport mặc định và 667×375. Tái hiện trên main ở 667×375. Lỗi mới trả focus sau Hủy đã sửa và kiểm lại. Khựng lúc đóng Túi còn cả với nền đặc. D FAIL lint tại 29 tệp bằng chứng cũ, 480 lỗi. Giữ [109 ID và P1 Inventory](evidence/10.1/implementation/hardware.json). QA và chủ dự án kiểm lại trên Iris Xe, Android, iOS ở Phase 11 hoặc trước release, gồm tương phản cảnh động, chạm, phóng chữ hệ thống, phản hồi đầu và lặp. Không đóng các issue cũ.

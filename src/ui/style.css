@@ -207,7 +207,6 @@ button:disabled { opacity:.55; cursor:default }
   box-shadow:0 6px 24px #15292335; overflow:hidden;
 }
 .line-hud strong { font-size:16px; color:#ffe4ad }
-.line-hud[data-phase=Bite] { background:#854417; border-color:#ffdf8e }
 .line-meter {
   position:relative; height:8px; border-radius:6px; margin:10px 3px;
   background:linear-gradient(90deg,#83abcd 20%,#a3d394 20% 80%,#eb8657 80%);
@@ -229,14 +228,11 @@ main:has(.line-hud) :is(header,.place), .hidden .line-hud,
 .landed h2 { margin:10px 0 }
 .landed svg { width:80%; max-height:25vh; filter:drop-shadow(0 7px 5px #344e4133) }
 .landed strong { font:24px Georgia,serif; margin-bottom:6px }
-.landed.live { margin-right:max(5vw,env(safe-area-inset-right)); width:min(320px,42vw); padding:22px }
 .landed.live::backdrop { backdrop-filter:none; background:linear-gradient(90deg,transparent 40%,#102d2966) }
 main:has(.landed.live) :is(.line-hud,nav,footer,.actions,.feedback) { visibility:hidden }
 @media (max-aspect-ratio:1/1) {
-  .landed.live { margin: max(4vh,env(safe-area-inset-top)) auto auto; width:min(340px,94vw); max-height:42vh; padding:14px }
 }
 @media (max-height:500px) {
-  .landed.live { margin-right:max(3vw,env(safe-area-inset-right)); padding:14px }
 }
 .choices { display:flex; gap:8px }
 main:has(.line-hud:is([data-phase=Waiting],[data-phase=Casting])) .action { visibility:hidden }

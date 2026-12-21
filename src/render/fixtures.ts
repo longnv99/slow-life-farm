@@ -71,7 +71,7 @@ export function furniture(map: Texture | null = null) {
     node.position.set(b.x, b.base ?? 0, b.z)
     node.rotation.y = b.yaw ?? 0
   }
-  function update(f: Fixtures, camera?: Object3D, steady = false, day=1) {
+  function update(f: Fixtures, camera?: Object3D, steady = false, day=1, calmFire=steady) {
     align(door, f.door.body)
     store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
     const fade = last < 0 || f.clock < last ? 1 : 1-Math.exp(-9*(f.clock-last))
@@ -81,7 +81,7 @@ export function furniture(map: Texture | null = null) {
     const range=camera ? Math.hypot(camera.position.x,camera.position.z-6) : 0
     // The side and rear walls hide the dense interior from the farm.
     const behind=camera && range>9 && camera.position.z>2.6
-    fire(f,steady,!behind && range<29)
+    fire(f,calmFire,!behind && range<29)
     room.illuminate(pendant.intensity/24, behind ? Infinity : range, day, f.warmth)
     china.visible=!behind && range<16
     align(shutter, f.window.body)

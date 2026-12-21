@@ -1,10 +1,11 @@
+import { boot, enterFarm, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createFarm } from '../../src/farm/farm'
 import { record } from '../../src/fishing/journal'
 import { importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
 import { storage } from '../../src/config'
-import { openAtPorch, open, traceOpening, waitForControls, waitForWorld, waitForCatch, saveReader, snapshot, trackScene, walk } from './support'
+import { openAtPorch, open, traceOpening, waitForCatch, saveReader, snapshot, trackScene, walk } from './support'
 import { worldV5 } from '../worldV5'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -13,19 +14,73 @@ async function shot(page: Page, name: string) {
   expect(await page.locator('dialog[open]').evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true)
   await page.screenshot({ path: folder + name + '.png' })
 }
-async function confirmReplacement(page: Page) {
+async function waitForPlay(page: Page) {
+  // Shader compilation and H17 are startup, not a single HUD action. Watch
+  // the actual handoff within the test deadline, without polling slow rAFs.
+  const started = await page.evaluate(() => new Promise<boolean>(resolve => {
+    const observer = new MutationObserver(check)
+    function check() {
+      if (!document.querySelector('footer, .save-error, .missing')) return
+      observer.disconnect()
+      const gl = document.querySelector('canvas')?.getContext('webgl2')
+      resolve(!!gl && !gl.isContextLost() && !!gl.getParameter(gl.CURRENT_PROGRAM) &&
+        performance.getEntriesByName('H17:complete').length === 1)
+    }
+    observer.observe(document.body, { childList: true, subtree: true })
+    check()
+  }))
+  expect(started).toBe(true)
+  await expect(page.locator('footer')).toBeVisible()
+}
+
+async function enterPlay(page: Page) {
+  await enterFarm(page)
+  await waitForPlay(page)
+  await expect(button(page, 'Mở túi đồ')).toBeEnabled()
+}
+
+async function playFromSave(page: Page, farm: ReturnType<typeof createFarm>) {
+  const errors = await boot(page, farm, 'V2', true)
+  await enterPlay(page)
+  return errors
+}
+
+async function confirmReplacement(page: Page, destination: 'play' | 'catch' = 'play') {
   // Replacement reloads after the asynchronous IndexedDB transaction completes.
   const loaded = page.waitForEvent('domcontentloaded')
   await button(page, 'Xác nhận thay thế').click()
   await loaded
+  if (destination === 'catch') {
+    // A recovered reward is resolved before the main menu or the renderer.
+    await waitForCatch(page)
+    await expect(page.locator('canvas')).toHaveCount(0)
+    await expect(page.locator('.landing')).toHaveCount(0)
+    return
+  }
+  await enterPlay(page)
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
 }
+// Keep the launcher check, then use the keyboard shortcuts so slow world
+// frames cannot consume the click stability budget before the dialog opens.
+async function pauseForSave(page: Page) {
+  await expect(button(page, 'Tạm dừng')).toBeEnabled()
+  await page.keyboard.press('Escape')
+  await expect(button(page, 'Tiếp tục')).toBeFocused()
+}
+
 async function saves(page: Page) {
-  await button(page, 'Tạm dừng').click()
+  await pauseForSave(page)
   await button(page, 'Lưu & khôi phục').click()
 }
 test.describe.configure({ timeout: 120000 })
 test.use({ actionTimeout: 15000 })
+
+// Save round trips rebuild WebGL and finish H17 on each new world entry.
+// On SwiftShader, three entries alone reached the 120 s journey limit.
+// Budget a minute per additional entry without extending individual actions.
+function repeatedWorldEntry(entries: number) {
+  test.setTimeout(120_000 + (entries - 1) * 60_000)
+}
 
 async function seedV5(page: Page, key: 'current' | 'previous' | 'beforeReplace') {
   await page.route('/v5', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
@@ -50,7 +105,8 @@ async function seedV5(page: Page, key: 'current' | 'previous' | 'beforeReplace')
 test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once', async ({ page }) => {
   const reader = await saveReader(page)
   await seedV5(page, 'current')
-  const errors = await open(page)
+  const errors = await boot(page, undefined, 'V2', true)
+  await waitForCatch(page)
   await expect(button(page, 'Giữ cá')).toBeEnabled()
   await page.evaluate(() => {
     const put = IDBObjectStore.prototype.put
@@ -65,6 +121,7 @@ test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly
   expect(await snapshot(page)).toEqual(worldV5.snapshot)
   expect(await snapshot(page, undefined, 'previous')).toBeUndefined()
   await page.reload()
+  await enterFarm(page)
   await waitForCatch(page)
   expect(await snapshot(reader)).toEqual(worldV5.snapshot)
   await expect(page.getByRole('dialog')).toContainText('60 cm · 4 kg')
@@ -72,13 +129,13 @@ test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly
   await expect.poll(async () => (await snapshot(reader))?.data.pendingCatch).toBeNull()
   expect(await snapshot(reader, undefined, 'previous')).toEqual(worldV5.snapshot)
   await page.reload()
-  await waitForWorld(page)
+  await enterPlay(page)
   const saved = (await snapshot(reader))!
   expect(saved.schemaVersion).toBe(6)
   expect(saved.data.inventory.carp).toBe(2)
   expect(saved.data.storage.carp).toBe(1)
   expect(saved.data.journal.carp).toEqual({ ...worldV5.snapshot.data.journal.carp, kept: 4, consumed: 0 })
-  await button(page, 'Mở túi đồ').click()
+  await page.keyboard.press('i')
   await expect(button(page, 'Chép')).toContainText('×2')
   expect(errors).toEqual([])
 })
@@ -89,7 +146,7 @@ for (const key of ['previous', 'beforeReplace'] as const)
     const errors = await open(page)
     await button(page, 'Lưu & khôi phục').click()
     await button(page, key === 'previous' ? 'Bản lưu liền trước' : 'Bản trước khi thay thế').click()
-    await confirmReplacement(page)
+    await confirmReplacement(page, 'catch')
     await expect(button(page, 'Thả cá')).toBeEnabled()
     const saved = (await snapshot(page))!
     expect(saved.revision).toBeGreaterThan(worldV5.snapshot.revision)
@@ -102,19 +159,21 @@ for (const key of ['previous', 'beforeReplace'] as const)
   })
 
 test('07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint', async ({ page }, info) => {
+  repeatedWorldEntry(3)
   const f = importWorld(JSON.stringify(worldV5)).data
   f.pendingCatch = null
   f.journal.carp!.consumed = 1
   f.inventory.carp = 0
   f.inventory.grilledFish = 1
   f.homestead = { crops: ['tomato'], recipes: ['grilledFish'], decorations: [{ id: 'vase', slot: 'snap-01', rotation: 90 }] }
-  const errors = await open(page, f)
+  const errors = await playFromSave(page, f)
   for (let i = 0; i < 2; i++) {
-    await button(page, 'Mở túi đồ').click()
+    await page.keyboard.press('i')
     await button(page, 'Cá nướng').click()
     await expect(button(page, 'Cá nướng')).toContainText('×1')
     if (!i) await page.screenshot({ path: info.outputPath('stock-v6.png') })
     await page.reload()
+    await enterPlay(page)
   }
   await saves(page)
   await button(page, 'Lưu ngay').click()
@@ -135,7 +194,7 @@ test('07B SAVE-04 validates consumed, exports meals and placements, imports v5 w
   await expect(page.locator('.saves [role=status]')).toContainText('Không đọc được')
   expect(await snapshot(page)).toEqual(saved)
   await upload(worldV5)
-  await confirmReplacement(page)
+  await confirmReplacement(page, 'catch')
   await expect(button(page, 'Giữ cá')).toBeEnabled()
   expect((await snapshot(page))!.data).toEqual(importWorld(JSON.stringify(worldV5)).data)
   expect(await snapshot(page, undefined, 'beforeReplace')).toEqual(saved)
@@ -195,7 +254,7 @@ for (const touch of [false, true])
       await expect(page.locator('.market')).toContainText('100 xu')
       await use('Hạt cà chua')
       await page.getByLabel('Số lượng').fill('11')
-      await expect(page.locator('.stock-detail')).toContainText('Chưa đủ tiền')
+      await expect(page.locator('.receipt')).toContainText('Chưa đủ tiền')
       await expect(button(page, 'Mua')).toBeDisabled()
       await page.getByLabel('Số lượng').fill('2')
       await shot(page, prefix + 'shop')
@@ -234,6 +293,7 @@ for (const touch of [false, true])
       await expect(button(page, 'Túi hạt')).toHaveAttribute('aria-pressed', 'true')
       await expect(page.locator('.supplies button[aria-pressed=true]')).toContainText('Cà chua · 7')
       await page.reload()
+      await enterFarm(page)
       await use('Mở túi đồ')
       await expect(page.locator('.stock-title')).toContainText('98 xu')
       const after = (await snapshot(page))!.data
@@ -256,19 +316,19 @@ test('LIFE-02 zero coins, claim once and reject full storage', async ({ page }) 
   for (const id in f.inventory) if (id.startsWith('seed-')) f.inventory[id] = 0
   f.money = 0
   f.storage.egg = 48 * 99
-  const errors = await open(page, f)
+  const errors = await playFromSave(page, f)
   await page.keyboard.press('i')
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(page.locator('.inventory')).toContainText('Kho đầy')
   await shot(page, 'relief')
-  await button(page, 'Nhận 3 hạt xà lách miễn phí').dblclick()
+  await button(page, 'Hạt giống hỗ trợ').click()
+  await button(page, 'Nhận 3 hạt xà lách').dblclick()
   await expect(page.locator('.receipt')).toContainText('Tặng 3')
   await page.reload()
-  await waitForWorld(page)
-  await waitForControls(page)
-  await button(page, 'Mở túi đồ').click()
+  await enterPlay(page)
+  await page.keyboard.press('i')
   await expect(button(page, 'Hạt xà lách')).toContainText('×3')
-  await expect(button(page, 'Nhận 3 hạt xà lách miễn phí')).toHaveCount(0)
+  await expect(button(page, 'Hạt giống hỗ trợ')).toHaveCount(0)
   expect((await snapshot(page))!.data).toMatchObject({ storage: f.storage, money: 0 })
   expect(errors).toEqual([])
 })
@@ -280,7 +340,7 @@ test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page })
   f.journal = record({}, f.pendingCatch)
   f.inventory.lettuce = 1980
   const errors = await open(page, f)
-  await expect(button(page, 'Giữ cá')).toBeDisabled()
+  await expect(button(page, 'Giữ cá')).toHaveCount(0)
   await button(page, 'Cất đồ vào kho').click()
   await button(page, 'Hạt cà rốt').click()
   await button(page, 'Tất cả').click()
@@ -292,6 +352,7 @@ test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page })
     inventory: { carp: 0, 'seed-carrot': 0 }, storage: { 'seed-carrot': 6 },
   })
   await page.reload()
+  await enterFarm(page)
   await waitForCatch(page)
   expect(await snapshot(reader)).toEqual(deposited)
   await expect(button(page, 'Giữ cá')).toBeEnabled()
@@ -325,7 +386,7 @@ test('SAVE-02 corrupted current preserved, exported and explicitly repaired from
   await button(page, 'Bản lưu liền trước').click()
   await confirmReplacement(page)
   await expect(page.locator('.save-error')).toHaveCount(0)
-  await button(page, 'Mở túi đồ').click()
+  await page.keyboard.press('i')
   await expect(page.locator('.stock-title')).toContainText('45 xu')
   expect((await snapshot(page))!.data.storage.egg).toBe(12)
   expect(errors).toEqual([])
@@ -334,12 +395,16 @@ test('SAVE-02 corrupted current preserved, exported and explicitly repaired from
 test('SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport', async ({
   page,
 }) => {
+  repeatedWorldEntry(3)
+  const reader = await saveReader(page)
   const f = createFarm()
   f.money = 37
   f.storage.tomato = 24
-  const errors = await open(page, f)
-  await button(page, 'Tạm dừng').click()
-  await button(page, 'Hỗ trợ câu tắt').click()
+  const errors = await playFromSave(page, f)
+  await pauseForSave(page)
+  await settingsGroup(page, 'Chung')
+  await button(page, 'Hỗ trợ câu').click()
+  await page.keyboard.press('Escape')
   await button(page, 'Lưu & khôi phục').click()
   await button(page, 'Lưu ngay').click()
   await expect(page.getByRole('dialog')).toContainText('Đã lưu nông trại')
@@ -369,15 +434,17 @@ test('SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings
   await button(page, 'Tạo nông trại mới').click()
   await shot(page, 'reset')
   await confirmReplacement(page)
-  await expect.poll(async () => (await snapshot(page))?.data.money).toBe(100)
-  await button(page, 'Tạm dừng').click()
-  await expect(button(page, 'Hỗ trợ câu bật')).toBeVisible()
+  await expect.poll(async () => (await snapshot(reader))?.data.money).toBe(100)
+  await pauseForSave(page)
+  await settingsGroup(page, 'Chung')
+  await expect(button(page, 'Hỗ trợ câu')).toHaveAttribute('aria-pressed','true')
   expect((await snapshot(page, undefined, 'beforeReplace'))!.data).toEqual(saved.data)
+  await page.keyboard.press('Escape')
   await button(page, 'Lưu & khôi phục').click()
   await file.setInputFiles(path)
   await expect(page.getByRole('dialog')).toContainText('37 xu')
   await confirmReplacement(page)
-  await expect.poll(async () => (await snapshot(page))?.data.money).toBe(37)
+  await expect.poll(async () => (await snapshot(reader))?.data.money).toBe(37)
   await saves(page)
   const restored = (await snapshot(page))!
   expect(restored.schemaVersion).toBe(worldVersion)
@@ -387,17 +454,18 @@ test('SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings
 })
 
 test('SAVE-05 Web Locks blocks a second writer until the first closes', async ({ page, context }) => {
+  repeatedWorldEntry(2)
   const f = createFarm()
   f.money = 61
-  const errors = await open(page, f)
+  const errors = await playFromSave(page, f)
   await saves(page)
   await button(page, 'Lưu ngay').click()
   await expect(page.getByRole('dialog')).toContainText('Đã lưu nông trại')
   const saved = await snapshot(page)
   const other = await context.newPage()
-  await other.goto('/?env=V2')
-  await expect(other.getByRole('alert')).toContainText('Thẻ khác')
-  await expect(other.locator('canvas')).toBeVisible()
+  await other.goto('/?env=V2&quality=low')
+  await expect(other.getByRole('alert')).toContainText('đang quản lý')
+  await expect(other.locator('canvas')).toHaveCount(0)
   await other.screenshot({ path: folder + 'locked.png' })
   await other.keyboard.press('i')
   await expect(button(other, 'Cất vào kho')).toBeDisabled()
@@ -405,6 +473,7 @@ test('SAVE-05 Web Locks blocks a second writer until the first closes', async ({
   expect(await snapshot(other)).toEqual(saved)
   await page.close()
   await other.reload()
+  await enterPlay(other)
   await saves(other)
   await button(other, 'Lưu ngay').click()
   await expect(other.getByRole('dialog')).toContainText('Đã lưu nông trại')
@@ -414,7 +483,7 @@ test('SAVE-05 Web Locks blocks a second writer until the first closes', async ({
 
 test('SAVE-05 no Web Locks, stale revision cannot overwrite another client', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'locks', { value: undefined }))
-  const errors = await open(page, createFarm())
+  const errors = await playFromSave(page, createFarm())
   await saves(page)
   await button(page, 'Lưu ngay').click()
   await expect(page.getByRole('dialog')).toContainText('Đã lưu nông trại')
@@ -442,19 +511,28 @@ test('SAVE-05 no Web Locks, stale revision cannot overwrite another client', asy
   expect(errors).toEqual([])
 })
 
-test('UI-01 Pause focus, quantity and committed round trip', { tag: '@cloud' }, async ({ page }) => {
-  await page.setViewportSize({ width: 667, height: 375 })
+for (const viewport of [{ width: 667, height: 375 }, { width: 1366, height: 768 }])
+test((viewport.width === 667 ? 'UI-01' : 'UI-01 desktop 1366 × 768') + ' Pause focus, quantity and committed round trip', { tag: '@cloud' }, async ({ page }) => {
+  await page.setViewportSize(viewport)
   const farm = createFarm()
   farm.inventory.strawberry = 12
-  const errors = await open(page, farm)
+  const errors = await boot(page, farm, 'V2', true)
+  await expect(page.locator('.landing .primary')).toHaveAccessibleName('Tiếp tục')
+  await enterFarm(page)
+  await waitForPlay(page)
   const press = (key: string) => page.keyboard.press(key)
   const get = (name: string) => button(page, name)
   await press('Escape')
   await expect(get('Tiếp tục')).toBeFocused()
   await press('Enter')
-  await expect(page.getByRole('dialog')).toBeHidden()
-  await expect(get('Tạm dừng')).toBeVisible()
-  await get('Tạm dừng').press('Enter')
+  await Promise.all([
+    expect(page.getByRole('dialog')).toBeHidden(),
+    expect(get('Tạm dừng')).toBeVisible(),
+    expect(get('Tạm dừng')).toBeFocused(),
+  ])
+  // Send a real first key. Locator.press would refocus the launcher itself.
+  await press('Enter')
+  await expect(get('Tiếp tục')).toBeFocused()
   await get('Lưu & khôi phục').click()
   await get('Tạo nông trại mới').click()
   await expect(get('Hủy')).toBeFocused()
@@ -462,7 +540,7 @@ test('UI-01 Pause focus, quantity and committed round trip', { tag: '@cloud' }, 
   await expect(get('Tạo nông trại mới')).toBeFocused()
   await get('Quay lại').click()
   await expect(get('Lưu & khôi phục')).toBeFocused()
-  await get('Túi & kho nhà').click()
+  await get('Túi đồ').click()
   await get('Dâu tây').click()
   await get('Tăng').focus()
   for (let i = 0; i < 3; ++i) await press('Enter')
@@ -478,8 +556,35 @@ test('UI-01 Pause focus, quantity and committed round trip', { tag: '@cloud' }, 
   await expect(page.locator('.receipt')).toContainText('Đã lấy 4')
   await expect(page.getByText('Chưa có vật phẩm.')).toBeVisible()
   await press('Escape')
+  await expect(get('Túi đồ')).toBeFocused()
+  await press('Escape')
   await press('i')
   await expect(get('Dâu tây')).toContainText('×12')
   expect((await snapshot(page))!.data).toMatchObject({ inventory: farm.inventory, storage: farm.storage })
+  expect(await page.evaluate(() => ['H17:start', 'H17:complete'].map(name =>
+    performance.getEntriesByName(name).length))).toEqual([1, 1])
   expect(errors).toEqual([])
+})
+
+test('UI-02 menu reads without play and remembers independent motion choices', {tag:'@cloud'}, async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/?env=V2')
+  await expect(page.locator('.landing .primary')).toHaveAccessibleName('Chơi mới')
+  await expect(button(page,'Tiếp tục')).toBeDisabled()
+  await settingsGroup(page,'Chuyển động')
+  await page.getByLabel('Giảm chuyển động toàn cục').selectOption('off')
+  await button(page,'Giảm rung camera').click()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.settings')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(button(page,'Cài đặt')).toBeFocused()
+  expect(await snapshot(page)).toBeUndefined()
+  await page.reload()
+  await settingsGroup(page,'Chuyển động')
+  await expect(page.getByLabel('Giảm chuyển động toàn cục')).toHaveValue('off')
+  for(const name of ['Giảm rung camera','Hoạt cảnh thức giấc','Lửa và khói'])
+    await expect(button(page,name)).toHaveAttribute('aria-pressed','true')
+  await expect(page.locator('canvas')).toHaveCount(0)
+  expect(await page.evaluate(()=>performance.getEntriesByName('H17:start').length)).toBe(0)
+  expect(await snapshot(page)).toBeUndefined()
 })

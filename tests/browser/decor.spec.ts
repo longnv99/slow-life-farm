@@ -1,3 +1,4 @@
+import { enterFarm } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { createFarm } from '../../src/farm/farm'
 import { openAtPorch, porch, controls, measureScene, snapshot, trackScene, walk } from './support'
@@ -113,6 +114,7 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     await act('Đặt · Ô 02')
     await expect(hud).toContainText('Đã thay đổi bản nháp')
     await page.reload()
+    await enterFarm(page)
     await expect(button(page,'Mở túi đồ')).toBeVisible()
     await porch(page)
     const data=(await snapshot(page))!.data

@@ -1,0 +1,1085 @@
+{
+  "version": 1,
+  "session": "stable24",
+  "base": "c5f754e8597c6db54949db4c05364bdf5a8d39f9",
+  "head": "169c675c07bfdd15ecd6cd39ec029dc6dac0d7a3",
+  "source": "da9a4f1bf23c8539601707d56709c78626a93d5835050f4dfdaf0dde78b349ef",
+  "tier": "T2",
+  "measurement": {
+    "tier": "P1",
+    "route": "inventory",
+    "base": "c5f754e8597c6db54949db4c05364bdf5a8d39f9",
+    "conditions": "stable24"
+  },
+  "cases": [
+    {
+      "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+      "project": "chromium",
+      "file": "contact.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-02 harvest without audio or vibration, transaction outcome and reload"
+      ],
+      "urgent": true,
+      "result": "FAIL",
+      "reason": "other-timeout"
+    },
+    {
+      "id": "c37ec27874a4649dbe8b-c1842624d145e210a330",
+      "project": "chromium",
+      "file": "contact.spec.ts",
+      "titles": [
+        "touch",
+        "PB-02 harvest without audio or vibration, transaction outcome and reload"
+      ],
+      "urgent": true,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-d8cc23af1365f10d0c4c",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "1366x768 ripe crops, double pick and reload keep a single reward"
+      ],
+      "urgent": true,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+      "project": "chromium",
+      "file": "fishing.spec.ts",
+      "titles": [
+        "P08 C01–03 mouse hold immediately after choosing the rod between frames"
+      ],
+      "urgent": true,
+      "result": "FAIL",
+      "reason": "other-timeout"
+    },
+    {
+      "id": "aca1a2e85919c7363803-1a0df71a176af5fb9b4e",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-04 F01 F09 locked extension to ripe bed and back without a second reward"
+      ],
+      "urgent": true,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-9e21a141849a35e8ad35",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "touch",
+        "PB-04 F01 F09 locked extension to ripe bed and back without a second reward"
+      ],
+      "urgent": true,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "491382254a121adeeb47-b43052a4b36cb2422930",
+      "project": "chromium",
+      "file": "inventory.spec.ts",
+      "titles": [
+        "1366x768",
+        "LIFE-01 sell each product, buy once, transfer, equip and reload"
+      ],
+      "urgent": true,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "491382254a121adeeb47-c059cb9cb1371a59a07a",
+      "project": "chromium",
+      "file": "inventory.spec.ts",
+      "titles": [
+        "667x375",
+        "LIFE-01 sell each product, buy once, transfer, equip and reload"
+      ],
+      "urgent": true,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+      "project": "chromium",
+      "file": "loading.spec.ts",
+      "titles": [
+        "spawn waits for Lake, restoration and the main frame before enabling the HUD"
+      ],
+      "urgent": true,
+      "result": "FAIL",
+      "reason": "other-timeout"
+    },
+    {
+      "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+      "project": "chromium",
+      "file": "loading.spec.ts",
+      "titles": [
+        "VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload"
+      ],
+      "urgent": true,
+      "result": "FAIL",
+      "reason": "other-timeout"
+    },
+    {
+      "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+      "project": "chromium",
+      "file": "loading.spec.ts",
+      "titles": [
+        "touch H17",
+        "VA-08C repeated taps, disabled audio and animation off"
+      ],
+      "urgent": true,
+      "result": "FAIL",
+      "reason": "other-timeout"
+    },
+    {
+      "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+      "project": "chromium",
+      "file": "movement.spec.ts",
+      "titles": [
+        "keyboard",
+        "PA-01 stop, jump at dock, reset and interrupt movement"
+      ],
+      "urgent": true,
+      "result": "FAIL",
+      "reason": "other-timeout"
+    },
+    {
+      "id": "6ead1a02399a42553f57-38c167ec7c17b31ea163",
+      "project": "chromium",
+      "file": "animals.spec.ts",
+      "titles": [
+        "coop",
+        "garden migration, joystick, gate, nap and waking up"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "6ead1a02399a42553f57-0779de82d4ec50f36867",
+      "project": "chromium",
+      "file": "animals.spec.ts",
+      "titles": [
+        "desktop",
+        "chicken care, feed, water, pet and collect across reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "6ead1a02399a42553f57-e4f1dc339392aeb016ca",
+      "project": "chromium",
+      "file": "animals.spec.ts",
+      "titles": [
+        "mobile",
+        "chicken care, feed, water, pet and collect across reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "87be2dcdb54c25970a35-ff60550ef951cb7db5a9",
+      "project": "chromium",
+      "file": "audio.spec.ts",
+      "titles": [
+        "08D UX-05 W13 unlock, mute, isolate ambience and footsteps, repeat and background"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "87be2dcdb54c25970a35-f36ab0a1e4ed26daa31f",
+      "project": "chromium",
+      "file": "audio.spec.ts",
+      "titles": [
+        "touch",
+        "08D W13 mute survives reload, touch resumes and zero master silences rain"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "46b3768d175a3aa7b8eb-8da21a622e9421d84644",
+      "project": "chromium",
+      "file": "camera.spec.ts",
+      "titles": [
+        "desktop",
+        "PA-02 camera rest, projection, motion controls and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "46b3768d175a3aa7b8eb-fa11ff04fcde5ce95549",
+      "project": "chromium",
+      "file": "camera.spec.ts",
+      "titles": [
+        "touch",
+        "PA-02 camera rest, projection, motion controls and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "b018fb422dd9cd1fd1e5-317b4dbdc32c3aeeaa5c",
+      "project": "chromium",
+      "file": "controls.spec.ts",
+      "titles": [
+        "PA-03 desktop movement tap and sprint during captured mouse look"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "b018fb422dd9cd1fd1e5-0302f8d6121ecb678ad7",
+      "project": "chromium",
+      "file": "controls.spec.ts",
+      "titles": [
+        "PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "b018fb422dd9cd1fd1e5-dfd40b4017e0fe125196",
+      "project": "chromium",
+      "file": "controls.spec.ts",
+      "titles": [
+        "PA-03 hybrid",
+        "toggle watering starts once and stops without another use"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "b018fb422dd9cd1fd1e5-d217e3ee742072f4f118",
+      "project": "chromium",
+      "file": "controls.spec.ts",
+      "titles": [
+        "PA-03 hybrid",
+        "run, stick, swipe, independent capture loss, swap, jump and rotate"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "66862dbb792a0ea49e37-ed894f16bb7e58239122",
+      "project": "chromium",
+      "file": "cooking.spec.ts",
+      "titles": [
+        "desktop",
+        "07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "66862dbb792a0ea49e37-4d605f30a34a8b59b728",
+      "project": "chromium",
+      "file": "cooking.spec.ts",
+      "titles": [
+        "touch",
+        "07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "66862dbb792a0ea49e37-bff4adcfcd032c3a9db2",
+      "project": "chromium",
+      "file": "cooking.spec.ts",
+      "titles": [
+        "07C H09 H10 missing ingredients, pause, reload mid-action and aborted save"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "66862dbb792a0ea49e37-ebeaa49441ad1e3bd30f",
+      "project": "chromium",
+      "file": "cooking.spec.ts",
+      "titles": [
+        "07C H10 first and repeated cooking @performance"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "cddab33864c56a94b9c3-e6c3b075464efa0638b5",
+      "project": "chromium",
+      "file": "decor.spec.ts",
+      "titles": [
+        "desktop",
+        "07D H12–16 shelf, journal, cancel, move, Creative and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "cddab33864c56a94b9c3-9c8a658c976d96ad2eed",
+      "project": "chromium",
+      "file": "decor.spec.ts",
+      "titles": [
+        "touch",
+        "07D H12–16 shelf, journal, cancel, move, Creative and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "cddab33864c56a94b9c3-53fcdf2ff361bc5af21e",
+      "project": "chromium",
+      "file": "decor.spec.ts",
+      "titles": [
+        "07D first and repeated preview @performance"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-2f0520be984fe501a0aa",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "full garden and greenhouse valve"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-0230b17a09bf9f361c39",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "full meadow with three herds"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-b382ca7be3272b42cec6",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "duck eggs and yard at capacity"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-381efd66b2f6a166ffc2",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "buy land, greenhouse, barn, livestock and a new seed, reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-4b04b8fcac3047eaa695",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "mouse",
+        "care, interrupt and hold a basket, reload the product"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-109f95b5bab5172660a4",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "touch",
+        "care, interrupt and hold a basket, reload the product"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-ab3e89b70b03c9d6b20f",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "cow mouse",
+        "PB-05A feed, interrupt eating, pet once and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-47a0421ac7f8acb93bcd",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "duck touch",
+        "PB-05A feed, interrupt eating, pet once and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a73a5b0bd4945be4633-f65c2683100806bdd857",
+      "project": "chromium",
+      "file": "depth.spec.ts",
+      "titles": [
+        "walk the four stages in a mixed field, select every seed on touch"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "2a84b67ca6571daf27b7-4812566e4e529d91d013",
+      "project": "chromium",
+      "file": "environment.spec.ts",
+      "titles": [
+        "08A ENV-01–03 mock rain, pause, hidden tab and an old save at a different hour"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-87c29826313dca9eef79",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "garden overview with all twelve beds at maturity"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-82b231e5521aab1fd379",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-8357f11baed23525e508",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "full inventory preserves the plant, then explicit removal clears it"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-d96f3a1387ff5c78fb1e",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "stage seeded"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-45b4dc97873ce85532ea",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "stage sprout"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-75a44c46f91c2f4a4c9b",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm desktop",
+        "stage growing"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-9343c45c64b53d6f5c1f",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "farm touch",
+        "touch tools and continuous watering over adjacent plots"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "18395cc24aced0df51e8-9d029e093abff426510c",
+      "project": "chromium",
+      "file": "farm.spec.ts",
+      "titles": [
+        "live farm",
+        "touch lettuce from bare ground through all stages with the active 4x clock"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-ced3fdd1adac654347de",
+      "project": "chromium",
+      "file": "fishing.spec.ts",
+      "titles": [
+        "mouse",
+        "G05 complete fishing cycle, reload, journal and decision"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-a83bcaa8220af3009702",
+      "project": "chromium",
+      "file": "fishing.spec.ts",
+      "titles": [
+        "touch",
+        "G05 complete fishing cycle, reload, journal and decision"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-a130d8622bf39c57ad77",
+      "project": "chromium",
+      "file": "fishing.spec.ts",
+      "titles": [
+        "G02 locked movement, line break and slack escape at the dock"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-15d4926efeb2f640d49e",
+      "project": "chromium",
+      "file": "fishing.spec.ts",
+      "titles": [
+        "G06 switch, cancel, pause via journal, timeout and reload while casting"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-f738194968929d179a98",
+      "project": "chromium",
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-03 F11 locked greenhouse explains the shop and blocks passage"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-8a086c2e459b8b2bd3eb",
+      "project": "chromium",
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-03 H01–06 H12–14 cabin, rest, rotate and place"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-548132da1dbea8615ee1",
+      "project": "chromium",
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "touch",
+        "PB-03 F11 locked greenhouse explains the shop and blocks passage"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-183d7c2b383e2e191da1",
+      "project": "chromium",
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "touch",
+        "PB-03 H01–06 H12–14 cabin, rest, rotate and place"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-6b9969cfc66c7a632119",
+      "project": "chromium",
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "desktop",
+        "07A H01 H04 switch back to auto and walk through the open store leaf"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-7490df563616a442937b",
+      "project": "chromium",
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "desktop",
+        "07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-15c28c7d1696ecd8982c",
+      "project": "chromium",
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "touch",
+        "07A H01 H04 switch back to auto and walk through the open store leaf"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4a2f45dc9867f1ead803-9f00d48144569bb667c8",
+      "project": "chromium",
+      "file": "fixtures.spec.ts",
+      "titles": [
+        "touch",
+        "07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-c13899a42870a0f92e93",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-04 F05 last seeds drag, revisit, release and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-2ee208b674686b200b4e",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-04 F09 full mid-row drag, revisit, release and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-435a541b9bec3bcf6218",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-04 F12 only sprays eligible greenhouse beds"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-655bba39ab685a30a901",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "touch",
+        "PB-04 F05 last seeds drag, revisit, release and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-515ca98880cb045faf48",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "touch",
+        "PB-04 F09 full mid-row drag, revisit, release and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-f5c6c0de3460711ffc63",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "touch",
+        "PB-04 F12 only sprays eligible greenhouse beds"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-b8de48a3f545eb6803a3",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "P10 inspecting soil and crops is read-only with toolHelp=false"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "aca1a2e85919c7363803-5224b0366e5a4ff7536a",
+      "project": "chromium",
+      "file": "gardening.spec.ts",
+      "titles": [
+        "P10 inspecting soil and crops is read-only with toolHelp=true"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "20adaccf75ca89e9194d-0b925453d831a1957661",
+      "project": "chromium",
+      "file": "hands.spec.ts",
+      "titles": [
+        "keyboard",
+        "PA-04 two arms, six slots, FOV, look, jump and reset"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "20adaccf75ca89e9194d-7451ef0c1009f09bd021",
+      "project": "chromium",
+      "file": "hands.spec.ts",
+      "titles": [
+        "touch",
+        "PA-04 two arms, six slots, FOV, look, jump and reset"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "20adaccf75ca89e9194d-730ed7eee30423cb6fc0",
+      "project": "chromium",
+      "file": "hands.spec.ts",
+      "titles": [
+        "harvest basket",
+        "PA-04 a harvest survives a tool swap and leaves only inventory in the save"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "4f4644ce1bc9a9704a33-fd92480cd23a0a4d3b70",
+      "project": "chromium",
+      "file": "movement.spec.ts",
+      "titles": [
+        "stick",
+        "PA-01 stop, jump at dock, reset and interrupt movement"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-91a6bef71608650701dd",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "390x844",
+        "renders WebGL2 without overflow"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-c42edd3a985de2eea052",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "844x390",
+        "renders WebGL2 without overflow"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-e051613c8413dbeeb1bf",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "1024x768",
+        "renders WebGL2 without overflow"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-0397d4d31ba1d0762a48",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "1920x1080",
+        "renders WebGL2 without overflow"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-cf399c815d8723b165ed",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "desktop movement, drag, reset, blur and settings survive reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-78af37d8de8a98fb22cb",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "touch controls",
+        "simultaneous stick and swipe, cancel releases both"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-7c10e75b52cd1d2b8ab0",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "desktop movement with hotbar, targeted light, mouse click and cancel"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-ff9adbbb00d0e5555438",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "touch action",
+        "select tool, aim, move and act with three pointers"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-2ef714ea74f69c682096",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "context loss stops the scene and allows a clean reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "3aa4c5b91f4bbc99f382-5c6fed41c8434612e942",
+      "project": "chromium",
+      "file": "scene.spec.ts",
+      "titles": [
+        "fullscreen toggles and visibility loss pauses the scene"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "c929bad72bb94527dbef-be24ceeeb5b6b34b75f0",
+      "project": "chromium",
+      "file": "surroundings.spec.ts",
+      "titles": [
+        "keyboard",
+        "PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "c929bad72bb94527dbef-3883481953142f9fca45",
+      "project": "chromium",
+      "file": "surroundings.spec.ts",
+      "titles": [
+        "stick",
+        "PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "c929bad72bb94527dbef-d492425e7c0e9701932f",
+      "project": "chromium",
+      "file": "surroundings.spec.ts",
+      "titles": [
+        "08C ENV-06 W08 W11 H04 daylight, manual lamp through rain and Auto at night"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "0ff1946d855ac8cd33e1-2c10a2fc33b8ed45268c",
+      "project": "chromium",
+      "file": "target.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "0ff1946d855ac8cd33e1-5004d46eeaccdd9e7394",
+      "project": "chromium",
+      "file": "target.spec.ts",
+      "titles": [
+        "mouse",
+        "PB-01 P09 P11 near miss at the porch, read the lake sign and turn away"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "0ff1946d855ac8cd33e1-707f92313f8737188cf4",
+      "project": "chromium",
+      "file": "target.spec.ts",
+      "titles": [
+        "touch",
+        "PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "0ff1946d855ac8cd33e1-5761e014f37ed58621b4",
+      "project": "chromium",
+      "file": "target.spec.ts",
+      "titles": [
+        "touch",
+        "PB-01 P09 P11 near miss at the porch, read the lake sign and turn away"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "d5f1906f292cab0ebdcd-4c375fcb3fd392f1ecc2",
+      "project": "chromium",
+      "file": "weather.spec.ts",
+      "titles": [
+        "desktop",
+        "08B ENV-02–05 W09–12 consent, rain, creative, offline and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    },
+    {
+      "id": "d5f1906f292cab0ebdcd-ab7d158797b0223f6bed",
+      "project": "chromium",
+      "file": "weather.spec.ts",
+      "titles": [
+        "touch",
+        "08B ENV-02–05 W09–12 consent, rain, creative, offline and reload"
+      ],
+      "urgent": false,
+      "result": "DEFERRED_HARDWARE",
+      "reason": "Software renderer"
+    }
+  ],
+  "checksum": "fdc7e5e09a22255192a21435afaec683d297d5f7b26d47a106f6bd791e24c78d"
+}

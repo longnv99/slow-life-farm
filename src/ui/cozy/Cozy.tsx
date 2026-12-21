@@ -3,7 +3,7 @@ import type { CropId } from '../../farm/config'
 import './theme.css'
 
 const images = import.meta.glob<string>('./*.webp', { eager: true, import: 'default' })
-type Icon = CropId | 'gear' | 'book' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
+export type Icon = 'flowers' | 'home' | 'sprout' | 'hand' | 'hoe' | 'water' | 'basket' | 'rod' | 'inspect' | 'hen' | 'fish' | 'graphics' | 'sound' | 'controls' | 'feather' | 'leaves' | CropId | 'gear' | 'book' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
 
 export function Picture({ name }: { name: Icon }) {
   return <img className="picture" alt="" draggable={false} src={images['./' + name + '.webp']} />
@@ -27,13 +27,13 @@ export function Warning() {
   </svg>
 }
 
-export function SaveAlert({ children }: { children: ReactNode }) {
+export function SaveAlert({ children, locked }: { children: ReactNode; locked?:boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => { ref.current?.showModal() }, [])
-  return <dialog ref={ref} className="cozy save-error" aria-label="Cảnh báo lưu"
+  return <dialog ref={ref} className="cozy question save-error" aria-label="Cảnh báo lưu"
     onCancel={event => event.preventDefault()}>
-    <Warning />
-    <div role="alert">{children}</div>
+    {locked?<Picture name="book"/>:<Warning />}
+    <h2>{locked?'Chỉ xem':'Đã dừng ghi'}</h2><div role="alert">{children}</div>
   </dialog>
 }
 
@@ -42,4 +42,13 @@ export function PauseTitle() {
     <div className="lake-mark" aria-hidden="true" />
     <h2 id="pause-heading">Tạm dừng</h2>
   </>
+}
+
+export function PanelTitle({ name, title, back, label = 'Quay lại' }: {
+  name: Icon; title: string; back: () => void; label?: string
+}) {
+  return <div className="panel-title">
+    <h2 id="pause-heading"><Picture name={name}/>{title}</h2>
+    <button className="back" onClick={back}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>{label}</button>
+  </div>
 }

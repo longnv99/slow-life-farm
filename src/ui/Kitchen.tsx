@@ -5,6 +5,7 @@ import type { FarmSession } from '../farm/session'
 import { fish, ids } from '../fishing/config'
 import { items } from '../inventory/items'
 import { activate } from './Garden'
+import { Picture } from './cozy/Cozy'
 import './kitchen.css'
 
 export function Dish({ id }: { id: RecipeId }) {
@@ -54,12 +55,12 @@ export function Kitchen({ session, close, start }: {
   const result = prepare(farm, order)
   const dish = meals[id]
   const ready = session.writable && !session.inventoryPending
-  return <div className="kitchen inventory">
+  return <>
     <div className="stock-title">
-      <h2 id="pause-heading">Bếp nhà</h2>
-      <button className="quiet" onClick={close}>Đóng</button>
+      <h2 id="pause-heading"><Picture name="basket"/>Bếp nhà</h2>
+      <button className="close" aria-label="Đóng" onClick={close}>×</button>
     </div>
-    <div className="menu">
+    <div className="menu pages">
       <div className="dishes">
         {recipes.map(key => <button key={key} aria-pressed={id === key} aria-label={meals[key].name}
           onClick={() => select(key)}>
@@ -79,12 +80,12 @@ export function Kitchen({ session, close, start }: {
         </div>)}
         <small>{!ready ? 'Chờ lưu túi đồ…' : result.ok ? 'Dùng nguyên liệu trong túi' :
           ingredients(id,species).some(k => !bag[k] && farm.storage[k]) ? 'Mở túi để lấy thêm từ kho' : result.message}</small>
-        <button disabled={!ready || !result.ok} onClick={() => start(order)}>Nấu món này</button>
+        <button className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>Nấu món này</button>
         {!!bag[id] && <button className="quiet" disabled={!ready} onClick={() => start({ kind:'enjoy', id })}>
           Thưởng thức · Còn {bag[id]}</button>}
       </section>
     </div>
-  </div>
+  </>
 }
 
 export function MealHud({ serving, progress, cancel, enjoy }: {
@@ -93,13 +94,13 @@ export function MealHud({ serving, progress, cancel, enjoy }: {
   const { order, phase } = serving
   const cooking = order.kind === 'cook'
   const dish = meals[order.id]
-  return <div className="meal-hud">
-    {phase === 'served' && cooking && <Dish id={order.id}/>}
+  return <div className="meal-hud card">
+    <Picture name="basket"/>
     <div>
       <strong role="status">{phase === 'saving' ? 'Đang lưu…' : phase === 'served'
         ? cooking ? dish.name + ' · +1 vào túi' : 'Đã thưởng thức · ' + dish.name
         : cooking ? dish.verb : 'Thưởng thức · ' + dish.name}</strong>
-      {phase === 'active' && <progress aria-label="Tiến độ" value={progress} max="1"/>}
+      {phase === 'active' && <>{cooking && <>Đang chế biến · {Math.min(dish.seconds,Math.floor(progress*dish.seconds))} / {dish.seconds} giây</>}<progress aria-label="Tiến độ" value={progress} max="1"/></>}
     </div>
     {phase === 'active' && <button {...activate(cancel)}>Hủy</button>}
     {phase === 'served' && cooking && <button onClick={enjoy}>Thưởng thức</button>}

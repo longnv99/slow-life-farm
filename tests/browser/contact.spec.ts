@@ -1,3 +1,4 @@
+import { enterFarm } from './support'
 import { expect, test } from '@playwright/test'
 import { createFarm } from '../../src/farm/farm'
 import { openAtPorch, controls, snapshot, trackScene, walk } from './support'
@@ -25,7 +26,9 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
         }
       }
     }, !touch)
-    const errors = await openAtPorch(page, data)
+    // Measured 100 s to the rendered P07 pose on software. Keep walk at 12 s.
+    if (!touch) test.setTimeout(180_000)
+    const errors = await test.step('H17 standing pose and rendered P07 reset', () => openAtPorch(page, data))
     await walk(page, 'w', -4.83, touch)
     await walk(page, 'd', 10.96, touch)
     await walk(page, 's', -3.53, touch)
@@ -43,7 +46,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
       await expect(page.locator('.feedback')).toContainText('vào túi')
       await expect(inspector).toContainText('Đã xới')
     } else {
-      await expect(page.getByRole('alert')).toContainText('Đã dừng làm vườn')
+      await expect(page.locator('.save-error')).toContainText('Đã dừng ghi')
       await expect(page.locator('.feedback')).toContainText('Chưa lưu được túi đồ')
       await expect(page.locator('.feedback')).not.toContainText('vào túi')
       await expect(page.locator('.feedback')).not.toContainText('Chưa có cây')
@@ -54,6 +57,7 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
     await page.screenshot({ path: 'test-results/contact/' + (touch ? 'saved' : 'failed') + '.png' })
     const saved = (await snapshot(page))!
     await page.reload()
+    await enterFarm(page)
     await page.locator('footer').waitFor()
     const next = (await snapshot(page))!
     console.log('PB-02', { touch, revision: saved.revision, reload: next.revision, count: next.data.inventory.lettuce })

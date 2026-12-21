@@ -1,3 +1,4 @@
+import { settingsGroup } from './support'
 import { expect, test } from '@playwright/test'
 import { openAtPorch, controls, snapshot, trackScene, walk } from './support'
 
@@ -16,8 +17,10 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
     const feedback = page.locator('.feedback')
     const prefix = 'test-results/target/' + (touch ? 'touch-' : 'mouse-')
     await press('Tạm dừng')
-    await press('Gợi ý dụng cụ · Tắt')
-    await expect(button('Gợi ý dụng cụ · Bật')).toHaveAttribute('aria-pressed', 'true')
+    await settingsGroup(page, 'Chung')
+    await press('Gợi ý dụng cụ')
+    await expect(button('Gợi ý dụng cụ')).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('Escape')
     await press('Tiếp tục')
     await walk(page, 'w', -4.83, touch)
     await walk(page, 'd', 10.96, touch)
