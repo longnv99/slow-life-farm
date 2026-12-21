@@ -1,0 +1,1178 @@
+{
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "events": [
+    {
+      "label": "wake",
+      "t": 14285.70000000007,
+      "focus": "BODY Bỏ qua\nSpace",
+      "position": [
+        1.35,
+        8.51,
+        0.26690182163907694
+      ],
+      "tick": 0,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 51831039,
+      "dom": 22,
+      "commits": 10,
+      "long": 5,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 12,
+      "skip": 13382,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "firstHUD",
+      "t": 23112.099999999977,
+      "focus": "BODY Slow Life\nLAKESIDE FARM RETREAT\n",
+      "position": [
+        1.35,
+        8.51,
+        0.26690182163907694
+      ],
+      "tick": 5,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 59190760,
+      "dom": 257,
+      "commits": 15,
+      "long": 6,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 19,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-before",
+      "t": 29949.5,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tick": 31,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44873097,
+      "dom": 257,
+      "commits": 21,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 25,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-sample",
+      "t": 31023.099999999977,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tick": 41,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44045180,
+      "dom": 257,
+      "commits": 21,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 27,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 32008.5,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tick": 41,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 43727998,
+      "dom": 153,
+      "commits": 24,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 29,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyI",
+      "start": 31026.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 32571.099999999977,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tick": 41,
+      "rev": null,
+      "walking": false,
+      "held": false,
+      "heap": 44447841,
+      "dom": 257,
+      "commits": 27,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 31,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 32016.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-before",
+      "t": 33941.40000000002,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -0.2024305555555555,
+        0
+      ],
+      "tick": 51,
+      "rev": null,
+      "walking": true,
+      "held": false,
+      "heap": 44007773,
+      "dom": 257,
+      "commits": 27,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 33,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyW",
+      "start": 32575.20000000007,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-sample",
+      "t": 34964.80000000005,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 61,
+      "rev": null,
+      "walking": true,
+      "held": false,
+      "heap": 45503224,
+      "dom": 257,
+      "commits": 28,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 35,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyW",
+      "start": 32575.20000000007,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-open",
+      "t": 36067.30000000005,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 61,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 45019508,
+      "dom": 153,
+      "commits": 32,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 37,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyI",
+      "start": 34968.40000000002,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-close",
+      "t": 36600.70000000007,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 62,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 45065380,
+      "dom": 257,
+      "commits": 35,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 39,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 36079.30000000005,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-before",
+      "t": 37652.59999999998,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 72,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 45839456,
+      "dom": 257,
+      "commits": 35,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 41,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 36079.30000000005,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-sample",
+      "t": 38631.5,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 82,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 44392468,
+      "dom": 257,
+      "commits": 35,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 43,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 36079.30000000005,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 39654.70000000007,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 82,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 43783472,
+      "dom": 153,
+      "commits": 38,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 45,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyI",
+      "start": 38637.80000000005,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 40739.09999999998,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 87,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 44490698,
+      "dom": 257,
+      "commits": 41,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 47,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 39664.30000000005,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-before",
+      "t": 41711.30000000005,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -0.8428472222222223,
+        0
+      ],
+      "tick": 97,
+      "rev": 1,
+      "walking": true,
+      "held": false,
+      "heap": 44417174,
+      "dom": 257,
+      "commits": 41,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 49,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyW",
+      "start": 40746.40000000002,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-sample",
+      "t": 42229.30000000005,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -1.1041666666666667,
+        0
+      ],
+      "tick": 103,
+      "rev": 1,
+      "walking": true,
+      "held": false,
+      "heap": 44476394,
+      "dom": 257,
+      "commits": 41,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 51,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyW",
+      "start": 40746.40000000002,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-open",
+      "t": 43318.30000000005,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        0,
+        -1.1041666666666667,
+        0
+      ],
+      "tick": 103,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 44864704,
+      "dom": 153,
+      "commits": 44,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 53,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyI",
+      "start": 42233.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-close",
+      "t": 44374.09999999998,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -1.1041666666666667,
+        0
+      ],
+      "tick": 108,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 45550680,
+      "dom": 257,
+      "commits": 47,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 55,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 43322.80000000005,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-before",
+      "t": 44820.09999999998,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -1.1041666666666667,
+        0
+      ],
+      "tick": 114,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 44657260,
+      "dom": 257,
+      "commits": 47,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 57,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 43322.80000000005,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-sample",
+      "t": 45671.59999999998,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -1.1041666666666667,
+        0
+      ],
+      "tick": 124,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 44867155,
+      "dom": 257,
+      "commits": 49,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 59,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 43322.80000000005,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 46529.09999999998,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        0,
+        -1.1041666666666667,
+        0
+      ],
+      "tick": 124,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 45176999,
+      "dom": 153,
+      "commits": 52,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 61,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyI",
+      "start": 45675.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 47699.20000000007,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -1.1041666666666667,
+        0
+      ],
+      "tick": 129,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 45183471,
+      "dom": 257,
+      "commits": 55,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 63,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 46534.09999999998,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-before",
+      "t": 48599.40000000002,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -1.3470833333333332,
+        0
+      ],
+      "tick": 140,
+      "rev": 2,
+      "walking": true,
+      "held": false,
+      "heap": 44689811,
+      "dom": 257,
+      "commits": 55,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 66,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyW",
+      "start": 47702.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-sample",
+      "t": 49690.70000000007,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -1.78875,
+        0
+      ],
+      "tick": 150,
+      "rev": 2,
+      "walking": true,
+      "held": false,
+      "heap": 44697175,
+      "dom": 257,
+      "commits": 55,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 68,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyW",
+      "start": 47702.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-open",
+      "t": 50599.20000000007,
+      "focus": "BUTTON Tiếp tục",
+      "panel": "Túi & kho nhà",
+      "scroll": 0,
+      "position": [
+        0,
+        -1.78875,
+        0
+      ],
+      "tick": 150,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 45023059,
+      "dom": 153,
+      "commits": 58,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "frames": 70,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "KeyI",
+      "start": 49695.90000000002,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    },
+    {
+      "label": "w-close",
+      "t": 51064.59999999998,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        -1.78875,
+        0
+      ],
+      "tick": 151,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44866563,
+      "dom": 257,
+      "commits": 61,
+      "long": 7,
+      "maxTask": 10488,
+      "cls": 0,
+      "actions": [
+        {
+          "key": "KeyI",
+          "start": 31026.5,
+          "open": true,
+          "dom": 31054.800000000047,
+          "commits": 23,
+          "frame": 31489,
+          "ready": true,
+          "next": 32001.400000000023
+        },
+        {
+          "key": "Escape",
+          "start": 32016.5,
+          "open": false,
+          "dom": 32026.300000000047,
+          "commits": 25,
+          "frame": 32562.70000000007,
+          "ready": true,
+          "next": 32567.300000000047
+        },
+        {
+          "key": "KeyI",
+          "start": 34968.40000000002,
+          "open": true,
+          "dom": 34977,
+          "commits": 31,
+          "frame": 35495.09999999998,
+          "ready": true,
+          "next": 36065
+        },
+        {
+          "key": "Escape",
+          "start": 36079.30000000005,
+          "open": false,
+          "dom": 36086.09999999998,
+          "commits": 33,
+          "frame": 36591.20000000007,
+          "ready": true,
+          "next": 36598.90000000002
+        },
+        {
+          "key": "KeyI",
+          "start": 38637.80000000005,
+          "open": true,
+          "dom": 38644.80000000005,
+          "commits": 37,
+          "frame": 39201.20000000007,
+          "ready": true,
+          "next": 39648
+        },
+        {
+          "key": "Escape",
+          "start": 39664.30000000005,
+          "open": false,
+          "dom": 39670.80000000005,
+          "commits": 39,
+          "frame": 40176.90000000002,
+          "ready": true,
+          "next": 40735.90000000002
+        },
+        {
+          "key": "KeyI",
+          "start": 42233.5,
+          "open": true,
+          "dom": 42241.40000000002,
+          "commits": 43,
+          "frame": 42730.40000000002,
+          "ready": true,
+          "next": 43314.20000000007
+        },
+        {
+          "key": "Escape",
+          "start": 43322.80000000005,
+          "open": false,
+          "dom": 43328.80000000005,
+          "commits": 45,
+          "frame": 43798.90000000002,
+          "ready": true,
+          "next": 44371.5
+        },
+        {
+          "key": "KeyI",
+          "start": 45675.5,
+          "open": true,
+          "dom": 45680,
+          "commits": 51,
+          "frame": 46106.40000000002,
+          "ready": true,
+          "next": 46526.09999999998
+        },
+        {
+          "key": "Escape",
+          "start": 46534.09999999998,
+          "open": false,
+          "dom": 46538.40000000002,
+          "commits": 53,
+          "frame": 47067.59999999998,
+          "ready": true,
+          "next": 47696.40000000002
+        },
+        {
+          "key": "KeyI",
+          "start": 49695.90000000002,
+          "open": true,
+          "dom": 49704.59999999998,
+          "commits": 57,
+          "frame": 50153.70000000007,
+          "ready": true,
+          "next": 50596.80000000005
+        },
+        {
+          "key": "Escape",
+          "start": 50606.5,
+          "open": false,
+          "dom": 50610.80000000005,
+          "commits": 59,
+          "frame": 51050.20000000007,
+          "ready": true,
+          "next": 51061.5
+        }
+      ],
+      "frames": 72,
+      "skip": 13382,
+      "hud": 20975.20000000007,
+      "key": "Escape",
+      "start": 50606.5,
+      "marks": [
+        [
+          "farm:loaded",
+          1214.8000000000466
+        ],
+        [
+          "H17:start",
+          14271.800000000047
+        ],
+        [
+          "H17:complete",
+          20956.800000000047
+        ]
+      ]
+    }
+  ],
+  "resources": [
+    [
+      "index-Dy-YQJqr.js",
+      702,
+      134148
+    ],
+    [
+      "index-DtJT2rsS.css",
+      666.5,
+      6770
+    ],
+    [
+      "Lake-DXW5zdix.js",
+      1117.7000000000698,
+      368365
+    ],
+    [
+      "lake.svg",
+      1159.5,
+      618
+    ],
+    [
+      "highlandPine-nDhTnBy7.webp",
+      2549.5999999999767,
+      123458
+    ],
+    [
+      "storePine-D3Ses7la.webp",
+      2550.4000000000233,
+      290040
+    ],
+    [
+      "forecast?latitude=11.94&longitude=108.44&current=temperature_2m%2Crelative_humidity_2m%2Capparent_temperature%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cwind_speed_10m%2Cwind_direction_10m%2Cis_day&daily=sunrise%2Csunset&timezone=auto&timeformat=unixtime&wind_speed_unit=ms&temperature_unit=celsius&precipitation_unit=mm&forecast_days=1",
+      13395.70000000007,
+      0
+    ]
+  ]
+}

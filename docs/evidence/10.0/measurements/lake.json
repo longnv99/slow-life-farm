@@ -1,0 +1,1853 @@
+{
+ "mode": "lake",
+ "errors": [],
+ "events": [
+  {
+   "label": "cast",
+   "focus": "body",
+   "message": "",
+   "tick": 616,
+   "aim": "",
+   "yaw": 0,
+   "x": 0,
+   "z": -18.020000000000053,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Cần câu",
+   "phase": "Waiting",
+   "rev": 3,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "float0",
+   "extra": [
+    960,
+    483.7978581916354,
+    "Waiting",
+    1.7777777777777777
+   ],
+   "focus": "body",
+   "message": "",
+   "tick": 616,
+   "aim": "",
+   "yaw": 0,
+   "x": 0,
+   "z": -18.020000000000053,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Cần câu",
+   "phase": "Waiting",
+   "rev": 5,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "float1",
+   "extra": [
+    683,
+    344.0340324918296,
+    "Waiting",
+    1.7786458333333333
+   ],
+   "focus": "body",
+   "message": "",
+   "tick": 616,
+   "aim": "",
+   "yaw": 0,
+   "x": 0,
+   "z": -18.020000000000053,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Cần câu",
+   "phase": "Waiting",
+   "rev": 5,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "float2",
+   "extra": [
+    512,
+    344.0340324918296,
+    "Waiting",
+    1.3333333333333333
+   ],
+   "focus": "body",
+   "message": "",
+   "tick": 616,
+   "aim": "",
+   "yaw": 0,
+   "x": 0,
+   "z": -18.020000000000053,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Cần câu",
+   "phase": "Waiting",
+   "rev": 5,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "bite",
+   "focus": "body",
+   "message": "",
+   "tick": 2065,
+   "aim": "",
+   "yaw": 0,
+   "x": 0,
+   "z": -18.020000000000053,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Cần câu",
+   "phase": "Bite",
+   "rev": 18,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "caught",
+   "extra": 20,
+   "focus": "Quý hiếm · Lần bắt thứ 1\nHồi",
+   "panel": "Hồi vân",
+   "message": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n42.5 cm · 1.15 kg\nKỷ lục · 42.5 cm · 1.15 kg\n\nĐang ghi vào sổ…\n\nGiữ cá\nThả cá",
+   "tick": 3702,
+   "aim": "",
+   "yaw": 0,
+   "x": 0,
+   "z": -18.020000000000053,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Cần câu",
+   "phase": "Caught",
+   "rev": 32,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": {
+    "id": 1,
+    "species": "trout",
+    "cm": 42.5,
+    "kg": 1.15
+   },
+   "trout": 0
+  },
+  {
+   "label": "kept",
+   "extra": {
+    "revision": 34,
+    "pending": null,
+    "trout": 1,
+    "lettuce": 0,
+    "storage": 0,
+    "journal": {
+     "trout": {
+      "count": 1,
+      "kept": 1,
+      "consumed": 0,
+      "cm": 42.5,
+      "kg": 1.15
+     }
+    },
+    "seed": 6,
+    "money": 300
+   },
+   "focus": "body",
+   "message": "",
+   "tick": 3762,
+   "aim": "",
+   "yaw": 0,
+   "x": 0,
+   "z": -18.020000000000053,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Cần câu",
+   "phase": "Idle",
+   "rev": 34,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 1
+  }
+ ],
+ "layout": {
+  "1920x1080-float": {
+   "width": 1920,
+   "height": 1080,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 1526,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1584,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1642,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1700,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1758,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1816,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 777,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 839,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 901,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 963,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 1025,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 1087,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "11.6 m\nChờ cá cắn",
+     "x": 56,
+     "y": 49,
+     "w": 275,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 1526,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1584,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1642,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1700,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1758,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1816,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 770,
+     "y": 968,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 2.83,
+   "centerPx": 0,
+   "text": "11.6 m\nChờ cá cắn\n1\n2\n3\n4\n5\n6"
+  },
+  "1366x768-float": {
+   "width": 1366,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "11.6 m\nChờ cá cắn",
+     "x": 45,
+     "y": 35,
+     "w": 275,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 5.57,
+   "centerPx": 0,
+   "text": "11.6 m\nChờ cá cắn\n1\n2\n3\n4\n5\n6"
+  },
+  "1024x768-float": {
+   "width": 1024,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 652,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 710,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 768,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 826,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 884,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 942,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 329,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 391,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 453,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 515,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 577,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 639,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "11.6 m\nChờ cá cắn",
+     "x": 34,
+     "y": 35,
+     "w": 275,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 652,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 710,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 768,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 826,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 884,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 942,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 322,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 7.46,
+   "centerPx": 0,
+   "text": "11.6 m\nChờ cá cắn\n1\n2\n3\n4\n5\n6"
+  },
+  "bite": {
+   "width": 1366,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "11.6 m\nCá cắn! Kéo ngay · 3.8 s",
+     "x": 45,
+     "y": 35,
+     "w": 275,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 5.57,
+   "centerPx": 0,
+   "text": "11.6 m\nCá cắn! Kéo ngay · 3.8 s\n1\n2\n3\n4\n5\n6"
+  },
+  "reel": {
+   "width": 1366,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "11.6 m · Độ căng 56%\nGiữ để thu dây",
+     "x": 45,
+     "y": 35,
+     "w": 275,
+     "h": 97,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 6.31,
+   "centerPx": 0,
+   "text": "11.6 m · Độ căng 56%\nGiữ để thu dây\n1\n2\n3\n4\n5\n6"
+  },
+  "result": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n42",
+   "panel": "Hồi vân",
+   "scroll": [
+    320,
+    320,
+    241,
+    241,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Giữ cá",
+     "x": 1000,
+     "y": 435,
+     "w": 134,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thả cá",
+     "x": 1142,
+     "y": 435,
+     "w": 134,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n42.5 cm · 1.15 kg\nKỷ lục · 42.5 cm · 1.15 kg\nGiữ cá\nThả cá"
+  },
+  "night": {
+   "width": 1366,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "11.6 m\nChờ cá cắn",
+     "x": 45,
+     "y": 35,
+     "w": 275,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 5.57,
+   "centerPx": 0,
+   "text": "11.6 m\nChờ cá cắn\n1\n2\n3\n4\n5\n6"
+  },
+  "rain": {
+   "width": 1366,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "11.6 m\nChờ cá cắn",
+     "x": 45,
+     "y": 35,
+     "w": 275,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 5.57,
+   "centerPx": 0,
+   "text": "11.6 m\nChờ cá cắn\n1\n2\n3\n4\n5\n6"
+  }
+ }
+}

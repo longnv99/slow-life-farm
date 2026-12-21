@@ -1,0 +1,427 @@
+{
+ "mode": "pending",
+ "errors": [],
+ "events": [
+  {
+   "label": "full",
+   "extra": {
+    "revision": 1,
+    "pending": {
+     "id": 1,
+     "species": "trout",
+     "cm": 44,
+     "kg": 1.27
+    },
+    "trout": 0,
+    "lettuce": 1980,
+    "storage": 0,
+    "journal": {
+     "trout": {
+      "count": 1,
+      "kept": 0,
+      "consumed": 0,
+      "cm": 44,
+      "kg": 1.27
+     }
+    },
+    "seed": 6,
+    "money": 100
+   },
+   "focus": "Cất đồ vào kho",
+   "panel": "Hồi vân",
+   "message": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n44 cm · 1.27 kg\nKỷ lục · 44 cm · 1.27 kg\n\nTúi đầy · Cá vẫn chờ. Thả cá vẫn giữ kỷ lục.\n\nCất đồ vào kho\nGiữ cá\nThả cá",
+   "stick": [
+    null,
+    null
+   ]
+  },
+  {
+   "label": "esc",
+   "extra": {
+    "revision": 1,
+    "pending": {
+     "id": 1,
+     "species": "trout",
+     "cm": 44,
+     "kg": 1.27
+    },
+    "trout": 0,
+    "lettuce": 1980,
+    "storage": 0,
+    "journal": {
+     "trout": {
+      "count": 1,
+      "kept": 0,
+      "consumed": 0,
+      "cm": 44,
+      "kg": 1.27
+     }
+    },
+    "seed": 6,
+    "money": 100
+   },
+   "focus": "Cất đồ vào kho",
+   "panel": "Hồi vân",
+   "message": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n44 cm · 1.27 kg\nKỷ lục · 44 cm · 1.27 kg\n\nTúi đầy · Cá vẫn chờ. Thả cá vẫn giữ kỷ lục.\n\nCất đồ vào kho\nGiữ cá\nThả cá",
+   "stick": [
+    null,
+    null
+   ]
+  },
+  {
+   "label": "open1",
+   "focus": "body",
+   "panel": "Túi & kho nhà",
+   "message": "Túi & kho nhà\n100 xu\nQuay lại\nTúi · 24/24 ô\nKho · 0/48 ô\nHạt xà lách\n×6\nXà lách\n×1980\nHạt cà rốt\n×6\nHạt cà chua\n×6\nPhân bón\n×6\nHạt xà lách\n8 phút · 2 mỗi lứa · 4 xu/món\nTrong túi 6 · Trong kho 0\n1 chồng · Tối đa 99 mỗi ô\n−\n+\nTất cả\nCất vào kho",
+   "stick": [
+    null,
+    null
+   ]
+  },
+  {
+   "label": "cancel",
+   "extra": {
+    "revision": 1,
+    "pending": {
+     "id": 1,
+     "species": "trout",
+     "cm": 44,
+     "kg": 1.27
+    },
+    "trout": 0,
+    "lettuce": 1980,
+    "storage": 0,
+    "journal": {
+     "trout": {
+      "count": 1,
+      "kept": 0,
+      "consumed": 0,
+      "cm": 44,
+      "kg": 1.27
+     }
+    },
+    "seed": 6,
+    "money": 100
+   },
+   "focus": "body",
+   "panel": "Hồi vân",
+   "message": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n44 cm · 1.27 kg\nKỷ lục · 44 cm · 1.27 kg\n\nTúi đầy · Cá vẫn chờ. Thả cá vẫn giữ kỷ lục.\n\nCất đồ vào kho\nGiữ cá\nThả cá",
+   "stick": [
+    null,
+    null
+   ]
+  },
+  {
+   "label": "receipt",
+   "extra": 108.40317199999117,
+   "focus": "body",
+   "panel": "Túi & kho nhà",
+   "message": "Túi & kho nhà\n100 xu\nQuay lại\nTúi · 23/24 ô\nKho · 1/48 ô\nXà lách\n×1980\nHạt cà rốt\n×6\nHạt cà chua\n×6\nPhân bón\n×6\n\nChọn vật phẩm để tiếp tục.\n\nĐã cất 6 hạt xà lách",
+   "stick": [
+    null,
+    null
+   ]
+  },
+  {
+   "label": "deposit",
+   "extra": {
+    "revision": 2,
+    "pending": {
+     "id": 1,
+     "species": "trout",
+     "cm": 44,
+     "kg": 1.27
+    },
+    "trout": 0,
+    "lettuce": 1980,
+    "storage": 0,
+    "journal": {
+     "trout": {
+      "count": 1,
+      "kept": 0,
+      "consumed": 0,
+      "cm": 44,
+      "kg": 1.27
+     }
+    },
+    "seed": 0,
+    "money": 100
+   },
+   "focus": "body",
+   "panel": "Túi & kho nhà",
+   "message": "Túi & kho nhà\n100 xu\nQuay lại\nTúi · 23/24 ô\nKho · 1/48 ô\nXà lách\n×1980\nHạt cà rốt\n×6\nHạt cà chua\n×6\nPhân bón\n×6\n\nChọn vật phẩm để tiếp tục.\n\nĐã cất 6 hạt xà lách",
+   "stick": [
+    null,
+    null
+   ]
+  },
+  {
+   "label": "return",
+   "extra": {
+    "revision": 2,
+    "pending": {
+     "id": 1,
+     "species": "trout",
+     "cm": 44,
+     "kg": 1.27
+    },
+    "trout": 0,
+    "lettuce": 1980,
+    "storage": 0,
+    "journal": {
+     "trout": {
+      "count": 1,
+      "kept": 0,
+      "consumed": 0,
+      "cm": 44,
+      "kg": 1.27
+     }
+    },
+    "seed": 0,
+    "money": 100
+   },
+   "focus": "body",
+   "panel": "Hồi vân",
+   "message": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n44 cm · 1.27 kg\nKỷ lục · 44 cm · 1.27 kg\nGiữ cá\nThả cá",
+   "stick": [
+    null,
+    null
+   ]
+  },
+  {
+   "label": "keep",
+   "extra": {
+    "revision": 3,
+    "pending": null,
+    "trout": 1,
+    "lettuce": 1980,
+    "storage": 0,
+    "journal": {
+     "trout": {
+      "count": 1,
+      "kept": 1,
+      "consumed": 0,
+      "cm": 44,
+      "kg": 1.27
+     }
+    },
+    "seed": 0,
+    "money": 100
+   },
+   "focus": "body",
+   "tick": 0,
+   "aim": "",
+   "yaw": 0.26690182163907694,
+   "x": 1.35,
+   "z": 8.51,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "phase": "Idle",
+   "rev": 3,
+   "money": 100,
+   "seeds": 0,
+   "warehouse": 6,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 0,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 1
+  },
+  {
+   "label": "reload",
+   "extra": {
+    "revision": 3,
+    "pending": null,
+    "trout": 1,
+    "lettuce": 1980,
+    "storage": 0,
+    "journal": {
+     "trout": {
+      "count": 1,
+      "kept": 1,
+      "consumed": 0,
+      "cm": 44,
+      "kg": 1.27
+     }
+    },
+    "seed": 0,
+    "money": 100
+   },
+   "focus": "body",
+   "tick": 0,
+   "aim": "",
+   "yaw": 0.26690182163907694,
+   "x": 1.35,
+   "z": 8.51,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "phase": "Idle",
+   "rev": 3,
+   "money": 100,
+   "seeds": 0,
+   "warehouse": 6,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 0,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 1
+  }
+ ],
+ "layout": {
+  "full": {
+   "width": 844,
+   "height": 390,
+   "focus": "Cất đồ vào kho",
+   "panel": "Hồi vân",
+   "scroll": [
+    385,
+    385,
+    367,
+    398,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Cất đồ vào kho",
+     "x": 245,
+     "y": 297,
+     "w": 355,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giữ cá",
+     "x": 245,
+     "y": 351,
+     "w": 174,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thả cá",
+     "x": 426,
+     "y": 351,
+     "w": 174,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n44 cm · 1.27 kg\nKỷ lục · 44 cm · 1.27 kg\n\nTúi đầy · Cá vẫn chờ. Thả cá vẫn giữ kỷ lục.\n\nCất đồ vào kho\nGiữ cá\nThả cá"
+  },
+  "decision": {
+   "width": 844,
+   "height": 390,
+   "focus": "body",
+   "panel": "Hồi vân",
+   "scroll": [
+    385,
+    385,
+    296,
+    296,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Giữ cá",
+     "x": 245,
+     "y": 284,
+     "w": 174,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thả cá",
+     "x": 426,
+     "y": 284,
+     "w": 174,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Quý hiếm · Lần bắt thứ 1\nHồi vân\n44 cm · 1.27 kg\nKỷ lục · 44 cm · 1.27 kg\nGiữ cá\nThả cá"
+  }
+ }
+}

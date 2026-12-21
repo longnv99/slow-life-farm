@@ -1,0 +1,1664 @@
+{
+ "mode": "garden",
+ "errors": [],
+ "events": [
+  {
+   "label": "till",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nĐã xới đất · Ô đất 02\nĐất đã tơi · Chọn túi hạt",
+   "tick": 603,
+   "aim": "plot-2",
+   "yaw": -3.138875268974028,
+   "x": 11.085833333333351,
+   "z": -3.533333333333326,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Cuốc",
+   "phase": "Idle",
+   "rev": 7,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 1,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "seed",
+   "focus": "Đặt lại góc nhìn",
+   "message": "Đang lưu túi đồ…",
+   "tick": 718,
+   "aim": "plot-2",
+   "yaw": -3.138875268974028,
+   "x": 11.085833333333351,
+   "z": -3.533333333333326,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Túi hạt",
+   "phase": "Idle",
+   "rev": 9,
+   "money": 300,
+   "seeds": 5,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.004166666666666667,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 3,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "water",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nGiữ để tưới · Ô đất 02\nĐộ ẩm 40%",
+   "tick": 839,
+   "aim": "plot-2",
+   "yaw": -3.138875268974028,
+   "x": 11.085833333333351,
+   "z": -3.533333333333326,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bình tưới",
+   "phase": "Idle",
+   "rev": 9,
+   "money": 300,
+   "seeds": 5,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.025,
+    "moisture": 39.983333333,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 6,
+    "wateredAt": 12.816667
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "pick",
+   "focus": "body",
+   "message": "Đang lưu túi đồ…",
+   "tick": 1178,
+   "aim": "plot-5",
+   "yaw": 3.0231282127729133,
+   "x": 17.09250000000007,
+   "z": -3.533333333333326,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Giỏ tre",
+   "phase": "Idle",
+   "rev": 16,
+   "money": 300,
+   "seeds": 5,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.12499999999999999,
+    "moisture": 39.883333331,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 12,
+    "wateredAt": 12.816667
+   },
+   "fruit": 3,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "receipt",
+   "extra": 244.55098999999973,
+   "focus": "body",
+   "panel": "Túi & kho nhà",
+   "message": "Túi & kho nhà\n300 xu\nTiếp tục\nTúi · 5/24 ô\nKho · 1/48 ô\nHạt xà lách\n×5\nHạt cà rốt\n×6\nHạt cà chua\n×6\nDâu tây\n×2\nPhân bón\n×6\n\nChọn vật phẩm để tiếp tục.\n\nĐã cất 1 dâu tây\n1×\n2×\n4×\nÂm bật\nĐàn vật nuôi · 3/16\nXà lách · 5 hạt · 0 rau\nCà rốt · 6 hạt · 0 rau\nCà chua · 6 hạt · 0 rau\nDâu tây · 0 hạt · 2 rau\nBắp cải · 0 hạt · 0 rau\nHướng dương · 0 hạt · 0 rau\nKhoai tây · 0 hạt · 0 rau\nBí đỏ · 0 hạt · 0 rau\nTrứng gà · 0 quả",
+   "tick": 1178,
+   "aim": "",
+   "yaw": 3.0231282127729133,
+   "x": 17.09250000000007,
+   "z": -3.533333333333326,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Giỏ tre",
+   "phase": "Idle",
+   "rev": 17,
+   "money": 300,
+   "seeds": 5,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.12499999999999999,
+    "moisture": 39.883333331,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 12,
+    "wateredAt": 12.816667
+   },
+   "fruit": 2,
+   "stored": 1,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "saved",
+   "extra": {
+    "revision": 17,
+    "pending": null,
+    "trout": 0,
+    "lettuce": 0,
+    "storage": 0,
+    "journal": {},
+    "seed": 5,
+    "money": 300
+   },
+   "focus": "body",
+   "message": "E\nCây đang lớn · Ô đất 05\n+3 dâu tây vào túi · Cây ra lứa mới",
+   "tick": 1183,
+   "aim": "plot-5",
+   "yaw": 3.0231282127729133,
+   "x": 17.09250000000007,
+   "z": -3.533333333333326,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Giỏ tre",
+   "phase": "Idle",
+   "rev": 17,
+   "money": 300,
+   "seeds": 5,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.12499999999999999,
+    "moisture": 39.883333331,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 12,
+    "wateredAt": 12.816667
+   },
+   "fruit": 2,
+   "stored": 1,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "stall",
+   "focus": "body",
+   "message": "E\nMua bán · Quầy nông sản",
+   "tick": 1937,
+   "aim": "stall",
+   "yaw": 3.131892781446707,
+   "x": -9.981666666666674,
+   "z": -4.2399999999999896,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Giỏ tre",
+   "phase": "Idle",
+   "rev": 19,
+   "money": 300,
+   "seeds": 5,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.3416666666666666,
+    "moisture": 39.66666666,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 25,
+    "wateredAt": 12.816667
+   },
+   "fruit": 2,
+   "stored": 1,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "shop",
+   "focus": "Tiếp tục",
+   "panel": "Quầy nông sản",
+   "message": "Quầy nông sản\n300 xu\nTiếp tục\nMua vật tư\nBán từ túi\nMở rộng\nHạt xà lách\n4 xu\nHạt cà rốt\n6 xu\nHạt cà chua\n10 xu\nHạt dâu tây\n12 xu\nHạt bắp cải\n8 xu\nHạt hướng dương\n6 xu\nHạt khoai tây\n10 xu\nHạt bí đỏ\n14 xu\nPhân bón\n3 xu\nHạt xà lách\n8 phút · 2 mỗi lứa · 4 xu/món\nTrong túi 5 · Trong kho 0\nĐơn giá 4 xu · Túi · 5/24 ô\n−\n+\nTất cả\nMua · 4 xu",
+   "tick": 1945,
+   "aim": "",
+   "yaw": 3.131892781446707,
+   "x": -9.981666666666674,
+   "z": -4.2399999999999896,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Giỏ tre",
+   "phase": "Idle",
+   "rev": 20,
+   "money": 300,
+   "seeds": 5,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.3416666666666666,
+    "moisture": 39.66666666,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 25,
+    "wateredAt": 12.816667
+   },
+   "fruit": 2,
+   "stored": 1,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "receipt",
+   "extra": 336.30937899999844,
+   "focus": "body",
+   "panel": "Quầy nông sản",
+   "message": "Quầy nông sản\n296 xu\nTiếp tục\nMua vật tư\nBán từ túi\nMở rộng\nHạt xà lách\n4 xu\nHạt cà rốt\n6 xu\nHạt cà chua\n10 xu\nHạt dâu tây\n12 xu\nHạt bắp cải\n8 xu\nHạt hướng dương\n6 xu\nHạt khoai tây\n10 xu\nHạt bí đỏ\n14 xu\nPhân bón\n3 xu\n\nChọn vật phẩm để tiếp tục.\n\nĐã mua 1 hạt xà lách · −4 xu",
+   "tick": 1945,
+   "aim": "",
+   "yaw": 3.131892781446707,
+   "x": -9.981666666666674,
+   "z": -4.2399999999999896,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Giỏ tre",
+   "phase": "Idle",
+   "rev": 21,
+   "money": 296,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.3416666666666666,
+    "moisture": 39.66666666,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 25,
+    "wateredAt": 12.816667
+   },
+   "fruit": 2,
+   "stored": 1,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "receipt",
+   "extra": 70.64679099999921,
+   "focus": "body",
+   "panel": "Quầy nông sản",
+   "message": "Quầy nông sản\n302 xu\nTiếp tục\nMua vật tư\nBán từ túi\nMở rộng\nDâu tây\n×1 · 6 xu\nPhân bón\n×6 · 1 xu\n\nChọn vật phẩm để tiếp tục.\n\nĐã bán 1 dâu tây · +6 xu",
+   "tick": 1945,
+   "aim": "",
+   "yaw": 3.131892781446707,
+   "x": -9.981666666666674,
+   "z": -4.2399999999999896,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Giỏ tre",
+   "phase": "Idle",
+   "rev": 22,
+   "money": 302,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.3416666666666666,
+    "moisture": 39.66666666,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 25,
+    "wateredAt": 12.816667
+   },
+   "fruit": 1,
+   "stored": 1,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "sold",
+   "extra": {
+    "revision": 22,
+    "pending": null,
+    "trout": 0,
+    "lettuce": 0,
+    "storage": 0,
+    "journal": {},
+    "seed": 6,
+    "money": 302
+   },
+   "focus": "body",
+   "panel": "Quầy nông sản",
+   "message": "Quầy nông sản\n302 xu\nTiếp tục\nMua vật tư\nBán từ túi\nMở rộng\nDâu tây\n×1 · 6 xu\nPhân bón\n×6 · 1 xu\n\nChọn vật phẩm để tiếp tục.\n\nĐã bán 1 dâu tây · +6 xu",
+   "tick": 1945,
+   "aim": "",
+   "yaw": 3.131892781446707,
+   "x": -9.981666666666674,
+   "z": -4.2399999999999896,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Giỏ tre",
+   "phase": "Idle",
+   "rev": 22,
+   "money": 302,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": true,
+    "cropId": "lettuce",
+    "growthMinutes": 0.3416666666666666,
+    "moisture": 39.66666666,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 25,
+    "wateredAt": 12.816667
+   },
+   "fruit": 1,
+   "stored": 1,
+   "food": 2,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  }
+ ],
+ "layout": {
+  "water": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Đặt lại góc nhìn",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Xà lách · Đã gieo\nẨm 40% · Đủ ẩm\n1× · ≈ 8 ",
+     "x": 45,
+     "y": 35,
+     "w": 184,
+     "h": 110,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Vườn rau",
+     "x": 632,
+     "y": 43,
+     "w": 103,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "E\nGiữ để tưới · Ô đất 02",
+     "x": 577,
+     "y": 573,
+     "w": 212,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Độ ẩm 40%",
+     "x": 627,
+     "y": 616,
+     "w": 112,
+     "h": 37,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 7.22,
+   "centerPx": 0,
+   "text": "Xà lách · Đã gieo\nẨm 40% · Đủ ẩm\n1× · ≈ 8 phút\nVườn rau\nE\nGiữ để tưới · Ô đất 02\nĐộ ẩm 40%\n1\n2\n3\n4\n5\n6"
+  },
+  "uproot": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Giữ cây",
+   "panel": "Nhổ xà lách?",
+   "scroll": [
+    385,
+    385,
+    287,
+    287,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Giữ cây",
+     "x": 515,
+     "y": 386,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Xác nhận nhổ",
+     "x": 515,
+     "y": 456,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Nhổ xà lách?\n\nCây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.\n\nGiữ cây\nXác nhận nhổ"
+  },
+  "harvest": {
+   "width": 1366,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Dâu tây · Có thể hái\nẨm 60% · Đủ ẩm\nSản lư",
+     "x": 45,
+     "y": 35,
+     "w": 208,
+     "h": 110,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Vườn rau",
+     "x": 632,
+     "y": 43,
+     "w": 103,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "E\nThu hoạch · Ô đất 05",
+     "x": 580,
+     "y": 573,
+     "w": 206,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 643,
+     "y": 616,
+     "w": 79,
+     "h": 37,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 7.32,
+   "centerPx": 0,
+   "text": "Dâu tây · Có thể hái\nẨm 60% · Đủ ẩm\nSản lượng · 3 · Lứa 1/3\nVườn rau\nE\nThu hoạch · Ô đất 05\nGiỏ tre\n1\n2\n3\n4\n5\n6"
+  },
+  "shop": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Tiếp tục",
+   "panel": "Quầy nông sản",
+   "scroll": [
+    780,
+    780,
+    465,
+    465,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Tiếp tục",
+     "x": 968,
+     "y": 174,
+     "w": 79,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mua vật tư",
+     "x": 319,
+     "y": 234,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bán từ túi",
+     "x": 460,
+     "y": 234,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng",
+     "x": 601,
+     "y": 234,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt xà lách",
+     "x": 319,
+     "y": 290,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà rốt",
+     "x": 460,
+     "y": 290,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà chua",
+     "x": 601,
+     "y": 290,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt dâu tây",
+     "x": 319,
+     "y": 392,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt bắp cải",
+     "x": 460,
+     "y": 392,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt hướng dương",
+     "x": 601,
+     "y": 392,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt khoai tây",
+     "x": 319,
+     "y": 494,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt bí đỏ",
+     "x": 460,
+     "y": 494,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Phân bón",
+     "x": 601,
+     "y": 494,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Giảm",
+     "x": 768,
+     "y": 372,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Số lượng",
+     "x": 816,
+     "y": 372,
+     "w": 95,
+     "h": 44,
+     "font": "16px",
+     "clip": false
+    },
+    {
+     "name": "Tăng",
+     "x": 916,
+     "y": 372,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tất cả",
+     "x": 964,
+     "y": 372,
+     "w": 65,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mua · 4 xu",
+     "x": 768,
+     "y": 429,
+     "w": 261,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Quầy nông sản\n300 xu\nTiếp tục\nMua vật tư\nBán từ túi\nMở rộng\nHạt xà lách\n4 xu\nHạt cà rốt\n6 xu\nHạt cà chua\n10 xu\nHạt dâu tây\n12 xu\nHạt bắp cải\n8 xu\nHạt hướng dương\n6 xu\nHạt khoai tây\n10 xu\nHạt bí đỏ\n14 xu\nPhân bón\n3 xu\nHạt xà lách\n8 phút · 2 mỗi lứa · 4 xu/món\nTrong túi 5 · Trong kho 0\nĐơn giá 4 xu · Túi · 5/24 ô\n−\n+\nTất cả\nMua · 4 xu"
+  },
+  "price": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Số lượng",
+   "panel": "Quầy nông sản",
+   "scroll": [
+    780,
+    780,
+    465,
+    465,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Tiếp tục",
+     "x": 968,
+     "y": 174,
+     "w": 79,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mua vật tư",
+     "x": 319,
+     "y": 234,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bán từ túi",
+     "x": 460,
+     "y": 234,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng",
+     "x": 601,
+     "y": 234,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt xà lách",
+     "x": 319,
+     "y": 290,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà rốt",
+     "x": 460,
+     "y": 290,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà chua",
+     "x": 601,
+     "y": 290,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt dâu tây",
+     "x": 319,
+     "y": 392,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt bắp cải",
+     "x": 460,
+     "y": 392,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt hướng dương",
+     "x": 601,
+     "y": 392,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt khoai tây",
+     "x": 319,
+     "y": 494,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt bí đỏ",
+     "x": 460,
+     "y": 494,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Phân bón",
+     "x": 601,
+     "y": 494,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Giảm",
+     "x": 768,
+     "y": 372,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Số lượng",
+     "x": 816,
+     "y": 372,
+     "w": 95,
+     "h": 44,
+     "font": "16px",
+     "clip": false
+    },
+    {
+     "name": "Tăng",
+     "x": 916,
+     "y": 372,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tất cả",
+     "x": 964,
+     "y": 372,
+     "w": 65,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mua",
+     "x": 768,
+     "y": 429,
+     "w": 261,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Quầy nông sản\n300 xu\nTiếp tục\nMua vật tư\nBán từ túi\nMở rộng\nHạt xà lách\n4 xu\nHạt cà rốt\n6 xu\nHạt cà chua\n10 xu\nHạt dâu tây\n12 xu\nHạt bắp cải\n8 xu\nHạt hướng dương\n6 xu\nHạt khoai tây\n10 xu\nHạt bí đỏ\n14 xu\nPhân bón\n3 xu\nHạt xà lách\n8 phút · 2 mỗi lứa · 4 xu/món\nTrong túi 5 · Trong kho 0\nĐơn giá 4 xu · Túi · 5/24 ô\n−\n+\nTất cả\nMua\nChưa đủ tiền"
+  },
+  "expand": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Mở rộng",
+   "panel": "Quầy nông sản",
+   "scroll": [
+    780,
+    780,
+    479,
+    479,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Tiếp tục",
+     "x": 968,
+     "y": 167,
+     "w": 79,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mua vật tư",
+     "x": 319,
+     "y": 227,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bán từ túi",
+     "x": 460,
+     "y": 227,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng",
+     "x": 601,
+     "y": 227,
+     "w": 133,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "+12 ô vườn\n100 xu",
+     "x": 319,
+     "y": 283,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Nhà kính\nĐã mở nhà kính",
+     "x": 460,
+     "y": 283,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Chuồng dê\n150 xu",
+     "x": 601,
+     "y": 283,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Chuồng cừu\n180 xu",
+     "x": 319,
+     "y": 385,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Chuồng bò\n250 xu",
+     "x": 460,
+     "y": 385,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Gà · 3/5\n24 xu",
+     "x": 601,
+     "y": 385,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Vịt · 0/3\n32 xu",
+     "x": 319,
+     "y": 487,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Dê · 0/3\nMở chuồng trước",
+     "x": 460,
+     "y": 487,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cừu · 0/2\nMở chuồng trước",
+     "x": 601,
+     "y": 487,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bò · 0/3\nMở chuồng trước",
+     "x": 319,
+     "y": 589,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Quầy nông sản\n302 xu\nTiếp tục\nMua vật tư\nBán từ túi\nMở rộng\n+12 ô vườn\n100 xu\nNhà kính\nĐã mở nhà kính\nChuồng dê\n150 xu\nChuồng cừu\n180 xu\nChuồng bò\n250 xu\nGà · 3/5\n24 xu\nVịt · 0/3\n32 xu\nDê · 0/3\nMở chuồng trước\nCừu · 0/2\nMở chuồng trước\nBò · 0/3\nMở chuồng trước\n\nChọn đất, nhà kính, chuồng hoặc vật nuôi. Đàn hiện có 3/16 con. Thức ăn và nước luôn miễn phí."
+  }
+ }
+}

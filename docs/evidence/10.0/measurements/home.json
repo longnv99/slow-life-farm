@@ -1,0 +1,1413 @@
+{
+ "mode": "home",
+ "errors": [],
+ "events": [
+  {
+   "label": "open",
+   "focus": "Đặt lại góc nhìn",
+   "message": "",
+   "tick": 150,
+   "aim": "",
+   "yaw": -3.11369291810734,
+   "x": 2.1200000000000006,
+   "z": 0,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 2,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "off",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nBật · Công tắc hiên\nĐèn hiên · Tắt",
+   "tick": 332,
+   "aim": "switch",
+   "yaw": 0.6913369287694641,
+   "x": 2.1200000000000006,
+   "z": 3.5333333333333283,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 3,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "off",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "on",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nTự động · Công tắc hiên\nĐèn hiên · Bật",
+   "tick": 397,
+   "aim": "switch",
+   "yaw": 0.6913369287694641,
+   "x": 2.1200000000000006,
+   "z": 3.5333333333333283,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 4,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "on",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "sit",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nĐứng lên",
+   "tick": 611,
+   "aim": "",
+   "yaw": -0.005672088915368368,
+   "x": -1.1483333333333332,
+   "z": 4.019166666666662,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 6,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "on",
+   "rest": "window-seat",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "stand",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nNgồi · Ghế cửa sổ",
+   "tick": 676,
+   "aim": "window-seat",
+   "yaw": -0.005672088915368368,
+   "x": -1.1483333333333332,
+   "z": 4.019166666666662,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 7,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "on",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "lift",
+   "focus": "Đặt lại góc nhìn",
+   "message": "E\nĐặt khay hoa",
+   "tick": 751,
+   "aim": "snap-0-0",
+   "yaw": 1.209544673534248,
+   "x": -1.1483333333333332,
+   "z": 4.019166666666662,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 7,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "on",
+   "door": 1,
+   "preview": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0,
+    "yaw": 0
+   },
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "place",
+   "focus": "body",
+   "message": "E\nNâng · Khay hoa\nĐã đặt khay hoa",
+   "tick": 846,
+   "aim": "flowers",
+   "yaw": 0.8790396198697232,
+   "x": -1.1483333333333332,
+   "z": 4.019166666666662,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 8,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "on",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -1.92,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0,
+    "yaw": 1.5707963267948966
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "lie",
+   "focus": "body",
+   "message": "E\nThức dậy",
+   "tick": 1186,
+   "aim": "",
+   "yaw": -1.7006487328144475,
+   "x": 1.3691666666666669,
+   "z": 8.435833333333317,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 11,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "on",
+   "rest": "bed",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -1.92,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0,
+    "yaw": 1.5707963267948966
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "rise",
+   "focus": "body",
+   "message": "E\nNằm nghỉ · Giường gỗ",
+   "tick": 1251,
+   "aim": "bed",
+   "yaw": -1.7006487328144475,
+   "x": 1.3691666666666669,
+   "z": 8.435833333333317,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 12,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "on",
+   "door": 1,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -1.92,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0,
+    "yaw": 1.5707963267948966
+   },
+   "pending": null,
+   "trout": 0
+  }
+ ],
+ "layout": {
+  "door": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Đặt lại góc nhìn",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hiên nhà",
+     "x": 633,
+     "y": 43,
+     "w": 99,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "E\nMở · Cửa nhà",
+     "x": 604,
+     "y": 457,
+     "w": 158,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 6.14,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nHiên nhà\nE\nMở · Cửa nhà\n1\n2\n3\n4\n5\n6"
+  },
+  "chair": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Đặt lại góc nhìn",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Nhà gỗ",
+     "x": 640,
+     "y": 43,
+     "w": 87,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "E\nĐứng lên",
+     "x": 620,
+     "y": 457,
+     "w": 126,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 5.97,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nNhà gỗ\nE\nĐứng lên\n1\n2\n3\n4\n5\n6"
+  },
+  "flowers": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Xoay 90°",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Xoay 90°",
+     "x": 635,
+     "y": 123,
+     "w": 95,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Nhà gỗ",
+     "x": 640,
+     "y": 43,
+     "w": 87,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "E\nĐặt khay hoa",
+     "x": 607,
+     "y": 457,
+     "w": 152,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Xoay 90°",
+     "x": 635,
+     "y": 123,
+     "w": 95,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 6.5,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nNhà gỗ\nE\nĐặt khay hoa\n1\n2\n3\n4\n5\n6\nXoay 90°"
+  },
+  "rest": {
+   "width": 1366,
+   "height": 768,
+   "focus": "body",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Nhà gỗ",
+     "x": 640,
+     "y": 43,
+     "w": 87,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "E\nThức dậy",
+     "x": 619,
+     "y": 457,
+     "w": 127,
+     "h": 38,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 5.97,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nNhà gỗ\nE\nThức dậy\n1\n2\n3\n4\n5\n6"
+  }
+ }
+}

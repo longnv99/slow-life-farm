@@ -1,0 +1,88 @@
+[
+ {
+  "gpu": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+  "errors": []
+ },
+ {
+  "label": "settings-invalid",
+  "focus": "Thời tiết & giờ\nĐà Lạt ›",
+  "text": "Tạm dừng\nThời tiết & giờ\nĐà Lạt ›\nTúi · 4/24 ô · 100 xu\nPhân bón · 6\nTrứng gà\n0 quả\nXà lách\n6 hạt · 0 rau\nCà rốt\n6 hạt · 0 rau\nCà chua\n6 hạt · 0 rau\nDâu tây\n0 hạt · 0 rau\nBắp cải\n0 hạt · 0 rau\nHướng dương\n0 hạt · 0 rau\nKhoai tây\n0 hạt · 0 rau\nBí đỏ\n0 hạt · 0 rau\n\nĐể trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.\n\nTúi & kho nhà\nLưu & khôi phục\n\nThời gian canh tác · 0 phút 0 giây\n\n1×\n2×\n4×\nÂm bật\nÂm lượng\nHỗ trợ câu tắt\nThức giấc bật\nGiảm rung tắt\n\nHỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.\n\nW A S D di chuyển · Shift chạy · Space nhảy\nKéo chuột để nhìn · E hoặc nhấp để xem\nChuột phải hoặc X để hủy · 3 đổi hạt hoặc phân\n6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Tab mở nhật ký · I mở túi\n\nĐộ nhạy camera chuột\n1.0×\nĐộ nhạy vuốt\n1.0×\nChạy · Giữ\nTưới và thu · Giữ\nCần đi · Bên trái\nHành trình · Chuẩn\n\nChế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.\n\nGợi ý dụng cụ · Tắt\nĐổi phím\nKhôi phục điều khiển mặc định\nGóc nhìn dọc\n70°\nMở rộng góc khi chạy · tắt\n\nKhi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.\n\nCài đặt mặc định chỉ áp dụng cho phiên này.\n\nTiếp tục",
+  "disabled": [],
+  "state": {
+   "current": null,
+   "previous": null,
+   "beforeReplace": null
+  }
+ },
+ {
+  "label": "locked",
+  "focus": "body",
+  "text": "Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại để chơi.\nTải lại",
+  "disabled": [],
+  "state": {
+   "current": null,
+   "previous": null,
+   "beforeReplace": null
+  }
+ },
+ {
+  "label": "abort",
+  "focus": "body",
+  "text": "Lưu & khôi phục\n\nĐã dừng ghi. Hãy xuất dữ liệu trước khi khôi phục hoặc tải lại.\n\nTải lại\nXuất bản lưu\nQuay lại\nKhông thể lưu.",
+  "disabled": [],
+  "state": {
+   "current": [
+    1,
+    100,
+    6
+   ],
+   "previous": null,
+   "beforeReplace": null
+  }
+ },
+ {
+  "label": "damaged",
+  "focus": "body",
+  "text": "Đã dừng làm vườn, nấu ăn và câu cá vì lỗi lưu hoặc xung đột. Kiểm tra thẻ khác trước khi tải lại.\nLưu & khôi phục",
+  "disabled": [],
+  "state": {
+   "current": [
+    77,
+    null,
+    null
+   ],
+   "previous": null,
+   "beforeReplace": null
+  }
+ },
+ {
+  "label": "salvage",
+  "focus": "Tải lại",
+  "text": "Lưu & khôi phục\n\nĐã dừng ghi. Hãy xuất dữ liệu trước khi khôi phục hoặc tải lại.\n\nTải lại\nXuất dữ liệu lỗi\nNhập bản lưu\nBản lưu liền trước\nBản trước khi thay thế\nTạo nông trại mới\nQuay lại",
+  "disabled": [],
+  "state": {
+   "current": [
+    77,
+    null,
+    null
+   ],
+   "previous": null,
+   "beforeReplace": null
+  }
+ },
+ {
+  "label": "salvage-preview",
+  "focus": "body",
+  "text": "Lưu & khôi phục\n\nĐã dừng ghi. Hãy xuất dữ liệu trước khi khôi phục hoặc tải lại.\n\nTải lại\nXuất dữ liệu lỗi\nNhập bản lưu\nBản lưu liền trước\nBản trước khi thay thế\nTạo nông trại mới\nQuay lại\nChưa có bản sao này.",
+  "disabled": [],
+  "state": {
+   "current": [
+    77,
+    null,
+    null
+   ],
+   "previous": null,
+   "beforeReplace": null
+  }
+ }
+]

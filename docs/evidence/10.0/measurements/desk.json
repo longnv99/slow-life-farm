@@ -1,0 +1,3713 @@
+{
+ "mode": "desk",
+ "errors": [],
+ "events": [
+  {
+   "label": "skip",
+   "focus": "body",
+   "message": "",
+   "tick": 0,
+   "aim": "",
+   "yaw": 0.26690182163907694,
+   "x": 1.35,
+   "z": 8.51,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 1,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "resources",
+   "focus": "Tiếp tục",
+   "panel": "Túi & kho nhà",
+   "message": "Túi & kho nhà\n300 xu\nTiếp tục\nTúi · 4/24 ô\nKho · 0/48 ô\nHạt xà lách\n×6\nHạt cà rốt\n×6\nHạt cà chua\n×6\nPhân bón\n×6\nHạt xà lách\n8 phút · 2 mỗi lứa · 4 xu/món\nTrong túi 6 · Trong kho 0\n1 chồng · Tối đa 99 mỗi ô\n−\n+\nTất cả\nCất vào kho\nTrang bị · Ô 3\n1×\n2×\n4×\nÂm bật\nĐàn vật nuôi · 3/16\nXà lách · 6 hạt · 0 rau\nCà rốt · 6 hạt · 0 rau\nCà chua · 6 hạt · 0 rau\nDâu tây · 0 hạt · 0 rau\nBắp cải · 0 hạt · 0 rau\nHướng dương · 0 hạt ·",
+   "tick": 0,
+   "aim": "",
+   "yaw": 0.26690182163907694,
+   "x": 1.35,
+   "z": 8.51,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 1,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "hover",
+   "focus": "body",
+   "message": "",
+   "tick": 5,
+   "aim": "",
+   "yaw": 0.26690182163907694,
+   "x": 1.35,
+   "z": 8.51,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 1,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "edge",
+   "focus": "body",
+   "message": "",
+   "tick": 17,
+   "aim": "",
+   "yaw": -1.398098178360923,
+   "x": 1.4588731884046475,
+   "z": 8.464963535846183,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": true,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 1,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  },
+  {
+   "label": "release",
+   "focus": "body",
+   "message": "",
+   "tick": 41,
+   "aim": "",
+   "yaw": -1.398098178360923,
+   "x": 1.4588731884046475,
+   "z": 8.463537839830508,
+   "hold": false,
+   "stick": [
+    0,
+    0
+   ],
+   "walking": false,
+   "slot": "Bàn tay",
+   "phase": "Idle",
+   "rev": 1,
+   "money": 300,
+   "seeds": 6,
+   "warehouse": 0,
+   "plot": {
+    "id": "plot-2",
+    "tilled": false,
+    "cropId": null,
+    "growthMinutes": 0,
+    "moisture": 0,
+    "fertilized": false,
+    "harvestCount": 0,
+    "revision": 0,
+    "wateredAt": -1
+   },
+   "fruit": 0,
+   "stored": 0,
+   "food": 3,
+   "bond": [
+    0,
+    0,
+    0
+   ],
+   "egg": 0,
+   "salad": 0,
+   "light": "auto",
+   "door": 0,
+   "flowers": {
+    "kind": "fixture",
+    "id": "flowers",
+    "label": "Khay hoa",
+    "x": -2.84,
+    "z": 3.38,
+    "w": 0.78,
+    "d": 0.38,
+    "h": 0.56,
+    "base": 0
+   },
+   "pending": null,
+   "trout": 0
+  }
+ ],
+ "layout": {
+  "1920x1080-hud": {
+   "width": 1920,
+   "height": 1080,
+   "focus": "Đặt lại góc nhìn",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 1526,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1584,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1642,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1700,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1758,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1816,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 777,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 839,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 901,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 963,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 1025,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 1087,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 56,
+     "y": 50,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hiên nhà",
+     "x": 910,
+     "y": 68,
+     "w": 99,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 1526,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1584,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1642,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1700,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1758,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1816,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 770,
+     "y": 968,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 2.86,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nHiên nhà\n1\n2\n3\n4\n5\n6"
+  },
+  "1920x1080-seed": {
+   "width": 1920,
+   "height": 1080,
+   "focus": "Đặt lại góc nhìn",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 1526,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1584,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1642,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1700,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1758,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1816,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Xà lách · 6",
+     "x": 585,
+     "y": 864,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cà rốt · 6",
+     "x": 736,
+     "y": 864,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cà chua · 6",
+     "x": 887,
+     "y": 864,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Dâu tây · 0",
+     "x": 1037,
+     "y": 864,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bắp cải · 0",
+     "x": 585,
+     "y": 912,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hướng dương · 0",
+     "x": 736,
+     "y": 912,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Khoai tây · 0",
+     "x": 887,
+     "y": 912,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bí đỏ · 0",
+     "x": 1037,
+     "y": 912,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Phân · 6",
+     "x": 1188,
+     "y": 864,
+     "w": 147,
+     "h": 92,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 777,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 839,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 901,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 963,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 1025,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 1087,
+     "y": 975,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 56,
+     "y": 50,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hiên nhà",
+     "x": 910,
+     "y": 68,
+     "w": 99,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 1526,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1584,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1642,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1700,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1758,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1816,
+     "y": 50,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hạt giống và phân bón",
+     "x": 580,
+     "y": 859,
+     "w": 760,
+     "h": 102,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 770,
+     "y": 968,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 6.53,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nHiên nhà\nXà lách · 6\nCà rốt · 6\nCà chua · 6\nDâu tây · 0\nBắp cải · 0\nHướng dương · 0\nKhoai tây · 0\nBí đỏ · 0\nPhân · 6\n1\n2\n3\n4\n5\n6"
+  },
+  "1920x1080-bag": {
+   "width": 1920,
+   "height": 1080,
+   "focus": "Tiếp tục",
+   "panel": "Túi & kho nhà",
+   "scroll": [
+    780,
+    780,
+    627,
+    627,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Tiếp tục",
+     "x": 1245,
+     "y": 249,
+     "w": 79,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi · 4/24 ô",
+     "x": 596,
+     "y": 309,
+     "w": 204,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Kho · 0/48 ô",
+     "x": 808,
+     "y": 309,
+     "w": 204,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt xà lách",
+     "x": 596,
+     "y": 365,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà rốt",
+     "x": 737,
+     "y": 365,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà chua",
+     "x": 878,
+     "y": 365,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Phân bón",
+     "x": 596,
+     "y": 467,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Giảm",
+     "x": 1045,
+     "y": 447,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Số lượng",
+     "x": 1093,
+     "y": 447,
+     "w": 95,
+     "h": 44,
+     "font": "16px",
+     "clip": false
+    },
+    {
+     "name": "Tăng",
+     "x": 1193,
+     "y": 447,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tất cả",
+     "x": 1241,
+     "y": 447,
+     "w": 65,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cất vào kho",
+     "x": 1045,
+     "y": 504,
+     "w": 261,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Trang bị · Ô 3",
+     "x": 1045,
+     "y": 555,
+     "w": 261,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 596,
+     "y": 642,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 779,
+     "y": 642,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 963,
+     "y": 642,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 1146,
+     "y": 642,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đàn vật nuôi · 3/16",
+     "x": 596,
+     "y": 694,
+     "w": 728,
+     "h": 26,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Túi & kho nhà\n300 xu\nTiếp tục\nTúi · 4/24 ô\nKho · 0/48 ô\nHạt xà lách\n×6\nHạt cà rốt\n×6\nHạt cà chua\n×6\nPhân bón\n×6\nHạt xà lách\n8 phút · 2 mỗi lứa · 4 xu/món\nTrong túi 6 · Trong kho 0\n1 chồng · Tối đa 99 mỗi ô\n−\n+\nTất cả\nCất vào kho\nTrang bị · Ô 3\n1×\n2×\n4×\nÂm bật\nĐàn vật nuôi · 3/16\nXà lách · 6 hạt · 0 rau\nCà rốt · 6 hạt · 0 rau\nCà chua · 6 hạt · 0 rau\nDâu tây · 0 hạt · 0 rau\nBắp cải · 0 hạt · 0 rau\nHướng dương · 0 hạt · 0 rau\nKhoai tây · 0 hạt · 0 rau\nBí đỏ · 0 hạt · 0 rau\nTrứng gà · 0 quả"
+  },
+  "1920x1080-pause": {
+   "width": 1920,
+   "height": 1080,
+   "focus": "Thời tiết & giờ\nĐà Lạt ›",
+   "panel": "Tạm dừng",
+   "scroll": [
+    385,
+    385,
+    1015,
+    1699,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Thời tiết & giờ\nĐà Lạt ›",
+     "x": 792,
+     "y": 114,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi & kho nhà",
+     "x": 792,
+     "y": 534,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Lưu & khôi phục",
+     "x": 963,
+     "y": 534,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 792,
+     "y": 629,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 877,
+     "y": 629,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 963,
+     "y": 629,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 1048,
+     "y": 629,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm lượng",
+     "x": 792,
+     "y": 686,
+     "w": 337,
+     "h": 47,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hỗ trợ câu tắt",
+     "x": 792,
+     "y": 742,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thức giấc bật",
+     "x": 906,
+     "y": 742,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giảm rung bật",
+     "x": 1020,
+     "y": 742,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 792,
+     "y": 999,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 792,
+     "y": 1064,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Chạy · Giữ",
+     "x": 792,
+     "y": 1108,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Tưới và thu · Giữ",
+     "x": 963,
+     "y": 1108,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cần đi · Bên trái",
+     "x": 792,
+     "y": 1160,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hành trình · Chuẩn",
+     "x": 963,
+     "y": 1160,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Gợi ý dụng cụ · Tắt",
+     "x": 792,
+     "y": 1293,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Đổi phím",
+     "x": 792,
+     "y": 1347,
+     "w": 337,
+     "h": 45,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Khôi phục điều khiển mặc định",
+     "x": 792,
+     "y": 1400,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 792,
+     "y": 1485,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng góc khi chạy · tạm ngưng",
+     "x": 792,
+     "y": 1537,
+     "w": 337,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tiếp tục",
+     "x": 792,
+     "y": 1660,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Tạm dừng\nThời tiết & giờ\nĐà Lạt ›\nTúi · 4/24 ô · 300 xu\nPhân bón · 6\nTrứng gà\n0 quả\nXà lách\n6 hạt · 0 rau\nCà rốt\n6 hạt · 0 rau\nCà chua\n6 hạt · 0 rau\nDâu tây\n0 hạt · 0 rau\nBắp cải\n0 hạt · 0 rau\nHướng dương\n0 hạt · 0 rau\nKhoai tây\n0 hạt · 0 rau\nBí đỏ\n0 hạt · 0 rau\n\nĐể trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.\n\nTúi & kho nhà\nLưu & khôi phục\n\nThời gian canh tác · 0 phút 2 giây\n\n1×\n2×\n4×\nÂm bật\nÂm lượng\nHỗ trợ câu tắt\nThức giấc bật\nGiảm rung bật\n\nHỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.\n\nW A S D di chuyển · Shift chạy · Space nhảy\nKéo chuột để nhìn · E hoặc nhấp để xem\nChuột phải hoặc X để hủy · 3 đổi hạt hoặc phân\n6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Tab mở nhật ký · I mở túi\n\nĐộ nhạy camera chuột\n1.0×\nĐộ nhạy vuốt\n1.0×\nChạy · Giữ\nTưới và thu · Giữ\nCần đi · Bên trái\nHành trình · Chuẩn\n\nChế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.\n\nGợi ý dụng cụ · Tắt\nĐổi phím\nKhôi phục điều khiển mặc định\nGóc nhìn dọc\n70°\nMở rộng góc khi chạy · tạm ngưng\n\nKhi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.\n\nTiếp tục"
+  },
+  "1920x1080-end": {
+   "width": 1920,
+   "height": 1080,
+   "focus": "Thời tiết & giờ\nĐà Lạt ›",
+   "panel": "Tạm dừng",
+   "scroll": [
+    385,
+    385,
+    1015,
+    1699,
+    684
+   ],
+   "buttons": [
+    {
+     "name": "Thời tiết & giờ\nĐà Lạt ›",
+     "x": 792,
+     "y": -570,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi & kho nhà",
+     "x": 792,
+     "y": -150,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Lưu & khôi phục",
+     "x": 963,
+     "y": -150,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 792,
+     "y": -55,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 877,
+     "y": -55,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 963,
+     "y": -55,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 1048,
+     "y": -55,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm lượng",
+     "x": 792,
+     "y": 2,
+     "w": 337,
+     "h": 47,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hỗ trợ câu tắt",
+     "x": 792,
+     "y": 58,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thức giấc bật",
+     "x": 906,
+     "y": 58,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giảm rung bật",
+     "x": 1020,
+     "y": 58,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 792,
+     "y": 315,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 792,
+     "y": 380,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Chạy · Giữ",
+     "x": 792,
+     "y": 424,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Tưới và thu · Giữ",
+     "x": 963,
+     "y": 424,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cần đi · Bên trái",
+     "x": 792,
+     "y": 476,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hành trình · Chuẩn",
+     "x": 963,
+     "y": 476,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Gợi ý dụng cụ · Tắt",
+     "x": 792,
+     "y": 609,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Đổi phím",
+     "x": 792,
+     "y": 663,
+     "w": 337,
+     "h": 45,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Khôi phục điều khiển mặc định",
+     "x": 792,
+     "y": 716,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 792,
+     "y": 801,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng góc khi chạy · tạm ngưng",
+     "x": 792,
+     "y": 853,
+     "w": 337,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tiếp tục",
+     "x": 792,
+     "y": 976,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Tạm dừng\nThời tiết & giờ\nĐà Lạt ›\nTúi · 4/24 ô · 300 xu\nPhân bón · 6\nTrứng gà\n0 quả\nXà lách\n6 hạt · 0 rau\nCà rốt\n6 hạt · 0 rau\nCà chua\n6 hạt · 0 rau\nDâu tây\n0 hạt · 0 rau\nBắp cải\n0 hạt · 0 rau\nHướng dương\n0 hạt · 0 rau\nKhoai tây\n0 hạt · 0 rau\nBí đỏ\n0 hạt · 0 rau\n\nĐể trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.\n\nTúi & kho nhà\nLưu & khôi phục\n\nThời gian canh tác · 0 phút 2 giây\n\n1×\n2×\n4×\nÂm bật\nÂm lượng\nHỗ trợ câu tắt\nThức giấc bật\nGiảm rung bật\n\nHỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.\n\nW A S D di chuyển · Shift chạy · Space nhảy\nKéo chuột để nhìn · E hoặc nhấp để xem\nChuột phải hoặc X để hủy · 3 đổi hạt hoặc phân\n6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Tab mở nhật ký · I mở túi\n\nĐộ nhạy camera chuột\n1.0×\nĐộ nhạy vuốt\n1.0×\nChạy · Giữ\nTưới và thu · Giữ\nCần đi · Bên trái\nHành trình · Chuẩn\n\nChế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.\n\nGợi ý dụng cụ · Tắt\nĐổi phím\nKhôi phục điều khiển mặc định\nGóc nhìn dọc\n70°\nMở rộng góc khi chạy · tạm ngưng\n\nKhi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.\n\nTiếp tục"
+  },
+  "1366x768-hud": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Tạm dừng",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hiên nhà",
+     "x": 633,
+     "y": 43,
+     "w": 99,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 641,
+     "y": 458,
+     "w": 85,
+     "h": 37,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 5.86,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nHiên nhà\nBàn tay\n1\n2\n3\n4\n5\n6"
+  },
+  "1366x768-seed": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Tạm dừng",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Xà lách · 6",
+     "x": 308,
+     "y": 564,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cà rốt · 6",
+     "x": 459,
+     "y": 564,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cà chua · 6",
+     "x": 610,
+     "y": 564,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Dâu tây · 0",
+     "x": 760,
+     "y": 564,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bắp cải · 0",
+     "x": 308,
+     "y": 612,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hướng dương · 0",
+     "x": 459,
+     "y": 612,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Khoai tây · 0",
+     "x": 610,
+     "y": 612,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bí đỏ · 0",
+     "x": 760,
+     "y": 612,
+     "w": 147,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Phân · 6",
+     "x": 911,
+     "y": 564,
+     "w": 147,
+     "h": 92,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 500,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 562,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 624,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 686,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 748,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 810,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 45,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hiên nhà",
+     "x": 633,
+     "y": 43,
+     "w": 99,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 983,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 1041,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 1099,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 1157,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 1215,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 1273,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hạt giống và phân bón",
+     "x": 303,
+     "y": 559,
+     "w": 760,
+     "h": 102,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 493,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 12.79,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nHiên nhà\nXà lách · 6\nCà rốt · 6\nCà chua · 6\nDâu tây · 0\nBắp cải · 0\nHướng dương · 0\nKhoai tây · 0\nBí đỏ · 0\nPhân · 6\n1\n2\n3\n4\n5\n6"
+  },
+  "1366x768-bag": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Tiếp tục",
+   "panel": "Túi & kho nhà",
+   "scroll": [
+    780,
+    780,
+    627,
+    627,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Tiếp tục",
+     "x": 968,
+     "y": 93,
+     "w": 79,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi · 4/24 ô",
+     "x": 319,
+     "y": 153,
+     "w": 204,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Kho · 0/48 ô",
+     "x": 531,
+     "y": 153,
+     "w": 204,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt xà lách",
+     "x": 319,
+     "y": 209,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà rốt",
+     "x": 460,
+     "y": 209,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà chua",
+     "x": 601,
+     "y": 209,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Phân bón",
+     "x": 319,
+     "y": 311,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Giảm",
+     "x": 768,
+     "y": 291,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Số lượng",
+     "x": 816,
+     "y": 291,
+     "w": 95,
+     "h": 44,
+     "font": "16px",
+     "clip": false
+    },
+    {
+     "name": "Tăng",
+     "x": 916,
+     "y": 291,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tất cả",
+     "x": 964,
+     "y": 291,
+     "w": 65,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cất vào kho",
+     "x": 768,
+     "y": 348,
+     "w": 261,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Trang bị · Ô 3",
+     "x": 768,
+     "y": 399,
+     "w": 261,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 319,
+     "y": 486,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 502,
+     "y": 486,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 686,
+     "y": 486,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 869,
+     "y": 486,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đàn vật nuôi · 3/16",
+     "x": 319,
+     "y": 538,
+     "w": 728,
+     "h": 26,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Túi & kho nhà\n300 xu\nTiếp tục\nTúi · 4/24 ô\nKho · 0/48 ô\nHạt xà lách\n×6\nHạt cà rốt\n×6\nHạt cà chua\n×6\nPhân bón\n×6\nHạt xà lách\n8 phút · 2 mỗi lứa · 4 xu/món\nTrong túi 6 · Trong kho 0\n1 chồng · Tối đa 99 mỗi ô\n−\n+\nTất cả\nCất vào kho\nTrang bị · Ô 3\n1×\n2×\n4×\nÂm bật\nĐàn vật nuôi · 3/16\nXà lách · 6 hạt · 0 rau\nCà rốt · 6 hạt · 0 rau\nCà chua · 6 hạt · 0 rau\nDâu tây · 0 hạt · 0 rau\nBắp cải · 0 hạt · 0 rau\nHướng dương · 0 hạt · 0 rau\nKhoai tây · 0 hạt · 0 rau\nBí đỏ · 0 hạt · 0 rau\nTrứng gà · 0 quả"
+  },
+  "1366x768-pause": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Thời tiết & giờ\nĐà Lạt ›",
+   "panel": "Tạm dừng",
+   "scroll": [
+    385,
+    385,
+    722,
+    1699,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Thời tiết & giờ\nĐà Lạt ›",
+     "x": 515,
+     "y": 104,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi & kho nhà",
+     "x": 515,
+     "y": 524,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Lưu & khôi phục",
+     "x": 686,
+     "y": 524,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 515,
+     "y": 619,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 600,
+     "y": 619,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 686,
+     "y": 619,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 771,
+     "y": 619,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm lượng",
+     "x": 515,
+     "y": 676,
+     "w": 337,
+     "h": 47,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hỗ trợ câu tắt",
+     "x": 515,
+     "y": 732,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thức giấc bật",
+     "x": 629,
+     "y": 732,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giảm rung bật",
+     "x": 743,
+     "y": 732,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 515,
+     "y": 989,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 515,
+     "y": 1054,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Chạy · Giữ",
+     "x": 515,
+     "y": 1098,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Tưới và thu · Giữ",
+     "x": 686,
+     "y": 1098,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cần đi · Bên trái",
+     "x": 515,
+     "y": 1150,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hành trình · Chuẩn",
+     "x": 686,
+     "y": 1150,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Gợi ý dụng cụ · Tắt",
+     "x": 515,
+     "y": 1283,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Đổi phím",
+     "x": 515,
+     "y": 1337,
+     "w": 337,
+     "h": 45,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Khôi phục điều khiển mặc định",
+     "x": 515,
+     "y": 1390,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 515,
+     "y": 1475,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng góc khi chạy · tạm ngưng",
+     "x": 515,
+     "y": 1527,
+     "w": 337,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tiếp tục",
+     "x": 515,
+     "y": 1650,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Tạm dừng\nThời tiết & giờ\nĐà Lạt ›\nTúi · 4/24 ô · 300 xu\nPhân bón · 6\nTrứng gà\n0 quả\nXà lách\n6 hạt · 0 rau\nCà rốt\n6 hạt · 0 rau\nCà chua\n6 hạt · 0 rau\nDâu tây\n0 hạt · 0 rau\nBắp cải\n0 hạt · 0 rau\nHướng dương\n0 hạt · 0 rau\nKhoai tây\n0 hạt · 0 rau\nBí đỏ\n0 hạt · 0 rau\n\nĐể trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.\n\nTúi & kho nhà\nLưu & khôi phục\n\nThời gian canh tác · 0 phút 4 giây\n\n1×\n2×\n4×\nÂm bật\nÂm lượng\nHỗ trợ câu tắt\nThức giấc bật\nGiảm rung bật\n\nHỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.\n\nW A S D di chuyển · Shift chạy · Space nhảy\nKéo chuột để nhìn · E hoặc nhấp để xem\nChuột phải hoặc X để hủy · 3 đổi hạt hoặc phân\n6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Tab mở nhật ký · I mở túi\n\nĐộ nhạy camera chuột\n1.0×\nĐộ nhạy vuốt\n1.0×\nChạy · Giữ\nTưới và thu · Giữ\nCần đi · Bên trái\nHành trình · Chuẩn\n\nChế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.\n\nGợi ý dụng cụ · Tắt\nĐổi phím\nKhôi phục điều khiển mặc định\nGóc nhìn dọc\n70°\nMở rộng góc khi chạy · tạm ngưng\n\nKhi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.\n\nTiếp tục"
+  },
+  "1366x768-end": {
+   "width": 1366,
+   "height": 768,
+   "focus": "Thời tiết & giờ\nĐà Lạt ›",
+   "panel": "Tạm dừng",
+   "scroll": [
+    385,
+    385,
+    722,
+    1699,
+    977
+   ],
+   "buttons": [
+    {
+     "name": "Thời tiết & giờ\nĐà Lạt ›",
+     "x": 515,
+     "y": -873,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi & kho nhà",
+     "x": 515,
+     "y": -453,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Lưu & khôi phục",
+     "x": 686,
+     "y": -453,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 515,
+     "y": -358,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 600,
+     "y": -358,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 686,
+     "y": -358,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 771,
+     "y": -358,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm lượng",
+     "x": 515,
+     "y": -301,
+     "w": 337,
+     "h": 47,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hỗ trợ câu tắt",
+     "x": 515,
+     "y": -245,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thức giấc bật",
+     "x": 629,
+     "y": -245,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giảm rung bật",
+     "x": 743,
+     "y": -245,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 515,
+     "y": 12,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 515,
+     "y": 77,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Chạy · Giữ",
+     "x": 515,
+     "y": 121,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Tưới và thu · Giữ",
+     "x": 686,
+     "y": 121,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cần đi · Bên trái",
+     "x": 515,
+     "y": 173,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hành trình · Chuẩn",
+     "x": 686,
+     "y": 173,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Gợi ý dụng cụ · Tắt",
+     "x": 515,
+     "y": 306,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Đổi phím",
+     "x": 515,
+     "y": 360,
+     "w": 337,
+     "h": 45,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Khôi phục điều khiển mặc định",
+     "x": 515,
+     "y": 413,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 515,
+     "y": 498,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng góc khi chạy · tạm ngưng",
+     "x": 515,
+     "y": 550,
+     "w": 337,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tiếp tục",
+     "x": 515,
+     "y": 673,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Tạm dừng\nThời tiết & giờ\nĐà Lạt ›\nTúi · 4/24 ô · 300 xu\nPhân bón · 6\nTrứng gà\n0 quả\nXà lách\n6 hạt · 0 rau\nCà rốt\n6 hạt · 0 rau\nCà chua\n6 hạt · 0 rau\nDâu tây\n0 hạt · 0 rau\nBắp cải\n0 hạt · 0 rau\nHướng dương\n0 hạt · 0 rau\nKhoai tây\n0 hạt · 0 rau\nBí đỏ\n0 hạt · 0 rau\n\nĐể trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.\n\nTúi & kho nhà\nLưu & khôi phục\n\nThời gian canh tác · 0 phút 4 giây\n\n1×\n2×\n4×\nÂm bật\nÂm lượng\nHỗ trợ câu tắt\nThức giấc bật\nGiảm rung bật\n\nHỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.\n\nW A S D di chuyển · Shift chạy · Space nhảy\nKéo chuột để nhìn · E hoặc nhấp để xem\nChuột phải hoặc X để hủy · 3 đổi hạt hoặc phân\n6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Tab mở nhật ký · I mở túi\n\nĐộ nhạy camera chuột\n1.0×\nĐộ nhạy vuốt\n1.0×\nChạy · Giữ\nTưới và thu · Giữ\nCần đi · Bên trái\nHành trình · Chuẩn\n\nChế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.\n\nGợi ý dụng cụ · Tắt\nĐổi phím\nKhôi phục điều khiển mặc định\nGóc nhìn dọc\n70°\nMở rộng góc khi chạy · tạm ngưng\n\nKhi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.\n\nTiếp tục"
+  },
+  "1024x768-hud": {
+   "width": 1024,
+   "height": 768,
+   "focus": "Tạm dừng",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 652,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 710,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 768,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 826,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 884,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 942,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 329,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 391,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 453,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 515,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 577,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 639,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 34,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hiên nhà",
+     "x": 462,
+     "y": 43,
+     "w": 99,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 470,
+     "y": 458,
+     "w": 85,
+     "h": 37,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 652,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 710,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 768,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 826,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 884,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 942,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 322,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 7.88,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nHiên nhà\nBàn tay\n1\n2\n3\n4\n5\n6"
+  },
+  "1024x768-seed": {
+   "width": 1024,
+   "height": 768,
+   "focus": "Tạm dừng",
+   "scroll": null,
+   "buttons": [
+    {
+     "name": "Ẩn giao diện",
+     "x": 652,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 710,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 768,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 826,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 884,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 942,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Xà lách · 6",
+     "x": 247,
+     "y": 516,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Cà rốt · 6",
+     "x": 425,
+     "y": 516,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Cà chua · 6",
+     "x": 603,
+     "y": 516,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Dâu tây · 0",
+     "x": 247,
+     "y": 564,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Bắp cải · 0",
+     "x": 425,
+     "y": 564,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Hướng dương · 0",
+     "x": 603,
+     "y": 564,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Khoai tây · 0",
+     "x": 247,
+     "y": 612,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Bí đỏ · 0",
+     "x": 425,
+     "y": 612,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Phân · 6",
+     "x": 603,
+     "y": 612,
+     "w": 174,
+     "h": 44,
+     "font": "12px",
+     "clip": false
+    },
+    {
+     "name": "Bàn tay",
+     "x": 329,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cuốc",
+     "x": 391,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi hạt",
+     "x": 453,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Bình tưới",
+     "x": 515,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giỏ tre",
+     "x": 577,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cần câu",
+     "x": 639,
+     "y": 675,
+     "w": 57,
+     "h": 55,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [
+    {
+     "name": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà",
+     "x": 34,
+     "y": 35,
+     "w": 248,
+     "h": 61,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hiên nhà",
+     "x": 462,
+     "y": 43,
+     "w": 99,
+     "h": 37,
+     "font": "18px",
+     "clip": false
+    },
+    {
+     "name": "Ẩn giao diện",
+     "x": 652,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Mở túi đồ",
+     "x": 710,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Sổ câu cá",
+     "x": 768,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đặt lại góc nhìn",
+     "x": 826,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tạm dừng",
+     "x": 884,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Toàn màn hình",
+     "x": 942,
+     "y": 35,
+     "w": 48,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hạt giống và phân bón",
+     "x": 242,
+     "y": 511,
+     "w": 540,
+     "h": 150,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Dụng cụ",
+     "x": 322,
+     "y": 668,
+     "w": 381,
+     "h": 69,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "pct": 17.59,
+   "centerPx": 0,
+   "text": "Slow Life\nLAKESIDE FARM RETREAT\n10:00 · Đà Lạt · Mô phỏng\nHiên nhà\nXà lách · 6\nCà rốt · 6\nCà chua · 6\nDâu tây · 0\nBắp cải · 0\nHướng dương · 0\nKhoai tây · 0\nBí đỏ · 0\nPhân · 6\n1\n2\n3\n4\n5\n6"
+  },
+  "1024x768-bag": {
+   "width": 1024,
+   "height": 768,
+   "focus": "Tiếp tục",
+   "panel": "Túi & kho nhà",
+   "scroll": [
+    780,
+    780,
+    627,
+    627,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Tiếp tục",
+     "x": 797,
+     "y": 93,
+     "w": 79,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi · 4/24 ô",
+     "x": 148,
+     "y": 153,
+     "w": 204,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Kho · 0/48 ô",
+     "x": 360,
+     "y": 153,
+     "w": 204,
+     "h": 44,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt xà lách",
+     "x": 148,
+     "y": 209,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà rốt",
+     "x": 289,
+     "y": 209,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hạt cà chua",
+     "x": 430,
+     "y": 209,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Phân bón",
+     "x": 148,
+     "y": 311,
+     "w": 134,
+     "h": 95,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Giảm",
+     "x": 597,
+     "y": 291,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Số lượng",
+     "x": 645,
+     "y": 291,
+     "w": 95,
+     "h": 44,
+     "font": "16px",
+     "clip": false
+    },
+    {
+     "name": "Tăng",
+     "x": 745,
+     "y": 291,
+     "w": 44,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tất cả",
+     "x": 793,
+     "y": 291,
+     "w": 65,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Cất vào kho",
+     "x": 597,
+     "y": 348,
+     "w": 261,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Trang bị · Ô 3",
+     "x": 597,
+     "y": 399,
+     "w": 261,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 148,
+     "y": 486,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 331,
+     "y": 486,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 515,
+     "y": 486,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 698,
+     "y": 486,
+     "w": 178,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Đàn vật nuôi · 3/16",
+     "x": 148,
+     "y": 538,
+     "w": 728,
+     "h": 26,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Túi & kho nhà\n300 xu\nTiếp tục\nTúi · 4/24 ô\nKho · 0/48 ô\nHạt xà lách\n×6\nHạt cà rốt\n×6\nHạt cà chua\n×6\nPhân bón\n×6\nHạt xà lách\n8 phút · 2 mỗi lứa · 4 xu/món\nTrong túi 6 · Trong kho 0\n1 chồng · Tối đa 99 mỗi ô\n−\n+\nTất cả\nCất vào kho\nTrang bị · Ô 3\n1×\n2×\n4×\nÂm bật\nĐàn vật nuôi · 3/16\nXà lách · 6 hạt · 0 rau\nCà rốt · 6 hạt · 0 rau\nCà chua · 6 hạt · 0 rau\nDâu tây · 0 hạt · 0 rau\nBắp cải · 0 hạt · 0 rau\nHướng dương · 0 hạt · 0 rau\nKhoai tây · 0 hạt · 0 rau\nBí đỏ · 0 hạt · 0 rau\nTrứng gà · 0 quả"
+  },
+  "1024x768-pause": {
+   "width": 1024,
+   "height": 768,
+   "focus": "Thời tiết & giờ\nĐà Lạt ›",
+   "panel": "Tạm dừng",
+   "scroll": [
+    385,
+    385,
+    722,
+    1699,
+    0
+   ],
+   "buttons": [
+    {
+     "name": "Thời tiết & giờ\nĐà Lạt ›",
+     "x": 344,
+     "y": 104,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi & kho nhà",
+     "x": 344,
+     "y": 524,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Lưu & khôi phục",
+     "x": 515,
+     "y": 524,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 344,
+     "y": 619,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 429,
+     "y": 619,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 515,
+     "y": 619,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 600,
+     "y": 619,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm lượng",
+     "x": 344,
+     "y": 676,
+     "w": 337,
+     "h": 47,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hỗ trợ câu tắt",
+     "x": 344,
+     "y": 732,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thức giấc bật",
+     "x": 458,
+     "y": 732,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giảm rung bật",
+     "x": 572,
+     "y": 732,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 344,
+     "y": 989,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 344,
+     "y": 1054,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Chạy · Giữ",
+     "x": 344,
+     "y": 1098,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Tưới và thu · Giữ",
+     "x": 515,
+     "y": 1098,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cần đi · Bên trái",
+     "x": 344,
+     "y": 1150,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hành trình · Chuẩn",
+     "x": 515,
+     "y": 1150,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Gợi ý dụng cụ · Tắt",
+     "x": 344,
+     "y": 1283,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Đổi phím",
+     "x": 344,
+     "y": 1337,
+     "w": 337,
+     "h": 45,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Khôi phục điều khiển mặc định",
+     "x": 344,
+     "y": 1390,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 344,
+     "y": 1475,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng góc khi chạy · tạm ngưng",
+     "x": 344,
+     "y": 1527,
+     "w": 337,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tiếp tục",
+     "x": 344,
+     "y": 1650,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Tạm dừng\nThời tiết & giờ\nĐà Lạt ›\nTúi · 4/24 ô · 300 xu\nPhân bón · 6\nTrứng gà\n0 quả\nXà lách\n6 hạt · 0 rau\nCà rốt\n6 hạt · 0 rau\nCà chua\n6 hạt · 0 rau\nDâu tây\n0 hạt · 0 rau\nBắp cải\n0 hạt · 0 rau\nHướng dương\n0 hạt · 0 rau\nKhoai tây\n0 hạt · 0 rau\nBí đỏ\n0 hạt · 0 rau\n\nĐể trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.\n\nTúi & kho nhà\nLưu & khôi phục\n\nThời gian canh tác · 0 phút 6 giây\n\n1×\n2×\n4×\nÂm bật\nÂm lượng\nHỗ trợ câu tắt\nThức giấc bật\nGiảm rung bật\n\nHỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.\n\nW A S D di chuyển · Shift chạy · Space nhảy\nKéo chuột để nhìn · E hoặc nhấp để xem\nChuột phải hoặc X để hủy · 3 đổi hạt hoặc phân\n6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Tab mở nhật ký · I mở túi\n\nĐộ nhạy camera chuột\n1.0×\nĐộ nhạy vuốt\n1.0×\nChạy · Giữ\nTưới và thu · Giữ\nCần đi · Bên trái\nHành trình · Chuẩn\n\nChế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.\n\nGợi ý dụng cụ · Tắt\nĐổi phím\nKhôi phục điều khiển mặc định\nGóc nhìn dọc\n70°\nMở rộng góc khi chạy · tạm ngưng\n\nKhi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.\n\nTiếp tục"
+  },
+  "1024x768-end": {
+   "width": 1024,
+   "height": 768,
+   "focus": "Thời tiết & giờ\nĐà Lạt ›",
+   "panel": "Tạm dừng",
+   "scroll": [
+    385,
+    385,
+    722,
+    1699,
+    977
+   ],
+   "buttons": [
+    {
+     "name": "Thời tiết & giờ\nĐà Lạt ›",
+     "x": 344,
+     "y": -873,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Túi & kho nhà",
+     "x": 344,
+     "y": -453,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Lưu & khôi phục",
+     "x": 515,
+     "y": -453,
+     "w": 166,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "1×",
+     "x": 344,
+     "y": -358,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "2×",
+     "x": 429,
+     "y": -358,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "4×",
+     "x": 515,
+     "y": -358,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm bật",
+     "x": 600,
+     "y": -358,
+     "w": 81,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Âm lượng",
+     "x": 344,
+     "y": -301,
+     "w": 337,
+     "h": 47,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Hỗ trợ câu tắt",
+     "x": 344,
+     "y": -245,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Thức giấc bật",
+     "x": 458,
+     "y": -245,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Giảm rung bật",
+     "x": 572,
+     "y": -245,
+     "w": 109,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 344,
+     "y": 12,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 344,
+     "y": 77,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Chạy · Giữ",
+     "x": 344,
+     "y": 121,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Tưới và thu · Giữ",
+     "x": 515,
+     "y": 121,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Cần đi · Bên trái",
+     "x": 344,
+     "y": 173,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Hành trình · Chuẩn",
+     "x": 515,
+     "y": 173,
+     "w": 166,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Gợi ý dụng cụ · Tắt",
+     "x": 344,
+     "y": 306,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "Đổi phím",
+     "x": 344,
+     "y": 360,
+     "w": 337,
+     "h": 45,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Khôi phục điều khiển mặc định",
+     "x": 344,
+     "y": 413,
+     "w": 337,
+     "h": 46,
+     "font": "14px",
+     "clip": false
+    },
+    {
+     "name": "",
+     "x": 344,
+     "y": 498,
+     "w": 337,
+     "h": 44,
+     "font": "13.3333px",
+     "clip": false
+    },
+    {
+     "name": "Mở rộng góc khi chạy · tạm ngưng",
+     "x": 344,
+     "y": 550,
+     "w": 337,
+     "h": 44,
+     "font": "15px",
+     "clip": false
+    },
+    {
+     "name": "Tiếp tục",
+     "x": 344,
+     "y": 673,
+     "w": 337,
+     "h": 48,
+     "font": "15px",
+     "clip": false
+    }
+   ],
+   "collisions": [],
+   "masks": [],
+   "pct": 0,
+   "centerPx": 0,
+   "text": "Tạm dừng\nThời tiết & giờ\nĐà Lạt ›\nTúi · 4/24 ô · 300 xu\nPhân bón · 6\nTrứng gà\n0 quả\nXà lách\n6 hạt · 0 rau\nCà rốt\n6 hạt · 0 rau\nCà chua\n6 hạt · 0 rau\nDâu tây\n0 hạt · 0 rau\nBắp cải\n0 hạt · 0 rau\nHướng dương\n0 hạt · 0 rau\nKhoai tây\n0 hạt · 0 rau\nBí đỏ\n0 hạt · 0 rau\n\nĐể trang trí hoặc thử Creative, nhìn vào kệ gỗ bên phải khi bước vào nhà.\n\nTúi & kho nhà\nLưu & khôi phục\n\nThời gian canh tác · 0 phút 6 giây\n\n1×\n2×\n4×\nÂm bật\nÂm lượng\nHỗ trợ câu tắt\nThức giấc bật\nGiảm rung bật\n\nHỗ trợ cho 7 giây để giật cần và gấp đôi thời gian cứu dây. Giữ nguyên thành tích.\n\nW A S D di chuyển · Shift chạy · Space nhảy\nKéo chuột để nhìn · E hoặc nhấp để xem\nChuột phải hoặc X để hủy · 3 đổi hạt hoặc phân\n6 chọn cần · Giữ chuột trái hoặc E để ném và kéo · Tab mở nhật ký · I mở túi\n\nĐộ nhạy camera chuột\n1.0×\nĐộ nhạy vuốt\n1.0×\nChạy · Giữ\nTưới và thu · Giữ\nCần đi · Bên trái\nHành trình · Chuẩn\n\nChế độ bật/tắt áp dụng khi chạy, tưới, vắt sữa và xén len. Nhấn lại để dừng. Khi câu vẫn giữ và thả như thường.\n\nGợi ý dụng cụ · Tắt\nĐổi phím\nKhôi phục điều khiển mặc định\nGóc nhìn dọc\n70°\nMở rộng góc khi chạy · tạm ngưng\n\nKhi bật Giảm rung, camera giữ nguyên góc mở và không lắc theo bước chân, lúc đáp hay khi câu.\n\nTiếp tục"
+  }
+ }
+}
