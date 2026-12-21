@@ -26,7 +26,9 @@ for (const touch of [false, true]) test.describe(touch ? 'touch' : 'mouse', () =
         }
       }
     }, !touch)
-    const errors = await openAtPorch(page, data)
+    // Measured 100 s to the rendered P07 pose on software. Keep walk at 12 s.
+    if (!touch) test.setTimeout(180_000)
+    const errors = await test.step('H17 standing pose and rendered P07 reset', () => openAtPorch(page, data))
     await walk(page, 'w', -4.83, touch)
     await walk(page, 'd', 10.96, touch)
     await walk(page, 's', -3.53, touch)

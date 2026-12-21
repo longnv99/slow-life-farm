@@ -140,14 +140,21 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'mouse', () =>
 for (const toolHelp of [false, true]) {
   test('P10 inspecting soil and crops is read-only with toolHelp=' + toolHelp, async ({ page }) => {
     const farm = createFarm()
-    Object.assign(farm.plots['plot-2']!, { tilled: true, cropId: 'lettuce', moisture: 10 })
+    // Plot 4 grows alongside plot 2 but is never targeted. Both receive the
+    // same 1 Hz pulses while walking, inspecting and waiting for commits.
+    for (const id of ['plot-2', 'plot-4']) {
+      Object.assign(farm.plots[id]!, { tilled: true, cropId: 'lettuce', moisture: 10 })
+    }
     await page.addInitScript(({ controls, key }) => {
       localStorage.setItem(key, JSON.stringify({
         schemaVersion: 1, savedAt: 1, revision: 1, data: { sensitivity: 1, controls },
       }))
     }, { controls: { ...defaultControls, toolHelp }, key: storage.settings })
     await trackScene(page)
-    const errors = await openAtPorch(page, farm)
+    // Measured 100 s to the rendered P07 pose on software. Keep walk at 12 s.
+    test.setTimeout(180_000)
+    expect(validFarm(farm)).toBe(true)
+    const errors = await test.step('H17 standing pose and rendered P07 reset', () => openAtPorch(page, farm))
     await walk(page, 'w', -4.83)
     await walk(page, 'd', 11.09)
     await walk(page, 's', -3.36)
@@ -156,18 +163,32 @@ for (const toolHelp of [false, true]) {
     const hand = page.getByRole('button', { name: 'Bàn tay', exact: true })
     for (const [x, label, expected] of [[11.09, 'Xem cây', 'Xà lách'], [9.63, 'Xem đất', 'Đất trống']] as const) {
       await aim(x, -2, .13)
+      await expect(hand).toHaveAttribute('aria-pressed', 'true')
       await menu.getByRole('button', { name: label }).click()
       await expect(menu.locator('.plot-facts')).toContainText(expected)
       await expect(hand).toHaveAttribute('aria-pressed', 'true')
       await menu.getByRole('button', { name: 'Quay lại thao tác' }).click()
+      await expect(menu.locator('.plot-facts')).toHaveCount(0)
       await expect(menu.getByRole('button', { name: label })).toBeVisible()
       await expect(hand).toHaveAttribute('aria-pressed', 'true')
     }
+    // A change of target must dismiss the previous plot's inspection.
+    await menu.getByRole('button', { name: 'Xem đất' }).click()
+    await expect(menu.locator('.plot-facts')).toContainText('Đất trống')
+    await aim(11.09, -2, .13)
+    await expect(menu.getByRole('button', { name: 'Xem cây' })).toBeVisible()
+    await expect(menu.locator('.plot-facts')).toHaveCount(0)
+    await expect(hand).toHaveAttribute('aria-pressed', 'true')
+    // Wait for a post-inspection autosave, not a snapshot from the walk.
+    const revision = (await snapshot(page))!.revision
+    await expect.poll(async () => (await snapshot(page))!.revision).toBeGreaterThan(revision)
     const data = (await snapshot(page))!.data
     expect(data.inventory).toEqual(farm.inventory)
-    for (const id of ['plot-1', 'plot-2']) {
-      expect(data.plots[id]!.revision).toBe(farm.plots[id]!.revision)
-    }
+    expect(data.plots['plot-1']).toEqual(farm.plots['plot-1'])
+    const control = data.plots['plot-4']!
+    expect(control.revision).toBe(farm.plots['plot-4']!.revision + data.activeSeconds)
+    expect(data.plots['plot-2']!.revision).toBe(control.revision)
+    expect(data.plots['plot-2']).toEqual({ ...control, id: 'plot-2' })
     expect(errors).toEqual([])
   })
 }

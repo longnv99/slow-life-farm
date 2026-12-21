@@ -286,7 +286,9 @@ test('P08 C01–03 mouse hold immediately after choosing the rod between frames'
     })
   })
   await trackScene(page)
-  const errors = await openAtPorch(page)
+  // Measured 100 s to the rendered P07 pose on software. Keep walk at 12 s.
+  test.setTimeout(180_000)
+  const errors = await test.step('H17 standing pose and rendered P07 reset', () => openAtPorch(page))
   await walk(page, 'w', -18.2)
   await page.mouse.move(520, 300)
   await page.evaluate(() => { Object.assign(window, { freeze: true }) })
