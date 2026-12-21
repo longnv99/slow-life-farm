@@ -1,6 +1,8 @@
-import { expect, test, type Page } from '@playwright/test'
+import { traceOpening } from './support'
+import { expect, test } from '@playwright/test'
 
 test('spawn waits for Lake, restoration and the main frame before enabling the HUD', async ({ page }) => {
+  await traceOpening(page)
   const hud = page.locator('header, nav, footer, .aim, .actions, .stick, .place, .feedback, dialog')
   const status = page.getByRole('status')
   let resume!: () => void
@@ -21,7 +23,10 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
     let main = false
     gl.drawElementsInstanced = function (...args) {
       draw.apply(this, args)
-      if (!main && !this.getParameter(this.FRAMEBUFFER_BINDING)) main = true
+      if (!main && !this.getParameter(this.FRAMEBUFFER_BINDING)) {
+        main = true
+        performance.mark('test:main')
+      }
     }
     const observer = new MutationObserver(() => {
       const footer = document.querySelector('footer')
@@ -42,9 +47,11 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   await page.keyboard.press('i')
   await page.keyboard.press('h')
   await page.screenshot({ path: 'test-results/scene/opening.png' })
+  console.log('[wake] release Lake')
   resume()
   const ready = async () => {
     await expect(page.locator('.wake-skip')).toBeVisible()
+    expect(await page.evaluate(() => performance.getEntriesByName('test:main').length)).toBe(1)
     await expect(page.locator('footer')).toHaveCount(0)
     await page.keyboard.down('Space')
     await expect(page.locator('footer')).toBeVisible()
@@ -95,27 +102,6 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   await page.keyboard.press('i')
   await expect(page.getByRole('dialog')).toBeVisible()
 })
-
-// Preserve the timing of both navigations, even if the test deadline
-// interrupts the second one before the next footer becomes observable.
-async function traceOpening(page: Page) {
-  const start=Date.now()
-  page.on('console',msg=>{
-    if(msg.text().startsWith('[wake]')) console.log(Date.now()-start,msg.text())
-  })
-  await page.addInitScript(()=>{
-    const trace=(stage:string)=>console.log('[wake]',stage,Math.round(performance.now()))
-    trace('document')
-    new PerformanceObserver(list=>{
-      for(const mark of list.getEntries()) trace(mark.name)
-    }).observe({entryTypes:['mark']})
-    new MutationObserver((_,observer)=>{
-      if(!document.querySelector('footer')) return
-      trace('footer')
-      observer.disconnect()
-    }).observe(document,{childList:true,subtree:true})
-  })
-}
 
 test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',async ({page})=>{
   await traceOpening(page)

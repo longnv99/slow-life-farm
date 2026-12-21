@@ -4,7 +4,7 @@ import { createFarm } from '../../src/farm/farm'
 import { record } from '../../src/fishing/journal'
 import { importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
 import { storage } from '../../src/config'
-import { openAtPorch, open, waitForWorld, waitForCatch, saveReader, snapshot, trackScene, walk } from './support'
+import { openAtPorch, open, traceOpening, waitForControls, waitForWorld, waitForCatch, saveReader, snapshot, trackScene, walk } from './support'
 import { worldV5 } from '../worldV5'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -251,6 +251,7 @@ for (const touch of [false, true])
   })
 
 test('LIFE-02 zero coins, claim once and reject full storage', async ({ page }) => {
+  await traceOpening(page)
   const f = createFarm()
   for (const id in f.inventory) if (id.startsWith('seed-')) f.inventory[id] = 0
   f.money = 0
@@ -263,6 +264,8 @@ test('LIFE-02 zero coins, claim once and reject full storage', async ({ page }) 
   await button(page, 'Nhận 3 hạt xà lách miễn phí').dblclick()
   await expect(page.locator('.receipt')).toContainText('Tặng 3')
   await page.reload()
+  await waitForWorld(page)
+  await waitForControls(page)
   await button(page, 'Mở túi đồ').click()
   await expect(button(page, 'Hạt xà lách')).toContainText('×3')
   await expect(button(page, 'Nhận 3 hạt xà lách miễn phí')).toHaveCount(0)

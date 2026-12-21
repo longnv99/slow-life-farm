@@ -98,10 +98,14 @@ export async function waitForCatch(page: Page) {
 export async function porch(page: Page) {
   await waitForControls(page)
   const at = (x:number,z:number,yaw:number) => page.waitForFunction(([x,z,yaw]) => {
-    const gl = document.querySelector('canvas')!.getContext('webgl2')!
-    const program = gl.getParameter(gl.CURRENT_PROGRAM)
-    const loc = program && gl.getUniformLocation(program,'viewMatrix')
-    const matrix = loc ? gl.getUniform(program,loc) : (window as Window & {view?:number[]}).view
+    // trackScene already intercepted the actual non-mirror matrix.
+    let matrix = (window as Window & {view?:number[]}).view
+    if (!matrix) {
+      const gl = document.querySelector('canvas')!.getContext('webgl2')!
+      const program = gl.getParameter(gl.CURRENT_PROGRAM)
+      const loc = program && gl.getUniformLocation(program,'viewMatrix')
+      if (loc) matrix = gl.getUniform(program,loc)
+    }
     if (!matrix) return false
     const eye = new DOMMatrix(matrix).inverse()
     return Math.abs(eye.m41-x!)<.001 && Math.abs(eye.m43-z!)<.001 &&
@@ -317,4 +321,41 @@ export function controls(page: Page, touch: boolean) {
     await cdp?.detach()
     await page.waitForTimeout(200)
   }
+}
+
+// Retain a timeline even if a later navigation or action exhausts the
+// original test deadline. Never poll a synchronous WebGL getter per frame.
+export async function traceOpening(page: Page) {
+  const start = Date.now()
+  page.on('console', msg => {
+    if (msg.text().startsWith('[wake]')) console.log(Date.now()-start,msg.text())
+  })
+  await page.addInitScript(() => {
+    const trace = (stage:string) => console.log('[wake]',Math.round(performance.now()),stage)
+    trace('document')
+    new PerformanceObserver(list => {
+      for (const mark of list.getEntries()) trace(mark.name+'@'+Math.round(mark.startTime))
+    }).observe({entryTypes:['mark']})
+    let previous = ''
+    new MutationObserver(() => {
+      const state = ['canvas','.wake-skip','footer','dialog[open]','.landed','.save-error','[role=alert]']
+        .filter(selector => document.querySelector(selector)).join(' ')+' '+(document.querySelector('.place')?.textContent ?? '')
+      if (state !== previous) trace(previous=state)
+    }).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['open']})
+    for (const event of ['webglcontextlost','webglcontextrestored','pageshow','pagehide','blur','visibilitychange']) {
+      window.addEventListener(event,()=>trace(event),true)
+    }
+    window.addEventListener('click',event=>{
+      const button = event.target instanceof Element && event.target.closest('button')
+      if (button) trace('click '+(button.ariaLabel || button.textContent))
+    },true)
+    let last=performance.now(), count=0
+    function frame() {
+      const now=performance.now()
+      if (now-last>250 && count++<16) trace('frame gap '+Math.round(now-last))
+      last=now
+      requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+  })
 }

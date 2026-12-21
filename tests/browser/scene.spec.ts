@@ -1,4 +1,4 @@
-import { porch } from './support'
+import { porch, traceOpening } from './support'
 import { storage } from '../../src/config'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -23,9 +23,11 @@ for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768
   test.describe(`${width}x${height}`, () => {
     test.use({ viewport: { width, height }, hasTouch: width <= 844, isMobile: width <= 844 })
     test('renders WebGL2 without overflow', async ({ page, browser }, info) => {
+      if (width === 1366) await traceOpening(page)
       const errors = await openLake(page)
       const elements = await page.locator('header, footer, nav, .stick:visible, .actions:visible, .place, footer button, canvas').evaluateAll(nodes =>
         nodes.map(n => n.getBoundingClientRect().toJSON()))
+      if (width === 1366) console.log('[wake] checking bounds',elements.length)
       for (const rect of elements) {
         expect(rect.left).toBeGreaterThanOrEqual(0)
         expect(rect.top).toBeGreaterThanOrEqual(0)
