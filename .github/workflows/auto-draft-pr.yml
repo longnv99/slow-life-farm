@@ -1,0 +1,155 @@
+name: Slow Life - Auto Draft PR
+
+on:
+  push:
+    branches:
+      - 'phase/**'
+      - 'codex/**'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Nhánh nguồn trong cùng repo (chạy workflow từ main)
+        required: true
+        type: string
+        default: chore/integrate-astra-reference-skill
+      title:
+        description: Tiêu đề nếu cần thay tên nhánh
+        type: string
+      body:
+        description: 'Mô tả Markdown tùy chọn. Dùng \n để xuống dòng.'
+        type: string
+      dry_run:
+        description: Chỉ kiểm tra, không tạo PR
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: slow-life-draft-${{ github.event_name == 'workflow_dispatch' && inputs.source || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: >-
+      github.repository == 'longnv99/slow-life-farm' &&
+      ((github.event_name == 'push' && !github.event.deleted) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      # Chỉ dùng metadata của GitHub. Không checkout hay chạy mã từ nhánh nguồn.
+      - name: Kiểm tra nhánh và tạo Draft PR vào main
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json
+          import os
+          import re
+          import sys
+          from urllib.error import HTTPError
+          from urllib.parse import quote, urlencode
+          from urllib.request import Request, urlopen
+
+          env = os.environ
+          repo = env["GITHUB_REPOSITORY"]
+          owner = repo.split("/")[0]
+          with open(env["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+              event = json.load(f)
+          manual = env["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+          inputs = event["inputs"] if manual else {}
+          branch = inputs["source"] if manual else env["GITHUB_REF_NAME"]
+          astra = "chore/integrate-astra-reference-skill"
+          astra_sha = "ef6bb0201534cb3d3ef3a59d8259c9f444afe91a"
+
+          def finish(message):
+              print(message)
+              with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+                  print(message, file=out)
+              sys.exit(0)
+
+          if branch != astra and not re.fullmatch(r"(phase|codex)/[A-Za-z0-9._/-]+", branch):
+              sys.exit("Chỉ hỗ trợ phase/*, codex/* và nhánh Astra đã chỉ định.")
+          if ".." in branch or "//" in branch or branch.endswith("/"):
+              sys.exit("Tên nhánh không hợp lệ.")
+
+          def api(path, payload=None):
+              url = env["GITHUB_API_URL"] + "/repos/" + repo + "/" + path
+              request = Request(url, data=None if payload is None else json.dumps(payload).encode(),
+                                headers={"Authorization": "Bearer " + env["GH_TOKEN"],
+                                         "Accept": "application/vnd.github+json",
+                                         "Content-Type": "application/json"})
+              try:
+                  with urlopen(request, timeout=20) as response:
+                      return json.load(response)
+              except HTTPError as e:
+                  print(request.get_method(), path.split("?")[0], "HTTP", e.code)
+                  for key in ("X-GitHub-Request-Id", "X-Accepted-GitHub-Permissions",
+                              "X-RateLimit-Remaining", "X-RateLimit-Reset", "Retry-After"):
+                      if key in e.headers:
+                          print(key, e.headers[key])
+                  try:
+                      message = json.loads(e.read()).get("message", "")
+                      print("GitHub:", " ".join(str(message).split())[:300])
+                  except ValueError:
+                      pass
+                  raise
+
+          def head_sha():
+              return api("git/ref/heads/" + quote(branch, safe="/"))["object"]["sha"]
+
+          def find_open():
+              query = urlencode(dict(state="open", base="main", head=owner + ":" + branch))
+              return next((p for p in api("pulls?" + query)
+                           if p["head"]["repo"] and p["head"]["repo"]["full_name"] == repo
+                           and p["head"]["ref"] == branch and p["base"]["ref"] == "main"), None)
+
+          def verify(pr, created=False):
+              if (pr["state"] != "open" or pr["base"]["ref"] != "main"
+                      or pr["head"]["repo"]["full_name"] != repo
+                      or pr["head"]["ref"] != branch or pr["head"]["sha"] != sha
+                      or (created and not pr["draft"])):
+                  sys.exit("PR hoặc SHA đã thay đổi. Kiểm tra trên GitHub trước khi tiếp tục.")
+              status = "Draft" if pr["draft"] else "Ready for review"
+              finish(("Đã tạo " if created else "Giữ nguyên ") + status + " · " + pr["html_url"])
+
+          sha = head_sha()
+          if not manual and sha != env["GITHUB_SHA"]:
+              finish("Bỏ qua sự kiện push cũ vì nhánh đã thay đổi.")
+          if branch == astra and sha != astra_sha:
+              sys.exit("SHA Astra khác bản đã duyệt. Dừng trước khi tạo PR.")
+          existing = find_open()
+          if existing:
+              verify(existing)
+          comparison = api("compare/main..." + sha + "?per_page=1")
+          if comparison["ahead_by"] == 0 or not comparison["files"]:
+              finish("Không có thay đổi để mở PR vào main.")
+
+          title = inputs.get("title", "").strip() or branch
+          if branch == astra:
+              title = "[Tooling] Integrate offline Astra reference skill for Slow Life"
+          body = inputs.get("body", "").strip().replace("\\n", "\n") or (
+              f"Nhánh `{branch}` → `main`\n\nCommit khi mở PR `{sha}`\n\n"
+              "Cần bổ sung kết quả kiểm thử và các giới hạn còn lại trước khi yêu cầu review."
+          )
+          if manual and str(inputs.get("dry_run", "true")).lower() != "false":
+              finish(f"Dry run · `{branch}` → `main` · `{sha}` · Có thể thử tạo Draft PR.")
+          if branch == astra and not inputs.get("body", "").strip():
+              sys.exit("Hãy nhập mô tả PR Astra đã chuẩn bị.")
+          if head_sha() != sha:
+              sys.exit("Nhánh đã thay đổi trong lúc kiểm tra. Chưa gửi POST.")
+          try:
+              result = api("pulls", dict(base="main", head=branch, title=title,
+                                         body=body, draft=True))
+          except (OSError, ValueError):
+              # Có thể GitHub đã tạo PR trước khi mất kết nối. Chỉ đọc lại.
+              current = head_sha()
+              existing = find_open()
+              if existing and current == sha:
+                  verify(existing)
+              raise
+          verify(result, created=True)
