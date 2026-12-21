@@ -1,11 +1,27 @@
-import { enterFarm, settingsGroup } from './support'
-import { traceOpening } from './support'
+import { enterFarm, saveReader, settingsGroup, snapshot, traceOpening } from './support'
 import { expect, test } from '@playwright/test'
 
 test('spawn waits for Lake, restoration and the main frame before enabling the HUD', async ({ page }) => {
+  // Two WebGL starts. On software the first screen alone can take 18 s.
+  test.setTimeout(240_000)
+  const reader = await saveReader(page)
   await traceOpening(page)
-  const hud = page.locator('header, nav, footer, .aim, .actions, .stick, .place, .feedback, dialog')
+  const hud = page.locator('header, nav, footer, .aim, .actions, .stick, .place, .feedback')
   const status = page.getByRole('status')
+  const menu = page.getByRole('dialog', { name: 'Menu chính' })
+  const beforePlay = async () => {
+    await expect(hud).toHaveCount(0)
+    await expect(page.locator('canvas, .wake-skip, .landed, .save-error')).toHaveCount(0)
+    expect(await page.evaluate(() => performance.getEntriesByName('H17:start'))).toEqual([])
+  }
+  const loading = async (text: string) => {
+    await expect(status).toBeVisible()
+    await expect(status).toHaveText(text)
+    await expect(hud).toHaveCount(0)
+    // The app keeps an empty, closed Pause dialog mounted while reading.
+    await expect(page.locator('dialog[open], dialog:visible')).toHaveCount(0)
+    await expect(page.locator('html')).toHaveAttribute('data-bound', 'false')
+  }
   let resume!: () => void
   const pending = new Promise<void>((resolve) => {
     resume = resolve
@@ -18,6 +34,9 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
     },
     { times: 1 },
   )
+  // Dispatch a real key on the first visible skip button. Several locator
+  // round trips can outlast the entire opening on a slow renderer.
+  await page.exposeFunction('skipOpening', () => page.keyboard.down('Space'))
   await page.addInitScript(() => {
     const gl = WebGL2RenderingContext.prototype
     const draw = gl.drawElementsInstanced
@@ -29,10 +48,26 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
         performance.mark('test:main')
       }
     }
+    let requested = false
+    let skipKey: KeyboardEvent | undefined
+    window.addEventListener('keydown', event => {
+      if (event.code === 'Space' && event.isTrusted && !event.repeat &&
+          document.querySelector('.wake-skip') && !document.querySelector('footer'))
+        skipKey = event
+    })
     const observer = new MutationObserver(() => {
+      const skip = document.querySelector<HTMLElement>('.wake-skip')
+      if (!requested && skip?.checkVisibility() && skip.getBoundingClientRect().height) {
+        requested = true
+        document.documentElement.dataset.skipFrame = String(main && !document.querySelector('footer'))
+        void (window as Window & { skipOpening: () => Promise<void> }).skipOpening()
+      }
       const footer = document.querySelector('footer')
-      if (!footer && !document.querySelector('dialog[open]')) return
-      if (footer) observer.disconnect()
+      if (!footer && !document.querySelector('dialog[open], .opening-status, .wake-skip')) return
+      if (footer) {
+        observer.disconnect()
+        document.documentElement.dataset.accepted = String(skipKey?.defaultPrevented)
+      }
       document.documentElement.dataset.firstFrame = String(main)
       // Probe the very first key at HUD commit, before passive effects can run.
       const shift = new KeyboardEvent('keydown', { code: 'ShiftLeft', cancelable: true })
@@ -42,21 +77,24 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
     })
     observer.observe(document, { childList: true, subtree: true })
   })
-  await page.goto('/?env=V2', { waitUntil: 'domcontentloaded' })
-  await enterFarm(page)
-  await expect(status).toBeVisible()
-  await expect(hud).toHaveCount(0)
+  await page.goto('/?env=V2&quality=low', { waitUntil: 'domcontentloaded' })
+  await expect(menu).toBeVisible()
+  await beforePlay()
+  expect(await snapshot(reader)).toBeUndefined()
+  await menu.getByRole('button', { name: 'Chơi mới' }).click()
+  await loading('Đang mở nông trại…')
   await page.keyboard.press('i')
   await page.keyboard.press('h')
+  await loading('Đang mở nông trại…')
   await page.screenshot({ path: 'test-results/scene/opening.png' })
   console.log('[wake] release Lake')
   resume()
   const ready = async () => {
-    await expect(page.locator('.wake-skip')).toBeVisible()
-    expect(await page.evaluate(() => performance.getEntriesByName('test:main').length)).toBe(1)
-    await expect(page.locator('footer')).toHaveCount(0)
-    await page.keyboard.down('Space')
-    await expect(page.locator('footer')).toBeVisible()
+    await page.locator('footer').waitFor({state: 'visible'})
+    await expect(page.locator('html')).toHaveAttribute('data-skip-frame', 'true')
+    await expect(page.locator('html')).toHaveAttribute('data-accepted', 'true')
+    expect(await page.evaluate(() => ['test:main', 'H17:start', 'H17:complete'].map(name =>
+      performance.getEntriesByName(name).length))).toEqual([1, 1, 1])
     await page.keyboard.down('Space')
     await page.keyboard.up('Space')
     await expect(page.locator('.place')).toContainText('Nhà gỗ')
@@ -91,21 +129,27 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   })
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-reading', 'true')
-  await expect(page.locator('canvas')).toHaveCount(0)
-  await expect(status).toBeVisible()
-  await expect(hud).toHaveCount(0)
+  await loading('Đang đọc bản lưu…')
+  await beforePlay()
+  const saved = await snapshot(reader)
+  expect(saved).toBeDefined()
   await page.keyboard.press('Tab')
   await page.evaluate(() => window.dispatchEvent(new Event('blur')))
   await page.evaluate(() => window.dispatchEvent(new Event('restore')))
-  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(menu).toBeVisible()
+  await expect(status).toHaveCount(0)
+  await beforePlay()
   await expect(page.locator('html')).toHaveAttribute('data-bound', 'false')
-  await page.getByRole('button', { name: 'Tiếp tục' }).click()
+  expect(await snapshot(reader)).toEqual(saved)
+  await menu.getByRole('button', { name: 'Tiếp tục' }).click()
   await ready()
   await page.keyboard.press('i')
   await expect(page.getByRole('dialog')).toBeVisible()
 })
 
 test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',async ({page})=>{
+  // Initial load, full context restoration, P07 click and intentional reload.
+  test.setTimeout(240_000)
   await traceOpening(page)
   // Trigger at the first visible opening, not after a second trip through
   // CDP. On a slow renderer that can already be a different player state.
@@ -162,13 +206,25 @@ test('VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload',
 test.describe('touch H17',()=>{
   test.use({viewport:{width:844,height:390},isMobile:true,hasTouch:true})
   test('VA-08C repeated taps, disabled audio and animation off', async ({page})=>{
+    // Two entries and real touch delivery on the rendered scene.
+    test.setTimeout(180_000)
     const skip = page.locator('.wake-skip')
     await traceOpening(page)
-    let send!: (box: DOMRect)=>void
-    const position=new Promise<DOMRect>(resolve=>{send=resolve})
-    await page.exposeFunction('firstButton',send)
+    await page.exposeFunction('firstButton', async (box: DOMRect) => {
+      await Promise.all(Array.from({length:3},()=>page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)))
+    })
     await page.addInitScript(()=>{
       Object.defineProperty(window,'AudioContext',{value:undefined})
+      // Arrange input between frames, like P08. On SwiftShader the compositor
+      // took 13.25 s to deliver a burst to a button visible for 10.13 s.
+      // Yield only while dispatching to the mounted target. No simulated
+      // events, clock changes, or control over the resulting game state.
+      const frame = window.requestAnimationFrame.bind(window)
+      let delivering = false
+      window.requestAnimationFrame = callback => frame(function next(time) {
+        if (delivering) frame(next)
+        else callback(time)
+      })
       let taps = 0
       window.addEventListener('touchstart',event=>{
         if (!event.isTrusted) return
@@ -179,20 +235,29 @@ test.describe('touch H17',()=>{
         const el=document.querySelector('.wake-skip')
         if(!el) return
         obs.disconnect()
-        el.addEventListener('click',()=>{document.documentElement.dataset.tapped='true'},{once:true})
-        const report=(window as Window & {firstButton?:(box:DOMRect)=>void}).firstButton!
-        report(el.getBoundingClientRect().toJSON())
+        el.addEventListener('click', event => {
+          if (event.isTrusted && !performance.getEntriesByName('H17:complete').length)
+            document.documentElement.dataset.tapped='true'
+        },{once:true})
+        const report=(window as Window & {firstButton?:(box:DOMRect)=>Promise<void>}).firstButton!
+        document.documentElement.dataset.touchHeight=String(el.getBoundingClientRect().height)
+        // Keep native pacing on devices. Only the measured software renderer
+        // needs a scheduling barrier for this functional input check.
+        const gl = document.querySelector('canvas')!.getContext('webgl2')!
+        const ext = gl.getExtension('WEBGL_debug_renderer_info')
+        delivering = !!ext && /SwiftShader/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))
+        if (delivering) performance.mark('test:touch-between-frames')
+        void report(el.getBoundingClientRect().toJSON()).finally(() => {
+          delivering = false
+          window.requestAnimationFrame = frame
+        })
       }).observe(document,{subtree:true,childList:true})
     })
-    await page.goto('/?env=V5')
+    await page.goto('/?env=V5&quality=low')
     await enterFarm(page)
-    const box=await position
-    expect(box.height).toBeGreaterThanOrEqual(48)
-    // Send the burst while the same target is on screen. A protocol
-    // round-trip after each gesture can outlast the entire animation.
-    await Promise.all(Array.from({length:3},()=>page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)))
-    await expect(page.locator('html')).toHaveAttribute('data-tap-count','3')
     await page.locator('footer').waitFor()
+    expect(Number(await page.locator('html').getAttribute('data-touch-height'))).toBeGreaterThanOrEqual(48)
+    await expect(page.locator('html')).toHaveAttribute('data-tap-count','3')
     await expect(page.locator('html')).toHaveAttribute('data-tapped','true')
     await expect(page.locator('.place')).toContainText('Nhà gỗ')
     await expect(page.locator('footer [aria-pressed=true]')).toHaveAccessibleName('Bàn tay')
