@@ -1,0 +1,68 @@
+{
+  "commit": "1dd424d66cb6e52defe51ad000e5717389ca0492",
+  "sha256": "3b7373c2f12bfe245488fa240c1f5642d4eae5bbf8d23d493b91dbfd3e28e923",
+  "groups": {
+    "environment": {
+      "dimillian-361417": "lighting global illumination",
+      "adrianabelarde-414464": "house architecture interior floor plan",
+      "odinlovis-125216": "sky clouds lighting scattering",
+      "chetanankola-847505": "water rendering webgpu",
+      "higgsfield-ai-537058": "weather rain simulation",
+      "akionionio-392026": "wooden house exterior modeling",
+      "ivanfioravanti-591154": "water camera webgpu",
+      "teddyaisi-653569": "vegetation forest architecture",
+      "icreatelife-138770": "vegetation tree growth animation",
+      "vraserx-455851": "lighting materials textures panorama",
+      "notjazii-399324": "interior interaction dining room",
+      "blendibyl-062794": "water simulation",
+      "hakimieiqbal-134906": "vegetation trees procedural geometry textures",
+      "leviwoyun-994372": "lake rain night architecture",
+      "mdm420xx-024116": "water ripples reflections lighting",
+      "zyphorrl-921551": "landscape weather seasons",
+      "victornunez-109859": "garden vegetation",
+      "princess414141-238722": "cozy cabin cottage",
+      "itsmeajaykv-456556": "stylized mountain lake cabin exterior",
+      "skynet-tiantian-556907": "garden landscape interaction",
+      "vincentcqjt-414726": "webgl lighting",
+      "0xdeliriumm-689845": "vegetation water refraction fog garden",
+      "dhawalupd-892671": "farmhouse architecture walkthrough",
+      "sammy-capital-992640": "procedural modeling architecture terrace",
+      "raihankhan-rk-794264": "mountain lake village landscape",
+      "ashizawakamome-516315": "vegetation grass terrain procedural",
+      "nehulbuilds-845956": "water shader",
+      "nociw333-489313": "interior room modeling",
+      "lepadphone-067623": "procedural shader glsl webgl"
+    },
+    "animation": {
+      "korodesign-348974": "hand modeling anatomy",
+      "bei351009016-586004": "character rigging materials",
+      "thegreatest-sv-404408": "hand rigging animation",
+      "0x-vetra-995250": "first person hand animation grip camera",
+      "0xkense1-916282": "character hand modeling",
+      "qingzhoucloud-618792": "animal movement first person camera"
+    },
+    "gameplay": {
+      "slopwater-underwater-game": "exploration underwater",
+      "hamidoai1-147030": "walking camera movement wasd",
+      "vib3coded-261602": "cozy village sunset water reflections",
+      "mmaxfan-227372": "village environmental interaction",
+      "looper-in-time-750960": "farm field sunflower driving",
+      "hajimetwi3-964619": "interaction feedback ocean sound",
+      "jason23818126-006818": "fishing island playtesting",
+      "densitylucky-497964": "terrain landscape interaction",
+      "pixverse-105061": "cozy animal interaction kitten"
+    },
+    "ui": {
+      "matteodotsui-561556": "settings toggle transition feedback",
+      "hamerti015-352275": "interface animation motion",
+      "kureakurea01-000928": "game hud slots menu dialogs"
+    },
+    "performance": {
+      "cfenghub-223012": "integrated gpu glsl procedural rendering",
+      "finiyang-016167": "webgl2 file size textures",
+      "qingzhoucloud-959651": "file size rain reflections",
+      "finiyang-336608": "draw calls geometry faces",
+      "sjparthi93-396853": "fish simulation offline rendering"
+    }
+  }
+}
