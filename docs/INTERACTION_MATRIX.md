@@ -1,5 +1,7 @@
 # Ma trận tương tác · Development Kit 1.1
 
+[D134](DECISIONS.md#d134) · Đường vào hiện tại bắt đầu ở Menu chính sau kiểm bản lưu. H17 sau chọn chơi và frame sẵn sàng. Esc lùi một lớp. I mở Túi. Khi có dialog, Tab đi qua điều khiển. Tạm dừng → Cài đặt tách năm nhóm, gồm giảm rung độc lập. [Đối chiếu S01–S44](evidence/10.1/refinement/matrix.md) bổ sung ma trận, chưa đóng ID.
+
 Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo ID. Bảng đầu giữ mốc `6cbf4ab` cho 116 ID gốc, bổ sung P13 và H17 theo [D118](DECISIONS.md#d118), ghi phase chịu trách nhiệm và đường vào đích. Bảng sau quy định phản hồi **đích** và cách nghiệm thu, kể cả phần chưa xây. **Có** giữ và hồi quy, **Nâng** đã có nền nhưng thiếu một phần, **Mới** chưa có hành vi đó. Phase là nơi hoàn thành hoặc kiểm lại, không phải tuyên bố PASS. Biến thể chung một ID phải thử riêng từng đối tượng trong tập. Tổng 118 ID gồm 45 Có, 41 Nâng và 32 Mới. Phân loại dựa trên hành vi chính, không khẳng định mọi cue đích đã có.
 
 | Nhóm ID | Nguồn luật và gate liên quan |

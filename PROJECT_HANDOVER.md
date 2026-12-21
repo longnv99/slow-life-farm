@@ -1,6 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
 
+### D134 · 10.1 Refinement · Dừng chờ duyệt
+
+**Development Acceptance · PARTIAL.** PR #23 đã merge trên main db77a5c. [D134](docs/DECISIONS.md#d134) thay phạm vi chờ của D133 theo D85. [63 cặp](docs/evidence/10.1/refinement/review.html) · [Tái hiện](docs/evidence/10.1/refinement/matrix.md) · [D108](docs/evidence/10.1/refinement/README.md). Kiểm trước khi duyệt bằng hồ sơ mới và hồ sơ có save. Mở Menu → Cài đặt → Chuyển động, vào game rồi thử Esc, I, chuyển kho, Tab, lưu và về menu. Nhánh phase/10.1-ui-refinement. Dừng ở Draft PR, tạm dừng 10.1A.
+
+**Release Acceptance · PARTIAL.** UI-01 timeout và lint bằng chứng cũ còn FAIL. UI-02 targeted qua. Giữ [110 ID và P2](docs/evidence/10.1/refinement/hardware.json) riêng, máy thật UNVERIFIED đến 11. Không đóng gate hay mở phase mới.
+
 ### D133 · 10.1 trong game · Chờ duyệt tích hợp
 
 **Development Acceptance** · Chủ dự án duyệt vòng 2 tại 1ac21a6 gồm D132 và giao riêng tích hợp từ 89eb5eb theo [D133](docs/DECISIONS.md#d133). PR #21 và #22 đã merge. [Ảnh thực tế](docs/evidence/10.1/implementation/review.html) và [kiểm thử, chi phí, phần còn mở](docs/evidence/10.1/implementation/README.md). Giữ scene, giao dịch, H17 và schema. D108 bị chặn ở lint bằng chứng lịch sử. C đạt 373 unit, UI-01 bàn phím và SAVE-01 pending. Giữ FAIL click trên cả hai bản và [hàng đợi 109 ID cùng P1](docs/evidence/10.1/implementation/hardware.json). Dừng ở Draft PR. Chưa mở 10.1A, 10.2, 10.3 hay triển khai phát hành.

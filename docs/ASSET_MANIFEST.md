@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 10.1 Refinement · D134
+
+- 15 WebP bổ sung trong [cozy](../src/ui/cozy/) từ cùng atlas và quyền D131–133, 230.906 byte. Basket, controls, feather, fish, graphics, hand, hen, hoe, home, inspect, leaves, rod, sound, sprout, water. Giữ Be Vietnam Pro. Riêng logo dùng Lobster Two Latin 700 italic 45.508 byte từ bộ Fontsource đã duyệt, giữ nguyên tệp và [OFL](../public/Lobster-Two.txt).
+- Nền [ngang](../src/ui/landing.webp) 471.646 byte và [dọc](../src/ui/tall.webp) 187.778 byte từ scene game V2 High theo D132, ẩn UI. Mắt [-3.9,4.05,-29] hướng [5.75,1.35,-7] hoặc [-4,4,-31] hướng [0.21,-1.35,-9]. Không đổi camera chơi. Chữ, icon và nút menu dựng riêng bằng React.
+- [63 mẫu chủ dự án cung cấp và 63 ảnh kiểm](evidence/10.1/refinement/matrix.md) chỉ để đối chiếu nội bộ. Không nhập evidence vào build. Giữ bước rà quyền phát hành tại 11.
+
 ## 10.1 · D133 · Phạm vi trong game
 
 - [20 WebP](../src/ui/cozy/) lấy theo tọa độ [icons.js](evidence/10.1/soft-glass/icons.js) từ tools, produce và details trong [nguồn đã duyệt](evidence/10.1/soft-glass/system.md). Cắt từng ô giữ alpha, thu cạnh dài tối đa 208 px, riêng hoa 204 và cặp dâu 310, WebP 87. Huy hiệu [crest.svg](../src/ui/cozy/crest.svg) dùng hình học gốc. ImageGen và SVG theo quyền ở vòng 2. Không bổ sung tranh bên thứ ba. Giữ hình game cho cá, món ăn, trứng vịt, len, sữa dê. Xét lại quyền phát hành và độ rõ trên thiết bị đích trước release.
