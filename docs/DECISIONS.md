@@ -610,3 +610,8 @@ Chủ dự án duyệt hình tích hợp 09.9 tại `a65df6d`, cho phép tạo v
 VA-09 và gate 09 vẫn PARTIAL. Không cấp PASS riêng cho VA-04, UX-04, UX-07 hoặc hồi quy từ quyết định duyệt hình tích hợp. Giữ nguyên [D128](evidence/09.9/tests.md), gồm 23 FAIL, 83 hoãn, 16 chưa xác minh và [122 ID](evidence/09.9/hardware.json) theo build cho Phase 11.
 
 **Kết quả trong phạm vi D129** · [UI-00 PARTIAL](evidence/10.0/acceptance.md). [Ưu tiên](evidence/10.0/recommendations.md) và [kết quả chuyển động](evidence/10.0/motion.md) là đầu vào cho các bước sau. Chưa duyệt thiết kế, đổi runtime hay cấp quyền triển khai mới.
+
+<a id="d130"></a>
+## D130 · 21/12/2026 · 10.1 vòng 1, ba hướng giao diện
+
+Chủ dự án cho phép nghiên cứu, dựng và kiểm [ba prototype độc lập](evidence/10.1/concepts/README.md) theo D85 trên kết quả [10.0](evidence/10.0/acceptance.md). Bắt đầu từ 0ab52eb trên PR #21 đang mở. Cho phép commit, push và Draft PR phụ thuộc nhánh audit. Giữ UI-00 PARTIAL, mọi vấn đề và nghĩa vụ cũ. Rủi ro chính là chuyển từ dữ liệu mẫu sang guard thật, tay trên màn nhỏ, phóng chữ và chuyển động. Dừng để chủ dự án chọn hướng, chưa cho áp dụng vào game, triển khai 10.1A, 10.2, merge hay deploy. UI-01 chưa nghiệm thu.
