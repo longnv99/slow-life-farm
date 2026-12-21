@@ -247,6 +247,8 @@ dialog.cozy .settings-body h3 {font-size:25px;min-height:44px}
  dialog.cozy .settings-body h3 {min-height:36px}
 }
 .pause-symbol svg {width:58px;height:58px;stroke:currentColor;display:block;margin:0 auto 7px}
+dialog.cozy.question:has(.credits) p {margin:6px 0 7px}
+dialog.cozy.question .credits a {display:inline-flex;align-items:center;min-height:44px;color:var(--forest);font-weight:700}
 dialog.cozy.question:has(.pause-symbol)::backdrop {background:#141d1870}
 dialog.cozy:is(.question,.confirm) {padding:21px 23px 23px}
 dialog.cozy:is(.question,.confirm) button {min-height:48px}

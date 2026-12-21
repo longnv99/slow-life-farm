@@ -153,9 +153,9 @@ export function traces(air: Surroundings, level: Graphics['level'] = air.budget=
     lines.setDrawRange(0,count)
     points.needsUpdate = alpha.needsUpdate = true
   }
-  function update(p: Point, steady: boolean, smoke = 0) {
+  function update(p: Point, steady: boolean, smoke = 0, reduceHearth = steady) {
     shower(p,steady)
-    motes.update(p,steady,smoke)
+    motes.update(p,steady,reduceHearth ? 0 : smoke)
     marks.count = drops.count = 0
     for (const m of air.prints) {
       const t = m.age/limits.printLife

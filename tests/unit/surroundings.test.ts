@@ -299,6 +299,12 @@ it.each(['low','medium','high'] as const)('VA-08B H08 borrows bounded wind-drive
   }
   view.update(p,true,1)
   expect(motes.count).toBe(0)
+  // Nature and hearth can be limited separately. Legacy steady limits both.
+  view.update(p,true,1,false)
+  expect(smoke()).toHaveLength(n)
+  expect(motes.count).toBe(n)
+  view.update(p,false,1,true)
+  expect(smoke()).toHaveLength(0)
   view.update({x:0,z:-40},false,1)
   expect(smoke()).toHaveLength(0)
   disposeScene(view.group)

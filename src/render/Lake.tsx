@@ -348,7 +348,7 @@ function View(props: Props & { profile: Graphics }) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
-    effects.update(pose.current,reductions.nature,!reductions.hearth && session.fixtures.fire ? session.fixtures.warmth : 0)
+    effects.update(pose.current, reductions.nature, session.fixtures.fire ? session.fixtures.warmth : 0, reductions.hearth)
     uniforms.ringGain.value = reductions.nature ? .42 : 1
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)

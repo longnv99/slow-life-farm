@@ -775,7 +775,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ) : panel === 'about' ? (
           <><Picture name="book"/><h2 id="pause-heading">Slow Life</h2>
             <p>Lakeside Farm Retreat · Tiến trình lưu trên thiết bị này.</p>
-            <p>Three.js · Open-Meteo · <a href="/Be-Vietnam-Pro.txt" target="_blank">Be Vietnam Pro</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a></p>
+            <p className="credits">Three.js · Open-Meteo · <a href="/Be-Vietnam-Pro.txt" target="_blank">Be Vietnam Pro</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a></p>
             <button className="primary" onClick={back}>Quay lại</button></>
         ) : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
