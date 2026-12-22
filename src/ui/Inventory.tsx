@@ -1,3 +1,4 @@
+import { useCompact } from './viewport'
 import { offers, type Purchase } from '../farm/expansion'
 import { species } from '../animals/config'
 import { useRef, useState, useLayoutEffect } from 'react'
@@ -65,6 +66,7 @@ type Props = {
 const verbs = { deposit: 'Cất vào kho', withdraw: 'Lấy ra túi', buy: 'Mua', sell: 'Bán' }
 export function Inventory({ session, mode, close, equip }: Props) {
   const farm = session.inspection
+  const compact = useCompact()
   const shop = mode === 'shop'
   const [summary, showSummary] = useState(false)
   const [support, showSupport] = useState(false)
@@ -142,10 +144,29 @@ export function Inventory({ session, mode, close, equip }: Props) {
       <div className="pair"><button ref={dismiss} disabled={busy} onClick={returnToItems}>Quay lại</button><button className="primary" disabled={!ready || !gift || !gift.ok} onClick={()=>void submit('relief')}>
         Nhận {balance.relief} hạt xà lách</button></div><Toast>{busy?"Đang lưu…":message}</Toast></div>}
   </div>
+  const tabs = (
+    <div className="stock-tabs" role="group" aria-label={shop ? 'Giao dịch' : 'Nơi cất đồ'}>
+      {(shop ? ['Mua vật tư', 'Bán từ túi', 'Mở rộng'] : [bag, home]).map((label, index) => (
+        <Choice
+          key={index} aria-label={label}
+          selected={index === (expanding ? 2 : +second)}
+          disabled={busy || (mode === 'pending' && !!index)}
+          onClick={() => {
+            expand(index === 2)
+            setSecond(index === 1)
+            choose()
+          }}
+        >
+          {shop ? label : <><Picture name={index ? 'chest' : 'bag'} />{index ? 'Kho nhà' : 'Túi của tôi'}</>}
+        </Choice>
+      ))}
+    </div>
+  )
   return (
-    <div className="inventory" aria-busy={busy}>
+    <div className="inventory" data-shop={shop} aria-busy={busy}>
       <div className="stock-title">
         <h2 id="pause-heading"><Picture name={shop ? 'coin' : 'bag'} />{shop ? 'Quầy nông sản' : 'Túi đồ'}</h2>
+        {compact && tabs}
         <button className="wallet" ref={trigger} title="Tổng hợp túi và đàn vật nuôi"
           aria-label="Tổng hợp túi và đàn vật nuôi" disabled={busy} onClick={()=>showSummary(true)}>
           <Picture name="coin" />{farm.money} xu</button>
@@ -156,22 +177,7 @@ export function Inventory({ session, mode, close, equip }: Props) {
       </div>
       <div className="stock-body">
         <div className="stock-list">
-          <div className="stock-tabs" role="group" aria-label={shop ? 'Giao dịch' : 'Nơi cất đồ'}>
-            {(shop ? ['Mua vật tư', 'Bán từ túi', 'Mở rộng'] : [bag, home]).map((label, index) => (
-              <Choice
-                key={index} aria-label={label}
-                selected={index === (expanding ? 2 : +second)}
-                disabled={busy || (mode === 'pending' && !!index)}
-                onClick={() => {
-                  expand(index === 2)
-                  setSecond(index === 1)
-                  choose()
-                }}
-              >
-                {shop ? label : <><Picture name={index ? 'chest' : 'bag'} />{index ? 'Kho nhà' : 'Túi của tôi'}</>}
-              </Choice>
-            ))}
-          </div>
+          {!compact && tabs}
 
           <div className={expanding ? 'stock-grid offers' : 'stock-grid'}>
             {options.map((o) => (
@@ -200,7 +206,7 @@ export function Inventory({ session, mode, close, equip }: Props) {
                 </Choice>
               ))}
             {!expanding && !shop && list.length > 0 &&
-              Array.from({ length: Math.max(0, 15 - list.length) }, (_, i) => <i aria-hidden="true" key={i} />)}
+              Array.from({ length: Math.max(0, (compact ? balance.slots : 15) - list.length) }, (_, i) => <i aria-hidden="true" key={i} />)}
             {!expanding && !list.length && <p>{shop ? 'Túi chưa có món nào để bán.' : 'Chưa có vật phẩm.'}</p>}
           </div>
           <div className="totals">{bag} · {home}</div>
@@ -249,13 +255,14 @@ export function Inventory({ session, mode, close, equip }: Props) {
         </div>
       </div>
       <div className="stock-foot">
-        <div className="balance" ref={receipt} tabIndex={-1}>
+        <div className="balance" data-message={!!(status || gift || mode === "pending")} ref={receipt} tabIndex={-1}>
           <Toast>{status || (gift && !gift.ok ? gift.message : '')}</Toast>
           {gift && gift.ok && <button disabled={busy} onClick={()=>showSupport(true)}>Hạt giống hỗ trợ</button>}
           {!status && !gift && (shop ? <><b>{expanding?'Mở rộng nông trại':second?'Bán từ túi':'Mua vật tư'}</b><br/>{bag}</> :
             <>{mode==='pending'?'Túi đầy · Cá đang chờ':bag}<br/>{home}</>)}
         </div>
         {item && order && <>
+          {compact && <b className="quantity-title">Số lượng</b>}
           <Quantity number={number} busy={busy} change={setNumber}
             maximum={Math.min(maximum, balance.slots * item.stackLimit)} />
           <button className="primary" disabled={!ready || !preview?.ok} onClick={event => { if(event.detail<2) void submit(order) }}>

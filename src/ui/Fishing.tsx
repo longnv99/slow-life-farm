@@ -1,3 +1,4 @@
+import { useCompact } from './viewport'
 import { useEffect, useId, useRef, useState } from 'react'
 import { adjust } from '../inventory/items'
 import { Picture } from './cozy/Cozy'
@@ -78,6 +79,7 @@ export function FishArt({ id }: { id: FishId }) {
 
 type Status = NonNullable<ReturnType<Interaction['hud']>['fishing']>
 export function LineHud({ line, assist, input }: { input:Input; line: Status; assist: boolean }) {
+  const compact = useCompact()
   const { phase, tension, distance, danger } = line
   const high = tension > rod.high,
     low = tension < rod.low
@@ -103,11 +105,11 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
   return (
     <aside className="line-hud card" data-phase={phase}>
       <Picture name="rod"/>
-      <strong aria-live="polite">{instructions[phase]}</strong>
+      <strong aria-live="polite">{compact && phase === 'Bite' ? 'Cá cắn!' : instructions[phase]}</strong>
       <div>
         {assist && 'Hỗ trợ · '}
         {phase === 'Idle' && 'Tối đa '}
-        {distance.toFixed(1)} m{phase === 'Reeling' && ' · Độ căng ' + Math.round(tension) + '%'}
+        {compact && phase === 'Bite' ? 'Còn ' + Math.max(0,line.remaining).toFixed(1) + ' giây' : distance.toFixed(1) + ' m'}{phase === 'Reeling' && ' · Độ căng ' + Math.round(tension) + '%'}
         {phase === 'Charging' && ' · Lực ' + Math.round(amount) + '%'}
       </div>
       {(phase === 'Reeling' || phase === 'Charging') && (
@@ -125,6 +127,7 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
       {phase === 'Waiting' && <button onClick={()=>input.send('cancel')}>Hủy câu</button>}
       {(phase === 'Bite' || phase === 'Reeling') && <button
         onPointerDown={e=>{ e.currentTarget.setPointerCapture(e.pointerId); input.hold(e.pointerId,true) }}
+        onPointerCancel={e=>input.abortHold(e.pointerId)}
         onPointerUp={e=>input.hold(e.pointerId,false)}
         onLostPointerCapture={e=>input.abortHold(e.pointerId)}
         onClick={e=>{if(!e.detail)input.send('act')}}>{phase==='Bite'?'Giật cần':'Thu dây'}</button>}
@@ -134,6 +137,7 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
 }
 
 export function FishPages({ farm }: { farm: Farm }) {
+  const compact = useCompact()
   return (
     <>
       <section className="journal">
@@ -145,7 +149,7 @@ export function FishPages({ farm }: { farm: Farm }) {
             <article key={id}>
               <FishArt id={id} />
               <strong>
-                {fish[id].name} · {rarity(id)}
+                {fish[id].name}{compact ? <span>{rarity(id)}</span> : " · " + rarity(id)}
               </strong>
               <div>{fish[id].habitat}</div>
               <div>

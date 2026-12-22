@@ -1,7 +1,15 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 22/12/2026
 
-### D134 · Draft PR #24 · Final QA · Chờ quyết định của chủ dự án
+### D135 · 10.1 Mobile V3.3 · Chờ review
+
+PR #24 đã merge vào main ở `a4fa9a3`. [Thiết kế và runtime](docs/evidence/10.1/mobile-v33/review.html) · [QA, hàng đợi và hướng dẫn thiết bị](docs/evidence/10.1/mobile-v33/README.md) · [D135](docs/DECISIONS.md#d135). Chỉ cập nhật giao diện mobile và responsive, giữ world v6 và điều khiển. Không mở bước kế tiếp.
+
+**Development Acceptance · PARTIAL.** Đã triển khai phương án A với vùng chạm 44 px. Chủ dự án xem các khác biệt và kiểm còn thiếu trong QA trước khi quyết định merge.
+
+**Release Acceptance · PARTIAL.** Giữ nghĩa vụ thiết bị thật và các lỗi chưa đóng của D134. Đưa hàng đợi hiện tại qua Iris Xe và kiểm Safari iPhone, Chrome Android ở Phase 11 hoặc trước phát hành.
+
+### D134 · PR #24 · Final QA · Lịch sử trước merge
 
 [Final QA](docs/evidence/10.1/refinement/final-qa.md) · [Browser](docs/evidence/10.1/refinement/browser.md) · [Hàng đợi hiện hành](docs/evidence/10.1/refinement/hardware-final24.json). Từ 96010ac chỉ đổi test và hồ sơ. Chủ dự án đã duyệt thiết kế. READY_WITH_DOCUMENTED_HARDWARE_RISKS.
 

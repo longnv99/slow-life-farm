@@ -1,0 +1,59 @@
+ready [ 1.350000160535008, 8.510000295592791, 0.26690183329688766 ]
+reset [ -0, 5.757596749512586e-9, 0 ]
+swap { id: 1, x: 814.078125, y: 236 } { id: 2, x: 76.140625, y: 209 } { id: 3, x: 76.140625, y: 272 }
+before [ [ -0, 5.757596749512586e-9, 0 ], 'false', [] ]
+during [
+  [ 0, -2.0429737994448596, 0 ],
+  'true',
+  [ 'gotpointercapture run', 'gotpointercapture scene' ]
+]
+running [
+  [ '.place', 'Hiên nhà · Chạy', null, 399.65625, 126.6875 ],
+  [ 'header', '10:00\n170\nxu', null, 48.140625, 173.90625 ],
+  [ 'nav', '', null, 699.078125, 176 ],
+  [ '.run', '', 'true', 54.140625, 44 ]
+]
+swapped []
+after [
+  [ 0, -6.371124928853942, 0 ],
+  'false',
+  [
+    'gotpointercapture run',
+    'gotpointercapture scene',
+    'pointercancel scene',
+    'lostpointercapture scene',
+    'pointercancel run',
+    'lostpointercapture run',
+    'gotpointercapture action',
+    'pointercancel action',
+    'lostpointercapture action'
+  ]
+]
+reset [ -0, 5.757596749512586e-9, 0 ]
+QA KeyW 0,-0.04521644799366823,0
+[ 0, -5.271458324717971, 0 ]
+QA KeyD 0.0516466200351715,-5.271458301914716,0
+QA KeyD 5.900928497314452,-5.2714580074347435,0
+[ 11.271458625793457, -5.271458324717971, 0 ]
+QA KeyS 11.271458625793457,-5.226241946019782,0
+[ 11.271458625793457, -3.3281248150522242, 0 ]
+plot-check [ [ 'plot-actions card', 156, 90, 0 ] ]
+inspect [ [ 'plot-actions card', 262, 189, 0 ] ]
+inspection 926 [
+  [ '.plot-actions', 167.140625, 50, 262, 188.75, 0 ],
+  [ '.plot-facts', 175.140625, 95, 246, 92.75, 0 ],
+  [ '.plot-actions>button', 175.140625, 187.75, 96.796875, 44, 0 ],
+  [ '.stick', 767.078125, 219, 94, 94, 0 ],
+  [ '.actions', 51.140625, 191, 100, 126, 0 ],
+  [ 'footer', 331, 277, 264, 44, 0 ]
+]
+inspect-667 [ [ 'plot-actions card', 180, 156, 0 ] ]
+inspection 667 [
+  [ '.plot-actions', 133, 50, 179.5, 156.046875, 0 ],
+  [ '.plot-facts', 141, 95, 163.5, 60.046875, 33 ],
+  [ '.plot-actions>button', 141, 155.046875, 65, 44, 0 ],
+  [ '.stick', 545, 163.0625, 94, 94, 0 ],
+  [ '.actions', 17, 135.0625, 100, 126, 0 ],
+  [ 'footer', 201.5, 221.0625, 264, 44, 0 ]
+]
+uproot [ [ 'cozy confirm', 548, 197, 0 ] ]

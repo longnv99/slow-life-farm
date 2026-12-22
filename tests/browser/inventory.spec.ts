@@ -588,3 +588,89 @@ test('UI-02 menu reads without play and remembers independent motion choices', {
   expect(await page.evaluate(()=>performance.getEntriesByName('H17:start').length)).toBe(0)
   expect(await snapshot(page)).toBeUndefined()
 })
+
+test.describe('Mobile V3.3', () => {
+  test.use({viewport: {width: 926, height: 345}, isMobile: true, hasTouch: true})
+
+  test('UI-01 compact home, settings and toolbar resize before entry', {tag:'@cloud'}, async ({page}) => {
+    await boot(page)
+    await expect(page.locator('.entrance h1')).toBeVisible()
+    await expect(button(page, 'Tiếp tục')).toBeDisabled()
+    await settingsGroup(page, 'Điều khiển')
+    for (const [width,height] of [[926,345],[844,320],[667,285],[390,844],[926,345]] as const) {
+      await page.setViewportSize({width,height})
+      await expect.poll(() => page.locator('.settings').evaluate(dialog => {
+        const rect = dialog.getBoundingClientRect()
+        return rect.top >= 0 && rect.bottom <= innerHeight && rect.width <= innerWidth &&
+          dialog.scrollHeight <= dialog.clientHeight && dialog.scrollWidth <= dialog.clientWidth
+      })).toBe(true)
+    }
+    expect(await page.locator('.group-3').evaluate(e => e.scrollHeight - e.clientHeight)).toBe(0)
+    await button(page,'Quay lại').tap()
+    await expect(page.locator('canvas')).toHaveCount(0)
+  })
+
+  test('UI-04 fixed HUD, nine stable supply targets, pause, bag and journal', {tag:'@cloud'}, async ({page}) => {
+    // A software renderer can spend several seconds between animation frames.
+    test.setTimeout(420_000)
+    const farm = createFarm()
+    farm.money = 12345678
+    await page.addInitScript(key => localStorage.setItem(key,JSON.stringify({
+      schemaVersion:1, savedAt:1, revision:1, data:{sensitivity:1,wake:false}
+    })),storage.settings)
+    const errors = await boot(page, farm, 'V2', true)
+    await enterPlay(page)
+    const tap = async (name: string) => {
+      const target = button(page, name)
+      await expect(target).toBeEnabled()
+      const [x,y] = await target.evaluate(el => {
+        const r = el.getBoundingClientRect()
+        const x = r.left + r.width / 2, y = r.top + r.height / 2
+        if (!el.contains(document.elementFromPoint(x,y))) throw Error('Obstructed button')
+        return [x,y] as const
+      })
+      await page.touchscreen.tap(x,y)
+    }
+    const row = page.locator('nav button:visible')
+    const positions = () => row.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().toJSON()))
+    const before = await positions()
+    expect(before).toHaveLength(4)
+    await tap('Tiện ích')
+    await expect(button(page,'Tiện ích')).toHaveAttribute('aria-expanded','true')
+    expect((await positions()).filter(r => r.y === before[0].y)).toEqual(before)
+    await tap('Ẩn giao diện')
+    await expect(row).toHaveCount(1)
+    await tap('Hiện giao diện')
+    if (await button(page,'Tiện ích').getAttribute('aria-expanded') === 'true') await tap('Tiện ích')
+    await tap('Túi hạt')
+    const slots = page.locator('.supplies button')
+    await expect(slots).toHaveCount(9)
+    const boxes = () => slots.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().toJSON()))
+    const initial = await boxes()
+    for (const [i,rect] of initial.entries()) {
+      expect(rect.y).toBe(initial[0].y)
+      expect(Math.min(rect.height,rect.width)).toBeGreaterThanOrEqual(44)
+      if (i) expect(rect.x).toBeGreaterThanOrEqual(initial[i-1].right)
+      await page.touchscreen.tap(rect.x + rect.width / 2, rect.y + rect.height / 2)
+      await expect(slots.nth(i)).toHaveAttribute('aria-pressed','true')
+      expect(await boxes()).toEqual(initial)
+    }
+    await tap('Tạm dừng')
+    await expect(page.locator('.pause-grid button')).toHaveCount(6)
+    expect(await page.locator('.pause-grid').evaluate(e => e.scrollHeight - e.clientHeight)).toBe(0)
+    await tap('Túi đồ')
+    await expect(page.locator('.stock-grid>*')).toHaveCount(24)
+    for (const css of ['.stock-grid','.stock-detail','.inventory']) {
+      expect(await page.locator(css).evaluate(e => [e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight])).toEqual([0,0])
+    }
+    await expect(page.locator('.stock-detail .quiet')).toBeInViewport({ratio:1})
+    await tap('Tiếp tục')
+    await tap('Nhật ký')
+    for (const name of ['Vườn','Đàn','Bếp','Cá']) {
+      await tap(name)
+      await expect(page.locator('.journal p')).toBeVisible()
+      await expect(page.locator('.bar button')).toBeInViewport({ratio:1})
+    }
+    expect(errors).toEqual([])
+  })
+})

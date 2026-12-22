@@ -685,7 +685,7 @@ test('VA-08A layout, panel, decorations and kitchen retain the cabin journeys',(
 })
 
 test('UI-01 cozy panel and local artwork retain inventory, controls and save coverage', () => {
-  for (const file of ['Entrance.tsx', 'Settings.tsx', 'hud.css', 'play.ts', 'cozy/Cozy.tsx', 'cozy/theme.css', 'cozy/bag.webp', 'cozy/fonts/be-vietnam-pro-latin-500-normal.woff2']) {
+  for (const file of ['Entrance.tsx', 'Settings.tsx', 'hud.css', 'mobile.css', 'viewport.ts', 'cozy/mobile.css', 'cozy/sprint.webp', 'play.ts', 'cozy/Cozy.tsx', 'cozy/theme.css', 'cozy/bag.webp', 'cozy/fonts/be-vietnam-pro-latin-500-normal.woff2']) {
     const result = plan(['src/ui/' + file], { task: 'sub-phase' })
     assert.equal(result.tier, 'T2')
     checkUnits(result, core)

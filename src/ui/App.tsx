@@ -1,3 +1,4 @@
+import { useViewport } from './viewport'
 import { names as ornaments } from '../world/decor'
 import { lazy, Suspense, useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
@@ -55,6 +56,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
 const toolIcons = ['hand', 'hoe', 'seed', 'water', 'basket', 'rod'] as const
 
 export function App({ supported, play }: { supported: boolean; play: PlayRequest }) {
+  const compact = useViewport()
   const [input] = useState(() => new Input())
   const [settings, setSettings] = useState(loadSettings)
   const [running, setRunning] = useState(false)
@@ -207,6 +209,12 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   }, [session, settings.assist])
   const plot = session.inspection.plots[hud.plotId]
   const animal = session.inspection.herd.animals[hud.animal]
+  const canInspect = playing && !stopped && !hud.slot && !session.inventoryPending && session.writable && !session.serving
+  function askRemove() {
+    if (!plot || input.aimId !== plot.id || !session.writable || session.inventoryPending) return
+    setRemove(plot.id)
+    setPaused(true)
+  }
   const removing = farm.plots[remove]?.cropId
   const [fullscreen, setFullscreen] = useState(false)
   const [reset, setReset] = useState(wake.reset)
@@ -531,20 +539,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           {hud.slot===0 && hud.prompt && <button onClick={()=>input.send('act')}>{hud.prompt}</button>}
           {hud.gathering > 0 && <progress aria-label="Đang thu" max={1} value={hud.gathering} />}
         </aside>
-      ) : plot ? (
+      ) : plot && !(compact && (canInspect || hud.slot === 2)) ? (
         <Inspector
           plot={plot}
           farm={session.inspection}
           hand={!stopped && session.writable && !session.inventoryPending && !session.serving && hud.slot === 0}
-          remove={() => {
-            if (input.aimId !== plot.id || !session.writable || session.inventoryPending) return
-            setRemove(plot.id)
-            setPaused(true)
-          }}
+          remove={askRemove}
         />
       ) : null)}
-      {playing && !stopped && plot && !hud.slot && !session.inventoryPending && session.writable && !session.serving &&
-        <PlotActions key={plot.id} plot={plot} farm={farm} input={input} time={session.time}/>}
+      {plot && canInspect &&
+        <PlotActions key={plot.id} plot={plot} farm={farm} input={input} time={session.time} remove={compact ? askRemove : undefined}/>}
       {session.status === 'locked' && !paused && (
         <SaveAlert locked>
           <p>Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại.</p>
@@ -565,7 +569,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       )}
       {session.status !== 'locked' && farm.pendingCatch && <Result session={session} />}
       {inspecting && <>
-      <div className="place">
+      <div className="place" data-running={running}>
         {hud.area}
         {farm.speed !== 1 && ' · ' + farm.speed + '×'}
         {running && ' · Chạy'}
@@ -593,13 +597,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </>}
       {playing && <>
       <nav data-more={more && !hidden}>
-        <button className="utilities" aria-expanded={more} aria-label="Tiện ích" onClick={()=>setMore(!more)}>•••</button>
+        <button className="utilities" aria-expanded={more} aria-label="Tiện ích" onClick={()=>setMore(!more)}><Picture name="moreGold"/></button>
         <button
           aria-label={hidden ? 'Hiện giao diện' : 'Ẩn giao diện'}
           title={'Giao diện (' + keyName(keys.hud) + ')'}
           onClick={() => setHidden((value) => !value)}
         >
-          <Icon name="eye" />
+          {compact ? <Picture name={hidden ? 'closedGold' : 'eyeGold'}/> : <Icon name="eye" />}
         </button>
         <button
           disabled={session.creative}
@@ -630,14 +634,14 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           disabled={line?.locked}
           onClick={() => setReset((n) => n + 1)}
         >
-          <Icon name="reset" />
+          {compact ? <Picture name={'resetGold'}/> : <Icon name="reset" />}
         </button>
         <button ref={pauseButton} aria-label="Tạm dừng" title="Tạm dừng (Esc)" onClick={() => setPaused(true)}>
-          <Icon name="pause" />
+          {compact ? <Picture name={'pauseGold'}/> : <Icon name="pause" />}
         </button>
         {document.fullscreenEnabled && !screenError && (
           <button aria-label={fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'} onClick={toggleScreen}>
-            <Icon name={fullscreen ? 'shrink' : 'expand'} />
+            {compact ? <Picture name={fullscreen ? 'shrinkGold' : 'expandGold'}/> : <Icon name={fullscreen ? 'shrink' : 'expand'} />}
           </button>
         )}
       </nav>
@@ -714,16 +718,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               if (controls.toggleRun) input.run(-1, false)
             }
           }}>
-          {running ? 'Dừng' : 'Chạy'}
+          <Picture name="sprint"/>
         </button>
         <button
           aria-label={line?.locked ? 'Hủy câu' : 'Bỏ dụng cụ'}
           {...activate(() => input.send('cancel'))}
         >
-          <Icon name="cancel" />
+          <Picture name="cancelGold"/>
         </button>
         <button aria-label="Nhảy" {...activate(() => input.jump())}>
-          <Icon name="jump" />
+          <Picture name="leap"/>
         </button>
         <button
           className="action"
@@ -743,17 +747,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             if (e.detail === 0) input.send('act')
           }}
         >
-          {line ? (
-            line.phase === 'Bite' || line.phase === 'Reeling' ? (
-              'Kéo'
-            ) : line.phase === 'Waiting' || line.phase === 'Casting' ? (
-              '…'
-            ) : (
-              'Ném'
-            )
-          ) : (
-            <Picture name={hud.plotId ? toolIcons[hud.slot]! : 'hand'} />
-          )}
+          <Picture name={line
+            ? line.phase === 'Bite' || line.phase === 'Reeling' ? 'reelIn' : 'rod'
+            : hud.plotId ? toolIcons[hud.slot]! : 'hand'} />
         </button>
       </div>
       </>}
@@ -857,7 +853,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
                   <Picture name={icon}/>{title}</button>)}
             </div>
             <button className="primary resume" onClick={resume}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9Z"/></svg>
+              {compact ? <Picture name="playGold"/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9Z"/></svg>}
               Tiếp tục
             </button>
           </>

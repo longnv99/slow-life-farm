@@ -8,7 +8,7 @@ import type { FarmSession } from '../farm/session'
 import { items } from '../inventory/items'
 import { names } from '../world/decor'
 import { FishPages } from './Fishing'
-import { Picture,PanelTitle } from './cozy/Cozy'
+import { Continue, Picture, PanelTitle } from './cozy/Cozy'
 import { Dish } from './Kitchen'
 import './homestead.css'
 
@@ -44,7 +44,7 @@ export function Journal({farm,back,resume}:{farm:Farm;back:()=>void;resume:()=>v
       {pages.map(name=><button key={name} aria-pressed={page===name} onClick={()=>setPage(name)}>{name}</button>)}
     </div>
     {page==='Cá' ? <FishPages farm={farm}/> :
-      <section className="journal notes">
+      <section key={page} className="journal notes">
         {page==='Vườn' && (farm.homestead.crops.length ? farm.homestead.crops.map(id=>
           <article key={id}><Picture name={id}/><strong>{crops[id].name}</strong>
             <div>{crops[id].minutes} phút tới lứa đầu · {crops[id].yield} mỗi lứa</div>
@@ -59,6 +59,6 @@ export function Journal({farm,back,resume}:{farm:Farm;back:()=>void;resume:()=>v
           </article>) : <p>Khi căn bếp thơm mùi món đầu tiên, công thức sẽ được ghi ở đây.</p>)}
       </section>}
     </div>
-    <div className="bar"><span>Nông trại ven hồ</span><button className="primary" onClick={resume}>Tiếp tục</button></div>
+    <div className="bar"><span>Nông trại ven hồ</span><Continue onClick={resume}/></div>
   </>
 }
