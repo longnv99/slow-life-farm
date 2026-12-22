@@ -251,7 +251,7 @@
     & .stock-foot {gap:7px}
   }
 }
-@media(max-height:320px) and (min-width:621px) {
+@media(max-height:320px) and (orientation:landscape) {
   [data-compact] dialog.cozy {--bottom:calc(var(--sb) + 8px)}
   [data-compact] dialog.cozy.ledger {
     & .journal article {min-height:116px;padding-block:4px}
@@ -270,11 +270,6 @@
   }
 }
 @media(max-width:620px) {
-  [data-compact] .entrance {
-    --menu-x:50%;--logo-y:max(9vh,var(--st));
-    & h1 {font-size:50px;transform:translateX(-50%)}
-    & dialog.cozy.landing[open] {transform:translateX(-50%);top:auto;bottom:max(12vh,var(--sb) + 34px)}
-  }
   [data-compact] dialog.cozy {
     --bottom:calc(var(--sb) + 9px);
     &.pause[open] {margin:auto}
@@ -284,7 +279,7 @@
     & .bar {flex-wrap:wrap;gap:0 8px}
     & .bar button {min-width:104px}
     & .bar .stamp {order:3;flex-basis:100%;margin:0 0 5px}
-    & .stock-tabs, & .modes {order:3;width:100%}
+    & .modes {order:3;width:100%}
     &.sky:has(.weather), &.ledger, &.settings, &.market:not(:has(.relief)), &.records:not(:has(.checking)), &.cook, &.keys, &.shelf {height:min(640px,var(--available))}
     &.sky:has(.weather) .weather {grid-template-columns:minmax(0,1fr);row-gap:12px;padding:10px 14px}
     &.sky .modes button {flex:1}
@@ -298,7 +293,30 @@
     &.settings .group-3 {grid-template-columns:100%}
     &.settings .setting-row {min-height:54px;font-size:13px}
     &.settings .setting-row:has(.meter) {min-height:68px}
+  }
+}
+@media(max-width:620px) and (orientation:landscape) {
+  [data-compact] dialog.cozy.settings .category {margin-block:1px}
+  [data-compact] dialog.cozy.settings .category select {height:44px}
+  [data-compact] dialog.cozy.market:not(:has(.relief)) {
+    & .stock-tabs {gap:3px}
+    & .stock-tabs button {padding-inline:5px}
+    & .stock-title {flex-wrap:nowrap;padding-inline:5px}
+    & .stock-title h2 img, & .quantity-title {display:none}
+    & .quantity {grid-template-columns:44px 46px 44px 64px;gap:2px}
+    & .stock-foot .primary {font-size:13px;padding-inline:5px}
+    & .stock-detail strong {font-size:15px}
+  }
+}
+@media(max-width:620px) and (orientation:portrait) {
+  [data-compact] .entrance {
+    --menu-x:50%;--logo-y:max(9vh,var(--st));
+    & h1 {font-size:50px;transform:translateX(-50%)}
+    & dialog.cozy.landing[open] {transform:translateX(-50%);top:auto;bottom:max(12vh,var(--sb) + 34px)}
+  }
+  [data-compact] dialog.cozy {
     &.market:not(:has(.relief)) {
+      & .stock-tabs {order:3;width:100%}
       & .stock-body {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,140px);padding:6px 10px}
       & .stock-detail {border-left:0;border-top:1px solid #99704561;align-content:safe center}
       & .stock-detail .portrait {justify-self:center}

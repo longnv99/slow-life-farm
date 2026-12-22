@@ -223,11 +223,41 @@
   [data-compact] main {--x:max(14px,var(--sl));--xr:max(14px,var(--sr))}
   [data-compact] main .card.plot-actions {left:53%}
 }
+/* A short viewport shares its bottom row with both thumbs. The middle
+   strip may scroll horizontally, but its hit boxes never cover either side. */
+@media(orientation:landscape) and (max-width:700px) {
+  [data-compact] main {
+    & .stick {left:var(--x)}
+    &.swapped .stick {left:auto;right:var(--xr)}
+    & .actions {right:var(--xr);column-gap:0}
+    &.swapped .actions {right:auto;left:var(--x)}
+    & .supplies {max-width:calc(100% - 2 * max(var(--x),var(--xr)) - 198px)}
+    & .card.plot-actions[data-view=actions] {top:calc(var(--y) + 46px);left:var(--x)}
+    & .card.plot-actions[data-view=inspect] {
+      left:calc(var(--x) + 99px);width:min(262px,50% - var(--x) - 111px);padding-inline:4px
+    }
+    & .plot-actions[data-view=inspect]>div {
+      grid-template-rows:minmax(23px,auto) auto;line-height:1.2;padding:2px 0
+    }
+    & .plot-actions[data-view=inspect]>div b {font-size:12px;overflow-wrap:anywhere}
+    & .card.line-hud {width:min(230px,50% - var(--x) - 12px)}
+  }
+}
+/* On low screens the upper row must also clear the plot when hands swap. */
+@media(orientation:landscape) and (max-width:700px) and (max-height:310px) {
+  [data-compact] main .actions {
+    grid-template-rows:44px 50px;
+    & button:nth-child(2) {grid-row:1}
+    & button:nth-child(3), & .action {grid-row:2}
+  }
+}
 @media(max-width:620px) {
   [data-compact] main {--floor:max(22px,var(--sb));--x:max(9px,var(--sl));--xr:max(9px,var(--sr))}
   [data-compact] main header :is(.weather-hud,header>b) {font-size:12px;padding:3px 6px;gap:3px}
   [data-compact] main header .picture {width:18px}
   [data-compact] main header b span {display:none}
+}
+@media(max-width:620px) and (orientation:portrait) {
   [data-compact] main:not(.hidden):is(:has(.line-hud),:has(.place[data-running=true])) .place {top:calc(var(--y) + 101px)}
   [data-compact] main .supplies {max-width:calc(100% - var(--x) - var(--xr))}
   [data-compact] main .actions,[data-compact] main .stick {bottom:calc(var(--floor) + 86px)}
@@ -235,7 +265,7 @@
   [data-compact] main .feedback {max-width:90vw;bottom:calc(var(--floor) + 230px);width:max-content}
   [data-compact] main .card,[data-compact] main .inspector {max-height:30%;width:min(78vw,282px);top:calc(var(--y) + 96px)}
   [data-compact] main .card.plot-actions,[data-compact] main .card.plot-actions[data-view=inspect] {
-    left:50%;transform:translateX(-50%);top:calc(var(--y) + 96px);max-height:calc(var(--vh) * .5 - var(--y) - 114px)
+    left:50%;transform:translateX(-50%);top:calc(var(--y) + 96px);max-height:max(140px,var(--vh) * .5 - var(--y) - 114px)
   }
   [data-compact] main .card.plot-actions[data-view=inspect] {width:min(86vw,258px)}
   [data-compact] main .card.line-hud {top:calc(var(--y) + 143px)}

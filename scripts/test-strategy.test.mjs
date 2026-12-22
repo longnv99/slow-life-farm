@@ -699,3 +699,11 @@ test('P10 plot actions retain gardening, input targeting and inventory journeys'
   checkUnits(p, ['farm', 'gardening', 'target', 'input'])
   for (const suite of ['gardening', 'target', 'inventory']) includes(p, suite)
 })
+
+test('UI-04 compact layout fixes select the small landscape regression', () => {
+  for (const file of ['mobile.css', 'cozy/mobile.css', 'inventory.css']) {
+    const result = plan(['src/ui/' + file], {task:'fix'})
+    includes(result, 'inventory')
+    assert.match('chromium inventory.spec.ts Mobile V3.3 UI-04 small landscape', new RegExp(browserFilter(result)[1]))
+  }
+})
