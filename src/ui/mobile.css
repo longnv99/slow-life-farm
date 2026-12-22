@@ -154,28 +154,46 @@
   grid-area:1/3/3/4;padding:0;align-items:start;line-height:25px;color:#ffce67;font-size:19px;
   background:radial-gradient(circle at 50% 13px,#19351f 10px,transparent 11px);border:0;box-shadow:none
 }
-[data-compact] main .card.plot-actions>button {height:auto;min-height:44px;font-size:13px;margin:0;justify-content:center}
-[data-compact] main .plot-actions[data-view=actions]>button {
-  position:relative;isolation:isolate;width:44px;height:44px;padding:0;gap:0;
-  font-size:0;border:0;background:none;box-shadow:none
+[data-compact] main .card.plot-actions>button {
+  position:relative;isolation:isolate;width:var(--hit);height:var(--hit);min-height:var(--hit);
+  padding:0;margin:0;gap:0;justify-content:center;font-size:0;border:0;background:none;box-shadow:none
 }
-[data-compact] main .plot-actions[data-view=actions]>button::before {
+[data-compact] main .plot-actions>button::before {
   content:'';position:absolute;inset:5px;z-index:-1;background:var(--milk);border:1px solid white;border-radius:11px;box-shadow:var(--shine)
 }
-[data-compact] main .plot-actions[data-view=actions]>button:first-of-type::before {background:var(--green);border-color:#ffce73}
+[data-compact] main .plot-actions[data-view=actions]>button:first-of-type::before,
+[data-compact] main .plot-actions[data-view=inspect]>button:last-of-type::before {background:var(--green);border-color:#ffce73}
 [data-compact] main .plot-actions>button .picture {width:23px}
 [data-compact] main .card.plot-actions[data-view=inspect] {
   /* Keep the lower corners free for either stick placement. Only facts scroll. */
-  display:grid;grid-template-columns:minmax(65px,2fr) minmax(0,3fr);grid-template-rows:auto minmax(0,1fr) auto;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto;
   top:calc(var(--y) + 46px);left:calc(var(--x) + 119px);
-  width:min(262px,50% - var(--x) - 140px);padding:0 7px 6px;
+  width:min(262px,50% - var(--x) - 140px);padding:0 7px;
+  max-height:calc(var(--vh) - var(--y) - var(--floor) - 96px);
   &>div, & .plot-facts, &>button:only-of-type {grid-column:1/-1}
-  & .plot-facts {min-width:0;overflow:auto;overscroll-behavior:contain;padding:4px;line-height:1.38}
+  & .plot-facts {min-width:0;overflow:auto;overscroll-behavior:contain;padding:3px;line-height:1.38}
   & .plot-facts strong {display:none}
-  &>button {font-size:12px;padding:2px}
-  &>button:not(:only-of-type):first-of-type {background:var(--milk);color:#7a371b;border-color:#fff7de}
-  &>button:last-of-type {background:var(--green);color:#fff8de}
+  &>button {justify-self:end}
+  &>button:last-of-type {justify-self:start}
+  &>button:only-of-type {justify-self:center}
 }
+@media (max-height:330px) {
+  [data-compact] main .card.plot-actions[data-view=inspect] .plot-facts {
+    font-size:12px;line-height:1.25;padding:2px;
+    & progress {height:8px;margin:1px 0}
+  }
+}
+[data-compact] .action-icon {
+  display:grid;place-items:center;position:relative;pointer-events:none;
+}
+[data-compact] :is(main .card,dialog.cozy) button .action-icon .picture {width:24px;margin:0}
+[data-compact] :is(main .card,dialog.cozy) button .action-icon .picture + .picture {
+  position:absolute;bottom:-3px;right:-4px;width:15px;padding:2px;border-radius:50%;background:#913918
+}
+[data-compact] dialog.cozy button .action-icon[data-badge=backGold] .picture + .picture {background:#24452c}
+[data-compact] dialog.cozy:is(.confirm,.landed) .pair {justify-content:center;gap:18px}
+[data-compact] dialog.cozy:is(.confirm,.landed) .pair button:has(.action-icon) {flex:0 0 72px}
+[data-compact] dialog.cozy.confirm {width:410px;text-align:center}
 [data-compact] main .plot-actions>div b {padding:0}
 [data-compact] main.swapped .card:is(.animal-info,.meal-hud,.drinks,.arrange) {
   max-height:calc(var(--vh) - var(--y) - var(--floor) - 190px)
@@ -189,15 +207,14 @@
 [data-compact] main .card.line-hud>img {position:static;grid-row:1/3;align-self:center;margin:0;width:30px}
 [data-compact] main .card.line-hud strong {padding:0;margin:0;align-self:end;font-size:13px}
 [data-compact] main .card.line-hud>div:not(.line-meter,.risk) {grid-area:2/2;padding:0;align-self:start}
-[data-compact] main .card.line-hud>button {grid-area:1/3/3/4;min-height:44px;height:44px;width:82px;margin:0;font-size:13px;
+[data-compact] main .card.line-hud>button {grid-area:1/3/3/4;min-height:var(--hit);height:var(--hit);width:var(--hit);margin:0;touch-action:none;
   position:relative;isolation:isolate;background:none;border:0;box-shadow:none;padding:0
 }
 [data-compact] main .card.line-hud>button::before {
-  content:'';position:absolute;inset:6px 0;background:var(--green);border-radius:18px;border:1px solid #ffce6e;
+  content:'';position:absolute;inset:4px;background:var(--green);border-radius:50%;border:1px solid #ffce6e;
   z-index:-1;box-shadow:var(--shine)
 }
-[data-compact] main .line-hud[data-phase=Waiting]>button {color:var(--dark)}
-[data-compact] main .line-hud[data-phase=Waiting]>button::before {background:var(--milk);border-color:#fffcec}
+[data-compact] main .line-hud[data-phase=Waiting]>button::before {background:var(--hud)}
 [data-compact] main .card.line-hud .line-meter {grid-column:1/-1;margin:6px}
 [data-compact] main:has(.line-hud) .feedback {bottom:calc(var(--floor) + 48px);top:auto}
 @media(max-width:780px) {

@@ -1,5 +1,7 @@
 # Mobile V3.3 A · Phase 10
 
+**Cập nhật sau 229f127** · [Xem nút mới trước và sau](actions/review.html) · [QA và hàng đợi hiện tại](actions/README.md). Phần dưới giữ bằng chứng của lượt gốc.
+
 [Đối chiếu 13 màn](review.html) · [Hình do chủ dự án cung cấp](target/) · [Ảnh game](runtime/) · [Trước sửa](before/) · [Kiểm tra thêm](checks/) · [Biểu tượng](icons.json)
 
 Ngày 22/12/2026. Base `a4fa9a367133cfa17d689bfe52744c2a74cc7c47` trên main sau #24. Phạm vi D135 chỉ là bản sửa giao diện. Không thay đổi logic game, lưu, renderer, thời gian hay dữ liệu thời tiết. Giữ mốc dừng D134.

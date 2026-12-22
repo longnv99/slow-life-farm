@@ -11,6 +11,19 @@ export function Picture({ name }: { name: Icon }) {
   return <img className="picture" alt="" draggable={false} src={images['./' + name + '.webp']} />
 }
 
+// Keep the native button (and its pointer capture) when the action or viewport changes.
+export function ActionButton({ label, icon, badge, ...props }: Omit<ComponentProps<'button'>, 'children'> & {
+  label: string; icon: Icon; badge?: 'cancelGold' | 'backGold'
+}) {
+  const compact = useCompact()
+  return <button {...props} aria-label={label} title={compact ? label : undefined}>
+    {compact ? <span className="action-icon" data-badge={badge}>
+      <Picture name={icon}/>
+      {badge && <Picture name={badge}/>}
+    </span> : label}
+  </button>
+}
+
 export function Choice({ selected, ...props }: ComponentProps<'button'> & { selected: boolean }) {
   return <button type="button" aria-pressed={selected} {...props} />
 }

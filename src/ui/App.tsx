@@ -10,7 +10,7 @@ import { care, species } from '../animals/config'
 import { crops } from '../farm/config'
 import { Inventory } from './Inventory'
 import { Kitchen, MealHud } from './Kitchen'
-import { PauseTitle, Picture, SaveAlert, Warning } from './cozy/Cozy'
+import { ActionButton, PauseTitle, Picture, SaveAlert, Warning } from './cozy/Cozy'
 import { Saves } from './Saves'
 import type { Interaction } from '../world/interaction'
 import { activate, PlotActions, Inspector, Supplies } from './Garden'
@@ -827,21 +827,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             <Warning />
             <h2 id="pause-heading">Nhổ {crops[removing].name.toLowerCase()}?</h2>
             <p>Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.</p>
-            <div className="pair"><button
-              onClick={() => {
-                resume()
-              }}
-            >
-              Giữ cây
-            </button>
-            <button className="danger"
-              onClick={() => {
-                session.perform(remove, 'remove', removing)
-                resume()
-              }}
-            >
-              Xác nhận nhổ
-            </button></div>
+            <div className="pair">
+              <ActionButton label="Giữ cây" icon="backGold" className={compact ? 'primary' : undefined} onClick={() => resume()}/>
+              <ActionButton label="Xác nhận nhổ" icon="sprout" badge="cancelGold" className="danger"
+                onClick={() => {
+                  session.perform(remove, 'remove', removing)
+                  resume()
+                }}
+              />
+            </div>
           </>
         ) : (
           <>

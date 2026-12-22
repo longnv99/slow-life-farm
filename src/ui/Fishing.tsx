@@ -1,7 +1,7 @@
 import { useCompact } from './viewport'
 import { useEffect, useId, useRef, useState } from 'react'
 import { adjust } from '../inventory/items'
-import { Picture } from './cozy/Cozy'
+import { ActionButton, Picture } from './cozy/Cozy'
 import type { Input } from '../input/input'
 import { Inventory } from './Inventory'
 import { Saves } from './Saves'
@@ -124,13 +124,14 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
           <i style={{ left: amount + '%' }} />
         </div>
       )}
-      {phase === 'Waiting' && <button onClick={()=>input.send('cancel')}>Hủy câu</button>}
-      {(phase === 'Bite' || phase === 'Reeling') && <button
+      {phase === 'Waiting' && <ActionButton label="Hủy câu" icon="cancelGold" onClick={()=>input.send('cancel')}/>}
+      {(phase === 'Bite' || phase === 'Reeling') && <ActionButton
+        label={phase === 'Bite' ? 'Giật cần' : 'Thu dây'} icon="reelIn"
         onPointerDown={e=>{ e.currentTarget.setPointerCapture(e.pointerId); input.hold(e.pointerId,true) }}
         onPointerCancel={e=>input.abortHold(e.pointerId)}
         onPointerUp={e=>input.hold(e.pointerId,false)}
         onLostPointerCapture={e=>input.abortHold(e.pointerId)}
-        onClick={e=>{if(!e.detail)input.send('act')}}>{phase==='Bite'?'Giật cần':'Thu dây'}</button>}
+        onClick={e=>{if(!e.detail)input.send('act')}}/>}
       {phase === 'Reeling' && danger > 0 && <div className="risk" style={{ width: danger * 100 + '%' }} />}
     </aside>
   )
@@ -216,10 +217,10 @@ export function Result({ session }: { session: FarmSession }) {
         session.savingCatch && <p>Đang ghi vào sổ…</p>
       )}
       <div className="pair">
-        <button disabled={blocked} onClick={() => session.decide(c.id, false)}>Thả cá</button>
+        <ActionButton label="Thả cá" icon="fish" badge="backGold" disabled={blocked} onClick={() => session.decide(c.id, false)}/>
         {session.status === 'error' ? <button onClick={() => setPanel('save')}>Lưu & khôi phục</button> :
-          full ? <button className="primary" disabled={blocked} onClick={() => setPanel('storage')}>Cất đồ vào kho</button> :
-          <button className="primary" disabled={blocked} onClick={() => session.decide(c.id, true)}>Giữ cá</button>}
+          full ? <ActionButton label="Cất đồ vào kho" icon="chest" className="primary" disabled={blocked} onClick={() => setPanel('storage')}/> :
+          <ActionButton label="Giữ cá" icon="bag" className="primary" disabled={blocked} onClick={() => session.decide(c.id, true)}/>}
       </div>
     </dialog>
   )

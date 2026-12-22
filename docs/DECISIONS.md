@@ -657,3 +657,4 @@ Chủ dự án duyệt bộ mobile V3.3 sau khi #24 vào main ở `a4fa9a3`. [13
 - Giữ nguồn điều kiện thao tác ở game. Nhổ cây ở phần chi tiết qua kính lúp trên mobile và vẫn cần xác nhận. Chỉ thu gọn thời tiết trên HUD, giữ quyền vị trí chủ động, nguồn và giấy phép trong bảng.
 - **Development Acceptance · PARTIAL.** Xem [QA](evidence/10.1/mobile-v33/README.md) và các giới hạn D108. Dừng ở bản sửa mobile, chờ review của chủ dự án.
 - **Release Acceptance · PARTIAL.** Giữ các vấn đề cũ và kiểm trên thiết bị ở Phase 11, gồm vùng khuyết và toolbar Safari, Android, bàn phím, đa chạm, phóng chữ và đo P1 trên Iris Xe.
+- Sau 229f127, chủ dự án yêu cầu dùng biểu tượng cho thao tác trên thẻ cây và câu cá. [Bản cập nhật](evidence/10.1/mobile-v33/actions/review.html) giữ câu hỏi xác nhận nhổ và nhãn truy cập tiếng Việt. Dùng lại các ảnh có sẵn, không thay đổi điều kiện hành động.

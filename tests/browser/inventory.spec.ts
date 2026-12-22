@@ -341,6 +341,20 @@ test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page })
   f.inventory.lettuce = 1980
   const errors = await open(page, f)
   await expect(button(page, 'Giữ cá')).toHaveCount(0)
+  const desktop = page.viewportSize()!
+  async function checkCatchActions(second: string) {
+    await page.setViewportSize({ width: 667, height: 285 })
+    for (const name of ['Thả cá', second]) {
+      const action = button(page, name)
+      await expect(action).toHaveText('')
+      await expect(action.locator('img').first()).toBeVisible()
+      const rect = (await action.boundingBox())!
+      expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(44)
+    }
+    await page.setViewportSize(desktop)
+    for (const name of ['Thả cá', second]) await expect(button(page, name)).toHaveText(name)
+  }
+  await checkCatchActions('Cất đồ vào kho')
   await button(page, 'Cất đồ vào kho').click()
   await button(page, 'Hạt cà rốt').click()
   await button(page, 'Tất cả').click()
@@ -356,6 +370,7 @@ test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page })
   await waitForCatch(page)
   expect(await snapshot(reader)).toEqual(deposited)
   await expect(button(page, 'Giữ cá')).toBeEnabled()
+  await checkCatchActions('Giữ cá')
   await button(page, 'Giữ cá').dblclick()
   await expect.poll(async () => (await snapshot(reader))?.data.pendingCatch).toBeNull()
   const data = (await snapshot(reader))!.data

@@ -4,7 +4,7 @@ import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
 import type { Input, Supply } from '../input/input'
 import { useCompact } from './viewport'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Picture } from './cozy/Cozy'
+import { ActionButton, Picture } from './cozy/Cozy'
 import type { PointerEvent, MouseEvent } from 'react'
 import { ids, fish } from '../fishing/config'
 import { FishArt } from './Fishing'
@@ -248,8 +248,8 @@ export function PlotActions({plot, farm, input, time, remove}: {remove: (() => v
       <section className="plot-facts" aria-live="polite">
         <PlotFacts plot={plot} farm={farm} expanded/>
       </section>
-      {remove && crop && <button onClick={remove}>Nhổ cây</button>}
-      <button onClick={() => setView('actions')}>Quay lại thao tác</button>
+      {remove && crop && <ActionButton label="Nhổ cây" icon="sprout" badge="cancelGold" onClick={remove}/>}
+      <ActionButton label="Quay lại thao tác" icon="backGold" onClick={() => setView('actions')}/>
     </> : <>
       {options['plot:till'] && <button onClick={() => run('plot:till')}><Picture name="hoe"/>Xới đất</button>}
       {options['plot:seeds'] && <button onClick={() => run('plot:seeds')}><Picture name="seed"/>Chọn hạt</button>}
