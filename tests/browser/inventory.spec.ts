@@ -684,23 +684,33 @@ test.describe('Mobile V3.3', () => {
     await controls(page,false)(11.09,-2,.13)
     const plot = page.locator('.plot-actions')
     await expect(button(page,'Xem cây')).toBeVisible()
-    const sizes = [[568,320],[600,285],[620,320],[621,320],[667,285],[320,568],[568,320]] as const
+    const sizes = [
+      [568,320],[600,285,true],[620,320],[621,320],[667,285,true],[844,320,true],
+      [926,345,true],[320,568],[568,320,true]
+    ] as const
     const geometry = async (mode:'actions'|'inspect'|'seeds') => {
-      for (const [width,height] of sizes) {
+      for (const [width,height,insets=false] of sizes) {
         await page.setViewportSize({width,height})
         await expect.poll(() => page.locator('main').evaluate(el => el.clientHeight)).toBe(height)
-        const result = await page.evaluate(mode => {
+        const result = await page.evaluate(({mode,insets}) => {
           function rect(selector:string) {
             const el=document.querySelector<HTMLElement>(selector)!
             const {x,y,width,height}=el.getBoundingClientRect()
             return {x,y,width,height,scroll:el.scrollHeight-el.clientHeight}
           }
+          // Exercise both the toolbar and the home indicator without a device-specific CSS rule.
+          const [side,top,bottom] = insets ? [54,8,34] as const : [0,0,0] as const
+          for (const [key,value] of Object.entries({'--sl':side,'--sr':side,'--st':top,'--sb':bottom})) {
+            if (insets) document.documentElement.style.setProperty(key,value+'px')
+            else document.documentElement.style.removeProperty(key)
+          }
           const panel=mode==='seeds'?'.supplies':'.plot-actions'
-          const selectors=[panel,'.stick','.actions','footer','header','nav']
+          const selectors=[panel,'.stick','.actions','footer','header','nav','.aim']
+          if (mode==='seeds') selectors.push('.supply-label')
           const boxes=selectors.map(rect)
           const issues:string[]=[]
           for (const [i,a] of boxes.entries()) {
-            if (a.x<0 || a.y<0 || a.x+a.width>innerWidth+.5 || a.y+a.height>innerHeight+.5 || !a.height)
+            if (a.x<side || a.y<top || a.x+a.width>innerWidth-side+.5 || a.y+a.height>innerHeight-bottom+.5 || !a.height)
               issues.push('bounds '+selectors[i])
             for (const [j,b] of boxes.entries()) {
               if (i<j && Math.min(a.x+a.width,b.x+b.width)>Math.max(a.x,b.x)+.5 &&
@@ -722,16 +732,19 @@ test.describe('Mobile V3.3', () => {
                 issues.push('button clipped '+(el.getAttribute('aria-label')||el.textContent))
             }
           }
-          return {issues,card,facts}
-        },mode)
-        if (width===568 && mode!=='seeds') {
+          return {issues,card,facts,boxes}
+        },{mode,insets})
+        if ((width===844 && mode==='actions') || (width===600 && mode==='seeds') || (width===568 && !insets && mode==='inspect')) {
           await page.screenshot({path:info.outputPath(mode+'.png')})
-          console.log('plot geometry',mode,JSON.stringify(result))
         }
+        console.log('geometry',mode,width,height,insets,JSON.stringify(result))
         expect.soft(result.issues,mode+' '+width+'×'+height+' '+JSON.stringify(result)).toEqual([])
       }
     }
+    await tap('Tiện ích')
+    await expect(page.locator('nav')).toHaveAttribute('data-more','true')
     await geometry('actions')
+    await tap('Tiện ích')
     await page.setViewportSize({width:926,height:345})
     await tap('Xem cây')
     await expect(plot).toHaveAttribute('data-view','inspect')

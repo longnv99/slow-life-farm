@@ -223,6 +223,14 @@
   [data-compact] main {--x:max(14px,var(--sl));--xr:max(14px,var(--sr))}
   [data-compact] main .card.plot-actions {left:53%}
 }
+/* Expanded utilities occupy two 44px rows. Narrow landscapes put the
+   plot on the opposite side, so they don't need this vertical offset. */
+@media(width > 700px) {
+  [data-compact] main:has(nav[data-more=true]) .card.plot-actions[data-view=actions] {
+    top:max(26%,var(--y) + 90px)
+  }
+}
+[data-compact] main:has(nav[data-more=true]) .show-actions {top:max(32%,var(--y) + 90px)}
 /* A short viewport shares its bottom row with both thumbs. The middle
    strip may scroll horizontally, but its hit boxes never cover either side. */
 @media(orientation:landscape) and (max-width:700px) {
@@ -242,6 +250,10 @@
     & .plot-actions[data-view=inspect]>div b {font-size:12px;overflow-wrap:anywhere}
     & .card.line-hud {width:min(230px,50% - var(--x) - 12px)}
   }
+}
+/* Leave the reticle clear even with the home indicator below the strip. */
+@media(orientation:landscape) and (max-height:320px) {
+  [data-compact] .supply-label {bottom:calc(50% + 12px)}
 }
 /* On low screens the upper row must also clear the plot when hands swap. */
 @media(orientation:landscape) and (max-width:700px) and (max-height:310px) {
