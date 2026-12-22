@@ -651,6 +651,8 @@ Chủ dự án duyệt trọn bộ Slow-Life-10.1-Refinement, 63 ảnh cho S01�
 <a id="d135"></a>
 ## D135 · 22/12/2026 · 10.1 Mobile V3.3, phương án A
 
+**PR #25, kiểm tra cuối.** Tách ngang và dọc theo không gian có thể sử dụng. Giữ vùng chạm UI-01 và kích thước đã duyệt ở 926 × 345. Theo quyết định của chủ dự án, ghi kiểm máy thật vào checklist Phase 11. Không mở Phase 11 hoặc thay gate. [Kết quả và quyết định nghiệm thu](evidence/10.1/mobile-v33/final/README.md).
+
 Chủ dự án duyệt bộ mobile V3.3 sau khi #24 vào main ở `a4fa9a3`. [13 mẫu và ảnh game](evidence/10.1/mobile-v33/review.html) thay hướng dẫn hình ảnh mobile tương ứng của D134. Desktop tiếp tục theo D134. Chỉ triển khai giao diện và kiểm thử Phase 10 trong phạm vi này. Không mở 10.1A, 10.2 hoặc Phase 11.
 
 - Dùng CSS px trên vùng hiển thị thực, chừa bốn cạnh an toàn. Ảnh mẫu 1852 × 690 tương ứng 926 × 345. Giữ bề mặt kính và kích thước hình, tăng bước giữa các ô 36 lên 44 px theo UI-01. Lưới vật tư một dòng, tự cuộn tới ô chọn khi thiếu chỗ. Tiêu đề và chân bảng nằm ngoài vùng cuộn nội dung.

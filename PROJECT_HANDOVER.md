@@ -3,6 +3,8 @@
 
 ### D135 · 10.1 Mobile V3.3 · Chờ review
 
+[PR #25](https://github.com/longnv99/slow-life-farm/pull/25) · [Đối chiếu](docs/evidence/10.1/mobile-v33/final/review.html) · [QA bản 0a47674](docs/evidence/10.1/mobile-v33/final/README.md). Chromium 28 PASS · 2 FAIL · 44 BLOCKED_ENVIRONMENT · 42 DEFERRED_HARDWARE · 0 UNVERIFIED. Development và Release đều PARTIAL. Giữ Draft, hai lỗi walk có đối chứng main. Chuyển QA máy thật sang checklist Phase 11, chưa mở phase và chưa merge.
+
 PR #24 đã merge vào main ở `a4fa9a3`. [Thiết kế và runtime](docs/evidence/10.1/mobile-v33/review.html) · [QA, hàng đợi và hướng dẫn thiết bị](docs/evidence/10.1/mobile-v33/README.md) · [D135](docs/DECISIONS.md#d135). Chỉ cập nhật giao diện mobile và responsive, giữ world v6 và điều khiển. Không mở bước kế tiếp.
 
 Sau fe7f962, thẻ luống căn lại nút đóng và chỉ hiện độ ẩm một lần. [Đối chiếu, QA và hàng đợi mv33plot](docs/evidence/10.1/mobile-v33/plot/README.md). Giữ hai lỗi di chuyển PB-02 và P08.
