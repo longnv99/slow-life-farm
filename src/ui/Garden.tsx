@@ -49,8 +49,11 @@ export function Inspector({
   )
 }
 
-function PlotFacts({plot, farm, expanded = false}: {plot: Plot; farm: Farm; expanded?: boolean}) {
+function PlotFacts({plot, farm, expanded = false, moistureInHeader = false}: {
+  plot: Plot; farm: Farm; expanded?: boolean; moistureInHeader?: boolean
+}) {
   const crop = plot.cropId && crops[plot.cropId]
+  const soil = plot.moisture < balance.dry ? 'Đất khô' : 'Đủ ẩm'
   const speed = rate(plot)
   const minutes = crop && (crop.minutes - plot.growthMinutes) / speed / farm.speed
   const phase = stage(plot)
@@ -63,10 +66,10 @@ function PlotFacts({plot, farm, expanded = false}: {plot: Plot; farm: Farm; expa
       </strong>
       {plot.tilled ? (
         <>
-          <div>
-            Ẩm {Math.round(plot.moisture)}% · {plot.moisture < balance.dry ? 'Đất khô' : 'Đủ ẩm'}
+          {!moistureInHeader && <div>
+            Ẩm {Math.round(plot.moisture)}% · {soil}
             {!expanded && plot.fertilized && ' · Đã bón'}
-          </div>
+          </div>}
           {crop && (
             <>
               <progress aria-label="Sinh trưởng" value={plot.growthMinutes} max={crop.minutes} />
@@ -84,6 +87,7 @@ function PlotFacts({plot, farm, expanded = false}: {plot: Plot; farm: Farm; expa
         <div>Dùng cuốc để xới đất</div>
       )}
       {expanded && <div>{!plot.tilled && 'Ẩm ' + Math.round(plot.moisture) + '% · '}
+        {moistureInHeader && soil + ' · '}
         {plot.fertilized ? 'Đã bón phân' : 'Chưa bón phân'}</div>}
     </>
   )
@@ -234,6 +238,7 @@ export function Bag({ farm }: { farm: Farm }) {
 export function PlotActions({plot, farm, input, time, remove}: {remove: (() => void) | undefined; plot: Plot; farm: Farm; input: Input; time: number}) {
   const [view, setView] = useState<'actions' | 'inspect' | 'closed'>('actions')
   const crop = plot.cropId && crops[plot.cropId]
+  const moistureInHeader = !!remove && plot.tilled
   const options = plotActions(farm, plot, time)
   function run(action: PlotAction) {
     if (input.aimId !== plot.id || !options[action]) return
@@ -242,11 +247,14 @@ export function PlotActions({plot, farm, input, time, remove}: {remove: (() => v
   if (view === 'closed') return <button className="show-actions" onClick={() => setView('actions')}>Thao tác</button>
   return <aside data-wide={crop && crop.name.length > 9} data-view={view} className="plot-actions card" aria-label="Thao tác trên luống">
     <div><Picture name={plot.cropId || 'sprout'}/><b>{crop ? crop.name : names[stage(plot)]}</b>
-      {remove && plot.tilled && <span>{crop && names[stage(plot)] + ' · '}Ẩm {Math.round(plot.moisture)}%</span>}
-      <button aria-label="Đóng thao tác" onClick={() => setView('closed')}>×</button></div>
+      {moistureInHeader && <span>{crop && names[stage(plot)] + ' · '}Ẩm {Math.round(plot.moisture)}%</span>}
+      <button aria-label="Đóng thao tác" onClick={() => setView('closed')}>
+        {remove ? <Picture name="cancelGold"/> : '×'}
+      </button>
+    </div>
     {view === 'inspect' ? <>
       <section className="plot-facts" aria-live="polite">
-        <PlotFacts plot={plot} farm={farm} expanded/>
+        <PlotFacts plot={plot} farm={farm} expanded moistureInHeader={moistureInHeader}/>
       </section>
       {remove && crop && <ActionButton label="Nhổ cây" icon="sprout" badge="cancelGold" onClick={remove}/>}
       <ActionButton label="Quay lại thao tác" icon="backGold" onClick={() => setView('actions')}/>

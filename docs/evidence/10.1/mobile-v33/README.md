@@ -1,5 +1,7 @@
 # Mobile V3.3 A · Phase 10
 
+**Sau fe7f962** · [Căn nút đóng và chữ trong thẻ luống](plot/review.html) · [QA và hàng đợi mới](plot/README.md).
+
 **Cập nhật sau 229f127** · [Xem nút mới trước và sau](actions/review.html) · [QA và hàng đợi hiện tại](actions/README.md). Phần dưới giữ bằng chứng của lượt gốc.
 
 [Đối chiếu 13 màn](review.html) · [Hình do chủ dự án cung cấp](target/) · [Ảnh game](runtime/) · [Trước sửa](before/) · [Kiểm tra thêm](checks/) · [Biểu tượng](icons.json)

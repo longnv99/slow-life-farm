@@ -5,6 +5,8 @@
 
 PR #24 đã merge vào main ở `a4fa9a3`. [Thiết kế và runtime](docs/evidence/10.1/mobile-v33/review.html) · [QA, hàng đợi và hướng dẫn thiết bị](docs/evidence/10.1/mobile-v33/README.md) · [D135](docs/DECISIONS.md#d135). Chỉ cập nhật giao diện mobile và responsive, giữ world v6 và điều khiển. Không mở bước kế tiếp.
 
+Sau fe7f962, thẻ luống căn lại nút đóng và chỉ hiện độ ẩm một lần. [Đối chiếu, QA và hàng đợi mv33plot](docs/evidence/10.1/mobile-v33/plot/README.md). Giữ hai lỗi di chuyển PB-02 và P08.
+
 Sau 229f127, các nút trên thẻ cây, hộp xác nhận nhổ và câu cá dùng biểu tượng ở giao diện gọn. [Ảnh và QA mới](docs/evidence/10.1/mobile-v33/actions/README.md) kèm hàng đợi mv33icons. PB-02 và P08 vẫn FAIL tại bước di chuyển.
 
 **Development Acceptance · PARTIAL.** Đã triển khai phương án A với vùng chạm 44 px. Chủ dự án xem các khác biệt và kiểm còn thiếu trong QA trước khi quyết định merge.
