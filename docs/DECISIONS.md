@@ -647,3 +647,16 @@ Chủ dự án duyệt trọn bộ Slow-Life-10.1-Refinement, 63 ảnh cho S01�
 **Development Acceptance · PARTIAL.** Theo D85, thay điểm dừng D133 trong phạm vi 63 ảnh. Được triển khai độc lập menu trước game, HUD, thao tác ngữ cảnh, các bảng, điều hướng và tùy chọn chuyển động trực tiếp liên quan. Giữ world, local-first, luật giao dịch, H17 và điều khiển kéo. Bản lưu chặn được ưu tiên trước khi chơi. Quyền gồm commit, push nhánh `phase/10.1-ui-refinement` và một Draft PR vào main. Dừng chờ duyệt [bản chạy](evidence/10.1/refinement/README.md). Tạm dừng 10.1A. Không triển khai tutorial, Pointer Lock, Auto 11.4, hạ tầng hay workflow. Không merge, deploy hoặc chuyển phase.
 
 **Release Acceptance · PARTIAL.** Duyệt thiết kế chưa nghiệm thu game. Giữ gate 10.0, 10.1, 10.2 và mọi FAIL trước. Rủi ro gồm độ trễ sau Tiếp tục, blur, focus, bảo toàn bản lưu, quyền vị trí và điều khiển khi bàn phím mở. QA và chủ dự án kiểm lại các phần phụ thuộc phần cứng ở Phase 11 hoặc trước phát hành, xem [queue riêng](evidence/10.1/refinement/hardware.json).
+
+<a id="d135"></a>
+## D135 · 22/12/2026 · 10.1 Mobile V3.3, phương án A
+
+**PR #25, kiểm tra cuối.** Tách ngang và dọc theo không gian có thể sử dụng. Giữ vùng chạm UI-01 và kích thước đã duyệt ở 926 × 345. Theo quyết định của chủ dự án, ghi kiểm máy thật vào checklist Phase 11. Không mở Phase 11 hoặc thay gate. [Kết quả và quyết định nghiệm thu](evidence/10.1/mobile-v33/final/README.md).
+
+Chủ dự án duyệt bộ mobile V3.3 sau khi #24 vào main ở `a4fa9a3`. [13 mẫu và ảnh game](evidence/10.1/mobile-v33/review.html) thay hướng dẫn hình ảnh mobile tương ứng của D134. Desktop tiếp tục theo D134. Chỉ triển khai giao diện và kiểm thử Phase 10 trong phạm vi này. Không mở 10.1A, 10.2 hoặc Phase 11.
+
+- Dùng CSS px trên vùng hiển thị thực, chừa bốn cạnh an toàn. Ảnh mẫu 1852 × 690 tương ứng 926 × 345. Giữ bề mặt kính và kích thước hình, tăng bước giữa các ô 36 lên 44 px theo UI-01. Lưới vật tư một dòng, tự cuộn tới ô chọn khi thiếu chỗ. Tiêu đề và chân bảng nằm ngoài vùng cuộn nội dung.
+- Giữ nguồn điều kiện thao tác ở game. Nhổ cây ở phần chi tiết qua kính lúp trên mobile và vẫn cần xác nhận. Chỉ thu gọn thời tiết trên HUD, giữ quyền vị trí chủ động, nguồn và giấy phép trong bảng.
+- **Development Acceptance · PARTIAL.** Xem [QA](evidence/10.1/mobile-v33/README.md) và các giới hạn D108. Dừng ở bản sửa mobile, chờ review của chủ dự án.
+- **Release Acceptance · PARTIAL.** Giữ các vấn đề cũ và kiểm trên thiết bị ở Phase 11, gồm vùng khuyết và toolbar Safari, Android, bàn phím, đa chạm, phóng chữ và đo P1 trên Iris Xe.
+- Sau 229f127, chủ dự án yêu cầu dùng biểu tượng cho thao tác trên thẻ cây và câu cá. [Bản cập nhật](evidence/10.1/mobile-v33/actions/review.html) giữ câu hỏi xác nhận nhổ và nhãn truy cập tiếng Việt. Dùng lại các ảnh có sẵn, không thay đổi điều kiện hành động.

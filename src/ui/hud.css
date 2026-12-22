@@ -34,7 +34,8 @@ main .card strong {color:inherit;font-size:20px}
 main .card>img {float:left;margin-right:10px;width:56px}
 main .card button,main .supplies button,main .show-actions {width:100%;background:linear-gradient(#fff8e7,#e9d9bc);border:1px solid #fff8de;
  color:#19351f;font-weight:bold;border-radius:14px;min-height:44px;gap:10px;box-shadow:0 3px 6px #37230833;backdrop-filter:none}
-main .card>button,main .supplies button[aria-pressed=true] {background:linear-gradient(#758750,#485f35,#263f25);color:#fff8de;border:2px solid #ffcf77;margin-top:16px}
+main .card>button,main .supplies button[aria-pressed=true] {background:linear-gradient(#758750,#485f35,#263f25);color:#fff8de;border:2px solid #ffcf77}
+main .card>button {margin-top:16px}
 main .card button:hover {outline:2px solid #9f7337}
 main .card button:focus-visible,main button:focus-visible {outline:3px solid #102b19;outline-offset:3px;box-shadow:0 0 0 3px #fff9df}
 main .plot-actions {left:min(calc(50% + 111px),100% - 356px);top:clamp(90px,26.4dvh,100dvh - 419px);width:340px;padding:12px 17px 21px}

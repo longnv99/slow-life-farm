@@ -1,7 +1,21 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 21/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 22/12/2026
 
-### D134 · Draft PR #24 · Final QA · Chờ quyết định của chủ dự án
+### D135 · 10.1 Mobile V3.3 · Chờ review
+
+[PR #25](https://github.com/longnv99/slow-life-farm/pull/25) · [Đối chiếu](docs/evidence/10.1/mobile-v33/final/review.html) · [QA bản 0a47674](docs/evidence/10.1/mobile-v33/final/README.md). Chromium 28 PASS · 2 FAIL · 44 BLOCKED_ENVIRONMENT · 42 DEFERRED_HARDWARE · 0 UNVERIFIED. Development và Release đều PARTIAL. Giữ Draft, hai lỗi walk có đối chứng main. Chuyển QA máy thật sang checklist Phase 11, chưa mở phase và chưa merge.
+
+PR #24 đã merge vào main ở `a4fa9a3`. [Thiết kế và runtime](docs/evidence/10.1/mobile-v33/review.html) · [QA, hàng đợi và hướng dẫn thiết bị](docs/evidence/10.1/mobile-v33/README.md) · [D135](docs/DECISIONS.md#d135). Chỉ cập nhật giao diện mobile và responsive, giữ world v6 và điều khiển. Không mở bước kế tiếp.
+
+Sau fe7f962, thẻ luống căn lại nút đóng và chỉ hiện độ ẩm một lần. [Đối chiếu, QA và hàng đợi mv33plot](docs/evidence/10.1/mobile-v33/plot/README.md). Giữ hai lỗi di chuyển PB-02 và P08.
+
+Sau 229f127, các nút trên thẻ cây, hộp xác nhận nhổ và câu cá dùng biểu tượng ở giao diện gọn. [Ảnh và QA mới](docs/evidence/10.1/mobile-v33/actions/README.md) kèm hàng đợi mv33icons. PB-02 và P08 vẫn FAIL tại bước di chuyển.
+
+**Development Acceptance · PARTIAL.** Đã triển khai phương án A với vùng chạm 44 px. Chủ dự án xem các khác biệt và kiểm còn thiếu trong QA trước khi quyết định merge.
+
+**Release Acceptance · PARTIAL.** Giữ nghĩa vụ thiết bị thật và các lỗi chưa đóng của D134. Đưa hàng đợi hiện tại qua Iris Xe và kiểm Safari iPhone, Chrome Android ở Phase 11 hoặc trước phát hành.
+
+### D134 · PR #24 · Final QA · Lịch sử trước merge
 
 [Final QA](docs/evidence/10.1/refinement/final-qa.md) · [Browser](docs/evidence/10.1/refinement/browser.md) · [Hàng đợi hiện hành](docs/evidence/10.1/refinement/hardware-final24.json). Từ 96010ac chỉ đổi test và hồ sơ. Chủ dự án đã duyệt thiết kế. READY_WITH_DOCUMENTED_HARDWARE_RISKS.
 

@@ -1,4 +1,4 @@
-import { boot, enterFarm, settingsGroup } from './support'
+import { boot, controls, enterFarm, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createFarm } from '../../src/farm/farm'
@@ -341,6 +341,20 @@ test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page })
   f.inventory.lettuce = 1980
   const errors = await open(page, f)
   await expect(button(page, 'Giữ cá')).toHaveCount(0)
+  const desktop = page.viewportSize()!
+  async function checkCatchActions(second: string) {
+    await page.setViewportSize({ width: 667, height: 285 })
+    for (const name of ['Thả cá', second]) {
+      const action = button(page, name)
+      await expect(action).toHaveText('')
+      await expect(action.locator('img').first()).toBeVisible()
+      const rect = (await action.boundingBox())!
+      expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(44)
+    }
+    await page.setViewportSize(desktop)
+    for (const name of ['Thả cá', second]) await expect(button(page, name)).toHaveText(name)
+  }
+  await checkCatchActions('Cất đồ vào kho')
   await button(page, 'Cất đồ vào kho').click()
   await button(page, 'Hạt cà rốt').click()
   await button(page, 'Tất cả').click()
@@ -356,6 +370,7 @@ test('SAVE-01 deposit while pending, reload and keep one fish', async ({ page })
   await waitForCatch(page)
   expect(await snapshot(reader)).toEqual(deposited)
   await expect(button(page, 'Giữ cá')).toBeEnabled()
+  await checkCatchActions('Giữ cá')
   await button(page, 'Giữ cá').dblclick()
   await expect.poll(async () => (await snapshot(reader))?.data.pendingCatch).toBeNull()
   const data = (await snapshot(reader))!.data
@@ -587,4 +602,213 @@ test('UI-02 menu reads without play and remembers independent motion choices', {
   await expect(page.locator('canvas')).toHaveCount(0)
   expect(await page.evaluate(()=>performance.getEntriesByName('H17:start').length)).toBe(0)
   expect(await snapshot(page)).toBeUndefined()
+})
+
+test.describe('Mobile V3.3', () => {
+  test.use({viewport: {width: 926, height: 345}, isMobile: true, hasTouch: true})
+
+  const tapButton = (page: Page) => async (name: string) => {
+    const target = button(page, name)
+    await expect(target).toBeEnabled()
+    const [x,y] = await target.evaluate(el => {
+      const r = el.getBoundingClientRect()
+      const x = r.left + r.width / 2, y = r.top + r.height / 2
+      if (!el.contains(document.elementFromPoint(x,y))) throw Error('Obstructed button')
+      return [x,y] as const
+    })
+    await page.touchscreen.tap(x,y)
+  }
+
+  test('UI-01 compact home, settings and toolbar resize before entry', {tag:'@cloud'}, async ({page}) => {
+    await boot(page)
+    await expect(page.locator('.entrance h1')).toBeVisible()
+    await expect(button(page, 'Tiếp tục')).toBeDisabled()
+    await settingsGroup(page, 'Điều khiển')
+    for (const [width,height] of [[926,345],[844,320],[667,285],[390,844],[926,345]] as const) {
+      await page.setViewportSize({width,height})
+      await expect.poll(() => page.locator('.settings').evaluate(dialog => {
+        const rect = dialog.getBoundingClientRect()
+        return rect.top >= 0 && rect.bottom <= innerHeight && rect.width <= innerWidth &&
+          dialog.scrollHeight <= dialog.clientHeight && dialog.scrollWidth <= dialog.clientWidth
+      })).toBe(true)
+    }
+    expect(await page.locator('.group-3').evaluate(e => e.scrollHeight - e.clientHeight)).toBe(0)
+    await button(page,'Quay lại').tap()
+    await expect(page.locator('canvas')).toHaveCount(0)
+  })
+
+  test('UI-04 small landscape keeps plot details, actions and seed strip reachable', {tag:'@cloud'}, async ({page}, info) => {
+    // Geometry, independent of walking speed. Allow for SwiftShader startup and rendered frames.
+    test.setTimeout(420_000)
+    const farm = createFarm()
+    Object.assign(farm.plots['plot-2']!, {tilled:true, cropId:'strawberry', moisture:60, growthMinutes:5})
+    await page.addInitScript(key => localStorage.setItem(key,JSON.stringify({
+      schemaVersion:1, savedAt:1, revision:1, data:{sensitivity:1,wake:false}
+    })), storage.settings)
+    await page.setViewportSize({width:568,height:320})
+    await trackScene(page)
+    const errors = await boot(page, farm, 'V2', true)
+    await enterPlay(page)
+    const tap = tapButton(page)
+    await tap('Tiện ích')
+    await tap('Đặt lại góc nhìn')
+    await tap('Tiện ích')
+
+    // Use WASD to reach the plot. Observe the rendered eye and let braking finish
+    // before turning. The timed walk tests have their own, unchanged deadline.
+    await page.evaluate(async () => {
+      const frame = () => new Promise(requestAnimationFrame)
+      const eye = () => new DOMMatrix((window as Window & {view?:number[]}).view).inverse()
+      const key = (code:string, down:boolean) =>
+        window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', {code, bubbles:true}))
+      async function move(code:string, arrived:()=>boolean) {
+        key(code,true)
+        for (let n=0; n<1000 && !arrived(); n++) await frame()
+        key(code,false)
+        if (!arrived()) throw Error('Did not reach plot via ' + code)
+        for (let n=0; n<45; n++) {
+          const before = eye()
+          await frame()
+          if (Math.hypot(before.m41-eye().m41,before.m43-eye().m43)<1e-5) return
+        }
+      }
+      for (let n=0; n<10 && Math.abs(eye().m43)>.001; n++) await frame()
+      if (Math.abs(eye().m43)>.001) throw Error('Camera reset failed')
+      key('ShiftLeft',true)
+      await move('KeyW', () => eye().m43 <= -4.4)
+      await move('KeyD', () => eye().m41 >= 10.45)
+      key('ShiftLeft',false)
+      await move('KeyS', () => eye().m43 >= -3.65)
+    })
+    await page.setViewportSize({width:926,height:345})
+    await controls(page,false)(11.09,-2,.13)
+    const plot = page.locator('.plot-actions')
+    await expect(button(page,'Xem cây')).toBeVisible()
+    const sizes = [
+      [568,320],[600,285,true],[620,320],[621,320],[667,285,true],[844,320,true],
+      [926,345,true],[320,568],[568,320,true]
+    ] as const
+    const geometry = async (mode:'actions'|'inspect'|'seeds') => {
+      for (const [width,height,insets=false] of sizes) {
+        await page.setViewportSize({width,height})
+        await expect.poll(() => page.locator('main').evaluate(el => el.clientHeight)).toBe(height)
+        const result = await page.evaluate(({mode,insets}) => {
+          function rect(selector:string) {
+            const el=document.querySelector<HTMLElement>(selector)!
+            const {x,y,width,height}=el.getBoundingClientRect()
+            return {x,y,width,height,scroll:el.scrollHeight-el.clientHeight}
+          }
+          // Exercise both the toolbar and the home indicator without a device-specific CSS rule.
+          const [side,top,bottom] = insets ? [54,8,34] as const : [0,0,0] as const
+          for (const [key,value] of Object.entries({'--sl':side,'--sr':side,'--st':top,'--sb':bottom})) {
+            if (insets) document.documentElement.style.setProperty(key,value+'px')
+            else document.documentElement.style.removeProperty(key)
+          }
+          const panel=mode==='seeds'?'.supplies':'.plot-actions'
+          const selectors=[panel,'.stick','.actions','footer','header','nav','.aim']
+          if (mode==='seeds') selectors.push('.supply-label')
+          const boxes=selectors.map(rect)
+          const issues:string[]=[]
+          for (const [i,a] of boxes.entries()) {
+            if (a.x<side || a.y<top || a.x+a.width>innerWidth-side+.5 || a.y+a.height>innerHeight-bottom+.5 || !a.height)
+              issues.push('bounds '+selectors[i])
+            for (const [j,b] of boxes.entries()) {
+              if (i<j && Math.min(a.x+a.width,b.x+b.width)>Math.max(a.x,b.x)+.5 &&
+                  Math.min(a.y+a.height,b.y+b.height)>Math.max(a.y,b.y)+.5)
+                issues.push(selectors[i]+' over '+selectors[j])
+            }
+          }
+          const card=boxes[0]!
+          if (card.scroll>1) issues.push('panel scroll')
+          const facts=mode==='inspect'?rect('.plot-facts'):null
+          if (facts && facts.height<40) issues.push('collapsed facts')
+          if (mode!=='seeds') {
+            const head=rect('.plot-actions>div')
+            if (head.y<card.y || head.y+head.height>card.y+card.height) issues.push('header clipped')
+            for (const el of document.querySelectorAll('.plot-actions button')) {
+              const b=el.getBoundingClientRect()
+              if (b.width<44 || b.height<44 || b.top<card.y || b.bottom>card.y+card.height ||
+                  b.left<card.x || b.right>card.x+card.width || !el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)))
+                issues.push('button clipped '+(el.getAttribute('aria-label')||el.textContent))
+            }
+          }
+          return {issues,card,facts,boxes}
+        },{mode,insets})
+        if ((width===844 && mode==='actions') || (width===600 && mode==='seeds') || (width===568 && !insets && mode==='inspect')) {
+          await page.screenshot({path:info.outputPath(mode+'.png')})
+        }
+        console.log('geometry',mode,width,height,insets,JSON.stringify(result))
+        expect.soft(result.issues,mode+' '+width+'×'+height+' '+JSON.stringify(result)).toEqual([])
+      }
+    }
+    await tap('Tiện ích')
+    await expect(page.locator('nav')).toHaveAttribute('data-more','true')
+    await geometry('actions')
+    await tap('Tiện ích')
+    await page.setViewportSize({width:926,height:345})
+    await tap('Xem cây')
+    await expect(plot).toHaveAttribute('data-view','inspect')
+    await geometry('inspect')
+    await expect(button(page,'Nhổ cây')).toBeVisible()
+    await page.setViewportSize({width:926,height:345})
+    await tap('Quay lại thao tác')
+    await tap('Túi hạt')
+    await expect(page.locator('.supplies button')).toHaveCount(9)
+    await geometry('seeds')
+    expect(errors).toEqual([])
+  })
+
+  test('UI-04 fixed HUD, nine stable supply targets, pause, bag and journal', {tag:'@cloud'}, async ({page}) => {
+    // A software renderer can spend several seconds between animation frames.
+    test.setTimeout(420_000)
+    const farm = createFarm()
+    farm.money = 12345678
+    await page.addInitScript(key => localStorage.setItem(key,JSON.stringify({
+      schemaVersion:1, savedAt:1, revision:1, data:{sensitivity:1,wake:false}
+    })),storage.settings)
+    const errors = await boot(page, farm, 'V2', true)
+    await enterPlay(page)
+    const tap = tapButton(page)
+    const row = page.locator('nav button:visible')
+    const positions = () => row.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().toJSON()))
+    const before = await positions()
+    expect(before).toHaveLength(4)
+    await tap('Tiện ích')
+    await expect(button(page,'Tiện ích')).toHaveAttribute('aria-expanded','true')
+    expect((await positions()).filter(r => r.y === before[0].y)).toEqual(before)
+    await tap('Ẩn giao diện')
+    await expect(row).toHaveCount(1)
+    await tap('Hiện giao diện')
+    if (await button(page,'Tiện ích').getAttribute('aria-expanded') === 'true') await tap('Tiện ích')
+    await tap('Túi hạt')
+    const slots = page.locator('.supplies button')
+    await expect(slots).toHaveCount(9)
+    const boxes = () => slots.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().toJSON()))
+    const initial = await boxes()
+    for (const [i,rect] of initial.entries()) {
+      expect(rect.y).toBe(initial[0].y)
+      expect(Math.min(rect.height,rect.width)).toBeGreaterThanOrEqual(44)
+      if (i) expect(rect.x).toBeGreaterThanOrEqual(initial[i-1].right)
+      await page.touchscreen.tap(rect.x + rect.width / 2, rect.y + rect.height / 2)
+      await expect(slots.nth(i)).toHaveAttribute('aria-pressed','true')
+      expect(await boxes()).toEqual(initial)
+    }
+    await tap('Tạm dừng')
+    await expect(page.locator('.pause-grid button')).toHaveCount(6)
+    expect(await page.locator('.pause-grid').evaluate(e => e.scrollHeight - e.clientHeight)).toBe(0)
+    await tap('Túi đồ')
+    await expect(page.locator('.stock-grid>*')).toHaveCount(24)
+    for (const css of ['.stock-grid','.stock-detail','.inventory']) {
+      expect(await page.locator(css).evaluate(e => [e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight])).toEqual([0,0])
+    }
+    await expect(page.locator('.stock-detail .quiet')).toBeInViewport({ratio:1})
+    await tap('Tiếp tục')
+    await tap('Nhật ký')
+    for (const name of ['Vườn','Đàn','Bếp','Cá']) {
+      await tap(name)
+      await expect(page.locator('.journal p')).toBeVisible()
+      await expect(page.locator('.bar button')).toBeInViewport({ratio:1})
+    }
+    expect(errors).toEqual([])
+  })
 })

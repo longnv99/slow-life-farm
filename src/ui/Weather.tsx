@@ -1,5 +1,6 @@
+import { useCompact } from './viewport'
 import type { WeatherService } from '../core/weather'
-import { Picture,PanelTitle } from './cozy/Cozy'
+import { Picture,PanelTitle,Continue,Slider } from './cozy/Cozy'
 import { policy } from '../core/meteo'
 import type { EnvironmentSnapshot } from '../core/environment'
 import './weather.css'
@@ -25,8 +26,7 @@ export function WeatherHud({ service }: { service: WeatherService }) {
   const s = service.read()
   return <div className="weather-hud">
     <Picture name="sun"/><b>{time(s.localMinute)}</b><span>{labels[s.mode]} · {source(s)}</span>
-    {s.source !== 'simulation' && <> · <Credit /></>}
-    {service.notice && <> · {service.notice}</>}
+    {(s.source !== 'simulation' || service.notice) && <span className="weather-source">{s.source !== 'simulation' && <> · <Credit /></>}{service.notice && <> · {service.notice}</>}</span>}
   </div>
 }
 
@@ -34,6 +34,7 @@ export function WeatherPanel({ service, back, play }: {
   service: WeatherService, back: () => void, play: () => void
 }) {
   const s = service.read()
+  const compact = useCompact()
   const creative = service.mode === 'creative'
   const local = service.mode === 'local'
   const edit = service.creative
@@ -42,33 +43,42 @@ export function WeatherPanel({ service, back, play }: {
     timeZone: s.timezone, day: '2-digit', month: '2-digit', year: 'numeric',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).format(s.sampledAtMs)
-  return <>
-    <PanelTitle name="sun" title="Thời tiết & giờ" back={back}/>
-    <section className="pages weather" data-creative={creative}>
-    <div className="forecast" aria-live="polite">
-      <Picture name="sun"/><div>{labels[s.mode]} · {source(s)}</div>
-      <strong>{time(s.localMinute)} · {s.rain ? 'Mưa' : s.fog ? 'Sương' : s.hot ? 'Nóng' : 'Khô'}</strong>
-      <div>{s.temperature !== undefined && s.temperature + ' °C · '}Gió {+s.windMps.toFixed(1)} m/s</div>
-    </div>
+  const modes = (
     <div className="modes">
       <button aria-pressed={service.mode === 'da-lat'} onClick={() => {
         if (service.mode !== 'da-lat') service.useHome()
       }}>Đà Lạt</button>
       <button aria-pressed={creative} onClick={() => service.edit()}>Creative</button>
     </div>
+  )
+  const sun = <>{s.rise !== undefined && s.set !== undefined &&
+        <div>Bình minh {time(s.rise)} · Hoàng hôn {time(s.set)}</div>}</>
+  const stamp = <>{s.timezone && <div>{s.timezone}</div>}
+      {s.source !== 'simulation' && <div>Mẫu lúc {date} · <Credit /></div>}</>
+  return <>
+    <PanelTitle name="sun" title="Thời tiết & giờ" back={back}>{compact && modes}</PanelTitle>
+    <section className="pages weather" data-creative={creative}>
+    <div className="forecast" aria-live="polite">
+      <Picture name="sun"/><div>{labels[s.mode]} · {source(s)}</div>
+      <strong>{time(s.localMinute)} · {s.rain ? 'Mưa' : s.fog ? 'Sương' : s.hot ? 'Nóng' : 'Khô'}</strong>
+      <div>{s.temperature !== undefined && s.temperature + ' °C · '}Gió {+s.windMps.toFixed(1)} m/s</div>
+      {compact && (creative ? <div>Giờ trời đứng yên</div> : sun)}
+    </div>
+    {!compact && modes}
     {creative && <div className="sky-options">
-      <label>Giờ trời · {time(edit.minute)}
-        <input type="range" min={0} max={1439} value={edit.minute} aria-valuetext={time(edit.minute)}
+      <label>Giờ trời{compact ? <span>{time(edit.minute)}</span> : " · " + time(edit.minute)}
+        <Slider min={0} max={1439} value={edit.minute} aria-valuetext={time(edit.minute)}
           onChange={e => service.edit({ minute: e.target.valueAsNumber })} />
       </label>
-      <label>Gió · {edit.windMps} m/s
-        <input type="range" min={0} max={policy.maxWind} step={0.5} value={edit.windMps}
+      <label>Gió{compact ? <span>{edit.windMps} m/s</span> : " · " + edit.windMps + " m/s"}
+        <Slider min={0} max={policy.maxWind} step={0.5} value={edit.windMps}
           onChange={e => service.edit({ windMps: e.target.valueAsNumber })} />
       </label>
       <label>Mưa<button className="rocker" aria-label={edit.rain?'Mưa bật':'Mưa tắt'} aria-pressed={edit.rain} onClick={() => service.edit({ rain: !edit.rain })}/></label>
-      <p>Giờ trời đứng yên. Cây và đàn vẫn theo thời gian canh tác khi chơi.</p>
+      <p>{!compact && "Giờ trời đứng yên. "}Cây và đàn vẫn theo thời gian canh tác khi chơi.</p>
     </div>}
     {!creative && <div className="region">
+    {compact && <strong>Thời tiết địa phương</strong>}
     <p id="location-info">Khi bạn chọn địa phương, game xin quyền vị trí và gửi tọa độ làm tròn đến 0,1° cho Open-Meteo.
       Game chỉ giữ vùng trong phiên. Nhà cung cấp có thể lưu nhật ký 90 ngày.</p>
     <button aria-pressed={local} aria-describedby="location-info" onClick={() => service.local()}>
@@ -76,10 +86,8 @@ export function WeatherPanel({ service, back, play }: {
     </button>
     <a href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer">Quyền riêng tư</a>
     </div>}
-    {!creative && <div className="sync" aria-live="polite">      {s.rise !== undefined && s.set !== undefined &&
-        <div>Bình minh {time(s.rise)} · Hoàng hôn {time(s.set)}</div>}
-      {s.timezone && <div>{s.timezone}</div>}
-      {s.source !== 'simulation' && <div>Mẫu lúc {date} · <Credit /></div>}
+    {!creative && <div className="sync" aria-live="polite">
+      {!compact && <>{sun}{stamp}</>}
       {service.notice && <div>{service.notice}</div>}
       {service.busy ? <div>Đang đồng bộ…</div> :
         access === 'asking' ? <div>Đang chờ quyền vị trí…</div> :
@@ -91,7 +99,8 @@ export function WeatherPanel({ service, back, play }: {
     </section>
     <div className="bar">
       <span><Credit /> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></span>
-      <button className="primary" onClick={play}>Tiếp tục</button>
+      {compact && !creative && s.timezone && <div className="stamp">{s.source !== 'simulation' && date} {s.timezone}</div>}
+      <Continue onClick={play}/>
     </div>
   </>
 }

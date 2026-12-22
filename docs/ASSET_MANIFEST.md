@@ -1,5 +1,12 @@
 # Asset manifest
 
+## 10.1 Mobile V3.3 A · D135
+
+- [Ảnh QA cuối PR #25](evidence/10.1/mobile-v33/final/review.html) lấy từ game production, nén WebP để đối chiếu. Dùng lại 13 mẫu đã lưu ở target. Không thêm tài nguyên vào game.
+
+- Chủ dự án cung cấp và duyệt `Slow-Life-Mobile-V3.3-A.zip` cho giao diện mobile. [13 WebP alpha 128 × 128](evidence/10.1/mobile-v33/icons.json) trong [cozy](../src/ui/cozy/) giữ nguyên 110.316 byte. SHA-256 đối chiếu trực tiếp với ZIP. Dùng lại biểu tượng vật phẩm, FishArt, Be Vietnam Pro, Lobster Two và nền D132.
+- [13 mẫu 2×](evidence/10.1/mobile-v33/target/) phục vụ đối chiếu nội bộ, tách khỏi game và build. Rà quyền phân phối ở Phase 11 cùng gói D134.
+
 ## 10.1 Refinement · D134
 
 - 15 WebP bổ sung trong [cozy](../src/ui/cozy/) từ cùng atlas và quyền D131–133, 230.906 byte. Basket, controls, feather, fish, graphics, hand, hen, hoe, home, inspect, leaves, rod, sound, sprout, water. Giữ Be Vietnam Pro. Riêng logo dùng Lobster Two Latin 700 italic 45.508 byte từ bộ Fontsource đã duyệt, giữ nguyên tệp và [OFL](../public/Lobster-Two.txt).

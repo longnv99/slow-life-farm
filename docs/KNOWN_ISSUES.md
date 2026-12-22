@@ -1,5 +1,13 @@
 # Known issues
 
+## 10.1 Mobile V3.3 · D135 · PARTIAL
+
+[QA cuối PR #25](evidence/10.1/mobile-v33/final/README.md) xác nhận đã sửa khung ngang nhỏ và hai điểm chồng khi có lề an toàn. PB-02, P08 vẫn FAIL ở bước đi trên cả main và PR. [Đối chứng](evidence/10.1/mobile-v33/final/comparison.md). Giữ các hành động chuột sau timeout ở trạng thái chưa xác minh và các nghĩa vụ máy thật trong Phase 11.
+
+[Lượt kiểm nút trên thẻ cây và câu cá](evidence/10.1/mobile-v33/actions/README.md) vẫn ghi nhận PB-02 và P08 hết thời gian di chuyển. Kiểm khả năng phân biệt các biểu tượng trên màn hình cảm ứng thật.
+
+[QA Cloud, giới hạn và bàn giao](evidence/10.1/mobile-v33/README.md) · [Đối chiếu](evidence/10.1/mobile-v33/review.html). Vùng an toàn dùng biến CSS giả lập. Safari iPhone có và không có thanh trình duyệt, Chrome Android, bàn phím ảo, thao tác đồng thời, chữ 200%, giảm độ trong suốt, hiệu năng GPU và các nhánh gameplay chưa kiểm đều UNVERIFIED đến khi có bằng chứng. Kiểm lại trước release tại Phase 11. Giữ nguyên các FAIL cũ bên dưới.
+
 ## 10.1 Refinement · Final QA · PARTIAL
 
 [Ma trận](evidence/10.1/refinement/browser.md) · [Đối chứng và rủi ro](evidence/10.1/refinement/final-qa.md). Loading, recovery H17 và chạm giữa hai khung hình PASS. Chạm tự nhiên trên SwiftShader tới sau khi nút đã biến mất. Ba FAIL D và hai FAIL P10 ở C đều dừng trong bước đi bộ. Không suy PASS hành trình còn lại từ đối chứng chức năng. Đối chiếu trên Iris Xe, touch thật và [queue final24](evidence/10.1/refinement/hardware-final24.json) ở Phase 11 hoặc trước release. Giữ chặn phần liên quan nếu có sai dữ liệu hoặc tái hiện lỗi trên GPU.

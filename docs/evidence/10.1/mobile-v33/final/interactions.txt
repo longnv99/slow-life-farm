@@ -1,0 +1,351 @@
+c338c1983150545bd551289651703e6bae187780 • V2 Low • Linux Chromium 156.0.8078.79 / WebGL2 SwiftShader
+Mobile emulation • CSS px • Pointer records use viewMatrix (x, z, yaw), run aria-pressed, DOM events.
+Input sessions use separate local stores. Read README.md for retests.
+
+hud25
+
+ready [ 1.350000160535008, 8.510000295592791, 0.26690183329688766 ]
+more 926x345 0 ok
+09 []
+hidden 926x345 0 ok
+10 []
+seeds 568x320 0 ok
+seeds-568 []
+seeds 600x285 0 ok
+seeds 620x320 0 ok
+seeds 621x320 0 ok
+seeds 640x320 0 ok
+seeds 667x285 0 ok
+seeds 667x375 0 ok
+seeds 740x360 0 ok
+seeds 812x375 0 ok
+seeds 844x320 0 ok
+seeds 844x390 0 ok
+seeds 896x414 0 ok
+seeds 926x345 0 ok
+02 []
+seeds 932x430 0 ok
+seeds 320x568 0 ok
+seeds-320 []
+seeds 375x667 0 ok
+seeds 390x844 0 ok
+seeds 430x932 0 ok
+seeds 768x1024 0 ok
+seeds 1024x768 0 ok
+seeds 568x320 54 ok
+seeds-568-safe []
+seeds 600x285 54 ["bars .aim + .supply-label"]
+seeds-600-safe []
+seeds 620x320 44 ok
+seeds 621x320 54 ok
+seeds 667x285 54 ["bars .aim + .supply-label"]
+seeds 844x320 54 ok
+seeds 926x345 54 ok
+Seed 1 Xà lách · 6
+Seed 2 Cà rốt · 6
+Seed 3 Cà chua · 6
+Seed 4 Dâu tây · 0
+Seed 5 Bắp cải · 0
+Seed 6 Hướng dương · 0
+Seed 7 Khoai tây · 0
+Seed 8 Bí đỏ · 0
+Seed 9 Phân · 6
+last 568x320 54 ok
+last-seed []
+before [
+  [ 1.350000160535008, 8.510000295592791, 0.26690183329688766 ],
+  'false',
+  [
+    'gotpointercapture utilities',
+    'pointerup utilities',
+    'lostpointercapture utilities',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture ',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture '
+  ]
+]
+during [
+  [ 0.892216249637051, 6.835745731894388, 0.26690183329688766 ],
+  'true',
+  [ 'gotpointercapture run', 'gotpointercapture scene' ]
+]
+swapped 568x320 0 ok
+swap-run []
+after [
+  [ -0.28663189530823413, 3.3021773473257414, 0.26690183329688766 ],
+  'false',
+  [
+    'pointercancel scene',
+    'lostpointercapture scene',
+    'pointercancel run',
+    'lostpointercapture run',
+    'gotpointercapture action',
+    'pointercancel action',
+    'lostpointercapture action'
+  ]
+]
+move+tool [
+  [ -0.8534399249845656, 3.2808760906426695, 0.26690183329688766 ],
+  'false',
+  [
+    'gotpointercapture scene',
+    'pointerup scene',
+    'lostpointercapture scene',
+    'gotpointercapture ',
+    'pointerup ',
+    'lostpointercapture '
+  ]
+]
+swapped-seeds 568x320 0 ok
+swapped-seeds 620x320 0 ok
+swapped-seeds 621x320 0 ok
+swapped-seeds 320x568 0 ok
+swapped-seeds 568x320 54 ok
+swap-seeds []
+swapped-seeds 600x285 54 ["bars .aim + .supply-label"]
+swapped-seeds 620x320 44 ok
+swapped-seeds 621x320 54 ok
+swapped-seeds 667x285 54 ["bars .aim + .supply-label"]
+swapped-seeds 844x320 54 ok
+swapped-seeds 926x345 54 ok
+selected Bàn tay
+release [
+  [ -0.8534399249845656, 3.2808760906426695, 0.26690183329688766 ],
+  'false',
+  [
+    'gotpointercapture action',
+    'pointerup action',
+    'lostpointercapture action'
+  ]
+]
+
+
+fish25
+
+ready [ 1.350000160535008, 8.510000295592791, 0.26690183329688766 ]
+reset [ -0, 5.757596749512586e-9, 0 ]
+QA KeyW 0,-0.05244585099848924,0
+QA KeyW 0,-5.929248210148776,0
+QA KeyW 0,-12.290208039699897,0
+[ 0, -18.670208565353136, 0 ]
+idle 568x320 0 ok
+idle [ [ 'line-hud card', 230, 54, 0 ] ]
+QA state Charging
+phase Charging
+charging 568x320 0 ok
+charging [ [ 'line-hud card', 230, 57, 0 ] ]
+QA state Casting
+phase Casting
+casting 568x320 0 ok
+casting [ [ 'line-hud card', 230, 50, 0 ] ]
+QA state Waiting
+phase Waiting
+waiting-small 568x320 0 ok
+waiting-small [ [ 'line-hud card', 230, 50, 0 ] ]
+Hủy câu [ '', 44, 44, [ 128 ], 'Hủy câu' ]
+QA state Idle
+phase Idle
+cancel 568x320 0 ok
+cancel [ [ 'line-hud card', 230, 54, 0 ] ]
+QA state Charging
+phase Charging
+QA state Casting
+phase Casting
+QA state Waiting
+phase Waiting
+fishing-pause 568x320 0 ok
+fishing-pause [ [ 'line-hud card', 230, 50, 0 ], [ 'cozy pause', 359, 241, 0 ] ]
+resumed Waiting
+waiting 600x285 54 ok
+waiting-safe [ [ 'line-hud card', 230, 50, 0 ] ]
+waiting 620x320 0 ok
+waiting 621x320 0 ok
+waiting 320x568 0 ok
+waiting 667x285 0 ok
+waiting 926x345 0 ok
+04 [ [ 'line-hud card', 230, 50, 0 ] ]
+QA state Bite
+phase Bite
+bite 926x345 0 ok
+05 [ [ 'line-hud card', 230, 50, 0 ] ]
+Giật cần [ '', 44, 44, [ 128 ], 'Giật cần' ]
+bite-small 568x320 0 ok
+bite-small [ [ 'line-hud card', 230, 50, 0 ] ]
+QA state Reeling
+phase Reeling
+reeling 568x320 0 ok
+reel [ [ 'line-hud card', 230, 74, 0 ] ]
+Thu dây [ '', 44, 44, [ 128 ], 'Thu dây' ]
+QA state Caught
+reel switches 5
+caught 568x320 0 ok
+caught [
+  [ 'cozy landed live', 416, 230, 0 ],
+  [ 'line-hud card', 230, 50, 0 ]
+]
+Giữ cá [ '', 72, 50, [ 199 ], 'Giữ cá' ]
+reward 568x320 0 ok
+QA state Idle
+reward [ [ 'line-hud card', 230, 54, 0 ] ]
+initial carp = {count:2, kept:1}, inventory.carp = 1
+save {
+  pending: null,
+  journal: {
+    tilapia: { cm: 28.4, kg: 0.76, kept: 2, count: 3, consumed: 0 },
+    carp: { cm: 42.7, kg: 1.85, kept: 2, count: 3, consumed: 0 }
+  },
+  fish: [ 2, 2, 0, 0 ]
+}
+
+
+plot25
+
+ready [ 1.350000160535008, 8.510000295592791, 0.26690183329688766 ]
+reset [ -0, 5.757596749512586e-9, 0 ]
+QA KeyW 0,-0.050702068472283,0
+[ 0, -4.871458234845341, 0 ]
+QA KeyD 0.03776906058192253,-4.871458012367822,0
+QA KeyD 5.92188835144043,-4.871458288496977,0
+[ 11.271458625793457, -4.871458234845341, 0 ]
+QA KeyS 11.271458625793457,-4.829148120124313,0
+[ 11.271458625793457, -3.148958314810706, 0 ]
+actions 568x320 0 ok
+actions-568 [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 600x285 0 ok
+actions-600 [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 620x320 0 ok
+actions-620 [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 621x320 0 ok
+actions-621 [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 640x320 0 ok
+actions 667x285 0 ok
+actions-667 [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 667x375 0 ok
+actions 844x320 0 ok
+actions-844 [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 926x345 0 ok
+01 [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 320x568 0 ok
+actions-320 [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 390x844 0 ok
+actions 568x320 54 ok
+actions-568-safe [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 600x285 54 ok
+actions-600-safe [ [ 'plot-actions card', 156, 90, 0 ] ]
+actions 620x320 44 ok
+actions 621x320 54 ok
+actions 667x285 54 ok
+actions 844x320 54 ok
+actions 926x345 54 ok
+inspect 568x320 0 ok
+inspect-568 [ [ 'plot-actions card', 164, 156, 0 ] ]
+inspect 600x285 0 ok
+inspect-600 [ [ 'plot-actions card', 180, 156, 0 ] ]
+inspect 620x320 0 ok
+inspect-620 [ [ 'plot-actions card', 190, 156, 0 ] ]
+inspect 621x320 0 ok
+inspect-621 [ [ 'plot-actions card', 186, 156, 0 ] ]
+inspect 640x320 0 ok
+inspect 667x285 0 ok
+inspect-667 [ [ 'plot-actions card', 209, 156, 0 ] ]
+inspect 667x375 0 ok
+inspect 740x360 0 ok
+inspect 812x375 0 ok
+inspect 844x320 0 ok
+inspect-844 [ [ 'plot-actions card', 238, 156, 0 ] ]
+inspect 844x390 0 ok
+inspect 896x414 0 ok
+inspect 926x345 0 ok
+inspect [ [ 'plot-actions card', 262, 160, 0 ] ]
+inspect 932x430 0 ok
+inspect 320x568 0 ok
+inspect-320 [ [ 'plot-actions card', 258, 160, 0 ] ]
+inspect 375x667 0 ok
+inspect 390x844 0 ok
+inspect 430x932 0 ok
+inspect 768x1024 0 ok
+inspect 1024x768 0 ok
+inspect 568x320 54 ok
+inspect-568-safe [ [ 'plot-actions card', 119, 182, 0 ] ]
+inspect 600x285 54 ok
+inspect-600-safe [ [ 'plot-actions card', 135, 147, 0 ] ]
+inspect 620x320 44 ok
+inspect 621x320 54 ok
+inspect 667x285 54 ok
+inspect 844x320 54 ok
+inspect 926x345 54 ok
+confirm 568x320 0 ok
+confirm-568 [ [ 'cozy confirm', 410, 203, 0 ] ]
+closed 568x320 0 ok
+closed []
+swap-actions 568x320 0 ok
+swap-actions 600x285 0 ok
+swap-actions 620x320 0 ok
+swap-actions 621x320 0 ok
+swap-actions 568x320 54 ok
+swap-actions 600x285 54 ok
+swap-actions [ [ 'plot-actions card', 156, 90, 0 ] ]
+swap-actions 620x320 44 ok
+swap-actions 621x320 54 ok
+swap-actions 667x285 54 ok
+swap-actions 844x320 54 ["overlap Ẩn giao diện + Đóng thao tác","bars nav + .plot-actions"]
+swap-actions 926x345 54 ["bars nav + .plot-actions"]
+swap-inspect 568x320 0 ok
+swap-inspect 600x285 0 ok
+swap-inspect 620x320 0 ok
+swap-inspect 621x320 0 ok
+swap-inspect 568x320 54 ok
+swap-inspect [ [ 'plot-actions card', 119, 182, 0 ] ]
+swap-inspect 600x285 54 ok
+swap-inspect 620x320 44 ok
+swap-inspect 621x320 54 ok
+swap-inspect 667x285 54 ok
+swap-inspect 844x320 54 ok
+swap-inspect 926x345 54 ok
+
+
+desk25
+
+home 1366x768 0 ["outer-scroll"]
+desktop-home-1366 [ [ 'cozy landing', 354, 320, 31 ] ]
+home 1920x1080 0 ["outer-scroll"]
+desktop-home-1920 [ [ 'cozy landing', 354, 320, 31 ] ]
+ready [ 1.350000160535008, 8.510000295592791, 0.26690183329688766 ]
+pause 1366x768 0 ok
+desktop-pause-1366 [ [ 'cozy pause', 496, 538, 0 ] ]
+pause 1920x1080 0 ok
+desktop-pause-1920 [ [ 'cozy pause', 496, 538, 0 ] ]
+bag 1366x768 0 ok
+desktop-bag-1366 [ [ 'cozy market', 902, 532, 0 ] ]
+bag 1920x1080 0 ok
+desktop-bag-1920 [ [ 'cozy market', 902, 532, 0 ] ]

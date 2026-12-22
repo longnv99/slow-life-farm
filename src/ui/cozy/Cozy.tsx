@@ -1,12 +1,27 @@
-import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react'
+import { useCompact } from '../viewport'
+import { useLayoutEffect, useRef, type CSSProperties, type ComponentProps, type ReactNode } from 'react'
 import type { CropId } from '../../farm/config'
 import './theme.css'
 
 const images = import.meta.glob<string>('./*.webp', { eager: true, import: 'default' })
-export type Icon = 'flowers' | 'home' | 'sprout' | 'hand' | 'hoe' | 'water' | 'basket' | 'rod' | 'inspect' | 'hen' | 'fish' | 'graphics' | 'sound' | 'controls' | 'feather' | 'leaves' | CropId | 'gear' | 'book' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
+type TouchIcon = 'backGold' | 'cancelGold' | 'closedGold' | 'expandGold' | 'eyeGold' | 'leap' | 'moreGold' | 'pauseGold' | 'playGold' | 'reelIn' | 'resetGold' | 'shrinkGold' | 'sprint'
+export type Icon = TouchIcon | 'flowers' | 'home' | 'sprout' | 'hand' | 'hoe' | 'water' | 'basket' | 'rod' | 'inspect' | 'hen' | 'fish' | 'graphics' | 'sound' | 'controls' | 'feather' | 'leaves' | CropId | 'gear' | 'book' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
 
 export function Picture({ name }: { name: Icon }) {
   return <img className="picture" alt="" draggable={false} src={images['./' + name + '.webp']} />
+}
+
+// Keep the native button (and its pointer capture) when the action or viewport changes.
+export function ActionButton({ label, icon, badge, ...props }: Omit<ComponentProps<'button'>, 'children'> & {
+  label: string; icon: Icon; badge?: 'cancelGold' | 'backGold'
+}) {
+  const compact = useCompact()
+  return <button {...props} aria-label={label} title={compact ? label : undefined}>
+    {compact ? <span className="action-icon" data-badge={badge}>
+      <Picture name={icon}/>
+      {badge && <Picture name={badge}/>}
+    </span> : label}
+  </button>
 }
 
 export function Choice({ selected, ...props }: ComponentProps<'button'> & { selected: boolean }) {
@@ -14,7 +29,9 @@ export function Choice({ selected, ...props }: ComponentProps<'button'> & { sele
 }
 
 export function Slider(props: ComponentProps<'input'>) {
-  return <input type="range" {...props} />
+  const min = Number(props.min ?? 0)
+  const fill = 100 * (Number(props.value) - min) / (Number(props.max ?? 100) - min)
+  return <input type="range" style={{ '--fill': fill + '%' } as CSSProperties} {...props} />
 }
 
 export function Toast({ children }: { children: ReactNode }) {
@@ -38,17 +55,25 @@ export function SaveAlert({ children, locked }: { children: ReactNode; locked?:b
 }
 
 export function PauseTitle() {
+  if (useCompact()) return <h2 id="pause-heading"><Picture name="pauseGold"/>Tạm dừng</h2>
   return <>
     <div className="lake-mark" aria-hidden="true" />
     <h2 id="pause-heading">Tạm dừng</h2>
   </>
 }
 
-export function PanelTitle({ name, title, back, label = 'Quay lại' }: {
-  name: Icon; title: string; back: () => void; label?: string
+export function PanelTitle({ name, title, back, children, label = 'Quay lại' }: {
+  children?: ReactNode; name: Icon; title: string; back: () => void; label?: string
 }) {
   return <div className="panel-title">
     <h2 id="pause-heading"><Picture name={name}/>{title}</h2>
-    <button className="back" onClick={back}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>{label}</button>
+    {children}
+    <button className="back" onClick={back}>{useCompact() ? <Picture name="backGold"/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>}{label}</button>
   </div>
+}
+
+export function Continue({ onClick }: { onClick: () => void }) {
+  return <button className="primary" onClick={onClick}>
+    {useCompact() && <Picture name="playGold"/>}Tiếp tục
+  </button>
 }

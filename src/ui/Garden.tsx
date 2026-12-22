@@ -2,8 +2,9 @@ import { plotActions, type PlotAction } from '../farm/plotActions'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
 import type { Input, Supply } from '../input/input'
-import { useState } from 'react'
-import { Picture } from './cozy/Cozy'
+import { useCompact } from './viewport'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { ActionButton, Picture } from './cozy/Cozy'
 import type { PointerEvent, MouseEvent } from 'react'
 import { ids, fish } from '../fishing/config'
 import { FishArt } from './Fishing'
@@ -48,8 +49,11 @@ export function Inspector({
   )
 }
 
-function PlotFacts({plot, farm, expanded = false}: {plot: Plot; farm: Farm; expanded?: boolean}) {
+function PlotFacts({plot, farm, expanded = false, moistureInHeader = false}: {
+  plot: Plot; farm: Farm; expanded?: boolean; moistureInHeader?: boolean
+}) {
   const crop = plot.cropId && crops[plot.cropId]
+  const soil = plot.moisture < balance.dry ? 'Đất khô' : 'Đủ ẩm'
   const speed = rate(plot)
   const minutes = crop && (crop.minutes - plot.growthMinutes) / speed / farm.speed
   const phase = stage(plot)
@@ -62,10 +66,10 @@ function PlotFacts({plot, farm, expanded = false}: {plot: Plot; farm: Farm; expa
       </strong>
       {plot.tilled ? (
         <>
-          <div>
-            Ẩm {Math.round(plot.moisture)}% · {plot.moisture < balance.dry ? 'Đất khô' : 'Đủ ẩm'}
+          {!moistureInHeader && <div>
+            Ẩm {Math.round(plot.moisture)}% · {soil}
             {!expanded && plot.fertilized && ' · Đã bón'}
-          </div>
+          </div>}
           {crop && (
             <>
               <progress aria-label="Sinh trưởng" value={plot.growthMinutes} max={crop.minutes} />
@@ -83,6 +87,7 @@ function PlotFacts({plot, farm, expanded = false}: {plot: Plot; farm: Farm; expa
         <div>Dùng cuốc để xới đất</div>
       )}
       {expanded && <div>{!plot.tilled && 'Ẩm ' + Math.round(plot.moisture) + '% · '}
+        {moistureInHeader && soil + ' · '}
         {plot.fertilized ? 'Đã bón phân' : 'Chưa bón phân'}</div>}
     </>
   )
@@ -155,29 +160,43 @@ export function Produce({ id }: { id: CropId }) {
 }
 
 export function Supplies({ input, supply, farm }: { input: Input; supply: Supply; farm: Farm }) {
-  return (
-    <div className="supplies" aria-label="Hạt giống và phân bón">
-      {varieties.map((id) => (
-        <button
-          title={crops[id].name + ' · ' + crops[id].minutes + ' phút'}
-          key={id}
-          aria-pressed={supply === id}
-          {...activate(() => input.send({ supply: id }))}
-        >
-          <Picture name={id} />
-          <span>
-            {crops[id].name} · {farm.inventory[seed(id)]}
-          </span>
+  const compact = useCompact()
+  // A horizontal pan cancels the touch pointer. Commit on release so dragging
+  // the strip leaves the selection alone, even while another finger moves.
+  const strip = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const row = strip.current
+    if (!compact || !row) return
+    const reveal = () => row.querySelector('[aria-pressed=true]')?.scrollIntoView({ block:'nearest', inline:'nearest' })
+    reveal()
+    const observer = new ResizeObserver(reveal)
+    observer.observe(row)
+    return () => observer.disconnect()
+  }, [compact, supply])
+  function count(id: Supply) {
+    return farm.inventory[id === 'fertilizer' ? id : seed(id)]
+  }
+  function label(id: Supply) {
+    return (id === 'fertilizer' ? 'Phân' : crops[id].name) + ' · ' + count(id)
+  }
+  return <>
+    {compact && <output className="supply-label">{label(supply)}</output>}
+    <div className="supplies" ref={strip} aria-label="Hạt giống và phân bón">
+      {[...varieties, 'fertilizer' as const].map(id => {
+        const select = () => input.send({ supply: id })
+        return <button key={id} aria-pressed={supply === id}
+          title={id === 'fertilizer' ? 'Phân bón' : crops[id].name + ' · ' + crops[id].minutes + ' phút'}
+          {...(compact ? {
+            onPointerUp: e => { if (e.button === 0) select() },
+            onClick: e => { if (!e.detail) select() },
+          } : activate(select))}>
+          <Picture name={id}/>
+          <span className="supply-name">{label(id)}</span>
+          {compact && <b aria-hidden="true">{count(id)}</b>}
         </button>
-      ))}
-      <button
-        aria-pressed={supply === 'fertilizer'}
-        {...activate(() => input.send({ supply: 'fertilizer' }))}
-      >
-        <Picture name="fertilizer"/>Phân · {farm.inventory.fertilizer}
-      </button>
+      })}
     </div>
-  )
+  </>
 }
 
 export function Bag({ farm }: { farm: Farm }) {
@@ -216,23 +235,29 @@ export function Bag({ farm }: { farm: Farm }) {
 }
 
 // Inspection stays local to the keyed plot. It never queues a tool or an act.
-export function PlotActions({plot, farm, input, time}: {plot: Plot; farm: Farm; input: Input; time: number}) {
+export function PlotActions({plot, farm, input, time, remove}: {remove: (() => void) | undefined; plot: Plot; farm: Farm; input: Input; time: number}) {
   const [view, setView] = useState<'actions' | 'inspect' | 'closed'>('actions')
   const crop = plot.cropId && crops[plot.cropId]
+  const moistureInHeader = !!remove && plot.tilled
   const options = plotActions(farm, plot, time)
   function run(action: PlotAction) {
     if (input.aimId !== plot.id || !options[action]) return
     input.send(action)
   }
   if (view === 'closed') return <button className="show-actions" onClick={() => setView('actions')}>Thao tác</button>
-  return <aside className="plot-actions card" aria-label="Thao tác trên luống">
+  return <aside data-wide={crop && crop.name.length > 9} data-view={view} className="plot-actions card" aria-label="Thao tác trên luống">
     <div><Picture name={plot.cropId || 'sprout'}/><b>{crop ? crop.name : names[stage(plot)]}</b>
-      <button aria-label="Đóng thao tác" onClick={() => setView('closed')}>×</button></div>
+      {moistureInHeader && <span>{crop && names[stage(plot)] + ' · '}Ẩm {Math.round(plot.moisture)}%</span>}
+      <button aria-label="Đóng thao tác" onClick={() => setView('closed')}>
+        {remove ? <Picture name="cancelGold"/> : '×'}
+      </button>
+    </div>
     {view === 'inspect' ? <>
       <section className="plot-facts" aria-live="polite">
-        <PlotFacts plot={plot} farm={farm} expanded/>
+        <PlotFacts plot={plot} farm={farm} expanded moistureInHeader={moistureInHeader}/>
       </section>
-      <button onClick={() => setView('actions')}>Quay lại thao tác</button>
+      {remove && crop && <ActionButton label="Nhổ cây" icon="sprout" badge="cancelGold" onClick={remove}/>}
+      <ActionButton label="Quay lại thao tác" icon="backGold" onClick={() => setView('actions')}/>
     </> : <>
       {options['plot:till'] && <button onClick={() => run('plot:till')}><Picture name="hoe"/>Xới đất</button>}
       {options['plot:seeds'] && <button onClick={() => run('plot:seeds')}><Picture name="seed"/>Chọn hạt</button>}

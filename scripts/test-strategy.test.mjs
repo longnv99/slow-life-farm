@@ -685,7 +685,7 @@ test('VA-08A layout, panel, decorations and kitchen retain the cabin journeys',(
 })
 
 test('UI-01 cozy panel and local artwork retain inventory, controls and save coverage', () => {
-  for (const file of ['Entrance.tsx', 'Settings.tsx', 'hud.css', 'play.ts', 'cozy/Cozy.tsx', 'cozy/theme.css', 'cozy/bag.webp', 'cozy/fonts/be-vietnam-pro-latin-500-normal.woff2']) {
+  for (const file of ['Entrance.tsx', 'Settings.tsx', 'hud.css', 'mobile.css', 'viewport.ts', 'cozy/mobile.css', 'cozy/sprint.webp', 'play.ts', 'cozy/Cozy.tsx', 'cozy/theme.css', 'cozy/bag.webp', 'cozy/fonts/be-vietnam-pro-latin-500-normal.woff2']) {
     const result = plan(['src/ui/' + file], { task: 'sub-phase' })
     assert.equal(result.tier, 'T2')
     checkUnits(result, core)
@@ -698,4 +698,12 @@ test('P10 plot actions retain gardening, input targeting and inventory journeys'
   const p = plan(['src/farm/plotActions.ts', 'src/ui/Garden.tsx', 'src/input/input.ts', 'src/world/interaction.ts'])
   checkUnits(p, ['farm', 'gardening', 'target', 'input'])
   for (const suite of ['gardening', 'target', 'inventory']) includes(p, suite)
+})
+
+test('UI-04 compact layout fixes select the small landscape regression', () => {
+  for (const file of ['mobile.css', 'cozy/mobile.css', 'inventory.css']) {
+    const result = plan(['src/ui/' + file], {task:'fix'})
+    includes(result, 'inventory')
+    assert.match('chromium inventory.spec.ts Mobile V3.3 UI-04 small landscape', new RegExp(browserFilter(result)[1]))
+  }
 })
