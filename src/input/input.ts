@@ -32,7 +32,7 @@ export class Input {
   canSweep = false
   canFish = false
   rodSelected = false
-  interrupted = false
+  interrupted: boolean | 'pointer' = false
   private holds = new Map<number, (() => boolean) | undefined>()
   private keys = new Set<string>()
   private pressed = new Set<Action>()
@@ -130,7 +130,8 @@ export class Input {
     this.jumpUntil = now + preview.jumpBufferMs
   }
 
-  key(code: string, down: boolean) {
+  // Only a new press can compete with a pending mouse click.
+  key(code: string, down: boolean): Action | undefined {
     const action = this.action(code)
     if (!action || this.keys.has(code) === down) return
     const first = down && !this.down(action)
@@ -145,13 +146,14 @@ export class Input {
     if (!first) return
     if (this.aimId === 'choose-drink' && (action === 'slot1' || action === 'slot2')) {
       this.send(action === 'slot1' ? 'tea' : 'coffee')
-      return
+      return action
     }
     // Preserve a short down/up between ticks without extending a sampled hold.
     if (motion || action === 'run') this.pressed.add(action)
     if (action === 'jump') this.jump()
     if (action === 'act' || action === 'cancel') this.send(action)
     if (action.startsWith('slot')) this.send(Number(action.slice(-1)) - 1)
+    return action
   }
 
   stick(right: number, forward: number) {

@@ -1,5 +1,7 @@
 # Mobile V3.3 A · Phase 10
 
+> Cập nhật sau nghiệm thu · Chủ dự án đã duyệt và merge [PR #25](https://github.com/longnv99/slow-life-farm/pull/25) tại `07e4f9b`. Các nhận xét về Draft bên dưới ghi lại thời điểm kiểm trước merge. Kết quả và hàng đợi gốc được giữ nguyên.
+
 **PR #25 · Vòng cuối** · [Ảnh mobile](final/review.html) · [QA và hàng đợi](final/README.md) · [PB-02 và P08 trên main](final/comparison.md).
 
 **Sau fe7f962** · [Căn nút đóng và chữ trong thẻ luống](plot/review.html) · [QA và hàng đợi mới](plot/README.md).

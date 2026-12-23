@@ -1,9 +1,29 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 22/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 23/12/2026
 
-### D135 · 10.1 Mobile V3.3 · Chờ review
+### D138 · 10.1A · Hotfix chuyển cảnh #26
 
-[PR #25](https://github.com/longnv99/slow-life-farm/pull/25) · [Đối chiếu](docs/evidence/10.1/mobile-v33/final/review.html) · [QA bản 0a47674](docs/evidence/10.1/mobile-v33/final/README.md). Chromium 28 PASS · 2 FAIL · 44 BLOCKED_ENVIRONMENT · 42 DEFERRED_HARDWARE · 0 UNVERIFIED. Development và Release đều PARTIAL. Giữ Draft, hai lỗi walk có đối chứng main. Chuyển QA máy thật sang checklist Phase 11, chưa mở phase và chưa merge.
+[QA 6cd88e3](docs/evidence/10.1A/hotfix/README.md) · Đã sửa nhận nhầm lỗi cấp quyền giữa hai cảnh, 19 ca mới đạt trong 92 ca mô phỏng P13. Development và Release vẫn PARTIAL. Giữ nguyên 24 FAIL và các nghĩa vụ máy thật dưới đây. Dừng tại #26.
+
+### D137 · 10.1A · Tinh chỉnh sau review #26
+
+[PR #26](https://github.com/longnv99/slow-life-farm/pull/26) · [Hồ sơ cuối](docs/evidence/10.1A/final/README.md) · [Quyết định](docs/DECISIONS.md#d137). Trên e16035b, sửa nhả quyền muộn sau khi hủy cảnh, mất click khi nhả phím, nhấp lại sau Esc và lời nhắc đè thẻ HUD. Giữ Kéo mặc định và Mobile V3.3.
+
+**Development Acceptance · PARTIAL.** 518 unit đạt. Chromium 10 PASS, 24 FAIL, 87 DEFERRED_HARDWARE. Ba ca UI-01A Cloud đều hết giờ trong D. [Điểm dừng và đối chứng](docs/evidence/10.1A/final/regression.md). Chờ chủ dự án đánh giá, chưa mở 10.2.
+
+**Release Acceptance · PARTIAL.** [Hàng đợi sau sửa](docs/evidence/10.1A/final/hardware.md) có 111 ca, 30 ưu tiên. Bảo toàn bản cũ, đối chiếu theo ID. Giữ P1 porch, thiết bị thật và mọi nghĩa vụ Phase 11 trước đó.
+
+### D136 · 10.1A · Mốc trước review
+
+Từ main `07e4f9b` sau khi chủ dự án duyệt và merge #25, giao riêng 10.1A theo D85 và D118. [Cách dùng, kiểm thử, chi phí và bàn giao](docs/evidence/10.1A/README.md) · [Quyết định](docs/DECISIONS.md#d136). Nhìn tự do là lựa chọn theo máy. Kéo vẫn là mặc định. Không thay world v6, mô phỏng, đồ họa hay bố cục touch.
+
+**Development Acceptance · PARTIAL.** Đã triển khai điều khiển và kiểm phần độc lập. [QA](docs/evidence/10.1A/tests.md) · 456 unit và ba ca UI-01A Cloud đạt. Chromium 26 PASS, 8 FAIL, 87 DEFERRED_HARDWARE. Hàng đợi 98 ca và P1 porch. Giữ các FAIL trước và sau thay đổi. Dừng ở nhánh review 10.1A, không mở 10.2.
+
+**Release Acceptance · PARTIAL.** Cần đối chứng chuột vật lý, Chrome và Edge trên Windows, Iris Xe, thiết bị lai và cảm ứng theo [hồ sơ QA](docs/evidence/10.1A/README.md). Giữ những hàng đợi, điều kiện và mốc Phase 11 trước đó.
+
+### D135 · 10.1 Mobile V3.3 · Đã merge
+
+[PR #25](https://github.com/longnv99/slow-life-farm/pull/25) · [Đối chiếu](docs/evidence/10.1/mobile-v33/final/review.html) · [QA bản 0a47674](docs/evidence/10.1/mobile-v33/final/README.md). Chromium 28 PASS · 2 FAIL · 44 BLOCKED_ENVIRONMENT · 42 DEFERRED_HARDWARE · 0 UNVERIFIED. Development và Release đều PARTIAL. Đã merge vào main tại `07e4f9b`. Hai lỗi walk có đối chứng main. Giữ QA máy thật trong checklist Phase 11.
 
 PR #24 đã merge vào main ở `a4fa9a3`. [Thiết kế và runtime](docs/evidence/10.1/mobile-v33/review.html) · [QA, hàng đợi và hướng dẫn thiết bị](docs/evidence/10.1/mobile-v33/README.md) · [D135](docs/DECISIONS.md#d135). Chỉ cập nhật giao diện mobile và responsive, giữ world v6 và điều khiển. Không mở bước kế tiếp.
 
@@ -11,7 +31,7 @@ Sau fe7f962, thẻ luống căn lại nút đóng và chỉ hiện độ ẩm m�
 
 Sau 229f127, các nút trên thẻ cây, hộp xác nhận nhổ và câu cá dùng biểu tượng ở giao diện gọn. [Ảnh và QA mới](docs/evidence/10.1/mobile-v33/actions/README.md) kèm hàng đợi mv33icons. PB-02 và P08 vẫn FAIL tại bước di chuyển.
 
-**Development Acceptance · PARTIAL.** Đã triển khai phương án A với vùng chạm 44 px. Chủ dự án xem các khác biệt và kiểm còn thiếu trong QA trước khi quyết định merge.
+**Development Acceptance · PARTIAL.** Đã triển khai phương án A với vùng chạm 44 px. Chủ dự án đã duyệt merge, giữ các phần còn thiếu trong QA.
 
 **Release Acceptance · PARTIAL.** Giữ nghĩa vụ thiết bị thật và các lỗi chưa đóng của D134. Đưa hàng đợi hiện tại qua Iris Xe và kiểm Safari iPhone, Chrome Android ở Phase 11 hoặc trước phát hành.
 

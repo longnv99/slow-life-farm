@@ -154,3 +154,38 @@ main .card .options,.meal-hud progress {margin-top:20px}
  main .card .options {gap:14px}
  main .drinks.card {white-space:normal}
 }
+
+.scene .look-hint {
+  position:absolute; z-index:1; top:calc(var(--y) + 58px); left:50%; transform:translateX(-50%);
+  max-width:min(90vw, 460px); padding:8px 16px; text-align:center; border-radius:24px;
+  background:var(--hud); border:1px solid #ffe7aa91; color:var(--light); font-size:14px; pointer-events:none
+}
+.scene .look-hint button {display:inline-flex; width:auto; min-width:84px; height:44px; margin-left:8px; pointer-events:auto}
+.scene .look-hint:is(.intro,[data-state=unsupported]) {animation:hide-look-hint 0s 6s forwards}
+@keyframes hide-look-hint {to {visibility:hidden}}
+.hidden .look-hint:not([data-state=denied]), main[data-modal=true] .look-hint {display:none}
+@media not all and (any-pointer:fine) {
+  .look-hint {display:none}
+}
+
+/* Leave room for the fishing panel on the left and plot actions on the right. */
+@media (any-pointer:fine) {
+  main:has(.card,.inspector) .look-hint {
+    max-width:clamp(116px,100% - 652px,180px); padding:5px 8px; font-size:13px; text-wrap:balance
+  }
+  main:has(.stop-tool,.supplies) .look-hint:not([data-state=denied]) {display:none}
+  main:has(.stop-tool) .look-hint[data-state=denied] {top:calc(16% + 58px)}
+  [data-compact] main .look-hint {
+    top:calc(var(--y) + 46px); max-width:min(150px,42vw); padding:4px 6px; font-size:12px; text-wrap:balance
+  }
+  [data-compact] main:has(.stop-tool) .look-hint[data-state=denied] {top:calc(var(--y) + 96px)}
+}
+@media (any-pointer:fine) and (orientation:landscape) {
+  [data-compact] main:has(.card:not(.plot-actions),.inspector) .look-hint {
+    left:max(50%,var(--x) + clamp(230px,36vw,260px) + 81px)
+  }
+  [data-compact] main:has(.plot-actions[data-view=inspect]) .look-hint {left:calc(50% + 63px);max-width:136px}
+}
+@media (any-pointer:fine) and (min-width:701px) and (orientation:landscape) {
+  [data-compact] main:has(.plot-actions[data-view=actions]) .look-hint {left:28%}
+}

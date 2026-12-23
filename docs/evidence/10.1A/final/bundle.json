@@ -1,0 +1,68 @@
+[
+  {
+    "label": "07e4f9b",
+    "files": [
+      {
+        "name": "Lake-BGMPz7jp.js",
+        "raw": 1240976,
+        "gzip": 368518
+      },
+      {
+        "name": "index-C5FclRVf.css",
+        "raw": 118540,
+        "gzip": 23130
+      },
+      {
+        "name": "index-CSfnQ2f-.js",
+        "raw": 425337,
+        "gzip": 141466
+      }
+    ],
+    "raw": 1784853,
+    "gzip": 533114
+  },
+  {
+    "label": "4ef29b4",
+    "files": [
+      {
+        "name": "Lake-CUOGUP07.js",
+        "raw": 1241009,
+        "gzip": 368537
+      },
+      {
+        "name": "index-Bd9Za-wD.css",
+        "raw": 119607,
+        "gzip": 23400
+      },
+      {
+        "name": "index-DBZVhyOT.js",
+        "raw": 430233,
+        "gzip": 142843
+      }
+    ],
+    "raw": 1790849,
+    "gzip": 534780
+  },
+  {
+    "label": "final",
+    "files": [
+      {
+        "name": "Lake-CGz8WM0M.js",
+        "raw": 1241009,
+        "gzip": 368537
+      },
+      {
+        "name": "index-Bf4VEMN1.css",
+        "raw": 120581,
+        "gzip": 23611
+      },
+      {
+        "name": "index-DwKMHVOi.js",
+        "raw": 431196,
+        "gzip": 143188
+      }
+    ],
+    "raw": 1792786,
+    "gzip": 535336
+  }
+]

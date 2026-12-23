@@ -299,9 +299,11 @@ function View(props: Props & { profile: Graphics }) {
       const before = line.phase
       input.checkHolds()
       if (input.interrupted) {
+        // Returning the cursor stops holds but keeps the decoration or meal
+        // available for the HUD buttons. Leaving gameplay still cancels both.
+        interaction.interrupt(input.interrupted === 'pointer' ? undefined : pose.current)
         input.interrupted = false
         line.interrupt()
-        interaction.interrupt(pose.current)
         session.stopPresentation()
       }
       input.setLocked(line.locked)

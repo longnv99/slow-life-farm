@@ -22,6 +22,7 @@ import { keyName } from '../input/controls'
 import { ControlSettings } from './Controls'
 import { Entrance, Loading } from './Entrance'
 import { Settings } from './Settings'
+import { PointerLook, type LookState } from '../input/pointerLock'
 import { bindInput } from '../input/browser'
 import { appliedMotion, loadSettings, saveSettings } from '../persistence/settings'
 
@@ -118,6 +119,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const { session, wake } = play
   const home = !play.entered
   const recovering = session.status === 'locked' || session.status === 'error' || !!session.farm.pendingCatch || session.savingCatch
+  const [introduceLook, setIntroduceLook] = useState(false)
   const [starting, setStarting] = useState(false)
   const [startError, setStartError] = useState(false)
   const openMenu = (id: 'new'|'settings'|'about') => {
@@ -127,6 +129,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   }
   async function start(fresh:boolean) {
     if (play.starting || play.entered) return
+    setIntroduceLook(fresh && !session.hasSave && settings.revision === 0)
     setStarting(true)
     setStartError(false)
     sound.unlock()
@@ -220,6 +223,17 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [reset, setReset] = useState(wake.reset)
   const [screenError, setScreenError] = useState(false)
   const area = useRef<HTMLDivElement>(null)
+  const pointer = useRef<PointerLook | null>(null)
+  const [lookState, setLookState] = useState<LookState>('unlocked')
+  useLayoutEffect(() => {
+    if (home || !area.current) return
+    const look = new PointerLook(area.current, setLookState)
+    pointer.current = look
+    return () => {
+      look.dispose()
+      pointer.current = null
+    }
+  }, [home])
   const knob = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const navigateBack = useEffectEvent(back)
@@ -399,7 +413,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         returnToPauseButton.current = false
         pauseButton.current?.focus({ preventScroll: true })
       }
-      if (playing && !stopped && knob.current && area.current) return bindInput(area.current, knob.current, input)
+      if (playing && !stopped && knob.current && area.current && pointer.current)
+        return bindInput(area.current, knob.current, input, pointer.current)
     }
   }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status, home])
 
@@ -485,6 +500,17 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           reset={reset}
         />
       </Suspense>
+      {playing && !stopped && controls.mouseLook && lookState !== 'releasing' &&
+        <div className="look-hint" role="status" data-state={lookState}>
+          {lookState === 'locked' ? 'Nhìn tự do · Esc để thả chuột' :
+            lookState === 'requesting' ? 'Đang xin quyền điều khiển chuột…' :
+            lookState === 'unsupported' ? 'Trình duyệt chưa hỗ trợ nhìn tự do. Hãy kéo để nhìn.' :
+            lookState === 'denied' ? <>Chưa khóa được chuột. Hãy kéo để nhìn.
+              <button data-retry-look="" onClick={e => { if (!e.detail) pointer.current?.retry() }}>Thử lại</button></> :
+            'Nhấp vào cảnh để nhìn tự do · Esc để thả chuột'}
+        </div>}
+      {playing && !controls.mouseLook && introduceLook &&
+        <div className="look-hint intro" onAnimationEnd={() => setIntroduceLook(false)}>Thử Nhìn tự do trong Cài đặt → Điều khiển.</div>}
       {playing && (
         <div className="stick" aria-label="Cần di chuyển">
           <div ref={knob} />

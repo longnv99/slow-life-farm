@@ -292,3 +292,13 @@ dialog.cozy.keys[open] {grid-template-rows:minmax(0,1fr)}
 @media(max-width:620px) {
  .cozy .bindings {grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:max-content}
 }
+
+@media (any-pointer:fine) and (min-width:851px) and (min-height:571px) {
+  dialog.cozy .settings-body.group-3 {padding-block:12px}
+  dialog.cozy .group-3 h3 {min-height:34px;margin-bottom:4px}
+  .group-3 .setting-row:has(button) {min-height:46px}
+  dialog.cozy .group-3 > button {margin-top:9px}
+}
+@media not all and (any-pointer:fine) {
+  .cozy .group-3 .setting-row:has(select) {display:none}
+}
