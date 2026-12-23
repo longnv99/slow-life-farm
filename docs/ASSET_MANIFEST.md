@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 10.1A · D136
+
+[Ảnh đối chiếu và video](evidence/10.1A/review.html) · [Nguồn](evidence/10.1A/README.md) từ bản production của dự án và Playwright Chromium, ngoài dist. Dùng lại control, bảng màu HUD và Be Vietnam Pro. Không thêm asset runtime, thư viện hoặc giấy phép.
+
 ## 10.1 Mobile V3.3 A · D135
 
 - [Ảnh QA cuối PR #25](evidence/10.1/mobile-v33/final/review.html) lấy từ game production, nén WebP để đối chiếu. Dùng lại 13 mẫu đã lưu ở target. Không thêm tài nguyên vào game.

@@ -1,5 +1,9 @@
 # Known issues
 
+## 10.1A · UI-01A, P03 và P13 · PARTIAL
+
+D có 8 FAIL do hết thời gian ở PB-02, P08, PA-01, hai UI-04, scene 1366 × 768, khôi phục cài đặt lỗi và W10. Chưa kết luận nguyên nhân. [QA, lỗi và điều kiện kiểm lại](evidence/10.1A/tests.md) · Chủ dự án và QA kiểm lại danh sách trên Windows, Iris Xe, Chrome và Edge, chuột thật và máy lai ở Phase 11 hoặc trước release. Chưa kết luận về độ trễ vật lý, cảm giác xoay, cách OS xử lý Escape hay quyền sau lần người dùng từ chối. Có thể dùng Kéo trong lúc chờ. Giữ lỗi gốc D135 và tất cả các hàng đợi cũ.
+
 ## 10.1 Mobile V3.3 · D135 · PARTIAL
 
 [QA cuối PR #25](evidence/10.1/mobile-v33/final/README.md) xác nhận đã sửa khung ngang nhỏ và hai điểm chồng khi có lề an toàn. PB-02, P08 vẫn FAIL ở bước đi trên cả main và PR. [Đối chứng](evidence/10.1/mobile-v33/final/comparison.md). Giữ các hành động chuột sau timeout ở trạng thái chưa xác minh và các nghĩa vụ máy thật trong Phase 11.

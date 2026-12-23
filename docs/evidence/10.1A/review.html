@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Life · Điều khiển góc nhìn 10.1A</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f6eb;color:#243d38;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:clamp(18px,4vw,64px)}
+nav,section{display:flex;flex-wrap:wrap;gap:18px}
+nav{font-size:.9rem;font-weight:600}
+a{color:#256254;text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15;margin:1.1em 0 .35em}
+h1{font-size:clamp(2.2rem,5vw,4rem)}
+h2{font-size:1.7rem}
+p{max-width:78ch}
+figure{margin:10px 0;flex:1 1 min(100%,325px)}
+img,video{display:block;background:#203934;width:100%;border-radius:12px}
+video{aspect-ratio:16/9}
+figcaption{margin-top:8px}
+small{color:#576459}
+</style>
+<main>
+<nav><strong>SLOW LIFE · 10.1A</strong><a href="tests.md">Kết quả QA</a><a href="matrix.md">Ma trận</a><a href="performance.md">Chi phí</a></nav>
+<h1>Nhìn tự do bằng chuột</h1>
+<p>Vào Cài đặt → Điều khiển, chọn <b>Nhìn tự do</b>. Nhấp trái lên cảnh để bắt đầu. Rê chuột để xoay, nhấn <b>Esc</b> để thả con trỏ. Muốn quay lại cách điều khiển cũ, chọn <b>Kéo để nhìn</b>.</p>
+<h2>Cài đặt trên desktop</h2>
+<section>
+<figure><a href="before.webp"><img width="1366" style="height:auto" src="before.webp" alt="Nhóm Điều khiển trước khi có lựa chọn góc nhìn"></a><figcaption>Trước · main sau khi merge #25</figcaption></figure>
+<figure><a href="settings.webp"><img width="1366" style="height:auto" src="settings.webp" alt="Nhóm Điều khiển với lựa chọn Nhìn tự do"></a><figcaption>Sau · 10.1A, có thể nhấp để xem ảnh gốc</figcaption></figure>
+</section>
+<h2>Ba thao tác trong game</h2>
+<section>
+<figure><video controls playsinline preload="metadata" src="mouse-look.mp4"></video><figcaption><a href="mouse-look.mp4">Vừa chạy vừa xoay</a> · 5×<br><small>Xin khóa, nhấp lần nữa, Shift + W+A rồi W+D và Esc.</small></figcaption></figure>
+<figure><video controls playsinline preload="metadata" src="inventory.mp4"></video><figcaption><a href="inventory.mp4">Thoát và mở Túi</a> · 4×<br><small>Esc, vào lại, mở Túi khi đang giữ, quay về Kéo.</small></figcaption></figure>
+<figure><video controls playsinline preload="metadata" src="fishing.mp4"></video><figcaption><a href="fishing.mp4">Ngắt thao tác câu</a> · 3×<br><small>Esc giữa lúc chuẩn bị. Lần sau chủ động nhả để quăng.</small></figcaption></figure>
+</section>
+<p><b>Development và Release còn PARTIAL.</b> Clip ghi trong quá trình phát triển bằng Playwright trên Chromium với SwiftShader. Tốc độ phát đã thay đổi. Xem <a href="README.md">nguồn và phạm vi</a> trước khi đối chiếu với máy thật.</p>
+</main>
+</html>

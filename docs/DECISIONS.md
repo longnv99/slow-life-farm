@@ -657,6 +657,15 @@ Chủ dự án duyệt bộ mobile V3.3 sau khi #24 vào main ở `a4fa9a3`. [13
 
 - Dùng CSS px trên vùng hiển thị thực, chừa bốn cạnh an toàn. Ảnh mẫu 1852 × 690 tương ứng 926 × 345. Giữ bề mặt kính và kích thước hình, tăng bước giữa các ô 36 lên 44 px theo UI-01. Lưới vật tư một dòng, tự cuộn tới ô chọn khi thiếu chỗ. Tiêu đề và chân bảng nằm ngoài vùng cuộn nội dung.
 - Giữ nguồn điều kiện thao tác ở game. Nhổ cây ở phần chi tiết qua kính lúp trên mobile và vẫn cần xác nhận. Chỉ thu gọn thời tiết trên HUD, giữ quyền vị trí chủ động, nguồn và giấy phép trong bảng.
-- **Development Acceptance · PARTIAL.** Xem [QA](evidence/10.1/mobile-v33/README.md) và các giới hạn D108. Dừng ở bản sửa mobile, chờ review của chủ dự án.
+- **Development Acceptance · PARTIAL.** Xem [QA](evidence/10.1/mobile-v33/README.md) và các giới hạn D108. Chủ dự án đã duyệt và merge #25 vào main tại `07e4f9b`. Giữ các nghĩa vụ QA ở thời điểm duyệt.
 - **Release Acceptance · PARTIAL.** Giữ các vấn đề cũ và kiểm trên thiết bị ở Phase 11, gồm vùng khuyết và toolbar Safari, Android, bàn phím, đa chạm, phóng chữ và đo P1 trên Iris Xe.
 - Sau 229f127, chủ dự án yêu cầu dùng biểu tượng cho thao tác trên thẻ cây và câu cá. [Bản cập nhật](evidence/10.1/mobile-v33/actions/review.html) giữ câu hỏi xác nhận nhổ và nhãn truy cập tiếng Việt. Dùng lại các ảnh có sẵn, không thay đổi điều kiện hành động.
+
+<a id="d136"></a>
+## D136 · 23/12/2026 · Giao độc lập Mouse Look
+
+Theo D85 và D118, sau khi duyệt [PR #25](https://github.com/longnv99/slow-life-farm/pull/25), chủ dự án chấp nhận có điều kiện phần phát triển trước và thay điểm dừng D134–135 riêng cho [10.1A](../phases/10.1A-mouse-look.md). Base `07e4f9b`, phiên `look101a`. Cho phép triển khai, kiểm, commit, push và một Draft PR vào main. Không merge, deploy hay mở 10.2.
+
+**Development Acceptance · PARTIAL.** Kéo mặc định cho cả máy mới và cấu hình cũ. Lưu `controls.mouseLook` theo revision cài đặt. Chỉ xin khóa từ thao tác chuột ở cảnh chơi. Trả con trỏ dừng giữ và chuyển động, giữ vật trang trí để dùng nút trên HUD. [Kiến trúc, kiểm chứng và điểm dừng](evidence/10.1A/README.md). Chủ dự án duyệt bước tiếp theo.
+
+**Release Acceptance · PARTIAL.** Giữ mọi FAIL, UNVERIFIED, checkpoint, hàng đợi và lịch Phase 11. Cần kiểm lại UI-01A, hồi quy và P1 trên phần cứng đích trước phát hành.

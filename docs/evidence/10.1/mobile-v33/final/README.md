@@ -1,5 +1,7 @@
 # PR #25 · Mobile V3.3 A · Kiểm tra cuối
 
+> Cập nhật sau nghiệm thu · Chủ dự án đã duyệt và merge [PR #25](https://github.com/longnv99/slow-life-farm/pull/25) tại `07e4f9b`. Các nhận xét về Draft bên dưới ghi lại thời điểm kiểm trước merge. Kết quả và hàng đợi gốc được giữ nguyên.
+
 [Ảnh trước và sau, 13 mẫu A và ảnh game](review.html) · [Bảng 116 ca](browser.md) · [Đối chứng PB-02 và P08](comparison.md) · [Hàng đợi](hardware-mv33final.json) · [Phase 11](../../../../../phases/11-qa.md)
 
 **Đủ bằng chứng để review giao diện. Giữ Draft.** Development Acceptance và Release Acceptance đều **PARTIAL**. Hai ca FAIL trên cả main và PR, các ca chưa chạy cùng P1 vẫn mở. Không bỏ gate theo D85, D108 và D135. Chuyển lịch máy thật sang Phase 11 theo yêu cầu của chủ dự án không cấp quyền merge hay mở Phase 11.
