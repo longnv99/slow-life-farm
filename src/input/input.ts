@@ -32,7 +32,7 @@ export class Input {
   canSweep = false
   canFish = false
   rodSelected = false
-  interrupted = false
+  interrupted: boolean | 'pointer' = false
   private holds = new Map<number, (() => boolean) | undefined>()
   private keys = new Set<string>()
   private pressed = new Set<Action>()

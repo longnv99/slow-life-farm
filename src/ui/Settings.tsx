@@ -76,6 +76,15 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,w
           <p>Tắt âm thanh vẫn giữ mức âm lượng của từng nhóm.</p>
         </>}
         {group===3 && <>
+          <Row title="Góc nhìn bằng chuột" hint={c.mouseLook
+            ? 'Nhấp vào cảnh để bắt đầu. Nhấn Esc để thả chuột.'
+            : 'Chọn Nhìn tự do để xoay mà không cần giữ chuột.'}>
+            <select aria-label="Góc nhìn bằng chuột" value={c.mouseLook ? 'free' : 'drag'}
+              onChange={e=>change({mouseLook:e.target.value === 'free'})}>
+              <option value="drag">Kéo để nhìn</option>
+              <option value="free">Nhìn tự do</option>
+            </select>
+          </Row>
           {sensitivity('Độ nhạy camera chuột',s.sensitivity,sensitivity=>configure({sensitivity}))}
           {sensitivity('Độ nhạy vuốt',c.touchSensitivity,touchSensitivity=>change({touchSensitivity}))}
           {([['toggleRun','Chạy','Bật/tắt','Giữ'],['toggleUse','Tưới và thu','Bật/tắt','Giữ'],

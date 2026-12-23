@@ -13,7 +13,7 @@ export const modules = {
   inventory: [2, 'inventory', 'inventory', 'farm animals depth fishing contact'],
   camera:    [2, 'camera', 'camera', 'scene movement controls fishing target fixtures'],
   movement:  [2, 'movement world', 'movement', 'scene camera controls fishing animals target fixtures'],
-  input:     [2, 'input controls', 'controls', 'scene movement camera fishing animals target contact fixtures'],
+  input:     [2, 'input controls', 'controls', 'scene movement camera fishing animals target contact fixtures inventory farm'],
   world:     [2, 'world target contact fixtures surroundings', 'scene target contact fixtures surroundings', 'movement camera controls farm animals depth fishing'],
   settings:  [2, 'controls camera', 'controls', 'scene camera movement inventory target'],
   audio:     [1, 'controls audio', 'controls audio', 'loading scene fishing contact fixtures'],

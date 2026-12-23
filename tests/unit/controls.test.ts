@@ -1,4 +1,6 @@
-import { expect, it, vi } from 'vitest'
+import { bindInput } from '../../src/input/browser'
+import { PointerLook } from '../../src/input/pointerLock'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Input } from '../../src/input/input'
 import { defaultControls, defaultKeys, validControls } from '../../src/input/controls'
 import { homePose, move } from '../../src/core/preview'
@@ -225,4 +227,214 @@ it('PA-03 toggle watering continues across beds, second press, interrupt and too
   state.update(bed, 'stopTool', 1/60, false, true)
   expect(state.hud(bed).usingTool).toBe(false)
   expect(state.slot).toBe(4)
+})
+
+it('UI-01A reads pre-mode controls as Drag, persists only the preference and keeps independent settings', () => {
+  const old = { ...defaultControls, touchSensitivity: 1.8, leftHanded: true }
+  Reflect.deleteProperty(old, 'mouseLook')
+  let raw = JSON.stringify({ schemaVersion:1, savedAt:1, revision:7,
+    data:{ sensitivity:.7, wake:false, cameraStill:true, nature:true, controls:old } })
+  vi.stubGlobal('localStorage', { getItem: () => raw, setItem: (_: string, value: string) => { raw = value } })
+  try {
+    const loaded = loadSettings()
+    expect(loaded.controls).toMatchObject({ mouseLook:false, leftHanded:true })
+    expect(validControls({ ...old, mouseLook:1 })).toBe(false)
+    const next = { ...loaded, controls:{ ...loaded.controls, mouseLook:true } }
+    expect(saveSettings(.7, false, false, 7, next)).toBe(true)
+    expect(loadSettings()).toMatchObject({ revision:8, sensitivity:.7, wake:false, cameraStill:true, nature:true,
+      controls:{ mouseLook:true, touchSensitivity:1.8, leftHanded:true } })
+    expect(raw).not.toContain('locked')
+  } finally { vi.unstubAllGlobals() }
+})
+
+it('UI-01A P03 slow, fast, reversing, 90/180/360 degrees and pitch limits consume one delta per frame', () => {
+  for (const fps of [30,60,90,144]) {
+    const input = new Input()
+    let pose = homePose()
+    for (const degrees of [90,180,-180,360,-360]) {
+      const yaw = pose.yaw
+      const dx = degrees * Math.PI / 180 / .003
+      for (let n=0; n<fps; n++) {
+        input.look(.01,0)
+        input.look(dx/fps - .01,0)
+        pose = move(pose,input.sample(),1/fps,1)
+      }
+      expect(pose.yaw).toBeCloseTo(yaw - degrees*Math.PI/180, 8)
+      expect(move(pose,input.sample(),1/fps,1).yaw).toBe(pose.yaw)
+    }
+    for (const sign of [-1,1]) {
+      input.look(0,sign*3000)
+      expect(move(pose,input.sample(),1/fps,1).pitch).toBe(-sign*1.42)
+    }
+  }
+})
+
+describe('UI-01A P13 simulated pointer lock', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  function setup(request: (() => Promise<void> | void) | null = () => {}) {
+    const scene = Object.assign(new EventTarget(), {
+      requestPointerLock: request && vi.fn(request), hasAttribute: () => false,
+      setPointerCapture: vi.fn(), hasPointerCapture: vi.fn(() => true), releasePointerCapture: vi.fn(),
+    })
+    const doc = Object.assign(new EventTarget(), {
+      pointerLockElement: null as EventTarget | null, hidden:false, exitPointerLock:vi.fn(),
+    })
+    const win = Object.assign(new EventTarget(), {setTimeout})
+    vi.stubGlobal('document',doc)
+    vi.stubGlobal('window',win)
+    vi.stubGlobal('screen',{})
+    vi.stubGlobal('Element',EventTarget)
+    vi.stubGlobal('innerWidth',1280)
+    vi.stubGlobal('innerHeight',720)
+    const area = scene as unknown as HTMLElement
+    const knob = {style:{},parentElement:{contains:()=>false}} as unknown as HTMLElement
+    const state = vi.fn()
+    const look = new PointerLook(area,state)
+    const input = new Input()
+    input.controls = {...defaultControls, mouseLook:true}
+    const bind = () => bindInput(area,knob,input,look)
+    const unbind = bind()
+    const emit = (name:string, fields = {}) => {
+      const e = Object.assign(new Event(name), {pointerType:'mouse',pointerId:1,button:0,clientX:20,clientY:20}, fields)
+      Object.defineProperty(e,'isTrusted',{value:true})
+      scene.dispatchEvent(e)
+    }
+    function change(locked:boolean) {
+      doc.pointerLockElement = locked ? scene : null
+      doc.dispatchEvent(new Event('pointerlockchange'))
+    }
+    function activate() {
+      emit('pointerdown')
+      change(true)
+      emit('pointerup')
+      expect(input.sample().command).toBeUndefined()
+      expect(input.holding).toBe(false)
+    }
+    return {scene,doc,win,input,look,state,bind,unbind,emit,change,activate}
+  }
+
+  it('ignores the activation even for a ready rod, applies movement once and cancels a held cast on native unlock', () => {
+    const {scene,emit,change,input,activate} = setup()
+    input.canFish = input.rodSelected = true
+    activate()
+    emit('pointermove',{movementX:10,movementY:3})
+    emit('mousemove',{movementX:10,movementY:3})
+    emit('pointerdown')
+    input.checkHolds()
+    expect(input.holding).toBe(true)
+    expect(input.sample()).toMatchObject({lookX:10,lookY:3,command:'act'})
+    expect(input.sample().command).toBeUndefined()
+    expect(scene.hasPointerCapture).not.toHaveBeenCalled()
+    expect(scene.setPointerCapture).not.toHaveBeenCalled()
+    input.key('KeyW',true)
+    input.key('ShiftLeft',true)
+    emit('pointermove',{movementX:40,movementY:20})
+    change(false)
+    emit('pointerup')
+    expect(input.interrupted).toBe('pointer')
+    expect(input.holding).toBe(false)
+    expect(input.sample()).toEqual(new Input().sample())
+  })
+
+  it('rejects stale aims and secondary-button chords and emits exactly one valid click or sweep', () => {
+    vi.useFakeTimers()
+    const {emit,input,activate,change} = setup()
+    input.canSweep = true
+    input.aimId = 'plot-1'
+    activate()
+    emit('pointerdown')
+    input.aimId = 'plot-2'
+    vi.advanceTimersByTime(200)
+    emit('pointerup')
+    expect(input.sample().command).toBeUndefined()
+    emit('pointerdown')
+    emit('mousedown',{button:2,buttons:3})
+    emit('pointerup')
+    expect(input.sample().command).toBe('cancel')
+    expect(input.sample().command).toBeUndefined()
+    for (const duration of [20,200]) {
+      emit('pointerdown')
+      vi.advanceTimersByTime(duration)
+      expect(input.holding).toBe(duration>=160)
+      emit('pointerup')
+      expect(input.sample()).toMatchObject({command:'act',aimId:'plot-2'})
+      expect(input.sample().command).toBeUndefined()
+    }
+    emit('pointerdown')
+    change(false)
+    vi.advanceTimersByTime(200)
+    emit('pointerup')
+    expect(input.sample().command).toBeUndefined()
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it.each(['unsupported','throw','reject','error'])('falls back to Drag after %s without a retry loop', async kind => {
+    const {emit,state,doc,input,scene} = setup(kind === 'unsupported' ? null : () => {
+      if (kind === 'throw') throw Error('blocked')
+      if (kind === 'reject') return Promise.reject(Error('blocked'))
+    })
+    if (kind !== 'unsupported') {
+      emit('pointerdown')
+      emit('pointerup')
+      if (kind === 'error') doc.dispatchEvent(new Event('pointerlockerror'))
+      await Promise.resolve()
+      expect(input.sample().command).toBeUndefined()
+    }
+    expect(state).toHaveBeenLastCalledWith(kind === 'unsupported' ? 'unsupported' : 'denied')
+    emit('pointerdown')
+    emit('pointermove',{clientX:40})
+    emit('pointerup')
+    expect(input.sample()).toMatchObject({lookX:20,command:undefined})
+    if (scene.requestPointerLock) expect(scene.requestPointerLock).toHaveBeenCalledTimes(1)
+  })
+
+  it('drops late grants after a panel, repeated binding and disposal', async () => {
+    let grant!: () => void
+    const {look,doc,scene,change,emit,unbind,bind,input} = setup(() => new Promise<void>(resolve => { grant=resolve }))
+    emit('pointerdown')
+    unbind()
+    for (let i=0;i<8;i++) bind()()
+    const stop = bind()
+    change(true)
+    expect(doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    change(false)
+    grant()
+    await Promise.resolve()
+    expect(look.locked).toBe(false)
+    expect(scene.requestPointerLock).toHaveBeenCalledTimes(1)
+    emit('pointerdown')
+    stop()
+    look.dispose()
+    doc.pointerLockElement = scene
+    grant()
+    await Promise.resolve()
+    expect(doc.exitPointerLock).toHaveBeenCalledTimes(2)
+    change(true)
+    emit('pointermove',{movementX:5,movementY:8})
+    expect(input.sample().lookX).toBe(0)
+    expect(doc.exitPointerLock).toHaveBeenCalledTimes(2)
+  })
+
+  it.each(['blur','visibilitychange','webglcontextlost','touch'])('stops watering on %s with no release action', kind => {
+    const {win,scene,doc,input,emit,activate,change} = setup()
+    input.canPour = true
+    activate()
+    emit('pointerdown')
+    expect(input.holding).toBe(true)
+    if (kind === 'touch') win.dispatchEvent(Object.assign(new Event('pointerdown'),{pointerType:'touch'}))
+    else if (kind === 'visibilitychange') {
+      doc.hidden = true
+      doc.dispatchEvent(new Event(kind))
+    } else (kind === 'blur' ? win : scene).dispatchEvent(new Event(kind))
+    expect(doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    change(false)
+    emit('pointerup')
+    expect(input.sample().command).toBeUndefined()
+    expect(input.holding).toBe(false)
+    expect(scene.requestPointerLock).toHaveBeenCalledTimes(1)
+  })
 })

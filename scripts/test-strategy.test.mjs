@@ -707,3 +707,9 @@ test('UI-04 compact layout fixes select the small landscape regression', () => {
     assert.match('chromium inventory.spec.ts Mobile V3.3 UI-04 small landscape', new RegExp(browserFilter(result)[1]))
   }
 })
+
+test('UI-01A keeps the controls contracts and gameplay guards for pointer lock edits', () => {
+  const p = plan(['src/input/pointerLock.ts'], {task:'sub-phase'})
+  checkUnits(p, [...core,'input','controls'])
+  for (const spec of ['controls','fishing','inventory','farm','contact']) includes(p,spec)
+})

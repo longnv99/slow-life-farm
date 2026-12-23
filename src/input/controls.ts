@@ -7,7 +7,7 @@ export const defaultKeys = {
 export type Action = keyof typeof defaultKeys
 export const actions = Object.keys(defaultKeys) as Action[]
 export const defaultControls = {
-  toolHelp: false, touchSensitivity: 1, toggleRun: false, toggleUse: false, leftHanded: false, shortStick: false,
+  mouseLook: false, toolHelp: false, touchSensitivity: 1, toggleRun: false, toggleUse: false, leftHanded: false, shortStick: false,
   bindings: defaultKeys,
 }
 export type Controls = typeof defaultControls
@@ -29,7 +29,8 @@ export function validControls(value: unknown): value is Controls {
   if (!value || typeof value !== 'object') return false
   const c = value as Controls
   const keys = c.bindings
-  return (!('toolHelp' in c) || typeof c.toolHelp === 'boolean') &&
+  return (!('mouseLook' in c) || typeof c.mouseLook === 'boolean') &&
+    (!('toolHelp' in c) || typeof c.toolHelp === 'boolean') &&
     typeof c.touchSensitivity === 'number' && c.touchSensitivity >= .5 && c.touchSensitivity <= 2 &&
     typeof c.toggleRun === 'boolean' && typeof c.toggleUse === 'boolean' &&
     typeof c.leftHanded === 'boolean' && typeof c.shortStick === 'boolean' &&
