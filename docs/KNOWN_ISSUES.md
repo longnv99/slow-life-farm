@@ -2,6 +2,8 @@
 
 ## 10.1A · UI-01A, P03 và P13 · PARTIAL
 
+[Hotfix D138](evidence/10.1A/hotfix/README.md) · Đã sửa nhận nhầm pointerlockerror khi thay cảnh. Cần kiểm trên máy thật. Với API void, lỗi mơ hồ có thể cần tới 60 s để chuyển về Kéo khi không có thêm kết quả. Giữ cả 24 FAIL và 111 ID bàn giao, 30 ưu tiên.
+
 [D sau tinh chỉnh](evidence/10.1A/final/regression.md) · Chromium 10 PASS, 24 FAIL, 87 DEFERRED_HARDWARE. Ba ca UI-01A lần này hết giờ. Ưu tiên kiểm cấp quyền, nhả khi đổi UI, fallback, di chuyển và toàn vẹn giao dịch. [Giới hạn legacy](evidence/10.1A/final/input.md) khi API void im lặng hơn 60 s sau dispose. [Đối chiếu hàng đợi](evidence/10.1A/final/hardware.md) trước khi kiểm máy thật.
 
 D trước review có 8 FAIL do hết thời gian ở PB-02, P08, PA-01, hai UI-04, scene 1366 × 768, khôi phục cài đặt lỗi và W10. Chưa kết luận nguyên nhân. [QA, lỗi và điều kiện kiểm lại](evidence/10.1A/tests.md) · Chủ dự án và QA kiểm lại danh sách trên Windows, Iris Xe, Chrome và Edge, chuột thật và máy lai ở Phase 11 hoặc trước release. Chưa kết luận về độ trễ vật lý, cảm giác xoay, cách OS xử lý Escape hay quyền sau lần người dùng từ chối. Có thể dùng Kéo trong lúc chờ. Giữ lỗi gốc D135 và tất cả các hàng đợi cũ.

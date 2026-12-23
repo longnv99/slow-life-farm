@@ -678,3 +678,12 @@ Chủ dự án đã duyệt hướng điều khiển của [D136](#d136) tại 4
 **Development Acceptance · PARTIAL.** [Bằng chứng](evidence/10.1A/final/README.md) cho e16035b, phiên look101a theo D108. Quyền chờ sau dispose được quan sát có giới hạn, kể cả API void. Nhả phím hoặc lặp không loại click hợp lệ. Không đổi luật giao dịch, camera, renderer, schema hay Mobile V3.3. Chromium 10 PASS, 24 FAIL, 87 DEFERRED_HARDWARE. Giữ toàn bộ FAIL mới và cũ, chờ đối chứng.
 
 **Release Acceptance · PARTIAL.** [Hàng đợi](evidence/10.1A/final/hardware.md) ở mốc mới có 111 ca, 30 ưu tiên. Giữ bản lịch sử 98 ca, 14 ưu tiên. Kiểm bằng Windows, Iris Xe, chuột, thiết bị lai và cảm ứng thật ở Phase 11 hoặc trước phát hành, gồm P1 porch.
+
+<a id="d138"></a>
+## D138 · 23/12/2026 · Pointer Lock khi chuyển cảnh
+
+Chủ dự án chấp nhận bản tinh chỉnh D137 tại e8a1631 và giao riêng sửa nhận nhầm lỗi cấp khóa giữa hai scene trên [PR #26](https://github.com/longnv99/slow-life-farm/pull/26). Cùng phiên look101a, giữ nguyên thiết kế, điều khiển, Mobile V3.3 và phạm vi 10.1A.
+
+**Development Acceptance · PARTIAL.** [Hotfix 6cd88e3](evidence/10.1A/hotfix/README.md) kiểm chủ khóa thực và phân biệt Promise với thông báo lỗi không có ID. 92/92 mô phỏng P13 đạt, 24 FAIL browser vẫn mở. Chưa được merge, deploy hay chuyển phase.
+
+**Release Acceptance · PARTIAL.** Kiểm cấp, trả và hủy quyền giữa các cảnh trên thiết bị thật. Giữ P1 porch, các queue lịch sử và [queue hotfix](evidence/10.1A/hotfix/hardware-look101a.json) cùng nghĩa vụ Phase 11. Đối chiếu theo ID, không cộng trùng.

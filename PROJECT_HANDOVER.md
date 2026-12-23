@@ -1,6 +1,10 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 23/12/2026
 
+### D138 · 10.1A · Hotfix chuyển cảnh #26
+
+[QA 6cd88e3](docs/evidence/10.1A/hotfix/README.md) · Đã sửa nhận nhầm lỗi cấp quyền giữa hai cảnh, 19 ca mới đạt trong 92 ca mô phỏng P13. Development và Release vẫn PARTIAL. Giữ nguyên 24 FAIL và các nghĩa vụ máy thật dưới đây. Dừng tại #26.
+
 ### D137 · 10.1A · Tinh chỉnh sau review #26
 
 [PR #26](https://github.com/longnv99/slow-life-farm/pull/26) · [Hồ sơ cuối](docs/evidence/10.1A/final/README.md) · [Quyết định](docs/DECISIONS.md#d137). Trên e16035b, sửa nhả quyền muộn sau khi hủy cảnh, mất click khi nhả phím, nhấp lại sau Esc và lời nhắc đè thẻ HUD. Giữ Kéo mặc định và Mobile V3.3.
