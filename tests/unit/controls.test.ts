@@ -276,13 +276,16 @@ describe('UI-01A P13 simulated pointer lock', () => {
     vi.unstubAllGlobals()
   })
 
-  function setup(request: (() => Promise<void> | void) | null = () => {}) {
+  function fakeDocument() {
+    return Object.assign(new EventTarget(), {
+      pointerLockElement: null as EventTarget | null, hidden:false, exitPointerLock:vi.fn(),
+    })
+  }
+
+  function setup(request: (() => Promise<void> | void) | null = () => {}, doc = fakeDocument()) {
     const scene = Object.assign(new EventTarget(), {
       requestPointerLock: request && vi.fn(request), hasAttribute: () => false,
       setPointerCapture: vi.fn(), hasPointerCapture: vi.fn(() => true), releasePointerCapture: vi.fn(),
-    })
-    const doc = Object.assign(new EventTarget(), {
-      pointerLockElement: null as EventTarget | null, hidden:false, exitPointerLock:vi.fn(),
     })
     const win = Object.assign(new EventTarget(), {setTimeout})
     vi.stubGlobal('document',doc)
@@ -442,6 +445,216 @@ describe('UI-01A P13 simulated pointer lock', () => {
   function listeners(doc: EventTarget) {
     return ['pointerlockchange','pointerlockerror'].map(type => getEventListeners(doc,type).length)
   }
+
+  function deferred() {
+    let resolve!: () => void, reject!: () => void
+    const promise = new Promise<void>((grant,fail) => { resolve=grant; reject=fail })
+    return {promise,resolve,reject}
+  }
+
+  function crossScene(oldPromise:boolean, newPromise:boolean) {
+    vi.useFakeTimers()
+    const first = deferred()
+    const second = deferred()
+    const a = setup(() => oldPromise ? first.promise : undefined)
+    a.emit('pointerdown')
+    a.unbind()
+    a.look.dispose()
+    a.state.mockClear()
+    const b = setup(() => newPromise ? second.promise : undefined, a.doc)
+    b.emit('pointerdown')
+    b.emit('pointerup')
+    const error = () => b.doc.dispatchEvent(new Event('pointerlockerror'))
+    const cleanup = () => {
+      b.unbind()
+      b.look.dispose()
+      expect(a.state).not.toHaveBeenCalled()
+      expect(listeners(b.doc)).toEqual([0,0])
+      expect(vi.getTimerCount()).toBe(0)
+    }
+    return {a,b,first,second,error,cleanup}
+  }
+
+  it.each([[false,false],[true,true],[false,true],[true,false]])(
+    'cross-scene error cannot deny the next owner (Promise A %s, B %s)', async (oldPromise,newPromise) => {
+      const {b,first,second,error,cleanup} = crossScene(oldPromise,newPromise)
+      error()
+      if (oldPromise) first.reject()
+      await Promise.resolve()
+      expect(b.state).toHaveBeenLastCalledWith('requesting')
+      b.emit('pointerdown')
+      b.emit('pointerup')
+      expect(b.input.sample().command).toBeUndefined()
+      expect(b.scene.requestPointerLock).toHaveBeenCalledTimes(1)
+      b.change(true)
+      if (newPromise) second.resolve()
+      await Promise.resolve()
+      expect(b.look.locked).toBe(true)
+      expect(b.state).not.toHaveBeenCalledWith('denied')
+      expect(b.doc.exitPointerLock).not.toHaveBeenCalled()
+      b.emit('pointermove',{movementX:17,movementY:3})
+      b.emit('pointerdown')
+      b.emit('pointerup')
+      expect(b.input.sample()).toMatchObject({lookX:17,lookY:3,command:'act'})
+      expect(b.input.sample()).toMatchObject({lookX:0,lookY:0,command:undefined})
+      expect(b.look.release()).toBe(true)
+      b.change(false)
+      expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+      cleanup()
+    })
+
+  it.each([false,true])('cross-scene cancellation still drops a later grant (Promise %s)', async modern => {
+    const {b,first,second,error,cleanup} = crossScene(modern,modern)
+    b.look.release()
+    error()
+    if (modern) first.reject()
+    await Promise.resolve()
+    b.change(true)
+    if (modern) second.resolve()
+    await Promise.resolve()
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    expect(b.state).not.toHaveBeenCalledWith('locked')
+    b.change(false)
+    cleanup()
+  })
+
+  it.each([false,true])('cross-scene denial of both requests still falls back to Drag (Promise %s)', async modern => {
+    const {b,first,second,error,cleanup} = crossScene(modern,modern)
+    error()
+    if (modern) first.reject()
+    await Promise.resolve()
+    error()
+    if (modern) second.reject()
+    await Promise.resolve()
+    expect(b.state).toHaveBeenLastCalledWith('denied')
+    expect(b.doc.exitPointerLock).not.toHaveBeenCalled()
+    cleanup()
+  })
+
+  it('cross-scene Promise rejection before its document error cannot discard the next Promise', async () => {
+    const {b,first,second,error,cleanup} = crossScene(true,true)
+    first.reject()
+    await Promise.resolve()
+    error()
+    b.doc.pointerLockElement = b.scene
+    second.resolve()
+    await Promise.resolve()
+    expect(b.look.locked).toBe(true)
+    b.change(true)
+    expect(b.state.mock.calls.flat()).toEqual(['unlocked','requesting','locked'])
+    cleanup()
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([false,true])('cross-scene legacy owner after A already rejected its Promise (cancel %s)', async cancel => {
+    const {b,first,error,cleanup} = crossScene(true,false)
+    first.reject()
+    await Promise.resolve()
+    error()
+    if (cancel) b.look.release()
+    b.change(true)
+    expect(b.look.locked).toBe(!cancel)
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(cancel ? 1 : 0)
+    if (!cancel) expect(b.look.release()).toBe(true)
+    b.change(false)
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    cleanup()
+  })
+
+  it('cross-scene ambiguous legacy error falls back if the old scene stays silent', () => {
+    const {b,error,cleanup} = crossScene(false,false)
+    error()
+    vi.advanceTimersByTime(60_000)
+    expect(b.state).toHaveBeenLastCalledWith('denied')
+    expect(b.scene.requestPointerLock).toHaveBeenCalledTimes(1)
+    b.emit('pointerdown')
+    b.emit('pointermove',{clientX:40})
+    b.emit('pointerup')
+    expect(b.input.sample()).toMatchObject({lookX:20,command:undefined})
+    cleanup()
+  })
+
+  it('cross-scene disposing B while awaiting a legacy result cancels its fallback timer', () => {
+    const {b,error,cleanup} = crossScene(false,false)
+    error()
+    b.unbind()
+    b.look.dispose()
+    b.change(true)
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    b.change(false)
+    cleanup()
+  })
+
+  it.each([false,true])('cross-scene failure of B before a retired legacy grant to A (Promise B %s)', async modern => {
+    const {a,b,second,error,cleanup} = crossScene(false,modern)
+    error()
+    if (modern) second.reject()
+    await Promise.resolve()
+    a.change(true)
+    a.change(true)
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    expect(b.look.locked).toBe(false)
+    a.change(false)
+    vi.advanceTimersByTime(60_000)
+    expect(b.state).toHaveBeenLastCalledWith('denied')
+    cleanup()
+  })
+
+  it('cross-scene simultaneous legacy owner and error exit the retired node once', () => {
+    const {a,b,error,cleanup} = crossScene(false,false)
+    a.doc.pointerLockElement = a.scene
+    error()
+    a.change(true)
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    a.change(false)
+    expect(b.state).toHaveBeenLastCalledWith('denied')
+    cleanup()
+  })
+
+  it('cross-scene recycled legacy target belongs to the new request after an ambiguous error', () => {
+    const {a,b,error,cleanup} = crossScene(false,false)
+    error()
+    const active = new PointerLook(a.scene as unknown as HTMLElement,vi.fn())
+    active.interrupt = vi.fn()
+    active.consume({isTrusted:true,pointerType:'mouse',button:0} as PointerEvent,false)
+    a.change(true)
+    expect(active.locked).toBe(true)
+    expect(b.doc.exitPointerLock).not.toHaveBeenCalled()
+    active.dispose()
+    a.change(false)
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    error()
+    cleanup()
+  })
+
+  it('cross-scene error for B cannot discard a pending Promise grant to retired A', async () => {
+    const {a,b,first,second,error,cleanup} = crossScene(true,true)
+    error()
+    second.reject()
+    await Promise.resolve()
+    expect(b.state).toHaveBeenLastCalledWith('denied')
+    a.change(true)
+    first.resolve()
+    await Promise.resolve()
+    expect(b.doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    a.change(false)
+    cleanup()
+  })
+
+  it('cross-scene error arriving after owner assignment reconciles the live legacy lock', () => {
+    const {scene,doc,emit,look,unbind,change} = setup()
+    emit('pointerdown')
+    doc.pointerLockElement = scene
+    doc.dispatchEvent(new Event('pointerlockerror'))
+    expect(look.locked).toBe(true)
+    change(true)
+    expect(look.release()).toBe(true)
+    change(false)
+    expect(doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    unbind()
+    look.dispose()
+    expect(listeners(doc)).toEqual([0,0])
+  })
 
   it.each(['legacy','change-first','promise-first','promise-before-owner','delayed-promise','reject','error','silent'])(
     'refinement disposes a pending request without a stale owner or UI callback (%s)', async order => {
