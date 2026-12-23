@@ -85,6 +85,7 @@ Giữ trần trên cho cả cảnh, không cấp thêm draw hoặc MB riêng. [T
 - **09.8C** · [Đo tải, hình và bộ nhớ](evidence/09.8C/performance.md) trên SwiftShader. Còn P2 cabin và cold/warm thực trên GPU. Không lấy nhịp clip làm FPS.
 - **C và 10.2** — Ngoài phép đo ổn định, trace lạnh/ấm từ điều hướng qua frame chính, dữ liệu sẵn sàng, menu hoặc kết quả cá, bắt đầu/kết thúc H17, HUD chơi và lệnh đầu. Ghi bytes và thời gian tổng, tách chờ người dùng, thời lượng hoạt cảnh chủ ý, khựng lần đầu và lặp. So đủ, skip và tắt, kiểm heap và listener sau lặp H06/đổi UI. [D116](evidence/09.8/stabilization/TESTS.md) là rủi ro tải nền cần đối chứng.
 - **10.1A** — Đối chứng cùng quãng quay, cùng độ nhạy với Kéo và Pointer Lock thực. Ghi input p95, frame p95/p99, khung >50/100 ms, mất lệnh và chi phí mở túi. Phép kéo tự động không chứng minh quyền Pointer Lock. [Kết quả 10.1A](evidence/10.1A/performance.md) · Cùng 80 px cho −0,24 rad trong cả hai chế độ, tăng 1.666 B gzip. P1 porch còn chờ máy thật.
+- **10.1A sau review** — [Bundle e16035b](evidence/10.1A/final/performance.md) tăng 1.937 B gốc và 556 B gzip so với 4ef29b4, tăng 7.933 B gốc và 2.222 B gzip so với main 07e4f9b. P1 porch còn chờ GPU thật.
 
 Theo [D108](TEST_STRATEGY.md#cabin), P1 một lượt 30 s, P2 ba lượt 60 s mỗi bản trên tuyến liên quan khi đủ điều kiện. Ghi riêng trace bổ sung và số đo máy thật. P0 chỉ áp dụng PR kế hoạch D118. A dùng P2 cabin. Không đổi ngưỡng, không dùng SwiftShader để kết luận GPU.
 

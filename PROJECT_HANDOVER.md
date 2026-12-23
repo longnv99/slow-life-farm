@@ -1,7 +1,15 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 22/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 23/12/2026
 
-### D136 · 10.1A · Chờ chủ dự án duyệt
+### D137 · 10.1A · Tinh chỉnh sau review #26
+
+[PR #26](https://github.com/longnv99/slow-life-farm/pull/26) · [Hồ sơ cuối](docs/evidence/10.1A/final/README.md) · [Quyết định](docs/DECISIONS.md#d137). Trên e16035b, sửa nhả quyền muộn sau khi hủy cảnh, mất click khi nhả phím, nhấp lại sau Esc và lời nhắc đè thẻ HUD. Giữ Kéo mặc định và Mobile V3.3.
+
+**Development Acceptance · PARTIAL.** 518 unit đạt. Chromium 10 PASS, 24 FAIL, 87 DEFERRED_HARDWARE. Ba ca UI-01A Cloud đều hết giờ trong D. [Điểm dừng và đối chứng](docs/evidence/10.1A/final/regression.md). Chờ chủ dự án đánh giá, chưa mở 10.2.
+
+**Release Acceptance · PARTIAL.** [Hàng đợi sau sửa](docs/evidence/10.1A/final/hardware.md) có 111 ca, 30 ưu tiên. Bảo toàn bản cũ, đối chiếu theo ID. Giữ P1 porch, thiết bị thật và mọi nghĩa vụ Phase 11 trước đó.
+
+### D136 · 10.1A · Mốc trước review
 
 Từ main `07e4f9b` sau khi chủ dự án duyệt và merge #25, giao riêng 10.1A theo D85 và D118. [Cách dùng, kiểm thử, chi phí và bàn giao](docs/evidence/10.1A/README.md) · [Quyết định](docs/DECISIONS.md#d136). Nhìn tự do là lựa chọn theo máy. Kéo vẫn là mặc định. Không thay world v6, mô phỏng, đồ họa hay bố cục touch.
 

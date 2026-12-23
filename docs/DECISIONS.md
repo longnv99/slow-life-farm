@@ -669,3 +669,12 @@ Theo D85 và D118, sau khi duyệt [PR #25](https://github.com/longnv99/slow-lif
 **Development Acceptance · PARTIAL.** Kéo mặc định cho cả máy mới và cấu hình cũ. Lưu `controls.mouseLook` theo revision cài đặt. Chỉ xin khóa từ thao tác chuột ở cảnh chơi. Trả con trỏ dừng giữ và chuyển động, giữ vật trang trí để dùng nút trên HUD. [Kiến trúc, kiểm chứng và điểm dừng](evidence/10.1A/README.md). Chủ dự án duyệt bước tiếp theo.
 
 **Release Acceptance · PARTIAL.** Giữ mọi FAIL, UNVERIFIED, checkpoint, hàng đợi và lịch Phase 11. Cần kiểm lại UI-01A, hồi quy và P1 trên phần cứng đích trước phát hành.
+
+<a id="d137"></a>
+## D137 · 23/12/2026 · Tinh chỉnh cuối 10.1A trên #26
+
+Chủ dự án đã duyệt hướng điều khiển của [D136](#d136) tại 4ef29b4. Theo D85, chỉ giao sửa độ tin cậy input, rà vòng đời quyền, kiểm hồi quy và cập nhật [PR #26](https://github.com/longnv99/slow-life-farm/pull/26) trên cùng nhánh. Không cấp quyền merge, tự merge, deploy hoặc mở 10.2.
+
+**Development Acceptance · PARTIAL.** [Bằng chứng](evidence/10.1A/final/README.md) cho e16035b, phiên look101a theo D108. Quyền chờ sau dispose được quan sát có giới hạn, kể cả API void. Nhả phím hoặc lặp không loại click hợp lệ. Không đổi luật giao dịch, camera, renderer, schema hay Mobile V3.3. Chromium 10 PASS, 24 FAIL, 87 DEFERRED_HARDWARE. Giữ toàn bộ FAIL mới và cũ, chờ đối chứng.
+
+**Release Acceptance · PARTIAL.** [Hàng đợi](evidence/10.1A/final/hardware.md) ở mốc mới có 111 ca, 30 ưu tiên. Giữ bản lịch sử 98 ca, 14 ưu tiên. Kiểm bằng Windows, Iris Xe, chuột, thiết bị lai và cảm ứng thật ở Phase 11 hoặc trước phát hành, gồm P1 porch.
