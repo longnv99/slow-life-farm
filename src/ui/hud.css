@@ -167,3 +167,25 @@ main .card .options,.meal-hud progress {margin-top:20px}
 @media not all and (any-pointer:fine) {
   .look-hint {display:none}
 }
+
+/* Leave room for the fishing panel on the left and plot actions on the right. */
+@media (any-pointer:fine) {
+  main:has(.card,.inspector) .look-hint {
+    max-width:clamp(116px,100% - 652px,180px); padding:5px 8px; font-size:13px; text-wrap:balance
+  }
+  main:has(.stop-tool,.supplies) .look-hint:not([data-state=denied]) {display:none}
+  main:has(.stop-tool) .look-hint[data-state=denied] {top:calc(16% + 58px)}
+  [data-compact] main .look-hint {
+    top:calc(var(--y) + 46px); max-width:min(150px,42vw); padding:4px 6px; font-size:12px; text-wrap:balance
+  }
+  [data-compact] main:has(.stop-tool) .look-hint[data-state=denied] {top:calc(var(--y) + 96px)}
+}
+@media (any-pointer:fine) and (orientation:landscape) {
+  [data-compact] main:has(.card:not(.plot-actions),.inspector) .look-hint {
+    left:max(50%,var(--x) + clamp(230px,36vw,260px) + 81px)
+  }
+  [data-compact] main:has(.plot-actions[data-view=inspect]) .look-hint {left:calc(50% + 63px);max-width:136px}
+}
+@media (any-pointer:fine) and (min-width:701px) and (orientation:landscape) {
+  [data-compact] main:has(.plot-actions[data-view=actions]) .look-hint {left:28%}
+}

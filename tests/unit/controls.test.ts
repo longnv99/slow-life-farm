@@ -1,3 +1,4 @@
+import { getEventListeners } from 'node:events'
 import { bindInput } from '../../src/input/browser'
 import { PointerLook } from '../../src/input/pointerLock'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -436,5 +437,266 @@ describe('UI-01A P13 simulated pointer lock', () => {
     expect(input.sample().command).toBeUndefined()
     expect(input.holding).toBe(false)
     expect(scene.requestPointerLock).toHaveBeenCalledTimes(1)
+  })
+
+  function listeners(doc: EventTarget) {
+    return ['pointerlockchange','pointerlockerror'].map(type => getEventListeners(doc,type).length)
+  }
+
+  it.each(['legacy','change-first','promise-first','promise-before-owner','delayed-promise','reject','error','silent'])(
+    'refinement disposes a pending request without a stale owner or UI callback (%s)', async order => {
+      vi.useFakeTimers()
+      let grant!: () => void, reject!: () => void
+      const promise = new Promise<void>((resolve,fail) => { grant=resolve; reject=fail })
+      const legacy = ['legacy','error','silent'].includes(order)
+      const {look,input,scene,doc,emit,state,unbind,change} = setup(() => legacy ? undefined : promise)
+      emit('pointerdown')
+      emit('pointerup')
+      unbind()
+      look.dispose()
+      state.mockClear()
+      if (order === 'error') doc.dispatchEvent(new Event('pointerlockerror'))
+      else if (order === 'reject') reject()
+      else if (order === 'silent') vi.advanceTimersByTime(60_000)
+      else {
+        if (order === 'delayed-promise') {
+          vi.advanceTimersByTime(60_000)
+          expect(listeners(doc)).toEqual([0,0])
+        }
+        if (order === 'promise-first' || order === 'delayed-promise') doc.pointerLockElement = scene
+        if (order === 'change-first') change(true)
+        grant()
+        await Promise.resolve()
+        change(true)
+        expect(doc.exitPointerLock).toHaveBeenCalledTimes(1)
+      }
+      await Promise.resolve()
+      if (['reject','error','silent'].includes(order)) expect(doc.exitPointerLock).not.toHaveBeenCalled()
+      expect(listeners(doc)).toEqual([0,0])
+      expect(vi.getTimerCount()).toBe(0)
+      emit('pointermove',{movementX:12})
+      emit('pointerup')
+      expect(look.locked).toBe(false)
+      expect(input.sample()).toEqual(new Input().sample())
+      expect(state).not.toHaveBeenCalled()
+    })
+
+  it.each(['inventory','reopen','blur','hidden','context'])(
+    'refinement cancels legacy requests during %s, even across a rebind', kind => {
+      const {look,scene,doc,win,emit,change,unbind,bind,input,state} = setup()
+      for (let i=0;i<3;i++) { emit('pointerdown'); emit('pointerup') }
+      let stop = unbind
+      if (kind === 'inventory' || kind === 'reopen') {
+        unbind()
+        if (kind === 'reopen') stop = bind()
+      } else if (kind === 'hidden') {
+        doc.hidden = true
+        doc.dispatchEvent(new Event('visibilitychange'))
+        doc.hidden = false
+      } else if (kind === 'blur') win.dispatchEvent(new Event('blur'))
+      else scene.dispatchEvent(new Event('webglcontextlost'))
+      change(true)
+      emit('pointermove',{movementX:90})
+      emit('pointerup')
+      expect(input.sample()).toEqual(new Input().sample())
+      expect(state).not.toHaveBeenCalledWith('locked')
+      expect(doc.exitPointerLock).toHaveBeenCalledTimes(1)
+      change(false)
+      expect(scene.requestPointerLock).toHaveBeenCalledTimes(1)
+      stop()
+      look.dispose()
+      expect(listeners(doc)).toEqual([0,0])
+    })
+
+  it.each([false,true])('refinement preserves another scene’s legitimate lock (reuse node %s)', async reuse => {
+    let grant!: () => void
+    const {look,scene,doc,emit,unbind} = setup(() => new Promise<void>(resolve => { grant=resolve }))
+    emit('pointerdown')
+    unbind()
+    look.dispose()
+    const next = reuse ? scene : Object.assign(new EventTarget(),{requestPointerLock:vi.fn()})
+    const active = new PointerLook(next as unknown as HTMLElement,vi.fn())
+    active.interrupt = vi.fn()
+    active.consume({isTrusted:true,pointerType:'mouse',button:0} as PointerEvent,false)
+    doc.pointerLockElement = next
+    doc.dispatchEvent(new Event('pointerlockchange'))
+    grant()
+    await Promise.resolve()
+    expect(active.locked).toBe(true)
+    expect(doc.exitPointerLock).not.toHaveBeenCalled()
+    active.dispose()
+    expect(listeners(doc)).toEqual([0,0])
+  })
+
+  it('refinement releases only the retired legacy target, even after another element takes and drops ownership', () => {
+    const {look,doc,emit,unbind,change} = setup()
+    emit('pointerdown')
+    unbind()
+    look.dispose()
+    doc.pointerLockElement = new EventTarget()
+    doc.dispatchEvent(new Event('pointerlockchange'))
+    change(false)
+    expect(doc.exitPointerLock).not.toHaveBeenCalled()
+    change(true)
+    change(true)
+    expect(doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    expect(listeners(doc)).toEqual([0,0])
+  })
+
+  it('refinement clears repeated scene bindings and cancels stale deltas before a panel resumes', () => {
+    const {look,doc,win,input,emit,unbind,bind,activate,change} = setup()
+    let stop = unbind
+    for (let i=0;i<12;i++) {
+      expect(listeners(doc)).toEqual([1,1])
+      expect(getEventListeners(win,'keydown')).toHaveLength(1)
+      activate()
+      emit('pointermove',{movementX:720})
+      emit('pointerdown')
+      stop()
+      change(false)
+      emit('pointerup')
+      emit('pointermove',{movementX:100})
+      expect(input.sample()).toEqual(new Input().sample())
+      expect(getEventListeners(win,'keydown')).toHaveLength(0)
+      stop = bind()
+      expect(look.locked).toBe(false)
+    }
+    stop()
+    look.dispose()
+    expect(doc.exitPointerLock).toHaveBeenCalledTimes(12)
+    expect(listeners(doc)).toEqual([0,0])
+  })
+
+  function desktop(free: boolean) {
+    const fixture = setup()
+    if (free) fixture.activate()
+    else fixture.input.controls = defaultControls
+    fixture.input.aimId = 'plot-1'
+    const key = (code:string, down=true, repeat=false) =>
+      fixture.win.dispatchEvent(Object.assign(new Event(down ? 'keydown' : 'keyup'),{code,repeat}))
+    return {...fixture,key}
+  }
+
+  describe.each([false,true])('refinement click and hold with Mouse Look %s', free => {
+    it.each(['before','during','after','repeat','duplicate','between ticks','E up'])(
+      'preserves one targeted click on %s', when => {
+        const {input,emit,key} = desktop(free)
+        const code = when === 'E up' ? 'KeyE' : 'Digit2'
+        key(code)
+        if (when !== 'between ticks') expect(input.sample().command).toBe(code==='Digit2' ? 1 : 'act')
+        if (when === 'before') key(code,false)
+        emit('pointerdown')
+        if (when === 'repeat' || when === 'duplicate') key(code,true,when === 'repeat')
+        if (when !== 'before' && when !== 'after') key(code,false)
+        emit('pointerup')
+        if (when === 'after') key(code,false)
+        if (when === 'between ticks') expect(input.sample().command).toBe(1)
+        expect(input.sample()).toMatchObject({command:'act',aimId:'plot-1'})
+        expect(input.sample().command).toBeUndefined()
+        expect(input.holding).toBe(false)
+      })
+
+    it.each(['Digit3','KeyE','KeyX','right','different','gone'])('invalidates on %s', reason => {
+      vi.useFakeTimers()
+      const {input,emit,key} = desktop(free)
+      input.canSweep = true
+      emit('pointerdown')
+      if (reason === 'right') emit('mousedown',{buttons:3,button:2})
+      else if (reason === 'different' || reason === 'gone') input.aimId = reason==='gone' ? '' : 'plot-2'
+      else { key(reason); key(reason,false) }
+      vi.advanceTimersByTime(161)
+      emit('pointerup')
+      const frame = input.sample()
+      if (reason === 'KeyE') expect(frame).toMatchObject({command:'act',aimId:'plot-1'})
+      else expect(frame.command).toBe(({Digit3:2, KeyX:'cancel',right:'cancel'} as Record<string,unknown>)[reason])
+      expect(input.sample().command).toBeUndefined()
+      expect(input.holding).toBe(false)
+    })
+
+    it.each(['water','harvest','unripe'])('passes a single press through the world guard for %s', mode => {
+      vi.useFakeTimers()
+      const {input,emit,key} = desktop(free)
+      const session = new FarmSession(() => {})
+      session.status = 'ready'
+      const interaction = new Interaction(session)
+      const water = mode === 'water'
+      const beds = () => ['plot-1','plot-2'].map(id => session.farm.plots[id]!)
+      for (const bed of beds()) Object.assign(bed,{tilled:true,cropId:'lettuce',growthMinutes:8})
+      const tick = (x: number) => {
+        const f = input.sample()
+        interaction.update({...homePose(),x,z:-.5,pitch:-.8}, f.command, 1/60, input.holding,
+          false,false,false,f.aimId,f.press)
+        return f
+      }
+      const code = water ? 'Digit4' : 'Digit5'
+      key(code)
+      expect(tick(9.63).command).toBe(water ? 3 : 4)
+      input.canPour = water
+      input.canSweep = !water
+      emit('pointerdown')
+      key(code,false)
+      if (mode === 'unripe') {
+        beds()[0]!.growthMinutes = 0
+        emit('pointerup')
+      } else vi.advanceTimersByTime(161)
+      expect(tick(9.63)).toMatchObject({command:'act',aimId:'plot-1',press:1})
+      for (const x of [11.09,9.63,11.09]) expect(tick(x).command).toBeUndefined()
+      emit('pointerup')
+      expect(input.holding).toBe(false)
+      expect(tick(9.63).command).toBeUndefined()
+      if (water) expect(beds().map(b=>b.moisture)).toEqual([40,40])
+      else {
+        // One-harvest lettuce clears the plant and resets harvestCount.
+        expect(beds().map(b=>b.cropId)).toEqual(mode==='unripe' ? ['lettuce','lettuce'] : [null,null])
+        expect(beds().map(b=>b.harvestCount)).toEqual([0,0])
+        expect(session.farm.inventory.lettuce).toBe(mode==='unripe' ? 0 : 4)
+      }
+    })
+
+    it.each(['short','sweep','water','rod','cancel','panel'])('holds and releases once for %s', mode => {
+      vi.useFakeTimers()
+      const {input,emit,key,unbind} = desktop(free)
+      input.canSweep = mode==='short' || mode==='sweep'
+      input.canPour = mode==='water' || mode==='panel'
+      input.canFish = input.rodSelected = mode==='rod' || mode==='cancel'
+      emit('pointerdown')
+      vi.advanceTimersByTime(159)
+      expect(input.holding).toBe(!input.canSweep)
+      if (mode==='sweep') vi.advanceTimersByTime(1)
+      if (mode==='panel') unbind()
+      if (mode==='cancel') { key('KeyX'); key('KeyX',false) }
+      if (mode!=='short' && mode!=='panel') {
+        expect(input.holding).toBe(true)
+        const frame = input.sample()
+        if (mode==='cancel') expect(frame.command).toBe('cancel')
+        else expect(frame).toMatchObject({command:'act',aimId:'plot-1',press:1})
+        input.checkHolds()
+        expect(input.sample().command).toBeUndefined()
+      }
+      emit('pointerup')
+      if (mode==='short') expect(input.sample()).toMatchObject({command:'act',aimId:'plot-1'})
+      expect(input.sample().command).toBeUndefined()
+      expect(input.holding).toBe(false)
+      expect(vi.getTimerCount()).toBe(0)
+    })
+  })
+
+  it('refinement resets all held input on Escape and accepts a new click before the unlock event', () => {
+    const {input,emit,key,doc,scene,change} = desktop(true)
+    for (const code of ['KeyW','ShiftLeft','Space','KeyE']) key(code)
+    input.canPour = true
+    emit('pointerdown')
+    emit('pointermove',{movementX:200})
+    key('Escape')
+    doc.pointerLockElement = null
+    emit('pointerup')
+    expect(input.sample()).toEqual(new Input().sample())
+    expect(input.holding).toBe(false)
+    emit('pointerdown')
+    emit('pointerup')
+    expect(scene.requestPointerLock).toHaveBeenCalledTimes(2)
+    change(true)
+    expect(doc.exitPointerLock).toHaveBeenCalledTimes(1)
+    expect(input.sample().command).toBeUndefined()
   })
 })

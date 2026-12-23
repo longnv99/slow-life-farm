@@ -61,8 +61,9 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
     if (!action || action === 'inventory' || action === 'journal' || action === 'hud') return
     if (event.type === 'keydown' && (event.altKey || event.ctrlKey || event.metaKey)) return
     event.preventDefault()
-    if (drag && (action === 'act' || action === 'cancel' || action.startsWith('slot'))) drag.distance = Infinity
-    if (!event.repeat) input.key(event.code, event.type === 'keydown')
+    if (event.repeat) return
+    const pressed = input.key(event.code, event.type === 'keydown')
+    if (drag && (pressed === 'act' || pressed === 'cancel' || pressed?.startsWith('slot'))) drag.distance = Infinity
   }
 
   window.addEventListener('pointerdown', e => {
