@@ -64,7 +64,6 @@ dialog.cozy::backdrop { background:transparent; backdrop-filter:none }
 @supports not (backdrop-filter:blur(1px)) { dialog.cozy { background:#eddfc6 } }
 [data-glass=solid] dialog.cozy { background:#eddfc6; backdrop-filter:none }
 @media (prefers-reduced-transparency:reduce) { dialog.cozy { background:#eddfc6; backdrop-filter:none } }
-@media (prefers-reduced-motion:reduce) { dialog.cozy { --speed:0ms } }
 dialog.cozy h2 { font:700 clamp(26px,2.5vw,40px)/1.2 'Be Vietnam Pro',sans-serif; margin:0; letter-spacing:-.025em }
 dialog.cozy.save-error button { width:100% }
 .cozy .warning { display:block; margin:auto; width:48px; color:#783019 }

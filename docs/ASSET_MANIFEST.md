@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 10.2 · D139
+
+[Review](evidence/10.2/review.html) gồm WebP và MP4 tắt âm từ Playwright trên chính game trước/sau, lưu ngoài dist. [QA](evidence/10.2/qa.md) ghi nguồn build và cách cắt clip. Dùng lại cảnh nền, atlas Cozy, biểu tượng hạt, công cụ, đồ uống và phông đã duyệt. Không thêm tài nguyên runtime, thư viện hay âm thanh.
+
 ## 10.1A · D136
 
 [Kiểm chuyển cảnh D138](evidence/10.1A/hotfix/README.md) chỉ thêm hồ sơ kiểm thử và queue từ runner. Giữ ảnh và clip trước đó, không thay tài nguyên hoặc giao diện.

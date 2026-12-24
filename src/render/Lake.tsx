@@ -162,6 +162,7 @@ function View(props: Props & { profile: Graphics }) {
     props.complete()
   }
   useFirstFrame(() => {
+    if (!wake.started) performance.mark('farm:frame')
     // The ready callback is the first safe opportunity for OFF. Verify
     // support again, in case recovery changed the exit during the draw.
     if (prepared.current && props.preparing && !props.enabled && !document.hidden &&
@@ -436,10 +437,12 @@ function View(props: Props & { profile: Graphics }) {
     const body = opening || paused || session.serving ? undefined : interaction.target
     const id = opening || paused ? '' : interaction.aimId
     hudTime.current -= dt
-    if (!opening && (id !== input.aimId || hudTime.current <= 0)) {
+    if (!opening && (id !== input.aimId || interaction.slot !== input.slot || interaction.supply !== input.supply || hudTime.current <= 0)) {
       onHud(interaction.hud(pose.current))
       hudTime.current = 0.125
     }
+    input.slot = interaction.slot
+    input.supply = interaction.supply
     input.aimId = id
     input.canSweep = body?.kind === 'plot' && (interaction.slot === 4 ||
       (interaction.slot === 2 && interaction.supply !== 'fertilizer'))

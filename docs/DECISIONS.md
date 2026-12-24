@@ -687,3 +687,13 @@ Chủ dự án chấp nhận bản tinh chỉnh D137 tại e8a1631 và giao riê
 **Development Acceptance · PARTIAL.** [Hotfix 6cd88e3](evidence/10.1A/hotfix/README.md) kiểm chủ khóa thực và phân biệt Promise với thông báo lỗi không có ID. 92/92 mô phỏng P13 đạt, 24 FAIL browser vẫn mở. Chưa được merge, deploy hay chuyển phase.
 
 **Release Acceptance · PARTIAL.** Kiểm cấp, trả và hủy quyền giữa các cảnh trên thiết bị thật. Giữ P1 porch, các queue lịch sử và [queue hotfix](evidence/10.1A/hotfix/hardware-look101a.json) cùng nghĩa vụ Phase 11. Đối chiếu theo ID, không cộng trùng.
+
+<a id="d139"></a>
+
+## D139 · 24/12/2026 · UI-02 và lựa chọn dưới Pointer Lock
+
+Chủ dự án mở toàn bộ [10.2](../phases/10.2-shell.md) theo D85 trên main sau #26 dù 09.8C và 10.1A còn PARTIAL. Giữ kết quả gốc. Hoãn đối chứng thiết bị thật đến Phase 11. Giữ Cozy Soft Glass, Mobile V3.3 A và world v6.
+
+**Development Acceptance · PARTIAL.** [Luồng và ma trận hiệu lực](evidence/10.2/README.md). Chỉ quan sát cấu hình máy khi chọn Theo hệ điều hành. U08 tự nguyện, không gắn vào tiến trình farm. Trong Nhìn tự do, lựa chọn ngắn dùng con lăn và phím tương tác qua cùng lệnh với touch. Chỉ panel và thoát thực sự cần nhả chuột. Đóng panel không tự xin lại.
+
+**Release Acceptance · PARTIAL.** [D108, P1 inventory và giới hạn](evidence/10.2/qa.md). Giữ các lỗi D137, giới hạn D138 và các gate trước. Chưa giao 10.3.

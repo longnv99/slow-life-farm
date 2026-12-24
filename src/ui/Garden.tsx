@@ -1,7 +1,7 @@
 import { plotActions, type PlotAction } from '../farm/plotActions'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
-import type { Input, Supply } from '../input/input'
+import { supplies, type Input, type Supply } from '../input/input'
 import { useCompact } from './viewport'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ActionButton, Picture } from './cozy/Cozy'
@@ -49,7 +49,7 @@ export function Inspector({
   )
 }
 
-function PlotFacts({plot, farm, expanded = false, moistureInHeader = false}: {
+export function PlotFacts({plot, farm, expanded = false, moistureInHeader = false}: {
   plot: Plot; farm: Farm; expanded?: boolean; moistureInHeader?: boolean
 }) {
   const crop = plot.cropId && crops[plot.cropId]
@@ -164,6 +164,26 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
   // A horizontal pan cancels the touch pointer. Commit on release so dragging
   // the strip leaves the selection alone, even while another finger moves.
   const strip = useRef<HTMLDivElement>(null)
+  // Keep all nine buttons in tab order. Focus, hover and tool changes
+  // reveal the whole strip without stealing the mouse from the scene.
+  useLayoutEffect(() => {
+    const row = strip.current
+    if (compact || !row) return
+    let timer: number
+    const reveal = () => {
+      clearTimeout(timer)
+      row.removeAttribute('data-idle')
+      timer = window.setTimeout(() => row.setAttribute('data-idle',''), 3200)
+    }
+    reveal()
+    row.addEventListener('pointerenter', reveal)
+    row.addEventListener('focusin', reveal)
+    return () => {
+      clearTimeout(timer)
+      row.removeEventListener('pointerenter', reveal)
+      row.removeEventListener('focusin', reveal)
+    }
+  }, [compact, supply])
   useLayoutEffect(() => {
     const row = strip.current
     if (!compact || !row) return
@@ -180,11 +200,10 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
     return (id === 'fertilizer' ? 'Phân' : crops[id].name) + ' · ' + count(id)
   }
   return <>
-    {compact && <output className="supply-label">{label(supply)}</output>}
     <div className="supplies" ref={strip} aria-label="Hạt giống và phân bón">
-      {[...varieties, 'fertilizer' as const].map(id => {
+      {supplies.map(id => {
         const select = () => input.send({ supply: id })
-        return <button key={id} aria-pressed={supply === id}
+        return <button key={id} data-empty={!count(id)} aria-pressed={supply === id}
           title={id === 'fertilizer' ? 'Phân bón' : crops[id].name + ' · ' + crops[id].minutes + ' phút'}
           {...(compact ? {
             onPointerUp: e => { if (e.button === 0) select() },
@@ -192,10 +211,11 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
           } : activate(select))}>
           <Picture name={id}/>
           <span className="supply-name">{label(id)}</span>
-          {compact && <b aria-hidden="true">{count(id)}</b>}
+          <b aria-hidden="true">{count(id)}</b>
         </button>
       })}
     </div>
+    <output className="supply-label">{label(supply)}</output>
   </>
 }
 

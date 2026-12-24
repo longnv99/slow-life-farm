@@ -63,3 +63,47 @@ it('limits pitch and stops at the end of the new fishing dock', () => {
   expect(pose.z).toBeLessThan(-18.6)
   expect(pose.pitch).toBe(-player.pitchLimit)
 })
+
+it('UI-02 resolves queued tool changes before cycling seeds and never inserts an act', () => {
+  const input = new Input()
+  input.cycle(-1)
+  input.cycle(1)
+  expect(input.sample().command).toBe(5)
+  expect(input.sample().command).toBe(0)
+  input.send(2)
+  input.cycle(-1)
+  input.cycle(1)
+  input.send(2)
+  input.cycle(1)
+  expect(Array.from({length:6},()=>input.sample().command)).toEqual([
+    2, {supply:'fertilizer'}, {supply:'lettuce'}, 2, {supply:'tomato'}, undefined,
+  ])
+  input.slot = 2
+  input.supply = 'tomato'
+  input.cycle(-1)
+  input.key('KeyE',true)
+  input.cycle(-1)
+  expect(input.sample().command).toEqual({supply:'carrot'})
+  expect(input.sample().command).toBe('act')
+  expect(input.sample().command).toBeUndefined()
+})
+
+it('UI-02 gives a visible action priority, discards stale aim and never queues the old action on a slot change', () => {
+  const input = new Input()
+  const turns:number[] = []
+  input.choice = {aimId:'plot-2',id:'plot:water',turn:d=>turns.push(d),confirm:()=>input.send('plot:water')}
+  input.aimId='plot-2'
+  input.cycle(1)
+  input.key('KeyE',true)
+  expect(input.sample()).toMatchObject({command:'plot:water',aimId:'plot-2'})
+  input.aimId='plot-1'
+  input.cycle(-1)
+  input.key('KeyE',true)
+  expect(turns).toEqual([1])
+  expect(input.sample().command).toBeUndefined()
+  input.send(2)
+  input.cycle(1)
+  expect(input.sample().command).toBe(2)
+  expect(input.sample().command).toEqual({supply:'carrot'})
+  expect(input.sample().command).toBeUndefined()
+})

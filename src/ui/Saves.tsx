@@ -63,7 +63,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
     void run(async () => {
       const copy = await session.backup(checkpoint)
       if (!copy) return setMessage('Chưa có bản sao này.')
-      setChoice({ ...copy, title: 'Khôi phục bản sao?' })
+      setChoice({ ...copy, title: checkpoint ? 'Khôi phục bản trước khi thay thế?' : 'Khôi phục bản lưu liền trước?' })
     })
   }
   return (
@@ -87,7 +87,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
               {Math.floor(choice.data.farmClock / 60)} phút canh tác
             </p>
           )}
-          <p>Thay toàn bộ nông trại hiện tại và trở về hiên nhà. Cài đặt trên máy vẫn giữ nguyên.</p>
+          <p>Thay toàn bộ nông trại hiện tại và trở về menu chính. Cài đặt trên máy vẫn giữ nguyên.</p>
           <div className="pair"><button
             className="quiet"
             disabled={busy}

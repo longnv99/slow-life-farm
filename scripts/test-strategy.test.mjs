@@ -713,3 +713,11 @@ test('UI-01A keeps the controls contracts and gameplay guards for pointer lock e
   checkUnits(p, [...core,'input','controls'])
   for (const spec of ['controls','fishing','inventory','farm','contact']) includes(p,spec)
 })
+
+test('UI-02 shell, wheel, tutorial and motion include controls, loading and persistence', () => {
+  const result = plan(['src/ui/App.tsx','src/ui/ContextActions.tsx','src/ui/Tutorial.tsx',
+    'src/input/browser.ts','src/persistence/settings.ts'], { task:'sub-phase' })
+  assert.equal(result.tier,'T2')
+  for (const name of ['loading','controls','inventory','farm','fishing']) includes(result,name)
+  checkUnits(result,[...core,'input','controls','camera'])
+})

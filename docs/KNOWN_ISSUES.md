@@ -1,5 +1,9 @@
 # Known issues
 
+## 10.2 · UI-02 · PARTIAL
+
+[Đối chiếu P13](evidence/10.2/review.html) · Hai lỗi không thể chọn dưới Pointer Lock có test hồi quy. [D108 và danh sách cần kiểm lại](evidence/10.2/qa.md) giữ các lần hết giờ, cả khi kiểm hẹp sau đó đạt. Chưa xác nhận hiệu năng GPU, thiết bị lai, touch thật hoặc đóng các FAIL của D137. Chặn nghiệm thu đường lưu, thưởng và điều khiển nào thiếu bằng chứng an toàn. Giữ từng queue theo nguồn.
+
 ## 10.1A · UI-01A, P03 và P13 · PARTIAL
 
 [Hotfix D138](evidence/10.1A/hotfix/README.md) · Đã sửa nhận nhầm pointerlockerror khi thay cảnh. Cần kiểm trên máy thật. Với API void, lỗi mơ hồ có thể cần tới 60 s để chuyển về Kéo khi không có thêm kết quả. Giữ cả 24 FAIL và 111 ID bàn giao, 30 ưu tiên.

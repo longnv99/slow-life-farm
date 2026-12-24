@@ -19,10 +19,10 @@ function Toggle({title,value,change,hint,disabled}:{title:string;value:boolean;c
 type Props = {
   settings: Device; configure:(changes:Partial<Device>)=>void; group:number; select:(i:number)=>void
   back:()=>void; session:FarmSession; keys:()=>void; weather:()=>void; source:string; error:boolean
-  limited:boolean; fullscreen:boolean; screen:()=>void; inMenu:boolean; quality:string
+  screenError:boolean; limited:boolean; fullscreen:boolean; screen:()=>void; inMenu:boolean; quality:string
 }
 export function Settings({ settings:s,configure,group,select,back,session,keys,weather,source,
-  error,limited,fullscreen,screen,inMenu,quality }:Props) {
+  error,screenError,limited,fullscreen,screen,inMenu,quality }:Props) {
   const {controls:c,audio}=s
   const farm=session.farm
   const locked=limited || s.fov===cameraMotion.maxFov
@@ -44,6 +44,7 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,w
       <section key={group} className={'settings-body group-'+group}>
         <h3>{headings[group]}</h3>
         {error && <p role="alert">Không lưu được. Âm thanh chỉ áp dụng trong phiên này. Các cài đặt khác giữ nguyên.</p>}
+        {screenError && <p role="alert">Trình duyệt chặn toàn màn hình. Bạn có thể thử lại.</p>}
         {!s.available && <p>Cài đặt mặc định chỉ áp dụng cho phiên này.</p>}
         {group===0 && <>
           <Row title="Tốc độ nông trại" hint={inMenu?'Thay đổi khi đang chơi.':undefined}>
@@ -98,10 +99,15 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,w
             value={s.reduction} onChange={e=>configure({reduction:e.target.value as Reduction})}>
             <option value="system">Theo hệ điều hành</option><option value="on">Bật</option><option value="off">Tắt</option>
           </select></Row>
-          {limited && <p>Đang giảm chuyển động toàn cục. Các lựa chọn riêng vẫn được giữ. Chọn Tắt để chỉ giảm rung camera.</p>}
-          {([['cameraStill','Giảm rung camera'],['wake','Hoạt cảnh thức giấc'],['nature','Hiệu ứng môi trường'],
-            ['hearth','Lửa và khói'],['hands','Tay và dụng cụ']] as const).map(([key,title])=>
-              <Toggle key={key} title={title} value={s[key]} change={()=>configure({[key]:!s[key]})}/>)}
+          {s.legacy && <p>Đã giữ lựa chọn cũ cho toàn game. Để chỉ giảm rung, chọn Tắt ở trên và bật Giảm rung camera.</p>}
+          {limited && <p role="status">Đang giảm theo {s.reduction === 'system' ? 'hệ điều hành' : 'cài đặt toàn cục'}.
+            Cảnh thức giấc dùng hình tĩnh khi bật. Các lựa chọn riêng được giữ lại. Chọn Tắt để dùng từng lựa chọn.</p>}
+          {([['cameraStill','Giảm rung camera','Giảm dao động khi đi, đáp đất và câu cá.'],
+            ['wake','Hoạt cảnh thức giấc','Tắt để đứng cạnh giường ngay lần vào sau.'],
+            ['nature','Hiệu ứng môi trường','Chuyển động của cây, mưa và mặt hồ.'],
+            ['hearth','Lửa và khói','Ngọn lửa, ánh sáng chập chờn và khói lò.'],
+            ['hands','Tay và dụng cụ','Chuyển động phụ khi cầm và dùng đồ.']] as const).map(([key,title,hint])=>
+              <Toggle key={key} title={title} hint={hint} value={s[key]} change={()=>configure({[key]:!s[key]})}/>)}
         </>}
       </section>
     </div>

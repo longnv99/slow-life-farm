@@ -1,6 +1,8 @@
+import { ContextActions } from './ContextActions'
+import { Tutorial } from './Tutorial'
 import { useViewport } from './viewport'
 import { names as ornaments } from '../world/decor'
-import { lazy, Suspense, useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react'
+import { lazy, Suspense, useMemo, useCallback, useSyncExternalStore, useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
 import { WeatherService } from '../core/weather'
 import { WeatherHud, WeatherPanel } from './Weather'
@@ -20,7 +22,7 @@ import { tools } from '../world/layout'
 import { Input } from '../input/input'
 import { keyName } from '../input/controls'
 import { ControlSettings } from './Controls'
-import { Entrance, Loading } from './Entrance'
+import { Entrance, Loading, SceneBoundary } from './Entrance'
 import { Settings } from './Settings'
 import { PointerLook, type LookState } from '../input/pointerLock'
 import { bindInput } from '../input/browser'
@@ -56,6 +58,14 @@ function Icon({ name }: { name: keyof typeof icons }) {
 
 const toolIcons = ['hand', 'hoe', 'seed', 'water', 'basket', 'rod'] as const
 
+function useReducedMotion(follow: boolean) {
+  const media = useMemo(() => follow ? matchMedia('(prefers-reduced-motion: reduce)') : null, [follow])
+  return useSyncExternalStore(useCallback(notify => {
+    media?.addEventListener('change', notify)
+    return () => media?.removeEventListener('change', notify)
+  }, [media]), () => media?.matches ?? false)
+}
+
 export function App({ supported, play }: { supported: boolean; play: PlayRequest }) {
   const compact = useViewport()
   const [input] = useState(() => new Input())
@@ -67,13 +77,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const toggled = controls.toggleUse
   const [paused, setPaused] = useState(false)
   const [group, setGroup] = useState(0)
-  const [system, setSystem] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  useEffect(() => {
-    const media = matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setSystem(media.matches)
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
+  const system = useReducedMotion(settings.reduction === 'system')
+  const [tour, setTour] = useState(-1)
   const reduce = appliedMotion(settings, system)
   const [quality, setQuality] = useState('')
   const [more,setMore] = useState(false)
@@ -85,6 +90,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     message: '',
     prompt: '',
     plotId: '',
+    aimId: '',
     animal: -1,
     placing: false,
     decorating: false,
@@ -134,6 +140,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     setStartError(false)
     sound.unlock()
     const ok = await play.start(fresh)
+    if (ok && fresh) setTour(-2)
     setStarting(false)
     if (play.entered || session.status === 'error' || session.status === 'locked') resume()
     else if (!ok) setStartError(true)
@@ -205,6 +212,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       return
     }
     next.revision++
+    next.legacy = false
     setSettings(next)
   }
   useEffect(() => {
@@ -213,6 +221,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const plot = session.inspection.plots[hud.plotId]
   const animal = session.inspection.herd.animals[hud.animal]
   const canInspect = playing && !stopped && !hud.slot && !session.inventoryPending && session.writable && !session.serving
+  const canStore = hud.decorating && session.layout.some(p => p.id === session.decor.held?.id)
   function askRemove() {
     if (!plot || input.aimId !== plot.id || !session.writable || session.inventoryPending) return
     setRemove(plot.id)
@@ -234,6 +243,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       pointer.current = null
     }
   }, [home])
+  const locked = lookState === 'locked' && !stopped
   const knob = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const navigateBack = useEffectEvent(back)
@@ -358,6 +368,12 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       if (dialog.current?.querySelector('[aria-busy=true]') || (event.code === 'Escape' && !paused &&
         (session.status === 'locked' || session.status === 'error'))) return
       if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
+      if (event.code === 'F1' && playing && !stopped) {
+        event.preventDefault()
+        setHidden(false)
+        setTour(step => step >= 0 ? -1 : 0)
+        return
+      }
       const action = input.action(event.code)
       if ((session.creative && action === 'inventory')) return
       if (action === 'journal') {
@@ -453,7 +469,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
 
   const scene = home ? null : (
     <div className="scene" ref={area}>
-      <Suspense fallback={null}>
+      <SceneBoundary><Suspense fallback={null}>
         <Lake
           environment={weather}
           wake={wake}
@@ -474,6 +490,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               !next.fishing &&
               last.slot === next.slot &&
               last.plotId === next.plotId &&
+              last.aimId === next.aimId &&
               last.animal === next.animal &&
               last.gathering === next.gathering &&
               last.mealProgress === next.mealProgress &&
@@ -500,6 +517,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           reset={reset}
         />
       </Suspense>
+      {!ready && !lost && <Loading/>}
+      </SceneBoundary>
       {playing && !stopped && controls.mouseLook && lookState !== 'releasing' &&
         <div className="look-hint" role="status" data-state={lookState}>
           {lookState === 'locked' ? 'Nhìn tự do · Esc để thả chuột' :
@@ -517,7 +536,6 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         </div>
       )}
       {(opening || !ready) && session.status === 'ready' && !farm.pendingCatch && <div ref={veil} className="wake-veil" />}
-      {!ready && !lost && <Loading/>}
     </div>
   )
   if (!ready && !home) return <main>{scene}{lost && fallback}</main>
@@ -569,11 +587,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <Inspector
           plot={plot}
           farm={session.inspection}
-          hand={!stopped && session.writable && !session.inventoryPending && !session.serving && hud.slot === 0}
+          hand={!locked && !stopped && session.writable && !session.inventoryPending && !session.serving && hud.slot === 0}
           remove={askRemove}
         />
       ) : null)}
-      {plot && canInspect &&
+      {locked && !hidden && <ContextActions canStore={canStore} key={hud.aimId} input={input} hud={hud}
+        plot={canInspect ? plot : undefined} farm={farm} time={session.time} remove={askRemove}/>}
+      {plot && canInspect && !locked &&
         <PlotActions key={plot.id} plot={plot} farm={farm} input={input} time={session.time} remove={compact ? askRemove : undefined}/>}
       {session.status === 'locked' && !paused && (
         <SaveAlert locked>
@@ -621,6 +641,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         {hud.message && <span>{hud.message}</span>}
       </div>
       </>}
+      {playing && !stopped && !hidden && tour !== -1 && (!locked || tour >= 0) &&
+        !line && !plot && !animal && hud.slot !== 2 && !hud.placing && !hud.decorating &&
+        !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
+        <Tutorial controls={controls} step={tour} change={setTour} locked={locked}/>}
       {playing && <>
       <nav data-more={more && !hidden}>
         <button className="utilities" aria-expanded={more} aria-label="Tiện ích" onClick={()=>setMore(!more)}><Picture name="moreGold"/></button>
@@ -697,7 +721,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             session.startMeal(farm, { kind: 'enjoy', id: served.order.id })
           }} />
       )}
-      {hud.choosingDrink && (
+      {hud.choosingDrink && !locked && (
         <div className="drinks card" role="group" aria-label="Pha đồ uống">
           <Picture name="home"/><strong>Pha đồ uống</strong>
           <div>Chọn đồ uống tại bàn.</div><div className="options">
@@ -706,23 +730,23 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <button {...activate(() => input.send('cancel'))}>Thôi</button></div>
         </div>
       )}
-      {hud.manualLamp && (
+      {hud.manualLamp && !locked && (
         <button className="stop-tool" {...activate(() => input.send('autoLight'))}>Đèn tự động</button>
       )}
-      {(hud.decorating || session.creative) && !stopped && (
+      {(hud.decorating || session.creative) && !stopped && !locked && (
         <div className="arrange card">
           <Picture name="flowers"/><strong>{session.decor.held ? ornaments[session.decor.held.id] : 'Creative'}</strong>
           <div>{session.decor.reason || 'Chọn ô trống trên kệ.'}</div><div className="options">
           {hud.decorating && <>
             <button {...activate(()=>input.send('rotate'))}>Xoay 90°</button>
-            {session.layout.some(p=>p.id===session.decor.held?.id) &&
+            {canStore &&
               <button {...activate(()=>input.send('putAway'))}>Cất</button>}
             <button {...activate(()=>input.send('cancel'))}>Dừng thao tác</button>
           </>}
           {session.creative && <button onClick={()=>session.discardLayout()}>Thoát Creative</button>}</div>
         </div>
       )}
-      {hud.placing && (
+      {hud.placing && !locked && (
         <button className="stop-tool" {...activate(() => input.send('rotate'))}>Xoay 90°</button>
       )}
       {toggled && hud.usingTool && (
@@ -801,13 +825,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <div aria-busy={starting}>
             <Warning/><h2 id="pause-heading">Tạo nông trại mới?</h2>
             <p>{startError?'Không thể thay bản lưu. Hãy kiểm tra dung lượng và các thẻ đang mở.':'Nông trại hiện tại sẽ bị thay thế. Cài đặt trên máy vẫn được giữ nguyên.'}</p>
+            <p>Bản trên máy · {new Date(session.savedAt).toLocaleString('vi-VN')} · {farm.money} xu · {Math.floor(farm.farmClock/60)} phút canh tác · Bản trước khi thay thế sẽ được lưu.</p>
             <div className="pair"><button disabled={starting} onClick={back}>Hủy</button>
               <button className="danger" disabled={starting} onClick={()=>start(true)}>Xác nhận thay thế</button></div>
           </div>
         ) : panel === 'about' ? (
           <><Picture name="book"/><h2 id="pause-heading">Slow Life</h2>
             <p>Lakeside Farm Retreat · Tiến trình lưu trên thiết bị này.</p>
-            <p className="credits">Three.js · Open-Meteo · <a href="/Be-Vietnam-Pro.txt" target="_blank">Be Vietnam Pro</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a></p>
+            <p className="credits"><a href="https://threejs.org/" target="_blank" rel="noreferrer">Three.js</a> ·
+              Thời tiết <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/Be-Vietnam-Pro.txt" target="_blank">Be Vietnam Pro</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a></p>
             <button className="primary" onClick={back}>Quay lại</button></>
         ) : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
@@ -827,7 +853,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <Settings session={session} configure={configure} settings={settings} group={group} select={setGroup}
             keys={()=>visit('keys')} back={back} weather={()=>visit('weather')} limited={reduce.global}
             source={weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'}
-            error={saveFailed || screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality || 'Khi vào game'} inMenu={home}/>
+            error={saveFailed} screenError={screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality || 'Khi vào game'} inMenu={home}/>
         ) : panel === 'keys' ? (
           <ControlSettings controls={controls} back={back} change={(controls, sensitivity = settings.sensitivity) =>
             configure({ controls, sensitivity })}/>
@@ -866,6 +892,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ) : (
           <>
             <PauseTitle />
+            <button className="tour-start" title="Hướng dẫn (F1)" onClick={()=>{setHidden(false);setTour(0);resume()}}>Hướng dẫn</button>
             <div className="pause-grid">
               {([['storage','bag','Túi đồ'],['journal','book','Nhật ký'],['settings','gear','Cài đặt'],
                 ['save','chest','Lưu & khôi phục'],['weather','sun','Thời tiết & giờ'],['return','home','Về menu chính']] as const)

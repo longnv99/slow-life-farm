@@ -1,5 +1,18 @@
 # Ma trận tương tác · Development Kit 1.1
 
+## Bổ sung 10.2 · [D139](DECISIONS.md#d139)
+
+[Thao tác và giá trị hiệu lực](evidence/10.2/README.md) · [Bằng chứng và ngoại lệ](evidence/10.2/qa.md). Giữ phân loại gốc các ID bên dưới.
+
+| ID | Desktop | Touch / kiểm chung |
+|---|---|---|
+| U01–02, S06, H17 | Đợi đọc → chọn chơi. Hủy và Esc trả focus. | Chạm để vào. Chờ quyết định cá và ghi xác nhận. Một lần H17 kể cả khi bấm đôi, không chạy ở menu. |
+| U03–05, P07, P13 | H, Esc, nút, I hoặc Tab. Nhấp cảnh mới khóa lại. | Mắt, tiện ích, Pause. Resume và về hiên không gọi H17. |
+| U06–07 | Cài đặt từ menu hoặc Pause. Chọn giảm toàn cục rồi từng nhóm. | Cùng giá trị máy, kiểm OS giảm, tắt cưỡng chế và tải lại. |
+| U08 | Bắt đầu, F1 hoặc Pause → Hướng dẫn. | Sáu bước có thể bỏ qua, tạm ẩn khi có mục tiêu hoặc đang câu. |
+| P13 · đất và cây | Bàn tay → nhắm → lăn → nhấp trái hoặc phím tương tác. Đổi ô bỏ lựa chọn cũ. | Chạm nút tương ứng. Xác minh điều kiện tại tick, không chuyển nhầm mục tiêu. |
+| P13 · túi hạt | 3 → lăn hoặc 3 → nhấp trái hay phím tương tác. Ưu tiên danh sách hành động rồi hạt rồi hotbar. | Vuốt thanh ngang, chạm để chọn, tương tác riêng để dùng. Đổi giống không trừ kho. |
+
 [D134](DECISIONS.md#d134) · Đường vào hiện tại bắt đầu ở Menu chính sau kiểm bản lưu. H17 sau chọn chơi và frame sẵn sàng. Esc lùi một lớp. I mở Túi. Khi có dialog, Tab đi qua điều khiển. Tạm dừng → Cài đặt tách năm nhóm, gồm giảm rung độc lập. [Đối chiếu S01–S44](evidence/10.1/refinement/matrix.md) bổ sung ma trận, chưa đóng ID.
 
 Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo ID. Bảng đầu giữ mốc `6cbf4ab` cho 116 ID gốc, bổ sung P13 và H17 theo [D118](DECISIONS.md#d118), ghi phase chịu trách nhiệm và đường vào đích. Bảng sau quy định phản hồi **đích** và cách nghiệm thu, kể cả phần chưa xây. **Có** giữ và hồi quy, **Nâng** đã có nền nhưng thiếu một phần, **Mới** chưa có hành vi đó. Phase là nơi hoàn thành hoặc kiểm lại, không phải tuyên bố PASS. Biến thể chung một ID phải thử riêng từng đối tượng trong tập. Tổng 118 ID gồm 45 Có, 41 Nâng và 32 Mới. Phân loại dựa trên hành vi chính, không khẳng định mọi cue đích đã có.

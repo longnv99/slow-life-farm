@@ -1,5 +1,6 @@
 import type { PlotAction } from '../farm/plotActions'
-import type { CropId } from '../farm/config'
+import { varieties, type CropId } from '../farm/config'
+import { tools } from '../world/layout'
 import { preview, timing } from '../config'
 import { actions, defaultControls, normalizeKey, type Action } from './controls'
 
@@ -9,6 +10,18 @@ export function isPlotAction(command: Command | undefined): command is PlotActio
 }
 
 export type Command = PlotAction | 'act' | 'putAway' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'autoLight' | number | { supply: Supply }
+
+export const supplies: Supply[] = [...varieties, 'fertilizer']
+export function nextSupply(current: Supply, direction = 1) {
+  return supplies[(supplies.indexOf(current) + direction + supplies.length) % supplies.length]!
+}
+
+export type ContextChoice = {
+  aimId: string
+  id: string
+  turn: (direction: number) => void
+  confirm: () => void
+}
 
 export type InputFrame = {
   jump: boolean
@@ -54,6 +67,38 @@ export class Input {
   action(code: string) {
     const key = normalizeKey(code)
     return actions.find(a => this.controls.bindings[a] === key)
+  }
+
+  // Mirror the last rendered tool. A digit, wheel and click may arrive
+  // before the next fixed tick. Project queued selections in order.
+  slot = 0
+  supply: Supply = 'lettuce'
+  choice?: ContextChoice
+
+  cycle(direction: number) {
+    if (this.locked || this.holding || !direction) return
+    let { slot, supply } = this
+    for (const {command} of this.commands) {
+      if (typeof command === 'number') {
+        if (command === 2 && slot === 2) supply = nextSupply(supply)
+        slot = command
+      } else if (typeof command === 'object') {
+        slot = 2
+        supply = command.supply
+      } else if (command === 'cancel') slot = 0
+      else return // Never change tools across an uncommitted action.
+    }
+    if (this.choice && !this.commands.length) {
+      if (this.choice.aimId === this.aimId) this.choice.turn(direction)
+    } else if (slot === 2) this.send({ supply: nextSupply(supply, direction) })
+    else this.send((slot + direction + tools.length) % tools.length)
+  }
+
+  confirmChoice() {
+    if (!this.choice || this.commands.some(({ command }) =>
+      typeof command === 'number' || typeof command === 'object' || command === 'cancel')) return false
+    if (this.choice.aimId === this.aimId && !this.commands.length) this.choice.confirm()
+    return true
   }
 
   private down(action: Action) {
@@ -121,7 +166,7 @@ export class Input {
   send(command: Command) {
     if (command === 'cancel') this.commands.length = 0
     if (command !== 'act') this.jumpTicks = 0
-    this.commands.push(command === 'act' || command === 'autoLight' || isPlotAction(command) ? { command, aimId: this.aimId, press: ++this.press } : { command })
+    this.commands.push(command === 'act' || command === 'autoLight' || command === 'rotate' || command === 'putAway' || isPlotAction(command) ? { command, aimId: this.aimId, press: ++this.press } : { command })
   }
 
   jump(now = performance.now()) {
@@ -137,6 +182,7 @@ export class Input {
     const first = down && !this.down(action)
     const motion = action === 'forward' || action === 'back' || action === 'left' || action === 'right'
     if (this.locked && (motion || action === 'run' || action === 'jump')) return
+    if (first && action === 'act' && this.confirmChoice()) return action
     if (down) this.keys.add(code)
     else this.keys.delete(code)
     if (action === 'run') {

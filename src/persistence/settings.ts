@@ -43,8 +43,7 @@ function read() {
 }
 
 export function loadSettings() {
-  const steady = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  const defaults = { ...defaultsMotion, wake: true, audio: defaultMix, sensitivity: 1, assist: false, steady, fov: player.fov, dynamicFov: false, controls: defaultControls }
+  const defaults = { ...defaultsMotion, wake: true, audio: defaultMix, sensitivity: 1, assist: false, legacy: false, steady: false, fov: player.fov, dynamicFov: false, controls: defaultControls }
   try {
     const saved = read()
     const data = saved?.data
@@ -59,7 +58,8 @@ export function loadSettings() {
       sensitivity: data?.sensitivity ?? 1,
       controls: { ...defaultControls, touchSensitivity: data?.sensitivity ?? 1, ...data?.controls },
       assist: data?.assist ?? false,
-      steady: data?.steady ?? steady,
+      legacy: data?.reduction === undefined && data?.steady !== undefined,
+      steady: data?.steady ?? false,
       fov: data?.fov ?? player.fov,
       dynamicFov: data?.dynamicFov ?? false,
       available: true,

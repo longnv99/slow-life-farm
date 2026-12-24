@@ -294,3 +294,37 @@ it('VA-08C PlayRequest survives duplicate effects, a new view and a restored pag
   expect(wake.advance(s,0,true,false)).toBe(false)
   expect(new PlayRequest().wake.started).toBe(false)
 })
+
+it('UI-02 S06 holds the writer through replacement, prevents re-entry and preserves the original on failure', async () => {
+  const request = new PlayRequest()
+  const farm = createFarm()
+  farm.money = 42
+  const repo = memory(farm)
+  const before = await repo.load()
+  await request.session.load(async()=>repo)
+  repo.replace = async () => { throw Error('Quota') }
+  expect(await request.start(true)).toBe(false)
+  expect(request.entered).toBe(false)
+  expect(await repo.load()).toEqual(before)
+  repo.replace = repo.commit
+  expect(await Promise.all([request.start(true),request.start(false),request.start(true)])).toEqual([true,false,false])
+  expect(await repo.backup()).toEqual(before)
+  expect(await repo.load()).toMatchObject({revision:2,data:{money:100,farmClock:0}})
+  expect(request.wake.started).toBe(false)
+})
+
+it('UI-02 rejects both entry paths while a catch or its write is outstanding', async () => {
+  const request = new PlayRequest()
+  const farm = createFarm()
+  farm.pendingCatch = {id:1,species:'trout',cm:44,kg:1.27}
+  farm.journal = record({},farm.pendingCatch)
+  const repo = memory(farm)
+  await request.session.load(async()=>repo)
+  const start = () => Promise.all([request.start(false),request.start(true)])
+  expect(await start()).toEqual([false,false])
+  request.session.decide(1,true)
+  expect(await start()).toEqual([false,false])
+  await request.session.flush()
+  expect((await repo.load())!.data.inventory.trout).toBe(1)
+  expect(await request.start(false)).toBe(true)
+})

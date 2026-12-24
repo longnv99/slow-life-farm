@@ -7,7 +7,7 @@ import { teaTables } from './fixtures'
 import { TargetPicker } from './target'
 import { stage } from '../farm/farm'
 import { nearby, type Pose } from './navigation'
-import { isPlotAction, type Command, type Supply } from '../input/input'
+import { isPlotAction, nextSupply, type Command, type Supply } from '../input/input'
 import { plotActions } from '../farm/plotActions'
 import { balance, crops, seed, varieties } from '../farm/config'
 import type { FarmSession } from '../farm/session'
@@ -212,6 +212,7 @@ export class Interaction {
           this.dispatch(pose,command,dt,false,false,aimId)
         return
       }
+      if ((command === 'rotate' || command === 'putAway') && aimId !== undefined && aimId !== this.aimId) return
       const b = session.decor.aim(pose,session.layout,session.obstacles,command === 'rotate')
       if (b && command === 'rotate') session.contacts.local(b,'click',session.time,0)
       if (command === 'putAway' || (command === 'act' && (aimId === undefined || aimId === this.aimId))) {
@@ -260,7 +261,7 @@ export class Interaction {
         if (command === 'act') objects.leave(pose)
       } else {
         objects.aim(pose)
-        if (command === 'rotate') objects.rotate(pose)
+        if (command === 'rotate' && (aimId === undefined || aimId === this.aimId)) objects.rotate(pose)
         if (command === 'act' && (aimId === undefined || aimId === this.aimId)) {
           this.message = objects.place(pose, this.lastPress)
           this.remaining = objects.preview ? 0 : 1.6
@@ -370,8 +371,7 @@ export class Interaction {
         this.supply = command.supply
         this.slot = 2
       } else if (command === 2 && this.slot === 2) {
-        const items: Supply[] = [...varieties, 'fertilizer']
-        this.supply = items[(items.indexOf(this.supply) + 1) % items.length]!
+        this.supply = nextSupply(this.supply)
       } else if (Number.isInteger(command) && tools[command]) this.slot = command
       this.message = this.slot === 2 ? '' : tools[this.slot]!
       this.remaining = 1.1
@@ -578,6 +578,7 @@ export class Interaction {
             : activity
               ? behavior[activity]
               : '',
+      aimId: this.aimId,
       plotId,
       supply: this.supply,
       slot: this.slot,

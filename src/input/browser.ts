@@ -12,7 +12,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
   const { signal } = controller
   let stickId: number | undefined
   let sweepTimer: number | undefined
-  let drag: { relative: boolean; id: number; x: number; y: number; distance: number; pour: boolean; aimId: string } | undefined
+  let drag: { relative: boolean; id: number; x: number; y: number; distance: number; pour: boolean; aimId: string; choice: string | undefined } | undefined
 
   function releaseStick() {
     stickId = undefined
@@ -35,7 +35,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
       if (drag.pour && event.type !== 'pointerup') input.abortHold(drag.id)
       else if (drag.pour) input.hold(drag.id, false)
       else if (event.type === 'pointerup' && drag.distance < 5 && event.pointerType === 'mouse' &&
-          drag.aimId === input.aimId)
+          drag.aimId === input.aimId && drag.choice === input.choice?.id && !input.confirmChoice())
         input.send('act')
       drag = undefined
     }
@@ -74,6 +74,25 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
     }
     input.touchAim = e.pointerType === 'touch'
   }, { signal, capture: true })
+  // One owner per notch, including high-resolution trackpads. Keep
+  // horizontal touch scrolling, browser zoom and scrolling panels native.
+  let accumulated = 0, lastWheel = 0
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || !event.deltaY ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+    if (!look.locked && !(event.target instanceof Element &&
+        (area.contains(event.target) || event.target.closest('.supplies,footer')))) return
+    event.preventDefault()
+    if (drag || stickId !== undefined) return
+    const delta = event.deltaMode ? 48 * Math.sign(event.deltaY) : event.deltaY
+    if (event.timeStamp - lastWheel > 180 || delta * accumulated < 0) accumulated = 0
+    lastWheel = event.timeStamp
+    accumulated += delta
+    if (Math.abs(accumulated) >= 36) {
+      input.cycle(Math.sign(accumulated))
+      accumulated = 0
+    }
+  }, { signal, passive:false })
   area.addEventListener('contextmenu', (event) => event.preventDefault(), { signal })
   // A second mouse button during a drag does not emit another pointerdown.
   area.addEventListener('mousedown', (e) => {
@@ -112,7 +131,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
           return false
         }
         if (pour) input.hold(id, true, captured)
-        drag = { relative, id, x: event.clientX, y: event.clientY, distance: 0, pour, aimId: input.aimId }
+        drag = { relative, id, x: event.clientX, y: event.clientY, distance: 0, pour, aimId: input.aimId, choice: input.choice?.id }
         // In Drag mode looking starts with the same button. Only arm a row
         // after a stationary hold. Short clicks still use the release path.
         if (event.pointerType === 'mouse' && input.canSweep && !input.holding) {

@@ -321,6 +321,31 @@ describe('UI-01A P13 simulated pointer lock', () => {
     return {scene,doc,win,input,look,state,bind,unbind,emit,change,activate}
   }
 
+
+  it('UI-02 selects once under native ownership, drops a stale click and stops wheel routing on unbind', () => {
+    const {emit,win,activate,input,unbind,doc} = setup()
+    activate()
+    const wheel = () => win.dispatchEvent(Object.assign(new Event('wheel'),{deltaY:100,deltaX:0}))
+    const turn = vi.fn()
+    input.aimId = 'plot-2'
+    input.choice = {aimId:'plot-2',id:'plot:water',turn,confirm:()=>input.send('plot:water')}
+    wheel()
+    expect(turn).toHaveBeenCalledWith(1)
+    emit('pointerdown')
+    input.aimId = 'plot-3'
+    emit('pointerup')
+    expect(input.sample().command).toBeUndefined()
+    input.aimId = 'plot-2'
+    emit('pointerdown')
+    emit('pointerup')
+    expect(input.sample()).toMatchObject({command:'plot:water',aimId:'plot-2'})
+    expect(input.sample().command).toBeUndefined()
+    expect(doc.exitPointerLock).not.toHaveBeenCalled()
+    unbind()
+    wheel()
+    expect(turn).toHaveBeenCalledTimes(1)
+  })
+
   it('ignores the activation even for a ready rod, applies movement once and cancels a held cast on native unlock', () => {
     const {scene,emit,change,input,activate} = setup()
     input.canFish = input.rodSelected = true

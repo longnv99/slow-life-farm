@@ -1,5 +1,11 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 23/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 24/12/2026
+
+### D139 · 10.2 · UI-02
+
+[Quyết định](docs/DECISIONS.md#d139) · [Mở phiên và lựa chọn dưới khóa chuột](docs/evidence/10.2/README.md) · [Ảnh và video](docs/evidence/10.2/review.html). D85 mở bước trên 975ae53. Development PARTIAL. T2 Extended đạt 644/644 unit. Chromium đạt 24 ca, 11 FAIL hết giờ đã từng FAIL ở D137, 90 DEFERRED_HARDWARE. Queue riêng 104 ca, 17 ưu tiên và P1 inventory.
+
+Release PARTIAL. [Hồ sơ D108](docs/evidence/10.2/qa.md) ghi các lỗi, phần chưa xác minh và lệnh đối chứng Phase 11. Giữ các kết quả và queue cũ độc lập. Chờ duyệt runtime. Dừng trước 10.3.
 
 ### D138 · 10.1A · Hotfix chuyển cảnh #26
 
