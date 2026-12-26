@@ -20,15 +20,15 @@ Bạn là coding agent triển khai Slow Life. Đọc PROGRESS và phase đượ
 
 Khi được giao triển khai, thực thi code thật, không chỉ viết kế hoạch. Chọn giải pháp đơn giản đáp ứng yêu cầu. Tách gameplay khỏi renderer/input; không duplicate desktop/mobile. Không thêm dependency nếu không có lý do. Dùng config cho balance. Không claim đã test khi chưa chạy. Không bỏ test hoặc hạ AC để pass.
 
-## Kiểm thử bắt buộc cho mọi phiên
+## Self Review & Final Refinement · Kiểm thử bắt buộc cho mọi phiên
 
-Áp dụng [D80](docs/DECISIONS.md) cùng D71 và D75. Các bước A–E chỉ quy định thời điểm chạy. Dùng một `--session <mã-riêng>` xuyên suốt nhiệm vụ theo [hướng dẫn CLI](docs/TEST_STRATEGY.md).
+Bắt buộc với mọi phase hiện tại và tương lai, trước khi bàn giao PR hoặc kết quả. Tự review như một reviewer độc lập và hoàn tất tinh chỉnh ngay trong cùng phiên, không chờ chủ dự án nhắc. Tích hợp vào A–E theo [D108](docs/TEST_STRATEGY.md), [D80](docs/DECISIONS.md), D71 và D75. Dùng một `--session <mã-riêng>` xuyên suốt nhiệm vụ theo [hướng dẫn CLI](docs/TEST_STRATEGY.md).
 
-- **A · Lập kế hoạch.** Ghi base, AC, ID, rủi ro và xem plan. Chỉ lấy baseline cần đối chứng trước sửa.
-- **B · Triển khai.** Gom chỉnh sửa liên quan. Dùng `npm run test:dev` khi cần kiểm nhanh.
-- **C · Kiểm cục bộ.** Dùng `npm run test:targeted -- --session <mã> --suite <đường-dẫn> --name "<tên>"`. Nếu đổi trải nghiệm, kiểm bản production, thao tác đầu và lặp lại, chuyển trạng thái, hình, animation, input và khựng liên quan. Sửa xong kiểm đúng ca lỗi và phần bị tác động. Không dùng kết quả chẩn đoán để đóng gate.
+- **A · Lập kế hoạch.** Ghi base, AC, ID, rủi ro, chức năng liên quan và xem plan. Xác định tài liệu, prototype đã duyệt và các tình huống biên cần đối chứng. Chỉ lấy baseline cần đối chứng trước sửa.
+- **B · Triển khai.** Gom chỉnh sửa liên quan. Kiểm tra đường lỗi, hủy, gửi lặp, tính toàn vẹn dữ liệu và tương thích theo tác động. Dùng `npm run test:dev` khi cần kiểm nhanh.
+- **C · Kiểm cục bộ.** Dùng `npm run test:targeted -- --session <mã> --suite <đường-dẫn> --name "<tên>"`. Tự đọc **toàn bộ diff tích lũy** từ base, gồm file mới và test. Đối chiếu từng AC với tài liệu dự án, kiểm edge case, hồi quy và ảnh hưởng chéo. Khi đổi UI/UX, tự thao tác trên bản production, xem ảnh và video theo D91, so với prototype đã duyệt. Kiểm desktop/mobile, responsive, lần đầu và lặp lại, chuyển trạng thái, focus, input, animation và khựng liên quan. Chủ động sửa lỗi trong phạm vi, thêm regression test rồi kiểm lại ca lỗi và phần liên quan bằng targeted. Không dùng kết quả chẩn đoán để đóng gate.
 - **D · Nghiệm thu.** Khi đã kiểm cục bộ, xử lý lỗi trong phạm vi và không còn dự kiến sửa code, chạy plan rồi `test:changed` (tương đương `test:final`) trên toàn diff. Hướng tới một lượt diện rộng thành công. Sau sửa tiếp dùng `test:plan -- --mode delta --session <mã>` rồi `test:delta -- --session <mã>`. Checkpoint D đang mở giữ nghĩa vụ còn thiếu. Khi không có snapshot hoặc checkpoint hợp lệ thì lập lại plan toàn nhiệm vụ. Giữ base tích lũy.
-- **E · Bàn giao.** Chỉ đổi tài liệu sau D dùng delta T0/P0 khi đầu vào khớp. Xem `npm run test:report -- --session <mã>`, bổ sung lượt thủ công, nguồn evidence và phần còn thiếu. Không gia hạn PASS.
+- **E · Bàn giao.** Rà lại diff cuối và bằng chứng trước bàn giao. Nếu phát hiện lỗi, quay lại C và dùng delta ở D theo đầu vào thay đổi. Chỉ đổi tài liệu sau D dùng delta T0/P0 khi đầu vào khớp. Xem `npm run test:report -- --session <mã>`, bổ sung lượt thủ công, nguồn evidence và phần còn thiếu. Ghi ngắn trong báo cáo hiện có các lỗi tự phát hiện, cách sửa, kết quả kiểm lại, rủi ro còn lại và mức sẵn sàng merge. Không hạ AC, gia hạn PASS, lặp lượt không cần thiết hoặc tự chuyển lỗi sang phase khác. Việc hoãn phải có căn cứ theo gate và quyết định của chủ dự án.
 
 Trước lượt rộng báo bước, T/P, số dự kiến mới/dùng lại (ghi chưa rõ nếu chưa discovery), lý do và thời gian. Nếu lặp, nêu số đã chạy, delta, phần mất hiệu lực, vì sao kiểm hẹp chưa đủ và phần còn thu hẹp được. Ghi `--reason` khi cần. Tối đa hai vòng tối ưu mềm cho cùng lỗi nhẹ theo Budget. Mục tiêu giảm 30–50% thời gian ở task nhiều vòng sửa chỉ để đối chiếu, giữ mọi gate.
 

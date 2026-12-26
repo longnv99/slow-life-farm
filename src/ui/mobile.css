@@ -290,3 +290,66 @@
 }
 
 [data-compact] main.hidden > :is(.card,.inspector,.supplies,.place,.show-actions) {visibility:hidden;pointer-events:none}
+
+/* Gameplay sheets keep the actionable controls outside the scrolling list. */
+[data-compact] dialog.cozy.market:not(:has(.relief)) {
+  & .stock-title {flex-wrap:wrap;row-gap:0}
+  & .stock-title h2 {margin-right:0}
+  & .stock-detail {font-size:12px}
+  & .stock-detail .portrait {flex-basis:52px}
+  & .stock-detail button {width:min(100%,193px)}
+  & .stock-grid:not(.offers) button[aria-pressed=true]::after {
+    content:'';display:block;top:5px;right:5px;width:6px;height:6px
+  }
+  & .projection {gap:7px}
+  & .projection span+span {padding-left:7px}
+  & .projection b {font-size:13px}
+  & .wallet {font-size:13px}
+  & .herd-link {padding-left:5px;font-size:12px}
+  & .stock-tabs button {white-space:nowrap}
+  & .stock-foot .primary {flex-shrink:0}
+}
+[data-compact] dialog.cozy.ledger .journal:not(.notes) article .fish-ledger {grid-column:1/-1;margin:0;border:0;padding:0}
+[data-compact] dialog.cozy.landed .catch-tip {margin:3px 0}
+[data-compact] dialog.cozy:is(.landed,.confirm) .pair button:has(.action-icon) {
+  flex:1 1 auto;width:auto;gap:6px;padding:2px 6px
+}
+[data-compact] dialog.cozy:is(.landed,.confirm) button:has(.action-icon)::after {
+  content:attr(aria-label);font-size:13px
+}
+[data-compact] dialog.cozy .save-summary {font-size:12px;padding:6px;gap:1px}
+[data-compact] dialog.cozy.records .checking {gap:4px}
+[data-compact] dialog.cozy.records .checking .warning {display:none}
+[data-compact] dialog.cozy.records .checking h2 {margin-bottom:0}
+[data-compact] dialog.cozy.records .checking .pair {position:sticky;bottom:0}
+[data-compact] dialog.cozy.records .checking .save-diff {margin:0}
+[data-compact] dialog.cozy.cook .menu {gap:10px}
+[data-compact] dialog.cozy.cook .menu section button {padding:3px;min-height:44px}
+[data-compact] dialog.cozy.cook select {max-width:100%}
+[data-compact] dialog.cozy.cook .dishes {align-content:start}
+@media(orientation:landscape) {
+ [data-compact] dialog.cozy.shelf .collection {
+   grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(44px,auto);gap:6px
+ }
+ [data-compact] dialog.cozy.shelf .collection button {flex-direction:column;padding:0 3px;gap:0}
+ [data-compact] dialog.cozy.shelf .pages {padding-block:6px}
+ [data-compact] dialog.cozy.shelf p {margin:0 0 4px}
+ [data-compact] dialog.cozy.market:has(.offers) {
+   height:min(344px,var(--available));
+   & .stock-foot .primary {margin-left:auto}
+ }
+}
+@media(max-height:360px) {
+ [data-compact] dialog.cozy.landed .catch-info :is(img,svg) {height:38px}
+ [data-compact] dialog.cozy.cook .dish {height:32px;width:49px}
+ [data-compact] dialog.cozy.cook .dishes {grid-auto-rows:minmax(78px,max-content);gap:5px}
+ [data-compact] dialog.cozy.cook .dishes button {gap:0}
+ [data-compact] dialog.cozy.cook .menu section {gap:3px}
+ [data-compact] dialog.cozy.cook .ingredient {padding:3px 0}
+}
+@media(max-width:620px) and (orientation:portrait) {
+ [data-compact] dialog.cozy.market:not(:has(.relief)) .stock-detail {display:flex;flex-direction:column;gap:2px}
+ [data-compact] dialog.cozy.market:not(:has(.relief)) .stock-detail .portrait {display:none}
+ [data-compact] dialog.cozy.market:not(:has(.relief)) .stock-detail button {margin:0}
+ [data-compact] dialog.cozy.market:not(:has(.relief)) .stock-detail .projection span {display:block}
+}

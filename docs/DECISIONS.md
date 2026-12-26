@@ -707,3 +707,23 @@ Chủ dự án yêu cầu tiếp tục đúng [PR #27](https://github.com/longnv
 **Development Acceptance · PARTIAL.** [D108 và kiểm soát hồi quy](evidence/10.2/final/qa.md) giữ lịch sử 11 FAIL. Bảy hành trình đạt ở delta cuối. UI-04 HUD có kết quả không ổn định, cần kiểm nút Hiện giao diện. PB-02, P08 và PA-01 đã tới hiên, còn FAIL khi đi bộ. Phép đối chứng độc lập chưa đủ dữ liệu để phân loại lỗi môi trường.
 
 **Release Acceptance · PARTIAL.** Giữ các gate trước. Kiểm lại theo [queue D140](evidence/10.2/final/hardware-shell102.json) và thiết bị đích ở 11 trước nghiệm thu. Dừng trước 10.3.
+
+<a id="d141"></a>
+
+## D141 · 26/12/2026 · Mở riêng Gameplay UI sau #27
+
+Chủ dự án duyệt tích hợp 10.2 và mở riêng [10.3](../phases/10.3-gameplay.md) theo D85 trên `main` tại `44a9291`. Giữ FAIL, PARTIAL, các nghĩa vụ kiểm thử của [D140](#d140) cho Phase 11. Quyết định này thay điểm dừng trước 10.3. Chưa mở 10.4.
+
+**Development Acceptance · PARTIAL.** [UI-03](evidence/10.3/README.md) giữ Cozy Soft Glass, Mobile V3.3 A và Mouse Look. Dùng lại preview domain và lệnh của FarmSession. Gợi ý lượng đủ chỗ, quay về đúng lô hoặc món, không tự thực hiện giao dịch. Giữ hàng rào xác nhận khi nhổ, thay thế bản lưu và quyết định cá. Tách cập nhật thanh giữ theo nhịp HUD sẵn có. Không đổi giá, quy tắc, dữ liệu hay world v6.
+
+**Release Acceptance · PARTIAL.** [Kiểm thử và chi phí](evidence/10.3/qa.md) · [ma trận](evidence/10.3/matrix.md) · [ảnh và video](evidence/10.3/review.html). Giữ các gate cũ. Dùng queue đúng nguồn cho Chromium phần cứng, P1 inventory, đối chứng P13, chạm và save trên máy đích trước khi xét lại ở 11.
+
+<a id="d142"></a>
+
+## D142 · 26/12/2026 · Tự review trước bàn giao và tinh chỉnh PR #28
+
+Theo yêu cầu của chủ dự án, [Self Review & Final Refinement](../AGENTS.md) là nghĩa vụ cho mọi phase hiện tại và tương lai. Áp dụng ngay trong A–E và D108, giữ tiêu chuẩn, chi phí theo tác động và thẩm quyền quyết định việc hoãn lỗi.
+
+**Development Acceptance · PARTIAL.** Tiếp tục 10.3 trên cùng nhánh từ `66befa5`. [Kết quả review](evidence/10.3/final/README.md) và [đối chiếu hình](evidence/10.3/final/review.html). Dùng cùng validation khi chứa cá, tách biên nhận khỏi dự báo mới và trả focus theo nguyên liệu thực. Giữ gameplay, kinh tế, world v6, Cozy Soft Glass, Mobile V3.3 A và Mouse Look.
+
+**Release Acceptance · PARTIAL.** [D108](evidence/10.3/final/qa.md) và [ma trận D141 → D142](evidence/10.3/final/matrix.md). Chủ dự án giữ PB-02, P08, PA-01 và phần cứng còn thiếu tại Phase 11. Giữ nguyên D140. Không đóng UI-03 hoặc mở 10.4.

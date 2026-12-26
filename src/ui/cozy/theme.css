@@ -94,6 +94,7 @@ dialog.cozy button.danger { background:#7a351c }
   content:''; position:absolute; top:7px; right:8px; width:7px; height:7px; background:var(--gold);
   transform:rotate(45deg); box-shadow:0 0 0 1px var(--ink);
 }
+dialog.cozy:is(.cook,.market,.landed,.records) button.primary:disabled,
 dialog.cozy :is(:disabled,[aria-disabled=true]) { opacity:1; background:#e5dcc6; color:#565242; box-shadow:none; cursor:default; text-shadow:none }
 @media (hover:hover) {
   dialog.cozy button:enabled:not([aria-disabled=true]):hover { box-shadow:var(--rim),inset 0 0 0 2px #987035,var(--lift); transform:translateY(-1px) }

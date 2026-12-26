@@ -1,6 +1,18 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 26/12/2026
 
+### D142 · 10.3 · Final Refinement trên PR #28
+
+Áp dụng [Self Review & Final Refinement](AGENTS.md) trong A–E và D108 cho mọi phase theo [D142](docs/DECISIONS.md#d142). Đã sửa dự báo gộp chồng cá, giao dịch kế tiếp, focus bếp, hàng cuối Mở rộng và nút khóa. [Rà soát UI-03](docs/evidence/10.3/final/README.md) · [Ảnh và clip](docs/evidence/10.3/final/review.html) · [QA và queue đúng nguồn](docs/evidence/10.3/final/qa.md).
+
+Development và Release PARTIAL. 40 PASS Chromium, PB-02, P08 và PA-01 FAIL, 90 ca hoãn. Ở Phase 11 cần đối chứng phần cứng và các lỗi đã giữ theo quyết định chủ dự án. Không thay thế hàng đợi D140 và D141. Dừng tại PR #28, chưa mở 10.4.
+
+### D141 · 10.3 · Gameplay UI
+
+Chủ dự án duyệt tích hợp #27, mở riêng 10.3 theo D85 trên `44a9291`. [Quyết định](docs/DECISIONS.md#d141) · [UI-03 và luồng hủy](docs/evidence/10.3/README.md) · [Ảnh và clip](docs/evidence/10.3/review.html) · [QA, lệnh và phần còn thiếu](docs/evidence/10.3/qa.md). Túi/kho, quầy, kết quả cá, luống, đàn, sổ, bếp, kệ và lưu dùng lại domain. Giữ world v6 và P13.
+
+Development và Release PARTIAL. D qua 529 unit, 87 selector và 36 ca Chromium, gồm 13/13 toàn vẹn dữ liệu. PB-02, P08, PA-01 tiếp tục FAIL, 90 ca hoãn. Kiểm lại [theo từng ca](docs/evidence/10.3/matrix.md) ở Phase 11 cùng P1 inventory và máy thật. Giữ [D140](docs/evidence/10.2/final/qa.md) và hàng đợi cũ theo đúng nguồn. Dừng sau 10.3, chờ chủ dự án duyệt bước kế tiếp.
+
 ### D140 · 10.2 · Tinh chỉnh PR #27
 
 [Quyết định](docs/DECISIONS.md#d140) · [QA, 11 ca cũ và lệnh máy thật](docs/evidence/10.2/final/qa.md) · [Ảnh và clip](docs/evidence/10.2/final/review.html). Development và Release PARTIAL. 647 unit, 86 selector, 32 Chromium đạt (17 PASS, 15 CACHED_PASS), 3 FAIL walk và 1 FAIL khi đo nút Hiện giao diện, 90 hoãn. Giữ cổng cũ, không gộp queue khác nguồn. Phase 11 kiểm lại hành trình PB-02, P08, PA-01, P1 inventory, quyền chuột, thời lượng H17, lưu và cảm ứng trên thiết bị thật. Chưa mở 10.3.

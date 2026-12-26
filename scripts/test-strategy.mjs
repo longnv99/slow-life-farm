@@ -60,7 +60,7 @@ const rules = [
   [/^src\/(animals\/|render\/(animalBatch|animalCoat|animalMotion|chickens|livestock|response)\.)/, 'animals'],
   [/^src\/(farm\/|render\/(garden|plants)\.|ui\/Garden\.)/, 'farm'],
   [/^src\/(fishing\/|render\/tackle\.|ui\/Fishing\.)/, 'fishing'],
-  [/^src\/(inventory\/|ui\/(Inventory|inventory|Saves)\.)/, 'inventory'],
+  [/^src\/(inventory\/|ui\/(Inventory|inventory|stock|Saves)\.)/, 'inventory'],
   [/^src\/audio\//, 'audio'],
   [/^src\/ui\//, 'ui'],
   [/^src\/render\/(hands|handModel|handMotion|handContact|harvestBasket|gardenRig|careRig|wateringRig|hoeRig|fishingRig|implements|loft)\.ts$/, 'hands'],

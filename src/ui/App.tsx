@@ -13,7 +13,8 @@ import { crops } from '../farm/config'
 import { Inventory } from './Inventory'
 import { Kitchen, MealHud } from './Kitchen'
 import { ActionButton, PauseTitle, Picture, SaveAlert, Warning } from './cozy/Cozy'
-import { Saves } from './Saves'
+import { Gathering, ProgressValue } from './Progress'
+import { saveFailure, Saves } from './Saves'
 import type { Interaction } from '../world/interaction'
 import { activate, PlotActions, Inspector, Supplies } from './Garden'
 import { Cabinet, Journal } from './Homestead'
@@ -84,6 +85,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [quality, setQuality] = useState('')
   const [more,setMore] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [gather] = useState(() => new ProgressValue())
+  const [meal] = useState(() => new ProgressValue())
   const [hud, setHud] = useState<ReturnType<Interaction['hud']>>({
     slot: 0,
     fishing: null,
@@ -107,6 +110,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
   type Panel = 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'keys' | 'journal' | 'return' | 'new' | 'about'
+  const [ingredient, setIngredient] = useState('')
   const [panel, setPanel] = useState<Panel | null>(null)
   const journal = panel === 'journal'
   const parents = useRef<(Panel | null)[]>([])
@@ -118,6 +122,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     setPanel(next)
   }
   function back() {
+    if (ingredient) {
+      setIngredient('')
+      return
+    }
     if (journal) session.newEntry = false
     if (!parents.current.length) return resume()
     focus.current = '[data-return="' + panel + '"]'
@@ -169,6 +177,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     if (!home) sound.unlock()
     if (journal) session.newEntry = false
     setPanel(null)
+    setIngredient('')
     parents.current = []
     setRemove('')
     setPaused(false)
@@ -484,7 +493,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           input={input}
           session={session}
           sound={sound}
-          onHud={(next) =>
+          onHud={(next) => {
+            gather.update(next.gathering)
+            meal.update(next.mealProgress)
             setHud((last) =>
               last.area === next.area &&
               !last.fishing &&
@@ -493,8 +504,6 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               last.plotId === next.plotId &&
               last.aimId === next.aimId &&
               last.animal === next.animal &&
-              last.gathering === next.gathering &&
-              last.mealProgress === next.mealProgress &&
               last.placing === next.placing &&
               last.decorating === next.decorating &&
               last.choosingDrink === next.choosingDrink &&
@@ -508,7 +517,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
                 ? last
                 : next,
             )
-          }
+          }}
           paused={stopped}
           steady={reduce.global}
           reductions={reduce}
@@ -554,7 +563,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           sound.stopBlanket()
         }}>Bỏ qua <kbd className="keyboard">Space</kbd></button>
       )}
-      {inspecting && <header><WeatherHud service={weather}/><b><Picture name="coin"/>{farm.money}<span>xu</span></b></header>}
+      {inspecting && <header><WeatherHud service={weather}/><b><Picture name="coin"/>{session.journalFarm.money}<span>xu</span></b></header>}
       {inspecting && (animal ? (
         <aside className="inspector card animal-info">
           <Picture name={animal.species === 'chicken' ? 'hen' : 'basket'}/>
@@ -581,8 +590,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               : 'Trong ổ · ' + pending(animal) + (animal.species === 'duck' ? ' trứng vịt' : ' trứng')}{' '}
             {slow(animal) && ' · ¼ tốc độ'}
           </div>
-          {hud.slot===0 && hud.prompt && <button onClick={()=>input.send('act')}>{hud.prompt}</button>}
-          {hud.gathering > 0 && <progress aria-label="Đang thu" max={1} value={hud.gathering} />}
+          {hud.slot===0 && hud.prompt && (locked ?
+            <div><kbd>{keyName(keys.act)}</kbd> {hud.prompt}</div> :
+            <button onClick={()=>input.send('act')}>{hud.prompt}</button>)}
+          <Gathering source={gather}/>
         </aside>
       ) : plot && !(compact && (canInspect || hud.slot === 2)) ? (
         <Inspector
@@ -592,7 +603,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           remove={askRemove}
         />
       ) : null)}
-      {locked && !hidden && <ContextActions canStore={canStore} key={hud.aimId} input={input} hud={hud}
+      {locked && !hidden && <ContextActions canStore={canStore} draft={session.creative} key={hud.aimId} input={input} hud={hud}
         plot={canInspect ? plot : undefined} farm={farm} time={session.time} remove={askRemove}/>}
       {plot && canInspect && !locked &&
         <PlotActions key={plot.id} plot={plot} farm={farm} input={input} time={session.time} remove={compact ? askRemove : undefined}/>}
@@ -607,7 +618,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       )}
       {session.status === 'error' && !farm.pendingCatch && !paused && (
         <SaveAlert>
-          <p>Xuất dữ liệu trước khi khôi phục hoặc tải lại.</p>
+          <p>{saveFailure(session)}</p>
           <div className="pair">
             <button onClick={() => location.reload()}>Tải lại</button>
             <button className="primary" onClick={() => {setPanel('save');setPaused(true)}}>Lưu & khôi phục</button>
@@ -714,7 +725,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ))}
       </footer>
       {session.serving && !stopped && (
-        <MealHud serving={session.serving} progress={hud.mealProgress}
+        <MealHud serving={session.serving} source={meal} locked={locked} input={input}
           cancel={() => input.send('cancel')}
           enjoy={() => {
             const served = session.serving
@@ -736,8 +747,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       )}
       {(hud.decorating || session.creative) && !stopped && !locked && (
         <div className="arrange card">
+          {session.creative && hud.decorating && <b>Creative · Bản nháp · </b>}
           <Picture name="flowers"/><strong>{session.decor.held ? ornaments[session.decor.held.id] : 'Creative'}</strong>
-          <div>{session.decor.reason || 'Chọn ô trống trên kệ.'}</div><div className="options">
+          <div>{hud.decorating ? hud.prompt : 'Chọn ô trống trên kệ.'}</div><div className="options">
           {hud.decorating && <>
             <button {...activate(()=>input.send('rotate'))}>Xoay 90°</button>
             {canStore &&
@@ -808,7 +820,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ref={dialog}
         className={panel === 'settings' || panel === 'keys' ? 'cozy sheet '+panel :
           panel === 'return' || panel === 'new' || panel === 'about' || (opening && session.status === 'ready') ? 'cozy question' :
-          journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? 'cozy sheet cook' :
+          journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? (ingredient ? 'cozy market' : 'cozy sheet cook') :
           panel === 'weather' ? 'cozy sheet sky' : panel === 'save' ? 'cozy records' : session.creative ? 'cozy question' :
           panel ? 'cozy market' : removing ? 'cozy confirm' : 'cozy pause'}
         aria-labelledby="pause-heading"
@@ -842,7 +854,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             resume()
           }}/>
         ) : panel === 'kitchen' ? (
-          <Kitchen session={session} close={resume} start={order => {
+          <Kitchen session={session} ingredient={ingredient} inspect={setIngredient} close={resume} start={order => {
             if (!session.startMeal(farm, order)) return
             // Unbinding for the paused picker interrupted the previous gesture.
             input.interrupted = false
@@ -879,11 +891,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <>
             <Warning />
             <h2 id="pause-heading">Nhổ {crops[removing].name.toLowerCase()}?</h2>
+            <p>{remove.startsWith('glass-') ? 'Nhà kính' : 'Vườn'} · Ô {remove.split('-')[1]} → Đất đã xới</p>
             <p>Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.</p>
             <div className="pair">
               <ActionButton label="Giữ cây" icon="backGold" className={compact ? 'primary' : undefined} onClick={() => resume()}/>
               <ActionButton label="Xác nhận nhổ" icon="sprout" badge="cancelGold" className="danger"
                 onClick={() => {
+                  if (!session.writable || session.inventoryPending || farm !== session.farm) return
                   session.perform(remove, 'remove', removing)
                   resume()
                 }}

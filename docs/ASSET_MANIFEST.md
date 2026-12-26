@@ -1,5 +1,13 @@
 # Asset manifest
 
+## 10.3 · D142 · PR #28
+
+[17 ảnh WebP và 4 clip MP4 H.264 không âm](evidence/10.3/final/review.html) của quầy hàng, mở rộng, bếp và trang trí trên desktop và mobile giả lập. Bản production của chính game. [Nguồn và thông số](evidence/10.3/final/qa.md). Chỉ dùng cho review, không thêm tài nguyên runtime hoặc giấy phép.
+
+## 10.3 · D141
+
+[8 ảnh WebP và 4 video MP4 H.264 không âm](evidence/10.3/review.html) từ chính game trên Chromium production, trước và sau khi đổi luồng cất đồ trong lúc chờ cá. [Nguồn, độ phân giải, thời lượng và chi phí](evidence/10.3/qa.md). Chỉ lưu trong docs. Tái sử dụng Cozy Soft Glass, biểu tượng và font hiện có. Không thêm tài nguyên runtime, nhạc, thư viện hoặc giấy phép.
+
 ## 10.2 · D140
 
 [Bảy ảnh và hai video](evidence/10.2/final/review.html) từ Chromium production của chính game, WebP và H.264 không âm. [Nguồn và mốc tua](evidence/10.2/final/qa.md). Chỉ lưu minh chứng ngoài dist. Không thêm asset runtime.

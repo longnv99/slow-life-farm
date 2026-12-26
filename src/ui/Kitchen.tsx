@@ -1,4 +1,8 @@
-import { useState } from 'react'
+import { Inventory } from './Inventory'
+import type { Input } from '../input/input'
+import type { ProgressValue } from './Progress'
+import { keyName } from '../input/controls'
+import { useSyncExternalStore, useRef, useLayoutEffect, useState } from 'react'
 import { meals, recipes, type RecipeId } from '../farm/homestead'
 import { ingredients, prepare, type MealOrder, type Serving } from '../farm/cooking'
 import type { FarmSession } from '../farm/session'
@@ -44,7 +48,8 @@ export function Dish({ id }: { id: RecipeId }) {
   </svg>
 }
 
-export function Kitchen({ session, close, start }: {
+export function Kitchen({ session, close, start, ingredient, inspect }: {
+  ingredient: string; inspect: (id:string) => void
   session: FarmSession; close: () => void; start: (order: MealOrder) => void
 }) {
   const farm = session.inspection
@@ -55,6 +60,22 @@ export function Kitchen({ session, close, start }: {
   const result = prepare(farm, order)
   const dish = meals[id]
   const ready = session.writable && !session.inventoryPending
+  const stored = ingredients(id, species).find(k => !bag[k] && farm.storage[k])
+  const selectedRecipe = useRef<HTMLButtonElement>(null)
+  const recipeAction = useRef<HTMLButtonElement>(null)
+  const returning = useRef(false)
+  useLayoutEffect(() => {
+    if (ingredient) {
+      returning.current = true
+      document.querySelector<HTMLButtonElement>('dialog[open] .close-stock')?.focus()
+    } else if (returning.current) {
+      returning.current = false
+      const action = recipeAction.current
+      if (action && !action.disabled) action.focus()
+      else selectedRecipe.current?.focus()
+    }
+  }, [ingredient])
+  if (ingredient) return <Inventory session={session} mode="storage" ingredient={ingredient} close={()=>inspect('')}/>
   return <>
     <div className="stock-title">
       <h2 id="pause-heading"><Picture name="basket"/>Bếp nhà</h2>
@@ -62,7 +83,7 @@ export function Kitchen({ session, close, start }: {
     </div>
     <div className="menu pages">
       <div className="dishes">
-        {recipes.map(key => <button key={key} aria-pressed={id === key} aria-label={meals[key].name}
+        {recipes.map(key => <button key={key} ref={id === key ? selectedRecipe : null} aria-pressed={id === key} aria-label={meals[key].name}
           onClick={() => select(key)}>
           <Dish id={key}/><strong>{meals[key].name}</strong>
           <span>{ingredients(key,species).every(k => bag[k]) ? 'Đủ nguyên liệu' : 'Thiếu nguyên liệu'}</span>
@@ -76,11 +97,12 @@ export function Kitchen({ session, close, start }: {
           {ids.map(k => <option key={k} value={k}>{fish[k].name} · {bag[k]} trong túi</option>)}
         </select>}
         {ingredients(id, species).map(k => <div key={k} className="ingredient">
-          {items.get(k)!.name}<b>{bag[k] ? bag[k] + ' / 1' : 'Thiếu 1'}</b>
+          {items.get(k)!.name}<b>Kho {farm.storage[k]} · Túi {bag[k] ? bag[k] + ' / 1' : 'Thiếu 1'}</b>
         </div>)}
         <small>{!ready ? 'Chờ lưu túi đồ…' : result.ok ? 'Dùng nguyên liệu trong túi' :
-          ingredients(id,species).some(k => !bag[k] && farm.storage[k]) ? 'Mở túi để lấy thêm từ kho' : result.message}</small>
-        <button className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>Nấu món này</button>
+          result.message}</small>
+        {stored && <button ref={recipeAction} disabled={!ready} onClick={()=>inspect(stored)}>Xem {items.get(stored)!.name.toLowerCase()} trong kho</button>}
+        <button ref={stored ? null : recipeAction} className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>Nấu món này</button>
         {!!bag[id] && <button className="quiet" disabled={!ready} onClick={() => start({ kind:'enjoy', id })}>
           Thưởng thức · Còn {bag[id]}</button>}
       </section>
@@ -88,12 +110,19 @@ export function Kitchen({ session, close, start }: {
   </>
 }
 
-export function MealHud({ serving, progress, cancel, enjoy }: {
-  serving: Serving; progress: number; cancel: () => void; enjoy: () => void
+export function MealHud({ serving, source, cancel, enjoy, locked, input }: {
+  locked:boolean; input:Input; serving: Serving; source: ProgressValue; cancel: () => void; enjoy: () => void
 }) {
+  const progress = useSyncExternalStore(source.subscribe, source.read)
   const { order, phase } = serving
   const cooking = order.kind === 'cook'
   const dish = meals[order.id]
+  useLayoutEffect(() => {
+    if (!locked || !cooking || phase !== 'served') return
+    const choice = { id:'enjoy', aimId:input.aimId, turn() {}, confirm:enjoy }
+    input.choice = choice
+    return () => { if (input.choice === choice) delete input.choice }
+  }, [locked, cooking, phase, input, enjoy])
   return <div className="meal-hud card">
     <Picture name="basket"/>
     <div>
@@ -102,7 +131,9 @@ export function MealHud({ serving, progress, cancel, enjoy }: {
         : cooking ? dish.verb : 'Thưởng thức · ' + dish.name}</strong>
       {phase === 'active' && <>{cooking && <>Đang chế biến · {Math.min(dish.seconds,Math.floor(progress*dish.seconds))} / {dish.seconds} giây</>}<progress aria-label="Tiến độ" value={progress} max="1"/></>}
     </div>
-    {phase === 'active' && <button {...activate(cancel)}>Hủy</button>}
-    {phase === 'served' && cooking && <button onClick={enjoy}>Thưởng thức</button>}
+    {phase === 'active' && (locked ? <span>{keyName(input.controls.bindings.cancel)} · Hủy</span> :
+      <button {...activate(cancel)}>Hủy</button>)}
+    {phase === 'served' && cooking && (locked ? <span>{keyName(input.controls.bindings.act)} · Thưởng thức</span> :
+      <button onClick={enjoy}>Thưởng thức</button>)}
   </div>
 }

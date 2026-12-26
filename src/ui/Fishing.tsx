@@ -1,6 +1,6 @@
 import { useCompact } from './viewport'
-import { useEffect, useId, useRef, useState } from 'react'
-import { adjust } from '../inventory/items'
+import { useLayoutEffect, useId, useRef, useState } from 'react'
+import { canKeepCatch } from './stock'
 import { ActionButton, Picture } from './cozy/Cozy'
 import type { Input } from '../input/input'
 import { Inventory } from './Inventory'
@@ -157,6 +157,7 @@ export function FishPages({ farm }: { farm: Farm }) {
                 Bắt {e.count} · Giữ {e.kept} · Thả{' '}
                 {e.count - e.kept - Number(farm.pendingCatch?.species === id)}
               </div>
+              <div className="fish-ledger">Bán {e.sold ?? 0} · Nấu {e.consumed}</div>
               <b>Kỷ lục · {e.cm} cm · {e.kg} kg</b>
             </article>
           )
@@ -169,19 +170,22 @@ export function FishPages({ farm }: { farm: Farm }) {
 export function Result({ session }: { session: FarmSession }) {
   const [panel, setPanel] = useState<'storage' | 'save' | null>(null)
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     ref.current?.showModal()
   }, [])
-  useEffect(() => {
-    if (panel) ref.current?.querySelector('button')?.focus()
-    else ref.current?.querySelector<HTMLButtonElement>('button.primary:enabled, button:enabled:only-of-type')?.focus()
-  }, [panel])
   const { inventory, journal, pendingCatch } = session.farm
   const c = pendingCatch!
   const id = c.species
   const best = journal[id]!
-  const full = !adjust(inventory, { [id]: 1 })
+  const full = !canKeepCatch(session.farm)
   const blocked = session.status !== 'ready' || session.savingCatch
+  // The catch can arrive before its journal write completes. Focus the
+  // safe choice when it becomes enabled and again after returning from storage.
+  useLayoutEffect(() => {
+    const target = panel === 'storage' ? '.close-stock' : panel === 'save' ?
+      'button:enabled' : '.pair button:last-child:enabled'
+    ref.current?.querySelector<HTMLButtonElement>(target)?.focus({preventScroll:true})
+  }, [panel, blocked])
   if (panel)
     return (
       <dialog
@@ -209,7 +213,8 @@ export function Result({ session }: { session: FarmSession }) {
         {full && fish[id].name+' · '}{c.cm} cm · {c.kg} kg
         <div>{rarity(id)} · Lần bắt thứ {best.count}</div>
         <div>Kỷ lục · {best.cm} cm · {best.kg} kg</div>
-        {full && <span role="status">Thả cá vẫn giữ kỷ lục.</span>}
+        <span className="catch-tip">{full ? 'Cất đồ để giữ cá · Thả vẫn giữ kỷ lục' :
+          'Thả về hồ hoặc giữ trong túi · Đã có ' + inventory[id]}</span>
       </div>
       {session.status === 'error' ? (
         <p role="alert">Không lưu được. Kiểm tra dung lượng hoặc thẻ khác.</p>
@@ -217,10 +222,10 @@ export function Result({ session }: { session: FarmSession }) {
         session.savingCatch && <p>Đang ghi vào sổ…</p>
       )}
       <div className="pair">
-        <ActionButton label="Thả cá" icon="fish" badge="backGold" disabled={blocked} onClick={() => session.decide(c.id, false)}/>
+        <ActionButton label="Thả cá" icon="fish" badge="backGold" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, false) }}/>
         {session.status === 'error' ? <button onClick={() => setPanel('save')}>Lưu & khôi phục</button> :
           full ? <ActionButton label="Cất đồ vào kho" icon="chest" className="primary" disabled={blocked} onClick={() => setPanel('storage')}/> :
-          <ActionButton label="Giữ cá" icon="bag" className="primary" disabled={blocked} onClick={() => session.decide(c.id, true)}/>}
+          <ActionButton label="Giữ cá" icon="bag" className="primary" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, true) }}/>}
       </div>
     </dialog>
   )
