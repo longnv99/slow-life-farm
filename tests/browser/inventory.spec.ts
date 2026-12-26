@@ -1,4 +1,4 @@
-import { boot, controls, enterFarm, settingsGroup } from './support'
+import { boot, controls, enterFarm, hitButton, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createFarm } from '../../src/farm/farm'
@@ -22,21 +22,28 @@ async function waitForPlay(page: Page) {
     function check() {
       if (!document.querySelector('footer, .save-error, .missing')) return
       observer.disconnect()
-      const gl = document.querySelector('canvas')?.getContext('webgl2')
+      const canvas = document.querySelector('canvas')
+      const gl = canvas?.getContext('webgl2')
+      const visible = (el: Element | null) => !!el?.checkVisibility({visibilityProperty:true}) &&
+        el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0
+      const ready = (label:string) => {
+        const buttons = document.querySelectorAll('button[aria-label="' + label + '"]')
+        return buttons.length === 1 && buttons[0]!.matches(':enabled:not([aria-disabled=true])')
+      }
       resolve(!!gl && !gl.isContextLost() && !!gl.getParameter(gl.CURRENT_PROGRAM) &&
-        performance.getEntriesByName('H17:complete').length === 1)
+        performance.getEntriesByName('H17:complete').length === 1 &&
+        visible(canvas) && visible(document.querySelector('footer')) && ready('Mở túi đồ') && ready('Tạm dừng'))
     }
     observer.observe(document.body, { childList: true, subtree: true })
     check()
   }))
   expect(started).toBe(true)
-  await expect(page.locator('footer')).toBeVisible()
 }
 
 async function enterPlay(page: Page) {
-  await enterFarm(page)
-  await waitForPlay(page)
-  await expect(button(page, 'Mở túi đồ')).toBeEnabled()
+  // Subscribe before activating the menu so no extra frame slips between
+  // H17 handoff and the first real keyboard or touchscreen input.
+  await Promise.all([waitForPlay(page), enterFarm(page)])
 }
 
 async function playFromSave(page: Page, farm: ReturnType<typeof createFarm>) {
@@ -58,7 +65,6 @@ async function confirmReplacement(page: Page, destination: 'play' | 'catch' = 'p
     return
   }
   await enterPlay(page)
-  await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 })
 }
 // Keep the launcher check, then use the keyboard shortcuts so slow world
 // frames cannot consume the click stability budget before the dialog opens.
@@ -415,8 +421,13 @@ test('SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings
   const f = createFarm()
   f.money = 37
   f.storage.tomato = 24
+  // enterPlay checks both launchers, canvas and footer on every load.
+  const pause = async () => {
+    await page.keyboard.press('Escape')
+    await expect(button(page, 'Tiếp tục')).toBeFocused()
+  }
   const errors = await playFromSave(page, f)
-  await pauseForSave(page)
+  await pause()
   await settingsGroup(page, 'Chung')
   await button(page, 'Hỗ trợ câu').click()
   await page.keyboard.press('Escape')
@@ -449,18 +460,29 @@ test('SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings
   await button(page, 'Tạo nông trại mới').click()
   await shot(page, 'reset')
   await confirmReplacement(page)
+  await pause()
   await expect.poll(async () => (await snapshot(reader))?.data.money).toBe(100)
-  await pauseForSave(page)
   await settingsGroup(page, 'Chung')
   await expect(button(page, 'Hỗ trợ câu')).toHaveAttribute('aria-pressed','true')
   expect((await snapshot(page, undefined, 'beforeReplace'))!.data).toEqual(saved.data)
   await page.keyboard.press('Escape')
   await button(page, 'Lưu & khôi phục').click()
+  const fresh = await snapshot(reader)
+  await button(page, 'Bản trước khi thay thế').click()
+  await expect(page.getByRole('dialog')).toContainText('37 xu')
+  await page.keyboard.press('Escape')
+  await expect(button(page, 'Bản trước khi thay thế')).toBeFocused()
+  await file.setInputFiles(path)
+  await expect(page.getByRole('dialog')).toContainText('37 xu')
+  await button(page,'Hủy').click()
+  expect(await snapshot(reader)).toEqual(fresh)
   await file.setInputFiles(path)
   await expect(page.getByRole('dialog')).toContainText('37 xu')
   await confirmReplacement(page)
+  await pause()
   await expect.poll(async () => (await snapshot(reader))?.data.money).toBe(37)
-  await saves(page)
+  await button(page, 'Lưu & khôi phục').click()
+  expect((await snapshot(reader, undefined, 'beforeReplace'))!.data).toEqual(fresh!.data)
   const restored = (await snapshot(page))!
   expect(restored.schemaVersion).toBe(worldVersion)
   expect(restored.revision).toBeGreaterThan(saved.revision)
@@ -533,18 +555,52 @@ test((viewport.width === 667 ? 'UI-01' : 'UI-01 desktop 1366 × 768') + ' Pause 
   farm.inventory.strawberry = 12
   const errors = await boot(page, farm, 'V2', true)
   await expect(page.locator('.landing .primary')).toHaveAccessibleName('Tiếp tục')
-  await enterFarm(page)
-  await waitForPlay(page)
+  await enterPlay(page)
   const press = (key: string) => page.keyboard.press(key)
   const get = (name: string) => button(page, name)
   await press('Escape')
   await expect(get('Tiếp tục')).toBeFocused()
+  if (viewport.width === 1366) {
+    const bounds = await page.locator('.pause-grid').evaluate(grid => ({
+      count:grid.children.length, overflow:grid.scrollHeight - grid.clientHeight,
+      blocked:[...document.querySelectorAll('dialog[open] button')].filter(button => {
+        const r = button.getBoundingClientRect()
+        return r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth ||
+          !button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+      }).map(button=>button.textContent),
+    }))
+    expect(bounds).toEqual({count:6,overflow:0,blocked:[]})
+    if (process.env.FARM_REVIEW) await page.screenshot({path:test.info().outputPath('pause.png')})
+  }
+  // Observe the actual dialog.close() commit, before another GPU frame
+  // can block a second protocol call. A delayed focus would fail here.
+  // Acknowledge registration before pressing Enter. Otherwise the input
+  // command may close the dialog before the evaluate call reaches Chromium.
+  const focusCheck = await page.evaluateHandle(() => {
+    const dialog = document.querySelector('dialog[open]')
+    if (!dialog) throw Error('Expected an open Pause dialog')
+    const resumed = new Promise<boolean>(resolve => {
+      const observer = new MutationObserver(() => {
+        if (dialog.hasAttribute('open')) return
+        observer.disconnect()
+        clearTimeout(timer)
+        const launchers = document.querySelectorAll('button[aria-label="Tạm dừng"]')
+        const button = launchers[0]
+        if (!button) return resolve(false)
+        const rect = button.getBoundingClientRect()
+        resolve(!document.querySelector('dialog[open]') && launchers.length === 1 &&
+          button === document.activeElement && button.checkVisibility({visibilityProperty:true}) &&
+          rect.width > 0 && rect.height > 0)
+      })
+      observer.observe(dialog, {attributes:true,attributeFilter:['open']})
+      const timer = setTimeout(() => { observer.disconnect(); resolve(false) }, 10_000)
+    })
+    return { resumed }
+  })
+  const resumed = focusCheck.evaluate(check => check.resumed)
   await press('Enter')
-  await Promise.all([
-    expect(page.getByRole('dialog')).toBeHidden(),
-    expect(get('Tạm dừng')).toBeVisible(),
-    expect(get('Tạm dừng')).toBeFocused(),
-  ])
+  expect(await resumed).toBe(true)
+  await focusCheck.dispose()
   // Send a real first key. Locator.press would refocus the launcher itself.
   await press('Enter')
   await expect(get('Tiếp tục')).toBeFocused()
@@ -617,17 +673,8 @@ test('UI-02 menu reads without play and remembers independent motion choices', {
 test.describe('Mobile V3.3', () => {
   test.use({viewport: {width: 926, height: 345}, isMobile: true, hasTouch: true})
 
-  const tapButton = (page: Page) => async (name: string) => {
-    const target = button(page, name)
-    await expect(target).toBeEnabled()
-    const [x,y] = await target.evaluate(el => {
-      const r = el.getBoundingClientRect()
-      const x = r.left + r.width / 2, y = r.top + r.height / 2
-      if (!el.contains(document.elementFromPoint(x,y))) throw Error('Obstructed button')
-      return [x,y] as const
-    })
-    await page.touchscreen.tap(x,y)
-  }
+
+  const tapButton = (page: Page) => (name: string) => hitButton(page, name, true)
 
   test('UI-01 compact home, settings and toolbar resize before entry', {tag:'@cloud'}, async ({page}) => {
     await boot(page)
@@ -701,8 +748,8 @@ test.describe('Mobile V3.3', () => {
     const geometry = async (mode:'actions'|'inspect'|'seeds') => {
       for (const [width,height,insets=false] of sizes) {
         await page.setViewportSize({width,height})
-        await expect.poll(() => page.locator('main').evaluate(el => el.clientHeight)).toBe(height)
-        const result = await page.evaluate(({mode,insets}) => {
+        const measure = () => page.evaluate(({mode,insets,height}) => {
+          if (document.querySelector('main')?.clientHeight !== height) return
           function rect(selector:string) {
             const el=document.querySelector<HTMLElement>(selector)!
             const {x,y,width,height}=el.getBoundingClientRect()
@@ -743,7 +790,10 @@ test.describe('Mobile V3.3', () => {
             }
           }
           return {issues,card,facts,boxes}
-        },{mode,insets})
+        },{mode,insets,height})
+        let sample: Awaited<ReturnType<typeof measure>>
+        await expect.poll(async () => !!(sample = await measure())).toBe(true)
+        const result = sample!
         if ((width===844 && mode==='actions') || (width===600 && mode==='seeds') || (width===568 && !insets && mode==='inspect')) {
           await page.screenshot({path:info.outputPath(mode+'.png')})
         }
@@ -800,8 +850,12 @@ test.describe('Mobile V3.3', () => {
       expect(Math.min(rect.height,rect.width)).toBeGreaterThanOrEqual(44)
       if (i) expect(rect.x).toBeGreaterThanOrEqual(initial[i-1].right)
       await page.touchscreen.tap(rect.x + rect.width / 2, rect.y + rect.height / 2)
-      await expect(slots.nth(i)).toHaveAttribute('aria-pressed','true')
-      expect(await boxes()).toEqual(initial)
+      await expect.poll(() => slots.evaluateAll((nodes,index) => ({
+        pressed: nodes.map(n => n.getAttribute('aria-pressed')),
+        boxes: nodes.map(n => n.getBoundingClientRect().toJSON()),
+        hit: nodes[index]?.getAttribute('aria-pressed'),
+        idle: nodes[0]?.parentElement?.hasAttribute('data-idle'),
+      }), i)).toEqual({pressed:initial.map((_,j)=>String(i===j)),boxes:initial,hit:'true',idle:false})
     }
     await tap('Tạm dừng')
     await expect(page.locator('.pause-grid button')).toHaveCount(6)

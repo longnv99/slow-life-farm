@@ -16,6 +16,12 @@ export function nextSupply(current: Supply, direction = 1) {
   return supplies[(supplies.indexOf(current) + direction + supplies.length) % supplies.length]!
 }
 
+// Options are keyed by command. The first valid entry becomes the new
+// default only if the previous command has actually disappeared.
+export function choiceIndex<T>(options: readonly (readonly [T, ...unknown[]])[], preferred: T) {
+  return Math.max(0, options.findIndex(([id]) => id === preferred))
+}
+
 export type ContextChoice = {
   aimId: string
   id: string

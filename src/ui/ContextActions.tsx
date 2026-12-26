@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 import { plotActions, type PlotAction } from '../farm/plotActions'
 import type { Farm, Plot } from '../farm/farm'
-import type { Command, Input } from '../input/input'
+import { choiceIndex, type Command, type Input } from '../input/input'
 import { keyName } from '../input/controls'
 import type { Interaction } from '../world/interaction'
 import { Picture, type Icon } from './cozy/Cozy'
@@ -51,23 +51,27 @@ export function ContextActions(props: Props) {
     if (props.canStore) options.push(['putAway','bag','Cất'])
     options.push(['cancel','backGold','Hủy'])
   } else return null
-  const signature = options.map(o=>o[0]).join('/')
-  return <Selection key={signature} {...props} options={options} details={details} inspect={setDetails}/>
+  return <Selection {...props} options={options} details={details} inspect={setDetails}/>
 }
 
 function Selection({hud, input, options, plot, farm, details, inspect, remove}: Props & {
   options: Option[]; details: boolean; inspect: (value: boolean) => void
 }) {
-  const [selected, select] = useState(0)
+  // App keys the picker by aim. Growth and watering can reorder the
+  // same plot's choices without changing the player's intended command.
+  const [preferred, select] = useState(options[0]![0])
+  const selected = choiceIndex(options, preferred)
+  const current = options[selected]![0]
+  if (preferred !== current) select(current)
   useLayoutEffect(() => {
     let index = selected
     input.choice = {
       aimId: hud.aimId,
-      id: String(options[selected]![0]),
+      id: String(current),
       turn(direction) {
         index = (index + direction + options.length) % options.length
         this.id = String(options[index]![0])
-        select(index)
+        select(options[index]![0])
       },
       confirm() {
         const command = options[index]![0]
@@ -77,7 +81,7 @@ function Selection({hud, input, options, plot, farm, details, inspect, remove}: 
       },
     }
     return () => { delete input.choice }
-  }, [input, hud.aimId, options, selected, inspect, remove])
+  }, [input, hud.aimId, options, selected, current, inspect, remove])
   return <aside className="context-actions" aria-label="Chọn thao tác">
     {details && plot && <section className="plot-facts"><PlotFacts farm={farm} plot={plot} expanded/></section>}
     <div role="listbox" aria-label="Thao tác">

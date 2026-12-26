@@ -62,15 +62,15 @@ main .supplies button b {position:absolute;right:-1px;bottom:0;padding:0 4px;fon
 .supply-label {position:absolute;left:50%;transform:translateX(-50%);bottom:calc(3.25dvh + 152px);
  background:var(--hud);color:var(--light);border:1px solid #ffe7aa91;padding:5px 14px;border-radius:16px;font-size:14px;font-weight:bold;pointer-events:none}
 main.hidden .supply-label {display:none}
-html:not([data-compact]) {
- & .supplies [data-empty=true] img {opacity:.45;filter:grayscale(.55)}
- & .supplies [data-empty=true] b {background:#575a51}
- & main .supplies[data-idle]:not(:hover,:focus-within) {
-   padding:3px;height:52px;
-   & button {position:absolute;clip-path:inset(50%);pointer-events:none}
-   & button[aria-pressed=true] {position:relative;clip-path:none;pointer-events:auto;height:42px}
-   & + .supply-label {bottom:calc(3.25dvh + 92px);left:calc(50% + 36px);transform:none}
- }
+main .supplies[data-input=mouse] [data-empty=true] img {opacity:.45;filter:grayscale(.55)}
+main .supplies[data-input=mouse] [data-empty=true] b {background:#575a51}
+main .supplies[data-idle]:not(:hover,:focus-within) button[aria-pressed=false] {
+ position:absolute;clip-path:inset(50%);pointer-events:none
+}
+html:not([data-compact]) main .supplies[data-idle]:not(:hover,:focus-within) {
+ padding:3px;height:52px;
+ & button[aria-pressed=true] {height:42px}
+ & + .supply-label {bottom:calc(3.25dvh + 92px);left:calc(50% + 36px);transform:none}
 }
 [data-glass=solid] main .card,[data-glass=solid] main .supplies {background:#eddfc6;backdrop-filter:none}
 @media (prefers-reduced-transparency:reduce){main .card,main .supplies{background:#eddfc6;backdrop-filter:none}}

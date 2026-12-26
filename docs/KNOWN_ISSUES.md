@@ -1,5 +1,9 @@
 # Known issues
 
+## 10.2 · D140 · PR #27 · PARTIAL
+
+[Đối chiếu D139 → D140](evidence/10.2/final/qa.md) giữ nguyên lịch sử. SAVE-03/04, P13 quyền, Pause 1366, UI-04 luống, WebGL2 1366, settings hỏng và W10 đã qua Chromium phần mềm. UI-04 HUD qua hai lượt rộng nhưng delta cuối hết 10 s khi đọc tâm nút Hiện giao diện. Cần kiểm cả vùng bấm và thời gian phản hồi. PB-02, P08, PA-01 vẫn FAIL tại walk 12 s. Đối chứng W không ghi được tick, chưa thể phân loại lỗi môi trường. Chặn nghiệm thu các bước thu hoạch, rollback, giữ cần, dừng và nhảy chưa đi tới. Kiểm lại GPU thật, thiết bị lai, touch, thời lượng H17, hiệu năng và phục hồi tệp ở 11.
+
 ## 10.2 · UI-02 · PARTIAL
 
 [Đối chiếu P13](evidence/10.2/review.html) · Hai lỗi không thể chọn dưới Pointer Lock có test hồi quy. [D108 và danh sách cần kiểm lại](evidence/10.2/qa.md) giữ các lần hết giờ, cả khi kiểm hẹp sau đó đạt. Chưa xác nhận hiệu năng GPU, thiết bị lai, touch thật hoặc đóng các FAIL của D137. Chặn nghiệm thu đường lưu, thưởng và điều khiển nào thiếu bằng chứng an toàn. Giữ từng queue theo nguồn.

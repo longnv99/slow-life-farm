@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 10.2 · D140
+
+[Bảy ảnh và hai video](evidence/10.2/final/review.html) từ Chromium production của chính game, WebP và H.264 không âm. [Nguồn và mốc tua](evidence/10.2/final/qa.md). Chỉ lưu minh chứng ngoài dist. Không thêm asset runtime.
+
 ## 10.2 · D139
 
 [Review](evidence/10.2/review.html) gồm WebP và MP4 tắt âm từ Playwright trên chính game trước/sau, lưu ngoài dist. [QA](evidence/10.2/qa.md) ghi nguồn build và cách cắt clip. Dùng lại cảnh nền, atlas Cozy, biểu tượng hạt, công cụ, đồ uống và phông đã duyệt. Không thêm tài nguyên runtime, thư viện hay âm thanh.

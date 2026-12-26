@@ -697,3 +697,13 @@ Chủ dự án mở toàn bộ [10.2](../phases/10.2-shell.md) theo D85 trên ma
 **Development Acceptance · PARTIAL.** [Luồng và ma trận hiệu lực](evidence/10.2/README.md). Chỉ quan sát cấu hình máy khi chọn Theo hệ điều hành. U08 tự nguyện, không gắn vào tiến trình farm. Trong Nhìn tự do, lựa chọn ngắn dùng con lăn và phím tương tác qua cùng lệnh với touch. Chỉ panel và thoát thực sự cần nhả chuột. Đóng panel không tự xin lại.
 
 **Release Acceptance · PARTIAL.** [D108, P1 inventory và giới hạn](evidence/10.2/qa.md). Giữ các lỗi D137, giới hạn D138 và các gate trước. Chưa giao 10.3.
+
+<a id="d140"></a>
+
+## D140 · 26/12/2026 · 10.2 tinh chỉnh tương tác và hồi quy
+
+Chủ dự án yêu cầu tiếp tục đúng [PR #27](https://github.com/longnv99/slow-life-farm/pull/27). Giữ quyết định D139 và Mobile V3.3 A. Kích thước màn hình chọn bố cục. Con trỏ chính rồi thao tác thực quyết định hướng dẫn và hẹn giờ thanh hạt. Khóa vào cảnh dùng chuột. Cùng mục tiêu giữ ID lệnh còn hợp lệ khi cây đổi trạng thái. Nhấp trùng lúc mất quyền không xin khóa hay kích hoạt gameplay. Chặn thao tác lưu trùng trong lúc đợi kết quả. Không đổi schema.
+
+**Development Acceptance · PARTIAL.** [D108 và kiểm soát hồi quy](evidence/10.2/final/qa.md) giữ lịch sử 11 FAIL. Bảy hành trình đạt ở delta cuối. UI-04 HUD có kết quả không ổn định, cần kiểm nút Hiện giao diện. PB-02, P08 và PA-01 đã tới hiên, còn FAIL khi đi bộ. Phép đối chứng độc lập chưa đủ dữ liệu để phân loại lỗi môi trường.
+
+**Release Acceptance · PARTIAL.** Giữ các gate trước. Kiểm lại theo [queue D140](evidence/10.2/final/hardware-shell102.json) và thiết bị đích ở 11 trước nghiệm thu. Dừng trước 10.3.

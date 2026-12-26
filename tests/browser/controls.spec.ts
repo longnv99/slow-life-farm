@@ -1,5 +1,5 @@
 import { storage } from '../../src/config'
-import { boot, traceOpening, enterFarm, utilities, settingsGroup } from './support'
+import { boot, hitButton, traceOpening, enterFarm, utilities, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { openAtPorch, open, porch, controls, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
@@ -400,7 +400,7 @@ test('UI-01A desktop movement P13 denial, retry, late permission, focus and touc
   await page.mouse.up()
   await expect.poll(async () => (await eye(page)).yaw).toBeCloseTo(-.12,4)
   expect(await counts()).toEqual([1,0])
-  await page.getByRole('button',{name:'Thử lại'}).click()
+  await hitButton(page,'Thử lại')
   await expect(hint).toHaveAttribute('data-state','requesting')
   await page.keyboard.press('i')
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -423,7 +423,12 @@ test('UI-01A desktop movement P13 denial, retry, late permission, focus and touc
     } else if (reason === 'browser') await page.evaluate(() => document.exitPointerLock())
     else await page.evaluate(() => window.dispatchEvent(new Event('blur')))
     await page.mouse.up()
-    if (reason === 'blur') await page.getByRole('button',{name:'Tiếp tục',exact:true}).click()
+    if (reason === 'blur') {
+      await expect(page.getByRole('button',{name:'Tiếp tục',exact:true})).toBeFocused()
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+      expect(await counts()).toEqual([5,4])
+      await hitButton(page,'Tiếp tục')
+    }
     // Read all three postconditions on the same browser turn.
     await expect.poll(() => page.evaluate(() => ({
       unlocked: !document.pointerLockElement,
@@ -432,6 +437,9 @@ test('UI-01A desktop movement P13 denial, retry, late permission, focus and touc
     }))).toEqual({unlocked:true,hint:'unlocked',acted:false})
   }
   expect(await counts()).toEqual([5,4])
+  await page.mouse.click(410,320)
+  await expect(hint).toHaveAttribute('data-state','locked')
+  expect(await counts()).toEqual([6,4])
   expect(errors).toEqual([])
 })
 
@@ -535,6 +543,30 @@ test('UI-01A desktop movement P13 fishing activation, interrupted charge and del
   await expect(line).toHaveAttribute('data-phase','Casting')
   await page.mouse.click(368,210,{button:'right'})
   await expect(line).toHaveAttribute('data-phase','Idle')
+  expect(errors).toEqual([])
+})
+
+test('UI-02 desktop movement P13 compact mouse tutorial and idle strip', {tag:'@cloud'}, async ({page},info) => {
+  const errors = await mouseLook(page, true)
+  await page.mouse.click(220,185)
+  await expect.poll(() => locked(page)).toBe(true)
+  await page.keyboard.press('F1')
+  await expect(page.locator('.tour')).toContainText('Nhấp vào cảnh')
+  await expect(page.locator('.tour')).toContainText('W A S D')
+  if (process.env.FARM_REVIEW) await page.screenshot({path:info.outputPath('guide.png')})
+  await page.keyboard.press('F1')
+  await page.keyboard.press('3')
+  const strip = page.locator('.supplies')
+  await expect(strip.locator('button')).toHaveCount(9)
+  await expect(strip).toHaveAttribute('data-idle','')
+  const width = await strip.evaluate(el=>el.getBoundingClientRect().width)
+  expect(width).toBeLessThan(90)
+  if (process.env.FARM_REVIEW) await page.screenshot({path:info.outputPath('idle.png')})
+  await page.mouse.wheel(0,100)
+  await expect(strip.locator('[aria-pressed=true]')).toContainText('Cà rốt')
+  await page.keyboard.press('2')
+  await expect(strip).toHaveCount(0)
+  expect(await locked(page)).toBe(true)
   expect(errors).toEqual([])
 })
 
@@ -663,18 +695,7 @@ for (const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     const btn = (name:string) => page.getByRole('button',{name,exact:true})
     // As in the V3.3 journeys, hit the exposed centre with real input.
     // This avoids waiting for several identical frames in the live 3D view.
-    const press = async (name:string) => {
-      const target = btn(name)
-      await expect(target).toBeEnabled()
-      const {x,y} = await target.evaluate(el => {
-        const r = el.getBoundingClientRect()
-        const x = r.left + r.width/2, y = r.top + r.height/2
-        if (!el.contains(document.elementFromPoint(x,y))) throw Error('Obstructed button')
-        return {x,y}
-      })
-      if (touch) await page.touchscreen.tap(x,y)
-      else await page.mouse.click(x,y)
-    }
+    const press = (name:string) => hitButton(page,name,touch)
     const shot = (name:string) => process.env.FARM_REVIEW && page.screenshot({path:info.outputPath(name+'.png')})
     await shot('home')
     await settingsGroup(page,'Chuyển động')

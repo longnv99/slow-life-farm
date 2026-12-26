@@ -18,6 +18,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
   const [choice, setChoice] = useState<Choice>()
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const running = useRef(false)
   const file = useRef<HTMLInputElement>(null)
   const cancel = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -31,7 +32,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
     }
   }, [choice])
   function dismiss() {
-    if (busy) return
+    if (running.current) return
     setChoice(undefined)
     setMessage('')
   }
@@ -48,7 +49,9 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
     )
   const failed = session.status === 'error'
   async function run(task: () => Promise<void>) {
-    if (busy) return
+    // File selection and clicks can arrive before React commits disabled.
+    if (running.current) return
+    running.current = true
     setBusy(true)
     setMessage('')
     try {
@@ -56,6 +59,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
     } catch {
       setMessage('Không đọc được bản lưu hợp lệ. Dữ liệu hiện tại vẫn giữ nguyên.')
     } finally {
+      running.current = false
       setBusy(false)
     }
   }
@@ -72,7 +76,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
         if (!choice && event.target instanceof HTMLButtonElement) previous.current = event.target.dataset.source ?? ''
       }}
       onKeyDown={event => {
-        if (choice && event.key === 'Escape') {
+        if ((choice || running.current) && event.key === 'Escape') {
           event.preventDefault()
           event.stopPropagation()
           dismiss()
@@ -110,7 +114,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
         </>
       ) : (
         <>
-          <PanelTitle name="chest" title="Lưu & khôi phục" back={()=>{ if(!busy) back() }}/>
+          <PanelTitle name="chest" title="Lưu & khôi phục" back={()=>{ if(!running.current) back() }}/>
           <div className="pages"><div className="now"><div><strong>Tiến trình</strong><p>
             {failed
               ? 'Đã dừng ghi. Hãy xuất dữ liệu trước khi khôi phục hoặc tải lại.'
@@ -184,6 +188,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                 disabled={busy}
                 className="quiet"
                 onClick={() => {
+                  if (running.current) return
                   setMessage('')
                   setChoice({ title: 'Tạo nông trại mới?', data: createFarm() })
                 }}

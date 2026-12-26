@@ -2,6 +2,8 @@
 
 [So trước và sau](review.html) · [Phạm vi UI-02](../../../phases/10.2-shell.md) · [Ma trận](../../INTERACTION_MATRIX.md) · [Quyết định](../../DECISIONS.md#d139) · [Kết quả kiểm](qa.md)
 
+**Cập nhật PR #27 · D140** · [QA và giới hạn](final/qa.md) · [Ma trận](final/matrix.md) · [Ảnh và video](final/review.html). Phần D139 bên dưới giữ nguyên.
+
 ## Từ menu tới nông trại
 
 | ID | Các bước trên bản này | Điều kiện kiểm |

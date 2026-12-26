@@ -48,13 +48,18 @@
 | [10.1 · Cozy Design System](../phases/10.1-design.md) | PARTIAL | 21/12/2026 · [D131](DECISIONS.md#d131) · [Cozy Soft Glass](evidence/10.1/soft-glass/README.md) từ 3b1f197 trên #22. [Review](evidence/10.1/soft-glass/review.html) · [Đo và lệnh](evidence/10.1/soft-glass/verification.md). [D132](DECISIONS.md#d132) đổi góc Menu và mẫu Tạm dừng từ ngoài hồ vào cầu và cabin sau 2922e83. Đã duyệt vòng 2 ở 1ac21a6. [D133](DECISIONS.md#d133) · [Kết quả trong game](evidence/10.1/implementation/README.md) · [Trước và sau](evidence/10.1/implementation/review.html) · [Lịch sử vòng 1](evidence/10.1/concepts/README.md). #23 đã merge. [D134](DECISIONS.md#d134) · [63 cặp](evidence/10.1/refinement/review.html) · [Mốc c5f754e](evidence/10.1/refinement/README.md). #24 sau sửa lỗi · [Sửa lỗi và đối chiếu](evidence/10.1/refinement/stabilization.md) · [28 ca Cloud](evidence/10.1/refinement/browser.md) · [63 cặp](evidence/10.1/refinement/review.html). UI-01, UI-02 và lint PASS. Mốc 96010ac có 6 FAIL thăm dò. [Final QA](evidence/10.1/refinement/final-qa.md) · 25/28 PASS Cloud, 3 FAIL đi bộ và 2 FAIL P10 riêng ở C. [91 ID và P1](evidence/10.1/refinement/hardware-final24.json) chờ máy thật. Thiết kế đã duyệt. Development và Release PARTIAL. #24 đã merge tại `a4fa9a3`. |
 | 10.1 · Mobile V3.3 A | PARTIAL | [QA cuối PR #25](evidence/10.1/mobile-v33/final/README.md) · UI-04 đạt, PB-02 và P08 FAIL trên cả PR và main. 22/12/2026 · [D135](DECISIONS.md#d135) · [Căn góc và chữ](evidence/10.1/mobile-v33/plot/review.html) · [Nút trên thẻ cây và câu cá](evidence/10.1/mobile-v33/actions/review.html) · [13 cặp và trước/sau](evidence/10.1/mobile-v33/review.html) · [Kiểm tra, phần còn thiếu](evidence/10.1/mobile-v33/README.md). Đã duyệt và merge #25 tại `07e4f9b`. |
 | [10.1A · Mouse Look](../phases/10.1A-mouse-look.md) | PARTIAL | UI-01A · [D136](DECISIONS.md#d136) · [D137](DECISIONS.md#d137) · [QA sau review](evidence/10.1A/final/README.md) · [D138 và kiểm lỗi chuyển cảnh](evidence/10.1A/hotfix/README.md). 92/92 mô phỏng P13 đạt. Chromium 10 PASS, 24 FAIL, 87 DEFERRED_HARDWARE. P1 porch còn mở. Dừng tại #26, chưa mở 10.2. |
-| [10.2 · Main Menu, HUD & Settings](../phases/10.2-shell.md) | PARTIAL | UI-02 theo [D139](DECISIONS.md#d139) · [Review](evidence/10.2/review.html) · [QA và hàng đợi](evidence/10.2/qa.md) · Giữ D137–138, kiểm thiết bị thật ở 11. |
+| [10.2 · Main Menu, HUD & Settings](../phases/10.2-shell.md) | PARTIAL | [D140 · QA PR #27](evidence/10.2/final/qa.md) · UI-02 theo [D139](DECISIONS.md#d139) · [Review](evidence/10.2/review.html) · [QA và hàng đợi](evidence/10.2/qa.md) · Giữ D137–138, kiểm thiết bị thật ở 11. |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
 <a id="d139"></a>
+
+## D140 · 26/12/2026 · 10.2 tinh chỉnh PR #27
+
+- **Development Acceptance · PARTIAL.** [Đối chiếu 11 ca](evidence/10.2/final/qa.md) từ f65cb83. 647 unit, 86 selector. Chromium 24 → 32 đạt (17 PASS và 15 CACHED_PASS), 11 → 4 FAIL, 90 hoãn. Bảy ca cũ đạt và thêm một ca desktop nhỏ. Integrity 13/13, P13 quyền và focus, Pause 1366 và UI-04 luống đạt. UI-04 HUD qua hai lượt rộng, FAIL khi đo nút Hiện giao diện trong delta cuối. [Ảnh và clip](evidence/10.2/final/review.html).
+- **Release Acceptance · PARTIAL.** PB-02, P08, PA-01 FAIL tại walk 12 s. Đối chứng chưa kết luận. Giữ FAIL/PARTIAL cũ. Phase 11 dùng [queue D140](evidence/10.2/final/hardware-shell102.json), 97 ca gồm 10 ưu tiên, P1 inventory và kiểm tay máy thật. Không mở 10.3.
 
 ## D139 · 24/12/2026 · UI-02 PARTIAL
 

@@ -98,6 +98,10 @@ Theo [D108](TEST_STRATEGY.md#cabin), P1 một lượt 30 s, P2 ba lượt 60 s m
 5. Kiểm bộ nhớ 60 phút, ít nhất 10 vòng vào/ra nhà, đổi preset, mở túi, mất và khôi phục cảnh theo đường hỗ trợ. Sau warm-up so retained heap và số tài nguyên ở cùng điểm nghỉ, cùng cách GC. Không tăng theo số vòng, không có listener, buffer hay target mồ côi. Phân biệt cache đạt trần với tăng không giới hạn. Nếu chưa đo được, ghi thiếu và giữ gate mở.
 6. Auto đề xuất dùng tín hiệu khả năng thực và chi phí frame. Sau 5 s liên tiếp dưới đích hạ một nấc, cooldown 15 s, chỉ tăng sau 30 s ổn định. Giảm resolution có giới hạn, phản chiếu, bóng, cỏ, particles và hoạt ảnh xa. Manual luôn ưu tiên. Không đổi simulation, số con, LOS, hitbox, đồng hồ hoặc thưởng. Kiểm Low vẫn đọc phao, đường, loại cây và cue.
 
+### UI-02 · D140 · 10.2
+
+[Chi phí PR #27](evidence/10.2/final/qa.md) từ f65cb83. Tổng JS/CSS 1806187 → 1806883 byte, gzip mức 6 tăng 242 byte. Không đổi shader, loop hay preset. P1 inventory 30 s điều kiện shell102 vẫn DEFERRED_HARDWARE. Khoảng khung SwiftShader nhiều giây, đối chứng W chưa kết luận. Kiểm lại GPU thật ở 11.
+
 ### UI-02 · D139 · 10.2
 
 [Chi phí](evidence/10.2/qa.md) từ main 975ae53. Tổng JS/CSS sau minify 1793983 → 1806187 byte, gzip mức 6 tăng 4363 byte. P1 inventory 30 giây điều kiện shell102 DEFERRED_HARDWARE. Không có đối chứng GPU hoặc kết luận đạt ngân sách từ SwiftShader. Kiểm lại thời gian khung đầu, độ trễ phản hồi, H17 và chuyển panel trên máy đích ở 11.

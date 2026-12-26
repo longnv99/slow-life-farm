@@ -1,6 +1,6 @@
 import { ContextActions } from './ContextActions'
 import { Tutorial } from './Tutorial'
-import { useViewport } from './viewport'
+import { useTouchInput, useViewport } from './viewport'
 import { names as ornaments } from '../world/decor'
 import { lazy, Suspense, useMemo, useCallback, useSyncExternalStore, useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
@@ -68,6 +68,7 @@ function useReducedMotion(follow: boolean) {
 
 export function App({ supported, play }: { supported: boolean; play: PlayRequest }) {
   const compact = useViewport()
+  const touch = useTouchInput()
   const [input] = useState(() => new Input())
   const [settings, setSettings] = useState(loadSettings)
   const [running, setRunning] = useState(false)
@@ -644,7 +645,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {playing && !stopped && !hidden && tour !== -1 && (!locked || tour >= 0) &&
         !line && !plot && !animal && hud.slot !== 2 && !hud.placing && !hud.decorating &&
         !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
-        <Tutorial controls={controls} step={tour} change={setTour} locked={locked}/>}
+        <Tutorial touch={touch && !locked} controls={controls} step={tour} change={setTour} locked={locked}/>}
       {playing && <>
       <nav data-more={more && !hidden}>
         <button className="utilities" aria-expanded={more} aria-label="Tiện ích" onClick={()=>setMore(!more)}><Picture name="moreGold"/></button>
@@ -695,7 +696,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           </button>
         )}
       </nav>
-      {hud.slot === 2 && <Supplies input={input} supply={hud.supply} farm={session.inspection} />}
+      {hud.slot === 2 && <Supplies touch={touch && !locked} input={input} supply={hud.supply} farm={session.inspection} />}
       {screenError && <p role="status">Trình duyệt chặn toàn màn hình.</p>}
       <footer aria-label="Dụng cụ">
         {tools.map((name, index) => (

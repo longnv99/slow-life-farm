@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 24/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 26/12/2026
+
+### D140 · 10.2 · Tinh chỉnh PR #27
+
+[Quyết định](docs/DECISIONS.md#d140) · [QA, 11 ca cũ và lệnh máy thật](docs/evidence/10.2/final/qa.md) · [Ảnh và clip](docs/evidence/10.2/final/review.html). Development và Release PARTIAL. 647 unit, 86 selector, 32 Chromium đạt (17 PASS, 15 CACHED_PASS), 3 FAIL walk và 1 FAIL khi đo nút Hiện giao diện, 90 hoãn. Giữ cổng cũ, không gộp queue khác nguồn. Phase 11 kiểm lại hành trình PB-02, P08, PA-01, P1 inventory, quyền chuột, thời lượng H17, lưu và cảm ứng trên thiết bị thật. Chưa mở 10.3.
 
 ### D139 · 10.2 · UI-02
 

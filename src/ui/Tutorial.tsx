@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { keyName, type Controls } from '../input/controls'
 import { Picture, type Icon } from './cozy/Cozy'
-import { useCompact } from './viewport'
 
 type Topic = [Icon, string, string]
 function topics({bindings:k, mouseLook}: Controls, touch: boolean): Topic[] {
@@ -22,10 +21,10 @@ function topics({bindings:k, mouseLook}: Controls, touch: boolean): Topic[] {
 
 // Six optional reading/practice windows. A panel, fishing or a contextual
 // prompt suspends the tour without touching the simulation or focus.
-export function Tutorial({controls,step,change,locked}: {
-  controls: Controls; step: number; change: (step: number) => void; locked: boolean
+export function Tutorial({controls,step,change,locked,touch}: {
+  controls: Controls; step: number; change: (step: number) => void; locked: boolean; touch: boolean
 }) {
-  const pages = topics(controls,useCompact())
+  const pages = topics(controls,touch)
   const topic = pages[step]
   const next = step === pages.length-1 ? -1 : step+1
   useEffect(() => {

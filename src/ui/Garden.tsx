@@ -159,7 +159,7 @@ export function Produce({ id }: { id: CropId }) {
   )
 }
 
-export function Supplies({ input, supply, farm }: { input: Input; supply: Supply; farm: Farm }) {
+export function Supplies({ input, supply, farm, touch }: { touch: boolean; input: Input; supply: Supply; farm: Farm }) {
   const compact = useCompact()
   // A horizontal pan cancels the touch pointer. Commit on release so dragging
   // the strip leaves the selection alone, even while another finger moves.
@@ -168,7 +168,7 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
   // reveal the whole strip without stealing the mouse from the scene.
   useLayoutEffect(() => {
     const row = strip.current
-    if (compact || !row) return
+    if (touch || !row) return
     let timer: number
     const reveal = () => {
       clearTimeout(timer)
@@ -180,10 +180,11 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
     row.addEventListener('focusin', reveal)
     return () => {
       clearTimeout(timer)
+      row.removeAttribute('data-idle')
       row.removeEventListener('pointerenter', reveal)
       row.removeEventListener('focusin', reveal)
     }
-  }, [compact, supply])
+  }, [touch, supply])
   useLayoutEffect(() => {
     const row = strip.current
     if (!compact || !row) return
@@ -200,15 +201,14 @@ export function Supplies({ input, supply, farm }: { input: Input; supply: Supply
     return (id === 'fertilizer' ? 'Phân' : crops[id].name) + ' · ' + count(id)
   }
   return <>
-    <div className="supplies" ref={strip} aria-label="Hạt giống và phân bón">
+    <div className="supplies" data-input={touch ? 'touch' : 'mouse'} ref={strip} aria-label="Hạt giống và phân bón">
       {supplies.map(id => {
         const select = () => input.send({ supply: id })
         return <button key={id} data-empty={!count(id)} aria-pressed={supply === id}
           title={id === 'fertilizer' ? 'Phân bón' : crops[id].name + ' · ' + crops[id].minutes + ' phút'}
-          {...(compact ? {
-            onPointerUp: e => { if (e.button === 0) select() },
-            onClick: e => { if (!e.detail) select() },
-          } : activate(select))}>
+          onPointerDown={e => { if (e.pointerType === 'mouse' && e.button === 0) select() }}
+          onPointerUp={e => { if (e.pointerType !== 'mouse' && e.button === 0) select() }}
+          onClick={e => { if (!e.detail) select() }}>
           <Picture name={id}/>
           <span className="supply-name">{label(id)}</span>
           <b aria-hidden="true">{count(id)}</b>

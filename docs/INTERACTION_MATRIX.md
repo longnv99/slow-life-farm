@@ -1,5 +1,17 @@
 # Ma trận tương tác · Development Kit 1.1
 
+## Kiểm lại 10.2 · [D140](DECISIONS.md#d140)
+
+[Ca và kết quả](evidence/10.2/final/qa.md) · [Duyệt tương tác](evidence/10.2/final/review.html)
+
+| ID | Tình huống | Kết quả cần giữ |
+|---|---|---|
+| U08, P13 | Desktop 740 × 416, F1 và phím 3 | Hướng dẫn theo phím đã gán. Thu sau 3,2 s ngoài hover/focus. Lăn mở lại, đổi công cụ đóng, giữ khóa. Chạm chọn lúc nhả, không thu theo hẹn giờ. |
+| P10, P13 | Cây chín, hết điều kiện bón, tưới lại được | Cùng ô giữ mã thao tác hợp lệ, mất lệnh thì chọn dòng đầu. Đổi ô hoặc lệnh giữa nhấn và nhả không thực hiện nhầm. |
+| P13 | Từ chối → Kéo → Thử lại, mở panel, blur/focus | Không nhận khóa muộn khi đã hủy. Không tự xin lại. Cú nhấn trùng lúc vừa mất quyền không thực hiện hành động. |
+| U04, UI-04 | Pause → Enter hai lần, chạm từng ô | Trả focus ngay về Tạm dừng, Enter mở lại. Sáu nút không tràn ở 1366. Chín ô chạm không dịch khi chọn. |
+| S02–06 | Đang đọc tệp, hủy, nhập lại và xem bản sao | Chặn thao tác trùng khi bận. Hủy không ghi, thay thế giữ bản trước đó, cài đặt trên máy không đổi. |
+
 ## Bổ sung 10.2 · [D139](DECISIONS.md#d139)
 
 [Thao tác và giá trị hiệu lực](evidence/10.2/README.md) · [Bằng chứng và ngoại lệ](evidence/10.2/qa.md). Giữ phân loại gốc các ID bên dưới.
