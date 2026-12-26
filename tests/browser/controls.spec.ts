@@ -1,6 +1,9 @@
+import { writeFileSync } from 'node:fs'
+import { defaultControls } from '../../src/input/controls'
+import { yard } from '../../src/animals/config'
 import { storage } from '../../src/config'
 import { boot, hitButton, traceOpening, enterFarm, utilities, settingsGroup } from './support'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type TestInfo } from '@playwright/test'
 import { openAtPorch, open, porch, controls, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
 
@@ -1051,4 +1054,172 @@ test('UI-04 desktop settings keep Mouse Look and keyboard focus across sizes', {
     await expect(keys).toBeFocused()
   }
   expect(errors).toEqual([])
+})
+
+test.describe('UI-04 landscape cards', () => {
+  test.use({viewport:{width:667,height:375}, isMobile:true, hasTouch:true})
+
+  async function start(page:Page, coop=false) {
+    const farm=createFarm()
+    // Rain keeps the hens in their own beds throughout the geometry checks.
+    if (coop) farm.herd.animals.forEach((a,i)=>Object.assign(a,yard.beds[i]))
+    // Identical crops across the row keep this about layout when braking
+    // places the camera over the neighbouring bed.
+    for (const id of ['plot-1','plot-2','plot-3'])
+      Object.assign(farm.plots[id]!,{tilled:true,cropId:'strawberry',moisture:60,growthMinutes:5})
+    await page.addInitScript(({key,controls})=>localStorage.setItem(key,JSON.stringify({
+      schemaVersion:1,savedAt:1,revision:1,data:{sensitivity:1,wake:false,cameraStill:true,controls}
+    })),{key:storage.settings,controls:{...defaultControls,leftHanded:true,
+      layout:{...defaultControls.layout,actionSize:1,actionPosition:'high'}}})
+    await trackScene(page)
+    const errors=await boot(page,farm,coop?'V5':'V2',true)
+    await enterFarm(page)
+    await porch(page)
+    await expect(page.locator('main.swapped[data-action-size="1"][data-action-position=high]')).toBeVisible()
+    return errors
+  }
+
+  // Navigate normally. These tests need a stable target, not a timed walk.
+  // Use a small drawing buffer in transit, then restore the requested viewport.
+  async function travel(page:Page, route:[string,number][]) {
+    await page.setViewportSize({width:320,height:180})
+    await page.evaluate(async steps=>{
+      const frame=()=>new Promise(requestAnimationFrame)
+      const eye=()=>new DOMMatrix((window as Window & {view?:number[]}).view).inverse()
+      const key=(code:string,down:boolean)=>window.dispatchEvent(
+        new KeyboardEvent(down?'keydown':'keyup',{code,bubbles:true}))
+      await frame()
+      key('ShiftLeft',true)
+      for (const [code,goal] of steps) {
+        const arrived=()=>code==='KeyW'?eye().m43<=goal:code==='KeyS'?eye().m43>=goal:eye().m41>=goal
+        key(code,true)
+        for(let i=0;i<1000 && !arrived();i++) await frame()
+        key(code,false)
+        if (!arrived()) throw Error('Could not reach '+code+' '+goal)
+        for(let i=0;i<45;i++) {
+          const last=eye()
+          await frame()
+          if (Math.hypot(eye().m41-last.m41,eye().m43-last.m43)<1e-5) break
+        }
+      }
+      key('ShiftLeft',false)
+    },route)
+    await page.setViewportSize({width:926,height:345})
+  }
+
+  async function checkCard(page:Page,info:TestInfo,state:string,selector:string) {
+    await expect(page.locator(selector)).toBeVisible()
+    const samples=[]
+    for (const [width,height] of [[926,345],[844,390],[667,375]] as const) {
+      await page.setViewportSize({width,height})
+      await expect(page.locator('main')).toHaveCSS('height',height+'px')
+      const rows=await page.evaluate(selector=>{
+        const root=document.documentElement.style
+        const main=document.querySelector('main')!
+        const panel=main.querySelector(selector)!
+        const result=[]
+        const name=(el:Element)=>el.getAttribute('aria-label')||el.textContent?.trim()||el.className
+        const rect=(el:Element)=>{
+          const {x,y,width,height}=el.getBoundingClientRect()
+          return [x,y,width,height]
+        }
+        // Sweep the same CSS inputs as the settings editor without losing the target.
+        const original={...main.dataset}
+        for(const [left,right,top,bottom] of [[0,0,0,0],[54,0,8,34],[0,54,8,34],[54,54,8,34]] as const) {
+          for(const [key,value] of Object.entries({sl:left,sr:right,st:top,sb:bottom}))
+            root.setProperty('--'+key,value+'px')
+          for(const [swapped,size,position] of [
+            [true,1,'high'],[true,1,'inset'],[true,0,'high'],[true,-1,'corner'],[false,1,'high'],[false,1,'inset']
+          ] as const) {
+            main.classList.toggle('swapped',swapped)
+            Object.assign(main.dataset,{stickSize:size,actionSize:size,stickPosition:position,actionPosition:position})
+            const card=panel.getBoundingClientRect()
+            const issues:string[]=[]
+            const hit=(el:Element,x:number,y:number)=>el.contains(document.elementFromPoint(x,y))
+            if (!card.height || card.left<left || card.top<top || card.right>innerWidth-right || card.bottom>innerHeight-bottom)
+              issues.push('card bounds')
+            if (panel.scrollWidth>panel.clientWidth+1) issues.push('horizontal scroll')
+            for(const other of main.querySelectorAll('header,nav,footer,.aim')) {
+              const b=other.getBoundingClientRect()
+              if (b.width && b.left<card.right && b.right>card.left && b.bottom>card.top && b.top<card.bottom)
+                issues.push('card over '+(other.className || other.tagName))
+            }
+            const buttons=[]
+            for (const el of [...panel.querySelectorAll('button'),...main.querySelectorAll('.actions button,.stick')]) {
+              const r=el.getBoundingClientRect()
+              if (!panel.contains(el) && !el.checkVisibility({visibilityProperty:true})) continue
+              const label=name(el)
+              const inside=panel.contains(el)
+              const bounds=inside?card:{left,right:innerWidth-right,top,bottom:innerHeight-bottom}
+              if (r.width<44 || r.height<44 || r.left<bounds.left || r.top<bounds.top ||
+                  r.bottom>bounds.bottom || r.right>bounds.right) issues.push(label+' bounds')
+              const cx=r.left+r.width/2,cy=r.top+r.height/2
+              const hits=[[0,0],[0,18],[0,-18],[18,0],[-18,0]].map(([x,y])=>hit(el,cx+x!,cy+y!))
+              if (hits.includes(false)) issues.push(label+' hit')
+              const x=Math.max(r.left,card.left),y=Math.max(r.top,card.top)
+              const dx=Math.min(r.right,card.right)-x,dy=Math.min(r.bottom,card.bottom)-y
+              const overlap=!inside && dx>0 && dy>0
+              if (overlap) issues.push(label+' over card')
+              buttons.push({label,box:rect(el),hits,...(overlap?{overlap:[dx,dy],
+                receiver:name(document.elementFromPoint(x+dx/2,y+dy/2)!)}:{})})
+            }
+            const count=buttons.length-panel.querySelectorAll('button').length
+            if (count!==(selector.includes('Waiting')?1:5)) issues.push('missing controls')
+            result.push({left,right,top,bottom,swapped,size,position,card:rect(panel),buttons,issues})
+          }
+        }
+        main.classList.add('swapped')
+        Object.assign(main.dataset,original)
+        for (const key of ['sl','sr','st','sb']) root.removeProperty('--'+key)
+        return result
+      },selector)
+      samples.push({width,height,rows})
+      if (width===667 || width===926) await page.screenshot({path:info.outputPath(state+'-'+width+'.png')})
+      const failed=rows.filter(r=>r.issues.length)
+      expect.soft(failed.length,state+' '+width+' '+JSON.stringify(failed[0]??'')).toBe(0)
+    }
+    writeFileSync(info.outputPath(state+'.json'),JSON.stringify(samples))
+  }
+
+  test('animal care stays clear of the raised run button', {tag:'@cloud'}, async ({page},info)=>{
+    test.setTimeout(420_000)
+    const errors=await start(page,true)
+    await travel(page,[['KeyW',-4.35],['KeyD',24.25],['KeyS',10.42]])
+    await controls(page,false)(yard.beds[0]!.x,yard.beds[0]!.z,.3)
+    await expect(page.locator('.animal-info button')).toContainText('Vuốt ve')
+    await checkCard(page,info,'care','.animal-info')
+    await hitButton(page,'Vuốt ve · Bơ',true)
+    await expect(page.locator('.animal-info')).toContainText('Gắn bó 5')
+    await expect(page.locator('.run')).toHaveAttribute('aria-pressed','false')
+    expect(errors).toEqual([])
+  })
+
+  test('field checks plot actions and details leave the thumb controls free', {tag:'@cloud'}, async ({page},info)=>{
+    test.setTimeout(360_000)
+    const errors=await start(page)
+    await travel(page,[['KeyW',-4.35],['KeyD',10.45],['KeyS',-4]])
+    await controls(page,false)(11.09,-2,.13)
+    await expect(page.getByRole('button',{name:'Xem cây'})).toBeVisible()
+    await checkCard(page,info,'plot','.plot-actions[data-view=actions]')
+    await hitButton(page,'Xem cây',true)
+    await checkCard(page,info,'details','.plot-actions[data-view=inspect]')
+    await hitButton(page,'Quay lại thao tác',true)
+    await expect(page.locator('.plot-actions')).toHaveAttribute('data-view','actions')
+    expect(errors).toEqual([])
+  })
+
+  test('field checks rod and cancel stay reachable with raised actions', {tag:'@cloud'}, async ({page},info)=>{
+    test.setTimeout(360_000)
+    const errors=await start(page)
+    await travel(page,[['KeyW',-17.6]])
+    await hitButton(page,'Cần câu',true)
+    await checkCard(page,info,'rod','.line-hud[data-phase=Idle]')
+    await hitButton(page,'Quăng cần',true)
+    const cancel=page.locator('.line-hud[data-phase=Waiting] button')
+    await expect(cancel).toHaveAccessibleName('Hủy câu',{timeout:60_000})
+    await checkCard(page,info,'waiting','.line-hud[data-phase=Waiting]')
+    await cancel.tap()
+    await expect(page.locator('.line-hud')).toHaveAttribute('data-phase','Idle')
+    expect(errors).toEqual([])
+  })
 })

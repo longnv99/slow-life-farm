@@ -1,5 +1,10 @@
 # Known issues
 
+## 10.4 · UI-04 · D144 · PARTIAL
+
+- **UI04-02 · Chờ kiểm máy thật.** Chạy, Bỏ dụng cụ hoặc cần di chuyển lấn bảng chăm sóc trên màn ngang thấp. [Trước/sau](evidence/10.4/cards/review.html) tại 667×375, 844×390, 926×345. Sau sửa còn 0/72 cấu hình chăm sóc lỗi trên Chromium giả lập. [QA](evidence/10.4/cards/qa.md) giữ kiểm notch, cỡ chữ, tầm với và các loài khác tại [11](../phases/11-qa.md#mobile104).
+- Giữ PB-02, P08, PA-01 FAIL tại walk 12 s. Không gộp hai hàng đợi [D144](evidence/10.4/cards/hardware-mobile104.json) và [D143](evidence/10.4/hardware-mobile104.json).
+
 ## 10.4 · UI-04 · D143 · PARTIAL
 
 - **UI04-01 · OPEN.** [Đã kiểm giả lập](evidence/10.4/qa.md) trên nhánh từ `565c463`. Chrome Android, Safari iOS, notch/toolbar, bàn phím thật, capture đa chạm, độ mỏi, màn lai và playtest còn UNVERIFIED. Cỡ/vị trí có thể bị giới hạn khi thiếu diện tích. Cần xác nhận không che phao suốt quỹ đạo, kể cả khi thu dây.

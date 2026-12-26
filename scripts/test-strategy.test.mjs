@@ -747,4 +747,6 @@ test('UI-04 keeps touch, hybrid, settings and inventory coverage on the shared H
   const filter = new RegExp(browserFilter(result)[1])
   assert.match('chromium controls.spec.ts UI-04 mobile U06 portrait layout', filter)
   assert.match('chromium controls.spec.ts UI-04 mobile P03 three finger', filter)
+  for (const name of ['animal care','field checks plot actions','field checks rod and cancel'])
+    assert.match('chromium controls.spec.ts UI-04 landscape cards '+name,filter)
 })

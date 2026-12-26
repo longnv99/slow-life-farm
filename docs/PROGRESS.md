@@ -50,11 +50,18 @@
 | [10.1A · Mouse Look](../phases/10.1A-mouse-look.md) | PARTIAL | UI-01A · [D136](DECISIONS.md#d136) · [D137](DECISIONS.md#d137) · [QA sau review](evidence/10.1A/final/README.md) · [D138 và kiểm lỗi chuyển cảnh](evidence/10.1A/hotfix/README.md). 92/92 mô phỏng P13 đạt. Chromium 10 PASS, 24 FAIL, 87 DEFERRED_HARDWARE. P1 porch còn mở. Dừng tại #26, chưa mở 10.2. |
 | [10.2 · Main Menu, HUD & Settings](../phases/10.2-shell.md) | PARTIAL | [D140 · QA PR #27](evidence/10.2/final/qa.md) · UI-02 theo [D139](DECISIONS.md#d139) · [Review](evidence/10.2/review.html) · [QA và hàng đợi](evidence/10.2/qa.md) · Giữ D137–138, kiểm thiết bị thật ở 11. |
 | [10.3 · Gameplay UI](../phases/10.3-gameplay.md) | PARTIAL | [D142 · PR #28](evidence/10.3/final/README.md) · [QA cuối](evidence/10.3/final/qa.md) · [D141](DECISIONS.md#d141) · [UI-03](evidence/10.3/README.md) · [Ảnh và clip trước/sau](evidence/10.3/review.html) · [D108](evidence/10.3/qa.md) · #28 đã merge tại `565c463`, giữ UI-03 PARTIAL. |
-| [10.4 · Mobile Controls & Responsive Design](../phases/10.4-mobile.md) | PARTIAL | [D143](#d143) · [UI-04](evidence/10.4/README.md) · [Ảnh và clip](evidence/10.4/review.html) · [QA và queue](evidence/10.4/qa.md). Dừng tại PR review. |
+| [10.4 · Mobile Controls & Responsive Design](../phases/10.4-mobile.md) | PARTIAL | [D144 · PR #29](#d144) · [Ảnh và đo vùng chạm](evidence/10.4/cards/review.html) · [QA mới](evidence/10.4/cards/qa.md) · [D143](#d143) · [UI-04](evidence/10.4/README.md) · [Ảnh và clip](evidence/10.4/review.html) · [QA và queue](evidence/10.4/qa.md). Dừng tại PR review. |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d144"></a>
+
+## D144 · 26/12/2026 · PR #29 · Khoảng chạm khi đảo tay
+
+- **Development Acceptance · PARTIAL.** [Sửa thẻ chăm sóc từ dc05363](DECISIONS.md#d144), [ảnh](evidence/10.4/cards/review.html), [QA và lệnh](evidence/10.4/cards/qa.md). 597/597 unit, [47 PASS Chromium, 3 FAIL walk, 91 hoãn](evidence/10.4/cards/matrix.md). 360 tổ hợp, 10.800 điểm hit-test qua trên trình duyệt giả lập.
+- **Release Acceptance · PARTIAL.** [97 ca, 9 ưu tiên](evidence/10.4/cards/hardware-mobile104.json) riêng với D143. Giữ [Phase 11](../phases/11-qa.md#mobile104), P2 porch, PA02-01 và UI04-01/02. Chờ duyệt, không mở 10.5.
 
 <a id="d143"></a>
 

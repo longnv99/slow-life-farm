@@ -1,6 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 26/12/2026
 
+### D144 · Khoảng chạm trên PR #29
+
+Sau `dc05363`, sửa bảng chăm sóc chồng điều khiển khi đảo tay. [Ảnh và sơ đồ](docs/evidence/10.4/cards/review.html) · [Đo DOMRect, hit-test và QA](docs/evidence/10.4/cards/qa.md). 360 cấu hình qua trên Chromium cảm ứng giả lập. 597 unit, 47 PASS Chromium, 3 FAIL walk, 91 hoãn.
+
+Development và Release PARTIAL. [11](phases/11-qa.md#mobile104) giữ riêng [queue D144](docs/evidence/10.4/cards/hardware-mobile104.json), D143 và các nghĩa vụ trước đó. Chờ duyệt PR #29, chưa mở 10.5.
+
 ### D143 · 10.4 · Điều khiển cảm ứng
 
 Chủ dự án mở phần độc lập theo D85 sau merge #28 tại `565c463`. [Cách thử và phạm vi](docs/evidence/10.4/README.md) · [Ảnh và video](docs/evidence/10.4/review.html) · [QA, giới hạn và queue](docs/evidence/10.4/qa.md). Dùng Cài đặt → Điều khiển → Bố cục cảm ứng để thay cỡ và vị trí từng cụm, đảo tay và đặt lại. Giữ Mouse Look, Mobile V3.3 A, world v6 và đường lệnh chung.

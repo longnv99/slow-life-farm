@@ -738,3 +738,11 @@ Theo yêu cầu của chủ dự án, [Self Review & Final Refinement](../AGENTS
 **Development Acceptance · PARTIAL.** [UI-04](evidence/10.4/README.md) giữ Mobile V3.3 A và Soft Glass. Hai cụm có cỡ và vị trí riêng theo góc an toàn. Lưu tùy chọn vào settings v1 theo revision, không ghi vào world v6. Vẫn một Input, một đường lệnh và guard sau ghi. Dừng ở PR review 10.4, không mở 10.5.
 
 **Release Acceptance · PARTIAL.** [QA và điểm dừng](evidence/10.4/qa.md). Chưa nghiệm thu máy lai, Android, iOS, GPU thật, độ trễ 06A hay playtest. Không cấp lại PASS hoặc đóng gate.
+
+<a id="d144"></a>
+
+## D144 · 26/12/2026 · PR #29, khoảng chạm khi đảo tay
+
+Tiếp tục 10.4 theo yêu cầu chủ dự án trên `dc05363`. [Số đo](evidence/10.4/cards/qa.md) xác nhận khoảng trống dọc cố định khiến nút Chạy lấn thẻ chăm sóc và nút Vuốt ve bị cắt. Ở màn ngang thấp, đặt thẻ sau khoảng dành cho cả hai cụm và trước tâm ngắm. Giữ vị trí nút khi thay mục tiêu, vùng bấm ≥44 CSS px, đường đa chạm và gameplay.
+
+**Development và Release Acceptance · PARTIAL.** [Ma trận D144](evidence/10.4/cards/matrix.md), [ảnh và sơ đồ](evidence/10.4/cards/review.html). Đối chứng máy thật và ba lỗi walk ở [11](../phases/11-qa.md#mobile104). Tách nguồn với D143. Dừng tại PR #29, không mở 10.5.
