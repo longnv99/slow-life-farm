@@ -10,7 +10,7 @@ import { needsSeeds, relief, trade, type Order } from '../inventory/trade'
 import type { Supply } from '../input/input'
 import { Choice, Picture, Toast } from './cozy/Cozy'
 import type { Farm } from '../farm/farm'
-import { makeRoom, transferable } from './stock'
+import { canKeepCatch, makeRoom, transferable } from './stock'
 import { Bag } from './Garden'
 import { FishArt } from './Fishing'
 import { Dish } from './Kitchen'
@@ -99,11 +99,12 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   const [second, setSecond] = useState(!!ingredient)
   const [selected, select] = useState(initial?.id)
   const [number, setNumber] = useState(String(initial?.quantity ?? 1))
-  const [message, setMessage] = useState('')
   const receipt = useRef<HTMLDivElement>(null)
-  const [last, setLast] = useState<{ order: Order; saved: Farm }>()
+  const [last, setLast] = useState<{ order: Order | undefined; saved: Farm; message: string }>()
   const lastClick = useRef({key:'', at:-Infinity})
-  const confirmed = last?.saved === farm ? last.order : undefined
+  const result = last?.saved === farm ? last : undefined
+  const confirmed = result?.order
+  const message = result?.message
   const previous = confirmed && catalog.find(i => i.id === confirmed.id)
   const grid = useRef<HTMLDivElement>(null)
   const kind = shop ? (second ? 'sell' : 'buy') : second ? 'withdraw' : 'deposit'
@@ -116,7 +117,10 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   const item = expanding ? undefined : selected === undefined ? list[0] : list.find((i) => i.id === selected)
   const quantity = /^\d+$/.test(number) ? Number(number) : 0
   const order = item && ({ kind, id: item.id, quantity } satisfies Order)
-  const preview = order && trade(farm, order)
+  const room = pending && canKeepCatch(farm)
+  const returnLabel = room ? 'Trở lại với cá' :
+    ingredient && confirmed?.kind === 'withdraw' ? 'Trở lại bếp' : undefined
+  const preview = order && !returnLabel ? trade(farm, order) : undefined
   const price = item && (kind === 'buy' ? item.buy : kind === 'sell' ? item.sell : null)
   const maximum = !item ? 0 : kind === 'buy' ? Math.floor(farm.money / item.buy!) : stock[item.id]!
   const limit = useMemo(() => item ? transferable(farm, {kind, id:item.id, quantity:1},
@@ -126,7 +130,6 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
     select(id)
     setNumber(String(amount))
     setLast(undefined)
-    setMessage('')
   }
   useLayoutEffect(() => {
     if (message && !busy) receipt.current?.focus({preventScroll:true})
@@ -146,29 +149,31 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
     const key = next === 'relief' ? next : next.kind + ':' + next.id
     if (detail && key === lastClick.current.key && now - lastClick.current.at < 400) return
     lastClick.current = {key, at:now}
+    setLast(undefined)
     setSending(farm)
-    const result = await session.exchange(farm, next)
+    const outcome = await session.exchange(farm, next)
+    let savedOrder: Order | undefined
     if (session.status === 'ready' && session.farm !== farm) {
       if (next === 'relief') showSupport(false)
       else if (next.kind === 'expand') choose('')
       else {
         choose(next.id)
-        setLast({order:next, saved:session.farm})
+        savedOrder = next
       }
     }
-    setMessage(result)
+    setLast({order:savedOrder, saved:session.farm, message:outcome})
     setSending(undefined)
   }
   const gift = needsSeeds(farm) && mode !== 'pending' && relief(farm)
   const bag = 'Túi · ' + slots(farm.inventory) + '/' + balance.slots + ' ô'
   const home = 'Kho · ' + slots(farm.storage) + '/' + balance.storageSlots + ' ô'
 
-  const room = pending && slots(farm.inventory) < balance.slots
-  const status = busy || session.inventoryPending ? 'Đang lưu…' : message ||
-    (session.status === 'error' ? 'Đã dừng ghi. Đóng bảng để kiểm tra bản lưu.' :
+  const denied = preview && !preview.ok ? preview.message : ''
+  const status = busy || session.inventoryPending ? 'Đang lưu…' :
+    session.status === 'error' ? 'Đã dừng ghi. Đóng bảng để kiểm tra bản lưu.' :
     session.status === 'locked' ? 'Chỉ xem · Thẻ khác đang quản lý nông trại.' :
-    session.fishing.locked && mode !== 'pending' ? 'Thu cần để chuyển đồ.' :
-    preview && !preview.ok ? preview.message : '')
+    session.fishing.locked && !pending ? 'Thu cần để chuyển đồ.' :
+    denied && message && !confirmed ? denied + ' · ' + message : denied || message
   if (inside) return <div className="inventory nested" aria-busy={busy} onKeyDown={event=>{
     if (event.key !== 'Escape') return
     event.stopPropagation()
@@ -286,13 +291,14 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
               <strong>{item.name}</strong>
               {!pending && !confirmed && item.category === 'meal' && kind === 'deposit' && <div>Thưởng thức ở bàn bếp hoặc bán tại quầy.</div>}
               {!pending && !confirmed && item.category === 'seed' && <div>{seedNotes(item.icon as CropId)}</div>}
+              {denied && confirmed && <div>{message}</div>}
               <div className="projection">
-                <span>Trong túi <b>{farm.inventory[item.id]}{!confirmed && preview?.ok && ' → ' + preview.farm.inventory[item.id]}</b></span>
-                <span>Trong kho <b>{farm.storage[item.id]}{!confirmed && preview?.ok && !shop && ' → ' + preview.farm.storage[item.id]}</b></span>
+                <span>Trong túi <b>{farm.inventory[item.id]}{preview?.ok && ' → ' + preview.farm.inventory[item.id]}</b></span>
+                <span>Trong kho <b>{farm.storage[item.id]}{preview?.ok && !shop && ' → ' + preview.farm.storage[item.id]}</b></span>
               </div>
-              {price ? <div>Đơn giá {price} xu{!confirmed && preview?.ok && ' · Còn ' + preview.farm.money + ' xu'}</div> :
-                pending ? <div>{room ? 'Đã có chỗ cho cá.' : preview?.ok && slots(preview.farm.inventory) < balance.slots
-                  ? 'Sau khi cất sẽ còn chỗ cho cá.' : 'Cất trọn một chồng để giữ cá.'}</div> :
+              {price ? <div>Đơn giá {price} xu{preview?.ok && ' · Còn ' + preview.farm.money + ' xu'}</div> :
+                pending ? <div>{room ? 'Đã có chỗ cho cá.' : preview?.ok && (canKeepCatch(preview.farm)
+                  ? 'Sau khi cất sẽ còn chỗ cho cá.' : 'Cần cất thêm đồ để giữ cá.')}</div> :
                 <div>{Math.ceil(stock[item.id]! / item.stackLimit)} chồng · {item.sell ? 'Bán ' + item.sell + ' xu/món' : 'Không bán'}</div>}
               {equip && kind === 'deposit' && (item.category === 'seed' || item.icon === 'fertilizer') && (
                 <button className="quiet" disabled={!ready} onClick={() => equip(item.icon as Supply)}>
@@ -329,14 +335,10 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
           {!status && !gift && (shop ? <><b>{expanding?'Mở rộng nông trại':second?'Bán từ túi':'Mua vật tư'}</b><br/>{bag}</> :
             <>{pending ? room ? 'Đã có chỗ cho cá' : 'Túi đầy · Cá đang chờ' : bag}<br/>{pending ? 'Chỉ cất vào kho' : home}</>)}
         </div>
-        {ingredient && confirmed?.kind === 'withdraw' ?
-          <button className="primary" onClick={close}>Trở lại bếp</button> :
-          room && confirmed ?
-          <button className="primary" onClick={close}>Trở lại với cá</button> :
-          null}
-        {item && order && !(ingredient && confirmed?.kind === 'withdraw') && !(room && confirmed) && <>
+        {returnLabel && <button className="primary" disabled={busy} onClick={close}>{returnLabel}</button>}
+        {item && order && !returnLabel && <>
           {compact && <b className="quantity-title">Số lượng</b>}
-          <Quantity number={number} busy={busy} change={value => { setNumber(value); setMessage(''); setLast(undefined) }}
+          <Quantity number={number} busy={busy} change={value => { setNumber(value); setLast(undefined) }}
             maximum={limit} />
           <button className="primary" disabled={!ready || !preview?.ok} onClick={event => void submit(order, event.detail)}>
             <Picture name={kind === 'deposit' ? 'chest' : kind === 'withdraw' ? 'bag' : 'coin'} />

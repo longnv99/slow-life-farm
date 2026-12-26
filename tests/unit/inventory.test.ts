@@ -1,4 +1,4 @@
-import { makeRoom, transferable } from '../../src/ui/stock'
+import { canKeepCatch, makeRoom, transferable } from '../../src/ui/stock'
 import { ProgressValue } from '../../src/ui/Progress'
 import { legacy } from '../legacy'
 import { expect, it, vi } from 'vitest'
@@ -250,4 +250,23 @@ it('UI-03 hold samples only notify subscribers of the changed bar', () => {
   stop()
   gather.update(.1)
   expect(updates).toEqual([.25,.75,0])
+})
+
+it('UI-03 C12 fits a matching catch without needing an empty slot in either stock', () => {
+  const farm = createFarm()
+  farm.pendingCatch = {id:198,species:'carp',kg:2,cm:40}
+  farm.journal.carp = {count:198,kept:197,consumed:0,cm:40,kg:2}
+  Object.assign(farm.inventory,{lettuce:19*99,carp:99})
+  Object.assign(farm.storage,{egg:47*99,carp:98})
+  expect(validFarm(farm)).toBe(true)
+  expect(canKeepCatch(farm)).toBe(false)
+  expect(makeRoom(farm)).toEqual({id:'carp',quantity:1})
+  const result = trade(farm,{kind:'deposit',id:'carp',quantity:1})
+  expect(result.ok).toBe(true)
+  if (!result.ok) throw Error(result.message)
+  expect(slots(result.farm.inventory)).toBe(balance.slots)
+  expect(slots(result.farm.storage)).toBe(balance.storageSlots)
+  expect(canKeepCatch(result.farm)).toBe(true)
+  expect(makeRoom(result.farm)).toBeUndefined()
+  expect(result.farm.journal).toEqual(farm.journal)
 })

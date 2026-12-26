@@ -717,3 +717,13 @@ Chủ dự án duyệt tích hợp 10.2 và mở riêng [10.3](../phases/10.3-ga
 **Development Acceptance · PARTIAL.** [UI-03](evidence/10.3/README.md) giữ Cozy Soft Glass, Mobile V3.3 A và Mouse Look. Dùng lại preview domain và lệnh của FarmSession. Gợi ý lượng đủ chỗ, quay về đúng lô hoặc món, không tự thực hiện giao dịch. Giữ hàng rào xác nhận khi nhổ, thay thế bản lưu và quyết định cá. Tách cập nhật thanh giữ theo nhịp HUD sẵn có. Không đổi giá, quy tắc, dữ liệu hay world v6.
 
 **Release Acceptance · PARTIAL.** [Kiểm thử và chi phí](evidence/10.3/qa.md) · [ma trận](evidence/10.3/matrix.md) · [ảnh và video](evidence/10.3/review.html). Giữ các gate cũ. Dùng queue đúng nguồn cho Chromium phần cứng, P1 inventory, đối chứng P13, chạm và save trên máy đích trước khi xét lại ở 11.
+
+<a id="d142"></a>
+
+## D142 · 26/12/2026 · Tự review trước bàn giao và tinh chỉnh PR #28
+
+Theo yêu cầu của chủ dự án, [Self Review & Final Refinement](../AGENTS.md) là nghĩa vụ cho mọi phase hiện tại và tương lai. Áp dụng ngay trong A–E và D108, giữ tiêu chuẩn, chi phí theo tác động và thẩm quyền quyết định việc hoãn lỗi.
+
+**Development Acceptance · PARTIAL.** Tiếp tục 10.3 trên cùng nhánh từ `66befa5`. [Kết quả review](evidence/10.3/final/README.md) và [đối chiếu hình](evidence/10.3/final/review.html). Dùng cùng validation khi chứa cá, tách biên nhận khỏi dự báo mới và trả focus theo nguyên liệu thực. Giữ gameplay, kinh tế, world v6, Cozy Soft Glass, Mobile V3.3 A và Mouse Look.
+
+**Release Acceptance · PARTIAL.** [D108](evidence/10.3/final/qa.md) và [ma trận D141 → D142](evidence/10.3/final/matrix.md). Chủ dự án giữ PB-02, P08, PA-01 và phần cứng còn thiếu tại Phase 11. Giữ nguyên D140. Không đóng UI-03 hoặc mở 10.4.

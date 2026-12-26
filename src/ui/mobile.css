@@ -334,7 +334,10 @@
  [data-compact] dialog.cozy.shelf .collection button {flex-direction:column;padding:0 3px;gap:0}
  [data-compact] dialog.cozy.shelf .pages {padding-block:6px}
  [data-compact] dialog.cozy.shelf p {margin:0 0 4px}
- [data-compact] dialog.cozy.market:has(.offers) {height:312px}
+ [data-compact] dialog.cozy.market:has(.offers) {
+   height:min(344px,var(--available));
+   & .stock-foot .primary {margin-left:auto}
+ }
 }
 @media(max-height:360px) {
  [data-compact] dialog.cozy.landed .catch-info :is(img,svg) {height:38px}

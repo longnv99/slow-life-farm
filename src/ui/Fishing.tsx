@@ -1,6 +1,6 @@
 import { useCompact } from './viewport'
 import { useLayoutEffect, useId, useRef, useState } from 'react'
-import { adjust } from '../inventory/items'
+import { canKeepCatch } from './stock'
 import { ActionButton, Picture } from './cozy/Cozy'
 import type { Input } from '../input/input'
 import { Inventory } from './Inventory'
@@ -177,7 +177,7 @@ export function Result({ session }: { session: FarmSession }) {
   const c = pendingCatch!
   const id = c.species
   const best = journal[id]!
-  const full = !adjust(inventory, { [id]: 1 })
+  const full = !canKeepCatch(session.farm)
   const blocked = session.status !== 'ready' || session.savingCatch
   // The catch can arrive before its journal write completes. Focus the
   // safe choice when it becomes enabled and again after returning from storage.

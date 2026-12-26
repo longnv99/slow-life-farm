@@ -61,7 +61,8 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
   const dish = meals[id]
   const ready = session.writable && !session.inventoryPending
   const stored = ingredients(id, species).find(k => !bag[k] && farm.storage[k])
-  const details = useRef<HTMLElement>(null)
+  const selectedRecipe = useRef<HTMLButtonElement>(null)
+  const recipeAction = useRef<HTMLButtonElement>(null)
   const returning = useRef(false)
   useLayoutEffect(() => {
     if (ingredient) {
@@ -69,7 +70,9 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
       document.querySelector<HTMLButtonElement>('dialog[open] .close-stock')?.focus()
     } else if (returning.current) {
       returning.current = false
-      details.current?.querySelector<HTMLButtonElement>('button:enabled')?.focus()
+      const action = recipeAction.current
+      if (action && !action.disabled) action.focus()
+      else selectedRecipe.current?.focus()
     }
   }, [ingredient])
   if (ingredient) return <Inventory session={session} mode="storage" ingredient={ingredient} close={()=>inspect('')}/>
@@ -80,13 +83,13 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
     </div>
     <div className="menu pages">
       <div className="dishes">
-        {recipes.map(key => <button key={key} aria-pressed={id === key} aria-label={meals[key].name}
+        {recipes.map(key => <button key={key} ref={id === key ? selectedRecipe : null} aria-pressed={id === key} aria-label={meals[key].name}
           onClick={() => select(key)}>
           <Dish id={key}/><strong>{meals[key].name}</strong>
           <span>{ingredients(key,species).every(k => bag[k]) ? 'Đủ nguyên liệu' : 'Thiếu nguyên liệu'}</span>
         </button>)}
       </div>
-      <section ref={details} aria-live="polite">
+      <section aria-live="polite">
         <strong>{dish.name} ×1</strong>
         <small>{dish.seconds} giây · Bán tại quầy {dish.sell} xu</small>
         {id === 'grilledFish' && <select aria-label="Loài cá" value={species}
@@ -98,8 +101,8 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
         </div>)}
         <small>{!ready ? 'Chờ lưu túi đồ…' : result.ok ? 'Dùng nguyên liệu trong túi' :
           result.message}</small>
-        {stored && <button disabled={!ready} onClick={()=>inspect(stored)}>Xem {items.get(stored)!.name.toLowerCase()} trong kho</button>}
-        <button className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>Nấu món này</button>
+        {stored && <button ref={recipeAction} disabled={!ready} onClick={()=>inspect(stored)}>Xem {items.get(stored)!.name.toLowerCase()} trong kho</button>}
+        <button ref={stored ? null : recipeAction} className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>Nấu món này</button>
         {!!bag[id] && <button className="quiet" disabled={!ready} onClick={() => start({ kind:'enjoy', id })}>
           Thưởng thức · Còn {bag[id]}</button>}
       </section>

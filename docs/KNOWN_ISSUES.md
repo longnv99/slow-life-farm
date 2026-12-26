@@ -1,5 +1,10 @@
 # Known issues
 
+## 10.3 · UI-03 · D142 · PARTIAL
+
+- [Đã sửa và kiểm lại](evidence/10.3/final/README.md) gộp chồng cá, preview lần tiếp theo và focus khi lấy nguyên liệu. Tự phát hiện và sửa trạng thái nút khóa, cải thiện hàng cuối bảng Mở rộng. Ở 568×320 vẫn cuộn dọc 36 px trong Mở rộng và 148 px trong Bếp, ở 926×345 còn 25 px trong Mở rộng. Ghi nhận mẫu mở danh mục đầu chậm hơn, cần đối chứng P1.
+- Giữ PB-02, P08, PA-01, các FAIL và nghĩa vụ D140 tại Phase 11 theo chỉ đạo chủ dự án. [Kết quả D142](evidence/10.3/final/qa.md) và [từng ca](evidence/10.3/final/matrix.md) tách kiểm giao diện từ panel với đi bộ, input thật và GPU. Không dùng fixture để kết luận đã kiểm khoảng cách hoặc nhắm vật trong cảnh.
+
 ## 10.3 · UI-03 · D141 · PARTIAL
 
 - PB-02, P08 và PA-01 FAIL tại walk 12 s trên bản 10.3. Đối chứng không kết luận nguyên nhân. UI-04 HUD qua trên bản này. [QA](evidence/10.3/qa.md) và [ma trận](evidence/10.3/matrix.md) tách FAIL, ca chờ GPU và kiểm tay. Giữ hồ sơ D140 độc lập, gồm PB-02, P08, PA-01, UI-04 HUD và các lần thử lại trước đó.

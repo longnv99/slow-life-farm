@@ -729,3 +729,12 @@ test('UI-03 previews and hold bars include stock, save, fishing and the shared U
   for (const suite of ['inventory','controls','farm','animals','fishing']) includes(p,suite)
   assert.match('chromium inventory.spec.ts Touch UI-03 C12 I05', new RegExp(browserFilter(p)[1]))
 })
+
+test('UI-03 stock and kitchen changes retain both panel inputs and the pending catch', () => {
+  const p = plan(['src/ui/Inventory.tsx','src/ui/Fishing.tsx','src/ui/Kitchen.tsx',
+    'src/ui/mobile.css','tests/browser/inventory.spec.ts'], {task:'sub-phase'})
+  includes(p,'inventory')
+  const filter = new RegExp(browserFilter(p)[1])
+  for (const name of ['Mouse UI-03 panels', 'Touch UI-03 panels', 'UI-03 C12 I05 one matching','UI-03 H09 complete ingredients'])
+    assert.match('chromium inventory.spec.ts ' + name,filter)
+})

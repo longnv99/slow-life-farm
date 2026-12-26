@@ -49,11 +49,18 @@
 | 10.1 · Mobile V3.3 A | PARTIAL | [QA cuối PR #25](evidence/10.1/mobile-v33/final/README.md) · UI-04 đạt, PB-02 và P08 FAIL trên cả PR và main. 22/12/2026 · [D135](DECISIONS.md#d135) · [Căn góc và chữ](evidence/10.1/mobile-v33/plot/review.html) · [Nút trên thẻ cây và câu cá](evidence/10.1/mobile-v33/actions/review.html) · [13 cặp và trước/sau](evidence/10.1/mobile-v33/review.html) · [Kiểm tra, phần còn thiếu](evidence/10.1/mobile-v33/README.md). Đã duyệt và merge #25 tại `07e4f9b`. |
 | [10.1A · Mouse Look](../phases/10.1A-mouse-look.md) | PARTIAL | UI-01A · [D136](DECISIONS.md#d136) · [D137](DECISIONS.md#d137) · [QA sau review](evidence/10.1A/final/README.md) · [D138 và kiểm lỗi chuyển cảnh](evidence/10.1A/hotfix/README.md). 92/92 mô phỏng P13 đạt. Chromium 10 PASS, 24 FAIL, 87 DEFERRED_HARDWARE. P1 porch còn mở. Dừng tại #26, chưa mở 10.2. |
 | [10.2 · Main Menu, HUD & Settings](../phases/10.2-shell.md) | PARTIAL | [D140 · QA PR #27](evidence/10.2/final/qa.md) · UI-02 theo [D139](DECISIONS.md#d139) · [Review](evidence/10.2/review.html) · [QA và hàng đợi](evidence/10.2/qa.md) · Giữ D137–138, kiểm thiết bị thật ở 11. |
-| [10.3 · Gameplay UI](../phases/10.3-gameplay.md) | PARTIAL | [D141](DECISIONS.md#d141) · [UI-03](evidence/10.3/README.md) · [Ảnh và clip trước/sau](evidence/10.3/review.html) · [D108](evidence/10.3/qa.md) · Dừng tại 10.3. |
+| [10.3 · Gameplay UI](../phases/10.3-gameplay.md) | PARTIAL | [D142 · PR #28](evidence/10.3/final/README.md) · [QA cuối](evidence/10.3/final/qa.md) · [D141](DECISIONS.md#d141) · [UI-03](evidence/10.3/README.md) · [Ảnh và clip trước/sau](evidence/10.3/review.html) · [D108](evidence/10.3/qa.md) · Dừng tại 10.3. |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
 | [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
+
+<a id="d142"></a>
+
+## D142 · 26/12/2026 · 10.3 · Tinh chỉnh PR #28
+
+- **Development Acceptance · PARTIAL.** Trên cùng nhánh `phase/10.3-gameplay-ui` từ `66befa5`, base `44a9291`. [Tự review và sửa UI-03](evidence/10.3/final/README.md) · [So ảnh và video](evidence/10.3/final/review.html). [D142](DECISIONS.md#d142) áp dụng quy trình trong AGENTS cho mọi phase. D108 delta qua 88 selector, 530 unit, 40 ca Chromium, gồm 7/7 UI-03 và 13/13 toàn vẹn. Không có PASS cũ chuyển thành FAIL.
+- **Release Acceptance · PARTIAL.** PB-02, P08, PA-01 tiếp tục FAIL ở walk. 90 ca hoãn, P1 inventory và phần cứng còn mở tại 11. [Lệnh và chi phí](evidence/10.3/final/qa.md) · [Ma trận](evidence/10.3/final/matrix.md). Giữ D140, không tự đóng gate hoặc mở 10.4.
 
 <a id="d141"></a>
 

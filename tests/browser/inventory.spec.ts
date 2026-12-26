@@ -2,6 +2,7 @@ import { boot, controls, enterFarm, hitButton, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createFarm } from '../../src/farm/farm'
+import type { PlayRequest } from '../../src/ui/play'
 import { record } from '../../src/fishing/journal'
 import { importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
 import { storage } from '../../src/config'
@@ -974,5 +975,164 @@ test('UI-03 I01 I04 A14 full catalogue and summary keep focus and preview', {tag
   await expect(page.getByLabel('Số lượng')).toHaveValue('5')
   await button(page,'Quay lại').click()
   expect(await snapshot(page)).toEqual(before)
+  expect(errors).toEqual([])
+})
+
+test('UI-03 C12 I05 one matching fish fits at 24/24 and remains pending until Keep', {tag:'@cloud'}, async ({page}) => {
+  const farm = createFarm()
+  farm.inventory.lettuce = 19 * 99
+  farm.inventory.carp = 99
+  farm.storage.egg = 47 * 99
+  farm.storage.carp = 98
+  farm.pendingCatch = {id:198,species:'carp',kg:2,cm:40}
+  farm.journal.carp = {count:198,kept:197,consumed:0,cm:40,kg:2}
+  const errors = await open(page, farm)
+  await button(page,'Cất đồ vào kho').click()
+  await expect(button(page,'Chép')).toHaveAttribute('aria-pressed','true')
+  await expect(page.getByLabel('Số lượng')).toHaveValue('1')
+  await expect(page.locator('.stock-detail')).toContainText('Sau khi cất sẽ còn chỗ cho cá')
+  await expect(button(page,'Trở lại với cá')).toHaveCount(0)
+  await page.getByLabel('Số lượng').fill('2')
+  await expect(button(page,'Cất vào kho')).toBeDisabled()
+  await expect(page.locator('.balance')).toContainText('Kho đầy')
+  await button(page,'Tất cả').click()
+  await button(page,'Cất vào kho').dblclick()
+  await expect(button(page,'Trở lại với cá')).toBeVisible()
+  await expect(button(page,'Túi · 24/24 ô')).toBeVisible()
+  await expect(page.locator('.stock-detail')).toContainText('Đã có chỗ cho cá')
+  await expect(page.locator('.projection')).not.toContainText('→')
+  await expect(page.locator('.balance')).not.toContainText('Kho đầy')
+  expect(await snapshot(page)).toMatchObject({revision:2,data:{
+    inventory:{carp:98},storage:{carp:99},pendingCatch:farm.pendingCatch,journal:farm.journal,
+  }})
+  await button(page,'Trở lại với cá').click()
+  await expect(button(page,'Giữ cá')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect.poll(()=>snapshot(page)).toMatchObject({revision:3,data:{
+    inventory:{carp:99},storage:{carp:99},pendingCatch:null,journal:{carp:{count:198,kept:198}},
+  }})
+  await page.reload()
+  expect((await snapshot(page))!.data.inventory.carp).toBe(99)
+  expect(errors).toEqual([])
+})
+
+// The walk journeys still cover approach, reach and targeting. Isolate the
+// panel boundary here using the real App's PlayRequest on the production build.
+// Only expose panel opening to this test context, never a game-side shortcut.
+type FarmPanel = Parameters<PlayRequest['panel']>[0]
+async function panelFixture(page: Page, farm: ReturnType<typeof createFarm>) {
+  await page.addInitScript(() => {
+    type AppProps = {play?: Pick<PlayRequest, 'panel'>}
+    type Root = {current: {child: {memoizedProps: AppProps} | null}}
+    Object.assign(window, {__REACT_DEVTOOLS_GLOBAL_HOOK__:{
+      supportsFiber:true, inject:()=>1, onCommitFiberUnmount() {},
+      onCommitFiberRoot(_:number, root:Root) {
+        const play = root.current.child?.memoizedProps.play
+        if (play) Object.assign(window,{openFarmPanel:(id:FarmPanel)=>play.panel(id)})
+      },
+    }})
+  })
+  const errors = await boot(page,farm)
+  const show = async (id: FarmPanel) => {
+    await expect(button(page,'Tiếp tục')).toBeEnabled()
+    await page.evaluate(id=>(window as unknown as {openFarmPanel:(key:FarmPanel)=>void}).openFarmPanel(id),id)
+    await expect(page.locator('dialog[open]')).toBeVisible()
+  }
+  return {show,errors}
+}
+
+for (const touch of [false,true]) test.describe(touch ? 'Touch' : 'Mouse', () => {
+  test.use({ hasTouch:touch, isMobile:touch, viewport:touch ? {width:667,height:375} : {width:1366,height:768} })
+  test('UI-03 panels I08 I11 H09 H12 next order, focus and draft', {tag:'@cloud'}, async ({page},info) => {
+    const farm = createFarm()
+    farm.money = 108
+    farm.storage.tomato = 1
+    farm.inventory.egg = 2
+    farm.homestead.decorations = [{id:'books',slot:'snap-01',rotation:0}]
+    const {show,errors} = await panelFixture(page,farm)
+    const hit = (name:string) => hitButton(page,name,touch)
+    const capture = async (name:string) => {
+      const dialog = page.locator('dialog[open]')
+      await expect(dialog).toBeInViewport({ratio:1})
+      expect(await dialog.evaluate(d=>d.scrollWidth-d.clientWidth)).toBe(0)
+      if (!process.env.FARM_REVIEW) return
+      await page.evaluate(()=>document.fonts.ready)
+      await page.waitForTimeout(900)
+      await page.screenshot({path:info.outputPath(name+'.png')})
+    }
+    const detail = page.locator('.stock-detail')
+    await show('shop')
+    await hit('Mua · 4 xu')
+    await expect(page.locator('.receipt')).toContainText('Đã mua 1')
+    await capture('shop')
+    await expect(detail).toContainText('7 → 8')
+    await expect(detail).toContainText('Còn 100 xu')
+    await hit('Mở rộng')
+    await expect(detail).toContainText('Còn lại 4 xu')
+    const offers = page.locator('.stock-grid.offers')
+    await expect(offers.locator('button')).toHaveCount(10)
+    await expect.poll(()=>offers.evaluate(grid=>grid.scrollHeight-grid.clientHeight)).toBe(0)
+    await capture('expansion')
+    await hit('Xác nhận · 100 xu')
+    await expect(page.locator('.receipt')).toContainText('−100 xu')
+    await hit('Mua vật tư')
+    await hit('Mua · 4 xu')
+    await expect(button(page,'Mua')).toBeDisabled()
+    await expect(button(page,'Mua')).toHaveCSS('color','rgb(86, 82, 66)')
+    await capture('blocked')
+    await expect(page.locator('.balance')).toContainText('Chưa đủ tiền')
+    expect(await snapshot(page)).toMatchObject({revision:4,data:{money:0,unlocks:{outside:36},inventory:{'seed-lettuce':8}}})
+    await hit('Tiếp tục')
+
+    await show('kitchen')
+    const source = 'Xem cà chua trong kho'
+    await hit(source)
+    await page.keyboard.press('Escape')
+    await expect(button(page,source)).toBeFocused()
+    await hit(source)
+    await hit('Lấy ra túi')
+    await expect(page.locator('.balance')).toBeFocused()
+    if (touch) await hit('Trở lại bếp')
+    else {
+      await page.keyboard.press('Tab')
+      await expect(button(page,'Trở lại bếp')).toBeFocused()
+      await page.keyboard.press('Enter')
+    }
+    await expect(button(page,'Nấu món này')).toBeDisabled()
+    await expect(button(page,'Nấu món này')).toHaveCSS('background-image','none')
+    await expect(button(page,'Salad')).toBeFocused()
+    await capture('kitchen')
+    await page.keyboard.press('Tab')
+    await expect(button(page,'Trứng chiên')).toBeFocused()
+    await page.keyboard.press('Escape')
+    const after = await snapshot(page)
+    expect(after).toMatchObject({revision:5,data:{inventory:{tomato:1,lettuce:0,salad:0},storage:{tomato:0}}})
+
+    await show('decor')
+    await expect(page.locator('.collection button')).toHaveCount(12)
+    await expect(page.getByRole('button',{name:/Sách cũ/})).toBeDisabled()
+    await capture('decor')
+    await hit('Thử trong Creative')
+    await expect(page.locator('dialog[open] h2')).toContainText('Bản nháp')
+    await hit('Bỏ bản nháp')
+    await hit('Trở về')
+    expect(await snapshot(page)).toEqual(after)
+    expect(errors).toEqual([])
+  })
+})
+
+test('UI-03 H09 complete ingredients return focus to cooking without spending stock', {tag:'@cloud'}, async ({page}) => {
+  const farm = createFarm()
+  farm.storage.egg = 1
+  const {show,errors} = await panelFixture(page,farm)
+  await show('kitchen')
+  await button(page,'Trứng chiên').click()
+  await button(page,'Xem trứng gà trong kho').click()
+  await button(page,'Lấy ra túi').click()
+  await button(page,'Trở lại bếp').click()
+  await expect(button(page,'Nấu món này')).toBeFocused()
+  await expect(button(page,'Nấu món này')).toBeEnabled()
+  await page.keyboard.press('Escape')
+  expect(await snapshot(page)).toMatchObject({revision:2,data:{inventory:{egg:1,friedEgg:0},storage:{egg:0}}})
   expect(errors).toEqual([])
 })
