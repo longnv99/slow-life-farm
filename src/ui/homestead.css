@@ -84,3 +84,28 @@ dialog.cozy .checking p {max-width:420px}
  .cozy .saves .pages>.pair {margin-bottom:16px}
  .cozy .saves .pages>.pair:last-of-type {margin-bottom:5px}
 }
+
+.save-diff {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.save-summary {display:grid;align-content:start;font-size:14px;padding:10px;gap:3px;border-radius:16px;background:#fff6df9e}
+.save-summary:last-child {background:#d9e3bf}
+.save-summary b {max-height:3em;overflow:auto}
+dialog.cozy .checking {min-width:0}
+dialog.cozy .checking .warning {width:40px}
+dialog.cozy .checking .pair {flex:none}
+dialog.cozy .catch-tip {display:block;margin:6px 0 12px;font-size:.94em}
+dialog.cozy.landed[open] {display:flex;flex-direction:column;overflow:hidden}
+dialog.cozy.landed .catch-info {min-height:0;overflow:auto}
+dialog.cozy.landed .pair {flex:none;gap:22px}
+dialog.cozy.landed .pair button {flex:1}
+dialog.cozy.landed:not(.live) {margin:auto}
+dialog.cozy.landed .pair .primary {flex:1.3}
+.cozy.ledger .pages {display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.ledger .journal {overflow:auto;overscroll-behavior:contain;align-content:start}
+@media(min-width:851px) and (min-height:541px) {
+ .ledger .journal:not(.notes) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ledger .journal:not(.notes) article {grid-template-columns:30% 1fr;min-height:0;gap:1px;font-size:13px}
+ dialog.cozy .journal:not(.notes) svg {grid-row:1/6;width:100%}
+ .ledger .journal:not(.notes) strong {font-size:16px}
+ .ledger .journal.notes article {min-height:0}
+ dialog.cozy .journal.notes :is(img,svg) {height:56px}
+}

@@ -722,3 +722,10 @@ test('UI-02 shell, wheel, tutorial and motion include controls, loading and pers
   for (const name of ['loading','controls','inventory','farm','fishing']) includes(result,name)
   checkUnits(result,[...core,'input','controls','camera'])
 })
+
+test('UI-03 previews and hold bars include stock, save, fishing and the shared UI journeys', () => {
+  const p = plan(['src/ui/stock.ts','src/ui/Progress.tsx'], {task:'sub-phase'})
+  checkUnits(p,[...core,'inventory'])
+  for (const suite of ['inventory','controls','farm','animals','fishing']) includes(p,suite)
+  assert.match('chromium inventory.spec.ts Touch UI-03 C12 I05', new RegExp(browserFilter(p)[1]))
+})

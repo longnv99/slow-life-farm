@@ -1,5 +1,11 @@
 # Known issues
 
+## 10.3 · UI-03 · D141 · PARTIAL
+
+- PB-02, P08 và PA-01 FAIL tại walk 12 s trên bản 10.3. Đối chứng không kết luận nguyên nhân. UI-04 HUD qua trên bản này. [QA](evidence/10.3/qa.md) và [ma trận](evidence/10.3/matrix.md) tách FAIL, ca chờ GPU và kiểm tay. Giữ hồ sơ D140 độc lập, gồm PB-02, P08, PA-01, UI-04 HUD và các lần thử lại trước đó.
+- UX04/10 từng mất focus sau khi cất trong lượt review JOCMAR. Đã sửa việc dialog cá lấy lại focus khi số ô thay đổi. Cần đối chứng thêm trên trình duyệt di động thật. Với màn hình thấp, danh sách Mở rộng còn cuộn 27–36 px và Bếp ở 568×320 còn 148 px trong phép đo dựng dữ liệu.
+- Trước release ở 11, kiểm chuột khóa ở luống, đàn, món vừa nấu, trang trí, Esc và quay lại sau dialog. Kiểm nhập/xuất thật, quota, phóng chữ, phần bàn phím ảo che nội dung và chạm ba ngón. Đo P1 và các hành trình bị hoãn trên đúng bản theo [queue 10.3](evidence/10.3/hardware-gameplay103.json). Không đồng nhất thời gian cập nhật một thanh giữ với hiệu năng toàn cảnh.
+
 ## 10.2 · D140 · PR #27 · PARTIAL
 
 [Đối chiếu D139 → D140](evidence/10.2/final/qa.md) giữ nguyên lịch sử. SAVE-03/04, P13 quyền, Pause 1366, UI-04 luống, WebGL2 1366, settings hỏng và W10 đã qua Chromium phần mềm. UI-04 HUD qua hai lượt rộng nhưng delta cuối hết 10 s khi đọc tâm nút Hiện giao diện. Cần kiểm cả vùng bấm và thời gian phản hồi. PB-02, P08, PA-01 vẫn FAIL tại walk 12 s. Đối chứng W không ghi được tick, chưa thể phân loại lỗi môi trường. Chặn nghiệm thu các bước thu hoạch, rollback, giữ cần, dừng và nhảy chưa đi tới. Kiểm lại GPU thật, thiết bị lai, touch, thời lượng H17, hiệu năng và phục hồi tệp ở 11.

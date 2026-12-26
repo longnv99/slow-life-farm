@@ -13,7 +13,23 @@ function download(text: string, label: string) {
   setTimeout(() => URL.revokeObjectURL(url), 30000)
 }
 
-type Choice = { title: string; data: Farm; savedAt?: number }
+type Choice = { title: string; source: string; data: Farm; savedAt?: number }
+
+export function saveFailure(session: FarmSession) {
+  if (session.damaged !== undefined) return 'Bản hiện tại bị lỗi. Hãy xuất dữ liệu lỗi trước khi khôi phục.'
+  if (!session.hasSave) return 'Không đọc được nông trại. Kiểm tra quyền lưu trữ và bản sao trên máy.'
+  return 'Không ghi được thay đổi. Xuất bản đang mở trước khi kiểm tra dung lượng hoặc thẻ khác.'
+}
+
+function Summary({ data, label, date }: { data: Farm; label: string; date?: number | undefined }) {
+  return <div className="save-summary">
+    <b>{label}</b>
+    {date !== undefined && <span>{new Date(date).toLocaleString('vi-VN')}</span>}
+    <span>{data.money} xu · {Math.floor(data.farmClock / 60)} phút canh tác</span>
+    <span>{Object.keys(data.plots).length} ô đất · {data.herd.animals.length} con</span>
+    {data.pendingCatch && <b>Có cá chờ quyết định</b>}
+  </div>
+}
 export function Saves({ session, back }: { session: FarmSession; back: () => void }) {
   const [choice, setChoice] = useState<Choice>()
   const [message, setMessage] = useState('')
@@ -26,11 +42,11 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
   const previous = useRef('')
   useLayoutEffect(() => {
     if (choice) cancel.current?.focus()
-    else if (previous.current) {
+    else if (!busy && previous.current) {
       panel.current?.querySelector<HTMLButtonElement>('[data-source="' + previous.current + '"]')?.focus()
       previous.current = ''
     }
-  }, [choice])
+  }, [choice, busy])
   function dismiss() {
     if (running.current) return
     setChoice(undefined)
@@ -67,7 +83,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
     void run(async () => {
       const copy = await session.backup(checkpoint)
       if (!copy) return setMessage('Chưa có bản sao này.')
-      setChoice({ ...copy, title: checkpoint ? 'Khôi phục bản trước khi thay thế?' : 'Khôi phục bản lưu liền trước?' })
+      setChoice({ ...copy, source: checkpoint ? 'Trước khi thay thế' : 'Bản luân phiên', title: checkpoint ? 'Khôi phục bản trước khi thay thế?' : 'Khôi phục bản lưu liền trước?' })
     })
   }
   return (
@@ -85,13 +101,13 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
       {choice ? (
         <>
           <Warning/><h2 id="pause-heading">{choice.title}</h2>
-          {choice.savedAt !== undefined && (
-            <p>
-              {new Date(choice.savedAt).toLocaleString('vi-VN')} · {choice.data.money} xu ·{' '}
-              {Math.floor(choice.data.farmClock / 60)} phút canh tác
-            </p>
-          )}
-          <p>Thay toàn bộ nông trại hiện tại và trở về menu chính. Cài đặt trên máy vẫn giữ nguyên.</p>
+          <section className="save-diff">
+            {session.hasSave ? <Summary data={session.journalFarm} date={session.savedAt} label="Bản sẽ bị thay"/> :
+              <div className="save-summary">{saveFailure(session)}</div>}
+            <Summary data={choice.data} label={choice.source} date={choice.savedAt}/>
+          </section>
+          <p>Thay toàn bộ nông trại. Giữ cài đặt máy. {choice.data.pendingCatch ?
+            'Quyết định cá trước khi chơi.' : 'Về menu chính, tiếp tục trong nhà gỗ.'}</p>
           <div className="pair"><button
             className="quiet"
             disabled={busy}
@@ -117,12 +133,12 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           <PanelTitle name="chest" title="Lưu & khôi phục" back={()=>{ if(!running.current) back() }}/>
           <div className="pages"><div className="now"><div><strong>Tiến trình</strong><p>
             {failed
-              ? 'Đã dừng ghi. Hãy xuất dữ liệu trước khi khôi phục hoặc tải lại.'
+              ? 'Đã dừng ghi. ' + saveFailure(session)
               : 'Tự lưu khi chơi và sau mỗi giao dịch. Tệp JSON chỉ chứa tiến trình nông trại.'}
           </p></div>
-          {failed && <button onClick={() => location.reload()}>Tải lại</button>}
+          {failed && <button disabled={busy} onClick={() => location.reload()}>Tải lại</button>}
           {!failed && (
-            <button className="primary"
+            <button data-source="manual" className="primary"
               disabled={busy}
               onClick={() =>
                 void run(async () =>
@@ -135,9 +151,9 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           )}
           </div><strong>Bản lưu trên máy</strong><div className="pair">
           {session.damaged !== undefined ? (
-            <button onClick={() => download(session.damaged!, 'damaged')}>Xuất dữ liệu lỗi</button>
-          ) : (
-            <button
+            <button disabled={busy} onClick={() => download(session.damaged!, 'damaged')}>Xuất dữ liệu lỗi</button>
+          ) : session.hasSave && (
+            <button data-source="export"
               disabled={busy}
               onClick={() =>
                 void run(async () =>
@@ -165,7 +181,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                     void run(async () => {
                       if (source.size > maxSaveBytes)
                         return setMessage('Tệp vượt 512 KiB. Chưa nhập dữ liệu.')
-                      setChoice({ ...importWorld(await source.text()), title: 'Nhập nông trại?' })
+                      setChoice({ ...importWorld(await source.text()), source: source.name, title: 'Nhập nông trại?' })
                     })
                 }}
               />
@@ -190,7 +206,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                 onClick={() => {
                   if (running.current) return
                   setMessage('')
-                  setChoice({ title: 'Tạo nông trại mới?', data: createFarm() })
+                  setChoice({ title: 'Tạo nông trại mới?', source: 'Nông trại mới', data: createFarm() })
                 }}
               >
                 Tạo nông trại mới

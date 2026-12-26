@@ -901,3 +901,78 @@ test('UI-02 S06 cancel, duplicate replacement and recovery from an unavailable s
   await expect(button(page,'Tiếp tục')).toBeEnabled()
   await expect(page.locator('canvas')).toHaveCount(0)
 })
+
+for (const touch of [false,true]) test.describe(touch ? 'Touch' : 'Mouse', () => {
+  test.use({ hasTouch:touch, viewport:touch ? {width:667,height:375} : {width:1366,height:768} })
+  test('UI-03 C12 I05 full bag, return and commit once', {tag:'@cloud'}, async ({page}, info) => {
+    const farm = createFarm()
+    farm.pendingCatch = {id:1,species:'carp',kg:2,cm:40}
+    farm.journal = record({}, farm.pendingCatch)
+    farm.inventory.lettuce = 1980
+    const errors = await open(page,farm)
+    const capture = async (name:string) => {
+      if (!process.env.FARM_REVIEW) return
+      await page.waitForTimeout(1000)
+      await page.screenshot({path:info.outputPath(name+'.png')})
+    }
+    const hit = (name:string) => hitButton(page,name,touch)
+    if (touch) {
+      for (const [width,height] of [[390,844],[844,390],[667,285],[667,375]] as const) {
+        await page.setViewportSize({width,height})
+        await expect.poll(() => page.locator('.landed .pair button').evaluateAll(nodes => nodes.length === 2 && nodes.every(node=>{
+          const r = node.getBoundingClientRect()
+          return r.width >= 44 && r.height >= 44 && r.bottom <= innerHeight &&
+            node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
+        }))).toBe(true)
+      }
+    }
+    await capture('full')
+    await hit('Cất đồ vào kho')
+    await expect(button(page,'Kho · 0/48 ô')).toBeDisabled()
+    await hit('Quay lại')
+    await hit('Cất đồ vào kho')
+    await expect(page.getByLabel('Số lượng')).toHaveValue('6')
+    await expect(page.locator('.stock-detail')).toContainText('6 → 0')
+    await capture('preview')
+    await hit('Cất vào kho')
+    await expect(page.locator('.receipt')).toContainText('Đã cất 6')
+    await expect(page.locator('.stock-detail')).toContainText('Trong túi 0 · Trong kho 6')
+    await expect(page.locator('.balance')).toBeFocused()
+    await capture('receipt')
+    await hit('Trở lại với cá')
+    await expect(button(page, 'Giữ cá')).toBeFocused()
+    await capture('decision')
+    expect((await snapshot(page))!.data).toMatchObject({pendingCatch:farm.pendingCatch,storage:{'seed-lettuce':6}})
+    await hit('Giữ cá')
+    await expect.poll(async () => (await snapshot(page))!.data.inventory.carp).toBe(1)
+    await page.reload()
+    expect((await snapshot(page))!.data).toMatchObject({pendingCatch:null,journal:{carp:{count:1,kept:1}}})
+    expect(errors).toEqual([])
+  })
+})
+
+test('UI-03 I01 I04 A14 full catalogue and summary keep focus and preview', {tag:'@cloud'}, async ({page}) => {
+  const farm = createFarm()
+  farm.pendingCatch = {id:1,species:'carp',kg:2,cm:40}
+  farm.journal = record({}, farm.pendingCatch)
+  const exempt = ['tilapia','trout','carp','grass','tomato','salad']
+  for (const key in farm.inventory) if (!exempt.includes(key)) farm.inventory[key] = 5
+  const errors = await open(page, farm)
+  const before = await snapshot(page)
+  await button(page,'Cất đồ vào kho').click()
+  await expect(page.locator('.stock-grid button')).toHaveCount(24)
+  await expect(button(page,'Túi · 24/24 ô')).toBeVisible()
+  await page.getByLabel('Số lượng').fill('0')
+  await expect(button(page,'Cất vào kho')).toBeDisabled()
+  await button(page,'Tất cả').click()
+  const summary = button(page,'Tổng hợp túi và đàn vật nuôi')
+  await summary.click()
+  await expect(page.locator('.herd-cards article')).toHaveCount(farm.herd.animals.length)
+  await expect(button(page,'Quay lại')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(summary).toBeFocused()
+  await expect(page.getByLabel('Số lượng')).toHaveValue('5')
+  await button(page,'Quay lại').click()
+  expect(await snapshot(page)).toEqual(before)
+  expect(errors).toEqual([])
+})

@@ -21,6 +21,7 @@ type Props = {
   plot: Plot | undefined
   farm: Farm
   time: number
+  draft: boolean
   canStore: boolean
   remove: () => void
 }
@@ -54,7 +55,7 @@ export function ContextActions(props: Props) {
   return <Selection {...props} options={options} details={details} inspect={setDetails}/>
 }
 
-function Selection({hud, input, options, plot, farm, details, inspect, remove}: Props & {
+function Selection({hud, draft, input, options, plot, farm, details, inspect, remove}: Props & {
   options: Option[]; details: boolean; inspect: (value: boolean) => void
 }) {
   // App keys the picker by aim. Growth and watering can reorder the
@@ -83,6 +84,7 @@ function Selection({hud, input, options, plot, farm, details, inspect, remove}: 
     return () => { delete input.choice }
   }, [input, hud.aimId, options, selected, current, inspect, remove])
   return <aside className="context-actions" aria-label="Chọn thao tác">
+    {hud.decorating && draft && <strong>Creative · Bản nháp</strong>}
     {details && plot && <section className="plot-facts"><PlotFacts farm={farm} plot={plot} expanded/></section>}
     <div role="listbox" aria-label="Thao tác">
       {options.map(([id,icon,label],i) =>

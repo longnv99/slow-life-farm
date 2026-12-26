@@ -1,3 +1,5 @@
+import { makeRoom, transferable } from '../../src/ui/stock'
+import { ProgressValue } from '../../src/ui/Progress'
 import { legacy } from '../legacy'
 import { expect, it, vi } from 'vitest'
 import { createFarm, validFarm, act, type Farm } from '../../src/farm/farm'
@@ -203,4 +205,49 @@ it('opens the shop and house crates only on targeted use', async () => {
   controls.update({ ...homePose(), x: -10, z: 0 }, 'act', 0)
   controls.update({ ...homePose(), x: -18, z: 6, yaw: Math.PI / 2, pitch: -0.25 }, 'act', 0)
   expect(visit.mock.calls).toEqual([['shop'], ['storage']])
+})
+
+it('UI-03 I04 I05 C12 proposes one removable stack that actually fits, without mutating either side', () => {
+  const farm = createFarm()
+  farm.pendingCatch = {id:1, species:'carp', kg:2, cm:40}
+  farm.journal = record({}, farm.pendingCatch)
+  expect(makeRoom(farm)).toBeUndefined()
+  farm.inventory.lettuce = 19 * 99 + 3
+  const initial = structuredClone(farm)
+  expect(makeRoom(farm)).toEqual({id:'seed-lettuce', quantity:6})
+  expect(farm).toEqual(initial)
+  farm.storage.egg = 47 * 99
+  farm.storage.lettuce = 96
+  expect(makeRoom(farm)).toEqual({id:'lettuce',quantity:3})
+  const order = {kind:'deposit',id:'lettuce',quantity:1} as const
+  expect(transferable(farm,order,farm.inventory.lettuce)).toBe(3)
+  farm.storage.lettuce = 97
+  expect(makeRoom(farm)).toBeUndefined()
+  expect(transferable(farm,order,farm.inventory.lettuce)).toBe(2)
+  expect(farm.pendingCatch).toEqual(initial.pendingCatch)
+})
+
+it('UI-03 I06 I08 I09 caps all at the actual room, price and source stock', () => {
+  const f = createFarm()
+  f.inventory.lettuce = 20 * 99
+  f.storage.lettuce = 10
+  const order = {id:'lettuce',quantity:1}
+  expect(transferable(f,{...order,kind:'withdraw'},10)).toBe(0)
+  f.inventory.lettuce -= 3
+  expect(transferable(f,{...order,kind:'withdraw'},10)).toBe(3)
+  expect(transferable(f,{...order,kind:'sell'},2376)).toBe(1977)
+  expect(transferable(f,{kind:'buy',id:'seed-lettuce',quantity:1},2376)).toBe(25)
+  f.money = 3
+  expect(transferable(f,{kind:'buy',id:'seed-lettuce',quantity:1},2376)).toBe(0)
+})
+
+it('UI-03 hold samples only notify subscribers of the changed bar', () => {
+  const gather = new ProgressValue(), meal = new ProgressValue()
+  const updates:number[] = []
+  const stop = gather.subscribe(() => updates.push(gather.read()))
+  for (const value of [0,.25,.25,.75,0]) gather.update(value)
+  meal.update(.5)
+  stop()
+  gather.update(.1)
+  expect(updates).toEqual([.25,.75,0])
 })

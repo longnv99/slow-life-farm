@@ -164,11 +164,11 @@
   & .stock-detail strong {font-size:18px;background:none;padding:0}
   & .stock-detail button {width:min(100%,162px);margin:0;padding:0 6px}
   & .stock-detail button img {width:22px}
-  & .stock-grid.offers {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:7px}
-  & .stock-grid.offers button {width:100%;height:auto;min-height:65px;background:var(--paper);padding:6px}
+  & .stock-grid.offers {grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;gap:4px}
+  & .stock-grid.offers button {width:100%;height:auto;min-height:44px;background:var(--paper);padding:2px;font-size:12px}
   & .stock-grid.offers button[aria-pressed=true] {background:var(--green)}
-  & [data-shop=true] .stock-grid:not(.offers) {grid-template-columns:repeat(auto-fit,75px);grid-auto-rows:68px}
-  & [data-shop=true] .stock-grid:not(.offers) button {width:75px;height:68px;aspect-ratio:auto}
+  & [data-shop=true] .stock-grid:not(.offers) {grid-template-columns:repeat(auto-fit,minmax(56px,1fr));grid-auto-rows:56px}
+  & [data-shop=true] .stock-grid:not(.offers) button {width:100%;height:56px;aspect-ratio:auto}
   & .stock-foot {min-height:53px;gap:12px;padding:2px var(--pad);font-size:13px}
   & .stock-foot .primary {width:auto;min-width:min(28%,176px);padding:0 9px;--face:35px}
   & .stock-foot .primary img {width:22px}
@@ -199,7 +199,7 @@
     & strong {display:flex;align-items:center;justify-content:space-between;gap:3px;width:100%}
     & strong span {color:#735d30;font-size:12px}
     & div:first-of-type {justify-self:start;font-size:12px}
-    & div:last-of-type {grid-column:1/-1;width:100%;border-top:1px solid #997a4654;margin-top:5px;padding-top:7px}
+    & div:nth-of-type(2) {grid-column:1/-1;width:100%;border-top:1px solid #997a4654;margin-top:5px;padding-top:7px}
     & b {grid-column:1/-1}
   }
 }
@@ -255,7 +255,7 @@
   [data-compact] dialog.cozy {--bottom:calc(var(--sb) + 8px)}
   [data-compact] dialog.cozy.ledger {
     & .journal article {min-height:116px;padding-block:4px}
-    & .journal:not(.notes) article div:last-of-type {margin-top:2px;padding-top:3px}
+    & .journal:not(.notes) article div:nth-of-type(2) {margin-top:2px;padding-top:3px}
   }
   [data-compact] dialog.cozy.settings {
     & .panel-title {min-height:44px}
