@@ -1,5 +1,15 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 23/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 26/12/2026
+
+### D140 · 10.2 · Tinh chỉnh PR #27
+
+[Quyết định](docs/DECISIONS.md#d140) · [QA, 11 ca cũ và lệnh máy thật](docs/evidence/10.2/final/qa.md) · [Ảnh và clip](docs/evidence/10.2/final/review.html). Development và Release PARTIAL. 647 unit, 86 selector, 32 Chromium đạt (17 PASS, 15 CACHED_PASS), 3 FAIL walk và 1 FAIL khi đo nút Hiện giao diện, 90 hoãn. Giữ cổng cũ, không gộp queue khác nguồn. Phase 11 kiểm lại hành trình PB-02, P08, PA-01, P1 inventory, quyền chuột, thời lượng H17, lưu và cảm ứng trên thiết bị thật. Chưa mở 10.3.
+
+### D139 · 10.2 · UI-02
+
+[Quyết định](docs/DECISIONS.md#d139) · [Mở phiên và lựa chọn dưới khóa chuột](docs/evidence/10.2/README.md) · [Ảnh và video](docs/evidence/10.2/review.html). D85 mở bước trên 975ae53. Development PARTIAL. T2 Extended đạt 644/644 unit. Chromium đạt 24 ca, 11 FAIL hết giờ đã từng FAIL ở D137, 90 DEFERRED_HARDWARE. Queue riêng 104 ca, 17 ưu tiên và P1 inventory.
+
+Release PARTIAL. [Hồ sơ D108](docs/evidence/10.2/qa.md) ghi các lỗi, phần chưa xác minh và lệnh đối chứng Phase 11. Giữ các kết quả và queue cũ độc lập. Chờ duyệt runtime. Dừng trước 10.3.
 
 ### D138 · 10.1A · Hotfix chuyển cảnh #26
 

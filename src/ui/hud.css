@@ -46,11 +46,32 @@ main .plot-actions>button:not(:first-of-type) {background:transparent;border:non
 .plot-facts {padding:8px 4px;line-height:1.55}
 .plot-facts progress {display:block;width:100%;accent-color:var(--forest)}
 main .show-actions {position:absolute;width:130px;top:47%;right:var(--x)}
-main .supplies {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(44px,1fr));
- width:min(636px,94vw);height:196px;left:50%;top:auto;bottom:calc(3.25dvh + 92px);gap:8px;padding:12px}
-main .supplies button,main .supplies button:last-child {grid-area:auto;margin:0;height:100%;font-size:15px;justify-content:flex-start;padding:3px 9px;white-space:normal}
-main .supplies button[aria-pressed=true]::after {background:#ffcf77}
-main .supplies img {width:34px}
+main .supplies {display:flex;top:auto;bottom:calc(3.25dvh + 82px);left:50%;width:max-content;
+ height:62px;gap:4px;padding:6px 8px;overflow:visible;border-radius:20px}
+main .supplies button {position:relative;grid-area:auto;margin:0;
+ height:46px;width:46px;padding:0;white-space:nowrap;background:none;box-shadow:none;border-color:transparent}
+main .supplies button[aria-pressed=true]::after {content:none}
+main .supplies img {width:33px}
+html:not([data-compact]) main:has(.supplies) .look-hint[data-state=locked] {display:block}
+html:not([data-compact]) main:not(.hidden) .feedback.choosing {
+ display:flex;bottom:calc(3.25dvh + 192px);left:var(--x);max-width:27vw;transform:none
+}
+html:not([data-compact]) main .feedback.choosing span {font-size:13px;padding:6px 10px}
+main .supplies button b {position:absolute;right:-1px;bottom:0;padding:0 4px;font-size:12px;background:#183923;color:#fff9de;border-radius:7px}
+.supply-name {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.supply-label {position:absolute;left:50%;transform:translateX(-50%);bottom:calc(3.25dvh + 152px);
+ background:var(--hud);color:var(--light);border:1px solid #ffe7aa91;padding:5px 14px;border-radius:16px;font-size:14px;font-weight:bold;pointer-events:none}
+main.hidden .supply-label {display:none}
+main .supplies[data-input=mouse] [data-empty=true] img {opacity:.45;filter:grayscale(.55)}
+main .supplies[data-input=mouse] [data-empty=true] b {background:#575a51}
+main .supplies[data-idle]:not(:hover,:focus-within) button[aria-pressed=false] {
+ position:absolute;clip-path:inset(50%);pointer-events:none
+}
+html:not([data-compact]) main .supplies[data-idle]:not(:hover,:focus-within) {
+ padding:3px;height:52px;
+ & button[aria-pressed=true] {height:42px}
+ & + .supply-label {bottom:calc(3.25dvh + 92px);left:calc(50% + 36px);transform:none}
+}
 [data-glass=solid] main .card,[data-glass=solid] main .supplies {background:#eddfc6;backdrop-filter:none}
 @media (prefers-reduced-transparency:reduce){main .card,main .supplies{background:#eddfc6;backdrop-filter:none}}
 @media(max-width:980px),(max-height:520px){
@@ -67,7 +88,8 @@ main .supplies img {width:34px}
  main footer button {width:46px;height:46px}
  main footer .picture {width:35px}
  main .feedback {bottom:70px;max-width:46vw}
- main .supplies {bottom:72px;width:min(490px,94vw);height:168px;max-height:55dvh;gap:4px;padding:8px}
+ main .supplies {bottom:72px}
+ .supply-label {bottom:142px}
  main .supplies button,main .supplies button:last-child {font-size:13px;gap:3px;padding:3px}
  main .supplies img {width:25px}
 }
@@ -188,4 +210,51 @@ main .card .options,.meal-hud progress {margin-top:20px}
 }
 @media (any-pointer:fine) and (min-width:701px) and (orientation:landscape) {
   [data-compact] main:has(.plot-actions[data-view=actions]) .look-hint {left:28%}
+}
+
+/* Passive list while the scene owns Pointer Lock. */
+main .context-actions {
+ position:absolute;top:50%;left:calc(50% + clamp(46px,7vw,110px));transform:translateY(-50%);
+ width:min(228px,39vw);padding:8px;pointer-events:none;
+ color:var(--dark);background:linear-gradient(#fff8e7f5,#ecdabce8);backdrop-filter:blur(16px);
+ box-shadow:0 3px 0 #bc9b78,0 8px 20px #31190752;border:1px solid #fff8e7;border-radius:19px
+}
+.context-actions [role=option] {display:flex;align-items:center;gap:9px;padding:6px 10px;min-height:42px;
+ border:2px solid transparent;border-radius:13px;font-size:15px;font-weight:700}
+.context-actions [aria-selected=true] {background:linear-gradient(#657847,#263f25);border-color:#ffcf77;color:#fff8de}
+main .context-actions .picture {width:27px}
+.context-actions kbd {margin-left:auto;border:1px solid;border-radius:6px;padding:0 5px}
+.tour small,.context-actions small {position:static;display:block;text-align:center;font-size:12px;margin:6px auto 2px}
+.context-actions .plot-facts {font-size:13px;padding:4px 8px}
+@media(max-height:480px),(max-width:620px){
+ main .context-actions {left:auto;right:var(--x);width:min(206px,44vw);padding:4px}
+ .context-actions [role=option] {min-height:32px;padding:2px 4px;font-size:13px}
+ .context-actions small {display:none}
+}
+
+.scene .scene-error {z-index:3}
+.scene-error button {width:auto;padding:0 20px;margin:10px auto 0}
+dialog.cozy.pause button.tour-start {
+ position:absolute;top:16px;right:22px;min-height:44px;width:auto;padding:4px 14px;font-size:14px
+}
+main .tour {position:absolute;left:var(--x);top:calc(var(--y) + 66px);width:min(280px,32vw);
+ padding:12px 14px;border:1px solid #ffe7aa91;border-radius:20px;background:var(--hud);
+ color:var(--light);font-size:14px;box-shadow:0 4px 18px #15292335}
+.tour strong,.tour>div {display:flex;align-items:center;gap:8px}
+.tour p {margin:6px 0}
+main .tour img {width:26px}
+.tour button {width:auto;flex:1;height:44px;font-weight:bold;background:none;box-shadow:none;backdrop-filter:none}
+.tour button:last-child {background:#fff3da;color:var(--dark)}
+.tour>div {margin-top:8px}
+@media(max-height:570px),(max-width:850px),(pointer:coarse){
+ dialog.cozy.pause button.tour-start {top:2px;right:14px;padding:0 11px;font-size:13px}
+ main .tour {font-size:12px;padding:6px 9px;width:min(230px,42vw);top:calc(var(--y) + 50px)}
+ .tour>div {margin-top:3px}
+ main .tour img {width:19px}
+}
+@media(max-width:520px) {
+ main .tour {top:calc(var(--y) + 105px);width:min(290px,94vw)}
+}
+@media(max-height:380px) {
+ main .tour {width:min(278px,46vw);line-height:1.25}
 }

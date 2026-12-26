@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import type { Snapshot } from '../../src/persistence/save'
 import { worldVersion } from '../../src/persistence/world'
 import type { Farm } from '../../src/farm/farm'
@@ -58,6 +58,28 @@ export async function settingsGroup(page: Page, name: string) {
   else await panel.locator('.settings-nav').getByRole('button',{name,exact:true}).click()
 }
 
+// A live WebGL frame can outlast an actionability round trip. Read the
+// accessible target, its enabled state and centre hit in one DOM snapshot.
+// Keep native input and fail on duplicate, obscured or offscreen buttons.
+export async function hitButton(page: Page, name: string, touch = false) {
+  const target = page.getByRole('button', {name, exact:true})
+  let point: [number,number] | undefined
+  await expect.poll(async () => {
+    point = await target.evaluateAll(nodes => {
+      if (nodes.length > 1) throw Error('Ambiguous button')
+      const el = nodes[0]
+      if (!el || el.matches(':disabled') || el.closest('[aria-disabled=true]') || !el.checkVisibility()) return
+      const r = el.getBoundingClientRect()
+      const x = r.left + r.width / 2, y = r.top + r.height / 2
+      if (!r.width || !r.height || !el.contains(document.elementFromPoint(x,y))) throw Error('Obstructed button')
+      return [x,y] as [number,number]
+    })
+    return point
+  }, {message:'Hit target: ' + name}).toBeDefined()
+  if (touch) await page.touchscreen.tap(...point!)
+  else await page.mouse.click(...point!)
+}
+
 export async function utilities(page: Page) {
   const more = page.getByRole('button',{name:'Tiện ích'})
   if (await more.isVisible() && await more.getAttribute('aria-expanded')==='false') await more.click()
@@ -95,21 +117,20 @@ export async function boot(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'r
 export async function open(page: Page, fixture?: Fixture, view: 'V2' | 'V5' | 'reality' = 'V2') {
   const errors = await boot(page, fixture, view)
   await enterFarm(page)
-  await waitForWorld(page)
-  if (await page.locator('.wake-skip').count()) await waitForControls(page)
+  await waitForWorld(page, true)
   return errors
 }
 
 // A load event only covers the HTML shell. Restoration and the first screen
 // pass also run on reload. Use the same readiness barrier and action budget
 // in both cases. Never create the game's context from a test before R3F does.
-export async function waitForWorld(page: Page) {
-  await page.waitForFunction(() => {
+export async function waitForWorld(page: Page, controls = false) {
+  await page.waitForFunction(controls => {
     if (document.querySelector('.landed, .save-error')) return true
-    if (!document.querySelector('footer, .wake-skip')) return false
+    if (controls ? !document.querySelector('footer')?.checkVisibility() : !document.querySelector('footer, .wake-skip')) return false
     const gl = document.querySelector('canvas')?.getContext('webgl2')
     return !!gl && !gl.isContextLost() && !!gl.getParameter(gl.CURRENT_PROGRAM)
-  })
+  }, controls)
 }
 
 export async function waitForControls(page: Page) {
@@ -136,15 +157,33 @@ export async function porch(page: Page) {
     }
     if (!matrix) return false
     const eye = new DOMMatrix(matrix).inverse()
-    return Math.abs(eye.m41-x!)<.001 && Math.abs(eye.m43-z!)<.001 &&
+    const arrived = Math.abs(eye.m41-x!)<.001 && Math.abs(eye.m43-z!)<.001 &&
       Math.abs(Math.atan2(eye.m31,eye.m33)-yaw!)<.001
+    if (!arrived) return false
+    if (z === 0) return true
+    // Read the launcher on the same frame as the standing pose. A second
+    // protocol trip can take several WebGL frames at desktop resolution.
+    const more = document.querySelector<HTMLButtonElement>('button[aria-label="Tiện ích"]')
+    const expanded = more?.checkVisibility({visibilityProperty:true}) ? more.getAttribute('aria-expanded') : null
+    const name = expanded === 'false' ? 'Tiện ích' : 'Đặt lại góc nhìn'
+    const targets = document.querySelectorAll<HTMLButtonElement>('button[aria-label="' + name + '"]')
+    const button = targets[0]
+    if (targets.length !== 1 || !button?.checkVisibility({visibilityProperty:true}) ||
+        button.disabled || button.closest('[aria-disabled=true]')) throw Error('Unavailable button: ' + name)
+    const rect = button.getBoundingClientRect()
+    const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2
+    if (!rect.width || !rect.height || !button.contains(document.elementFromPoint(cx,cy)))
+      throw Error('Obstructed button: ' + name)
+    return {cx,cy,expanded}
   },[x,z,yaw])
-  await at(1.35,8.51,Math.atan2(1.78,6.51))
-  await utilities(page)
-  await page.getByRole('button',{name:'Đặt lại góc nhìn'}).click()
-  const more=page.getByRole('button',{name:'Tiện ích'})
-  if(await more.isVisible())await more.click()
-  await at(0,0,0)
+  const pose = await at(1.35,8.51,Math.atan2(1.78,6.51))
+  const target = await pose.jsonValue()
+  await pose.dispose()
+  if (typeof target !== 'object') throw Error('Missing P07 launcher')
+  await page.mouse.click(target.cx,target.cy)
+  if (target.expanded === 'false') await hitButton(page, 'Đặt lại góc nhìn')
+  if (target.expanded !== null) await hitButton(page, 'Tiện ích')
+  await (await at(0,0,0)).dispose()
 }
 
 export async function openAtPorch(...args: Parameters<typeof open>) {

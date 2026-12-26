@@ -1,5 +1,5 @@
 import { storage } from '../../src/config'
-import { boot, enterFarm, utilities, settingsGroup } from './support'
+import { boot, hitButton, traceOpening, enterFarm, utilities, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { openAtPorch, open, porch, controls, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
@@ -400,7 +400,7 @@ test('UI-01A desktop movement P13 denial, retry, late permission, focus and touc
   await page.mouse.up()
   await expect.poll(async () => (await eye(page)).yaw).toBeCloseTo(-.12,4)
   expect(await counts()).toEqual([1,0])
-  await page.getByRole('button',{name:'Thử lại'}).click()
+  await hitButton(page,'Thử lại')
   await expect(hint).toHaveAttribute('data-state','requesting')
   await page.keyboard.press('i')
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -423,7 +423,12 @@ test('UI-01A desktop movement P13 denial, retry, late permission, focus and touc
     } else if (reason === 'browser') await page.evaluate(() => document.exitPointerLock())
     else await page.evaluate(() => window.dispatchEvent(new Event('blur')))
     await page.mouse.up()
-    if (reason === 'blur') await page.getByRole('button',{name:'Tiếp tục',exact:true}).click()
+    if (reason === 'blur') {
+      await expect(page.getByRole('button',{name:'Tiếp tục',exact:true})).toBeFocused()
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+      expect(await counts()).toEqual([5,4])
+      await hitButton(page,'Tiếp tục')
+    }
     // Read all three postconditions on the same browser turn.
     await expect.poll(() => page.evaluate(() => ({
       unlocked: !document.pointerLockElement,
@@ -432,6 +437,9 @@ test('UI-01A desktop movement P13 denial, retry, late permission, focus and touc
     }))).toEqual({unlocked:true,hint:'unlocked',acted:false})
   }
   expect(await counts()).toEqual([5,4])
+  await page.mouse.click(410,320)
+  await expect(hint).toHaveAttribute('data-state','locked')
+  expect(await counts()).toEqual([6,4])
   expect(errors).toEqual([])
 })
 
@@ -536,4 +544,241 @@ test('UI-01A desktop movement P13 fishing activation, interrupted charge and del
   await page.mouse.click(368,210,{button:'right'})
   await expect(line).toHaveAttribute('data-phase','Idle')
   expect(errors).toEqual([])
+})
+
+test('UI-02 desktop movement P13 compact mouse tutorial and idle strip', {tag:'@cloud'}, async ({page},info) => {
+  const errors = await mouseLook(page, true)
+  await page.mouse.click(220,185)
+  await expect.poll(() => locked(page)).toBe(true)
+  await page.keyboard.press('F1')
+  await expect(page.locator('.tour')).toContainText('Nhấp vào cảnh')
+  await expect(page.locator('.tour')).toContainText('W A S D')
+  if (process.env.FARM_REVIEW) await page.screenshot({path:info.outputPath('guide.png')})
+  await page.keyboard.press('F1')
+  await page.keyboard.press('3')
+  const strip = page.locator('.supplies')
+  await expect(strip.locator('button')).toHaveCount(9)
+  await expect(strip).toHaveAttribute('data-idle','')
+  const width = await strip.evaluate(el=>el.getBoundingClientRect().width)
+  expect(width).toBeLessThan(90)
+  if (process.env.FARM_REVIEW) await page.screenshot({path:info.outputPath('idle.png')})
+  await page.mouse.wheel(0,100)
+  await expect(strip.locator('[aria-pressed=true]')).toContainText('Cà rốt')
+  await page.keyboard.press('2')
+  await expect(strip).toHaveCount(0)
+  expect(await locked(page)).toBe(true)
+  expect(errors).toEqual([])
+})
+
+test('UI-02 desktop movement P13 plot wheel and seed strip under native lock', async ({page}) => {
+  test.setTimeout(390_000)
+  const farm = createFarm()
+  farm.plots['plot-2']!.tilled = true
+  await trackScene(page)
+  await page.setViewportSize({width:960,height:540})
+  await page.addInitScript(key => localStorage.setItem(key,JSON.stringify({
+    schemaVersion:1, savedAt:1, revision:1, data:{sensitivity:1,wake:false}
+  })), storage.settings)
+  const errors = await boot(page, farm, 'V2', true)
+  await settingsGroup(page,'Điều khiển')
+  await page.getByLabel('Góc nhìn bằng chuột').selectOption('free')
+  await page.keyboard.press('Escape')
+  await page.setViewportSize({width:320,height:180})
+  await page.evaluate(() => document.querySelector<HTMLButtonElement>('.landing .primary')!.click())
+  // Navigate by the actual view matrix. This is an input test, with no
+  // walk-time assertion. PB-02 and P08 measure movement separately.
+  await page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame)
+    const key = (code:string, down:boolean) => window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code}))
+    const view = () => new DOMMatrix((window as Window & { view?: number[] }).view).inverse()
+    while (!document.querySelector('footer')) await frame()
+    document.querySelector<HTMLButtonElement>('[aria-label="Đặt lại góc nhìn"]')!.click()
+    while (Math.abs(view().m41)+Math.abs(view().m43) > .001) await frame()
+    key('ShiftLeft',true)
+    for (const [code,done] of [
+      ['KeyW', () => view().m43 < -4.1],
+      ['KeyD', () => view().m41 > 10.36],
+      ['KeyS', () => view().m43 > -4.16],
+    ] as const) {
+      key(code,true)
+      while (!done()) await frame()
+      key(code,false)
+      let last = ''
+      for (;;) {
+        await frame()
+        const v = view()
+        const now = v.m41 + ':' + v.m43
+        if (last === now) break
+        last = now
+      }
+    }
+    key('ShiftLeft',false)
+  })
+  await page.setViewportSize({width:960,height:540})
+  const pos = await eye(page)
+  console.log('garden',pos)
+  await page.mouse.click(pos.x>11.09?890:70,175)
+  await expect.poll(()=>locked(page)).toBe(true)
+  const yaw = Math.atan2(pos.x-11.09,pos.z+2)
+  const pitch = Math.atan2(.61-pos.y,Math.hypot(pos.x-11.09,pos.z+2))
+  await page.mouse.move((pos.x>11.09?890:70)-Math.round(yaw/.003),175-Math.round((.105+pitch)/.003))
+  console.log('aim',await eye(page))
+  // CDP takes absolute screen coordinates even while native lock is in
+  // effect. Keep wheel events inside the canvas after the 180° turn.
+  const cdp = await page.context().newCDPSession(page)
+  const wheel = (deltaY:number) => cdp.send('Input.dispatchMouseEvent',
+    {type:'mouseWheel',x:480,y:270,deltaX:0,deltaY})
+  const menu = page.locator('.context-actions')
+  const active = menu.locator('[aria-selected=true]')
+  await expect(active).toContainText('Chọn hạt')
+  await wheel(100)
+  await expect(active).toContainText('Tưới nước')
+  if (process.env.FARM_REVIEW) await page.screenshot({path:test.info().outputPath('plot.png')})
+  await wheel(-100)
+  await expect(active).toContainText('Chọn hạt')
+  await page.keyboard.press('e')
+  const selected = page.locator('.supplies [aria-pressed=true]')
+  await expect(selected).toContainText('Xà lách')
+  await expect(menu).toHaveCount(0)
+  await wheel(100)
+  await Promise.all([
+    expect(selected).toContainText('Cà rốt'),
+    process.env.FARM_REVIEW && page.screenshot({path:test.info().outputPath('seed.png')}),
+  ])
+  expect(await locked(page)).toBe(true)
+  await page.keyboard.press('3')
+  await expect(selected).toContainText('Cà chua')
+  await wheel(-100)
+  await expect(selected).toContainText('Cà rốt')
+  expect((await snapshot(page))!.data.inventory).toEqual(farm.inventory)
+  await page.mouse.down()
+  await page.mouse.up()
+  // Switch back immediately, including while the inventory commit is in
+  // flight. A hand action becomes available only on the committed plot.
+  await page.keyboard.press('1')
+  await expect(page.locator('.supplies')).toHaveCount(0)
+  // Read through a separate IndexedDB connection before checking the
+  // committed HUD. While the writer is pending the choices must stay hidden.
+  const pending = await page.evaluate(() => ({
+    saving: document.querySelector('.feedback')?.textContent?.includes('Đang lưu túi đồ'),
+    menu: !!document.querySelector('.context-actions'),
+  }))
+  if (pending.saving) expect(pending.menu).toBe(false)
+  const stored = (await snapshot(page))!.data
+  expect(stored.plots['plot-2']!.cropId).toBe('carrot')
+  expect(stored.inventory['seed-carrot']).toBe(farm.inventory['seed-carrot']!-1)
+  await expect(active).toContainText('Tưới nước')
+  await expect(page.locator('.inspector')).toContainText('Cà rốt · Đã gieo')
+  await page.mouse.down()
+  await page.mouse.up()
+  await expect(page.locator('footer button[aria-pressed=true]')).toHaveAccessibleName('Bình tưới')
+  await page.keyboard.press('3')
+  await expect(selected).toContainText('Cà rốt')
+  expect(await locked(page)).toBe(true)
+  await cdp.detach()
+  await page.keyboard.press('i')
+  await expect(page.locator('.inventory')).toBeVisible()
+  expect(await locked(page)).toBe(false)
+  await page.keyboard.press('Escape')
+  expect(await locked(page)).toBe(false)
+  expect(errors).toEqual([])
+})
+
+for (const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
+  test.use({viewport: touch ? {width:667,height:375} : {width:800,height:530}, hasTouch:touch, isMobile:touch})
+  test('UI-02 U01 U04 U08 H17 and H08 with system reduction overridden',async({page},info)=>{
+    test.setTimeout(390_000)
+    await trackScene(page)
+    await traceOpening(page)
+    await page.emulateMedia({reducedMotion:'reduce'})
+    const errors = await boot(page,touch ? undefined : createFarm(),'V2',true)
+    const btn = (name:string) => page.getByRole('button',{name,exact:true})
+    // As in the V3.3 journeys, hit the exposed centre with real input.
+    // This avoids waiting for several identical frames in the live 3D view.
+    const press = (name:string) => hitButton(page,name,touch)
+    const shot = (name:string) => process.env.FARM_REVIEW && page.screenshot({path:info.outputPath(name+'.png')})
+    await shot('home')
+    await settingsGroup(page,'Chuyển động')
+    await page.getByLabel('Giảm chuyển động toàn cục').selectOption('off')
+    await press('Giảm rung camera')
+    await expect(btn('Giảm rung camera')).toHaveAttribute('aria-pressed','true')
+    await page.evaluate(() => Promise.all(document.getAnimations().filter(a=>a instanceof CSSTransition).map(a=>a.finished)))
+    await shot('motion')
+    await press('Quay lại')
+    await press(touch?'Chơi mới':'Tiếp tục')
+    // Keep the target viewport for the opening and all UI checks. The
+    // intermediate walk measures position only, independent of frame rate.
+    const viewport = page.viewportSize()!
+    await page.locator('footer').waitFor()
+    await page.setViewportSize({width:384,height:216})
+    const trace = await page.evaluate(async () => {
+      const frame = () => new Promise(requestAnimationFrame)
+      const marks = ['farm:enter','farm:frame','H17:start','H17:complete'].map(n=>performance.getEntriesByName(n)[0]!.startTime)
+      const key = (code:string, down:boolean) => window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code}))
+      const eye = () => new DOMMatrix((window as Window & {view?:number[]}).view).inverse()
+      const moved = performance.now()
+      key('ShiftLeft',true)
+      key('KeyW',true)
+      while(eye().m43>5.8) await frame()
+      key('ShiftLeft',false)
+      while(eye().m43>4.02) await frame()
+      key('KeyW',false)
+      for (let n=0; n<4; n++) await frame()
+      return {marks,moved,x:eye().m41,z:eye().m43}
+    })
+    console.log('opening',JSON.stringify(trace))
+    expect(trace.marks[3]!-trace.marks[2]!).toBeGreaterThanOrEqual(4800)
+    // Turn parallel to the front wall, then approach H08 and light it.
+    const rotate = async (dx:number,dy:number) => {
+      const x=144, y=82
+      if (touch) {
+        const cdp = await page.context().newCDPSession(page)
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx,y:y+dy}]})
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+        await cdp.detach()
+      } else {
+        await page.mouse.move(x,y)
+        await page.mouse.down()
+        await page.mouse.move(x+dx,y+dy)
+        await page.mouse.up()
+      }
+    }
+    for (let i=0;i<3;i++) await rotate(204,32)
+    const pos = await page.evaluate(async()=>{
+      const frame = () => new Promise(requestAnimationFrame)
+      const eye = () => new DOMMatrix((window as Window & {view?:number[]}).view).inverse()
+      const key = (down:boolean) => window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code:'KeyW'}))
+      await frame()
+      key(true)
+      while(eye().m41<1.98) await frame()
+      key(false)
+      for(let n=0;n<5;n++) await frame()
+      return [eye().m41,eye().m43]
+    })
+    await page.setViewportSize(viewport)
+    console.log('hearth',pos)
+    await expect(page.locator('.feedback')).toContainText('Nhóm lửa')
+    if(touch) await press('Tương tác')
+    else await page.keyboard.press('e')
+    await expect(page.locator('.feedback')).toContainText('Tắt · Lò')
+    await page.evaluate(async()=>{for(let i=0;i<6;i++) await new Promise(requestAnimationFrame)})
+    await press('Tạm dừng')
+    await settingsGroup(page,'Chuyển động')
+    await btn('Lửa và khói').scrollIntoViewIfNeeded()
+    await press('Lửa và khói')
+    await expect(btn('Giảm rung camera')).toHaveAttribute('aria-pressed','true')
+    await btn('Giảm rung camera').scrollIntoViewIfNeeded()
+    await press('Giảm rung camera')
+    await expect(btn('Lửa và khói')).toHaveAttribute('aria-pressed','false')
+    await expect(btn('Giảm rung camera')).toHaveAttribute('aria-pressed','false')
+    await press('Quay lại')
+    await press('Hướng dẫn')
+    await expect(page.locator('.tour')).toContainText('1/6')
+    await shot('guide')
+    await press('Bỏ qua')
+    await expect(page.locator('.tour')).toHaveCount(0)
+    expect(await page.evaluate(()=>['H17:start','H17:complete'].map(n=>performance.getEntriesByName(n).length))).toEqual([1,1])
+    expect(errors).toEqual([])
+  })
 })

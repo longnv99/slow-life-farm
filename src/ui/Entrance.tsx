@@ -1,3 +1,4 @@
+import { Component, type ReactNode } from 'react'
 import { Picture } from './cozy/Cozy'
 import type { PlayRequest } from './play'
 import './entrance.css'
@@ -31,4 +32,18 @@ export function Loading({checking=false}:{checking?:boolean}) {
       <progress aria-label="Đang tải"/>
     </div>
   </div>
+}
+
+// A failed lazy chunk (e.g. an interrupted download) must not leave an
+// endless loading veil or create another play request on its own.
+export class SceneBoundary extends Component<{children: ReactNode}> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return {failed:true} }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return <div className="entrance scene-error"><section className="opening-status" role="alert">
+      Không thể mở cảnh 3D. Kiểm tra kết nối và tải lại để về menu.
+      <button onClick={()=>location.reload()}>Tải lại</button>
+    </section></div>
+  }
 }

@@ -8,17 +8,25 @@ async function openLake(page: Page, view = 'V2', low = false) {
   page.on('pageerror', err => errors.push(err.message))
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.location().url + " " + msg.text()) })
   await page.goto('/?env='+view+(low ? '&quality=low' : ''))
+  // Observe the HUD commit itself and both subsequent frames, rather than
+  // starting the two-frame check one or more GPU passes after the commit.
+  const rendered = page.evaluate(() => new Promise<boolean>(resolve => {
+    const observer = new MutationObserver(() => {
+      if (!document.querySelector('footer')) return
+      observer.disconnect()
+      const canvas = document.querySelector('canvas')
+      const gl = canvas?.getContext('webgl2')
+      if (!canvas || !gl || gl.isContextLost() || !gl.getParameter(gl.CURRENT_PROGRAM)) return resolve(false)
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const rect = canvas.getBoundingClientRect()
+        resolve(canvas.isConnected && canvas.checkVisibility({visibilityProperty:true}) &&
+          rect.width > 0 && rect.height > 0 && !gl.isContextLost())
+      }))
+    })
+    observer.observe(document.body,{childList:true,subtree:true})
+  }))
   await enterFarm(page)
-  await page.waitForFunction(() => {
-    if (!document.querySelector('footer')) return false
-    const gl = document.querySelector('canvas')?.getContext('webgl2')
-    if (!gl || gl.isContextLost() || !gl.getParameter(gl.CURRENT_PROGRAM)) return false
-    return new Promise<boolean>(resolve =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))
-  })
-  // Probe visibility after the first screen passes. The canvas can mount
-  // before shader compilation blocks Playwright's actionability checks.
-  await expect(page.locator('canvas')).toBeVisible({timeout: 15000})
+  expect(await rendered).toBe(true)
   expect(errors).toEqual([])
   return errors
 }

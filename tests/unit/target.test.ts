@@ -3,13 +3,40 @@ import { describe, expect, it, vi } from 'vitest'
 import { FixedLoop } from '../../src/core/loop'
 import { homePose } from '../../src/core/preview'
 import { FarmSession } from '../../src/farm/session'
-import { Input } from '../../src/input/input'
+import { plotActions } from '../../src/farm/plotActions'
+import { createFarm } from '../../src/farm/farm'
+import { crops } from '../../src/farm/config'
+import { choiceIndex, Input } from '../../src/input/input'
 import { defaultControls, validControls } from '../../src/input/controls'
 import { Interaction } from '../../src/world/interaction'
 import { bodies, glassDoor, player, type Body } from '../../src/world/layout'
 import { TargetPicker } from '../../src/world/target'
 import { focusMark } from '../../src/render/focus'
 import { expanded } from '../fullFarm'
+
+it('UI-02 follows the selected action through ripening, feeding and watering cooldown', () => {
+  const farm = createFarm()
+  farm.inventory.fertilizer = 1
+  const plot = farm.plots['plot-2']!
+  plot.tilled = true
+  plot.cropId = 'lettuce'
+  const options = (time:number) => [...Object.entries(plotActions(farm,plot,time))
+    .filter(([,available]) => available).map(([id]) => [id,true] as const), ['inspect',true] as const] as const
+  const selected = (id:string, time = 0) => {
+    const rows = options(time)
+    return rows[choiceIndex(rows, id)]![0]
+  }
+  expect(selected('plot:feed')).toBe('plot:feed')
+  plot.fertilized = true
+  expect(selected('plot:feed')).toBe('plot:water')
+  plot.growthMinutes = crops.lettuce.minutes
+  expect(options(0)[0]![0]).toBe('plot:pick')
+  expect(selected('plot:water')).toBe('plot:water')
+  plot.wateredAt = 0
+  expect(selected('plot:water')).toBe('plot:pick')
+  expect(selected('inspect')).toBe('inspect')
+  expect(selected('inspect',2)).toBe('inspect')
+})
 
 const eye = { ...homePose(), pitch: 0 }
 const dt = 1 / 60

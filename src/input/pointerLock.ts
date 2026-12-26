@@ -158,7 +158,13 @@ export class PointerLook {
     if (this.legacyError && document.pointerLockElement === this.area) this.sync()
     if (this.locked) return false
     // Native ownership can change before the queued change event arrives.
-    if (this.exiting || this.state === 'locked') this.sync()
+    if (this.state === 'locked') {
+      // This press began during loss of ownership. Never use it as a
+      // fresh request or as a Drag click after the interrupt.
+      this.sync()
+      return true
+    }
+    if (this.exiting) this.sync()
     if (this.state === 'unsupported' || (this.state === 'denied' && !retry)) return false
     if (this.state !== 'unlocked' && this.state !== 'denied') return true
     if (event.pointerType !== 'mouse' || !event.isTrusted || event.button !== 0 ||

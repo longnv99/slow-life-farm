@@ -54,6 +54,7 @@ export class FarmSession {
   private loaded = false
   private trading = false
   private openPanel: (panel: Panel) => void
+  savedAt = 0
   private lastSaved = 0
   private committed = this.farm
   private notify: () => void
@@ -85,6 +86,7 @@ export class FarmSession {
         if (!this.repository.readOnly) this.fishing.restore(this.farm.pendingCatch)
         this.agents = this.farm.herd.animals.map((a, i) => new Agent(a, i))
         this.time = this.lastSaved = this.farm.activeSeconds
+        this.savedAt = saved.savedAt
         this.revision = saved.revision
       }
       this.fixtures.gate.reset(this.farm.herd.open)
@@ -470,7 +472,7 @@ export class FarmSession {
 
   get canReplace() {
     return (
-      !this.creative && !!this.repository?.replace && (this.status === 'ready' || (!this.loaded && this.status === 'error'))
+      !this.creative && !this.farm.pendingCatch && !this.savingCatch && !!this.repository?.replace && (this.status === 'ready' || (!this.loaded && this.status === 'error'))
     )
   }
 
@@ -531,6 +533,7 @@ export class FarmSession {
         batch = this.contacts.snapshot()
         const saved = await repository.commit(snapshot, this.revision)
         this.contacts.settle(batch, saved.revision, this.time)
+        this.savedAt = saved.savedAt
         this.revision = saved.revision
         const inventoryChanged = this.committed.inventory !== snapshot.inventory
         const previous = this.committed

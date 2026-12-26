@@ -195,3 +195,22 @@ it('10.1 separates legacy steady, OS preference, camera motion and independent e
   expect(eye.fov).toBeGreaterThan(70)
   expect(eye.y).toBeCloseTo(land.level+player.eye+p.lift,5)
 })
+
+it('UI-02 preserves every group and legacy override independently of the system preference', () => {
+  for (const steady of [true,false,undefined]) {
+    let value = JSON.stringify({schemaVersion:1,revision:1,savedAt:1,data:{sensitivity:1,steady}})
+    vi.stubGlobal('localStorage',{getItem:()=>value,setItem:(_:string,v:string)=>{value=v}})
+    const initial = loadSettings()
+    expect(initial.reduction).toBe(steady === undefined ? 'system' : steady ? 'on' : 'off')
+    expect(initial.legacy).toBe(steady !== undefined)
+    for (const reduction of ['system','on','off'] as const) {
+      for (const system of [false,true]) {
+        const global = reduction === 'system' ? system : reduction === 'on'
+        const prefs = {...initial,reduction,hearth:false,cameraStill:false,hands:true,nature:false}
+        expect(saveSettings(1,false,global,loadSettings().revision,prefs)).toBe(true)
+        expect(appliedMotion(loadSettings(),system)).toEqual({global,camera:global,nature:true,hearth:true,hands:global})
+        expect(loadSettings()).toMatchObject({legacy:false,wake:true,hearth:false,nature:false,hands:true,reduction})
+      }
+    }
+  }
+})

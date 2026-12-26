@@ -1,4 +1,4 @@
-import { useLayoutEffect, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 
 const compact = matchMedia('(pointer: coarse), (max-width: 760px), (max-height: 520px)')
 function subscribe(refresh: () => void) {
@@ -7,6 +7,27 @@ function subscribe(refresh: () => void) {
 }
 export function useCompact() {
   return useSyncExternalStore(subscribe, () => compact.matches)
+}
+
+// Viewport size changes layout only. On hybrid devices follow the most
+// recent physical pointer, even if the next panel mounts after the gesture.
+const coarse = matchMedia('(pointer: coarse)')
+export function useTouchInput() {
+  const [touch, setTouch] = useState(() => coarse.matches)
+  useLayoutEffect(() => {
+    const reset = () => setTouch(coarse.matches)
+    const detect = (event: PointerEvent) => {
+      if (!event.isTrusted || !event.pointerType) return
+      setTouch(event.pointerType !== 'mouse')
+    }
+    coarse.addEventListener('change', reset)
+    window.addEventListener('pointerdown', detect, true)
+    return () => {
+      coarse.removeEventListener('change', reset)
+      window.removeEventListener('pointerdown', detect, true)
+    }
+  }, [])
+  return touch
 }
 
 // Safari can move or shrink the visible area independently of the layout

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.2 · Chọn thao tác và hạt giống</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:2vw;max-width:1550px;background:#f5efdf;color:#20382b;font:16px/1.55 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.16}
+h1{font-size:clamp(28px,4vw,48px);margin:.35em 0}
+h2{font-size:26px;margin:1.5em 0 .35em}
+header{border-left:5px solid #8a6735;padding:0 1em}
+a{color:#37603a}p{max-width:88ch}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px}
+figure{margin:0;background:#183528;color:#fff6e2;border-radius:18px;overflow:hidden}
+figcaption{padding:12px 18px}
+img,video{width:100%;height:auto;display:block}
+b{color:#ffdc93}
+</style>
+<header>Slow Life · UI-02 · Playwright / WebGL2
+<h1>Giữ chuột trong cảnh</h1>
+<a href="README.md">Cách kiểm</a> · <a href="qa.md">Kết quả và giới hạn</a></header>
+<h2>01 · Nhắm vào cùng ô đã xới</h2>
+<p>Bàn tay trống. Sau khi khóa chuột, lăn xuống một nấc. Chọn ảnh để xem kích thước gốc.</p>
+<section>
+<figure><a href="before-plot.webp"><img src="before-plot.webp" alt="Bảng thao tác cũ vẫn chọn hạt"></a><figcaption><b>Trước · 975ae53</b> · Lựa chọn vẫn là Chọn hạt.</figcaption></figure>
+<figure><a href="after-plot.webp"><img src="after-plot.webp" alt="Dòng Tưới nước được tô đậm cạnh tâm"></a><figcaption><b>Sau · 10.2</b> · Tưới nước được chọn. E hoặc nhấp trái để xác nhận.</figcaption></figure>
+</section>
+<h2>02 · Đổi từ xà lách sang cà rốt</h2>
+<p>Lăn trong khi cầm túi. Đối chiếu tên, số lượng và vị trí tâm. Việc đổi giống không dùng hạt.</p>
+<section>
+<figure><a href="before-seed.webp"><img src="before-seed.webp" alt="Lưới cũ ba hàng ba cột"></a><figcaption><b>Trước</b> · Bảng 3 × 3 vẫn chọn xà lách.</figcaption></figure>
+<figure><a href="after-seed.webp"><img src="after-seed.webp" alt="Thanh ngang phía trên công cụ"></a><figcaption><b>Sau</b> · Thanh ngang, tên và số lượng. <a style="color:inherit" href="idle.webp">Xem khi thu gọn.</a></figcaption></figure>
+</section>
+<h2>03 · Thao tác dưới Pointer Lock</h2>
+<p>Video không âm thanh. Đã cắt quãng đi bộ. Tốc độ phát được ghi theo thời gian quay trên SwiftShader. Số khung thấp khi kết xuất bằng phần mềm không đại diện GPU thật.</p>
+<section>
+<figure><video controls playsinline preload="metadata" src="before.mp4"></video><figcaption><b>Trước · ×4</b> · Hai lần lăn chuột, không đổi lựa chọn.</figcaption></figure>
+<figure><video controls playsinline preload="metadata" src="after.mp4"></video><figcaption><b>Sau · ×4</b> · Chọn thao tác, đổi hạt và gieo đúng một hạt.</figcaption></figure>
+</section>
+<h2>04 · Thức giấc, lò sưởi và hướng dẫn</h2>
+<p>Hệ điều hành giả lập giảm chuyển động. Trong game chọn Tắt cho giảm toàn cục và bật Giảm rung camera. Sau khi nhóm lò, mở cài đặt để tắt Lửa và khói và đổi lại camera. Phát lại hướng dẫn từ Pause. Hai đoạn ghép tại lò từ hai lượt kiểm, có bỏ thời gian chờ và thay đổi tốc độ. Xem chi tiết trong hồ sơ QA.</p>
+<section>
+<figure><video controls playsinline preload="metadata" src="desktop.mp4"></video><figcaption><b>Desktop · Tiếp tục</b> · Kéo chuột và dùng phím tương tác.</figcaption></figure>
+<figure><video controls playsinline preload="metadata" src="touch.mp4"></video><figcaption><b>Touch giả lập · Chơi mới</b> · Vuốt và chạm nút tương tác.</figcaption></figure>
+<figure><a href="motion.webp"><img src="motion.webp" alt="Cài đặt chuyển động"></a><figcaption>Sáu lựa chọn trong Cài đặt. <a style="color:inherit" href="pause.webp">Xem Tạm dừng.</a></figcaption></figure>
+<figure><a href="guide.webp"><img src="guide.webp" alt="Hướng dẫn trên màn hình ngang"></a><figcaption>Hướng dẫn trong cảnh trên màn hình cảm ứng giả lập.</figcaption></figure>
+</section>
+</html>
