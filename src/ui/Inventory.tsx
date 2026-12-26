@@ -46,12 +46,17 @@ function Quantity({ number, change, maximum, busy }: {
   number: string; change: (value: string) => void; maximum: number; busy: boolean
 }) {
   const value = /^\d+$/.test(number) ? Number(number) : 0
-  return <div className="quantity">
+  return <div className="quantity" role="group" aria-label="Điều chỉnh lượng" tabIndex={-1}>
 
     <button aria-label="Giảm" aria-disabled={busy || value <= 1} title="Tối thiểu 1"
       onClick={() => { if (!busy && value > 1) change(String(value - 1)) }}>−</button>
     <input aria-label="Số lượng" inputMode="numeric" enterKeyHint="done" maxLength={6} value={number} disabled={busy}
-      onKeyDown={e=>{if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.currentTarget.blur()}}
+      onKeyDown={e=>{
+        if (e.key !== 'Enter' || e.nativeEvent.isComposing) return
+        e.preventDefault()
+        // Dismiss the mobile keyboard without submitting or losing dialog focus.
+        e.currentTarget.parentElement?.focus({preventScroll:true})
+      }}
       onChange={e => change(e.target.value)} />
     <button aria-label="Tăng" aria-disabled={busy || value >= maximum} title={'Tối đa ' + maximum}
       onClick={() => { if (!busy && value < maximum) change(String(value + 1)) }}>+</button>
@@ -86,15 +91,23 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   const [summary, showSummary] = useState(false)
   const [support, showSupport] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
+  const supportTrigger = useRef<HTMLButtonElement>(null)
   const dismiss = useRef<HTMLButtonElement>(null)
   const inside = summary || support
+  const returning = useRef<'support' | 'summary' | null>(null)
   useLayoutEffect(() => {
     if (inside) dismiss.current?.focus()
+    else if (returning.current) {
+      // Restore during the commit. The next key can arrive before a frame.
+      const origin = returning.current === 'support' ? supportTrigger : trigger
+      returning.current = null
+      origin.current?.focus()
+    }
   }, [inside])
   function returnToItems() {
+    returning.current = support ? 'support' : 'summary'
     showSummary(false)
     showSupport(false)
-    requestAnimationFrame(() => trigger.current?.focus())
   }
   const [expanding, expand] = useState(false)
   const [second, setSecond] = useState(!!ingredient)
@@ -108,6 +121,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   const message = result?.message
   const previous = confirmed && catalog.find(i => i.id === confirmed.id)
   const grid = useRef<HTMLDivElement>(null)
+  const focusBatch = useRef(false)
   const kind = shop ? (second ? 'sell' : 'buy') : second ? 'withdraw' : 'deposit'
   const stock = kind === 'withdraw' ? farm.storage : farm.inventory
   const list = catalog.filter((item) =>
@@ -137,7 +151,11 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   }, [message, busy])
   useLayoutEffect(() => {
     if (grid.current && !inside) {
-      const current = grid.current.querySelector('[aria-pressed=true]')
+      const current = grid.current.querySelector<HTMLButtonElement>('[aria-pressed=true]')
+      if (focusBatch.current) {
+        focusBatch.current = false
+        current?.focus({preventScroll:true})
+      }
       if (current && current !== grid.current.firstElementChild) current.scrollIntoView({block:'nearest'})
       else grid.current.scrollTop = 0
     }
@@ -182,7 +200,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
     if (!busy) returnToItems()
   }}>
     {summary && <div className="panel-title"><h2 id="pause-heading">Tổng hợp nông trại</h2>
-      <button ref={dismiss} className="back" disabled={busy} onClick={returnToItems}>Quay lại</button></div>}
+      <button data-dismiss="" ref={dismiss} className="back" disabled={busy} onClick={returnToItems}>Quay lại</button></div>}
     {summary ? <div className="stock-summary">
 
       <h3>Đàn vật nuôi · {farm.herd.animals.length}/16</h3>
@@ -194,7 +212,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
       </div>
       <Bag farm={farm}/>
     </div> : <div className="relief"><Picture name="lettuce"/><h2 id="pause-heading">Hạt giống hỗ trợ</h2><p>Bạn có thể nhận {balance.relief} hạt xà lách miễn phí.</p>
-      <div className="pair"><button ref={dismiss} disabled={busy} onClick={returnToItems}>Quay lại</button><button className="primary" disabled={!ready || !gift || !gift.ok} onClick={e=>void submit('relief', e.detail)}>
+      <div className="pair"><button data-dismiss="" ref={dismiss} disabled={busy} onClick={returnToItems}>Quay lại</button><button className="primary" disabled={!ready || !gift || !gift.ok} onClick={e=>void submit('relief', e.detail)}>
         Nhận {balance.relief} hạt xà lách</button></div><Toast>{busy?"Đang lưu…":message}</Toast></div>}
   </div>
   const tabs = (
@@ -324,6 +342,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
           )}
           {!pending && confirmed?.kind === 'deposit' && confirmed.quantity > 1 &&
             <button className="reverse" onClick={() => {
+              focusBatch.current = true
               setSecond(true)
               choose(confirmed.id, confirmed.quantity)
             }}>Xem lô vừa cất · ×{confirmed.quantity}</button>}
@@ -332,7 +351,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
       <div className="stock-foot">
         <div className="balance" data-message={!!(status || gift || pending)} ref={receipt} tabIndex={-1}>
           <Toast>{status || (gift && !gift.ok ? gift.message : '')}</Toast>
-          {gift && gift.ok && <button disabled={busy} onClick={()=>showSupport(true)}>Hạt giống hỗ trợ</button>}
+          {gift && gift.ok && <button ref={supportTrigger} disabled={busy} onClick={()=>showSupport(true)}>Hạt giống hỗ trợ</button>}
           {!status && !gift && (shop ? <><b>{expanding?'Mở rộng nông trại':second?'Bán từ túi':'Mua vật tư'}</b><br/>{bag}</> :
             <>{pending ? room ? 'Đã có chỗ cho cá' : 'Túi đầy · Cá đang chờ' : bag}<br/>{pending ? 'Chỉ cất vào kho' : home}</>)}
         </div>

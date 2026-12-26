@@ -66,6 +66,8 @@ export class FarmAudio {
   private nextStep = 0
   private nextReel = 0
 
+  private unlockFailed = false
+  get blocked() { return this.unlockFailed || !window.AudioContext }
   get muted() { return this.mix.muted || !this.mix.master }
   configure(mix: Mix) {
     this.mix = mix
@@ -105,6 +107,7 @@ export class FarmAudio {
       try {
         ctx = this.prepared ?? new AudioContext()
       } catch {
+        this.unlockFailed = true
         return // Unavailable audio must not prevent gameplay.
       }
       delete this.prepared
@@ -114,7 +117,12 @@ export class FarmAudio {
       const data = this.noise.getChannelData(0)
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
     }
-    if (this.context.state !== 'running') void this.context.resume().catch(() => {})
+    const ctx = this.context
+    if (ctx.state === 'running') this.unlockFailed = false
+    else void ctx.resume().then(
+      () => { if (this.context === ctx) this.unlockFailed = false },
+      () => { if (this.context === ctx) this.unlockFailed = true },
+    )
   }
 
   pause() {

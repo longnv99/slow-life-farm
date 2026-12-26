@@ -162,7 +162,7 @@ for (const touch of [false, true])
       await expect.poll(async () => (await snapshot(page))!.data.pendingCatch).toBeNull()
       await page.reload()
       await enterFarm(page)
-      await button(page, 'Sổ câu cá').click()
+      await button(page, 'Nhật ký ven hồ').click()
       await expect(page.locator('.journal')).toContainText(
         touch ? 'Bắt 1 · Giữ 0 · Thả 1' : 'Bắt 1 · Giữ 1 · Thả 0',
       )

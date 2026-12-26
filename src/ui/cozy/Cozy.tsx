@@ -77,3 +77,39 @@ export function Continue({ onClick }: { onClick: () => void }) {
     {useCompact() && <Picture name="playGold"/>}Tiếp tục
   </button>
 }
+
+// Native Back/cancel can target the dialog itself, bypassing the focused child.
+// Only the safe action in the innermost layer opts into dismissal.
+export function dismissLayer(dialog: HTMLDialogElement) {
+  const cancel = dialog.querySelector<HTMLButtonElement>('button[data-dismiss]')
+  if (!cancel) return false
+  cancel.click()
+  return true
+}
+
+export function menuKeys(event: React.KeyboardEvent) {
+  if (event.defaultPrevented || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+  const dialog = (event.target as Element).closest('dialog[open]')
+  // Holding Enter must never activate the next layer. App guards Esc at window.
+  if (event.repeat && event.key === 'Enter' &&
+      (dialog || (event.target as Element).closest('nav'))) {
+    event.preventDefault()
+    return
+  }
+  if (!dialog || event.key !== 'Tab') return
+  // Preserve native navigation inside the panel, including from a receipt
+  // with tabindex=-1. At the ends browsers can otherwise focus their toolbar.
+  const stops = Array.from(dialog.querySelectorAll<HTMLElement>('button,input,select,textarea,a[href],summary,[tabindex]'))
+    .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+      el.getClientRects().length && getComputedStyle(el).visibility === 'visible')
+  const first = stops[0], last = stops.at(-1)
+  const edge = event.shiftKey ? first : last
+  const direction = event.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING
+  // A programmatically focused receipt can also sit beyond the last button.
+  const active = event.target as Element
+  if (!edge || active === dialog || !(active.compareDocumentPosition(edge) & direction)) {
+    event.preventDefault()
+    const target = event.shiftKey ? last : first
+    target?.focus()
+  }
+}

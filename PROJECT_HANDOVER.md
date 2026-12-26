@@ -1,11 +1,18 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 26/12/2026
 
+### D145 · Accessibility & Interaction Polish · Gate 10
+
+Chủ dự án duyệt merge [#29](https://github.com/longnv99/slow-life-farm/pull/29) tại `29e6056`, chỉ mở phần độc lập 10.5 theo [D85 và D145](docs/DECISIONS.md#d145). Nhánh `phase/10.5-accessibility`, session `access105`. [Hướng dẫn thử và so với 10.0](docs/evidence/10.5/README.md) · [Ảnh và clip](docs/evidence/10.5/review.html) · [Gate tích lũy từ 57d690f](docs/evidence/10.5/gate.md).
+
+- **Development Acceptance · PARTIAL.** Menu chỉ phím, quay lại từng lớp, báo trùng, phản hồi im lặng, Tạm dừng 200%, số ô Túi trên HUD rộng. Rung thiết bị nằm ở Cài đặt → Chuyển động. Giữ Cozy Soft Glass, Mobile V3.3, P13, luật và world v6. Settings v1 cũ đọc được. [50 PASS Chromium, 3 FAIL, 91 hoãn](docs/evidence/10.5/matrix.md). 673/673 unit, 13/13 ca toàn vẹn qua.
+- **Release Acceptance · PARTIAL.** Giữ [97 ca máy thật và P2 inventory](docs/evidence/10.5/hardware-access105.json), PB-02, P08, PA-01 tại walk 12 s và [các nghĩa vụ trước](phases/11-qa.md#access105). Cần đối chứng trên GPU thật, thiết bị, trình đọc màn hình và playtest. Chưa duyệt merge 10.5. Dừng ở PR, không triển khai 11.
+
 ### D144 · Khoảng chạm trên PR #29
 
 Sau `dc05363`, sửa bảng chăm sóc chồng điều khiển khi đảo tay. [Ảnh và sơ đồ](docs/evidence/10.4/cards/review.html) · [Đo DOMRect, hit-test và QA](docs/evidence/10.4/cards/qa.md). 360 cấu hình qua trên Chromium cảm ứng giả lập. 597 unit, 47 PASS Chromium, 3 FAIL walk, 91 hoãn.
 
-Development và Release PARTIAL. [11](phases/11-qa.md#mobile104) giữ riêng [queue D144](docs/evidence/10.4/cards/hardware-mobile104.json), D143 và các nghĩa vụ trước đó. Chờ duyệt PR #29, chưa mở 10.5.
+Development và Release PARTIAL. [11](phases/11-qa.md#mobile104) giữ riêng [queue D144](docs/evidence/10.4/cards/hardware-mobile104.json), D143 và các nghĩa vụ trước đó. Đã duyệt và merge #29. D145 thay điểm dừng này.
 
 ### D143 · 10.4 · Điều khiển cảm ứng
 

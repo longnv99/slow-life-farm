@@ -12,11 +12,12 @@ const labels: Record<Action, string> = {
 
 type Props = {
   back: () => void
+  error: boolean
   controls: Controls
   change: (next: Controls, sensitivity?: number) => void
 }
 
-export function ControlSettings({ controls, change, back }: Props) {
+export function ControlSettings({ controls, change, back, error: failed }: Props) {
   const [editing, setEditing] = useState<Action>()
   const [error, setError] = useState('')
   const { bindings } = controls
@@ -24,11 +25,13 @@ export function ControlSettings({ controls, change, back }: Props) {
     <PanelTitle name="controls" title="Đổi phím" back={back}/>
       <div className="bindings">
         {([ 'forward' as const,'back' as const,'left' as const,'right' as const,...actions.slice(4,8), ...actions.slice(14), ...actions.slice(8, 14) ]).map(a => <div key={a}>
-          <button aria-label={'Đổi phím ' + labels[a]} aria-pressed={editing === a}
+          <button data-dismiss={editing === a ? '' : undefined}
+            aria-description={editing === a ? 'Nhấn phím mới hoặc Esc để hủy' : keyName(bindings[a])}
+            aria-label={'Đổi phím ' + labels[a]} aria-pressed={editing === a}
             onClick={() => { setEditing(editing === a ? undefined : a); setError('') }}
             onBlur={() => { setEditing(undefined); setError('') }}
             onKeyDown={e => {
-              if (editing !== a || e.metaKey || e.altKey || e.ctrlKey) return
+              if (editing !== a || e.defaultPrevented || e.nativeEvent.isComposing || e.metaKey || e.altKey || e.ctrlKey) return
               e.preventDefault()
               e.stopPropagation()
               if (e.repeat) return
@@ -43,10 +46,10 @@ export function ControlSettings({ controls, change, back }: Props) {
             }}>
             {labels[a]} <kbd>{editing === a ? '…' : keyName(bindings[a])}</kbd>
           </button>
-          {editing === a && error && <span role="alert">{error}</span>}
         </div>)}
       </div>
-    <div className="restore"><span>Chọn thao tác, sau đó nhấn phím mới. Esc để hủy.</span>
+    <div className="restore">{error || failed ? <span role="alert">{error ? error + '. Esc để hủy.' : 'Không lưu được. Phím cũ vẫn có hiệu lực.'}</span> :
+      <span>Chọn thao tác, sau đó nhấn phím mới. Esc để hủy.</span>}
     <button onClick={() => change(defaultControls, 1)}>Khôi phục điều khiển mặc định</button>
   </div></section>
 }

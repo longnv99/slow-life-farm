@@ -34,7 +34,7 @@ main .card strong {color:inherit;font-size:20px}
 main .card>img {float:left;margin-right:10px;width:56px}
 main .card button,main .supplies button,main .show-actions {width:100%;background:linear-gradient(#fff8e7,#e9d9bc);border:1px solid #fff8de;
  color:#19351f;font-weight:bold;border-radius:14px;min-height:44px;gap:10px;box-shadow:0 3px 6px #37230833;backdrop-filter:none}
-main .card>button,main .supplies button[aria-pressed=true] {background:linear-gradient(#758750,#485f35,#263f25);color:#fff8de;border:2px solid #ffcf77}
+main .card>button,main .supplies button[aria-pressed=true] {background:linear-gradient(#586c38,#485f35,#263f25);color:#fff8de;border:2px solid #ffcf77}
 main .card>button {margin-top:16px}
 main .card button:hover {outline:2px solid #9f7337}
 main .card button:focus-visible,main button:focus-visible {outline:3px solid #102b19;outline-offset:3px;box-shadow:0 0 0 3px #fff9df}
@@ -99,7 +99,7 @@ html:not([data-compact]) main .supplies[data-idle]:not(:hover,:focus-within) {
  main nav[data-more=true] {flex-wrap:wrap;max-width:210px;justify-content:end;z-index:3}
  main .stick {bottom:max(12dvh,70px)}
  main .actions {bottom:max(12dvh,70px)}
- main .actions .action {background:linear-gradient(#758750,#263f25);border:2px solid #ffcf77}
+ main .actions .action {background:linear-gradient(#586c38,#263f25);border:2px solid #ffcf77}
  main .actions .action img {width:48px}
  main .actions button:not(.action) {color:var(--dark);background:linear-gradient(#fff8e7,#e9d9bc)}
  main .actions .run[aria-pressed=true] {outline:3px solid #ffcf77}
@@ -150,7 +150,7 @@ main.hidden nav .utilities {display:none}
 main :is(.line-hud,.arrange,.drinks,.meal-hud,.animal-info).card {transform:none;display:flow-root;min-height:min(186px,26dvh);padding:18px 20px}
 main .card .options {display:flex;gap:10px;flex-wrap:wrap;clear:both}
 main .card .options button {flex:1;min-width:70px;padding:5px}
-main .card .options button:nth-child(2) {background:linear-gradient(#758750,#263f25);color:#fff8de}
+main .card .options button:nth-child(2) {background:linear-gradient(#586c38,#263f25);color:#fff8de}
 main .card:is(.animal-info,.meal-hud,.line-hud)>button {margin:12px 0 0;min-height:48px}
 main .card:is(.meal-hud,.line-hud) strong {display:block;margin:3px 0 7px}
 main .drinks.card,.arrange.card {font-size:15px}
@@ -257,4 +257,23 @@ main .tour img {width:26px}
 }
 @media(max-height:380px) {
  main .tour {width:min(278px,46vw);line-height:1.25}
+}
+
+/* Count only committed slots. Keep the narrow HUD and fishing lane clear. */
+main header .bag-count {display:none}
+@media(min-width:1200px) {
+  html:not([data-compact]) main header {
+    max-width:calc(50vw - var(--x) - 140px)
+  }
+  html:not([data-compact]) main header .weather-hud {
+    display:grid;grid-template-columns:auto auto minmax(0,1fr);row-gap:0;min-width:0;
+    & b {white-space:nowrap}
+    & .weather-source {grid-column:3}
+    &:has(.weather-source) :is(img,b) {grid-row:span 2}
+  }
+  html:not([data-compact]) main:not(:has(.line-hud)) header>b {
+    display:grid;grid-template-columns:auto 1fr auto;gap:0 6px;white-space:nowrap;flex:none;
+    & img {grid-row:span 2}
+    & .bag-count {display:block;grid-column:2/-1;font-size:13px}
+  }
 }

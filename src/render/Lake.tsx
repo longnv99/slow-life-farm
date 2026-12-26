@@ -47,6 +47,7 @@ import type { FarmAudio } from '../audio/farm'
 
 type Props = CameraOptions & {
   environment: { read(): EnvironmentSnapshot }
+  haptics: boolean
   reductions: ReturnType<typeof import('../persistence/settings').appliedMotion>
   onQuality: (level: string) => void
   session: FarmSession
@@ -336,7 +337,7 @@ function View(props: Props & { profile: Graphics }) {
         if (line.locked) pose.current = stop(pose.current)
         hudTime.current = 0
         if (line.phase !== 'Idle' && line.phase !== 'Charging') sound.play(line.phase)
-        if (line.phase === 'Bite' && input.touchAim && !steady) haptic(55)
+        if (line.phase === 'Bite' && props.haptics && input.touchAim) haptic(55)
       }
       motion.step(previous.current, pose.current, seconds, steady || line.locked)
       landing = Math.max(landing, pose.current.landing)
@@ -430,7 +431,7 @@ function View(props: Props & { profile: Graphics }) {
     if (warm) gl.compile(flock.group, camera, scene)
     if (!paused && !opening) {
       rhythm(care, session.time, sound)
-      presentContacts(session.contacts, session.time, sound, input.touchAim && !steady ? haptic : undefined)
+      presentContacts(session.contacts, session.time, sound, props.haptics && input.touchAim ? haptic : undefined)
       if (!session.fixtures.drink && !session.serving) sound.stopServing()
       session.careSound = undefined
     }

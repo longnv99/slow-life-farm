@@ -1,0 +1,1605 @@
+{
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "events": [
+    {
+      "label": "wake",
+      "t": 17638,
+      "focus": "BODY Bỏ qua\nSpace",
+      "position": [
+        1.35,
+        8.51,
+        0.26690182163907694
+      ],
+      "tick": 0,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 60635386,
+      "dom": 20,
+      "commits": 18,
+      "long": 6,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 15,
+      "skip": 16625,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ]
+      ]
+    },
+    {
+      "label": "firstHUD",
+      "t": 24818.200000000186,
+      "focus": "BODY Thử Nhìn tự do trong Cài đặt → Đ",
+      "position": [
+        1.35,
+        8.51,
+        0.26690182163907694
+      ],
+      "tick": 0,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 66270574,
+      "dom": 86,
+      "commits": 21,
+      "long": 7,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 20,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-before",
+      "t": 31742.799999999814,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tick": 31,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 43739904,
+      "dom": 85,
+      "commits": 30,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 27,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-sample",
+      "t": 32680.299999999814,
+      "focus": "BUTTON Đặt lại góc nhìn",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tick": 41,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 44459372,
+      "dom": 85,
+      "commits": 30,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 29,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 33629.5,
+      "focus": "BUTTON Tổng hợp túi và đàn vật nuôi",
+      "panel": "Túi đồ",
+      "scroll": 0,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tick": 41,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 44946945,
+      "dom": 149,
+      "commits": 33,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 31,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyI",
+      "start": 32684.799999999814,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 34060.59999999963,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tick": 41,
+      "rev": 1,
+      "walking": false,
+      "held": false,
+      "heap": 45485274,
+      "dom": 85,
+      "commits": 36,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 33,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 33631.799999999814,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-before",
+      "t": 36517.90000000037,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -0.2024305555555555,
+        0
+      ],
+      "tick": 51,
+      "rev": 1,
+      "walking": true,
+      "held": false,
+      "heap": 44792179,
+      "dom": 85,
+      "commits": 36,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 35,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyW",
+      "start": 34064.299999999814,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-sample",
+      "t": 37546.299999999814,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 61,
+      "rev": 1,
+      "walking": true,
+      "held": false,
+      "heap": 44398098,
+      "dom": 85,
+      "commits": 38,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 37,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyW",
+      "start": 34064.299999999814,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-open",
+      "t": 38653.700000000186,
+      "focus": "BUTTON Tổng hợp túi và đàn vật nuôi",
+      "panel": "Túi đồ",
+      "scroll": 0,
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 61,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44802549,
+      "dom": 149,
+      "commits": 41,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 39,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyI",
+      "start": 37550.200000000186,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-close",
+      "t": 39261.5,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 62,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44482329,
+      "dom": 85,
+      "commits": 44,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 41,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 38658.40000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-before",
+      "t": 40600.90000000037,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 72,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44736103,
+      "dom": 85,
+      "commits": 44,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 43,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 38658.40000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-sample",
+      "t": 41573.200000000186,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 82,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44464043,
+      "dom": 85,
+      "commits": 44,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 45,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 38658.40000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 42550,
+      "focus": "BUTTON Tổng hợp túi và đàn vật nuôi",
+      "panel": "Túi đồ",
+      "scroll": 0,
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 82,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44791959,
+      "dom": 149,
+      "commits": 47,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 47,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyI",
+      "start": 41576.59999999963,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 43689.299999999814,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -0.6404166666666667,
+        0
+      ],
+      "tick": 87,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44580152,
+      "dom": 85,
+      "commits": 50,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 49,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 42552.799999999814,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-before",
+      "t": 44597.40000000037,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -0.8428472222222223,
+        0
+      ],
+      "tick": 97,
+      "rev": 2,
+      "walking": true,
+      "held": false,
+      "heap": 44696745,
+      "dom": 85,
+      "commits": 50,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 51,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyW",
+      "start": 43693.90000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-sample",
+      "t": 45622.5,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.3250000000000002,
+        0
+      ],
+      "tick": 108,
+      "rev": 2,
+      "walking": true,
+      "held": false,
+      "heap": 44845525,
+      "dom": 85,
+      "commits": 50,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 54,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyW",
+      "start": 43693.90000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-open",
+      "t": 46602.299999999814,
+      "focus": "BUTTON Tổng hợp túi và đàn vật nuôi",
+      "panel": "Túi đồ",
+      "scroll": 0,
+      "position": [
+        0,
+        -1.3250000000000002,
+        0
+      ],
+      "tick": 108,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 45227328,
+      "dom": 149,
+      "commits": 53,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 56,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyI",
+      "start": 45628.09999999963,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-close",
+      "t": 47095.5,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.3250000000000002,
+        0
+      ],
+      "tick": 108,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 45004536,
+      "dom": 85,
+      "commits": 56,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 58,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 46607.40000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-before",
+      "t": 48223.59999999963,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.3250000000000002,
+        0
+      ],
+      "tick": 118,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44854364,
+      "dom": 85,
+      "commits": 56,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 60,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 46607.40000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-sample",
+      "t": 49049.90000000037,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.3250000000000002,
+        0
+      ],
+      "tick": 128,
+      "rev": 2,
+      "walking": false,
+      "held": false,
+      "heap": 44656007,
+      "dom": 85,
+      "commits": 59,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 62,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 46607.40000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-open",
+      "t": 49916,
+      "focus": "BUTTON Tổng hợp túi và đàn vật nuôi",
+      "panel": "Túi đồ",
+      "scroll": 0,
+      "position": [
+        0,
+        -1.3250000000000002,
+        0
+      ],
+      "tick": 128,
+      "rev": 3,
+      "walking": false,
+      "held": false,
+      "heap": 44992671,
+      "dom": 149,
+      "commits": 62,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 64,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyI",
+      "start": 49061.200000000186,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "idle-close",
+      "t": 50346,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.3250000000000002,
+        0
+      ],
+      "tick": 129,
+      "rev": 3,
+      "walking": false,
+      "held": false,
+      "heap": 44778251,
+      "dom": 85,
+      "commits": 65,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 66,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 49919.40000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-before",
+      "t": 51664.5,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.5274305555555556,
+        0
+      ],
+      "tick": 139,
+      "rev": 3,
+      "walking": true,
+      "held": false,
+      "heap": 44803543,
+      "dom": 85,
+      "commits": 65,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 68,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyW",
+      "start": 50349.200000000186,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-sample",
+      "t": 52562.09999999963,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.9654166666666668,
+        0
+      ],
+      "tick": 149,
+      "rev": 3,
+      "walking": true,
+      "held": false,
+      "heap": 45499359,
+      "dom": 85,
+      "commits": 65,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 70,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyW",
+      "start": 50349.200000000186,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-open",
+      "t": 53510.09999999963,
+      "focus": "BUTTON Tổng hợp túi và đàn vật nuôi",
+      "panel": "Túi đồ",
+      "scroll": 0,
+      "position": [
+        0,
+        -1.9654166666666668,
+        0
+      ],
+      "tick": 149,
+      "rev": 3,
+      "walking": false,
+      "held": false,
+      "heap": 45032839,
+      "dom": 149,
+      "commits": 68,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 72,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "KeyI",
+      "start": 52566.09999999963,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "w-close",
+      "t": 54602.799999999814,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.9654166666666668,
+        0
+      ],
+      "tick": 154,
+      "rev": 3,
+      "walking": false,
+      "held": false,
+      "heap": 44938715,
+      "dom": 85,
+      "commits": 71,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "frames": 74,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 53514.200000000186,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    },
+    {
+      "label": "J06",
+      "t": 61251,
+      "focus": "BUTTON Mở túi đồ",
+      "position": [
+        0,
+        -1.9654166666666668,
+        0
+      ],
+      "tick": 178,
+      "rev": 5,
+      "walking": false,
+      "held": false,
+      "heap": 45613669,
+      "dom": 85,
+      "commits": 88,
+      "long": 8,
+      "maxTask": 10971,
+      "cls": 0.003304841569780428,
+      "actions": [
+        {
+          "key": "KeyI",
+          "start": 32684.799999999814,
+          "open": true,
+          "dom": 32703.200000000186,
+          "commits": 32,
+          "frame": 33107,
+          "ready": true,
+          "next": 33626.5
+        },
+        {
+          "key": "Escape",
+          "start": 33631.799999999814,
+          "open": false,
+          "dom": 33640.299999999814,
+          "commits": 34,
+          "frame": 34055.799999999814,
+          "ready": true,
+          "next": 34059.09999999963
+        },
+        {
+          "key": "KeyI",
+          "start": 37550.200000000186,
+          "open": true,
+          "dom": 37564,
+          "commits": 40,
+          "frame": 38106.200000000186,
+          "ready": true,
+          "next": 38646.200000000186
+        },
+        {
+          "key": "Escape",
+          "start": 38658.40000000037,
+          "open": false,
+          "dom": 38666.799999999814,
+          "commits": 42,
+          "frame": 39256.09999999963,
+          "ready": true,
+          "next": 39259.700000000186
+        },
+        {
+          "key": "KeyI",
+          "start": 41576.59999999963,
+          "open": true,
+          "dom": 41584.59999999963,
+          "commits": 46,
+          "frame": 42037.59999999963,
+          "ready": true,
+          "next": 42548
+        },
+        {
+          "key": "Escape",
+          "start": 42552.799999999814,
+          "open": false,
+          "dom": 42558.09999999963,
+          "commits": 48,
+          "frame": 43020.700000000186,
+          "ready": true,
+          "next": 43683.299999999814
+        },
+        {
+          "key": "KeyI",
+          "start": 45628.09999999963,
+          "open": true,
+          "dom": 45637.59999999963,
+          "commits": 52,
+          "frame": 46127.09999999963,
+          "ready": true,
+          "next": 46598.59999999963
+        },
+        {
+          "key": "Escape",
+          "start": 46607.40000000037,
+          "open": false,
+          "dom": 46612.09999999963,
+          "commits": 54,
+          "frame": 47089.200000000186,
+          "ready": true,
+          "next": 47093.700000000186
+        },
+        {
+          "key": "KeyI",
+          "start": 49061.200000000186,
+          "open": true,
+          "dom": 49070.299999999814,
+          "commits": 61,
+          "frame": 49526,
+          "ready": true,
+          "next": 49913.90000000037
+        },
+        {
+          "key": "Escape",
+          "start": 49919.40000000037,
+          "open": false,
+          "dom": 49925.09999999963,
+          "commits": 63,
+          "frame": 50340.40000000037,
+          "ready": true,
+          "next": 50343.799999999814
+        },
+        {
+          "key": "KeyI",
+          "start": 52566.09999999963,
+          "open": true,
+          "dom": 52574,
+          "commits": 67,
+          "frame": 53049.5,
+          "ready": true,
+          "next": 53508.200000000186
+        },
+        {
+          "key": "Escape",
+          "start": 53514.200000000186,
+          "open": false,
+          "dom": 53518.700000000186,
+          "commits": 69,
+          "frame": 53951,
+          "ready": true,
+          "next": 54599.90000000037
+        },
+        {
+          "key": "KeyI",
+          "start": 57615.799999999814,
+          "open": true,
+          "dom": 57634.5,
+          "commits": 73,
+          "frame": 57931.799999999814,
+          "ready": true,
+          "next": 58327.90000000037
+        },
+        {
+          "key": "Escape",
+          "start": 60948.40000000037,
+          "open": false,
+          "dom": 60955.5,
+          "commits": 86,
+          "frame": 61241.700000000186,
+          "ready": true,
+          "next": 61246.700000000186
+        }
+      ],
+      "frames": 94,
+      "skip": 16625,
+      "hud": 24217.599999999627,
+      "key": "Escape",
+      "start": 60948.40000000037,
+      "marks": [
+        [
+          "farm:loaded",
+          1651.4000000003725
+        ],
+        [
+          "farm:enter",
+          1927.2000000001863
+        ],
+        [
+          "farm:frame",
+          16614
+        ],
+        [
+          "H17:start",
+          16992
+        ],
+        [
+          "H17:complete",
+          24201.599999999627
+        ]
+      ]
+    }
+  ],
+  "resources": [
+    [
+      "index-Bh-JPGyz.js",
+      99.40000000037253,
+      152411
+    ],
+    [
+      "index-9Zk128YL.css",
+      72,
+      28042
+    ],
+    [
+      "landing-D88eTowq.webp",
+      989.5999999996275,
+      471946
+    ],
+    [
+      "be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2",
+      986.2999999998137,
+      12768
+    ],
+    [
+      "be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2",
+      989.0999999996275,
+      22452
+    ],
+    [
+      "lake.svg",
+      1064.5999999996275,
+      618
+    ],
+    [
+      "leaves-CMgNB7Q1.webp",
+      1663,
+      8600
+    ],
+    [
+      "home-CWSRO6UW.webp",
+      1663.7999999998137,
+      21920
+    ],
+    [
+      "sprout-BJWIfA5q.webp",
+      1664,
+      17952
+    ],
+    [
+      "gear-DnMR_BdJ.webp",
+      1664.0999999996275,
+      19108
+    ],
+    [
+      "book-CBZ7wenB.webp",
+      1676.7000000001863,
+      17598
+    ],
+    [
+      "flowers-Wj9uaBd5.webp",
+      1676.9000000003725,
+      16116
+    ],
+    [
+      "lobster-two-latin-700-italic-CE_ej4mO.woff2",
+      1705.7000000001863,
+      45808
+    ],
+    [
+      "be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2",
+      1705.2999999998137,
+      22192
+    ],
+    [
+      "Lake-DJ9Pe930.js",
+      1998.5999999996275,
+      368826
+    ],
+    [
+      "highlandPine-nDhTnBy7.webp",
+      5580.9000000003725,
+      123458
+    ],
+    [
+      "storePine-D3Ses7la.webp",
+      5585.9000000003725,
+      290040
+    ],
+    [
+      "forecast?latitude=11.94&longitude=108.44&current=temperature_2m%2Crelative_humidity_2m%2Capparent_temperature%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cwind_speed_10m%2Cwind_direction_10m%2Cis_day&daily=sunrise%2Csunset&timezone=auto&timeformat=unixtime&wind_speed_unit=ms&temperature_unit=celsius&precipitation_unit=mm&forecast_days=1",
+      16656.599999999627,
+      0
+    ],
+    [
+      "be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2",
+      16668.900000000373,
+      12472
+    ],
+    [
+      "lake.svg",
+      17030.5,
+      618
+    ],
+    [
+      "sun-DZYfogRH.webp",
+      24250.799999999814,
+      15556
+    ],
+    [
+      "coin-BZ7n8hrf.webp",
+      24256.400000000373,
+      16018
+    ],
+    [
+      "sprout-BJWIfA5q.webp",
+      24255,
+      17952
+    ],
+    [
+      "moreGold-D7P6uIMP.webp",
+      24257.200000000186,
+      5926
+    ],
+    [
+      "bag-CkyydJsS.webp",
+      24256.700000000186,
+      17740
+    ],
+    [
+      "book-CBZ7wenB.webp",
+      24256.900000000373,
+      17598
+    ],
+    [
+      "hand-Dndf3k1Z.webp",
+      24262.099999999627,
+      13130
+    ],
+    [
+      "hoe-DCJ6xAx2.webp",
+      24262.599999999627,
+      12208
+    ],
+    [
+      "seed-jh8rCQ5l.webp",
+      24266.200000000186,
+      12778
+    ],
+    [
+      "water-4G5jCffz.webp",
+      24267.900000000373,
+      17402
+    ],
+    [
+      "basket-BL73vpU8.webp",
+      24273,
+      20978
+    ],
+    [
+      "rod-9llUkk4-.webp",
+      24273.099999999627,
+      17880
+    ],
+    [
+      "sprint-bWsaTzsA.webp",
+      24273.200000000186,
+      7694
+    ],
+    [
+      "cancelGold-Bp08Ytfe.webp",
+      24273.5,
+      9550
+    ],
+    [
+      "leap-BPONvw8e.webp",
+      24275.099999999627,
+      9538
+    ]
+  ],
+  "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+  "gap": 139.484375,
+  "clockLines": 1,
+  "walletOverflow": 0,
+  "Cất vào kho": {
+    "ms": 718.453720999998,
+    "receipt": "Đã cất 2 hạt cà rốt"
+  },
+  "Lấy ra túi": {
+    "ms": 495.98144099999627,
+    "receipt": "Đã lấy 2 hạt cà rốt"
+  }
+}

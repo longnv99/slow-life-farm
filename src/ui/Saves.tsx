@@ -111,7 +111,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           <div className="pair"><button
             className="quiet"
             disabled={busy}
-            ref={cancel}
+            data-dismiss="" ref={cancel}
             onClick={dismiss}
           >
             Hủy

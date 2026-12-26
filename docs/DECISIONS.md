@@ -746,3 +746,13 @@ Theo yêu cầu của chủ dự án, [Self Review & Final Refinement](../AGENTS
 Tiếp tục 10.4 theo yêu cầu chủ dự án trên `dc05363`. [Số đo](evidence/10.4/cards/qa.md) xác nhận khoảng trống dọc cố định khiến nút Chạy lấn thẻ chăm sóc và nút Vuốt ve bị cắt. Ở màn ngang thấp, đặt thẻ sau khoảng dành cho cả hai cụm và trước tâm ngắm. Giữ vị trí nút khi thay mục tiêu, vùng bấm ≥44 CSS px, đường đa chạm và gameplay.
 
 **Development và Release Acceptance · PARTIAL.** [Ma trận D144](evidence/10.4/cards/matrix.md), [ảnh và sơ đồ](evidence/10.4/cards/review.html). Đối chứng máy thật và ba lỗi walk ở [11](../phases/11-qa.md#mobile104). Tách nguồn với D143. Dừng tại PR #29, không mở 10.5.
+
+<a id="d145"></a>
+
+### D145 · UI-05 và đối chiếu gate 10 · 26/12/2026
+
+**Development Acceptance** · Chủ dự án đã duyệt merge [PR #29](https://github.com/longnv99/slow-life-farm/pull/29) tại `29e6056`, cho phép phần độc lập của [10.5](../phases/10.5-accessibility.md) theo D85 dù UI-04 còn PARTIAL. Thay điểm dừng D143–144. Nhánh `phase/10.5-accessibility` từ main sạch, session `access105`. Xét [gate 10](../phases/10-ux.md) tích lũy từ `57d690f`, UI-00–05 và UI-01A, UX-01–03/06, SAVE-01–05. Kiểm U01–09, S01–10, H17, P13, C09–14, I01–14, phím lặp, focus khi đổi lớp, chữ lớn, âm/rung và giao dịch. Giữ Cozy Soft Glass, Mobile V3.3, Mouse Look, gameplay, economy và save. Dừng ở PR vào main, không merge, deploy hay mở 11.
+
+**Release Acceptance** · Giữ toàn bộ gate, ngưỡng và bằng chứng gốc. Chủ dự án giữ PB-02, P08, PA-01 FAIL và xác minh phần cứng còn thiếu ở 11. Không chuyển regression mới sang diện hoãn. Chưa duyệt Beta.
+
+**Kết quả kiểm** · [UI-05](evidence/10.5/README.md) và [gate 10](evidence/10.5/gate.md) vẫn PARTIAL ở cả hai cấp. Đã xử lý Esc lặp vượt lớp và mất focus ở lô vừa cất trong phạm vi giao. Đối chứng trên máy thật và playtest theo [danh mục giữ lại](../phases/11-qa.md#access105) khi có quyết định mới.

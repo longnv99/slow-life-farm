@@ -1,7 +1,7 @@
 import { useCompact } from './viewport'
 import { useLayoutEffect, useId, useRef, useState } from 'react'
 import { canKeepCatch } from './stock'
-import { ActionButton, Picture } from './cozy/Cozy'
+import { dismissLayer, ActionButton, Picture } from './cozy/Cozy'
 import type { Input } from '../input/input'
 import { Inventory } from './Inventory'
 import { Saves } from './Saves'
@@ -89,7 +89,7 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
     Charging: line.valid ? 'Thả để ném' : 'Vướng bờ · Đổi hướng',
     Casting: 'Đang thả câu',
     Waiting: 'Chờ cá cắn',
-    Bite: 'Cá cắn! Kéo ngay · ' + Math.max(0, line.remaining).toFixed(1) + ' s',
+    Bite: 'Cá cắn! Kéo ngay',
     Reeling: high
       ? 'Thả ngay · Dây sắp đứt'
       : low
@@ -109,7 +109,8 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
       <div>
         {assist && 'Hỗ trợ · '}
         {phase === 'Idle' && 'Tối đa '}
-        {compact && phase === 'Bite' ? 'Còn ' + Math.max(0,line.remaining).toFixed(1) + ' giây' : distance.toFixed(1) + ' m'}{phase === 'Reeling' && ' · Độ căng ' + Math.round(tension) + '%'}
+        {(!compact || phase !== 'Bite') && distance.toFixed(1) + ' m'}
+        {phase === 'Bite' && (compact ? 'Còn ' : ' · Còn ') + Math.max(0,line.remaining).toFixed(1) + ' giây'}{phase === 'Reeling' && ' · Độ căng ' + Math.round(tension) + '%'}
         {phase === 'Charging' && ' · Lực ' + Math.round(amount) + '%'}
       </div>
       {(phase === 'Reeling' || phase === 'Charging') && (
@@ -198,7 +199,8 @@ export function Result({ session }: { session: FarmSession }) {
         aria-labelledby="pause-heading"
         onCancel={(event) => {
           event.preventDefault()
-          if (!session.exchanging && !ref.current?.querySelector('[aria-busy=true]')) setPanel(null)
+          if (!session.exchanging && !event.currentTarget.querySelector('[aria-busy=true]') &&
+            !dismissLayer(event.currentTarget)) setPanel(null)
         }}
       >
         {panel === 'storage' ? (

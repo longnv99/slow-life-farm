@@ -1,5 +1,10 @@
 # Known issues
 
+## 10.5 · UI-05 · D145 · PARTIAL
+
+- **UI05-01 · OPEN.** [Trước và sau](evidence/10.5/review.html) đã sửa Tab thoát bảng, mất focus khi lùi hoặc xem lô, nhãn tràn ở Tạm dừng và lựa chọn hệ điều hành bị cắt. Chưa có xác minh đầy đủ chữ lớn, zoom và tương phản theo cảnh, TalkBack, VoiceOver, Assist, âm/rung hoặc thống kê bấm nhầm trên người thật.
+- **UI05-02 · OPEN.** [Đo lại I/Esc](evidence/10.5/README.md) trên llvmpipe, trung vị mở DOM đứng yên 7,0 → 9,1 ms, J03 cất rau 126 → 2.325 ms với bước dựng. Mẫu nhỏ, rAF thay đổi hai chiều. Chờ P2 inventory. Giữ [ba FAIL](evidence/10.5/matrix.md) PB-02, P08 và PA-01 ở walk 12 s. Đối chứng 15 s thiếu mẫu, chưa quy nguyên nhân. [Phase 11](../phases/11-qa.md#access105) giữ riêng từng queue, PA02-01 và P2 porch.
+
 ## 10.4 · UI-04 · D144 · PARTIAL
 
 - **UI04-02 · Chờ kiểm máy thật.** Chạy, Bỏ dụng cụ hoặc cần di chuyển lấn bảng chăm sóc trên màn ngang thấp. [Trước/sau](evidence/10.4/cards/review.html) tại 667×375, 844×390, 926×345. Sau sửa còn 0/72 cấu hình chăm sóc lỗi trên Chromium giả lập. [QA](evidence/10.4/cards/qa.md) giữ kiểm notch, cỡ chữ, tầm với và các loài khác tại [11](../phases/11-qa.md#mobile104).

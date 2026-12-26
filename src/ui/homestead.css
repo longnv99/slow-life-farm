@@ -41,7 +41,7 @@ dialog.cozy :is(.relief,.checking) p {margin:10px auto 14px}
 dialog.cozy :is(.relief,.checking) .pair {margin:0}
 dialog.cozy.save-error button:first-child {background:var(--paper);color:var(--ink);text-shadow:none;box-shadow:var(--lift)}
 .fallback .missing section {display:contents}
-.fallback .missing button {background:linear-gradient(#758750,#263f25);color:#fff8de;border-color:#ffcf77}
+.fallback .missing button {background:linear-gradient(#586c38,#263f25);color:#fff8de;border-color:#ffcf77}
 dialog.cozy.landed {width:416px;min-height:min(260px,var(--available));margin-right:max(0px,40px - var(--right));margin-top:max(0px,min(50dvh - 116px,var(--available) - 260px) - var(--top));padding:18px 19px;font-size:15px}
 dialog.cozy .catch-info {min-height:172px}
 dialog.cozy .catch-info img {width:110px;height:60px;margin:auto}
@@ -63,7 +63,7 @@ dialog.cozy .checking p {margin:1px 0 5px;font-size:16px}
 .cozy .bar {padding-bottom:16px}
 dialog.cozy .stock-detail>img {width:112px;margin-inline:auto}
 .cozy .journal article {min-height:183px}
-.cozy .collection button:focus-visible {background:linear-gradient(#758750,#263f25);color:var(--cream)}
+.cozy .collection button:focus-visible {background:linear-gradient(#586c38,#263f25);color:var(--cream)}
 dialog.cozy.confirm p {max-width:360px;margin:14px auto 17px}
 dialog.cozy.confirm[open] {display:flex;flex-direction:column;gap:8px}
 dialog.cozy.confirm .pair {margin-top:auto}
