@@ -50,7 +50,8 @@ function Quantity({ number, change, maximum, busy }: {
 
     <button aria-label="Giảm" aria-disabled={busy || value <= 1} title="Tối thiểu 1"
       onClick={() => { if (!busy && value > 1) change(String(value - 1)) }}>−</button>
-    <input aria-label="Số lượng" inputMode="numeric" maxLength={6} value={number} disabled={busy}
+    <input aria-label="Số lượng" inputMode="numeric" enterKeyHint="done" maxLength={6} value={number} disabled={busy}
+      onKeyDown={e=>{if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.currentTarget.blur()}}
       onChange={e => change(e.target.value)} />
     <button aria-label="Tăng" aria-disabled={busy || value >= maximum} title={'Tối đa ' + maximum}
       onClick={() => { if (!busy && value < maximum) change(String(value + 1)) }}>+</button>

@@ -24,7 +24,7 @@ import { Input } from '../input/input'
 import { keyName } from '../input/controls'
 import { ControlSettings } from './Controls'
 import { Entrance, Loading, SceneBoundary } from './Entrance'
-import { Settings } from './Settings'
+import { Settings, TouchLayout } from './Settings'
 import { PointerLook, type LookState } from '../input/pointerLock'
 import { bindInput } from '../input/browser'
 import { appliedMotion, loadSettings, saveSettings } from '../persistence/settings'
@@ -109,7 +109,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
-  type Panel = 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'keys' | 'journal' | 'return' | 'new' | 'about'
+  type Panel = 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
   const [ingredient, setIngredient] = useState('')
   const [panel, setPanel] = useState<Panel | null>(null)
   const journal = panel === 'journal'
@@ -455,6 +455,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
 
   async function toggleScreen() {
     try {
+      setScreenError(false)
       if (document.fullscreenElement) await document.exitFullscreen()
       else await document.documentElement.requestFullscreen()
     } catch {
@@ -538,7 +539,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               <button data-retry-look="" onClick={e => { if (!e.detail) pointer.current?.retry() }}>Thử lại</button></> :
             'Nhấp vào cảnh để nhìn tự do · Esc để thả chuột'}
         </div>}
-      {playing && !controls.mouseLook && introduceLook &&
+      {playing && !touch && !controls.mouseLook && introduceLook &&
         <div className="look-hint intro" onAnimationEnd={() => setIntroduceLook(false)}>Thử Nhìn tự do trong Cài đặt → Điều khiển.</div>}
       {playing && (
         <div className="stick" aria-label="Cần di chuyển">
@@ -551,7 +552,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   if (!ready && !home) return <main>{scene}{lost && fallback}</main>
 
   return (
-    <main data-reduced={reduce.global} data-modal={paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
+    <main data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
+      data-stick-position={controls.layout.stickPosition} data-action-position={controls.layout.actionPosition}
+      data-reduced={reduce.global} data-modal={paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
         <Entrance play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
@@ -658,7 +661,12 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
         <Tutorial touch={touch && !locked} controls={controls} step={tour} change={setTour} locked={locked}/>}
       {playing && <>
-      <nav data-more={more && !hidden}>
+      <nav data-more={more && !hidden} onPointerUp={e => {
+        // Non-primary fingers do not receive a compatibility click.
+        if (e.pointerType !== 'touch' || e.isPrimary) return
+        const button = (e.target as Element).closest('button')
+        if (button?.contains(document.elementFromPoint(e.clientX,e.clientY))) button.click()
+      }}>
         <button className="utilities" aria-expanded={more} aria-label="Tiện ích" onClick={()=>setMore(!more)}><Picture name="moreGold"/></button>
         <button
           aria-label={hidden ? 'Hiện giao diện' : 'Ẩn giao diện'}
@@ -701,7 +709,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <button ref={pauseButton} aria-label="Tạm dừng" title="Tạm dừng (Esc)" onClick={() => setPaused(true)}>
           {compact ? <Picture name={'pauseGold'}/> : <Icon name="pause" />}
         </button>
-        {document.fullscreenEnabled && !screenError && (
+        {document.fullscreenEnabled && (
           <button aria-label={fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'} onClick={toggleScreen}>
             {compact ? <Picture name={fullscreen ? 'shrinkGold' : 'expandGold'}/> : <Icon name={fullscreen ? 'shrink' : 'expand'} />}
           </button>
@@ -769,8 +777,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <button className="run" aria-label="Chạy" aria-pressed={running}
           onPointerDown={e => {
             if (e.button !== 0) return
-            e.currentTarget.setPointerCapture(e.pointerId)
-            input.run(e.pointerId, true)
+            const { currentTarget, pointerId } = e
+            currentTarget.setPointerCapture(pointerId)
+            input.run(pointerId, true, false, () => currentTarget.hasPointerCapture(pointerId))
           }}
           onPointerUp={e => input.run(e.pointerId, false)}
           onPointerCancel={e => input.run(e.pointerId, false, true)}
@@ -818,7 +827,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </>}
       <dialog
         ref={dialog}
-        className={panel === 'settings' || panel === 'keys' ? 'cozy sheet '+panel :
+        className={panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
+          panel === 'keys' ? 'cozy sheet keys' :
           panel === 'return' || panel === 'new' || panel === 'about' || (opening && session.status === 'ready') ? 'cozy question' :
           journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? (ingredient ? 'cozy market' : 'cozy sheet cook') :
           panel === 'weather' ? 'cozy sheet sky' : panel === 'save' ? 'cozy records' : session.creative ? 'cozy question' :
@@ -864,9 +874,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <WeatherPanel service={weather} back={back} play={home ? back : resume} />
         ) : panel === 'settings' ? (
           <Settings session={session} configure={configure} settings={settings} group={group} select={setGroup}
-            keys={()=>visit('keys')} back={back} weather={()=>visit('weather')} limited={reduce.global}
+            layout={()=>visit('layout')} keys={()=>visit('keys')} back={back} weather={()=>visit('weather')} limited={reduce.global}
             source={weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'}
             error={saveFailed} screenError={screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality || 'Khi vào game'} inMenu={home}/>
+        ) : panel === 'layout' ? (
+          <TouchLayout settings={settings} configure={configure} error={saveFailed} back={back}/>
         ) : panel === 'keys' ? (
           <ControlSettings controls={controls} back={back} change={(controls, sensitivity = settings.sensitivity) =>
             configure({ controls, sensitivity })}/>

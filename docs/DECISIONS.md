@@ -603,6 +603,7 @@ Chủ dự án duyệt 09.8C gồm Refinement tại `b6dd4ca` của [PR #14](htt
 
 **Kết quả kỹ thuật, chờ quyết định của chủ dự án** · [VA-09](evidence/09.9/acceptance.md) PARTIAL. C 7436568, [54/54 tổ hợp và tuyến](evidence/09.9/visual-matrix.md). Sửa hai P2, giữ V99-03. [D108](evidence/09.9/tests.md) T3, 558 unit PASS, browser 2 PASS, 23 FAIL, 83 DEFERRED_HARDWARE, 16 UNVERIFIED. [Queue riêng](evidence/09.9/hardware.json) tại 677d3a5 gồm 122 ID, 33 ưu tiên, P2 cabin. Chưa có phê duyệt mới cho 09.4, 09.9 hay UX-04. Giữ UX-07 và gate phát hành mở.
 
+<a id="d129"></a>
 ## D129 · 21/12/2026 · Duyệt hình 09.9 và bắt đầu kiểm tra UI/UX
 
 Chủ dự án duyệt hình tích hợp 09.9 tại `a65df6d`, cho phép tạo và merge [PR #20](https://github.com/longnv99/slow-life-farm/pull/20) vào main tại `57d690f`. Theo D85, bắt đầu riêng [10.0](../phases/10.0-audit.md) với [khảo sát luồng](evidence/10.0/README.md). Chưa thay đổi UI, gameplay hoặc mở 10.1.
@@ -727,3 +728,13 @@ Theo yêu cầu của chủ dự án, [Self Review & Final Refinement](../AGENTS
 **Development Acceptance · PARTIAL.** Tiếp tục 10.3 trên cùng nhánh từ `66befa5`. [Kết quả review](evidence/10.3/final/README.md) và [đối chiếu hình](evidence/10.3/final/review.html). Dùng cùng validation khi chứa cá, tách biên nhận khỏi dự báo mới và trả focus theo nguyên liệu thực. Giữ gameplay, kinh tế, world v6, Cozy Soft Glass, Mobile V3.3 A và Mouse Look.
 
 **Release Acceptance · PARTIAL.** [D108](evidence/10.3/final/qa.md) và [ma trận D141 → D142](evidence/10.3/final/matrix.md). Chủ dự án giữ PB-02, P08, PA-01 và phần cứng còn thiếu tại Phase 11. Giữ nguyên D140. Không đóng UI-03 hoặc mở 10.4.
+
+<a id="d143"></a>
+
+## D143 · 26/12/2026 · Sau #28, mở riêng 10.4
+
+[PR #28](https://github.com/longnv99/slow-life-farm/pull/28) đã merge vào main tại `565c463`. Chủ dự án duyệt phần độc lập của [10.4](../phases/10.4-mobile.md) theo D85. Giữ UI-03 PARTIAL và mọi FAIL, hàng đợi riêng của [D142](evidence/10.3/final/qa.md), D141, D140 và trước đó tại [Phase 11](../phases/11-qa.md#mobile104).
+
+**Development Acceptance · PARTIAL.** [UI-04](evidence/10.4/README.md) giữ Mobile V3.3 A và Soft Glass. Hai cụm có cỡ và vị trí riêng theo góc an toàn. Lưu tùy chọn vào settings v1 theo revision, không ghi vào world v6. Vẫn một Input, một đường lệnh và guard sau ghi. Dừng ở PR review 10.4, không mở 10.5.
+
+**Release Acceptance · PARTIAL.** [QA và điểm dừng](evidence/10.4/qa.md). Chưa nghiệm thu máy lai, Android, iOS, GPU thật, độ trễ 06A hay playtest. Không cấp lại PASS hoặc đóng gate.

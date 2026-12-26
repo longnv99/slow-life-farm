@@ -1,5 +1,10 @@
 # Known issues
 
+## 10.4 · UI-04 · D143 · PARTIAL
+
+- **UI04-01 · OPEN.** [Đã kiểm giả lập](evidence/10.4/qa.md) trên nhánh từ `565c463`. Chrome Android, Safari iOS, notch/toolbar, bàn phím thật, capture đa chạm, độ mỏi, màn lai và playtest còn UNVERIFIED. Cỡ/vị trí có thể bị giới hạn khi thiếu diện tích. Cần xác nhận không che phao suốt quỹ đạo, kể cả khi thu dây.
+- **P03 · PA02-01 vẫn OPEN.** Giữ FAIL 60 Hz trước đó. [Mẫu SwiftShader](evidence/10.4/latency.json) chỉ để truy vết. QA đối chứng độ trễ, P2 porch và các FAIL ở [11](../phases/11-qa.md#mobile104) trước release. Giữ D140, D141, D142 và các queue cũ theo từng nguồn.
+
 ## 10.3 · UI-03 · D142 · PARTIAL
 
 - [Đã sửa và kiểm lại](evidence/10.3/final/README.md) gộp chồng cá, preview lần tiếp theo và focus khi lấy nguyên liệu. Tự phát hiện và sửa trạng thái nút khóa, cải thiện hàng cuối bảng Mở rộng. Ở 568×320 vẫn cuộn dọc 36 px trong Mở rộng và 148 px trong Bếp, ở 926×345 còn 25 px trong Mở rộng. Ghi nhận mẫu mở danh mục đầu chậm hơn, cần đối chứng P1.

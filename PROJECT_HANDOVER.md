@@ -1,11 +1,17 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 26/12/2026
 
+### D143 · 10.4 · Điều khiển cảm ứng
+
+Chủ dự án mở phần độc lập theo D85 sau merge #28 tại `565c463`. [Cách thử và phạm vi](docs/evidence/10.4/README.md) · [Ảnh và video](docs/evidence/10.4/review.html) · [QA, giới hạn và queue](docs/evidence/10.4/qa.md). Dùng Cài đặt → Điều khiển → Bố cục cảm ứng để thay cỡ và vị trí từng cụm, đảo tay và đặt lại. Giữ Mouse Look, Mobile V3.3 A, world v6 và đường lệnh chung.
+
+Development và Release PARTIAL. Sau sửa UI-01, [44 PASS Chromium, 3 FAIL walk, 91 hoãn](docs/evidence/10.4/matrix.md), 597/597 unit. [Phase 11](phases/11-qa.md#mobile104) giữ riêng các nguồn, gồm D140–142, lỗi walk, PA02-01, P2 porch, kiểm tương tác và thiết bị thật. Chờ chủ dự án duyệt, dừng tại PR 10.4. Không mở 10.5.
+
 ### D142 · 10.3 · Final Refinement trên PR #28
 
 Áp dụng [Self Review & Final Refinement](AGENTS.md) trong A–E và D108 cho mọi phase theo [D142](docs/DECISIONS.md#d142). Đã sửa dự báo gộp chồng cá, giao dịch kế tiếp, focus bếp, hàng cuối Mở rộng và nút khóa. [Rà soát UI-03](docs/evidence/10.3/final/README.md) · [Ảnh và clip](docs/evidence/10.3/final/review.html) · [QA và queue đúng nguồn](docs/evidence/10.3/final/qa.md).
 
-Development và Release PARTIAL. 40 PASS Chromium, PB-02, P08 và PA-01 FAIL, 90 ca hoãn. Ở Phase 11 cần đối chứng phần cứng và các lỗi đã giữ theo quyết định chủ dự án. Không thay thế hàng đợi D140 và D141. Dừng tại PR #28, chưa mở 10.4.
+Development và Release PARTIAL. 40 PASS Chromium, PB-02, P08 và PA-01 FAIL, 90 ca hoãn. Ở Phase 11 cần đối chứng phần cứng và các lỗi đã giữ theo quyết định chủ dự án. Không thay thế hàng đợi D140 và D141. Đã merge #28 tại `565c463`. D143 chỉ mở phần độc lập của 10.4.
 
 ### D141 · 10.3 · Gameplay UI
 

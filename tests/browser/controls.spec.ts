@@ -782,3 +782,273 @@ for (const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     expect(errors).toEqual([])
   })
 })
+
+test.describe('UI-04 mobile', () => {
+  test.use({ viewport: { width:667, height:375 }, isMobile:true, hasTouch:true })
+
+  async function start(page: Page) {
+    await trackScene(page)
+    await page.addInitScript(key => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({
+        schemaVersion:1, savedAt:1, revision:1, data:{sensitivity:1,wake:false}
+      }))
+    }, storage.settings)
+    const errors = await boot(page, createFarm(), 'V2', true)
+    await enterFarm(page)
+    await porch(page)
+    return errors
+  }
+
+  async function fingers(page: Page) {
+    const cdp = await page.context().newCDPSession(page)
+    const points = await page.evaluate(() => ['.stick','.scene','.action'].map((selector,index) => {
+      const b = document.querySelector(selector)!.getBoundingClientRect()
+      return {id:index+1, x:Math.round(b.x+b.width/2), y:Math.round(b.y+b.height/2)-(index===0 ? 25 : 0)}
+    }))
+    return {
+      points,
+      send: (type:'touchStart'|'touchMove'|'touchCancel') =>
+        cdp.send('Input.dispatchTouchEvent', {type, touchPoints:type==='touchCancel' ? [] : points}),
+    }
+  }
+
+  test('P03 three finger event to camera and next paint opportunity', {tag:'@performance'}, async ({page}) => {
+    test.setTimeout(420_000)
+    const errors = await start(page)
+    const {points, send} = await fingers(page)
+    await page.evaluate(() => {
+      // trackScene only publishes viewMatrix for the main framebuffer. Wait for
+      // yaw, not translation from the stick. Next rAF bounds a paint opportunity.
+      const w = Object.assign(window, { samples:[] as number[][] }) as unknown as Window & {
+        view:number[]; samples:number[][]
+      }
+      let view = w.view
+      let pending: number[] | undefined
+      window.addEventListener('pointermove', e => {
+        if (e.pointerType==='touch' && !pending) pending = [e.timeStamp, performance.now()-e.timeStamp]
+      },true)
+      Object.defineProperty(w,'view',{ configurable:true, get:()=>view, set:(next:number[])=>{
+        const turned = Math.abs(next[2]!-view[2]!)>.01
+        view=next
+        if (!pending || !turned) return
+        const [stamp, delivery]=pending
+        const camera=performance.now()-stamp!
+        pending=undefined
+        requestAnimationFrame(()=>w.samples.push([delivery!,camera,performance.now()-stamp!]))
+      }})
+    })
+    await send('touchStart')
+    for (let n=0;n<30;n++) {
+      points[1]!.x += n%2 ? -32 : 32
+      await send('touchMove')
+      await page.waitForFunction(index=>(window as Window & {samples?:number[][]}).samples?.length===index,n+1)
+    }
+    await send('touchCancel')
+    const samples = await page.evaluate(()=>(window as Window & {samples?:number[][]}).samples)
+    console.log('three-finger ms',JSON.stringify(samples))
+    expect(samples).toHaveLength(30)
+    expect(errors).toEqual([])
+  })
+
+  test('U06 portrait layout, hand, size, reach, reload and local reset', {tag:'@cloud'}, async ({page},info) => {
+    await page.setViewportSize({width:390,height:844})
+    const errors=await boot(page,undefined,'V2',true)
+    const button=(name:string)=>page.getByRole('button',{name,exact:true})
+    const open=async()=>{
+      await button('Cài đặt').tap()
+      await settingsGroup(page,'Điều khiển')
+    }
+    await open()
+    await page.screenshot({path:info.outputPath('portrait.png')})
+    await page.setViewportSize({width:667,height:375})
+    await page.screenshot({path:info.outputPath('settings.png')})
+    await button('Cần đi').tap()
+    await button('Chạy').tap()
+    await button('Bố cục cảm ứng').tap()
+    const size=page.getByLabel('Cỡ nút thao tác',{exact:true})
+    await expect(size).toBeVisible()
+    await size.selectOption({label:'Lớn'})
+    await page.getByLabel('Cỡ cần đi',{exact:true}).selectOption({label:'Lớn'})
+    await page.getByLabel('Vị trí cần đi',{exact:true}).selectOption({label:'Cao hơn'})
+    await page.getByLabel('Vị trí nút thao tác',{exact:true}).selectOption({label:'Vào trong'})
+    await page.reload()
+    await open()
+    await button('Bố cục cảm ứng').tap()
+    await expect(size).toHaveValue('1')
+    await expect(page.locator('.touch-editor').evaluate(el=>[el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight])).resolves.toEqual([0,0])
+    await page.screenshot({path:info.outputPath('layout.png')})
+    await expect(button('Cần đi')).toContainText('Bên phải')
+    await button('Đặt lại bố cục').tap()
+    await expect(size).toHaveValue('0')
+    await expect(button('Cần đi')).toContainText('Bên trái')
+    await button('Quay lại').tap()
+    await expect(button('Chạy')).toContainText('Bật/tắt')
+    await page.reload()
+    await open()
+    await expect(button('Chạy')).toContainText('Bật/tắt')
+    await button('Bố cục cảm ứng').tap()
+    await expect(size).toHaveValue('0')
+    expect(errors).toEqual([])
+  })
+
+  test('P01 P03 P08 three contacts, capture loss, rotation and mouse handoff', {tag:'@cloud'}, async ({page}, info)=>{
+    test.setTimeout(240_000)
+    const errors=await start(page)
+    const {points,send}=await fingers(page)
+    await page.evaluate(()=>{
+      document.addEventListener('pointerdown',e=>{
+        if ((e.target as HTMLElement).closest('.action')) Object.assign(window,{actionId:e.pointerId})
+      },true)
+    })
+    await send('touchStart')
+    points[1]!.x+=40
+    await send('touchMove')
+    await expect.poll(async ()=>(await eye(page)).yaw).toBeCloseTo(-.12,4)
+    await expect(page.locator('.feedback')).toContainText('Hướng tâm')
+    await page.screenshot({path:info.outputPath('three.png')})
+    const before=await eye(page)
+    expect(before.z).toBeLessThan(0)
+    await page.evaluate(()=>{
+      const id=(window as Window & {actionId?:number}).actionId!
+      const action=document.querySelector('.action')!
+      if (!action.hasPointerCapture(id)) throw Error('missing hold capture')
+      action.releasePointerCapture(id)
+    })
+    points[1]!.x+=20
+    points[2]!.x+=5
+    await send('touchMove')
+    await expect.poll(async ()=>(await eye(page)).yaw).toBeCloseTo(-.18,4)
+    expect((await eye(page)).z).toBeLessThan(before.z)
+    await page.setViewportSize({width:390,height:844})
+    await expect(page.locator('.stick div')).toHaveCSS('transform','none')
+    const rest=await eye(page)
+    points[1]!.x-=45
+    await send('touchMove')
+    await send('touchCancel')
+    expect(await eye(page)).toEqual(rest)
+    await page.mouse.move(175,360)
+    await page.mouse.down()
+    await page.mouse.move(205,360)
+    await page.mouse.up()
+    await expect.poll(async ()=>(await eye(page)).yaw).toBeCloseTo(rest.yaw-.09,4)
+    await hitButton(page,'Tạm dừng',true)
+    await hitButton(page,'Cài đặt',true)
+    await settingsGroup(page,'Điều khiển')
+    await expect(page.locator('.group-3')).toBeVisible()
+    expect(errors).toEqual([])
+  })
+
+  test('U03 U04 stable thumb lanes, safe areas, scroll and numeric keyboard', {tag:'@cloud'}, async ({page}, info)=>{
+    test.setTimeout(300_000)
+    const errors=await start(page)
+    const tap=(name:string)=>hitButton(page,name,true)
+    const thumbs=()=>page.locator('.stick,.actions').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().toJSON()))
+    await page.setViewportSize({width:390,height:844})
+    await expect(page.locator('main')).toHaveCSS('height','844px')
+    const resting=await thumbs()
+    await tap('Túi hạt')
+    await expect(page.locator('.supplies button')).toHaveCount(9)
+    expect(await thumbs()).toEqual(resting)
+    await page.screenshot({path:info.outputPath('seed-portrait.png')})
+    await tap('Tạm dừng')
+    await tap('Cài đặt')
+    await settingsGroup(page,'Điều khiển')
+    await tap('Cần đi')
+    await tap('Bố cục cảm ứng')
+    for (const part of ['cần đi','nút thao tác']) {
+      await page.getByLabel('Cỡ '+part,{exact:true}).selectOption('1')
+      await page.getByLabel('Vị trí '+part,{exact:true}).selectOption('inset')
+    }
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Escape')
+    await tap('Tiếp tục')
+    await expect(page.locator('main.swapped')).toBeVisible()
+    for (const [width,height,side,top,bottom] of [
+      [390,844,0,47,34],[320,568,0,0,0],[568,320,54,8,34],[667,375,44,0,21],
+      [844,390,47,0,21],[1024,768,0,0,0],[667,375,0,0,0]
+    ] as const) {
+      await page.setViewportSize({width,height})
+      await expect(page.locator('main')).toHaveCSS('height',height+'px')
+      const issues=await page.evaluate(({side,top,bottom})=>{
+        const style=document.documentElement.style
+        for (const [key,value] of Object.entries({sl:side,sr:side,st:top,sb:bottom}))
+          style.setProperty('--'+key,value+'px')
+        const nodes=[...document.querySelectorAll('.stick,.actions button,footer button,nav button,.supplies')]
+        const issues:string[]=[]
+        const boxes=nodes.map(el=>el.getBoundingClientRect())
+        nodes.forEach((el,i)=>{
+          const r=boxes[i]!
+          if (!r.width) return
+          const name=el.getAttribute('aria-label')
+          if (r.width<44 || r.height<44 || r.left<side || r.top<top ||
+              r.right>innerWidth-side+.5 || r.bottom>innerHeight-bottom+.5 ||
+              !el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))
+            issues.push(name+': '+JSON.stringify(r))
+          for (let j=0;j<i;j++) {
+            const b=boxes[j]!
+            if (b.width && r.left<b.right && b.left<r.right && r.top<b.bottom && b.top<r.bottom)
+              issues.push(name+' over '+nodes[j]!.getAttribute('aria-label'))
+          }
+        })
+        return issues
+      },{side,top,bottom})
+      console.log(width,height,side,await thumbs())
+      expect.soft(issues,width+'×'+height).toEqual([])
+      if (width===667 && side) await page.screenshot({path:info.outputPath('insets.png')})
+    }
+    const strip=page.locator('.supplies')
+    const row=(await strip.boundingBox())!
+    const cdp=await page.context().newCDPSession(page)
+    const point={x:row.x+row.width-24,y:row.y+22}
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
+    for (let i=0;i<3;i++) {
+      point.x-=48
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point]})
+    }
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    await expect.poll(()=>strip.evaluate(e=>e.scrollLeft)).toBeGreaterThan(0)
+    await expect(strip.locator('button').first()).toHaveAttribute('aria-pressed','true')
+    await tap('Mở túi đồ')
+    await page.locator('.stock-grid button').first().tap()
+    const field=page.getByRole('textbox',{name:'Số lượng'})
+    await field.fill('2')
+    const before=await snapshot(page)
+    await page.setViewportSize({width:667,height:180})
+    await expect(field).toBeInViewport({ratio:1})
+    await expect(field).toBeFocused()
+    await field.press('Enter')
+    await expect(field).not.toBeFocused()
+    await page.setViewportSize({width:667,height:375})
+    expect(await snapshot(page)).toEqual(before)
+    expect(errors).toEqual([])
+  })
+})
+
+test('UI-04 desktop settings keep Mouse Look and keyboard focus across sizes', {tag:'@cloud'},async ({page},info)=>{
+  const errors=await boot(page,undefined,'V2',true)
+  await settingsGroup(page,'Điều khiển')
+  const look=page.getByLabel('Góc nhìn bằng chuột',{exact:true})
+  await look.selectOption('free')
+  const reset=page.getByRole('button',{name:'Đặt lại bố cục'})
+  for (const [width,height] of [[1920,1080],[1366,768],[1024,768]] as const) {
+    await page.setViewportSize({width,height})
+    const editor=page.getByRole('button',{name:'Bố cục cảm ứng',exact:true})
+    await editor.click()
+    await reset.click()
+    await expect(reset).toBeInViewport({ratio:1})
+    const pane=page.locator('.settings-body')
+    expect(await pane.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0)
+    await page.keyboard.press('Escape')
+    await expect(editor).toBeFocused()
+    await expect(look).toHaveValue('free')
+    if (width===1366) await page.screenshot({path:info.outputPath('desktop.png')})
+    await page.keyboard.press('Tab')
+    const keys=page.getByRole('button',{name:'Đổi phím',exact:true})
+    await expect(keys).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.bindings')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(keys).toBeFocused()
+  }
+  expect(errors).toEqual([])
+})

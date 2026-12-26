@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { defaultLayout } from '../input/controls'
 import { cameraMotion } from '../config'
 import { speeds } from '../farm/config'
 import type { FarmSession } from '../farm/session'
@@ -18,10 +19,10 @@ function Toggle({title,value,change,hint,disabled}:{title:string;value:boolean;c
 }
 type Props = {
   settings: Device; configure:(changes:Partial<Device>)=>void; group:number; select:(i:number)=>void
-  back:()=>void; session:FarmSession; keys:()=>void; weather:()=>void; source:string; error:boolean
+  back:()=>void; session:FarmSession; keys:()=>void; layout:()=>void; weather:()=>void; source:string; error:boolean
   screenError:boolean; limited:boolean; fullscreen:boolean; screen:()=>void; inMenu:boolean; quality:string
 }
-export function Settings({ settings:s,configure,group,select,back,session,keys,weather,source,
+export function Settings({ settings:s,configure,group,select,back,session,keys,layout,weather,source,
   error,screenError,limited,fullscreen,screen,inMenu,quality }:Props) {
   const {controls:c,audio}=s
   const farm=session.farm
@@ -92,7 +93,10 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,w
              ['leftHanded','Cần đi','Bên phải','Bên trái'],['shortStick','Hành trình','Ngắn','Chuẩn']] as const)
             .map(([key,title,on,off])=><Row key={key} title={title}>
               <button aria-label={title} onClick={()=>change({[key]:!c[key]})}>{c[key]?on:off} ›</button></Row>)}
-          <button data-return="keys" onClick={keys}><Picture name="controls"/>Đổi phím</button>
+          <div className="control-links">
+            <button data-return="layout" onClick={layout}>Bố cục cảm ứng</button>
+            <button data-return="keys" onClick={keys}><Picture name="controls"/>Đổi phím</button>
+          </div>
         </>}
         {group===4 && <>
           <Row title="Giảm chuyển động toàn cục"><select aria-label="Giảm chuyển động toàn cục"
@@ -111,5 +115,49 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,w
         </>}
       </section>
     </div>
+  </>
+}
+
+export function TouchLayout({settings,configure,error,back}:Pick<Props,'settings'|'configure'|'error'|'back'>) {
+  const c=settings.controls
+  const {layout}=c
+  const change=(changes:Partial<typeof c>)=>configure({controls:{...c,...changes}})
+  return <>
+    <PanelTitle name="controls" title="Bố cục cảm ứng" back={back}/>
+    <section className="settings-body touch-editor">
+      {error && <p role="alert">Không lưu được. Bố cục vẫn giữ nguyên.</p>}
+      <div className="touch-layout">
+        <div>
+          <strong>{c.leftHanded?'Cần bên phải':'Cần bên trái'}</strong>
+          <small>Tự căn theo màn hình. <span>Xoay ngang để có thêm chỗ vuốt.</span></small>
+        </div>
+        <div className="layout-map" aria-hidden="true" dir={c.leftHanded?'rtl':'ltr'}>
+          <i data-position={layout.stickPosition} style={{width:31+layout.stickSize*5}}/>
+          <i data-position={layout.actionPosition} style={{width:19+layout.actionSize*3}}><Picture name="hand"/></i>
+        </div>
+      </div>
+      {(['stick','action'] as const).map(part=>{
+        const name=part==='stick'?'cần đi':'nút thao tác'
+        const size=`${part}Size` as const
+        const position=`${part}Position` as const
+        return <div className="touch-options" key={part}>
+          <Row title={'Cỡ '+name}>
+            <select aria-label={'Cỡ '+name} value={layout[size]}
+              onChange={e=>change({layout:{...layout,[size]:Number(e.target.value)}})}>
+              <option value="-1">Gọn</option><option value="0">Chuẩn</option><option value="1">Lớn</option>
+            </select>
+          </Row>
+          <Row title={'Vị trí '+name}>
+            <select aria-label={'Vị trí '+name} value={layout[position]}
+              onChange={e=>change({layout:{...layout,[position]:e.target.value}})}>
+              <option value="corner">Ở góc</option><option value="high">Cao hơn</option><option value="inset">Vào trong</option>
+            </select>
+          </Row>
+        </div>
+      })}
+      <Row title="Cần đi"><button aria-label="Cần đi" onClick={()=>change({leftHanded:!c.leftHanded})}>
+        {c.leftHanded?'Bên phải':'Bên trái'} ›</button></Row>
+      <button onClick={()=>change({layout:defaultLayout,leftHanded:false})}>Đặt lại bố cục</button>
+    </section>
   </>
 }

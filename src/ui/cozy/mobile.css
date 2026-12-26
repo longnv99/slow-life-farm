@@ -114,9 +114,9 @@
   & .group-4 select {width:146px}
   & .group-3 {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;column-gap:22px;
-    &>p, &>button {grid-column:1/-1}
-    &>button {justify-self:center;margin:3px 0 0;width:202px;--face:32px}
-    &>button img {width:23px}
+    &>p, & .control-links {grid-column:1/-1}
+    & .control-links {margin:3px 0 0;--face:32px}
+    & .control-links img {width:23px}
     & .setting-row {font-weight:bold}
     & .setting-row:has(.meter) {display:grid;position:relative;grid-template-columns:1fr auto;min-height:68px;align-items:start;padding-top:8px}
     & .meter {width:auto;font-size:13px;position:static}

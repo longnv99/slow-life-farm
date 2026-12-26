@@ -41,6 +41,8 @@ export type InputFrame = {
   lookY: number
 }
 
+type PointerOwner = { id:number; captured:(() => boolean) | undefined }
+
 export class Input {
   controls = defaultControls
   sensitivity = 1
@@ -52,10 +54,11 @@ export class Input {
   canFish = false
   rodSelected = false
   interrupted: boolean | 'pointer' = false
-  private holds = new Map<number, (() => boolean) | undefined>()
+  private usePointer: PointerOwner | undefined
   private keys = new Set<string>()
   private pressed = new Set<Action>()
-  private runPointers = new Set<number>()
+  private runPointer: PointerOwner | undefined
+  checkSceneCapture?: () => void
   private toggled = false
   private stickX = 0
   private stickY = 0
@@ -113,7 +116,7 @@ export class Input {
   }
 
   get holding() {
-    return this.down('act') || this.holds.size > 0
+    return this.down('act') || !!this.usePointer
   }
 
   // A slot key and pointerdown can arrive before the next simulation step.
@@ -133,40 +136,44 @@ export class Input {
   }
 
   get running() {
-    return this.controls.toggleRun ? this.toggled : this.down('run') || this.runPointers.size > 0
+    return this.controls.toggleRun ? this.toggled : this.down('run') || !!this.runPointer
   }
 
-  run(id: number, down: boolean, cancelled = false) {
-    if (this.locked || this.runPointers.has(id) === down) return
+  run(id: number, down: boolean, cancelled = false, captured?: () => boolean) {
+    if (this.locked) return
     if (down) {
-      this.runPointers.add(id)
+      if (this.runPointer) return
+      this.runPointer = { id, captured }
       if (this.controls.toggleRun) this.toggled = !this.toggled
     } else {
-      this.runPointers.delete(id)
+      if (this.runPointer?.id !== id) return
+      this.runPointer = undefined
       if (cancelled) this.toggled = false
     }
     this.onRun?.(this.running)
   }
 
   abortHold(id: number) {
-    if (!this.holds.delete(id)) return
+    if (this.usePointer?.id !== id) return
+    this.usePointer = undefined
     this.commands = this.commands.filter(c => c.owner !== id)
     if (!this.holding) this.interrupted = true
   }
 
   // Releasing pending capture can skip both got/lostpointercapture events.
   checkHolds() {
-    if (!this.holds.size) return
-    for (const [id, captured] of this.holds) {
-      if (captured && !captured()) this.abortHold(id)
-    }
+    this.checkSceneCapture?.()
+    const run = this.runPointer, use = this.usePointer
+    if (run?.captured && !run.captured()) this.run(run.id, false, true)
+    if (use?.captured && !use.captured()) this.abortHold(use.id)
   }
 
+  // One owner even when the HUD and the fishing card offer the same action.
   hold(id: number, active: boolean, captured?: () => boolean) {
-    if (active && !this.holds.has(id)) {
-      this.holds.set(id, captured)
+    if (active && !this.usePointer) {
+      this.usePointer = { id, captured }
       this.commands.push({ command: 'act', owner: id, aimId: this.aimId, press: ++this.press })
-    } else if (!active) this.holds.delete(id)
+    } else if (!active && this.usePointer?.id === id) this.usePointer = undefined
   }
 
   send(command: Command) {
@@ -259,7 +266,7 @@ export class Input {
     this.jumping = this.toggled = false
     this.jumpTicks = this.stickX = this.stickY = 0
     this.pressed.clear()
-    this.runPointers.clear()
+    this.runPointer = undefined
     for (const code of this.keys) if (this.action(code) !== 'act') this.keys.delete(code)
     this.onRun?.(false)
   }
@@ -273,7 +280,7 @@ export class Input {
 
   clear() {
     this.stopMotion = true
-    this.holds.clear()
+    this.usePointer = undefined
     this.aimId = ''
     this.canPour = false
     this.canSweep = false

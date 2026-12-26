@@ -6,8 +6,16 @@ export const defaultKeys = {
 }
 export type Action = keyof typeof defaultKeys
 export const actions = Object.keys(defaultKeys) as Action[]
+// Positions are relative to each thumb's safe corner, never device pixels.
+export const defaultLayout = { stickSize: 0, actionSize: 0, stickPosition: 'corner', actionPosition: 'corner' }
+
+function validLayout(layout: typeof defaultLayout) {
+  return !!layout && [layout.stickSize, layout.actionSize].every(n => [-1,0,1].includes(n)) &&
+    [layout.stickPosition, layout.actionPosition].every(p => ['corner','high','inset'].includes(p))
+}
+
 export const defaultControls = {
-  mouseLook: false, toolHelp: false, touchSensitivity: 1, toggleRun: false, toggleUse: false, leftHanded: false, shortStick: false,
+  layout: defaultLayout, mouseLook: false, toolHelp: false, touchSensitivity: 1, toggleRun: false, toggleUse: false, leftHanded: false, shortStick: false,
   bindings: defaultKeys,
 }
 export type Controls = typeof defaultControls
@@ -29,7 +37,8 @@ export function validControls(value: unknown): value is Controls {
   if (!value || typeof value !== 'object') return false
   const c = value as Controls
   const keys = c.bindings
-  return (!('mouseLook' in c) || typeof c.mouseLook === 'boolean') &&
+  return (!('layout' in c) || validLayout(c.layout)) &&
+    (!('mouseLook' in c) || typeof c.mouseLook === 'boolean') &&
     (!('toolHelp' in c) || typeof c.toolHelp === 'boolean') &&
     typeof c.touchSensitivity === 'number' && c.touchSensitivity >= .5 && c.touchSensitivity <= 2 &&
     typeof c.toggleRun === 'boolean' && typeof c.toggleUse === 'boolean' &&

@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 10.4 · D143 · UI-04
+
+[Bảy ảnh WebP và hai clip MP4 H.264 không âm](evidence/10.4/review.html) từ Chromium production của dự án. [Nguồn, điều kiện và thông số](evidence/10.4/qa.md). Chỉ phục vụ review. Sơ đồ bố cục dùng CSS và biểu tượng bàn tay hiện có. Không thêm tài nguyên runtime, dependency hoặc giấy phép.
+
 ## 10.3 · D142 · PR #28
 
 [17 ảnh WebP và 4 clip MP4 H.264 không âm](evidence/10.3/final/review.html) của quầy hàng, mở rộng, bếp và trang trí trên desktop và mobile giả lập. Bản production của chính game. [Nguồn và thông số](evidence/10.3/final/qa.md). Chỉ dùng cho review, không thêm tài nguyên runtime hoặc giấy phép.
