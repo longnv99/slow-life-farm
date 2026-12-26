@@ -1,6 +1,9 @@
+import { writeFileSync } from 'node:fs'
+import { defaultControls } from '../../src/input/controls'
+import { yard } from '../../src/animals/config'
 import { storage } from '../../src/config'
 import { boot, hitButton, traceOpening, enterFarm, utilities, settingsGroup } from './support'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type TestInfo } from '@playwright/test'
 import { openAtPorch, open, porch, controls, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
 
@@ -779,6 +782,444 @@ for (const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     await press('Bỏ qua')
     await expect(page.locator('.tour')).toHaveCount(0)
     expect(await page.evaluate(()=>['H17:start','H17:complete'].map(n=>performance.getEntriesByName(n).length))).toEqual([1,1])
+    expect(errors).toEqual([])
+  })
+})
+
+test.describe('UI-04 mobile', () => {
+  test.use({ viewport: { width:667, height:375 }, isMobile:true, hasTouch:true })
+
+  async function start(page: Page) {
+    await trackScene(page)
+    await page.addInitScript(key => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({
+        schemaVersion:1, savedAt:1, revision:1, data:{sensitivity:1,wake:false}
+      }))
+    }, storage.settings)
+    const errors = await boot(page, createFarm(), 'V2', true)
+    await enterFarm(page)
+    await porch(page)
+    return errors
+  }
+
+  async function fingers(page: Page) {
+    const cdp = await page.context().newCDPSession(page)
+    const points = await page.evaluate(() => ['.stick','.scene','.action'].map((selector,index) => {
+      const b = document.querySelector(selector)!.getBoundingClientRect()
+      return {id:index+1, x:Math.round(b.x+b.width/2), y:Math.round(b.y+b.height/2)-(index===0 ? 25 : 0)}
+    }))
+    return {
+      points,
+      send: (type:'touchStart'|'touchMove'|'touchCancel') =>
+        cdp.send('Input.dispatchTouchEvent', {type, touchPoints:type==='touchCancel' ? [] : points}),
+    }
+  }
+
+  test('P03 three finger event to camera and next paint opportunity', {tag:'@performance'}, async ({page}) => {
+    test.setTimeout(420_000)
+    const errors = await start(page)
+    const {points, send} = await fingers(page)
+    await page.evaluate(() => {
+      // trackScene only publishes viewMatrix for the main framebuffer. Wait for
+      // yaw, not translation from the stick. Next rAF bounds a paint opportunity.
+      const w = Object.assign(window, { samples:[] as number[][] }) as unknown as Window & {
+        view:number[]; samples:number[][]
+      }
+      let view = w.view
+      let pending: number[] | undefined
+      window.addEventListener('pointermove', e => {
+        if (e.pointerType==='touch' && !pending) pending = [e.timeStamp, performance.now()-e.timeStamp]
+      },true)
+      Object.defineProperty(w,'view',{ configurable:true, get:()=>view, set:(next:number[])=>{
+        const turned = Math.abs(next[2]!-view[2]!)>.01
+        view=next
+        if (!pending || !turned) return
+        const [stamp, delivery]=pending
+        const camera=performance.now()-stamp!
+        pending=undefined
+        requestAnimationFrame(()=>w.samples.push([delivery!,camera,performance.now()-stamp!]))
+      }})
+    })
+    await send('touchStart')
+    for (let n=0;n<30;n++) {
+      points[1]!.x += n%2 ? -32 : 32
+      await send('touchMove')
+      await page.waitForFunction(index=>(window as Window & {samples?:number[][]}).samples?.length===index,n+1)
+    }
+    await send('touchCancel')
+    const samples = await page.evaluate(()=>(window as Window & {samples?:number[][]}).samples)
+    console.log('three-finger ms',JSON.stringify(samples))
+    expect(samples).toHaveLength(30)
+    expect(errors).toEqual([])
+  })
+
+  test('U06 portrait layout, hand, size, reach, reload and local reset', {tag:'@cloud'}, async ({page},info) => {
+    await page.setViewportSize({width:390,height:844})
+    const errors=await boot(page,undefined,'V2',true)
+    const button=(name:string)=>page.getByRole('button',{name,exact:true})
+    const open=async()=>{
+      await button('Cài đặt').tap()
+      await settingsGroup(page,'Điều khiển')
+    }
+    await open()
+    await page.screenshot({path:info.outputPath('portrait.png')})
+    await page.setViewportSize({width:667,height:375})
+    await page.screenshot({path:info.outputPath('settings.png')})
+    await button('Cần đi').tap()
+    await button('Chạy').tap()
+    await button('Bố cục cảm ứng').tap()
+    const size=page.getByLabel('Cỡ nút thao tác',{exact:true})
+    await expect(size).toBeVisible()
+    await size.selectOption({label:'Lớn'})
+    await page.getByLabel('Cỡ cần đi',{exact:true}).selectOption({label:'Lớn'})
+    await page.getByLabel('Vị trí cần đi',{exact:true}).selectOption({label:'Cao hơn'})
+    await page.getByLabel('Vị trí nút thao tác',{exact:true}).selectOption({label:'Vào trong'})
+    await page.reload()
+    await open()
+    await button('Bố cục cảm ứng').tap()
+    await expect(size).toHaveValue('1')
+    await expect(page.locator('.touch-editor').evaluate(el=>[el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight])).resolves.toEqual([0,0])
+    await page.screenshot({path:info.outputPath('layout.png')})
+    await expect(button('Cần đi')).toContainText('Bên phải')
+    await button('Đặt lại bố cục').tap()
+    await expect(size).toHaveValue('0')
+    await expect(button('Cần đi')).toContainText('Bên trái')
+    await button('Quay lại').tap()
+    await expect(button('Chạy')).toContainText('Bật/tắt')
+    await page.reload()
+    await open()
+    await expect(button('Chạy')).toContainText('Bật/tắt')
+    await button('Bố cục cảm ứng').tap()
+    await expect(size).toHaveValue('0')
+    expect(errors).toEqual([])
+  })
+
+  test('P01 P03 P08 three contacts, capture loss, rotation and mouse handoff', {tag:'@cloud'}, async ({page}, info)=>{
+    test.setTimeout(240_000)
+    const errors=await start(page)
+    const {points,send}=await fingers(page)
+    await page.evaluate(()=>{
+      document.addEventListener('pointerdown',e=>{
+        if ((e.target as HTMLElement).closest('.action')) Object.assign(window,{actionId:e.pointerId})
+      },true)
+    })
+    await send('touchStart')
+    points[1]!.x+=40
+    await send('touchMove')
+    await expect.poll(async ()=>(await eye(page)).yaw).toBeCloseTo(-.12,4)
+    await expect(page.locator('.feedback')).toContainText('Hướng tâm')
+    await page.screenshot({path:info.outputPath('three.png')})
+    const before=await eye(page)
+    expect(before.z).toBeLessThan(0)
+    await page.evaluate(()=>{
+      const id=(window as Window & {actionId?:number}).actionId!
+      const action=document.querySelector('.action')!
+      if (!action.hasPointerCapture(id)) throw Error('missing hold capture')
+      action.releasePointerCapture(id)
+    })
+    points[1]!.x+=20
+    points[2]!.x+=5
+    await send('touchMove')
+    await expect.poll(async ()=>(await eye(page)).yaw).toBeCloseTo(-.18,4)
+    expect((await eye(page)).z).toBeLessThan(before.z)
+    await page.setViewportSize({width:390,height:844})
+    await expect(page.locator('.stick div')).toHaveCSS('transform','none')
+    const rest=await eye(page)
+    points[1]!.x-=45
+    await send('touchMove')
+    await send('touchCancel')
+    expect(await eye(page)).toEqual(rest)
+    await page.mouse.move(175,360)
+    await page.mouse.down()
+    await page.mouse.move(205,360)
+    await page.mouse.up()
+    await expect.poll(async ()=>(await eye(page)).yaw).toBeCloseTo(rest.yaw-.09,4)
+    await hitButton(page,'Tạm dừng',true)
+    await hitButton(page,'Cài đặt',true)
+    await settingsGroup(page,'Điều khiển')
+    await expect(page.locator('.group-3')).toBeVisible()
+    expect(errors).toEqual([])
+  })
+
+  test('U03 U04 stable thumb lanes, safe areas, scroll and numeric keyboard', {tag:'@cloud'}, async ({page}, info)=>{
+    test.setTimeout(300_000)
+    const errors=await start(page)
+    const tap=(name:string)=>hitButton(page,name,true)
+    const thumbs=()=>page.locator('.stick,.actions').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().toJSON()))
+    await page.setViewportSize({width:390,height:844})
+    await expect(page.locator('main')).toHaveCSS('height','844px')
+    const resting=await thumbs()
+    await tap('Túi hạt')
+    await expect(page.locator('.supplies button')).toHaveCount(9)
+    expect(await thumbs()).toEqual(resting)
+    await page.screenshot({path:info.outputPath('seed-portrait.png')})
+    await tap('Tạm dừng')
+    await tap('Cài đặt')
+    await settingsGroup(page,'Điều khiển')
+    await tap('Cần đi')
+    await tap('Bố cục cảm ứng')
+    for (const part of ['cần đi','nút thao tác']) {
+      await page.getByLabel('Cỡ '+part,{exact:true}).selectOption('1')
+      await page.getByLabel('Vị trí '+part,{exact:true}).selectOption('inset')
+    }
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Escape')
+    await tap('Tiếp tục')
+    await expect(page.locator('main.swapped')).toBeVisible()
+    for (const [width,height,side,top,bottom] of [
+      [390,844,0,47,34],[320,568,0,0,0],[568,320,54,8,34],[667,375,44,0,21],
+      [844,390,47,0,21],[1024,768,0,0,0],[667,375,0,0,0]
+    ] as const) {
+      await page.setViewportSize({width,height})
+      await expect(page.locator('main')).toHaveCSS('height',height+'px')
+      const issues=await page.evaluate(({side,top,bottom})=>{
+        const style=document.documentElement.style
+        for (const [key,value] of Object.entries({sl:side,sr:side,st:top,sb:bottom}))
+          style.setProperty('--'+key,value+'px')
+        const nodes=[...document.querySelectorAll('.stick,.actions button,footer button,nav button,.supplies')]
+        const issues:string[]=[]
+        const boxes=nodes.map(el=>el.getBoundingClientRect())
+        nodes.forEach((el,i)=>{
+          const r=boxes[i]!
+          if (!r.width) return
+          const name=el.getAttribute('aria-label')
+          if (r.width<44 || r.height<44 || r.left<side || r.top<top ||
+              r.right>innerWidth-side+.5 || r.bottom>innerHeight-bottom+.5 ||
+              !el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))
+            issues.push(name+': '+JSON.stringify(r))
+          for (let j=0;j<i;j++) {
+            const b=boxes[j]!
+            if (b.width && r.left<b.right && b.left<r.right && r.top<b.bottom && b.top<r.bottom)
+              issues.push(name+' over '+nodes[j]!.getAttribute('aria-label'))
+          }
+        })
+        return issues
+      },{side,top,bottom})
+      console.log(width,height,side,await thumbs())
+      expect.soft(issues,width+'×'+height).toEqual([])
+      if (width===667 && side) await page.screenshot({path:info.outputPath('insets.png')})
+    }
+    const strip=page.locator('.supplies')
+    const row=(await strip.boundingBox())!
+    const cdp=await page.context().newCDPSession(page)
+    const point={x:row.x+row.width-24,y:row.y+22}
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
+    for (let i=0;i<3;i++) {
+      point.x-=48
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point]})
+    }
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    await expect.poll(()=>strip.evaluate(e=>e.scrollLeft)).toBeGreaterThan(0)
+    await expect(strip.locator('button').first()).toHaveAttribute('aria-pressed','true')
+    await tap('Mở túi đồ')
+    await page.locator('.stock-grid button').first().tap()
+    const field=page.getByRole('textbox',{name:'Số lượng'})
+    await field.fill('2')
+    const before=await snapshot(page)
+    await page.setViewportSize({width:667,height:180})
+    await expect(field).toBeInViewport({ratio:1})
+    await expect(field).toBeFocused()
+    await field.press('Enter')
+    await expect(field).not.toBeFocused()
+    await page.setViewportSize({width:667,height:375})
+    expect(await snapshot(page)).toEqual(before)
+    expect(errors).toEqual([])
+  })
+})
+
+test('UI-04 desktop settings keep Mouse Look and keyboard focus across sizes', {tag:'@cloud'},async ({page},info)=>{
+  const errors=await boot(page,undefined,'V2',true)
+  await settingsGroup(page,'Điều khiển')
+  const look=page.getByLabel('Góc nhìn bằng chuột',{exact:true})
+  await look.selectOption('free')
+  const reset=page.getByRole('button',{name:'Đặt lại bố cục'})
+  for (const [width,height] of [[1920,1080],[1366,768],[1024,768]] as const) {
+    await page.setViewportSize({width,height})
+    const editor=page.getByRole('button',{name:'Bố cục cảm ứng',exact:true})
+    await editor.click()
+    await reset.click()
+    await expect(reset).toBeInViewport({ratio:1})
+    const pane=page.locator('.settings-body')
+    expect(await pane.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0)
+    await page.keyboard.press('Escape')
+    await expect(editor).toBeFocused()
+    await expect(look).toHaveValue('free')
+    if (width===1366) await page.screenshot({path:info.outputPath('desktop.png')})
+    await page.keyboard.press('Tab')
+    const keys=page.getByRole('button',{name:'Đổi phím',exact:true})
+    await expect(keys).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.bindings')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(keys).toBeFocused()
+  }
+  expect(errors).toEqual([])
+})
+
+test.describe('UI-04 landscape cards', () => {
+  test.use({viewport:{width:667,height:375}, isMobile:true, hasTouch:true})
+
+  async function start(page:Page, coop=false) {
+    const farm=createFarm()
+    // Rain keeps the hens in their own beds throughout the geometry checks.
+    if (coop) farm.herd.animals.forEach((a,i)=>Object.assign(a,yard.beds[i]))
+    // Identical crops across the row keep this about layout when braking
+    // places the camera over the neighbouring bed.
+    for (const id of ['plot-1','plot-2','plot-3'])
+      Object.assign(farm.plots[id]!,{tilled:true,cropId:'strawberry',moisture:60,growthMinutes:5})
+    await page.addInitScript(({key,controls})=>localStorage.setItem(key,JSON.stringify({
+      schemaVersion:1,savedAt:1,revision:1,data:{sensitivity:1,wake:false,cameraStill:true,controls}
+    })),{key:storage.settings,controls:{...defaultControls,leftHanded:true,
+      layout:{...defaultControls.layout,actionSize:1,actionPosition:'high'}}})
+    await trackScene(page)
+    const errors=await boot(page,farm,coop?'V5':'V2',true)
+    await enterFarm(page)
+    await porch(page)
+    await expect(page.locator('main.swapped[data-action-size="1"][data-action-position=high]')).toBeVisible()
+    return errors
+  }
+
+  // Navigate normally. These tests need a stable target, not a timed walk.
+  // Use a small drawing buffer in transit, then restore the requested viewport.
+  async function travel(page:Page, route:[string,number][]) {
+    await page.setViewportSize({width:320,height:180})
+    await page.evaluate(async steps=>{
+      const frame=()=>new Promise(requestAnimationFrame)
+      const eye=()=>new DOMMatrix((window as Window & {view?:number[]}).view).inverse()
+      const key=(code:string,down:boolean)=>window.dispatchEvent(
+        new KeyboardEvent(down?'keydown':'keyup',{code,bubbles:true}))
+      await frame()
+      key('ShiftLeft',true)
+      for (const [code,goal] of steps) {
+        const arrived=()=>code==='KeyW'?eye().m43<=goal:code==='KeyS'?eye().m43>=goal:eye().m41>=goal
+        key(code,true)
+        for(let i=0;i<1000 && !arrived();i++) await frame()
+        key(code,false)
+        if (!arrived()) throw Error('Could not reach '+code+' '+goal)
+        for(let i=0;i<45;i++) {
+          const last=eye()
+          await frame()
+          if (Math.hypot(eye().m41-last.m41,eye().m43-last.m43)<1e-5) break
+        }
+      }
+      key('ShiftLeft',false)
+    },route)
+    await page.setViewportSize({width:926,height:345})
+  }
+
+  async function checkCard(page:Page,info:TestInfo,state:string,selector:string) {
+    await expect(page.locator(selector)).toBeVisible()
+    const samples=[]
+    for (const [width,height] of [[926,345],[844,390],[667,375]] as const) {
+      await page.setViewportSize({width,height})
+      await expect(page.locator('main')).toHaveCSS('height',height+'px')
+      const rows=await page.evaluate(selector=>{
+        const root=document.documentElement.style
+        const main=document.querySelector('main')!
+        const panel=main.querySelector(selector)!
+        const result=[]
+        const name=(el:Element)=>el.getAttribute('aria-label')||el.textContent?.trim()||el.className
+        const rect=(el:Element)=>{
+          const {x,y,width,height}=el.getBoundingClientRect()
+          return [x,y,width,height]
+        }
+        // Sweep the same CSS inputs as the settings editor without losing the target.
+        const original={...main.dataset}
+        for(const [left,right,top,bottom] of [[0,0,0,0],[54,0,8,34],[0,54,8,34],[54,54,8,34]] as const) {
+          for(const [key,value] of Object.entries({sl:left,sr:right,st:top,sb:bottom}))
+            root.setProperty('--'+key,value+'px')
+          for(const [swapped,size,position] of [
+            [true,1,'high'],[true,1,'inset'],[true,0,'high'],[true,-1,'corner'],[false,1,'high'],[false,1,'inset']
+          ] as const) {
+            main.classList.toggle('swapped',swapped)
+            Object.assign(main.dataset,{stickSize:size,actionSize:size,stickPosition:position,actionPosition:position})
+            const card=panel.getBoundingClientRect()
+            const issues:string[]=[]
+            const hit=(el:Element,x:number,y:number)=>el.contains(document.elementFromPoint(x,y))
+            if (!card.height || card.left<left || card.top<top || card.right>innerWidth-right || card.bottom>innerHeight-bottom)
+              issues.push('card bounds')
+            if (panel.scrollWidth>panel.clientWidth+1) issues.push('horizontal scroll')
+            for(const other of main.querySelectorAll('header,nav,footer,.aim')) {
+              const b=other.getBoundingClientRect()
+              if (b.width && b.left<card.right && b.right>card.left && b.bottom>card.top && b.top<card.bottom)
+                issues.push('card over '+(other.className || other.tagName))
+            }
+            const buttons=[]
+            for (const el of [...panel.querySelectorAll('button'),...main.querySelectorAll('.actions button,.stick')]) {
+              const r=el.getBoundingClientRect()
+              if (!panel.contains(el) && !el.checkVisibility({visibilityProperty:true})) continue
+              const label=name(el)
+              const inside=panel.contains(el)
+              const bounds=inside?card:{left,right:innerWidth-right,top,bottom:innerHeight-bottom}
+              if (r.width<44 || r.height<44 || r.left<bounds.left || r.top<bounds.top ||
+                  r.bottom>bounds.bottom || r.right>bounds.right) issues.push(label+' bounds')
+              const cx=r.left+r.width/2,cy=r.top+r.height/2
+              const hits=[[0,0],[0,18],[0,-18],[18,0],[-18,0]].map(([x,y])=>hit(el,cx+x!,cy+y!))
+              if (hits.includes(false)) issues.push(label+' hit')
+              const x=Math.max(r.left,card.left),y=Math.max(r.top,card.top)
+              const dx=Math.min(r.right,card.right)-x,dy=Math.min(r.bottom,card.bottom)-y
+              const overlap=!inside && dx>0 && dy>0
+              if (overlap) issues.push(label+' over card')
+              buttons.push({label,box:rect(el),hits,...(overlap?{overlap:[dx,dy],
+                receiver:name(document.elementFromPoint(x+dx/2,y+dy/2)!)}:{})})
+            }
+            const count=buttons.length-panel.querySelectorAll('button').length
+            if (count!==(selector.includes('Waiting')?1:5)) issues.push('missing controls')
+            result.push({left,right,top,bottom,swapped,size,position,card:rect(panel),buttons,issues})
+          }
+        }
+        main.classList.add('swapped')
+        Object.assign(main.dataset,original)
+        for (const key of ['sl','sr','st','sb']) root.removeProperty('--'+key)
+        return result
+      },selector)
+      samples.push({width,height,rows})
+      if (width===667 || width===926) await page.screenshot({path:info.outputPath(state+'-'+width+'.png')})
+      const failed=rows.filter(r=>r.issues.length)
+      expect.soft(failed.length,state+' '+width+' '+JSON.stringify(failed[0]??'')).toBe(0)
+    }
+    writeFileSync(info.outputPath(state+'.json'),JSON.stringify(samples))
+  }
+
+  test('animal care stays clear of the raised run button', {tag:'@cloud'}, async ({page},info)=>{
+    test.setTimeout(420_000)
+    const errors=await start(page,true)
+    await travel(page,[['KeyW',-4.35],['KeyD',24.25],['KeyS',10.42]])
+    await controls(page,false)(yard.beds[0]!.x,yard.beds[0]!.z,.3)
+    await expect(page.locator('.animal-info button')).toContainText('Vuốt ve')
+    await checkCard(page,info,'care','.animal-info')
+    await hitButton(page,'Vuốt ve · Bơ',true)
+    await expect(page.locator('.animal-info')).toContainText('Gắn bó 5')
+    await expect(page.locator('.run')).toHaveAttribute('aria-pressed','false')
+    expect(errors).toEqual([])
+  })
+
+  test('field checks plot actions and details leave the thumb controls free', {tag:'@cloud'}, async ({page},info)=>{
+    test.setTimeout(360_000)
+    const errors=await start(page)
+    await travel(page,[['KeyW',-4.35],['KeyD',10.45],['KeyS',-4]])
+    await controls(page,false)(11.09,-2,.13)
+    await expect(page.getByRole('button',{name:'Xem cây'})).toBeVisible()
+    await checkCard(page,info,'plot','.plot-actions[data-view=actions]')
+    await hitButton(page,'Xem cây',true)
+    await checkCard(page,info,'details','.plot-actions[data-view=inspect]')
+    await hitButton(page,'Quay lại thao tác',true)
+    await expect(page.locator('.plot-actions')).toHaveAttribute('data-view','actions')
+    expect(errors).toEqual([])
+  })
+
+  test('field checks rod and cancel stay reachable with raised actions', {tag:'@cloud'}, async ({page},info)=>{
+    test.setTimeout(360_000)
+    const errors=await start(page)
+    await travel(page,[['KeyW',-17.6]])
+    await hitButton(page,'Cần câu',true)
+    await checkCard(page,info,'rod','.line-hud[data-phase=Idle]')
+    await hitButton(page,'Quăng cần',true)
+    const cancel=page.locator('.line-hud[data-phase=Waiting] button')
+    await expect(cancel).toHaveAccessibleName('Hủy câu',{timeout:60_000})
+    await checkCard(page,info,'waiting','.line-hud[data-phase=Waiting]')
+    await cancel.tap()
+    await expect(page.locator('.line-hud')).toHaveAttribute('data-phase','Idle')
     expect(errors).toEqual([])
   })
 })

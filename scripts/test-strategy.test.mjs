@@ -738,3 +738,15 @@ test('UI-03 stock and kitchen changes retain both panel inputs and the pending c
   for (const name of ['Mouse UI-03 panels', 'Touch UI-03 panels', 'UI-03 C12 I05 one matching','UI-03 H09 complete ingredients'])
     assert.match('chromium inventory.spec.ts ' + name,filter)
 })
+
+test('UI-04 keeps touch, hybrid, settings and inventory coverage on the shared HUD', () => {
+  const result = plan(['src/input/controls.ts','src/input/browser.ts','src/ui/mobile.css',
+    'src/ui/Settings.tsx','src/ui/viewport.ts'], {task:'sub-phase'})
+  checkUnits(result,['controls','input'])
+  for (const name of ['controls','inventory','fishing','movement']) includes(result,name)
+  const filter = new RegExp(browserFilter(result)[1])
+  assert.match('chromium controls.spec.ts UI-04 mobile U06 portrait layout', filter)
+  assert.match('chromium controls.spec.ts UI-04 mobile P03 three finger', filter)
+  for (const name of ['animal care','field checks plot actions','field checks rod and cancel'])
+    assert.match('chromium controls.spec.ts UI-04 landscape cards '+name,filter)
+})

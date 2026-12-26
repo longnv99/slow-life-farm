@@ -164,6 +164,7 @@ export function Supplies({ input, supply, farm, touch }: { touch: boolean; input
   // A horizontal pan cancels the touch pointer. Commit on release so dragging
   // the strip leaves the selection alone, even while another finger moves.
   const strip = useRef<HTMLDivElement>(null)
+  const tap = useRef<{pointer:number; id:Supply; x:number; y:number} | null>(null)
   // Keep all nine buttons in tab order. Focus, hover and tool changes
   // reveal the whole strip without stealing the mouse from the scene.
   useLayoutEffect(() => {
@@ -206,8 +207,19 @@ export function Supplies({ input, supply, farm, touch }: { touch: boolean; input
         const select = () => input.send({ supply: id })
         return <button key={id} data-empty={!count(id)} aria-pressed={supply === id}
           title={id === 'fertilizer' ? 'Phân bón' : crops[id].name + ' · ' + crops[id].minutes + ' phút'}
-          onPointerDown={e => { if (e.pointerType === 'mouse' && e.button === 0) select() }}
-          onPointerUp={e => { if (e.pointerType !== 'mouse' && e.button === 0) select() }}
+          onPointerDown={e => {
+            if (e.button !== 0) return
+            if (e.pointerType === 'mouse') select()
+            else tap.current = {pointer:e.pointerId,id,x:e.clientX,y:e.clientY}
+          }}
+          onPointerCancel={e => { if (tap.current?.pointer === e.pointerId) tap.current = null }}
+          onPointerUp={e => {
+            const start=tap.current
+            if (start?.pointer !== e.pointerId) return
+            tap.current=null
+            if (start.id === id && Math.hypot(start.x-e.clientX,start.y-e.clientY) < 12 &&
+                e.currentTarget.contains(document.elementFromPoint(e.clientX,e.clientY))) select()
+          }}
           onClick={e => { if (!e.detail) select() }}>
           <Picture name={id}/>
           <span className="supply-name">{label(id)}</span>

@@ -3,10 +3,10 @@ import { keyName, type Controls } from '../input/controls'
 import { Picture, type Icon } from './cozy/Cozy'
 
 type Topic = [Icon, string, string]
-function topics({bindings:k, mouseLook}: Controls, touch: boolean): Topic[] {
+function topics({bindings:k, mouseLook, leftHanded}: Controls, touch: boolean): Topic[] {
   const act = touch ? 'nút bàn tay' : keyName(k.act)
   return [
-    ['home','Nhìn quanh nhà',touch ? 'Vuốt bên phải để nhìn quanh. Dùng cần tròn để đi tới cửa.' :
+    ['home','Nhìn quanh nhà',touch ? 'Vuốt bên ' + (leftHanded ? 'trái' : 'phải') + ' để nhìn quanh. Dùng cần tròn để đi tới cửa.' :
       (mouseLook ? 'Nhấp vào cảnh để nhìn tự do. Esc thả chuột.' : 'Kéo chuột để nhìn quanh.') +
       ' Dùng ' + [k.forward,k.left,k.back,k.right].map(keyName).join(' ') + ' để đi.'],
     ['hand','Ra vườn','Nhắm vào cửa và nhấn ' + act + '. Ra hiên, rẽ phải tới các luống đất.'],

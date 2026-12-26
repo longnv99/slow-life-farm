@@ -12,7 +12,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
   const { signal } = controller
   let stickId: number | undefined
   let sweepTimer: number | undefined
-  let drag: { relative: boolean; id: number; x: number; y: number; distance: number; pour: boolean; aimId: string; choice: string | undefined } | undefined
+  let drag: { relative: boolean; mouse: boolean; id: number; x: number; y: number; distance: number; pour: boolean; aimId: string; choice: string | undefined } | undefined
 
   function releaseStick() {
     stickId = undefined
@@ -41,14 +41,33 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
     }
   }
 
+  function cancelDrag() {
+    if (!drag) return
+    const {id,pour} = drag
+    drag = undefined
+    clearTimeout(sweepTimer)
+    if (pour) input.abortHold(id)
+    if (area.hasPointerCapture(id)) area.releasePointerCapture(id)
+  }
+
+  // Pending capture may disappear without a lostpointercapture event.
+  input.checkSceneCapture = () => {
+    if (stickId !== undefined && !area.hasPointerCapture(stickId)) {
+      if (!input.walkingKeys) input.stopMotion = true
+      releaseStick()
+    }
+    if (drag && !drag.relative && !area.hasPointerCapture(drag.id)) cancelDrag()
+  }
+
   function trackStick(event: PointerEvent) {
     const rect = knob.parentElement!.getBoundingClientRect()
+    const travel = rect.width * .29
     const x = event.clientX - rect.left - rect.width / 2
     const y = event.clientY - rect.top - rect.height / 2
     const radius = input.controls.shortStick ? preview.shortRadius : preview.stickRadius
     const length = Math.max(radius, Math.hypot(x, y))
     input.stick(x / length, -y / length)
-    knob.style.transform = `translate(${(x / length) * 30}px, ${(y / length) * 30}px)`
+    knob.style.transform = `translate(${(x / length) * travel}px, ${(y / length) * travel}px)`
   }
 
   function handleKey(event: KeyboardEvent) {
@@ -70,7 +89,8 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
     if (e.pointerType === 'mouse' && syntheticMouse(e)) return
     if (e.pointerType === 'touch') {
       look.release()
-      if (drag?.relative === false && !input.touchAim) interrupt()
+      // A touch taking over a mouse drag must not release other fingers.
+      if (drag?.mouse && !drag.relative) cancelDrag()
     }
     input.touchAim = e.pointerType === 'touch'
   }, { signal, capture: true })
@@ -131,7 +151,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
           return false
         }
         if (pour) input.hold(id, true, captured)
-        drag = { relative, id, x: event.clientX, y: event.clientY, distance: 0, pour, aimId: input.aimId, choice: input.choice?.id }
+        drag = { relative, mouse, id, x: event.clientX, y: event.clientY, distance: 0, pour, aimId: input.aimId, choice: input.choice?.id }
         // In Drag mode looking starts with the same button. Only arm a row
         // after a stationary hold. Short clicks still use the release path.
         if (event.pointerType === 'mouse' && input.canSweep && !input.holding) {
@@ -205,6 +225,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
   return () => {
     controller.abort()
     delete input.onLock
+    delete input.checkSceneCapture
     reset()
     delete look.interrupt
   }

@@ -127,7 +127,11 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
       {phase === 'Waiting' && <ActionButton label="Hủy câu" icon="cancelGold" onClick={()=>input.send('cancel')}/>}
       {(phase === 'Bite' || phase === 'Reeling') && <ActionButton
         label={phase === 'Bite' ? 'Giật cần' : 'Thu dây'} icon="reelIn"
-        onPointerDown={e=>{ e.currentTarget.setPointerCapture(e.pointerId); input.hold(e.pointerId,true) }}
+        onPointerDown={({button, currentTarget, pointerId})=>{
+          if (button !== 0) return
+          currentTarget.setPointerCapture(pointerId)
+          input.hold(pointerId, true, () => currentTarget.hasPointerCapture(pointerId))
+        }}
         onPointerCancel={e=>input.abortHold(e.pointerId)}
         onPointerUp={e=>input.hold(e.pointerId,false)}
         onLostPointerCapture={e=>input.abortHold(e.pointerId)}

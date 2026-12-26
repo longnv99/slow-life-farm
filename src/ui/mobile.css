@@ -78,8 +78,9 @@
 [data-compact] main :is(.supplies [aria-pressed=true],.utilities[aria-expanded=true])::before {background:var(--green)}
 [data-compact] main :is(footer,.supplies,nav) button:is([aria-pressed=true],[aria-expanded=true])::before {border-color:#ffcb62}
 [data-compact] main .supplies {
+  --strip:calc(100% - 2 * (var(--edge) + var(--reach) + 5px));
   display:flex;gap:0;top:auto;bottom:calc(var(--floor) + 45px);width:max-content;
-  max-width:calc(100% - 2 * max(var(--x),var(--xr)) - 218px);height:44px;max-height:none;
+  max-width:var(--strip);height:44px;max-height:none;
   border:none;padding:0 4px;overflow:auto hidden;scrollbar-width:none;overscroll-behavior:contain;
   background:linear-gradient(transparent 5px,#f6ebd4ed 5px 39px,transparent 39px);
   border-radius:23px;box-shadow:none;backdrop-filter:none
@@ -95,17 +96,47 @@
 }
 [data-compact] main .feedback {top:auto;bottom:calc(var(--floor) + 49px);font-size:12px;gap:2px;max-width:45vw}
 [data-compact] main .feedback span {padding:3px 10px}
-[data-compact] main .stick {width:94px;height:94px;left:calc(var(--x) + 14px);bottom:calc(var(--floor) + 8px)}
-[data-compact] main .stick div {width:41px;height:41px}
-[data-compact] main.swapped .stick {left:auto;right:calc(var(--xr) + 14px)}
-[data-compact] main .actions {
-  right:calc(var(--xr) + 3px);bottom:calc(var(--floor) + 4px);gap:0 6px;
-  grid-template-columns:44px 50px;grid-template-rows:36px 46px 44px;pointer-events:none
+/* Anchor both thumbs to safe corners. Reserve a full six-slot corridor and
+   share its edges with the scrollable seed row, even with asymmetric insets. */
+[data-compact] main {
+  --edge:max(var(--x),var(--xr));
+  --lane:max(94px,50vw - var(--edge) - 136px);
+  --stick:94px; --primary:50px; --secondary:44px;
+  --stick-in:14px; --action-in:3px; --stick-up:8px; --action-up:4px;
+  --action-gap:6px; --base:var(--floor);
+  --stick-width:min(var(--stick),var(--lane));
+  --button:min(var(--secondary),var(--lane) * .5);
+  --use:min(var(--primary),var(--lane) - var(--button));
+  --gap-x:min(var(--action-gap),var(--lane) - var(--button) - var(--use));
+  --buttons:calc(var(--button) + var(--use) + var(--gap-x));
+  --stick-offset:min(var(--stick-in),var(--lane) - var(--stick-width));
+  --action-offset:min(var(--action-in),var(--lane) - var(--buttons));
+  --reach:max(var(--stick-offset) + var(--stick-width),var(--action-offset) + var(--buttons));
+  --space-y:calc(var(--vh) - var(--base) - var(--y) - 142px);
 }
-[data-compact] main.swapped .actions {right:auto;left:calc(var(--x) + 3px)}
-[data-compact] main .actions button {pointer-events:auto;justify-self:center;backdrop-filter:none}
+[data-compact] main[data-stick-size="-1"] {--stick:82px}
+[data-compact] main[data-stick-size="1"] {--stick:112px}
+[data-compact] main[data-action-size="-1"] {--primary:44px;--action-gap:0px}
+[data-compact] main[data-action-size="1"] {--primary:62px;--secondary:50px}
+[data-compact] main[data-stick-position=high] {--stick-up:48px}
+[data-compact] main[data-action-position=high] {--action-up:44px}
+[data-compact] main[data-stick-position=inset] {--stick-in:44px}
+[data-compact] main[data-action-position=inset] {--action-in:38px}
+[data-compact] main .stick {
+  width:var(--stick-width);height:var(--stick-width);left:calc(var(--x) + var(--stick-offset));
+  bottom:calc(var(--base) + clamp(0px,var(--space-y) - var(--stick-width),var(--stick-up)))
+}
+[data-compact] main .stick div {width:44%;height:44%}
+[data-compact] main.swapped .stick {left:auto;right:calc(var(--xr) + var(--stick-offset))}
+[data-compact] main .actions {
+  right:calc(var(--xr) + var(--action-offset));gap:0 var(--gap-x);
+  bottom:calc(var(--base) + clamp(0px,var(--space-y) - 3 * var(--button),var(--action-up)));
+  grid-template-columns:var(--button) var(--use);grid-template-rows:repeat(3,var(--button));pointer-events:none
+}
+[data-compact] main.swapped .actions {right:auto;left:calc(var(--x) + var(--action-offset))}
+[data-compact] main .actions button {pointer-events:auto;touch-action:none;justify-self:center;backdrop-filter:none}
 [data-compact] main .actions button:not(.action) {
-  position:relative;left:auto;width:44px;height:44px;border:none;background:none;box-shadow:none;isolation:isolate
+  position:relative;left:auto;width:var(--button);height:var(--button);border:none;background:none;box-shadow:none;isolation:isolate
 }
 [data-compact] main .actions button:not(.action)::before {
   content:'';position:absolute;inset:4px;z-index:-1;background:var(--hud);border:var(--edge-light);border-radius:50%;box-shadow:var(--shine)
@@ -113,12 +144,12 @@
 [data-compact] main .actions .run[aria-pressed=true] {outline:none}
 [data-compact] main .actions .run[aria-pressed=true]::before {background:var(--green);border:2px solid #ffcb62}
 [data-compact] main .actions .run[aria-pressed=true]::after {content:'';position:absolute;right:5px;top:6px;width:8px;height:8px;border-radius:50%;background:#ffce6e}
-[data-compact] main .actions .action {width:50px;height:50px;justify-self:center}
+[data-compact] main .actions .action {padding:0;width:var(--use);height:var(--use);justify-self:center}
 [data-compact] main.angling .actions button:nth-child(2) {grid-row:3}
 [data-compact] main .actions button .picture {width:19px}
 [data-compact] main .actions .run .picture {width:30px}
 [data-compact] main .actions button:nth-child(3) .picture {width:22px}
-[data-compact] main .actions .action .picture {width:32px}
+[data-compact] main .actions .action .picture {width:66%}
 [data-compact] main .actions [aria-label="Kéo cá"] .picture {width:34px}
 [data-compact] main .stop-tool {inset:calc(var(--y) + 46px) auto auto 50%;transform:translateX(-50%);height:44px;font-size:13px}
 
@@ -170,8 +201,8 @@
 [data-compact] main .card.plot-actions[data-view=inspect] {
   /* Keep the lower corners free for either stick placement. Only facts scroll. */
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto;
-  top:calc(var(--y) + 46px);left:calc(var(--x) + 119px);
-  width:min(262px,50% - var(--x) - 140px);padding:0 7px;
+  top:calc(var(--y) + 46px);left:calc(var(--x) + var(--reach) + 11px);
+  width:min(262px,50% - var(--x) - var(--reach) - 32px);padding:0 7px;
   max-height:calc(var(--vh) - var(--y) - var(--floor) - 96px);
   &>div, & .plot-facts, &>button:only-of-type {grid-column:1/-1}
   &>div:has(+ .plot-facts progress) {border-bottom:0}
@@ -200,7 +231,20 @@
 [data-compact] main.swapped .card:is(.animal-info,.meal-hud,.drinks,.arrange) {
   max-height:calc(var(--vh) - var(--y) - var(--floor) - 190px)
 }
-[data-compact] main .show-actions {right:calc(var(--xr) + 110px);top:32%;font-size:13px;width:95px}
+/* A raised thumb can reach the care button even when the card scrolls.
+   Keep the card between the thumb lane and reticle, as for plot details.
+   Below 501px the controls instead sit above the full-width supply strip. */
+@media (orientation:landscape) and (width > 500px) and (max-height:510px) {
+  [data-compact] main .card.inspector.animal-info {
+    left:calc(var(--x) + var(--reach) + 8px);
+    width:min(260px,50% - var(--x) - var(--reach) - 20px);
+    max-height:calc(var(--vh) - var(--y) - var(--floor) - 100px);
+    padding:6px;line-height:1.3;
+    & progress {height:8px}
+    & > button {margin-top:6px;min-height:var(--hit)}
+  }
+}
+[data-compact] main .show-actions {right:calc(var(--xr) + var(--reach) + 4px);top:32%;font-size:13px;width:95px}
 [data-compact] main .card.line-hud {
   display:grid;width:230px;min-height:50px;padding:2px 6px;grid-template-columns:30px 1fr auto;
   grid-template-rows:auto auto;column-gap:7px;align-items:center;font-size:12px;line-height:1.25;
@@ -235,14 +279,12 @@
    strip may scroll horizontally, but its hit boxes never cover either side. */
 @media(orientation:landscape) and (max-width:700px) {
   [data-compact] main {
-    & .stick {left:var(--x)}
-    &.swapped .stick {left:auto;right:var(--xr)}
-    & .actions {right:var(--xr);column-gap:0}
-    &.swapped .actions {right:auto;left:var(--x)}
-    & .supplies {max-width:calc(100% - 2 * max(var(--x),var(--xr)) - 198px)}
+    --action-gap:0px;
+    &:not([data-stick-position=inset]) {--stick-in:0px}
+    &:not([data-action-position=inset]) {--action-in:0px}
     & .card.plot-actions[data-view=actions] {top:calc(var(--y) + 46px);left:var(--x)}
     & .card.plot-actions[data-view=inspect] {
-      left:calc(var(--x) + 99px);width:min(262px,50% - var(--x) - 111px);padding-inline:4px
+      left:calc(var(--x) + var(--reach) + 5px);width:min(262px,50% - var(--x) - var(--reach) - 17px);padding-inline:4px
     }
     & .plot-actions[data-view=inspect]>div {
       grid-template-rows:minmax(23px,auto) auto;line-height:1.2;padding:2px 0
@@ -256,9 +298,9 @@
   [data-compact] .supply-label {bottom:calc(50% + 12px)}
 }
 /* On low screens the upper row must also clear the plot when hands swap. */
-@media(orientation:landscape) and (max-width:700px) and (max-height:310px) {
+@media(orientation:landscape) and (max-width:700px) and (max-height:335px), (orientation:landscape) and (max-width:500px) {
   [data-compact] main .actions {
-    grid-template-rows:44px 50px;
+    grid-template-rows:var(--button) var(--use);
     & button:nth-child(2) {grid-row:1}
     & button:nth-child(3), & .action {grid-row:2}
   }
@@ -271,16 +313,17 @@
 }
 @media(max-width:620px) and (orientation:portrait) {
   [data-compact] main:not(.hidden):is(:has(.line-hud),:has(.place[data-running=true])) .place {top:calc(var(--y) + 101px)}
-  [data-compact] main .supplies {max-width:calc(100% - var(--x) - var(--xr))}
-  [data-compact] main .actions,[data-compact] main .stick {bottom:calc(var(--floor) + 86px)}
-  [data-compact] main:has(.supplies) :is(.stick,.actions) {bottom:calc(var(--floor) + 132px)}
-  [data-compact] main .feedback {max-width:90vw;bottom:calc(var(--floor) + 230px);width:max-content}
+  [data-compact] main .supplies {--strip:calc(100% - 2 * var(--edge))}
+  [data-compact] main {--lane:calc(50vw - var(--edge) - 10px);--base:calc(var(--floor) + 122px)}
+  [data-compact] main .feedback {max-width:88vw;bottom:calc(var(--base) + 186px);width:max-content}
   [data-compact] main .card,[data-compact] main .inspector {max-height:30%;width:min(78vw,282px);top:calc(var(--y) + 96px)}
   [data-compact] main .card.plot-actions,[data-compact] main .card.plot-actions[data-view=inspect] {
     left:50%;transform:translateX(-50%);top:calc(var(--y) + 96px);max-height:max(140px,var(--vh) * .5 - var(--y) - 114px)
   }
   [data-compact] main .card.plot-actions[data-view=inspect] {width:min(86vw,258px)}
-  [data-compact] main .card.line-hud {top:calc(var(--y) + 143px)}
+  [data-compact] main .card.line-hud {
+    top:calc(var(--y) + 143px);max-height:calc(44% - var(--y) - 150px)
+  }
   [data-compact] main:not(:has(.line-hud)):has(.inspector,.card) .place[data-running=true] {display:none}
   [data-compact] main .stop-tool {top:calc(var(--y) + 95px);left:auto;right:var(--xr);transform:none}
 }
@@ -352,4 +395,75 @@
  [data-compact] dialog.cozy.market:not(:has(.relief)) .stock-detail .portrait {display:none}
  [data-compact] dialog.cozy.market:not(:has(.relief)) .stock-detail button {margin:0}
  [data-compact] dialog.cozy.market:not(:has(.relief)) .stock-detail .projection span {display:block}
+}
+
+.touch-editor {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;align-content:space-evenly
+}
+.touch-editor > p {grid-column:1/-1}
+.touch-editor > button {width:min(100%,240px);place-self:center}
+[data-compact] dialog.cozy.settings .touch-editor {column-gap:16px;padding-block:6px}
+[data-compact] .touch-layout {padding:4px 0}
+@media(max-width:620px) {
+  .touch-editor {grid-template-columns:100%;row-gap:6px}
+}
+.touch-layout {
+  grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:12px 0;background:var(--line) bottom/100% 1px no-repeat
+}
+.touch-layout small {position:static;display:block;font-size:13px;color:#465838}
+@media(orientation:landscape) {.touch-layout small span {display:none}}
+.layout-map {
+  position:relative;flex:0 0 142px;height:74px;border-radius:14px;
+  background:radial-gradient(circle,#fff8de 2px,transparent 3px),linear-gradient(#67794e,#243e2e);
+  box-shadow:var(--shine);border:1px solid #ffeac2
+}
+.layout-map i {
+  position:absolute;bottom:7px;aspect-ratio:1;border:1px solid #fff8de;
+  border-radius:50%;display:grid;place-items:center
+}
+.layout-map i:first-child {inset-inline-start:7px;background:radial-gradient(circle,#fff8de 30%,#fffa 32%,#fff2 34%)}
+.layout-map i:last-child {inset-inline-end:8px;border-color:var(--gold);background:#435934}
+.layout-map i[data-position=high] {bottom:23px}
+.layout-map i:first-child[data-position=inset] {inset-inline-start:21px}
+.layout-map i:last-child[data-position=inset] {inset-inline-end:24px}
+dialog.cozy .layout-map i img.picture {width:85%}
+.layout-map i:last-child::before {content:'';position:absolute;inset-inline-end:calc(100% + 4px);bottom:0;
+  width:10px;height:10px;border-radius:50%;background:#ffdfa2;box-shadow:0 -14px #ffdfa2,16px -26px #ffdfa2}
+.layout-map[dir=rtl] i:last-child::before {transform:scaleX(-1)}
+[data-compact] dialog.cozy.settings .touch-options select {width:101px;padding:0 5px}
+[data-compact] dialog.cozy.settings .group-3 .setting-row:has([aria-label="Góc nhìn bằng chuột"]) {
+  grid-column:1/-1;
+  & select {width:132px}
+}
+@media(max-width:365px) {
+  .touch-layout {flex-direction:column;align-items:start}
+  .layout-map {flex-basis:74px;width:142px}
+  .group-3 .setting-row:has([aria-label="Góc nhìn bằng chuột"]) {flex-wrap:wrap;padding:4px 0}
+}
+
+/* Let iOS pan the visual viewport and Android resize it. Keep the numeric
+   editor reachable even when the keyboard leaves less than one grid row. */
+[data-compact] dialog.cozy .inventory:has(.quantity input:focus) {
+  overflow:auto;overscroll-behavior:contain;
+  grid-template-rows:auto minmax(56px,1fr) auto
+}
+[data-compact] dialog.cozy .quantity input {scroll-margin-block:8px}
+[data-compact] dialog.cozy :is(.settings-nav,.settings-body,.stock-grid,.stock-detail) {overscroll-behavior:contain}
+
+/* A thumb can stay down while opening utilities or getting a tutorial. */
+[data-compact] main nav button {touch-action:manipulation}
+[data-compact] main .tour {
+  max-height:min(32%,var(--space-y) + 32px);overflow:auto;overscroll-behavior:contain
+}
+[data-compact] main .actions button:active {outline:2px solid var(--gold);outline-offset:-3px}
+[data-compact] main .actions button:active .picture {transform:scale(.9)}
+[data-compact] main .supplies {scroll-snap-type:x mandatory}
+[data-compact] main .supplies button {scroll-snap-align:start}
+@supports(width:round(down,100px,44px)) {
+  [data-compact] main .supplies {max-width:calc(round(down,var(--strip) - 8px,44px) + 8px)}
+}
+@media(orientation:landscape) and (max-width:500px) {
+  [data-compact] main {--base:calc(var(--floor) + 96px)}
+  [data-compact] main .supplies {--strip:calc(100% - 2 * var(--edge))}
 }

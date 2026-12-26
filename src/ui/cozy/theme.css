@@ -162,8 +162,9 @@ dialog.cozy .settings-nav img {width:58px}
 .group-0 .setting-row {min-height:70px}
 .group-3 .setting-row {min-height:50px}
 .group-3 h3 {min-height:44px}
-dialog.cozy .group-3 > button {margin-top:13px;padding:0;min-height:46px}
-dialog.cozy .group-3 > button img {width:32px}
+.control-links {display:flex;gap:12px;margin-top:13px}
+dialog.cozy .control-links button {flex:1;padding:0;min-height:46px}
+dialog.cozy .control-links button img {width:32px}
 dialog.cozy .setting-row button,.cozy select {flex:none;width:130px;min-height:44px;font-size:16px;border-radius:24px}
 .cozy select {font:inherit;font-size:16px;padding:0 10px;border:1px solid #fffbe9;background:var(--paper);color:inherit;box-shadow:var(--rim),var(--lift)}
 .cozy select:focus-visible {outline:3px solid #102b19;outline-offset:2px}
@@ -297,8 +298,8 @@ dialog.cozy.keys[open] {grid-template-rows:minmax(0,1fr)}
   dialog.cozy .settings-body.group-3 {padding-block:12px}
   dialog.cozy .group-3 h3 {min-height:34px;margin-bottom:4px}
   .group-3 .setting-row:has(button) {min-height:46px}
-  dialog.cozy .group-3 > button {margin-top:9px}
+  .control-links {margin-top:9px}
 }
 @media not all and (any-pointer:fine) {
-  .cozy .group-3 .setting-row:has(select) {display:none}
+  .cozy .group-3 > .setting-row:has(select) {display:none}
 }

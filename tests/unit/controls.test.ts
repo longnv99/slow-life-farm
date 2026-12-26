@@ -295,7 +295,7 @@ describe('UI-01A P13 simulated pointer lock', () => {
     vi.stubGlobal('innerWidth',1280)
     vi.stubGlobal('innerHeight',720)
     const area = scene as unknown as HTMLElement
-    const knob = {style:{},parentElement:{contains:()=>false}} as unknown as HTMLElement
+    const knob = {style:{},parentElement:{contains:()=>false,getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})}} as unknown as HTMLElement
     const state = vi.fn()
     const look = new PointerLook(area,state)
     const input = new Input()
@@ -318,9 +318,34 @@ describe('UI-01A P13 simulated pointer lock', () => {
       expect(input.sample().command).toBeUndefined()
       expect(input.holding).toBe(false)
     }
-    return {scene,doc,win,input,look,state,bind,unbind,emit,change,activate}
+    return {scene,doc,win,input,look,state,bind,unbind,emit,change,activate,knob}
   }
 
+
+  it('UI-04 silently released stick and drag capture do not cancel another owner', () => {
+    const {input,scene,emit,knob,unbind}=setup()
+    const captured=new Set([2,3])
+    scene.hasPointerCapture.mockImplementation((...args:unknown[])=>captured.has(Number(args[0])))
+    vi.spyOn(knob.parentElement!,'contains').mockReturnValueOnce(true)
+    emit('pointerdown',{pointerType:'touch',pointerId:2,clientX:50,clientY:10})
+    emit('pointerdown',{pointerType:'touch',pointerId:3})
+    input.hold(4,true)
+    input.checkHolds()
+    expect(input.sample()).toMatchObject({forward:1,command:'act'})
+    captured.delete(2)
+    input.checkHolds()
+    emit('pointermove',{pointerType:'touch',pointerId:3,clientX:40})
+    expect(input.sample()).toMatchObject({forward:0,lookX:20})
+    expect(input.stopMotion).toBe(true)
+    captured.delete(3)
+    input.checkHolds()
+    emit('pointermove',{pointerType:'touch',pointerId:3,clientX:80})
+    expect(input.sample().lookX).toBe(0)
+    expect(input.holding).toBe(true)
+    unbind()
+    expect(input.checkSceneCapture).toBeUndefined()
+    expect(input.holding).toBe(false)
+  })
 
   it('UI-02 selects once under native ownership, drops a stale click and stops wheel routing on unbind', () => {
     const {emit,win,activate,input,unbind,doc} = setup()
@@ -973,4 +998,40 @@ describe('UI-01A P13 simulated pointer lock', () => {
     expect(doc.exitPointerLock).toHaveBeenCalledTimes(1)
     expect(input.sample().command).toBeUndefined()
   })
+})
+
+it('UI-04 one pointer per action, missing run capture and independent cancellation', () => {
+  const input = new Input()
+  let captured = true
+  input.run(8,true,false,()=>captured)
+  input.stick(0,.5)
+  input.hold(1,true)
+  input.hold(2,true)
+  input.abortHold(2)
+  expect(input.sample()).toMatchObject({forward:.5,run:true,command:'act'})
+  captured=false
+  input.look(8,2,true)
+  input.checkHolds()
+  expect(input.holding).toBe(true)
+  expect(input.sample()).toMatchObject({forward:.5,run:false,command:undefined,lookX:8})
+  input.abortHold(1)
+  expect(input.holding).toBe(false)
+  expect(input.sample().forward).toBe(.5)
+})
+
+it('UI-04 reads pre-layout preferences, rejects malformed layouts and stale writes', () => {
+  const old = {...defaultControls, leftHanded:true, mouseLook:true}
+  Reflect.deleteProperty(old,'layout')
+  let raw=JSON.stringify({schemaVersion:1,revision:3,savedAt:1,data:{controls:old,sensitivity:1}})
+  vi.stubGlobal('localStorage',{getItem:()=>raw,setItem:(_:string,s:string)=>{raw=s}})
+  try {
+    const {controls}=loadSettings()
+    expect(controls).toEqual({...old,layout:defaultControls.layout})
+    const next={...controls,layout:{...controls.layout,stickSize:-1,actionPosition:'high'}}
+    expect(saveSettings(1,false,false,3,{controls:next})).toBe(true)
+    expect(saveSettings(1,false,false,3,{controls})).toBe(false)
+    for (const layout of [null,{}, {...next.layout,stickSize:2},{...next.layout,actionPosition:'outside'}])
+      expect(validControls({...controls,layout})).toBe(false)
+    expect(loadSettings()).toMatchObject({revision:4,controls:next})
+  } finally {vi.unstubAllGlobals()}
 })

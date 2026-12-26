@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Life · 10.4 · Điều khiển cảm ứng</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;background:#f7efde;color:#19351f;padding:3vw;font:17px/1.55 system-ui,sans-serif}
+h1,h2{font:700 clamp(28px,4vw,48px)/1.16 Georgia,serif;margin:.35em 0}
+h2{font-size:26px;margin:2em 0 .7em}
+p{max-width:75ch}a{color:#265733;text-underline-offset:.22em}header{font-size:.84em;font-weight:700;letter-spacing:.12em}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+figure{margin:0;min-width:0}img,video{display:block;width:100%;height:auto;border-radius:15px;background:#19351f}
+figcaption{margin:10px 0 20px;font-size:.95em}.tall img{width:auto;max-width:100%;max-height:670px;margin:auto}
+.tall figcaption{text-align:center}footer{border-top:1px solid #a3b18a;margin-top:24px;padding-block:16px}
+@media(max-width:700px){section{grid-template-columns:1fr}body{padding:18px}h2{margin-top:1.4em}}
+</style>
+<header>SLOW LIFE · PHASE 10.4 · UI-04</header>
+<h1>Đi, nhìn và dùng cùng lúc</h1>
+<p>Chromium 156 trên Linux Cloud, bản production, V2 Low. Chạm và vùng khuyết đều mô phỏng. Chọn ảnh để xem ở kích thước gốc.</p>
+<section>
+<figure><a href="three.webp"><img src="three.webp" alt="Cần kéo về trước và phản hồi sau khi nhấn bàn tay ở hiên"></a><figcaption>667 × 375 · Giữ cần, vuốt camera và nhấn tương tác. Mất capture ở nút bàn tay vẫn đi và xoay được.</figcaption></figure>
+<figure><a href="insets.webp"><img src="insets.webp" alt="Nút dùng bên trái, cần đi bên phải, dải hạt ở giữa"></a><figcaption>667 × 375 · Đảo tay, hai cụm cỡ lớn dịch vào trong. Lề hai bên 44 px, cạnh dưới 21 px. Vuốt ngang để chọn trong chín vật tư.</figcaption></figure>
+</section>
+<h2>Chỉnh từ Cài đặt → Điều khiển</h2>
+<section class="tall">
+<figure><a href="before.webp"><img src="before.webp" alt="Cài đặt bản 565c463"></a><figcaption>Trước · 390 × 844 · Sau #28</figcaption></figure>
+<figure><a href="portrait.webp"><img src="portrait.webp" alt="Nút Bố cục cảm ứng cạnh Đổi phím"></a><figcaption>Sau · 390 × 844 · Mở Bố cục cảm ứng để chỉnh từng cụm</figcaption></figure>
+</section>
+<section>
+<figure><a href="layout.webp"><img src="layout.webp" alt="Cỡ lớn, cần cao hơn, nút vào trong"></a><figcaption>667 × 375 · Sau tải lại. Đặt lại bố cục giữ nguyên phím, kiểu nhìn, độ nhạy và chế độ chạy.</figcaption></figure>
+<figure><a href="desktop.webp"><img src="desktop.webp" alt="Nhóm Điều khiển trên desktop"></a><figcaption>1366 × 768 · Tab sang Đổi phím. Escape trả focus về đúng nút.</figcaption></figure>
+</section>
+<h2>Đổi công cụ và xoay màn hình</h2>
+<section class="tall">
+<figure><a href="seed-portrait.webp"><img src="seed-portrait.webp" alt="Thanh vật tư nằm dưới hai tay ở màn dọc"></a><figcaption>390 × 844 · Hai cụm giữ nguyên vị trí khi mở túi hạt.</figcaption></figure>
+<div>
+<figure><video src="layout.mp4" controls muted playsinline preload="metadata"></video><figcaption>Cài đặt, đảo tay, lưu và đặt lại.</figcaption></figure>
+<figure><video src="three.mp4" controls muted playsinline preload="metadata"></video><figcaption>Từ hiên đến màn dọc. Giữ nguyên nhịp khung chậm của SwiftShader. Playwright ghi khung ngang cố định nên phần dọc có lề xám.</figcaption></figure>
+</div>
+</section>
+<footer><a href="README.md">Phạm vi và giới hạn</a> · <a href="qa.md">QA</a> · <a href="latency.json">30 mẫu ba ngón mỗi lượt</a></footer>
+</html>

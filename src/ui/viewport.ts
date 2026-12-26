@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 
-const compact = matchMedia('(pointer: coarse), (max-width: 760px), (max-height: 520px)')
+const compact = matchMedia('(any-pointer: coarse), (pointer: coarse), (max-width: 760px), (max-height: 520px)')
 function subscribe(refresh: () => void) {
   compact.addEventListener('change', refresh)
   return () => compact.removeEventListener('change', refresh)
@@ -43,6 +43,9 @@ export function useViewport() {
       if (!view || view.scale !== 1) return
       root.style.setProperty('--view-height', view.height + 'px')
       root.style.setProperty('--view-top', view.offsetTop + 'px')
+      const field = document.activeElement
+      if (field instanceof HTMLInputElement && field.inputMode === 'numeric')
+        field.scrollIntoView({block:'nearest', inline:'nearest'})
     }
     update()
     view?.addEventListener('resize', update)
