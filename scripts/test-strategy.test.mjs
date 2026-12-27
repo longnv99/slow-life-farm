@@ -756,6 +756,10 @@ test('UI-05 keeps keyboard, accessibility settings and save layers on the UI rou
   checkUnits(result,['controls','camera'])
   for (const name of ['inventory','controls','fishing']) includes(result,name)
   assert.match('chromium inventory.spec.ts UI-05 SaveAlert remapped Tab',new RegExp(browserFilter(result)[1]))
-  for (const name of ['U06 U07 keyboard layers','U03 U04 I01 S03 remapped Tab','touch zoom U06 U07'])
+  for (const name of [
+    'U06 U07 keyboard layers', 'U03 U04 I01 S03 remapped Tab', 'touch zoom U06 U07',
+    'U03 U04 wide HUD and portrait handoff', 'U03 U04 responsive desktop', 'U03 U04 responsive compact',
+    'U03 U04 zoom 200% desktop', 'U03 U04 zoom 200% compact',
+  ])
     assert.match('chromium controls.spec.ts UI-05 '+name,new RegExp(browserFilter(result)[1]))
 })

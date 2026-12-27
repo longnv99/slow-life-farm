@@ -1293,37 +1293,102 @@ test('UI-05 U06 U07 keyboard layers, remap, silent preferences and rollback', {t
   expect(errors).toEqual([])
 })
 
-test('UI-05 U03 U04 I01 S03 remapped Tab, inner back, repeated keys and double text', {tag:'@cloud'},async({page},info)=>{
-  const bindings={...defaultControls.bindings,inventory:'Tab',journal:'KeyI'}
-  await page.addInitScript(({key,controls})=>localStorage.setItem(key,JSON.stringify({
-    schemaVersion:1,revision:1,savedAt:1,data:{sensitivity:1,controls,wake:false}
-  })),{key:storage.settings,controls:{...defaultControls,bindings}})
-  const errors=await boot(page,undefined,'V2',true)
+// Every case starts its own game and goes through the real WebGL2 handoff.
+// Keep the same bindings even in the layout cases so the labels match.
+async function startRemappedFarm(page: Page) {
+  const bindings = {...defaultControls.bindings, inventory:'Tab', journal:'KeyI'}
+  await page.addInitScript(({key, controls}) => localStorage.setItem(key, JSON.stringify({
+    schemaVersion:1, revision:1, savedAt:1, data:{sensitivity:1, controls, wake:false},
+  })), {key:storage.settings, controls:{...defaultControls, bindings}})
+  const errors = await boot(page, undefined, 'V2', true)
   await enterFarm(page)
-  await waitForWorld(page,true)
-  const press=(key:string)=>page.keyboard.press(key)
-  const button=(name:string)=>page.getByRole('button',{name,exact:true})
+  await waitForWorld(page, true)
+  return errors
+}
+
+test('UI-05 U03 U04 wide HUD and portrait handoff', {tag:'@cloud'}, async ({page}) => {
+  const errors = await startRemappedFarm(page)
   await expect(page.locator('.bag-count')).toBeVisible()
   await expect(page.locator('.bag-count')).toContainText('Túi 4/24 ô')
-  await press('Escape')
-  const sizes=[[1920,1080],[1366,768],[1024,768],[844,390],[667,375],[390,844]] as const
-  for(const [width,height] of sizes) {
-    await page.setViewportSize({width,height})
-    await page.evaluate(()=>document.fonts.ready)
-    if(width===667) await page.screenshot({path:info.outputPath('compact.png')})
-    const issues=await page.locator('dialog.pause').evaluate(panel=>{
-      const all=Array.from(panel.querySelectorAll<HTMLElement>('*'))
-      const sizes=all.map(e=>parseFloat(getComputedStyle(e).fontSize))
-      all.forEach((e,i)=>e.style.fontSize=2*sizes[i]!+'px')
-      return all.filter(e=>e.matches('button,h2')&&e.checkVisibility()).flatMap(e=>{
-        const r=e.getBoundingClientRect()
-        return e.scrollHeight>e.clientHeight+1 || e.scrollWidth>e.clientWidth+1 || r.height<44 || r.width<44 ? [e.innerText] : []
-      })
+  await page.keyboard.press('Escape')
+  const resume = page.getByRole('button',{name:'Tiếp tục',exact:true})
+  await expect(resume).toBeFocused()
+  await page.setViewportSize({width:390,height:844})
+  await page.evaluate(() => document.fonts.ready)
+  await expect(resume).toBeFocused()
+  expect(errors).toEqual([])
+})
+
+const pauseViewports = {
+  desktop: [[1920,1080], [1366,768], [1024,768]],
+  compact: [[844,390], [667,375], [390,844]],
+} as const
+
+for (const [group, sizes] of Object.entries(pauseViewports)) {
+  for (const mode of ['responsive', 'zoom 200%'] as const) {
+    test('UI-05 U03 U04 '+mode+' '+group, {tag:'@cloud'}, async ({page}, info) => {
+      const started = Date.now()
+      await page.setViewportSize({width:667,height:375})
+      const errors = await startRemappedFarm(page)
+      await page.keyboard.press('Escape')
+      const pause = page.locator('dialog.pause[open]')
+      await expect(pause).toBeVisible()
+      const opened = Date.now()
+      const zoom = mode === 'zoom 200%'
+      const samples = []
+      for (const [width,height] of sizes) {
+        const before = Date.now()
+        await page.setViewportSize({width,height})
+        await page.evaluate(() => document.fonts.ready)
+        const sample = await pause.evaluate((panel, zoom) => {
+          const all = Array.from(panel.querySelectorAll<HTMLElement>('*'))
+          if (zoom) {
+            // Read all computed sizes first to avoid multiplying inherited sizes twice.
+            const fonts = all.map(e => parseFloat(getComputedStyle(e).fontSize))
+            all.forEach((e,i) => e.style.fontSize = 2 * fonts[i]! + 'px')
+          }
+          const visible = all.filter(e => e.matches('button,h2') && e.checkVisibility())
+          const issues = visible.flatMap(e => {
+            const r = e.getBoundingClientRect()
+            const tooSmall = (zoom || e.matches('button')) && (r.height < 44 || r.width < 44)
+            return e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 || tooSmall ? [e.innerText] : []
+          })
+          const bounds = panel.getBoundingClientRect()
+          return {
+            viewport: [innerWidth,innerHeight], issues,
+            buttons: visible.filter(e => e.matches('button')).length,
+            heading: visible.find(e => e.matches('h2'))?.textContent,
+            fits: bounds.top >= 0 && bounds.left >= 0 && bounds.bottom <= innerHeight && bounds.right <= innerWidth,
+          }
+        }, zoom)
+        expect(sample.viewport).toEqual([width,height])
+        expect(sample.buttons).toBeGreaterThan(0)
+        expect(sample.heading).toBe('Tạm dừng')
+        expect.soft(sample.fits, String(width)).toBe(true)
+        expect.soft(sample.issues, String(width)).toEqual([])
+        if (!zoom && width === 667) await page.screenshot({path:info.outputPath('compact.png')})
+        if (zoom && (width === 390 || width === 667))
+          await page.screenshot({path:info.outputPath('pause-'+width+'.png')})
+        if (zoom) await pause.locator('*').evaluateAll(all => all.forEach(e => (e as HTMLElement).style.removeProperty('font-size')))
+        samples.push({...sample, elapsedMs:Date.now() - before})
+      }
+      writeFileSync(info.outputPath('layout.json'), JSON.stringify({mode, group, openMs:opened-started, samples}))
+      expect(errors).toEqual([])
     })
-    if(width===390 || width===667) await page.screenshot({path:info.outputPath('pause-'+width+'.png')})
-    expect.soft(issues,String(width)).toEqual([])
-    await page.locator('dialog.pause *').evaluateAll(all=>all.forEach(e=>(e as HTMLElement).style.removeProperty('font-size')))
   }
+}
+
+test('UI-05 U03 U04 I01 S03 remapped Tab, inner back and repeated keys', {tag:'@cloud'}, async ({page}, info) => {
+  const started = Date.now()
+  // Run the original sequence at its final portrait size independently of layout checks.
+  await page.setViewportSize({width:390,height:844})
+  const errors = await startRemappedFarm(page)
+  const press=(key:string)=>page.keyboard.press(key)
+  const button=(name:string)=>page.getByRole('button',{name,exact:true})
+  await press('Escape')
+  await page.evaluate(() => document.fonts.ready)
+  await expect(button('Tiếp tục')).toBeFocused()
+  const opened = Date.now()
   await button('Túi đồ').click()
   await press('Tab')
   await expect(page.locator('.inventory')).toBeVisible()
@@ -1361,6 +1426,7 @@ test('UI-05 U03 U04 I01 S03 remapped Tab, inner back, repeated keys and double t
   await expect(page.locator('.journal-open')).toBeVisible()
   await press('Escape')
   await expect(button('Nhật ký ven hồ')).toBeFocused()
+  writeFileSync(info.outputPath('keyboard.json'), JSON.stringify({openMs:opened-started, navigationMs:Date.now()-opened}))
   expect(errors).toEqual([])
 })
 

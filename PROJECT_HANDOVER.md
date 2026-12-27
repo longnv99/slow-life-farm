@@ -1,6 +1,13 @@
 # SLOW LIFE – Lakeside Farm Retreat
 ## Bàn giao dự án · Development Kit v1.1 · 27/12/2026
 
+### D147 · Final QA · PR #30
+
+[Quyết định](docs/DECISIONS.md#d147) · [Điều tra và hướng dẫn kiểm](docs/evidence/10.5/final/README.md) · [Ma trận D146 → D147](docs/evidence/10.5/final/matrix.md)
+
+- **Development Acceptance · PARTIAL.** Từ `1245b29`, nhánh `phase/10.5-accessibility`, phiên `access105`. Đã tách ca hết giờ ở D146, 6/6 PASS. 673 unit và 58 ca Chromium qua gồm 56 dùng lại từ 00xjnR. Theo dõi hai ca UI-04 trượt trong lô đầu, qua khi đối chứng. Đủ để review phần độc lập. Dừng tại [#30](https://github.com/longnv99/slow-life-farm/pull/30).
+- **Release Acceptance · PARTIAL.** [Queue đúng đầu vào D147](docs/evidence/10.5/final/hardware-access105.json) có 97 ca. [Giữ tại 11](phases/11-qa.md#access105) ba FAIL walk, J03, P2 inventory, kiểm thiết bị và người chơi. Không gộp nguồn D145 và D146. Chưa đóng gate 10 hoặc mở 11.
+
 ### D146 · Final Hotfix · PR #30
 
 [Quyết định](docs/DECISIONS.md#d146) · [Ảnh, clip, J03 và lệnh](docs/evidence/10.5/hotfix/README.md) · [Đối chiếu D145](docs/evidence/10.5/hotfix/matrix.md)

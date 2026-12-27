@@ -764,3 +764,11 @@ Tiếp tục 10.4 theo yêu cầu chủ dự án trên `dc05363`. [Số đo](evi
 **Development Acceptance · PARTIAL.** Chủ dự án giao xử lý xung đột bàn phím của SaveAlert, rà dialog, kiểm Chromium Cloud và kiểm lại J03 trên chính [#30](https://github.com/longnv99/slow-life-farm/pull/30), từ `d94217e` trong `access105`. Giữ D85 và D145. Phím điều hướng thuộc về lớp đang mở. Giữ lối vào Túi chỉ đọc bằng phím chữ hoặc số đã gán. Chỉ commit và push trên nhánh hiện có. Chưa đủ điều kiện chuyển Ready for Review. Không tạo PR khác, merge, deploy hoặc bắt đầu 11.
 
 **Release Acceptance · PARTIAL.** [Bằng chứng](evidence/10.5/hotfix/README.md) và [147 ID](evidence/10.5/hotfix/matrix.md) giữ cả lần U03 hết thời gian. Chủ dự án giữ PB-02, P08, PA-01 FAIL và nghĩa vụ phần cứng ở [11](../phases/11-qa.md#access105). J03 tiếp tục theo dõi vì các mốc cũ không tách chờ click, ghi và vẽ. Giữ U03 FAIL tại PR #30, chưa duyệt hoãn. Không hạ ngưỡng, không đóng UI-05 hoặc gate 10.
+
+<a id="d147"></a>
+
+### D147 · UI-05 · Final QA trên PR #30 · 27/12/2026
+
+**Development Acceptance · PARTIAL.** Chủ dự án giao xử lý riêng timeout U03 U04 I01 S03 của D146 trên [#30](https://github.com/longnv99/slow-life-farm/pull/30), cùng nhánh và phiên `access105`. Cho phép chuyển Ready for Review khi đủ điều kiện. [Sáu ca độc lập](evidence/10.5/final/README.md) giữ WebGL2, sáu viewport, chữ 200%, phím, ảnh và ngưỡng. Cả sáu PASS. Hai ca UI-04 trượt trong lô đầu đã qua khi đối chứng, giữ theo dõi. Đủ để gửi review theo D85. Dừng tại PR, không merge, deploy hay mở 11.
+
+**Release Acceptance · PARTIAL.** [152 ID](evidence/10.5/final/matrix.md). Chủ dự án giữ PB-02, P08, PA-01 FAIL, J03 và phần cứng tại [11](../phases/11-qa.md#access105). Không hạ ngưỡng hoặc dùng kết quả Cloud để đóng UI-05, gate 10 hay các gate trước.

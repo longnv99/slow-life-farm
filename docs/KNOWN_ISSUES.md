@@ -1,12 +1,12 @@
 # Known issues
 
-## 10.5 · UI-05 · D145–146 · PARTIAL
+## 10.5 · UI-05 · D145–147 · PARTIAL
 
-- **UI04 · Theo dõi cuộn.** BdzKlB không thấy dải hạt cuộn trong 10 s. P4zKwQ đi hết khi chạy riêng. G9MNA9 PASS cùng ngưỡng. [Lịch sử và điều kiện](evidence/10.5/hotfix/controls.json).
-- **UI05-04 · FAIL mở tại PR #30.** [U03 U04 I01 S03](../tests/browser/controls.spec.ts#L1296) vượt giới hạn 60 s ở BbblY9. T5fJF0 lặp bằng test gốc, hết giờ khi gửi I sau khi đóng Túi. G9MNA9 hết giờ khi chụp dọc. Giữ nguyên kịch bản, ngưỡng và [log đối chiếu](evidence/10.5/hotfix/README.md). Cần xác định thời gian vẽ, trình điều khiển kiểm thử và focus trước khi xét lại. Chưa quy lỗi cho môi trường hoặc duyệt hoãn sang 11.
+- **UI04 · Theo dõi cuộn và chọn hạt.** [BdzKlB, P4zKwQ và G9MNA9](evidence/10.5/hotfix/controls.json) có kết quả khác nhau khi cuộn. 00xjnR trượt ở cuộn dải hạt và kiểm chín nút sau 10 s. [CjkjP9, gs7EES và oLnj3A](evidence/10.5/final/regression.json) đi hết khi tách khỏi các ca trước. Giữ cả hai FAIL đầu, chưa xác định nguyên nhân dao động. Kiểm lại sau ba ngón, xoay và đổi cỡ ở máy đích.
+- **UI05-04 · Đã xử lý trong kiểm thử trên Chromium Cloud.** [Ca gộp](evidence/10.5/hotfix/README.md) hết 60 s ở ảnh dọc hoặc khi bấm I. Lượt 6Ut2DP riêng HUD và phím vẫn cần 60.493 ms tới focus cuối. [D147](evidence/10.5/final/README.md) tách HUD, responsive, chữ 200% và điều hướng. Đủ sáu ca PASS ở 00xjnR, giữ nguyên phím, ảnh và ngưỡng. Chưa có bằng chứng lỗi runtime.
 - **UI05-03 · Đã sửa trên Chromium Cloud.** [SaveAlert](evidence/10.5/hotfix/README.md) từng nhận lệnh mở Túi khi đổi sang Tab, hoặc Nhật ký sau lỗi giao dịch. Chặn lệnh chơi khi dừng, giữ lối vào Túi chỉ đọc và trả focus về thao tác an toàn. Đối chứng thêm Back và phím thật ở 11.
 - **UI05-01 · OPEN.** [Trước và sau](evidence/10.5/review.html) đã sửa Tab thoát bảng, mất focus khi lùi hoặc xem lô, nhãn tràn ở Tạm dừng và lựa chọn hệ điều hành bị cắt. Chưa có xác minh đầy đủ chữ lớn, zoom và tương phản theo cảnh, TalkBack, VoiceOver, Assist, âm/rung hoặc thống kê bấm nhầm trên người thật.
-- **UI05-02 · OPEN.** [Đo lại I/Esc](evidence/10.5/README.md) trên llvmpipe, trung vị mở DOM đứng yên 7,0 → 9,1 ms, J03 cất rau 126 → 2.325 ms với bước dựng. [D146 · 5 mẫu mỗi bản](evidence/10.5/hotfix/README.md) cho trung vị trước/sau hotfix 722,0/687,6 ms, từ click DOM đến biên nhận 64,3/68,9 ms. Lần đầu chờ nhiều trước click. Cần đối chứng vẽ thật và P2 inventory. Giữ [ba FAIL](evidence/10.5/hotfix/matrix.md) PB-02, P08 và PA-01 ở walk 12 s. Đối chứng 15 s thiếu mẫu, chưa quy nguyên nhân. [Phase 11](../phases/11-qa.md#access105) giữ riêng từng queue, PA02-01 và P2 porch.
+- **UI05-02 · OPEN.** [Đo lại I/Esc](evidence/10.5/README.md) trên llvmpipe, trung vị mở DOM đứng yên 7,0 → 9,1 ms, J03 cất rau 126 → 2.325 ms với bước dựng. [D146 · 5 mẫu mỗi bản](evidence/10.5/hotfix/README.md) cho trung vị trước/sau hotfix 722,0/687,6 ms, từ click DOM đến biên nhận 64,3/68,9 ms. Lần đầu chờ nhiều trước click. Cần đối chứng vẽ thật và P2 inventory. Giữ [ba FAIL](evidence/10.5/final/matrix.md) PB-02, P08 và PA-01 ở walk 12 s. Đối chứng 15 s thiếu mẫu, chưa quy nguyên nhân. [Phase 11](../phases/11-qa.md#access105) giữ riêng từng queue, PA02-01 và P2 porch.
 
 ## 10.4 · UI-04 · D144 · PARTIAL
 

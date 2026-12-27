@@ -1,0 +1,525 @@
+{
+  "d146": [
+    {
+      "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+      "titles": [
+        "UI-05 U03 U04 I01 S03 remapped Tab, inner back, repeated keys and double text"
+      ],
+      "result": "FAIL",
+      "duration": 62582,
+      "failure": "other-timeout"
+    }
+  ],
+  "review": {
+    "6Ut2DP": [
+      {
+        "id": "b018fb422dd9cd1fd1e5-c901aaf795550d3dacf8",
+        "titles": [
+          "UI-05 U03 U04 I01 S03 remapped Tab, inner back and repeated keys"
+        ],
+        "result": "FAIL",
+        "duration": 66251,
+        "failure": "other-timeout",
+        "timings": {
+          "openMs": 41855,
+          "navigationMs": 18638
+        }
+      }
+    ],
+    "YdVPAE": [
+      {
+        "id": "b018fb422dd9cd1fd1e5-c901aaf795550d3dacf8",
+        "titles": [
+          "UI-05 U03 U04 I01 S03 remapped Tab, inner back and repeated keys"
+        ],
+        "result": "UNVERIFIED",
+        "duration": 44642,
+        "timings": {
+          "openMs": 20027,
+          "navigationMs": 18392
+        }
+      }
+    ],
+    "0NWveR": [
+      {
+        "id": "b018fb422dd9cd1fd1e5-dd6c95fc531acba4c6c2",
+        "titles": [
+          "UI-05 U03 U04 wide HUD and portrait handoff"
+        ],
+        "result": "UNVERIFIED",
+        "duration": 34280
+      }
+    ],
+    "aP1I2o": [
+      {
+        "id": "b018fb422dd9cd1fd1e5-2ed9e68f49ddeadb551a",
+        "titles": [
+          "UI-05 U03 U04 responsive desktop"
+        ],
+        "result": "UNVERIFIED",
+        "duration": 29185,
+        "timings": {
+          "mode": "responsive",
+          "group": "desktop",
+          "openMs": 16261,
+          "samples": [
+            {
+              "viewport": [
+                1920,
+                1080
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 7460
+            },
+            {
+              "viewport": [
+                1366,
+                768
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 43
+            },
+            {
+              "viewport": [
+                1024,
+                768
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 35
+            }
+          ]
+        }
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-f25bd4fb9533b005fad9",
+        "titles": [
+          "UI-05 U03 U04 responsive compact"
+        ],
+        "result": "UNVERIFIED",
+        "duration": 22889,
+        "timings": {
+          "mode": "responsive",
+          "group": "compact",
+          "openMs": 15279,
+          "samples": [
+            {
+              "viewport": [
+                844,
+                390
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 2857
+            },
+            {
+              "viewport": [
+                667,
+                375
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 2368
+            },
+            {
+              "viewport": [
+                390,
+                844
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 49
+            }
+          ]
+        }
+      }
+    ],
+    "v3ZObw": [
+      {
+        "id": "b018fb422dd9cd1fd1e5-848af813c111ebc6f227",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% desktop"
+        ],
+        "result": "UNVERIFIED",
+        "duration": 43709,
+        "timings": {
+          "mode": "zoom 200%",
+          "group": "desktop",
+          "openMs": 19107,
+          "samples": [
+            {
+              "viewport": [
+                1920,
+                1080
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 8386
+            },
+            {
+              "viewport": [
+                1366,
+                768
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 9041
+            },
+            {
+              "viewport": [
+                1024,
+                768
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 6189
+            }
+          ]
+        }
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-9331aabe6814a440b863",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% compact"
+        ],
+        "result": "UNVERIFIED",
+        "duration": 25291,
+        "timings": {
+          "mode": "zoom 200%",
+          "group": "compact",
+          "openMs": 16841,
+          "samples": [
+            {
+              "viewport": [
+                844,
+                390
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 2847
+            },
+            {
+              "viewport": [
+                667,
+                375
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 2576
+            },
+            {
+              "viewport": [
+                390,
+                844
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 2587
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "acceptance": {
+    "00xjnR": [
+      {
+        "id": "b018fb422dd9cd1fd1e5-dd6c95fc531acba4c6c2",
+        "titles": [
+          "UI-05 U03 U04 wide HUD and portrait handoff"
+        ],
+        "result": "PASS",
+        "duration": 31375
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-2ed9e68f49ddeadb551a",
+        "titles": [
+          "UI-05 U03 U04 responsive desktop"
+        ],
+        "result": "PASS",
+        "duration": 34239,
+        "timings": {
+          "mode": "responsive",
+          "group": "desktop",
+          "openMs": 16769,
+          "samples": [
+            {
+              "viewport": [
+                1920,
+                1080
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 8230
+            },
+            {
+              "viewport": [
+                1366,
+                768
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 4839
+            },
+            {
+              "viewport": [
+                1024,
+                768
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 52
+            }
+          ]
+        }
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-848af813c111ebc6f227",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% desktop"
+        ],
+        "result": "PASS",
+        "duration": 31281,
+        "timings": {
+          "mode": "zoom 200%",
+          "group": "desktop",
+          "openMs": 13629,
+          "samples": [
+            {
+              "viewport": [
+                1920,
+                1080
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 8049
+            },
+            {
+              "viewport": [
+                1366,
+                768
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 4802
+            },
+            {
+              "viewport": [
+                1024,
+                768
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 3964
+            }
+          ]
+        }
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-f25bd4fb9533b005fad9",
+        "titles": [
+          "UI-05 U03 U04 responsive compact"
+        ],
+        "result": "PASS",
+        "duration": 28436,
+        "timings": {
+          "mode": "responsive",
+          "group": "compact",
+          "openMs": 19059,
+          "samples": [
+            {
+              "viewport": [
+                844,
+                390
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 3270
+            },
+            {
+              "viewport": [
+                667,
+                375
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 3164
+            },
+            {
+              "viewport": [
+                390,
+                844
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 2491
+            }
+          ]
+        }
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-9331aabe6814a440b863",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% compact"
+        ],
+        "result": "PASS",
+        "duration": 26090,
+        "timings": {
+          "mode": "zoom 200%",
+          "group": "compact",
+          "openMs": 16287,
+          "samples": [
+            {
+              "viewport": [
+                844,
+                390
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 4034
+            },
+            {
+              "viewport": [
+                667,
+                375
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 3194
+            },
+            {
+              "viewport": [
+                390,
+                844
+              ],
+              "issues": [],
+              "buttons": 8,
+              "heading": "Tạm dừng",
+              "fits": true,
+              "elapsedMs": 2124
+            }
+          ]
+        }
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-c901aaf795550d3dacf8",
+        "titles": [
+          "UI-05 U03 U04 I01 S03 remapped Tab, inner back and repeated keys"
+        ],
+        "result": "PASS",
+        "duration": 36042,
+        "timings": {
+          "openMs": 16586,
+          "navigationMs": 14192
+        }
+      }
+    ],
+    "oLnj3A": [
+      {
+        "id": "b018fb422dd9cd1fd1e5-dd6c95fc531acba4c6c2",
+        "titles": [
+          "UI-05 U03 U04 wide HUD and portrait handoff"
+        ],
+        "result": "CACHED_PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-2ed9e68f49ddeadb551a",
+        "titles": [
+          "UI-05 U03 U04 responsive desktop"
+        ],
+        "result": "CACHED_PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-848af813c111ebc6f227",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% desktop"
+        ],
+        "result": "CACHED_PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-f25bd4fb9533b005fad9",
+        "titles": [
+          "UI-05 U03 U04 responsive compact"
+        ],
+        "result": "CACHED_PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-9331aabe6814a440b863",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% compact"
+        ],
+        "result": "CACHED_PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-c901aaf795550d3dacf8",
+        "titles": [
+          "UI-05 U03 U04 I01 S03 remapped Tab, inner back and repeated keys"
+        ],
+        "result": "CACHED_PASS"
+      }
+    ]
+  },
+  "pngSha256": {
+    "aP1I2o": {
+      "compact.png": "fcefd72105e9e9ccc4312881f978d55dc4f78550d1e0b7d2a164261dbff986aa"
+    },
+    "v3ZObw": {
+      "pause-390.png": "2df6191a1f025a31b8b47325a276ddb97d2cdcb77e58247fbcdb7aa3c0a33fad",
+      "pause-667.png": "3eabf29fa756e303dd22c14fbdec91e923427f84e5fe32bbd3e5a8e2713c757c"
+    },
+    "00xjnR": {
+      "compact.png": "fcefd72105e9e9ccc4312881f978d55dc4f78550d1e0b7d2a164261dbff986aa",
+      "pause-390.png": "2df6191a1f025a31b8b47325a276ddb97d2cdcb77e58247fbcdb7aa3c0a33fad",
+      "pause-667.png": "3eabf29fa756e303dd22c14fbdec91e923427f84e5fe32bbd3e5a8e2713c757c"
+    },
+    "oLnj3A": {}
+  }
+}
