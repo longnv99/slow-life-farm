@@ -1,4 +1,6 @@
 # Phase 12 · Release & Deployment
+**[D148](../docs/DECISIONS.md#d148)** · 12A Personal Release Preparation trên Cloud sau báo cáo 11.5. 12B Public Release và Hardware QA tạm hoãn. Giữ REL-01–04 và checklist dưới đây.
+
 
 **Mục tiêu** — Đóng gói bản web đã nghiệm thu, xác nhận khả năng phát hành tĩnh trên Vercel.
 

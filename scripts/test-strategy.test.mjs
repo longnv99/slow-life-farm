@@ -763,3 +763,11 @@ test('UI-05 keeps keyboard, accessibility settings and save layers on the UI rou
   ])
     assert.match('chromium controls.spec.ts UI-05 '+name,new RegExp(browserFilter(result)[1]))
 })
+
+test('PF-01 replay follows the loop, session and shared peak fixture without duplicate suites', () => {
+  for (const file of ['src/core/loop.ts','src/farm/session.ts','tests/fullFarm.ts']) {
+    const result = plan([file],impact([file]))
+    assert.equal(result.unit.filter(s => s === 'tests/unit/replay.test.ts').length,1)
+    if (file === 'tests/fullFarm.ts') includes(result,'depth')
+  }
+})

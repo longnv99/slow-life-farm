@@ -1,4 +1,6 @@
 # SLOW LIFE – Lakeside Farm Retreat
+**Hiện hành · [D148](docs/DECISIONS.md#d148)** · [Checkpoint Phase 11 và 12A](docs/evidence/11/README.md), base 688d6c3. Giữ 12B và release đóng.
+
 ## Bàn giao dự án · Development Kit v1.1 · 27/12/2026
 
 ### D147 · Final QA · PR #30

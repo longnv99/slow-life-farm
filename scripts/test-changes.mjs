@@ -110,8 +110,14 @@ async function execute(plan, options, diff) {
   const dependencies = units.length ? unitDependencies(units.filter(existsSync),hash.inputs) : new Map()
   const unitCommon = units.length && digest(hash.inputs.filter(f =>
     !/^src\/.*\.tsx?$/.test(f) && !/\.(test|spec)\.ts$/.test(f)),hash.environment)
-  const unitKey = path => testKey(path,dependencies.get(path) ?
-    digest(dependencies.get(path),unitCommon) : hash.shared,options)
+  // Hash once for plan, pending and receipt. stable() still independently
+  // checks the entire input set before publishing receipts.
+  const unitKeys = new Map()
+  function unitKey(path) {
+    if (!unitKeys.has(path)) unitKeys.set(path,testKey(path,dependencies.get(path) ?
+      digest(dependencies.get(path),unitCommon) : hash.shared,options))
+    return unitKeys.get(path)
+  }
   const initialDist = build && distHash()
   const {receiptFile,resumable} = runStorage(options)
   const cache = receipts(receiptFile,fresh,cwd,cost?.sources)

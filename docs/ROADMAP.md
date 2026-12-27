@@ -33,7 +33,8 @@ Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần đ
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08 PARTIAL, D87 cho 09.0, D88 cho 09.0A | Chốt mẫu, nền đồ họa, nâng từng nhóm và kiểm chi phí khi ghép. Đã tách 09.3A. Bổ sung nhà và mở phiên trước 09.9. | XL · 20–32 |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | 09 | Kiểm độ đọc trên cảnh thật và mọi luồng. Thêm Mouse Look, nối menu với H17. | L · 9–14 |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | 10 | Profile lại toàn bộ nội dung trước tối ưu và preset. Giữ xác minh máy thật cho gate phát hành. | XL · 6–12 |
-| [12 · Release & Deployment](../phases/12-release.md) | 11 | Chốt dist, license, smoke, backup. Deployment cần phép riêng. | M · 1–2 |
+| [12A · Personal Release Preparation](../phases/12-release.md) | Báo cáo 11.5, D148 | Build, preview, license, smoke, backup, rollback cá nhân. | M |
+| [12B · Public Release và Hardware QA](../phases/12-release.md) | 12A, gate 11 và quyền riêng | Hoãn, giữ xác minh máy thật và REL. | M |
 
 Ước tính quy mô 09–12 theo danh mục hiện tại là **36–60 phiên**. Từ 09.8A đến hết 12 còn **24–40 phiên** theo kế hoạch, gồm 7–10 cho A/B/C, 1–2 cho review 09.9, 9–14 cho 10, 6–12 cho 11 và 1–2 cho 12. Một phiên quy ước 2–4 giờ tập trung. Quota tương đối dựa trên số vòng đọc mã, dựng mẫu, so hình, sửa và kiểm chứng, không quy đổi thành số token hoặc tiền. Thời gian chờ duyệt, thiết bị, làm asset ngoài và các phiên bổ sung để xử lý lỗi hay xét gate cha tính riêng. Ước tính lại sau mẫu mặt bằng A và trước mỗi bước. Không gộp quyền thực hiện các bước để khớp ước tính.
 

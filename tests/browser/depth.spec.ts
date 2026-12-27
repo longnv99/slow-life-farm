@@ -2,11 +2,10 @@ import { enterFarm } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { sample } from '../performance/sample'
-import { expanded } from '../fullFarm'
+import { expanded, ripeFarm } from '../fullFarm'
 import { openAtPorch, snapshot, trackScene, walk, measureScene, controls } from './support'
-import { act, advance, createFarm, stage, validFarm } from '../../src/farm/farm'
-import { crops, seed, varieties } from '../../src/farm/config'
-import { trade } from '../../src/inventory/trade'
+import { createFarm, stage, validFarm } from '../../src/farm/farm'
+import { crops, varieties } from '../../src/farm/config'
 
 const output = process.env.DEPTH_EVIDENCE ? 'docs/evidence/06/' : 'test-results/depth/'
 const duration = Number(process.env.DEPTH_MS || 2000)
@@ -17,22 +16,7 @@ test.use({ viewport: { width: 1366, height: 768 } })
 let seedFarm: ReturnType<typeof expanded> | undefined
 function peak() {
   if (seedFarm) return structuredClone(seedFarm)
-  let f = expanded()
-  f.money = 1500
-  for (const crop of varieties) {
-    const r = trade(f, { id: seed(crop), kind: 'buy', quantity: 12 })
-    if (!r.ok) throw Error(r.message)
-    f = r.farm
-  }
-  for (const [i, id] of Object.keys(f.plots).entries()) {
-    const crop = varieties[i % 8]!
-    for (const action of ['till', 'sow', 'water'] as const) {
-      const r = act(f, id, action, crop, 0)
-      if (!r.ok) throw Error(r.message)
-      f = r.farm
-    }
-  }
-  for (let n = 0; n < 450; n++) f = advance(f, 4, 'rain')
+  const f = ripeFarm()
   expect(validFarm(f)).toBe(true)
   expect(Object.values(f.plots).filter((p) => stage(p) === 'mature')).toHaveLength(60)
   seedFarm = f
