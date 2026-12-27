@@ -28,21 +28,19 @@ export function deck(b: Batch) {
   }
 }
 
-function Rope({ x, z }: { x: number; z: number }) {
-  const tube = useMemo(
-    () =>
-      new TubeGeometry(
-        new CatmullRomCurve3([
-          new Vector3(x, 0.78, z),
-          new Vector3(x, 0.4, z + 1.55),
-          new Vector3(x, 0.78, z + 3.1),
-        ]),
-        22,
-        0.032,
-        7,
-      ),
-    [x, z],
-  )
+// All four spans are fixed, opaque, and use identical shadow/material state.
+export function dockRopes() {
+  return mergeGeometries([-1.35, 1.35].flatMap(x => [-18.55, -15.45].map(z =>
+    new TubeGeometry(new CatmullRomCurve3([
+      new Vector3(x, .78, z),
+      new Vector3(x, .4, z + 1.55),
+      new Vector3(x, .78, z + 3.1),
+    ]), 22, .032, 7),
+  )))
+}
+
+function Ropes() {
+  const tube = useMemo(dockRopes, [])
   useEffect(() => () => tube.dispose(), [tube])
   return (
     <mesh castShadow geometry={tube}>
@@ -122,7 +120,7 @@ function Lantern({ id, fixtures }: { id: string; fixtures: Fixtures }) {
 export function Deck({ fixtures }: { fixtures: Fixtures }) {
   return (
     <>
-      {[-1.35, 1.35].map((x) => [-18.55, -15.45].map((z) => <Rope key={x + ',' + z} x={x} z={z} />))}
+      <Ropes />
       {bodies
         .filter((b) => b.kind === 'lamp')
         .map((l) => (

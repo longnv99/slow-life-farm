@@ -9,7 +9,7 @@ if (!process.argv.includes('--diagnostic')) throw Error('diagnostic only')
 const server = await preview({preview:{host:'127.0.0.1',port:4173,strictPort:true}})
 const browser = await chromium.launch({args})
 try {
-  for (const quality of ['low','medium','high']) {
+  for (const quality of process.argv.includes('--low') ? ['low'] : ['low','medium','high']) {
     const page = await browser.newPage({viewport:{width:667,height:375}})
     const errors = []
     page.on('pageerror',e=>errors.push(e.message))
@@ -44,7 +44,7 @@ try {
         requestAnimationFrame(frame)
       })
     })
-    for (const run of quality==='low' ? ['cold','warm'] : ['cold']) {
+    for (const run of quality==='low' && !process.argv.includes('--low') ? ['cold','warm'] : ['cold']) {
       const url='http://127.0.0.1:4173/?env=V2&quality='+quality
       await page.goto(url)
       await page.locator('.landing .primary').click()

@@ -39,6 +39,16 @@ const half = lakeWidth / 2
 // Cover the whole plane, including the buried corners and a margin for waves.
 const surface = new Box3(new Vector3(-half, -.2, land.lakeZ-half), new Vector3(half, .2, land.lakeZ+half))
 
+// The mesh is a disk of radius <= 26.82. Reject a corner of the broad
+// box only if an entire padded cylinder lies outside one frustum plane.
+function missesWater(frustum: Frustum) {
+  for (const { normal:n, constant } of frustum.planes) {
+    const support = half * Math.sqrt(n.x*n.x + n.z*n.z) + .2 * Math.abs(n.y)
+    if (constant + n.z * land.lakeZ + support < 0) return true
+  }
+  return false
+}
+
 export class Reflection {
   private readonly frustum = new Frustum()
   private readonly projection = new Matrix4()
@@ -62,7 +72,10 @@ export class Reflection {
   needsPass(camera: PerspectiveCamera, locked: boolean) {
     camera.updateMatrixWorld()
     this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
-    if (!this.frustum.setFromProjectionMatrix(this.projection).intersectsBox(surface)) {
+    const opticsChanged = !this.optics.equals(camera.projectionMatrix)
+    // Keep an explicit lens change conservative while refreshing the cache.
+    if (!this.frustum.setFromProjectionMatrix(this.projection).intersectsBox(surface) ||
+        ((this.dirty || !opticsChanged) && missesWater(this.frustum))) {
       this.dirty = true
       return false
     }
@@ -70,7 +83,7 @@ export class Reflection {
     return this.dirty || mirror.position.x !== camera.position.x || mirror.position.z !== camera.position.z ||
       mirror.position.y !== -camera.position.y || mirror.rotation.y !== camera.rotation.y ||
       Math.abs(mirror.rotation.x + camera.rotation.x) >= (locked ? .004 : 1e-10) ||
-      !this.optics.equals(camera.projectionMatrix)
+      opticsChanged
   }
 
   draw(gl: WebGLRenderer, scene: Scene, camera: PerspectiveCamera, exclude: Object3D[], warm?: () => void) {

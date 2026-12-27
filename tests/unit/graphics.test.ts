@@ -13,7 +13,7 @@ import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
 import { lakeSurface } from '../../src/render/water'
 import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
-import { lanternParts } from '../../src/render/Deck'
+import { dockRopes, lanternParts } from '../../src/render/Deck'
 import { hands } from '../../src/render/hands'
 import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
@@ -813,4 +813,31 @@ describe('VA-08 weather batches', () => {
     disposeScene(world,outside)
     map.dispose()
   })
+})
+
+it('PF-02 retains all four rope spans and keeps the lake visible throughout a turn', () => {
+  const ropes = dockRopes()
+  expect(ropes.index!.count/3).toBe(4*22*7*2)
+  ropes.computeBoundingBox()
+  expect(ropes.boundingBox!.min.z).toBeLessThan(-18.55)
+  expect(ropes.boundingBox!.max.z).toBeGreaterThan(-12.35)
+  ropes.dispose()
+  const water = lakeSurface(), points = water.getAttribute('position')
+  const eye = new PerspectiveCamera(70,16/9,.04,420)
+  const mirror = new Reflection(graphics(''))
+  const point = new Vector3()
+  eye.position.set(0,2,0)
+  let skipped = 0
+  for (let i=0;i<360;i++) {
+    eye.rotation.set(-.1,i*Math.PI/180,0,'YXZ')
+    if (mirror.needsPass(eye,false)) continue
+    skipped++
+    for (let j=0;j<points.count;j++) {
+      point.fromBufferAttribute(points,j).project(eye)
+      if (Math.max(Math.abs(point.x),Math.abs(point.y),Math.abs(point.z))<=1) throw Error('culled water at '+i)
+    }
+  }
+  expect(skipped).toBeGreaterThan(360-247)
+  mirror.target.dispose()
+  water.dispose()
 })
