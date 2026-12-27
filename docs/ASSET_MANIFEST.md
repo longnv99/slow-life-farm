@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 10.5 · D146 · PR #30
+
+[Năm WebP và một MP4](evidence/10.5/hotfix/README.md) từ production Chromium Cloud, gồm hai ca lỗi và ba trạng thái sau sửa. Chuyển PNG sang WebP 94, cắt đuôi WebM sang H.264 không âm, CRF 18. JSON và script J03 chỉ phục vụ kiểm tra. Không thêm asset runtime, nguồn bên ngoài hay giấy phép.
+
 ## 10.5 · UI-05 · D145
 
 [Tám ảnh WebP và một clip MP4 H.264 không âm](evidence/10.5/review.html) từ production của dự án trên Chromium Linux Cloud. [Nguồn, cách chuyển và bảng chi phí](evidence/10.5/README.md). Chỉ dùng cho review. Không thêm asset runtime, dependency hay giấy phép.

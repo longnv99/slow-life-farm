@@ -1,5 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
-## Bàn giao dự án · Development Kit v1.1 · 26/12/2026
+## Bàn giao dự án · Development Kit v1.1 · 27/12/2026
+
+### D146 · Final Hotfix · PR #30
+
+[Quyết định](docs/DECISIONS.md#d146) · [Ảnh, clip, J03 và lệnh](docs/evidence/10.5/hotfix/README.md) · [Đối chiếu D145](docs/evidence/10.5/hotfix/matrix.md)
+
+- **Development Acceptance · PARTIAL.** Tiếp tục `phase/10.5-accessibility` từ `d94217e`, phiên `access105`. SaveAlert giữ Tab/Shift+Tab và trả focus an toàn, kể cả đổi phím. Chromium Cloud kiểm cả hủy ghi, khóa thẻ, cá chờ, fallback và U03. U03 hết 60 s, giữ FAIL mở ngay tại PR. Đã gỡ thử nghiệm thay cách chờ của test. 673 unit, 1 PASS Chromium, 51 CACHED_PASS, 4 FAIL và 91 hoãn. Chưa đề nghị Ready for Review.
+- **Release Acceptance · PARTIAL.** Chuyển [queue đúng bản D146](docs/evidence/10.5/hotfix/hardware-access105.json) khi có máy thật. Giữ queue D145 riêng. [Nghĩa vụ chưa thực hiện](phases/11-qa.md#access105) gồm PB-02, P08, PA-01, P2 và J03. Dừng tại [PR #30](https://github.com/longnv99/slow-life-farm/pull/30), chưa merge hay mở 11.
 
 ### D145 · Accessibility & Interaction Polish · Gate 10
 

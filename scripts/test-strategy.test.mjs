@@ -755,6 +755,7 @@ test('UI-05 keeps keyboard, accessibility settings and save layers on the UI rou
   const result = plan(['src/ui/App.tsx', 'src/ui/Controls.tsx', 'src/persistence/settings.ts'], {task:'sub-phase'})
   checkUnits(result,['controls','camera'])
   for (const name of ['inventory','controls','fishing']) includes(result,name)
+  assert.match('chromium inventory.spec.ts UI-05 SaveAlert remapped Tab',new RegExp(browserFilter(result)[1]))
   for (const name of ['U06 U07 keyboard layers','U03 U04 I01 S03 remapped Tab','touch zoom U06 U07'])
     assert.match('chromium controls.spec.ts UI-05 '+name,new RegExp(browserFilter(result)[1]))
 })

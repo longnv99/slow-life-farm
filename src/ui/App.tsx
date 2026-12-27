@@ -340,7 +340,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       wake.spaceHeld = false
       session.fishing.interrupt()
       input.clear()
-      if (!session.farm.pendingCatch) setPaused(true)
+      if (session.status === 'ready' && !session.farm.pendingCatch) setPaused(true)
       sound.pause()
     }
     // Capture precedes bindInput, even across the HUD commit. A release
@@ -359,38 +359,40 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         return
       }
       if (event.defaultPrevented || event.isComposing || (!home && !ready) || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
+      // Tab, Shift, arrows and Space belong to the dialog even when remapped.
+      // Native Tab between two buttons has not been defaultPrevented by menuKeys.
+      const inventoryKey = !event.shiftKey && /^(Key[A-Z]|Digit\d)$/.test(event.code) &&
+        input.action(event.code) === 'inventory'
       if (dialog.current?.open) {
         if (dialog.current.querySelector('[aria-busy=true]') || session.exchanging) return
         if ((event.code === 'Escape' && !document.fullscreenElement) ||
-          (panel === 'storage' && input.action(event.code) === 'inventory' &&
-            /^(Key|Digit)/.test(event.code) && !event.shiftKey &&
+          (panel === 'storage' && inventoryKey &&
             !(event.target instanceof HTMLInputElement) && !dialog.current.querySelector('[data-dismiss]'))) {
           event.preventDefault()
           if (!dismissLayer(dialog.current)) navigateBack()
         }
         return
       }
-      if (home) {
-        if ((session.status === 'locked' || (session.status==='error' && !session.farm.pendingCatch)) && input.action(event.code)==='inventory') {
+      if (stopped) {
+        // The read-only bag is the only shortcut available from SaveAlert.
+        if (inventoryKey && event.target instanceof Element && event.target.closest('dialog.save-error[open]')) {
           event.preventDefault()
           setPanel('storage')
           setPaused(true)
         }
         return
       }
-      if (!playing && session.status !== 'locked' && session.status !== 'error') {
-        if (opening && !stopped && event.code === 'Space') {
+      if (session.status !== 'ready' || session.farm.pendingCatch || session.exchanging) return
+      if (opening) {
+        if (event.code === 'Space') {
           event.preventDefault()
           wake.skip = true
           wake.spaceHeld = true
           sound.stopBlanket()
-        } else if (opening && !stopped && event.code === 'Escape') { event.preventDefault(); pause() }
+        } else if (event.code === 'Escape') { event.preventDefault(); pause() }
         return
       }
-      if (dialog.current?.querySelector('[aria-busy=true]') || (event.code === 'Escape' && !paused &&
-        (session.status === 'locked' || session.status === 'error'))) return
-      if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
-      if (event.code === 'F1' && playing && !stopped) {
+      if (event.code === 'F1') {
         event.preventDefault()
         setHidden(false)
         setTour(step => step >= 0 ? -1 : 0)
@@ -411,12 +413,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         action === 'inventory' || (event.code === 'Escape' && !document.fullscreenElement)
       ) {
         event.preventDefault()
-        setPanel(action === 'inventory' && !dialog.current?.open ? 'storage' : null)
+        setPanel(action === 'inventory' ? 'storage' : null)
         setRemove('')
-        if (dialog.current?.classList.contains('journal-open')) session.newEntry = false
         parents.current = []
-        if (dialog.current?.open) sound.unlock()
-        setPaused((value) => !value)
+        setPaused(true)
       }
     }
     const updateScreen = () => setFullscreen(!!document.fullscreenElement)
@@ -440,7 +440,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound, ready, playing, opening, stopped, wake, paused, panel, home])
+  }, [supported, lost, session, input, sound, ready, opening, stopped, wake, panel, home])
 
   useLayoutEffect(() => {
     if ((!home && (!ready || !area.current)) || lost) return
@@ -491,11 +491,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               ? 'Cảnh 3D đã dừng. Nếu kết nối không tự phục hồi, hãy tải lại.'
               : 'Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt hỗ trợ WebGL 2.'}
           </p>
-          <button onClick={() => location.reload()}>Tải lại</button>
+          <button autoFocus onClick={() => location.reload()}>Tải lại</button>
         </section></dialog>
       </div>
     )
-  if (!supported) return <main>{fallback}</main>
+  if (!supported) return <main onKeyDown={menuKeys}>{fallback}</main>
 
   const scene = home ? null : (
     <div className="scene" ref={area}>
@@ -569,7 +569,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {(opening || !ready) && session.status === 'ready' && !farm.pendingCatch && <div ref={veil} className="wake-veil" />}
     </div>
   )
-  if (!ready && !home) return <main>{scene}{lost && fallback}</main>
+  if (!ready && !home) return <main onKeyDown={menuKeys}>{scene}{lost && fallback}</main>
 
   return (
     <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
@@ -635,7 +635,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <SaveAlert locked>
           <p>Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại.</p>
           <div className="pair">
-            <button onClick={()=>{setPanel('storage');setPaused(true)}}>Xem túi đồ</button>
+            <button data-recovery onClick={()=>{setPanel('storage');setPaused(true)}}>Xem túi đồ</button>
             <button className="primary" onClick={() => location.reload()}>Tải lại</button>
           </div>
         </SaveAlert>
@@ -645,7 +645,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <p>{saveFailure(session)}</p>
           <div className="pair">
             <button onClick={() => location.reload()}>Tải lại</button>
-            <button className="primary" onClick={() => {setPanel('save');setPaused(true)}}>Lưu & khôi phục</button>
+            <button data-recovery className="primary" onClick={() => {setPanel('save');setPaused(true)}}>Lưu & khôi phục</button>
           </div>
         </SaveAlert>
       )}

@@ -1,0 +1,135 @@
+[
+  {
+    "run": "BbblY9",
+    "spec": "original",
+    "review": false,
+    "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+    "status": "timedOut",
+    "duration": 64608,
+    "error": "Test timeout of 60000ms exceeded.",
+    "focused": [
+      "- button \"Nhật ký ven hồ\" [active] [ref=e13] [cursor=pointer]"
+    ]
+  },
+  {
+    "run": "kCPhY7",
+    "spec": "experiment",
+    "review": true,
+    "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+    "status": "passed",
+    "duration": 57275
+  },
+  {
+    "run": "t53EjQ",
+    "spec": "experiment",
+    "review": false,
+    "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+    "status": "timedOut",
+    "duration": 64704,
+    "error": "Test timeout of 60000ms exceeded.\nError: page.screenshot: Test timeout of 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n\n    at tests/browser/controls.spec.ts:1346:47",
+    "focused": [
+      "- button \"Tiếp tục\" [active] [ref=e16] [cursor=pointer]"
+    ]
+  },
+  {
+    "run": "b7zZTU",
+    "spec": "experiment",
+    "review": true,
+    "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+    "status": "timedOut",
+    "duration": 64554,
+    "error": "Test timeout of 60000ms exceeded.\nError: expect(locator).toBeFocused() failed\n\nLocator: getByRole('button', { name: 'Nhật ký ven hồ', exact: true })\nExpected: focused\nError: Test timeout of 60000ms exceeded.\n\nCall log:\n  - Expect \"toBeFocused\" getByRole('button', { name: 'Nhật ký ven hồ', exact: true }) with timeout 10000ms\n  - waiting for getByRole('button', { name: 'Nhật ký ven hồ', exact: true })\n  - Test timeout of 60000ms exceeded.\n\n    at tests/browser/controls.spec.ts:1401:42",
+    "focused": [
+      "- button \"Nhật ký ven hồ\" [active] [ref=e13] [cursor=pointer]"
+    ]
+  },
+  {
+    "run": "zYLFFb",
+    "spec": "experiment",
+    "review": false,
+    "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+    "status": "timedOut",
+    "duration": 65946,
+    "error": "Test timeout of 60000ms exceeded.",
+    "focused": [
+      "- button \"Nhật ký ven hồ\" [active] [ref=e13] [cursor=pointer]"
+    ]
+  },
+  {
+    "run": "3wvy1x",
+    "spec": "experiment",
+    "review": true,
+    "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+    "status": "timedOut",
+    "duration": 66859,
+    "error": "Test timeout of 60000ms exceeded.",
+    "focused": [
+      "- button \"Nhật ký ven hồ\" [active] [ref=e13] [cursor=pointer]"
+    ]
+  },
+  {
+    "run": "T5fJF0",
+    "spec": "original",
+    "review": true,
+    "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+    "status": "timedOut",
+    "duration": 67443,
+    "error": "Test timeout of 60000ms exceeded.\nError: keyboard.press: Test timeout of 60000ms exceeded.\n    at press (tests/browser/controls.spec.ts:1304:43)\n    at tests/browser/controls.spec.ts:1360:9",
+    "focused": [
+      "- button \"Mở túi đồ\" [active] [ref=e12] [cursor=pointer]"
+    ]
+  },
+  {
+    "run": "G9MNA9",
+    "spec": "original",
+    "review": false,
+    "id": "b018fb422dd9cd1fd1e5-803b4c5ff46d7b6f9dfe",
+    "status": "timedOut",
+    "duration": 62582,
+    "error": "Test timeout of 60000ms exceeded.\nError: page.screenshot: Test timeout of 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n\n    at tests/browser/controls.spec.ts:1323:47",
+    "focused": [
+      "- button \"Tiếp tục\" [active] [ref=e16] [cursor=pointer]"
+    ]
+  },
+  {
+    "run": "BbblY9",
+    "spec": "UI-04 stable thumb lanes",
+    "review": false,
+    "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+    "status": "passed",
+    "duration": 127260
+  },
+  {
+    "run": "t53EjQ",
+    "spec": "UI-04 stable thumb lanes",
+    "review": false,
+    "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+    "status": "passed",
+    "duration": 143994
+  },
+  {
+    "run": "BdzKlB",
+    "spec": "UI-04 stable thumb lanes",
+    "review": false,
+    "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+    "status": "failed",
+    "duration": 182932,
+    "error": "Error: Timeout 10000ms exceeded while waiting on the predicate\n    at tests/browser/controls.spec.ts:1012:60"
+  },
+  {
+    "run": "P4zKwQ",
+    "spec": "UI-04 stable thumb lanes",
+    "review": true,
+    "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+    "status": "passed",
+    "duration": 169249
+  },
+  {
+    "run": "G9MNA9",
+    "spec": "UI-04 stable thumb lanes",
+    "review": false,
+    "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+    "status": "passed",
+    "duration": 193088
+  }
+]

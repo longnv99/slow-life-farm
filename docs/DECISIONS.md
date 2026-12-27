@@ -756,3 +756,11 @@ Tiếp tục 10.4 theo yêu cầu chủ dự án trên `dc05363`. [Số đo](evi
 **Release Acceptance** · Giữ toàn bộ gate, ngưỡng và bằng chứng gốc. Chủ dự án giữ PB-02, P08, PA-01 FAIL và xác minh phần cứng còn thiếu ở 11. Không chuyển regression mới sang diện hoãn. Chưa duyệt Beta.
 
 **Kết quả kiểm** · [UI-05](evidence/10.5/README.md) và [gate 10](evidence/10.5/gate.md) vẫn PARTIAL ở cả hai cấp. Đã xử lý Esc lặp vượt lớp và mất focus ở lô vừa cất trong phạm vi giao. Đối chứng trên máy thật và playtest theo [danh mục giữ lại](../phases/11-qa.md#access105) khi có quyết định mới.
+
+<a id="d146"></a>
+
+### D146 · UI-05 · Final Hotfix trên PR #30 · 27/12/2026
+
+**Development Acceptance · PARTIAL.** Chủ dự án giao xử lý xung đột bàn phím của SaveAlert, rà dialog, kiểm Chromium Cloud và kiểm lại J03 trên chính [#30](https://github.com/longnv99/slow-life-farm/pull/30), từ `d94217e` trong `access105`. Giữ D85 và D145. Phím điều hướng thuộc về lớp đang mở. Giữ lối vào Túi chỉ đọc bằng phím chữ hoặc số đã gán. Chỉ commit và push trên nhánh hiện có. Chưa đủ điều kiện chuyển Ready for Review. Không tạo PR khác, merge, deploy hoặc bắt đầu 11.
+
+**Release Acceptance · PARTIAL.** [Bằng chứng](evidence/10.5/hotfix/README.md) và [147 ID](evidence/10.5/hotfix/matrix.md) giữ cả lần U03 hết thời gian. Chủ dự án giữ PB-02, P08, PA-01 FAIL và nghĩa vụ phần cứng ở [11](../phases/11-qa.md#access105). J03 tiếp tục theo dõi vì các mốc cũ không tách chờ click, ghi và vẽ. Giữ U03 FAIL tại PR #30, chưa duyệt hoãn. Không hạ ngưỡng, không đóng UI-05 hoặc gate 10.

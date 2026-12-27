@@ -5,6 +5,7 @@ import { createFarm } from '../../src/farm/farm'
 import type { PlayRequest } from '../../src/ui/play'
 import { record } from '../../src/fishing/journal'
 import { importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
+import { defaultControls } from '../../src/input/controls'
 import { storage } from '../../src/config'
 import { openAtPorch, open, traceOpening, waitForCatch, saveReader, snapshot, trackScene, walk } from './support'
 import { worldV5 } from '../worldV5'
@@ -125,6 +126,9 @@ test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly
   })
   await button(page, 'Giữ cá').click()
   await expect(page.getByRole('alert')).toContainText('Không lưu được')
+  for (const key of ['Tab','Shift+Tab','i','Escape'])
+    await page.keyboard.press(key)
+  await expect(button(page,'Lưu & khôi phục')).toBeFocused()
   expect(await snapshot(page)).toEqual(worldV5.snapshot)
   expect(await snapshot(page, undefined, 'previous')).toBeUndefined()
   await page.reload()
@@ -940,6 +944,19 @@ for (const touch of [false,true]) test.describe(touch ? 'Touch' : 'Mouse', () =>
         }))).toBe(true)
       }
     }
+    if (!touch) {
+      const store = button(page,'Cất đồ vào kho')
+      await expect(store).toBeFocused()
+      await page.keyboard.press('Tab')
+      await expect(button(page,'Thả cá')).toBeFocused()
+      for (const key of ['Shift+Tab','i','h','Escape']) await page.keyboard.press(key)
+      await expect(store).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(button(page,'Quay lại')).toBeFocused()
+      await page.getByRole('dialog').dispatchEvent('cancel',{cancelable:true})
+      await expect(store).toBeFocused()
+      expect((await snapshot(page))!.data.pendingCatch).toEqual(farm.pendingCatch)
+    }
     await capture('full')
     await hit('Cất đồ vào kho')
     await expect(button(page,'Kho · 0/48 ô')).toBeDisabled()
@@ -1147,5 +1164,116 @@ test('UI-03 H09 complete ingredients return focus to cooking without spending st
   await expect(button(page,'Nấu món này')).toBeEnabled()
   await page.keyboard.press('Escape')
   expect(await snapshot(page)).toMatchObject({revision:2,data:{inventory:{egg:1,friedEgg:0},storage:{egg:0}}})
+  expect(errors).toEqual([])
+})
+
+async function inventoryBinding(page: Page, inventory: string) {
+  const bindings = { ...defaultControls.bindings, inventory }
+  for (const action of ['journal', 'run', 'jump'] as const)
+    if (bindings[action] === inventory) bindings[action] = 'KeyI'
+  await page.addInitScript(({key,controls}) => localStorage.setItem(key,JSON.stringify({
+    schemaVersion:1, revision:1, savedAt:1, data:{sensitivity:1, controls, wake:false}
+  })), {key:storage.settings, controls:{...defaultControls, bindings}})
+}
+
+async function alertKeys(page: Page) {
+  const alert = page.getByRole('dialog', {name:'Cảnh báo lưu'})
+  const reload = button(page,'Tải lại')
+  const recover = button(page,'Lưu & khôi phục')
+  await expect(alert).toBeVisible()
+  // Both interior native moves and the wrapped ends must stay in this dialog.
+  await reload.focus()
+  for (const [key, target] of [
+    ['Tab', recover], ['Shift+Tab', reload], ['Shift+Tab', recover], ['Tab', reload], ['Tab', recover],
+  ] as const) {
+    await page.keyboard.press(key)
+    await expect(alert).toBeVisible()
+    await expect(target).toBeFocused()
+  }
+  for (const key of ['h','F1','Shift+i','Escape']) await page.keyboard.press(key)
+  await alert.dispatchEvent('cancel',{cancelable:true})
+  await expect(recover).toBeFocused()
+  await expect(page.locator('dialog[open]')).toHaveCount(1)
+  await expect(page.locator('main.hidden')).toHaveCount(0)
+}
+
+test('UI-05 SaveAlert remapped Tab on corrupt boot, recovery and native Back', {tag:'@cloud'}, async ({page},info) => {
+  await inventoryBinding(page,'Tab')
+  const bad = createFarm()
+  bad.inventory.fertilizer = -1
+  const errors = await boot(page,bad,'V2',true)
+  const before = await snapshot(page)
+  await alertKeys(page)
+  await page.keyboard.press('i')
+  await expect(button(page,'Lưu & khôi phục')).toBeFocused()
+  if (process.env.FARM_REVIEW) await page.screenshot({path:info.outputPath('recover.png')})
+  await page.keyboard.press('Enter')
+  await expect(button(page,'Quay lại')).toBeFocused()
+  await page.getByRole('dialog').dispatchEvent('cancel',{cancelable:true})
+  await expect(button(page,'Lưu & khôi phục')).toBeFocused()
+  expect(await snapshot(page)).toEqual(before)
+  expect(errors).toEqual([])
+})
+
+test('UI-05 SaveAlert after aborted deposit, default journal and read-only bag', {tag:'@cloud'}, async ({page},info) => {
+  const errors = await playFromSave(page,createFarm())
+  await page.keyboard.press('i')
+  await button(page,'Hạt cà rốt').click()
+  const before = await snapshot(page)
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (value,key) {
+      const request = put.call(this,value,key)
+      if (key === 'current' && value.data.storage['seed-carrot'] === 1) this.transaction.abort()
+      return request
+    }
+  })
+  await button(page,'Cất vào kho').click()
+  await expect(page.locator('.receipt')).toContainText('Đã dừng ghi')
+  await page.keyboard.press('Escape')
+  await alertKeys(page)
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+  await expect(button(page,'Lưu & khôi phục')).toBeFocused()
+  if (process.env.FARM_REVIEW) await page.screenshot({path:info.outputPath('aborted.png')})
+  await page.keyboard.press('i')
+  await expect(button(page,'Cất vào kho')).toBeDisabled()
+  await page.keyboard.press('Escape')
+  await expect(button(page,'Lưu & khôi phục')).toBeFocused()
+  expect(await snapshot(page)).toEqual(before)
+  expect(errors).toEqual([])
+})
+
+test('UI-05 locked tab keeps Shift, arrows and Space local after remapping', {tag:'@cloud'}, async ({page},info) => {
+  const errors = await boot(page,createFarm(),'V2',true)
+  await expect(button(page,'Tiếp tục')).toBeEnabled()
+  const before = await snapshot(page)
+  for (const key of ['ShiftLeft','ArrowDown','Space','Digit9']) {
+    const reader = await page.context().newPage()
+    await reader.setViewportSize({width:667,height:375})
+    await inventoryBinding(reader,key)
+    await reader.goto('/?env=V2&quality=low')
+    const inspect = button(reader,'Xem túi đồ')
+    await expect(inspect).toBeFocused()
+    await reader.keyboard.press('Tab')
+    await expect(button(reader,'Tải lại')).toBeFocused()
+    await reader.keyboard.press('Shift+Tab')
+    await reader.keyboard.press('ArrowDown')
+    await reader.keyboard.press('Shift+9')
+    await expect(inspect).toBeFocused()
+    if (key === 'ShiftLeft' && process.env.FARM_REVIEW)
+      await reader.screenshot({path:info.outputPath('locked.png')})
+    if (key === 'Digit9') await reader.keyboard.press('9')
+    else {
+      // A button activates on Space release. A leaking shortcut fires on keydown.
+      await reader.keyboard.down('Space')
+      await expect(inspect).toBeFocused()
+      await reader.keyboard.up('Space')
+    }
+    await expect(button(reader,'Cất vào kho')).toBeDisabled()
+    await reader.keyboard.press(key === 'Digit9' ? '9' : 'Escape')
+    await expect(inspect).toBeFocused()
+    expect(await snapshot(reader)).toEqual(before)
+    await reader.close()
+  }
   expect(errors).toEqual([])
 })

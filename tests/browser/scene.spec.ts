@@ -213,6 +213,12 @@ test('missing WebGL2 gives an actionable fallback', async ({ page }) => {
   })
   await page.goto('/')
   await expect(page.getByRole('alert')).toContainText('Cần WebGL 2')
+  const reload = page.getByRole('button', { name: 'Tải lại' })
+  await expect(reload).toBeFocused()
+  for (const key of ['Tab','Shift+Tab','Escape','i']) {
+    await page.keyboard.press(key)
+    await expect(reload).toBeFocused()
+  }
   await expect(page.locator('canvas')).toHaveCount(0)
 })
 

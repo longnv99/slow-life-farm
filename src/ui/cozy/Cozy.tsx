@@ -46,7 +46,11 @@ export function Warning() {
 
 export function SaveAlert({ children, locked }: { children: ReactNode; locked?:boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useLayoutEffect(() => { ref.current?.showModal() }, [])
+  useLayoutEffect(() => {
+    ref.current?.showModal()
+    // Returning from the bag or recovery must not leave Enter on Reload.
+    ref.current?.querySelector<HTMLButtonElement>('[data-recovery]')?.focus()
+  }, [])
   return <dialog ref={ref} className="cozy question save-error" aria-label="Cảnh báo lưu"
     onCancel={event => event.preventDefault()}>
     {locked?<Picture name="book"/>:<Warning />}
