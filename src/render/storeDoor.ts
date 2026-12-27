@@ -1,9 +1,10 @@
 import {
   BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
-  Group, Mesh, MeshStandardMaterial, Shape, SRGBColorSpace, TextureLoader,
+  Group, Mesh, MeshStandardMaterial, Shape,
 } from 'three'
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 import { Parts } from './parts'
+import { woodMap } from './wood'
 import grain from './storePine.webp'
 
 // Metres from the hinge towards the latch. Both faces share through knots.
@@ -152,11 +153,7 @@ function ironwork(side: number, jamb: Parts) {
 }
 
 export function storeDoors(group: Group) {
-  const map = typeof document === 'undefined' ? null : new TextureLoader().load(grain)
-  if (map) {
-    map.colorSpace = SRGBColorSpace
-    map.anisotropy = 4
-  }
+  const map = typeof document === 'undefined' ? null : woodMap(grain)
   const wood = new MeshStandardMaterial({
     vertexColors: true, map, bumpMap: map, bumpScale: .0045, roughness: .76,
   })

@@ -469,3 +469,7 @@ Mỗi mục mới cần ID riêng, phiên bản, đường dẫn nội bộ, URL
 [highlandPine.webp](../src/render/highlandPine.webp) · nguồn nội bộ do dự án sinh ngoại tuyến, seed 31968, được sửa và phân phối cùng game. Không ảnh ngoài, không phụ thuộc runtime mới. Vân sớm/muộn, sợi, 9 mắt, nhiễu liên tục và pha biên hai chiều. Một ô 1024×512 sRGB thay canvas cùng kích thước, không chứa bóng của nẹp cửa kho. Dùng chung ba preset. Giữ nguyên atlas riêng của D101.
 
 - 123.158 byte, SHA-256 67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e. [Tiết diện và UV](../src/render/timber.ts) theo mét, [chi tiết động](../src/render/joinery.ts) theo proxy. Tổng dist tăng 132.856 byte so D101, truyền lạnh tới điều khiển tăng 126.926 byte. [Hash build và ảnh](evidence/09.3/images.json) · [chi phí](evidence/09.3/cost.json). Tám ảnh WebP và clip WebM từ gameplay chỉ cho QA, ngoài build. Không đổi giấy phép hoặc dữ liệu nguồn D101.
+
+### D148 · 11.3
+
+Không đổi nguồn, quyền hay bytes ảnh. Hai WebP highlandPine và storePine dùng chung logic tải, texture thuộc cảnh, giữ vertex color khi mất file. [Manifest và chi phí](evidence/11/README.md).

@@ -841,3 +841,31 @@ it('PF-02 retains all four rope spans and keeps the lake visible throughout a tu
   mirror.target.dispose()
   water.dispose()
 })
+
+it('PF-03 ignores a late timber response after dispose and survives a missing texture', async () => {
+  const { woodMap } = await import('../../src/render/wood')
+  const { ImageLoader } = await import('three')
+  const loader = new ImageLoader()
+  const image = {} as HTMLImageElement
+  const load = vi.spyOn(loader,'load').mockReturnValue(image)
+  const stale = woodMap('old',loader)
+  stale.dispose()
+  load.mock.calls[0]![1]!(image)
+  expect(stale.version).toBe(0)
+  expect(stale.image).toBeNull()
+  const live = woodMap('live',loader)
+  load.mock.calls[1]![1]!(image)
+  expect(live.image).toBe(image)
+  const tile = {width:0,height:0,getContext:()=>({fillRect:vi.fn()})}
+  vi.stubGlobal('document',{createElement:()=>tile})
+  try {
+    const missing = woodMap('missing',loader)
+    load.mock.calls[2]![3]!(new Error('offline'))
+    expect(missing.image).toBe(tile)
+    expect(tile.width).toBe(1)
+    missing.dispose()
+  } finally {
+    vi.unstubAllGlobals()
+    live.dispose()
+  }
+})

@@ -1,0 +1,82 @@
+[
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27692448,
+    "after": 19568272
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27569304,
+    "after": 27587136
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27638176,
+    "after": 20303544
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27646464,
+    "after": 19708840
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27665464,
+    "after": 19705600
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27617008,
+    "after": 19627792
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27669968,
+    "after": 19698552
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27620488,
+    "after": 19648856
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27673144,
+    "after": 19702816
+  },
+  {
+    "instances": 20328,
+    "scratch": 20328,
+    "draws": 192,
+    "retired": 192,
+    "live": 27726368,
+    "after": 19755600
+  }
+]
