@@ -203,6 +203,9 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
 
   useEffect(() => () => light.sun.shadow.dispose(), [light])
   useEffect(() => () => reflection.target.dispose(), [reflection])
+  // Detach borrowed meshes during commit, before the next frame attaches
+  // replacements and before passive cleanup releases the previous room.
+  useLayoutEffect(() => rig.detachRoomProps, [rig, cabin, shelf])
   // The hands, their motion, and the interaction survive a profile change.
   useEffect(() => () => disposeScene(rig.group, highlight.group, stove.group), [rig, highlight, stove])
   useEffect(() => () => disposeScene(world, effects.group, beds.group, flock.group, cabin.group,

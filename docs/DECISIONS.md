@@ -777,3 +777,10 @@ Tiếp tục 10.4 theo yêu cầu chủ dự án trên `dc05363`. [Số đo](evi
 ### D148 · Cloud-first, ngoại lệ D85 và REL-03
 
 Chủ dự án cho phép thực hiện liên tục 11.0A (D108), 11.0B (audit), 11.1–11.5 và 12A độc lập dù gate trước PARTIAL. Một phiên cloud11, base 688d6c3, nhánh phase/11-cloud-optimization, một PR vào main, checkpoint từng bước, không chờ duyệt giữa bước. Giữ mọi FAIL, assertion, queue và điều kiện máy thật. Development Acceptance chỉ cho phép chuẩn bị sử dụng cá nhân theo REL-03. Release Acceptance đa nền tảng chưa cấp. Hoãn 12B, không merge, deploy hay publish.
+
+<a id="d149"></a>
+### D149 · Final hotfix PF-04 · 27/12/2026
+
+Chủ dự án giao tiếp trên PR #31, phiên cloud11, nhánh phase/11-cloud-optimization và cho phép Ready for Review khi đủ điều kiện phát triển cá nhân. Kế thừa D148. Tách việc gửi review theo D85 khỏi nghiệm thu release. Giữ PB-02, P08, PA-01 FAIL trong lịch sử, J03 mở và mọi kiểm tra cần thiết bị trong Pending Hardware QA. Không merge, deploy, publish hoặc mở 12B.
+
+[Phương án triển khai](RENDERING.md) ghi nhớ thất bại theo từng mức trong phiên Auto, chờ lâu hơn khi lặp lại và thử sớm khi sức tải cải thiện bền vững. Giữ điều kiện PF-04, ưu tiên chọn tay, không ghi thêm vào save. Xác minh lại thông số thử bằng phần cứng trước nghiệm thu.

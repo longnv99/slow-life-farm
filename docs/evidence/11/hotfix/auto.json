@@ -1,0 +1,892 @@
+{
+  "node": "v24.22.3",
+  "baseline": "f153c44",
+  "segments": [
+    "activeSeconds",
+    "lowFPS",
+    "mediumFPS",
+    "highFPS"
+  ],
+  "timeline": [
+    "activeSecond",
+    "selected"
+  ],
+  "results": [
+    {
+      "name": "cap",
+      "start": "medium",
+      "segments": [
+        [
+          180,
+          90,
+          60,
+          50
+        ]
+      ],
+      "before": {
+        "switches": 8,
+        "end": "medium",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            75,
+            "high"
+          ],
+          [
+            90,
+            "medium"
+          ],
+          [
+            120,
+            "high"
+          ],
+          [
+            135,
+            "medium"
+          ],
+          [
+            165,
+            "high"
+          ],
+          [
+            180,
+            "medium"
+          ]
+        ]
+      },
+      "after": {
+        "switches": 2,
+        "end": "medium",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "low",
+      "start": "low",
+      "segments": [
+        [
+          180,
+          90,
+          40,
+          25
+        ]
+      ],
+      "before": {
+        "switches": 8,
+        "end": "low",
+        "timeline": [
+          [
+            30,
+            "medium"
+          ],
+          [
+            45,
+            "low"
+          ],
+          [
+            75,
+            "medium"
+          ],
+          [
+            90,
+            "low"
+          ],
+          [
+            120,
+            "medium"
+          ],
+          [
+            135,
+            "low"
+          ],
+          [
+            165,
+            "medium"
+          ],
+          [
+            180,
+            "low"
+          ]
+        ]
+      },
+      "after": {
+        "switches": 2,
+        "end": "low",
+        "timeline": [
+          [
+            30,
+            "medium"
+          ],
+          [
+            45,
+            "low"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "steady",
+      "start": "medium",
+      "segments": [
+        [
+          180,
+          90,
+          60,
+          60
+        ]
+      ],
+      "before": {
+        "switches": 1,
+        "end": "high",
+        "timeline": [
+          [
+            30,
+            "high"
+          ]
+        ]
+      },
+      "after": {
+        "switches": 1,
+        "end": "high",
+        "timeline": [
+          [
+            30,
+            "high"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "heavy",
+      "start": "medium",
+      "segments": [
+        [
+          180,
+          30,
+          40,
+          28
+        ]
+      ],
+      "before": {
+        "switches": 1,
+        "end": "low",
+        "timeline": [
+          [
+            5,
+            "low"
+          ]
+        ]
+      },
+      "after": {
+        "switches": 1,
+        "end": "low",
+        "timeline": [
+          [
+            5,
+            "low"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "downThenRecover",
+      "start": "medium",
+      "segments": [
+        [
+          45,
+          90,
+          60,
+          50
+        ],
+        [
+          15,
+          90,
+          38,
+          24
+        ],
+        [
+          120,
+          90,
+          60,
+          50
+        ]
+      ],
+      "before": {
+        "switches": 8,
+        "end": "medium",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            60,
+            "low"
+          ],
+          [
+            90,
+            "medium"
+          ],
+          [
+            120,
+            "high"
+          ],
+          [
+            135,
+            "medium"
+          ],
+          [
+            165,
+            "high"
+          ],
+          [
+            180,
+            "medium"
+          ]
+        ]
+      },
+      "after": {
+        "switches": 4,
+        "end": "medium",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            60,
+            "low"
+          ],
+          [
+            90,
+            "medium"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "moreHeadroom",
+      "start": "medium",
+      "segments": [
+        [
+          45,
+          90,
+          60,
+          50
+        ],
+        [
+          120,
+          90,
+          72,
+          60
+        ]
+      ],
+      "before": {
+        "switches": 3,
+        "end": "high",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            75,
+            "high"
+          ]
+        ]
+      },
+      "after": {
+        "switches": 3,
+        "end": "high",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            75,
+            "high"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sameCapRecovery",
+      "start": "medium",
+      "segments": [
+        [
+          180,
+          90,
+          60,
+          50
+        ],
+        [
+          120,
+          90,
+          60,
+          60
+        ]
+      ],
+      "before": {
+        "switches": 9,
+        "end": "high",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            75,
+            "high"
+          ],
+          [
+            90,
+            "medium"
+          ],
+          [
+            120,
+            "high"
+          ],
+          [
+            135,
+            "medium"
+          ],
+          [
+            165,
+            "high"
+          ],
+          [
+            180,
+            "medium"
+          ],
+          [
+            210,
+            "high"
+          ]
+        ]
+      },
+      "after": {
+        "switches": 3,
+        "end": "high",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            225,
+            "high"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "repeatedFailure",
+      "start": "medium",
+      "segments": [
+        [
+          2280,
+          90,
+          60,
+          50
+        ]
+      ],
+      "before": {
+        "switches": 101,
+        "end": "high",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            75,
+            "high"
+          ],
+          [
+            90,
+            "medium"
+          ],
+          [
+            120,
+            "high"
+          ],
+          [
+            135,
+            "medium"
+          ],
+          [
+            165,
+            "high"
+          ],
+          [
+            180,
+            "medium"
+          ],
+          [
+            210,
+            "high"
+          ],
+          [
+            225,
+            "medium"
+          ],
+          [
+            255,
+            "high"
+          ],
+          [
+            270,
+            "medium"
+          ],
+          [
+            300,
+            "high"
+          ],
+          [
+            315,
+            "medium"
+          ],
+          [
+            345,
+            "high"
+          ],
+          [
+            360,
+            "medium"
+          ],
+          [
+            390,
+            "high"
+          ],
+          [
+            405,
+            "medium"
+          ],
+          [
+            435,
+            "high"
+          ],
+          [
+            450,
+            "medium"
+          ],
+          [
+            480,
+            "high"
+          ],
+          [
+            495,
+            "medium"
+          ],
+          [
+            525,
+            "high"
+          ],
+          [
+            540,
+            "medium"
+          ],
+          [
+            570,
+            "high"
+          ],
+          [
+            585,
+            "medium"
+          ],
+          [
+            615,
+            "high"
+          ],
+          [
+            630,
+            "medium"
+          ],
+          [
+            660,
+            "high"
+          ],
+          [
+            675,
+            "medium"
+          ],
+          [
+            705,
+            "high"
+          ],
+          [
+            720,
+            "medium"
+          ],
+          [
+            750,
+            "high"
+          ],
+          [
+            765,
+            "medium"
+          ],
+          [
+            795,
+            "high"
+          ],
+          [
+            810,
+            "medium"
+          ],
+          [
+            840,
+            "high"
+          ],
+          [
+            855,
+            "medium"
+          ],
+          [
+            885,
+            "high"
+          ],
+          [
+            900,
+            "medium"
+          ],
+          [
+            930,
+            "high"
+          ],
+          [
+            945,
+            "medium"
+          ],
+          [
+            975,
+            "high"
+          ],
+          [
+            990,
+            "medium"
+          ],
+          [
+            1020,
+            "high"
+          ],
+          [
+            1035,
+            "medium"
+          ],
+          [
+            1065,
+            "high"
+          ],
+          [
+            1080,
+            "medium"
+          ],
+          [
+            1110,
+            "high"
+          ],
+          [
+            1125,
+            "medium"
+          ],
+          [
+            1155,
+            "high"
+          ],
+          [
+            1170,
+            "medium"
+          ],
+          [
+            1200,
+            "high"
+          ],
+          [
+            1215,
+            "medium"
+          ],
+          [
+            1245,
+            "high"
+          ],
+          [
+            1260,
+            "medium"
+          ],
+          [
+            1290,
+            "high"
+          ],
+          [
+            1305,
+            "medium"
+          ],
+          [
+            1335,
+            "high"
+          ],
+          [
+            1350,
+            "medium"
+          ],
+          [
+            1380,
+            "high"
+          ],
+          [
+            1395,
+            "medium"
+          ],
+          [
+            1425,
+            "high"
+          ],
+          [
+            1440,
+            "medium"
+          ],
+          [
+            1470,
+            "high"
+          ],
+          [
+            1485,
+            "medium"
+          ],
+          [
+            1515,
+            "high"
+          ],
+          [
+            1530,
+            "medium"
+          ],
+          [
+            1560,
+            "high"
+          ],
+          [
+            1575,
+            "medium"
+          ],
+          [
+            1605,
+            "high"
+          ],
+          [
+            1620,
+            "medium"
+          ],
+          [
+            1650,
+            "high"
+          ],
+          [
+            1665,
+            "medium"
+          ],
+          [
+            1695,
+            "high"
+          ],
+          [
+            1710,
+            "medium"
+          ],
+          [
+            1740,
+            "high"
+          ],
+          [
+            1755,
+            "medium"
+          ],
+          [
+            1785,
+            "high"
+          ],
+          [
+            1800,
+            "medium"
+          ],
+          [
+            1830,
+            "high"
+          ],
+          [
+            1845,
+            "medium"
+          ],
+          [
+            1875,
+            "high"
+          ],
+          [
+            1890,
+            "medium"
+          ],
+          [
+            1920,
+            "high"
+          ],
+          [
+            1935,
+            "medium"
+          ],
+          [
+            1965,
+            "high"
+          ],
+          [
+            1980,
+            "medium"
+          ],
+          [
+            2010,
+            "high"
+          ],
+          [
+            2025,
+            "medium"
+          ],
+          [
+            2055,
+            "high"
+          ],
+          [
+            2070,
+            "medium"
+          ],
+          [
+            2100,
+            "high"
+          ],
+          [
+            2115,
+            "medium"
+          ],
+          [
+            2145,
+            "high"
+          ],
+          [
+            2160,
+            "medium"
+          ],
+          [
+            2190,
+            "high"
+          ],
+          [
+            2205,
+            "medium"
+          ],
+          [
+            2235,
+            "high"
+          ],
+          [
+            2250,
+            "medium"
+          ],
+          [
+            2280,
+            "high"
+          ]
+        ]
+      },
+      "after": {
+        "switches": 10,
+        "end": "medium",
+        "timeline": [
+          [
+            30,
+            "high"
+          ],
+          [
+            45,
+            "medium"
+          ],
+          [
+            225,
+            "high"
+          ],
+          [
+            240,
+            "medium"
+          ],
+          [
+            600,
+            "high"
+          ],
+          [
+            615,
+            "medium"
+          ],
+          [
+            1335,
+            "high"
+          ],
+          [
+            1350,
+            "medium"
+          ],
+          [
+            2250,
+            "high"
+          ],
+          [
+            2265,
+            "medium"
+          ]
+        ]
+      }
+    }
+  ]
+}

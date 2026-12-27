@@ -139,8 +139,8 @@ export class Reflection {
   }
 }
 
-// All imperative primitives of one View retire together. Cloned props, batches
-// and the carried flowers can share both materials and underlying buffers.
+// Dispose each shared resource once per lifetime. The hand rig detaches
+// borrowed props before the room and its clones retire together.
 export function disposeScene(...groups: Group[]) {
   const resources = new Set<{ dispose(): void }>()
   for (const group of groups) group.traverse(object => {

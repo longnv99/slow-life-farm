@@ -106,3 +106,11 @@ Theo [hợp đồng nhà](TECHNICAL.md#cabin), thay từng cụm cabin trong `st
 | UI và vòng đời | DOM overlay độc lập, pause dùng demand. Cache theo tài nguyên và mức, hủy tải lỗi thời. Chủ sở hữu dispose geometry, material, texture, instance và render target sau người dùng cuối. | Lặp load/reset, chuyển preset và context loss. Kiểm đếm sau hồi phục, fallback giải thích được. |
 
 **Cách chọn**. Đo từng pass kể cả mirror, shadow và hậu kỳ, tổng draw, tam giác, thời gian CPU/GPU, tải ảnh và bộ nhớ theo [ngân sách](PERFORMANCE_BUDGET.md). Chỉ thêm pass nếu có cặp ảnh chứng minh lợi ích và còn dư trên thiết bị đích. Kiểm thử frustum trước occlusion phức tạp. Với asset nhập, thử GLB, mesh và texture nén có fallback tương thích, lazy theo khoảng cách với giới hạn cache. Tính cả decoder và thời gian warm shader. Không thêm dependency chỉ vì có kỹ thuật trong danh sách.
+
+## PF-04 · Tự động sau D149
+
+[Adaptive](../src/render/adaptive.ts) vẫn xét từng giây chơi hoạt động, 5 giây liên tục dưới đích để hạ, ít nhất 15 giây giữa hai lần đổi và 30 giây liên tục đạt đích mức trên trước khi nâng. Mỗi lần nâng tự động là một lần thử. Nếu mức mới duy trì được đích của chính nó 30 giây liên tiếp, xóa lịch sử thất bại của mức đó.
+
+Khi phải quay xuống trước khi đạt điều kiện này, Auto ghi nhớ riêng Medium và High. Lần thử lại chờ 180 giây chơi hoạt động, tăng gấp đôi sau mỗi thất bại tới 900 giây. Chỉ thử sớm khi liên tục đủ 30 giây ở FPS cao hơn ít nhất 20% so với mốc lần nâng trước, đồng thời vẫn đạt đích mức trên. Mốc dựa trên FPS trung bình trong chuỗi đủ điều kiện, khi thử sớm lấy ít nhất ngưỡng đã vượt. Nhờ vậy một bước tăng 60 lên 72 không thể mở nhiều lần thử sớm liên tiếp. Khi hết thời gian chờ vẫn cần chuỗi 30 giây đạt đích. Cách này cho phép phục hồi cả trên màn hình khóa 60 Hz.
+
+Đây là thông số điều khiển thử nghiệm theo [mô phỏng](evidence/11/hotfix/auto.json). Chúng không chặn hạ mức, không đổi DPR, preset, input hoặc đồng hồ game. Dừng hoặc dựng lại cảnh ngắt chuỗi liên tiếp, giữ lịch sử và không tính thời gian nghỉ. Bộ nhớ chỉ thuộc phiên Auto. Chọn tay hoặc khóa mức bằng URL dừng bộ điều chỉnh, quay lại Auto bình thường tạo bộ mới. Khi đổi cấu hình, tay bỏ bản sao vật dụng trước khi giải phóng cảnh cũ, dựng lại theo vật đang cầm, giữ trạng thái đặt đồ.

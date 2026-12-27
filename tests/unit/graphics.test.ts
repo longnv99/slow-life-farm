@@ -12,6 +12,7 @@ import {
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
 import { lakeSurface } from '../../src/render/water'
+import { Adaptive, type Level } from '../../src/render/adaptive'
 import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
 import { dockRopes, lanternParts } from '../../src/render/Deck'
 import { hands } from '../../src/render/hands'
@@ -870,8 +871,7 @@ it('PF-03 ignores a late timber response after dispose and survives a missing te
   }
 })
 
-it('PF-04 enforces consecutive windows, cooldown, pause and stable upgrades', async () => {
-  const { Adaptive } = await import('../../src/render/adaptive')
+it('PF-04 enforces consecutive windows, cooldown, pause and stable upgrades', () => {
   const scheduler = new Adaptive()
   let level: ReturnType<typeof graphics>['level'] = 'high'
   function play(hz:number, seconds:number) {
@@ -894,4 +894,102 @@ it('PF-04 enforces consecutive windows, cooldown, pause and stable upgrades', as
   expect(play(60,30)).toBe('high')
   expect(play(90,60)).toBe('high')
   expect(scheduler.sample(level,20)).toBe('high')
+})
+
+describe('PF-04 preset-dependent load', () => {
+  type Rates = Record<Level, number>
+
+  // Feed the selected preset back into the next frame, including the first
+  // frame of a new profile. The renderer skips samples while building maps.
+  function simulate(start: Level = 'medium') {
+    const auto = new Adaptive()
+    let level = start
+    const changes: [number, Level][] = []
+    let time = 0
+    function play(seconds: number, rates: Rates) {
+      const end = time + seconds
+      while (time < end - 1e-6) {
+        const dt = 1 / rates[level]
+        time += dt
+        const next = auto.sample(level, dt)
+        if (next !== level) {
+          level = next
+          changes.push([Math.round(time), level])
+          expect(auto.sample(level, 0)).toBe(level)
+        }
+      }
+      return level
+    }
+    return { changes, play, pause: () => auto.sample(level, 0) }
+  }
+
+  const limited = { low: 90, medium: 60, high: 50 }
+
+  it('stops the 60/50 cycle and spaces further probes even at a refresh cap', () => {
+    const { play, changes } = simulate()
+    expect(play(180, limited)).toBe('medium')
+    expect(changes).toEqual([[30,'high'], [45,'medium']])
+    play(2100, limited)
+    expect(changes).toEqual([
+      [30,'high'], [45,'medium'], [225,'high'], [240,'medium'],
+      [600,'high'], [615,'medium'], [1335,'high'], [1350,'medium'],
+      [2250,'high'], [2265,'medium'],
+    ])
+  })
+
+  it('remembers a failed Low to Medium upgrade even with spare FPS on Low', () => {
+    const { play, changes } = simulate('low')
+    expect(play(180, {low:90, medium:40, high:25})).toBe('low')
+    expect(changes).toEqual([[30,'medium'], [45,'low']])
+  })
+
+  it('still drops under load and recovers Medium independently of rejected High', () => {
+    const { play, changes } = simulate()
+    play(45, limited)
+    expect(play(15, { ...limited, medium: 38 })).toBe('low')
+    expect(play(120, limited)).toBe('medium')
+    expect(changes).toEqual([[30,'high'],[45,'medium'],[60,'low'],[90,'medium']])
+  })
+
+  it('requires sustained headroom to retry early and forgets a recovered failure', () => {
+    const { play, changes, pause } = simulate()
+    const light = { ...limited, medium: 72, high: 60 }
+    play(45, limited)
+    play(29, light)
+    pause()
+    play(29, light)
+    play(1, { ...light, medium: 71 })
+    expect(play(29, light)).toBe('medium')
+    expect(play(1, light)).toBe('high')
+    expect(play(30, light)).toBe('high')
+    expect(play(5, limited)).toBe('medium')
+    // A later change in load after a successful trial is a new decision.
+    expect(play(30, { ...limited, high: 60 })).toBe('high')
+    expect(changes).toEqual([[30,'high'],[45,'medium'],[134,'high'],[169,'medium'],[199,'high']])
+  })
+
+  it('backs off again if a faster source still cannot sustain the promoted preset', () => {
+    const { play, changes } = simulate()
+    play(45, limited)
+    const faster = { ...limited, medium: 72 }
+    play(30, faster)
+    // Almost stable on High. Falling back before 30 s must not erase the first failure.
+    play(29, { ...faster, high: 60 })
+    expect(play(5, faster)).toBe('medium')
+    expect(play(359, faster)).toBe('medium')
+    expect(play(1, faster)).toBe('high')
+    expect(changes).toEqual([[30,'high'],[45,'medium'],[75,'high'],[109,'medium'],[469,'high']])
+  })
+
+  it('recovers at the same cap, but never counts a pause or a broken streak as stability', () => {
+    const { play, pause, changes } = simulate()
+    play(45, limited)
+    for (let i=0; i<500; i++) pause()
+    expect(play(179, limited)).toBe('medium')
+    play(1, { ...limited, medium: 59 })
+    const capped = { ...limited, high: 60 }
+    expect(play(29, capped)).toBe('medium')
+    expect(play(61, capped)).toBe('high')
+    expect(changes).toEqual([[30,'high'],[45,'medium'],[255,'high']])
+  })
 })
