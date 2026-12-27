@@ -26,6 +26,12 @@ export const behavior = {
 export type Mode = keyof typeof behavior
 export type Conditions = { night: boolean; rain: boolean }
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z)
+// Axis separation is a lower bound. Keep the exact original comparison
+// for nearby pairs, including tangent contacts and movement out of overlap.
+function within(a: Point, b: Point, radius: number) {
+  return Math.abs(a.x-b.x) < radius && Math.abs(a.z-b.z) < radius && distance(a,b) < radius
+}
+const offsets = [0, 0.48, -0.48, 1, -1, 1.5, -1.5]
 const angle = (a: Point, b: Point) => Math.atan2(b.x - a.x, b.z - a.z)
 const interval = timing.hz / timing.animalHz
 const behind = (p: Point, eye: Pose) =>
@@ -254,24 +260,24 @@ export class Agent {
     const goal = this.path[0]
     const spec = species[herd.animals[this.index]!.species]
     let velocity = 0
-    if (goal && distance(this, goal) > 0.035) {
+    const remaining = goal ? distance(this, goal) : 0
+    if (goal && remaining > 0.035) {
+      const probe = Math.min(0.32, remaining)
       const direction = angle(this, goal)
       // Prefer the right shoulder when two animals meet head on.
-      for (const offset of [0, 0.48, -0.48, 1, -1, 1.5, -1.5]) {
+      for (const offset of offsets) {
         const theta = direction + offset
-        const probe = Math.min(0.32, distance(this, goal))
         const next = { x: this.x + Math.sin(theta) * probe, z: this.z + Math.cos(theta) * probe }
         if (
           !allowed(next, herd.open, this.zone, gate) ||
-          (distance(next, eye) < 0.52 && distance(next, eye) < distance(this, eye)) ||
+          (within(next, eye, 0.52) && distance(next, eye) < distance(this, eye)) ||
           others.some((o) => {
             if (o === this) return false
             // At close range a clear probe endpoint can still cut across a neighbour.
             const closing = (o.x - this.x) * (next.x - this.x) + (o.z - this.z) * (next.z - this.z) > 0
-            return (
-              closing &&
-              Math.min(distance(o, next), distance(o, this)) < spec.radius + species[o.home.species].radius
-            )
+            if (!closing) return false
+            const radius = spec.radius + species[o.home.species].radius
+            return within(o, next, radius) || within(o, this, radius)
           })
         )
           continue
@@ -285,15 +291,15 @@ export class Agent {
     const limit = dt * (this.mode === 'collect' ? 2.38 : 5)
     this.yaw += Math.max(-limit, Math.min(limit, turn))
     const step = Math.abs(turn) < 0.55 ? velocity * dt : 0
-    const next = { x: this.x + Math.sin(this.yaw) * step, z: this.z + Math.cos(this.yaw) * step }
     this.speed = 0
+    if (!step) return herd
+    const next = { x: this.x + Math.sin(this.yaw) * step, z: this.z + Math.cos(this.yaw) * step }
     if (
-      step &&
       allowed(next, herd.open, this.zone, gate) &&
       others.every(
         (o) =>
           o === this ||
-          distance(o, next) >= 0.89 * (spec.radius + species[o.home.species].radius) ||
+          !within(o, next, 0.89 * (spec.radius + species[o.home.species].radius)) ||
           distance(o, next) > distance(o, this),
       )
     ) {
