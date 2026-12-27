@@ -869,3 +869,29 @@ it('PF-03 ignores a late timber response after dispose and survives a missing te
     live.dispose()
   }
 })
+
+it('PF-04 enforces consecutive windows, cooldown, pause and stable upgrades', async () => {
+  const { Adaptive } = await import('../../src/render/adaptive')
+  const scheduler = new Adaptive()
+  let level: ReturnType<typeof graphics>['level'] = 'high'
+  function play(hz:number, seconds:number) {
+    for (let n=0;n<hz*seconds;n++) level = scheduler.sample(level,1/hz)
+    return level
+  }
+  expect(play(50,4)).toBe('high')
+  expect(play(60,1)).toBe('high')
+  expect(play(40,4)).toBe('high')
+  scheduler.sample(level,0)
+  expect(play(40,4)).toBe('high')
+  expect(play(40,1)).toBe('medium')
+  expect(play(30,14)).toBe('medium')
+  expect(play(30,1)).toBe('low')
+  expect(play(30,60)).toBe('low')
+  expect(play(45,29)).toBe('low')
+  expect(play(45,1)).toBe('medium')
+  expect(play(60,29)).toBe('medium')
+  expect(play(59,1)).toBe('medium')
+  expect(play(60,30)).toBe('high')
+  expect(play(90,60)).toBe('high')
+  expect(scheduler.sample(level,20)).toBe('high')
+})

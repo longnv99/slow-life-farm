@@ -227,3 +227,16 @@ it('UI-05 keeps v1 device vibration independent of camera, audio and stale write
   expect(loadSettings().available).toBe(false)
   expect(saveSettings(1)).toBe(false)
 })
+
+it('PF-04 reads legacy settings as Auto and preserves manual through unrelated edits', () => {
+  let raw = JSON.stringify({schemaVersion:1,revision:2,savedAt:1,data:{sensitivity:1.3}})
+  vi.stubGlobal('localStorage',{getItem:()=>raw,setItem:(_:string,v:string)=>{raw=v}})
+  expect(loadSettings().quality).toBe('auto')
+  expect(saveSettings(1.3,false,false,2,{quality:'high'})).toBe(true)
+  expect(saveSettings(1.3,false,false,3,{wake:false})).toBe(true)
+  expect(saveSettings(1.3,false,false,3,{quality:'low'})).toBe(false)
+  expect(loadSettings()).toMatchObject({quality:'high',sensitivity:1.3,wake:false})
+  raw = raw.replace('"high"','"ultra"')
+  expect(loadSettings().available).toBe(false)
+  expect(saveSettings(1)).toBe(false)
+})

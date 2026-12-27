@@ -18,7 +18,6 @@ const pool = (size: number) => Array.from({length: size}, () => ({
 
 // Only transient presentation data. PB-06 overrides never feed back into gameplay.
 export class Surroundings {
-  readonly sky = new Atmosphere()
   readonly shelter = new Shelter()
   readonly prints: Trace[]
   readonly rings: Trace[]
@@ -31,7 +30,7 @@ export class Surroundings {
   cover = 0
   wind = 0
 
-  constructor(low: boolean, readonly sample: string | null = null) {
+  constructor(low: boolean, readonly sample: string | null = null, readonly sky = new Atmosphere()) {
     this.budget = low ? limits.low : limits.normal
     this.prints = pool(this.budget.prints)
     this.rings = pool(this.budget.rings)

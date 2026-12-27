@@ -1462,3 +1462,41 @@ test.describe('UI-05 touch zoom',()=>{
     expect(errors).toEqual([])
   })
 })
+
+test('PF-04 desktop movement quality survives reload and live change without resetting the canvas', {tag:'@cloud'}, async ({page},info)=>{
+  test.setTimeout(180000)
+  await page.addInitScript(key=>{
+    if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({
+      schemaVersion:1,revision:1,savedAt:1,data:{sensitivity:1,wake:false}
+    }))
+  },storage.settings)
+  const errors=await boot(page,createFarm(),'V2',true)
+  const selector=page.getByLabel('Chất lượng đồ họa',{exact:true})
+  await settingsGroup(page,'Đồ họa')
+  await expect(selector).toHaveValue('auto')
+  await selector.selectOption('medium')
+  await page.screenshot({path:info.outputPath('desktop.png')})
+  await page.setViewportSize({width:667,height:375})
+  await page.reload()
+  await settingsGroup(page,'Đồ họa')
+  await expect(selector).toHaveValue('medium')
+  await page.screenshot({path:info.outputPath('compact.png')})
+  await page.keyboard.press('Escape')
+  await enterFarm(page)
+  await waitForWorld(page,true)
+  const canvas = await page.locator('canvas').elementHandle()
+  await page.keyboard.press('Escape')
+  await settingsGroup(page,'Đồ họa')
+  const row=page.locator('.setting-row').filter({has:selector})
+  await expect(row).toContainText('Đang dùng · Vừa')
+  for (const [value,name] of [['high','Cao'],['low','Thấp']] as const) {
+    await selector.selectOption(value)
+    await expect(row).toContainText('Đang dùng · '+name,{timeout:30000})
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+    expect(await canvas!.evaluate(c=>c.isConnected && !(c as HTMLCanvasElement).getContext('webgl2')!.isContextLost())).toBe(true)
+  }
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await waitForWorld(page,true)
+  expect(errors).toEqual([])
+})

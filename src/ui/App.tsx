@@ -542,6 +542,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           haptics={settings.haptics && !reduce.global}
           steady={reduce.global}
           reductions={reduce}
+          quality={settings.quality}
           onQuality={setQuality}
           fov={settings.fov}
           dynamicFov={settings.dynamicFov}

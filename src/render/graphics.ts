@@ -2,6 +2,7 @@ import {
   Box3, Frustum, InstancedMesh, Line, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3,
   WebGLRenderTarget, type Group, type Material, type Object3D, type Scene, type WebGLRenderer,
 } from 'three'
+import { isLevel, type Level } from './adaptive'
 import { preview } from '../config'
 import { mattress } from '../world/cabin'
 import { land } from '../world/layout'
@@ -12,12 +13,13 @@ const profiles = {
   high: { shadow: 2048, width: 960, height: 640, terrain: 2048, crops: 12 },
 } as const
 
-// A launch option only. Never re-evaluate when input devices or settings change.
+export function profileFor(level: Level) {
+  return { level, dpr: preview.dpr[level], ...profiles[level] }
+}
+
 export function graphics(search: string, memory?: number) {
   const option = new URLSearchParams(search).get('quality')?.toLowerCase()
-  const level = option === 'low' || option === 'medium' || option === 'high'
-    ? option : memory !== undefined && memory <= 4 ? 'low' : 'medium'
-  return { level, dpr: preview.dpr[level], ...profiles[level] }
+  return profileFor(isLevel(option) ? option : memory !== undefined && memory <= 4 ? 'low' : 'medium')
 }
 
 export type Graphics = ReturnType<typeof graphics>

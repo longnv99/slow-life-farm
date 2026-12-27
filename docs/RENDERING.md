@@ -78,7 +78,7 @@ Theo [hợp đồng nhà](TECHNICAL.md#cabin), thay từng cụm cabin trong `st
 
 ## Cấu hình thử 09.0A
 
-[Lake](../src/render/Lake.tsx) đọc [profile](../src/render/graphics.ts) một lần lúc mount. Thêm `?env=V2&quality=medium`, thay giá trị cuối bằng `low` hoặc `high`. Không ghi vào save hay cài đặt. Thiếu mức hợp lệ thì Medium, ngoại trừ thiết bị báo `deviceMemory` ≤4 GiB dùng Low. Đây chỉ là mặc định khởi tạo, không tự đổi giữa phiên. Đổi URL cần tải lại, áp dụng quy tắc khôi phục save hiện hành. Auto và chọn mức trong UI thuộc 11.4.
+[Lake](../src/render/Lake.tsx) · D148. Chất lượng trong Cài đặt → Đồ họa, lưu riêng máy. Manual ưu tiên. Auto khởi đầu Low nếu deviceMemory ≤4 GiB, còn lại Medium. Theo dõi cửa sổ một giây chơi hoạt động. Hạ một mức sau 5 giây liên tiếp dưới đích, chờ 15 giây giữa thay đổi, tăng khi đủ FPS của mức tiếp theo trong 30 giây liên tiếp. Ngắt chuỗi khi dừng, mất context, ẩn tab hoặc mở mắt. URL chẩn đoán ?env=V2&quality=medium khóa mức trong Auto, không lưu. Không suy khả năng từ touch. Không thêm Ultra. [Kiểm chứng](evidence/11/README.md).
 
 | Mức | Trần DPR | Shadow | Gương · chu kỳ tĩnh | Nền · cạnh px | LOD cây · m | Mật độ cỏ và giới hạn mưa |
 |---|---:|---:|---|---:|---:|---|

@@ -60,7 +60,15 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,l
             hint="Khi tay trống, nhấn tương tác để cầm dụng cụ gợi ý."/>
         </>}
         {group===1 && <>
-          <Row title="Chất lượng" hint="Cấu hình khi khởi động">{quality}</Row>
+          <Row title="Chất lượng" hint={inMenu ? 'Áp dụng khi vào game' : 'Đang dùng · '+quality}>
+            <select aria-label="Chất lượng đồ họa" value={s.quality}
+              onChange={e=>configure({quality:e.target.value as Device['quality']})}>
+              <option value="auto">Tự động</option>
+              <option value="low">Thấp</option>
+              <option value="medium">Vừa</option>
+              <option value="high">Cao</option>
+            </select>
+          </Row>
           <Row title="Góc nhìn dọc"><label className="meter">{s.fov}°
             <Slider aria-label="Góc nhìn dọc" min={cameraMotion.minFov} max={cameraMotion.maxFov}
               value={s.fov} onChange={e=>configure({fov:e.target.valueAsNumber})}/></label></Row>

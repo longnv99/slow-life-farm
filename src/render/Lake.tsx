@@ -10,7 +10,8 @@ import {
   PerspectiveCamera,
   type Object3D,
 } from 'three'
-import { disposeScene, graphics, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
+import { Adaptive, isLevel, type Quality, type Level } from './adaptive'
+import { disposeScene, graphics, profileFor, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
 import { cameraMotion } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
@@ -29,6 +30,7 @@ import { lighting } from './lighting'
 import { skyShader, vertexShader } from './sky'
 import { lakeSurface, waterShader, waterVertex } from './water'
 import { Batch, createMaps } from './batch'
+import { Atmosphere } from '../world/atmosphere'
 import { Surroundings } from '../world/surroundings'
 import { traces } from './traces'
 import { breeze } from './breeze'
@@ -49,6 +51,7 @@ type Props = CameraOptions & {
   environment: { read(): EnvironmentSnapshot }
   haptics: boolean
   reductions: ReturnType<typeof import('../persistence/settings').appliedMotion>
+  quality: Quality
   onQuality: (level: string) => void
   session: FarmSession
   sound: FarmAudio
@@ -66,7 +69,7 @@ type Props = CameraOptions & {
   onHud: (hud: ReturnType<Interaction['hud']>) => void
 }
 
-function build(profile: Graphics) {
+function build(profile: Graphics, atmosphere: Atmosphere) {
   const low = profile.level === 'low'
   const pending: Array<() => void> = []
   const maps = createMaps(pending)
@@ -75,7 +78,7 @@ function build(profile: Graphics) {
   deck(b)
   const roots = nature(b, low)
   const flock = chickens(b, profile.level)
-  const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'))
+  const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'), atmosphere)
   const field = terrain(air, profile.terrain, pending, roots)
   const light = lighting()
   const world = b.finish(field.moisture, field.contact, light)
@@ -116,14 +119,17 @@ function useFirstFrame(onReady: () => void, lost: boolean) {
   }, [scene, lost])
 }
 
-function View(props: Props & { profile: Graphics }) {
+function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const { input, wake, paused, reset, steady, onHud, session, sound } = props
   const gl = useThree((state) => state.gl)
   const requestDraw = useThree(state => state.invalidate)
   const { profile, reductions, onQuality } = props
   useLayoutEffect(() => onQuality({low:'Thấp',medium:'Vừa',high:'Cao'}[profile.level]!), [profile.level, onQuality])
   const low = profile.level === 'low'
-  const { light, world, wood, beds, flock, air, field, foliage, effects, pending } = useMemo(() => build(profile), [profile])
+  const atmosphere = useMemo(() => new Atmosphere(), [])
+  const waterTime = useMemo(() => ({ value: 0 }), [])
+  const { light, world, wood, beds, flock, air, field, foliage, effects, pending } =
+    useMemo(() => build(profile, atmosphere), [profile, atmosphere])
   const water = useRef<Mesh>(null)
   const surface = useMemo(lakeSurface, [])
   const skyFragment = useMemo(() => skyShader(profile.level), [profile.level])
@@ -186,20 +192,21 @@ function View(props: Props & { profile: Graphics }) {
       ...light.uniforms,
       worldToMirror: { value: reflection.worldToMirror },
       reflection: { value: reflection.target.texture },
-      time: { value: 0 },
+      time: waterTime,
       ringGain: { value: 1 },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },
     }),
-    [reflection, rig, light],
+    [reflection, rig, light, waterTime],
   )
 
   useEffect(() => () => light.sun.shadow.dispose(), [light])
   useEffect(() => () => reflection.target.dispose(), [reflection])
-  useEffect(() => () => disposeScene(world, effects.group, beds.group, flock.group, rig.group,
-    highlight.group, cabin.group, shelf.group, stove.group),
-  [world, effects, beds, flock, rig, highlight, cabin, shelf, stove])
+  // The hands, their motion, and the interaction survive a profile change.
+  useEffect(() => () => disposeScene(rig.group, highlight.group, stove.group), [rig, highlight, stove])
+  useEffect(() => () => disposeScene(world, effects.group, beds.group, flock.group, cabin.group,
+    shelf.group), [world, effects, beds, flock, cabin, shelf])
   useLayoutEffect(() => {
     if (wake.reset === reset) return
     wake.reset = reset
@@ -213,10 +220,12 @@ function View(props: Props & { profile: Graphics }) {
   useEffect(() => {
     rig.motion.reset(interaction.slot)
     rig.water.reset()
+  }, [reset, interaction, rig])
+  useEffect(() => {
     air.reset()
     foliage.reset()
     reflection.dirty = true
-  }, [reset, interaction, rig, air, foliage, reflection])
+  }, [reset, air, foliage, reflection])
   // The demand loop can draw its only paused frame before passive effects run.
   // Collapse interpolation before that draw, and skip elapsed time on resume.
   useLayoutEffect(() => {
@@ -257,7 +266,10 @@ function View(props: Props & { profile: Graphics }) {
   }
 
   useFrame(({ camera, scene, invalidate }, dt) => {
-    if (props.lost || (!wake.done && gl.getContext().isContextLost())) return
+    if (props.lost || (!wake.done && gl.getContext().isContextLost())) {
+      props.adapt(0)
+      return
+    }
     const line = session.fishing
     let landing = 0
     const hidden = document.hidden
@@ -271,6 +283,7 @@ function View(props: Props & { profile: Graphics }) {
     const opening = !wake.done
     const blocked = paused || hidden || wake.suspended || session.status !== 'ready' ||
       session.savingCatch || !!session.farm.pendingCatch
+    props.adapt(opening || blocked || skip.current || pending.length ? 0 : dt)
     if (opening && props.preparing && !hidden) {
       prepared.current = wake.prepare(session, !props.enabled || steady)
     }
@@ -485,7 +498,7 @@ function View(props: Props & { profile: Graphics }) {
       <primitive attach="fog" object={light.fog} />
       <mesh ref={sky} renderOrder={100}>
         <sphereGeometry args={[300, 48, 32]} />
-        <shaderMaterial side={BackSide} vertexShader={vertexShader} depthWrite={false} fragmentShader={skyFragment} uniforms={light.uniforms} />
+        <shaderMaterial key={profile.level} side={BackSide} vertexShader={vertexShader} depthWrite={false} fragmentShader={skyFragment} uniforms={light.uniforms} />
       </mesh>
       <group position-y={land.level}>
         <primitive object={world} />
@@ -500,7 +513,7 @@ function View(props: Props & { profile: Graphics }) {
       <primitive object={highlight.group} />
       <primitive object={rig.group} />
       <mesh ref={water} geometry={surface}>
-        <shaderMaterial vertexShader={waterVertex} fragmentShader={waterFragment} uniforms={uniforms} />
+        <shaderMaterial key={profile.level} vertexShader={waterVertex} fragmentShader={waterFragment} uniforms={uniforms} />
       </mesh>
       <primitive object={light.dome} />
       <primitive object={light.sun}
@@ -521,8 +534,23 @@ function View(props: Props & { profile: Graphics }) {
 }
 
 export default function Lake(props: Props) {
-  const [profile] = useState(() => graphics(location.search,
-    (navigator as Navigator & { deviceMemory?: number }).deviceMemory))
+  const [initial] = useState(() => {
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+    const pin = new URLSearchParams(location.search).get('quality')?.toLowerCase()
+    return { level: graphics(location.search, memory).level, pinned: isLevel(pin) }
+  })
+  // A diagnostic URL fixes the launch preset in Auto. Manual always wins.
+  const automatic = props.quality === 'auto' && !initial.pinned
+  const scheduler = useMemo(() => automatic ? new Adaptive() : null, [automatic])
+  const [choice, setChoice] = useState<{ owner:Adaptive; level:Level }>()
+  const level = props.quality !== 'auto' ? props.quality :
+    choice?.owner === scheduler ? choice.level : initial.level
+  const profile = useMemo(() => profileFor(level), [level])
+  function adapt(dt: number) {
+    if (!scheduler) return
+    const next = scheduler.sample(level,dt)
+    if (next !== level) setChoice({owner:scheduler,level:next})
+  }
   return (
     <Canvas
       shadows="percentage"
@@ -531,7 +559,7 @@ export default function Lake(props: Props) {
       dpr={[1, profile.dpr]}
       frameloop={props.paused ? 'demand' : 'always'}
     >
-      {props.session.status !== 'loading' && <View {...props} profile={profile} />}
+      {props.session.status !== 'loading' && <View {...props} profile={profile} adapt={adapt} />}
     </Canvas>
   )
 }
