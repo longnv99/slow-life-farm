@@ -419,9 +419,21 @@ export async function traceOpening(page: Page) {
       const button = event.target instanceof Element && event.target.closest('button')
       if (button) trace('click '+(button.ariaLabel || button.textContent))
     },true)
+    // Observe the first walk without another GL read or a new animation loop.
+    // These are frame samples, never substitutes for the movement assertion.
+    let walking = false, samples = 0
+    window.addEventListener('keydown',event=>{ if (event.code==='KeyW') walking=true })
+    window.addEventListener('keyup',event=>{ if (event.code==='KeyW') walking=false })
     let last=performance.now(), count=0
     function frame() {
       const now=performance.now()
+      if (walking && samples<12 && now-last>250) {
+        const view = (window as Window & {view?: number[]}).view
+        if (view) {
+          trace('W gap='+Math.round(now-last)+' z='+new DOMMatrix(view).inverse().m43.toFixed(3))
+          samples++
+        }
+      }
       if (now-last>250 && count++<16) trace('frame gap '+Math.round(now-last))
       last=now
       requestAnimationFrame(frame)

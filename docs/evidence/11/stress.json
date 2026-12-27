@@ -1,0 +1,38 @@
+{
+  "samples": [
+    {
+      "minute": 10,
+      "revision": 601,
+      "hash": "10628b00afa086dc49afcf015866d89e561de46eda300793c2a9f0c1d5fcd741"
+    },
+    {
+      "minute": 20,
+      "revision": 1201,
+      "hash": "b5b3847943d2636db97b8e8e10b358e1aa9e746b7140a63eddd01767ec2a1fa7"
+    },
+    {
+      "minute": 30,
+      "revision": 1801,
+      "hash": "ff03b3c9d7ea7b6f6ebc9c5440e82d2e6a537921e474fe452120bf29d0284c6c"
+    },
+    {
+      "minute": 40,
+      "revision": 2401,
+      "hash": "e6979095227183462db93e7348292a717eb95705c79050a29963529cbfcd2202"
+    },
+    {
+      "minute": 50,
+      "revision": 3001,
+      "hash": "2bf2046e3952c105c75f486ebf92e86aecf1d296b10afd89ec76910c61718f61"
+    },
+    {
+      "minute": 60,
+      "revision": 3601,
+      "hash": "5fe334b47906082e370876720b6b3584fb85ccf7de08c47dcf7facb8215ac574"
+    }
+  ],
+  "money": [
+    660,
+    664
+  ]
+}

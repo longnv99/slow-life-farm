@@ -1,4 +1,8 @@
 # Known issues
+## 11 · D148 · PARTIAL
+
+[Cloud11](evidence/11/README.md) giữ toàn bộ lịch sử bên dưới. Low mở đầu từng vượt 122/120 draw, sau gộp 116 ở mẫu đối chứng. Còn chi phí đổi mức, upload, GC, Vite cảnh báo chunk, J03, PA02-01 và FAIL tại walk. Cần đối chứng trên máy thật theo [gate 11](../phases/11-qa.md).
+
 
 ## 10.5 · UI-05 · D145–147 · PARTIAL
 
