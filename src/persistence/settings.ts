@@ -14,7 +14,7 @@ export function appliedMotion(m: Motion, system: boolean) {
     hearth: global || !m.hearth, hands: global || !m.hands }
 }
 
-type Settings = Partial<Motion> & { wake?: boolean; audio?: Mix; sensitivity: number; assist?: boolean; steady?: boolean; fov?: number; dynamicFov?: boolean; controls?: Controls }
+type Settings = Partial<Motion> & { wake?: boolean; audio?: Mix; sensitivity: number; assist?: boolean; haptics?: boolean; steady?: boolean; fov?: number; dynamicFov?: boolean; controls?: Controls }
 
 function valid(data: unknown): data is Settings {
   return (
@@ -30,6 +30,7 @@ function valid(data: unknown): data is Settings {
       data.fov >= cameraMotion.minFov && data.fov <= cameraMotion.maxFov)) &&
     (!('dynamicFov' in data) || typeof data.dynamicFov === 'boolean') &&
     (!('wake' in data) || typeof data.wake === 'boolean') &&
+    (!('haptics' in data) || typeof data.haptics === 'boolean') &&
     (!('assist' in data) || typeof data.assist === 'boolean') &&
     (!('reduction' in data) || ['system', 'on', 'off'].includes(String(data.reduction)) && typeof data.reduction === 'string') &&
     (['cameraStill','nature','hearth','hands'] as const).every(k => !(k in data) || typeof (data as Settings)[k] === 'boolean') &&
@@ -43,7 +44,7 @@ function read() {
 }
 
 export function loadSettings() {
-  const defaults = { ...defaultsMotion, wake: true, audio: defaultMix, sensitivity: 1, assist: false, legacy: false, steady: false, fov: player.fov, dynamicFov: false, controls: defaultControls }
+  const defaults = { ...defaultsMotion, wake: true, audio: defaultMix, sensitivity: 1, assist: false, haptics: true, legacy: false, steady: false, fov: player.fov, dynamicFov: false, controls: defaultControls }
   try {
     const saved = read()
     const data = saved?.data
@@ -57,6 +58,7 @@ export function loadSettings() {
       audio: data?.audio ?? defaultMix,
       sensitivity: data?.sensitivity ?? 1,
       controls: { ...defaultControls, touchSensitivity: data?.sensitivity ?? 1, ...data?.controls },
+      haptics: data?.haptics ?? true,
       assist: data?.assist ?? false,
       legacy: data?.reduction === undefined && data?.steady !== undefined,
       steady: data?.steady ?? false,
@@ -71,7 +73,7 @@ export function loadSettings() {
 }
 
 export function saveSettings(sensitivity: number, assist = false, steady = false, expected?: number,
-  camera?: Pick<Settings, keyof Motion | 'wake' | 'fov' | 'dynamicFov' | 'controls' | 'audio'>) {
+  camera?: Pick<Settings, keyof Motion | 'haptics' | 'wake' | 'fov' | 'dynamicFov' | 'controls' | 'audio'>) {
   try {
     const previous = read()
     if (expected !== undefined && expected !== (previous?.revision ?? 0)) return false
@@ -81,6 +83,7 @@ export function saveSettings(sensitivity: number, assist = false, steady = false
         revision: (previous?.revision ?? 0) + 1,
         savedAt: Date.now(),
         data: { sensitivity, assist, steady,
+          haptics: camera?.haptics ?? previous?.data.haptics ?? true,
           reduction: camera?.reduction ?? previous?.data.reduction ?? (steady ? 'on' : 'off'),
           cameraStill: camera?.cameraStill ?? previous?.data.cameraStill ?? false,
           nature: camera?.nature ?? previous?.data.nature ?? true,

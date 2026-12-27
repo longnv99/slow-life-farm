@@ -20,10 +20,10 @@ function Toggle({title,value,change,hint,disabled}:{title:string;value:boolean;c
 type Props = {
   settings: Device; configure:(changes:Partial<Device>)=>void; group:number; select:(i:number)=>void
   back:()=>void; session:FarmSession; keys:()=>void; layout:()=>void; weather:()=>void; source:string; error:boolean
-  screenError:boolean; limited:boolean; fullscreen:boolean; screen:()=>void; inMenu:boolean; quality:string
+  audioBlocked:boolean; screenError:boolean; limited:boolean; fullscreen:boolean; screen:()=>void; inMenu:boolean; quality:string
 }
 export function Settings({ settings:s,configure,group,select,back,session,keys,layout,weather,source,
-  error,screenError,limited,fullscreen,screen,inMenu,quality }:Props) {
+  audioBlocked,error,screenError,limited,fullscreen,screen,inMenu,quality }:Props) {
   const {controls:c,audio}=s
   const farm=session.farm
   const locked=limited || s.fov===cameraMotion.maxFov
@@ -44,7 +44,7 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,l
         {groups.map((g,i)=><option key={g} value={i}>{g}</option>)}</select></label>
       <section key={group} className={'settings-body group-'+group}>
         <h3>{headings[group]}</h3>
-        {error && <p role="alert">Không lưu được. Âm thanh chỉ áp dụng trong phiên này. Các cài đặt khác giữ nguyên.</p>}
+        {error && <p role="alert">Không lưu được. Âm thanh và rung chỉ áp dụng trong phiên này. Các cài đặt khác giữ nguyên.</p>}
         {screenError && <p role="alert">Trình duyệt chặn toàn màn hình. Bạn có thể thử lại.</p>}
         {!s.available && <p>Cài đặt mặc định chỉ áp dụng cho phiên này.</p>}
         {group===0 && <>
@@ -75,6 +75,7 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,l
             <Row title={title} key={k}><label className="meter">{audio[k]}%
               <Slider aria-label={title} aria-valuetext={audio[k]+'%'} min="0" max="100" value={audio[k]}
                 onChange={e=>configure({audio:{...audio,[k]:e.target.valueAsNumber}})}/></label></Row>)}
+          {audioBlocked && !audio.muted && !!audio.master && <p role="status">Chưa phát được âm thanh. Thử lại khi vào cảnh hoặc kiểm tra quyền âm thanh. Tín hiệu trên màn hình vẫn hoạt động.</p>}
           <p>Tắt âm thanh vẫn giữ mức âm lượng của từng nhóm.</p>
         </>}
         {group===3 && <>
@@ -92,7 +93,7 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,l
           {([['toggleRun','Chạy','Bật/tắt','Giữ'],['toggleUse','Tưới và thu','Bật/tắt','Giữ'],
              ['leftHanded','Cần đi','Bên phải','Bên trái'],['shortStick','Hành trình','Ngắn','Chuẩn']] as const)
             .map(([key,title,on,off])=><Row key={key} title={title}>
-              <button aria-label={title} onClick={()=>change({[key]:!c[key]})}>{c[key]?on:off} ›</button></Row>)}
+              <button aria-label={title} aria-description={c[key]?on:off} onClick={()=>change({[key]:!c[key]})}>{c[key]?on:off} ›</button></Row>)}
           <div className="control-links">
             <button data-return="layout" onClick={layout}>Bố cục cảm ứng</button>
             <button data-return="keys" onClick={keys}><Picture name="controls"/>Đổi phím</button>
@@ -106,6 +107,8 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,l
           {s.legacy && <p>Đã giữ lựa chọn cũ cho toàn game. Để chỉ giảm rung, chọn Tắt ở trên và bật Giảm rung camera.</p>}
           {limited && <p role="status">Đang giảm theo {s.reduction === 'system' ? 'hệ điều hành' : 'cài đặt toàn cục'}.
             Cảnh thức giấc dùng hình tĩnh khi bật. Các lựa chọn riêng được giữ lại. Chọn Tắt để dùng từng lựa chọn.</p>}
+          <Toggle title="Rung thiết bị" value={s.haptics} change={()=>configure({haptics:!s.haptics})}
+            hint={limited?'Tạm ngưng khi giảm chuyển động toàn cục.':'Khi cá cắn, xới đất hoặc thu hoạch trên máy hỗ trợ. Tắt rung vẫn có tín hiệu trên màn hình.'}/>
           {([['cameraStill','Giảm rung camera','Giảm dao động khi đi, đáp đất và câu cá.'],
             ['wake','Hoạt cảnh thức giấc','Tắt để đứng cạnh giường ngay lần vào sau.'],
             ['nature','Hiệu ứng môi trường','Chuyển động của cây, mưa và mặt hồ.'],
@@ -155,7 +158,7 @@ export function TouchLayout({settings,configure,error,back}:Pick<Props,'settings
           </Row>
         </div>
       })}
-      <Row title="Cần đi"><button aria-label="Cần đi" onClick={()=>change({leftHanded:!c.leftHanded})}>
+      <Row title="Cần đi"><button aria-label="Cần đi" aria-description={c.leftHanded?'Bên phải':'Bên trái'} onClick={()=>change({leftHanded:!c.leftHanded})}>
         {c.leftHanded?'Bên phải':'Bên trái'} ›</button></Row>
       <button onClick={()=>change({layout:defaultLayout,leftHanded:false})}>Đặt lại bố cục</button>
     </section>

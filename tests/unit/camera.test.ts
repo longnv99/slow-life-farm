@@ -214,3 +214,16 @@ it('UI-02 preserves every group and legacy override independently of the system 
     }
   }
 })
+
+it('UI-05 keeps v1 device vibration independent of camera, audio and stale writes',()=>{
+  let raw=JSON.stringify({schemaVersion:1,revision:2,savedAt:1,data:{sensitivity:1}})
+  vi.stubGlobal('localStorage',{getItem:()=>raw,setItem:(_:string,v:string)=>{raw=v}})
+  expect(loadSettings().haptics).toBe(true)
+  expect(saveSettings(1,true,false,2,{haptics:false,cameraStill:true})).toBe(true)
+  expect(saveSettings(1,false,false,2,{haptics:true})).toBe(false)
+  expect(saveSettings(1,true,false,3,{cameraStill:false})).toBe(true)
+  expect(loadSettings()).toMatchObject({haptics:false,assist:true,cameraStill:false,audio:{muted:false}})
+  raw=raw.replace('"haptics":false','"haptics":1')
+  expect(loadSettings().available).toBe(false)
+  expect(saveSettings(1)).toBe(false)
+})

@@ -746,3 +746,29 @@ Theo yêu cầu của chủ dự án, [Self Review & Final Refinement](../AGENTS
 Tiếp tục 10.4 theo yêu cầu chủ dự án trên `dc05363`. [Số đo](evidence/10.4/cards/qa.md) xác nhận khoảng trống dọc cố định khiến nút Chạy lấn thẻ chăm sóc và nút Vuốt ve bị cắt. Ở màn ngang thấp, đặt thẻ sau khoảng dành cho cả hai cụm và trước tâm ngắm. Giữ vị trí nút khi thay mục tiêu, vùng bấm ≥44 CSS px, đường đa chạm và gameplay.
 
 **Development và Release Acceptance · PARTIAL.** [Ma trận D144](evidence/10.4/cards/matrix.md), [ảnh và sơ đồ](evidence/10.4/cards/review.html). Đối chứng máy thật và ba lỗi walk ở [11](../phases/11-qa.md#mobile104). Tách nguồn với D143. Dừng tại PR #29, không mở 10.5.
+
+<a id="d145"></a>
+
+### D145 · UI-05 và đối chiếu gate 10 · 26/12/2026
+
+**Development Acceptance** · Chủ dự án đã duyệt merge [PR #29](https://github.com/longnv99/slow-life-farm/pull/29) tại `29e6056`, cho phép phần độc lập của [10.5](../phases/10.5-accessibility.md) theo D85 dù UI-04 còn PARTIAL. Thay điểm dừng D143–144. Nhánh `phase/10.5-accessibility` từ main sạch, session `access105`. Xét [gate 10](../phases/10-ux.md) tích lũy từ `57d690f`, UI-00–05 và UI-01A, UX-01–03/06, SAVE-01–05. Kiểm U01–09, S01–10, H17, P13, C09–14, I01–14, phím lặp, focus khi đổi lớp, chữ lớn, âm/rung và giao dịch. Giữ Cozy Soft Glass, Mobile V3.3, Mouse Look, gameplay, economy và save. Dừng ở PR vào main, không merge, deploy hay mở 11.
+
+**Release Acceptance** · Giữ toàn bộ gate, ngưỡng và bằng chứng gốc. Chủ dự án giữ PB-02, P08, PA-01 FAIL và xác minh phần cứng còn thiếu ở 11. Không chuyển regression mới sang diện hoãn. Chưa duyệt Beta.
+
+**Kết quả kiểm** · [UI-05](evidence/10.5/README.md) và [gate 10](evidence/10.5/gate.md) vẫn PARTIAL ở cả hai cấp. Đã xử lý Esc lặp vượt lớp và mất focus ở lô vừa cất trong phạm vi giao. Đối chứng trên máy thật và playtest theo [danh mục giữ lại](../phases/11-qa.md#access105) khi có quyết định mới.
+
+<a id="d146"></a>
+
+### D146 · UI-05 · Final Hotfix trên PR #30 · 27/12/2026
+
+**Development Acceptance · PARTIAL.** Chủ dự án giao xử lý xung đột bàn phím của SaveAlert, rà dialog, kiểm Chromium Cloud và kiểm lại J03 trên chính [#30](https://github.com/longnv99/slow-life-farm/pull/30), từ `d94217e` trong `access105`. Giữ D85 và D145. Phím điều hướng thuộc về lớp đang mở. Giữ lối vào Túi chỉ đọc bằng phím chữ hoặc số đã gán. Chỉ commit và push trên nhánh hiện có. Chưa đủ điều kiện chuyển Ready for Review. Không tạo PR khác, merge, deploy hoặc bắt đầu 11.
+
+**Release Acceptance · PARTIAL.** [Bằng chứng](evidence/10.5/hotfix/README.md) và [147 ID](evidence/10.5/hotfix/matrix.md) giữ cả lần U03 hết thời gian. Chủ dự án giữ PB-02, P08, PA-01 FAIL và nghĩa vụ phần cứng ở [11](../phases/11-qa.md#access105). J03 tiếp tục theo dõi vì các mốc cũ không tách chờ click, ghi và vẽ. Giữ U03 FAIL tại PR #30, chưa duyệt hoãn. Không hạ ngưỡng, không đóng UI-05 hoặc gate 10.
+
+<a id="d147"></a>
+
+### D147 · UI-05 · Final QA trên PR #30 · 27/12/2026
+
+**Development Acceptance · PARTIAL.** Chủ dự án giao xử lý riêng timeout U03 U04 I01 S03 của D146 trên [#30](https://github.com/longnv99/slow-life-farm/pull/30), cùng nhánh và phiên `access105`. Cho phép chuyển Ready for Review khi đủ điều kiện. [Sáu ca độc lập](evidence/10.5/final/README.md) giữ WebGL2, sáu viewport, chữ 200%, phím, ảnh và ngưỡng. Cả sáu PASS. Hai ca UI-04 trượt trong lô đầu đã qua khi đối chứng, giữ theo dõi. Đủ để gửi review theo D85. Dừng tại PR, không merge, deploy hay mở 11.
+
+**Release Acceptance · PARTIAL.** [152 ID](evidence/10.5/final/matrix.md). Chủ dự án giữ PB-02, P08, PA-01 FAIL, J03 và phần cứng tại [11](../phases/11-qa.md#access105). Không hạ ngưỡng hoặc dùng kết quả Cloud để đóng UI-05, gate 10 hay các gate trước.

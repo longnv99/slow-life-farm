@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs'
 import { defaultControls } from '../../src/input/controls'
 import { yard } from '../../src/animals/config'
 import { storage } from '../../src/config'
-import { boot, hitButton, traceOpening, enterFarm, utilities, settingsGroup } from './support'
+import { waitForWorld, boot, hitButton, traceOpening, enterFarm, utilities, settingsGroup } from './support'
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
 import { openAtPorch, open, porch, controls, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
@@ -1220,6 +1220,245 @@ test.describe('UI-04 landscape cards', () => {
     await checkCard(page,info,'waiting','.line-hud[data-phase=Waiting]')
     await cancel.tap()
     await expect(page.locator('.line-hud')).toHaveAttribute('data-phase','Idle')
+    expect(errors).toEqual([])
+  })
+})
+
+test('UI-05 U06 U07 keyboard layers, remap, silent preferences and rollback', {tag:'@cloud'}, async ({page},info)=>{
+  await page.addInitScript(()=>Object.defineProperty(window,'AudioContext',{value:undefined}))
+  const errors=await boot(page,undefined,'V2',true)
+  const button=(name:string)=>page.getByRole('button',{name,exact:true})
+  const press=(key:string)=>page.keyboard.press(key)
+  await expect(button('Chơi mới')).toBeEnabled()
+  await press('Tab')
+  await press('Tab')
+  await expect(button('Cài đặt')).toBeFocused()
+  await press('Enter')
+  await expect(button('Quay lại')).toBeFocused()
+  await press('Shift+Tab')
+  await expect(button('Gợi ý dụng cụ')).toBeFocused()
+  await press('Tab')
+  await expect(button('Quay lại')).toBeFocused()
+  for(let i=0;i<4;i++) await press('Tab')
+  await expect(button('Điều khiển')).toBeFocused()
+  await press('Enter')
+  for(const name of ['Chạy','Tưới và thu']) {
+    await button(name).press('Space')
+    await expect(button(name)).toHaveAccessibleDescription('Bật/tắt')
+  }
+  await button('Đổi phím').press('Enter')
+  await press('Tab')
+  const first=button('Đổi phím Tiến')
+  await expect(first).toBeFocused()
+  await press('Enter')
+  await press('i')
+  await expect(page.getByRole('alert')).toContainText('I đã dùng cho Túi đồ')
+  await page.screenshot({path:info.outputPath('keys.png')})
+  await press('Escape')
+  await expect(first).toBeFocused()
+  await press('Space')
+  await press('ArrowUp')
+  await expect(first).toHaveAccessibleDescription('↑')
+  await press('Escape')
+  await expect(button('Đổi phím')).toBeFocused()
+  await button('Chung').press('Enter')
+  await button('Hỗ trợ câu').press('Space')
+  await page.locator('.settings-nav').getByRole('button',{name:'Âm thanh'}).press('Enter')
+  await expect(page.getByRole('status')).toContainText('Chưa phát được âm thanh')
+  await page.locator('.rocker').press('Space')
+  await expect(page.getByText(/Chưa phát được âm thanh/)).toHaveCount(0)
+  await button('Chuyển động').press('Enter')
+  await button('Rung thiết bị').press('Space')
+  await button('Giảm rung camera').press('Space')
+  await page.getByLabel('Giảm chuyển động toàn cục').selectOption('on')
+  await expect(button('Giảm rung camera')).toHaveCSS('transition-duration','0s')
+  await page.screenshot({path:info.outputPath('motion.png')})
+  await press('Escape')
+  await expect(button('Cài đặt')).toBeFocused()
+  await page.reload()
+  await settingsGroup(page,'Điều khiển')
+  await button('Đổi phím').click()
+  await expect(first).toContainText('↑')
+  const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)!),storage.settings)
+  const before=await saved()
+  expect(before.data).toMatchObject({assist:true,haptics:false,audio:{muted:true},cameraStill:true,reduction:'on',
+    controls:{toggleRun:true,toggleUse:true}})
+  await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw Error('quota')}})
+  await first.click()
+  await press('z')
+  await expect(page.getByRole('alert')).toContainText('Không lưu được')
+  await expect(first).toContainText('↑')
+  expect(await saved()).toEqual(before)
+  expect(await snapshot(page)).toBeUndefined()
+  expect(errors).toEqual([])
+})
+
+// Every case starts its own game and goes through the real WebGL2 handoff.
+// Keep the same bindings even in the layout cases so the labels match.
+async function startRemappedFarm(page: Page) {
+  const bindings = {...defaultControls.bindings, inventory:'Tab', journal:'KeyI'}
+  await page.addInitScript(({key, controls}) => localStorage.setItem(key, JSON.stringify({
+    schemaVersion:1, revision:1, savedAt:1, data:{sensitivity:1, controls, wake:false},
+  })), {key:storage.settings, controls:{...defaultControls, bindings}})
+  const errors = await boot(page, undefined, 'V2', true)
+  await enterFarm(page)
+  await waitForWorld(page, true)
+  return errors
+}
+
+test('UI-05 U03 U04 wide HUD and portrait handoff', {tag:'@cloud'}, async ({page}) => {
+  const errors = await startRemappedFarm(page)
+  await expect(page.locator('.bag-count')).toBeVisible()
+  await expect(page.locator('.bag-count')).toContainText('Túi 4/24 ô')
+  await page.keyboard.press('Escape')
+  const resume = page.getByRole('button',{name:'Tiếp tục',exact:true})
+  await expect(resume).toBeFocused()
+  await page.setViewportSize({width:390,height:844})
+  await page.evaluate(() => document.fonts.ready)
+  await expect(resume).toBeFocused()
+  expect(errors).toEqual([])
+})
+
+const pauseViewports = {
+  desktop: [[1920,1080], [1366,768], [1024,768]],
+  compact: [[844,390], [667,375], [390,844]],
+} as const
+
+for (const [group, sizes] of Object.entries(pauseViewports)) {
+  for (const mode of ['responsive', 'zoom 200%'] as const) {
+    test('UI-05 U03 U04 '+mode+' '+group, {tag:'@cloud'}, async ({page}, info) => {
+      const started = Date.now()
+      await page.setViewportSize({width:667,height:375})
+      const errors = await startRemappedFarm(page)
+      await page.keyboard.press('Escape')
+      const pause = page.locator('dialog.pause[open]')
+      await expect(pause).toBeVisible()
+      const opened = Date.now()
+      const zoom = mode === 'zoom 200%'
+      const samples = []
+      for (const [width,height] of sizes) {
+        const before = Date.now()
+        await page.setViewportSize({width,height})
+        await page.evaluate(() => document.fonts.ready)
+        const sample = await pause.evaluate((panel, zoom) => {
+          const all = Array.from(panel.querySelectorAll<HTMLElement>('*'))
+          if (zoom) {
+            // Read all computed sizes first to avoid multiplying inherited sizes twice.
+            const fonts = all.map(e => parseFloat(getComputedStyle(e).fontSize))
+            all.forEach((e,i) => e.style.fontSize = 2 * fonts[i]! + 'px')
+          }
+          const visible = all.filter(e => e.matches('button,h2') && e.checkVisibility())
+          const issues = visible.flatMap(e => {
+            const r = e.getBoundingClientRect()
+            const tooSmall = (zoom || e.matches('button')) && (r.height < 44 || r.width < 44)
+            return e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 || tooSmall ? [e.innerText] : []
+          })
+          const bounds = panel.getBoundingClientRect()
+          return {
+            viewport: [innerWidth,innerHeight], issues,
+            buttons: visible.filter(e => e.matches('button')).length,
+            heading: visible.find(e => e.matches('h2'))?.textContent,
+            fits: bounds.top >= 0 && bounds.left >= 0 && bounds.bottom <= innerHeight && bounds.right <= innerWidth,
+          }
+        }, zoom)
+        expect(sample.viewport).toEqual([width,height])
+        expect(sample.buttons).toBeGreaterThan(0)
+        expect(sample.heading).toBe('Tạm dừng')
+        expect.soft(sample.fits, String(width)).toBe(true)
+        expect.soft(sample.issues, String(width)).toEqual([])
+        if (!zoom && width === 667) await page.screenshot({path:info.outputPath('compact.png')})
+        if (zoom && (width === 390 || width === 667))
+          await page.screenshot({path:info.outputPath('pause-'+width+'.png')})
+        if (zoom) await pause.locator('*').evaluateAll(all => all.forEach(e => (e as HTMLElement).style.removeProperty('font-size')))
+        samples.push({...sample, elapsedMs:Date.now() - before})
+      }
+      writeFileSync(info.outputPath('layout.json'), JSON.stringify({mode, group, openMs:opened-started, samples}))
+      expect(errors).toEqual([])
+    })
+  }
+}
+
+test('UI-05 U03 U04 I01 S03 remapped Tab, inner back and repeated keys', {tag:'@cloud'}, async ({page}, info) => {
+  const started = Date.now()
+  // Run the original sequence at its final portrait size independently of layout checks.
+  await page.setViewportSize({width:390,height:844})
+  const errors = await startRemappedFarm(page)
+  const press=(key:string)=>page.keyboard.press(key)
+  const button=(name:string)=>page.getByRole('button',{name,exact:true})
+  await press('Escape')
+  await page.evaluate(() => document.fonts.ready)
+  await expect(button('Tiếp tục')).toBeFocused()
+  const opened = Date.now()
+  await button('Túi đồ').click()
+  await press('Tab')
+  await expect(page.locator('.inventory')).toBeVisible()
+  await button('Tổng hợp túi và đàn vật nuôi').press('Enter')
+  await expect(button('Quay lại')).toBeFocused()
+  await page.keyboard.down('Escape')
+  await page.keyboard.down('Escape')
+  await page.keyboard.up('Escape')
+  await expect(button('Tổng hợp túi và đàn vật nuôi')).toBeFocused()
+  await press('Escape')
+  await expect(button('Túi đồ')).toBeFocused()
+  await button('Lưu & khôi phục').press('Enter')
+  await button('Tạo nông trại mới').press('Enter')
+  await expect(button('Hủy')).toBeFocused()
+  await page.locator('dialog[open]').evaluate(d=>d.dispatchEvent(new Event('cancel',{cancelable:true})))
+  await expect(button('Tạo nông trại mới')).toBeFocused()
+  // Even with no focused control, a held Esc must not trigger native dialog cancel.
+  const reset=button('Tạo nông trại mới')
+  await reset.press('Enter')
+  await expect(button('Hủy')).toBeFocused()
+  await page.keyboard.down('Escape')
+  await expect(reset).toBeFocused()
+  await reset.blur()
+  await page.keyboard.down('Escape')
+  await page.keyboard.up('Escape')
+  await expect(reset).toBeVisible()
+  await press('Escape')
+  await expect(button('Lưu & khôi phục')).toBeFocused()
+  await press('Escape')
+  await press('Tab')
+  await expect(page.locator('.inventory')).toBeVisible()
+  await press('Escape')
+  await expect(button('Mở túi đồ')).toBeFocused()
+  await press('i')
+  await expect(page.locator('.journal-open')).toBeVisible()
+  await press('Escape')
+  await expect(button('Nhật ký ven hồ')).toBeFocused()
+  writeFileSync(info.outputPath('keyboard.json'), JSON.stringify({openMs:opened-started, navigationMs:Date.now()-opened}))
+  expect(errors).toEqual([])
+})
+
+test.describe('UI-05 touch zoom',()=>{
+  test.use({viewport:{width:683,height:384},deviceScaleFactor:2,hasTouch:true,isMobile:true})
+  test('U06 U07 switch motion, zoom, rotate and cancel', {tag:'@cloud'},async({page},info)=>{
+    const errors=await boot(page,undefined,'V2',true)
+    const button=(name:string)=>page.getByRole('button',{name,exact:true})
+    await button('Cài đặt').tap()
+    await settingsGroup(page,'Chuyển động')
+    const vibration=button('Rung thiết bị')
+    await vibration.tap()
+    await expect(vibration).toHaveAttribute('aria-pressed','false')
+    const client=await page.context().newCDPSession(page)
+    await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:2})
+    await expect.poll(()=>page.evaluate(()=>visualViewport?.scale)).toBe(2)
+    await expect(button('Quay lại')).toBeInViewport()
+    await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:1})
+    await page.setViewportSize({width:390,height:844})
+    await expect(vibration).toHaveAttribute('aria-pressed','false')
+    await button('Giảm rung camera').tap()
+    await expect(button('Giảm rung camera')).toHaveAttribute('aria-pressed','true')
+    const mode=page.getByLabel('Giảm chuyển động toàn cục')
+    const fits=await mode.evaluate(select=>{
+      const context=document.createElement('canvas').getContext('2d')!
+      context.font=getComputedStyle(select).font
+      return select.clientWidth >= context.measureText('Theo hệ điều hành').width + 30
+    })
+    expect(fits).toBe(true)
+    await page.screenshot({path:info.outputPath('portrait.png')})
+    await button('Quay lại').tap()
+    await expect(button('Cài đặt')).toBeFocused()
     expect(errors).toEqual([])
   })
 })

@@ -7,7 +7,7 @@
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
   --hit:44px; --title:clamp(18px,2.4vw,21px); --body:13px; --icon:20px;
   --head:46px; --foot:48px; --pad:clamp(9px,1.8vw,17px); --space:9px;
-  --radius:20px; --face:32px; --green:linear-gradient(#78894d,#485f35 55%,#263f25);
+  --radius:20px; --face:32px; --green:linear-gradient(#586c38,#485f35 55%,#263f25);
   --milk:linear-gradient(#fff8e7,#e9d9bc);
   --edge-light:1px solid #ffeac2b5;
   --shine:inset 0 1px 3px #fff9de66,0 2px 4px #44240930;

@@ -8,11 +8,12 @@ import { WeatherService } from '../core/weather'
 import { WeatherHud, WeatherPanel } from './Weather'
 import type { PlayRequest } from './play'
 import { cycle, pending, slow } from '../animals/herd'
+import { balance, crops } from '../farm/config'
+import { slots } from '../inventory/items'
 import { care, species } from '../animals/config'
-import { crops } from '../farm/config'
 import { Inventory } from './Inventory'
 import { Kitchen, MealHud } from './Kitchen'
-import { ActionButton, PauseTitle, Picture, SaveAlert, Warning } from './cozy/Cozy'
+import { menuKeys, dismissLayer, ActionButton, PauseTitle, Picture, SaveAlert, Warning } from './cozy/Cozy'
 import { Gathering, ProgressValue } from './Progress'
 import { saveFailure, Saves } from './Saves'
 import type { Interaction } from '../world/interaction'
@@ -116,7 +117,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const parents = useRef<(Panel | null)[]>([])
   const focus = useRef<string>('')
   const pauseButton = useRef<HTMLButtonElement>(null)
-  const returnToPauseButton = useRef(false)
+  const returnToMenu = useRef('')
+  const returnToHud = useRef<'storage'|'journal'|'pause' | null>(null)
   function visit(next: Panel) {
     parents.current.push(panel)
     setPanel(next)
@@ -168,11 +170,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   function resume() {
     // Escape opens Pause without a focused launcher. The native dialog would
     // otherwise restore focus to body and the next Enter would be lost.
-    returnToPauseButton.current = paused && !home && wake.done && !panel && !remove
+    if (paused && !home && wake.done && !remove) {
+      returnToHud.current = panel === 'storage' || panel === 'journal' ? panel : !panel ? 'pause' : null
+    }
     if (home && panel) {
-      const origin = panel
-      requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(
-        origin === 'new' ? '.landing button:nth-child(2)' : '.landing [data-return="' + origin + '"]')?.focus())
+      returnToMenu.current = panel === 'new' ? '.landing button:nth-child(2)' : '.landing [data-return="' + panel + '"]'
     }
     if (!home) sound.unlock()
     if (journal) session.newEntry = false
@@ -186,6 +188,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   useLayoutEffect(() => sound.configure(settings.audio), [sound, settings.audio])
   const [remove, setRemove] = useState('')
   const farm = session.farm
+  const stock = session.journalFarm.inventory
+  const used = useMemo(() => slots(stock), [stock])
   const line = hud.fishing
   const [ready, setReady] = useState(false)
   const [lost, setLost] = useState(false)
@@ -212,13 +216,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     weather.setActive(supported && !lost && !stopped)
   }, [weather, supported, lost, stopped])
   function configure(change: Partial<typeof settings>) {
-    if (session.status !== 'ready' && !change.audio) return
+    if (session.status !== 'ready' && !change.audio && change.haptics === undefined) return
     const next = { ...settings, ...change }
     next.available = session.status === 'ready' && saveSettings(next.sensitivity, next.assist, appliedMotion(next,system).global, settings.revision, next)
     setSaveFailed(!next.available)
     if (!next.available) {
       // Silence must remain available even when local storage is blocked.
-      if (change.audio) setSettings({ ...settings, audio: change.audio })
+      if (change.audio || change.haptics !== undefined) setSettings({ ...settings, audio: next.audio, haptics: next.haptics })
       return
     }
     next.revision++
@@ -336,7 +340,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       wake.spaceHeld = false
       session.fishing.interrupt()
       input.clear()
-      if (!session.farm.pendingCatch) setPaused(true)
+      if (session.status === 'ready' && !session.farm.pendingCatch) setPaused(true)
       sound.pause()
     }
     // Capture precedes bindInput, even across the HUD commit. A release
@@ -348,37 +352,47 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       event.stopImmediatePropagation()
     }
     const toggle = (event: KeyboardEvent) => {
-      if ((!home && !ready) || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
+      // Focus can temporarily fall on body as controls are removed or disabled.
+      // A repeat still has a native cancel action even outside the React tree.
+      if (event.repeat && event.key === 'Escape' && document.querySelector('dialog[open]')) {
+        event.preventDefault()
+        return
+      }
+      if (event.defaultPrevented || event.isComposing || (!home && !ready) || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
+      // Tab, Shift, arrows and Space belong to the dialog even when remapped.
+      // Native Tab between two buttons has not been defaultPrevented by menuKeys.
+      const inventoryKey = !event.shiftKey && /^(Key[A-Z]|Digit\d)$/.test(event.code) &&
+        input.action(event.code) === 'inventory'
       if (dialog.current?.open) {
         if (dialog.current.querySelector('[aria-busy=true]') || session.exchanging) return
         if ((event.code === 'Escape' && !document.fullscreenElement) ||
-          (panel === 'storage' && input.action(event.code) === 'inventory' && !(event.target instanceof HTMLInputElement))) {
+          (panel === 'storage' && inventoryKey &&
+            !(event.target instanceof HTMLInputElement) && !dialog.current.querySelector('[data-dismiss]'))) {
           event.preventDefault()
-          navigateBack()
+          if (!dismissLayer(dialog.current)) navigateBack()
         }
         return
       }
-      if (home) {
-        if ((session.status === 'locked' || (session.status==='error' && !session.farm.pendingCatch)) && input.action(event.code)==='inventory') {
+      if (stopped) {
+        // The read-only bag is the only shortcut available from SaveAlert.
+        if (inventoryKey && event.target instanceof Element && event.target.closest('dialog.save-error[open]')) {
           event.preventDefault()
           setPanel('storage')
           setPaused(true)
         }
         return
       }
-      if (!playing && session.status !== 'locked' && session.status !== 'error') {
-        if (opening && !stopped && event.code === 'Space') {
+      if (session.status !== 'ready' || session.farm.pendingCatch || session.exchanging) return
+      if (opening) {
+        if (event.code === 'Space') {
           event.preventDefault()
           wake.skip = true
           wake.spaceHeld = true
           sound.stopBlanket()
-        } else if (opening && !stopped && event.code === 'Escape') { event.preventDefault(); pause() }
+        } else if (event.code === 'Escape') { event.preventDefault(); pause() }
         return
       }
-      if (dialog.current?.querySelector('[aria-busy=true]') || (event.code === 'Escape' && !paused &&
-        (session.status === 'locked' || session.status === 'error'))) return
-      if ((session.status !== 'locked' && session.farm.pendingCatch) || session.exchanging) return
-      if (event.code === 'F1' && playing && !stopped) {
+      if (event.code === 'F1') {
         event.preventDefault()
         setHidden(false)
         setTour(step => step >= 0 ? -1 : 0)
@@ -399,12 +413,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         action === 'inventory' || (event.code === 'Escape' && !document.fullscreenElement)
       ) {
         event.preventDefault()
-        setPanel(action === 'inventory' && !dialog.current?.open ? 'storage' : null)
+        setPanel(action === 'inventory' ? 'storage' : null)
         setRemove('')
-        if (dialog.current?.classList.contains('journal-open')) session.newEntry = false
         parents.current = []
-        if (dialog.current?.open) sound.unlock()
-        setPaused((value) => !value)
+        setPaused(true)
       }
     }
     const updateScreen = () => setFullscreen(!!document.fullscreenElement)
@@ -428,16 +440,23 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound, ready, playing, opening, stopped, wake, paused, panel, home])
+  }, [supported, lost, session, input, sound, ready, opening, stopped, wake, panel, home])
 
   useLayoutEffect(() => {
     if ((!home && (!ready || !area.current)) || lost) return
     if (paused && (!farm.pendingCatch || session.status === 'locked')) dialog.current?.showModal()
     else {
       dialog.current?.close()
-      if (returnToPauseButton.current) {
-        returnToPauseButton.current = false
-        pauseButton.current?.focus({ preventScroll: true })
+      if (returnToMenu.current) {
+        document.querySelector<HTMLButtonElement>(returnToMenu.current)?.focus()
+        returnToMenu.current = ''
+      }
+      if (returnToHud.current) {
+        const menu = pauseButton.current?.parentElement
+        const launcher = menu?.querySelector<HTMLButtonElement>('[data-return="' + returnToHud.current + '"]')
+        returnToHud.current = null
+        const target = launcher?.getClientRects().length ? launcher : pauseButton.current
+        target?.focus({ preventScroll: true })
       }
       if (playing && !stopped && knob.current && area.current && pointer.current)
         return bindInput(area.current, knob.current, input, pointer.current)
@@ -472,11 +491,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               ? 'Cảnh 3D đã dừng. Nếu kết nối không tự phục hồi, hãy tải lại.'
               : 'Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt hỗ trợ WebGL 2.'}
           </p>
-          <button onClick={() => location.reload()}>Tải lại</button>
+          <button autoFocus onClick={() => location.reload()}>Tải lại</button>
         </section></dialog>
       </div>
     )
-  if (!supported) return <main>{fallback}</main>
+  if (!supported) return <main onKeyDown={menuKeys}>{fallback}</main>
 
   const scene = home ? null : (
     <div className="scene" ref={area}>
@@ -520,6 +539,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             )
           }}
           paused={stopped}
+          haptics={settings.haptics && !reduce.global}
           steady={reduce.global}
           reductions={reduce}
           onQuality={setQuality}
@@ -549,10 +569,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {(opening || !ready) && session.status === 'ready' && !farm.pendingCatch && <div ref={veil} className="wake-veil" />}
     </div>
   )
-  if (!ready && !home) return <main>{scene}{lost && fallback}</main>
+  if (!ready && !home) return <main onKeyDown={menuKeys}>{scene}{lost && fallback}</main>
 
   return (
-    <main data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
+    <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
       data-stick-position={controls.layout.stickPosition} data-action-position={controls.layout.actionPosition}
       data-reduced={reduce.global} data-modal={paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
@@ -566,7 +586,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           sound.stopBlanket()
         }}>Bỏ qua <kbd className="keyboard">Space</kbd></button>
       )}
-      {inspecting && <header><WeatherHud service={weather}/><b><Picture name="coin"/>{session.journalFarm.money}<span>xu</span></b></header>}
+      {inspecting && <header><WeatherHud service={weather}/><b><Picture name="coin"/>{session.journalFarm.money}<span>xu</span>
+        <span className="bag-count">Túi {used}/{balance.slots} ô</span></b></header>}
       {inspecting && (animal ? (
         <aside className="inspector card animal-info">
           <Picture name={animal.species === 'chicken' ? 'hen' : 'basket'}/>
@@ -614,7 +635,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <SaveAlert locked>
           <p>Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại.</p>
           <div className="pair">
-            <button onClick={()=>{setPanel('storage');setPaused(true)}}>Xem túi đồ</button>
+            <button data-recovery onClick={()=>{setPanel('storage');setPaused(true)}}>Xem túi đồ</button>
             <button className="primary" onClick={() => location.reload()}>Tải lại</button>
           </div>
         </SaveAlert>
@@ -624,7 +645,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <p>{saveFailure(session)}</p>
           <div className="pair">
             <button onClick={() => location.reload()}>Tải lại</button>
-            <button className="primary" onClick={() => {setPanel('save');setPaused(true)}}>Lưu & khôi phục</button>
+            <button data-recovery className="primary" onClick={() => {setPanel('save');setPaused(true)}}>Lưu & khôi phục</button>
           </div>
         </SaveAlert>
       )}
@@ -677,7 +698,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         </button>
         <button
           disabled={session.creative}
-          aria-label="Mở túi đồ"
+          data-return="storage" aria-label="Mở túi đồ"
           title={'Túi & kho nhà (' + keyName(keys.inventory) + ')'}
           onClick={() => {
             setPanel('storage')
@@ -687,7 +708,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <Picture name="bag"/>
         </button>
         <button
-          aria-label="Sổ câu cá"
+          data-return="journal" aria-label="Nhật ký ven hồ"
           aria-description={session.newEntry ? 'Nhật ký nông trại có trang mới' : 'Nhật ký vườn, đàn, cá và bếp'}
           className={session.newEntry ? 'new-entry' : ''}
           title={'Nhật ký ven hồ (' + keyName(keys.journal) + ')'}
@@ -700,7 +721,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         </button>
         <button
           title="Về hiên nhà"
-          aria-label="Đặt lại góc nhìn"
+          aria-label="Đặt lại góc nhìn" aria-description="Đưa nhân vật về hiên nhà"
           disabled={line?.locked}
           onClick={() => setReset((n) => n + 1)}
         >
@@ -836,7 +857,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         aria-labelledby="pause-heading"
         onCancel={event => {
           event.preventDefault()
-          if (!play.starting && !session.exchanging && !dialog.current?.querySelector('[aria-busy=true]')) back()
+          if (!play.starting && !session.exchanging && !event.currentTarget.querySelector('[aria-busy=true]') &&
+            !dismissLayer(event.currentTarget)) back()
         }}
       >
         {!paused ? null : opening && session.status === 'ready' ? <>
@@ -876,11 +898,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <Settings session={session} configure={configure} settings={settings} group={group} select={setGroup}
             layout={()=>visit('layout')} keys={()=>visit('keys')} back={back} weather={()=>visit('weather')} limited={reduce.global}
             source={weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'}
-            error={saveFailed} screenError={screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality || 'Khi vào game'} inMenu={home}/>
+            audioBlocked={sound.blocked} error={saveFailed} screenError={screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality || 'Khi vào game'} inMenu={home}/>
         ) : panel === 'layout' ? (
           <TouchLayout settings={settings} configure={configure} error={saveFailed} back={back}/>
         ) : panel === 'keys' ? (
-          <ControlSettings controls={controls} back={back} change={(controls, sensitivity = settings.sensitivity) =>
+          <ControlSettings controls={controls} error={saveFailed} back={back} change={(controls, sensitivity = settings.sensitivity) =>
             configure({ controls, sensitivity })}/>
         ) : panel === 'return' ? (
           <ReturnHome session={session} back={back} />

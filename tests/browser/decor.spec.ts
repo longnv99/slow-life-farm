@@ -81,7 +81,7 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     const saved=[...f.homestead.decorations,{id:'vase',slot:'snap-03',rotation:90}]
     await expect.poll(async()=>(await snapshot(page))!.data.homestead.decorations).toEqual(saved)
     await shot('placed')
-    if(touch) await choose('Sổ câu cá')
+    if(touch) await choose('Nhật ký ven hồ')
     else await page.keyboard.press('Tab')
     const notes=page.locator('.journal')
     await expect(notes).toContainText('Bắt 1 · Giữ 0 · Thả 1')

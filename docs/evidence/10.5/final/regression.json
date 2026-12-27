@@ -1,0 +1,154 @@
+{
+  "00xjnR": {
+    "counts": {
+      "PASS": 56,
+      "FAIL": 5,
+      "BLOCKED_ENVIRONMENT": 0,
+      "DEFERRED_HARDWARE": 91,
+      "UNVERIFIED": 0,
+      "CACHED_PASS": 0
+    },
+    "observations": [
+      {
+        "test": "PA-01 stop, jump at dock, reset and interrupt movement",
+        "result": "FAIL",
+        "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+        "status": "failed",
+        "duration": 98336,
+        "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/movement.spec.ts:31:7"
+      },
+      {
+        "test": "UI-04 fixed HUD, nine stable supply targets, pause, bag and journal",
+        "result": "FAIL",
+        "id": "491382254a121adeeb47-1149015562d22649dba4",
+        "status": "failed",
+        "duration": 245278,
+        "error": "Error: Timeout 10000ms exceeded while waiting on the predicate\n    at tests/browser/inventory.spec.ts:876:15"
+      },
+      {
+        "test": "U03 U04 stable thumb lanes, safe areas, scroll and numeric keyboard",
+        "result": "FAIL",
+        "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+        "status": "failed",
+        "duration": 176229,
+        "error": "Error: Timeout 10000ms exceeded while waiting on the predicate\n    at tests/browser/controls.spec.ts:1012:60"
+      },
+      {
+        "test": "PB-02 harvest without audio or vibration, transaction outcome and reload",
+        "result": "FAIL",
+        "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+        "status": "failed",
+        "duration": 90290,
+        "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/contact.spec.ts:32:5"
+      },
+      {
+        "test": "P08 C01–03 mouse hold immediately after choosing the rod between frames",
+        "result": "FAIL",
+        "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+        "status": "failed",
+        "duration": 84297,
+        "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/fishing.spec.ts:292:3"
+      }
+    ],
+    "control": {
+      "diagnostic": true,
+      "events": [],
+      "errors": [],
+      "outcome": "page.waitForFunction: Timeout 15000ms exceeded."
+    }
+  },
+  "gs7EES": {
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENVIRONMENT": 0,
+      "DEFERRED_HARDWARE": 0,
+      "UNVERIFIED": 1,
+      "CACHED_PASS": 0
+    },
+    "observations": [
+      {
+        "test": "UI-04 fixed HUD, nine stable supply targets, pause, bag and journal",
+        "result": "UNVERIFIED",
+        "id": "491382254a121adeeb47-1149015562d22649dba4",
+        "status": "passed",
+        "duration": 344591
+      }
+    ]
+  },
+  "CjkjP9": {
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENVIRONMENT": 0,
+      "DEFERRED_HARDWARE": 0,
+      "UNVERIFIED": 1,
+      "CACHED_PASS": 0
+    },
+    "observations": [
+      {
+        "test": "U03 U04 stable thumb lanes, safe areas, scroll and numeric keyboard",
+        "result": "UNVERIFIED",
+        "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+        "status": "passed",
+        "duration": 160375
+      }
+    ]
+  },
+  "oLnj3A": {
+    "counts": {
+      "PASS": 2,
+      "FAIL": 3,
+      "BLOCKED_ENVIRONMENT": 0,
+      "DEFERRED_HARDWARE": 91,
+      "UNVERIFIED": 0,
+      "CACHED_PASS": 56
+    },
+    "observations": [
+      {
+        "test": "PA-01 stop, jump at dock, reset and interrupt movement",
+        "result": "FAIL",
+        "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+        "status": "failed",
+        "duration": 96418,
+        "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/movement.spec.ts:31:7"
+      },
+      {
+        "test": "U03 U04 stable thumb lanes, safe areas, scroll and numeric keyboard",
+        "result": "PASS",
+        "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+        "status": "passed",
+        "duration": 144721
+      },
+      {
+        "test": "UI-04 fixed HUD, nine stable supply targets, pause, bag and journal",
+        "result": "PASS",
+        "id": "491382254a121adeeb47-1149015562d22649dba4",
+        "status": "passed",
+        "duration": 282742
+      },
+      {
+        "test": "PB-02 harvest without audio or vibration, transaction outcome and reload",
+        "result": "FAIL",
+        "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+        "status": "failed",
+        "duration": 87401,
+        "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/contact.spec.ts:32:5"
+      },
+      {
+        "test": "P08 C01–03 mouse hold immediately after choosing the rod between frames",
+        "result": "FAIL",
+        "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+        "status": "failed",
+        "duration": 85498,
+        "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/fishing.spec.ts:292:3"
+      }
+    ],
+    "control": {
+      "diagnostic": true,
+      "events": [],
+      "errors": [],
+      "outcome": "page.waitForFunction: Timeout 15000ms exceeded."
+    }
+  }
+}

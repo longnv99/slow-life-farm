@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI-05 · Từ bàn phím đến màn hình nhỏ</title>
+<style>
+body{margin:0 auto;padding:clamp(16px,4vw,60px);max-width:1160px;background:#faf5e9;color:#19351f;font:17px/1.55 system-ui}
+header{max-width:740px}h1{font: bold clamp(32px,5vw,56px)/1.08 Georgia,serif;margin:.35em 0}h2{margin:1.6em 0 .4em}
+a{color:#25563b;text-underline-offset:4px}a:focus-visible{outline:3px solid #19351f;outline-offset:4px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0;min-width:0}figcaption{margin:.6em 0}
+img,video{display:block;border-radius:12px;width:100%;max-width:100%}.portrait img{max-width:390px;margin:auto}
+b{color:#74421e}nav{display:flex;flex-wrap:wrap;gap:20px} @media(max-width:700px){section{grid-template-columns:1fr}}
+</style>
+<header><nav><a href="../10.0/review.html">Audit 10.0</a><a href="../10.1/mobile-v33/review.html">Mobile V3.3</a><a href="README.md">QA và gate 10</a></nav>
+<p><b>Slow Life · Phase 10.5 · UI-05</b></p><h1>Từ bàn phím đến màn hình nhỏ</h1>
+<p>Ảnh production Chromium. Mở ảnh để xem ở kích thước gốc. Hai cặp dưới dùng cùng phép nhân đôi cỡ chữ của Tạm dừng trong <a href="../10.0/screenshots/text2x.webp">10.0</a>. Cảnh nền thay đổi theo khung hình.</p></header>
+<h2>01 · Chữ 200% khi cầm ngang</h2>
+<section><figure><a href="before-667.webp"><img src="before-667.webp" alt="Chữ Lưu và Về menu chính tràn hàng, Hướng dẫn đè tiêu đề"></a><figcaption><b>10.4 · 667 × 375</b> · Ba nhãn dài vượt khỏi nút.</figcaption></figure>
+<figure><a href="after-667.webp"><img src="after-667.webp" alt="Các lựa chọn cuộn dưới tiêu đề, Tiếp tục giữ ở đáy"></a><figcaption><b>10.5</b> · Cuộn danh sách hoặc dùng Tab. Tiếp tục vẫn thấy ở đáy.</figcaption></figure></section>
+<h2>02 · Chữ 200% khi cầm dọc</h2><section class="portrait">
+<figure><a href="before-390.webp"><img src="before-390.webp" alt="Các nhãn trong hai cột chồng nhau"></a><figcaption><b>10.4 · 390 × 844</b></figcaption></figure>
+<figure><a href="after-390.webp"><img src="after-390.webp" alt="Một cột với sáu nhãn đầy đủ, tiêu đề xuống dòng"></a><figcaption><b>10.5</b> · Một cột khi chữ lớn.</figcaption></figure></section>
+<h2>03 · Đổi phím và giới hạn chuyển động</h2>
+<section><figure><a href="keys.webp"><img src="keys.webp" alt="Focus ở Tiến, báo I đã dùng cho Túi đồ"></a><figcaption>I đang dùng cho Túi. Esc hủy gán trước khi rời bảng.</figcaption></figure>
+<figure><a href="motion.webp"><img src="motion.webp" alt="Rung thiết bị tắt, giảm rung camera bật"></a><figcaption>Giảm toàn cục tạm ngưng rung và giữ các lựa chọn riêng.</figcaption></figure></section>
+<section><figure><video controls muted preload="metadata" src="keys.mp4"></video><figcaption>Thao tác tự động ở tốc độ gốc, không âm. Cuối clip thử lỗi ghi sau khi tải lại.</figcaption></figure>
+<figure class="portrait"><a href="portrait.webp"><img src="portrait.webp" alt="Tùy chọn Theo hệ điều hành khi xoay dọc"></a><figcaption>390 × 844 · DPR 2, cảm ứng giả lập.</figcaption></figure></section>
+<h2>04 · Số ô túi sau khi ghi</h2><figure><a href="hud.webp"><img src="hud.webp" alt="Đồng hồ, nguồn thời tiết, số xu và ô túi tách khỏi nhãn Hiên nhà"></a><figcaption>1366 × 768 · Về hiên, giả lập không lấy được thời tiết. Đọc số ô mà không phải mở Túi. Xem <a href="access105.json">số đo</a>.</figcaption></figure>
+</html>
