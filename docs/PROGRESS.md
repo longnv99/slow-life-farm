@@ -56,6 +56,10 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) sau 8c113eb. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
 
+### D148 · 27/12/2026 · 11 + 12A · PR #31
+
+Bảy checkpoint 11.0A–11.5, 12A b39f0dc. [Báo cáo và lệnh](evidence/11/README.md) từ 688d6c3. Development/Release PARTIAL. test:changed veDSuB T3/P3 exit 1. Static, 92 strategy, 678 unit, typecheck, lint, build và 61 Chromium qua. PB-02, P08 và PA-01 FAIL tại walk, 91 hoãn phần cứng, 32 UNVERIFIED. [Mẫu tách khởi động](evidence/11/walk.json) có slowTicks, giữ FAIL. Chưa nghiệm thu P3. [Hồ sơ cá nhân](evidence/12A/README.md) đủ thử riêng có backup. Dừng trước Ready, merge, deploy và 12B.
+
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
 <a id="d147"></a>

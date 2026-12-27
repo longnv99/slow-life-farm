@@ -5,6 +5,8 @@
 
 ## 11 · D148 · PARTIAL
 
+**PF-05 · OPEN** · [Ba FAIL gốc trên ứng viên](evidence/11/failures.json) và [đối chứng riêng](evidence/11/walk.json). Chậm tick dưới SwiftShader, vẫn cần kiểm hành trình đầy đủ trên GPU thật. Giữ J03 lần đầu và trần preset mở. Mốc xét lại trước nghiệm thu phần cứng hoặc phát hành. Không đổi D147.
+
 [Cloud11](evidence/11/README.md) giữ toàn bộ lịch sử bên dưới. Low mở đầu từng vượt 122/120 draw, sau gộp 116 ở mẫu đối chứng. Còn chi phí đổi mức, upload, GC, Vite cảnh báo chunk, J03, PA02-01 và FAIL tại walk. Cần đối chứng trên máy thật theo [gate 11](../phases/11-qa.md).
 
 

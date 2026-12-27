@@ -1,5 +1,13 @@
 # SLOW LIFE – Lakeside Farm Retreat
-**Hiện hành · [D148](docs/DECISIONS.md#d148)** · [Checkpoint Phase 11 và 12A](docs/evidence/11/README.md), base 688d6c3. [Gói cá nhân](docs/evidence/12A/README.md) đã qua đối chiếu 65 tệp HTTP và khôi phục giữa hai hồ sơ ở C. D tích lũy dùng cloud11, workers 1, base 688d6c3, PR #31. Giữ 12B và release đóng.
+
+## D148 · PR #31 · 27/12/2026
+
+[Báo cáo tổng hợp](docs/evidence/11/README.md) · [187 ID](docs/evidence/11/matrix.md) · [12A và backup](docs/evidence/12A/README.md)
+
+- **Development Acceptance PARTIAL** · Một lượt D veDSuB, T3/P3 từ 688d6c3 đến b39f0dc. 92 strategy, 678 unit, 61 Chromium qua, ba FAIL walk giữ nguyên. Có thể thử cá nhân với bản sao trên hồ sơ khác. Không đóng gate hoặc chuyển Ready.
+- **Release Acceptance PARTIAL** · 91 DEFERRED_HARDWARE và 32 UNVERIFIED. [Queue 129 ID](docs/evidence/11/hardware-cloud11.json) kèm P3. Trước nghiệm thu cần xử lý ba walk, J03, thiết bị, soak, playtest và quyền phân phối. 12B hoãn. Không merge, deploy hoặc publish.
+- Khi tiếp tục kiểm SHA và test:report phiên cloud11. Sau thay đổi dùng plan delta và giữ checkpoint mở. Chỉ tài liệu thay đổi sau D. Giữ mọi nguồn cũ tách biệt.
+
 
 ## Bàn giao dự án · Development Kit v1.1 · 27/12/2026
 
