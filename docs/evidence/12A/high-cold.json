@@ -1,0 +1,113 @@
+{
+  "quality": "high",
+  "run": "cold",
+  "dist": "ae92fd774375e866f26c73322d639a29d4e8bd7d0824e4109a3f671de4a304c6",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "frames": [
+    {
+      "t": 9882,
+      "passes": {
+        "2048x2048": {
+          "draw": 25,
+          "triangles": 441847
+        },
+        "960x640": {
+          "draw": 66,
+          "triangles": 733775
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 746901
+        }
+      }
+    },
+    {
+      "t": 12081.9,
+      "passes": {
+        "960x640": {
+          "draw": 66,
+          "triangles": 733775
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 746901
+        }
+      }
+    },
+    {
+      "t": 13615.2,
+      "passes": {
+        "667x375": {
+          "draw": 76,
+          "triangles": 698371
+        }
+      }
+    },
+    {
+      "t": 15748.4,
+      "passes": {
+        "960x640": {
+          "draw": 66,
+          "triangles": 685247
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 698371
+        }
+      }
+    },
+    {
+      "t": 17031.7,
+      "passes": {
+        "667x375": {
+          "draw": 76,
+          "triangles": 698371
+        }
+      }
+    },
+    {
+      "t": 18881.6,
+      "passes": {
+        "960x640": {
+          "draw": 66,
+          "triangles": 685247
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 698373
+        }
+      }
+    }
+  ],
+  "commits": 14,
+  "shaders": 110,
+  "reads": 0,
+  "hud": 9892.800000000047,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "parallel": false,
+  "heap": 90431448,
+  "marks": [
+    [
+      "farm:loaded",
+      1258.6999999999534
+    ],
+    [
+      "farm:enter",
+      1337.4000000001397
+    ],
+    [
+      "farm:frame",
+      9888.600000000093
+    ],
+    [
+      "H17:start",
+      9888.800000000047
+    ],
+    [
+      "H17:complete",
+      9888.90000000014
+    ]
+  ],
+  "transfer": 1855736
+}

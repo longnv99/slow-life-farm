@@ -20,7 +20,7 @@ Giữ mốc vertical slice sau 04 và alpha sau 06. Đây là phạm vi đã tri
 
 ## Kế tiếp và ước lượng
 
-Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12**. Beta sau 10, ứng viên sau 11.5 và gate 11, release theo REL. Chỉ định hướng Vercel static.
+Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12A → 12B**. Beta sau 10, ứng viên sau 11.5 và gate 11, release theo REL. Chỉ định hướng Vercel static.
 
 Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần độc lập được giao, có điểm dừng và mốc xét lại. Release Acceptance giữ nguyên mọi gate, thiết bị và ngưỡng. Chỉ hoãn phần cần máy thật tới 11 hoặc trước release, ghi UNVERIFIED theo [QA](QUALITY_ASSURANCE.md). **[D88](DECISIONS.md) chỉ mở 09.0A** sau khi chủ dự án duyệt VA-00 tại `b5c195a`. [D89](DECISIONS.md) chỉ bổ sung một lượt ổn định 09.0A từ `bff7a97`. [VA-00A PARTIAL](evidence/09.0A-stabilization/README.md). [D90](DECISIONS.md) chỉ mở [mẫu 09.1A](evidence/09.1A/README.md), đã được chủ dự án duyệt hình theo [D92](DECISIONS.md). [D93](DECISIONS.md) mở riêng 09.1B trên mẫu đã duyệt, đã được duyệt hình theo [D94](DECISIONS.md). VA-01 PARTIAL. [09.2](../phases/09.2-vegetation.md) chia thành A thông, B cỏ, C hoa và D gió, tương tác, phân bố, LOD. [D95](DECISIONS.md) cho phép nhân rộng thông sau tự đánh giá mẫu A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). [D98](DECISIONS.md) duyệt mỹ thuật C, cho phép D và xét VA-02 tích lũy. [D99](DECISIONS.md) duyệt D và tổng thể A–D. [VA-02 PARTIAL](evidence/09.2D-PA01/README.md). [D100](DECISIONS.md) xác nhận VA02D-01 tại 726f8d1 trong phạm vi đã thử, chỉ giao [mẫu cửa kho](evidence/09.3-store/README.md) theo D85. [D101](DECISIONS.md) duyệt mỹ thuật mẫu. [D102](DECISIONS.md) giao nhân rộng theo D85. [VA-03 PARTIAL](evidence/09.3/README.md), đã duyệt hình tại 79e6c81. [D103](DECISIONS.md) giao riêng 09.3A theo D85. [VA-03A PARTIAL](evidence/09.3A/README.md), D105 duyệt hình tay. D106 giao riêng [09.4](evidence/09.4/README.md) có điều kiện. VA-04 PARTIAL. D91 áp dụng quy tắc chọn bằng chứng cho mọi phase.
 
@@ -83,6 +83,7 @@ D103 đã chọn thực hiện [09.3A](../phases/09.3A-hands.md) riêng. Đối 
 | [11.3](../phases/11.3-memory.md) | Memory & Asset Loading | 11.2 | PF-03 | Giới hạn bộ nhớ và thời gian vào game. | 1–2 · Cao |
 | [11.4](../phases/11.4-quality.md) | Adaptive Graphics Quality | 11.3 | PF-04 | Tự điều chỉnh theo khả năng thực và cho phép chọn tay. | 1–2 · Cao |
 | [11.5](../phases/11.5-regression.md) | Regression, Stress & Stability Testing | 11.4 | PF-05 | Xác nhận bản ứng viên trước phát hành. | 1–2 · Rất cao |
-| [12](../phases/12-release.md) | Release & Deployment | 11 | REL-01–04 | Bản phát hành, license, backup, smoke và quyền deploy riêng. | 1–2 · Cao |
+| [12A](../phases/12-release.md) | Personal Release Preparation | 11.5, D148 | REL-01–03 | Bản cá nhân, license, backup và smoke Cloud. | 1 · Cao |
+| [12B](../phases/12-release.md) | Public Release và Hardware QA | 12A, gate 11 | REL-01–04 | Hoãn. Máy thật, xác minh quyền, cần duyệt deploy riêng. | 1–2 · Cao |
 
 Hiệu năng theo dõi từ 06A theo D75, không chờ 11. Chọn T và P độc lập cho từng bước. Lỗi nền phải tái hiện và phân loại trước khi đo mức cải thiện. Giữ điều kiện [QA](QUALITY_ASSURANCE.md) và [ngân sách](PERFORMANCE_BUDGET.md) trong mọi bước.

@@ -4,7 +4,7 @@
 
 **Mục tiêu** — Đóng gói bản web đã nghiệm thu, xác nhận khả năng phát hành tĩnh trên Vercel.
 
-**Phụ thuộc** — [11](11-qa.md) có báo cáo cuối 11.5, [ACCEPTANCE](../docs/ACCEPTANCE.md), [TECHNICAL](../docs/TECHNICAL.md) và [manifest](../docs/ASSET_MANIFEST.md). **Hiện trạng** — 06 build được dist tại máy, chưa có bằng chứng release hay URL production. Kiểm lại trạng thái khi nhận phase.
+**Phụ thuộc** — [11](11-qa.md) có báo cáo cuối 11.5, [ACCEPTANCE](../docs/ACCEPTANCE.md), [TECHNICAL](../docs/TECHNICAL.md) và [manifest](../docs/ASSET_MANIFEST.md). **Hiện trạng** — [Bản cá nhân 12A](../docs/evidence/12A/README.md) có preview cục bộ. Chưa deploy, chưa có URL production.
 
 **Release Acceptance** — Theo [D85](../docs/DECISIONS.md), việc cho phép phát triển độc lập không miễn PF-05, QA-01–05, stress, soak, playtest hay Chrome Android và Safari iOS thật. Đối chiếu từng mục từng hoãn với đúng ứng viên. Thiếu bằng chứng giữ UNVERIFIED, chưa đủ nghiệm thu đa nền tảng. Mọi ngoại lệ theo REL-03 cần quyết định riêng, không thay trạng thái AC hoặc tự đổi phạm vi phát hành.
 

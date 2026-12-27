@@ -1,0 +1,109 @@
+{
+  "quality": "low",
+  "run": "cold",
+  "dist": "ae92fd774375e866f26c73322d639a29d4e8bd7d0824e4109a3f671de4a304c6",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "frames": [
+    {
+      "t": 7085.1,
+      "passes": {
+        "512x512": {
+          "draw": 25,
+          "triangles": 441847
+        },
+        "384x256": {
+          "draw": 15,
+          "triangles": 467593
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 726067
+        }
+      }
+    },
+    {
+      "t": 8535.1,
+      "passes": {
+        "384x256": {
+          "draw": 15,
+          "triangles": 467593
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 726067
+        }
+      }
+    },
+    {
+      "t": 10085.1,
+      "passes": {
+        "667x375": {
+          "draw": 76,
+          "triangles": 652139
+        }
+      }
+    },
+    {
+      "t": 11285,
+      "passes": {
+        "667x375": {
+          "draw": 76,
+          "triangles": 652139
+        }
+      }
+    },
+    {
+      "t": 12768.3,
+      "passes": {
+        "667x375": {
+          "draw": 76,
+          "triangles": 652139
+        }
+      }
+    },
+    {
+      "t": 14451.6,
+      "passes": {
+        "384x256": {
+          "draw": 15,
+          "triangles": 467209
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 652141
+        }
+      }
+    }
+  ],
+  "commits": 14,
+  "shaders": 78,
+  "reads": 0,
+  "hud": 7107.600000000093,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "parallel": false,
+  "heap": 55789141,
+  "marks": [
+    [
+      "farm:loaded",
+      357.5
+    ],
+    [
+      "farm:enter",
+      445.30000000004657
+    ],
+    [
+      "farm:frame",
+      7100.699999999953
+    ],
+    [
+      "H17:start",
+      7101.100000000093
+    ],
+    [
+      "H17:complete",
+      7101.100000000093
+    ]
+  ],
+  "transfer": 1855736
+}

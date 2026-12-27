@@ -22,6 +22,17 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('PF-04 and REL-01 cover quality controls, hosting startup and save journeys', () => {
+  const adaptive = plan(['src/render/adaptive.ts'])
+  checkUnits(adaptive, ['graphics'])
+  includes(adaptive, 'controls')
+  const hosting = plan(['vercel.json'])
+  assert.equal(hosting.tier, 'T2')
+  includes(hosting, 'loading')
+  includes(plan(['src/persistence/world.ts']), 'inventory')
+  includes(plan(['src/core/weather.ts']), 'weather')
+})
+
 test('VA-00A covers the renderer, LOD, animal shadows and shared resources', () => {
   for (const file of ['Lake.tsx','graphics.ts','animalBatch.ts','garden.ts','chickens.ts','livestock.ts','breeze.ts','batch.ts','lighting.ts','Deck.tsx','fixtures.ts','hearth.ts','terrainDetail.ts','terrain.ts','flowers.ts']) {
     const p = plan(['src/render/'+file], { task: 'sub-phase' })

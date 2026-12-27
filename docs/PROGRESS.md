@@ -53,7 +53,8 @@
 | [10.4 · Mobile Controls & Responsive Design](../phases/10.4-mobile.md) | PARTIAL | [D144 · PR #29](#d144) · [Ảnh và đo vùng chạm](evidence/10.4/cards/review.html) · [QA mới](evidence/10.4/cards/qa.md) · [D143](#d143) · [UI-04](evidence/10.4/README.md) · [Ảnh và clip](evidence/10.4/review.html) · [QA và queue](evidence/10.4/qa.md). Đã duyệt và merge #29 tại `29e6056`. |
 | [10.5 · Accessibility & Interaction Polish](../phases/10.5-accessibility.md) | PARTIAL | [D145](#d145) · [UI-05, QA và đối chiếu 10.0](evidence/10.5/README.md) · [Ảnh và clip](evidence/10.5/review.html) · [Gate 10](evidence/10.5/gate.md) · [D146](#d146) · [D147 trên PR #30](#d147). |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | PARTIAL | [D148 · cloud11](evidence/11/README.md) |
-| [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
+| [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) sau 8c113eb. D tích lũy từ 688d6c3. |
+| [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 

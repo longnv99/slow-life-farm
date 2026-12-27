@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 11 và 12A · D148
+
+[Ảnh và phép đo](evidence/11/README.md) từ game trong Chromium Cloud và fixture Node, ngoài dist. Không đổi hình nguồn hoặc âm. [Manifest 65 tệp](evidence/12A/manifest.json) đối chiếu SHA-256 với tệp nguồn khi sao chép và ghi riêng kích thước gzip. Cả 13 biểu tượng V3.3 khớp từng hash với D135. [Ghi công](../public/credits.txt) là tệp public mới duy nhất. Giữ hai OFL. [Rà soát](evidence/12A/README.md) còn mở notice @react-three/fiber, quyền phân phối hình được cung cấp và điều kiện dịch vụ trước public.
+
 ## 10.5 · D147 · Final QA
 
 [Ba WebP bố cục từ PNG lượt D, hai WebP từ khung video UI-04 và một clip bàn phím](evidence/10.5/final/README.md) của production Chromium Cloud. WebP 94, MP4 H.264 CRF 18 không âm. Chỉ phục vụ QA. Không thêm asset runtime, dependency hay giấy phép.

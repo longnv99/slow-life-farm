@@ -879,7 +879,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <><Picture name="book"/><h2 id="pause-heading">Slow Life</h2>
             <p>Lakeside Farm Retreat · Tiến trình lưu trên thiết bị này.</p>
             <p className="credits"><a href="https://threejs.org/" target="_blank" rel="noreferrer">Three.js</a> ·
-              Thời tiết <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/Be-Vietnam-Pro.txt" target="_blank">Be Vietnam Pro</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a></p>
+              Thời tiết <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/Be-Vietnam-Pro.txt" target="_blank">Be Vietnam Pro</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a> · <a href="/credits.txt" target="_blank" rel="noreferrer">Ghi công</a></p>
             <button className="primary" onClick={back}>Quay lại</button></>
         ) : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{

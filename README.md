@@ -3,17 +3,29 @@ A little farm. A quiet lake. A slower life.
 
 **Development Kit 1.1** · [Bàn giao](PROJECT_HANDOVER.md) · [Audit 15 nhóm](docs/PROJECT_AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Nghiệm thu](docs/ACCEPTANCE.md) · [Tiến độ](docs/PROGRESS.md)
 
-Mốc hiện hành là alpha sau 06. Game chạy local-first trên WebGL2, không tài khoản, backend riêng hay cloud save. 06A còn kiểm chứng sau PA-04. Đã triển khai chọn đích PB-01 và phản hồi PB-02 theo [D67 và D69](docs/DECISIONS.md). Phiên bản 1.1 là phiên bản tài liệu.
+**Ứng viên cá nhân 12A · PARTIAL** · [Báo cáo tối ưu](docs/evidence/11/README.md) · [Ghi chú bản dựng và checklist](docs/evidence/12A/README.md). Mô phỏng nông trại 3D góc nhìn thứ nhất. Tiến trình nằm trong trình duyệt. Chưa phát hành công khai, chưa nghiệm thu phần cứng. Phiên bản 1.1 thuộc bộ tài liệu.
 
-Game mô phỏng nông trại 3D góc nhìn thứ nhất trên web, khởi đầu greenfield với React, TypeScript, Vite, Three.js và R3F. Không yêu cầu mã nguồn hoặc dữ liệu Fishing Retreat.
 ## Chạy tại máy
 
-Dùng Node 22.14 và npm 11 như môi trường kiểm thử. Cần WebGL 2. Chạy `npm ci` rồi `npm run dev`. Dùng địa chỉ Vite in ra trong terminal.
+Dùng Node.js 22.13 trở lên (Cloud dùng 24.22.3), npm 11, trình duyệt có WebGL 2 và cho phép lưu IndexedDB. Từ thư mục dự án chạy
 
-Phase 01 mở bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, rẽ trái tới quầy và kho, rẽ phải tới vườn, nhà kính và sân gà. Đường mòn quanh hồ đi được cả hai chiều.
+```sh
+npm ci
+npm run build
+node docs/evidence/12A/package.mjs
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
 
-- Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Phím 1–6 chọn dụng cụ, chuột phải về tay trống.
-- Trên màn hình cảm ứng dùng cần trái, vuốt để nhìn, giữ **Chạy** để tăng tốc, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
+Mở http://127.0.0.1:4173/ và giữ terminal mở. Dùng `npm run dev` khi phát triển. Nếu chỉ có gói dist, giải nén rồi chạy `python3 -m http.server 4173 --bind 127.0.0.1 --directory dist` tại thư mục chứa dist. Không mở index.html trực tiếp. Dùng Ctrl+C để dừng sau khi lưu. Game không cần tài khoản. Khi mở lại vẫn cần máy chủ trả tệp. Mặc định game hỏi Open-Meteo về Đà Lạt. Vị trí địa phương cần bạn cấp quyền. Nếu không cấp vị trí hoặc mất mạng, dùng lựa chọn thời tiết trong game.
+
+## Chơi lần đầu
+
+Chọn **Chơi mới** khi chưa có dữ liệu hoặc **Tiếp tục** để mở nông trại. Bắt đầu bên giường, ra hiên hoặc dùng **Đặt lại góc nhìn**. Thử cuốc → hạt → nước → giỏ rồi mang rau đến quầy. Có thể làm bếp, trang trí nhà và xem thành quả trong nhật ký. Trong Cài đặt chọn đồ họa **Tự động** hoặc cố định **Thấp / Vừa / Cao**. Nếu không có WebGL 2, kiểm tra tăng tốc đồ họa hoặc dùng máy hỗ trợ trước khi mở lại.
+
+Bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, rẽ trái tới quầy và kho, rẽ phải tới vườn, nhà kính và sân gà. Đường mòn quanh hồ đi được cả hai chiều.
+
+- Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Để dùng Mouse Look, chọn **Nhìn tự do** trong **Góc nhìn bằng chuột**, nhấp vào cảnh để khóa con trỏ, Esc để thả. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Phím 1–6 chọn dụng cụ, chuột phải về tay trống.
+- Trên màn hình cảm ứng (Mobile V3.3) mở **Tiện ích** để xem các nút phụ, dùng cần trái, vuốt để nhìn, giữ **Chạy** để tăng tốc, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
 - Trong **Tạm dừng**, chỉnh riêng độ nhạy chuột và vuốt, đổi bên cần và cụm nút, rút ngắn hành trình cần hoặc chọn **Đổi phím**. Esc hủy đổi phím. Phím X cũng hủy thao tác. Khi chọn bật/tắt cho chạy hoặc tưới và thu, nhấn một lần để bắt đầu, nhấn lần nữa để dừng. Khi câu vẫn giữ và thả trực tiếp.
 - H hoặc nút mắt ẩn/hiện giao diện. Mũi tên vòng đưa người chơi về hiên. Esc mở tạm dừng. Game tự dừng khi mất focus.
 - Trong **Tạm dừng**, chỉnh độ nhạy và góc nhìn dọc 65–90° (mặc định 70°). Có thể bật mở rộng thêm tối đa 2° khi chạy. **Giảm rung** giữ nguyên góc mở khi chạy, tắt nhịp bước và độ lắc của camera, nhịp thở ở tay cầm cần, độ nảy khi đáp và rung khi cá cắn. Hỗ trợ câu hoạt động độc lập.
@@ -30,7 +42,7 @@ Từ hiên đi thẳng tới đường ngang, rẽ phải, qua biển Vườn ra
 - Dùng bình tưới (4). Giữ E, chuột trái khi đang nhắm luống hoặc nút tương tác và di chuyển dọc luống để tưới liên tục. Đất khô dưới 20% làm cây lớn chậm. Mỗi lượt tưới thêm 40 điểm ẩm.
 - Dùng giỏ (5) để hái. Xà lách và cà rốt để lại đất đã xới. Cà chua cho tối đa ba lứa. Chọn tay (1) nếu muốn nhổ cây, cần xác nhận trước khi mất cây.
 - I hoặc Tạm dừng để xem túi, đổi tốc độ canh tác 1×, 2×, 4× hay bật tắt âm dụng cụ. Thời gian còn lại ước tính theo tốc độ và độ ẩm hiện tại. Tạm dừng, chuyển thẻ hoặc đóng trang đều dừng tiến trình.
-- Cây và túi lưu chung trong IndexedDB theo địa chỉ web và hồ sơ trình duyệt. Bản hiện tại trở về hiên khi tải lại. [Kế hoạch D118](docs/DECISIONS.md#d118) chuyển đầu phiên sang giường từ 09.8C và giữ nút về hiên. Chơi trong một thẻ. Nếu không đọc hoặc ghi được dữ liệu, game báo lỗi và dừng làm vườn.
+- Cây và túi lưu chung trong IndexedDB theo địa chỉ web và hồ sơ trình duyệt. Chơi trong một thẻ. Nếu không đọc hoặc ghi được dữ liệu, game báo lỗi và dừng làm vườn.
 
 ## Phase 03 · Sân gà
 
@@ -64,7 +76,13 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 - Chọn **Mở rộng** để mua hai khu đất cạnh sân gà, mỗi khu 12 ô. Nhà kính phía sau vườn mở riêng với 200 xu. Có thể dùng bình tưới từng ô hoặc nhắm van màu cam ở cuối lối gỗ để tưới cả 12 ô đã xới. Nhà kính khô chậm hơn và không nhận nước mưa.
 - Vịt ở ao nhỏ cạnh sân gà. Để nuôi dê, cừu hoặc bò, mở chuồng trước khi mua con giống. Theo đường vòng bên trái kho đến đồng cỏ. Nhắm máng để thêm thức ăn hoặc nước, dùng chổi dưới mái để thay rơm. Xem tên, mức gắn bó và sản phẩm đã thu ở **I → Đàn vật nuôi**.
 - Trứng nằm trong ổ rơm. Để vắt sữa hoặc xén len, chọn **Giỏ tre (5)** rồi nhắm vào con vật. Giữ E, chuột trái hoặc nút tương tác trong 2 giây với dê và bò, 3 giây với cừu. Nhả sớm hay rời mục tiêu sẽ dừng thao tác. Khi túi đầy, sản phẩm vẫn ở nguồn. Mỗi con giữ được hai lứa.
-- Game nâng bản lưu Farm Retreat cũ lên world v5 ngay trong trình duyệt. Bản game cũ không đọc được v5.
+
+## Sao lưu, phục hồi và quay lại bản cũ
+
+1. Chỉ mở một thẻ. Trước khi cập nhật, đổi máy, địa chỉ, cổng, giao thức hoặc hồ sơ, vào **Tạm dừng → Lưu & khôi phục → Lưu ngay**. Chờ “Đã lưu nông trại”, **Xuất bản lưu** và giữ hai bản JSON có ngày ở nơi riêng. Giữ cả gói game đã dùng. Không xóa dữ liệu trang. localhost và 127.0.0.1 có kho riêng.
+2. Ở hồ sơ thử riêng, vào game, mở **Nhập bản lưu**, chọn JSON, kiểm tra thời gian và tiền trước **Xác nhận thay thế**. Nếu khác, **Hủy**. Sau khi tải lại chọn **Tiếp tục**, kiểm tra vườn, đàn, xu, túi, kho và nhật ký. Cài đặt v1 lưu riêng máy. Không có đồng bộ hay gộp tiến trình.
+3. Khi lỗi, xuất dữ liệu lỗi trước. Đóng thẻ trùng, kiểm tra quyền và dung lượng. **Bản lưu liền trước** là bản luân phiên. **Bản trước khi thay thế** dùng để hoàn tác lần thay gần nhất, có thể bị thay ở lần nhập tiếp. Giữ JSON ngoài trình duyệt.
+4. Khi quay lại, xuất cả tiến trình mới nhất trước, dừng máy chủ, giữ nguyên kho gốc. Phục vụ trọn gói cũ trên cổng hoặc hồ sơ khác. Chỉ nhập bản tương thích đã sao lưu trước cập nhật. Ứng viên này đọc Farm Retreat v1–6 và ghi world v6. Bản cũ có thể từ chối schema mới. Không sửa số phiên bản trong JSON. Nếu kiểm tra thất bại, dừng và mở lại gói mới ở địa chỉ ban đầu.
 
 ## Kiểm tra
 

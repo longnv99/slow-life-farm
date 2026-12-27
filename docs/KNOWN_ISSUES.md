@@ -1,4 +1,8 @@
 # Known issues
+## 12A · D148 · PARTIAL
+
+[REL-02](evidence/12A/README.md) · @react-three/fiber 9.8.2 thiếu notice gốc trong gói cài, đã kèm thông tin tác giả và điều khoản MIT. Đối chiếu trước phân phối cùng quyền hình D131–135. Chưa có xác minh cấu hình trên hạ tầng Vercel. Tạm giới hạn ở thử riêng và backup trước, giữ mọi gate trước.
+
 ## 11 · D148 · PARTIAL
 
 [Cloud11](evidence/11/README.md) giữ toàn bộ lịch sử bên dưới. Low mở đầu từng vượt 122/120 draw, sau gộp 116 ở mẫu đối chứng. Còn chi phí đổi mức, upload, GC, Vite cảnh báo chunk, J03, PA02-01 và FAIL tại walk. Cần đối chứng trên máy thật theo [gate 11](../phases/11-qa.md).

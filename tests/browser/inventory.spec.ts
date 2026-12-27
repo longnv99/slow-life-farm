@@ -418,6 +418,56 @@ test('SAVE-02 corrupted current preserved, exported and explicitly repaired from
   expect(errors).toEqual([])
 })
 
+test('REL-01 SAVE-04 export and restore in an isolated profile', {tag:'@cloud'}, async ({page, browser}) => {
+  repeatedWorldEntry(2)
+  const viewport = {width:667,height:375}
+  const prepare = async (target: Page, money: number) => {
+    await target.setViewportSize(viewport)
+    await target.addInitScript(key => localStorage.setItem(key,JSON.stringify({
+      schemaVersion:1, savedAt:1, revision:1, data:{sensitivity:1,wake:false}
+    })), storage.settings)
+    const farm = createFarm()
+    farm.money = money
+    farm.storage.egg = money
+    const errors = await boot(target, farm, 'V2', true)
+    await button(target,'Chơi mới').click()
+    await button(target,'Hủy').click()
+    expect((await snapshot(target))!.data).toEqual(farm)
+    await enterPlay(target)
+    await saves(target)
+    await button(target,'Lưu ngay').click()
+    await expect(target.getByRole('dialog')).toContainText('Đã lưu nông trại')
+    return errors
+  }
+  const errors = await prepare(page, 43)
+  const saved = (await snapshot(page))!
+  const down = page.waitForEvent('download')
+  await button(page,'Xuất bản lưu').click()
+  const path = await (await down).path()
+  const exported = importWorld(await readFile(path, 'utf8'))
+  expect(exported.data).toEqual(saved.data)
+  const other = await browser.newPage({baseURL:new URL(page.url()).origin})
+  try {
+    const restoreErrors = await prepare(other, 19)
+    const before = (await snapshot(other))!
+    const file = other.locator('input[type=file]')
+    await file.setInputFiles(path)
+    await button(other,'Hủy').click()
+    expect(await snapshot(other)).toEqual(before)
+    await file.setInputFiles(path)
+    await Promise.all([other.waitForEvent('domcontentloaded'), button(other,'Xác nhận thay thế').click()])
+    await expect(other.locator('.landing .primary')).toHaveAccessibleName('Tiếp tục')
+    const restored = (await snapshot(other))!
+    expect(restored.schemaVersion).toBe(worldVersion)
+    expect(restored.data).toEqual(exported.data)
+    expect(await snapshot(other,undefined,'beforeReplace')).toEqual(before)
+    expect(await snapshot(page)).toEqual(saved)
+    expect([...errors, ...restoreErrors]).toEqual([])
+  } finally {
+    await other.close()
+  }
+})
+
 test('SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport', async ({
   page,
 }) => {
@@ -902,6 +952,7 @@ test('UI-02 S06 cancel, duplicate replacement and recovery from an unavailable s
   const original = await snapshot(page)
   await button(page,'Giới thiệu').click()
   await expect(page.locator('.credits')).toContainText('Open-Meteo')
+  await expect(page.getByRole('link',{name:'Ghi công'})).toHaveAttribute('href','/credits.txt')
   await page.keyboard.press('Escape')
   await button(page,'Chơi mới').click()
   await expect(button(page,'Hủy')).toBeFocused()

@@ -37,6 +37,8 @@ export const modules = {
 }
 
 const rules = [
+  [/^vercel\.json$/, 'infra'],
+  [/^src\/render\/adaptive\.ts$/, 'shell'],
   [/^(src\/(render|assets)\/|public\/).*\.(webp|jpe?g|png|avif|ktx2)$/i, 'artwork'],
   [/^src\/(core\/(environment|weather|meteo)\.ts|ui\/(Weather\.tsx|weather\.css))$/, 'environment'],
   [/^src\/(world\/decor\.ts|render\/decor\.ts|ui\/(Homestead\.tsx|homestead\.css))$/, 'decor'],
