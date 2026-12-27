@@ -76,8 +76,9 @@ D103 đã chọn thực hiện [09.3A](../phases/09.3A-hands.md) riêng. Đối 
 | [10.3](../phases/10.3-gameplay.md) | Gameplay UI | 10.2 | UI-03 | Hoàn tất hoạt động và xem kết quả mà không phải đoán giao dịch. | 1–2 · Cao |
 | [10.4](../phases/10.4-mobile.md) | Mobile Controls & Responsive Design | 10.3 | UI-04 | Dùng được bằng hai tay và các kiểu cầm khác nhau. | 1–2 · Cao |
 | [10.5](../phases/10.5-accessibility.md) | Accessibility & Interaction Polish | 10.4 | UI-05 | Kiểm tra khả năng tiếp cận và giảm thao tác dư trên toàn luồng. | 1–2 · Vừa |
-| [11.0](../phases/11.0-profiling.md) | Performance Audit & Profiling | 10 | PF-00 | Tìm chi phí có thể tái hiện trên bản có đủ nội dung. | 1–2 · Cao |
-| [11.1](../phases/11.1-cpu.md) | CPU & Game Loop | 11.0 | PF-01 | Giảm công việc lặp ở simulation và UI. | 1–2 · Cao |
+| 11.0A | Cloud Testing Optimization | 10, D148 | D108 | Fixture và replay độc lập GPU. | 1 |
+| [11.0B](../phases/11.0-profiling.md) | Performance Audit & Profiling | 11.0A | PF-00 | Tìm chi phí có thể tái hiện trên bản có đủ nội dung. | 1–2 · Cao |
+| [11.1](../phases/11.1-cpu.md) | CPU & Game Loop | 11.0B | PF-01 | Giảm công việc lặp ở simulation và UI. | 1–2 · Cao |
 | [11.2](../phases/11.2-gpu.md) | GPU & Rendering | 11.1 | PF-02 | Giảm chi phí vẽ vẫn giữ trải nghiệm đã duyệt. | 1–2 · Cao |
 | [11.3](../phases/11.3-memory.md) | Memory & Asset Loading | 11.2 | PF-03 | Giới hạn bộ nhớ và thời gian vào game. | 1–2 · Cao |
 | [11.4](../phases/11.4-quality.md) | Adaptive Graphics Quality | 11.3 | PF-04 | Tự điều chỉnh theo khả năng thực và cho phép chọn tay. | 1–2 · Cao |
