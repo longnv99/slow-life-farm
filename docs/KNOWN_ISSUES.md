@@ -1,4 +1,9 @@
 # Known issues
+## 11 và 12A · D149 · PARTIAL
+
+- PF-04 · Đã sửa vòng lặp Vừa 60 / Cao 50 FPS và vật cầm còn tham chiếu phòng cũ. [Mô phỏng và hồi quy](evidence/11/hotfix/README.md) qua. Auto vẫn thăm dò định kỳ để phục hồi khi FPS bị giới hạn. Kiểm thêm máy lai, nhiệt, độ trễ thử lại và chi phí chuyển trước nghiệm thu.
+- PF-05 · [ddN8nc](evidence/11/hotfix/delta.json) vẫn FAIL PB-02, P08, PA-01 tại walk 12 s. Control 15 s chưa đo được W. Giữ J03, PA02-01, REL-02 và Pending Hardware QA. Chưa đóng lỗi từ kết quả mô phỏng.
+
 ## 12A · D148 · PARTIAL
 
 [REL-02](evidence/12A/README.md) · @react-three/fiber 9.8.2 thiếu notice gốc trong gói cài, đã kèm thông tin tác giả và điều khoản MIT. Đối chiếu trước phân phối cùng quyền hình D131–135. Chưa có xác minh cấu hình trên hạ tầng Vercel. Tạm giới hạn ở thử riêng và backup trước, giữ mọi gate trước.

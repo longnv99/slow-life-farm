@@ -1,0 +1,109 @@
+{
+  "quality": "low",
+  "run": "warm",
+  "dist": "76d061707a883613dd58242cce98301e0938bb27e074e5ef24dbb150398a18d5",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "frames": [
+    {
+      "t": 7304.6,
+      "passes": {
+        "512x512": {
+          "draw": 25,
+          "triangles": 441847
+        },
+        "384x256": {
+          "draw": 15,
+          "triangles": 467593
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 726067
+        }
+      }
+    },
+    {
+      "t": 9054.5,
+      "passes": {
+        "384x256": {
+          "draw": 15,
+          "triangles": 467593
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 726067
+        }
+      }
+    },
+    {
+      "t": 10521.1,
+      "passes": {
+        "667x375": {
+          "draw": 76,
+          "triangles": 652139
+        }
+      }
+    },
+    {
+      "t": 11887.7,
+      "passes": {
+        "667x375": {
+          "draw": 76,
+          "triangles": 652139
+        }
+      }
+    },
+    {
+      "t": 13204.4,
+      "passes": {
+        "667x375": {
+          "draw": 76,
+          "triangles": 652139
+        }
+      }
+    },
+    {
+      "t": 14621,
+      "passes": {
+        "384x256": {
+          "draw": 15,
+          "triangles": 467209
+        },
+        "667x375": {
+          "draw": 76,
+          "triangles": 652141
+        }
+      }
+    }
+  ],
+  "commits": 14,
+  "shaders": 78,
+  "reads": 0,
+  "hud": 7325.4000000003725,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "parallel": false,
+  "heap": 110040577,
+  "marks": [
+    [
+      "farm:loaded",
+      1464.4000000003725
+    ],
+    [
+      "farm:enter",
+      1547.9000000003725
+    ],
+    [
+      "farm:frame",
+      7319.4000000003725
+    ],
+    [
+      "H17:start",
+      7319.5999999996275
+    ],
+    [
+      "H17:complete",
+      7319.5999999996275
+    ]
+  ],
+  "transfer": 10800
+}

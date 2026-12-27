@@ -1,5 +1,13 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D149 · [PR #31](https://github.com/longnv99/slow-life-farm/pull/31) · 27/12/2026
+
+[Hotfix và bàn giao](docs/evidence/11/hotfix/README.md) · [12A cá nhân](docs/evidence/12A/README.md) · [Queue đúng nguồn](docs/evidence/11/hotfix/hardware-cloud11.json)
+
+- 833eced, cloud11, base 688d6c3. Auto 60/50 FPS giả lập giảm 8 → 2 lần đổi trong 180 s. Đã sửa vòng đời vật cầm khi đổi mức. D ddN8nc có 686 unit, 61 Chromium PASS và 3 FAIL walk. Cả 187 trạng thái khớp D148.
+- **Development Acceptance PARTIAL** · Đủ điều kiện review phát triển cá nhân theo D85. PR_PENDING_EXTERNAL cho trạng thái Ready. **Release Acceptance PARTIAL** · PB-02, P08, PA-01, J03 và thiết bị vẫn chờ. 12B hoãn. Không merge, deploy hoặc publish.
+- Resume trên phase/11-cloud-optimization. Kiểm SHA, test:report phiên cloud11 và checkpoint mở trước delta, workers 1. Sau 833eced chỉ đổi hồ sơ. Dùng queue D149 khi nguồn khớp. Giữ các bản cũ để tra cứu.
+
 ## D148 · PR #31 · 27/12/2026
 
 [Báo cáo tổng hợp](docs/evidence/11/README.md) · [187 ID](docs/evidence/11/matrix.md) · [12A và backup](docs/evidence/12A/README.md)

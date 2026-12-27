@@ -1,5 +1,7 @@
 # Cloud11 · Checkpoint và nghiệm thu
 
+**Mới nhất · [D149 · Hotfix PF-04 và báo cáo tích lũy](hotfix/README.md)** · 833eced, 686 unit, 61 Chromium PASS, 3 FAIL. Đủ điều kiện review phát triển cá nhân. [Queue hiện tại](hotfix/hardware-cloud11.json). Giữ kết quả D148 dưới đây làm lịch sử.
+
 [D148](../../DECISIONS.md#d148) · 688d6c3 · Phase 11 và 12A · Development/Release PARTIAL. Resume theo commit cuối, cùng base, session cloud11 và workers 1. Xem test:report, khóa và hash trước khi resume runner.
 
 ## Bàn giao tích hợp 11 + 12A · 27/12/2026

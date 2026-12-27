@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 11 và 12A · D149
+
+[Manifest 833eced](evidence/12A/hotfix/manifest.json) thay HTML và hai chunk JS so với D148. 62 tệp còn lại khớp từng SHA-256. Không thay asset, giấy phép hay dependency. [Chẩn đoán và bản thử riêng](evidence/11/hotfix/README.md) giữ ngoài dist mọi tệp QA.
+
 ## 11 và 12A · D148
 
 [Ảnh và phép đo](evidence/11/README.md) từ game trong Chromium Cloud và fixture Node, ngoài dist. Không đổi hình nguồn hoặc âm. [Manifest 65 tệp](evidence/12A/manifest.json) đối chiếu SHA-256 với tệp nguồn khi sao chép và ghi riêng kích thước gzip. Cả 13 biểu tượng V3.3 khớp từng hash với D135. [Ghi công](../public/credits.txt) là tệp public mới duy nhất. Giữ hai OFL. [Rà soát](evidence/12A/README.md) còn mở notice @react-three/fiber, quyền phân phối hình được cung cấp và điều kiện dịch vụ trước public.

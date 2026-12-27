@@ -3,7 +3,7 @@ A little farm. A quiet lake. A slower life.
 
 **Development Kit 1.1** · [Bàn giao](PROJECT_HANDOVER.md) · [Audit 15 nhóm](docs/PROJECT_AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Nghiệm thu](docs/ACCEPTANCE.md) · [Tiến độ](docs/PROGRESS.md)
 
-**Ứng viên cá nhân 12A · PARTIAL** · [Báo cáo tối ưu](docs/evidence/11/README.md) · [Ghi chú bản dựng và checklist](docs/evidence/12A/README.md). Mô phỏng nông trại 3D góc nhìn thứ nhất. Tiến trình nằm trong trình duyệt. Chưa phát hành công khai, chưa nghiệm thu phần cứng. Phiên bản 1.1 thuộc bộ tài liệu.
+**Ứng viên cá nhân 12A · PARTIAL** · [Hotfix và QA](docs/evidence/11/hotfix/README.md) · [Báo cáo tối ưu](docs/evidence/11/README.md) · [Ghi chú bản dựng và checklist](docs/evidence/12A/README.md). Mô phỏng nông trại 3D góc nhìn thứ nhất. Tiến trình nằm trong trình duyệt. Chưa phát hành công khai, chưa nghiệm thu phần cứng. Phiên bản 1.1 thuộc bộ tài liệu.
 
 ## Chạy tại máy
 

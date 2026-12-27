@@ -1,5 +1,9 @@
 # 12A · Ghi chú bản dựng cá nhân
 
+**D149 · [Bản cá nhân sau hotfix PF-04](../11/hotfix/README.md)** · 833eced, [manifest hiện tại](hotfix/manifest.json), 3.741.991 B, 65 tệp. Auto nhớ lần thử thất bại và kiểm soát thời gian thử lại. Sửa tay giữ model phòng cũ khi đổi mức. Preview, khôi phục tách hồ sơ và mất dự báo đã qua. Ba ca walk còn FAIL. Dùng slow-life-12A-PF04.zip sau khi sao lưu. Giữ nguyên giới hạn REL-02–04 và Pending Hardware QA.
+
+## Lịch sử D148
+
 27/12/2026 · [D148](../../DECISIONS.md#d148) · [Báo cáo tích hợp](../11/README.md) · [Cách chơi và phục hồi](../../../README.md) · [Gate](../../../phases/12-release.md)
 
 **PARTIAL · chỉ dùng thử cá nhân.** Trước khi mở save chính, giữ JSON và bản game đang dùng. Ưu tiên hồ sơ mới. Giữ Cozy Soft Glass, Mobile V3.3, Mouse Look, tiến trình local-first và world v6. Mới có Tự động, Thấp, Vừa, Cao lưu riêng máy, giảm phép tính di chuyển đàn, lượt vẽ dây bến và gương ngoài tầm, thu hồi dữ liệu tạm và dự phòng khi thiếu vân gỗ. Không thêm gói, API, schema, Ultra hoặc dịch vụ đám mây.
