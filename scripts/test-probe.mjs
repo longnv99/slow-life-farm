@@ -32,7 +32,7 @@ async function walkControl() {
   let browser
   try {
     browser = await chromium.launch({ args })
-    const page = await browser.newPage({ baseURL:'http://127.0.0.1:4173' })
+    const page = await browser.newPage({ baseURL:'http://127.0.0.1:4173', viewport:{width:1366,height:768} })
     page.setDefaultTimeout(15000)
     await support.trackScene(page)
     await page.addInitScript(() => {
@@ -66,7 +66,8 @@ async function walkControl() {
       })
     })
     try {
-      report.errors = await support.open(page)
+      // The route starts at P07, not at the post-H17 bed inside the cabin.
+      report.errors = await support.openAtPorch(page)
       await support.walk(page, 'w', -18.2)
       report.outcome = 'arrived'
     } catch (error) { report.outcome = error.message }

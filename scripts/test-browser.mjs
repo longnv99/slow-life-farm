@@ -40,12 +40,17 @@ export function prepare(cases, options, key, cache) {
   const rows = allocate(cases,options.machine,options)
   // A change to another channel must neither grant nor invalidate this
   // project's receipt. Only bundled Chromium uses chromium.executablePath().
+  // Cases in one spec share the same content fingerprint for this allocation.
+  // Keep receipts per ID and never carry file digests into a later invocation.
+  const specs = new Map()
   const keys = new Map(rows.map(t => {
     const workers = t.verified && !exclusive(t) ? options.functionalWorkers ?? 1 : 1
     const context = digest([], [key, resolve('.'), t.project, options.machine.host,
       options.machine.browsers[t.project], t.verified, workers])
     const projectKey = t.project === 'chromium' ? browserKey(chromium,context,workers) : context
-    return [t.id,testKey('tests/browser/' + t.file,projectKey,options)]
+    const spec = projectKey + ':' + t.file
+    if (!specs.has(spec)) specs.set(spec,testKey('tests/browser/' + t.file,projectKey,options))
+    return [t.id,specs.get(spec)]
   }))
   const reuse = rows.filter(t => t.run && cache?.reusable(t.id,keys.get(t.id))).length
   const info = forecast(rows)

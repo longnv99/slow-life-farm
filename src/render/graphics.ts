@@ -2,6 +2,7 @@ import {
   Box3, Frustum, InstancedMesh, Line, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3,
   WebGLRenderTarget, type Group, type Material, type Object3D, type Scene, type WebGLRenderer,
 } from 'three'
+import { isLevel, type Level } from './adaptive'
 import { preview } from '../config'
 import { mattress } from '../world/cabin'
 import { land } from '../world/layout'
@@ -12,12 +13,13 @@ const profiles = {
   high: { shadow: 2048, width: 960, height: 640, terrain: 2048, crops: 12 },
 } as const
 
-// A launch option only. Never re-evaluate when input devices or settings change.
+export function profileFor(level: Level) {
+  return { level, dpr: preview.dpr[level], ...profiles[level] }
+}
+
 export function graphics(search: string, memory?: number) {
   const option = new URLSearchParams(search).get('quality')?.toLowerCase()
-  const level = option === 'low' || option === 'medium' || option === 'high'
-    ? option : memory !== undefined && memory <= 4 ? 'low' : 'medium'
-  return { level, dpr: preview.dpr[level], ...profiles[level] }
+  return profileFor(isLevel(option) ? option : memory !== undefined && memory <= 4 ? 'low' : 'medium')
 }
 
 export type Graphics = ReturnType<typeof graphics>
@@ -38,6 +40,16 @@ export function primeSkin(group: Group) {
 const half = lakeWidth / 2
 // Cover the whole plane, including the buried corners and a margin for waves.
 const surface = new Box3(new Vector3(-half, -.2, land.lakeZ-half), new Vector3(half, .2, land.lakeZ+half))
+
+// The mesh is a disk of radius <= 26.82. Reject a corner of the broad
+// box only if an entire padded cylinder lies outside one frustum plane.
+function missesWater(frustum: Frustum) {
+  for (const { normal:n, constant } of frustum.planes) {
+    const support = half * Math.sqrt(n.x*n.x + n.z*n.z) + .2 * Math.abs(n.y)
+    if (constant + n.z * land.lakeZ + support < 0) return true
+  }
+  return false
+}
 
 export class Reflection {
   private readonly frustum = new Frustum()
@@ -62,7 +74,10 @@ export class Reflection {
   needsPass(camera: PerspectiveCamera, locked: boolean) {
     camera.updateMatrixWorld()
     this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
-    if (!this.frustum.setFromProjectionMatrix(this.projection).intersectsBox(surface)) {
+    const opticsChanged = !this.optics.equals(camera.projectionMatrix)
+    // Keep an explicit lens change conservative while refreshing the cache.
+    if (!this.frustum.setFromProjectionMatrix(this.projection).intersectsBox(surface) ||
+        ((this.dirty || !opticsChanged) && missesWater(this.frustum))) {
       this.dirty = true
       return false
     }
@@ -70,7 +85,7 @@ export class Reflection {
     return this.dirty || mirror.position.x !== camera.position.x || mirror.position.z !== camera.position.z ||
       mirror.position.y !== -camera.position.y || mirror.rotation.y !== camera.rotation.y ||
       Math.abs(mirror.rotation.x + camera.rotation.x) >= (locked ? .004 : 1e-10) ||
-      !this.optics.equals(camera.projectionMatrix)
+      opticsChanged
   }
 
   draw(gl: WebGLRenderer, scene: Scene, camera: PerspectiveCamera, exclude: Object3D[], warm?: () => void) {
@@ -124,8 +139,8 @@ export class Reflection {
   }
 }
 
-// All imperative primitives of one View retire together. Cloned props, batches
-// and the carried flowers can share both materials and underlying buffers.
+// Dispose each shared resource once per lifetime. The hand rig detaches
+// borrowed props before the room and its clones retire together.
 export function disposeScene(...groups: Group[]) {
   const resources = new Set<{ dispose(): void }>()
   for (const group of groups) group.traverse(object => {

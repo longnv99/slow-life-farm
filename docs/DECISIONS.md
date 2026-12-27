@@ -772,3 +772,15 @@ Tiếp tục 10.4 theo yêu cầu chủ dự án trên `dc05363`. [Số đo](evi
 **Development Acceptance · PARTIAL.** Chủ dự án giao xử lý riêng timeout U03 U04 I01 S03 của D146 trên [#30](https://github.com/longnv99/slow-life-farm/pull/30), cùng nhánh và phiên `access105`. Cho phép chuyển Ready for Review khi đủ điều kiện. [Sáu ca độc lập](evidence/10.5/final/README.md) giữ WebGL2, sáu viewport, chữ 200%, phím, ảnh và ngưỡng. Cả sáu PASS. Hai ca UI-04 trượt trong lô đầu đã qua khi đối chứng, giữ theo dõi. Đủ để gửi review theo D85. Dừng tại PR, không merge, deploy hay mở 11.
 
 **Release Acceptance · PARTIAL.** [152 ID](evidence/10.5/final/matrix.md). Chủ dự án giữ PB-02, P08, PA-01 FAIL, J03 và phần cứng tại [11](../phases/11-qa.md#access105). Không hạ ngưỡng hoặc dùng kết quả Cloud để đóng UI-05, gate 10 hay các gate trước.
+
+<a id="d148"></a>
+### D148 · Cloud-first, ngoại lệ D85 và REL-03
+
+Chủ dự án cho phép thực hiện liên tục 11.0A (D108), 11.0B (audit), 11.1–11.5 và 12A độc lập dù gate trước PARTIAL. Một phiên cloud11, base 688d6c3, nhánh phase/11-cloud-optimization, một PR vào main, checkpoint từng bước, không chờ duyệt giữa bước. Giữ mọi FAIL, assertion, queue và điều kiện máy thật. Development Acceptance chỉ cho phép chuẩn bị sử dụng cá nhân theo REL-03. Release Acceptance đa nền tảng chưa cấp. Hoãn 12B, không merge, deploy hay publish.
+
+<a id="d149"></a>
+### D149 · Final hotfix PF-04 · 27/12/2026
+
+Chủ dự án giao tiếp trên PR #31, phiên cloud11, nhánh phase/11-cloud-optimization và cho phép Ready for Review khi đủ điều kiện phát triển cá nhân. Kế thừa D148. Tách việc gửi review theo D85 khỏi nghiệm thu release. Giữ PB-02, P08, PA-01 FAIL trong lịch sử, J03 mở và mọi kiểm tra cần thiết bị trong Pending Hardware QA. Không merge, deploy, publish hoặc mở 12B.
+
+[Phương án triển khai](RENDERING.md) ghi nhớ thất bại theo từng mức trong phiên Auto, chờ lâu hơn khi lặp lại và thử sớm khi sức tải cải thiện bền vững. Giữ điều kiện PF-04, ưu tiên chọn tay, không ghi thêm vào save. Xác minh lại thông số thử bằng phần cứng trước nghiệm thu.

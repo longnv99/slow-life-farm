@@ -8,6 +8,7 @@ import { arc, flightTime } from '../../src/fishing/cast'
 import { teaSet } from '../../src/render/tea'
 import { hearth, teaTables, serving } from '../../src/world/fixtures'
 import { hands } from '../../src/render/hands'
+import { disposeScene } from '../../src/render/graphics'
 import { land, player } from '../../src/world/layout'
 
 function scene(slot: number, fov = 70) {
@@ -1054,4 +1055,31 @@ it('VA-09 C08 emits one spatial cue per visible struggle at the retracted float'
   f.cancel()
   frame()
   expect(tackle.struggle).toBeUndefined()
+})
+
+it.each(['flowers','ornament'])('PF-04 keeps the %s grip without retaining retired room geometry', kind => {
+  const { rig, session, camera, pose } = scene(0)
+  if (kind === 'flowers') session.fixtures.preview = { ...session.fixtures.flowers }
+  else expect(session.decor.lift('vase', [])).toBe(true)
+  const placement = session.fixtures.preview ?? session.decor.held
+  for (const name of ['before', 'after']) {
+    const mesh = new Mesh()
+    mesh.name = name
+    let disposals = 0
+    mesh.geometry.addEventListener('dispose', () => disposals++)
+    rig.update(camera, pose, session, 0, 1/60, 0, true, 0, false,
+      kind === 'flowers' ? mesh : undefined, undefined, undefined, undefined,
+      kind === 'ornament' ? mesh : undefined)
+    const held = rig.group.getObjectByName(name) as Mesh
+    expect(held.visible).toBe(true)
+    expect(held).not.toBe(mesh)
+    expect(held.geometry).toBe(mesh.geometry)
+    expect(held.material).toBe(mesh.material)
+    rig.detachRoomProps()
+    expect(held.parent).toBeNull()
+    expect(disposals).toBe(0)
+    expect(session.fixtures.preview ?? session.decor.held).toBe(placement)
+    disposeScene(new Group().add(mesh))
+    expect(disposals).toBe(1)
+  }
 })

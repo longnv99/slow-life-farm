@@ -556,6 +556,13 @@ export function hands() {
     left.finish(dt)
     right.finish(dt)
   }
+  // These clones borrow geometry and materials from the current room. The
+  // room disposes them. Keep grip, motion and gameplay state in the rig.
+  function detachRoomProps() {
+    carried?.removeFromParent()
+    offering?.removeFromParent()
+    carried = offering = source = undefined
+  }
   function hideCarried() {
     if (carried) carried.visible = false
     platter.visible = false
@@ -701,6 +708,7 @@ export function hands() {
     right,
     tools,
     uncover,
+    detachRoomProps,
     update,
     ripple: line.ripple,
     wake: line.wake,

@@ -20,7 +20,7 @@ Giữ mốc vertical slice sau 04 và alpha sau 06. Đây là phạm vi đã tri
 
 ## Kế tiếp và ước lượng
 
-Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12**. Beta sau 10, ứng viên sau 11.5 và gate 11, release theo REL. Chỉ định hướng Vercel static.
+Tuyến chính **06 → 06A → 06B → 07 → 08 → 09 → 10 → 11 → 12A → 12B**. Beta sau 10, ứng viên sau 11.5 và gate 11, release theo REL. Chỉ định hướng Vercel static.
 
 Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần độc lập được giao, có điểm dừng và mốc xét lại. Release Acceptance giữ nguyên mọi gate, thiết bị và ngưỡng. Chỉ hoãn phần cần máy thật tới 11 hoặc trước release, ghi UNVERIFIED theo [QA](QUALITY_ASSURANCE.md). **[D88](DECISIONS.md) chỉ mở 09.0A** sau khi chủ dự án duyệt VA-00 tại `b5c195a`. [D89](DECISIONS.md) chỉ bổ sung một lượt ổn định 09.0A từ `bff7a97`. [VA-00A PARTIAL](evidence/09.0A-stabilization/README.md). [D90](DECISIONS.md) chỉ mở [mẫu 09.1A](evidence/09.1A/README.md), đã được chủ dự án duyệt hình theo [D92](DECISIONS.md). [D93](DECISIONS.md) mở riêng 09.1B trên mẫu đã duyệt, đã được duyệt hình theo [D94](DECISIONS.md). VA-01 PARTIAL. [09.2](../phases/09.2-vegetation.md) chia thành A thông, B cỏ, C hoa và D gió, tương tác, phân bố, LOD. [D95](DECISIONS.md) cho phép nhân rộng thông sau tự đánh giá mẫu A. [D96](DECISIONS.md) duyệt mỹ thuật thông và chỉ mở có điều kiện [09.2B](evidence/09.2B/README.md). [D97](DECISIONS.md) duyệt mỹ thuật B và giao riêng [09.2C](../phases/09.2-vegetation.md). [D98](DECISIONS.md) duyệt mỹ thuật C, cho phép D và xét VA-02 tích lũy. [D99](DECISIONS.md) duyệt D và tổng thể A–D. [VA-02 PARTIAL](evidence/09.2D-PA01/README.md). [D100](DECISIONS.md) xác nhận VA02D-01 tại 726f8d1 trong phạm vi đã thử, chỉ giao [mẫu cửa kho](evidence/09.3-store/README.md) theo D85. [D101](DECISIONS.md) duyệt mỹ thuật mẫu. [D102](DECISIONS.md) giao nhân rộng theo D85. [VA-03 PARTIAL](evidence/09.3/README.md), đã duyệt hình tại 79e6c81. [D103](DECISIONS.md) giao riêng 09.3A theo D85. [VA-03A PARTIAL](evidence/09.3A/README.md), D105 duyệt hình tay. D106 giao riêng [09.4](evidence/09.4/README.md) có điều kiện. VA-04 PARTIAL. D91 áp dụng quy tắc chọn bằng chứng cho mọi phase.
 
@@ -33,7 +33,8 @@ Theo [D85–D87](DECISIONS.md), Development Acceptance chỉ cho phép phần đ
 | [09 · Visual Overhaul & Immersion](../phases/09-visuals.md) | 08 PARTIAL, D87 cho 09.0, D88 cho 09.0A | Chốt mẫu, nền đồ họa, nâng từng nhóm và kiểm chi phí khi ghép. Đã tách 09.3A. Bổ sung nhà và mở phiên trước 09.9. | XL · 20–32 |
 | [10 · UI/UX Overhaul](../phases/10-ux.md) | 09 | Kiểm độ đọc trên cảnh thật và mọi luồng. Thêm Mouse Look, nối menu với H17. | L · 9–14 |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | 10 | Profile lại toàn bộ nội dung trước tối ưu và preset. Giữ xác minh máy thật cho gate phát hành. | XL · 6–12 |
-| [12 · Release & Deployment](../phases/12-release.md) | 11 | Chốt dist, license, smoke, backup. Deployment cần phép riêng. | M · 1–2 |
+| [12A · Personal Release Preparation](../phases/12-release.md) | Báo cáo 11.5, D148 | Build, preview, license, smoke, backup, rollback cá nhân. | M |
+| [12B · Public Release và Hardware QA](../phases/12-release.md) | 12A, gate 11 và quyền riêng | Hoãn, giữ xác minh máy thật và REL. | M |
 
 Ước tính quy mô 09–12 theo danh mục hiện tại là **36–60 phiên**. Từ 09.8A đến hết 12 còn **24–40 phiên** theo kế hoạch, gồm 7–10 cho A/B/C, 1–2 cho review 09.9, 9–14 cho 10, 6–12 cho 11 và 1–2 cho 12. Một phiên quy ước 2–4 giờ tập trung. Quota tương đối dựa trên số vòng đọc mã, dựng mẫu, so hình, sửa và kiểm chứng, không quy đổi thành số token hoặc tiền. Thời gian chờ duyệt, thiết bị, làm asset ngoài và các phiên bổ sung để xử lý lỗi hay xét gate cha tính riêng. Ước tính lại sau mẫu mặt bằng A và trước mỗi bước. Không gộp quyền thực hiện các bước để khớp ước tính.
 
@@ -75,12 +76,14 @@ D103 đã chọn thực hiện [09.3A](../phases/09.3A-hands.md) riêng. Đối 
 | [10.3](../phases/10.3-gameplay.md) | Gameplay UI | 10.2 | UI-03 | Hoàn tất hoạt động và xem kết quả mà không phải đoán giao dịch. | 1–2 · Cao |
 | [10.4](../phases/10.4-mobile.md) | Mobile Controls & Responsive Design | 10.3 | UI-04 | Dùng được bằng hai tay và các kiểu cầm khác nhau. | 1–2 · Cao |
 | [10.5](../phases/10.5-accessibility.md) | Accessibility & Interaction Polish | 10.4 | UI-05 | Kiểm tra khả năng tiếp cận và giảm thao tác dư trên toàn luồng. | 1–2 · Vừa |
-| [11.0](../phases/11.0-profiling.md) | Performance Audit & Profiling | 10 | PF-00 | Tìm chi phí có thể tái hiện trên bản có đủ nội dung. | 1–2 · Cao |
-| [11.1](../phases/11.1-cpu.md) | CPU & Game Loop | 11.0 | PF-01 | Giảm công việc lặp ở simulation và UI. | 1–2 · Cao |
+| 11.0A | Cloud Testing Optimization | 10, D148 | D108 | Fixture và replay độc lập GPU. | 1 |
+| [11.0B](../phases/11.0-profiling.md) | Performance Audit & Profiling | 11.0A | PF-00 | Tìm chi phí có thể tái hiện trên bản có đủ nội dung. | 1–2 · Cao |
+| [11.1](../phases/11.1-cpu.md) | CPU & Game Loop | 11.0B | PF-01 | Giảm công việc lặp ở simulation và UI. | 1–2 · Cao |
 | [11.2](../phases/11.2-gpu.md) | GPU & Rendering | 11.1 | PF-02 | Giảm chi phí vẽ vẫn giữ trải nghiệm đã duyệt. | 1–2 · Cao |
 | [11.3](../phases/11.3-memory.md) | Memory & Asset Loading | 11.2 | PF-03 | Giới hạn bộ nhớ và thời gian vào game. | 1–2 · Cao |
 | [11.4](../phases/11.4-quality.md) | Adaptive Graphics Quality | 11.3 | PF-04 | Tự điều chỉnh theo khả năng thực và cho phép chọn tay. | 1–2 · Cao |
 | [11.5](../phases/11.5-regression.md) | Regression, Stress & Stability Testing | 11.4 | PF-05 | Xác nhận bản ứng viên trước phát hành. | 1–2 · Rất cao |
-| [12](../phases/12-release.md) | Release & Deployment | 11 | REL-01–04 | Bản phát hành, license, backup, smoke và quyền deploy riêng. | 1–2 · Cao |
+| [12A](../phases/12-release.md) | Personal Release Preparation | 11.5, D148 | REL-01–03 | Bản cá nhân, license, backup và smoke Cloud. | 1 · Cao |
+| [12B](../phases/12-release.md) | Public Release và Hardware QA | 12A, gate 11 | REL-01–04 | Hoãn. Máy thật, xác minh quyền, cần duyệt deploy riêng. | 1–2 · Cao |
 
 Hiệu năng theo dõi từ 06A theo D75, không chờ 11. Chọn T và P độc lập cho từng bước. Lỗi nền phải tái hiện và phân loại trước khi đo mức cải thiện. Giữ điều kiện [QA](QUALITY_ASSURANCE.md) và [ngân sách](PERFORMANCE_BUDGET.md) trong mọi bước.

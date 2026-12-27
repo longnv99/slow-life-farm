@@ -1,3 +1,4 @@
+import { isLevel, type Quality } from '../render/adaptive'
 import { defaultMix, validMix, type Mix } from '../audio/mixer'
 import { cameraMotion, storage } from '../config'
 import { player } from '../world/layout'
@@ -14,7 +15,7 @@ export function appliedMotion(m: Motion, system: boolean) {
     hearth: global || !m.hearth, hands: global || !m.hands }
 }
 
-type Settings = Partial<Motion> & { wake?: boolean; audio?: Mix; sensitivity: number; assist?: boolean; haptics?: boolean; steady?: boolean; fov?: number; dynamicFov?: boolean; controls?: Controls }
+type Settings = Partial<Motion> & { quality?: Quality; wake?: boolean; audio?: Mix; sensitivity: number; assist?: boolean; haptics?: boolean; steady?: boolean; fov?: number; dynamicFov?: boolean; controls?: Controls }
 
 function valid(data: unknown): data is Settings {
   return (
@@ -29,6 +30,7 @@ function valid(data: unknown): data is Settings {
     (!('fov' in data) || (typeof data.fov === 'number' &&
       data.fov >= cameraMotion.minFov && data.fov <= cameraMotion.maxFov)) &&
     (!('dynamicFov' in data) || typeof data.dynamicFov === 'boolean') &&
+    (!('quality' in data) || data.quality === 'auto' || isLevel(data.quality)) &&
     (!('wake' in data) || typeof data.wake === 'boolean') &&
     (!('haptics' in data) || typeof data.haptics === 'boolean') &&
     (!('assist' in data) || typeof data.assist === 'boolean') &&
@@ -44,7 +46,7 @@ function read() {
 }
 
 export function loadSettings() {
-  const defaults = { ...defaultsMotion, wake: true, audio: defaultMix, sensitivity: 1, assist: false, haptics: true, legacy: false, steady: false, fov: player.fov, dynamicFov: false, controls: defaultControls }
+  const defaults = { ...defaultsMotion, quality: 'auto' as Quality, wake: true, audio: defaultMix, sensitivity: 1, assist: false, haptics: true, legacy: false, steady: false, fov: player.fov, dynamicFov: false, controls: defaultControls }
   try {
     const saved = read()
     const data = saved?.data
@@ -54,6 +56,7 @@ export function loadSettings() {
     return {
       reduction, cameraStill: data?.cameraStill ?? false, nature: data?.nature ?? true,
       hearth: data?.hearth ?? true, hands: data?.hands ?? true,
+      quality: data?.quality ?? 'auto' as Quality,
       wake: data?.wake ?? true,
       audio: data?.audio ?? defaultMix,
       sensitivity: data?.sensitivity ?? 1,
@@ -73,7 +76,7 @@ export function loadSettings() {
 }
 
 export function saveSettings(sensitivity: number, assist = false, steady = false, expected?: number,
-  camera?: Pick<Settings, keyof Motion | 'haptics' | 'wake' | 'fov' | 'dynamicFov' | 'controls' | 'audio'>) {
+  camera?: Pick<Settings, keyof Motion | 'quality' | 'haptics' | 'wake' | 'fov' | 'dynamicFov' | 'controls' | 'audio'>) {
   try {
     const previous = read()
     if (expected !== undefined && expected !== (previous?.revision ?? 0)) return false
@@ -89,6 +92,7 @@ export function saveSettings(sensitivity: number, assist = false, steady = false
           nature: camera?.nature ?? previous?.data.nature ?? true,
           hearth: camera?.hearth ?? previous?.data.hearth ?? true,
           hands: camera?.hands ?? previous?.data.hands ?? true,
+          quality: camera?.quality ?? previous?.data.quality ?? 'auto',
           wake: camera?.wake ?? previous?.data.wake ?? true,
           audio: camera?.audio ?? previous?.data.audio ?? defaultMix,
           controls: camera?.controls ?? previous?.data.controls ??

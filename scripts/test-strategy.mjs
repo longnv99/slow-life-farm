@@ -23,8 +23,8 @@ export const modules = {
   loading:   [2, '', 'loading', 'scene animals inventory'],
   infra:     [2, '', 'loading', 'movement'],
   save:      [2, 'save farm-session inventory migration', 'inventory', 'farm animals depth fishing contact controls'],
-  clock:     [2, 'loop farm-session movement', 'movement', 'farm animals depth fishing controls camera contact'],
-  session:   [2, 'farm-session contact', 'farm inventory', 'animals depth fishing contact target hands controls fixtures'],
+  clock:     [2, 'replay loop farm-session movement', 'movement', 'farm animals depth fishing controls camera contact'],
+  session:   [2, 'replay farm-session contact', 'farm inventory', 'animals depth fishing contact target hands controls fixtures'],
   shell:     [2, 'input controls camera graphics', 'scene loading', 'controls camera inventory movement target contact hands farm fishing animals depth fixtures'],
   depth:     [2, 'expansion', 'depth', ''],
   gardenTool:[2, 'hands gardening contact', 'hands gardening contact target', ''],
@@ -37,6 +37,8 @@ export const modules = {
 }
 
 const rules = [
+  [/^vercel\.json$/, 'infra'],
+  [/^src\/render\/adaptive\.ts$/, 'shell'],
   [/^(src\/(render|assets)\/|public\/).*\.(webp|jpe?g|png|avif|ktx2)$/i, 'artwork'],
   [/^src\/(core\/(environment|weather|meteo)\.ts|ui\/(Weather\.tsx|weather\.css))$/, 'environment'],
   [/^src\/(world\/decor\.ts|render\/decor\.ts|ui\/(Homestead\.tsx|homestead\.css))$/, 'decor'],

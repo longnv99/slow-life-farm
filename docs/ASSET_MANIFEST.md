@@ -1,5 +1,13 @@
 # Asset manifest
 
+## 11 và 12A · D149
+
+[Manifest 833eced](evidence/12A/hotfix/manifest.json) thay HTML và hai chunk JS so với D148. 62 tệp còn lại khớp từng SHA-256. Không thay asset, giấy phép hay dependency. [Chẩn đoán và bản thử riêng](evidence/11/hotfix/README.md) giữ ngoài dist mọi tệp QA.
+
+## 11 và 12A · D148
+
+[Ảnh và phép đo](evidence/11/README.md) từ game trong Chromium Cloud và fixture Node, ngoài dist. Không đổi hình nguồn hoặc âm. [Manifest 65 tệp](evidence/12A/manifest.json) đối chiếu SHA-256 với tệp nguồn khi sao chép và ghi riêng kích thước gzip. Cả 13 biểu tượng V3.3 khớp từng hash với D135. [Ghi công](../public/credits.txt) là tệp public mới duy nhất. Giữ hai OFL. [Rà soát](evidence/12A/README.md) còn mở notice @react-three/fiber, quyền phân phối hình được cung cấp và điều kiện dịch vụ trước public.
+
 ## 10.5 · D147 · Final QA
 
 [Ba WebP bố cục từ PNG lượt D, hai WebP từ khung video UI-04 và một clip bàn phím](evidence/10.5/final/README.md) của production Chromium Cloud. WebP 94, MP4 H.264 CRF 18 không âm. Chỉ phục vụ QA. Không thêm asset runtime, dependency hay giấy phép.
@@ -469,3 +477,7 @@ Mỗi mục mới cần ID riêng, phiên bản, đường dẫn nội bộ, URL
 [highlandPine.webp](../src/render/highlandPine.webp) · nguồn nội bộ do dự án sinh ngoại tuyến, seed 31968, được sửa và phân phối cùng game. Không ảnh ngoài, không phụ thuộc runtime mới. Vân sớm/muộn, sợi, 9 mắt, nhiễu liên tục và pha biên hai chiều. Một ô 1024×512 sRGB thay canvas cùng kích thước, không chứa bóng của nẹp cửa kho. Dùng chung ba preset. Giữ nguyên atlas riêng của D101.
 
 - 123.158 byte, SHA-256 67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e. [Tiết diện và UV](../src/render/timber.ts) theo mét, [chi tiết động](../src/render/joinery.ts) theo proxy. Tổng dist tăng 132.856 byte so D101, truyền lạnh tới điều khiển tăng 126.926 byte. [Hash build và ảnh](evidence/09.3/images.json) · [chi phí](evidence/09.3/cost.json). Tám ảnh WebP và clip WebM từ gameplay chỉ cho QA, ngoài build. Không đổi giấy phép hoặc dữ liệu nguồn D101.
+
+### D148 · 11.3
+
+Không đổi nguồn, quyền hay bytes ảnh. Hai WebP highlandPine và storePine dùng chung logic tải, texture thuộc cảnh, giữ vertex color khi mất file. [Manifest và chi phí](evidence/11/README.md).

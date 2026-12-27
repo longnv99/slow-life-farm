@@ -1,0 +1,458 @@
+{
+  "dist": "76d061707a883613dd58242cce98301e0938bb27e074e5ef24dbb150398a18d5",
+  "bytes": 3741991,
+  "packages": 18,
+  "files": [
+    {
+      "path": "Be-Vietnam-Pro.txt",
+      "origin": "public/Be-Vietnam-Pro.txt",
+      "hash": "0bd4db1cda123af9d91794b0f98324b7d7d81aef0fcaf78c433160153f2c6f25",
+      "bytes": 6476,
+      "gzip": 2073
+    },
+    {
+      "path": "Lobster-Two.txt",
+      "origin": "public/Lobster-Two.txt",
+      "hash": "074d729e33f888216435667cc2714903a9392620158f6cb103c0aa0fa4f7309d",
+      "bytes": 4773,
+      "gzip": 2011
+    },
+    {
+      "path": "assets/Lake-DOxqElCI.js",
+      "hash": "310ae7bea7d428229ec846cf84a04f9e1eefa82d731ce99c9f44d9a1ad94b732",
+      "bytes": 1242460,
+      "gzip": 368994
+    },
+    {
+      "path": "assets/backGold-CjwvCkGU.webp",
+      "origin": "src/ui/cozy/backGold.webp",
+      "hash": "473890cac89a21868986a3f52063394c25719d1e4a6b3098df4c88b553b91159",
+      "bytes": 6404,
+      "gzip": 6266
+    },
+    {
+      "path": "assets/bag-CkyydJsS.webp",
+      "origin": "src/ui/cozy/bag.webp",
+      "hash": "df9df9947c2b88f4c587ce5d42362f4000aafaf6c046f373698010fbf3e76d19",
+      "bytes": 17440,
+      "gzip": 17468
+    },
+    {
+      "path": "assets/basket-BL73vpU8.webp",
+      "origin": "src/ui/cozy/basket.webp",
+      "hash": "80eb4db21bfbdc05bc84326d39a0a6c19cbed10bb6de9fb4c6ccac7dfcc1b237",
+      "bytes": 20678,
+      "gzip": 20706
+    },
+    {
+      "path": "assets/be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2",
+      "origin": "src/ui/cozy/fonts/be-vietnam-pro-latin-500-normal.woff2",
+      "hash": "b621f77d35f777023aa11ca524462d511b4b28a813adbc0e9d15a10fc61dfe4e",
+      "bytes": 21892,
+      "gzip": 21920
+    },
+    {
+      "path": "assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2",
+      "origin": "src/ui/cozy/fonts/be-vietnam-pro-latin-700-normal.woff2",
+      "hash": "a193dd87699bd2e18ddf72dc271493ea82a23dad9f5c334d9f2a257b1e05fc30",
+      "bytes": 22152,
+      "gzip": 22180
+    },
+    {
+      "path": "assets/be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2",
+      "origin": "src/ui/cozy/fonts/be-vietnam-pro-vietnamese-500-normal.woff2",
+      "hash": "86341610cbe907eecf461c9159c168d5efb52bb1a33963813a08f520555d8e66",
+      "bytes": 12172,
+      "gzip": 12195
+    },
+    {
+      "path": "assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2",
+      "origin": "src/ui/cozy/fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
+      "hash": "4f58af2d1c3e28a9ba14c51c82db2751d78344b75bdcb34de24a1031ebe59da6",
+      "bytes": 12468,
+      "gzip": 12491
+    },
+    {
+      "path": "assets/berries-CYU8vdD_.webp",
+      "origin": "src/ui/cozy/berries.webp",
+      "hash": "21e04a67bb206dd7c775c55e703ee8eb9880507828854fb6cc77b1042c3dd1bc",
+      "bytes": 39476,
+      "gzip": 39509
+    },
+    {
+      "path": "assets/book-CBZ7wenB.webp",
+      "origin": "src/ui/cozy/book.webp",
+      "hash": "69c2f6cd5911c51297659e152c395a644918d3248ba08b06a584fc4b349b67b1",
+      "bytes": 17298,
+      "gzip": 17326
+    },
+    {
+      "path": "assets/cabbage-CRbgnF4l.webp",
+      "origin": "src/ui/cozy/cabbage.webp",
+      "hash": "3b5f864bf664eedf0b476e66feb8967e5d1546ce537ce882157a4977eb901043",
+      "bytes": 17828,
+      "gzip": 17856
+    },
+    {
+      "path": "assets/cancelGold-Bp08Ytfe.webp",
+      "origin": "src/ui/cozy/cancelGold.webp",
+      "hash": "1c66eece2e4dee1c1902d09b074f7e41978cdcedb3d4cc610db2b4f9c9283047",
+      "bytes": 9250,
+      "gzip": 9107
+    },
+    {
+      "path": "assets/carrot-BQYVashv.webp",
+      "origin": "src/ui/cozy/carrot.webp",
+      "hash": "aa176dea59c5706822f3c301ba4516a6434cdffcfba061d8e3098579ff2c9542",
+      "bytes": 17490,
+      "gzip": 17508
+    },
+    {
+      "path": "assets/chest-DYu34b1k.webp",
+      "origin": "src/ui/cozy/chest.webp",
+      "hash": "6a44be4bdacf6c0efd874ddc24f212799220f07dd8ecadc018d1b28eac0431f0",
+      "bytes": 16294,
+      "gzip": 16317
+    },
+    {
+      "path": "assets/closedGold-B6lshsPZ.webp",
+      "origin": "src/ui/cozy/closedGold.webp",
+      "hash": "cc0446e424bf29b80e053ed4f3b2505d295bbf8ed7a32118c63936e2bd0f5924",
+      "bytes": 7424,
+      "gzip": 7288
+    },
+    {
+      "path": "assets/coin-BZ7n8hrf.webp",
+      "origin": "src/ui/cozy/coin.webp",
+      "hash": "40ab2396c8410f1e4c6f7983658e60782b9adcd6ab39b3a1939277549cb6e8f7",
+      "bytes": 15718,
+      "gzip": 15741
+    },
+    {
+      "path": "assets/controls-D5izNIff.webp",
+      "origin": "src/ui/cozy/controls.webp",
+      "hash": "6c1c0f27ae876a54c69bd27fc7225ee3db81f2b237932a5b43855da332a65190",
+      "bytes": 9916,
+      "gzip": 9939
+    },
+    {
+      "path": "assets/egg-BCMLUEJN.webp",
+      "origin": "src/ui/cozy/egg.webp",
+      "hash": "9eb214d70662f0623fdba7dd1e0a9d7084f8d15985c2134e264b93d1656e6347",
+      "bytes": 10188,
+      "gzip": 10211
+    },
+    {
+      "path": "assets/expandGold-BX8LIl95.webp",
+      "origin": "src/ui/cozy/expandGold.webp",
+      "hash": "4afeede7c89e1e3ad1b58900ff5403db0303ffb565ac6c7b04b2a04e8afb807b",
+      "bytes": 9600,
+      "gzip": 9463
+    },
+    {
+      "path": "assets/eyeGold-C2PnyZoA.webp",
+      "origin": "src/ui/cozy/eyeGold.webp",
+      "hash": "15e83c0099a82df9248cf7300b296e75c73045487368a1ce421c6b1f7e73c387",
+      "bytes": 7788,
+      "gzip": 7650
+    },
+    {
+      "path": "assets/feather-Dlk6KUeM.webp",
+      "origin": "src/ui/cozy/feather.webp",
+      "hash": "add5d74552241da1920f0b64089d4ee7da0cd54be195b78d64feec875cde3b42",
+      "bytes": 15412,
+      "gzip": 15435
+    },
+    {
+      "path": "assets/fertilizer-Dsc_gdCl.webp",
+      "origin": "src/ui/cozy/fertilizer.webp",
+      "hash": "f4b663b783eb7a3ec60fd44cfc01c70255b6b9b808fae59ce938702f1181671b",
+      "bytes": 19186,
+      "gzip": 19214
+    },
+    {
+      "path": "assets/fish-D3_v6WtR.webp",
+      "origin": "src/ui/cozy/fish.webp",
+      "hash": "b3f3cd75d3249f5bc68c865527bb0f6d130eefb1e7a8e3daa2fdb7de6062f073",
+      "bytes": 10834,
+      "gzip": 10857
+    },
+    {
+      "path": "assets/flowers-Wj9uaBd5.webp",
+      "origin": "src/ui/cozy/flowers.webp",
+      "hash": "066976887b7bb89383bd39cb7445203efd49711c3b91ea9d7e361782d5fc96aa",
+      "bytes": 15816,
+      "gzip": 15839
+    },
+    {
+      "path": "assets/gear-DnMR_BdJ.webp",
+      "origin": "src/ui/cozy/gear.webp",
+      "hash": "c84912904468044760fb267a6d9e8e5e80b4d894252f957e686e7e75730df511",
+      "bytes": 18808,
+      "gzip": 18836
+    },
+    {
+      "path": "assets/graphics-C5b2YAAh.webp",
+      "origin": "src/ui/cozy/graphics.webp",
+      "hash": "403b12d59054da3885186e3416717c918feb6da9fe5cfe54526a79f821597bd4",
+      "bytes": 20270,
+      "gzip": 20298
+    },
+    {
+      "path": "assets/hand-Dndf3k1Z.webp",
+      "origin": "src/ui/cozy/hand.webp",
+      "hash": "838809d70a0c25e32d278f32c9b693bbde650eddfbed6965c40ead1297550551",
+      "bytes": 12830,
+      "gzip": 12853
+    },
+    {
+      "path": "assets/hen-BBIZCued.webp",
+      "origin": "src/ui/cozy/hen.webp",
+      "hash": "f1c124015458d8cd0f7a51b1a21cb879fe95a74e8b267cd5c7ff97d9ae5cbd09",
+      "bytes": 17556,
+      "gzip": 17584
+    },
+    {
+      "path": "assets/highlandPine-nDhTnBy7.webp",
+      "origin": "src/render/highlandPine.webp",
+      "hash": "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e",
+      "bytes": 123158,
+      "gzip": 123216
+    },
+    {
+      "path": "assets/hoe-DCJ6xAx2.webp",
+      "origin": "src/ui/cozy/hoe.webp",
+      "hash": "17438c0f5a5eff2052f09185ea94f8deeceb130eb090c7b01195f914654a8c87",
+      "bytes": 11908,
+      "gzip": 11931
+    },
+    {
+      "path": "assets/home-CWSRO6UW.webp",
+      "origin": "src/ui/cozy/home.webp",
+      "hash": "fe84cfd8c1db8ae1b683c6e1690143f4a9249da6a2cceac00f2a5f063bbb98db",
+      "bytes": 21620,
+      "gzip": 21648
+    },
+    {
+      "path": "assets/index-9Zk128YL.css",
+      "hash": "faf60854ed932f4dad09469e85ce1592ff23c3463bcef616434d164626662799",
+      "bytes": 138825,
+      "gzip": 27742
+    },
+    {
+      "path": "assets/index-CtLcRSdD.js",
+      "hash": "1b8f2431d81993ec4e30e50f1e1f59f5eaf214e99fe07e6560b8c8d68b75d2fd",
+      "bytes": 457561,
+      "gzip": 152952
+    },
+    {
+      "path": "assets/inspect-DHywtwqg.webp",
+      "origin": "src/ui/cozy/inspect.webp",
+      "hash": "3131a01365b45b9e7f06a01c722af1b4dcca8fa0c04462341b6fbf7157ab12c2",
+      "bytes": 12532,
+      "gzip": 12555
+    },
+    {
+      "path": "assets/landing-D88eTowq.webp",
+      "origin": "src/ui/landing.webp",
+      "hash": "87d0c1336a4fa99b1e0744845a3ce620c01a4a86555e4e1b5fc7e39f3f55adaa",
+      "bytes": 471646,
+      "gzip": 471809
+    },
+    {
+      "path": "assets/leap-BPONvw8e.webp",
+      "origin": "src/ui/cozy/leap.webp",
+      "hash": "f178bc6cd3db8c60f8f211f6d06cbcf3ece9dab2f29760dbeef99bdbc64600b2",
+      "bytes": 9238,
+      "gzip": 9107
+    },
+    {
+      "path": "assets/leaves-CMgNB7Q1.webp",
+      "origin": "src/ui/cozy/leaves.webp",
+      "hash": "6595ce78e04ccbc9652990151c2743f404221d624ad48d8695f0f52db6ab9a6d",
+      "bytes": 8300,
+      "gzip": 8323
+    },
+    {
+      "path": "assets/lettuce-CDPVTT8j.webp",
+      "origin": "src/ui/cozy/lettuce.webp",
+      "hash": "f9d0dbaece201ba89fd8717a734b9ee936beb20da3390267b80f87228d556423",
+      "bytes": 16996,
+      "gzip": 17024
+    },
+    {
+      "path": "assets/lobster-two-latin-700-italic-CE_ej4mO.woff2",
+      "origin": "src/ui/cozy/fonts/lobster-two-latin-700-italic.woff2",
+      "hash": "e55a402b7caa9098a14bf4372b6d1bce3e35443f20217379997555ae369617a1",
+      "bytes": 45508,
+      "gzip": 45015
+    },
+    {
+      "path": "assets/milk-CuZJOQ7v.webp",
+      "origin": "src/ui/cozy/milk.webp",
+      "hash": "1e5ca833671d08bf4d427d9daec35f5da12a57fbb2c0de731fa59930e5845550",
+      "bytes": 10136,
+      "gzip": 10159
+    },
+    {
+      "path": "assets/moreGold-D7P6uIMP.webp",
+      "origin": "src/ui/cozy/moreGold.webp",
+      "hash": "4559bfe99adac6974d136f7e3543e72643d6fff3664b598bb3358b04e18577fa",
+      "bytes": 5626,
+      "gzip": 5489
+    },
+    {
+      "path": "assets/pauseGold-DbzGXANk.webp",
+      "origin": "src/ui/cozy/pauseGold.webp",
+      "hash": "83e8fc6bcb02724de59d936e215ac78d99ee7e28dea4d4ef059f41f7904ca97f",
+      "bytes": 8436,
+      "gzip": 8303
+    },
+    {
+      "path": "assets/playGold-ivQ94puc.webp",
+      "origin": "src/ui/cozy/playGold.webp",
+      "hash": "d9dbb188183a56c9115364bc20840b05c1384e7c2c3705ef9448db4b307e04f7",
+      "bytes": 7702,
+      "gzip": 7560
+    },
+    {
+      "path": "assets/potato-DTWHvxW3.webp",
+      "origin": "src/ui/cozy/potato.webp",
+      "hash": "c54f95ddde9f91c9131c2ab1f802f5bfd0836de6278da8b856b8c17d2efcc595",
+      "bytes": 12944,
+      "gzip": 12967
+    },
+    {
+      "path": "assets/pumpkin-3bx4ddvu.webp",
+      "origin": "src/ui/cozy/pumpkin.webp",
+      "hash": "4aadf19beb2108dba313e2447eb22b0198d4fe3c3653bc051b311700de8bf71c",
+      "bytes": 17040,
+      "gzip": 17068
+    },
+    {
+      "path": "assets/reelIn-CoxlZb1B.webp",
+      "origin": "src/ui/cozy/reelIn.webp",
+      "hash": "5f0ef7c1a8de97c134399d50a7b6f7b8471fc77739c85a341cacb6cffb90ee46",
+      "bytes": 9866,
+      "gzip": 9730
+    },
+    {
+      "path": "assets/resetGold-XqeYuk40.webp",
+      "origin": "src/ui/cozy/resetGold.webp",
+      "hash": "c2be183c19676fb32b5c687640144d2453884fa08c209f1c8f5be4a52cb7258b",
+      "bytes": 9720,
+      "gzip": 9581
+    },
+    {
+      "path": "assets/rod-9llUkk4-.webp",
+      "origin": "src/ui/cozy/rod.webp",
+      "hash": "aff0beeb56c6322cbd0101814203a5cd3d48bae76e9815278b4f05551f813f0c",
+      "bytes": 17580,
+      "gzip": 17608
+    },
+    {
+      "path": "assets/seed-jh8rCQ5l.webp",
+      "origin": "src/ui/cozy/seed.webp",
+      "hash": "92a228ff023ca6152f97acdab625e8b0283a355e850ed6b84a4fcb418bbc42c8",
+      "bytes": 12478,
+      "gzip": 12501
+    },
+    {
+      "path": "assets/shrinkGold-DYX16iZF.webp",
+      "origin": "src/ui/cozy/shrinkGold.webp",
+      "hash": "2be1eb9aaba4e85a11150cc0eee5ed4486e2a8bc0e65ae4e37b38d9b21c67598",
+      "bytes": 11868,
+      "gzip": 11739
+    },
+    {
+      "path": "assets/sound-BMoLAHPX.webp",
+      "origin": "src/ui/cozy/sound.webp",
+      "hash": "a64be9fd011c8fea35aab742762c776f81222d8c011a5cb1b410725b47b1893b",
+      "bytes": 16716,
+      "gzip": 16744
+    },
+    {
+      "path": "assets/sprint-bWsaTzsA.webp",
+      "origin": "src/ui/cozy/sprint.webp",
+      "hash": "eddd05eef696d5df113722115b3828844b080c7406848a927409212ea9491254",
+      "bytes": 7394,
+      "gzip": 7258
+    },
+    {
+      "path": "assets/sprout-BJWIfA5q.webp",
+      "origin": "src/ui/cozy/sprout.webp",
+      "hash": "464bea4d4fe73a8181f5c55bed80da8e54977e2426b6d16cc5e7654964f5e842",
+      "bytes": 17652,
+      "gzip": 17680
+    },
+    {
+      "path": "assets/storePine-D3Ses7la.webp",
+      "origin": "src/render/storePine.webp",
+      "hash": "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315",
+      "bytes": 289740,
+      "gzip": 289848
+    },
+    {
+      "path": "assets/strawberry-DDrVBzPq.webp",
+      "origin": "src/ui/cozy/strawberry.webp",
+      "hash": "f218c6528e55b05fe4c90855c81e3a5a9912990aded11d3ed6b5e8488d0154f4",
+      "bytes": 15730,
+      "gzip": 15753
+    },
+    {
+      "path": "assets/sun-DZYfogRH.webp",
+      "origin": "src/ui/cozy/sun.webp",
+      "hash": "6a401da871ada624e9cbfc07081589e46cfafd2b99bd16355e7921a820421583",
+      "bytes": 15256,
+      "gzip": 15279
+    },
+    {
+      "path": "assets/sunflower-DkLryZVV.webp",
+      "origin": "src/ui/cozy/sunflower.webp",
+      "hash": "1a047041bf024d4c41abf11b693da1e5dbb48c7373b271d9d822b5a9fe122b2e",
+      "bytes": 20108,
+      "gzip": 20136
+    },
+    {
+      "path": "assets/tall-BXl3E-Ya.webp",
+      "origin": "src/ui/tall.webp",
+      "hash": "09ef8382d3d0151bfe34a08a82427fcf80a1383b96fed2208362fc5e7cc46525",
+      "bytes": 187778,
+      "gzip": 187856
+    },
+    {
+      "path": "assets/tomato-C1yIrBYG.webp",
+      "origin": "src/ui/cozy/tomato.webp",
+      "hash": "b0bd154508b208976946ccad8af39fd62cbb5f43e7fe3bdade5589f4bf8b5102",
+      "bytes": 15248,
+      "gzip": 15271
+    },
+    {
+      "path": "assets/water-4G5jCffz.webp",
+      "origin": "src/ui/cozy/water.webp",
+      "hash": "bb2488074a601bed139f4658794861c7df0a7d20929bafb5e1544e8bcabe4105",
+      "bytes": 17102,
+      "gzip": 17130
+    },
+    {
+      "path": "credits.txt",
+      "origin": "public/credits.txt",
+      "hash": "ae243c9e874a4e0d68f6f73b7b1bab331722a9ae0c37b497f3771cc74225024b",
+      "bytes": 21778,
+      "gzip": 2495
+    },
+    {
+      "path": "index.html",
+      "hash": "4e135fa51b7104622fcac1de560a38381ac1cf2d298885f12f05b1536a5256c2",
+      "bytes": 586,
+      "gzip": 365
+    },
+    {
+      "path": "lake.svg",
+      "origin": "public/lake.svg",
+      "hash": "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe",
+      "bytes": 318,
+      "gzip": 235
+    }
+  ]
+}

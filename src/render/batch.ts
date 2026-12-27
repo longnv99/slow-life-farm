@@ -1,5 +1,6 @@
 import { awning, canopy } from '../world/shelter'
 import { chimney, entry, mattress, picture, sash } from '../world/cabin'
+import { woodMap } from './wood'
 import grain from './highlandPine.webp'
 import { timberSection } from './timber'
 import { hydrangeaGeometry, daisyGeometry } from './flowers'
@@ -7,7 +8,6 @@ import {
   BoxGeometry,
   BufferAttribute,
   CanvasTexture,
-  TextureLoader,
   Color,
   CylinderGeometry,
   DodecahedronGeometry,
@@ -77,9 +77,7 @@ export function createMaps(pending: Array<() => void>) {
     pending.push(() => paint(canvas))
     return map
   }
-  const wood: Texture = new TextureLoader().load(grain)
-  wood.colorSpace = SRGBColorSpace
-  wood.anisotropy = 4
+  const wood: Texture = woodMap(grain)
   wood.wrapS = wood.wrapT = RepeatWrapping
   return { wood, pine: pineTexture(), soil: tile(512, paintSoil) }
 }
@@ -469,6 +467,8 @@ export class Batch {
       }
       for (const region of regions.values()) add(shape, region, geo, mat)
     }
+    // Instance buffers and BatchJoint now own their own copies.
+    this.buckets.clear()
     return this.group
   }
 }

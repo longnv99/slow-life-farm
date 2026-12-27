@@ -125,3 +125,27 @@ test('08B W10 denied falls back without transmitting a local position', async ({
   expect(calls).toBe(1)
   expect(errors).toEqual([])
 })
+
+test('REL-01 cold forecast outage and disconnect keep local play available', {tag:'@cloud'}, async ({page, context}) => {
+  const calls:string[] = []
+  await page.route(api, route => {
+    calls.push(route.request().url())
+    return route.fulfill({status:503,json:{error:true}})
+  })
+  const errors:string[] = []
+  page.on('pageerror',error => errors.push(error.message))
+  await page.goto('/?quality=low')
+  await enterFarm(page)
+  await page.locator('footer').waitFor()
+  const hud = page.locator('.weather-hud')
+  await expect(hud).toContainText('Đà Lạt · Mô phỏng')
+  await expect(hud).toContainText('Không lấy được thời tiết')
+  expect(calls).toHaveLength(1)
+  await context.setOffline(true)
+  await expect(hud).toContainText('Ngoại tuyến')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button',{name:'Tiếp tục',exact:true})).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button',{name:'Tạm dừng',exact:true})).toBeEnabled()
+  expect(errors).toEqual([])
+})

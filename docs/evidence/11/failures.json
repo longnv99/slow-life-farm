@@ -1,0 +1,58 @@
+{
+  "run": "run-veDSuB",
+  "dist": "ae92fd774375e866f26c73322d639a29d4e8bd7d0824e4109a3f671de4a304c6",
+  "control": {
+    "diagnostic": true,
+    "events": [],
+    "errors": [],
+    "outcome": "page.waitForFunction: Timeout 15000ms exceeded."
+  },
+  "pa01": [
+    "51776 [wake] 51726 W gap=1692 z=0.000",
+    "53224 [wake] 53176 W gap=1451 z=-0.043",
+    "54830 [wake] 54781 W gap=1605 z=-0.178",
+    "56329 [wake] 56281 W gap=1500 z=-0.405",
+    "57890 [wake] 57842 W gap=1561 z=-0.627",
+    "59424 [wake] 59376 W gap=1534 z=-0.834",
+    "60851 [wake] 60800 W gap=1423 z=-1.056",
+    "62495 [wake] 62446 W gap=1647 z=-1.295",
+    "64284 [wake] 64201 W gap=1754 z=-1.507"
+  ],
+  "checks": {
+    "static": "PASS",
+    "test:strategy": "PASS",
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "vitest": "PASS",
+    "build": "PASS",
+    "measurement": "DEFERRED_HARDWARE"
+  },
+  "counts": {
+    "PASS": 61,
+    "FAIL": 3,
+    "BLOCKED_ENVIRONMENT": 0,
+    "DEFERRED_HARDWARE": 91,
+    "UNVERIFIED": 32,
+    "CACHED_PASS": 0
+  },
+  "failures": [
+    {
+      "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+      "status": "failed",
+      "duration": 69827,
+      "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/contact.spec.ts:32:5"
+    },
+    {
+      "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+      "status": "failed",
+      "duration": 68781,
+      "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/fishing.spec.ts:292:3"
+    },
+    {
+      "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+      "status": "failed",
+      "duration": 72473,
+      "error": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded.\n    at walk (tests/browser/support.ts:213:16)\n    at tests/browser/movement.spec.ts:31:7"
+    }
+  ]
+}

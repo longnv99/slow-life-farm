@@ -1,4 +1,19 @@
 # Known issues
+## 11 và 12A · D149 · PARTIAL
+
+- PF-04 · Đã sửa vòng lặp Vừa 60 / Cao 50 FPS và vật cầm còn tham chiếu phòng cũ. [Mô phỏng và hồi quy](evidence/11/hotfix/README.md) qua. Auto vẫn thăm dò định kỳ để phục hồi khi FPS bị giới hạn. Kiểm thêm máy lai, nhiệt, độ trễ thử lại và chi phí chuyển trước nghiệm thu.
+- PF-05 · [ddN8nc](evidence/11/hotfix/delta.json) vẫn FAIL PB-02, P08, PA-01 tại walk 12 s. Control 15 s chưa đo được W. Giữ J03, PA02-01, REL-02 và Pending Hardware QA. Chưa đóng lỗi từ kết quả mô phỏng.
+
+## 12A · D148 · PARTIAL
+
+[REL-02](evidence/12A/README.md) · @react-three/fiber 9.8.2 thiếu notice gốc trong gói cài, đã kèm thông tin tác giả và điều khoản MIT. Đối chiếu trước phân phối cùng quyền hình D131–135. Chưa có xác minh cấu hình trên hạ tầng Vercel. Tạm giới hạn ở thử riêng và backup trước, giữ mọi gate trước.
+
+## 11 · D148 · PARTIAL
+
+**PF-05 · OPEN** · [Ba FAIL gốc trên ứng viên](evidence/11/failures.json) và [đối chứng riêng](evidence/11/walk.json). Chậm tick dưới SwiftShader, vẫn cần kiểm hành trình đầy đủ trên GPU thật. Giữ J03 lần đầu và trần preset mở. Mốc xét lại trước nghiệm thu phần cứng hoặc phát hành. Không đổi D147.
+
+[Cloud11](evidence/11/README.md) giữ toàn bộ lịch sử bên dưới. Low mở đầu từng vượt 122/120 draw, sau gộp 116 ở mẫu đối chứng. Còn chi phí đổi mức, upload, GC, Vite cảnh báo chunk, J03, PA02-01 và FAIL tại walk. Cần đối chứng trên máy thật theo [gate 11](../phases/11-qa.md).
+
 
 ## 10.5 · UI-05 · D145–147 · PARTIAL
 

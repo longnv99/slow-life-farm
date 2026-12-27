@@ -105,3 +105,7 @@ Theo [D108](TEST_STRATEGY.md#cabin), P1 một lượt 30 s, P2 ba lượt 60 s m
 ### UI-02 · D139 · 10.2
 
 [Chi phí](evidence/10.2/qa.md) từ main 975ae53. Tổng JS/CSS sau minify 1793983 → 1806187 byte, gzip mức 6 tăng 4363 byte. P1 inventory 30 giây điều kiện shell102 DEFERRED_HARDWARE. Không có đối chứng GPU hoặc kết luận đạt ngân sách từ SwiftShader. Kiểm lại thời gian khung đầu, độ trễ phản hồi, H17 và chuyển panel trên máy đích ở 11.
+
+### Phase 11 · D148
+
+[Baseline và log Cloud](evidence/11/README.md) dùng đếm submission và replay tick để chọn tối ưu. Giữ nguyên trần và đầy đủ ma trận P3, chưa xác nhận trần thiết bị.

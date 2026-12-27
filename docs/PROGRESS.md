@@ -52,8 +52,20 @@
 | [10.3 · Gameplay UI](../phases/10.3-gameplay.md) | PARTIAL | [D142 · PR #28](evidence/10.3/final/README.md) · [QA cuối](evidence/10.3/final/qa.md) · [D141](DECISIONS.md#d141) · [UI-03](evidence/10.3/README.md) · [Ảnh và clip trước/sau](evidence/10.3/review.html) · [D108](evidence/10.3/qa.md) · #28 đã merge tại `565c463`, giữ UI-03 PARTIAL. |
 | [10.4 · Mobile Controls & Responsive Design](../phases/10.4-mobile.md) | PARTIAL | [D144 · PR #29](#d144) · [Ảnh và đo vùng chạm](evidence/10.4/cards/review.html) · [QA mới](evidence/10.4/cards/qa.md) · [D143](#d143) · [UI-04](evidence/10.4/README.md) · [Ảnh và clip](evidence/10.4/review.html) · [QA và queue](evidence/10.4/qa.md). Đã duyệt và merge #29 tại `29e6056`. |
 | [10.5 · Accessibility & Interaction Polish](../phases/10.5-accessibility.md) | PARTIAL | [D145](#d145) · [UI-05, QA và đối chiếu 10.0](evidence/10.5/README.md) · [Ảnh và clip](evidence/10.5/review.html) · [Gate 10](evidence/10.5/gate.md) · [D146](#d146) · [D147 trên PR #30](#d147). |
-| [11 · Performance Optimization & QA](../phases/11-qa.md) | NOT STARTED | 11.0–11.5 đều chưa triển khai |
-| [12 · Release & Deployment](../phases/12-release.md) | NOT STARTED | Chưa deploy |
+| [11 · Performance Optimization & QA](../phases/11-qa.md) | PARTIAL | [D149 · cloud11](evidence/11/hotfix/README.md) |
+| [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
+| [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
+
+### D149 · 27/12/2026 · Final hotfix PR #31
+
+[Đối chứng Auto và QA](evidence/11/hotfix/README.md) · [D149](DECISIONS.md#d149) · [Queue 129 ID](evidence/11/hotfix/hardware-cloud11.json)
+
+- **Development Acceptance PARTIAL** · Đủ điều kiện gửi review cá nhân. Trạng thái Ready còn PR_PENDING_EXTERNAL. 833eced giảm dao động giả lập 60/50 từ 8 xuống 2 lần trong 180 giây, sửa tay giữ tài nguyên phòng cũ. 12A có gói mới, dùng hồ sơ thử sau khi sao lưu.
+- **Release Acceptance PARTIAL** · D108 delta ddN8nc từ 688d6c3, T3/P3, 92 strategy, 686 unit và 61 Chromium qua. Ba walk FAIL, 91 DEFERRED_HARDWARE, 32 UNVERIFIED. Giữ J03 và phần cứng mở. Không đổi ngưỡng, chưa mở 12B.
+
+### D148 · 27/12/2026 · 11 + 12A · PR #31
+
+Bảy checkpoint 11.0A–11.5, 12A b39f0dc. [Báo cáo và lệnh](evidence/11/README.md) từ 688d6c3. Development/Release PARTIAL. test:changed veDSuB T3/P3 exit 1. Static, 92 strategy, 678 unit, typecheck, lint, build và 61 Chromium qua. PB-02, P08 và PA-01 FAIL tại walk, 91 hoãn phần cứng, 32 UNVERIFIED. [Mẫu tách khởi động](evidence/11/walk.json) có slowTicks, giữ FAIL. Chưa nghiệm thu P3. [Hồ sơ cá nhân](evidence/12A/README.md) đủ thử riêng có backup. Dừng trước Ready, merge, deploy và 12B.
 
 Mỗi lần cập nhật ghi ngày, commit, AC, lệnh, kết quả, blocker, next task. Không đánh dấu DONE khi chưa có evidence.
 
