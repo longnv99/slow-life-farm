@@ -7,10 +7,12 @@ import { Interaction } from '../../src/world/interaction'
 import { bedExit } from '../../src/world/wake'
 import { groundAt } from '../../src/world/ground'
 import { homePose, move } from '../../src/core/preview'
-import { bodies, player } from '../../src/world/layout'
+import { bodies, land, player } from '../../src/world/layout'
 import { targetAt, walkable } from '../../src/world/navigation'
 import { furniture } from '../../src/render/fixtures'
-import { PerspectiveCamera } from 'three'
+import { PerspectiveCamera, Scene, Vector3, type WebGLRenderer } from 'three'
+import { WindowView } from '../../src/render/windowView'
+import { picture, radioPosition, teacup } from '../../src/world/cabin'
 import { appliedMotion } from '../../src/persistence/settings'
 
 const pair = ['a','b'].map(id=>({id,title:id,src:'/music/'+id+'.wav'}))
@@ -97,6 +99,72 @@ it('11.7 transport, error without retry, repeat, shuffle, seek and one stream',a
   expect(ctx.createMediaElementSource).toHaveBeenCalledTimes(1)
   radio.dispose()
   expect(audio.load).toHaveBeenCalledOnce()
+})
+
+it.each([1,2,6])('11.7 shuffle with repeat off stops after %i distinct tracks',async count=>{
+  const entries=Array.from({length:count},(_,i)=>({id:String(i),title:String(i),src:'/music/'+i+'.wav'}))
+  const {radio,audio}=fixture(entries)
+  await radio.load()
+  // Even a constant RNG must not strand a track or cause an endless loop.
+  vi.spyOn(Math,'random').mockReturnValue(0)
+  radio.shuffle()
+  radio.play(count-1)
+  const visited=new Set<number>()
+  for (let i=0;i<count;i++) {
+    await Promise.resolve()
+    expect(radio.snapshot().playing).toBe(true)
+    visited.add(radio.snapshot().index)
+    if (i===1) {
+      radio.suspend()
+      radio.resume()
+      await Promise.resolve()
+    }
+    audio.ended=true
+    audio.onended()
+    audio.ended=false
+  }
+  await Promise.resolve()
+  expect(visited.size).toBe(count)
+  expect(audio.play).toHaveBeenCalledTimes(count+(count>1?1:0))
+  expect(radio.snapshot()).toMatchObject({playing:false,pending:false,repeat:'off'})
+  radio.dispose()
+})
+
+it('11.7 shuffle follows history, repeats one or all and stops when switched off',async()=>{
+  const {radio,audio}=fixture([...pair,{id:'c',title:'c',src:'/music/c.wav'}])
+  const end=async()=>{
+    await Promise.resolve()
+    audio.ended=true
+    audio.onended()
+    audio.ended=false
+    await Promise.resolve()
+  }
+  await radio.load()
+  radio.play()
+  radio.shuffle()
+  radio.skip(1)
+  const second=radio.snapshot().index
+  radio.skip(-1)
+  expect(radio.snapshot().index).toBe(0)
+  radio.skip(1)
+  expect(radio.snapshot().index).toBe(second)
+  radio.repeat() // all
+  await end()
+  const last=radio.snapshot().index
+  expect(new Set([0,second,last]).size).toBe(3)
+  await end()
+  const first=radio.snapshot().index
+  expect(first).not.toBe(last)
+  radio.repeat() // one
+  await end()
+  expect(radio.snapshot()).toMatchObject({playing:true,index:first})
+  radio.repeat() // off
+  await end()
+  await end()
+  expect(radio.snapshot().playing).toBe(true)
+  await end()
+  expect(radio.snapshot().playing).toBe(false)
+  radio.dispose()
 })
 
 it('11.7 master mute, music volume and selected ID survive reload without autoplay',async()=>{
@@ -194,6 +262,54 @@ it('11.7 standing targets, both approaches, independent seat commands and ordina
   interact.update(pose,'act',t)
   expect(fixtures.rest?.leaving).toBe(true)
   expect(session.farm).not.toHaveProperty('radio')
+})
+
+it.each([[1366,768],[844,390],[390,844]])('11.7 window lens frames water, radio and tea at %ix%i',(w,h)=>{
+  const f=new FarmSession(()=>{}).fixtures
+  const pose={...homePose(),x:-1.34,z:4.26,yaw:0,pitch:-.244}
+  f.use(bodies.find(b=>b.id==='window-seat')!,pose,[],1)
+  const head={...pose,y:land.level+player.eye}
+  f.view(head,true)
+  const eye=new PerspectiveCamera(player.fov,w/h,.04,420)
+  eye.position.set(head.x,head.y,head.z)
+  eye.rotation.set(head.pitch,head.yaw,0,'YXZ')
+  const view=new WindowView()
+  const lake=view.prepare(eye,true)
+  lake.updateMatrixWorld()
+  const near=(x:number,y:number,z:number)=>new Vector3(x,land.level+y,z).project(view.room)
+  expect(near(0,1,picture.z).z).toBeLessThan(1)
+  expect(near(0,1,0).z).toBeGreaterThan(1) // porch is beyond the pane
+  for(const {x,z,base} of [radioPosition,teacup]) {
+    const item=near(x,base,z)
+    expect(item.x).toBeGreaterThan(0)
+    expect(item.x).toBeLessThan(1)
+    expect(item.y).toBeGreaterThan(-1)
+    expect(item.y).toBeLessThan(0)
+  }
+  const far=new Vector3(-2.3,0,-50), close=new Vector3(-2.3,0,-16)
+  const span=(camera:PerspectiveCamera)=>far.clone().project(camera).y-close.clone().project(camera).y
+  eye.updateMatrixWorld()
+  expect(span(lake)).toBeGreaterThan(4*span(eye))
+  expect(new Vector3(-1.35,land.level,land.dockEnd).project(lake).x).toBeGreaterThan(0)
+  eye.rotation.y+=.32
+  const yaw=lake.rotation.y
+  expect(view.prepare(eye,true).rotation.y-yaw).toBeCloseTo(.32)
+  expect(view.prepare(eye,false)).toBe(eye)
+})
+
+it('11.7 window lens restores renderer state even if the foreground pass fails',()=>{
+  const view=new WindowView(), eye=new PerspectiveCamera(), scene=new Scene()
+  const gl={autoClear:true,clearDepth:vi.fn(),render:vi.fn()} as unknown as WebGLRenderer
+  eye.position.z=3.64
+  view.prepare(eye,true)
+  vi.mocked(gl.render).mockImplementationOnce(()=>{}).mockImplementationOnce(()=>{throw Error('lost')})
+  expect(()=>view.draw(gl,scene,eye)).toThrow('lost')
+  expect(gl.autoClear).toBe(true)
+  expect(gl.clearDepth).toHaveBeenCalledOnce()
+  view.prepare(eye,false)
+  view.draw(gl,scene,eye)
+  expect(gl.render).toHaveBeenLastCalledWith(scene,eye)
+  expect(gl.render).toHaveBeenCalledTimes(3)
 })
 
 it('11.7 tea follows the cup and lamp follows playback under reduced motion',()=>{

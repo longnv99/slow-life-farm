@@ -193,7 +193,7 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
 // of the hardware-dependent trip through the cabin.
 test.describe('11.7 panel',()=>{
   test.use({hasTouch:true})
-  async function fixture(page:Page, showSeat=false) {
+  async function fixture(page:Page, showSeat=false, bindings=defaultControls.bindings) {
     const root=fileURLToPath(new URL('../../',import.meta.url))
     const entry=`
       import React from 'react'
@@ -222,7 +222,7 @@ test.describe('11.7 panel',()=>{
           if (dialog) return
           const scene=area.current
           input.aimId='relax'
-          input.controls={...input.controls,mouseLook:true}
+          input.controls={...input.controls,mouseLook:true,bindings:${JSON.stringify(bindings)}}
           const look=new PointerLook(scene,()=>{})
           const release=bindInput(scene,scene.querySelector('i'),input,look)
           window.command=()=>input.sample(true,false).command
@@ -313,6 +313,39 @@ test.describe('11.7 panel',()=>{
       await button('Đứng lên').tap()
       expect(await command()).toBe('stand')
       expect(await command()).toBeUndefined()
+      expect(failures).toEqual([])
+    } finally { await close() }
+  })
+
+  test('remapped Space and Tab take priority only at the window seat',async({page})=>{
+    const bindings={...defaultControls.bindings,act:'Space',cancel:'Tab',jump:'KeyE',journal:'KeyX'}
+    const {button,failures,close,panel}=await fixture(page,true,bindings)
+    const command=()=>page.evaluate(()=>(window as unknown as {command:()=>string|undefined}).command())
+    try {
+      const opener=button('Radio ven hồ')
+      await expect(opener).toBeVisible({timeout:30000})
+      for (const key of ['Space','Tab']) {
+        await opener.focus()
+        await page.keyboard.down(key)
+        await page.keyboard.down(key) // OS repeat
+        await page.keyboard.up(key)
+        expect(await command()).toBe('stand')
+        expect(await command()).toBeUndefined()
+        await expect(panel).toHaveCount(0)
+        await expect(opener).toBeFocused()
+      }
+      await page.keyboard.press('Shift+Tab')
+      await expect(button('Đứng lên')).toBeFocused()
+      await page.keyboard.press('1')
+      await expect(panel).toBeVisible()
+      await expect(button('Đóng')).toBeFocused()
+      await page.keyboard.press('Tab')
+      await expect(button('Đóng')).not.toBeFocused()
+      await page.keyboard.press('Shift+Tab')
+      await page.keyboard.press('Space')
+      await expect(panel).toHaveCount(0)
+      expect(await command()).toBeUndefined()
+      await expect(page.locator('.relax button').first()).toBeFocused()
       expect(failures).toEqual([])
     } finally { await close() }
   })

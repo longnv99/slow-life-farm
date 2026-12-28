@@ -21,6 +21,7 @@ import type { Input } from '../input/input'
 import { land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
 import { displayCase } from './decor'
+import { WindowView } from './windowView'
 import { furniture } from './fixtures'
 import { kitchen } from './kitchen'
 import { focusMark } from './focus'
@@ -155,6 +156,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const reflection = useMemo(() => new Reflection(profile), [profile])
   const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group], [rig, highlight, effects])
   const sceneRoot = useThree(state => state.scene)
+  const windowView = useMemo(() => new WindowView(), [])
+  useLayoutEffect(() => {
+    windowView.include(sceneRoot,world,cabin.group,rig.group)
+  }, [windowView,sceneRoot,world,cabin,rig])
+  // Draw after the deck lights and the reflection have been updated.
+  useFrame(({ gl, scene, camera }) => windowView.draw(gl,scene,camera), 1)
   const prepared = useRef(false)
   function handoff() {
     previous.current = pose.current
@@ -483,10 +490,13 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       shadowReady.current = true
     }
     if (refresh.mirror || refresh.shadows) reflection.dirty = true
-    const mirror = reflection.needsPass(camera, line.locked)
+    const rest=session.fixtures.rest
+    const seated=session.fixtures.relaxing && !!rest && !rest.leaving && (steady || rest.amount===1)
+    const outside=windowView.prepare(camera,seated)
+    const mirror = reflection.needsPass(outside, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
     if (mirror) excluded[3] = water.current
-    if (mirror) reflection.draw(gl, scene, camera, excluded, warm ? () => {
+    if (mirror) reflection.draw(gl, scene, outside, excluded, warm ? () => {
       if (sky.current) gl.compile(sky.current, reflection.camera, scene)
       gl.compile(world, reflection.camera, scene)
       gl.compile(flock.group, reflection.camera, scene)

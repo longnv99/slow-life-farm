@@ -146,15 +146,10 @@ export function Relax({radio,input,open,sipping,dialog}:Props & {
         return
       }
       const action=input.action(e.code)
-      if (e.key==='Tab') {
-        const buttons=Array.from(node.querySelectorAll('button:enabled'))
-        const i=buttons.indexOf(document.activeElement as HTMLButtonElement)
-        e.preventDefault()
-        const next=e.shiftKey ? (i<=0?buttons.length-1:i-1) : (i+1)%buttons.length
-        buttons[next]?.focus()
-      } else if (e.key==='Enter' || e.key===' ') {
-        if (e.repeat) e.preventDefault()
-      } else if (action==='slot1' || action==='slot2' || action==='act' || action==='cancel') {
+      // Explicit seat bindings take precedence, including Space and Tab.
+      // Shift+Tab still gives keyboard users a way to cycle backward.
+      if (!(e.key==='Tab' && e.shiftKey) &&
+          (action==='slot1' || action==='slot2' || action==='act' || action==='cancel')) {
         e.preventDefault()
         if (e.repeat) return
         if (action==='slot1') {
@@ -163,6 +158,14 @@ export function Relax({radio,input,open,sipping,dialog}:Props & {
           opener?.click()
         }
         else input.send(action==='slot2'?'tea':'stand')
+      } else if (e.key==='Tab') {
+        const buttons=Array.from(node.querySelectorAll('button:enabled'))
+        const i=buttons.indexOf(document.activeElement as HTMLButtonElement)
+        e.preventDefault()
+        const next=e.shiftKey ? (i<=0?buttons.length-1:i-1) : (i+1)%buttons.length
+        buttons[next]?.focus()
+      } else if (e.key==='Enter' || e.key===' ') {
+        if (e.repeat) e.preventDefault()
       }
     }
     wake()

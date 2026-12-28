@@ -70,7 +70,7 @@ export class Radio {
   private generation = 0
   private resumeTrack = false
   private nextUpdate = 0
-  private history:number[] = []
+  private order:number[] = []
   constructor(private connect:()=>Mixer|undefined) {}
 
   async load() {
@@ -90,6 +90,7 @@ export class Radio {
         if (Number.isInteger(saved?.volume) && saved.volume>=0 && saved.volume<=100) volume=saved.volume
       } catch { /* Optional local preference */ }
       this.set({status:'ready',tracks,index,volume})
+      if (this.state.shuffle) this.newOrder(index)
     } catch {
       if (this.request===controller) this.set({status:'error'})
     } finally {
@@ -125,9 +126,10 @@ export class Radio {
     media.onended=()=>{
       if (!media.ended || !this.state.playing) return
       const {index,tracks,repeat,shuffle}=this.state
-      if (repeat==='one') this.play(index)
-      else if (shuffle || repeat==='all' || index+1<tracks.length) this.skip(1)
-      else this.pause()
+      const last = shuffle ? this.order.at(-1)===index : index===tracks.length-1
+      if (repeat==='one') this.start(index)
+      else if (repeat==='off' && last) this.pause()
+      else this.skip(1)
     }
     return media
   }
@@ -153,7 +155,27 @@ export class Radio {
     this.applyVolume()
     this.save()
   }
-  shuffle() { this.history=[]; this.set({shuffle:!this.state.shuffle}) }
+  // Keep the current track first and shuffle the rest without replacement.
+  // Back/forward, pause and resuming a hidden tab all use this same order.
+  private newOrder(first:number) {
+    const order=this.state.tracks.map((_,i)=>i)
+    if (order.length) {
+      order[0]=first
+      order[first]=0
+    }
+    for (let i=order.length-1;i>1;i--) {
+      const j=1+Math.floor(Math.random()*i)
+      const item=order[i]!
+      order[i]=order[j]!
+      order[j]=item
+    }
+    this.order=order
+  }
+  shuffle() {
+    if (!this.state.shuffle) this.newOrder(this.state.index)
+    else this.order=[]
+    this.set({shuffle:!this.state.shuffle})
+  }
   repeat() {
     const {repeat}=this.state
     this.set({repeat:repeat==='off'?'all':repeat==='all'?'one':'off'})
@@ -180,14 +202,15 @@ export class Radio {
     if (!count) return
     let next=(index+step+count)%count
     if (shuffle && count>1) {
-      if (step===-1) next=this.history.pop() ?? next
-      else {
-        this.history.push(index)
-        if (this.history.length>100) this.history.shift()
-        next=(index+1+Math.floor(Math.random()*(count-1)))%count
-      }
+      const position=this.order.indexOf(index)+step
+      if (position===count) {
+        // Repeat All or an explicit Next starts a fresh pass. Avoid playing
+        // the last song twice across the boundary.
+        this.newOrder((index+1+Math.floor(Math.random()*(count-1)))%count)
+        next=this.order[0]!
+      } else next=this.order.at(position)!
     }
-    this.play(next)
+    this.start(next)
   }
   toggle() {
     if (this.state.playing || this.state.pending) this.pause()
@@ -198,8 +221,12 @@ export class Radio {
     this.set({failed:true,elapsed:0,duration:0})
   }
   play(index=this.state.index) {
-    const track=this.state.tracks[index]
-    if (!track) return
+    if (!this.state.tracks[index]) return
+    if (this.state.shuffle && (index!==this.state.index || this.audio?.ended)) this.newOrder(index)
+    this.start(index)
+  }
+  private start(index:number) {
+    const track=this.state.tracks[index]!
     const ticket=++this.generation
     try {
       const bus=this.connect()
