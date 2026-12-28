@@ -21,6 +21,7 @@ import type { Input } from '../input/input'
 import { land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
 import { displayCase } from './decor'
+import { WindowView } from './windowView'
 import { furniture } from './fixtures'
 import { kitchen } from './kitchen'
 import { focusMark } from './focus'
@@ -155,6 +156,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const reflection = useMemo(() => new Reflection(profile), [profile])
   const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group], [rig, highlight, effects])
   const sceneRoot = useThree(state => state.scene)
+  const windowView = useMemo(() => new WindowView(), [])
+  useLayoutEffect(() => {
+    windowView.include(sceneRoot,world,cabin.group,rig.group)
+  }, [windowView,sceneRoot,world,cabin,rig])
+  // Draw after the deck lights and the reflection have been updated.
+  useFrame(({ gl, scene, camera }) => windowView.draw(gl,scene,camera), 1)
   const prepared = useRef(false)
   function handoff() {
     previous.current = pose.current
@@ -373,11 +380,13 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     if (!opening) session.fixtures.view(eye, steady)
+    sound.radio.spatial(eye,session.fixtures.door.progress)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
     const mealGrip = stove.update(paused ? undefined : session.serving, camera, reductions.hands, sound, reductions.hearth)
-    const teaGrip = cabin.update(session.fixtures, camera, reductions.hands, air.sky.value.day, reductions.hearth)
+    const teaGrip = cabin.update(session.fixtures, camera, reductions.hands, air.sky.value.day, reductions.hearth,
+      sound.radio.snapshot().playing, reductions.nature)
     const grip = mealGrip ?? teaGrip
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)
@@ -474,16 +483,20 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       return
     }
     gl.shadowMap.autoUpdate = false
+    light.glass.value.set(uniforms.time.value,low || input.touchAim ? 1 : 0,reductions.nature ? 1 : 0)
     const refresh = light.update(air, low, session.fixtures, cabin.pendant.intensity/24)
     if (refresh.shadows || !shadowReady.current) {
       gl.shadowMap.needsUpdate = true
       shadowReady.current = true
     }
     if (refresh.mirror || refresh.shadows) reflection.dirty = true
-    const mirror = reflection.needsPass(camera, line.locked)
+    const rest=session.fixtures.rest
+    const seated=session.fixtures.relaxing && !!rest && !rest.leaving && (steady || rest.amount===1)
+    const outside=windowView.prepare(camera,seated)
+    const mirror = reflection.needsPass(outside, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
     if (mirror) excluded[3] = water.current
-    if (mirror) reflection.draw(gl, scene, camera, excluded, warm ? () => {
+    if (mirror) reflection.draw(gl, scene, outside, excluded, warm ? () => {
       if (sky.current) gl.compile(sky.current, reflection.camera, scene)
       gl.compile(world, reflection.camera, scene)
       gl.compile(flock.group, reflection.camera, scene)

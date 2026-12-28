@@ -34,7 +34,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
       }
       if (drag.pour && event.type !== 'pointerup') input.abortHold(drag.id)
       else if (drag.pour) input.hold(drag.id, false)
-      else if (event.type === 'pointerup' && drag.distance < 5 && event.pointerType === 'mouse' &&
+      else if (input.aimId !== 'relax' && event.type === 'pointerup' && drag.distance < 5 && event.pointerType === 'mouse' &&
           drag.aimId === input.aimId && drag.choice === input.choice?.id && !input.confirmChoice())
         input.send('act')
       drag = undefined
@@ -76,6 +76,8 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
       event.stopImmediatePropagation()
       return
     }
+    // The window seat owns its shortcuts. Still release keys held on entry.
+    if (input.aimId === 'relax' && event.type === 'keydown') return
     const action = input.action(event.code)
     if (!action || action === 'inventory' || action === 'journal' || action === 'hud') return
     if (event.type === 'keydown' && (event.altKey || event.ctrlKey || event.metaKey)) return
@@ -103,7 +105,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
     if (!look.locked && !(event.target instanceof Element &&
         (area.contains(event.target) || event.target.closest('.supplies,footer')))) return
     event.preventDefault()
-    if (drag || stickId !== undefined) return
+    if (input.aimId === 'relax' || drag || stickId !== undefined) return
     const delta = event.deltaMode ? 48 * Math.sign(event.deltaY) : event.deltaY
     if (event.timeStamp - lastWheel > 180 || delta * accumulated < 0) accumulated = 0
     lastWheel = event.timeStamp
@@ -118,7 +120,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
   area.addEventListener('mousedown', (e) => {
     if (e.button === 2 && drag && (e.buttons & 1) && !syntheticMouse(e)) {
       drag.distance = Infinity // Releasing the primary button must not also interact.
-      input.send('cancel')
+      if (input.aimId !== 'relax') input.send('cancel')
     }
   }, { signal })
   area.addEventListener(
@@ -133,7 +135,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
         event.preventDefault()
         return
       }
-      if (event.button === 2) input.send('cancel')
+      if (event.button === 2 && input.aimId !== 'relax') input.send('cancel')
       if (event.button !== 0) return
       if (knob.parentElement!.contains(event.target as Node)) {
         if (stickId !== undefined) return
@@ -199,13 +201,16 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
     }
     drag = undefined
     releaseStick()
+    const resting = input.aimId === 'relax'
     input.clear()
+    if (resting) input.aimId = 'relax'
     input.interrupted = 'pointer'
   }
   look.interrupt = interrupt
   function reset() {
+    const resting = input.aimId === 'relax'
     if (!look.release()) interrupt()
-    input.interrupted = true
+    input.interrupted = resting ? 'pointer' : true
   }
   window.addEventListener('blur', reset, { signal })
   window.addEventListener('pagehide', reset, { signal })

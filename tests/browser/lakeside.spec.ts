@@ -1,0 +1,408 @@
+import { createServer } from 'vite'
+import { fileURLToPath } from 'node:url'
+import { expect, test, type Page, type Route } from '@playwright/test'
+import { storage } from '../../src/config'
+import { defaultControls } from '../../src/input/controls'
+import { enterFarm, hitButton, snapshot, trackScene, waitForWorld } from './support'
+
+// Two deterministic filtered noise beds. Never written to public/ or fetched from a service.
+function noise(seed:number) {
+  const n=8000*30
+  const b=Buffer.alloc(44+n*2)
+  b.write('RIFF')
+  b.writeUInt32LE(b.length-8,4)
+  b.write('WAVEfmt ',8)
+  b.writeUInt32LE(16,16)
+  b.writeUInt16LE(1,20)
+  b.writeUInt16LE(1,22)
+  b.writeUInt32LE(8000,24)
+  b.writeUInt32LE(16000,28)
+  b.writeUInt16LE(2,32)
+  b.writeUInt16LE(16,34)
+  b.write('data',36)
+  b.writeUInt32LE(2*n,40)
+  const decay=seed===1?.87:.52
+  let sample=0
+  for(let i=0;i<n;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0
+    sample=sample*decay+(seed/2147483648-1)*1450
+    b.writeInt16LE(Math.round(sample),44+i*2)
+  }
+  return b
+}
+
+// Serve seekable WAVs with the same byte ranges as Vite/static hosting.
+function stream(route:Route, seed:number) {
+  const file=noise(seed)
+  const match=/^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range ?? '')
+  const start=Number(match?.[1] || 0)
+  const end=Math.min(file.length-1,Number(match?.[2] || file.length-1))
+  const headers:Record<string,string>={'Accept-Ranges':'bytes'}
+  if (match) headers['Content-Range']='bytes '+start+'-'+end+'/'+file.length
+  return route.fulfill({status:match?206:200,headers,contentType:'audio/wav',body:file.subarray(start,end+1)})
+}
+
+type Probe = Window & {view:number[]; streams:MediaElementAudioSourceNode[]}
+const screen=(page:Page)=>page.evaluate(()=>{
+  const m=new DOMMatrix((window as unknown as Probe).view).inverse()
+  return {x:m.m41,z:m.m43,yaw:Math.atan2(m.m31,m.m33),pitch:Math.asin(-m.m32)}
+})
+const frames=(page:Page,n:number)=>page.evaluate(async n=>{
+  for(let i=0;i<n;i++) await new Promise(requestAnimationFrame)
+},n)
+async function aim(page:Page,x?:number,z=2.55,h=.5) {
+  const eye=await screen(page)
+  const yaw=x===undefined ? 0 : Math.atan2(eye.x-x,eye.z-z)
+  const pitch=x===undefined ? -.1 : Math.atan2(h-1.65,Math.hypot(eye.x-x,eye.z-z))
+  const dx=Math.round((eye.yaw-yaw)/.003),dy=Math.round((eye.pitch-pitch)/.003)
+  const {width,height}=page.viewportSize()!
+  const count=Math.ceil(Math.max(1,Math.abs(dx)/230,Math.abs(dy)/105))
+  const locked=await page.evaluate(()=>!!document.pointerLockElement)
+  for(let i=0;i<count;i++){
+    const a=width/2,b=height/2
+    if (!locked) {
+      await page.mouse.move(a,b)
+      await page.mouse.down()
+    }
+    await page.mouse.move(a+Math.round(dx/count),b+Math.round(dy/count))
+    if (!locked) await page.mouse.up()
+  }
+  await frames(page,3)
+}
+
+async function go(page:Page,key:'w'|'a'|'d',to:number) {
+  await page.keyboard.down(key)
+  try {
+    await page.waitForFunction(({key,to})=>{
+      const eye=new DOMMatrix((window as unknown as Probe).view).inverse()
+      return key==='w'?eye.m43<=to+.21:key==='a'?eye.m41<=to+.21:eye.m41>=to-.21
+    },{key,to},{timeout:90000})
+  } finally { await page.keyboard.up(key) }
+  await frames(page,5)
+}
+
+async function windowSeat(page:Page,env:string,mouseLook=false) {
+  await trackScene(page)
+  await page.addInitScript(({key,controls})=>{
+    localStorage.setItem(key,JSON.stringify({schemaVersion:1,savedAt:1,revision:1,data:{
+      sensitivity:1,wake:false,cameraStill:true,controls,
+    }}))
+    const streams:MediaElementAudioSourceNode[]=[]
+    const create=AudioContext.prototype.createMediaElementSource
+    AudioContext.prototype.createMediaElementSource=function(audio) {
+      const node=create.call(this,audio)
+      streams.push(node)
+      return node
+    }
+    Object.assign(window,{streams})
+  },{key:storage.settings,controls:{...defaultControls,mouseLook}})
+  const errors:string[]=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error') errors.push(m.text())})
+  await page.setViewportSize({width:720,height:400})
+  await page.goto('/?env='+env+'&quality='+(env==='V4'?'medium':'low'))
+  await enterFarm(page)
+  await waitForWorld(page,true)
+  console.log('Cabin',await screen(page))
+  await aim(page)
+  await go(page,'a',0)
+  await go(page,'w',4.14)
+  await aim(page)
+  await go(page,'a',-1.29)
+  console.log('Window',await screen(page))
+  return errors
+}
+
+test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info)=>{
+  test.setTimeout(360000)
+  const tracks=['Gió qua đồi','Mưa lất phất','Bờ thông','Nắng sớm','Đêm trên hồ','Suối nhỏ'].map((title,i)=>({
+    id:'sample-'+i,title,duration:30,src:'/music/'+(i%2+1)+'.wav',
+  }))
+  await page.route('/music/playlist.json',r=>r.fulfill({json:tracks}))
+  for(const i of [1,2]) await page.route('/music/'+i+'.wav',r=>stream(r,i))
+  const errors=await windowSeat(page,'V5')
+  await aim(page,-1.29)
+  await expect(page.locator('.feedback')).toContainText('Ghế cửa sổ')
+  await page.keyboard.press('e')
+  const mini=page.locator('.mini')
+  await expect(mini).toBeVisible()
+  await page.keyboard.press('1')
+  const panel=page.locator('dialog.radio')
+  await expect(panel).toBeVisible()
+  await expect(page.locator('footer')).toHaveCount(0)
+  const read=()=>page.evaluate(()=>{
+    const streams=(window as unknown as Probe).streams
+    const el=streams[0]?.mediaElement
+    return {count:streams.length,src:el?.getAttribute('src'),at:el?.currentTime,paused:el?.paused}
+  })
+  expect((await read()).count).toBe(0)
+  await hitButton(page,'Phát')
+  await expect.poll(async()=>(await read()).at).toBeGreaterThan(.1)
+  await hitButton(page,'Bài sau')
+  await expect.poll(async()=>(await read()).src).toBe('/music/2.wav')
+  await expect(panel.locator('[aria-current=true]')).toContainText('Mưa lất phất')
+  const seek=page.getByRole('slider',{name:'Tua'})
+  await expect(seek).toBeEnabled()
+  await seek.press('Home')
+  await seek.press('PageUp')
+  await expect.poll(async()=>(await read()).at).toBeGreaterThan(2.9)
+  await hitButton(page,'Tạm dừng')
+  await expect.poll(async()=>(await read()).paused).toBe(true)
+  await page.getByRole('slider',{name:'Âm lượng'}).press('ArrowRight')
+  await page.getByRole('combobox').selectOption('15')
+  await page.getByRole('combobox').selectOption('0')
+  await page.setViewportSize({width:1366,height:768})
+  await frames(page,4)
+  await page.screenshot({path:info.outputPath('03-player.png')})
+  await hitButton(page,'Phát')
+  await page.keyboard.press('Escape')
+  await expect(panel).toHaveCount(0)
+  await expect(mini).toContainText('Mưa lất phất')
+  await page.mouse.move(512,300)
+  await page.screenshot({path:info.outputPath('02-seated-rain.png')})
+  await expect(page.locator('.relax')).toHaveAttribute('inert','',{timeout:12000})
+  await page.keyboard.press('e')
+  await expect(page.locator('.relax')).not.toHaveAttribute('inert','')
+  await hitButton(page,'Radio ven hồ')
+  await expect(panel).toBeVisible()
+  await hitButton(page,'Đóng')
+  await page.setViewportSize({width:720,height:400})
+  await page.mouse.move(300,150)
+  await hitButton(page,'Uống trà')
+  await expect(page.getByRole('button',{name:'Uống trà'})).toBeDisabled()
+  // The idle HUD can become inert before the simulation finishes the sip.
+  await expect(page.locator('.relax-actions button[aria-label="Uống trà"]')).toBeEnabled({timeout:90000})
+  await page.mouse.move(320,150)
+  await hitButton(page,'Đứng lên')
+  await expect(page.locator('footer')).toBeVisible()
+  await expect(page.locator('.feedback')).toContainText('Ghế cửa sổ')
+  await aim(page)
+  await go(page,'d',2)
+  await aim(page,2.18,2.15,1.36)
+  await expect(page.locator('.feedback')).toContainText('Mở · Cửa nhà')
+  await page.keyboard.press('e')
+  await aim(page)
+  await go(page,'w',.6)
+  expect((await screen(page)).z).toBeLessThan(1)
+  expect((await read()).count).toBe(1)
+  expect((await snapshot(page))!.data.farmClock).toBeGreaterThan(0)
+  expect(errors).toEqual([])
+})
+
+// Exercise the actual player on the real Web Audio implementation, independently
+// of the hardware-dependent trip through the cabin.
+test.describe('11.7 panel',()=>{
+  test.use({hasTouch:true})
+  async function fixture(page:Page, showSeat=false, bindings=defaultControls.bindings) {
+    const root=fileURLToPath(new URL('../../',import.meta.url))
+    const entry=`
+      import React from 'react'
+      import { createRoot } from 'react-dom/client'
+      import { FarmAudio } from '/src/audio/farm.ts'
+      import { Player,Relax } from '/src/ui/Radio.tsx'
+      import { Input } from '/src/input/input.ts'
+      import { bindInput } from '/src/input/browser.ts'
+      import { PointerLook } from '/src/input/pointerLock.ts'
+      import { useViewport } from '/src/ui/viewport.ts'
+      import { initialize } from '/src/ui/i18n/locale.ts'
+      import { load } from '/src/ui/i18n/catalogues.ts'
+      import '/src/ui/style.css'
+      import '/src/ui/hud.css'
+      import '/src/ui/mobile.css'
+      await initialize(load)
+      const farm=new FarmAudio()
+      const mix={master:80,ambient:70,sfx:80,muted:false}
+      const radio=farm.radio
+      const view=createRoot(document.querySelector('#root'))
+      function Seat(){
+        const [dialog,set]=React.useState(false)
+        const [input]=React.useState(()=>new Input())
+        const area=React.useRef(null)
+        React.useLayoutEffect(()=>{
+          if (dialog) return
+          const scene=area.current
+          input.aimId='relax'
+          input.controls={...input.controls,mouseLook:true,bindings:${JSON.stringify(bindings)}}
+          const look=new PointerLook(scene,()=>{})
+          const release=bindInput(scene,scene.querySelector('i'),input,look)
+          window.command=()=>input.sample(true,false).command
+          return ()=>{release(); look.dispose()}
+        },[input,dialog])
+        return React.createElement('main',null,
+          React.createElement('div',{className:'scene',ref:area},React.createElement('span',null,React.createElement('i'))),
+          React.createElement(Relax,{radio,input,dialog,sipping:false,open:()=>set(true)}),
+          dialog && React.createElement(Player,{radio,low:true,close:()=>set(false)}))
+      }
+      function Screen(){
+        const compact=useViewport()
+        return React.createElement('main',null,React.createElement(Player,{radio,low:compact,close:()=>view.unmount()}))
+      }
+      window.mute=muted=>farm.configure({...mix,muted})
+      const create=AudioContext.prototype.createMediaElementSource
+      window.streams=[]
+      AudioContext.prototype.createMediaElementSource=function(audio){
+        const node=create.call(this,audio)
+        window.streams.push(node)
+        const analyser=this.createAnalyser()
+        farm.bus.master.connect(analyser)
+        const data=new Float32Array(2048)
+        window.peak=()=>{
+          analyser.getFloatTimeDomainData(data)
+          return Math.max(...data.map(Math.abs))
+        }
+        return node
+      }
+      view.render(React.createElement(${showSeat?"Seat":"Screen"}))
+    `
+    const server=await createServer({root,configFile:false,
+      server:{host:'127.0.0.1',port:0,hmr:false,ws:false},
+      optimizeDeps:{include:['react','react-dom/client','react/jsx-runtime','react/jsx-dev-runtime']},
+      plugins:[{name:'radio-review',resolveId(id){if(id==='/fixture.js')return root+'fixture.js'},
+        load(id){if(id===root+'fixture.js')return entry}}]})
+    try {
+      await server.listen()
+      const failures:string[]=[]
+      page.on('pageerror',e=>failures.push(e.message))
+      await page.route('**/panel',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><script type="module" src="/fixture.js"></script>'}))
+      const tracks=Array.from({length:16},(_,i)=>({
+        id:'test-'+i,title:i===0?'Gió qua đồi':i===1?'Mưa lất phất':'Đêm trên hồ '+i,duration:30,
+        src:'/music/'+(i===2?'bad':i%2+1)+'.wav',cover:'/music/bad.webp',
+      }))
+      let empty=!showSeat
+      await page.route('**/music/playlist.json',r=>r.fulfill({json:empty?[]:tracks}))
+      await page.route('**/music/bad.*',r=>r.fulfill({body:'unreadable'}))
+      for(const i of [1,2])await page.route('**/music/'+i+'.wav',r=>stream(r,i))
+      const panel=page.locator('dialog.radio')
+      const button=(name:string)=>page.getByRole('button',{name,exact:true})
+      await page.goto(server.resolvedUrls!.local[0]+'panel')
+      return {failures,panel,button,populate:()=>{empty=false},close:()=>server.close()}
+    } catch (error) {
+      await server.close()
+      throw error
+    }
+  }
+
+  test('Mouse Look releases the cursor, focus returns and first input only wakes',async({page})=>{
+    const {button,failures,close,panel}=await fixture(page,true)
+    const command=()=>page.evaluate(()=>(window as unknown as {command:()=>string|undefined}).command())
+    const locked=()=>page.evaluate(()=>!!document.pointerLockElement)
+    const bar=page.locator('.relax')
+    try {
+      await expect(bar).toBeAttached({timeout:30000})
+      await page.mouse.click(420,220)
+      await expect.poll(locked).toBe(true)
+      await page.keyboard.press('1')
+      await expect(panel).toBeVisible()
+      await expect.poll(locked).toBe(false)
+      await expect(button('Đóng')).toBeFocused()
+      await button('Phát').tap()
+      await page.keyboard.press('Escape')
+      await expect(panel).toHaveCount(0)
+      await expect(button('Radio ven hồ')).toBeFocused()
+      await expect(button('Tạm dừng')).toBeVisible()
+      await page.keyboard.press('Tab')
+      await page.waitForTimeout(4700)
+      await expect(bar).not.toHaveAttribute('inert','')
+      await button('Tạm dừng').tap()
+      await expect(bar).toHaveAttribute('inert','',{timeout:12000})
+      await page.keyboard.press('e')
+      await expect(bar).not.toHaveAttribute('inert','')
+      expect(await command()).toBeUndefined()
+      await page.keyboard.press('2')
+      expect(await command()).toBe('tea')
+      await button('Đứng lên').tap()
+      expect(await command()).toBe('stand')
+      expect(await command()).toBeUndefined()
+      expect(failures).toEqual([])
+    } finally { await close() }
+  })
+
+  test('remapped Space and Tab take priority only at the window seat',async({page})=>{
+    const bindings={...defaultControls.bindings,act:'Space',cancel:'Tab',jump:'KeyE',journal:'KeyX'}
+    const {button,failures,close,panel}=await fixture(page,true,bindings)
+    const command=()=>page.evaluate(()=>(window as unknown as {command:()=>string|undefined}).command())
+    try {
+      const opener=button('Radio ven hồ')
+      await expect(opener).toBeVisible({timeout:30000})
+      for (const key of ['Space','Tab']) {
+        await opener.focus()
+        await page.keyboard.down(key)
+        await page.keyboard.down(key) // OS repeat
+        await page.keyboard.up(key)
+        expect(await command()).toBe('stand')
+        expect(await command()).toBeUndefined()
+        await expect(panel).toHaveCount(0)
+        await expect(opener).toBeFocused()
+      }
+      await page.keyboard.press('Shift+Tab')
+      await expect(button('Đứng lên')).toBeFocused()
+      await page.keyboard.press('1')
+      await expect(panel).toBeVisible()
+      await expect(button('Đóng')).toBeFocused()
+      await page.keyboard.press('Tab')
+      await expect(button('Đóng')).not.toBeFocused()
+      await page.keyboard.press('Shift+Tab')
+      await page.keyboard.press('Space')
+      await expect(panel).toHaveCount(0)
+      expect(await command()).toBeUndefined()
+      await expect(page.locator('.relax button').first()).toBeFocused()
+      expect(failures).toEqual([])
+    } finally { await close() }
+  })
+
+  test('streaming, keyboard, touch, errors, mute and persistence',async({page},info)=>{
+    test.setTimeout(150000)
+    const {panel,button,failures,populate,close}=await fixture(page)
+    try {
+      const peak=()=>page.evaluate(()=>(window as unknown as {peak:()=>number}).peak())
+      const mute=(on:boolean)=>page.evaluate(on=>(window as unknown as {mute:(on:boolean)=>void}).mute(on),on)
+      await expect(panel).toContainText('playlist.json',{timeout:30000})
+      await expect(button('Đóng')).toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect(panel).toHaveCount(0)
+      populate()
+      await page.reload()
+      await button('Phát').tap()
+      await expect.poll(peak).toBeGreaterThan(.001)
+      await mute(true)
+      await expect.poll(peak).toBeLessThan(.00001)
+      await mute(false)
+      await expect.poll(peak).toBeGreaterThan(.001)
+      await button('Bài sau').tap()
+      await expect(panel.locator('[aria-current=true]')).toContainText('Mưa lất phất')
+      const seek=page.getByRole('slider',{name:'Tua'})
+      await expect(seek).toBeEnabled()
+      await seek.press('Home')
+      await seek.press('PageUp')
+      await expect.poll(()=>page.evaluate(()=>(window as unknown as Probe).streams[0]!.mediaElement.currentTime)).toBeGreaterThan(2.9)
+      await button('Tạm dừng').tap()
+      expect(Number(await seek.inputValue())).toBeGreaterThan(2.9)
+      await button('Bài sau').tap()
+      await expect(panel).toContainText('Không phát được bài này.')
+      await button('Bài trước').tap()
+      await expect.poll(peak).toBeGreaterThan(.001)
+      await page.getByRole('slider',{name:'Âm lượng'}).press('ArrowRight')
+      await panel.locator('select').selectOption('15')
+      await panel.locator('select').selectOption('0')
+      for(const [width,height] of [[844,390],[390,844],[360,640],[740,360]] as const){
+        await page.setViewportSize({width,height})
+        await page.screenshot({path:info.outputPath('radio-'+width+'.png')})
+        const bounds=await panel.evaluate(el=>{
+          const rect=el.getBoundingClientRect()
+          return [...el.querySelectorAll('.radio-head button,.transport-row button,input,select,.radio-volume,.radio-sleep')].filter(node=>{
+            const b=node.getBoundingClientRect()
+            return b.left<rect.left-1 || b.right>rect.right+1 || b.bottom>rect.bottom+1 || b.top<rect.top-1
+          }).map(node=>node.outerHTML.slice(0,100))
+        })
+        expect(bounds).toEqual([])
+        await button('Ngẫu nhiên').tap()
+      }
+      expect(await page.evaluate(()=>(window as unknown as Probe).streams.length)).toBe(1)
+      await page.reload()
+      await expect(panel.locator('[aria-current=true]')).toContainText('Mưa lất phất')
+      await expect(page.getByRole('slider',{name:'Âm lượng'})).toHaveValue('66')
+      expect(await page.evaluate(()=>(window as unknown as Probe).streams.length)).toBe(0)
+      expect(failures).toEqual([])
+    } finally { await close() }
+  })
+})

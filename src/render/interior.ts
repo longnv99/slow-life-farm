@@ -1,14 +1,15 @@
+import { receiver } from './radio'
 import { parlor } from './parlor'
 import { dining } from './dining'
 import { Group, Vector4, type Texture, type MeshStandardMaterial } from 'three'
 import { packCabin } from './cabinBuffers'
 import { chimney, mattress, picture } from '../world/cabin'
-import { body, Workshop, brass, dark, honey, oak, flax, cream, half, moss, type V } from './workshop'
+import { body, Workshop, brass, dark, honey, oak, flax, half, moss, type V } from './workshop'
 import { linen } from './upholstery'
 import { bedroom, drape } from './bedroom'
 function readingNook(a:Workshop) {
   const { board, cloth, paint, random } = a
-  const { left,right,head } = picture
+  const { left,head } = picture
   const seat = body('window-seat')
   const { x, z, w } = seat
   board(dark,x,.223,z,w,.416,.766)
@@ -20,23 +21,15 @@ function readingNook(a:Workshop) {
     a.curve(brass,.014,[[cx-.07,.262,z+.433],[cx-.061,.266,z+.48],[cx+.061,.266,z+.48],[cx+.07,.262,z+.433]])
   }
   cloth.cushion(moss,x,.537,z,w-.08,.207,.779)
-  for(const [i,c] of ['#c87622',flax,'#da9130'].entries())
-    cloth.cushion(c,left+.62+i*.443,.843,z-.105+.087*(i%2),.543,.213,.547,1.22,(i-1)*.45,-.245+i*.185,true)
-  a.lamp(left+.19,.609,z+.072,.18)
-  a.vase(right-.38,.605,z-.088,1.21)
-  // Small open book and striped wool throw fall over the front roll.
-  for(const s of [-1,1]) {
-    a.box('#663836',x+.28+s*.123,.652,z+.056,.254,.018,.309,.02,0,s*.125)
-    for(let i=0;i<4;i++)
-      a.box(i%2 ? cream : '#d0ac70',x+.28+s*.117,.662+i*.008,z+.056,.246,.008,.295,.02,0,s*(.118-.054*i))
-    for(let i=0;i<8;i++) a.box('#79583c',x+.28+s*.124,.695,z-.036+i*.023,.143,.002,.005,0,0,-s*.04)
-  }
+  for(const [i,c] of [flax,'#da9130'].entries())
+    cloth.cushion(c,left+.64+i*.398,.843,z-.105+.087*(i%2),.543,.213,.547,1.22,(i-1)*.45,-.245+i*.185,true)
+  // Fold the throw over the left end, clear of the seat.
   function throwAt(u:number,v:number):V {
     const t = Math.min(1,v*1.64)
-    return [x+.82+u*.54+.042*v,.678-.34*Math.max(0,v*2.56-1.56)-.016*t+.011*Math.cos(24*u+v*2),
+    return [x-1.68+u*.54+.042*v,.678-.34*Math.max(0,v*2.56-1.56)-.016*t+.011*Math.cos(24*u+v*2),
       z-.31+.763*t+.008*Math.sin(25*u+v)]
   }
-  cloth.sheet('#56715a',23,16,.54,1.08,throwAt)
+  cloth.sheet('#39746b',23,16,.54,1.08,throwAt)
   for(const i of [.04,.1,.32,.66,.81,.89,.94])
     cloth.sheet(flax,1,16,.01,1.08,(u,v)=>{
       const [x,y,z]=throwAt(i+u*.017,v)
@@ -97,6 +90,7 @@ export function interior(parent:Group,map:Texture|null) {
   group.name='cabin interior'
   parent.add(group)
   readingNook(a)
+  const tune=receiver(a,group)
   dining(a)
   const rug=parlor(a,group)
   // The basket sits on the front lip, left of the grate.
@@ -133,7 +127,7 @@ export function interior(parent:Group,map:Texture|null) {
     group.visible=distance<29
     bulb.material.emissiveIntensity=level*1.32
   }
-  return { illuminate, drape: drape(quilt) }
+  return { illuminate, tune, drape: drape(quilt) }
 }
 
 // Soft light from the picture window, fire and shades, evaluated only
@@ -159,14 +153,16 @@ function windowLight(material:MeshStandardMaterial,lights:{value:Vector4}) {
         +shadeLight(vec3(4.23,1.09,9.43),nRoom)
         +1.15*shadeLight(vec3(-4.46,2.11,4.006),nRoom);
       float contact = smoothstep(.01,.42,roomPos.y);
-      // Contact directly beneath pillows, ceramics and the open book.
+      // Contact under the pillows, ceramics and radio shelf.
       float occlusion = 1.;
       if (nRoom.y>.36 && roomPos.y<.82) {
         vec2 onSeat = roomPos.xz-vec2(-1.38,2.55);
-        float book = length(max(abs(onSeat-vec2(.28,.056))-vec2(.20,.127),0.));
+        float shelf = length(max(abs(onSeat-vec2(1.366,-.02))-vec2(.52,.315),0.));
         float pillows = length(max(abs(onSeat+vec2(1.15,.09))-vec2(.57,.11),0.));
-        float pot = length(onSeat-vec2(1.82,-.088));
-        float touch = min(min(book,pillows),pot-.076);
+        float pot = length(onSeat-vec2(1.027,-.01));
+        float touch = min(shelf,pillows);
+        float radio = length(max(abs(onSeat-vec2(1.515,-.12))-vec2(.246,.115),0.));
+        occlusion -= .46*(1.-smoothstep(.0,.087,min(radio,pot-.067)))*smoothstep(.68,.701,roomPos.y);
         occlusion -= .57*(1.-smoothstep(.0,.094,touch))*(1.-smoothstep(.64,.675,roomPos.y));
         vec2 table = roomPos.xz-vec2(-1.73,5.84);
         float tray = length(max(abs(table)-vec2(.24,.378),0.));

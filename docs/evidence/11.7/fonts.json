@@ -1,0 +1,23 @@
+{
+  "ko": {
+    "source": "package/files/jua-korean-400-normal.woff2",
+    "version": "6.0.0",
+    "added": "듣",
+    "size": 62044,
+    "sha256": "4d3cd74f4c78fdde181b7fa4f4b6b546191e16f37a1addac79469ad6ff78d841"
+  },
+  "zh": {
+    "source": "package/files/zcool-kuaile-chinese-simplified-400-normal.woff2",
+    "version": "6.0.0",
+    "added": "列听循曲歌电聆表",
+    "size": 85876,
+    "sha256": "e32845881265fdd5431321741223ccf16c2d09c87977cb2ef0ea8c6e7a2fa40c"
+  },
+  "ja": {
+    "source": "package/files/zen-maru-gothic-japanese-500-normal.woff2",
+    "version": "6.0.0",
+    "added": "茶",
+    "size": 113788,
+    "sha256": "d1e7a25fcf51f94ad5c6ba81e7a9587290f0bfdabd4cbcb7e81bdf1f77a1f412"
+  }
+}

@@ -57,6 +57,7 @@
 | 11.6A · UI Polish & Weather Hotfix | TARGETED | [D152 · Sáu nhóm và ảnh sau sửa](evidence/11.6a/README.md) |
 | 11.6 · UI Final Refinement | TARGETED | [CozySelect, icon và 8 ảnh](evidence/11.6-ui-final/README.md) · Còn kiểm tra đường đi đến Bếp. |
 | 11.6B · Water & Feed Visual Refinement | TARGETED | [D153 · Máng và hồ vịt trước/sau](evidence/11.6b/README.md) · [Final refinement](evidence/11.6b/final/README.md) |
+| 11.7 · Lakeside Relaxation | PR #36 · 12 ca targeted PASS · Release PARTIAL | [D154 · Radio, ghế, trà, mưa và QA](evidence/11.7/README.md) · [Thêm nhạc](../phases/11.7-lakeside.md) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
 

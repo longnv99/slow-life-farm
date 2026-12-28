@@ -16,12 +16,12 @@ import { collect, tend } from '../animals/actions'
 import type { Pose } from '../world/navigation'
 import { Contacts, type Intent } from '../world/contact'
 import { bodies, generator, type Body } from '../world/layout'
-import { Fixtures } from '../world/fixtures'
+import { Fixtures, radioBody, windowTea } from '../world/fixtures'
 import { prepare, type Serving, type MealOrder } from './cooking'
 import { Decor, type Ornament } from '../world/decor'
 import { meals } from './homestead'
 
-type Panel = 'shop' | 'storage' | 'kitchen' | 'decor'
+type Panel = 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor'
 
 export type Effect = {
   id: string
@@ -194,6 +194,7 @@ export class FarmSession {
     this.decor.layout(this.farm.homestead.decorations)
     for (const b of this.decor.targets) out.push(b)
     for (const b of this.obstacles) out.push(b)
+    out.push(radioBody, windowTea) // Pickable on the seat, no extra floor collisions.
     return out
   }
 

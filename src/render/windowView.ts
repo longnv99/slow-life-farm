@@ -1,0 +1,75 @@
+import { Light, PerspectiveCamera, type Camera, type Object3D, type Scene, type WebGLRenderer } from 'three'
+import { picture } from '../world/cabin'
+import { land, player } from '../world/layout'
+
+// Split the shot at the glass. The exterior looks down the real lake from
+// the left bank of the dock. The near lens stays at the seat for parallax,
+// rain, the cup and hands. Only one landscape, sky and reflection are drawn.
+const interiorLayer = 2
+export class WindowView {
+  readonly lake = new PerspectiveCamera()
+  readonly room = new PerspectiveCamera()
+  private seated = false
+
+  include(scene:Scene,world:Object3D,cabin:Object3D,rig:Object3D) {
+    const enable=(o:Object3D)=>o.layers.enable(interiorLayer)
+    cabin.traverse(enable)
+    rig.traverse(enable)
+    for (const mesh of world.children) {
+      if (mesh.name==='pane' || mesh.name==='plank') enable(mesh)
+    }
+    scene.traverse(o=>{if(o instanceof Light) enable(o)})
+  }
+
+  prepare(eye:PerspectiveCamera,seated:boolean) {
+    this.seated=seated
+    if (!seated) return eye
+    const {lake,room}=this
+    // Measure width relative to the landscape reference so the dock stays
+    // inside the opening when the phone rotates.
+    const width=eye.aspect*9/16
+    lake.copy(eye,false)
+    lake.position.set(-2.3,land.level+1.67,land.lakeZ+land.radius+1.2)
+    lake.rotation.set(eye.rotation.x-.055,eye.rotation.y-.08*Math.max(0,1-width),0,'YXZ')
+    lake.fov=eye.fov-15
+    lake.updateProjectionMatrix()
+
+    room.copy(eye,false)
+    // Keep both pieces on the right of the sill on narrower screens.
+    const fit=Math.min(1,Math.sqrt(width),1.44*width)
+    room.zoom*=fit
+    room.fov=Math.max(player.fov,eye.fov)
+    room.updateProjectionMatrix()
+    // Shift the principal point rather than the seated head or the props.
+    const p=room.projectionMatrix.elements
+    p[8]=.73*Math.max(0,fit/width-1)-.167
+    p[9]=.145+.12*(1-fit)
+    room.layers.set(interiorLayer)
+    room.updateMatrixWorld()
+    // An oblique far plane just behind the glazing keeps the porch out
+    // even during a pan. In clip space w - z is proportional to world Z
+    // minus the cut. Keep the normal perspective divide and near clearance.
+    const cut=picture.z-.16
+    const scale=2*room.near/(room.position.z-cut)
+    const m=room.matrixWorld.elements
+    p[2]=-scale*m[2]
+    p[6]=-scale*m[6]
+    p[10]=-1-scale*m[10]
+    p[14]=-2*room.near
+    room.projectionMatrixInverse.copy(room.projectionMatrix).invert()
+    return lake
+  }
+
+  draw(gl:WebGLRenderer,scene:Scene,eye:Camera) {
+    if (!this.seated) return gl.render(scene,eye)
+    gl.render(scene,this.lake)
+    const clear=gl.autoClear
+    try {
+      gl.autoClear=false
+      gl.clearDepth()
+      gl.render(scene,this.room)
+    } finally {
+      gl.autoClear=clear
+    }
+  }
+}

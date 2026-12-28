@@ -322,10 +322,11 @@ export class Batch {
     // Grazing angles catch the sky while plants remain visible straight through the pane.
     const finishGlass: Material['onBeforeCompile'] = shader => {
       shader.uniforms.damp = wetness ?? { value:0 }
+      shader.uniforms.rainGlass = light?.glass ?? { value:[0,1,1] }
       shader.uniforms.lightState = light?.uniforms.skyState ?? { value:[1,0,0,0] }
       shader.vertexShader = 'varying vec3 pane; varying vec3 paneNormal;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', '#include <begin_vertex>\npane = (instanceMatrix*vec4(position,1.)).xyz; paneNormal = normalize(mat3(instanceMatrix)*normal);')
-      shader.fragmentShader = 'uniform vec4 lightState; varying vec3 pane; varying vec3 paneNormal; uniform float damp;\n' + shader.fragmentShader.replace(
+      shader.fragmentShader = 'uniform vec3 rainGlass; uniform vec4 lightState; varying vec3 pane; varying vec3 paneNormal; uniform float damp;\n' + shader.fragmentShader.replace(
         '#include <opaque_fragment>',
         `
         float edge = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0);
@@ -336,6 +337,29 @@ export class Batch {
         diffuseColor.a += edge*.31 + skyBand*.038;
         if (abs(pane.z-${picture.z}.)<.01 && pane.x>${picture.left} && pane.x<${picture.right}) {
           diffuseColor.a = .032+.34*edge;
+          // World-space beads on the fixed picture glass only. Leave the
+          // line of sight to the dock clear. Low uses the static layer.
+          float side = smoothstep(.26,.89,abs(pane.x+.70));
+          float wet = lightState.w*side*(1.-smoothstep(3.,7.,length(vViewPosition)));
+          if (wet>.003) {
+            vec2 cell = pane.xy*vec2(23.,17.);
+            float column = fract(sin(floor(cell.x)*43.16)*4245.3);
+            float tick = rainGlass.x*(.18+column*.53);
+            float trail = step(.73,column)*(1.-rainGlass.y)*(1.-rainGlass.z);
+            cell.y += trail*(tick-.76*sin(tick));
+            vec3 key = fract(floor(cell).xyx*vec3(.1031,.103,.0973));
+            key += dot(key,key.yzx+33.33);
+            vec3 seed = fract((key.xxy+key.yzz)*key.zyx);
+            vec2 q = fract(cell)-.5-(seed.xy-.5)*.54;
+            float size = .047+.103*seed.z+.048*trail;
+            float bead = 1.-smoothstep(size*.62,size+.023,length(q));
+            float streak = (1.-smoothstep(.01,.035,abs(q.x)))*smoothstep(0.,.12,q.y)
+              *(1.-smoothstep(.13,.36,q.y))*trail;
+            float glint = smoothstep(.18,.74,dot(q/size,vec2(-.67,-.8)));
+            float cover = wet*(.76*bead+.26*streak)*smoothstep(.11+.35*rainGlass.y,.68,seed.y);
+            diffuseColor.a += cover;
+            outgoingLight = mix(outgoingLight,vec3(.039,.09,.13)+glint*(.42+1.6*lightState.x),cover);
+          }
           outgoingLight = mix(outgoingLight,vec3(.52,.69,.81)*lightState.x,.42*edge);
         }
         // Only the outside skin of each pane. World coordinates keep the
