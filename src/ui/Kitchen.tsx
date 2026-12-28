@@ -1,4 +1,4 @@
-import { t, display, number } from './i18n/messages'
+import { coinUnit, t, display, number } from './i18n/messages'
 import { Inventory } from './Inventory'
 import type { Input } from '../input/input'
 import type { ProgressValue } from './Progress'
@@ -92,7 +92,7 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
       </div>
       <section aria-live="polite">
         <strong>{display(dish.name)} {t("×1")}</strong>
-        <small>{dish.seconds} {t("giây · Bán tại quầy")} {dish.sell} {t("xu")}</small>
+        <small>{dish.seconds} {t("giây · Bán tại quầy")} {number(dish.sell)} {coinUnit(dish.sell)}</small>
         {id === 'grilledFish' && <select aria-label={t("Loài cá")} value={species}
           onChange={e => choose(ids[e.target.selectedIndex]!)}>
           {ids.map(k => <option key={k} value={k}>{display(fish[k].name)} · {bag[k]} {t("trong túi")}</option>)}

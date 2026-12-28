@@ -94,10 +94,12 @@ dialog.cozy :is(.panel-title,.stock-title) h2 img {width:54px}
 dialog.cozy button.back {width:143px;min-height:46px;border-radius:30px;font-size:18px;flex:none}
 .back svg {width:20px;stroke-width:3}
 dialog.cozy.pause[open] {display:grid;width:496px;height:min(538px,var(--available));margin-left:max(0px,min(104px,8vw) - var(--left));
-  margin-top:max(0px,min(115px,50dvh - 269px) - var(--top));padding:22px 24px 26px;grid-template-rows:40px 60px minmax(0,1fr) auto}
+  margin-top:max(0px,min(115px,50dvh - 269px) - var(--top));padding:22px 24px 26px;grid-template-rows:40px minmax(60px,max-content) minmax(0,1fr) auto}
 .cozy .lake-mark {background:url(./crest.svg) center/96px auto no-repeat;position:relative}
 .lake-mark::before,.lake-mark::after {content:'';position:absolute;top:50%;width:14%;height:3px;left:21%;background:#ffd789;box-shadow:0 1px 3px #9a763c75}
 .lake-mark::after {left:auto;right:21%}
+/* Mali spans 1.3em. Let the heading grow at 200% before sizing the scrolling grid. */
+dialog.cozy.pause h2 {line-height:1.4}
 .cozy.pause h2 {font-size:32px;align-self:center}
 .pause-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-rows:minmax(min-content,1fr);overflow:auto;padding:5px;margin:-5px}
 dialog.cozy .pause-grid button {font-size:18px;flex-direction:column;gap:1px;padding:5px;min-height:64px}
@@ -167,7 +169,7 @@ dialog.cozy .restore button {width:300px}
   .cozy .restore {padding:8px 14px}
 }
 @media(max-width:620px){
-  dialog.cozy.pause[open] {width:352px;height:500px;margin:auto;padding:14px 17px 22px;grid-template-rows:40px 60px minmax(0,1fr) auto}
+  dialog.cozy.pause[open] {width:352px;height:500px;margin:auto;padding:14px 17px 22px;grid-template-rows:40px minmax(60px,max-content) minmax(0,1fr) auto}
   .pause-grid {gap:11px 10px}
   dialog.cozy .pause-grid button {font-size:15px;padding:3px}
   dialog.cozy .pause-grid img {width:42px}

@@ -1,4 +1,4 @@
-import { t, display, number as formatNumber } from './i18n/messages'
+import { coinUnit, t, display, number as formatNumber } from './i18n/messages'
 import { useCompact } from './viewport'
 import { offers, type Purchase } from '../farm/expansion'
 import { species } from '../animals/config'
@@ -242,7 +242,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
         {compact && tabs}
         <button className="wallet" ref={trigger} title={t("Tổng hợp túi và đàn vật nuôi")}
           aria-label={t("Tổng hợp túi và đàn vật nuôi")} disabled={busy} onClick={()=>showSummary(true)}>
-          <Picture name="coin" />{formatNumber(farm.money)} {t("xu")}<span className="herd-link">{t("Đàn ›")}</span></button>
+          <Picture name="coin" />{formatNumber(farm.money)} {coinUnit(farm.money)}<span className="herd-link">{t("Đàn ›")}</span></button>
         <button className="close-stock" onClick={close} disabled={busy}
           aria-label={display(ingredient ? 'Về bếp' : pending ? 'Quay lại' : 'Tiếp tục')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" /></svg>
@@ -315,7 +315,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
                 <span>{t("Trong túi")} <b>{farm.inventory[item.id]}{display(preview?.ok && ' → ' + preview.farm.inventory[item.id])}</b></span>
                 <span>{t("Trong kho")} <b>{farm.storage[item.id]}{display(preview?.ok && !shop && ' → ' + preview.farm.storage[item.id])}</b></span>
               </div>
-              {price ? <div>{t("Đơn giá")} {formatNumber(price)} {t("xu")}{display(preview?.ok && ' · Còn ' + preview.farm.money + ' xu')}</div> :
+              {price ? <div>{t("Đơn giá")} {formatNumber(price)} {coinUnit(price)}{preview?.ok && ' · ' + t('Còn') + ' ' + formatNumber(preview.farm.money) + ' ' + coinUnit(preview.farm.money)}</div> :
                 pending ? <div>{display(room ? 'Đã có chỗ cho cá.' : preview?.ok && (canKeepCatch(preview.farm)
                   ? 'Sau khi cất sẽ còn chỗ cho cá.' : 'Cần cất thêm đồ để giữ cá.'))}</div> :
                 <div>{formatNumber(Math.ceil(stock[item.id]! / item.stackLimit))} {t("chồng ·")} {display(item.sell ? 'Bán ' + item.sell + ' xu/món' : 'Không bán')}</div>}
@@ -367,7 +367,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
         </>}
         {option && <button className="primary" disabled={!ready || !!option.blocked || option.price > farm.money}
           onClick={e=>void submit({kind:'expand',id:option.id},e.detail)}>
-          {display(option.price > farm.money ? 'Chưa đủ tiền' : 'Xác nhận')} · {formatNumber(option.price)} {t("xu")}</button>}
+          {display(option.price > farm.money ? 'Chưa đủ tiền' : 'Xác nhận')} · {formatNumber(option.price)} {coinUnit(option.price)}</button>}
       </div>
     </div>
   )

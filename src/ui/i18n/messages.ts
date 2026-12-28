@@ -20,6 +20,23 @@ export function t(source: Message, language = locale) {
   return language==='vi' ? source : catalogues[language][source] || en[source]
 }
 
+const singular: Partial<Record<Locale,string>> = {
+  en:'coin', es:'moneda', 'pt-BR':'moeda', fr:'pièce', de:'Münze',
+}
+const plurals = new Map<Locale,Intl.PluralRules>()
+export function coinUnit(count:number, language = locale) {
+  const one = singular[language]
+  if (one) {
+    let rules = plurals.get(language)
+    if (!rules) {
+      rules = new Intl.PluralRules(language)
+      plurals.set(language,rules)
+    }
+    if (rules.select(count)==='one') return one
+  }
+  return t('xu',language)
+}
+
 const formats = new Map<string,Intl.NumberFormat>()
 function formatter(unit?: 'minute'|'second'|'day') {
   const key = locale + (unit ?? '')

@@ -1,4 +1,4 @@
-import { t, display, number } from './i18n/messages'
+import { coinUnit, t, display, number } from './i18n/messages'
 import { plotActions, type PlotAction } from '../farm/plotActions'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
@@ -236,7 +236,7 @@ export function Bag({ farm }: { farm: Farm }) {
   return (
     <section className="bag">
       <strong>
-        {t("Túi ·")} {number(slots(farm.inventory))}/{number(balance.slots)} {t("ô ·")} {number(farm.money)} {t("xu")}
+        {t("Túi ·")} {number(slots(farm.inventory))}/{number(balance.slots)} {t("ô ·")} {number(farm.money)} {coinUnit(farm.money)}
       </strong>
       <div>{t("Phân bón ·")} {farm.inventory.fertilizer}</div>
       {ids

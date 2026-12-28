@@ -1,4 +1,4 @@
-import { t, display, number } from './i18n/messages'
+import { coinUnit, t, display, number } from './i18n/messages'
 import { Language } from './Language'
 import { subscribe, snapshot, locale } from './i18n/locale'
 import { ContextActions } from './ContextActions'
@@ -591,7 +591,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           sound.stopBlanket()
         }}>{t("Bỏ qua")} <kbd className="keyboard">Space</kbd></button>
       )}
-      {inspecting && <header><WeatherHud service={weather}/><b><Picture name="coin"/>{number(session.journalFarm.money)}<span>{t("xu")}</span>
+      {inspecting && <header><WeatherHud service={weather}/><b><Picture name="coin"/>{number(session.journalFarm.money)}<span>{coinUnit(session.journalFarm.money)}</span>
         <span className="bag-count">{t("Túi")} {number(used)}/{number(balance.slots)} {t("ô")}</span></b></header>}
       {inspecting && (animal ? (
         <aside className="inspector card animal-info">
