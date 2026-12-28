@@ -4,6 +4,10 @@
 
 Nhánh `codex/11-7-lakeside-relaxation`, phiên `lake117`. Bắt đầu từ `0cc448c`. Sau khi Cloud kết nối lại, rebase lên `25c973952dfb347735dc06bd50aa930726371ec3` của main. Đã giữ thay đổi 11.6B ở Lake và batch. Không sửa runner hay ngưỡng, không chạy full QA, D108 diện rộng, changed, final, delta, toàn bộ unit/E2E hoặc benchmark. Giữ hàng đợi và các mục chưa xác minh D149–D153.
 
+## Hotfix sau PR #36 · D155
+
+[Ngồi trên điện thoại, màn chờ và xoay camera](hotfix.md) · [Ảnh trước và sau](review.html#hotfix)
+
 ## PR #36 · Kiểm lại từ `3238e3b`
 
 **Development** · Đạt ba yêu cầu sửa trong phạm vi targeted. **Release** · PARTIAL. Chưa xác minh loa, tai nghe, bộ nhớ và hiệu năng trên GPU hoặc thiết bị di động thật, playlist chính thức và các mục D149–D153. Không chạy QA diện rộng theo yêu cầu.

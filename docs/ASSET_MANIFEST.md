@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 11.7 · D155
+
+Màn chờ dùng lại `src/ui/landing.webp` và `src/ui/tall.webp`, phông và thông báo đã có. [Ảnh đối chiếu](evidence/11.7/hotfix.md) chỉ dùng trong tài liệu. Không thêm tài nguyên vào game.
+
 ## 11.7 · D154
 
 - Radio và tách dùng hình học tạo trong `src/render/radio.ts`, gỗ, sứ và vật liệu trong game. Giọt mưa tính trên kính. Dùng lại `src/ui/landing.webp` khi thiếu bìa. Ba prototype trong ZIP chỉ làm tham chiếu.

@@ -160,8 +160,9 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   useLayoutEffect(() => {
     windowView.include(sceneRoot,world,cabin.group,rig.group)
   }, [windowView,sceneRoot,world,cabin,rig])
+  const mirrored = useRef(false)
   // Draw after the deck lights and the reflection have been updated.
-  useFrame(({ gl, scene, camera }) => windowView.draw(gl,scene,camera), 1)
+  useFrame(({ gl, scene, camera }) => windowView.draw(gl,scene,camera,mirrored.current), 1)
   const prepared = useRef(false)
   function handoff() {
     previous.current = pose.current
@@ -276,6 +277,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   }
 
   useFrame(({ camera, scene, invalidate }, dt) => {
+    mirrored.current = false
     if (props.lost || (!wake.done && gl.getContext().isContextLost())) {
       props.adapt(0)
       return
@@ -507,6 +509,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       gl.compile(rig.fishing.knob, reflection.camera, scene)
       finishMaps(warm)
     } : undefined)
+    mirrored.current = mirror
   })
 
   return (

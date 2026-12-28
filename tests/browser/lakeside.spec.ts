@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url'
 import { expect, test, type Page, type Route } from '@playwright/test'
 import { storage } from '../../src/config'
 import { defaultControls } from '../../src/input/controls'
+import { entry } from '../../src/world/cabin'
+import { player } from '../../src/world/layout'
 import { enterFarm, hitButton, snapshot, trackScene, waitForWorld } from './support'
 
 // Two deterministic filtered noise beds. Never written to public/ or fetched from a service.
@@ -177,16 +179,87 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
   await expect(page.locator('footer')).toBeVisible()
   await expect(page.locator('.feedback')).toContainText('Ghế cửa sổ')
   await aim(page)
-  await go(page,'d',2)
-  await aim(page,2.18,2.15,1.36)
-  await expect(page.locator('.feedback')).toContainText('Mở · Cửa nhà')
+  // Approach from the latch side. At z ≈ 3.92 the centre of the aisle
+  // is inside the inward swing and the door correctly refuses to open.
+  await go(page,'d',entry.x-.8)
+  const approach=await screen(page)
+  const clearance=Math.hypot(entry.x+entry.leaf/2-approach.x,approach.z-entry.z)
+  console.log('Door approach',approach,clearance)
+  expect(clearance).toBeGreaterThan(entry.leaf+player.radius+.03)
+  await aim(page,entry.x,entry.z,1.36)
+  const prompt=page.locator('.feedback')
+  await expect(prompt).toContainText('Mở · Cửa nhà')
   await page.keyboard.press('e')
-  await aim(page)
+  await expect(prompt).not.toContainText('Cửa nhà')
+  await aim(page,entry.x,.6,player.eye)
   await go(page,'w',.6)
   expect((await screen(page)).z).toBeLessThan(1)
   expect((await read()).count).toBe(1)
   expect((await snapshot(page))!.data.farmClock).toBeGreaterThan(0)
   expect(errors).toEqual([])
+})
+
+test.describe('11.7 window seat touch',()=>{
+  test.use({hasTouch:true,isMobile:true})
+  test('stays seated when the hand button disappears before touchend with an empty playlist',async({page},info)=>{
+    test.setTimeout(180000)
+    await page.route('/music/playlist.json',r=>r.fulfill({json:[]}))
+    const errors=await windowSeat(page,'V5')
+    await aim(page,-1.29)
+    const prompt=page.locator('.feedback')
+    await expect(prompt).toContainText('Ngồi · Ghế cửa sổ')
+    const hand=page.locator('.actions .action')
+    await expect(hand).toBeVisible()
+    const point=await hand.evaluate(el=>{
+      const rect=el.getBoundingClientRect()
+      return {x:rect.left+rect.width/2,y:rect.top+rect.height/2}
+    })
+    const cdp=await page.context().newCDPSession(page)
+    const relax=page.locator('.relax')
+    // A real finger often stays down for several frames after the first
+    // tick commits the seat. A single tap() can miss this capture loss.
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
+    try {
+      await expect(hand).toHaveCount(0)
+      await frames(page,8)
+      await expect(relax).toBeAttached()
+    } finally {
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+      await cdp.detach()
+    }
+    await frames(page,6)
+    await expect(relax).toBeAttached()
+    await expect(page.locator('footer')).toHaveCount(0)
+    await page.screenshot({path:info.outputPath('seated-after-touch.png')})
+    // Follow the rendered camera on a drag and reversal, including frames
+    // after release. Coalesced moves must not apply the same delta twice.
+    const before=await screen(page)
+    const pan=await page.context().newCDPSession(page)
+    await pan.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:300,y:160}]})
+    try {
+      for (const dx of [30,60,30,0]) {
+        await pan.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:300+dx,y:160}]})
+        await frames(page,2)
+        expect((await screen(page)).yaw).toBeCloseTo(before.yaw-dx*.003,3)
+      }
+    } finally {
+      await pan.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+      await pan.detach()
+    }
+    await frames(page,2)
+    expect((await screen(page)).yaw).toBeCloseTo(before.yaw,3)
+    await expect(relax).toBeAttached()
+    if (await relax.evaluate(el=>el.hasAttribute('inert'))) await page.touchscreen.tap(260,160)
+    await hitButton(page,'Radio ven hồ',true)
+    await expect(page.locator('dialog.radio')).toContainText('playlist.json')
+    await hitButton(page,'Đóng',true)
+    await hitButton(page,'Đứng lên',true)
+    await expect(prompt).toContainText('Ngồi · Ghế cửa sổ')
+    await hand.tap()
+    await frames(page,8)
+    await expect(relax).toBeAttached()
+    expect(errors).toEqual([])
+  })
 })
 
 // Exercise the actual player on the real Web Audio implementation, independently

@@ -48,6 +48,9 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
         performance.mark('test:main')
       }
     }
+    // Continue can use the offline cache and finish between two locator
+    // calls. Sample the actual hit target at paint time on both entries.
+    let sampled = false
     let requested = false
     let skipKey: KeyboardEvent | undefined
     window.addEventListener('keydown', event => {
@@ -56,10 +59,24 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
         skipKey = event
     })
     const observer = new MutationObserver(() => {
+      const status = document.querySelector('.scene .opening-status[role=status]')
+      if (!sampled && status) {
+        sampled = true
+        requestAnimationFrame(() => {
+          const box = status.getBoundingClientRect()
+          const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+          const progress = status.querySelector('progress')
+          document.documentElement.dataset.cover = String(status.contains(top) && status.checkVisibility() &&
+            status.textContent === 'Đang mở nông trại…' && !!progress?.checkVisibility() && !progress.hasAttribute('value'))
+        })
+      }
       const skip = document.querySelector<HTMLElement>('.wake-skip')
       if (!requested && skip?.checkVisibility() && skip.getBoundingClientRect().height) {
         requested = true
         document.documentElement.dataset.skipFrame = String(main && !document.querySelector('footer'))
+        const veil = document.querySelector('.wake-veil')
+        document.documentElement.dataset.scenic = String(!!veil && getComputedStyle(veil).backgroundImage.includes('url(')
+          && !document.querySelector('.opening-status'))
         void (window as Window & { skipOpening?: () => Promise<void> }).skipOpening!()
       }
       const footer = document.querySelector('footer')
@@ -95,11 +112,13 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
     // round trip can spend another 5–9 seconds waiting on the renderer.
     const handoff = await page.evaluate(() => ({
       skipFrame: document.documentElement.dataset.skipFrame,
+      cover: document.documentElement.dataset.cover,
+      scenic: document.documentElement.dataset.scenic,
       accepted: document.documentElement.dataset.accepted,
       marks: ['test:main', 'H17:start', 'H17:complete'].map(name =>
         performance.getEntriesByName(name).length),
     }))
-    expect(handoff).toEqual({ skipFrame: 'true', accepted: 'true', marks: [1, 1, 1] })
+    expect(handoff).toEqual({ skipFrame: 'true', cover: 'true', scenic: 'true', accepted: 'true', marks: [1, 1, 1] })
     await page.keyboard.down('Space')
     await page.keyboard.up('Space')
     await Promise.all([
@@ -148,6 +167,7 @@ test('spawn waits for Lake, restoration and the main frame before enabling the H
   await beforePlay()
   await expect(page.locator('html')).toHaveAttribute('data-bound', 'false')
   expect(await snapshot(reader)).toEqual(saved)
+  await page.setViewportSize({width:844, height:390})
   await menu.getByRole('button', { name: 'Tiếp tục' }).click()
   await ready()
   await page.keyboard.press('i')

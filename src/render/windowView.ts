@@ -60,15 +60,20 @@ export class WindowView {
     return lake
   }
 
-  draw(gl:WebGLRenderer,scene:Scene,eye:Camera) {
-    if (!this.seated) return gl.render(scene,eye)
-    gl.render(scene,this.lake)
-    const clear=gl.autoClear
+  draw(gl:WebGLRenderer,scene:Scene,eye:Camera,mirrored=false) {
+    const clear=gl.autoClear, auto=scene.matrixWorldAutoUpdate
+    // All passes share this frame's transforms. Three updates every object
+    // (even invisible ones) on the first pass. Each camera still updates.
     try {
+      if (mirrored) scene.matrixWorldAutoUpdate=false
+      if (!this.seated) return gl.render(scene,eye)
+      gl.render(scene,this.lake)
+      scene.matrixWorldAutoUpdate=false
       gl.autoClear=false
       gl.clearDepth()
       gl.render(scene,this.room)
     } finally {
+      scene.matrixWorldAutoUpdate=auto
       gl.autoClear=clear
     }
   }

@@ -157,7 +157,9 @@ export class Input {
     if (this.usePointer?.id !== id) return
     this.usePointer = undefined
     this.commands = this.commands.filter(c => c.owner !== id)
-    if (!this.holding) this.interrupted = true
+    // Entering Relax removes the hand button while the finger can still
+    // be down. Its capture loss ends the hold, not the committed seat.
+    if (!this.holding && this.aimId !== 'relax') this.interrupted = true
   }
 
   // Releasing pending capture can skip both got/lostpointercapture events.

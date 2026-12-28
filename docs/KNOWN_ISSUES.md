@@ -1,5 +1,9 @@
 # Known issues
 
+## D155 · Xoay camera · PARTIAL
+
+[Hồi quy cảm ứng và vào game](evidence/11.7/hotfix.md) đã qua trên Chromium mô phỏng. Đã giảm số lần tính ma trận và vẽ lại gương khi lia. Chưa tái hiện chính xác khung giật của thiết bị người chơi. Giữ PB06-02 và K11-03/P06-02 mở. Khi có máy thật, kiểm lượt lia đầu và lặp lại từ giường, ghế và hiên, cả khi trời mưa. Đối chiếu thời điểm giật với CPU, GPU và thao tác chạm.
+
 ## D154 · 11.7 · PARTIAL
 
 [Chi tiết QA](evidence/11.7/README.md). Ca đi từ giường tới hiên đã qua trên Chromium với llvmpipe ở PR #36. Hai lần hết giờ trên SwiftShader vẫn có trong lịch sử. Cần xác minh luồng liên tục từ giường đến hiên trên GPU, âm lượng cảm nhận và định hướng trên loa hoặc tai nghe thật, cảm ứng và bộ nhớ trên thiết bị thật. Chưa có bài chính thức. Tệp trong `/music/` tải khi dùng, không được precache để phát ngoại tuyến. Tên bài tùy ý có thể cần phông hệ thống. Giữ tồn đọng D149–D153.

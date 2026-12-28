@@ -509,6 +509,44 @@ it('VA-04 fits every water strip to the terrain slope and faces the player above
   lake.dispose()
 })
 
+it('VA-04 pan reuses only a complete lake and invalidates on motion, optics, light or return', () => {
+  const eye = new PerspectiveCamera(70, 844/390, .04, 420)
+  eye.position.set(1.35,2.13,8.51)
+  eye.rotation.set(-.085,0,0,'YXZ')
+  const mirror = new Reflection(graphics('?quality=low'))
+  const scene = new Scene()
+  const gl = {getRenderTarget:()=>null, setRenderTarget:vi.fn(), render:()=>mirror.camera.updateMatrixWorld()} as unknown as WebGLRenderer
+  const draw = () => {
+    expect(mirror.needsPass(eye,false)).toBe(true)
+    mirror.draw(gl,scene,eye,[])
+  }
+  draw()
+  const stored = mirror.worldToMirror.clone()
+  for (let i=1;i<=6;i++) {
+    eye.rotation.y = i*.009
+    eye.rotation.x -= .002
+    expect(mirror.needsPass(eye,false)).toBe(false)
+    expect(mirror.worldToMirror).toEqual(stored)
+  }
+  expect(mirror.needsPass(eye,true)).toBe(true)
+  eye.rotation.y = .09
+  draw()
+  eye.position.z -= .001
+  draw()
+  mirror.dirty = true
+  draw()
+  eye.rotation.y = Math.PI
+  expect(mirror.needsPass(eye,false)).toBe(false)
+  eye.rotation.y = .09
+  draw()
+  eye.aspect = .5
+  eye.updateProjectionMatrix()
+  draw()
+  eye.rotation.y += .001 // a narrow view cuts both banks
+  draw()
+  mirror.target.dispose()
+})
+
 it('VA-04 projects into the last completed mirror, then refreshes when the lake returns', () => {
   const eye = new PerspectiveCamera(70, 16/9, .04, 420)
   const mirror = new Reflection(graphics(''))

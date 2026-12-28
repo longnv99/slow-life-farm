@@ -318,7 +318,9 @@ main:has(.line-hud:is([data-phase=Waiting],[data-phase=Casting])) .action { visi
   .stop-tool { bottom:calc(max(140px,env(safe-area-inset-bottom) + 130px) + 124px) }
 }
 
-.wake-veil, .fallback { position: fixed; inset: 0; background: #0c100f }
+.entrance.wake-veil { background-color: #344e41; cursor: progress }
+.wake-veil[aria-hidden=true] { pointer-events: none; cursor: auto }
+.fallback { position: fixed; inset: 0; background: #0c100f }
 .scene:has(.wake-veil)::after { display: none }
 @media (pointer: coarse) { main .wake-skip { top: max(85px, 29vh); bottom: auto } }
 .wake-skip {

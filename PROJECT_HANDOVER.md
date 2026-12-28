@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D155 · Hotfix sau PR #36
+
+Từ `2615e33`, phiên `seat117` sửa thao tác ngồi trên điện thoại, màn chờ vào game và chi phí xoay camera. [Ảnh và QA targeted](docs/evidence/11.7/hotfix.md) · Release PARTIAL. Chưa xác minh độ mượt trên thiết bị thật. Giữ nguyên save, playlist và các gate đang mở.
+
 ## D154 · 11.7 · Radio ven hồ
 
 [Hướng dẫn playlist](phases/11.7-lakeside.md) · [Kết quả từng lượt](docs/evidence/11.7/README.md) · [Ảnh thật](docs/evidence/11.7/review.html)
