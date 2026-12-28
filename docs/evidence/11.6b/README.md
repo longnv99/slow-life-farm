@@ -1,5 +1,7 @@
 # 11.6B · Nước và thức ăn trong chuồng
 
+[Final Visual Refinement · Ảnh và QA sau 889229c](final/README.md)
+
 **Development Acceptance · TARGETED** trên `a651f27` (main đã gồm PR #33). Session `water116b`. Chỉ thay đổi trình diễn 3D. Giữ hợp đồng save, dữ liệu đàn, camera, HUD, va chạm, AI và hồ câu. **Release Acceptance · UNVERIFIED** trên thiết bị thật. Không thay đổi các gate và kết quả trước đây.
 
 ## So với 01-approved-target.png

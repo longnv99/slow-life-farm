@@ -515,17 +515,21 @@ export function structures(b: Batch) {
   }
   for (let j = 0; j < 21; j++) b.board('#b79062', 14, 0.01, 10.2 + j * 0.37, 1.18, 0.026, 0.358)
   const stone = generator(116)
+  const colors = ['#716354','#9c866e','#635f57','#998676','#7f7964','#544e4a','#887361']
   for (let i = 0; i < 48; i++) {
     // Preserve the scenery stream formerly used for surface streaks.
     b.random()
     b.random()
     b.random()
-    const a = (i + stone()*.15)*Math.PI/24
-    const radius = .955 + stone()*.038
-    const size = .24 + .112*stone()
-    b.put('riverStone', ['#756657','#857361','#625e53','#968470'][i%4]!,
-      pond.x+pond.rx*radius*Math.cos(a),.036,pond.z+pond.rz*radius*Math.sin(a),
-      size,.15+.122*stone(),size*1.12,.34*stone(),-a+.37*Math.sin(7*a),.31*stone())
+    const a = (i + stone()*.26)*Math.PI/24
+    const radius = .938 + stone()*.068
+    // Follow the longer spacing on the broad sides of the ellipse.
+    const span = Math.hypot(pond.rx*Math.sin(a),pond.rz*Math.cos(a))*Math.PI/24
+    const width = .205 + stone()*.165
+    const height = .119 + stone()*.148
+    b.put('riverStone',colors[Math.floor(stone()*colors.length)]!,
+      pond.x+pond.rx*radius*Math.cos(a),.006+.05*stone(),pond.z+pond.rz*radius*Math.sin(a),
+      width,height,span*(1.04+.40*stone()),(stone()-.5)*.92,-a+(stone()-.5)*.94,(stone()-.5)*.68)
     for (let j=0;j<5;j++) {
       const r = .67+.24*stone(), angle = a+stone()*.14
       const width = .042+.112*stone()

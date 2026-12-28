@@ -48,15 +48,30 @@ export function feedPile(parent: Group, k: Species, low: boolean) {
   // Folded blades and faceted kernels share the mound's index buffer.
   const palette = hay ? ['#a9a350','#b5ac56','#797f33','#e3bd62','#697533','#edcf87']
     : ['#edb552','#ffcc62','#b97630','#e2a04e','#ffdf99','#f6c380']
-  const total = hay ? 1170 : 2270
-  for(let i=0;i<(low ? total*.48 : total);i++) {
+  // A folded pair of triangles on Low replaces each four-sided seed.
+  // Jitter one centre per cell so neighbouring rows never leave bare patches.
+  const folded = low && !hay
+  const columns = 90, rows = 24
+  const total = folded ? columns*rows : hay ? (low ? 562 : 1170) : 2270
+  for(let i=0;i<total;i++) {
     const a=random()*Math.PI, c=Math.cos(a), s=Math.sin(a)
-    const length=hay ? .04+random()*.103 : .014+random()*.023
+    const length=folded ? .022+random()*.018 : hay ? .04+random()*.103 : .014+random()*.023
     const width=hay ? .004+random()*.007 : length*(.38+.34*random())
-    const x=(random()-.5)*(w-2*length), z=(random()-.5)*(d-2*Math.max(width,length*Math.abs(s)))
+    const u = folded ? (i%columns+random())/columns : random()
+    const v = folded ? (Math.floor(i/columns)+random())/rows : random()
+    const x=(u-.5)*(w-2*length), z=(v-.5)*(d-2*Math.max(width,length*Math.abs(s)))
     const y=mound(x,z)-.002, n=vertices.length/3
     tint.set(palette[Math.floor(random()*palette.length)]!)
     const dx=c*length, dz=s*length
+    if (folded) {
+      const ridge = y + width*.51
+      vertex(x-dx,ridge-.005,z-dz,.68)
+      vertex(x-s*width,mound(x-s*width,z+c*width)-.004,z+c*width,.46)
+      vertex(x+dx,ridge+.002,z+dz,.95)
+      vertex(x+s*width,mound(x+s*width,z-c*width)-.004,z-c*width,.61)
+      indices.push(n,n+1,n+2,n,n+2,n+3)
+      continue
+    }
     vertex(x-dx,mound(x-dx,z-dz)-.003,z-dz,.67)
     vertex(x-s*width,y,z+c*width,.91)
     vertex(x+dx,mound(x+dx,z+dz)-.003,z+dz,.8)

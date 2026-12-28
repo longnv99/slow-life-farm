@@ -1,4 +1,5 @@
 import { CircleGeometry, Group, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector4, type Texture, type Color } from 'three'
+import { land } from '../world/layout'
 import { pond } from '../world/ground'
 import { floor } from './feed'
 
@@ -14,7 +15,10 @@ export function penWater(group:Group, pine:Texture, sky:Color, low:boolean, bin?
   const material = new ShaderMaterial({
     transparent:true, depthWrite:false,
     defines:{ LIGHT_PASS: Number(low), BASIN: Number(!!bin) },
-    uniforms:{pine:{value:pine}, sky:{value:sky}, clock, ring:{value:ring}, halfSize:{value:new Vector2(w/2,d/2)}},
+    uniforms:{
+      ground:{value:land.level}, pine:{value:pine}, sky:{value:sky}, clock,
+      ring:{value:ring}, halfSize:{value:new Vector2(w/2,d/2)},
+    },
     vertexShader:`
       varying vec3 at;
       varying vec2 local;
@@ -27,15 +31,40 @@ export function penWater(group:Group, pine:Texture, sky:Color, low:boolean, bin?
       uniform sampler2D pine;
       uniform vec3 sky;
       uniform vec2 halfSize;
-      uniform float clock;
+      uniform float clock, ground;
       uniform vec4 ring;
       varying vec3 at;
       varying vec2 local;
+      // Break up the skyline with unequally spaced, overlapping silhouettes.
+      float canopy(float bearing,float count,float offset,float elevation){
+        // A broken treeline leaves open sky between groups, especially overhead.
+        float azimuth=bearing*6.2831853;
+        float opening=.5+.5*cos(azimuth*5.+.7*sin(azimuth*9.));
+        float u=mod(bearing*count+offset+.29*sin(azimuth*6.),count);
+        float seed=fract(sin(floor(u)*73.7+1.3)*834.3);
+        float branch=(fract(u)-.5)*(.88+.52*seed)+.5+.22*(seed-.5);
+        float height=.54+.35*seed-.24*opening;
+        vec2 uv=vec2(branch,elevation/height);
+        vec4 crown=texture2D(pine,clamp(uv,0.,1.));
+        return crown.a*(1.28-.53*crown.g)*(1.-.55*opening);
+      }
+      float rail(vec3 ray,vec2 p){
+        vec2 hit=(vec2(3.8,4.1)-sign(ray.xz)*p)/max(vec2(.001),abs(ray.xz));
+        float distanceToRail=min(hit.x,hit.y);
+        vec2 point=p+distanceToRail*ray.xz;
+        float along=hit.x<hit.y ? point.y : point.x;
+        float height=at.y-ground+ray.y*distanceToRail;
+        float planks=min(abs(height-.34),abs(height-.74));
+        float post=abs(fract(along/2.15+.5)-.5)*2.15;
+        return (1.-smoothstep(.90,1.02,height))*(1.-smoothstep(.042,.12,min(post,planks)));
+      }
       void main(){
         vec3 eye=normalize(cameraPosition-at);
         vec2 p=local;
         float t=clock;
-        vec2 slope=vec2(sin(dot(p,vec2(9.,17.))+t),sin(dot(p,vec2(-7.,23.))-1.3*t));
+        float swell=sin(dot(p,vec2(3.7,6.1))+.64*t);
+        vec2 slope=sin(vec2(dot(p,vec2(12.,17.))+t,dot(p,vec2(-7.,23.))-1.3*t)+swell);
+        slope+=.51*cos(p.yx*vec2(39.,56.)+slope.yx*2.2-.91*t);
         #if !LIGHT_PASS
           slope+=.56*sin(p.yx*43.+slope.yx*2.+t*.71);
           slope+=.26*cos(p*83.+slope.yx*3.-t);
@@ -49,37 +78,37 @@ export function penWater(group:Group, pine:Texture, sky:Color, low:boolean, bin?
         #if BASIN
           vec2 edge=halfSize-abs(p);
           float margin=min(edge.x,edge.y);
-          float depth=.44;
           float shade=.36+.64*smoothstep(0.,.077,margin);
           slope*=.009;
         #else
           float rim=length(p/halfSize);
-          float depth=1.-smoothstep(.48,1.,rim+.014*slope.x);
+          float depth=1.-smoothstep(.57,.99,rim+.013*slope.x);
           float shade=.56+.44*(1.-smoothstep(.84,1.,rim));
           slope*=.016;
         #endif
         vec3 ray=reflect(-eye,normalize(vec3(slope.x,1.,slope.y)));
-        float u=atan(ray.z,ray.x)*3.82;
-        float v=ray.y*(1.06+.26*sin(floor(u)*23.));
-        float tree=texture2D(pine,vec2(fract(u),clamp(v,0.,1.))).a;
-        vec3 light=mix(sky*.58,sky*vec3(.085,.155,.1),tree*.86);
-        float railY=ray.y*(3.8-sign(ray.x)*p.x)/max(.01,abs(ray.x));
-        float railX=p.y+ray.z*(3.8-sign(ray.x)*p.x)/max(.01,abs(ray.x));
-        float rails=min(abs(railY-.41),abs(railY-.78));
-        float post=abs(fract(railX*.59)-.5);
-        float fence=min(smoothstep(.045,.095,rails),max(smoothstep(.035,.065,post),smoothstep(.88,.97,railY)));
-        light*=.22+.78*fence;
-        float fresnel=pow(1.-clamp(ray.y,0.,1.),3.);
-        vec3 body=mix(vec3(.25,.34,.235),vec3(.025,.084,.081),depth)*sky;
-        #if BASIN
-          body=vec3(.038,.125,.137)*sky;
-          float opacity=.56+.36*fresnel;
-          float gloss=.26;
-        #else
-          float opacity=.26+.71*depth;
-          float gloss=.245;
+        // Finite tree distance gives the near and far ends different parallax.
+        vec2 grove=p+ray.xz*10.;
+        float bearing=atan(grove.y,grove.x)/6.2831853+.5;
+        float trees=canopy(bearing,21.,.30,ray.y);
+        #if !LIGHT_PASS
+          trees=max(trees,.56*canopy(bearing,31.,.72,ray.y*1.18));
         #endif
-        vec3 color=mix(body,light,clamp(gloss+.57*fresnel+2.*slope.y+.15*wake*cos(wave*85.),.04,.94));
+        float haze=.5+.5*sin(dot(ray,vec3(17.,31.,9.))+1.6*swell);
+        vec3 light=sky*(.48+.13*haze-.18*ray.y);
+        light=mix(light,sky*vec3(.055,.105,.072),min(1.,trees)*.91);
+        light=mix(light,sky*vec3(.098,.066,.048),.82*rail(ray,p));
+        float fresnel=pow(1.-clamp(ray.y,0.,1.),3.);
+        #if BASIN
+          vec3 body=vec3(.038,.125,.137)*sky;
+          float opacity=.55+.32*fresnel;
+          float gloss=.235;
+        #else
+          vec3 body=mix(vec3(.25,.34,.235),vec3(.018,.074,.075),depth)*sky;
+          float opacity=.26+.71*depth;
+          float gloss=.15+.14*smoothstep(.36,.87,rim);
+        #endif
+        vec3 color=mix(body,light,clamp(gloss+.39*fresnel+2.15*slope.y+.15*wake*cos(wave*85.),.04,.94));
         gl_FragColor=vec4(color*shade,opacity);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

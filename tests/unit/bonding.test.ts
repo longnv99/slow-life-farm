@@ -1,4 +1,4 @@
-import { floor, surface } from '../../src/render/feed'
+import { feedPile, floor, surface } from '../../src/render/feed'
 import { legs } from '../../src/render/animalMotion'
 import { Coat } from '../../src/render/animalCoat'
 import { batchAnimal, animalMaterial } from '../../src/render/animalBatch'
@@ -526,4 +526,31 @@ it('11.6B pours, consumes and isolates bill and duck ripples from dry ground and
     expect(grain.visible).toBe(n>0)
     expect(water.visible).toBe(n>0)
   }
+})
+
+it.each(['chicken','duck'] as const)('11.6B Low %s fills the mound within the original triangle budget', k => {
+  const root = new Group()
+  const fill = feedPile(root,k,true)
+  expect(root.children).toHaveLength(1)
+  const mesh = root.children[0] as Mesh
+  const station = stations.get(k === 'duck' ? 'duck-food' : 'grain')!
+  const g = mesh.geometry
+  // The previous 22 × 9 box and 1,090 four-sided kernels.
+  expect(g.index!.count/3).toBeLessThanOrEqual(4*(22*9+22+9)+1090*4)
+  expect(g.groups).toHaveLength(0)
+  const p = g.getAttribute('position')
+  const cells = new Uint16Array(24*6)
+  const width = station.w-.07, depth = station.d-.07
+  for (let i=0;i<p.count;i++) {
+    const x = p.getX(i)/width+.5, z = p.getZ(i)/depth+.5
+    if (x<0 || x>=1 || z<0 || z>=1) throw Error('Feed crosses the inner board')
+    if (p.getY(i)>0) cells[Math.floor(z*6)*24+Math.floor(x*24)]!++
+  }
+  // Require coverage even in the least populated patch, including the ends.
+  expect(Math.min(...cells)).toBeGreaterThan(10)
+  fill(surface(k,1,true))
+  expect(mesh.scale.y).toBeGreaterThan(0)
+  expect(mesh.scale.y).toBeLessThan(1)
+  fill(floor)
+  expect(mesh.visible).toBe(false)
 })

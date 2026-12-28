@@ -55,7 +55,7 @@
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | PARTIAL | [D149 · cloud11](evidence/11/hotfix/README.md) |
 | [11.6 · Typography & Multi-language](../phases/11.6-i18n.md) | PARTIAL | [D151](evidence/11.6/refinement/README.md) · [Ảnh](evidence/11.6/refinement/review.html) |
 | 11.6A · UI Polish & Weather Hotfix | TARGETED | [D152 · Sáu nhóm và ảnh sau sửa](evidence/11.6a/README.md) |
-| 11.6B · Water & Feed Visual Refinement | TARGETED | [D153 · Máng và hồ vịt trước/sau](evidence/11.6b/README.md) |
+| 11.6B · Water & Feed Visual Refinement | TARGETED | [D153 · Máng và hồ vịt trước/sau](evidence/11.6b/README.md) · [Final refinement](evidence/11.6b/final/README.md) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
 

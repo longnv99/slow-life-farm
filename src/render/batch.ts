@@ -2,6 +2,7 @@ import { awning, canopy } from '../world/shelter'
 import { chimney, entry, mattress, picture, sash } from '../world/cabin'
 import { woodMap } from './wood'
 import grain from './highlandPine.webp'
+import { pond } from '../world/ground'
 import { timberSection } from './timber'
 import { hydrangeaGeometry, daisyGeometry } from './flowers'
 import {
@@ -423,17 +424,32 @@ export class Batch {
         for (let i=0;i<p.count;i++) {
           const x=p.getX(i), y=p.getY(i), z=p.getZ(i)
           const grain = Math.sin(17*x+7*y)*Math.cos(11*z-3*x)
-          p.setXYZ(i,x*(1+.26*y),y*(1+.14*grain),z*(1-.32*x))
+          p.setXYZ(i,x*(1+.32*y+.13*grain),y*(1+.19*grain-.24*x),z*(1-.38*x+.11*grain))
           colors.fill(.58+.69*y+.092*grain,i*3,i*3+3)
         }
         g.setAttribute('color',new BufferAttribute(colors,3))
-        // Reuse the soil grit across the wet stone. Limit UVs to a patch
-        // so the pits still break up highlights in the grazing view.
+        g.computeVertexNormals()
+        // Project from below the submerged base so the grit wraps down the sides.
         const uv = g.getAttribute('uv')
-        for (let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*.67,uv.getY(i)*.36)
-        return [g,new MeshStandardMaterial({
-          roughness:.47, vertexColors:true, bumpMap:this.maps.soil, bumpScale:.021,
-        })]
+        for (let i=0;i<uv.count;i++) {
+          const scale = .45/Math.max(.58,.82+p.getY(i))
+          uv.setXY(i,.5+scale*p.getX(i),.5+scale*p.getZ(i))
+        }
+        const stone = new MeshStandardMaterial({
+          roughness:.84, vertexColors:true, bumpMap:this.maps.soil, bumpScale:.026,
+        })
+        stone.onBeforeCompile = shader => {
+          shader.uniforms.waterline = { value:pond.height }
+          shader.vertexShader = 'varying float bankY;\n'+shader.vertexShader.replace(
+            '#include <begin_vertex>', '#include <begin_vertex>\nbankY=(instanceMatrix*vec4(position,1.)).y;')
+          shader.fragmentShader = 'varying float bankY; uniform float waterline;\n'+shader.fragmentShader.replace(
+            '#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+            float grit = texture2D(bumpMap,vBumpMapUv).r;
+            float wet = 1.-smoothstep(.009,.055,bankY-waterline+.041*(grit-.14));
+            diffuseColor.rgb *= clamp(.77+1.7*grit,.68,1.54)*(1.-.44*wet);
+            roughnessFactor -= .56*wet;`)
+        }
+        return [g,stone]
       },
       box: () => [new BoxGeometry(), plain()],
       pot: () => [new CylinderGeometry(.5, .35, 1, 12), plain()],
