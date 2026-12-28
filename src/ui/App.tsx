@@ -1,3 +1,4 @@
+import { Player, Relax } from './Radio'
 import { NavIcon } from './cozy/Controls'
 import { eggCount, coinUnit, t, display, number } from './i18n/messages'
 import { Language } from './Language'
@@ -83,6 +84,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const { controls } = settings
   const keys = controls.bindings
   const toggled = controls.toggleUse
+  const [radioOpen,setRadioOpen] = useState(false)
   const [paused, setPaused] = useState(false)
   const [group, setGroup] = useState(0)
   const system = useReducedMotion(settings.reduction === 'system')
@@ -164,6 +166,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   useLayoutEffect(() => {
     play.refresh = refresh
     play.panel = next => {
+      if (next==='radio') return setRadioOpen(true)
       setPanel(next)
       setPaused(true)
     }
@@ -209,7 +212,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const playing = ready && !opening && !lost && session.status === 'ready' && !wake.suspended
   // Preserve the committed inspector and failed pickup feedback (PB-02).
   // A boot failure has no previous game HUD to show.
-  const inspecting = playing || (wake.done && session.status === 'error')
+  const relaxing = hud.aimId==='relax'
+  const inspecting = (playing && !relaxing) || (wake.done && session.status === 'error')
   const canPresent = useRef(false)
   const veil = useRef<HTMLDivElement>(null)
   const stopped =
@@ -283,6 +287,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       wake.spaceHeld = false
       input.clear()
       sound.pause()
+      setRadioOpen(false)
       setLost(true)
       setReady(false)
     }
@@ -348,6 +353,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     if (!supported || lost) return
     const pause = () => {
       if (home) return
+      setRadioOpen(false)
       wake.freeze()
       wake.spaceHeld = false
       session.fishing.interrupt()
@@ -371,6 +377,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         return
       }
       if (event.defaultPrevented || event.isComposing || (!home && !ready) || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
+      if (radioOpen) return // Native dialog and picker handle Escape in order.
       // Tab, Shift, arrows and Space belong to the dialog even when remapped.
       // Native Tab between two buttons has not been defaultPrevented by menuKeys.
       const inventoryKey = !event.shiftKey && /^(Key[A-Z]|Digit\d)$/.test(event.code) &&
@@ -404,6 +411,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         } else if (event.code === 'Escape') { event.preventDefault(); pause() }
         return
       }
+      if (session.fixtures.relaxing && event.code!=='Escape') return
       if (event.code === 'F1') {
         event.preventDefault()
         setHidden(false)
@@ -452,7 +460,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound, ready, opening, stopped, wake, panel, home])
+  }, [supported, lost, session, input, sound, ready, opening, stopped, wake, panel, home, radioOpen])
 
   useLayoutEffect(() => {
     if ((!home && (!ready || !area.current)) || lost) return
@@ -470,10 +478,17 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         const target = launcher?.getClientRects().length ? launcher : pauseButton.current
         target?.focus({ preventScroll: true })
       }
+      if (radioOpen && !stopped) {
+        // Unbinding releases Mouse Look and all held input. A soft interrupt
+        // keeps the current seat/cup while the native dialog owns focus.
+        input.interrupted='pointer'
+        return
+      }
+      if (session.fixtures.relaxing) input.aimId='relax'
       if (playing && !stopped && knob.current && area.current && pointer.current)
         return bindInput(area.current, knob.current, input, pointer.current)
     }
-  }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status, home])
+  }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status, home, radioOpen, session])
 
   useLayoutEffect(() => {
     const node = dialog.current
@@ -587,7 +602,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   return (
     <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
       data-stick-position={controls.layout.stickPosition} data-action-position={controls.layout.actionPosition}
-      data-reduced={reduce.global} data-modal={paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
+      data-reduced={reduce.global} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
         <Entrance language={()=>openMenu('language')} play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
@@ -690,11 +705,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         {hud.message && <span>{display(hud.message)}</span>}
       </div>
       </>}
-      {playing && !stopped && !hidden && tour !== -1 && (!locked || tour >= 0) &&
+      {playing && !relaxing && !stopped && !hidden && tour !== -1 && (!locked || tour >= 0) &&
         !line && !plot && !animal && hud.slot !== 2 && !hud.placing && !hud.decorating &&
         !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
         <Tutorial touch={touch && !locked} controls={controls} step={tour} change={setTour} locked={locked}/>}
-      {playing && <>
+      {playing && !stopped && relaxing && <Relax input={input} radio={sound.radio} sipping={hud.sipping}
+        dialog={radioOpen} open={()=>setRadioOpen(true)}/>}
+      {playing && !stopped && radioOpen && <Player radio={sound.radio} low={quality==='Thấp' || compact}
+        close={()=>setRadioOpen(false)}/>}
+      {playing && !relaxing && <>
       <nav data-more={more && !hidden} onPointerUp={e => {
         // Non-primary fingers do not receive a compatibility click.
         if (e.pointerType !== 'touch' || e.isPrimary) return

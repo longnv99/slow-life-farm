@@ -1,3 +1,5 @@
+import type { ServingGrip } from './hands'
+import { windowCup } from './radio'
 import { interior } from './interior'
 import { joinery } from './joinery'
 import { storeDoors } from './storeDoor'
@@ -28,6 +30,7 @@ export function furniture(map: Texture | null = null) {
   const fire = fireplace(group)
   const china = joint(group)
   const pattern=chinaPattern()
+  const sip = windowCup(china,pattern)
   const trays = teaTables.map(table => teaSet(china,table,pattern))
   for (const panel of [door, shutter, ...store]) panel.castShadow = true
   box(dark, 0, .185, 0, .25, .37, .07)
@@ -71,7 +74,7 @@ export function furniture(map: Texture | null = null) {
     node.position.set(b.x, b.base ?? 0, b.z)
     node.rotation.y = b.yaw ?? 0
   }
-  function update(f: Fixtures, camera?: Object3D, steady = false, day=1, calmFire=steady) {
+  function update(f: Fixtures, camera?: Object3D, steady = false, day=1, calmFire=steady, playing=false, calm=steady) {
     align(door, f.door.body)
     store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
     const fade = last < 0 || f.clock < last ? 1 : 1-Math.exp(-9*(f.clock-last))
@@ -83,6 +86,7 @@ export function furniture(map: Texture | null = null) {
     const behind=camera && range>9 && camera.position.z>2.6
     fire(f,calmFire,!behind && range<29)
     room.illuminate(pendant.intensity/24, behind ? Infinity : range, day, f.warmth)
+    room.tune(playing)
     china.visible=!behind && range<16
     align(shutter, f.window.body)
     align(drawer, f.drawer.body)
@@ -101,7 +105,7 @@ export function furniture(map: Texture | null = null) {
       ghost.position.y += .035
       ghost.material.color.set(f.reason ? '#ff775b' : '#a4ffd1')
     }
-    let grip
+    let grip:ServingGrip|undefined = china.visible ? sip(f,camera,steady,calm) : undefined
     if (china.visible) for (const tray of trays) grip = tray.update(f,camera,steady) ?? grip
     return grip
   }

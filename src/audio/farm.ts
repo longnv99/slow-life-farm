@@ -1,3 +1,4 @@
+import { Radio } from './radio'
 import { defaultMix, Mixer, type Mix } from './mixer'
 import { Soundscape, direction } from './soundscape'
 import type { Fixtures } from '../world/fixtures'
@@ -60,6 +61,10 @@ export class FarmAudio {
   }
   private mix: Mix = defaultMix
   private bus?: Mixer
+  readonly radio = new Radio(() => {
+    this.unlock(true)
+    return this.bus
+  })
   private scene?: Soundscape
   private listener?: Pose
   private nextCall = 0
@@ -100,8 +105,8 @@ export class FarmAudio {
     }
   }
 
-  unlock() {
-    if (document.hidden || this.muted || !window.AudioContext) return
+  unlock(forRadio = false) {
+    if (document.hidden || (this.muted && !forRadio) || !window.AudioContext) return
     if (!this.context) {
       let ctx: AudioContext
       try {
@@ -118,6 +123,7 @@ export class FarmAudio {
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
     }
     const ctx = this.context
+    if (!forRadio) this.radio.resume()
     if (ctx.state === 'running') this.unlockFailed = false
     else void ctx.resume().then(
       () => { if (this.context === ctx) this.unlockFailed = false },
@@ -126,11 +132,13 @@ export class FarmAudio {
   }
 
   pause() {
+    this.radio.suspend()
     this.stopServing()
     if (this.context) void this.context.suspend().catch(() => {})
   }
 
   dispose() {
+    this.radio.dispose()
     this.stopBlanket()
     this.stopServing()
     void (this.context ?? this.prepared)?.close()

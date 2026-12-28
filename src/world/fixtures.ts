@@ -1,5 +1,5 @@
 import { bedExit } from './wake'
-import { bedside, diningChairs, dresser, entry, sash, traySlots } from './cabin'
+import { bedside, diningChairs, dresser, entry, radioPosition, teacup, sash, traySlots } from './cabin'
 import { land, bodies, glassDoor, player, yardGate, type Body, type Point } from './layout'
 import { gap, nearby, walkable, type Pose } from './navigation'
 import { clearPlacement } from './target'
@@ -100,6 +100,8 @@ function storeLeaf(side: number) {
   })
 }
 
+export const radioBody = { ...fixture('radio','Radio ven hồ',radioPosition.x,radioPosition.z,.645,.28,.408,radioPosition.base), yaw:radioPosition.yaw }
+export const windowTea = fixture('window-tea','Trà nóng',teacup.x,teacup.z,.24,.23,.17,teacup.base)
 export const teaTables = bodies.filter(b => b.id === 'tea' || b.id === 'coffee-table' || b.id === 'dining')
 export const hearth = bodies.find(b => b.id === 'hearth')!
 export const serving = { pour: .72, filled: 1.56, stir: 2, lift: 2.72, sip: 3.54, down: 4.53, end: 4.93 }
@@ -142,6 +144,10 @@ export class Fixtures {
   drink?: { table: Body; kind?: Drink; elapsed: number }
   get clock() { return this.time }
   rest?: Rest
+  get relaxing() { return this.rest?.body.id === 'window-seat' }
+  sip() {
+    if (!this.drink && !this.rest?.leaving) this.drink = {table:windowTea,kind:'tea',elapsed:2.27}
+  }
   preview?: Body
   reason = ''
   slot = 0
@@ -200,6 +206,8 @@ export class Fixtures {
   get blocked() { return this.panels.find(p => p.blocked) }
 
   prompt(b: Body) {
+    if (b === radioBody) return 'Mở'
+    if (b === windowTea) return 'Uống'
     const panel = this.panels.find(p => p.body === b)
     if (panel) {
       if (panel.blocked) return 'Lùi khỏi lối đi'
@@ -233,6 +241,10 @@ export class Fixtures {
       this.cue(b, 'click', press)
       return ''
     }
+    if (b === windowTea) {
+      this.sip()
+      return ''
+    }
     if (teaTables.includes(b)) {
       this.drink = { table: b, elapsed: 0 }
       return ''
@@ -253,6 +265,7 @@ export class Fixtures {
   leave(pose: Pose, instant = false) {
     const r = this.rest
     if (!r) return
+    if (this.drink?.table === windowTea) delete this.drink
     const b = r.body
     const exits = [r.entry, { x: b.x, z: b.z - b.d/2 - .6 }, { x: b.x, z: b.z + b.d/2 + .6 },
       { x: b.x - b.w/2 - .6, z: b.z }, { x: b.x + b.w/2 + .6, z: b.z }, { x: 0, z: 0 }]
@@ -273,9 +286,10 @@ export class Fixtures {
     const delta = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
     const dining = diningChairs.some(chair => b.id === chair.id)
     const atWindow = b.id === 'window-seat'
-    const windowOffset = Math.max(-.26,Math.min(.71,r.entry.x-b.x+.25))
+    // Settle on the clear cushion, between the mullions, from either end.
+    const windowOffset = .73
     const facing = bed ? bedside.lying.yaw
-      : atWindow ? Math.atan2(b.x+windowOffset,b.z+17)
+      : atWindow ? Math.atan2(b.x+windowOffset,b.z+1.09+17)
       : b.id === 'sofa' ? -.43 : dining ? -Math.PI/2 : b.id === 'woven' ? Math.PI/2
       : b.id === 'fireside' ? Math.atan2(b.x-hearth.x,b.z-hearth.z)
       : b.kind === 'bench' && b.id !== 'porch-seat' ? Math.PI : 0
@@ -296,14 +310,14 @@ export class Fixtures {
       // Approach the nearer cushion from either end of a long seat.
       const dx = atWindow ? windowOffset
         : b.id === 'sofa' ? (r.entry.x<b.x ? -.375 : .375) : 0
-      const dz = b.id === 'woven' ? Math.max(-.59,Math.min(.59,r.entry.z-b.z)) : 0
+      const dz = atWindow ? 1.09 : b.id === 'woven' ? Math.max(-.59,Math.min(.59,r.entry.z-b.z)) : 0
       eye.x += (b.x + dx - eye.x)*t
       eye.z += (b.z + dz - eye.z)*t
-      eye.y -= (atWindow ? .29 : .42)*t
+      eye.y -= (atWindow ? .33 : .42)*t
     }
     eye.yaw = r.yaw + pan + turn*t
     const pitch = bed ? bedside.lying.pitch + (bedside.sitting.pitch-bedside.lying.pitch)*(1-t)
-      : dining ? -.24 : -.08
+      : atWindow ? -.046 : dining ? -.24 : -.08
     eye.pitch += (pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch)) - eye.pitch)*t
   }
 

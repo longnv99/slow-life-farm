@@ -33,7 +33,7 @@ type Hold = readonly [
 const idle: Hold = [0.252, -0.615, -0.147, -1.19, 0.11, 0.12, 0.02, 0.135]
 const stowed: Hold = [0.315, -0.627, 0.082, -1.44, 0, 0, 0, 0.08]
 const reach: Hold = [0.242, -0.285, -0.408, -0.34, 0.35, 0.73, 0, 0.095]
-type ServingGrip = {
+export type ServingGrip = {
   anchor: Object3D
   weight: number
   support?: Object3D
@@ -473,7 +473,7 @@ export function hands() {
       collecting,
     )
     const shown = motion.slot
-    body.visible = !session.fixtures.rest && (session.fishing.phase !== 'Caught' || shown === 5)
+    body.visible = (!session.fixtures.rest || !!serving) && (session.fishing.phase !== 'Caught' || shown === 5)
     body.position.copy(camera.position)
     // Observe the load from above when looking down. Only aim a raised
     // implement with the eyes. Hanging loads remain vertical in world space.

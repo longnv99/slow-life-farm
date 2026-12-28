@@ -3,7 +3,7 @@ import { pending } from '../animals/herd'
 import { bank, sites, tools, type Body } from './layout'
 import type { Intent } from './contact'
 import { shelves } from './decor'
-import { teaTables } from './fixtures'
+import { radioBody, teaTables } from './fixtures'
 import { TargetPicker } from './target'
 import { stage } from '../farm/farm'
 import { nearby, type Pose } from './navigation'
@@ -234,6 +234,14 @@ export class Interaction {
       }
       return
     }
+    if (objects?.relaxing) {
+      this.target = undefined
+      this.remaining = 0
+      if (!session?.writable || command === 'stand' || command === 'cancel') objects.leave(pose,!session?.writable)
+      else if (command === 'tea') objects.sip()
+      return
+    }
+    if (command === 'stand') return
     if (objects?.drink) {
       const cup = objects.drink
       this.resolve(pose, touch, false)
@@ -427,6 +435,8 @@ export class Interaction {
         this.farm.caring = gesture(this.gathering.intent, this.farm.farm.herd)
         this.remaining = 0
       }
+    } else if (session && body === radioBody) {
+      session.visit('radio')
     } else if (session && body && (body.kind === 'fixture' || body.kind === 'bench' || body.kind === 'bed' || teaTables.includes(body))) {
       this.message = session.fixtures.use(body, pose, session.agents, this.lastPress)
       if (!this.message || body === session.fixtures.switch) this.slot = 0
@@ -498,6 +508,7 @@ export class Interaction {
     const objects = this.farm?.fixtures
     const held = this.farm?.decor.held
     if (held) return held.id + held.slot + held.rotation
+    if (objects?.relaxing) return 'relax'
     if (objects?.drink) return objects.drink.kind ?? 'choose-drink'
     return objects?.preview ? 'snap-' + objects.slot + '-' + objects.angle : this.target?.id ?? ''
   }
