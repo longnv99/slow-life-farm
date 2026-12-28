@@ -913,5 +913,10 @@
   "Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.": "Geser di sisi {side} untuk melihat sekitar. Gunakan joystick untuk menuju pintu.",
   "Dùng {keys} để đi.": "Gunakan {keys} untuk berjalan.",
   "Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.": "Arahkan ke pintu dan tekan {key}. Di teras, belok kanan menuju kebun.",
-  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Tekan {slot} untuk memegang kantong benih. Gulir untuk memilih benih lalu tekan {key} di tanah gembur."
+  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Tekan {slot} untuk memegang kantong benih. Gulir untuk memilih benih lalu tekan {key} di tanah gembur.",
+  "Đang xác định vị trí…": "Mencari lokasi…",
+  "Hết giờ định vị. Đã chọn Đà Lạt.": "Waktu pencarian lokasi habis. Menggunakan Da Lat.",
+  "Vị trí cần HTTPS. Đã chọn Đà Lạt.": "Lokasi memerlukan HTTPS. Menggunakan Da Lat.",
+  "Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.": "Lokasi tidak didukung. Menggunakan Da Lat.",
+  "Bật quyền vị trí trong cài đặt trang rồi thử lại.": "Izinkan lokasi di setelan situs lalu coba lagi."
 }

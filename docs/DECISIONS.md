@@ -798,3 +798,8 @@ Khóa nguồn tiếng Việt ở lớp trình bày để không thay ID, schema 
 Giữ thiết kế Mali đã duyệt. Dùng 19 mẫu tham số và Intl tại lớp hiển thị, không đổi dữ liệu mô phỏng hay save. Tách chín bảng JSON khỏi JS đầu vào, nạp theo ngôn ngữ và khi mở bảng chọn. Sau lần vào game thành công, worker chỉ lưu tài nguyên tĩnh ứng dụng, dùng phiên bản theo nội dung. Không cache thời tiết hay save. Chấp nhận tăng dist 42.198 B so với D150 để giảm JS đầu vào gzip 144,92 kB và hỗ trợ tải lại ngoại tuyến.
 
 REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại trực tiếp trên DOM. Giữ thời hạn và thêm kiểm focus khi quay lại HUD. QE4tsL tại 4c1cd6c · T3/P1 garden, 93 strategy, 693 unit, typecheck, lint và build qua. Trên 192 ca có 61 PASS, 3 FAIL, 96 DEFERRED_HARDWARE và 32 UNVERIFIED. REL-01 thời tiết PASS (59834 ms). [QA](evidence/11.6/refinement/README.md) · [Ảnh](evidence/11.6/refinement/review.html). Giữ PR #32 Draft và 12B chưa bắt đầu.
+
+### D152 · 11.6A UI Polish & Weather Hotfix · 28/12/2026
+
+- Theo yêu cầu chủ dự án, hotfix có chỉ thị targeted-only áp dụng ngoại lệ trong AGENTS.md đến hết bước D. Giữ D108 mặc định cho việc khác và giữ các mục pending. [Phạm vi kiểm tra](evidence/11.6a/README.md).
+- Tách thao tác đồng bộ địa phương khỏi lịch cập nhật khi chơi. Sau khi người chơi chọn vị trí, dùng lại mẫu cùng vùng còn hạn hoặc yêu cầu một lần dù đang ở menu hay tạm dừng. Không bật lại đồng hồ game, không lưu vị trí vào save.

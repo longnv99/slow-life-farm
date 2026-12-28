@@ -913,5 +913,10 @@
   "Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.": "Deslize à {side} para olhar ao redor. Use o controle virtual para ir até a porta.",
   "Dùng {keys} để đi.": "Use {keys} para andar.",
   "Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.": "Mire na porta e pressione {key}. Na varanda, vire à direita para os canteiros.",
-  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Pressione {slot} para pegar o saco. Role para escolher sementes e pressione {key} sobre a terra arada."
+  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Pressione {slot} para pegar o saco. Role para escolher sementes e pressione {key} sobre a terra arada.",
+  "Đang xác định vị trí…": "Buscando localização…",
+  "Hết giờ định vị. Đã chọn Đà Lạt.": "Tempo de localização esgotado. Usando Da Lat.",
+  "Vị trí cần HTTPS. Đã chọn Đà Lạt.": "A localização exige HTTPS. Usando Da Lat.",
+  "Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.": "Dispositivo sem suporte à localização. Usando Da Lat.",
+  "Bật quyền vị trí trong cài đặt trang rồi thử lại.": "Permita a localização nas configurações do site e tente novamente."
 }

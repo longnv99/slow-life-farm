@@ -913,5 +913,10 @@
   "Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.": "Desliza el dedo por la {side} para mirar alrededor. Usa la palanca para ir a la puerta.",
   "Dùng {keys} để đi.": "Usa {keys} para caminar.",
   "Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.": "Apunta a la puerta y pulsa {key}. En el porche, gira a la derecha hacia las parcelas.",
-  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Pulsa {slot} para tomar la bolsa. Elige semillas con la rueda y pulsa {key} sobre tierra labrada."
+  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Pulsa {slot} para tomar la bolsa. Elige semillas con la rueda y pulsa {key} sobre tierra labrada.",
+  "Đang xác định vị trí…": "Buscando ubicación…",
+  "Hết giờ định vị. Đã chọn Đà Lạt.": "Se agotó el tiempo de ubicación. Se usará Da Lat.",
+  "Vị trí cần HTTPS. Đã chọn Đà Lạt.": "La ubicación requiere HTTPS. Se usará Da Lat.",
+  "Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.": "Este dispositivo no admite ubicación. Se usará Da Lat.",
+  "Bật quyền vị trí trong cài đặt trang rồi thử lại.": "Permite la ubicación en los ajustes del sitio y vuelve a intentarlo."
 }

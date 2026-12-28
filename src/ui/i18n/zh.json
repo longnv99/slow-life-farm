@@ -913,5 +913,10 @@
   "Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.": "在屏幕{side}侧滑动环顾四周，用摇杆走到门口。",
   "Dùng {keys} để đi.": "用 {keys} 行走。",
   "Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.": "对准门按下{key}。走出门廊，向右转就能看到菜地。",
-  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "按{slot}拿起种子袋，滚动鼠标滚轮选择种子，对准耕好的地按{key}播种。"
+  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "按{slot}拿起种子袋，滚动鼠标滚轮选择种子，对准耕好的地按{key}播种。",
+  "Đang xác định vị trí…": "正在定位…",
+  "Hết giờ định vị. Đã chọn Đà Lạt.": "定位超时。已切换到大叻。",
+  "Vị trí cần HTTPS. Đã chọn Đà Lạt.": "定位需要 HTTPS。已切换到大叻。",
+  "Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.": "设备不支持定位。已切换到大叻。",
+  "Bật quyền vị trí trong cài đặt trang rồi thử lại.": "请在本站设置中开启定位权限后重试。"
 }

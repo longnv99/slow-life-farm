@@ -3,6 +3,10 @@
 Đầu phiên đọc [PROGRESS](docs/PROGRESS.md), file phase hoặc bước được giao và [PROJECT_HANDOVER](PROJECT_HANDOVER.md). Xác nhận dependency theo [ROADMAP](docs/ROADMAP.md). Gate cha của 09–11 chỉ tổng hợp, mỗi file con là một phiên độc lập. Nếu được giao kiểm toán/tài liệu, chỉ làm phần đó, không sửa mã nguồn game.
 Bạn là coding agent triển khai Slow Life. Đọc PROGRESS và phase được giao trước; chỉ đọc tài liệu/module liên quan. Không chạy phase khác khi chưa được giao. Không tự mở rộng scope hoặc chi phí. Nếu repo có code, khảo sát và bảo toàn thay đổi của người dùng, không reset/overwrite tùy tiện.
 
+## Ngoại lệ hotfix chỉ kiểm phần thay đổi
+
+Khi chủ dự án yêu cầu targeted-only cho hotfix, áp dụng ngoại lệ này cho cả bước D. Chọn ca theo diff và luồng chịu ảnh hưởng trực tiếp. Chỉ dùng `npm run test:targeted -- --session <mã> --suite <tệp> --name "<bộ lọc>"` và kiểm UI liên quan. Sau sửa chỉ kiểm lại ca bị tác động. Không chạy quy trình D108 diện rộng, changed, final, delta, toàn bộ unit/E2E hay benchmark. Ghi rõ lệnh, kết quả, bằng chứng, phần chưa chạy và lý do. Giữ runner, tiêu chuẩn và tồn đọng cũ. Không suy full PASS từ targeted hay kết quả trước. Mọi nhiệm vụ khác vẫn theo quy trình mặc định bên dưới.
+
 ## Đầu phiên Cloud
 
 - Theo [quy trình Cloud](docs/CLOUD_DEVELOPMENT.md). Kiểm tra kho, nhánh được giao, HEAD so với remote, Git status, diff, base tích lũy, checkpoint và issue mở. Dùng lại checkout, dependency và công cụ hợp lệ. Kích hoạt cache Playwright của môi trường trong từng shell. Không tự cài lại, chạy full hay lặp regression chỉ vì mở phiên.

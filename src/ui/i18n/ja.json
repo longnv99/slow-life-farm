@@ -913,5 +913,10 @@
   "Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.": "画面の{side}側をスワイプして周りを見よう。スティックでドアまで歩こう。",
   "Dùng {keys} để đi.": "{keys}で歩こう。",
   "Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.": "ドアに照準を合わせて{key}を押そう。テラスに出て右に曲がると畑だよ。",
-  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "{slot}で種袋を持とう。ホイールで種を選び、耕した土に向けて{key}でまこう。"
+  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "{slot}で種袋を持とう。ホイールで種を選び、耕した土に向けて{key}でまこう。",
+  "Đang xác định vị trí…": "現在地を確認中…",
+  "Hết giờ định vị. Đã chọn Đà Lạt.": "位置情報の取得がタイムアウトしました。ダラットを使用します。",
+  "Vị trí cần HTTPS. Đã chọn Đà Lạt.": "位置情報にはHTTPSが必要です。ダラットを使用します。",
+  "Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.": "位置情報に対応していません。ダラットを使用します。",
+  "Bật quyền vị trí trong cài đặt trang rồi thử lại.": "サイトの設定で位置情報を許可して、もう一度お試しください。"
 }

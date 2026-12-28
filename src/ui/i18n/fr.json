@@ -913,5 +913,10 @@
   "Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.": "Balayez à {side} pour regarder autour de vous. Utilisez le joystick pour aller à la porte.",
   "Dùng {keys} để đi.": "Utilisez {keys} pour marcher.",
   "Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.": "Visez la porte et appuyez sur {key}. Sur le perron, tournez à droite vers le potager.",
-  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Appuyez sur {slot} pour prendre le sachet. Choisissez les graines avec la molette puis semez avec {key} sur la terre labourée."
+  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Appuyez sur {slot} pour prendre le sachet. Choisissez les graines avec la molette puis semez avec {key} sur la terre labourée.",
+  "Đang xác định vị trí…": "Localisation en cours…",
+  "Hết giờ định vị. Đã chọn Đà Lạt.": "Délai de localisation dépassé. Da Lat sélectionné.",
+  "Vị trí cần HTTPS. Đã chọn Đà Lạt.": "La localisation nécessite HTTPS. Da Lat sélectionné.",
+  "Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.": "Localisation non prise en charge. Da Lat sélectionné.",
+  "Bật quyền vị trí trong cài đặt trang rồi thử lại.": "Autorisez la localisation dans les paramètres du site et réessayez."
 }
