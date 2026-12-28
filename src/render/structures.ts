@@ -32,7 +32,7 @@ function label(b: Batch, x: number, y: number, z: number, w: number, text: strin
   ctx.lineWidth = 4
   ctx.strokeRect(8, 8, 496, 112)
   ctx.textAlign = 'center'
-  ctx.font = 'bold 62px Cambria, serif'
+  ctx.font = '700 62px Mali, sans-serif'
   ctx.fillText(text, 256, 85, 460)
   const map = new CanvasTexture(canvas)
   map.colorSpace = SRGBColorSpace
