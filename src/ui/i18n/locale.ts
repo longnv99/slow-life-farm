@@ -1,0 +1,51 @@
+export const languages = {
+  vi:'Tiếng Việt', en:'English', th:'ภาษาไทย', ja:'日本語', ko:'한국어',
+  'zh-CN':'简体中文', id:'Bahasa Indonesia', es:'Español', 'pt-BR':'Português (Brasil)', fr:'Français', de:'Deutsch',
+}
+export type Locale = keyof typeof languages
+export type Choice = Locale | 'auto'
+export const locales = Object.keys(languages) as Locale[]
+export function detect(preferences: readonly string[]): Locale {
+  for (const preference of preferences) {
+    const code = preference.toLowerCase().split(/[-_]/)[0]
+    const match = locales.find(l => l.split('-')[0] === code)
+    if (match) return match
+  }
+  return 'en'
+}
+
+const key = 'slow-life.language'
+function read(): Choice {
+  try {
+    const saved = localStorage.getItem(key)
+    if (saved && Object.hasOwn(languages,saved)) return saved as Locale
+  } catch { /* Storage is optional in private windows. */ }
+  return 'auto'
+}
+export let choice = read()
+export let locale: Locale = 'en'
+export let temporary = false
+const listeners = new Set<() => void>()
+export function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+export const snapshot = () => choice + '/' + locale + '/' + temporary
+function apply() {
+  locale = choice === 'auto' ? detect(navigator.languages?.length ? navigator.languages : [navigator.language]) : choice
+  document.documentElement.lang = locale
+  listeners.forEach(update => update())
+}
+export function choose(value: Choice) {
+  choice = value
+  try {
+    if (value === 'auto') localStorage.removeItem(key)
+    else localStorage.setItem(key,value)
+    temporary = false
+  } catch { temporary = true }
+  apply()
+}
+if (typeof window !== 'undefined') {
+  apply()
+  window.addEventListener('languagechange', () => { if (choice === 'auto') apply() })
+}

@@ -1,3 +1,5 @@
+import { Language } from './Language'
+import { subscribe, snapshot, locale } from './i18n/locale'
 import { ContextActions } from './ContextActions'
 import { Tutorial } from './Tutorial'
 import { useTouchInput, useViewport } from './viewport'
@@ -71,6 +73,7 @@ function useReducedMotion(follow: boolean) {
 export function App({ supported, play }: { supported: boolean; play: PlayRequest }) {
   const compact = useViewport()
   const touch = useTouchInput()
+  useSyncExternalStore(subscribe,snapshot)
   const [input] = useState(() => new Input())
   const [settings, setSettings] = useState(loadSettings)
   const [running, setRunning] = useState(false)
@@ -110,7 +113,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
-  type Panel = 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
+  type Panel = 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
   const [ingredient, setIngredient] = useState('')
   const [panel, setPanel] = useState<Panel | null>(null)
   const journal = panel === 'journal'
@@ -139,7 +142,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [introduceLook, setIntroduceLook] = useState(false)
   const [starting, setStarting] = useState(false)
   const [startError, setStartError] = useState(false)
-  const openMenu = (id: 'new'|'settings'|'about') => {
+  const openMenu = (id: 'language'|'new'|'settings'|'about') => {
     setStartError(false)
     setPanel(id)
     setPaused(true)
@@ -174,7 +177,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       returnToHud.current = panel === 'storage' || panel === 'journal' ? panel : !panel ? 'pause' : null
     }
     if (home && panel) {
-      returnToMenu.current = panel === 'new' ? '.landing button:nth-child(2)' : '.landing [data-return="' + panel + '"]'
+      returnToMenu.current = panel === 'new' ? '.landing button:nth-child(2)' : panel === 'language' ? '.entrance .language-button' : '.landing [data-return="' + panel + '"]'
     }
     if (!home) sound.unlock()
     if (journal) session.newEntry = false
@@ -578,7 +581,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       data-reduced={reduce.global} data-modal={paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
-        <Entrance play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
+        <Entrance language={()=>openMenu('language')} play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
           confirm={()=>openMenu('new')} start={start} busy={starting} hidden={paused || recovering}/>)}
       {home && !recovering && startError && !paused && <p role="alert">Không thể mở nông trại. Hãy kiểm tra bản lưu rồi tải lại.</p>}
       {opening && !stopped && settings.wake && (
@@ -849,7 +852,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </>}
       <dialog
         ref={dialog}
-        className={panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
+        className={panel === 'language' ? 'cozy languages' : panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
           panel === 'keys' ? 'cozy sheet keys' :
           panel === 'return' || panel === 'new' || panel === 'about' || (opening && session.status === 'ready') ? 'cozy question' :
           journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? (ingredient ? 'cozy market' : 'cozy sheet cook') :
@@ -867,11 +870,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <h2 id="pause-heading">Tạm dừng</h2>
           <p>Tiếp tục từ cảnh đang xem.</p>
           <button className="primary resume" onClick={resume}>Tiếp tục</button>
-        </> : panel === 'new' ? (
+        </> : panel === 'language' ? <Language back={back}/> : panel === 'new' ? (
           <div aria-busy={starting}>
             <Warning/><h2 id="pause-heading">Tạo nông trại mới?</h2>
             <p>{startError?'Không thể thay bản lưu. Hãy kiểm tra dung lượng và các thẻ đang mở.':'Nông trại hiện tại sẽ bị thay thế. Cài đặt trên máy vẫn được giữ nguyên.'}</p>
-            <p>Bản trên máy · {new Date(session.savedAt).toLocaleString('vi-VN')} · {farm.money} xu · {Math.floor(farm.farmClock/60)} phút canh tác · Bản trước khi thay thế sẽ được lưu.</p>
+            <p>Bản trên máy · {new Date(session.savedAt).toLocaleString(locale)} · {farm.money} xu · {Math.floor(farm.farmClock/60)} phút canh tác · Bản trước khi thay thế sẽ được lưu.</p>
             <div className="pair"><button disabled={starting} onClick={back}>Hủy</button>
               <button className="danger" disabled={starting} onClick={()=>start(true)}>Xác nhận thay thế</button></div>
           </div>
@@ -896,7 +899,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ) : panel === 'weather' ? (
           <WeatherPanel service={weather} back={back} play={home ? back : resume} />
         ) : panel === 'settings' ? (
-          <Settings session={session} configure={configure} settings={settings} group={group} select={setGroup}
+          <Settings language={()=>visit('language')} session={session} configure={configure} settings={settings} group={group} select={setGroup}
             layout={()=>visit('layout')} keys={()=>visit('keys')} back={back} weather={()=>visit('weather')} limited={reduce.global}
             source={weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'}
             audioBlocked={sound.blocked} error={saveFailed} screenError={screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality || 'Khi vào game'} inMenu={home}/>

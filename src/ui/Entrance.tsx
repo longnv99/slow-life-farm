@@ -1,10 +1,11 @@
+import { LanguageButton } from './Language'
 import { Component, type ReactNode } from 'react'
 import { Picture } from './cozy/Cozy'
 import type { PlayRequest } from './play'
 import './entrance.css'
 
-export function Entrance({play,settings,about,confirm,start,busy,hidden}:{
-  play:PlayRequest; settings:()=>void; about:()=>void; confirm:()=>void
+export function Entrance({language,play,settings,about,confirm,start,busy,hidden}:{
+  language:()=>void; play:PlayRequest; settings:()=>void; about:()=>void; confirm:()=>void
   start:(fresh:boolean)=>void; busy:boolean; hidden:boolean
 }) {
   const saved = play.session.hasSave
@@ -21,6 +22,7 @@ export function Entrance({play,settings,about,confirm,start,busy,hidden}:{
         <Picture name="flowers"/>
         {!saved && <span>Chưa có bản lưu</span>}
       </dialog>
+      <LanguageButton open={language}/>
     </>}
   </div>
 }

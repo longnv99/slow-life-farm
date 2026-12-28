@@ -1,3 +1,4 @@
+import { locale } from './i18n/locale'
 import { PanelTitle,Toast, Warning } from './cozy/Cozy'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createFarm, type Farm } from '../farm/farm'
@@ -24,7 +25,7 @@ export function saveFailure(session: FarmSession) {
 function Summary({ data, label, date }: { data: Farm; label: string; date?: number | undefined }) {
   return <div className="save-summary">
     <b>{label}</b>
-    {date !== undefined && <span>{new Date(date).toLocaleString('vi-VN')}</span>}
+    {date !== undefined && <span>{new Date(date).toLocaleString(locale)}</span>}
     <span>{data.money} xu · {Math.floor(data.farmClock / 60)} phút canh tác</span>
     <span>{Object.keys(data.plots).length} ô đất · {data.herd.animals.length} con</span>
     {data.pendingCatch && <b>Có cá chờ quyết định</b>}

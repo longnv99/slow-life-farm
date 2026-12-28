@@ -1,3 +1,5 @@
+import { picker } from './i18n/picker'
+import { LanguageButton } from './Language'
 import type { ReactNode } from 'react'
 import { defaultLayout } from '../input/controls'
 import { cameraMotion } from '../config'
@@ -18,11 +20,12 @@ function Toggle({title,value,change,hint,disabled}:{title:string;value:boolean;c
     aria-pressed={value} disabled={disabled} onClick={change}/></Row>
 }
 type Props = {
+  language:()=>void
   settings: Device; configure:(changes:Partial<Device>)=>void; group:number; select:(i:number)=>void
   back:()=>void; session:FarmSession; keys:()=>void; layout:()=>void; weather:()=>void; source:string; error:boolean
   audioBlocked:boolean; screenError:boolean; limited:boolean; fullscreen:boolean; screen:()=>void; inMenu:boolean; quality:string
 }
-export function Settings({ settings:s,configure,group,select,back,session,keys,layout,weather,source,
+export function Settings({ language,settings:s,configure,group,select,back,session,keys,layout,weather,source,
   audioBlocked,error,screenError,limited,fullscreen,screen,inMenu,quality }:Props) {
   const {controls:c,audio}=s
   const farm=session.farm
@@ -48,6 +51,7 @@ export function Settings({ settings:s,configure,group,select,back,session,keys,l
         {screenError && <p role="alert">Trình duyệt chặn toàn màn hình. Bạn có thể thử lại.</p>}
         {!s.available && <p>Cài đặt mặc định chỉ áp dụng cho phiên này.</p>}
         {group===0 && <>
+          <Row title={picker()[0]}><LanguageButton open={language}/></Row>
           <Row title="Tốc độ nông trại" hint={inMenu?'Thay đổi khi đang chơi.':undefined}>
             <select aria-label="Tốc độ nông trại" disabled={inMenu} value={farm.speed}
               onChange={e=>session.changeSpeed(speeds[e.target.selectedIndex]!)}>

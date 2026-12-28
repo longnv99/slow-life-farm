@@ -1,3 +1,4 @@
+import { locale } from './i18n/locale'
 import { useCompact } from './viewport'
 import type { WeatherService } from '../core/weather'
 import { Picture,PanelTitle,Continue,Slider } from './cozy/Cozy'
@@ -39,7 +40,7 @@ export function WeatherPanel({ service, back, play }: {
   const local = service.mode === 'local'
   const edit = service.creative
   const access = service.access
-  const date = s.timezone && new Intl.DateTimeFormat('vi-VN', {
+  const date = s.timezone && new Intl.DateTimeFormat(locale, {
     timeZone: s.timezone, day: '2-digit', month: '2-digit', year: 'numeric',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).format(s.sampledAtMs)
