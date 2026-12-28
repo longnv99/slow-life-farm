@@ -1,5 +1,9 @@
 # Known issues
 
+## D153 · 11.6B · Giới hạn kiểm chứng
+
+[Phản chiếu khu chuồng](evidence/11.6b/README.md) mô phỏng trời, thông và hàng rào. Chưa xác minh chuyển động dài hạn và chi phí GPU trên máy thật. Giữ nguyên các tồn đọng cũ.
+
 ## D151 · 11.6 · PARTIAL
 
 [QA](evidence/11.6/refinement/README.md) · QE4tsL tại 4c1cd6c · T3/P1 garden, 93 strategy, 693 unit, typecheck, lint và build qua. Trên 192 ca có 61 PASS, 3 FAIL, 96 DEFERRED_HARDWARE và 32 UNVERIFIED. REL-01 thời tiết PASS (59834 ms). Giữ PB-02, P08, PA-01 tại walk 12 giây, J03, PA02-01, REL-02 và Pending Hardware QA của D149. Cần kiểm các màn và câu động còn lại, font trên máy thật, trợ năng và P1. Development và Release PARTIAL. Cache ngoại tuyến cần cài xong trước khi mất mạng. Câu từ mô phỏng chưa có trong bảng vẫn có thể hiện tiếng Việt.

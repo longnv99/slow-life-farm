@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 11.6B · D153
+
+Hình học hạt, sợi và đá tạo bằng mã. Shader dùng lại pine và vân đất của dự án. Không thêm tài nguyên runtime, phụ thuộc hoặc giấy phép. [Ảnh review](evidence/11.6b/README.md) nằm ngoài build.
+
 ## 11.6 · D151
 
 [SHA-256 và byte](evidence/11.6/refinement/manifest.json) · [Glyph](evidence/11.6/refinement/glyphs.json) · [Ảnh](evidence/11.6/refinement/review.html)

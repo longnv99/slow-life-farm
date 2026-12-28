@@ -1,5 +1,11 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D153 · 11.6B · Water & Feed
+
+[Final refinement](docs/evidence/11.6b/final/README.md) · Đá ven hồ, hạt Low và phản chiếu. PR #34.
+
+[Ảnh cùng góc và QA](docs/evidence/11.6b/README.md) · T1/P0 targeted theo yêu cầu. Chỉ sửa renderer chuồng. Không đổi dữ liệu save hoặc trạng thái nghiệm thu phát hành.
+
 ## D151 · PR #32 · 11.6 Final Refinement
 
 [Plan](phases/11.6-i18n.md) · [QA](docs/evidence/11.6/refinement/README.md) · [Queue](docs/evidence/11.6/refinement/hardware-mali116.json)

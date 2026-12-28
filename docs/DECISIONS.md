@@ -803,3 +803,8 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 
 - Theo yêu cầu chủ dự án, hotfix có chỉ thị targeted-only áp dụng ngoại lệ trong AGENTS.md đến hết bước D. Giữ D108 mặc định cho việc khác và giữ các mục pending. [Phạm vi kiểm tra](evidence/11.6a/README.md).
 - Tách thao tác đồng bộ địa phương khỏi lịch cập nhật khi chơi. Sau khi người chơi chọn vị trí, dùng lại mẫu cùng vùng còn hạn hoặc yêu cầu một lần dù đang ở menu hay tạm dừng. Không bật lại đồng hồ game, không lưu vị trí vào save.
+
+### D153 · 11.6B Water & Feed Visual Refinement
+
+- Dùng mức khẩu phần từ herd cho mặt máng, điểm rơi và tư thế ăn uống. Chỉ nội suy lúc đổ trong renderer.
+- Phản chiếu cục bộ dùng màu trời và cây có sẵn. Hồ vịt tách khỏi máng gà `pond` và hồ câu. [Ảnh và kiểm tra targeted](evidence/11.6b/README.md).

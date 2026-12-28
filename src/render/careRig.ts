@@ -5,6 +5,8 @@ import type { FarmSession } from '../farm/session'
 import { land } from '../world/layout'
 import type { Grasp } from './handModel'
 import { petTravel } from './response'
+import { supplies } from '../animals/herd'
+import { poured, surface } from './feed'
 import { Parts } from './parts'
 
 type Hand = {
@@ -247,7 +249,9 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       // Pivot the cup about the outer edge of the handle, pour at its rim.
       held.position.set(0,0,water ? -.143 : -.058).applyQuaternion(held.quaternion).multiplyScalar(heldSize).add(palm)
       if (age < hit || age > .98) return
-      point.set(b.x,land.level+b.h-.049,b.z)
+      const herd = session.status === 'error' ? session.inspection.herd : session.farm.herd
+      const amount = poured(supplies(herd,k)[kind],g,age)
+      point.set(b.x,land.level+surface(k,amount,!water),b.z)
       if (water) held.localToWorld(target.set(0,.084,-.083))
       else target.copy(held.position)
       const flow = kit.flow
