@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { cacheTranslations } from './i18n/catalogues'
 import { t, display } from './i18n/messages'
 import { Picture } from './cozy/Cozy'
 import { choice, choose, languages, locale, locales, temporary } from './i18n/locale'
@@ -15,6 +17,7 @@ export function LanguageButton({open}:{open:()=>void}) {
   </button>
 }
 export function Language({back}:{back:()=>void}) {
+  useEffect(()=>{ void cacheTranslations() },[])
   const [title,auto,done,close,warning] = picker()
   return <>
     <div className="language-head"><Globe/><h2 id="pause-heading">{title}</h2><button aria-label={display(close)} onClick={back}>{t("×")}</button></div>

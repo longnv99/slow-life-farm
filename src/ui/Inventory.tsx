@@ -1,4 +1,4 @@
-import { coinUnit, t, display, number as formatNumber } from './i18n/messages'
+import { stacks, message as formatMessage, money, duration, coinUnit, t, display, number as formatNumber } from './i18n/messages'
 import { useCompact } from './viewport'
 import { offers, type Purchase } from '../farm/expansion'
 import { species } from '../animals/config'
@@ -59,7 +59,7 @@ function Quantity({ number, change, maximum, busy }: {
         e.currentTarget.parentElement?.focus({preventScroll:true})
       }}
       onChange={e => change(e.target.value)} />
-    <button aria-label={t("Tăng")} aria-disabled={busy || value >= maximum} title={display('Tối đa ' + maximum)}
+    <button aria-label={t("Tăng")} aria-disabled={busy || value >= maximum} title={display(t('Tối đa') + ' ' + formatNumber(maximum))}
       onClick={() => { if (!busy && value < maximum) change(String(value + 1)) }}>+</button>
     <button disabled={busy || !maximum} onClick={() => change(String(maximum))}>{t("Tất cả")}</button>
   </div>
@@ -185,8 +185,8 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
     setSending(undefined)
   }
   const gift = needsSeeds(farm) && mode !== 'pending' && relief(farm)
-  const bag = 'Túi · ' + slots(farm.inventory) + '/' + balance.slots + ' ô'
-  const home = 'Kho · ' + slots(farm.storage) + '/' + balance.storageSlots + ' ô'
+  const bag = t('Túi')+' · '+formatNumber(slots(farm.inventory))+'/'+formatNumber(balance.slots)+' '+t('ô')
+  const home = t('Kho')+' · '+formatNumber(slots(farm.storage))+'/'+formatNumber(balance.storageSlots)+' '+t('ô')
 
   const denied = preview && !preview.ok ? preview.message : ''
   const status = busy || session.inventoryPending ? 'Đang lưu…' :
@@ -256,7 +256,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
             {options.map((o) => (
               <Choice key={o.id} disabled={busy} selected={option === o} onClick={() => choose(o.id)}>
                 <strong>{display(o.name)}</strong>
-                <span>{display(o.blocked || o.price + ' xu')}</span>
+                <span>{display(o.blocked || money(o.price))}</span>
               </Choice>
             ))}
             {!expanding &&
@@ -266,15 +266,15 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
                   disabled={busy}
                   selected={item === i}
                   aria-label={i.name}
-                  aria-description={kind === 'buy' ? i.buy + ' xu' : 'Số lượng ' + stock[i.id]}
-                  title={i.name}
+                  aria-description={kind === 'buy' ? money(i.buy!) : t('Số lượng') + ' ' + formatNumber(stock[i.id]!)}
+                  title={display(i.name)}
                   onClick={() => choose(i.id)}
                 >
                   <Art item={i} />
                   <span>
                     {display(kind === 'buy'
-                      ? i.buy + ' xu'
-                      : '×' + stock[i.id] + (kind === 'sell' ? ' · ' + i.sell + ' xu' : ''))}
+                      ? money(i.buy!)
+                      : '×' + formatNumber(stock[i.id]!) + (kind === 'sell' ? ' · ' + money(i.sell!) : ''))}
                   </span>
                 </Choice>
               ))}
@@ -297,7 +297,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
               <>
                 <Picture name="sprout"/><strong>{display(option.name)}</strong>
                 <div>{display(option.detail)}</div>
-                <div>{display(option.blocked || (option.price > farm.money ? 'Thiếu ' + (option.price - farm.money) + ' xu' : 'Còn lại ' + (farm.money - option.price) + ' xu'))}</div>
+                <div>{display(option.blocked || (option.price > farm.money ? t('Thiếu')+' '+money(option.price-farm.money) : t('Còn lại')+' '+money(farm.money-option.price)))}</div>
               </>
             ) : (
               <p>
@@ -312,13 +312,13 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
               {!pending && !confirmed && item.category === 'seed' && <div>{display(seedNotes(item.icon as CropId))}</div>}
               {denied && confirmed && <div>{display(message)}</div>}
               <div className="projection">
-                <span>{t("Trong túi")} <b>{farm.inventory[item.id]}{display(preview?.ok && ' → ' + preview.farm.inventory[item.id])}</b></span>
-                <span>{t("Trong kho")} <b>{farm.storage[item.id]}{display(preview?.ok && !shop && ' → ' + preview.farm.storage[item.id])}</b></span>
+                <span>{t("Trong túi")} <b>{formatNumber(farm.inventory[item.id]!)}{display(preview?.ok && ' → ' + formatNumber(preview.farm.inventory[item.id]!))}</b></span>
+                <span>{t("Trong kho")} <b>{formatNumber(farm.storage[item.id]!)}{display(preview?.ok && !shop && ' → ' + formatNumber(preview.farm.storage[item.id]!))}</b></span>
               </div>
               {price ? <div>{t("Đơn giá")} {formatNumber(price)} {coinUnit(price)}{preview?.ok && ' · ' + t('Còn') + ' ' + formatNumber(preview.farm.money) + ' ' + coinUnit(preview.farm.money)}</div> :
                 pending ? <div>{display(room ? 'Đã có chỗ cho cá.' : preview?.ok && (canKeepCatch(preview.farm)
                   ? 'Sau khi cất sẽ còn chỗ cho cá.' : 'Cần cất thêm đồ để giữ cá.'))}</div> :
-                <div>{formatNumber(Math.ceil(stock[item.id]! / item.stackLimit))} {t("chồng ·")} {display(item.sell ? 'Bán ' + item.sell + ' xu/món' : 'Không bán')}</div>}
+                <div>{stacks(Math.ceil(stock[item.id]! / item.stackLimit))} {display(item.sell ? t('Bán')+' '+formatNumber(item.sell)+' '+t('xu/món') : 'Không bán')}</div>}
               {equip && kind === 'deposit' && (item.category === 'seed' || item.icon === 'fertilizer') && (
                 <button className="quiet" disabled={!ready} onClick={() => equip(item.icon as Supply)}>
                   <Picture name="seed"/>{t("Trang bị · Ô 3")}
@@ -329,7 +329,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
             <>
               <div className="portrait"><Art item={previous} detail /></div>
               <strong>{display(previous.name)}</strong>
-              <div>{t("Trong túi")} {farm.inventory[previous.id]} {t("· Trong kho")} {farm.storage[previous.id]}</div>
+              <div>{t("Trong túi")} {formatNumber(farm.inventory[previous.id]!)} {t("· Trong kho")} {formatNumber(farm.storage[previous.id]!)}</div>
             </>
           ) : (
             <p>
@@ -362,7 +362,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
             maximum={limit} />
           <button className="primary" disabled={!ready || !preview?.ok} onClick={event => void submit(order, event.detail)}>
             <Picture name={kind === 'deposit' ? 'chest' : kind === 'withdraw' ? 'bag' : 'coin'} />
-            {display(verbs[kind])}{display(price && preview?.ok ? ' · ' + quantity * price + ' xu' : '')}
+            {display(verbs[kind])}{display(price && preview?.ok ? ' · ' + money(quantity * price) : '')}
           </button>
         </>}
         {option && <button className="primary" disabled={!ready || !!option.blocked || option.price > farm.money}
@@ -378,13 +378,9 @@ function seedNotes(id: CropId) {
   const trait =
     c.climate.hot > 1 ? 'Ưa nắng nóng' : c.climate.hot < 1 ? 'Ưa mát' : c.climate.rain > 1 ? 'Ưa mưa' : ''
   return (
-    c.minutes +
-    ' phút · ' +
-    c.yield +
-    ' mỗi lứa · ' +
-    c.sell +
-    ' xu/món' +
-    (c.regrow ? ' · ' + c.harvests + ' lứa, cách ' + c.regrow + ' phút' : '') +
-    (trait ? ' · ' + trait : '')
+    duration(c.minutes,'minute') + ' · ' + formatNumber(c.yield) + ' ' + t('mỗi lứa ·') +
+    ' ' + formatNumber(c.sell) + ' ' + t('xu/món') +
+    (c.regrow ? ' · ' + formatMessage('{count} lứa, cách {time}',{count:c.harvests,time:duration(c.regrow,'minute')}) : '') +
+    (trait ? ' · ' + t(trait) : '')
   )
 }

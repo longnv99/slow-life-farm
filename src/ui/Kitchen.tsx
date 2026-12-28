@@ -128,8 +128,8 @@ export function MealHud({ serving, source, cancel, enjoy, locked, input }: {
     <Picture name="basket"/>
     <div>
       <strong role="status">{display(phase === 'saving' ? 'Đang lưu…' : phase === 'served'
-        ? cooking ? dish.name + ' · +1 vào túi' : 'Đã thưởng thức · ' + dish.name
-        : cooking ? dish.verb : 'Thưởng thức · ' + dish.name)}</strong>
+        ? cooking ? dish.name + ' · +1 vào túi' : t('Đã thưởng thức ·')+' '+display(dish.name)
+        : cooking ? dish.verb : t('Thưởng thức ·')+' '+display(dish.name))}</strong>
       {phase === 'active' && <>{cooking && <>{t("Đang chế biến ·")} {number(Math.min(dish.seconds,Math.floor(progress*dish.seconds)))} / {dish.seconds} {t("giây")}</>}<progress aria-label={t("Tiến độ")} value={progress} max="1"/></>}
     </div>
     {phase === 'active' && (locked ? <span>{keyName(input.controls.bindings.cancel)} {t("· Hủy")}</span> :

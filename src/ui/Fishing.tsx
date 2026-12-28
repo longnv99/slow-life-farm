@@ -1,4 +1,4 @@
-import { t, display, number } from './i18n/messages'
+import { decimal, duration, t, display, number } from './i18n/messages'
 import { useCompact } from './viewport'
 import { useLayoutEffect, useId, useRef, useState } from 'react'
 import { canKeepCatch } from './stock'
@@ -110,9 +110,9 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
       <div>
         {display(assist && 'Hỗ trợ · ')}
         {display(phase === 'Idle' && 'Tối đa ')}
-        {display((!compact || phase !== 'Bite') && distance.toFixed(1) + ' m')}
-        {display(phase === 'Bite' && (compact ? 'Còn ' : ' · Còn ') + Math.max(0,line.remaining).toFixed(1) + ' giây')}{display(phase === 'Reeling' && ' · Độ căng ' + Math.round(tension) + '%')}
-        {display(phase === 'Charging' && ' · Lực ' + Math.round(amount) + '%')}
+        {display((!compact || phase !== 'Bite') && decimal(distance) + ' m')}
+        {display(phase === 'Bite' && (compact ? t('Còn') : ' '+t('· Còn'))+' '+duration(+Math.max(0,line.remaining).toFixed(1),'second'))}{display(phase === 'Reeling' && ' '+t('· Độ căng')+' '+number(Math.round(tension)) + '%')}
+        {display(phase === 'Charging' && ' '+t('· Lực')+' '+number(Math.round(amount)) + '%')}
       </div>
       {(phase === 'Reeling' || phase === 'Charging') && (
         <div
@@ -217,7 +217,7 @@ export function Result({ session }: { session: FarmSession }) {
       <div className="catch-info">
         {id==="trout" ? <Picture name="fish"/> : <FishArt id={id}/>}
         <h2 id="species">{display(full?'Túi đầy · Cá vẫn chờ':fish[id].name)}</h2>
-        {display(full && fish[id].name+' · ')}{number(c.cm)} {"cm ·"} {number(c.kg)} {"kg"}
+        {display(full && display(fish[id].name)+' · ')}{number(c.cm)} {"cm ·"} {number(c.kg)} {"kg"}
         <div>{display(rarity(id))} {t("· Lần bắt thứ")} {number(best.count)}</div>
         <div>{t("Kỷ lục ·")} {number(best.cm)} {"cm ·"} {number(best.kg)} {"kg"}</div>
         <span className="catch-tip">{display(full ? 'Cất đồ để giữ cá · Thả vẫn giữ kỷ lục' :

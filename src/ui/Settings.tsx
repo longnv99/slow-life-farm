@@ -1,4 +1,4 @@
-import { duration, t, display, number } from './i18n/messages'
+import { decimal, duration, t, display, number } from './i18n/messages'
 import { picker } from './i18n/picker'
 import { LanguageButton } from './Language'
 import type { ReactNode } from 'react'
@@ -33,7 +33,7 @@ export function Settings({ language,settings:s,configure,group,select,back,sessi
   const locked=limited || s.fov===cameraMotion.maxFov
   const change=(changes:Partial<typeof c>)=>configure({controls:{...c,...changes}})
   const sensitivity=(label:string,value:number,update:(n:number)=>void)=>
-    <Row title={label}><label className="meter">{display(value.toFixed(1))}{t("×")}
+    <Row title={label}><label className="meter">{decimal(value)}{t("×")}
       <Slider aria-label={label} min=".5" max="2" step=".1" value={value}
         onChange={e=>update(e.target.valueAsNumber)}/></label></Row>
   return <>
@@ -65,7 +65,7 @@ export function Settings({ language,settings:s,configure,group,select,back,sessi
             hint="Khi tay trống, nhấn tương tác để cầm dụng cụ gợi ý."/>
         </>}
         {group===1 && <>
-          <Row title="Chất lượng" hint={inMenu ? 'Áp dụng khi vào game' : 'Đang dùng · '+quality}>
+          <Row title="Chất lượng" hint={inMenu ? 'Áp dụng khi vào game' : t('Đang dùng ·')+' '+display(quality)}>
             <select aria-label={t("Chất lượng đồ họa")} value={s.quality}
               onChange={e=>configure({quality:e.target.value as Device['quality']})}>
               <option value="auto">{t("Tự động")}</option>

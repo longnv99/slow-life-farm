@@ -40,7 +40,7 @@ export function ControlSettings({ controls, change, back, error: failed }: Props
               if (code === 'Escape') { setEditing(undefined); setError(''); return }
               if (!allowed(code)) return setError('Phím không hỗ trợ')
               const other = actions.find(k => bindings[k] === code && k !== a)
-              if (other) return setError(keyName(code) + ' đã dùng cho ' + labels[other])
+              if (other) return setError(keyName(code)+' '+t('đã dùng cho')+' '+display(labels[other]))
               change({ ...controls, bindings: { ...bindings, [a]: code } })
               setEditing(undefined)
               setError('')
@@ -49,7 +49,7 @@ export function ControlSettings({ controls, change, back, error: failed }: Props
           </button>
         </div>)}
       </div>
-    <div className="restore">{error || failed ? <span role="alert">{display(error ? error + '. Esc để hủy.' : 'Không lưu được. Phím cũ vẫn có hiệu lực.')}</span> :
+    <div className="restore">{error || failed ? <span role="alert">{display(error ? display(error) + t('. Esc để hủy.') : 'Không lưu được. Phím cũ vẫn có hiệu lực.')}</span> :
       <span>{t("Chọn thao tác, sau đó nhấn phím mới. Esc để hủy.")}</span>}
     <button onClick={() => change(defaultControls, 1)}>{t("Khôi phục điều khiển mặc định")}</button>
   </div></section>

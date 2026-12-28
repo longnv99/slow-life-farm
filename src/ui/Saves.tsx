@@ -135,7 +135,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           <PanelTitle name="chest" title="Lưu & khôi phục" back={()=>{ if(!running.current) back() }}/>
           <div className="pages"><div className="now"><div><strong>{t("Tiến trình")}</strong><p>
             {display(failed
-              ? 'Đã dừng ghi. ' + saveFailure(session)
+              ? t('Đã dừng ghi.')+' '+display(saveFailure(session))
               : 'Tự lưu khi chơi và sau mỗi giao dịch. Tệp JSON chỉ chứa tiến trình nông trại.')}
           </p></div>
           {failed && <button disabled={busy} onClick={() => location.reload()}>{t("Tải lại")}</button>}

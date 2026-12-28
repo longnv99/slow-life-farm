@@ -64,3 +64,82 @@ for(const [width,height] of [[1280,720],[390,844]] as const) {
     })
   })
 }
+
+import { readFileSync } from 'node:fs'
+import { enterFarm, snapshot } from './support'
+
+for (const [width,height] of [[1280,720],[390,844],[844,390]] as const) {
+  test.describe('LANG-04 '+width,()=>{
+    test.use({viewport:{width,height},hasTouch:width<900,isMobile:width<900})
+    test('offline farm HUD and round-trip seed transfer in all locales',async({page,context})=>{
+      test.setTimeout(1200000)
+      const errors:string[]=[]
+      page.on('pageerror',e=>errors.push(e.message))
+      await page.goto('/?quality=low')
+      await page.locator('.entrance .language-button').click()
+      await page.evaluate(()=>document.fonts.ready.then(()=>true))
+      await page.keyboard.press('Escape')
+      await enterFarm(page)
+      await page.locator('footer').waitFor()
+      await page.keyboard.press('Escape')
+      await expect(page.locator('.pause-grid')).toBeVisible()
+      const initial=(await snapshot(page))!.data
+      await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true)
+      await context.setOffline(true)
+      const capture=async(name:string)=>{
+        await expect.poll(()=>page.evaluate(()=>Array.from(document.images)
+          .filter(img=>img.getClientRects().length && !img.naturalWidth).map(img=>img.src))).toEqual([])
+        if(process.env.FARM_REVIEW) await page.screenshot({path:'test-results/'+name+'.png'})
+      }
+      for(const code of locales) {
+        const words = code==='vi'?null:JSON.parse(readFileSync(new URL('../../src/ui/i18n/'+code.split('-')[0]+'.json',import.meta.url),'utf8'))
+        const word=(key:string):string=>words?words[key]:key
+        await page.locator('.pause-grid [data-return=settings]').click()
+        await page.locator('.settings .language-button').click()
+        await page.locator('dialog.languages span[lang="'+code+'"]').click()
+        await expect(page.locator('html')).toHaveAttribute('lang',code)
+        await page.keyboard.press('Escape')
+        await page.keyboard.press('Escape')
+        const pause=page.locator('dialog.pause')
+        await expect(pause).toHaveAccessibleName(word('Tạm dừng'))
+        await pause.locator('[data-return=storage]').click()
+        const bag=page.locator('.inventory')
+        const transfer=bag.locator('.stock-foot .primary')
+        const item=bag.getByRole('button',{name:word('Hạt xà lách'),exact:true})
+        await item.click()
+        await expect(item).toHaveAccessibleDescription(word('Số lượng')+' '+initial.inventory['seed-lettuce'])
+        await expect(transfer).toHaveAccessibleName(word('Cất vào kho'))
+        await page.evaluate(()=>document.fonts.ready.then(()=>true))
+        const issues=await bag.evaluate(root=>{
+          const labels=[...root.querySelectorAll('button, .stock-title h2,.stock-detail strong')]
+          return labels.filter(el=>el.clientWidth && (el.scrollWidth>el.clientWidth+2 || el.scrollHeight>el.clientHeight+2))
+            .map(el=>[el.textContent,el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight])
+        })
+        expect.soft(issues,code).toEqual([])
+        await capture('bag-'+width+'-'+code)
+        await transfer.click()
+        await expect(bag.locator('.receipt')).toContainText(word('Đã cất'))
+        await bag.locator('.stock-tabs button').nth(1).click()
+        await item.click()
+        await expect(transfer).toHaveAccessibleName(word('Lấy ra túi'))
+        await transfer.click()
+        await expect(bag.locator('.receipt')).toContainText(word('Đã lấy'))
+        const after=(await snapshot(page))!.data
+        expect(after.inventory).toEqual(initial.inventory)
+        expect(after.storage).toEqual(initial.storage)
+        expect(after.money).toEqual(initial.money)
+        await page.keyboard.press('Escape')
+        await pause.locator('button.resume').click()
+        await expect(page.locator('footer')).toHaveAccessibleName(word('Dụng cụ'))
+        await capture('hud-'+width+'-'+code)
+        await page.keyboard.press('Escape')
+        await expect(pause).toBeVisible()
+        console.log('LANG-04',width,code,issues)
+      }
+      await page.reload()
+      await expect(page.locator('html')).toHaveAttribute('lang','de')
+      await expect(page.locator('.landing .primary')).toBeEnabled()
+      expect(errors).toEqual([])
+    })
+  })
+}

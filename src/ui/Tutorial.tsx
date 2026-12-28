@@ -1,20 +1,20 @@
-import { t, display, number } from './i18n/messages'
+import { message, t, display, number } from './i18n/messages'
 import { useEffect } from 'react'
 import { keyName, type Controls } from '../input/controls'
 import { Picture, type Icon } from './cozy/Cozy'
 
 type Topic = [Icon, string, string]
 function topics({bindings:k, mouseLook, leftHanded}: Controls, touch: boolean): Topic[] {
-  const act = touch ? 'nút bàn tay' : keyName(k.act)
+  const act = touch ? t('nút bàn tay') : keyName(k.act)
   return [
-    ['home','Nhìn quanh nhà',touch ? 'Vuốt bên ' + (leftHanded ? 'trái' : 'phải') + ' để nhìn quanh. Dùng cần tròn để đi tới cửa.' :
-      (mouseLook ? 'Nhấp vào cảnh để nhìn tự do. Esc thả chuột.' : 'Kéo chuột để nhìn quanh.') +
-      ' Dùng ' + [k.forward,k.left,k.back,k.right].map(keyName).join(' ') + ' để đi.'],
-    ['hand','Ra vườn','Nhắm vào cửa và nhấn ' + act + '. Ra hiên, rẽ phải tới các luống đất.'],
-    ['hoe','Xới luống đầu tiên','Chọn bàn tay, nhìn xuống một ô đất gần chân rồi chọn Xới đất.' +
-      (mouseLook && !touch ? ' Lăn chuột để chọn, nhấp trái để dùng.' : '')],
+    ['home','Nhìn quanh nhà',touch ? message('Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.',{side:t(leftHanded?'trái':'phải')}) :
+      t(mouseLook ? 'Nhấp vào cảnh để nhìn tự do. Esc thả chuột.' : 'Kéo chuột để nhìn quanh.') +
+      ' '+message('Dùng {keys} để đi.',{keys:[k.forward,k.left,k.back,k.right].map(keyName).join(' ')})],
+    ['hand','Ra vườn',message('Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.',{key:act})],
+    ['hoe','Xới luống đầu tiên',t('Chọn bàn tay, nhìn xuống một ô đất gần chân rồi chọn Xới đất.') +
+      (mouseLook && !touch ? ' '+t('Lăn chuột để chọn, nhấp trái để dùng.') : '')],
     ['seed','Chọn hạt',touch ? 'Chạm túi hạt, chọn giống trên thanh ngang. Nhắm đất đã xới rồi chạm nút tương tác để gieo.' :
-      'Nhấn ' + keyName(k.slot3) + ' để cầm túi. Lăn để chọn giống rồi nhấn ' + act + ' trên đất đã xới để gieo.'],
+      message('Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.',{slot:keyName(k.slot3),key:act})],
     ['water','Chăm và thu hoạch','Chọn bình tưới để giữ ẩm. Khi cây chín, dùng giỏ để thu. Mở túi để xem thành quả.'],
     ['book','Khám phá ven hồ','Thử đến bến câu với cần câu. Nhật ký lưu những điều bạn đã khám phá. Chơi theo nhịp của bạn.'],
   ]

@@ -198,6 +198,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [ready, setReady] = useState(false)
   const [lost, setLost] = useState(false)
   const opening = !home && !wake.done
+  // Install the offline build only after the player has opened the 3D farm.
+  // This keeps the menu lightweight and never masks a failed first scene load.
+  useEffect(()=>{
+    if (ready && import.meta.env.PROD && 'serviceWorker' in navigator) {
+      void navigator.serviceWorker.register('/offline.js').catch(()=>undefined)
+    }
+  },[ready])
   const playing = ready && !opening && !lost && session.status === 'ready' && !wake.suspended
   // Preserve the committed inspector and failed pickup feedback (PB-02).
   // A boot failure has no previous game HUD to show.
@@ -612,11 +619,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           />
           <div>
             {display(species[animal.species].hold
-              ? species[animal.species].goods +
+              ? display(species[animal.species].goods) +
                 ' ×' +
                 pending(animal) * species[animal.species].yield +
-                ' · Giỏ (' + keyName(keys.slot5) + ')'
-              : 'Trong ổ · ' + pending(animal) + (animal.species === 'duck' ? ' trứng vịt' : ' trứng'))}{' '}
+                ' '+t('· Giỏ (') + keyName(keys.slot5) + ')'
+              : t('Trong ổ ·')+' '+number(pending(animal))+' '+t(animal.species==='duck'?'trứng vịt':'trứng'))}{' '}
             {display(slow(animal) && ' · ¼ tốc độ')}
           </div>
           {hud.slot===0 && hud.prompt && (locked ?
@@ -658,7 +665,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {inspecting && <>
       <div className="place" data-running={running}>
         {display(hud.area)}
-        {display(farm.speed !== 1 && ' · ' + farm.speed + '×')}
+        {display(farm.speed !== 1 && ' · ' + number(farm.speed) + '×')}
         {display(running && ' · Chạy')}
       </div>
       {line ? (
@@ -696,7 +703,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <button className="utilities" aria-expanded={more} aria-label={t("Tiện ích")} onClick={()=>setMore(!more)}><Picture name="moreGold"/></button>
         <button
           aria-label={display(hidden ? 'Hiện giao diện' : 'Ẩn giao diện')}
-          title={display('Giao diện (' + keyName(keys.hud) + ')')}
+          title={display(t('Giao diện')+' (' + keyName(keys.hud) + ')')}
           onClick={() => setHidden((value) => !value)}
         >
           {compact ? <Picture name={hidden ? 'closedGold' : 'eyeGold'}/> : <Icon name="eye" />}
@@ -704,7 +711,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <button
           disabled={session.creative}
           data-return="storage" aria-label={t("Mở túi đồ")}
-          title={display('Túi & kho nhà (' + keyName(keys.inventory) + ')')}
+          title={display(t('Túi & kho nhà')+' (' + keyName(keys.inventory) + ')')}
           onClick={() => {
             setPanel('storage')
             setPaused(true)
@@ -716,7 +723,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           data-return="journal" aria-label={t("Nhật ký ven hồ")}
           aria-description={display(session.newEntry ? 'Nhật ký nông trại có trang mới' : 'Nhật ký vườn, đàn, cá và bếp')}
           className={session.newEntry ? 'new-entry' : ''}
-          title={display('Nhật ký ven hồ (' + keyName(keys.journal) + ')')}
+          title={display(t('Nhật ký ven hồ')+' (' + keyName(keys.journal) + ')')}
           onClick={() => {
             setPanel('journal')
             setPaused(true)

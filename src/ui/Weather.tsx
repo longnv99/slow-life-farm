@@ -1,4 +1,4 @@
-import { duration, t, display, number } from './i18n/messages'
+import { clock as time, duration, t, display, number } from './i18n/messages'
 import { locale } from './i18n/locale'
 import { useCompact } from './viewport'
 import type { WeatherService } from '../core/weather'
@@ -7,17 +7,13 @@ import { policy } from '../core/meteo'
 import type { EnvironmentSnapshot } from '../core/environment'
 import './weather.css'
 
-function time(minute: number) {
-  return [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2, '0')).join(':')
-}
-
 const labels = { 'da-lat': 'Đà Lạt', local: 'Địa phương', creative: 'Creative' }
 const sources = { simulation: 'Mô phỏng', live: 'Live', cache: 'Cache', stale: 'Stale' }
 
 function source(s: EnvironmentSnapshot) {
   if (s.source === 'simulation') return sources.simulation
   const age = Math.max(0, Math.floor((Date.now() - s.sampledAtMs) / 60000))
-  return sources[s.source] + ' · ' + (age < 1440 ? duration(age,'minute') : duration(Math.floor(age / 1440),'day'))
+  return display(sources[s.source]) + ' · ' + (age < 1440 ? duration(age,'minute') : duration(Math.floor(age / 1440),'day'))
 }
 
 function Credit() {
@@ -63,7 +59,7 @@ export function WeatherPanel({ service, back, play }: {
     <div className="forecast" aria-live="polite">
       <Picture name="sun"/><div>{display(labels[s.mode])} · {display(source(s))}</div>
       <strong>{display(time(s.localMinute))} · {display(s.rain ? 'Mưa' : s.fog ? 'Sương' : s.hot ? 'Nóng' : 'Khô')}</strong>
-      <div>{display(s.temperature !== undefined && s.temperature + ' °C · ')}{t("Gió")} {number(+s.windMps.toFixed(1))} {"m/s"}</div>
+      <div>{display(s.temperature !== undefined && number(s.temperature) + ' °C · ')}{t("Gió")} {number(+s.windMps.toFixed(1))} {"m/s"}</div>
       {compact && (creative ? <div>{t("Giờ trời đứng yên")}</div> : sun)}
     </div>
     {!compact && modes}
@@ -72,7 +68,7 @@ export function WeatherPanel({ service, back, play }: {
         <Slider min={0} max={1439} value={edit.minute} aria-valuetext={time(edit.minute)}
           onChange={e => service.edit({ minute: e.target.valueAsNumber })} />
       </label>
-      <label>{t("Gió")}{compact ? <span>{number(edit.windMps)} {"m/s"}</span> : " · " + edit.windMps + " m/s"}
+      <label>{t("Gió")}{compact ? <span>{number(edit.windMps)} {"m/s"}</span> : " · " + number(edit.windMps) + " m/s"}
         <Slider min={0} max={policy.maxWind} step={0.5} value={edit.windMps}
           onChange={e => service.edit({ windMps: e.target.valueAsNumber })} />
       </label>

@@ -135,17 +135,55 @@ test('REL-01 cold forecast outage and disconnect keep local play available', {ta
   const errors:string[] = []
   page.on('pageerror',error => errors.push(error.message))
   await page.goto('/?quality=low')
-  await enterFarm(page)
-  await page.locator('footer').waitFor()
-  const hud = page.locator('.weather-hud')
-  await expect(hud).toContainText('Đà Lạt · Mô phỏng')
-  await expect(hud).toContainText('Không lấy được thời tiết')
+  // Subscribe before entering, as in inventory.waitForPlay. Polling for
+  // visibility over the protocol can cost multiple software WebGL frames.
+  let offlineHud = ''
+  await page.exposeFunction('recordOfflineHud',(text:string)=>{ offlineHud=text })
+  const start = Date.now()
+  const [weather] = await Promise.all([page.evaluate(()=>new Promise<string>(resolve=>{
+    const observer = new MutationObserver(check)
+    function check() {
+      const footer = document.querySelector('footer')
+      if (!footer?.checkVisibility({visibilityProperty:true}) ||
+          !footer.getBoundingClientRect().width || !footer.getBoundingClientRect().height) return
+      observer.disconnect()
+      // Observe the actual DOM commit, even if a slow WebGL frame blocks
+      // subsequent locator requests. Never synthesize a network event.
+      window.addEventListener('offline',()=>{
+        const changed = new MutationObserver(report)
+        function report() {
+          const nodes = document.querySelectorAll<HTMLElement>('.weather-hud')
+          if (nodes.length!==1 || !nodes[0]!.innerText.includes('Ngoại tuyến')) return
+          changed.disconnect()
+          const api = window as Window & {recordOfflineHud?:(value:string)=>void}
+          api.recordOfflineHud?.(nodes[0]!.innerText)
+        }
+        changed.observe(document.body,{childList:true,subtree:true,characterData:true})
+        report()
+      },{once:true})
+      const hud = document.querySelectorAll<HTMLElement>('.weather-hud')
+      resolve(hud.length===1 ? hud[0]!.innerText : '')
+    }
+    observer.observe(document.body,{childList:true,subtree:true,attributes:true})
+    check()
+  })), enterFarm(page)])
+  console.log('REL-01 HUD ms',Date.now()-start)
+  expect(weather).toContain('Đà Lạt · Mô phỏng')
+  expect(weather).toContain('Không lấy được thời tiết')
   expect(calls).toHaveLength(1)
+  // Start the original 10s assertion budget after the browser has
+  // applied the network change, not while disconnecting its workers.
   await context.setOffline(true)
-  await expect(hud).toContainText('Ngoại tuyến')
-  await page.keyboard.press('Escape')
-  await expect(page.getByRole('button',{name:'Tiếp tục',exact:true})).toBeFocused()
+  console.log('REL-01 disconnected ms',Date.now()-start)
+  await expect.poll(()=>offlineHud).toContain('Ngoại tuyến')
+  console.log('REL-01 offline ms',Date.now()-start)
+  await Promise.all([
+    page.keyboard.press('Escape'),
+    expect(page.getByRole('button',{name:'Tiếp tục',exact:true})).toBeFocused(),
+  ])
+  console.log('REL-01 focus ms',Date.now()-start)
   await page.keyboard.press('Escape')
   await expect(page.getByRole('button',{name:'Tạm dừng',exact:true})).toBeEnabled()
+  console.log('REL-01 resumed ms',Date.now()-start)
   expect(errors).toEqual([])
 })

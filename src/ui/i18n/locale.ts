@@ -31,8 +31,25 @@ export function subscribe(listener: () => void) {
   return () => { listeners.delete(listener) }
 }
 export const snapshot = () => choice + '/' + locale + '/' + temporary
-function apply() {
-  locale = choice === 'auto' ? detect(navigator.languages?.length ? navigator.languages : [navigator.language]) : choice
+let generation = 0
+let loader: (language:Locale)=> Promise<void>|undefined = ()=>undefined
+export function initialize(load:typeof loader) {
+  loader = load
+  window.addEventListener('languagechange', () => { if (choice === 'auto') void apply() })
+  return apply()
+}
+async function apply() {
+  const request = ++generation
+  let next = choice === 'auto' ? detect(navigator.languages?.length ? navigator.languages : [navigator.language]) : choice
+  try {
+    const task = loader(next)
+    if (task) await task
+  } catch {
+    next = 'en'
+    if (request===generation) { temporary = true; choice = 'en' }
+  }
+  if (request!==generation) return
+  locale = next
   document.documentElement.lang = locale
   listeners.forEach(update => update())
 }
@@ -43,9 +60,5 @@ export function choose(value: Choice) {
     else localStorage.setItem(key,value)
     temporary = false
   } catch { temporary = true }
-  apply()
-}
-if (typeof window !== 'undefined') {
-  apply()
-  window.addEventListener('languagechange', () => { if (choice === 'auto') apply() })
+  return apply()
 }
