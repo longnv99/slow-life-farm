@@ -156,7 +156,7 @@ export function FishPages({ farm }: { farm: Farm }) {
             <article key={id}>
               <FishArt id={id} />
               <strong>
-                {display(fish[id].name)}{compact ? <span>{display(rarity(id))}</span> : " · " + rarity(id)}
+                {display(fish[id].name)}{compact ? <span>{display(rarity(id))}</span> : " · " + display(rarity(id))}
               </strong>
               <div>{display(fish[id].habitat)}</div>
               <div>

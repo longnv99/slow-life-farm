@@ -2,7 +2,6 @@ import { t, display } from './i18n/messages'
 import { Picture } from './cozy/Cozy'
 import { choice, choose, languages, locale, locales, temporary } from './i18n/locale'
 import { picker } from './i18n/picker'
-import './language.css'
 
 function Globe() {
   return <svg className="globe" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">

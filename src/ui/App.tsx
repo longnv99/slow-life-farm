@@ -557,12 +557,12 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </SceneBoundary>
       {playing && !stopped && controls.mouseLook && lookState !== 'releasing' &&
         <div className="look-hint" role="status" data-state={lookState}>
-          {lookState === 'locked' ? 'Nhìn tự do · Esc để thả chuột' :
-            lookState === 'requesting' ? 'Đang xin quyền điều khiển chuột…' :
-            lookState === 'unsupported' ? 'Trình duyệt chưa hỗ trợ nhìn tự do. Hãy kéo để nhìn.' :
+          {lookState === 'locked' ? t('Nhìn tự do · Esc để thả chuột') :
+            lookState === 'requesting' ? t('Đang xin quyền điều khiển chuột…') :
+            lookState === 'unsupported' ? t('Trình duyệt chưa hỗ trợ nhìn tự do. Hãy kéo để nhìn.') :
             lookState === 'denied' ? <>{t("Chưa khóa được chuột. Hãy kéo để nhìn.")}
               <button data-retry-look="" onClick={e => { if (!e.detail) pointer.current?.retry() }}>{t("Thử lại")}</button></> :
-            'Nhấp vào cảnh để nhìn tự do · Esc để thả chuột'}
+            t('Nhấp vào cảnh để nhìn tự do · Esc để thả chuột')}
         </div>}
       {playing && !touch && !controls.mouseLook && introduceLook &&
         <div className="look-hint intro" onAnimationEnd={() => setIntroduceLook(false)}>{t("Thử Nhìn tự do trong Cài đặt → Điều khiển.")}</div>}

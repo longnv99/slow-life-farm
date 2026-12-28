@@ -1,4 +1,4 @@
-import { t, display, number } from './i18n/messages'
+import { duration, t, display, number } from './i18n/messages'
 import { locale } from './i18n/locale'
 import { useCompact } from './viewport'
 import type { WeatherService } from '../core/weather'
@@ -17,7 +17,7 @@ const sources = { simulation: 'Mô phỏng', live: 'Live', cache: 'Cache', stale
 function source(s: EnvironmentSnapshot) {
   if (s.source === 'simulation') return sources.simulation
   const age = Math.max(0, Math.floor((Date.now() - s.sampledAtMs) / 60000))
-  return sources[s.source] + ' · ' + (age < 1440 ? age + ' phút' : Math.floor(age / 1440) + ' ngày')
+  return sources[s.source] + ' · ' + (age < 1440 ? duration(age,'minute') : duration(Math.floor(age / 1440),'day'))
 }
 
 function Credit() {

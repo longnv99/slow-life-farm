@@ -19,7 +19,7 @@ export const modules = {
   audio:     [1, 'controls audio', 'controls audio', 'loading scene fishing contact fixtures'],
   hands:     [2, 'hands', 'hands', 'scene camera movement farm fishing contact fixtures'],
   scene:     [2, 'graphics', 'scene', 'loading camera movement animals target contact fixtures'],
-  ui:        [2, '', 'scene', 'controls inventory farm fishing animals depth camera movement target contact fixtures'],
+  ui:        [2, 'i18n', 'scene i18n', 'controls inventory farm fishing animals depth camera movement target contact fixtures'],
   loading:   [2, '', 'loading', 'scene animals inventory'],
   infra:     [2, '', 'loading', 'movement'],
   save:      [2, 'save farm-session inventory migration', 'inventory', 'farm animals depth fishing contact controls'],
