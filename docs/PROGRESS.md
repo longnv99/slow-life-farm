@@ -53,9 +53,15 @@
 | [10.4 · Mobile Controls & Responsive Design](../phases/10.4-mobile.md) | PARTIAL | [D144 · PR #29](#d144) · [Ảnh và đo vùng chạm](evidence/10.4/cards/review.html) · [QA mới](evidence/10.4/cards/qa.md) · [D143](#d143) · [UI-04](evidence/10.4/README.md) · [Ảnh và clip](evidence/10.4/review.html) · [QA và queue](evidence/10.4/qa.md). Đã duyệt và merge #29 tại `29e6056`. |
 | [10.5 · Accessibility & Interaction Polish](../phases/10.5-accessibility.md) | PARTIAL | [D145](#d145) · [UI-05, QA và đối chiếu 10.0](evidence/10.5/README.md) · [Ảnh và clip](evidence/10.5/review.html) · [Gate 10](evidence/10.5/gate.md) · [D146](#d146) · [D147 trên PR #30](#d147). |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | PARTIAL | [D149 · cloud11](evidence/11/hotfix/README.md) |
-| [11.6 · Typography & Multi-language](../phases/11.6-i18n.md) | PARTIAL | [D150](evidence/11.6/README.md) · [Ảnh](evidence/11.6/review.html) |
+| [11.6 · Typography & Multi-language](../phases/11.6-i18n.md) | PARTIAL | [D151](evidence/11.6/refinement/README.md) · [Ảnh](evidence/11.6/refinement/review.html) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
+
+### D151 · 28/12/2026 · 11.6 Final Refinement
+
+[Quyết định](DECISIONS.md#d151) · [QA](evidence/11.6/refinement/README.md) · [Ảnh](evidence/11.6/refinement/review.html)
+
+QE4tsL tại 4c1cd6c · T3/P1 garden, 93 strategy, 693 unit, typecheck, lint và build qua. Trên 192 ca có 61 PASS, 3 FAIL, 96 DEFERRED_HARDWARE và 32 UNVERIFIED. REL-01 thời tiết PASS (59834 ms). Giữ PB-02, P08, PA-01 tại walk 12 giây, J03, PA02-01, REL-02 và Pending Hardware QA của D149. Cần kiểm các màn và câu động còn lại, font trên máy thật, trợ năng và P1. Development và Release PARTIAL.
 
 ### D150 · 28/12/2026 · 11.6
 

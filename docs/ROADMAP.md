@@ -18,7 +18,7 @@ Giữ mốc vertical slice sau 04 và alpha sau 06. Đây là phạm vi đã tri
 - [05](../phases/05-inventory.md) — **Inventory, economy & persistence** — Kho, shop, transaction, cứu trợ, migration giữa phiên bản Farm Retreat, backup, export/import, multi-tab.
 - [06](../phases/06-farm-depth.md) — **Farm expansion & greenhouse** — 8 cây, 48 ô mở khóa, nhà kính 12 ô, vịt/dê/cừu/bò theo config và animation riêng.
 
-[11.6 · Typography & Multi-language](../phases/11.6-i18n.md) · D150 PARTIAL sau D149. Chờ kiểm lời dịch, gameplay và phần cứng theo [hồ sơ](evidence/11.6/README.md). Giữ 12B NOT STARTED.
+[11.6 · Typography & Multi-language](../phases/11.6-i18n.md) · D151 PARTIAL. [Phạm vi còn lại và phần cứng](evidence/11.6/refinement/README.md). Giữ 12B NOT STARTED.
 
 ## Kế tiếp và ước lượng
 

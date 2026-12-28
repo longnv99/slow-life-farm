@@ -1,5 +1,9 @@
 # Known issues
 
+## D151 · 11.6 · PARTIAL
+
+[QA](evidence/11.6/refinement/README.md) · QE4tsL tại 4c1cd6c · T3/P1 garden, 93 strategy, 693 unit, typecheck, lint và build qua. Trên 192 ca có 61 PASS, 3 FAIL, 96 DEFERRED_HARDWARE và 32 UNVERIFIED. REL-01 thời tiết PASS (59834 ms). Giữ PB-02, P08, PA-01 tại walk 12 giây, J03, PA02-01, REL-02 và Pending Hardware QA của D149. Cần kiểm các màn và câu động còn lại, font trên máy thật, trợ năng và P1. Development và Release PARTIAL. Cache ngoại tuyến cần cài xong trước khi mất mạng. Câu từ mô phỏng chưa có trong bảng vẫn có thể hiện tiếng Việt.
+
 ## D150 · 11.6 · PARTIAL
 
 [QA và phạm vi](evidence/11.6/README.md) · Giữ D149 gồm PB-02, P08, PA-01, J03, PA02-01, REL-02 và thiết bị. Theo dõi thêm REL-01 hết 60 giây ở lượt rộng đầu và lượt riêng, chưa kết luận nguyên nhân. Còn kiểm bản dịch máy, câu động, dấu ghép, chữ dài trong game, đọc màn hình, offline khi chưa tải font, máy thật và P1. Chưa đủ bằng chứng xét Ready.

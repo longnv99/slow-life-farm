@@ -22,6 +22,10 @@ Trạng thái và evidence theo docs/PROGRESS.md. AC domain nằm trong FARMING,
 
 Mỗi phase cần bằng chứng typecheck, lint, unit liên quan, build, browser smoke, fishing FSM, farm clock và save transaction. Áp dụng [D71](DECISIONS.md) và [T0–T3](TEST_STRATEGY.md) cho tất cả phase và bước con. Khi đóng, đối chiếu diff từ trước bước đầu với từng AC và ID, gồm các phụ thuộc gián tiếp. Ghi tách PASS tái dùng đủ điều kiện, PASS mới, FAIL, UNVERIFIED. Không miễn hành trình, ngưỡng hay thiết bị bắt buộc khi bộ chọn không tìm thấy chúng. Chỉ T3 theo bốn điều kiện của chiến lược, thông báo lý do trước. Chạy regression từ khi có module tương ứng. Trước đó ghi UNVERIFIED, giữ nguyên tiêu chí đến gate triển khai. Test seeded RNG, fake clock, double tap, full inventory, cancel, reload giữa reward, race weather. Thiết bị thật chưa đo phải ghi UNVERIFIED.
 
+## 11.6 · D151
+
+LANG-04 bổ sung 11 locale × 3 viewport với chuyển hạt, đối soát kho và tiền, nhãn trợ năng, biểu tượng và reload offline. [QA](evidence/11.6/refinement/README.md) · [Ảnh](evidence/11.6/refinement/review.html). Giữ PB-02, P08, PA-01 tại walk 12 giây, J03, PA02-01, REL-02 và Pending Hardware QA của D149. Cần kiểm các màn và câu động còn lại, font trên máy thật, trợ năng và P1. Development và Release PARTIAL.
+
 ## 11.6 · D150
 
 [TYPE-01, LANG-01–03](../phases/11.6-i18n.md) áp dụng xuyên suốt UI, trợ năng, nội dung động và biển. Đánh giá 11 tiếng trên desktop và mobile, kiểm đổi ngay, lưu lựa chọn, offline, font, clipping và hồi quy. [Development và Release PARTIAL](evidence/11.6/README.md). Giữ các gate đã có.

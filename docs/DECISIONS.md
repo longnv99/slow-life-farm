@@ -791,3 +791,10 @@ Chủ dự án giao tiếp trên PR #31, phiên cloud11, nhánh phase/11-cloud-o
 Triển khai liên tục [11.6A–D](../phases/11.6-i18n.md) trên main f4c58a8 theo prototype chủ dự án duyệt. Giữ Lobster Two, Cozy Soft Glass và Mobile V3.3. Dùng Mali cùng ba font Đông Á theo ngôn ngữ. Chỉ đóng gói glyph Đông Á cần thiết, phải kiểm lại khi thêm bản dịch.
 
 Khóa nguồn tiếng Việt ở lớp trình bày để không thay ID, schema save, kinh tế hay luật chơi. Mười bảng đích đóng gói cục bộ, English dự phòng. Lựa chọn riêng trong slow-life.language. Dùng Intl cho số, thời lượng và đơn vị tiền. Với câu động cũ, ưu tiên khớp cụm dài nhất. Cách này có rủi ro giữ thứ tự từ tiếng Việt hoặc bỏ lọt cụm mới. Khi thêm nội dung cần kiểm mọi bảng, chuỗi ghép, biển, label trợ năng và glyph. Giữ Development Acceptance và Release Acceptance PARTIAL theo [bằng chứng](evidence/11.6/README.md). Giữ D149. Chưa mở 12B.
+
+<a id="d151"></a>
+### D151 · 11.6 Final Refinement · 28/12/2026
+
+Giữ thiết kế Mali đã duyệt. Dùng 19 mẫu tham số và Intl tại lớp hiển thị, không đổi dữ liệu mô phỏng hay save. Tách chín bảng JSON khỏi JS đầu vào, nạp theo ngôn ngữ và khi mở bảng chọn. Sau lần vào game thành công, worker chỉ lưu tài nguyên tĩnh ứng dụng, dùng phiên bản theo nội dung. Không cache thời tiết hay save. Chấp nhận tăng dist 42.198 B so với D150 để giảm JS đầu vào gzip 144,92 kB và hỗ trợ tải lại ngoại tuyến.
+
+REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại trực tiếp trên DOM. Giữ thời hạn và thêm kiểm focus khi quay lại HUD. QE4tsL tại 4c1cd6c · T3/P1 garden, 93 strategy, 693 unit, typecheck, lint và build qua. Trên 192 ca có 61 PASS, 3 FAIL, 96 DEFERRED_HARDWARE và 32 UNVERIFIED. REL-01 thời tiết PASS (59834 ms). [QA](evidence/11.6/refinement/README.md) · [Ảnh](evidence/11.6/refinement/review.html). Giữ PR #32 Draft và 12B chưa bắt đầu.

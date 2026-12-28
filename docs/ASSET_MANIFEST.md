@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 11.6 · D151
+
+[SHA-256 và byte](evidence/11.6/refinement/manifest.json) · [Glyph](evidence/11.6/refinement/glyphs.json) · [Ảnh](evidence/11.6/refinement/review.html)
+
+Tạo lại ba subset CJK từ nguồn D150 sau hiệu đính. Giữ Mali, Lobster Two và giấy phép. Tổng WOFF2 479.580 B. Chín tài nguyên JSON theo nội dung và offline.js trong dist. Ảnh QA lấy từ Chromium production, không đưa vào game.
+
 ## 11.6 · D150
 
 [Font và license theo SHA-256](evidence/11.6/manifest.json) · [Cmap](evidence/11.6/glyphs.json) · [Ảnh và clip Chromium](evidence/11.6/review.html) ngoài dist. Slow-Life-Mali-Preview.zip do chủ dự án cung cấp làm mẫu.
