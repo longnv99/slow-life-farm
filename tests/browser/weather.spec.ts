@@ -134,12 +134,15 @@ test('REL-01 cold forecast outage and disconnect keep local play available', {ta
   })
   const errors:string[] = []
   page.on('pageerror',error => errors.push(error.message))
+  const start = Date.now()
+  let offlineHud = ''
+  let resumed = false
+  await page.exposeFunction('recordOfflineHud',(text:string)=>{ offlineHud=text })
+  await page.exposeFunction('recordResume',(ok:boolean)=>{ resumed=ok })
   await page.goto('/?quality=low')
+  console.log('REL-01 loaded ms',Date.now()-start)
   // Subscribe before entering, as in inventory.waitForPlay. Polling for
   // visibility over the protocol can cost multiple software WebGL frames.
-  let offlineHud = ''
-  await page.exposeFunction('recordOfflineHud',(text:string)=>{ offlineHud=text })
-  const start = Date.now()
   const [weather] = await Promise.all([page.evaluate(()=>new Promise<string>(resolve=>{
     const observer = new MutationObserver(check)
     function check() {
@@ -182,8 +185,26 @@ test('REL-01 cold forecast outage and disconnect keep local play available', {ta
     expect(page.getByRole('button',{name:'Tiếp tục',exact:true})).toBeFocused(),
   ])
   console.log('REL-01 focus ms',Date.now()-start)
+  // As in UI-01, capture the actual close commit while the next WebGL
+  // frame is still pending. Require one visible, enabled and focused button.
+  await page.evaluate(()=>{
+    const dialog = document.querySelector('dialog[open]')
+    if (!dialog) throw Error('Expected Pause dialog')
+    const observer = new MutationObserver(()=>{
+      if (dialog.hasAttribute('open')) return
+      observer.disconnect()
+      const buttons = document.querySelectorAll('button[aria-label="Tạm dừng"]')
+      const button = buttons[0]
+      const api = window as Window & {recordResume?:(ok:boolean)=>void}
+      api.recordResume?.(!!button && buttons.length===1 && !document.querySelector('dialog[open]') &&
+        button.matches(':enabled') && !button.closest('[aria-disabled=true],[aria-hidden=true],[inert]') &&
+        button===document.activeElement && button.checkVisibility({visibilityProperty:true}) &&
+        button.getBoundingClientRect().width>0 && button.getBoundingClientRect().height>0)
+    })
+    observer.observe(dialog,{attributes:true,attributeFilter:['open']})
+  })
   await page.keyboard.press('Escape')
-  await expect(page.getByRole('button',{name:'Tạm dừng',exact:true})).toBeEnabled()
+  await expect.poll(()=>resumed).toBe(true)
   console.log('REL-01 resumed ms',Date.now()-start)
   expect(errors).toEqual([])
 })
