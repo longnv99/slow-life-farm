@@ -309,7 +309,6 @@
   [data-compact] main {--floor:max(22px,var(--sb));--x:max(9px,var(--sl));--xr:max(9px,var(--sr))}
   [data-compact] main header :is(.weather-hud,header>b) {font-size:12px;padding:3px 6px;gap:3px}
   [data-compact] main header .picture {width:18px}
-  [data-compact] main header b span {display:none}
 }
 @media(max-width:620px) and (orientation:portrait) {
   [data-compact] main:not(.hidden):is(:has(.line-hud),:has(.place[data-running=true])) .place {top:calc(var(--y) + 101px)}

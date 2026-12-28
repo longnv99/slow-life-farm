@@ -110,7 +110,7 @@
   & .settings-body h3 {display:none}
   & .settings-body p, & .setting-row small {font-size:12px}
   & .setting-row {min-height:46px;gap:4px;font-size:13px}
-  & .setting-row button:not(.rocker), & select {width:104px;font-size:13px}
+  & .setting-row button:not(.rocker,.language-button), & select {width:104px;font-size:13px}
   & .group-4 select {width:auto;max-width:100%}
   & .group-3 {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;column-gap:22px;
@@ -204,13 +204,13 @@
   }
 }
 [data-compact] dialog.cozy.sky:has(.weather) {
-  width:694px;height:264px;
+  width:694px;height:min(340px,var(--available));
   & .modes {margin:0 auto 0 0;gap:8px}
   & .modes button {width:104px;--face:29px}
   & .modes button::before {border-radius:11px}
   & .bar {padding:0 var(--pad)}
   & .bar span {display:block;white-space:nowrap}
-  & .bar .stamp {margin-left:8px;font-size:11px}
+  & .bar .stamp {margin-left:8px;font-size:11px;overflow-wrap:anywhere}
   & .bar button {width:auto;min-width:125px}
   & .weather {
     padding:8px var(--pad);display:grid;grid-template-columns:41% minmax(0,1fr);
@@ -224,10 +224,9 @@
     & div:nth-of-type(n+2) {grid-column:1/-1;text-align:center;font-size:12px}
     & div:nth-of-type(2) {padding-top:8px;margin-top:6px;font-size:14px;font-weight:bold;border-top:1px solid #967c5059}
   }
-  & .region {column-gap:22px;row-gap:4px}
-  & .region strong {font-size:15px}
+  & .location-action {gap:4px 10px;margin-top:4px}
   & .region p {margin:0;line-height:1.46}
-  & .region button {width:auto;padding-inline:22px}
+  & .region button {width:auto;padding-inline:10px}
   & .sync {margin:0;line-height:1.35}
   & .sky-options {padding:0}
   & .sky-options label {grid-template-columns:70px 1fr 80px;min-height:44px;font-weight:bold;font-size:14px;background:none}
@@ -241,7 +240,7 @@
     & .settings-nav {padding:4px 8px}
     & .group-3 {column-gap:12px}
     & .setting-row {font-size:12px}
-    & .setting-row button:not(.rocker) {width:88px}
+    & .setting-row button:not(.rocker,.language-button) {width:88px}
   }
   [data-compact] dialog.cozy.market:not(:has(.relief)) {
     & .stock-title {gap:4px}

@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { clock as time, duration, t, display, number } from './i18n/messages'
 import { locale } from './i18n/locale'
 import { useCompact } from './viewport'
@@ -37,6 +38,20 @@ export function WeatherPanel({ service, back, play }: {
   const local = service.mode === 'local'
   const edit = service.creative
   const access = service.access
+  const action = useRef<HTMLDivElement>(null)
+  const requested = useRef(false)
+  useLayoutEffect(()=>{
+    if (!requested.current) return
+    action.current?.scrollIntoView({block:'nearest'})
+    if (!service.locating && !service.busy) requested.current = false
+  },[access,service,service.busy,service.notice,creative])
+  const errors = {
+    denied:'Quyền vị trí bị từ chối. Đã chọn Đà Lạt.',
+    unavailable:'Không định vị được. Đã chọn Đà Lạt.',
+    timeout:'Hết giờ định vị. Đã chọn Đà Lạt.',
+    insecure:'Vị trí cần HTTPS. Đã chọn Đà Lạt.',
+    unsupported:'Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.',
+  } as const
   const date = s.timezone && new Intl.DateTimeFormat(locale, {
     timeZone: s.timezone, day: '2-digit', month: '2-digit', year: 'numeric',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -51,8 +66,7 @@ export function WeatherPanel({ service, back, play }: {
   )
   const sun = <>{s.rise !== undefined && s.set !== undefined &&
         <div>{t("Bình minh")} {display(time(s.rise))} {t("· Hoàng hôn")} {display(time(s.set))}</div>}</>
-  const stamp = <>{s.timezone && <div>{display(s.timezone)}</div>}
-      {s.source !== 'simulation' && <div>{t("Mẫu lúc")} {display(date)} · <Credit /></div>}</>
+
   return <>
     <PanelTitle name="sun" title="Thời tiết & giờ" back={back}>{compact && modes}</PanelTitle>
     <section className="pages weather" data-creative={creative}>
@@ -60,7 +74,8 @@ export function WeatherPanel({ service, back, play }: {
       <Picture name="sun"/><div>{display(labels[s.mode])} · {display(source(s))}</div>
       <strong>{display(time(s.localMinute))} · {display(s.rain ? 'Mưa' : s.fog ? 'Sương' : s.hot ? 'Nóng' : 'Khô')}</strong>
       <div>{display(s.temperature !== undefined && number(s.temperature) + ' °C · ')}{t("Gió")} {number(+s.windMps.toFixed(1))} {"m/s"}</div>
-      {compact && (creative ? <div>{t("Giờ trời đứng yên")}</div> : sun)}
+      {!creative && !compact && <div className="sample">{s.source !== 'simulation' && <>{t("Mẫu lúc")} {date} · </>}{s.timezone}</div>}
+      {creative ? <div>{t("Giờ trời đứng yên")}</div> : sun}
     </div>
     {!compact && modes}
     {creative && <div className="sky-options">
@@ -76,22 +91,29 @@ export function WeatherPanel({ service, back, play }: {
       <p>{display(!compact && "Giờ trời đứng yên. ")}{t("Cây và đàn vẫn theo thời gian canh tác khi chơi.")}</p>
     </div>}
     {!creative && <div className="region">
-    {compact && <strong>{t("Thời tiết địa phương")}</strong>}
-    <p id="location-info">{t("Khi bạn chọn địa phương, game xin quyền vị trí và gửi tọa độ làm tròn đến 0,1° cho Open-Meteo. Game chỉ giữ vùng trong phiên. Nhà cung cấp có thể lưu nhật ký 90 ngày.")}</p>
-    <button aria-pressed={local} aria-describedby="location-info" onClick={() => service.local()}>
-      {display(local ? 'Địa phương' : 'Dùng vị trí của tôi')}
-    </button>
-    <a href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer">{t("Quyền riêng tư")}</a>
-    </div>}
-    {!creative && <div className="sync" aria-live="polite">
-      {!compact && <>{sun}{stamp}</>}
-      {service.notice && <div>{display(service.notice)}</div>}
-      {service.busy ? <div>{t("Đang đồng bộ…")}</div> :
-        access === 'asking' ? <div>{t("Đang chờ quyền vị trí…")}</div> :
-        !creative && s.source !== 'live' && !service.notice && <div>{t("Đồng bộ khi chơi nếu đến hạn.")}</div>}
-      {access === 'denied' && <div>{t("Quyền vị trí bị từ chối. Đã chọn Đà Lạt.")}</div>}
-      {access === 'unavailable' && <div>{t("Không định vị được. Đã chọn Đà Lạt.")}</div>}
-      {access === 'allowed' && <div>{t("Đã cấp quyền cho vùng này.")}</div>}
+      <p id="location-info">{t("Khi bạn chọn địa phương, game xin quyền vị trí và gửi tọa độ làm tròn đến 0,1° cho Open-Meteo. Game chỉ giữ vùng trong phiên. Nhà cung cấp có thể lưu nhật ký 90 ngày.")}{' '}
+        <a href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer">{t("Quyền riêng tư")}</a>
+      </p>
+      <div className="location-action" ref={action}>
+        <button aria-pressed={local} aria-describedby="location-info location-status"
+          aria-disabled={service.locating || (local && service.busy)}
+          onClick={() => {
+            if (service.locating || (local && service.busy)) return
+            requested.current = true
+            service.local()
+          }}>
+          {local && service.notice ? t('Thử lại') : t('Dùng vị trí của tôi')}
+        </button>
+        <div className="sync" id="location-status" role="status" aria-atomic="true">
+          {access in errors && <span>{t(errors[access as keyof typeof errors])} </span>}
+          {access === 'denied' && <span>{t('Bật quyền vị trí trong cài đặt trang rồi thử lại.')} </span>}
+          {access === 'asking' && t('Đang chờ quyền vị trí…')}
+          {access === 'locating' && t('Đang xác định vị trí…')}
+          {access === 'allowed' && <span>{t('Đã cấp quyền cho vùng này.')} </span>}
+          {service.notice ? display(service.notice) : service.busy ? t('Đang đồng bộ…') :
+            local ? display(source(s)) : access === 'idle' && s.source !== 'live' && t('Đồng bộ khi chơi nếu đến hạn.')}
+        </div>
+      </div>
     </div>}
     </section>
     <div className="bar">

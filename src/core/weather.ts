@@ -3,7 +3,7 @@ import { approximate, conditions, dalat, forecastUrl, parseForecast, policy, rea
 
 export type Mode = 'da-lat' | 'local' | 'creative'
 export type Creative = { minute: number, rain: boolean, windMps: number }
-type Access = 'idle' | 'asking' | 'allowed' | 'denied' | 'unavailable'
+type Access = 'idle' | 'asking' | 'locating' | 'timeout' | 'unsupported' | 'insecure' | 'allowed' | 'denied' | 'unavailable'
 
 export class WeatherService {
   private readonly simulation: EnvironmentClock
@@ -18,6 +18,8 @@ export class WeatherService {
   private lastKey = ''
   private entry: Cached | undefined
   private home: Cached | undefined
+  // One rounded region in memory only. Never write local forecasts to the home cache.
+  private localCache?: { point: typeof dalat, entry: Cached }
   private point = dalat
   private minute = region('Asia/Ho_Chi_Minh')
   private permission: PermissionStatus | undefined
@@ -35,6 +37,7 @@ export class WeatherService {
   }
 
   get mode() { return this.selected }
+  get locating() { return this.access === 'asking' || this.access === 'locating' }
   get busy() { return !!this.pending }
   read() { return this.sample }
 
@@ -71,12 +74,19 @@ export class WeatherService {
 
   private unwatch() {
     this.locationId++
-    this.permission?.removeEventListener('change', this.revoked)
+    this.permission?.removeEventListener('change', this.permissionChanged)
     this.permission = undefined
   }
 
-  private revoked = () => {
-    if (this.permission?.state !== 'granted') this.useHome('denied')
+  private permissionChanged = () => {
+    const state = this.permission?.state
+    if (state === 'granted' && this.access === 'asking') {
+      this.access = 'locating'
+      this.update()
+    } else if (state === 'denied' || (state === 'prompt' && this.access !== 'asking')) {
+      delete this.localCache
+      this.useHome('denied')
+    }
   }
 
   private disconnect = () => {
@@ -118,7 +128,13 @@ export class WeatherService {
 
   // Only called by the informed Local button. Geolocation callbacks cannot be aborted.
   local() {
-    if (this.mode === 'local') return
+    if (this.locating) return
+    if (this.mode === 'local') {
+      if (!this.pending) this.syncLocal()
+      return
+    }
+    if (window.isSecureContext === false) return this.useHome('insecure')
+    if (!navigator.geolocation?.getCurrentPosition) return this.useHome('unsupported')
     this.reset('local')
     this.access = 'asking'
     this.minute = region(Intl.DateTimeFormat().resolvedOptions().timeZone)
@@ -130,18 +146,37 @@ export class WeatherService {
         try { this.point = approximate(position.coords) }
         catch { this.useHome('unavailable'); return }
         this.access = 'allowed'
-        this.lastKey = ''
-        this.update()
-        void navigator.permissions?.query({ name: 'geolocation' }).then(status => {
-          if (id !== this.locationId) return
-          this.permission = status
-          status.addEventListener('change', this.revoked)
-          this.revoked()
-        }).catch(() => {})
+        const cached = this.localCache
+        if (cached && cached.point.latitude===this.point.latitude && cached.point.longitude===this.point.longitude) {
+          this.entry = cached.entry
+          this.minute = region(cached.entry.data.timezone)
+        }
+        this.syncLocal()
       }, error => {
-        if (id === this.locationId) this.useHome(error.code === 1 ? 'denied' : 'unavailable')
+        if (id !== this.locationId) return
+        if (error.code === 1) delete this.localCache
+        this.useHome(error.code === 1 ? 'denied' : error.code === 3 ? 'timeout' : 'unavailable')
       }, { timeout: policy.timeout, enableHighAccuracy: false, maximumAge: 0 })
-    } catch { this.useHome('unavailable') }
+    } catch { this.useHome('unavailable'); return }
+    // Permission can be granted before the device has a fix. The optional
+    // Permissions API must not block the geolocation callback.
+    void navigator.permissions?.query({ name: 'geolocation' }).then(status => {
+      if (id !== this.locationId) return
+      this.permission = status
+      status.addEventListener('change', this.permissionChanged)
+      this.permissionChanged()
+    }).catch(() => {})
+  }
+
+  // An explicit action may fetch once while paused. It never arms background polling.
+  // Keep the refresh window for successful samples and automatic retries.
+  private syncLocal() {
+    const now = Date.now()
+    this.next = this.entry ? this.entry.received + policy.refresh : 0
+    this.lastKey = ''
+    if (navigator.onLine && !document.hidden && (now >= this.next || this.next - now > policy.refresh))
+      void this.request()
+    this.update()
   }
 
   private update = () => {
@@ -163,7 +198,7 @@ export class WeatherService {
       this.live = false
     } else {
       if (this.notice === 'Ngoại tuyến') this.notice = ''
-      if (this.active && !document.hidden && !this.pending && this.access !== 'asking' &&
+      if (this.active && !document.hidden && !this.pending && !this.locating &&
           (now >= this.next || this.next - now > policy.refresh)) void this.request()
     }
     const entry = this.entry
@@ -207,6 +242,7 @@ export class WeatherService {
       this.entry = { data, received }
       this.next = received + policy.refresh
       this.live = true
+      if (this.mode === 'local') this.localCache = {point:this.point,entry:this.entry}
       if (this.mode === 'da-lat') {
         this.home = this.entry
         try { localStorage.setItem(policy.cache, JSON.stringify(this.entry)) }

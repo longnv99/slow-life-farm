@@ -913,5 +913,10 @@
   "Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.": "화면 {side}을 쓸어 주위를 둘러보고 조이스틱으로 문까지 이동하세요.",
   "Dùng {keys} để đi.": "{keys} 키로 이동하세요.",
   "Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.": "문을 조준하고 {key} 키를 누르세요. 현관에서 오른쪽으로 돌면 밭이 나와요.",
-  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "{slot} 키로 씨앗 주머니를 들고 휠로 씨앗을 고르세요. 갈아 놓은 땅에 {key} 키로 심으세요."
+  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "{slot} 키로 씨앗 주머니를 들고 휠로 씨앗을 고르세요. 갈아 놓은 땅에 {key} 키로 심으세요.",
+  "Đang xác định vị trí…": "위치 확인 중…",
+  "Hết giờ định vị. Đã chọn Đà Lạt.": "위치 확인 시간이 초과되어 달랏을 사용해요.",
+  "Vị trí cần HTTPS. Đã chọn Đà Lạt.": "위치 확인에는 HTTPS가 필요해요. 달랏을 사용해요.",
+  "Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.": "위치를 지원하지 않아 달랏을 사용해요.",
+  "Bật quyền vị trí trong cài đặt trang rồi thử lại.": "사이트 설정에서 위치 권한을 켜고 다시 시도하세요."
 }

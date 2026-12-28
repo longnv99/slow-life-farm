@@ -913,5 +913,10 @@
   "Vuốt bên {side} để nhìn quanh. Dùng cần tròn để đi tới cửa.": "Swipe on the {side} to look around. Use the joystick to walk to the door.",
   "Dùng {keys} để đi.": "Use {keys} to walk.",
   "Nhắm vào cửa và nhấn {key}. Ra hiên, rẽ phải tới các luống đất.": "Aim at the door and press {key}. On the porch, turn right toward the plots.",
-  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Press {slot} for the seed bag. Scroll to choose seeds, then press {key} over tilled soil to sow."
+  "Nhấn {slot} để cầm túi. Lăn để chọn giống rồi nhấn {key} trên đất đã xới để gieo.": "Press {slot} for the seed bag. Scroll to choose seeds, then press {key} over tilled soil to sow.",
+  "Đang xác định vị trí…": "Locating…",
+  "Hết giờ định vị. Đã chọn Đà Lạt.": "Location timed out. Using Da Lat.",
+  "Vị trí cần HTTPS. Đã chọn Đà Lạt.": "Location requires HTTPS. Using Da Lat.",
+  "Thiết bị không hỗ trợ định vị. Đã chọn Đà Lạt.": "Location is unsupported. Using Da Lat.",
+  "Bật quyền vị trí trong cài đặt trang rồi thử lại.": "Allow location in site settings and try again."
 }

@@ -111,7 +111,7 @@ html:not([data-compact]) main .supplies[data-idle]:not(:hover,:focus-within) {
  main nav[data-more=true] {padding-top:102px}
  main nav[data-more=true] .utilities {top:0}
  main .weather-hud span {position:absolute;top:50px;left:0;white-space:nowrap;background:var(--hud);padding:6px 12px;border-radius:20px}
- main header b span {display:none}
+ @media (orientation:landscape) {main header b .amount span {display:none}}
  main .card,main .inspector {width:min(84vw,318px);top:calc(var(--y) + 97px);max-height:28dvh}
  main .plot-actions {top:auto;bottom:35%;width:66%;max-height:30dvh}
  main .actions {bottom:max(14dvh,env(safe-area-inset-bottom) + 90px);gap:10px}
@@ -272,7 +272,7 @@ main header .bag-count {display:none}
     &:has(.weather-source) :is(img,b) {grid-row:span 2}
   }
   html:not([data-compact]) main:not(:has(.line-hud)) header>b {
-    display:grid;grid-template-columns:auto 1fr auto;gap:0 6px;white-space:nowrap;flex:none;
+    display:grid;grid-template-columns:auto max-content;gap:0 6px;white-space:nowrap;flex:none;text-align:left;
     & img {grid-row:span 2}
     & .bag-count {display:block;grid-column:2/-1;font-size:13px}
   }

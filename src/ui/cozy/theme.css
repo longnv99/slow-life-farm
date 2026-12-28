@@ -278,3 +278,31 @@ main[data-reduced=true] dialog.cozy button:enabled:is(:active,:hover) {transform
 main[data-reduced=true] dialog.cozy button {transition:none}
 main[data-reduced=true] dialog.cozy button.rocker::after {transition:none}
 dialog.cozy .restore [role=alert] {color:#79241b}
+
+@media (forced-colors:none) {
+  main dialog.cozy.settings :is(.setting-row,.category,.touch-options) select {
+    appearance:none;
+    padding-right:29px;
+    background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),
+      linear-gradient(135deg,currentColor 49%,transparent 51%),var(--paper);
+    background-position:right 16px center,right 11px center,center;
+    background-size:5px 5px,5px 5px,100% 100%;
+    background-repeat:no-repeat;
+  }
+  main dialog.cozy.settings .category select {--paper:linear-gradient(#506633,#263f25)}
+}
+/* The 44px hit box stays fixed. Draw interaction rings on the actual track. */
+html main dialog.cozy[open] button.rocker[aria-pressed]:is(:hover,:active,:focus-visible) {
+  box-shadow:none;outline:none;transform:none;
+}
+dialog.cozy button.rocker::before {inset:50% 0 auto;height:28px;transform:translateY(-50%)}
+dialog.cozy button.rocker[aria-pressed]::after {top:calc(50% - 13px)}
+@media (hover:hover) {
+  dialog.cozy button.rocker:enabled:hover::before {outline:2px solid #765631}
+}
+dialog.cozy[open] button.rocker:focus-visible::before {outline:3px solid #102b19;outline-offset:2px}
+@media (forced-colors:active) {
+  dialog.cozy button.rocker::before {border:1px solid ButtonText}
+  dialog.cozy button.rocker::after {background:ButtonText}
+  dialog.cozy[open] button.rocker:focus-visible::before {outline-color:Highlight}
+}

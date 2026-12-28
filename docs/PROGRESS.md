@@ -54,6 +54,7 @@
 | [10.5 · Accessibility & Interaction Polish](../phases/10.5-accessibility.md) | PARTIAL | [D145](#d145) · [UI-05, QA và đối chiếu 10.0](evidence/10.5/README.md) · [Ảnh và clip](evidence/10.5/review.html) · [Gate 10](evidence/10.5/gate.md) · [D146](#d146) · [D147 trên PR #30](#d147). |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | PARTIAL | [D149 · cloud11](evidence/11/hotfix/README.md) |
 | [11.6 · Typography & Multi-language](../phases/11.6-i18n.md) | PARTIAL | [D151](evidence/11.6/refinement/README.md) · [Ảnh](evidence/11.6/refinement/review.html) |
+| 11.6A · UI Polish & Weather Hotfix | TARGETED | [D152 · Sáu nhóm và ảnh sau sửa](evidence/11.6a/README.md) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
 
