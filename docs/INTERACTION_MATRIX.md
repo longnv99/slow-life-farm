@@ -263,6 +263,8 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | H16 | Preview | Snap | Nhãn thử | — | Bản nháp riêng | Thoát | Reload | Không ghi vật thử vào world chính | U |
 | H17 | Mở mắt, đẩy chăn, ngồi, đứng | Neo H06, kiểm lối ra | Giờ hiện hành | Theo mixer | Chỉ trạng thái phiên | Bỏ qua/tắt | Mất focus, lối bị chặn | Một lần, không jump, lọt lệnh, tua giờ hoặc đổi thưởng | K T U |
 
+[11.7 · H05 và H07](../phases/11.7-lakeside.md) bổ sung radio và trà tại ghế cửa sổ. Khi đứng, nhắm riêng từng vật. Khi ngồi, 1 mở bảng, 2 nhấp trà, E hoặc X đứng lên. Chạm dùng ba nút tương ứng. Giữ hành vi các ghế và bàn còn lại.
+
 [VA-08A](../phases/09.8A-interior.md) kiểm H01–H16 gồm cả ghế đệm, bàn trong phòng, khay hoa và 12 snap. [VA-08B](../phases/09.8B-exterior.md) kiểm lại H01–H08, P05–P07 và W05–W08 hai phía ngưỡng cửa. H06 giữ lệnh nghỉ tự chọn, H17 dùng cùng vị trí giường. [VA-08C](evidence/09.8C/README.md) · H17 nhận yêu cầu phiên, kiểm S01–S10 và quyết định cá trước khi mở mắt. H05/H06/P07, đóng panel và trở lại tab không tạo yêu cầu. [Kết quả D108](evidence/09.8C/tests.md).
 
 ## Bề mặt, môi trường và âm thanh

@@ -808,3 +808,9 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 
 - Dùng mức khẩu phần từ herd cho mặt máng, điểm rơi và tư thế ăn uống. Chỉ nội suy lúc đổ trong renderer.
 - Phản chiếu cục bộ dùng màu trời và cây có sẵn. Hồ vịt tách khỏi máng gà `pond` và hồ câu. [Ảnh và kiểm tra targeted](evidence/11.6b/README.md).
+
+### D154 · 11.7 Lakeside Relaxation · 28/12/2026
+
+- Theo yêu cầu chủ dự án, triển khai A–D trong một phiên và chỉ chạy targeted cho cả bước nghiệm thu. Giữ D108 cho công việc khác và mọi mục đang chờ. [Evidence](evidence/11.7/README.md).
+- Đặt radio một lần ở đầu phải ghế cửa sổ. Dùng chung nguồn mặt kính, thời tiết, lửa, đèn và mixer. Cửa sổ có lệnh rời ghế riêng để không kích hoạt nhầm khi chọn bài hay chạm lần đầu. Góc nhìn thay đổi theo hướng đầu, không di chuyển hiên hoặc bến.
+- Chọn một HTMLAudioElement tải theo nhu cầu qua Web Audio. Dùng giờ thực cho hẹn tắt, lưu riêng ID và âm lượng. Giữ JSON cục bộ rỗng cho đến khi có nội dung chính thức. Không tải bài thử vào game. [Hướng dẫn](../phases/11.7-lakeside.md).

@@ -170,7 +170,8 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
   await page.mouse.move(300,150)
   await hitButton(page,'Uống trà')
   await expect(page.getByRole('button',{name:'Uống trà'})).toBeDisabled()
-  await expect(page.getByRole('button',{name:'Uống trà'})).toBeEnabled({timeout:90000})
+  // The idle HUD can become inert before the simulation finishes the sip.
+  await expect(page.locator('.relax-actions button[aria-label="Uống trà"]')).toBeEnabled({timeout:90000})
   await page.mouse.move(320,150)
   await hitButton(page,'Đứng lên')
   await expect(page.locator('footer')).toBeVisible()

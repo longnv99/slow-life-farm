@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 11.7 · D154
+
+- Radio và tách dùng hình học tạo trong `src/render/radio.ts`, gỗ, sứ và vật liệu trong game. Giọt mưa tính trên kính. Dùng lại `src/ui/landing.webp` khi thiếu bìa. Ba prototype trong ZIP chỉ làm tham chiếu.
+- [Font](evidence/11.7/fonts.json) lưu nguồn, byte, ký tự bổ sung và SHA-256. Tạo lại ba subset từ Fontsource 6.0.0 cùng trọng lượng và giấy phép OFL như D150, giữ toàn bộ cmap cũ, thêm 10 ký tự của giao diện radio. Giữ nguyên Mali.
+- [Danh sách](../public/music/playlist.json) là mảng rỗng. Hai mẫu nhiễu lọc mono PCM 8 kHz, 16 bit, dài 30 giây do `tests/browser/lakeside.spec.ts` tạo khi chạy. Không có tệp ghi âm hay nhạc mẫu trong dist. [Ảnh đối chiếu](evidence/11.7/review.html) nằm ngoài dist.
+
 ## 11.6B · D153
 
 Hình học hạt, sợi và đá tạo bằng mã. Shader dùng lại pine và vân đất của dự án. Không thêm tài nguyên runtime, phụ thuộc hoặc giấy phép. [Ảnh review](evidence/11.6b/README.md) nằm ngoài build.

@@ -1,5 +1,9 @@
 # Known issues
 
+## D154 · 11.7 · PARTIAL
+
+[Chi tiết QA](evidence/11.7/README.md). Chromium dùng WebGL phần mềm quá thời gian khi đi từ giường. Kiểm tra mô phỏng đường đi và ảnh tại cửa sổ tách riêng. Cần xác minh luồng liên tục từ giường đến hiên trên GPU, âm lượng cảm nhận và định hướng trên loa hoặc tai nghe thật, cảm ứng và bộ nhớ trên thiết bị thật. Chưa có bài chính thức. Tệp trong `/music/` tải khi dùng, không được precache để phát ngoại tuyến. Tên bài tùy ý có thể cần phông hệ thống. Giữ tồn đọng D149–D153.
+
 ## D153 · 11.6B · Giới hạn kiểm chứng
 
 [Phản chiếu khu chuồng](evidence/11.6b/README.md) mô phỏng trời, thông và hàng rào. Chưa xác minh chuyển động dài hạn và chi phí GPU trên máy thật. Giữ nguyên các tồn đọng cũ.

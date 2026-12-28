@@ -1,5 +1,11 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D154 · 11.7 · Radio ven hồ
+
+[Hướng dẫn playlist](phases/11.7-lakeside.md) · [Kết quả từng lượt](docs/evidence/11.7/README.md) · [Ảnh thật](docs/evidence/11.7/review.html)
+
+Nhánh `codex/11-7-lakeside-relaxation` từ `25c9739`, phiên `lake117`. Đã triển khai A–D. Bản phát hành để `public/music/playlist.json` rỗng đến khi có bài chính thức. Ngồi ghế cửa sổ để nghe thiên nhiên, mở radio, nhấp trà và ngắm hồ. Không thay economy, schema hay cơ chế lưu thế giới. Chỉ kiểm các ca liên quan do chủ dự án yêu cầu. Còn kiểm lại hành trình liên tục trên trình duyệt có GPU, âm thanh trên thiết bị, playlist chính thức và các mục D149–D153. Development và Release PARTIAL. Chưa merge hoặc deploy.
+
 ## D153 · 11.6B · Water & Feed
 
 [Final refinement](docs/evidence/11.6b/final/README.md) · Đá ven hồ, hạt Low và phản chiếu. PR #34.
