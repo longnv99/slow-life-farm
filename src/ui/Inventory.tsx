@@ -1,3 +1,4 @@
+import { NavIcon } from './cozy/Controls'
 import { stacks, message as formatMessage, money, duration, coinUnit, t, display, number as formatNumber } from './i18n/messages'
 import { useCompact } from './viewport'
 import { offers, type Purchase } from '../farm/expansion'
@@ -201,7 +202,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
     if (!busy) returnToItems()
   }}>
     {summary && <div className="panel-title"><h2 id="pause-heading">{t("Tổng hợp nông trại")}</h2>
-      <button data-dismiss="" ref={dismiss} className="back" disabled={busy} onClick={returnToItems}>{t("Quay lại")}</button></div>}
+      <button data-dismiss="" ref={dismiss} className="back" disabled={busy} onClick={returnToItems}><NavIcon name="back"/>{t("Quay lại")}</button></div>}
     {summary ? <div className="stock-summary">
 
       <h3>{t("Đàn vật nuôi ·")} {formatNumber(farm.herd.animals.length)}/16</h3>
@@ -213,7 +214,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
       </div>
       <Bag farm={farm}/>
     </div> : <div className="relief"><Picture name="lettuce"/><h2 id="pause-heading">{t("Hạt giống hỗ trợ")}</h2><p>{t("Bạn có thể nhận")} {formatNumber(balance.relief)} {t("hạt xà lách miễn phí.")}</p>
-      <div className="pair"><button data-dismiss="" ref={dismiss} disabled={busy} onClick={returnToItems}>{t("Quay lại")}</button><button className="primary" disabled={!ready || !gift || !gift.ok} onClick={e=>void submit('relief', e.detail)}>
+      <div className="pair"><button data-dismiss="" ref={dismiss} disabled={busy} onClick={returnToItems}><NavIcon name="back"/>{t("Quay lại")}</button><button className="primary" disabled={!ready || !gift || !gift.ok} onClick={e=>void submit('relief', e.detail)}>
         {t("Nhận")} {formatNumber(balance.relief)} {t("hạt xà lách")}</button></div><Toast>{display(busy?"Đang lưu…":message)}</Toast></div>}
   </div>
   const tabs = (
@@ -242,10 +243,10 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
         {compact && tabs}
         <button className="wallet" ref={trigger} title={t("Tổng hợp túi và đàn vật nuôi")}
           aria-label={t("Tổng hợp túi và đàn vật nuôi")} disabled={busy} onClick={()=>showSummary(true)}>
-          <Picture name="coin" />{formatNumber(farm.money)} {coinUnit(farm.money)}<span className="herd-link">{t("Đàn ›")}</span></button>
+          <Picture name="coin" />{formatNumber(farm.money)} {coinUnit(farm.money)}<span className="herd-link">{t("Đàn")}<NavIcon name="next"/></span></button>
         <button className="close-stock" onClick={close} disabled={busy}
           aria-label={display(ingredient ? 'Về bếp' : pending ? 'Quay lại' : 'Tiếp tục')}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" /></svg>
+          <NavIcon name={ingredient || pending ? "back" : "close"}/>
         </button>
       </div>
       <div className="stock-body">

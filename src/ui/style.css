@@ -199,7 +199,7 @@ dialog { width:min(385px,94vw); padding:24px; max-height:94dvh }
   .supplies button { padding:0 5px }
 }
 .options { margin-top:8px }
-button:disabled { opacity:.55; cursor:default }
+button:disabled { opacity:.55; cursor:not-allowed }
 .line-hud {
   position:absolute; top:max(4.5vh,env(safe-area-inset-top)); left:max(var(--gutter),env(safe-area-inset-left));
   width:min(275px,42vw); border:1px solid #f9eac559; border-radius:18px;

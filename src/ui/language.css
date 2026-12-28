@@ -1,6 +1,5 @@
 .globe {width:1.35em;flex:none;color:#ffcb78;background:radial-gradient(at 35% 25%,#819453,#244c36 65%);border-radius:50%;box-shadow:0 2px 4px #51301555}
 .entrance .language-button {position:absolute;top:max(5dvh,env(safe-area-inset-top));right:max(3vw,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;width:min(294px,47vw);padding:6px 16px;border:2px solid #f8d286;background:#122e22ed;color:#fff8de;font:700 clamp(16px,1.7vw,22px)/1.25 var(--game-font);border-radius:40px;cursor:pointer}
-.language-button b {font-size:1.4em}
 dialog.cozy.languages[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(96vw,990px);max-height:var(--available);gap:10px;overflow:visible}
 .languages :is(.language-head,.language-foot,.language-foot div) {display:flex;align-items:center;gap:12px}
 .languages .language-head .globe {width:clamp(32px,5vw,64px)}
@@ -9,7 +8,7 @@ dialog.cozy.languages .language-head button {margin-left:auto;border-radius:50%;
 dialog.cozy.languages section button {justify-content:start;min-height:clamp(54px,10dvh,80px);padding:6px 10px;gap:8px;font-size:clamp(15px,1.65vw,22px);text-align:left;overflow-wrap:anywhere}
 .languages section span {font-family:var(--game-font);min-width:0}
 .languages section small {display:grid;place-items:center;flex:none;width:2.5em;aspect-ratio:1;border:1px solid #ba9964;border-radius:50%;font-size:.65em;background:#b89e6024}
-.languages button b {margin-left:auto;color:#ffdb87}
+.languages button .icon-check {margin-left:auto;color:#ffdb87}
 .languages .picture {width:2em}
 .languages .language-foot {padding-left:3%;font-weight:700}
 dialog.cozy.languages .language-foot button {margin-left:auto;width:26%}
@@ -34,7 +33,7 @@ dialog.cozy.languages .language-head button {flex:none;width:48px;height:48px}
 dialog.cozy.languages section small {position:static}
 dialog.cozy.languages section button[aria-pressed=true]::after {content:none}
 dialog.cozy.languages .language-foot button {justify-content:center;gap:12px}
-.languages .language-foot b {margin:0}
+.languages .language-foot .icon-check {margin:0}
 dialog.cozy.settings .setting-row button.language-button {width:auto;max-width:65%;min-width:0;gap:6px;flex-shrink:0}
 @media(min-width:1000px) and (min-height:670px) {
  .entrance {--x:min(7vw,96px)}

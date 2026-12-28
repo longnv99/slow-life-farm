@@ -13,7 +13,7 @@ dialog.cozy.landing button {font-size:21px;padding:3px 20px;gap:26px;justify-con
 dialog.cozy.landing button:not(.primary) {background:transparent;border:none;box-shadow:none}
 dialog.cozy.landing button:disabled {opacity:.55}
 dialog.cozy.landing button img {width:46px}
-dialog.cozy.landing button.primary::after {content:'›';margin-left:auto;font-size:30px;font-weight:500}
+dialog.cozy.landing button.primary .icon-next {margin-left:auto}
 dialog.cozy.landing button:enabled:hover {box-shadow:var(--rim),var(--lift)}
 dialog.cozy.landing>img {position:absolute;bottom:-22px;right:-19px;width:82px;transform:rotate(-14deg)}
 .landing>span {position:absolute;top:106%;left:0;width:100%;color:#fff8de;text-shadow:0 1px 5px black;font-weight:bold}

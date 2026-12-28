@@ -1,3 +1,4 @@
+import { NavIcon, CozySelect } from './cozy/Controls'
 import { coinUnit, t, display, number } from './i18n/messages'
 import { Inventory } from './Inventory'
 import type { Input } from '../input/input'
@@ -80,7 +81,7 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
   return <>
     <div className="stock-title">
       <h2 id="pause-heading"><Picture name="basket"/>{t("Bếp nhà")}</h2>
-      <button className="close" aria-label={t("Đóng")} onClick={close}>{t("×")}</button>
+      <button className="close close-stock" aria-label={t("Đóng")} onClick={close}><NavIcon name="close"/></button>
     </div>
     <div className="menu pages">
       <div className="dishes">
@@ -93,10 +94,10 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
       <section aria-live="polite">
         <strong>{display(dish.name)} {t("×1")}</strong>
         <small>{dish.seconds} {t("giây · Bán tại quầy")} {number(dish.sell)} {coinUnit(dish.sell)}</small>
-        {id === 'grilledFish' && <select aria-label={t("Loài cá")} value={species}
+        {id === 'grilledFish' && <CozySelect aria-label={t("Loài cá")} value={species}
           onChange={e => choose(ids[e.target.selectedIndex]!)}>
           {ids.map(k => <option key={k} value={k}>{display(fish[k].name)} · {bag[k]} {t("trong túi")}</option>)}
-        </select>}
+        </CozySelect>}
         {ingredients(id, species).map(k => <div key={k} className="ingredient">
           {display(items.get(k)!.name)}<b>{t("Kho")} {farm.storage[k]} {t("· Túi")} {display(bag[k] ? bag[k] + ' / 1' : 'Thiếu 1')}</b>
         </div>)}
