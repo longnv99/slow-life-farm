@@ -1,4 +1,4 @@
-import { duration, coinUnit, t, display, number } from './i18n/messages'
+import { bagEggCount, duration, coinUnit, t, display, number } from './i18n/messages'
 import { plotActions, type PlotAction } from '../farm/plotActions'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
@@ -252,7 +252,7 @@ export function Bag({ farm }: { farm: Farm }) {
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path d="M16 2C7 2 0 29 16 29S25 2 16 2Z" stroke="#865126" fill="#eab37b" />
         </svg>
-        {t("Trứng gà")} <span>{farm.inventory.egg} {t("quả")}</span>
+        {t("Trứng gà")} <span>{bagEggCount(farm.inventory.egg)}</span>
       </div>
       {varieties.map((id) => (
         <div key={id}>

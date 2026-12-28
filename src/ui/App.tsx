@@ -1,4 +1,4 @@
-import { coinUnit, t, display, number } from './i18n/messages'
+import { eggCount, coinUnit, t, display, number } from './i18n/messages'
 import { Language } from './Language'
 import { subscribe, snapshot, locale } from './i18n/locale'
 import { ContextActions } from './ContextActions'
@@ -623,7 +623,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
                 ' ×' +
                 pending(animal) * species[animal.species].yield +
                 ' '+t('· Giỏ (') + keyName(keys.slot5) + ')'
-              : t('Trong ổ ·')+' '+number(pending(animal))+' '+t(animal.species==='duck'?'trứng vịt':'trứng'))}{' '}
+              : t('Trong ổ ·')+' '+eggCount(pending(animal),animal.species==='duck'))}{' '}
             {display(slow(animal) && ' · ¼ tốc độ')}
           </div>
           {hud.slot===0 && hud.prompt && (locked ?

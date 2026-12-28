@@ -25,6 +25,7 @@ function read(): Choice {
 export let choice = read()
 export let locale: Locale = 'en'
 export let temporary = false
+let storageFailed = false
 const listeners = new Set<() => void>()
 export function subscribe(listener: () => void) {
   listeners.add(listener)
@@ -41,14 +42,17 @@ export function initialize(load:typeof loader) {
 async function apply() {
   const request = ++generation
   let next = choice === 'auto' ? detect(navigator.languages?.length ? navigator.languages : [navigator.language]) : choice
+  let loadFailed = false
   try {
     const task = loader(next)
     if (task) await task
   } catch {
     next = 'en'
-    if (request===generation) { temporary = true; choice = 'en' }
+    loadFailed = true
   }
   if (request!==generation) return
+  if (loadFailed && choice !== 'auto') choice = 'en'
+  temporary = storageFailed || loadFailed
   locale = next
   document.documentElement.lang = locale
   listeners.forEach(update => update())
@@ -58,7 +62,7 @@ export function choose(value: Choice) {
   try {
     if (value === 'auto') localStorage.removeItem(key)
     else localStorage.setItem(key,value)
-    temporary = false
-  } catch { temporary = true }
+    storageFailed = false
+  } catch { storageFailed = true }
   return apply()
 }

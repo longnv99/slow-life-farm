@@ -1,10 +1,10 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { catalog } from '../../src/inventory/items'
 import { detect, locales } from '../../src/ui/i18n/locale'
 import {catalogues, type Entries} from '../../src/ui/i18n/catalogues'
 import {createFarm} from '../../src/farm/farm'
 import {offers} from '../../src/farm/expansion'
-import { coinUnit, translate, money, clock, duration, message } from '../../src/ui/i18n/messages'
+import { bagEggCount, eggCount, coinUnit, translate, money, clock, duration, message } from '../../src/ui/i18n/messages'
 
 const files = import.meta.glob<Entries>('../../src/ui/i18n/*.json',{eager:true,import:'default'})
 for(const code of locales) {
@@ -77,4 +77,67 @@ test('localized parameters respect word order, unit inflection and literal names
   expect(duration(2,'minute','en')).toBe('2 minutes')
   expect(clock(65,'vi')).toBe('01:05')
   expect(translate('Gieo cà rốt · Ô đất 03','en')).toBe('Sow · Carrot · Plot 03')
+})
+
+test('Auto survives catalogue failure and recovers on languagechange without writing a preference', async()=>{
+  const device = new EventTarget()
+  const preferences = {languages:['de-DE']}
+  const storage = {getItem:()=>null,setItem:vi.fn(),removeItem:vi.fn()}
+  vi.stubGlobal('window',device)
+  vi.stubGlobal('navigator',preferences)
+  vi.stubGlobal('document',{documentElement:{lang:''}})
+  vi.stubGlobal('localStorage',storage)
+  try {
+    vi.resetModules()
+    const state = await import('../../src/ui/i18n/locale')
+    await state.initialize(language=>language==='de' ? Promise.reject(new Error('offline')) : undefined)
+    expect(state.snapshot()).toBe('auto/en/true')
+    expect(document.documentElement.lang).toBe('en')
+    preferences.languages=['fr-FR']
+    device.dispatchEvent(new Event('languagechange'))
+    expect(state.snapshot()).toBe('auto/fr/false')
+    expect(document.documentElement.lang).toBe('fr')
+    expect(storage.setItem).not.toHaveBeenCalled()
+    expect(storage.removeItem).not.toHaveBeenCalled()
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})
+
+test('drink HUD localizes the stop command for tea and coffee in every locale',()=>{
+  const stop={vi:'Dừng',en:'Stop',th:'หยุด',id:'Berhenti',es:'Parar','pt-BR':'Parar',
+    fr:'Arrêter',de:'Stoppen',ja:'中止',ko:'중지','zh-CN':'停止'}
+  for (const language of locales) {
+    for (const drink of ['Trà nóng','Cà phê'] as const) {
+      const name = language==='vi' ? drink : catalogues[language]![drink]
+      expect(translate('Dừng · '+drink,language)).toBe(stop[language]+' · '+name)
+    }
+  }
+})
+
+test('nest counts distinguish chicken and duck eggs with locale plural rules',()=>{
+  expect(bagEggCount(1,'en')).toBe('1 egg')
+  expect(bagEggCount(2,'en')).toBe('2 eggs')
+  expect(bagEggCount(2,'vi')).toBe('2 quả')
+  expect(bagEggCount(2,'th')).toBe('2 ฟอง')
+  expect(bagEggCount(2,'id')).toBe('2 butir')
+  expect(eggCount(0,false,'en')).toBe('0 eggs')
+  expect(eggCount(1,false,'en')).toBe('1 egg')
+  expect(eggCount(2,false,'en')).toBe('2 eggs')
+  expect(eggCount(1,true,'en')).toBe('1 duck egg')
+  expect(eggCount(2,true,'en')).toBe('2 duck eggs')
+  expect(eggCount(0,false,'fr')).toBe('0 œuf')
+  expect(eggCount(1,true,'fr')).toBe('1 œuf de cane')
+  expect(eggCount(2,true,'fr')).toBe('2 œufs de cane')
+  expect(eggCount(1,false,'de')).toBe('1 Ei')
+  expect(eggCount(2,true,'de')).toBe('2 Enteneier')
+  expect(eggCount(1,true,'es')).toBe('1 huevo de pato')
+  expect(eggCount(1,false,'pt-BR')).toBe('1 ovo')
+  for (const language of ['vi','th','ja','ko','zh-CN','id'] as const) {
+    for (const duck of [true,false]) {
+      const key=duck?'trứng vịt':'trứng'
+      const noun=language==='vi'?key:catalogues[language]![key]
+      for(const n of [1,2]) expect(eggCount(n,duck,language)).toBe(n+' '+noun)
+    }
+  }
 })

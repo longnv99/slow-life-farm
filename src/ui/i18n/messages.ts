@@ -11,17 +11,37 @@ const singular: Partial<Record<Locale,string>> = {
   en:'coin', es:'moneda', 'pt-BR':'moeda', fr:'pièce', de:'Münze',
 }
 const plurals = new Map<Locale,Intl.PluralRules>()
+function isSingular(count:number, language:Locale) {
+  let rules = plurals.get(language)
+  if (!rules) {
+    rules = new Intl.PluralRules(language)
+    plurals.set(language,rules)
+  }
+  return rules.select(count)==='one'
+}
 export function coinUnit(count:number, language = locale) {
   const one = singular[language]
-  if (one) {
-    let rules = plurals.get(language)
-    if (!rules) {
-      rules = new Intl.PluralRules(language)
-      plurals.set(language,rules)
-    }
-    if (rules.select(count)==='one') return one
-  }
-  return t('xu',language)
+  return one && isSingular(count,language) ? one : t('xu',language)
+}
+
+const singleEgg: Partial<Record<Locale,[string,string]>> = {
+  en:['egg','duck egg'], es:['huevo','huevo de pato'], 'pt-BR':['ovo','ovo de pato'],
+  fr:['œuf','œuf de cane'], de:['Ei','Entenei'],
+}
+export function eggCount(count:number, duck:boolean, language = locale) {
+  const one = singleEgg[language]
+  const noun = one && isSingular(count,language)
+    ? one[duck ? 1 : 0]
+    : t(duck ? 'trứng vịt' : 'trứng',language)
+  return formatter(language).format(count)+' '+noun
+}
+
+// The bag row already names the item. Keep the local counting word
+// where one is used instead of repeating the noun.
+export function bagEggCount(count:number, language = locale) {
+  if (singleEgg[language]) return eggCount(count,false,language)
+  const unit = language==='th' ? 'ฟอง' : language==='id' ? 'butir' : t('quả',language)
+  return formatter(language).format(count)+' '+unit
 }
 
 type Unit = 'minute'|'second'|'day'
