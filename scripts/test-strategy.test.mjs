@@ -782,3 +782,9 @@ test('PF-01 replay follows the loop, session and shared peak fixture without dup
     if (file === 'tests/fullFarm.ts') includes(result,'depth')
   }
 })
+
+test('LANG-03 follows UI and catalogue edits', () => {
+  const result = plan(['src/ui/i18n/en.json'])
+  includes(result,'i18n')
+  checkUnits(result,['i18n'])
+})

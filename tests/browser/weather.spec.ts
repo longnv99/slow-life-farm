@@ -134,18 +134,77 @@ test('REL-01 cold forecast outage and disconnect keep local play available', {ta
   })
   const errors:string[] = []
   page.on('pageerror',error => errors.push(error.message))
+  const start = Date.now()
+  let offlineHud = ''
+  let resumed = false
+  await page.exposeFunction('recordOfflineHud',(text:string)=>{ offlineHud=text })
+  await page.exposeFunction('recordResume',(ok:boolean)=>{ resumed=ok })
   await page.goto('/?quality=low')
-  await enterFarm(page)
-  await page.locator('footer').waitFor()
-  const hud = page.locator('.weather-hud')
-  await expect(hud).toContainText('Đà Lạt · Mô phỏng')
-  await expect(hud).toContainText('Không lấy được thời tiết')
+  console.log('REL-01 loaded ms',Date.now()-start)
+  // Subscribe before entering, as in inventory.waitForPlay. Polling for
+  // visibility over the protocol can cost multiple software WebGL frames.
+  const [weather] = await Promise.all([page.evaluate(()=>new Promise<string>(resolve=>{
+    const observer = new MutationObserver(check)
+    function check() {
+      const footer = document.querySelector('footer')
+      if (!footer?.checkVisibility({visibilityProperty:true}) ||
+          !footer.getBoundingClientRect().width || !footer.getBoundingClientRect().height) return
+      observer.disconnect()
+      // Observe the actual DOM commit, even if a slow WebGL frame blocks
+      // subsequent locator requests. Never synthesize a network event.
+      window.addEventListener('offline',()=>{
+        const changed = new MutationObserver(report)
+        function report() {
+          const nodes = document.querySelectorAll<HTMLElement>('.weather-hud')
+          if (nodes.length!==1 || !nodes[0]!.innerText.includes('Ngoại tuyến')) return
+          changed.disconnect()
+          const api = window as Window & {recordOfflineHud?:(value:string)=>void}
+          api.recordOfflineHud?.(nodes[0]!.innerText)
+        }
+        changed.observe(document.body,{childList:true,subtree:true,characterData:true})
+        report()
+      },{once:true})
+      const hud = document.querySelectorAll<HTMLElement>('.weather-hud')
+      resolve(hud.length===1 ? hud[0]!.innerText : '')
+    }
+    observer.observe(document.body,{childList:true,subtree:true,attributes:true})
+    check()
+  })), enterFarm(page)])
+  console.log('REL-01 HUD ms',Date.now()-start)
+  expect(weather).toContain('Đà Lạt · Mô phỏng')
+  expect(weather).toContain('Không lấy được thời tiết')
   expect(calls).toHaveLength(1)
+  // Start the original 10s assertion budget after the browser has
+  // applied the network change, not while disconnecting its workers.
   await context.setOffline(true)
-  await expect(hud).toContainText('Ngoại tuyến')
+  console.log('REL-01 disconnected ms',Date.now()-start)
+  await expect.poll(()=>offlineHud).toContain('Ngoại tuyến')
+  console.log('REL-01 offline ms',Date.now()-start)
+  await Promise.all([
+    page.keyboard.press('Escape'),
+    expect(page.getByRole('button',{name:'Tiếp tục',exact:true})).toBeFocused(),
+  ])
+  console.log('REL-01 focus ms',Date.now()-start)
+  // As in UI-01, capture the actual close commit while the next WebGL
+  // frame is still pending. Require one visible, enabled and focused button.
+  await page.evaluate(()=>{
+    const dialog = document.querySelector('dialog[open]')
+    if (!dialog) throw Error('Expected Pause dialog')
+    const observer = new MutationObserver(()=>{
+      if (dialog.hasAttribute('open')) return
+      observer.disconnect()
+      const buttons = document.querySelectorAll('button[aria-label="Tạm dừng"]')
+      const button = buttons[0]
+      const api = window as Window & {recordResume?:(ok:boolean)=>void}
+      api.recordResume?.(!!button && buttons.length===1 && !document.querySelector('dialog[open]') &&
+        button.matches(':enabled') && !button.closest('[aria-disabled=true],[aria-hidden=true],[inert]') &&
+        button===document.activeElement && button.checkVisibility({visibilityProperty:true}) &&
+        button.getBoundingClientRect().width>0 && button.getBoundingClientRect().height>0)
+    })
+    observer.observe(dialog,{attributes:true,attributeFilter:['open']})
+  })
   await page.keyboard.press('Escape')
-  await expect(page.getByRole('button',{name:'Tiếp tục',exact:true})).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(page.getByRole('button',{name:'Tạm dừng',exact:true})).toBeEnabled()
+  await expect.poll(()=>resumed).toBe(true)
+  console.log('REL-01 resumed ms',Date.now()-start)
   expect(errors).toEqual([])
 })

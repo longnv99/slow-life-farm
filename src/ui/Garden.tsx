@@ -1,3 +1,4 @@
+import { bagEggCount, duration, coinUnit, t, display, number } from './i18n/messages'
 import { plotActions, type PlotAction } from '../farm/plotActions'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
 import { rate, slots, stage, type Farm, type Plot } from '../farm/farm'
@@ -44,7 +45,7 @@ export function Inspector({
   return (
     <aside className="inspector">
       <PlotFacts plot={plot} farm={farm}/>
-      {plot.cropId && hand && <button onClick={remove}>Nhổ cây</button>}
+      {plot.cropId && hand && <button onClick={remove}>{t("Nhổ cây")}</button>}
     </aside>
   )
 }
@@ -57,38 +58,38 @@ export function PlotFacts({plot, farm, expanded = false, moistureInHeader = fals
   const speed = rate(plot)
   const minutes = crop && (crop.minutes - plot.growthMinutes) / speed / farm.speed
   const phase = stage(plot)
-  const eta = minutes && minutes >= 1 ? '≈ ' + Math.ceil(minutes) + ' phút' : '< 1 phút'
+  const eta = minutes && minutes >= 1 ? '≈ ' + duration(Math.ceil(minutes),'minute') : t('< 1 phút')
   return (
     <>
       <strong>
-        {crop ? crop.name + ' · ' : ''}
-        {names[phase]}
+        {display(crop ? display(crop.name) + ' · ' : '')}
+        {display(names[phase])}
       </strong>
       {plot.tilled ? (
         <>
           {!moistureInHeader && <div>
-            Ẩm {Math.round(plot.moisture)}% · {soil}
-            {!expanded && plot.fertilized && ' · Đã bón'}
+            {t("Ẩm")} {number(Math.round(plot.moisture))}% · {display(soil)}
+            {display(!expanded && plot.fertilized && ' · Đã bón')}
           </div>}
           {crop && (
             <>
-              <progress aria-label="Sinh trưởng" value={plot.growthMinutes} max={crop.minutes} />
+              <progress aria-label={t("Sinh trưởng")} value={plot.growthMinutes} max={crop.minutes} />
               <div>
-                {phase === 'mature'
-                  ? 'Sản lượng · ' + crop.yield
-                  : +(speed * farm.speed).toFixed(2) + '× · ' + eta}
-                {crop.harvests > 1 && ' · Lứa ' + (plot.harvestCount + 1) + '/' + crop.harvests}
+                {display(phase === 'mature'
+                  ? t('Sản lượng ·')+' '+number(crop.yield)
+                  : number(+(speed * farm.speed).toFixed(2)) + '× · ' + eta)}
+                {display(crop.harvests > 1 && ' '+t('· Lứa')+' '+number(plot.harvestCount+1)+'/'+number(crop.harvests))}
               </div>
-              {expanded && phase !== 'mature' && <div>Sản lượng · {crop.yield}</div>}
+              {expanded && phase !== 'mature' && <div>{t("Sản lượng ·")} {number(crop.yield)}</div>}
             </>
           )}
         </>
       ) : (
-        <div>Dùng cuốc để xới đất</div>
+        <div>{t("Dùng cuốc để xới đất")}</div>
       )}
-      {expanded && <div>{!plot.tilled && 'Ẩm ' + Math.round(plot.moisture) + '% · '}
-        {moistureInHeader && soil + ' · '}
-        {plot.fertilized ? 'Đã bón phân' : 'Chưa bón phân'}</div>}
+      {expanded && <div>{display(!plot.tilled && t('Ẩm')+' '+number(Math.round(plot.moisture)) + '% · ')}
+        {display(moistureInHeader && t(soil) + ' · ')}
+        {display(plot.fertilized ? 'Đã bón phân' : 'Chưa bón phân')}</div>}
     </>
   )
 }
@@ -199,14 +200,14 @@ export function Supplies({ input, supply, farm, touch }: { touch: boolean; input
     return farm.inventory[id === 'fertilizer' ? id : seed(id)]
   }
   function label(id: Supply) {
-    return (id === 'fertilizer' ? 'Phân' : crops[id].name) + ' · ' + count(id)
+    return display(id === 'fertilizer' ? 'Phân' : crops[id].name) + ' · ' + number(count(id) ?? 0)
   }
   return <>
-    <div className="supplies" data-input={touch ? 'touch' : 'mouse'} ref={strip} aria-label="Hạt giống và phân bón">
+    <div className="supplies" data-input={touch ? 'touch' : 'mouse'} ref={strip} aria-label={t("Hạt giống và phân bón")}>
       {supplies.map(id => {
         const select = () => input.send({ supply: id })
         return <button key={id} data-empty={!count(id)} aria-pressed={supply === id}
-          title={id === 'fertilizer' ? 'Phân bón' : crops[id].name + ' · ' + crops[id].minutes + ' phút'}
+          title={display(id === 'fertilizer' ? 'Phân bón' : display(crops[id].name) + ' · ' + duration(crops[id].minutes,'minute'))}
           onPointerDown={e => {
             if (e.button !== 0) return
             if (e.pointerType === 'mouse') select()
@@ -222,12 +223,12 @@ export function Supplies({ input, supply, farm, touch }: { touch: boolean; input
           }}
           onClick={e => { if (!e.detail) select() }}>
           <Picture name={id}/>
-          <span className="supply-name">{label(id)}</span>
+          <span className="supply-name">{display(label(id))}</span>
           <b aria-hidden="true">{count(id)}</b>
         </button>
       })}
     </div>
-    <output className="supply-label">{label(supply)}</output>
+    <output className="supply-label">{display(label(supply))}</output>
   </>
 }
 
@@ -235,30 +236,30 @@ export function Bag({ farm }: { farm: Farm }) {
   return (
     <section className="bag">
       <strong>
-        Túi · {slots(farm.inventory)}/{balance.slots} ô · {farm.money} xu
+        {t("Túi ·")} {number(slots(farm.inventory))}/{number(balance.slots)} {t("ô ·")} {number(farm.money)} {coinUnit(farm.money)}
       </strong>
-      <div>Phân bón · {farm.inventory.fertilizer}</div>
+      <div>{t("Phân bón ·")} {farm.inventory.fertilizer}</div>
       {ids
         .filter((id) => farm.inventory[id])
         .map((id) => (
           <div key={id}>
             <FishArt id={id} />
-            {fish[id].name}
-            <span>{farm.inventory[id]} con</span>
+            {display(fish[id].name)}
+            <span>{farm.inventory[id]} {t("con")}</span>
           </div>
         ))}
       <div>
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path d="M16 2C7 2 0 29 16 29S25 2 16 2Z" stroke="#865126" fill="#eab37b" />
         </svg>
-        Trứng gà <span>{farm.inventory.egg} quả</span>
+        {t("Trứng gà")} <span>{bagEggCount(farm.inventory.egg)}</span>
       </div>
       {varieties.map((id) => (
         <div key={id}>
           <Produce id={id} />
-          {crops[id].name}
+          {display(crops[id].name)}
           <span>
-            {farm.inventory[seed(id)]} hạt · {farm.inventory[id]} rau
+            {farm.inventory[seed(id)]} {t("hạt ·")} {farm.inventory[id]} {t("rau")}
           </span>
         </div>
       ))}
@@ -276,11 +277,11 @@ export function PlotActions({plot, farm, input, time, remove}: {remove: (() => v
     if (input.aimId !== plot.id || !options[action]) return
     input.send(action)
   }
-  if (view === 'closed') return <button className="show-actions" onClick={() => setView('actions')}>Thao tác</button>
-  return <aside data-wide={crop && crop.name.length > 9} data-view={view} className="plot-actions card" aria-label="Thao tác trên luống">
-    <div><Picture name={plot.cropId || 'sprout'}/><b>{crop ? crop.name : names[stage(plot)]}</b>
-      {moistureInHeader && <span>{crop && names[stage(plot)] + ' · '}Ẩm {Math.round(plot.moisture)}%</span>}
-      <button aria-label="Đóng thao tác" onClick={() => setView('closed')}>
+  if (view === 'closed') return <button className="show-actions" onClick={() => setView('actions')}>{t("Thao tác")}</button>
+  return <aside data-wide={crop && display(crop.name).length > 9} data-view={view} className="plot-actions card" aria-label={t("Thao tác trên luống")}>
+    <div><Picture name={plot.cropId || 'sprout'}/><b>{display(crop ? crop.name : names[stage(plot)])}</b>
+      {moistureInHeader && <span>{display(crop && display(names[stage(plot)]) + ' · ')}{t("Ẩm")} {number(Math.round(plot.moisture))}%</span>}
+      <button aria-label={t("Đóng thao tác")} onClick={() => setView('closed')}>
         {remove ? <Picture name="cancelGold"/> : '×'}
       </button>
     </div>
@@ -291,13 +292,13 @@ export function PlotActions({plot, farm, input, time, remove}: {remove: (() => v
       {remove && crop && <ActionButton label="Nhổ cây" icon="sprout" badge="cancelGold" onClick={remove}/>}
       <ActionButton label="Quay lại thao tác" icon="backGold" onClick={() => setView('actions')}/>
     </> : <>
-      {options['plot:till'] && <button onClick={() => run('plot:till')}><Picture name="hoe"/>Xới đất</button>}
-      {options['plot:seeds'] && <button onClick={() => run('plot:seeds')}><Picture name="seed"/>Chọn hạt</button>}
-      {options['plot:pick'] && <button onClick={() => run('plot:pick')}><Picture name="basket"/>Thu hoạch</button>}
-      {options['plot:water'] && <button onClick={() => run('plot:water')}><Picture name="water"/>Tưới nước</button>}
-      {options['plot:feed'] && <button onClick={() => run('plot:feed')}><Picture name="fertilizer"/>Bón phân</button>}
+      {options['plot:till'] && <button onClick={() => run('plot:till')}><Picture name="hoe"/>{t("Xới đất")}</button>}
+      {options['plot:seeds'] && <button onClick={() => run('plot:seeds')}><Picture name="seed"/>{t("Chọn hạt")}</button>}
+      {options['plot:pick'] && <button onClick={() => run('plot:pick')}><Picture name="basket"/>{t("Thu hoạch")}</button>}
+      {options['plot:water'] && <button onClick={() => run('plot:water')}><Picture name="water"/>{t("Tưới nước")}</button>}
+      {options['plot:feed'] && <button onClick={() => run('plot:feed')}><Picture name="fertilizer"/>{t("Bón phân")}</button>}
       <button onClick={() => { if (input.aimId === plot.id) setView('inspect') }}>
-        <Picture name="inspect"/>{crop ? 'Xem cây' : 'Xem đất'}
+        <Picture name="inspect"/>{display(crop ? 'Xem cây' : 'Xem đất')}
       </button>
     </>}
   </aside>

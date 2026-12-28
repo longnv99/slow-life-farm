@@ -1,0 +1,344 @@
+{
+  "before": [
+    {
+      "mode": "responsive",
+      "group": "desktop",
+      "openMs": 15582,
+      "samples": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 8467
+        },
+        {
+          "viewport": [
+            1366,
+            768
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 7846
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 5391
+        }
+      ]
+    },
+    {
+      "mode": "zoom 200%",
+      "group": "desktop",
+      "openMs": 20415,
+      "samples": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 12172
+        },
+        {
+          "viewport": [
+            1366,
+            768
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 7729
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 6150
+        }
+      ]
+    },
+    {
+      "mode": "responsive",
+      "group": "compact",
+      "openMs": 18438,
+      "samples": [
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 3443
+        },
+        {
+          "viewport": [
+            667,
+            375
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 2769
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 2052
+        }
+      ]
+    },
+    {
+      "mode": "zoom 200%",
+      "group": "compact",
+      "openMs": 14338,
+      "samples": [
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 3319
+        },
+        {
+          "viewport": [
+            667,
+            375
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 2734
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "issues": [
+            "Tạm dừng"
+          ],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 2186
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "mode": "responsive",
+      "group": "compact",
+      "openMs": 14388,
+      "samples": [
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 3159
+        },
+        {
+          "viewport": [
+            667,
+            375
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 2674
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 2092
+        }
+      ]
+    },
+    {
+      "mode": "responsive",
+      "group": "desktop",
+      "openMs": 14712,
+      "samples": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 8303
+        },
+        {
+          "viewport": [
+            1366,
+            768
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 25
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 9014
+        }
+      ]
+    },
+    {
+      "mode": "zoom 200%",
+      "group": "compact",
+      "openMs": 14576,
+      "samples": [
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 3839
+        },
+        {
+          "viewport": [
+            667,
+            375
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 3205
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 2316
+        }
+      ]
+    },
+    {
+      "mode": "zoom 200%",
+      "group": "desktop",
+      "openMs": 14950,
+      "samples": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 8319
+        },
+        {
+          "viewport": [
+            1366,
+            768
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 5005
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "issues": [],
+          "buttons": 8,
+          "heading": "Tạm dừng",
+          "fits": true,
+          "elapsedMs": 51
+        }
+      ]
+    }
+  ]
+}

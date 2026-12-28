@@ -1,3 +1,4 @@
+import { coinUnit, t, display, number } from './i18n/messages'
 import { Inventory } from './Inventory'
 import type { Input } from '../input/input'
 import type { ProgressValue } from './Progress'
@@ -78,33 +79,33 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
   if (ingredient) return <Inventory session={session} mode="storage" ingredient={ingredient} close={()=>inspect('')}/>
   return <>
     <div className="stock-title">
-      <h2 id="pause-heading"><Picture name="basket"/>Bếp nhà</h2>
-      <button className="close" aria-label="Đóng" onClick={close}>×</button>
+      <h2 id="pause-heading"><Picture name="basket"/>{t("Bếp nhà")}</h2>
+      <button className="close" aria-label={t("Đóng")} onClick={close}>{t("×")}</button>
     </div>
     <div className="menu pages">
       <div className="dishes">
-        {recipes.map(key => <button key={key} ref={id === key ? selectedRecipe : null} aria-pressed={id === key} aria-label={meals[key].name}
+        {recipes.map(key => <button key={key} ref={id === key ? selectedRecipe : null} aria-pressed={id === key} aria-label={display(meals[key].name)}
           onClick={() => select(key)}>
-          <Dish id={key}/><strong>{meals[key].name}</strong>
-          <span>{ingredients(key,species).every(k => bag[k]) ? 'Đủ nguyên liệu' : 'Thiếu nguyên liệu'}</span>
+          <Dish id={key}/><strong>{display(meals[key].name)}</strong>
+          <span>{display(ingredients(key,species).every(k => bag[k]) ? 'Đủ nguyên liệu' : 'Thiếu nguyên liệu')}</span>
         </button>)}
       </div>
       <section aria-live="polite">
-        <strong>{dish.name} ×1</strong>
-        <small>{dish.seconds} giây · Bán tại quầy {dish.sell} xu</small>
-        {id === 'grilledFish' && <select aria-label="Loài cá" value={species}
+        <strong>{display(dish.name)} {t("×1")}</strong>
+        <small>{dish.seconds} {t("giây · Bán tại quầy")} {number(dish.sell)} {coinUnit(dish.sell)}</small>
+        {id === 'grilledFish' && <select aria-label={t("Loài cá")} value={species}
           onChange={e => choose(ids[e.target.selectedIndex]!)}>
-          {ids.map(k => <option key={k} value={k}>{fish[k].name} · {bag[k]} trong túi</option>)}
+          {ids.map(k => <option key={k} value={k}>{display(fish[k].name)} · {bag[k]} {t("trong túi")}</option>)}
         </select>}
         {ingredients(id, species).map(k => <div key={k} className="ingredient">
-          {items.get(k)!.name}<b>Kho {farm.storage[k]} · Túi {bag[k] ? bag[k] + ' / 1' : 'Thiếu 1'}</b>
+          {display(items.get(k)!.name)}<b>{t("Kho")} {farm.storage[k]} {t("· Túi")} {display(bag[k] ? bag[k] + ' / 1' : 'Thiếu 1')}</b>
         </div>)}
-        <small>{!ready ? 'Chờ lưu túi đồ…' : result.ok ? 'Dùng nguyên liệu trong túi' :
-          result.message}</small>
-        {stored && <button ref={recipeAction} disabled={!ready} onClick={()=>inspect(stored)}>Xem {items.get(stored)!.name.toLowerCase()} trong kho</button>}
-        <button ref={stored ? null : recipeAction} className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>Nấu món này</button>
+        <small>{display(!ready ? 'Chờ lưu túi đồ…' : result.ok ? 'Dùng nguyên liệu trong túi' :
+          result.message)}</small>
+        {stored && <button ref={recipeAction} disabled={!ready} onClick={()=>inspect(stored)}>{t("Xem")} {display(items.get(stored)!.name.toLowerCase())} {t("trong kho")}</button>}
+        <button ref={stored ? null : recipeAction} className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>{t("Nấu món này")}</button>
         {!!bag[id] && <button className="quiet" disabled={!ready} onClick={() => start({ kind:'enjoy', id })}>
-          Thưởng thức · Còn {bag[id]}</button>}
+          {t("Thưởng thức · Còn")} {number(bag[id])}</button>}
       </section>
     </div>
   </>
@@ -126,14 +127,14 @@ export function MealHud({ serving, source, cancel, enjoy, locked, input }: {
   return <div className="meal-hud card">
     <Picture name="basket"/>
     <div>
-      <strong role="status">{phase === 'saving' ? 'Đang lưu…' : phase === 'served'
-        ? cooking ? dish.name + ' · +1 vào túi' : 'Đã thưởng thức · ' + dish.name
-        : cooking ? dish.verb : 'Thưởng thức · ' + dish.name}</strong>
-      {phase === 'active' && <>{cooking && <>Đang chế biến · {Math.min(dish.seconds,Math.floor(progress*dish.seconds))} / {dish.seconds} giây</>}<progress aria-label="Tiến độ" value={progress} max="1"/></>}
+      <strong role="status">{display(phase === 'saving' ? 'Đang lưu…' : phase === 'served'
+        ? cooking ? dish.name + ' · +1 vào túi' : t('Đã thưởng thức ·')+' '+display(dish.name)
+        : cooking ? dish.verb : t('Thưởng thức ·')+' '+display(dish.name))}</strong>
+      {phase === 'active' && <>{cooking && <>{t("Đang chế biến ·")} {number(Math.min(dish.seconds,Math.floor(progress*dish.seconds)))} / {dish.seconds} {t("giây")}</>}<progress aria-label={t("Tiến độ")} value={progress} max="1"/></>}
     </div>
-    {phase === 'active' && (locked ? <span>{keyName(input.controls.bindings.cancel)} · Hủy</span> :
-      <button {...activate(cancel)}>Hủy</button>)}
-    {phase === 'served' && cooking && (locked ? <span>{keyName(input.controls.bindings.act)} · Thưởng thức</span> :
-      <button onClick={enjoy}>Thưởng thức</button>)}
+    {phase === 'active' && (locked ? <span>{keyName(input.controls.bindings.cancel)} {t("· Hủy")}</span> :
+      <button {...activate(cancel)}>{t("Hủy")}</button>)}
+    {phase === 'served' && cooking && (locked ? <span>{keyName(input.controls.bindings.act)} {t("· Thưởng thức")}</span> :
+      <button onClick={enjoy}>{t("Thưởng thức")}</button>)}
   </div>
 }

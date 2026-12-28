@@ -1,0 +1,2738 @@
+[
+  {
+    "run": "0vgY8Y",
+    "head": "3236004",
+    "checks": {
+      "static": "PASS",
+      "test:strategy": "PASS",
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "vitest": "PASS",
+      "build": "PASS",
+      "measurement": "DEFERRED_HARDWARE"
+    },
+    "counts": {
+      "PASS": 57,
+      "FAIL": 7,
+      "BLOCKED_ENVIRONMENT": 0,
+      "DEFERRED_HARDWARE": 93,
+      "UNVERIFIED": 0,
+      "CACHED_PASS": 0
+    },
+    "cases": [
+      {
+        "id": "6ead1a02399a42553f57-38c167ec7c17b31ea163",
+        "file": "animals.spec.ts",
+        "titles": [
+          "coop",
+          "garden migration, joystick, gate, nap and waking up"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "6ead1a02399a42553f57-0779de82d4ec50f36867",
+        "file": "animals.spec.ts",
+        "titles": [
+          "desktop",
+          "chicken care, feed, water, pet and collect across reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "6ead1a02399a42553f57-e4f1dc339392aeb016ca",
+        "file": "animals.spec.ts",
+        "titles": [
+          "mobile",
+          "chicken care, feed, water, pet and collect across reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "87be2dcdb54c25970a35-ff60550ef951cb7db5a9",
+        "file": "audio.spec.ts",
+        "titles": [
+          "08D UX-05 W13 unlock, mute, isolate ambience and footsteps, repeat and background"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "87be2dcdb54c25970a35-f36ab0a1e4ed26daa31f",
+        "file": "audio.spec.ts",
+        "titles": [
+          "touch",
+          "08D W13 mute survives reload, touch resumes and zero master silences rain"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "46b3768d175a3aa7b8eb-8da21a622e9421d84644",
+        "file": "camera.spec.ts",
+        "titles": [
+          "desktop",
+          "PA-02 camera rest, projection, motion controls and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "46b3768d175a3aa7b8eb-fa11ff04fcde5ce95549",
+        "file": "camera.spec.ts",
+        "titles": [
+          "touch",
+          "PA-02 camera rest, projection, motion controls and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+        "file": "contact.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-02 harvest without audio or vibration, transaction outcome and reload"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "c37ec27874a4649dbe8b-c1842624d145e210a330",
+        "file": "contact.spec.ts",
+        "titles": [
+          "touch",
+          "PB-02 harvest without audio or vibration, transaction outcome and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-317b4dbdc32c3aeeaa5c",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PA-03 desktop movement tap and sprint during captured mouse look"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-0302f8d6121ecb678ad7",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-dfd40b4017e0fe125196",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PA-03 hybrid",
+          "toggle watering starts once and stops without another use"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-d217e3ee742072f4f118",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PA-03 hybrid",
+          "run, stick, swipe, independent capture loss, swap, jump and rotate"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-ededa0967764a60ef8ce",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement P13 native lock, P03 and Escape"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-158c6126729906402459",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement fullscreen, P13 re-entry, inventory and Drag"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-9ee54d1d54f039eb5ad6",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement P13 denial, retry, late permission, focus and touch"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-fb02495921a891836ae0",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement input to view and inventory"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-94e723e7645a4344b813",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement P13 fishing activation, interrupted charge and deliberate cast"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-6e5e0f87bfc406d4fd48",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-02 desktop movement P13 compact mouse tutorial and idle strip"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-ea98e62c6084e84bc69d",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-02 desktop movement P13 plot wheel and seed strip under native lock"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-1c60dd4dc3b44c2399be",
+        "file": "controls.spec.ts",
+        "titles": [
+          "desktop",
+          "UI-02 U01 U04 U08 H17 and H08 with system reduction overridden"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-e6172f044a8aab1e522d",
+        "file": "controls.spec.ts",
+        "titles": [
+          "touch",
+          "UI-02 U01 U04 U08 H17 and H08 with system reduction overridden"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-fe22fc8e74581083c3d8",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 mobile",
+          "P03 three finger event to camera and next paint opportunity"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-4258943b14835687d943",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 mobile",
+          "U06 portrait layout, hand, size, reach, reload and local reset"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-4adc438ad3a891f53738",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 mobile",
+          "P01 P03 P08 three contacts, capture loss, rotation and mouse handoff"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 mobile",
+          "U03 U04 stable thumb lanes, safe areas, scroll and numeric keyboard"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-58cb3510bf1ebef04c7a",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 desktop settings keep Mouse Look and keyboard focus across sizes"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-34fb459624cd41e96215",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 landscape cards",
+          "animal care stays clear of the raised run button"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-134213c539e8690ef380",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 landscape cards",
+          "field checks plot actions and details leave the thumb controls free"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-4c790e25adc1db258bc2",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 landscape cards",
+          "field checks rod and cancel stay reachable with raised actions"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-dd4d47aa3d37249967c4",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U06 U07 keyboard layers, remap, silent preferences and rollback"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-dd6c95fc531acba4c6c2",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 wide HUD and portrait handoff"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-2ed9e68f49ddeadb551a",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 responsive desktop"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-848af813c111ebc6f227",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% desktop"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-f25bd4fb9533b005fad9",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 responsive compact"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-9331aabe6814a440b863",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% compact"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-c901aaf795550d3dacf8",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 I01 S03 remapped Tab, inner back and repeated keys"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-e4bf0a47a72ca638440e",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 touch zoom",
+          "U06 U07 switch motion, zoom, rotate and cancel"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-815e1a64f2cfbb01c01a",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PF-04 desktop movement quality survives reload and live change without resetting the canvas"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "66862dbb792a0ea49e37-ed894f16bb7e58239122",
+        "file": "cooking.spec.ts",
+        "titles": [
+          "desktop",
+          "07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "66862dbb792a0ea49e37-4d605f30a34a8b59b728",
+        "file": "cooking.spec.ts",
+        "titles": [
+          "touch",
+          "07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "66862dbb792a0ea49e37-bff4adcfcd032c3a9db2",
+        "file": "cooking.spec.ts",
+        "titles": [
+          "07C H09 H10 missing ingredients, pause, reload mid-action and aborted save"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "66862dbb792a0ea49e37-ebeaa49441ad1e3bd30f",
+        "file": "cooking.spec.ts",
+        "titles": [
+          "07C H10 first and repeated cooking @performance"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "cddab33864c56a94b9c3-e6c3b075464efa0638b5",
+        "file": "decor.spec.ts",
+        "titles": [
+          "desktop",
+          "07D H12–16 shelf, journal, cancel, move, Creative and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "cddab33864c56a94b9c3-9c8a658c976d96ad2eed",
+        "file": "decor.spec.ts",
+        "titles": [
+          "touch",
+          "07D H12–16 shelf, journal, cancel, move, Creative and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "cddab33864c56a94b9c3-53fcdf2ff361bc5af21e",
+        "file": "decor.spec.ts",
+        "titles": [
+          "07D first and repeated preview @performance"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-2f0520be984fe501a0aa",
+        "file": "depth.spec.ts",
+        "titles": [
+          "full garden and greenhouse valve"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-0230b17a09bf9f361c39",
+        "file": "depth.spec.ts",
+        "titles": [
+          "full meadow with three herds"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-b382ca7be3272b42cec6",
+        "file": "depth.spec.ts",
+        "titles": [
+          "duck eggs and yard at capacity"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-381efd66b2f6a166ffc2",
+        "file": "depth.spec.ts",
+        "titles": [
+          "buy land, greenhouse, barn, livestock and a new seed, reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-4b04b8fcac3047eaa695",
+        "file": "depth.spec.ts",
+        "titles": [
+          "mouse",
+          "care, interrupt and hold a basket, reload the product"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-109f95b5bab5172660a4",
+        "file": "depth.spec.ts",
+        "titles": [
+          "touch",
+          "care, interrupt and hold a basket, reload the product"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-ab3e89b70b03c9d6b20f",
+        "file": "depth.spec.ts",
+        "titles": [
+          "cow mouse",
+          "PB-05A feed, interrupt eating, pet once and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-47a0421ac7f8acb93bcd",
+        "file": "depth.spec.ts",
+        "titles": [
+          "duck touch",
+          "PB-05A feed, interrupt eating, pet once and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-f65c2683100806bdd857",
+        "file": "depth.spec.ts",
+        "titles": [
+          "walk the four stages in a mixed field, select every seed on touch"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a84b67ca6571daf27b7-4812566e4e529d91d013",
+        "file": "environment.spec.ts",
+        "titles": [
+          "08A ENV-01–03 mock rain, pause, hidden tab and an old save at a different hour"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-87c29826313dca9eef79",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "garden overview with all twelve beds at maturity"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-82b231e5521aab1fd379",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "rejects corrupt farm data without overwriting the old snapshot"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "18395cc24aced0df51e8-d8cc23af1365f10d0c4c",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "1366x768 ripe crops, double pick and reload keep a single reward"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-8357f11baed23525e508",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "full inventory preserves the plant, then explicit removal clears it"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-d96f3a1387ff5c78fb1e",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "stage seeded"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-45b4dc97873ce85532ea",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "stage sprout"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-75a44c46f91c2f4a4c9b",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "stage growing"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-9343c45c64b53d6f5c1f",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm touch",
+          "touch tools and continuous watering over adjacent plots"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-9d029e093abff426510c",
+        "file": "farm.spec.ts",
+        "titles": [
+          "live farm",
+          "touch lettuce from bare ground through all stages with the active 4x clock"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-ced3fdd1adac654347de",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "mouse",
+          "G05 complete fishing cycle, reload, journal and decision"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-a83bcaa8220af3009702",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "touch",
+          "G05 complete fishing cycle, reload, journal and decision"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "FISH-05 full bag retains the pending reward until explicit release"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-a130d8622bf39c57ad77",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "G02 locked movement, line break and slack escape at the dock"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "P08 C01–03 mouse hold immediately after choosing the rod between frames"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-15d4926efeb2f640d49e",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "G06 switch, cancel, pause via journal, timeout and reload while casting"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-f738194968929d179a98",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-03 F11 locked greenhouse explains the shop and blocks passage"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-8a086c2e459b8b2bd3eb",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-03 H01–06 H12–14 cabin, rest, rotate and place"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-548132da1dbea8615ee1",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "touch",
+          "PB-03 F11 locked greenhouse explains the shop and blocks passage"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-183d7c2b383e2e191da1",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "touch",
+          "PB-03 H01–06 H12–14 cabin, rest, rotate and place"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-6b9969cfc66c7a632119",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "desktop",
+          "07A H01 H04 switch back to auto and walk through the open store leaf"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-7490df563616a442937b",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "desktop",
+          "07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-15c28c7d1696ecd8982c",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "touch",
+          "07A H01 H04 switch back to auto and walk through the open store leaf"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-9f00d48144569bb667c8",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "touch",
+          "07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-c13899a42870a0f92e93",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-04 F05 last seeds drag, revisit, release and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-2ee208b674686b200b4e",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-04 F09 full mid-row drag, revisit, release and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-1a0df71a176af5fb9b4e",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-04 F01 F09 locked extension to ripe bed and back without a second reward"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-435a541b9bec3bcf6218",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-04 F12 only sprays eligible greenhouse beds"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-655bba39ab685a30a901",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "touch",
+          "PB-04 F05 last seeds drag, revisit, release and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-515ca98880cb045faf48",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "touch",
+          "PB-04 F09 full mid-row drag, revisit, release and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-9e21a141849a35e8ad35",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "touch",
+          "PB-04 F01 F09 locked extension to ripe bed and back without a second reward"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-f5c6c0de3460711ffc63",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "touch",
+          "PB-04 F12 only sprays eligible greenhouse beds"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-b8de48a3f545eb6803a3",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "P10 inspecting soil and crops is read-only with toolHelp=false"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-5224b0366e5a4ff7536a",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "P10 inspecting soil and crops is read-only with toolHelp=true"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "20adaccf75ca89e9194d-0b925453d831a1957661",
+        "file": "hands.spec.ts",
+        "titles": [
+          "keyboard",
+          "PA-04 two arms, six slots, FOV, look, jump and reset"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "20adaccf75ca89e9194d-7451ef0c1009f09bd021",
+        "file": "hands.spec.ts",
+        "titles": [
+          "touch",
+          "PA-04 two arms, six slots, FOV, look, jump and reset"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "20adaccf75ca89e9194d-730ed7eee30423cb6fc0",
+        "file": "hands.spec.ts",
+        "titles": [
+          "harvest basket",
+          "PA-04 a harvest survives a tool swap and leaves only inventory in the save"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "1c708d8d2348e8ed7c9f-f1e35e8f5e0468de17c5",
+        "file": "i18n.spec.ts",
+        "titles": [
+          "LANG-03 1280",
+          "switch all languages without navigation and persist in General"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "1c708d8d2348e8ed7c9f-a0a25a1e1b2fd672c270",
+        "file": "i18n.spec.ts",
+        "titles": [
+          "LANG-03 390",
+          "switch all languages without navigation and persist in General"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-02 recover missing current from v5 previous"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-02 recover missing current from v5 beforeReplace"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-2290dccb28236cad1762",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-02 denied IndexedDB never starts a writable replacement"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-b43052a4b36cb2422930",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "1366x768",
+          "LIFE-01 sell each product, buy once, transfer, equip and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "491382254a121adeeb47-c059cb9cb1371a59a07a",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "667x375",
+          "LIFE-01 sell each product, buy once, transfer, equip and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "LIFE-02 zero coins, claim once and reject full storage"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-01 deposit while pending, reload and keep one fish"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-5898d583b43b028f8270",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-9ab7b1381bbfa143903b",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "REL-01 SAVE-04 export and restore in an isolated profile"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-05 Web Locks blocks a second writer until the first closes"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-560557697609547f97dd",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-05 no Web Locks, stale revision cannot overwrite another client"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-a5ccc40cad693880e226",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-01 Pause focus, quantity and committed round trip"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-590579b196323d6e1bb8",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-01 desktop 1366 × 768 Pause focus, quantity and committed round trip"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-caca5919cccc211f2a8d",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-02 menu reads without play and remembers independent motion choices"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-39ee024646ec67858ea3",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mobile V3.3",
+          "UI-01 compact home, settings and toolbar resize before entry"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-1d29abe0646674317c93",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mobile V3.3",
+          "UI-04 small landscape keeps plot details, actions and seed strip reachable"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-1149015562d22649dba4",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mobile V3.3",
+          "UI-04 fixed HUD, nine stable supply targets, pause, bag and journal"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-502a850aa7cd2b773cdb",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-02 S06 cancel, duplicate replacement and recovery from an unavailable scene"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-9efb598bd86aad7ddb24",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mouse",
+          "UI-03 C12 I05 full bag, return and commit once"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-6febeb27e68670e44428",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Touch",
+          "UI-03 C12 I05 full bag, return and commit once"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-eb8ce77fdedef22fbf7c",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-03 I01 I04 A14 full catalogue and summary keep focus and preview"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-a2a727e4881d455c5aca",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-03 C12 I05 one matching fish fits at 24/24 and remains pending until Keep"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-bc87e6f58da6ba548052",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mouse",
+          "UI-03 panels I08 I11 H09 H12 next order, focus and draft"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-7d8f08ed033e1dae8de3",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Touch",
+          "UI-03 panels I08 I11 H09 H12 next order, focus and draft"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-6402e114dc1f8a8bb2d6",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-03 H09 complete ingredients return focus to cooking without spending stock"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-707647b778eb882112d1",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-05 SaveAlert remapped Tab on corrupt boot, recovery and native Back"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-481661ab6252549d423c",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-05 SaveAlert after aborted deposit, default journal and read-only bag"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-28821896d224e41aa09a",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-05 locked tab keeps Shift, arrows and Space local after remapping"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+        "file": "loading.spec.ts",
+        "titles": [
+          "spawn waits for Lake, restoration and the main frame before enabling the HUD"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+        "file": "loading.spec.ts",
+        "titles": [
+          "VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+        "file": "loading.spec.ts",
+        "titles": [
+          "touch H17",
+          "VA-08C repeated taps, disabled audio and animation off"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+        "file": "movement.spec.ts",
+        "titles": [
+          "keyboard",
+          "PA-01 stop, jump at dock, reset and interrupt movement"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "4f4644ce1bc9a9704a33-fd92480cd23a0a4d3b70",
+        "file": "movement.spec.ts",
+        "titles": [
+          "stick",
+          "PA-01 stop, jump at dock, reset and interrupt movement"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+        "file": "scene.spec.ts",
+        "titles": [
+          "1366x768",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-91a6bef71608650701dd",
+        "file": "scene.spec.ts",
+        "titles": [
+          "390x844",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-c42edd3a985de2eea052",
+        "file": "scene.spec.ts",
+        "titles": [
+          "844x390",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+        "file": "scene.spec.ts",
+        "titles": [
+          "667x375",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-e051613c8413dbeeb1bf",
+        "file": "scene.spec.ts",
+        "titles": [
+          "1024x768",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-0397d4d31ba1d0762a48",
+        "file": "scene.spec.ts",
+        "titles": [
+          "1920x1080",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-cf399c815d8723b165ed",
+        "file": "scene.spec.ts",
+        "titles": [
+          "desktop movement, drag, reset, blur and settings survive reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-78af37d8de8a98fb22cb",
+        "file": "scene.spec.ts",
+        "titles": [
+          "touch controls",
+          "simultaneous stick and swipe, cancel releases both"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-7c10e75b52cd1d2b8ab0",
+        "file": "scene.spec.ts",
+        "titles": [
+          "desktop movement with hotbar, targeted light, mouse click and cancel"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-ff9adbbb00d0e5555438",
+        "file": "scene.spec.ts",
+        "titles": [
+          "touch action",
+          "select tool, aim, move and act with three pointers"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-44377fed90bdeb299a76",
+        "file": "scene.spec.ts",
+        "titles": [
+          "missing WebGL2 gives an actionable fallback"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-2ef714ea74f69c682096",
+        "file": "scene.spec.ts",
+        "titles": [
+          "context loss stops the scene and allows a clean reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-390059565067d97c543a",
+        "file": "scene.spec.ts",
+        "titles": [
+          "invalid local settings are preserved with session-only fallback"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-5c6fed41c8434612e942",
+        "file": "scene.spec.ts",
+        "titles": [
+          "fullscreen toggles and visibility loss pauses the scene"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "c929bad72bb94527dbef-ec73a763d345ca3d4b08",
+        "file": "surroundings.spec.ts",
+        "titles": [
+          "VA-02 W01 vertical clearance under hanging flowers and over grass"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "c929bad72bb94527dbef-be24ceeeb5b6b34b75f0",
+        "file": "surroundings.spec.ts",
+        "titles": [
+          "keyboard",
+          "PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "c929bad72bb94527dbef-3883481953142f9fca45",
+        "file": "surroundings.spec.ts",
+        "titles": [
+          "stick",
+          "PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "c929bad72bb94527dbef-d492425e7c0e9701932f",
+        "file": "surroundings.spec.ts",
+        "titles": [
+          "08C ENV-06 W08 W11 H04 daylight, manual lamp through rain and Auto at night"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "0ff1946d855ac8cd33e1-2c10a2fc33b8ed45268c",
+        "file": "target.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "0ff1946d855ac8cd33e1-5004d46eeaccdd9e7394",
+        "file": "target.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-01 P09 P11 near miss at the porch, read the lake sign and turn away"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "0ff1946d855ac8cd33e1-707f92313f8737188cf4",
+        "file": "target.spec.ts",
+        "titles": [
+          "touch",
+          "PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "0ff1946d855ac8cd33e1-5761e014f37ed58621b4",
+        "file": "target.spec.ts",
+        "titles": [
+          "touch",
+          "PB-01 P09 P11 near miss at the porch, read the lake sign and turn away"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "d5f1906f292cab0ebdcd-4c375fcb3fd392f1ecc2",
+        "file": "weather.spec.ts",
+        "titles": [
+          "desktop",
+          "08B ENV-02–05 W09–12 consent, rain, creative, offline and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "d5f1906f292cab0ebdcd-ab7d158797b0223f6bed",
+        "file": "weather.spec.ts",
+        "titles": [
+          "touch",
+          "08B ENV-02–05 W09–12 consent, rain, creative, offline and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "d5f1906f292cab0ebdcd-b5ea1aeb297daa2a86e6",
+        "file": "weather.spec.ts",
+        "titles": [
+          "08B W10 denied falls back without transmitting a local position"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "d5f1906f292cab0ebdcd-ad85c8f4dd368e52ee7e",
+        "file": "weather.spec.ts",
+        "titles": [
+          "REL-01 cold forecast outage and disconnect keep local play available"
+        ],
+        "result": "FAIL"
+      }
+    ]
+  },
+  {
+    "run": "P4MQdn",
+    "head": "e1799e2",
+    "checks": {
+      "static": "PASS",
+      "test:strategy": "PASS",
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "vitest": "PASS",
+      "build": "PASS",
+      "measurement": "DEFERRED_HARDWARE"
+    },
+    "counts": {
+      "PASS": 60,
+      "FAIL": 4,
+      "BLOCKED_ENVIRONMENT": 0,
+      "DEFERRED_HARDWARE": 93,
+      "UNVERIFIED": 0,
+      "CACHED_PASS": 0
+    },
+    "cases": [
+      {
+        "id": "6ead1a02399a42553f57-38c167ec7c17b31ea163",
+        "file": "animals.spec.ts",
+        "titles": [
+          "coop",
+          "garden migration, joystick, gate, nap and waking up"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "6ead1a02399a42553f57-0779de82d4ec50f36867",
+        "file": "animals.spec.ts",
+        "titles": [
+          "desktop",
+          "chicken care, feed, water, pet and collect across reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "6ead1a02399a42553f57-e4f1dc339392aeb016ca",
+        "file": "animals.spec.ts",
+        "titles": [
+          "mobile",
+          "chicken care, feed, water, pet and collect across reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "87be2dcdb54c25970a35-ff60550ef951cb7db5a9",
+        "file": "audio.spec.ts",
+        "titles": [
+          "08D UX-05 W13 unlock, mute, isolate ambience and footsteps, repeat and background"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "87be2dcdb54c25970a35-f36ab0a1e4ed26daa31f",
+        "file": "audio.spec.ts",
+        "titles": [
+          "touch",
+          "08D W13 mute survives reload, touch resumes and zero master silences rain"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "46b3768d175a3aa7b8eb-8da21a622e9421d84644",
+        "file": "camera.spec.ts",
+        "titles": [
+          "desktop",
+          "PA-02 camera rest, projection, motion controls and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "46b3768d175a3aa7b8eb-fa11ff04fcde5ce95549",
+        "file": "camera.spec.ts",
+        "titles": [
+          "touch",
+          "PA-02 camera rest, projection, motion controls and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "c37ec27874a4649dbe8b-d16004c80de74a24b4a2",
+        "file": "contact.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-02 harvest without audio or vibration, transaction outcome and reload"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "c37ec27874a4649dbe8b-c1842624d145e210a330",
+        "file": "contact.spec.ts",
+        "titles": [
+          "touch",
+          "PB-02 harvest without audio or vibration, transaction outcome and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-317b4dbdc32c3aeeaa5c",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PA-03 desktop movement tap and sprint during captured mouse look"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-0302f8d6121ecb678ad7",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PA-03 desktop movement remap conflicts, rollback, toggle, blur and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-dfd40b4017e0fe125196",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PA-03 hybrid",
+          "toggle watering starts once and stops without another use"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-d217e3ee742072f4f118",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PA-03 hybrid",
+          "run, stick, swipe, independent capture loss, swap, jump and rotate"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-ededa0967764a60ef8ce",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement P13 native lock, P03 and Escape"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-158c6126729906402459",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement fullscreen, P13 re-entry, inventory and Drag"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-9ee54d1d54f039eb5ad6",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement P13 denial, retry, late permission, focus and touch"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-fb02495921a891836ae0",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement input to view and inventory"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-94e723e7645a4344b813",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-01A desktop movement P13 fishing activation, interrupted charge and deliberate cast"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-6e5e0f87bfc406d4fd48",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-02 desktop movement P13 compact mouse tutorial and idle strip"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-ea98e62c6084e84bc69d",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-02 desktop movement P13 plot wheel and seed strip under native lock"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-1c60dd4dc3b44c2399be",
+        "file": "controls.spec.ts",
+        "titles": [
+          "desktop",
+          "UI-02 U01 U04 U08 H17 and H08 with system reduction overridden"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-e6172f044a8aab1e522d",
+        "file": "controls.spec.ts",
+        "titles": [
+          "touch",
+          "UI-02 U01 U04 U08 H17 and H08 with system reduction overridden"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-fe22fc8e74581083c3d8",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 mobile",
+          "P03 three finger event to camera and next paint opportunity"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-4258943b14835687d943",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 mobile",
+          "U06 portrait layout, hand, size, reach, reload and local reset"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-4adc438ad3a891f53738",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 mobile",
+          "P01 P03 P08 three contacts, capture loss, rotation and mouse handoff"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-29a6468b82f947fda936",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 mobile",
+          "U03 U04 stable thumb lanes, safe areas, scroll and numeric keyboard"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-58cb3510bf1ebef04c7a",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 desktop settings keep Mouse Look and keyboard focus across sizes"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-34fb459624cd41e96215",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 landscape cards",
+          "animal care stays clear of the raised run button"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-134213c539e8690ef380",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 landscape cards",
+          "field checks plot actions and details leave the thumb controls free"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-4c790e25adc1db258bc2",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-04 landscape cards",
+          "field checks rod and cancel stay reachable with raised actions"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-dd4d47aa3d37249967c4",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U06 U07 keyboard layers, remap, silent preferences and rollback"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-dd6c95fc531acba4c6c2",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 wide HUD and portrait handoff"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-2ed9e68f49ddeadb551a",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 responsive desktop"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-848af813c111ebc6f227",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% desktop"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-f25bd4fb9533b005fad9",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 responsive compact"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-9331aabe6814a440b863",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 zoom 200% compact"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-c901aaf795550d3dacf8",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 U03 U04 I01 S03 remapped Tab, inner back and repeated keys"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-e4bf0a47a72ca638440e",
+        "file": "controls.spec.ts",
+        "titles": [
+          "UI-05 touch zoom",
+          "U06 U07 switch motion, zoom, rotate and cancel"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "b018fb422dd9cd1fd1e5-815e1a64f2cfbb01c01a",
+        "file": "controls.spec.ts",
+        "titles": [
+          "PF-04 desktop movement quality survives reload and live change without resetting the canvas"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "66862dbb792a0ea49e37-ed894f16bb7e58239122",
+        "file": "cooking.spec.ts",
+        "titles": [
+          "desktop",
+          "07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "66862dbb792a0ea49e37-4d605f30a34a8b59b728",
+        "file": "cooking.spec.ts",
+        "titles": [
+          "touch",
+          "07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "66862dbb792a0ea49e37-bff4adcfcd032c3a9db2",
+        "file": "cooking.spec.ts",
+        "titles": [
+          "07C H09 H10 missing ingredients, pause, reload mid-action and aborted save"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "66862dbb792a0ea49e37-ebeaa49441ad1e3bd30f",
+        "file": "cooking.spec.ts",
+        "titles": [
+          "07C H10 first and repeated cooking @performance"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "cddab33864c56a94b9c3-e6c3b075464efa0638b5",
+        "file": "decor.spec.ts",
+        "titles": [
+          "desktop",
+          "07D H12–16 shelf, journal, cancel, move, Creative and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "cddab33864c56a94b9c3-9c8a658c976d96ad2eed",
+        "file": "decor.spec.ts",
+        "titles": [
+          "touch",
+          "07D H12–16 shelf, journal, cancel, move, Creative and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "cddab33864c56a94b9c3-53fcdf2ff361bc5af21e",
+        "file": "decor.spec.ts",
+        "titles": [
+          "07D first and repeated preview @performance"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-2f0520be984fe501a0aa",
+        "file": "depth.spec.ts",
+        "titles": [
+          "full garden and greenhouse valve"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-0230b17a09bf9f361c39",
+        "file": "depth.spec.ts",
+        "titles": [
+          "full meadow with three herds"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-b382ca7be3272b42cec6",
+        "file": "depth.spec.ts",
+        "titles": [
+          "duck eggs and yard at capacity"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-381efd66b2f6a166ffc2",
+        "file": "depth.spec.ts",
+        "titles": [
+          "buy land, greenhouse, barn, livestock and a new seed, reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-4b04b8fcac3047eaa695",
+        "file": "depth.spec.ts",
+        "titles": [
+          "mouse",
+          "care, interrupt and hold a basket, reload the product"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-109f95b5bab5172660a4",
+        "file": "depth.spec.ts",
+        "titles": [
+          "touch",
+          "care, interrupt and hold a basket, reload the product"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-ab3e89b70b03c9d6b20f",
+        "file": "depth.spec.ts",
+        "titles": [
+          "cow mouse",
+          "PB-05A feed, interrupt eating, pet once and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-47a0421ac7f8acb93bcd",
+        "file": "depth.spec.ts",
+        "titles": [
+          "duck touch",
+          "PB-05A feed, interrupt eating, pet once and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a73a5b0bd4945be4633-f65c2683100806bdd857",
+        "file": "depth.spec.ts",
+        "titles": [
+          "walk the four stages in a mixed field, select every seed on touch"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "2a84b67ca6571daf27b7-4812566e4e529d91d013",
+        "file": "environment.spec.ts",
+        "titles": [
+          "08A ENV-01–03 mock rain, pause, hidden tab and an old save at a different hour"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-87c29826313dca9eef79",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "garden overview with all twelve beds at maturity"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-82b231e5521aab1fd379",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "1366x768 guards, till, sow, fertilize, water, cancel removal, pause and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-0d7c6f1ccb1f74b25d7e",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "rejects corrupt farm data without overwriting the old snapshot"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "18395cc24aced0df51e8-d8cc23af1365f10d0c4c",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "1366x768 ripe crops, double pick and reload keep a single reward"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-8357f11baed23525e508",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "full inventory preserves the plant, then explicit removal clears it"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-d96f3a1387ff5c78fb1e",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "stage seeded"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-45b4dc97873ce85532ea",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "stage sprout"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-75a44c46f91c2f4a4c9b",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm desktop",
+          "stage growing"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-9343c45c64b53d6f5c1f",
+        "file": "farm.spec.ts",
+        "titles": [
+          "farm touch",
+          "touch tools and continuous watering over adjacent plots"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "18395cc24aced0df51e8-9d029e093abff426510c",
+        "file": "farm.spec.ts",
+        "titles": [
+          "live farm",
+          "touch lettuce from bare ground through all stages with the active 4x clock"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-ced3fdd1adac654347de",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "mouse",
+          "G05 complete fishing cycle, reload, journal and decision"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-a83bcaa8220af3009702",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "touch",
+          "G05 complete fishing cycle, reload, journal and decision"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-94bab275e50ddb5f5ad7",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "FISH-05 full bag retains the pending reward until explicit release"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-a130d8622bf39c57ad77",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "G02 locked movement, line break and slack escape at the dock"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-b74afbe6c14d5225c5d6",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "P08 C01–03 mouse hold immediately after choosing the rod between frames"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "288f69d3561a89deb9b1-15d4926efeb2f640d49e",
+        "file": "fishing.spec.ts",
+        "titles": [
+          "G06 switch, cancel, pause via journal, timeout and reload while casting"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-f738194968929d179a98",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-03 F11 locked greenhouse explains the shop and blocks passage"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-8a086c2e459b8b2bd3eb",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-03 H01–06 H12–14 cabin, rest, rotate and place"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-548132da1dbea8615ee1",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "touch",
+          "PB-03 F11 locked greenhouse explains the shop and blocks passage"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-183d7c2b383e2e191da1",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "touch",
+          "PB-03 H01–06 H12–14 cabin, rest, rotate and place"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-6b9969cfc66c7a632119",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "desktop",
+          "07A H01 H04 switch back to auto and walk through the open store leaf"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-7490df563616a442937b",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "desktop",
+          "07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-15c28c7d1696ecd8982c",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "touch",
+          "07A H01 H04 switch back to auto and walk through the open store leaf"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "4a2f45dc9867f1ead803-9f00d48144569bb667c8",
+        "file": "fixtures.spec.ts",
+        "titles": [
+          "touch",
+          "07A LIFE-05 H05 H07 H08 hearth, rest, two drinks and interruption"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-c13899a42870a0f92e93",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-04 F05 last seeds drag, revisit, release and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-2ee208b674686b200b4e",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-04 F09 full mid-row drag, revisit, release and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-1a0df71a176af5fb9b4e",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-04 F01 F09 locked extension to ripe bed and back without a second reward"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-435a541b9bec3bcf6218",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-04 F12 only sprays eligible greenhouse beds"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-655bba39ab685a30a901",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "touch",
+          "PB-04 F05 last seeds drag, revisit, release and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-515ca98880cb045faf48",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "touch",
+          "PB-04 F09 full mid-row drag, revisit, release and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-9e21a141849a35e8ad35",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "touch",
+          "PB-04 F01 F09 locked extension to ripe bed and back without a second reward"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-f5c6c0de3460711ffc63",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "touch",
+          "PB-04 F12 only sprays eligible greenhouse beds"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-b8de48a3f545eb6803a3",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "P10 inspecting soil and crops is read-only with toolHelp=false"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "aca1a2e85919c7363803-5224b0366e5a4ff7536a",
+        "file": "gardening.spec.ts",
+        "titles": [
+          "P10 inspecting soil and crops is read-only with toolHelp=true"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "20adaccf75ca89e9194d-0b925453d831a1957661",
+        "file": "hands.spec.ts",
+        "titles": [
+          "keyboard",
+          "PA-04 two arms, six slots, FOV, look, jump and reset"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "20adaccf75ca89e9194d-7451ef0c1009f09bd021",
+        "file": "hands.spec.ts",
+        "titles": [
+          "touch",
+          "PA-04 two arms, six slots, FOV, look, jump and reset"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "20adaccf75ca89e9194d-730ed7eee30423cb6fc0",
+        "file": "hands.spec.ts",
+        "titles": [
+          "harvest basket",
+          "PA-04 a harvest survives a tool swap and leaves only inventory in the save"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "1c708d8d2348e8ed7c9f-f1e35e8f5e0468de17c5",
+        "file": "i18n.spec.ts",
+        "titles": [
+          "LANG-03 1280",
+          "switch all languages without navigation and persist in General"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "1c708d8d2348e8ed7c9f-a0a25a1e1b2fd672c270",
+        "file": "i18n.spec.ts",
+        "titles": [
+          "LANG-03 390",
+          "switch all languages without navigation and persist in General"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "491382254a121adeeb47-3c84eafa04cd8d4240f9",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly once"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-b6453a32bb2eef27f9ab",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-02 recover missing current from v5 previous"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-bce425ca3cb530242b88",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-02 recover missing current from v5 beforeReplace"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-5546219c136fe38b97a1",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-04 validates consumed, exports meals and placements, imports v5 with a checkpoint"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-2290dccb28236cad1762",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "07B SAVE-02 denied IndexedDB never starts a writable replacement"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-b43052a4b36cb2422930",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "1366x768",
+          "LIFE-01 sell each product, buy once, transfer, equip and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "491382254a121adeeb47-c059cb9cb1371a59a07a",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "667x375",
+          "LIFE-01 sell each product, buy once, transfer, equip and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "491382254a121adeeb47-0ff299dfde4dcf2aa066",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "LIFE-02 zero coins, claim once and reject full storage"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-f1c94f3f17ef9d840ef1",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-01 deposit while pending, reload and keep one fish"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-5898d583b43b028f8270",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-02 corrupted current preserved, exported and explicitly repaired from previous"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-9ab7b1381bbfa143903b",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "REL-01 SAVE-04 export and restore in an isolated profile"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-60facfabdd4ae4d5598b",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-03 SAVE-04 manual, export, invalid import, cancel, new game, settings and reimport"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-14616a3d5fa0fa1dcbf1",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-05 Web Locks blocks a second writer until the first closes"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-560557697609547f97dd",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "SAVE-05 no Web Locks, stale revision cannot overwrite another client"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-a5ccc40cad693880e226",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-01 Pause focus, quantity and committed round trip"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-590579b196323d6e1bb8",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-01 desktop 1366 × 768 Pause focus, quantity and committed round trip"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-caca5919cccc211f2a8d",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-02 menu reads without play and remembers independent motion choices"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-39ee024646ec67858ea3",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mobile V3.3",
+          "UI-01 compact home, settings and toolbar resize before entry"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-1d29abe0646674317c93",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mobile V3.3",
+          "UI-04 small landscape keeps plot details, actions and seed strip reachable"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-1149015562d22649dba4",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mobile V3.3",
+          "UI-04 fixed HUD, nine stable supply targets, pause, bag and journal"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-502a850aa7cd2b773cdb",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-02 S06 cancel, duplicate replacement and recovery from an unavailable scene"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-9efb598bd86aad7ddb24",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mouse",
+          "UI-03 C12 I05 full bag, return and commit once"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-6febeb27e68670e44428",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Touch",
+          "UI-03 C12 I05 full bag, return and commit once"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-eb8ce77fdedef22fbf7c",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-03 I01 I04 A14 full catalogue and summary keep focus and preview"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-a2a727e4881d455c5aca",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-03 C12 I05 one matching fish fits at 24/24 and remains pending until Keep"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-bc87e6f58da6ba548052",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Mouse",
+          "UI-03 panels I08 I11 H09 H12 next order, focus and draft"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-7d8f08ed033e1dae8de3",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "Touch",
+          "UI-03 panels I08 I11 H09 H12 next order, focus and draft"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-6402e114dc1f8a8bb2d6",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-03 H09 complete ingredients return focus to cooking without spending stock"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-707647b778eb882112d1",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-05 SaveAlert remapped Tab on corrupt boot, recovery and native Back"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-481661ab6252549d423c",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-05 SaveAlert after aborted deposit, default journal and read-only bag"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "491382254a121adeeb47-28821896d224e41aa09a",
+        "file": "inventory.spec.ts",
+        "titles": [
+          "UI-05 locked tab keeps Shift, arrows and Space local after remapping"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "1be41964e0574414b0cd-ea758d8b75da22c4a2a1",
+        "file": "loading.spec.ts",
+        "titles": [
+          "spawn waits for Lake, restoration and the main frame before enabling the HUD"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "1be41964e0574414b0cd-d4702e6ae3d47bfb1f10",
+        "file": "loading.spec.ts",
+        "titles": [
+          "VA-08C H17 persisted lifecycle, lost context, P07 and intentional reload"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "1be41964e0574414b0cd-aea7e009101f621886ff",
+        "file": "loading.spec.ts",
+        "titles": [
+          "touch H17",
+          "VA-08C repeated taps, disabled audio and animation off"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "4f4644ce1bc9a9704a33-3ca666cbe8322586fbf4",
+        "file": "movement.spec.ts",
+        "titles": [
+          "keyboard",
+          "PA-01 stop, jump at dock, reset and interrupt movement"
+        ],
+        "result": "FAIL"
+      },
+      {
+        "id": "4f4644ce1bc9a9704a33-fd92480cd23a0a4d3b70",
+        "file": "movement.spec.ts",
+        "titles": [
+          "stick",
+          "PA-01 stop, jump at dock, reset and interrupt movement"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-2e608bf62311f11698a6",
+        "file": "scene.spec.ts",
+        "titles": [
+          "1366x768",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-91a6bef71608650701dd",
+        "file": "scene.spec.ts",
+        "titles": [
+          "390x844",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-c42edd3a985de2eea052",
+        "file": "scene.spec.ts",
+        "titles": [
+          "844x390",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-a012443b5e64ad79789c",
+        "file": "scene.spec.ts",
+        "titles": [
+          "667x375",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-e051613c8413dbeeb1bf",
+        "file": "scene.spec.ts",
+        "titles": [
+          "1024x768",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-0397d4d31ba1d0762a48",
+        "file": "scene.spec.ts",
+        "titles": [
+          "1920x1080",
+          "renders WebGL2 without overflow"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-cf399c815d8723b165ed",
+        "file": "scene.spec.ts",
+        "titles": [
+          "desktop movement, drag, reset, blur and settings survive reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-78af37d8de8a98fb22cb",
+        "file": "scene.spec.ts",
+        "titles": [
+          "touch controls",
+          "simultaneous stick and swipe, cancel releases both"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-7c10e75b52cd1d2b8ab0",
+        "file": "scene.spec.ts",
+        "titles": [
+          "desktop movement with hotbar, targeted light, mouse click and cancel"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-ff9adbbb00d0e5555438",
+        "file": "scene.spec.ts",
+        "titles": [
+          "touch action",
+          "select tool, aim, move and act with three pointers"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-44377fed90bdeb299a76",
+        "file": "scene.spec.ts",
+        "titles": [
+          "missing WebGL2 gives an actionable fallback"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-2ef714ea74f69c682096",
+        "file": "scene.spec.ts",
+        "titles": [
+          "context loss stops the scene and allows a clean reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-390059565067d97c543a",
+        "file": "scene.spec.ts",
+        "titles": [
+          "invalid local settings are preserved with session-only fallback"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "3aa4c5b91f4bbc99f382-5c6fed41c8434612e942",
+        "file": "scene.spec.ts",
+        "titles": [
+          "fullscreen toggles and visibility loss pauses the scene"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "c929bad72bb94527dbef-ec73a763d345ca3d4b08",
+        "file": "surroundings.spec.ts",
+        "titles": [
+          "VA-02 W01 vertical clearance under hanging flowers and over grass"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "c929bad72bb94527dbef-be24ceeeb5b6b34b75f0",
+        "file": "surroundings.spec.ts",
+        "titles": [
+          "keyboard",
+          "PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "c929bad72bb94527dbef-3883481953142f9fca45",
+        "file": "surroundings.spec.ts",
+        "titles": [
+          "stick",
+          "PB-06 W01–07 local rain, leaves, wet path, stone and sheltered boards"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "c929bad72bb94527dbef-d492425e7c0e9701932f",
+        "file": "surroundings.spec.ts",
+        "titles": [
+          "08C ENV-06 W08 W11 H04 daylight, manual lamp through rain and Auto at night"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "0ff1946d855ac8cd33e1-2c10a2fc33b8ed45268c",
+        "file": "target.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "0ff1946d855ac8cd33e1-5004d46eeaccdd9e7394",
+        "file": "target.spec.ts",
+        "titles": [
+          "mouse",
+          "PB-01 P09 P11 near miss at the porch, read the lake sign and turn away"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "0ff1946d855ac8cd33e1-707f92313f8737188cf4",
+        "file": "target.spec.ts",
+        "titles": [
+          "touch",
+          "PB-01 P09 P10 P12 preview, cancel, equip, use once and stop on capture loss"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "0ff1946d855ac8cd33e1-5761e014f37ed58621b4",
+        "file": "target.spec.ts",
+        "titles": [
+          "touch",
+          "PB-01 P09 P11 near miss at the porch, read the lake sign and turn away"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "d5f1906f292cab0ebdcd-4c375fcb3fd392f1ecc2",
+        "file": "weather.spec.ts",
+        "titles": [
+          "desktop",
+          "08B ENV-02–05 W09–12 consent, rain, creative, offline and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "d5f1906f292cab0ebdcd-ab7d158797b0223f6bed",
+        "file": "weather.spec.ts",
+        "titles": [
+          "touch",
+          "08B ENV-02–05 W09–12 consent, rain, creative, offline and reload"
+        ],
+        "result": "DEFERRED_HARDWARE"
+      },
+      {
+        "id": "d5f1906f292cab0ebdcd-b5ea1aeb297daa2a86e6",
+        "file": "weather.spec.ts",
+        "titles": [
+          "08B W10 denied falls back without transmitting a local position"
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "d5f1906f292cab0ebdcd-ad85c8f4dd368e52ee7e",
+        "file": "weather.spec.ts",
+        "titles": [
+          "REL-01 cold forecast outage and disconnect keep local play available"
+        ],
+        "result": "FAIL"
+      }
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import { t } from './i18n/messages'
 import { useSyncExternalStore } from 'react'
 
 // Keep the existing HUD cadence. Only subscribers to this bar repaint
@@ -19,5 +20,5 @@ export class ProgressValue {
 
 export function Gathering({ source }: { source: ProgressValue }) {
   const value = useSyncExternalStore(source.subscribe, source.read)
-  return value > 0 ? <progress aria-label="Đang thu" max={1} value={value}/> : null
+  return value > 0 ? <progress aria-label={t("Đang thu")} max={1} value={value}/> : null
 }

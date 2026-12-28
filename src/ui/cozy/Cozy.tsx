@@ -1,3 +1,4 @@
+import { t, display } from '../i18n/messages'
 import { useCompact } from '../viewport'
 import { useLayoutEffect, useRef, type CSSProperties, type ComponentProps, type ReactNode } from 'react'
 import type { CropId } from '../../farm/config'
@@ -16,26 +17,26 @@ export function ActionButton({ label, icon, badge, ...props }: Omit<ComponentPro
   label: string; icon: Icon; badge?: 'cancelGold' | 'backGold'
 }) {
   const compact = useCompact()
-  return <button {...props} aria-label={label} title={compact ? label : undefined}>
+  return <button {...props} aria-label={display(label)} title={display(compact ? label : undefined)}>
     {compact ? <span className="action-icon" data-badge={badge}>
       <Picture name={icon}/>
       {badge && <Picture name={badge}/>}
-    </span> : label}
+    </span> : display(label)}
   </button>
 }
 
 export function Choice({ selected, ...props }: ComponentProps<'button'> & { selected: boolean }) {
-  return <button type="button" aria-pressed={selected} {...props} />
+  return <button type="button" aria-pressed={selected} {...props} aria-label={display(props['aria-label'])} aria-description={display(props['aria-description'])} />
 }
 
 export function Slider(props: ComponentProps<'input'>) {
   const min = Number(props.min ?? 0)
   const fill = 100 * (Number(props.value) - min) / (Number(props.max ?? 100) - min)
-  return <input type="range" style={{ '--fill': fill + '%' } as CSSProperties} {...props} />
+  return <input type="range" style={{ '--fill': fill + '%' } as CSSProperties} {...props} aria-label={display(props['aria-label'])} />
 }
 
 export function Toast({ children }: { children: ReactNode }) {
-  return <div role="status" className="receipt">{children}</div>
+  return <div role="status" className="receipt">{display(children)}</div>
 }
 
 export function Warning() {
@@ -51,18 +52,18 @@ export function SaveAlert({ children, locked }: { children: ReactNode; locked?:b
     // Returning from the bag or recovery must not leave Enter on Reload.
     ref.current?.querySelector<HTMLButtonElement>('[data-recovery]')?.focus()
   }, [])
-  return <dialog ref={ref} className="cozy question save-error" aria-label="Cảnh báo lưu"
+  return <dialog ref={ref} className="cozy question save-error" aria-label={t("Cảnh báo lưu")}
     onCancel={event => event.preventDefault()}>
     {locked?<Picture name="book"/>:<Warning />}
-    <h2>{locked?'Chỉ xem':'Đã dừng ghi'}</h2><div role="alert">{children}</div>
+    <h2>{display(locked?'Chỉ xem':'Đã dừng ghi')}</h2><div role="alert">{display(children)}</div>
   </dialog>
 }
 
 export function PauseTitle() {
-  if (useCompact()) return <h2 id="pause-heading"><Picture name="pauseGold"/>Tạm dừng</h2>
+  if (useCompact()) return <h2 id="pause-heading"><Picture name="pauseGold"/>{t("Tạm dừng")}</h2>
   return <>
     <div className="lake-mark" aria-hidden="true" />
-    <h2 id="pause-heading">Tạm dừng</h2>
+    <h2 id="pause-heading">{t("Tạm dừng")}</h2>
   </>
 }
 
@@ -70,15 +71,15 @@ export function PanelTitle({ name, title, back, children, label = 'Quay lại' }
   children?: ReactNode; name: Icon; title: string; back: () => void; label?: string
 }) {
   return <div className="panel-title">
-    <h2 id="pause-heading"><Picture name={name}/>{title}</h2>
-    {children}
-    <button className="back" onClick={back}>{useCompact() ? <Picture name="backGold"/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>}{label}</button>
+    <h2 id="pause-heading"><Picture name={name}/>{display(title)}</h2>
+    {display(children)}
+    <button className="back" onClick={back}>{useCompact() ? <Picture name="backGold"/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>}{display(label)}</button>
   </div>
 }
 
 export function Continue({ onClick }: { onClick: () => void }) {
   return <button className="primary" onClick={onClick}>
-    {useCompact() && <Picture name="playGold"/>}Tiếp tục
+    {useCompact() && <Picture name="playGold"/>}{t("Tiếp tục")}
   </button>
 }
 

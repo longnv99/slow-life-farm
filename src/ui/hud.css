@@ -1,4 +1,4 @@
-main {--hud:#152f26ed;--light:#fff8de;--dark:#19351f;--x:max(2.34vw,env(safe-area-inset-left));--y:max(3.9dvh,env(safe-area-inset-top));font:500 16px/1.4 'Be Vietnam Pro',sans-serif}
+main {--hud:#152f26ed;--light:#fff8de;--dark:#19351f;--x:max(2.34vw,env(safe-area-inset-left));--y:max(3.9dvh,env(safe-area-inset-top));font:500 16px/1.4 var(--game-font)}
 main .picture {display:block;object-fit:contain;width:36px;aspect-ratio:1;filter:drop-shadow(1px 3px 2px #33180054);pointer-events:none}
 main nav {right:var(--x);top:var(--y);gap:9px}
 main nav button {width:50px;height:50px;background:var(--hud);border-color:#ffe8b5ac;color:var(--light)}
@@ -12,7 +12,7 @@ main.hidden :is(.card,.inspector,.supplies,.plot-actions,.show-actions) {display
 main header,main:not(.hidden):has(.line-hud) header {display:flex;position:absolute;top:var(--y);left:var(--x);gap:6px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}
 main.hidden header {display:none}
 main header :is(.weather-hud,header>b),main .place {display:flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;min-height:50px;position:static;
- border-radius:50px;background:var(--hud);border:1px solid #ffe7aa91;color:var(--light);font:500 14px/1.35 'Be Vietnam Pro',sans-serif}
+ border-radius:50px;background:var(--hud);border:1px solid #ffe7aa91;color:var(--light);font:500 14px/1.35 var(--game-font)}
 main .weather-hud b {font-size:20px}
 main .place,main:not(.hidden):has(.line-hud) .place {display:flex;position:absolute;top:var(--y);transform:translateX(-50%);padding:6px 20px;min-width:135px;min-height:44px;justify-content:center;font-weight:bold}
 main.hidden .place {display:none}

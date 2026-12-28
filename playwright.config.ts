@@ -18,6 +18,7 @@ export default defineConfig({
   retries: 0,
   repeatEach: 1,
   use: {
+    locale: 'vi-VN', // Existing acceptance flows assert Vietnamese copy. Locale tests override this.
     baseURL: 'http://127.0.0.1:4173',
     launchOptions: { args: ['--enable-gpu', '--enable-unsafe-swiftshader'] },
     screenshot: process.env.FARM_REVIEW ? 'on' : 'only-on-failure',

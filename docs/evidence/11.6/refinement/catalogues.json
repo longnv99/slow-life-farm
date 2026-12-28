@@ -1,0 +1,76 @@
+{
+  "reference": "1d96056",
+  "source": "vi",
+  "target": {
+    "en": {
+      "original": 895,
+      "changed": 0,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "th": {
+      "original": 895,
+      "changed": 409,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "id": {
+      "original": 895,
+      "changed": 387,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "es": {
+      "original": 895,
+      "changed": 423,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "pt-BR": {
+      "original": 895,
+      "changed": 404,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "fr": {
+      "original": 895,
+      "changed": 461,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "de": {
+      "original": 895,
+      "changed": 409,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "ja": {
+      "original": 895,
+      "changed": 454,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "ko": {
+      "original": 895,
+      "changed": 445,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    },
+    "zh-CN": {
+      "original": 895,
+      "changed": 429,
+      "added": 19,
+      "missing": 0,
+      "placeholderErrors": 0
+    }
+  }
+}
