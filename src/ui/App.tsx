@@ -1,3 +1,4 @@
+import { t, display, number } from './i18n/messages'
 import { Language } from './Language'
 import { subscribe, snapshot, locale } from './i18n/locale'
 import { ContextActions } from './ContextActions'
@@ -488,13 +489,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const fallback = (
       <div className="fallback">
         <dialog open className="cozy question missing"><section role="alert"><Picture name="graphics"/>
-          <h2>{lost ? 'Mất kết nối đồ họa' : 'Cần WebGL 2'}</h2>
+          <h2>{display(lost ? 'Mất kết nối đồ họa' : 'Cần WebGL 2')}</h2>
           <p>
-            {lost
+            {display(lost
               ? 'Cảnh 3D đã dừng. Nếu kết nối không tự phục hồi, hãy tải lại.'
-              : 'Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt hỗ trợ WebGL 2.'}
+              : 'Hãy bật tăng tốc phần cứng hoặc dùng trình duyệt hỗ trợ WebGL 2.')}
           </p>
-          <button autoFocus onClick={() => location.reload()}>Tải lại</button>
+          <button autoFocus onClick={() => location.reload()}>{t("Tải lại")}</button>
         </section></dialog>
       </div>
     )
@@ -559,14 +560,14 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           {lookState === 'locked' ? 'Nhìn tự do · Esc để thả chuột' :
             lookState === 'requesting' ? 'Đang xin quyền điều khiển chuột…' :
             lookState === 'unsupported' ? 'Trình duyệt chưa hỗ trợ nhìn tự do. Hãy kéo để nhìn.' :
-            lookState === 'denied' ? <>Chưa khóa được chuột. Hãy kéo để nhìn.
-              <button data-retry-look="" onClick={e => { if (!e.detail) pointer.current?.retry() }}>Thử lại</button></> :
+            lookState === 'denied' ? <>{t("Chưa khóa được chuột. Hãy kéo để nhìn.")}
+              <button data-retry-look="" onClick={e => { if (!e.detail) pointer.current?.retry() }}>{t("Thử lại")}</button></> :
             'Nhấp vào cảnh để nhìn tự do · Esc để thả chuột'}
         </div>}
       {playing && !touch && !controls.mouseLook && introduceLook &&
-        <div className="look-hint intro" onAnimationEnd={() => setIntroduceLook(false)}>Thử Nhìn tự do trong Cài đặt → Điều khiển.</div>}
+        <div className="look-hint intro" onAnimationEnd={() => setIntroduceLook(false)}>{t("Thử Nhìn tự do trong Cài đặt → Điều khiển.")}</div>}
       {playing && (
-        <div className="stick" aria-label="Cần di chuyển">
+        <div className="stick" aria-label={t("Cần di chuyển")}>
           <div ref={knob} />
         </div>
       )}
@@ -583,44 +584,44 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
         <Entrance language={()=>openMenu('language')} play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
           confirm={()=>openMenu('new')} start={start} busy={starting} hidden={paused || recovering}/>)}
-      {home && !recovering && startError && !paused && <p role="alert">Không thể mở nông trại. Hãy kiểm tra bản lưu rồi tải lại.</p>}
+      {home && !recovering && startError && !paused && <p role="alert">{t("Không thể mở nông trại. Hãy kiểm tra bản lưu rồi tải lại.")}</p>}
       {opening && !stopped && settings.wake && (
         <button className="wake-skip" onClick={() => {
           wake.skip = true
           sound.stopBlanket()
-        }}>Bỏ qua <kbd className="keyboard">Space</kbd></button>
+        }}>{t("Bỏ qua")} <kbd className="keyboard">Space</kbd></button>
       )}
-      {inspecting && <header><WeatherHud service={weather}/><b><Picture name="coin"/>{session.journalFarm.money}<span>xu</span>
-        <span className="bag-count">Túi {used}/{balance.slots} ô</span></b></header>}
+      {inspecting && <header><WeatherHud service={weather}/><b><Picture name="coin"/>{number(session.journalFarm.money)}<span>{t("xu")}</span>
+        <span className="bag-count">{t("Túi")} {number(used)}/{number(balance.slots)} {t("ô")}</span></b></header>}
       {inspecting && (animal ? (
         <aside className="inspector card animal-info">
           <Picture name={animal.species === 'chicken' ? 'hen' : 'basket'}/>
           <strong>
-            {animal.name} · {hud.activity}
+            {display(animal.name)} · {display(hud.activity)}
           </strong>
           <div>
-            No {Math.round(animal.hunger)}% · Nước {Math.round(animal.thirst)}%
+            {t("No")} {number(Math.round(animal.hunger))}{t("% · Nước")} {number(Math.round(animal.thirst))}%
           </div>
           <div>
-            Thoải mái {Math.round(animal.comfort)} · Gắn bó {animal.bond}
+            {t("Thoải mái")} {number(Math.round(animal.comfort))} {t("· Gắn bó")} {number(animal.bond)}
           </div>
           <progress
-            aria-label={species[animal.species].hold ? species[animal.species].goods : 'Lứa trứng'}
+            aria-label={display(species[animal.species].hold ? species[animal.species].goods : 'Lứa trứng')}
             max={cycle(animal)}
             value={pending(animal) === care.maxCycles ? cycle(animal) : animal.progress}
           />
           <div>
-            {species[animal.species].hold
+            {display(species[animal.species].hold
               ? species[animal.species].goods +
                 ' ×' +
                 pending(animal) * species[animal.species].yield +
                 ' · Giỏ (' + keyName(keys.slot5) + ')'
-              : 'Trong ổ · ' + pending(animal) + (animal.species === 'duck' ? ' trứng vịt' : ' trứng')}{' '}
-            {slow(animal) && ' · ¼ tốc độ'}
+              : 'Trong ổ · ' + pending(animal) + (animal.species === 'duck' ? ' trứng vịt' : ' trứng'))}{' '}
+            {display(slow(animal) && ' · ¼ tốc độ')}
           </div>
           {hud.slot===0 && hud.prompt && (locked ?
-            <div><kbd>{keyName(keys.act)}</kbd> {hud.prompt}</div> :
-            <button onClick={()=>input.send('act')}>{hud.prompt}</button>)}
+            <div><kbd>{keyName(keys.act)}</kbd> {display(hud.prompt)}</div> :
+            <button onClick={()=>input.send('act')}>{display(hud.prompt)}</button>)}
           <Gathering source={gather}/>
         </aside>
       ) : plot && !(compact && (canInspect || hud.slot === 2)) ? (
@@ -637,28 +638,28 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         <PlotActions key={plot.id} plot={plot} farm={farm} input={input} time={session.time} remove={compact ? askRemove : undefined}/>}
       {session.status === 'locked' && !paused && (
         <SaveAlert locked>
-          <p>Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại.</p>
+          <p>{t("Thẻ khác đang quản lý nông trại. Đóng thẻ đó rồi tải lại.")}</p>
           <div className="pair">
-            <button data-recovery onClick={()=>{setPanel('storage');setPaused(true)}}>Xem túi đồ</button>
-            <button className="primary" onClick={() => location.reload()}>Tải lại</button>
+            <button data-recovery onClick={()=>{setPanel('storage');setPaused(true)}}>{t("Xem túi đồ")}</button>
+            <button className="primary" onClick={() => location.reload()}>{t("Tải lại")}</button>
           </div>
         </SaveAlert>
       )}
       {session.status === 'error' && !farm.pendingCatch && !paused && (
         <SaveAlert>
-          <p>{saveFailure(session)}</p>
+          <p>{display(saveFailure(session))}</p>
           <div className="pair">
-            <button onClick={() => location.reload()}>Tải lại</button>
-            <button data-recovery className="primary" onClick={() => {setPanel('save');setPaused(true)}}>Lưu & khôi phục</button>
+            <button onClick={() => location.reload()}>{t("Tải lại")}</button>
+            <button data-recovery className="primary" onClick={() => {setPanel('save');setPaused(true)}}>{t("Lưu & khôi phục")}</button>
           </div>
         </SaveAlert>
       )}
       {session.status !== 'locked' && farm.pendingCatch && <Result session={session} />}
       {inspecting && <>
       <div className="place" data-running={running}>
-        {hud.area}
-        {farm.speed !== 1 && ' · ' + farm.speed + '×'}
-        {running && ' · Chạy'}
+        {display(hud.area)}
+        {display(farm.speed !== 1 && ' · ' + farm.speed + '×')}
+        {display(running && ' · Chạy')}
       </div>
       {line ? (
         <LineHud input={input} line={line} assist={settings.assist} />
@@ -675,10 +676,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         {hud.prompt && !(plot && !hud.slot) && !animal && (
           <span>
             <kbd className="keyboard">{keyName(keys.act)}</kbd>
-            {toggled ? hud.prompt.replace('Giữ để tưới', 'Tưới').replace('Giữ ', '') : hud.prompt}
+            {display(toggled ? hud.prompt.replace('Giữ để tưới', 'Tưới').replace('Giữ ', '') : hud.prompt)}
           </span>
         )}
-        {hud.message && <span>{hud.message}</span>}
+        {hud.message && <span>{display(hud.message)}</span>}
       </div>
       </>}
       {playing && !stopped && !hidden && tour !== -1 && (!locked || tour >= 0) &&
@@ -692,18 +693,18 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         const button = (e.target as Element).closest('button')
         if (button?.contains(document.elementFromPoint(e.clientX,e.clientY))) button.click()
       }}>
-        <button className="utilities" aria-expanded={more} aria-label="Tiện ích" onClick={()=>setMore(!more)}><Picture name="moreGold"/></button>
+        <button className="utilities" aria-expanded={more} aria-label={t("Tiện ích")} onClick={()=>setMore(!more)}><Picture name="moreGold"/></button>
         <button
-          aria-label={hidden ? 'Hiện giao diện' : 'Ẩn giao diện'}
-          title={'Giao diện (' + keyName(keys.hud) + ')'}
+          aria-label={display(hidden ? 'Hiện giao diện' : 'Ẩn giao diện')}
+          title={display('Giao diện (' + keyName(keys.hud) + ')')}
           onClick={() => setHidden((value) => !value)}
         >
           {compact ? <Picture name={hidden ? 'closedGold' : 'eyeGold'}/> : <Icon name="eye" />}
         </button>
         <button
           disabled={session.creative}
-          data-return="storage" aria-label="Mở túi đồ"
-          title={'Túi & kho nhà (' + keyName(keys.inventory) + ')'}
+          data-return="storage" aria-label={t("Mở túi đồ")}
+          title={display('Túi & kho nhà (' + keyName(keys.inventory) + ')')}
           onClick={() => {
             setPanel('storage')
             setPaused(true)
@@ -712,10 +713,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <Picture name="bag"/>
         </button>
         <button
-          data-return="journal" aria-label="Nhật ký ven hồ"
-          aria-description={session.newEntry ? 'Nhật ký nông trại có trang mới' : 'Nhật ký vườn, đàn, cá và bếp'}
+          data-return="journal" aria-label={t("Nhật ký ven hồ")}
+          aria-description={display(session.newEntry ? 'Nhật ký nông trại có trang mới' : 'Nhật ký vườn, đàn, cá và bếp')}
           className={session.newEntry ? 'new-entry' : ''}
-          title={'Nhật ký ven hồ (' + keyName(keys.journal) + ')'}
+          title={display('Nhật ký ven hồ (' + keyName(keys.journal) + ')')}
           onClick={() => {
             setPanel('journal')
             setPaused(true)
@@ -724,30 +725,30 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <Picture name="book"/>
         </button>
         <button
-          title="Về hiên nhà"
-          aria-label="Đặt lại góc nhìn" aria-description="Đưa nhân vật về hiên nhà"
+          title={t("Về hiên nhà")}
+          aria-label={t("Đặt lại góc nhìn")} aria-description={t("Đưa nhân vật về hiên nhà")}
           disabled={line?.locked}
           onClick={() => setReset((n) => n + 1)}
         >
           {compact ? <Picture name={'resetGold'}/> : <Icon name="reset" />}
         </button>
-        <button ref={pauseButton} aria-label="Tạm dừng" title="Tạm dừng (Esc)" onClick={() => setPaused(true)}>
+        <button ref={pauseButton} aria-label={t("Tạm dừng")} title={t("Tạm dừng (Esc)")} onClick={() => setPaused(true)}>
           {compact ? <Picture name={'pauseGold'}/> : <Icon name="pause" />}
         </button>
         {document.fullscreenEnabled && (
-          <button aria-label={fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'} onClick={toggleScreen}>
+          <button aria-label={display(fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình')} onClick={toggleScreen}>
             {compact ? <Picture name={fullscreen ? 'shrinkGold' : 'expandGold'}/> : <Icon name={fullscreen ? 'shrink' : 'expand'} />}
           </button>
         )}
       </nav>
       {hud.slot === 2 && <Supplies touch={touch && !locked} input={input} supply={hud.supply} farm={session.inspection} />}
-      {screenError && <p role="status">Trình duyệt chặn toàn màn hình.</p>}
-      <footer aria-label="Dụng cụ">
+      {screenError && <p role="status">{t("Trình duyệt chặn toàn màn hình.")}</p>}
+      <footer aria-label={t("Dụng cụ")}>
         {tools.map((name, index) => (
           <button
             key={name}
-            title={name}
-            aria-label={name}
+            title={display(name)}
+            aria-label={display(name)}
             disabled={line?.locked}
             aria-pressed={index === hud.slot}
             {...activate(() => input.send(index))}
@@ -767,39 +768,39 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           }} />
       )}
       {hud.choosingDrink && !locked && (
-        <div className="drinks card" role="group" aria-label="Pha đồ uống">
-          <Picture name="home"/><strong>Pha đồ uống</strong>
-          <div>Chọn đồ uống tại bàn.</div><div className="options">
-          <button {...activate(() => input.send('tea'))}><kbd className="keyboard">{keyName(keys.slot1)}</kbd>Trà nóng</button>
-          <button {...activate(() => input.send('coffee'))}><kbd className="keyboard">{keyName(keys.slot2)}</kbd>Cà phê</button>
-          <button {...activate(() => input.send('cancel'))}>Thôi</button></div>
+        <div className="drinks card" role="group" aria-label={t("Pha đồ uống")}>
+          <Picture name="home"/><strong>{t("Pha đồ uống")}</strong>
+          <div>{t("Chọn đồ uống tại bàn.")}</div><div className="options">
+          <button {...activate(() => input.send('tea'))}><kbd className="keyboard">{keyName(keys.slot1)}</kbd>{t("Trà nóng")}</button>
+          <button {...activate(() => input.send('coffee'))}><kbd className="keyboard">{keyName(keys.slot2)}</kbd>{t("Cà phê")}</button>
+          <button {...activate(() => input.send('cancel'))}>{t("Thôi")}</button></div>
         </div>
       )}
       {hud.manualLamp && !locked && (
-        <button className="stop-tool" {...activate(() => input.send('autoLight'))}>Đèn tự động</button>
+        <button className="stop-tool" {...activate(() => input.send('autoLight'))}>{t("Đèn tự động")}</button>
       )}
       {(hud.decorating || session.creative) && !stopped && !locked && (
         <div className="arrange card">
-          {session.creative && hud.decorating && <b>Creative · Bản nháp · </b>}
-          <Picture name="flowers"/><strong>{session.decor.held ? ornaments[session.decor.held.id] : 'Creative'}</strong>
-          <div>{hud.decorating ? hud.prompt : 'Chọn ô trống trên kệ.'}</div><div className="options">
+          {session.creative && hud.decorating && <b>{t("Creative · Bản nháp ·")} </b>}
+          <Picture name="flowers"/><strong>{display(session.decor.held ? ornaments[session.decor.held.id] : 'Creative')}</strong>
+          <div>{display(hud.decorating ? hud.prompt : 'Chọn ô trống trên kệ.')}</div><div className="options">
           {hud.decorating && <>
-            <button {...activate(()=>input.send('rotate'))}>Xoay 90°</button>
+            <button {...activate(()=>input.send('rotate'))}>{t("Xoay 90°")}</button>
             {canStore &&
-              <button {...activate(()=>input.send('putAway'))}>Cất</button>}
-            <button {...activate(()=>input.send('cancel'))}>Dừng thao tác</button>
+              <button {...activate(()=>input.send('putAway'))}>{t("Cất")}</button>}
+            <button {...activate(()=>input.send('cancel'))}>{t("Dừng thao tác")}</button>
           </>}
-          {session.creative && <button onClick={()=>session.discardLayout()}>Thoát Creative</button>}</div>
+          {session.creative && <button onClick={()=>session.discardLayout()}>{t("Thoát Creative")}</button>}</div>
         </div>
       )}
       {hud.placing && !locked && (
-        <button className="stop-tool" {...activate(() => input.send('rotate'))}>Xoay 90°</button>
+        <button className="stop-tool" {...activate(() => input.send('rotate'))}>{t("Xoay 90°")}</button>
       )}
       {toggled && hud.usingTool && (
-        <button className="stop-tool" {...activate(() => input.send('stopTool'))}>Dừng thao tác</button>
+        <button className="stop-tool" {...activate(() => input.send('stopTool'))}>{t("Dừng thao tác")}</button>
       )}
       <div className="actions">
-        <button className="run" aria-label="Chạy" aria-pressed={running}
+        <button className="run" aria-label={t("Chạy")} aria-pressed={running}
           onPointerDown={e => {
             if (e.button !== 0) return
             const { currentTarget, pointerId } = e
@@ -818,18 +819,18 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <Picture name="sprint"/>
         </button>
         <button
-          aria-label={line?.locked ? 'Hủy câu' : 'Bỏ dụng cụ'}
+          aria-label={display(line?.locked ? 'Hủy câu' : 'Bỏ dụng cụ')}
           {...activate(() => input.send('cancel'))}
         >
           <Picture name="cancelGold"/>
         </button>
-        <button aria-label="Nhảy" {...activate(() => input.jump())}>
+        <button aria-label={t("Nhảy")} {...activate(() => input.jump())}>
           <Picture name="leap"/>
         </button>
         <button
           className="action"
           aria-label={
-            line ? (line.phase === 'Bite' || line.phase === 'Reeling' ? 'Kéo cá' : 'Quăng cần') : 'Tương tác'
+            display(line ? (line.phase === 'Bite' || line.phase === 'Reeling' ? 'Kéo cá' : 'Quăng cần') : 'Tương tác')
           }
           onPointerDown={(e) => {
             if (e.button !== 0) return
@@ -867,23 +868,22 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       >
         {!paused ? null : opening && session.status === 'ready' ? <>
           <b className="pause-symbol"><Icon name="pause"/></b>
-          <h2 id="pause-heading">Tạm dừng</h2>
-          <p>Tiếp tục từ cảnh đang xem.</p>
-          <button className="primary resume" onClick={resume}>Tiếp tục</button>
+          <h2 id="pause-heading">{t("Tạm dừng")}</h2>
+          <p>{t("Tiếp tục từ cảnh đang xem.")}</p>
+          <button className="primary resume" onClick={resume}>{t("Tiếp tục")}</button>
         </> : panel === 'language' ? <Language back={back}/> : panel === 'new' ? (
           <div aria-busy={starting}>
-            <Warning/><h2 id="pause-heading">Tạo nông trại mới?</h2>
-            <p>{startError?'Không thể thay bản lưu. Hãy kiểm tra dung lượng và các thẻ đang mở.':'Nông trại hiện tại sẽ bị thay thế. Cài đặt trên máy vẫn được giữ nguyên.'}</p>
-            <p>Bản trên máy · {new Date(session.savedAt).toLocaleString(locale)} · {farm.money} xu · {Math.floor(farm.farmClock/60)} phút canh tác · Bản trước khi thay thế sẽ được lưu.</p>
-            <div className="pair"><button disabled={starting} onClick={back}>Hủy</button>
-              <button className="danger" disabled={starting} onClick={()=>start(true)}>Xác nhận thay thế</button></div>
+            <Warning/><h2 id="pause-heading">{t("Tạo nông trại mới?")}</h2>
+            <p>{display(startError?'Không thể thay bản lưu. Hãy kiểm tra dung lượng và các thẻ đang mở.':'Nông trại hiện tại sẽ bị thay thế. Cài đặt trên máy vẫn được giữ nguyên.')}</p>
+            <p>{t("Bản trên máy ·")} {display(new Date(session.savedAt).toLocaleString(locale))} · {number(farm.money)} {t("xu ·")} {number(Math.floor(farm.farmClock/60))} {t("phút canh tác · Bản trước khi thay thế sẽ được lưu.")}</p>
+            <div className="pair"><button disabled={starting} onClick={back}>{t("Hủy")}</button>
+              <button className="danger" disabled={starting} onClick={()=>start(true)}>{t("Xác nhận thay thế")}</button></div>
           </div>
         ) : panel === 'about' ? (
           <><Picture name="book"/><h2 id="pause-heading">Slow Life</h2>
-            <p>Lakeside Farm Retreat · Tiến trình lưu trên thiết bị này.</p>
-            <p className="credits"><a href="https://threejs.org/" target="_blank" rel="noreferrer">Three.js</a> ·
-              Thời tiết <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/mali.txt" target="_blank">Mali</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a> · <a href="/credits.txt" target="_blank" rel="noreferrer">Ghi công</a></p>
-            <button className="primary" onClick={back}>Quay lại</button></>
+            <p>{t("Lakeside Farm Retreat · Tiến trình lưu trên thiết bị này.")}</p>
+            <p className="credits"><a href="https://threejs.org/" target="_blank" rel="noreferrer">{"Three.js"}</a> {t("· Thời tiết")} <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/mali.txt" target="_blank">Mali</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a> · <a href="/credits.txt" target="_blank" rel="noreferrer">{t("Ghi công")}</a></p>
+            <button className="primary" onClick={back}>{t("Quay lại")}</button></>
         ) : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
             input.interrupted = false
@@ -921,16 +921,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           }}/>
         ) : session.creative ? (
           <>
-            <h2 id="pause-heading">Creative · Bản nháp</h2>
-            <button onClick={resume}>Tiếp tục</button>
-            <button onClick={()=>{session.discardLayout(); resume()}}>Thoát và bỏ bản nháp</button>
+            <h2 id="pause-heading">{t("Creative · Bản nháp")}</h2>
+            <button onClick={resume}>{t("Tiếp tục")}</button>
+            <button onClick={()=>{session.discardLayout(); resume()}}>{t("Thoát và bỏ bản nháp")}</button>
           </>
         ) : removing ? (
           <>
             <Warning />
-            <h2 id="pause-heading">Nhổ {crops[removing].name.toLowerCase()}?</h2>
-            <p>{remove.startsWith('glass-') ? 'Nhà kính' : 'Vườn'} · Ô {remove.split('-')[1]} → Đất đã xới</p>
-            <p>Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.</p>
+            <h2 id="pause-heading">{t("Nhổ")} {display(crops[removing].name.toLowerCase())}?</h2>
+            <p>{display(remove.startsWith('glass-') ? 'Nhà kính' : 'Vườn')} {t("· Ô")} {display(remove.split('-')[1])} {t("→ Đất đã xới")}</p>
+            <p>{t("Cây sẽ mất. Bạn sẽ không nhận lại hạt hoặc nông sản.")}</p>
             <div className="pair">
               <ActionButton label="Giữ cây" icon="backGold" className={compact ? 'primary' : undefined} onClick={() => resume()}/>
               <ActionButton label="Xác nhận nhổ" icon="sprout" badge="cancelGold" className="danger"
@@ -945,16 +945,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ) : (
           <>
             <PauseTitle />
-            <button className="tour-start" title="Hướng dẫn (F1)" onClick={()=>{setHidden(false);setTour(0);resume()}}>Hướng dẫn</button>
+            <button className="tour-start" title={t("Hướng dẫn (F1)")} onClick={()=>{setHidden(false);setTour(0);resume()}}>{t("Hướng dẫn")}</button>
             <div className="pause-grid">
               {([['storage','bag','Túi đồ'],['journal','book','Nhật ký'],['settings','gear','Cài đặt'],
                 ['save','chest','Lưu & khôi phục'],['weather','sun','Thời tiết & giờ'],['return','home','Về menu chính']] as const)
                 .map(([id, icon, title])=><button key={id} data-return={id} onClick={()=>visit(id)}>
-                  <Picture name={icon}/>{title}</button>)}
+                  <Picture name={icon}/>{display(title)}</button>)}
             </div>
             <button className="primary resume" onClick={resume}>
               {compact ? <Picture name="playGold"/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9Z"/></svg>}
-              Tiếp tục
+              {t("Tiếp tục")}
             </button>
           </>
         )}
@@ -973,9 +973,9 @@ function ReturnHome({session,back}:{session:PlayRequest['session'];back:()=>void
     else { setBusy(false); setError(true) }
   }
   return <div aria-busy={busy}>
-    <Picture name="home"/><h2 id="pause-heading">Về menu chính?</h2>
-    <p>{error?'Không thể lưu. Hãy ở lại để kiểm tra bản lưu.':'Lưu xong nông trại trước khi về menu.'}</p>
-    <div className="pair"><button disabled={busy} onClick={back}>Ở lại</button>
-      <button className="primary" disabled={busy || error} onClick={leave}>{busy?'Đang lưu…':'Lưu và về menu'}</button></div>
+    <Picture name="home"/><h2 id="pause-heading">{t("Về menu chính?")}</h2>
+    <p>{display(error?'Không thể lưu. Hãy ở lại để kiểm tra bản lưu.':'Lưu xong nông trại trước khi về menu.')}</p>
+    <div className="pair"><button disabled={busy} onClick={back}>{t("Ở lại")}</button>
+      <button className="primary" disabled={busy || error} onClick={leave}>{display(busy?'Đang lưu…':'Lưu và về menu')}</button></div>
   </div>
 }

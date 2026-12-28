@@ -1,3 +1,4 @@
+import { t, display } from './i18n/messages'
 import { useLayoutEffect, useState } from 'react'
 import { plotActions, type PlotAction } from '../farm/plotActions'
 import type { Farm, Plot } from '../farm/farm'
@@ -83,16 +84,16 @@ function Selection({hud, draft, input, options, plot, farm, details, inspect, re
     }
     return () => { delete input.choice }
   }, [input, hud.aimId, options, selected, current, inspect, remove])
-  return <aside className="context-actions" aria-label="Chọn thao tác">
-    {hud.decorating && draft && <strong>Creative · Bản nháp</strong>}
+  return <aside className="context-actions" aria-label={t("Chọn thao tác")}>
+    {hud.decorating && draft && <strong>{t("Creative · Bản nháp")}</strong>}
     {details && plot && <section className="plot-facts"><PlotFacts farm={farm} plot={plot} expanded/></section>}
-    <div role="listbox" aria-label="Thao tác">
+    <div role="listbox" aria-label={t("Thao tác")}>
       {options.map(([id,icon,label],i) =>
         <div role="option" key={String(id)} aria-selected={i === selected}>
-          <Picture name={icon}/>{label}
+          <Picture name={icon}/>{display(label)}
           {i === selected && <kbd>{keyName(input.controls.bindings.act)}</kbd>}
         </div>)}
     </div>
-    <small>Lăn để chọn · Nhấp trái để dùng</small>
+    <small>{t("Lăn để chọn · Nhấp trái để dùng")}</small>
   </aside>
 }

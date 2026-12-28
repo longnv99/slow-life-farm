@@ -1,3 +1,5 @@
+import { subscribe } from '../ui/i18n/locale'
+import { translate } from '../ui/i18n/messages'
 import { generator } from '../world/layout'
 import { chimney, entry } from '../world/cabin'
 import { facade, shell } from './shell'
@@ -26,15 +28,32 @@ function label(b: Batch, x: number, y: number, z: number, w: number, text: strin
   canvas.width = 512
   canvas.height = 128
   const ctx = canvas.getContext('2d')!
-  ctx.fillStyle = '#29483b'
-  ctx.fillRect(0, 0, 512, 128)
-  ctx.strokeStyle = ctx.fillStyle = '#ffe1a8'
-  ctx.lineWidth = 4
-  ctx.strokeRect(8, 8, 496, 112)
-  ctx.textAlign = 'center'
-  ctx.font = '700 62px Mali, sans-serif'
-  ctx.fillText(text, 256, 85, 460)
   const map = new CanvasTexture(canvas)
+  let revision = 0
+  function draw() {
+    const current = ++revision
+    const caption = translate(text)
+    const font = '700 62px ' + getComputedStyle(document.documentElement).getPropertyValue('--game-font')
+    function paint() {
+      if (revision !== current) return
+      ctx.fillStyle = '#29483b'
+      ctx.fillRect(0, 0, 512, 128)
+      ctx.strokeStyle = ctx.fillStyle = '#ffe1a8'
+      ctx.lineWidth = 4
+      ctx.strokeRect(8, 8, 496, 112)
+      ctx.textAlign = 'center'
+      ctx.font = font
+      ctx.fillText(caption, 256, 85, 460)
+      map.needsUpdate = true
+    }
+    paint()
+    if (document.fonts && !document.fonts.check(font,caption)) {
+      void document.fonts.load(font,caption).then(paint, () => { /* keep fallback */ })
+    }
+  }
+  draw()
+  const unsubscribe = subscribe(draw)
+  map.addEventListener('dispose', () => { revision++; unsubscribe() })
   map.colorSpace = SRGBColorSpace
   map.anisotropy = 4
   const mesh = new Mesh(new PlaneGeometry(w, w / 4), new MeshBasicMaterial({ map, side: DoubleSide }))

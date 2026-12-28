@@ -1,3 +1,4 @@
+import { t, display, number } from './i18n/messages'
 import { useEffect } from 'react'
 import { keyName, type Controls } from '../input/controls'
 import { Picture, type Icon } from './cozy/Cozy'
@@ -31,14 +32,14 @@ export function Tutorial({controls,step,change,locked,touch}: {
     const timer = window.setTimeout(() => change(step < 0 ? -1 : next), step < 0 ? 18000 : 40000)
     return () => clearTimeout(timer)
   }, [change,step,next])
-  return <aside className="tour" aria-label="Hướng dẫn" aria-live="polite">
+  return <aside className="tour" aria-label={t("Hướng dẫn")} aria-live="polite">
     {topic ? <>
-      <strong><Picture name={topic[0]}/>{step+1}/{pages.length} · {topic[1]}</strong>
-      <p>{topic[2]}</p>
-    </> : <strong><Picture name="sprout"/>Làm quen nông trại · 4 phút</strong>}
-    {locked ? <small>F1 để bỏ qua</small> : <div>
-      <button onClick={()=>change(-1)}>Bỏ qua</button>
-      <button onClick={()=>change(topic ? next : 0)}>{!topic ? 'Bắt đầu' : next<0 ? 'Xong' : 'Tiếp theo'}</button>
+      <strong><Picture name={topic[0]}/>{number(step+1)}/{number(pages.length)} · {display(topic[1])}</strong>
+      <p>{display(topic[2])}</p>
+    </> : <strong><Picture name="sprout"/>{t("Làm quen nông trại · 4 phút")}</strong>}
+    {locked ? <small>{t("F1 để bỏ qua")}</small> : <div>
+      <button onClick={()=>change(-1)}>{t("Bỏ qua")}</button>
+      <button onClick={()=>change(topic ? next : 0)}>{display(!topic ? 'Bắt đầu' : next<0 ? 'Xong' : 'Tiếp theo')}</button>
     </div>}
   </aside>
 }

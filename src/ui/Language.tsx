@@ -1,3 +1,4 @@
+import { t, display } from './i18n/messages'
 import { Picture } from './cozy/Cozy'
 import { choice, choose, languages, locale, locales, temporary } from './i18n/locale'
 import { picker } from './i18n/picker'
@@ -17,7 +18,7 @@ export function LanguageButton({open}:{open:()=>void}) {
 export function Language({back}:{back:()=>void}) {
   const [title,auto,done,close,warning] = picker()
   return <>
-    <header><Globe/><h2 id="pause-heading">{title}</h2><button aria-label={close} onClick={back}>×</button></header>
+    <div className="language-head"><Globe/><h2 id="pause-heading">{title}</h2><button aria-label={display(close)} onClick={back}>{t("×")}</button></div>
     <section>
       {(['auto',...locales] as const).map(code => {
         const selected = choice===code
@@ -28,11 +29,11 @@ export function Language({back}:{back:()=>void}) {
         </button>
       })}
     </section>
-    <footer>
+    <div className="language-foot">
       {temporary ? <span role="alert">{warning}</span> :
-        <div><Picture name="home"/>Tiếp tục<Picture name="sprout"/>Chơi mới<Picture name="gear"/>Cài đặt</div>}
+        <div><Picture name="home"/>{t("Tiếp tục")}<Picture name="sprout"/>{t("Chơi mới")}<Picture name="gear"/>{t("Cài đặt")}</div>}
       <button className="primary" onClick={back}>{done} <b aria-hidden="true">✓</b></button>
-    </footer>
+    </div>
     <Picture name="flowers"/>
   </>
 }

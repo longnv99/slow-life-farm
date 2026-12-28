@@ -1,3 +1,4 @@
+import { t, display, number } from './i18n/messages'
 import { useCompact } from './viewport'
 import { useLayoutEffect, useId, useRef, useState } from 'react'
 import { canKeepCatch } from './stock'
@@ -105,18 +106,18 @@ export function LineHud({ line, assist, input }: { input:Input; line: Status; as
   return (
     <aside className="line-hud card" data-phase={phase}>
       <Picture name="rod"/>
-      <strong aria-live="polite">{compact && phase === 'Bite' ? 'Cá cắn!' : instructions[phase]}</strong>
+      <strong aria-live="polite">{display(compact && phase === 'Bite' ? 'Cá cắn!' : instructions[phase])}</strong>
       <div>
-        {assist && 'Hỗ trợ · '}
-        {phase === 'Idle' && 'Tối đa '}
-        {(!compact || phase !== 'Bite') && distance.toFixed(1) + ' m'}
-        {phase === 'Bite' && (compact ? 'Còn ' : ' · Còn ') + Math.max(0,line.remaining).toFixed(1) + ' giây'}{phase === 'Reeling' && ' · Độ căng ' + Math.round(tension) + '%'}
-        {phase === 'Charging' && ' · Lực ' + Math.round(amount) + '%'}
+        {display(assist && 'Hỗ trợ · ')}
+        {display(phase === 'Idle' && 'Tối đa ')}
+        {display((!compact || phase !== 'Bite') && distance.toFixed(1) + ' m')}
+        {display(phase === 'Bite' && (compact ? 'Còn ' : ' · Còn ') + Math.max(0,line.remaining).toFixed(1) + ' giây')}{display(phase === 'Reeling' && ' · Độ căng ' + Math.round(tension) + '%')}
+        {display(phase === 'Charging' && ' · Lực ' + Math.round(amount) + '%')}
       </div>
       {(phase === 'Reeling' || phase === 'Charging') && (
         <div
           role="meter"
-          aria-label={phase === 'Charging' ? 'Lực' : 'Độ căng'}
+          aria-label={display(phase === 'Charging' ? 'Lực' : 'Độ căng')}
           aria-valuenow={amount}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -147,7 +148,7 @@ export function FishPages({ farm }: { farm: Farm }) {
   return (
     <>
       <section className="journal">
-        {!Object.keys(farm.journal).length && <p>Trang này dành cho cá bạn từng bắt, kể cả những con đã thả về hồ.</p>}
+        {!Object.keys(farm.journal).length && <p>{t("Trang này dành cho cá bạn từng bắt, kể cả những con đã thả về hồ.")}</p>}
         {ids.map((id) => {
           const e = farm.journal[id]
           if (!e) return null
@@ -155,15 +156,15 @@ export function FishPages({ farm }: { farm: Farm }) {
             <article key={id}>
               <FishArt id={id} />
               <strong>
-                {fish[id].name}{compact ? <span>{rarity(id)}</span> : " · " + rarity(id)}
+                {display(fish[id].name)}{compact ? <span>{display(rarity(id))}</span> : " · " + rarity(id)}
               </strong>
-              <div>{fish[id].habitat}</div>
+              <div>{display(fish[id].habitat)}</div>
               <div>
-                Bắt {e.count} · Giữ {e.kept} · Thả{' '}
-                {e.count - e.kept - Number(farm.pendingCatch?.species === id)}
+                {t("Bắt")} {number(e.count)} {t("· Giữ")} {number(e.kept)} {t("· Thả")}{' '}
+                {number(e.count - e.kept - Number(farm.pendingCatch?.species === id))}
               </div>
-              <div className="fish-ledger">Bán {e.sold ?? 0} · Nấu {e.consumed}</div>
-              <b>Kỷ lục · {e.cm} cm · {e.kg} kg</b>
+              <div className="fish-ledger">{t("Bán")} {number(e.sold ?? 0)} {t("· Nấu")} {number(e.consumed)}</div>
+              <b>{t("Kỷ lục ·")} {number(e.cm)} {"cm ·"} {number(e.kg)} {"kg"}</b>
             </article>
           )
         })}
@@ -215,21 +216,21 @@ export function Result({ session }: { session: FarmSession }) {
       aria-labelledby="species" onCancel={(e) => e.preventDefault()}>
       <div className="catch-info">
         {id==="trout" ? <Picture name="fish"/> : <FishArt id={id}/>}
-        <h2 id="species">{full?'Túi đầy · Cá vẫn chờ':fish[id].name}</h2>
-        {full && fish[id].name+' · '}{c.cm} cm · {c.kg} kg
-        <div>{rarity(id)} · Lần bắt thứ {best.count}</div>
-        <div>Kỷ lục · {best.cm} cm · {best.kg} kg</div>
-        <span className="catch-tip">{full ? 'Cất đồ để giữ cá · Thả vẫn giữ kỷ lục' :
-          'Thả về hồ hoặc giữ trong túi · Đã có ' + inventory[id]}</span>
+        <h2 id="species">{display(full?'Túi đầy · Cá vẫn chờ':fish[id].name)}</h2>
+        {display(full && fish[id].name+' · ')}{number(c.cm)} {"cm ·"} {number(c.kg)} {"kg"}
+        <div>{display(rarity(id))} {t("· Lần bắt thứ")} {number(best.count)}</div>
+        <div>{t("Kỷ lục ·")} {number(best.cm)} {"cm ·"} {number(best.kg)} {"kg"}</div>
+        <span className="catch-tip">{display(full ? 'Cất đồ để giữ cá · Thả vẫn giữ kỷ lục' :
+          'Thả về hồ hoặc giữ trong túi · Đã có ' + inventory[id])}</span>
       </div>
       {session.status === 'error' ? (
-        <p role="alert">Không lưu được. Kiểm tra dung lượng hoặc thẻ khác.</p>
+        <p role="alert">{t("Không lưu được. Kiểm tra dung lượng hoặc thẻ khác.")}</p>
       ) : (
-        session.savingCatch && <p>Đang ghi vào sổ…</p>
+        session.savingCatch && <p>{t("Đang ghi vào sổ…")}</p>
       )}
       <div className="pair">
         <ActionButton label="Thả cá" icon="fish" badge="backGold" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, false) }}/>
-        {session.status === 'error' ? <button onClick={() => setPanel('save')}>Lưu & khôi phục</button> :
+        {session.status === 'error' ? <button onClick={() => setPanel('save')}>{t("Lưu & khôi phục")}</button> :
           full ? <ActionButton label="Cất đồ vào kho" icon="chest" className="primary" disabled={blocked} onClick={() => setPanel('storage')}/> :
           <ActionButton label="Giữ cá" icon="bag" className="primary" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, true) }}/>}
       </div>

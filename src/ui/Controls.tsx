@@ -1,3 +1,4 @@
+import { t, display } from './i18n/messages'
 import { PanelTitle } from './cozy/Cozy'
 import { useState } from 'react'
 import { actions, allowed, defaultControls, keyName, normalizeKey, type Action, type Controls } from '../input/controls'
@@ -26,8 +27,8 @@ export function ControlSettings({ controls, change, back, error: failed }: Props
       <div className="bindings">
         {([ 'forward' as const,'back' as const,'left' as const,'right' as const,...actions.slice(4,8), ...actions.slice(14), ...actions.slice(8, 14) ]).map(a => <div key={a}>
           <button data-dismiss={editing === a ? '' : undefined}
-            aria-description={editing === a ? 'Nhấn phím mới hoặc Esc để hủy' : keyName(bindings[a])}
-            aria-label={'Đổi phím ' + labels[a]} aria-pressed={editing === a}
+            aria-description={display(editing === a ? 'Nhấn phím mới hoặc Esc để hủy' : keyName(bindings[a]))}
+            aria-label={display('Đổi phím ' + labels[a])} aria-pressed={editing === a}
             onClick={() => { setEditing(editing === a ? undefined : a); setError('') }}
             onBlur={() => { setEditing(undefined); setError('') }}
             onKeyDown={e => {
@@ -44,12 +45,12 @@ export function ControlSettings({ controls, change, back, error: failed }: Props
               setEditing(undefined)
               setError('')
             }}>
-            {labels[a]} <kbd>{editing === a ? '…' : keyName(bindings[a])}</kbd>
+            {display(labels[a])} <kbd>{display(editing === a ? '…' : keyName(bindings[a]))}</kbd>
           </button>
         </div>)}
       </div>
-    <div className="restore">{error || failed ? <span role="alert">{error ? error + '. Esc để hủy.' : 'Không lưu được. Phím cũ vẫn có hiệu lực.'}</span> :
-      <span>Chọn thao tác, sau đó nhấn phím mới. Esc để hủy.</span>}
-    <button onClick={() => change(defaultControls, 1)}>Khôi phục điều khiển mặc định</button>
+    <div className="restore">{error || failed ? <span role="alert">{display(error ? error + '. Esc để hủy.' : 'Không lưu được. Phím cũ vẫn có hiệu lực.')}</span> :
+      <span>{t("Chọn thao tác, sau đó nhấn phím mới. Esc để hủy.")}</span>}
+    <button onClick={() => change(defaultControls, 1)}>{t("Khôi phục điều khiển mặc định")}</button>
   </div></section>
 }

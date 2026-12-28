@@ -1,3 +1,4 @@
+import { t, display, number } from './i18n/messages'
 import { locale } from './i18n/locale'
 import { PanelTitle,Toast, Warning } from './cozy/Cozy'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -24,11 +25,11 @@ export function saveFailure(session: FarmSession) {
 
 function Summary({ data, label, date }: { data: Farm; label: string; date?: number | undefined }) {
   return <div className="save-summary">
-    <b>{label}</b>
-    {date !== undefined && <span>{new Date(date).toLocaleString(locale)}</span>}
-    <span>{data.money} xu · {Math.floor(data.farmClock / 60)} phút canh tác</span>
-    <span>{Object.keys(data.plots).length} ô đất · {data.herd.animals.length} con</span>
-    {data.pendingCatch && <b>Có cá chờ quyết định</b>}
+    <b>{display(label)}</b>
+    {date !== undefined && <span>{display(new Date(date).toLocaleString(locale))}</span>}
+    <span>{number(data.money)} {t("xu ·")} {number(Math.floor(data.farmClock / 60))} {t("phút canh tác")}</span>
+    <span>{number(Object.keys(data.plots).length)} {t("ô đất ·")} {number(data.herd.animals.length)} {t("con")}</span>
+    {data.pendingCatch && <b>{t("Có cá chờ quyết định")}</b>}
   </div>
 }
 export function Saves({ session, back }: { session: FarmSession; back: () => void }) {
@@ -56,11 +57,11 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
   if (session.status === 'locked')
     return (
       <div className="saves">
-        <h2 id="pause-heading">Chỉ xem</h2>
-        <p>Đóng thẻ đang quản lý nông trại rồi tải lại để lưu.</p>
-        <button onClick={() => location.reload()}>Tải lại</button>
+        <h2 id="pause-heading">{t("Chỉ xem")}</h2>
+        <p>{t("Đóng thẻ đang quản lý nông trại rồi tải lại để lưu.")}</p>
+        <button onClick={() => location.reload()}>{t("Tải lại")}</button>
         <button className="quiet" onClick={back}>
-          Quay lại
+          {t("Quay lại")}
         </button>
       </div>
     )
@@ -101,21 +102,21 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
       }}>
       {choice ? (
         <>
-          <Warning/><h2 id="pause-heading">{choice.title}</h2>
+          <Warning/><h2 id="pause-heading">{display(choice.title)}</h2>
           <section className="save-diff">
             {session.hasSave ? <Summary data={session.journalFarm} date={session.savedAt} label="Bản sẽ bị thay"/> :
-              <div className="save-summary">{saveFailure(session)}</div>}
+              <div className="save-summary">{display(saveFailure(session))}</div>}
             <Summary data={choice.data} label={choice.source} date={choice.savedAt}/>
           </section>
-          <p>Thay toàn bộ nông trại. Giữ cài đặt máy. {choice.data.pendingCatch ?
-            'Quyết định cá trước khi chơi.' : 'Về menu chính, tiếp tục trong nhà gỗ.'}</p>
+          <p>{t("Thay toàn bộ nông trại. Giữ cài đặt máy.")} {display(choice.data.pendingCatch ?
+            'Quyết định cá trước khi chơi.' : 'Về menu chính, tiếp tục trong nhà gỗ.')}</p>
           <div className="pair"><button
             className="quiet"
             disabled={busy}
             data-dismiss="" ref={cancel}
             onClick={dismiss}
           >
-            Hủy
+            {t("Hủy")}
           </button>
           <button className="danger"
             disabled={busy}
@@ -126,18 +127,18 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
               })
             }
           >
-            Xác nhận thay thế
+            {t("Xác nhận thay thế")}
           </button></div>
         </>
       ) : (
         <>
           <PanelTitle name="chest" title="Lưu & khôi phục" back={()=>{ if(!running.current) back() }}/>
-          <div className="pages"><div className="now"><div><strong>Tiến trình</strong><p>
-            {failed
+          <div className="pages"><div className="now"><div><strong>{t("Tiến trình")}</strong><p>
+            {display(failed
               ? 'Đã dừng ghi. ' + saveFailure(session)
-              : 'Tự lưu khi chơi và sau mỗi giao dịch. Tệp JSON chỉ chứa tiến trình nông trại.'}
+              : 'Tự lưu khi chơi và sau mỗi giao dịch. Tệp JSON chỉ chứa tiến trình nông trại.')}
           </p></div>
-          {failed && <button disabled={busy} onClick={() => location.reload()}>Tải lại</button>}
+          {failed && <button disabled={busy} onClick={() => location.reload()}>{t("Tải lại")}</button>}
           {!failed && (
             <button data-source="manual" className="primary"
               disabled={busy}
@@ -147,12 +148,12 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                 )
               }
             >
-              Lưu ngay
+              {t("Lưu ngay")}
             </button>
           )}
-          </div><strong>Bản lưu trên máy</strong><div className="pair">
+          </div><strong>{t("Bản lưu trên máy")}</strong><div className="pair">
           {session.damaged !== undefined ? (
-            <button disabled={busy} onClick={() => download(session.damaged!, 'damaged')}>Xuất dữ liệu lỗi</button>
+            <button disabled={busy} onClick={() => download(session.damaged!, 'damaged')}>{t("Xuất dữ liệu lỗi")}</button>
           ) : session.hasSave && (
             <button data-source="export"
               disabled={busy}
@@ -165,7 +166,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                 )
               }
             >
-              Xuất bản lưu
+              {t("Xuất bản lưu")}
             </button>
           )}
           {session.canReplace && (
@@ -187,18 +188,18 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                 }}
               />
               <button data-source="import" disabled={busy} onClick={() => file.current?.click()}>
-                Nhập bản lưu
+                {t("Nhập bản lưu")}
               </button>
             </>
           )}
           </div>
           {session.canReplace && <>
-            <strong>Khôi phục</strong><div className="pair">
+            <strong>{t("Khôi phục")}</strong><div className="pair">
               <button data-source="previous" disabled={busy} className="quiet" onClick={() => restore(false)}>
-                Bản lưu liền trước
+                {t("Bản lưu liền trước")}
               </button>
               <button data-source="checkpoint" disabled={busy} className="quiet" onClick={() => restore(true)}>
-                Bản trước khi thay thế
+                {t("Bản trước khi thay thế")}
               </button></div>
               <button
                 data-source="new"
@@ -210,14 +211,14 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                   setChoice({ title: 'Tạo nông trại mới?', source: 'Nông trại mới', data: createFarm() })
                 }}
               >
-                Tạo nông trại mới
+                {t("Tạo nông trại mới")}
               </button>
             </>
           }
           </div>
         </>
       )}
-      <Toast>{busy ? 'Đang xử lý…' : message}</Toast>
+      <Toast>{display(busy ? 'Đang xử lý…' : message)}</Toast>
     </div>
   )
 }
