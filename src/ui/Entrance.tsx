@@ -1,3 +1,4 @@
+import { NavIcon } from './cozy/Controls'
 import { t, display } from './i18n/messages'
 import { LanguageButton } from './Language'
 import { Component, type ReactNode } from 'react'
@@ -16,9 +17,9 @@ export function Entrance({language,play,settings,about,confirm,start,busy,hidden
       <h1><span>Slow Life<Picture name="leaves"/></span><strong>Lakeside Farm Retreat</strong></h1>
       <dialog className="cozy landing" open aria-label={t("Menu chính")}>
         <button aria-label={t("Tiếp tục")} className={saved?'primary':''} disabled={!saved} onClick={()=>start(false)}>
-          <Picture name="home"/>{t("Tiếp tục")}</button>
+          <Picture name="home"/>{t("Tiếp tục")}{saved && <NavIcon name="next"/>}</button>
         <button aria-label={t("Chơi mới")} className={saved?'':'primary'} onClick={saved ? confirm : ()=>start(true)}>
-          <Picture name="sprout"/>{t("Chơi mới")}</button>
+          <Picture name="sprout"/>{t("Chơi mới")}{!saved && <NavIcon name="next"/>}</button>
         <button data-return="settings" onClick={settings}><Picture name="gear"/>{t("Cài đặt")}</button>
         <button data-return="about" onClick={about}><Picture name="book"/>{t("Giới thiệu")}</button>
         <Picture name="flowers"/>

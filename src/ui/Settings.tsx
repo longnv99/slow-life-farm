@@ -1,3 +1,4 @@
+import { NavIcon, CozySelect } from './cozy/Controls'
 import { decimal, duration, t, display, number } from './i18n/messages'
 import { picker } from './i18n/picker'
 import { LanguageButton } from './Language'
@@ -43,9 +44,9 @@ export function Settings({ language,settings:s,configure,group,select,back,sessi
         {groups.map((g,i)=><button key={g} aria-pressed={i===group} onClick={()=>select(i)}>
           <Picture name={symbols[i]!}/>{display(g)}</button>)}
       </div>
-      <label className="category"><Picture name={symbols[group]!}/><select aria-label={t("Nhóm cài đặt")} value={group}
+      <label className="category"><Picture name={symbols[group]!}/><CozySelect aria-label={t("Nhóm cài đặt")} value={group}
         onChange={e=>select(Number(e.target.value))}>
-        {groups.map((g,i)=><option key={g} value={i}>{display(g)}</option>)}</select></label>
+        {groups.map((g,i)=><option key={g} value={i}>{display(g)}</option>)}</CozySelect></label>
       <section key={group} className={'settings-body group-'+group}>
         <h3>{display(headings[group])}</h3>
         {error && <p role="alert">{t("Không lưu được. Âm thanh và rung chỉ áp dụng trong phiên này. Các cài đặt khác giữ nguyên.")}</p>}
@@ -54,25 +55,25 @@ export function Settings({ language,settings:s,configure,group,select,back,sessi
         {group===0 && <>
           <Row title={picker()[0]}><LanguageButton open={language}/></Row>
           <Row title="Tốc độ nông trại" hint={inMenu?'Thay đổi khi đang chơi.':undefined}>
-            <select aria-label={t("Tốc độ nông trại")} disabled={inMenu} value={farm.speed}
+            <CozySelect aria-label={t("Tốc độ nông trại")} disabled={inMenu} value={farm.speed}
               onChange={e=>session.changeSpeed(speeds[e.target.selectedIndex]!)}>
-              {speeds.map(n=><option key={n} value={n}>{n}{t("×")}</option>)}</select>
+              {speeds.map(n=><option key={n} value={n}>{n}{t("×")}</option>)}</CozySelect>
           </Row>
           <Row title="Thời gian canh tác">{duration(Math.floor(farm.farmClock/60),"minute")} {duration(farm.farmClock%60,"second")}</Row>
-          <Row title="Thời tiết & giờ"><button data-return="weather" onClick={weather}>{display(source)} ›</button></Row>
+          <Row title="Thời tiết & giờ"><button data-return="weather" onClick={weather}>{display(source)}<NavIcon name="next"/></button></Row>
           <Toggle title="Hỗ trợ câu" value={s.assist} change={()=>configure({assist:!s.assist})}/>
           <Toggle title="Gợi ý dụng cụ" value={c.toolHelp} change={()=>change({toolHelp:!c.toolHelp})}
             hint="Khi tay trống, nhấn tương tác để cầm dụng cụ gợi ý."/>
         </>}
         {group===1 && <>
           <Row title="Chất lượng" hint={inMenu ? 'Áp dụng khi vào game' : t('Đang dùng ·')+' '+display(quality)}>
-            <select aria-label={t("Chất lượng đồ họa")} value={s.quality}
+            <CozySelect aria-label={t("Chất lượng đồ họa")} value={s.quality}
               onChange={e=>configure({quality:e.target.value as Device['quality']})}>
               <option value="auto">{t("Tự động")}</option>
               <option value="low">{t("Thấp")}</option>
               <option value="medium">{t("Vừa")}</option>
               <option value="high">{t("Cao")}</option>
-            </select>
+            </CozySelect>
           </Row>
           <Row title="Góc nhìn dọc"><label className="meter">{number(s.fov)}°
             <Slider aria-label="Góc nhìn dọc" min={cameraMotion.minFov} max={cameraMotion.maxFov}
@@ -95,28 +96,28 @@ export function Settings({ language,settings:s,configure,group,select,back,sessi
           <Row title="Góc nhìn bằng chuột" hint={c.mouseLook
             ? 'Nhấp vào cảnh để bắt đầu. Nhấn Esc để thả chuột.'
             : 'Chọn Nhìn tự do để xoay mà không cần giữ chuột.'}>
-            <select aria-label={t("Góc nhìn bằng chuột")} value={c.mouseLook ? 'free' : 'drag'}
+            <CozySelect aria-label={t("Góc nhìn bằng chuột")} value={c.mouseLook ? 'free' : 'drag'}
               onChange={e=>change({mouseLook:e.target.value === 'free'})}>
               <option value="drag">{t("Kéo để nhìn")}</option>
               <option value="free">{t("Nhìn tự do")}</option>
-            </select>
+            </CozySelect>
           </Row>
           {sensitivity('Độ nhạy camera chuột',s.sensitivity,sensitivity=>configure({sensitivity}))}
           {sensitivity('Độ nhạy vuốt',c.touchSensitivity,touchSensitivity=>change({touchSensitivity}))}
           {([['toggleRun','Chạy','Bật/tắt','Giữ'],['toggleUse','Tưới và thu','Bật/tắt','Giữ'],
              ['leftHanded','Cần đi','Bên phải','Bên trái'],['shortStick','Hành trình','Ngắn','Chuẩn']] as const)
             .map(([key,title,on,off])=><Row key={key} title={title}>
-              <button aria-label={display(title)} aria-description={display(c[key]?on:off)} onClick={()=>change({[key]:!c[key]})}>{display(c[key]?on:off)} ›</button></Row>)}
+              <button aria-label={display(title)} aria-description={display(c[key]?on:off)} onClick={()=>change({[key]:!c[key]})}>{display(c[key]?on:off)}<NavIcon name="next"/></button></Row>)}
           <div className="control-links">
             <button data-return="layout" onClick={layout}>{t("Bố cục cảm ứng")}</button>
             <button data-return="keys" onClick={keys}><Picture name="controls"/>{t("Đổi phím")}</button>
           </div>
         </>}
         {group===4 && <>
-          <Row title="Giảm chuyển động toàn cục"><select aria-label={t("Giảm chuyển động toàn cục")}
+          <Row title="Giảm chuyển động toàn cục"><CozySelect aria-label={t("Giảm chuyển động toàn cục")}
             value={s.reduction} onChange={e=>configure({reduction:e.target.value as Reduction})}>
             <option value="system">{t("Theo hệ điều hành")}</option><option value="on">{t("Bật")}</option><option value="off">{t("Tắt")}</option>
-          </select></Row>
+          </CozySelect></Row>
           {s.legacy && <p>{t("Đã giữ lựa chọn cũ cho toàn game. Để chỉ giảm rung, chọn Tắt ở trên và bật Giảm rung camera.")}</p>}
           {limited && <p role="status">{t("Đang giảm theo")} {display(s.reduction === 'system' ? 'hệ điều hành' : 'cài đặt toàn cục')}{t(". Cảnh thức giấc dùng hình tĩnh khi bật. Các lựa chọn riêng được giữ lại. Chọn Tắt để dùng từng lựa chọn.")}</p>}
           <Toggle title="Rung thiết bị" value={s.haptics} change={()=>configure({haptics:!s.haptics})}
@@ -157,21 +158,21 @@ export function TouchLayout({settings,configure,error,back}:Pick<Props,'settings
         const position=`${part}Position` as const
         return <div className="touch-options" key={part}>
           <Row title={'Cỡ '+name}>
-            <select aria-label={display('Cỡ '+name)} value={layout[size]}
+            <CozySelect aria-label={display('Cỡ '+name)} value={layout[size]}
               onChange={e=>change({layout:{...layout,[size]:Number(e.target.value)}})}>
               <option value="-1">{t("Gọn")}</option><option value="0">{t("Chuẩn")}</option><option value="1">{t("Lớn")}</option>
-            </select>
+            </CozySelect>
           </Row>
           <Row title={'Vị trí '+name}>
-            <select aria-label={display('Vị trí '+name)} value={layout[position]}
+            <CozySelect aria-label={display('Vị trí '+name)} value={layout[position]}
               onChange={e=>change({layout:{...layout,[position]:e.target.value}})}>
               <option value="corner">{t("Ở góc")}</option><option value="high">{t("Cao hơn")}</option><option value="inset">{t("Vào trong")}</option>
-            </select>
+            </CozySelect>
           </Row>
         </div>
       })}
       <Row title="Cần đi"><button aria-label={t("Cần đi")} aria-description={display(c.leftHanded?'Bên phải':'Bên trái')} onClick={()=>change({leftHanded:!c.leftHanded})}>
-        {display(c.leftHanded?'Bên phải':'Bên trái')} ›</button></Row>
+        {display(c.leftHanded?'Bên phải':'Bên trái')}<NavIcon name="next"/></button></Row>
       <button onClick={()=>change({layout:defaultLayout,leftHanded:false})}>{t("Đặt lại bố cục")}</button>
     </section>
   </>

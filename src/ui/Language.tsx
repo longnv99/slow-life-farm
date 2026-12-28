@@ -1,3 +1,4 @@
+import { NavIcon } from './cozy/Controls'
 import { useEffect } from 'react'
 import { cacheTranslations } from './i18n/catalogues'
 import { t, display } from './i18n/messages'
@@ -13,28 +14,28 @@ function Globe() {
 }
 export function LanguageButton({open}:{open:()=>void}) {
   return <button className="language-button" data-return="language" aria-label={picker()[0]+' · '+languages[locale]} onClick={open}>
-    <Globe/>{languages[locale]}<b aria-hidden="true">›</b>
+    <Globe/>{languages[locale]}<NavIcon name="next"/>
   </button>
 }
 export function Language({back}:{back:()=>void}) {
   useEffect(()=>{ void cacheTranslations() },[])
   const [title,auto,done,close,warning] = picker()
   return <>
-    <div className="language-head"><Globe/><h2 id="pause-heading">{title}</h2><button aria-label={display(close)} onClick={back}>{t("×")}</button></div>
+    <div className="language-head"><Globe/><h2 id="pause-heading">{title}</h2><button aria-label={display(close)} onClick={back}><NavIcon name="close"/></button></div>
     <section>
       {(['auto',...locales] as const).map(code => {
         const selected = choice===code
         return <button key={code} className={selected?'primary':''} aria-pressed={selected} onClick={()=>choose(code)}>
           {code==='auto'? <><Picture name="gear"/>{auto}</> :
             <><small aria-hidden="true">{code.slice(0,2).toUpperCase()}</small><span lang={code}>{languages[code]}</span></>}
-          {selected && <b aria-hidden="true">✓</b>}
+          {selected && <NavIcon name="check"/>}
         </button>
       })}
     </section>
     <div className="language-foot">
       {temporary ? <span role="alert">{warning}</span> :
         <div><Picture name="home"/>{t("Tiếp tục")}<Picture name="sprout"/>{t("Chơi mới")}<Picture name="gear"/>{t("Cài đặt")}</div>}
-      <button className="primary" onClick={back}>{done} <b aria-hidden="true">✓</b></button>
+      <button className="primary" onClick={back}>{done} <NavIcon name="check"/></button>
     </div>
     <Picture name="flowers"/>
   </>

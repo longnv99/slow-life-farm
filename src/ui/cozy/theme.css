@@ -58,7 +58,7 @@ dialog.cozy button.danger { background:#7a351c }
   transform:rotate(45deg); box-shadow:0 0 0 1px var(--ink);
 }
 dialog.cozy:is(.cook,.market,.landed,.records) button.primary:disabled,
-dialog.cozy :is(:disabled,[aria-disabled=true]) { opacity:1; background:#e5dcc6; color:#565242; box-shadow:none; cursor:default; text-shadow:none }
+dialog.cozy :is(:disabled,[aria-disabled=true]) { opacity:1; background:#e5dcc6; color:#565242; box-shadow:none; cursor:not-allowed; text-shadow:none }
 @media (hover:hover) {
   dialog.cozy button:enabled:not([aria-disabled=true]):hover { box-shadow:var(--rim),inset 0 0 0 2px #987035,var(--lift); transform:translateY(-1px) }
 }
@@ -178,7 +178,7 @@ dialog.cozy .restore button {width:300px}
   .settings-pane {display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
   .settings-nav {display:none}
   .cozy .category {display:flex;align-items:center;position:relative;margin:19px 18px 0}
-  .cozy .category img {position:absolute;left:12px;z-index:1;width:34px}
+  .cozy .category img {pointer-events:none;position:absolute;left:12px;z-index:1;width:34px}
   .category select {width:100%;height:55px;background:linear-gradient(#506633,#263f25);color:#fff8de;padding-left:60px;font-weight:bold}
   .category option {color:#19351f;background:#fff8e7}
   .settings-body {padding:26px 18px 12px}
@@ -279,18 +279,6 @@ main[data-reduced=true] dialog.cozy button {transition:none}
 main[data-reduced=true] dialog.cozy button.rocker::after {transition:none}
 dialog.cozy .restore [role=alert] {color:#79241b}
 
-@media (forced-colors:none) {
-  main dialog.cozy.settings :is(.setting-row,.category,.touch-options) select {
-    appearance:none;
-    padding-right:29px;
-    background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),
-      linear-gradient(135deg,currentColor 49%,transparent 51%),var(--paper);
-    background-position:right 16px center,right 11px center,center;
-    background-size:5px 5px,5px 5px,100% 100%;
-    background-repeat:no-repeat;
-  }
-  main dialog.cozy.settings .category select {--paper:linear-gradient(#506633,#263f25)}
-}
 /* The 44px hit box stays fixed. Draw interaction rings on the actual track. */
 html main dialog.cozy[open] button.rocker[aria-pressed]:is(:hover,:active,:focus-visible) {
   box-shadow:none;outline:none;transform:none;

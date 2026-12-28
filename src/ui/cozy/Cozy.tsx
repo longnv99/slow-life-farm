@@ -1,3 +1,4 @@
+import { NavIcon } from './Controls'
 import { t, display } from '../i18n/messages'
 import { useCompact } from '../viewport'
 import { useLayoutEffect, useRef, type CSSProperties, type ComponentProps, type ReactNode } from 'react'
@@ -73,7 +74,7 @@ export function PanelTitle({ name, title, back, children, label = 'Quay lại' }
   return <div className="panel-title">
     <h2 id="pause-heading"><Picture name={name}/>{display(title)}</h2>
     {display(children)}
-    <button className="back" onClick={back}>{useCompact() ? <Picture name="backGold"/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>}{display(label)}</button>
+    <button className="back" onClick={back}><NavIcon name="back"/>{display(label)}</button>
   </div>
 }
 
