@@ -1,5 +1,13 @@
 # Asset manifest
 
+## 11.6 · D150
+
+[Font và license theo SHA-256](evidence/11.6/manifest.json) · [Cmap](evidence/11.6/glyphs.json) · [Ảnh và clip Chromium](evidence/11.6/review.html) ngoài dist. Slow-Life-Mali-Preview.zip do chủ dự án cung cấp làm mẫu.
+
+- Fontsource @fontsource/mali 6.0.1, [Mali](../public/mali.txt) nguyên WOFF2 theo Unicode 500/600/700. Giữ [Lobster Two](../public/Lobster-Two.txt) 700 italic cho logo.
+- Fontsource 6.0.0 [Zen Maru Gothic](../public/zen-maru-gothic.txt) 500, [Jua](../public/jua.txt) 400 và [ZCOOL KuaiLe](../public/zcool-kuaile.txt) 400. Mỗi font dùng một mặt tĩnh cho các mức UI. Subset bằng pyftsubset theo chữ trong bảng đích, tên ngôn ngữ, nhãn và ASCII, giữ layout, bỏ hinting, xuất WOFF2. Tất cả SIL OFL 1.1. [Credits](../public/credits.txt). Thay Be Vietnam Pro trong build.
+
+
 ## 11 và 12A · D149
 
 [Manifest 833eced](evidence/12A/hotfix/manifest.json) thay HTML và hai chunk JS so với D148. 62 tệp còn lại khớp từng SHA-256. Không thay asset, giấy phép hay dependency. [Chẩn đoán và bản thử riêng](evidence/11/hotfix/README.md) giữ ngoài dist mọi tệp QA.
@@ -68,7 +76,7 @@
 ## 10.1 · D133 · Phạm vi trong game
 
 - [20 WebP](../src/ui/cozy/) lấy theo tọa độ [icons.js](evidence/10.1/soft-glass/icons.js) từ tools, produce và details trong [nguồn đã duyệt](evidence/10.1/soft-glass/system.md). Cắt từng ô giữ alpha, thu cạnh dài tối đa 208 px, riêng hoa 204 và cặp dâu 310, WebP 87. Huy hiệu [crest.svg](../src/ui/cozy/crest.svg) dùng hình học gốc. ImageGen và SVG theo quyền ở vòng 2. Không bổ sung tranh bên thứ ba. Giữ hình game cho cá, món ăn, trứng vịt, len, sữa dê. Xét lại quyền phát hành và độ rõ trên thiết bị đích trước release.
-- [Be Vietnam Pro](../src/ui/cozy/fonts/) 500/700, mỗi độ đậm gồm Latin và Vietnamese từ Fontsource 5.3.1, giữ nguyên WOFF2 và [SIL OFL 1.1](../public/Be-Vietnam-Pro.txt). Vite phân giải URL trong CSS và hình theo nội dung đã mở. Không dùng Lobster Two, nền tĩnh hay mã review. [Chi phí](evidence/10.1/implementation/README.md).
+- [Be Vietnam Pro](../src/ui/cozy/fonts/) 500/700, mỗi độ đậm gồm Latin và Vietnamese từ Fontsource 5.3.1, giữ nguyên WOFF2 và [SIL OFL 1.1](evidence/10.1/soft-glass/assets/fonts/Be-Vietnam-Pro.txt). Vite phân giải URL trong CSS và hình theo nội dung đã mở. Không dùng Lobster Two, nền tĩnh hay mã review. [Chi phí](evidence/10.1/implementation/README.md).
 
 ## 10.1 vòng 2 · D131 · Cozy Soft Glass
 

@@ -1,0 +1,543 @@
+{
+  "base": "f4c58a8",
+  "baseFontBytes": 114192,
+  "baseDistBytes": 3741991,
+  "fontBytes": 495596,
+  "distBytes": 4626165,
+  "fonts": [
+    {
+      "path": "src/ui/cozy/fonts/jua.woff2",
+      "bytes": 61720,
+      "sha256": "fbe196e458f1a0aedcd75cccfb0c08fdfbcfd2200308dfa36086d8b71fcee650"
+    },
+    {
+      "path": "src/ui/cozy/fonts/lobster-two-latin-700-italic.woff2",
+      "bytes": 45508,
+      "sha256": "e55a402b7caa9098a14bf4372b6d1bce3e35443f20217379997555ae369617a1"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-extra-500-normal.woff2",
+      "bytes": 6140,
+      "sha256": "f7bfecc6e3ff94f403cf1065918a2df2f03476f059b080fc0b9f5290e8607544"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-extra-600-normal.woff2",
+      "bytes": 6236,
+      "sha256": "9c7f31697751d814519786250e01c276a23ef23a67a8340fe634a014881b3298"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-extra-700-normal.woff2",
+      "bytes": 5964,
+      "sha256": "bb0f2fa841c2dbf7fdd1b349ba4e4ad1df50b8dc0ea2e68439eedacd232e09f6"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-latin-500-normal.woff2",
+      "bytes": 18776,
+      "sha256": "6b05c356219435c412a4408e286eb88329ce0e25475d0584966b1922f0297901"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-latin-600-normal.woff2",
+      "bytes": 18836,
+      "sha256": "60f7d295664283b39dd6cbff6e780cb61cd62cb8e12f3488b23842d515a7141d"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-latin-700-normal.woff2",
+      "bytes": 18416,
+      "sha256": "5f5d3daf2e510c30e6ae45b0d3186288327a496ec6c52c4adc9de1801141a2ad"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-latin-ext-500-normal.woff2",
+      "bytes": 14140,
+      "sha256": "fa334539fd00ca38bc425c0b5c08cc70ce37d25049bc50d6438bae6e6013059c"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-latin-ext-600-normal.woff2",
+      "bytes": 14192,
+      "sha256": "ce2e474444e968e0c01c4c101d96d98b6b7ca2a3103613fc89d4234e8ebaddeb"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-latin-ext-700-normal.woff2",
+      "bytes": 14008,
+      "sha256": "517fd560c95581a8472ea42ea7090577c24f27aba58914da62dab4f4545b1c55"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-thai-500-normal.woff2",
+      "bytes": 14352,
+      "sha256": "ecc3400ce416579d1077a561538007122783ada506e436d9867f4ea9d969187f"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-thai-600-normal.woff2",
+      "bytes": 14196,
+      "sha256": "113b6f08bb6ab5565a0051aa1ec18373c6cae45bb80a8784f7e0647e7bbaccb9"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-thai-700-normal.woff2",
+      "bytes": 13588,
+      "sha256": "88b1bfc533ac31e8007f15adfdd12da9e775d7440eba439f6cfe5ce7c9850973"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-vietnamese-500-normal.woff2",
+      "bytes": 4904,
+      "sha256": "3d452477260eaeb6a8dfd1b632628d7af9950b6f60a314beae1025a8da4b81d9"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-vietnamese-600-normal.woff2",
+      "bytes": 4968,
+      "sha256": "bb2c39ffc6ac4f1e7c864af72a5157c5ec6873c20bf976d4884929ed21e1c219"
+    },
+    {
+      "path": "src/ui/cozy/fonts/mali-vietnamese-700-normal.woff2",
+      "bytes": 4740,
+      "sha256": "0ae553ed9a59559a9f2cc0fd30d2159c3198885d366e1559753ac2c5b938ca70"
+    },
+    {
+      "path": "src/ui/cozy/fonts/zcool-kuaile.woff2",
+      "bytes": 90328,
+      "sha256": "7b8d9795d2f7ae5615b2d73b62fc161785a60643c2ace496992ac3c27ec763b8"
+    },
+    {
+      "path": "src/ui/cozy/fonts/zen-maru-gothic.woff2",
+      "bytes": 124584,
+      "sha256": "4c68ebc84d168b560511ae3b3ac2d59c201c67f76ed1d31bb46172f31dfe42cc"
+    }
+  ],
+  "licenses": [
+    {
+      "path": "public/mali.txt",
+      "bytes": 4380,
+      "sha256": "b4e2db3db31484dda996c3f53d440093d8340a19dd24d1c98fecaef7a2364dbf"
+    },
+    {
+      "path": "public/jua.txt",
+      "bytes": 4341,
+      "sha256": "37c7903f9c06b3c7935ea3f28f1dbf01f2fe45696da6b7eef5942ec61f4c1c09"
+    },
+    {
+      "path": "public/zen-maru-gothic.txt",
+      "bytes": 4401,
+      "sha256": "9e20355e619c79b80faa607a8fd137d07dd6e33535d1a29ac27116dfbf88b696"
+    },
+    {
+      "path": "public/zcool-kuaile.txt",
+      "bytes": 4397,
+      "sha256": "91ef06981e715027e93a66e95fe827db07c4c959dbca164489509febc0dfe400"
+    },
+    {
+      "path": "public/Lobster-Two.txt",
+      "bytes": 4773,
+      "sha256": "074d729e33f888216435667cc2714903a9392620158f6cb103c0aa0fa4f7309d"
+    }
+  ],
+  "dist": [
+    {
+      "path": "dist/Lobster-Two.txt",
+      "bytes": 4773,
+      "sha256": "074d729e33f888216435667cc2714903a9392620158f6cb103c0aa0fa4f7309d"
+    },
+    {
+      "path": "dist/assets/Lake-Dp60kdEg.js",
+      "bytes": 1242709,
+      "sha256": "dff5faeba219f0a57e5f50ab143ffc21073a3d8e9e4c6e6b81e1016df79e45d9"
+    },
+    {
+      "path": "dist/assets/backGold-CjwvCkGU.webp",
+      "bytes": 6404,
+      "sha256": "473890cac89a21868986a3f52063394c25719d1e4a6b3098df4c88b553b91159"
+    },
+    {
+      "path": "dist/assets/bag-CkyydJsS.webp",
+      "bytes": 17440,
+      "sha256": "df9df9947c2b88f4c587ce5d42362f4000aafaf6c046f373698010fbf3e76d19"
+    },
+    {
+      "path": "dist/assets/basket-BL73vpU8.webp",
+      "bytes": 20678,
+      "sha256": "80eb4db21bfbdc05bc84326d39a0a6c19cbed10bb6de9fb4c6ccac7dfcc1b237"
+    },
+    {
+      "path": "dist/assets/berries-CYU8vdD_.webp",
+      "bytes": 39476,
+      "sha256": "21e04a67bb206dd7c775c55e703ee8eb9880507828854fb6cc77b1042c3dd1bc"
+    },
+    {
+      "path": "dist/assets/book-CBZ7wenB.webp",
+      "bytes": 17298,
+      "sha256": "69c2f6cd5911c51297659e152c395a644918d3248ba08b06a584fc4b349b67b1"
+    },
+    {
+      "path": "dist/assets/cabbage-CRbgnF4l.webp",
+      "bytes": 17828,
+      "sha256": "3b5f864bf664eedf0b476e66feb8967e5d1546ce537ce882157a4977eb901043"
+    },
+    {
+      "path": "dist/assets/cancelGold-Bp08Ytfe.webp",
+      "bytes": 9250,
+      "sha256": "1c66eece2e4dee1c1902d09b074f7e41978cdcedb3d4cc610db2b4f9c9283047"
+    },
+    {
+      "path": "dist/assets/carrot-BQYVashv.webp",
+      "bytes": 17490,
+      "sha256": "aa176dea59c5706822f3c301ba4516a6434cdffcfba061d8e3098579ff2c9542"
+    },
+    {
+      "path": "dist/assets/chest-DYu34b1k.webp",
+      "bytes": 16294,
+      "sha256": "6a44be4bdacf6c0efd874ddc24f212799220f07dd8ecadc018d1b28eac0431f0"
+    },
+    {
+      "path": "dist/assets/closedGold-B6lshsPZ.webp",
+      "bytes": 7424,
+      "sha256": "cc0446e424bf29b80e053ed4f3b2505d295bbf8ed7a32118c63936e2bd0f5924"
+    },
+    {
+      "path": "dist/assets/coin-BZ7n8hrf.webp",
+      "bytes": 15718,
+      "sha256": "40ab2396c8410f1e4c6f7983658e60782b9adcd6ab39b3a1939277549cb6e8f7"
+    },
+    {
+      "path": "dist/assets/controls-D5izNIff.webp",
+      "bytes": 9916,
+      "sha256": "6c1c0f27ae876a54c69bd27fc7225ee3db81f2b237932a5b43855da332a65190"
+    },
+    {
+      "path": "dist/assets/egg-BCMLUEJN.webp",
+      "bytes": 10188,
+      "sha256": "9eb214d70662f0623fdba7dd1e0a9d7084f8d15985c2134e264b93d1656e6347"
+    },
+    {
+      "path": "dist/assets/expandGold-BX8LIl95.webp",
+      "bytes": 9600,
+      "sha256": "4afeede7c89e1e3ad1b58900ff5403db0303ffb565ac6c7b04b2a04e8afb807b"
+    },
+    {
+      "path": "dist/assets/eyeGold-C2PnyZoA.webp",
+      "bytes": 7788,
+      "sha256": "15e83c0099a82df9248cf7300b296e75c73045487368a1ce421c6b1f7e73c387"
+    },
+    {
+      "path": "dist/assets/feather-Dlk6KUeM.webp",
+      "bytes": 15412,
+      "sha256": "add5d74552241da1920f0b64089d4ee7da0cd54be195b78d64feec875cde3b42"
+    },
+    {
+      "path": "dist/assets/fertilizer-Dsc_gdCl.webp",
+      "bytes": 19186,
+      "sha256": "f4b663b783eb7a3ec60fd44cfc01c70255b6b9b808fae59ce938702f1181671b"
+    },
+    {
+      "path": "dist/assets/fish-D3_v6WtR.webp",
+      "bytes": 10834,
+      "sha256": "b3f3cd75d3249f5bc68c865527bb0f6d130eefb1e7a8e3daa2fdb7de6062f073"
+    },
+    {
+      "path": "dist/assets/flowers-Wj9uaBd5.webp",
+      "bytes": 15816,
+      "sha256": "066976887b7bb89383bd39cb7445203efd49711c3b91ea9d7e361782d5fc96aa"
+    },
+    {
+      "path": "dist/assets/gear-DnMR_BdJ.webp",
+      "bytes": 18808,
+      "sha256": "c84912904468044760fb267a6d9e8e5e80b4d894252f957e686e7e75730df511"
+    },
+    {
+      "path": "dist/assets/graphics-C5b2YAAh.webp",
+      "bytes": 20270,
+      "sha256": "403b12d59054da3885186e3416717c918feb6da9fe5cfe54526a79f821597bd4"
+    },
+    {
+      "path": "dist/assets/hand-Dndf3k1Z.webp",
+      "bytes": 12830,
+      "sha256": "838809d70a0c25e32d278f32c9b693bbde650eddfbed6965c40ead1297550551"
+    },
+    {
+      "path": "dist/assets/hen-BBIZCued.webp",
+      "bytes": 17556,
+      "sha256": "f1c124015458d8cd0f7a51b1a21cb879fe95a74e8b267cd5c7ff97d9ae5cbd09"
+    },
+    {
+      "path": "dist/assets/highlandPine-nDhTnBy7.webp",
+      "bytes": 123158,
+      "sha256": "67c63398f4dd896f3a37081aee50f225839305e6e09bd41395c1325f948f943e"
+    },
+    {
+      "path": "dist/assets/hoe-DCJ6xAx2.webp",
+      "bytes": 11908,
+      "sha256": "17438c0f5a5eff2052f09185ea94f8deeceb130eb090c7b01195f914654a8c87"
+    },
+    {
+      "path": "dist/assets/home-CWSRO6UW.webp",
+      "bytes": 21620,
+      "sha256": "fe84cfd8c1db8ae1b683c6e1690143f4a9249da6a2cceac00f2a5f063bbb98db"
+    },
+    {
+      "path": "dist/assets/index-Ck3zQY--.css",
+      "bytes": 148794,
+      "sha256": "0caf4bfb49b5649c30d82a8756792372f96c09aff138741d744b03de1b76b08a"
+    },
+    {
+      "path": "dist/assets/index-DrQM6AQU.js",
+      "bytes": 939003,
+      "sha256": "cea8b2b12643806f8c370e8d01213de42373dd702782c13df2a2d73ac4ba373a"
+    },
+    {
+      "path": "dist/assets/inspect-DHywtwqg.webp",
+      "bytes": 12532,
+      "sha256": "3131a01365b45b9e7f06a01c722af1b4dcca8fa0c04462341b6fbf7157ab12c2"
+    },
+    {
+      "path": "dist/assets/jua-BRBkLOGX.woff2",
+      "bytes": 61720,
+      "sha256": "fbe196e458f1a0aedcd75cccfb0c08fdfbcfd2200308dfa36086d8b71fcee650"
+    },
+    {
+      "path": "dist/assets/landing-D88eTowq.webp",
+      "bytes": 471646,
+      "sha256": "87d0c1336a4fa99b1e0744845a3ce620c01a4a86555e4e1b5fc7e39f3f55adaa"
+    },
+    {
+      "path": "dist/assets/leap-BPONvw8e.webp",
+      "bytes": 9238,
+      "sha256": "f178bc6cd3db8c60f8f211f6d06cbcf3ece9dab2f29760dbeef99bdbc64600b2"
+    },
+    {
+      "path": "dist/assets/leaves-CMgNB7Q1.webp",
+      "bytes": 8300,
+      "sha256": "6595ce78e04ccbc9652990151c2743f404221d624ad48d8695f0f52db6ab9a6d"
+    },
+    {
+      "path": "dist/assets/lettuce-CDPVTT8j.webp",
+      "bytes": 16996,
+      "sha256": "f9d0dbaece201ba89fd8717a734b9ee936beb20da3390267b80f87228d556423"
+    },
+    {
+      "path": "dist/assets/lobster-two-latin-700-italic-CE_ej4mO.woff2",
+      "bytes": 45508,
+      "sha256": "e55a402b7caa9098a14bf4372b6d1bce3e35443f20217379997555ae369617a1"
+    },
+    {
+      "path": "dist/assets/mali-extra-500-normal-E0EtetoF.woff2",
+      "bytes": 6140,
+      "sha256": "f7bfecc6e3ff94f403cf1065918a2df2f03476f059b080fc0b9f5290e8607544"
+    },
+    {
+      "path": "dist/assets/mali-extra-600-normal-Cplk18bx.woff2",
+      "bytes": 6236,
+      "sha256": "9c7f31697751d814519786250e01c276a23ef23a67a8340fe634a014881b3298"
+    },
+    {
+      "path": "dist/assets/mali-extra-700-normal-4x0luedn.woff2",
+      "bytes": 5964,
+      "sha256": "bb0f2fa841c2dbf7fdd1b349ba4e4ad1df50b8dc0ea2e68439eedacd232e09f6"
+    },
+    {
+      "path": "dist/assets/mali-latin-500-normal-C_JLlgWY.woff2",
+      "bytes": 18776,
+      "sha256": "6b05c356219435c412a4408e286eb88329ce0e25475d0584966b1922f0297901"
+    },
+    {
+      "path": "dist/assets/mali-latin-600-normal-CjZBmXzu.woff2",
+      "bytes": 18836,
+      "sha256": "60f7d295664283b39dd6cbff6e780cb61cd62cb8e12f3488b23842d515a7141d"
+    },
+    {
+      "path": "dist/assets/mali-latin-700-normal-Bj6SO9uT.woff2",
+      "bytes": 18416,
+      "sha256": "5f5d3daf2e510c30e6ae45b0d3186288327a496ec6c52c4adc9de1801141a2ad"
+    },
+    {
+      "path": "dist/assets/mali-latin-ext-500-normal-91fIxeS9.woff2",
+      "bytes": 14140,
+      "sha256": "fa334539fd00ca38bc425c0b5c08cc70ce37d25049bc50d6438bae6e6013059c"
+    },
+    {
+      "path": "dist/assets/mali-latin-ext-600-normal-DgRQRCkZ.woff2",
+      "bytes": 14192,
+      "sha256": "ce2e474444e968e0c01c4c101d96d98b6b7ca2a3103613fc89d4234e8ebaddeb"
+    },
+    {
+      "path": "dist/assets/mali-latin-ext-700-normal-CYY9hWVY.woff2",
+      "bytes": 14008,
+      "sha256": "517fd560c95581a8472ea42ea7090577c24f27aba58914da62dab4f4545b1c55"
+    },
+    {
+      "path": "dist/assets/mali-thai-500-normal-B3GkaCYS.woff2",
+      "bytes": 14352,
+      "sha256": "ecc3400ce416579d1077a561538007122783ada506e436d9867f4ea9d969187f"
+    },
+    {
+      "path": "dist/assets/mali-thai-600-normal-BWoUsE2z.woff2",
+      "bytes": 14196,
+      "sha256": "113b6f08bb6ab5565a0051aa1ec18373c6cae45bb80a8784f7e0647e7bbaccb9"
+    },
+    {
+      "path": "dist/assets/mali-thai-700-normal-BL27VM8g.woff2",
+      "bytes": 13588,
+      "sha256": "88b1bfc533ac31e8007f15adfdd12da9e775d7440eba439f6cfe5ce7c9850973"
+    },
+    {
+      "path": "dist/assets/mali-vietnamese-500-normal-DcJmfkxX.woff2",
+      "bytes": 4904,
+      "sha256": "3d452477260eaeb6a8dfd1b632628d7af9950b6f60a314beae1025a8da4b81d9"
+    },
+    {
+      "path": "dist/assets/mali-vietnamese-600-normal-CKfzP7kr.woff2",
+      "bytes": 4968,
+      "sha256": "bb2c39ffc6ac4f1e7c864af72a5157c5ec6873c20bf976d4884929ed21e1c219"
+    },
+    {
+      "path": "dist/assets/mali-vietnamese-700-normal-Nk1vPjDq.woff2",
+      "bytes": 4740,
+      "sha256": "0ae553ed9a59559a9f2cc0fd30d2159c3198885d366e1559753ac2c5b938ca70"
+    },
+    {
+      "path": "dist/assets/milk-CuZJOQ7v.webp",
+      "bytes": 10136,
+      "sha256": "1e5ca833671d08bf4d427d9daec35f5da12a57fbb2c0de731fa59930e5845550"
+    },
+    {
+      "path": "dist/assets/moreGold-D7P6uIMP.webp",
+      "bytes": 5626,
+      "sha256": "4559bfe99adac6974d136f7e3543e72643d6fff3664b598bb3358b04e18577fa"
+    },
+    {
+      "path": "dist/assets/pauseGold-DbzGXANk.webp",
+      "bytes": 8436,
+      "sha256": "83e8fc6bcb02724de59d936e215ac78d99ee7e28dea4d4ef059f41f7904ca97f"
+    },
+    {
+      "path": "dist/assets/playGold-ivQ94puc.webp",
+      "bytes": 7702,
+      "sha256": "d9dbb188183a56c9115364bc20840b05c1384e7c2c3705ef9448db4b307e04f7"
+    },
+    {
+      "path": "dist/assets/potato-DTWHvxW3.webp",
+      "bytes": 12944,
+      "sha256": "c54f95ddde9f91c9131c2ab1f802f5bfd0836de6278da8b856b8c17d2efcc595"
+    },
+    {
+      "path": "dist/assets/pumpkin-3bx4ddvu.webp",
+      "bytes": 17040,
+      "sha256": "4aadf19beb2108dba313e2447eb22b0198d4fe3c3653bc051b311700de8bf71c"
+    },
+    {
+      "path": "dist/assets/reelIn-CoxlZb1B.webp",
+      "bytes": 9866,
+      "sha256": "5f0ef7c1a8de97c134399d50a7b6f7b8471fc77739c85a341cacb6cffb90ee46"
+    },
+    {
+      "path": "dist/assets/resetGold-XqeYuk40.webp",
+      "bytes": 9720,
+      "sha256": "c2be183c19676fb32b5c687640144d2453884fa08c209f1c8f5be4a52cb7258b"
+    },
+    {
+      "path": "dist/assets/rod-9llUkk4-.webp",
+      "bytes": 17580,
+      "sha256": "aff0beeb56c6322cbd0101814203a5cd3d48bae76e9815278b4f05551f813f0c"
+    },
+    {
+      "path": "dist/assets/seed-jh8rCQ5l.webp",
+      "bytes": 12478,
+      "sha256": "92a228ff023ca6152f97acdab625e8b0283a355e850ed6b84a4fcb418bbc42c8"
+    },
+    {
+      "path": "dist/assets/shrinkGold-DYX16iZF.webp",
+      "bytes": 11868,
+      "sha256": "2be1eb9aaba4e85a11150cc0eee5ed4486e2a8bc0e65ae4e37b38d9b21c67598"
+    },
+    {
+      "path": "dist/assets/sound-BMoLAHPX.webp",
+      "bytes": 16716,
+      "sha256": "a64be9fd011c8fea35aab742762c776f81222d8c011a5cb1b410725b47b1893b"
+    },
+    {
+      "path": "dist/assets/sprint-bWsaTzsA.webp",
+      "bytes": 7394,
+      "sha256": "eddd05eef696d5df113722115b3828844b080c7406848a927409212ea9491254"
+    },
+    {
+      "path": "dist/assets/sprout-BJWIfA5q.webp",
+      "bytes": 17652,
+      "sha256": "464bea4d4fe73a8181f5c55bed80da8e54977e2426b6d16cc5e7654964f5e842"
+    },
+    {
+      "path": "dist/assets/storePine-D3Ses7la.webp",
+      "bytes": 289740,
+      "sha256": "19310d8200cc3cf024d929f943069c2fb5a181c6b7d74ce5780095deecbee315"
+    },
+    {
+      "path": "dist/assets/strawberry-DDrVBzPq.webp",
+      "bytes": 15730,
+      "sha256": "f218c6528e55b05fe4c90855c81e3a5a9912990aded11d3ed6b5e8488d0154f4"
+    },
+    {
+      "path": "dist/assets/sun-DZYfogRH.webp",
+      "bytes": 15256,
+      "sha256": "6a401da871ada624e9cbfc07081589e46cfafd2b99bd16355e7921a820421583"
+    },
+    {
+      "path": "dist/assets/sunflower-DkLryZVV.webp",
+      "bytes": 20108,
+      "sha256": "1a047041bf024d4c41abf11b693da1e5dbb48c7373b271d9d822b5a9fe122b2e"
+    },
+    {
+      "path": "dist/assets/tall-BXl3E-Ya.webp",
+      "bytes": 187778,
+      "sha256": "09ef8382d3d0151bfe34a08a82427fcf80a1383b96fed2208362fc5e7cc46525"
+    },
+    {
+      "path": "dist/assets/tomato-C1yIrBYG.webp",
+      "bytes": 15248,
+      "sha256": "b0bd154508b208976946ccad8af39fd62cbb5f43e7fe3bdade5589f4bf8b5102"
+    },
+    {
+      "path": "dist/assets/water-4G5jCffz.webp",
+      "bytes": 17102,
+      "sha256": "bb2488074a601bed139f4658794861c7df0a7d20929bafb5e1544e8bcabe4105"
+    },
+    {
+      "path": "dist/assets/zcool-kuaile-BvvFZ7a2.woff2",
+      "bytes": 90328,
+      "sha256": "7b8d9795d2f7ae5615b2d73b62fc161785a60643c2ace496992ac3c27ec763b8"
+    },
+    {
+      "path": "dist/assets/zen-maru-gothic-ULrp_OkF.woff2",
+      "bytes": 124584,
+      "sha256": "4c68ebc84d168b560511ae3b3ac2d59c201c67f76ed1d31bb46172f31dfe42cc"
+    },
+    {
+      "path": "dist/credits.txt",
+      "bytes": 21845,
+      "sha256": "5e56116fd461b73d13caf2d5222e6fe6717f7949e43b6736c8c1a192d34a4a37"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 586,
+      "sha256": "119a7e21f15a169eda33f23997f8bdb5932a3672008d8b890a941ab7b2e3d931"
+    },
+    {
+      "path": "dist/jua.txt",
+      "bytes": 4341,
+      "sha256": "37c7903f9c06b3c7935ea3f28f1dbf01f2fe45696da6b7eef5942ec61f4c1c09"
+    },
+    {
+      "path": "dist/lake.svg",
+      "bytes": 318,
+      "sha256": "114fce63e3028012c75c081d9b5b0d63f9006fb3ec3b3a725d582b5a2238c5fe"
+    },
+    {
+      "path": "dist/mali.txt",
+      "bytes": 4380,
+      "sha256": "b4e2db3db31484dda996c3f53d440093d8340a19dd24d1c98fecaef7a2364dbf"
+    },
+    {
+      "path": "dist/zcool-kuaile.txt",
+      "bytes": 4397,
+      "sha256": "91ef06981e715027e93a66e95fe827db07c4c959dbca164489509febc0dfe400"
+    },
+    {
+      "path": "dist/zen-maru-gothic.txt",
+      "bytes": 4401,
+      "sha256": "9e20355e619c79b80faa607a8fd137d07dd6e33535d1a29ac27116dfbf88b696"
+    }
+  ]
+}

@@ -22,6 +22,10 @@ Trạng thái và evidence theo docs/PROGRESS.md. AC domain nằm trong FARMING,
 
 Mỗi phase cần bằng chứng typecheck, lint, unit liên quan, build, browser smoke, fishing FSM, farm clock và save transaction. Áp dụng [D71](DECISIONS.md) và [T0–T3](TEST_STRATEGY.md) cho tất cả phase và bước con. Khi đóng, đối chiếu diff từ trước bước đầu với từng AC và ID, gồm các phụ thuộc gián tiếp. Ghi tách PASS tái dùng đủ điều kiện, PASS mới, FAIL, UNVERIFIED. Không miễn hành trình, ngưỡng hay thiết bị bắt buộc khi bộ chọn không tìm thấy chúng. Chỉ T3 theo bốn điều kiện của chiến lược, thông báo lý do trước. Chạy regression từ khi có module tương ứng. Trước đó ghi UNVERIFIED, giữ nguyên tiêu chí đến gate triển khai. Test seeded RNG, fake clock, double tap, full inventory, cancel, reload giữa reward, race weather. Thiết bị thật chưa đo phải ghi UNVERIFIED.
 
+## 11.6 · D150
+
+[TYPE-01, LANG-01–03](../phases/11.6-i18n.md) áp dụng xuyên suốt UI, trợ năng, nội dung động và biển. Đánh giá 11 tiếng trên desktop và mobile, kiểm đổi ngay, lưu lựa chọn, offline, font, clipping và hồi quy. [Development và Release PARTIAL](evidence/11.6/README.md). Giữ các gate đã có.
+
 ## Phân bổ gate
 
 [D75](DECISIONS.md) áp dụng hai trục kiểm thử cho mọi bước. Giữ mức sàn D71 ở cả ba nhánh T2, kể cả smoke giao dịch SAVE-01, FISH-05 và unit farm clock. P0–P2 phục vụ phát triển theo [Budget](PERFORMANCE_BUDGET.md). P3 cho nghiệm thu toàn diện 11, phát hành, thay kiến trúc render lớn hoặc yêu cầu của chủ dự án. Không dùng khoảng thời gian mục tiêu, FPS trung bình hay PASS cache để thay bằng chứng thiếu. PF-00–05, QA-01–05, REL và gate thiết bị giữ nguyên.

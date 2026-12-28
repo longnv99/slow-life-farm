@@ -784,3 +784,10 @@ Chủ dự án cho phép thực hiện liên tục 11.0A (D108), 11.0B (audit), 
 Chủ dự án giao tiếp trên PR #31, phiên cloud11, nhánh phase/11-cloud-optimization và cho phép Ready for Review khi đủ điều kiện phát triển cá nhân. Kế thừa D148. Tách việc gửi review theo D85 khỏi nghiệm thu release. Giữ PB-02, P08, PA-01 FAIL trong lịch sử, J03 mở và mọi kiểm tra cần thiết bị trong Pending Hardware QA. Không merge, deploy, publish hoặc mở 12B.
 
 [Phương án triển khai](RENDERING.md) ghi nhớ thất bại theo từng mức trong phiên Auto, chờ lâu hơn khi lặp lại và thử sớm khi sức tải cải thiện bền vững. Giữ điều kiện PF-04, ưu tiên chọn tay, không ghi thêm vào save. Xác minh lại thông số thử bằng phần cứng trước nghiệm thu.
+
+<a id="d150"></a>
+### D150 · 11.6 Typography & Multi-language · 28/12/2026
+
+Triển khai liên tục [11.6A–D](../phases/11.6-i18n.md) trên main f4c58a8 theo prototype chủ dự án duyệt. Giữ Lobster Two, Cozy Soft Glass và Mobile V3.3. Dùng Mali cùng ba font Đông Á theo ngôn ngữ. Chỉ đóng gói glyph Đông Á cần thiết, phải kiểm lại khi thêm bản dịch.
+
+Khóa nguồn tiếng Việt ở lớp trình bày để không thay ID, schema save, kinh tế hay luật chơi. Mười bảng đích đóng gói cục bộ, English dự phòng. Lựa chọn riêng trong slow-life.language. Dùng Intl cho số, thời lượng và đơn vị tiền. Với câu động cũ, ưu tiên khớp cụm dài nhất. Cách này có rủi ro giữ thứ tự từ tiếng Việt hoặc bỏ lọt cụm mới. Khi thêm nội dung cần kiểm mọi bảng, chuỗi ghép, biển, label trợ năng và glyph. Giữ Development Acceptance và Release Acceptance PARTIAL theo [bằng chứng](evidence/11.6/README.md). Giữ D149. Chưa mở 12B.

@@ -53,8 +53,13 @@
 | [10.4 · Mobile Controls & Responsive Design](../phases/10.4-mobile.md) | PARTIAL | [D144 · PR #29](#d144) · [Ảnh và đo vùng chạm](evidence/10.4/cards/review.html) · [QA mới](evidence/10.4/cards/qa.md) · [D143](#d143) · [UI-04](evidence/10.4/README.md) · [Ảnh và clip](evidence/10.4/review.html) · [QA và queue](evidence/10.4/qa.md). Đã duyệt và merge #29 tại `29e6056`. |
 | [10.5 · Accessibility & Interaction Polish](../phases/10.5-accessibility.md) | PARTIAL | [D145](#d145) · [UI-05, QA và đối chiếu 10.0](evidence/10.5/README.md) · [Ảnh và clip](evidence/10.5/review.html) · [Gate 10](evidence/10.5/gate.md) · [D146](#d146) · [D147 trên PR #30](#d147). |
 | [11 · Performance Optimization & QA](../phases/11-qa.md) | PARTIAL | [D149 · cloud11](evidence/11/hotfix/README.md) |
+| [11.6 · Typography & Multi-language](../phases/11.6-i18n.md) | PARTIAL | [D150](evidence/11.6/README.md) · [Ảnh](evidence/11.6/review.html) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
+
+### D150 · 28/12/2026 · 11.6
+
+[Quyết định](DECISIONS.md#d150) · [QA](evidence/11.6/README.md). Delta P4MQdn tại e1799e2 · 93 strategy và 548 unit qua. Chromium có 60 PASS, 4 FAIL, 93 DEFERRED_HARDWARE, 0 UNVERIFIED. P1 garden chờ GPU. D149 giữ nguyên. Theo dõi REL-01. Chờ duyệt lời dịch, gameplay và thiết bị. Chưa Ready.
 
 ### D149 · 27/12/2026 · Final hotfix PR #31
 

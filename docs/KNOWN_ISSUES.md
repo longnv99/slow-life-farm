@@ -1,4 +1,9 @@
 # Known issues
+
+## D150 · 11.6 · PARTIAL
+
+[QA và phạm vi](evidence/11.6/README.md) · Giữ D149 gồm PB-02, P08, PA-01, J03, PA02-01, REL-02 và thiết bị. Theo dõi thêm REL-01 hết 60 giây ở lượt rộng đầu và lượt riêng, chưa kết luận nguyên nhân. Còn kiểm bản dịch máy, câu động, dấu ghép, chữ dài trong game, đọc màn hình, offline khi chưa tải font, máy thật và P1. Chưa đủ bằng chứng xét Ready.
+
 ## 11 và 12A · D149 · PARTIAL
 
 - PF-04 · Đã sửa vòng lặp Vừa 60 / Cao 50 FPS và vật cầm còn tham chiếu phòng cũ. [Mô phỏng và hồi quy](evidence/11/hotfix/README.md) qua. Auto vẫn thăm dò định kỳ để phục hồi khi FPS bị giới hạn. Kiểm thêm máy lai, nhiệt, độ trễ thử lại và chi phí chuyển trước nghiệm thu.

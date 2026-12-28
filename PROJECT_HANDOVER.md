@@ -1,5 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D150 · 11.6 · 28/12/2026
+
+[Plan](phases/11.6-i18n.md) · [Bằng chứng](docs/evidence/11.6/README.md) · [Queue](docs/evidence/11.6/hardware-mali116.json)
+
+Nhánh codex/phase-11-6-i18n, base f4c58a8, phiên mali116. Delta P4MQdn tại e1799e2 · 93 strategy và 548 unit qua. Chromium có 60 PASS, 4 FAIL, 93 DEFERRED_HARDWARE, 0 UNVERIFIED. P1 garden chờ GPU. Dùng test:report và kiểm checkpoint trước delta. Sau e1799e2 chỉ cập nhật hồ sơ. Cần kiểm REL-01, dịch và câu ghép, giao diện trong game, máy thật và P1. Giữ toàn bộ D149, tách queue theo nguồn. Development Acceptance PARTIAL và Release Acceptance PARTIAL. Chưa Ready, chưa merge, chưa deploy, chưa mở 12B.
+
+
 ## D149 · [PR #31](https://github.com/longnv99/slow-life-farm/pull/31) · 27/12/2026
 
 [Hotfix và bàn giao](docs/evidence/11/hotfix/README.md) · [12A cá nhân](docs/evidence/12A/README.md) · [Queue đúng nguồn](docs/evidence/11/hotfix/hardware-cloud11.json)

@@ -12,6 +12,8 @@
 
 [Vườn trước tối ưu](evidence/06/garden-before.json) có đỉnh 329 draw và trung bình 43,02 FPS. Hai bản khác cả LOD lẫn cập nhật ẩm. Chưa tách nguyên nhân. rAF là khoảng giữa callback trình duyệt. Không quy mọi spike cho GPU. Không lấy trung vị hoặc heap cuối giảm làm bằng chứng đạt QA-01.
 
+[11.6 · D150](evidence/11.6/README.md) · f4c58a8 → e1799e2. WOFF2 114.192 → 495.596 B, dist 3.741.991 → 4.626.165 B, JS đầu vào gzip 154,28 → 320,44 kB. Dung lượng trên đĩa gồm mọi font. Lượng tải theo locale còn phải đo. P1 garden DEFERRED_HARDWARE.
+
 ## Mục tiêu và cách chốt hạn mức
 
 Bảng này giữ các trần thiết kế của dự án. Low/Medium/High có [cấu hình thử](RENDERING.md) và [mẫu cục bộ 09.0A](evidence/09.0A/README.md). Chưa chốt trần thực tế từng thiết bị. Ultra là thử nghiệm nếu còn dư GPU và bộ nhớ, không thay High. Chưa xác nhận danh sách thiết bị hỗ trợ.
