@@ -1,4 +1,4 @@
-import { Color, CylinderGeometry, Group, MathUtils, MeshBasicMaterial, RingGeometry, Mesh } from 'three'
+import { Color, CylinderGeometry, Group, MathUtils } from 'three'
 import { Coat } from './animalCoat'
 import { feedingReach, legs, lowerHead, pulse } from './animalMotion'
 import { progress } from '../animals/gesture'
@@ -136,13 +136,6 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
   const gaze = eyes(p, head, 0.087, 0.014, 0.036, 0.016)
   const gait = legs(p, root, 'duck', cream, cream)
   response.feet = gait.feet.map((f) => f.foot)
-  const ripple = new Mesh(
-    new RingGeometry(0.29, 0.305, 48),
-    new MeshBasicMaterial({ color: '#ddfff5', transparent: true, depthWrite: false }),
-  )
-  ripple.rotation.x = -Math.PI / 2
-  ripple.position.y = 0.056
-  root.add(ripple)
   let down = 0,
     dip = 0,
     forage = 0,
@@ -153,10 +146,6 @@ export function duck(group: Group, r: Resident, shadow: Group, response: Respons
     const t = time + r.slot * 1.7 + 2.18,
       extra = response.extra
     const puddle = ((a.x - 36) / 2.2) ** 2 + ((a.z - 5.25) / 1.41) ** 2 < 1
-    const wave = (t % 1.3) / 1.3
-    ripple.visible = puddle && Math.hypot((a.x - 36) / 2.2, (a.z - 5.25) / 1.41) < 0.67
-    ripple.material.opacity = (1 - wave) * 0.58
-    ripple.scale.setScalar(1 + 0.7 * wave)
     down = MathUtils.damp(down, +(puddle || a.mode === 'sleep' || a.mode === 'rest'), 5, dt)
     dip = MathUtils.damp(
       dip,

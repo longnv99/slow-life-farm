@@ -10,6 +10,7 @@ import {
   CanvasTexture,
   Color,
   CylinderGeometry,
+  SphereGeometry,
   DodecahedronGeometry,
   Group,
   InstancedMesh,
@@ -109,7 +110,7 @@ export class BatchJoint extends Group {
   }
 }
 type Shape =
-  | 'pool'
+  | 'riverStone'
   | 'soil'
   | 'plank'
   | 'box'
@@ -415,10 +416,25 @@ export class Batch {
         block.setAttribute('color',new BufferAttribute(colors,3))
         return [block, stone]
       },
-      pool: () => [
-        new CylinderGeometry(.5, .5, 1, 56),
-        new MeshStandardMaterial({ roughness: .18, metalness: .06 }),
-      ],
+      riverStone: () => {
+        const g = new SphereGeometry(.53,12,8)
+        const p = g.getAttribute('position')
+        const colors = new Float32Array(p.count*3)
+        for (let i=0;i<p.count;i++) {
+          const x=p.getX(i), y=p.getY(i), z=p.getZ(i)
+          const grain = Math.sin(17*x+7*y)*Math.cos(11*z-3*x)
+          p.setXYZ(i,x*(1+.26*y),y*(1+.14*grain),z*(1-.32*x))
+          colors.fill(.58+.69*y+.092*grain,i*3,i*3+3)
+        }
+        g.setAttribute('color',new BufferAttribute(colors,3))
+        // Reuse the soil grit across the wet stone. Limit UVs to a patch
+        // so the pits still break up highlights in the grazing view.
+        const uv = g.getAttribute('uv')
+        for (let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*.67,uv.getY(i)*.36)
+        return [g,new MeshStandardMaterial({
+          roughness:.47, vertexColors:true, bumpMap:this.maps.soil, bumpScale:.021,
+        })]
+      },
       box: () => [new BoxGeometry(), plain()],
       pot: () => [new CylinderGeometry(.5, .35, 1, 12), plain()],
       bush: () => [hydrangeaGeometry(false), plain()],

@@ -344,6 +344,15 @@ function furnishing(b: Batch, body: Body) {
       b.board(dark, x, 0.65, z + d / 2, 0.86, 0.24, 0.072)
       label(b, x, 0.65, z + d / 2 - 0.038, 0.83, id === 'grain' ? 'Thóc' : 'Nước')
     }
+    const drink = id === 'pond' || id.endsWith('-water')
+    if (drink) {
+      for (let i=0;i<4;i++)
+        b.put('plank',i%2 ? '#895735' : '#764933',x,.042,z+(i-1.5)*(d-.07)/4,w-.07,.021,(d-.07)/4-.004)
+      for (const side of [-1,1]) {
+        b.put('plank','#65412b',x,h*.44,z+side*(d/2-.036),w-.07,h*.85,.006)
+        b.put('plank','#65412b',x+side*(w/2-.036),h*.44,z,.006,h*.85,d-.07)
+      }
+    }
     const count = Math.ceil(h / 0.22)
     for (let i = 0; i < count; i++)
       for (const s of [-1, 1]) {
@@ -505,31 +514,25 @@ export function structures(b: Batch) {
     }
   }
   for (let j = 0; j < 21; j++) b.board('#b79062', 14, 0.01, 10.2 + j * 0.37, 1.18, 0.026, 0.358)
-  b.put('pool', '#599da2', pond.x, pond.height-.037, pond.z, pond.rx*2, .074, pond.rz*2)
+  const stone = generator(116)
   for (let i = 0; i < 48; i++) {
-    const a = (i * Math.PI) / 24
-    b.put(
-      'rock',
-      i % 3 ? '#a49774' : '#777965',
-      36 + 2.16 * Math.cos(a),
-      0.041,
-      5.25 + 1.37 * Math.sin(a),
-      0.32,
-      0.115,
-      0.28,
-    )
-    const phase = b.random() * Math.PI * 2,
-      r = Math.sqrt(b.random())
-    b.put(
-      'box',
-      '#b1e0da',
-      36 + 1.97 * r * Math.cos(phase),
-      0.052,
-      5.25 + 1.18 * r * Math.sin(phase),
-      0.04 + b.random() * 0.19,
-      0.004,
-      0.015,
-    )
+    // Preserve the scenery stream formerly used for surface streaks.
+    b.random()
+    b.random()
+    b.random()
+    const a = (i + stone()*.15)*Math.PI/24
+    const radius = .955 + stone()*.038
+    const size = .24 + .112*stone()
+    b.put('riverStone', ['#756657','#857361','#625e53','#968470'][i%4]!,
+      pond.x+pond.rx*radius*Math.cos(a),.036,pond.z+pond.rz*radius*Math.sin(a),
+      size,.15+.122*stone(),size*1.12,.34*stone(),-a+.37*Math.sin(7*a),.31*stone())
+    for (let j=0;j<5;j++) {
+      const r = .67+.24*stone(), angle = a+stone()*.14
+      const width = .042+.112*stone()
+      b.put('rock',j%2 ? '#706043' : '#9c825d',
+        pond.x+pond.rx*r*Math.cos(angle),.009,pond.z+pond.rz*r*Math.sin(angle),
+        width,.033+.035*stone(),width*.72,0,angle)
+    }
   }
 }
 

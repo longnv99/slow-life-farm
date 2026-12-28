@@ -20,8 +20,11 @@ import { BatchJoint, type Batch } from './batch'
 import { duck, livestock } from './livestock'
 import { Response } from './response'
 import { progress, stations, touchAt } from '../animals/gesture'
-import { paddocks, generator } from '../world/layout'
-import { pens, resident, residents, species } from '../animals/config'
+import { feedPile, floor, poured, surface } from './feed'
+import { penWater } from './penWater'
+import { supplies } from '../animals/herd'
+import { inPond } from '../world/ground'
+import { kinds, resident, residents, species } from '../animals/config'
 import { inNest } from '../animals/actions'
 import type { Agent } from '../animals/ai'
 import type { FarmSession } from '../farm/session'
@@ -277,7 +280,7 @@ export function chicken(group: Group, i: number, shadow: Group, response: Respon
   }
 }
 
-export function chickens(batch: Batch, quality: string) {
+export function chickens(batch: Batch, quality: string, sky: Color) {
   const near = quality === 'low' ? 4 : quality === 'high' ? 8 : 6
   const far = near * 2.5
   const group = new Group()
@@ -349,27 +352,6 @@ export function chickens(batch: Batch, quality: string) {
   p.add(diagonal,'#ba7841',0,.6,0,1.69,.096,.159,0,0,.31)
   timber.build(gate,batch.maps.wood)
   p.finish(gate)
-  const rand = generator(345)
-  p.add(new BoxGeometry(), '#c88734', 0, 0, 0, 2.24, 0.04, 0.85)
-  for (let n = 0; n < 360; n++)
-    p.oval(
-      n % 2 ? '#ffda72' : '#e9a936',
-      rand() * 2.14 - 1.07,
-      rand() * 0.018 + 0.02,
-      rand() * 0.74 - 0.37,
-      0.027,
-      0.016,
-      0.036,
-      0,
-      rand() * 6,
-      0,
-      6,
-    )
-  const grain = p.finish(group)
-  p.add(new BoxGeometry(), '#519799', 0, 0, 0, 2.24, 0.04, 0.85)
-  for (let j = 0; j < 16; j++)
-    p.oval('#a0dcdc', rand() * 2 - 1, 0.021, rand() * 0.74 - 0.37, 0.04 + rand() * 0.06, 0.003, 0.009)
-  const water = p.finish(group)
   const nests = [-1, 1, 0].map((s) =>
     Array.from({ length: 6 }, (_, j) => {
       p.oval(
@@ -388,34 +370,20 @@ export function chickens(batch: Batch, quality: string) {
       return p.finish(group)
     }),
   )
-  const bins = pens.map((k) => {
-    const x = paddocks[k],
-      z = k === 'duck' ? 9 : 25
-    const h = k === 'duck' ? 0.156 : k === 'cow' ? 0.48 : 0.31
-    p.add(new BoxGeometry(), '#468d92', x + 2.17, h, z, 2.69, 0.065, 0.77)
-    for (let i = 0; i < 28; i++)
-      p.oval('#a2dad2', x + 0.92 + rand() * 2.45, h + 0.035, z + rand() * 0.6 - 0.3, 0.075, 0.004, 0.009)
-    const drink = p.finish(group)
-    p.add(new BoxGeometry(), '#c99b42', x - 2.17, h, z, 2.69, 0.065, 0.77)
-    for (let i = 0; i < 280; i++)
-      p.add(
-        new BoxGeometry(),
-        i % 3 ? '#e3b74f' : '#8a963d',
-        x - 3.36 + rand() * 2.38,
-        h + 0.07 * rand(),
-        z + rand() * 0.54 - 0.27,
-        0.03,
-        0.027,
-        k === 'duck' ? 0.031 : 0.264,
-        0,
-        rand() * 6,
-      )
-    return { k, drink, food: p.finish(group) }
+  const low = quality === 'low'
+  const pool = penWater(group,batch.maps.pine,sky,low)
+  const tip = new Vector3()
+  const bins = kinds.map(k => {
+    const foodId = k === 'chicken' ? 'grain' : k+'-food'
+    const waterId = k === 'chicken' ? 'pond' : k+'-water'
+    const station = stations.get(waterId)!
+    const drink = penWater(group,batch.maps.pine,sky,low,station)
+    return { k, foodId, waterId, station, drink, pile:feedPile(group,k,low), food:0, water:0, pour:-1 }
   })
   const bySpecies=new Map(bins.map(b=>[b.k,b]))
   let last = 0
   let called = 0
-  function update(session: FarmSession, eye: { x: number; z: number; yaw: number }, sound: FarmAudio, hand?: Vector3, steady = false) {
+  function update(session: FarmSession, eye: { x: number; z: number; yaw: number }, sound: FarmAudio, hand?: Vector3, steady = false, stillWater = steady) {
     const { herd } = session.status === 'error' ? session.inspection : session.farm
     const dt = Math.max(0, session.time - last)
     last = session.time
@@ -435,24 +403,23 @@ export function chickens(batch: Batch, quality: string) {
     }
     moving = sweeping
     function level(value: number, id: string) {
-      if (g?.intent.id !== id || age > .91) return value
-      return g.before + (value-g.before)*progress((age-touchAt.food-.1)/.44)
+      return g?.intent.id === id ? poured(value,g,age) : value
     }
-    for (const { k, drink, food } of bins) {
-      const water = level(herd.pens[k].water, k+'-water')
-      const feed = level(herd.pens[k].food, k+'-food')
-      drink.visible = water > 0
-      food.visible = feed > 0
-      const depth = k === 'duck' ? .09 : .19
-      drink.position.y = depth * (water / species[k].capacity - 1)
-      food.position.y = depth * (feed / species[k].capacity - 1)
+    pool.update(session.time,stillWater)
+    for (const bin of bins) {
+      const { k, foodId, waterId, station } = bin
+      const stock = supplies(herd,k)
+      bin.food = surface(k,level(stock.food,foodId),true)
+      bin.water = surface(k,level(stock.water,waterId),false)
+      bin.pile(bin.food)
+      bin.drink.update(session.time,stillWater,bin.water)
+      if (g?.intent.id === waterId && g.intent.serial !== bin.pour &&
+          stock.water > g.before && age >= touchAt.water+.28 && age < .98) {
+        bin.pour = g.intent.serial
+        if (!stillWater) bin.drink.touch(station.x,station.z)
+      }
     }
     gate.position.x = session.gate.x
-    const seeds = level(herd.food, 'grain'), pond = level(herd.water, 'pond')
-    grain.visible = seeds > 0
-    water.visible = pond > 0
-    grain.position.set(22, .096 + seeds*.021, 7)
-    water.position.set(28, .096 + pond*.021, 7)
     for (const [i, nest] of nests.entries()) {
       const id = i === 2 ? 'nest-duck' : i ? 'nest1' : 'nest-1'
       const count = g?.intent.id === id && age < touchAt.egg ? g.before : inNest(herd,id)
@@ -506,14 +473,8 @@ export function chickens(batch: Batch, quality: string) {
         const delta = agePose < 0 ? 1 : agePose
         actor.sampled = session.time
         actor.response.extra = steady ? 0 : 1
-        actor.response.surface = a.mode === 'drink' ? water.position.y + 0.02 : grain.position.y + 0.043
-        if (r.species !== 'chicken') {
-          const bin = bySpecies.get(r.species)!
-          const height = r.species === 'cow' ? 0.48 : r.species === 'duck' ? 0.156 : 0.31
-          actor.response.surface =
-            (height + (a.mode === 'drink' ? bin.drink.position.y + 0.033 : bin.food.position.y + 0.058)) /
-            actor.shadow.parent!.scale.x
-        }
+        const bin = bySpecies.get(r.species)!
+        actor.response.surface = (a.mode === 'drink' ? bin.water : bin.food) / actor.shadow.parent!.scale.x
         actor.response.update(a, session, eye, hand, delta)
         const pan = (x * cos - z * sin) / Math.max(1, d)
         if (
@@ -532,6 +493,18 @@ export function chickens(batch: Batch, quality: string) {
           else sound.voice(r.species, volume * 0.34, pan)
         }
         actor.animate(a, session.time, delta, sound, volume, pan)
+        if (!stillWater && r.species === 'duck' && inPond(a.x,a.z) && (a.speed > 0 || a.mode === 'dabble'))
+          pool.touch(a.x,a.z)
+        if (!stillWater && a.mode === 'drink' && bin.water > floor) {
+          // Sample the animated bill/muzzle in paddock space, including rig scale.
+          if (r.species === 'chicken') tip.set(0,-.032,.158)
+          else if (r.species === 'duck') tip.set(0,-.05,.225)
+          else tip.set(0,-.171,.269)
+          group.worldToLocal(actor.response.head.localToWorld(tip))
+          const b = bin.station
+          if (Math.abs(tip.y-bin.water)<.014 && Math.abs(tip.x-b.x)<b.w/2-.035 && Math.abs(tip.z-b.z)<b.d/2-.035)
+            bin.drink.touch(tip.x,tip.z)
+        }
       }
       const anchor = actor.shadow
       anchor.parent!.updateMatrix()

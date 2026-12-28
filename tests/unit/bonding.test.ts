@@ -1,16 +1,17 @@
+import { floor, surface } from '../../src/render/feed'
 import { legs } from '../../src/render/animalMotion'
 import { Coat } from '../../src/render/animalCoat'
 import { batchAnimal, animalMaterial } from '../../src/render/animalBatch'
-import { chicken } from '../../src/render/chickens'
+import { chicken, chickens } from '../../src/render/chickens'
 import { duck, livestock } from '../../src/render/livestock'
 import type { FarmAudio } from '../../src/audio/farm'
 import { worldVersion } from '../../src/persistence/world'
 import { expect, it, vi } from 'vitest'
-import { Color, Group, InstancedMesh, Matrix4, PerspectiveCamera, Vector3 } from 'three'
-import { BatchJoint } from '../../src/render/batch'
+import { CanvasTexture, Mesh, ShaderMaterial, Color, Group, InstancedMesh, Matrix4, PerspectiveCamera, Vector3 } from 'three'
+import { Batch, BatchJoint } from '../../src/render/batch'
 import { kinds, regions, species, type Species } from '../../src/animals/config'
-import { supplies } from '../../src/animals/herd'
-import { touchAt } from '../../src/animals/gesture'
+import { consume, supplies } from '../../src/animals/herd'
+import { stations, touchAt } from '../../src/animals/gesture'
 import { homePose } from '../../src/core/preview'
 import { FarmSession } from '../../src/farm/session'
 import { validFarm } from '../../src/farm/farm'
@@ -377,6 +378,7 @@ it.each(kinds)('VA-06 %s clears the near board with a full and almost empty trou
       const level = hen ? 0.096 + count * 0.021 + (food ? 0.043 : 0.02)
         : (duckling ? 0.156 : cow ? 0.48 : 0.31)
           + (duckling ? 0.09 : 0.19) * (count / species[k].capacity - 1) + (food ? 0.058 : 0.033)
+      expect(surface(k,count,food)).toBeCloseTo(level,6)
       response.surface = level / shadow.parent!.scale.x
       Object.assign(agent, {
         x: station.x, z: station.z + (short ? -0.068 : 0.035),
@@ -460,4 +462,68 @@ it('VA-06 can draw a sheep before purchase commits and after rollback', async ()
   inspection.mockRestore()
   response.update(agent, session, eye, undefined, dt)
   expect(response.fleece).toBe(1)
+})
+
+it('11.6B pours, consumes and isolates bill and duck ripples from dry ground and reduced motion', async () => {
+  const { session, agent, eye, index } = await scene('duck')
+  const ctx = {createRadialGradient: () => ({addColorStop:vi.fn()}),fillRect:vi.fn()}
+  const texture = new CanvasTexture()
+  vi.stubGlobal('document',{createElement:() => ({getContext:() => ctx})})
+  const build = () => chickens(new Batch({pine:texture,wood:texture,soil:texture}),'low',new Color())
+  let flock: ReturnType<typeof build>
+  try {
+    flock = build()
+  } finally {
+    vi.unstubAllGlobals()
+  }
+  const sound = {voice:vi.fn(),hen:vi.fn()} as unknown as FarmAudio
+  const draw = (time:number, steady=false) => {
+    session.time=time
+    flock.update(session,eye,sound,undefined,steady)
+  }
+  const at = (x:number,z:number) => flock.group.children.find(o => o instanceof Mesh &&
+    o.position.x === x && o.position.z === z) as Mesh
+  const water = at(38.17,9), pond = at(36,5.25), grain = at(33.83,9)
+  const ring = (mesh:Mesh) => (mesh.material as ShaderMaterial).uniforms.ring!.value
+  draw(0)
+  expect(water.visible || grain.visible).toBe(false)
+  session.care('duck-water',eye)
+  draw(.42)
+  expect(water.visible).toBe(false)
+  draw(.76)
+  expect(water.position.y).toBeGreaterThan(floor)
+  expect(water.position.y).toBeLessThan(surface('duck',3,false))
+  expect(ring(water).w).toBe(1)
+  draw(1.5)
+  expect(water.position.y).toBeCloseTo(surface('duck',3,false))
+  session.care('duck-food',eye)
+  draw(2.6)
+  expect(grain.visible).toBe(true)
+  expect(grain.scale.y).toBeCloseTo(1)
+  const b = stations.get('duck-food')!
+  grain.geometry.computeBoundingBox()
+  const box = grain.geometry.boundingBox!
+  expect(box.min.y).toBe(0)
+  expect(Math.max(-box.min.x,box.max.x)).toBeLessThan(b.w/2-.035)
+  expect(Math.max(-box.min.z,box.max.z)).toBeLessThan(b.d/2-.035)
+  Object.assign(agent,agent.zone.water[0],{mode:'drink',yaw:0,facing:0})
+  for(let i=0;i<90;i++) draw(3+i*dt)
+  expect(ring(water).z).toBeGreaterThan(3)
+  Object.assign(agent,{mode:'wander',speed:1,x:36,z:7})
+  draw(5,true)
+  draw(5.1)
+  expect(ring(pond).w).toBe(0)
+  agent.z=5.25
+  draw(5.2)
+  expect(ring(pond).w).toBe(1)
+  draw(5.3,true)
+  expect(ring(pond).w).toBe(0)
+  for(let n=2;n>=0;n--) {
+    for(const key of ['food','water'] as const) session.farm.herd=consume(session.farm.herd,index,key)
+    draw(6-n*.1)
+    expect(water.position.y).toBeCloseTo(surface('duck',n,false))
+    expect(grain.scale.y).toBeCloseTo((surface('duck',n,true)-floor)/(surface('duck',3,true)-floor))
+    expect(grain.visible).toBe(n>0)
+    expect(water.visible).toBe(n>0)
+  }
 })
