@@ -1,3 +1,4 @@
+import { NavIcon } from './cozy/Controls'
 import { bagEggCount, duration, coinUnit, t, display, number } from './i18n/messages'
 import { plotActions, type PlotAction } from '../farm/plotActions'
 import { balance, crops, seed, varieties, type CropId } from '../farm/config'
@@ -282,7 +283,7 @@ export function PlotActions({plot, farm, input, time, remove}: {remove: (() => v
     <div><Picture name={plot.cropId || 'sprout'}/><b>{display(crop ? crop.name : names[stage(plot)])}</b>
       {moistureInHeader && <span>{display(crop && display(names[stage(plot)]) + ' · ')}{t("Ẩm")} {number(Math.round(plot.moisture))}%</span>}
       <button aria-label={t("Đóng thao tác")} onClick={() => setView('closed')}>
-        {remove ? <Picture name="cancelGold"/> : '×'}
+        {remove ? <Picture name="cancelGold"/> : <NavIcon name="close"/>}
       </button>
     </div>
     {view === 'inspect' ? <>

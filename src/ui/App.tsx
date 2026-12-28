@@ -1,3 +1,4 @@
+import { NavIcon } from './cozy/Controls'
 import { eggCount, coinUnit, t, display, number } from './i18n/messages'
 import { Language } from './Language'
 import { subscribe, snapshot, locale } from './i18n/locale'
@@ -890,7 +891,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <><Picture name="book"/><h2 id="pause-heading">Slow Life</h2>
             <p>{t("Lakeside Farm Retreat · Tiến trình lưu trên thiết bị này.")}</p>
             <p className="credits"><a href="https://threejs.org/" target="_blank" rel="noreferrer">{"Three.js"}</a> {t("· Thời tiết")} <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/mali.txt" target="_blank">Mali</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a> · <a href="/credits.txt" target="_blank" rel="noreferrer">{t("Ghi công")}</a></p>
-            <button className="primary" onClick={back}>{t("Quay lại")}</button></>
+            <button className="primary" onClick={back}><NavIcon name="back"/>{t("Quay lại")}</button></>
         ) : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
             input.interrupted = false

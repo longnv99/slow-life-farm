@@ -1,0 +1,75 @@
+button svg.nav-icon {
+  display:inline-block;vertical-align:middle;flex:none;width:1.1em;height:1.1em;
+  fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none
+}
+button svg.icon-check {color:var(--gold,#ffcf77);filter:drop-shadow(0 1px 1px #34200066)}
+button svg.icon-close {width:21px;height:21px}
+button svg.icon-next {width:.9em}
+main :is(button,a[href],summary,select,input[type=range],[role=button]):not(:disabled,[aria-disabled=true]) {cursor:pointer}
+main :is(button,select,input,[role=button]):is(:disabled,[aria-disabled=true]) {cursor:not-allowed}
+main :is(button,a[href],summary,input,select,[role=button]):focus-visible {
+  outline:3px solid #25462a;outline-offset:2px;box-shadow:0 0 0 3px #fff9df
+}
+@media (hover:hover) {
+  main :is(button,a[href],summary,select,input[type=range],[role=button]):not(:disabled,[aria-disabled=true]):hover {filter:brightness(1.06)}
+  main a[href]:hover {text-decoration-thickness:2px}
+}
+main :is(button,a[href],summary,select,input[type=range],[role=button]):not(:disabled,[aria-disabled=true]):active {filter:brightness(.9)}
+
+main dialog.cozy select.cozy-select {
+  min-width:0;max-width:100%;min-height:44px;line-height:1.3;font-weight:600;
+  border-radius:24px;padding:6px 12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+main dialog.cozy .setting-row select.cozy-select {width:max-content;min-width:min(9em,48%);max-width:55%}
+@media (min-width:960px) {
+  html:not([data-compact]) main dialog.cozy .settings-body:not(.touch-editor) .setting-row select.cozy-select {min-width:min(11em,48%)}
+}
+main dialog.cozy .menu select.cozy-select {width:100%;background:var(--paper);border:1px solid var(--edge)}
+main dialog.cozy .category select.cozy-select {padding-left:56px;width:100%}
+main dialog.cozy select.cozy-select:enabled {box-shadow:var(--rim),0 2px 0 #b48141aa,var(--lift)}
+main dialog.cozy select.cozy-select:focus-visible {outline:3px solid var(--forest);outline-offset:1px}
+
+/* The browser positions the real picker in the top layer, outside scroll clips.
+   Engines without customizable selects retain the platform option sheet. */
+@supports (appearance:base-select) and selector(::picker(select)) {
+  select.cozy-select,select.cozy-select::picker(select) {appearance:base-select}
+  main dialog.cozy select.cozy-select {
+    white-space:normal;overflow-wrap:anywhere;align-items:center;gap:8px;text-align:left
+  }
+  select.cozy-select::picker-icon {
+    content:'';flex:none;width:.55em;height:.55em;color:inherit;
+    border:solid currentColor;border-width:0 .18em .18em 0;transform:translateY(-15%) rotate(45deg)
+  }
+  select.cozy-select:open::picker-icon {transform:translateY(15%) rotate(225deg)}
+  main dialog.cozy select.cozy-select:open {outline:2px solid var(--forest);outline-offset:0;filter:none}
+  select.cozy-select::picker(select) {
+    box-sizing:border-box;min-width:min(100%,anchor-size(width));width:max-content;
+    max-width:calc(100vw - var(--left) - var(--right));max-height:min(70dvh,var(--available));
+    margin-block:3px;padding:7px;border:1px solid #d3a25d;border-radius:18px;
+    background:linear-gradient(125deg,#fff9e9,#f9e9cd);color:var(--ink);
+    box-shadow:var(--rim),0 3px 0 #bc904f99,0 8px 19px #42270a4d;
+    overflow:auto;overscroll-behavior:contain;font:600 1em/1.35 var(--game-font)
+  }
+  select.cozy-select option {
+    display:flex;align-items:center;gap:12px;padding:6px 12px;min-height:44px;
+    border:1px solid transparent;border-radius:12px;white-space:normal;overflow-wrap:anywhere;
+    background:transparent;color:var(--ink);cursor:pointer
+  }
+  select.cozy-select option::checkmark {
+    content:'';order:1;margin-left:auto;flex:none;width:.9em;height:.48em;
+    border:solid var(--gold);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)
+  }
+  select.cozy-select option:checked {
+    color:var(--cream);background:linear-gradient(#798631,#435120);box-shadow:var(--rim);border-color:#988035
+  }
+  select.cozy-select option:not(:checked):is(:hover,:focus-visible) {
+    background:linear-gradient(#e9e8b6,#d6d59e);border-color:#a3a563;box-shadow:var(--rim)
+  }
+  select.cozy-select option:focus-visible {outline:2px solid #213c20;outline-offset:-2px}
+  select.cozy-select option:active {box-shadow:inset 0 3px 6px #402a1344}
+  select.cozy-select option:disabled {opacity:.6;cursor:not-allowed}
+}
+@media (forced-colors:active) {
+  select.cozy-select option:checked {border-color:Highlight}
+  main :focus-visible {outline-color:Highlight}
+}

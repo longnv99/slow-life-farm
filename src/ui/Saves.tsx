@@ -1,3 +1,4 @@
+import { NavIcon } from './cozy/Controls'
 import { t, display, number } from './i18n/messages'
 import { locale } from './i18n/locale'
 import { PanelTitle,Toast, Warning } from './cozy/Cozy'
@@ -61,7 +62,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
         <p>{t("Đóng thẻ đang quản lý nông trại rồi tải lại để lưu.")}</p>
         <button onClick={() => location.reload()}>{t("Tải lại")}</button>
         <button className="quiet" onClick={back}>
-          {t("Quay lại")}
+          <NavIcon name="back"/>{t("Quay lại")}
         </button>
       </div>
     )

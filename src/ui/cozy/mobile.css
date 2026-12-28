@@ -78,7 +78,6 @@
     & button {font-size:16px;gap:13px;padding:0 12px}
     & button:not(.primary)::before {background:var(--line) bottom/100% 1px no-repeat;box-shadow:none;border:none;border-radius:0}
     & button:last-of-type::before {display:none}
-    & button.primary::after {font-size:24px}
     & button img {width:29px}
     &>img {width:53px;bottom:-12px;right:-10px}
     &>span {top:102%;font-size:12px}
