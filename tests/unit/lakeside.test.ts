@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { Radio, playlist, radioField } from '../../src/audio/radio'
 import { defaultMix, Mixer } from '../../src/audio/mixer'
-import { radioBody, windowTea } from '../../src/world/fixtures'
+import { radioBody, serving, windowTea } from '../../src/world/fixtures'
 import { Input } from '../../src/input/input'
 import { FarmSession } from '../../src/farm/session'
 import { Interaction } from '../../src/world/interaction'
@@ -13,8 +13,8 @@ import { targetAt, walkable } from '../../src/world/navigation'
 import { furniture } from '../../src/render/fixtures'
 import { Mesh, PerspectiveCamera, Scene, Vector3, type WebGLRenderer } from 'three'
 import { focusMark } from '../../src/render/focus'
-import { WindowView } from '../../src/render/windowView'
-import { picture, radioPosition, teacup } from '../../src/world/cabin'
+import { drawScene } from '../../src/render/graphics'
+import { picture, radioPosition, teacup, seatHeading, windowEye, windowTray } from '../../src/world/cabin'
 import { appliedMotion } from '../../src/persistence/settings'
 
 const pair = ['a','b'].map(id=>({id,title:id,src:'/music/'+id+'.wav'}))
@@ -212,7 +212,7 @@ it.each([15,30,60] as const)('11.7 wall-clock %i minute sleep, cancellation, sus
 })
 
 it('11.7 world direction, distance and door filter follow the actual listener',()=>{
-  const seat={x:-.65,z:3.64,yaw:0}
+  const seat={...windowEye}
   const outside={...seat,z:1}
   expect(radioField(seat,0).pan).toBeGreaterThan(0)
   expect(radioField({...seat,yaw:Math.PI},0).pan).toBeLessThan(0)
@@ -272,8 +272,8 @@ it('11.7 standing targets, both approaches, independent seat commands and ordina
     expect(fixtures.drink?.table).toBe(windowTea)
     const initial={...pose,y:player.eye}
     fixtures.view(initial,true)
-    expect(initial.x).toBeCloseTo(-.65)
-    expect(initial.pitch).toBeCloseTo(-.046)
+    expect(initial.x).toBeCloseTo(windowEye.x)
+    expect(initial.pitch).toBeCloseTo(windowEye.pitch)
     for(let i=0;i<180;i++) session.step(t,i%60===0,'normal',pose)
     expect(fixtures.drink).toBeUndefined()
     expect(fixtures.relaxing).toBe(true)
@@ -292,14 +292,12 @@ it('11.7 standing targets, both approaches, independent seat commands and ordina
 it('11.7 window lens approaches before lowering, looks down over the cushion and reverses on stand',()=>{
   const seat=bodies.find(b=>b.id==='window-seat')!
   const f=new FarmSession(()=>{}).fixtures
-  const view=new WindowView()
   for(const x of [-2.2,-.6]) {
     const entry={...homePose(),x,z:4.1,yaw:-.15,pitch:-.69,surface:groundAt(x,4.1)}
     const pose={...entry}
     const sample=(steady=false)=>{
       const eye={...pose,y:land.level+player.eye,fov:player.fov}
-      const sit=f.view(eye,steady)
-      if (sit) view.frameSeat(eye,sit)
+      f.view(eye,steady)
       return eye
     }
     const start=sample()
@@ -308,7 +306,13 @@ it('11.7 window lens approaches before lowering, looks down over the cushion and
     const end=sample(true)
     expect(end.z).toBeGreaterThan(seat.z-seat.d/2)
     expect(end.z).toBeLessThan(seat.z+seat.d/2)
-    expect(end.y-land.level).toBeCloseTo(1.32)
+    expect(end.y-land.level).toBeCloseTo(windowEye.y)
+    expect((end.x-seat.x)/seat.w+.5).toBeCloseTo(.3,1)
+    expect(end.z-picture.z).toBeLessThan(.45)
+    const turn=(end.yaw-seatHeading)*180/Math.PI
+    expect(turn).toBeGreaterThanOrEqual(35)
+    expect(turn).toBeLessThanOrEqual(40)
+    expect(end.fov).toBe(player.fov)
     let prev=start
     for(let i=0;i<46;i++) {
       f.step(1/60,1,pose,[],true)
@@ -323,6 +327,7 @@ it('11.7 window lens approaches before lowering, looks down over the cushion and
       prev=eye
     }
     expect(prev).toEqual(end)
+    expect(prev.x).toBeCloseTo(windowEye.x)
     pose.pitch=-1.42
     pose.yaw+=.35
     f.step(1/60,1,pose,[],true)
@@ -332,7 +337,15 @@ it('11.7 window lens approaches before lowering, looks down over the cushion and
     expect(down.x).toBe(end.x)
     f.leave(pose)
     expect(sample()).toEqual(down)
-    f.step(.5,1,pose,[],true)
+    prev=down
+    for(let i=0;i<30;i++) {
+      f.step(1/60,1,pose,[],true)
+      const eye=sample()
+      expect(eye.z).toBeGreaterThanOrEqual(prev.z)
+      expect(eye.y).toBeGreaterThanOrEqual(prev.y)
+      expect(Math.abs(eye.pitch-prev.pitch)).toBeLessThan(.05)
+      prev=eye
+    }
     expect(sample()).toEqual(start)
   }
 })
@@ -356,19 +369,17 @@ it('11.7 first radio focus warms the actual frame and restores culling even if t
   expect(mark.group.visible && frame.visible).toBe(true)
 })
 
-it.each([[390,844],[360,800]])('11.7 window lens keeps the case, knobs and tea inside the default %ix%i seat',(w,h)=>{
+it.each([[1366,768],[844,390],[390,844],[360,800]])('11.7 window lens keeps case, knobs and tea in frame on turning to the radio at %ix%i',(w,h)=>{
   const f=new FarmSession(()=>{}).fixtures
   const pose={...homePose(),x:-1.34,z:4.26,yaw:0,pitch:-.57}
   f.use(bodies.find(b=>b.id==='window-seat')!,pose,[],1)
-  const view=new WindowView()
   for(const fov of [65,player.fov,90]) {
-    const eye={...pose,y:land.level+player.eye,fov}
+    const eye={...pose,y:land.level+player.eye,fov,yaw:pose.yaw-.957,pitch:-.29}
     f.view(eye,true)
-    view.frameSeat(eye,1,w/h)
-    expect(eye.x).toBeCloseTo(-.65)
-    expect(eye.y-land.level).toBeCloseTo(1.32)
-    expect(eye.z).toBeCloseTo(2.84)
-    expect(eye.fov).toBeLessThanOrEqual(90)
+    expect(eye.x).toBeCloseTo(windowEye.x)
+    expect(eye.y-land.level).toBeCloseTo(windowEye.y)
+    expect(eye.z).toBeCloseTo(windowEye.z)
+    expect(eye.fov).toBe(fov)
     const camera=new PerspectiveCamera(eye.fov,w/h,.04,420)
     camera.position.set(eye.x,eye.y,eye.z)
     camera.rotation.set(eye.pitch,eye.yaw,0,'YXZ')
@@ -379,119 +390,130 @@ it.each([[390,844],[360,800]])('11.7 window lens keeps the case, knobs and tea i
       expect(Math.abs(p.y)).toBeLessThan(.8) // clear both HUD rows
       expect(Math.abs(p.z)).toBeLessThan(1)
     }
-    const {x,z,base,yaw}=radioPosition
+    const {x,z,base,yaw,scale}=radioPosition
     const up=new Vector3(0,1,0), origin=new Vector3(x,land.level+base,z)
     // Actual rotated case including feet, plus the protruding control faces.
     for(const side of [-1,1]) for(const top of [0,.415]) for(const depth of [-.127,.127])
-      visible(new Vector3(side*.32,top,depth).applyAxisAngle(up,yaw).add(origin))
+      visible(new Vector3(side*.32,top,depth).multiplyScalar(scale).applyAxisAngle(up,yaw).add(origin))
     for(let i=0;i<32;i++){
       const c=Math.cos(i*Math.PI/16), s=Math.sin(i*Math.PI/16)
       for(const knob of [.056,.218])
-        visible(new Vector3(knob+.046*c,.148+.046*s,.187).applyAxisAngle(up,yaw).add(origin))
+        visible(new Vector3(knob+.046*c,.148+.046*s,.187).multiplyScalar(scale).applyAxisAngle(up,yaw).add(origin))
       for(const [radius,y] of [[.12,.022],[.085,.162]] as const)
         visible(new Vector3(teacup.x+radius*c,land.level+teacup.base+y,teacup.z+radius*s))
     }
-    visible(new Vector3(teacup.x+.12,land.level+teacup.base+.094,teacup.z))
+    visible(new Vector3(teacup.x,land.level+teacup.base+.094,teacup.z+.12))
   }
 })
 
-it('11.7 window lens eases rotation without losing pan, moving the seat or drifting on return',()=>{
-  const view=new WindowView()
-  const eye={yaw:.17,pitch:-.12,fov:player.fov}
-  const frame=(aspect:number,dt=1/60,amount=1)=>{
-    const next={...eye}
-    view.frameSeat(next,amount,aspect,dt)
-    return next
+it('11.7 window lens looks past the porch to the real dock, above the jeans, then down onto both knees',()=>{
+  const scene=furniture(), f=new FarmSession(()=>{}).fixtures
+  const legs=scene.legs
+  expect(legs.visible).toBe(false)
+  scene.update(f,undefined,false,1,false,false,false,1)
+  expect(legs.visible).toBe(true)
+  const {x,y,z,yaw,pitch}=windowEye
+  const camera=new PerspectiveCamera(player.fov,1366/768,.04,420)
+  camera.position.set(x,y,z)
+  camera.rotation.set(pitch,yaw,0,'YXZ')
+  camera.updateMatrixWorld()
+  const dock=new Vector3(0,0,land.dockEnd).project(camera)
+  expect(dock.x).toBeGreaterThan(-1)
+  expect(dock.x).toBeLessThan(0)
+  expect(Math.abs(dock.y)).toBeLessThan(1)
+  const radio=new Vector3(radioPosition.x,radioPosition.base+.2,radioPosition.z-.18).project(camera)
+  expect(radio.x).toBeGreaterThan(.4)
+  expect(radio.x).toBeLessThan(1)
+  expect(Math.abs(radio.y)).toBeLessThan(1)
+  const p=legs.geometry.getAttribute('position'), point=new Vector3()
+  let highest=-Infinity
+  for(let i=0;i<p.count;i++) {
+    point.fromBufferAttribute(p,i)
+    expect(point.z).toBeGreaterThan(picture.z+.14)
+    expect(point.x).toBeLessThan(windowTray.x-windowTray.width/2)
+    point.project(camera)
+    if (point.z<1 && Math.abs(point.x)<1) highest=Math.max(highest,point.y)
   }
-  const normal=frame(1366/768)
-  expect(normal).toEqual({yaw:eye.yaw-.29,pitch:eye.pitch-.35,fov:eye.fov+18})
-  expect(frame(844/390)).toEqual(normal)
-  let prev=normal
-  for(const aspect of [390/844,844/390,360/800,800/360]){
-    for(let i=0;i<28;i++){
-      const next=frame(aspect,i===0 ? 1 : 1/60)
-      expect(Math.abs(next.yaw-prev.yaw)).toBeLessThan(.092)
-      expect(Math.abs(next.pitch-prev.pitch)).toBeLessThan(.011)
-      expect(Math.abs(next.fov-prev.fov)).toBeLessThan(.26)
-      prev=next
-    }
-    if(aspect>1) expect(prev).toEqual(normal)
-    else expect(prev.yaw).toBeCloseTo(normal.yaw-.73)
+  expect(highest).toBeLessThan(-1)
+  camera.rotation.set(-1.16,yaw-.55,0,'YXZ')
+  camera.updateMatrixWorld()
+  for (const side of [-1,1]) {
+    const knee=new Vector3(x+.4,.91,z-.01+side*.12).project(camera)
+    expect(Math.abs(knee.x)).toBeLessThan(1)
+    expect(Math.abs(knee.y)).toBeLessThan(1)
   }
-  expect(frame(360/800,1/60,0)).toEqual(eye)
-  expect(frame(360/800).yaw).toBeCloseTo(normal.yaw-.73)
+  scene.update(f)
+  expect(legs.visible).toBe(false)
 })
 
-it.each([[1366,768],[844,390],[390,844]])('11.7 window lens frames water, radio and tea at %ix%i',(w,h)=>{
-  const f=new FarmSession(()=>{}).fixtures
-  const pose={...homePose(),x:-1.34,z:4.26,yaw:0,pitch:-.244}
+it('11.7 window lens keeps the lap under the eye, then clears the seat before stepping back',()=>{
+  const f=new FarmSession(()=>{}).fixtures, model=furniture(), camera=new PerspectiveCamera()
+  const pose={...homePose(),x:-2.16,z:4.15,pitch:-.57,yaw:0}
   f.use(bodies.find(b=>b.id==='window-seat')!,pose,[],1)
-  const head={...pose,y:land.level+player.eye}
-  f.view(head,true)
-  const eye=new PerspectiveCamera(player.fov,w/h,.04,420)
-  eye.position.set(head.x,head.y,head.z)
-  eye.rotation.set(head.pitch,head.yaw,0,'YXZ')
-  const view=new WindowView()
-  const lake=view.prepare(eye,true)
-  lake.updateMatrixWorld()
-  const near=(x:number,y:number,z:number)=>new Vector3(x,land.level+y,z).project(view.room)
-  expect(near(0,1,picture.z).z).toBeLessThan(1)
-  expect(near(0,1,0).z).toBeGreaterThan(1) // porch is beyond the pane
-  for(const {x,z,base} of [radioPosition,teacup]) {
-    const item=near(x,base,z)
-    expect(item.x).toBeGreaterThan(0)
-    expect(item.x).toBeLessThan(1)
-    expect(item.y).toBeGreaterThan(-1)
-    expect(item.y).toBeLessThan(0)
+  f.step(1,1,pose,[],true)
+  pose.pitch=-1.3
+  pose.yaw-=.58
+  f.leave(pose)
+  let visible=0
+  for(let i=0;i<30;i++) {
+    const eye={...pose,y:land.level+player.eye}
+    const load=f.view(eye,false)
+    camera.position.set(eye.x,eye.y,eye.z)
+    model.update(f,camera,false,1,false,false,false,load)
+    if (model.legs.visible) {
+      visible++
+      expect(model.legs.position.z+windowEye.z).toBeCloseTo(eye.z)
+      expect(eye.z).toBeLessThan(2.9)
+    }
+    f.step(1/60,1,pose,[],true)
   }
-  // Include the front right edge of the raised case, not just its base.
-  const {x,z,base,yaw:turn}=radioPosition
-  const corner=near(x+.32*Math.cos(turn)+.127*Math.sin(turn),base+.415,
-    z-.32*Math.sin(turn)+.127*Math.cos(turn))
-  expect(corner.x).toBeLessThan(.98)
-  expect(corner.y).toBeGreaterThan(-1)
-  const far=new Vector3(-2.3,0,-50), close=new Vector3(-2.3,0,-16)
-  const span=(camera:PerspectiveCamera)=>far.clone().project(camera).y-close.clone().project(camera).y
-  eye.updateMatrixWorld()
-  expect(span(lake)).toBeGreaterThan(4*span(eye))
-  expect(new Vector3(-1.35,land.level,land.dockEnd).project(lake).x).toBeGreaterThan(0)
-  eye.rotation.y+=.32
-  const yaw=lake.rotation.y
-  expect(view.prepare(eye,true).rotation.y-yaw).toBeCloseTo(.32)
-  expect(view.prepare(eye,false)).toBe(eye)
+  expect(visible).toBeGreaterThan(5)
+  expect(model.legs.visible).toBe(false)
+  expect(f.rest).toBeUndefined()
 })
 
-it('11.7 window lens updates the scene once per frame including the reflected view',()=>{
-  const view=new WindowView(), eye=new PerspectiveCamera(), scene=new Scene()
+it('11.7 window lens draws once and reuses only the transforms of the water reflection',()=>{
+  const eye=new PerspectiveCamera(), scene=new Scene()
   const update=vi.spyOn(scene,'updateMatrixWorld')
-  const gl={autoClear:true,clearDepth:vi.fn(),render:()=>{
+  const gl={render:vi.fn(()=>{
     if (scene.matrixWorldAutoUpdate) scene.updateMatrixWorld()
-  }} as unknown as WebGLRenderer
-  eye.position.z=3.64
-  for (const seated of [false,true]) for (const mirrored of [false,true]) {
+  })} as unknown as WebGLRenderer
+  for (const mirrored of [false,true]) {
     update.mockClear()
-    view.prepare(eye,seated)
-    if (mirrored) gl.render(scene,eye)
-    view.draw(gl,scene,eye,mirrored)
+    if (mirrored) scene.updateMatrixWorld()
+    vi.mocked(gl.render).mockClear()
+    drawScene(gl,scene,eye,mirrored)
+    expect(gl.render).toHaveBeenCalledOnce()
+    expect(gl.render).toHaveBeenCalledWith(scene,eye)
     expect(update).toHaveBeenCalledOnce()
     expect(scene.matrixWorldAutoUpdate).toBe(true)
   }
+  vi.mocked(gl.render).mockImplementationOnce(()=>{throw Error('lost')})
+  expect(()=>drawScene(gl,scene,eye,true)).toThrow('lost')
+  expect(scene.matrixWorldAutoUpdate).toBe(true)
 })
 
-it('11.7 window lens restores renderer state even if the foreground pass fails',()=>{
-  const view=new WindowView(), eye=new PerspectiveCamera(), scene=new Scene()
-  const gl={autoClear:true,clearDepth:vi.fn(),render:vi.fn()} as unknown as WebGLRenderer
-  eye.position.z=3.64
-  view.prepare(eye,true)
-  vi.mocked(gl.render).mockImplementationOnce(()=>{}).mockImplementationOnce(()=>{throw Error('lost')})
-  expect(()=>view.draw(gl,scene,eye)).toThrow('lost')
-  expect(gl.autoClear).toBe(true)
-  expect(scene.matrixWorldAutoUpdate).toBe(true)
-  expect(gl.clearDepth).toHaveBeenCalledOnce()
-  view.prepare(eye,false)
-  view.draw(gl,scene,eye)
-  expect(gl.render).toHaveBeenLastCalledWith(scene,eye)
-  expect(gl.render).toHaveBeenCalledTimes(3)
+it('11.7 tea clears the glass and seated lap during lift and return, including reduced motion',()=>{
+  const f=new FarmSession(()=>{}).fixtures, scene=furniture()
+  const camera=new PerspectiveCamera()
+  camera.position.set(windowEye.x,windowEye.y,windowEye.z)
+  f.use(bodies.find(b=>b.id==='window-seat')!,homePose(),[],1)
+  f.sip()
+  const points=scene.legs.geometry.getAttribute('position')
+  let clearance=Infinity
+  for (const yaw of [windowEye.yaw,0,-1.64,.59,-2.06]) for (const pitch of [-1.455,-1.15,-.155,.545]) {
+    camera.rotation.set(pitch,yaw,0,'YXZ')
+    for (let i=0;i<=36;i++) {
+      f.drink!.elapsed=serving.lift+(serving.down-serving.lift)*i/36
+      const cup=scene.update(f,camera,true,1,true,false,true,1)!.cup!.position
+      expect(cup.z).toBeGreaterThan(picture.z+.14)
+      for(let j=0;j<points.count;j++) {
+        const dx=cup.x-points.getX(j), dz=cup.z-points.getZ(j)
+        if (dx*dx+dz*dz<.083**2) clearance=Math.min(clearance,cup.y-points.getY(j))
+      }
+    }
+  }
+  expect(clearance).toBeGreaterThan(.01)
 })
 
 it('11.7 tea follows the cup and lamp follows playback under reduced motion',()=>{
@@ -541,7 +563,7 @@ it('11.7 walk from bed, relax, leave through front door with the same playing st
   }
   walk(0,start.z)
   walk(0,4.14)
-  walk(-1.29,4.14)
+  walk(-2.12,4.14)
   pose.pitch=Math.atan2(.5-player.eye,pose.z-2.55)
   interaction.update(pose,'act',dt)
   expect(session.fixtures.relaxing).toBe(true)

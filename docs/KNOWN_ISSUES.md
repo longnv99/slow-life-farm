@@ -1,12 +1,16 @@
 # Known issues
 
+## D158 · Độ rộng khung nhìn trên ghế
+
+[Ảnh 11.7B](evidence/11.7b/README.md) dùng một điểm mắt cho mọi tỷ lệ. Màn hình dọc cần lia sang trái để thấy bến và sang phải để thấy trọn khay. Khung mới thay thế cách tự nới FOV và xoay đầu của D157. Chưa kiểm độ mượt, xoay thiết bị với thanh trình duyệt động hay nhiệt độ trên máy thật. Giữ các mục hiệu năng D155–156 mở.
+
 ## D157 · Góc ghế trên điện thoại dọc
 
 [Đã kiểm lỗi cắt radio và tách trà](evidence/11.7/portrait.md) trên Chromium mô phỏng 390 × 844 và 360 × 800. Kiểm lại khi xoay trên máy thật, kể cả lúc thanh trình duyệt thay đổi chiều cao. Giữ các giới hạn D156.
 
 ## D156 · Độ mượt khi ngắm radio · PARTIAL
 
-[Hai đường ngắm ở V5 Low](evidence/11.7/seat.md) không còn phát sinh biên dịch shader trên Chromium trong lúc đưa tâm ngắm tới radio. Cú lia từ lối đi vẫn có chi phí tạo VAO. Chưa đo thời gian khung trên GPU điện thoại hoặc tải thêm lúc khởi động. Giữ PB06-02 và K11-03/P06-02 mở. Khi có máy thật, vào game từ màn chính, thử cả ngắm radio lần đầu và quay lại, cúi nhìn đệm rồi đổi góc Ngắm hồ.
+[Hai đường ngắm ở V5 Low](evidence/11.7/seat.md) không còn phát sinh biên dịch shader trên Chromium trong lúc đưa tâm ngắm tới radio. Cú lia từ lối đi vẫn có chi phí tạo VAO. Chưa đo thời gian khung trên GPU điện thoại hoặc tải thêm lúc khởi động. Giữ PB06-02 và K11-03/P06-02 mở. Khi có máy thật, vào game từ màn chính, thử cả ngắm radio lần đầu và quay lại, cúi nhìn đệm rồi quay về phía hồ.
 
 ## D155 · Xoay camera · PARTIAL
 

@@ -1,15 +1,16 @@
+import { cushions, denim } from './windowSeat'
 import { receiver } from './radio'
 import { parlor } from './parlor'
 import { dining } from './dining'
 import { Group, Vector4, type Texture, type MeshStandardMaterial } from 'three'
 import { packCabin } from './cabinBuffers'
-import { chimney, mattress, picture } from '../world/cabin'
-import { body, Workshop, brass, dark, honey, oak, flax, half, moss, type V } from './workshop'
+import { chimney, mattress, picture, radioPosition, teacup, windowEye, windowTray } from '../world/cabin'
+import { body, Workshop, brass, dark, honey, oak, flax, half, type V } from './workshop'
 import { linen } from './upholstery'
 import { bedroom, drape } from './bedroom'
 function readingNook(a:Workshop) {
   const { board, cloth, paint, random } = a
-  const { left,head } = picture
+  const { head } = picture
   const seat = body('window-seat')
   const { x, z, w } = seat
   board(dark,x,.223,z,w,.416,.766)
@@ -20,14 +21,12 @@ function readingNook(a:Workshop) {
     board('#b77541',cx,.235,z+.417,w/4-.126,.225,.024)
     a.curve(brass,.014,[[cx-.07,.262,z+.433],[cx-.061,.266,z+.48],[cx+.061,.266,z+.48],[cx+.07,.262,z+.433]])
   }
-  cloth.cushion(moss,x,.537,z,w-.08,.207,.779)
-  for(const [i,c] of [flax,'#da9130'].entries())
-    cloth.cushion(c,left+.64+i*.398,.843,z-.105+.087*(i%2),.543,.213,.547,1.22,(i-1)*.45,-.245+i*.185,true)
+  cushions(cloth)
   // Fold the throw over the left end, clear of the seat.
   function throwAt(u:number,v:number):V {
     const t = Math.min(1,v*1.64)
-    return [x-1.68+u*.54+.042*v,.678-.34*Math.max(0,v*2.56-1.56)-.016*t+.011*Math.cos(24*u+v*2),
-      z-.31+.763*t+.008*Math.sin(25*u+v)]
+    return [x-1.68+u*.54+.042*v,.655-.34*Math.max(0,v*2.56-1.56)-.005*t+.008*Math.cos(24*u+v*2),
+      z-.31+.737*t+.008*Math.sin(25*u+v)]
   }
   cloth.sheet('#39746b',23,16,.54,1.08,throwAt)
   for(const i of [.04,.1,.32,.66,.81,.89,.94])
@@ -111,32 +110,42 @@ export function interior(parent:Group,map:Texture|null) {
   quilt.name="bed quilt"
   const wood=a.wood.build(group,map)
   const cloth=a.cloth.sew(group,textile)
+  const legs=denim(group,textile)
   const paint=a.paint.finish(group)
   const fittings=a.metal.finish(group)
   wood.castShadow=true
   fittings.material.metalness=.29
   fittings.material.roughness=.45
   const radiance={ value:new Vector4() }
-  for (const m of [wood,cloth,paint,fittings,quilt,rug]) windowLight(m.material,radiance)
+  for (const m of [wood,cloth,paint,fittings,quilt,rug,legs]) windowLight(m.material,radiance,m===cloth)
   const bulb=a.bulbs.finish(group)
-  for (const mesh of [wood,cloth,quilt,paint,fittings,bulb])
-    packCabin(mesh.geometry,mesh===wood || mesh===cloth || mesh===quilt)
+  for (const mesh of [wood,cloth,quilt,paint,fittings,bulb,legs])
+    packCabin(mesh.geometry,mesh===wood || mesh===cloth || mesh===quilt || mesh===legs)
   bulb.material.emissive.set('#ffab40')
-  function illuminate(level:number, distance:number,day:number,fire:number) {
-    radiance.value.set(level,day,fire,0)
+  function illuminate(level:number, distance:number,day:number,fire:number,sit:number) {
+    radiance.value.set(level,day,fire,sit)
     group.visible=distance<29
     bulb.material.emissiveIntensity=level*1.32
   }
-  return { illuminate, tune, dial, rug, drape: drape(quilt) }
+  return { legs, illuminate, tune, dial, rug, drape: drape(quilt) }
 }
 
 // Soft light from the picture window, fire and shades, evaluated only
 // on interior surfaces. No extra light variants for the rest of the farm.
-function windowLight(material:MeshStandardMaterial,lights:{value:Vector4}) {
+function windowLight(material:MeshStandardMaterial,lights:{value:Vector4},cloth:boolean) {
+  if (cloth) material.customProgramCacheKey=()=>"window-cushion"
   material.onBeforeCompile=shader=>{
     shader.uniforms.localLight=lights
-    shader.vertexShader='varying vec3 roomPos;\n'+shader.vertexShader.replace(
-      '#include <begin_vertex>','#include <begin_vertex>\nroomPos=position;')
+    const load=cloth ? `
+      if (position.y>.51 && position.y<.65) {
+        vec2 d=position.xz-vec2(${windowEye.x+.12},${windowEye.z+.044});
+        float pressure=1.-smoothstep(.24,1.,length(d/vec2(.48,.35)));
+        transformed.y-=.049*localLight.w*pressure*smoothstep(.51,.61,position.y);
+      }` : ''
+    shader.vertexShader='varying vec3 roomPos; uniform vec4 localLight;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>',`#include <begin_vertex>
+      ${load}
+      roomPos=transformed;`)
     shader.fragmentShader=`
       varying vec3 roomPos;
       uniform vec4 localLight;
@@ -156,14 +165,16 @@ function windowLight(material:MeshStandardMaterial,lights:{value:Vector4}) {
       // Contact under the pillows, ceramics and radio shelf.
       float occlusion = 1.;
       if (nRoom.y>.36 && roomPos.y<.82) {
-        vec2 onSeat = roomPos.xz-vec2(-1.38,2.55);
-        float shelf = length(max(abs(onSeat-vec2(1.366,-.02))-vec2(.52,.315),0.));
-        float pillows = length(max(abs(onSeat+vec2(1.15,.09))-vec2(.57,.11),0.));
-        float pot = length(onSeat-vec2(1.027,-.01));
-        float touch = min(shelf,pillows);
-        float radio = length(max(abs(onSeat-vec2(1.515,-.12))-vec2(.246,.115),0.));
+        vec2 shelfPos=roomPos.xz-vec2(${windowTray.x},${windowTray.z});
+        float shelf = length(max(abs(shelfPos)-vec2(${windowTray.width/2-.016},${windowTray.depth/2-.016}),0.));
+        float pillows = length(max(abs(roomPos.xz-vec2(-2.718,2.52))-vec2(.364,.211),0.));
+        float seat = length((roomPos.xz-vec2(${windowEye.x+.19},${windowEye.z+.044}))/vec2(.43,.275));
+        float pot = length(roomPos.xz-vec2(${teacup.x},${teacup.z}));
+        vec2 box = roomPos.xz-vec2(${radioPosition.x},${radioPosition.z});
+        float radio = length(max(abs(box)-vec2(.097,.217),0.));
         occlusion -= .46*(1.-smoothstep(.0,.087,min(radio,pot-.067)))*smoothstep(.68,.701,roomPos.y);
-        occlusion -= .57*(1.-smoothstep(.0,.094,touch))*(1.-smoothstep(.64,.675,roomPos.y));
+        float touch=max(1.-smoothstep(.0,.094,min(shelf,pillows)),localLight.w*(1.-smoothstep(.6,1.2,seat)));
+        occlusion -= .57*touch*(1.-smoothstep(.65,.682,roomPos.y));
         vec2 table = roomPos.xz-vec2(-1.73,5.84);
         float tray = length(max(abs(table)-vec2(.24,.378),0.));
         float china = min(length(table-vec2(0.,.683))-.16,length(table+vec2(0.,.675))-.09);

@@ -1,5 +1,5 @@
 import { BoxGeometry, CylinderGeometry, Group, TorusGeometry, Vector3 } from 'three'
-import { radioPosition, teacup } from '../world/cabin'
+import { picture, radioPosition, teacup, windowEye, windowTray } from '../world/cabin'
 import { serving, windowTea, type Fixtures } from '../world/fixtures'
 import { type chinaPattern } from './tea'
 import { joint, Parts } from './parts'
@@ -34,8 +34,8 @@ function rounded(w:number,h:number,d:number,r:number,edge:number) {
 // Bake all stationary details into the existing cabin batches. The lit
 // glass and pilot share a single additional draw and no shadow light.
 export function receiver(a:Workshop,parent:Group) {
-  const {x,z,base,yaw}=radioPosition
-  const y=base+.226
+  const {x,z,base,yaw,scale}=radioPosition
+  const y=base+.226*scale
   const pieces=[a.wood,a.metal,a.paint]
   const starts=pieces.map(p=>p.pieces.length)
   const dial=new Parts()
@@ -70,16 +70,21 @@ export function receiver(a:Workshop,parent:Group) {
   a.ring(brass,.137,-.085,.144,.016,.005,0)
   dial.oval('#ff7e18',.137,-.085,.146,.015,.015,.012)
   for (const [i,part] of pieces.entries()) {
-    for (const g of part.pieces.slice(starts[i])) g.rotateY(yaw).translate(x,y,z)
+    for (const g of part.pieces.slice(starts[i])) g.scale(scale,scale,scale).rotateY(yaw).translate(x,y,z)
   }
   const light=dial.finish(parent)
   light.name='radio-dial'
   light.position.set(x,y,z)
   light.rotation.y=yaw
+  light.scale.setScalar(scale)
   light.material.emissive.set('#ff8b13')
   light.receiveShadow=false
-  a.board(honey,-.014,base-.032,2.53,1.09,.064,.686)
-  a.board('#ad5f34',-.014,base-.015,2.53,1.096,.012,.688)
+  const tray=windowTray
+  a.board(honey,tray.x,base-.032,tray.z,tray.width,.064,tray.depth)
+  for(const side of [-1,1]) {
+    a.board(honey,tray.x,base+.012,tray.z+side*(tray.depth-.02)/2,tray.width,.038,.02)
+    a.board(honey,tray.x+side*(tray.width-.02)/2,base+.012,tray.z,.02,.038,tray.depth-.04)
+  }
   a.rod('#fff1ca',teacup.x,base+.012,teacup.z,.12,.022,0,0,.081)
   a.ring('#398076',teacup.x,base+.024,teacup.z,.107,.006)
   a.ring(brass,teacup.x,base+.024,teacup.z,.117,.003)
@@ -106,12 +111,21 @@ export function windowCup(parent:Group, pattern:ReturnType<typeof chinaPattern>)
     const t=f.drink?.table===windowTea ? f.drink.elapsed : 0
     const lift=ease((t-serving.lift)/.82)-ease((t-3.91)/.62)
     cup.position.copy(from)
-    cup.rotation.set(0,0,0)
+    cup.rotation.set(0,-half,0)
     if (camera && lift>0) {
       end.set(.012,-.18,-.35).applyQuaternion(camera.quaternion).add(camera.position)
-      cup.position.lerp(parent.worldToLocal(end),lift)
+      parent.worldToLocal(end)
+      if (f.relaxing) {
+        // Lead with the lift. Even at maximum tilt the bowl must clear
+        // the glass, the knees and the near edge of the sweater.
+        end.z=Math.max(end.z,picture.z+.145)
+        end.x=Math.max(end.x,windowEye.x+.13-(end.y-1)*2)
+        cup.position.lerp(end,lift*lift)
+        cup.position.y=from.y+(end.y-from.y)*(1-(1-lift)**3)
+      } else cup.position.lerp(end,lift)
       if (!steady) cup.position.y+=.062*Math.sin(Math.PI*lift)
-      cup.rotation.y=Math.atan2(Math.sin(camera.rotation.y),Math.cos(camera.rotation.y))*lift
+      const turn=camera.rotation.y+half
+      cup.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*lift
       cup.rotation.x=.29*(ease((t-3.42)/.35)-ease((t-3.88)/.32))
     }
     const phase=calm ? 0 : f.clock*2.6

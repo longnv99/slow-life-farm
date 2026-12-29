@@ -379,7 +379,10 @@ it.each(['window-seat','sofa','spindle','woven'])('VA-08A H05 %s has a usable se
   if(id==='window-seat') {
     const eye={...p,y:land.level+player.eye}
     f.view(eye,true)
-    expect(Math.abs(eye.x-(eye.z+17)*Math.tan(eye.yaw))).toBeLessThan(1)
+    const dock=Math.atan2(eye.x,eye.z-land.dockEnd)
+    const halfWidth=Math.atan(Math.tan(player.fov*Math.PI/360)*16/9)
+    expect(Math.abs(eye.yaw-dock)).toBeLessThan(halfWidth)
+    expect(eye.x).toBeLessThan(seat.x-seat.w/6)
   }
   f.leave(p,true)
   expect(p).toMatchObject(point)
@@ -511,8 +514,9 @@ it('VA-08A H05 H06 keeps the central ray between glazing bars and porch posts',(
     const eye={...p,y:land.level+player.eye}
     f.view(eye,true)
     const at=(z:number)=>eye.x-(eye.z-z)*Math.tan(eye.yaw)
-    expect(at(2)).toBeGreaterThan(picture.bars[1]!+.15)
-    expect(at(2)).toBeLessThan(picture.bars[2]!-.15)
+    const pane=id==='window-seat' ? 0 : 1
+    expect(at(2)).toBeGreaterThan(picture.bars[pane]!+.15)
+    expect(at(2)).toBeLessThan(picture.bars[pane+1]!-.15)
     expect(Math.abs(at(-1.45))).toBeLessThan(1.89)
     const sofa=bodies.find(b=>b.id==='sofa')!
     if(id==='bed')expect(eye.y-land.level).toBeGreaterThan(sofa.h+.2)

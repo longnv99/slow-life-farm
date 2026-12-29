@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, test, type Page, type Route } from '@playwright/test'
 import { storage } from '../../src/config'
 import { defaultControls } from '../../src/input/controls'
-import { entry, radioPosition } from '../../src/world/cabin'
+import { entry, radioPosition, windowEye } from '../../src/world/cabin'
 import { player } from '../../src/world/layout'
 import { enterFarm, hitButton, snapshot, trackScene, waitForWorld } from './support'
 
@@ -160,7 +160,7 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
   await page.route('/music/playlist.json',r=>r.fulfill({json:tracks}))
   for(const i of [1,2]) await page.route('/music/'+i+'.wav',r=>stream(r,i))
   const errors=await windowSeat(page,'V5')
-  await aim(page,-1.29)
+  await aim(page,-2.12)
   await expect(page.locator('.feedback')).toContainText('Ghế cửa sổ')
   await page.keyboard.press('e')
   const mini=page.locator('.mini')
@@ -241,26 +241,23 @@ test.describe('11.7 window seat touch',()=>{
   test('11.7 portrait seat keeps the cushion and restores the landscape view after rotation',async({page},info)=>{
     test.setTimeout(180000)
     const errors=await windowSeat(page,'V5')
-    await aim(page,-1.29)
+    await aim(page,-2.12)
     await expect(page.locator('.feedback')).toContainText('Ngồi · Ghế cửa sổ')
     await page.locator('.actions .action').tap()
-    const lake=page.locator('.relax-actions button[aria-label="Ngắm hồ"]')
-    await expect(lake).toHaveAttribute('aria-pressed','false')
-    await expect.poll(async()=>(await screen(page)).pitch,{timeout:30000}).toBeCloseTo(-.396,4)
+    await expect(page.locator('.relax-actions button')).toHaveCount(2)
+    await expect.poll(async()=>(await screen(page)).pitch,{timeout:30000}).toBeCloseTo(windowEye.pitch,4)
     const start=await screen(page)
+    expect(start.yaw).toBeCloseTo(windowEye.yaw,4)
     for(const [width,height] of [[390,844],[360,800],[720,400]] as const){
       await page.setViewportSize({width,height})
-      const portrait=width<height
-      const target=start.yaw-(portrait ? .73 : 0)
-      await expect.poll(async()=>(await screen(page)).yaw,{timeout:30000}).toBeCloseTo(target,4)
-      await frames(page,2)
+      await frames(page,3)
       const next=await screen(page)
-      expect(next.x).toBeCloseTo(-.65,4)
-      expect(next.z).toBeCloseTo(2.84,4)
-      expect(next.yaw).toBeCloseTo(target,4)
-      expect(next.pitch).toBeCloseTo(start.pitch-(portrait ? .08 : 0),4)
-      await expect(lake).toHaveAttribute('aria-pressed','false')
-      if (portrait) await page.screenshot({path:info.outputPath('default-seat-'+width+'.png')})
+      expect(next.x).toBeCloseTo(windowEye.x,4)
+      expect(next.z).toBeCloseTo(windowEye.z,4)
+      expect(next.yaw).toBeCloseTo(start.yaw,4)
+      expect(next.pitch).toBeCloseTo(start.pitch,4)
+      await expect(page.locator('.relax-actions button[aria-pressed]')).toHaveCount(0)
+      if (width<height) await page.screenshot({path:info.outputPath('default-seat-'+width+'.png')})
     }
     expect(errors).toEqual([])
   })
@@ -269,7 +266,7 @@ test.describe('11.7 window seat touch',()=>{
     test.setTimeout(180000)
     await page.route('/music/playlist.json',r=>r.fulfill({json:[]}))
     const errors=await windowSeat(page,'V5')
-    await aim(page,-1.29)
+    await aim(page,-2.12)
     const prompt=page.locator('.feedback')
     await expect(prompt).toContainText('Ngồi · Ghế cửa sổ')
     const hand=page.locator('.actions .action')
@@ -298,9 +295,9 @@ test.describe('11.7 window seat touch',()=>{
     // Follow the rendered camera on a drag and reversal, including frames
     // after release. Coalesced moves must not apply the same delta twice.
     const before=await screen(page)
-    expect(before.z).toBeCloseTo(2.84,2)
-    const lake=page.locator('.relax-actions button[aria-label="Ngắm hồ"]')
-    await expect(lake).toHaveAttribute('aria-pressed','false')
+    expect(before.z).toBeCloseTo(windowEye.z,3)
+    expect(before.x).toBeCloseTo(windowEye.x,3)
+    await expect(page.locator('.relax-actions button')).toHaveCount(2)
     const pan=await page.context().newCDPSession(page)
     await pan.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:300,y:160}]})
     try {
@@ -316,21 +313,23 @@ test.describe('11.7 window seat touch',()=>{
     await frames(page,2)
     expect((await screen(page)).yaw).toBeCloseTo(before.yaw,3)
     await expect(relax).toBeAttached()
-    if (await relax.evaluate(el=>el.hasAttribute('inert'))) await page.touchscreen.tap(260,160)
-    await hitButton(page,'Ngắm hồ',true)
-    await expect(lake).toHaveAttribute('aria-pressed','true')
-    await frames(page,2)
-    await page.screenshot({path:info.outputPath('lake-view.png')})
-    await page.setViewportSize({width:390,height:844})
-    await frames(page,3)
-    await expect(lake).toHaveAttribute('aria-pressed','true')
-    await page.screenshot({path:info.outputPath('lake-portrait.png')})
-    await page.setViewportSize({width:720,height:400})
-    await frames(page,2)
-    if (await relax.evaluate(el=>el.hasAttribute('inert'))) await page.touchscreen.tap(260,160)
-    await hitButton(page,'Ngắm hồ',true)
-    await frames(page,2)
-    expect((await screen(page)).z).toBeCloseTo(before.z,3)
+    // Turn toward the tray, then rotate the device while looking at it.
+    const turn=await page.context().newCDPSession(page)
+    try {
+      await turn.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:225,y:105}]})
+      await turn.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:544,y:195}]})
+      await turn.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    } finally { await turn.detach() }
+    for(const [width,height] of [[720,400],[390,844],[720,400]] as const) {
+      await page.setViewportSize({width,height})
+      await frames(page,3)
+      const turned=await screen(page)
+      expect(turned.yaw).toBeCloseTo(before.yaw-.957,3)
+      expect(turned.pitch).toBeCloseTo(before.pitch-.27,3)
+      expect(turned.z).toBeCloseTo(before.z,3)
+      expect(turned.x).toBeCloseTo(before.x,3)
+      if (width===390) await page.screenshot({path:info.outputPath('radio-portrait.png')})
+    }
     const tilt=await page.context().newCDPSession(page)
     try {
       for(let i=0;i<2;i++){

@@ -1,12 +1,16 @@
 # Asset manifest
 
+## 11.7B · D158
+
+[Đùi và đầu gối mặc jeans](../src/render/windowSeat.ts) dựng bằng các tiết diện, đường may và màu đỉnh. Dùng chung texture vải thủ tục của nội thất. Đệm, gối, khay gỗ và radio dùng hình học cục bộ. Không thêm tệp runtime, nhạc hay phông chữ. Ba PNG trong `Slow-Life-Ghe-Cua-So.zip` chỉ làm mẫu đối chiếu. [Ảnh WebP từ game](evidence/11.7b/README.md) nằm ngoài bản phát hành.
+
 ## 11.7 · D157
 
 [Bốn ảnh WebP trước và sau trên màn hình dọc](evidence/11.7/portrait.md) chỉ dùng trong tài liệu. Giữ nguyên model, vật liệu và tài nguyên tải trong game.
 
 ## 11.7 · D156
 
-Biểu tượng Ngắm hồ dùng đường SVG nội bộ trong `Radio.tsx`, giữ phông Mali. Không thêm texture, nhạc hay tệp tải ngoài. [Ảnh WebP ghi nhận tư thế và lần ngắm đầu](evidence/11.7/seat.md) chỉ dùng cho tài liệu.
+Biểu tượng Ngắm hồ từng dùng đường SVG nội bộ trong `Radio.tsx` (đã gỡ tại D158), giữ phông Mali. Không thêm texture, nhạc hay tệp tải ngoài. [Ảnh WebP ghi nhận tư thế và lần ngắm đầu](evidence/11.7/seat.md) chỉ dùng cho tài liệu.
 
 ## 11.7 · D155
 
