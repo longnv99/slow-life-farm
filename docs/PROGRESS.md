@@ -63,6 +63,10 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
 
+### 11.7E · A little world for Zuly
+
+[D160](DECISIONS.md#d160) · Hai ca Chromium targeted đạt cho chữ ký, thư và tương tác trên menu. [Bốn ảnh, clip và kết quả](evidence/11.7e/README.md). Release PARTIAL.
+
 ### 11.7D · 29/12/2026 · Hướng radio và nhạc
 
 **Đủ điều kiện review trong phạm vi đã giao** · Radio quay về lối đi, góc Y −1,24 rad. Chốt 14 bài với [14 bìa riêng](evidence/11.7d/covers.md), không bổ sung `fma-006`. [Ảnh và QA hướng máy](evidence/11.7d/README.md) · [Lần nhập nhạc](evidence/11.7d/music.md) · [Nguồn và giấy phép](ASSET_MANIFEST.md).

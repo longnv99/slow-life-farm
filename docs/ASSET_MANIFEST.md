@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 11.7E · A little world for Zuly
+
+Từ `Slow-Life-For-Zuly.html` do chủ dự án cung cấp. Giữ nguyên [Caveat Regular](../src/ui/cozy/fonts/caveat-400.woff) 13.312 byte, [SIL OFL 1.1](../public/caveat.txt), các nét [chữ ký và tim](../src/ui/Dedication.tsx) cùng [dấu bưu điện](../src/ui/cozy/postmark.svg). Tái sử dụng Mali, nền menu, nhà, lá và hoa trong game. Không tải tài nguyên bên ngoài.
+
 ## 11.7C · D159
 
 [Điện thoại và mũi tên](../src/ui/PhoneOverlay.tsx) là SVG nội bộ, dùng lại hình lá và cảnh hiện có. [Ba subset OFL](evidence/11.7c/fonts.json) từ Fontsource 6.0.0 giữ tập ký tự cũ và thêm 평, 폰, 宁, 安. Tổng tăng 380 byte. Không thêm thư viện hay tài nguyên mạng. [Ảnh và video](evidence/11.7c/README.md) chỉ dùng cho review.

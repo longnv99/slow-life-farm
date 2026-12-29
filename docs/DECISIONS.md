@@ -852,3 +852,9 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 Theo yêu cầu sau PR #39, [11.7C](../phases/11.7C-landscape.md) thay yêu cầu chơi và mở Cài đặt trên điện thoại dọc của UI-04. D157 và ảnh dọc 11.7B giữ làm lịch sử. Tablet đủ lớn và desktop vẫn hỗ trợ cửa sổ dọc.
 
 Tách trạng thái chờ xoay khỏi Pause. Dùng hộp thoại trên cùng, tạm ngừng vòng mô phỏng và âm thanh, giữ camera và các bảng đang mở. Không có lệnh khóa hướng, tải lại hay thay đổi schema. Áp dụng [ma trận mới](QUALITY_ASSURANCE.md#mobile-landscape) cho mọi phase sau. [QA targeted](evidence/11.7c/README.md) không đóng gate 11 hoặc 12.
+
+<a id="d160"></a>
+
+### D160 · 11.7E · A little world for Zuly
+
+Giữ lời đề tặng, nội dung thư và nét viết tay theo HTML đã duyệt ở mọi ngôn ngữ. Dùng hộp thoại HTML ngay trong menu và hiệu ứng CSS theo tùy chọn giảm chuyển động. Tab đi tiếp đến ngôn ngữ và chữ ký sau bốn nút menu. Khi thư mở, hộp thoại giữ focus. Không thêm trạng thái vào phiên chơi hoặc bản lưu. [Ảnh, clip và QA](evidence/11.7e/README.md).

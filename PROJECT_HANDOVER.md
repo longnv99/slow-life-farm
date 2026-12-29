@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D160 · 11.7E · A little world for Zuly
+
+Từ `c9ff83b` sau PR #41. Chữ ký trên menu mở thư theo mẫu đã duyệt. [Ảnh, clip và QA targeted](docs/evidence/11.7e/README.md). Đủ điều kiện review trong phạm vi Main Menu. Release PARTIAL, chưa kiểm trên điện thoại thật.
+
 ## D159 · 11.7C · Mobile Landscape Only
 
 Từ `b680f25` sau PR #39. Điện thoại chơi ngang từ menu đến khi vào nông trại. [Chuẩn QA các phase sau](docs/QUALITY_ASSURANCE.md#mobile-landscape) thay yêu cầu tối ưu gameplay dọc trên điện thoại. Giữ camera 11.7B và Mobile V3.3. [Bằng chứng và giới hạn](docs/evidence/11.7c/README.md) · Release PARTIAL, còn đối chiếu trên máy thật.

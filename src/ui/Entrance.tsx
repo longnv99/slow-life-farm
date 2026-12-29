@@ -1,4 +1,5 @@
 import { NavIcon } from './cozy/Controls'
+import { Dedication } from './Dedication'
 import { t, display } from './i18n/messages'
 import { LanguageButton } from './Language'
 import { Component, type ReactNode, type RefObject } from 'react'
@@ -26,6 +27,7 @@ export function Entrance({language,play,settings,about,confirm,start,busy,hidden
         {!saved && <span>{t("Chưa có bản lưu")}</span>}
       </dialog>
       <LanguageButton open={language}/>
+      <Dedication/>
     </>}
   </div>
 }

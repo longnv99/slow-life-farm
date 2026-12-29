@@ -1,5 +1,9 @@
 # Known issues
 
+## D160 · Thư trên điện thoại thật · UNVERIFIED
+
+UI-04 và UX-06 · [Bản dựng và ảnh 11.7E](evidence/11.7e/README.md). Trước phát hành, QA cần đối chiếu vùng khuyết, thanh trình duyệt, cuộn thư và nút X trên Chrome Android và Safari iOS ở tư thế ngang. Hiện chỉ có mô phỏng Chromium.
+
 ## D159 · Xoay máy thật · UNVERIFIED
 
 UX-02/03/05/06 và UI-04 trên Chrome Android và Safari iOS còn cần QA thiết bị trước phát hành. Kiểm thanh trình duyệt, vùng khuyết, mất capture, quyền phát lại âm thanh và thứ tự focus khi xoay lặp. [Kết quả Cloud](evidence/11.7c/README.md). Từ 11.7C, chỉ đối chiếu góc ghế D157–158 trên điện thoại ngang hoặc tablet và desktop. Giữ lịch sử bên dưới.
