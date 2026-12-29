@@ -133,6 +133,7 @@ export function interior(parent:Group,map:Texture|null) {
 // Soft light from the picture window, fire and shades, evaluated only
 // on interior surfaces. No extra light variants for the rest of the farm.
 function windowLight(material:MeshStandardMaterial,lights:{value:Vector4},cloth:boolean) {
+  const c = Math.cos(radioPosition.yaw), s = Math.sin(radioPosition.yaw)
   if (cloth) material.customProgramCacheKey=()=>"window-cushion"
   material.onBeforeCompile=shader=>{
     shader.uniforms.localLight=lights
@@ -171,7 +172,9 @@ function windowLight(material:MeshStandardMaterial,lights:{value:Vector4},cloth:
         float seat = length((roomPos.xz-vec2(${windowEye.x+.19},${windowEye.z+.044}))/vec2(.43,.275));
         float pot = length(roomPos.xz-vec2(${teacup.x},${teacup.z}));
         vec2 box = roomPos.xz-vec2(${radioPosition.x},${radioPosition.z});
-        float radio = length(max(abs(box)-vec2(.097,.217),0.));
+        // Undo the receiver's Y rotation before measuring its footprint.
+        vec2 radioLocal = mat2(${c},${s},${-s},${c}) * box;
+        float radio = length(max(abs(radioLocal)-vec2(.217,.097),0.));
         occlusion -= .46*(1.-smoothstep(.0,.087,min(radio,pot-.067)))*smoothstep(.68,.701,roomPos.y);
         float touch=max(1.-smoothstep(.0,.094,min(shelf,pillows)),localLight.w*(1.-smoothstep(.6,1.2,seat)));
         occlusion -= .57*touch*(1.-smoothstep(.65,.682,roomPos.y));

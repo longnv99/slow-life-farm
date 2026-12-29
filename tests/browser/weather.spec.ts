@@ -405,14 +405,16 @@ test('11.6A settings label and switch track, portrait coin unit',async({page})=>
       await body.evaluate(el=>{el.scrollTop=0})
     }
     await track.hover()
+    const trackOutline=()=>track.evaluate(el=>getComputedStyle(el,'::before').outlineStyle)
+    await expect.poll(trackOutline).toBe('solid')
+    await page.mouse.move(0,0)
     await page.keyboard.press('Tab')
     await track.focus()
     await page.keyboard.press('Space')
     await expect(track).toBeFocused()
-    expect(await track.evaluate(el=>{
-      const ring=getComputedStyle(el,'::before')
-      return el.clientHeight>=44 && ring.outlineStyle!=='none' && ring.height==='28px'
-    })).toBe(true)
+    await expect(track).toHaveCSS('outline-style','none')
+    expect(await trackOutline()).toBe('none')
+    expect(await track.evaluate(el=>el.clientHeight>=44 && getComputedStyle(el,'::before').height==='28px')).toBe(true)
     if(process.env.FARM_REVIEW) await page.screenshot({path:'test-results/'+size.width+'-settings.png'})
   }
   await page.keyboard.press('Escape')

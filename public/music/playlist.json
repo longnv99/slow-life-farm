@@ -1,1 +1,100 @@
-[]
+[
+  {
+    "id": "fma-001",
+    "title": "Peace",
+    "src": "/music/fma-001.mp3",
+    "duration": 172.095,
+    "cover": "/music/covers/fma-001.webp"
+  },
+  {
+    "id": "fma-002",
+    "title": "Lovebug",
+    "src": "/music/fma-002.mp3",
+    "duration": 172.826,
+    "cover": "/music/covers/fma-002.webp"
+  },
+  {
+    "id": "fma-003",
+    "title": "nouvelle vague.",
+    "src": "/music/fma-003.mp3",
+    "duration": 125.989,
+    "cover": "/music/covers/fma-003.webp"
+  },
+  {
+    "id": "fma-004",
+    "title": "Always and Forever",
+    "src": "/music/fma-004.mp3",
+    "duration": 136.072,
+    "cover": "/music/covers/fma-004.webp"
+  },
+  {
+    "id": "fma-005",
+    "title": "City Blues",
+    "src": "/music/fma-005.mp3",
+    "duration": 300.46,
+    "cover": "/music/covers/fma-005.webp"
+  },
+  {
+    "id": "fma-007",
+    "title": "Sparks",
+    "src": "/music/fma-007.mp3",
+    "duration": 160.836,
+    "cover": "/music/covers/fma-007.webp"
+  },
+  {
+    "id": "fma-008",
+    "title": "Won't Need Money Where I'm Going",
+    "src": "/music/fma-008.mp3",
+    "duration": 280.272,
+    "cover": "/music/covers/fma-008.webp"
+  },
+  {
+    "id": "fma-009",
+    "title": "Open Up Your Eyes",
+    "src": "/music/fma-009.mp3",
+    "duration": 143.491,
+    "cover": "/music/covers/fma-009.webp"
+  },
+  {
+    "id": "fma-010",
+    "title": "Maggie The Mut",
+    "src": "/music/fma-010.mp3",
+    "duration": 239.151,
+    "cover": "/music/covers/fma-010.webp"
+  },
+  {
+    "id": "fma-011",
+    "title": "Butterflies",
+    "src": "/music/fma-011.mp3",
+    "duration": 218.749,
+    "cover": "/music/covers/fma-011.webp"
+  },
+  {
+    "id": "fma-012",
+    "title": "ballade en forêt",
+    "src": "/music/fma-012.mp3",
+    "duration": 109.819,
+    "cover": "/music/covers/fma-012.webp"
+  },
+  {
+    "id": "fma-013",
+    "title": "rooms for music.",
+    "src": "/music/fma-013.mp3",
+    "duration": 200.281,
+    "cover": "/music/covers/fma-013.webp"
+  },
+  {
+    "id": "fma-014",
+    "title": "Let me be",
+    "src": "/music/fma-014.mp3",
+    "duration": 182.883,
+    "cover": "/music/covers/fma-014.webp"
+  },
+  {
+    "id": "fma-015",
+    "title": "Eternal Love",
+    "src": "/music/fma-015.mp3",
+    "duration": 201.3,
+    "cover": "/music/covers/fma-015.webp"
+  }
+]

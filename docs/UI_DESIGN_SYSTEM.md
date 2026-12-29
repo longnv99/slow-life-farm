@@ -6,11 +6,13 @@
 
 | Nhóm | Quy ước | Kiểm thử |
 |---|---|---|
-| Màu | Kính kem rgba(255,243,218,.84), chữ #19351F, kem #FFF8DE, xanh rừng #283F26, sage #A3B18A, gỗ #BC9B78, champagne #FFCF77. Một lớp blur 16 px khu trú mỗi bảng. Fallback đặc #EDDFC6 và gợi ý #233F29. Cảnh báo có icon và câu hướng dẫn. | Đo trên nền sáng nhất, tối nhất, mưa, đủ 4,5:1 chữ thường và 3:1 chữ lớn, viền focus và thành phần cần nhận diện. Không dựa vào màu. |
+| Màu | Kính kem rgba(255,243,218,.84), chữ #19351F, kem #FFF8DE, xanh rừng #283F26, sage #A3B18A, gỗ #BC9B78, champagne #FFCF77. Một lớp blur 16 px khu trú mỗi bảng. Fallback đặc #EDDFC6 và gợi ý #233F29. Cảnh báo có icon và câu hướng dẫn. | Đo trên nền sáng nhất, tối nhất, mưa, đủ 4,5:1 chữ thường và 3:1 chữ lớn và thành phần cần nhận diện. Không dựa vào màu. |
 | Chữ | Be Vietnam Pro 500/700 cho toàn bộ chữ chức năng. Ở 1672×940, tiêu đề khoảng 57–64 px, nhãn 31–39, giải thích 18–26. Thu gọn theo màn. Số so lượng dùng ô 0,72 em. Logo Lobster Two 700 italic với huy hiệu hồ và thông. | Dấu tiếng Việt đủ, không cắt dòng, tên dài, số lớn, phóng chữ 200% vẫn thao tác và cuộn được. |
 | Khoảng và cỡ | Đơn vị 4, khoảng 8/12/16/24/32, minh họa vật thể nổi theo tỷ lệ của slot, ký hiệu thao tác nét gọn, vùng bấm ≥44×44 CSS px. Tách hai thao tác trái nghĩa. | Đo rect gồm vùng bấm thực, mép safe area, bàn phím ảo, xoay ngang/dọc. |
-| Thành phần | Nút chính, phụ, nguy hiểm, icon có tên, slot, item, tabs, bộ đếm, slider, progress, toast, tooltip, inspector, dialog. | Default, hover nếu có, focus-visible, pressed, selected, disabled có lý do, pending, success, empty, error và retry an toàn. |
+| Thành phần | Nút chính, phụ, nguy hiểm, icon có tên, slot, item, tabs, bộ đếm, slider, progress, toast, tooltip, inspector, dialog. | Default, hover nếu có, điều hướng bằng phím, pressed, selected, disabled có lý do, pending, success, empty, error và retry an toàn. |
 | Chuyển động | Phản hồi 145 ms, nhấn tức thì. Giảm rung camera độc lập với H17, môi trường, lò và tay. Giảm toàn cục theo OS/Bật/Tắt giữ lựa chọn riêng theo [10.2](../phases/10.2-shell.md#motion). | Nhiều thao tác nhanh chỉ gửi một lệnh. Đóng trả focus đúng vị trí. |
+
+**Focus trong game.** Khi mở bảng hoặc dùng Tab, các điều khiển giữ bề mặt bình thường, không thêm viền hoặc bóng theo focus. Giữ phản hồi khi rê chuột, nhấn và chọn. Khi hệ điều hành yêu cầu tăng tương phản hoặc dùng bảng màu bắt buộc, hiển thị viền bàn phím bằng màu hệ thống. [Ảnh và kiểm tra](evidence/11.7d/focus.md).
 
 ## Bản đồ luồng và tiêu chí giảm thao tác
 

@@ -9,7 +9,7 @@ import { bedExit } from '../../src/world/wake'
 import { groundAt } from '../../src/world/ground'
 import { homePose, move } from '../../src/core/preview'
 import { bodies, land, player } from '../../src/world/layout'
-import { targetAt, walkable } from '../../src/world/navigation'
+import { gap, targetAt, walkable } from '../../src/world/navigation'
 import { furniture } from '../../src/render/fixtures'
 import { Mesh, PerspectiveCamera, Scene, Vector3, type WebGLRenderer } from 'three'
 import { focusMark } from '../../src/render/focus'
@@ -242,6 +242,21 @@ it.each(['lostpointercapture','detached'])('11.7 touch seat survives %s after si
   expect(input.sample().command).toBeUndefined()
   input.send('stand')
   expect(input.sample().command).toBe('stand')
+})
+
+it('11.7 standing targets share a radio face visible from the aisle and left cushion',()=>{
+  const {x,z,yaw,scale}=radioPosition
+  expect(radioBody).toMatchObject({x,z,yaw})
+  const front=new Vector3(Math.sin(yaw),0,Math.cos(yaw))
+  expect(front.z).toBeGreaterThan(.25)
+  expect(front.dot(new Vector3(windowEye.x-x,0,windowEye.z-z).normalize())).toBeGreaterThan(.85)
+
+  // Check the case corners inside the 2 cm tray lip, including the feet below them.
+  for (const u of [-.32,.32]) for (const v of [-.127,.127]) {
+    const corner=new Vector3(u,0,v).multiplyScalar(scale).applyAxisAngle(new Vector3(0,1,0),yaw)
+    expect(Math.abs(x+corner.x-windowTray.x)).toBeLessThan(windowTray.width/2-.02)
+    expect(Math.abs(z+corner.z-windowTray.z)).toBeLessThan(windowTray.depth/2-.02)
+  }
 })
 
 it('11.7 standing targets, both approaches, independent seat commands and ordinary bench',()=>{
@@ -500,6 +515,8 @@ it('11.7 tea clears the glass and seated lap during lift and return, including r
   f.use(bodies.find(b=>b.id==='window-seat')!,homePose(),[],1)
   f.sip()
   const points=scene.legs.geometry.getAttribute('position')
+  // Enclose the protruding knobs as well as the case in the rotated footprint.
+  const receiver={...radioBody,d:2*.19*radioPosition.scale}
   let clearance=Infinity
   for (const yaw of [windowEye.yaw,0,-1.64,.59,-2.06]) for (const pitch of [-1.455,-1.15,-.155,.545]) {
     camera.rotation.set(pitch,yaw,0,'YXZ')
@@ -507,6 +524,7 @@ it('11.7 tea clears the glass and seated lap during lift and return, including r
       f.drink!.elapsed=serving.lift+(serving.down-serving.lift)*i/36
       const cup=scene.update(f,camera,true,1,true,false,true,1)!.cup!.position
       expect(cup.z).toBeGreaterThan(picture.z+.14)
+      expect(gap(cup.x,cup.z,receiver)).toBeGreaterThan(.14**2)
       for(let j=0;j<points.count;j++) {
         const dx=cup.x-points.getX(j), dz=cup.z-points.getZ(j)
         if (dx*dx+dz*dz<.083**2) clearance=Math.min(clearance,cup.y-points.getY(j))
@@ -528,7 +546,7 @@ it('11.7 tea follows the cup and lamp follows playback under reduced motion',()=
   const grip=scene.update(f,camera,motion.hands,0,motion.hearth,true,motion.nature)
   expect(grip?.cup?.position.z).toBeGreaterThan(2.6)
   const lamp=scene.group.getObjectByName('radio-dial')
-  expect(lamp).toBeDefined()
+  expect(lamp?.rotation.y).toBe(radioPosition.yaw)
   const intensity=()=> (lamp as import('three').Mesh<import('three').BufferGeometry,import('three').MeshStandardMaterial>).material.emissiveIntensity
   const on=intensity()
   scene.update(f,camera,true,0,true,false,true)

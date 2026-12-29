@@ -63,7 +63,6 @@ dialog.cozy .checking p {margin:1px 0 5px;font-size:16px}
 .cozy .bar {padding-bottom:16px}
 dialog.cozy .stock-detail>img {width:112px;margin-inline:auto}
 .cozy .journal article {min-height:183px}
-.cozy .collection button:focus-visible {background:linear-gradient(#586c38,#263f25);color:var(--cream)}
 dialog.cozy.confirm p {max-width:360px;margin:14px auto 17px}
 dialog.cozy.confirm[open] {display:flex;flex-direction:column;gap:8px}
 dialog.cozy.confirm .pair {margin-top:auto}

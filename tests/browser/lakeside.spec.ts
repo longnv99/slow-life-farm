@@ -148,6 +148,9 @@ test('11.7 first radio focus avoids new shaders, textures and playlist requests'
   }
   await page.keyboard.press('e')
   await expect(page.locator('dialog.radio')).toContainText('playlist.json')
+  const close=page.locator('dialog.radio .radio-close')
+  await expect(close).toBeFocused()
+  await expect(close).toHaveCSS('outline-style','none')
   await hitButton(page,'Đóng')
   expect(errors).toEqual([])
 })

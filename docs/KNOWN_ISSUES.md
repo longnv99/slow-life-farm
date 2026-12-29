@@ -22,6 +22,10 @@ UX-02/03/05/06 và UI-04 trên Chrome Android và Safari iOS còn cần QA thi�
 
 ## D154 · 11.7 · PARTIAL
 
+**11.7D · 29/12/2026.** Đã xử lý phần vượt [ngân sách 100 MB](PERFORMANCE_BUDGET.md). Bản dựng còn [68.715.397 byte sau khi nén 12 MP3](evidence/11.7d/compression.md), gồm cả 14 bài và bìa. Danh sách đã chốt, [`fma-006`](ASSET_MANIFEST.md) nằm ngoài phạm vi. Chưa kiểm âm thanh trên thiết bị thật hoặc Vercel.
+
+Khi dùng Tab ở chế độ thường, người chơi có thể khó nhận biết nút nào sẽ nhận lệnh. [Kiểm tra focus](evidence/11.7d/focus.md) xác nhận viền bàn phím vẫn hiện khi Chromium mô phỏng bảng màu bắt buộc.
+
 [Chi tiết QA](evidence/11.7/README.md). Ca đi từ giường tới hiên đã qua trên Chromium với llvmpipe ở PR #36. Hai lần hết giờ trên SwiftShader vẫn có trong lịch sử. Cần xác minh luồng liên tục từ giường đến hiên trên GPU, âm lượng cảm nhận và định hướng trên loa hoặc tai nghe thật, cảm ứng và bộ nhớ trên thiết bị thật. Chưa có bài chính thức. Tệp trong `/music/` tải khi dùng, không được precache để phát ngoại tuyến. Tên bài tùy ý có thể cần phông hệ thống. Giữ tồn đọng D149–D153.
 
 ## D153 · 11.6B · Giới hạn kiểm chứng

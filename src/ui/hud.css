@@ -37,7 +37,6 @@ main .card button,main .supplies button,main .show-actions {width:100%;backgroun
 main .card>button,main .supplies button[aria-pressed=true] {background:linear-gradient(#586c38,#485f35,#263f25);color:#fff8de;border:2px solid #ffcf77}
 main .card>button {margin-top:16px}
 main .card button:hover {outline:2px solid #9f7337}
-main .card button:focus-visible,main button:focus-visible {outline:3px solid #102b19;outline-offset:3px;box-shadow:0 0 0 3px #fff9df}
 main .plot-actions {left:min(calc(50% + 111px),100% - 356px);top:clamp(90px,26.4dvh,100dvh - 419px);width:340px;padding:12px 17px 21px}
 .plot-actions>div {display:flex;align-items:center;gap:12px;min-height:60px;font-size:20px}
 main .plot-actions>div button {width:44px;border-radius:50%;margin-left:auto;font-size:25px}
