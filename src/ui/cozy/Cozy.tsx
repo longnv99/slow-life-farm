@@ -102,7 +102,8 @@ export function menuKeys(event: React.KeyboardEvent) {
     event.preventDefault()
     return
   }
-  if (!dialog || event.key !== 'Tab') return
+  // The non-modal landing panel shares its Tab order with language and dedication.
+  if (!dialog || event.key !== 'Tab' || dialog.classList.contains('landing')) return
   // Preserve native navigation inside the panel, including from a receipt
   // with tabindex=-1. At the ends browsers can otherwise focus their toolbar.
   const stops = Array.from(dialog.querySelectorAll<HTMLElement>('button,input,select,textarea,a[href],summary,[tabindex]'))

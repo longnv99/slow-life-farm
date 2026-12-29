@@ -1,7 +1,8 @@
-import { enterFarm, settingsGroup, utilities } from './support'
+import { boot, snapshot, enterFarm, settingsGroup, utilities } from './support'
 import { porch, traceOpening } from './support'
 import { storage } from '../../src/config'
 import { expect, test, type Page } from '@playwright/test'
+import { createFarm } from '../../src/farm/farm'
 
 async function openLake(page: Page, view = 'V2', low = false) {
   const errors: string[] = []
@@ -316,4 +317,88 @@ test('11.7C device detection exempts desktop, large touch screens and tablet spl
       await page.close()
     }
   }
+})
+
+test('11.7E desktop dedication opens a modal letter without entering the farm', async ({page}) => {
+  const errors = await boot(page, createFarm())
+  const trigger = page.getByRole('button', {name:/A little world for Zuly — Snoopy/})
+  const letter = page.getByRole('dialog', {name:'Dear Zuly,'})
+  const close = letter.getByRole('button')
+  const saved = await snapshot(page)
+  await expect(trigger).toBeInViewport({ratio:1})
+  await expect(letter).toBeHidden()
+  await expect(trigger).toHaveText('A little world for Zuly')
+  const strokes = trigger.locator('path')
+  await expect(strokes).toHaveCount(8)
+  await expect(strokes.last()).toHaveCSS('animation-name', 'zuly-pen')
+  await expect(strokes.last()).toHaveCSS('animation-delay', '1.62s')
+  await trigger.locator('svg').click()
+  await expect(close).toBeFocused()
+  await expect(letter.locator('p')).toHaveText([
+    'Giữa một thế giới luôn vội vã, Snoopy muốn tạo ra một nơi mà thời gian có thể trôi chậm lại.',
+    'Một căn nhà gỗ, một mặt hồ, những chiều mưa và vài bản nhạc dịu dàng.',
+    'Một thế giới nhỏ, dành riêng cho Zuly.',
+  ])
+  await expect(letter.getByRole('img', {name:'Snoopy ♡'})).toBeVisible()
+  await expect(letter.locator('.heart path')).toHaveCSS('animation-delay', '1.79s')
+  await letter.locator('p').first().click()
+  await page.keyboard.press('Tab')
+  await expect(close).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+
+  await page.locator('.landing button').last().focus()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.entrance .language-button')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(trigger).toBeFocused()
+  await page.keyboard.press('Enter')
+  await close.click()
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  // The backdrop must consume a click directly above the menu's primary action.
+  const start = await page.locator('.landing .primary').boundingBox()
+  await page.mouse.click(start!.x + 12, start!.y + 20)
+  await expect(letter).toBeHidden()
+  await expect(page.locator('.landing .primary')).toHaveText('Tiếp tục')
+  await expect(page.locator('canvas')).toHaveCount(0)
+  expect(await snapshot(page)).toEqual(saved)
+  expect(errors).toEqual([])
+})
+
+test.describe('11.7E mobile landscape', () => {
+  test.use({viewport:{width:844,height:390}, hasTouch:true, isMobile:true, reducedMotion:'reduce'})
+  test('touch, reduced motion and rotation keep the letter usable', async ({page}) => {
+    const errors = await boot(page)
+    const trigger = page.getByRole('button', {name:/A little world for Zuly — Snoopy/})
+    const letter = page.getByRole('dialog', {name:'Dear Zuly,'})
+    for (const [width,height] of [[844,390],[667,375],[568,320]] as const) {
+      await page.setViewportSize({width,height})
+      await expect(trigger).toBeInViewport({ratio:1})
+      const menu = await page.locator('.landing').boundingBox()
+      expect((await trigger.boundingBox())!.x).toBeGreaterThan(menu!.x + menu!.width)
+      await trigger.tap()
+      await expect(letter).toBeInViewport({ratio:1})
+      await expect(letter.getByRole('button')).toBeInViewport({ratio:1})
+      expect(await letter.evaluate(el=>el.scrollWidth <= el.clientWidth && el.scrollTop === 0)).toBe(true)
+      expect(await page.locator('.entrance').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
+      if (width === 844) {
+        await page.setViewportSize({width:height,height:width})
+        await expect(page.locator('.phone-overlay')).toBeVisible()
+        await page.keyboard.press('Escape')
+        await page.setViewportSize({width,height})
+        await expect(page.locator('.phone-overlay')).toBeHidden()
+        await expect(letter).toBeVisible()
+      }
+      await letter.locator('p').last().tap()
+      await expect(letter).toBeVisible()
+      await page.touchscreen.tap(10, height / 2)
+      await expect(letter).toBeHidden()
+    }
+    await trigger.tap()
+    await letter.getByRole('button').tap()
+    await expect(letter).toBeHidden()
+    await expect(page.locator('.landing .primary')).toHaveText('Chơi mới')
+    expect(errors).toEqual([])
+  })
 })
