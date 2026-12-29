@@ -132,5 +132,5 @@ export function joinery(group: Group, map: Texture | null) {
   }
   metal.add(new CylinderGeometry(.019,.019,.263,12),brass,0,.16,-.103,1,1,1,0,0,quarter)
   wood.board(honey,0,.15,.575,1.37,.27,.05)
-  return { door, shutter, drawer: finish(0,.16) }
+  return { door, pane, shutter, drawer: finish(0,.16) }
 }

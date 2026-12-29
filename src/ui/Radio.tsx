@@ -15,6 +15,7 @@ const icons = {
   repeat:'M2 12a6 6 0 0 1 6-6h12l-3-3m0 6 3-3M22 12a6 6 0 0 1-6 6H4l3 3m0-6-3 3',
   bars:'M3 18v-6m5 6V5m5 13V9m5 9V7m4 11v-5',
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+  lake:'M2 13l6-8 5 6 3-4 6 6M2 16q2 2 5 0t5 0 5 0 5 0M4 20q2 2 5 0t5 0 5 0',
   tea:'M3 9h14v3q0 7-7 7t-7-7ZM17 10q8-1 2 5h-3M3 21h15M7 6q-2-2 0-4m5 4q-2-2 0-4',
   stand:'M6 10l6-6 6 6M12 4v13M5 20h14',
 }
@@ -114,8 +115,8 @@ export function Player({radio,close,low}:Props & {close:()=>void;low:boolean}) {
   </dialog>
 }
 
-export function Relax({radio,input,open,sipping,dialog}:Props & {
-  input:Input; open:()=>void; sipping:boolean; dialog:boolean
+export function Relax({radio,input,open,sipping,dialog,lake,toggleLake}:Props & {
+  input:Input; open:()=>void; sipping:boolean; dialog:boolean; lake?:boolean; toggleLake?:()=>void
 }) {
   const root=useRef<HTMLDivElement>(null)
   const {tracks,index,playing,pending,failed}=useSyncExternalStore(radio.subscribe,radio.snapshot)
@@ -188,6 +189,9 @@ export function Relax({radio,input,open,sipping,dialog}:Props & {
       {!dialog && track && <Toggle radio={radio} active={playing || pending}/>}
     </div>
     <div className="relax-actions">
+      {toggleLake && <button onClick={toggleLake} aria-pressed={lake} aria-label={t('Ngắm hồ')} title={t('Ngắm hồ')}>
+        <Glyph name="lake"/><span>{t('Ngắm hồ')}</span>
+      </button>}
       <button disabled={sipping} onClick={()=>input.send('tea')} aria-label={t('Uống trà')}>
         <Glyph name="tea"/><span>{t('Uống trà')}</span><kbd className="keyboard">{keyName(keys.slot2)}</kbd>
       </button>

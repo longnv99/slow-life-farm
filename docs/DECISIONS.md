@@ -822,3 +822,10 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 - Giữ một lớp ảnh nền và trạng thái tải cho tới khung hình chính đầu tiên. Thông báo kết thúc khi cảnh sẵn sàng, ảnh mờ theo thời gian thức giấc. Không thêm thời gian chờ.
 - [Phản chiếu](RENDERING.md#pan117) có thể dùng lại khi xoay tại chỗ trong vùng đã vẽ đủ mặt nước. Tính ma trận cảnh một lần trong mỗi khung. Giữ nguyên chất lượng ảnh và ngưỡng Auto.
 - Theo yêu cầu chủ dự án chỉ kiểm targeted cho cả nghiệm thu. [Kiểm tra và giới hạn](evidence/11.7/hotfix.md). Giữ Release PARTIAL và các tồn đọng trước đó.
+
+<a id="d156"></a>
+### D156 · 11.7 · Tư thế ghế và lần đầu ngắm radio · 29/12/2026
+
+- Mặc định dùng một góc nhìn liên tục từ trong ghế. Chỉ chuyển sang bố cục gần mặt hồ khi người chơi chọn Ngắm hồ. Không lưu tùy chọn này vào save. Khi đứng lên trả lại hướng đã dùng để chọn ghế.
+- Chuẩn bị [tài nguyên cho cú lia đầu](RENDERING.md#seat117) trong lúc màn chờ đang hiện. Không tải trước bài nhạc.
+- [Kiểm thử targeted và giới hạn](evidence/11.7/seat.md) theo phạm vi chủ dự án giao. Giữ Release PARTIAL.

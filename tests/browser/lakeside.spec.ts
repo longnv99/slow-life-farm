@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, test, type Page, type Route } from '@playwright/test'
 import { storage } from '../../src/config'
 import { defaultControls } from '../../src/input/controls'
-import { entry } from '../../src/world/cabin'
+import { entry, radioPosition } from '../../src/world/cabin'
 import { player } from '../../src/world/layout'
 import { enterFarm, hitButton, snapshot, trackScene, waitForWorld } from './support'
 
@@ -114,6 +114,43 @@ async function windowSeat(page:Page,env:string,mouseLook=false) {
   console.log('Window',await screen(page))
   return errors
 }
+
+test('11.7 first radio focus avoids new shaders, textures and playlist requests',async({page},info)=>{
+  test.setTimeout(180000)
+  let requests=0
+  await page.route('/music/playlist.json',route=>{
+    requests++
+    return route.fulfill({json:[]})
+  })
+  const errors=await windowSeat(page,'V5')
+  const initialRequests=requests
+  await page.evaluate(()=>{
+    const gl=WebGL2RenderingContext.prototype
+    const probe=Object.assign(window,{compiles:0,textures:0})
+    const compile=gl.compileShader, texture=gl.createTexture
+    gl.compileShader=function(shader) { probe.compiles++; compile.call(this,shader) }
+    gl.createTexture=function() { probe.textures++; return texture.call(this) }
+  })
+  const prompt=page.locator('.feedback')
+  for(let i=0;i<2;i++){
+    await expect(prompt).not.toContainText('Radio ven hồ')
+    await aim(page,radioPosition.x,radioPosition.z,radioPosition.base+.21)
+    await expect(prompt).toContainText('Mở · Radio ven hồ')
+    expect(await page.evaluate(()=>{
+      const {compiles,textures}=window as unknown as {compiles:number;textures:number}
+      return {compiles,textures}
+    })).toEqual({compiles:0,textures:0})
+    expect(requests).toBe(initialRequests)
+    if (!i) {
+      await page.screenshot({path:info.outputPath('first-focus.png')})
+      await aim(page)
+    }
+  }
+  await page.keyboard.press('e')
+  await expect(page.locator('dialog.radio')).toContainText('playlist.json')
+  await hitButton(page,'Đóng')
+  expect(errors).toEqual([])
+})
 
 test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info)=>{
   test.setTimeout(360000)
@@ -234,6 +271,9 @@ test.describe('11.7 window seat touch',()=>{
     // Follow the rendered camera on a drag and reversal, including frames
     // after release. Coalesced moves must not apply the same delta twice.
     const before=await screen(page)
+    expect(before.z).toBeCloseTo(2.84,2)
+    const lake=page.locator('.relax-actions button[aria-label="Ngắm hồ"]')
+    await expect(lake).toHaveAttribute('aria-pressed','false')
     const pan=await page.context().newCDPSession(page)
     await pan.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:300,y:160}]})
     try {
@@ -249,6 +289,35 @@ test.describe('11.7 window seat touch',()=>{
     await frames(page,2)
     expect((await screen(page)).yaw).toBeCloseTo(before.yaw,3)
     await expect(relax).toBeAttached()
+    if (await relax.evaluate(el=>el.hasAttribute('inert'))) await page.touchscreen.tap(260,160)
+    await hitButton(page,'Ngắm hồ',true)
+    await expect(lake).toHaveAttribute('aria-pressed','true')
+    await frames(page,2)
+    await page.screenshot({path:info.outputPath('lake-view.png')})
+    await page.setViewportSize({width:390,height:844})
+    await frames(page,3)
+    await expect(lake).toHaveAttribute('aria-pressed','true')
+    await page.screenshot({path:info.outputPath('lake-portrait.png')})
+    await page.setViewportSize({width:720,height:400})
+    await frames(page,2)
+    if (await relax.evaluate(el=>el.hasAttribute('inert'))) await page.touchscreen.tap(260,160)
+    await hitButton(page,'Ngắm hồ',true)
+    await frames(page,2)
+    expect((await screen(page)).z).toBeCloseTo(before.z,3)
+    const tilt=await page.context().newCDPSession(page)
+    try {
+      for(let i=0;i<2;i++){
+        await tilt.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:360,y:65}]})
+        await tilt.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:360,y:320}]})
+        await tilt.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+      }
+    } finally { await tilt.detach() }
+    await frames(page,3)
+    const down=await screen(page)
+    expect(down.pitch).toBeLessThan(-1.25)
+    expect(down.z).toBeCloseTo(before.z,3)
+    expect(down.x).toBeCloseTo(before.x,3)
+    await page.screenshot({path:info.outputPath('cushion.png')})
     if (await relax.evaluate(el=>el.hasAttribute('inert'))) await page.touchscreen.tap(260,160)
     await hitButton(page,'Radio ven hồ',true)
     await expect(page.locator('dialog.radio')).toContainText('playlist.json')

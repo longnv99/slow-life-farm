@@ -49,5 +49,33 @@ export function focusMark() {
       group.position.set(b.x, land.level + top + .06, b.z)
     }
   }
-  return { group, update }
+  // compile() does not upload vertex data or the rug texture. Submit the
+  // objects that first enter the frustum when turning to the receiver during
+  // the covered screen pass. A zero-length marker primes its buffers without
+  // drawing an interaction cue. Leave an existing target alone on restore.
+  function primeWindow(meshes: Mesh[], draw: () => void) {
+    const culled = meshes.filter(m => m.frustumCulled)
+    const hidden = !group.visible
+    const {start,count} = frame.geometry.drawRange
+    const showFrame = frame.visible, showRing = ring.visible, cullFrame = frame.frustumCulled
+    try {
+      for (const m of culled) m.frustumCulled = false
+      if (hidden) {
+        group.visible = frame.visible = true
+        ring.visible = frame.frustumCulled = false
+        frame.geometry.setDrawRange(0,0)
+      }
+      draw()
+    } finally {
+      for (const m of culled) m.frustumCulled = true
+      if (hidden) {
+        group.visible = false
+        ring.visible = showRing
+        frame.visible = showFrame
+        frame.frustumCulled = cullFrame
+        frame.geometry.setDrawRange(start,count)
+      }
+    }
+  }
+  return { group, update, primeWindow }
 }

@@ -14,6 +14,8 @@ main[data-relax=true] .scene :is(.stick,.look-hint) {display:none}
 .relax kbd {font-size:12px;opacity:.85}
 .relax-actions {flex:none;position:fixed;top:max(3.6dvh,env(safe-area-inset-top));right:max(2.4vw,env(safe-area-inset-right))}
 .relax-actions button {font-size:15px}
+.relax-actions button[aria-pressed=true] {background:#ffcf80;color:#30200f}
+.relax-actions button[aria-pressed=true] svg {color:inherit}
 .relax-actions button:disabled {opacity:.6}
 .relax .mini .transport {padding:0;width:46px;flex:none}
 .relax .mini button:focus-visible {outline-offset:-4px;outline-color:#ffda7e}

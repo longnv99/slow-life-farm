@@ -90,7 +90,7 @@ export function interior(parent:Group,map:Texture|null) {
   group.name='cabin interior'
   parent.add(group)
   readingNook(a)
-  const tune=receiver(a,group)
+  const {dial,tune}=receiver(a,group)
   dining(a)
   const rug=parlor(a,group)
   // The basket sits on the front lip, left of the grate.
@@ -127,7 +127,7 @@ export function interior(parent:Group,map:Texture|null) {
     group.visible=distance<29
     bulb.material.emissiveIntensity=level*1.32
   }
-  return { illuminate, tune, drape: drape(quilt) }
+  return { illuminate, tune, dial, rug, drape: drape(quilt) }
 }
 
 // Soft light from the picture window, fire and shades, evaluated only

@@ -1,5 +1,12 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+<a id="seat117"></a>
+## 11.7 · Từ lối đi đến ghế cửa sổ
+
+[Ngắm radio](evidence/11.7/seat.md) có thể đưa cả kính cửa, thảm và lò sưởi vào khung. Hàng đợi biên dịch khi khởi động chuẩn bị vật liệu của cảnh chính và biến thể phản chiếu. Lượt vẽ màn hình đầu tạm tắt loại bỏ theo vùng nhìn cho các vật liên quan, kể cả ống tay áo. Khung đánh dấu ẩn dùng số đỉnh vẽ bằng 0 để chuẩn bị bộ đệm. Khôi phục cờ và vùng vẽ cả khi xảy ra lỗi.
+
+[Camera ghế](../src/render/windowView.ts) dùng phối cảnh trong nhà theo tiến độ ngồi. Nút Ngắm hồ bật bố cục hai lớp khi ngồi hẳn. Cả hai giữ điểm mắt trong đệm cho lớp gần. Khi đứng dậy, trả người chơi về lối đi với hướng ban đầu. Giảm chuyển động bỏ qua nội suy.
+
 <a id="pan117"></a>
 ## 11.7 · Xoay camera tại chỗ
 

@@ -83,7 +83,7 @@ export function receiver(a:Workshop,parent:Group) {
   a.rod('#fff1ca',teacup.x,base+.012,teacup.z,.12,.022,0,0,.081)
   a.ring('#398076',teacup.x,base+.024,teacup.z,.107,.006)
   a.ring(brass,teacup.x,base+.024,teacup.z,.117,.003)
-  return (playing:boolean)=>{light.material.emissiveIntensity=playing?1.65:.036}
+  return {dial:light, tune(playing:boolean) {light.material.emissiveIntensity=playing?1.65:.036}}
 }
 
 export function windowCup(parent:Group, pattern:ReturnType<typeof chinaPattern>) {

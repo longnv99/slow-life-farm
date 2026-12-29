@@ -11,7 +11,8 @@ import { homePose, move } from '../../src/core/preview'
 import { bodies, land, player } from '../../src/world/layout'
 import { targetAt, walkable } from '../../src/world/navigation'
 import { furniture } from '../../src/render/fixtures'
-import { PerspectiveCamera, Scene, Vector3, type WebGLRenderer } from 'three'
+import { Mesh, PerspectiveCamera, Scene, Vector3, type WebGLRenderer } from 'three'
+import { focusMark } from '../../src/render/focus'
 import { WindowView } from '../../src/render/windowView'
 import { picture, radioPosition, teacup } from '../../src/world/cabin'
 import { appliedMotion } from '../../src/persistence/settings'
@@ -288,6 +289,73 @@ it('11.7 standing targets, both approaches, independent seat commands and ordina
   expect(session.farm).not.toHaveProperty('radio')
 })
 
+it('11.7 window lens approaches before lowering, looks down over the cushion and reverses on stand',()=>{
+  const seat=bodies.find(b=>b.id==='window-seat')!
+  const f=new FarmSession(()=>{}).fixtures
+  const view=new WindowView()
+  for(const x of [-2.2,-.6]) {
+    const entry={...homePose(),x,z:4.1,yaw:-.15,pitch:-.69,surface:groundAt(x,4.1)}
+    const pose={...entry}
+    const sample=(steady=false)=>{
+      const eye={...pose,y:land.level+player.eye,fov:player.fov}
+      const sit=f.view(eye,steady)
+      if (sit) view.frameSeat(eye,sit)
+      return eye
+    }
+    const start=sample()
+    f.use(seat,pose,[],1)
+    expect(sample()).toEqual(start)
+    const end=sample(true)
+    expect(end.z).toBeGreaterThan(seat.z-seat.d/2)
+    expect(end.z).toBeLessThan(seat.z+seat.d/2)
+    expect(end.y-land.level).toBeCloseTo(1.32)
+    let prev=start
+    for(let i=0;i<46;i++) {
+      f.step(1/60,1,pose,[],true)
+      const eye=sample()
+      if (i===5) {
+        expect(eye.z).toBeLessThan(start.z)
+        expect(eye.y).toBe(start.y)
+      }
+      expect(eye.z).toBeLessThanOrEqual(prev.z)
+      expect(eye.y).toBeLessThanOrEqual(prev.y)
+      expect(Math.abs(eye.pitch-prev.pitch)).toBeLessThan(.05)
+      prev=eye
+    }
+    expect(prev).toEqual(end)
+    pose.pitch=-1.42
+    pose.yaw+=.35
+    f.step(1/60,1,pose,[],true)
+    const down=sample()
+    expect(down.pitch).toBeLessThan(-1.25)
+    expect(down.z).toBe(end.z)
+    expect(down.x).toBe(end.x)
+    f.leave(pose)
+    expect(sample()).toEqual(down)
+    f.step(.5,1,pose,[],true)
+    expect(sample()).toEqual(start)
+  }
+})
+
+it('11.7 first radio focus warms the actual frame and restores culling even if the draw fails',()=>{
+  const mark=focusMark(), items=furniture().windowTurn
+  const frame=mark.group.children[0] as Mesh
+  const before=items.map(m=>m.frustumCulled)
+  const range={...frame.geometry.drawRange}
+  expect(()=>mark.primeWindow(items,()=>{
+    expect(items.every(m=>!m.frustumCulled)).toBe(true)
+    expect(mark.group.visible && frame.visible).toBe(true)
+    expect(frame.geometry.drawRange.count).toBe(0)
+    throw Error('lost')
+  })).toThrow('lost')
+  expect(mark.group.visible).toBe(false)
+  expect(items.map(m=>m.frustumCulled)).toEqual(before)
+  expect(frame.geometry.drawRange).toEqual(range)
+  mark.update(radioBody,{x:-.84,z:4.15})
+  mark.primeWindow(items,()=>expect(frame.geometry.drawRange).toEqual(range))
+  expect(mark.group.visible && frame.visible).toBe(true)
+})
+
 it.each([[1366,768],[844,390],[390,844]])('11.7 window lens frames water, radio and tea at %ix%i',(w,h)=>{
   const f=new FarmSession(()=>{}).fixtures
   const pose={...homePose(),x:-1.34,z:4.26,yaw:0,pitch:-.244}
@@ -310,6 +378,12 @@ it.each([[1366,768],[844,390],[390,844]])('11.7 window lens frames water, radio 
     expect(item.y).toBeGreaterThan(-1)
     expect(item.y).toBeLessThan(0)
   }
+  // Include the front right edge of the raised case, not just its base.
+  const {x,z,base,yaw:turn}=radioPosition
+  const corner=near(x+.32*Math.cos(turn)+.127*Math.sin(turn),base+.415,
+    z-.32*Math.sin(turn)+.127*Math.cos(turn))
+  expect(corner.x).toBeLessThan(.98)
+  expect(corner.y).toBeGreaterThan(-1)
   const far=new Vector3(-2.3,0,-50), close=new Vector3(-2.3,0,-16)
   const span=(camera:PerspectiveCamera)=>far.clone().project(camera).y-close.clone().project(camera).y
   eye.updateMatrixWorld()

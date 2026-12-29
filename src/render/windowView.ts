@@ -21,6 +21,14 @@ export class WindowView {
     scene.traverse(o=>{if(o instanceof Light) enable(o)})
   }
 
+  // Ease toward the nearby tray in one continuous perspective. Release
+  // the extra downward tilt as the player looks down onto the cushion.
+  frameSeat(eye:{yaw:number;pitch:number;fov:number},amount:number) {
+    eye.yaw-=.29*amount
+    eye.pitch-=.35*amount*Math.min(1,Math.max(0,(1.3+eye.pitch)/.85))
+    eye.fov+=Math.min(18,Math.max(0,90-eye.fov))*amount
+  }
+
   prepare(eye:PerspectiveCamera,seated:boolean) {
     this.seated=seated
     if (!seated) return eye
@@ -37,13 +45,14 @@ export class WindowView {
     room.copy(eye,false)
     // Keep both pieces on the right of the sill on narrower screens.
     const fit=Math.min(1,Math.sqrt(width),1.44*width)
-    room.zoom*=fit
+    room.rotation.set(Math.max(-1.48,eye.rotation.x-.38),eye.rotation.y-.46,0,'YXZ')
+    room.zoom*=.6*fit
     room.fov=Math.max(player.fov,eye.fov)
     room.updateProjectionMatrix()
     // Shift the principal point rather than the seated head or the props.
     const p=room.projectionMatrix.elements
-    p[8]=.73*Math.max(0,fit/width-1)-.167
-    p[9]=.145+.12*(1-fit)
+    p[8]=.86*Math.max(0,fit/width-1)-.34
+    p[9]=.265+.31*(1-fit)
     room.layers.set(interiorLayer)
     room.updateMatrixWorld()
     // An oblique far plane just behind the glazing keeps the porch out

@@ -90,6 +90,8 @@ export const slots = traySlots
 
 type Rest = {
   body: Body; entry: Point; yaw: number; pitch: number; amount: number; leaving: boolean
+  lake?: boolean
+  exitLook?: { yaw:number; pitch:number }
 }
 
 function storeLeaf(side: number) {
@@ -197,8 +199,10 @@ export class Fixtures {
     if (this.rest) {
       const r = this.rest
       eye.yaw = r.yaw + Math.max(-1.1, Math.min(1.1, eye.yaw-r.yaw))
-      eye.pitch = r.pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch))
-      r.amount = clamp(r.amount + (r.leaving ? -dt : dt)/(r.body.kind === 'bed' ? .52 : .46))
+      if (this.relaxing && !r.leaving) eye.pitch = Math.max(-1.30, Math.min(.58, eye.pitch))
+      else eye.pitch = r.pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch))
+      const duration = r.body.kind === 'bed' ? .52 : this.relaxing && !r.leaving ? .72 : .46
+      r.amount = clamp(r.amount + (r.leaving ? -dt : dt)/duration)
       if (r.leaving && !r.amount) delete this.rest
     }
   }
@@ -258,6 +262,8 @@ export class Fixtures {
     }
     if (b.kind !== 'bed' && b.kind !== 'bench') return ''
     this.rest = { body: b, entry: { x: pose.x, z: pose.z }, yaw: pose.yaw, pitch: pose.pitch, amount: 0, leaving: false }
+    // The downward aim used to select the cushion must not consume the seated look range.
+    if (this.relaxing) pose.pitch = 0
     this.cue(b, b.kind === 'bed' ? 'cloth' : 'wood', press)
     return ''
   }
@@ -273,6 +279,11 @@ export class Fixtures {
     if (!exit) return
     Object.assign(pose, exit, { surface: groundAt(exit.x, exit.z), vx: 0, vz: 0 })
     if (!r.leaving && !instant) this.cue(b, b.kind === 'bed' ? 'cloth' : 'wood')
+    if (this.relaxing && !r.leaving) {
+      r.exitLook = { yaw: pose.yaw, pitch: pose.pitch }
+      pose.yaw = r.yaw
+      pose.pitch = r.pitch
+    }
     r.leaving = true
     if (instant) delete this.rest
   }
@@ -284,12 +295,25 @@ export class Fixtures {
     const progress = steady ? Number(!r.leaving) : r.amount
     const t = smooth(progress)
     const delta = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
+    if (this.relaxing) {
+      const windowX = b.x+.73, windowZ = b.z + b.d/2 - .12
+      const turn = delta(Math.atan2(windowX,windowZ+17)-r.yaw)
+      // Move over the cushion before sinking onto it. Reverse the same
+      // path on stand, including the last seated pan and downward look.
+      const approach = smooth(clamp(progress/.84))
+      const settle = smooth(clamp((progress-.22)/.78))
+      const look = r.exitLook ?? eye
+      const yaw = Math.max(-1.1, Math.min(1.1, look.yaw-r.yaw))
+      const pitch = Math.max(-1.30, Math.min(.58, look.pitch))
+      eye.x += (windowX-eye.x)*approach
+      eye.z += (windowZ-eye.z)*approach
+      eye.y += (land.level+1.32-eye.y)*settle
+      eye.yaw = r.yaw + (turn+yaw)*t
+      eye.pitch = r.pitch + (-.046+pitch-r.pitch)*t
+      return t
+    }
     const dining = diningChairs.some(chair => b.id === chair.id)
-    const atWindow = b.id === 'window-seat'
-    // Settle on the clear cushion, between the mullions, from either end.
-    const windowOffset = .73
     const facing = bed ? bedside.lying.yaw
-      : atWindow ? Math.atan2(b.x+windowOffset,b.z+1.09+17)
       : b.id === 'sofa' ? -.43 : dining ? -Math.PI/2 : b.id === 'woven' ? Math.PI/2
       : b.id === 'fireside' ? Math.atan2(b.x-hearth.x,b.z-hearth.z)
       : b.kind === 'bench' && b.id !== 'porch-seat' ? Math.PI : 0
@@ -308,16 +332,15 @@ export class Fixtures {
       eye.y += (land.level+lie.y-eye.y)*down + .05*Math.sin(Math.PI*down)
     } else {
       // Approach the nearer cushion from either end of a long seat.
-      const dx = atWindow ? windowOffset
-        : b.id === 'sofa' ? (r.entry.x<b.x ? -.375 : .375) : 0
-      const dz = atWindow ? 1.09 : b.id === 'woven' ? Math.max(-.59,Math.min(.59,r.entry.z-b.z)) : 0
+      const dx = b.id === 'sofa' ? (r.entry.x<b.x ? -.375 : .375) : 0
+      const dz = b.id === 'woven' ? Math.max(-.59,Math.min(.59,r.entry.z-b.z)) : 0
       eye.x += (b.x + dx - eye.x)*t
       eye.z += (b.z + dz - eye.z)*t
-      eye.y -= (atWindow ? .33 : .42)*t
+      eye.y -= .42*t
     }
     eye.yaw = r.yaw + pan + turn*t
     const pitch = bed ? bedside.lying.pitch + (bedside.sitting.pitch-bedside.lying.pitch)*(1-t)
-      : atWindow ? -.046 : dining ? -.24 : -.08
+      : dining ? -.24 : -.08
     eye.pitch += (pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch)) - eye.pitch)*t
   }
 

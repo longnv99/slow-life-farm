@@ -162,7 +162,14 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   }, [windowView,sceneRoot,world,cabin,rig])
   const mirrored = useRef(false)
   // Draw after the deck lights and the reflection have been updated.
-  useFrame(({ gl, scene, camera }) => windowView.draw(gl,scene,camera,mirrored.current), 1)
+  const primeWindow = useRef(true)
+  const windowTurn = useMemo(() => [...cabin.windowTurn, rig.right.arm, rig.right.sleeve], [cabin,rig])
+  useFrame(({ gl, scene, camera }) => {
+    if (primeWindow.current && !props.lost) {
+      highlight.primeWindow(windowTurn, () => windowView.draw(gl,scene,camera,mirrored.current))
+      primeWindow.current = false
+    } else windowView.draw(gl,scene,camera,mirrored.current)
+  }, 1)
   const prepared = useRef(false)
   function handoff() {
     previous.current = pose.current
@@ -254,7 +261,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   }, [paused, session, interaction, motion, requestDraw, pose, wake])
 
   useLayoutEffect(() => {
-    if (!props.lost) {
+    if (props.lost) primeWindow.current = true
+    else {
       reflection.dirty = true
       shadowReady.current = false
       if (wake.done) cabin.drape(5)
@@ -381,7 +389,9 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     uniforms.ringGain.value = reductions.nature ? .42 : 1
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
-    if (!opening) session.fixtures.view(eye, steady)
+    const sit = opening ? undefined : session.fixtures.view(eye, steady)
+    const wide = sit === 1 && !!session.fixtures.rest?.lake
+    if (sit && !wide) windowView.frameSeat(eye,sit)
     sound.radio.spatial(eye,session.fixtures.door.progress)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
@@ -437,6 +447,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       // effects outside world so the mirror never primes their shaders.
       gl.compile(effects.group, camera, scene)
       gl.compile(highlight.group, camera, scene)
+      if (primeWindow.current) for (const mesh of windowTurn) gl.compile(mesh, camera, scene)
       // Both trays share the liquid and steam shader variants. Queue them
       // before the first pour, including the normally hidden cup contents.
       gl.compile(cabin.trays[0]!.cup, camera, scene)
@@ -492,9 +503,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       shadowReady.current = true
     }
     if (refresh.mirror || refresh.shadows) reflection.dirty = true
-    const rest=session.fixtures.rest
-    const seated=session.fixtures.relaxing && !!rest && !rest.leaving && (steady || rest.amount===1)
-    const outside=windowView.prepare(camera,seated)
+    const outside=windowView.prepare(camera,wide)
     const mirror = reflection.needsPass(outside, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
     if (mirror) excluded[3] = water.current
@@ -502,6 +511,9 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       if (sky.current) gl.compile(sky.current, reflection.camera, scene)
       gl.compile(world, reflection.camera, scene)
       gl.compile(flock.group, reflection.camera, scene)
+      // The mirror has a different output colour space. Turning past the
+      // door brings the stone and glazing into this pass for the first time.
+      if (primeWindow.current) for (const mesh of cabin.windowTurn) gl.compile(mesh, reflection.camera, scene)
       gl.compile(cabin.trays[0]!.cup, reflection.camera, scene)
       gl.compile(beds.seed, reflection.camera, scene)
       gl.compile(beds.particles, reflection.camera, scene)

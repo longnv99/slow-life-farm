@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 11.7 · D156
+
+Biểu tượng Ngắm hồ dùng đường SVG nội bộ trong `Radio.tsx`, giữ phông Mali. Không thêm texture, nhạc hay tệp tải ngoài. [Ảnh WebP ghi nhận tư thế và lần ngắm đầu](evidence/11.7/seat.md) chỉ dùng cho tài liệu.
+
 ## 11.7 · D155
 
 Màn chờ dùng lại `src/ui/landing.webp` và `src/ui/tall.webp`, phông và thông báo đã có. [Ảnh đối chiếu](evidence/11.7/hotfix.md) chỉ dùng trong tài liệu. Không thêm tài nguyên vào game.
