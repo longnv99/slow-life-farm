@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D162 · 11.7G · Thư gửi Zuly
+
+Từ `ab7c574` sau PR #43. Ba đoạn thư theo 11 ngôn ngữ, giữ nguyên lời đề tặng và nét ký. [Ảnh và năm ca kiểm tra](docs/evidence/11.7g/README.md). Sẵn sàng review phần thiệp, chưa kiểm trên điện thoại thật.
+
 ## D161 · 11.7F · The Last Tram
 
 Từ `c4edab0` sau PR #42. Chạm nốt nhạc ở màn hình chính để phát The Last Tram. Quả địa cầu mở bộ chọn ngôn ngữ. Giữ nguyên radio và bản lưu. [Clip có tiếng, ảnh và 8 ca kiểm tra](docs/evidence/11.7f/README.md). Sẵn sàng review trong phạm vi menu. Release PARTIAL, còn kiểm thiết bị thật. Lỗi TypeScript ở Garden đã có trên nhánh gốc.

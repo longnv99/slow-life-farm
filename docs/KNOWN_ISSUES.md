@@ -1,5 +1,9 @@
 # Known issues
 
+## D162 · Bản dịch thư trên điện thoại thật · UNVERIFIED
+
+[11.7G](evidence/11.7g/README.md) đã kiểm đủ 11 ngôn ngữ trên Chromium mô phỏng. Khi kiểm D160 trên Chrome Android và Safari iOS thật, xem thêm xuống dòng tiếng Đức, dấu tiếng Thái và chữ Nhật, Hàn, Trung.
+
 ## D161 · Nhạc menu trên điện thoại thật · UNVERIFIED
 
 [11.7F](evidence/11.7f/README.md) đã kiểm trên Chromium mô phỏng. Cần kiểm trên Chrome Android và Safari iOS khi chạm lần đầu, tạm dừng từ hệ điều hành, chuyển ứng dụng, xoay máy, nghe qua điểm lặp và chạm hai nút gần vùng khuyết màn hình.

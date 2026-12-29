@@ -48,7 +48,9 @@
     font:400 53px/1 Caveat,cursive; letter-spacing:0; transform:rotate(-3deg); transform-origin:0 50%;
     margin:0 0 33px; color:#274d38
   }
-  & p {font:500 18px/1.68 Mali,sans-serif; text-wrap:pretty; margin:0 0 17px}
+  & p {font:500 18px/1.68 var(--game-font); text-wrap:pretty; margin:0 0 17px}
+  & p:lang(ja) {text-wrap:balance}
+  & p:lang(ko) {word-break:keep-all}
   & p:last-of-type {margin-bottom:24px}
   & .love {font-size:29px; margin:0 0 2px}
   & .signed {display:flex; align-items:center; color:#214834; gap:1px; width:max-content; transform:rotate(-4deg); transform-origin:0 50%}
