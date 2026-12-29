@@ -18,7 +18,7 @@
 
 ## D154 · 11.7 · PARTIAL
 
-**11.7D · 29/12/2026.** Đã kiểm [14 MP3](evidence/11.7d/music.md) và [14 bìa](evidence/11.7d/covers.md) trên bản dựng. Tổng tệp trong `dist` là 105,50 MB khi tính cả 100,06 MB nhạc tải theo yêu cầu. Cần đối chiếu với [ngân sách 100 MB](PERFORMANCE_BUDGET.md) khi xét phát hành. Giữ Draft vì [`fma-006`](ASSET_MANIFEST.md) có bản thu CC0 nhưng thiếu bằng chứng CC0 1.0 cho sáng tác gốc năm 1882. Chỉ bổ sung đúng ID khi có bằng chứng cho cả hai phần và kiểm lại tệp, playlist, phát và HTTP Range. Chưa kiểm trên thiết bị thật hoặc Vercel.
+**11.7D · 29/12/2026.** Đã xử lý phần vượt [ngân sách 100 MB](PERFORMANCE_BUDGET.md). Bản dựng còn [68.715.397 byte sau khi nén 12 MP3](evidence/11.7d/compression.md), gồm cả 14 bài và bìa. Danh sách đã chốt, [`fma-006`](ASSET_MANIFEST.md) nằm ngoài phạm vi. Chưa kiểm âm thanh trên thiết bị thật hoặc Vercel.
 
 Khi dùng Tab ở chế độ thường, người chơi có thể khó nhận biết nút nào sẽ nhận lệnh. [Kiểm tra focus](evidence/11.7d/focus.md) xác nhận viền bàn phím vẫn hiện khi Chromium mô phỏng bảng màu bắt buộc.
 

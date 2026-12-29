@@ -64,7 +64,9 @@
 
 ### 11.7D · 29/12/2026 · Hướng radio và nhạc
 
-**PARTIAL** · Radio quay về lối đi, góc Y −1,24 rad. Đã nhập 14/15 MP3, [14 bìa riêng đã qua hai ca Chromium targeted](evidence/11.7d/covers.md). Giữ Draft vì chưa xác minh được CC0 1.0 cho tác phẩm gốc của `fma-006`. [Ảnh và QA hướng máy](evidence/11.7d/README.md) · [Phát 14 bài trên bản dựng](evidence/11.7d/music.md) · [Nguồn và giấy phép](ASSET_MANIFEST.md).
+**Đủ điều kiện review trong phạm vi đã giao** · Radio quay về lối đi, góc Y −1,24 rad. Chốt 14 bài với [14 bìa riêng](evidence/11.7d/covers.md), không bổ sung `fma-006`. [Ảnh và QA hướng máy](evidence/11.7d/README.md) · [Lần nhập nhạc](evidence/11.7d/music.md) · [Nguồn và giấy phép](ASSET_MANIFEST.md).
+
+[Nén 12 MP3 từ 320 xuống 192 kbps](evidence/11.7d/compression.md) giúp bản dựng giảm từ 105.498.070 xuống 68.715.397 byte. Đã kiểm giải mã, thời lượng, phát, tua và chuyển bài trên các tệp đã nén. Release PARTIAL.
 
 Đã [bỏ viền focus trên các điều khiển trong game](evidence/11.7d/focus.md). Chỉ kiểm các luồng liên quan trên Chromium.
 

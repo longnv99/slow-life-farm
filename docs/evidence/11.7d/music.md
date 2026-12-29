@@ -2,7 +2,7 @@
 
 29/12/2026 · `feat/11-7d-radio-music` · Phiên `music117d` sau bước [xoay radio](README.md) tại `8d5b81c`
 
-**14 bài, 100.062.657 byte MP3 (95,43 MiB), 44 phút 04,224 giây.** Giữ Draft. [Nguồn và quyền từng bài](../../ASSET_MANIFEST.md) · [Playlist](../../../public/music/playlist.json). Bỏ qua `fma-006` vì thiếu bằng chứng CC0 1.0 cho tác phẩm gốc. Không thay bài.
+**Lần nhập đầu** · 14 bài, 100.062.657 byte MP3 (95,43 MiB), 44 phút 04,224 giây. [Dung lượng và QA sau khi nén](compression.md). [Nguồn và quyền từng bài](../../ASSET_MANIFEST.md) · [Playlist](../../../public/music/playlist.json). Bỏ qua `fma-006` vì thiếu bằng chứng CC0 1.0 cho tác phẩm gốc. Không thay bài.
 
 ![Peace đang phát sau khi tua, bìa mặc định của game](playlist.webp)
 
@@ -29,7 +29,7 @@ npm run test:targeted -- --session music117d --workers 1 --suite tests/browser/l
 - Phát Peace, tua đến 17,2 giây, chọn Bài sau sang Lovebug rồi Bài trước về Peace. Có lần lượt 1, 2 và 2 URL MP3 riêng biệt. Chọn từng mục còn lại, xác nhận đúng tên, đúng nguồn, trạng thái phát, thời gian tăng và không có lỗi phát. Không có yêu cầu đến bài chưa chọn. Dùng chung một luồng. Tạm dừng thành công.
 - Sau khi kiểm tải theo nhu cầu, gửi `Range: bytes=0-127` độc lập tới từng đường dẫn. Cả 14 trả HTTP 206, `audio/mpeg`, `Content-Range` đúng kích thước và 128 byte đầu khớp tệp nguồn.
 
-**Development Acceptance** · Đạt trong phạm vi 14 MP3 hiện có trên Cloud. Phần nhập đủ 15 bài còn thiếu một mục. Chỉ chạy targeted theo yêu cầu, bỏ qua full suite, changed, final, delta và benchmark.
+**Development Acceptance** · Đạt trong phạm vi 14 MP3 hiện có trên Cloud. Sau lượt này, chủ dự án chốt danh sách 14 bài. Chỉ chạy targeted theo yêu cầu, bỏ qua full suite, changed, final, delta và benchmark.
 
 **Release Acceptance** · PARTIAL. Chưa xác minh đầu ra loa trên thiết bị thật hoặc HTTP trên Vercel. Không đo hiệu năng phần cứng.
 

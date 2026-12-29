@@ -32,9 +32,9 @@ Phiên `covers117d` · T1/P0 · `Zk1psj` · **2/2 PASS** · Static và build PAS
 - Bản dựng có 698.542 byte WebP mới và thêm 602 byte JSON. Tổng dung lượng tệp trong `dist` là 105.499.518 byte, gồm 100.062.657 byte MP3. Nếu tính cả nhạc tải theo yêu cầu, tổng đã vượt [ngân sách 100 MB](../../PERFORMANCE_BUDGET.md) từ trước khi thêm bìa. Đây là dung lượng trên đĩa. Chưa đo dung lượng truyền lúc khởi động.
 - Theo yêu cầu, không chạy full suite, changed, final, delta hoặc benchmark. Giữ lịch sử [QA âm thanh trước khi thêm bìa](music.md).
 
-**Development Acceptance** · Đủ bằng chứng cho 14 bìa ở hai khung hình đã kiểm. Giữ Draft vì thiếu xác nhận quyền của tác phẩm `fma-006`.
+**Development Acceptance** · Đủ bằng chứng cho 14 bìa ở hai khung hình đã kiểm. Sau lượt này, chủ dự án chốt 14 bài và loại `fma-006`.
 
-**Release Acceptance** · PARTIAL. Chưa kiểm trên điện thoại thật hay Vercel. Cần đối chiếu dung lượng trước phát hành.
+**Release Acceptance** · PARTIAL. Chưa kiểm trên điện thoại thật hay Vercel. Xem [dung lượng sau khi nén nhạc](compression.md).
 
 <details>
 <summary>Kịch bản kiểm tra đã dùng</summary>

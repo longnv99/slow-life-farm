@@ -2,11 +2,13 @@
 
 29/12/2026 · `feat/11-7d-radio-music` từ `main` tại `b680f25` sau PR #39 · Phiên `radio117d` · H05, H07
 
+**Chốt 14 bài** · [Nén 12 MP3, kiểm tra phát nhạc và dung lượng](compression.md). Bản dựng còn 68,72 MB, không thêm `fma-006`.
+
 **Điều khiển trong game** · [Ảnh trước và sau khi bỏ viền focus, kiểm tra bàn phím và cảm ứng](focus.md).
 
 **Bìa cho danh sách hiện tại** · [14 minh họa, ảnh trên desktop và điện thoại ngang, QA khi chọn bài](covers.md).
 
-**Cập nhật sau khi đăng nhập FMA** · [14 bài đã nhập và kiểm trên bản dựng](music.md). Giữ Draft vì thiếu xác nhận CC0 1.0 cho tác phẩm gốc của `fma-006`. Các kết quả dưới đây ghi nhận lần kiểm hướng máy tại `8d5b81c`, trước khi thêm nhạc.
+**Cập nhật sau khi đăng nhập FMA** · [14 bài đã nhập và kiểm trên bản dựng](music.md). Các kết quả dưới đây ghi nhận lần kiểm hướng máy tại `8d5b81c`, trước khi thêm nhạc.
 
 ## Hướng máy
 
@@ -59,6 +61,6 @@ Cả [15 mục trong manifest](../../ASSET_MANIFEST.md) có ID và URL nguồn r
 
 ## Nghiệm thu tại bước xoay radio
 
-**Development Acceptance** · Đủ bằng chứng để duyệt riêng phần xoay và bóng trên Cloud. Nhạc còn thiếu 15 bài, giữ Draft. Không thay đổi phạm vi 11.7C.
+**Development Acceptance** · Đủ bằng chứng để duyệt riêng phần xoay và bóng trên Cloud. Khi chụp chưa nhập nhạc. Xem [danh sách đã chốt](compression.md). Không thay đổi phạm vi 11.7C.
 
 **Release Acceptance** · PARTIAL. Chưa xác minh cảm ứng, hiệu năng GPU và âm thanh trên thiết bị thật. Giữ các tồn đọng và điều kiện phát hành trước đó.

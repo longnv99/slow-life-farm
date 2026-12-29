@@ -6,25 +6,25 @@
 
 ## 11.7D · Nhạc và radio trên khay
 
-[Playlist](../public/music/playlist.json) gồm **14/15 bài**, 100.062.657 byte MP3, tổng 44 phút 04,224 giây. Mỗi bài có một ảnh bìa riêng. Ảnh hồ mặc định vẫn dùng khi bìa thiếu hoặc lỗi. Máy giữ nguyên hình học và vật liệu. [Ảnh góc máy](evidence/11.7d/README.md), [QA nhạc](evidence/11.7d/music.md) và [ảnh kiểm tra giao diện radio](evidence/11.7d/focus.md) nằm ngoài bản phát hành.
+[Playlist](../public/music/playlist.json) gồm **14 bài**, 63.279.984 byte MP3, tổng thời lượng theo playlist 44 phút 04,224 giây. Mỗi bài có một ảnh bìa riêng. Ảnh hồ mặc định vẫn dùng khi bìa thiếu hoặc lỗi. Máy giữ nguyên hình học và vật liệu. [Ảnh góc máy](evidence/11.7d/README.md), [QA nhạc](evidence/11.7d/music.md) và [ảnh kiểm tra giao diện radio](evidence/11.7d/focus.md) nằm ngoài bản phát hành.
 
-Đã tải lần lượt bằng nút Download trên trang FMA sau khi đăng nhập. Giải mã hết `fma-001` trước khi tải bài tiếp theo. Chỉ phục vụ tệp cục bộ, không hotlink hoặc tải khi build. Đã bỏ trường ảnh ID3 của 009 và 012–015, gồm ảnh có giấy phép riêng trên album 014. Không mã hóa lại âm thanh.
+Đã tải lần lượt bằng nút Download trên trang FMA sau khi đăng nhập. Giải mã hết `fma-001` trước khi tải bài tiếp theo. Chỉ phục vụ tệp cục bộ, không hotlink hoặc tải khi build. Đã bỏ trường ảnh ID3 của 009 và 012–015, gồm ảnh có giấy phép riêng trên album 014. Lần nhập đầu giữ nguyên âm thanh. Để [giảm dung lượng bản dựng](evidence/11.7d/compression.md), chỉ chuyển 12 tệp 320 kbps xuống 192 kbps bằng FFmpeg. Hai tệp gốc `fma-009` và `fma-015` giữ nguyên. Cột giây lấy từ playlist, cột byte tính trên tệp hiện tại.
 
 | ID | Bài và nguồn FMA | Nghệ sĩ | Giấy phép | Ngày kiểm tra | Giây | Byte |
 |---|---|---|---|---|---:|---:|
-| `fma-001` | [Peace](https://freemusicarchive.org/music/holiznacc0/townies/peace/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 172.095 | 6883787 |
-| `fma-002` | [Lovebug](https://freemusicarchive.org/music/zane-little/-2/lovebug/) | Zane Little | CC0 1.0 | 29/12/2026 | 172.826 | 6913151 |
-| `fma-003` | [nouvelle vague.](https://freemusicarchive.org/music/oji/single/nouvelle-vague/) | oji | CC0 1.0 | 29/12/2026 | 125.989 | 5040586 |
-| `fma-004` | [Always and Forever](https://freemusicarchive.org/music/zane-little/-2/always-and-forever/) | Zane Little | CC0 1.0 | 29/12/2026 | 136.072 | 5442980 |
-| `fma-005` | [City Blues](https://freemusicarchive.org/music/holiznacc0/jesus-i-love-you-but-i-hate-myself/city-blues/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 300.460 | 12018416 |
-| `fma-007` | [Sparks](https://freemusicarchive.org/music/zane-little/-2/sparks/) | Zane Little | CC0 1.0 | 29/12/2026 | 160.836 | 6433543 |
-| `fma-008` | [Won't Need Money Where I'm Going](https://freemusicarchive.org/music/holiznacc0/mouth-music/wont-need-money-where-im-going/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 280.272 | 11210880 |
+| `fma-001` | [Peace](https://freemusicarchive.org/music/holiznacc0/townies/peace/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 172.095 | 4131525 |
+| `fma-002` | [Lovebug](https://freemusicarchive.org/music/zane-little/-2/lovebug/) | Zane Little | CC0 1.0 | 29/12/2026 | 172.826 | 4149186 |
+| `fma-003` | [nouvelle vague.](https://freemusicarchive.org/music/oji/single/nouvelle-vague/) | oji | CC0 1.0 | 29/12/2026 | 125.989 | 3024351 |
+| `fma-004` | [Always and Forever](https://freemusicarchive.org/music/zane-little/-2/always-and-forever/) | Zane Little | CC0 1.0 | 29/12/2026 | 136.072 | 3267084 |
+| `fma-005` | [City Blues](https://freemusicarchive.org/music/holiznacc0/jesus-i-love-you-but-i-hate-myself/city-blues/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 300.460 | 7212302 |
+| `fma-007` | [Sparks](https://freemusicarchive.org/music/zane-little/-2/sparks/) | Zane Little | CC0 1.0 | 29/12/2026 | 160.836 | 3861422 |
+| `fma-008` | [Won't Need Money Where I'm Going](https://freemusicarchive.org/music/holiznacc0/mouth-music/wont-need-money-where-im-going/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 280.272 | 6727680 |
 | `fma-009` | [Open Up Your Eyes](https://freemusicarchive.org/music/bob-a-feldman-16/single/open-up-your-eyes/) | Bob A. Feldman | CC0 1.0 | 29/12/2026 | 143.491 | 2498750 |
-| `fma-010` | [Maggie The Mut](https://freemusicarchive.org/music/holiznacc0/townies/maggie-the-mut/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 239.151 | 9566040 |
-| `fma-011` | [Butterflies](https://freemusicarchive.org/music/zane-little/-2/butterflies-1/) | Zane Little | CC0 1.0 | 29/12/2026 | 218.749 | 8750082 |
-| `fma-012` | [ballade en forêt](https://freemusicarchive.org/music/oji/fawm-2025/ballade-en-foret/) | oji | CC0 1.0 | 29/12/2026 | 109.819 | 4394717 |
-| `fma-013` | [rooms for music.](https://freemusicarchive.org/music/oji/single/rooms-for-music/) | oji | CC0 1.0 | 29/12/2026 | 200.281 | 8013765 |
-| `fma-014` | [Let me be](https://freemusicarchive.org/music/Soft_and_Furious/Middle_of_infinite_things/Soft_and_Furious_-_Middle_of_infinite_things_-_06_Let_me_be/) | Soft and Furious | CC0 1.0 | 29/12/2026 | 182.883 | 7316813 |
+| `fma-010` | [Maggie The Mut](https://freemusicarchive.org/music/holiznacc0/townies/maggie-the-mut/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 239.151 | 5740877 |
+| `fma-011` | [Butterflies](https://freemusicarchive.org/music/zane-little/-2/butterflies-1/) | Zane Little | CC0 1.0 | 29/12/2026 | 218.749 | 5251345 |
+| `fma-012` | [ballade en forêt](https://freemusicarchive.org/music/oji/fawm-2025/ballade-en-foret/) | oji | CC0 1.0 | 29/12/2026 | 109.819 | 2637198 |
+| `fma-013` | [rooms for music.](https://freemusicarchive.org/music/oji/single/rooms-for-music/) | oji | CC0 1.0 | 29/12/2026 | 200.281 | 4808854 |
+| `fma-014` | [Let me be](https://freemusicarchive.org/music/Soft_and_Furious/Middle_of_infinite_things/Soft_and_Furious_-_Middle_of_infinite_things_-_06_Let_me_be/) | Soft and Furious | CC0 1.0 | 29/12/2026 | 182.883 | 4390263 |
 | `fma-015` | [Eternal Love](https://freemusicarchive.org/index.php/music/bob-a-feldman-7/single/eternal-love-1/) | Bob A. Feldman | CC0 1.0 | 29/12/2026 | 201.300 | 5579147 |
 
 ### Bìa radio · 29/12/2026
@@ -58,7 +58,7 @@
 - **Bob A. Feldman** · [Nghệ sĩ kiêm tác giả](https://freemusicarchive.org/music/bob-a-feldman-16/) công bố các bài folk tự viết thuộc phạm vi công cộng. 009 viết năm 1969. [015](https://freemusicarchive.org/music/bob-a-feldman-7/) là bài năm 2025 từ phần nhạc năm 1966 và 2003. Cả hai bản thu ghi đúng tên và nghệ sĩ.
 - **Soft and Furious** · 014 thuộc [Middle of infinite things](https://freemusicarchive.org/music/Soft_and_Furious/Middle_of_infinite_things). Nghệ sĩ mô tả cách kết hợp shoegaze và R&B trong dự án nhạc không lời. Album và bản thu đều ghi CC0.
 
-**Bỏ qua `fma-006`** · [Ua Like No A Like](https://freemusicarchive.org/music/Revitalize_Music_Contest/Revitalize_Music_Contest/11_Ua_Like_No_A_Like_3) của Rita Braga, kiểm tra 29/12/2026. Trang bài ghi CC0 1.0 cho bản thu năm 2011. [Revitalize Music Contest](https://freemusicarchive.org/music/Revitalize_Music_Contest/Revitalize_Music_Contest) mô tả các sáng tác gốc đã hết bản quyền. Chưa có bằng chứng cho thấy tác phẩm năm 1882 của Alice Everett được công bố theo CC0 1.0. Không tải, không thay bài, giữ ID tiếp theo là `fma-007`.
+**Chốt 14 bài, loại `fma-006`** · [Ua Like No A Like](https://freemusicarchive.org/music/Revitalize_Music_Contest/Revitalize_Music_Contest/11_Ua_Like_No_A_Like_3) của Rita Braga, kiểm tra 29/12/2026. Trang bài ghi CC0 1.0 cho bản thu năm 2011. [Revitalize Music Contest](https://freemusicarchive.org/music/Revitalize_Music_Contest/Revitalize_Music_Contest) mô tả các sáng tác gốc đã hết bản quyền. Chưa có bằng chứng cho thấy tác phẩm năm 1882 của Alice Everett được công bố theo CC0 1.0. Không tải, không thay bài, giữ ID tiếp theo là `fma-007`.
 
 ## 11.7 · D157
 
