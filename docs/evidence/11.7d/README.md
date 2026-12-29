@@ -2,6 +2,8 @@
 
 29/12/2026 · `feat/11-7d-radio-music` từ `main` tại `b680f25` sau PR #39 · Phiên `radio117d` · H05, H07
 
+**Bìa cho danh sách hiện tại** · [14 minh họa, ảnh trên desktop và điện thoại ngang, QA khi chọn bài](covers.md).
+
 **Cập nhật sau khi đăng nhập FMA** · [14 bài đã nhập và kiểm trên bản dựng](music.md). Giữ Draft vì thiếu xác nhận CC0 1.0 cho tác phẩm gốc của `fma-006`. Các kết quả dưới đây ghi nhận lần kiểm hướng máy tại `8d5b81c`, trước khi thêm nhạc.
 
 ## Hướng máy

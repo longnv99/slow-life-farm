@@ -64,7 +64,7 @@
 
 ### 11.7D · 29/12/2026 · Hướng radio và nhạc
 
-**PARTIAL** · Radio quay về lối đi, góc Y −1,24 rad. Đã nhập 14/15 MP3. Giữ Draft vì chưa xác minh được CC0 1.0 cho tác phẩm gốc của `fma-006`. [Ảnh và QA hướng máy](evidence/11.7d/README.md) · [Phát 14 bài trên bản dựng](evidence/11.7d/music.md) · [Nguồn và giấy phép](ASSET_MANIFEST.md).
+**PARTIAL** · Radio quay về lối đi, góc Y −1,24 rad. Đã nhập 14/15 MP3, [14 bìa riêng đã qua hai ca Chromium targeted](evidence/11.7d/covers.md). Giữ Draft vì chưa xác minh được CC0 1.0 cho tác phẩm gốc của `fma-006`. [Ảnh và QA hướng máy](evidence/11.7d/README.md) · [Phát 14 bài trên bản dựng](evidence/11.7d/music.md) · [Nguồn và giấy phép](ASSET_MANIFEST.md).
 
 ### D151 · 28/12/2026 · 11.6 Final Refinement
 

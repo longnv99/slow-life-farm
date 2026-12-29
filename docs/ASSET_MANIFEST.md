@@ -6,7 +6,7 @@
 
 ## 11.7D · Nhạc và radio trên khay
 
-[Playlist](../public/music/playlist.json) gồm **14/15 bài**, 100.062.657 byte MP3, tổng 44 phút 04,224 giây. Dùng bìa mặc định. Máy giữ nguyên hình học và vật liệu. [Ảnh góc máy](evidence/11.7d/README.md) và [QA nhạc](evidence/11.7d/music.md) nằm ngoài bản phát hành.
+[Playlist](../public/music/playlist.json) gồm **14/15 bài**, 100.062.657 byte MP3, tổng 44 phút 04,224 giây. Mỗi bài có một ảnh bìa riêng. Ảnh hồ mặc định vẫn dùng khi bìa thiếu hoặc lỗi. Máy giữ nguyên hình học và vật liệu. [Ảnh góc máy](evidence/11.7d/README.md) và [QA nhạc](evidence/11.7d/music.md) nằm ngoài bản phát hành.
 
 Đã tải lần lượt bằng nút Download trên trang FMA sau khi đăng nhập. Giải mã hết `fma-001` trước khi tải bài tiếp theo. Chỉ phục vụ tệp cục bộ, không hotlink hoặc tải khi build. Đã bỏ trường ảnh ID3 của 009 và 012–015, gồm ảnh có giấy phép riêng trên album 014. Không mã hóa lại âm thanh.
 
@@ -27,7 +27,28 @@
 | `fma-014` | [Let me be](https://freemusicarchive.org/music/Soft_and_Furious/Middle_of_infinite_things/Soft_and_Furious_-_Middle_of_infinite_things_-_06_Let_me_be/) | Soft and Furious | CC0 1.0 | 29/12/2026 | 182.883 | 7316813 |
 | `fma-015` | [Eternal Love](https://freemusicarchive.org/index.php/music/bob-a-feldman-7/single/eternal-love-1/) | Bob A. Feldman | CC0 1.0 | 29/12/2026 | 201.300 | 5579147 |
 
-### Căn cứ về quyền
+### Bìa radio · 29/12/2026
+
+14 minh họa gốc tạo riêng cho Slow Life bằng OpenAI ImageGen từ mô tả theo tên bài và [hướng mỹ thuật Đà Lạt](ART_DIRECTION.md). Không sử dụng ảnh FMA, ảnh nhúng trong MP3 hay ảnh tham chiếu bên ngoài. Quyền sử dụng đầu ra theo điều khoản dịch vụ tạo ảnh áp dụng cho dự án. Nhãn CC0 trong bảng trên chỉ áp dụng cho nhạc. Ảnh không chứa tiêu đề, dùng chung một tệp WebP 512 × 512 cho bìa lớn và ảnh thu nhỏ. Tổng cộng 698.542 byte. [Ảnh trên bản dựng và QA bìa](evidence/11.7d/covers.md).
+
+| ID và tệp ảnh | Nội dung | Byte |
+|---|---|---:|
+| [`fma-001`](../public/music/covers/fma-001.webp) | Thuyền gỗ trên hồ sương sớm | 39406 |
+| [`fma-002`](../public/music/covers/fma-002.webp) | Đôi bọ rùa trên lá đọng sương | 35382 |
+| [`fma-003`](../public/music/covers/fma-003.webp) | Thuyền giấy vàng lướt sóng | 40580 |
+| [`fma-004`](../public/music/covers/fma-004.webp) | Đôi chim én trên cành mai anh đào | 40264 |
+| [`fma-005`](../public/music/covers/fma-005.webp) | Ô vàng dưới mưa phố núi | 57196 |
+| [`fma-007`](../public/music/covers/fma-007.webp) | Tàn lửa trại ven hồ | 46394 |
+| [`fma-008`](../public/music/covers/fma-008.webp) | Giỏ dâu và hoa dại bên đường về nhà | 64900 |
+| [`fma-009`](../public/music/covers/fma-009.webp) | Cú nhỏ mở mắt đón nắng | 60214 |
+| [`fma-010`](../public/music/covers/fma-010.webp) | Maggie quàng khăn đỏ ở hiên nhà | 39554 |
+| [`fma-011`](../public/music/covers/fma-011.webp) | Bướm xanh trên cẩm tú cầu | 40056 |
+| [`fma-012`](../public/music/covers/fma-012.webp) | Đường mòn qua rừng thông | 81600 |
+| [`fma-013`](../public/music/covers/fma-013.webp) | Radio gỗ và trà bên cửa sổ mưa | 56906 |
+| [`fma-014`](../public/music/covers/fma-014.webp) | Mèo ngủ trên võng | 60044 |
+| [`fma-015`](../public/music/covers/fma-015.webp) | Thiên nga bên nhau lúc chiều tà | 36046 |
+
+### Căn cứ về quyền âm nhạc
 
 Đối chiếu tên, nghệ sĩ, nhãn [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) của bài và tệp tải với thông tin sáng tác và thu âm dưới đây. [Điều khoản FMA](https://freemusicarchive.org/terms_of_use) mục Categories of Use (d) và [chính sách đăng tải](https://freemusicarchive.org/Upload_Policy) mục 2–3 nêu trách nhiệm của người đăng đối với tác phẩm và bản thu. [Quy định cho ứng dụng](https://freemusicarchive.org/app-developers). Căn cứ là khai báo công khai của nghệ sĩ trên FMA, chưa có xác nhận riêng qua thư.
 
