@@ -1,34 +1,43 @@
 # Asset manifest
 
-## 11.7D · Radio trên khay và ứng viên nhạc
-
-**29/12/2026 · 0/15 bài, 0 byte MP3.** [Playlist](../public/music/playlist.json) vẫn là `[]`. Hướng mới dùng lại hình học và vật liệu hiện có. [Ảnh kiểm tra](evidence/11.7d/README.md) chỉ dùng cho tài liệu.
-
-Bảng dưới ghi các mục **đã bỏ qua** theo thứ tự đề xuất. Tên bài, nghệ sĩ và nhãn [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) khớp trên từng trang nguồn. Hộp thoại tải của FMA lưu ý phải xét riêng sáng tác và bản thu. Nhãn này chưa đủ để xác nhận riêng cả hai quyền cho từng mục.
-
-Riêng `fma-001`, nghệ sĩ ghi trên [trang album Townies](https://freemusicarchive.org/music/holiznacc0/townies) rằng mình tự thu album và cho phép sử dụng theo CC0. Đã thử tải bài này trước qua nút chính thức. FMA chuyển đến trang đăng nhập, trả về HTML. FFprobe không tìm thấy khung MPEG hợp lệ. Với 14 mục sau, chỉ kiểm tra tiêu đề HTTP (HEAD) ở liên kết của nút tải theo thứ tự, tất cả đều yêu cầu đăng nhập. Không lấy luồng nghe thử, không hotlink, không thay bài. [Hướng dẫn ứng dụng](https://freemusicarchive.org/app-developers) · [Điều khoản FMA](https://freemusicarchive.org/terms_of_use) · [Quyền của người đăng](https://freemusicarchive.org/Upload_Policy).
-
-| ID | Bài và nguồn FMA | Nghệ sĩ | Nhãn trên trang | Lý do bỏ qua |
-|---|---|---|---|---|
-| `fma-001` | [Peace](https://freemusicarchive.org/music/holiznacc0/townies/peace/) | HoliznaCC0 | CC0 1.0 | 302 → `/login` |
-| `fma-002` | [Lovebug](https://freemusicarchive.org/music/zane-little/-2/lovebug/) | Zane Little | CC0 1.0 | 302 → `/login` |
-| `fma-003` | [nouvelle vague.](https://freemusicarchive.org/music/oji/single/nouvelle-vague/) | oji | CC0 1.0 | 302 → `/login` |
-| `fma-004` | [Always and Forever](https://freemusicarchive.org/music/zane-little/-2/always-and-forever/) | Zane Little | CC0 1.0 | 302 → `/login` |
-| `fma-005` | [City Blues](https://freemusicarchive.org/music/holiznacc0/jesus-i-love-you-but-i-hate-myself/city-blues/) | HoliznaCC0 | CC0 1.0 | 302 → `/login` |
-| `fma-006` | [Ua Like No A Like](https://freemusicarchive.org/music/Revitalize_Music_Contest/Revitalize_Music_Contest/11_Ua_Like_No_A_Like_3) | Rita Braga | CC0 1.0 | 302 → `/login` |
-| `fma-007` | [Sparks](https://freemusicarchive.org/music/zane-little/-2/sparks/) | Zane Little | CC0 1.0 | 302 → `/login` |
-| `fma-008` | [Won't Need Money Where I'm Going](https://freemusicarchive.org/music/holiznacc0/mouth-music/wont-need-money-where-im-going/) | HoliznaCC0 | CC0 1.0 | 302 → `/login` |
-| `fma-009` | [Open Up Your Eyes](https://freemusicarchive.org/music/bob-a-feldman-16/single/open-up-your-eyes/) | Bob A. Feldman | CC0 1.0 | 302 → `/login` |
-| `fma-010` | [Maggie The Mut](https://freemusicarchive.org/music/holiznacc0/townies/maggie-the-mut/) | HoliznaCC0 | CC0 1.0 | 302 → `/login` |
-| `fma-011` | [Butterflies](https://freemusicarchive.org/music/zane-little/-2/butterflies-1/) | Zane Little | CC0 1.0 | 302 → `/login` |
-| `fma-012` | [ballade en forêt](https://freemusicarchive.org/music/oji/fawm-2025/ballade-en-foret/) | oji | CC0 1.0 | 302 → `/login` |
-| `fma-013` | [rooms for music.](https://freemusicarchive.org/music/oji/single/rooms-for-music/) | oji | CC0 1.0 | 302 → `/login` |
-| `fma-014` | [Let me be](https://freemusicarchive.org/music/Soft_and_Furious/Middle_of_infinite_things/Soft_and_Furious_-_Middle_of_infinite_things_-_06_Let_me_be/) | Soft and Furious | CC0 1.0 | 302 → `/login` |
-| `fma-015` | [Eternal Love](https://freemusicarchive.org/index.php/music/bob-a-feldman-7/single/eternal-love-1/) | Bob A. Feldman | CC0 1.0 | 302 → `/login` |
-
 ## 11.7B · D158
 
 [Đùi và đầu gối mặc jeans](../src/render/windowSeat.ts) dựng bằng các tiết diện, đường may và màu đỉnh. Dùng chung texture vải thủ tục của nội thất. Đệm, gối, khay gỗ và radio dùng hình học cục bộ. Không thêm tệp runtime, nhạc hay phông chữ. Ba PNG trong `Slow-Life-Ghe-Cua-So.zip` chỉ làm mẫu đối chiếu. [Ảnh WebP từ game](evidence/11.7b/README.md) nằm ngoài bản phát hành.
+
+## 11.7D · Nhạc và radio trên khay
+
+[Playlist](../public/music/playlist.json) gồm **14/15 bài**, 100.062.657 byte MP3, tổng 44 phút 04,224 giây. Dùng bìa mặc định. Máy giữ nguyên hình học và vật liệu. [Ảnh góc máy](evidence/11.7d/README.md) và [QA nhạc](evidence/11.7d/music.md) nằm ngoài bản phát hành.
+
+Đã tải lần lượt bằng nút Download trên trang FMA sau khi đăng nhập. Giải mã hết `fma-001` trước khi tải bài tiếp theo. Chỉ phục vụ tệp cục bộ, không hotlink hoặc tải khi build. Đã bỏ trường ảnh ID3 của 009 và 012–015, gồm ảnh có giấy phép riêng trên album 014. Không mã hóa lại âm thanh.
+
+| ID | Bài và nguồn FMA | Nghệ sĩ | Giấy phép | Ngày kiểm tra | Giây | Byte |
+|---|---|---|---|---|---:|---:|
+| `fma-001` | [Peace](https://freemusicarchive.org/music/holiznacc0/townies/peace/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 172.095 | 6883787 |
+| `fma-002` | [Lovebug](https://freemusicarchive.org/music/zane-little/-2/lovebug/) | Zane Little | CC0 1.0 | 29/12/2026 | 172.826 | 6913151 |
+| `fma-003` | [nouvelle vague.](https://freemusicarchive.org/music/oji/single/nouvelle-vague/) | oji | CC0 1.0 | 29/12/2026 | 125.989 | 5040586 |
+| `fma-004` | [Always and Forever](https://freemusicarchive.org/music/zane-little/-2/always-and-forever/) | Zane Little | CC0 1.0 | 29/12/2026 | 136.072 | 5442980 |
+| `fma-005` | [City Blues](https://freemusicarchive.org/music/holiznacc0/jesus-i-love-you-but-i-hate-myself/city-blues/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 300.460 | 12018416 |
+| `fma-007` | [Sparks](https://freemusicarchive.org/music/zane-little/-2/sparks/) | Zane Little | CC0 1.0 | 29/12/2026 | 160.836 | 6433543 |
+| `fma-008` | [Won't Need Money Where I'm Going](https://freemusicarchive.org/music/holiznacc0/mouth-music/wont-need-money-where-im-going/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 280.272 | 11210880 |
+| `fma-009` | [Open Up Your Eyes](https://freemusicarchive.org/music/bob-a-feldman-16/single/open-up-your-eyes/) | Bob A. Feldman | CC0 1.0 | 29/12/2026 | 143.491 | 2498750 |
+| `fma-010` | [Maggie The Mut](https://freemusicarchive.org/music/holiznacc0/townies/maggie-the-mut/) | HoliznaCC0 | CC0 1.0 | 29/12/2026 | 239.151 | 9566040 |
+| `fma-011` | [Butterflies](https://freemusicarchive.org/music/zane-little/-2/butterflies-1/) | Zane Little | CC0 1.0 | 29/12/2026 | 218.749 | 8750082 |
+| `fma-012` | [ballade en forêt](https://freemusicarchive.org/music/oji/fawm-2025/ballade-en-foret/) | oji | CC0 1.0 | 29/12/2026 | 109.819 | 4394717 |
+| `fma-013` | [rooms for music.](https://freemusicarchive.org/music/oji/single/rooms-for-music/) | oji | CC0 1.0 | 29/12/2026 | 200.281 | 8013765 |
+| `fma-014` | [Let me be](https://freemusicarchive.org/music/Soft_and_Furious/Middle_of_infinite_things/Soft_and_Furious_-_Middle_of_infinite_things_-_06_Let_me_be/) | Soft and Furious | CC0 1.0 | 29/12/2026 | 182.883 | 7316813 |
+| `fma-015` | [Eternal Love](https://freemusicarchive.org/index.php/music/bob-a-feldman-7/single/eternal-love-1/) | Bob A. Feldman | CC0 1.0 | 29/12/2026 | 201.300 | 5579147 |
+
+### Căn cứ về quyền
+
+Đối chiếu tên, nghệ sĩ, nhãn [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) của bài và tệp tải với thông tin sáng tác và thu âm dưới đây. [Điều khoản FMA](https://freemusicarchive.org/terms_of_use) mục Categories of Use (d) và [chính sách đăng tải](https://freemusicarchive.org/Upload_Policy) mục 2–3 nêu trách nhiệm của người đăng đối với tác phẩm và bản thu. [Quy định cho ứng dụng](https://freemusicarchive.org/app-developers). Căn cứ là khai báo công khai của nghệ sĩ trên FMA, chưa có xác nhận riêng qua thư.
+
+- **HoliznaCC0** · 001 và 010 thuộc [Townies](https://freemusicarchive.org/music/holiznacc0/townies), album nghệ sĩ tự thu. 005 thuộc [album solo đầu tay](https://freemusicarchive.org/music/holiznacc0/jesus-i-love-you-but-i-hate-myself), 008 thuộc dự án a cappella [Mouth Music](https://freemusicarchive.org/music/holiznacc0/mouth-music). Nghệ sĩ công bố CC0 cho cả ba album.
+- **Zane Little** · 002, 004, 007 và 011 cùng thuộc [EP ♥](https://freemusicarchive.org/music/zane-little/-2). Nghệ sĩ mô tả quá trình tự làm và sản xuất EP. Cả EP và từng bài đều ghi CC0.
+- **oji** · 003 được viết cho thử thách “caliente”, 012 thuộc thử thách sáng tác [fawm 2025](https://freemusicarchive.org/music/oji/fawm-2025). Với 013, oji mô tả quá trình sáng tác và các ảnh hưởng về hòa âm. Thẻ tác giả nhạc và nghệ sĩ trên MP3 đều ghi oji.
+- **Bob A. Feldman** · [Nghệ sĩ kiêm tác giả](https://freemusicarchive.org/music/bob-a-feldman-16/) công bố các bài folk tự viết thuộc phạm vi công cộng. 009 viết năm 1969. [015](https://freemusicarchive.org/music/bob-a-feldman-7/) là bài năm 2025 từ phần nhạc năm 1966 và 2003. Cả hai bản thu ghi đúng tên và nghệ sĩ.
+- **Soft and Furious** · 014 thuộc [Middle of infinite things](https://freemusicarchive.org/music/Soft_and_Furious/Middle_of_infinite_things). Nghệ sĩ mô tả cách kết hợp shoegaze và R&B trong dự án nhạc không lời. Album và bản thu đều ghi CC0.
+
+**Bỏ qua `fma-006`** · [Ua Like No A Like](https://freemusicarchive.org/music/Revitalize_Music_Contest/Revitalize_Music_Contest/11_Ua_Like_No_A_Like_3) của Rita Braga, kiểm tra 29/12/2026. Trang bài ghi CC0 1.0 cho bản thu năm 2011. [Revitalize Music Contest](https://freemusicarchive.org/music/Revitalize_Music_Contest/Revitalize_Music_Contest) mô tả các sáng tác gốc đã hết bản quyền. Chưa có bằng chứng cho thấy tác phẩm năm 1882 của Alice Everett được công bố theo CC0 1.0. Không tải, không thay bài, giữ ID tiếp theo là `fma-007`.
 
 ## 11.7 · D157
 
@@ -46,7 +55,7 @@ Màn chờ dùng lại `src/ui/landing.webp` và `src/ui/tall.webp`, phông và 
 
 - Radio và tách dùng hình học tạo trong `src/render/radio.ts`, gỗ, sứ và vật liệu trong game. Giọt mưa tính trên kính. Dùng lại `src/ui/landing.webp` khi thiếu bìa. Ba prototype trong ZIP chỉ làm tham chiếu.
 - [Font](evidence/11.7/fonts.json) lưu nguồn, byte, ký tự bổ sung và SHA-256. Tạo lại ba subset từ Fontsource 6.0.0 cùng trọng lượng và giấy phép OFL như D150, giữ toàn bộ cmap cũ, thêm 10 ký tự của giao diện radio. Giữ nguyên Mali.
-- [Danh sách](../public/music/playlist.json) là mảng rỗng. Hai mẫu nhiễu lọc mono PCM 8 kHz, 16 bit, dài 30 giây do `tests/browser/lakeside.spec.ts` tạo khi chạy. Không có tệp ghi âm hay nhạc mẫu trong dist. [Ảnh đối chiếu](evidence/11.7/review.html) nằm ngoài dist.
+- Tại D154, [danh sách](../public/music/playlist.json) còn rỗng. Hai mẫu nhiễu lọc mono PCM 8 kHz, 16 bit, dài 30 giây do `tests/browser/lakeside.spec.ts` tạo khi chạy. Bản dựng D154 chưa có nhạc. [Ảnh đối chiếu](evidence/11.7/review.html) nằm ngoài dist.
 
 ## 11.6B · D153
 

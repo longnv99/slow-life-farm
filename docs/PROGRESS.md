@@ -59,9 +59,12 @@
 | 11.6B · Water & Feed Visual Refinement | TARGETED | [D153 · Máng và hồ vịt trước/sau](evidence/11.6b/README.md) · [Final refinement](evidence/11.6b/final/README.md) |
 | 11.7 · Lakeside Relaxation | PR #36, #37 và #38 đã hợp nhất · D157 đạt 10 ca camera targeted · Release PARTIAL | [Góc ghế trên điện thoại dọc](evidence/11.7/portrait.md) · [Góc ngồi và ngắm radio](evidence/11.7/seat.md) · [Ghế, màn chờ và camera](evidence/11.7/hotfix.md) · [D154 · Radio, ghế, trà, mưa và QA](evidence/11.7/README.md) · [Thêm nhạc](../phases/11.7-lakeside.md) |
 | 11.7B · Window Seat Immersion | D158 · Đạt 17 ca unit và 6 ca Chromium targeted · Release PARTIAL | [Tư thế ghế, ba hướng nhìn, cảm ứng và giới hạn](evidence/11.7b/README.md) |
-| 11.7D · Hướng radio và nhạc | PARTIAL · Đã xoay radio. Chưa nhập được bài nào trong 15 ứng viên. | [Ảnh và QA targeted](evidence/11.7d/README.md) · [Kiểm tra nguồn](ASSET_MANIFEST.md) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
+
+### 11.7D · 29/12/2026 · Hướng radio và nhạc
+
+**PARTIAL** · Radio quay về lối đi, góc Y −1,24 rad. Đã nhập 14/15 MP3. Giữ Draft vì chưa xác minh được CC0 1.0 cho tác phẩm gốc của `fma-006`. [Ảnh và QA hướng máy](evidence/11.7d/README.md) · [Phát 14 bài trên bản dựng](evidence/11.7d/music.md) · [Nguồn và giấy phép](ASSET_MANIFEST.md).
 
 ### D151 · 28/12/2026 · 11.6 Final Refinement
 

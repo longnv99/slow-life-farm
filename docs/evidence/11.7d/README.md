@@ -2,6 +2,8 @@
 
 29/12/2026 · `feat/11-7d-radio-music` từ `main` tại `b680f25` sau PR #39 · Phiên `radio117d` · H05, H07
 
+**Cập nhật sau khi đăng nhập FMA** · [14 bài đã nhập và kiểm trên bản dựng](music.md). Giữ Draft vì thiếu xác nhận CC0 1.0 cho tác phẩm gốc của `fma-006`. Các kết quả dưới đây ghi nhận lần kiểm hướng máy tại `8d5b81c`, trước khi thêm nhạc.
+
 ## Hướng máy
 
 Góc Y của radio đổi từ −1,68 sang −1,24 rad, xoay 25,21° về phía lối đi. Thân máy, loa, núm, đèn, vùng chọn và khung ngắm cùng dùng [góc cố định](../../../src/world/cabin.ts). [Bóng tiếp xúc](../../../src/render/interior.ts) dùng phép xoay ngược để tính khoảng cách theo hai trục của máy. Hệ số được tính khi thiết lập vật liệu. Không thêm lượt vẽ hoặc texture.
@@ -45,13 +47,13 @@ Chromium 156.0.8078.79, Playwright 1.66.0, V5 mưa, Low. Dùng `--suite tests/br
 - `T6q79J` · Vẫn chỉ chọn `11.7D tray desktop` với `--review` và giới hạn 360 s. Mesa llvmpipe, WebGL 2, `hardware: false`, cùng bản dựng. Playwright đã hoàn thành trong 110,70 s. [Ảnh nhấc tách trên desktop](desktop-sip.webp) và clip cho thấy tách ở phía trước máy, sau đó trở lại đĩa. Runner `--review` trả mã 2, UNVERIFIED, tổng 117,56 s. Dùng Chromium hệ thống với `EGL_PLATFORM=surfaceless`, `LIBGL_ALWAYS_SOFTWARE=1`, `--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist` cho cả probe và trình duyệt. Giữ nguyên cấu hình dự án.
 - `crJCIi` · Sau khi gỡ kịch bản chụp tạm, ca Chromium của dự án kiểm hai lần ngắm radio và mở bảng. Cả hai lần ngắm đều không phát sinh biên dịch shader, tạo texture hay yêu cầu playlist mới. Ca này dùng playlist rỗng giả lập để đếm yêu cầu.
 
-### Nhạc
+### Nhạc trước khi đăng nhập FMA
 
 Cả [15 mục trong manifest](../../ASSET_MANIFEST.md) có ID và URL nguồn riêng biệt. Đường tải chính thức đều yêu cầu đăng nhập. Không thêm bài, 0 byte MP3. Bản dựng và nguồn có cùng `/music/playlist.json` rỗng. Trên hai màn hình, game mở bảng trống và chỉ yêu cầu JSON trong `/music/`. Không giả lập phản hồi trong lượt chụp.
 
 **UNVERIFIED** với playlist có nhạc. Chưa có MP3 để kiểm giải mã, thời lượng, nội dung trùng, MIME, Range 206, phát, tua, chuyển bài hoặc số tệp tải trước. Khi có bản tải chính thức và bằng chứng CC0 cho cả hai quyền, kiểm lại từng ID theo thứ tự từ `fma-001` trên build có nhạc và xác minh tệp đã push.
 
-## Nghiệm thu
+## Nghiệm thu tại bước xoay radio
 
 **Development Acceptance** · Đủ bằng chứng để duyệt riêng phần xoay và bóng trên Cloud. Nhạc còn thiếu 15 bài, giữ Draft. Không thay đổi phạm vi 11.7C.
 
