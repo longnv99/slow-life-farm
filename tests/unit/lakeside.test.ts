@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { Radio, playlist, radioField } from '../../src/audio/radio'
 import { defaultMix, Mixer } from '../../src/audio/mixer'
 import { radioBody, windowTea } from '../../src/world/fixtures'
+import { Input } from '../../src/input/input'
 import { FarmSession } from '../../src/farm/session'
 import { Interaction } from '../../src/world/interaction'
 import { bedExit } from '../../src/world/wake'
@@ -219,6 +220,29 @@ it('11.7 world direction, distance and door filter follow the actual listener',(
   expect(radioField({...outside,z:-18},1).gain).toBeLessThan(.03)
 })
 
+it.each(['lostpointercapture','detached'])('11.7 touch seat survives %s after sitting, but not a cancelled press',loss=>{
+  const input=new Input()
+  input.aimId='window-seat'
+  input.hold(1,true,()=>false)
+  input.checkHolds()
+  expect(input.sample().command).toBeUndefined()
+  expect(input.interrupted).toBe(true)
+  input.interrupted=false
+
+  let captured=true
+  input.hold(2,true,()=>captured)
+  expect(input.sample()).toMatchObject({command:'act',aimId:'window-seat'})
+  input.aimId='relax'
+  captured=false
+  if (loss==='lostpointercapture') input.abortHold(2)
+  else input.checkHolds()
+  expect(input.interrupted).toBe(false)
+  expect(input.holding).toBe(false)
+  expect(input.sample().command).toBeUndefined()
+  input.send('stand')
+  expect(input.sample().command).toBe('stand')
+})
+
 it('11.7 standing targets, both approaches, independent seat commands and ordinary bench',()=>{
   const open=vi.fn()
   const session=new FarmSession(()=>{},open)
@@ -297,6 +321,23 @@ it.each([[1366,768],[844,390],[390,844]])('11.7 window lens frames water, radio 
   expect(view.prepare(eye,false)).toBe(eye)
 })
 
+it('11.7 window lens updates the scene once per frame including the reflected view',()=>{
+  const view=new WindowView(), eye=new PerspectiveCamera(), scene=new Scene()
+  const update=vi.spyOn(scene,'updateMatrixWorld')
+  const gl={autoClear:true,clearDepth:vi.fn(),render:()=>{
+    if (scene.matrixWorldAutoUpdate) scene.updateMatrixWorld()
+  }} as unknown as WebGLRenderer
+  eye.position.z=3.64
+  for (const seated of [false,true]) for (const mirrored of [false,true]) {
+    update.mockClear()
+    view.prepare(eye,seated)
+    if (mirrored) gl.render(scene,eye)
+    view.draw(gl,scene,eye,mirrored)
+    expect(update).toHaveBeenCalledOnce()
+    expect(scene.matrixWorldAutoUpdate).toBe(true)
+  }
+})
+
 it('11.7 window lens restores renderer state even if the foreground pass fails',()=>{
   const view=new WindowView(), eye=new PerspectiveCamera(), scene=new Scene()
   const gl={autoClear:true,clearDepth:vi.fn(),render:vi.fn()} as unknown as WebGLRenderer
@@ -305,6 +346,7 @@ it('11.7 window lens restores renderer state even if the foreground pass fails',
   vi.mocked(gl.render).mockImplementationOnce(()=>{}).mockImplementationOnce(()=>{throw Error('lost')})
   expect(()=>view.draw(gl,scene,eye)).toThrow('lost')
   expect(gl.autoClear).toBe(true)
+  expect(scene.matrixWorldAutoUpdate).toBe(true)
   expect(gl.clearDepth).toHaveBeenCalledOnce()
   view.prepare(eye,false)
   view.draw(gl,scene,eye)

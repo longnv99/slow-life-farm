@@ -51,6 +51,18 @@ function missesWater(frustum: Frustum) {
   return false
 }
 
+// Whole padded disk, including the banks. While turning in place every
+// world-space sample remains in this completed reflection, even at the edges.
+function coversWater(frustum: Frustum) {
+  for (const { normal:n, constant } of frustum.planes) {
+    // The mesh is flat at y=0. The foreground clip plane already reserves
+    // .2 m vertically and is tangent to the outer padded cylinder.
+    const support = half * Math.hypot(n.x,n.z)
+    if (constant + n.z * land.lakeZ < support) return false
+  }
+  return true
+}
+
 export class Reflection {
   private readonly frustum = new Frustum()
   private readonly projection = new Matrix4()
@@ -59,6 +71,7 @@ export class Reflection {
   private readonly clipForeground: boolean
   private readonly low: boolean
   private distant = false
+  private wholeLake = false
   private readonly visibility: boolean[] = []
   readonly worldToMirror = new Matrix4()
   readonly camera = new PerspectiveCamera()
@@ -82,10 +95,14 @@ export class Reflection {
       return false
     }
     const mirror = this.camera
-    return this.dirty || mirror.position.x !== camera.position.x || mirror.position.z !== camera.position.z ||
-      mirror.position.y !== -camera.position.y || mirror.rotation.y !== camera.rotation.y ||
-      Math.abs(mirror.rotation.x + camera.rotation.x) >= (locked ? .004 : 1e-10) ||
-      opticsChanged
+    if (this.dirty || opticsChanged || mirror.position.x !== camera.position.x ||
+        mirror.position.z !== camera.position.z || mirror.position.y !== -camera.position.y) return true
+    const yaw = Math.abs(mirror.rotation.y - camera.rotation.y)
+    const pitch = Math.abs(mirror.rotation.x + camera.rotation.x)
+    // Bound the drift of screen-space ripples against the last draw, not
+    // against the previous frame. Keep fishing's independent aim tolerance.
+    if (!locked && this.wholeLake && yaw + pitch < .08) return false
+    return yaw > 0 || pitch >= (locked ? .004 : 1e-10)
   }
 
   draw(gl: WebGLRenderer, scene: Scene, camera: PerspectiveCamera, exclude: Object3D[], warm?: () => void) {
@@ -131,6 +148,7 @@ export class Reflection {
       gl.render(scene, mirror)
       // Project using the last completed pass, even during sub-threshold rod motion.
       this.worldToMirror.multiplyMatrices(mirror.projectionMatrix, mirror.matrixWorldInverse)
+      this.wholeLake = coversWater(this.frustum.setFromProjectionMatrix(this.worldToMirror))
       this.dirty = false
     } finally {
       for (let i = 0; i < exclude.length; i++) exclude[i]!.visible = visible[i]!

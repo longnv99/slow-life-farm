@@ -1,7 +1,7 @@
 import { NavIcon } from './cozy/Controls'
 import { t, display } from './i18n/messages'
 import { LanguageButton } from './Language'
-import { Component, type ReactNode } from 'react'
+import { Component, type ReactNode, type RefObject } from 'react'
 import { Picture } from './cozy/Cozy'
 import type { PlayRequest } from './play'
 import './entrance.css'
@@ -30,12 +30,14 @@ export function Entrance({language,play,settings,about,confirm,start,busy,hidden
   </div>
 }
 
-export function Loading({checking=false}:{checking?:boolean}) {
-  return <div className="entrance">
-    <div className="opening-status" role="status">
+export function Loading({checking=false, ready=false, veil}:{
+  checking?:boolean; ready?:boolean; veil?:RefObject<HTMLDivElement | null>
+}) {
+  return <div ref={veil} className={veil ? 'entrance wake-veil' : 'entrance'} aria-hidden={ready}>
+    {!ready && <div className="opening-status" role="status">
       {display(checking?'Đang đọc bản lưu…':'Đang mở nông trại…')}
       <progress aria-label={t("Đang tải")}/>
-    </div>
+    </div>}
   </div>
 }
 

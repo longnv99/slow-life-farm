@@ -576,7 +576,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           reset={reset}
         />
       </Suspense>
-      {!ready && !lost && <Loading/>}
+      {/* Keep the same illustrated cover from chunk load through the first wake frame. */}
+      {!lost && (!ready || (opening && session.status === 'ready' && !farm.pendingCatch)) &&
+        <Loading veil={veil} ready={ready}/>}
       </SceneBoundary>
       {playing && !stopped && controls.mouseLook && lookState !== 'releasing' &&
         <div className="look-hint" role="status" data-state={lookState}>
@@ -594,7 +596,6 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <div ref={knob} />
         </div>
       )}
-      {(opening || !ready) && session.status === 'ready' && !farm.pendingCatch && <div ref={veil} className="wake-veil" />}
     </div>
   )
   if (!ready && !home) return <main onKeyDown={menuKeys}>{scene}{lost && fallback}</main>

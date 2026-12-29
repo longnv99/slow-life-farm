@@ -1,5 +1,12 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+<a id="pan117"></a>
+## 11.7 · Xoay camera tại chỗ
+
+Khi gương đã bao trọn đĩa nước đệm bán kính 28 m ở y = 0, shader có thể lấy mẫu bằng ma trận chiếu cũ khi lia. Tính tổng độ lệch ngang và dọc từ lần vẽ thành công gần nhất. Tới 0,08 rad hoặc khi đổi vị trí, ống kính, ánh sáng, hoặc khi hồ trở lại khung, vẽ lại. Giữ quy tắc riêng khi câu và khi ảnh cũ cắt bờ.
+
+Gương, cảnh ngoài và lớp trong phòng dùng chung ma trận thế giới trong một khung. Three.js cập nhật toàn bộ cây ở lượt vẽ đầu, kể cả các vật đang ẩn. Từng camera vẫn cập nhật riêng. Khôi phục cờ tự cập nhật của cảnh và xóa nền trong `finally`.
+
 ## A/B/C · Kế hoạch sau 09.8
 
 Theo [hợp đồng nhà](TECHNICAL.md#cabin), thay từng cụm cabin trong `structures` và `fixtures`, giữ Batch cho gỗ và chi tiết lặp, tách cánh, bàn tay và chăn. Giữ luồng RNG cảnh khác ổn định. Chỉ thử GLB/PBR cho vật cận sau khi kiểm nguồn, tỷ lệ, UV, tải, fallback và dispose. So gộp theo vật liệu với chi phí vẽ đồ trong nhà từ ngoài. Dùng lại kính, bóng, ánh hắt và gương 09.7A. Kiểm depth và thứ tự kính với hạt mưa, không vẽ tay hoặc lớp mở mắt vào gương. Không làm mất tối ưu khởi tạo D116. Đối chiếu [Budget](PERFORMANCE_BUDGET.md#cabin) trước khi nhân rộng.

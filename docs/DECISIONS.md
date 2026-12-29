@@ -814,3 +814,11 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 - Theo yêu cầu chủ dự án, triển khai A–D trong một phiên và chỉ chạy targeted cho cả bước nghiệm thu. Giữ D108 cho công việc khác và mọi mục đang chờ. [Evidence](evidence/11.7/README.md).
 - Đặt radio một lần ở đầu phải ghế cửa sổ. Dùng chung nguồn mặt kính, thời tiết, lửa, đèn và mixer. Cửa sổ có lệnh rời ghế riêng để không kích hoạt nhầm khi chọn bài hay chạm lần đầu. Góc nhìn thay đổi theo hướng đầu, không di chuyển hiên hoặc bến.
 - Chọn một HTMLAudioElement tải theo nhu cầu qua Web Audio. Dùng giờ thực cho hẹn tắt, lưu riêng ID và âm lượng. Giữ JSON cục bộ rỗng cho đến khi có nội dung chính thức. Không tải bài thử vào game. [Hướng dẫn](../phases/11.7-lakeside.md).
+
+<a id="d155"></a>
+### D155 · 11.7 · Cảm ứng, vào game và xoay camera · 28/12/2026
+
+- Khi ghế đã nhận lệnh, bỏ giữ ngón tay ở nút cũ mà không ngắt tư thế. Trước khi ghế nhận lệnh, mất capture vẫn hủy thao tác.
+- Giữ một lớp ảnh nền và trạng thái tải cho tới khung hình chính đầu tiên. Thông báo kết thúc khi cảnh sẵn sàng, ảnh mờ theo thời gian thức giấc. Không thêm thời gian chờ.
+- [Phản chiếu](RENDERING.md#pan117) có thể dùng lại khi xoay tại chỗ trong vùng đã vẽ đủ mặt nước. Tính ma trận cảnh một lần trong mỗi khung. Giữ nguyên chất lượng ảnh và ngưỡng Auto.
+- Theo yêu cầu chủ dự án chỉ kiểm targeted cho cả nghiệm thu. [Kiểm tra và giới hạn](evidence/11.7/hotfix.md). Giữ Release PARTIAL và các tồn đọng trước đó.
