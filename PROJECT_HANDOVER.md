@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D161 · 11.7F · The Last Tram
+
+Từ `c4edab0` sau PR #42. Chạm nốt nhạc ở màn hình chính để phát The Last Tram. Quả địa cầu mở bộ chọn ngôn ngữ. Giữ nguyên radio và bản lưu. [Clip có tiếng, ảnh và 8 ca kiểm tra](docs/evidence/11.7f/README.md). Sẵn sàng review trong phạm vi menu. Release PARTIAL, còn kiểm thiết bị thật. Lỗi TypeScript ở Garden đã có trên nhánh gốc.
+
 ## D160 · 11.7E · A little world for Zuly
 
 Từ `c9ff83b` sau PR #41. Chữ ký trên menu mở thư theo mẫu đã duyệt. [Ảnh, clip và QA targeted](docs/evidence/11.7e/README.md). Đủ điều kiện review trong phạm vi Main Menu. Release PARTIAL, chưa kiểm trên điện thoại thật.

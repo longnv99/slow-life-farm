@@ -2,12 +2,31 @@ import { NavIcon } from './cozy/Controls'
 import { Dedication } from './Dedication'
 import { t, display } from './i18n/messages'
 import { LanguageButton } from './Language'
-import { Component, type ReactNode, type RefObject } from 'react'
+import type { MenuMusic } from '../audio/menuMusic'
+import { Component, useSyncExternalStore, type ReactNode, type RefObject } from 'react'
 import { Picture } from './cozy/Cozy'
 import type { PlayRequest } from './play'
 import './entrance.css'
 
-export function Entrance({language,play,settings,about,confirm,start,busy,hidden}:{
+function MusicButton({music,muted}:{music:MenuMusic; muted:boolean}) {
+  const state = useSyncExternalStore(music.subscribe, music.snapshot)
+  const playing = state === 'playing'
+  const action = muted ? t('Tắt') : playing ? t('Tạm dừng') : t('Phát')
+  return <>
+    <button className="menu-music" aria-label={t('Âm thanh')+' · The Last Tram'} aria-pressed={playing} aria-busy={state === 'loading'}
+      title={action+' · The Last Tram'} disabled={muted} onClick={() => music.toggle()}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" strokeWidth="2">
+        {playing ? <path d="M3 10v4M7.5 5v14M12 8v8M16.5 3v18M21 9v6"/> :
+          <><path d="M8 17V6l12-3v11M8 9l12-3"/>
+            <g fill="currentColor"><ellipse cx="5.5" cy="18" rx="2.5" ry="2"/><ellipse cx="17.5" cy="15" rx="2.5" ry="2"/></g></>}
+      </svg>
+    </button>
+    {state === 'error' && <span role="status">{t('Không phát được bài này.')}</span>}
+  </>
+}
+
+export function Entrance({language,play,settings,about,confirm,start,busy,hidden,music,muted}:{
+  music:MenuMusic; muted:boolean
   language:()=>void; play:PlayRequest; settings:()=>void; about:()=>void; confirm:()=>void
   start:(fresh:boolean)=>void; busy:boolean; hidden:boolean
 }) {
@@ -26,7 +45,10 @@ export function Entrance({language,play,settings,about,confirm,start,busy,hidden
         <Picture name="flowers"/>
         {!saved && <span>{t("Chưa có bản lưu")}</span>}
       </dialog>
-      <LanguageButton open={language}/>
+      <div className="entrance-tools">
+        <MusicButton music={music} muted={muted}/>
+        <LanguageButton iconOnly open={language}/>
+      </div>
       <Dedication/>
     </>}
   </div>

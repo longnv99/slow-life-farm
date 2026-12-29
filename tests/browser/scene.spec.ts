@@ -349,6 +349,8 @@ test('11.7E desktop dedication opens a modal letter without entering the farm', 
 
   await page.locator('.landing button').last().focus()
   await page.keyboard.press('Tab')
+  await expect(page.locator('.entrance .menu-music')).toBeFocused()
+  await page.keyboard.press('Tab')
   await expect(page.locator('.entrance .language-button')).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(trigger).toBeFocused()

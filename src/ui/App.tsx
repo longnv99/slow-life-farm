@@ -161,7 +161,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     setStartError(false)
     sound.unlock()
     const ok = await play.start(fresh)
-    if (ok && fresh) setTour(-2)
+    if (ok) {
+      sound.menuMusic.dispose()
+      if (fresh) setTour(-2)
+    }
     setStarting(false)
     if (play.entered || session.status === 'error' || session.status === 'locked') resume()
     else if (!ok) setStartError(true)
@@ -330,8 +333,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   }, [session, sound, supported, play, wake, input])
 
   useEffect(() => {
+    if (home && recovering) sound.menuMusic.pause()
+  }, [home, recovering, sound])
+
+  useEffect(() => {
     if (paused || lost || wake.suspended) {
-      sound.pause()
+      // Home panels (language, settings, confirmation) are still part of the menu.
+      if (!home || lost || wake.suspended) sound.pause()
       void session.flush()
       return
     }
@@ -342,7 +350,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       window.removeEventListener('pointerdown', unlock)
       window.removeEventListener('keydown', unlock)
     }
-  }, [sound, session, paused, lost, wake.suspended])
+  }, [sound, session, paused, lost, wake.suspended, home])
 
   // Rotation never calls pause()/resume(). Both would change the menu stack,
   // and a normal gameplay Pause also ends the seat and the current cast.
@@ -463,6 +471,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     const updateScreen = () => setFullscreen(!!document.fullscreenElement)
     const visibility = () => {
       if (document.hidden) {
+        if (home) sound.menuMusic.pause()
         pause()
         void session.flush()
       }
@@ -629,7 +638,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       data-reduced={reduce.global} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
-        <Entrance language={()=>openMenu('language')} play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
+        <Entrance music={sound.menuMusic} muted={settings.audio.muted || !settings.audio.master}
+          language={()=>openMenu('language')} play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
           confirm={()=>openMenu('new')} start={start} busy={starting} hidden={paused || recovering}/>)}
       {home && !recovering && startError && !paused && <p role="alert">{t("Không thể mở nông trại. Hãy kiểm tra bản lưu rồi tải lại.")}</p>}
       {opening && !stopped && settings.wake && (

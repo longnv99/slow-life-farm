@@ -8,6 +8,15 @@ Caveat Regular from the supplied dedication prototype (SIL OFL 1.1). See /caveat
 Da Lat and optional local forecast data by Open-Meteo https://open-meteo.com/
 Adapted for the game, licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 
+The Last Tram · Original music for the Slow Life main menu
+Piano part rendered and mixed with Salamander Grand Piano v3 by Alexander Holm
+https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Vibraphone · Versilian Community Sample Library by Versilian Studios (CC0)
+https://github.com/sgossner/VCSL
+Upright bass · SneakyBass by Karoryfer (CC0)
+https://github.com/sfzinstruments/karoryfer.sneakybass
+
 Third-party notices for non-development lockfile entries, including types.
 These licenses cover their respective components only.
 
