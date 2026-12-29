@@ -1,5 +1,31 @@
 # Asset manifest
 
+## 11.7D · Radio trên khay và ứng viên nhạc
+
+**29/12/2026 · 0/15 bài, 0 byte MP3.** [Playlist](../public/music/playlist.json) vẫn là `[]`. Hướng mới dùng lại hình học và vật liệu hiện có. [Ảnh kiểm tra](evidence/11.7d/README.md) chỉ dùng cho tài liệu.
+
+Bảng dưới ghi các mục **đã bỏ qua** theo thứ tự đề xuất. Tên bài, nghệ sĩ và nhãn [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) khớp trên từng trang nguồn. Hộp thoại tải của FMA lưu ý phải xét riêng sáng tác và bản thu. Nhãn này chưa đủ để xác nhận riêng cả hai quyền cho từng mục.
+
+Riêng `fma-001`, nghệ sĩ ghi trên [trang album Townies](https://freemusicarchive.org/music/holiznacc0/townies) rằng mình tự thu album và cho phép sử dụng theo CC0. Đã thử tải bài này trước qua nút chính thức. FMA chuyển đến trang đăng nhập, trả về HTML. FFprobe không tìm thấy khung MPEG hợp lệ. Với 14 mục sau, chỉ kiểm tra tiêu đề HTTP (HEAD) ở liên kết của nút tải theo thứ tự, tất cả đều yêu cầu đăng nhập. Không lấy luồng nghe thử, không hotlink, không thay bài. [Hướng dẫn ứng dụng](https://freemusicarchive.org/app-developers) · [Điều khoản FMA](https://freemusicarchive.org/terms_of_use) · [Quyền của người đăng](https://freemusicarchive.org/Upload_Policy).
+
+| ID | Bài và nguồn FMA | Nghệ sĩ | Nhãn trên trang | Lý do bỏ qua |
+|---|---|---|---|---|
+| `fma-001` | [Peace](https://freemusicarchive.org/music/holiznacc0/townies/peace/) | HoliznaCC0 | CC0 1.0 | 302 → `/login` |
+| `fma-002` | [Lovebug](https://freemusicarchive.org/music/zane-little/-2/lovebug/) | Zane Little | CC0 1.0 | 302 → `/login` |
+| `fma-003` | [nouvelle vague.](https://freemusicarchive.org/music/oji/single/nouvelle-vague/) | oji | CC0 1.0 | 302 → `/login` |
+| `fma-004` | [Always and Forever](https://freemusicarchive.org/music/zane-little/-2/always-and-forever/) | Zane Little | CC0 1.0 | 302 → `/login` |
+| `fma-005` | [City Blues](https://freemusicarchive.org/music/holiznacc0/jesus-i-love-you-but-i-hate-myself/city-blues/) | HoliznaCC0 | CC0 1.0 | 302 → `/login` |
+| `fma-006` | [Ua Like No A Like](https://freemusicarchive.org/music/Revitalize_Music_Contest/Revitalize_Music_Contest/11_Ua_Like_No_A_Like_3) | Rita Braga | CC0 1.0 | 302 → `/login` |
+| `fma-007` | [Sparks](https://freemusicarchive.org/music/zane-little/-2/sparks/) | Zane Little | CC0 1.0 | 302 → `/login` |
+| `fma-008` | [Won't Need Money Where I'm Going](https://freemusicarchive.org/music/holiznacc0/mouth-music/wont-need-money-where-im-going/) | HoliznaCC0 | CC0 1.0 | 302 → `/login` |
+| `fma-009` | [Open Up Your Eyes](https://freemusicarchive.org/music/bob-a-feldman-16/single/open-up-your-eyes/) | Bob A. Feldman | CC0 1.0 | 302 → `/login` |
+| `fma-010` | [Maggie The Mut](https://freemusicarchive.org/music/holiznacc0/townies/maggie-the-mut/) | HoliznaCC0 | CC0 1.0 | 302 → `/login` |
+| `fma-011` | [Butterflies](https://freemusicarchive.org/music/zane-little/-2/butterflies-1/) | Zane Little | CC0 1.0 | 302 → `/login` |
+| `fma-012` | [ballade en forêt](https://freemusicarchive.org/music/oji/fawm-2025/ballade-en-foret/) | oji | CC0 1.0 | 302 → `/login` |
+| `fma-013` | [rooms for music.](https://freemusicarchive.org/music/oji/single/rooms-for-music/) | oji | CC0 1.0 | 302 → `/login` |
+| `fma-014` | [Let me be](https://freemusicarchive.org/music/Soft_and_Furious/Middle_of_infinite_things/Soft_and_Furious_-_Middle_of_infinite_things_-_06_Let_me_be/) | Soft and Furious | CC0 1.0 | 302 → `/login` |
+| `fma-015` | [Eternal Love](https://freemusicarchive.org/index.php/music/bob-a-feldman-7/single/eternal-love-1/) | Bob A. Feldman | CC0 1.0 | 302 → `/login` |
+
 ## 11.7B · D158
 
 [Đùi và đầu gối mặc jeans](../src/render/windowSeat.ts) dựng bằng các tiết diện, đường may và màu đỉnh. Dùng chung texture vải thủ tục của nội thất. Đệm, gối, khay gỗ và radio dùng hình học cục bộ. Không thêm tệp runtime, nhạc hay phông chữ. Ba PNG trong `Slow-Life-Ghe-Cua-So.zip` chỉ làm mẫu đối chiếu. [Ảnh WebP từ game](evidence/11.7b/README.md) nằm ngoài bản phát hành.
