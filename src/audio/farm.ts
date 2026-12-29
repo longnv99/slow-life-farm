@@ -1,3 +1,4 @@
+import { MenuMusic } from './menuMusic'
 import { Radio } from './radio'
 import { defaultMix, Mixer, type Mix } from './mixer'
 import { Soundscape, direction } from './soundscape'
@@ -61,6 +62,11 @@ export class FarmAudio {
   }
   private mix: Mix = defaultMix
   private bus?: Mixer
+  readonly menuMusic = new MenuMusic(() => {
+    if (this.muted || document.hidden) return
+    this.unlock()
+    return this.bus
+  })
   readonly radio = new Radio(() => {
     this.unlock(true)
     return this.bus
@@ -76,6 +82,7 @@ export class FarmAudio {
   get muted() { return this.mix.muted || !this.mix.master }
   configure(mix: Mix) {
     this.mix = mix
+    if (this.muted) this.menuMusic.pause()
     if (this.muted || !mix.sfx) this.stopServing()
     this.bus?.apply(mix)
   }
@@ -132,12 +139,14 @@ export class FarmAudio {
   }
 
   pause() {
+    this.menuMusic.pause()
     this.radio.suspend()
     this.stopServing()
     if (this.context) void this.context.suspend().catch(() => {})
   }
 
   dispose() {
+    this.menuMusic.dispose()
     this.radio.dispose()
     this.stopBlanket()
     this.stopServing()

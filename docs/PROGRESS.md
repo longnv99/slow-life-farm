@@ -63,6 +63,10 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
 
+### 11.7F · The Last Tram và hai nút trên màn hình chính
+
+[D161](DECISIONS.md#d161) · Chỉ tải nhạc sau khi nhấn, giữ vùng chạm 44 px trên điện thoại ngang. [Clip có tiếng, ảnh và QA](evidence/11.7f/README.md). Tám ca Chromium liên quan đạt. Release PARTIAL.
+
 ### 11.7E · A little world for Zuly
 
 [D160](DECISIONS.md#d160) · Hai ca Chromium targeted đạt cho chữ ký, thư và tương tác trên menu. [Bốn ảnh, clip và kết quả](evidence/11.7e/README.md). Release PARTIAL.

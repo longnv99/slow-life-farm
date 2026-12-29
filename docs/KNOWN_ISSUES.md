@@ -1,5 +1,9 @@
 # Known issues
 
+## D161 · Nhạc menu trên điện thoại thật · UNVERIFIED
+
+[11.7F](evidence/11.7f/README.md) đã kiểm trên Chromium mô phỏng. Cần kiểm trên Chrome Android và Safari iOS khi chạm lần đầu, tạm dừng từ hệ điều hành, chuyển ứng dụng, xoay máy, nghe qua điểm lặp và chạm hai nút gần vùng khuyết màn hình.
+
 ## D160 · Thư trên điện thoại thật · UNVERIFIED
 
 UI-04 và UX-06 · [Bản dựng và ảnh 11.7E](evidence/11.7e/README.md). Trước phát hành, QA cần đối chiếu vùng khuyết, thanh trình duyệt, cuộn thư và nút X trên Chrome Android và Safari iOS ở tư thế ngang. Hiện chỉ có mô phỏng Chromium.

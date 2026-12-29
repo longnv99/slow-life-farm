@@ -11,7 +11,7 @@ for(const [width,height] of [[1280,720],[844,390]] as const) {
       const root=page.locator('html')
       const menu=page.locator('.entrance .language-button')
       const picker=page.locator('dialog.languages[open]')
-      await expect(menu).toContainText('English')
+      await expect(menu).toHaveAccessibleName(/English/)
       const original=await page.evaluateHandle(()=>document)
       for(const code of locales){
         await menu.click()
@@ -23,6 +23,7 @@ for(const [width,height] of [[1280,720],[844,390]] as const) {
         if(process.env.FARM_REVIEW && code==='vi') await page.screenshot({path:'test-results/picker-'+width+'.png'})
         await picker.locator('.language-foot button').click()
         await expect(menu).toBeFocused()
+        expect(await menu.getAttribute('aria-label')).toContain(languages[code])
         await expect(page.locator('.landing button').nth(1)).toHaveAccessibleName(labels[locales.indexOf(code)]!)
         await page.evaluate(()=>document.fonts.ready.then(()=>true))
         const family=code==='ja'?'Zen Maru Gothic':code==='ko'?'Jua':code==='zh-CN'?'ZCOOL KuaiLe':'Mali'
@@ -47,7 +48,7 @@ for(const [width,height] of [[1280,720],[844,390]] as const) {
       }
       expect(await original.evaluate(doc=>doc===document)).toBe(true)
       await page.reload()
-      await expect(menu).toContainText('Deutsch')
+      await expect(menu).toHaveAccessibleName(/Deutsch/)
       await page.locator('.landing [data-return=settings]').click()
       const settings=page.locator('.settings .language-button')
       await settings.click()

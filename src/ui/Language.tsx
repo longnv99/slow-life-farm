@@ -12,9 +12,10 @@ function Globe() {
     <path d="M2 11Q16 14 30 11M2 21Q16 18 30 21"/>
   </svg>
 }
-export function LanguageButton({open}:{open:()=>void}) {
-  return <button className="language-button" data-return="language" aria-label={picker()[0]+' · '+languages[locale]} onClick={open}>
-    <Globe/>{languages[locale]}<NavIcon name="next"/>
+export function LanguageButton({open,iconOnly=false}:{open:()=>void; iconOnly?:boolean}) {
+  const label = picker()[0]+' · '+languages[locale]
+  return <button className="language-button" data-return="language" aria-label={label} title={iconOnly ? label : undefined} onClick={open}>
+    <Globe/>{!iconOnly && <>{languages[locale]}<NavIcon name="next"/></>}
   </button>
 }
 export function Language({back}:{back:()=>void}) {

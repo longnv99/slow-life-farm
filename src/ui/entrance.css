@@ -44,3 +44,31 @@ dialog.cozy.landing>img {position:absolute;bottom:-22px;right:-19px;width:82px;t
  .landing-signs.tall {display:block}
  .landing-signs.wide {display:none}
 }
+
+/* Keep the small circular faces inside separate, full-size touch targets. */
+.entrance-tools {
+  position:absolute; top:max(4.5dvh,env(safe-area-inset-top)); right:max(3.2vw,env(safe-area-inset-right));
+  display:flex; gap:10px; color:#ffdc96;
+}
+.entrance-tools button {
+  position:relative; isolation:isolate; flex:none; border:none; background:none; box-shadow:none;
+  backdrop-filter:none; font-family:var(--game-font); touch-action:manipulation;
+}
+.entrance-tools button::before {
+  content:''; position:absolute; inset:0; z-index:-1; border-radius:50%;
+  background:#122e22ed; border:1.5px solid #f8d286; box-shadow:0 3px 8px #12271c42,inset 0 1px 2px #fff1c831;
+}
+.entrance-tools .globe {width:23px;color:inherit;background:none;box-shadow:none;stroke-width:2}
+.entrance-tools .menu-music[aria-pressed=true] {color:#183a28}
+.entrance-tools .menu-music[aria-pressed=true]::before {background:#ffdf9d}
+.entrance-tools button:disabled {opacity:.64;cursor:default}
+.entrance-tools button:focus-visible {outline:3px solid #fffae2;outline-offset:2px}
+.entrance-tools button:enabled:active::before {transform:scale(.94)}
+.entrance-tools [role=status] {
+  position:absolute; top:calc(100% + 6px); right:0; width:max-content; max-width:40vw;
+  background:#152f24ed; color:#fff8de; padding:6px 12px; border-radius:12px; font-size:14px;
+}
+[data-compact] .entrance-tools {top:calc(var(--st) + 5px);right:calc(var(--sr) + 10px);gap:4px}
+[data-compact] .entrance-tools button {width:var(--hit);height:var(--hit)}
+[data-compact] .entrance-tools button::before {inset:3px}
+[data-compact] .entrance-tools svg {width:20px}

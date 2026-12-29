@@ -858,3 +858,11 @@ Tách trạng thái chờ xoay khỏi Pause. Dùng hộp thoại trên cùng, t�
 ### D160 · 11.7E · A little world for Zuly
 
 Giữ lời đề tặng, nội dung thư và nét viết tay theo HTML đã duyệt ở mọi ngôn ngữ. Dùng hộp thoại HTML ngay trong menu và hiệu ứng CSS theo tùy chọn giảm chuyển động. Tab đi tiếp đến ngôn ngữ và chữ ký sau bốn nút menu. Khi thư mở, hộp thoại giữ focus. Không thêm trạng thái vào phiên chơi hoặc bản lưu. [Ảnh, clip và QA](evidence/11.7e/README.md).
+
+<a id="d161"></a>
+
+### D161 · 11.7F · Nhạc màn hình chính
+
+Dùng The Last Tram, bài số 2 đã chọn. Lần đầu mở menu, nhạc tắt. Nhấn nốt nhạc mới tải và lặp bài qua âm lượng Tổng. Cho phép tạm dừng và tiếp tục trong cùng phiên menu. Mở thư, chọn ngôn ngữ hoặc hủy Chơi mới vẫn nghe tiếp. Ẩn trang, xoay điện thoại dọc, tắt âm thanh hoặc mở khôi phục sẽ dừng phát. Giải phóng nguồn nhạc khi vào nông trại. Giữ radio 14 bài và dữ liệu đã lưu như cũ.
+
+Thứ tự Tab sau bốn lựa chọn chính là nhạc, ngôn ngữ, chữ ký. Chỉ dùng hai biểu tượng trên menu, giữ tên ngôn ngữ trong Cài đặt. [Ảnh, clip và QA](evidence/11.7f/README.md).

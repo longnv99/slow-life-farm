@@ -1,5 +1,14 @@
 # Asset manifest
 
+## 11.7F · The Last Tram
+
+[Bản nhạc riêng cho menu](../public/audio/the-last-tram.mp3) · 24 ô nhịp 4/4, 96 BPM, 60 giây âm thanh sau giải mã. MP3 stereo 48 kHz, 192 kbps, 1.441.242 byte. Tệp ở ngoài thư mục nhạc radio. [Ghi công trong game](../public/credits.txt).
+
+- Vibraphone từ [Versilian Community Sample Library](https://github.com/sgossner/VCSL) của Versilian Studios, CC0.
+- Contrabass từ [SneakyBass](https://github.com/sfzinstruments/karoryfer.sneakybass) của Karoryfer, CC0.
+- Phần piano dùng mẫu Yamaha C5 từ [Salamander Grand Piano v3](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) của Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Đã chỉnh âm sắc, âm lượng và độ vang khi phối bài.
+- Bộ gõ tổng hợp. Hai biểu tượng nhạc dùng SVG nội tuyến, quả địa cầu dùng lại từ bộ chọn ngôn ngữ.
+
 ## 11.7E · A little world for Zuly
 
 Từ `Slow-Life-For-Zuly.html` do chủ dự án cung cấp. Giữ nguyên [Caveat Regular](../src/ui/cozy/fonts/caveat-400.woff) 13.312 byte, [SIL OFL 1.1](../public/caveat.txt), các nét [chữ ký và tim](../src/ui/Dedication.tsx) cùng [dấu bưu điện](../src/ui/cozy/postmark.svg). Tái sử dụng Mali, nền menu, nhà, lá và hoa trong game. Không tải tài nguyên bên ngoài.
