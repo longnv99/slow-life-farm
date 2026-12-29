@@ -41,6 +41,20 @@ Các trạng thái thiếu không đạt AC. Mọi lỗi dữ liệu, thưởng 
 | Giới hạn CPU/mạng trên Chromium | Chỉ dùng khi cần chẩn đoán tải, giải mã, timeout hoặc offline. | Không thay phép đo chuẩn, nhiệt, GPU hoặc RAM thiết bị. |
 | Chrome Android và Safari iOS thật | Khi có điều kiện, tập trung ở 11 hoặc trước release. Gộp trồng, chăm, câu, bán, lưu và mở lại với đa chạm, trình đọc màn hình, loa/rung, quyền, bàn phím ảo, nền/khôi phục, nhiệt và áp lực bộ nhớ. | Ghi riêng từng nền tảng. Thiếu máy giữ UNVERIFIED. Không thay stress, soak, playtest, kiểm hiệu năng và toàn bộ hành trình bắt buộc bằng một lượt ngắn. |
 
+<a id="mobile-landscape"></a>
+
+## Điện thoại từ 11.7C
+
+Theo [D159](DECISIONS.md#d159), chuẩn này áp dụng cho mọi phase sau, kể cả khi đối chiếu checklist cũ. Không yêu cầu tối ưu hay nghiệm thu gameplay, HUD, menu và camera ở tư thế dọc trên điện thoại. Giữ nguyên các kết quả lịch sử.
+
+| Thiết bị | Phạm vi kiểm theo tác động |
+|---|---|
+| Điện thoại ngang 667×375 và 844×390 | Gameplay, menu, Mobile V3.3, camera, thao tác nhiều ngón, vùng an toàn và khả năng tiếp cận. |
+| Điện thoại dọc 390×844, màn nhỏ 320×568 | Mở dọc và xoay ngang → dọc → ngang nhiều lần. Kiểm hướng dẫn, ngôn ngữ, giảm chuyển động, chặn input và dừng mô phỏng. Kiểm lại thao tác khi quay ngang. |
+| Tablet cảm ứng cạnh ngắn từ 600 CSS px, desktop kể cả cửa sổ hẹp | Giữ cả hai hướng. Không hiện lớp chờ khi thu hẹp cửa sổ trên màn hình lớn. |
+
+Khi thay đổi luồng xoay, thử đang giữ cần đi hoặc lấy lực câu, ngồi ghế, radio đang phát và đã dừng, mở menu con, Pause chủ động. So camera, nguồn âm, trạng thái câu, focus, tiến trình và canvas trước/sau. Không tự phát lệnh, không chạy bù thời gian. Ghi rõ máy thật và giả lập khi bàn giao [bằng chứng](evidence/11.7c/README.md).
+
 ## Gate chung
 
 Theo [D91](DECISIONS.md), mọi bước áp dụng [quy tắc chọn bằng chứng](VISUAL_QUALITY.md) ngay từ A đến E. Tách việc thử các trạng thái khỏi số file cần lưu. Ưu tiên 2–3 góc trực tiếp, 4–8 ảnh, WebP và tái dùng baseline. Giữ PNG, clip, ma trận bắt buộc theo AC. Kiểm `review.html`, nguồn và chi phí, bảo đảm evidence nằm ngoài dist. Quy tắc này không giảm kiểm thử chức năng hoặc hiệu năng.
@@ -54,7 +68,7 @@ Theo [D91](DECISIONS.md), mọi bước áp dụng [quy tắc chọn bằng ch�
 | Hiệu năng | Trước/sau ngay từ 06A. Đạt giới hạn của phase, ghi cả frame bất thường, không giảm đúng đắn gameplay. | [Giao thức đo](PERFORMANCE_BUDGET.md), file số liệu và trace khi có spike. |
 | Tiếp cận | Thao tác menu không chuột, focus trở lại, giảm chuyển động, mute, Assist, dấu hiệu ngoài màu, chữ phóng to và vùng chạm. | Đo tương phản, kích thước và ghi playtest theo [UI](UI_DESIGN_SYSTEM.md). |
 | Hồi quy | Không bỏ test, không nới timeout/đổi kỳ vọng để qua. Test cũ trượt phải tái hiện, phân biệt công cụ với lỗi sản phẩm, giữ log đầu và chạy lại. | Lệnh, exit, số qua/trượt/bỏ qua và build của từng lượt. |
-| Nền tảng | Chrome/Edge desktop, Chromium tự động, Chrome Android và Safari iOS thật. 1920×1080, 1366×768, 1024×768, 844×390, 667×375, 390×844. Thử xoay, safe area, đa chạm, mất focus và context. | Máy, OS, browser, độ phân giải và input thật. Ghi riêng emulation. |
+| Nền tảng | Chrome/Edge desktop, Chromium tự động, Chrome Android và Safari iOS thật. 1920×1080, 1366×768, 1024×768, 844×390, 667×375, 390×844 (lớp chờ trên điện thoại), 768×1024 (tablet). Thử xoay, safe area, đa chạm, mất focus và context. | Máy, OS, browser, độ phân giải và input thật. Ghi riêng emulation. |
 | Save | Thử v1–5 và schema đích, bản tương lai, hỏng, đầy, thiếu quyền, ghi chậm/lỗi, hai thẻ có/không Web Locks. Reload trước và sau xác nhận, giữ pending, revision, previous, beforeReplace và settings. | Fixture không chứa dữ liệu riêng, so snapshot và tổng theo ID trước/sau. |
 
 ## Lệnh và phạm vi

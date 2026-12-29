@@ -936,5 +936,7 @@
   "Âm thanh thiên nhiên": "เสียงธรรมชาติ",
   "Chưa có bài hát. Đóng bảng để nghe thiên nhiên hoặc thêm bài vào playlist.json.": "ยังไม่มีเพลง ปิดเพื่อฟังเสียงธรรมชาติหรือเพิ่มเพลงใน playlist.json",
   "Không đọc được danh sách phát.": "โหลดเพลย์ลิสต์ไม่ได้",
-  "Không phát được bài này.": "เล่นเพลงนี้ไม่ได้"
+  "Không phát được bài này.": "เล่นเพลงนี้ไม่ได้",
+  "Xoay điện thoại để tiếp tục": "หมุนโทรศัพท์เป็นแนวนอนเพื่อเล่นต่อ",
+  "Một góc nhỏ bình yên đang chờ bạn.": "มุมสงบเล็ก ๆ กำลังรอคุณอยู่"
 }

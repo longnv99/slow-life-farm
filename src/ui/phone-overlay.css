@@ -1,0 +1,39 @@
+/* Cover the new viewport while WebGL still has the previous drawing buffer.
+   Only the displayed size changes. R3F measures the parent independently. */
+[data-phone] .scene canvas {width:100vw !important; height:var(--vh,100dvh) !important; object-fit:cover}
+dialog.phone-overlay[open] {
+  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  margin:0; border-radius:0; background:transparent; box-shadow:none;
+  padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+          max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  display:flex; overflow:auto; overscroll-behavior:none; touch-action:pinch-zoom; color:#19351f;
+}
+.phone-overlay::backdrop {
+  background:linear-gradient(#19312545,#0e241d87);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+}
+main:has(.phone-overlay) .entrance > * {opacity:0}
+.phone-overlay section {
+  position:relative; width:min(100%,356px); margin:auto; padding:clamp(16px,5vh,36px) 20px;
+  background:linear-gradient(135deg,#fff8e9f7,#f5e6c9eb); border:1px solid #fffae7e0;
+  border-radius:32px; box-shadow:0 5px 0 -1px #e6d2b49c,0 18px 35px #180f0057,inset 0 2px 3px white;
+}
+.phone-overlay svg {display:block; width:min(42vw,22dvh,146px); margin:0 auto 20px}
+.phone-overlay .turn-phone {
+  transform-origin:72px 58px; transform:rotate(-90deg);
+  filter:drop-shadow(0 3px 3px #43200730);
+}
+.phone-overlay h2 {
+  font:700 clamp(22px,6.3vw,26px)/1.32 var(--game-font); margin:0; letter-spacing:-.025em;
+  text-wrap:balance; overflow-wrap:anywhere;
+}
+.phone-overlay p {font:500 clamp(15px,4vw,17px)/1.5 var(--game-font); margin:12px 0 0; text-wrap:balance; color:#455736}
+.phone-overlay .picture {position:absolute; width:54px; right:9px; bottom:-13px; transform:rotate(16deg)}
+@media (prefers-reduced-motion:no-preference) {
+  .phone-overlay[data-reduced=false] .turn-phone {animation:turn-phone 3.8s ease-in-out infinite}
+}
+@keyframes turn-phone {
+  0%,12%,100% {transform:rotate(0)}
+  46%,78% {transform:rotate(-90deg)}
+}

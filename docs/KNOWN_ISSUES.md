@@ -1,5 +1,9 @@
 # Known issues
 
+## D159 · Xoay máy thật · UNVERIFIED
+
+UX-02/03/05/06 và UI-04 trên Chrome Android và Safari iOS còn cần QA thiết bị trước phát hành. Kiểm thanh trình duyệt, vùng khuyết, mất capture, quyền phát lại âm thanh và thứ tự focus khi xoay lặp. [Kết quả Cloud](evidence/11.7c/README.md). Từ 11.7C, chỉ đối chiếu góc ghế D157–158 trên điện thoại ngang hoặc tablet và desktop. Giữ lịch sử bên dưới.
+
 ## D158 · Độ rộng khung nhìn trên ghế
 
 [Ảnh 11.7B](evidence/11.7b/README.md) dùng một điểm mắt cho mọi tỷ lệ. Màn hình dọc cần lia sang trái để thấy bến và sang phải để thấy trọn khay. Khung mới thay thế cách tự nới FOV và xoay đầu của D157. Chưa kiểm độ mượt, xoay thiết bị với thanh trình duyệt động hay nhiệt độ trên máy thật. Giữ các mục hiệu năng D155–156 mở.

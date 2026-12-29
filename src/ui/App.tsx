@@ -5,7 +5,8 @@ import { Language } from './Language'
 import { subscribe, snapshot, locale } from './i18n/locale'
 import { ContextActions } from './ContextActions'
 import { Tutorial } from './Tutorial'
-import { useTouchInput, useViewport } from './viewport'
+import { PhoneOverlay } from './PhoneOverlay'
+import { usePhonePortrait, useTouchInput, useViewport } from './viewport'
 import { names as ornaments } from '../world/decor'
 import { lazy, Suspense, useMemo, useCallback, useSyncExternalStore, useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { FarmAudio } from '../audio/farm'
@@ -74,6 +75,7 @@ function useReducedMotion(follow: boolean) {
 }
 
 export function App({ supported, play }: { supported: boolean; play: PlayRequest }) {
+  const portrait = usePhonePortrait()
   const compact = useViewport()
   const touch = useTouchInput()
   useSyncExternalStore(subscribe,snapshot)
@@ -90,6 +92,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const system = useReducedMotion(settings.reduction === 'system')
   const [tour, setTour] = useState(-1)
   const reduce = appliedMotion(settings, system)
+  const overlay = portrait && <PhoneOverlay key="rotate" reduced={reduce.global}/>
   const [quality, setQuality] = useState('')
   const [more,setMore] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -184,7 +187,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     if (home && panel) {
       returnToMenu.current = panel === 'new' ? '.landing button:nth-child(2)' : panel === 'language' ? '.entrance .language-button' : '.landing [data-return="' + panel + '"]'
     }
-    if (!home) sound.unlock()
+    if (!home && !portrait) sound.unlock()
     if (journal) session.newEntry = false
     setPanel(null)
     setIngredient('')
@@ -222,15 +225,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     !!farm.pendingCatch ||
     session.savingCatch
   useLayoutEffect(() => {
-    canPresent.current = opening && !stopped
+    canPresent.current = opening && !stopped && !portrait
     return () => { canPresent.current = false }
-  }, [opening, stopped])
+  }, [opening, stopped, portrait])
   useEffect(() => {
     if (supported && !lost) return weather.start()
   }, [weather, supported, lost])
   useEffect(() => {
-    weather.setActive(supported && !lost && !stopped)
-  }, [weather, supported, lost, stopped])
+    weather.setActive(supported && !lost && !stopped && !portrait)
+  }, [weather, supported, lost, stopped, portrait])
   function configure(change: Partial<typeof settings>) {
     if (session.status !== 'ready' && !change.audio && change.haptics === undefined) return
     const next = { ...settings, ...change }
@@ -341,6 +344,24 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     }
   }, [sound, session, paused, lost, wake.suspended])
 
+  // Rotation never calls pause()/resume(). Both would change the menu stack,
+  // and a normal gameplay Pause also ends the seat and the current cast.
+  const rotated = useRef(false)
+  useLayoutEffect(() => {
+    if (portrait) {
+      rotated.current = true
+      wake.freeze()
+      wake.spaceHeld = false
+      input.clear()
+      // Replace the hard interruption queued by unbinding the old pointers.
+      input.interrupted = 'rotation'
+      sound.pause()
+    } else if (rotated.current) {
+      rotated.current = false
+      if (!home && !paused && !lost && !wake.suspended && !document.hidden) sound.unlock()
+    }
+  }, [portrait, home, paused, lost, wake, wake.suspended, input, sound])
+
   // Install controls in the same commit as the HUD, including the first key after reload.
   useLayoutEffect(() => {
     input.controls = controls
@@ -352,7 +373,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   useLayoutEffect(() => {
     if (!supported || lost) return
     const pause = () => {
-      if (home) return
+      if (home || (portrait && !document.hidden)) return
       setRadioOpen(false)
       wake.freeze()
       wake.spaceHeld = false
@@ -460,7 +481,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound, ready, opening, stopped, wake, panel, home, radioOpen])
+  }, [supported, lost, session, input, sound, ready, opening, stopped, wake, panel, home, radioOpen, portrait])
 
   useLayoutEffect(() => {
     if ((!home && (!ready || !area.current)) || lost) return
@@ -478,6 +499,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         const target = launcher?.getClientRects().length ? launcher : pauseButton.current
         target?.focus({ preventScroll: true })
       }
+      if (portrait) return
       if (radioOpen && !stopped) {
         // Unbinding releases Mouse Look and all held input. A soft interrupt
         // keeps the current seat/cup while the native dialog owns focus.
@@ -488,7 +510,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       if (playing && !stopped && knob.current && area.current && pointer.current)
         return bindInput(area.current, knob.current, input, pointer.current)
     }
-  }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status, home, radioOpen, session])
+  }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status, home, radioOpen, session, portrait])
 
   useLayoutEffect(() => {
     const node = dialog.current
@@ -522,7 +544,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         </section></dialog>
       </div>
     )
-  if (!supported) return <main onKeyDown={menuKeys}>{fallback}</main>
+  if (!supported) return <main onKeyDown={menuKeys}>{fallback}{overlay}</main>
 
   const scene = home ? null : (
     <div className="scene" ref={area}>
@@ -532,7 +554,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           wake={wake}
           veil={veil}
           enabled={settings.wake}
-          preparing={!ready && !paused && !lost}
+          portrait={portrait}
+          preparing={!ready && !paused && !lost && !portrait}
           canPresent={canPresent}
           complete={refresh}
           lost={lost}
@@ -598,7 +621,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       )}
     </div>
   )
-  if (!ready && !home) return <main onKeyDown={menuKeys}>{scene}{lost && fallback}</main>
+  if (!ready && !home) return <main onKeyDown={menuKeys}>{scene}{lost && fallback}{overlay}</main>
 
   return (
     <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
@@ -711,7 +734,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
         <Tutorial touch={touch && !locked} controls={controls} step={tour} change={setTour} locked={locked}/>}
       {playing && !stopped && relaxing && <Relax input={input} radio={sound.radio} sipping={hud.sipping}
-        dialog={radioOpen} open={()=>setRadioOpen(true)}/>}
+        dialog={radioOpen || portrait} open={()=>setRadioOpen(true)}/>}
       {playing && !stopped && radioOpen && <Player radio={sound.radio} low={quality==='Thấp' || compact}
         close={()=>setRadioOpen(false)}/>}
       {playing && !relaxing && <>
@@ -987,6 +1010,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           </>
         )}
       </dialog>
+      {overlay}
     </main>
   )
 }

@@ -65,6 +65,7 @@ type Props = CameraOptions & {
   lost: boolean
   reset: number
   paused: boolean
+  portrait: boolean
   onReady: (ready: true) => void
   onHud: (hud: ReturnType<Interaction['hud']>) => void
 }
@@ -281,6 +282,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
 
   useFrame(({ camera, scene, invalidate }, dt) => {
     mirrored.current = false
+    // A resize can draw even in demand mode. Keep the last camera and all
+    // simulation state intact, ignoring elapsed wall time on the first frame back.
+    if (props.portrait) {
+      skip.current = true
+      return
+    }
     if (props.lost || (!wake.done && gl.getContext().isContextLost())) {
       props.adapt(0)
       return
@@ -328,7 +335,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       previous.current = pose.current
       const before = line.phase
       input.checkHolds()
-      if (input.interrupted) {
+      if (input.interrupted === 'rotation') {
+        // Release movement without clearing the camera, seat or held items.
+        previous.current = pose.current = stop(pose.current)
+        input.stopMotion = input.interrupted = false
+        line.suspendCharge()
+      } else if (input.interrupted) {
         // Returning the cursor stops holds but keeps the decoration or meal
         // available for the HUD buttons. Leaving gameplay still cancels both.
         interaction.interrupt(input.interrupted === 'pointer' ? undefined : pose.current)
@@ -576,11 +588,14 @@ export default function Lake(props: Props) {
   }
   return (
     <Canvas
+      style={props.portrait ? {
+        width:'var(--play-width,100%)', height:'var(--play-height,100%)', overflow:'visible',
+      } : {}}
       shadows="percentage"
       camera={{ fov: player.fov, near: cameraMotion.near, far: 420 }}
       gl={{ antialias: true, toneMapping: NoToneMapping }}
       dpr={[1, profile.dpr]}
-      frameloop={props.paused ? 'demand' : 'always'}
+      frameloop={props.paused || props.portrait ? 'demand' : 'always'}
     >
       {props.session.status !== 'loading' && <View {...props} profile={profile} adapt={adapt} />}
     </Canvas>

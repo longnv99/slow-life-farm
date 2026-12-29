@@ -31,7 +31,7 @@ async function openLake(page: Page, view = 'V2', low = false) {
   return errors
 }
 
-for (const [width,height] of [[1366,768],[390,844],[844,390],[667,375],[1024,768],[1920,1080]] as const) {
+for (const [width,height] of [[1366,768],[768,1024],[844,390],[667,375],[1024,768],[1920,1080]] as const) {
   test.describe(`${width}x${height}`, () => {
     test.use({ viewport: { width, height }, hasTouch: width <= 844, isMobile: width <= 844 })
     test('renders WebGL2 without overflow', async ({ page, browser }, info) => {
@@ -255,4 +255,65 @@ test('fullscreen toggles and visibility loss pauses the scene', async ({ page })
   })
   await expect(page.getByRole('dialog')).toBeVisible()
   expect(errors).toEqual([])
+})
+
+test.describe('11.7C phone rotation', () => {
+  test.use({ viewport:{width:390,height:844}, hasTouch:true, isMobile:true })
+
+  test('portrait boot, blocked input, repeated turns and menu focus', async ({page}, info) => {
+    await page.goto('/?env=V2')
+    const overlay = page.locator('dialog.phone-overlay:modal')
+    const original = await page.evaluateHandle(() => document)
+    await expect(overlay).toHaveAccessibleName('Xoay điện thoại để tiếp tục')
+    await expect(overlay).toHaveAccessibleDescription('Một góc nhỏ bình yên đang chờ bạn.')
+    await expect(overlay).toBeFocused()
+    await expect(overlay.locator('.turn-phone')).toHaveCSS('animation-name','turn-phone')
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({path:info.outputPath('launch.png')})
+    await page.touchscreen.tap(195,550)
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Enter')
+    await expect(overlay).toBeFocused()
+    await expect(page.locator('canvas')).toHaveCount(0)
+    await page.setViewportSize({width:844,height:390})
+    await expect(overlay).toHaveCount(0)
+    await page.locator('.landing [data-return=settings]').tap()
+    await settingsGroup(page, 'Điều khiển')
+    const panel = page.locator('dialog.settings')
+    const button = panel.locator('button:visible').first()
+    await button.focus()
+    const originalPanel = await panel.elementHandle()
+    await page.emulateMedia({reducedMotion:'reduce'})
+    for (const width of [320,390,430]) {
+      await page.setViewportSize({width,height:width*2})
+      await expect(overlay.locator('.turn-phone')).toHaveCSS('animation-name','none')
+      expect(await overlay.boundingBox()).toEqual({x:0,y:0,width,height:width*2})
+      await page.keyboard.press('Escape')
+      await page.keyboard.press('Tab')
+      await page.touchscreen.tap(10,10)
+      await expect(overlay).toBeFocused()
+      await page.setViewportSize({width:844,height:390})
+      await expect(overlay).toHaveCount(0)
+      await expect(button).toBeFocused()
+      await expect(panel.locator('.group-3')).toBeVisible()
+      expect(await originalPanel.evaluate(node => node.isConnected)).toBe(true)
+    }
+    expect(await original.evaluate(node => node === document)).toBe(true)
+  })
+})
+
+test('11.7C device detection exempts desktop, large touch screens and tablet split view', async ({browser}) => {
+  for (const [touch, width, screenWidth] of [[false,390,390],[true,600,600],[true,768,768],[true,390,820]] as const) {
+    const page = await browser.newPage({hasTouch:touch, isMobile:touch,
+      viewport:{width,height:960}, screen:{width:screenWidth,height:1024}})
+    try {
+      await page.goto('/?env=V2')
+      await expect(page.locator('.landing')).toBeVisible()
+      await expect(page.locator('.phone-overlay')).toHaveCount(0)
+      await page.locator('.landing [data-return=settings]').click()
+      await expect(page.locator('dialog.settings:modal')).toBeVisible()
+    } finally {
+      await page.close()
+    }
+  }
 })

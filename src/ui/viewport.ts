@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { isPhoneScreen } from '../input/browser'
 
 const compact = matchMedia('(any-pointer: coarse), (pointer: coarse), (max-width: 760px), (max-height: 520px)')
 function subscribe(refresh: () => void) {
@@ -18,6 +19,7 @@ export function useTouchInput() {
     const reset = () => setTouch(coarse.matches)
     const detect = (event: PointerEvent) => {
       if (!event.isTrusted || !event.pointerType) return
+      if (event.target instanceof Element && event.target.closest('.phone-overlay')) return
       setTouch(event.pointerType !== 'mouse')
     }
     coarse.addEventListener('change', reset)
@@ -40,6 +42,14 @@ export function useViewport() {
     const view = window.visualViewport
     root.dataset.compact = ''
     function update() {
+      const phone = isPhoneScreen()
+      root.toggleAttribute('data-phone', phone)
+      // Hold the last playable aspect while the phone is upright, including
+      // when the browser bars change size during a turn.
+      if (phone && innerWidth > innerHeight && (!view || view.scale === 1)) {
+        root.style.setProperty('--play-width', innerWidth + 'px')
+        root.style.setProperty('--play-height', (view?.height ?? innerHeight) + 'px')
+      }
       if (!view || view.scale !== 1) return
       root.style.setProperty('--view-height', view.height + 'px')
       root.style.setProperty('--view-top', view.offsetTop + 'px')
@@ -54,6 +64,9 @@ export function useViewport() {
     window.addEventListener('orientationchange', update)
     return () => {
       delete root.dataset.compact
+      delete root.dataset.phone
+      root.style.removeProperty('--play-width')
+      root.style.removeProperty('--play-height')
       root.style.removeProperty('--view-height')
       root.style.removeProperty('--view-top')
       view?.removeEventListener('resize', update)
@@ -63,4 +76,21 @@ export function useViewport() {
     }
   }, [mobile])
   return mobile
+}
+
+function phonePortrait() {
+  return innerWidth <= innerHeight && isPhoneScreen()
+}
+function watchPhone(refresh: () => void) {
+  const controller = new AbortController()
+  const options = { signal: controller.signal }
+  coarse.addEventListener('change', refresh, options)
+  window.addEventListener('resize', refresh, options)
+  window.addEventListener('orientationchange', refresh, options)
+  window.addEventListener('pageshow', refresh, options)
+  window.visualViewport?.addEventListener('resize', refresh, options)
+  return () => controller.abort()
+}
+export function usePhonePortrait() {
+  return useSyncExternalStore(watchPhone, phonePortrait)
 }

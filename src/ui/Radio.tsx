@@ -159,7 +159,7 @@ export function Relax({radio,input,open,sipping,dialog}:Props & {
         }
         else input.send(action==='slot2'?'tea':'stand')
       } else if (e.key==='Tab') {
-        const buttons=Array.from(node.querySelectorAll('button:enabled'))
+        const buttons=Array.from(node.querySelectorAll<HTMLButtonElement>('button:enabled'))
         const i=buttons.indexOf(document.activeElement as HTMLButtonElement)
         e.preventDefault()
         const next=e.shiftKey ? (i<=0?buttons.length-1:i-1) : (i+1)%buttons.length

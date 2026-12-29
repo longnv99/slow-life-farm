@@ -27,6 +27,7 @@ export class Fishing {
   failure = ''
   assist = false
   water = daylight
+  private awaitingPress = false
   private size = 0
   private rhythm = 0
   private random: () => number
@@ -45,6 +46,7 @@ export class Fishing {
     return Math.max(this.high / rod.snap, this.low / rod.slip) / (this.assist ? 2 : 1)
   }
   private enter(phase: Phase) {
+    this.awaitingPress = false
     this.phase = phase
     this.elapsed = 0
     this.winding = false
@@ -55,6 +57,11 @@ export class Fishing {
   }
   cancel() {
     if (this.phase !== 'Caught') this.enter('Idle')
+  }
+  // Rotation releases every finger. A lost release must neither cast nor
+  // cancel a charged rod. Continue at the same power on the next press.
+  suspendCharge() {
+    this.awaitingPress = this.phase === 'Charging'
   }
   interrupt() {
     if (this.phase === 'Charging') this.cancel()
@@ -94,6 +101,8 @@ export class Fishing {
     nextId: number,
     water = daylight,
   ): Catch | undefined {
+    if (this.awaitingPress && !press) return
+    this.awaitingPress = false
     this.elapsed += dt
     switch (this.phase) {
       case 'Idle':
