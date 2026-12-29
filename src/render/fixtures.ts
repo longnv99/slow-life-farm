@@ -5,6 +5,7 @@ import { joinery } from './joinery'
 import { storeDoors } from './storeDoor'
 import { arrangement } from './flowers'
 import { BoxGeometry, PlaneGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Texture, type Object3D } from 'three'
+import { windowEye } from '../world/cabin'
 import { slots, teaTables, type Fixtures } from '../world/fixtures'
 import { fireplace } from './hearth'
 import { chinaPattern, teaSet } from './tea'
@@ -74,7 +75,7 @@ export function furniture(map: Texture | null = null) {
     node.position.set(b.x, b.base ?? 0, b.z)
     node.rotation.y = b.yaw ?? 0
   }
-  function update(f: Fixtures, camera?: Object3D, steady = false, day=1, calmFire=steady, playing=false, calm=steady) {
+  function update(f: Fixtures, camera?: Object3D, steady = false, day=1, calmFire=steady, playing=false, calm=steady, sit=0) {
     align(door, f.door.body)
     store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
     const fade = last < 0 || f.clock < last ? 1 : 1-Math.exp(-9*(f.clock-last))
@@ -85,7 +86,18 @@ export function furniture(map: Texture | null = null) {
     // The side and rear walls hide the dense interior from the farm.
     const behind=camera && range>9 && camera.position.z>2.6
     fire.update(f,calmFire,!behind && range<29)
-    room.illuminate(pendant.intensity/24, behind ? Infinity : range, day, f.warmth)
+    room.illuminate(pendant.intensity/24, behind ? Infinity : range, day, f.warmth, sit)
+    // Keep the lap under the moving eye while the hips are on the pad.
+    // Draw the knees back below the cushion before crossing its front edge.
+    const legs=room.legs
+    legs.visible=sit>.65
+    if (legs.visible) {
+      const shift=(1-sit)/.35
+      const tuck=shift*shift*(3-2*shift)
+      const dx=camera ? camera.position.x-windowEye.x : 0
+      const dz=camera ? camera.position.z-windowEye.z : 0
+      legs.position.set(Math.min(.035,dx)-.31*tuck,-.56*tuck,dz)
+    }
     room.tune(playing)
     china.visible=!behind && range<16
     align(shutter, f.window.body)
@@ -110,5 +122,5 @@ export function furniture(map: Texture | null = null) {
     return grip
   }
   const windowTurn = [room.dial, room.rug, fire.masonry, pane]
-  return { group, windowTurn, drape: room.drape, update, pendant, flowers, door, drawer, shutter, trays, store }
+  return { group, legs:room.legs, windowTurn, drape: room.drape, update, pendant, flowers, door, drawer, shutter, trays, store }
 }

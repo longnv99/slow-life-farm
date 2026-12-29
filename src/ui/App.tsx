@@ -711,13 +711,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
         <Tutorial touch={touch && !locked} controls={controls} step={tour} change={setTour} locked={locked}/>}
       {playing && !stopped && relaxing && <Relax input={input} radio={sound.radio} sipping={hud.sipping}
-        dialog={radioOpen} open={()=>setRadioOpen(true)} lake={!!session.fixtures.rest?.lake}
-        toggleLake={()=>{
-          const seat=session.fixtures.rest
-          if (!seat || seat.leaving) return
-          seat.lake=!seat.lake
-          refresh()
-        }}/>}
+        dialog={radioOpen} open={()=>setRadioOpen(true)}/>}
       {playing && !stopped && radioOpen && <Player radio={sound.radio} low={quality==='Thấp' || compact}
         close={()=>setRadioOpen(false)}/>}
       {playing && !relaxing && <>

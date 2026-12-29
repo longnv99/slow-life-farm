@@ -834,3 +834,10 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 ### D157 · 11.7 · Góc ngồi mặc định trên điện thoại dọc · 29/12/2026
 
 Điều chỉnh hướng và trường nhìn theo tỷ lệ khung dọc trong vùng giao diện nhỏ, rộng tối đa 760 px. Khi đổi hướng màn hình, nội suy riêng phần bù với thời gian mục tiêu 0,36 giây. Giới hạn bước mỗi khung để khung chậm không làm nhảy góc. Bỏ qua nội suy khi bật giảm chuyển động toàn cục. Giữ điểm mắt, vị trí đồ vật, góc ngang, desktop và Ngắm hồ. [Ảnh đối chiếu và kiểm thử camera](evidence/11.7/portrait.md).
+
+<a id="d158"></a>
+### D158 · 11.7B · Window Seat Immersion · 29/12/2026
+
+- Theo yêu cầu mới sau PR #38, gỡ nút chuyển cảnh, trạng thái và hai camera ghép ở D156–157. Mắt ở 30% chiều dài ghế tính từ đầu trái. Thân dọc đệm, chếch nhẹ vào kính, đầu quay thêm 39,5° về phía hồ. Giữ khoảng cách thực, FOV của người chơi và hướng nhìn khi xoay máy.
+- Khi ngồi, người chơi có thể quay đầu để xem riêng bến và radio trên màn hình hẹp. Đùi và đầu gối là hình học trong cảnh. Không lưu tư thế hay thay đổi playlist.
+- [Ảnh và QA](evidence/11.7b/README.md) chỉ trong phạm vi targeted theo chỉ định. Release PARTIAL.

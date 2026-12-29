@@ -1,5 +1,5 @@
 import { bedExit } from './wake'
-import { bedside, diningChairs, dresser, entry, radioPosition, teacup, sash, traySlots } from './cabin'
+import { bedside, diningChairs, dresser, entry, windowEye, radioPosition, teacup, sash, traySlots } from './cabin'
 import { land, bodies, glassDoor, player, yardGate, type Body, type Point } from './layout'
 import { gap, nearby, walkable, type Pose } from './navigation'
 import { clearPlacement } from './target'
@@ -8,6 +8,8 @@ import type { Contacts, ObjectSound } from './contact'
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n))
 const smooth = (n: number) => n*n*(3 - 2*n)
+const seatPan = (angle:number) => Math.max(-1.38, Math.min(1.28, angle))
+const seatTilt = (angle:number) => Math.max(-1.30, Math.min(.7, angle))
 const fixture = (id: string, label: string, x: number, z: number, w: number, d: number, h: number, base = 0): Body =>
   ({ kind: 'fixture', id, label, x, z, w, d, h, base })
 
@@ -90,7 +92,6 @@ export const slots = traySlots
 
 type Rest = {
   body: Body; entry: Point; yaw: number; pitch: number; amount: number; leaving: boolean
-  lake?: boolean
   exitLook?: { yaw:number; pitch:number }
 }
 
@@ -102,7 +103,8 @@ function storeLeaf(side: number) {
   })
 }
 
-export const radioBody = { ...fixture('radio','Radio ven hồ',radioPosition.x,radioPosition.z,.645,.28,.408,radioPosition.base), yaw:radioPosition.yaw }
+export const radioBody = { ...fixture('radio','Radio ven hồ',radioPosition.x,radioPosition.z,
+  .645*radioPosition.scale,.28*radioPosition.scale,.415*radioPosition.scale,radioPosition.base), yaw:radioPosition.yaw }
 export const windowTea = fixture('window-tea','Trà nóng',teacup.x,teacup.z,.24,.23,.17,teacup.base)
 export const teaTables = bodies.filter(b => b.id === 'tea' || b.id === 'coffee-table' || b.id === 'dining')
 export const hearth = bodies.find(b => b.id === 'hearth')!
@@ -198,9 +200,13 @@ export class Fixtures {
         !this.panels.some(p => p.body === this.gesture?.body && p.moving && !p.blocked)) delete this.gesture
     if (this.rest) {
       const r = this.rest
-      eye.yaw = r.yaw + Math.max(-1.1, Math.min(1.1, eye.yaw-r.yaw))
-      if (this.relaxing && !r.leaving) eye.pitch = Math.max(-1.30, Math.min(.58, eye.pitch))
-      else eye.pitch = r.pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch))
+      if (this.relaxing && !r.leaving) {
+        eye.yaw = r.yaw + seatPan(eye.yaw-r.yaw)
+        eye.pitch = seatTilt(eye.pitch)
+      } else {
+        eye.yaw = r.yaw + Math.max(-1.1, Math.min(1.1, eye.yaw-r.yaw))
+        eye.pitch = r.pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch))
+      }
       const duration = r.body.kind === 'bed' ? .52 : this.relaxing && !r.leaving ? .72 : .46
       r.amount = clamp(r.amount + (r.leaving ? -dt : dt)/duration)
       if (r.leaving && !r.amount) delete this.rest
@@ -296,21 +302,19 @@ export class Fixtures {
     const t = smooth(progress)
     const delta = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
     if (this.relaxing) {
-      const windowX = b.x+.73, windowZ = b.z + b.d/2 - .12
-      const turn = delta(Math.atan2(windowX,windowZ+17)-r.yaw)
-      // Move over the cushion before sinking onto it. Reverse the same
-      // path on stand, including the last seated pan and downward look.
-      const approach = smooth(clamp(progress/.84))
-      const settle = smooth(clamp((progress-.22)/.78))
+      // Cross the front lip, load the cushion, then lean back against the
+      // pillows. The same path runs backwards from the last head pose.
+      const approach = smooth(clamp(progress/.72))
+      const sit = smooth(clamp((progress-.18)/.62))
+      const lean = smooth(clamp((progress-.62)/.38))
       const look = r.exitLook ?? eye
-      const yaw = Math.max(-1.1, Math.min(1.1, look.yaw-r.yaw))
-      const pitch = Math.max(-1.30, Math.min(.58, look.pitch))
-      eye.x += (windowX-eye.x)*approach
-      eye.z += (windowZ-eye.z)*approach
-      eye.y += (land.level+1.32-eye.y)*settle
-      eye.yaw = r.yaw + (turn+yaw)*t
-      eye.pitch = r.pitch + (-.046+pitch-r.pitch)*t
-      return t
+      const turn = delta(windowEye.yaw-r.yaw)
+      eye.x += (windowEye.x+.115-eye.x)*approach - .115*lean
+      eye.z += (windowEye.z+.05-eye.z)*approach - .05*lean
+      eye.y += (land.level+windowEye.y+.056-eye.y)*sit - .056*lean
+      eye.yaw = r.yaw + (turn+seatPan(look.yaw-r.yaw))*t
+      eye.pitch = r.pitch + (windowEye.pitch+seatTilt(look.pitch)-r.pitch)*t
+      return sit
     }
     const dining = diningChairs.some(chair => b.id === chair.id)
     const facing = bed ? bedside.lying.yaw

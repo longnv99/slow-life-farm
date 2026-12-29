@@ -11,7 +11,7 @@ import {
   type Object3D,
 } from 'three'
 import { Adaptive, isLevel, type Quality, type Level } from './adaptive'
-import { disposeScene, graphics, profileFor, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
+import { disposeScene, drawScene, graphics, profileFor, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
 import { cameraMotion } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
@@ -21,7 +21,6 @@ import type { Input } from '../input/input'
 import { land, player } from '../world/layout'
 import { Interaction } from '../world/interaction'
 import { displayCase } from './decor'
-import { WindowView } from './windowView'
 import { furniture } from './fixtures'
 import { kitchen } from './kitchen'
 import { focusMark } from './focus'
@@ -154,21 +153,17 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const shadowReady = useRef(false)
   const primer = useRef<ReturnType<typeof primeSkin>>(undefined)
   const reflection = useMemo(() => new Reflection(profile), [profile])
-  const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group], [rig, highlight, effects])
+  const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group, cabin.legs], [rig, highlight, effects, cabin])
   const sceneRoot = useThree(state => state.scene)
-  const windowView = useMemo(() => new WindowView(), [])
-  useLayoutEffect(() => {
-    windowView.include(sceneRoot,world,cabin.group,rig.group)
-  }, [windowView,sceneRoot,world,cabin,rig])
   const mirrored = useRef(false)
   // Draw after the deck lights and the reflection have been updated.
   const primeWindow = useRef(true)
   const windowTurn = useMemo(() => [...cabin.windowTurn, rig.right.arm, rig.right.sleeve], [cabin,rig])
   useFrame(({ gl, scene, camera }) => {
     if (primeWindow.current && !props.lost) {
-      highlight.primeWindow(windowTurn, () => windowView.draw(gl,scene,camera,mirrored.current))
+      highlight.primeWindow(windowTurn, () => drawScene(gl,scene,camera,mirrored.current))
       primeWindow.current = false
-    } else windowView.draw(gl,scene,camera,mirrored.current)
+    } else drawScene(gl,scene,camera,mirrored.current)
   }, 1)
   const prepared = useRef(false)
   function handoff() {
@@ -284,7 +279,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     flock.group.traverseVisible(uploadMap)
   }
 
-  useFrame(({ camera, scene, invalidate, size }, dt) => {
+  useFrame(({ camera, scene, invalidate }, dt) => {
     mirrored.current = false
     if (props.lost || (!wake.done && gl.getContext().isContextLost())) {
       props.adapt(0)
@@ -390,16 +385,13 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     const sit = opening ? undefined : session.fixtures.view(eye, steady)
-    const wide = sit === 1 && !!session.fixtures.rest?.lake
-    const aspect = size.width <= 760 && camera instanceof PerspectiveCamera ? camera.aspect : 1
-    windowView.frameSeat(eye, wide ? 0 : sit ?? 0, aspect, steady ? undefined : dt)
     sound.radio.spatial(eye,session.fixtures.door.progress)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
     const mealGrip = stove.update(paused ? undefined : session.serving, camera, reductions.hands, sound, reductions.hearth)
     const teaGrip = cabin.update(session.fixtures, camera, reductions.hands, air.sky.value.day, reductions.hearth,
-      sound.radio.snapshot().playing, reductions.nature)
+      sound.radio.snapshot().playing, reductions.nature, sit)
     const grip = mealGrip ?? teaGrip
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)
@@ -504,11 +496,10 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       shadowReady.current = true
     }
     if (refresh.mirror || refresh.shadows) reflection.dirty = true
-    const outside=windowView.prepare(camera,wide)
-    const mirror = reflection.needsPass(outside, line.locked)
+    const mirror = reflection.needsPass(camera, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
-    if (mirror) excluded[3] = water.current
-    if (mirror) reflection.draw(gl, scene, outside, excluded, warm ? () => {
+    if (mirror) excluded[4] = water.current
+    if (mirror) reflection.draw(gl, scene, camera, excluded, warm ? () => {
       if (sky.current) gl.compile(sky.current, reflection.camera, scene)
       gl.compile(world, reflection.camera, scene)
       gl.compile(flock.group, reflection.camera, scene)

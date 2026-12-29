@@ -2,8 +2,13 @@
 // The two views of the facade share these cuts, including the fixed glazing.
 export const entry = { x: 2.18, z: 2.15, width: 2, leaf: 1.84, grip: -.68 }
 export const picture = { left: -3.58, right: .82, sill: .56, head: 3.06, z: 2, bars: [-2.89, -1.63, .52], rail: 2.71 }
-export const radioPosition = { x:.135, z:2.43, yaw:-.48, base:.704 }
-export const teacup = { x:-.353, z:2.54, base:radioPosition.base }
+// The hips follow the long axis (+X) with the knees tucked slightly
+// towards the pane. Turn the head another 39.5 degrees towards the water.
+export const seatHeading = -79*Math.PI/180
+export const windowEye = { x:-2.222, y:1.36, z:2.438, yaw:seatHeading+39.5*Math.PI/180, pitch:-.155 }
+export const windowTray = { x:-1.19, z:2.55, width:.88, depth:.75 }
+export const radioPosition = { x:-1.025, z:2.53, yaw:-1.68, base:.704, scale:.84 }
+export const teacup = { x:-1.489, z:2.512, base:radioPosition.base }
 export const sash = { x: -2.6, z: 9.77, travel: 1.64 }
 export const dresser = { x: .12, z: 9.5 }
 export const chimney = { x: 4.36, z: 4.04, outlet: 6.74 }

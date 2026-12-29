@@ -1,6 +1,6 @@
 import {
   Box3, Frustum, InstancedMesh, Line, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3,
-  WebGLRenderTarget, type Group, type Material, type Object3D, type Scene, type WebGLRenderer,
+  WebGLRenderTarget, type Camera, type Group, type Material, type Object3D, type Scene, type WebGLRenderer,
 } from 'three'
 import { isLevel, type Level } from './adaptive'
 import { preview } from '../config'
@@ -23,6 +23,17 @@ export function graphics(search: string, memory?: number) {
 }
 
 export type Graphics = ReturnType<typeof graphics>
+
+// The water reflection already updated this frame's world transforms.
+export function drawScene(gl:WebGLRenderer,scene:Scene,eye:Camera,mirrored:boolean) {
+  const auto=scene.matrixWorldAutoUpdate
+  try {
+    if (mirrored) scene.matrixWorldAutoUpdate=false
+    gl.render(scene,eye)
+  } finally {
+    scene.matrixWorldAutoUpdate=auto
+  }
+}
 
 export const lakeWidth = 56
 export const landscapeLayer = 1

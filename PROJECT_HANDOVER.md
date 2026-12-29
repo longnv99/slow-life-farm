@@ -1,8 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D158 · 11.7B · Window Seat Immersion
+
+Từ `main` tại `90e1aa8` sau PR #38. Một góc nhìn thứ nhất từ ghế, quần jeans khi cúi, gối tựa và khay trong tầm với. Cách nghe nhạc và dữ liệu lưu giữ nguyên. [Ảnh, QA targeted và phần chưa kiểm](docs/evidence/11.7b/README.md) · [Hướng dẫn](phases/11.7-lakeside.md). Release PARTIAL, còn đối chiếu trên điện thoại thật.
+
 ## D156 · Góc nhìn ghế và lần đầu ngắm radio
 
-Từ `0a4568c` sau PR #37. Ngồi trên đệm là mặc định. Chọn **Ngắm hồ** để chuyển góc cho lần ngồi này. [Kết quả targeted và ảnh](docs/evidence/11.7/seat.md) · Release PARTIAL. Cần đối chiếu lần lia đầu trên điện thoại thật. Giữ nguyên save, playlist và các gate khác.
+Từ `0a4568c` sau PR #37. D158 thay thế cách chuyển góc của D156 và D157. [Kết quả targeted và ảnh](docs/evidence/11.7/seat.md) · Release PARTIAL. Cần đối chiếu lần lia đầu trên điện thoại thật. Giữ nguyên save, playlist và các gate khác.
 
 ## D155 · Hotfix sau PR #36
 

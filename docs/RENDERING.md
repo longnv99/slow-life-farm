@@ -5,14 +5,16 @@
 
 [Ngắm radio](evidence/11.7/seat.md) có thể đưa cả kính cửa, thảm và lò sưởi vào khung. Hàng đợi biên dịch khi khởi động chuẩn bị vật liệu của cảnh chính và biến thể phản chiếu. Lượt vẽ màn hình đầu tạm tắt loại bỏ theo vùng nhìn cho các vật liên quan, kể cả ống tay áo. Khung đánh dấu ẩn dùng số đỉnh vẽ bằng 0 để chuẩn bị bộ đệm. Khôi phục cờ và vùng vẽ cả khi xảy ra lỗi.
 
-[Camera ghế](../src/render/windowView.ts) dùng phối cảnh trong nhà theo tiến độ ngồi. Nút Ngắm hồ bật bố cục hai lớp khi ngồi hẳn. Cả hai giữ điểm mắt trong đệm cho lớp gần. Khi đứng dậy, trả người chơi về lối đi với hướng ban đầu. Giảm chuyển động bỏ qua nội suy.
+[Khi ngồi](../src/world/fixtures.ts), mắt di chuyển lên đệm rồi tựa về sau. [Vị trí mắt](../src/world/cabin.ts) là mốc chung cho khung cảnh, tách trà lúc nâng và âm thanh. Chỉ vẽ một lần ra màn hình bằng camera của người chơi với FOV đã chọn. Đổi chiều màn hình giữ nguyên góc đầu. Khi đứng, nội suy ngược từ góc cuối tới lối đi. Giảm chuyển động bỏ qua nội suy.
+
+[Quần jeans và đệm](../src/render/windowSeat.ts) dùng lại mẫu vải trong nhà. Hai đùi và các đường chỉ gộp vào một mesh, ẩn ngoài lúc ngồi và khỏi lượt phản chiếu. Vùng nhìn quyết định khi nào thấy đầu gối. Độ lún tối đa 4,9 cm và bóng tiếp xúc dùng cùng tiến độ đặt trọng lượng lên đệm. Xem [ảnh và giới hạn](evidence/11.7b/README.md).
 
 <a id="pan117"></a>
 ## 11.7 · Xoay camera tại chỗ
 
 Khi gương đã bao trọn đĩa nước đệm bán kính 28 m ở y = 0, shader có thể lấy mẫu bằng ma trận chiếu cũ khi lia. Tính tổng độ lệch ngang và dọc từ lần vẽ thành công gần nhất. Tới 0,08 rad hoặc khi đổi vị trí, ống kính, ánh sáng, hoặc khi hồ trở lại khung, vẽ lại. Giữ quy tắc riêng khi câu và khi ảnh cũ cắt bờ.
 
-Gương, cảnh ngoài và lớp trong phòng dùng chung ma trận thế giới trong một khung. Three.js cập nhật toàn bộ cây ở lượt vẽ đầu, kể cả các vật đang ẩn. Từng camera vẫn cập nhật riêng. Khôi phục cờ tự cập nhật của cảnh và xóa nền trong `finally`.
+Gương và cảnh chính dùng chung ma trận thế giới trong một khung. Three.js cập nhật toàn bộ cây ở lượt vẽ đầu, kể cả các vật đang ẩn. Từng camera vẫn cập nhật riêng. Khôi phục cờ tự cập nhật của cảnh trong `finally`.
 
 ## A/B/C · Kế hoạch sau 09.8
 
