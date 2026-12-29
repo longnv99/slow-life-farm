@@ -1,4 +1,5 @@
 import { Light, PerspectiveCamera, type Camera, type Object3D, type Scene, type WebGLRenderer } from 'three'
+import { cameraMotion } from '../config'
 import { picture } from '../world/cabin'
 import { land, player } from '../world/layout'
 
@@ -10,6 +11,7 @@ export class WindowView {
   readonly lake = new PerspectiveCamera()
   readonly room = new PerspectiveCamera()
   private seated = false
+  private portrait: number | undefined
 
   include(scene:Scene,world:Object3D,cabin:Object3D,rig:Object3D) {
     const enable=(o:Object3D)=>o.layers.enable(interiorLayer)
@@ -19,6 +21,29 @@ export class WindowView {
       if (mesh.name==='pane' || mesh.name==='plank') enable(mesh)
     }
     scene.traverse(o=>{if(o instanceof Light) enable(o)})
+  }
+
+  // Blend the framing, never the player's look input or seat position.
+  // Start a new sit in the current aspect and ease only subsequent resizes.
+  frameSeat(eye:{yaw:number;pitch:number;fov:number},amount:number,aspect=1,dt?:number) {
+    if (!amount) {
+      this.portrait=undefined
+      return
+    }
+    // Keep the full case and saucer in view at 1:2 and narrower.
+    const target=Math.max(0,Math.min(1,2*(1-aspect)))
+    const previous=this.portrait ?? target
+    // Bound a long resize frame so it cannot consume the whole turn.
+    const step=dt===undefined ? 1 : Math.min(1/12,dt/.36)
+    const t=Math.max(previous-step,Math.min(previous+step,target))
+    this.portrait=t
+    const narrow=t*t*(3-2*t)
+    const tilt=Math.min(1,Math.max(0,(1.3+eye.pitch)/.85))
+    eye.yaw-=(.29+.73*narrow)*amount
+    eye.pitch-=(.35+.08*narrow)*amount*tilt
+    const available=Math.max(0,cameraMotion.maxFov-eye.fov)
+    const normal=Math.min(18,available)
+    eye.fov+=(normal+(available-normal)*narrow)*amount
   }
 
   prepare(eye:PerspectiveCamera,seated:boolean) {
@@ -37,13 +62,14 @@ export class WindowView {
     room.copy(eye,false)
     // Keep both pieces on the right of the sill on narrower screens.
     const fit=Math.min(1,Math.sqrt(width),1.44*width)
-    room.zoom*=fit
+    room.rotation.set(Math.max(-1.48,eye.rotation.x-.38),eye.rotation.y-.46,0,'YXZ')
+    room.zoom*=.6*fit
     room.fov=Math.max(player.fov,eye.fov)
     room.updateProjectionMatrix()
     // Shift the principal point rather than the seated head or the props.
     const p=room.projectionMatrix.elements
-    p[8]=.73*Math.max(0,fit/width-1)-.167
-    p[9]=.145+.12*(1-fit)
+    p[8]=.86*Math.max(0,fit/width-1)-.34
+    p[9]=.265+.31*(1-fit)
     room.layers.set(interiorLayer)
     room.updateMatrixWorld()
     // An oblique far plane just behind the glazing keeps the porch out

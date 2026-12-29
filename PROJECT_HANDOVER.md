@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D156 · Góc nhìn ghế và lần đầu ngắm radio
+
+Từ `0a4568c` sau PR #37. Ngồi trên đệm là mặc định. Chọn **Ngắm hồ** để chuyển góc cho lần ngồi này. [Kết quả targeted và ảnh](docs/evidence/11.7/seat.md) · Release PARTIAL. Cần đối chiếu lần lia đầu trên điện thoại thật. Giữ nguyên save, playlist và các gate khác.
+
 ## D155 · Hotfix sau PR #36
 
 Từ `2615e33`, phiên `seat117` sửa thao tác ngồi trên điện thoại, màn chờ vào game và chi phí xoay camera. [Ảnh và QA targeted](docs/evidence/11.7/hotfix.md) · Release PARTIAL. Chưa xác minh độ mượt trên thiết bị thật. Giữ nguyên save, playlist và các gate đang mở.

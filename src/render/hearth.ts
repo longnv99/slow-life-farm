@@ -175,7 +175,7 @@ export function fireplace(parent: Group) {
   const light = new PointLight('#ff984f',0,1.63,2)
   light.position.set(0,.86,.93)
   stove.add(light,flame)
-  return (f: Fixtures, steady: boolean, visible: boolean) => {
+  function update(f: Fixtures, steady: boolean, visible: boolean) {
     // Keep the light in the scene so the global shader variant stays stable.
     masonry.visible = lever.visible = visible
     const t = f.clock, heat = f.warmth
@@ -186,4 +186,5 @@ export function fireplace(parent: Group) {
     flame.material.uniforms.time!.value = steady ? 1 : t
     flame.material.uniforms.heat!.value = heat
   }
+  return { masonry, update }
 }

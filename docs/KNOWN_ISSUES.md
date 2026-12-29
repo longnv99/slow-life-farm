@@ -1,5 +1,13 @@
 # Known issues
 
+## D157 · Góc ghế trên điện thoại dọc
+
+[Đã kiểm lỗi cắt radio và tách trà](evidence/11.7/portrait.md) trên Chromium mô phỏng 390 × 844 và 360 × 800. Kiểm lại khi xoay trên máy thật, kể cả lúc thanh trình duyệt thay đổi chiều cao. Giữ các giới hạn D156.
+
+## D156 · Độ mượt khi ngắm radio · PARTIAL
+
+[Hai đường ngắm ở V5 Low](evidence/11.7/seat.md) không còn phát sinh biên dịch shader trên Chromium trong lúc đưa tâm ngắm tới radio. Cú lia từ lối đi vẫn có chi phí tạo VAO. Chưa đo thời gian khung trên GPU điện thoại hoặc tải thêm lúc khởi động. Giữ PB06-02 và K11-03/P06-02 mở. Khi có máy thật, vào game từ màn chính, thử cả ngắm radio lần đầu và quay lại, cúi nhìn đệm rồi đổi góc Ngắm hồ.
+
 ## D155 · Xoay camera · PARTIAL
 
 [Hồi quy cảm ứng và vào game](evidence/11.7/hotfix.md) đã qua trên Chromium mô phỏng. Đã giảm số lần tính ma trận và vẽ lại gương khi lia. Chưa tái hiện chính xác khung giật của thiết bị người chơi. Giữ PB06-02 và K11-03/P06-02 mở. Khi có máy thật, kiểm lượt lia đầu và lặp lại từ giường, ghế và hiên, cả khi trời mưa. Đối chiếu thời điểm giật với CPU, GPU và thao tác chạm.

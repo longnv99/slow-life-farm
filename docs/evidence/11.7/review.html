@@ -12,9 +12,11 @@ section{border-top:1px solid #fc84;margin:42px 0}small{letter-spacing:.15em}a{wo
 .pair:after{position:absolute;content:"";inset:0 auto 0 var(--split);border-left:2px solid #ffe1a7}
 .scrub{display:flex;align-items:center;gap:1em;padding:.75em 0}
 .scrub input{flex:1;width:100%;accent-color:#f9c368;min-width:20px;height:38px;cursor:ew-resize}
+.portrait-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),390px));gap:24px}
 </style>
 <small>LAKESIDE FARM RETREAT · 11.7</small>
 <h1>Radio ven hồ</h1>
+<a href="#portrait">D157 · Góc ghế trên màn hình dọc</a> · <a href="#seat">D156 · Tư thế trên ghế và lần đầu ngắm radio</a>
 <p>Ảnh chụp từ Chromium Cloud. Chọn ảnh để xem bản đầy đủ. Ba ảnh đầu theo góc đã duyệt trong ZIP. Không dùng prototype làm phông nền.</p>
 <section><h2>01 · Cửa sổ lúc chạng vạng</h2><p>Góc đứng từ lối đi. So với 01-window-radio.png, gối và khăn ở trái, nệm giữa trống. Tách và radio đặt trên mặt gỗ sát kính ở đầu phải. Cửa sổ, rèm, hiên và bến dùng bố cục gốc.</p><a href="01-window-radio.webp"><img loading="lazy" src="01-window-radio.webp" alt="01 · Cửa sổ lúc chạng vạng"></a></section>
 <section><h2>02 · Ngắm hồ khi mưa</h2><p>Cùng giờ mưa V5, 1366 × 768. Khung mới đưa mặt nước và bến tới gần cửa sổ. Nguồn sáng, thời tiết và sóng lấy trực tiếp từ cảnh 3D. Tách và radio nằm ở mép phải. Kéo thanh bên dưới để đối chiếu với góc cũ.</p><div id="comparison" class="pair" style="--split:0%">
@@ -50,4 +52,35 @@ section{border-top:1px solid #fc84;margin:42px 0}small{letter-spacing:.15em}a{wo
 <a href="load-after.webp">Sau</a> · <a href="load-before.webp">Trước</a>
 <p>Tiếp tục ở 844 × 390. Ảnh từ lượt chẩn đoán ITCpgy, xem <a href="hotfix.md">kết quả kiểm lại</a>.</p>
 <a href="load-continue.webp"><img loading="lazy" src="load-continue.webp" alt="Thông báo khi vào lại nông trại"></a></section>
+<section id="seat"><h2>Góc nhìn trên ghế · D156</h2>
+<p>Cúi xuống hết biên sau khi ngồi. Kéo để so vị trí đệm và sàn. Máy ảnh cũ đặt ngoài mép ghế, điểm mắt mới nằm trên đệm.</p>
+<div class="pair" id="posture" style="--split:0%">
+  <img loading="lazy" src="seat-down.webp" alt="Cúi xuống thấy nệm ngay dưới mắt">
+  <img loading="lazy" class="prior" src="seat-old-down.webp" alt="Nhìn thấy mặt trước của ghế từ lối đi">
+</div>
+<label class="scrub">Sau<input type="range" min="0" max="100" value="0" aria-label="Tỷ lệ ảnh trước khi chỉnh tư thế" oninput="document.getElementById('posture').style.setProperty('--split',this.value+'%')">Trước</label>
+<a href="seat-down.webp">Sau</a> · <a href="seat-old-down.webp">Trước</a> · <a href="seat.md">Đo lần ngắm radio đầu tiên và kiểm thử</a>
+<h2>Góc mặc định</h2><p>Nhìn qua hiên từ trên đệm, khi ngồi trên điện thoại ngang.</p>
+<a href="seat-front.webp"><img loading="lazy" src="seat-front.webp" alt="Góc ngồi qua hiên, radio và trà ở phải"></a>
+<h2>Ngắm hồ</h2><p>Nút có hình núi và sóng chuyển sang bố cục 02. Chọn lại để về góc ghế.</p>
+<a href="seat-lake.webp"><img loading="lazy" src="seat-lake.webp" alt="Góc gần hồ khi bật Ngắm hồ"></a>
+<p><a href="seat-tall.webp">Ảnh điện thoại dọc</a> · <a href="seat-focus.webp">Lần đầu ngắm radio</a> · <a href="seat-rain.webp">Ảnh desktop trong ca mưa</a></p></section>
+<section id="portrait"><h2>Góc ghế mặc định trên điện thoại dọc · D157</h2>
+<p>Kéo thanh trượt để so ảnh trước và sau khi sửa. Cả hai cỡ đều dùng góc mặc định, chưa bật Ngắm hồ. <a href="portrait.md">Cách chụp và kết quả kiểm tra</a></p>
+<div class="portrait-grid">
+<div><h3>390 × 844</h3>
+<div class="pair" id="portrait-390" style="--split:0%">
+  <img loading="lazy" src="portrait-390-after.webp" alt="Thấy trọn radio, tách trà và đĩa lót">
+  <img loading="lazy" class="prior" src="portrait-390-before.webp" alt="Cạnh phải khung hình cắt gần hết radio">
+</div>
+<label class="scrub">Sau<input type="range" min="0" max="100" value="0" aria-label="Tỷ lệ ảnh trước khi sửa ở 390 × 844" oninput="document.getElementById('portrait-390').style.setProperty('--split',this.value+'%')">Trước</label>
+<a href="portrait-390-after.webp">Sau</a> · <a href="portrait-390-before.webp">Trước</a></div>
+<div><h3>360 × 800</h3>
+<div class="pair" id="portrait-360" style="--split:0%">
+  <img loading="lazy" src="portrait-360-after.webp" alt="Thấy trọn radio, tách trà và đĩa lót">
+  <img loading="lazy" class="prior" src="portrait-360-before.webp" alt="Cạnh phải khung hình cắt gần hết radio">
+</div>
+<label class="scrub">Sau<input type="range" min="0" max="100" value="0" aria-label="Tỷ lệ ảnh trước khi sửa ở 360 × 800" oninput="document.getElementById('portrait-360').style.setProperty('--split',this.value+'%')">Trước</label>
+<a href="portrait-360-after.webp">Sau</a> · <a href="portrait-360-before.webp">Trước</a></div>
+</div></section>
 </html>

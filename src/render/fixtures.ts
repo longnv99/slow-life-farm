@@ -18,7 +18,7 @@ export function furniture(map: Texture | null = null) {
   const box = (color: string, x: number, y: number, z: number, w: number, h: number, d: number) =>
     p.add(new BoxGeometry(), color, x, y, z, w, h, d)
 
-  const { door, shutter, drawer } = joinery(group,map)
+  const { door, pane, shutter, drawer } = joinery(group,map)
   const store = storeDoors(group)
   const room = interior(group,map)
   // The porch switch also controls a warm pendant inside the cabin.
@@ -84,7 +84,7 @@ export function furniture(map: Texture | null = null) {
     const range=camera ? Math.hypot(camera.position.x,camera.position.z-6) : 0
     // The side and rear walls hide the dense interior from the farm.
     const behind=camera && range>9 && camera.position.z>2.6
-    fire(f,calmFire,!behind && range<29)
+    fire.update(f,calmFire,!behind && range<29)
     room.illuminate(pendant.intensity/24, behind ? Infinity : range, day, f.warmth)
     room.tune(playing)
     china.visible=!behind && range<16
@@ -109,5 +109,6 @@ export function furniture(map: Texture | null = null) {
     if (china.visible) for (const tray of trays) grip = tray.update(f,camera,steady) ?? grip
     return grip
   }
-  return { group, drape: room.drape, update, pendant, flowers, door, drawer, shutter, trays, store }
+  const windowTurn = [room.dial, room.rug, fire.masonry, pane]
+  return { group, windowTurn, drape: room.drape, update, pendant, flowers, door, drawer, shutter, trays, store }
 }

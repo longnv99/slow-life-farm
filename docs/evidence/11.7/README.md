@@ -4,6 +4,14 @@
 
 Nhánh `codex/11-7-lakeside-relaxation`, phiên `lake117`. Bắt đầu từ `0cc448c`. Sau khi Cloud kết nối lại, rebase lên `25c973952dfb347735dc06bd50aa930726371ec3` của main. Đã giữ thay đổi 11.6B ở Lake và batch. Không sửa runner hay ngưỡng, không chạy full QA, D108 diện rộng, changed, final, delta, toàn bộ unit/E2E hoặc benchmark. Giữ hàng đợi và các mục chưa xác minh D149–D153.
 
+## PR #38 · D157
+
+[Góc ghế mặc định ở 390 × 844 và 360 × 800](portrait.md) · [So ảnh trước và sau](review.html#portrait)
+
+## Hotfix sau PR #37 · D156
+
+[Tư thế ghế và lần đầu ngắm radio](seat.md) · [So ảnh](review.html#seat)
+
 ## Hotfix sau PR #36 · D155
 
 [Ngồi trên điện thoại, màn chờ và xoay camera](hotfix.md) · [Ảnh trước và sau](review.html#hotfix)
