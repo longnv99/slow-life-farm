@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D163 · v1.0.0 · First web release
+
+Base `2e58c59` after PR #44. [Release notes and QA limits](docs/releases/v1.0.0.md) · [English README](README.md) · [Vietnamese player guide](docs/PLAYING.vi.md). The owner approved release with the stated QA limits. Keep the save format at world v6 and track outstanding hardware checks separately.
+
 ## D162 · 11.7G · Thư gửi Zuly
 
 Từ `ab7c574` sau PR #43. Ba đoạn thư theo 11 ngôn ngữ, giữ nguyên lời đề tặng và nét ký. [Ảnh và năm ca kiểm tra](docs/evidence/11.7g/README.md). Sẵn sàng review phần thiệp, chưa kiểm trên điện thoại thật.

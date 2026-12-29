@@ -253,7 +253,7 @@ export function Bag({ farm }: { farm: Farm }) {
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path d="M16 2C7 2 0 29 16 29S25 2 16 2Z" stroke="#865126" fill="#eab37b" />
         </svg>
-        {t("Trứng gà")} <span>{bagEggCount(farm.inventory.egg)}</span>
+        {t("Trứng gà")} <span>{bagEggCount(farm.inventory.egg ?? 0)}</span>
       </div>
       {varieties.map((id) => (
         <div key={id}>

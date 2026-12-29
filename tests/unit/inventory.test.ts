@@ -48,6 +48,15 @@ it('builds both stocks from the same registry, with six separate tools and no ar
   }
 })
 
+it('counts slots for an absent egg entry without accepting an incomplete save', () => {
+  const farm = createFarm()
+  const before = slots(farm.inventory)
+  delete farm.inventory.egg
+  expect(slots(farm.inventory)).toBe(before)
+  expect(validFarm(farm)).toBe(false)
+  expect(Object.hasOwn(farm.inventory, 'egg')).toBe(false)
+})
+
 it('rejects invalid quantities, unknown ids, excess debits, overflow and disallowed trades atomically', () => {
   const f = createFarm()
   const before = structuredClone(f)

@@ -61,7 +61,11 @@
 | 11.7B · Window Seat Immersion | D158 · Đạt 17 ca unit và 6 ca Chromium targeted · Release PARTIAL | [Tư thế ghế, ba hướng nhìn, cảm ứng và giới hạn](evidence/11.7b/README.md) |
 | [11.7C · Mobile Landscape Only](../phases/11.7C-landscape.md) | D159 · 6 ca Chromium và 1 ca unit targeted đạt · Release PARTIAL | [Chuyển hướng, trạng thái và nhận diện thiết bị](evidence/11.7c/README.md) · [Chuẩn QA mới](QUALITY_ASSURANCE.md#mobile-landscape) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
-| [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
+| [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
+
+### v1.0.0 · First web release
+
+[D163](DECISIONS.md#d163) · [Release notes and QA limits](releases/v1.0.0.md). Fixed the egg count and occupied slots when a quantity is missing. Build, typecheck, changed-file lint and five focused tests passed. Release Acceptance remains PARTIAL.
 
 ### 11.7G · Thư gửi Zuly theo ngôn ngữ game
 
