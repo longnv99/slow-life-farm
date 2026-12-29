@@ -829,3 +829,8 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 - Mặc định dùng một góc nhìn liên tục từ trong ghế. Chỉ chuyển sang bố cục gần mặt hồ khi người chơi chọn Ngắm hồ. Không lưu tùy chọn này vào save. Khi đứng lên trả lại hướng đã dùng để chọn ghế.
 - Chuẩn bị [tài nguyên cho cú lia đầu](RENDERING.md#seat117) trong lúc màn chờ đang hiện. Không tải trước bài nhạc.
 - [Kiểm thử targeted và giới hạn](evidence/11.7/seat.md) theo phạm vi chủ dự án giao. Giữ Release PARTIAL.
+
+<a id="d157"></a>
+### D157 · 11.7 · Góc ngồi mặc định trên điện thoại dọc · 29/12/2026
+
+Điều chỉnh hướng và trường nhìn theo tỷ lệ khung dọc trong vùng giao diện nhỏ, rộng tối đa 760 px. Khi đổi hướng màn hình, nội suy riêng phần bù với thời gian mục tiêu 0,36 giây. Giới hạn bước mỗi khung để khung chậm không làm nhảy góc. Bỏ qua nội suy khi bật giảm chuyển động toàn cục. Giữ điểm mắt, vị trí đồ vật, góc ngang, desktop và Ngắm hồ. [Ảnh đối chiếu và kiểm thử camera](evidence/11.7/portrait.md).

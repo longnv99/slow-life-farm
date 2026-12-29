@@ -1,4 +1,5 @@
 import { Light, PerspectiveCamera, type Camera, type Object3D, type Scene, type WebGLRenderer } from 'three'
+import { cameraMotion } from '../config'
 import { picture } from '../world/cabin'
 import { land, player } from '../world/layout'
 
@@ -10,6 +11,7 @@ export class WindowView {
   readonly lake = new PerspectiveCamera()
   readonly room = new PerspectiveCamera()
   private seated = false
+  private portrait: number | undefined
 
   include(scene:Scene,world:Object3D,cabin:Object3D,rig:Object3D) {
     const enable=(o:Object3D)=>o.layers.enable(interiorLayer)
@@ -21,12 +23,27 @@ export class WindowView {
     scene.traverse(o=>{if(o instanceof Light) enable(o)})
   }
 
-  // Ease toward the nearby tray in one continuous perspective. Release
-  // the extra downward tilt as the player looks down onto the cushion.
-  frameSeat(eye:{yaw:number;pitch:number;fov:number},amount:number) {
-    eye.yaw-=.29*amount
-    eye.pitch-=.35*amount*Math.min(1,Math.max(0,(1.3+eye.pitch)/.85))
-    eye.fov+=Math.min(18,Math.max(0,90-eye.fov))*amount
+  // Blend the framing, never the player's look input or seat position.
+  // Start a new sit in the current aspect and ease only subsequent resizes.
+  frameSeat(eye:{yaw:number;pitch:number;fov:number},amount:number,aspect=1,dt?:number) {
+    if (!amount) {
+      this.portrait=undefined
+      return
+    }
+    // Keep the full case and saucer in view at 1:2 and narrower.
+    const target=Math.max(0,Math.min(1,2*(1-aspect)))
+    const previous=this.portrait ?? target
+    // Bound a long resize frame so it cannot consume the whole turn.
+    const step=dt===undefined ? 1 : Math.min(1/12,dt/.36)
+    const t=Math.max(previous-step,Math.min(previous+step,target))
+    this.portrait=t
+    const narrow=t*t*(3-2*t)
+    const tilt=Math.min(1,Math.max(0,(1.3+eye.pitch)/.85))
+    eye.yaw-=(.29+.73*narrow)*amount
+    eye.pitch-=(.35+.08*narrow)*amount*tilt
+    const available=Math.max(0,cameraMotion.maxFov-eye.fov)
+    const normal=Math.min(18,available)
+    eye.fov+=(normal+(available-normal)*narrow)*amount
   }
 
   prepare(eye:PerspectiveCamera,seated:boolean) {

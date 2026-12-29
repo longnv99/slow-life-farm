@@ -238,6 +238,33 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
 
 test.describe('11.7 window seat touch',()=>{
   test.use({hasTouch:true,isMobile:true})
+  test('11.7 portrait seat keeps the cushion and restores the landscape view after rotation',async({page},info)=>{
+    test.setTimeout(180000)
+    const errors=await windowSeat(page,'V5')
+    await aim(page,-1.29)
+    await expect(page.locator('.feedback')).toContainText('Ngồi · Ghế cửa sổ')
+    await page.locator('.actions .action').tap()
+    const lake=page.locator('.relax-actions button[aria-label="Ngắm hồ"]')
+    await expect(lake).toHaveAttribute('aria-pressed','false')
+    await expect.poll(async()=>(await screen(page)).pitch,{timeout:30000}).toBeCloseTo(-.396,4)
+    const start=await screen(page)
+    for(const [width,height] of [[390,844],[360,800],[720,400]] as const){
+      await page.setViewportSize({width,height})
+      const portrait=width<height
+      const target=start.yaw-(portrait ? .73 : 0)
+      await expect.poll(async()=>(await screen(page)).yaw,{timeout:30000}).toBeCloseTo(target,4)
+      await frames(page,2)
+      const next=await screen(page)
+      expect(next.x).toBeCloseTo(-.65,4)
+      expect(next.z).toBeCloseTo(2.84,4)
+      expect(next.yaw).toBeCloseTo(target,4)
+      expect(next.pitch).toBeCloseTo(start.pitch-(portrait ? .08 : 0),4)
+      await expect(lake).toHaveAttribute('aria-pressed','false')
+      if (portrait) await page.screenshot({path:info.outputPath('default-seat-'+width+'.png')})
+    }
+    expect(errors).toEqual([])
+  })
+
   test('stays seated when the hand button disappears before touchend with an empty playlist',async({page},info)=>{
     test.setTimeout(180000)
     await page.route('/music/playlist.json',r=>r.fulfill({json:[]}))

@@ -284,7 +284,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     flock.group.traverseVisible(uploadMap)
   }
 
-  useFrame(({ camera, scene, invalidate }, dt) => {
+  useFrame(({ camera, scene, invalidate, size }, dt) => {
     mirrored.current = false
     if (props.lost || (!wake.done && gl.getContext().isContextLost())) {
       props.adapt(0)
@@ -391,7 +391,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     const sit = opening ? undefined : session.fixtures.view(eye, steady)
     const wide = sit === 1 && !!session.fixtures.rest?.lake
-    if (sit && !wide) windowView.frameSeat(eye,sit)
+    const aspect = size.width <= 760 && camera instanceof PerspectiveCamera ? camera.aspect : 1
+    windowView.frameSeat(eye, wide ? 0 : sit ?? 0, aspect, steady ? undefined : dt)
     sound.radio.spatial(eye,session.fixtures.door.progress)
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')

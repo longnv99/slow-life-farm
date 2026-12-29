@@ -356,6 +356,72 @@ it('11.7 first radio focus warms the actual frame and restores culling even if t
   expect(mark.group.visible && frame.visible).toBe(true)
 })
 
+it.each([[390,844],[360,800]])('11.7 window lens keeps the case, knobs and tea inside the default %ix%i seat',(w,h)=>{
+  const f=new FarmSession(()=>{}).fixtures
+  const pose={...homePose(),x:-1.34,z:4.26,yaw:0,pitch:-.57}
+  f.use(bodies.find(b=>b.id==='window-seat')!,pose,[],1)
+  const view=new WindowView()
+  for(const fov of [65,player.fov,90]) {
+    const eye={...pose,y:land.level+player.eye,fov}
+    f.view(eye,true)
+    view.frameSeat(eye,1,w/h)
+    expect(eye.x).toBeCloseTo(-.65)
+    expect(eye.y-land.level).toBeCloseTo(1.32)
+    expect(eye.z).toBeCloseTo(2.84)
+    expect(eye.fov).toBeLessThanOrEqual(90)
+    const camera=new PerspectiveCamera(eye.fov,w/h,.04,420)
+    camera.position.set(eye.x,eye.y,eye.z)
+    camera.rotation.set(eye.pitch,eye.yaw,0,'YXZ')
+    camera.updateMatrixWorld()
+    const visible=(point:Vector3)=>{
+      const p=point.project(camera)
+      expect(Math.abs(p.x)).toBeLessThan(.92)
+      expect(Math.abs(p.y)).toBeLessThan(.8) // clear both HUD rows
+      expect(Math.abs(p.z)).toBeLessThan(1)
+    }
+    const {x,z,base,yaw}=radioPosition
+    const up=new Vector3(0,1,0), origin=new Vector3(x,land.level+base,z)
+    // Actual rotated case including feet, plus the protruding control faces.
+    for(const side of [-1,1]) for(const top of [0,.415]) for(const depth of [-.127,.127])
+      visible(new Vector3(side*.32,top,depth).applyAxisAngle(up,yaw).add(origin))
+    for(let i=0;i<32;i++){
+      const c=Math.cos(i*Math.PI/16), s=Math.sin(i*Math.PI/16)
+      for(const knob of [.056,.218])
+        visible(new Vector3(knob+.046*c,.148+.046*s,.187).applyAxisAngle(up,yaw).add(origin))
+      for(const [radius,y] of [[.12,.022],[.085,.162]] as const)
+        visible(new Vector3(teacup.x+radius*c,land.level+teacup.base+y,teacup.z+radius*s))
+    }
+    visible(new Vector3(teacup.x+.12,land.level+teacup.base+.094,teacup.z))
+  }
+})
+
+it('11.7 window lens eases rotation without losing pan, moving the seat or drifting on return',()=>{
+  const view=new WindowView()
+  const eye={yaw:.17,pitch:-.12,fov:player.fov}
+  const frame=(aspect:number,dt=1/60,amount=1)=>{
+    const next={...eye}
+    view.frameSeat(next,amount,aspect,dt)
+    return next
+  }
+  const normal=frame(1366/768)
+  expect(normal).toEqual({yaw:eye.yaw-.29,pitch:eye.pitch-.35,fov:eye.fov+18})
+  expect(frame(844/390)).toEqual(normal)
+  let prev=normal
+  for(const aspect of [390/844,844/390,360/800,800/360]){
+    for(let i=0;i<28;i++){
+      const next=frame(aspect,i===0 ? 1 : 1/60)
+      expect(Math.abs(next.yaw-prev.yaw)).toBeLessThan(.092)
+      expect(Math.abs(next.pitch-prev.pitch)).toBeLessThan(.011)
+      expect(Math.abs(next.fov-prev.fov)).toBeLessThan(.26)
+      prev=next
+    }
+    if(aspect>1) expect(prev).toEqual(normal)
+    else expect(prev.yaw).toBeCloseTo(normal.yaw-.73)
+  }
+  expect(frame(360/800,1/60,0)).toEqual(eye)
+  expect(frame(360/800).yaw).toBeCloseTo(normal.yaw-.73)
+})
+
 it.each([[1366,768],[844,390],[390,844]])('11.7 window lens frames water, radio and tea at %ix%i',(w,h)=>{
   const f=new FarmSession(()=>{}).fixtures
   const pose={...homePose(),x:-1.34,z:4.26,yaw:0,pitch:-.244}

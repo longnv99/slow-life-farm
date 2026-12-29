@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 11.7 · D157
+
+[Bốn ảnh WebP trước và sau trên màn hình dọc](evidence/11.7/portrait.md) chỉ dùng trong tài liệu. Giữ nguyên model, vật liệu và tài nguyên tải trong game.
+
 ## 11.7 · D156
 
 Biểu tượng Ngắm hồ dùng đường SVG nội bộ trong `Radio.tsx`, giữ phông Mali. Không thêm texture, nhạc hay tệp tải ngoài. [Ảnh WebP ghi nhận tư thế và lần ngắm đầu](evidence/11.7/seat.md) chỉ dùng cho tài liệu.
