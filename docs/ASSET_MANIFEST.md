@@ -1,5 +1,9 @@
 # Asset manifest
 
+## v1.0.0 · README
+
+[English title screen](images/slow-life.webp) captured from the production build at 1440 × 810, V2, DPR 1. This WebP is documentation only and stays outside the game bundle.
+
 ## 11.7G · Thư gửi Zuly
 
 [Chi tiết phông và SHA-256](evidence/11.7g/fonts.json). Dùng lại Fontsource 6.0.0 theo D150 và giấy phép SIL OFL 1.1. Giữ toàn bộ ký tự cũ, thêm 6 ký tự Zen Maru Gothic 500, 6 ký tự Jua 400 và 12 ký tự ZCOOL KuaiLe 400. Tổng tăng 3.140 byte WOFF2. Giữ nguyên Mali, Caveat và các hình trên thư.

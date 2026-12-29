@@ -71,7 +71,7 @@ export const catalog = [...items.values()]
 export const emptyStock = (): Inventory => Object.fromEntries(catalog.map(({ id }) => [id, 0]))
 
 export function slots(stock: Inventory) {
-  return catalog.reduce((used, item) => used + Math.ceil(stock[item.id]! / item.stackLimit), 0)
+  return catalog.reduce((used, item) => used + Math.ceil((stock[item.id] ?? 0) / item.stackLimit), 0)
 }
 
 export function validStock(stock: Inventory, limit: number) {

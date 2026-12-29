@@ -1,5 +1,9 @@
 # Known issues
 
+## v1.0.0 · Web release limits
+
+[QA scope](releases/v1.0.0.md) · The launch checks used Chromium with software WebGL. Check touch input, rotation, audio and layout on real Android and iOS devices. Hardware frame times, extended play and the full regression suite remain unverified for this release. Prior issues below retain their recorded status.
+
 ## D162 · Bản dịch thư trên điện thoại thật · UNVERIFIED
 
 [11.7G](evidence/11.7g/README.md) đã kiểm đủ 11 ngôn ngữ trên Chromium mô phỏng. Khi kiểm D160 trên Chrome Android và Safari iOS thật, xem thêm xuống dòng tiếng Đức, dấu tiếng Thái và chữ Nhật, Hàn, Trung.

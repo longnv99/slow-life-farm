@@ -872,3 +872,9 @@ Thứ tự Tab sau bốn lựa chọn chính là nhạc, ngôn ngữ, chữ ký.
 ### D162 · 11.7G · Thư gửi Zuly theo ngôn ngữ game
 
 Cập nhật D160 theo lựa chọn của chủ dự án. Ba đoạn thư dùng ngôn ngữ và phông chữ hiện tại của game. Giữ nguyên “A little world for Zuly”, “Dear Zuly,”, “With love,”, chữ ký Snoopy ♡ và dấu ĐÀ LẠT. Dùng bộ chọn ngôn ngữ sẵn có và giữ nguyên bản tiếng Việt. [Ảnh và kiểm tra](evidence/11.7g/README.md).
+
+<a id="d163"></a>
+
+### D163 · v1.0.0 · First web release with limited QA
+
+The owner approved the first public web release from the merged version of the PR based on `2e58c59`. This changes the publication decision in D148 for v1.0.0 only. The [release notes](releases/v1.0.0.md) record the five focused tests and outstanding checks. Development Acceptance covers the inventory fix and documentation. Release Acceptance remains PARTIAL. T3/P3, physical devices and prior unresolved findings retain their status. The game version is independent of Development Kit 1.1 and the world v6 save schema.
