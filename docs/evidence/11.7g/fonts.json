@@ -1,0 +1,29 @@
+{
+  "ja": {
+    "source": "@fontsource/zen-maru-gothic@6.0.0/files/zen-maru-gothic-japanese-500-normal.woff2",
+    "inputSha256": "61cb30b4a9a6260c8b369df0d45be480f96f28b7f6069fa39e8810b3dd3fd986",
+    "added": "ゆ少慌流贈降",
+    "removed": "",
+    "beforeBytes": 113780,
+    "size": 115072,
+    "sha256": "5b2c313518b1e0f57cf7bc76efcc004aba99eeffc7fa0f76451c300fa3691722"
+  },
+  "ko": {
+    "source": "@fontsource/jua@6.0.0/files/jua-korean-400-normal.woff2",
+    "inputSha256": "ec4c80c4e87cafa156bada8de7ff60fad43c9ae0292e04aa95e882c6774dc5d7",
+    "added": "몇쁘싶악천흐",
+    "removed": "",
+    "beforeBytes": 62424,
+    "size": 62812,
+    "sha256": "080b3db2f3272a8a25341b69e779c88c3d5d47f9642e94a7fc34b64dbd954f09"
+  },
+  "zh": {
+    "source": "@fontsource/zcool-kuaile@6.0.0/files/zcool-kuaile-chinese-simplified-400-normal.woff2",
+    "inputSha256": "d6fc8b39ea2344aef90d039ae8e9521a0f98c3f4ea4a5eede1b18fa853f3fe28",
+    "added": "世匆午属履总想慢柔细轻造",
+    "removed": "",
+    "beforeBytes": 85884,
+    "size": 87344,
+    "sha256": "1e653fe519222448851452c57d231a5d54f94d5353a1a0a207eb25a34f11569e"
+  }
+}

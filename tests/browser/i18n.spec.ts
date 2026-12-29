@@ -1,6 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { languages, locales } from '../../src/ui/i18n/locale'
 const labels=['Chơi mới','New game','เกมใหม่','はじめから','새 게임','新游戏','Game baru','Nueva partida','Novo jogo','Nouvelle partie','Neues Spiel']
+
+const letterText = [
+  'Giữa một thế giới luôn vội vã, Snoopy muốn tạo ra một nơi mà thời gian có thể trôi chậm lại.',
+  'Một căn nhà gỗ, một mặt hồ, những chiều mưa và vài bản nhạc dịu dàng.',
+  'Một thế giới nhỏ, dành riêng cho Zuly.',
+]
 
 for(const [width,height] of [[1280,720],[844,390]] as const) {
   test.describe('LANG-03 '+width,()=>{
@@ -39,6 +46,21 @@ for(const [width,height] of [[1280,720],[844,390]] as const) {
           return r.x<0||r.y<0||r.right>innerWidth||r.bottom>innerHeight||n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1
         }).map(n=>n.textContent))
         expect.soft(overflow,code).toEqual([])
+        const trigger = page.locator('.dedication')
+        await expect(trigger).toHaveText('A little world for Zuly')
+        await trigger.click()
+        const letter = page.getByRole('dialog',{name:'Dear Zuly,'})
+        const words = code==='vi' ? null : JSON.parse(readFileSync(new URL('../../src/ui/i18n/'+code.split('-')[0]+'.json',import.meta.url),'utf8'))
+        await expect(letter.locator('article')).toHaveAttribute('lang',code)
+        await expect(letter.locator('p')).toHaveText(letterText.map(key=>words ? words[key] : key))
+        await expect(letter.locator('p').first()).toHaveCSS('font-family',await menu.evaluate(el=>getComputedStyle(el).fontFamily))
+        await expect(letter.locator('.seal b')).toHaveText('ĐÀ LẠT')
+        await expect(letter.locator('.love')).toHaveText('With love,')
+        await expect(letter.getByRole('img',{name:'Snoopy ♡'})).toBeVisible()
+        await page.evaluate(()=>document.fonts.ready.then(()=>true))
+        expect(await letter.evaluate(el=>el.scrollWidth<=el.clientWidth),code).toBe(true)
+        await letter.getByRole('button').click()
+        await expect(trigger).toBeFocused()
         await page.locator('.landing [data-return=settings]').click()
         await expect(page.locator('.settings .language-button')).toContainText(languages[code])
         const clipping=await page.locator('.group-0 .setting-row').evaluateAll(rows=>rows.filter(row=>
@@ -66,7 +88,6 @@ for(const [width,height] of [[1280,720],[844,390]] as const) {
   })
 }
 
-import { readFileSync } from 'node:fs'
 import { enterFarm, snapshot } from './support'
 
 for (const [width,height] of [[1280,720],[768,1024],[844,390]] as const) {

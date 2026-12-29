@@ -63,15 +63,15 @@ export function Dedication() {
       onClick={event => {
         if (event.target === event.currentTarget) event.currentTarget.close()
       }}>
-      <article lang="vi">
-        <button aria-label={locale === 'vi' ? 'Gấp thư' : t('Đóng')} lang={locale} onClick={() => letter.current?.close()}>
+      <article lang={locale}>
+        <button aria-label={locale === 'vi' ? 'Gấp thư' : t('Đóng')} onClick={() => letter.current?.close()}>
           <NavIcon name="close"/>
         </button>
         <Postmark/>
         <h2 id="zuly-salutation" lang="en">Dear Zuly,</h2>
-        <p>Giữa một thế giới luôn vội vã, Snoopy muốn tạo ra một nơi mà thời gian có thể trôi chậm lại.</p>
-        <p>Một căn nhà gỗ, một mặt hồ, những chiều mưa và vài bản nhạc dịu dàng.</p>
-        <p>Một thế giới nhỏ, dành riêng cho Zuly.</p>
+        <p>{t('Giữa một thế giới luôn vội vã, Snoopy muốn tạo ra một nơi mà thời gian có thể trôi chậm lại.')}</p>
+        <p>{t('Một căn nhà gỗ, một mặt hồ, những chiều mưa và vài bản nhạc dịu dàng.')}</p>
+        <p>{t('Một thế giới nhỏ, dành riêng cho Zuly.')}</p>
         <div className="love" lang="en">With love,</div>
         <div className="signed" role="img" aria-label="Snoopy ♡">
           <Signature/>

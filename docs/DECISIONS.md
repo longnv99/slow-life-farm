@@ -866,3 +866,9 @@ Giữ lời đề tặng, nội dung thư và nét viết tay theo HTML đã duy
 Dùng The Last Tram, bài số 2 đã chọn. Lần đầu mở menu, nhạc tắt. Nhấn nốt nhạc mới tải và lặp bài qua âm lượng Tổng. Cho phép tạm dừng và tiếp tục trong cùng phiên menu. Mở thư, chọn ngôn ngữ hoặc hủy Chơi mới vẫn nghe tiếp. Ẩn trang, xoay điện thoại dọc, tắt âm thanh hoặc mở khôi phục sẽ dừng phát. Giải phóng nguồn nhạc khi vào nông trại. Giữ radio 14 bài và dữ liệu đã lưu như cũ.
 
 Thứ tự Tab sau bốn lựa chọn chính là nhạc, ngôn ngữ, chữ ký. Chỉ dùng hai biểu tượng trên menu, giữ tên ngôn ngữ trong Cài đặt. [Ảnh, clip và QA](evidence/11.7f/README.md).
+
+<a id="d162"></a>
+
+### D162 · 11.7G · Thư gửi Zuly theo ngôn ngữ game
+
+Cập nhật D160 theo lựa chọn của chủ dự án. Ba đoạn thư dùng ngôn ngữ và phông chữ hiện tại của game. Giữ nguyên “A little world for Zuly”, “Dear Zuly,”, “With love,”, chữ ký Snoopy ♡ và dấu ĐÀ LẠT. Dùng bộ chọn ngôn ngữ sẵn có và giữ nguyên bản tiếng Việt. [Ảnh và kiểm tra](evidence/11.7g/README.md).
