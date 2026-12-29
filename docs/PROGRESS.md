@@ -66,6 +66,8 @@
 
 **PARTIAL** · Radio quay về lối đi, góc Y −1,24 rad. Đã nhập 14/15 MP3, [14 bìa riêng đã qua hai ca Chromium targeted](evidence/11.7d/covers.md). Giữ Draft vì chưa xác minh được CC0 1.0 cho tác phẩm gốc của `fma-006`. [Ảnh và QA hướng máy](evidence/11.7d/README.md) · [Phát 14 bài trên bản dựng](evidence/11.7d/music.md) · [Nguồn và giấy phép](ASSET_MANIFEST.md).
 
+Đã [bỏ viền focus trên các điều khiển trong game](evidence/11.7d/focus.md). Chỉ kiểm các luồng liên quan trên Chromium.
+
 ### D151 · 28/12/2026 · 11.6 Final Refinement
 
 [Quyết định](DECISIONS.md#d151) · [QA](evidence/11.6/refinement/README.md) · [Ảnh](evidence/11.6/refinement/review.html)

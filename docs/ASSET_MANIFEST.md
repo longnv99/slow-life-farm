@@ -6,7 +6,7 @@
 
 ## 11.7D · Nhạc và radio trên khay
 
-[Playlist](../public/music/playlist.json) gồm **14/15 bài**, 100.062.657 byte MP3, tổng 44 phút 04,224 giây. Mỗi bài có một ảnh bìa riêng. Ảnh hồ mặc định vẫn dùng khi bìa thiếu hoặc lỗi. Máy giữ nguyên hình học và vật liệu. [Ảnh góc máy](evidence/11.7d/README.md) và [QA nhạc](evidence/11.7d/music.md) nằm ngoài bản phát hành.
+[Playlist](../public/music/playlist.json) gồm **14/15 bài**, 100.062.657 byte MP3, tổng 44 phút 04,224 giây. Mỗi bài có một ảnh bìa riêng. Ảnh hồ mặc định vẫn dùng khi bìa thiếu hoặc lỗi. Máy giữ nguyên hình học và vật liệu. [Ảnh góc máy](evidence/11.7d/README.md), [QA nhạc](evidence/11.7d/music.md) và [ảnh kiểm tra giao diện radio](evidence/11.7d/focus.md) nằm ngoài bản phát hành.
 
 Đã tải lần lượt bằng nút Download trên trang FMA sau khi đăng nhập. Giải mã hết `fma-001` trước khi tải bài tiếp theo. Chỉ phục vụ tệp cục bộ, không hotlink hoặc tải khi build. Đã bỏ trường ảnh ID3 của 009 và 012–015, gồm ảnh có giấy phép riêng trên album 014. Không mã hóa lại âm thanh.
 

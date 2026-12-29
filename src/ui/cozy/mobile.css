@@ -22,18 +22,17 @@
   & button:enabled:not([aria-disabled=true]):is(:active,:hover) {transform:none}
   & :is(.panel-title,.bar,.pause-grid,.chapters,.stock-title,.stock-foot,.stock-detail,.settings-pane,.region,.line-hud) button:not(.rocker),
   & button.resume, &.landing button {
-    isolation:isolate;background:none;box-shadow:none;border:none;outline-offset:-2px;
+    isolation:isolate;background:none;box-shadow:none;border:none;
     &::before {
       content:'';position:absolute;z-index:-1;inset:calc((var(--hit) - var(--face)) / 2) 0;
       border-radius:18px;background:var(--paper);box-shadow:var(--shine);border:1px solid #fffdf2;pointer-events:none
     }
     &:is(.primary,[aria-pressed=true])::before {background:var(--green);border-color:var(--gold)}
-    &[aria-pressed=true]:not(:focus-visible) {outline:none}
+    &[aria-pressed=true] {outline:none}
     &[aria-pressed=true]::after {content:none}
     &:is(:disabled,[aria-disabled=true])::before {background:#e1d5bd;box-shadow:none}
     &:active::before {box-shadow:inset 1px 2px 5px #38200b66}
   }
-  & button:focus-visible {outline:2px solid #162f20;outline-offset:-2px}
   & .pages {padding:8px var(--pad);min-height:0}
   & .pair {gap:10px}
   &:is(.question,.confirm,.landed,.missing,.records:has(.checking),.market:has(.relief)) {
@@ -153,7 +152,7 @@
   }
   & .stock-grid:not(.offers) button[aria-pressed=true]::before {background:var(--green);border-color:var(--gold)}
   & .stock-grid button[aria-pressed=true]::after {content:none}
-  & .stock-grid button[aria-pressed=true]:not(:focus-visible) {outline:none}
+  & .stock-grid button[aria-pressed=true] {outline:none}
   & .stock-grid:not(.offers) span {font-size:10px;margin:0 2px 2px 0}
   & .stock-grid:not(.offers) :is(img,svg) {width:70%;height:70%}
   & .stock-grid:not(.offers) img+img {width:46%;height:46%}

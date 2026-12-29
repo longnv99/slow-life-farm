@@ -43,7 +43,12 @@ button {
 }
 button { cursor: pointer; width: 48px; height: 48px; padding: 0; font: inherit }
 button:hover { background: #345447 }
-button:focus-visible { outline: 3px solid #edb263; outline-offset: 3px }
+/* Let focus move without changing the surface of game controls. Keep
+   selected, pressed and hover styles independent of keyboard focus. */
+:where(main :focus) { outline: none }
+@media (forced-colors: active), (prefers-contrast: more) {
+  main :focus-visible { outline: 2px solid Highlight !important; outline-offset: -2px }
+}
 footer {
   position: absolute; bottom: max(env(safe-area-inset-bottom), 4vh);
   left: 50%; transform: translateX(-50%); gap: 5px;

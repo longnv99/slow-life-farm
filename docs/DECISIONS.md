@@ -815,6 +815,7 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 - Đặt radio một lần ở đầu phải ghế cửa sổ. Dùng chung nguồn mặt kính, thời tiết, lửa, đèn và mixer. Cửa sổ có lệnh rời ghế riêng để không kích hoạt nhầm khi chọn bài hay chạm lần đầu. Góc nhìn thay đổi theo hướng đầu, không di chuyển hiên hoặc bến.
 - Chọn một HTMLAudioElement tải theo nhu cầu qua Web Audio. Dùng giờ thực cho hẹn tắt, lưu riêng ID và âm lượng. Giữ JSON cục bộ rỗng cho đến khi có nội dung chính thức. Không tải bài thử vào game. [Hướng dẫn](../phases/11.7-lakeside.md).
 - [11.7D · 29/12/2026](evidence/11.7d/README.md) cố định góc radio ở −1,24 rad sau D158. Chỉ đưa vào playlist MP3 tải chính thức, giải mã được và xác minh CC0 1.0 cho sáng tác lẫn bản thu. Giữ ID gốc khi thiếu bài. Khi nhập [14 bài](evidence/11.7d/music.md), dùng bìa mặc định. Theo yêu cầu tiếp theo, mỗi mục trỏ tới một [minh họa riêng](ASSET_MANIFEST.md) qua trường `cover` có sẵn. Bìa mặc định dùng dự phòng. Tác phẩm hết hạn bảo hộ nhưng thiếu xác nhận CC0 1.0 như `fma-006` nằm ngoài tiêu chí đợt này.
+- [Focus trong game](evidence/11.7d/focus.md) không thêm viền hoặc bóng ở chế độ thường. Giữ thứ tự Tab, khả năng trả focus khi đóng bảng và viền bàn phím khi người dùng yêu cầu tăng tương phản.
 
 <a id="d155"></a>
 ### D155 · 11.7 · Cảm ứng, vào game và xoay camera · 28/12/2026

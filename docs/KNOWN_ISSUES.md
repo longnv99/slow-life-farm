@@ -20,6 +20,8 @@
 
 **11.7D · 29/12/2026.** Đã kiểm [14 MP3](evidence/11.7d/music.md) và [14 bìa](evidence/11.7d/covers.md) trên bản dựng. Tổng tệp trong `dist` là 105,50 MB khi tính cả 100,06 MB nhạc tải theo yêu cầu. Cần đối chiếu với [ngân sách 100 MB](PERFORMANCE_BUDGET.md) khi xét phát hành. Giữ Draft vì [`fma-006`](ASSET_MANIFEST.md) có bản thu CC0 nhưng thiếu bằng chứng CC0 1.0 cho sáng tác gốc năm 1882. Chỉ bổ sung đúng ID khi có bằng chứng cho cả hai phần và kiểm lại tệp, playlist, phát và HTTP Range. Chưa kiểm trên thiết bị thật hoặc Vercel.
 
+Khi dùng Tab ở chế độ thường, người chơi có thể khó nhận biết nút nào sẽ nhận lệnh. [Kiểm tra focus](evidence/11.7d/focus.md) xác nhận viền bàn phím vẫn hiện khi Chromium mô phỏng bảng màu bắt buộc.
+
 [Chi tiết QA](evidence/11.7/README.md). Ca đi từ giường tới hiên đã qua trên Chromium với llvmpipe ở PR #36. Hai lần hết giờ trên SwiftShader vẫn có trong lịch sử. Cần xác minh luồng liên tục từ giường đến hiên trên GPU, âm lượng cảm nhận và định hướng trên loa hoặc tai nghe thật, cảm ứng và bộ nhớ trên thiết bị thật. Chưa có bài chính thức. Tệp trong `/music/` tải khi dùng, không được precache để phát ngoại tuyến. Tên bài tùy ý có thể cần phông hệ thống. Giữ tồn đọng D149–D153.
 
 ## D153 · 11.6B · Giới hạn kiểm chứng

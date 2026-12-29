@@ -67,10 +67,6 @@ dialog.cozy input[type=range] { appearance:none; background:transparent; accent-
 .cozy input[type=range]::-webkit-slider-runnable-track { height:10px; background:var(--forest); border-radius:12px }
 .cozy input[type=range]::-webkit-slider-thumb { appearance:none; width:28px; height:28px; border:3px solid var(--forest);
   border-radius:50%; background:var(--cream); margin-top:-9px; box-shadow:var(--lift) }
-dialog.cozy[open] :is(summary,button,input,h3,[tabindex]):focus-visible,
-main :is(footer,.supplies,nav) button:focus-visible {
-  outline:3px solid #102b19; outline-offset:3px; box-shadow:0 0 0 3px #fff9df; z-index:2;
-}
 .supplies button { position:relative }
 :is(footer,.supplies) button[aria-pressed=true]::after {
   content:''; position:absolute; right:4px; top:4px; width:7px; height:7px; transform:rotate(45deg);
@@ -133,8 +129,7 @@ dialog.cozy .control-links button {flex:1;padding:0;min-height:46px}
 dialog.cozy .control-links button img {width:32px}
 dialog.cozy .setting-row button,.cozy select {flex:none;width:130px;min-height:44px;font-size:16px;border-radius:24px}
 .cozy select {font:inherit;font-size:16px;padding:0 10px;border:1px solid #fffbe9;background:var(--paper);color:inherit;box-shadow:var(--rim),var(--lift)}
-.cozy select:focus-visible {outline:3px solid #102b19;outline-offset:2px}
-dialog.cozy button.rocker {background:none;border:none;box-shadow:none;width:56px;outline-offset:0}
+dialog.cozy button.rocker {background:none;border:none;box-shadow:none;width:56px}
 dialog.cozy button.rocker::before {content:'';position:absolute;inset:8px 0;background:#baa88b;box-shadow:inset 0 3px 6px #56371064;border-radius:25px}
 dialog.cozy button.rocker[aria-pressed=true]::before {background:linear-gradient(#94a34d,#405931)}
 dialog.cozy button.rocker::after {content:'';position:absolute;top:9px;right:auto;left:2px;width:26px;height:26px;background:linear-gradient(#fffdee,#ebdfc7);border-radius:50%;box-shadow:0 2px 5px #37210f88;transform:none;transition:left var(--speed)}
@@ -270,17 +265,13 @@ dialog.cozy.keys[open] {grid-template-rows:minmax(0,1fr)}
   .cozy .group-3 > .setting-row:has(select) {display:none}
 }
 
-/* Keep both strokes inside clipped panes on compact screens. */
-[data-compact] main dialog.cozy[open] :is(button,select,input,[tabindex]):focus-visible {
-  outline:2px solid #102b19;outline-offset:-2px;box-shadow:inset 0 0 0 5px #fff9df;
-}
 main[data-reduced=true] dialog.cozy button:enabled:is(:active,:hover) {transform:none}
 main[data-reduced=true] dialog.cozy button {transition:none}
 main[data-reduced=true] dialog.cozy button.rocker::after {transition:none}
 dialog.cozy .restore [role=alert] {color:#79241b}
 
-/* The 44px hit box stays fixed. Draw interaction rings on the actual track. */
-html main dialog.cozy[open] button.rocker[aria-pressed]:is(:hover,:active,:focus-visible) {
+/* The 44px hit box stays fixed. Show hover on the actual track. */
+html main dialog.cozy[open] button.rocker[aria-pressed]:is(:hover,:active) {
   box-shadow:none;outline:none;transform:none;
 }
 dialog.cozy button.rocker::before {inset:50% 0 auto;height:28px;transform:translateY(-50%)}
@@ -288,9 +279,7 @@ dialog.cozy button.rocker[aria-pressed]::after {top:calc(50% - 13px)}
 @media (hover:hover) {
   dialog.cozy button.rocker:enabled:hover::before {outline:2px solid #765631}
 }
-dialog.cozy[open] button.rocker:focus-visible::before {outline:3px solid #102b19;outline-offset:2px}
 @media (forced-colors:active) {
   dialog.cozy button.rocker::before {border:1px solid ButtonText}
   dialog.cozy button.rocker::after {background:ButtonText}
-  dialog.cozy[open] button.rocker:focus-visible::before {outline-color:Highlight}
 }

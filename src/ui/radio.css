@@ -16,7 +16,6 @@ main[data-relax=true] .scene :is(.stick,.look-hint) {display:none}
 .relax-actions button {font-size:15px}
 .relax-actions button:disabled {opacity:.6}
 .relax .mini .transport {padding:0;width:46px;flex:none}
-.relax .mini button:focus-visible {outline-offset:-4px;outline-color:#ffda7e}
 main[data-reduced=true] .relax {transition:none}
 [data-glass=solid] .relax-actions button, [data-glass=solid] .relax .mini {backdrop-filter:none}
 @media (pointer:coarse),(prefers-reduced-transparency:reduce) {
