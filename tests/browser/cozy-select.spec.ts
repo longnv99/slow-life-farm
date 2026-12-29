@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { boot, settingsGroup } from './support'
 
-for (const [width,height] of [[1366,768],[390,844],[844,390]] as const) {
+for (const [width,height] of [[1366,768],[600,960],[844,390]] as const) {
   const touch=width<1000
   test.describe('CozySelect '+(touch?'mobile ':'')+width,()=>{
     test.use({viewport:{width,height},hasTouch:touch,isMobile:touch})
@@ -13,7 +13,7 @@ for (const [width,height] of [[1366,768],[390,844],[844,390]] as const) {
       await page.locator('.landing [data-return=settings]').click()
       await page.evaluate(()=>document.fonts.ready.then(()=>true))
       await expect(page.getByLabel('Tốc độ nông trại')).toBeDisabled()
-      if(width===390) {
+      if(width<height) {
         const group=page.getByLabel('Nhóm cài đặt').filter({visible:true})
         await group.tap()
         await shot('category')

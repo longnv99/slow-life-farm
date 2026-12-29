@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 11.7C · D159
+
+[Điện thoại và mũi tên](../src/ui/PhoneOverlay.tsx) là SVG nội bộ, dùng lại hình lá và cảnh hiện có. [Ba subset OFL](evidence/11.7c/fonts.json) từ Fontsource 6.0.0 giữ tập ký tự cũ và thêm 평, 폰, 宁, 安. Tổng tăng 380 byte. Không thêm thư viện hay tài nguyên mạng. [Ảnh và video](evidence/11.7c/README.md) chỉ dùng cho review.
+
 ## 11.7B · D158
 
 [Đùi và đầu gối mặc jeans](../src/render/windowSeat.ts) dựng bằng các tiết diện, đường may và màu đỉnh. Dùng chung texture vải thủ tục của nội thất. Đệm, gối, khay gỗ và radio dùng hình học cục bộ. Không thêm tệp runtime, nhạc hay phông chữ. Ba PNG trong `Slow-Life-Ghe-Cua-So.zip` chỉ làm mẫu đối chiếu. [Ảnh WebP từ game](evidence/11.7b/README.md) nằm ngoài bản phát hành.

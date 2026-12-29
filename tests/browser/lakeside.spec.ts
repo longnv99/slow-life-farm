@@ -83,7 +83,7 @@ async function go(page:Page,key:'w'|'a'|'d',to:number) {
   await frames(page,5)
 }
 
-async function windowSeat(page:Page,env:string,mouseLook=false) {
+async function windowSeat(page:Page,env:string,mouseLook=false,size={width:720,height:400}) {
   await trackScene(page)
   await page.addInitScript(({key,controls})=>{
     localStorage.setItem(key,JSON.stringify({schemaVersion:1,savedAt:1,revision:1,data:{
@@ -101,7 +101,7 @@ async function windowSeat(page:Page,env:string,mouseLook=false) {
   const errors:string[]=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error') errors.push(m.text())})
-  await page.setViewportSize({width:720,height:400})
+  await page.setViewportSize(size)
   await page.goto('/?env='+env+'&quality='+(env==='V4'?'medium':'low'))
   await enterFarm(page)
   await waitForWorld(page,true)
@@ -237,10 +237,15 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
 })
 
 test.describe('11.7 window seat touch',()=>{
-  test.use({hasTouch:true,isMobile:true})
-  test('11.7 portrait seat keeps the cushion and restores the landscape view after rotation',async({page},info)=>{
-    test.setTimeout(180000)
-    const errors=await windowSeat(page,'V5')
+  test.use({hasTouch:true,isMobile:true,viewport:{width:844,height:844}})
+  test('11.7C portrait seat, repeated turns and radio resume in place',async({page},info)=>{
+    test.setTimeout(240000)
+    await page.route('/music/playlist.json',r=>r.fulfill({json:[
+      {id:'rain',title:'Mưa lất phất',src:'/music/1.wav',duration:30},
+    ]}))
+    await page.route('/music/1.wav',r=>stream(r,1))
+    const errors=await windowSeat(page,'V5',false,{width:568,height:320})
+    await page.setViewportSize({width:720,height:400})
     await aim(page,-2.12)
     await expect(page.locator('.feedback')).toContainText('Ngồi · Ghế cửa sổ')
     await page.locator('.actions .action').tap()
@@ -248,8 +253,24 @@ test.describe('11.7 window seat touch',()=>{
     await expect.poll(async()=>(await screen(page)).pitch,{timeout:30000}).toBeCloseTo(windowEye.pitch,4)
     const start=await screen(page)
     expect(start.yaw).toBeCloseTo(windowEye.yaw,4)
+    const canvas=await page.locator('canvas').elementHandle()
+    const overlay=page.locator('.phone-overlay:modal')
+    await page.screenshot({path:info.outputPath('seat-before.png')})
     for(const [width,height] of [[390,844],[360,800],[720,400]] as const){
       await page.setViewportSize({width,height})
+      if (width < height) {
+        await expect(overlay).toBeFocused()
+        await page.keyboard.press('e')
+        await page.keyboard.press('Escape')
+        await page.keyboard.press('1')
+        await page.touchscreen.tap(230,200)
+        await page.mouse.move(140,350)
+        await page.mouse.down()
+        await page.mouse.move(275,395)
+        await page.mouse.up()
+        await expect(page.locator('dialog.radio,.pause-grid')).toHaveCount(0)
+        if (width === 390 && process.env.FARM_REVIEW) await page.waitForTimeout(2100)
+      } else await expect(overlay).toHaveCount(0)
       await frames(page,3)
       const next=await screen(page)
       expect(next.x).toBeCloseTo(windowEye.x,4)
@@ -259,6 +280,47 @@ test.describe('11.7 window seat touch',()=>{
       await expect(page.locator('.relax-actions button[aria-pressed]')).toHaveCount(0)
       if (width<height) await page.screenshot({path:info.outputPath('default-seat-'+width+'.png')})
     }
+    // Keep controls awake through a screenshot even on a software renderer.
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.relax:not([inert])')).toBeVisible()
+    await page.screenshot({path:info.outputPath('seat-after.png')})
+    await hitButton(page,'Radio ven hồ',true)
+    const radio=page.locator('dialog.radio:modal')
+    await expect(radio.locator('.transport')).toBeVisible()
+    await hitButton(page,'Phát',true)
+    const audio=()=>page.evaluate(()=>{
+      const streams=(window as unknown as Probe).streams
+      const el=streams[0]!.mediaElement
+      return {paused:el.paused,at:el.currentTime,count:streams.length}
+    })
+    await expect.poll(async()=>(await audio()).at).toBeGreaterThan(.1)
+    for (const playing of [true,false]) {
+      if (!playing) await hitButton(page,'Tạm dừng',true)
+      await radio.locator('.radio-close').focus()
+      const before=await audio()
+      await page.setViewportSize({width:390,height:844})
+      await expect(overlay).toBeFocused()
+      await expect.poll(async()=>(await audio()).paused).toBe(true)
+      const at=(await audio()).at
+      expect(at).toBeGreaterThanOrEqual(before.at)
+      await page.keyboard.press('Escape')
+      await page.keyboard.press('Space')
+      await page.touchscreen.tap(110,270)
+      await frames(page,8)
+      expect((await audio()).at).toBeCloseTo(at,2)
+      await page.setViewportSize({width:667,height:375})
+      await expect(overlay).toHaveCount(0)
+      await expect(radio.locator('.radio-close')).toBeFocused()
+      await expect.poll(async()=>(await audio()).paused).toBe(!playing)
+      if (playing) await expect.poll(async()=>(await audio()).at).toBeGreaterThan(at)
+      else expect((await audio()).at).toBeCloseTo(at,2)
+      expect((await audio()).count).toBe(1)
+    }
+    await hitButton(page,'Đóng',true)
+    await frames(page,4)
+    expect(await canvas.evaluate(el=>el===document.querySelector('canvas'))).toBe(true)
+    expect((await screen(page)).yaw).toBeCloseTo(start.yaw,4)
+    await expect(page.locator('.relax')).toBeVisible()
     expect(errors).toEqual([])
   })
 

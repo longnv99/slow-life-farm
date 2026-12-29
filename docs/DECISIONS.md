@@ -841,3 +841,11 @@ REL-01 kiểm sự kiện mất mạng và thời điểm đóng hộp thoại t
 - Theo yêu cầu mới sau PR #38, gỡ nút chuyển cảnh, trạng thái và hai camera ghép ở D156–157. Mắt ở 30% chiều dài ghế tính từ đầu trái. Thân dọc đệm, chếch nhẹ vào kính, đầu quay thêm 39,5° về phía hồ. Giữ khoảng cách thực, FOV của người chơi và hướng nhìn khi xoay máy.
 - Khi ngồi, người chơi có thể quay đầu để xem riêng bến và radio trên màn hình hẹp. Đùi và đầu gối là hình học trong cảnh. Không lưu tư thế hay thay đổi playlist.
 - [Ảnh và QA](evidence/11.7b/README.md) chỉ trong phạm vi targeted theo chỉ định. Release PARTIAL.
+
+<a id="d159"></a>
+
+### D159 · 11.7C · Chỉ chơi ngang trên điện thoại
+
+Theo yêu cầu sau PR #39, [11.7C](../phases/11.7C-landscape.md) thay yêu cầu chơi và mở Cài đặt trên điện thoại dọc của UI-04. D157 và ảnh dọc 11.7B giữ làm lịch sử. Tablet đủ lớn và desktop vẫn hỗ trợ cửa sổ dọc.
+
+Tách trạng thái chờ xoay khỏi Pause. Dùng hộp thoại trên cùng, tạm ngừng vòng mô phỏng và âm thanh, giữ camera và các bảng đang mở. Không có lệnh khóa hướng, tải lại hay thay đổi schema. Áp dụng [ma trận mới](QUALITY_ASSURANCE.md#mobile-landscape) cho mọi phase sau. [QA targeted](evidence/11.7c/README.md) không đóng gate 11 hoặc 12.

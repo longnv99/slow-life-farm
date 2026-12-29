@@ -7,6 +7,13 @@ function syntheticMouse(event: MouseEvent & {sourceCapabilities?: {firesTouchEve
   return !event.isTrusted || event.sourceCapabilities?.firesTouchEvents
 }
 
+// Screen dimensions in CSS pixels distinguish a small touch device from a
+// narrow desktop window or a tablet in split view.
+export function isPhoneScreen() {
+  const edge = Math.min(screen.width, screen.height) || Math.min(innerWidth, innerHeight)
+  return edge < 600 && (navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches)
+}
+
 export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, look: PointerLook) {
   const controller = new AbortController()
   const { signal } = controller
@@ -219,11 +226,16 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
   window.addEventListener('focusin', event => {
     if (event.target instanceof HTMLElement && !area.contains(event.target)) look.release()
   }, { signal })
-  window.addEventListener('orientationchange', reset, { signal })
-  screen.orientation?.addEventListener('change', reset, { signal })
+  // These events may arrive on either side of the viewport resize.
+  function rotate() {
+    reset()
+    if (isPhoneScreen()) input.interrupted = 'rotation'
+  }
+  window.addEventListener('orientationchange', rotate, { signal })
+  screen.orientation?.addEventListener('change', rotate, { signal })
   let portrait = innerHeight > innerWidth
   window.addEventListener('resize', () => {
-    if (portrait !== (innerHeight > innerWidth)) reset()
+    if (portrait !== (innerHeight > innerWidth)) rotate()
     portrait = innerHeight > innerWidth
   }, { signal })
 

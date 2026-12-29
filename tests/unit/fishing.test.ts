@@ -531,3 +531,24 @@ it('P08 reaches the dock by active tick and accepts slot + hold after a stalled 
   await session.flush()
   expect((await repo.load()).data).toMatchObject({ journal: {}, pendingCatch: null })
 })
+
+it('11.7C rotation keeps charge until a new press and still allows cancellation', () => {
+  const line = new Fishing()
+  run(line, 20, true, true)
+  const {cast, elapsed} = line
+  for (let i = 0; i < 3; i++) {
+    line.suspendCharge()
+    run(line, 120)
+    expect(line).toMatchObject({phase:'Charging', cast, elapsed})
+  }
+  run(line, 5, true, true)
+  expect(line.cast).toBeGreaterThan(cast)
+  run(line, 1)
+  expect(line.phase).toBe('Casting')
+  line.cancel()
+  run(line, 12, true, true)
+  line.suspendCharge()
+  line.interrupt()
+  run(line, 1)
+  expect(line.phase).toBe('Idle')
+})

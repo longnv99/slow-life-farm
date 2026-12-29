@@ -11,7 +11,7 @@ import { expanded } from '../fullFarm'
 const api = 'https://api.open-meteo.com/**'
 for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () => {
   test.use({ hasTouch:touch, isMobile:touch,
-    viewport:touch ? {width:390,height:844} : {width:1366,height:768} })
+    viewport:touch ? {width:844,height:390} : {width:1366,height:768} })
 
   test('08B ENV-02–05 W09–12 consent, rain, creative, offline and reload', async ({ page, context }) => {
     await page.clock.setFixedTime(new Date(now))
@@ -214,7 +214,7 @@ test('REL-01 cold forecast outage and disconnect keep local play available', {ta
   expect(errors).toEqual([])
 })
 
-for (const [width,height] of [[1366,768],[844,390],[390,844]] as const) {
+for (const [width,height] of [[1366,768],[844,390],[768,1024]] as const) {
   const touch = width < 1000
   test.describe('11.6A '+width,()=>{
     test.use({viewport:{width,height},isMobile:touch,hasTouch:touch})

@@ -53,7 +53,7 @@ export class Input {
   canSweep = false
   canFish = false
   rodSelected = false
-  interrupted: boolean | 'pointer' = false
+  interrupted: boolean | 'pointer' | 'rotation' = false
   private usePointer: PointerOwner | undefined
   private keys = new Set<string>()
   private pressed = new Set<Action>()

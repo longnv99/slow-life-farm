@@ -4,6 +4,8 @@
 
 ## Kiểm thử xuyên suốt
 
+Sau 11.7B (PR #39), áp dụng [11.7C](../phases/11.7C-landscape.md) và [QA điện thoại](QUALITY_ASSURANCE.md#mobile-landscape) cho mọi bước tiếp theo. Kiểm gameplay điện thoại ở tư thế ngang.
+
 Áp dụng [D71](DECISIONS.md) và [chiến lược kiểm thử](TEST_STRATEGY.md) cho mọi phiên, kể cả các bước thêm về sau. Ghi commit trước bước đầu khi mở phase. Đóng phase, gate tích hợp 09–11 hoặc milestone dùng base đó để kiểm toàn bộ thay đổi tích lũy, phụ thuộc và [AC](ACCEPTANCE.md). Đối chiếu PASS từng bước với bản hiện tại và bổ sung phần thiếu. Chỉ chạy T3 theo bốn điều kiện trong chiến lược, báo trước lý do. Hạ tầng QA độc lập với chuỗi gameplay, giữ nguyên các dependency và ngoại lệ PB-01–04, PB-05A, PB-05B và PB-06.
 
 ## Kết quả đã ghi nhận

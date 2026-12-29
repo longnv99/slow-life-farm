@@ -2,7 +2,7 @@
 
 **Đích**. Từ cảnh chơi luôn biết đang cầm gì, sẽ tác động vào đâu, đã ghi chưa và cách hủy. Kế thừa [UX_ART](UX_ART.md) và [ma trận](INTERACTION_MATRIX.md). [D131](DECISIONS.md#d131) chốt **Cozy Soft Glass**. [Sáu màn](evidence/10.1/soft-glass/README.md) · [Tất cả token và thành phần](evidence/10.1/soft-glass/system.md) · [Kiểm chứng](evidence/10.1/soft-glass/verification.md). Đã duyệt vòng 2 tại 1ac21a6. [D133](DECISIONS.md#d133) áp dụng giới hạn trong game. [Bản đồ thành phần và phép đo](evidence/10.1/implementation/README.md). Đây là phạm vi cũ. [D134](DECISIONS.md#d134) dùng [63 mẫu](evidence/10.1/refinement/matrix.md) cho toàn bộ bề mặt liên quan.
 
-Ở 1366×768, Tạm dừng 496×538 lệch trái, 2 cột × 3 hàng, Tiếp tục riêng. Túi 902×532, hành động nằm ngoài vùng cuộn. Cài đặt 964×548 gồm Chung, Đồ họa, Âm thanh, Điều khiển, Chuyển động. Dọc dùng bộ chọn. Giới hạn cả hai chiều theo 100dvh và safe area, giữ focus khi lùi từng lớp.
+Ở 1366×768, Tạm dừng 496×538 lệch trái, 2 cột × 3 hàng, Tiếp tục riêng. Túi 902×532, hành động nằm ngoài vùng cuộn. Cài đặt 964×548 gồm Chung, Đồ họa, Âm thanh, Điều khiển, Chuyển động. Cửa sổ dọc được hỗ trợ dùng bộ chọn. Giới hạn cả hai chiều theo 100dvh và safe area, giữ focus khi lùi từng lớp.
 
 | Nhóm | Quy ước | Kiểm thử |
 |---|---|---|
@@ -19,6 +19,6 @@
 3. **Đồ**. Túi từ cảnh bằng một lệnh, sang kho trong cùng panel. Xem tên, tồn hai bên, giá và lượng trước xác nhận. Chuyển, mua và bán có trạng thái chờ, không báo thưởng trước commit. Đang chờ cá chỉ cho cất bớt và quay lại. Sổ bốn tab có trạng thái chưa khám phá.
 4. **Nhà**. Hiển thị thiếu nguyên liệu ngay ở công thức, preview vị trí trang trí cho biết vì sao không hợp lệ. Không che vật đang đặt. Hủy luôn trong tầm và không tốn đồ.
 5. **Dừng**. [Mouse Look](../phases/10.1A-mouse-look.md) trả con trỏ khi mở UI. Escape nhả khóa trước. Sau đóng panel chỉ khóa lại bằng gesture mới. Resume không gọi H17. Menu dừng simulation, có điều khiển, đồ họa, âm, giờ, tiện nghi, lưu và khôi phục. Phân biệt backup luân phiên và trước thay thế. Hiển thị bản sẽ thay, ngày, nguồn và cảnh báo. Hủy mặc định an toàn, không xóa dữ liệu lỗi. Dialog giữ focus, Esc/back đóng lớp trên trước, không nuốt Tab trong panel.
-6. **Chạm**. Joystick, vuốt và action ba ngón độc lập. Cho đổi vị trí, cỡ và reset. Portrait vẫn vào settings. Không để cuộn menu tác động cảnh. Thử trên máy có cả chuột và cảm ứng.
+6. **Chạm**. Joystick, vuốt và action ba ngón độc lập. Cho đổi vị trí, cỡ và reset. Điện thoại dọc chỉ hiện [hướng dẫn xoay](QUALITY_ASSURANCE.md#mobile-landscape) trên nền mờ. Không để cuộn menu tác động cảnh. Thử trên máy có cả chuột và cảm ứng.
 
 10.0 ghi số lần nhấn, thời gian, lỗi và số bước quay lui của từng luồng trước khi sửa. Đếm từ cùng điểm đầu đến cùng kết quả đã lưu, tách thời gian chờ gameplay. Luồng có bước thừa phải ít hơn sau đổi, luồng còn lại không tăng nếu không có lý do an toàn được ghi nhận. Không bỏ xác nhận nhổ, nhập hay reset để giảm bước. Đo lại cùng kịch bản ở 10.5.

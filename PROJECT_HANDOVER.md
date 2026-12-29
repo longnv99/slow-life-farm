@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D159 · 11.7C · Mobile Landscape Only
+
+Từ `b680f25` sau PR #39. Điện thoại chơi ngang từ menu đến khi vào nông trại. [Chuẩn QA các phase sau](docs/QUALITY_ASSURANCE.md#mobile-landscape) thay yêu cầu tối ưu gameplay dọc trên điện thoại. Giữ camera 11.7B và Mobile V3.3. [Bằng chứng và giới hạn](docs/evidence/11.7c/README.md) · Release PARTIAL, còn đối chiếu trên máy thật.
+
 ## D158 · 11.7B · Window Seat Immersion
 
 Từ `main` tại `90e1aa8` sau PR #38. Một góc nhìn thứ nhất từ ghế, quần jeans khi cúi, gối tựa và khay trong tầm với. Cách nghe nhạc và dữ liệu lưu giữ nguyên. [Ảnh, QA targeted và phần chưa kiểm](docs/evidence/11.7b/README.md) · [Hướng dẫn](phases/11.7-lakeside.md). Release PARTIAL, còn đối chiếu trên điện thoại thật.

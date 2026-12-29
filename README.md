@@ -20,6 +20,8 @@ Mở http://127.0.0.1:4173/ và giữ terminal mở. Dùng `npm run dev` khi ph�
 
 ## Chơi lần đầu
 
+Trên điện thoại, xoay ngang để mở menu và chơi. Khi xoay dọc, game tạm dừng và giữ nguyên cảnh. Xoay ngang để tiếp tục. Nếu bạn đã chọn Tạm dừng, hãy nhấn Tiếp tục khi sẵn sàng.
+
 Chọn **Chơi mới** khi chưa có dữ liệu hoặc **Tiếp tục** để mở nông trại. Bắt đầu bên giường, ra hiên hoặc dùng **Đặt lại góc nhìn**. Thử cuốc → hạt → nước → giỏ rồi mang rau đến quầy. Có thể làm bếp, trang trí nhà và xem thành quả trong nhật ký. Trong Cài đặt chọn đồ họa **Tự động** hoặc cố định **Thấp / Vừa / Cao**. Nếu không có WebGL 2, kiểm tra tăng tốc đồ họa hoặc dùng máy hỗ trợ trước khi mở lại.
 
 Bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, rẽ trái tới quầy và kho, rẽ phải tới vườn, nhà kính và sân gà. Đường mòn quanh hồ đi được cả hai chiều.

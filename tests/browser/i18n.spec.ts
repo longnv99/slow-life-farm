@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test'
 import { languages, locales } from '../../src/ui/i18n/locale'
 const labels=['Chơi mới','New game','เกมใหม่','はじめから','새 게임','新游戏','Game baru','Nueva partida','Novo jogo','Nouvelle partie','Neues Spiel']
 
-for(const [width,height] of [[1280,720],[390,844]] as const) {
+for(const [width,height] of [[1280,720],[844,390]] as const) {
   test.describe('LANG-03 '+width,()=>{
-    test.use({viewport:{width,height},hasTouch:width<500,isMobile:width<500,locale:'it-IT'})
+    test.use({viewport:{width,height},hasTouch:width<900,isMobile:width<900,locale:'it-IT'})
     test('switch all languages without navigation and persist in General',async({page})=>{
       test.setTimeout(120000)
       await page.goto('/')
@@ -68,7 +68,7 @@ for(const [width,height] of [[1280,720],[390,844]] as const) {
 import { readFileSync } from 'node:fs'
 import { enterFarm, snapshot } from './support'
 
-for (const [width,height] of [[1280,720],[390,844],[844,390]] as const) {
+for (const [width,height] of [[1280,720],[768,1024],[844,390]] as const) {
   test.describe('LANG-04 '+width,()=>{
     test.use({viewport:{width,height},hasTouch:width<900,isMobile:width<900})
     test('offline farm HUD and round-trip seed transfer in all locales',async({page,context})=>{
@@ -143,3 +143,22 @@ for (const [width,height] of [[1280,720],[390,844],[844,390]] as const) {
     })
   })
 }
+
+test.describe('11.7C translations', () => {
+  test.use({viewport:{width:320,height:568},isMobile:true,hasTouch:true})
+  test('portrait prompt fits all eleven languages at launch', async ({page}) => {
+    await page.addInitScript(() => localStorage.setItem('slow-life.language',new URLSearchParams(location.search).get('lang')!))
+    for (const code of locales) {
+      await page.goto('/?env=V2&lang='+code)
+      const overlay = page.locator('.phone-overlay:modal')
+      const words = code==='vi' ? null : JSON.parse(readFileSync(new URL('../../src/ui/i18n/'+code.split('-')[0]+'.json',import.meta.url),'utf8'))
+      const title = 'Xoay điện thoại để tiếp tục'
+      const note = 'Một góc nhỏ bình yên đang chờ bạn.'
+      await expect(overlay).toHaveAccessibleName(words ? words[title] : title)
+      await expect(overlay).toHaveAccessibleDescription(words ? words[note] : note)
+      await expect(page.locator('html')).toHaveAttribute('lang',code)
+      await page.evaluate(() => document.fonts.ready)
+      expect(await overlay.evaluate(el => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth),code).toBe(true)
+    }
+  })
+})

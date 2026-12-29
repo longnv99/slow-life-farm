@@ -59,6 +59,7 @@
 | 11.6B · Water & Feed Visual Refinement | TARGETED | [D153 · Máng và hồ vịt trước/sau](evidence/11.6b/README.md) · [Final refinement](evidence/11.6b/final/README.md) |
 | 11.7 · Lakeside Relaxation | PR #36, #37 và #38 đã hợp nhất · D157 đạt 10 ca camera targeted · Release PARTIAL | [Góc ghế trên điện thoại dọc](evidence/11.7/portrait.md) · [Góc ngồi và ngắm radio](evidence/11.7/seat.md) · [Ghế, màn chờ và camera](evidence/11.7/hotfix.md) · [D154 · Radio, ghế, trà, mưa và QA](evidence/11.7/README.md) · [Thêm nhạc](../phases/11.7-lakeside.md) |
 | 11.7B · Window Seat Immersion | D158 · Đạt 17 ca unit và 6 ca Chromium targeted · Release PARTIAL | [Tư thế ghế, ba hướng nhìn, cảm ứng và giới hạn](evidence/11.7b/README.md) |
+| [11.7C · Mobile Landscape Only](../phases/11.7C-landscape.md) | D159 · 6 ca Chromium và 1 ca unit targeted đạt · Release PARTIAL | [Chuyển hướng, trạng thái và nhận diện thiết bị](evidence/11.7c/README.md) · [Chuẩn QA mới](QUALITY_ASSURANCE.md#mobile-landscape) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | Hoãn theo D148. Chưa deploy. |
 

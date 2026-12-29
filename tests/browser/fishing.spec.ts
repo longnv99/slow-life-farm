@@ -1,9 +1,10 @@
 import { enterFarm, settingsGroup } from './support'
 import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
-import { openAtPorch, open, waitForCatch, measureScene, saveReader, snapshot, trackScene, walk } from './support'
+import { boot, porch, waitForWorld, openAtPorch, open, waitForCatch, measureScene, saveReader, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
 import { record } from '../../src/fishing/journal'
+import { storage } from '../../src/config'
 
 const folder = process.env.FISH_EVIDENCE ? 'docs/evidence/04/' : 'test-results/fishing/'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -341,4 +342,75 @@ test('G06 switch, cancel, pause via journal, timeout and reload while casting', 
   await expect(button(page, 'Bàn tay')).toHaveAttribute('aria-pressed', 'true')
   expect((await snapshot(page))!.data.journal).toEqual({})
   expect(errors).toEqual([])
+})
+
+test.describe('11.7C casting on a phone', () => {
+  test.use({hasTouch:true, isMobile:true, viewport:{width:667,height:375}})
+  test('holds charge across rotation, waits for deliberate input and preserves Pause', async ({page}) => {
+    test.setTimeout(210000)
+    await trackScene(page)
+    await page.addInitScript(key => localStorage.setItem(key,JSON.stringify({
+      schemaVersion:1,savedAt:1,revision:1,data:{sensitivity:1,wake:false,cameraStill:true},
+    })),storage.settings)
+    const errors = await boot(page,undefined,'V2',true)
+    await enterFarm(page)
+    await waitForWorld(page,true)
+    await porch(page)
+    const overlay = page.locator('.phone-overlay:modal')
+    const portrait = async () => {
+      await page.setViewportSize({width:375,height:667})
+      await expect(overlay).toBeFocused()
+      for (const key of ['Escape','i','1','e','x']) await page.keyboard.press(key)
+      await page.touchscreen.tap(195,470)
+    }
+    const landscape = async () => {
+      await page.setViewportSize({width:667,height:375})
+      await expect(overlay).toHaveCount(0)
+    }
+    await button(page,'Tạm dừng').tap()
+    await expect(page.locator('.pause-grid')).toBeVisible()
+    await portrait()
+    await landscape()
+    await expect(page.locator('dialog.pause:modal')).toBeVisible()
+    await button(page,'Tiếp tục').tap()
+    // Observe the real camera on the way to the dock, allowing software WebGL
+    // to draw each tick without changing the simulation clock.
+    await page.keyboard.down('Shift')
+    await page.keyboard.down('w')
+    try {
+      await page.waitForFunction(() => {
+        const view = (window as Window & {view?:number[]}).view
+        return new DOMMatrix(view).inverse().m43 < -17.7
+      },undefined,{timeout:120000})
+    } finally {
+      await page.keyboard.up('w')
+      await page.keyboard.up('Shift')
+    }
+    await button(page,'Cần câu').tap()
+    const hud = page.locator('.line-hud')
+    await expect(hud).toHaveAttribute('data-phase','Idle')
+    const cdp = await page.context().newCDPSession(page)
+    const b = (await page.locator('.action').boundingBox())!
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2}]})
+    await expect(hud).toHaveAttribute('data-phase','Charging')
+    await portrait()
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    await cdp.detach()
+    const power = await hud.locator('[role=meter]').getAttribute('aria-valuenow')
+    await landscape()
+    await page.evaluate(async () => {
+      for (let i=0;i<6;i++) await new Promise(requestAnimationFrame)
+    })
+    await expect(hud).toHaveAttribute('data-phase','Charging')
+    await expect(hud.locator('[role=meter]')).toHaveAttribute('aria-valuenow',power!)
+    await page.locator('.action').tap()
+    await expect(hud).toHaveAttribute('data-phase','Waiting',{timeout:30000})
+    await portrait()
+    await expect(hud).toHaveAttribute('data-phase','Waiting')
+    await landscape()
+    await expect(hud).toHaveAttribute('data-phase','Waiting')
+    await hud.getByRole('button',{name:'Hủy câu'}).tap()
+    await expect(hud).toHaveAttribute('data-phase','Idle')
+    expect(errors).toEqual([])
+  })
 })

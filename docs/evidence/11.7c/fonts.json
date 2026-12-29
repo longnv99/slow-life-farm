@@ -1,0 +1,23 @@
+{
+  "ko": {
+    "source": "package/files/jua-korean-400-normal.woff2",
+    "version": "6.0.0",
+    "added": "평폰",
+    "size": 62424,
+    "sha256": "94267fa87a8b79fd4966292ef3f2ea9828a7fbcb22b4d6a18387bc870653d47f"
+  },
+  "zh": {
+    "source": "package/files/zcool-kuaile-chinese-simplified-400-normal.woff2",
+    "version": "6.0.0",
+    "added": "宁",
+    "size": 85884,
+    "sha256": "901b8bbb85369be7a30dfa3563f6ad7e9545de6f9449d8c37cbaa4d223d8b84b"
+  },
+  "ja": {
+    "source": "package/files/zen-maru-gothic-japanese-500-normal.woff2",
+    "version": "6.0.0",
+    "added": "安",
+    "size": 113780,
+    "sha256": "ee705f8365ff85f3c47a97c1c9b6cd35943f3f4ed1de548a31fc3db69104a120"
+  }
+}

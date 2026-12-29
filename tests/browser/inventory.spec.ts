@@ -749,7 +749,7 @@ test.describe('Mobile V3.3', () => {
     await expect(page.locator('.entrance h1')).toBeVisible()
     await expect(button(page, 'Tiếp tục')).toBeDisabled()
     await settingsGroup(page, 'Điều khiển')
-    for (const [width,height] of [[926,345],[844,320],[667,285],[390,844],[926,345]] as const) {
+    for (const [width,height] of [[926,345],[844,320],[667,285],[768,1024],[926,345]] as const) {
       await page.setViewportSize({width,height})
       await expect.poll(() => page.locator('.settings').evaluate(dialog => {
         const rect = dialog.getBoundingClientRect()
@@ -811,7 +811,7 @@ test.describe('Mobile V3.3', () => {
     await expect(button(page,'Xem cây')).toBeVisible()
     const sizes = [
       [568,320],[600,285,true],[620,320],[621,320],[667,285,true],[844,320,true],
-      [926,345,true],[320,568],[568,320,true]
+      [926,345,true],[600,960],[568,320,true]
     ] as const
     const geometry = async (mode:'actions'|'inspect'|'seeds') => {
       for (const [width,height,insets=false] of sizes) {
@@ -986,7 +986,7 @@ for (const touch of [false,true]) test.describe(touch ? 'Touch' : 'Mouse', () =>
     }
     const hit = (name:string) => hitButton(page,name,touch)
     if (touch) {
-      for (const [width,height] of [[390,844],[844,390],[667,285],[667,375]] as const) {
+      for (const [width,height] of [[600,960],[844,390],[667,285],[667,375]] as const) {
         await page.setViewportSize({width,height})
         await expect.poll(() => page.locator('.landed .pair button').evaluateAll(nodes => nodes.length === 2 && nodes.every(node=>{
           const r = node.getBoundingClientRect()

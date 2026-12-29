@@ -48,7 +48,7 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     await expect(button(page,'Bình cúc')).toBeVisible()
     await shot('collection')
     if (touch) {
-      for (const [width,height] of [[390,844],[667,375],[1024,768],[1920,1080]] as const) {
+      for (const [width,height] of [[600,960],[667,375],[1024,768],[1920,1080]] as const) {
         await page.setViewportSize({width,height})
         expect(await page.getByRole('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth)).toBe(true)
         await shot('menu-'+width)
