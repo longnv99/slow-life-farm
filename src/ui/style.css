@@ -94,7 +94,9 @@ main:has(.sipping) :is(.aim, footer) { visibility:hidden }
 .hidden :is(header,footer,.place,.aim,.feedback,.actions,.stick,nav button:not(:first-child)) { display:none }
 .hidden nav { opacity:.45 }
 kbd {
-  display: grid; place-items: center; height: 22px; width: 22px; font: 600 12px var(--game-font);
+  display: grid; place-items: center; place-content: center;
+  height: 22px; width: 22px; min-width: max-content; padding: 0 4px;
+  font: 600 12px/1 var(--game-font);
   border: 1px solid #fff9e89c; border-radius: 5px; background: #fff9e816;
 }
 .stick, .touch { display: none }

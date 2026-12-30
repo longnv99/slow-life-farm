@@ -2,6 +2,30 @@
 
 [Cách chơi](../../PLAYING.vi.md#máy-ảnh-và-album) · [Tiêu chí](../../../phases/13.2-instant-camera.md) · [Quyết định D165](../../DECISIONS.md#d165) · [Tải clip MP4](demo.mp4)
 
+## Căn giữa nhãn phím
+
+[Khung ngắm 1902 × 888](finder-keys-1902.webp) · [Khung ngắm 960 × 540](finder-keys-960.webp)
+
+![Phím H, X, E và hai phím mũi tên ở chế độ đảo tay](finder-keys-960.webp)
+
+![Phím Shift và Space trong hàng nút ghế cửa sổ](seat-keys.png)
+
+Trước khi sửa, ô 22 px sau khi trừ viền và đệm chỉ còn 8 px cho chữ. Trong bố cục lớn, dòng chữ lệch xuống 3 px. Khung phím máy ảnh nay co giãn đồng đều theo cỡ chữ, căn giữa trên cả hai trục. Ở các màn hình khác, khung phím có thể mở rộng để chứa tên dài như Space.
+
+Đạt ba ca Chromium theo phạm vi. Đã đo tâm chữ và độ tràn ở cả hai kích thước trong game. Hai ca ghế cửa sổ kiểm tra hiển thị Shift, Space và thao tác sau khi gán lại Space, Tab trên thành phần giao diện thật chạy tách riêng. Lần đầu thành phần thử hiển thị phím mặc định do nạp cấu hình sau khi vẽ. Đã đưa cấu hình vào trước lần vẽ đầu tiên, kiểm lại và chụp đúng hàng nút cố định.
+
+Đã kiểm thêm CSS trên mẫu bố cục của hướng dẫn thao tác, chọn hành động, vật nuôi, chọn đồ uống, ghế, bỏ qua cảnh thức dậy và đổi phím. Không còn tràn ở các mẫu đã đo với phông chữ của 11 ngôn ngữ. Ở 568 × 320 và 844 × 390 giả lập cảm ứng, các nhãn dành riêng cho bàn phím vẫn ẩn. Chưa kiểm máy thật hay trình duyệt ngoài Chromium. Không chạy hồi quy toàn game hoặc benchmark.
+
+Mốc `edece73` có cùng nội dung với `e7262ea` sau khi gộp PR #48. Lệnh kiểm lại theo phạm vi, bỏ qua tham số ghi lý do của từng lượt.
+
+```sh
+npm run test:targeted -- --session photo132keys --workers 1 --suite tests/browser/memory-album.spec.ts --name '13.2 finder keycaps'
+npm run test:targeted -- --session photo132keys --workers 1 --suite tests/browser/lakeside.spec.ts --name 'remapped keys fit the window seat'
+npm run test:targeted -- --session photo132keys --workers 1 --suite tests/browser/lakeside.spec.ts --name 'remapped Space and Tab take priority'
+node_modules/.bin/tsc --noEmit
+node_modules/.bin/eslint --max-warnings 0 tests/browser/memory-album.spec.ts tests/browser/lakeside.spec.ts
+```
+
 ## Cập nhật PR #48
 
 [Ảnh mới, cách thử và giới hạn](album-update.md) · [Nút lật trang 568 × 320](chevron-short.webp) · [Cảnh báo ở 90 ảnh](count-90.webp) · [Album đầy](album-full.webp) · [Ghi chú khi đầy](photo-full.webp) · [Xác nhận xóa](delete.webp) · [Lỗi lưu đồng thời](rescue.webp) · [Cất máy khi đang tải](loading.webp) · [Bản nháp khi đảo tay](draft.webp)

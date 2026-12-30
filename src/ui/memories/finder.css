@@ -23,7 +23,10 @@
 .finder .memory-glass {position:absolute;min-height:46px;box-shadow:0 4px 10px #32220a34,inset 0 1px 1px #fff3cc26}
 .finder .finder-close {left:var(--west);top:var(--top)}
 .finder-close span {font-size:1.4em;color:var(--rim)}
-.finder kbd {font:600 .93em var(--game-font);border:1px solid #f3e9ca80;border-radius:6px;padding:2px 6px;color:inherit}
+.finder kbd {
+  width:max(22px,1.5em); height:max(22px,1.5em); padding:0; font-size:.93em;
+  border-color:#f3e9ca80; border-radius:6px; color:inherit
+}
 .finder .finder-hint {top:var(--top);left:50%;translate:-50% 0;pointer-events:none;white-space:nowrap;min-height:38px}
 .finder-shutter {position:absolute;top:50%;right:max(var(--east),5vw);translate:0 -50%;width:clamp(62px,9.6vmin,92px)}
 .finder-shutter button {

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 import { storage } from '../../src/config'
+import { defaultControls } from '../../src/input/controls'
 import { createFarm } from '../../src/farm/farm'
 import { windowEye } from '../../src/world/cabin'
 import { boot, enterFarm, hitButton, trackScene, waitForWorld } from './support'
@@ -80,6 +81,43 @@ async function album(page: Page) {
     }
   })
 }
+
+test('13.2 finder keycaps center desktop letters and arrows at large and small sizes', async ({page},info) => {
+  test.setTimeout(150000)
+  await page.setViewportSize({width:960,height:540})
+  await page.addInitScript(({key,controls}) => {
+    localStorage.setItem(key,JSON.stringify({schemaVersion:1,savedAt:1,revision:1,
+      data:{sensitivity:1,controls,wake:false,reduction:'on'}}))
+  },{key:storage.settings,controls:{...defaultControls,leftHanded:true}})
+  const errors = await boot(page,createFarm(),'V2',true)
+  await enterFarm(page)
+  await waitForWorld(page,true)
+  await page.keyboard.press('7')
+  await expect(page.getByTestId('camera-frame')).toBeVisible({timeout:30000})
+  for (const [width,height] of [[1902,888],[960,540]] as const) {
+    await page.setViewportSize({width,height})
+    const keys = page.locator('.finder kbd')
+    await expect(keys).toHaveText(['X','H','E','←','→'])
+    await page.evaluate(() => document.fonts.ready)
+    const misaligned = await keys.evaluateAll(nodes => nodes.filter(key => {
+      const range = document.createRange()
+      range.selectNodeContents(key)
+      const text = range.getBoundingClientRect(), box = key.getBoundingClientRect()
+      return key.scrollWidth > key.clientWidth || key.scrollHeight > key.clientHeight ||
+        Math.abs(text.x + text.width/2 - box.x - box.width/2) > 1 ||
+        Math.abs(text.y + text.height/2 - box.y - box.height/2) > 1
+    }).map(key => key.textContent))
+    expect(misaligned).toEqual([])
+    // Restore the hint before taking evidence even on slow software renderers.
+    await page.keyboard.press('h')
+    await page.keyboard.press('h')
+    await expect(page.locator('.finder')).toHaveAttribute('data-hints','true')
+    await page.screenshot({path:info.outputPath('finder-keys-' + width + '.png')})
+  }
+  await page.keyboard.press('x')
+  await expect(page.getByTestId('camera-tool')).toBeVisible()
+  expect(errors).toEqual([])
+})
 
 test('13.2 desktop captures, recovers from quota, fills two spreads and keeps local favorites',async({page},info) => {
   test.setTimeout(360000)
