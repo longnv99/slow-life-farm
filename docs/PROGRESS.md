@@ -65,6 +65,8 @@
 
 ### 13.5 · Realistic Fishing Water & Interactive Fishing HUD
 
+[Bản sửa PR #53](evidence/13.5/fixes/README.md) · [D170](DECISIONS.md#d170). Giữ ba vòng sóng riêng, làm mượt hướng cá và tự ẩn thanh dụng cụ trong lượt câu. T1/P0 targeted từ `5366809`, chờ duyệt và đối chứng trên thiết bị thật.
+
 [D169](DECISIONS.md#d169) · [Phạm vi](../phases/13.5-fishing-water-hud.md) · [Kết quả và giới hạn](evidence/13.5/README.md). Đã triển khai bốn hiệu ứng câu, hồ thu nhỏ, lực ném, đếm ngược và cảnh báo hai đầu dây. T1/P0 targeted trên `7630212` theo yêu cầu. Giữ hai cấp PARTIAL, chờ duyệt và đối chứng máy thật.
 
 ### 13.4 · Cozy Lantern & Outdoor Lighting Overhaul

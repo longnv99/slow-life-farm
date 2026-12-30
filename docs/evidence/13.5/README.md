@@ -1,8 +1,12 @@
 # 13.5 · Sóng nước và HUD câu cá
 
-[Phạm vi](../../../phases/13.5-fishing-water-hud.md) · [D169](../../DECISIONS.md#d169) · [Video Mobile Low 14,75 giây](fishing.mp4)
+[Phạm vi](../../../phases/13.5-fishing-water-hud.md) · [D169](../../DECISIONS.md#d169) · [Video Mobile Low mới](fishing.mp4)
 
-## Hình từ bản production
+**Bản sửa PR #53** · [Ảnh và kiểm tra mới](fixes/README.md) cho các vòng sóng độc lập, hướng bơi và thanh dụng cụ tự ẩn. [Video hiện tại](fishing.mp4) dài 13,83 giây.
+
+## Hình và kết quả trước bản sửa PR #53
+
+Phần dưới ghi nhận mốc `5366809`. [Video gốc 14,75 giây](https://github.com/longnv99/slow-life-farm/blob/5366809aa29be9d4c9a666d40f71ac85de8f6917/docs/evidence/13.5/fishing.mp4) giữ trong lịch sử Git.
 
 | Trước, main `7630212` | Sau, 13.5 |
 | --- | --- |

@@ -12,10 +12,12 @@ export function fishingSpot(p: Pose) {
   return shore >= 0 && shore <= rod.shore
 }
 
-export function along(p: Pose, distance: number, side = 0) {
+export function along(p: Pose, distance: number, side = 0, out: Point = {x:0,z:0}) {
   const s = Math.sin(p.yaw),
     c = Math.cos(p.yaw)
-  return { x: p.x - distance * s + side * c, z: p.z - distance * c - side * s }
+  out.x = p.x - distance * s + side * c
+  out.z = p.z - distance * c - side * s
+  return out
 }
 
 export function openWater(p: Point) {
@@ -26,24 +28,23 @@ export function openWater(p: Point) {
 export function flightTime(distance: number) {
   return 0.71 + distance * 0.041
 }
-export function arc(p: Pose, distance: number, t: number) {
-  return {
-    ...along(p, 1.4 + (distance - 1.4) * t, 0.36 * (1 - t)),
-    y: (1 - t) * (land.level + p.lift + player.eye + 0.28 + 4.905 * flightTime(distance) ** 2 * t),
-  }
+export function arc(p: Pose, distance: number, t: number, out = {x:0,y:0,z:0}) {
+  along(p, 1.4 + (distance - 1.4) * t, 0.36 * (1 - t), out)
+  out.y = (1 - t) * (land.level + p.lift + player.eye + 0.28 + 4.905 * flightTime(distance) ** 2 * t)
+  return out
 }
 
-export function clearCast(p: Pose, distance: number) {
+export function clearCast(p: Pose, distance: number, probe: Point = {x:0,z:0}) {
   if (!fishingSpot(p)) return false
   // Require a clear corridor for retrieval as well as a valid landing.
-  for (let d = rod.min; d < distance; d += 0.24) if (!openWater(along(p, d))) return false
-  if (!openWater(along(p, distance))) return false
+  for (let d = rod.min; d < distance; d += 0.24) if (!openWater(along(p, d, 0, probe))) return false
+  if (!openWater(along(p, distance, 0, probe))) return false
   for (const b of obstacles) {
     const dx = b.x - p.x,
       dz = b.z - p.z
     const d = -dx * Math.sin(p.yaw) - dz * Math.cos(p.yaw)
     if (d < 0 || d > distance + 1) continue
-    const q = along(p, Math.min(distance, d))
+    const q = along(p, Math.min(distance, d), 0, probe)
     if (Math.abs(q.x - b.x) < b.w / 2 + 0.12 && Math.abs(q.z - b.z) < b.d / 2 + 0.12) return false
   }
   return true

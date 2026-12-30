@@ -74,7 +74,7 @@ export function waterShader(level: Graphics['level']) {
   return '#define ' + level.toUpperCase() + '_WATER\n' + noise + varyings + `
   uniform sampler2D reflection;
   uniform vec2 wind, twilight, celestial;
-  uniform vec4 ripple, wake, trail, hooked;
+  uniform vec4 ripples[3], wake, trail, hooked;
   uniform float time;
 
   // Two crossing trains of short wind waves, with an independent capillary
@@ -146,9 +146,12 @@ export function waterShader(level: Graphics['level']) {
     float aa = min(.14,footprint*.24);
     // A splash stays in world space as the fish moves away. Turn the
     // reflection across both sides of each crest, with a darker trough.
-    if (ripple.w > 0.) {
-      vec2 radial = lake-ripple.xy;
-      if (dot(radial,radial) < 5.3) {
+    if (wake.w > 0.) {
+      for (int i=0; i<3; ++i) {
+        vec4 ripple = ripples[i];
+        if (ripple.w <= 0.) continue;
+        vec2 radial = lake-ripple.xy;
+        if (dot(radial,radial) >= 5.3) continue;
         float r = length(radial);
         float t = ripple.z;
         float front = r-(1.46-.24*t)*t + .026*chop.x;

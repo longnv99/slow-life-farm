@@ -945,3 +945,10 @@ Giữ nguyên vị trí cột và vùng va chạm của đèn lối mòn. Bầu 
 Theo [phạm vi 13.5](../phases/13.5-fishing-water-hud.md) trên `7630212`, hồ nhỏ dùng khoảng cách còn lại chia cho độ dài lượt ném. Đây là tỷ lệ từ bến đến điểm rơi của từng lượt. Đồng hồ, cảnh báo và thao tác dùng lại FSM. Vệt chữ V chạy theo chuyển động phao trong không gian hồ, còn tâm sóng lan đứng yên tại điểm va chạm. Không thêm pass, thông số lưu hay thay đổi cân bằng.
 
 [QA](evidence/13.5/README.md) chỉ kiểm phần thay đổi, kể cả bước D theo yêu cầu. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên máy đích. Giữ nguyên các gate và issue cũ.
+
+<a id="d170"></a>
+### D170 · 13.5 · Điều chỉnh trên PR #53
+
+Mỗi đợt cá quẫy cách nhau ít nhất 0,64 giây. Ba vị trí trong bộ nhớ đủ cho mỗi vòng lan và tan trong 1,88 giây. Thân cá, hướng nghiêng phao và vệt chữ V dùng chung hướng đã lọc từ chuyển động trên hồ. Khi ẩn thanh dụng cụ, giữ nguyên phần tử trong bố cục, ngắt tương tác bằng `inert` và chỉ chuyển độ mờ khi không giảm chuyển động. Dùng lại dụng cụ đang chọn khi về Idle.
+
+[QA từ 5366809](evidence/13.5/fixes/README.md) chỉ kiểm phần thay đổi, kể cả bước D. Giữ cả hai cấp nghiệm thu PARTIAL.

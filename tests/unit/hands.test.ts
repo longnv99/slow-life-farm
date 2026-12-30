@@ -1123,6 +1123,76 @@ it.each(['flowers','ornament'])('PF-04 keeps the %s grip without retaining retir
 })
 
 describe('13.5 fishing water', () => {
+  it('keeps three Low impacts at independent origins and recycles only an expired slot', () => {
+    const { rig, session, frame, pose } = scene(5)
+    const tackle = rig.fishing, f = session.fishing
+    pose.z = -18
+    f.origin = {...pose}
+    f.cast = 8
+    f.phase = 'Reeling'
+    f.surge = .7
+    tackle.low = true
+    const slots = [...tackle.ripples]
+    expect(slots).toHaveLength(3)
+    const centers = []
+    for (let i=0; i<3; i++) {
+      session.time = i*.65
+      f.distance = 4-i
+      f.side = .2*i
+      frame()
+      centers.push([tackle.bob.position.x,tackle.bob.position.z])
+      expect(tackle.ripple).toBe(slots[i])
+    }
+    frame(0)
+    expect(slots.map(v=>[v.x,v.y])).toEqual(centers)
+    expect(slots.map(v=>v.z)).toEqual([1.3,.65,0])
+    expect(slots.every(v=>v.w>0)).toBe(true)
+    session.time = 1.9
+    frame()
+    expect(slots.map(v=>v.w>0)).toEqual([false,true,true])
+    session.time = 1.96
+    f.distance = 1
+    frame()
+    expect(tackle.ripple).toBe(slots[0])
+    expect(tackle.ripple.y).toBeCloseTo(tackle.bob.position.z)
+    expect(slots.slice(1).map(v=>[v.x,v.y])).toEqual(centers.slice(1))
+    expect(tackle.drops.count).toBeLessThanOrEqual(12)
+    f.cancel()
+    frame()
+    expect(slots.every((ring,i)=>ring === tackle.ripples[i] && ring.w === 0)).toBe(true)
+  })
+
+  it.each([1/60, 1/12])('limits a near-bank reversal and holds one heading at low speed, dt=%f', dt => {
+    const { rig, session, frame, pose } = scene(5)
+    const { bob, trail, wake } = rig.fishing
+    const f = session.fishing
+    pose.z = -18
+    f.origin = {...pose}
+    f.cast = 8
+    f.distance = 1.5
+    f.phase = 'Reeling'
+    f.surge = .7
+    frame()
+    // A run back out is almost a full 180-degree change in velocity.
+    f.distance += 2*dt
+    f.side = dt*.05
+    session.time += dt
+    frame(dt)
+    const turn = Math.atan2(trail.x,trail.y)
+    expect(turn).toBeGreaterThan(0)
+    expect(turn).toBeLessThanOrEqual(2.4*dt+1e-6)
+    expect(bob.rotation.y).toBeCloseTo(turn,6)
+    expect([wake.x,wake.y]).toEqual([bob.position.x,bob.position.z])
+    const nose = new Vector3(-1,0,0).transformDirection(rig.catchRig.fish!.matrixWorld)
+    expect(Math.atan2(nose.x,nose.z)).toBeCloseTo(turn,5)
+    for (const lateral of [-.1,.1,-.1,.1]) {
+      f.side += lateral*dt
+      session.time += dt
+      frame(dt)
+      expect(Math.atan2(trail.x,trail.y)).toBeCloseTo(turn,6)
+    }
+  })
+
   it('keeps bubbles in the Low pool and clears the near fish on cancel', () => {
     const { rig, session, frame, pose } = scene(5)
     const { fishing } = rig, { drops, hooked, trail } = fishing

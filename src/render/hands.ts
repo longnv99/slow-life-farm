@@ -730,7 +730,7 @@ export function hands() {
     uncover,
     detachRoomProps,
     update,
-    ripple: line.ripple,
+    get ripple() { return line.ripple },
     wake: line.wake,
   }
 }

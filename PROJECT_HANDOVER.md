@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D170 · 13.5 · Bản sửa PR #53
+
+[Video và QA](docs/evidence/13.5/fixes/README.md) trên nhánh hiện tại từ `5366809`. Khi xem lại, chú ý hai tâm sóng ở giây thứ 9–10, cá đổi hướng sát bờ và cần vẫn được chọn sau khi hủy. Giữ Development Acceptance PARTIAL và Release Acceptance PARTIAL.
+
 ## D169 · 13.5 · Realistic Fishing Water & Interactive Fishing HUD
 
 [Phạm vi](phases/13.5-fishing-water-hud.md) · [Ảnh, video và QA](docs/evidence/13.5/README.md). Nền `7630212`. Đối chiếu gợn ở phao, hướng nước bắn, vệt sát bờ và tiến trình hồ nhỏ. Dữ liệu câu, điều khiển, quyết định giữ/thả và world v6 không đổi. Chỉ chạy targeted cho cả bước D. Development Acceptance và Release Acceptance PARTIAL, dừng ở PR chờ duyệt và kiểm máy thật.

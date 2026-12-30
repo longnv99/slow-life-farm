@@ -2,6 +2,8 @@
 
 ## D169 · 13.5 · C04–10 trên GPU và điện thoại thật UNVERIFIED
 
+[Bản sửa PR #53](evidence/13.5/fixes/README.md) cần đối chứng thêm trên máy thật khi nhiều vòng sóng chồng nhau, cá đảo hướng sát bờ và thanh dụng cụ ẩn/hiện trong lúc điều khiển cảm ứng.
+
 [Minh chứng Cloud](evidence/13.5/README.md) dùng kết xuất phần mềm. Trước phát hành, QA cần đối chứng độ rõ của cá dưới nước, giữ/nhả guồng trên Android và iOS ngang, chi phí shader và độ mượt khi Low có mưa, ở Iris Xe và điện thoại đích. Chưa đo FPS, pin hay nhiệt. Giữ nguyên các tồn đọng cũ.
 
 ## D167 · 13.4 · Đèn và thường xuân trên thiết bị thật UNVERIFIED

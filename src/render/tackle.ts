@@ -135,16 +135,41 @@ export function tackle() {
   drops.frustumCulled = dots.frustumCulled = false
   effects.add(dots)
   const matrix = new Object3D()
-  const ripple = new Vector4(),
-    wake = new Vector4()
+  // A crest lasts 1.88 s and a struggle can strike every .64 s. By the
+  // fourth strike the first slot has faded. Never move a live origin.
+  const ripples = Array.from({ length: 3 }, () => new Vector4(0,0,0,0))
+  let nextRipple = 0, ripple = ripples[0]!
+  const wake = new Vector4()
   const trail = new Vector4(0,0,0,0), hooked = new Vector4(), end = new Vector3()
   const sprayBias = new Vector2()
+  const point = new Vector3(), flightPoint = new Vector3()
   let lastSample = 0, heading = 0
   const start = new Vector3(),
     delta = new Vector3()
   let lastSplash = -Infinity
   let struggle: Vector3 | undefined
   let previous: Fishing['phase'] = 'Idle'
+
+  function swim(f: Fishing, dt: number, entered: boolean) {
+    if (entered || dt < 0) {
+      heading = f.origin.yaw
+      trail.w = f.winding ? .46 : 0
+    } else if (dt > 0) {
+      const dx = point.x-wake.x, dz = point.z-wake.y
+      const speed = Math.hypot(dx,dz)/dt
+      // Shortest turn across ±π. Ignore tiny side drift when the reel
+      // stops, ease into motion and cap even a full reversal near shore.
+      if (speed > .14) {
+        const angle = Math.atan2(dx*trail.y-dz*trail.x, dx*trail.x+dz*trail.y)
+        const response = ease((speed-.14)/.48)*(1-Math.exp(-dt*5))
+        const limit = (3.6-1.2*hooked.y)*Math.min(.1,dt)
+        heading += Math.max(-limit, Math.min(limit, angle*response))
+      }
+      trail.w += (Math.min(1,speed*.69)-trail.w)*(1-Math.exp(-dt*9))
+      if (trail.w < .001) trail.w = 0
+    }
+    trail.set(Math.sin(heading), Math.cos(heading), f.surge, trail.w)
+  }
 
   // Shared ballistic pool for entry, struggle, lift and the committed release.
   function spray(x: number, z: number, age: number, power: number, steady: boolean,
@@ -206,11 +231,25 @@ export function tackle() {
     const waiting = state === 'Waiting',
       bite = state === 'Bite'
     const flying = state === 'Casting'
-    ripple.w = wake.w = hooked.y = 0
+    const dt = time-lastSample
+    lastSample = time
+    wake.w = hooked.y = 0
     if (!reeling || slot !== 5) trail.w = 0
     drops.visible = false
     drops.count = 0
-    if (slot !== 5 || !(waiting || bite || reeling)) lastSplash = -Infinity
+    if (slot !== 5 || !(waiting || bite || reeling) || dt < 0) {
+      lastSplash = -Infinity
+      nextRipple = 0
+      ripple = ripples[0]!
+      for (let i=0; i<ripples.length; i++) ripples[i]!.w = 0
+    } else if (dt > 0) {
+      for (let i=0; i<ripples.length; i++) {
+        const ring = ripples[i]!
+        if (ring.w <= 0) continue
+        ring.z += dt
+        if (ring.z >= 1.88) ring.w = 0
+      }
+    }
     effects.visible = slot === 5 && state !== 'Caught'
     const cast = state === 'Idle' ? rod.max : f.cast
     const flight = Math.min(1, f.elapsed / flightTime(cast))
@@ -225,7 +264,7 @@ export function tackle() {
     marker.visible = fishingSpot(p) && (charging || state === 'Idle')
     dots.visible = marker.visible
     if (marker.visible) {
-      const target = along(p, cast)
+      const target = along(p, cast, 0, point)
       const surface = rig.waterHeight(target.x,target.z)
       marker.position.set(target.x, surface+.034, target.z)
       const radius = .19+cast*.026
@@ -239,10 +278,10 @@ export function tackle() {
         rim.needsUpdate = true
         curvedRim = rig.waterHeight !== flat
       }
-      marker.material.color.set(clearCast(p, cast) ? '#ffedaa' : '#ff8359')
+      marker.material.color.set(clearCast(p, cast, flightPoint) ? '#ffedaa' : '#ff8359')
       for (let i = 0; i < dots.count; i++) {
         const t = (i+1)/(dots.count+1)
-        const q = arc(p, cast, t)
+        const q = arc(p, cast, t, flightPoint)
         matrix.position.set(q.x, q.y+t*surface, q.z)
         matrix.scale.setScalar(0.016 + i * cast * 0.000125)
         matrix.updateMatrix()
@@ -256,9 +295,10 @@ export function tackle() {
     const dip = bite ? ease(f.elapsed * 10) * (steady ? .146 : .158 + .034 * Math.sin(f.elapsed * 12))
       : reeling ? .042*pull + .054*f.surge : 0
     const reach = 1.75 + ((f.cast - 1.75) * f.distance) / f.cast
-    const q = along(f.origin, reach, reeling ? f.side : 0)
-    const point = openWater(q) ? q : along(f.origin, Math.max(rod.min, reach))
-    const pos = flying ? arc(f.origin, cast, flight) : { ...point, y: wave - dip }
+    along(f.origin, reach, reeling ? f.side : 0, point)
+    if (!openWater(point)) along(f.origin, Math.max(rod.min, reach), 0, point)
+    point.y = wave - dip
+    const pos = flying ? arc(f.origin, cast, flight, flightPoint) : point
     // Match the preview's launch and landing heights. The thread follows
     // the transformed eye of the float, including its independent bite dip.
     bob.position.set(pos.x, pos.y+rig.waterHeight(point.x,point.z)*(flying ? flight : 1), pos.z)
@@ -268,8 +308,15 @@ export function tackle() {
     bob.scale.set(width,height,width)
     if (!flying) bob.position.y -= dip * (size - 1)
     const settle = waiting && !steady ? .29*Math.exp(-f.elapsed*4)*Math.sin(f.elapsed*15) : 0
-    bob.rotation.z = settle+(steady ? 0 : .085*Math.sin(time*3.8))-(reeling ? f.side*.52 : 0)
-    bob.rotation.x = reeling ? .09 + .34*pull : bite ? .19 : 0
+    if (reeling) {
+      // Length, visibility, lateral tail stroke, warm flank pigment.
+      hooked.set(.295*(.84+.008*f.force), ease((4.8-f.distance)/2.1),
+        steady ? 0 : Math.sin(f.elapsed*17)*(.07+.1*f.surge), f.species === 'carp' ? 1 : 0)
+      swim(f,dt,entered)
+    }
+    // Lean into the same heading as the fish before solving the line eye.
+    bob.rotation.set(reeling ? .09 + .34*pull : bite ? .19 : 0, reeling ? heading : 0,
+      settle+(steady ? 0 : .085*Math.sin(time*3.8)), 'YXZ')
     grip.updateWorldMatrix(true, false)
     bail.localToWorld(start.set(-.8 * .041, .6 * .041, 0))
     points.setXYZ(0, start.x, start.y, start.z)
@@ -295,31 +342,8 @@ export function tackle() {
     thread.update()
     if (flying || !openWater(pos)) {
       trail.w = 0
+      hooked.y = 0
       return
-    }
-    if (reeling) {
-      // Follow the displayed trajectory, including lateral runs and bank
-      // clamping. Do not turn or advance the wake during a paused frame.
-      const dt = time-lastSample
-      const dx = pos.x-wake.x, dz = pos.z-wake.y
-      const distance = Math.hypot(dx,dz)
-      if (entered || dt < 0) {
-        heading = f.origin.yaw
-        trail.w = f.winding ? .46 : 0
-      } else if (dt > 0) {
-        const speed = distance/dt
-        if (speed > .045) {
-          const angle = Math.atan2(dx,dz)-heading
-          heading += Math.atan2(Math.sin(angle),Math.cos(angle))*(1-Math.exp(-dt*12))
-        }
-        trail.w += (Math.min(1,speed*.69)-trail.w)*(1-Math.exp(-dt*9))
-        if (trail.w < .001) trail.w = 0
-      }
-      lastSample = time
-      trail.set(Math.sin(heading), Math.cos(heading), f.surge, trail.w)
-      // Length, visibility, lateral tail stroke, warm flank pigment.
-      hooked.set(.295*(.84+.008*f.force), ease((4.8-f.distance)/2.1),
-        steady ? 0 : Math.sin(f.elapsed*17)*(.07+.1*f.surge), f.species === 'carp' ? 1 : 0)
     }
     const burst = reeling && f.surge > .23 && time-lastSplash >= .64
     if (burst) struggle = bob.position
@@ -335,15 +359,17 @@ export function tackle() {
         sprayBias.set(side*trail.y-.53*trail.x,-side*trail.x-.53*trail.y)
       } else sprayBias.set(0,0)
       lastSplash = time - (reeling ? 0 : f.elapsed)
-      ripple.set(pos.x,pos.z,0,power)
+      ripple = ripples[nextRipple]!
+      nextRipple = (nextRipple+1) % ripples.length
+      const elapsed = time-lastSplash
+      ripple.set(pos.x,pos.z,elapsed,elapsed < 1.88 ? power : 0)
     }
     const age = time-lastSplash
-    ripple.z = Number.isFinite(age) ? age : 0
-    ripple.w = age < 1.88 ? power : 0
     wake.set(pos.x,pos.z,reeling ? f.side : 0,reeling ? 1.42+f.surge : bite ? 1.86 : .46)
     if (bite || age < .65) spray(ripple.x,ripple.y,age,power,steady,sprayBias,bite,dropScale)
   }
   const flat: (x: number, z: number) => number = () => 0
-  const rig = { flat, waterHeight: flat, low: false, hooked, get struggle() { return struggle }, effects, grip, reelSeat, bail, crank, knob, update, ripple, wake, trail, bob, eyes, points, drops, landing }
+  const rig = { flat, waterHeight: flat, low: false, hooked, get struggle() { return struggle }, effects, grip, reelSeat, bail, crank, knob, update,
+    ripples, get ripple() { return ripple }, wake, trail, bob, eyes, points, drops, landing }
   return rig
 }

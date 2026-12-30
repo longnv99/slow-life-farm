@@ -2,6 +2,8 @@
 
 ## 13.5 · Hồ thu nhỏ và nước câu cá
 
+[Bản sửa PR #53](evidence/13.5/fixes/README.md) tái sử dụng shader hồ, lưới cá, phao và bộ hạt. Không thêm tài nguyên vào game. Ảnh và video cập nhật ghi trực tiếp từ bản production.
+
 [Hồ](../src/ui/cozy/fishing-lake.svg) là SVG gốc 4.394 byte với bến, đồi, thông và phản chiếu, dùng làm nền tĩnh. Phao vẽ bằng CSS. Dùng lại Mali, các ảnh rod, cancelGold, reelIn và fish của Cozy, cùng lưới cá và hạt có sẵn. Hình cá chìm, sóng và vệt kéo do shader hồ tạo. Cùng quyền với mã nguồn. ZIP chỉ tham khảo, không nhập vào game. [Minh chứng](evidence/13.5/README.md) lấy từ bản production, ngoài dist.
 
 ## 13.4 · Đèn ngoài trời và thường xuân

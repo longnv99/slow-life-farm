@@ -263,7 +263,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       time: waterTime,
       trains: { value: waves.trains },
       subdivision: { value: waves.subdivision },
-      ripple: { value: rig.ripple },
+      ripples: { value: rig.fishing.ripples },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },
       hooked: { value: rig.fishing.hooked },
