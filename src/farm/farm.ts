@@ -11,6 +11,7 @@ import {
   type Weather,
 } from './config'
 import { advanceHerd, createHerd, validHerd, type Herd } from '../animals/herd'
+import { strayCat, validCat, type CatBond } from '../companion/bond'
 import { ids } from '../fishing/config'
 import { validJournal, type Catch, type Journal } from '../fishing/journal'
 
@@ -33,6 +34,7 @@ export type Plot = {
 export type { Inventory } from '../inventory/items'
 export { slots } from '../inventory/items'
 export type Farm = {
+  cat: CatBond
   homestead: Homestead
   unlocks: { outside: number; greenhouse: boolean; goat: boolean; sheep: boolean; cow: boolean }
   journal: Journal
@@ -68,6 +70,7 @@ export function createFarm(): Farm {
   for (let n = 1; n <= b.plots; n++) plots['plot-' + n] = empty('plot-' + n)
   for (const id of starter) inventory[seed(id)] = b.seeds
   return {
+    cat: strayCat(),
     homestead: emptyHomestead(),
     unlocks: { outside: b.plots, greenhouse: false, goat: false, sheep: false, cow: false },
     plots,
@@ -219,6 +222,7 @@ export function validFarm(value: unknown): value is Farm {
     !count(f.money) ||
     !f.plots ||
     !validHerd(f.herd, f.activeSeconds) ||
+    !validCat(f.cat) ||
     !f.unlocks ||
     !count(f.unlocks.outside) ||
     f.unlocks.outside < b.plots ||

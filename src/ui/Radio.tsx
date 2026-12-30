@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Paw } from './Companion'
 import type { Radio } from '../audio/radio'
 import type { Input } from '../input/input'
 import { keyName } from '../input/controls'
@@ -114,7 +115,8 @@ export function Player({radio,close,low}:Props & {close:()=>void;low:boolean}) {
   </dialog>
 }
 
-export function Relax({radio,input,open,sipping,dialog}:Props & {
+export function Relax({radio,input,open,sipping,dialog,seatCat,stroking}:Props & {
+  seatCat:boolean; stroking:boolean
   input:Input; open:()=>void; sipping:boolean; dialog:boolean
 }) {
   const root=useRef<HTMLDivElement>(null)
@@ -149,7 +151,7 @@ export function Relax({radio,input,open,sipping,dialog}:Props & {
       // Explicit seat bindings take precedence, including Space and Tab.
       // Shift+Tab still gives keyboard users a way to cycle backward.
       if (!(e.key==='Tab' && e.shiftKey) &&
-          (action==='slot1' || action==='slot2' || action==='act' || action==='cancel')) {
+          (action==='slot1' || action==='slot2' || (action==='slot3' && node.querySelector('[data-pet]')) || action==='act' || action==='cancel')) {
         e.preventDefault()
         if (e.repeat) return
         if (action==='slot1') {
@@ -157,6 +159,7 @@ export function Relax({radio,input,open,sipping,dialog}:Props & {
           opener?.focus()
           opener?.click()
         }
+        else if (action==='slot3') node.querySelector<HTMLButtonElement>('[data-pet]')?.click()
         else input.send(action==='slot2'?'tea':'stand')
       } else if (e.key==='Tab') {
         const buttons=Array.from(node.querySelectorAll<HTMLButtonElement>('button:enabled'))
@@ -188,7 +191,10 @@ export function Relax({radio,input,open,sipping,dialog}:Props & {
       {!dialog && track && <Toggle radio={radio} active={playing || pending}/>}
     </div>
     <div className="relax-actions">
-      <button disabled={sipping} onClick={()=>input.send('tea')} aria-label={t('Uống trà')}>
+      {seatCat && <button data-pet disabled={sipping || stroking} onClick={()=>input.send('petCat')} aria-label={t('Vuốt ve')}>
+        <Paw/><span>{t('Vuốt ve')}</span><kbd className="keyboard">{keyName(keys.slot3)}</kbd>
+      </button>}
+      <button disabled={sipping || stroking} onClick={()=>input.send('tea')} aria-label={t('Uống trà')}>
         <Glyph name="tea"/><span>{t('Uống trà')}</span><kbd className="keyboard">{keyName(keys.slot2)}</kbd>
       </button>
       <button onClick={()=>input.send('stand')} aria-label={t('Đứng lên')}>

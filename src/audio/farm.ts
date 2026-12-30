@@ -1,3 +1,7 @@
+import { createPurrBuffer, purr } from './purr'
+import { CatVoice } from './catVoice'
+import type { CatAgent } from '../companion/ai'
+import { meowMouth } from '../companion/voice'
 import { MenuMusic } from './menuMusic'
 import { Radio } from './radio'
 import { defaultMix, Mixer, type Mix } from './mixer'
@@ -43,6 +47,38 @@ const sounds = {
 } as const
 
 export class FarmAudio {
+  private catOutput?: GainNode
+  private catInside = false
+  private rumbleBuffer?: AudioBuffer
+  private rumble?: ReturnType<typeof purr>
+  private catVoice?: CatVoice
+  catSound(volume: number, cat?: CatAgent, time = 0) {
+    if (!cat || this.muted || !this.mix.sfx || !this.bus || this.context?.state !== 'running') {
+      this.rumble?.(0)
+      delete this.rumble
+      this.catVoice?.stop()
+      return cat?.mode === 'watch' ? meowMouth(cat.replyTime-.28) : 0
+    }
+    // The herd bus follows outdoor exposure at the listener. Switch only
+    // the cat when crossing the threshold, including any voice already playing.
+    const inside = cat.onSeat || cat.indoors
+    if (!this.catOutput || this.catInside !== inside) {
+      if (this.catOutput) this.catOutput.disconnect()
+      else this.catOutput = this.context.createGain()
+      this.catOutput.connect(inside ? this.bus.sfx : this.bus.herd)
+      this.catInside = inside
+    }
+    if (volume) {
+      this.rumbleBuffer ??= createPurrBuffer(this.context)
+      this.rumble ??= purr(this.context,this.catOutput,this.rumbleBuffer)
+      this.rumble(volume)
+    } else if (this.rumble) {
+      this.rumble(0)
+      delete this.rumble
+    }
+    this.catVoice ??= new CatVoice(this.context,this.catOutput)
+    return this.catVoice.update(cat,time)
+  }
   private prepared?: AudioContext
   private context?: AudioContext
   private noise?: AudioBuffer
@@ -83,7 +119,7 @@ export class FarmAudio {
   configure(mix: Mix) {
     this.mix = mix
     if (this.muted) this.menuMusic.pause()
-    if (this.muted || !mix.sfx) this.stopServing()
+    if (this.muted || !mix.sfx) {this.stopServing();this.catSound(0)}
     this.bus?.apply(mix)
   }
 
@@ -139,6 +175,7 @@ export class FarmAudio {
   }
 
   pause() {
+    this.catSound(0)
     this.menuMusic.pause()
     this.radio.suspend()
     this.stopServing()
@@ -146,13 +183,18 @@ export class FarmAudio {
   }
 
   dispose() {
+    this.catSound(0)
     this.menuMusic.dispose()
     this.radio.dispose()
     this.stopBlanket()
     this.stopServing()
+    this.catOutput?.disconnect()
+    delete this.catOutput
+    delete this.rumbleBuffer
     void (this.context ?? this.prepared)?.close()
     delete this.context
     delete this.prepared
+    delete this.catVoice
     delete this.noise
     delete this.feet
     delete this.bus

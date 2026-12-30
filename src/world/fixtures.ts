@@ -19,15 +19,29 @@ function hinge(b: Body, t: number) {
   b.z = entry.z + Math.sin(b.yaw)*b.w/2
 }
 
+// The useful width of the passage changes as the outer corner swings
+// towards the table. Both the cat and the door use the same live geometry.
+const coffeeTable = bodies.find(b => b.id === 'coffee-table')!
+const tableEdge = coffeeTable.z - coffeeTable.d/2
+function tipZ(b: Body) {
+  const yaw = b.yaw ?? 0
+  return b.z + (b.w*Math.sin(yaw) + b.d*Math.cos(yaw))/2
+}
+
+const catWaitSeconds = 5, exitSeconds = 3
+
 export class Panel {
   readonly body: Body
   private sample: Body
   private duration: number
   private place: (b: Body, t: number) => void
   private settled = false
+  private catWait = 0
+  private waitLimit = catWaitSeconds
   progress = 0
   open = false
   blocked = false
+  waitingForCat = false
 
   constructor(body: Body, seconds: number, place: (b: Body, t: number) => void) {
     this.body = body
@@ -41,12 +55,12 @@ export class Panel {
     this.open = this.settled = open
     this.progress = Number(open)
     this.place(this.body, this.progress)
-    this.blocked = false
+    this.blocked = this.waitingForCat = false
   }
 
   cancel() {
     this.open = this.settled
-    this.blocked = false
+    this.blocked = this.waitingForCat = false
   }
 
   get moving() { return this.progress !== Number(this.open) }
@@ -72,14 +86,71 @@ export class Panel {
   toggle(eye: Point, agents: readonly Point[]) {
     if (this.obstructed(Number(!this.open), eye, agents)) return false
     this.open = !this.open
-    this.blocked = false
+    this.blocked = this.waitingForCat = false
     return true
   }
 
-  step(dt: number, eye: Point, agents: readonly Point[]) {
+  // A companion in the sweep needs a clear exit from the whole arc. Moving
+  // behind it a step at a time can pin it against the hearth.
+  sweeps(cat: Point, end = Number(this.open)) {
+    const samples = Math.ceil(Math.abs(end-this.progress)*96)
+    const clearance = Math.min(gap(cat.x, cat.z, this.body), (player.radius+.025)**2)
+    for (let i = 1; i <= samples; i++) {
+      this.place(this.sample, smooth(this.progress + (end-this.progress)*i/samples))
+      if (gap(cat.x, cat.z, this.sample) < clearance - 1e-10) return true
+    }
+    return false
+  }
+
+  // Behind a fully open cabin door the hearth and coffee table form a
+  // pocket too narrow to walk out of. Leave towards the room, not the hinge.
+  clearExit(p: Point) {
+    if (this.body.id === 'door' && this.open && p.x > entry.x + entry.leaf/2 && p.z > entry.z) return false
+    return !this.sweeps(p)
+  }
+
+  get escapeLaneZ() {
+    if (this.body.id !== 'door' || !this.open) return
+    const edge = tipZ(this.body)
+    if (tableEdge - edge > 2*player.radius) return (edge + tableEdge)/2
+  }
+
+  // If the player steps aside late, give the cat time to turn and walk
+  // around the leaf. Repeated replans cannot extend the wait indefinitely.
+  allowCatExit() {
+    if (this.body.id !== 'door') return
+    this.waitLimit = Math.min(catWaitSeconds + exitSeconds, Math.max(this.waitLimit, this.catWait + exitSeconds))
+  }
+
+  step(dt: number, eye: Point, agents: readonly Point[], cat?: Point) {
     if (!this.moving) return false
     const next = clamp(this.progress + (this.open ? dt : -dt)/this.duration)
-    this.blocked = this.obstructed(next, eye, agents)
+    const wasWaiting = this.waitingForCat
+    let end = wasWaiting ? Number(this.open) : next
+    if (cat && !wasWaiting && this.body.id === 'door' && this.open) {
+      // Check the remaining swing once, just before the passage gets too
+      // narrow. Waiting for contact here could seal the cat behind the leaf.
+      const limit = tableEdge - 2*(player.radius + .025)
+      if (tipZ(this.body) < limit) {
+        this.place(this.sample, smooth(next))
+        if (tipZ(this.sample) >= limit) end = 1
+      }
+    }
+    this.waitingForCat = !!cat && this.sweeps(cat, end)
+    if (this.waitingForCat && this.body.id === 'door' && this.open !== this.settled) {
+      if (!wasWaiting) {
+        this.catWait = 0
+        this.waitLimit = catWaitSeconds
+      }
+      this.catWait += dt
+      // A completely occupied exit must not wedge the door indefinitely.
+      // Cancel only once. The normal sweep checks also apply on the way back.
+      if (this.catWait >= this.waitLimit) {
+        this.cancel()
+        return false
+      }
+    }
+    this.blocked = this.waitingForCat || this.obstructed(next, eye, agents)
     if (this.blocked) return false
     this.progress = next
     if (!this.moving) this.settled = this.open
@@ -178,7 +249,7 @@ export class Fixtures {
     this.crackle = inside && this.fire ? clamp(1-Math.hypot(eye.x-hearth.x,eye.z-hearth.z)/7) : 0
   }
 
-  step(dt: number, time: number, eye: Pose, agents: readonly Point[], open: boolean) {
+  step(dt: number, time: number, eye: Pose, agents: readonly Point[], open: boolean, cat?: Point) {
     this.time = time
     this.room(dt,eye)
     const cup = this.drink
@@ -194,7 +265,7 @@ export class Fixtures {
 
     this.gate.open = open
     for (const panel of this.panels) {
-      if (panel.step(dt, eye, agents) && !panel.moving) this.cue(panel.body, 'wood')
+      if (panel.step(dt, eye, agents, cat) && !panel.moving) this.cue(panel.body, 'wood')
     }
     if (this.gesture && time - this.gesture.start > .48 &&
         !this.panels.some(p => p.body === this.gesture?.body && p.moving && !p.blocked)) delete this.gesture
@@ -348,7 +419,7 @@ export class Fixtures {
     eye.pitch += (pitch + Math.max(-.58, Math.min(.58, eye.pitch-r.pitch)) - eye.pitch)*t
   }
 
-  aim(pose: Pose) {
+  aim(pose: Pose, cat?: Point) {
     const b = this.preview
     if (!b) return
     const distance = Math.min(player.reach, (player.eye + pose.lift - b.h/2) / Math.max(.01, -Math.tan(pose.pitch)))
@@ -368,18 +439,19 @@ export class Fixtures {
       : b.x+w > entry.x-entry.width/2 && b.x-w < entry.x+entry.width/2 && b.z-d < entry.z+entry.leaf+.1 ? 'Vướng lối cửa'
       : !clearPlacement(pose, b, nearby(pose.x, pose.z), this.bodies, this.flowers) ? 'Có vật che vị trí đặt'
       : gap(pose.x, pose.z, b) < (player.radius+.08)**2 ? 'Lùi khỏi vị trí đặt'
-      : nearby(b.x, b.z).some(o => Math.abs(o.x-b.x) < w+o.w/2 && Math.abs(o.z-b.z) < d+o.d/2)
+      : (cat && gap(cat.x, cat.z, b) < player.radius**2) ||
+        nearby(b.x, b.z).some(o => Math.abs(o.x-b.x) < w+o.w/2 && Math.abs(o.z-b.z) < d+o.d/2)
         ? 'Vị trí đã có vật' : ''
   }
 
-  rotate(pose: Pose) {
+  rotate(pose: Pose, cat?: Point) {
     this.turning = (this.turning + Math.PI/2) % (2*Math.PI)
-    this.aim(pose)
+    this.aim(pose, cat)
     this.contacts.local(this.preview!, 'click', this.time, 0)
   }
 
-  place(pose: Pose, press: number) {
-    this.aim(pose)
+  place(pose: Pose, press: number, cat?: Point) {
+    this.aim(pose, cat)
     if (!this.preview || this.reason) return this.reason
     Object.assign(this.flowers, this.preview)
     delete this.preview

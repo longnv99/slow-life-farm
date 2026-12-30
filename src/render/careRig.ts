@@ -278,5 +278,22 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       flow.instanceMatrix.needsUpdate = true
     }
   }
-  return { update, palm, kit }
+  function strokeCat(crown: Object3D, age: number, steady: boolean) {
+    hand = right
+    const weight = progress(age/.43) * progress((2-age)/.48)
+    const stroke = steady ? .5 : .5 - .5*Math.cos(2*Math.PI*progress((age-.35)/1.27))
+    crown.getWorldPosition(point)
+    // Keep the palm above the ears on approach. Travel from brow to nape
+    // in head space, even as the cat turns to nuzzle the fingers.
+    normal.copy(up)
+    crown.localToWorld(target.set(.012,.02,.034 - .069*stroke))
+    target.y += .09*Math.sin(Math.PI*weight)
+    reach(weight, .42 + .13*stroke, -.14, 1.5, .14 + .13*stroke, 'stroke')
+    if (weight > .9) {
+      point.y -= .07
+      right.root.worldToLocal(point)
+      right.stroke(point,.07,right.socket)
+    }
+  }
+  return { update, palm, kit, strokeCat }
 }

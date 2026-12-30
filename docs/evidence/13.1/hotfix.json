@@ -1,0 +1,545 @@
+{
+  "base": "83def50ce19e34325c5f1b66ed90f0d8edb46b02",
+  "session": "bugfix46",
+  "results": [
+    {
+      "id": "run-VAeQN8",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-navigation.test.ts --name '13.1 hotfix' --reason 'Confirm partial door progress and rejected alternate approaches using the original AI on 83def50' --diagnostic",
+      "passed": 0,
+      "failed": 2
+    },
+    {
+      "id": "run-WOGyBV",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-bond.test.ts --name '13.1 hotfix' --reason 'Isolate adoption rollback when an inventory write overlaps a cat save on PR head 83def50' --diagnostic",
+      "passed": 0,
+      "failed": 2
+    },
+    {
+      "id": "run-m9omiI",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-navigation.test.ts --name '13.1 hotfix' --reason 'Recheck VAeQN8 after adding bounded escape routes and multiple approach goals. Include blocked exit then retry.'",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "run-hjjBfs",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-bond.test.ts --name '13.1 hotfix' --reason 'Recheck WOGyBV. Both rollback paths now restore the latest committed relationship.'",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "run-BMlyC8",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-interaction.test.ts --name '13.1 hotfix audio' --reason 'Cabin SFX output and buffer lifetime across strokes, mute and teardown'",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "run-9LjMhf",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/inventory.test.ts --name 'serializes a single accepted order' --reason 'Failed inventory exchange now restores cat from committed save. Check rejection and duplicate submission'",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "run-lsoaPr",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-bond.test.ts --name '13.1 cat blocks read-only' --reason 'Ordinary save failure now shares the relationship rollback helper'",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "run-cN7FfF",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-navigation.test.ts --name '13.1 cat yields to' --reason 'Check original moving door clearance with new escape handling'",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "run-emij30",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-navigation.test.ts --name '13.1 cat waits outside' --reason 'Reacquire an approach after a closed door opens'",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "run-OuFAs5",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-navigation.test.ts --name '13.1 cat runs to greet' --reason 'Homecomings share the new call route planner'",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "run-UzmqXA",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-navigation.test.ts --name '13.1 cat routes every' --reason 'Turn compression was extracted for shared use by panel escape and normal routes'",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "run-JwMyK6",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-interaction.test.ts --name '13.1 cat purr' --reason 'Check amplitude and loop boundary after filling the cached buffer in place'",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "run-7xr8G2",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/unit/cat-interaction.test.ts --name '13.1 cat voice' --reason 'Shared voice output must preserve source releases and meow synchronization'",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "run-SimCvh",
+      "command": "npm run test:targeted -- --session bugfix46 --workers 1 --suite tests/browser/companion.spec.ts --name '13.1 hotfix keeps Call cat' --reason 'Check all nine Pause button faces and target centres, call the cat and resume via native touch on 844x390 and 568x320'",
+      "passed": 1,
+      "failed": 0,
+      "hardware": false
+    }
+  ],
+  "cabinDoor": [
+    {
+      "hz": 30,
+      "minDist": 0.3684,
+      "invalidSteps": 0,
+      "events": [
+        {
+          "seconds": 0.0333,
+          "state": "sit opening",
+          "progress": 0.0463,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 0.4333,
+          "state": "sit waiting",
+          "progress": 0.5556,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 0.5333,
+          "state": "yield waiting",
+          "progress": 0.5556,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 2,
+          "state": "yield opening",
+          "progress": 0.6019,
+          "x": 2.2071,
+          "z": 4.1672
+        },
+        {
+          "seconds": 2.0667,
+          "state": "sit opening",
+          "progress": 0.6944,
+          "x": 2.205,
+          "z": 4.17
+        },
+        {
+          "seconds": 2.3,
+          "state": "sit open",
+          "progress": 1,
+          "x": 2.205,
+          "z": 4.17
+        },
+        {
+          "seconds": 5.0333,
+          "state": "yawn open",
+          "progress": 1,
+          "x": 2.205,
+          "z": 4.17
+        }
+      ]
+    },
+    {
+      "hz": 60,
+      "minDist": 0.3438,
+      "invalidSteps": 0,
+      "events": [
+        {
+          "seconds": 0.0167,
+          "state": "sit opening",
+          "progress": 0.0231,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 0.4333,
+          "state": "sit waiting",
+          "progress": 0.5787,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 0.5167,
+          "state": "yield waiting",
+          "progress": 0.5787,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 1.9833,
+          "state": "yield opening",
+          "progress": 0.6019,
+          "x": 2.214,
+          "z": 4.158
+        },
+        {
+          "seconds": 2.0667,
+          "state": "sit opening",
+          "progress": 0.7176,
+          "x": 2.205,
+          "z": 4.17
+        },
+        {
+          "seconds": 2.2833,
+          "state": "sit open",
+          "progress": 1,
+          "x": 2.205,
+          "z": 4.17
+        },
+        {
+          "seconds": 5.0167,
+          "state": "yawn open",
+          "progress": 1,
+          "x": 2.205,
+          "z": 4.17
+        }
+      ]
+    },
+    {
+      "hz": 120,
+      "minDist": 0.3438,
+      "invalidSteps": 0,
+      "events": [
+        {
+          "seconds": 0.0083,
+          "state": "sit opening",
+          "progress": 0.0116,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 0.425,
+          "state": "sit waiting",
+          "progress": 0.5787,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 0.4833,
+          "state": "yield waiting",
+          "progress": 0.5787,
+          "x": 2.805,
+          "z": 3.37
+        },
+        {
+          "seconds": 1.95,
+          "state": "yield opening",
+          "progress": 0.5903,
+          "x": 2.2158,
+          "z": 4.1556
+        },
+        {
+          "seconds": 2.0333,
+          "state": "sit opening",
+          "progress": 0.706,
+          "x": 2.205,
+          "z": 4.17
+        },
+        {
+          "seconds": 2.25,
+          "state": "sit open",
+          "progress": 1,
+          "x": 2.205,
+          "z": 4.17
+        },
+        {
+          "seconds": 5.075,
+          "state": "yawn open",
+          "progress": 1,
+          "x": 2.205,
+          "z": 4.17
+        }
+      ]
+    }
+  ],
+  "webAudio": {
+    "sampleRate": 12000,
+    "frames": 36000,
+    "bytes": 144000,
+    "plays": 4,
+    "buffers": 1,
+    "reused": true,
+    "herdGain": 0.14,
+    "indoorGain": 1,
+    "outdoorGain": 0.14,
+    "released": true
+  },
+  "pause": {
+    "columns": [
+      "width",
+      "height",
+      "faceHeight",
+      "fitsAndCentreReceivesTouch"
+    ],
+    "buttonOrder": [
+      "tour",
+      "call",
+      "resume"
+    ],
+    "viewport": [
+      562,
+      319
+    ],
+    "labelsOnly": [
+      {
+        "lang": "vi",
+        "buttons": [
+          [
+            86.703125,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "de",
+        "buttons": [
+          [
+            78.28125,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "en",
+        "buttons": [
+          [
+            56.390625,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "es",
+        "buttons": [
+          [
+            48.84375,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "fr",
+        "buttons": [
+          [
+            56.390625,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "id",
+        "buttons": [
+          [
+            73.328125,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "ja",
+        "buttons": [
+          [
+            57.515625,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "ko",
+        "buttons": [
+          [
+            51.078125,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "pt",
+        "buttons": [
+          [
+            48.703125,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "th",
+        "buttons": [
+          [
+            77.640625,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      },
+      {
+        "lang": "zh",
+        "buttons": [
+          [
+            44,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ],
+          [
+            161.5,
+            44,
+            36,
+            true
+          ]
+        ]
+      }
+    ]
+  }
+}

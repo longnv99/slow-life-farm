@@ -2,6 +2,10 @@
 
 Đọc [handover](../PROJECT_HANDOVER.md), [tiến độ và bằng chứng](PROGRESS.md), [audit](PROJECT_AUDIT.md) và [gate](ACCEPTANCE.md). Thứ tự dưới đây là dependency triển khai. Mỗi lần chỉ thực hiện phần được giao và dừng. DONE của cha đòi mọi bước con và gate tích hợp. Một lượt kiểm toán tài liệu không mở phase gameplay.
 
+## Sau v1.0.0 · 13.1
+
+[Black Cat Companion](../phases/13.1-black-cat-companion.md) cho v1.1.0 kế thừa world v6, ghế cửa sổ 11.7B, điện thoại ngang 11.7C và radio 11.7D. [D164](DECISIONS.md#d164) chỉ giao 13.1 từ `main` sau PR #45, kiểm thử có chọn lọc và dừng ở PR chờ review. Giữ các yêu cầu nghiệm thu thiết bị và phát hành.
+
 ## Kiểm thử xuyên suốt
 
 Sau 11.7B (PR #39), áp dụng [11.7C](../phases/11.7C-landscape.md) và [QA điện thoại](QUALITY_ASSURANCE.md#mobile-landscape) cho mọi bước tiếp theo. Kiểm gameplay điện thoại ở tư thế ngang.

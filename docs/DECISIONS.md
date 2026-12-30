@@ -878,3 +878,19 @@ Cập nhật D160 theo lựa chọn của chủ dự án. Ba đoạn thư dùng 
 ### D163 · v1.0.0 · First web release with limited QA
 
 The owner approved the first public web release from the merged version of the PR based on `2e58c59`. This changes the publication decision in D148 for v1.0.0 only. The [release notes](releases/v1.0.0.md) record the five focused tests and outstanding checks. Development Acceptance covers the inventory fix and documentation. Release Acceptance remains PARTIAL. T3/P3, physical devices and prior unresolved findings retain their status. The game version is independent of Development Kit 1.1 and the world v6 save schema.
+
+<a id="d164"></a>
+
+### D164 · 13.1 · Black Cat Companion
+
+[13.1](../phases/13.1-black-cat-companion.md) bắt đầu từ `bfc2f5f` sau v1.0.0. Một mèo hoang sống quanh hiên nhà. Cho ăn và vuốt ve tăng độ thân thiết, không trừ hàng trong túi. Có thể gọi sau lần kết thân đầu tiên và nhận nuôi, đặt tên từ 40/100. [World v6](TECHNICAL.md#save-và-kế-hoạch-tương-thích) chỉ lưu tên, trạng thái nhận nuôi và độ thân thiết của mèo. Không tính thời gian vắng mặt.
+
+Sau bản thử ở `3fd956e`, chủ dự án chọn Ginger, mẫu mướp cam trong năm mẫu tự dựng. Slow Life dựng [Bug](ASSET_MANIFEST.md#131--bug) từ đầu trong Blender, tạo UV và vẽ lại bộ lông. Tên phase, nhánh và mã nội bộ `black-cat` giữ nguyên. Nhịp chân dựa trên quãng đường thực đi để giảm trượt chân khi đổi tốc độ hoặc giảm tần suất cập nhật xương.
+
+Mèo đã nhận nuôi có thể tự đến ghế khi đường đi thông thoáng. Giữ điểm mắt và điều khiển tự do của D158, dịch khay để chừa chỗ cạnh chân. Lệnh vuốt ve dùng cụm nút tự ẩn của ghế, cùng radio và trà.
+
+[Lúc nghỉ](evidence/13.1/habits.md), mèo ngáp, liếm chân rửa mặt và nhào đệm trước khi ngủ. Vươn vai trên sàn sau khi thức dậy để đủ chỗ cho hai chân trước. Đọc thời gian đã trôi qua của hành vi khi cập nhật tư thế. Dùng lại các đỉnh lưỡi với một xương riêng, bỏ chi tiết nhỏ ở xa.
+
+Bảng nhận nuôi hẹp hơn để thấy mèo ở giữa màn hình. Sau [hotfix PR #46](evidence/13.1/hotfix.md), [meo và ngáy](../src/audio/catVoice.ts) cùng tiếng rừ rừ dùng SFX trực tiếp khi mèo ở trong nhà và đi qua bộ trộn âm vật nuôi khi ở ngoài trời. Hàm theo đồng hồ phát và tiếng ngáy theo nhịp ngực. Ưu tiên tiếng rừ rừ khi vuốt.
+
+Theo yêu cầu của chủ dự án, [QA chỉ kiểm phần chịu tác động](evidence/13.1/README.md). Development Acceptance chờ review. Release Acceptance giữ PARTIAL và các mục thiết bị thật đang mở. Dừng ở PR Ready for Review, giữ nguyên phiên bản phát hành.

@@ -1,5 +1,20 @@
 # Asset manifest
 
+## 13.1 · Bug
+
+**CAT-13.1 · Bug** là mèo mướp cam do Slow Life tạo cho game. [Ghi công trong game](../public/credits.txt).
+
+- Dựng lưới mới trong Blender bằng cách nối các tiết diện nội suy theo đường cong Catmull–Rom. Tạo hình tai và phần nhô của mõm trực tiếp trên lưới. Tạo UV mới, vẽ vằn cam, yếm và chân màu kem và các nét lông theo chiều mọc. [Bản đồ màu](../src/render/cat/ginger.webp) sRGB 768 × 768 WebP, 114.908 byte.
+- [Lưới](../src/render/cat/bug.bin) 144.036 byte. Từ 20.520 tam giác trong Blender, rút gọn ngoại tuyến bằng meshoptimizer có xét pháp tuyến và UV. Ba mức gần, giữa và xa dùng chung 4.330 đỉnh với các bộ chỉ mục tương ứng 8.308, 3.050 và 1.100 tam giác. [Bộ đọc](../src/render/cat/body.ts) ghép [mặt và phụ kiện](../src/render/cat/face.ts) vào cùng lưới hoạt ảnh 50 xương. [Các động tác lúc nghỉ](../src/render/cat/habits.ts) tách chuyển động lưỡi khỏi hàm bằng một xương gắn vào các đỉnh có sẵn. [Chi phí so với 49 xương](evidence/13.1/habits.md).
+- [Chân dung Ginger](../src/ui/ginger-portrait.webp) dùng cho bảng chăm sóc, render riêng từ cùng lưới trong Blender, nền trong suốt, WebP 160 × 160, 7.078 byte. Biểu tượng bát ăn, ngôi nhà, tim và bút vẽ bằng SVG nội tuyến.
+- Sau khi ghép chi tiết, ba mức lần lượt có 12.020, 5.686 và 1.100 tam giác. Tính thêm bóng tiếp xúc 200 tam giác ở hai mức đầu, tổng là 12.220, 5.886 và 1.100. [Chuyển động](../src/render/cat/index.ts) dùng [mẫu bước chân và tư thế ngủ](../src/render/cat/motion.json) cùng [tay góc nhìn thứ nhất](../src/render/careRig.ts).
+
+Bản thử [`3fd956e`](https://github.com/longnv99/slow-life-farm/blob/3fd956ee031fe72a62bfe2e5d6b48f363b9c8b99/docs/ASSET_MANIFEST.md#131--calico-cat) từng dùng Calico Cat của AaronRydning theo CC BY 4.0. Bản hiện tại dùng lưới, UV và bộ lông Ginger do Slow Life tạo từ đầu.
+
+[Tiếng rừ rừ](../src/audio/purr.ts) tổng hợp tại máy bằng Web Audio, mono 12 kHz, chu kỳ 3 giây. [Dùng lại một AudioBuffer](evidence/13.1/hotfix.md) 144.000 byte từ lượt phát đầu đến khi đóng phiên âm thanh. [Dấu chân mèo](../src/ui/Companion.tsx) là SVG nội tuyến. [Tiếng meo và ngáy](../src/audio/ginger-voice.mp3) tạo riêng bằng OpenAI Sound. Cắt, chỉnh thời lượng và âm lượng, thêm rung cổ họng cho nhịp ngáy rồi ghép thành MP3 mono 24 kHz, 16.464 byte. [Trình phát](../src/audio/catVoice.ts) dùng Web Audio, cùng bộ trộn hiệu ứng vật nuôi. Không đổi nhạc. [Ảnh và video review](evidence/13.1/README.md) nằm ngoài bản dựng game.
+
+[Phông và SHA-256](evidence/13.1/fonts.json) · Fontsource 6.0.0, SIL OFL 1.1. Giữ toàn bộ ký tự cũ, thêm 9 ký tự Zen Maru Gothic 500, 10 ký tự Jua 400 và 17 ký tự ZCOOL KuaiLe 400. Tổng tăng 4.184 byte WOFF2. Dấu phẩy và dấu chấm than trong bản tiếng Hàn dùng Mali có sẵn.
+
 ## v1.0.0 · README
 
 [English title screen](images/slow-life.webp) captured from the production build at 1440 × 810, V2, DPR 1. This WebP is documentation only and stays outside the game bundle.

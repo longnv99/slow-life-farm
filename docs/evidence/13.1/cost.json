@@ -1,0 +1,605 @@
+{
+  "base": "bfc2f5f",
+  "assets": {
+    "client": {
+      "before": 1981949,
+      "after": 2028480,
+      "added": 46531
+    },
+    "clientGzip": {
+      "before": 596444,
+      "after": 613475,
+      "added": 17031
+    },
+    "locales": {
+      "before": 498129,
+      "after": 508435,
+      "added": 10306
+    },
+    "localesGzip": {
+      "before": 164547,
+      "after": 168108,
+      "added": 3561
+    },
+    "fonts": {
+      "before": 497504,
+      "after": 501688,
+      "added": 4184
+    },
+    "allText": {
+      "before": 2480078,
+      "after": 2536915,
+      "added": 56837
+    },
+    "allTextGzip": {
+      "before": 760991,
+      "after": 781583,
+      "added": 20592
+    },
+    "binary": {
+      "before": 0,
+      "after": 144036,
+      "added": 144036
+    },
+    "binaryGzip": {
+      "before": 0,
+      "after": 111097,
+      "added": 111097
+    },
+    "texture": {
+      "before": 0,
+      "after": 114908,
+      "added": 114908
+    },
+    "textureGzip": {
+      "before": 0,
+      "after": 114966,
+      "added": 114966
+    },
+    "model": {
+      "before": 0,
+      "after": 258944,
+      "added": 258944
+    },
+    "modelGzip": {
+      "before": 0,
+      "after": 226063,
+      "added": 226063
+    },
+    "portrait": {
+      "before": 0,
+      "after": 7078,
+      "added": 7078
+    },
+    "voice": {
+      "before": 0,
+      "after": 16464,
+      "added": 16464
+    }
+  },
+  "render": {
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "quality": "low",
+    "before": {
+      "calls": 73,
+      "triangles": 676427,
+      "geometries": 99,
+      "textures": 36
+    },
+    "after": {
+      "calls": 75,
+      "triangles": 688647,
+      "geometries": 99,
+      "textures": 36
+    },
+    "data": [
+      {
+        "name": "",
+        "bytes": 467320,
+        "attributes": [
+          81804,
+          81804,
+          54536,
+          81804,
+          27268,
+          27268,
+          112836
+        ],
+        "bones": 49,
+        "tri": 12020,
+        "visible": true,
+        "castShadow": false
+      },
+      {
+        "name": "",
+        "bytes": 7008,
+        "attributes": [
+          1452,
+          1452,
+          968,
+          1936,
+          1200
+        ],
+        "tri": 200,
+        "visible": true,
+        "castShadow": false
+      }
+    ],
+    "geometryBytes": 474328,
+    "geometryCount": 2,
+    "maps": [
+      {
+        "key": "map",
+        "width": 768,
+        "height": 768
+      }
+    ],
+    "sample": {
+      "ms": 41.5,
+      "count": 900,
+      "thinks": 90,
+      "mode": "sleep"
+    },
+    "track": "Peace",
+    "playing": true,
+    "rumble": true,
+    "assets": [
+      "/assets/bug-mdSiuKor.bin",
+      "/assets/ginger-BpjsmWM7.webp"
+    ],
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "delta": {
+    "calls": 2,
+    "triangles": 12220
+  },
+  "video": {
+    "fps": 18,
+    "first": 60,
+    "last": 233,
+    "frames": 174,
+    "playing": 174,
+    "playingFalse": [],
+    "pending": [],
+    "ended": [],
+    "tracks": [
+      "Peace"
+    ],
+    "repeat": "one",
+    "elapsedSec": [
+      0,
+      125.57932
+    ],
+    "mediaTimeSec": [
+      1.177374,
+      125.59093
+    ],
+    "totalDurationSec": 172.094694,
+    "wallSec": [
+      1.216,
+      133.34959999999964
+    ],
+    "poses": [
+      "curl",
+      "idle",
+      "walk",
+      "run",
+      "jump",
+      "sit",
+      "sleep",
+      "snuggle"
+    ],
+    "selection": {
+      "walk": 80,
+      "takeoff": 97,
+      "jump": 103,
+      "landing": 107,
+      "sit": 126,
+      "curl": 151,
+      "sleep": 181,
+      "pet": 199,
+      "nuzzle": 208,
+      "after": 230
+    },
+    "radioEvents": [
+      {
+        "event": "before-play",
+        "frame": 60,
+        "playing": false,
+        "pending": false,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 0,
+        "wallSec": 0.0002000000001862645
+      },
+      {
+        "event": "state",
+        "frame": 60,
+        "playing": false,
+        "pending": false,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 0,
+        "mediaTime": 0,
+        "mediaPaused": true,
+        "mediaEnded": false,
+        "mediaReady": 0,
+        "wallSec": 0.0027999999998137353
+      },
+      {
+        "event": "state",
+        "frame": 60,
+        "playing": false,
+        "pending": true,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 0,
+        "mediaTime": 0,
+        "mediaPaused": true,
+        "mediaEnded": false,
+        "mediaReady": 0,
+        "wallSec": 0.0027999999998137353
+      },
+      {
+        "event": "media:play",
+        "frame": 60,
+        "playing": false,
+        "pending": true,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 0,
+        "mediaTime": 0,
+        "mediaPaused": false,
+        "mediaEnded": false,
+        "mediaReady": 0,
+        "wallSec": 0.009
+      },
+      {
+        "event": "media:waiting",
+        "frame": 60,
+        "playing": false,
+        "pending": true,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 0,
+        "mediaTime": 0,
+        "mediaPaused": false,
+        "mediaEnded": false,
+        "mediaReady": 0,
+        "wallSec": 0.009
+      },
+      {
+        "event": "media:loadedmetadata",
+        "frame": 60,
+        "playing": false,
+        "pending": true,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 172.094694,
+        "mediaTime": 0,
+        "mediaPaused": false,
+        "mediaEnded": false,
+        "mediaReady": 1,
+        "wallSec": 0.0375
+      },
+      {
+        "event": "media:canplay",
+        "frame": 60,
+        "playing": false,
+        "pending": true,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 172.094694,
+        "mediaTime": 0,
+        "mediaPaused": false,
+        "mediaEnded": false,
+        "mediaReady": 4,
+        "wallSec": 0.03890000000037253
+      },
+      {
+        "event": "media:playing",
+        "frame": 60,
+        "playing": false,
+        "pending": true,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 172.094694,
+        "mediaTime": 0,
+        "mediaPaused": false,
+        "mediaEnded": false,
+        "mediaReady": 4,
+        "wallSec": 0.039
+      },
+      {
+        "event": "state",
+        "frame": 60,
+        "playing": true,
+        "pending": false,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 0,
+        "duration": 172.094694,
+        "mediaTime": 0,
+        "mediaPaused": false,
+        "mediaEnded": false,
+        "mediaReady": 4,
+        "wallSec": 0.039099999999627474
+      },
+      {
+        "event": "controls",
+        "frame": 234,
+        "playing": true,
+        "pending": false,
+        "failed": false,
+        "repeat": "one",
+        "track": "Peace",
+        "trackId": "fma-001",
+        "elapsed": 130.197589,
+        "duration": 172.094694,
+        "mediaTime": 130.330358,
+        "mediaPaused": false,
+        "mediaEnded": false,
+        "mediaReady": 4,
+        "wallSec": 138.48670000000018
+      }
+    ],
+    "detail": "Ginger gameplay before the care panel revision and new sounds. The additional studio clip uses the final mesh, jaw and audio cues. The main render comparison and voice probe use the final game code."
+  },
+  "comparedWithPrior": {
+    "base": "3fd956e",
+    "source": "git show 3fd956e:docs/evidence/13.1/cost.json",
+    "assets": {
+      "client": {
+        "before": 2016150,
+        "after": 2028480,
+        "added": 12330
+      },
+      "clientGzip": {
+        "before": 609061,
+        "after": 613475,
+        "added": 4414
+      },
+      "locales": {
+        "before": 508431,
+        "after": 508435,
+        "added": 4
+      },
+      "localesGzip": {
+        "before": 168078,
+        "after": 168108,
+        "added": 30
+      },
+      "fonts": {
+        "before": 501568,
+        "after": 501688,
+        "added": 120
+      },
+      "allText": {
+        "before": 2524581,
+        "after": 2536915,
+        "added": 12334
+      },
+      "allTextGzip": {
+        "before": 777139,
+        "after": 781583,
+        "added": 4444
+      },
+      "binary": {
+        "before": 157352,
+        "after": 144036,
+        "added": -13316
+      },
+      "binaryGzip": {
+        "before": 134295,
+        "after": 111097,
+        "added": -23198
+      },
+      "texture": {
+        "before": 49862,
+        "after": 114908,
+        "added": 65046
+      },
+      "textureGzip": {
+        "before": 49855,
+        "after": 114966,
+        "added": 65111
+      },
+      "model": {
+        "before": 207214,
+        "after": 258944,
+        "added": 51730
+      },
+      "modelGzip": {
+        "before": 184150,
+        "after": 226063,
+        "added": 41913
+      }
+    },
+    "rendererMatches": true,
+    "sceneDelta": {
+      "calls": {
+        "before": 2,
+        "after": 2,
+        "added": 0
+      },
+      "triangles": {
+        "before": 11932,
+        "after": 12220,
+        "added": 288
+      }
+    },
+    "geometryBytes": {
+      "before": 472512,
+      "after": 474328,
+      "added": 1816
+    },
+    "sample": {
+      "previous": {
+        "ms": 32.60000000009313,
+        "count": 900,
+        "thinks": 90,
+        "mode": "sleep"
+      },
+      "current": {
+        "ms": 41.5,
+        "count": 900,
+        "thinks": 90,
+        "mode": "sleep"
+      }
+    }
+  },
+  "whiskers": {
+    "detail": "Animated guard hairs and whiskers only. Measured on the same calico test coat, geometry, camera and Low seat before the Ginger colour choice.",
+    "before": {
+      "geometryBytes": 458836,
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "quality": "low",
+      "before": {
+        "calls": 73,
+        "triangles": 676427,
+        "geometries": 101,
+        "textures": 36
+      },
+      "after": {
+        "calls": 75,
+        "triangles": 688347,
+        "geometries": 101,
+        "textures": 36
+      },
+      "maps": [
+        {
+          "key": "map",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "assets": [
+        "/assets/calico-mdSiuKor.bin",
+        "/assets/calico-COgnry6n.webp"
+      ],
+      "delta": {
+        "calls": 2,
+        "triangles": 11920
+      },
+      "clientGzip": {
+        "before": 596444,
+        "after": 610423,
+        "added": 13979
+      }
+    },
+    "after": {
+      "geometryBytes": 470084,
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "quality": "low",
+      "before": {
+        "calls": 73,
+        "triangles": 676427,
+        "geometries": 101,
+        "textures": 36
+      },
+      "after": {
+        "calls": 75,
+        "triangles": 688575,
+        "geometries": 101,
+        "textures": 36
+      },
+      "maps": [
+        {
+          "key": "map",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "assets": [
+        "/assets/calico-mdSiuKor.bin",
+        "/assets/calico-COgnry6n.webp"
+      ],
+      "delta": {
+        "calls": 2,
+        "triangles": 12148
+      },
+      "clientGzip": {
+        "before": 596444,
+        "after": 611278,
+        "added": 14834
+      }
+    },
+    "additional": {
+      "calls": 0,
+      "triangles": 228,
+      "geometryBytes": 11248,
+      "clientGzip": 855
+    }
+  },
+  "panel": {
+    "detail": "Ginger adoption UI revision only, before and after builds with identical coat and mesh.",
+    "clientGzip": {
+      "before": 611298,
+      "after": 612340,
+      "added": 1042
+    },
+    "portrait": "ginger-portrait-DDCVWEbz.webp",
+    "portraitBytes": 7078
+  },
+  "voice": {
+    "sample": {
+      "mode": "sleep",
+      "profile": "sleep",
+      "rate": 44100,
+      "duration": 2.6499773242630384,
+      "length": 116864,
+      "channels": 1,
+      "meow": 19,
+      "snore": 32,
+      "jawPeak": 0.291062755543097,
+      "mouthClosedSleeping": true,
+      "firstSnore": 17.33333333333363,
+      "touched": 36,
+      "quietDuringPet": true,
+      "errors": []
+    },
+    "filename": "ginger-voice--pBJhNSc.mp3",
+    "pcmBytes": 467456,
+    "beforeJawGeometryBytes": 470084,
+    "beforeJawTriangles": 12148,
+    "beforeJawDraws": 2,
+    "detail": "18 Hz fixed-step observation of a call, then the window seat on a production build. Elapsed audio is real time. Sample counts are observations, not durations or hardware FPS. In quietDuringPet, quiet excludes the separate purr."
+  }
+}

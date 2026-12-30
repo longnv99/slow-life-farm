@@ -21,7 +21,7 @@
   & button:not(.rocker) {font-size:13px;min-height:var(--hit);gap:6px;padding:3px 9px}
   & button:enabled:not([aria-disabled=true]):is(:active,:hover) {transform:none}
   & :is(.panel-title,.bar,.pause-grid,.chapters,.stock-title,.stock-foot,.stock-detail,.settings-pane,.region,.line-hud) button:not(.rocker),
-  & button.resume, &.landing button {
+  & button.resume, & button.tour-start, & .cat-resume button, &.landing button {
     isolation:isolate;background:none;box-shadow:none;border:none;
     &::before {
       content:'';position:absolute;z-index:-1;inset:calc((var(--hit) - var(--face)) / 2) 0;
@@ -91,8 +91,7 @@
     grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);
     gap:0 8px;margin:0;padding:2px 0;border-block:1px solid #92714954
   }
-  & .pause-grid button {--face:36px;justify-content:start;flex-direction:row;padding:0 8px;font-size:12.5px}
-  & .pause-grid button::before {border-radius:12px}
+  & .pause-grid button {justify-content:start;flex-direction:row;padding:0 8px}
   & .pause-grid img {width:24px}
   & button.resume {margin:0;align-self:center;font-size:14px;height:44px;--face:30px}
 }
@@ -343,11 +342,18 @@
   min-height:min(241px,var(--available));height:fit-content;
   & h2 {min-height:45px;min-width:0}
   & button.tour-start {position:relative;inset:auto;align-self:center;padding:0 10px}
-  & .pause-grid, & button.resume {grid-column:1/-1}
+  /* Only the single resume action spans both columns. The paired actions
+     share a nested two-column grid with equally sized touch targets. */
+  & .pause-grid, & .resume-only button.resume {grid-column:1/-1}
   & .pause-grid {
     grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));
     grid-auto-rows:max-content
   }
   & .pause-grid button {padding-block:max(0px,calc(.6em - 8px))}
   & button.resume {height:auto;margin-block:2px}
+  & .cat-resume button {align-self:stretch;margin:0}
+  & .pause-grid button, & button.tour-start, & .cat-resume button {
+    --face:36px;font-size:12.5px;
+    &::before {border-radius:12px}
+  }
 }

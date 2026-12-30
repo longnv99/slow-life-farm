@@ -1,0 +1,594 @@
+{
+  "base": "0cb0f63",
+  "source": "git show 0cb0f63:docs/evidence/13.1/cost.json",
+  "assets": {
+    "client": {
+      "before": 2028480,
+      "after": 2032464,
+      "added": 3984
+    },
+    "clientGzip": {
+      "before": 613475,
+      "after": 615110,
+      "added": 1635
+    },
+    "allText": {
+      "before": 2536915,
+      "after": 2540899,
+      "added": 3984
+    },
+    "allTextGzip": {
+      "before": 781583,
+      "after": 783218,
+      "added": 1635
+    },
+    "js": {
+      "before": 1849852,
+      "after": 1853836,
+      "added": 3984
+    },
+    "jsGzip": {
+      "before": 577095,
+      "after": 578730,
+      "added": 1635
+    },
+    "binary": {
+      "before": 144036,
+      "after": 144036,
+      "added": 0
+    },
+    "binaryGzip": {
+      "before": 111097,
+      "after": 111097,
+      "added": 0
+    },
+    "model": {
+      "before": 258944,
+      "after": 258944,
+      "added": 0
+    },
+    "modelGzip": {
+      "before": 226063,
+      "after": 226063,
+      "added": 0
+    },
+    "fonts": {
+      "before": 501688,
+      "after": 501688,
+      "added": 0
+    },
+    "locales": {
+      "before": 508435,
+      "after": 508435,
+      "added": 0
+    },
+    "localesGzip": {
+      "before": 168108,
+      "after": 168108,
+      "added": 0
+    },
+    "texture": {
+      "before": 114908,
+      "after": 114908,
+      "added": 0
+    },
+    "textureGzip": {
+      "before": 114966,
+      "after": 114966,
+      "added": 0
+    },
+    "portrait": {
+      "before": 7078,
+      "after": 7078,
+      "added": 0
+    },
+    "portraitGzip": {
+      "before": 7101,
+      "after": 7101,
+      "added": 0
+    },
+    "voice": {
+      "before": 16464,
+      "after": 16464,
+      "added": 0
+    },
+    "voiceGzip": {
+      "before": 14755,
+      "after": 14755,
+      "added": 0
+    },
+    "css": {
+      "before": 178628,
+      "after": 178628,
+      "added": 0
+    },
+    "cssGzip": {
+      "before": 36380,
+      "after": 36380,
+      "added": 0
+    }
+  },
+  "sameAssetBytes": {
+    "binary": true,
+    "texture": true,
+    "portrait": true,
+    "voice": true
+  },
+  "method": [
+    "Client totals are production resources under dist/assets. Gzip level 6 per file. Stored baseline dist totals match all published asset figures.",
+    "Node, Vite SSR, Three r187. One isolated createCatModel at a time. Actual mesh and coat dimensions, no image decode. LOD array order is 0, 1, 2.",
+    "Previous build supports sleep. Each new motion is compared with previous sleep at the same LOD. Matrix and resource snapshots taken at elapsed 0, 0.9 and 1.8 seconds.",
+    "Calls are visible draw-range submissions inferred for a single camera pass before culling. The previous near sample matches recorded production Low geometry, calls and triangles.",
+    "Geometry bytes count resident attribute and index arrays across all LODs once. SameObjects covers retained geometry, material, maps, skeleton and attribute arrays at sampling points.",
+    "Coat RGBA8 estimates exclude browser/driver overhead. The padded skin palette replaces raw matrices. Excludes JS heap, temporary allocations, GPU timings, FPS and hardware measurements."
+  ],
+  "before": {
+    "memory": {
+      "geometryBytes": 474328,
+      "geometries": 2,
+      "materials": 2,
+      "bones": 49,
+      "boneMatrixBytes": 3136,
+      "materialMaps": 1,
+      "estimatedRgba8Bytes": 2359296,
+      "estimatedRgba8WithMipBytes": 3145720,
+      "shadowCasters": 0,
+      "paddedPaletteBytes": 4096
+    },
+    "maps": [
+      {
+        "width": 768,
+        "height": 768,
+        "mips": true
+      }
+    ],
+    "sameObjects": true,
+    "poses": {
+      "sleep": [
+        {
+          "calls": 2,
+          "triangles": 12220,
+          "skinTriangles": 12020
+        },
+        {
+          "calls": 2,
+          "triangles": 5886,
+          "skinTriangles": 5686
+        },
+        {
+          "calls": 1,
+          "triangles": 1100,
+          "skinTriangles": 1100
+        }
+      ]
+    }
+  },
+  "after": {
+    "memory": {
+      "geometryBytes": 474328,
+      "geometries": 2,
+      "materials": 2,
+      "bones": 50,
+      "boneMatrixBytes": 3200,
+      "materialMaps": 1,
+      "estimatedRgba8Bytes": 2359296,
+      "estimatedRgba8WithMipBytes": 3145720,
+      "shadowCasters": 0,
+      "paddedPaletteBytes": 4096
+    },
+    "maps": [
+      {
+        "width": 768,
+        "height": 768,
+        "mips": true
+      }
+    ],
+    "sameObjects": true,
+    "poses": {
+      "sleep": [
+        {
+          "calls": 2,
+          "triangles": 12220,
+          "skinTriangles": 12020
+        },
+        {
+          "calls": 2,
+          "triangles": 5886,
+          "skinTriangles": 5686
+        },
+        {
+          "calls": 1,
+          "triangles": 1100,
+          "skinTriangles": 1100
+        }
+      ],
+      "yawn": [
+        {
+          "calls": 2,
+          "triangles": 12220,
+          "skinTriangles": 12020
+        },
+        {
+          "calls": 2,
+          "triangles": 5886,
+          "skinTriangles": 5686
+        },
+        {
+          "calls": 1,
+          "triangles": 1100,
+          "skinTriangles": 1100
+        }
+      ],
+      "groom": [
+        {
+          "calls": 2,
+          "triangles": 12220,
+          "skinTriangles": 12020
+        },
+        {
+          "calls": 2,
+          "triangles": 5886,
+          "skinTriangles": 5686
+        },
+        {
+          "calls": 1,
+          "triangles": 1100,
+          "skinTriangles": 1100
+        }
+      ],
+      "stretch": [
+        {
+          "calls": 2,
+          "triangles": 12220,
+          "skinTriangles": 12020
+        },
+        {
+          "calls": 2,
+          "triangles": 5886,
+          "skinTriangles": 5686
+        },
+        {
+          "calls": 1,
+          "triangles": 1100,
+          "skinTriangles": 1100
+        }
+      ],
+      "knead": [
+        {
+          "calls": 2,
+          "triangles": 12220,
+          "skinTriangles": 12020
+        },
+        {
+          "calls": 2,
+          "triangles": 5886,
+          "skinTriangles": 5686
+        },
+        {
+          "calls": 1,
+          "triangles": 1100,
+          "skinTriangles": 1100
+        }
+      ]
+    }
+  },
+  "memory": {
+    "geometryBytes": {
+      "before": 474328,
+      "after": 474328,
+      "added": 0
+    },
+    "geometries": {
+      "before": 2,
+      "after": 2,
+      "added": 0
+    },
+    "materials": {
+      "before": 2,
+      "after": 2,
+      "added": 0
+    },
+    "bones": {
+      "before": 49,
+      "after": 50,
+      "added": 1
+    },
+    "boneMatrixBytes": {
+      "before": 3136,
+      "after": 3200,
+      "added": 64
+    },
+    "materialMaps": {
+      "before": 1,
+      "after": 1,
+      "added": 0
+    },
+    "estimatedRgba8Bytes": {
+      "before": 2359296,
+      "after": 2359296,
+      "added": 0
+    },
+    "estimatedRgba8WithMipBytes": {
+      "before": 3145720,
+      "after": 3145720,
+      "added": 0
+    },
+    "shadowCasters": {
+      "before": 0,
+      "after": 0,
+      "added": 0
+    },
+    "paddedPaletteBytes": {
+      "before": 4096,
+      "after": 4096,
+      "added": 0
+    }
+  },
+  "vsOldSleep": {
+    "sleep": [
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 12220,
+          "after": 12220,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 12020,
+          "after": 12020,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 5886,
+          "after": 5886,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 5686,
+          "after": 5686,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 1,
+          "after": 1,
+          "added": 0
+        },
+        "triangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        }
+      }
+    ],
+    "yawn": [
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 12220,
+          "after": 12220,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 12020,
+          "after": 12020,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 5886,
+          "after": 5886,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 5686,
+          "after": 5686,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 1,
+          "after": 1,
+          "added": 0
+        },
+        "triangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        }
+      }
+    ],
+    "groom": [
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 12220,
+          "after": 12220,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 12020,
+          "after": 12020,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 5886,
+          "after": 5886,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 5686,
+          "after": 5686,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 1,
+          "after": 1,
+          "added": 0
+        },
+        "triangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        }
+      }
+    ],
+    "stretch": [
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 12220,
+          "after": 12220,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 12020,
+          "after": 12020,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 5886,
+          "after": 5886,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 5686,
+          "after": 5686,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 1,
+          "after": 1,
+          "added": 0
+        },
+        "triangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        }
+      }
+    ],
+    "knead": [
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 12220,
+          "after": 12220,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 12020,
+          "after": 12020,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 2,
+          "after": 2,
+          "added": 0
+        },
+        "triangles": {
+          "before": 5886,
+          "after": 5886,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 5686,
+          "after": 5686,
+          "added": 0
+        }
+      },
+      {
+        "calls": {
+          "before": 1,
+          "after": 1,
+          "added": 0
+        },
+        "triangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        },
+        "skinTriangles": {
+          "before": 1100,
+          "after": 1100,
+          "added": 0
+        }
+      }
+    ]
+  }
+}
