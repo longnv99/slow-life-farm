@@ -1262,7 +1262,11 @@ test.describe('UI-04 landscape cards', () => {
     test.setTimeout(360_000)
     const errors=await start(page)
     await travel(page,[['KeyW',-17.6]])
+    // The phone viewport updates on resize. Wait for the dock layout before
+    // taking a touch coordinate from the hotbar used in the small transit view.
+    await expect(page.locator('main')).toHaveCSS('height','345px')
     await hitButton(page,'Cần câu',true)
+    await expect(page.getByRole('button',{name:'Cần câu',exact:true})).toHaveAttribute('aria-pressed','true')
     await checkCard(page,info,'rod','.line-hud[data-phase=Idle]')
     await hitButton(page,'Quăng cần',true)
     const cancel=page.locator('.line-hud[data-phase=Waiting] button')

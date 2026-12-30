@@ -1,17 +1,17 @@
 /* The fishing panel sits in the existing left HUD lane below the clock. */
 main .card.line-hud {
-  --disc:56px; --rim:#fff9e9; --ink:#233c25;
-  display:grid;grid-template-columns:minmax(0,1fr) var(--disc);align-items:center;gap:5px 12px;
-  top:calc(var(--y) + 68px);left:var(--x);width:min(374px,45vw);padding:11px 14px 13px;
-  border:2px solid var(--rim);border-radius:23px;color:var(--ink);
-  font:700 17px/1.25 var(--game-font);font-variant-numeric:tabular-nums;
+  --disc:50px; --rim:#fff9e9; --ink:#233c25;
+  display:grid;grid-template-columns:minmax(0,1fr) var(--disc);align-items:center;gap:4px 10px;
+  top:calc(var(--y) + 64px);left:var(--x);width:min(316px,45vw);padding:8px 11px 10px;
+  border:2px solid var(--rim);border-radius:19px;color:var(--ink);
+  font:700 15px/1.25 var(--game-font);font-variant-numeric:tabular-nums;
   background:linear-gradient(120deg,#fffbeaee,#f5e5c6dd 70%,#eee0c9ee);
   box-shadow:inset 0 1px 3px #fff,0 3px 0 #ae9474,0 6px 14px #321b0f45;
   overflow:hidden;pointer-events:auto
 }
 .line-caption {display:flex;align-items:center;justify-content:space-between;gap:5px}
 main .line-hud.card .line-caption strong {font-size:inherit;overflow-wrap:anywhere}
-.line-caption strong small {position:static;font-size:.82em;display:inline-block}
+.line-caption strong small {position:static;font-size:.82em;display:inline-block;margin-inline-start:.25em}
 .line-caption b span {display:block;font-size:.88em}
 .line-caption b {
   flex:none;min-width:4.15em;border-radius:2em;text-align:center;padding:.12em .6em;font-size:.9em;
@@ -59,7 +59,7 @@ main .lake-marker :is(.picture,.fish-art) {
 }
 .line-scale {
   display:grid;grid-column:1/-1;grid-template-columns:auto 1fr 2.8em;gap:.84em;align-items:center;
-  margin-top:.38em;padding-top:.72em;border-top:1px solid #b395674a;box-shadow:inset 0 1px #fff9;font-size:.9em
+  margin-top:.22em;padding-top:.6em;border-top:1px solid #b395674a;box-shadow:inset 0 1px #fff9;font-size:.9em
 }
 .line-scale>span {text-align:right}
 .line-meter {
@@ -99,17 +99,25 @@ main[data-reduced=false][data-modal=false] .line-hud {
 @keyframes swim {from {rotate:-5deg} to {rotate:5deg}}
 [data-compact] main .card.line-hud {
   --disc:44px;max-height:calc(var(--vh) - var(--y) - var(--floor) - 100px);
-  width:min(284px,50% - var(--x) - 14px);font-size:14px;gap:4px 9px;padding:7px 10px 9px;
-  border-width:1px;border-radius:17px;backdrop-filter:none
+  top:calc(var(--y) + 48px);width:min(228px,50% - var(--x) - 14px);
+  font-size:13px;gap:2px 7px;padding:5px 8px 8px;
+  border-width:1px;border-radius:15px;backdrop-filter:none
 }
+/* Keep the immediate action visible and the full reason available to screen readers. */
+[data-compact] .line-caption strong small {
+  position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap
+}
+[data-compact] .line-caption b {min-width:3.75em;padding:.1em .4em}
+[data-compact] .line-hud .mini-lake {height:1.86em}
+[data-compact] .line-hud .line-scale {
+  padding:5px 1px 0;margin:0;gap:.7em;border:0;box-shadow:none;font-size:12px
+}
+[data-compact] .line-risk {height:3px}
 main.hidden .card.line-hud {display:none}
 [data-compact] main .card.line-hud[data-phase=Idle] {
-  top:calc(var(--y) + 50px);grid-template-rows:auto 0;row-gap:0
+  grid-template-rows:auto 0;row-gap:0
 }
 [data-compact] .line-hud[data-phase=Idle] .mini-lake {display:none}
-@media(max-width:700px), (max-height:375px) {
-  [data-compact] main .card.line-hud {top:calc(var(--y) + 50px);font-size:13px;gap:3px 7px;padding:6px 8px 7px}
-}
 main:has(.landed:not(.live)) .line-hud[data-phase=Caught] {visibility:hidden}
 @media(min-width:820px) and (orientation:landscape) {
   [data-compact] dialog.cozy.landed.live {margin-right:0;width:min(416px,49vw)}
