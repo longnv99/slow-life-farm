@@ -449,13 +449,17 @@ test.describe('11.7 panel',()=>{
       const view=createRoot(document.querySelector('#root'))
       function Seat(){
         const [dialog,set]=React.useState(false)
-        const [input]=React.useState(()=>new Input())
+        // Relax renders the labels before layout effects register input handlers.
+        const [input]=React.useState(()=>{
+          const input=new Input()
+          input.controls={...input.controls,mouseLook:true,bindings:${JSON.stringify(bindings)}}
+          return input
+        })
         const area=React.useRef(null)
         React.useLayoutEffect(()=>{
           if (dialog) return
           const scene=area.current
           input.aimId='relax'
-          input.controls={...input.controls,mouseLook:true,bindings:${JSON.stringify(bindings)}}
           const look=new PointerLook(scene,()=>{})
           const release=bindInput(scene,scene.querySelector('i'),input,look)
           window.command=()=>input.sample(true,false).command
@@ -548,6 +552,26 @@ test.describe('11.7 panel',()=>{
       expect(await command()).toBeUndefined()
       expect(failures).toEqual([])
     } finally { await close() }
+  })
+
+  test.describe('desktop keycaps', () => {
+    test.use({hasTouch:false})
+    test('remapped keys fit the window seat shortcuts', async ({page},info) => {
+      await page.setViewportSize({width:1366,height:768})
+      const bindings = {...defaultControls.bindings,act:'Space',jump:'KeyE',slot7:'ShiftLeft',run:'Digit7'}
+      const {close,failures} = await fixture(page,true,bindings)
+      try {
+        const keys = page.locator('.relax kbd')
+        await expect(keys).toHaveText(['1','Shift','2','Space'])
+        await page.evaluate(() => document.fonts.ready)
+        for (const key of await keys.all()) {
+          await expect(key).toBeVisible()
+          expect(await key.evaluate(k => k.scrollWidth <= k.clientWidth && k.scrollHeight <= k.clientHeight)).toBe(true)
+        }
+        await page.locator('.relax-actions').screenshot({path:info.outputPath('seat-keys.png')})
+        expect(failures).toEqual([])
+      } finally { await close() }
+    })
   })
 
   test('remapped Space and Tab take priority only at the window seat',async({page})=>{

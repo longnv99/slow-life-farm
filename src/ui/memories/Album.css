@@ -1,8 +1,17 @@
 .memory-album {
-  isolation:isolate; perspective:1450px;
-  background:linear-gradient(#281b11ad,#331c11cc),#5b3620 url(./Album.webp) center/cover;
+  --book-entry:.57s;
+  isolation:isolate; perspective:1450px; background:#412713;
+}
+/* Keep the desk at the edges of wide screens fixed while the book moves. */
+.memory-album:has(> .memory-book)::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(#281b11ad,#331c11cc),#5b3620 var(--surround,url(./Album.webp)) center/cover;
+}
+.memory-album[data-animated=true]::before {
+  --surround:url(./Desk.webp);
 }
 .memory-book {
+  --paste-delay:.69s;
   position:absolute; inset:0; margin:auto; width:min(100%,184dvh); height:min(56.28vw,100%);
   container-type:inline-size; perspective:1200px; background:#faeccb url(./Album.webp) center/100% 100% no-repeat;
 }
@@ -86,18 +95,69 @@
   .memory-page .memory-print:hover { outline:.17cqw solid #a77338; outline-offset:.12cqw }
 }
 
-.memory-book[data-opening=true] { animation:memory-open .57s ease-out backwards }
-.memory-cover {
-  position:absolute; z-index:2; top:13.4%; left:49.8%; width:36.5%; height:75%;
-  display:grid; place-items:center; color:#e7b76c; pointer-events:none;
-  transform-origin:left; animation:memory-uncover .68s ease-in-out both;
-  background:linear-gradient(100deg,#442412,#92532d 8%,#70391c 85%,#592912);
-  border-radius:1% 6% 6% 1%; outline:.18cqw dashed #dc955f88; outline-offset:-.9cqw;
-  box-shadow:inset 0 0 1cqw #391505,0 .35cqw .54cqw #43210d99;
+/* Album.webp includes the paper. Place only the bound parts on the empty desk
+   until the inside of the turning cover lands exactly on the left page. */
+.memory-book[data-opening=true]:has(> .memory-leaf) { animation:memory-open var(--book-entry) ease-out backwards }
+.memory-book[data-covering=true] { --swing:.8s .24s cubic-bezier(.43,.04,.3,1) both }
+.memory-book[data-covering=true]::before {
+  content:""; position:absolute; inset:0;
+  animation:memory-desk var(--swing);
+  background:#914f2a url(./Desk.webp) center/100% 100% no-repeat;
 }
-.memory-cover svg { width:19%; stroke-width:1.1; filter:drop-shadow(0 .15cqw .1cqw #52240e) }
-.memory-print[data-paste=true] { animation:memory-paste .87s .69s cubic-bezier(.2,.8,.32,1) backwards; z-index:1 }
-.memory-print[data-paste=true] .memory-tape { animation:memory-tape .37s 1.44s ease-out backwards }
+.memory-binding ~ .memory-page { visibility:hidden }
+.memory-book[data-uncovered=true] { --paste-delay:.01s }
+.memory-book[data-opening=true][data-uncovered=true] > .memory-page {
+  animation:memory-reveal .12s ease-out backwards;
+}
+.memory-binding {
+  --spine:49.75%;
+  position:absolute; inset:0; pointer-events:none;
+  perspective:230cqw; perspective-origin:var(--spine) 78%;
+  animation:memory-center var(--swing);
+}
+.memory-binding::after {
+  content:""; position:absolute; z-index:-1; top:15%; left:var(--spine); width:35.7%; height:76.7%;
+  transform-origin:top left; transform:skewX(5.85deg); background:#37190488;
+  border-radius:4%; box-shadow:.35cqw .86cqw 1.35cqw .24cqw #340f00a6;
+}
+.memory-binding::before, .memory-cover::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent 41%,#69320530 50%,transparent 60%),
+    url(./Album.webp) center/100% 100% no-repeat;
+}
+/* The back board stays flat, including the clasp, page tabs and ribbon. */
+.memory-binding::before {
+  clip-path:polygon(49.7% 14%,55% 12.6%,82% 12.4%,84% 12.9%,85.4% 15.6%,87.5% 45.1%,
+    91.4% 44.9%,92.8% 46%,93.3% 52.5%,92.6% 54.4%,88% 54.8%,90.2% 87.1%,89.8% 90%,
+    88.3% 92%,52% 92%,51.8% 98.9%,50.4% 96.7%,48.8% 98.8%,48.7% 88%,49.7% 88%);
+}
+.memory-cover {
+  position:absolute; inset:0; transform-style:preserve-3d;
+  transform-origin:var(--spine) 50%; animation:memory-uncover var(--swing);
+}
+.memory-cover::after, .memory-outside { backface-visibility:hidden }
+/* Flatten the desk perspective of the leather before rotating around the spine. */
+.memory-outside { position:absolute; inset:0 }
+.memory-cover::after {
+  transform-origin:var(--spine) 50%; transform:rotateY(180deg);
+  clip-path:polygon(49.8% 14%,46% 12.6%,17% 12.7%,15.6% 13.8%,14.5% 16.3%,10.2% 87.5%,
+    10.5% 90%,12% 92%,48.8% 92%,48.8% 88%,49.8% 88%);
+}
+.memory-leather {
+  position:absolute; left:49.45%; top:12.3%; width:35.9%; height:76.2%;
+  transform-origin:top left; transform:perspective(160cqw) rotateX(20deg);
+  border-radius:2% 6% 6% 2%;
+  background:linear-gradient(90deg,#381606 0%,#f6b47550 1.5%,#50210866 5%,#341303aa 6%,#ffdb9744 6.8%,transparent 10%),
+    #844320 url(./Cover.webp) center/100% 100%;
+  box-shadow:inset 0 .18cqw .15cqw #ffcf94b3,inset 0 -.36cqw .2cqw #311106aa,
+    inset 0 0 1.1cqw #421a0a,.15cqw .26cqw .2cqw #32160499;
+}
+.memory-leather::after {
+  content:""; position:absolute; inset:2.1% 2.3% 2.5% 8%; border-radius:1% 4% 4% 1%;
+  border:.13cqw dashed #fbd28bd6; box-shadow:0 0 .16cqw #451700,inset 0 0 .14cqw #451700;
+}
+.memory-print[data-paste=true] { animation:memory-paste .87s var(--paste-delay) cubic-bezier(.2,.8,.32,1) backwards; z-index:1 }
+.memory-print[data-paste=true] .memory-tape { animation:memory-tape .37s calc(var(--paste-delay) + .75s) ease-out backwards }
 .memory-leaf, .memory-old { z-index:2 }
 .memory-leaf {
   --turn:-180deg; transform-style:preserve-3d; animation:memory-turn .64s ease-in-out both;
@@ -115,10 +175,20 @@
 @keyframes memory-open {
   from { transform:translateY(32%) rotateX(17deg) scale(.86); opacity:.4 }
 }
+@keyframes memory-reveal {
+  from { opacity:0 }
+}
+@keyframes memory-desk {
+  0%, 85% { opacity:1 }
+  to { opacity:0 }
+}
+@keyframes memory-center {
+  from { transform:translateX(-19%) }
+  to { transform:translateX(0) }
+}
 @keyframes memory-uncover {
   from { transform:rotateY(0) }
-  82% { opacity:1 }
-  to { transform:rotateY(-178deg); opacity:0 }
+  to { transform:rotateY(-180deg) }
 }
 @keyframes memory-paste {
   0% { opacity:0; transform:translate(12%,127%) scale(2.32) }

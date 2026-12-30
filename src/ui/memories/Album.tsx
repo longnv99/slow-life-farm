@@ -3,7 +3,9 @@ import { albumLimit, albumWarning, readMemory, readSpread, type Memory } from '.
 import { number, display } from '../i18n/messages'
 import { dateStamp, PhotoIcon, PhotoImage, usePhotoKeys, type PhotoView } from './photo'
 import { m } from './messages'
-import cover from './Album.webp'
+import spread from './Album.webp'
+import desk from './Desk.webp'
+import leather from './Cover.webp'
 import './Album.css'
 
 type AlbumProps = PhotoView & {
@@ -20,6 +22,22 @@ async function spreadAt(profile: string, index: number) {
   return { index, ...page }
 }
 type Spread = Awaited<ReturnType<typeof spreadAt>>
+
+function decode(src: string) {
+  const image = new Image()
+  image.src = src
+  // A stalled texture must not prevent access to local photographs.
+  return new Promise<void>(resolve => {
+    const timeout = window.setTimeout(() => {
+      image.removeAttribute('src')
+      resolve()
+    }, 4000)
+    image.decode().catch(() => undefined).then(() => {
+      window.clearTimeout(timeout)
+      resolve()
+    })
+  })
+}
 
 function newSpread(page: Spread, added: number | null) {
   return page.index > 0 && page.index === page.last && page.photos.length === 1 &&
@@ -84,12 +102,14 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
   const [target, setTarget] = useState({index: first, opening: true})
   const [page, setPage] = useState<Spread>()
   const [turn, setTurn] = useState<Spread>()
+  const [uncovered, setUncovered] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<'spread' | number>()
   const active = useRef(true)
   const swipe = useRef<[number, number] | null>(null)
   const { opening } = target
   const added = !reduced && opening ? inserted : null
+  const covering = opening && !reduced && !uncovered && page && !newSpread(page, added)
 
   useEffect(() => {
     active.current = true
@@ -104,11 +124,11 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
   useEffect(() => {
     let stale = false
     async function load() {
-      const desk = opening ? new Image() : null
-      if (desk) desk.src = cover
       const [next] = await Promise.all([
         spreadAt(profile, target.index),
-        desk?.decode().catch(() => undefined),
+        opening && decode(spread),
+        opening && !reduced && decode(desk),
+        opening && !reduced && decode(leather),
       ])
       if (stale) return
       // Filling a hole on a populated spread only needs the paste animation.
@@ -118,11 +138,11 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
     load().catch(() => { if (!stale) setError('spread') })
       .finally(() => { if (!stale) setLoading(false) })
     return () => { stale = true }
-  }, [profile, target, added, opening])
+  }, [profile, target, added, opening, reduced])
 
   async function choose(slot: number) {
     const print = page?.photos.find(item => item.slot === slot)
-    if (loading || turn || !print) return
+    if (loading || covering || turn || !print) return
     setError(undefined)
     setLoading(true)
     try {
@@ -134,7 +154,7 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
     }
   }
   function flip(direction: number | 'first' | 'last') {
-    if (!page || turn || loading) return
+    if (!page || covering || turn || loading) return
     const index = direction === 'first' ? 0 : direction === 'last' ? page.last : page.index + direction
     if (index === page.index || index < 0 || index > page.last) return
     setError(undefined)
@@ -153,8 +173,9 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
 
   const front = turn && page && page.index < turn.index ? 'left' : 'right'
   const reverse = front === 'left' ? 'right' : 'left'
-  const sheet = { added, pressTape: () => sound('tape') }
-  return <div className="memory-album" data-testid="album" aria-busy={loading}
+  // A slow frame may delay animationend. Start the paste only once the cover is gone.
+  const sheet = { added: covering ? null : added, pressTape: () => sound('tape') }
+  return <div className="memory-album" data-testid="album" data-animated={!reduced} aria-busy={loading}
     onTouchStart={e => {
       const point = e.touches[0]
       swipe.current = e.touches.length === 1 && point ? [point.clientX, point.clientY] : null
@@ -167,8 +188,15 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
       swipe.current = null
     }}>
     {page && <div className="memory-book" data-opening={opening && !reduced}
-      onAnimationStart={e => { if (e.animationName === 'memory-open') sound('paper') }}>
-      {opening && !reduced && !newSpread(page, added) && <div className="memory-cover"><PhotoIcon name="album"/></div>}
+      data-covering={covering} data-uncovered={uncovered}
+      onAnimationStart={e => { if (e.animationName === 'memory-open' || e.animationName === 'memory-uncover') sound('paper') }}>
+      {covering && <div className="memory-binding" aria-hidden="true">
+        <div className="memory-cover" onAnimationEnd={e => {
+          if (e.animationName === 'memory-uncover') setUncovered(true)
+        }}>
+          <div className="memory-outside"><div className="memory-leather"/></div>
+        </div>
+      </div>}
       <Page {...sheet} choose={choose} page={page} side="left"/>
       <Page {...sheet} choose={choose} page={page} side="right"/>
       {turn && <>
