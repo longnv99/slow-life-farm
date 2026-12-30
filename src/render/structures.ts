@@ -161,7 +161,7 @@ function building(b: Batch, house: (typeof buildings)[number]) {
     for (let i = 0; i < count; i++)
       b.board('#b98459', x, -0.045, z - d / 2 + ((i + 0.5) * d) / count, w, 0.12, d / count)
   }
-  const name = { cabin: 'Nhà gỗ', store: 'Nhà kho', coop: 'Nhà gà', glass: 'Nhà kính' }[id]!
+  const name = { cabin: 'Nhà gỗ', store: 'Nhà kho', coop: 'Chuồng gà', glass: 'Nhà kính' }[id]!
   if (id !== 'cabin')
     b.signs.push({ text:name, x, y:h+.22, z:front-.18, w:2.1, h:.525, d:.12 })
   b.finishWood('smooth')
@@ -209,7 +209,10 @@ function building(b: Batch, house: (typeof buildings)[number]) {
 function fence(b: Batch, body: Body) {
   const { x, z, w, d, h } = body
   const porch = body.id.startsWith('porch-')
+  const entrance = /^(yardEntry|pondFront)/.test(body.id)
   const front = w > d, length = Math.max(w,d), width = Math.min(w,d)
+  // Rebate the widest stock so ironwork fits within the old 20 cm envelope.
+  const stock = Math.min(.188,width)
   const count = Math.ceil(length / 2.5)
   const rails = [h * .37, h * .8]
   b.finishWood(porch ? 'smooth' : 'rough')
@@ -226,22 +229,25 @@ function fence(b: Batch, body: Body) {
       continue
     }
     if (porch) {
-      b.board('#a4653d',px,h/2,pz,.18,h+.08,.18)
-      b.put('box',beam,px,h+.014,pz,.193,.038,.193)
-      b.put('plank','#d39864',px,h+.054,pz,.20,.052,.20)
-      for (const y of rails) for (const s of [-1,1])
-        b.put('pot','#e4985c',px+(front ? 0 : s*.092),y,pz+(front ? s*.092 : 0),
-          .034,.016,.034,front ? -s*Math.PI/2 : 0,0,front ? 0 : s*Math.PI/2)
+      b.board('#ad6639',px,h/2,pz,.18,h+.08,.18)
+      b.put('box','#914c28',px,.025,pz,.2,.05,.2)
+      b.put('box','#49382b',px,h+.018,pz,.196,.049,.196)
+      b.put('box','#c98948',px,h+.05,pz,.2,.019,.2)
+      b.put('cap','#eeb16a',px,h+.0695,pz,.2,.021,.2)
     } else {
-      // Sloped rain cut, still within the old 20 cm cap and 8 cm crown.
-      b.board(i%3 ? '#926346' : '#836048',px,h/2-.008,pz,.18,h+.064,.18)
-      b.put('plank','#bf976e',px,h+.027,pz,.19,.066,.194,0,0,front ? .2 : -.2)
+      // Four sloping rain cuts on a continuous, rough-sawn post.
+      b.board(i%3 ? '#aa6e41' : '#9d603b',px,h/2+.004,pz,.18,h+.088,.18)
+      b.put('cap','#c18750',px,h+.064,pz,.18,.032,.18)
       for (const y of rails) {
-        b.put('box',iron,px,y,pz,.194,.078,.194)
-        if (end || y > h/2) {
-          // A single square-headed bolt shows on both faces.
-          b.put('box','#b39a7b',px,y,pz,front ? .032 : .2,.032,front ? .2 : .032,
-            front ? 0 : Math.PI/4,0,front ? Math.PI/4 : 0)
+        b.put('box','#493d34',px,y,pz,.194,.078,.194)
+        // Turned heads on the poultry gates. Square shanks on the long
+        // paddock runs cost a quarter as many triangles per through-bolt.
+        if (entrance) {
+          b.put('pot','#aa9a83',px,y,pz,.035,.2,.035,-Math.PI/2)
+          if (end) for (const dy of [-.028,.028])
+            b.put('box','#554333',px+(i ? -.132 : .132),y+dy,pz,.024,.024,stock+.009)
+        } else if (end) {
+          b.put('box','#aa9a83',px,y,pz,front ? .027 : .2,.027,front ? .2 : .027)
         }
       }
     }
@@ -249,15 +255,21 @@ function fence(b: Batch, body: Body) {
   if (porch) {
     // Rolled edges in the existing round-stock batch. Keep the top at the
     // original perch height and the outer silhouette within the same span.
-    b.put('plank','#cf9460',x,.808,z,front ? length+.056 : width+.009,.057,front ? width+.009 : length+.056)
-    for (const s of [-1,1])
-      b.put('log','#c08550',x+(front ? 0 : s*width/2),.808,z+(front ? s*width/2 : 0),
+    b.put('plank','#f4b971',x,.808,z,front ? length+.056 : width+.009,.057,front ? width+.009 : length+.056)
+    for (const s of [-1,1]) {
+      b.put('log','#eaa55f',x+(front ? 0 : s*width/2),.808,z+(front ? s*width/2 : 0),
         .056,length+.056,.056,front ? 0 : Math.PI/2,0,front ? Math.PI/2 : 0)
+      const at = s*(length/2-.201)
+      const px = front ? x+at : x, pz = front ? z : z+at
+      const rx = front ? -Math.PI/2 : 0, rz = front ? 0 : -Math.sign(x)*Math.PI/2
+      for (const y of rails) {
+        if (front) b.put('pot','#774322',px,y,pz,.049,width+.006,.049,rx,0,rz)
+        b.put('pot','#ffca71',px,y,pz,.035,width+.016,.035,rx,0,rz)
+      }
+    }
   }
-  // Rebate the widest stock so ironwork fits within the old 20 cm envelope.
-  const stock = Math.min(.188,width)
   for (const y of rails)
-    b.board(porch ? '#b77743' : '#b18a62',x,y,z,front ? length : stock,.13,front ? stock : length)
+    b.board(porch ? '#e89c55' : '#bd8350',x,y,z,front ? length : stock,.13,front ? stock : length)
   b.finishWood('plain')
 }
 

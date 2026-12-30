@@ -29,7 +29,7 @@ import {
 import { fieldSpan } from './terrainDetail'
 import type { lighting } from './lighting'
 import type { terrain } from './terrain'
-import { generator } from '../world/layout'
+import { generator, land } from '../world/layout'
 import { pineTexture } from './shore'
 import { grassGeometry } from './grass'
 
@@ -90,6 +90,8 @@ export type Maps = ReturnType<typeof createMaps> & { signs?: MeshStandardMateria
 // Grade and optional outward axis, packed into three signed bytes per plank.
 type Finish = readonly [number, number, number]
 const grades = { plain: 0, smooth: 1, rough: 2 }
+// A short vertical section with a 13% bevel on each side of the top.
+const capFinish: Finish = [3, 0, 0]
 type Instance = { finish?: Finish; matrix: Matrix4; color: Color; bind?: (mesh: InstancedMesh, index: number) => void }
 
 // A moving prop can share the scenery draws. Upload just its contiguous
@@ -144,7 +146,7 @@ export class Batch {
   constructor(readonly maps: Maps) {}
 
   put(
-    shape: Shape,
+    shape: Shape | 'cap',
     color: string,
     x: number,
     y: number,
@@ -161,8 +163,10 @@ export class Batch {
     this.paint.scale.set(w, h, d)
     this.paint.rotation.set(rx, ry, rz, 'YXZ')
     // Rotate the unit extrusion before scaling along its longest axis.
-    if (shape === 'plank') {
-      if (h > w && h >= d) {
+    const cap = shape === 'cap'
+    if (shape === 'plank' || shape === 'cap') {
+      shape = 'plank'
+      if (cap || (h > w && h >= d)) {
         this.paint.rotateZ(Math.PI/2)
         this.paint.scale.set(h,w,d)
       } else if (d > w && d > h) {
@@ -173,7 +177,7 @@ export class Batch {
     this.paint.updateMatrix()
     if (!this.buckets.has(shape)) this.buckets.set(shape, [])
     const item: Instance = { matrix: this.paint.matrix.clone(), color: new Color(color).multiplyScalar(tint) }
-    if (shape === 'plank') item.finish = this.finishGrade
+    if (shape === 'plank') item.finish = cap ? capFinish : this.finishGrade
     this.buckets.get(shape)!.push(item)
     return item
   }
@@ -203,10 +207,16 @@ export class Batch {
       shader.uniforms.contactMap = { value: contact?.map ?? null }
       shader.uniforms.walker = contact?.feet ?? { value: [0,0,0,0] }
       shader.vertexShader = 'attribute vec3 finishWood; varying vec2 milling; attribute float exposure; varying vec3 timber; varying float exposed;\n' + shader.vertexShader.replace(
+        '#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+        // X points up on a post. Tip the normals before Three applies the
+        // instance scale, so shallow and steep caps catch different light.
+        bool cap = finishWood.x == ${capFinish[0]}.;
+        if (cap) objectNormal.x += .13 * dot(abs(normal.yz), vec2(1.));`).replace(
         '#include <begin_vertex>', `#include <begin_vertex>
-        timber = (instanceMatrix*vec4(position,1.)).xyz;
+        if (cap) transformed.yz *= 1.-.26*(position.x+.5);
+        timber = (instanceMatrix*vec4(transformed,1.)).xyz;
         vec3 span = vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
-        vec3 local = position * span;
+        vec3 local = transformed * span;
         // Round stock has a non-negative UV island offset by two in U.
         vec2 cut = abs(normal.x) > .99 ? local.yz : vec2(local.x,local.y+local.z);
         if (uv.x > 1.5) cut = vec2(local.y,(uv.x-2.)*span.x*3.14);
@@ -219,7 +229,8 @@ export class Batch {
         if (finishWood.x > 0. && (dot(outward,outward) == 0. || dot(facing,outward) > .001)) {
           float edge = step(.1,abs(normal.y*normal.z));
           float foot = 1.-smoothstep(.04,.49,timber.y);
-          milling = vec2(finishWood.x, edge*.26 - abs(normal.x)*.25 - foot*.12);
+          milling = cap ? vec2(1., .12 + edge*.18)
+                        : vec2(finishWood.x, edge*.26 - abs(normal.x)*.25 - foot*.12);
           cut *= vec2(.74+.28*offset.x, .86+.3*offset.y);
         }
         vMapUv = cut*vec2(.42,.84) + offset;
@@ -232,8 +243,15 @@ export class Batch {
           if (milling.x > 0.) {
             float grain = clamp(sampledDiffuseColor.g-.63,-.34,.24);
             float rough = milling.x-1.;
-            diffuseColor.rgb *= max(.18,1.+milling.y + grain*(1.15+rough*.88));
+            diffuseColor.rgb *= 1.+milling.y + grain*(.18+rough*.61);
             roughnessFactor += -.16 + rough*.26 - grain*.35;
+            // Only the submerged piles reach this far below the deck.
+            // Wick water up the existing grain without a seam or extra map.
+            if (timber.y < -.20) {
+              float wet = 1.-smoothstep(.065,.2,timber.y+${land.level}+grain*.15);
+              diffuseColor.rgb *= 1.-wet*vec3(.67,.61,.52);
+              roughnessFactor -= wet*.32;
+            }
           }
           float weather = exposed;
           // One tread straddles the drip line. Use the same footprint as rain

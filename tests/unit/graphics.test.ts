@@ -1210,6 +1210,7 @@ describe('13.6 exterior timber', () => {
     const world = batch.finish()
     const { parts, entry, barns, valve } = extensions(maps)
     const cells = new Set<number>()
+    let triangles = 0
     for (const group of [world,entry,...barns]) {
       const boards = group.children.filter(child => child.name === 'signs')
       expect(boards).toHaveLength(1)
@@ -1217,6 +1218,7 @@ describe('13.6 exterior timber', () => {
       expect(mesh.material).toBe(signs)
       const uv = mesh.geometry.getAttribute('uv')
       const pos = mesh.geometry.getAttribute('position')
+      triangles += (mesh.geometry.index?.count ?? pos.count)/3
       const normal = mesh.geometry.getAttribute('normal')
       for (let i=0; i<pos.count; i++) {
         const u = uv.getX(i), v = uv.getY(i)
@@ -1233,6 +1235,7 @@ describe('13.6 exterior timber', () => {
       }
     }
     expect(cells.size).toBe(16)
+    expect(triangles).toBeLessThanOrEqual(2500)
     disposeScene(world,entry,valve,...barns,...parts)
   })
 
@@ -1263,8 +1266,14 @@ describe('13.6 exterior timber', () => {
       }
       if (Math.abs(z+1.45)<.001 && Math.abs(y-.808)<.001 && grade===1) seen.add('porch')
       if (x>20 && Math.abs(z-4.5)<.001 && grade===2) seen.add('yard')
+      if (grade===3 && (Math.abs(z+1.45)<.001 || Math.abs(z-4.5)<.001)) {
+        // Taper follows the local X axis, including the short porch caps.
+        expect(matrix.elements[1]).toBeGreaterThan(0)
+        expect(y+matrix.elements[1]/2).toBeCloseTo(z<0 ? .98 : 1.11)
+        seen.add(z<0 ? 'porch cap' : 'yard cap')
+      }
     }
-    expect(seen).toEqual(new Set(['outer wall','floor','porch','yard']))
+    expect(seen).toEqual(new Set(['outer wall','floor','porch','yard','porch cap','yard cap']))
     disposeScene(world)
   })
 })
@@ -1277,21 +1286,29 @@ describe('13.6 WOOD-02 dock', () => {
     const scene = batch.finish()
     const stock = scene.getObjectByName('plank') as InstancedMesh
     const matrix = new Matrix4(), e = matrix.elements
-    const tops: number[] = []
-    let boards = 0
+    let boards = 0, posts = 0, caps = 0
     for (let i=0; i<stock.count; i++) {
       stock.getMatrixAt(i, matrix)
       const top = e[13] + (Math.abs(e[1])+Math.abs(e[5])+Math.abs(e[9]))/2
       if (e[12] === 0) {
         expect(top).toBeCloseTo(.019)
-        expect(e[14]).toBeCloseTo(-18.83 + boards++*.34)
+        expect(e[14]).toBeCloseTo(-18.83 + boards*.34)
+        boards++
       } else if (Math.abs(e[12]) > 1.3 && top > 0) {
-        tops.push(top)
-        expect(top).toBeCloseTo(e[12] < 0 && e[14] < -18 ? .019 : 1.013)
+        if (stock.geometry.getAttribute('finishWood').getX(i) === 3) {
+          expect(top).toBeCloseTo(1.013)
+          expect(2*e[13] - top).toBeCloseTo(.977)
+          caps++
+        } else {
+          expect(2*e[13] - top).toBeCloseTo(-1)
+          expect(top).toBeCloseTo(e[12] < 0 && e[14] < -18 ? .019 : .977)
+          posts++
+        }
       }
     }
     expect(boards).toBe(25)
-    expect(tops).toHaveLength(6)
+    expect(posts).toBe(6)
+    expect(caps).toBe(5)
     disposeScene(scene)
   })
 
@@ -1312,7 +1329,7 @@ describe('13.6 WOOD-02 dock', () => {
       for (const z of [-17,-13.9]) expect(hasPoint(side*1.35,.4,z)).toBe(true)
       for (const z of [-18.55,-15.45,-12.35]) {
         const inset = side < 0 && z === -18.55 ? .22 : .29
-        expect(hasPoint(side*(1.35-inset),.78,z)).toBe(true)
+        expect(hasPoint(side*(1.35-inset),.735,z)).toBe(true)
       }
     }
     rope.dispose()

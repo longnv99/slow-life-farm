@@ -4,7 +4,6 @@ import {
   QuadraticBezierCurve3, RepeatWrapping, TorusGeometry, TubeGeometry, Vector3,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { land } from '../world/layout'
 import type { Batch } from './batch'
 
 const sides = [-1.35, 1.35]
@@ -25,26 +24,26 @@ export function deck(b: Batch) {
     b.put('plank', '#925732', x*.82, -.186, -14.75, .164, .143, 8.5)
     for (const [j, z] of rows.entries()) {
       const lamp = x < 0 && j === 0
-      // The lantern has its own post above the shoe. The final row is on land.
-      const top = lamp ? .019 : 1.013
-      const stain = j === 2 ? -1 : .13-land.level
-      if (stain > -1)
-        b.put('plank', '#684531', x, (stain-1)/2, z, .34, 1+stain, .34)
-      b.put('plank', '#c08953', x, (top+stain)/2, z, .34, top-stain, .34)
+      // The lantern has its own post above the shoe. Keep the grain continuous through the waterline.
+      const top = lamp ? .019 : .977
+      b.put('plank', '#c58049', x, (top-1)/2, z, .34, 1+top, .34)
       b.put('box', '#45403a', x, -.039, z, .36, .122, .36)
       if (lamp) continue
-      b.put('box', '#3b3836', x, .946, z, .351, .069, .351)
-      b.put('box', '#746356', x, .978, z, .354, .009, .354)
-      // Square-headed fasteners on the two faces seen on approach.
-      b.put('box', '#a98057', x-Math.sign(x)*.178, .946, z, .012, .028, .028, Math.PI/4)
-      b.put('box', '#a98057', x, .946, z+.178, .028, .028, .012, 0, 0, Math.PI/4)
+      // Chamfer the last 36 mm, preserving the bird perch at 1.013 m.
+      b.put('cap', '#da995a', x, .995, z, .34, .036, .34)
+      b.put('box', '#3b3836', x, .886, z, .351, .069, .351)
+      b.put('box', '#746356', x, .918, z, .354, .007, .354)
+      // Turn the narrow end of the shared tapered cylinder out as a rivet.
+      const side = Math.sign(x)
+      b.put('pot', '#cbb299', x-side*.181, .886, z, .042, .014, .042, 0, 0, -side*Math.PI/2)
+      b.put('pot', '#cbb299', x, .886, z+.181, .042, .014, .042, -Math.PI/2)
     }
   }
   b.finishWood('plain')
 }
 
 // Metre UVs keep the three strands at the same pitch along the spans and hitches.
-const pitch = .055
+const pitch = .042
 function hemp(path: QuadraticBezierCurve3 | CatmullRomCurve3, steps: number, radius: number, facets: number) {
   const tube = new TubeGeometry(path, steps, radius, facets)
   const uv = tube.getAttribute('uv'), repeats = path.getLength()/pitch
@@ -57,9 +56,9 @@ export function dockRopes(low = false) {
   // terminate inside the wood so the rope meets the bindings at the faces.
   return mergeGeometries(sides.flatMap(x => rows.slice(0, 2).map(z =>
     hemp(new QuadraticBezierCurve3(
-      new Vector3(x, .864, z),
-      new Vector3(x, -.064, z + 1.55),
-      new Vector3(x, .864, z + 3.1),
+      new Vector3(x, .823, z),
+      new Vector3(x, -.023, z + 1.55),
+      new Vector3(x, .823, z + 3.1),
     ), low ? 14 : 22, .032, low ? 5 : 7),
   )))
 }
@@ -67,7 +66,7 @@ export function dockRopes(low = false) {
 // Move the eight centreline samples of a torus out to the four bevels,
 // retaining the round cross-section and a whole number of twists per turn.
 function binding(r: number, low: boolean) {
-  const ring = new TorusGeometry(r, .028, low ? 4 : 6, 8).rotateZ(Math.PI/8)
+  const ring = new TorusGeometry(r, .031, low ? 5 : 6, 8).rotateZ(Math.PI/8)
   const pos = ring.getAttribute('position'), uv = ring.getAttribute('uv')
   const q = r-.038, corner = Math.SQRT2*(r-q)
   const repeats = Math.round(4*(2*q+corner)/pitch)
@@ -89,17 +88,17 @@ export function dockHemp(low: boolean) {
   for (const x of sides) for (const [j,z] of rows.entries()) {
     const underLamp = x < 0 && j === 0
     const ring = underLamp ? lamp : post
-    for (const layer of [-1, 0, 1])
-      pieces.push(new BufferGeometry().copy(ring).translate(x, .78 + layer*.051, z))
+    for (const layer of [-1, 1])
+      pieces.push(new BufferGeometry().copy(ring).rotateX(.046*Math.sign(x)).translate(x, .735 + layer*.028, z))
     // Tuck the ends underneath the turns and cross over the inward face.
     const point = (out: number, up: number, along: number) =>
-      new Vector3(x-Math.sign(x)*((underLamp ? .095 : .17)+out), .78+up, z+along)
+      new Vector3(x-Math.sign(x)*((underLamp ? .095 : .17)+out), .735+up*.82, z+along)
     pieces.push(hemp(new CatmullRomCurve3([
       point(0, .051, -.064), point(.045, .086, -.035), point(.079, .047, -.01),
       point(.081, -.056, .044), point(.033, -.086, .029), point(.002, 0, .011),
       point(.032, .082, .049), point(.077, .082, .033), point(.114, .005, -.003),
       point(.077, -.064, -.049), point(0, -.05, -.055),
-    ]), low ? 14 : 22, .024, low ? 4 : 6))
+    ]), low ? 14 : 22, .025, low ? 5 : 6))
   }
   const geometry = mergeGeometries(pieces)
   const p = geometry.getAttribute('position'), tint = new Uint8Array(3*p.count)
@@ -120,7 +119,7 @@ function hempMap() {
     const phase = Math.PI*2*(u+3*v)
     const strand = .5+.5*Math.cos(phase)
     const fibre = Math.sin(phase*7-2*Math.PI*v) + .6*Math.sin(phase*9+4*Math.PI*v)
-    const value = 56+163*strand**.38+24*fibre
+    const value = 56+180*strand**.33+20*fibre
     texels.fill(Math.min(255,value), i*4, i*4+3)
     texels[i*4+3] = 255
   }
@@ -140,7 +139,7 @@ export function Deck({ low }: { low: boolean }) {
   useEffect(() => () => map.dispose(), [map])
   return (
     <mesh castShadow geometry={rope}>
-      <meshStandardMaterial vertexColors map={map} color="#d5ad78" roughness={.94} />
+      <meshStandardMaterial vertexColors map={map} color="#f8c985" roughness={.94} />
     </mesh>
   )
 }
