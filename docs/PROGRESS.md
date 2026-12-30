@@ -71,6 +71,8 @@
 
 [PR #50 · Sóng khi gió mạnh](evidence/13.3/rain/wind/README.md). Đã sửa độ cao sóng, bạc đầu và vòng mưa theo gió. Đạt 30 ca targeted. Trên Low giả lập, số lệnh vẽ không đổi, số tam giác tăng khoảng 2% khi gió 20 m/s.
 
+[PR #50 · Sửa ba lỗi sau review](evidence/13.3/review/README.md). Đạt 27 ca targeted. Low ở 8 m/s giảm từ 9.460 xuống 2.614 tam giác nước, ảnh ở 20 m/s giữ nguyên. Đã kiểm bướm sau khi đổi chất lượng và ngưỡng mưa 299 / 300 / 301 tick. Giữ gate PARTIAL.
+
 ### 13.2 · Instant Camera & Memory Album
 
 [D165](DECISIONS.md#d165) · [Cách chơi và tiêu chí](../phases/13.2-instant-camera.md) · [Ảnh, clip, QA theo phạm vi và giới hạn](evidence/13.2/README.md). Chụp tại chỗ bằng máy ảnh số 7, ghi chú, tải PNG, dán vào sổ và treo ảnh trong nhà. Ảnh theo hồ sơ, chỉ lưu trên thiết bị. Development Acceptance chờ review. Release PARTIAL, chưa kiểm máy thật.

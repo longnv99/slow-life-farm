@@ -1,4 +1,4 @@
-import { closeFlowers, flowerMaterial, hydrangeaGeometry } from './flowers'
+import { closeFlowers, daisyReach, flowerMaterial, hydrangeaGeometry } from './flowers'
 import { InstancedBufferAttribute, InstancedMesh, type Group } from 'three'
 import { foliageUniforms } from './foliage'
 import { PineForest } from './pine'
@@ -41,7 +41,7 @@ export function breeze(world: Group, low = false) {
       continue
     }
     if (mesh.name === 'bloom') {
-      const reach = low ? 11 : 16
+      const reach = daisyReach(low)
       mesh.material = flowerMaterial(uniforms,reach,'daisy')
       updateFlowers.push(closeFlowers(mesh,reach))
       continue

@@ -33,7 +33,7 @@ function fixture(count=1) {
     mesh.getMatrixAt(0,matrix)
     return new Vector3().setFromMatrixPosition(matrix)
   }
-  return { f, mesh, camera, position, advance, group:wings.group }
+  return { f, mesh, camera, position, advance, group:wings.group, blooms }
 }
 
 describe('13.3 butterflies',()=>{
@@ -78,6 +78,75 @@ describe('13.3 butterflies',()=>{
     const reduced=displacement(true)
     expect(reduced).toBeGreaterThan(.1)
     expect(displacement(false)).toBeGreaterThan(reduced*2)
+  })
+
+  it('Auto quality keeps a reordered daisy and follows its shorter Low crown',()=>{
+    const { f, mesh, blooms, advance, position, group }=fixture()
+    blooms.name='bloom'
+    blooms.setMatrixAt(0,new Matrix4().makeTranslation(0,0,-8))
+    f.level='high'
+    advance(30)
+    const high=f.world, perched=position()
+    expect(perched.y).toBeCloseTo(.301)
+    const packed=new InstancedMesh(undefined,undefined,2)
+    packed.name='bloom'
+    packed.setMatrixAt(0,new Matrix4().makeTranslation(0,0,-25))
+    packed.setMatrixAt(1,new Matrix4().makeTranslation(0,0,-8))
+    const low=new Group().add(packed)
+    f.level='low'
+    f.world=low
+    // Before the first live tick the new batch still covers the spawn point.
+    packed.count=0
+    f.dt=0
+    advance(1)
+    expect(position().distanceTo(perched)).toBeLessThan(.001)
+    packed.count=2
+    f.dt=1/60
+    advance(1)
+    expect(position().y).toBeCloseTo(.245,2)
+    advance(6)
+    expect(mesh.count).toBe(1)
+    // At 8 m a Low daisy is about 81% of its full height.
+    expect(position().y).toBeCloseTo(.245,2)
+    expect(position().z).toBeCloseTo(-7.965,2)
+    f.level='medium'
+    f.world=high
+    advance(6)
+    expect(position().distanceTo(perched)).toBeLessThan(.001)
+    disposeScene(group,high,low)
+  })
+
+  it('Auto quality lifts off a missing flower, fades and visits again when the meadow returns',()=>{
+    const { f, mesh, blooms, advance, position, group }=fixture()
+    blooms.name='bloom'
+    f.level='high'
+    advance(30)
+    const high=f.world, perched=position()
+    const packed=new InstancedMesh(undefined,undefined,2)
+    packed.name='bloom'
+    packed.setMatrixAt(0,new Matrix4().makeTranslation(0,0,-25))
+    packed.setMatrixAt(1,new Matrix4().makeTranslation(0,0,-2))
+    packed.count=1 // The old matrix remains outside the draw range.
+    const low=new Group().add(packed)
+    f.world=low
+    f.level='low'
+    advance(3)
+    expect(mesh.count).toBe(1)
+    expect(position().y).toBeGreaterThan(perched.y+.1)
+    advance(27)
+    const fade=mesh.geometry.getAttribute('beat').getZ(0)
+    expect(fade).toBeGreaterThan(0)
+    expect(fade).toBeLessThan(1)
+    advance(60)
+    expect(mesh.count).toBe(0)
+    // A different site is free while the previous flower is cooling down.
+    blooms.setMatrixAt(0,new Matrix4().makeTranslation(0,0,-5))
+    f.level='high'
+    f.world=high
+    advance(60)
+    expect(mesh.count).toBe(1)
+    expect(position().z).toBeLessThan(-3)
+    disposeScene(group,high,low)
   })
 
   it('reuses one bounded draw, fades with weather and respects paused and reversed views',()=>{

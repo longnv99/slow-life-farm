@@ -257,6 +257,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       reflection: { value: reflection.target.texture },
       time: waterTime,
       trains: { value: waves.trains },
+      subdivision: { value: waves.subdivision },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },

@@ -20,6 +20,15 @@ function visit(seed = 53) {
 }
 
 describe('13.3 living nature schedule', () => {
+  it.each([299,300,301])('checks the five-second rainbow threshold after %i rain ticks at 60 Hz', ticks => {
+    const {weather,moments} = visit(53) // The first eligible clearing wins the rainbow roll.
+    for (let i=0;i<ticks+25*60;i++) {
+      const sample = i<ticks ? shower : noon
+      weather.advance(sample,1/60)
+      moments.advance(1/60,sample,weather,false)
+    }
+    expect(moments.rainbow).toBe(ticks<300 ? 0 : 1)
+  })
   it('gives one chance after real rain, waits for sun, fades and observes the cooldown', () => {
     const {pass} = visit()
     expect(pass(noon,30).rainbow).toBe(0)

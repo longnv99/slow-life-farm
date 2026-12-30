@@ -914,3 +914,5 @@ Lưu Blob nén, thumbnail, ghi chú, vị trí và tối đa năm ảnh đang tr
 [Điều chỉnh gợn mưa trên PR #50](evidence/13.3/rain/README.md). Vệt mưa dùng mốc nước thế giới y = 0 cùng độ dốc bờ thực tế. Dùng một nhóm vòng tái sử dụng để tâm gợn trùng với điểm rơi và các vòng có thể giao nhau. Bỏ tính vòng theo ô cho từng điểm ảnh của mặt nước. Giữ nguyên gương và phản ứng khi câu.
 
 [Sóng khi gió mạnh](evidence/13.3/rain/wind/README.md) dùng vận tốc m/s được chuyển tiếp riêng, giữ giới hạn gió cũ của cây và mưa. Độ cao chỉ phục vụ kết xuất. Bờ, ngắm câu, va chạm và phần thưởng giữ nguyên. Tắt chuyển động nhô sóng khi giảm chuyển động thiên nhiên.
+
+[PR #50 · Lưới sóng và chuyển mức đồ họa](evidence/13.3/review/README.md). Tạo hai lưới theo nhu cầu và giữ lại để tránh cấp phát lặp khi gió dao động. Chỉ vẽ một mặt nước, nội suy tiếp xúc theo cùng vị trí đỉnh với shader. Khi Auto thay cảnh, bướm kiểm tra lại loại và phép biến đổi của hoa trong nhóm đang vẽ. Mốc mưa 5 giây cho phép sai số cộng dồn 10⁻⁹ giây, giữ nguyên xác suất và thời gian chờ.

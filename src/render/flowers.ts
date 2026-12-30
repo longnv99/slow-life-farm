@@ -168,6 +168,8 @@ export function shrub(b: Batch, x: number, z: number, size: number, base: number
   }
 }
 
+export const daisyReach = (low: boolean) => low ? 11 : 16
+
 export function flowerMaterial(motion: Foliage, range: number, part: 'bush' | 'petals' | 'daisy') {
   const material = new MeshLambertMaterial({vertexColors:true,side:DoubleSide})
   if (part === 'petals') material.defines = { ...material.defines, PETALS: 1 }

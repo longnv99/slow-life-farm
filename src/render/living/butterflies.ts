@@ -1,5 +1,6 @@
 import { Color, Frustum, Group, InstancedMesh, MathUtils, Matrix4, Object3D, Sphere, Vector3 } from 'three'
 import { generator, land } from '../../world/layout'
+import { daisyReach } from '../flowers'
 import { butterflyMesh } from './butterfliesMesh'
 import type { NatureFrame } from './frame'
 
@@ -9,6 +10,7 @@ const colours = ['#ffa430','#ffe96a','#f98932','#84ceef'].map(hex=>new Color(hex
 const { smoothstep } = MathUtils
 
 class Visitor {
+  readonly flower = new Matrix4()
   readonly home = new Vector3()
   readonly location = new Vector3()
   readonly retreat = new Vector3()
@@ -22,11 +24,12 @@ class Visitor {
 }
 
 // Read the same instances as the visible crowns, including the compacted
-// nearby daisy batch. Retain only coordinates so culling can reuse its slots.
+// nearby daisy batch. Store the transform so culling can reuse its slots.
 function settle(b:Visitor, flowers:InstancedMesh[], pool:Visitor[], frame:NatureFrame, random:()=>number) {
   const p=frame.player
   let best=Infinity
   for (const mesh of flowers) {
+    if (!mesh.visible) continue
     const bush=mesh.name==='bush'
     const data=mesh.instanceMatrix.array
     for (let k=0;k<mesh.count*16;k+=16) {
@@ -48,6 +51,7 @@ function settle(b:Visitor, flowers:InstancedMesh[], pool:Visitor[], frame:Nature
       }
       if (occupied) continue
       best=score
+      mesh.getMatrixAt(k/16,b.flower)
       b.bush=bush
       b.rootX=x
       b.rootZ=z
@@ -58,6 +62,29 @@ function settle(b:Visitor, flowers:InstancedMesh[], pool:Visitor[], frame:Nature
     }
   }
   return best<Infinity
+}
+
+// Auto can replace the meadow with fewer daisies in a different order.
+// Compare the transform, not the old index, only when the batches change.
+function hasFlower(b:Visitor, flowers:InstancedMesh[], scratch:Matrix4) {
+  for (const mesh of flowers) {
+    if (!mesh.visible || (mesh.name==='bush')!==b.bush) continue
+    const data=mesh.instanceMatrix.array
+    for (let k=0;k<mesh.count*16;k+=16) {
+      if (data[k+12]!==b.rootX || data[k+14]!==b.rootZ) continue
+      mesh.getMatrixAt(k/16,scratch)
+      if (scratch.equals(b.flower)) return true
+    }
+  }
+  return false
+}
+
+function takeOff(b:Visitor, player:NatureFrame['player']) {
+  const dx=b.location.x-player.x, dz=b.location.z-player.z
+  const d=Math.hypot(dx,dz)
+  b.from.copy(b.location)
+  b.retreat.set(d ? dx/d : 1,0,d ? dz/d : 0)
+  b.escape=.001
 }
 
 function tour(b:Visitor, random:()=>number) {
@@ -72,13 +99,7 @@ function advance(b:Visitor, frame:NatureFrame, dt:number, random:()=>number) {
   const { player, reduced, foliage }=frame
   const pos=b.location
   const px=pos.x, pz=pos.z
-  const dx=px-player.x, dz=pz-player.z
-  const d=Math.hypot(dx,dz)
-  if (!b.escape && d<.97) {
-    b.from.copy(pos)
-    b.retreat.set(d ? dx/d : 1,0,d ? dz/d : 0)
-    b.escape=.001
-  }
+  if (!b.escape && (px-player.x)**2+(pz-player.z)**2<.97**2) takeOff(b,player)
   b.phase+=dt*(reduced ? .54 : 1)
   const t=b.phase
   const flutter=.5+.5*Math.sin(3.8*t+Math.sin(t*2.8))
@@ -95,16 +116,25 @@ function advance(b:Visitor, frame:NatureFrame, dt:number, random:()=>number) {
   const across=.53*Math.sin(t*1.7)+.33*Math.cos(t*2.8)+wind.windX*.26
   const along=(b.garden ? 6.3 : 1.1)+.43*Math.sin(t*1.2)+wind.windZ*.19
   pos.copy(b.home)
+  // flowerMaterial shortens only daisies at the edge of their LOD range.
+  let lod=1
+  if (!b.bush) {
+    const end=daisyReach(frame.level==='low')*(.96+.04*MathUtils.clamp(b.flower.elements[0],-1,1))
+    lod=1-smoothstep(Math.hypot(player.x-b.rootX,player.z-b.rootZ),.62*end,end)
+    pos.x+=(b.rootX-pos.x)*(1-lod)
+    pos.z+=(b.rootZ-pos.z)*(1-lod)
+    pos.y-=(b.height+.011)*(1-lod)
+  }
   if (foliage) {
     // Match the pinned-root wave in foliageShader until the legs lift.
     const gust=foliage.breeze.value, front=foliage.front.value
     const a=gust.x*1.17-b.rootX*front.x-b.rootZ*front.y-.15-.5*b.height
     const wave=.49+.32*Math.sin(a)+.14*Math.sin(a*2.31+b.twist)
-    const flex=(1-travel)*Math.min(1,b.height*1.6)
+    const flex=(1-travel)*Math.min(1,b.height*1.6)*smoothstep(lod,0,1)
     const sway=wave*flex*(.13-.056*(b.bush ? .74 : .28))
     pos.x+=gust.y*sway
     pos.z+=gust.z*sway
-    pos.y-=.025*b.height*foliage.damp.value*flex
+    pos.y-=.025*b.height*lod*foliage.damp.value*flex
   }
   pos.x+=travel*(across*Math.cos(b.bearing)+along*Math.sin(b.bearing))
   pos.z+=travel*(across*Math.sin(b.bearing)-along*Math.cos(b.bearing))
@@ -135,7 +165,7 @@ export function butterflies() {
   const matrix=new Matrix4(), frustum=new Frustum(), sphere=new Sphere(new Vector3(),.12)
   const pose=new Object3D()
   let seed:number|undefined, random=generator(1)
-  let world:Group|undefined, flowers:InstancedMesh[]=[]
+  let world:Group|undefined, level:NatureFrame['level']|undefined, flowers:InstancedMesh[]=[]
   let elapsed=0
   function update(frame:NatureFrame) {
     mesh.count=0
@@ -151,13 +181,19 @@ export function butterflies() {
       seed=frame.seed
       random=generator(seed ^ 0x1c0b64)
     }
-    if (world!==frame.world) {
+    // The rebuilt flower batch is centred on the player on its first live tick.
+    const changed=frame.dt>0 && (world!==frame.world || level!==frame.level)
+    if (changed) {
       world=frame.world
+      level=frame.level
       flowers=world.children.filter((m):m is InstancedMesh=>m instanceof InstancedMesh &&
         (m.name==='bush' || m.name==='bloom'))
+      for (const b of pool) {
+        if (b.active && !b.escape && !hasFlower(b,flowers,matrix)) takeOff(b,frame.player)
+      }
     }
     elapsed+=frame.dt
-    const step=frame.dt>0 && elapsed>=1/cadence[frame.level]-1e-6 ? elapsed : 0
+    const step=frame.dt>0 && (changed || elapsed>=1/cadence[frame.level]-1e-6) ? elapsed : 0
     if (step) elapsed=0
     const camera=frame.camera
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))

@@ -63,7 +63,7 @@ export class Moments {
       this.rainFor += dt
       this.clearing = 0
     } else {
-      if (this.rainFor >= 5) this.clearing = 150
+      if (this.rainFor >= 5 - 1e-9) this.clearing = 150
       this.rainFor = 0
       this.clearing = Math.max(0,this.clearing-dt)
     }

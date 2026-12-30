@@ -39,12 +39,20 @@ const varyings = `
 
 export const waterVertex = varyings + `
   uniform mat4 worldToMirror;
-  attribute float shore;
+  attribute vec2 shore;
+  uniform vec2 subdivision;
   uniform vec4 trains[4];
   void main() {
     vec4 p = modelMatrix * vec4(position,1.);
+    bank = shore.x;
+    if (subdivision.y > 0.) {
+      // Split a coarse cell without a jump in wave height or phase.
+      vec2 cell = (p.xz-vec2(0.,${land.lakeZ}.))/subdivision.x;
+      vec2 odd = sign(cell)*mod(floor(abs(cell)+.5),2.);
+      p.xz += odd*subdivision.x*subdivision.y;
+      bank = mix(shore.x,shore.y,subdivision.y);
+    }
     lake = p.xz;
-    bank = shore;
     // The planar reflection stays anchored at mean water level.
     mirrorClip = worldToMirror * p;
     swell = vec3(0.);
@@ -55,7 +63,7 @@ export const waterVertex = varyings + `
         float phase = dot(local,w.xy)+w.z;
         swell += w.w*vec3(-w.xy*cos(phase),sin(phase));
       }
-      swell *= smoothstep(.18,2.4,shore);
+      swell *= smoothstep(.18,2.4,bank);
       p.y += swell.z;
     }
     gl_Position = projectionMatrix * viewMatrix * p;

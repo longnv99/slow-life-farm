@@ -8,6 +8,8 @@
 
 [Sóng gió mạnh](evidence/13.3/rain/wind/README.md) đã kiểm ở hai góc từ bến. Cần kiểm chi phí tạo lưới ở lần gió mạnh đầu tiên, các lần chuyển mức đồ họa, nhiệt máy và sự rõ ràng của phao khi câu trên thiết bị thật.
 
+[Kiểm tra sau review PR #50](evidence/13.3/review/README.md) đã tái hiện và sửa bướm đậu trên hoa bị lược bỏ và lần mưa đúng 5 giây bị bỏ qua. Sau khi đã đi qua cả ba mức chi tiết, bộ đệm hình học của hồ trên Low tăng khoảng 76,5 KiB. Chưa đo thời gian tạo từng lưới lần đầu trên điện thoại.
+
 ## D165 · Máy ảnh và album · UNVERIFIED trên máy thật
 
 [QA 13.2](evidence/13.2/README.md) dùng Chromium phần mềm. Trước khi phát hành, đo thời gian nâng máy lần đầu, chụp và in liên tiếp, kiểm bộ nhớ, bàn phím IME, chuyển tab, tải PNG và giới hạn lưu trên Android Low và Safari iOS nằm ngang. Xóa dữ liệu trang web sẽ xóa ảnh. JSON chỉ có mã album, không sao lưu Blob. Bản game trước 13.2 kiểm chặt các trường của world và thiết lập phím. Giữ JSON đã xuất bằng bản cũ nếu cần quay lại.

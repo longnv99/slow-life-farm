@@ -7,7 +7,7 @@ import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import {
   BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SkinnedMesh,
-  Matrix4, Texture, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
+  Matrix4, Texture, Vector2, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
@@ -523,10 +523,14 @@ it.each(['low','medium','high'] as const)('VA-04 %s waves follow the blended win
   waves.update(air.sky,8,false)
   expect(waves.strength).toBeGreaterThan(0)
   expect(waves.strength).toBeLessThan(.5)
-  const grid = waves.geometry!
-  expect(grid.index!.count/3).toBeLessThan({low:10000,medium:25000,high:48000}[level])
+  const coarse = waves.geometry!
   air.sky.advance(gust,7)
   waves.update(air.sky,15,false)
+  const grid = waves.geometry!
+  expect(grid).not.toBe(coarse)
+  expect(grid.index!.count/3).toBeLessThan({low:10000,medium:25000,high:48000}[level])
+  expect(coarse.index!.count).toBeLessThan(.32*grid.index!.count)
+  expect(waves.subdivision.y).toBe(0)
   expect(waves.direction.x).toBeCloseTo(Math.cos(5*Math.PI/180))
   expect(waves.strength).toBe(1)
   let high = 0, low = 0
@@ -554,13 +558,67 @@ it.each(['low','medium','high'] as const)('VA-04 %s waves follow the blended win
   expect(waves.height(.32,-21.6)).toBe(0)
   waves.update(air.sky,25,false)
   expect(waves.geometry).toBe(grid)
-  air.sky.advance(calm,14)
+  air.sky.advance({...gust,windMps:8},14)
   waves.update(air.sky,39,false)
+  expect(waves.geometry).toBe(coarse)
+  air.sky.advance(calm,14)
+  waves.update(air.sky,53,false)
   expect(waves.strength).toBe(0)
   expect(waves.geometry).toBeUndefined()
-  const dispose = vi.spyOn(grid,'dispose')
+  const dispose = vi.spyOn(grid,'dispose'), retire = vi.spyOn(coarse,'dispose')
   waves.dispose()
   expect(dispose).toHaveBeenCalledOnce()
+  expect(retire).toHaveBeenCalledOnce()
+})
+
+it('VA-04 keeps the fan in light or cancelling wind and changes detail without a height jump', () => {
+  const { sky } = new Surroundings(true)
+  const waves = lakeWaves('low')
+  sky.advance(resolve({minute:600,seed:808,windMps:5.1,direction:275},600),0)
+  waves.update(sky,10,false)
+  expect(waves.geometry).toBeUndefined()
+  // Hold wave phases fixed while crossing the coarse/fine boundary both ways.
+  const sample = (speed:number) => {
+    sky.value.windMps=speed
+    waves.update(sky,10,false)
+    return waves.height(-1.9,land.lakeZ+1.43)
+  }
+  let y=sample(10.7), jump=0, changes=0
+  for (let i=-200;i<=200;i++) {
+    const mesh=waves.geometry
+    const next=sample(11.1-Math.abs(i)*.002)
+    if (mesh!==waves.geometry) changes++
+    jump=Math.max(jump,Math.abs(next-y))
+    y=next
+  }
+  expect(changes).toBe(2)
+  expect(jump).toBeLessThan(.0003)
+  sky.value.windX=sky.value.windZ=0
+  expect(sample(20)).toBe(0)
+  expect(waves.geometry).toBeUndefined()
+  waves.dispose()
+})
+
+it.each(['low','medium','high'] as const)('VA-04 %s rain and float follow the moving grid split', level => {
+  const { sky } = new Surroundings(level==='low')
+  const waves = lakeWaves(level)
+  sky.advance(resolve({minute:600,seed:808,windMps:12,direction:275},600),0)
+  waves.update(sky,10,false)
+  const {x:step,y:collapse}=waves.subdivision
+  expect(collapse).toBeGreaterThan(0)
+  expect(collapse).toBeLessThan(1)
+  const split=step*(1+collapse)
+  const lift=(x:number,z:number)=>waves.trains.reduce((h,w)=>h+w.w*Math.sin(w.x*x+w.y*z+w.z),0)
+  const gradient=new Vector2()
+  // A wide cell and its narrow neighbour on opposite sides of the centre.
+  for (const [x,z,width] of [[0,-split,split],[split,-2*step,2*step-split]] as const) {
+    const a=lift(x,z), b=lift(x+width,z), c=lift(x,z+width)
+    const y=waves.height(x+.25*width,land.lakeZ+z+.25*width,gradient)
+    expect(y).toBeCloseTo(.5*a+.25*b+.25*c,6)
+    expect(gradient.x).toBeCloseTo((b-a)/width,6)
+    expect(gradient.y).toBeCloseTo((c-a)/width,6)
+  }
+  waves.dispose()
 })
 
 it('VA-04 lifts rain rings with the wave and lets them disperse earlier in a gale', () => {
