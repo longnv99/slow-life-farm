@@ -55,7 +55,7 @@
   to { transform:translateY(.6cqw) rotate(5deg) }
 }
 
-.memory-return, .memory-action, .memory-download, .memory-counter {
+.memory-return, .memory-action, .memory-download, .memory-counter, .memory-delete, .memory-capacity {
   position:absolute; bottom:var(--south); z-index:1;
   max-width:max(94px,50vw - min(42dvh,34vw) - max(var(--west),var(--east)) - 6px);
   overflow-wrap:anywhere;
@@ -63,7 +63,26 @@
 .memory-return, .swapped .memory-action { left:var(--west); right:auto }
 .memory-action, .memory-download, .memory-counter, .swapped .memory-return { left:auto; right:var(--east) }
 .memory-action[aria-pressed=true] svg { color:#903721; fill:#c06440 }
-.memory-download { top:var(--north); bottom:auto }
+.memory-download, .memory-delete, .memory-capacity { top:var(--north); bottom:auto }
+.memory-delete, .memory-capacity { left:var(--west) }
+.swapped :is(.memory-delete,.memory-capacity) { left:auto; right:var(--east) }
+.memory-capacity {
+  flex-direction:column; gap:1px; border-radius:17px; text-align:center; padding:6px 12px;
+  font-size:clamp(12px,1vw,16px); color:#ffe0a4; font-variant-numeric:tabular-nums;
+}
+.memory-capacity span { color:#fff9e8 }
+.memory-review .memory-action:disabled:not([aria-pressed]) { cursor:default }
+.memory-confirm {
+  margin:auto; width:min(380px,88vw); padding:22px; border:1px solid #ffe1a6ba; border-radius:24px;
+  color:#fff9e8; background:linear-gradient(#294436fa,#102b26fa);
+  box-shadow:0 10px 32px #22110777,inset 0 1px 3px #ffe2a13b;
+  font:600 clamp(14px,1.25vw,18px)/1.5 var(--game-font); text-align:center;
+}
+.memory-confirm::backdrop { background:#2114078c; backdrop-filter:none }
+.memory-confirm p { margin:0 0 18px; text-wrap:balance }
+.memory-confirm div { display:flex; justify-content:center; gap:12px }
+.memory-confirm button { flex:1; margin:0; padding:6px 10px; overflow-wrap:anywhere }
+.memory-confirm .memory-primary { color:#762e1e; background:linear-gradient(130deg,#ffc291,#ffe8bc) }
 .memory-counter {
   bottom:calc(var(--south) + 54px); font-variant-numeric:tabular-nums;
   background:#162d29ec; border-radius:18px; padding:5px 11px; text-align:center;
@@ -87,6 +106,7 @@
   }
   .memory-note:focus { background:#fff5e1 }
   .memory-review[data-editing=true] .memory-counter { left:var(--west); right:auto; top:var(--north); bottom:auto }
+  .swapped .memory-review[data-editing=true] .memory-counter { left:auto; right:var(--east) }
   .memory-review[data-editing=true] button { max-width:98px; padding:5px 8px }
   .memory-review[data-editing=true] .memory-error { top:2px; font-size:11px; padding:2px 5px }
 }

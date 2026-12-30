@@ -51,8 +51,12 @@ function grip(side: Side, trigger = false) {
   return group
 }
 
-export async function createInstantRig() {
-  const {scene:model} = await new GLTFLoader().loadAsync(cameraAsset)
+export async function createInstantRig(signal: AbortSignal) {
+  // This GLB is self-contained. Give each visit its own cancellable request
+  // so a second visit never joins a stalled Three.js FileLoader download.
+  const response = await fetch(cameraAsset, { signal })
+  if (!response.ok) throw new Error('Camera GLB unavailable')
+  const {scene:model} = await new GLTFLoader().parseAsync(await response.arrayBuffer(), '')
   const shutter = model.getObjectByName('Shutter')!
   const exit = model.getObjectByName('PhotoExit')!
   const rest = shutter.position.y

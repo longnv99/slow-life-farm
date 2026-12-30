@@ -6,7 +6,7 @@ import { usePhotoKeys } from './photo'
 import { locale } from '../i18n/locale'
 
 type Props = {
-  input:Input; touch:boolean
+  input:Input; touch:boolean; raising:boolean
   film:number; setFilm:(value:number)=>void
   zoom:number; setZoom:(value:number)=>void
   close:()=>void; capture:()=>void
@@ -14,7 +14,7 @@ type Props = {
 type Point = { x:number; y:number }
 const distance = (a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y)
 
-export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Props) {
+export function Finder({input,touch,raising,film,setFilm,zoom,setZoom,close,capture}:Props) {
   const [hints,setHints] = useState(true)
   const [touchHint,setTouchHint] = useState<'pinch' | typeof films[number]['label']>('pinch')
   const [visible,setVisible] = useState(true)
@@ -38,16 +38,18 @@ export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Pro
     chooseFilm((film+delta+films.length)%films.length)
   }
   useLayoutEffect(()=>{
+    if (raising) return
     const scene = root.current!.closest('main')!.querySelector('.scene canvas') as HTMLCanvasElement
     scene.style.filter = filmFilter(selected)
     return ()=>{scene.style.filter=''}
-  },[selected])
+  },[raising,selected])
   useLayoutEffect(()=>{
-    if (!visible || !hints) return
+    if (raising || !visible || !hints) return
     const timer = window.setTimeout(()=>setHints(false),touchHint==='pinch' ? 4000 : 1500)
     return ()=>window.clearTimeout(timer)
-  },[visible,hints,touchHint])
+  },[raising,visible,hints,touchHint])
   usePhotoKeys(e=>{
+    if (raising) return
     switch (e.code) {
       case 'KeyE': capture(); break
       case 'KeyH': setTouchHint('pinch'); setVisible(!visible); setHints(true); break
@@ -87,8 +89,8 @@ export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Pro
       const button=(e.target as Element).closest('button')
       if (button?.contains(document.elementFromPoint(e.clientX,e.clientY))) button.click()
     }}
-    onWheel={e=>{if (e.deltaY && !e.ctrlKey && !e.metaKey) magnify(zoom-Math.sign(e.deltaY)*.25)}}>
-    <div className="finder-surface" style={{backgroundColor:selected.tint}}
+    onWheel={e=>{if (!raising && e.deltaY && !e.ctrlKey && !e.metaKey) magnify(zoom-Math.sign(e.deltaY)*.25)}}>
+    {!raising && <div className="finder-surface" style={{backgroundColor:selected.tint}}
       onPointerDown={e=>{
         if (e.button!==0 || points.current.size>=2) return
         e.currentTarget.setPointerCapture(e.pointerId)
@@ -110,14 +112,14 @@ export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Pro
         <i/><i/><i/><i/>
         <div className="finder-center"><i/><i/><i/><i/></div>
       </div>
-    </div>
-    {visible && <>
-      <button data-testid="camera-close" className="memory-glass finder-close" onClick={close}
+    </div>}
+    {visible && <button data-testid="camera-close" className="memory-glass finder-close" onClick={close}
         aria-label={touch ? m('exit') : undefined}>
         {touch ? <span aria-hidden="true"><svg viewBox="0 0 24 24" strokeWidth="2.2">
           <path d="M20 12H4m7-7-7 7 7 7"/>
         </svg></span> : <><span aria-hidden="true">←</span><kbd>X</kbd>{m('exit')}</>}
-      </button>
+    </button>}
+    {!raising && visible && <>
       <div className="finder-hint memory-glass">{touch ? m(touchHint) :
         <>{m('aim')} <span>·</span> {m('wheel')} <kbd>H</kbd>{m('guide')}</>}</div>
       <div className="finder-shutter">

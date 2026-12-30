@@ -9,8 +9,17 @@ export type Memory = {
   weather: string
 }
 export type Print = Omit<Memory,'image'>
+export const albumLimit = 100
+export const albumWarning = 90
+export class AlbumFullError extends Error {
+  constructor() {
+    super('Album full')
+    this.name = 'AlbumFullError'
+  }
+}
+
 type Album = { count: number; pins: number[] }
-type Change = 'add' | 'caption' | 'pins'
+type Change = 'add' | 'caption' | 'pins' | 'delete'
 type Listener = (change: Change) => void
 const listeners = new Map<string,Set<Listener>>()
 
@@ -101,6 +110,13 @@ async function printAt(tx: IDBTransaction, profile: string, slot: number): Promi
   return print
 }
 
+// A slot can be reused while a detail view in another tab still points at
+// the removed shot. Always compare identity inside the write transaction.
+async function checkShot(tx: IDBTransaction, profile: string, slot: number, id: string) {
+  const key = await read(tx.objectStore('prints').index('shot').getKey([profile,id]))
+  if (!Array.isArray(key) || key[1] !== slot) throw Error('Photo changed')
+}
+
 export function readPins(profile: string) {
   return transact(profile, null, async tx => {
     const { pins } = await album(tx,profile)
@@ -112,16 +128,23 @@ export function readSpread(profile: string, spread: number) {
   return transact(profile, null, async tx => {
     const first = 4 * spread
     const range = IDBKeyRange.bound([profile,first], [profile,first+3])
-    const photos: Print[] = await read(tx.objectStore('prints').getAll(range,4))
-    return { photos, ...await album(tx,profile) }
+    const prints = tx.objectStore('prints')
+    // Count no longer determines pagination. Read one key, even for pre-limit albums.
+    const all = IDBKeyRange.bound([profile,0], [profile,Number.MAX_SAFE_INTEGER])
+    const [photos,tail,state] = await Promise.all([
+      read<Print[]>(prints.getAll(range,4)), read(prints.openKeyCursor(all,'prev')), album(tx,profile),
+    ])
+    const last = tail ? Math.floor((tail.key as [string,number])[1] / 4) : 0
+    return { photos, last, ...state }
   })
 }
 
-export function readMemory(profile: string, slot: number): Promise<Memory> {
+export function readMemory(profile: string, slot: number, expectedId?: string): Promise<Memory> {
   return transact(profile, null, async tx => {
     const [print,image] = await Promise.all([
       printAt(tx,profile,slot), read(tx.objectStore('images').get([profile,slot])),
     ])
+    if (expectedId !== undefined && print.id !== expectedId) throw Error('Photo changed')
     if (!image) throw Error('Missing photo')
     return { ...print, image }
   })
@@ -136,7 +159,16 @@ export function addMemory(profile: string, photo: Memory) {
     const existing = await read(prints.index('shot').getKey([profile,print.id]))
     if (Array.isArray(existing)) return existing[1] as number
     const state = await album(tx,profile)
-    const slot = state.count++
+    if (state.count >= albumLimit) throw new AlbumFullError()
+    // The first free slot cannot exceed count. Scan only the ordered keys in
+    // this bounded prefix, without reading any image or thumbnail blobs.
+    const keys = await read(prints.getAllKeys(IDBKeyRange.bound([profile,0],[profile,state.count])))
+    let slot = 0
+    for (const key of keys) {
+      if (!Array.isArray(key) || key[1] !== slot) break
+      slot++
+    }
+    state.count++
     prints.add({ ...print, profile, slot })
     tx.objectStore('images').add(image,[profile,slot])
     tx.objectStore('albums').put(state,profile)
@@ -144,22 +176,35 @@ export function addMemory(profile: string, photo: Memory) {
   })
 }
 
-export function updateCaption(profile: string, slot: number, caption: string) {
+export function updateCaption(profile: string, slot: number, caption: string, id: string) {
   return transact(profile, 'caption', async tx => {
     checkCaption(caption)
     const print = await printAt(tx,profile,slot)
+    if (print.id !== id) throw Error('Photo changed')
     tx.objectStore('prints').put({ ...print, caption })
   })
 }
 
-export function setPinned(profile: string, slot: number, pinned: boolean) {
+export function setPinned(profile: string, slot: number, pinned: boolean, id: string) {
   return transact(profile, 'pins', async tx => {
+    await checkShot(tx,profile,slot,id)
     const state = await album(tx,profile)
-    if (!Number.isSafeInteger(slot) || slot < 0 || slot >= state.count) throw Error('Invalid slot')
     if (state.pins.includes(slot) !== pinned) {
       state.pins = pinned ? [...state.pins.slice(-4),slot] : state.pins.filter(item => item !== slot)
       tx.objectStore('albums').put(state,profile)
     }
     return state.pins
+  })
+}
+
+export function deleteMemory(profile: string, slot: number, id: string) {
+  return transact(profile, 'delete', async tx => {
+    await checkShot(tx,profile,slot,id)
+    const state = await album(tx,profile)
+    state.count--
+    state.pins = state.pins.filter(item => item !== slot)
+    tx.objectStore('prints').delete([profile,slot])
+    tx.objectStore('images').delete([profile,slot])
+    tx.objectStore('albums').put(state,profile)
   })
 }

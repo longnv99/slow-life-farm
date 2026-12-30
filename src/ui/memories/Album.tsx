@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { readMemory, readSpread, type Memory } from '../../memories/store'
+import { albumLimit, albumWarning, readMemory, readSpread, type Memory } from '../../memories/store'
 import { number, display } from '../i18n/messages'
 import { dateStamp, PhotoIcon, PhotoImage, usePhotoKeys, type PhotoView } from './photo'
 import { m } from './messages'
@@ -14,9 +14,17 @@ type AlbumProps = PhotoView & {
 }
 
 async function spreadAt(profile: string, index: number) {
-  return { index, ...await readSpread(profile, index) }
+  const page = await readSpread(profile, index)
+  // Deleting the last print can remove one or more trailing spreads.
+  if (index > page.last) return { index: page.last, ...await readSpread(profile, page.last) }
+  return { index, ...page }
 }
 type Spread = Awaited<ReturnType<typeof spreadAt>>
+
+function newSpread(page: Spread, added: number | null) {
+  return page.index > 0 && page.index === page.last && page.photos.length === 1 &&
+    added === page.index * 4 && page.photos[0]?.slot === added
+}
 
 function Sprig({ lavender = false }) {
   return <svg aria-hidden="true" className={lavender ? 'memory-lavender' : 'memory-fern'} viewBox="0 0 60 122">
@@ -77,7 +85,7 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
   const [page, setPage] = useState<Spread>()
   const [turn, setTurn] = useState<Spread>()
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<'spread' | number>()
   const active = useRef(true)
   const swipe = useRef<[number, number] | null>(null)
   const { opening } = target
@@ -90,44 +98,46 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
 
   const showPage = useEffectEvent((next: Spread, previous?: Spread) => {
     // Keep prior thumbnails only while their leaf is actually moving.
-    setTurn(reduced ? undefined : opening ? previous : page)
+    setTurn(reduced || next.index === page?.index ? undefined : opening ? previous : page)
     setPage(next)
   })
   useEffect(() => {
     let stale = false
     async function load() {
-      // On photo 5, 9, ... keep the full previous spread visible until its leaf turns.
-      const turning = added !== null && added > 0 && added % 4 === 0
       const desk = opening ? new Image() : null
       if (desk) desk.src = cover
-      const [next, previous] = await Promise.all([
+      const [next] = await Promise.all([
         spreadAt(profile, target.index),
-        turning ? spreadAt(profile, target.index - 1) : undefined,
         desk?.decode().catch(() => undefined),
       ])
+      if (stale) return
+      // Filling a hole on a populated spread only needs the paste animation.
+      const previous = newSpread(next, added) ? await spreadAt(profile, next.index - 1) : undefined
       if (!stale) showPage(next, previous)
     }
-    load().catch(() => { if (!stale) setError(true) })
+    load().catch(() => { if (!stale) setError('spread') })
       .finally(() => { if (!stale) setLoading(false) })
     return () => { stale = true }
   }, [profile, target, added, opening])
 
   async function choose(slot: number) {
-    if (loading || turn) return
+    const print = page?.photos.find(item => item.slot === slot)
+    if (loading || turn || !print) return
+    setError(undefined)
     setLoading(true)
     try {
-      const photo = await readMemory(profile, slot)
+      const photo = await readMemory(profile, slot, print.id)
       if (active.current) onSelect(photo)
     } catch {
-      setError(true)
+      setError(slot)
       setLoading(false)
     }
   }
-  function flip(direction: number) {
+  function flip(direction: number | 'first' | 'last') {
     if (!page || turn || loading) return
-    const index = page.index + direction
-    if (index < 0 || index * 4 >= page.count) return
-    setError(false)
+    const index = direction === 'first' ? 0 : direction === 'last' ? page.last : page.index + direction
+    if (index === page.index || index < 0 || index > page.last) return
+    setError(undefined)
     setLoading(true)
     setTarget({ index, opening: false })
   }
@@ -135,6 +145,8 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
     if (event.code === 'Escape' || event.code === 'KeyX') onClose()
     else if (event.code === 'ArrowLeft') flip(-1)
     else if (event.code === 'ArrowRight') flip(1)
+    else if (event.code === 'Home') flip('first')
+    else if (event.code === 'End') flip('last')
     else return
     event.preventDefault()
   })
@@ -156,7 +168,7 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
     }}>
     {page && <div className="memory-book" data-opening={opening && !reduced}
       onAnimationStart={e => { if (e.animationName === 'memory-open') sound('paper') }}>
-      {opening && !reduced && (added === null || added === 0 || added % 4 !== 0) && <div className="memory-cover"><PhotoIcon name="album"/></div>}
+      {opening && !reduced && !newSpread(page, added) && <div className="memory-cover"><PhotoIcon name="album"/></div>}
       <Page {...sheet} choose={choose} page={page} side="left"/>
       <Page {...sheet} choose={choose} page={page} side="right"/>
       {turn && <>
@@ -170,19 +182,34 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
       </>}
     </div>}
     <div className="memory-glass memory-count" role="status">
-      <PhotoIcon name="album"/>{m('album')}{page && ' · ' + number(page.count)}
+      <PhotoIcon name="album"/>{m('album')}
+      {page && <span data-testid="album-count">{number(page.count)}/{number(albumLimit)}</span>}
+      {page && page.count >= albumWarning &&
+        <strong data-testid="album-warning" data-full={page.count >= albumLimit}>
+          {m(page.count >= albumLimit ? 'full' : 'nearFull')}
+        </strong>}
     </div>
     <button className="memory-glass memory-leave" data-testid="album-close" onClick={onClose}>
       <PhotoIcon name="back"/>{m('back')}
     </button>
-    {page && page.index > 0 && <button className="memory-glass memory-prev"
-      aria-label={m('prev')} data-testid="album-prev" onClick={() => flip(-1)}><PhotoIcon name="back"/></button>}
-    {page && page.count > (page.index + 1) * 4 && <button className="memory-glass memory-next"
-      aria-label={m('next')} data-testid="album-next" onClick={() => flip(1)}><PhotoIcon name="next"/></button>}
-    {error && <div className="memory-error" role="alert">{m('loadError')}
+    {page && (['first','last'] as const).map(end => {
+      const left = end === 'first'
+      if (page.index === (left ? 0 : page.last)) return null
+      const step = left ? 'prev' : 'next'
+      return <div key={end} className={'memory-pages memory-' + step}>
+        <button className="memory-glass" aria-label={m(step)} title={m(step)} data-testid={'album-' + step}
+          onClick={() => flip(left ? -1 : 1)}><PhotoIcon name="turn"/></button>
+        <button className="memory-glass" aria-label={m(end)} title={m(end)} data-testid={'album-' + end}
+          onClick={() => flip(end)}>
+          <PhotoIcon name="jump"/>
+        </button>
+      </div>
+    })}
+    {error !== undefined && <div className="memory-error" role="alert">{m('loadError')}
       <button className="memory-glass" onClick={() => {
+        if (typeof error === 'number') return void choose(error)
         setLoading(true)
-        setError(false)
+        setError(undefined)
         setTarget({...target})
       }}>{m('retry')}</button>
     </div>}

@@ -75,6 +75,10 @@ Chọn máy ảnh sau cần câu hoặc nhấn **7**. Trên ghế cửa sổ, ch
 
 Chạm viền dưới để ghi tối đa hai dòng, 60 ký tự, rồi chọn **Xong**. Có thể bỏ trống, tải PNG hoặc dán ảnh vào album. Chụp lại sẽ bỏ ảnh đang cầm. Trong album, chọn ảnh để sửa lời ghi, tải lại hoặc treo lên dây cạnh cửa sổ. Khi đã treo năm ảnh, nút sẽ cho thay ảnh treo lâu nhất. Gỡ ảnh khỏi dây vẫn giữ ảnh trong sổ.
 
+Mỗi hồ sơ có 100 chỗ. Sổ cũ vượt giới hạn vẫn giữ mọi ảnh và nhận ảnh mới khi còn dưới 100 tấm. Từ 90 ảnh, sổ báo **Gần đầy**. Khi đầy, bạn vẫn có thể chụp, ghi chú và tải PNG. Để lấy lại chỗ, mở một ảnh, chọn **Xóa ảnh** và xác nhận. Thao tác này gỡ luôn ảnh đang treo và không thể hoàn tác. Ảnh mới sẽ vào ô trống đầu tiên. Các ảnh khác vẫn ở chỗ cũ. Dùng **‹** và **›** để lật từng cặp trang. Dùng **«** và **»** hoặc phím **Home** và **End** để về đầu hoặc cuối sổ.
+
+Nếu máy ảnh tải chậm, bạn có thể cất ngay. Sau 8 giây chờ mô hình, khung ngắm 2D vẫn cho chụp cảnh trước mặt. Nếu trình duyệt hết dung lượng, hãy tải PNG trước khi cất máy hoặc giải phóng dung lượng rồi thử lưu lại. Đừng xóa dữ liệu trang web để dọn chỗ.
+
 Ảnh chỉ ở trong trình duyệt đang chơi. Hãy tải các tấm muốn giữ trước khi xóa dữ liệu trang web hay chuyển thiết bị. Bản sao nông trại JSON chỉ giữ mã liên kết album.
 
 ## Sao lưu, phục hồi và quay lại bản cũ

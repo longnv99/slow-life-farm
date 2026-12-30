@@ -2,6 +2,10 @@
 
 [Cách chơi](../../PLAYING.vi.md#máy-ảnh-và-album) · [Tiêu chí](../../../phases/13.2-instant-camera.md) · [Quyết định D165](../../DECISIONS.md#d165) · [Tải clip MP4](demo.mp4)
 
+## Cập nhật PR #48
+
+[Ảnh mới, cách thử và giới hạn](album-update.md) · [Nút lật trang 568 × 320](chevron-short.webp) · [Cảnh báo ở 90 ảnh](count-90.webp) · [Album đầy](album-full.webp) · [Ghi chú khi đầy](photo-full.webp) · [Xác nhận xóa](delete.webp) · [Lỗi lưu đồng thời](rescue.webp) · [Cất máy khi đang tải](loading.webp) · [Bản nháp khi đảo tay](draft.webp)
+
 ## Hình ảnh từ bản build
 
 ![Máy ảnh đang nhả tấm ảnh vừa chụp](print.webp)

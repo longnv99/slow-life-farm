@@ -31,7 +31,7 @@ export function mountPhotoLine(parent: Object3D, profile: string) {
   // A missing or unavailable album cannot prevent the cabin loading.
   function refresh() { void rebuild().catch(() => {}) }
   const unsubscribe = subscribeAlbum(profile, change => {
-    if (change === 'pins') refresh()
+    if (change === 'pins' || change === 'delete') refresh()
   })
   refresh()
   return () => {

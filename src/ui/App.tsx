@@ -94,7 +94,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const { controls } = settings
   const keys = controls.bindings
   const toggled = controls.toggleUse
-  const [lens,setLens] = useState<Lens | null>(null)
+  const [activeLens,setLens] = useState<Lens | null>(null)
+  const [pendingPrint,setPendingPrint] = useState(false)
   const [radioOpen,setRadioOpen] = useState(false)
   const [paused, setPaused] = useState(false)
   const [group, setGroup] = useState(0)
@@ -156,6 +157,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   }
   const { session, wake } = play
   const home = !play.entered
+  // A modal makes the rest of the document inert. Let the player rescue an
+  // exposed print before showing world recovery. The farm still stays stopped.
+  const worldError = session.status === 'error'
+  const showSaveError = worldError && !pendingPrint
+  const lens = showSaveError || session.status === 'locked' ? null : activeLens
   const recovering = session.status === 'locked' || session.status === 'error' || !!session.farm.pendingCatch || session.savingCatch
   const [introduceLook, setIntroduceLook] = useState(false)
   const [starting, setStarting] = useState(false)
@@ -239,7 +245,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     setLens(new Lens(entry))
   }
   const cameraKey = useEffectEvent(() => openMemories('camera'))
-  const inspecting = (playing && !lens && !relaxing) || (wake.done && session.status === 'error')
+  const inspecting = (playing && !lens && !relaxing) || (wake.done && showSaveError)
   const canPresent = useRef(false)
   const veil = useRef<HTMLDivElement>(null)
   const stopped =
@@ -663,16 +669,23 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     </div>
   )
   // Keep the held print, caption and save retry mounted through a context restore.
-  const memories = lens && <Suspense fallback={<button className="memory-exit" onClick={()=>setLens(null)}>{t('Quay lại')}</button>}>
+  function closeMemories() {
+    setPendingPrint(false)
+    setLens(null)
+  }
+  const memories = lens && <Suspense fallback={<button className="memory-exit" onClick={closeMemories}>
+    {lens.entry==='camera' ? t('Cất máy') : t('Quay lại')}
+  </button>}>
         <Memories lens={lens} input={input} sound={sound} touch={touch} area={hud.area} environment={weather}
-          profile={session.albumId} reduced={reduce.global} stillHands={reduce.hands} onClose={()=>setLens(null)}/>
+          profile={session.albumId} reduced={reduce.global} stillHands={reduce.hands}
+          worldError={worldError} onPrint={setPendingPrint} onClose={closeMemories}/>
       </Suspense>
   if (!ready && !home) return <main onKeyDown={menuKeys}>{scene}{memories}{lost && fallback}{overlay}</main>
 
   return (
     <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
       data-stick-position={controls.layout.stickPosition} data-action-position={controls.layout.actionPosition}
-      data-memories={!!lens} data-reduced={reduce.global} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
+      data-memories={!!lens} data-reduced={reduce.global} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || showSaveError || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {memories}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
@@ -740,7 +753,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           </div>
         </SaveAlert>
       )}
-      {session.status === 'error' && !farm.pendingCatch && !paused && (
+      {showSaveError && !farm.pendingCatch && !paused && (
         <SaveAlert>
           <p>{display(saveFailure(session))}</p>
           <div className="pair">

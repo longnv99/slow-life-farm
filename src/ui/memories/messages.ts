@@ -2,6 +2,7 @@ import { t } from '../i18n/messages'
 
 const labels = {
   back: 'Quay lại',
+  stopped: 'Đã dừng ghi',
   cancel: 'Hủy',
   done: 'Xong',
   retry: 'Thử lại',
@@ -26,6 +27,13 @@ const labels = {
   caption: 'Viết ghi chú…',
   prev: 'Trang trước',
   next: 'Trang sau',
+  first: 'Trang đầu',
+  last: 'Trang cuối',
+  nearFull: 'Gần đầy',
+  full: 'Album đầy',
+  deletePhoto: 'Xóa ảnh',
+  deletePrompt: 'Xóa ảnh này khỏi album và dây treo? Không thể hoàn tác.',
+  deleteError: 'Không xóa được ảnh. Hãy thử lại.',
   saveError: 'Không lưu được. Hãy thử lại hoặc tải ảnh.',
   loadError: 'Không tải được ảnh.',
   downloadError: 'Không tải về được. Hãy thử lại.',

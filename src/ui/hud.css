@@ -7,7 +7,8 @@ main nav img {width:33px}
 main nav .utilities {display:none}
 main[data-memories=true] .scene::after, main[data-memories=true] .stick {display:none}
 main:has(.memory-layer) .fallback {z-index:6}
-main .memory-exit {position:absolute;top:12px;left:12px;width:auto;padding:0 16px}
+main .memory-exit {position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));width:auto;min-height:44px;padding:0 16px}
+main.swapped .memory-exit {left:auto;right:max(12px,env(safe-area-inset-right))}
 main footer [data-testid=camera-tool] .picture {width:42px}
 main nav [data-testid=open-album] svg {width:32px}
 [data-compact] main nav [data-testid=open-album] svg {width:22px}

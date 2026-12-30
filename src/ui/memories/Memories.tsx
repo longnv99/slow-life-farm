@@ -24,10 +24,12 @@ type Props = {
   environment:WeatherService
   reduced:boolean
   stillHands:boolean
+  worldError:boolean
+  onPrint:(pending:boolean)=>void
   onClose:()=>void
 }
 
-export default function Memories({lens,input,touch,profile,area,sound,environment,reduced,stillHands,onClose}:Props) {
+export default function Memories({lens,input,touch,profile,area,sound,environment,reduced,stillHands,worldError,onPrint,onClose}:Props) {
   const [stage,setStage] = useState<Stage>(lens.entry==='camera' ? 'raise' : 'album')
   const [rig,setRig] = useState<Rig>()
   const [shot,setShot] = useState<ReturnType<typeof expose>>()
@@ -44,17 +46,28 @@ export default function Memories({lens,input,touch,profile,area,sound,environmen
 
   useEffect(()=>{
     if (lens.entry==='album' || inBook) return
-    let cancelled = false
+    const load = new AbortController()
     let model:Rig | undefined
-    import('../../render/instantRig').then(mod=>mod.createInstantRig()).then(result=>{
-      if (cancelled) return result.dispose()
+    // Bound both the code split and the GLB request. Once we enter the
+    // fallback, a late decode must never replace an in-progress print.
+    function fallback() {
+      if (load.signal.aborted) return
+      load.abort()
+      setStage('aim')
+    }
+    const timer = window.setTimeout(fallback,8000)
+    import('../../render/instantRig').then(async mod=>{
+      if (load.signal.aborted) return
+      const result = await mod.createInstantRig(load.signal)
+      if (load.signal.aborted) return result.dispose()
       model = result
       setRig(result)
-    }).catch(()=>{
-      // Offline asset failure must not disable the shutter or strand a print.
-      if (!cancelled) setStage('aim')
-    })
-    return ()=>{ cancelled=true; model?.dispose() }
+    }).catch(fallback).finally(()=>window.clearTimeout(timer))
+    return ()=>{
+      window.clearTimeout(timer)
+      load.abort()
+      model?.dispose()
+    }
   },[lens,inBook])
 
   useLayoutEffect(()=>{
@@ -87,6 +100,7 @@ export default function Memories({lens,input,touch,profile,area,sound,environmen
   })
 
   function retake() {
+    onPrint(false)
     rig?.releasePrint()
     setShot(undefined)
     setPhoto(undefined)
@@ -102,6 +116,7 @@ export default function Memories({lens,input,touch,profile,area,sound,environmen
       const info = metadata(area,environment.read())
       const frame = expose(lens,films[film]!)
       sound.play('shutter')
+      onPrint(true)
       setShot(frame)
       setStage(rig ? 'print' : 'hold')
       setPhoto(await encode(frame.print,info))
@@ -111,8 +126,11 @@ export default function Memories({lens,input,touch,profile,area,sound,environmen
     }
   }
 
+  // A failed world save stops the render loop, possibly mid-ejection.
+  // Once encoding finishes, the paper is usable without another WebGL frame.
+  const reviewing = stage==='hold' || (worldError && stage==='print')
   return <div className="memory-layer" data-stage={stage}>
-    {stage==='aim' && <Finder input={input} touch={touch} zoom={zoom} setZoom={setZoom}
+    {(stage==='raise' || stage==='aim') && <Finder raising={stage==='raise'} input={input} touch={touch} zoom={zoom} setZoom={setZoom}
       film={film} setFilm={setFilm} capture={capture} close={onClose}/>}
     {failed && <div className="memory-error" role="alert">{m('shotError')}</div>}
     {stage==='print' && !reduced && <div className="memory-flash"/>}
@@ -123,10 +141,13 @@ export default function Memories({lens,input,touch,profile,area,sound,environmen
         setPhoto(value)
         setStage('detail')
       }}/>}
-    {(stage==='hold' || stage==='detail') && photo &&
-      <Review {...common} photo={photo} stored={stage==='detail'} renderPaper={!rig}
-        onBack={stage==='hold' ? retake : ()=>{setPhoto(undefined);setStage('album')}}
+    {(reviewing || stage==='detail') && photo &&
+      <Review {...common} photo={photo} stored={stage==='detail'} renderPaper={!rig || worldError} worldError={worldError}
+        onStoredEdit={pending => !pending && worldError ? onClose() : onPrint(pending)}
+        onBack={worldError ? onClose : reviewing ? retake : ()=>{setPhoto(undefined);setStage('album')}}
         onAdded={index=>{
+          if (worldError) return onClose()
+          onPrint(false)
           setInserted(index)
           setShot(undefined)
           setPhoto(undefined)

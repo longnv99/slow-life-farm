@@ -26,7 +26,7 @@ test('13.2 camera and photo files select album, touch and seat journeys', () => 
   for (const file of ['memories/store.ts','ui/memories/Album.tsx','render/Camera.glb','render/instantRig.ts','render/photoLine.ts']) {
     const result = plan(['src/' + file])
     checkUnits(result, ['memories','album-profile'])
-    for (const name of ['memory-album','memory-mobile','lakeside']) includes(result, name)
+    for (const name of ['memory-album','memory-mobile','memory-quota','memory-loading','memory-retry','memory-capacity','lakeside']) includes(result, name)
   }
 })
 

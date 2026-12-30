@@ -52,7 +52,9 @@ export function stamp(photo: Print) {
 
 const paths = {
   back: 'M10 5l-7 7 7 7M3 12h18',
-  next: 'M14 5l7 7-7 7M3 12h18',
+  turn: 'M15.5 5.5 9 12l6.5 6.5',
+  jump: 'M11 5.5 4.5 12 11 18.5M20 5.5 13.5 12 20 18.5',
+  trash: 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
   download: 'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',
   camera: 'M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2ZM17 13a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z',
   album: 'M6 2h14v20H6q-2 0-2-2V4q0-2 2-2Zm2 0v20M2 7h3M2 17h3m6-10h6v6h-6Z',

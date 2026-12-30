@@ -6,12 +6,30 @@
   position:absolute; inset:0; margin:auto; width:min(100%,184dvh); height:min(56.28vw,100%);
   container-type:inline-size; perspective:1200px; background:#faeccb url(./Album.webp) center/100% 100% no-repeat;
 }
-.memory-count, .memory-leave, .memory-prev, .memory-next { position:absolute; z-index:3 }
-.memory-count { top:var(--north); left:var(--west) }
+.memory-count, .memory-leave, .memory-pages { position:absolute; z-index:3 }
+.memory-count {
+  top:var(--north); left:var(--west); font-variant-numeric:tabular-nums;
+  max-width:calc(100% - var(--west) - var(--east) - 132px);
+}
+.memory-count span { color:#ffdf9e; white-space:nowrap }
+.memory-count strong {
+  padding:.22em .62em; background:#ffe4a5; color:#573314; border-radius:15px;
+  font-size:.92em; text-align:center; overflow-wrap:anywhere;
+}
+.memory-count strong[data-full=true] { color:#612710; background:#ffcca7 }
 .memory-leave { top:var(--north); right:var(--east) }
-.memory-prev, .memory-next { top:50%; translate:0 -50%; padding:0; width:44px; height:44px }
+.memory-pages { top:50%; translate:0 -50%; display:grid; gap:3px }
+.memory-pages button { padding:0; width:44px; height:44px }
+.memory-pages button:first-child { border-radius:24px 24px 10px 10px }
+.memory-pages button:last-child { border-radius:10px 10px 24px 24px }
 .memory-prev { left:var(--west) }
 .memory-next { right:var(--east) }
+.memory-pages .memory-glass svg { width:22px; height:22px; stroke-width:2.1 }
+.memory-next svg { transform:scaleX(-1) }
+@media (max-height:420px), (max-width:760px) {
+  .memory-count { min-height:34px; padding:4px 10px; font-size:12px; gap:5px }
+  .memory-leave { padding:5px 10px; font-size:12px }
+}
 .memory-album .memory-error { top:50%; transform:translate(-50%,-50%); display:grid; gap:8px }
 
 /* Use the full desk as a coordinate system, including on both sides of the moving leaf. */
