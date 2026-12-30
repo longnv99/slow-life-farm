@@ -1,5 +1,24 @@
 # PR #46 · Hotfix 13.1
 
+## CAT-03 · Khe giữa cửa cabin và bàn trà sau `87324f8`
+
+Ở 60 bước/giây, gọi mèo đã nhận nuôi khi cửa đóng, người chơi đứng tại (1,94 m, 3,12 m), yaw −3π/4. Chờ 4,5 giây, chuyển đến (1,10 m, 3,65 m), mở cửa rồi lùi 0,6 m trong nửa giây. Lượt chẩn đoán `6bDx1l` trên `87324f8` xác nhận cửa vẫn ở 62,5% sau 120 giây mô phỏng.
+
+Mèo thử né thẳng trước. Nếu cần đi vòng, mèo thử đi giữa đầu cánh cửa và mép bàn theo góc mở hiện tại. Mỗi lần tìm thử tối đa 19 điểm dọc khe với kích thước cửa hiện tại, sau đó mới dùng lưới cũ tối đa 144 ô lấy từ hàng đợi. Cửa kiểm tra phần cung quét còn lại trước khi khe quá hẹp. Nếu lối bị chặn liên tục 5 giây, cửa quay về trạng thái ổn định trước đó và vẫn kiểm tra va chạm. Lượt chẩn đoán `hRwCSt` phát hiện cửa quay lại quá sớm khi người chơi nhường lối ở giây 4,6. Bản cuối cho mèo 3 giây để đi sau khi tìm được đường muộn, tổng thời gian chờ tối đa 8 giây mỗi lần dừng.
+
+Phiên `door46` dùng `npm run test:targeted -- --session door46 --workers 1 --suite tests/unit/cat-navigation.test.ts --name '<bộ lọc>' --reason '<lý do>'`. Hai lượt chẩn đoán có thêm `--diagnostic`. Báo cáo `npm run test:report -- --session door46` giữ cả hai lỗi đã sửa. Bốn lượt cuối đạt 7/7 ca riêng biệt.
+
+| Bộ lọc | Lượt cuối | Kết quả |
+|---|---|---|
+| `13.1 hotfix cat escapes` | `bJBfyZ` | 2/2. Dừng ở 57,87% và 62,5%, cả hai mở đủ trong vòng 6 giây. Mỗi bước dịch chuyển dưới 5 cm, vị trí hợp lệ và cách người chơi ít nhất 58 cm. |
+| `13.1 hotfix cat waits when the player` | `hP8WIi` | 2/2. Cửa mở đủ sau khi người chơi nhường lối ở giây 2 hoặc 4,6. |
+| `13.1 cabin door` | `3YX40P` | 2/2. Mèo đứng sâu trong vùng cửa quét vẫn thoát được. Nếu lối bị chặn hẳn, cửa lùi dần về vị trí đóng và có thể mở lại sau khi người chơi nhường lối. |
+| `13.1 cat yields to a swinging door` | `HGmuJW` | 1/1. Né thẳng, tâm mèo cách cánh cửa ít nhất 32 cm. |
+
+ESLint với `--max-warnings 0` đạt trên bốn tệp TypeScript thay đổi. Chỉ kiểm mô phỏng né cửa theo yêu cầu. Không chạy QA diện rộng, trình duyệt hay benchmark. Chưa xác minh trên điện thoại thật.
+
+## Sáu thay đổi trước đó tại `87324f8`
+
 Kiểm riêng sáu thay đổi trên nhánh `feature/13.1-black-cat-companion` từ `83def50`. [Bằng chứng từng lượt, chuyển động của cửa và số đo âm thanh](hotfix.json) · [Phạm vi 13.1](../../../phases/13.1-black-cat-companion.md)
 
 ## Pause trên điện thoại ngang

@@ -115,7 +115,7 @@ it('13.1 hotfix cat escapes the hearth corner when the cabin door reaches 58 per
     expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
     expect(distance(cat, eye)).toBeGreaterThanOrEqual(.58)
   }
-  expect(pausedAt).toBeCloseTo(.58, 1)
+  expect(pausedAt).toBeCloseTo(.5787, 4)
   expect(f.door.progress).toBe(1)
   expect(f.door.blocked).toBe(false)
   // Clearing the swing by entering the pocket behind the leaf strands
@@ -126,13 +126,42 @@ it('13.1 hotfix cat escapes the hearth corner when the cabin door reaches 58 per
   expect(distance(cat, eye)).toBeCloseTo(1.08)
 })
 
-it('13.1 hotfix cat waits when the player occupies the exit and retries once it is clear', () => {
+it('13.1 hotfix cat escapes beside the table when the cabin door reaches 62.5 percent', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  Object.assign(eye, { x:1.94, z:3.12, yaw:-3*Math.PI/4 })
+  expect(f.door.progress).toBe(0)
+  expect(cat.call(eye, f, obstacles)).toBe('called')
+  advance(4.5)
+  expect(cat.mode).toBe('watch')
+  Object.assign(eye, { x:1.10, z:3.65 })
+  expect(f.door.toggle(eye, [])).toBe(true)
+  let pausedAt = 0, openedAt = Infinity
+  for (let i = 1; i <= 120*60; i++) {
+    if (i <= 30) eye.z += .02
+    const { x, z } = cat
+    advance(dt)
+    if (!pausedAt && f.door.waitingForCat) pausedAt = f.door.progress
+    expect(Math.hypot(cat.x-x, cat.z-z)).toBeLessThan(.05)
+    expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+    expect(distance(cat, eye)).toBeGreaterThanOrEqual(.58)
+    if (f.door.progress === 1) {
+      openedAt = i*dt
+      break
+    }
+  }
+  expect(pausedAt).toBeCloseTo(.625, 5)
+  expect(f.door.progress).toBe(1)
+  expect(openedAt).toBeLessThan(6)
+  expect(f.door.blocked).toBe(false)
+})
+
+it.each([2, 4.6])('13.1 hotfix cat waits when the player occupies the exit for %s seconds then moves', seconds => {
   const { cat, eye, f, advance, obstacles } = scene()
   Object.assign(cat, { x:2.805, z:3.37 })
   Object.assign(eye, { x:2.02, z:4.16 })
   expect(catGround(eye.x, eye.z, obstacles)).toBe(true)
   expect(f.door.toggle(eye, [])).toBe(true)
-  advance(2)
+  advance(seconds)
   expect(f.door.waitingForCat).toBe(true)
   expect(f.door.open).toBe(true)
   expect(distance(cat, eye)).toBeGreaterThanOrEqual(.58)
@@ -141,6 +170,43 @@ it('13.1 hotfix cat waits when the player occupies the exit and retries once it 
   expect(f.door.progress).toBe(1)
   expect(f.door.waitingForCat).toBe(false)
   expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+})
+
+it('13.1 cabin door leaves an exit for a cat deeper in the swing', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  Object.assign(cat, { x:2.95, z:3.88 })
+  expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+  expect(f.door.toggle(eye, [])).toBe(true)
+  let yielded = false
+  for (let i = 0; i < 6*60; i++) {
+    advance(dt)
+    yielded ||= cat.mode === 'yield'
+    expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+  }
+  expect(yielded).toBe(true)
+  expect(f.door.progress).toBe(1)
+})
+
+it('13.1 cabin door backs out safely when the player keeps the only cat exit blocked', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  Object.assign(cat, { x:2.805, z:3.37 })
+  Object.assign(eye, { x:2.02, z:4.16 })
+  expect(f.door.toggle(eye, [])).toBe(true)
+  let waited = false
+  for (let i = 0; i < 7*60; i++) {
+    const previous = f.door.progress
+    advance(dt)
+    waited ||= f.door.waitingForCat
+    expect(Math.abs(f.door.progress-previous)).toBeLessThan(.025)
+    expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+    expect(distance(cat, eye)).toBeGreaterThanOrEqual(.58)
+  }
+  expect(waited).toBe(true)
+  expect(f.door).toMatchObject({progress:0, moving:false, blocked:false, waitingForCat:false})
+  Object.assign(eye, { x:1.3, z:4 })
+  expect(f.door.toggle(eye, [])).toBe(true)
+  advance(6)
+  expect(f.door.progress).toBe(1)
 })
 
 it('13.1 hotfix cat tries another call approach when the player blocks the route along the pier', () => {

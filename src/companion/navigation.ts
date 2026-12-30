@@ -50,6 +50,21 @@ function turns(at: Step, goal: Point, bodies: readonly Body[], avoid?: Blocker) 
 // A stalled leaf stays in the collision set. Search its immediate vicinity
 // at finer spacing than the farm grid, stopping beyond the remaining arc.
 export function escapePanel(start: Point, panel: Panel, bodies: readonly Body[], avoid: Blocker) {
+  // A gap narrower than one grid cell may fall between two rows. Follow
+  // its centreline past the free end of the cabin door before the grid search.
+  const lane = panel.escapeLaneZ
+  if (lane !== undefined) {
+    const bend = { x:start.x, z:lane }
+    if (clear(start, bend, bodies, avoid)) {
+      const exit = { ...bend }
+      const steps = Math.ceil(panel.body.w / .1)
+      for (let i = 0; i < steps; i++) {
+        exit.x -= .1
+        if (!catGround(exit.x, exit.z, bodies, avoid)) break
+        if (distance(avoid, exit) > .62 && panel.clearExit(exit)) return [exit, bend]
+      }
+    }
+  }
   const queue: Step[] = [{ x:start.x, z:start.z }]
   const seen = new Set<number>([0])
   for (let i = 0; i < queue.length && i < 144; i++) {

@@ -257,7 +257,9 @@ export class CatAgent {
       if (this.mode === 'wait' && this.retry > 0) return
       const b = panel.body, yaw = b.yaw ?? 0
       const side = (this.x-b.x)*Math.sin(yaw) + (this.z-b.z)*Math.cos(yaw)
-      if (!this.yieldTo(yaw + (side > 0 ? 0 : Math.PI), eye, bodies, panel)) {
+      if (this.yieldTo(yaw + (side > 0 ? 0 : Math.PI), eye, bodies, panel)) {
+        panel.allowCatExit()
+      } else {
         // The only exit can be occupied. Wait for space instead of
         // following a stale path back into the moving panel.
         this.set('wait', .65)

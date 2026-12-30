@@ -19,12 +19,25 @@ function hinge(b: Body, t: number) {
   b.z = entry.z + Math.sin(b.yaw)*b.w/2
 }
 
+// The useful width of the passage changes as the outer corner swings
+// towards the table. Both the cat and the door use the same live geometry.
+const coffeeTable = bodies.find(b => b.id === 'coffee-table')!
+const tableEdge = coffeeTable.z - coffeeTable.d/2
+function tipZ(b: Body) {
+  const yaw = b.yaw ?? 0
+  return b.z + (b.w*Math.sin(yaw) + b.d*Math.cos(yaw))/2
+}
+
+const catWaitSeconds = 5, exitSeconds = 3
+
 export class Panel {
   readonly body: Body
   private sample: Body
   private duration: number
   private place: (b: Body, t: number) => void
   private settled = false
+  private catWait = 0
+  private waitLimit = catWaitSeconds
   progress = 0
   open = false
   blocked = false
@@ -96,10 +109,47 @@ export class Panel {
     return !this.sweeps(p)
   }
 
+  get escapeLaneZ() {
+    if (this.body.id !== 'door' || !this.open) return
+    const edge = tipZ(this.body)
+    if (tableEdge - edge > 2*player.radius) return (edge + tableEdge)/2
+  }
+
+  // If the player steps aside late, give the cat time to turn and walk
+  // around the leaf. Repeated replans cannot extend the wait indefinitely.
+  allowCatExit() {
+    if (this.body.id !== 'door') return
+    this.waitLimit = Math.min(catWaitSeconds + exitSeconds, Math.max(this.waitLimit, this.catWait + exitSeconds))
+  }
+
   step(dt: number, eye: Point, agents: readonly Point[], cat?: Point) {
     if (!this.moving) return false
     const next = clamp(this.progress + (this.open ? dt : -dt)/this.duration)
-    this.waitingForCat = !!cat && this.sweeps(cat, this.waitingForCat ? Number(this.open) : next)
+    const wasWaiting = this.waitingForCat
+    let end = wasWaiting ? Number(this.open) : next
+    if (cat && !wasWaiting && this.body.id === 'door' && this.open) {
+      // Check the remaining swing once, just before the passage gets too
+      // narrow. Waiting for contact here could seal the cat behind the leaf.
+      const limit = tableEdge - 2*(player.radius + .025)
+      if (tipZ(this.body) < limit) {
+        this.place(this.sample, smooth(next))
+        if (tipZ(this.sample) >= limit) end = 1
+      }
+    }
+    this.waitingForCat = !!cat && this.sweeps(cat, end)
+    if (this.waitingForCat && this.body.id === 'door' && this.open !== this.settled) {
+      if (!wasWaiting) {
+        this.catWait = 0
+        this.waitLimit = catWaitSeconds
+      }
+      this.catWait += dt
+      // A completely occupied exit must not wedge the door indefinitely.
+      // Cancel only once. The normal sweep checks also apply on the way back.
+      if (this.catWait >= this.waitLimit) {
+        this.cancel()
+        return false
+      }
+    }
     this.blocked = this.waitingForCat || this.obstructed(next, eye, agents)
     if (this.blocked) return false
     this.progress = next
