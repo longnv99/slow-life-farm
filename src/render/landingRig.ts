@@ -104,6 +104,7 @@ type Hand = ReturnType<typeof handModels>['left'] & {
 export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tackle>, basket: Mesh) {
   const models = new Map<FishId, ReturnType<typeof specimen>>()
   const hand = new Vector3(), target = new Vector3(), water = new Vector3(), origin = new Vector3()
+  const inverse = new Quaternion()
   const rotation = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2)
   // Share the basket geometry only. Its temporary crop contents stay with slot 4.
   const creel = new Mesh(basket.geometry, basket.material)
@@ -139,7 +140,10 @@ export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tack
         const bob = line.bob.position
         body.worldToLocal(mesh.position.copy(bob).setY(line.waterHeight(bob.x,bob.z)-.082+.112*f.surge))
         mesh.scale.setScalar((.84 + .008 * f.force) / body.scale.x)
-        mesh.rotation.set(0, 1.1 + .62 * f.side, -.12)
+        // The submerged silhouette and breaching specimen share a heading.
+        const { trail } = line
+        mesh.rotation.set(0, Math.atan2(trail.x,trail.y) + Math.PI/2, -.12)
+        mesh.quaternion.premultiply(inverse.copy(body.quaternion).invert())
         flex(f.elapsed * 20, .048 * f.surge)
       }
       return

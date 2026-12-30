@@ -938,3 +938,10 @@ Lưu Blob nén, thumbnail, ghi chú, vị trí và tối đa năm ảnh đang tr
 Giữ nguyên vị trí cột và vùng va chạm của đèn lối mòn. Bầu đèn có vùng chọn riêng dùng chung ID và công tắc. Chỉ chậu thường xuân bổ sung va chạm tròn theo kích thước miệng chậu. Hai nhánh cuối thay đổi để lá hiện trong góc nhìn mặc định của ghế, không thay góc máy. Độ sáng chuyển theo thời gian môi trường, kể cả lúc Creative dừng tiến trình nông trại. Tạm dừng giữ nguyên mức chuyển sáng.
 
 [QA so với a7aced8](evidence/13.4/fixes/README.md) chỉ kiểm phần sửa theo yêu cầu. Giữ Development Acceptance PARTIAL và Release Acceptance PARTIAL.
+
+<a id="d169"></a>
+### D169 · 13.5 · Sóng nước và HUD câu cá
+
+Theo [phạm vi 13.5](../phases/13.5-fishing-water-hud.md) trên `7630212`, hồ nhỏ dùng khoảng cách còn lại chia cho độ dài lượt ném. Đây là tỷ lệ từ bến đến điểm rơi của từng lượt. Đồng hồ, cảnh báo và thao tác dùng lại FSM. Vệt chữ V chạy theo chuyển động phao trong không gian hồ, còn tâm sóng lan đứng yên tại điểm va chạm. Không thêm pass, thông số lưu hay thay đổi cân bằng.
+
+[QA](evidence/13.5/README.md) chỉ kiểm phần thay đổi, kể cả bước D theo yêu cầu. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên máy đích. Giữ nguyên các gate và issue cũ.

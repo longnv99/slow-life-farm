@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D169 · 13.5 · Realistic Fishing Water & Interactive Fishing HUD
+
+[Phạm vi](phases/13.5-fishing-water-hud.md) · [Ảnh, video và QA](docs/evidence/13.5/README.md). Nền `7630212`. Đối chiếu gợn ở phao, hướng nước bắn, vệt sát bờ và tiến trình hồ nhỏ. Dữ liệu câu, điều khiển, quyết định giữ/thả và world v6 không đổi. Chỉ chạy targeted cho cả bước D. Development Acceptance và Release Acceptance PARTIAL, dừng ở PR chờ duyệt và kiểm máy thật.
+
 ## D167 · 13.4 · Cozy Lantern & Outdoor Lighting Overhaul
 
 [D168 · Cập nhật PR #52](docs/evidence/13.4/fixes/README.md). Gốc sửa `a7aced8`. Ngắm bầu đèn bằng chuột hoặc cảm ứng, so góc ghế mặc định trên High và Low, kiểm đường qua chậu và bầu trời trong Creative. 13 ca targeted đạt. Chờ duyệt ảnh, thiết bị thật chưa xác minh.

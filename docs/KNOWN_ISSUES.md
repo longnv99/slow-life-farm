@@ -1,5 +1,9 @@
 # Known issues
 
+## D169 · 13.5 · C04–10 trên GPU và điện thoại thật UNVERIFIED
+
+[Minh chứng Cloud](evidence/13.5/README.md) dùng kết xuất phần mềm. Trước phát hành, QA cần đối chứng độ rõ của cá dưới nước, giữ/nhả guồng trên Android và iOS ngang, chi phí shader và độ mượt khi Low có mưa, ở Iris Xe và điện thoại đích. Chưa đo FPS, pin hay nhiệt. Giữ nguyên các tồn đọng cũ.
+
 ## D167 · 13.4 · Đèn và thường xuân trên thiết bị thật UNVERIFIED
 
 [D168 · Bản sửa PR #52](evidence/13.4/fixes/README.md) đã kiểm cục bộ vùng chọn bầu đèn, lá trong khung ghế, va chạm chậu và chuyển sáng khi đồng hồ tương tác dừng trong Creative. Cần kiểm lại độ rõ của lớp kính Low và thao tác nhắm trên thiết bị thật.

@@ -63,6 +63,10 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### 13.5 · Realistic Fishing Water & Interactive Fishing HUD
+
+[D169](DECISIONS.md#d169) · [Phạm vi](../phases/13.5-fishing-water-hud.md) · [Kết quả và giới hạn](evidence/13.5/README.md). Đã triển khai bốn hiệu ứng câu, hồ thu nhỏ, lực ném, đếm ngược và cảnh báo hai đầu dây. T1/P0 targeted trên `7630212` theo yêu cầu. Giữ hai cấp PARTIAL, chờ duyệt và đối chứng máy thật.
+
 ### 13.4 · Cozy Lantern & Outdoor Lighting Overhaul
 
 [Sửa PR #52](evidence/13.4/fixes/README.md) · [D168](DECISIONS.md#d168). Chọn được cả bầu đèn và cột, thấy thường xuân ở tư thế ngồi mặc định, chậu có va chạm tròn và đèn tự động theo trời khi trang trí. 13 ca liên quan đạt. Giữ trạng thái PARTIAL ở cả hai cấp.

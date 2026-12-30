@@ -74,7 +74,7 @@ export function waterShader(level: Graphics['level']) {
   return '#define ' + level.toUpperCase() + '_WATER\n' + noise + varyings + `
   uniform sampler2D reflection;
   uniform vec2 wind, twilight, celestial;
-  uniform vec4 ripple, wake, trail;
+  uniform vec4 ripple, wake, trail, hooked;
   uniform float time;
 
   // Two crossing trains of short wind waves, with an independent capillary
@@ -142,25 +142,47 @@ export function waterShader(level: Graphics['level']) {
       slope.y += .16*fringe;
       foam += .057*fringe-.068*(1.-smoothstep(.0,.13,gap));
     }
-    if (wake.w > 0.) {
-      vec2 local = lake - wake.xy;
-      float r = length(local);
-      float crest = length(lake-ripple.xy) - (1.51-.23*ripple.z)*ripple.z;
-      float aa = min(.16,footprint*.28);
-      float ring = (1.-smoothstep(.0,.057+aa,abs(crest)))
-                 + .52*(1.-smoothstep(.0,.043+aa,abs(crest+.17)));
-      ring *= ripple.w*(1.-smoothstep(.0,1.88,ripple.z))*(.7+.43*silt);
-      float circles = sin(32.*r-time*5.)*exp(-r*4.)*wake.w;
-      float disturbance = ring+circles*.47;
-      if (trail.w > 0.) {
-        vec2 p = vec2(dot(local,vec2(-trail.y,trail.x)),-dot(local,trail.xy));
-        float track = abs(p.x)-.073-.285*p.y;
-        float fade = smoothstep(-.08,.12,p.y)*(1.-smoothstep(.1,1.5,p.y))*trail.w;
-        disturbance += fade*(1.-smoothstep(.0,.105+aa,abs(track)))*(.43+.24*sin(17.*p.y-time*8.));
-        foam -= .11*trail.z*(1.-smoothstep(.05,1.,length(p*vec2(5.,2.))));
+    vec2 local = lake-wake.xy;
+    float aa = min(.14,footprint*.24);
+    // A splash stays in world space as the fish moves away. Turn the
+    // reflection across both sides of each crest, with a darker trough.
+    if (ripple.w > 0.) {
+      vec2 radial = lake-ripple.xy;
+      if (dot(radial,radial) < 5.3) {
+        float r = length(radial);
+        float t = ripple.z;
+        float front = r-(1.46-.24*t)*t + .026*chop.x;
+        float width = .062+aa+.028*t;
+        float lip = 1.-smoothstep(0.,width,abs(front));
+        float inner = 1.-smoothstep(0.,width,abs(front+.097));
+        float echo = 1.-smoothstep(0.,width,abs(front+.212));
+        float fade = ripple.w*(1.-smoothstep(.08,1.88,t));
+        float arc = clamp(.77+.47*chop.x+.27*chop.y, .23,1.);
+        float ridge = (lip-.83*inner+.53*echo)*fade*arc;
+        slope += radial/max(r,.01)*ridge*1.46;
+        foam += max(-.085,.36*ridge);
       }
-      slope += vec2(.15,.38)*disturbance;
-      foam += .255*disturbance;
+    }
+    if (wake.w > 0. && dot(local,local) < 4.) {
+      float r = length(local);
+      if (r < .74) {
+        float circles = sin(35.*r-time*6.)*wake.w*(1.-smoothstep(.0,.74,r))*(1.-.72*hooked.y);
+        float curl = (.29*circles+.55*wake.w)*(1.-smoothstep(.06,.31,r));
+        slope += local/max(.01,r)*(.31*circles+curl);
+        foam += .059*circles+curl*(.14+.13*chop.x);
+      }
+      if (trail.w > 0.) {
+        vec2 side = vec2(-trail.y,trail.x);
+        float along = -dot(local,trail.xy);
+        float across = dot(local,side);
+        float track = abs(across)-.075-.285*along+.022*chop.y;
+        float fade = smoothstep(-.14,.09,along)*(1.-smoothstep(.33,1.84,along))*trail.w;
+        float ridge = 1.-smoothstep(0.,.087+aa,abs(track));
+        ridge -= .64*(1.-smoothstep(0.,.135+aa,abs(track+.114)));
+        ridge *= fade*(.82+.21*sin(14.*along-time*7.)+.37*chop.x);
+        slope += (side*sign(across)+.285*trail.xy)*ridge*1.2;
+        foam += max(-.09,.31*ridge);
+      }
     }
 
     vec3 normal = normalize(vec3(slope.x*.14,1.,slope.y*.12));
@@ -187,6 +209,32 @@ export function waterShader(level: Graphics['level']) {
       earth += .072*direct*smoothstep(.22,.6,slope.y+sand-.45);
       float clear = nearDetail*(1.-smoothstep(.0,1.22,depth+.09*silt));
       water = mix(water,earth,clear*(.84-.34*rain));
+    }
+    // Refract the submerged body through the same surface, before the
+    // reflected sky and foam. No extra geometry, texture or scene copy.
+    if (hooked.y > 0. && dot(local,local) < .81) {
+      // The taut line trails the fish. Let the back slide under the float
+      // as the actual specimen breaks through on a strong tail beat.
+      float submerged = 1.-smoothstep(.15,.42,trail.z);
+      float size = hooked.x*(1.+.74*submerged);
+      vec2 p = local+refract(ray,normal,.751).xz*.078;
+      float u = .49+.45*submerged-dot(p,trail.xy)/size;
+      float v = dot(p,vec2(-trail.y,trail.x))/size;
+      v -= hooked.z*smoothstep(.34,1.,u);
+      float body = length(vec2((u-.39)*.31,v))-.122+.034*smoothstep(.38,.72,u);
+      float fin = max(abs(u-.79)-.156-abs(v)*.32,abs(v)-(.022+.115*smoothstep(.68,1.,u)));
+      float pec = length(vec2((u-.37)*.75,abs(v)-.11))-.056;
+      float edgeWidth = .012+aa/size;
+      float mask = 1.-smoothstep(-edgeWidth,edgeWidth,min(pec,min(body,fin)));
+      vec3 flank = mix(vec3(.87,.86,.64),vec3(1.,.67,.26),hooked.w);
+      vec3 pigment = mix(vec3(.21,.31,.26),flank,smoothstep(.008,.088,abs(v+.014)));
+      pigment += .08*sin(u*65.)+.22*(1.-smoothstep(.0,.026,abs(v-.053)));
+      pigment = mix(pigment,vec3(.86,.39,.21),max(smoothstep(.68,.84,u),1.-smoothstep(-.02,.02,pec)));
+      float eye = length(vec2(u-.14,abs(v)-.067));
+      pigment *= .28+.72*smoothstep(.012,.031,eye);
+      float reveal = hooked.y*mask;
+      water = mix(water,pigment*(.53+.47*day),reveal);
+      foam *= 1.-.82*reveal;
     }
     float opacity = .74*fresnel+.19+.054*day-.09*rain;
     vec3 color = mix(water,ref*vec3(.94,.968,.965),opacity);

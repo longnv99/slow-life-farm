@@ -770,7 +770,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         {display(running && ' · Chạy')}
       </div>
       {line ? (
-        <LineHud input={input} line={line} assist={settings.assist} />
+        <LineHud caught={farm.pendingCatch?.species} input={input} line={line} assist={settings.assist} />
       ) : (
         <div className={hud.prompt ? 'aim active' : 'aim'} />
       )}

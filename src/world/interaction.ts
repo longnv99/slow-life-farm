@@ -542,6 +542,8 @@ export class Interaction {
       line && (ready || line.phase !== 'Idle')
         ? {
             phase: line.phase,
+            cast: line.cast,
+            elapsed: line.elapsed,
             distance: line.phase === 'Idle' ? rod.max : line.phase === 'Charging' ? line.cast : line.distance,
             valid:
               line.phase === 'Idle' || line.phase === 'Charging'

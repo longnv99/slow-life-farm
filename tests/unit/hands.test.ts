@@ -1121,3 +1121,65 @@ it.each(['flowers','ornament'])('PF-04 keeps the %s grip without retaining retir
     expect(disposals).toBe(1)
   }
 })
+
+describe('13.5 fishing water', () => {
+  it('keeps bubbles in the Low pool and clears the near fish on cancel', () => {
+    const { rig, session, frame, pose } = scene(5)
+    const { fishing } = rig, { drops, hooked, trail } = fishing
+    const pool = drops.instanceMatrix
+    fishing.low = true
+    pose.z = -18
+    const f = session.fishing
+    f.origin = {...pose}
+    f.cast = f.distance = 8
+    f.phase = 'Bite'
+    for (const t of [.12, 1.5]) {
+      session.time = f.elapsed = t
+      frame()
+      expect(drops.count).toBeGreaterThan(0)
+      expect(drops.count).toBeLessThanOrEqual(12)
+      expect(drops.instanceMatrix).toBe(pool)
+    }
+    f.phase = 'Reeling'
+    frame()
+    expect(hooked.y).toBe(0)
+    f.distance = 2
+    f.side = .4
+    session.time += .1
+    frame()
+    expect(hooked.y).toBe(1)
+    expect(trail.x).toBeGreaterThan(0)
+    expect(trail.y).toBeGreaterThan(0)
+    const paused = trail.clone()
+    frame(0)
+    expect(trail).toEqual(paused)
+    f.cancel()
+    frame()
+    expect([hooked.y,trail.w]).toEqual([0,0])
+  })
+
+  it.each([-1,1])('throws a directional spray for a lateral run with sign %i', sign => {
+    const { rig, session, frame, pose } = scene(5)
+    pose.z = -18
+    const f = session.fishing
+    f.origin = {...pose}
+    f.cast = f.distance = 8
+    f.phase = 'Reeling'
+    f.side = sign*.48
+    f.surge = .75
+    frame()
+    const { ripple, drops } = rig.fishing
+    const impact = ripple.x
+    session.time += .16
+    f.side *= .5
+    frame()
+    expect(ripple.x).toBe(impact)
+    const m = new Matrix4()
+    let shift = 0
+    for (let i=0; i<drops.count; i++) {
+      drops.getMatrixAt(i,m)
+      shift += m.elements[12]-impact
+    }
+    expect(sign*shift/drops.count).toBeLessThan(-.08)
+  })
+})

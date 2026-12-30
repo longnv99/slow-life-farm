@@ -1,0 +1,122 @@
+/* The fishing panel sits in the existing left HUD lane below the clock. */
+main .card.line-hud {
+  --disc:56px; --rim:#fff9e9; --ink:#233c25;
+  display:grid;grid-template-columns:minmax(0,1fr) var(--disc);align-items:center;gap:5px 12px;
+  top:calc(var(--y) + 68px);left:var(--x);width:min(374px,45vw);padding:11px 14px 13px;
+  border:2px solid var(--rim);border-radius:23px;color:var(--ink);
+  font:700 17px/1.25 var(--game-font);font-variant-numeric:tabular-nums;
+  background:linear-gradient(120deg,#fffbeaee,#f5e5c6dd 70%,#eee0c9ee);
+  box-shadow:inset 0 1px 3px #fff,0 3px 0 #ae9474,0 6px 14px #321b0f45;
+  overflow:hidden;pointer-events:auto
+}
+.line-caption {display:flex;align-items:center;justify-content:space-between;gap:5px}
+main .line-hud.card .line-caption strong {font-size:inherit;overflow-wrap:anywhere}
+.line-caption strong small {position:static;font-size:.82em;display:inline-block}
+.line-caption b span {display:block;font-size:.88em}
+.line-caption b {
+  flex:none;min-width:4.15em;border-radius:2em;text-align:center;padding:.12em .6em;font-size:.9em;
+  background:linear-gradient(#a9b78569,#fff5d59c);box-shadow:inset 0 1px 2px #62492628;white-space:nowrap
+}
+.line-hud[data-phase=Waiting] strong::after {content:' …';color:#87795c}
+main .card.line-hud .line-action {
+  grid-area:1/2/3/3;display:grid;place-items:center;width:var(--disc);height:var(--disc);
+  margin:0;padding:0;border-radius:50%;border:2px solid #ffdb8b;touch-action:none;
+  background:radial-gradient(ellipse at 38% 0%,#899045,#495f31 52%,#233f29);
+  box-shadow:inset 0 2px 2px #fffb,0 0 0 2px #fff6d9,0 3px 5px #51280c77;
+  font-size:1.8em;color:#ffdf8b;text-shadow:0 2px 2px #391d16
+}
+main .line-hud .line-action .picture {width:calc(var(--disc) * .71)}
+main .card.line-hud[data-phase=Waiting] .line-action {background:linear-gradient(#536448,#193628)}
+main .line-hud[data-phase=Waiting] .line-action .picture {width:calc(var(--disc) * .52)}
+main .card.line-hud button.line-action:active {box-shadow:inset 0 3px 7px #193628,0 0 0 2px #ffcf77}
+.line-hud .mini-lake {
+  position:relative;height:2.12em;border-radius:.7em;overflow:hidden;
+  background:#47979a url('./cozy/fishing-lake.svg') center/100% 100% no-repeat;
+  border:1px solid #a98656;box-shadow:inset 0 1px 3px #593c2355,0 0 0 2px #fff6da
+}
+/* The moving track starts at the end of the pier and reserves room for the tail. */
+.lake-marker {position:absolute;left:18%;width:68%;top:55%}
+main .lake-marker :is(.picture,.fish-art) {
+  position:absolute;width:2.8em;aspect-ratio:auto;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 1px 0 #fff3cc) drop-shadow(0 -1px 0 #fff3cc) drop-shadow(0 2px 2px #14303988)
+}
+.bobber {
+  position:absolute;display:block;width:.88em;height:1.02em;
+  translate:-50% -50%;border-radius:56% 56% 45% 45%;border:1px solid #783a12;
+  background:radial-gradient(circle at 29% 25%,#fff9cf 6%,transparent 20%),
+    linear-gradient(#ffb14f,#e73911 48%,#fffce6 50%,#ffe6a6);
+  box-shadow:inset -2px -1px 2px #a4421266,0 1px 2px #45200780;rotate:11deg
+}
+.bobber::before,.bobber::after {
+  content:'';position:absolute;left:50%;translate:-50%;width:2px;height:36%;background:#592f1b
+}
+.bobber::before {bottom:100%;box-shadow:0 -2px 0 1px #f15819;border-radius:2px}
+.bobber::after {top:100%}
+.lake-marker .bobber {font-size:.87em}
+.lake-marker:has(.bobber)::before {
+  content:'';position:absolute;width:1.55em;height:.44em;translate:-50% .22em;border:1px solid #edffff;
+  border-radius:50%;background:#dfffff5c;box-shadow:0 0 0 2px #cdffff40
+}
+.line-scale {
+  display:grid;grid-column:1/-1;grid-template-columns:auto 1fr 2.8em;gap:.84em;align-items:center;
+  margin-top:.38em;padding-top:.72em;border-top:1px solid #b395674a;box-shadow:inset 0 1px #fff9;font-size:.9em
+}
+.line-scale>span {text-align:right}
+.line-meter {
+  position:relative;height:.93em;border-radius:2em;border:1px solid #84613c;
+  box-shadow:0 0 0 2px #fff7db
+}
+.line-meter::before,.line-meter span {position:absolute;content:'';inset:0;border-radius:inherit}
+.line-meter::before {
+  background:repeating-linear-gradient(90deg,#fff9 0 1px,transparent 1px 10%) left bottom/100% 34% no-repeat,
+    linear-gradient(#fff7,transparent 70%);box-shadow:inset 0 1px 3px #4f330da3,inset 0 -2px 2px #28342354
+}
+.line-meter b {position:absolute;height:100%;width:2px;background:#fff7dc}
+.line-meter b::before {content:'';position:absolute;translate:-40% -110%;border:3px solid transparent;border-top-color:#915124}
+.line-meter .bobber {top:50%;font-size:1.08em}
+[data-phase=Charging] .line-meter {background:#45695d}
+[data-phase=Charging] .line-meter span {background:linear-gradient(#a7eecc,#75b494);box-shadow:inset 0 1px 2px #46352466}
+.line-assist {grid-column:1/-1;justify-self:start;font-size:.84em}
+main .card.line-hud[data-phase=Bite] {--rim:#ffca4e;--ink:#924108}
+[data-phase=Bite] .line-caption b {background:linear-gradient(#ffdc77,#ffedaa)}
+main .card.line-hud[data-phase=Bite] button {box-shadow:0 0 0 3px #ffea99,0 0 12px #ff9f18}
+[data-phase=Bite] .lake-marker::after {
+  content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:white;
+  box-shadow:-10px -6px #fff,-14px 2px #fff9,11px -3px #fff,15px 3px #fff9,-7px 5px #fff
+}
+[data-phase=Bite] .bobber {rotate:32deg;top:.25em}
+main .card.line-hud[data-risk=high] {--ink:#a92e0e;--rim:#f9703e}
+main .card.line-hud[data-risk=low] {--ink:#10517d;--rim:#52a4dc}
+[data-risk] .line-meter .bobber {box-shadow:0 0 8px 3px var(--rim)}
+.line-risk {position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--rim);transform-origin:left}
+main[data-reduced=false][data-modal=false] .line-hud {
+  & .lake-marker {transition:transform .12s linear}
+  & .line-meter .bobber {transition:left .09s linear}
+  &[data-phase=Bite] .bobber {animation:hook .48s ease-in-out infinite alternate}
+  &[data-phase=Reeling] .lake-marker .picture {animation:swim .4s ease-in-out infinite alternate}
+}
+@keyframes hook {to {translate:-50% -16%;rotate:48deg}}
+@keyframes swim {from {rotate:-5deg} to {rotate:5deg}}
+[data-compact] main .card.line-hud {
+  --disc:44px;max-height:calc(var(--vh) - var(--y) - var(--floor) - 100px);
+  width:min(284px,50% - var(--x) - 14px);font-size:14px;gap:4px 9px;padding:7px 10px 9px;
+  border-width:1px;border-radius:17px;backdrop-filter:none
+}
+main.hidden .card.line-hud {display:none}
+[data-compact] main .card.line-hud[data-phase=Idle] {
+  top:calc(var(--y) + 50px);grid-template-rows:auto 0;row-gap:0
+}
+[data-compact] .line-hud[data-phase=Idle] .mini-lake {display:none}
+@media(max-width:700px), (max-height:375px) {
+  [data-compact] main .card.line-hud {top:calc(var(--y) + 50px);font-size:13px;gap:3px 7px;padding:6px 8px 7px}
+}
+main:has(.landed:not(.live)) .line-hud[data-phase=Caught] {visibility:hidden}
+@media(min-width:820px) and (orientation:landscape) {
+  [data-compact] dialog.cozy.landed.live {margin-right:0;width:min(416px,49vw)}
+
+  main:has(.landed.live) .line-hud[data-phase=Caught] {visibility:visible}
+}
+[data-glass=solid] main .card.line-hud {background:#f4e8d1;backdrop-filter:none}
+@media(prefers-reduced-transparency:reduce) {
+  main .card.line-hud {background:#f4e8d1;backdrop-filter:none}
+}

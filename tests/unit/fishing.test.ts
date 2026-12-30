@@ -9,6 +9,7 @@ import { record, total } from '../../src/fishing/journal'
 import { createFarm, validFarm, type Farm } from '../../src/farm/farm'
 import { FarmSession } from '../../src/farm/session'
 import { Interaction } from '../../src/world/interaction'
+import { lakePosition, lineCue } from '../../src/ui/lineHud'
 import { generator, lakeside } from '../../src/world/layout'
 import { walkable } from '../../src/world/navigation'
 import { decodeWorld, worldVersion } from '../../src/persistence/world'
@@ -551,4 +552,50 @@ it('11.7C rotation keeps charge until a new press and still allows cancellation'
   line.interrupt()
   run(line, 1)
   expect(line.phase).toBe('Idle')
+})
+
+describe('13.5 fishing HUD', () => {
+  const sample = () => {
+    const session = new FarmSession(() => {})
+    const view = new Interaction(session)
+    view.slot = 5
+    return { f:session.fishing, hud:()=>view.hud(dock).fishing! }
+  }
+
+  it.each([0, 31, 91])('tracks the real cast and a run back out after %i charge ticks', ticks => {
+    const {f,hud} = sample()
+    cast(f,ticks)
+    expect(lakePosition(hud())).toBe(0)
+    until(f,'Waiting')
+    expect(lakePosition(hud())).toBe(1)
+    until(f,'Bite')
+    run(f,1,true,true)
+    f.distance = f.cast / 4
+    expect(lakePosition(hud())).toBeCloseTo(.25)
+    f.distance += f.cast / 2
+    expect(lakePosition(hud())).toBeCloseTo(.75)
+    f.distance = 0
+    expect(lakePosition(hud())).toBe(0)
+  })
+
+  it('uses the Assist clock and prioritizes continuous danger over struggle and landing', () => {
+    const {f,hud} = sample()
+    f.assist = true
+    cast(f)
+    until(f,'Bite')
+    run(f,90)
+    expect(hud().remaining).toBeCloseTo(5.5)
+    run(f,1,true,true)
+    f.surge = .5
+    expect(lineCue(hud())).toBe('Cá vùng vẫy')
+    f.distance = 2
+    for (const tension of [20,80]) {
+      f.tension = tension
+      expect(lineCue(hud())).toBe('Sắp vào bờ')
+    }
+    f.tension = 19.9
+    expect(lineCue(hud())).toContain('Dây chùng')
+    f.tension = 80.1
+    expect(lineCue(hud())).toContain('sắp đứt')
+  })
 })

@@ -1,5 +1,9 @@
 # Asset manifest
 
+## 13.5 · Hồ thu nhỏ và nước câu cá
+
+[Hồ](../src/ui/cozy/fishing-lake.svg) là SVG gốc 4.394 byte với bến, đồi, thông và phản chiếu, dùng làm nền tĩnh. Phao vẽ bằng CSS. Dùng lại Mali, các ảnh rod, cancelGold, reelIn và fish của Cozy, cùng lưới cá và hạt có sẵn. Hình cá chìm, sóng và vệt kéo do shader hồ tạo. Cùng quyền với mã nguồn. ZIP chỉ tham khảo, không nhập vào game. [Minh chứng](evidence/13.5/README.md) lấy từ bản production, ngoài dist.
+
 ## 13.4 · Đèn ngoài trời và thường xuân
 
 [Bản sửa PR #52](evidence/13.4/fixes/README.md) điều chỉnh hai nhánh, giữ atlas và vật liệu dùng chung. Minh chứng riêng cho góc ghế, ngắm bầu đèn, chậu và Creative nằm ngoài bản phát hành.

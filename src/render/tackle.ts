@@ -22,7 +22,7 @@ import { along, arc, clearCast, fishingSpot, flightTime, openWater } from '../fi
 import type { Fishing } from '../fishing/fishing'
 import { rod } from '../fishing/config'
 import type { Pose } from '../world/navigation'
-import type { RodMotion } from './fishingRig'
+import { ease, type RodMotion } from './fishingRig'
 import { Loft } from './loft'
 import { rodModel } from './rodModel'
 
@@ -120,11 +120,15 @@ export function tackle() {
   marker.geometry.computeBoundingSphere()
   marker.geometry.boundingSphere!.radius = 1.08 // Allow for the lake's maximum slope.
   effects.add(marker)
-  const drops = new InstancedMesh(
-    new SphereGeometry(1, 6, 5),
-    new MeshBasicMaterial({ color: '#e6ffff' }),
-    24,
-  )
+  const bead = new SphereGeometry(1, 6, 5)
+  // A cool lower rim and a white sky glint, without another lighting pass.
+  const tint = [], normal = bead.getAttribute('normal')
+  for (let i=0; i<normal.count; i++) {
+    const light = ease(.54+.58*normal.getY(i)-.3*normal.getX(i))
+    tint.push(.11+.89*light, .3+.7*light, .4+.6*light)
+  }
+  bead.setAttribute('color',new Float32BufferAttribute(tint,3))
+  const drops = new InstancedMesh(bead, new MeshBasicMaterial({ vertexColors:true }), 24)
   const dots = new InstancedMesh(new SphereGeometry(1, 6, 5), marker.material, 22)
   dots.instanceMatrix.setUsage(DynamicDrawUsage)
   drops.instanceMatrix.setUsage(DynamicDrawUsage)
@@ -133,7 +137,9 @@ export function tackle() {
   const matrix = new Object3D()
   const ripple = new Vector4(),
     wake = new Vector4()
-  const trail = new Vector4(), end = new Vector3()
+  const trail = new Vector4(0,0,0,0), hooked = new Vector4(), end = new Vector3()
+  const sprayBias = new Vector2()
+  let lastSample = 0, heading = 0
   const start = new Vector3(),
     delta = new Vector3()
   let lastSplash = -Infinity
@@ -141,27 +147,44 @@ export function tackle() {
   let previous: Fishing['phase'] = 'Idle'
 
   // Shared ballistic pool for entry, struggle, lift and the committed release.
-  function spray(x: number, z: number, age: number, power: number, steady: boolean) {
+  function spray(x: number, z: number, age: number, power: number, steady: boolean,
+    bias?: Vector2, bubbles = false, sizeScale = 1) {
     drops.count = 0
+    const budget = steady ? 8 : rig.low ? 12 : 24
+    const surface = rig.waterHeight(x,z)
     if (age >= 0 && age < .65) {
-      const surface = rig.waterHeight(x,z)
-      const count = steady ? 8 : Math.round(12+12*Math.min(1,power))
+      const count = bubbles ? budget/2 : Math.round(budget*(.5+.5*Math.min(1,power)))
       for (let i = 0; i < count; i++) {
         const t = age-(i%4)*.011
-        const r = (.48+(i%6)*.174)*t*power
-        const h = t*((1.34+(i%5)*.39)*power-4.905*t)
+        const v = (.56+(i%6)*.205)*power
+        const up = (1.34+(i%5)*.39)*power
+        const h = t*(up-4.905*t)
         if (t <= 0 || h < 0) continue
-        matrix.position.set(x+r*Math.sin(i*2.4),surface+h,z+r*Math.cos(i*2.4))
-        const size = .012+.005*(i%3)
-        matrix.scale.set(size,size*(1.2+Math.abs(1.4-5*t)),size)
-        matrix.rotation.z = Math.sin(i*2.4)*(.7-2*t)
+        const vx = v*Math.sin(i*2.4)+(bias?.x ?? 0)
+        const vz = v*Math.cos(i*2.4)+(bias?.y ?? 0)
+        matrix.position.set(x+t*vx,surface+h,z+t*vz)
+        const size = sizeScale*(.012+.005*(i%3))*Math.min(1,h*40)
+        matrix.scale.set(size,size*(1.14+.64*Math.abs(up-9.81*t)),size)
+        matrix.rotation.set(Math.atan2(Math.hypot(vx,vz),up-9.81*t),Math.atan2(vx,vz),0,'YXZ')
+        matrix.updateMatrix()
+        drops.setMatrixAt(drops.count++,matrix.matrix)
+      }
+    }
+    matrix.rotation.set(0,0,0)
+    if (bubbles && age > 0) {
+      // Stagger small, round air pockets through the same instance pool.
+      for (let i=0; i<budget/2; i++) {
+        const t = (age*(1.4+.09*(i%4))+i*.618)%1
+        const r = .058+.21*t+.018*(i%3)
+        const size = sizeScale*(.014+.006*(i%3))*ease(age*9)*Math.sin(Math.PI*t)
+        matrix.position.set(x+r*Math.sin(i*2.4),surface+.2*size,z+r*Math.cos(i*2.4))
+        matrix.scale.set(size,size*.74,size)
         matrix.updateMatrix()
         drops.setMatrixAt(drops.count++,matrix.matrix)
       }
     }
     drops.visible = drops.count > 0
     if (drops.visible) drops.instanceMatrix.needsUpdate = true
-    matrix.rotation.z = 0
   }
 
   function landing(at: Vector3, age: number, steady: boolean, release: boolean) {
@@ -172,7 +195,7 @@ export function tackle() {
     spray(at.x,at.z,age,release ? .82 : .62,steady)
   }
 
-  let power = 1
+  let power = 1, dropScale = 1
   function update(p: Pose, f: Fishing, slot: number, time: number, motion: RodMotion, steady: boolean) {
     struggle = undefined
     const state = f.phase,
@@ -183,8 +206,10 @@ export function tackle() {
     const waiting = state === 'Waiting',
       bite = state === 'Bite'
     const flying = state === 'Casting'
-    ripple.w = wake.w = trail.w = 0
+    ripple.w = wake.w = hooked.y = 0
+    if (!reeling || slot !== 5) trail.w = 0
     drops.visible = false
+    drops.count = 0
     if (slot !== 5 || !(waiting || bite || reeling)) lastSplash = -Infinity
     effects.visible = slot === 5 && state !== 'Caught'
     const cast = state === 'Idle' ? rod.max : f.cast
@@ -228,7 +253,7 @@ export function tackle() {
     if (!bob.visible) return
     // Waiting has no knowledge of the bite deadline.
     const wave = steady ? 0 : Math.sin(time*3.8)*.014 + Math.sin(time*6.3)*.007
-    const dip = bite ? Math.min(1, f.elapsed * 10) * (.146 + (steady ? 0 : .021 * Math.sin(time * 14)))
+    const dip = bite ? ease(f.elapsed * 10) * (steady ? .146 : .158 + .034 * Math.sin(f.elapsed * 12))
       : reeling ? .042*pull + .054*f.surge : 0
     const reach = 1.75 + ((f.cast - 1.75) * f.distance) / f.cast
     const q = along(f.origin, reach, reeling ? f.side : 0)
@@ -268,11 +293,47 @@ export function tackle() {
       )
     }
     thread.update()
-    if (flying || !openWater(pos)) return
+    if (flying || !openWater(pos)) {
+      trail.w = 0
+      return
+    }
+    if (reeling) {
+      // Follow the displayed trajectory, including lateral runs and bank
+      // clamping. Do not turn or advance the wake during a paused frame.
+      const dt = time-lastSample
+      const dx = pos.x-wake.x, dz = pos.z-wake.y
+      const distance = Math.hypot(dx,dz)
+      if (entered || dt < 0) {
+        heading = f.origin.yaw
+        trail.w = f.winding ? .46 : 0
+      } else if (dt > 0) {
+        const speed = distance/dt
+        if (speed > .045) {
+          const angle = Math.atan2(dx,dz)-heading
+          heading += Math.atan2(Math.sin(angle),Math.cos(angle))*(1-Math.exp(-dt*12))
+        }
+        trail.w += (Math.min(1,speed*.69)-trail.w)*(1-Math.exp(-dt*9))
+        if (trail.w < .001) trail.w = 0
+      }
+      lastSample = time
+      trail.set(Math.sin(heading), Math.cos(heading), f.surge, trail.w)
+      // Length, visibility, lateral tail stroke, warm flank pigment.
+      hooked.set(.295*(.84+.008*f.force), ease((4.8-f.distance)/2.1),
+        steady ? 0 : Math.sin(f.elapsed*17)*(.07+.1*f.surge), f.species === 'carp' ? 1 : 0)
+    }
     const burst = reeling && f.surge > .23 && time-lastSplash >= .64
     if (burst) struggle = bob.position
     if (((waiting || bite) && entered) || burst) {
-      power = waiting ? .68 + .32*cast/rod.max : bite ? .76 : .67+.35*f.surge
+      // Keep far droplets legible at phone resolution without enlarging the
+      // near-shore spray or growing the pool. Fix scale at launch, like bias.
+      dropScale = Math.min(3.2,Math.max(1,reach*.21))
+      power = waiting ? .83 + .17*cast/rod.max : bite ? .52 : .81+.34*f.surge
+      if (burst) {
+        // A tail slap ejects spray to one side of the run. Freeze this
+        // launch vector until the next impulse, even if the fish reverses.
+        const side = (f.side < 0 ? 1 : -1)*(.91+.51*f.surge)
+        sprayBias.set(side*trail.y-.53*trail.x,-side*trail.x-.53*trail.y)
+      } else sprayBias.set(0,0)
       lastSplash = time - (reeling ? 0 : f.elapsed)
       ripple.set(pos.x,pos.z,0,power)
     }
@@ -280,14 +341,9 @@ export function tackle() {
     ripple.z = Number.isFinite(age) ? age : 0
     ripple.w = age < 1.88 ? power : 0
     wake.set(pos.x,pos.z,reeling ? f.side : 0,reeling ? 1.42+f.surge : bite ? 1.86 : .46)
-    if (reeling) {
-      const speed = f.winding ? .48+.52*pull : f.surge*.7
-      const direction = f.winding ? 1 : -1
-      trail.set(direction*Math.sin(f.origin.yaw),direction*Math.cos(f.origin.yaw),f.surge,speed)
-    }
-    spray(ripple.x,ripple.y,age,power,steady)
+    if (bite || age < .65) spray(ripple.x,ripple.y,age,power,steady,sprayBias,bite,dropScale)
   }
   const flat: (x: number, z: number) => number = () => 0
-  const rig = { flat, waterHeight: flat, get struggle() { return struggle }, effects, grip, reelSeat, bail, crank, knob, update, ripple, wake, trail, bob, eyes, points, drops, landing }
+  const rig = { flat, waterHeight: flat, low: false, hooked, get struggle() { return struggle }, effects, grip, reelSeat, bail, crank, knob, update, ripple, wake, trail, bob, eyes, points, drops, landing }
   return rig
 }
