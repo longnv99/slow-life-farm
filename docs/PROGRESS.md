@@ -65,7 +65,7 @@
 
 ### 13.1 · Black Cat Companion
 
-[D164](DECISIONS.md#d164) · [Cách chơi và AC](../phases/13.1-black-cat-companion.md) · [Kiểm tra, ảnh và video](evidence/13.1/README.md). Từ `main` sau v1.0.0. Mèo ở hiên, làm quen, nhận nuôi, đặt tên, gọi, theo dõi phao và ngủ bên chân khi nghe radio. Bổ sung tên, trạng thái nhận nuôi và độ thân thiết vào world v6. Development Acceptance chờ review phạm vi targeted. Release Acceptance PARTIAL. Chưa xác minh thiết bị thật. Không thay phiên bản phát hành.
+[D164](DECISIONS.md#d164) · [Cách chơi và AC](../phases/13.1-black-cat-companion.md) · [Kiểm tra, ảnh và video](evidence/13.1/README.md). Từ `main` sau v1.0.0. Dùng Calico Cat của AaronRydning giữ màu tam thể theo lựa chọn của chủ dự án. Lưới tĩnh đã có xương, chuyển động và ba mức chi tiết. Gặp mèo ở hiên, làm quen, nhận nuôi, đặt tên, gọi, theo dõi phao và ngủ bên chân khi nghe radio. Bổ sung tên, trạng thái nhận nuôi và độ thân thiết vào world v6. Development Acceptance chờ review phạm vi targeted. Release Acceptance PARTIAL. Chưa xác minh thiết bị thật. Không thay phiên bản phát hành.
 
 ### v1.0.0 · First web release
 

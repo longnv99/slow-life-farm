@@ -12,7 +12,7 @@
     "added": "ゃ仲名呼喉族猫鳴黒",
     "removed": "",
     "newLabels": 20,
-    "uniqueCharacters": 75,
+    "uniqueCharacters": 76,
     "maliLatinFallback": "",
     "missingAfterFallback": ""
   },
@@ -22,14 +22,14 @@
     "weight": 400,
     "beforeBytes": 62812,
     "beforeSha256": "080b3db2f3272a8a25341b69e779c88c3d5d47f9642e94a7fc34b64dbd954f09",
-    "size": 63064,
-    "sha256": "2586debfc009714e6c339d54640da2b5d73993816d2ab35bc140e013f476bd4c",
+    "size": 63124,
+    "sha256": "2505d7335a49d1bcd6ef1b66f761af1769fd32938c0a400f4ff67bbf9fb0b4b2",
     "beforeCmapCount": 530,
-    "afterCmapCount": 537,
-    "added": "검랑름밥영옹좀",
+    "afterCmapCount": 539,
+    "added": "검랑름밥삼색영옹좀",
     "removed": "",
     "newLabels": 20,
-    "uniqueCharacters": 78,
+    "uniqueCharacters": 79,
     "maliLatinFallback": "!,",
     "missingAfterFallback": ""
   },
@@ -39,14 +39,14 @@
     "weight": 400,
     "beforeBytes": 87344,
     "beforeSha256": "1e653fe519222448851452c57d231a5d54f94d5353a1a0a207eb25a34f11569e",
-    "size": 89052,
-    "sha256": "0fb6714f798c38ff45a84f9299a53738a843024d2682886b89512c783c615e2a",
+    "size": 89124,
+    "sha256": "ba07295fc2f0fed6e07b1d24c8aa431e62a008093b16d5f517b8ba6f297361b6",
     "beforeCmapCount": 798,
-    "afterCmapCount": 814,
-    "added": "友名呢呼咪啦喂噜字招朋欢津猫迎黑",
+    "afterCmapCount": 815,
+    "added": "三友名呢呼咪啦喂噜字招朋欢津猫迎黑",
     "removed": "",
     "newLabels": 20,
-    "uniqueCharacters": 76,
+    "uniqueCharacters": 77,
     "maliLatinFallback": "",
     "missingAfterFallback": ""
   },
@@ -54,6 +54,6 @@
     "base": "bfc2f5f",
     "tool": "fontTools 4.61.1 pyftsubset --flavor=woff2 --no-hinting",
     "selection": "Preserve the previous cmap plus characters in new catalogue entries present in each pinned Fontsource input. Verify cmap and horizontal metrics after decoding WOFF2. Check missing Latin punctuation against Mali 500, 600 and 700. User-entered names are excluded.",
-    "addedBytes": 3932
+    "addedBytes": 4064
   }
 }

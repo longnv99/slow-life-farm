@@ -35,7 +35,7 @@ export function Companion({session,eye,close}:{session:FarmSession;eye:Pose;clos
     <div className="cat-heading">
       <div className="cat-badge"><Paw/></div>
       <div>
-        <h2 id="pause-heading"><bdi>{cat.name || t('Mèo đen')}</bdi></h2>
+        <h2 id="pause-heading"><bdi>{cat.name || t('Mèo tam thể')}</bdi></h2>
         <label>{t('Thân thiết')} · {number(cat.bond)}/100
           <progress max="100" value={cat.bond}/>
         </label>

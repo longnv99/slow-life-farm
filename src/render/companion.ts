@@ -1,11 +1,11 @@
-import { Quaternion, Vector3, type PerspectiveCamera } from 'three'
+import { Quaternion, Vector3, type Texture, type PerspectiveCamera } from 'three'
 import type { CatAgent } from '../companion/ai'
 import { land } from '../world/layout'
 import { createCatModel } from './cat'
 import type { Level } from './adaptive'
 
-export function companion() {
-  const model = createCatModel()
+export function companion(mesh: ArrayBuffer, coat: Texture) {
+  const model = createCatModel(mesh, coat)
   const { root } = model
   // Adult house cat, approximately 27 cm at the shoulder.
   root.scale.setScalar(1.16)

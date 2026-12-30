@@ -1,9 +1,12 @@
-import { Mesh, SkinnedMesh, Vector3 } from 'three'
+import { readFileSync } from 'node:fs'
+import { Mesh, SkinnedMesh, Texture, Vector3 } from 'three'
 import { expect, it } from 'vitest'
 import { createCatModel, type CatPose } from '../../src/render/cat'
 
+const data = Uint8Array.from(readFileSync('src/render/cat/calico.bin')).buffer
+
 it('cat model reuses one skin across three LODs and drops the contact shadow at distance', () => {
-  const cat = createCatModel()
+  const cat = createCatModel(data, new Texture())
   const meshes = cat.root.children.filter(child => child instanceof Mesh)
   const skin = meshes.find(child => child instanceof SkinnedMesh)!
   const shadow = meshes.find(child => child !== skin)!
@@ -26,7 +29,7 @@ it('cat model reuses one skin across three LODs and drops the contact shadow at 
 })
 
 it('cat model curls under the hand, breathes and nuzzles without standing or moving its root', () => {
-  const cat = createCatModel()
+  const cat = createCatModel(data, new Texture())
   const crown = new Vector3()
   const origin = new Vector3(3, .65, 7)
   cat.root.position.copy(origin)
@@ -53,5 +56,39 @@ it('cat model curls under the hand, breathes and nuzzles without standing or mov
   expect(cat.root.position).toEqual(origin)
   expect(cat.root.rotation.y).toBe(-3.4)
   expect(animate('idle', 60)).toBeGreaterThan(.28)
+  cat.dispose()
+})
+
+it('cat model keeps the calico UVs and binds every vertex through the full curl', () => {
+  const source = new Texture()
+  const cat = createCatModel(data, source)
+  const skin = cat.root.children.find(child => child instanceof SkinnedMesh)!
+  const { geometry, skeleton } = skin
+  const count = new Uint16Array(data)[0]!
+  const uv = geometry.getAttribute('uv')
+  const joints = geometry.getAttribute('skinIndex')
+  const weights = geometry.getAttribute('skinWeight')
+  let left = 1, right = 0, error = 0
+  for (let i = 0; i < count; i++) {
+    left = Math.min(left, uv.getX(i))
+    right = Math.max(right, uv.getX(i))
+    const total = weights.getX(i) + weights.getY(i) + weights.getZ(i) + weights.getW(i)
+    error = Math.max(error, Math.abs(total - 1))
+  }
+  expect(right - left).toBeGreaterThan(.9)
+  expect(error).toBeLessThan(1e-6)
+  expect(Math.max(...joints.array)).toBeLessThan(skeleton.bones.length)
+  expect(Math.max(...geometry.index!.array)).toBeLessThan(uv.count)
+  expect(skin.material.map.flipY).toBe(false)
+  expect(source.flipY).toBe(true)
+  const point = new Vector3()
+  for (const pose of ['walk', 'jump', 'sit', 'curl', 'sleep'] as const) {
+    cat.update(pose, 1, 2, 0, .42)
+    cat.root.updateMatrixWorld()
+    let radius = 0
+    for (let i = 0; i < count; i++) radius = Math.max(radius, skin.getVertexPosition(i, point).length())
+    expect(radius).toBeLessThan(.7)
+    expect(radius).toBeGreaterThan(.12)
+  }
   cat.dispose()
 })

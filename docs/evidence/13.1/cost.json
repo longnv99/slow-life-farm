@@ -3,42 +3,73 @@
   "assets": {
     "client": {
       "before": 1981949,
-      "after": 2014687,
-      "added": 32738
+      "after": 2016150,
+      "added": 34201
     },
     "clientGzip": {
       "before": 596444,
-      "after": 608405,
-      "added": 11961
+      "after": 609061,
+      "added": 12617
     },
     "locales": {
       "before": 498129,
-      "after": 508352,
-      "added": 10223
+      "after": 508431,
+      "added": 10302
     },
     "localesGzip": {
       "before": 164547,
-      "after": 168046,
-      "added": 3499
+      "after": 168078,
+      "added": 3531
     },
     "fonts": {
       "before": 497504,
-      "after": 501436,
-      "added": 3932
+      "after": 501568,
+      "added": 4064
     },
     "allText": {
       "before": 2480078,
-      "after": 2523039,
-      "added": 42961
+      "after": 2524581,
+      "added": 44503
     },
     "allTextGzip": {
       "before": 760991,
-      "after": 776451,
-      "added": 15460
+      "after": 777139,
+      "added": 16148
+    },
+    "binary": {
+      "before": 0,
+      "after": 157352,
+      "added": 157352
+    },
+    "binaryGzip": {
+      "before": 0,
+      "after": 134295,
+      "added": 134295
+    },
+    "texture": {
+      "before": 0,
+      "after": 49862,
+      "added": 49862
+    },
+    "textureGzip": {
+      "before": 0,
+      "after": 49855,
+      "added": 49855
+    },
+    "model": {
+      "before": 0,
+      "after": 207214,
+      "added": 207214
+    },
+    "modelGzip": {
+      "before": 0,
+      "after": 184150,
+      "added": 184150
     }
   },
   "render": {
     "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "quality": "low",
     "before": {
       "calls": 73,
       "triangles": 676427,
@@ -47,44 +78,100 @@
     },
     "after": {
       "calls": 75,
-      "triangles": 688615,
+      "triangles": 688359,
       "geometries": 102,
       "textures": 36
     },
     "data": [
       {
-        "bytes": 492208,
+        "name": "",
+        "bytes": 465504,
         "attributes": [
-          90912,
-          60608,
-          90912,
-          90912,
-          30304,
-          30304
+          81936,
+          81936,
+          54624,
+          81936,
+          27312,
+          27312,
+          110448
         ],
-        "bones": 72,
-        "tex": 16384,
-        "tri": 11988
+        "bones": 45,
+        "tri": 11732,
+        "visible": true,
+        "castShadow": false
       },
       {
+        "name": "",
         "bytes": 7008,
         "attributes": [
           1452,
           1452,
           968,
-          1936
+          1936,
+          1200
         ],
-        "tri": null
+        "tri": 200,
+        "visible": true,
+        "castShadow": false
+      }
+    ],
+    "geometryBytes": 472512,
+    "geometryCount": 2,
+    "maps": [
+      {
+        "key": "map",
+        "width": 768,
+        "height": 768
       }
     ],
     "sample": {
-      "ms": 32.39999999990687,
+      "ms": 32.60000000009313,
       "count": 900,
       "thinks": 90,
       "mode": "sleep"
     },
     "track": "Peace",
     "playing": true,
-    "rumble": true
+    "rumble": true,
+    "assets": [
+      "/assets/calico-CUIyuL4L.bin",
+      "/assets/calico-BKk1oVwI.webp"
+    ],
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "delta": {
+    "calls": 2,
+    "triangles": 11932
+  },
+  "video": {
+    "fps": 18,
+    "frames": 203,
+    "playing": 201,
+    "playingFalse": [
+      248,
+      249
+    ],
+    "poses": [
+      "curl",
+      "idle",
+      "walk",
+      "run",
+      "jump",
+      "sit",
+      "sleep",
+      "snuggle"
+    ],
+    "selection": {
+      "walk": 80,
+      "jump": 105,
+      "sit": 127,
+      "curl": 153,
+      "sleep": 181,
+      "pet": 199,
+      "after": 248
+    }
   }
 }

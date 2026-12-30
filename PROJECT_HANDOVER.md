@@ -2,7 +2,7 @@
 
 ## D164 · 13.1 · Black Cat Companion
 
-Nhánh `feature/13.1-black-cat-companion` từ `bfc2f5f` sau PR #45, hướng tới v1.1.0. [Cách chơi](phases/13.1-black-cat-companion.md) · [Góc nhìn, clip, QA, chi phí và giới hạn](docs/evidence/13.1/README.md). Dùng bàn tay gặp mèo ở hiên. Từ 40/100 có thể nhận nuôi và đổi tên gợi ý Bug. Để cửa mở cho mèo nếu ngồi trong nhà khi mèo ở ngoài. Ghế chỉ hiện nút vuốt khi mèo đã yên vị. Radio, trà và góc nhìn dùng điều khiển cũ.
+Nhánh `feature/13.1-black-cat-companion` từ `bfc2f5f` sau PR #45, hướng tới v1.1.0. [Cách chơi](phases/13.1-black-cat-companion.md) · [Góc nhìn, clip, QA, chi phí và giới hạn](docs/evidence/13.1/README.md). Dùng bàn tay gặp mèo ở hiên. Chủ dự án chọn [Calico Cat của AaronRydning](docs/ASSET_MANIFEST.md#131--calico-cat) giữ nguyên màu tam thể. Giữ ghi công CC BY 4.0 khi phân phối. Lưới, bản đồ màu và 45 xương dùng chung cho cả ba mức chi tiết. Từ 40/100 có thể nhận nuôi và đổi tên gợi ý Bug. Để cửa mở cho mèo nếu ngồi trong nhà khi mèo ở ngoài. Ghế chỉ hiện nút vuốt khi mèo đã yên vị. Radio, trà và góc nhìn dùng điều khiển cũ.
 
 Đọc world v6 của v1.0.0 bằng cách thêm quan hệ mặc định khi thiếu. Bộ đọc v1.0.0 cũ không hiểu dữ liệu mới, hãy giữ tệp xuất cũ nếu cần quay lại. Không có phạt vắng mặt. Deployment, phiên bản và các gate cũ không thay đổi. Development Acceptance chờ review phần 13.1. Release Acceptance PARTIAL. Cần đối chiếu tai nghe, cảm ứng, bàn phím và chi phí khung hình trên máy thật trước phát hành. Chưa giao 13.2.
 

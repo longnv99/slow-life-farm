@@ -885,6 +885,8 @@ The owner approved the first public web release from the merged version of the P
 
 [13.1](../phases/13.1-black-cat-companion.md) bắt đầu từ `bfc2f5f` sau v1.0.0. Một mèo hoang sống quanh hiên nhà. Cho ăn và vuốt ve tăng độ thân thiết, không trừ hàng trong túi. Có thể gọi sau lần kết thân đầu tiên và nhận nuôi, đặt tên từ 40/100. [World v6](TECHNICAL.md#save-và-kế-hoạch-tương-thích) chỉ lưu tên, trạng thái nhận nuôi và độ thân thiết của mèo. Không tính thời gian vắng mặt.
 
+Chủ dự án chọn [Calico Cat của AaronRydning](ASSET_MANIFEST.md#131--calico-cat) theo CC BY 4.0. Giữ màu tam thể thay cho lông đen trong ảnh mẫu. Tên nhánh và mã nội bộ `black-cat` giữ nguyên. Chuyển động được tạo riêng cho game vì lưới nguồn chưa có xương hay hoạt ảnh.
+
 Mèo đã nhận nuôi có thể tự đến ghế khi đường đi thông thoáng. Giữ điểm mắt và điều khiển tự do của D158, dịch khay để chừa chỗ cạnh chân. Lệnh vuốt ve dùng cụm nút tự ẩn của ghế, cùng radio và trà.
 
 Theo yêu cầu của chủ dự án, [QA chỉ kiểm phần chịu tác động](evidence/13.1/README.md). Development Acceptance chờ review. Release Acceptance giữ PARTIAL và các mục thiết bị thật đang mở. Dừng ở PR Ready for Review, giữ nguyên phiên bản phát hành.

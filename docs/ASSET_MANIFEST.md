@@ -1,12 +1,16 @@
 # Asset manifest
 
-## 13.1 · Black Cat Companion
+## 13.1 · Calico Cat
 
-[Thân, đuôi, chân](../src/render/cat/body.ts), [mắt hổ phách, tai, vòng cổ và chuông](../src/render/cat/face.ts) dựng bằng mã trong dự án. [Model và chuyển động](../src/render/cat/index.ts) dùng một lưới có xương, ba mức chi tiết và bóng tiếp xúc tô bằng màu đỉnh. Dùng lại [vân lông thủ tục 128 × 128](../src/render/animalBatch.ts) và [tay góc nhìn thứ nhất](../src/render/careRig.ts).
+**CAT-13.1 · [Calico Cat](https://sketchfab.com/3d-models/calico-cat-7325331900d8458b852f39f0dbcdbf18)** của [AaronRydning](https://sketchfab.com/AaronRydning). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) cho phép sửa và phân phối, kể cả cho mục đích thương mại. Khi chia sẻ, giữ tên tác giả, liên kết nguồn, giấy phép và thông tin về các thay đổi. [Ghi công trong game](../public/credits.txt) và [thông tin kèm tài nguyên](../public/models/calico/LICENSE.txt).
 
-[Tiếng rừ rừ](../src/audio/purr.ts) tổng hợp tại máy bằng Web Audio, mono 12 kHz, chu kỳ 3 giây. [Dấu chân mèo](../src/ui/Companion.tsx) là SVG nội tuyến. Không nhập model, mẫu âm hay nhạc mới. [Ảnh và video review](evidence/13.1/README.md) nằm ngoài bản dựng game.
+- Đối chiếu giữa thông tin trên Sketchfab và trường `asset.extras` của [bản GLB lưu trên Objaverse](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-069/7325331900d8458b852f39f0dbcdbf18.glb). SHA-256 của bản nguồn là `57dc9b4dd1efedd1928727b404aaf0376fb8c7743a3805e43c0c6e3c9ff715cf`.
+- Mẫu gốc là lưới tĩnh. Slow Life giảm số tam giác, nén texture, tạo bộ xương và chuyển động, thêm mắt hổ phách, mí, ria, vòng cổ và chuông. Game dùng [lưới](../src/render/cat/calico.bin) và [bản đồ màu lông](../src/render/cat/calico.webp) cục bộ cùng [tay góc nhìn thứ nhất](../src/render/careRig.ts).
+- Giữ UV và họa tiết tam thể của bản gốc. Rút gọn ngoại tuyến bằng meshoptimizer, có tính đến pháp tuyến và UV, từ 88.432 tam giác xuống 8.800, 3.300, 1.100. Chung 4.884 đỉnh. Đóng gói trục (-X, Z, Y) theo [cấu trúc đọc lưới](../src/render/cat/body.ts). Bản đồ màu sRGB 768 × 768 WebP chất lượng 91. Không đóng gói bản đồ pháp tuyến hay kim loại. Vite tạo tên theo nội dung, đưa cả hai tệp vào danh sách ngoại tuyến.
 
-[Phông và SHA-256](evidence/13.1/fonts.json) · Fontsource 6.0.0, SIL OFL 1.1. Giữ toàn bộ ký tự cũ, thêm 9 ký tự Zen Maru Gothic 500, 7 ký tự Jua 400 và 16 ký tự ZCOOL KuaiLe 400. Tổng tăng 3.932 byte WOFF2. Dấu phẩy và dấu chấm than trong bản tiếng Hàn dùng Mali có sẵn.
+[Tiếng rừ rừ](../src/audio/purr.ts) tổng hợp tại máy bằng Web Audio, mono 12 kHz, chu kỳ 3 giây. [Dấu chân mèo](../src/ui/Companion.tsx) là SVG nội tuyến. Không nhập mẫu âm hay nhạc mới. [Ảnh và video review](evidence/13.1/README.md) nằm ngoài bản dựng game.
+
+[Phông và SHA-256](evidence/13.1/fonts.json) · Fontsource 6.0.0, SIL OFL 1.1. Giữ toàn bộ ký tự cũ, thêm 9 ký tự Zen Maru Gothic 500, 9 ký tự Jua 400 và 17 ký tự ZCOOL KuaiLe 400. Tổng tăng 4.064 byte WOFF2. Dấu phẩy và dấu chấm than trong bản tiếng Hàn dùng Mali có sẵn.
 
 ## v1.0.0 · README
 

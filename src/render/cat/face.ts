@@ -2,7 +2,6 @@ import { BufferGeometry, Color, Float32BufferAttribute, Group, TorusGeometry } f
 import { Coat } from '../animalCoat'
 import { joint } from '../parts'
 
-const charcoal = '#252328'
 const ink = '#0b090f'
 const sides = [-1, 1]
 
@@ -39,102 +38,40 @@ function eye(p: Coat) {
   p.roughness = .38
   p.add(shape, ink, 0, 0, 0, 1, 1, 1)
   shape.setAttribute('color', new Float32BufferAttribute(colors, 3))
-  p.oval('#fff7e6', -.0041, .0057, .0068, .003, .0031, .001, 0, 0, 0, 8)
+  p.oval('#fff7e6', -.0041, .0057, .0068, .0039, .0039, .001, 0, 0, 0, 8)
   p.oval('#ffeabd', .0038, -.006, .0065, .0009, .0009, .0006, 0, 0, 0, 6)
   p.roughness = .88
-}
-
-function ear(p: Coat, side: number) {
-  p.sweep(charcoal, [
-    [-.018, 0, 0, 0], [0, .001, .032, .018], [.023, -.001, .028, .014],
-    [.046, -.004, .019, .009], [.067, -.008, .007, .004], [.071, -.009, 0, 0],
-  ], true, 20, 2)
-  const shell = p.pieces[0]!
-  const pos = shell.getAttribute('position'), paint = shell.getAttribute('color')
-  const color = new Color(), rose = new Color('#a75a48')
-  for (let j = 0; j < pos.count; j++) {
-    const x = pos.getX(j), y = pos.getY(j), z = pos.getZ(j)
-    const inner = Math.max(0, Math.sin(-j * Math.PI / 10))
-    const hollow = inner ** 1.75 * Math.min(1, Math.max(0, y * 65)) * Math.min(1, (.072 - y) * 100)
-    pos.setXYZ(j, x + side * y * .33, y, z - hollow * .014)
-    color.fromBufferAttribute(paint, j).lerp(rose, hollow * (.32 + 7 * y))
-    paint.setXYZ(j, color.r, color.g, color.b)
-  }
-  shell.computeVertexNormals()
-  p.detail = 1
-  for (let i = 0; i < 3; i++) {
-    p.oval(i % 2 ? '#46414c' : '#554651', side * (.021 - i * .0029), .005 + .003 * i, .009,
-      .002, .0028, .012, -.91, -side * 1.38, 0, 6)
-  }
-  p.detail = 0
 }
 
 function whiskers(p: Coat, side: number) {
   p.detail = 2
   for (let i = 0; i < 4; i++) {
-    const length = .065 + Math.sin(i) * .019
-    const y = -.019 - .0045 * i
+    const length = .048 + Math.sin(i) * .014
+    const y = -.008 - .0029 * i
     p.sweep(i === 2 ? '#d4be9d' : '#b69a77', [
       [0, y, 0, 0], [.017, y + .004, .00069, .0007],
       [length * .6, y + .009 - i * .006, .00042, .00049], [length, y + .01 - i * .012, 0, 0],
     ], false, 4, 2)
-    p.pieces.at(-1)!.rotateY(side * (1.59 + i * .074)).translate(side * .018, 0, .082)
+    p.pieces.at(-1)!.rotateY(side * (1.59 + i * .074)).translate(side * .012, 0, .05)
   }
   p.detail = 1
   for (let i = -1; i <= 1; i++)
-    p.oval('#554e51', side * (.017 + i * .005), -.022 - .001 * i, .083 - .001 * i,
+    p.oval('#554e51', side * (.012 + i * .003), -.009 - .001 * i, .051 - .001 * i,
       .0012, .0008, .001, 0, 0, 0, 5)
   p.detail = 0
 }
 
 export function face(root: Group) {
   const skull = joint(root)
-  skull.scale.setScalar(1.1)
+  skull.scale.setScalar(1.29)
   const p = new Coat()
-  const highlight = new Color('#403e49')
-  p.sweep(charcoal, [
-    [-.056, .021, 0, 0], [-.051, .018, .033, .038], [-.039, .01, .057, .056],
-    [-.017, .005, .075, .063], [.005, 0, .071, .065], [.028, -.002, .067, .06],
-    [.05, -.006, .05, .042], [.062, -.011, .023, .02], [.064, -.012, 0, 0],
-  ], true, 28, 3, (c, x, y, z) => {
-    const brow = Math.exp(-(((Math.abs(x) - .037) * 53) ** 2 + ((y - .025) * 160) ** 2))
-    const orbit = Math.exp(-(((Math.abs(x) - .032) * 48) ** 2 + (y * 73) ** 2))
-    if (z > .012) c.lerp(highlight, brow).multiplyScalar(1 - orbit * .69)
-    return z < .012 ? 1 : 1 + .03 * brow - .09 * orbit
-  })
-  p.oval('#302b2f', 0, -.042, .055, .022, .014, .023)
-  p.oval('#242128', 0, -.003, .053, .016, .026, .017, -.45)
-  for (const side of sides) {
-    p.oval('#302c31', side * .015, -.026, .064, .024, .017, .019, -.24, side * .19)
-    p.oval(ink, side * .008, -.038, .074, .01, .0011, .004, 0, 0, side * .15, 8)
-    whiskers(p, side)
-    p.detail = 1
-    // Broken edges catch light on the cheek ruff.
-    for (let i = 0; i < 9; i++) {
-      const y = -.003 - .004 * i
-      p.oval(i % 2 ? '#2e2c36' : '#24232d', side * (.065 - .00021 * i * i), y, .002,
-        .007, .007, .019 - i * .0006, .55 + .049 * i, side * 2.13, 0, 6)
-    }
-    p.detail = 0
-  }
-  p.roughness = .61
-  p.sweep('#21171b', [
-    [-.025, .082, 0, 0], [-.019, .083, .006, .004],
-    [-.015, .081, .0105, .005], [-.012, .08, .008, .004], [-.011, .079, 0, 0],
-  ], true, 12, 1)
-  p.oval('#714f49', 0, -.012, .084, .006, .0012, .0011, 0, 0, 0, 8)
-  p.oval(ink, 0, -.03, .079, .0012, .01, .0026)
+  for (const side of sides) whiskers(p, side)
   p.finish(skull)
-  p.roughness = .94
-  const ears = sides.map(side => {
-    const pivot = joint(skull, side * .04, .031, -.009)
-    ear(p, side)
-    p.finish(pivot)
-    return pivot
-  })
+  const ears = sides.map(side => joint(skull, side * .027, .032, .002))
   const eyes = sides.map(side => {
-    const orbit = joint(skull, side * .031, .003, .0575)
-    orbit.rotation.set(-.055, side * .46, side * .17, 'YXZ')
+    const orbit = joint(skull, side * .0205, .013, .0349)
+    orbit.scale.setScalar(.68)
+    orbit.rotation.set(-.29, side * .48, side * .13, 'YXZ')
     const blink = joint(orbit)
     eye(p)
     p.finish(blink)
@@ -148,17 +85,11 @@ export function face(root: Group) {
     p.finish(lid)
     return { blink, lid }
   })
-  return { skull, eyes, ears, head: joint(skull, 0, .063, -.002) }
+  return { skull, eyes, ears, head: joint(skull, 0, .045, -.002) }
 }
 
 export function collar(root: Group) {
   const p = new Coat()
-  p.sweep(charcoal, [
-    [0, 0, 0, 0], [.018, 0, .066, .069], [.057, 0, .058, .059],
-    [.111, 0, .046, .051], [.148, 0, 0, 0],
-  ], true, 16, 2)
-  const neck = joint(root)
-  p.finish(neck)
   const band = joint(root)
   p.roughness = .69
   p.sweep('#124758', [
@@ -197,5 +128,5 @@ export function collar(root: Group) {
   p.oval('#472012', 0, -.035, .028, .0031, .0031, .0015, 0, 0, 0, 8)
   p.oval('#472012', 0, -.039, .024, .0009, .0067, .0012, .78, 0, 0, 6)
   p.finish(bell)
-  return { neck, band, bell, strap }
+  return { band, bell, strap }
 }

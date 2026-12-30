@@ -1,8 +1,10 @@
 import { flushSync } from 'react-dom'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   BackSide,
+  FileLoader,
+  TextureLoader,
   Light,
   Mesh,
   MeshBasicMaterial,
@@ -38,6 +40,8 @@ import { terrain } from './terrain'
 import { nature } from './nature'
 import { structures } from './structures'
 import { garden } from './garden'
+import calicoMesh from './cat/calico.bin?url'
+import calicoCoat from './cat/calico.webp'
 import { companion } from './companion'
 import { chickens } from './chickens'
 import { hands } from './hands'
@@ -123,6 +127,8 @@ function useFirstFrame(onReady: () => void, lost: boolean) {
 
 function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const { input, wake, paused, reset, steady, onHud, session, sound } = props
+  const mesh = useLoader(FileLoader<ArrayBuffer>, calicoMesh, loader => loader.setResponseType('arraybuffer'))
+  const coat = useLoader(TextureLoader, calicoCoat)
   const gl = useThree((state) => state.gl)
   const requestDraw = useThree(state => state.invalidate)
   const { profile, reductions, onQuality } = props
@@ -139,7 +145,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   useEffect(() => () => surface.dispose(), [surface])
   const highlight = useMemo(focusMark, [])
   const rig = useMemo(hands, [])
-  const pet = useMemo(companion, [])
+  const pet = useMemo(() => companion(mesh, coat), [mesh, coat])
   useEffect(() => pet.dispose, [pet])
   const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(() => furniture(wood), [wood])
