@@ -2,6 +2,10 @@
 
 [Phạm vi và cách chơi](../../../phases/13.1-black-cat-companion.md) · [Quyết định D164](../../DECISIONS.md#d164) · [Clip tại ghế](bug.mp4) · [Tiếng meo và tiếng ngáy](voice.mp4) · [Xem ngoại tuyến](review.html)
 
+## PR #47
+
+[Gọi Bug và ngồi ghế cửa sổ](arrival.md) · [Chuông vòng cổ khi chạy và nhảy](collar.md) · [Rải hạt bằng tay, ảnh và kiểm thử](hand-feed.md) · [Video cho ăn trong cabin](hand-feed.mp4)
+
 ## Hotfix PR #46
 
 [Ảnh Pause, lỗi trước sửa và kết quả kiểm lại](hotfix.md) · [Số đo và lệnh từng lượt](hotfix.json). Phạm vi gồm né cửa, gọi mèo, lỗi lưu khi giao dịch kho, nút trên điện thoại và âm thanh mèo. Các mục tiếp theo giữ số liệu trước hotfix.

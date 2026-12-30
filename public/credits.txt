@@ -9,7 +9,7 @@ Da Lat and optional local forecast data by Open-Meteo https://open-meteo.com/
 Adapted for the game, licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 
 Bug · Original cat mesh, coat, rig and animation by Slow Life.
-Meow and sleeping breath effects created with OpenAI Sound, edited for Slow Life.
+Meow, sleeping breath, kibble, chewing and collar bell effects created with OpenAI Sound, edited for Slow Life.
 
 The Last Tram · Original music for the Slow Life main menu
 Piano part rendered and mixed with Salamander Grand Piano v3 by Alexander Holm

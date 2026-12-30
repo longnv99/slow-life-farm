@@ -428,11 +428,14 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     flock.update(session, pose.current, sound, rig.care.palm, steady, steady || reductions.nature)
     if (camera instanceof PerspectiveCamera) {
       const cat = session.cat
+      sound.collar(blocked || opening ? undefined : cat,session.time,eye)
       const bySeat = session.fixtures.relaxing && cat.onSeat
-      const near = bySeat || (cat.x-eye.x)**2 + (cat.z-eye.z)**2 < 5
+      const distanceSq = (cat.x-eye.x)**2 + (cat.z-eye.z)**2
+      const near = bySeat || (cat.mode === 'eat' ? distanceSq <= player.reach**2 : distanceSq < 5)
       const mouth = blocked || opening || !near ? sound.catSound(0) : sound.catSound(
-        cat.petTime < 2.6 ? .13 : bySeat && cat.mode === 'sleep' ? .054 : 0, cat, session.time)
-      pet.update(cat, camera, profile.level, session.time, mouth)
+        cat.petTime < 2.6 ? .13 : bySeat && cat.mode === 'sleep' ? .054 : 0, cat, session.time,
+        cat.mode === 'eat' ? pet.landing : undefined)
+      const meal = pet.update(cat, camera, profile.level, session.time, mouth)
       // The pending decision pauses simulation. Only the view model lifts the fish.
       const showCatch = line.phase === 'Caught' && !document.hidden
       const quarter = Math.floor(rig.motion.rod.turn * 2 / Math.PI)
@@ -442,9 +445,13 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       } else cabin.drape(5)
       if (opening && !wake.stationary) {
         rig.uncover(wake.time)
-      } else rig.update(camera, pose.current, session, interaction.slot, opening || (paused && !showCatch) ? 0 : dt, eye.breath, reductions.hands, landing,
-        interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
-        care && flock.anchor(care.intent.id, care.kind === 'pet'), grip, ornament, pet.head)
+      } else {
+        const palm = rig.update(camera, pose.current, session, interaction.slot, opening || (paused && !showCatch) ? 0 : dt, eye.breath, reductions.hands, landing,
+          interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
+          care && flock.anchor(care.intent.id, care.kind === 'pet'), grip, ornament, pet.head)
+        // The head drives petting. In the other direction the solved hand drives the food.
+        meal?.update(cat.elapsed,cat.feedYaw,palm)
+      }
       if (showCatch && rig.catchRig.lifting) invalidate()
       // The float can be offset from the logical line end near shore.
       if (!opening && !paused && rig.fishing.struggle) sound.play('struggle', rig.fishing.struggle)

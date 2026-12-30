@@ -394,6 +394,7 @@ export function hands() {
   tools[3]!.add(basket.group)
   const gardening = gardenRig(left, right, tools[1]!, tools[2]!, basket.group)
   const care = careRig(group, right, left)
+  let pour: 'ready' | 'active' | 'interrupted' = 'ready'
   const guide = new Object3D(),
     edge = new Object3D()
   guide.position.y = guideGrip
@@ -560,8 +561,20 @@ export function hands() {
     if (shown === 0) interior(session, dt, steady, pitch, flowers, serving, ornament)
     else hideCarried()
     if (stroking) care.strokeCat(catHead,session.cat.petTime,steady)
+    // Allow the previous tool to finish stowing. Once a pour is interrupted,
+    // don't restart it with an empty hand.
+    let palm
+    if (session.cat.mode !== 'eat') pour = 'ready'
+    else if (pour !== 'interrupted') {
+      if (slot !== 0 || (pour === 'ready' && session.cat.elapsed > .25)) pour = 'interrupted'
+      else if (bare && !serving && !session.caring && !session.fixtures.rest && !session.fixtures.gesture) {
+        pour = 'active'
+        palm = care.feedCat(session.cat.elapsed,pitch,steady)
+      } else if (pour === 'active') pour = 'interrupted'
+    }
     left.finish(dt)
     right.finish(dt)
+    return palm
   }
   // These clones borrow geometry and materials from the current room. The
   // room disposes them. Keep grip, motion and gameplay state in the rig.

@@ -2,6 +2,8 @@ import { Quaternion, Vector3, type Texture, type PerspectiveCamera } from 'three
 import type { CatAgent } from '../companion/ai'
 import { land } from '../world/layout'
 import { createCatModel } from './cat'
+import { createKibble } from './cat/kibble'
+import { biteStart } from '../companion/voice'
 import type { Level } from './adaptive'
 
 export function companion(mesh: ArrayBuffer, coat: Texture) {
@@ -10,6 +12,7 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
   // Adult house cat, approximately 27 cm at the shoulder.
   root.scale.setScalar(1.16)
   const offset = new Vector3(), inverse = new Quaternion()
+  let food: ReturnType<typeof createKibble> | undefined
   let last = -Infinity, previous = -1, travel = 0
   function update(cat: CatAgent, camera: PerspectiveCamera, level: Level, time: number, mouth = 0) {
     root.position.set(cat.x,cat.y,cat.z)
@@ -26,18 +29,30 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
     const height = -offset.z / camera.projectionMatrix.elements[5]!
     const show = offset.z < margin && Math.abs(offset.y) < height + 2*margin &&
       Math.abs(offset.x) < height*camera.aspect + 3*margin
-    root.visible = show || cat.petTime < 2
-    if (!root.visible) {
+    // Turning away with a full hand still needs the kibble, but the
+    // offscreen skeleton can skip its update as usual.
+    const animate = show || cat.petTime < 2
+    const feeding = lod !== 2 && cat.mode === 'eat' && (animate || cat.elapsed < biteStart)
+    root.visible = animate || feeding
+    if (food && !feeding) food.mesh.visible = false
+    // The hand drives the food even on frames that skip an LOD tick.
+    const meal = feeding ? (food ??= createKibble(root)) : undefined
+    if (!animate) {
       previous = -1
-      return
+      return meal
     }
     const dt = time - last
     const interval = lod === 2 ? (cat.speed > 1.35 ? .1 : .2) : lod === 1 ? .05 : .001
-    if (previous === lod && dt + 1e-6 < interval) return
-    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth, cat.elapsed)
+    if (previous === lod && dt + 1e-6 < interval) return meal
+    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth, cat.elapsed, cat.greetingTime)
     travel = cat.travel
     last = time
     previous = lod
+    return meal
   }
-  return {root, head:model.head, update, dispose:model.dispose}
+  function dispose() {
+    food?.dispose()
+    model.dispose()
+  }
+  return {root, head:model.head, update, dispose, get landing() { return food?.landing }}
 }

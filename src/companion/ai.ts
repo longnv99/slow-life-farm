@@ -60,6 +60,7 @@ export class CatAgent {
   private quietTime = 5
   private washAgain = 0
   private calling = 0
+  private greeting: 'call' | 'greet' | undefined
   private decision = 0
   private stalled = 0
   private blocker: Blocker = { x:0, z:0, radius:0 }
@@ -81,9 +82,12 @@ export class CatAgent {
   get indoors() { return indoors(this) }
   get jumping() { return this.mode === 'up' || this.mode === 'down' }
   get canPet() { return !this.jumping && (!this.onSeat || this.mode === 'sleep') }
+  get feedYaw() { return this.facing }
+  get greetingTime() { return this.greeting ? this.elapsed : Infinity }
   get pose() {
     if (this.jumping) return 'jump'
     if (this.onSeat && this.petTime < 2) return 'snuggle'
+    if (this.greetingTime < 2.2) return 'idle'
     if (this.speed > .01) return this.speed > 1.35 ? 'run' : 'walk'
     switch (this.mode) {
       case 'yawn': case 'stretch': case 'groom': case 'knead':
@@ -96,6 +100,7 @@ export class CatAgent {
 
   private set(mode: Activity, seconds = 0) {
     this.mode = mode
+    this.greeting = undefined
     this.elapsed = this.speed = this.stalled = 0
     this.duration = seconds
     this.path.length = 0
@@ -158,10 +163,11 @@ export class CatAgent {
   }
 
   private join(bodies: readonly Body[]) {
-    const landing = launches.find(p => catGround(p.x, p.z, bodies))
-    if (!landing) return false
-    this.launch = landing
-    return this.go('seat', landing, bodies)
+    const spots = launches.filter(p => catGround(p.x, p.z, bodies))
+    const first = spots.shift()
+    if (!first || !this.go('seat', first, bodies, undefined, spots)) return false
+    this.launch = this.path[0]!
+    return true
   }
 
   call(eye: Pose, f: Fixtures, bodies: readonly Body[]) {
@@ -191,12 +197,15 @@ export class CatAgent {
       case 'door': this.set('wait', 3); break
       case 'shelter': this.set(sky.night ? 'sleep' : 'rest', Infinity); break
       case 'pier': this.set('fish', 7); break
-      case 'call': case 'greet':
+      case 'call': case 'greet': {
+        const greeting = this.mode
         if (this.replyTime > 6) this.replyTime = 0
         this.calling = 0
         this.facing = facing(this, eye)
         this.set('watch', 8)
+        this.greeting = greeting
         break
+      }
       default:
         this.set(indoors(this) || this.random() < .56 ? 'sit' : 'sun', 5 + this.random()*13)
     }
@@ -279,7 +288,7 @@ export class CatAgent {
       if (this.closed(eye, f)) {
         if (this.mode !== 'door' && this.mode !== 'wait')
           this.go('door', indoors(this) ? hallway : threshold, bodies)
-      } else if (this.mode !== 'seat' && this.mode !== 'call') {
+      } else if (this.mode !== (seated(f) ? 'seat' : 'call')) {
         this.call(eye, f, bodies)
       }
       return
@@ -428,6 +437,12 @@ export class CatAgent {
     this.calling -= dt
     this.decision -= dt
     const relaxing = seated(f)
+    // Reconsider a call on the first seated tick, before walk() can finish
+    // the old approach. Door safety still takes priority in think().
+    if (relaxing && !this.seatTime && (this.mode === 'call' || this.greeting === 'call')) {
+      this.calling = 50
+      this.retry = this.stalled = this.decision = 0
+    }
     this.seatTime = relaxing ? this.seatTime+dt : 0
     // A player can get up between two decisions, even on the last step.
     if (this.mode === 'seat' && !relaxing) {

@@ -209,6 +209,106 @@ it('13.1 cabin door backs out safely when the player keeps the only cat exit blo
   expect(f.door.progress).toBe(1)
 })
 
+function porchCall(x: number) {
+  const s = scene()
+  Object.assign(s.cat, { x, z:-1.62 })
+  Object.assign(s.eye, { x:-.66, z:3.79, yaw:-.34, pitch:-.39 })
+  s.f.door.reset(true)
+  expect(catGround(s.cat.x, s.cat.z, s.obstacles)).toBe(true)
+  expect(s.cat.call(s.eye, s.f, s.obstacles)).toBe('called')
+  return s
+}
+
+it('13.1 porch call clears the lamp, greets the caller and settles', () => {
+  const { cat, eye, advance, obstacles } = porchCall(.735)
+  const lamp = bodies.find(b => b.id === 'porch-light')!
+  let ran = false
+  for (let i = 0; i < 8*60 && cat.mode !== 'watch'; i++) {
+    const { x, z } = cat
+    advance(dt)
+    ran ||= cat.pose === 'run'
+    expect(Math.hypot(cat.x-x, cat.z-z)).toBeLessThan(.05)
+    expect(gap(cat.x, cat.z, lamp)).toBeGreaterThanOrEqual(.32**2)
+    expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+  }
+  expect(cat.mode).toBe('watch')
+  expect(ran).toBe(true)
+  expect(distance(cat, eye)).toBeCloseTo(1.08)
+  expect(cat.greetingTime).toBe(0)
+  expect(cat.pose).toBe('idle')
+  advance(2.5)
+  expect(cat.pose).toBe('sit')
+})
+
+it.each([.735, .73])('13.1 porch call redirects to the window seat when the player sits near the radio (x=%s)', x => {
+  const { cat, eye, f, advance, obstacles } = porchCall(x)
+  advance(.5)
+  expect(cat.mode).toBe('call')
+  f.use(bodies.find(b => b.id === 'window-seat')!, eye, [], 1)
+  advance(.25)
+  expect(cat.mode).toBe('seat')
+  let ran = false, jumped = false
+  for (let i = 0; i < 18*60 && cat.mode !== 'sleep'; i++) {
+    const before = { x:cat.x, z:cat.z }
+    advance(dt)
+    ran ||= cat.pose === 'run'
+    jumped ||= cat.mode === 'up'
+    expect(distance(before, cat)).toBeLessThan(.08)
+    if (!jumped) expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+  }
+  expect(ran && jumped).toBe(true)
+  expect(cat).toMatchObject({ x:catSeat.x, z:catSeat.z, mode:'sleep', onSeat:true })
+})
+
+it.each([0, .72])('13.1 porch call checks between samples at a fixture corner with yaw %s', yaw => {
+  const fixture = { ...bodies.find(b => b.id === 'porch-light')!, x:0, z:0, yaw }
+  // Both ends of this 14 cm chord are safe. Only the middle of the
+  // shorter-radius pass clips the rounded corner of the footprint.
+  function point(r: number, along: number) {
+    const x = -fixture.w/2 + (along-r)*Math.SQRT1_2
+    const z = fixture.d/2 + (along+r)*Math.SQRT1_2
+    return { x:x*Math.cos(yaw)+z*Math.sin(yaw), z:z*Math.cos(yaw)-x*Math.sin(yaw) }
+  }
+  for (const r of [.318, .322]) {
+    const a = point(r, -.07), b = point(r, .07)
+    expect(catGround(a.x, a.z, [fixture])).toBe(true)
+    expect(catGround(b.x, b.z, [fixture])).toBe(true)
+    expect(clear(a, b, [fixture])).toBe(r > .32)
+    expect(clear(b, a, [fixture])).toBe(r > .32)
+  }
+})
+
+it('13.1 porch recovery can take a fresh call from the exact stalled lamp position', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  Object.assign(cat, { x:.7571303130806222, z:-1.5425439042178226 })
+  Object.assign(eye, { x:-.66, z:3.79, yaw:-.34 })
+  f.door.reset(true)
+  expect(cat.call(eye, f, obstacles)).toBe('called')
+  advance(8)
+  expect(cat.mode).toBe('watch')
+  expect(distance(cat, eye)).toBeCloseTo(1.08)
+  f.use(bodies.find(b => b.id === 'window-seat')!, eye, [], 1)
+  advance(dt)
+  expect(cat.mode).toBe('seat')
+  advance(12)
+  expect(cat.onSeat).toBe(true)
+})
+
+it('13.1 porch recovery keeps a call through sitting and opening the cabin door', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  Object.assign(cat, { x:.735, z:-1.62 })
+  Object.assign(eye, { x:-.66, z:3.79, yaw:-.34 })
+  expect(cat.call(eye, f, obstacles)).toBe('door')
+  f.use(bodies.find(b => b.id === 'window-seat')!, eye, [], 1)
+  advance(6)
+  expect(cat.mode).toBe('wait')
+  expect(cat.z).toBeLessThan(2)
+  expect(f.door.toggle(eye, [])).toBe(true)
+  advance(16)
+  expect(cat.onSeat).toBe(true)
+  expect(cat.pose).toBe('sleep')
+})
+
 it('13.1 hotfix cat tries another call approach when the player blocks the route along the pier', () => {
   const { cat, eye, f, advance, obstacles } = scene()
   Object.assign(cat, { x:0, z:-12.8 })
