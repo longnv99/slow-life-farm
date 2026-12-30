@@ -1,5 +1,11 @@
 # Known issues
 
+## D167 · 13.4 · Đèn và thường xuân trên thiết bị thật UNVERIFIED
+
+[Đối chiếu theo góc](evidence/13.4/README.md) dùng Chromium với llvmpipe. Mẫu ngắn có dao động lớn, nhất là khi đổi góc nhìn. Cần kiểm độ mượt và bộ nhớ trên GPU thật, kính và lá qua mưa ở độ phân giải điện thoại, cùng lúc Auto đổi mức gần mốc chuyển chi tiết của đèn. Chưa đo VRAM hay tải kéo dài. Các vấn đề cũ giữ nguyên.
+
+Đã xử lý đốm trên kính do nội suy mã vật liệu, chói ở bình dầu, vùng giao giữa lá và nẹp gỗ, hướng tay đỡ cạnh lối đi và trường hợp bộ biên dịch đếm trùng nguồn sáng gần.
+
 ## D166 · 13.3 · Hiệu năng thiết bị thật UNVERIFIED
 
 [So sánh theo cảnh](evidence/13.3/README.md) dùng SwiftShader và thiết bị cảm ứng giả lập. Trên máy thật cần kiểm chi phí khởi tạo lần đầu khi tới gần chim, chuyển Low ↔ Medium, sương trước mặt nước, độ rõ của vệt sao trong ảnh nhỏ và khoảng nghỉ tiếng chim với loa điện thoại. Chưa có số VRAM, tải lạnh, FPS phần cứng hoặc thử kéo dài. Clip tua nhanh hai lần đổi thời tiết, không dùng để đo nhịp khung hình.

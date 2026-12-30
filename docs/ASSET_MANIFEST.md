@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 13.4 · Đèn ngoài trời và thường xuân
+
+- [Hai mẫu đèn](../src/render/lanternModels.ts) dựng trong Three.js bằng thanh gỗ vát cạnh, khối tiện, ống và kính. [Vật liệu](../src/render/lanterns.ts) dùng màu đỉnh, vân gỗ sẵn có và shader cho dây tóc, lửa, độ sáng, gió.
+- [Chậu và đất](../src/render/ivyPlanter.ts), [thân và lá](../src/render/windowIvy.ts) là hình học gốc. [Atlas lá](../src/render/ivyAtlas.ts) vẽ bốn biến thể bằng Canvas 256 × 256 tại chỗ. Không thêm tệp tải ngoài, thư viện, nhạc hoặc tài nguyên cần giấy phép bên thứ ba.
+- Bốn ảnh do chủ dự án cung cấp dùng để tham chiếu. [Minh chứng](evidence/13.4/) lấy trong game và nằm ngoài gói chạy.
+
 ## 13.3 · Thiên nhiên bên hồ
 
 - [Chim](../src/render/living/birdsModel.ts) và [bướm](../src/render/living/butterfliesMesh.ts) là hình học gốc tạo trong Three.js, tô màu đỉnh, dùng chung dữ liệu giữa các cá thể. Chuyển động dùng xương cho chim và shader cánh cho bướm. Không cần tải GLB hoặc texture mới.
