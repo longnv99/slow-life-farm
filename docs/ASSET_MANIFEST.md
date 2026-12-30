@@ -8,6 +8,7 @@
 
 - [Gợn mưa](../src/render/water.ts) dùng mặt phẳng instanced và shader sinh tại chỗ, không cần texture. [Ảnh và video so sánh](evidence/13.3/rain/README.md) chỉ phục vụ QA.
 - [Lưới sóng](../src/render/waves.ts) tạo theo biên độ và dùng lại đến khi đổi cấu hình hoặc rời cảnh. [Ảnh kiểm tra PR #50](evidence/13.3/review/README.md) lấy từ WebGL. Shader tạo bọt trong lượt vẽ nước hiện có. [Đối chiếu hai góc máy](evidence/13.3/rain/wind/README.md) nằm ngoài bản phân phối.
+- [Bug vờn bướm](evidence/13.3/bug/README.md) dùng lại bộ xương, lông và bóng tiếp xúc của 13.1 cùng bướm của 13.3. [Chuyển động](../src/render/cat/play.ts) điều khiển xương theo vị trí bướm. Không thêm tệp mô hình, texture hay âm thanh.
 
 ## 13.2 · Máy ảnh và album
 

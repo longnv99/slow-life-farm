@@ -3,7 +3,9 @@ import {
 } from 'three'
 import { biteX, lastDrop } from './kibble'
 import { RestMotion } from './habits'
+import { PlayMotion } from './play'
 import type { Habit } from '../../companion/habits'
+import type { ButterflyPlay } from '../../companion/play'
 import { biteInterval, bites, biteStart, breathPhase } from '../../companion/voice'
 import { pulse, tau } from '../animalMotion'
 import { body } from './body'
@@ -59,13 +61,15 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
   const { skin, material, spine, tail, legs, ranges, brushes, jaw } = body(root, buffer, coat, band, features)
   const shadow = contact(root)
   const rest = new RestMotion()
+  const play = new PlayMotion()
   const delta = new Vector3()
   const axis = new Vector3()
   const turn = new Quaternion()
   let sit = 0, curl = 0, sleep = 0, rub = 0, eat = 0, walk = 0, run = 0, phase = 0
   let lastPose: CatPose | undefined, lastLod = -1
   let resting = 0, previousYaw = 0, trail = 0
-  function update(pose: CatPose, seconds: number, dt: number, lod: 0 | 1 | 2, jumpProgress = 0, speed = 0, travel = dt * speed, openness = 0, elapsed = 0, greetingTime = Infinity) {
+  function update(pose: CatPose, seconds: number, dt: number, lod: 0 | 1 | 2, jumpProgress = 0, speed = 0,
+    travel = dt * speed, openness = 0, elapsed = 0, greetingTime = Infinity, butterfly?: ButterflyPlay) {
     const changingLod = lastLod !== lod
     if (changingLod) {
       const range = ranges[lod]!
@@ -74,6 +78,7 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
       lastLod = lod
     }
     rest.update(pose,elapsed,dt,lod === 2)
+    play.update(butterfly, root, dt)
     const { bow, yawn, gape, lick, wash, wipe, press, rock } = rest
     const seated = pose === 'sit' || pose === 'yawn' || pose === 'groom' || pose === 'knead'
     const first = !lastPose
@@ -127,6 +132,12 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
       point.x += u * (.011 * rock + .008 * wash)
       point.y += bow * (.035 - .143 * u*u) + u * (.012 * yawn - .028 * wash - .041 * press - .011 * Math.abs(rock))
       point.z += -.029 * bow + u * (.026 * press + .012 * wash)
+      if (play.focus) {
+        // Lower the shoulders first, then rock back onto the haunches.
+        point.y += .065 * play.air + .031 * u * play.spring
+          - (.012 + .023 * u) * play.stalk - (.047 - .013 * u) * play.load
+        point.z += .014 * u * play.spring - .022 * play.load
+      }
       tuck(point, nest.Spine[i]!, curl)
       point.y += .003 * breath * curl
       bone.scale.set(1 + .023 * breath - .032 * curl, 1 + .025 * breath - .242 * curl, 1)
@@ -145,7 +156,7 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
     // Integrate the tangent along the tail instead of stretching its tip
     // towards a target. Each joint trails the hips a little more than the last.
     const flick = pulse(t + .71, 5.38, .7) - .4 * pulse(t, 4.07, .41)
-    const reach = Math.max(run, flight, .64 * eat, .26 * bow)
+    const reach = Math.max(run, flight, .64 * eat, .26 * bow, .68 * play.stalk, .8 * play.load, .9 * play.spring)
     const swing = 2.1 * t + .39 * Math.sin(t)
     const hello = pose === 'idle' && greetingTime < 2.2
       ? MathUtils.smoothstep(greetingTime,0,.42) * (1 - MathUtils.smoothstep(greetingTime,1.57,2.2)) : 0
@@ -203,7 +214,7 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
     }
 
     const idle = (1 - walk) * (1 - curl) * (1 - eat)
-    const look = (1 - Math.max(wash, yawn, press, bow)) * idle * Math.sin(t * 1.26) * Math.cos(t * .62)
+    const look = (1 - Math.max(wash, yawn, press, bow, play.focus)) * idle * Math.sin(t * 1.26) * Math.cos(t * .62)
     skull.position.set(
       sway * .6 + .013 * look + .79 * seek,
       .286 + .044 * sit + lift * .48 + .06 * leap - eat * (.186 + .008 * chew),
@@ -222,6 +233,7 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
       .15 * look + .2 * stroke + .24 * curl + .16 * wipe - .09 * wash - .08 * rock,
       'YXZ',
     )
+    if (play.focus) play.look(skull, dt, !!butterfly?.reduced)
     // Fold the mouth behind the closed smile. The mandible itself
     // rotates from the hinge and pulls the fur beneath the lower lip.
     const voice = lod === 2 ? 0 : Math.max(MathUtils.clamp(openness, 0, 1), 1.34 * gape, .78 * lick, .33 * chew)
@@ -252,6 +264,10 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
       const tick = pulse(t + i * 2.19, 5.31 + i * .5, .26)
       ears[i]!.rotation.set(-.16 - tick * .17 - .13 * run - .28 * rub + .25 * curl - .23 * yawn - (i ? 0 : .32 * wipe), side * (.31 + tick * .6),
         -side * (.104 + tick * .28 + .12 * rub))
+      if (play.focus) {
+        ears[i]!.rotation.x += .18 * play.focus - .14 * play.spring
+        ears[i]!.rotation.y -= side * .22 * play.focus
+      }
       const closed = Math.max(pulse(t, 4.21, .235), pulse(t + .33, 9.82, .31), sleep, rub * .94, yawn, .82 * wash + .18 * wipe, .48 * press, .83 * bow)
       const { blink, lid } = eyes[i]!
       lid.position.z = -.017 * (1 - closed)
@@ -311,9 +327,10 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
       tuck(paw.position, fold[2]!, curl)
       tuck(elbow, fold[1]!, curl)
       if (front) rest.foreleg(side, hip, elbow, paw, skull)
+      if (play.focus) play.leg(front, side, hip, elbow, paw)
       leg.bend(curl, sit)
     }
-    shadow.material.opacity = .49 + .18 * sit - .45 * flight
+    shadow.material.opacity = .49 + .18 * sit - .45 * flight - .25 * play.air
     shadow.scale.set(.42 + .28 * curl, .73 - .08 * sit + .09 * curl, 1)
   }
   function dispose() {

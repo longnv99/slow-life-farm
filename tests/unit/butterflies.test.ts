@@ -1,5 +1,6 @@
 import { Group, InstancedMesh, Matrix4, PerspectiveCamera, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
+import { ButterflyPlay, playSeconds } from '../../src/companion/play'
 import { FarmAudio } from '../../src/audio/farm'
 import { disposeScene } from '../../src/render/graphics'
 import { butterflies } from '../../src/render/living/butterflies'
@@ -26,6 +27,8 @@ function fixture(count=1) {
   function advance(frames:number) {
     for (let i=0;i<frames;i++) {
       f.time+=f.dt
+      f.cat?.play.tick(f.dt)
+      f.cat?.play.beginFrame(f.reduced,f.cat,f.seed)
       wings.update(f)
     }
   }
@@ -34,6 +37,17 @@ function fixture(count=1) {
     return new Vector3().setFromMatrixPosition(matrix)
   }
   return { f, mesh, camera, position, advance, group:wings.group, blooms }
+}
+
+function withBug() {
+  const scene=fixture()
+  scene.blooms.name='bloom'
+  const play=new ButterflyPlay()
+  // Face +X, 65 cm from the real daisy centre.
+  const cat={ x:-.638, y:0, z:-1.957, yaw:Math.PI/2, play }
+  scene.f.cat=cat
+  scene.advance(30)
+  return { ...scene, cat, play }
 }
 
 describe('13.3 butterflies',()=>{
@@ -147,6 +161,103 @@ describe('13.3 butterflies',()=>{
     expect(mesh.count).toBe(1)
     expect(position().z).toBeLessThan(-3)
     disposeScene(group,high,low)
+  })
+
+  it('Bug follows the actual butterfly outside the lens, then narrowly misses it on Low',()=>{
+    const { f, mesh, camera, cat, play, advance, position, group }=withBug()
+    const flower=position()
+    camera.lookAt(0,2,3)
+    camera.updateMatrixWorld()
+    advance(1)
+    expect(mesh.count).toBe(0)
+    expect(play.available).toBe(true)
+    play.target=0
+    play.enter('watch')
+    advance(27)
+    play.enter('stalk')
+    advance(174)
+    expect(new Vector3(play.x,play.y,play.z).distanceTo(flower)).toBeLessThan(.001)
+    camera.lookAt(0,1.45,-3)
+    camera.updateMatrixWorld()
+    play.enter('crouch')
+    advance(Math.floor(playSeconds.crouch*30))
+    const paw=new Vector3(cat.x+.42,cat.y+.37,cat.z-.05*play.side)
+    expect(position().distanceTo(paw)).toBeLessThan(.035)
+    play.enter('swat')
+    advance(7)
+    expect(play.available).toBe(false)
+    expect(position().distanceTo(paw)).toBeGreaterThan(.08)
+    expect(position().distanceTo(paw)).toBeLessThan(.22)
+    expect(position().y).toBeGreaterThan(paw.y)
+    advance(12)
+    play.enter('follow')
+    advance(28)
+    expect(mesh.count).toBe(1)
+    expect(position().distanceTo(paw)).toBeGreaterThan(1)
+    expect(new Vector3(play.x,play.y,play.z).distanceTo(position())).toBeLessThan(.001)
+    const before=position()
+    f.dt=0
+    f.level='medium'
+    advance(2)
+    expect(position().distanceTo(before)).toBeLessThan(.001)
+    f.dt=1/30
+    f.reduced=true
+    advance(1)
+    expect(position().distanceTo(before)).toBeLessThan(.08)
+    advance(65)
+    expect(mesh.count).toBe(0)
+    disposeScene(group,f.world)
+  })
+
+  it.each(['player','cancel','rain','Auto'])('Bug yields to %s during the approach without snapping back',reason=>{
+    const { f, mesh, play, advance, position, group }=withBug()
+    play.target=0
+    play.enter('crouch')
+    advance(16)
+    const before=position(), world=f.world
+    if (reason==='cancel') play.enter('idle')
+    if (reason==='rain') f.strength=.89
+    if (reason==='player') f.player={x:before.x,z:before.z+.6}
+    if (reason==='Auto') f.world=new Group()
+    advance(1)
+    expect(play.available).toBe(false)
+    expect(mesh.count).toBe(1)
+    expect(position().distanceTo(before)).toBeLessThan(.23)
+    expect(position().y).toBeGreaterThan(before.y)
+    advance(55)
+    expect(mesh.count).toBe(0)
+    disposeScene(group,world,f.world)
+  })
+
+  it('Bug watches under Reduce Motion without redirecting flight or claiming a reused slot',()=>{
+    const { f, play, advance, position, group }=withBug()
+    const control=fixture()
+    control.blooms.name='bloom'
+    control.advance(30)
+    f.reduced=control.f.reduced=true
+    play.target=0
+    play.enter('watch')
+    advance(390)
+    control.advance(390)
+    expect(position().distanceTo(control.position())).toBeLessThan(.001)
+    f.strength=0
+    advance(1)
+    f.strength=1
+    advance(36)
+    expect(play.available).toBe(false)
+    disposeScene(group,f.world,control.group,control.f.world)
+  })
+
+  it('Bug passing close to an unselected butterfly prompts an ordinary takeoff',()=>{
+    const { cat, play, advance, position, group, f }=withBug()
+    const before=position()
+    cat.x=before.x-.26
+    advance(6)
+    expect(play.stage).toBe('idle')
+    expect(play.available).toBe(false)
+    expect(position().y).toBeGreaterThan(before.y+.2)
+    expect(position().x).toBeGreaterThan(before.x+.5)
+    disposeScene(group,f.world)
   })
 
   it('reuses one bounded draw, fades with weather and respects paused and reversed views',()=>{
