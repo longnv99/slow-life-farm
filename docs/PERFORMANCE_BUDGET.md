@@ -1,5 +1,9 @@
 # Ngân sách hiệu năng và giao thức đo
 
+## 13.4 · Chi phí ở các góc đèn và cửa sổ
+
+[So sánh trước và sau](evidence/13.4/README.md) trên Chromium llvmpipe với cùng điểm nhìn. Mẫu ngắn dùng để rà chi phí theo thay đổi, không thay thế số đo phần cứng hoặc điều chỉnh các ngưỡng nghiệm thu.
+
 ## Mốc đã đo
 
 [Phase 06](PROGRESS.md), Lake-BLVuEe29.js trước sửa thời điểm xác nhận lưu, Windows, Chromium headless 160.0.8195.19, ANGLE D3D11 Iris Xe, 1366×768, DPR 1. Fixture 48+12 ô chín và 16 con, camera cố định, chờ 3 s rồi đo 60 s. Mưa dùng để chuẩn bị cây, **chưa vẽ mưa**. Draw gồm các pass, đếm bốn hàm WebGL. Heap JS CDP là hai điểm, không có VRAM. Tổng transfer 377.231 B.

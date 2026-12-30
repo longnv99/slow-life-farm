@@ -920,3 +920,21 @@ Lưu Blob nén, thumbnail, ghi chú, vị trí và tối đa năm ảnh đang tr
 [Bug vờn bướm](evidence/13.3/bug/README.md) · Chỉ xét bướm đang hiện trong thế giới và đã đậu hoặc sắp đậu. [Trạng thái chơi](../src/companion/play.ts) lưu vị trí theo bước mô phỏng, không giữ đối tượng Three.js. Trong một lượt, Bug chỉ theo một con. Khi mất mục tiêu trước cú vờn, Bug dừng lại. Lời gọi, chăm sóc, tìm chỗ trú và nhường đường được ưu tiên. Dùng nguồn ngẫu nhiên riêng, không ghi thêm dữ liệu.
 
 [Đường qua cổng đồng cỏ](evidence/13.3/bug/home.md) · Khi đích ở phía bên kia hàng rào, [A*](../src/companion/navigation.ts) ước tính đường còn lại qua cổng, tính cả góc kho và lối vào hiên khi cần. Tọa độ cổng lấy từ hàng rào trong bản đồ. Các mốc chỉ giúp xếp thứ tự tìm kiếm. Giữ giới hạn 640 lượt lấy nút và kiểm tra va chạm trên từng đoạn.
+
+<a id="d167"></a>
+### D167 · 13.4 · Đèn ngoài trời và thường xuân
+
+[Phạm vi](../phases/13.4-cozy-lantern.md) trên main sau PR #50. Theo yêu cầu chủ dự án, gộp hai mẫu đèn và thường xuân trong một PR mới, chỉ kiểm phần thay đổi và giữ nguyên quyền duyệt, merge.
+
+- Vintage Lantern giữ mái chóp vuông và chân đế của mẫu hiên. Kính trong để lộ bóng Edison và dây tóc theo đặc tả. Rustic Garden dùng một trục treo cho quai, kính, bình dầu và lửa. Hai mẫu dùng lại vân gỗ hiện có.
+- Giữ công tắc hiên, bến và lối mòn, cả đèn treo sẵn dưới mái hiên. Năm đèn mới theo độ sáng tự động sẵn có. Dùng màu hổ phách xấp xỉ 2 500 K, vệt sáng trên gỗ và đất, một nguồn sáng gần dùng chung cho cả tám cột thay ba nguồn cũ. Không phát sinh bóng động.
+- Cây nằm ngoài kính. Đường bao từ đỉnh ô cửa tới năm đầu dây chiếm khoảng 14,5% diện tích khung. Cách tính gồm khoảng hở giữa lá. Dùng lại gió và độ ướt của cảnh, giảm chuyển động theo thiết lập thiên nhiên. Không sửa logic thế giới, dữ liệu đã lưu hoặc API máy ảnh.
+
+[Ảnh, kiểm thử và giới hạn](evidence/13.4/README.md). Development Acceptance PARTIAL và Release Acceptance PARTIAL. Chờ duyệt mỹ thuật và xác minh thiết bị thật.
+
+<a id="d168"></a>
+### D168 · 13.4 · Điều chỉnh trên PR #52
+
+Giữ nguyên vị trí cột và vùng va chạm của đèn lối mòn. Bầu đèn có vùng chọn riêng dùng chung ID và công tắc. Chỉ chậu thường xuân bổ sung va chạm tròn theo kích thước miệng chậu. Hai nhánh cuối thay đổi để lá hiện trong góc nhìn mặc định của ghế, không thay góc máy. Độ sáng chuyển theo thời gian môi trường, kể cả lúc Creative dừng tiến trình nông trại. Tạm dừng giữ nguyên mức chuyển sáng.
+
+[QA so với a7aced8](evidence/13.4/fixes/README.md) chỉ kiểm phần sửa theo yêu cầu. Giữ Development Acceptance PARTIAL và Release Acceptance PARTIAL.

@@ -37,6 +37,9 @@ import { Batch, createMaps } from './batch'
 import { Atmosphere } from '../world/atmosphere'
 import { Surroundings } from '../world/surroundings'
 import { traces } from './traces'
+import { lanterns } from './lanterns'
+import { ivyAtlas } from './ivyAtlas'
+import { windowIvy } from './windowIvy'
 import { breeze } from './breeze'
 import { terrain } from './terrain'
 import { nature } from './nature'
@@ -91,7 +94,7 @@ function build(profile: Graphics, atmosphere: Atmosphere) {
   const light = lighting()
   const flock = chickens(b, profile.level, light.fog.color)
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'), atmosphere)
-  const field = terrain(air, profile.terrain, pending, roots)
+  const field = terrain(air, profile.terrain, pending, roots, light.lanternLevels)
   const world = b.finish(field.moisture, field.contact, light)
   const foliage = breeze(world, low), effects = traces(air,profile.level)
   const shore = createShore(maps.pine, light.highland, low)
@@ -102,8 +105,10 @@ function build(profile: Graphics, atmosphere: Atmosphere) {
     field.mesh.layers.enable(landscapeLayer)
     shore.traverse(mesh => mesh.layers.enable(landscapeLayer))
   }
-  world.add(field.mesh, shore)
-  return { light, world, wood: maps.wood, beds: garden(maps, profile.crops, foliage.uniforms), flock, air, field, foliage, effects, pending }
+  const ivy = windowIvy(profile.level,ivyAtlas(),foliage.uniforms,light.uniforms.skyState)
+  const lamps = lanterns(profile.level,maps.wood,foliage.uniforms,light.lanternLevels)
+  world.add(field.mesh, shore, ivy, lamps.group)
+  return { light, world, ivy, lamps, wood: maps.wood, beds: garden(maps, profile.crops, foliage.uniforms), flock, air, field, foliage, effects, pending }
 }
 
 // Only the completed screen pass counts. The mirror renders the same scene first.
@@ -141,7 +146,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const low = profile.level === 'low'
   const atmosphere = useMemo(() => new Atmosphere(), [])
   const waterTime = useMemo(() => ({ value: 0 }), [])
-  const { light, world, wood, beds, flock, air, field, foliage, effects, pending } =
+  const { light, world, ivy, lamps, wood, beds, flock, air, field, foliage, effects, pending } =
     useMemo(() => build(profile, atmosphere), [profile, atmosphere])
   const [natureSeed] = useState(() => crypto.getRandomValues(new Uint32Array(1))[0]!)
   const living = useMemo(() => livingNature(natureSeed), [natureSeed])
@@ -573,6 +578,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     }
     gl.shadowMap.autoUpdate = false
     light.glass.value.set(uniforms.time.value,low || input.touchAim ? 1 : 0,reductions.nature ? 1 : 0)
+    ivy.visible = (camera.position.x+3)**2+(camera.position.z-1.7)**2 < (low ? 18 : 32)**2
+    lamps.update(camera.position,session.fixtures,reductions.nature,air.time)
     const refresh = light.update(air, low, session.fixtures, cabin.pendant.intensity/24)
     if (refresh.shadows || !shadowReady.current) {
       gl.shadowMap.needsUpdate = true
@@ -620,6 +627,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       </mesh>
       <group position-y={land.level}>
         <primitive object={world} />
+        <primitive object={lamps.fill} />
         <primitive object={effects.group} />
         <primitive object={living.group} />
         <primitive object={beds.group} />
@@ -628,7 +636,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
         <primitive object={cabin.group} />
         <primitive object={shelf.group} />
         <primitive object={stove.group} />
-        <Deck fixtures={session.fixtures} />
+        <Deck />
       </group>
       <primitive object={highlight.group} />
       <primitive object={rig.group} />

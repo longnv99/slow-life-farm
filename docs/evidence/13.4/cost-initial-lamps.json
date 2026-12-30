@@ -1,0 +1,1676 @@
+{
+  "base": "80a7843",
+  "method": {
+    "device": "Chromium headless, ANGLE Mesa llvmpipe, Linux, DPR 1. Mobile mô phỏng màn hình ngang và cảm ứng.",
+    "camera": "Góc nhìn trong game tại các vị trí có thể đi tới, qua plugin Vite tạm. Khóa thời tiết, seed sự kiện 53, seed môi trường 808, tắt rung máy, dt mô phỏng 1/30 giây.",
+    "samples": "Trung vị từng chỉ số của 5 khung sau 5 khung làm nóng. Sau khi đo, chờ đèn ổn định nếu đang chuyển cảnh rồi mới ghi ảnh.",
+    "ivy": "porch, inside, seat ghi renderer.info lượt vẽ màn hình.",
+    "lights": "vintage, rustic, far ghi renderer.info cả phản chiếu nếu phát sinh. ms gồm mô phỏng, vẽ và đọc 1 pixel để đồng bộ, heap là performance.memory.usedJSHeapSize tính bằng byte.",
+    "builds": "Số liệu sáu góc đèn đợt đầu, sau khi sửa kính và trước khi chỉnh hướng các đèn phụ cùng chiều dài thường xuân. Các công việc khác cũng chạy trên máy trong đợt này. Số liệu đợt cuối ở cost.json.",
+    "limit": "Máy dùng kết xuất phần mềm. Không suy ra FPS phần cứng, VRAM, thời gian khung ổn định hay chi phí riêng của từng vật thể."
+  },
+  "comparisons": {
+    "desktop-vintage": {
+      "env": {
+        "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+        "profile": {
+          "level": "high",
+          "dpr": 2,
+          "shadow": 2048,
+          "width": 960,
+          "height": 640,
+          "terrain": 2048,
+          "crops": 12
+        },
+        "reductions": {
+          "global": false,
+          "camera": true,
+          "nature": false,
+          "hearth": false,
+          "hands": false
+        },
+        "width": 1366,
+        "height": 768,
+        "browser": "156.0.8078.79"
+      },
+      "view": {
+        "x": 0.46,
+        "z": -1.18,
+        "yaw": -0.91,
+        "pitch": -0.32,
+        "minute": 600,
+        "wind": 2,
+        "measure": true,
+        "lights": true
+      },
+      "eye": {
+        "position": [
+          0.46,
+          2.13,
+          -1.18
+        ],
+        "yaw": -0.91,
+        "pitch": -0.32,
+        "fov": 70,
+        "zoom": 1,
+        "seat": false
+      },
+      "sky": {
+        "day": 1,
+        "elevation": 0.8660254037844386,
+        "west": -0.5000000000000001,
+        "lamps": 0,
+        "mist": 0,
+        "cloud": 0.18,
+        "windMps": 2,
+        "windX": 0.5324884643971451,
+        "windZ": 0.04658670409307765,
+        "rain": 0
+      },
+      "wetness": 0,
+      "before": {
+        "wind": [
+          0.3333333333333333,
+          0.5324884643971451,
+          0.04658670409307765
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 914.2,
+          "heap": 44589821,
+          "calls": 43,
+          "triangles": 641905,
+          "geometries": 88,
+          "textures": 34,
+          "programs": 89,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            822.9,
+            1827.1
+          ],
+          "heap": [
+            44093782,
+            45937453
+          ],
+          "calls": [
+            43,
+            79
+          ],
+          "triangles": [
+            641905,
+            1287370
+          ],
+          "geometries": [
+            88,
+            88
+          ],
+          "textures": [
+            34,
+            34
+          ],
+          "programs": [
+            89,
+            89
+          ],
+          "mirror": [
+            0,
+            1
+          ]
+        },
+        "samples": [
+          {
+            "ms": 1827.1,
+            "heap": 45634461,
+            "calls": 79,
+            "triangles": 1287370,
+            "geometries": 88,
+            "textures": 34,
+            "programs": 89,
+            "mirror": 1
+          },
+          {
+            "ms": 914.2,
+            "heap": 45937453,
+            "calls": 43,
+            "triangles": 641905,
+            "geometries": 88,
+            "textures": 34,
+            "programs": 89,
+            "mirror": 0
+          },
+          {
+            "ms": 822.9,
+            "heap": 44228545,
+            "calls": 43,
+            "triangles": 641905,
+            "geometries": 88,
+            "textures": 34,
+            "programs": 89,
+            "mirror": 0
+          },
+          {
+            "ms": 1082.1,
+            "heap": 44589821,
+            "calls": 43,
+            "triangles": 641905,
+            "geometries": 88,
+            "textures": 34,
+            "programs": 89,
+            "mirror": 0
+          },
+          {
+            "ms": 894,
+            "heap": 44093782,
+            "calls": 43,
+            "triangles": 641905,
+            "geometries": 88,
+            "textures": 34,
+            "programs": 89,
+            "mirror": 0
+          }
+        ]
+      },
+      "after": {
+        "wind": [
+          0.3333333333333333,
+          0.5324884643971451,
+          0.04658670409307765
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 1760.8,
+          "heap": 45707369,
+          "calls": 40,
+          "triangles": 652573,
+          "geometries": 83,
+          "textures": 35,
+          "programs": 95,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            1369.3,
+            3526.4
+          ],
+          "heap": [
+            45080270,
+            46350649
+          ],
+          "calls": [
+            40,
+            77
+          ],
+          "triangles": [
+            652573,
+            1309386
+          ],
+          "geometries": [
+            83,
+            83
+          ],
+          "textures": [
+            35,
+            35
+          ],
+          "programs": [
+            95,
+            95
+          ],
+          "mirror": [
+            0,
+            1
+          ]
+        },
+        "samples": [
+          {
+            "ms": 3526.4,
+            "heap": 45707369,
+            "calls": 77,
+            "triangles": 1309386,
+            "geometries": 83,
+            "textures": 35,
+            "programs": 95,
+            "mirror": 1
+          },
+          {
+            "ms": 1369.3,
+            "heap": 46052993,
+            "calls": 40,
+            "triangles": 652573,
+            "geometries": 83,
+            "textures": 35,
+            "programs": 95,
+            "mirror": 0
+          },
+          {
+            "ms": 1760.8,
+            "heap": 46350649,
+            "calls": 40,
+            "triangles": 652573,
+            "geometries": 83,
+            "textures": 35,
+            "programs": 95,
+            "mirror": 0
+          },
+          {
+            "ms": 1945.5,
+            "heap": 45080270,
+            "calls": 40,
+            "triangles": 652573,
+            "geometries": 83,
+            "textures": 35,
+            "programs": 95,
+            "mirror": 0
+          },
+          {
+            "ms": 1638.8,
+            "heap": 45374746,
+            "calls": 40,
+            "triangles": 652573,
+            "geometries": 83,
+            "textures": 35,
+            "programs": 95,
+            "mirror": 0
+          }
+        ]
+      },
+      "difference": {
+        "ms": 846.6,
+        "heap": 1117548,
+        "calls": -3,
+        "triangles": 10668,
+        "geometries": -5,
+        "textures": 1,
+        "programs": 6,
+        "mirror": 0
+      }
+    },
+    "desktop-rustic": {
+      "env": {
+        "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+        "profile": {
+          "level": "high",
+          "dpr": 2,
+          "shadow": 2048,
+          "width": 960,
+          "height": 640,
+          "terrain": 2048,
+          "crops": 12
+        },
+        "reductions": {
+          "global": false,
+          "camera": true,
+          "nature": false,
+          "hearth": false,
+          "hands": false
+        },
+        "width": 1366,
+        "height": 768,
+        "browser": "156.0.8078.79"
+      },
+      "view": {
+        "x": 0.71,
+        "z": -9.55,
+        "yaw": -0.635,
+        "pitch": -0.515,
+        "minute": 1210,
+        "wind": 4,
+        "measure": true,
+        "lights": true
+      },
+      "eye": {
+        "position": [
+          0.71,
+          2.13,
+          -9.55
+        ],
+        "yaw": -0.635,
+        "pitch": -0.515,
+        "fov": 70,
+        "zoom": 1,
+        "seat": false
+      },
+      "sky": {
+        "day": 0,
+        "elevation": 0,
+        "west": 0.8433914458128857,
+        "lamps": 1,
+        "mist": 0,
+        "cloud": 0.18,
+        "windMps": 4,
+        "windX": 0.7530524081576656,
+        "windZ": 0.06588354875469257,
+        "rain": 0
+      },
+      "wetness": 0,
+      "before": {
+        "wind": [
+          0.3333333333333333,
+          0.7530524081576656,
+          0.06588354875469257
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 664.1,
+          "heap": 46408380,
+          "calls": 41,
+          "triangles": 609155,
+          "geometries": 91,
+          "textures": 35,
+          "programs": 90,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            508.6,
+            1807.2
+          ],
+          "heap": [
+            45742940,
+            46983176
+          ],
+          "calls": [
+            41,
+            70
+          ],
+          "triangles": [
+            609153,
+            1186812
+          ],
+          "geometries": [
+            91,
+            91
+          ],
+          "textures": [
+            35,
+            35
+          ],
+          "programs": [
+            90,
+            90
+          ],
+          "mirror": [
+            0,
+            1
+          ]
+        },
+        "samples": [
+          {
+            "ms": 1807.2,
+            "heap": 45742940,
+            "calls": 70,
+            "triangles": 1186812,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 1
+          },
+          {
+            "ms": 664.1,
+            "heap": 46038908,
+            "calls": 41,
+            "triangles": 609155,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 0
+          },
+          {
+            "ms": 596.1,
+            "heap": 46408380,
+            "calls": 41,
+            "triangles": 609155,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 0
+          },
+          {
+            "ms": 685.2,
+            "heap": 46708728,
+            "calls": 41,
+            "triangles": 609153,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 0
+          },
+          {
+            "ms": 508.6,
+            "heap": 46983176,
+            "calls": 41,
+            "triangles": 609153,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 0
+          }
+        ]
+      },
+      "after": {
+        "wind": [
+          0.8333333333333343,
+          0.7530524081576656,
+          0.06588354875469257
+        ],
+        "postSampleLightSteps": 6,
+        "median": {
+          "ms": 947.4,
+          "heap": 46858708,
+          "calls": 38,
+          "triangles": 619907,
+          "geometries": 86,
+          "textures": 36,
+          "programs": 96,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            747.3,
+            3155.6
+          ],
+          "heap": [
+            46563872,
+            47251344
+          ],
+          "calls": [
+            38,
+            67
+          ],
+          "triangles": [
+            619905,
+            1208956
+          ],
+          "geometries": [
+            86,
+            86
+          ],
+          "textures": [
+            36,
+            36
+          ],
+          "programs": [
+            96,
+            96
+          ],
+          "mirror": [
+            0,
+            1
+          ]
+        },
+        "samples": [
+          {
+            "ms": 3155.6,
+            "heap": 46576752,
+            "calls": 67,
+            "triangles": 1208956,
+            "geometries": 86,
+            "textures": 36,
+            "programs": 96,
+            "mirror": 1
+          },
+          {
+            "ms": 747.3,
+            "heap": 46959588,
+            "calls": 38,
+            "triangles": 619907,
+            "geometries": 86,
+            "textures": 36,
+            "programs": 96,
+            "mirror": 0
+          },
+          {
+            "ms": 947.4,
+            "heap": 47251344,
+            "calls": 38,
+            "triangles": 619907,
+            "geometries": 86,
+            "textures": 36,
+            "programs": 96,
+            "mirror": 0
+          },
+          {
+            "ms": 894.8,
+            "heap": 46563872,
+            "calls": 38,
+            "triangles": 619905,
+            "geometries": 86,
+            "textures": 36,
+            "programs": 96,
+            "mirror": 0
+          },
+          {
+            "ms": 1406.5,
+            "heap": 46858708,
+            "calls": 38,
+            "triangles": 619905,
+            "geometries": 86,
+            "textures": 36,
+            "programs": 96,
+            "mirror": 0
+          }
+        ]
+      },
+      "difference": {
+        "ms": 283.3,
+        "heap": 450328,
+        "calls": -3,
+        "triangles": 10752,
+        "geometries": -5,
+        "textures": 1,
+        "programs": 6,
+        "mirror": 0
+      }
+    },
+    "desktop-far": {
+      "env": {
+        "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+        "profile": {
+          "level": "high",
+          "dpr": 2,
+          "shadow": 2048,
+          "width": 960,
+          "height": 640,
+          "terrain": 2048,
+          "crops": 12
+        },
+        "reductions": {
+          "global": false,
+          "camera": true,
+          "nature": false,
+          "hearth": false,
+          "hands": false
+        },
+        "width": 1366,
+        "height": 768,
+        "browser": "156.0.8078.79"
+      },
+      "view": {
+        "x": -0.65,
+        "z": 0.21,
+        "yaw": -0.33,
+        "pitch": -0.225,
+        "minute": 1180,
+        "wind": 3,
+        "measure": true,
+        "lights": true
+      },
+      "eye": {
+        "position": [
+          -0.65,
+          2.13,
+          0.21
+        ],
+        "yaw": -0.33,
+        "pitch": -0.225,
+        "fov": 70,
+        "zoom": 1,
+        "seat": false
+      },
+      "sky": {
+        "day": 0,
+        "elevation": 0,
+        "west": 0.9063077870366499,
+        "lamps": 1,
+        "mist": 0,
+        "cloud": 0.18,
+        "windMps": 3,
+        "windX": 0.6521625158455863,
+        "windZ": 0.05705682691303439,
+        "rain": 0
+      },
+      "wetness": 0,
+      "before": {
+        "wind": [
+          0.3333333333333333,
+          0.6521625158455863,
+          0.05705682691303439
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 911.2,
+          "heap": 45263421,
+          "calls": 45,
+          "triangles": 698603,
+          "geometries": 91,
+          "textures": 35,
+          "programs": 90,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            804.4,
+            3691.9
+          ],
+          "heap": [
+            44973354,
+            45882496
+          ],
+          "calls": [
+            45,
+            83
+          ],
+          "triangles": [
+            698603,
+            1334330
+          ],
+          "geometries": [
+            91,
+            91
+          ],
+          "textures": [
+            35,
+            35
+          ],
+          "programs": [
+            90,
+            90
+          ],
+          "mirror": [
+            0,
+            1
+          ]
+        },
+        "samples": [
+          {
+            "ms": 3691.9,
+            "heap": 45260692,
+            "calls": 83,
+            "triangles": 1334330,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 1
+          },
+          {
+            "ms": 911.2,
+            "heap": 45531636,
+            "calls": 45,
+            "triangles": 698603,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 0
+          },
+          {
+            "ms": 804.4,
+            "heap": 45882496,
+            "calls": 45,
+            "triangles": 698603,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 0
+          },
+          {
+            "ms": 1013.7,
+            "heap": 44973354,
+            "calls": 45,
+            "triangles": 698603,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 0
+          },
+          {
+            "ms": 881.1,
+            "heap": 45263421,
+            "calls": 45,
+            "triangles": 698603,
+            "geometries": 91,
+            "textures": 35,
+            "programs": 90,
+            "mirror": 0
+          }
+        ]
+      },
+      "after": {
+        "wind": [
+          0.36666666666666664,
+          0.6521625158455863,
+          0.05705682691303439
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 1851.7,
+          "heap": 46778840,
+          "calls": 39,
+          "triangles": 708693,
+          "geometries": 87,
+          "textures": 36,
+          "programs": 97,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            933.8,
+            4511.7
+          ],
+          "heap": [
+            46510780,
+            47221480
+          ],
+          "calls": [
+            38,
+            73
+          ],
+          "triangles": [
+            708591,
+            1355094
+          ],
+          "geometries": [
+            86,
+            87
+          ],
+          "textures": [
+            36,
+            36
+          ],
+          "programs": [
+            96,
+            97
+          ],
+          "mirror": [
+            0,
+            1
+          ]
+        },
+        "samples": [
+          {
+            "ms": 4511.7,
+            "heap": 46778840,
+            "calls": 38,
+            "triangles": 708591,
+            "geometries": 86,
+            "textures": 36,
+            "programs": 96,
+            "mirror": 0
+          },
+          {
+            "ms": 1089.1,
+            "heap": 47221480,
+            "calls": 39,
+            "triangles": 708645,
+            "geometries": 87,
+            "textures": 36,
+            "programs": 97,
+            "mirror": 0
+          },
+          {
+            "ms": 933.8,
+            "heap": 46641972,
+            "calls": 39,
+            "triangles": 708693,
+            "geometries": 87,
+            "textures": 36,
+            "programs": 97,
+            "mirror": 0
+          },
+          {
+            "ms": 1984.6,
+            "heap": 47039060,
+            "calls": 39,
+            "triangles": 708717,
+            "geometries": 87,
+            "textures": 36,
+            "programs": 97,
+            "mirror": 0
+          },
+          {
+            "ms": 1851.7,
+            "heap": 46510780,
+            "calls": 73,
+            "triangles": 1355094,
+            "geometries": 87,
+            "textures": 36,
+            "programs": 97,
+            "mirror": 1
+          }
+        ]
+      },
+      "difference": {
+        "ms": 940.5,
+        "heap": 1515419,
+        "calls": -6,
+        "triangles": 10090,
+        "geometries": -4,
+        "textures": 1,
+        "programs": 7,
+        "mirror": 0
+      }
+    },
+    "mobile-vintage": {
+      "env": {
+        "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+        "profile": {
+          "level": "low",
+          "dpr": 1,
+          "shadow": 512,
+          "width": 384,
+          "height": 256,
+          "terrain": 1024,
+          "crops": 8
+        },
+        "reductions": {
+          "global": false,
+          "camera": true,
+          "nature": false,
+          "hearth": false,
+          "hands": false
+        },
+        "width": 844,
+        "height": 390,
+        "browser": "156.0.8078.79"
+      },
+      "view": {
+        "x": 0.46,
+        "z": -1.18,
+        "yaw": -0.91,
+        "pitch": -0.32,
+        "minute": 600,
+        "wind": 2,
+        "measure": true,
+        "lights": true
+      },
+      "eye": {
+        "position": [
+          0.46,
+          2.13,
+          -1.18
+        ],
+        "yaw": -0.91,
+        "pitch": -0.32,
+        "fov": 70,
+        "zoom": 1,
+        "seat": false
+      },
+      "sky": {
+        "day": 1,
+        "elevation": 0.8660254037844386,
+        "west": -0.5000000000000001,
+        "lamps": 0,
+        "mist": 0,
+        "cloud": 0.18,
+        "windMps": 2,
+        "windX": 0.5324884643971451,
+        "windZ": 0.04658670409307765,
+        "rain": 0
+      },
+      "wetness": 0,
+      "before": {
+        "wind": [
+          0.3333333333333333,
+          0.5324884643971451,
+          0.04658670409307765
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 495.2,
+          "heap": 74800974,
+          "calls": 51,
+          "triangles": 637599,
+          "geometries": 93,
+          "textures": 36,
+          "programs": 82,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            457.2,
+            734.1
+          ],
+          "heap": [
+            74195526,
+            75425170
+          ],
+          "calls": [
+            51,
+            51
+          ],
+          "triangles": [
+            637599,
+            637599
+          ],
+          "geometries": [
+            93,
+            93
+          ],
+          "textures": [
+            36,
+            36
+          ],
+          "programs": [
+            82,
+            82
+          ],
+          "mirror": [
+            0,
+            0
+          ]
+        },
+        "samples": [
+          {
+            "ms": 734.1,
+            "heap": 74195526,
+            "calls": 51,
+            "triangles": 637599,
+            "geometries": 93,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 467.1,
+            "heap": 74490210,
+            "calls": 51,
+            "triangles": 637599,
+            "geometries": 93,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 497.3,
+            "heap": 74800974,
+            "calls": 51,
+            "triangles": 637599,
+            "geometries": 93,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 495.2,
+            "heap": 75143738,
+            "calls": 51,
+            "triangles": 637599,
+            "geometries": 93,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 457.2,
+            "heap": 75425170,
+            "calls": 51,
+            "triangles": 637599,
+            "geometries": 93,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          }
+        ]
+      },
+      "after": {
+        "wind": [
+          0.3333333333333333,
+          0.5324884643971451,
+          0.04658670409307765
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 843.1,
+          "heap": 70609973,
+          "calls": 47,
+          "triangles": 640951,
+          "geometries": 88,
+          "textures": 37,
+          "programs": 88,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            779.9,
+            1842
+          ],
+          "heap": [
+            70013421,
+            71188157
+          ],
+          "calls": [
+            47,
+            47
+          ],
+          "triangles": [
+            640951,
+            640951
+          ],
+          "geometries": [
+            88,
+            88
+          ],
+          "textures": [
+            37,
+            37
+          ],
+          "programs": [
+            88,
+            88
+          ],
+          "mirror": [
+            0,
+            0
+          ]
+        },
+        "samples": [
+          {
+            "ms": 1842,
+            "heap": 70013421,
+            "calls": 47,
+            "triangles": 640951,
+            "geometries": 88,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          },
+          {
+            "ms": 843.1,
+            "heap": 70315765,
+            "calls": 47,
+            "triangles": 640951,
+            "geometries": 88,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          },
+          {
+            "ms": 984.7,
+            "heap": 70609973,
+            "calls": 47,
+            "triangles": 640951,
+            "geometries": 88,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          },
+          {
+            "ms": 825,
+            "heap": 70924613,
+            "calls": 47,
+            "triangles": 640951,
+            "geometries": 88,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          },
+          {
+            "ms": 779.9,
+            "heap": 71188157,
+            "calls": 47,
+            "triangles": 640951,
+            "geometries": 88,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          }
+        ]
+      },
+      "difference": {
+        "ms": 347.9,
+        "heap": -4191001,
+        "calls": -4,
+        "triangles": 3352,
+        "geometries": -5,
+        "textures": 1,
+        "programs": 6,
+        "mirror": 0
+      }
+    },
+    "mobile-rustic": {
+      "env": {
+        "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+        "profile": {
+          "level": "low",
+          "dpr": 1,
+          "shadow": 512,
+          "width": 384,
+          "height": 256,
+          "terrain": 1024,
+          "crops": 8
+        },
+        "reductions": {
+          "global": false,
+          "camera": true,
+          "nature": false,
+          "hearth": false,
+          "hands": false
+        },
+        "width": 844,
+        "height": 390,
+        "browser": "156.0.8078.79"
+      },
+      "view": {
+        "x": 0.71,
+        "z": -9.55,
+        "yaw": -0.635,
+        "pitch": -0.515,
+        "minute": 1210,
+        "wind": 4,
+        "measure": true,
+        "lights": true
+      },
+      "eye": {
+        "position": [
+          0.71,
+          2.13,
+          -9.55
+        ],
+        "yaw": -0.635,
+        "pitch": -0.515,
+        "fov": 70,
+        "zoom": 1,
+        "seat": false
+      },
+      "sky": {
+        "day": 0,
+        "elevation": 0,
+        "west": 0.8433914458128857,
+        "lamps": 1,
+        "mist": 0,
+        "cloud": 0.18,
+        "windMps": 4,
+        "windX": 0.7530524081576656,
+        "windZ": 0.06588354875469257,
+        "rain": 0
+      },
+      "wetness": 0,
+      "before": {
+        "wind": [
+          0.36666666666666664,
+          0.7530524081576656,
+          0.06588354875469257
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 379.2,
+          "heap": 45742413,
+          "calls": 38,
+          "triangles": 554405,
+          "geometries": 95,
+          "textures": 36,
+          "programs": 82,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            293.7,
+            1207.4
+          ],
+          "heap": [
+            45125345,
+            46296693
+          ],
+          "calls": [
+            38,
+            65
+          ],
+          "triangles": [
+            554403,
+            1087522
+          ],
+          "geometries": [
+            95,
+            95
+          ],
+          "textures": [
+            36,
+            36
+          ],
+          "programs": [
+            82,
+            82
+          ],
+          "mirror": [
+            0,
+            1
+          ]
+        },
+        "samples": [
+          {
+            "ms": 1207.4,
+            "heap": 45125345,
+            "calls": 38,
+            "triangles": 554405,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 306.4,
+            "heap": 45473797,
+            "calls": 38,
+            "triangles": 554405,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 293.7,
+            "heap": 45742413,
+            "calls": 38,
+            "triangles": 554403,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 379.2,
+            "heap": 45988517,
+            "calls": 38,
+            "triangles": 554403,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 395.4,
+            "heap": 46296693,
+            "calls": 65,
+            "triangles": 1087522,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 1
+          }
+        ]
+      },
+      "after": {
+        "wind": [
+          0.8333333333333343,
+          0.7530524081576656,
+          0.06588354875469257
+        ],
+        "postSampleLightSteps": 6,
+        "median": {
+          "ms": 496.9,
+          "heap": 43269863,
+          "calls": 35,
+          "triangles": 557797,
+          "geometries": 90,
+          "textures": 37,
+          "programs": 88,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            462.3,
+            1333.1
+          ],
+          "heap": [
+            42131767,
+            43794451
+          ],
+          "calls": [
+            35,
+            35
+          ],
+          "triangles": [
+            557795,
+            557797
+          ],
+          "geometries": [
+            90,
+            90
+          ],
+          "textures": [
+            37,
+            37
+          ],
+          "programs": [
+            88,
+            88
+          ],
+          "mirror": [
+            0,
+            0
+          ]
+        },
+        "samples": [
+          {
+            "ms": 1333.1,
+            "heap": 43269863,
+            "calls": 35,
+            "triangles": 557797,
+            "geometries": 90,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          },
+          {
+            "ms": 502.6,
+            "heap": 43516511,
+            "calls": 35,
+            "triangles": 557797,
+            "geometries": 90,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          },
+          {
+            "ms": 464.9,
+            "heap": 43794451,
+            "calls": 35,
+            "triangles": 557797,
+            "geometries": 90,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          },
+          {
+            "ms": 462.3,
+            "heap": 42131767,
+            "calls": 35,
+            "triangles": 557795,
+            "geometries": 90,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          },
+          {
+            "ms": 496.9,
+            "heap": 42398039,
+            "calls": 35,
+            "triangles": 557795,
+            "geometries": 90,
+            "textures": 37,
+            "programs": 88,
+            "mirror": 0
+          }
+        ]
+      },
+      "difference": {
+        "ms": 117.7,
+        "heap": -2472550,
+        "calls": -3,
+        "triangles": 3392,
+        "geometries": -5,
+        "textures": 1,
+        "programs": 6,
+        "mirror": 0
+      }
+    },
+    "mobile-far": {
+      "env": {
+        "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+        "profile": {
+          "level": "low",
+          "dpr": 1,
+          "shadow": 512,
+          "width": 384,
+          "height": 256,
+          "terrain": 1024,
+          "crops": 8
+        },
+        "reductions": {
+          "global": false,
+          "camera": true,
+          "nature": false,
+          "hearth": false,
+          "hands": false
+        },
+        "width": 844,
+        "height": 390,
+        "browser": "156.0.8078.79"
+      },
+      "view": {
+        "x": -0.65,
+        "z": 0.21,
+        "yaw": -0.33,
+        "pitch": -0.225,
+        "minute": 1180,
+        "wind": 3,
+        "measure": true,
+        "lights": true
+      },
+      "eye": {
+        "position": [
+          -0.65,
+          2.13,
+          0.21
+        ],
+        "yaw": -0.33,
+        "pitch": -0.225,
+        "fov": 70,
+        "zoom": 1,
+        "seat": false
+      },
+      "sky": {
+        "day": 0,
+        "elevation": 0,
+        "west": 0.9063077870366499,
+        "lamps": 1,
+        "mist": 0,
+        "cloud": 0.18,
+        "windMps": 3,
+        "windX": 0.6521625158455863,
+        "windZ": 0.05705682691303439,
+        "rain": 0
+      },
+      "wetness": 0,
+      "before": {
+        "wind": [
+          0.3333333333333333,
+          0.6521625158455863,
+          0.05705682691303439
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 622.6,
+          "heap": 42132453,
+          "calls": 44,
+          "triangles": 654277,
+          "geometries": 95,
+          "textures": 36,
+          "programs": 82,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            504.5,
+            1521
+          ],
+          "heap": [
+            41598205,
+            50332523
+          ],
+          "calls": [
+            44,
+            44
+          ],
+          "triangles": [
+            654277,
+            654277
+          ],
+          "geometries": [
+            95,
+            95
+          ],
+          "textures": [
+            36,
+            36
+          ],
+          "programs": [
+            82,
+            82
+          ],
+          "mirror": [
+            0,
+            0
+          ]
+        },
+        "samples": [
+          {
+            "ms": 1521,
+            "heap": 50004675,
+            "calls": 44,
+            "triangles": 654277,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 671.4,
+            "heap": 50332523,
+            "calls": 44,
+            "triangles": 654277,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 622.6,
+            "heap": 41598205,
+            "calls": 44,
+            "triangles": 654277,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 515.8,
+            "heap": 41859201,
+            "calls": 44,
+            "triangles": 654277,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          },
+          {
+            "ms": 504.5,
+            "heap": 42132453,
+            "calls": 44,
+            "triangles": 654277,
+            "geometries": 95,
+            "textures": 36,
+            "programs": 82,
+            "mirror": 0
+          }
+        ]
+      },
+      "after": {
+        "wind": [
+          0.3333333333333333,
+          0.6521625158455863,
+          0.05705682691303439
+        ],
+        "postSampleLightSteps": 0,
+        "median": {
+          "ms": 733.1,
+          "heap": 42931011,
+          "calls": 36,
+          "triangles": 654995,
+          "geometries": 91,
+          "textures": 37,
+          "programs": 89,
+          "mirror": 0
+        },
+        "range": {
+          "ms": [
+            687.5,
+            816.6
+          ],
+          "heap": [
+            42480235,
+            43245827
+          ],
+          "calls": [
+            36,
+            36
+          ],
+          "triangles": [
+            654971,
+            655007
+          ],
+          "geometries": [
+            91,
+            91
+          ],
+          "textures": [
+            37,
+            37
+          ],
+          "programs": [
+            89,
+            89
+          ],
+          "mirror": [
+            0,
+            0
+          ]
+        },
+        "samples": [
+          {
+            "ms": 733.1,
+            "heap": 42931011,
+            "calls": 36,
+            "triangles": 654971,
+            "geometries": 91,
+            "textures": 37,
+            "programs": 89,
+            "mirror": 0
+          },
+          {
+            "ms": 784.1,
+            "heap": 43245827,
+            "calls": 36,
+            "triangles": 654995,
+            "geometries": 91,
+            "textures": 37,
+            "programs": 89,
+            "mirror": 0
+          },
+          {
+            "ms": 721.2,
+            "heap": 42480235,
+            "calls": 36,
+            "triangles": 654995,
+            "geometries": 91,
+            "textures": 37,
+            "programs": 89,
+            "mirror": 0
+          },
+          {
+            "ms": 687.5,
+            "heap": 42824683,
+            "calls": 36,
+            "triangles": 655007,
+            "geometries": 91,
+            "textures": 37,
+            "programs": 89,
+            "mirror": 0
+          },
+          {
+            "ms": 816.6,
+            "heap": 43065719,
+            "calls": 36,
+            "triangles": 655007,
+            "geometries": 91,
+            "textures": 37,
+            "programs": 89,
+            "mirror": 0
+          }
+        ]
+      },
+      "difference": {
+        "ms": 110.5,
+        "heap": 798558,
+        "calls": -8,
+        "triangles": 718,
+        "geometries": -4,
+        "textures": 1,
+        "programs": 7,
+        "mirror": 0
+      }
+    }
+  }
+}

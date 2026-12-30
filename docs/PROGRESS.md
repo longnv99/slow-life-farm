@@ -63,6 +63,12 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### 13.4 · Cozy Lantern & Outdoor Lighting Overhaul
+
+[Sửa PR #52](evidence/13.4/fixes/README.md) · [D168](DECISIONS.md#d168). Chọn được cả bầu đèn và cột, thấy thường xuân ở tư thế ngồi mặc định, chậu có va chạm tròn và đèn tự động theo trời khi trang trí. 13 ca liên quan đạt. Giữ trạng thái PARTIAL ở cả hai cấp.
+
+[D167](DECISIONS.md#d167) · [Phạm vi](../phases/13.4-cozy-lantern.md) · [Ảnh và QA](evidence/13.4/README.md). Sau PR #50, thay ba đèn ngoài trời, thêm năm đèn dầu tự động và thường xuân ở cửa nghe radio. Đạt 9 ca unit liên quan. Chỉ kiểm phần thay đổi theo yêu cầu. Development Acceptance PARTIAL, Release Acceptance PARTIAL. Chờ duyệt hình ảnh và kiểm trên thiết bị thật.
+
 ### 13.3 · Living Nature & Random Moments
 
 [D166](DECISIONS.md#d166) · [Phạm vi và tiêu chí](../phases/13.3-living-nature.md) · [QA, chi phí và giới hạn](evidence/13.3/README.md). Đã tích hợp sáu hiện tượng ở ba mức chất lượng trên nền PR #48. Đạt 19 ca unit và 1 ca Chromium targeted, chờ duyệt hình ảnh và chuyển động. Development Acceptance PARTIAL, Release Acceptance PARTIAL. Hiệu năng máy thật UNVERIFIED.

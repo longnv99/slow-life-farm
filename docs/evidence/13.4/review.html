@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đèn và thường xuân · Slow Life 13.4</title>
+<style>
+:root{color-scheme:light;--ink:#1f3b33;--muted:#5f6b61;--line:#d9d6c9;--paper:#f7f5ec;--accent:#efac53;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{max-width:1380px;margin:auto;padding:1.5rem 2.3vw}
+header,.toolbar,nav,.links,.summary,.modes{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header,.summary{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:1rem}
+small{color:var(--muted);letter-spacing:.14em;font-weight:700;font-size:.72rem;text-transform:uppercase}
+h1{font:normal clamp(1.65rem,3vw,2.45rem)/1.23 Georgia,serif;margin:.24rem 0 0}
+button,select{font:600 14px/1.4 system-ui,sans-serif;color:inherit;background:#fffdf8;border-radius:8px;border:1px solid var(--line);padding:.66rem .94rem;cursor:pointer;min-height:44px;max-width:100%}
+button:hover,select:hover{border-color:#6f8474}
+button[aria-pressed=true]{color:#fffdf6;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c77c19;outline-offset:3px}
+.toolbar{margin:1.1rem 0}
+.toolbar select{min-width:0;flex:1 0 16rem}
+.toolbar button{padding-inline:1.12rem}
+.modes{margin-left:auto}
+[hidden]{display:none!important}
+#stage{position:relative;max-width:100%;margin:auto;overflow:hidden;border-radius:10px;line-height:0;background:#18241d;--split:50%;user-select:none}
+img{width:100%;display:block;pointer-events:none}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#stage:has(input:focus-visible){outline:3px solid #c77c19;outline-offset:3px}
+#bar{position:absolute;inset:0 auto 0 var(--split);pointer-events:none;background:var(--paper);width:2px;box-shadow:0 0 5px #0009}
+#bar:after{content:"↔";font:700 20px/2 system-ui,sans-serif;position:absolute;top:50%;background:var(--ink);border:2px solid var(--paper);width:40px;border-radius:50%;text-align:center;color:white;transform:translate(-50%,-50%)}
+.summary{padding:.9rem 0;font-size:.93rem;color:var(--muted)}
+.links{gap:1rem}
+a{color:var(--ink);text-underline-offset:4px;font-weight:600}
+details{margin:0 0 .88rem}summary{cursor:pointer;font-weight:600}details p{margin:.5rem 0;color:var(--muted);font-size:.89rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.6rem 1.1rem;font-variant-numeric:tabular-nums;line-height:1.5;margin:.7rem 0}
+dt{font-size:.8rem;color:var(--muted)}dd{margin:0;font-weight:650}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding-top:.75rem}
+@media(max-width:700px){body{padding:.8rem}nav,.modes{margin:0;gap:.25rem}nav button,.toolbar button,.toolbar select{padding:.5rem .62rem;font-size:13px}}
+@media(max-width:480px){.toolbar select{flex-basis:60%}.toolbar{gap:.3rem}nav{display:grid;grid-template-columns:1fr 1fr}nav button:last-child{grid-column:1/-1}}
+</style>
+<header>
+<div><small>Slow Life · Phase 13.4</small><h1>Đèn và thường xuân</h1></div>
+<nav id="devices" aria-label="Chọn cấu hình"></nav>
+</header>
+<div class="toolbar">
+<button id="prev" aria-label="Ảnh trước">←</button>
+<select id="views" aria-label="Góc nhìn"></select>
+<button id="next" aria-label="Ảnh tiếp theo">→</button>
+<div class="modes" aria-label="Kiểu đối chiếu">
+<button data-mode="before">Trước</button><button data-mode="compare">So sánh</button><button data-mode="after">Sau</button>
+</div>
+</div>
+<div id="stage">
+<img id="new" alt="">
+<img id="old" alt="">
+<div id="bar"></div>
+<input id="slider" aria-label="Kéo để so sánh, bên trái là cảnh cũ" type="range" min="0" max="100" value="50">
+</div>
+<div class="summary">
+<span id="caption" aria-live="polite"></span>
+<div class="links"><a id="original">Ảnh trước</a><a id="updated">Ảnh sau</a><a href="cost.json">Số liệu 12 cặp</a></div>
+</div>
+<details id="metrics"><summary>Chi phí kết xuất · Trước → Sau</summary>
+<dl id="numbers"></dl>
+<p id="caution"></p>
+</details>
+<footer>
+<div class="links" style="margin:0 0 .8rem"><small>Gió 18 m/s · Mobile Low</small><a href="mobile-swing.mp4">Đèn đung đưa</a><a href="mobile-calm.mp4">Giảm chuyển động</a><a href="mobile-vine.mp4">Thường xuân trong mưa</a></div>
+Trong chế độ so sánh, kéo vạch giữa ảnh để xem bản cũ bên trái và bản 13.4 bên phải. Ảnh được chụp trong Chromium. Màn hình cảm ứng và chế độ ngang được mô phỏng. Cả 12 cặp ảnh dùng bản 13.4 sau khi chỉnh hướng các đèn phụ và chiều dài thường xuân. Sáu cặp ảnh đèn và ảnh đèn bến trong mưa dùng màu dây thừng mới nhất. Các góc khác chụp trước khi đổi màu dây thừng. Ba ảnh bổ sung ở đường ven hồ, móc treo và đèn hiên ban đêm còn có trước khi chỉnh hướng đèn phụ và chiều dài thường xuân. <a href="cost-initial-lamps.json">Xem số liệu đèn đợt đầu</a>.</footer>
+<script>
+const items=[
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "inside",
+    "title": "Thường xuân nhìn từ trong nhà",
+    "id": "desktop-inside",
+    "numbers": {
+      "before": {
+        "calls": 63,
+        "triangles": 688223,
+        "geometries": 90,
+        "textures": 34,
+        "programs": 88,
+        "mirror": 0
+      },
+      "after": {
+        "calls": 58,
+        "triangles": 704583,
+        "geometries": 85,
+        "textures": 35,
+        "programs": 94,
+        "mirror": 0
+      }
+    },
+    "detail": "1366 × 768  ·  14h00  ·  Mưa  ·  Gió 7 m/s",
+    "pair": true
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "porch",
+    "title": "Khung cửa nhìn từ hiên",
+    "id": "desktop-porch",
+    "numbers": {
+      "before": {
+        "calls": 68,
+        "triangles": 797379,
+        "geometries": 90,
+        "textures": 34,
+        "programs": 88,
+        "mirror": 0
+      },
+      "after": {
+        "calls": 72,
+        "triangles": 808003,
+        "geometries": 85,
+        "textures": 35,
+        "programs": 94,
+        "mirror": 0
+      }
+    },
+    "detail": "1366 × 768  ·  14h00  ·  Mưa  ·  Gió 7 m/s",
+    "pair": true
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "full",
+    "title": "Toàn cây nhìn từ bậc hiên",
+    "id": "desktop-full",
+    "numbers": null,
+    "detail": "1366 × 768  ·  14h00  ·  Mưa  ·  Gió 7 m/s",
+    "pair": false
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "seat",
+    "title": "Góc ngồi nghe radio",
+    "id": "desktop-seat",
+    "numbers": {
+      "before": {
+        "calls": 62,
+        "triangles": 679377,
+        "geometries": 93,
+        "textures": 35,
+        "programs": 90,
+        "mirror": 0
+      },
+      "after": {
+        "calls": 57,
+        "triangles": 695737,
+        "geometries": 88,
+        "textures": 36,
+        "programs": 96,
+        "mirror": 0
+      }
+    },
+    "detail": "1366 × 768  ·  10h00  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": true
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "look",
+    "title": "Ngước lên bên trái từ ghế",
+    "id": "desktop-look",
+    "numbers": null,
+    "detail": "1366 × 768  ·  14h00  ·  Mưa  ·  Gió 7 m/s",
+    "pair": false
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "vintage",
+    "title": "Vintage Lantern ban ngày",
+    "id": "desktop-vintage",
+    "numbers": {
+      "before": {
+        "ms": 914.2,
+        "heap": 44589821,
+        "calls": 43,
+        "triangles": 641905,
+        "geometries": 88,
+        "textures": 34,
+        "programs": 89,
+        "mirror": 0
+      },
+      "after": {
+        "ms": 1237.1,
+        "heap": 91765024,
+        "calls": 40,
+        "triangles": 652573,
+        "geometries": 83,
+        "textures": 35,
+        "programs": 95,
+        "mirror": 0
+      }
+    },
+    "detail": "1366 × 768  ·  10h00  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": true
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "rustic",
+    "title": "Rustic Garden ban đêm",
+    "id": "desktop-rustic",
+    "numbers": {
+      "before": {
+        "ms": 664.1,
+        "heap": 46408380,
+        "calls": 41,
+        "triangles": 609155,
+        "geometries": 91,
+        "textures": 35,
+        "programs": 90,
+        "mirror": 0
+      },
+      "after": {
+        "ms": 765.4,
+        "heap": 46822993,
+        "calls": 38,
+        "triangles": 619907,
+        "geometries": 86,
+        "textures": 36,
+        "programs": 96,
+        "mirror": 0
+      }
+    },
+    "detail": "1366 × 768  ·  20h10  ·  Khô ráo  ·  Gió 4 m/s",
+    "pair": true
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "far",
+    "title": "Đèn dọc lối ra bến",
+    "id": "desktop-far",
+    "numbers": {
+      "before": {
+        "ms": 911.2,
+        "heap": 45263421,
+        "calls": 45,
+        "triangles": 698603,
+        "geometries": 91,
+        "textures": 35,
+        "programs": 90,
+        "mirror": 0
+      },
+      "after": {
+        "ms": 1413.6,
+        "heap": 46946813,
+        "calls": 39,
+        "triangles": 708679,
+        "geometries": 87,
+        "textures": 36,
+        "programs": 97,
+        "mirror": 0
+      }
+    },
+    "detail": "1366 × 768  ·  19h40  ·  Khô ráo  ·  Gió 3 m/s",
+    "pair": true
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "pot",
+    "title": "Chậu đất nung và chân dây leo",
+    "id": "desktop-pot",
+    "numbers": null,
+    "detail": "1366 × 768  ·  10h00  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": false
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "camera",
+    "title": "Nhìn qua ống kính",
+    "id": "desktop-camera",
+    "numbers": null,
+    "detail": "1366 × 768  ·  10h00  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": false
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "camera-print",
+    "title": "Ảnh chụp 4∶3",
+    "id": "desktop-camera-print",
+    "numbers": null,
+    "detail": "4∶3  ·  10h00  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": false
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "garden",
+    "title": "Đèn dầu phía đường ven hồ",
+    "id": "desktop-garden",
+    "numbers": null,
+    "detail": "1366 × 768  ·  11h00  ·  Khô ráo  ·  Gió 3 m/s",
+    "pair": false
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "dock",
+    "title": "Đèn bến trong mưa",
+    "id": "desktop-dock",
+    "numbers": null,
+    "detail": "1366 × 768  ·  20h10  ·  Mưa  ·  Gió 18 m/s",
+    "pair": false
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "filament",
+    "title": "Cận bóng đèn và dây tóc",
+    "id": "desktop-filament",
+    "numbers": null,
+    "detail": "1366 × 768  ·  11h02  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": false
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "hook",
+    "title": "Móc treo gặp gió mạnh",
+    "id": "desktop-hook",
+    "numbers": null,
+    "detail": "1366 × 768  ·  18h38  ·  Mưa  ·  Gió 18 m/s",
+    "pair": false
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "inside",
+    "title": "Thường xuân nhìn từ trong nhà",
+    "id": "mobile-inside",
+    "numbers": {
+      "before": {
+        "calls": 64,
+        "triangles": 641009,
+        "geometries": 92,
+        "textures": 34,
+        "programs": 82,
+        "mirror": 0
+      },
+      "after": {
+        "calls": 57,
+        "triangles": 644653,
+        "geometries": 85,
+        "textures": 35,
+        "programs": 88,
+        "mirror": 0
+      }
+    },
+    "detail": "844 × 390  ·  14h00  ·  Mưa  ·  Gió 7 m/s",
+    "pair": true
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "porch",
+    "title": "Khung cửa nhìn từ hiên",
+    "id": "mobile-porch",
+    "numbers": {
+      "before": {
+        "calls": 71,
+        "triangles": 739061,
+        "geometries": 92,
+        "textures": 34,
+        "programs": 80,
+        "mirror": 0
+      },
+      "after": {
+        "calls": 75,
+        "triangles": 744365,
+        "geometries": 85,
+        "textures": 35,
+        "programs": 87,
+        "mirror": 0
+      }
+    },
+    "detail": "844 × 390  ·  14h00  ·  Mưa  ·  Gió 7 m/s",
+    "pair": true
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "seat",
+    "title": "Góc ngồi nghe radio",
+    "id": "mobile-seat",
+    "numbers": {
+      "before": {
+        "calls": 69,
+        "triangles": 664795,
+        "geometries": 100,
+        "textures": 36,
+        "programs": 84,
+        "mirror": 0
+      },
+      "after": {
+        "calls": 62,
+        "triangles": 668439,
+        "geometries": 93,
+        "textures": 37,
+        "programs": 90,
+        "mirror": 0
+      }
+    },
+    "detail": "844 × 390  ·  10h00  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": true
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "look",
+    "title": "Ngước lên bên trái từ ghế",
+    "id": "mobile-look",
+    "numbers": null,
+    "detail": "844 × 390  ·  14h00  ·  Mưa  ·  Gió 7 m/s",
+    "pair": false
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "vintage",
+    "title": "Vintage Lantern ban ngày",
+    "id": "mobile-vintage",
+    "numbers": {
+      "before": {
+        "ms": 495.2,
+        "heap": 74800974,
+        "calls": 51,
+        "triangles": 637599,
+        "geometries": 93,
+        "textures": 36,
+        "programs": 82,
+        "mirror": 0
+      },
+      "after": {
+        "ms": 479.1,
+        "heap": 45214301,
+        "calls": 47,
+        "triangles": 642991,
+        "geometries": 88,
+        "textures": 37,
+        "programs": 88,
+        "mirror": 0
+      }
+    },
+    "detail": "844 × 390  ·  10h00  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": true
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "rustic",
+    "title": "Rustic Garden ban đêm",
+    "id": "mobile-rustic",
+    "numbers": {
+      "before": {
+        "ms": 379.2,
+        "heap": 45742413,
+        "calls": 38,
+        "triangles": 554405,
+        "geometries": 95,
+        "textures": 36,
+        "programs": 82,
+        "mirror": 0
+      },
+      "after": {
+        "ms": 658.2,
+        "heap": 45019072,
+        "calls": 35,
+        "triangles": 557797,
+        "geometries": 90,
+        "textures": 37,
+        "programs": 88,
+        "mirror": 0
+      }
+    },
+    "detail": "844 × 390  ·  20h10  ·  Khô ráo  ·  Gió 4 m/s",
+    "pair": true
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "far",
+    "title": "Đèn dọc lối ra bến",
+    "id": "mobile-far",
+    "numbers": {
+      "before": {
+        "ms": 622.6,
+        "heap": 42132453,
+        "calls": 44,
+        "triangles": 654277,
+        "geometries": 95,
+        "textures": 36,
+        "programs": 82,
+        "mirror": 0
+      },
+      "after": {
+        "ms": 781.4,
+        "heap": 43244002,
+        "calls": 36,
+        "triangles": 654991,
+        "geometries": 91,
+        "textures": 37,
+        "programs": 89,
+        "mirror": 0
+      }
+    },
+    "detail": "844 × 390  ·  19h40  ·  Khô ráo  ·  Gió 3 m/s",
+    "pair": true
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "night",
+    "title": "Qua cửa kính ban đêm",
+    "id": "mobile-night",
+    "numbers": null,
+    "detail": "844 × 390  ·  21h00  ·  Khô ráo  ·  Gió 2 m/s",
+    "pair": false
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "amber",
+    "title": "Đèn hiên ban đêm",
+    "id": "mobile-amber",
+    "numbers": null,
+    "detail": "844 × 390  ·  19h50  ·  Khô ráo  ·  Gió 6 m/s",
+    "pair": false
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "sign",
+    "title": "Bảng chỉ dẫn vườn rau",
+    "id": "mobile-sign",
+    "numbers": null,
+    "detail": "844 × 390  ·  10h00  ·  Khô ráo  ·  Gió 4 m/s",
+    "pair": false
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "yard",
+    "title": "Đèn dầu cạnh hàng rào sân gà",
+    "id": "mobile-yard",
+    "numbers": null,
+    "detail": "844 × 390  ·  19h50  ·  Khô ráo  ·  Gió 4 m/s",
+    "pair": false
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "bench",
+    "title": "Ghế ngồi ven hồ",
+    "id": "mobile-bench",
+    "numbers": null,
+    "detail": "844 × 390  ·  19h50  ·  Khô ráo  ·  Gió 3 m/s",
+    "pair": false
+  },
+  {
+    "dev": "auto",
+    "device": "Auto · Giảm chuyển động",
+    "scene": "inside",
+    "title": "Thường xuân nhìn từ trong nhà",
+    "id": "auto-inside",
+    "numbers": null,
+    "detail": "844 × 390  ·  14h00  ·  Mưa  ·  Gió 7 m/s  ·  Auto chọn Medium",
+    "pair": false
+  },
+  {
+    "dev": "auto",
+    "device": "Auto · Giảm chuyển động",
+    "scene": "storm",
+    "title": "Đèn đường trong mưa",
+    "id": "auto-storm",
+    "numbers": null,
+    "detail": "844 × 390  ·  18h45  ·  Mưa  ·  Gió 18 m/s  ·  Auto chọn Medium",
+    "pair": false
+  }
+]
+const get=id=>document.getElementById(id)
+const picker=get('views'),slider=get('slider'),stage=get('stage')
+const modes=[...document.querySelectorAll('[data-mode]')]
+let choices=[],current,mode='compare'
+function display(){
+  const split=current.pair&&mode==='compare'
+  const portion=split?slider.value:current.pair&&mode==='before'?100:0
+  stage.style.setProperty('--split',portion+'%')
+  get('bar').hidden=slider.hidden=!split
+  for(const button of modes)button.setAttribute('aria-pressed',button.dataset.mode===mode)
+}
+function displayNumbers(pair){
+  get('metrics').hidden=!pair
+  if(!pair)return
+  const fields={calls:'Lệnh vẽ',triangles:'Tam giác',geometries:'Hình học',textures:'Texture',programs:'Chương trình GPU',ms:'Thời gian khung (ms)',heap:'Bộ nhớ JS (MiB)'}
+  const format=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1})
+  const numbers=[]
+  for(const [key,label] of Object.entries(fields)){
+    if(!(key in pair.before))continue
+    const cell=document.createElement('div')
+    const title=document.createElement('dt'),value=document.createElement('dd')
+    title.textContent=label
+    value.textContent=[pair.before,pair.after].map(row=>format.format(row[key]/(key==='heap'?1048576:1))).join(' → ')
+    cell.append(title,value)
+    numbers.push(cell)
+  }
+  get('numbers').replaceChildren(...numbers)
+  const timing='ms' in pair.before
+  get('caution').textContent='Trung vị 5 khung sau 5 khung làm nóng. '+(timing?
+    'Tính cả lượt vẽ phản chiếu nếu có. Thời gian gồm mô phỏng, vẽ và đọc một điểm ảnh để đồng bộ. Kết quả phần mềm llvmpipe không dự báo FPS hoặc bộ nhớ đồ họa trên điện thoại.':
+    'Chỉ tính lượt vẽ lên màn hình. Các chỉ số phản ánh cả cảnh trong khung hình.')
+}
+function show(){
+  current=choices[picker.selectedIndex]
+  displayNumbers(current.numbers)
+  const before='before/'+current.id+'.webp',after='after/'+current.id+'.webp'
+  get('new').src=get('updated').href=after
+  get('new').alt=current.title+' · 13.4'
+  get('old').hidden=get('original').hidden=document.querySelector('.modes').hidden=!current.pair
+  if(current.pair){
+    get('old').src=get('original').href=before
+    get('old').alt=current.title+' · Trước'
+  }
+  get('caption').textContent=current.detail
+  stage.style.width=(current.scene==='camera-print'?960:current.dev==='desktop'?1366:844)+'px'
+  slider.value=50
+  display()
+}
+function selectDevice(device){
+  for(const button of get('devices').children)button.setAttribute('aria-pressed',button.textContent===device)
+  choices=items.filter(item=>item.device===device)
+  picker.replaceChildren(...choices.map(item=>new Option(item.title,item.scene)))
+  picker.selectedIndex=Math.max(0,choices.findIndex(item=>item.scene===current?.scene))
+  get('prev').disabled=get('next').disabled=choices.length<2
+  show()
+}
+for(const device of new Set(items.map(item=>item.device))){
+  const button=document.createElement('button')
+  button.textContent=device
+  button.onclick=()=>selectDevice(device)
+  get('devices').append(button)
+}
+for(const button of modes)button.onclick=()=>{
+  mode=button.dataset.mode
+  slider.value=50
+  display()
+}
+for(const [id,direction] of [['prev',-1],['next',1]])get(id).onclick=()=>{
+  picker.selectedIndex=(picker.selectedIndex+direction+choices.length)%choices.length
+  show()
+}
+slider.oninput=display
+picker.onchange=show
+selectDevice(items[0].device)
+</script>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đèn và thường xuân · Slow Life 13.4</title>
+<style>
+:root{color-scheme:light;--ink:#1f3b33;--muted:#5f6b61;--line:#d9d6c9;--paper:#f7f5ec;--accent:#efac53;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{max-width:1380px;margin:auto;padding:1.5rem 2.3vw}
+header,.toolbar,nav,.links,.summary,.modes{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header,.summary{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:1rem}
+small{color:var(--muted);letter-spacing:.14em;font-weight:700;font-size:.72rem;text-transform:uppercase}
+h1{font:normal clamp(1.65rem,3vw,2.45rem)/1.23 Georgia,serif;margin:.24rem 0 0}
+button,select{font:600 14px/1.4 system-ui,sans-serif;color:inherit;background:#fffdf8;border-radius:8px;border:1px solid var(--line);padding:.66rem .94rem;cursor:pointer;min-height:44px;max-width:100%}
+button:hover,select:hover{border-color:#6f8474}
+button[aria-pressed=true]{color:#fffdf6;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c77c19;outline-offset:3px}
+.toolbar{margin:1.1rem 0}
+.toolbar select{min-width:0;flex:1 0 16rem}
+.toolbar button{padding-inline:1.12rem}
+.modes{margin-left:auto}
+[hidden]{display:none!important}
+#stage{position:relative;max-width:100%;margin:auto;overflow:hidden;border-radius:10px;line-height:0;background:#18241d;--split:50%;user-select:none}
+img{width:100%;display:block;pointer-events:none}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#stage:has(input:focus-visible){outline:3px solid #c77c19;outline-offset:3px}
+#bar{position:absolute;inset:0 auto 0 var(--split);pointer-events:none;background:var(--paper);width:2px;box-shadow:0 0 5px #0009}
+#bar:after{content:"↔";font:700 20px/2 system-ui,sans-serif;position:absolute;top:50%;background:var(--ink);border:2px solid var(--paper);width:40px;border-radius:50%;text-align:center;color:white;transform:translate(-50%,-50%)}
+.summary{padding:.9rem 0;font-size:.93rem;color:var(--muted)}
+.links{gap:1rem}
+a{color:var(--ink);text-underline-offset:4px;font-weight:600}
+details{margin:0 0 .88rem}summary{cursor:pointer;font-weight:600}details p{margin:.5rem 0;color:var(--muted);font-size:.89rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.6rem 1.1rem;font-variant-numeric:tabular-nums;line-height:1.5;margin:.7rem 0}
+dt{font-size:.8rem;color:var(--muted)}dd{margin:0;font-weight:650}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding-top:.75rem}
+@media(max-width:700px){body{padding:.8rem}nav,.modes{margin:0;gap:.25rem}nav button,.toolbar button,.toolbar select{padding:.5rem .62rem;font-size:13px}}
+@media(max-width:480px){.toolbar select{flex-basis:60%}.toolbar{gap:.3rem}nav{display:grid;grid-template-columns:1fr 1fr}}
+</style>
+<header>
+<div><small>Slow Life · 13.4 · PR #52</small><h1>Đèn và thường xuân</h1></div>
+<nav id="devices" aria-label="Chọn cấu hình"></nav>
+</header>
+<div class="toolbar">
+<button id="prev" aria-label="Ảnh trước">←</button>
+<select id="views" aria-label="Góc nhìn"></select>
+<button id="next" aria-label="Ảnh tiếp theo">→</button>
+<div class="modes" aria-label="Kiểu đối chiếu">
+<button data-mode="before">Trước</button><button data-mode="compare">So sánh</button><button data-mode="after">Sau</button>
+</div>
+</div>
+<div id="stage">
+<img id="new" alt="">
+<img id="old" alt="">
+<div id="bar"></div>
+<input id="slider" aria-label="Kéo để so sánh, bên trái là cảnh cũ" type="range" min="0" max="100" value="50">
+</div>
+<div class="summary">
+<span id="caption" aria-live="polite"></span>
+<div class="links"><a id="original">Ảnh trước</a><a id="updated">Ảnh sau</a><a href="cost.json">Số liệu 4 cặp</a></div>
+</div>
+<details id="metrics"><summary>Chi phí kết xuất · Trước → Sau</summary>
+<dl id="numbers"></dl>
+<p id="caution"></p>
+</details>
+<footer>Chọn So sánh rồi kéo vạch để xem bản a7aced8 bên trái và bản sửa PR #52 bên phải. Chụp trên Chromium với llvmpipe. Mobile dùng màn hình cảm ứng mô phỏng. Hai góc ở ghế giữ nguyên hướng nhìn mặc định và FOV 70°.</footer>
+<script>
+const items=[{"dev":"desktop","device":"Desktop High","scene":"seat","title":"Ngồi nghe radio","id":"desktop-seat","pair":true,"numbers":{"before":{"ms":3388.7,"heap":46054268,"calls":57,"triangles":710979,"geometries":82,"textures":36,"programs":96,"mirror":0},"after":{"ms":3979.5,"heap":45749003,"calls":57,"triangles":711227,"geometries":82,"textures":36,"programs":96,"mirror":0}},"detail":"1366 × 768   ·   Góc mặc định   ·   10h00"},{"dev":"desktop","device":"Desktop High","scene":"bowl","title":"Ngắm bầu đèn dầu","id":"desktop-bowl","pair":true,"numbers":{"before":{"ms":1626.3,"heap":45917660,"calls":34,"triangles":620853,"geometries":84,"textures":36,"programs":96,"mirror":0},"after":{"ms":1894.9,"heap":45920651,"calls":35,"triangles":620903,"geometries":84,"textures":36,"programs":96,"mirror":0}},"detail":"1366 × 768   ·   Tâm ngắm tại bầu kính   ·   20h10"},{"dev":"mobile","device":"Mobile Low","scene":"seat","title":"Ngồi nghe radio","id":"mobile-seat","pair":true,"numbers":{"before":{"ms":1579,"heap":42198412,"calls":65,"triangles":673315,"geometries":86,"textures":37,"programs":90,"mirror":0},"after":{"ms":1352.8,"heap":42373857,"calls":65,"triangles":673395,"geometries":86,"textures":37,"programs":90,"mirror":0}},"detail":"844 × 390   ·   Góc mặc định   ·   10h00"},{"dev":"mobile","device":"Mobile Low","scene":"bowl","title":"Ngắm bầu đèn dầu","id":"mobile-bowl","pair":true,"numbers":{"before":{"ms":1190.6,"heap":42833522,"calls":33,"triangles":552675,"geometries":90,"textures":37,"programs":90,"mirror":0},"after":{"ms":716.6,"heap":43137614,"calls":34,"triangles":552725,"geometries":90,"textures":37,"programs":90,"mirror":0}},"detail":"844 × 390   ·   Tâm ngắm tại bầu kính   ·   20h10"},{"dev":"mobile","device":"Mobile Low","scene":"mobile-inside","title":"Đứng trong nhà","id":"mobile-inside","pair":false,"numbers":null,"detail":"844 × 390   ·   Nhìn qua kính trong mưa"},{"dev":"mobile","device":"Mobile Low","scene":"mobile-pot","title":"Chân chậu ngoài hiên","id":"mobile-pot","pair":false,"numbers":null,"detail":"844 × 390   ·   Chậu đặt sát khung cửa sổ"},{"dev":"mobile","device":"Mobile Low","scene":"creative-day","title":"Creative ban ngày","id":"creative-day","pair":false,"numbers":null,"detail":"844 × 390   ·   Đèn lối mòn tự tắt, đèn bến giữ bật thủ công"},{"dev":"mobile","device":"Mobile Low","scene":"creative-night","title":"Creative ban đêm","id":"creative-night","pair":false,"numbers":null,"detail":"844 × 390   ·   Đèn lối mòn tự sáng, đồng hồ tương tác vẫn dừng"}]
+const get=id=>document.getElementById(id)
+const picker=get('views'),slider=get('slider'),stage=get('stage')
+const modes=[...document.querySelectorAll('[data-mode]')]
+let choices=[],current,mode='after'
+function display(){
+  const split=current.pair&&mode==='compare'
+  const portion=split?slider.value:current.pair&&mode==='before'?100:0
+  stage.style.setProperty('--split',portion+'%')
+  get('bar').hidden=slider.hidden=!split
+  for(const button of modes)button.setAttribute('aria-pressed',button.dataset.mode===mode)
+}
+function displayNumbers(pair){
+  get('metrics').hidden=!pair
+  if(!pair)return
+  const fields={calls:'Lệnh vẽ',triangles:'Tam giác',geometries:'Hình học',textures:'Texture',programs:'Chương trình GPU',ms:'Thời gian khung (ms)',heap:'Bộ nhớ JS (MiB)'}
+  const format=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1})
+  const numbers=[]
+  for(const [key,label] of Object.entries(fields)){
+    if(!(key in pair.before))continue
+    const cell=document.createElement('div')
+    const title=document.createElement('dt'),value=document.createElement('dd')
+    title.textContent=label
+    value.textContent=[pair.before,pair.after].map(row=>format.format(row[key]/(key==='heap'?1048576:1))).join(' → ')
+    cell.append(title,value)
+    numbers.push(cell)
+  }
+  get('numbers').replaceChildren(...numbers)
+  get('caution').textContent='Trung vị 5 khung sau 8 khung làm nóng. Tính cả lượt vẽ phản chiếu nếu có. Thời gian gồm mô phỏng, vẽ và đọc một điểm ảnh để đồng bộ. Kết quả phần mềm llvmpipe không dự báo FPS hoặc bộ nhớ đồ họa trên điện thoại.'
+}
+function show(){
+  current=choices[picker.selectedIndex]
+  displayNumbers(current.numbers)
+  const before='before/'+current.id+'.webp',after='after/'+current.id+'.webp'
+  get('new').src=get('updated').href=after
+  get('new').alt=current.title+' · 13.4'
+  get('old').hidden=get('original').hidden=document.querySelector('.modes').hidden=!current.pair
+  if(current.pair){
+    get('old').src=get('original').href=before
+    get('old').alt=current.title+' · Trước'
+  }
+  get('caption').textContent=current.detail
+  stage.style.width=(current.dev==='desktop'?1366:844)+'px'
+  slider.value=current.scene==='seat'?14:50
+  display()
+}
+function selectDevice(device){
+  for(const button of get('devices').children)button.setAttribute('aria-pressed',button.textContent===device)
+  choices=items.filter(item=>item.device===device)
+  picker.replaceChildren(...choices.map(item=>new Option(item.title,item.scene)))
+  picker.selectedIndex=Math.max(0,choices.findIndex(item=>item.scene===current?.scene))
+  get('prev').disabled=get('next').disabled=choices.length<2
+  show()
+}
+for(const device of new Set(items.map(item=>item.device))){
+  const button=document.createElement('button')
+  button.textContent=device
+  button.onclick=()=>selectDevice(device)
+  get('devices').append(button)
+}
+for(const button of modes)button.onclick=()=>{
+  mode=button.dataset.mode
+  slider.value=current.scene==='seat'?14:50
+  display()
+}
+for(const [id,direction] of [['prev',-1],['next',1]])get(id).onclick=()=>{
+  picker.selectedIndex=(picker.selectedIndex+direction+choices.length)%choices.length
+  show()
+}
+slider.oninput=display
+picker.onchange=show
+selectDevice(items[0].device)
+</script>
+</html>

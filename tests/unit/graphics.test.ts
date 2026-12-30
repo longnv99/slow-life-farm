@@ -15,7 +15,12 @@ import { lakeWaves } from '../../src/render/waves'
 import { lakeRain, lakeSurface } from '../../src/render/water'
 import { Adaptive, type Level } from '../../src/render/adaptive'
 import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
-import { dockRopes, lanternParts } from '../../src/render/Deck'
+import { dockRopes } from '../../src/render/Deck'
+import { lanterns } from '../../src/render/lanterns'
+import { lanternModels } from '../../src/render/lanternModels'
+import { windowIvy } from '../../src/render/windowIvy'
+import { foliageUniforms } from '../../src/render/foliage'
+import { picture, windowEye } from '../../src/world/cabin'
 import { hands } from '../../src/render/hands'
 import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
@@ -28,7 +33,7 @@ import { Surroundings } from '../../src/world/surroundings'
 import { homePose } from '../../src/core/preview'
 import { pineGeometry, PineForest } from '../../src/render/pine'
 import { addStones, fieldSpan, stones } from '../../src/render/terrainDetail'
-import { bank, bodies, land, paths, trail } from '../../src/world/layout'
+import { bank, bodies, land, paths, player, trail } from '../../src/world/layout'
 
 // Only exclude the sign canvases and buildings. Use real crop buffers.
 vi.mock('../../src/render/structures', () => ({
@@ -476,14 +481,171 @@ describe('VA-00A', () => {
     disposeScene(rig.group)
   })
 
-  it('keeps all cap and handle triangles when merging lantern hardware', () => {
-    const { caps, frame } = lanternParts()
-    expect(caps.index!.count / 3).toBe(3 * 12 * 4)
-    expect(frame.index!.count / 3).toBe(2 * 8 * 4 + 8 * 24 * 2)
-    frame.computeBoundingBox()
-    expect(frame.boundingBox!.max.y).toBeCloseTo(.554)
-    caps.dispose()
-    frame.dispose()
+  it.each([true,false])('13.4 keeps both lanterns grounded and only swings the oil lamp, low=%s', low => {
+    const { vintage, rustic } = lanternModels(low)
+    for (const model of [vintage,rustic]) {
+      const { solid, glass, glow, pivot } = model
+      const hanging = model === rustic
+      solid.computeBoundingBox()
+      glass.computeBoundingBox()
+      expect(solid.boundingBox!.min.y).toBeCloseTo(0,4)
+      expect(solid.boundingBox!.max.y).toBeCloseTo(1.72,2)
+      expect(glass.boundingBox!.containsPoint(glow)).toBe(true)
+      const detail = solid.getAttribute('detail'), pos = solid.getAttribute('position')
+      let light = 0, misplaced = 0, handle = -Infinity
+      for (let i=0; i<detail.count; i++) {
+        const kind = detail.getX(i), moving = detail.getY(i)
+        if (moving && (!hanging || kind===1 || pos.getX(i)>-.25)) misplaced++
+        if (moving) handle = Math.max(handle,pos.getY(i))
+        if (kind===(hanging ? 4 : 3) && moving===Number(hanging)) light++
+      }
+      expect(light).toBeGreaterThan(0)
+      if (hanging) expect(Math.abs(handle-pivot.y)).toBeLessThan(.015)
+      const panes = glass.getAttribute('detail')
+      for (let i=0; i<panes.count; i++)
+        if (panes.getX(i)!==5 || panes.getY(i)!==Number(hanging)) misplaced++
+      expect(misplaced).toBe(0)
+      expect((solid.index!.count+glass.index!.count)/3).toBeLessThan(low ? 2300 : 3900)
+      solid.dispose()
+      glass.dispose()
+    }
+  })
+
+  it('13.4 preserves manual overrides, smoothly fades a single shared light, and respects reduced motion', () => {
+    const {fixtures} = new FarmSession(() => {})
+    const {lanternLevels} = lighting(), wind = foliageUniforms()
+    const {group,fill,update} = lanterns('medium',new Texture(),wind,lanternLevels)
+    expect(group.getObjectByProperty('type','PointLight')).toBeUndefined()
+    expect(fill.castShadow).toBe(false)
+    expect(group.children.every(child => !child.castShadow)).toBe(true)
+    const eye = new Vector3(1,2,-9.5)
+    fixtures.automatic = 0
+    fixtures.lights.set('dock-light','on')
+    update(eye,fixtures,false,0)
+    expect(lanternLevels.value.toArray()).toEqual([0,1,0,0])
+    expect(fill.intensity).toBe(0)
+    fixtures.automatic = 1
+    fixtures.lights.set('porch-light','off')
+    update(eye,fixtures,false,.05)
+    expect(lanternLevels.value.x).toBe(0)
+    expect(lanternLevels.value.z).toBeCloseTo(1-Math.exp(-.45))
+    const intensity = fill.intensity
+    wind.breeze.value.x = .2
+    update(eye,fixtures,false,.05)
+    expect(fill.intensity).toBeGreaterThan(intensity)
+    update(eye,fixtures,true,.05)
+    expect(fill.intensity).toBe(intensity)
+    update(eye.set(-1,2,-18),fixtures,true,.05)
+    expect(fill.position.x).toBe(-1.35)
+    expect(fill.intensity).toBeGreaterThan(intensity)
+    update(eye.set(-70,2,74),fixtures,true,.05)
+    expect(fill.intensity).toBe(0)
+    expect(group.children.filter(o=>o instanceof InstancedMesh && o.visible)).toHaveLength(0)
+    disposeScene(group)
+  })
+
+  it('13.4 follows the sky in Creative with reduced motion and holds the fade on paused redraws', () => {
+    const session = new FarmSession(() => {})
+    session.status = 'ready'
+    session.tryLayout()
+    expect(session.creative).toBe(true)
+    const {fixtures} = session, air = new Surroundings(true)
+    fixtures.lights.set('porch-light','off')
+    fixtures.lights.set('dock-light','on')
+    const {lanternLevels} = lighting()
+    const lamps = lanterns('low',new Texture(),foliageUniforms(),lanternLevels)
+    const eye = new Vector3(1,2,-9.5), pose = homePose()
+    const draw = () => lamps.update(eye,fixtures,true,air.time)
+    function advance(minute:number, seconds:number) {
+      const sky = resolve({minute,seed:808},minute)
+      air.tick(pose,seconds,session.farm.unlocks,sky)
+      fixtures.automatic = air.sky.value.lamps
+      session.step(seconds,false,sky,pose)
+      draw()
+    }
+    advance(600,.05)
+    expect(lanternLevels.value.toArray()).toEqual([0,1,0,0])
+    advance(1260,.05)
+    const pending = lanternLevels.value.z
+    expect(pending).toBeGreaterThan(0)
+    expect(pending).toBeLessThan(fixtures.automatic)
+    draw()
+    expect(lanternLevels.value.z).toBe(pending)
+    advance(1260,15)
+    expect(lanternLevels.value.toArray()).toEqual([0,1,1,1])
+    expect(lamps.fill.intensity).toBeGreaterThan(0)
+    advance(600,15)
+    expect(lanternLevels.value.toArray()).toEqual([0,1,0,0])
+    expect(fixtures.clock).toBe(0)
+    expect(session.time).toBe(0)
+    disposeScene(lamps.group)
+  })
+
+  it.each([['low',844,390],['high',1366,768]] as const)(
+    '13.4 shows a few ivy leaves in the default upper-left seat view on %s', (level,w,h) => {
+      const ivy = windowIvy(level,new Texture(),foliageUniforms(),{value:new Vector4()})
+      const leaves = ivy.getObjectByName('ivy leaves') as InstancedMesh
+      const camera = new PerspectiveCamera(player.fov,w/h,.01,300)
+      // Plant vertices and the seated eye are both relative to the cabin floor.
+      camera.position.set(windowEye.x,windowEye.y,windowEye.z)
+      camera.rotation.set(windowEye.pitch,windowEye.yaw,0,'YXZ')
+      camera.updateMatrixWorld()
+      const world = new Matrix4(), blade = new Vector3()
+      let visible = 0
+      for (let i=0;i<leaves.count;i++) {
+        leaves.getMatrixAt(i,world)
+        blade.set(0,-.21,0).applyMatrix4(world).project(camera)
+        if (Math.max(Math.abs(blade.x),Math.abs(blade.y),Math.abs(blade.z))>1) continue
+        expect(blade.x).toBeLessThan(-.4)
+        expect(blade.y).toBeGreaterThan(.42)
+        visible++
+      }
+      expect(visible).toBeGreaterThanOrEqual(3)
+      expect(visible).toBeLessThanOrEqual(5)
+      disposeScene(ivy)
+    })
+
+  it.each(['low','medium','high'] as const)('13.4 pins ivy to the exterior left jamb and clears the pane on %s', level => {
+    const ivy = windowIvy(level,new Texture(),foliageUniforms(),{value:new Vector4()})
+    const support = ivy.getObjectByName('ivy pot and vines') as Mesh
+    const leaves = ivy.getObjectByName('ivy leaves') as InstancedMesh
+    expect(ivy.children).toHaveLength(2)
+    expect(leaves.castShadow || support.castShadow).toBe(false)
+    expect(leaves.material).toMatchObject({transparent:false,depthWrite:true})
+    expect(!Array.isArray(leaves.material) && leaves.material.alphaTest>0).toBe(true)
+    const g = support.geometry, p = g.getAttribute('position'), flex = g.getAttribute('flex')
+    g.computeBoundingBox()
+    expect(g.boundingBox!.min.y).toBeCloseTo(.004,4)
+    expect(g.boundingBox!.max.y).toBeCloseTo(picture.head,1)
+    expect(g.boundingBox!.min.x).toBeCloseTo(picture.left-.207,2)
+    expect(g.boundingBox!.max.z).toBeLessThan(picture.z-.1)
+    let movingBase = 0
+    const tips: Vector2[] = []
+    for (let i=0; i<p.count; i++) {
+      if (flex.getX(i) && (p.getY(i)<1.5 || p.getX(i)<picture.left+.2)) movingBase++
+      if (flex.getX(i)===1 && flex.getX(i-1)!==1)
+        tips.push(new Vector2(p.getX(i)-picture.left,picture.head-p.getY(i)))
+    }
+    expect(movingBase).toBe(0)
+    expect(tips).toHaveLength(5) // one closed vertex ring per free end
+    // Measure the envelope down to the five ends, including the gaps
+    // between vines. Actual opaque leaf coverage is much smaller.
+    let area = 0, previous = new Vector2(0,tips[0]!.y)
+    for (const tip of tips) {
+      area += (tip.x-previous.x)*(previous.y+tip.y)/2
+      previous = tip
+    }
+    const fraction = area/((picture.right-picture.left)*(picture.head-picture.sill))
+    expect(fraction).toBeGreaterThanOrEqual(.1)
+    expect(fraction).toBeLessThanOrEqual(.15)
+    expect(leaves.count).toBeGreaterThanOrEqual(45)
+    leaves.computeBoundingBox()
+    // Include clearance for the maximum gust and both surfaces of the pane.
+    expect(leaves.boundingBox!.max.z+.05).toBeLessThan(picture.z-.006)
+    expect(leaves.boundingBox!.max.x).toBeLessThan((picture.left+picture.right)/2)
+    const triangles = (g.index!.count+leaves.count*leaves.geometry.index!.count)/3
+    expect(triangles).toBeLessThan(level==='low'?3200:6800)
+    disposeScene(ivy)
   })
 
   it('retires each shared resource once with the owning scene', () => {
