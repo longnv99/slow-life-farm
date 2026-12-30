@@ -42,9 +42,10 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
       return meal
     }
     const dt = time - last
-    const interval = lod === 2 ? (cat.speed > 1.35 ? .1 : .2) : lod === 1 ? .05 : .001
+    const interval = lod === 2 ? (cat.speed > 1.35 || cat.play.stage === 'swat' ? .1 : .2) : lod === 1 ? .05 : .001
     if (previous === lod && dt + 1e-6 < interval) return meal
-    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth, cat.elapsed, cat.greetingTime)
+    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed,
+      Math.max(0, cat.travel - travel), mouth, cat.elapsed, cat.greetingTime, cat.play)
     travel = cat.travel
     last = time
     previous = lod

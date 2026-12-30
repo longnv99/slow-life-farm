@@ -597,6 +597,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     natureFrame.time = living.moments.time
     natureFrame.dt = natureFrame.time-beforeNature
     natureFrame.reduced = reductions.nature
+    natureFrame.cat = session.creative ? undefined : session.cat
+    session.cat.play.beginFrame(reductions.nature, session.cat, natureSeed)
     living.update(natureFrame,light.uniforms)
     if (mirror) excluded[5] = water.current
     if (mirror) reflection.draw(gl, scene, camera, excluded, warm ? () => {

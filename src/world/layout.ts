@@ -236,16 +236,18 @@ add('table', 'dining', -1.73, 5.84, 1, 2.14, .78, 'Bàn ăn')
 for (const {id,z} of diningChairs) add('bench', id, -2.515, z, .55, .53, 1.055, 'Ghế bàn ăn')
 add('bench', 'woven', -.97, 5.84, .48, 1.78, .52, 'Ghế dài')
 add('counter', 'bench', -18, 9.5, 4, 1, 2.64, 'Bàn dụng cụ', 'Cuốc để sửa đất, bình tưới để chăm luống rau.')
+export const meadowFence = { x:-29, z:14, halfWidth:12, depth:22 }
 for (const s of [-1, 1]) {
   add('crate', 'crate' + s, -18 + s * 3, 6, 1.7, 3, 1.55, 'Thùng gỗ', 'Thùng thoáng khí để cất nông sản.')
   add('nest', 'nest' + s, 25 + s * 1.9, 13, 1.5, 1.4, 1.22, 'Ổ rơm', 'Ổ lót rơm khô trong góc kín gió.')
   add('fence', 'yard' + s, 25 + s * 5, 7.3, 0.16, 5.7, 1.03)
   add('fence', 'yardEntry' + s, 25 + s * 3, 4.5, 4, 0.16, 1.03)
   add('fence', 'yardBack' + s, 25 + s * 4, 9.5, 2, 0.16, 1.03)
-  add('fence', 'meadow' + s, -29 + s * 12, 25, 0.2, 22, 1.2)
-  add('fence', 'pasture' + s, -29 + s * 6.7, 14, 10.6, 0.2, 1.2)
+  const { x, z, halfWidth, depth } = meadowFence
+  add('fence', 'meadow' + s, x + s * halfWidth, z + depth/2, 0.2, depth, 1.2)
+  add('fence', 'pasture' + s, x + s * 6.7, z, 10.6, 0.2, 1.2)
 }
-add('fence', 'meadowBack', -29, 36, 24, 0.2, 1.2)
+add('fence', 'meadowBack', meadowFence.x, meadowFence.z + meadowFence.depth, 2 * meadowFence.halfWidth, 0.2, 1.2)
 add('trough', 'pond', 28, 7, 2.3, 0.92, 0.24, 'Máng nước')
 add('trough', 'grain', 22, 7, 2.3, 0.92, 0.24, 'Máng thóc')
 add('broom', 'broom', 25, 14.12, 0.72, 0.32, 1.56, 'Chổi rơm')
