@@ -1,7 +1,7 @@
 import {
   BufferAttribute, Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, type Texture, Vector3,
 } from 'three'
-import { biteStart, biteInterval, biteX } from './kibble'
+import { biteStart, biteInterval, biteX, lastDrop } from './kibble'
 import { RestMotion } from './habits'
 import type { Habit } from '../../companion/habits'
 import { breathPhase } from '../../companion/voice'
@@ -88,10 +88,9 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
     curl = damp(curl, +lying, fast ? 18 : 3.35, blend)
     sleep = damp(sleep, +(pose === 'sleep' || pose === 'snuggle'), fast ? 13 : 2.3, blend)
     rub = damp(rub, +(pose === 'rub' || pose === 'snuggle'), 7, blend)
-    // The first pieces land after the slowest possible half-turn. Let the
-    // nose follow them down, then time the jaw to each pair being picked up.
+    // Follow the last pieces out of the hand, then lower the nose before the first bite.
     const feeding = pose === 'eat'
-    eat = feeding ? MathUtils.smoothstep(elapsed,.55,1) * (1 - MathUtils.smoothstep(elapsed,2.4,2.6))
+    eat = feeding ? MathUtils.smoothstep(elapsed,lastDrop+.05,biteStart-.025) * (1 - MathUtils.smoothstep(elapsed,2.4,2.6))
       : damp(eat, 0, 7, blend)
     const seek = feeding && eat ? eat * biteX(elapsed) : 0
     const chew = feeding && elapsed > biteStart-.13 && elapsed < biteStart+4*biteInterval+.13

@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs'
-import { InstancedMesh, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3 } from 'three'
+import { Group, InstancedMesh, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3 } from 'three'
 import { expect, it } from 'vitest'
-import { CatAgent } from '../../src/companion/ai'
+import { homePose } from '../../src/core/preview'
+import { FarmSession } from '../../src/farm/session'
+import { land, player } from '../../src/world/layout'
+import { hands } from '../../src/render/hands'
+import { disposeScene } from '../../src/render/graphics'
 import { companion } from '../../src/render/companion'
 import { createCatModel, type CatPose } from '../../src/render/cat'
 
@@ -337,45 +341,156 @@ it('13.1 greeting and kibble waves a lifted tail on arrival then restores the or
   cat.dispose()
 })
 
-it('13.1 greeting and kibble scatters toward the mouth, bounces on the porch and follows five bites', () => {
-  const cat = new CatAgent()
+function feedingScene(steady = false, stowing = false) {
+  const pet = companion(data,new Texture()), rig = hands()
+  const floor = new Group()
+  floor.position.y = land.level
+  floor.add(pet.root)
+  const session = new FarmSession(()=>{})
+  const cat = session.cat
+  const pose = { ...homePose(), z:1.08, pitch:-.91 }
+  const camera = new PerspectiveCamera(65,844/390,.04,420)
   cat.x = cat.z = 0
-  cat.feed({x:0,z:1})
-  const pet = companion(data,new Texture())
-  const camera = new PerspectiveCamera(70,2)
-  camera.position.set(0,1.3,1)
-  camera.lookAt(0,.6,0)
-  const render = (t: number) => {
-    cat.elapsed = t
-    pet.update(cat,camera,'high',t)
-    pet.root.updateMatrixWorld()
+  cat.feed(pose)
+  if (stowing) rig.motion.reset(1)
+  function render(t: number, slot = 0) {
+    const dt = Math.max(0,t-session.time)
+    cat.elapsed = session.time = t
+    camera.position.set(pose.x,land.level+player.eye,pose.z)
+    camera.rotation.set(pose.pitch,pose.yaw,0,'YXZ')
+    camera.updateMatrixWorld()
+    const food = pet.update(cat,camera,'low',t)
+    const palm = rig.update(camera,pose,session,slot,dt,0,steady,0)
+    food?.update(cat.elapsed,cat.feedYaw,palm)
+    floor.updateMatrixWorld(true)
+    rig.group.updateMatrixWorld(true)
+    return palm
   }
-  cat.yaw = Math.PI
   render(0)
-  const meal = pet.root.children.find(child => child instanceof InstancedMesh)!
-  const skin = pet.root.children.find(child => child instanceof SkinnedMesh)!
-  const jaw = skin.skeleton.getBoneByName('Jaw')!
-  const matrix = new Matrix4()
-  function first() {
-    meal.getMatrixAt(0,matrix)
+  const meal = pet.root.getObjectByName('Kibble') as InstancedMesh
+  function piece(i: number) {
+    const matrix = new Matrix4()
+    meal.getMatrixAt(i,matrix)
     return new Vector3().setFromMatrixPosition(matrix).applyMatrix4(meal.matrixWorld)
   }
-  expect(meal.count).toBe(1)
-  expect(first().z).toBeGreaterThan(.75)
+  function dispose() {
+    pet.dispose()
+    disposeScene(rig.group)
+  }
+  return {pet,cat,rig,meal,pose,camera,piece,render,dispose}
+}
+
+it.each([false,true])('13.1 feeding hand carries every piece on the palm and opens above the floor (steady %s)',steady=>{
+  const {rig,meal,pose,camera,piece,render,dispose} = feedingScene(steady)
+  const palm = rig.right.hand
+  expect(render(.28)).toBe(palm)
+  expect(meal.count).toBe(10)
+  const curled = rig.right.curls[1]!
+  const held = Array.from({length:10},(_,i)=>palm.worldToLocal(piece(i)))
+  for (const p of held) {
+    expect(p.x).toBeGreaterThan(-.01)
+    expect(p.x).toBeLessThan(.018)
+    expect(Math.abs(p.y)).toBeLessThan(.04)
+    expect(Math.abs(p.z)).toBeLessThan(.03)
+  }
+  pose.yaw += .17
+  pose.pitch -= .1
+  render(.298)
+  for (let i=0;i<10;i++) {
+    expect(palm.worldToLocal(piece(i)).distanceTo(held[i]!)).toBeLessThan(.00001)
+    const ndc = piece(i).project(camera)
+    expect(Math.abs(ndc.x)).toBeLessThan(.95)
+    expect(Math.abs(ndc.y)).toBeLessThan(.95)
+  }
+  render(.48)
+  expect(palm.worldToLocal(piece(0)).z).toBeLessThan(-.08)
+  expect(palm.worldToLocal(piece(9)).z).toBeGreaterThan(0)
+  render(.69)
+  expect(rig.right.curls[1]).toBeLessThan(curled*.5)
+  expect(render(1.3)).toBeUndefined()
+  dispose()
+})
+
+it('13.1 feeding hand keeps the handful visible even when looking away from Bug',()=>{
+  const {rig,meal,pose,piece,render,dispose} = feedingScene()
+  render(.28)
+  const palm = rig.right.hand
+  const held = palm.worldToLocal(piece(0))
+  pose.yaw = Math.PI
+  pose.pitch = 0
+  render(.31)
+  expect(meal.visible && meal.parent?.visible).toBe(true)
+  expect(palm.worldToLocal(piece(0)).distanceTo(held)).toBeLessThan(.00001)
+  render(.48)
+  const falling = piece(0)
+  pose.yaw = 0
+  pose.pitch = -.91
+  render(.49)
+  expect(piece(0).distanceTo(falling)).toBeLessThan(.045)
+  pose.yaw = Math.PI
+  pose.pitch = 0
+  render(1.15)
+  expect(meal.parent?.visible).toBe(false)
+  pose.yaw = 0
+  pose.pitch = -.91
+  render(1.28)
+  expect(meal.visible && meal.parent?.visible).toBe(true)
+  expect(meal.count).toBe(8)
+  dispose()
+})
+
+it('13.1 feeding hand waits for a previous tool to go away before lifting the food',()=>{
+  const {meal,rig,render,dispose} = feedingScene(false,true)
+  expect(meal.visible).toBe(false)
+  expect(render(.08)).toBeUndefined()
+  expect(render(.16)).toBeUndefined()
+  expect(render(.2)).toBe(rig.right.hand)
+  expect(meal.visible).toBe(true)
+  expect(meal.count).toBe(10)
+  dispose()
+})
+
+it('13.1 feeding hand releases into the world without dragging food on camera turns or tool swaps',()=>{
+  const {cat,meal,pose,piece,render,dispose} = feedingScene()
+  render(.35)
+  render(.5)
+  const falling = piece(0), carried = piece(9)
+  cat.yaw += .32
+  pose.yaw -= .4
+  render(.51)
+  expect(piece(0).distanceTo(falling)).toBeLessThan(.04)
+  expect(piece(9).distanceTo(carried)).toBeGreaterThan(.1)
+  expect(render(.52,1)).toBeUndefined()
+  const loose = piece(9)
+  pose.yaw = .2
+  render(.53,1)
+  expect(piece(9).distanceTo(loose)).toBeLessThan(.04)
+  expect(render(.64)).toBeUndefined()
+  render(1)
+  expect(meal.count).toBe(10)
+  expect(piece(9).y-land.level).toBeLessThan(.04)
+  dispose()
+})
+
+it('13.1 greeting and kibble scatters toward the mouth, bounces on the porch and follows five bites', () => {
+  const {pet,cat,meal,piece,render,dispose} = feedingScene()
+  const skin = pet.root.children.find(child => child instanceof SkinnedMesh)!
+  const jaw = skin.skeleton.getBoneByName('Jaw')!
+  cat.yaw = Math.PI
+  render(.32)
+  expect(meal.count).toBe(10)
+  const raised = pet.head.getWorldPosition(new Vector3()).y
   cat.yaw = 0
   render(.48)
-  expect(meal.count).toBe(10)
-  expect(first().y).toBeGreaterThan(.1)
-  const raised = pet.head.getWorldPosition(new Vector3()).y
-  render(.55)
-  const contact = first().y
+  render(.72)
+  expect(piece(0).y-land.level).toBeGreaterThan(.1)
+  render(.905)
+  const contact = piece(0).y-land.level
   expect(contact).toBeGreaterThan(.004)
   expect(contact).toBeLessThan(.02)
-  render(.62)
-  expect(first().y).toBeGreaterThan(contact+.01)
-  render(1)
-  expect(first().y).toBeCloseTo(contact,4)
-  expect(first().z).toBeCloseTo(.252*1.16,4)
+  render(.975)
+  expect(piece(0).y-land.level).toBeGreaterThan(contact+.01)
+  render(1.01)
   expect(pet.head.getWorldPosition(new Vector3()).y).toBeLessThan(raised-.14)
   for (let i=0;i<5;i++) {
     const t = 1.1+i*.31
@@ -384,30 +499,31 @@ it('13.1 greeting and kibble scatters toward the mouth, bounces on the porch and
     render(t+.12)
     expect(jaw.rotation.x).toBe(0)
     expect(meal.count).toBe(8-i*2)
+    if (i===0) {
+      // The next piece has a 1.4 mm larger radius in the cat's local frame.
+      expect(piece(0).y-land.level).toBeCloseTo(contact+.61*.0014*pet.root.scale.y,4)
+      expect(piece(0).z).toBeCloseTo(.243*pet.root.scale.z,4)
+    }
   }
   expect(meal.visible).toBe(false)
-  pet.dispose()
+  dispose()
 })
 
 it('13.1 greeting and kibble reuses the scatter, hides it on interruption and skips distant meals', () => {
-  const cat = new CatAgent(), pet = companion(data,new Texture())
-  const camera = new PerspectiveCamera(70,2)
-  camera.position.set(cat.x,.8,cat.z+2)
-  cat.feed({x:cat.x,z:cat.z+1})
-  pet.update(cat,camera,'low',1)
-  const meal = pet.root.children.find(child => child instanceof InstancedMesh)!
+  const {cat,pet,meal,pose,render,dispose} = feedingScene()
+  render(.3)
   expect(meal.visible).toBe(true)
   cat.pet()
-  pet.update(cat,camera,'low',1.01)
+  render(.31)
   expect(meal.visible).toBe(false)
-  cat.feed()
-  camera.position.z += 7
-  pet.update(cat,camera,'low',2)
+  cat.feed(pose)
+  pose.z += 7
+  render(.1)
   expect(meal.visible).toBe(false)
-  camera.position.z -= 7
-  pet.update(cat,camera,'low',3)
+  pose.z -= 7
+  render(.23)
   expect(meal.visible).toBe(true)
   expect(pet.root.children.filter(child => child instanceof InstancedMesh)).toHaveLength(1)
-  pet.dispose()
+  dispose()
   expect(meal.parent).toBeNull()
 })

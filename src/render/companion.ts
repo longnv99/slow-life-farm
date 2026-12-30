@@ -2,7 +2,7 @@ import { Quaternion, Vector3, type Texture, type PerspectiveCamera } from 'three
 import type { CatAgent } from '../companion/ai'
 import { land } from '../world/layout'
 import { createCatModel } from './cat'
-import { createKibble } from './cat/kibble'
+import { biteStart, createKibble } from './cat/kibble'
 import type { Level } from './adaptive'
 
 export function companion(mesh: ArrayBuffer, coat: Texture) {
@@ -28,27 +28,26 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
     const height = -offset.z / camera.projectionMatrix.elements[5]!
     const show = offset.z < margin && Math.abs(offset.y) < height + 2*margin &&
       Math.abs(offset.x) < height*camera.aspect + 3*margin
-    root.visible = show || cat.petTime < 2
-    const feeding = root.visible && lod !== 2 && cat.mode === 'eat'
-    if (food) {
-      if (!feeding) food.mesh.visible = false
-      else food.mesh.rotation.y = cat.feedYaw - cat.yaw
-    }
-    if (!root.visible) {
+    // Turning away with a full hand still needs the kibble, but the
+    // offscreen skeleton can skip its update as usual.
+    const animate = show || cat.petTime < 2
+    const feeding = lod !== 2 && cat.mode === 'eat' && (animate || cat.elapsed < biteStart)
+    root.visible = animate || feeding
+    if (food && !feeding) food.mesh.visible = false
+    // The hand drives the food even on frames that skip an LOD tick.
+    const meal = feeding ? (food ??= createKibble(root)) : undefined
+    if (!animate) {
       previous = -1
-      return
+      return meal
     }
     const dt = time - last
     const interval = lod === 2 ? (cat.speed > 1.35 ? .1 : .2) : lod === 1 ? .05 : .001
-    if (previous === lod && dt + 1e-6 < interval) return
+    if (previous === lod && dt + 1e-6 < interval) return meal
     model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth, cat.elapsed, cat.greetingTime)
-    if (feeding) {
-      food ??= createKibble(root)
-      food.update(cat.elapsed,cat.feedYaw)
-    }
     travel = cat.travel
     last = time
     previous = lod
+    return meal
   }
   function dispose() {
     food?.dispose()

@@ -1,5 +1,5 @@
 import {
-  Color, DynamicDrawUsage, IcosahedronGeometry, InstancedMesh, MathUtils, MeshStandardMaterial, Object3D,
+  Color, DynamicDrawUsage, IcosahedronGeometry, InstancedMesh, MathUtils, Matrix4, MeshStandardMaterial, Object3D, Vector3,
   type Group,
 } from 'three'
 import { groundAt } from '../../world/ground'
@@ -11,10 +11,16 @@ const { lerp, smoothstep } = MathUtils
 // One clock drives the jaw, the head's lateral reach and each disappearing pair.
 export const biteStart = 1.1, biteInterval = .31
 export const biteX = (t: number) => -.046 * Math.cos(Math.PI * (t-biteStart) / (2*biteInterval))
+// Landing x/z (cat frame), then across and along the cupped palm (hand frame).
+// The front row rolls out first. The thumb occupies the upper inside corner.
 const scatter = [
-  [-.063,.252], [-.048,.282], [-.018,.243], [-.009,.276], [.051,.251],
-  [.071,.283], [.025,.266], [.034,.299], [-.031,.267], [-.054,.306],
+  [-.063,.252,-.026,-.019], [-.048,.282,-.007,-.022], [-.018,.243,.012,-.019],
+  [-.009,.276,-.032,-.003], [.051,.251,-.015,-.004], [.071,.283,.003,-.002],
+  [.025,.266,.021,-.003], [.034,.299,-.025,.014], [-.031,.267,-.007,.015],
+  [-.054,.306,.011,.013],
 ] as const
+const spacing = .022
+export const firstDrop = .48, lastDrop = firstDrop + spacing*(scatter.length-1)
 const palette = ['#c57432','#fac063','#984520','#d99749','#b25b28'].map(hex => new Color(hex))
 
 // Ground supports are measured at the actor's feet. Chips are small enough
@@ -36,14 +42,19 @@ export function createKibble(root: Group) {
   mesh.instanceMatrix.setUsage(DynamicDrawUsage)
   const chip = new Object3D()
   const floor = new Float32Array(scatter.length)
+  const inPalm = new Matrix4()
+  const origins = scatter.map(() => new Vector3())
+  let spillAt = Infinity
   let last = Infinity, lastYaw = NaN, lastX = NaN, lastZ = NaN
   root.add(mesh)
 
-  function update(elapsed: number, feedYaw: number) {
+  function update(elapsed: number, feedYaw: number, palm?: Object3D) {
     // The root can still be turning toward the hand. The landing points
     // stay fixed in world space for the whole meal, including skipped ticks.
     mesh.rotation.y = feedYaw - root.rotation.y
     if (elapsed < last || lastYaw !== feedYaw || lastX !== root.position.x || lastZ !== root.position.z) {
+      last = -1
+      spillAt = Infinity
       lastYaw = feedYaw
       lastX = root.position.x
       lastZ = root.position.z
@@ -55,36 +66,59 @@ export function createKibble(root: Group) {
         floor[i] = (surface(wx,wz) - root.position.y) / root.scale.y
       }
     }
-    last = elapsed
+    // Wait for the empty hand to finish switching in. Never spawn food on the floor.
+    if (last < 0 && (!palm || elapsed > firstDrop)) {
+      mesh.visible = false
+      return
+    }
+    if (!palm && last < lastDrop) spillAt = Math.min(elapsed,spillAt)
+    // Convert the final wrist pose once. Keep each release point in the
+    // fixed feeding frame so free look cannot drag pieces already in flight.
+    if (palm && last < lastDrop && last < spillAt) {
+      mesh.updateWorldMatrix(true,false)
+      palm.updateWorldMatrix(true,false)
+      inPalm.copy(mesh.matrixWorld).invert().multiply(palm.matrixWorld)
+    }
     let count = 0
     for (let i = 0; i < scatter.length; i++) {
-      const t = elapsed - .025 * ((i*7)%10)
       const bite = biteStart + biteInterval * Math.floor(i/2)
       const eaten = smoothstep(elapsed, bite-.09, bite+.04)
-      if (t < 0 || eaten >= 1) continue
-      const x = scatter[i]![0], z = scatter[i]![1]
-      const duration = .55 + .016*(i%4)
-      const flight = Math.min(1,t/duration)
-      const land = t - duration
-      const hop = Math.max(0,4.2 * land * (.14-land))
-      const skip = Math.max(0,4.2 * (land-.14) * (.215-land))
-      const roll = smoothstep(land,0,.215)
-      const radius = (.011 + .0015*(i%3)) * (1-eaten)
-      // Ballistic arc from the hand, two damped bounces and a short roll.
-      const height = (1-flight) * (.86 + 4.2*duration*duration*flight)
-      const across = lerp(.135,x*(.81+.19*roll),flight)
-      chip.position.set(
-        eaten ? lerp(across,biteX(bite),eaten) : across,
-        floor[i]! + .61*radius + height + hop + skip,
-        lerp(lerp(.79,z+.029*(1-roll),flight),.249,eaten),
-      )
-      chip.rotation.set((1-flight)*7+i%2*hop*45,i*2.4+roll,0)
+      if (eaten >= 1) continue
+      const row = scatter[i]!
+      const x = row[0], z = row[1]
+      const origin = origins[i]!
+      // Losing the hand releases the remaining pieces from their last held positions.
+      const release = Math.min(firstDrop+i*spacing, spillAt)
+      if (palm && last < release && elapsed-release < .1) {
+        const slide = smoothstep(elapsed,release-.14,release)
+        origin.set(.009-.025*slide,row[2]*(1-.25*slide),lerp(row[3],-.09,slide)).applyMatrix4(inPalm)
+      }
+      const t = elapsed-release
+      const duration = .425+.012*(i%3)
+      const radius = (.0075+.0007*(i%3)) * (1-eaten)
+      const ground = floor[i]!+.61*radius
+      const land = t-duration
+      if (land < 0) {
+        const flight = Math.max(0,t/duration)
+        chip.position.set(lerp(origin.x,x*.81,flight),
+          lerp(origin.y,ground,flight)+4.2*duration*duration*flight*(1-flight),
+          lerp(origin.z,z+.029,flight))
+        chip.rotation.set(flight*7,i*2.4,0)
+      } else {
+        const hop = Math.max(0,4.2 * land * (.14-land))
+        const skip = Math.max(0,4.2 * (land-.14) * (.215-land))
+        const roll = smoothstep(land,0,.215)
+        chip.position.set(lerp(x*(.81+.19*roll),biteX(bite),eaten),
+          ground+hop+skip,lerp(z+.029*(1-roll),.249,eaten))
+        chip.rotation.set(7+i%2*hop*45,i*2.4+roll,0)
+      }
       chip.scale.set(radius,.72*radius,1.14*radius)
       chip.updateMatrix()
       mesh.setMatrixAt(count,chip.matrix)
       mesh.setColorAt(count,palette[i%palette.length]!)
       count++
     }
+    last = elapsed
     mesh.count = count
     mesh.visible = count > 0
     if (count) {

@@ -4,7 +4,9 @@
 
 Nhánh `feature/13.1-black-cat-companion` từ `bfc2f5f` sau PR #45, hướng tới v1.1.0. [Cách chơi](phases/13.1-black-cat-companion.md) · [Góc nhìn, clip, QA, chi phí và giới hạn](docs/evidence/13.1/README.md). Dùng bàn tay gặp mèo ở hiên. Theo lựa chọn mới của chủ dự án, [Bug](docs/ASSET_MANIFEST.md#131--bug) là mèo mướp cam do Slow Life dựng từ đầu trong Blender. Cả ba mức chi tiết dùng chung bản đồ lông và bộ xương 50 khớp. [Tiếng meo và ngáy](src/audio/catVoice.ts) dùng chung một tệp. Độ mở hàm theo thời gian phát, lúc ngủ tiếng ngáy theo chuyển động ngực. Bước chân theo quãng đường thực đi trên mặt đất. Khi chỉnh tư thế nằm, đối chiếu [dữ liệu chuyển động](src/render/cat/motion.json) với điểm chạm của bàn tay trên ghế. Từ 40/100 có thể nhận nuôi và đổi tên gợi ý Bug. [Bảng chăm sóc](src/ui/Companion.tsx) chỉ hiện phần đặt tên và nhận nuôi khi đủ thân thiết. Để cửa mở cho mèo nếu ngồi trong nhà khi mèo ở ngoài. Ghế chỉ hiện nút vuốt khi mèo đã yên vị. Radio, trà và góc nhìn dùng điều khiển cũ.
 
-[Hotfix sau PR #46](docs/evidence/13.1/arrival.md) từ `main` tại `57f89cd`. Giữ kiểm tra cả đoạn khi đi sát góc vật cản. Lời gọi đang diễn ra chuyển sang ghế khi người chơi ngồi xuống. Khi chỉnh bữa ăn, dùng chung nhịp nhai và thời điểm lấy hạt trong [kibble.ts](src/render/cat/kibble.ts).
+[Hotfix sau PR #46](docs/evidence/13.1/arrival.md) từ `main` tại `57f89cd`. Giữ kiểm tra cả đoạn khi đi sát góc vật cản. Lời gọi đang diễn ra chuyển sang ghế khi người chơi ngồi xuống.
+
+[PR #47 · Rải hạt bằng tay](docs/evidence/13.1/hand-feed.md). Trong `Lake.tsx`, cập nhật mèo trước để lấy điểm vuốt, sau đó cập nhật bàn tay rồi mới đặt hạt. [Kibble](src/render/cat/kibble.ts) giữ điểm thả riêng cho từng hạt khi quay nhìn. Dùng chung đồng hồ bữa ăn cho cổ tay, cúi đầu và nhai.
 
 [Hotfix PR #46](docs/evidence/13.1/hotfix.md) xử lý cửa kẹt ở 57,87%, gọi mèo ở bến và khôi phục quan hệ khi giao dịch kho không lưu được. Khi sửa Pause trên điện thoại, giữ nền nút 36 px trong vùng chạm 44 px. Trong cabin, tiếng mèo dùng SFX trực tiếp. Bộ đệm rừ rừ dùng lại trong cùng phiên âm thanh. Giữ world v6.
 

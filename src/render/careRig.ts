@@ -7,6 +7,7 @@ import type { Grasp } from './handModel'
 import { petTravel } from './response'
 import { supplies } from '../animals/herd'
 import { poured, surface } from './feed'
+import { firstDrop, lastDrop } from './cat/kibble'
 import { Parts } from './parts'
 
 type Hand = {
@@ -295,5 +296,30 @@ export function careRig(group: Group, right: Hand, left: Hand) {
       right.stroke(point,.07,right.socket)
     }
   }
-  return { update, palm, kit, strokeCat }
+  // Bring a cupped palm up from below the frame, lead with the wrist,
+  // then let the fingertips trail the pour before relaxing the elbow.
+  function feedCat(age: number, pitch: number, steady: boolean) {
+    const lift = progress((age-.065)/.31)
+    const lower = progress((age-lastDrop-.075)/.4)
+    if (lower >= 1) return
+    const weight = lift*(1-lower)
+    // Close the fingers before the palm enters the frame.
+    const cup = progress(age/.19)*(1-lower)
+    const tip = progress((age-firstDrop+.13)/(lastDrop-firstDrop+.16))
+    const open = progress((age-firstDrop+.16)/.29)
+    const lean = right.root.parent!.rotation.x
+    const sweep = steady ? 0 : Math.sin(Math.PI*lift)*.035
+    target.set(.18 + sweep - (steady ? .03 : .073)*tip, -.117+.048*tip, -.45-.095*tip)
+      .applyAxisAngle(vertical,pitch-lean)
+    right.socket.position.lerp(target,weight)
+    rotation.setFromEuler(angles.set(.085-.94*tip,.55+.16*tip,-1.52+.32*tip,'YXZ'))
+      .premultiply(adjust.setFromAxisAngle(vertical,-lean))
+    const turn = progress((age-.04)/.24)*(1-lower)
+    right.socket.quaternion.slerp(rotation,turn)
+    right.hand.rotation.y *= 1-turn
+    right.curl(.14+cup*(.29-.38*open),0,0,'cradle',.017)
+    right.solve(.15*weight,.28*weight)
+    return right.hand
+  }
+  return { update, palm, kit, strokeCat, feedCat }
 }
