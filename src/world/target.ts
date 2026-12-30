@@ -54,14 +54,12 @@ export class TargetPicker {
   private close: Body[] = []
   private point = { x: 0, y: 0, z: 0 }
 
-  private add(p: Pose, bodies: readonly Body[]) {
-    for (const b of bodies) {
-      const radius = b.yaw ? (b.w + b.d) / 2 : 0
-      const x = Math.max(0, Math.abs(b.x - p.x) - (radius || b.w / 2))
-      const z = Math.max(0, Math.abs(b.z - p.z) - (radius || b.d / 2))
-      const y = Math.max(0, player.eye + p.lift - b.h - (b.base ?? 0))
-      if (x*x + y*y + z*z <= player.reach ** 2 + epsilon) this.close.push(b)
-    }
+  private add(p: Pose, b: Body) {
+    const radius = b.yaw ? (b.w + b.d) / 2 : 0
+    const x = Math.max(0, Math.abs(b.x - p.x) - (radius || b.w / 2))
+    const z = Math.max(0, Math.abs(b.z - p.z) - (radius || b.d / 2))
+    const y = Math.max(0, player.eye + p.lift - b.h - (b.base ?? 0))
+    if (x*x + y*y + z*z <= player.reach ** 2 + epsilon) this.close.push(b)
   }
 
   private first(p: Pose, dx: number, dy: number, dz: number) {
@@ -113,8 +111,12 @@ export class TargetPicker {
     const dx = -Math.sin(p.yaw) * Math.cos(p.pitch), dy = Math.sin(p.pitch)
     const dz = -Math.cos(p.yaw) * Math.cos(p.pitch)
     this.close.length = 0
-    this.add(p, fixed)
-    this.add(p, dynamic)
+    for (const b of fixed) {
+      this.add(p,b)
+      // An overhanging part may be within reach while its post is not.
+      if (b.aimPart) this.add(p,b.aimPart)
+    }
+    for (const b of dynamic) this.add(p,b)
     const hit = this.first(p, dx, dy, dz)
     if (hit) return hit.label && (!locked || locked === hit.id) ? hit : undefined
 

@@ -3,6 +3,7 @@ import {
   LatheGeometry, PlaneGeometry, TubeGeometry, Vector2, Vector3,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { rusticArmX } from '../world/layout'
 import { timberSection } from './timber'
 
 type Point = [number, number, number]
@@ -154,7 +155,7 @@ function vintage(low: boolean) {
 }
 
 function rustic(low: boolean) {
-  const arm = -.445
+  const arm = rusticArmX
   const m = new Hardware(low,arm)
   m.block(iron,0,.012,0,.257,.024,.257,.97)
   m.block(iron,0,.069,0,.174,.094,.174)
@@ -223,11 +224,11 @@ export function lanternModels(low: boolean) {
 // Below a few pixels the individual wires alias. Keep the hanging outline,
 // flame, shoulder and cap in one opaque draw, with no second layer of glass.
 export function distantRustic() {
-  const m = new Hardware(true,-.445)
+  const m = new Hardware(true,rusticArmX)
   m.block('#9c623c',0,.86,0,.154,1.72,.154,1,1)
   m.block('#ad7548',-.22,1.54,0,.69,.122,.14,1,1)
   m.block('#895236',-.18,1.36,0,.38,.08,.097,1,1,-Math.PI/4)
-  m.block(iron,-.445,1.33,0,.032,.332,.032)
+  m.block(iron,rusticArmX,1.33,0,.032,.332,.032)
   m.hanging = true
   m.block(enamel,0,.87,0,.215,.1,.215,.78)
   m.block(enamel,0,1.15,0,.2,.1,.2,.53)

@@ -2,6 +2,8 @@
 
 ## 13.4 · Đèn ngoài trời và thường xuân
 
+[Bản sửa PR #52](evidence/13.4/fixes/README.md) điều chỉnh hai nhánh, giữ atlas và vật liệu dùng chung. Minh chứng riêng cho góc ghế, ngắm bầu đèn, chậu và Creative nằm ngoài bản phát hành.
+
 - [Hai mẫu đèn](../src/render/lanternModels.ts) dựng trong Three.js bằng thanh gỗ vát cạnh, khối tiện, ống và kính. [Vật liệu](../src/render/lanterns.ts) dùng màu đỉnh, vân gỗ sẵn có và shader cho dây tóc, lửa, độ sáng, gió.
 - [Chậu và đất](../src/render/ivyPlanter.ts), [thân và lá](../src/render/windowIvy.ts) là hình học gốc. [Atlas lá](../src/render/ivyAtlas.ts) vẽ bốn biến thể bằng Canvas 256 × 256 tại chỗ. Không thêm tệp tải ngoài, thư viện, nhạc hoặc tài nguyên cần giấy phép bên thứ ba.
 - Bốn ảnh do chủ dự án cung cấp dùng để tham chiếu. [Minh chứng](evidence/13.4/) lấy trong game và nằm ngoài gói chạy.

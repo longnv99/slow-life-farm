@@ -1,5 +1,5 @@
 import { awning, canopy } from '../world/shelter'
-import { chimney, entry, mattress, picture, sash } from '../world/cabin'
+import { chimney, entry, ivyPot, mattress, picture, sash } from '../world/cabin'
 import { woodMap } from './wood'
 import grain from './highlandPine.webp'
 import { pond } from '../world/ground'
@@ -243,7 +243,7 @@ export class Batch {
             diffuseColor.rgb *= 1.+grain*.71;
             vec2 post = vec2(min(abs(abs(timber.x)-2.1),abs(abs(timber.x)-4.8)),timber.z+1.45);
             vec2 planter = vec2(abs(timber.x)-3.61,timber.z+1.14);
-            vec2 vine = timber.xz-vec2(${picture.left},1.46);
+            vec2 vine = timber.xz-vec2(${ivyPot.x},${ivyPot.z});
             float foot = min(min(dot(post,post),dot(planter,planter)),dot(vine,vine)*3.4);
             diffuseColor.rgb *= .58+.42*smoothstep(.01,.21,foot+timber.y*timber.y);
             // Two broad pools of indirect light from the real room. Distance

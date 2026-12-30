@@ -154,6 +154,7 @@ export type Body = Point & {
   yaw?: number
   label?: string
   note?: string
+  aimPart?: Body
 }
 export const bodies: Body[] = []
 function add(
@@ -199,7 +200,14 @@ for (const s of [-1, 1]) {
 }
 add('lamp', 'porch-light', 1.26, -1.8, 0.38, 0.38, 1.72, 'Đèn hiên')
 add('lamp', 'dock-light', -1.35, -18.55, 0.35, 0.35, 1.56, 'Đèn bến')
-add('lamp', 'trail-light', 1.7, -10.5, 0.38, 0.38, 1.72, 'Đèn lối mòn')
+export const rusticArmX = -.445
+const trailPost: Body = {
+  kind:'lamp', id:'trail-light', x:1.7, z:-10.5, w:.38, d:.38, h:1.72, label:'Đèn lối mòn',
+}
+// The .23 m oil tank swings up to .09 m either side of the hook. Keep its
+// selection envelope off the floor and out of the movement obstacle list.
+trailPost.aimPart = { ...trailPost, x:trailPost.x+rusticArmX, base:.8, h:.46, w:.42, d:.42 }
+bodies.push(trailPost)
 add(
   'table',
   'tea',

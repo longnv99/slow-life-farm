@@ -102,6 +102,24 @@ describe('walking from the porch', () => {
       follow({ x: endX, z: endZ }, [...path].reverse())
     }
   })
+  it('13.4 stops long steps and touch movement at the window ivy rim', () => {
+    const x = -3.58, z = 1.46, clearance = player.radius + .207
+    expect(walkable(x,z)).toBe(false)
+    expect(walkable(x+clearance+.005,z)).toBe(true)
+    const start = { ...homePose(), x:-2, z }
+    const input = new Input()
+    input.stick(-1,0)
+    let pose = start
+    for (let i=0;i<60;i++) pose = move(pose,input.sample(),1/60,1)
+    for (const stop of [travel(start,-2,0),pose]) {
+      expect(stop.x-x).toBeGreaterThanOrEqual(clearance)
+      expect(stop.x-x).toBeLessThan(clearance+.06)
+    }
+  })
+  it('13.4 keeps the tea table approach and the porch route to the door open', () => {
+    // This corner clears the round rim but would be blocked by a square proxy.
+    follow({ x:-1.65, z:.77 }, [[-1.65,1.12],[-3.16,1.12],[-1.65,1.12],[1.15,.96]])
+  })
   it('allows a full circuit of the shoreline in both directions', () => {
     follow(homePose(), trail)
     follow(homePose(), [...trail].reverse())

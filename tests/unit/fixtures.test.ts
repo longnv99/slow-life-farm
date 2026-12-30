@@ -243,6 +243,36 @@ it('07A H04 each lamp keeps its manual state when the ambient request changes', 
   }
 })
 
+it.each([false,true])('13.4 H04 shares the trail switch between oil bowl and post, touch %s', touch => {
+  const {s,f,i} = scene()
+  const post = bodies.find(b => b.id==='trail-light')!
+  const p = {...homePose(), x:1.255, z:-9.05, yaw:0, pitch:Math.atan2(.99-player.eye,1.45)}
+  f.automatic = 0
+  i.update(p,undefined,dt,false,false,touch)
+  expect(i.aimId).toBe(post.id)
+  expect(i.target?.x).toBeCloseTo(1.255)
+  i.update(p,'act',dt,false,false,touch,false,i.aimId,1)
+  expect(f.gesture?.body).toBe(i.target)
+  expect(f.lit(post.id)).toBe(true)
+  expect(i.hud(p).manualLamp).toBe(true)
+  const upright = {...p,x:post.x,pitch:0}
+  i.update(upright,'act',dt,false,false,touch,false,i.aimId,2)
+  expect(i.target).toBe(post)
+  expect([...f.lights]).toEqual([[post.id,'off']])
+  i.update(p,'autoLight',dt,false,false,touch,false,post.id,3)
+  expect(f.lights.get(post.id)).toBe('auto')
+
+  // Both sway extremes are selectable, but the gap underneath remains clear.
+  for (const dx of [-.09,.09])
+    expect(targetAt({...p,x:p.x+dx},s.targets(),touch)?.id).toBe(post.id)
+  expect(targetAt({...p,pitch:-.8},s.targets(),touch)).toBeUndefined()
+  const wall = {kind:'wall' as const,id:'cover',x:p.x,z:-9.85,w:.5,d:.1,h:2}
+  expect(targetAt(p,[wall],touch)).toBeUndefined()
+  expect(targetAt({...p,z:-7.3,pitch:-.2},s.targets(),touch)).toBeUndefined()
+  expect(walkable(1.1,post.z,s.obstacles)).toBe(true)
+  expect(walkable(post.x,post.z,s.obstacles)).toBe(false)
+})
+
 it.each(['tea','coffee'] as const)('07A LIFE-05 H07 %s uses active seconds, returns cup once and costs nothing', kind => {
   const { f,s,i } = scene()
   const p = { ...homePose(),x:-1.91,z:.32,yaw:Math.PI/2,pitch:-.58 }

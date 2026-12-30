@@ -4,7 +4,7 @@ import {
   Vector3, type Texture, type Vector4,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { picture } from '../world/cabin'
+import { ivyPot, picture } from '../world/cabin'
 import { generator } from '../world/layout'
 import type { Level } from './adaptive'
 import { foliageShader, type Foliage } from './foliage'
@@ -99,7 +99,7 @@ export function windowIvy(level: Level, atlas: Texture, motion: Foliage, skyStat
   // Start below the soil surface, pass in front of the
   // projecting sill and follow the left jamb to the underside of the lintel.
   const trunk:Point[] = [
-    [0,.39,1.46],[.015,.54,1.52],[-.021,.73,1.724],[.022,.92,1.71],[0,1.12,1.737],
+    [0,.39,ivyPot.z],[.015,.54,1.52],[-.021,.73,1.724],[.022,.92,1.71],[0,1.12,1.737],
     [-.024,1.33,1.727],[.021,1.57,1.716],[-.012,1.85,1.729],[0,2.12,1.737],
     [.02,2.35,1.714],[-.013,2.56,1.73],[.03,2.81,1.699],[.115,2.956,1.659],
     [.26,3.012,1.673],[.57,3.044,1.679],[.99,3.008,1.65],[1.36,3.02,1.659],[1.69,2.958,1.69],
@@ -129,16 +129,21 @@ export function windowIvy(level: Level, atlas: Texture, motion: Foliage, skyStat
     [13,[[.31,2.77,1.723],[.404,2.45,1.763],[.361,2.18,1.748],[.386,1.97,1.776],[.334,1.755,1.731]],11,.247],
     [14,[[.53,2.86,1.699],[.587,2.63,1.681],[.618,2.399,1.699],[.711,2.29,1.718]],7,.201],
     [15,[[.894,2.84,1.724],[.948,2.525,1.762],[1.034,2.34,1.784],[.984,2.153,1.744]],8,.239],
-    [16,[[1.291,2.9,1.71],[1.347,2.664,1.77],[1.33,2.448,1.728]],5,.177],
-    [17,[[1.786,2.874,1.713],[1.793,2.762,1.741],[1.83,2.554,1.769]],5,.12],
+    // One strand bows away from the pane, just into the seated upper-left
+    // field of view. The return shoot stays short to leave open sky beside it.
+    [16,[[1.266,2.855,1.705],[1.304,2.568,1.747],[1.393,2.264,1.69],
+      [1.302,1.987,1.693],[1.368,1.745,1.68],[1.296,1.514,1.642]],11,.218],
+    [17,[[1.642,2.852,1.714],[1.537,2.791,1.742],[1.496,2.71,1.751]],3,.12],
   ]
   for (const [i,knots,count,width] of trails) {
     const line = stem([trunk[i]!,...knots],width*.039,low?3:5,count*(low?2:3),'#765129',true)
     for (let k=0;k<count;k++) {
-      const t = (k+.42)/count
+      const node = (k+.42)/count
+      // The new growth on the low strand has shorter internodes.
+      const t = i===16 ? 1-(1-node)**1.71 : node
       const angle = ((k+i)%2 ? 1 : -1)*(.22+.64*random())
-      const size = width*(1.1-.86*t**1.6)*(.91+.2*random())
-      shoots.push({root:line.getPointAt(t),size,angle,flex:t*t,young:size<.135 || t>.68})
+      const size = width*(1.1-.86*node**1.6)*(.91+.2*random())
+      shoots.push({root:line.getPointAt(t),size,angle,flex:t*t,young:size<.135 || node>.68})
     }
   }
   const body = new MeshLambertMaterial({vertexColors:true})

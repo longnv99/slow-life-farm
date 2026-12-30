@@ -579,7 +579,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     gl.shadowMap.autoUpdate = false
     light.glass.value.set(uniforms.time.value,low || input.touchAim ? 1 : 0,reductions.nature ? 1 : 0)
     ivy.visible = (camera.position.x+3)**2+(camera.position.z-1.7)**2 < (low ? 18 : 32)**2
-    lamps.update(camera.position,session.fixtures,reductions.nature)
+    lamps.update(camera.position,session.fixtures,reductions.nature,air.time)
     const refresh = light.update(air, low, session.fixtures, cabin.pendant.intensity/24)
     if (refresh.shadows || !shadowReady.current) {
       gl.shadowMap.needsUpdate = true

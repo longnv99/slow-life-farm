@@ -927,3 +927,10 @@ Lưu Blob nén, thumbnail, ghi chú, vị trí và tối đa năm ảnh đang tr
 - Cây nằm ngoài kính. Đường bao từ đỉnh ô cửa tới năm đầu dây chiếm khoảng 14,5% diện tích khung. Cách tính gồm khoảng hở giữa lá. Dùng lại gió và độ ướt của cảnh, giảm chuyển động theo thiết lập thiên nhiên. Không sửa logic thế giới, dữ liệu đã lưu hoặc API máy ảnh.
 
 [Ảnh, kiểm thử và giới hạn](evidence/13.4/README.md). Development Acceptance PARTIAL và Release Acceptance PARTIAL. Chờ duyệt mỹ thuật và xác minh thiết bị thật.
+
+<a id="d168"></a>
+### D168 · 13.4 · Điều chỉnh trên PR #52
+
+Giữ nguyên vị trí cột và vùng va chạm của đèn lối mòn. Bầu đèn có vùng chọn riêng dùng chung ID và công tắc. Chỉ chậu thường xuân bổ sung va chạm tròn theo kích thước miệng chậu. Hai nhánh cuối thay đổi để lá hiện trong góc nhìn mặc định của ghế, không thay góc máy. Độ sáng chuyển theo thời gian môi trường, kể cả lúc Creative dừng tiến trình nông trại. Tạm dừng giữ nguyên mức chuyển sáng.
+
+[QA so với a7aced8](evidence/13.4/fixes/README.md) chỉ kiểm phần sửa theo yêu cầu. Giữ Development Acceptance PARTIAL và Release Acceptance PARTIAL.

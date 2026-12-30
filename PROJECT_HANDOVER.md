@@ -2,6 +2,8 @@
 
 ## D167 · 13.4 · Cozy Lantern & Outdoor Lighting Overhaul
 
+[D168 · Cập nhật PR #52](docs/evidence/13.4/fixes/README.md). Gốc sửa `a7aced8`. Ngắm bầu đèn bằng chuột hoặc cảm ứng, so góc ghế mặc định trên High và Low, kiểm đường qua chậu và bầu trời trong Creative. 13 ca targeted đạt. Chờ duyệt ảnh, thiết bị thật chưa xác minh.
+
 Gốc `80a7843` sau PR #50. [Cách xem hai mẫu đèn và Window Ivy](phases/13.4-cozy-lantern.md) · [So sánh ảnh, số đo và giới hạn](docs/evidence/13.4/README.md). Đổi phần vẽ ba cột đèn có công tắc. Năm đèn dầu trang trí theo trời và cây ở góc trái cửa nhìn ra hồ không thêm tương tác hay dữ liệu lưu.
 
 Chỉ chạy targeted theo yêu cầu, 9 ca unit đạt. Đề nghị duyệt độ rõ của bóng Edison, ánh đèn dầu, chuyển động và khung cửa ở vị trí nghe radio. Cần kiểm chi phí trên GPU và điện thoại thật trước phát hành. Development Acceptance PARTIAL, Release Acceptance PARTIAL. Chưa merge hay triển khai.

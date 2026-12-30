@@ -1,6 +1,6 @@
 import { BufferGeometry, Color, Float32BufferAttribute, LatheGeometry, Vector2 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { picture } from '../world/cabin'
+import { ivyPot } from '../world/cabin'
 import { generator } from '../world/layout'
 import type { Level } from './adaptive'
 
@@ -12,7 +12,7 @@ const profile: [number, number, number, number?][] = [
   [.138,.028,0x462618], [.141,.055,0x80472c,.82], [.145,.077,0xa4603a,.72],
   [.149,.102,0xb56742,.36], [.153,.13,0xbd714d], [.182,.332,0x9d4e32],
   [.182,.344,0x803a23], [.201,.347,0xa65536], [.206,.353,0xce7650],
-  [.207,.421,0xc9724d], [.202,.427,0xf2a77d], [.183,.427,0xe58d64],
+  [ivyPot.radius,.421,0xc9724d], [.202,.427,0xf2a77d], [.183,.427,0xe58d64],
   [.178,.421,0xa15035], [.176,.39,0x63341f],
 ]
 
@@ -70,5 +70,5 @@ export function ivyPlanter(level: Level): BufferGeometry {
   soil.setIndex(indices)
   soil.computeVertexNormals()
   // The sill brackets project to z=1.675. Leave 8 mm behind the rim.
-  return mergeGeometries([pot,soil]).translate(picture.left,0,1.46)
+  return mergeGeometries([pot,soil]).translate(ivyPot.x,0,ivyPot.z)
 }

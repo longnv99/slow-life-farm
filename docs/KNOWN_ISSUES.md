@@ -2,6 +2,8 @@
 
 ## D167 · 13.4 · Đèn và thường xuân trên thiết bị thật UNVERIFIED
 
+[D168 · Bản sửa PR #52](evidence/13.4/fixes/README.md) đã kiểm cục bộ vùng chọn bầu đèn, lá trong khung ghế, va chạm chậu và chuyển sáng khi đồng hồ tương tác dừng trong Creative. Cần kiểm lại độ rõ của lớp kính Low và thao tác nhắm trên thiết bị thật.
+
 [Đối chiếu theo góc](evidence/13.4/README.md) dùng Chromium với llvmpipe. Mẫu ngắn có dao động lớn, nhất là khi đổi góc nhìn. Cần kiểm độ mượt và bộ nhớ trên GPU thật, kính và lá qua mưa ở độ phân giải điện thoại, cùng lúc Auto đổi mức gần mốc chuyển chi tiết của đèn. Chưa đo VRAM hay tải kéo dài. Các vấn đề cũ giữ nguyên.
 
 Đã xử lý đốm trên kính do nội suy mã vật liệu, chói ở bình dầu, vùng giao giữa lá và nẹp gỗ, hướng tay đỡ cạnh lối đi và trường hợp bộ biên dịch đếm trùng nguồn sáng gần.

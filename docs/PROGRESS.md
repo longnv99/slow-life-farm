@@ -65,6 +65,8 @@
 
 ### 13.4 · Cozy Lantern & Outdoor Lighting Overhaul
 
+[Sửa PR #52](evidence/13.4/fixes/README.md) · [D168](DECISIONS.md#d168). Chọn được cả bầu đèn và cột, thấy thường xuân ở tư thế ngồi mặc định, chậu có va chạm tròn và đèn tự động theo trời khi trang trí. 13 ca liên quan đạt. Giữ trạng thái PARTIAL ở cả hai cấp.
+
 [D167](DECISIONS.md#d167) · [Phạm vi](../phases/13.4-cozy-lantern.md) · [Ảnh và QA](evidence/13.4/README.md). Sau PR #50, thay ba đèn ngoài trời, thêm năm đèn dầu tự động và thường xuân ở cửa nghe radio. Đạt 9 ca unit liên quan. Chỉ kiểm phần thay đổi theo yêu cầu. Development Acceptance PARTIAL, Release Acceptance PARTIAL. Chờ duyệt hình ảnh và kiểm trên thiết bị thật.
 
 ### 13.3 · Living Nature & Random Moments

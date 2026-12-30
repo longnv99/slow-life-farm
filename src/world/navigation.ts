@@ -1,3 +1,4 @@
+import { ivyPot } from './cabin'
 import { bank, bodies, land, player, type Body, type Point } from './layout'
 import { TargetPicker } from './target'
 import { groundAt, type Ground, type Surface } from './ground'
@@ -38,6 +39,8 @@ export function walkable(x: number, z: number, gate?: Obstacles) {
     }
   }
   if (Math.max(Math.abs(x), Math.abs(z)) > land.half - r) return false
+  // Only the round rim takes floor space. Leave the foliage out of picking and movement.
+  if ((x-ivyPot.x)**2 + (z-ivyPot.z)**2 < (r+ivyPot.radius)**2) return false
   const onDock = Math.abs(x) <= 1.29 - r && z >= land.dockEnd + r
   if (!onDock && bank(x, z) < r + 0.18) return false
   for (const b of nearby(x, z)) {
