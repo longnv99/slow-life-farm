@@ -67,6 +67,8 @@
 
 [D165](DECISIONS.md#d165) · [Cách chơi và tiêu chí](../phases/13.2-instant-camera.md) · [Ảnh, clip, QA theo phạm vi và giới hạn](evidence/13.2/README.md). Chụp tại chỗ bằng máy ảnh số 7, ghi chú, tải PNG, dán vào sổ và treo ảnh trong nhà. Ảnh theo hồ sơ, chỉ lưu trên thiết bị. Development Acceptance chờ review. Release PARTIAL, chưa kiểm máy thật.
 
+[PR #48 · Thu gọn khung ngắm cảm ứng](evidence/13.2/README.md#điều-khiển-khung-ngắm-trên-điện-thoại). Dùng ba chấm màu, giữ vùng chạm 44 px. Hai ca Chromium Low đạt ở chiều cao 270, 320 và 390 px. Chưa kiểm máy thật.
+
 ### 13.1 · Black Cat Companion
 
 [D164](DECISIONS.md#d164) · [Cách chơi và AC](../phases/13.1-black-cat-companion.md) · [Kiểm tra, ảnh và video](evidence/13.1/README.md). Từ `main` sau v1.0.0. Slow Life dựng lại [Bug](ASSET_MANIFEST.md#131--bug) từ đầu trong Blender, vẽ bộ lông mướp cam mới và tạo ba mức chi tiết. Nhịp chân bám theo quãng đường, đuôi chuyển động theo hông và ôm thân khi ngủ. Mèo đáp lời gọi bằng tiếng meo, cử động hàm và đôi lúc ngáy khẽ khi ngủ. [Bốn hoạt động khi nghỉ](evidence/13.1/habits.md) gồm ngáp, liếm chân rửa mặt, nhào đệm và vươn vai sau giấc ngủ. Tăng 1.635 byte gzip so với `0cb0f63`, giữ nguyên số lượt vẽ và tam giác. Bảng có chân dung Ginger, tách phần chăm sóc và phần đặt tên. Gặp mèo ở hiên, làm quen, nhận nuôi, đặt tên, gọi, theo dõi phao và ngủ bên chân khi nghe radio. Bổ sung tên, trạng thái nhận nuôi và độ thân thiết vào world v6. Development Acceptance chờ review phạm vi targeted. Release Acceptance PARTIAL. Chưa xác minh thiết bị thật. Không thay phiên bản phát hành.

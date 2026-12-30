@@ -71,7 +71,7 @@ Trong nhà gỗ, ngồi lên ghế cạnh cửa kính. Nhấn **1** để mở R
 
 ## Máy ảnh và album
 
-Chọn máy ảnh sau cần câu hoặc nhấn **7**. Trên ghế cửa sổ, chạm biểu tượng máy ảnh cạnh nút trà. Kéo để ngắm, lăn chuột hoặc nhấn **+ / −** để đổi zoom từ 1× đến 3×. Dùng **← / →** chọn Gốc, Nắng Thông hoặc Sương Mai. **H** ẩn hoặc hiện hướng dẫn. **E** hoặc nhấp trái để chụp, **X** để cất. Trên điện thoại, chụm hoặc tách hai ngón để zoom và chạm nút tròn để chụp.
+Chọn máy ảnh sau cần câu hoặc nhấn **7**. Trên ghế cửa sổ, chạm biểu tượng máy ảnh cạnh nút trà. Kéo để ngắm, lăn chuột hoặc nhấn **+ / −** để đổi zoom từ 1× đến 3×. Dùng **← / →** chọn Gốc, Nắng Thông hoặc Sương Mai. **H** ẩn hoặc hiện hướng dẫn. **E** hoặc nhấp trái để chụp, **X** để cất. Trên điện thoại, chụm hoặc tách hai ngón để zoom và chạm nút có biểu tượng máy ảnh để chụp. Chạm một trong ba chấm màu để xem tên và thử màu. Viền sáng đánh dấu màu đang dùng. Chạm mũi tên ở góc trên để cất máy.
 
 Chạm viền dưới để ghi tối đa hai dòng, 60 ký tự, rồi chọn **Xong**. Có thể bỏ trống, tải PNG hoặc dán ảnh vào album. Chụp lại sẽ bỏ ảnh đang cầm. Trong album, chọn ảnh để sửa lời ghi, tải lại hoặc treo lên dây cạnh cửa sổ. Khi đã treo năm ảnh, nút sẽ cho thay ảnh treo lâu nhất. Gỡ ảnh khỏi dây vẫn giữ ảnh trong sổ.
 

@@ -16,6 +16,7 @@ const distance = (a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y)
 
 export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Props) {
   const [hints,setHints] = useState(true)
+  const [touchHint,setTouchHint] = useState<'pinch' | typeof films[number]['label']>('pinch')
   const [visible,setVisible] = useState(true)
   const root = useRef<HTMLDivElement>(null)
   const points = useRef(new Map<number,Point>())
@@ -26,8 +27,15 @@ export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Pro
   function magnify(next:number) {
     setZoom(Math.min(3,Math.max(1,Math.round(next*100)/100)))
   }
+  function chooseFilm(index:number) {
+    setFilm(index)
+    if (touch) {
+      setTouchHint(films[index]!.label)
+      setHints(true)
+    }
+  }
   function changeFilm(delta:number) {
-    setFilm((film+delta+films.length)%films.length)
+    chooseFilm((film+delta+films.length)%films.length)
   }
   useLayoutEffect(()=>{
     const scene = root.current!.closest('main')!.querySelector('.scene canvas') as HTMLCanvasElement
@@ -35,14 +43,14 @@ export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Pro
     return ()=>{scene.style.filter=''}
   },[selected])
   useLayoutEffect(()=>{
-    if (!visible) return
-    const timer = window.setTimeout(()=>setHints(false),4000)
+    if (!visible || !hints) return
+    const timer = window.setTimeout(()=>setHints(false),touchHint==='pinch' ? 4000 : 1500)
     return ()=>window.clearTimeout(timer)
-  },[visible])
+  },[visible,hints,touchHint])
   usePhotoKeys(e=>{
     switch (e.code) {
       case 'KeyE': capture(); break
-      case 'KeyH': setVisible(!visible); setHints(true); break
+      case 'KeyH': setTouchHint('pinch'); setVisible(!visible); setHints(true); break
       case 'ArrowRight': changeFilm(1); break
       case 'ArrowLeft': changeFilm(-1); break
       case 'Equal': case 'NumpadAdd': magnify(zoom+.25); break
@@ -104,10 +112,13 @@ export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Pro
       </div>
     </div>
     {visible && <>
-      <button data-testid="camera-close" className="memory-glass finder-close" onClick={close}>
-        <span aria-hidden="true">←</span>{!touch && <kbd>X</kbd>}{m('exit')}
+      <button data-testid="camera-close" className="memory-glass finder-close" onClick={close}
+        aria-label={touch ? m('exit') : undefined}>
+        {touch ? <span aria-hidden="true"><svg viewBox="0 0 24 24" strokeWidth="2.2">
+          <path d="M20 12H4m7-7-7 7 7 7"/>
+        </svg></span> : <><span aria-hidden="true">←</span><kbd>X</kbd>{m('exit')}</>}
       </button>
-      <div className="finder-hint memory-glass">{touch ? m('pinch') :
+      <div className="finder-hint memory-glass">{touch ? m(touchHint) :
         <>{m('aim')} <span>·</span> {m('wheel')} <kbd>H</kbd>{m('guide')}</>}</div>
       <div className="finder-shutter">
         <button aria-label={m('shutter')} data-testid="shutter" onClick={capture}>
@@ -127,7 +138,7 @@ export function Finder({input,touch,film,setFilm,zoom,setZoom,close,capture}:Pro
       <div className="memory-glass finder-films">
         {!touch && <button onClick={()=>changeFilm(-1)}><kbd>←</kbd></button>}
         {films.map(({label},i)=><button key={label} data-testid={'film-'+i} aria-pressed={film===i}
-          onClick={()=>setFilm(i)}><i/>{m(label)}</button>)}
+          aria-label={m(label)} onClick={()=>chooseFilm(i)}><i/>{!touch && m(label)}</button>)}
         {!touch && <button onClick={()=>changeFilm(1)}><kbd>→</kbd></button>}
       </div>
     </>}

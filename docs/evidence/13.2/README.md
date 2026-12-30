@@ -18,6 +18,24 @@
 
 Clip lấy trực tiếp từ các khung hình Chromium của bản production ở hiên nhà, Low, V4. Đoạn mở sổ và dán ảnh lấy mẫu trực tiếp từ hoạt ảnh CSS của game mỗi 40 ms. Giữ thứ tự thao tác, rút ngắn khoảng chờ của trình dựng phần mềm, không có âm thanh. Đây là minh họa luồng thao tác. Tốc độ phát không dùng để đánh giá FPS.
 
+## Điều khiển khung ngắm trên điện thoại
+
+| 568 × 320, đảo tay, trước khi thu gọn | Cùng khung ngắm sau khi thu gọn |
+|---|---|
+| ![Nút có nhãn](mobile-before.webp) | ![Chọn màu bằng ba chấm](mobile.webp) |
+| **480 × 270** | **844 × 390** |
+| ![Nắng Thông trên màn hình thấp](mobile-short.webp) | ![Màu Gốc trên màn hình rộng](mobile-wide.webp) |
+
+Thanh zoom và màu cao 30–32 px. Nút chụp 48–52 px và biểu tượng cất máy nằm trong vòng tròn 32 px. Cả bảy nút đều nhận chạm trên vùng ít nhất 44 × 44 px. Chọn một chấm để xem tên màu trong 1,5 giây. Vòng sáng chỉ màu đang dùng.
+
+Hai ca Chromium Low đạt trên máy dựng phần mềm sau 4859f20. Đã kiểm cả mép ngoài vùng chạm, đổi màu, zoom bằng nút và hai ngón, đảo tay, chụp, cất máy và trả dụng cụ. Chưa kiểm trên điện thoại thật.
+
+```sh
+npm run test:targeted -- --session photo132compact --workers 1 --suite tests/browser/memory-mobile.spec.ts --name '13.2 touch' --reason 'Compact mobile finder glass and verify 44px hit areas, swapped controls and preset labels'
+node_modules/.bin/eslint --max-warnings 0 src/ui/memories/Finder.tsx tests/browser/memory-mobile.spec.ts
+node_modules/.bin/tsc --noEmit
+```
+
 ## Nghiệm thu theo phạm vi
 
 | Mã | Kết quả trên Cloud |
@@ -30,7 +48,7 @@ Clip lấy trực tiếp từ các khung hình Chromium của bản production �
 
 ## Lệnh và kết quả
 
-Chỉ QA thay đổi 13.2 và các luồng chịu tác động trực tiếp theo yêu cầu chủ dự án, gồm bước bàn giao. Không chạy suite toàn game, test:changed, final, delta hoặc benchmark tổng. 9 ca unit, 3 ca Chromium và 1 ca chọn module, đếm mỗi ca một lần.
+Chỉ QA thay đổi 13.2 và các luồng chịu tác động trực tiếp theo yêu cầu chủ dự án, gồm bước bàn giao. Không chạy suite toàn game, test:changed, final, delta hoặc benchmark tổng. Tính cả lần thu gọn giao diện, đã kiểm 9 ca unit, 4 ca Chromium và 1 ca chọn module, đếm mỗi ca một lần.
 
 ```sh
 npm run test:targeted -- --session photo132 --workers 1 --suite tests/unit/memories.test.ts --name '13.2 camera' --reason 'Slot 7 migration, crop, metadata and notes'
@@ -50,7 +68,7 @@ npm run test:report -- --session photo132
 - Lần quan sát bằng SwiftShader hết thời gian chờ. Chuyển sang Chromium 156.0.8078.79 qua ANGLE, Mesa llvmpipe, `EGL_PLATFORM=surfaceless`, `LIBGL_ALWAYS_SOFTWARE=1`, `--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist`. Dùng đường dẫn Playwright cục bộ, không đổi runner. Hai lượt khởi tạo Vite trước đó vướng preview mở sẵn và khóa của PID đã dừng. Đã đóng preview và lưu khóa cũ ra ngoài dự án trước khi kiểm lại.
 - Khi main nhận PR #47, đưa thay đổi máy ảnh lên 3df3471. Dùng lại các ca unit ở trên do không đổi phần chúng kiểm. Hai lệnh browser dừng ở bước kiểm liên kết khi trang bằng chứng chưa được tạo. Đã tạo trang này. Một lần gọi desktop kèm `--base` bị từ chối do cờ này chỉ áp dụng cho final. Bỏ cờ đó và kiểm lại trên mã tích hợp bằng đúng chế độ targeted.
 
-- Mã tích hợp 0b531b0 đã đạt hai ca desktop (177,3 s và 98,3 s) và một ca cảm ứng (86,6 s). Lượt mobile cuối có kết quả Playwright `passed` trong `run-u5aFfU/chromium-independent-1/cases.json` và `.last-run.json`. Phiên Cloud bị ngắt trước khi runner ghi lượt đó vào báo cáo tổng. Lượt mobile trước khi cập nhật main có đủ báo cáo. Thời gian trên gồm các bước Playwright và chờ máy dựng phần mềm. Build, TypeScript, ESLint và kiểm liên kết đạt. Vite còn cảnh báo kích thước gói vượt 500 kB.
+- Mã tích hợp 0b531b0 đã đạt hai ca desktop (177,3 s và 98,3 s) và một ca cảm ứng (86,6 s). Lượt mobile tại 0b531b0 có kết quả Playwright `passed` trong `run-u5aFfU/chromium-independent-1/cases.json` và `.last-run.json`. Phiên Cloud bị ngắt trước khi runner ghi lượt đó vào báo cáo tổng. Lượt mobile trước khi cập nhật main có đủ báo cáo. Thời gian trên gồm các bước Playwright và chờ máy dựng phần mềm. Build, TypeScript, ESLint và kiểm liên kết đạt. Vite còn cảnh báo kích thước gói vượt 500 kB.
 
 ## Chi phí và giới hạn
 
@@ -58,7 +76,7 @@ So sánh kích thước tệp của hai bản Vite production. Cộng từng t�
 
 | Thành phần | main tại 3df3471 | 13.2 |
 |---|---:|---:|
-| JS và CSS gzip | 619.201 B | 658.521 B (+39.320 B) |
+| JS và CSS gzip | 619.201 B | 658.889 B (+39.688 B) |
 | Camera.glb | 0 | 244.208 B |
 | Nền sổ trống Album.webp | 0 | 300.442 B |
 | Lượt vẽ riêng cho dây kẹp trong cabin khi nhìn thấy | 0 | 0 khi rỗng, 2 khi treo 1–5 ảnh |
