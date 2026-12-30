@@ -158,10 +158,18 @@ export class Interaction {
   private resolve(pose: Pose, touch: boolean, help: boolean) {
     const previous = this.target?.id
     const line = this.farm?.fishing
-    this.target = this.farm?.fixtures.rest || this.farm?.fixtures.preview || this.farm?.farm.pendingCatch || (line && (line.phase !== 'Idle' ||
-      (this.slot === 5 && fishingSpot(pose)))) ? undefined :
-      this.picker.pick(pose, nearby(pose.x, pose.z), this.farm?.targets(this.dynamic) ?? this.dynamic,
+    const session = this.farm
+    this.target = undefined
+    if (!session?.fixtures.rest && !session?.fixtures.preview && !session?.farm.pendingCatch &&
+        (!line || (line.phase === 'Idle' && !(this.slot === 5 && fishingSpot(pose))))) {
+      const moving = session?.targets(this.dynamic) ?? this.dynamic
+      if (session && !this.slot && !session.creative && !session.serving && !session.decor.held &&
+          pose.grounded && session.cat.canPet && !session.cat.onSeat &&
+          Math.abs(session.cat.x - pose.x) < 2.5 && Math.abs(session.cat.z - pose.z) < 2.5)
+        moving.push(session.catTarget())
+      this.target = this.picker.pick(pose, nearby(pose.x, pose.z), moving,
         touch, previous, this.preferred, this.gathering?.id)
+    }
     this.suggested = help && this.target ? this.suggest(this.target) : 0
     if (previous !== this.target?.id || this.suggested !== this.shownSuggestion) this.shownSuggestion = 0
     if (this.noteId && this.noteId !== this.target?.id) {
@@ -178,6 +186,11 @@ export class Interaction {
     }
     const objects = this.farm?.fixtures
     const session = this.farm
+    if (session?.catNotice) {
+      this.message = session.catNotice
+      session.catNotice = this.noteId = ''
+      this.remaining = 2.4
+    }
     if (isPlotAction(command)) {
       // The camera may have moved since the click. Validate before changing
       // tools, then perform exactly one action in this same simulation tick.
@@ -238,10 +251,14 @@ export class Interaction {
       this.target = undefined
       this.remaining = 0
       if (!session?.writable || command === 'stand' || command === 'cancel') objects.leave(pose,!session?.writable)
-      else if (command === 'tea') objects.sip()
+      else if (session.cat.petTime >= 2 && !objects.rest?.leaving) {
+        if (command === 'tea') objects.sip()
+        else if (command === 'petCat' && !objects.drink && session.cat.onSeat && session.cat.canPet &&
+            session.careForCat('pet').ok) session.cat.pet(pose)
+      }
       return
     }
-    if (command === 'stand') return
+    if (command === 'stand' || command === 'petCat') return
     if (objects?.drink) {
       const cup = objects.drink
       this.resolve(pose, touch, false)
@@ -268,10 +285,10 @@ export class Interaction {
       } else if (objects.rest) {
         if (command === 'act') objects.leave(pose)
       } else {
-        objects.aim(pose)
-        if (command === 'rotate' && (aimId === undefined || aimId === this.aimId)) objects.rotate(pose)
+        objects.aim(pose, session?.cat)
+        if (command === 'rotate' && (aimId === undefined || aimId === this.aimId)) objects.rotate(pose, session?.cat)
         if (command === 'act' && (aimId === undefined || aimId === this.aimId)) {
-          this.message = objects.place(pose, this.lastPress)
+          this.message = objects.place(pose, this.lastPress, session?.cat)
           this.remaining = objects.preview ? 0 : 1.6
         }
       }
@@ -435,6 +452,9 @@ export class Interaction {
         this.farm.caring = gesture(this.gathering.intent, this.farm.farm.herd)
         this.remaining = 0
       }
+    } else if (session && body?.id === 'black-cat') {
+      this.remaining = 0
+      session.visit('cat')
     } else if (session && body === radioBody) {
       session.visit('radio')
     } else if (session && body && (body.kind === 'fixture' || body.kind === 'bench' || body.kind === 'bed' || teaTables.includes(body))) {
@@ -571,6 +591,8 @@ export class Interaction {
               ? this.plotRequirement(plotId) || ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
               : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem')
     return {
+      seatCat: !!objects?.relaxing && !!this.farm?.cat.onSeat && !!this.farm.cat.canPet,
+      stroking: !!objects?.relaxing && !!this.farm && this.farm.cat.petTime < 2,
       mealProgress: this.farm?.serving?.phase === 'active' ? this.farm.serving.elapsed / this.farm.serving.duration : 0,
       choosingDrink: !!objects?.drink && !objects.drink.kind,
       sipping: !!objects?.drink?.kind,
@@ -608,6 +630,7 @@ export class Interaction {
         objects?.drink ? objects.drink.kind ? 'Dừng · ' + (objects.drink.kind === 'tea' ? 'Trà nóng' : 'Cà phê') : '' :
         objects?.rest ? (objects.rest.body.kind === 'bed' ? 'Thức dậy' : 'Đứng lên') :
         objects?.preview ? objects.reason || 'Đặt khay hoa' :
+        body?.id === 'black-cat' ? 'Gặp mèo' :
         body && this.suggested
           ? 'Cầm ' + tools[this.suggested]!.toLowerCase() + ' · ' + body.label
           : activity === 'sleep'

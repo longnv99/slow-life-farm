@@ -1,0 +1,41 @@
+import { Quaternion, Vector3, type PerspectiveCamera } from 'three'
+import type { CatAgent } from '../companion/ai'
+import { land } from '../world/layout'
+import { createCatModel } from './cat'
+import type { Level } from './adaptive'
+
+export function companion() {
+  const model = createCatModel()
+  const { root } = model
+  // Adult house cat, approximately 27 cm at the shoulder.
+  root.scale.setScalar(1.16)
+  const offset = new Vector3(), inverse = new Quaternion()
+  let last = -Infinity, previous = -1
+  function update(cat: CatAgent, camera: PerspectiveCamera, level: Level, time: number) {
+    root.position.set(cat.x,cat.y,cat.z)
+    root.rotation.y = cat.yaw
+    // Conservative camera-space bounds. Do not skip a crown being followed
+    // by the hand when the player looks away in the middle of a stroke.
+    offset.set(cat.x, land.level + cat.y + .23, cat.z).sub(camera.position)
+    const distance = offset.lengthSq()
+    const low = level === 'low'
+    const lod = distance < (low ? 2.25 : level === 'medium' ? 16 : 36) ? 0 :
+      distance < (low ? 36 : 144) ? 1 : 2
+    offset.applyQuaternion(inverse.copy(camera.quaternion).invert())
+    const margin = .68
+    const height = -offset.z / camera.projectionMatrix.elements[5]!
+    const show = offset.z < margin && Math.abs(offset.y) < height + 2*margin &&
+      Math.abs(offset.x) < height*camera.aspect + 3*margin
+    root.visible = show || cat.petTime < 2
+    if (!root.visible) {
+      previous = -1
+      return
+    }
+    const dt = time - last
+    if (previous === lod && dt < (lod === 2 ? .2 : lod === 1 ? .05 : .001)) return
+    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed)
+    last = time
+    previous = lod
+  }
+  return {root, head:model.head, update, dispose:model.dispose}
+}

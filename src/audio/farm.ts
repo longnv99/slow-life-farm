@@ -1,3 +1,4 @@
+import { purr } from './purr'
 import { MenuMusic } from './menuMusic'
 import { Radio } from './radio'
 import { defaultMix, Mixer, type Mix } from './mixer'
@@ -43,6 +44,16 @@ const sounds = {
 } as const
 
 export class FarmAudio {
+  private rumble?: ReturnType<typeof purr>
+  catSound(volume: number) {
+    if (!volume || this.muted || !this.mix.sfx || !this.bus || this.context?.state !== 'running') {
+      this.rumble?.(0)
+      delete this.rumble
+      return
+    }
+    this.rumble ??= purr(this.context,this.bus.herd)
+    this.rumble(volume)
+  }
   private prepared?: AudioContext
   private context?: AudioContext
   private noise?: AudioBuffer
@@ -139,6 +150,7 @@ export class FarmAudio {
   }
 
   pause() {
+    this.catSound(0)
     this.menuMusic.pause()
     this.radio.suspend()
     this.stopServing()
@@ -146,6 +158,7 @@ export class FarmAudio {
   }
 
   dispose() {
+    this.catSound(0)
     this.menuMusic.dispose()
     this.radio.dispose()
     this.stopBlanket()

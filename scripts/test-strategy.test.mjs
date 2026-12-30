@@ -22,6 +22,16 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('13.1 cat logic, model and panel select companion and window seat journeys', () => {
+  for (const path of ['companion/bond.ts','companion/ai.ts','render/cat/index.ts','render/companion.ts','audio/purr.ts','ui/Companion.tsx','ui/companion.css']) {
+    const result = plan(['src/' + path])
+    assert.equal(result.tier, 'T2')
+    checkUnits(result, ['cat-navigation','cat-bond','cat-interaction','cat-model'])
+    includes(result, 'companion')
+    includes(result, 'lakeside')
+  }
+})
+
 test('PF-04 and REL-01 cover quality controls, hosting startup and save journeys', () => {
   const adaptive = plan(['src/render/adaptive.ts'])
   checkUnits(adaptive, ['graphics'])

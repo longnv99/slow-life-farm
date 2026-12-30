@@ -38,6 +38,7 @@ import { terrain } from './terrain'
 import { nature } from './nature'
 import { structures } from './structures'
 import { garden } from './garden'
+import { companion } from './companion'
 import { chickens } from './chickens'
 import { hands } from './hands'
 import { fishingSpot } from '../fishing/cast'
@@ -138,6 +139,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   useEffect(() => () => surface.dispose(), [surface])
   const highlight = useMemo(focusMark, [])
   const rig = useMemo(hands, [])
+  const pet = useMemo(companion, [])
+  useEffect(() => pet.dispose, [pet])
   const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(() => furniture(wood), [wood])
   const shelf = useMemo(() => displayCase(wood), [wood])
@@ -418,6 +421,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const care = session.caring
     flock.update(session, pose.current, sound, rig.care.palm, steady, steady || reductions.nature)
     if (camera instanceof PerspectiveCamera) {
+      const cat = session.cat
+      pet.update(cat, camera, profile.level, session.time)
+      const bySeat = session.fixtures.relaxing && cat.onSeat
+      const near = bySeat || (cat.x-eye.x)**2 + (cat.z-eye.z)**2 < 5
+      sound.catSound(blocked || opening || !near ? 0 : cat.petTime < 2.6 ? .13 :
+        bySeat && cat.mode === 'sleep' ? .054 : 0)
       // The pending decision pauses simulation. Only the view model lifts the fish.
       const showCatch = line.phase === 'Caught' && !document.hidden
       const quarter = Math.floor(rig.motion.rod.turn * 2 / Math.PI)
@@ -429,7 +438,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
         rig.uncover(wake.time)
       } else rig.update(camera, pose.current, session, interaction.slot, opening || (paused && !showCatch) ? 0 : dt, eye.breath, reductions.hands, landing,
         interaction.collecting, cabin.flowers, beds.nearest(session.effect, pose.current),
-        care && flock.anchor(care.intent.id, care.kind === 'pet'), grip, ornament)
+        care && flock.anchor(care.intent.id, care.kind === 'pet'), grip, ornament, pet.head)
       if (showCatch && rig.catchRig.lifting) invalidate()
       // The float can be offset from the logical line end near shore.
       if (!opening && !paused && rig.fishing.struggle) sound.play('struggle', rig.fishing.struggle)
@@ -540,6 +549,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
         <primitive object={effects.group} />
         <primitive object={beds.group} />
         <primitive object={flock.group} />
+        <primitive object={pet.root} />
         <primitive object={cabin.group} />
         <primitive object={shelf.group} />
         <primitive object={stove.group} />

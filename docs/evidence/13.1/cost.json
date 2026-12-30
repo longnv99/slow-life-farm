@@ -1,0 +1,90 @@
+{
+  "base": "bfc2f5f",
+  "assets": {
+    "client": {
+      "before": 1981949,
+      "after": 2014687,
+      "added": 32738
+    },
+    "clientGzip": {
+      "before": 596444,
+      "after": 608405,
+      "added": 11961
+    },
+    "locales": {
+      "before": 498129,
+      "after": 508352,
+      "added": 10223
+    },
+    "localesGzip": {
+      "before": 164547,
+      "after": 168046,
+      "added": 3499
+    },
+    "fonts": {
+      "before": 497504,
+      "after": 501436,
+      "added": 3932
+    },
+    "allText": {
+      "before": 2480078,
+      "after": 2523039,
+      "added": 42961
+    },
+    "allTextGzip": {
+      "before": 760991,
+      "after": 776451,
+      "added": 15460
+    }
+  },
+  "render": {
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "before": {
+      "calls": 73,
+      "triangles": 676427,
+      "geometries": 102,
+      "textures": 36
+    },
+    "after": {
+      "calls": 75,
+      "triangles": 688615,
+      "geometries": 102,
+      "textures": 36
+    },
+    "data": [
+      {
+        "bytes": 492208,
+        "attributes": [
+          90912,
+          60608,
+          90912,
+          90912,
+          30304,
+          30304
+        ],
+        "bones": 72,
+        "tex": 16384,
+        "tri": 11988
+      },
+      {
+        "bytes": 7008,
+        "attributes": [
+          1452,
+          1452,
+          968,
+          1936
+        ],
+        "tri": null
+      }
+    ],
+    "sample": {
+      "ms": 32.39999999990687,
+      "count": 900,
+      "thinks": 90,
+      "mode": "sleep"
+    },
+    "track": "Peace",
+    "playing": true,
+    "rumble": true
+  }
+}

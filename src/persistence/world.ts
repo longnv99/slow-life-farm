@@ -2,6 +2,7 @@ import { storage } from '../config'
 import { createFarm, validFarm, type Farm } from '../farm/farm'
 import { decode, type SaveRepository, type Snapshot } from './save'
 import { createHerd } from '../animals/herd'
+import { strayCat } from '../companion/bond'
 
 import { balance } from '../farm/config'
 import { emptyStock } from '../inventory/items'
@@ -93,15 +94,15 @@ function fromMarket(data: unknown) {
 }
 
 function fromExpansion(data: unknown) {
-  const old = data as Omit<Farm, 'homestead' | 'journal'> & { journal: Record<string, object> }
-  if (!old?.journal || Object.getPrototypeOf(old.journal) !== Object.prototype || 'homestead' in old)
+  const old = data as Omit<Farm, 'homestead' | 'journal' | 'cat'> & { journal: Record<string, object> }
+  if (!old?.journal || Object.getPrototypeOf(old.journal) !== Object.prototype || 'homestead' in old || 'cat' in old)
     throw Error('Invalid v5 world')
   const journal = Object.fromEntries(Object.entries(old.journal).map(([id, entry]) => {
     fields(entry, 'count kept sold cm kg')
     return [id, { ...entry, consumed: 0 }]
   }))
   return {
-    ...old, journal, homestead: emptyHomestead(),
+    ...old, journal, homestead: emptyHomestead(), cat: strayCat(),
     inventory: extendStock(old.inventory, v5Items, emptyStock()),
     storage: extendStock(old.storage, v5Items, emptyStock()),
   }
@@ -115,8 +116,14 @@ function fields(record: object, names: string) {
 }
 
 export function decodeWorld(raw: unknown) {
+  // v1.0.0 also used world v6. Supply only an absent extension, never
+  // replace a malformed record or mutate the previous/checkpoint snapshot.
+  const source = raw as Partial<Snapshot<Partial<Farm>>>
+  const data = source?.data
+  const legacy = source?.schemaVersion === 6 && data && typeof data === 'object' &&
+    !Array.isArray(data) && !('cat' in data)
   const snapshot = decode(
-    raw,
+    legacy ? { ...source, data: { ...data, cat: strayCat() } } : raw,
     validFarm,
     new Map<number, (data: unknown) => unknown>([
       [1, fromGarden],
@@ -131,7 +138,8 @@ export function decodeWorld(raw: unknown) {
   if (snapshot.revision >= Number.MAX_SAFE_INTEGER || snapshot.savedAt > 8.64e15)
     throw Error('Invalid world metadata')
   fields(raw as object, 'schemaVersion revision savedAt data')
-  fields(f, 'unlocks herd journal pendingCatch plots inventory storage money farmClock activeSeconds speed homestead')
+  fields(f, 'unlocks herd journal pendingCatch plots inventory storage money farmClock activeSeconds speed homestead cat')
+  fields(f.cat, 'adopted name bond')
   fields(f.homestead, 'crops recipes decorations')
   for (const placement of f.homestead.decorations) fields(placement, 'id slot rotation')
   fields(f.unlocks, 'outside greenhouse goat sheep cow')

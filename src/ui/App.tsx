@@ -1,3 +1,4 @@
+import { Companion, Paw } from './Companion'
 import { Player, Relax } from './Radio'
 import { NavIcon } from './cozy/Controls'
 import { eggCount, coinUnit, t, display, number } from './i18n/messages'
@@ -111,6 +112,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     decorating: false,
     choosingDrink: false,
     sipping: false,
+    seatCat: false,
+    stroking: false,
     manualLamp: false,
     gathering: 0,
     mealProgress: 0,
@@ -120,7 +123,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
-  type Panel = 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
+  type Panel = 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
   const [ingredient, setIngredient] = useState('')
   const [panel, setPanel] = useState<Panel | null>(null)
   const journal = panel === 'journal'
@@ -587,6 +590,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               last.decorating === next.decorating &&
               last.choosingDrink === next.choosingDrink &&
               last.sipping === next.sipping &&
+              last.seatCat === next.seatCat && last.stroking === next.stroking &&
               last.manualLamp === next.manualLamp &&
               last.usingTool === next.usingTool &&
               last.activity === next.activity &&
@@ -743,7 +747,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         !line && !plot && !animal && hud.slot !== 2 && !hud.placing && !hud.decorating &&
         !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
         <Tutorial touch={touch && !locked} controls={controls} step={tour} change={setTour} locked={locked}/>}
-      {playing && !stopped && relaxing && <Relax input={input} radio={sound.radio} sipping={hud.sipping}
+      {playing && !stopped && relaxing && <Relax seatCat={hud.seatCat} stroking={hud.stroking} input={input} radio={sound.radio} sipping={hud.sipping}
         dialog={radioOpen || portrait} open={()=>setRadioOpen(true)}/>}
       {playing && !stopped && radioOpen && <Player radio={sound.radio} low={quality==='Thấp' || compact}
         close={()=>setRadioOpen(false)}/>}
@@ -914,7 +918,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </>}
       <dialog
         ref={dialog}
-        className={panel === 'language' ? 'cozy languages' : panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
+        className={panel === 'cat' ? 'cozy cat-panel' : panel === 'language' ? 'cozy languages' : panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
           panel === 'keys' ? 'cozy sheet keys' :
           panel === 'return' || panel === 'new' || panel === 'about' || (opening && session.status === 'ready') ? 'cozy question' :
           journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? (ingredient ? 'cozy market' : 'cozy sheet cook') :
@@ -932,7 +936,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <h2 id="pause-heading">{t("Tạm dừng")}</h2>
           <p>{t("Tiếp tục từ cảnh đang xem.")}</p>
           <button className="primary resume" onClick={resume}>{t("Tiếp tục")}</button>
-        </> : panel === 'language' ? <Language back={back}/> : panel === 'new' ? (
+        </> : panel === 'cat' ? <Companion session={session} eye={wake.pose.current} close={resume}/> : panel === 'language' ? <Language back={back}/> : panel === 'new' ? (
           <div aria-busy={starting}>
             <Warning/><h2 id="pause-heading">{t("Tạo nông trại mới?")}</h2>
             <p>{display(startError?'Không thể thay bản lưu. Hãy kiểm tra dung lượng và các thẻ đang mở.':'Nông trại hiện tại sẽ bị thay thế. Cài đặt trên máy vẫn được giữ nguyên.')}</p>
@@ -1013,10 +1017,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
                 .map(([id, icon, title])=><button key={id} data-return={id} onClick={()=>visit(id)}>
                   <Picture name={icon}/>{display(title)}</button>)}
             </div>
-            <button className="primary resume" onClick={resume}>
+            <div className={farm.cat.bond && session.writable ? 'cat-resume' : 'resume-only'}>
+              {farm.cat.bond > 0 && session.writable && <button onClick={()=>{session.callCat(wake.pose.current);resume()}}>
+                <Paw/>{t('Gọi mèo')}
+              </button>}
+              <button className="primary resume" onClick={resume}>
               {compact ? <Picture name="playGold"/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l15-9Z"/></svg>}
               {t("Tiếp tục")}
-            </button>
+              </button>
+            </div>
           </>
         )}
       </dialog>

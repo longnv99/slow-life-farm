@@ -1,5 +1,13 @@
 # Asset manifest
 
+## 13.1 · Black Cat Companion
+
+[Thân, đuôi, chân](../src/render/cat/body.ts), [mắt hổ phách, tai, vòng cổ và chuông](../src/render/cat/face.ts) dựng bằng mã trong dự án. [Model và chuyển động](../src/render/cat/index.ts) dùng một lưới có xương, ba mức chi tiết và bóng tiếp xúc tô bằng màu đỉnh. Dùng lại [vân lông thủ tục 128 × 128](../src/render/animalBatch.ts) và [tay góc nhìn thứ nhất](../src/render/careRig.ts).
+
+[Tiếng rừ rừ](../src/audio/purr.ts) tổng hợp tại máy bằng Web Audio, mono 12 kHz, chu kỳ 3 giây. [Dấu chân mèo](../src/ui/Companion.tsx) là SVG nội tuyến. Không nhập model, mẫu âm hay nhạc mới. [Ảnh và video review](evidence/13.1/README.md) nằm ngoài bản dựng game.
+
+[Phông và SHA-256](evidence/13.1/fonts.json) · Fontsource 6.0.0, SIL OFL 1.1. Giữ toàn bộ ký tự cũ, thêm 9 ký tự Zen Maru Gothic 500, 7 ký tự Jua 400 và 16 ký tự ZCOOL KuaiLe 400. Tổng tăng 3.932 byte WOFF2. Dấu phẩy và dấu chấm than trong bản tiếng Hàn dùng Mali có sẵn.
+
 ## v1.0.0 · README
 
 [English title screen](images/slow-life.webp) captured from the production build at 1440 × 810, V2, DPR 1. This WebP is documentation only and stays outside the game bundle.

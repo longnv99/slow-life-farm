@@ -9,7 +9,7 @@ export function isPlotAction(command: Command | undefined): command is PlotActio
   return typeof command === 'string' && command.startsWith('plot:')
 }
 
-export type Command = PlotAction | 'stand' | 'act' | 'putAway' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'autoLight' | number | { supply: Supply }
+export type Command = PlotAction | 'petCat' | 'stand' | 'act' | 'putAway' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'autoLight' | number | { supply: Supply }
 
 export const supplies: Supply[] = [...varieties, 'fertilizer']
 export function nextSupply(current: Supply, direction = 1) {

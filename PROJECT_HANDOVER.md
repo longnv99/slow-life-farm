@@ -1,5 +1,11 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D164 · 13.1 · Black Cat Companion
+
+Nhánh `feature/13.1-black-cat-companion` từ `bfc2f5f` sau PR #45, hướng tới v1.1.0. [Cách chơi](phases/13.1-black-cat-companion.md) · [Góc nhìn, clip, QA, chi phí và giới hạn](docs/evidence/13.1/README.md). Dùng bàn tay gặp mèo ở hiên. Từ 40/100 có thể nhận nuôi và đổi tên gợi ý Bug. Để cửa mở cho mèo nếu ngồi trong nhà khi mèo ở ngoài. Ghế chỉ hiện nút vuốt khi mèo đã yên vị. Radio, trà và góc nhìn dùng điều khiển cũ.
+
+Đọc world v6 của v1.0.0 bằng cách thêm quan hệ mặc định khi thiếu. Bộ đọc v1.0.0 cũ không hiểu dữ liệu mới, hãy giữ tệp xuất cũ nếu cần quay lại. Không có phạt vắng mặt. Deployment, phiên bản và các gate cũ không thay đổi. Development Acceptance chờ review phần 13.1. Release Acceptance PARTIAL. Cần đối chiếu tai nghe, cảm ứng, bàn phím và chi phí khung hình trên máy thật trước phát hành. Chưa giao 13.2.
+
 ## D163 · v1.0.0 · First web release
 
 Base `2e58c59` after PR #44. [Release notes and QA limits](docs/releases/v1.0.0.md) · [English README](README.md) · [Vietnamese player guide](docs/PLAYING.vi.md). The owner approved release with the stated QA limits. Keep the save format at world v6 and track outstanding hardware checks separately.

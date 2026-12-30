@@ -450,6 +450,7 @@ export function hands() {
     animal?: Object3D,
     serving?: ServingGrip,
     ornament?: Object3D,
+    catHead?: Object3D,
   ) {
     let free = Infinity
     for (const b of session.obstacles) free = Math.min(free, distance(camera, b))
@@ -473,7 +474,12 @@ export function hands() {
       collecting,
     )
     const shown = motion.slot
-    body.visible = (!session.fixtures.rest || !!serving) && (session.fishing.phase !== 'Caught' || shown === 5)
+    const stroking = catHead && shown === 0 && slot === 0 && !serving && !session.decor.held &&
+      session.cat.petTime < 2 && (session.fixtures.rest
+        ? session.fixtures.relaxing && session.cat.onSeat && !session.fixtures.rest.leaving
+        : !session.cat.onSeat && session.cat.mode === 'rub' &&
+          (session.cat.x-camera.position.x)**2 + (session.cat.z-camera.position.z)**2 < 2.5**2)
+    body.visible = (!session.fixtures.rest || !!serving || !!stroking) && (session.fishing.phase !== 'Caught' || shown === 5)
     body.position.copy(camera.position)
     // Observe the load from above when looking down. Only aim a raised
     // implement with the eyes. Hanging loads remain vertical in world space.
@@ -553,6 +559,7 @@ export function hands() {
     basket.update(session.previewEffect, session.time, shown === 4 ? session.effect : undefined, gardening.fruit)
     if (shown === 0) interior(session, dt, steady, pitch, flowers, serving, ornament)
     else hideCarried()
+    if (stroking) care.strokeCat(catHead,session.cat.petTime,steady)
     left.finish(dt)
     right.finish(dt)
   }

@@ -1,3 +1,4 @@
+import { CatAgent } from '../companion/ai'
 import { purchase, type Purchase } from './expansion'
 import { knownAnimal } from '../animals/herd'
 import { species } from '../animals/config'
@@ -13,6 +14,7 @@ import type { EnvironmentSnapshot } from '../core/environment'
 import { Agent } from '../animals/ai'
 import { gesture, type Gesture } from '../animals/gesture'
 import { collect, tend } from '../animals/actions'
+import { befriend, catCare, type CatAction } from '../companion/bond'
 import type { Pose } from '../world/navigation'
 import { Contacts, type Intent } from '../world/contact'
 import { bodies, generator, type Body } from '../world/layout'
@@ -21,7 +23,7 @@ import { prepare, type Serving, type MealOrder } from './cooking'
 import { Decor, type Ornament } from '../world/decor'
 import { meals } from './homestead'
 
-type Panel = 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor'
+type Panel = 'cat' | 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor'
 
 export type Effect = {
   id: string
@@ -33,6 +35,32 @@ export type Effect = {
   intent?: Intent
 }
 export class FarmSession {
+  cat = new CatAgent()
+  catNotice = ''
+  callCat(eye: Pose) {
+    if (!this.writable || !this.farm.cat.bond) return
+    const answer = this.cat.call(eye, this.fixtures, this.obstacles)
+    this.catNotice = answer === 'called' ? 'Mèo đang tới' :
+      answer === 'door' ? 'Hãy mở cửa cho mèo' : 'Mèo chưa tìm được đường tới đây'
+  }
+
+  private readonly bobber = { x: 0, z: 0 }
+  private readonly catBody: Body = { kind: 'animal', id: 'black-cat', label: 'Mèo đen',
+    x: 0, z: 0, w: .32, d: .54, h: .4 }
+
+  // Pickable only with a free hand. Never part of the player's collision set.
+  catTarget() {
+    const b = this.catBody, cat = this.cat
+    b.x = cat.x
+    b.z = cat.z
+    b.base = cat.y
+    b.yaw = cat.yaw
+    const resting = cat.pose === 'sleep' || cat.pose === 'curl'
+    b.w = resting ? .4 : .32
+    b.h = resting ? .23 : .4
+    return b
+  }
+
   readonly contacts = new Contacts()
   farm = createFarm()
   // Seed once before the scene mounts. Renderer UUIDs and audio variations
@@ -90,6 +118,8 @@ export class FarmSession {
         this.revision = saved.revision
       }
       this.fixtures.gate.reset(this.farm.herd.open)
+      this.cat = new CatAgent(this.farm.cat)
+      this.nextCatCare.feed = this.nextCatCare.pet = 0
       this.committed = this.farm
       this.loaded = true
       this.status = this.repository.readOnly ? 'locked' : 'ready'
@@ -223,10 +253,20 @@ export class FarmSession {
     if (this.caring && this.time - this.caring.intent.start > this.caring.duration + .48)
       this.caring = undefined
     if (eye) {
-      this.fixtures.step(seconds, this.time, eye, this.agents, this.farm.herd.open)
+      this.fixtures.step(seconds, this.time, eye, this.agents, this.farm.herd.open, this.cat)
       let herd = this.farm.herd
       const sky = typeof sample === 'string' ? { night, rain: weather === 'rain' } : sample
       for (const agent of this.agents) herd = agent.step(herd, this.agents, eye, sky, this.tick, seconds, this.gate)
+      const f = this.fishing
+      const afloat = f.phase === 'Waiting' || f.phase === 'Bite' || f.phase === 'Reeling'
+      if (afloat) {
+        const s = Math.sin(f.origin.yaw), c = Math.cos(f.origin.yaw)
+        const reach = 1.75 + (f.cast - 1.75) * f.distance / f.cast
+        this.bobber.x = f.origin.x - reach*s + f.side*c
+        this.bobber.z = f.origin.z - reach*c - f.side*s
+      }
+      this.cat.step(seconds, eye, sky, this.farm.cat, this.fixtures, this.obstacles, this.agents,
+        afloat ? this.bobber : undefined)
       this.tick++
       if (herd !== this.farm.herd) {
         this.farm = { ...this.farm, herd }
@@ -356,6 +396,24 @@ export class FarmSession {
       return 'Chừa lối cho cổng trượt'
     }
     return this.apply(intent, result, undefined, eye)
+  }
+
+  // Ignore duplicate taps using active time only. A full bond still allows
+  // gestures and sounds, without an unnecessary write for every stroke.
+  private nextCatCare = { feed: 0, pet: 0 }
+  careForCat(action: CatAction, name = ''): Result {
+    if (!this.writable || this.serving || this.decor.held)
+      return { ok: false, message: 'Giao dịch đã thay đổi' }
+    if (action !== 'adopt' && this.time < this.nextCatCare[action])
+      return { ok: false, message: action === 'feed' ? 'Mèo vẫn còn no' : 'Mèo đang rừ rừ' }
+    const result = befriend(this.farm, action, name)
+    if (!result.ok) return result
+    if (action !== 'adopt') this.nextCatCare[action] = this.time + catCare[action].cooldown
+    if (result.farm !== this.farm) {
+      this.farm = result.farm
+      this.changed(true)
+    }
+    return result
   }
 
   changeSpeed(speed: Speed) {
@@ -561,6 +619,7 @@ export class FarmSession {
       this.contacts.settle(this.contacts.snapshot(), null, this.time)
       this.stopPresentation()
       if (this.beforeDecision) this.farm = this.beforeDecision
+      if (this.farm.cat !== this.committed.cat) this.farm = { ...this.farm, cat: this.committed.cat }
       this.beforeDecision = undefined
       this.savingCatch = false
       this.fishing.restore(this.farm.pendingCatch)

@@ -1,5 +1,11 @@
 # Known issues
 
+## D164 · 13.1 · Mèo bên ghế cửa sổ · UNVERIFIED trên máy thật
+
+[Bản dựng và bằng chứng 13.1](evidence/13.1/README.md). Trước phát hành, QA cần kiểm bàn phím đặt tên, phông chữ Nhật, Hàn, Trung và vùng chạm vuốt ve trên Chrome Android và Safari iOS nằm ngang. Kiểm mức tiếng rừ rừ khi mở radio và thời gian khung lúc mèo chạy tới, nhảy lên ghế trên điện thoại cấu hình thấp. WebGL phần mềm không cho biết chi phí GPU trên máy thật.
+
+Game đọc được bản lưu v1.0.0. Nếu cần quay lại v1.0.0, hãy giữ tệp đã xuất trước khi nâng cấp vì phiên bản cũ từ chối trường `cat`.
+
 ## v1.0.0 · Web release limits
 
 [QA scope](releases/v1.0.0.md) · The launch checks used Chromium with software WebGL. Check touch input, rotation, audio and layout on real Android and iOS devices. Hardware frame times, extended play and the full regression suite remain unverified for this release. Prior issues below retain their recorded status.
