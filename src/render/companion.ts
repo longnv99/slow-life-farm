@@ -34,7 +34,7 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
     const dt = time - last
     const interval = lod === 2 ? (cat.speed > 1.35 ? .1 : .2) : lod === 1 ? .05 : .001
     if (previous === lod && dt + 1e-6 < interval) return
-    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth)
+    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth, cat.elapsed)
     travel = cat.travel
     last = time
     previous = lod

@@ -12,7 +12,7 @@ const unit = .043
 const { clamp, smoothstep } = MathUtils
 const down = new Vector3(0, -1, 0)
 
-export function body(root: Group, buffer: ArrayBuffer, coat: Texture, band: Group, { skull, ears, mouth }: ReturnType<typeof face>) {
+export function body(root: Group, buffer: ArrayBuffer, coat: Texture, band: Group, { skull, ears, mouth, tongue }: ReturnType<typeof face>) {
   // The loader cache owns the source image. Dispose only our own texture.
   const map = coat.clone()
   map.colorSpace = SRGBColorSpace
@@ -25,6 +25,7 @@ export function body(root: Group, buffer: ArrayBuffer, coat: Texture, band: Grou
   const trimUV = trim.getAttribute('uv')
   const bones = skin.skeleton.bones.slice()
   bones.find(bone => bone.parent === mouth)!.name = 'Mouth'
+  bones.find(bone => bone.parent === tongue)!.name = 'Tongue'
   const neck = bones.findIndex(bone => bone.parent === band)
   const inverses = skin.skeleton.boneInverses.slice()
   function attach(parent: Group, x: number, y: number, z: number) {

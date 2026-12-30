@@ -4,7 +4,9 @@
 
 [Bản dựng và bằng chứng 13.1](evidence/13.1/README.md). Trước phát hành, QA cần kiểm bàn phím đặt tên, phông chữ Nhật, Hàn, Trung và vùng chạm vuốt ve trên Chrome Android và Safari iOS nằm ngang. Kiểm tiếng meo, tiếng ngáy, chuyển động hàm và mức tiếng rừ rừ khi mở radio và thời gian khung lúc mèo chạy tới, nhảy lên ghế trên điện thoại cấu hình thấp. WebGL phần mềm không cho biết chi phí GPU trên máy thật.
 
-Khi ghi hình chậm bản thử `3fd956e` bằng WebGL phần mềm, bộ ghi nhận 2/203 mẫu báo ngừng phát sau khi vuốt, rồi radio tự phát tiếp. Đang lặp bài Peace. [Chi tiết và giới hạn phép đo](evidence/13.1/README.md). Khi đối chiếu trên thiết bị, kiểm lúc lặp bài với cả trạng thái chờ và thời gian phát thực của phần tử media. Ca chạm trên Mobile Low qua cả lúc vuốt và uống trà.
+Khi kiểm [các hoạt động mới](evidence/13.1/habits.md) trên điện thoại cấu hình thấp, quan sát điểm chạm giữa chân và má, hai chân luân phiên nhào đệm và chuyển động khi đổi khoảng cách hiển thị. Đo thời gian khung hình trên máy thật.
+
+Khi ghi hình chậm bản thử `3fd956e` bằng WebGL phần mềm, bộ ghi nhận 2/203 mẫu báo ngừng phát sau khi vuốt, rồi radio tự phát tiếp. Đang lặp bài Peace. [Lượt ghi nhào đệm](evidence/13.1/habits.md) có 1/175 khung báo chờ khi bài về giây 0 trước lúc vuốt. Khung tiếp theo báo đang phát. [Chi tiết và giới hạn phép đo](evidence/13.1/README.md). Khi đối chiếu trên thiết bị, kiểm lúc lặp bài với cả trạng thái chờ và thời gian phát thực của phần tử media. Ca chạm trên Mobile Low qua cả lúc vuốt và uống trà.
 
 Game đọc được bản lưu v1.0.0. Nếu cần quay lại v1.0.0, hãy giữ tệp đã xuất trước khi nâng cấp vì phiên bản cũ từ chối trường `cat`.
 

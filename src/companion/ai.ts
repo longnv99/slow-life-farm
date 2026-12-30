@@ -5,6 +5,7 @@ import type { Fixtures, Panel } from '../world/fixtures'
 import { groundAt } from '../world/ground'
 import { generator, type Body, type Point } from '../world/layout'
 import type { Pose } from '../world/navigation'
+import { habits, type Habit } from './habits'
 import type { CatBond } from './bond'
 import { catGround, clear, distance, route, type Blocker } from './navigation'
 
@@ -28,7 +29,7 @@ const exits = [0, .6, -.6, 1.18, -1.18, 1.53, -1.53]
 const offsets = [0, .87, -.87, 1.72, -1.72, 2.45, -2.45, Math.PI]
 
 type Journey = 'wander' | 'greet' | 'call' | 'door' | 'shelter' | 'seat' | 'pier' | 'yield'
-type Activity = Journey | 'watch' | 'sit' | 'sun' | 'rest' | 'sleep' | 'fish' |
+type Activity = Journey | Habit | 'watch' | 'sit' | 'sun' | 'rest' | 'sleep' | 'fish' |
   'eat' | 'rub' | 'up' | 'down' | 'settle' | 'curl' | 'wait'
 type Bond = Pick<CatBond, 'adopted' | 'bond'>
 
@@ -54,6 +55,10 @@ export class CatAgent {
   private duration = 16
   private seatTime = 0
   private away = false
+  private wakeOnLanding = false
+  private sitAgain = 0
+  private quietTime = 5
+  private washAgain = 0
   private calling = 0
   private decision = 0
   private stalled = 0
@@ -80,6 +85,7 @@ export class CatAgent {
     if (this.onSeat && this.petTime < 2) return 'snuggle'
     if (this.speed > .01) return this.speed > 1.35 ? 'run' : 'walk'
     switch (this.mode) {
+      case 'yawn': case 'stretch': case 'groom': case 'knead':
       case 'eat': case 'rub': case 'sleep': return this.mode
       case 'rest': case 'sun': case 'curl': return 'curl'
       case 'sit': case 'watch': case 'wait': case 'fish': case 'settle': return 'sit'
@@ -93,6 +99,15 @@ export class CatAgent {
     this.duration = seconds
     this.path.length = 0
     this.blocker.radius = 0
+  }
+
+  private pauseFor(habit: Habit) {
+    // An idle gesture fits into the existing pause, including the first
+    // long stay by the porch. Preserve time to approach the stray.
+    this.sitAgain = this.mode === 'sit' ? Math.max(2, this.duration - this.elapsed - habits[habit]) : 2
+    this.set(habit, habits[habit])
+    if (habit === 'groom') this.washAgain = 35
+    if (habit === 'groom' || habit === 'yawn') this.quietTime = 25 + this.random()*22
   }
 
   pet(eye?: Point) {
@@ -146,7 +161,11 @@ export class CatAgent {
   }
 
   call(eye: Pose, f: Fixtures, bodies: readonly Body[]) {
-    if (this.onSeat || this.jumping) return 'called'
+    if (this.onSeat || this.jumping) {
+      // Never steer mid-air. Honour a call as soon as all four paws land.
+      if (!seated(f)) this.calling = 50
+      return 'called'
+    }
     this.calling = 50
     this.retry = 0
     if (this.closed(eye, f)) {
@@ -198,18 +217,23 @@ export class CatAgent {
         if (landing && this.petTime >= 2) {
           this.launch = landing
           this.facing = facing(this, landing)
+          this.wakeOnLanding = this.mode === 'sleep'
           this.onSeat = false
           this.set('down')
         }
-      } else if (this.mode === 'settle' && this.elapsed > 1.15) {
+      } else if (this.mode === 'settle' && this.elapsed > .95) {
+        this.pauseFor('knead')
+      } else if (this.mode === 'knead' && this.elapsed >= this.duration) {
         this.facing = catSeat.yaw
         this.set('curl')
-      } else if (this.mode === 'curl' && this.elapsed > 1.6) this.set('sleep')
+      } else if (this.mode === 'curl' && this.elapsed > 1.45) this.set('sleep')
       return
     }
     if (this.mode === 'rub' || this.mode === 'eat') {
       if (this.elapsed < this.duration) return
-      this.set('watch', 7)
+      if (this.mode === 'eat' && this.washAgain <= 0 && !sky.night && (!sky.rain || indoors(this)))
+        this.pauseFor('groom')
+      else this.set('watch', 7)
     }
     if (this.mode !== 'yield') {
       for (const panel of f.panels) {
@@ -228,10 +252,6 @@ export class CatAgent {
       this.retry = 1.5
       return
     }
-    if (this.mode === 'seat' && !seated(f)) {
-      this.calling = 0
-      this.set('sit', 1)
-    }
     if (this.calling > 0 || (bond.adopted && this.seatTime > 3.2)) {
       if (this.closed(eye, f)) {
         if (this.mode !== 'door' && this.mode !== 'wait')
@@ -246,6 +266,14 @@ export class CatAgent {
       // A downpour cuts a long greeting short, even on the way home.
       if (this.elapsed < (sky.night || sky.rain ? 1.2 : this.duration)) return
     }
+    // The cushion is too small for a full stretch. Wake on the floor
+    // after the dismount, or in place at dawn. Calls and yielding win.
+    if (this.mode === 'sleep' && !sky.night) {
+      this.pauseFor('stretch')
+      return
+    }
+    if (this.mode === 'stretch' && this.elapsed < this.duration) return
+    if (this.mode === 'groom' && this.elapsed < this.duration && !sky.night && indoors(this)) return
     if (sky.night || sky.rain) {
       const spots = indoors(this) ? houseSpots : porchSpots
       let nest = spots[0]!
@@ -266,7 +294,7 @@ export class CatAgent {
       }
       return
     }
-    if (this.mode === 'rest' || this.mode === 'sleep') this.set('sit', 1)
+    if (this.mode === 'rest') this.set('sit', 1)
     if (bond.adopted && bobber && eye.z < -11 && Math.abs(eye.x) < 1.25 && !this.closed(eye, f)) {
       if (this.mode === 'fish') this.facing = facing(this, bobber)
       else if (this.mode !== 'pier') {
@@ -279,7 +307,15 @@ export class CatAgent {
       this.away = false
       if (this.approach(eye, 'greet', bodies)) return
     }
+    if (this.mode === 'sit' && this.elapsed > 2 && this.quietTime <= 0) {
+      this.pauseFor(this.washAgain <= 0 && this.random() > .55 ? 'groom' : 'yawn')
+      return
+    }
     if (this.path.length || this.elapsed < this.duration) return
+    if (this.mode === 'groom' || this.mode === 'yawn') {
+      this.set('sit', this.sitAgain)
+      return
+    }
     // At neutral affinity roughly three decisions in ten are social. An
     // unadopted stray stays near the porch long enough to be discovered.
     if (near < 14 && !this.closed(eye, f) && this.random() < .20 + bond.bond*.002) {
@@ -306,7 +342,9 @@ export class CatAgent {
     this.y = catSeat.y*s + 1.56*s*(1-s)
     if (this.jumpProgress === 1) {
       this.onSeat = up
-      this.set(up ? 'settle' : 'sit', 2)
+      if (!up && this.wakeOnLanding && this.calling <= 0) this.pauseFor('stretch')
+      else this.set(up ? 'settle' : 'sit', 2)
+      this.wakeOnLanding = false
       if (up) this.facing = facing(this, windowEye)
     }
   }
@@ -361,11 +399,18 @@ export class CatAgent {
     this.elapsed += dt
     this.petTime += dt
     this.replyTime += dt
+    this.quietTime -= dt
+    this.washAgain -= dt
     this.retry -= dt
     this.calling -= dt
     this.decision -= dt
     const relaxing = seated(f)
     this.seatTime = relaxing ? this.seatTime+dt : 0
+    // A player can get up between two decisions, even on the last step.
+    if (this.mode === 'seat' && !relaxing) {
+      this.calling = 0
+      this.set('sit', 1)
+    }
     if (!this.jumping && this.decision <= 0) {
       this.think(eye, sky, bond, f, bodies, bobber)
       const far = distance(this, eye) > 14

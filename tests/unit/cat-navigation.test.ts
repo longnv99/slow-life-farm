@@ -150,6 +150,11 @@ it('13.1 cat waits before joining the window seat, jumps continuously, curls, sl
     const { x, y, z, yaw } = cat
     advance(dt)
     poses.add(cat.pose)
+    if (cat.pose === 'knead') {
+      expect(cat.canPet).toBe(false)
+      expect(cat.y).toBeCloseTo(catSeat.y)
+    }
+    if (cat.pose === 'stretch') expect(cat.y).toBe(0)
     apex = Math.max(apex, cat.y)
     maxTravel = Math.max(maxTravel, Math.hypot(cat.x-x, cat.z-z, cat.y-y))
     if (cat.jumpProgress > .15 && cat.jumpProgress < .85)
@@ -161,7 +166,9 @@ it('13.1 cat waits before joining the window seat, jumps continuously, curls, sl
   expect(maxTravel).toBeLessThan(.1)
   expect(apex).toBeGreaterThan(catSeat.y+.09)
   expect(poses).toContain('jump')
+  expect(poses).toContain('knead')
   expect(poses).toContain('curl')
+  expect(poses).not.toContain('stretch')
   expect(cat).toMatchObject({ x:catSeat.x, z:catSeat.z, pose:'sleep', onSeat:true })
   cat.pet(eye)
   expect(cat.pose).toBe('snuggle')
@@ -170,8 +177,79 @@ it('13.1 cat waits before joining the window seat, jumps continuously, curls, sl
   f.leave(eye)
   for (let i = 0; i < 180; i++) follow()
   expect(inAirTurn).toBe(0)
+  expect(cat.pose).toBe('stretch')
   expect(cat.onSeat).toBe(false)
   expect(cat.y).toBe(0)
   expect(distance(eye, cat)).toBeGreaterThan(.55)
   expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+})
+
+it('13.1 cat habits keep a yawning stray by the porch and allow touch to interrupt washing', () => {
+  const { cat, eye, advance } = scene(false)
+  const start = { x:cat.x, z:cat.z }
+  advance(5.5)
+  expect(cat.pose).toBe('yawn')
+  advance(9.5)
+  expect(cat.pose).toBe('sit')
+  expect(distance(cat, start)).toBe(0)
+  cat.feed(eye)
+  advance(3)
+  expect(cat.pose).toBe('groom')
+  cat.pet(eye)
+  expect(cat.pose).toBe('rub')
+})
+
+it('13.1 cat habits let a sheltered cat wash once after a meal and answer a call', () => {
+  const { cat, eye, advance, sky, f, obstacles } = scene()
+  sky.rain = true
+  cat.feed(eye)
+  advance(4)
+  expect(cat.pose).toBe('groom')
+  expect(cat.call(eye, f, obstacles)).toBe('called')
+  expect(cat.mode).toBe('call')
+  sky.rain = false
+  cat.feed(eye)
+  advance(3)
+  expect(cat.mode).toBe('watch')
+  sky.night = true
+  advance(3)
+  expect(cat.pose).toBe('sleep')
+  sky.night = false
+  advance(1)
+  expect(cat.pose).toBe('stretch')
+  advance(3)
+  expect(cat.pose).not.toBe('stretch')
+})
+
+it('13.1 cat habits cancel a visit before takeoff and leave mid-knead without a waking stretch', () => {
+  for (const mode of ['seat', 'knead'] as const) {
+    const { cat, eye, f, advance } = scene()
+    Object.assign(eye, { x:-1.43, z:3.79 })
+    f.use(bodies.find(b => b.id === 'window-seat')!, eye, [], 1)
+    for (let i = 0; i < 720 && cat.mode !== mode; i++) advance(dt)
+    expect(cat.mode).toBe(mode)
+    f.leave(eye)
+    advance(dt)
+    expect(cat.mode).not.toBe('seat')
+    advance(2)
+    expect(cat.onSeat || cat.jumping).toBe(false)
+    expect(cat.pose).not.toBe('stretch')
+  }
+})
+
+it('13.1 cat habits honour a call made during dismount without steering in flight', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  Object.assign(eye, { x:-1.43, z:3.79 })
+  f.use(bodies.find(b => b.id === 'window-seat')!, eye, [], 1)
+  advance(12)
+  expect(cat.pose).toBe('sleep')
+  f.leave(eye)
+  for (let i = 0; i < 120 && cat.jumpProgress < .3; i++) advance(dt)
+  expect(cat.mode).toBe('down')
+  const yaw = cat.yaw
+  expect(cat.call(eye, f, obstacles)).toBe('called')
+  advance(.1)
+  expect(cat.yaw).toBe(yaw)
+  advance(.75)
+  expect(cat.mode).toBe('call')
 })

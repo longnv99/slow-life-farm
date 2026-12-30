@@ -156,21 +156,27 @@ test.describe('13.1 landscape Low',()=>{
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
     await cdp.detach()
     await expect.poll(async()=>(await view(page)).yaw).toBeLessThan(before.yaw-.75)
-    await hitButton(page,'Vuốt ve',true)
+    // The camera can finish moving before the auto-hidden bar fades in.
+    // Wake it on the canvas and wait for the same visible targets a player
+    // would see. Still require native touch at the unobstructed centre.
+    async function seatAction(name:string) {
+      await page.touchscreen.tap(330,170)
+      await expect(page.locator('.relax')).toHaveCSS('opacity','1')
+      await hitButton(page,name,true)
+    }
+    await seatAction('Vuốt ve')
     await expect(cat).toBeDisabled()
     await expect(page.locator('.relax [aria-label="Uống trà"]')).toBeDisabled()
     await expect.poll(async()=>(await snapshot(page))?.data.cat.bond).toBe(55)
     await expect(cat).toBeEnabled({timeout:75000})
     expect(await playing()).toBe(true)
     await page.screenshot({path:info.outputPath('seated.png')})
-    await page.touchscreen.tap(330,170)
-    await hitButton(page,'Uống trà',true)
+    await seatAction('Uống trà')
     await expect(cat).toBeDisabled()
     await expect(cat).toBeEnabled({timeout:90000})
     expect((await view(page)).yaw).toBeCloseTo(before.yaw-.933,2)
     expect(await playing()).toBe(true)
-    await page.touchscreen.tap(330,170)
-    await hitButton(page,'Đứng lên',true)
+    await seatAction('Đứng lên')
     await expect(page.locator('footer')).toBeVisible({timeout:25000})
     expect(errors).toEqual([])
   })

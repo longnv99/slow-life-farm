@@ -64,12 +64,10 @@ function whiskers(p: Coat, side: number) {
 
 // Two lobes sit just beneath the whisker pads. The lower edge rounds
 // toward the chin. Both the shadow and tongue fold behind the painted lip.
-function mouthShape(skull: Group, p: Coat) {
-  const mouth = joint(skull)
+function mouthShape(parent: Group, p: Coat, tongue: boolean) {
   const xyz: number[] = [], colours: number[] = [], indices: number[] = []
   const paint = new Color()
-  for (let row = 0; row < 5; row++) {
-    const tongue = row >= 3
+  for (let row = tongue ? 3 : 0; row < (tongue ? 5 : 3); row++) {
     for (let i = -6; i <= 6; i++) {
       const u = i / 6, v = Math.abs(u)
       const bowl = Math.sqrt(1 - u * u)
@@ -80,7 +78,9 @@ function mouthShape(skull: Group, p: Coat) {
         : top - row * .5 * (.014 + top) * bowl ** 1.4
       const z = tongue ? .0515 - .0018 * v * v - .0037 * (row - 3)
         : .0502 + .0021 * pad - .0031 * v ** 4 - row * .0036 * bowl
-      xyz.push(x, y, z)
+      // Hinge the tongue at its upper edge, just behind the lip.
+      if (tongue) xyz.push(x, y + .0062, z - .0515)
+      else xyz.push(x, y, z)
       paint.set(tongue ? (row === 3 ? '#e58688' : '#953d4c') : (row === 2 ? '#652c35' : '#240f19'))
       colours.push(paint.r, paint.g, paint.b)
       if (i === -6 || row === 0 || row === 3) continue
@@ -95,8 +95,7 @@ function mouthShape(skull: Group, p: Coat) {
   shape.computeVertexNormals()
   p.add(shape, ink, 0, 0, 0, 1, 1, 1)
   shape.setAttribute('color', new Float32BufferAttribute(colours, 3))
-  p.finish(mouth)
-  return mouth
+  p.finish(parent)
 }
 
 export function face(root: Group) {
@@ -132,7 +131,11 @@ export function face(root: Group) {
     p.finish(lid)
     return { blink, lid }
   })
-  return { skull, eyes, ears, mouth: mouthShape(skull, p), head: joint(skull, 0, .045, -.002) }
+  // Separate the existing tongue vertices, retaining the same draw ranges.
+  const mouth = joint(skull), tongue = joint(mouth)
+  mouthShape(mouth, p, false)
+  mouthShape(tongue, p, true)
+  return { skull, eyes, ears, mouth, tongue, head: joint(skull, 0, .045, -.002) }
 }
 
 export function collar(root: Group) {

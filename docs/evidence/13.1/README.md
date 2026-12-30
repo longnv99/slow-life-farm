@@ -2,6 +2,14 @@
 
 [Phạm vi và cách chơi](../../../phases/13.1-black-cat-companion.md) · [Quyết định D164](../../DECISIONS.md#d164) · [Clip tại ghế](bug.mp4) · [Tiếng meo và tiếng ngáy](voice.mp4) · [Xem ngoại tuyến](review.html)
 
+## Bốn hoạt động khi nghỉ
+
+[Clip cận cảnh](habits.mp4) · [Nhào đệm trong game](knead.mp4) · [Kết quả, chi phí và giới hạn](habits.md). Bug ngáp, vươn vai sau khi ngủ, liếm chân rửa mặt và nhào đệm. Bốn hoạt động dùng thêm một xương cho lưỡi. Từ `0cb0f63`, JS + CSS tăng 1.635 byte gzip, đưa chênh lệch với main lên 18.666 byte gzip. Giữ nguyên số tam giác và lượt vẽ ở cả ba mức.
+
+![Bug nhào đệm trước khi cuộn tròn](knead.webp)
+
+Các mục bên dưới ghi lại quá trình thực hiện đến `0cb0f63`. Clip ghế có tiếng được quay trước khi thêm bước nhào đệm.
+
 ## Trong game
 
 [Bug](../../ASSET_MANIFEST.md#131--bug) có lưới mới dựng từ đầu trong Blender, má tròn và vân lông mướp cam vẽ theo hướng mọc. Đây là mẫu Ginger đã chọn trong năm mẫu dựng thử. Game nạp đúng một mèo với một bộ lông. Dáng đi bám theo quãng đường thực tế. Đuôi đổi độ cong dần từ gốc đến ngọn. [Ảnh khi chạy tới](walk.webp).

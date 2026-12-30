@@ -236,3 +236,80 @@ it('cat model follows the meow envelope with the skinned chin and hides the mout
   expect(sample(0).distanceTo(closed)).toBeLessThan(.00001)
   cat.dispose()
 })
+
+it.each([20, 60])('cat model shifts weight on the cushion and plants the back feet for a stretch at %i Hz', hz => {
+  const cat = createCatModel(data, new Texture())
+  const skin = cat.root.children.find(child => child instanceof SkinnedMesh)!
+  const foot = (name: string) => skin.skeleton.getBoneByName(name)!
+  const left = foot('Front.L'), right = foot('Front.R'), hind = foot('Hind.R')
+  const lod = hz === 20 ? 1 : 0
+  let presses = '', last = ''
+  for (let frame = 0; frame < hz*2.55; frame++) {
+    const t = frame/hz
+    cat.update('knead', t, 1/hz, lod, 0, 0, 0, 0, t)
+    expect(Math.min(left.position.y, right.position.y)).toBeCloseTo(.014, 4)
+    const side = left.position.y > .043 ? 'R' : right.position.y > .043 ? 'L' : ''
+    if (side && side !== last) {
+      expect((side === 'R' ? right : left).scale.x).toBeGreaterThan(1.1)
+      presses += side
+      last = side
+    }
+  }
+  expect(presses).toMatch(/LRLR|RLRL/)
+  cat.update('idle', 3, 2, lod)
+  const anchor = hind.position.clone()
+  const z = left.position.z
+  const head = cat.head.getWorldPosition(new Vector3()).y
+  for (let frame = 0; frame <= hz*1.6; frame++) {
+    cat.update('stretch', 3+frame/hz, 1/hz, lod, 0, 0, 0, 0, frame/hz)
+    expect(hind.position.distanceTo(anchor)).toBeLessThan(.001)
+  }
+  expect(cat.head.getWorldPosition(new Vector3()).y).toBeLessThan(head-.14)
+  for (const paw of [left, right]) {
+    expect(paw.position.z).toBeGreaterThan(z+.11)
+    expect(paw.position.y).toBeCloseTo(.014, 4)
+  }
+  cat.dispose()
+})
+
+it('cat model yawns silently, touches the paw with the tongue and sweeps the cheek twice', () => {
+  const cat = createCatModel(data, new Texture())
+  const skin = cat.root.children.find(child => child instanceof SkinnedMesh)!
+  const { geometry, skeleton } = skin
+  const jaw = skeleton.getBoneByName('Jaw')!
+  const tongue = skeleton.getBoneByName('Tongue')!
+  const paw = skeleton.getBoneByName('Front.R')!
+  const sample = (pose: CatPose, t: number, lod: 0 | 1 | 2 = 0) => {
+    cat.update(pose, t+6, .2, lod, 0, 0, 0, 0, t)
+    cat.root.updateMatrixWorld()
+  }
+  sample('yawn', 1.3)
+  expect(jaw.rotation.x).toBeGreaterThan(.4)
+  sample('yawn', 2.4)
+  expect(jaw.rotation.x).toBe(0)
+  const joints = geometry.getAttribute('skinIndex')
+  const tip = new Vector3()
+  for (const t of [.94, 3.04]) {
+    sample('groom', t)
+    let gap = Infinity
+    for (let i = 0; i < joints.count; i++) {
+      if (skeleton.bones[joints.getX(i)] !== tongue) continue
+      gap = Math.min(gap, skin.getVertexPosition(i, tip).distanceTo(paw.position))
+    }
+    expect(gap).toBeLessThan(.029)
+    const start = paw.position.clone()
+    sample('groom', t+1.1)
+    expect(paw.position.y).toBeGreaterThan(start.y+.065)
+    expect(paw.position.x).toBeLessThan(start.x-.045)
+    expect(jaw.rotation.x).toBe(0)
+  }
+  sample('groom', 3.04, 2)
+  expect(jaw.rotation.x).toBe(0)
+  expect(paw.position.y).toBeCloseTo(.014)
+  sample('groom', 3.04, 1)
+  expect(jaw.rotation.x).toBeGreaterThan(.2)
+  sample('rub', 0)
+  expect(jaw.rotation.x).toBe(0)
+  expect(paw.position.y).toBeCloseTo(.014)
+  cat.dispose()
+})

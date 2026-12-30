@@ -889,6 +889,8 @@ Sau bản thử ở `3fd956e`, chủ dự án chọn Ginger, mẫu mướp cam t
 
 Mèo đã nhận nuôi có thể tự đến ghế khi đường đi thông thoáng. Giữ điểm mắt và điều khiển tự do của D158, dịch khay để chừa chỗ cạnh chân. Lệnh vuốt ve dùng cụm nút tự ẩn của ghế, cùng radio và trà.
 
+[Lúc nghỉ](evidence/13.1/habits.md), mèo ngáp, liếm chân rửa mặt và nhào đệm trước khi ngủ. Vươn vai trên sàn sau khi thức dậy để đủ chỗ cho hai chân trước. Đọc thời gian đã trôi qua của hành vi khi cập nhật tư thế. Dùng lại các đỉnh lưỡi với một xương riêng, bỏ chi tiết nhỏ ở xa.
+
 Bảng nhận nuôi hẹp hơn để thấy mèo ở giữa màn hình. Hiệu ứng [meo và ngáy](../src/audio/catVoice.ts) đi qua bộ trộn âm vật nuôi. Hàm theo đồng hồ phát và tiếng ngáy theo nhịp ngực. Ưu tiên tiếng rừ rừ khi vuốt.
 
 Theo yêu cầu của chủ dự án, [QA chỉ kiểm phần chịu tác động](evidence/13.1/README.md). Development Acceptance chờ review. Release Acceptance giữ PARTIAL và các mục thiết bị thật đang mở. Dừng ở PR Ready for Review, giữ nguyên phiên bản phát hành.
