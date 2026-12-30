@@ -912,3 +912,5 @@ Lưu Blob nén, thumbnail, ghi chú, vị trí và tối đa năm ảnh đang tr
 Đặt hình trong cảnh để [máy ảnh 13.2](#d165) thu đúng khung và màu. Giữ sổ ảnh nguyên trạng, bỏ qua dấu lưu niệm tùy chọn vì chưa có phép đo phần thực sự nhìn thấy sau che khuất. Giữ lượt phản chiếu sẵn có, loại các vật thể chuyển động nhỏ và vệt sao khỏi ảnh phản chiếu được lưu giữa các khung. [Bằng chứng và giới hạn](evidence/13.3/README.md) theo yêu cầu chỉ chạy targeted và QA liên quan.
 
 [Điều chỉnh gợn mưa trên PR #50](evidence/13.3/rain/README.md). Vệt mưa dùng mốc nước thế giới y = 0 cùng độ dốc bờ thực tế. Dùng một nhóm vòng tái sử dụng để tâm gợn trùng với điểm rơi và các vòng có thể giao nhau. Bỏ tính vòng theo ô cho từng điểm ảnh của mặt nước. Giữ nguyên gương và phản ứng khi câu.
+
+[Sóng khi gió mạnh](evidence/13.3/rain/wind/README.md) dùng vận tốc m/s được chuyển tiếp riêng, giữ giới hạn gió cũ của cây và mưa. Độ cao chỉ phục vụ kết xuất. Bờ, ngắm câu, va chạm và phần thưởng giữ nguyên. Tắt chuyển động nhô sóng khi giảm chuyển động thiên nhiên.

@@ -358,6 +358,50 @@ it.each([true,false])('13.3 rain reaches open water and stops at the bank and pi
   disposeScene(view.group)
 })
 
+it.each([true,false])('13.3 rain reaches the moving lake once even after a delayed draw, low=%s', low => {
+  const air = new Surroundings(low)
+  const view = traces(air)
+  const p = {x:2,z:-21}
+  const line = view.group.getObjectByName('shower') as LineSegments
+  const points = line.geometry.getAttribute('position')
+  const rings = view.group.getObjectByName('Lake rain rings') as InstancedMesh
+  const sky = air.sky
+  sky.advance(resolve({minute:600,seed:808,direction:275,windMps:20,rain:true},600),0)
+  air.rain=1
+  const r=generator(682), x=r(), z=r(), phase=r()*8, speed=5.6+r()*4
+  r()
+  const lean=.86+r()*.65
+  // Place a specific streak just above the displaced surface. Hold the
+  // wave phase constant here to isolate the slanted ray intersection.
+  view.waves.update(sky,3,false)
+  const lift=view.waves.height(p.x,p.z)
+  expect(Math.abs(lift)).toBeGreaterThan(.001)
+  air.time=(6.4+8-phase+land.level-lift)/speed-.003
+  sky.driftX=(p.x-x*22)/lean-.003*sky.value.windX
+  sky.driftZ=(p.z-z*22)/lean-.003*sky.value.windZ
+  view.update(p,false,0,false,3)
+  expect(points.getY(1)+land.level).toBeCloseTo(lift,3)
+  expect(points.getX(1)).toBeCloseTo(p.x,3)
+  expect(points.getZ(1)).toBeCloseTo(p.z,3)
+  air.time+=.16
+  sky.driftX+=.16*sky.value.windX
+  sky.driftZ+=.16*sky.value.windZ
+  for(let repeat=0;repeat<2;repeat++) {
+    view.update(p,false,0,false,3)
+    let hits=0
+    for(let i=0;i<rings.count;i++) {
+      const matrix=rings.instanceMatrix.array
+      if(Math.hypot(matrix[i*16+12]!-p.x,matrix[i*16+14]!-p.z)<.001) hits++
+    }
+    expect(hits).toBe(1)
+  }
+  view.update(p,true)
+  expect(rings.count).toBe(0)
+  expect(view.waves.geometry).toBeUndefined()
+  view.waves.dispose()
+  disposeScene(view.group)
+})
+
 it('VA-08B wind-driven rain stops on both treads before the spray', () => {
   const air = new Surroundings(false,'shower'), view = traces(air)
   const line = view.group.getObjectByName('shower') as LineSegments

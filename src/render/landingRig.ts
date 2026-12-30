@@ -136,7 +136,8 @@ export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tack
         current = obtain(f.species)
         const { mesh, flex } = current
         mesh.visible = true
-        body.worldToLocal(mesh.position.copy(line.bob.position).setY(-.082 + .112 * f.surge))
+        const bob = line.bob.position
+        body.worldToLocal(mesh.position.copy(bob).setY(line.waterHeight(bob.x,bob.z)-.082+.112*f.surge))
         mesh.scale.setScalar((.84 + .008 * f.force) / body.scale.x)
         mesh.rotation.set(0, 1.1 + .62 * f.side, -.12)
         flex(f.elapsed * 20, .048 * f.surge)
@@ -207,6 +208,7 @@ export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tack
       mesh.position.lerp(creel.position, drop)
       mesh.position.y -= .158 * drop
     } else if (drop) {
+      water.y = line.waterHeight(water.x,water.z)
       body.worldToLocal(target.copy(water))
       mesh.position.lerp(target, drop)
       mesh.position.y += .21 * Math.sin(Math.PI * drop)

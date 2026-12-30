@@ -11,6 +11,7 @@ import {
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
+import { lakeWaves } from '../../src/render/waves'
 import { lakeRain, lakeSurface } from '../../src/render/water'
 import { Adaptive, type Level } from '../../src/render/adaptive'
 import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
@@ -507,6 +508,81 @@ it('VA-04 fits every water strip to the terrain slope and faces the player above
   const n = lake.getAttribute('normal')
   for (let i=0;i<p.count;i++) expect(n.getY(i)).toBeCloseTo(1)
   lake.dispose()
+})
+
+it.each(['low','medium','high'] as const)('VA-04 %s waves follow the blended wind, settle and reuse their grid', level => {
+  const air = new Surroundings(level==='low')
+  const calm = resolve({minute:600,seed:808,windMps:1.4,direction:275,rain:true},600)
+  const gust = { ...calm, windMps:20 }
+  const waves = lakeWaves(level)
+  air.sky.advance(calm,0)
+  waves.update(air.sky,1,false)
+  expect(waves.geometry).toBeUndefined()
+  expect(waves.height(0,-23)).toBe(0)
+  air.sky.advance(gust,7)
+  waves.update(air.sky,8,false)
+  expect(waves.strength).toBeGreaterThan(0)
+  expect(waves.strength).toBeLessThan(.5)
+  const grid = waves.geometry!
+  expect(grid.index!.count/3).toBeLessThan({low:10000,medium:25000,high:48000}[level])
+  air.sky.advance(gust,7)
+  waves.update(air.sky,15,false)
+  expect(waves.direction.x).toBeCloseTo(Math.cos(5*Math.PI/180))
+  expect(waves.strength).toBe(1)
+  let high = 0, low = 0
+  for(let i=0;i<160;i++) {
+    waves.update(air.sky,15+i/20,false)
+    const y = waves.height(.32,-21.6)
+    high = Math.max(high,y)
+    low = Math.min(low,y)
+    expect(Math.abs(y)).toBeLessThan(.2)
+    expect(waves.height(0,-12)).toBe(0)
+  }
+  expect(high-low).toBeGreaterThan(.105)
+  // Inside a triangle the contact surface follows the interpolated
+  // vertices, even where the sine curve is steeper than the Low grid.
+  const pts = grid.getAttribute('position'), ids = grid.index!
+  const j = 3*Math.floor(ids.count/6)
+  const a = new Vector3().fromBufferAttribute(pts,ids.getX(j))
+  const b = new Vector3().fromBufferAttribute(pts,ids.getX(j+1))
+  const c = new Vector3().fromBufferAttribute(pts,ids.getX(j+2))
+  const centre = a.clone().add(b).add(c).divideScalar(3)
+  const lift = (p:Vector3)=>waves.height(p.x,p.z)
+  expect(lift(centre)).toBeCloseTo((lift(a)+lift(b)+lift(c))/3,5)
+  waves.update(air.sky,24,true)
+  expect(waves.geometry).toBeUndefined()
+  expect(waves.height(.32,-21.6)).toBe(0)
+  waves.update(air.sky,25,false)
+  expect(waves.geometry).toBe(grid)
+  air.sky.advance(calm,14)
+  waves.update(air.sky,39,false)
+  expect(waves.strength).toBe(0)
+  expect(waves.geometry).toBeUndefined()
+  const dispose = vi.spyOn(grid,'dispose')
+  waves.dispose()
+  expect(dispose).toHaveBeenCalledOnce()
+})
+
+it('VA-04 lifts rain rings with the wave and lets them disperse earlier in a gale', () => {
+  const air = new Surroundings(true)
+  air.sky.advance(resolve({minute:600,seed:808,rain:true,windMps:20,direction:275},600),0)
+  air.rain = 1
+  const waves = lakeWaves('low')
+  const rain = lakeRain(air,waves), p = {x:.32,z:-21.6}
+  rain.impact(p.x,p.z,0,1)
+  for (const time of [.04,.31,.58]) {
+    air.time=time
+    waves.update(air.sky,time,false)
+    rain.update(p,false)
+    expect(rain.mesh.count).toBe(1)
+    expect(rain.mesh.instanceMatrix.array[13]).toBeCloseTo(waves.height(p.x,p.z),6)
+    expect(rain.mesh.material.uniforms.breeze!.value.length()).toBeCloseTo(1)
+  }
+  air.time=.82
+  rain.update(p,false)
+  expect(rain.mesh.count).toBe(0)
+  waves.dispose()
+  disposeScene(new Group().add(rain.mesh))
 })
 
 it('VA-04 spreads and fades overlapping rain rings in place, even as the observer moves', () => {

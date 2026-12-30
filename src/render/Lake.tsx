@@ -148,6 +148,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   useEffect(() => () => disposeScene(living.group), [living])
   const water = useRef<Mesh>(null)
   const surface = useMemo(lakeSurface, [])
+  const waves = effects.waves
+  useEffect(() => () => waves.dispose(), [waves])
   const skyFragment = useMemo(() => skyShader(profile.level), [profile.level])
   const waterFragment = useMemo(() => waterShader(profile.level), [profile.level])
   useEffect(() => () => surface.dispose(), [surface])
@@ -254,11 +256,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       worldToMirror: { value: reflection.worldToMirror },
       reflection: { value: reflection.target.texture },
       time: waterTime,
+      trains: { value: waves.trains },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },
     }),
-    [reflection, rig, light, waterTime],
+    [reflection, rig, light, waterTime, waves],
   )
 
   useEffect(() => () => light.sun.shadow.dispose(), [light])
@@ -443,7 +446,9 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
-    effects.update(pose.current, reductions.nature, session.fixtures.fire ? session.fixtures.warmth : 0, reductions.hearth)
+    effects.update(pose.current, reductions.nature, session.fixtures.fire ? session.fixtures.warmth : 0, reductions.hearth, uniforms.time.value)
+    if (water.current) water.current.geometry = waves.geometry ?? surface
+    rig.fishing.waterHeight = waves.strength ? waves.height : rig.fishing.flat
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     const sit = opening ? undefined : session.fixtures.view(eye, steady)

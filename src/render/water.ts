@@ -1,10 +1,11 @@
 import {
   BufferGeometry, DynamicDrawUsage, Float32BufferAttribute, InstancedMesh, MathUtils,
-  Matrix4, PlaneGeometry, ShaderMaterial, Sphere, Vector3,
+  Matrix4, PlaneGeometry, ShaderMaterial, Sphere, Vector2, Vector3,
 } from 'three'
 import type { Surroundings } from '../world/surroundings'
 import { land, radius, type Point } from '../world/layout'
 import type { Graphics } from './graphics'
+import type { LakeWaves } from './waves'
 import { noise } from './sky'
 
 // The same radial strips and 1:1 bank slope as terrain.ts. Interpolate
@@ -33,16 +34,30 @@ const varyings = `
   varying vec2 lake;
   varying float bank;
   varying vec4 mirrorClip;
+  varying vec3 swell;
 `
 
 export const waterVertex = varyings + `
   uniform mat4 worldToMirror;
   attribute float shore;
+  uniform vec4 trains[4];
   void main() {
     vec4 p = modelMatrix * vec4(position,1.);
     lake = p.xz;
     bank = shore;
+    // The planar reflection stays anchored at mean water level.
     mirrorClip = worldToMirror * p;
+    swell = vec3(0.);
+    if (trains[0].w > 0.) {
+      vec2 local = lake - vec2(0.,${land.lakeZ}.);
+      for (int i=0;i<4;i++) {
+        vec4 w = trains[i];
+        float phase = dot(local,w.xy)+w.z;
+        swell += w.w*vec3(-w.xy*cos(phase),sin(phase));
+      }
+      swell *= smoothstep(.18,2.4,shore);
+      p.y += swell.z;
+    }
     gl_Position = projectionMatrix * viewMatrix * p;
   }
 `
@@ -99,14 +114,15 @@ export function waterShader(level: Graphics['level']) {
   }
 
   void main() {
-    vec3 sight = vec3(lake.x,0.,lake.y)-cameraPosition;
+    vec3 sight = vec3(lake.x,swell.z,lake.y)-cameraPosition;
     vec3 ray = normalize(sight);
     float distanceM = length(sight);
     float footprint = length(fwidth(lake));
     float day = skyState.x, rain = skyState.w;
     float direct = (1.-skyState.y)*(1.-skyState.z);
     float gust = min(1.3,length(wind)+.34*rain);
-    vec2 slope = slopes(footprint,gust);
+    vec2 chop = slopes(footprint,gust);
+    vec2 slope = chop + swell.xy*4.5;
     float foam = 0.;
     float nearDetail = 1.-smoothstep(.038,.19,footprint);
     float silt = noise2(lake*.57);
@@ -167,6 +183,23 @@ export function waterShader(level: Graphics['level']) {
     float opacity = .74*fresnel+.19+.054*day-.09*rain;
     vec3 color = mix(water,ref*vec3(.94,.968,.965),opacity);
     color += (.027+.052*day)*(slope.y+.47*slope.x) + foam;
+    // The windward face stays dark. Only a thin strip on the breaking
+    // side of a high crest froths. Low reuses the capillary noise entirely.
+    if (swell.z > .036) {
+      float face = dot(swell.xy,wind);
+      float grain = .5+.37*chop.x+.56*chop.y;
+      #ifndef LOW_WATER
+        if (footprint < .09) {
+          float bubbles = noise2((lake-drift*1.07)*vec2(18.,23.));
+          grain += (bubbles-.5)*(1.-smoothstep(.018,.09,footprint));
+        }
+      #endif
+      float crest = smoothstep(.047,.106,swell.z+.012*chop.x);
+      float lip = 1.-smoothstep(.024,.144,abs(face-.074+.056*chop.y));
+      float foamMask = crest*lip*(.16+.84*smoothstep(.19,.83,grain));
+      foamMask *= 1.-smoothstep(.08,.36,footprint);
+      color = mix(color,vec3(.78,.89,.88)*(.34+.66*day),foamMask*.86);
+    }
     vec3 reflected = reflect(ray,normal);
     float alignment = max(0.,dot(reflected,sun));
     float path = dot(reflected.xz,sun.xz);
@@ -188,11 +221,12 @@ export function waterShader(level: Graphics['level']) {
 
 // Every splash keeps its world-space centre after the streak has been recycled.
 // No cell boundaries: two wave fronts can pass through each other.
-export function lakeRain(air: Surroundings) {
+export function lakeRain(air: Surroundings, waves?: LakeWaves) {
   const capacity = air.budget.rain
   const hits = Array.from({length:capacity},()=>({ x:0, z:0, start:0, size:0 }))
   const mesh = new InstancedMesh(new PlaneGeometry(),new ShaderMaterial({
     transparent:true, depthWrite:false,
+    uniforms:{ breeze:{ value:waves?.direction ?? new Vector2() } },
     vertexShader:`
       varying vec2 q;
       varying vec3 wave;
@@ -202,16 +236,26 @@ export function lakeRain(air: Surroundings) {
         // Two unused diagonal entries carry fade and normalized lifetime.
         wave = vec3(instanceMatrix[1].y,instanceMatrix[2].z,dot(centre.xz,vec2(5.7,8.3)));
         q = position.xy*2.;
-        centre.xz += vec2(position.x,-position.y)*width;
+        vec2 offset = vec2(position.x,-position.y)*width;
+        centre.xz += offset;
+        centre.y += dot(offset,instanceMatrix[0].yz);
         gl_Position = projectionMatrix*modelViewMatrix*vec4(centre,1.);
       }`,
     fragmentShader:`
       varying vec2 q;
       varying vec3 wave;
+      uniform vec2 breeze;
       void main(){
-        float r = length(q);
-        float pixel = max(.001,fwidth(r));
+        // Stretch older fronts downwind and break their lee edge into
+        // short arcs. Keep the initial tap centred on the drop.
         float t = wave.y;
+        vec2 axis = vec2(breeze.x,-breeze.y);
+        float along = dot(axis,q);
+        float rough = dot(axis,axis)*smoothstep(.01,.57,t);
+        float fold = sin(dot(q,vec2(5.,-3.))+wave.z+4.*t);
+        vec2 shape = q - axis*(.16*along+.046)*t;
+        float r = length(shape)+rough*(.081*fold+.064*along*q.y);
+        float pixel = max(.001,fwidth(r));
         float crest = r-.76;
         float w = .046+.53*pixel;
         float rim = 1.-smoothstep(.0,w,abs(crest));
@@ -220,6 +264,7 @@ export function lakeRain(air: Surroundings) {
         float tap = (1.-smoothstep(.0,.41,r))*(1.-smoothstep(.0,.14,t));
         // Vary reflected light around the circle, avoiding an opaque outline.
         float arc = .74+.26*sin(dot(q,vec2(3.,5.))+wave.z+3.*t);
+        arc *= 1.-rough*smoothstep(-.43,.52,fold+along)*.95;
         float slope = rim-.60*trough+.46*echo+tap;
         float fade = wave.x*arc*min(1.,.17/pixel)*(1.-smoothstep(.81,1.,r));
         vec3 tint = slope>0. ? vec3(.67,.84,.90) : vec3(.008,.035,.051);
@@ -233,7 +278,7 @@ export function lakeRain(air: Surroundings) {
   mesh.position.y = .003-land.level
   mesh.instanceMatrix.setUsage(DynamicDrawUsage)
   mesh.boundingSphere = new Sphere(new Vector3(),12)
-  const matrix = new Matrix4()
+  const matrix = new Matrix4(), gradient = new Vector2()
   let next = 0, active = 0, previous = 0
   function impact(x:number,z:number,age:number,size:number) {
     const hit = hits[next]!
@@ -256,7 +301,7 @@ export function lakeRain(air: Surroundings) {
       const hit=hits[(next+capacity-1-i)%capacity]!
       const age=air.time-hit.start
       if (age>1.1) { active=i; break }
-      const t=age/(.73+.37*hit.size)
+      const t=age/((.73+.37*hit.size)*(1-.28*(waves?.strength ?? 0)))
       if (t<0 || t>=1) continue
       const d=(hit.x-p.x)**2+(hit.z-p.z)**2
       if (d>=121) continue
@@ -264,7 +309,10 @@ export function lakeRain(air: Surroundings) {
       const fade=gain*(.56+.44*hit.size)*(1-MathUtils.smoothstep(t,.015,1))*
         (1-MathUtils.smoothstep(d,49,121))
       if (fade<.003) continue
-      matrix.makeScale(radius*2/.76,fade,t).setPosition(hit.x,0,hit.z)
+      const y=waves?.height(hit.x,hit.z,gradient) ?? 0
+      matrix.makeScale(radius*2/.76,fade,t).setPosition(hit.x,y,hit.z)
+      matrix.elements[1]=gradient.x
+      matrix.elements[2]=gradient.y
       mesh.setMatrixAt(mesh.count++,matrix)
     }
     mesh.visible=mesh.count>0

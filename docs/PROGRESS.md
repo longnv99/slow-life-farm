@@ -69,6 +69,8 @@
 
 [PR #50 · Gợn mưa](evidence/13.3/rain/README.md). Tâm gợn theo điểm chạm, mỗi vòng lan rộng rồi mờ dần. Đạt 17 ca targeted sau sửa. Có ảnh qua máy ảnh và clip đối chiếu hai mức chất lượng.
 
+[PR #50 · Sóng khi gió mạnh](evidence/13.3/rain/wind/README.md). Đã sửa độ cao sóng, bạc đầu và vòng mưa theo gió. Đạt 30 ca targeted. Trên Low giả lập, số lệnh vẽ không đổi, số tam giác tăng khoảng 2% khi gió 20 m/s.
+
 ### 13.2 · Instant Camera & Memory Album
 
 [D165](DECISIONS.md#d165) · [Cách chơi và tiêu chí](../phases/13.2-instant-camera.md) · [Ảnh, clip, QA theo phạm vi và giới hạn](evidence/13.2/README.md). Chụp tại chỗ bằng máy ảnh số 7, ghi chú, tải PNG, dán vào sổ và treo ảnh trong nhà. Ảnh theo hồ sơ, chỉ lưu trên thiết bị. Development Acceptance chờ review. Release PARTIAL, chưa kiểm máy thật.
