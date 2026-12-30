@@ -2,6 +2,23 @@
 
 [Cách chơi](../../PLAYING.vi.md#máy-ảnh-và-album) · [Tiêu chí](../../../phases/13.2-instant-camera.md) · [Quyết định D165](../../DECISIONS.md#d165) · [Tải clip MP4](demo.mp4)
 
+## Thu gọn thanh điều khiển máy ảnh
+
+| Trước ở 960 × 540 | Sau ở 960 × 540 |
+|---|---|
+| ![Preset kèm chấm màu](finder-keys-960.webp) | ![Preset chỉ có chữ, ba cụm cao 36 px](finder-bars-960.webp) |
+
+[Khung ngắm mới ở 1902 × 888](finder-bars-1902.webp). Trên desktop, nút **Cất máy**, thanh chọn màu và thanh zoom cao 36–40 px theo chiều cao màn hình. Ở 960 × 540, trước đó nút cao 46 px và hai thanh cao 52 px. Vùng bấm vẫn cao 44 px. Tên preset và nền sáng cho biết màu đang dùng. Trên giao diện cảm ứng, ba chấm màu vẫn là nút chọn, chạm để xem tên.
+
+Đạt hai ca Chromium trên bản production Low từ `58efc4b`. Kiểm độ cao, hai mép vùng bấm, năm phím, chọn màu, zoom và cất máy trên desktop đảo tay. Kiểm thanh cảm ứng, chạm sát mép và hiển thị tên preset ở 480 × 270 và 844 × 390 giả lập. Đối chiếu CSS cho 11 ngôn ngữ, hai cách bố trí, ba kích thước desktop. Ở tiếng Nhật, khung chữ đo được của dấu cộng và trừ nhô ra khỏi nút, nhưng ảnh chụp cho thấy cả hai dấu đều nguyên vẹn. Chưa thử trên phần cứng di động hoặc trình duyệt khác. Chỉ kiểm phần thay đổi, không chạy toàn bộ suite hay benchmark.
+
+```sh
+npm run test:targeted -- --session photo132compactbars --workers 1 --suite tests/browser/memory-album.spec.ts --name '13.2 finder keycaps' --reason 'Check shorter close, presets and zoom bars, five aligned keys, desktop labels and full click regions'
+npm run test:targeted -- --session photo132compactbars --workers 1 --suite tests/browser/memory-mobile.spec.ts --name '13.2 touch controls keep their hit areas' --reason 'Check icon-only touch presets and 44px button targets on short and wide phones after separating the desktop text'
+node_modules/.bin/tsc --noEmit
+node_modules/.bin/eslint --max-warnings 0 tests/browser/memory-album.spec.ts src/ui/memories/Finder.tsx
+```
+
 ## Căn giữa nhãn phím
 
 [Khung ngắm 1902 × 888](finder-keys-1902.webp) · [Khung ngắm 960 × 540](finder-keys-960.webp)

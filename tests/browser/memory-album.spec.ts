@@ -108,12 +108,33 @@ test('13.2 finder keycaps center desktop letters and arrows at large and small s
         Math.abs(text.y + text.height/2 - box.y - box.height/2) > 1
     }).map(key => key.textContent))
     expect(misaligned).toEqual([])
+    const presets = page.locator('.finder-films [aria-pressed]')
+    await expect(presets).toHaveText(['Gốc','Nắng Thông','Sương Mai'])
+    await expect(presets.locator('i')).toHaveCount(0)
+    const bars = page.locator('.finder-close,.finder-films,.finder-zoom')
+    await expect(bars).toHaveCount(3)
+    for (const bar of await bars.all()) {
+      const bounds = (await bar.boundingBox())!
+      expect(bounds.height).toBe(width === 960 ? 36 : 40)
+    }
+    // Outside the glass, clicks should still reach the controls, not fire the shutter.
+    const missed = await page.locator('.finder-close,.finder-films button,.finder-zoom button').evaluateAll(
+      buttons => buttons.filter(button => {
+        const box = button.getBoundingClientRect()
+        return [-21,21].some(dy => !button.contains(
+          document.elementFromPoint(box.x + box.width/2, box.y + box.height/2 + dy)))
+      }).map(button => button.outerHTML))
+    expect(missed).toEqual([])
     // Restore the hint before taking evidence even on slow software renderers.
     await page.keyboard.press('h')
     await page.keyboard.press('h')
     await expect(page.locator('.finder')).toHaveAttribute('data-hints','true')
     await page.screenshot({path:info.outputPath('finder-keys-' + width + '.png')})
   }
+  await page.getByTestId('film-1').click()
+  await expect(page.getByTestId('film-1')).toHaveAttribute('aria-pressed','true')
+  await page.getByTestId('zoom-in').click()
+  await expect(page.getByTestId('zoom')).toHaveText('1,25×')
   await page.keyboard.press('x')
   await expect(page.getByTestId('camera-tool')).toBeVisible()
   expect(errors).toEqual([])

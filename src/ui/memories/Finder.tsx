@@ -140,7 +140,7 @@ export function Finder({input,touch,raising,film,setFilm,zoom,setZoom,close,capt
       <div className="memory-glass finder-films">
         {!touch && <button onClick={()=>changeFilm(-1)}><kbd>←</kbd></button>}
         {films.map(({label},i)=><button key={label} data-testid={'film-'+i} aria-pressed={film===i}
-          aria-label={m(label)} onClick={()=>chooseFilm(i)}><i/>{!touch && m(label)}</button>)}
+          aria-label={m(label)} onClick={()=>chooseFilm(i)}>{touch ? <i/> : m(label)}</button>)}
         {!touch && <button onClick={()=>changeFilm(1)}><kbd>→</kbd></button>}
       </div>
     </>}
