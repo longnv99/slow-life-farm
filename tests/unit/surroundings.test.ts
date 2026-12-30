@@ -5,7 +5,7 @@ import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import { homePose, move } from '../../src/core/preview'
 import { createFarm } from '../../src/farm/farm'
-import { generator } from '../../src/world/layout'
+import { bank, generator, lakeside, land } from '../../src/world/layout'
 import { groundAt, pond, rainImpactHeight } from '../../src/world/ground'
 import { walkable } from '../../src/world/navigation'
 import { limits, Surroundings } from '../../src/world/surroundings'
@@ -16,6 +16,13 @@ import { Group, InstancedMesh, LineSegments, Matrix4, MeshStandardMaterial, Plan
 const dt = 1/60
 const idle = { command: undefined, right: 0, forward: 0, lookX: 0, lookY: 0, run: false, jump: false }
 const foot = (x: number,z: number) => ({ ...homePose(), x, z, step: 'left' as const })
+
+// A zero roof sample means open sky. Exposed terrain descends at the lake.
+function rainLimit(air: Surroundings, x: number, z: number) {
+  const roof = air.shelter.height(x,z)
+  if (roof || groundAt(x,z).support==='dock') return roof
+  return Math.max(-land.level,Math.min(0,bank(x,z)))
+}
 
 describe('PB-06', () => {
   it('W01 rustles only when moving close to a plant, with a cooldown', () => {
@@ -181,7 +188,7 @@ it('08C W06 clips wind-blown segments across every enabled eave on both budgets'
             const x = points.getX(i)*(1-t)+points.getX(i+1)*t
             const z = points.getZ(i)*(1-t)+points.getZ(i+1)*t
             const y = points.getY(i)*(1-t)+points.getY(i+1)*t
-            if (y+.00001 < air.shelter.height(x,z)) throw Error(roof.id+' streak under roof')
+            if (y+.00001 < rainLimit(air,x,z)) throw Error(roof.id+' streak under roof')
           }
         }
       }
@@ -262,7 +269,7 @@ describe('VA-08', () => {
               const x = pos.getX(i)+(pos.getX(i+1)-pos.getX(i))*k/8
               const y = pos.getY(i)+(pos.getY(i+1)-pos.getY(i))*k/8
               const z = pos.getZ(i)+(pos.getZ(i+1)-pos.getZ(i))*k/8
-              if (y+.00001<air.shelter.height(x,z)) throw Error(roof.id)
+              if (y+.00001<rainLimit(air,x,z)) throw Error(roof.id)
             }
           }
         }
@@ -307,6 +314,91 @@ it.each(['low','medium','high'] as const)('VA-08B H08 borrows bounded wind-drive
   expect(smoke()).toHaveLength(0)
   view.update({x:0,z:-40},false,1)
   expect(smoke()).toHaveLength(0)
+  disposeScene(view.group)
+})
+
+it.each([true,false])('13.3 rain reaches open water and stops at the bank and pier, reduced=%s', reduced => {
+  const air = new Surroundings(reduced), view = traces(air)
+  const line = view.group.getObjectByName('shower') as LineSegments
+  const points = line.geometry.getAttribute('position')
+  const r=generator(682), x=r(), z=r(), phase=r()*8, speed=5.6+r()*4
+  r() // size
+  const lean=(.86+r()*.65)*(reduced ? .48 : 1)
+  air.rain=1
+  air.sky.value.windX=.85
+  air.sky.value.windZ=-.48
+  // Aim slot zero at a known point, three milliseconds before contact.
+  function check(u:number,v:number,h:number) {
+    air.time=(6.4+8-phase-h)/speed-.003
+    air.sky.driftX=(u-x*22)/lean-.003*air.sky.value.windX
+    air.sky.driftZ=(v-z*22)/lean-.003*air.sky.value.windZ
+    view.update({x:u,z:v},reduced)
+    expect(points.getY(0)).toBeCloseTo(h+.003*speed,5)
+    expect(points.getY(1)).toBeCloseTo(h,5)
+    expect(points.getX(1)).toBeCloseTo(u,5)
+    expect(points.getZ(1)).toBeCloseTo(v,5)
+  }
+  check(.6,-17,0)
+  check(...lakeside(-.6,-.21),-.21)
+  check(3,-21,-land.level)
+  const rings = view.group.getObjectByName('Lake rain rings') as InstancedMesh
+  air.time += .04
+  air.sky.driftX += .04*air.sky.value.windX
+  air.sky.driftZ += .04*air.sky.value.windZ
+  // A second render of the same instant must not spawn another front.
+  for (let draw=0;draw<2;draw++) {
+    view.update({x:3,z:-21},reduced)
+    let hits=0
+    for (let i=0;i<rings.count;i++) {
+      const m=rings.instanceMatrix.array
+      if (Math.abs(m[i*16+12]!-3)<.0001 && Math.abs(m[i*16+14]!+21)<.0001) hits++
+    }
+    expect(hits).toBe(reduced ? 0 : 1)
+  }
+  disposeScene(view.group)
+})
+
+it.each([true,false])('13.3 rain reaches the moving lake once even after a delayed draw, low=%s', low => {
+  const air = new Surroundings(low)
+  const view = traces(air)
+  const p = {x:2,z:-21}
+  const line = view.group.getObjectByName('shower') as LineSegments
+  const points = line.geometry.getAttribute('position')
+  const rings = view.group.getObjectByName('Lake rain rings') as InstancedMesh
+  const sky = air.sky
+  sky.advance(resolve({minute:600,seed:808,direction:275,windMps:20,rain:true},600),0)
+  air.rain=1
+  const r=generator(682), x=r(), z=r(), phase=r()*8, speed=5.6+r()*4
+  r()
+  const lean=.86+r()*.65
+  // Place a specific streak just above the displaced surface. Hold the
+  // wave phase constant here to isolate the slanted ray intersection.
+  view.waves.update(sky,3,false)
+  const lift=view.waves.height(p.x,p.z)
+  expect(Math.abs(lift)).toBeGreaterThan(.001)
+  air.time=(6.4+8-phase+land.level-lift)/speed-.003
+  sky.driftX=(p.x-x*22)/lean-.003*sky.value.windX
+  sky.driftZ=(p.z-z*22)/lean-.003*sky.value.windZ
+  view.update(p,false,0,false,3)
+  expect(points.getY(1)+land.level).toBeCloseTo(lift,3)
+  expect(points.getX(1)).toBeCloseTo(p.x,3)
+  expect(points.getZ(1)).toBeCloseTo(p.z,3)
+  air.time+=.16
+  sky.driftX+=.16*sky.value.windX
+  sky.driftZ+=.16*sky.value.windZ
+  for(let repeat=0;repeat<2;repeat++) {
+    view.update(p,false,0,false,3)
+    let hits=0
+    for(let i=0;i<rings.count;i++) {
+      const matrix=rings.instanceMatrix.array
+      if(Math.hypot(matrix[i*16+12]!-p.x,matrix[i*16+14]!-p.z)<.001) hits++
+    }
+    expect(hits).toBe(1)
+  }
+  view.update(p,true)
+  expect(rings.count).toBe(0)
+  expect(view.waves.geometry).toBeUndefined()
+  view.waves.dispose()
   disposeScene(view.group)
 })
 

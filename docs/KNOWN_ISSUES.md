@@ -1,5 +1,15 @@
 # Known issues
 
+## D166 · 13.3 · Hiệu năng thiết bị thật UNVERIFIED
+
+[So sánh theo cảnh](evidence/13.3/README.md) dùng SwiftShader và thiết bị cảm ứng giả lập. Trên máy thật cần kiểm chi phí khởi tạo lần đầu khi tới gần chim, chuyển Low ↔ Medium, sương trước mặt nước, độ rõ của vệt sao trong ảnh nhỏ và khoảng nghỉ tiếng chim với loa điện thoại. Chưa có số VRAM, tải lạnh, FPS phần cứng hoặc thử kéo dài. Clip tua nhanh hai lần đổi thời tiết, không dùng để đo nhịp khung hình.
+
+Đã sửa vệt mưa dừng cao hơn mặt hồ 48 cm và các vòng gợn xếp theo ô. [Kiểm tra khi mưa](evidence/13.3/rain/README.md) ghi nhận thêm một lệnh vẽ khi gợn hiện. Chưa đo trên GPU điện thoại.
+
+[Sóng gió mạnh](evidence/13.3/rain/wind/README.md) đã kiểm ở hai góc từ bến. Cần kiểm chi phí tạo lưới ở lần gió mạnh đầu tiên, các lần chuyển mức đồ họa, nhiệt máy và sự rõ ràng của phao khi câu trên thiết bị thật.
+
+[Kiểm tra sau review PR #50](evidence/13.3/review/README.md) đã tái hiện và sửa bướm đậu trên hoa bị lược bỏ và lần mưa đúng 5 giây bị bỏ qua. Sau khi đã đi qua cả ba mức chi tiết, bộ đệm hình học của hồ trên Low tăng khoảng 76,5 KiB. Chưa đo thời gian tạo từng lưới lần đầu trên điện thoại.
+
 ## D165 · Máy ảnh và album · UNVERIFIED trên máy thật
 
 [QA 13.2](evidence/13.2/README.md) dùng Chromium phần mềm. Trước khi phát hành, đo thời gian nâng máy lần đầu, chụp và in liên tiếp, kiểm bộ nhớ, bàn phím IME, chuyển tab, tải PNG và giới hạn lưu trên Android Low và Safari iOS nằm ngang. Xóa dữ liệu trang web sẽ xóa ảnh. JSON chỉ có mã album, không sao lưu Blob. Bản game trước 13.2 kiểm chặt các trường của world và thiết lập phím. Giữ JSON đã xuất bằng bản cũ nếu cần quay lại.

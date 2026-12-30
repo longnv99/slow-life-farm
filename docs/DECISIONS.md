@@ -903,3 +903,16 @@ Theo yêu cầu của chủ dự án, [QA chỉ kiểm phần chịu tác độn
 Lưu Blob nén, thumbnail, ghi chú, vị trí và tối đa năm ảnh đang treo trong IndexedDB riêng. World v6 có thêm mã album tùy chọn. Bản cũ nhận mã ổn định theo thời điểm lưu và revision cho tới lần ghi thông thường. Tạo nông trại mới sẽ có mã khác. Chỉ chạy [QA theo phạm vi](evidence/13.2/README.md) do chủ dự án yêu cầu. Development Acceptance chờ review. Release Acceptance còn thiếu máy thật và quyền phân phối công khai.
 
 [Điều chỉnh trên PR #48](evidence/13.2/album-update.md). Từ 90 ảnh báo gần đầy. Kiểm giới hạn 100 sau khi tìm ID trùng trong cùng giao dịch ghi. Giữ nguyên dữ liệu cũ và vị trí mọi ảnh còn lại khi xóa. Xóa cả hai Blob, giảm số ảnh và gỡ ghim trong một giao dịch. Khi có ảnh chưa lưu hoặc ghi chú đang sửa, chờ người chơi xử lý trước khi mở hộp khôi phục thế giới. Nông trại vẫn dừng khi tự lưu lỗi.
+
+<a id="d166"></a>
+### D166 · 13.3 · Living Nature & Random Moments
+
+[Thiên nhiên](../phases/13.3-living-nature.md) theo giờ địa phương và thời tiết đang hiển thị. Dùng thời gian mô phỏng đang chạy cho các khoảng nghỉ, một nguồn ngẫu nhiên riêng mỗi phiên và dữ liệu ẩm trong phiên. Mỗi đợt mưa có tối đa một lần xét cầu vồng. Thay đổi Auto giữ lịch. Sự kiện không ghi save, không gọi công việc nông trại và không cấp phần thưởng.
+
+Đặt hình trong cảnh để [máy ảnh 13.2](#d165) thu đúng khung và màu. Giữ sổ ảnh nguyên trạng, bỏ qua dấu lưu niệm tùy chọn vì chưa có phép đo phần thực sự nhìn thấy sau che khuất. Giữ lượt phản chiếu sẵn có, loại các vật thể chuyển động nhỏ và vệt sao khỏi ảnh phản chiếu được lưu giữa các khung. [Bằng chứng và giới hạn](evidence/13.3/README.md) theo yêu cầu chỉ chạy targeted và QA liên quan.
+
+[Điều chỉnh gợn mưa trên PR #50](evidence/13.3/rain/README.md). Vệt mưa dùng mốc nước thế giới y = 0 cùng độ dốc bờ thực tế. Dùng một nhóm vòng tái sử dụng để tâm gợn trùng với điểm rơi và các vòng có thể giao nhau. Bỏ tính vòng theo ô cho từng điểm ảnh của mặt nước. Giữ nguyên gương và phản ứng khi câu.
+
+[Sóng khi gió mạnh](evidence/13.3/rain/wind/README.md) dùng vận tốc m/s được chuyển tiếp riêng, giữ giới hạn gió cũ của cây và mưa. Độ cao chỉ phục vụ kết xuất. Bờ, ngắm câu, va chạm và phần thưởng giữ nguyên. Tắt chuyển động nhô sóng khi giảm chuyển động thiên nhiên.
+
+[PR #50 · Lưới sóng và chuyển mức đồ họa](evidence/13.3/review/README.md). Tạo hai lưới theo nhu cầu và giữ lại để tránh cấp phát lặp khi gió dao động. Chỉ vẽ một mặt nước, nội suy tiếp xúc theo cùng vị trí đỉnh với shader. Khi Auto thay cảnh, bướm kiểm tra lại loại và phép biến đổi của hoa trong nhóm đang vẽ. Mốc mưa 5 giây cho phép sai số cộng dồn 10⁻⁹ giây, giữ nguyên xác suất và thời gian chờ.

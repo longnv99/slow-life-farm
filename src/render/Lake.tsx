@@ -40,6 +40,8 @@ import { traces } from './traces'
 import { breeze } from './breeze'
 import { terrain } from './terrain'
 import { nature } from './nature'
+import { livingNature } from './living'
+import type { NatureFrame } from './living/frame'
 import { structures } from './structures'
 import { garden } from './garden'
 import catMesh from './cat/bug.bin?url'
@@ -141,8 +143,13 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const waterTime = useMemo(() => ({ value: 0 }), [])
   const { light, world, wood, beds, flock, air, field, foliage, effects, pending } =
     useMemo(() => build(profile, atmosphere), [profile, atmosphere])
+  const [natureSeed] = useState(() => crypto.getRandomValues(new Uint32Array(1))[0]!)
+  const living = useMemo(() => livingNature(natureSeed), [natureSeed])
+  useEffect(() => () => disposeScene(living.group), [living])
   const water = useRef<Mesh>(null)
   const surface = useMemo(lakeSurface, [])
+  const waves = effects.waves
+  useEffect(() => () => waves.dispose(), [waves])
   const skyFragment = useMemo(() => skyShader(profile.level), [profile.level])
   const waterFragment = useMemo(() => waterShader(profile.level), [profile.level])
   useEffect(() => () => surface.dispose(), [surface])
@@ -168,11 +175,15 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const shadowReady = useRef(false)
   const primer = useRef<ReturnType<typeof primeSkin>>(undefined)
   const reflection = useMemo(() => new Reflection(profile), [profile])
-  const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group, cabin.legs], [rig, highlight, effects, cabin])
+  const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group, cabin.legs, living.group], [rig, highlight, effects, cabin, living])
   const sceneRoot = useThree(state => state.scene)
   const mirrored = useRef(false)
   const lens = props.lens
   const eyeCamera = useThree(state=>state.camera)
+  const natureFrame = useMemo<NatureFrame>(() => ({
+    camera: eyeCamera, world, sky: atmosphere, sound, player: eyeCamera.position, level: profile.level,
+    foliage: foliage.uniforms, time: 0, dt: 0, reduced: false, strength: 0, seed: natureSeed,
+  }), [eyeCamera, world, atmosphere, sound, profile.level, foliage, natureSeed])
   useLayoutEffect(()=>{
     if (!lens || !(eyeCamera instanceof PerspectiveCamera)) return
     rig.group.visible = false
@@ -245,12 +256,13 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       worldToMirror: { value: reflection.worldToMirror },
       reflection: { value: reflection.target.texture },
       time: waterTime,
-      ringGain: { value: 1 },
+      trains: { value: waves.trains },
+      subdivision: { value: waves.subdivision },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },
     }),
-    [reflection, rig, light, waterTime],
+    [reflection, rig, light, waterTime, waves],
   )
 
   useEffect(() => () => light.sun.shadow.dispose(), [light])
@@ -372,6 +384,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       }
       if (props.veil.current) props.veil.current.style.opacity = String(wake.darkness)
     }
+    const beforeNature = living.moments.time
     const { alpha, dropped } = opening ? {alpha:0,dropped:0} : loop.current.advance(blocked || skip.current ? 0 : dt, (seconds, _, pulse) => {
       previous.current = pose.current
       const before = line.phase
@@ -403,6 +416,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       pose.current = move(pose.current, frame, seconds, 1, session.obstacles)
       const sample = environment.read()
       const contact = air.tick(pose.current, seconds, session.farm.unlocks, sample)
+      if (!lens?.covered) living.moments.advance(seconds,sample,atmosphere,reductions.nature)
       session.fixtures.automatic = air.sky.value.lamps
       sound.outdoor(air, contact, foliage.tick(pose.current, seconds, air, reductions.nature),
         pose.current, session.fixtures)
@@ -433,8 +447,9 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
     }
-    effects.update(pose.current, reductions.nature, session.fixtures.fire ? session.fixtures.warmth : 0, reductions.hearth)
-    uniforms.ringGain.value = reductions.nature ? .42 : 1
+    effects.update(pose.current, reductions.nature, session.fixtures.fire ? session.fixtures.warmth : 0, reductions.hearth, uniforms.time.value)
+    if (water.current) water.current.geometry = waves.geometry ?? surface
+    rig.fishing.waterHeight = waves.strength ? waves.height : rig.fishing.flat
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     const sit = opening ? undefined : session.fixtures.view(eye, steady)
@@ -570,7 +585,13 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     }
     const mirror = reflection.needsPass(camera, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
-    if (mirror) excluded[4] = water.current
+    // needsPass has updated both camera matrices, including the current zoom.
+    natureFrame.player = pose.current
+    natureFrame.time = living.moments.time
+    natureFrame.dt = natureFrame.time-beforeNature
+    natureFrame.reduced = reductions.nature
+    living.update(natureFrame,light.uniforms)
+    if (mirror) excluded[5] = water.current
     if (mirror) reflection.draw(gl, scene, camera, excluded, warm ? () => {
       if (sky.current) gl.compile(sky.current, reflection.camera, scene)
       gl.compile(world, reflection.camera, scene)
@@ -598,6 +619,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       <group position-y={land.level}>
         <primitive object={world} />
         <primitive object={effects.group} />
+        <primitive object={living.group} />
         <primitive object={beds.group} />
         <primitive object={flock.group} />
         <primitive object={pet.root} />

@@ -127,6 +127,7 @@ export function pineGeometry(variant: number, detail: boolean) {
   const xyz: number[] = [], uv: number[] = [], colors: number[] = [], indices: number[] = []
   const normals: number[] = [], shoot: number[] = []
   const h = height, radius = h * .021
+  const perch = new Vector3()
   const angle = random() * tau, lean = radial(angle), side = radial(angle + Math.PI / 2)
   const tilt = h * (.025 + random() * .055)
   const axis = (t: number) => new Vector3(0, t * h, 0)
@@ -214,6 +215,8 @@ export function pineGeometry(variant: number, detail: boolean) {
     const tip = bend.clone().addScaledVector(dir, len * .53).addScaledVector(cross, (random() - .5) * .52)
       .addScaledVector(up, len * (.10 + f * .29 + random() * .27))
     const thick = radius * (.09 + .14 * (1 - f))
+    // A bare span of the lowest limb, before the first tuft of needles.
+    if (!i) perch.lerpVectors(root,bend,.76).addScaledVector(up,thick*.69)
     if (detail) limb([root, bend, tip], [thick, thick * .62, .012], 6)
     else {
       // At this range the woody core occupies only a couple of pixels.
@@ -245,6 +248,7 @@ export function pineGeometry(variant: number, detail: boolean) {
   }
 
   const g = new BufferGeometry()
+  g.userData.perch = perch
   g.setIndex(indices)
   g.setAttribute('position', new Float32BufferAttribute(xyz, 3))
   g.setAttribute('uv', new Float32BufferAttribute(uv, 2))
@@ -391,6 +395,21 @@ export class PineForest extends Group {
 
   isDetailed(id: number) {
     return (this.close[id >> 5]! & (1 << (id & 31))) !== 0
+  }
+
+  lowerBough(x: number, z: number) {
+    for (const { items, near } of this.stands) {
+      const tree = items.find(t => t.x === x && t.z === z)
+      if (!tree) continue
+      const point: Vector3 = near.geometry.userData.perch.clone()
+      // Match the variation in pineMaterial. The lower limb has negligible sway.
+      const phase = x*.58 + z*.24
+      const t = Math.min(1, Math.max(0,(point.y-2.4)/5.6))
+      const age = t*t*(3-2*t), scale = 1+age*.16*Math.sin(phase*2.1)
+      point.x = point.x*scale+age*.22*Math.cos(phase)
+      point.z = point.z*scale+age*.31*Math.sin(phase)
+      return point.applyMatrix4(tree.matrix)
+    }
   }
 
   updateRange(x: number, z: number) {

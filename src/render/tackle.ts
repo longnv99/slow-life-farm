@@ -1,4 +1,5 @@
 import {
+  BufferAttribute,
   InstancedBufferGeometry,
   InstancedBufferAttribute,
   DynamicDrawUsage,
@@ -113,6 +114,11 @@ export function tackle() {
     new MeshBasicMaterial({ transparent: true, opacity: 0.92 }),
   )
   marker.rotation.x = -Math.PI / 2
+  let curvedRim = false
+  const rim = marker.geometry.getAttribute('position')
+  if (rim instanceof BufferAttribute) rim.setUsage(DynamicDrawUsage)
+  marker.geometry.computeBoundingSphere()
+  marker.geometry.boundingSphere!.radius = 1.08 // Allow for the lake's maximum slope.
   effects.add(marker)
   const drops = new InstancedMesh(
     new SphereGeometry(1, 6, 5),
@@ -138,13 +144,14 @@ export function tackle() {
   function spray(x: number, z: number, age: number, power: number, steady: boolean) {
     drops.count = 0
     if (age >= 0 && age < .65) {
+      const surface = rig.waterHeight(x,z)
       const count = steady ? 8 : Math.round(12+12*Math.min(1,power))
       for (let i = 0; i < count; i++) {
         const t = age-(i%4)*.011
         const r = (.48+(i%6)*.174)*t*power
         const h = t*((1.34+(i%5)*.39)*power-4.905*t)
         if (t <= 0 || h < 0) continue
-        matrix.position.set(x+r*Math.sin(i*2.4),h,z+r*Math.cos(i*2.4))
+        matrix.position.set(x+r*Math.sin(i*2.4),surface+h,z+r*Math.cos(i*2.4))
         const size = .012+.005*(i%3)
         matrix.scale.set(size,size*(1.2+Math.abs(1.4-5*t)),size)
         matrix.rotation.z = Math.sin(i*2.4)*(.7-2*t)
@@ -194,12 +201,24 @@ export function tackle() {
     dots.visible = marker.visible
     if (marker.visible) {
       const target = along(p, cast)
-      marker.position.set(target.x, 0.034, target.z)
-      marker.scale.setScalar(0.19 + cast * 0.026)
+      const surface = rig.waterHeight(target.x,target.z)
+      marker.position.set(target.x, surface+.034, target.z)
+      const radius = .19+cast*.026
+      marker.scale.setScalar(radius)
+      // The outer edge can span a crest and a trough. Local Z is world up.
+      if (rig.waterHeight !== flat || curvedRim) {
+        for (let i=0; i<rim.count; i++) {
+          const h = rig.waterHeight(target.x+radius*rim.getX(i),target.z-radius*rim.getY(i))
+          rim.setZ(i,(h-surface)/radius)
+        }
+        rim.needsUpdate = true
+        curvedRim = rig.waterHeight !== flat
+      }
       marker.material.color.set(clearCast(p, cast) ? '#ffedaa' : '#ff8359')
       for (let i = 0; i < dots.count; i++) {
-        const q = arc(p, cast, (i + 1) / (dots.count + 1))
-        matrix.position.set(q.x, q.y, q.z)
+        const t = (i+1)/(dots.count+1)
+        const q = arc(p, cast, t)
+        matrix.position.set(q.x, q.y+t*surface, q.z)
         matrix.scale.setScalar(0.016 + i * cast * 0.000125)
         matrix.updateMatrix()
         dots.setMatrixAt(i, matrix.matrix)
@@ -215,7 +234,9 @@ export function tackle() {
     const q = along(f.origin, reach, reeling ? f.side : 0)
     const point = openWater(q) ? q : along(f.origin, Math.max(rod.min, reach))
     const pos = flying ? arc(f.origin, cast, flight) : { ...point, y: wave - dip }
-    bob.position.set(pos.x, pos.y, pos.z)
+    // Match the preview's launch and landing heights. The thread follows
+    // the transformed eye of the float, including its independent bite dip.
+    bob.position.set(pos.x, pos.y+rig.waterHeight(point.x,point.z)*(flying ? flight : 1), pos.z)
     const size = Math.max(1, reach * .141)
     const height = flying ? 1 + (size - 1) * flight : size
     const width = height*(1+.12*(height-1))
@@ -266,5 +287,7 @@ export function tackle() {
     }
     spray(ripple.x,ripple.y,age,power,steady)
   }
-  return { get struggle() { return struggle }, effects, grip, reelSeat, bail, crank, knob, update, ripple, wake, trail, bob, eyes, points, drops, landing }
+  const flat: (x: number, z: number) => number = () => 0
+  const rig = { flat, waterHeight: flat, get struggle() { return struggle }, effects, grip, reelSeat, bail, crank, knob, update, ripple, wake, trail, bob, eyes, points, drops, landing }
+  return rig
 }

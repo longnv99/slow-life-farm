@@ -905,6 +905,44 @@ it.each(['window','drawer','gate'] as const)('VA-03A • follow the sliding %s a
 })
 
 describe('VA-04 · water and tackle', () => {
+  it('C02–08 follows the wave under the marker, float, thread and entry spray', () => {
+    const { rig, pose, session, frame } = scene(5)
+    const f = session.fishing, tackle = rig.fishing
+    const { bob, points, drops } = tackle
+    pose.z = -18
+    f.origin = { ...pose }
+    f.cast = f.distance = 25
+    f.phase = 'Charging'
+    tackle.waterHeight = (x,z) => .14*Math.cos(2*(z+43)+.5*x)
+    frame(0,true)
+    const marker = tackle.effects.children.find((m): m is Mesh =>
+      m instanceof Mesh && m.geometry.type === 'RingGeometry')!
+    const rim = marker.geometry.getAttribute('position')
+    const point = new Vector3()
+    for (let i=0;i<rim.count;i++) {
+      marker.localToWorld(point.fromBufferAttribute(rim,i))
+      expect(point.y).toBeCloseTo(tackle.waterHeight(point.x,point.z)+.034,5)
+    }
+    f.phase = 'Casting'
+    f.elapsed = flightTime(f.cast)
+    frame(0,true)
+    expect(bob.position.y).toBeCloseTo(.14)
+    f.phase = 'Waiting'
+    f.elapsed = .1
+    frame(0,true)
+    expect(bob.position.y).toBeCloseTo(.14)
+    const splash = new Matrix4()
+    drops.getMatrixAt(0,splash)
+    expect(splash.elements[13]).toBeCloseTo(.14+.1*(1.34-.4905))
+    tackle.waterHeight = () => -.14
+    f.phase = 'Bite'
+    f.elapsed = .16
+    frame(0,true)
+    expect(bob.position.y).toBeCloseTo(-.14-.146*bob.scale.y)
+    expect(points.getY(36)).toBeCloseTo(bob.localToWorld(point.set(0,.073,0)).y)
+    expect(f.distance).toBe(25)
+  })
+
   it.each([false,true])('does not signal the wait deadline, steady=%s', steady => {
     const { rig, pose, session, frame } = scene(5)
     const f = session.fishing

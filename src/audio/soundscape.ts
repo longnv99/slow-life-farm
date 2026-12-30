@@ -66,6 +66,7 @@ function layer(ctx: AudioContext, noise: AudioBuffer, out: AudioNode, rate: numb
 }
 
 export class Soundscape {
+  perch: Point | undefined
   private wind
   private leaves
   private lake
@@ -132,7 +133,13 @@ export class Soundscape {
       this.pop = t+random(.14,1.05)
     }
     if (field.birds > .072 && t >= this.bird) {
-      this.call(.023*field.birds,false)
+      // A nearby sparrow takes the place of a background call, keeping the
+      // same quiet intervals, roof attenuation and ambient volume controls.
+      if (this.perch) {
+        const dx = this.perch.x-eye.x, dz = this.perch.z-eye.z
+        const near = Math.max(0,1-Math.hypot(dx,dz)/9)
+        this.call((.023+.012*near)*field.birds,false,.8*direction(eye,dx,dz))
+      } else this.call(.023*field.birds,false)
       this.bird = t+random(6,18)
     }
     if (field.crickets > .1 && t >= this.insect) {
@@ -159,22 +166,27 @@ export class Soundscape {
     source.start(t,random(0,.64),length)
   }
 
-  private call(level: number, night: boolean) {
+  private call(level: number, night: boolean, pan?: number) {
     const ctx = this.ctx
     const stereo = ctx.createStereoPanner()
-    stereo.pan.value = random(-.77,.77)
+    stereo.pan.value = pan ?? random(-.77,.77)
     stereo.connect(this.bus.ambient)
-    const base = night ? random(3100,3950) : random(1420,2560)
-    const count = Math.floor(night ? random(4,9) : random(2,5))
+    const sparrow = pan !== undefined
+    const base = night ? random(3100,3950) : sparrow ? random(2390,2910) : random(1420,2560)
+    const count = Math.floor(night ? random(4,9) : sparrow ? random(1,4) : random(2,5))
     let t = ctx.currentTime
     const pace = random(.053,.087)
     if (!night) this.tap(level*.9,base,stereo.pan.value,3,.19)
     for (let i=0; i<count; i++) {
       const voice = ctx.createOscillator(), amp = ctx.createGain()
-      const length = night ? pace*.63 : random(.08,.214)
+      const length = night ? pace*.63 : sparrow ? random(.078,.133) : random(.08,.214)
       const hz = base*(night ? random(.996,1.004) : random(.84,1.13))
       voice.frequency.setValueAtTime(hz*(night ? .99 : random(.63,1.1)),t)
       voice.frequency.exponentialRampToValueAtTime(hz*(night ? 1.01 : random(1,1.39)),t+length*.37)
+      if (sparrow) {
+        voice.frequency.exponentialRampToValueAtTime(hz*.91,t+length*.58)
+        voice.frequency.exponentialRampToValueAtTime(hz*1.07,t+length*.7)
+      }
       voice.frequency.exponentialRampToValueAtTime(hz*(night ? 1 : random(.58,1.05)),t+length)
       amp.gain.setValueAtTime(0,t)
       amp.gain.linearRampToValueAtTime(level*random(.45,1),t+.013)

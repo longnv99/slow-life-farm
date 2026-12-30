@@ -134,7 +134,6 @@ export function ambient(air: Surroundings, level: Graphics['level']) {
         if (shore<0 || (shore>6 && !(x>8 && x<31 && z>-5 && z<6))) continue
         const y = .69+.31*Math.sin(a*2.1)+seed.z*.035
         if (day>.45) emit(p,x,y,z,.026,.016,a,day*dry*pulse*.76,.031,.022,.013)
-        else if (shore<6) emit(p,x,y,z,.046,.046,0,(1-day)*dry*pulse**4*.82,.87,.91,.23)
       }
     }
     if (mesh.count) {

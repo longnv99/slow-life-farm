@@ -32,7 +32,8 @@ export function skyShader(level: string) {
   const quality = level === 'low' ? 0 : level === 'high' ? 2 : 1
   return noise + `#define SKY_DETAIL ${quality}
   uniform vec2 twilight;
-  uniform vec2 celestial;
+  uniform vec2 celestial, bow;
+  uniform vec4 streak;
   varying vec3 world;
 
   const mat2 turn = mat2(.8,.6,-.6,.8);
@@ -52,6 +53,37 @@ export function skyShader(level: string) {
     return (.28+.62*mag)*mag*(1.-smoothstep(size-width,size+width,radius))
          * min(1.,size/max(width,.001));
   }
+  // A circle of constant angular radius in world space. The cone points
+  // below the lake horizon, so its feet disappear behind the actual pines.
+  vec3 spectrum(vec3 col, vec3 d, float veil) {
+    vec3 axis = normalize(vec3(bow.y,-.195,-1.));
+    float band = (.742-dot(axis,d)) * 24.;
+    if (abs(band) > 1.35) return col;
+    vec3 tint = mix(vec3(.66,.47,.98),vec3(.36,.75,1.),smoothstep(-.88,-.38,band));
+    tint = mix(tint,vec3(.48,1.,.69),smoothstep(-.42,-.04,band));
+    tint = mix(tint,vec3(1.,.94,.49),smoothstep(-.06,.35,band));
+    tint = mix(tint,vec3(1.,.47,.34),smoothstep(.29,.82,band));
+    float edge = 1.-smoothstep(.34,1.35,abs(band));
+    float strength = bow.x*edge*smoothstep(.035,.2,d.y)*(.47-.11*veil);
+    return mix(col,tint,strength) + (1.-col)*strength*.25;
+  }
+
+  // Perspective coordinates on a distant plane, independent of view rotation.
+  // Attenuate the filament inside the existing cloud decks.
+  vec3 shootingStar(vec3 col, vec3 d, float transmission) {
+    vec2 delta = d.xy / max(.001,-d.z) - streak.xy;
+    vec2 along = normalize(vec2(-1.,streak.z));
+    float u = -dot(delta,along);
+    float v = abs(dot(delta,vec2(-along.y,along.x)));
+    float pixel = max(.0008,fwidth(v));
+    float tail = 1.-smoothstep(.0,.32,u);
+    float width = .0017*tail;
+    float core = (1.-smoothstep(width*.4,width+pixel,v))*min(1.,width*1.45/pixel);
+    float halo = .23*exp(-v*116.)*tail;
+    float light = (core+halo)*tail*smoothstep(-.008,.001,u) + 1.24*exp(-length(delta)*144.);
+    return col+vec3(1.,.94,.77)*light*streak.w*transmission;
+  }
+
   void main() {
     vec3 d = normalize(world-cameraPosition);
     float h = max(0., d.y);
@@ -125,6 +157,9 @@ export function skyShader(level: string) {
       }
     }
     col = mix(col,vec3(1.,.976,.842),disc*celestial.x*transmission);
+    if (bow.x > 0.) col = spectrum(col,d,layer);
+    // A cached reflection must never hold a stale streak between mirror updates.
+    if (streak.w > 0. && cameraPosition.y > 0. && d.z < -.45) col = shootingStar(col,d,transmission);
     col = mix(col,horizon,.38*mist*(1.-smoothstep(.0,.56,h)));
     col += (hash(gl_FragCoord.xy)-.5)/255.;
     gl_FragColor = sRGBTransferEOTF(vec4(min(col,vec3(1.)),1.));

@@ -63,6 +63,16 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### 13.3 · Living Nature & Random Moments
+
+[D166](DECISIONS.md#d166) · [Phạm vi và tiêu chí](../phases/13.3-living-nature.md) · [QA, chi phí và giới hạn](evidence/13.3/README.md). Đã tích hợp sáu hiện tượng ở ba mức chất lượng trên nền PR #48. Đạt 19 ca unit và 1 ca Chromium targeted, chờ duyệt hình ảnh và chuyển động. Development Acceptance PARTIAL, Release Acceptance PARTIAL. Hiệu năng máy thật UNVERIFIED.
+
+[PR #50 · Gợn mưa](evidence/13.3/rain/README.md). Tâm gợn theo điểm chạm, mỗi vòng lan rộng rồi mờ dần. Đạt 17 ca targeted sau sửa. Có ảnh qua máy ảnh và clip đối chiếu hai mức chất lượng.
+
+[PR #50 · Sóng khi gió mạnh](evidence/13.3/rain/wind/README.md). Đã sửa độ cao sóng, bạc đầu và vòng mưa theo gió. Đạt 30 ca targeted. Trên Low giả lập, số lệnh vẽ không đổi, số tam giác tăng khoảng 2% khi gió 20 m/s.
+
+[PR #50 · Sửa ba lỗi sau review](evidence/13.3/review/README.md). Đạt 27 ca targeted. Low ở 8 m/s giảm từ 9.460 xuống 2.614 tam giác nước, ảnh ở 20 m/s giữ nguyên. Đã kiểm bướm sau khi đổi chất lượng và ngưỡng mưa 299 / 300 / 301 tick. Giữ gate PARTIAL.
+
 ### 13.2 · Instant Camera & Memory Album
 
 [D165](DECISIONS.md#d165) · [Cách chơi và tiêu chí](../phases/13.2-instant-camera.md) · [Ảnh, clip, QA theo phạm vi và giới hạn](evidence/13.2/README.md). Chụp tại chỗ bằng máy ảnh số 7, ghi chú, tải PNG, dán vào sổ và treo ảnh trong nhà. Ảnh theo hồ sơ, chỉ lưu trên thiết bị. Development Acceptance chờ review. Release PARTIAL, chưa kiểm máy thật.

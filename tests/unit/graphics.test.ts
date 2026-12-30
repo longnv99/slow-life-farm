@@ -7,11 +7,12 @@ import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import {
   BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SkinnedMesh,
-  Matrix4, Texture, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
+  Matrix4, Texture, Vector2, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
-import { lakeSurface } from '../../src/render/water'
+import { lakeWaves } from '../../src/render/waves'
+import { lakeRain, lakeSurface } from '../../src/render/water'
 import { Adaptive, type Level } from '../../src/render/adaptive'
 import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
 import { dockRopes, lanternParts } from '../../src/render/Deck'
@@ -507,6 +508,187 @@ it('VA-04 fits every water strip to the terrain slope and faces the player above
   const n = lake.getAttribute('normal')
   for (let i=0;i<p.count;i++) expect(n.getY(i)).toBeCloseTo(1)
   lake.dispose()
+})
+
+it.each(['low','medium','high'] as const)('VA-04 %s waves follow the blended wind, settle and reuse their grid', level => {
+  const air = new Surroundings(level==='low')
+  const calm = resolve({minute:600,seed:808,windMps:1.4,direction:275,rain:true},600)
+  const gust = { ...calm, windMps:20 }
+  const waves = lakeWaves(level)
+  air.sky.advance(calm,0)
+  waves.update(air.sky,1,false)
+  expect(waves.geometry).toBeUndefined()
+  expect(waves.height(0,-23)).toBe(0)
+  air.sky.advance(gust,7)
+  waves.update(air.sky,8,false)
+  expect(waves.strength).toBeGreaterThan(0)
+  expect(waves.strength).toBeLessThan(.5)
+  const coarse = waves.geometry!
+  air.sky.advance(gust,7)
+  waves.update(air.sky,15,false)
+  const grid = waves.geometry!
+  expect(grid).not.toBe(coarse)
+  expect(grid.index!.count/3).toBeLessThan({low:10000,medium:25000,high:48000}[level])
+  expect(coarse.index!.count).toBeLessThan(.32*grid.index!.count)
+  expect(waves.subdivision.y).toBe(0)
+  expect(waves.direction.x).toBeCloseTo(Math.cos(5*Math.PI/180))
+  expect(waves.strength).toBe(1)
+  let high = 0, low = 0
+  for(let i=0;i<160;i++) {
+    waves.update(air.sky,15+i/20,false)
+    const y = waves.height(.32,-21.6)
+    high = Math.max(high,y)
+    low = Math.min(low,y)
+    expect(Math.abs(y)).toBeLessThan(.2)
+    expect(waves.height(0,-12)).toBe(0)
+  }
+  expect(high-low).toBeGreaterThan(.105)
+  // Inside a triangle the contact surface follows the interpolated
+  // vertices, even where the sine curve is steeper than the Low grid.
+  const pts = grid.getAttribute('position'), ids = grid.index!
+  const j = 3*Math.floor(ids.count/6)
+  const a = new Vector3().fromBufferAttribute(pts,ids.getX(j))
+  const b = new Vector3().fromBufferAttribute(pts,ids.getX(j+1))
+  const c = new Vector3().fromBufferAttribute(pts,ids.getX(j+2))
+  const centre = a.clone().add(b).add(c).divideScalar(3)
+  const lift = (p:Vector3)=>waves.height(p.x,p.z)
+  expect(lift(centre)).toBeCloseTo((lift(a)+lift(b)+lift(c))/3,5)
+  waves.update(air.sky,24,true)
+  expect(waves.geometry).toBeUndefined()
+  expect(waves.height(.32,-21.6)).toBe(0)
+  waves.update(air.sky,25,false)
+  expect(waves.geometry).toBe(grid)
+  air.sky.advance({...gust,windMps:8},14)
+  waves.update(air.sky,39,false)
+  expect(waves.geometry).toBe(coarse)
+  air.sky.advance(calm,14)
+  waves.update(air.sky,53,false)
+  expect(waves.strength).toBe(0)
+  expect(waves.geometry).toBeUndefined()
+  const dispose = vi.spyOn(grid,'dispose'), retire = vi.spyOn(coarse,'dispose')
+  waves.dispose()
+  expect(dispose).toHaveBeenCalledOnce()
+  expect(retire).toHaveBeenCalledOnce()
+})
+
+it('VA-04 keeps the fan in light or cancelling wind and changes detail without a height jump', () => {
+  const { sky } = new Surroundings(true)
+  const waves = lakeWaves('low')
+  sky.advance(resolve({minute:600,seed:808,windMps:5.1,direction:275},600),0)
+  waves.update(sky,10,false)
+  expect(waves.geometry).toBeUndefined()
+  // Hold wave phases fixed while crossing the coarse/fine boundary both ways.
+  const sample = (speed:number) => {
+    sky.value.windMps=speed
+    waves.update(sky,10,false)
+    return waves.height(-1.9,land.lakeZ+1.43)
+  }
+  let y=sample(10.7), jump=0, changes=0
+  for (let i=-200;i<=200;i++) {
+    const mesh=waves.geometry
+    const next=sample(11.1-Math.abs(i)*.002)
+    if (mesh!==waves.geometry) changes++
+    jump=Math.max(jump,Math.abs(next-y))
+    y=next
+  }
+  expect(changes).toBe(2)
+  expect(jump).toBeLessThan(.0003)
+  sky.value.windX=sky.value.windZ=0
+  expect(sample(20)).toBe(0)
+  expect(waves.geometry).toBeUndefined()
+  waves.dispose()
+})
+
+it.each(['low','medium','high'] as const)('VA-04 %s rain and float follow the moving grid split', level => {
+  const { sky } = new Surroundings(level==='low')
+  const waves = lakeWaves(level)
+  sky.advance(resolve({minute:600,seed:808,windMps:12,direction:275},600),0)
+  waves.update(sky,10,false)
+  const {x:step,y:collapse}=waves.subdivision
+  expect(collapse).toBeGreaterThan(0)
+  expect(collapse).toBeLessThan(1)
+  const split=step*(1+collapse)
+  const lift=(x:number,z:number)=>waves.trains.reduce((h,w)=>h+w.w*Math.sin(w.x*x+w.y*z+w.z),0)
+  const gradient=new Vector2()
+  // A wide cell and its narrow neighbour on opposite sides of the centre.
+  for (const [x,z,width] of [[0,-split,split],[split,-2*step,2*step-split]] as const) {
+    const a=lift(x,z), b=lift(x+width,z), c=lift(x,z+width)
+    const y=waves.height(x+.25*width,land.lakeZ+z+.25*width,gradient)
+    expect(y).toBeCloseTo(.5*a+.25*b+.25*c,6)
+    expect(gradient.x).toBeCloseTo((b-a)/width,6)
+    expect(gradient.y).toBeCloseTo((c-a)/width,6)
+  }
+  waves.dispose()
+})
+
+it('VA-04 lifts rain rings with the wave and lets them disperse earlier in a gale', () => {
+  const air = new Surroundings(true)
+  air.sky.advance(resolve({minute:600,seed:808,rain:true,windMps:20,direction:275},600),0)
+  air.rain = 1
+  const waves = lakeWaves('low')
+  const rain = lakeRain(air,waves), p = {x:.32,z:-21.6}
+  rain.impact(p.x,p.z,0,1)
+  for (const time of [.04,.31,.58]) {
+    air.time=time
+    waves.update(air.sky,time,false)
+    rain.update(p,false)
+    expect(rain.mesh.count).toBe(1)
+    expect(rain.mesh.instanceMatrix.array[13]).toBeCloseTo(waves.height(p.x,p.z),6)
+    expect(rain.mesh.material.uniforms.breeze!.value.length()).toBeCloseTo(1)
+  }
+  air.time=.82
+  rain.update(p,false)
+  expect(rain.mesh.count).toBe(0)
+  waves.dispose()
+  disposeScene(new Group().add(rain.mesh))
+})
+
+it('VA-04 spreads and fades overlapping rain rings in place, even as the observer moves', () => {
+  const air = new Surroundings(true)
+  air.rain = 1
+  const rain = lakeRain(air)
+  const p = {x:0,z:-18}
+  const mesh = rain.mesh, wave = new Matrix4()
+  const storage = mesh.instanceMatrix
+  rain.impact(.7,-21,0,1)
+  let diameter = 0, opacity = 1
+  for (const time of [.05,.35,.7,1]) {
+    air.time = time
+    p.x += .09
+    rain.update(p,false)
+    expect(mesh.count).toBe(1)
+    mesh.getMatrixAt(0,wave)
+    const m = wave.elements
+    expect(m[12]).toBeCloseTo(.7)
+    expect(m[14]).toBe(-21)
+    expect(m[0]).toBeGreaterThan(diameter)
+    expect(m[5]).toBeLessThan(opacity)
+    diameter = m[0]
+    opacity = m[5]
+  }
+  expect(diameter).toBeGreaterThan(.6)
+  expect(opacity).toBeLessThan(.03)
+  rain.impact(.68,-21,.02,.5)
+  rain.update(p,false)
+  expect(mesh.count).toBe(2)
+  air.time += .2
+  rain.update(p,false)
+  expect(mesh.count).toBe(1)
+  air.time += 1
+  rain.update(p,false)
+  expect(mesh.visible).toBe(false)
+  for (let i=0;i<air.budget.rain*2;i++) rain.impact(.4,-21,.05,.5)
+  rain.update(p,false)
+  expect(mesh.count).toBe(air.budget.rain)
+  expect(mesh.instanceMatrix).toBe(storage)
+  rain.update(p,true)
+  rain.update(p,false)
+  expect(mesh.count).toBe(0)
+  rain.impact(.5,-22,0,.6)
+  air.rain=0
+  rain.update(p,false)
+  expect(mesh.visible).toBe(false)
+  disposeScene(new Group().add(mesh))
 })
 
 it('VA-04 pan reuses only a complete lake and invalidates on motion, optics, light or return', () => {

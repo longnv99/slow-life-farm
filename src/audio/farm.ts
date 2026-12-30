@@ -135,6 +135,9 @@ export class FarmAudio {
     return this.bus
   })
   private scene?: Soundscape
+  perchedBird(point: Point | undefined) {
+    if (this.scene) this.scene.perch = point
+  }
   private listener?: Pose
   private nextCall = 0
   private nextStep = 0

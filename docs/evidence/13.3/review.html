@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow Life · Thiên nhiên bên hồ</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f4eb;color:#253f35;font:16px/1.48 system-ui,sans-serif;max-width:1120px;margin:auto;padding:clamp(12px,3vw,34px)}
+h1,h2{font:normal clamp(28px,5vw,49px)/1.2 Georgia,serif;margin:6px 0 16px}
+h2{font-size:28px}header,footer,.tools,figcaption,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header b{font-size:.8rem;letter-spacing:.17em;text-transform:uppercase;color:#537662}
+a{color:inherit;text-underline-offset:.2em}button,select{font:inherit;color:inherit;background:transparent;border:1px solid #bbcabf;border-radius:8px;padding:.55em .7em;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#285542;border-color:#285542}
+.controls{display:flex;gap:4px;flex-wrap:wrap}
+figure{margin:16px 0}.stage{display:flex;align-items:center;justify-content:center;background:#162c26;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.stage img{object-fit:contain;width:100%;height:100%}figcaption{padding:12px 0 0;font-size:.9rem}#meta{font-variant-numeric:tabular-nums}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}nav button{padding:4px 4px 8px;font-size:.92rem}
+nav img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;margin-bottom:6px}
+section{margin:36px 0 26px}video{width:100%;border-radius:10px;background:#142e28;display:block;max-width:768px;margin:auto}
+footer{padding:16px 0;border-top:1px solid #c7cfc1;font-size:.92rem}
+@media(max-width:680px){nav{grid-template-columns:repeat(3,1fr)}.tools,.controls{font-size:14px}figcaption{gap:4px}#meta{width:100%}}
+</style>
+<header><b>Slow Life · 13.3</b><a href="#clip">Xem chuyển động ↓</a></header>
+<h1>Thiên nhiên bên hồ</h1>
+<div class="tools">
+<label><select aria-label="Thiết bị" id="device">
+<option value="desktop">Desktop · High</option>
+<option value="mobile">Mobile ngang · Low</option>
+</select></label>
+<div class="controls" role="group" aria-label="Chọn ảnh">
+<button data-view="before">Sau PR #48</button>
+<button data-view="after" aria-pressed="true">Bản 13.3</button>
+<button data-view="print">Ảnh 4∶3</button>
+</div></div>
+<figure>
+<a class="stage" href="desktop-birds.webp" id="file" target="_blank" rel="noopener"><img id="scene" src="desktop-birds.webp" alt="Chim trên cọc bến"></a>
+<figcaption aria-live="polite"><strong id="title"></strong><span id="meta"></span></figcaption>
+</figure>
+<nav aria-label="Sáu khoảnh khắc"></nav>
+<section id="clip">
+<h2>Một vòng quanh hồ</h2>
+<video controls playsinline preload="metadata" poster="desktop-rainbow.webp" src="demo.mp4"></video>
+<p>Clip 12 giây dựng từ khung hình Medium. Đoạn cầu vồng và sương tua nhanh thời tiết. Âm thanh môi trường được kết xuất riêng bằng bộ trộn của game.</p>
+</section>
+<footer><span>Chromium · SwiftShader · Điện thoại giả lập</span><a href="README.md">Báo cáo QA</a><a href="cost.json">Dữ liệu đo</a></footer>
+<script>
+const rows=[
+  ['birds','Chim sẻ','Chim đậu trên cọc bến','08:40','3','Pine'],
+  ['butterflies','Bướm','Bướm nghỉ trên cẩm tú cầu','09:40','3','Mist'],
+  ['rainbow','Cầu vồng','Nắng về sau mưa','09:00','1,04','Pine'],
+  ['fireflies','Đom đóm','Đom đóm ven lối xuống hồ','19:30','1,42','Original'],
+  ['meteor','Sao băng','Sao băng trên rừng thông','21:10','1,13','Original'],
+  ['mist','Sương sớm','Mặt hồ sau một đêm ẩm','06:06','1,32','Mist']
+]
+const get=id=>document.getElementById(id)
+let selected=0, view='after'
+const nav=document.querySelector('nav')
+const views=document.querySelectorAll('[data-view]')
+function render(){
+  const [key,,title,time,zoom,film]=rows[selected]
+  const mode=get('device').value
+  const source=mode+'-'+key+(view==='after'?'':'-'+view)+'.webp'
+  get('file').href=source
+  get('scene').src=source
+  get('scene').alt=title
+  get('title').textContent=title
+  const note=view==='print'?film:mode==='mobile'?'844 × 390':'1366 × 768'
+  get('meta').textContent=[time,zoom+'×',note].join('  ·  ')
+  views.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.view===view)))
+  Array.from(nav.children).forEach((btn,i)=>{
+    btn.setAttribute('aria-pressed',String(i===selected))
+    btn.firstChild.src=mode+'-'+rows[i][0]+'.webp'
+  })
+}
+rows.forEach(([,title],i)=>{
+  const btn=document.createElement('button')
+  const preview=new Image()
+  preview.alt=''
+  btn.append(preview,title)
+  btn.onclick=()=>{selected=i;render()}
+  nav.append(btn)
+})
+get('device').onchange=render
+views.forEach(btn=>btn.onclick=()=>{view=btn.dataset.view;render()})
+render()
+</script>
+</html>
