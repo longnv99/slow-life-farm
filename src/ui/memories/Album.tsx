@@ -84,12 +84,14 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
   const [target, setTarget] = useState({index: first, opening: true})
   const [page, setPage] = useState<Spread>()
   const [turn, setTurn] = useState<Spread>()
+  const [uncovered, setUncovered] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<'spread' | number>()
   const active = useRef(true)
   const swipe = useRef<[number, number] | null>(null)
   const { opening } = target
   const added = !reduced && opening ? inserted : null
+  const covering = opening && !reduced && !uncovered && page && !newSpread(page, added)
 
   useEffect(() => {
     active.current = true
@@ -122,7 +124,7 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
 
   async function choose(slot: number) {
     const print = page?.photos.find(item => item.slot === slot)
-    if (loading || turn || !print) return
+    if (loading || covering || turn || !print) return
     setError(undefined)
     setLoading(true)
     try {
@@ -134,7 +136,7 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
     }
   }
   function flip(direction: number | 'first' | 'last') {
-    if (!page || turn || loading) return
+    if (!page || covering || turn || loading) return
     const index = direction === 'first' ? 0 : direction === 'last' ? page.last : page.index + direction
     if (index === page.index || index < 0 || index > page.last) return
     setError(undefined)
@@ -153,7 +155,8 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
 
   const front = turn && page && page.index < turn.index ? 'left' : 'right'
   const reverse = front === 'left' ? 'right' : 'left'
-  const sheet = { added, pressTape: () => sound('tape') }
+  // A slow frame may delay animationend. Start the paste only once the cover is gone.
+  const sheet = { added: covering ? null : added, pressTape: () => sound('tape') }
   return <div className="memory-album" data-testid="album" aria-busy={loading}
     onTouchStart={e => {
       const point = e.touches[0]
@@ -166,9 +169,11 @@ export function Album({profile, inserted, initialSlot, onSelect, onClose, reduce
       if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(point.clientY - swipe.current[1])) flip(Math.sign(-dx))
       swipe.current = null
     }}>
-    {page && <div className="memory-book" data-opening={opening && !reduced}
+    {page && <div className="memory-book" data-opening={opening && !reduced} data-uncovered={uncovered}
       onAnimationStart={e => { if (e.animationName === 'memory-open') sound('paper') }}>
-      {opening && !reduced && !newSpread(page, added) && <div className="memory-cover"><PhotoIcon name="album"/></div>}
+      {covering && <div className="memory-cover" onAnimationEnd={() => setUncovered(true)}>
+        <PhotoIcon name="album"/>
+      </div>}
       <Page {...sheet} choose={choose} page={page} side="left"/>
       <Page {...sheet} choose={choose} page={page} side="right"/>
       {turn && <>

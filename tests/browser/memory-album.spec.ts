@@ -15,12 +15,12 @@ const settle = (page: Page) => page.evaluate(async () => {
   for (let i=0;i<5;i++) await new Promise(requestAnimationFrame)
 })
 
-async function start(page: Page, seat=false) {
+async function start(page: Page, seat=false, reduction=seat ? 'off' : 'on') {
   await page.setViewportSize(seat ? {width:720,height:400} : {width:960,height:540})
   await trackScene(page)
-  await page.addInitScript(({ key, seat }) => {
+  await page.addInitScript(({ key, seat, reduction }) => {
     localStorage.setItem(key, JSON.stringify({ schemaVersion:1, savedAt:1, revision:1, data:{
-      sensitivity:1, wake:false, cameraStill:true, reduction:seat ? 'off' : 'on',
+      sensitivity:1, wake:false, cameraStill:true, reduction,
     }}))
     if (!seat) return
     const streams: HTMLMediaElement[] = []
@@ -30,7 +30,7 @@ async function start(page: Page, seat=false) {
       return create.call(this,audio)
     }
     Object.assign(window,{streams})
-  }, { key:storage.settings, seat })
+  }, { key:storage.settings, seat, reduction })
   const errors = await boot(page,createFarm(),seat ? 'V5' : 'V2',true)
   await enterFarm(page)
   await waitForWorld(page,true)
@@ -137,6 +137,58 @@ test('13.2 finder keycaps center desktop letters and arrows at large and small s
   await expect(page.getByTestId('zoom')).toHaveText('1,25×')
   await page.keyboard.press('x')
   await expect(page.getByTestId('camera-tool')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('13.2 album hides prints and empty frames until the cover finishes opening', async ({page},info) => {
+  test.setTimeout(180000)
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  const errors = await start(page,false,'system')
+  const id = (name: string) => page.getByTestId(name)
+  const cover = page.locator('.memory-cover')
+  const slots = page.locator('.memory-book > .memory-page [data-place]')
+  for (const action of ['open-album','photo-add','open-album']) {
+    if (action === 'photo-add') {
+      await page.keyboard.press('7')
+      await expect(id('camera-frame')).toBeVisible({timeout:30000})
+      await page.keyboard.press('e')
+      await expect(id('photo-review')).toBeVisible({timeout:30000})
+    }
+    // Hold the actual CSS timeline so slow renderers cannot skip the faulty frames.
+    const pause = await page.addStyleTag({content:
+      '.memory-album::before, .memory-album * { animation-play-state: paused !important }'})
+    await id(action).click()
+    await expect(cover).toHaveCount(1)
+    await expect(slots).toHaveCount(4)
+    await expect(slots.locator('.memory-tape').filter({visible:true})).toHaveCount(0)
+    await expect(page.locator('.memory-print[data-paste=true]')).toHaveCount(0)
+    const duration = await cover.evaluate(node => Number(node.getAnimations()[0]!.effect!.getTiming().duration))
+    for (const time of [0, duration * .45, duration - 1]) {
+      await id('album').evaluate((node,t) => {
+        for (const animation of node.getAnimations({subtree:true})) animation.currentTime = t
+      },time)
+      expect(await slots.evaluateAll(nodes => nodes.every(node => getComputedStyle(node).visibility === 'hidden'))).toBe(true)
+      if (time === duration * .45 && action === 'photo-add')
+        await page.screenshot({path:info.outputPath('cover-in-motion.png')})
+    }
+    await pause.evaluate(style => (style as HTMLStyleElement).remove())
+    await expect(cover).toHaveCount(0)
+    await expect(id('album-slot-0')).toBeVisible()
+    await expect(id('album-slot-3')).toBeVisible()
+    if (action === 'photo-add') {
+      await expect(id('album-slot-0')).toHaveAttribute('data-paste','true')
+      await expect(id('album-slot-0').locator('img')).toHaveJSProperty('naturalWidth',320)
+      await id('album').evaluate(node => Promise.all(node.getAnimations({subtree:true}).map(a=>a.finished)))
+      await page.screenshot({path:info.outputPath('cover-open.png')})
+    }
+    await id('album-close').click()
+  }
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect(page.locator('main')).toHaveAttribute('data-reduced','true')
+  await id('open-album').click()
+  await expect(id('album-slot-0')).toBeVisible()
+  await expect(cover).toHaveCount(0)
+  expect(await id('album').evaluate(node => node.getAnimations({subtree:true}).length)).toBe(0)
   expect(errors).toEqual([])
 })
 

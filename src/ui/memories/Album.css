@@ -1,8 +1,17 @@
 .memory-album {
-  isolation:isolate; perspective:1450px;
+  --book-entry:.57s;
+  isolation:isolate; perspective:1450px; background:#412713;
+}
+/* The desk texture includes an open book. Only show it behind the settled spread. */
+.memory-album:has(> .memory-book)::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(#281b11ad,#331c11cc),#5b3620 url(./Album.webp) center/cover;
 }
+.memory-album:has(> .memory-book[data-opening=true])::before {
+  animation:memory-reveal .12s var(--book-entry) ease-out backwards;
+}
 .memory-book {
+  --paste-delay:.69s;
   position:absolute; inset:0; margin:auto; width:min(100%,184dvh); height:min(56.28vw,100%);
   container-type:inline-size; perspective:1200px; background:#faeccb url(./Album.webp) center/100% 100% no-repeat;
 }
@@ -86,7 +95,13 @@
   .memory-page .memory-print:hover { outline:.17cqw solid #a77338; outline-offset:.12cqw }
 }
 
-.memory-book[data-opening=true] { animation:memory-open .57s ease-out backwards }
+.memory-book[data-opening=true] { animation:memory-open var(--book-entry) ease-out backwards }
+/* Decode thumbnails while the cover moves, but keep both pages out of view and focus. */
+.memory-cover ~ .memory-page { visibility:hidden }
+.memory-book[data-uncovered=true] { --paste-delay:.01s }
+.memory-book[data-opening=true][data-uncovered=true] > .memory-page {
+  animation:memory-reveal .12s ease-out backwards;
+}
 .memory-cover {
   position:absolute; z-index:2; top:13.4%; left:49.8%; width:36.5%; height:75%;
   display:grid; place-items:center; color:#e7b76c; pointer-events:none;
@@ -96,8 +111,8 @@
   box-shadow:inset 0 0 1cqw #391505,0 .35cqw .54cqw #43210d99;
 }
 .memory-cover svg { width:19%; stroke-width:1.1; filter:drop-shadow(0 .15cqw .1cqw #52240e) }
-.memory-print[data-paste=true] { animation:memory-paste .87s .69s cubic-bezier(.2,.8,.32,1) backwards; z-index:1 }
-.memory-print[data-paste=true] .memory-tape { animation:memory-tape .37s 1.44s ease-out backwards }
+.memory-print[data-paste=true] { animation:memory-paste .87s var(--paste-delay) cubic-bezier(.2,.8,.32,1) backwards; z-index:1 }
+.memory-print[data-paste=true] .memory-tape { animation:memory-tape .37s calc(var(--paste-delay) + .75s) ease-out backwards }
 .memory-leaf, .memory-old { z-index:2 }
 .memory-leaf {
   --turn:-180deg; transform-style:preserve-3d; animation:memory-turn .64s ease-in-out both;
@@ -114,6 +129,9 @@
 }
 @keyframes memory-open {
   from { transform:translateY(32%) rotateX(17deg) scale(.86); opacity:.4 }
+}
+@keyframes memory-reveal {
+  from { opacity:0 }
 }
 @keyframes memory-uncover {
   from { transform:rotateY(0) }

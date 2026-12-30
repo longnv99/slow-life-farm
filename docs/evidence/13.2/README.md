@@ -2,6 +2,30 @@
 
 [Cách chơi](../../PLAYING.vi.md#máy-ảnh-và-album) · [Tiêu chí](../../../phases/13.2-instant-camera.md) · [Quyết định D165](../../DECISIONS.md#d165) · [Tải clip MP4](demo.mp4)
 
+## Mở bìa album trước khi hiện ảnh
+
+[Video mở bìa và dán ảnh trên mobile Low, 844 × 390](album-opening.mp4)
+
+| Bìa đang xoay | Sau khi dán ảnh |
+|---|---|
+| ![Hai trang chưa hiện khung ảnh](cover-in-motion.webp) | ![Ảnh mới và các ô trống sau khi bìa đã mở](cover-open.webp) |
+
+Khi sổ trượt lên, ảnh nền từng để lộ một cuốn sổ thứ hai. Hai trang cũng hiện ảnh và ô trống ngay khi bìa bắt đầu xoay. Giờ nền bàn phía sau chỉ hiện khi sổ đã trượt vào vị trí. Hai trang có thể tải trước ảnh thu nhỏ nhưng chỉ hiện và nhận thao tác sau khi bìa mở xong. Người chơi vẫn có thể đóng sổ ngay. Hiệu ứng dán ảnh và băng dính bắt đầu theo thời điểm bìa mở xong để tránh mất nhịp đầu nếu trình duyệt bận. Khi thêm ảnh thứ năm vẫn lật trang trước khi dán. Chế độ giảm chuyển động hiện trang ngay.
+
+**PHOTO-04 · QA theo phạm vi** trên Chromium, bản production Low từ `5a501f3`.
+
+- Desktop 960 × 540 kiểm sổ trống, thêm một ảnh chụp thực từ thế giới 3D, mở lại sổ đã có ảnh và chế độ giảm chuyển động. Ca hồi quy giữ hoạt ảnh tại 0, 306 và 679 ms trong tổng số 680 ms. Kiểm cả hai trang, thời điểm bắt đầu dán và khả năng xem ảnh khi mở xong.
+- Cảm ứng giả lập 844 × 390 và 568 × 320 kiểm chạm lật trang sớm, đóng khi bìa đang mở, mở lại, thêm ảnh thứ năm, đến trang đầu và trang cuối, xem ảnh lớn và quay lại. Để kiểm mốc sang trang, sao chép bản ghi của ảnh chụp trong lần QA vào ba ô tiếp theo trong hồ sơ trình duyệt tạm, rồi chụp ảnh thứ năm trong game.
+- Video không tiếng lấy mẫu hoạt ảnh CSS của bản dựng mỗi 40 ms. Chỉ dùng để xem thứ tự hiển thị. Chưa đo FPS, chưa kiểm máy thật hay trình duyệt khác. Không chạy toàn bộ suite hoặc benchmark theo phạm vi yêu cầu.
+
+Lượt đầu Vite không khởi động vì khóa preview cũ của tiến trình đã kết thúc. Sau khi lưu riêng khóa cũ, ca Chromium đạt. Đã sửa khai báo kiểu của phần tử style dùng để tạm dừng hiệu ứng trong ca thử. Sau khi đồng bộ hiệu ứng dán với bìa, ca hồi quy, TypeScript và ESLint đều đạt.
+
+```sh
+npm run test:targeted -- --session photo132cover --workers 1 --suite tests/browser/memory-album.spec.ts --name '13.2 album hides prints' --reason 'Verify the paste clock now starts at uncover completion, including delayed cover events and immediate reduced motion.'
+node_modules/.bin/tsc --noEmit
+node_modules/.bin/eslint --max-warnings 0 tests/browser/memory-album.spec.ts src/ui/memories/Album.tsx
+```
+
 ## Thu gọn thanh điều khiển máy ảnh
 
 | Trước ở 960 × 540 | Sau ở 960 × 540 |
