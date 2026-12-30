@@ -69,6 +69,14 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 
 Trong nhà gỗ, ngồi lên ghế cạnh cửa kính. Nhấn **1** để mở Radio ven hồ với 14 bài, **2** để nhấp trà hoặc **E** để đứng dậy. Trên điện thoại, chạm nút tương ứng.
 
+## Máy ảnh và album
+
+Chọn máy ảnh sau cần câu hoặc nhấn **7**. Trên ghế cửa sổ, chạm biểu tượng máy ảnh cạnh nút trà. Kéo để ngắm, lăn chuột hoặc nhấn **+ / −** để đổi zoom từ 1× đến 3×. Dùng **← / →** chọn Gốc, Nắng Thông hoặc Sương Mai. **H** ẩn hoặc hiện hướng dẫn. **E** hoặc nhấp trái để chụp, **X** để cất. Trên điện thoại, chụm hoặc tách hai ngón để zoom và chạm nút tròn để chụp.
+
+Chạm viền dưới để ghi tối đa hai dòng, 60 ký tự, rồi chọn **Xong**. Có thể bỏ trống, tải PNG hoặc dán ảnh vào album. Chụp lại sẽ bỏ ảnh đang cầm. Trong album, chọn ảnh để sửa lời ghi, tải lại hoặc treo lên dây cạnh cửa sổ. Khi đã treo năm ảnh, nút sẽ cho thay ảnh treo lâu nhất. Gỡ ảnh khỏi dây vẫn giữ ảnh trong sổ.
+
+Ảnh chỉ ở trong trình duyệt đang chơi. Hãy tải các tấm muốn giữ trước khi xóa dữ liệu trang web hay chuyển thiết bị. Bản sao nông trại JSON chỉ giữ mã liên kết album.
+
 ## Sao lưu, phục hồi và quay lại bản cũ
 
 1. Chỉ mở một thẻ. Trước khi cập nhật, đổi máy, địa chỉ, cổng, giao thức hoặc hồ sơ, vào **Tạm dừng → Lưu & khôi phục → Lưu ngay**. Chờ “Đã lưu nông trại”, **Xuất bản lưu** và giữ hai bản JSON có ngày ở nơi riêng. Giữ cả gói game đã dùng. Không xóa dữ liệu trang. localhost và 127.0.0.1 có kho riêng.

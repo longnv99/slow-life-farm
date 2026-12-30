@@ -1,5 +1,9 @@
 # Known issues
 
+## D165 · Máy ảnh và album · UNVERIFIED trên máy thật
+
+[QA 13.2](evidence/13.2/README.md) dùng Chromium phần mềm. Trước khi phát hành, đo thời gian nâng máy lần đầu, chụp và in liên tiếp, kiểm bộ nhớ, bàn phím IME, chuyển tab, tải PNG và giới hạn lưu trên Android Low và Safari iOS nằm ngang. Xóa dữ liệu trang web sẽ xóa ảnh. JSON chỉ có mã album, không sao lưu Blob. Bản game trước 13.2 kiểm chặt các trường của world và thiết lập phím. Giữ JSON đã xuất bằng bản cũ nếu cần quay lại.
+
 ## D164 · 13.1 · Mèo bên ghế cửa sổ · UNVERIFIED trên máy thật
 
 [Bản dựng và bằng chứng 13.1](evidence/13.1/README.md). Đối chiếu [hotfix PR #46](evidence/13.1/hotfix.md) trên thiết bị thật khi chuyển từ hiên vào cabin và khi chạm hai nút cuối trong Tạm dừng. Trước phát hành, QA cần kiểm bàn phím đặt tên, phông chữ Nhật, Hàn, Trung và vùng chạm vuốt ve trên Chrome Android và Safari iOS nằm ngang. Kiểm tiếng meo, tiếng ngáy, chuyển động hàm và mức tiếng rừ rừ khi mở radio và thời gian khung lúc mèo chạy tới, nhảy lên ghế trên điện thoại cấu hình thấp. WebGL phần mềm không cho biết chi phí GPU trên máy thật.

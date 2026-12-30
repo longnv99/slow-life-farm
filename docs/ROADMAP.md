@@ -2,6 +2,10 @@
 
 Đọc [handover](../PROJECT_HANDOVER.md), [tiến độ và bằng chứng](PROGRESS.md), [audit](PROJECT_AUDIT.md) và [gate](ACCEPTANCE.md). Thứ tự dưới đây là dependency triển khai. Mỗi lần chỉ thực hiện phần được giao và dừng. DONE của cha đòi mọi bước con và gate tích hợp. Một lượt kiểm toán tài liệu không mở phase gameplay.
 
+## Sau v1.0.0 · 13.2
+
+[Instant Camera & Memory Album](../phases/13.2-instant-camera.md) kế thừa 13.1 trên `3df3471`, world v6, bàn tay, ghế cửa sổ và điều khiển điện thoại ngang. [D165](DECISIONS.md#d165) giữ kiểm thử theo phạm vi máy ảnh và album.
+
 ## Sau v1.0.0 · 13.1
 
 [Black Cat Companion](../phases/13.1-black-cat-companion.md) cho v1.1.0 kế thừa world v6, ghế cửa sổ 11.7B, điện thoại ngang 11.7C và radio 11.7D. [D164](DECISIONS.md#d164) chỉ giao 13.1 từ `main` sau PR #45, kiểm thử có chọn lọc và dừng ở PR chờ review. Giữ các yêu cầu nghiệm thu thiết bị và phát hành.
