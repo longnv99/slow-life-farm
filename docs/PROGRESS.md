@@ -63,6 +63,10 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### 13.6 · Rustic Wood & Signage Overhaul
+
+[Phạm vi](../phases/13.6-rustic-wood-signage.md) · [D171](DECISIONS.md#d171) · [Ảnh và chi phí](evidence/13.6/refinement/README.md). Đã thay 15 biển, chi tiết bến câu, lan can, hàng rào và vật liệu mặt ngoài. Rà PR #54 theo bốn ảnh mẫu, chỉnh dáng biển, cá nhảy, hai vòng dây, nắp vát và màu tay vịn. [Đèn bến](evidence/13.6/dock-lamp/README.md) đặt thẳng trên trụ thứ sáu, giữ chụp vintage và độ cao cũ. T1/P0 targeted trên nền `3fb9e9a`. Hai cấp PARTIAL, chờ duyệt hình và kiểm máy thật.
+
 ### 13.5 · Realistic Fishing Water & Interactive Fishing HUD
 
 [Bản sửa PR #53](evidence/13.5/fixes/README.md) · [D170](DECISIONS.md#d170). Giữ ba vòng sóng riêng, làm mượt hướng cá và tự ẩn thanh dụng cụ trong lượt câu. T1/P0 targeted từ `5366809`, chờ duyệt và đối chứng trên thiết bị thật.

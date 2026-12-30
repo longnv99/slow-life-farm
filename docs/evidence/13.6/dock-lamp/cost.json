@@ -1,0 +1,198 @@
+{
+  "desktop-night-lamp": {
+    "pos": [
+      0.04,
+      -16.15,
+      -0.72,
+      -18.6,
+      0.84
+    ],
+    "level": "high",
+    "minute": 1260,
+    "view": [
+      0.9551021825043826,
+      6.938893903907228e-18,
+      -0.2962765953891143,
+      0,
+      -0.08921278217128603,
+      0.9535884144985063,
+      -0.2875938372626987,
+      0,
+      0.2825259288501209,
+      0.30111316101131314,
+      0.9107743758984173,
+      0,
+      0.04,
+      1.65,
+      -16.15,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 23,
+      "triangles": 519927,
+      "geometries": 90,
+      "textures": 19,
+      "programs": 77,
+      "path": "before/desktop-night-lamp.webp",
+      "sha256": "de1d8efd4d235d96337bbbb0efd90b8fc9c27fa37034c7379593b05b4ee66d02"
+    },
+    "after": {
+      "calls": 23,
+      "triangles": 520075,
+      "geometries": 90,
+      "textures": 19,
+      "programs": 76,
+      "path": "after/desktop-night-lamp.webp",
+      "sha256": "d65c58c77dd78325ee458e640ebebfdc8eb1a45b041cc2e9d0456710dc4c0251"
+    }
+  },
+  "desktop-day-detail": {
+    "pos": [
+      -0.36,
+      -17.25,
+      -1.35,
+      -18.55,
+      1.32
+    ],
+    "level": "high",
+    "minute": 600,
+    "view": [
+      0.7955721815547713,
+      0,
+      -0.6058588151840179,
+      0,
+      -0.11993366290235324,
+      0.9802108151685758,
+      -0.15748864825561543,
+      0,
+      0.5938693631085936,
+      0.19795645436953113,
+      0.7798284566072445,
+      0,
+      -0.36,
+      1.65,
+      -17.25,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 23,
+      "triangles": 435385,
+      "geometries": 91,
+      "textures": 20,
+      "programs": 78,
+      "path": "before/desktop-day-detail.webp",
+      "sha256": "9c6805dfb2c60ff0382b9eb8453005e62f0210800e93b76f77a303aada26bc20"
+    },
+    "after": {
+      "calls": 23,
+      "triangles": 435533,
+      "geometries": 91,
+      "textures": 20,
+      "programs": 77,
+      "path": "after/desktop-day-detail.webp",
+      "sha256": "8a7fbc9a0a35c2c94f569bbd58a02773313adae896135058e85a7df4175da6dd"
+    }
+  },
+  "mobile-day-post": {
+    "pos": [
+      -0.36,
+      -17.25,
+      -1.35,
+      -18.55,
+      1.32
+    ],
+    "level": "low",
+    "minute": 600,
+    "view": [
+      0.7955721815547713,
+      0,
+      -0.6058588151840179,
+      0,
+      -0.11993366290235324,
+      0.9802108151685758,
+      -0.15748864825561543,
+      0,
+      0.5938693631085936,
+      0.19795645436953113,
+      0.7798284566072445,
+      0,
+      -0.36,
+      1.65,
+      -17.25,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 22,
+      "triangles": 423557,
+      "geometries": 88,
+      "textures": 19,
+      "programs": 58,
+      "path": "before/mobile-day-post.webp",
+      "sha256": "0f0abc0ae7461f74c7110df7addb5eff30fdaeea02e920ae713d1a676c80b4cf"
+    },
+    "after": {
+      "calls": 22,
+      "triangles": 423705,
+      "geometries": 88,
+      "textures": 19,
+      "programs": 57,
+      "path": "after/mobile-day-post.webp",
+      "sha256": "92a2689ece624f609ad56c393f536b9d395dc6925319d48cede6a8e590d850e4"
+    }
+  },
+  "mobile-night-post": {
+    "pos": [
+      -0.36,
+      -17.25,
+      -1.35,
+      -18.55,
+      1.32
+    ],
+    "level": "low",
+    "minute": 1260,
+    "view": [
+      0.7955721815547713,
+      0,
+      -0.6058588151840179,
+      0,
+      -0.11993366290235324,
+      0.9802108151685758,
+      -0.15748864825561543,
+      0,
+      0.5938693631085936,
+      0.19795645436953113,
+      0.7798284566072445,
+      0,
+      -0.36,
+      1.65,
+      -17.25,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 21,
+      "triangles": 423543,
+      "geometries": 88,
+      "textures": 19,
+      "programs": 58,
+      "path": "before/mobile-night-post.webp",
+      "sha256": "eee70048cf020e485e4bf948e65567c8af8f962b8d95e3035f30260c15fbef77"
+    },
+    "after": {
+      "calls": 21,
+      "triangles": 423691,
+      "geometries": 88,
+      "textures": 19,
+      "programs": 57,
+      "path": "after/mobile-night-post.webp",
+      "sha256": "ea4c818425d1440bf9a2dac79596a914e5736136574db2561b34b2408861fccb"
+    }
+  }
+}

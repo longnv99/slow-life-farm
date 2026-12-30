@@ -337,20 +337,20 @@ export function chickens(batch: Batch, quality: string, sky: Color) {
   const gate = joint(group, 23, 0, 4.5)
   const timber = new Millwork()
   for (const s of [-1,1]) {
-    timber.board('#925632',s*.87,.56,0,.124,1.1,.177)
+    timber.board('#aa6e41',s*.87,.538,0,.124,1.056,.177)
+    timber.board('#cc9157',s*.87,1.076,0,.117,.046,.171,-s*.16)
     for (const y of [.34,.86]) {
-      timber.board('#c98648',0,y,s*.12,1.96,.15,.08)
+      timber.board('#c28a56',0,y,s*.12,1.96,.15,.08)
       for (const x of [-.87,.87]) {
-        p.add(new BoxGeometry(), '#424441',x,y,s*.16,.061,.127,.016)
-        p.oval('#d69b5f',x,y,s*.17,.017,.017,.01,0,0,0,6)
+        p.add(new BoxGeometry(), '#493d34',x,y,s*.16,.061,.127,.016)
+        p.oval('#aa9a83',x,y,s*.17,.017,.017,.01,0,0,0,6)
       }
     }
     p.add(new BoxGeometry(), '#986343', .7,.84,s*.164,.261,.08,.027)
     p.oval('#efb765',.7,.84,s*.189,.109,.026,.026,0,0,0,10)
   }
-  const diagonal = new BoxGeometry()
-  p.add(diagonal,'#ba7841',0,.6,0,1.69,.096,.159,0,0,.31)
-  timber.build(gate,batch.maps.wood)
+  timber.board('#a47650',0,.6,0,1.69,.096,.159,.31)
+  timber.build(gate,batch.maps.wood,'rough')
   p.finish(gate)
   const nests = [-1, 1, 0].map((s) =>
     Array.from({ length: 6 }, (_, j) => {

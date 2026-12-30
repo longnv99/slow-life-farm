@@ -12,12 +12,14 @@ const iron = '#413f3c', bronze = '#825334', brass = '#cc8b43', edge = '#e6af66'
 const enamel = '#416053', bottle = '#263f36', soot = '#241e19', glass = '#e2f1e9'
 const quarter = Math.PI / 2
 
-// Bake all fittings once. detail = surface class, suspended part, local effect weight.
+// Bake all fittings once. detail = surface class, suspended part, effect weight
+// (-1 marks the porch stand on the shared vintage model).
 // All dimensions are metres from the bottom of the post, front along -Z.
 class Hardware {
   private solid: BufferGeometry[] = []
   private panes: BufferGeometry[] = []
   hanging = false
+  porchOnly = false
   constructor(readonly low: boolean, readonly arm = 0) {}
 
   add(g: BufferGeometry, tint: string, surface = 0, weight = 0) {
@@ -34,7 +36,7 @@ class Hardware {
       colors[3*i+2] = paint.b*shade
       details[3*i] = surface
       details[3*i+1] = Number(this.hanging)
-      details[3*i+2] = surface === 4 ? Math.max(0,Math.min(1,(y-.95)/.09)) : weight
+      details[3*i+2] = this.porchOnly ? -1 : surface === 4 ? Math.max(0,Math.min(1,(y-.95)/.09)) : weight
     }
     g.setAttribute('color',new BufferAttribute(colors,3))
     g.setAttribute('detail',new BufferAttribute(details,3))
@@ -95,6 +97,7 @@ class Hardware {
 
 function vintage(low: boolean) {
   const m = new Hardware(low)
+  m.porchOnly = true
   // Riveted shoe with a cast lip. The square skirt flares out over the flange.
   m.block(iron,0,.019,0,.313,.038,.313,.94)
   m.block(bronze,0,.044,0,.274,.022,.274,.83)
@@ -107,6 +110,8 @@ function vintage(low: boolean) {
   }
   m.block(iron,0,1.052,0,.215,.055,.215,1.06)
   m.block(brass,0,1.081,0,.233,.012,.233)
+  // The bronze skirt seats directly on the 1.013 m chamfered dock post.
+  m.porchOnly = false
   m.block(bronze,0,1.109,0,.225,.046,.225,1.42)
   m.block(iron,0,1.142,0,.341,.025,.341,.96)
   m.block(brass,0,1.156,0,.308,.009,.308)

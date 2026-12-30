@@ -952,3 +952,10 @@ Theo [phạm vi 13.5](../phases/13.5-fishing-water-hud.md) trên `7630212`, hồ
 Mỗi đợt cá quẫy cách nhau ít nhất 0,64 giây. Ba vị trí trong bộ nhớ đủ cho mỗi vòng lan và tan trong 1,88 giây. Thân cá, hướng nghiêng phao và vệt chữ V dùng chung hướng đã lọc từ chuyển động trên hồ. Khi ẩn thanh dụng cụ, giữ nguyên phần tử trong bố cục, ngắt tương tác bằng `inert` và chỉ chuyển độ mờ khi không giảm chuyển động. Dùng lại dụng cụ đang chọn khi về Idle.
 
 [QA từ 5366809](evidence/13.5/fixes/README.md) chỉ kiểm phần thay đổi, kể cả bước D. Giữ cả hai cấp nghiệm thu PARTIAL.
+
+<a id="d171"></a>
+### D171 · 13.6 · Biển và gỗ ngoại thất
+
+[Phạm vi chủ dự án giao](../phases/13.6-rustic-wood-signage.md) từ main sau PR #53. Dùng lại các bản đồ thông, lớp ánh sáng và nhóm instancing. Phân biệt mặt ngoài bằng hướng pháp tuyến trên ván chung với phòng. Với cửa chuyển động, ghi độ mòn vào màu đỉnh trong hệ tọa độ cánh. Biển dùng chung một atlas, chia lưới theo nhóm ẩn hiện. Giữ chữ và hoa văn trong texture để mipmap xử lý ở xa. Low giảm tiết diện và số đoạn của dây.
+
+[QA](evidence/13.6/refinement/README.md) chỉ gồm kiểm thử có lọc và đối chiếu hình theo yêu cầu, gồm bước D. Đã đối chiếu bốn ảnh mẫu 01–04. Đầu cột vát dùng chung nhóm ván, độ thấm nước dùng lại màu của vân gỗ. Giữ nguồn sáng và kích thước của cảnh gốc. Theo duyệt bổ sung của chủ dự án, đèn bến dùng trụ gỗ 34 cm của cầu. Đèn hiên giữ thân 19 cm. Hai đèn vẫn dùng chung mô hình và vật liệu. Development Acceptance PARTIAL chờ chủ dự án duyệt hình trên PR. Release Acceptance PARTIAL chờ kiểm phần cứng trước phát hành. Không đổi gate cũ.

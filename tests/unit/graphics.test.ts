@@ -6,7 +6,7 @@ import { crops, varieties } from '../../src/farm/config'
 import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import {
-  BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SkinnedMesh,
+  BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, Scene, SkinnedMesh,
   Matrix4, Texture, Vector2, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
@@ -15,7 +15,7 @@ import { lakeWaves } from '../../src/render/waves'
 import { lakeRain, lakeSurface } from '../../src/render/water'
 import { Adaptive, type Level } from '../../src/render/adaptive'
 import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
-import { dockRopes } from '../../src/render/Deck'
+import { deck, dockHemp, dockRopes } from '../../src/render/Deck'
 import { lanterns } from '../../src/render/lanterns'
 import { lanternModels } from '../../src/render/lanternModels'
 import { windowIvy } from '../../src/render/windowIvy'
@@ -1195,6 +1195,195 @@ describe('VA-08 weather batches', () => {
     }
     disposeScene(world,outside)
     map.dispose()
+  })
+})
+
+describe('13.6 exterior timber', () => {
+  const buildings = () => vi.importActual<typeof import('../../src/render/structures')>('../../src/render/structures')
+
+  it('WOOD-01 shares one atlas across all labels, with readable orientation on both road faces', async () => {
+    const { structures, extensions } = await buildings()
+    const wood = new Texture(), signs = new MeshStandardMaterial()
+    const maps = {wood, pine:wood, soil:wood, signs}
+    const batch = new Batch(maps)
+    structures(batch)
+    const world = batch.finish()
+    const { parts, entry, barns, valve } = extensions(maps)
+    const cells = new Set<number>()
+    let triangles = 0
+    for (const group of [world,entry,...barns]) {
+      const boards = group.children.filter(child => child.name === 'signs')
+      expect(boards).toHaveLength(1)
+      const mesh = boards[0] as Mesh
+      expect(mesh.material).toBe(signs)
+      const uv = mesh.geometry.getAttribute('uv')
+      const pos = mesh.geometry.getAttribute('position')
+      triangles += (mesh.geometry.index?.count ?? pos.count)/3
+      const normal = mesh.geometry.getAttribute('normal')
+      for (let i=0; i<pos.count; i++) {
+        const u = uv.getX(i), v = uv.getY(i)
+        expect(u>0 && u<1 && v>0 && v<1).toBe(true)
+        const cell = Math.floor(u*2)+2*Math.floor((1-v)*8)
+        cells.add(cell)
+        if (cell===15 || i%3 !== 0) continue
+        // Across a readable triangle, U increases with world X on the +Z
+        // side, and decreases on -Z. Only the three road signs have two faces.
+        const nz = normal.getZ(i)
+        expect(Math.abs(nz)).toBeCloseTo(1)
+        if (nz>0) expect(cell).toBeLessThan(3)
+        expect((uv.getX(i+1)-u)*(pos.getX(i+1)-pos.getX(i))*nz).toBeGreaterThan(0)
+      }
+    }
+    expect(cells.size).toBe(16)
+    expect(triangles).toBeLessThanOrEqual(2500)
+    disposeScene(world,entry,valve,...barns,...parts)
+  })
+
+  it('WOOD-03/04 keeps the room untreated and both finishes in one plank draw', async () => {
+    const { structures } = await buildings()
+    const map = new Texture(), signs = new MeshStandardMaterial()
+    const batch = new Batch({wood:map,pine:map,soil:map,signs})
+    structures(batch)
+    const world = batch.finish()
+    const stock = world.children.filter(node => node.name === 'plank')
+    expect(stock).toHaveLength(1)
+    const planks = stock[0] as InstancedMesh
+    const finish = planks.geometry.getAttribute('finishWood')
+    expect(finish.array.byteLength).toBe(3*planks.count)
+    const seen = new Set<string>()
+    const matrix = new Matrix4()
+    for (let i=0; i<planks.count; i++) {
+      planks.getMatrixAt(i,matrix)
+      const x = matrix.elements[12], y = matrix.elements[13], z = matrix.elements[14]
+      const grade = finish.getX(i)
+      if (Math.abs(x)<4 && z===2 && Math.abs(y-1.8)<.001 && grade===2) {
+        expect(finish.getZ(i)).toBe(-1)
+        seen.add('outer wall')
+      }
+      if (z>3 && z<9 && Math.abs(x)<4 && y<.1) {
+        expect(grade).toBe(0)
+        seen.add('floor')
+      }
+      if (Math.abs(z+1.45)<.001 && Math.abs(y-.808)<.001 && grade===1) seen.add('porch')
+      if (x>20 && Math.abs(z-4.5)<.001 && grade===2) seen.add('yard')
+      if (grade===3 && (Math.abs(z+1.45)<.001 || Math.abs(z-4.5)<.001)) {
+        // Taper follows the local X axis, including the short porch caps.
+        expect(matrix.elements[1]).toBeGreaterThan(0)
+        expect(y+matrix.elements[1]/2).toBeCloseTo(z<0 ? .98 : 1.11)
+        seen.add(z<0 ? 'porch cap' : 'yard cap')
+      }
+    }
+    expect(seen).toEqual(new Set(['outer wall','floor','porch','yard','porch cap','yard cap']))
+    disposeScene(world)
+  })
+})
+
+describe('13.6 WOOD-02 dock', () => {
+  it.each(['low','high'] as const)('seats the vintage head on the sixth cap without moving the bulb on %s', level => {
+    const {fixtures} = new FarmSession(() => {})
+    fixtures.lights.set('dock-light','on')
+    const {group,fill,update} = lanterns(level,new Texture(),foliageUniforms(),lighting().lanternLevels)
+    update(new Vector3(-1.35,2,-18.55),fixtures,true,0)
+    const hardware = group.getObjectByName('lantern hardware') as InstancedMesh
+    const circuit = hardware.geometry.getAttribute('circuit')
+    expect(hardware.count).toBe(2)
+    expect([circuit.getX(0),circuit.getX(1)]).toEqual([0,1])
+    const mount = new Matrix4()
+    hardware.getMatrixAt(1,mount)
+    const pos = hardware.geometry.getAttribute('position')
+    const detail = hardware.geometry.getAttribute('detail')
+    let headBottom = Infinity, headTop = -Infinity, porchBottom = Infinity
+    for (let i=0; i<pos.count; i++) {
+      const y = pos.getY(i)
+      if (detail.getZ(i)<0) {
+        porchBottom = Math.min(porchBottom,y)
+      } else {
+        const height = mount.elements[13]+mount.elements[5]*y
+        headBottom = Math.min(headBottom,height)
+        headTop = Math.max(headTop,height)
+      }
+    }
+    // The skirt overlaps the chamfer, with no old shoe or shaft underneath.
+    expect(porchBottom).toBeCloseTo(0,4)
+    expect(headBottom).toBeGreaterThan(.977)
+    expect(headBottom).toBeLessThanOrEqual(1.013)
+    expect(headTop).toBeCloseTo(1.56,2)
+    expect(fill.position.x).toBe(-1.35)
+    expect(fill.position.z).toBe(-18.55)
+    expect(fill.position.y).toBeCloseTo(.019+1.314*(1.56-.019)/1.72,5)
+    disposeScene(group)
+  })
+
+  it('keeps the walking surface and fits the same cap and ironwork at all six anchors', () => {
+    const map = new CanvasTexture()
+    const batch = new Batch({pine:map,soil:map,wood:map})
+    deck(batch)
+    const scene = batch.finish()
+    const stock = scene.getObjectByName('plank') as InstancedMesh
+    const matrix = new Matrix4(), e = matrix.elements
+    let boards = 0
+    const posts = new Set<string>(), caps = new Set<string>()
+    const anchor = (x:number, z:number) => x.toFixed(2)+','+z.toFixed(2)
+    for (let i=0; i<stock.count; i++) {
+      stock.getMatrixAt(i, matrix)
+      const top = e[13] + (Math.abs(e[1])+Math.abs(e[5])+Math.abs(e[9]))/2
+      if (e[12] === 0) {
+        expect(top).toBeCloseTo(.019)
+        expect(e[14]).toBeCloseTo(-18.83 + boards*.34)
+        boards++
+      } else if (Math.abs(e[12]) > 1.3 && top > 0) {
+        if (stock.geometry.getAttribute('finishWood').getX(i) === 3) {
+          expect(top).toBeCloseTo(1.013)
+          expect(2*e[13] - top).toBeCloseTo(.977)
+          caps.add(anchor(e[12],e[14]))
+        } else {
+          expect(2*e[13] - top).toBeCloseTo(-1)
+          expect(top).toBeCloseTo(.977)
+          posts.add(anchor(e[12],e[14]))
+        }
+      }
+    }
+    expect(boards).toBe(25)
+    const rivets = scene.getObjectByName('pot') as InstancedMesh
+    expect(rivets.count).toBe(12)
+    for (const x of [-1.35,1.35]) for (const z of [-18.55,-15.45,-12.35]) {
+      expect(posts.has(anchor(x,z))).toBe(true)
+      expect(caps.has(anchor(x,z))).toBe(true)
+      let heads = 0
+      for (let i=0; i<rivets.count; i++) {
+        rivets.getMatrixAt(i, matrix)
+        if (Math.hypot(e[12]-x,e[14]-z) < .2) {
+          expect(e[13]).toBeCloseTo(.886)
+          heads++
+        }
+      }
+      expect(heads).toBe(2)
+    }
+    disposeScene(scene)
+  })
+
+  it.each([true,false])('keeps four sags and six hitches in one indexed mesh, low=%s', low => {
+    const rope = dockHemp(low)
+    expect(rope.groups).toHaveLength(0)
+    expect(rope.index!.count/3).toBeLessThanOrEqual(low ? 2400 : 4600)
+    for (const name of ['position','normal','uv']) {
+      expect(rope.getAttribute(name).array.every(Number.isFinite)).toBe(true)
+    }
+    const p = rope.getAttribute('position')
+    const hasPoint = (x:number, y:number, z:number, tolerance=.05) => {
+      for (let i=0; i<p.count; i++)
+        if (Math.hypot(p.getX(i)-x,p.getY(i)-y,p.getZ(i)-z)<tolerance) return true
+      return false
+    }
+    for (const side of [-1,1]) {
+      for (const z of [-17,-13.9]) expect(hasPoint(side*1.35,.4,z)).toBe(true)
+      for (const z of [-18.55,-15.45,-12.35]) {
+        expect(hasPoint(side*1.06,.735,z)).toBe(true)
+        for (const y of [.707, .763])
+          expect(hasPoint(side*1.573,y,z+.168,.016)).toBe(true)
+      }
+    }
+    rope.dispose()
   })
 })
 

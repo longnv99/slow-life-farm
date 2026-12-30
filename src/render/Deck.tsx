@@ -1,51 +1,137 @@
 import { useEffect, useMemo } from 'react'
-import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three'
+import {
+  BufferGeometry, CatmullRomCurve3, DataTexture, LinearFilter, LinearMipmapLinearFilter,
+  QuadraticBezierCurve3, RepeatWrapping, TorusGeometry, TubeGeometry, Vector3,
+} from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Batch } from './batch'
 
+const sides = [-1.35, 1.35]
+const rows = [-18.55, -15.45, -12.35]
+const pine = ['#c39267', '#d3a177', '#ca996d', '#dfae82', '#bd895f']
+
 export function deck(b: Batch) {
+  b.finishWood('rough')
   for (let i = 0; i < 25; i++) {
-    b.board(i % 3 ? '#dbab80' : '#c39570', 0, -0.051, -18.83 + i * 0.34, 2.6, 0.14, 0.324)
-    for (const side of [-1,1])
-      b.put('pot',i%4 ? '#664931' : '#806047',side*1.104,.017,-18.83+i*.34,.027,.011,.027)
+    const z = -18.83 + i * .34
+    b.board(pine[i % pine.length]!, 0, -.051, z, 2.6, .14, .324)
+    // Dark forged heads sit just proud of the plank, staggered across the grain.
+    for (const side of [-1, 1])
+      b.put('box', i % 4 ? '#49382d' : '#665340', side*1.104, .017, z + side*.046,
+        .029, .011, .029, 0, side*(.57 + i%3*.12))
   }
-  for (const x of [-1.35, 1.35]) {
-    b.put('plank','#925732',x*.82,-.186,-14.75,.164,.143,8.5)
-    for (let j = 0; j < 3; j++) {
-      const z = -18.55 + j * 3.1
-      // The lantern supplies its own post at the outer left corner.
-      if (x > 0 || j > 0) {
-        b.put('log', '#cc9767', x, 0, z, .34,2,.34)
-        b.put('pot','#535653',x,.956,z,.351,.064,.351)
-        b.put('log','#ddb07a',x,.994,z,.316,.038,.316)
-      }
-      b.put('pot','#504639',x,-.039,z,.36,.122,.36)
-      // Narrow, dark hemp keeps the turns legible directly under the bulb.
-      const underLamp = x<0 && j===0
-      const band = underLamp ? .296 : .4
-      for (const y of [0.73, 0.78, 0.83])
-        b.put('pot',underLamp ? '#775439' : '#bf9e6e',x,y,z,band,.05,band)
+  for (const x of sides) {
+    b.put('plank', '#925732', x*.82, -.186, -14.75, .164, .143, 8.5)
+    for (const z of rows) {
+      // Continuous through the waterline, including the lantern support.
+      const top = .977
+      b.put('plank', '#c58049', x, (top-1)/2, z, .34, 1+top, .34)
+      b.put('box', '#45403a', x, -.039, z, .36, .122, .36)
+      // Chamfer the last 36 mm, preserving the bird perch at 1.013 m.
+      b.put('cap', '#da995a', x, .995, z, .34, .036, .34)
+      b.put('box', '#3b3836', x, .886, z, .351, .069, .351)
+      b.put('box', '#746356', x, .918, z, .354, .007, .354)
+      // Turn the narrow end of the shared tapered cylinder out as a rivet.
+      const side = Math.sign(x)
+      b.put('pot', '#cbb299', x-side*.181, .886, z, .042, .014, .042, 0, 0, -side*Math.PI/2)
+      b.put('pot', '#cbb299', x, .886, z+.181, .042, .014, .042, -Math.PI/2)
     }
   }
+  b.finishWood('plain')
 }
 
-// All four spans are fixed, opaque, and use identical shadow/material state.
-export function dockRopes() {
-  return mergeGeometries([-1.35, 1.35].flatMap(x => [-18.55, -15.45].map(z =>
-    new TubeGeometry(new CatmullRomCurve3([
-      new Vector3(x, .78, z),
-      new Vector3(x, .4, z + 1.55),
-      new Vector3(x, .78, z + 3.1),
-    ]), 22, .032, 7),
+// Metre UVs keep the three strands at the same pitch along the spans and hitches.
+const pitch = .042
+function hemp(path: QuadraticBezierCurve3 | CatmullRomCurve3, steps: number, radius: number, facets: number) {
+  const tube = new TubeGeometry(path, steps, radius, facets)
+  const uv = tube.getAttribute('uv'), repeats = path.getLength()/pitch
+  for (let i=0; i<uv.count; i++) uv.setX(i, uv.getX(i)*repeats)
+  return tube
+}
+
+export function dockRopes(low = false) {
+  // The centre of each shallow parabola hangs .40 m above the deck. Ends
+  // terminate inside the wood so the rope meets the bindings at the faces.
+  return mergeGeometries(sides.flatMap(x => rows.slice(0, 2).map(z =>
+    hemp(new QuadraticBezierCurve3(
+      new Vector3(x, .823, z),
+      new Vector3(x, -.023, z + 1.55),
+      new Vector3(x, .823, z + 3.1),
+    ), low ? 14 : 22, .032, low ? 5 : 7),
   )))
 }
 
-export function Deck() {
-  const tube = useMemo(dockRopes, [])
-  useEffect(() => () => tube.dispose(), [tube])
+// Move the eight centreline samples of a torus out to the four bevels,
+// retaining the round cross-section and a whole number of twists per turn.
+function binding(low: boolean) {
+  const r = .194
+  const ring = new TorusGeometry(r, .031, low ? 5 : 6, 8).rotateZ(Math.PI/8)
+  const pos = ring.getAttribute('position'), uv = ring.getAttribute('uv')
+  const q = r-.038, corner = Math.SQRT2*(r-q)
+  const repeats = Math.round(4*(2*q+corner)/pitch)
+  const offset = (v: number) => Math.sign(v)*(Math.abs(v) > .7 ? r : q)-r*v
+  for (let i=0; i<pos.count; i++) {
+    const u = uv.getX(i)
+    const angle = 2*Math.PI*u+Math.PI/8
+    pos.setXY(i, pos.getX(i)+offset(Math.cos(angle)), pos.getY(i)+offset(Math.sin(angle)))
+    const side = Math.floor(u*4)
+    const fraction = u*4 === side ? 0 : corner/(2*q+corner)
+    uv.setX(i, (side+fraction)*repeats/4)
+  }
+  return ring.rotateX(Math.PI/2)
+}
+
+export function dockHemp(low: boolean) {
+  const pieces = [dockRopes(low)]
+  const ring = binding(low)
+  for (const x of sides) {
+    // Tuck the ends underneath the turns and cross over the inward face.
+    const point = (out: number, up: number, along: number) =>
+      new Vector3(x-Math.sign(x)*(.17+out), .735+up*.82, along)
+    const knot = hemp(new CatmullRomCurve3([
+      point(0, .051, -.064), point(.045, .086, -.035), point(.079, .047, -.01),
+      point(.081, -.056, .044), point(.033, -.086, .029), point(.002, 0, .011),
+      point(.032, .082, .049), point(.077, .082, .033), point(.114, .005, -.003),
+      point(.077, -.064, -.049), point(0, -.05, -.055),
+    ]), low ? 14 : 22, .025, low ? 5 : 6)
+    for (const z of rows) {
+      for (const layer of [-1, 1])
+        pieces.push(new BufferGeometry().copy(ring).rotateX(.046*Math.sign(x)).translate(x, .735 + layer*.028, z))
+      pieces.push(new BufferGeometry().copy(knot).translate(0, 0, z))
+    }
+  }
+  return mergeGeometries(pieces)
+}
+
+// Bake helical grooves and fine fibres once. Mips filter them at a distance.
+function hempMap() {
+  const size = 64, texels = new Uint8Array(4*size*size)
+  for (let i=0; i<size*size; i++) {
+    const u = i%size/size, v = Math.floor(i/size)/size
+    const phase = Math.PI*2*(u+3*v)
+    const strand = .5+.5*Math.cos(phase)
+    const fibre = Math.sin(phase*7-2*Math.PI*v) + .6*Math.sin(phase*9+4*Math.PI*v)
+    const value = 56+180*strand**.33+20*fibre
+    texels.fill(Math.min(255,value), i*4, i*4+3)
+    texels[i*4+3] = 255
+  }
+  const map = new DataTexture(texels, size, size)
+  map.wrapS = map.wrapT = RepeatWrapping
+  map.magFilter = LinearFilter
+  map.minFilter = LinearMipmapLinearFilter
+  map.generateMipmaps = true
+  map.needsUpdate = true
+  return map
+}
+
+export function Deck({ low }: { low: boolean }) {
+  const rope = useMemo(() => dockHemp(low), [low])
+  const map = useMemo(hempMap, [])
+  useEffect(() => () => rope.dispose(), [rope])
+  useEffect(() => () => map.dispose(), [map])
   return (
-    <mesh castShadow geometry={tube}>
-      <meshStandardMaterial color="#b99763" />
+    <mesh castShadow geometry={rope}>
+      <meshStandardMaterial map={map} color="#f8c985" roughness={.94} />
     </mesh>
   )
 }

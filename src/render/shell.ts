@@ -11,6 +11,7 @@ export function shell(b: Batch, height: number) {
   for (const wall of bodies) {
     if (wall.kind !== 'wall' || !wall.id.startsWith('cabin-') || wall.id === 'cabin-picture') continue
     const side = wall.d > wall.w
+    b.finishWood('rough',side ? Math.sign(wall.x) : 0, side ? 0 : wall.z === z ? -1 : 1)
     const n = Math.ceil(Math.max(wall.d,wall.w)/.235)
     for (let i=0;i<n;i++) {
       const u = (i+.5)/n-.5
@@ -19,6 +20,7 @@ export function shell(b: Batch, height: number) {
     }
     if (!wall.base) b.board(oak,wall.x,.109,wall.z,side ? .28 : wall.w,.218,side ? wall.d : .28)
   }
+  b.finishWood('smooth',0,-1)
   b.board(oak,x,sill/2,z,w,sill,.2)
   b.board(pine,x,(height+head)/2,z,w,height-head,.2)
   b.put('pane','#dbefed',x,(sill+head)/2,z,w,head-sill,.012)
@@ -29,20 +31,25 @@ export function shell(b: Batch, height: number) {
   for (const y of [sill,picture.rail,head]) {
     b.board(oak,x,y,z,w+.12,y===picture.rail ? .045 : .124,y===picture.rail ? .09 : .29)
   }
+  b.finishWood('plain')
   b.board(dark,x,head+.106,z+.1,w+.46,.074,.18)
   b.board(oak,0,3.62,z+.284,9.74,.35,.186)
   b.put('plank',dark,0,3.69,z+.445,9.62,.211,.09)
   b.put('plank',oak,0,3.806,z+.43,9.46,.055,.126)
   for(const side of [-1,1])for(const at of [2.23,5.055,8.835,9.766])
     b.board(oak,side*4.82,1.726,at,.157,3.45,.164)
+  b.finishWood('smooth',0,-1)
   b.board(oak,entry.x,(height+2.5)/2,z,entry.width,height-2.5,.23)
   for (const s of [-1,1]) {
+    b.finishWood('smooth',0,-1)
     b.board(oak,entry.x+s*.965,1.26,z,.105,2.52,.23)
     b.board(dark,entry.x+s*.933,1.26,z+.041,.104,2.52,.054)
+    b.finishWood('smooth',0,1)
     b.board(oak,sash.x+s*.854,1.65,10,.109,1.42,.22)
     b.board(oak,sash.x+sash.travel/2,1.65+s*.7,sash.z+.05,3.5,.094,.193)
     b.put('box','#483a32',sash.x+sash.travel/2,1.65+s*.651,sash.z,3.36,.008,.079)
   }
+  b.finishWood('plain')
   // Tongue and groove lining follows the existing pitched roof. Leave
   // space for the underside of each rafter and the king post at the tie.
   const pitch = Math.atan(gable.slope), ridge = height+5*gable.slope
@@ -76,10 +83,12 @@ export function facade(b:Batch, height:number) {
   b.put('plank',light,0,3.839,face-.121,8.31,.05,.05)
   b.put('plank',umber,0,4.011,face-.08,.348,.32,.22)
   // Recessed gable boards, double bargeboards and a pegged king post.
+  b.finishWood('rough')
   for(let i=-17;i<=17;i++){
     const h=peak-3.63-Math.abs(i*.247)*gable.slope
     b.board(i%3 ? '#c1814a' : '#ce8952',i*.247,3.63+h/2,1.866,.244,h,.088)
   }
+  b.finishWood('smooth')
   b.board(oak,0,3.81,face,8.96,.22,.22)
   b.board(oak,0,4.93,face,.253,2.31,.252)
   for(const s of [-1,1]){

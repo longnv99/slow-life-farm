@@ -331,7 +331,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     // compile() queues programs but does not upload the signs and contact
     // shadows outside the initial frustum. Upload only the unlocked ones.
     const uploadMap = (object: Object3D) => {
-      if (object instanceof Mesh && object.material instanceof MeshBasicMaterial && object.material.map)
+      if (object instanceof Mesh && (object.material instanceof MeshBasicMaterial || object.name === 'signs') && object.material.map)
         gl.initTexture(object.material.map)
     }
     world.traverseVisible(uploadMap)
@@ -613,7 +613,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       gl.compile(cabin.trays[0]!.cup, reflection.camera, scene)
       gl.compile(beds.seed, reflection.camera, scene)
       gl.compile(beds.particles, reflection.camera, scene)
-      // Same plain standard material variant as the dock ropes.
+      // Prime the plain standard material for the reel knob.
       gl.compile(rig.fishing.knob, reflection.camera, scene)
       finishMaps(warm)
     } : undefined)
@@ -638,7 +638,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
         <primitive object={cabin.group} />
         <primitive object={shelf.group} />
         <primitive object={stove.group} />
-        <Deck />
+        <Deck low={low} />
       </group>
       <primitive object={highlight.group} />
       <primitive object={rig.group} />
