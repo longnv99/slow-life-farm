@@ -29,7 +29,7 @@ function paintGrain(grain: HTMLCanvasElement) {
   }
 }
 
-export function terrain(air: Surroundings, size: number, pending: Array<() => void>, roots: number[]) {
+export function terrain(air: Surroundings, size: number, pending: Array<() => void>, roots: number[], lanternLevels = {value:new Vector4(0,0,0,0)}) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
   const grain = document.createElement('canvas')
@@ -60,6 +60,7 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
     air.shelter.zones.forEach((r,i) => { roofs[i]!.z = air.shelter.active(i) ? r.halfX : -1 })
   }
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.lanternLevels = lanternLevels
     shader.uniforms.walker = contact.feet
     shader.uniforms.beds = { value: flags.map(row => new Vector4(...row)) }
     shader.uniforms.slabs = { value: paving.map(p => new Vector4(p.x,p.z,p.w/2,p.d/2)) }
@@ -75,7 +76,7 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
     shader.fragmentShader = `varying vec2 field;
       varying float groundUp;
       varying vec4 relief;
-      uniform vec4 walker;
+      uniform vec4 walker, lanternLevels;
       uniform float damp;
       uniform vec4 beds[${flags.length}];
       uniform vec4 slabs[${paving.length}];
@@ -176,6 +177,11 @@ export function terrain(air: Surroundings, size: number, pending: Array<() => vo
       // Fade the non-playable grass bank into the pine belt beyond the trail.
       float hills = smoothstep(75.,93.,max(abs(field.x),abs(field.y)));
       diffuseColor.rgb = mix(surface,vec3(.044,.088,.093)*(.61+variation),hills);
+      vec2 d = field-vec2(1.255,-10.5);
+      vec2 steps = field-vec2(1.26,-1.8);
+      float amber = lanternLevels.z*max(0.,1.-dot(d,d)*.131)/(1.+dot(d,d))
+        + lanternLevels.x*max(0.,1.-dot(steps,steps)*.094)/(1.6+dot(steps,steps));
+      totalEmissiveRadiance += diffuseColor.rgb*vec3(1.,.435,.113)*amber*1.7;
       float waterline = 1.-smoothstep(-.39,.09,relief.w+.19*relief.x+.21*(variation-.5));
       wet = max(wet,waterline);
       // Pores and joints hold water longer than the crowns of the stones.

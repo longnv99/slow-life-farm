@@ -182,6 +182,7 @@ export class Batch {
     // Otherwise the first turn blocks on separate screen and reflection programs.
     const finishTimber: Material['onBeforeCompile'] = shader => {
       shader.uniforms.damp = wetness ?? { value:0 }
+      shader.uniforms.lanternLevels = light?.lanternLevels ?? { value:[0,0,0,0] }
       shader.uniforms.room = light?.room ?? { value: [0,0,0,0] }
       shader.uniforms.dayRay = light?.uniforms.sun ?? { value: [0,1,-1] }
       shader.uniforms.conditions = light?.uniforms.skyState ?? { value:[0,1,0,0] }
@@ -198,7 +199,7 @@ export class Batch {
         if (uv.x > 1.5) cut = vec2(local.y,(uv.x-2.)*span.x*3.14);
         vMapUv = cut*vec2(.42,.84) + fract(float(gl_InstanceID)*vec2(.317,.583));
         exposed = exposure;`)
-      shader.fragmentShader = 'uniform vec3 dayRay; uniform vec4 conditions; uniform vec4 room; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
+      shader.fragmentShader = 'uniform vec3 dayRay; uniform vec4 conditions; uniform vec4 room, lanternLevels; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
         shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           roughnessFactor += (.63 - sampledDiffuseColor.g)*.19;
           float weather = exposed;
@@ -217,6 +218,16 @@ export class Batch {
             float contact = texture2D(contactMap,.5+timber.xz*vec2(1.,-1.)/${fieldSpan}.).g;
             diffuseColor.rgb *= (1.-shade)*(.24+.76*contact);
           }
+          // Warm spill on the boards remains visible from the window after
+          // the shared close-range light fades. Both circuits are switchable.
+          if (timber.z<1.994 && timber.z> -22. && abs(timber.x)<5.) {
+            bool pier = timber.z< -10.;
+            vec3 toLight = timber-(pier ? vec3(-1.35,1.2,-18.55) : vec3(1.26,1.318,-1.8));
+            float strength = pier ? lanternLevels.y : lanternLevels.x;
+            float r2 = dot(toLight,toLight);
+            totalEmissiveRadiance += diffuseColor.rgb*vec3(1.,.435,.113)*strength
+              * (1.-smoothstep(1.,12.,r2))*1.64/(.52+r2);
+          }
           if (timber.z<1.994 && timber.z> -3. && abs(timber.x)<5.25) {
             // Raised threads in the coir runner. Fade the weave at distance.
             vec2 mat = abs(timber.xz-vec2(${entry.x},1.314));
@@ -232,7 +243,8 @@ export class Batch {
             diffuseColor.rgb *= 1.+grain*.71;
             vec2 post = vec2(min(abs(abs(timber.x)-2.1),abs(abs(timber.x)-4.8)),timber.z+1.45);
             vec2 planter = vec2(abs(timber.x)-3.61,timber.z+1.14);
-            float foot = min(dot(post,post),dot(planter,planter));
+            vec2 vine = timber.xz-vec2(${picture.left},1.46);
+            float foot = min(min(dot(post,post),dot(planter,planter)),dot(vine,vine)*3.4);
             diffuseColor.rgb *= .58+.42*smoothstep(.01,.21,foot+timber.y*timber.y);
             // Two broad pools of indirect light from the real room. Distance
             // falloff keeps the apron legible without another light or pass.

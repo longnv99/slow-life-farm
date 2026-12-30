@@ -25,6 +25,7 @@ export function lighting() {
   const refresh = { shadows:false, mirror:false }
   // Shared by the stationary timber batches in the main and mirror pass.
   const glass = { value:new Vector3() }
+  const lanternLevels = { value:new Vector4(0,0,0,0) }
   const room = { value: new Vector4() }
   const openingsLight = { value: new Vector3() }
   const highland = new Color()
@@ -106,5 +107,5 @@ export function lighting() {
     refresh.mirror = mirror
     return refresh
   }
-  return { fog, sun, dome, highland, uniforms, glass, room, openingsLight, update }
+  return { fog, sun, dome, highland, uniforms, glass, room, openingsLight, lanternLevels, update }
 }
