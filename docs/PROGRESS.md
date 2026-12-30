@@ -67,6 +67,8 @@
 
 [D166](DECISIONS.md#d166) · [Phạm vi và tiêu chí](../phases/13.3-living-nature.md) · [QA, chi phí và giới hạn](evidence/13.3/README.md). Đã tích hợp sáu hiện tượng ở ba mức chất lượng trên nền PR #48. Đạt 19 ca unit và 1 ca Chromium targeted, chờ duyệt hình ảnh và chuyển động. Development Acceptance PARTIAL, Release Acceptance PARTIAL. Hiệu năng máy thật UNVERIFIED.
 
+[PR #50 · Gợn mưa](evidence/13.3/rain/README.md). Tâm gợn theo điểm chạm, mỗi vòng lan rộng rồi mờ dần. Đạt 17 ca targeted sau sửa. Có ảnh qua máy ảnh và clip đối chiếu hai mức chất lượng.
+
 ### 13.2 · Instant Camera & Memory Album
 
 [D165](DECISIONS.md#d165) · [Cách chơi và tiêu chí](../phases/13.2-instant-camera.md) · [Ảnh, clip, QA theo phạm vi và giới hạn](evidence/13.2/README.md). Chụp tại chỗ bằng máy ảnh số 7, ghi chú, tải PNG, dán vào sổ và treo ảnh trong nhà. Ảnh theo hồ sơ, chỉ lưu trên thiết bị. Development Acceptance chờ review. Release PARTIAL, chưa kiểm máy thật.

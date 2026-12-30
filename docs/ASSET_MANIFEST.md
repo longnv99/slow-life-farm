@@ -6,6 +6,8 @@
 - Đom đóm và sương dùng mặt phẳng instanced. Cầu vồng và sao băng nằm trong [shader trời](../src/render/sky.ts). [Tiếng chim đậu](../src/audio/soundscape.ts) tổng hợp tại chỗ bằng Web Audio qua kênh môi trường.
 - Mười hai ảnh trong `Slow-Life-13.3-Nature.zip` do chủ dự án cung cấp chỉ dùng để đối chiếu mỹ thuật. [Ảnh và clip QA](evidence/13.3/) lấy từ game, nằm ngoài bản phân phối.
 
+- [Gợn mưa](../src/render/water.ts) dùng mặt phẳng instanced và shader sinh tại chỗ, không cần texture. [Ảnh và video so sánh](evidence/13.3/rain/README.md) chỉ phục vụ QA.
+
 ## 13.2 · Máy ảnh và album
 
 - [Camera.glb](../src/render/Camera.glb) do chủ dự án cung cấp trong gói 13.2. Dùng nguyên tệp 244.208 byte, 10.384 tam giác, 8 primitive. Nút `Shutter` và mốc `PhotoExit` điều khiển hoạt ảnh. [Vật liệu và dây đeo](../src/render/instantMaterials.ts), biểu tượng công cụ, tư thế tay và dây treo ảnh được dựng trong dự án.

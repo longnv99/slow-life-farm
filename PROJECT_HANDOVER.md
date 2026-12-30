@@ -6,6 +6,8 @@ Gốc `e7262ea` sau PR #48. [Hướng dẫn quan sát](phases/13.3-living-nature
 
 Chỉ kiểm phần thay đổi theo yêu cầu. Chờ duyệt mỹ thuật và độ tự nhiên của chuyển động. Cần kiểm độ mượt, âm thanh và bộ nhớ trên máy thật trước khi kết luận hiệu năng. Giữ nguyên các gate PARTIAL cũ. Chưa merge hoặc phát hành.
 
+[Điều chỉnh gợn mưa trên PR #50](docs/evidence/13.3/rain/README.md). Đã sửa sai lệch cao độ 48 cm và nối gợn với vệt mưa thật. 17 ca targeted đạt. Chờ duyệt chuyển động trên hồ.
+
 ## D165 · 13.2 · Instant Camera & Memory Album
 
 Từ `3df3471` sau PR #47. [Tính năng](phases/13.2-instant-camera.md) và [bằng chứng, lệnh QA, giới hạn](docs/evidence/13.2/README.md). Giữ world v6, nhận bản cũ và thêm `albumId` vào metadata lúc ghi. Ảnh trong IndexedDB riêng. Khi đổi hoặc khôi phục hồ sơ cần giữ đúng liên kết. Các điểm tích hợp chính là [Lake](src/render/Lake.tsx), [vòng đời máy ảnh](src/ui/memories/Memories.tsx), [tư thế tay](src/render/instantRig.ts) và [kho ảnh](src/memories/store.ts). Không bật giữ bộ đệm WebGL. Chỉ QA luồng bị tác động, chờ review và kiểm điện thoại thật.

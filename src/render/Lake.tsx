@@ -254,7 +254,6 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       worldToMirror: { value: reflection.worldToMirror },
       reflection: { value: reflection.target.texture },
       time: waterTime,
-      ringGain: { value: 1 },
       ripple: { value: rig.ripple },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },
@@ -445,7 +444,6 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       warned.current = true
     }
     effects.update(pose.current, reductions.nature, session.fixtures.fire ? session.fixtures.warmth : 0, reductions.hearth)
-    uniforms.ringGain.value = reductions.nature ? .42 : 1
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     const sit = opening ? undefined : session.fixtures.view(eye, steady)

@@ -59,6 +59,8 @@ Theo [hợp đồng nhà](TECHNICAL.md#cabin), thay từng cụm cabin trong `st
 - [Mặt hồ](../src/render/water.ts) ở y = 0. Hai vòng 384 hướng theo bán kính bờ, vành rộng 8 m. Thuộc tính `shore` nội suy khoảng cách có dấu đến đường nước trên mái dốc 1:1. Dùng làm xấp xỉ độ sâu và độ đục. Tọa độ khúc xạ chỉ lấy mẫu nền đất và sỏi sinh theo vị trí thế giới. Giữ đất ẩm và đá của 09.1B, không thêm lưới va chạm, bản sao màu hay depth pass.
 - Dùng gió đã chuyển tiếp của Atmosphere và độ trôi tích lũy. Gợn ngắn, hạt sỏi, mưa và viền chân cọc giảm theo kích thước điểm ảnh trên mặt hồ. Ánh phản xạ theo Fresnel và hướng mặt trời. Màu phối trong không gian sRGB như bầu trời, đổi về tuyến tính trước đầu ra Three. Màu ban đêm theo trời và đèn trong gương.
 - [Reflection](../src/render/graphics.ts) lưu tích ma trận chiếu và nhìn sau lần vẽ thành công. Giữ FOV, aspect, cắt cảnh xa Low, nhịp làm mới bầu trời, đèn, bóng và cờ dirty khi quay đi. Loại mặt nước, rig, đánh dấu và hiệu ứng tiền cảnh. HUD nằm ngoài WebGL. Giảm lệch mẫu ở rìa ảnh và chân trời. Low, Medium, High lấy 1, 3, 5 mẫu tương ứng trên một gương sẵn có. Low bỏ lớp gợn mịn và lớp sỏi thứ hai. High thêm lớp mưa thứ hai. Chọn khi khởi tạo, không biên dịch lại theo thời tiết.
+- [Gợn mưa cập nhật ở 13.3](evidence/13.3/rain/README.md) lấy điểm rơi từ vệt mưa, dừng theo độ dốc bờ, mặt bến hoặc mặt nước. Tối đa 112 vòng Low và 264 vòng Medium/High trong một InstancedMesh. Mỗi vòng giữ tâm cố định và mờ dần, cắt ở 11 m. Nhóm hiệu ứng nằm ngoài gương.
+
 - [Chi phí và giới hạn](evidence/09.4/README.md) · Chưa kết luận E08-01 hoặc thời gian GPU.
 
 ## Gió và tiếp xúc từ 09.2D

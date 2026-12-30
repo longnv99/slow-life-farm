@@ -1,5 +1,9 @@
-import { BufferGeometry, Float32BufferAttribute } from 'three'
-import { land, radius } from '../world/layout'
+import {
+  BufferGeometry, DynamicDrawUsage, Float32BufferAttribute, InstancedMesh, MathUtils,
+  Matrix4, PlaneGeometry, ShaderMaterial, Sphere, Vector3,
+} from 'three'
+import type { Surroundings } from '../world/surroundings'
+import { land, radius, type Point } from '../world/layout'
 import type { Graphics } from './graphics'
 import { noise } from './sky'
 
@@ -48,7 +52,7 @@ export function waterShader(level: Graphics['level']) {
   uniform sampler2D reflection;
   uniform vec2 wind, twilight, celestial;
   uniform vec4 ripple, wake, trail;
-  uniform float time, ringGain;
+  uniform float time;
 
   // Two crossing trains of short wind waves, with an independent capillary
   // layer close to the viewer. Advect by integrated wind to avoid phase jumps.
@@ -94,24 +98,6 @@ export function waterShader(level: Graphics['level']) {
     return mix(-.10*(1.-smoothstep(.0,.105,d)),pebble,edge);
   }
 
-  float rainRing(vec2 p, float rain, float pixel) {
-    float seed = hash(floor(p));
-    float clock = time*(.87+.67*seed)+seed*23.;
-    float age = fract(clock);
-    float pick = hash(floor(p)+floor(clock)*13.);
-    vec2 centre = fract(vec2(pick*43.,pick*17.+seed))*.44+.28;
-    vec2 local = fract(p)-centre;
-    float r = length(local);
-    float d = r-.27*age*(1.36-.36*age);
-    float width = .017+pixel;
-    float rim = 1.-smoothstep(.0,width,abs(d));
-    float wake = 1.-smoothstep(.0,width,abs(d+.047));
-    float echo = 1.-smoothstep(.0,width,abs(d+.098));
-    return (rim-.61*wake+.37*echo*smoothstep(.21,.56,age))*
-      (1.-smoothstep(.22,.28,r))*
-      (1.-age)*(1.-smoothstep(rain,rain+.13,pick));
-  }
-
   void main() {
     vec3 sight = vec3(lake.x,0.,lake.y)-cameraPosition;
     vec3 ray = normalize(sight);
@@ -124,16 +110,6 @@ export function waterShader(level: Graphics['level']) {
     float foam = 0.;
     float nearDetail = 1.-smoothstep(.038,.19,footprint);
     float silt = noise2(lake*.57);
-    if (rain > .001 && nearDetail > 0.) {
-      float beads = rainRing(lake*1.83,rain,footprint*.73);
-      #ifdef HIGH_WATER
-        beads += .64*rainRing(lake*2.62+15.6,rain,footprint);
-      #endif
-      beads *= ringGain * nearDetail * smoothstep(0.,.16,rain);
-      slope.y += .13*beads;
-      foam += (.065+.088*day)*beads;
-    }
-
     // Two pairs of wet pilings. The third row is on land.
     vec2 post = vec2(abs(lake.x)-1.35,min(abs(lake.y+18.55),abs(lake.y+15.45)));
     float gap = min(bank,length(post)-.17);
@@ -208,4 +184,91 @@ export function waterShader(level: Graphics['level']) {
     #include <colorspace_fragment>
   }
 `
+}
+
+// Every splash keeps its world-space centre after the streak has been recycled.
+// No cell boundaries: two wave fronts can pass through each other.
+export function lakeRain(air: Surroundings) {
+  const capacity = air.budget.rain
+  const hits = Array.from({length:capacity},()=>({ x:0, z:0, start:0, size:0 }))
+  const mesh = new InstancedMesh(new PlaneGeometry(),new ShaderMaterial({
+    transparent:true, depthWrite:false,
+    vertexShader:`
+      varying vec2 q;
+      varying vec3 wave;
+      void main(){
+        vec3 centre = instanceMatrix[3].xyz;
+        float width = instanceMatrix[0].x;
+        // Two unused diagonal entries carry fade and normalized lifetime.
+        wave = vec3(instanceMatrix[1].y,instanceMatrix[2].z,dot(centre.xz,vec2(5.7,8.3)));
+        q = position.xy*2.;
+        centre.xz += vec2(position.x,-position.y)*width;
+        gl_Position = projectionMatrix*modelViewMatrix*vec4(centre,1.);
+      }`,
+    fragmentShader:`
+      varying vec2 q;
+      varying vec3 wave;
+      void main(){
+        float r = length(q);
+        float pixel = max(.001,fwidth(r));
+        float t = wave.y;
+        float crest = r-.76;
+        float w = .046+.53*pixel;
+        float rim = 1.-smoothstep(.0,w,abs(crest));
+        float trough = 1.-smoothstep(.0,w*1.3,abs(crest+.085));
+        float echo = (1.-smoothstep(.0,w,abs(r-.47)))*smoothstep(.07,.31,t);
+        float tap = (1.-smoothstep(.0,.41,r))*(1.-smoothstep(.0,.14,t));
+        // Vary reflected light around the circle, avoiding an opaque outline.
+        float arc = .74+.26*sin(dot(q,vec2(3.,5.))+wave.z+3.*t);
+        float slope = rim-.60*trough+.46*echo+tap;
+        float fade = wave.x*arc*min(1.,.17/pixel)*(1.-smoothstep(.81,1.,r));
+        vec3 tint = slope>0. ? vec3(.67,.84,.90) : vec3(.008,.035,.051);
+        gl_FragColor = vec4(tint,abs(slope)*fade);
+        #include <colorspace_fragment>
+      }`,
+  }),capacity)
+  mesh.name = 'Lake rain rings'
+  mesh.count = 0
+  mesh.visible = false
+  mesh.position.y = .003-land.level
+  mesh.instanceMatrix.setUsage(DynamicDrawUsage)
+  mesh.boundingSphere = new Sphere(new Vector3(),12)
+  const matrix = new Matrix4()
+  let next = 0, active = 0, previous = 0
+  function impact(x:number,z:number,age:number,size:number) {
+    const hit = hits[next]!
+    hit.x=x
+    hit.z=z
+    hit.start=air.time-age
+    hit.size=size
+    next=(next+1)%capacity
+    active=Math.min(capacity,active+1)
+  }
+  function update(p:Point,steady:boolean) {
+    mesh.visible=false
+    mesh.count=0
+    if (steady || air.time<previous || !air.rain) active=next=0
+    previous=air.time
+    if (!active) return
+    const gain = (.16+.28*air.sky.value.day)*MathUtils.smoothstep(air.rain,0,.34)
+    mesh.boundingSphere!.center.set(p.x,0,p.z)
+    for (let i=0; i<active; i++) {
+      const hit=hits[(next+capacity-1-i)%capacity]!
+      const age=air.time-hit.start
+      if (age>1.1) { active=i; break }
+      const t=age/(.73+.37*hit.size)
+      if (t<0 || t>=1) continue
+      const d=(hit.x-p.x)**2+(hit.z-p.z)**2
+      if (d>=121) continue
+      const radius=.009+(.20+.17*hit.size)*t*(1.44-.44*t)
+      const fade=gain*(.56+.44*hit.size)*(1-MathUtils.smoothstep(t,.015,1))*
+        (1-MathUtils.smoothstep(d,49,121))
+      if (fade<.003) continue
+      matrix.makeScale(radius*2/.76,fade,t).setPosition(hit.x,0,hit.z)
+      mesh.setMatrixAt(mesh.count++,matrix)
+    }
+    mesh.visible=mesh.count>0
+    if (mesh.visible) mesh.instanceMatrix.needsUpdate=true
+  }
+  return { mesh, impact, update }
 }

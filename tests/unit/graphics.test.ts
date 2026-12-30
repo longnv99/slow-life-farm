@@ -11,7 +11,7 @@ import {
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
-import { lakeSurface } from '../../src/render/water'
+import { lakeRain, lakeSurface } from '../../src/render/water'
 import { Adaptive, type Level } from '../../src/render/adaptive'
 import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
 import { dockRopes, lanternParts } from '../../src/render/Deck'
@@ -507,6 +507,54 @@ it('VA-04 fits every water strip to the terrain slope and faces the player above
   const n = lake.getAttribute('normal')
   for (let i=0;i<p.count;i++) expect(n.getY(i)).toBeCloseTo(1)
   lake.dispose()
+})
+
+it('VA-04 spreads and fades overlapping rain rings in place, even as the observer moves', () => {
+  const air = new Surroundings(true)
+  air.rain = 1
+  const rain = lakeRain(air)
+  const p = {x:0,z:-18}
+  const mesh = rain.mesh, wave = new Matrix4()
+  const storage = mesh.instanceMatrix
+  rain.impact(.7,-21,0,1)
+  let diameter = 0, opacity = 1
+  for (const time of [.05,.35,.7,1]) {
+    air.time = time
+    p.x += .09
+    rain.update(p,false)
+    expect(mesh.count).toBe(1)
+    mesh.getMatrixAt(0,wave)
+    const m = wave.elements
+    expect(m[12]).toBeCloseTo(.7)
+    expect(m[14]).toBe(-21)
+    expect(m[0]).toBeGreaterThan(diameter)
+    expect(m[5]).toBeLessThan(opacity)
+    diameter = m[0]
+    opacity = m[5]
+  }
+  expect(diameter).toBeGreaterThan(.6)
+  expect(opacity).toBeLessThan(.03)
+  rain.impact(.68,-21,.02,.5)
+  rain.update(p,false)
+  expect(mesh.count).toBe(2)
+  air.time += .2
+  rain.update(p,false)
+  expect(mesh.count).toBe(1)
+  air.time += 1
+  rain.update(p,false)
+  expect(mesh.visible).toBe(false)
+  for (let i=0;i<air.budget.rain*2;i++) rain.impact(.4,-21,.05,.5)
+  rain.update(p,false)
+  expect(mesh.count).toBe(air.budget.rain)
+  expect(mesh.instanceMatrix).toBe(storage)
+  rain.update(p,true)
+  rain.update(p,false)
+  expect(mesh.count).toBe(0)
+  rain.impact(.5,-22,0,.6)
+  air.rain=0
+  rain.update(p,false)
+  expect(mesh.visible).toBe(false)
+  disposeScene(new Group().add(mesh))
 })
 
 it('VA-04 pan reuses only a complete lake and invalidates on motion, optics, light or return', () => {
