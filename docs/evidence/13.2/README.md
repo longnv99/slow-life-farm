@@ -2,7 +2,35 @@
 
 [Cách chơi](../../PLAYING.vi.md#máy-ảnh-và-album) · [Tiêu chí](../../../phases/13.2-instant-camera.md) · [Quyết định D165](../../DECISIONS.md#d165) · [Tải clip MP4](demo.mp4)
 
+## Album đóng hẳn trước khi mở
+
+[Video mở sổ và dán ảnh trên mobile Low, 844 × 390](album-from-closed.mp4)
+
+| Bìa đóng | Vừa lộ trang phải | Sau khi dán ảnh |
+|---|---|---|
+| ![Bìa da trên bàn, không thấy trang giấy](album-closed.webp) | ![Bìa xoay quanh gáy](album-turning.webp) | ![Sổ mở đủ hai trang](cover-open.webp) |
+
+Bản trước ẩn ảnh và khung trống nhưng trang giấy bên trái vẫn nằm trong ảnh nền. Bản này dùng một mặt bàn trống với bìa da đóng ở giữa. Sau 240 ms, bìa xoay quanh gáy trong 800 ms. Mặt sau bìa chính là trang trái. Khi sổ nằm phẳng, giao diện hiện các ô ảnh và bắt đầu dán. Chế độ giảm chuyển động đi thẳng tới trang mở.
+
+**PHOTO-04** · Phạm vi kiểm tra từ `3e00b32` trên Chromium, bản production Low.
+
+- Ca hồi quy desktop 960 × 540 kiểm sổ trống, dán ảnh chụp thật, mở lại và giảm chuyển động. Ngoài kiểm tra các ô ảnh, đọc màu giấy trong hai vùng của ảnh chụp màn hình khi thêm ảnh. Tại 0 và 239 ms không thấy giấy ở cả hai vùng. Tại 520 ms chỉ thấy giấy bên phải. Tại 1.039 ms có giấy ở cả hai vùng nhưng các ô ảnh vẫn ẩn.
+- Kiểm tra cảm ứng giả lập ở 844 × 390 và 568 × 320, gồm đóng sớm, mở lại, thao tác trong lúc bìa xoay, chuyển sang cặp trang thứ hai khi thêm ảnh thứ năm, đến đầu và cuối sổ, xem ảnh lớn rồi quay lại. Dùng bản sao ảnh đã chụp trong hồ sơ tạm để điền ô 2–4. Clip không tiếng lấy mẫu hoạt ảnh CSS mỗi 40 ms.
+- Hai tệp WebP mới tổng cộng 202.830 byte. Không thêm vòng lặp dựng hình hay truy cập kho ảnh. Chưa kiểm thiết bị thật hoặc ngoài Chromium. Không đo hiệu năng hoặc chạy các bộ kiểm thử diện rộng theo yêu cầu.
+
+Ca trình duyệt ban đầu đạt. TypeScript phát hiện `delay` có thể thiếu trong đối tượng mô tả hoạt ảnh của ca kiểm tra. Đã chuyển về số và kiểm lại. TypeScript và ESLint đều đạt.
+
+Khi giữ yêu cầu tải bìa trên mobile, lần đầu sổ vẫn chưa mở sau 12,5 giây. Gỡ `src` khỏi ảnh không bảo đảm trình duyệt sẽ kết thúc `decode()`. Nay bộ hẹn giờ tự kết thúc việc chờ sau 4 giây. Đã thêm tình huống giải mã bìa không trả kết quả vào ca hồi quy. Ca kiểm đạt. Trên 568 × 320 giả lập, khi giữ yêu cầu tải trước bìa, ô ảnh hiện sau khoảng 5,4 giây tính cả thời gian mở sổ. Chạm vào ô vẫn mở được ảnh lớn.
+
+```sh
+npm run test:targeted -- --session photo132bound --workers 1 --suite tests/browser/memory-album.spec.ts --name '13.2 album hides prints' --reason 'The held texture QA showed removing src did not settle decode. Force the undecoded cover case before testing the hinge, paste and reopen.'
+node_modules/.bin/tsc --noEmit
+node_modules/.bin/eslint --max-warnings 0 tests/browser/memory-album.spec.ts src/ui/memories/Album.tsx
+```
+
 ## Mở bìa album trước khi hiện ảnh
+
+Bằng chứng của bản trước tại `3e00b32`. Xem hiệu ứng mới ở phần trên.
 
 [Video mở bìa và dán ảnh trên mobile Low, 844 × 390](album-opening.mp4)
 

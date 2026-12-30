@@ -77,6 +77,8 @@
 
 [Hiệu ứng mở album](evidence/13.2/README.md#mở-bìa-album-trước-khi-hiện-ảnh). Hai trang chỉ hiện ảnh và khung trống sau khi bìa mở xong. Đạt ca hồi quy Chromium có và không giảm chuyển động. Đã kiểm thêm thao tác chạm trên mobile Low giả lập.
 
+[Mở album từ trạng thái đóng](evidence/13.2/README.md#album-đóng-hẳn-trước-khi-mở). Bìa da xoay quanh gáy. Trang trái chỉ hiện khi mặt trong bìa lật sang trái. Đạt ca Chromium kiểm màu giấy và thời điểm dán ảnh.
+
 ### 13.1 · Black Cat Companion
 
 [D164](DECISIONS.md#d164) · [Cách chơi và AC](../phases/13.1-black-cat-companion.md) · [Kiểm tra, ảnh và video](evidence/13.1/README.md). Từ `main` sau v1.0.0. Slow Life dựng lại [Bug](ASSET_MANIFEST.md#131--bug) từ đầu trong Blender, vẽ bộ lông mướp cam mới và tạo ba mức chi tiết. Nhịp chân bám theo quãng đường, đuôi chuyển động theo hông và ôm thân khi ngủ. Mèo đáp lời gọi bằng tiếng meo, cử động hàm và đôi lúc ngáy khẽ khi ngủ. [Bốn hoạt động khi nghỉ](evidence/13.1/habits.md) gồm ngáp, liếm chân rửa mặt, nhào đệm và vươn vai sau giấc ngủ. Tăng 1.635 byte gzip so với `0cb0f63`, giữ nguyên số lượt vẽ và tam giác. Bảng có chân dung Ginger, tách phần chăm sóc và phần đặt tên. Gặp mèo ở hiên, làm quen, nhận nuôi, đặt tên, gọi, theo dõi phao và ngủ bên chân khi nghe radio. Bổ sung tên, trạng thái nhận nuôi và độ thân thiết vào world v6. Development Acceptance chờ review phạm vi targeted. Release Acceptance PARTIAL. Chưa xác minh thiết bị thật. Không thay phiên bản phát hành.

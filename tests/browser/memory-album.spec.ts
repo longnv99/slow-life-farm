@@ -140,6 +140,28 @@ test('13.2 finder keycaps center desktop letters and arrows at large and small s
   expect(errors).toEqual([])
 })
 
+// The paper is part of the desk artwork, so hidden DOM slots alone cannot
+// distinguish a closed book from two already visible empty pages.
+async function paperCoverage(page: Page, screenshot: Buffer) {
+  return page.evaluate(async src => {
+    const image = new Image()
+    image.src = src
+    await image.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = 96
+    canvas.height = 54
+    const ctx = canvas.getContext('2d')!
+    ctx.drawImage(image,0,0,96,54)
+    return [22,55].map(x => {
+      const pixels = ctx.getImageData(x,14,14,26).data
+      let paper = 0
+      for (let i=0;i<pixels.length;i+=4)
+        if (pixels[i]! > 225 && pixels[i+1]! > 195 && pixels[i+2]! > 150) paper++
+      return paper / (14*26)
+    })
+  },'data:image/png;base64,' + screenshot.toString('base64'))
+}
+
 test('13.2 album hides prints and empty frames until the cover finishes opening', async ({page},info) => {
   test.setTimeout(180000)
   await page.emulateMedia({reducedMotion:'no-preference'})
@@ -147,6 +169,16 @@ test('13.2 album hides prints and empty frames until the cover finishes opening'
   const id = (name: string) => page.getByTestId(name)
   const cover = page.locator('.memory-cover')
   const slots = page.locator('.memory-book > .memory-page [data-place]')
+  // A stalled decode can stay pending even after the image loses its src.
+  await page.evaluate(() => {
+    const decode = HTMLImageElement.prototype.decode
+    HTMLImageElement.prototype.decode = function () {
+      if (!/\/Cover(?:-[^/]+)?\.webp$/.test(this.src)) return decode.call(this)
+      HTMLImageElement.prototype.decode = decode
+      document.documentElement.dataset.heldCover = 'true'
+      return new Promise<void>(() => {})
+    }
+  })
   for (const action of ['open-album','photo-add','open-album']) {
     if (action === 'photo-add') {
       await page.keyboard.press('7')
@@ -156,20 +188,33 @@ test('13.2 album hides prints and empty frames until the cover finishes opening'
     }
     // Hold the actual CSS timeline so slow renderers cannot skip the faulty frames.
     const pause = await page.addStyleTag({content:
-      '.memory-album::before, .memory-album * { animation-play-state: paused !important }'})
+      '.memory-album::before, .memory-album *, .memory-album *::before { animation-play-state: paused !important }'})
     await id(action).click()
-    await expect(cover).toHaveCount(1)
+    await expect(cover).toHaveCount(1,{timeout:12000})
+    await expect(page.locator('html')).toHaveAttribute('data-held-cover','true')
     await expect(slots).toHaveCount(4)
     await expect(slots.locator('.memory-tape').filter({visible:true})).toHaveCount(0)
     await expect(page.locator('.memory-print[data-paste=true]')).toHaveCount(0)
-    const duration = await cover.evaluate(node => Number(node.getAnimations()[0]!.effect!.getTiming().duration))
-    for (const time of [0, duration * .45, duration - 1]) {
+    const {delay,duration} = await cover.evaluate(node => {
+      const timing = node.getAnimations()[0]!.effect!.getTiming()
+      return {delay:Number(timing.delay), duration:Number(timing.duration)}
+    })
+    expect(delay).toBeGreaterThan(0)
+    const turning = delay + duration * .35
+    for (const time of [0, delay-1, turning, delay + duration - 1]) {
       await id('album').evaluate((node,t) => {
         for (const animation of node.getAnimations({subtree:true})) animation.currentTime = t
       },time)
       expect(await slots.evaluateAll(nodes => nodes.every(node => getComputedStyle(node).visibility === 'hidden'))).toBe(true)
-      if (time === duration * .45 && action === 'photo-add')
-        await page.screenshot({path:info.outputPath('cover-in-motion.png')})
+      if (action === 'photo-add') {
+        const path = time === 0 ? info.outputPath('album-closed.png') :
+          time === turning ? info.outputPath('album-turning.png') : undefined
+        const [left,right] = await paperCoverage(page,await page.screenshot(path ? {path} : {}))
+        if (time <= turning) expect(left).toBeLessThan(.03)
+        else expect(left).toBeGreaterThan(.85)
+        if (time < delay) expect(right).toBeLessThan(.03)
+        else expect(right).toBeGreaterThan(.75)
+      }
     }
     await pause.evaluate(style => (style as HTMLStyleElement).remove())
     await expect(cover).toHaveCount(0)
