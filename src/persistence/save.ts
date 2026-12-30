@@ -1,6 +1,8 @@
 import { storage } from '../config'
 
 export interface Snapshot<T> {
+  /** World-only reference to local photos. The blobs never enter the save. */
+  albumId?: string
   schemaVersion: number
   revision: number
   savedAt: number
@@ -13,7 +15,7 @@ export interface SaveRepository<T> {
   readonly readOnly?: boolean
   readonly damaged?: string | undefined
   checkpoint?(): Promise<Snapshot<T> | null>
-  replace?(data: T, expectedRevision: number | null): Promise<Snapshot<T>>
+  replace?(data: T, expectedRevision: number | null, albumId?: string): Promise<Snapshot<T>>
   load(): Promise<Snapshot<T> | null>
   commit(data: T, expectedRevision: number | null): Promise<Snapshot<T>>
   backup(): Promise<Snapshot<T> | null>

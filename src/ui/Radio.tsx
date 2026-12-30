@@ -17,6 +17,7 @@ const icons = {
   bars:'M3 18v-6m5 6V5m5 13V9m5 9V7m4 11v-5',
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
   tea:'M3 9h14v3q0 7-7 7t-7-7ZM17 10q8-1 2 5h-3M3 21h15M7 6q-2-2 0-4m5 4q-2-2 0-4',
+  camera:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
   stand:'M6 10l6-6 6 6M12 4v13M5 20h14',
 }
 function Glyph({name}:{name:keyof typeof icons}) {
@@ -115,8 +116,8 @@ export function Player({radio,close,low}:Props & {close:()=>void;low:boolean}) {
   </dialog>
 }
 
-export function Relax({radio,input,open,sipping,dialog,seatCat,stroking}:Props & {
-  seatCat:boolean; stroking:boolean
+export function Relax({radio,input,open,camera,sipping,dialog,seatCat,stroking}:Props & {
+  seatCat:boolean; stroking:boolean; camera:()=>void
   input:Input; open:()=>void; sipping:boolean; dialog:boolean
 }) {
   const root=useRef<HTMLDivElement>(null)
@@ -142,6 +143,7 @@ export function Relax({radio,input,open,sipping,dialog,seatCat,stroking}:Props &
       const hidden=node.inert
       keyboard=true
       wake()
+      if (input.action(e.code) === 'slot7') return
       if (hidden) {
         e.preventDefault()
         node.querySelector('button')?.focus()
@@ -191,6 +193,9 @@ export function Relax({radio,input,open,sipping,dialog,seatCat,stroking}:Props &
       {!dialog && track && <Toggle radio={radio} active={playing || pending}/>}
     </div>
     <div className="relax-actions">
+      <button data-testid="seat-camera" disabled={sipping || stroking} onClick={camera} aria-label={t('Máy ảnh')}>
+        <Glyph name="camera"/><kbd className="keyboard">{keyName(keys.slot7)}</kbd>
+      </button>
       {seatCat && <button data-pet disabled={sipping || stroking} onClick={()=>input.send('petCat')} aria-label={t('Vuốt ve')}>
         <Paw/><span>{t('Vuốt ve')}</span><kbd className="keyboard">{keyName(keys.slot3)}</kbd>
       </button>}

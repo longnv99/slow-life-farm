@@ -1,7 +1,7 @@
 export const defaultKeys = {
   forward: 'KeyW', left: 'KeyA', back: 'KeyS', right: 'KeyD',
   run: 'ShiftLeft', jump: 'Space', act: 'KeyE', cancel: 'KeyX',
-  slot1: 'Digit1', slot2: 'Digit2', slot3: 'Digit3', slot4: 'Digit4', slot5: 'Digit5', slot6: 'Digit6',
+  slot1: 'Digit1', slot2: 'Digit2', slot3: 'Digit3', slot4: 'Digit4', slot5: 'Digit5', slot6: 'Digit6', slot7: 'Digit7',
   inventory: 'KeyI', journal: 'Tab', hud: 'KeyH',
 }
 export type Action = keyof typeof defaultKeys
@@ -31,6 +31,18 @@ export function keyName(code: string) {
 
 export function allowed(code: string) {
   return /^(Key[A-Z]|Digit\d|Space|ShiftLeft|Arrow(Left|Right|Up|Down)|Tab)$/.test(code)
+}
+
+// Migrate only the exact six-tool format. Keep every existing binding,
+// even if the player assigned Digit7 to another action.
+export function upgradeBindings(value: unknown) {
+  if (!value || typeof value !== 'object' || !('bindings' in value)) return
+  const keys = value.bindings
+  if (!keys || typeof keys !== 'object' || 'slot7' in keys || Object.keys(keys).length !== actions.length - 1) return
+  const used = new Set(Object.values(keys))
+  const candidates = ['Digit7', 'Digit8', 'Digit9', 'Digit0',
+    ...Array.from('CPOVBNMZALDKFTUGYQ', c => 'Key' + c)]
+  value.bindings = { ...keys, slot7: candidates.find(key => !used.has(key)) }
 }
 
 export function validControls(value: unknown): value is Controls {

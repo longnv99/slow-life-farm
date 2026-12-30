@@ -1,3 +1,5 @@
+import { Lens } from '../memories/lens'
+import instantIcon from './memories/camera.svg'
 import { Companion, Paw } from './Companion'
 import { Player, Relax } from './Radio'
 import { NavIcon } from './cozy/Controls'
@@ -37,6 +39,11 @@ import { PointerLook, type LookState } from '../input/pointerLock'
 import { bindInput } from '../input/browser'
 import { appliedMotion, loadSettings, saveSettings } from '../persistence/settings'
 
+const Memories = lazy(() => import('./memories/Memories').catch(()=>({
+  default: ({onClose}:{onClose:()=>void}) => <button className="memory-exit" onClick={onClose}>
+    {t('Không tải được ảnh.')} · {t('Quay lại')}
+  </button>,
+})))
 const Lake = lazy(() => import('../render/Lake'))
 
 const icons = {
@@ -87,6 +94,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const { controls } = settings
   const keys = controls.bindings
   const toggled = controls.toggleUse
+  const [lens,setLens] = useState<Lens | null>(null)
   const [radioOpen,setRadioOpen] = useState(false)
   const [paused, setPaused] = useState(false)
   const [group, setGroup] = useState(0)
@@ -222,7 +230,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   // Preserve the committed inspector and failed pickup feedback (PB-02).
   // A boot failure has no previous game HUD to show.
   const relaxing = hud.aimId==='relax'
-  const inspecting = (playing && !relaxing) || (wake.done && session.status === 'error')
+  const canPhotograph = playing && !paused && !radioOpen && !portrait && !session.fishing.locked &&
+    !hud.placing && !hud.decorating && !hud.stroking && !hud.sipping && !hud.choosingDrink &&
+    !session.serving && !recovering && !session.exchanging
+  const openMemories = (entry:Lens['entry']) => {
+    if (!canPhotograph || lens) return
+    setMore(false)
+    setLens(new Lens(entry))
+  }
+  const cameraKey = useEffectEvent(() => openMemories('camera'))
+  const inspecting = (playing && !lens && !relaxing) || (wake.done && session.status === 'error')
   const canPresent = useRef(false)
   const veil = useRef<HTMLDivElement>(null)
   const stopped =
@@ -259,7 +276,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   }, [session, settings.assist])
   const plot = session.inspection.plots[hud.plotId]
   const animal = session.inspection.herd.animals[hud.animal]
-  const canInspect = playing && !stopped && !hud.slot && !session.inventoryPending && session.writable && !session.serving
+  const canInspect = playing && !lens && !stopped && !hud.slot && !session.inventoryPending && session.writable && !session.serving
   const canStore = hud.decorating && session.layout.some(p => p.id === session.decor.held?.id)
   function askRemove() {
     if (!plot || input.aimId !== plot.id || !session.writable || session.inventoryPending) return
@@ -282,7 +299,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       pointer.current = null
     }
   }, [home])
-  const locked = lookState === 'locked' && !stopped
+  const locked = lookState === 'locked' && !stopped && !lens
   const knob = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const navigateBack = useEffectEvent(back)
@@ -385,6 +402,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     if (!supported || lost) return
     const pause = () => {
       if (home || (portrait && !document.hidden)) return
+      if (lens) {
+        input.clear()
+        if (document.hidden) sound.pause()
+        return
+      }
       setRadioOpen(false)
       wake.freeze()
       wake.spaceHeld = false
@@ -409,7 +431,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         return
       }
       if (event.defaultPrevented || event.isComposing || (!home && !ready) || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
-      if (radioOpen) return // Native dialog and picker handle Escape in order.
+      if (radioOpen || lens) return // Native dialog and picker handle Escape in order.
       // Tab, Shift, arrows and Space belong to the dialog even when remapped.
       // Native Tab between two buttons has not been defaultPrevented by menuKeys.
       const inventoryKey = !event.shiftKey && /^(Key[A-Z]|Digit\d)$/.test(event.code) &&
@@ -441,6 +463,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           wake.spaceHeld = true
           sound.stopBlanket()
         } else if (event.code === 'Escape') { event.preventDefault(); pause() }
+        return
+      }
+      if (input.action(event.code) === 'slot7' && !(event.shiftKey && event.code === 'Tab')) {
+        event.preventDefault()
+        cameraKey()
         return
       }
       if (session.fixtures.relaxing && event.code!=='Escape') return
@@ -477,7 +504,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         if (home) sound.menuMusic.pause()
         pause()
         void session.flush()
-      }
+      } else if (lens && !portrait && !stopped) sound.unlock()
     }
     window.addEventListener('keydown', releaseSkip, true)
     window.addEventListener('keyup', releaseSkip, true)
@@ -493,7 +520,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('fullscreenchange', updateScreen)
     }
-  }, [supported, lost, session, input, sound, ready, opening, stopped, wake, panel, home, radioOpen, portrait])
+  }, [supported, lost, session, input, sound, ready, opening, stopped, wake, panel, home, radioOpen, portrait, lens])
 
   useLayoutEffect(() => {
     if ((!home && (!ready || !area.current)) || lost) return
@@ -512,7 +539,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         target?.focus({ preventScroll: true })
       }
       if (portrait) return
-      if (radioOpen && !stopped) {
+      if ((radioOpen || lens) && !stopped) {
         // Unbinding releases Mouse Look and all held input. A soft interrupt
         // keeps the current seat/cup while the native dialog owns focus.
         input.interrupted='pointer'
@@ -522,7 +549,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       if (playing && !stopped && knob.current && area.current && pointer.current)
         return bindInput(area.current, knob.current, input, pointer.current)
     }
-  }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status, home, radioOpen, session, portrait])
+  }, [ready, paused, input, lost, reset, stopped, playing, farm.pendingCatch, session.status, home, radioOpen, session, portrait, lens])
 
   useLayoutEffect(() => {
     const node = dialog.current
@@ -563,6 +590,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       <SceneBoundary><Suspense fallback={null}>
         <Lake
           environment={weather}
+          lens={lens}
           wake={wake}
           veil={veil}
           enabled={settings.wake}
@@ -616,7 +644,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {!lost && (!ready || (opening && session.status === 'ready' && !farm.pendingCatch)) &&
         <Loading veil={veil} ready={ready}/>}
       </SceneBoundary>
-      {playing && !stopped && controls.mouseLook && lookState !== 'releasing' &&
+      {playing && !lens && !stopped && controls.mouseLook && lookState !== 'releasing' &&
         <div className="look-hint" role="status" data-state={lookState}>
           {lookState === 'locked' ? t('Nhìn tự do · Esc để thả chuột') :
             lookState === 'requesting' ? t('Đang xin quyền điều khiển chuột…') :
@@ -625,7 +653,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
               <button data-retry-look="" onClick={e => { if (!e.detail) pointer.current?.retry() }}>{t("Thử lại")}</button></> :
             t('Nhấp vào cảnh để nhìn tự do · Esc để thả chuột')}
         </div>}
-      {playing && !touch && !controls.mouseLook && introduceLook &&
+      {playing && !lens && !touch && !controls.mouseLook && introduceLook &&
         <div className="look-hint intro" onAnimationEnd={() => setIntroduceLook(false)}>{t("Thử Nhìn tự do trong Cài đặt → Điều khiển.")}</div>}
       {playing && (
         <div className="stick" aria-label={t("Cần di chuyển")}>
@@ -634,13 +662,19 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       )}
     </div>
   )
-  if (!ready && !home) return <main onKeyDown={menuKeys}>{scene}{lost && fallback}{overlay}</main>
+  // Keep the held print, caption and save retry mounted through a context restore.
+  const memories = lens && <Suspense fallback={<button className="memory-exit" onClick={()=>setLens(null)}>{t('Quay lại')}</button>}>
+        <Memories lens={lens} input={input} sound={sound} touch={touch} area={hud.area} environment={weather}
+          profile={session.albumId} reduced={reduce.global} stillHands={reduce.hands} onClose={()=>setLens(null)}/>
+      </Suspense>
+  if (!ready && !home) return <main onKeyDown={menuKeys}>{scene}{memories}{lost && fallback}{overlay}</main>
 
   return (
     <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
       data-stick-position={controls.layout.stickPosition} data-action-position={controls.layout.actionPosition}
-      data-reduced={reduce.global} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
+      data-memories={!!lens} data-reduced={reduce.global} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || session.status === "error" || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
+      {memories}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
         <Entrance music={sound.menuMusic} muted={settings.audio.muted || !settings.audio.master}
           language={()=>openMenu('language')} play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
@@ -743,15 +777,15 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         {hud.message && <span>{display(hud.message)}</span>}
       </div>
       </>}
-      {playing && !relaxing && !stopped && !hidden && tour !== -1 && (!locked || tour >= 0) &&
+      {playing && !lens && !relaxing && !stopped && !hidden && tour !== -1 && (!locked || tour >= 0) &&
         !line && !plot && !animal && hud.slot !== 2 && !hud.placing && !hud.decorating &&
         !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
         <Tutorial touch={touch && !locked} controls={controls} step={tour} change={setTour} locked={locked}/>}
-      {playing && !stopped && relaxing && <Relax seatCat={hud.seatCat} stroking={hud.stroking} input={input} radio={sound.radio} sipping={hud.sipping}
+      {playing && !lens && !stopped && relaxing && <Relax camera={()=>openMemories('camera')} seatCat={hud.seatCat} stroking={hud.stroking} input={input} radio={sound.radio} sipping={hud.sipping}
         dialog={radioOpen || portrait} open={()=>setRadioOpen(true)}/>}
       {playing && !stopped && radioOpen && <Player radio={sound.radio} low={quality==='Thấp' || compact}
         close={()=>setRadioOpen(false)}/>}
-      {playing && !relaxing && <>
+      {playing && !lens && !relaxing && <>
       <nav data-more={more && !hidden} onPointerUp={e => {
         // Non-primary fingers do not receive a compatibility click.
         if (e.pointerType !== 'touch' || e.isPrimary) return
@@ -760,7 +794,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       }}>
         <button className="utilities" aria-expanded={more} aria-label={t("Tiện ích")} onClick={()=>setMore(!more)}><Picture name="moreGold"/></button>
         <button
-          aria-label={display(hidden ? 'Hiện giao diện' : 'Ẩn giao diện')}
+          data-hud={hidden?'show':'hide'} aria-label={display(hidden ? 'Hiện giao diện' : 'Ẩn giao diện')}
           title={display(t('Giao diện')+' (' + keyName(keys.hud) + ')')}
           onClick={() => setHidden((value) => !value)}
         >
@@ -789,19 +823,28 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         >
           <Picture name="book"/>
         </button>
+        <button data-testid="open-album" aria-label={t('Album')} title={t('Album')}
+          disabled={!canPhotograph} onClick={()=>openMemories('album')}>
+          <svg viewBox="0 0 32 32" aria-hidden="true" strokeWidth="1.8">
+            <rect x="5" y="3" width="23" height="26" rx="4" fill="#9a5634" stroke="#ffda95"/>
+            <path d="M9 4v24M3 9h4m-4 7h4m-4 7h4" stroke="#ffda95"/>
+            <path fill="#fff4d8" stroke="none" d="M12 9l11-2 2 13-11 2z"/>
+            <path fill="#52715c" stroke="none" d="m14 15 3-3 3 2 2-3 1 6-8 2z"/>
+          </svg>
+        </button>
         <button
-          title={t("Về hiên nhà")}
+          data-reset="" title={t("Về hiên nhà")}
           aria-label={t("Đặt lại góc nhìn")} aria-description={t("Đưa nhân vật về hiên nhà")}
           disabled={line?.locked}
           onClick={() => setReset((n) => n + 1)}
         >
           {compact ? <Picture name={'resetGold'}/> : <Icon name="reset" />}
         </button>
-        <button ref={pauseButton} aria-label={t("Tạm dừng")} title={t("Tạm dừng (Esc)")} onClick={() => setPaused(true)}>
+        <button ref={pauseButton} data-pause="" aria-label={t("Tạm dừng")} title={t("Tạm dừng (Esc)")} onClick={() => setPaused(true)}>
           {compact ? <Picture name={'pauseGold'}/> : <Icon name="pause" />}
         </button>
         {document.fullscreenEnabled && (
-          <button aria-label={display(fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình')} onClick={toggleScreen}>
+          <button data-expand="" aria-label={display(fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình')} onClick={toggleScreen}>
             {compact ? <Picture name={fullscreen ? 'shrinkGold' : 'expandGold'}/> : <Icon name={fullscreen ? 'shrink' : 'expand'} />}
           </button>
         )}
@@ -822,6 +865,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             <Picture name={toolIcons[index]!} />
           </button>
         ))}
+        <button data-testid="camera-tool" title={t('Máy ảnh')} aria-label={t('Máy ảnh')}
+          disabled={!canPhotograph} aria-pressed={false} {...activate(()=>openMemories('camera'))}>
+          <small>{keyName(keys.slot7)}</small>
+          <img className="picture" alt="" src={instantIcon}/>
+        </button>
       </footer>
       {session.serving && !stopped && (
         <MealHud serving={session.serving} source={meal} locked={locked} input={input}

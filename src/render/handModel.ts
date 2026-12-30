@@ -63,7 +63,9 @@ function nail(body: Loft, center: Vector3, tangent: Vector3, dorsal: Vector3, ra
   })
 }
 
-function digit(body: Loft, index: number, grip: number, round = false) {
+type IndexPose = { bones: Vector3[], up: Vector3 }
+type ThumbPose = { centers: Vector3[], outward: Vector3 }
+function digit(body: Loft, index: number, grip: number, round = false, pose?: IndexPose) {
   const [y, z, r, proximal, middle, distal, splay, bend] = fingers[index]!
   // Stagger MCP, PIP and DIP. Closed angles circumscribe a 34 mm shaft.
   const t = grip + (index - 1.5) * 0.15 * grip * (1 - grip)
@@ -76,11 +78,11 @@ function digit(body: Loft, index: number, grip: number, round = false) {
   const angles = round
     ? [index === 3 ? .39 : .24, index === 3 ? .94 : .86, 1.58]
     : [mcp, mcp + pipAngle, mcp + pipAngle + dipAngle]
-  const bones = angles.map((a) => new Vector3(-Math.sin(a), splay * (1 - t) + (.012 * index - .011) * t, -Math.cos(a)).normalize())
+  const bones = pose?.bones ?? angles.map((a) => new Vector3(-Math.sin(a), splay * (1 - t) + (.012 * index - .011) * t, -Math.cos(a)).normalize())
   const pip = base.clone().addScaledVector(bones[0]!, proximal)
   const dip = pip.clone().addScaledVector(bones[1]!, middle)
   const tip = dip.clone().addScaledVector(bones[2]!, distal)
-  const up = new Vector3(0, 1, 0)
+  const up = pose?.up ?? new Vector3(0, 1, 0)
   const tangent = new Vector3(),
     u = new Vector3(),
     v = new Vector3(),
@@ -142,7 +144,7 @@ function digit(body: Loft, index: number, grip: number, round = false) {
   nail(body, tip.clone().addScaledVector(tangent, -2.7), tangent, u, r)
 }
 
-function thumb(body: Loft, grip: number, aroundHandle = false, rod = false) {
+function thumb(body: Loft, grip: number, aroundHandle = false, rod = false, pose?: ThumbPose) {
   // Opposition across the palm. Second radius forms the thenar pad.
   const path = [
     [38, 5, 48, 7, 10],
@@ -195,7 +197,7 @@ function thumb(body: Loft, grip: number, aroundHandle = false, rod = false) {
   // A releasing thumb abducts to the outside of the handle before
   // uncurling. Interpolating directly to idle would cut through the grip.
   const xShift = new Vector3()
-  const centers = path.map(([x, y, z], i) => {
+  const centers = pose?.centers ?? path.map(([x, y, z], i) => {
     if (aroundHandle) {
       const reach = Math.min(1, Math.max(0, (i - 2) / 6))
       xShift.set(-32 * reach, 0, 38 * reach)
@@ -206,7 +208,7 @@ function thumb(body: Loft, grip: number, aroundHandle = false, rod = false) {
     u = new Vector3(),
     v = new Vector3(),
     p = new Vector3()
-  const outward = rod ? new Vector3(-.39, .07, 1) : new Vector3(-.72, .64, .49)
+  const outward = pose?.outward ?? (rod ? new Vector3(-.39, .07, 1) : new Vector3(-.72, .64, .49))
   const plateAxis = new Vector3(), plateNormal = new Vector3()
   body.strip(path.length, 20, (i, a) => {
     const center = centers[i]!
@@ -467,7 +469,24 @@ export function handModels() {
         positions.setZ(i, z)
       }
     }
-    return { hand, arm, sleeve, curl, flex, wrist, curls, guard, stroke }
+    // Fit individual pads to an asymmetric grip after curl / flex. Keep
+    // the gameplay mesh, phalanx lengths, nail plates and skin weights.
+    function fitPads(pad: ThumbPose, index?: IndexPose) {
+      const body = new Loft()
+      if (index) digit(body, 0, 0, false, index)
+      thumb(body, 0, false, false, pad)
+      const fitted = body.finish()
+      for (const name of channels) {
+        const source = fitted.attributes[name]!.array
+        const dest = hand.geometry.attributes[name]!
+        const split = index ? fingerCount * 3 : 0
+        if (index) dest.array.set(source.subarray(0, split), fingerStart * 3)
+        dest.array.set(source.subarray(split), thumbStart * 3)
+        dest.needsUpdate = true
+      }
+      fitted.dispose()
+    }
+    return { hand, arm, sleeve, curl, flex, wrist, curls, guard, stroke, fitPads }
   }
   return { left: side(), right: side() }
 }

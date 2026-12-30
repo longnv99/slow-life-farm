@@ -7,7 +7,7 @@ import { tools } from '../world/layout'
 const labels: Record<Action, string> = {
   forward: 'Tiến', back: 'Lùi', left: 'Sang trái', right: 'Sang phải',
   run: 'Chạy', jump: 'Nhảy', act: 'Tương tác', cancel: 'Hủy',
-  slot1: tools[0], slot2: tools[1], slot3: tools[2], slot4: tools[3], slot5: tools[4], slot6: tools[5],
+  slot1: tools[0], slot2: tools[1], slot3: tools[2], slot4: tools[3], slot5: tools[4], slot6: tools[5], slot7: 'Máy ảnh',
   inventory: 'Túi đồ', journal: 'Nhật ký', hud: 'Ẩn / hiện',
 }
 
@@ -25,7 +25,7 @@ export function ControlSettings({ controls, change, back, error: failed }: Props
   return <section className="controls">
     <PanelTitle name="controls" title="Đổi phím" back={back}/>
       <div className="bindings">
-        {([ 'forward' as const,'back' as const,'left' as const,'right' as const,...actions.slice(4,8), ...actions.slice(14), ...actions.slice(8, 14) ]).map(a => <div key={a}>
+        {([ 'forward' as const,'back' as const,'left' as const,'right' as const,...actions.slice(4,8), ...actions.slice(15), ...actions.slice(8, 15) ]).map(a => <div key={a}>
           <button data-dismiss={editing === a ? '' : undefined}
             aria-description={display(editing === a ? 'Nhấn phím mới hoặc Esc để hủy' : keyName(bindings[a]))}
             aria-label={display('Đổi phím ' + labels[a])} aria-pressed={editing === a}

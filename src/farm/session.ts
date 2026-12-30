@@ -83,6 +83,7 @@ export class FarmSession {
   private trading = false
   private openPanel: (panel: Panel) => void
   savedAt = 0
+  albumId = ''
   private lastSaved = 0
   private committed = this.farm
   private notify: () => void
@@ -115,6 +116,7 @@ export class FarmSession {
         this.agents = this.farm.herd.animals.map((a, i) => new Agent(a, i))
         this.time = this.lastSaved = this.farm.activeSeconds
         this.savedAt = saved.savedAt
+        this.albumId = saved.albumId ?? ''
         this.revision = saved.revision
       }
       this.fixtures.gate.reset(this.farm.herd.open)
@@ -556,17 +558,18 @@ export class FarmSession {
   async snapshot() {
     await this.flush()
     if (!this.loaded || this.trading) throw Error('No exportable farm')
-    return { data: this.positions(), revision: this.revision ?? 1, savedAt: Date.now() }
+    return { data: this.positions(), revision: this.revision ?? 1, savedAt: Date.now(),
+      ...(this.albumId && { albumId: this.albumId }) }
   }
 
-  async replace(data: Farm) {
+  async replace(data: Farm, albumId?: string) {
     if (!this.canReplace || this.trading || this.savingCatch || !this.repository?.replace) return false
     await this.flush()
     if (!this.canReplace || this.status === 'replacing') return false
     const previous = this.status
     this.status = 'replacing'
     try {
-      await this.repository.replace(data, this.revision)
+      await this.repository.replace(data, this.revision, albumId)
       return true
     } catch {
       this.status = previous
@@ -599,6 +602,7 @@ export class FarmSession {
         const saved = await repository.commit(snapshot, this.revision)
         this.contacts.settle(batch, saved.revision, this.time)
         this.savedAt = saved.savedAt
+        this.albumId = saved.albumId ?? this.albumId
         this.revision = saved.revision
         const inventoryChanged = this.committed.inventory !== snapshot.inventory
         const previous = this.committed

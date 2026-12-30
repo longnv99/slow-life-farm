@@ -15,6 +15,11 @@ import { Footsteps } from './footsteps'
 import type { Footfall, Surroundings } from '../world/surroundings'
 import { resident, type Species } from '../animals/config'
 const sounds = {
+  shutter: [4150, .047, .26, 2],
+  roller: [730, .14, .046, 12],
+  paper: [2600, .22, .06, 3],
+  tape: [4600, .069, .082, 2],
+  pen: [3650, .095, .023, 5],
   sizzle: [3950, .17, .042, 6],
   turn: [2180, .21, .085, 4],
   simmer: [630, .21, .095, 6],

@@ -137,7 +137,13 @@ export function decodeWorld(raw: unknown) {
   const f = snapshot.data
   if (snapshot.revision >= Number.MAX_SAFE_INTEGER || snapshot.savedAt > 8.64e15)
     throw Error('Invalid world metadata')
-  fields(raw as object, 'schemaVersion revision savedAt data')
+  fields(raw as object, 'schemaVersion revision savedAt data albumId')
+  if ('albumId' in source) {
+    if (source.schemaVersion !== worldVersion || typeof source.albumId !== 'string' ||
+      !/^(?:[a-f0-9]{32}|legacy-\d{1,16}-\d{1,16})$/.test(source.albumId))
+      throw Error('Invalid album reference')
+    snapshot.albumId = source.albumId
+  }
   fields(f, 'unlocks herd journal pendingCatch plots inventory storage money farmClock activeSeconds speed homestead cat')
   fields(f.cat, 'adopted name bond')
   fields(f.homestead, 'crops recipes decorations')
@@ -153,6 +159,18 @@ export function decodeWorld(raw: unknown) {
   for (const e of Object.values(f.journal)) fields(e, 'count kept sold consumed cm kg')
   if (f.pendingCatch) fields(f.pendingCatch, 'id species cm kg')
   return snapshot
+}
+
+// Reading a pre-camera world must not trigger a save or alter its checkpoints.
+// Until the next normal write, the same local snapshot must reopen the same
+// album, even if the page closes immediately after adding the first photo.
+export function albumFor(snapshot: Snapshot<Farm>) {
+  return snapshot.albumId ?? `legacy-${snapshot.savedAt}-${snapshot.revision}`
+}
+
+function newAlbum() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('')
 }
 
 export const maxSaveBytes = 512 * 1024
@@ -214,7 +232,8 @@ export class WorldRepository implements SaveRepository<Farm> {
     })
     if (raw === undefined) return null
     try {
-      return decodeWorld(raw)
+      const snapshot = decodeWorld(raw)
+      return { ...snapshot, albumId: albumFor(snapshot) }
     } catch (error) {
       if (key === 'current') this.damaged = JSON.stringify(raw)
       throw error
@@ -240,11 +259,11 @@ export class WorldRepository implements SaveRepository<Farm> {
     return this.write(data, expectedRevision, false)
   }
 
-  replace(data: Farm, expectedRevision: number | null) {
-    return this.write(data, expectedRevision, true)
+  replace(data: Farm, expectedRevision: number | null, albumId?: string) {
+    return this.write(data, expectedRevision, true, albumId)
   }
 
-  private write(data: Farm, expectedRevision: number | null, replace: boolean) {
+  private write(data: Farm, expectedRevision: number | null, replace: boolean, albumId?: string) {
     return new Promise<Snapshot<Farm>>((resolve, reject) => {
       if (this.readOnly) throw Error('Read-only tab')
       const tx = this.db.transaction('snapshots', 'readwrite')
@@ -274,6 +293,7 @@ export class WorldRepository implements SaveRepository<Farm> {
           }
           next = decodeWorld({
             schemaVersion: worldVersion,
+            albumId: !replace && current ? albumFor(current) : albumId ?? newAlbum(),
             revision: revision + 1,
             savedAt: Date.now(),
             data,

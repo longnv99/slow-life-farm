@@ -7,6 +7,7 @@ export const modules = {
   environment: [2, 'environment weather animals farm-session expansion', 'environment weather', 'scene farm animals depth fishing inventory surroundings'],
   decor:     [2, 'decor fixtures migration cooking farm animals fishing', 'decor', 'fixtures inventory cooking fishing farm animals'],
   cooking:   [2, 'cooking migration inventory fixtures', 'cooking', 'fixtures inventory fishing'],
+  memories:  [2, 'memories album-profile', 'memory-album memory-mobile', 'controls lakeside'],
   companion: [2, 'cat-navigation cat-bond cat-interaction cat-model', 'companion', 'lakeside'],
   animals:   [1, 'animals bonding expansion', 'animals', 'depth inventory fixtures'],
   farm:      [1, 'farm plants expansion gardening', 'farm gardening', 'depth animals inventory controls target contact'],
@@ -38,6 +39,7 @@ export const modules = {
 }
 
 const rules = [
+  [/^src\/(memories\/|ui\/memories\/|render\/(instant\w+\.ts|photoLine\w*\.ts|Camera\.glb)$)/, 'memories'],
   [/^src\/(companion\/|render\/(cat\/|companion\.ts$)|audio\/purr\.ts$|ui\/(Companion\.tsx|companion\.css)$)/, 'companion'],
   [/^vercel\.json$/, 'infra'],
   [/^src\/render\/adaptive\.ts$/, 'shell'],

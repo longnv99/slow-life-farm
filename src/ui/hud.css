@@ -5,9 +5,15 @@ main nav button {width:50px;height:50px;background:var(--hud);border-color:#ffe8
 main nav button:hover,main footer button:hover {box-shadow:0 0 0 2px #ffcf77}
 main nav img {width:33px}
 main nav .utilities {display:none}
+main[data-memories=true] .scene::after, main[data-memories=true] .stick {display:none}
+main:has(.memory-layer) .fallback {z-index:6}
+main .memory-exit {position:absolute;top:12px;left:12px;width:auto;padding:0 16px}
+main footer [data-testid=camera-tool] .picture {width:42px}
+main nav [data-testid=open-album] svg {width:32px}
+[data-compact] main nav [data-testid=open-album] svg {width:22px}
 main.hidden nav {opacity:1;right:max(2.64vw,env(safe-area-inset-right));top:max(3.39dvh,env(safe-area-inset-top))}
 main.hidden nav button {display:none}
-main.hidden nav button[aria-label="Hiện giao diện"] {display:flex;width:52px;height:52px}
+main.hidden nav button[data-hud=show] {display:flex;width:52px;height:52px}
 main.hidden :is(.card,.inspector,.supplies,.plot-actions,.show-actions) {display:none}
 main header,main:not(.hidden):has(.line-hud) header {display:flex;position:absolute;top:var(--y);left:var(--x);gap:6px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}
 main.hidden header {display:none}
@@ -94,7 +100,7 @@ html:not([data-compact]) main .supplies[data-idle]:not(:hover,:focus-within) {
 }
 @media(max-width:760px),(pointer:coarse){
  main nav .utilities {display:flex}
- main nav:not([data-more=true]) button:is([aria-label="Đặt lại góc nhìn"],[aria-label*="toàn màn hình" i],[aria-label="Ẩn giao diện"]) {display:none}
+ main nav:not([data-more=true]) button:is([data-reset],[data-expand],[data-hud=hide]) {display:none}
  main nav[data-more=true] {flex-wrap:wrap;max-width:210px;justify-content:end;z-index:3}
  main .stick {bottom:max(12dvh,70px)}
  main .actions {bottom:max(12dvh,70px)}

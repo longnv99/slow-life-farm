@@ -213,7 +213,7 @@ export class Input {
     if (motion || action === 'run') this.pressed.add(action)
     if (action === 'jump') this.jump()
     if (action === 'act' || action === 'cancel') this.send(action)
-    if (action.startsWith('slot')) this.send(Number(action.slice(-1)) - 1)
+    if (action !== 'slot7' && action.startsWith('slot')) this.send(Number(action.slice(-1)) - 1)
     return action
   }
 

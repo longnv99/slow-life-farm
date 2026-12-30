@@ -1,0 +1,92 @@
+.memory-review { container:review / size }
+.memory-review[data-stored=true]::before {
+  content:""; position:absolute; inset:-16px;
+  background:linear-gradient(#22140773,#150c0459),#4d2f1d url(./Album.webp) center/cover;
+  filter:blur(9px);
+}
+/* Keep this plane registered with the end of the 3D print motion. Only the ink is DOM
+   when the physical sheet and photo are already being rendered in the left hand. */
+.memory-paper {
+  position:absolute; left:50%; top:47%; width:min(82dvh,66vw); aspect-ratio:960/945;
+  transform:translate(-50%,-50%) rotate(-5deg); container-type:inline-size;
+}
+.memory-paper[data-paper=true] {
+  border-radius:1.2%; background:linear-gradient(130deg,#fff9ed,#f6e2ca);
+  box-shadow:0 2px 2px #69492e80,0 12px 26px #32190380,inset 0 0 2px #b07a4e80;
+}
+.memory-paper > img {
+  position:absolute; top:3.4%; left:5%; width:90%; aspect-ratio:4/3;
+  border-radius:.5cqw; box-shadow:0 0 0 1px #76513440;
+}
+.memory-note, .memory-paper .memory-caption {
+  position:absolute; top:72.9%; height:16.4%; left:14.2%; width:81%; color:#482d1d;
+  text-align:center; white-space:pre-wrap; overflow-wrap:anywhere; gap:.9cqw;
+  background:none; box-shadow:none; padding:0; border:0; border-radius:5px;
+  font:500 5cqw/1.28 var(--game-font); transform:skewX(-9deg); backdrop-filter:none;
+}
+.memory-paper .memory-caption:focus-visible, .memory-note:focus {
+  outline:1px dashed #915d38; outline-offset:0; background:#fff9f1a8;
+}
+.memory-note {
+  font-size:max(16px,4.5cqw); line-height:1.2; padding:.5cqw; resize:none; user-select:text; -webkit-user-select:text;
+  touch-action:pan-y; overscroll-behavior:contain; scrollbar-width:thin;
+}
+.memory-caption > svg { width:4.8cqw; height:4.8cqw }
+.memory-caption > svg + span { color:#785539; font-size:4.65cqw }
+@media (hover:hover) { .memory-paper .memory-caption:hover { background:#96652e17 } }
+.memory-meta {
+  position:absolute; top:89.8%; left:10%; width:87%; height:6.5%;
+  display:flex; align-items:center; justify-content:center; white-space:nowrap;
+  font-weight:500; color:#63452e;
+}
+.memory-ink { display:flex; flex-direction:column; align-items:center }
+.memory-ink > span { position:relative; white-space:pre; height:1.28em }
+.memory-ink bdi { display:block }
+.memory-ink[data-writing=true] bdi { animation:memory-ink linear backwards }
+.memory-ink i {
+  position:absolute; left:0; bottom:.09em; line-height:0; pointer-events:none;
+  animation:memory-pen linear both;
+}
+.memory-ink i svg { width:5.8cqw; height:5.8cqw; animation:memory-scratch .16s ease-in-out 9 alternate }
+@keyframes memory-ink { from { clip-path:inset(-12% 100% -12% -4%) } to { clip-path:inset(-12% -4%) } }
+@keyframes memory-pen { from { opacity:0 } 2%,95% { opacity:1 } to { left:100%; opacity:0 } }
+@keyframes memory-scratch {
+  from { transform:translateY(-.2cqw) rotate(-7deg) }
+  to { transform:translateY(.6cqw) rotate(5deg) }
+}
+
+.memory-return, .memory-action, .memory-download, .memory-counter {
+  position:absolute; bottom:var(--south); z-index:1;
+  max-width:max(94px,50vw - min(42dvh,34vw) - max(var(--west),var(--east)) - 6px);
+  overflow-wrap:anywhere;
+}
+.memory-return, .swapped .memory-action { left:var(--west); right:auto }
+.memory-action, .memory-download, .memory-counter, .swapped .memory-return { left:auto; right:var(--east) }
+.memory-action[aria-pressed=true] svg { color:#903721; fill:#c06440 }
+.memory-download { top:var(--north); bottom:auto }
+.memory-counter {
+  bottom:calc(var(--south) + 54px); font-variant-numeric:tabular-nums;
+  background:#162d29ec; border-radius:18px; padding:5px 11px; text-align:center;
+}
+.swapped .memory-review :is(.memory-download,.memory-counter) { right:auto; left:var(--west) }
+@media (max-width:760px), (max-height:520px) {
+  .memory-review button:not(.memory-caption) { padding:6px 10px; gap:6px; font-size:12px }
+}
+/* Landscape software keyboards can leave barely two lines of space. The game's main
+   element already tracks visualViewport, so no additional resize listeners are needed. */
+@container review (max-height:265px) {
+  .memory-review[data-editing=true] .memory-paper {
+    width:auto; aspect-ratio:auto; inset:max(4px,var(--north)) calc(var(--east) + 108px)
+      max(4px,var(--south)) calc(var(--west) + 108px);
+    transform:none; background:none; box-shadow:none;
+  }
+  .memory-paper:has(.memory-note) :is(img,.memory-meta) { display:none }
+  .memory-note {
+    inset:50% 0 auto; width:100%; height:min(100%,94px); font-size:16px;
+    padding:6px; transform:translateY(-50%); background:#fff5e1;
+  }
+  .memory-note:focus { background:#fff5e1 }
+  .memory-review[data-editing=true] .memory-counter { left:var(--west); right:auto; top:var(--north); bottom:auto }
+  .memory-review[data-editing=true] button { max-width:98px; padding:5px 8px }
+  .memory-review[data-editing=true] .memory-error { top:2px; font-size:11px; padding:2px 5px }
+}

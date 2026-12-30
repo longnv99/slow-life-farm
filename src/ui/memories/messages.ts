@@ -1,0 +1,37 @@
+import { t } from '../i18n/messages'
+
+const labels = {
+  back: 'Quay lại',
+  cancel: 'Hủy',
+  done: 'Xong',
+  retry: 'Thử lại',
+  camera: 'Máy ảnh',
+  album: 'Album',
+  exit: 'Cất máy',
+  shutter: 'Chụp',
+  aim: 'Kéo để căn khung',
+  pinch: 'Kéo để ngắm · Chụm để zoom',
+  guide: 'Hướng dẫn',
+  zoom: 'Zoom',
+  wheel: 'Lăn chuột',
+  original: 'Gốc',
+  pine: 'Nắng Thông',
+  mist: 'Sương Mai',
+  retake: 'Chụp lại',
+  download: 'Tải ảnh',
+  add: 'Thêm vào album',
+  pin: 'Treo trong nhà',
+  unpin: 'Gỡ xuống',
+  replace: 'Thay ảnh treo lâu nhất',
+  caption: 'Viết ghi chú…',
+  prev: 'Trang trước',
+  next: 'Trang sau',
+  saveError: 'Không lưu được. Hãy thử lại hoặc tải ảnh.',
+  loadError: 'Không tải được ảnh.',
+  downloadError: 'Không tải về được. Hãy thử lại.',
+  storageFull: 'Hết chỗ lưu. Hãy giải phóng dung lượng hoặc tải ảnh.',
+  photo: 'Ảnh',
+  shotError: 'Không chụp được ảnh. Hãy thử lại.',
+} as const
+
+export function m(key: keyof typeof labels) { return t(labels[key]) }

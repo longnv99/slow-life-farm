@@ -1,0 +1,244 @@
+import { readFile } from 'node:fs/promises'
+import { expect, test, type Page } from '@playwright/test'
+import { storage } from '../../src/config'
+import { createFarm } from '../../src/farm/farm'
+import { windowEye } from '../../src/world/cabin'
+import { boot, enterFarm, hitButton, trackScene, waitForWorld } from './support'
+
+type Probe = Window & { view: number[]; streams: HTMLMediaElement[] }
+const eye = (page: Page) => page.evaluate(() => {
+  const pose = new DOMMatrix((window as unknown as Probe).view).inverse()
+  return { x:pose.m41, z:pose.m43, yaw:Math.atan2(pose.m31,pose.m33), pitch:Math.asin(-pose.m32) }
+})
+const settle = (page: Page) => page.evaluate(async () => {
+  for (let i=0;i<5;i++) await new Promise(requestAnimationFrame)
+})
+
+async function start(page: Page, seat=false) {
+  await page.setViewportSize(seat ? {width:720,height:400} : {width:960,height:540})
+  await trackScene(page)
+  await page.addInitScript(({ key, seat }) => {
+    localStorage.setItem(key, JSON.stringify({ schemaVersion:1, savedAt:1, revision:1, data:{
+      sensitivity:1, wake:false, cameraStill:true, reduction:seat ? 'off' : 'on',
+    }}))
+    if (!seat) return
+    const streams: HTMLMediaElement[] = []
+    const create = AudioContext.prototype.createMediaElementSource
+    AudioContext.prototype.createMediaElementSource = function (audio) {
+      streams.push(audio)
+      return create.call(this,audio)
+    }
+    Object.assign(window,{streams})
+  }, { key:storage.settings, seat })
+  const errors = await boot(page,createFarm(),seat ? 'V5' : 'V2',true)
+  await enterFarm(page)
+  await waitForWorld(page,true)
+  return errors
+}
+
+async function aim(page: Page, yaw: number, pitch: number) {
+  const here = await eye(page)
+  const dx = (here.yaw-yaw)/.003, dy = (here.pitch-pitch)/.003
+  const {width,height} = page.viewportSize()!
+  const steps = Math.ceil(Math.max(1,Math.abs(dx)/220,Math.abs(dy)/100))
+  for (let i=0;i<steps;i++) {
+    await page.mouse.move(width/2,height/2)
+    await page.mouse.down()
+    await page.mouse.move(width/2+Math.round(dx/steps),height/2+Math.round(dy/steps))
+    await page.mouse.up()
+  }
+  await settle(page)
+}
+
+// Observe committed data without writing synthetic photos or using the game's store.
+async function album(page: Page) {
+  return page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve,reject) => {
+      const open = indexedDB.open('slow-life-farm:albums')
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    const tx = db.transaction(['albums','images','prints'])
+    const albums = tx.objectStore('albums').getAll()
+    const images = tx.objectStore('images').getAll()
+    const prints = tx.objectStore('prints').getAll()
+    db.close()
+    await new Promise<void>((resolve,reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error)
+    })
+    const first = images.result[0] && await createImageBitmap(images.result[0])
+    const shape = first && [first.width,first.height]
+    first?.close()
+    return {
+      albums: albums.result,
+      shape,
+      images: images.result.length,
+      slots: prints.result.map(item => item.slot),
+      caption: prints.result[0]?.caption,
+      thumbnails: prints.result.every(item => item.thumbnail.size && !item.image),
+    }
+  })
+}
+
+test('13.2 desktop captures, recovers from quota, fills two spreads and keeps local favorites',async({page},info) => {
+  test.setTimeout(360000)
+  const errors = await start(page)
+  const id = (name: string) => page.getByTestId(name)
+  const slot = (n: number) => id('album-slot-'+n)
+  const note = 'Nắng ấm bên hồ'
+  const edit = 'Mưa trên đồi thông'
+  async function download() {
+    const result = page.waitForEvent('download')
+    await id('photo-download').click()
+    const file = await result
+    expect(file.suggestedFilename()).toMatch(/\.png$/)
+    const bytes = await readFile(await file.path())
+    expect(bytes.subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a')
+    expect(bytes.readUInt32BE(16)).toBeGreaterThan(100)
+    return bytes
+  }
+  await id('open-album').click()
+  await expect(slot(0)).toBeVisible()
+  await expect(id('album').locator('button[data-place]')).toHaveCount(0)
+  await id('album-close').click()
+  let exported: Buffer | undefined
+  for (let i=0;i<5;i++) {
+    await expect(id('camera-tool')).toBeEnabled()
+    if (i) {
+      await aim(page,[0,.79,-.45,.24,-.88][i]!,-.11)
+      await page.keyboard.press('7')
+    } else await id('camera-tool').click()
+    await expect(id('camera-frame')).toBeVisible({timeout:30000})
+    await expect(id('shutter')).toBeEnabled()
+    if (i===1) {
+      await page.keyboard.press('h')
+      await expect(id('shutter')).toBeHidden()
+      await page.keyboard.press('h')
+      await page.keyboard.press('ArrowRight')
+      await expect(id('film-1')).toHaveAttribute('aria-pressed','true')
+      await page.keyboard.press('Equal')
+      await expect(id('zoom')).toHaveText(/1[,.]25×/)
+    }
+    if (i===2) {
+      await page.keyboard.press('ArrowLeft')
+      await expect(id('film-2')).toHaveAttribute('aria-pressed','true')
+    }
+    await page.keyboard.press('e')
+    await expect(id('photo-review')).toBeVisible({timeout:30000})
+    if (!i) {
+      await id('photo-caption').click()
+      const field = id('photo-note')
+      await expect(field).toBeFocused()
+      await page.keyboard.type('xe7')
+      await expect(field).toHaveValue('xe7')
+      await field.fill(note.normalize('NFD'))
+      await id('photo-done').click()
+      await expect(id('photo-caption')).toContainText(note)
+      // Fail the image write after the thumbnail request has been queued.
+      await page.evaluate(() => {
+        const add = IDBObjectStore.prototype.add
+        IDBObjectStore.prototype.add = function (...args) {
+          if (this.name === 'images') {
+            IDBObjectStore.prototype.add = add
+            throw new DOMException('quota','QuotaExceededError')
+          }
+          return add.apply(this,args)
+        }
+      })
+      await id('photo-add').click()
+      await expect(id('photo-review').getByRole('alert')).toContainText('Hết chỗ lưu')
+      expect(await album(page)).toMatchObject({ albums:[], images:0, slots:[] })
+      exported = await download()
+    }
+    await id('photo-add').click()
+    await expect(slot(i)).toHaveJSProperty('tagName','BUTTON')
+    await expect(slot(i).locator('img')).toHaveJSProperty('naturalWidth',320)
+    await expect(id('album').locator('button[data-place]')).toHaveCount(i%4+1)
+    if (i === 3 || i === 4) await page.screenshot({path:info.outputPath('slot-'+(i+1)+'.png')})
+    if (i<4) await id('album-close').click()
+  }
+  await id('album-prev').click()
+  await expect(slot(0)).toContainText(note)
+  await id('album-next').click()
+  await expect(slot(4)).toBeVisible()
+  await id('album-prev').click()
+  await slot(0).click()
+  expect((await download()).equals(exported!)).toBe(true)
+  await id('photo-caption').click()
+  await id('photo-note').fill(edit)
+  await id('photo-done').click()
+  await expect(id('photo-pin')).toContainText('Treo trong nhà')
+  await id('photo-pin').click()
+  await expect(id('photo-pin')).toHaveAttribute('aria-pressed','true')
+  const committed = await album(page)
+  expect(committed).toMatchObject({ albums:[{count:5,pins:[0]}], images:5, slots:[0,1,2,3,4], caption:edit, thumbnails:true })
+  expect(committed.shape[0]*3).toBe(committed.shape[1]*4)
+  await page.reload()
+  await enterFarm(page)
+  await waitForWorld(page,true)
+  await settle(page)
+  await page.screenshot({path:info.outputPath('cabin-pinned.png')})
+  await id('open-album').click()
+  await expect(slot(0)).toContainText(edit)
+  await slot(0).click()
+  await expect(id('photo-pin')).toHaveAttribute('aria-pressed','true')
+  await id('photo-pin').click()
+  await expect(id('photo-pin')).toHaveAttribute('aria-pressed','false')
+  await id('photo-back').click()
+  await expect(slot(0)).toContainText(edit)
+  expect(await album(page)).toEqual({ ...committed, albums:[{count:5,pins:[]}] })
+  await id('album-close').click()
+  await expect(id('camera-tool')).toBeEnabled()
+  expect(errors).toEqual([])
+})
+
+test('13.2 window seat camera preserves the radio, posture and viewing angle',async({page},info) => {
+  test.setTimeout(300000)
+  const errors = await start(page,true)
+  await aim(page,0,-.1)
+  for (const [key,to] of [['a',0],['w',4.14],['a',-1.29]] as const) {
+    await page.keyboard.down(key)
+    try {
+      await page.waitForFunction(({key,to}) => {
+        const pose = new DOMMatrix((window as unknown as Probe).view).inverse()
+        return (key==='w' ? pose.m43 : pose.m41) <= to+.21
+      },{key,to},{timeout:90000})
+    } finally { await page.keyboard.up(key) }
+    await settle(page)
+  }
+  const here = await eye(page), x = here.x+2.12, z = here.z-2.55
+  await aim(page,Math.atan2(x,z),Math.atan2(-1.15,Math.hypot(x,z)))
+  await expect(page.locator('.feedback')).toContainText('Ghế cửa sổ',{timeout:30000})
+  await page.keyboard.press('e')
+  await expect(page.getByTestId('seat-camera')).toBeVisible()
+  await expect.poll(async() => (await eye(page)).x,{timeout:30000}).toBeCloseTo(windowEye.x,3)
+  await page.mouse.move(307,141)
+  await hitButton(page,'Radio ven hồ')
+  await hitButton(page,'Phát')
+  const time = () => page.evaluate(() => {
+    const {streams} = window as unknown as Probe
+    return streams.length === 1 && !streams[0]!.paused ? streams[0]!.currentTime : 0
+  })
+  await expect.poll(time).toBeGreaterThan(.1)
+  await hitButton(page,'Đóng')
+  const before = await eye(page)
+  const startTime = await time()
+  await page.keyboard.press('7')
+  await expect(page.getByTestId('camera-frame')).toBeVisible({timeout:30000})
+  await expect(page.locator('.relax')).toBeHidden()
+  await page.screenshot({path:info.outputPath('seat-view.png')})
+  expect(await time()).toBeGreaterThan(startTime)
+  await page.keyboard.press('x')
+  await expect(page.getByTestId('seat-camera')).toBeEnabled()
+  await settle(page)
+  const after = await eye(page)
+  for (const k of ['x','z','yaw','pitch'] as const) expect(after[k]).toBeCloseTo(before[k],3)
+  await page.mouse.move(322,160)
+  await page.getByTestId('seat-camera').click()
+  await expect(page.getByTestId('camera-frame')).toBeVisible()
+  await page.keyboard.press('x')
+  await expect(page.locator('.mini .transport')).toHaveAttribute('aria-label','Tạm dừng')
+  expect(await time()).toBeGreaterThan(startTime)
+  expect(errors).toEqual([])
+})

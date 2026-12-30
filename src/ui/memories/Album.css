@@ -1,0 +1,116 @@
+.memory-album {
+  isolation:isolate; perspective:1450px;
+  background:linear-gradient(#281b11ad,#331c11cc),#5b3620 url(./Album.webp) center/cover;
+}
+.memory-book {
+  position:absolute; inset:0; margin:auto; width:min(100%,184dvh); height:min(56.28vw,100%);
+  container-type:inline-size; perspective:1200px; background:#faeccb url(./Album.webp) center/100% 100% no-repeat;
+}
+.memory-count, .memory-leave, .memory-prev, .memory-next { position:absolute; z-index:3 }
+.memory-count { top:var(--north); left:var(--west) }
+.memory-leave { top:var(--north); right:var(--east) }
+.memory-prev, .memory-next { top:50%; translate:0 -50%; padding:0; width:44px; height:44px }
+.memory-prev { left:var(--west) }
+.memory-next { right:var(--east) }
+.memory-album .memory-error { top:50%; transform:translate(-50%,-50%); display:grid; gap:8px }
+
+/* Use the full desk as a coordinate system, including on both sides of the moving leaf. */
+.memory-page, .memory-leaf, .memory-old { position:absolute; inset:0; pointer-events:none }
+.memory-folio { position:absolute; bottom:13.5%; color:#745335; font:500 1.28cqw/1.3 var(--game-font) }
+.left .memory-folio { left:17% }
+.right .memory-folio { right:17% }
+.memory-inscription {
+  position:absolute; left:54%; top:21%; rotate:-6deg; color:#425a3e;
+  font:italic 600 1.56cqw/1.5 var(--game-font); border-bottom:.08cqw solid #647652;
+}
+.memory-page > svg { position:absolute; filter:drop-shadow(0 .12cqw .12cqw #44291555) }
+.memory-fern { width:7%; height:23%; left:40%; top:20%; color:#757438; rotate:-29deg }
+.memory-lavender { width:6.3%; height:19%; left:17%; top:56%; color:#867093; rotate:24deg }
+.memory-flower { left:75.8%; top:65%; width:5%; height:auto; rotate:16deg }
+.memory-page [data-place] {
+  position:absolute; width:18.5%; height:31.5%; margin:0;
+  border-radius:.2cqw; box-sizing:border-box; rotate:var(--tilt);
+}
+.memory-page [data-place="0"] { left:19.5%; top:18.2%; --tilt:-5deg }
+.memory-page [data-place="1"] { left:26.3%; top:51.7%; --tilt:3.8deg }
+.memory-page [data-place="2"] { left:62.5%; top:18.3%; --tilt:4.5deg }
+.memory-page [data-place="3"] { left:54.3%; top:51.8%; --tilt:-3.5deg }
+.memory-blank {
+  border:max(1px,.13cqw) solid #99612f70;
+  clip-path:polygon(0 0,11% 0,11% 11%,89% 11%,89% 0,100% 0,100% 11%,89% 11%,89% 89%,100% 89%,100% 100%,89% 100%,89% 89%,11% 89%,11% 100%,0 100%,0 89%,11% 89%,11% 11%,0 11%);
+}
+.memory-page .memory-print {
+  pointer-events:auto; flex-direction:column; justify-content:flex-start; gap:0;
+  color:#4c321f; font-weight:500; padding:.74cqw; border:0; backdrop-filter:none;
+  background:linear-gradient(125deg,#fffaf0,#faebd4);
+  box-shadow:0 2px 1px #603d2352,0 4px 11px #73411942,inset 0 0 0 1px #fff8ec;
+}
+.memory-print > img { display:block; aspect-ratio:4/3; width:100%; object-fit:cover }
+.memory-print > span {
+  width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:auto 0 0;
+  font-size:1.19cqw; line-height:1.4; transform:skewX(-9deg);
+}
+.memory-print time { font:500 .81cqw/1.33 var(--game-font); color:#705238 }
+.memory-print > svg {
+  position:absolute; bottom:.76cqw; right:.64cqw; width:1.35cqw; height:1.35cqw; fill:#aa5947; color:#8a442d;
+}
+.memory-tape {
+  position:absolute; left:30%; top:-3.5%; width:40%; height:7%; rotate:-5deg;
+  background:repeating-linear-gradient(90deg,#73835a77 0 .39cqw,transparent .39cqw .78cqw),
+    repeating-linear-gradient(0deg,#73835a77 0 .39cqw,transparent .39cqw .78cqw),#f6e8c6ee;
+  box-shadow:0 1px 2px #623f2233;
+}
+.memory-print:is([data-place="1"],[data-place="3"]) .memory-tape {
+  background:repeating-linear-gradient(-50deg,#c9906480 0 .35cqw,transparent .35cqw .7cqw),#f5ddbbed;
+  rotate:5deg;
+}
+@media (hover:hover) {
+  .memory-page .memory-print:hover { outline:.17cqw solid #a77338; outline-offset:.12cqw }
+}
+
+.memory-book[data-opening=true] { animation:memory-open .57s ease-out backwards }
+.memory-cover {
+  position:absolute; z-index:2; top:13.4%; left:49.8%; width:36.5%; height:75%;
+  display:grid; place-items:center; color:#e7b76c; pointer-events:none;
+  transform-origin:left; animation:memory-uncover .68s ease-in-out both;
+  background:linear-gradient(100deg,#442412,#92532d 8%,#70391c 85%,#592912);
+  border-radius:1% 6% 6% 1%; outline:.18cqw dashed #dc955f88; outline-offset:-.9cqw;
+  box-shadow:inset 0 0 1cqw #391505,0 .35cqw .54cqw #43210d99;
+}
+.memory-cover svg { width:19%; stroke-width:1.1; filter:drop-shadow(0 .15cqw .1cqw #52240e) }
+.memory-print[data-paste=true] { animation:memory-paste .87s .69s cubic-bezier(.2,.8,.32,1) backwards; z-index:1 }
+.memory-print[data-paste=true] .memory-tape { animation:memory-tape .37s 1.44s ease-out backwards }
+.memory-leaf, .memory-old { z-index:2 }
+.memory-leaf {
+  --turn:-180deg; transform-style:preserve-3d; animation:memory-turn .64s ease-in-out both;
+}
+.memory-leaf[data-front=left] { --turn:180deg }
+.memory-leaf .memory-page:last-child { transform:rotateY(180deg) }
+:is(.memory-old,.memory-leaf) .memory-page {
+  background:#faeccb url(./Album.webp) center/100% 100%; backface-visibility:hidden;
+}
+:is(.memory-old,.memory-leaf) .left { clip-path:polygon(16% 15%,50% 13.7%,50% 87%,12.5% 87%) }
+:is(.memory-old,.memory-leaf) .right { clip-path:polygon(50% 13.7%,84% 15%,87.5% 87%,50% 87%) }
+.memory-leaf .memory-page::after {
+  content:""; position:absolute; inset:0; background:linear-gradient(90deg,#6d422238,transparent 36%,#77431933 50%,transparent 67%,#74381224);
+}
+@keyframes memory-open {
+  from { transform:translateY(32%) rotateX(17deg) scale(.86); opacity:.4 }
+}
+@keyframes memory-uncover {
+  from { transform:rotateY(0) }
+  82% { opacity:1 }
+  to { transform:rotateY(-178deg); opacity:0 }
+}
+@keyframes memory-paste {
+  0% { opacity:0; transform:translate(12%,127%) scale(2.32) }
+  35% { opacity:1; transform:translate(-5%,-11%) scale(1.63); box-shadow:10px 30px 48px #572d2266 }
+  78% { transform:translate(0,-2%) scale(1.05) }
+}
+@keyframes memory-tape {
+  from { opacity:0; transform:translateY(-65%) scaleX(0) }
+}
+@keyframes memory-turn {
+  from { transform:rotateY(0) }
+  to { transform:rotateY(var(--turn)) }
+}
