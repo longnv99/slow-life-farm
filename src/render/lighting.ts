@@ -12,6 +12,8 @@ export function lighting() {
   const sun = new DirectionalLight()
   const dome = new HemisphereLight()
   const uniforms = {
+    bow: { value: new Vector2() },
+    streak: { value: new Vector4() },
     celestial: { value: new Vector2() },
     twilight: { value: new Vector2() },
     skyState: { value: new Vector4() },

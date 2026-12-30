@@ -1,0 +1,419 @@
+{
+  "base": "e7262ea475d9a481348193600541de30a3aa46af",
+  "renderer": "Chromium 156.0.8078.79 • ANGLE SwiftShader",
+  "environment": {"seed": 808, "cloud": 16, "windMps": 1.4, "direction": 275},
+  "format": {
+    "view": ["eyeX", "eyeZ", "lookX", "lookY", "lookZ", "zoom"],
+    "ms": "tick + render + synchronous 1 px readback",
+    "heap": "JS bytes",
+    "strengths": ["fireflies", "rainbow", "mist", "butterflies", "birds", "meteor", "startX", "startY", "progress"]
+  },
+  "desktop": {
+    "before": {
+      "fireflies": {
+        "view": [0, -5.2, -4.9, 1.38, -8.7, 1.42],
+        "minute": 1170,
+        "wait": 18,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 2167.2, "calls": 28, "triangles": 639227, "geometries": 80, "textures": 21, "heap": 49692937},
+          {"ms": 3070.1, "calls": 54, "triangles": 1277296, "geometries": 80, "textures": 21, "heap": 42529564},
+          {"ms": 2542.8, "calls": 28, "triangles": 639227, "geometries": 80, "textures": 21, "heap": 43139480},
+          {"ms": 2184.7, "calls": 28, "triangles": 639227, "geometries": 80, "textures": 21, "heap": 43531200},
+          {"ms": 2558.9, "calls": 28, "triangles": 639227, "geometries": 80, "textures": 21, "heap": 42830760}
+        ]
+      },
+      "rainbow": {
+        "view": [0, -15.4, 2.2, 8, -43, 1.04],
+        "minute": 540,
+        "wait": 30,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 1282.2, "calls": 23, "triangles": 430741, "geometries": 80, "textures": 21, "heap": 43944907},
+          {"ms": 1750.3, "calls": 39, "triangles": 852090, "geometries": 80, "textures": 21, "heap": 44206871},
+          {"ms": 1226.1, "calls": 23, "triangles": 430739, "geometries": 80, "textures": 21, "heap": 43536271},
+          {"ms": 1257.8, "calls": 23, "triangles": 430739, "geometries": 80, "textures": 21, "heap": 43773627},
+          {"ms": 1209.5, "calls": 23, "triangles": 430739, "geometries": 80, "textures": 21, "heap": 43995083}
+        ]
+      },
+      "mist": {
+        "view": [0, -16.3, 0, 1, -38, 1.32],
+        "minute": 366,
+        "wait": 18,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 1250.2, "calls": 23, "triangles": 430739, "geometries": 80, "textures": 21, "heap": 97957711},
+          {"ms": 1813.9, "calls": 40, "triangles": 859610, "geometries": 80, "textures": 21, "heap": 98288231},
+          {"ms": 1332.6, "calls": 23, "triangles": 430739, "geometries": 80, "textures": 21, "heap": 65945975},
+          {"ms": 1231.3, "calls": 23, "triangles": 430739, "geometries": 80, "textures": 21, "heap": 60487252},
+          {"ms": 1245.7, "calls": 23, "triangles": 430739, "geometries": 80, "textures": 21, "heap": 60775148}
+        ]
+      },
+      "butterflies": {
+        "view": [11, 3.6, 10.04, 1.24, 4.78, 3],
+        "minute": 580,
+        "wait": 17,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 1191.5, "calls": 25, "triangles": 571249, "geometries": 80, "textures": 21, "heap": 43106644},
+          {"ms": 1308.5, "calls": 25, "triangles": 571249, "geometries": 80, "textures": 21, "heap": 43341964},
+          {"ms": 1400.6, "calls": 25, "triangles": 571249, "geometries": 80, "textures": 21, "heap": 43628892},
+          {"ms": 1375.2, "calls": 25, "triangles": 571249, "geometries": 80, "textures": 21, "heap": 43865936},
+          {"ms": 1297.4, "calls": 25, "triangles": 571251, "geometries": 80, "textures": 21, "heap": 43184368}
+        ]
+      },
+      "birds": {
+        "view": [0.17, -17.82, 1.35, 1.59, -18.55, 3],
+        "minute": 520,
+        "wait": 17,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 613.4, "calls": 19, "triangles": 432257, "geometries": 80, "textures": 21, "heap": 44038363},
+          {"ms": 1427.3, "calls": 37, "triangles": 940432, "geometries": 80, "textures": 21, "heap": 44274147},
+          {"ms": 645.8, "calls": 19, "triangles": 432257, "geometries": 80, "textures": 21, "heap": 43578207},
+          {"ms": 606.8, "calls": 19, "triangles": 432257, "geometries": 80, "textures": 21, "heap": 43798851},
+          {"ms": 594.7, "calls": 19, "triangles": 432259, "geometries": 80, "textures": 21, "heap": 44015563}
+        ]
+      },
+      "meteor": {
+        "view": [0, -15.25, -4, 9, -38, 1.13],
+        "minute": 1270,
+        "wait": 85.31907269269227,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 1349.9, "calls": 24, "triangles": 515115, "geometries": 80, "textures": 21, "heap": 44665777},
+          {"ms": 1809.5, "calls": 42, "triangles": 957586, "geometries": 80, "textures": 21, "heap": 43881681},
+          {"ms": 1279.2, "calls": 24, "triangles": 515115, "geometries": 80, "textures": 21, "heap": 44117701},
+          {"ms": 1276.7, "calls": 24, "triangles": 515115, "geometries": 80, "textures": 21, "heap": 44329717},
+          {"ms": 1247.1, "calls": 24, "triangles": 515115, "geometries": 80, "textures": 21, "heap": 44543725}
+        ]
+      }
+    },
+    "after": {
+      "fireflies": {
+        "view": [0, -5.2, -4.9, 1.38, -8.7, 1.42],
+        "minute": 1170,
+        "wait": 18,
+        "seed": 53,
+        "walkable": true,
+        "things": {
+          "Fireflies": [
+            [-4.367, 0.458, -13.308],
+            [-4.649, 1.333, -14.965],
+            [-3.062, 0.544, -14.816],
+            [-4.755, 0.518, -14.386],
+            [-4.167, 1.374, -14.322],
+            [-3.632, 0.356, -14.595],
+            [-4.541, 1.072, -14.991],
+            [-3.683, 0.863, -14.064]
+          ]
+        },
+        "strengths": [1, 0, 0, 0, 0, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 2301.1, "calls": 29, "triangles": 639383, "geometries": 81, "textures": 21, "heap": 49399620},
+          {"ms": 3058.8, "calls": 55, "triangles": 1277452, "geometries": 81, "textures": 21, "heap": 49868212},
+          {"ms": 2426.1, "calls": 29, "triangles": 639383, "geometries": 81, "textures": 21, "heap": 50574332},
+          {"ms": 2199.3, "calls": 29, "triangles": 639383, "geometries": 81, "textures": 21, "heap": 51063048},
+          {"ms": 2295.5, "calls": 29, "triangles": 639383, "geometries": 81, "textures": 21, "heap": 51435556}
+        ]
+      },
+      "rainbow": {
+        "view": [0, -15.4, 2.2, 8, -43, 1.04],
+        "minute": 540,
+        "wait": 30,
+        "seed": 53,
+        "walkable": true,
+        "things": {"tree sparrow": [[1.35, 1.013, -18.55]]},
+        "strengths": [0, 1, 0, 0, 1, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 1304, "calls": 24, "triangles": 433577, "geometries": 82, "textures": 22, "heap": 63916772},
+          {"ms": 1995.4, "calls": 40, "triangles": 854926, "geometries": 82, "textures": 22, "heap": 64185092},
+          {"ms": 1283.3, "calls": 24, "triangles": 433575, "geometries": 82, "textures": 22, "heap": 64489684},
+          {"ms": 1306.5, "calls": 24, "triangles": 433575, "geometries": 82, "textures": 22, "heap": 64731184},
+          {"ms": 1365.5, "calls": 24, "triangles": 433575, "geometries": 82, "textures": 22, "heap": 64965328}
+        ]
+      },
+      "mist": {
+        "view": [0, -16.3, 0, 1, -38, 1.32],
+        "minute": 366,
+        "wait": 18,
+        "seed": 53,
+        "walkable": true,
+        "things": {
+          "Dawn lake mist": [[-2, 0.59, -25.2], [-11, 0.655, -35], [6, 0.63, -44], [-2, 0.75, -51], [12, 0.66, -34], [-8, 0.785, -42], [5, 0.605, -29], [-13, 0.625, -41]]
+        },
+        "strengths": [0, 0, 1, 0, 0, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 1415.1, "calls": 24, "triangles": 430763, "geometries": 81, "textures": 21, "heap": 67151416},
+          {"ms": 1920.4, "calls": 41, "triangles": 859634, "geometries": 81, "textures": 21, "heap": 67491060},
+          {"ms": 1561.2, "calls": 24, "triangles": 430763, "geometries": 81, "textures": 21, "heap": 67812132},
+          {"ms": 1353.2, "calls": 24, "triangles": 430763, "geometries": 81, "textures": 21, "heap": 68463232},
+          {"ms": 1419.1, "calls": 24, "triangles": 430763, "geometries": 81, "textures": 21, "heap": 68750364}
+        ]
+      },
+      "butterflies": {
+        "view": [11, 3.6, 10.04, 1.24, 4.78, 3],
+        "minute": 580,
+        "wait": 17,
+        "seed": 53,
+        "walkable": true,
+        "things": {"Butterflies": [[10.063, 0.687, 4.786]]},
+        "strengths": [0, 0, 0, 1, 1, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 1271.1, "calls": 26, "triangles": 571427, "geometries": 84, "textures": 22, "heap": 43920103},
+          {"ms": 1286.3, "calls": 26, "triangles": 571427, "geometries": 84, "textures": 22, "heap": 44178103},
+          {"ms": 1312.4, "calls": 26, "triangles": 571427, "geometries": 84, "textures": 22, "heap": 44482883},
+          {"ms": 1367.1, "calls": 26, "triangles": 571427, "geometries": 84, "textures": 22, "heap": 43725495},
+          {"ms": 1410.9, "calls": 26, "triangles": 571429, "geometries": 84, "textures": 22, "heap": 44052735}
+        ]
+      },
+      "birds": {
+        "view": [0.17, -17.82, 1.35, 1.59, -18.55, 3],
+        "minute": 520,
+        "wait": 17,
+        "seed": 53,
+        "walkable": true,
+        "things": {"tree sparrow": [[1.35, 1.013, -18.55]]},
+        "strengths": [0, 0, 0, 1, 1, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 710.4, "calls": 20, "triangles": 435093, "geometries": 84, "textures": 22, "heap": 44965902},
+          {"ms": 1483.3, "calls": 38, "triangles": 943268, "geometries": 84, "textures": 22, "heap": 45220074},
+          {"ms": 703.9, "calls": 20, "triangles": 435093, "geometries": 84, "textures": 22, "heap": 44572934},
+          {"ms": 800.4, "calls": 20, "triangles": 435093, "geometries": 84, "textures": 22, "heap": 44809394},
+          {"ms": 681.2, "calls": 20, "triangles": 435095, "geometries": 84, "textures": 22, "heap": 45043554}
+        ]
+      },
+      "meteor": {
+        "view": [0, -15.25, -4, 9, -38, 1.13],
+        "minute": 1270,
+        "wait": 85.31907269269227,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "strengths": [0, 0, 0, 0, 0, 1, -0.2869440407841466, 0.5441541379224509, 0.48529600229172776],
+        "stats": [
+          {"ms": 1387.2, "calls": 24, "triangles": 515115, "geometries": 84, "textures": 22, "heap": 44970564},
+          {"ms": 1794, "calls": 42, "triangles": 957586, "geometries": 84, "textures": 22, "heap": 45204152},
+          {"ms": 1598.1, "calls": 24, "triangles": 515115, "geometries": 84, "textures": 22, "heap": 45443368},
+          {"ms": 1291.6, "calls": 24, "triangles": 515115, "geometries": 84, "textures": 22, "heap": 45659860},
+          {"ms": 1327.1, "calls": 24, "triangles": 515115, "geometries": 84, "textures": 22, "heap": 44944668}
+        ]
+      }
+    }
+  },
+  "mobile": {
+    "before": {
+      "fireflies": {
+        "view": [0, -5.2, -4.9, 1.38, -8.7, 1.42],
+        "minute": 1170,
+        "wait": 18,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 1134.8, "calls": 28, "triangles": 609169, "geometries": 80, "textures": 21, "heap": 69354051},
+          {"ms": 1467.5, "calls": 28, "triangles": 609169, "geometries": 80, "textures": 21, "heap": 49542482},
+          {"ms": 1751.7, "calls": 28, "triangles": 609169, "geometries": 80, "textures": 21, "heap": 50145502},
+          {"ms": 1525.2, "calls": 28, "triangles": 609169, "geometries": 80, "textures": 21, "heap": 50527634},
+          {"ms": 1287.1, "calls": 28, "triangles": 609169, "geometries": 80, "textures": 21, "heap": 50794502}
+        ]
+      },
+      "rainbow": {
+        "view": [0, -15.4, 2.2, 8, -43, 1.04],
+        "minute": 540,
+        "wait": 30,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 754.1, "calls": 22, "triangles": 410499, "geometries": 80, "textures": 21, "heap": 56918689},
+          {"ms": 790.7, "calls": 22, "triangles": 410499, "geometries": 80, "textures": 21, "heap": 57132541},
+          {"ms": 783.9, "calls": 22, "triangles": 410497, "geometries": 80, "textures": 21, "heap": 57378709},
+          {"ms": 723.7, "calls": 22, "triangles": 410497, "geometries": 80, "textures": 21, "heap": 57591273},
+          {"ms": 848.6, "calls": 22, "triangles": 410497, "geometries": 80, "textures": 21, "heap": 57843837}
+        ]
+      },
+      "mist": {
+        "view": [0, -16.3, 0, 1, -38, 1.32],
+        "minute": 366,
+        "wait": 18,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 698, "calls": 21, "triangles": 406733, "geometries": 80, "textures": 21, "heap": 39891510},
+          {"ms": 686.1, "calls": 21, "triangles": 406733, "geometries": 80, "textures": 21, "heap": 40215194},
+          {"ms": 707.3, "calls": 21, "triangles": 406733, "geometries": 80, "textures": 21, "heap": 40517358},
+          {"ms": 801.2, "calls": 21, "triangles": 406733, "geometries": 80, "textures": 21, "heap": 41148874},
+          {"ms": 724.4, "calls": 21, "triangles": 406733, "geometries": 80, "textures": 21, "heap": 41419606}
+        ]
+      },
+      "butterflies": {
+        "view": [11, 3.6, 10.04, 1.24, 4.78, 3],
+        "minute": 580,
+        "wait": 17,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 619.7, "calls": 24, "triangles": 524125, "geometries": 80, "textures": 21, "heap": 41311453},
+          {"ms": 610.8, "calls": 24, "triangles": 524125, "geometries": 80, "textures": 21, "heap": 39830310},
+          {"ms": 584.7, "calls": 24, "triangles": 524125, "geometries": 80, "textures": 21, "heap": 40125810},
+          {"ms": 598.3, "calls": 24, "triangles": 524125, "geometries": 80, "textures": 21, "heap": 40356506},
+          {"ms": 638.3, "calls": 24, "triangles": 524125, "geometries": 80, "textures": 21, "heap": 40633454}
+        ]
+      },
+      "birds": {
+        "view": [0.17, -17.82, 1.35, 1.59, -18.55, 3],
+        "minute": 520,
+        "wait": 17,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 489.8, "calls": 18, "triangles": 476553, "geometries": 80, "textures": 21, "heap": 40606469},
+          {"ms": 512.5, "calls": 18, "triangles": 476553, "geometries": 80, "textures": 21, "heap": 40817589},
+          {"ms": 442.1, "calls": 18, "triangles": 476553, "geometries": 80, "textures": 21, "heap": 40111829},
+          {"ms": 394.8, "calls": 18, "triangles": 476553, "geometries": 80, "textures": 21, "heap": 40320517},
+          {"ms": 450.2, "calls": 18, "triangles": 476553, "geometries": 80, "textures": 21, "heap": 40528161}
+        ]
+      },
+      "meteor": {
+        "view": [0, -15.25, -4, 9, -38, 1.13],
+        "minute": 1270,
+        "wait": 85.31907269269227,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "stats": [
+          {"ms": 783.9, "calls": 22, "triangles": 421089, "geometries": 80, "textures": 21, "heap": 40990871},
+          {"ms": 966.1, "calls": 22, "triangles": 421089, "geometries": 80, "textures": 21, "heap": 41194099},
+          {"ms": 732.4, "calls": 22, "triangles": 421089, "geometries": 80, "textures": 21, "heap": 40465459},
+          {"ms": 850.8, "calls": 22, "triangles": 421089, "geometries": 80, "textures": 21, "heap": 40674155},
+          {"ms": 779.4, "calls": 22, "triangles": 421089, "geometries": 80, "textures": 21, "heap": 40880615}
+        ]
+      }
+    },
+    "after": {
+      "fireflies": {
+        "view": [0, -5.2, -4.9, 1.38, -8.7, 1.42],
+        "minute": 1170,
+        "wait": 18,
+        "seed": 53,
+        "walkable": true,
+        "things": {
+          "Fireflies": [
+            [-4.367, 0.458, -13.308],
+            [-4.649, 1.333, -14.965],
+            [-3.062, 0.544, -14.816],
+            [-4.755, 0.518, -14.386],
+            [-4.167, 1.374, -14.322],
+            [-3.632, 0.356, -14.595],
+            [-4.541, 1.072, -14.991],
+            [-3.683, 0.863, -14.064]
+          ]
+        },
+        "strengths": [1, 0, 0, 0, 0, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 1112.4, "calls": 29, "triangles": 609249, "geometries": 81, "textures": 21, "heap": 76227356},
+          {"ms": 1302.3, "calls": 29, "triangles": 609249, "geometries": 81, "textures": 21, "heap": 76612800},
+          {"ms": 1131.8, "calls": 29, "triangles": 609249, "geometries": 81, "textures": 21, "heap": 76932360},
+          {"ms": 1193.9, "calls": 29, "triangles": 609249, "geometries": 81, "textures": 21, "heap": 77649296},
+          {"ms": 1170.7, "calls": 29, "triangles": 609249, "geometries": 81, "textures": 21, "heap": 77944352}
+        ]
+      },
+      "rainbow": {
+        "view": [0, -15.4, 2.2, 8, -43, 1.04],
+        "minute": 540,
+        "wait": 30,
+        "seed": 53,
+        "walkable": true,
+        "things": {"tree sparrow": [[1.35, 1.013, -18.55]]},
+        "strengths": [0, 1, 0, 0, 1, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 906.3, "calls": 23, "triangles": 413335, "geometries": 82, "textures": 22, "heap": 88816875},
+          {"ms": 834, "calls": 23, "triangles": 413335, "geometries": 82, "textures": 22, "heap": 89051795},
+          {"ms": 783.8, "calls": 23, "triangles": 413333, "geometries": 82, "textures": 22, "heap": 89299679},
+          {"ms": 814.3, "calls": 23, "triangles": 413333, "geometries": 82, "textures": 22, "heap": 89534155},
+          {"ms": 727, "calls": 23, "triangles": 413333, "geometries": 82, "textures": 22, "heap": 89753775}
+        ]
+      },
+      "mist": {
+        "view": [0, -16.3, 0, 1, -38, 1.32],
+        "minute": 366,
+        "wait": 18,
+        "seed": 53,
+        "walkable": true,
+        "things": {"Dawn lake mist": [[-2, 0.59, -25.2], [-11, 0.655, -35], [6, 0.63, -44], [-2, 0.75, -51], [12, 0.66, -34], [-8, 0.785, -42]]},
+        "strengths": [0, 0, 1, 0, 0, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 776.5, "calls": 22, "triangles": 406745, "geometries": 81, "textures": 21, "heap": 63464015},
+          {"ms": 776.6, "calls": 22, "triangles": 406745, "geometries": 81, "textures": 21, "heap": 48856169},
+          {"ms": 728.6, "calls": 22, "triangles": 406745, "geometries": 81, "textures": 21, "heap": 49431749},
+          {"ms": 742.5, "calls": 22, "triangles": 406745, "geometries": 81, "textures": 21, "heap": 49791217},
+          {"ms": 824.4, "calls": 22, "triangles": 406745, "geometries": 81, "textures": 21, "heap": 50044541}
+        ]
+      },
+      "butterflies": {
+        "view": [11, 3.6, 10.04, 1.24, 4.78, 3],
+        "minute": 580,
+        "wait": 17,
+        "seed": 53,
+        "walkable": true,
+        "things": {"Butterflies": [[10.063, 0.687, 4.786]]},
+        "strengths": [0, 0, 0, 1, 1, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 577.9, "calls": 25, "triangles": 524303, "geometries": 84, "textures": 22, "heap": 49005610},
+          {"ms": 615, "calls": 25, "triangles": 524303, "geometries": 84, "textures": 22, "heap": 40831891},
+          {"ms": 611.8, "calls": 25, "triangles": 524303, "geometries": 84, "textures": 22, "heap": 41137883},
+          {"ms": 575.1, "calls": 25, "triangles": 524303, "geometries": 84, "textures": 22, "heap": 41368047},
+          {"ms": 591.1, "calls": 25, "triangles": 524303, "geometries": 84, "textures": 22, "heap": 41644431}
+        ]
+      },
+      "birds": {
+        "view": [0.17, -17.82, 1.35, 1.59, -18.55, 3],
+        "minute": 520,
+        "wait": 17,
+        "seed": 53,
+        "walkable": true,
+        "things": {"tree sparrow": [[1.35, 1.013, -18.55]]},
+        "strengths": [0, 0, 0, 1, 1, 0, 0, 0, 1],
+        "stats": [
+          {"ms": 413.4, "calls": 19, "triangles": 479389, "geometries": 84, "textures": 22, "heap": 41928490},
+          {"ms": 445.6, "calls": 19, "triangles": 479389, "geometries": 84, "textures": 22, "heap": 40695827},
+          {"ms": 419.7, "calls": 19, "triangles": 479389, "geometries": 84, "textures": 22, "heap": 40965903},
+          {"ms": 410.5, "calls": 19, "triangles": 479389, "geometries": 84, "textures": 22, "heap": 41187151},
+          {"ms": 409.4, "calls": 19, "triangles": 479389, "geometries": 84, "textures": 22, "heap": 41410535}
+        ]
+      },
+      "meteor": {
+        "view": [0, -15.25, -4, 9, -38, 1.13],
+        "minute": 1270,
+        "wait": 85.31907269269227,
+        "seed": 53,
+        "walkable": true,
+        "things": {},
+        "strengths": [0, 0, 0, 0, 0, 1, -0.2869440407841466, 0.5441541379224509, 0.48529600229172776],
+        "stats": [
+          {"ms": 699.4, "calls": 22, "triangles": 421089, "geometries": 84, "textures": 22, "heap": 41157820},
+          {"ms": 709.5, "calls": 22, "triangles": 421089, "geometries": 84, "textures": 22, "heap": 41369524},
+          {"ms": 737.3, "calls": 22, "triangles": 421089, "geometries": 84, "textures": 22, "heap": 41603792},
+          {"ms": 793, "calls": 22, "triangles": 421089, "geometries": 84, "textures": 22, "heap": 41812528},
+          {"ms": 814.5, "calls": 22, "triangles": 421089, "geometries": 84, "textures": 22, "heap": 41068924}
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Known issues
 
+## D166 · 13.3 · Hiệu năng thiết bị thật UNVERIFIED
+
+[So sánh theo cảnh](evidence/13.3/README.md) dùng SwiftShader và thiết bị cảm ứng giả lập. Trên máy thật cần kiểm chi phí khởi tạo lần đầu khi tới gần chim, chuyển Low ↔ Medium, sương trước mặt nước, độ rõ của vệt sao trong ảnh nhỏ và khoảng nghỉ tiếng chim với loa điện thoại. Chưa có số VRAM, tải lạnh, FPS phần cứng hoặc thử kéo dài. Clip tua nhanh hai lần đổi thời tiết, không dùng để đo nhịp khung hình.
+
 ## D165 · Máy ảnh và album · UNVERIFIED trên máy thật
 
 [QA 13.2](evidence/13.2/README.md) dùng Chromium phần mềm. Trước khi phát hành, đo thời gian nâng máy lần đầu, chụp và in liên tiếp, kiểm bộ nhớ, bàn phím IME, chuyển tab, tải PNG và giới hạn lưu trên Android Low và Safari iOS nằm ngang. Xóa dữ liệu trang web sẽ xóa ảnh. JSON chỉ có mã album, không sao lưu Blob. Bản game trước 13.2 kiểm chặt các trường của world và thiết lập phím. Giữ JSON đã xuất bằng bản cũ nếu cần quay lại.

@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 13.3 · Thiên nhiên bên hồ
+
+- [Chim](../src/render/living/birdsModel.ts) và [bướm](../src/render/living/butterfliesMesh.ts) là hình học gốc tạo trong Three.js, tô màu đỉnh, dùng chung dữ liệu giữa các cá thể. Chuyển động dùng xương cho chim và shader cánh cho bướm. Không cần tải GLB hoặc texture mới.
+- Đom đóm và sương dùng mặt phẳng instanced. Cầu vồng và sao băng nằm trong [shader trời](../src/render/sky.ts). [Tiếng chim đậu](../src/audio/soundscape.ts) tổng hợp tại chỗ bằng Web Audio qua kênh môi trường.
+- Mười hai ảnh trong `Slow-Life-13.3-Nature.zip` do chủ dự án cung cấp chỉ dùng để đối chiếu mỹ thuật. [Ảnh và clip QA](evidence/13.3/) lấy từ game, nằm ngoài bản phân phối.
+
 ## 13.2 · Máy ảnh và album
 
 - [Camera.glb](../src/render/Camera.glb) do chủ dự án cung cấp trong gói 13.2. Dùng nguyên tệp 244.208 byte, 10.384 tam giác, 8 primitive. Nút `Shutter` và mốc `PhotoExit` điều khiển hoạt ảnh. [Vật liệu và dây đeo](../src/render/instantMaterials.ts), biểu tượng công cụ, tư thế tay và dây treo ảnh được dựng trong dự án.

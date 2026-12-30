@@ -63,6 +63,10 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### 13.3 · Living Nature & Random Moments
+
+[D166](DECISIONS.md#d166) · [Phạm vi và tiêu chí](../phases/13.3-living-nature.md) · [QA, chi phí và giới hạn](evidence/13.3/README.md). Đã tích hợp sáu hiện tượng ở ba mức chất lượng trên nền PR #48. Đạt 19 ca unit và 1 ca Chromium targeted, chờ duyệt hình ảnh và chuyển động. Development Acceptance PARTIAL, Release Acceptance PARTIAL. Hiệu năng máy thật UNVERIFIED.
+
 ### 13.2 · Instant Camera & Memory Album
 
 [D165](DECISIONS.md#d165) · [Cách chơi và tiêu chí](../phases/13.2-instant-camera.md) · [Ảnh, clip, QA theo phạm vi và giới hạn](evidence/13.2/README.md). Chụp tại chỗ bằng máy ảnh số 7, ghi chú, tải PNG, dán vào sổ và treo ảnh trong nhà. Ảnh theo hồ sơ, chỉ lưu trên thiết bị. Development Acceptance chờ review. Release PARTIAL, chưa kiểm máy thật.

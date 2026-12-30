@@ -22,6 +22,14 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('13.3 natural events include outdoor audio, environment, scene and both camera journeys', () => {
+  for (const file of ['world/moments.ts','render/living/index.ts','render/living/birds.ts']) {
+    const result = plan(['src/' + file])
+    checkUnits(result, ['moments','birds','butterflies','lakesideNature','graphics','audio','memories'])
+    for (const name of ['environment','surroundings','scene','audio','memory-album','memory-mobile']) includes(result, name)
+  }
+})
+
 test('13.2 camera and photo files select album, touch and seat journeys', () => {
   for (const file of ['memories/store.ts','ui/memories/Album.tsx','render/Camera.glb','render/instantRig.ts','render/photoLine.ts']) {
     const result = plan(['src/' + file])
