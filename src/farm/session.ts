@@ -504,6 +504,12 @@ export class FarmSession {
     return this.commitExchange(preview, result)
   }
 
+  // A transaction preview can include cat care queued behind an earlier write.
+  // Every rollback must use the last relationship that actually reached storage.
+  private withCommittedCat(farm: Farm): Farm {
+    return farm.cat === this.committed.cat ? farm : { ...farm, cat: this.committed.cat }
+  }
+
   private async commitExchange(preview: Farm, result: Extract<Result, { ok: true }>) {
     this.trading = true
     this.farm = result.farm
@@ -514,7 +520,7 @@ export class FarmSession {
     this.trading = false
     const saved = this.status === 'ready'
     if (!saved) {
-      this.farm = preview
+      this.farm = this.withCommittedCat(preview)
       this.agents.length = preview.herd.animals.length
     }
     this.notify()
@@ -618,8 +624,7 @@ export class FarmSession {
       this.contacts.settle(batch, null, this.time)
       this.contacts.settle(this.contacts.snapshot(), null, this.time)
       this.stopPresentation()
-      if (this.beforeDecision) this.farm = this.beforeDecision
-      if (this.farm.cat !== this.committed.cat) this.farm = { ...this.farm, cat: this.committed.cat }
+      this.farm = this.withCommittedCat(this.beforeDecision ?? this.farm)
       this.beforeDecision = undefined
       this.savingCatch = false
       this.fishing.restore(this.farm.pendingCatch)

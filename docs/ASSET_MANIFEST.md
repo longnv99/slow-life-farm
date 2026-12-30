@@ -11,7 +11,7 @@
 
 Bản thử [`3fd956e`](https://github.com/longnv99/slow-life-farm/blob/3fd956ee031fe72a62bfe2e5d6b48f363b9c8b99/docs/ASSET_MANIFEST.md#131--calico-cat) từng dùng Calico Cat của AaronRydning theo CC BY 4.0. Bản hiện tại dùng lưới, UV và bộ lông Ginger do Slow Life tạo từ đầu.
 
-[Tiếng rừ rừ](../src/audio/purr.ts) tổng hợp tại máy bằng Web Audio, mono 12 kHz, chu kỳ 3 giây. [Dấu chân mèo](../src/ui/Companion.tsx) là SVG nội tuyến. [Tiếng meo và ngáy](../src/audio/ginger-voice.mp3) tạo riêng bằng OpenAI Sound. Cắt, chỉnh thời lượng và âm lượng, thêm rung cổ họng cho nhịp ngáy rồi ghép thành MP3 mono 24 kHz, 16.464 byte. [Trình phát](../src/audio/catVoice.ts) dùng Web Audio, cùng bộ trộn hiệu ứng vật nuôi. Không đổi nhạc. [Ảnh và video review](evidence/13.1/README.md) nằm ngoài bản dựng game.
+[Tiếng rừ rừ](../src/audio/purr.ts) tổng hợp tại máy bằng Web Audio, mono 12 kHz, chu kỳ 3 giây. [Dùng lại một AudioBuffer](evidence/13.1/hotfix.md) 144.000 byte từ lượt phát đầu đến khi đóng phiên âm thanh. [Dấu chân mèo](../src/ui/Companion.tsx) là SVG nội tuyến. [Tiếng meo và ngáy](../src/audio/ginger-voice.mp3) tạo riêng bằng OpenAI Sound. Cắt, chỉnh thời lượng và âm lượng, thêm rung cổ họng cho nhịp ngáy rồi ghép thành MP3 mono 24 kHz, 16.464 byte. [Trình phát](../src/audio/catVoice.ts) dùng Web Audio, cùng bộ trộn hiệu ứng vật nuôi. Không đổi nhạc. [Ảnh và video review](evidence/13.1/README.md) nằm ngoài bản dựng game.
 
 [Phông và SHA-256](evidence/13.1/fonts.json) · Fontsource 6.0.0, SIL OFL 1.1. Giữ toàn bộ ký tự cũ, thêm 9 ký tự Zen Maru Gothic 500, 10 ký tự Jua 400 và 17 ký tự ZCOOL KuaiLe 400. Tổng tăng 4.184 byte WOFF2. Dấu phẩy và dấu chấm than trong bản tiếng Hàn dùng Mali có sẵn.
 

@@ -104,3 +104,33 @@ it('13.1 cat blocks read-only and pending worlds and rolls failed adoption back 
   expect(session.status).toBe('error')
   expect(session.farm.cat).toEqual({ ...strayCat(), bond: 60 })
 })
+
+it.each([false, true])('13.1 hotfix failed trade restores only durable bond and adoption (first write saved: %s)', async firstSaved => {
+  const session = new FarmSession(() => {})
+  let saved = decodeWorld(snapshot({ ...createFarm(), cat: { ...strayCat(), bond: 25 } }))
+  let attempts = 0
+  await session.load(async () => ({
+    load: async () => saved,
+    backup: async () => null,
+    async commit(data) {
+      if (++attempts > 1 || !firstSaved) throw Error('quota')
+      saved = decodeWorld({ ...saved, revision: saved.revision + 1, data })
+      return saved
+    },
+  }))
+  // A stroke starts the first write. Adoption and a purchase arrive before it settles.
+  expect(session.careForCat('pet').ok).toBe(true)
+  expect(session.careForCat('adopt', 'Bug').ok).toBe(true)
+  const preview = session.farm
+  const result = session.exchange(preview, { kind: 'buy', id: 'seed-lettuce', quantity: 1 })
+  expect(session.exchanging).toBe(true)
+  expect(await result).toBe('Không lưu được giao dịch')
+  expect(session.status).toBe('error')
+  expect(attempts).toBe(firstSaved ? 2 : 1)
+  expect(saved.data.cat).toEqual({ ...strayCat(), bond: firstSaved ? 40 : 25 })
+  expect(session.farm.cat).toEqual(saved.data.cat)
+  expect(session.farm.inventory).toEqual(saved.data.inventory)
+  expect(session.farm.money).toBe(saved.data.money)
+  expect((await session.snapshot()).data.cat).toEqual(saved.data.cat)
+  expect(preview.cat).toEqual({ adopted: true, bond: 40, name: 'Bug' })
+})

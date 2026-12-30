@@ -1,4 +1,6 @@
 import { expect, it, vi } from 'vitest'
+import { FarmAudio } from '../../src/audio/farm'
+import { defaultMix, Mixer } from '../../src/audio/mixer'
 import { CatVoice } from '../../src/audio/catVoice'
 import { meowMouth } from '../../src/companion/voice'
 import { purrCycle } from '../../src/audio/purr'
@@ -142,5 +144,83 @@ it('13.1 cat voice tracks the audio clock, breathes intermittently and fades out
     for(let i=0;i<160;i++) voice.update(cat,7+i/60)
     expect(start).toHaveBeenCalledTimes(2)
     expect(fetchClip).toHaveBeenCalledOnce()
+  } finally { vi.unstubAllGlobals() }
+})
+
+function catGraph(audio = new FarmAudio()) {
+  const node = () => ({connect:vi.fn((next:unknown)=>next), disconnect:vi.fn()})
+  const gain = () => ({...node(), context:{currentTime:4},
+    gain:{value:1, setTargetAtTime:vi.fn(), cancelScheduledValues:vi.fn()}})
+  const source = () => ({...node(), start:vi.fn(), stop:vi.fn(), playbackRate:{value:1},
+    buffer:undefined as AudioBuffer | undefined, onended:undefined as (()=>void) | undefined})
+  const gains: ReturnType<typeof gain>[] = [], sources: ReturnType<typeof source>[] = []
+  const context = {
+    state:'running', currentTime:4, destination:{}, close:vi.fn(),
+    createGain() {const g=gain();gains.push(g);return g},
+    createBufferSource() {const s=source();sources.push(s);return s},
+    createBuffer:vi.fn(()=>({getChannelData:()=>new Float32Array(36000)})),
+    decodeAudioData:vi.fn(async()=>({duration:2.65})),
+  }
+  const bus = new Mixer(context as unknown as AudioContext,defaultMix)
+  gains.length = 0
+  Object.assign(audio,{context,bus})
+  vi.stubGlobal('fetch',vi.fn(async()=>new Response(new Uint8Array(5))))
+  return {audio,bus,context,gains,sources}
+}
+
+it('13.1 hotfix audio keeps cabin purr and voice on SFX and preserves outdoor exposure',async()=>{
+  const {audio,bus,context,gains,sources} = catGraph()
+  try {
+    const cat = new CatAgent({adopted:true,bond:60})
+    audio.catSound(.13,cat)
+    await vi.waitFor(()=>expect(context.decodeAudioData).toHaveBeenCalledOnce())
+    cat.mode = 'watch'
+    cat.replyTime = .34
+    audio.catSound(.13,cat,1)
+    const [output,purr,voice] = gains
+    expect(sources).toHaveLength(2)
+    expect(purr!.connect).toHaveBeenCalledWith(output)
+    expect(voice!.connect).toHaveBeenCalledWith(output)
+    expect(output!.connect).toHaveBeenCalledExactlyOnceWith(bus.sfx)
+    cat.z = .75
+    audio.catSound(.13,cat,2)
+    expect(output!.disconnect).toHaveBeenCalledOnce()
+    expect(output!.connect).toHaveBeenLastCalledWith(bus.herd)
+    expect(sources).toHaveLength(2)
+    audio.configure({...defaultMix,sfx:0})
+    audio.catSound(.13,cat,3)
+    for (const source of sources) expect(source.stop).toHaveBeenCalledOnce()
+    expect(sources).toHaveLength(2)
+    audio.dispose()
+    expect(output!.disconnect).toHaveBeenCalledTimes(2)
+  } finally { vi.unstubAllGlobals() }
+})
+
+it('13.1 hotfix audio reuses one purr buffer per context across strokes and releases old nodes',()=>{
+  const {audio,context,sources,gains} = catGraph()
+  try {
+    const cat = new CatAgent()
+    audio.catSound(0,cat)
+    expect(context.createBuffer).not.toHaveBeenCalled()
+    audio.catSound(.13,cat)
+    audio.catSound(.054,cat)
+    audio.catSound(0)
+    audio.catSound(.13,cat)
+    expect(context.createBuffer).toHaveBeenCalledExactlyOnceWith(1,36000,12000)
+    expect(sources).toHaveLength(2)
+    expect(sources[0]!.buffer).toBeDefined()
+    expect(sources[1]!.buffer).toBe(sources[0]!.buffer)
+    expect(sources[0]!.stop).toHaveBeenCalledOnce()
+    sources[0]!.onended!()
+    expect(sources[0]!.disconnect).toHaveBeenCalledOnce()
+    expect(gains[1]!.disconnect).toHaveBeenCalledOnce()
+    expect(sources[1]!.stop).not.toHaveBeenCalled()
+    audio.dispose()
+    expect(sources[1]!.stop).toHaveBeenCalledOnce()
+    const next = catGraph(audio)
+    audio.catSound(.13,cat)
+    expect(next.context.createBuffer).toHaveBeenCalledOnce()
+    expect(next.sources[0]!.buffer).not.toBe(sources[0]!.buffer)
+    audio.dispose()
   } finally { vi.unstubAllGlobals() }
 })

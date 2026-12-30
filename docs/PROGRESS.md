@@ -67,6 +67,8 @@
 
 [D164](DECISIONS.md#d164) · [Cách chơi và AC](../phases/13.1-black-cat-companion.md) · [Kiểm tra, ảnh và video](evidence/13.1/README.md). Từ `main` sau v1.0.0. Slow Life dựng lại [Bug](ASSET_MANIFEST.md#131--bug) từ đầu trong Blender, vẽ bộ lông mướp cam mới và tạo ba mức chi tiết. Nhịp chân bám theo quãng đường, đuôi chuyển động theo hông và ôm thân khi ngủ. Mèo đáp lời gọi bằng tiếng meo, cử động hàm và đôi lúc ngáy khẽ khi ngủ. [Bốn hoạt động khi nghỉ](evidence/13.1/habits.md) gồm ngáp, liếm chân rửa mặt, nhào đệm và vươn vai sau giấc ngủ. Tăng 1.635 byte gzip so với `0cb0f63`, giữ nguyên số lượt vẽ và tam giác. Bảng có chân dung Ginger, tách phần chăm sóc và phần đặt tên. Gặp mèo ở hiên, làm quen, nhận nuôi, đặt tên, gọi, theo dõi phao và ngủ bên chân khi nghe radio. Bổ sung tên, trạng thái nhận nuôi và độ thân thiết vào world v6. Development Acceptance chờ review phạm vi targeted. Release Acceptance PARTIAL. Chưa xác minh thiết bị thật. Không thay phiên bản phát hành.
 
+[Hotfix PR #46](evidence/13.1/hotfix.md) · Bug né cánh cửa và tìm điểm tiếp cận khác khi được gọi. Sửa khôi phục nhận nuôi nếu ghi kho lỗi, căn nút Pause trên điện thoại, tách tiếng mèo trong nhà và dùng lại bộ đệm rừ rừ. Đạt 15 ca unit và một luồng Chromium có lọc, giữ kết quả chẩn đoán ban đầu.
+
 ### v1.0.0 · First web release
 
 [D163](DECISIONS.md#d163) · [Release notes and QA limits](releases/v1.0.0.md). Fixed the egg count and occupied slots when a quantity is missing. Build, typecheck, changed-file lint and five focused tests passed. Release Acceptance remains PARTIAL.

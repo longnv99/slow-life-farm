@@ -2,7 +2,7 @@
 
 ## D164 · 13.1 · Mèo bên ghế cửa sổ · UNVERIFIED trên máy thật
 
-[Bản dựng và bằng chứng 13.1](evidence/13.1/README.md). Trước phát hành, QA cần kiểm bàn phím đặt tên, phông chữ Nhật, Hàn, Trung và vùng chạm vuốt ve trên Chrome Android và Safari iOS nằm ngang. Kiểm tiếng meo, tiếng ngáy, chuyển động hàm và mức tiếng rừ rừ khi mở radio và thời gian khung lúc mèo chạy tới, nhảy lên ghế trên điện thoại cấu hình thấp. WebGL phần mềm không cho biết chi phí GPU trên máy thật.
+[Bản dựng và bằng chứng 13.1](evidence/13.1/README.md). Đối chiếu [hotfix PR #46](evidence/13.1/hotfix.md) trên thiết bị thật khi chuyển từ hiên vào cabin và khi chạm hai nút cuối trong Tạm dừng. Trước phát hành, QA cần kiểm bàn phím đặt tên, phông chữ Nhật, Hàn, Trung và vùng chạm vuốt ve trên Chrome Android và Safari iOS nằm ngang. Kiểm tiếng meo, tiếng ngáy, chuyển động hàm và mức tiếng rừ rừ khi mở radio và thời gian khung lúc mèo chạy tới, nhảy lên ghế trên điện thoại cấu hình thấp. WebGL phần mềm không cho biết chi phí GPU trên máy thật.
 
 Khi kiểm [các hoạt động mới](evidence/13.1/habits.md) trên điện thoại cấu hình thấp, quan sát điểm chạm giữa chân và má, hai chân luân phiên nhào đệm và chuyển động khi đổi khoảng cách hiển thị. Đo thời gian khung hình trên máy thật.
 

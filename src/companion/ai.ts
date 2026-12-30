@@ -7,7 +7,7 @@ import { generator, type Body, type Point } from '../world/layout'
 import type { Pose } from '../world/navigation'
 import { habits, type Habit } from './habits'
 import type { CatBond } from './bond'
-import { catGround, clear, distance, route, type Blocker } from './navigation'
+import { catGround, clear, distance, escapePanel, route, type Blocker } from './navigation'
 
 export const catSeat = { x:-1.465, z:2.475, y:.641, yaw:-3.34 }
 const launches = [{ x:catSeat.x, z:3.79 }, { x:-1.11, z:3.86 }, { x:-2.35, z:4.11 }, { x:-.76, z:4.07 }]
@@ -78,6 +78,7 @@ export class CatAgent {
     this.started = true
   }
 
+  get indoors() { return indoors(this) }
   get jumping() { return this.mode === 'up' || this.mode === 'down' }
   get canPet() { return !this.jumping && (!this.onSeat || this.mode === 'sleep') }
   get pose() {
@@ -127,8 +128,9 @@ export class CatAgent {
     if (eye) this.facing = facing(this, eye)
   }
 
-  private go(mode: Journey, where: Point, bodies: readonly Body[], avoid?: Blocker) {
-    const path = route(this, where, bodies, avoid)
+  private go(mode: Journey, where: Point, bodies: readonly Body[], avoid?: Blocker,
+    alternatives?: readonly Point[]) {
+    const path = route(this, where, bodies, avoid, alternatives)
     if (!path.length) {
       this.set('sit', 3)
       this.retry = 3
@@ -145,12 +147,14 @@ export class CatAgent {
 
   private approach(eye: Pose, mode: 'greet' | 'call', bodies: readonly Body[]) {
     // Stop to the side, in view and within reach. Never target the feet.
+    const spots: Point[] = []
     for (const offset of offsets) {
       const a = eye.yaw + offset
       const p = { x:eye.x-1.08*Math.sin(a), z:eye.z-1.08*Math.cos(a) }
-      if (clear(eye, p, bodies)) return this.go(mode, p, bodies, { x:eye.x, z:eye.z, radius:.59 })
+      if (clear(eye, p, bodies)) spots.push(p)
     }
-    return false
+    const first = spots.shift()
+    return !!first && this.go(mode, first, bodies, { x:eye.x, z:eye.z, radius:.59 }, spots)
   }
 
   private join(bodies: readonly Body[]) {
@@ -199,10 +203,22 @@ export class CatAgent {
   }
 
   private yieldTo(away: number, eye: Point, bodies: readonly Body[], panel?: Panel) {
+    const avoid = { x:eye.x, z:eye.z, radius:Math.min(.59, distance(this, eye)) }
     for (const offset of panel ? exits : offsets) {
       const p = { x:this.x + 1.12*Math.sin(away+offset), z:this.z + 1.12*Math.cos(away+offset) }
-      if (distance(p, eye) > .62 && clear(this, p, bodies) && !panel?.sweeps(p))
-        return this.go('yield', p, bodies)
+      if (distance(p, eye) > .62 && clear(this, p, bodies, avoid) && (!panel || panel.clearExit(p))) {
+        this.set('yield')
+        this.path.push(p)
+        return true
+      }
+    }
+    if (panel) {
+      const escape = escapePanel(this, panel, bodies, avoid)
+      if (escape.length) {
+        this.set('yield')
+        this.path = escape
+        return true
+      }
     }
     return false
   }
@@ -235,16 +251,21 @@ export class CatAgent {
         this.pauseFor('groom')
       else this.set('watch', 7)
     }
-    if (this.mode !== 'yield') {
-      for (const panel of f.panels) {
-        const b = panel.body
-        if (!panel.waitingForCat) continue
-        const yaw = b.yaw ?? 0
-        const side = (this.x-b.x)*Math.sin(yaw) + (this.z-b.z)*Math.cos(yaw)
-        if (this.yieldTo(yaw + (side > 0 ? 0 : Math.PI), eye, bodies, panel)) return
+    if (this.mode === 'yield' && this.stalled < .65) return
+    for (const panel of f.panels) {
+      if (!panel.waitingForCat) continue
+      if (this.mode === 'wait' && this.retry > 0) return
+      const b = panel.body, yaw = b.yaw ?? 0
+      const side = (this.x-b.x)*Math.sin(yaw) + (this.z-b.z)*Math.cos(yaw)
+      if (!this.yieldTo(yaw + (side > 0 ? 0 : Math.PI), eye, bodies, panel)) {
+        // The only exit can be occupied. Wait for space instead of
+        // following a stale path back into the moving panel.
+        this.set('wait', .65)
+        this.retry = .65
       }
-      if (!seated(f) && near < .54 && this.yieldTo(facing(eye, this), eye, bodies)) return
-    } else if (this.stalled < .65) return
+      return
+    }
+    if (!seated(f) && near < .54 && this.yieldTo(facing(eye, this), eye, bodies)) return
     if (this.retry > 0) return
     if (this.stalled > .65) {
       const goal = this.path[0]!

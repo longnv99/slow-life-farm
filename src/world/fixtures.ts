@@ -89,6 +89,13 @@ export class Panel {
     return false
   }
 
+  // Behind a fully open cabin door the hearth and coffee table form a
+  // pocket too narrow to walk out of. Leave towards the room, not the hinge.
+  clearExit(p: Point) {
+    if (this.body.id === 'door' && this.open && p.x > entry.x + entry.leaf/2 && p.z > entry.z) return false
+    return !this.sweeps(p)
+  }
+
   step(dt: number, eye: Point, agents: readonly Point[], cat?: Point) {
     if (!this.moving) return false
     const next = clamp(this.progress + (this.open ? dt : -dt)/this.duration)

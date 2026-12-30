@@ -1,8 +1,9 @@
+const sampleRate = 12000
+const frames = sampleRate * 3
+
 // One quiet breath cycle. A soft train of throat pulses changes pitch on
 // the inhale. A little band-limited air keeps the rumble audible on phones.
-export function purrCycle() {
-  const sampleRate = 12000
-  const samples = new Float32Array(sampleRate * 3)
+export function purrCycle(samples = new Float32Array(frames)) {
   let phase = 0, noise = 0, seed = 107
   for (let i = 0; i < samples.length; i++) {
     const t = i / sampleRate
@@ -18,10 +19,15 @@ export function purrCycle() {
   return samples
 }
 
-export function purr(context: AudioContext, output: AudioNode) {
-  const samples = purrCycle()
-  const buffer = context.createBuffer(1,samples.length,12000)
-  buffer.getChannelData(0).set(samples)
+export function createPurrBuffer(context: AudioContext) {
+  const buffer = context.createBuffer(1,frames,sampleRate)
+  purrCycle(buffer.getChannelData(0))
+  return buffer
+}
+
+// AudioBufferSourceNodes are single-use. Each play gets its own fade and
+// disconnects independently, even if another stroke begins during release.
+export function purr(context: AudioContext, output: AudioNode, buffer: AudioBuffer) {
   const source = context.createBufferSource(), gain = context.createGain()
   source.buffer = buffer
   source.loop = true

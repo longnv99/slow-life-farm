@@ -82,6 +82,43 @@ test('13.1 desktop befriends the stray on the porch and commits a named companio
 
 test.describe('13.1 companion panel',()=>{
   test.use({isMobile:true,hasTouch:true,viewport:{width:844,height:390}})
+  test('13.1 hotfix keeps Call cat and Resume on one row in landscape Pause',async({page},info)=>{
+    test.setTimeout(165000)
+    const errors = await start(page,'ready')
+    for (const [width,height] of [[844,390],[568,320]] as const) {
+      await page.setViewportSize({width,height})
+      await hitButton(page,'Tạm dừng',true)
+      const pair = page.locator('dialog.pause .cat-resume button')
+      await expect(pair).toHaveText(['Gọi mèo','Tiếp tục'])
+      await page.evaluate(()=>document.fonts.ready)
+      // Visual height and touch target are deliberately different on Mobile V3.3.
+      const actions = page.locator('dialog.pause :is(.tour-start,.pause-grid button,.cat-resume button)')
+      const boxes = await actions.evaluateAll(nodes=>nodes.map(el=>{
+        const {x,y,width,height} = el.getBoundingClientRect()
+        const face = getComputedStyle(el,'::before')
+        const visibleHeight = height-parseFloat(face.top)-parseFloat(face.bottom)
+        return {x,y,width,height,visibleHeight,inside:x>=0 && y>=0 && x+width<=innerWidth && y+height<=innerHeight,
+          fits:el.scrollWidth<=el.clientWidth && el.scrollHeight<=el.clientHeight,
+          hit:el.contains(document.elementFromPoint(x+width/2,y+height/2))}
+      }))
+      expect(boxes).toHaveLength(9)
+      for (const button of boxes) {
+        expect(button).toMatchObject({inside:true,fits:true,hit:true,visibleHeight:36})
+        expect(Math.min(button.height,button.width)).toBeGreaterThanOrEqual(44)
+      }
+      const call = boxes.at(-2)!, resume = boxes.at(-1)!
+      expect(call.y).toBe(resume.y)
+      expect(call.height).toBe(resume.height)
+      expect(call.width).toBeCloseTo(resume.width,0)
+      expect(call.x+call.width).toBeLessThan(resume.x)
+      await page.screenshot({path:info.outputPath('pause-'+width+'.png')})
+      await hitButton(page,width===844?'Tiếp tục':'Gọi mèo',true)
+      await expect(page.locator('dialog.pause')).not.toBeVisible()
+    }
+    await expect(page.locator('.feedback')).toContainText('Hãy mở cửa cho mèo',{timeout:20000})
+    expect(errors).toEqual([])
+  })
+
   test('13.1 touch adoption keeps the cat in view and commits the edited name',async({page},info)=>{
     test.setTimeout(165000)
     const errors = await start(page,'ready')

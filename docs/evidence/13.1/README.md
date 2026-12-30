@@ -2,6 +2,10 @@
 
 [Phạm vi và cách chơi](../../../phases/13.1-black-cat-companion.md) · [Quyết định D164](../../DECISIONS.md#d164) · [Clip tại ghế](bug.mp4) · [Tiếng meo và tiếng ngáy](voice.mp4) · [Xem ngoại tuyến](review.html)
 
+## Hotfix PR #46
+
+[Ảnh Pause, lỗi trước sửa và kết quả kiểm lại](hotfix.md) · [Số đo và lệnh từng lượt](hotfix.json). Phạm vi gồm né cửa, gọi mèo, lỗi lưu khi giao dịch kho, nút trên điện thoại và âm thanh mèo. Các mục tiếp theo giữ số liệu trước hotfix.
+
 ## Bốn hoạt động khi nghỉ
 
 [Clip cận cảnh](habits.mp4) · [Nhào đệm trong game](knead.mp4) · [Kết quả, chi phí và giới hạn](habits.md). Bug ngáp, vươn vai sau khi ngủ, liếm chân rửa mặt và nhào đệm. Bốn hoạt động dùng thêm một xương cho lưỡi. Từ `0cb0f63`, JS + CSS tăng 1.635 byte gzip, đưa chênh lệch với main lên 18.666 byte gzip. Giữ nguyên số tam giác và lượt vẽ ở cả ba mức.

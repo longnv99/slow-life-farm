@@ -1,4 +1,4 @@
-import { purr } from './purr'
+import { createPurrBuffer, purr } from './purr'
 import { CatVoice } from './catVoice'
 import type { CatAgent } from '../companion/ai'
 import { meowMouth } from '../companion/voice'
@@ -47,6 +47,9 @@ const sounds = {
 } as const
 
 export class FarmAudio {
+  private catOutput?: GainNode
+  private catInside = false
+  private rumbleBuffer?: AudioBuffer
   private rumble?: ReturnType<typeof purr>
   private catVoice?: CatVoice
   catSound(volume: number, cat?: CatAgent, time = 0) {
@@ -56,14 +59,24 @@ export class FarmAudio {
       this.catVoice?.stop()
       return cat?.mode === 'watch' ? meowMouth(cat.replyTime-.28) : 0
     }
+    // The herd bus follows outdoor exposure at the listener. Switch only
+    // the cat when crossing the threshold, including any voice already playing.
+    const inside = cat.onSeat || cat.indoors
+    if (!this.catOutput || this.catInside !== inside) {
+      if (this.catOutput) this.catOutput.disconnect()
+      else this.catOutput = this.context.createGain()
+      this.catOutput.connect(inside ? this.bus.sfx : this.bus.herd)
+      this.catInside = inside
+    }
     if (volume) {
-      this.rumble ??= purr(this.context,this.bus.herd)
+      this.rumbleBuffer ??= createPurrBuffer(this.context)
+      this.rumble ??= purr(this.context,this.catOutput,this.rumbleBuffer)
       this.rumble(volume)
     } else if (this.rumble) {
       this.rumble(0)
       delete this.rumble
     }
-    this.catVoice ??= new CatVoice(this.context,this.bus.herd)
+    this.catVoice ??= new CatVoice(this.context,this.catOutput)
     return this.catVoice.update(cat,time)
   }
   private prepared?: AudioContext
@@ -175,6 +188,9 @@ export class FarmAudio {
     this.radio.dispose()
     this.stopBlanket()
     this.stopServing()
+    this.catOutput?.disconnect()
+    delete this.catOutput
+    delete this.rumbleBuffer
     void (this.context ?? this.prepared)?.close()
     delete this.context
     delete this.prepared

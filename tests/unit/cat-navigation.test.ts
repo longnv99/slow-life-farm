@@ -99,6 +99,68 @@ it('13.1 cat yields to a swinging door without clipping the leaf or blocking the
   expect(f.door.progress).toBe(1)
 })
 
+it('13.1 hotfix cat escapes the hearth corner when the cabin door reaches 58 percent', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  // The leaf pushes towards the hearth and coffee table. No single long
+  // sidestep clears both the furniture and the rest of the swing.
+  Object.assign(cat, { x:2.805, z:3.37 })
+  expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+  expect(f.door.toggle(eye, [])).toBe(true)
+  let pausedAt = 0
+  for (let i = 0; i < 6*60; i++) {
+    const { x, z } = cat
+    advance(dt)
+    if (!pausedAt && f.door.waitingForCat) pausedAt = f.door.progress
+    expect(Math.hypot(cat.x-x, cat.z-z)).toBeLessThan(.05)
+    expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+    expect(distance(cat, eye)).toBeGreaterThanOrEqual(.58)
+  }
+  expect(pausedAt).toBeCloseTo(.58, 1)
+  expect(f.door.progress).toBe(1)
+  expect(f.door.blocked).toBe(false)
+  // Clearing the swing by entering the pocket behind the leaf strands
+  // the cat there until the door closes again.
+  expect(cat.call(eye, f, obstacles)).toBe('called')
+  advance(4)
+  expect(cat.mode).toBe('watch')
+  expect(distance(cat, eye)).toBeCloseTo(1.08)
+})
+
+it('13.1 hotfix cat waits when the player occupies the exit and retries once it is clear', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  Object.assign(cat, { x:2.805, z:3.37 })
+  Object.assign(eye, { x:2.02, z:4.16 })
+  expect(catGround(eye.x, eye.z, obstacles)).toBe(true)
+  expect(f.door.toggle(eye, [])).toBe(true)
+  advance(2)
+  expect(f.door.waitingForCat).toBe(true)
+  expect(f.door.open).toBe(true)
+  expect(distance(cat, eye)).toBeGreaterThanOrEqual(.58)
+  Object.assign(eye, { x:1.3, z:4 })
+  advance(5)
+  expect(f.door.progress).toBe(1)
+  expect(f.door.waitingForCat).toBe(false)
+  expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+})
+
+it('13.1 hotfix cat tries another call approach when the player blocks the route along the pier', () => {
+  const { cat, eye, f, advance, obstacles } = scene()
+  Object.assign(cat, { x:0, z:-12.8 })
+  Object.assign(eye, { x:0, z:-15, yaw:0 })
+  // The player can see the spot in front but the cat needs to stop on
+  // the near side. The rope rails limit the space to go around.
+  const ahead = { x:0, z:-16.08 }
+  expect(clear(eye, ahead, obstacles)).toBe(true)
+  expect(cat.call(eye, f, obstacles)).toBe('called')
+  for (let i = 0; i < 4*60; i++) {
+    advance(dt)
+    expect(distance(cat, eye)).toBeGreaterThanOrEqual(.58)
+    expect(catGround(cat.x, cat.z, obstacles)).toBe(true)
+  }
+  expect(cat.mode).toBe('watch')
+  expect(distance(cat, eye)).toBeCloseTo(1.08)
+})
+
 it('13.1 cat runs to greet a homecoming, takes shelter in rain and sleeps at night', () => {
   const { cat, eye, f, sky, advance } = scene()
   f.door.reset(true)
