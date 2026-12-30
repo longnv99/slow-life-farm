@@ -35,8 +35,8 @@
 
 /* Utilities retain their DOM order and keyboard actions, with fixed grid slots. */
 [data-compact] main nav, [data-compact] main nav[data-more] {
-  position:absolute;right:var(--xr);top:var(--y);padding:0;display:grid;gap:0;
-  width:auto;max-width:none;grid-template-columns:repeat(4,var(--hit));grid-auto-rows:var(--hit);
+  position:absolute;right:var(--xr);top:var(--y);padding:0;display:grid;gap:0;grid-auto-flow:dense;
+  width:auto;max-width:none;grid-template-columns:repeat(5,var(--hit));grid-auto-rows:var(--hit);
   isolation:isolate;pointer-events:none
 }
 [data-compact] main.hidden nav {grid-template-columns:var(--hit)}
@@ -46,8 +46,8 @@
   border-radius:24px;border:var(--edge-light);background:var(--hud);box-shadow:0 2px 4px #1426124d
 }
 [data-compact] main nav[data-more=true]::after {top:51px;left:auto;width:calc(3 * var(--hit) + 4px)}
-[data-compact] main nav[data-more=true]:not(:has([aria-label*="toàn màn hình" i]))::after {width:calc(2 * var(--hit) + 4px)}
-[data-compact] main nav button, [data-compact] main.hidden nav button[aria-label="Hiện giao diện"],
+[data-compact] main nav[data-more=true]:not(:has([data-expand]))::after {width:calc(2 * var(--hit) + 4px)}
+[data-compact] main nav button, [data-compact] main.hidden nav button[data-hud=show],
 [data-compact] main footer button,[data-compact] main .supplies button,
 [data-compact] main .supplies button:is(:last-child,[aria-pressed=true]) {
   position:relative;pointer-events:auto;inset:auto;min-height:0;width:var(--hit);height:var(--hit);
@@ -55,15 +55,15 @@
   backdrop-filter:none;transform:none;isolation:isolate
 }
 [data-compact] main:not(.hidden) nav .utilities {display:flex}
-[data-compact] main:not(.hidden) nav button:is([aria-label="Ẩn giao diện"],[aria-label="Đặt lại góc nhìn"],[aria-label*="toàn màn hình" i]) {grid-row:2}
-[data-compact] main:not(.hidden) nav:not([data-more=true]) button:is([aria-label="Ẩn giao diện"],[aria-label="Đặt lại góc nhìn"],[aria-label*="toàn màn hình" i]) {display:none}
-[data-compact] nav button[aria-label="Ẩn giao diện"] {grid-column:2}
-[data-compact] nav button[aria-label="Đặt lại góc nhìn"] {grid-column:3}
-[data-compact] nav button[aria-label*="toàn màn hình" i], [data-compact] nav:not(:has([aria-label*="toàn màn hình" i])) button[aria-label="Đặt lại góc nhìn"] {grid-column:4}
-[data-compact] nav:not(:has([aria-label*="toàn màn hình" i])) button[aria-label="Ẩn giao diện"] {grid-column:3}
+[data-compact] main:not(.hidden) nav button:is([data-hud=hide],[data-reset],[data-expand]) {grid-row:2}
+[data-compact] main:not(.hidden) nav:not([data-more=true]) button:is([data-hud=hide],[data-reset],[data-expand]) {display:none}
+[data-compact] nav button[data-hud=hide] {grid-column:3}
+[data-compact] nav button[data-reset] {grid-column:4}
+[data-compact] nav button[data-expand], [data-compact] nav:not(:has([data-expand])) button[data-reset] {grid-column:5}
+[data-compact] nav:not(:has([data-expand])) button[data-hud=hide] {grid-column:4}
 [data-compact] main nav .picture {width:21px}
-[data-compact] main nav :is(.utilities,[aria-label="Tạm dừng"],[aria-label*="toàn màn hình" i]) .picture {width:17px}
-[data-compact] main nav [aria-label="Đặt lại góc nhìn"] .picture {width:18px}
+[data-compact] main nav :is(.utilities,[data-pause],[data-expand]) .picture {width:17px}
+[data-compact] main nav [data-reset] .picture {width:18px}
 [data-compact] main footer {
   bottom:var(--floor);gap:0;padding:0;border:none;background:none;box-shadow:none;isolation:isolate
 }
@@ -96,11 +96,11 @@
 }
 [data-compact] main .feedback {top:auto;bottom:calc(var(--floor) + 49px);font-size:12px;gap:2px;max-width:45vw}
 [data-compact] main .feedback span {padding:3px 10px}
-/* Anchor both thumbs to safe corners. Reserve a full six-slot corridor and
+/* Anchor both thumbs to safe corners. Reserve a full seven-slot corridor and
    share its edges with the scrollable seed row, even with asymmetric insets. */
 [data-compact] main {
   --edge:max(var(--x),var(--xr));
-  --lane:max(94px,50vw - var(--edge) - 136px);
+  --lane:max(94px,50vw - var(--edge) - 158px);
   --stick:94px; --primary:50px; --secondary:44px;
   --stick-in:14px; --action-in:3px; --stick-up:8px; --action-up:4px;
   --action-gap:6px; --base:var(--floor);

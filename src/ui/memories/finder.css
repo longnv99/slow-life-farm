@@ -1,0 +1,116 @@
+.memory-layer,.finder,.finder-surface,.memory-flash {position:absolute;inset:0;overflow:hidden;touch-action:none}
+.memory-layer {-webkit-tap-highlight-color:transparent;z-index:5;--pad:clamp(10px,1.5vw,26px);--west:max(var(--pad),env(safe-area-inset-left));--east:max(var(--pad),env(safe-area-inset-right));--top:max(var(--pad),env(safe-area-inset-top));--bottom:max(var(--pad),env(safe-area-inset-bottom))}
+.memory-flash {background:#fff8dc;animation:expose-film .28s ease-out both}
+@keyframes expose-film {from {opacity:.9} to {opacity:0}}
+.memory-layer>.memory-error {position:absolute;top:24%;left:50%;transform:translateX(-50%);background:#502618e8;padding:12px 24px;border-radius:32px}
+.finder {container-type:size;color:#fff8e2;font:600 clamp(13px,1.16vw,18px)/1.25 var(--game-font);--rim:#ffe6ac}
+.finder-surface {cursor:crosshair}
+.finder-surface:active {cursor:grabbing}
+.finder-frame {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(94cqw,125.333333cqh);aspect-ratio:4/3;pointer-events:none;
+  box-shadow:0 0 0 1px #ffedbb88,0 0 0 100vmax #08170e73;
+  background:linear-gradient(90deg,#ffedbe55 1px,transparent 1px),linear-gradient(#ffedbe55 1px,transparent 1px);
+  background-size:calc(100% / 3) calc(100% / 3);
+}
+.finder-frame i {position:absolute;width:clamp(14px,2.3vmin,32px);aspect-ratio:1;border:solid #ffedbd;border-width:3px 0 0 3px;filter:drop-shadow(0 1px 2px #392b1a80)}
+.finder-frame i:nth-child(1){top:0;left:0}
+.finder-frame i:nth-child(2){top:0;right:0;rotate:90deg}
+.finder-frame i:nth-child(3){bottom:0;right:0;rotate:180deg}
+.finder-frame i:nth-child(4){bottom:0;left:0;rotate:270deg}
+.finder-center {position:absolute;left:50%;top:50%;width:clamp(32px,7.6vmin,68px);aspect-ratio:1;translate:-50% -50%;opacity:.87}
+.finder-center i {width:33%;border-top-left-radius:7px;border-width:2px 0 0 2px}
+.finder .memory-glass {position:absolute;min-height:46px;box-shadow:0 4px 10px #32220a34,inset 0 1px 1px #fff3cc26}
+.finder .finder-close {left:var(--west);top:var(--top)}
+.finder-close span {font-size:1.4em;color:var(--rim)}
+.finder kbd {font:600 .93em var(--game-font);border:1px solid #f3e9ca80;border-radius:6px;padding:2px 6px;color:inherit}
+.finder .finder-hint {top:var(--top);left:50%;translate:-50% 0;pointer-events:none;white-space:nowrap;min-height:38px}
+.finder-shutter {position:absolute;top:50%;right:max(var(--east),5vw);translate:0 -50%;width:clamp(62px,9.6vmin,92px)}
+.finder-shutter button {
+  width:100%;height:auto;aspect-ratio:1;border-radius:50%;color:#183124;background:linear-gradient(125deg,#fffdf1,#ffe8af);
+  border:5px solid #143325;box-shadow:0 0 0 2px #ffedbf,0 5px 16px #28190080;backdrop-filter:none
+}
+.finder-shutter svg {width:54%}
+.finder-shutter button:active {scale:.95}
+.finder-shutter .memory-glass {top:calc(100% + 13px);left:50%;translate:-50% 0;padding:5px 14px;min-height:34px;pointer-events:none}
+.finder .finder-films,.finder .finder-zoom {padding:3px;gap:0;bottom:var(--bottom)}
+.finder .finder-zoom {left:var(--west)}
+.finder .finder-zoom span {margin-left:14px}
+.finder .finder-zoom output {min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.finder .finder-films {left:50%;translate:-50% 0}
+.finder :is(.finder-films,.finder-zoom) button {
+  min-width:44px;height:44px;width:auto;gap:6px;padding:0 .68em;background:none;border:none;
+  box-shadow:none;backdrop-filter:none;white-space:nowrap
+}
+.finder .finder-zoom button {font-size:1.42em;padding:0}
+.finder .finder-zoom button:disabled {opacity:.54}
+.finder-films i {width:.73em;aspect-ratio:1;border-radius:50%;background:#f4d6aa;box-shadow:inset 0 1px 3px #45291466}
+.finder-films [data-testid=film-1] i {background:#ffb650}
+.finder-films [data-testid=film-2] i {background:#a2cedb}
+.finder .finder-films button[aria-pressed=true] {color:#373019;background:linear-gradient(#fff8dc,#ffdd90);box-shadow:inset 0 1px white}
+.finder[data-touch=false] :is(.finder-films,.finder-zoom) button:enabled:hover {box-shadow:inset 0 0 0 1px #ffe4a6}
+.finder :focus-visible {outline:3px solid #ffce69;outline-offset:2px}
+.finder :is(.finder-hint,kbd,.finder-shutter .memory-glass) {transition:opacity .55s}
+.finder[data-hints=false] :is(.finder-hint,.finder-shutter .memory-glass) {opacity:0}
+.finder[data-hints=false] kbd {opacity:.58}
+main[data-reduced=true] .finder * {transition:none}
+@container (width < 1020px) {
+  .finder .finder-films {left:auto;right:var(--east);translate:none}
+  .finder .finder-zoom span {display:none}
+}
+@container (width < 760px) or (height < 500px) {
+  .finder .finder-hint {font-size:11px;white-space:normal;max-width:41%;text-align:center;min-height:32px}
+  .finder .finder-close {padding:5px 11px}
+  .finder .finder-films,.finder .finder-zoom {padding:0;font-size:12px}
+  .finder .finder-films button {padding:0 .54em;gap:4px}
+  .finder .finder-films button:has(kbd) {display:none}
+}
+@container (width < 610px) {
+  .finder .finder-films {font-size:11px;max-width:calc(100% - var(--west) - var(--east) - 144px)}
+  .finder .finder-films button {white-space:normal;line-height:1.05}
+  .finder-films i {display:none}
+  .finder .finder-hint {font-size:10px}
+}
+.swapped .finder .finder-shutter {left:max(var(--west),5vw);right:auto}
+.swapped .finder .finder-close {left:auto;right:var(--east)}
+.swapped .finder .finder-zoom {left:auto;right:var(--east)}
+@container (width < 1020px) {
+  .swapped .finder .finder-films {left:var(--west);right:auto}
+}
+
+/* The glass shrinks with the available height. Buttons extend above and
+   below the bars so their entire 44px hit areas stay available to thumbs. */
+.finder[data-touch=true] :is(.finder-close span,.finder-films,.finder-zoom,.finder-hint) {
+  border:1px solid #ffedb680;
+  background:linear-gradient(#233f37cb,#102b24d9);
+  box-shadow:0 2px 6px #24140930,inset 0 1px 1px #ffffff14;
+  min-height:0;
+}
+.finder[data-touch=true] .finder-close {
+  width:44px; height:44px; min-height:44px; padding:0;
+  top:max(env(safe-area-inset-top),calc(var(--top) - 6px));
+  background:none; border:0; box-shadow:none;
+}
+.finder[data-touch=true] .finder-close span {
+  display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
+}
+.finder[data-touch=true] .finder-close svg {width:18px;color:var(--rim)}
+.finder[data-touch=true] .finder-hint {font-size:12px;max-width:60%;white-space:normal;text-align:center;padding:5px 12px}
+.finder[data-touch=true] .finder-shutter {width:clamp(48px,13.5cqh,52px)}
+.finder[data-touch=true] .finder-shutter button {
+  border:3px solid #143325; box-shadow:0 0 0 1px #ffedbf,0 3px 8px #28190063;
+}
+.finder[data-touch=true] :is(.finder-films,.finder-zoom) {
+  bottom:max(var(--bottom),calc(env(safe-area-inset-bottom) + 8px));
+  height:clamp(30px,8.2cqh,32px); padding:0; font-size:12px; overflow:visible;
+}
+.finder[data-touch=true] .finder-zoom span {display:none}
+.finder[data-touch=true] .finder-films button {
+  width:44px; padding:0; background:none; box-shadow:none;
+}
+.finder[data-touch=true] .finder-films i {display:block;width:15px}
+.finder[data-touch=true] .finder-films [aria-pressed=true] i {
+  outline:2px solid #fff7d6; outline-offset:2px;
+}
+.finder[data-touch=true] .finder-films button:active i,
+.finder[data-touch=true] .finder-close:active span {scale:.9}

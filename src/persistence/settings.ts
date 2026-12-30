@@ -3,7 +3,7 @@ import { defaultMix, validMix, type Mix } from '../audio/mixer'
 import { cameraMotion, storage } from '../config'
 import { player } from '../world/layout'
 import { decode } from './save'
-import { defaultControls, validControls, type Controls } from '../input/controls'
+import { defaultControls, upgradeBindings, validControls, type Controls } from '../input/controls'
 
 export type Reduction = 'system' | 'on' | 'off'
 type Motion = { reduction: Reduction; cameraStill: boolean; nature: boolean; hearth: boolean; hands: boolean }
@@ -42,7 +42,10 @@ function valid(data: unknown): data is Settings {
 
 function read() {
   const raw = localStorage.getItem(storage.settings)
-  return raw === null ? null : decode(JSON.parse(raw), valid)
+  if (raw === null) return null
+  const snapshot = JSON.parse(raw)
+  upgradeBindings(snapshot?.data?.controls)
+  return decode(snapshot, valid)
 }
 
 export function loadSettings() {

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+ <defs>
+  <linearGradient id="body" x2="0" y2="1"><stop stop-color="#c77a43"/><stop offset="1" stop-color="#693820"/></linearGradient>
+  <linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#fff1bc"/><stop offset=".48" stop-color="#ffe0a1"/><stop offset="1" stop-color="#bd8141"/></linearGradient>
+ </defs>
+ <g transform="rotate(-9 36 36)" stroke="#60371d" stroke-width="1.6">
+  <rect y="9" x="11" width="14" height="9" rx="4" fill="#e95332"/>
+  <rect y="11" x="32" width="15" height="7" rx="2" fill="url(#metal)"/>
+  <rect x="3" y="15" width="66" height="45" rx="8" fill="url(#metal)"/>
+  <rect x="4" y="29" width="64" height="27" rx="3" fill="url(#body)"/>
+  <path d="M7 33H64M7 52H64" stroke="#ffe29c" stroke-dasharray="2 2" stroke-width="1"/>
+  <rect x="49" y="18" width="15" height="9" rx="2.5" fill="#1c3934"/>
+  <path d="M11 21H23M11 24H23" stroke="#b0763d"/>
+  <circle cx="35" cy="40" r="18" fill="url(#metal)"/>
+  <circle cx="35" cy="40" r="14" fill="#183a39" stroke="#5b381e" stroke-width="2.5"/>
+  <circle cx="35" cy="40" r="10" fill="#12282b" stroke="#2e5953"/>
+  <path d="M28 40Q28 33 36 33" stroke="#e4fae1" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="41" cy="44" r="2" stroke="none" fill="#67aba8"/>
+ </g>
+</svg>

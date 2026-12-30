@@ -1,5 +1,11 @@
 # Asset manifest
 
+## 13.2 · Máy ảnh và album
+
+- [Camera.glb](../src/render/Camera.glb) do chủ dự án cung cấp trong gói 13.2. Dùng nguyên tệp 244.208 byte, 10.384 tam giác, 8 primitive. Nút `Shutter` và mốc `PhotoExit` điều khiển hoạt ảnh. [Vật liệu và dây đeo](../src/render/instantMaterials.ts), biểu tượng công cụ, tư thế tay và dây treo ảnh được dựng trong dự án.
+- [Album.webp](../src/ui/memories/Album.webp) là nền sổ trống 1672 × 941, 300.442 byte, từ cùng gói. Tất cả ảnh trên giấy và trong sổ lấy từ game. Không đóng gói mẫu phong cảnh, HTML thử, ảnh đôi tay hay mã Blender.
+- Nguồn của hai tệp là gói do chủ dự án giao để tích hợp. Chưa có văn bản cấp phép phân phối độc lập kèm gói. Kiểm quyền trước phát hành công khai.
+
 ## 13.1 · Bug
 
 **CAT-13.1 · Bug** là mèo mướp cam do Slow Life tạo cho game. [Ghi công trong game](../public/credits.txt).

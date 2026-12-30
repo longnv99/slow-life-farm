@@ -86,7 +86,7 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
     // The window seat owns its shortcuts. Still release keys held on entry.
     if (input.aimId === 'relax' && event.type === 'keydown') return
     const action = input.action(event.code)
-    if (!action || action === 'inventory' || action === 'journal' || action === 'hud') return
+    if (!action || action === 'slot7' || action === 'inventory' || action === 'journal' || action === 'hud') return
     if (event.type === 'keydown' && (event.altKey || event.ctrlKey || event.metaKey)) return
     event.preventDefault()
     if (event.repeat) return

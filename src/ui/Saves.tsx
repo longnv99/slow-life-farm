@@ -16,7 +16,7 @@ function download(text: string, label: string) {
   setTimeout(() => URL.revokeObjectURL(url), 30000)
 }
 
-type Choice = { title: string; source: string; data: Farm; savedAt?: number }
+type Choice = { title: string; source: string; data: Farm; savedAt?: number; albumId?: string }
 
 export function saveFailure(session: FarmSession) {
   if (session.damaged !== undefined) return 'Bản hiện tại bị lỗi. Hãy xuất dữ liệu lỗi trước khi khôi phục.'
@@ -123,7 +123,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
             disabled={busy}
             onClick={() =>
               void run(async () => {
-                if (await session.replace(choice.data)) location.reload()
+                if (await session.replace(choice.data, choice.albumId)) location.reload()
                 else setMessage('Không thể thay bản lưu. Kiểm tra dung lượng và các thẻ đang mở.')
               })
             }

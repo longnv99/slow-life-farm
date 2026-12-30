@@ -69,6 +69,18 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 
 Trong nhà gỗ, ngồi lên ghế cạnh cửa kính. Nhấn **1** để mở Radio ven hồ với 14 bài, **2** để nhấp trà hoặc **E** để đứng dậy. Trên điện thoại, chạm nút tương ứng.
 
+## Máy ảnh và album
+
+Chọn máy ảnh sau cần câu hoặc nhấn **7**. Trên ghế cửa sổ, chạm biểu tượng máy ảnh cạnh nút trà. Kéo để ngắm, lăn chuột hoặc nhấn **+ / −** để đổi zoom từ 1× đến 3×. Dùng **← / →** chọn Gốc, Nắng Thông hoặc Sương Mai. **H** ẩn hoặc hiện hướng dẫn. **E** hoặc nhấp trái để chụp, **X** để cất. Trên điện thoại, chụm hoặc tách hai ngón để zoom và chạm nút có biểu tượng máy ảnh để chụp. Chạm một trong ba chấm màu để xem tên và thử màu. Viền sáng đánh dấu màu đang dùng. Chạm mũi tên ở góc trên để cất máy.
+
+Chạm viền dưới để ghi tối đa hai dòng, 60 ký tự, rồi chọn **Xong**. Có thể bỏ trống, tải PNG hoặc dán ảnh vào album. Chụp lại sẽ bỏ ảnh đang cầm. Trong album, chọn ảnh để sửa lời ghi, tải lại hoặc treo lên dây cạnh cửa sổ. Khi đã treo năm ảnh, nút sẽ cho thay ảnh treo lâu nhất. Gỡ ảnh khỏi dây vẫn giữ ảnh trong sổ.
+
+Mỗi hồ sơ có 100 chỗ. Sổ cũ vượt giới hạn vẫn giữ mọi ảnh và nhận ảnh mới khi còn dưới 100 tấm. Từ 90 ảnh, sổ báo **Gần đầy**. Khi đầy, bạn vẫn có thể chụp, ghi chú và tải PNG. Để lấy lại chỗ, mở một ảnh, chọn **Xóa ảnh** và xác nhận. Thao tác này gỡ luôn ảnh đang treo và không thể hoàn tác. Ảnh mới sẽ vào ô trống đầu tiên. Các ảnh khác vẫn ở chỗ cũ. Dùng **‹** và **›** để lật từng cặp trang. Dùng **«** và **»** hoặc phím **Home** và **End** để về đầu hoặc cuối sổ.
+
+Nếu máy ảnh tải chậm, bạn có thể cất ngay. Sau 8 giây chờ mô hình, khung ngắm 2D vẫn cho chụp cảnh trước mặt. Nếu trình duyệt hết dung lượng, hãy tải PNG trước khi cất máy hoặc giải phóng dung lượng rồi thử lưu lại. Đừng xóa dữ liệu trang web để dọn chỗ.
+
+Ảnh chỉ ở trong trình duyệt đang chơi. Hãy tải các tấm muốn giữ trước khi xóa dữ liệu trang web hay chuyển thiết bị. Bản sao nông trại JSON chỉ giữ mã liên kết album.
+
 ## Sao lưu, phục hồi và quay lại bản cũ
 
 1. Chỉ mở một thẻ. Trước khi cập nhật, đổi máy, địa chỉ, cổng, giao thức hoặc hồ sơ, vào **Tạm dừng → Lưu & khôi phục → Lưu ngay**. Chờ “Đã lưu nông trại”, **Xuất bản lưu** và giữ hai bản JSON có ngày ở nơi riêng. Giữ cả gói game đã dùng. Không xóa dữ liệu trang. localhost và 127.0.0.1 có kho riêng.

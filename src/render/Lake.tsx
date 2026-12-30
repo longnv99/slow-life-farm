@@ -1,3 +1,5 @@
+import type { Lens } from '../memories/lens'
+import { mountPhotoLine } from './photoLine'
 import { flushSync } from 'react-dom'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -53,6 +55,7 @@ import type { RefObject } from 'react'
 import type { FarmAudio } from '../audio/farm'
 
 type Props = CameraOptions & {
+  lens: Lens | null
   environment: { read(): EnvironmentSnapshot }
   haptics: boolean
   reductions: ReturnType<typeof import('../persistence/settings').appliedMotion>
@@ -149,6 +152,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   useEffect(() => pet.dispose, [pet])
   const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(() => furniture(wood), [wood])
+  const albumId = session.albumId
+  useLayoutEffect(() => mountPhotoLine(cabin.legs.parent!,albumId), [cabin,albumId])
   const shelf = useMemo(() => displayCase(wood), [wood])
   const stove = useMemo(kitchen, [])
   const loop = useRef(new FixedLoop())
@@ -166,14 +171,41 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group, cabin.legs], [rig, highlight, effects, cabin])
   const sceneRoot = useThree(state => state.scene)
   const mirrored = useRef(false)
+  const lens = props.lens
+  const eyeCamera = useThree(state=>state.camera)
+  useLayoutEffect(()=>{
+    if (!lens || !(eyeCamera instanceof PerspectiveCamera)) return
+    rig.group.visible = false
+    lens.expose = () => {
+      if (gl.getContext().isContextLost()) throw new Error('Context lost')
+      highlight.group.visible = false
+      drawScene(gl,sceneRoot,eyeCamera,false)
+      return {source:gl.domElement, low}
+    }
+    return () => {
+      delete lens.expose
+      rig.group.visible = true
+      eyeCamera.zoom = 1
+      eyeCamera.updateProjectionMatrix()
+      reflection.dirty = true
+    }
+  },[lens,gl,sceneRoot,eyeCamera,low,rig,highlight,reflection])
   // Draw after the deck lights and the reflection have been updated.
   const primeWindow = useRef(true)
   const windowTurn = useMemo(() => [...cabin.windowTurn, rig.right.arm, rig.right.sleeve], [cabin,rig])
   useFrame(({ gl, scene, camera }) => {
-    if (primeWindow.current && !props.lost) {
+    if (props.lost) return
+    // The first main pass after context restoration must reach useFirstFrame
+    // even when the held picture or an open book is covering the world.
+    if (lens?.covered && !primeWindow.current) {
+      lens.foreground?.(gl)
+      return
+    }
+    if (primeWindow.current) {
       highlight.primeWindow(windowTurn, () => drawScene(gl,scene,camera,mirrored.current))
       primeWindow.current = false
     } else drawScene(gl,scene,camera,mirrored.current)
+    lens?.foreground?.(gl)
   }, 1)
   const prepared = useRef(false)
   function handoff() {
@@ -314,7 +346,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const opening = !wake.done
     const blocked = paused || hidden || wake.suspended || session.status !== 'ready' ||
       session.savingCatch || !!session.farm.pendingCatch
-    props.adapt(opening || blocked || skip.current || pending.length ? 0 : dt)
+    props.adapt(opening || blocked || skip.current || lens?.covered || pending.length ? 0 : dt)
     if (opening && props.preparing && !hidden) {
       prepared.current = wake.prepare(session, !props.enabled || steady)
     }
@@ -416,7 +448,9 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const grip = mealGrip ?? teaGrip
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)
-      if (camera.fov !== eye.fov || camera.near !== near) {
+      const zoom = lens?.zoom ?? 1
+      if (camera.fov !== eye.fov || camera.near !== near || camera.zoom !== zoom) {
+        camera.zoom = zoom
         camera.fov = eye.fov
         camera.near = near
         camera.updateProjectionMatrix()
@@ -464,7 +498,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       primer.current.frustumCulled = true
       primer.current = undefined
     }
-    const warm = pending.length > 0 && gl.extensions.has('KHR_parallel_shader_compile')
+    const warm = !lens?.covered && pending.length > 0 && gl.extensions.has('KHR_parallel_shader_compile')
     if (warm) {
       primer.current = primeSkin(flock.group)
       if (sky.current) gl.compile(sky.current, camera, scene)
@@ -514,7 +548,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       (interaction.slot === 2 && interaction.supply !== 'fertilizer'))
     input.canPour = (interaction.slot === 3 && body?.kind === 'plot') ||
       (interaction.slot === 4 && body?.kind === 'animal')
-    highlight.update(body, pose.current)
+    highlight.update(lens ? undefined : body, pose.current)
 
     // Paint after queuing both variants but before either scene draw.
     // The main pass still needs its maps with no mirror or no extension.
@@ -530,6 +564,10 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       shadowReady.current = true
     }
     if (refresh.mirror || refresh.shadows) reflection.dirty = true
+    if (lens?.covered) {
+      if (pending.length) finishMaps(false)
+      return
+    }
     const mirror = reflection.needsPass(camera, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
     if (mirror) excluded[4] = water.current

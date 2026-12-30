@@ -894,3 +894,12 @@ Mèo đã nhận nuôi có thể tự đến ghế khi đường đi thông tho�
 Bảng nhận nuôi hẹp hơn để thấy mèo ở giữa màn hình. Sau [hotfix PR #46](evidence/13.1/hotfix.md), [meo và ngáy](../src/audio/catVoice.ts) cùng tiếng rừ rừ dùng SFX trực tiếp khi mèo ở trong nhà và đi qua bộ trộn âm vật nuôi khi ở ngoài trời. Hàm theo đồng hồ phát và tiếng ngáy theo nhịp ngực. Ưu tiên tiếng rừ rừ khi vuốt.
 
 Theo yêu cầu của chủ dự án, [QA chỉ kiểm phần chịu tác động](evidence/13.1/README.md). Development Acceptance chờ review. Release Acceptance giữ PARTIAL và các mục thiết bị thật đang mở. Dừng ở PR Ready for Review, giữ nguyên phiên bản phát hành.
+
+<a id="d165"></a>
+### D165 · 13.2 · Instant Camera & Memory Album
+
+[Máy ảnh số 7](../phases/13.2-instant-camera.md) là chế độ tạm thời. Giữ dụng cụ trước đó, ngắt thao tác sử dụng và trả chuột để nhập ghi chú. Dùng camera và WebGLRenderer hiện có. Khi chụp, vẽ lại tư thế vừa hiển thị trước bước mô phỏng tiếp theo, cắt 4:3 và áp cùng màu với khung ngắm. Trên Low, giới hạn 960 × 720 và không vẽ lại cảnh chính hay phản chiếu khi giấy hoặc sổ che cảnh.
+
+Lưu Blob nén, thumbnail, ghi chú, vị trí và tối đa năm ảnh đang treo trong IndexedDB riêng. World v6 có thêm mã album tùy chọn. Bản cũ nhận mã ổn định theo thời điểm lưu và revision cho tới lần ghi thông thường. Tạo nông trại mới sẽ có mã khác. Chỉ chạy [QA theo phạm vi](evidence/13.2/README.md) do chủ dự án yêu cầu. Development Acceptance chờ review. Release Acceptance còn thiếu máy thật và quyền phân phối công khai.
+
+[Điều chỉnh trên PR #48](evidence/13.2/album-update.md). Từ 90 ảnh báo gần đầy. Kiểm giới hạn 100 sau khi tìm ID trùng trong cùng giao dịch ghi. Giữ nguyên dữ liệu cũ và vị trí mọi ảnh còn lại khi xóa. Xóa cả hai Blob, giảm số ảnh và gỡ ghim trong một giao dịch. Khi có ảnh chưa lưu hoặc ghi chú đang sửa, chờ người chơi xử lý trước khi mở hộp khôi phục thế giới. Nông trại vẫn dừng khi tự lưu lỗi.

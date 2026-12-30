@@ -1,5 +1,11 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D165 · 13.2 · Instant Camera & Memory Album
+
+Từ `3df3471` sau PR #47. [Tính năng](phases/13.2-instant-camera.md) và [bằng chứng, lệnh QA, giới hạn](docs/evidence/13.2/README.md). Giữ world v6, nhận bản cũ và thêm `albumId` vào metadata lúc ghi. Ảnh trong IndexedDB riêng. Khi đổi hoặc khôi phục hồ sơ cần giữ đúng liên kết. Các điểm tích hợp chính là [Lake](src/render/Lake.tsx), [vòng đời máy ảnh](src/ui/memories/Memories.tsx), [tư thế tay](src/render/instantRig.ts) và [kho ảnh](src/memories/store.ts). Không bật giữ bộ đệm WebGL. Chỉ QA luồng bị tác động, chờ review và kiểm điện thoại thật.
+
+[PR #48 · Cập nhật album](docs/evidence/13.2/album-update.md). Giữ IndexedDB v1. Sau khi xóa, số ảnh có thể nhỏ hơn chỉ số ô cuối. Đọc khóa cuối để tính số trang và đối chiếu ID khi sửa, gỡ hoặc xóa. Không cắt album cũ vượt 100 ảnh.
+
 ## D164 · 13.1 · Black Cat Companion
 
 Nhánh `feature/13.1-black-cat-companion` từ `bfc2f5f` sau PR #45, hướng tới v1.1.0. [Cách chơi](phases/13.1-black-cat-companion.md) · [Góc nhìn, clip, QA, chi phí và giới hạn](docs/evidence/13.1/README.md). Dùng bàn tay gặp mèo ở hiên. Theo lựa chọn mới của chủ dự án, [Bug](docs/ASSET_MANIFEST.md#131--bug) là mèo mướp cam do Slow Life dựng từ đầu trong Blender. Cả ba mức chi tiết dùng chung bản đồ lông và bộ xương 50 khớp. [Tiếng meo và ngáy](src/audio/catVoice.ts) dùng chung một tệp. Độ mở hàm theo thời gian phát, lúc ngủ tiếng ngáy theo chuyển động ngực. Bước chân theo quãng đường thực đi trên mặt đất. Khi chỉnh tư thế nằm, đối chiếu [dữ liệu chuyển động](src/render/cat/motion.json) với điểm chạm của bàn tay trên ghế. Từ 40/100 có thể nhận nuôi và đổi tên gợi ý Bug. [Bảng chăm sóc](src/ui/Companion.tsx) chỉ hiện phần đặt tên và nhận nuôi khi đủ thân thiết. Để cửa mở cho mèo nếu ngồi trong nhà khi mèo ở ngoài. Ghế chỉ hiện nút vuốt khi mèo đã yên vị. Radio, trà và góc nhìn dùng điều khiển cũ.
@@ -14,7 +20,7 @@ Nhánh `feature/13.1-black-cat-companion` từ `bfc2f5f` sau PR #45, hướng t�
 
 [Bốn hoạt động khi nghỉ](docs/evidence/13.1/habits.md) dùng [thời lượng chung](src/companion/habits.ts) cho AI và [chuyển động](src/render/cat/habits.ts). Bug ngáp, liếm chân rửa mặt, nhào đệm trước khi ngủ và vươn vai khi thức dậy. Giữ động tác duỗi dài trên sàn để tránh khay và đầu gối. Kiểm khoảng cách lưỡi, chân và má nếu sửa tỉ lệ đầu. Các động tác này nằm trong game, clip dùng cùng lưới và khớp với game.
 
-Đọc world v6 của v1.0.0 bằng cách thêm quan hệ mặc định khi thiếu. Bộ đọc v1.0.0 cũ không hiểu dữ liệu mới, hãy giữ tệp xuất cũ nếu cần quay lại. Không có phạt vắng mặt. Deployment, phiên bản và các gate cũ không thay đổi. Development Acceptance chờ review phần 13.1. Release Acceptance PARTIAL. Cần đối chiếu tai nghe, cảm ứng, bàn phím và chi phí khung hình trên máy thật trước phát hành. Chưa giao 13.2.
+Đọc world v6 của v1.0.0 bằng cách thêm quan hệ mặc định khi thiếu. Bộ đọc v1.0.0 cũ không hiểu dữ liệu mới, hãy giữ tệp xuất cũ nếu cần quay lại. Không có phạt vắng mặt. Deployment, phiên bản và các gate cũ không thay đổi. Development Acceptance chờ review phần 13.1. Release Acceptance PARTIAL. Cần đối chiếu tai nghe, cảm ứng, bàn phím và chi phí khung hình trên máy thật trước phát hành.
 
 ## D163 · v1.0.0 · First web release
 

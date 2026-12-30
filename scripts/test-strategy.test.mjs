@@ -22,6 +22,14 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('13.2 camera and photo files select album, touch and seat journeys', () => {
+  for (const file of ['memories/store.ts','ui/memories/Album.tsx','render/Camera.glb','render/instantRig.ts','render/photoLine.ts']) {
+    const result = plan(['src/' + file])
+    checkUnits(result, ['memories','album-profile'])
+    for (const name of ['memory-album','memory-mobile','memory-quota','memory-loading','memory-retry','memory-capacity','lakeside']) includes(result, name)
+  }
+})
+
 test('13.1 cat logic, model and panel select companion and window seat journeys', () => {
   for (const path of ['companion/bond.ts','companion/ai.ts','render/cat/index.ts','render/companion.ts','audio/purr.ts','ui/Companion.tsx','ui/companion.css']) {
     const result = plan(['src/' + path])
