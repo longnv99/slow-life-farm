@@ -14,3 +14,4 @@ void initialize(load).then(()=>{
 })
 import './ui/mobile.css'
 import './ui/language.css'
+import "./ui/fishing.css"

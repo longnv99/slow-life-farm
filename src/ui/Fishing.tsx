@@ -9,7 +9,7 @@ import { Saves } from './Saves'
 import type { Farm } from '../farm/farm'
 import type { FarmSession } from '../farm/session'
 import { fish, ids, rarity, rod, type FishId } from '../fishing/config'
-import type { Interaction } from '../world/interaction'
+import { lakePosition, lineCue, type LineStatus } from './lineHud'
 
 const colors = {
   tilapia: ['#3b5453', '#82a6a1', '#b66c55'],
@@ -78,67 +78,79 @@ export function FishArt({ id }: { id: FishId }) {
   )
 }
 
-type Status = NonNullable<ReturnType<Interaction['hud']>['fishing']>
-export function LineHud({ line, assist, input }: { input:Input; line: Status; assist: boolean }) {
-  const compact = useCompact()
-  const { phase, tension, distance, danger } = line
-  const high = tension > rod.high,
-    low = tension < rod.low
-  const amount = phase === 'Charging' ? ((distance - rod.min) / (rod.max - rod.min)) * 100 : tension
-  const instructions = {
-    Idle: line.valid ? 'Giữ để lấy lực · Thả để ném' : 'Đổi hướng hoặc ném gần hơn',
-    Charging: line.valid ? 'Thả để ném' : 'Vướng bờ · Đổi hướng',
-    Casting: 'Đang thả câu',
-    Waiting: 'Chờ cá cắn',
-    Bite: 'Cá cắn! Kéo ngay',
-    Reeling: high
-      ? 'Thả ngay · Dây sắp đứt'
-      : low
-        ? 'Kéo ngay · Dây chùng'
-        : line.surge > 0.23
-          ? 'Cá vùng vẫy · Nới dây'
-          : line.winding
-            ? 'Đang thu · Thả để nới'
-            : 'Giữ để thu dây',
-    Failed: line.failure,
-    Caught: 'Đã bắt được cá',
-  }
+function MiniLake({line, caught}: {line: LineStatus; caught: FishId | undefined}) {
+  const swimming = line.phase === 'Reeling' || line.phase === 'Caught'
   return (
-    <aside className="line-hud card" data-phase={phase}>
-      <Picture name="rod"/>
-      <strong aria-live="polite">{display(compact && phase === 'Bite' ? 'Cá cắn!' : instructions[phase])}</strong>
-      <div>
-        {display(assist && 'Hỗ trợ · ')}
-        {display(phase === 'Idle' && 'Tối đa ')}
-        {display((!compact || phase !== 'Bite') && decimal(distance) + ' m')}
-        {display(phase === 'Bite' && (compact ? t('Còn') : ' '+t('· Còn'))+' '+duration(+Math.max(0,line.remaining).toFixed(1),'second'))}{display(phase === 'Reeling' && ' '+t('· Độ căng')+' '+number(Math.round(tension)) + '%')}
-        {display(phase === 'Charging' && ' '+t('· Lực')+' '+number(Math.round(amount)) + '%')}
+    <div className="mini-lake" aria-hidden="true">
+      {line.phase !== 'Idle' && line.phase !== 'Failed' &&
+        <span className="lake-marker" style={{ transform: 'translateX(' + lakePosition(line) * 100 + '%)' }}>
+          {caught && caught !== 'trout' ? <FishArt id={caught}/> :
+            swimming ? <Picture name="fish"/> : <i className="bobber"/>}
+        </span>}
+    </div>
+  )
+}
+
+const tensionScale = `linear-gradient(90deg,#68acdf ${rod.low}%,#99cc56 ${rod.low}%,#70ae41 ${rod.high}%,#ffa547 ${rod.high}%,#e54a26)`
+
+function LineMeter({line}: {line: LineStatus}) {
+  const charging = line.phase === 'Charging'
+  const amount = charging ? (line.distance - rod.min) / (rod.max - rod.min) * 100 : line.tension
+  const label = charging ? t('Lực ném') : t('Độ căng')
+  return (
+    <div className="line-scale">
+      {label}
+      <div role="meter" aria-label={label} aria-valuenow={amount} aria-valuemin={0} aria-valuemax={100}
+        className="line-meter" style={{background: charging ? undefined : tensionScale}}>
+        {charging ? <span style={{width: amount + '%'}}/> :
+          <><b style={{left: rod.low + '%'}}/><b style={{left: rod.high + '%'}}/></>}
+        <i className="bobber" style={{left: amount + '%'}}/>
       </div>
-      {(phase === 'Reeling' || phase === 'Charging') && (
-        <div
-          role="meter"
-          aria-label={display(phase === 'Charging' ? 'Lực' : 'Độ căng')}
-          aria-valuenow={amount}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          className="line-meter"
-        >
-          <i style={{ left: amount + '%' }} />
-        </div>
+      <span>{number(Math.round(amount))}%</span>
+    </div>
+  )
+}
+
+export function LineHud({ line, assist, input, caught }: {
+  input: Input; line: LineStatus; assist: boolean; caught: FishId | undefined
+}) {
+  const { phase, tension, distance, danger } = line
+  const risk = phase === 'Reeling' && (tension > rod.high ? 'high' : tension < rod.low ? 'low' : undefined)
+  const seconds = Math.ceil(Math.max(0, line.remaining) * 10) / 10
+  const cue = display(lineCue(line))
+  const [instruction, warning] = risk ? cue.split(' · ') : [cue]
+  const label = t(phase === 'Bite' ? 'Giật cần' : 'Thu dây')
+  return (
+    <aside className="line-hud card" data-phase={phase} data-risk={risk || undefined}>
+      <div className="line-caption">
+        <strong aria-live="polite">{instruction}{warning && <small> · {warning}</small>}</strong>
+        {phase === 'Bite' ?
+          <b role="timer" aria-label={duration(seconds, 'second')}>{decimal(seconds)} s</b> :
+          <b>{phase === 'Idle' && <span>{t('Tối đa')} </span>}{phase === 'Caught' && caught ? display(fish[caught].name) : decimal(distance) + ' m'}</b>}
+      </div>
+      <MiniLake line={line} caught={caught}/>
+      {phase === 'Waiting' ? (
+        <button key="cancel" className="line-action" aria-label={t('Hủy câu')} title={t('Hủy câu')}
+          onClick={()=>input.send('cancel')}><Picture name="cancelGold"/></button>
+      ) : phase === 'Bite' || phase === 'Reeling' ? (
+        <button className="line-action" aria-label={label} title={label}
+          onPointerDown={({button, currentTarget, pointerId})=>{
+            if (button !== 0) return
+            currentTarget.setPointerCapture(pointerId)
+            input.hold(pointerId, true, () => currentTarget.hasPointerCapture(pointerId))
+          }}
+          onPointerCancel={e=>input.abortHold(e.pointerId)}
+          onPointerUp={e=>input.hold(e.pointerId,false)}
+          onLostPointerCapture={e=>input.abortHold(e.pointerId)}
+          onClick={e=>{if(!e.detail)input.send('act')}}><Picture name="reelIn"/></button>
+      ) : (
+        <span className="line-action" aria-hidden="true">
+          {phase === 'Caught' ? '✓' : <Picture name={phase === 'Failed' ? 'cancelGold' : 'rod'}/>}
+        </span>
       )}
-      {phase === 'Waiting' && <ActionButton label="Hủy câu" icon="cancelGold" onClick={()=>input.send('cancel')}/>}
-      {(phase === 'Bite' || phase === 'Reeling') && <ActionButton
-        label={phase === 'Bite' ? 'Giật cần' : 'Thu dây'} icon="reelIn"
-        onPointerDown={({button, currentTarget, pointerId})=>{
-          if (button !== 0) return
-          currentTarget.setPointerCapture(pointerId)
-          input.hold(pointerId, true, () => currentTarget.hasPointerCapture(pointerId))
-        }}
-        onPointerCancel={e=>input.abortHold(e.pointerId)}
-        onPointerUp={e=>input.hold(e.pointerId,false)}
-        onLostPointerCapture={e=>input.abortHold(e.pointerId)}
-        onClick={e=>{if(!e.detail)input.send('act')}}/>}
-      {phase === 'Reeling' && danger > 0 && <div className="risk" style={{ width: danger * 100 + '%' }} />}
+      {(phase === 'Charging' || phase === 'Reeling') && <LineMeter line={line}/>}
+      {assist && <span className="line-assist">{t('Hỗ trợ câu')}</span>}
+      {risk && <span className="line-risk" style={{transform:'scaleX(' + danger + ')'}}/>}
     </aside>
   )
 }

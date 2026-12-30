@@ -263,9 +263,10 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       time: waterTime,
       trains: { value: waves.trains },
       subdivision: { value: waves.subdivision },
-      ripple: { value: rig.ripple },
+      ripples: { value: rig.fishing.ripples },
       wake: { value: rig.wake },
       trail: { value: rig.fishing.trail },
+      hooked: { value: rig.fishing.hooked },
     }),
     [reflection, rig, light, waterTime, waves],
   )
@@ -454,6 +455,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     }
     effects.update(pose.current, reductions.nature, session.fixtures.fire ? session.fixtures.warmth : 0, reductions.hearth, uniforms.time.value)
     if (water.current) water.current.geometry = waves.geometry ?? surface
+    rig.fishing.low = low
     rig.fishing.waterHeight = waves.strength ? waves.height : rig.fishing.flat
     field.update(pose.current)
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)

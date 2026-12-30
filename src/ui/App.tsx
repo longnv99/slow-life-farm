@@ -770,7 +770,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         {display(running && ' · Chạy')}
       </div>
       {line ? (
-        <LineHud input={input} line={line} assist={settings.assist} />
+        <LineHud caught={farm.pendingCatch?.species} input={input} line={line} assist={settings.assist} />
       ) : (
         <div className={hud.prompt ? 'aim active' : 'aim'} />
       )}
@@ -864,7 +864,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </nav>
       {hud.slot === 2 && <Supplies touch={touch && !locked} input={input} supply={hud.supply} farm={session.inspection} />}
       {screenError && <p role="status">{t("Trình duyệt chặn toàn màn hình.")}</p>}
-      <footer aria-label={t("Dụng cụ")}>
+      <footer aria-label={t("Dụng cụ")} inert={!!line && line.phase !== 'Idle'}>
         {tools.map((name, index) => (
           <button
             key={name}

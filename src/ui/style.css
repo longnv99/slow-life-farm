@@ -207,21 +207,6 @@ dialog { width:min(385px,94vw); padding:24px; max-height:94dvh }
 }
 .options { margin-top:8px }
 button:disabled { opacity:.55; cursor:not-allowed }
-.line-hud {
-  position:absolute; top:max(4.5vh,env(safe-area-inset-top)); left:max(var(--gutter),env(safe-area-inset-left));
-  width:min(275px,42vw); border:1px solid #f9eac559; border-radius:18px;
-  padding:12px 17px; background:#102d29e8; pointer-events:none; font-variant-numeric:tabular-nums;
-  box-shadow:0 6px 24px #15292335; overflow:hidden;
-}
-.line-hud strong { font-size:16px; color:#ffe4ad }
-.line-meter {
-  position:relative; height:8px; border-radius:6px; margin:10px 3px;
-  background:linear-gradient(90deg,#83abcd 20%,#a3d394 20% 80%,#eb8657 80%);
-}
-[data-phase=Charging] .line-meter { background:linear-gradient(90deg,#8cc9c6,#ffd986) }
-.line-meter i { position:absolute; top:-5px; margin-left:-3px; width:6px; height:18px;
-  background:white; border-radius:4px; box-shadow:0 0 0 1px #102d29 }
-.risk { position:absolute; bottom:0; left:0; height:5px; background:#ff9563 }
 main:has(.line-hud) :is(header,.place), .hidden .line-hud,
 .angling :is(.stick,.actions button[aria-label=Nhảy],.run) { display:none }
 .book { width:min(610px,95vw) }
@@ -245,8 +230,6 @@ main:has(.landed.live) :is(.line-hud,nav,footer,.actions,.feedback) { visibility
 main:has(.line-hud:is([data-phase=Waiting],[data-phase=Casting])) .action { visibility:hidden }
 .choices button:last-child { color:#324c41; background:#e7e4d5; border-color:#677d6a }
 @media (max-height:500px), (max-width:850px) {
-  .line-hud { padding:9px 13px; font-size:13px; width:242px }
-  .line-hud strong { font-size:14px }
   .landed { padding:15px }
   .landed h2 { font-size:27px; margin:4px 0 }
   .choices button { margin-top:10px }
@@ -256,7 +239,6 @@ main:has(.line-hud:is([data-phase=Waiting],[data-phase=Casting])) .action { visi
   .journal strong { font-size:14px }
 }
 @media (max-width:639px) {
-  .line-hud { top:max(95px,calc(env(safe-area-inset-top) + 60px)) }
   .journal { grid-template-columns:1fr 1fr }
   nav { gap:1px }
   header { top:8px }

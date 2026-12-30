@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 34" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ffc583"/>
+      <stop offset=".84" stop-color="#fff7bd"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#b8e0ac"/>
+      <stop offset=".15" stop-color="#60c5b4"/>
+      <stop offset=".6" stop-color="#359293"/>
+      <stop offset="1" stop-color="#1b5c71"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fffed6" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffffc6" stop-opacity="0"/>
+    </radialGradient>
+    <path id="pine" d="M0-11l-2 4h1l-2 3h1l-2 4h8l-2-4h1L1-7h1Z"/>
+    <g id="grove">
+      <use href="#pine" fill="#548359" transform="scale(.55)"/>
+      <use href="#pine" x="5" fill="#305849" transform="scale(1 .85)"/>
+      <use href="#pine" x="9" fill="#466e47" transform="scale(1 .64)"/>
+      <use href="#pine" x="18" fill="#356452"/>
+      <use href="#pine" x="21" fill="#264c3f" transform="scale(1 .81)"/>
+      <use href="#pine" x="25" fill="#637e3e" transform="scale(1 .44)"/>
+    </g>
+    <g id="post">
+      <path fill="#693619" d="M-1.7 0h3.4v9h-3.4z"/>
+      <path fill="#bb652b" d="M-1.5 0H.5v8h-2z"/>
+      <path fill="#f0ae52" d="M-1.6 1h.8v6h-.8z"/>
+      <ellipse rx="1.8" ry="1" fill="#ffde86" stroke="#924721" stroke-width=".55"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h220v12H0z"/>
+  <circle cx="60" cy="8" r="6" fill="#fffbd7"/>
+  <path fill="#b5bc7a" d="M0 9Q27 5 46 8C60 8 74-4 92 4S124 9 136 6Q155 2 167 5Q186-1 204 3L220 1v11H0Z"/>
+  <path fill="#879e6d" d="M0 3Q13 2 32 7C46 10 59 3 73 6L92 11Q123 3 149 8C177 4 200 9 220 3v9H0Z"/>
+  <path fill="#568361" d="M0 4Q21 3 46 9Q66 7 83 11H0ZM100 11Q123 8 145 8Q161 5 186 8Q206 5 220 7v5H100Z"/>
+  <ellipse cx="60" cy="9" rx="42" ry="10" fill="url(#sun)"/>
+  <g transform="translate(0 11)">
+    <use href="#grove" x="3"/>
+    <use href="#pine" fill="#5d8041" transform="translate(31) scale(.59)"/>
+    <use href="#pine" fill="#557a4b" transform="translate(89) scale(.52)"/>
+    <use href="#grove" transform="translate(97) scale(.91)"/>
+    <use href="#grove" transform="translate(122) scale(1 .72)"/>
+    <use href="#grove" x="145"/>
+    <use href="#grove" transform="translate(191) scale(-.86 .78)"/>
+    <use href="#grove" x="194"/>
+  </g>
+  <path fill="url(#lake)" d="M0 11h220v23H0z"/>
+  <path fill="#2e695e" opacity=".35" d="M0 11h40l-6 3-9-1-7 7zm82 0h138v6l-8-3-6 1-2-2-6 4-6-4-6 1-11-1-11 4-5-3-8 1-4-2-5 2-6-1-5 2-4-2-9-1-5 3-4-3-11 1z"/>
+  <ellipse cx="59" cy="12" rx="26" ry="13" fill="url(#sun)" opacity=".48"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#defff5" opacity=".29" d="M38 13h9m25-1h20m6 3h4m16 3h13m10-5h14m19 4h6m-8 7h12m9-11h14m-10 10h7m7-3h5M91 21h6m-20 6h7m23 2h12m21-6h6m-95 3h7m-15 4h4"/>
+    <path stroke="#fff9cb" opacity=".79" d="M51 13h20m-15 2h7m-15 2h9m3 1h6m-15 2h12m-10 2h5M88 16h2m31-3h6m52 1h7m15 5h4m-54 8h4"/>
+  </g>
+  <!-- Cabin, landing and mooring rope -->
+  <path fill="#19586a" opacity=".72" d="M0 17h39l2 4-4 1-1 4-5-1-1-3-12 1-3 6L0 34Z"/>
+  <path fill="#67863a" d="M0 11Q7 9 16 12l10 4H0Z"/>
+  <path fill="#944627" d="M4 8l6-6 6 6h5v7H4Z"/>
+  <path fill="#e79244" d="M5 9l5-5 5 5v5H5Z"/>
+  <path fill="#b54d22" d="M3 9l7-7h7l6 7h-7l-6-6Z"/>
+  <path fill="#ffe499" d="M6 10h3v3H6zm11 0h2v2h-2z"/>
+  <path fill="#6d381e" d="M11 9h3v6h-3z"/>
+  <path fill="none" stroke="#ffc45e" stroke-width="1.5" d="M3 9l7-7 6 7"/>
+  <path fill="#74331e" d="M8 17h32v3H8Z"/>
+  <path fill="#f5b255" d="M10 12h23l7 6H8Z"/>
+  <path fill="none" stroke="#ae5c27" d="M14 12v6m4-6l1 6m4-6 2 6m3-6 4 6"/>
+  <use href="#post" transform="translate(18 8) scale(.7)"/>
+  <use href="#post" transform="translate(31 8) scale(.7)"/>
+  <path fill="none" stroke="#925228" d="M18 9q7 4 13 0"/>
+  <use href="#post" x="35" y="15"/>
+  <use href="#post" x="13" y="15"/>
+  <path fill="none" stroke="#93dac5" stroke-linecap="round" opacity=".6" d="M16 24h5m7-1h5m5-2h6m-10 4h5m-12-6h2"/>
+  <!-- Reeds and lily pads -->
+  <path fill="#274e33" d="M0 12q4 2 4 8Q3 9 6 6l2 13q2-5 9-6l-6 10 7 3-18 4Z"/>
+  <path fill="#729533" d="M0 14q5 3 6 10Q4 17 7 10l1 13q3-6 8-6l-6 9-10 1Zm13 15q2-3 10-1l-2 2Zm9 2q5-3 9-1-3 3-9 1m7-4q4-3 9 0-6 2-9 0"/>
+  <path fill="none" stroke="#b9d154" d="M1 18l3 7m4 0 5-7m2 10h7m2 3h6m1-5h6"/>
+</svg>
