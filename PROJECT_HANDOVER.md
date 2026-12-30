@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D171 · 13.6 · Rustic Wood & Signage Overhaul
+
+[Phạm vi](phases/13.6-rustic-wood-signage.md) · [Ảnh, QA và chi phí](docs/evidence/13.6/README.md). Nền `3fb9e9a` sau PR #53. Mở review.html trong thư mục bằng chứng để so chữ ban đêm, đai cột và dây trên Low, lớp gỗ mộc ở chuồng với lan can bào mịn. Chưa có ảnh mẫu 13.6 để duyệt độ khớp. Chỉ targeted và QA hình kể cả bước D. Development Acceptance và Release Acceptance PARTIAL. Dừng ở PR chờ duyệt.
+
 ## D170 · 13.5 · Bản sửa PR #53
 
 [Video và QA](docs/evidence/13.5/fixes/README.md) trên nhánh hiện tại từ `5366809`. Khi xem lại, chú ý hai tâm sóng ở giây thứ 9–10, cá đổi hướng sát bờ và cần vẫn được chọn sau khi hủy. Giữ Development Acceptance PARTIAL và Release Acceptance PARTIAL.

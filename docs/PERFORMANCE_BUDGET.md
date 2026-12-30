@@ -1,5 +1,9 @@
 # Ngân sách hiệu năng và giao thức đo
 
+## 13.6 · Chi phí ở biển, bến và công trình
+
+[Bảng và dữ liệu từng góc](evidence/13.6/README.md) chỉ lấy bộ đếm lượt vẽ màn hình khi chụp QA trên SwiftShader. Có thêm hình học đai, chốt và dây, giảm số texture nhờ gộp biển. Giữ nguyên ngân sách và nghĩa vụ đo trên máy thật.
+
 ## 13.4 · Chi phí ở các góc đèn và cửa sổ
 
 [So sánh trước và sau](evidence/13.4/README.md) trên Chromium llvmpipe với cùng điểm nhìn. Mẫu ngắn dùng để rà chi phí theo thay đổi, không thay thế số đo phần cứng hoặc điều chỉnh các ngưỡng nghiệm thu.

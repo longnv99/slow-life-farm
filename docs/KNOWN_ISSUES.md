@@ -1,5 +1,9 @@
 # Known issues
 
+## D171 · 13.6 · WOOD-01–04 · Đối chiếu mẫu và thiết bị thật UNVERIFIED
+
+[Ảnh và chi phí Cloud](evidence/13.6/README.md) lấy từ Chromium với SwiftShader. Cần chủ dự án đối chiếu prototype 13.6 khi có ảnh. Trước phát hành, QA kiểm thêm độ rõ của chữ lúc trời tối, rung vân khi di chuyển, khe dây dưới đèn và chi phí ở bến, hiên và chuồng trên Iris Xe, Android và iOS ngang. Chưa xác minh FPS, pin, nhiệt hay VRAM thực. Giữ nguyên các tồn đọng trước.
+
 ## D169 · 13.5 · C04–10 trên GPU và điện thoại thật UNVERIFIED
 
 [Bản sửa PR #53](evidence/13.5/fixes/README.md) cần đối chứng thêm trên máy thật khi nhiều vòng sóng chồng nhau, cá đảo hướng sát bờ và thanh dụng cụ ẩn/hiện trong lúc điều khiển cảm ứng.

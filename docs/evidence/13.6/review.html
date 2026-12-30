@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gỗ mộc và biển hiệu · Slow Life 13.6</title>
+<style>
+:root{color-scheme:light;--ink:#1f3b33;--muted:#5f6b61;--line:#d9d6c9;--paper:#f7f5ec;--accent:#efac53;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{max-width:1380px;margin:auto;padding:1.5rem 2.3vw}
+header,.toolbar,nav,.links,.summary,.modes{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header,.summary{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:1rem}
+small{color:var(--muted);letter-spacing:.14em;font-weight:700;font-size:.72rem;text-transform:uppercase}
+h1{font:normal clamp(1.65rem,3vw,2.45rem)/1.23 Georgia,serif;margin:.24rem 0 0}
+button,select{font:600 14px/1.4 system-ui,sans-serif;color:inherit;background:#fffdf8;border-radius:8px;border:1px solid var(--line);padding:.66rem .94rem;cursor:pointer;min-height:44px;max-width:100%}
+button:hover,select:hover{border-color:#6f8474}
+button[aria-pressed=true]{color:#fffdf6;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c77c19;outline-offset:3px}
+.toolbar{margin:1.1rem 0}
+.toolbar select{min-width:0;flex:1 0 16rem}
+.toolbar button{padding-inline:1.12rem}
+.modes{margin-left:auto}
+[hidden]{display:none!important}
+#stage{position:relative;max-width:100%;margin:auto;overflow:hidden;border-radius:10px;line-height:0;background:#18241d;--split:50%;user-select:none}
+img{width:100%;display:block;pointer-events:none}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#stage:has(input:focus-visible){outline:3px solid #c77c19;outline-offset:3px}
+#bar{position:absolute;inset:0 auto 0 var(--split);pointer-events:none;background:var(--paper);width:2px;box-shadow:0 0 5px #0009}
+#bar:after{content:"↔";font:700 20px/2 system-ui,sans-serif;position:absolute;top:50%;background:var(--ink);border:2px solid var(--paper);width:40px;border-radius:50%;text-align:center;color:white;transform:translate(-50%,-50%)}
+.summary{padding:.9rem 0;font-size:.93rem;color:var(--muted)}
+.links{gap:1rem}
+a{color:var(--ink);text-underline-offset:4px;font-weight:600}
+details{margin:0 0 .88rem}summary{cursor:pointer;font-weight:600}details p{margin:.5rem 0;color:var(--muted);font-size:.89rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.6rem 1.1rem;font-variant-numeric:tabular-nums;line-height:1.5;margin:.7rem 0}
+dt{font-size:.8rem;color:var(--muted)}dd{margin:0;font-weight:650}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding-top:.75rem}
+@media(max-width:700px){body{padding:.8rem}nav,.modes{margin:0;gap:.25rem}nav button,.toolbar button,.toolbar select{padding:.5rem .62rem;font-size:13px}}
+@media(max-width:480px){.toolbar select{flex-basis:60%}.toolbar{gap:.3rem}nav{display:grid;grid-template-columns:1fr 1fr}nav button:last-child{grid-column:1/-1}}
+</style>
+<header>
+<div><small>Slow Life · Phase 13.6</small><h1>Gỗ mộc và biển hiệu</h1></div>
+<nav id="devices" aria-label="Chọn cấu hình"></nav>
+</header>
+<div class="toolbar">
+<button id="prev" aria-label="Ảnh trước">←</button>
+<select id="views" aria-label="Góc nhìn"></select>
+<button id="next" aria-label="Ảnh tiếp theo">→</button>
+<div class="modes" aria-label="Kiểu đối chiếu">
+<button data-mode="before">Trước</button><button data-mode="compare">So sánh</button><button data-mode="after">Sau</button>
+</div>
+</div>
+<div id="stage">
+<img id="new" alt="">
+<img id="old" alt="">
+<div id="bar"></div>
+<input id="slider" aria-label="Kéo để so sánh, bên trái là cảnh cũ" type="range" min="0" max="100" value="50">
+</div>
+<div class="summary">
+<span id="caption" aria-live="polite"></span>
+<div class="links"><a id="original">Ảnh trước</a><a id="updated">Ảnh sau</a><a href="cost.json">Số liệu và góc chụp</a></div>
+</div>
+<details id="metrics"><summary>Chi phí kết xuất · Trước → Sau</summary>
+<dl id="numbers"></dl>
+<p id="caution"></p>
+</details>
+<footer>Kéo vạch giữa để so sánh. Bên trái là main sau PR #53. Bên phải là bản 13.6. Các góc cận bổ sung chỉ có ảnh mới.</footer>
+<script>
+const items=[
+  {"dev": "desktop", "device": "Desktop High", "scene": "day-garden", "id": "desktop-day-garden", "title": "Vườn rau · Chữ khắc và đinh tán", "pair": true, "detail": "1366 × 768  ·  10h00", "numbers": {"before": {"calls": 73, "triangles": 731523, "geometries": 111, "textures": 35, "programs": 82}, "after": {"calls": 67, "triangles": 735043, "geometries": 105, "textures": 25, "programs": 83}}},
+  {"dev": "desktop", "device": "Desktop High", "scene": "day-dock", "id": "desktop-day-dock", "title": "Cầu câu · Mắt gỗ và nút buộc", "pair": true, "detail": "1366 × 768  ·  10h00", "numbers": {"before": {"calls": 27, "triangles": 533163, "geometries": 114, "textures": 37, "programs": 82}, "after": {"calls": 28, "triangles": 539845, "geometries": 106, "textures": 25, "programs": 83}}},
+  {"dev": "desktop", "device": "Desktop High", "scene": "day-rail", "id": "desktop-day-rail", "title": "Hiên · Tay vịn và đinh đồng", "pair": true, "detail": "1366 × 768  ·  10h00", "numbers": {"before": {"calls": 60, "triangles": 790199, "geometries": 114, "textures": 37, "programs": 82}, "after": {"calls": 57, "triangles": 793373, "geometries": 106, "textures": 25, "programs": 83}}},
+  {"dev": "desktop", "device": "Desktop High", "scene": "day-cabin", "id": "desktop-day-cabin", "title": "Cabin · Mặt tiền và mái hiên", "pair": true, "detail": "1366 × 768  ·  10h00", "numbers": {"before": {"calls": 94, "triangles": 828857, "geometries": 111, "textures": 35, "programs": 82}, "after": {"calls": 90, "triangles": 832383, "geometries": 105, "textures": 25, "programs": 83}}},
+  {"dev": "desktop", "device": "Desktop High", "scene": "day-store", "id": "desktop-day-store", "title": "Kho · Cửa kép và ốp tường", "pair": true, "detail": "1366 × 768  ·  10h00", "numbers": {"before": {"calls": 34, "triangles": 559977, "geometries": 114, "textures": 37, "programs": 82}, "after": {"calls": 32, "triangles": 563335, "geometries": 106, "textures": 25, "programs": 83}}},
+  {"dev": "desktop", "device": "Desktop High", "scene": "night-lake", "id": "desktop-night-lake", "title": "Bến câu · Biển dưới trăng", "pair": true, "detail": "1366 × 768  ·  21h00", "numbers": {"before": {"calls": 31, "triangles": 603883, "geometries": 95, "textures": 23, "programs": 78}, "after": {"calls": 30, "triangles": 610559, "geometries": 90, "textures": 19, "programs": 77}}},
+  {"dev": "desktop", "device": "Desktop High", "scene": "night-lamp", "id": "desktop-night-lamp", "title": "Cầu câu · Cột dưới đèn", "pair": true, "detail": "1366 × 768  ·  21h00", "numbers": {"before": {"calls": 22, "triangles": 511767, "geometries": 95, "textures": 23, "programs": 78}, "after": {"calls": 23, "triangles": 518447, "geometries": 90, "textures": 19, "programs": 77}}},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "day-pier", "id": "mobile-day-pier", "title": "Cầu câu · Toàn cảnh", "pair": true, "detail": "844 × 390  ·  10h00", "numbers": {"before": {"calls": 25, "triangles": 512541, "geometries": 89, "textures": 22, "programs": 57}, "after": {"calls": 26, "triangles": 517057, "geometries": 88, "textures": 19, "programs": 58}}},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "day-knot", "id": "mobile-day-knot", "title": "Cầu câu · Cận dây thừng", "pair": false, "detail": "844 × 390  ·  10h00  ·  Cận cảnh sau thay đổi", "numbers": null},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "day-waterline", "id": "mobile-day-waterline", "title": "Chân cột · Góc kỹ thuật sát nước", "pair": false, "detail": "844 × 390  ·  10h00  ·  Cận cảnh sau thay đổi", "numbers": null},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "day-coop", "id": "mobile-day-coop", "title": "Nhà gà · Cổng và hàng rào", "pair": true, "detail": "844 × 390  ·  10h00", "numbers": {"before": {"calls": 40, "triangles": 543563, "geometries": 104, "textures": 34, "programs": 60}, "after": {"calls": 37, "triangles": 547017, "geometries": 98, "textures": 24, "programs": 61}}},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "day-duck", "id": "mobile-day-duck", "title": "Chuồng vịt · Mái và cột", "pair": true, "detail": "844 × 390  ·  10h00", "numbers": {"before": {"calls": 26, "triangles": 429627, "geometries": 109, "textures": 34, "programs": 62}, "after": {"calls": 27, "triangles": 433039, "geometries": 103, "textures": 24, "programs": 63}}},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "day-glass", "id": "mobile-day-glass", "title": "Nhà kính · Biển và cửa", "pair": true, "detail": "844 × 390  ·  10h00", "numbers": {"before": {"calls": 33, "triangles": 519801, "geometries": 93, "textures": 25, "programs": 57}, "after": {"calls": 32, "triangles": 523191, "geometries": 90, "textures": 19, "programs": 58}}},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "day-entry", "id": "mobile-day-entry", "title": "Cabin · Cánh cửa", "pair": false, "detail": "844 × 390  ·  10h00  ·  Cận cảnh sau thay đổi", "numbers": null},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "day-back", "id": "mobile-day-back", "title": "Vườn rau · Mặt sau", "pair": false, "detail": "844 × 390  ·  10h00  ·  Cận cảnh sau thay đổi", "numbers": null},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "night-garden", "id": "mobile-night-garden", "title": "Vườn rau · Ánh đèn dầu", "pair": true, "detail": "844 × 390  ·  21h00", "numbers": {"before": {"calls": 71, "triangles": 690657, "geometries": 113, "textures": 35, "programs": 58}, "after": {"calls": 65, "triangles": 694183, "geometries": 103, "textures": 24, "programs": 57}}},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "night-porch", "id": "mobile-night-porch", "title": "Lan can · Ánh đèn hiên", "pair": true, "detail": "844 × 390  ·  21h00", "numbers": {"before": {"calls": 80, "triangles": 778277, "geometries": 114, "textures": 35, "programs": 59}, "after": {"calls": 74, "triangles": 781803, "geometries": 104, "textures": 24, "programs": 58}}},
+  {"dev": "mobile", "device": "Mobile Low", "scene": "night-market", "id": "mobile-night-market", "title": "Nông sản · Biển dưới mái quầy", "pair": true, "detail": "844 × 390  ·  21h00", "numbers": {"before": {"calls": 81, "triangles": 653061, "geometries": 116, "textures": 37, "programs": 59}, "after": {"calls": 76, "triangles": 656467, "geometries": 104, "textures": 24, "programs": 58}}}
+]
+const get=id=>document.getElementById(id)
+const picker=get('views'),slider=get('slider'),stage=get('stage')
+const modes=[...document.querySelectorAll('[data-mode]')]
+let choices=[],current,mode='compare'
+function display(){
+  const split=current.pair&&mode==='compare'
+  const portion=split?slider.value:current.pair&&mode==='before'?100:0
+  stage.style.setProperty('--split',portion+'%')
+  get('bar').hidden=slider.hidden=!split
+  for(const button of modes)button.setAttribute('aria-pressed',button.dataset.mode===mode)
+}
+function displayNumbers(pair){
+  get('metrics').hidden=!pair
+  if(!pair)return
+  const fields={calls:'Lệnh vẽ',triangles:'Tam giác',geometries:'Hình học',textures:'Texture',programs:'Chương trình GPU'}
+  const format=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1})
+  const numbers=[]
+  for(const [key,label] of Object.entries(fields)){
+    if(!(key in pair.before))continue
+    const cell=document.createElement('div')
+    const title=document.createElement('dt'),value=document.createElement('dd')
+    title.textContent=label
+    value.textContent=[pair.before,pair.after].map(row=>format.format(row[key])).join(' → ')
+    cell.append(title,value)
+    numbers.push(cell)
+  }
+  get('numbers').replaceChildren(...numbers)
+  get('caution').textContent='Một khung hình ở cùng góc máy, chỉ tính lượt vẽ lên màn hình. SwiftShader mô phỏng WebGL. Xem điều kiện trong README.'
+}
+function show(){
+  current=choices[picker.selectedIndex]
+  displayNumbers(current.numbers)
+  const before='before/'+current.id+'.webp',after='after/'+current.id+'.webp'
+  get('new').src=get('updated').href=after
+  get('new').alt=current.title+' · 13.6'
+  get('old').hidden=get('original').hidden=document.querySelector('.modes').hidden=!current.pair
+  if(current.pair){
+    get('old').src=get('original').href=before
+    get('old').alt=current.title+' · Trước'
+  }
+  get('caption').textContent=current.detail
+  stage.style.width=(current.dev==='desktop'?1366:844)+'px'
+  slider.value=50
+  display()
+}
+function selectDevice(device){
+  for(const button of get('devices').children)button.setAttribute('aria-pressed',button.textContent===device)
+  choices=items.filter(item=>item.device===device)
+  picker.replaceChildren(...choices.map(item=>new Option(item.title,item.scene)))
+  picker.selectedIndex=Math.max(0,choices.findIndex(item=>item.scene===current?.scene))
+  get('prev').disabled=get('next').disabled=choices.length<2
+  show()
+}
+for(const device of new Set(items.map(item=>item.device))){
+  const button=document.createElement('button')
+  button.textContent=device
+  button.onclick=()=>selectDevice(device)
+  get('devices').append(button)
+}
+for(const button of modes)button.onclick=()=>{
+  mode=button.dataset.mode
+  slider.value=50
+  display()
+}
+for(const [id,direction] of [['prev',-1],['next',1]])get(id).onclick=()=>{
+  picker.selectedIndex=(picker.selectedIndex+direction+choices.length)%choices.length
+  show()
+}
+slider.oninput=display
+picker.onchange=show
+selectDevice(items[0].device)
+</script>
+</html>

@@ -2,6 +2,10 @@
 
 Đọc [handover](../PROJECT_HANDOVER.md), [tiến độ và bằng chứng](PROGRESS.md), [audit](PROJECT_AUDIT.md) và [gate](ACCEPTANCE.md). Thứ tự dưới đây là dependency triển khai. Mỗi lần chỉ thực hiện phần được giao và dừng. DONE của cha đòi mọi bước con và gate tích hợp. Một lượt kiểm toán tài liệu không mở phase gameplay.
 
+## Sau v1.0.0 · 13.6
+
+[Biển và gỗ ngoại thất](../phases/13.6-rustic-wood-signage.md) kế thừa đèn 13.4 và bến câu sau PR #53 (13.5). [D171](DECISIONS.md#d171) giới hạn công việc ở renderer, ảnh đối chứng và QA có lọc.
+
 ## Sau v1.0.0 · 13.2
 
 [Instant Camera & Memory Album](../phases/13.2-instant-camera.md) kế thừa 13.1 trên `3df3471`, world v6, bàn tay, ghế cửa sổ và điều khiển điện thoại ngang. [D165](DECISIONS.md#d165) giữ kiểm thử theo phạm vi máy ảnh và album.
