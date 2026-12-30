@@ -36,7 +36,9 @@ function finish(model:Model, wood:Texture, glass:boolean, low:boolean, motion:Fo
       surface = detail.xz;
       relative = position-lamp;
       lit = levels[int(circuit)];
-      if (detail.x==4. && lit<.005) transformed = lamp;
+      // Collapse complete fittings, keeping both vintage heads in one batch.
+      // The dock (circuit 1) already has a load-bearing post in the deck.
+      if ((detail.x==4. && lit<.005) || (circuit==1. && detail.z<0.)) transformed = lamp;
     `).replace('#include <project_vertex>',`
       vec2 swing = vec2(0.);
       // Skip all five oscillators on the posts, vintage lamps and fixed hooks.

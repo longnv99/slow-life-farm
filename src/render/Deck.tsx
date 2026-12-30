@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import {
-  BufferAttribute, BufferGeometry, CatmullRomCurve3, DataTexture, LinearFilter, LinearMipmapLinearFilter,
+  BufferGeometry, CatmullRomCurve3, DataTexture, LinearFilter, LinearMipmapLinearFilter,
   QuadraticBezierCurve3, RepeatWrapping, TorusGeometry, TubeGeometry, Vector3,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -22,13 +22,11 @@ export function deck(b: Batch) {
   }
   for (const x of sides) {
     b.put('plank', '#925732', x*.82, -.186, -14.75, .164, .143, 8.5)
-    for (const [j, z] of rows.entries()) {
-      const lamp = x < 0 && j === 0
-      // The lantern has its own post above the shoe. Keep the grain continuous through the waterline.
-      const top = lamp ? .019 : .977
+    for (const z of rows) {
+      // Continuous through the waterline, including the lantern support.
+      const top = .977
       b.put('plank', '#c58049', x, (top-1)/2, z, .34, 1+top, .34)
       b.put('box', '#45403a', x, -.039, z, .36, .122, .36)
-      if (lamp) continue
       // Chamfer the last 36 mm, preserving the bird perch at 1.013 m.
       b.put('cap', '#da995a', x, .995, z, .34, .036, .34)
       b.put('box', '#3b3836', x, .886, z, .351, .069, .351)
@@ -65,7 +63,8 @@ export function dockRopes(low = false) {
 
 // Move the eight centreline samples of a torus out to the four bevels,
 // retaining the round cross-section and a whole number of twists per turn.
-function binding(r: number, low: boolean) {
+function binding(low: boolean) {
+  const r = .194
   const ring = new TorusGeometry(r, .031, low ? 5 : 6, 8).rotateZ(Math.PI/8)
   const pos = ring.getAttribute('position'), uv = ring.getAttribute('uv')
   const q = r-.038, corner = Math.SQRT2*(r-q)
@@ -84,31 +83,24 @@ function binding(r: number, low: boolean) {
 
 export function dockHemp(low: boolean) {
   const pieces = [dockRopes(low)]
-  const post = binding(.194, low), lamp = binding(.119, low)
-  for (const x of sides) for (const [j,z] of rows.entries()) {
-    const underLamp = x < 0 && j === 0
-    const ring = underLamp ? lamp : post
-    for (const layer of [-1, 1])
-      pieces.push(new BufferGeometry().copy(ring).rotateX(.046*Math.sign(x)).translate(x, .735 + layer*.028, z))
+  const ring = binding(low)
+  for (const x of sides) {
     // Tuck the ends underneath the turns and cross over the inward face.
     const point = (out: number, up: number, along: number) =>
-      new Vector3(x-Math.sign(x)*((underLamp ? .095 : .17)+out), .735+up*.82, z+along)
-    pieces.push(hemp(new CatmullRomCurve3([
+      new Vector3(x-Math.sign(x)*(.17+out), .735+up*.82, along)
+    const knot = hemp(new CatmullRomCurve3([
       point(0, .051, -.064), point(.045, .086, -.035), point(.079, .047, -.01),
       point(.081, -.056, .044), point(.033, -.086, .029), point(.002, 0, .011),
       point(.032, .082, .049), point(.077, .082, .033), point(.114, .005, -.003),
       point(.077, -.064, -.049), point(0, -.05, -.055),
-    ]), low ? 14 : 22, .025, low ? 5 : 6))
+    ]), low ? 14 : 22, .025, low ? 5 : 6)
+    for (const z of rows) {
+      for (const layer of [-1, 1])
+        pieces.push(new BufferGeometry().copy(ring).rotateX(.046*Math.sign(x)).translate(x, .735 + layer*.028, z))
+      pieces.push(new BufferGeometry().copy(knot).translate(0, 0, z))
+    }
   }
-  const geometry = mergeGeometries(pieces)
-  const p = geometry.getAttribute('position'), tint = new Uint8Array(3*p.count)
-  // Preserve the darker hemp beneath the lamp without a second material.
-  for (let i=0; i<p.count; i++) {
-    const distance = Math.abs(p.getX(i)+1.35) + Math.abs(p.getZ(i)+18.55)
-    tint.fill(255*Math.min(1, .24+distance*.68), 3*i, 3*i+3)
-  }
-  geometry.setAttribute('color', new BufferAttribute(tint, 3, true))
-  return geometry
+  return mergeGeometries(pieces)
 }
 
 // Bake helical grooves and fine fibres once. Mips filter them at a distance.
@@ -139,7 +131,7 @@ export function Deck({ low }: { low: boolean }) {
   useEffect(() => () => map.dispose(), [map])
   return (
     <mesh castShadow geometry={rope}>
-      <meshStandardMaterial vertexColors map={map} color="#f8c985" roughness={.94} />
+      <meshStandardMaterial map={map} color="#f8c985" roughness={.94} />
     </mesh>
   )
 }

@@ -1279,14 +1279,51 @@ describe('13.6 exterior timber', () => {
 })
 
 describe('13.6 WOOD-02 dock', () => {
-  it('keeps the walking surface, perch and lamp shoe on their original anchors', () => {
+  it.each(['low','high'] as const)('seats the vintage head on the sixth cap without moving the bulb on %s', level => {
+    const {fixtures} = new FarmSession(() => {})
+    fixtures.lights.set('dock-light','on')
+    const {group,fill,update} = lanterns(level,new Texture(),foliageUniforms(),lighting().lanternLevels)
+    update(new Vector3(-1.35,2,-18.55),fixtures,true,0)
+    const hardware = group.getObjectByName('lantern hardware') as InstancedMesh
+    const circuit = hardware.geometry.getAttribute('circuit')
+    expect(hardware.count).toBe(2)
+    expect([circuit.getX(0),circuit.getX(1)]).toEqual([0,1])
+    const mount = new Matrix4()
+    hardware.getMatrixAt(1,mount)
+    const pos = hardware.geometry.getAttribute('position')
+    const detail = hardware.geometry.getAttribute('detail')
+    let headBottom = Infinity, headTop = -Infinity, porchBottom = Infinity
+    for (let i=0; i<pos.count; i++) {
+      const y = pos.getY(i)
+      if (detail.getZ(i)<0) {
+        porchBottom = Math.min(porchBottom,y)
+      } else {
+        const height = mount.elements[13]+mount.elements[5]*y
+        headBottom = Math.min(headBottom,height)
+        headTop = Math.max(headTop,height)
+      }
+    }
+    // The skirt overlaps the chamfer, with no old shoe or shaft underneath.
+    expect(porchBottom).toBeCloseTo(0,4)
+    expect(headBottom).toBeGreaterThan(.977)
+    expect(headBottom).toBeLessThanOrEqual(1.013)
+    expect(headTop).toBeCloseTo(1.56,2)
+    expect(fill.position.x).toBe(-1.35)
+    expect(fill.position.z).toBe(-18.55)
+    expect(fill.position.y).toBeCloseTo(.019+1.314*(1.56-.019)/1.72,5)
+    disposeScene(group)
+  })
+
+  it('keeps the walking surface and fits the same cap and ironwork at all six anchors', () => {
     const map = new CanvasTexture()
     const batch = new Batch({pine:map,soil:map,wood:map})
     deck(batch)
     const scene = batch.finish()
     const stock = scene.getObjectByName('plank') as InstancedMesh
     const matrix = new Matrix4(), e = matrix.elements
-    let boards = 0, posts = 0, caps = 0
+    let boards = 0
+    const posts = new Set<string>(), caps = new Set<string>()
+    const anchor = (x:number, z:number) => x.toFixed(2)+','+z.toFixed(2)
     for (let i=0; i<stock.count; i++) {
       stock.getMatrixAt(i, matrix)
       const top = e[13] + (Math.abs(e[1])+Math.abs(e[5])+Math.abs(e[9]))/2
@@ -1298,17 +1335,30 @@ describe('13.6 WOOD-02 dock', () => {
         if (stock.geometry.getAttribute('finishWood').getX(i) === 3) {
           expect(top).toBeCloseTo(1.013)
           expect(2*e[13] - top).toBeCloseTo(.977)
-          caps++
+          caps.add(anchor(e[12],e[14]))
         } else {
           expect(2*e[13] - top).toBeCloseTo(-1)
-          expect(top).toBeCloseTo(e[12] < 0 && e[14] < -18 ? .019 : .977)
-          posts++
+          expect(top).toBeCloseTo(.977)
+          posts.add(anchor(e[12],e[14]))
         }
       }
     }
     expect(boards).toBe(25)
-    expect(posts).toBe(6)
-    expect(caps).toBe(5)
+    const rivets = scene.getObjectByName('pot') as InstancedMesh
+    expect(rivets.count).toBe(12)
+    for (const x of [-1.35,1.35]) for (const z of [-18.55,-15.45,-12.35]) {
+      expect(posts.has(anchor(x,z))).toBe(true)
+      expect(caps.has(anchor(x,z))).toBe(true)
+      let heads = 0
+      for (let i=0; i<rivets.count; i++) {
+        rivets.getMatrixAt(i, matrix)
+        if (Math.hypot(e[12]-x,e[14]-z) < .2) {
+          expect(e[13]).toBeCloseTo(.886)
+          heads++
+        }
+      }
+      expect(heads).toBe(2)
+    }
     disposeScene(scene)
   })
 
@@ -1320,16 +1370,17 @@ describe('13.6 WOOD-02 dock', () => {
       expect(rope.getAttribute(name).array.every(Number.isFinite)).toBe(true)
     }
     const p = rope.getAttribute('position')
-    const hasPoint = (x:number, y:number, z:number) => {
+    const hasPoint = (x:number, y:number, z:number, tolerance=.05) => {
       for (let i=0; i<p.count; i++)
-        if (Math.hypot(p.getX(i)-x,p.getY(i)-y,p.getZ(i)-z)<.05) return true
+        if (Math.hypot(p.getX(i)-x,p.getY(i)-y,p.getZ(i)-z)<tolerance) return true
       return false
     }
     for (const side of [-1,1]) {
       for (const z of [-17,-13.9]) expect(hasPoint(side*1.35,.4,z)).toBe(true)
       for (const z of [-18.55,-15.45,-12.35]) {
-        const inset = side < 0 && z === -18.55 ? .22 : .29
-        expect(hasPoint(side*(1.35-inset),.735,z)).toBe(true)
+        expect(hasPoint(side*1.06,.735,z)).toBe(true)
+        for (const y of [.707, .763])
+          expect(hasPoint(side*1.573,y,z+.168,.016)).toBe(true)
       }
     }
     rope.dispose()

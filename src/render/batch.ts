@@ -276,6 +276,13 @@ export class Batch {
             vec3 toLight = timber-(pier ? vec3(-1.35,1.2,-18.55) : vec3(1.26,1.318,-1.8));
             float strength = pier ? lanternLevels.y : lanternLevels.x;
             float r2 = dot(toLight,toLight);
+            // Above the .019 m deck only the supporting post is this close.
+            // The bronze skirt shades the bevel from the unshadowed bulb,
+            // and the shaft catches bounced light rather than full spill.
+            if (pier && timber.y>.02 && r2<1.5) {
+              diffuseColor.rgb *= 1.-strength*.86*smoothstep(.94,.977,timber.y);
+              strength *= .40;
+            }
             totalEmissiveRadiance += diffuseColor.rgb*vec3(1.,.435,.113)*strength
               * (1.-smoothstep(1.,12.,r2))*1.64/(.52+r2);
           }
