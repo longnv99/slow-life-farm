@@ -1,6 +1,6 @@
 import { inPond } from '../world/ground'
 import type { Panel } from '../world/fixtures'
-import { player, type Body, type Point } from '../world/layout'
+import { buildings, meadowFence, player, type Body, type Point } from '../world/layout'
 import { gap, nearby, walkable } from '../world/navigation'
 
 export const distance = (a: Point, b: Point) => Math.hypot(b.x - a.x, b.z - a.z)
@@ -125,6 +125,20 @@ export function escapePanel(start: Point, panel: Panel, bodies: readonly Body[],
   return []
 }
 
+function inMeadow(x: number, z: number) {
+  return Math.abs(x-meadowFence.x) < meadowFence.halfWidth &&
+    z >= meadowFence.z && z < meadowFence.z+meadowFence.depth
+}
+
+// The walk from the meadow bends behind the store and in front of the
+// porch. These corners only guide A*. Every edge still has to pass clear().
+const store = buildings.find(b => b.id === 'store')!
+const storeBack = store.z + store.d/2
+const storeCorner = { x:store.x + store.w/2 + .5, z:storeBack + .5 }
+const frontWalk = { x:-5.5, z:-2.1 }
+const walkLength = distance(storeCorner, frontWalk)
+const toGate = distance(storeCorner, meadowFence)
+
 // Only on a new, occluded destination or a blocked path. Weighted A* favours
 // short detours. Bound work on unreachable calls, e.g. a shut pen. The
 // returned stack only includes turns with a verified sight line between them.
@@ -132,6 +146,30 @@ export function route(start: Point, goal: Point, bodies: readonly Body[], avoid?
   alternatives?: readonly Point[]) {
   if (!catGround(goal.x, goal.z, bodies, avoid)) return []
   if (clear(start, goal, bodies, avoid)) return [goal]
+  // Following a straight-line estimate from inside the fence spends the
+  // budget along the rails. The way out may be in the opposite direction.
+  const intoMeadow = inMeadow(goal.x, goal.z)
+  const crossGate = intoMeadow !== inMeadow(start.x, start.z)
+  const toPorch = start.x < -5 && start.z > frontWalk.z &&
+    Math.abs(goal.x) < 4.8 && goal.z >= -1.45 && goal.z < 2
+  const fromWalk = toPorch ? distance(frontWalk, goal) : 0
+  const fromGate = toPorch ? toGate + walkLength + fromWalk : crossGate ? distance(meadowFence, goal) : 0
+
+  function estimate(x: number, z: number) {
+    if (crossGate && inMeadow(x, z) !== intoMeadow) {
+      if (intoMeadow && x > storeCorner.x && z < storeBack)
+        return Math.hypot(storeCorner.x-x, storeCorner.z-z) + toGate + fromGate
+      return Math.hypot(meadowFence.x-x, meadowFence.z-z) + fromGate
+    }
+    if (toPorch) {
+      if (x < storeCorner.x && z > storeBack)
+        return Math.hypot(storeCorner.x-x, storeCorner.z-z) + walkLength + fromWalk
+      if (x < -5 && z > frontWalk.z)
+        return Math.hypot(frontWalk.x-x, frontWalk.z-z) + fromWalk
+    }
+    return Math.hypot(goal.x-x, goal.z-z)
+  }
+
   const open: Node[] = [{ x:start.x, z:start.z, cost:0, score:0 }]
   const best = new Map<number, number>([[0, 0]])
   let alternate: Step | undefined, rank = alternatives?.length ?? 0
@@ -157,7 +195,7 @@ export function route(start: Point, goal: Point, bodies: readonly Body[], avoid?
       const key = Math.round((x-start.x)*2)*512 + Math.round((z-start.z)*2)
       const cost = at.cost + (dx && dz ? Math.SQRT1_2 : .5)
       if ((best.get(key) ?? Infinity) <= cost) continue
-      const next = { x, z, cost, score:cost+1.45*Math.hypot(goal.x-x, goal.z-z), parent:at }
+      const next = { x, z, cost, score:cost + 1.45*estimate(x, z), parent:at }
       if (!clear(at, next, bodies, avoid)) continue
       best.set(key, cost)
       let lo = 0, hi = open.length

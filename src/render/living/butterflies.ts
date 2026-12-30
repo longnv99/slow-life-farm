@@ -1,4 +1,5 @@
 import { Color, Frustum, Group, InstancedMesh, MathUtils, Matrix4, Object3D, Sphere, Vector3 } from 'three'
+import { playSeconds } from '../../companion/play'
 import { generator, land } from '../../world/layout'
 import { daisyReach } from '../flowers'
 import { butterflyMesh } from './butterfliesMesh'
@@ -17,6 +18,7 @@ class Visitor {
   readonly from = new Vector3()
   rootX=0; rootZ=0; height=0; twist=0; bush=false
   active=false
+  atPaw=false; dodge=0; strength=0
   away=0; escape=0; visit=0; phase=0; flight=0; rest=0
   yaw=0; roll=0; bearing=0; speed=0; scale=1; garden=false
   beat=0; opening=0; alpha=0
@@ -87,6 +89,39 @@ function takeOff(b:Visitor, player:NatureFrame['player']) {
   b.escape=.001
 }
 
+type Cat = NonNullable<NatureFrame['cat']>
+
+// Dip towards the raised paw, arcing clear of the flower on the way down.
+// The target is local to Bug, +Z forward, so neither camera nor zoom matters.
+function hover(b:Visitor, cat:Cat) {
+  const t=smoothstep(cat.play.time,.035,playSeconds.crouch*.94)
+  const arc=Math.sin(Math.PI*t)
+  const side=cat.play.side*(.05+.09*arc+.015*Math.sin(b.phase*6))
+  const forward=.42+.018*Math.cos(b.phase*8)
+  const c=Math.cos(cat.yaw), s=Math.sin(cat.yaw)
+  const pos=b.location
+  pos.x+=(cat.x+forward*s+side*c-pos.x)*t
+  pos.z+=(cat.z+forward*c-side*s-pos.z)*t
+  pos.y+=(cat.y+.37+.016*Math.sin(b.phase*12)-pos.y)*t+.22*arc
+  b.atPaw=t>0
+  return smoothstep(t,0,.2)
+}
+
+// Leave just ahead of the paw. The rest of the flight is independent of
+// Bug's turns, so interrupting the chase cannot pull the insect backwards.
+function dodge(b:Visitor, dt:number) {
+  const duration=playSeconds.swat+playSeconds.follow
+  b.escape+=dt/duration
+  const t=Math.min(1,b.escape)
+  const flick=smoothstep(t*duration,.14,.49)
+  const glide=smoothstep(t,.05,.96)
+  const side=b.dodge*flick*(.23+.31*Math.sin(9*t))
+  const pos=b.location.copy(b.from).addScaledVector(b.retreat,.18*flick+2.16*glide)
+  pos.x+=b.retreat.z*side
+  pos.z-=b.retreat.x*side
+  pos.y+=flick*(.35+.07*Math.sin(20*t))+.61*glide
+}
+
 function tour(b:Visitor, random:()=>number) {
   b.flight=b.garden ? 8+random()*4 : 3.9+random()*3.1
   b.rest=2.6+random()*4.1
@@ -95,15 +130,29 @@ function tour(b:Visitor, random:()=>number) {
 
 // Flight paths start and end at the moving flower. Slow lateral turns,
 // brief glides and smaller vertical bobs have independent frequencies.
-function advance(b:Visitor, frame:NatureFrame, dt:number, random:()=>number) {
-  const { player, reduced, foliage }=frame
+function advance(b:Visitor, frame:NatureFrame, dt:number, random:()=>number, watching:Cat|undefined) {
+  const { player, reduced, foliage, cat }=frame
   const pos=b.location
   const px=pos.x, pz=pos.z
   if (!b.escape && (px-player.x)**2+(pz-player.z)**2<.97**2) takeOff(b,player)
+  const stage=watching?.play.stage
+  let dodgeStep=dt
+  if (!b.escape && watching && stage==='swat') {
+    takeOff(b,watching)
+    b.dodge=watching.play.side
+    // A fixed step may have started the swat partway through this frame.
+    dodgeStep=watching.play.time
+  }
+  if (!b.escape && b.atPaw && stage!=='crouch') takeOff(b,cat ?? player)
+  if (!b.escape && !watching && cat && !reduced && !cat.play.reduced && Math.abs(pos.y-cat.y)<.74 &&
+    (px-cat.x)**2+(pz-cat.z)**2<.36**2) takeOff(b,cat)
   b.phase+=dt*(reduced ? .54 : 1)
   const t=b.phase
   const flutter=.5+.5*Math.sin(3.8*t+Math.sin(t*2.8))
   b.visit+=dt*(reduced ? .58 : 1)
+  // A selected returning visitor finishes landing, then stays with its
+  // moving flower. Never restart a tour while Bug is stalking this perch.
+  if (watching && !b.escape) b.visit=Math.min(b.flight,b.visit)
   if (b.visit>b.flight+b.rest) {
     b.visit=0
     tour(b,random)
@@ -139,15 +188,17 @@ function advance(b:Visitor, frame:NatureFrame, dt:number, random:()=>number) {
   pos.x+=travel*(across*Math.cos(b.bearing)+along*Math.sin(b.bearing))
   pos.z+=travel*(across*Math.sin(b.bearing)-along*Math.cos(b.bearing))
   pos.y+=lift*((b.bush ? .48 : .69)+.14*Math.cos(t*3.9)+.055*Math.sin(t*8)+.13*travel)
-  if (b.escape) {
+  let flying=lift
+  if (b.dodge) dodge(b,dodgeStep*(reduced ? .62 : 1))
+  else if (b.escape) {
     b.escape+=dt*(reduced ? .48 : .65)
     const progress=Math.min(1,b.escape)
     const climb=1-(1-progress)**3
     pos.copy(b.from).addScaledVector(b.retreat,climb*(reduced ? 1 : 2.6))
     pos.y+=climb*(.94+.14*Math.sin(6*progress))
     pos.x+=b.retreat.z*climb*.32*Math.sin(8*progress)
-  }
-  const flying=b.escape ? 1 : lift
+  } else if (watching && stage==='crouch') flying=Math.max(flying,hover(b,watching))
+  if (b.escape) flying=1
   const yaw=Math.atan2(px-pos.x,pz-pos.z)
   const turn=Math.atan2(Math.sin(yaw-b.yaw),Math.cos(yaw-b.yaw))
   b.yaw+=turn*Math.min(1,dt*7)*flying
@@ -201,7 +252,11 @@ export function butterflies() {
     for (let i=0;i<pool.length;i++) {
       const b=pool[i]!
       const wanted=i<density[frame.level]
+      const cat=frame.cat
+      const selected=cat?.play.target===i
       if (!b.active) {
+        // A recycled slot must not inherit an encounter that is winding down.
+        if (selected) continue
         b.away-=step
         if (!wanted || !step || b.away>0) continue
         b.escape=0
@@ -211,7 +266,8 @@ export function butterflies() {
         }
         b.active=true
         b.location.copy(b.home)
-        b.alpha=b.roll=0
+        b.atPaw=false
+        b.alpha=b.roll=b.dodge=b.strength=0
         b.phase=b.beat=random()*37
         b.yaw=random()*6.28
         b.speed=24+random()*8
@@ -221,14 +277,25 @@ export function butterflies() {
         b.visit=i===0 ? b.flight : b.flight*(.12+random()*.7)
       }
       const d=(frame.player.x-b.home.x)**2+(frame.player.z-b.home.z)**2
+      const ready=wanted && d<=100 && frame.strength>=.7 && frame.strength>=b.strength
+      b.strength=frame.strength
       if (step) {
-        advance(b,frame,step,random)
+        const watching=cat && selected && ready && !frame.reduced && !cat.play.reduced ? cat : undefined
+        advance(b,frame,step,random,watching)
         if (!wanted || d>100) b.alpha-=step*2.5
         if (b.alpha<=0 || b.escape>=1) {
           b.active=false
           b.away=b.escape ? 4+random()*6 : .2
           continue
         }
+      }
+      // Publish the real pose even when the lens is pointing away. Only
+      // settled or returning insects can start a new encounter.
+      if (cat) {
+        const near=selected || (b.visit>=b.flight*.94 && b.location.y>=.13 && b.location.y<=1 &&
+          b.location.distanceToSquared(b.home)<.3**2 &&
+          (cat.x-b.location.x)**2+(cat.z-b.location.z)**2<=16)
+        cat.play.observe(i,b.location,ready && near && !b.escape && b.alpha>.72)
       }
       sphere.center.copy(b.location)
       sphere.center.y+=land.level

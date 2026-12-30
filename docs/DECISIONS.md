@@ -916,3 +916,7 @@ Lưu Blob nén, thumbnail, ghi chú, vị trí và tối đa năm ảnh đang tr
 [Sóng khi gió mạnh](evidence/13.3/rain/wind/README.md) dùng vận tốc m/s được chuyển tiếp riêng, giữ giới hạn gió cũ của cây và mưa. Độ cao chỉ phục vụ kết xuất. Bờ, ngắm câu, va chạm và phần thưởng giữ nguyên. Tắt chuyển động nhô sóng khi giảm chuyển động thiên nhiên.
 
 [PR #50 · Lưới sóng và chuyển mức đồ họa](evidence/13.3/review/README.md). Tạo hai lưới theo nhu cầu và giữ lại để tránh cấp phát lặp khi gió dao động. Chỉ vẽ một mặt nước, nội suy tiếp xúc theo cùng vị trí đỉnh với shader. Khi Auto thay cảnh, bướm kiểm tra lại loại và phép biến đổi của hoa trong nhóm đang vẽ. Mốc mưa 5 giây cho phép sai số cộng dồn 10⁻⁹ giây, giữ nguyên xác suất và thời gian chờ.
+
+[Bug vờn bướm](evidence/13.3/bug/README.md) · Chỉ xét bướm đang hiện trong thế giới và đã đậu hoặc sắp đậu. [Trạng thái chơi](../src/companion/play.ts) lưu vị trí theo bước mô phỏng, không giữ đối tượng Three.js. Trong một lượt, Bug chỉ theo một con. Khi mất mục tiêu trước cú vờn, Bug dừng lại. Lời gọi, chăm sóc, tìm chỗ trú và nhường đường được ưu tiên. Dùng nguồn ngẫu nhiên riêng, không ghi thêm dữ liệu.
+
+[Đường qua cổng đồng cỏ](evidence/13.3/bug/home.md) · Khi đích ở phía bên kia hàng rào, [A*](../src/companion/navigation.ts) ước tính đường còn lại qua cổng, tính cả góc kho và lối vào hiên khi cần. Tọa độ cổng lấy từ hàng rào trong bản đồ. Các mốc chỉ giúp xếp thứ tự tìm kiếm. Giữ giới hạn 640 lượt lấy nút và kiểm tra va chạm trên từng đoạn.

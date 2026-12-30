@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 import { Group, InstancedMesh, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3 } from 'three'
 import { expect, it } from 'vitest'
 import { homePose } from '../../src/core/preview'
+import { CatAgent } from '../../src/companion/ai'
+import { playSeconds } from '../../src/companion/play'
 import { FarmSession } from '../../src/farm/session'
 import { land, player } from '../../src/world/layout'
 import { hands } from '../../src/render/hands'
@@ -275,6 +277,86 @@ it.each([20, 60])('cat model shifts weight on the cushion and plants the back fe
     expect(paw.position.z).toBeGreaterThan(z+.11)
     expect(paw.position.y).toBeCloseTo(.014, 4)
   }
+  cat.dispose()
+})
+
+it.each([20, 60])('cat model butterfly stalks, reaches just short with one paw and lands at %i Hz', hz => {
+  const pet = companion(data, new Texture())
+  const cat = new CatAgent(), { play } = cat
+  const camera = new PerspectiveCamera(65, 2, .04, 420)
+  const skin = pet.root.children.find(child => child instanceof SkinnedMesh)!
+  const feet = ['Front.L','Front.R','Hind.L','Hind.R'].map(name => skin.skeleton.getBoneByName(name)!)
+  const skull = pet.head.parent!
+  cat.mode = 'play'
+  cat.yaw = Math.PI / 2
+  cat.y = .06
+  play.side = hz === 20 ? 1 : -1
+  let frame = 0
+  function sample(stage: typeof play.stage, time: number) {
+    play.stage = stage
+    play.time = time
+    cat.speed = stage === 'stalk' ? .68 : 0
+    cat.travel += cat.speed / hz
+    cat.x += cat.speed / hz
+    play.x = cat.x + (stage === 'follow' ? .9 : .36)
+    play.z = cat.z - play.side * (stage === 'follow' ? -.45 : .065)
+    play.y = cat.y + (stage === 'follow' ? 1 : .38)
+    camera.position.set(cat.x, land.level + .45, cat.z + 2.5)
+    pet.update(cat, camera, hz === 20 ? 'low' : 'high', frame++ / hz)
+    return skull.position.y
+  }
+  const alert = sample('watch', .65)
+  expect(skull.rotation.y * play.side).toBeGreaterThan(.18)
+  for (let i = 0; i < hz; i++) sample('stalk', i / hz)
+  expect(skull.position.y).toBeLessThan(alert - .035)
+  for (let i = 0; i < hz * playSeconds.crouch; i++) sample('crouch', i / hz)
+  expect(skull.position.y).toBeLessThan(alert - .07)
+  const origin = pet.root.position.clone()
+  for (const paw of feet) expect(paw.position.y).toBeCloseTo(.014, 4)
+  let gap = Infinity
+  for (let i = 0; i < hz * playSeconds.swat; i++) {
+    const t = i / hz
+    sample('swat', t)
+    expect(pet.root.position.equals(origin)).toBe(true)
+    if (t >= .19 && t <= .26) {
+      const paw = feet[play.side === 1 ? 0 : 1]!
+      expect(feet.filter(foot => foot.position.y > .21)).toEqual([paw])
+      expect(feet.every(foot => foot.position.y > .07)).toBe(true)
+      const target = new Vector3(play.x,play.y,play.z)
+      gap = Math.min(gap, paw.getWorldPosition(new Vector3()).distanceTo(target))
+    }
+    if (t >= .4) for (const paw of feet) expect(paw.position.y).toBeCloseTo(.014, 4)
+  }
+  expect(gap).toBeGreaterThan(.04)
+  expect(gap).toBeLessThan(.1)
+  for (let i = 0; i < hz; i++) sample('follow', i / hz)
+  expect(skull.rotation.x).toBeLessThan(-.4)
+  expect(skull.rotation.y * play.side).toBeLessThan(-.3)
+  pet.dispose()
+})
+
+it('cat model butterfly eases out of an interrupted reach and only watches in reduced motion', () => {
+  const cat = createCatModel(data, new Texture())
+  const { play } = new CatAgent()
+  const paw = cat.root.getObjectByName('Front.L')!
+  play.x = .16
+  play.y = .38
+  play.z = .36
+  function sample(stage: typeof play.stage, dt: number) {
+    play.stage = stage
+    play.time = .23
+    cat.update('idle', 0, dt, 0, 0, 0, 0, 0, 0, Infinity, play)
+    return paw.position.y
+  }
+  const raised = sample('swat', .25)
+  const returning = sample('idle', 1/60)
+  expect(returning).toBeLessThan(raised)
+  expect(returning).toBeGreaterThan(.1)
+  expect(sample('idle', .6)).toBeCloseTo(.014, 5)
+  play.reduced = true
+  expect(sample('watch', .6)).toBeCloseTo(.014, 5)
+  expect(cat.head.parent!.rotation.y).toBeGreaterThan(.4)
+  expect(sample('swat', .23)).toBeCloseTo(.014, 5)
   cat.dispose()
 })
 

@@ -1,3 +1,4 @@
+import type { CatAgent } from '../../companion/ai'
 import type { Foliage } from '../foliage'
 import type { Camera, Group } from 'three'
 import type { FarmAudio } from '../../audio/farm'
@@ -9,6 +10,7 @@ import type { Level } from '../adaptive'
 export type NatureFrame = {
   camera: Camera
   player: Point
+  cat?: Pick<CatAgent, 'x' | 'z' | 'y' | 'yaw' | 'play'> | undefined
   world: Group
   foliage?: Foliage
   level: Level

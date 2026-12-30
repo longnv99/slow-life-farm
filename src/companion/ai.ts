@@ -5,6 +5,7 @@ import type { Fixtures, Panel } from '../world/fixtures'
 import { groundAt } from '../world/ground'
 import { generator, type Body, type Point } from '../world/layout'
 import type { Pose } from '../world/navigation'
+import { ButterflyPlay, playSeconds } from './play'
 import { habits, type Habit } from './habits'
 import type { CatBond } from './bond'
 import { catGround, clear, distance, escapePanel, route, type Blocker } from './navigation'
@@ -29,7 +30,7 @@ const exits = [0, .6, -.6, 1.18, -1.18, 1.53, -1.53]
 const offsets = [0, .87, -.87, 1.72, -1.72, 2.45, -2.45, Math.PI]
 
 type Journey = 'wander' | 'greet' | 'call' | 'door' | 'shelter' | 'seat' | 'pier' | 'yield'
-type Activity = Journey | Habit | 'watch' | 'sit' | 'sun' | 'rest' | 'sleep' | 'fish' |
+type Activity = Journey | Habit | 'play' | 'watch' | 'sit' | 'sun' | 'rest' | 'sleep' | 'fish' |
   'eat' | 'rub' | 'up' | 'down' | 'settle' | 'curl' | 'wait'
 type Bond = Pick<CatBond, 'adopted' | 'bond'>
 
@@ -48,6 +49,7 @@ export class CatAgent {
   replyTime = Infinity
   jumpProgress = 0
   onSeat = false
+  readonly play = new ButterflyPlay()
   private started = false
   private random = generator(13107)
   private path: Point[] = []
@@ -86,6 +88,7 @@ export class CatAgent {
   get greetingTime() { return this.greeting ? this.elapsed : Infinity }
   get pose() {
     if (this.jumping) return 'jump'
+    if (this.mode === 'play' && (this.play.stage === 'follow' || this.play.reduced)) return 'sit'
     if (this.onSeat && this.petTime < 2) return 'snuggle'
     if (this.greetingTime < 2.2) return 'idle'
     if (this.speed > .01) return this.speed > 1.35 ? 'run' : 'walk'
@@ -99,6 +102,7 @@ export class CatAgent {
   }
 
   private set(mode: Activity, seconds = 0) {
+    if (this.mode === 'play' && mode !== 'play') this.play.enter('idle')
     this.mode = mode
     this.greeting = undefined
     this.elapsed = this.speed = this.stalled = 0
@@ -189,6 +193,10 @@ export class CatAgent {
 
   private arrive(eye: Pose, sky: Conditions) {
     switch (this.mode) {
+      case 'play':
+        this.speed = 0
+        this.play.enter('crouch')
+        break
       case 'seat':
         this.calling = 0
         this.facing = facing(this, catSeat)
@@ -278,6 +286,7 @@ export class CatAgent {
     }
     if (!seated(f) && near < .54 && this.yieldTo(facing(eye, this), eye, bodies)) return
     if (this.retry > 0) return
+    if (this.mode === 'play' && this.stalled > .2) this.set('sit', 2)
     if (this.stalled > .65) {
       const goal = this.path[0]!
       this.go(this.mode as Journey, goal, bodies, this.blocker)
@@ -291,6 +300,21 @@ export class CatAgent {
       } else if (this.mode !== (seated(f) ? 'seat' : 'call')) {
         this.call(eye, f, bodies)
       }
+      return
+    }
+    const canPlay = !sky.night && !sky.rain && !bobber && !seated(f)
+    if (this.mode === 'play') {
+      if (canPlay) return
+      this.set('sit', 1)
+    }
+    // Finish greeting the caller before noticing a nearby butterfly.
+    const curious = this.mode === 'watch' ? this.elapsed > 2.6 && this.elapsed < this.duration :
+      (this.mode === 'sit' || this.mode === 'sun' || this.mode === 'wander') && this.elapsed > .65
+    if (canPlay && curious && this.play.available && !this.indoors && near > .68 && near < 7 &&
+        (bond.adopted || (this.elapsed > 5 && distance(this.play,porch) < 4)) &&
+        this.play.start(this,eye,bodies)) {
+      this.set('play')
+      this.facing = facing(this, this.play)
       return
     }
     if (this.mode === 'watch') {
@@ -360,6 +384,34 @@ export class CatAgent {
     this.go('wander', spots[Math.floor(this.random()*spots.length)]!, bodies)
   }
 
+  private playWithButterfly() {
+    const p = this.play
+    // Do not pursue a stale slot if a flower disappears or the player
+    // startles the butterfly. After the swipe keep watching it escape.
+    if (p.stage === 'follow') {
+      if (p.time >= playSeconds.follow) this.set('sit', 2)
+    } else if (p.stage === 'swat') {
+      if (p.time >= playSeconds.swat) p.enter('follow')
+    } else if (!p.available || (p.reduced && p.stage !== 'watch')) {
+      this.set('sit', 2)
+    } else if (p.stage === 'watch') {
+      this.facing = facing(this,p)
+      if (p.reduced) {
+        if (p.time >= playSeconds.follow) this.set('sit', 2)
+      } else if (p.time >= playSeconds.watch) {
+        if (distance(this,p.stop) < .05) p.enter('crouch')
+        else {
+          p.enter('stalk')
+          this.path.push(p.stop)
+        }
+      }
+    } else if (p.stage === 'stalk') {
+      if (p.time >= playSeconds.stalk || distance(p,p.stop) > 1) this.set('sit', 2)
+    } else if (p.stage === 'crouch' && p.time >= playSeconds.crouch) {
+      p.enter('swat')
+    }
+  }
+
   private jump() {
     const up = this.mode === 'up'
     // Uncurl and pivot on the support before pushing off. Keep the spine
@@ -401,7 +453,7 @@ export class CatAgent {
     this.facing = facing(this, goal)
     const run = this.mode !== 'wander' && this.mode !== 'yield' && (remaining > .85 || this.path.length > 1)
     // Brake through the last approach instead of snapping to walk speed.
-    const pace = run ? 2.52 : Math.max(.83, this.speed - 4.5*dt)
+    const pace = this.mode === 'play' ? .68 : run ? 2.52 : Math.max(.83, this.speed - 4.5*dt)
     const velocity = Math.abs(turn(this.facing-this.yaw)) > .22 ? 0
       : Math.min(pace, this.speed + dt*5, Math.sqrt(remaining*9))
     const step = Math.min(remaining, velocity*dt)/remaining
@@ -428,6 +480,7 @@ export class CatAgent {
   step(dt: number, eye: Pose, sky: Conditions, bond: Bond, f: Fixtures, bodies: readonly Body[],
     agents: readonly Agent[], bobber?: Point) {
     if (!this.started) this.spawn(bond)
+    this.play.tick(dt)
     this.elapsed += dt
     this.petTime += dt
     this.replyTime += dt
@@ -449,12 +502,14 @@ export class CatAgent {
       this.calling = 0
       this.set('sit', 1)
     }
+    if (this.mode === 'play' && (sky.rain || sky.night || bobber || relaxing)) this.decision = 0
     if (!this.jumping && this.decision <= 0) {
       this.think(eye, sky, bond, f, bodies, bobber)
       const far = distance(this, eye) > 14
       const behind = (this.x-eye.x)*Math.sin(eye.yaw) + (this.z-eye.z)*Math.cos(eye.yaw) > 2
       this.decision = far ? .65 : behind ? .4 : .15
     }
+    if (this.mode === 'play') this.playWithButterfly()
     if (this.jumping) this.jump()
     else if (this.path.length) this.walk(dt, eye, sky, relaxing, bodies, agents)
     else this.jumpProgress = 0
