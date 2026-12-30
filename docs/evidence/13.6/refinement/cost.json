@@ -1,0 +1,818 @@
+{
+  "desktop-dusk-landing": {
+    "pos": [
+      -1.22,
+      -8.37,
+      -0.69,
+      -12.9,
+      1.4
+    ],
+    "level": "high",
+    "minute": 1085,
+    "view": [
+      0.9932252317031852,
+      0,
+      0.11620515955909227,
+      0,
+      0.006360093652480365,
+      0.99850110294465,
+      -0.05436080046365294,
+      0,
+      -0.11603097998761266,
+      0.05473159433377956,
+      0.991736489328086,
+      0,
+      -1.22,
+      1.65,
+      -8.37,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 33,
+      "triangles": 604683,
+      "geometries": 95,
+      "textures": 23,
+      "programs": 78,
+      "path": "before/desktop-dusk-landing.webp",
+      "sha256": "28af3059b8911b3f4008c0d51206e69fbdfb64a65041f8f9d7a3fa023b7c5b7f"
+    },
+    "after": {
+      "calls": 32,
+      "triangles": 612839,
+      "geometries": 90,
+      "textures": 19,
+      "programs": 77,
+      "path": "after/desktop-dusk-landing.webp",
+      "sha256": "6bea6698eb09c71037438f5c634cedb7310eac79d70063d777033b349d6ccfb5"
+    }
+  },
+  "desktop-dusk-home": {
+    "pos": [
+      0,
+      -16.91,
+      0,
+      -10.5,
+      1.19
+    ],
+    "level": "high",
+    "minute": 1085,
+    "view": [
+      -1,
+      0,
+      -1.2246467991473535e-16,
+      0,
+      -8.765874223522102e-18,
+      0.9974349483050564,
+      0.07157879504217253,
+      0,
+      1.2215055167994933e-16,
+      0.07157879504217253,
+      -0.9974349483050566,
+      0,
+      0,
+      1.65,
+      -16.91,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 86,
+      "triangles": 705553,
+      "geometries": 115,
+      "textures": 37,
+      "programs": 82,
+      "path": "before/desktop-dusk-home.webp",
+      "sha256": "7942f35cc0f0104edca3d6f27482edd836e17b16da61c237f0f0e1ac52de16ae"
+    },
+    "after": {
+      "calls": 74,
+      "triangles": 713829,
+      "geometries": 103,
+      "textures": 24,
+      "programs": 81,
+      "path": "after/desktop-dusk-home.webp",
+      "sha256": "8f04e4716f3672878872fedf723f11eb070a79b4c33709e6eab856f19cdb5b79"
+    }
+  },
+  "desktop-dusk-steps": {
+    "pos": [
+      -5.12,
+      -3.13,
+      -3.36,
+      -1.17,
+      1.49
+    ],
+    "level": "high",
+    "minute": 1085,
+    "view": [
+      -0.7440487115290022,
+      0,
+      0.6681253736178795,
+      0,
+      0.04050639777243934,
+      0.9981604951083498,
+      0.045109397519307454,
+      0,
+      -0.6668963537248739,
+      0.06062694124771577,
+      -0.7426800302845185,
+      0,
+      -5.12,
+      1.65,
+      -3.13,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 94,
+      "triangles": 809699,
+      "geometries": 116,
+      "textures": 37,
+      "programs": 84,
+      "path": "before/desktop-dusk-steps.webp",
+      "sha256": "5f5ede0ac040f9c4ec418f97866ffe0acd74ea7718ac98b74f591117c09ce063"
+    },
+    "after": {
+      "calls": 88,
+      "triangles": 815377,
+      "geometries": 104,
+      "textures": 24,
+      "programs": 83,
+      "path": "after/desktop-dusk-steps.webp",
+      "sha256": "c2b2bbb2d1143335cc69e2a48f1197bbe403ff96a33179dccacdc85e45d2851c"
+    }
+  },
+  "desktop-dusk-corner": {
+    "pos": [
+      18.92,
+      3.19,
+      20.53,
+      5.45,
+      1.4
+    ],
+    "level": "high",
+    "minute": 1085,
+    "view": [
+      -0.8144633326001458,
+      3.469446951953614e-18,
+      0.5802150289762098,
+      0,
+      0.05206388455894698,
+      0.995965942704408,
+      0.07308346528150325,
+      0,
+      -0.5778744083055563,
+      0.08973205097912365,
+      -0.8111777408512779,
+      0,
+      18.92,
+      1.65,
+      3.19,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 45,
+      "triangles": 625463,
+      "geometries": 116,
+      "textures": 37,
+      "programs": 84,
+      "path": "before/desktop-dusk-corner.webp",
+      "sha256": "59d8b956be80d8243d63396372197d87480a8b20b3afe1ae539e4025032ac51a"
+    },
+    "after": {
+      "calls": 43,
+      "triangles": 631023,
+      "geometries": 104,
+      "textures": 24,
+      "programs": 83,
+      "path": "after/desktop-dusk-corner.webp",
+      "sha256": "1c01e65c2c69449bae08a92ebfb2b734d3731b8b85c37598459073989afdf848"
+    }
+  },
+  "desktop-day-garden": {
+    "pos": [
+      8.55,
+      -4.7,
+      9,
+      -3,
+      1.38
+    ],
+    "level": "high",
+    "minute": 600,
+    "view": [
+      -0.966705227861512,
+      0,
+      0.2558925603162823,
+      0,
+      0.038833552774991384,
+      0.9884177938819829,
+      0.14670453270552314,
+      0,
+      -0.252928759938632,
+      0.1517572559631794,
+      -0.9555086486570552,
+      0,
+      8.55,
+      1.65,
+      -4.7,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 73,
+      "triangles": 731523,
+      "geometries": 111,
+      "textures": 35,
+      "programs": 82,
+      "path": "../before/desktop-day-garden.webp",
+      "sha256": "6e8a5b200caf8065f52df8181d09bd9032fae7e0d361c0e0a4fc83410efd56ff"
+    },
+    "after": {
+      "calls": 67,
+      "triangles": 737195,
+      "geometries": 105,
+      "textures": 25,
+      "programs": 83,
+      "path": "after/desktop-day-garden.webp",
+      "sha256": "ab1f5c5f8fdeb735006adbe95895e66d350b6d4b5aef02f4188a4eea08390f90"
+    }
+  },
+  "desktop-day-dock": {
+    "pos": [
+      -0.47,
+      -13.72,
+      0.9,
+      -15.86,
+      0.58
+    ],
+    "level": "high",
+    "minute": 600,
+    "view": [
+      0.8421999196842619,
+      0,
+      0.5391653691436634,
+      0,
+      0.20924687170390133,
+      0.9216197743067315,
+      -0.32685277769806464,
+      0,
+      -0.4969054658241886,
+      0.38809404995027863,
+      0.7761880999005568,
+      0,
+      -0.47,
+      1.65,
+      -13.72,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 27,
+      "triangles": 533163,
+      "geometries": 114,
+      "textures": 37,
+      "programs": 82,
+      "path": "../before/desktop-day-dock.webp",
+      "sha256": "e8c1efe400f4e50f3d6407d7005a13b21482b1ea237b6310802346b9b45ede67"
+    },
+    "after": {
+      "calls": 28,
+      "triangles": 541325,
+      "geometries": 106,
+      "textures": 25,
+      "programs": 83,
+      "path": "after/desktop-day-dock.webp",
+      "sha256": "3973d2ca0773f0731ee69518a4f231c9dd6ee21271246e386d6fa0ae01ca16f9"
+    }
+  },
+  "desktop-day-rail": {
+    "pos": [
+      -1.32,
+      -3.2,
+      -3.56,
+      -1.3,
+      1.03
+    ],
+    "level": "high",
+    "minute": 600,
+    "view": [
+      -0.6468574733648644,
+      0,
+      -0.7626109159669981,
+      0,
+      -0.15750129008342986,
+      0.9784404740234733,
+      0.13359484426719495,
+      0,
+      0.7461693861142248,
+      0.20652902651375857,
+      -0.6329115328647443,
+      0,
+      -1.32,
+      1.65,
+      -3.2,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 60,
+      "triangles": 790199,
+      "geometries": 114,
+      "textures": 37,
+      "programs": 82,
+      "path": "../before/desktop-day-rail.webp",
+      "sha256": "98436c250558560179b4dceb919c6b9ca96c8c6a8a1e2f478deb8bb0eed16f7a"
+    },
+    "after": {
+      "calls": 57,
+      "triangles": 795607,
+      "geometries": 106,
+      "textures": 25,
+      "programs": 83,
+      "path": "after/desktop-day-rail.webp",
+      "sha256": "0fcb924b4e00def5e3e393437decadb175f911ceec0296d27175244f8e6b1654"
+    }
+  },
+  "desktop-night-lake": {
+    "pos": [
+      -1.33,
+      -8.58,
+      -1.91,
+      -10.6,
+      1.32
+    ],
+    "level": "high",
+    "minute": 1260,
+    "view": [
+      0.9611640138638261,
+      -3.469446951953614e-18,
+      -0.2759777861589203,
+      0,
+      -0.04280999581352525,
+      0.9878954519810784,
+      -0.14909688197124316,
+      0,
+      0.272637199794204,
+      0.15512116540015053,
+      0.949529557903952,
+      0,
+      -1.33,
+      1.65,
+      -8.58,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 31,
+      "triangles": 603883,
+      "geometries": 95,
+      "textures": 23,
+      "programs": 78,
+      "path": "../before/desktop-night-lake.webp",
+      "sha256": "f113e3d725678668b4e042dd95f18834fbbdb3accb4e71b0a2685892ec26d2f1"
+    },
+    "after": {
+      "calls": 30,
+      "triangles": 612039,
+      "geometries": 90,
+      "textures": 19,
+      "programs": 77,
+      "path": "after/desktop-night-lake.webp",
+      "sha256": "368e76a008378081f38fa0626c104c77b1af8d39ab1ea4a734eb75cd150f7049"
+    }
+  },
+  "mobile-day-pier": {
+    "pos": [
+      0.22,
+      -11.13,
+      -0.12,
+      -16.12,
+      0.58
+    ],
+    "level": "low",
+    "minute": 600,
+    "view": [
+      0.9976867755210114,
+      0,
+      -0.06797865805153182,
+      0,
+      -0.014221077871013305,
+      0.977873055794139,
+      -0.20871523110693058,
+      0,
+      0.06647449807763627,
+      0.2091991557149141,
+      0.9756110159041325,
+      0,
+      0.22,
+      1.65,
+      -11.13,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 25,
+      "triangles": 512541,
+      "geometries": 89,
+      "textures": 22,
+      "programs": 57,
+      "path": "../before/mobile-day-pier.webp",
+      "sha256": "fa78c5a6469baf20cdec3ae87ac21f6e28fa7934f82c0facddffba530531fb22"
+    },
+    "after": {
+      "calls": 26,
+      "triangles": 519089,
+      "geometries": 88,
+      "textures": 19,
+      "programs": 58,
+      "path": "after/mobile-day-pier.webp",
+      "sha256": "d1eda07c1f3fe97172b235b7bffa00a941e3f0793c17f135c9aac00d72ba4d8b"
+    }
+  },
+  "mobile-day-knot": {
+    "pos": [
+      0.52,
+      -14.69,
+      1.35,
+      -15.45,
+      0.75
+    ],
+    "level": "low",
+    "minute": 600,
+    "view": [
+      0.6753221511958389,
+      0,
+      0.7375228756480877,
+      0,
+      0.46062980660783903,
+      0.7809740964776813,
+      -0.4217815096650091,
+      0,
+      -0.5759862614408867,
+      0.6245634160202383,
+      0.5274091068615344,
+      0,
+      0.52,
+      1.65,
+      -14.69,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "after": {
+      "calls": 30,
+      "triangles": 528289,
+      "geometries": 104,
+      "textures": 25,
+      "programs": 64,
+      "path": "after/mobile-day-knot.webp",
+      "sha256": "ca02e5a836fc116fb14d5d8ffaf47e78add74e55905ba819338825b577d5fe00"
+    }
+  },
+  "mobile-day-waterline": {
+    "pos": [
+      2.92,
+      -16.45,
+      1.35,
+      -15.45,
+      0.49,
+      0.22
+    ],
+    "level": "low",
+    "minute": 600,
+    "view": [
+      -0.5372230615427163,
+      -6.938893903907228e-18,
+      -0.8434402066220643,
+      0,
+      0.12107414902219402,
+      0.9896433567987735,
+      -0.07711729237082424,
+      0,
+      0.8347049973405107,
+      -0.1435479931732089,
+      -0.5316592339748476,
+      0,
+      2.92,
+      0.22,
+      -16.45,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "after": {
+      "calls": 57,
+      "triangles": 644537,
+      "geometries": 106,
+      "textures": 25,
+      "programs": 78,
+      "path": "after/mobile-day-waterline.webp",
+      "sha256": "12b92b3972ad631d21d1beec9699868842ccf6f59b836d932a6b94201c75c947"
+    }
+  },
+  "mobile-day-coop": {
+    "pos": [
+      24.11,
+      2.45,
+      24.57,
+      5.6,
+      1.34
+    ],
+    "level": "low",
+    "minute": 600,
+    "view": [
+      -0.9895049271173004,
+      -8.673617379884035e-19,
+      0.1444991322139552,
+      0,
+      0.014005056675862389,
+      0.9952920396834284,
+      0.09590419245427492,
+      0,
+      -0.14381883603371284,
+      0.09692138950098023,
+      -0.9848463771873801,
+      0,
+      24.11,
+      1.65,
+      2.45,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 40,
+      "triangles": 543563,
+      "geometries": 104,
+      "textures": 34,
+      "programs": 60,
+      "path": "../before/mobile-day-coop.webp",
+      "sha256": "8abced8cad55abaca589a1426d9a3dc6eb0700d8f057abe66baaa6fd0467723a"
+    },
+    "after": {
+      "calls": 37,
+      "triangles": 549121,
+      "geometries": 98,
+      "textures": 24,
+      "programs": 61,
+      "path": "after/mobile-day-coop.webp",
+      "sha256": "8672a86c448599cc3d9f1b6b6b96c5af9812b1c8d141d15975fd22902c8a8361"
+    }
+  },
+  "mobile-day-duck": {
+    "pos": [
+      35.2,
+      6.74,
+      36,
+      12.4,
+      1.9
+    ],
+    "level": "low",
+    "minute": 600,
+    "view": [
+      -0.9901583305553296,
+      0,
+      0.13995170749898597,
+      0,
+      -0.0061149297865717754,
+      0.9990449986705279,
+      -0.043263128239995494,
+      0,
+      -0.13981805343226253,
+      -0.04369314169758222,
+      -0.9892127280332614,
+      0,
+      35.2,
+      1.65,
+      6.74,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 26,
+      "triangles": 429627,
+      "geometries": 109,
+      "textures": 34,
+      "programs": 62,
+      "path": "../before/mobile-day-duck.webp",
+      "sha256": "39533afe60188f26ccad30af830b58acf11615205781e20d10f22752039362c1"
+    },
+    "after": {
+      "calls": 27,
+      "triangles": 435143,
+      "geometries": 103,
+      "textures": 24,
+      "programs": 63,
+      "path": "after/mobile-day-duck.webp",
+      "sha256": "8cd7ffa2e47e026eeb8d74548280d3670267f87dcfbc3b7a30d3c0e62b8e9c85"
+    }
+  },
+  "mobile-day-glass": {
+    "pos": [
+      13.58,
+      7.48,
+      14,
+      10,
+      1.96
+    ],
+    "level": "low",
+    "minute": 600,
+    "view": [
+      -0.9863939238321435,
+      0,
+      0.16439898730535746,
+      0,
+      -0.019803261986250254,
+      0.9927183589236404,
+      -0.1188195719175014,
+      0,
+      -0.16320189288648285,
+      -0.12045853998764203,
+      -0.9792113573188956,
+      0,
+      13.58,
+      1.65,
+      7.48,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 33,
+      "triangles": 519801,
+      "geometries": 93,
+      "textures": 25,
+      "programs": 57,
+      "path": "../before/mobile-day-glass.webp",
+      "sha256": "2dcd825a87270cae9b213f2b7b74465275996cc75317a9ec5135c28dfcb7f723"
+    },
+    "after": {
+      "calls": 32,
+      "triangles": 525293,
+      "geometries": 90,
+      "textures": 19,
+      "programs": 58,
+      "path": "after/mobile-day-glass.webp",
+      "sha256": "5c22051c6fb49a087580bf0d6ffe3e616a19f0108ec4ab628e51c0b75357744b"
+    }
+  },
+  "mobile-night-garden": {
+    "pos": [
+      8.55,
+      -4.7,
+      9,
+      -3,
+      1.38
+    ],
+    "level": "low",
+    "minute": 1260,
+    "view": [
+      -0.966705227861512,
+      0,
+      0.2558925603162823,
+      0,
+      0.038833552774991384,
+      0.9884177938819829,
+      0.14670453270552314,
+      0,
+      -0.252928759938632,
+      0.1517572559631794,
+      -0.9555086486570552,
+      0,
+      8.55,
+      1.65,
+      -4.7,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 71,
+      "triangles": 690657,
+      "geometries": 113,
+      "textures": 35,
+      "programs": 58,
+      "path": "../before/mobile-night-garden.webp",
+      "sha256": "98262c11ebf8bbf35b7c50fa1a9308d9fc59fcf46cd1b5dd258b5d2bb8cc0e39"
+    },
+    "after": {
+      "calls": 65,
+      "triangles": 696335,
+      "geometries": 103,
+      "textures": 24,
+      "programs": 57,
+      "path": "after/mobile-night-garden.webp",
+      "sha256": "7311a82634ee1454046fc6b0c41963327ffd5c71a6359e8f75bfc1105ad1fa61"
+    }
+  },
+  "mobile-night-porch": {
+    "pos": [
+      1.46,
+      -3.5,
+      3.41,
+      -1.1,
+      1.33
+    ],
+    "level": "low",
+    "minute": 1260,
+    "view": [
+      -0.7761140001162654,
+      -6.938893903907228e-18,
+      0.6305926250944658,
+      0,
+      0.06490829228905218,
+      0.9946883734199707,
+      0.07988712897114116,
+      0,
+      -0.6272431525458437,
+      0.10293220964854864,
+      -0.7719915723641151,
+      0,
+      1.46,
+      1.65,
+      -3.5,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 80,
+      "triangles": 778277,
+      "geometries": 114,
+      "textures": 35,
+      "programs": 59,
+      "path": "../before/mobile-night-porch.webp",
+      "sha256": "35e712bc186467cb406ab4a9b60eee206252158855fa796cf3d3982c6c1a6f05"
+    },
+    "after": {
+      "calls": 74,
+      "triangles": 783955,
+      "geometries": 104,
+      "textures": 24,
+      "programs": 58,
+      "path": "after/mobile-night-porch.webp",
+      "sha256": "446e5ab8b530c47c231f39f7747cb8b658e485e57e3a836cf5ef6f28d04b1d8b"
+    }
+  },
+  "mobile-night-market": {
+    "pos": [
+      -10,
+      -5.3,
+      -10,
+      -2.7,
+      1.14
+    ],
+    "level": "low",
+    "minute": 1260,
+    "view": [
+      -1,
+      1.5407439555097887e-33,
+      -1.2246467991473532e-16,
+      0,
+      -2.3572702679280234e-17,
+      0.9812997736355799,
+      0.1924857248285176,
+      0,
+      1.2017456267868353e-16,
+      0.1924857248285176,
+      -0.9812997736355797,
+      0,
+      -10,
+      1.65,
+      -5.3,
+      1
+    ],
+    "fov": 70,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "before": {
+      "calls": 81,
+      "triangles": 653061,
+      "geometries": 116,
+      "textures": 37,
+      "programs": 59,
+      "path": "../before/mobile-night-market.webp",
+      "sha256": "e66c583e7edd2a4b4e4e1e86f16da53aa2024555b6b8a0faf938c9e6f80f6d48"
+    },
+    "after": {
+      "calls": 77,
+      "triangles": 658573,
+      "geometries": 104,
+      "textures": 24,
+      "programs": 58,
+      "path": "after/mobile-night-market.webp",
+      "sha256": "07019cfb9d207ce5602fb168793ef6852d7193c4b390eefe943187896c4aec94"
+    }
+  }
+}

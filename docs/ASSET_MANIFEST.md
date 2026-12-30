@@ -4,7 +4,7 @@
 
 - [Biển](../src/render/signage.ts) dùng 15 biểu tượng Path2D gốc, chữ theo hệ font Mali và font bổ sung đang đóng gói. Atlas Canvas 1024 × 1024 dùng lại ảnh highlandPine. Chi tiết đinh tán và viền khắc vẽ trực tiếp vào từng ô. Dựng lại khi đổi ngôn ngữ hoặc tải xong font, vân gỗ.
 - [Dây thừng](../src/render/Deck.tsx) dùng một tile RGBA 64 × 64 tạo khi khởi tạo, lặp theo độ dài dây. Ván và mặt ngoài công trình dùng lại highlandPine.webp và storePine.webp. Không thêm tệp tải, phụ thuộc hoặc giấy phép bên ngoài. Mã và hình vẽ mới theo quyền dự án.
-- [Ảnh đối chứng](evidence/13.6/README.md) lấy từ cảnh kết xuất trong trình duyệt. Không đưa ảnh QA hay công cụ quan sát vào dist.
+- [Ảnh đối chứng](evidence/13.6/refinement/README.md) lấy từ cảnh kết xuất trong trình duyệt. Bốn WebP trong `Slow-Life-13.6-References.zip` chỉ dùng để đối chiếu, không nhập vào kho hay game. Không đưa ảnh QA hay công cụ quan sát vào dist.
 
 ## 13.5 · Hồ thu nhỏ và nước câu cá
 

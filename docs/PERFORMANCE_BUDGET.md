@@ -2,7 +2,7 @@
 
 ## 13.6 · Chi phí ở biển, bến và công trình
 
-[Bảng và dữ liệu từng góc](evidence/13.6/README.md) chỉ lấy bộ đếm lượt vẽ màn hình khi chụp QA trên SwiftShader. Có thêm hình học đai, chốt và dây, giảm số texture nhờ gộp biển. Giữ nguyên ngân sách và nghĩa vụ đo trên máy thật.
+[Bảng và dữ liệu từng góc](evidence/13.6/refinement/README.md) chỉ lấy bộ đếm lượt vẽ màn hình khi chụp QA trên SwiftShader. Có thêm hình học đai, chốt và dây, giảm số texture nhờ gộp biển. Giữ nguyên ngân sách và nghĩa vụ đo trên máy thật.
 
 ## 13.4 · Chi phí ở các góc đèn và cửa sổ
 

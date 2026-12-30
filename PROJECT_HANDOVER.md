@@ -2,7 +2,7 @@
 
 ## D171 · 13.6 · Rustic Wood & Signage Overhaul
 
-[Phạm vi](phases/13.6-rustic-wood-signage.md) · [Ảnh, QA và chi phí](docs/evidence/13.6/README.md). Nền `3fb9e9a` sau PR #53. Mở review.html trong thư mục bằng chứng để so chữ ban đêm, đai cột và dây trên Low, lớp gỗ mộc ở chuồng với lan can bào mịn. Chưa có ảnh mẫu 13.6 để duyệt độ khớp. Chỉ targeted và QA hình kể cả bước D. Development Acceptance và Release Acceptance PARTIAL. Dừng ở PR chờ duyệt.
+[Phạm vi](phases/13.6-rustic-wood-signage.md) · [Ảnh, QA và chi phí](docs/evidence/13.6/refinement/README.md). Nền `3fb9e9a` sau PR #53. Mở review.html trong thư mục bằng chứng để so chữ ban đêm, đai cột và dây trên Low, lớp gỗ mộc ở chuồng với lan can bào mịn. Đã đối chiếu cả bốn ảnh mẫu. Bằng chứng trước lần rà PR #54 ở [bản đầu](docs/evidence/13.6/README.md). Chỉ targeted và QA hình kể cả bước D. Development Acceptance và Release Acceptance PARTIAL. Dừng ở PR chờ duyệt.
 
 ## D170 · 13.5 · Bản sửa PR #53
 
