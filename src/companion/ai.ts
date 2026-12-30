@@ -8,7 +8,7 @@ import type { Pose } from '../world/navigation'
 import { ButterflyPlay, playSeconds } from './play'
 import { habits, type Habit } from './habits'
 import type { CatBond } from './bond'
-import { catGround, clear, distance, escapePanel, route, type Blocker } from './navigation'
+import { catGround, clear, distance, escapePanel, indoors, route, type Blocker } from './navigation'
 
 export const catSeat = { x:-1.465, z:2.475, y:.641, yaw:-3.34 }
 const launches = [{ x:catSeat.x, z:3.79 }, { x:-1.11, z:3.86 }, { x:-2.35, z:4.11 }, { x:-.76, z:4.07 }]
@@ -21,7 +21,6 @@ export const outings = [
   { x:14, z:.7 }, { x:24.87, z:3.36 }, // garden aisle, chicken yard
   { x:-3.48, z:-10.37 }, { x:.55, z:-17.53 }, // lakeshore, pier
 ]
-const indoors = (p: Point) => Math.abs(p.x) < 5 && p.z > 2 && p.z < 10
 const facing = (a: Point, b: Point) => Math.atan2(b.x-a.x, b.z-a.z)
 const turn = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 const seated = (f: Fixtures) => f.relaxing && !f.rest?.leaving
@@ -56,6 +55,7 @@ export class CatAgent {
   private facing = this.yaw
   private duration = 16
   private seatTime = 0
+  private seatBlocked = false
   private away = false
   private wakeOnLanding = false
   private sitAgain = 0
@@ -169,7 +169,8 @@ export class CatAgent {
   private join(bodies: readonly Body[]) {
     const spots = launches.filter(p => catGround(p.x, p.z, bodies))
     const first = spots.shift()
-    if (!first || !this.go('seat', first, bodies, undefined, spots)) return false
+    this.seatBlocked = !first || !this.go('seat', first, bodies, undefined, spots)
+    if (this.seatBlocked) return false
     this.launch = this.path[0]!
     return true
   }
@@ -294,13 +295,23 @@ export class CatAgent {
       return
     }
     if (this.calling > 0 || (bond.adopted && this.seatTime > 3.2)) {
-      if (this.closed(eye, f)) {
-        if (this.mode !== 'door' && this.mode !== 'wait')
-          this.go('door', indoors(this) ? hallway : threshold, bodies)
-      } else if (this.mode !== (seated(f) ? 'seat' : 'call')) {
-        this.call(eye, f, bodies)
+      const closed = this.closed(eye, f)
+      const visit = seated(f)
+      // A seated player stays put. Once the approach fails, let shelter
+      // finish instead of spending another search on the same blocked seat.
+      const exposed = visit && (sky.rain || sky.night)
+      const shelterFirst = exposed && (closed || this.seatBlocked)
+      if (!shelterFirst) {
+        if (closed) {
+          if (this.mode !== 'door' && this.mode !== 'wait')
+            this.go('door', indoors(this) ? hallway : threshold, bodies)
+        } else if (this.mode !== (visit ? 'seat' : 'call')) {
+          // Plan the fallback on the next decision, never two searches here.
+          const answer = this.call(eye, f, bodies)
+          if (exposed && answer === 'blocked') this.retry = 0
+        }
+        return
       }
-      return
     }
     const canPlay = !sky.night && !sky.rain && !bobber && !seated(f)
     if (this.mode === 'play') {
@@ -496,6 +507,9 @@ export class CatAgent {
       this.calling = 50
       this.retry = this.stalled = this.decision = 0
     }
+    // Reconsider a failed visit when the door moves or a new visit starts.
+    // An explicit call also tries join() immediately.
+    if (!relaxing || !f.door.open || f.door.moving) this.seatBlocked = false
     this.seatTime = relaxing ? this.seatTime+dt : 0
     // A player can get up between two decisions, even on the last step.
     if (this.mode === 'seat' && !relaxing) {

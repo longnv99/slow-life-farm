@@ -1,3 +1,4 @@
+import { entry, picture } from '../world/cabin'
 import { inPond } from '../world/ground'
 import type { Panel } from '../world/fixtures'
 import { buildings, meadowFence, player, type Body, type Point } from '../world/layout'
@@ -125,6 +126,12 @@ export function escapePanel(start: Point, panel: Panel, bodies: readonly Body[],
   return []
 }
 
+function inCabin(x: number, z: number) {
+  return Math.abs(x) < 5 && z > picture.z && z < 10
+}
+
+export const indoors = (p: Point) => inCabin(p.x, p.z)
+
 function inMeadow(x: number, z: number) {
   return Math.abs(x-meadowFence.x) < meadowFence.halfWidth &&
     z >= meadowFence.z && z < meadowFence.z+meadowFence.depth
@@ -150,9 +157,13 @@ export function route(start: Point, goal: Point, bodies: readonly Body[], avoid?
   // budget along the rails. The way out may be in the opposite direction.
   const intoMeadow = inMeadow(goal.x, goal.z)
   const crossGate = intoMeadow !== inMeadow(start.x, start.z)
-  const toPorch = start.x < -5 && start.z > frontWalk.z &&
-    Math.abs(goal.x) < 4.8 && goal.z >= -1.45 && goal.z < 2
-  const fromWalk = toPorch ? distance(frontWalk, goal) : 0
+  // A seat behind the window uses the same walk as the porch. Until
+  // through the doorway, aim for the opening instead of the cushion.
+  const enterCabin = indoors(goal) && !indoors(start)
+  const onPorch = Math.abs(goal.x) < 4.8 && goal.z >= -1.45 && goal.z < picture.z
+  const toPorch = start.x < -5 && start.z > frontWalk.z && (onPorch || enterCabin)
+  const fromDoor = enterCabin ? distance(entry, goal) : 0
+  const fromWalk = toPorch ? distance(frontWalk, enterCabin ? entry : goal) + fromDoor : 0
   const fromGate = toPorch ? toGate + walkLength + fromWalk : crossGate ? distance(meadowFence, goal) : 0
 
   function estimate(x: number, z: number) {
@@ -167,6 +178,8 @@ export function route(start: Point, goal: Point, bodies: readonly Body[], avoid?
       if (x < -5 && z > frontWalk.z)
         return Math.hypot(frontWalk.x-x, frontWalk.z-z) + fromWalk
     }
+    if (enterCabin && !inCabin(x, z))
+      return Math.hypot(entry.x-x, entry.z-z) + fromDoor
     return Math.hypot(goal.x-x, goal.z-z)
   }
 

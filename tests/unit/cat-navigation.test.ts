@@ -709,3 +709,79 @@ it('Bug meadow visit completes a round trip from the porch when called into the 
   expect(cat.mode).toBe('rest')
   expect(distance(cat,home)).toBeLessThan(.05)
 })
+
+function meadowToWindow(open: boolean) {
+  const s = scene()
+  const { cat, eye, f, obstacles, advance } = s
+  f.door.reset(true)
+  Object.assign(eye, { x:-20.3, z:18.7, yaw:0 })
+  expect(cat.call(eye, f, obstacles)).toBe('called')
+  for (let i = 0; i < 45*60 && cat.mode !== 'watch'; i++) advance(dt)
+  expect(cat.mode).toBe('watch')
+  expect(distance(cat, eye)).toBeCloseTo(1.08, 2)
+  // Move only the player. The window camera and radio do not move the
+  // standing collision pose used by the agent during a seated visit.
+  Object.assign(eye, { x:-.66, z:3.79, yaw:-.34, pitch:-.39 })
+  if (!open) expect(f.door.toggle(eye, [])).toBe(true)
+  f.use(bodies.find(b => b.id === 'window-seat')!, eye, [], 1)
+  advance(1)
+  expect(f.relaxing).toBe(true)
+  expect(f.door.moving).toBe(false)
+  return s
+}
+
+it.each([
+  ['rain', true], ['night', true], ['rain', false], ['night', false],
+] as const)('Bug meadow to window in %s with door open=%s', (weather, open) => {
+  const { cat, sky, f, obstacles, advance } = meadowToWindow(open)
+  sky[weather] = true
+  let gate = false, doorway = false, jumped = false, safe = true
+  for (let i = 0; i < 60*60; i++) {
+    const from = { x:cat.x, z:cat.z }
+    advance(dt)
+    if (from.z >= 14 && cat.z < 14) gate = Math.abs(cat.x+29) < 1.1
+    if (from.z <= 2 && cat.z > 2) doorway = true
+    jumped ||= cat.jumping
+    if (cat.onSeat || cat.jumping) continue
+    safe &&= distance(from, cat) <= 2.52*dt + 1e-7 && clear(from, cat, obstacles)
+  }
+  expect(f.door.open).toBe(open)
+  expect(safe).toBe(true)
+  expect(gate).toBe(true)
+  expect(doorway).toBe(open)
+  expect(jumped).toBe(open)
+  if (open) expect(cat).toMatchObject({ x:catSeat.x, z:catSeat.z, onSeat:true, mode:'sleep' })
+  else {
+    expect(cat.mode).toBe(weather === 'night' ? 'sleep' : 'rest')
+    expect(distance(cat, { x:-1.65, z:.77 })).toBeLessThan(.05)
+  }
+})
+
+it('Bug meadow to window rests on the porch when the open doorway is obstructed', () => {
+  const { cat, f, eye, advance, sky, obstacles } = meadowToWindow(true)
+  // A fixture blocks the passage even though the door panel is fully open.
+  obstacles.push({ id:'barrier', kind:'fixture', x:2.18, z:2, w:2, d:.25, h:1 })
+  sky.rain = true
+  advance(45)
+  expect(f.door.open).toBe(true)
+  expect(cat.mode).toBe('rest')
+  expect(distance(cat, { x:-1.65, z:.77 })).toBeLessThan(.05)
+  const rested = cat.elapsed
+  advance(15)
+  expect(cat.mode).toBe('rest')
+  expect(cat.elapsed - rested).toBeCloseTo(15)
+  obstacles.pop()
+  expect(cat.call(eye, f, obstacles)).toBe('called')
+  advance(15)
+  expect(cat.onSeat).toBe(true)
+})
+
+it('Bug meadow to window resumes a seated visit when the door reopens during rain', () => {
+  const { cat, f, eye, advance, sky } = meadowToWindow(false)
+  sky.rain = true
+  advance(40)
+  expect(cat.mode).toBe('rest')
+  expect(f.door.toggle(eye, [])).toBe(true)
+  advance(18)
+  expect(cat).toMatchObject({ x:catSeat.x, z:catSeat.z, onSeat:true, mode:'sleep' })
+})

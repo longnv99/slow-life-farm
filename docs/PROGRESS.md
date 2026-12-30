@@ -75,6 +75,8 @@
 
 [Bug vờn bướm](evidence/13.3/bug/README.md) trên nền `80a7843` sau PR #50. Đã kiểm phản ứng hai chiều, ngắt khi chăm mèo và Giảm chuyển động. Đã sửa [đường qua cổng đồng cỏ](evidence/13.3/bug/home.md) khi gọi Bug và khi Bug về hiên trú mưa hoặc ngủ. Development Acceptance và Release Acceptance giữ PARTIAL.
 
+[PR #51 · Từ đồng cỏ đến ghế cửa sổ](evidence/13.3/bug/seat.md) · Bug qua cửa đang mở để lên ghế. Khi mưa hoặc trời tối mà lối vào bị chặn, Bug nghỉ ở hiên. Đạt 31 ca targeted. Hiệu năng thiết bị thật UNVERIFIED.
+
 ### 13.2 · Instant Camera & Memory Album
 
 [D165](DECISIONS.md#d165) · [Cách chơi và tiêu chí](../phases/13.2-instant-camera.md) · [Ảnh, clip, QA theo phạm vi và giới hạn](evidence/13.2/README.md). Chụp tại chỗ bằng máy ảnh số 7, ghi chú, tải PNG, dán vào sổ và treo ảnh trong nhà. Ảnh theo hồ sơ, chỉ lưu trên thiết bị. Development Acceptance chờ review. Release PARTIAL, chưa kiểm máy thật.
