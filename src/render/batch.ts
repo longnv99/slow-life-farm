@@ -1,6 +1,7 @@
 import { awning, canopy } from '../world/shelter'
 import { chimney, entry, ivyPot, mattress, picture, sash } from '../world/cabin'
 import { woodMap } from './wood'
+import { signboards, type Sign } from './signage'
 import grain from './highlandPine.webp'
 import { pond } from '../world/ground'
 import { timberSection } from './timber'
@@ -84,9 +85,12 @@ export function createMaps(pending: Array<() => void>) {
   return { wood, pine: pineTexture(), soil: tile(512, paintSoil) }
 }
 
-export type Maps = ReturnType<typeof createMaps>
+export type Maps = ReturnType<typeof createMaps> & { signs?: MeshStandardMaterial }
 
-type Instance = { matrix: Matrix4; color: Color; bind?: (mesh: InstancedMesh, index: number) => void }
+// Grade and optional outward axis, packed into three signed bytes per plank.
+type Finish = readonly [number, number, number]
+const grades = { plain: 0, smooth: 1, rough: 2 }
+type Instance = { finish?: Finish; matrix: Matrix4; color: Color; bind?: (mesh: InstancedMesh, index: number) => void }
 
 // A moving prop can share the scenery draws. Upload just its contiguous
 // instances when the pivot changes, keeping each part's original local pose.
@@ -124,10 +128,18 @@ type Shape =
   | 'blade'
 
 export class Batch {
+  signs: Sign[] = []
   group = new Group()
   private paint = new Object3D()
   private buckets = new Map<Shape, Instance[]>()
   random = generator(583)
+
+  private finishGrade: Finish = [0,0,0]
+
+  // Wall boards can be shared with the room. Keep their inward faces untreated.
+  finishWood(grade: keyof typeof grades, outwardX = 0, outwardZ = 0) {
+    this.finishGrade = [grades[grade], outwardX, outwardZ]
+  }
 
   constructor(readonly maps: Maps) {}
 
@@ -161,6 +173,7 @@ export class Batch {
     this.paint.updateMatrix()
     if (!this.buckets.has(shape)) this.buckets.set(shape, [])
     const item: Instance = { matrix: this.paint.matrix.clone(), color: new Color(color).multiplyScalar(tint) }
+    if (shape === 'plank') item.finish = this.finishGrade
     this.buckets.get(shape)!.push(item)
     return item
   }
@@ -189,7 +202,7 @@ export class Batch {
       shader.uniforms.openingsLight = light?.openingsLight ?? { value: [0,0,0] }
       shader.uniforms.contactMap = { value: contact?.map ?? null }
       shader.uniforms.walker = contact?.feet ?? { value: [0,0,0,0] }
-      shader.vertexShader = 'attribute float exposure; varying vec3 timber; varying float exposed;\n' + shader.vertexShader.replace(
+      shader.vertexShader = 'attribute vec3 finishWood; varying vec2 milling; attribute float exposure; varying vec3 timber; varying float exposed;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', `#include <begin_vertex>
         timber = (instanceMatrix*vec4(position,1.)).xyz;
         vec3 span = vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
@@ -197,11 +210,31 @@ export class Batch {
         // Round stock has a non-negative UV island offset by two in U.
         vec2 cut = abs(normal.x) > .99 ? local.yz : vec2(local.x,local.y+local.z);
         if (uv.x > 1.5) cut = vec2(local.y,(uv.x-2.)*span.x*3.14);
-        vMapUv = cut*vec2(.42,.84) + fract(float(gl_InstanceID)*vec2(.317,.583));
+        vec2 offset = fract(float(gl_InstanceID)*vec2(.317,.583));
+        milling = vec2(0.);
+        // A flat bevel is a separate face on the shared extrusion. Polish the
+        // arris, darken the thirsty cut ends, stagger the scale between boards.
+        vec2 outward = finishWood.yz;
+        vec2 facing = (mat3(instanceMatrix)*normal).xz;
+        if (finishWood.x > 0. && (dot(outward,outward) == 0. || dot(facing,outward) > .001)) {
+          float edge = step(.1,abs(normal.y*normal.z));
+          float foot = 1.-smoothstep(.04,.49,timber.y);
+          milling = vec2(finishWood.x, edge*.26 - abs(normal.x)*.25 - foot*.12);
+          cut *= vec2(.74+.28*offset.x, .86+.3*offset.y);
+        }
+        vMapUv = cut*vec2(.42,.84) + offset;
         exposed = exposure;`)
-      shader.fragmentShader = 'uniform vec3 dayRay; uniform vec4 conditions; uniform vec4 room, lanternLevels; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
+      shader.fragmentShader = 'varying vec2 milling; uniform vec3 dayRay; uniform vec4 conditions; uniform vec4 room, lanternLevels; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
         shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           roughnessFactor += (.63 - sampledDiffuseColor.g)*.19;
+          // Reuse the linear pine sample. More open pores and stronger latewood
+          // on sawn stock, a satin finish on the handrail and planed joinery.
+          if (milling.x > 0.) {
+            float grain = clamp(sampledDiffuseColor.g-.63,-.34,.24);
+            float rough = milling.x-1.;
+            diffuseColor.rgb *= max(.18,1.+milling.y + grain*(1.15+rough*.88));
+            roughnessFactor += -.16 + rough*.26 - grain*.35;
+          }
           float weather = exposed;
           // One tread straddles the drip line. Use the same footprint as rain
           // and audio instead of the plank's centre sample.
@@ -508,6 +541,12 @@ export class Batch {
         } else if (wetness) mask[0] = 255
         geo.setAttribute('exposure',new InstancedBufferAttribute(mask,1,true,shelter ? 1 : items.length))
       }
+      if (shape === 'plank' || shape === 'log') {
+        const painted = items.some(item => item.finish?.[0])
+        const finish = new Int8Array(painted ? items.length * 3 : 3)
+        if (painted) items.forEach((item, i) => finish.set(item.finish!, i*3))
+        geo.setAttribute('finishWood',new InstancedBufferAttribute(finish,3,false,painted ? 1 : items.length))
+      }
       mesh.name = shape
       for (const [i, item] of items.entries()) {
         mesh.setMatrixAt(i, item.matrix)
@@ -534,6 +573,10 @@ export class Batch {
         region.push(item)
       }
       for (const region of regions.values()) add(shape, region, geo, mat)
+    }
+    if (this.signs.length) {
+      this.group.add(signboards(this.signs, this.maps))
+      this.signs.length = 0
     }
     // Instance buffers and BatchJoint now own their own copies.
     this.buckets.clear()

@@ -33,7 +33,7 @@ export function timberSection() {
 
 // Moving assemblies bake metre UVs once, so the grain stays with its joint.
 export class Millwork extends Parts {
-  board(color: string, x: number, y: number, z: number, w: number, h: number, d: number) {
+  board(color: string, x: number, y: number, z: number, w: number, h: number, d: number, rz = 0) {
     const g = timberSection()
     const vertical = h > w && h >= d, deep = d > w && d > h
     const length = vertical ? h : deep ? d : w
@@ -47,14 +47,25 @@ export class Millwork extends Parts {
     }
     if (vertical) g.rotateZ(Math.PI/2)
     if (deep) g.rotateY(-Math.PI/2)
-    this.add(g,color,x,y,z,w,h,d)
+    this.add(g,color,x,y,z,w,h,d,0,0,rz)
   }
 
-  build(parent: Group, map: Texture | null) {
+  build(parent: Group, map: Texture | null, finish?: 'rough' | 'front' | 'back') {
+    // Bake wear into moving stock before merging. Leave the room side of
+    // the door (-Z exterior) and the rear shutter (+Z exterior) untouched.
+    if (finish) for (const piece of this.pieces) {
+      const colors = piece.getAttribute('color'), p = piece.getAttribute('position')
+      for (let i=0; i<colors.count; i++) {
+        if (finish !== 'rough' && p.getZ(i)*(finish === 'front' ? -1 : 1) <= 0) continue
+        const bevel = Math.floor(i/4)%2 === 1
+        const tone = i >= 32 ? .69 : bevel ? 1.38 : .94
+        colors.setXYZ(i,colors.getX(i)*tone,colors.getY(i)*tone,colors.getZ(i)*tone)
+      }
+    }
     const mesh = this.finish(parent)
     mesh.material.map = mesh.material.bumpMap = map
     mesh.material.bumpScale = .0045
-    mesh.material.roughness = .75
+    mesh.material.roughness = finish === 'rough' ? .87 : .75
     return mesh
   }
 }

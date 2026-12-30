@@ -33,8 +33,8 @@ export function joinery(group: Group, map: Texture | null) {
   function plate(x: number,y: number,z: number,w: number,h: number,d: number,color: string,angle=0) {
     metal.add(new BoxGeometry(),color,x,y,z,w,h,d,0,0,angle)
   }
-  function finish(x: number, y: number) {
-    const panel = wood.build(group,map)
+  function finish(x: number, y: number, exterior?: 'front' | 'back') {
+    const panel = wood.build(group,map,exterior)
     // Polished edges catch the light near the grip, darkening at the
     // seated fitting. One shader shared by all three moving wood joints.
     meshWear(panel.material, x, y)
@@ -90,7 +90,7 @@ export function joinery(group: Group, map: Texture | null) {
       metal.add(new CylinderGeometry(.024,.024,.014,12),brass,-.92,y+s*.11,0,1,1,1)
     }
   }
-  const door = finish(.68,1.17)
+  const door = finish(.68,1.17,'front')
   door.scale.x = -1 // hinge on the right of the lake view
   const pane = new Mesh(new PlaneGeometry(1.42,.99),new MeshBasicMaterial({
     side:DoubleSide, color:'#bbdedf', transparent:true, opacity:.085, depthWrite:false,
@@ -118,7 +118,7 @@ export function joinery(group: Group, map: Texture | null) {
     }
     metal.add(new CylinderGeometry(.017,.017,.255,12),brass,-.67,.65,s*.099,1,1,1)
   }
-  const shutter = finish(-.67,.65)
+  const shutter = finish(-.67,.65,'back')
 
   wood.board(honey,0,.16,0,1.38,.31,.068)
   wood.board('#945331',0,.025,.3,1.37,.05,.58)

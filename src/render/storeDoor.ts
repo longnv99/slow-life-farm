@@ -33,11 +33,17 @@ function timber(side: number) {
       for (const [s,t,h] of [a,b,c,d]) {
         const across = s-width/2
         const along = t+across*shear
-        xyz.push(side*(pivot-u-(du*along+dy*across)/length), y+(dy*along-du*across)/length, z+h)
+        const height = y+(dy*along-du*across)/length
+        xyz.push(side*(pivot-u-(du*along+dy*across)/length), height, z+h)
         uv.push((left+2.5+(plank?83:43)*(strip===21 && side<0 ? 1-s/width : s/width))/1024,
           (bottom+2.5+(plank?507:1019)*(flip?1-t/length:t/length))/1024)
-        const tone = light*tint
-        colors.push(tone,tone,tone)
+        // Only age the outward face. Rain splash mutes the foot, and the
+        // projecting edges lose more of their red stain than recessed stock.
+        const outside = z+h < 0
+        const splash = outside ? Math.max(0,1-height/.54) : 0
+        const rubbed = outside && light>1 ? .17 : 0
+        const tone = light*tint*(1-.32*splash+rubbed)
+        colors.push(tone,tone*(1+.12*splash+rubbed*.55),tone*(1+.27*splash+rubbed))
       }
       for (const i of side < 0 ? [0,1,2,0,2,3] : [0,2,1,0,3,2]) indices.push(first+i)
     }
