@@ -4,12 +4,12 @@ import {
 } from 'three'
 import { groundAt } from '../../world/ground'
 import { entry } from '../../world/cabin'
+import { biteStart, biteInterval } from '../../companion/voice'
 
 const { lerp, smoothstep } = MathUtils
 
 // Five small mouthfuls, from the cat's right to its left and back to centre.
 // One clock drives the jaw, the head's lateral reach and each disappearing pair.
-export const biteStart = 1.1, biteInterval = .31
 export const biteX = (t: number) => -.046 * Math.cos(Math.PI * (t-biteStart) / (2*biteInterval))
 // Landing x/z (cat frame), then across and along the cupped palm (hand frame).
 // The front row rolls out first. The thumb occupies the upper inside corner.
@@ -20,6 +20,7 @@ const scatter = [
   [-.054,.306,.011,.013],
 ] as const
 const spacing = .022
+const flightTime = (i: number) => .425+.012*(i%3)
 export const firstDrop = .48, lastDrop = firstDrop + spacing*(scatter.length-1)
 const palette = ['#c57432','#fac063','#984520','#d99749','#b25b28'].map(hex => new Color(hex))
 
@@ -45,7 +46,7 @@ export function createKibble(root: Group) {
   const inPalm = new Matrix4()
   const origins = scatter.map(() => new Vector3())
   let spillAt = Infinity
-  let last = Infinity, lastYaw = NaN, lastX = NaN, lastZ = NaN
+  let last = -1, lastYaw = NaN, lastX = NaN, lastZ = NaN
   root.add(mesh)
 
   function update(elapsed: number, feedYaw: number, palm?: Object3D) {
@@ -94,7 +95,7 @@ export function createKibble(root: Group) {
         origin.set(.009-.025*slide,row[2]*(1-.25*slide),lerp(row[3],-.09,slide)).applyMatrix4(inPalm)
       }
       const t = elapsed-release
-      const duration = .425+.012*(i%3)
+      const duration = flightTime(i)
       const radius = (.0075+.0007*(i%3)) * (1-eaten)
       const ground = floor[i]!+.61*radius
       const land = t-duration
@@ -133,5 +134,9 @@ export function createKibble(root: Group) {
     geometry.dispose()
     mesh.material.dispose()
   }
-  return {mesh,update,dispose}
+  return {
+    mesh,update,dispose,
+    // One short scatter covers the whole handful. A tool swap can release it early.
+    get landing() { return last < 0 ? undefined : Math.min(firstDrop,spillAt) + flightTime(0) },
+  }
 }

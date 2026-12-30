@@ -69,6 +69,8 @@
 
 [PR #47 · Rải hạt cho Bug](evidence/13.1/hand-feed.md) · Tay phải nâng hạt, xoay cổ tay, mở ngón rồi thu về. Hạt đã thả tiếp tục rơi khi xoay nhìn. Đạt 9 ca riêng biệt sau kiểm lại. Có clip góc nhìn thứ nhất và ảnh Low giả lập chạm ngang.
 
+[Âm thanh cho ăn](evidence/13.1/hand-feed.mp4) · Phiên `crunch47` đạt 9 ca có lọc. Đã xác nhận một đợt hạt rơi và năm tiếng nhai theo hàm ở khoảng cách 2,3 m trên Mobile Low giả lập. Chưa kiểm loa điện thoại thật.
+
 [Hotfix sau PR #46](evidence/13.1/arrival.md) · Bug đi vòng chân đèn, đổi đích đến ghế khi được gọi rồi người chơi ngồi xuống, vẫy đuôi khi chào và ăn từng cặp hạt. Đạt 23 ca có lọc. Cảnh cận Low thêm một lượt vẽ khi thấy hạt. Chưa đo GPU trên máy thật.
 
 [Hotfix PR #46](evidence/13.1/hotfix.md) · Bug né cánh cửa và tìm điểm tiếp cận khác khi được gọi. Sửa khôi phục nhận nuôi nếu ghi kho lỗi, căn nút Pause trên điện thoại, tách tiếng mèo trong nhà và dùng lại bộ đệm rừ rừ. Đạt 15 ca unit và một luồng Chromium có lọc, giữ kết quả chẩn đoán ban đầu.

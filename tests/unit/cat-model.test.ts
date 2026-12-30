@@ -472,6 +472,23 @@ it('13.1 feeding hand releases into the world without dragging food on camera tu
   dispose()
 })
 
+it('13.1 meal audio uses the real first landing even when a tool spills a handful early',()=>{
+  const {pet,render,piece,dispose} = feedingScene(false,true)
+  expect(pet.landing).toBeUndefined()
+  render(.08)
+  render(.16)
+  render(.22)
+  expect(pet.landing).toBeCloseTo(.905)
+  render(.32,1)
+  expect(pet.landing).toBeCloseTo(.745)
+  render(.7,1)
+  const falling = piece(0).y
+  render(.745,1)
+  expect(piece(0).y).toBeLessThan(falling)
+  expect(piece(0).y-land.level).toBeLessThan(.02)
+  dispose()
+})
+
 it('13.1 greeting and kibble scatters toward the mouth, bounces on the porch and follows five bites', () => {
   const {pet,cat,meal,piece,render,dispose} = feedingScene()
   const skin = pet.root.children.find(child => child instanceof SkinnedMesh)!

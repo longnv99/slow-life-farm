@@ -429,9 +429,11 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     if (camera instanceof PerspectiveCamera) {
       const cat = session.cat
       const bySeat = session.fixtures.relaxing && cat.onSeat
-      const near = bySeat || (cat.x-eye.x)**2 + (cat.z-eye.z)**2 < 5
+      const distanceSq = (cat.x-eye.x)**2 + (cat.z-eye.z)**2
+      const near = bySeat || (cat.mode === 'eat' ? distanceSq <= player.reach**2 : distanceSq < 5)
       const mouth = blocked || opening || !near ? sound.catSound(0) : sound.catSound(
-        cat.petTime < 2.6 ? .13 : bySeat && cat.mode === 'sleep' ? .054 : 0, cat, session.time)
+        cat.petTime < 2.6 ? .13 : bySeat && cat.mode === 'sleep' ? .054 : 0, cat, session.time,
+        cat.mode === 'eat' ? pet.landing : undefined)
       const meal = pet.update(cat, camera, profile.level, session.time, mouth)
       // The pending decision pauses simulation. Only the view model lifts the fish.
       const showCatch = line.phase === 'Caught' && !document.hidden

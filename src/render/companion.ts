@@ -2,7 +2,8 @@ import { Quaternion, Vector3, type Texture, type PerspectiveCamera } from 'three
 import type { CatAgent } from '../companion/ai'
 import { land } from '../world/layout'
 import { createCatModel } from './cat'
-import { biteStart, createKibble } from './cat/kibble'
+import { createKibble } from './cat/kibble'
+import { biteStart } from '../companion/voice'
 import type { Level } from './adaptive'
 
 export function companion(mesh: ArrayBuffer, coat: Texture) {
@@ -53,5 +54,5 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
     food?.dispose()
     model.dispose()
   }
-  return {root, head:model.head, update, dispose}
+  return {root, head:model.head, update, dispose, get landing() { return food?.landing }}
 }

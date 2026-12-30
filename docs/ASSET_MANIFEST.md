@@ -4,6 +4,7 @@
 
 **CAT-13.1 · Bug** là mèo mướp cam do Slow Life tạo cho game. [Ghi công trong game](../public/credits.txt).
 
+- [Hạt rơi và tiếng nhai](../src/audio/ginger-meal.mp3) tạo riêng bằng OpenAI Sound. Chọn một đợt hạt nảy trên gỗ và năm nhịp nhai, lọc tạp âm, tách từng tiếng, thêm các nhịp nảy nhẹ và cân âm. MP3 mono 24 kHz, 64 kb/s, 12.716 byte. [Trình phát](../src/audio/catMeal.ts) dùng chung một bộ đệm trong phiên âm thanh. [Clip và kết quả kiểm tra](evidence/13.1/hand-feed.md).
 - Dựng lưới mới trong Blender bằng cách nối các tiết diện nội suy theo đường cong Catmull–Rom. Tạo hình tai và phần nhô của mõm trực tiếp trên lưới. Tạo UV mới, vẽ vằn cam, yếm và chân màu kem và các nét lông theo chiều mọc. [Bản đồ màu](../src/render/cat/ginger.webp) sRGB 768 × 768 WebP, 114.908 byte.
 - [Lưới](../src/render/cat/bug.bin) 144.036 byte. Từ 20.520 tam giác trong Blender, rút gọn ngoại tuyến bằng meshoptimizer có xét pháp tuyến và UV. Ba mức gần, giữa và xa dùng chung 4.330 đỉnh với các bộ chỉ mục tương ứng 8.308, 3.050 và 1.100 tam giác. [Bộ đọc](../src/render/cat/body.ts) ghép [mặt và phụ kiện](../src/render/cat/face.ts) vào cùng lưới hoạt ảnh 50 xương. [Các động tác lúc nghỉ](../src/render/cat/habits.ts) tách chuyển động lưỡi khỏi hàm bằng một xương gắn vào các đỉnh có sẵn. [Chi phí so với 49 xương](evidence/13.1/habits.md).
 - [Chân dung Ginger](../src/ui/ginger-portrait.webp) dùng cho bảng chăm sóc, render riêng từ cùng lưới trong Blender, nền trong suốt, WebP 160 × 160, 7.078 byte. Biểu tượng bát ăn, ngôi nhà, tim và bút vẽ bằng SVG nội tuyến.

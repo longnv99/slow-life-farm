@@ -1,5 +1,6 @@
 import { createPurrBuffer, purr } from './purr'
 import { CatVoice } from './catVoice'
+import { CatMeal } from './catMeal'
 import type { CatAgent } from '../companion/ai'
 import { meowMouth } from '../companion/voice'
 import { MenuMusic } from './menuMusic'
@@ -52,11 +53,13 @@ export class FarmAudio {
   private rumbleBuffer?: AudioBuffer
   private rumble?: ReturnType<typeof purr>
   private catVoice?: CatVoice
-  catSound(volume: number, cat?: CatAgent, time = 0) {
+  private meal?: CatMeal
+  catSound(volume: number, cat?: CatAgent, time = 0, landing?: number) {
     if (!cat || this.muted || !this.mix.sfx || !this.bus || this.context?.state !== 'running') {
       this.rumble?.(0)
       delete this.rumble
       this.catVoice?.stop()
+      this.meal?.stop()
       return cat?.mode === 'watch' ? meowMouth(cat.replyTime-.28) : 0
     }
     // The herd bus follows outdoor exposure at the listener. Switch only
@@ -76,6 +79,10 @@ export class FarmAudio {
       this.rumble(0)
       delete this.rumble
     }
+    if (cat.mode === 'eat') {
+      this.meal ??= new CatMeal(this.context,this.catOutput)
+      this.meal.update(cat,landing)
+    } else this.meal?.stop()
     this.catVoice ??= new CatVoice(this.context,this.catOutput)
     return this.catVoice.update(cat,time)
   }
@@ -195,6 +202,7 @@ export class FarmAudio {
     delete this.context
     delete this.prepared
     delete this.catVoice
+    delete this.meal
     delete this.noise
     delete this.feet
     delete this.bus

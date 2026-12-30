@@ -1,10 +1,10 @@
 import {
   BufferAttribute, Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, type Texture, Vector3,
 } from 'three'
-import { biteStart, biteInterval, biteX, lastDrop } from './kibble'
+import { biteX, lastDrop } from './kibble'
 import { RestMotion } from './habits'
 import type { Habit } from '../../companion/habits'
-import { breathPhase } from '../../companion/voice'
+import { biteInterval, bites, biteStart, breathPhase } from '../../companion/voice'
 import { pulse, tau } from '../animalMotion'
 import { body } from './body'
 import { collar, face } from './face'
@@ -93,7 +93,7 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
     eat = feeding ? MathUtils.smoothstep(elapsed,lastDrop+.05,biteStart-.025) * (1 - MathUtils.smoothstep(elapsed,2.4,2.6))
       : damp(eat, 0, 7, blend)
     const seek = feeding && eat ? eat * biteX(elapsed) : 0
-    const chew = feeding && elapsed > biteStart-.13 && elapsed < biteStart+4*biteInterval+.13
+    const chew = feeding && elapsed > biteStart-.13 && elapsed < biteStart+(bites-1)*biteInterval+.13
       ? Math.max(0, Math.cos(tau*(elapsed-biteStart)/biteInterval)) : 0
     walk = damp(walk, +moving, 16, blend)
     run = damp(run, +(pose === 'run'), 12, blend)

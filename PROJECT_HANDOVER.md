@@ -6,7 +6,7 @@ Nhánh `feature/13.1-black-cat-companion` từ `bfc2f5f` sau PR #45, hướng t�
 
 [Hotfix sau PR #46](docs/evidence/13.1/arrival.md) từ `main` tại `57f89cd`. Giữ kiểm tra cả đoạn khi đi sát góc vật cản. Lời gọi đang diễn ra chuyển sang ghế khi người chơi ngồi xuống.
 
-[PR #47 · Rải hạt bằng tay](docs/evidence/13.1/hand-feed.md). Trong `Lake.tsx`, cập nhật mèo trước để lấy điểm vuốt, sau đó cập nhật bàn tay rồi mới đặt hạt. [Kibble](src/render/cat/kibble.ts) giữ điểm thả riêng cho từng hạt khi quay nhìn. Dùng chung đồng hồ bữa ăn cho cổ tay, cúi đầu và nhai.
+[PR #47 · Rải hạt bằng tay](docs/evidence/13.1/hand-feed.md). Trong `Lake.tsx`, cập nhật mèo trước để lấy điểm vuốt, sau đó cập nhật bàn tay rồi mới đặt hạt. [Kibble](src/render/cat/kibble.ts) giữ điểm thả riêng cho từng hạt khi quay nhìn và cho biết lúc hạt đầu chạm đất. [Âm thanh bữa ăn](src/audio/catMeal.ts) dùng mốc đó cho tiếng rơi và dùng chung [nhịp hàm](src/companion/voice.ts) cho năm tiếng nhai.
 
 [Hotfix PR #46](docs/evidence/13.1/hotfix.md) xử lý cửa kẹt ở 57,87%, gọi mèo ở bến và khôi phục quan hệ khi giao dịch kho không lưu được. Khi sửa Pause trên điện thoại, giữ nền nút 36 px trong vùng chạm 44 px. Trong cabin, tiếng mèo dùng SFX trực tiếp. Bộ đệm rừ rừ dùng lại trong cùng phiên âm thanh. Giữ world v6.
 

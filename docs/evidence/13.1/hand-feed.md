@@ -1,6 +1,6 @@
 # 13.1 · Rải hạt cho Bug bằng tay
 
-[Xem video trong cabin, 5,3 giây](hand-feed.mp4) · [PR #47](https://github.com/longnv99/slow-life-farm/pull/47) · Nền `6fbd30b`
+[Nghe tiếng hạt rơi và Bug nhai trong cabin, 5,3 giây](hand-feed.mp4) · [PR #47](https://github.com/longnv99/slow-life-farm/pull/47)
 
 | Tay phải nâng hạt ở 0,30 giây | Hạt trượt qua các ngón ở 0,57 giây |
 |---|---|
@@ -14,7 +14,29 @@ Chọn bàn tay, nhìn xuống Bug trên sàn, mở bảng chăm sóc rồi ch�
 
 Dùng lại tay hiện có và một `InstancedMesh` tối đa 200 tam giác của PR #47. Không thêm lưới, vật liệu, bóng hay lượt vẽ riêng cho động tác tay. Tái sử dụng ma trận đổi hệ tọa độ và mười vị trí thả. Khi quay lưng, hạt còn trên tay vẫn được cập nhật, xương mèo ngoài khung tiếp tục được bỏ qua. Khi hạt đã rơi, áp dụng lại kiểm tra tầm nhìn thông thường.
 
-## Kiểm thử có lọc
+## Âm thanh bữa ăn · Từ `ee2310d`
+
+[Hiệu ứng bữa ăn](../../../src/audio/catMeal.ts) dùng một tệp MP3 mono 12.716 byte, giải mã một lần khi cần. Cả nắm hạt dùng chung một tiếng rơi ngắn theo mốc chạm đất đầu tiên, kể cả khi chuyển dụng cụ làm rơi hạt sớm. Trên cỏ và đất, tiếng rơi nhỏ hơn trên gỗ và đá. Năm tiếng nhai khác nhau bắt đầu khi hàm khép lại. Tắt SFX, tạm dừng, đi xa hoặc ngắt bữa ăn đều dừng tiếng đang phát. Nếu tệp tải chậm, bỏ qua những nhịp đã qua. Nếu tải lỗi, thử lại ở bữa sau.
+
+Trong Chromium giả lập chạm ngang 844 × 390, Low, người chơi ở `x=1.70, z=4.90`, Bug ở `x=1.70, z=2.60`. Mở bảng rồi chạm **Cho ăn**. Ở 2,30 m, ngoài ngưỡng âm thanh cũ khoảng 2,24 m, Web Audio ghi nhận đủ 6 lần phát. Chỉ bữa ăn dùng tầm tương tác 2,50 m. Mô phỏng tiến từng khung 1/30 giây. Thời điểm dưới đây tính từ đầu bữa ăn.
+
+| Sự kiện | Mốc hình ảnh (giây) | Lệnh phát trong game (giây) |
+|---|---|---|
+| Hạt đầu chạm gỗ | 0,905 | 0,933 |
+| Hàm mở tối đa rồi khép | 1,100 · 1,410 · 1,720 · 2,030 · 2,340 | 1,133 · 1,433 · 1,733 · 2,067 · 2,367 |
+
+Clip giữ nguyên luồng hình H.264 của bản trước. Dùng lại 159 khung thời gian đã ghi để dựng âm thanh bằng `FarmAudio` và `OfflineAudioContext` trong Chromium. Mức tổng 80, môi trường 75 và SFX 70. So với cùng nền mưa trước khi thêm hiệu ứng, mức RMS riêng của tiếng nhai thấp hơn nền khoảng 8,9 dB trong 1,5 giây nhai. Bản AAC xuất ra đạt đỉnh −7,3 dBFS. Đã nghe lại clip. Chưa kiểm độ trễ âm thanh và mức nghe trên loa điện thoại thật.
+
+Phiên `crunch47` dùng `npm run test:targeted -- --session crunch47 --workers 1 --suite tests/unit/<tệp>.test.ts --name '<bộ lọc>' --reason '<lý do>'`. Đạt 9/9 ca qua 4 lượt. ESLint và kiểm tra kiểu TypeScript theo tệp đạt trên 9 tệp TS/TSX thay đổi.
+
+| Tệp | Bộ lọc | Lượt | Đạt |
+|---|---|---|---:|
+| cat-interaction | `13.1 meal audio` | `En38HC` | 5 |
+| cat-model | `13.1 meal audio` | `Q5j4zb` | 1 |
+| cat-model | `13.1 greeting and kibble scatters` | `4dAbUc` | 1 |
+| cat-interaction | `13.1 hotfix audio` | `eAjmR6` | 2 |
+
+## Kiểm thử động tác tay · Từ `6fbd30b`
 
 Phiên `hand47` dùng `npm run test:targeted -- --session hand47 --workers 1 --suite tests/unit/<tệp>.test.ts --name '<bộ lọc>' --reason '<lý do>'`. Mã lượt bỏ tiền tố `run-`.
 

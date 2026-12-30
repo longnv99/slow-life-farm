@@ -168,6 +168,138 @@ function catGraph(audio = new FarmAudio()) {
   return {audio,bus,context,gains,sources}
 }
 
+it.each([20,60])('13.1 meal audio follows floor contact and five closing bites once each at %i Hz',async hz=>{
+  const {audio,bus,context,gains,sources} = catGraph()
+  try {
+    const cat = new CatAgent({adopted:true,bond:70})
+    audio.catSound(0,cat)
+    await vi.waitFor(()=>expect(context.decodeAudioData).toHaveBeenCalledOnce())
+    cat.feed()
+    audio.catSound(0,cat)
+    await vi.waitFor(()=>expect(context.decodeAudioData).toHaveBeenCalledTimes(2))
+    for (let frame=1;frame<=2.6*hz;frame++) {
+      cat.elapsed = frame/hz
+      context.currentTime = 4 + cat.elapsed
+      audio.catSound(0,cat,frame/hz,.905)
+      audio.catSound(0,cat,frame/hz,.905)
+    }
+    expect(sources).toHaveLength(6)
+    expect(gains[0]!.connect).toHaveBeenCalledExactlyOnceWith(bus.sfx)
+    const cuts = new Set<number>()
+    for (const [i,source] of sources.entries()) {
+      expect(source.buffer).toBe(sources[0]!.buffer)
+      const [at,offset] = source.start.mock.calls[0]!
+      cuts.add(offset)
+      const contact = i ? 1.1 + (i-1)*.31 : .905
+      expect(at-4).toBeGreaterThanOrEqual(contact)
+      expect(at-4).toBeLessThan(contact+.015+1/hz)
+      expect(gains[i+1]!.connect).toHaveBeenCalledWith(gains[0])
+      source.onended!()
+      expect(source.disconnect).toHaveBeenCalledOnce()
+      expect(gains[i+1]!.disconnect).toHaveBeenCalledOnce()
+    }
+    expect(cuts.size).toBe(6)
+  } finally { audio.dispose();vi.unstubAllGlobals() }
+})
+
+it('13.1 meal audio handles an early spill, softer ground and a missing handful without reloading',async()=>{
+  const {audio,context,gains,sources} = catGraph()
+  try {
+    const cat = new CatAgent()
+    cat.feed()
+    audio.catSound(0,cat)
+    await vi.waitFor(()=>expect(context.decodeAudioData).toHaveBeenCalledTimes(2))
+    function pour(landing?: number) {
+      cat.feed()
+      for (let i=0;i<=20;i++) {
+        cat.elapsed = i*.05
+        context.currentTime += .05
+        audio.catSound(0,cat,context.currentTime,landing)
+      }
+    }
+    pour()
+    expect(sources).toHaveLength(0)
+    pour(.725)
+    expect(sources).toHaveLength(1)
+    expect(sources[0]!.start.mock.calls[0]![0]).toBeCloseTo(5.85,5)
+    const hard = gains.at(-1)!.gain.value
+    cat.x = -8
+    pour(.905)
+    expect(sources).toHaveLength(2)
+    expect(gains.at(-1)!.gain.value).toBeLessThan(hard*.5)
+    expect(sources[0]!.buffer).toBe(sources[1]!.buffer)
+    expect(context.decodeAudioData).toHaveBeenCalledTimes(2)
+  } finally { audio.dispose();vi.unstubAllGlobals() }
+})
+
+it('13.1 meal audio retries a missing clip on the next meal without replaying old hits',async()=>{
+  const {audio,context,sources} = catGraph()
+  try {
+    const cat = new CatAgent()
+    audio.catSound(0,cat)
+    await vi.waitFor(()=>expect(context.decodeAudioData).toHaveBeenCalledOnce())
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null,{status:503}))
+    cat.feed()
+    audio.catSound(0,cat,0,.905)
+    await Promise.resolve()
+    for (const t of [.89,.92,1.11,1.14]) {
+      cat.elapsed = t
+      audio.catSound(0,cat,t,.905)
+    }
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(sources).toHaveLength(0)
+    cat.pet()
+    audio.catSound(0,cat)
+    cat.feed()
+    audio.catSound(0,cat,0,.905)
+    await vi.waitFor(()=>expect(context.decodeAudioData).toHaveBeenCalledTimes(2))
+    cat.elapsed = .89
+    audio.catSound(0,cat,.89,.905)
+    cat.elapsed = .92
+    audio.catSound(0,cat,.92,.905)
+    expect(sources).toHaveLength(1)
+    expect(fetch).toHaveBeenCalledTimes(3)
+  } finally { audio.dispose();vi.unstubAllGlobals() }
+})
+
+it('13.1 meal audio stops on mute, pause or petting and skips missed contacts',async()=>{
+  const {audio,context,sources} = catGraph()
+  try {
+    const cat = new CatAgent()
+    cat.feed()
+    const tick = (t:number)=>{
+      cat.elapsed = t
+      audio.catSound(0,cat,t,.905)
+    }
+    tick(0)
+    await vi.waitFor(()=>expect(context.decodeAudioData).toHaveBeenCalledTimes(2))
+    tick(.9)
+    tick(.92)
+    expect(sources).toHaveLength(1)
+    audio.configure({...defaultMix,sfx:0})
+    expect(sources[0]!.stop).toHaveBeenCalledOnce()
+    tick(1.11)
+    audio.configure(defaultMix)
+    tick(1.15)
+    expect(sources).toHaveLength(1)
+    tick(1.4)
+    tick(1.44)
+    expect(sources).toHaveLength(2)
+    audio.catSound(0)
+    expect(sources[1]!.stop).toHaveBeenCalledOnce()
+    tick(1.44)
+    tick(1.9)
+    expect(sources).toHaveLength(2)
+    tick(2.03)
+    tick(2.06)
+    expect(sources).toHaveLength(3)
+    cat.pet()
+    audio.catSound(0,cat)
+    expect(sources[2]!.stop).toHaveBeenCalledOnce()
+    expect(sources).toHaveLength(3)
+  } finally { audio.dispose();vi.unstubAllGlobals() }
+})
+
 it('13.1 hotfix audio keeps cabin purr and voice on SFX and preserves outdoor exposure',async()=>{
   const {audio,bus,context,gains,sources} = catGraph()
   try {
