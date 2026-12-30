@@ -71,6 +71,8 @@
 
 [Âm thanh cho ăn](evidence/13.1/hand-feed.mp4) · Phiên `crunch47` đạt 9 ca có lọc. Đã xác nhận một đợt hạt rơi và năm tiếng nhai theo hàm ở khoảng cách 2,3 m trên Mobile Low giả lập. Chưa kiểm loa điện thoại thật.
 
+[Chuông vòng cổ](evidence/13.1/collar.md) · Phiên `bell47` đạt 6 ca có lọc. Chuông kêu thưa khi đi bộ, theo quãng chạy và ở hai đầu cú nhảy. [Nghe trong cảnh Bug chạy vào nhà](evidence/13.1/collar.mp4).
+
 [Hotfix sau PR #46](evidence/13.1/arrival.md) · Bug đi vòng chân đèn, đổi đích đến ghế khi được gọi rồi người chơi ngồi xuống, vẫy đuôi khi chào và ăn từng cặp hạt. Đạt 23 ca có lọc. Cảnh cận Low thêm một lượt vẽ khi thấy hạt. Chưa đo GPU trên máy thật.
 
 [Hotfix PR #46](evidence/13.1/hotfix.md) · Bug né cánh cửa và tìm điểm tiếp cận khác khi được gọi. Sửa khôi phục nhận nuôi nếu ghi kho lỗi, căn nút Pause trên điện thoại, tách tiếng mèo trong nhà và dùng lại bộ đệm rừ rừ. Đạt 15 ca unit và một luồng Chromium có lọc, giữ kết quả chẩn đoán ban đầu.

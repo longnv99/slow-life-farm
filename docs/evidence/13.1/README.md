@@ -4,7 +4,7 @@
 
 ## PR #47
 
-[Gọi Bug và ngồi ghế cửa sổ](arrival.md) · [Rải hạt bằng tay, ảnh và kiểm thử](hand-feed.md) · [Video cho ăn trong cabin](hand-feed.mp4)
+[Gọi Bug và ngồi ghế cửa sổ](arrival.md) · [Chuông vòng cổ khi chạy và nhảy](collar.md) · [Rải hạt bằng tay, ảnh và kiểm thử](hand-feed.md) · [Video cho ăn trong cabin](hand-feed.mp4)
 
 ## Hotfix PR #46
 

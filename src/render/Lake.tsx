@@ -428,6 +428,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     flock.update(session, pose.current, sound, rig.care.palm, steady, steady || reductions.nature)
     if (camera instanceof PerspectiveCamera) {
       const cat = session.cat
+      sound.collar(blocked || opening ? undefined : cat,session.time,eye)
       const bySeat = session.fixtures.relaxing && cat.onSeat
       const distanceSq = (cat.x-eye.x)**2 + (cat.z-eye.z)**2
       const near = bySeat || (cat.mode === 'eat' ? distanceSq <= player.reach**2 : distanceSq < 5)

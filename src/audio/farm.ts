@@ -1,6 +1,7 @@
 import { createPurrBuffer, purr } from './purr'
 import { CatVoice } from './catVoice'
 import { CatMeal } from './catMeal'
+import { bellRangeSq, CatBell } from './catBell'
 import type { CatAgent } from '../companion/ai'
 import { meowMouth } from '../companion/voice'
 import { MenuMusic } from './menuMusic'
@@ -54,6 +55,20 @@ export class FarmAudio {
   private rumble?: ReturnType<typeof purr>
   private catVoice?: CatVoice
   private meal?: CatMeal
+  private bell?: CatBell
+
+  // Carry a little further than a purr, including when Bug runs in from the porch.
+  collar(cat: CatAgent | undefined, time: number, eye: Point & {yaw: number}) {
+    const distanceSq = cat ? (cat.x-eye.x)**2 + (cat.z-eye.z)**2 : Infinity
+    if (!cat || distanceSq >= bellRangeSq || this.muted || !this.mix.sfx ||
+        !this.bus || this.context?.state !== 'running') {
+      this.bell?.stop()
+      return
+    }
+    this.bell ??= new CatBell(this.context,this.bus)
+    this.bell.update(cat,time,eye,distanceSq)
+  }
+
   catSound(volume: number, cat?: CatAgent, time = 0, landing?: number) {
     if (!cat || this.muted || !this.mix.sfx || !this.bus || this.context?.state !== 'running') {
       this.rumble?.(0)
@@ -126,7 +141,7 @@ export class FarmAudio {
   configure(mix: Mix) {
     this.mix = mix
     if (this.muted) this.menuMusic.pause()
-    if (this.muted || !mix.sfx) {this.stopServing();this.catSound(0)}
+    if (this.muted || !mix.sfx) {this.stopServing();this.catSound(0);this.bell?.stop()}
     this.bus?.apply(mix)
   }
 
@@ -182,6 +197,7 @@ export class FarmAudio {
   }
 
   pause() {
+    this.bell?.stop()
     this.catSound(0)
     this.menuMusic.pause()
     this.radio.suspend()
@@ -190,6 +206,8 @@ export class FarmAudio {
   }
 
   dispose() {
+    this.bell?.stop()
+    delete this.bell
     this.catSound(0)
     this.menuMusic.dispose()
     this.radio.dispose()
