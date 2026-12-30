@@ -72,8 +72,10 @@ it('13.1 cat waits outside a closed door, comes when opened and responds to feed
   expect(cat.call(eye, f, obstacles)).toBe('door')
   advance(3)
   expect(cat.mode).toBe('wait')
+  expect(cat.replyTime).toBe(Infinity)
   f.door.reset(true)
   advance(6)
+  expect(cat.replyTime).toBeLessThan(6)
   expect(distance(eye, cat)).toBeCloseTo(1.08)
   cat.feed(eye)
   expect(cat.pose).toBe('eat')
@@ -108,6 +110,7 @@ it('13.1 cat runs to greet a homecoming, takes shelter in rain and sleeps at nig
   // Greeting includes turns and a detour around the returning player.
   for (let i = 0; i < 600 && cat.mode === 'greet'; i++) advance(dt)
   expect(cat.mode).toBe('watch')
+  expect(cat.replyTime).toBe(0)
   expect(distance(eye, cat)).toBeCloseTo(1.08)
   sky.rain = true
   let clearance = Infinity

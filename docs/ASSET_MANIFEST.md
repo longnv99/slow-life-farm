@@ -1,16 +1,19 @@
 # Asset manifest
 
-## 13.1 · Calico Cat
+## 13.1 · Bug
 
-**CAT-13.1 · [Calico Cat](https://sketchfab.com/3d-models/calico-cat-7325331900d8458b852f39f0dbcdbf18)** của [AaronRydning](https://sketchfab.com/AaronRydning). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) cho phép sửa và phân phối, kể cả cho mục đích thương mại. Khi chia sẻ, giữ tên tác giả, liên kết nguồn, giấy phép và thông tin về các thay đổi. [Ghi công trong game](../public/credits.txt) và [thông tin kèm tài nguyên](../public/models/calico/LICENSE.txt).
+**CAT-13.1 · Bug** là mèo mướp cam do Slow Life tạo cho game. [Ghi công trong game](../public/credits.txt).
 
-- Đối chiếu giữa thông tin trên Sketchfab và trường `asset.extras` của [bản GLB lưu trên Objaverse](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-069/7325331900d8458b852f39f0dbcdbf18.glb). SHA-256 của bản nguồn là `57dc9b4dd1efedd1928727b404aaf0376fb8c7743a3805e43c0c6e3c9ff715cf`.
-- Mẫu gốc là lưới tĩnh. Slow Life giảm số tam giác, nén texture, tạo bộ xương và chuyển động, thêm mắt hổ phách, mí, ria, vòng cổ và chuông. Game dùng [lưới](../src/render/cat/calico.bin) và [bản đồ màu lông](../src/render/cat/calico.webp) cục bộ cùng [tay góc nhìn thứ nhất](../src/render/careRig.ts).
-- Giữ UV và họa tiết tam thể của bản gốc. Rút gọn ngoại tuyến bằng meshoptimizer, có tính đến pháp tuyến và UV, từ 88.432 tam giác xuống 8.800, 3.300, 1.100. Chung 4.884 đỉnh. Đóng gói trục (-X, Z, Y) theo [cấu trúc đọc lưới](../src/render/cat/body.ts). Bản đồ màu sRGB 768 × 768 WebP chất lượng 91. Không đóng gói bản đồ pháp tuyến hay kim loại. Vite tạo tên theo nội dung, đưa cả hai tệp vào danh sách ngoại tuyến.
+- Dựng lưới mới trong Blender bằng cách nối các tiết diện nội suy theo đường cong Catmull–Rom. Tạo hình tai và phần nhô của mõm trực tiếp trên lưới. Tạo UV mới, vẽ vằn cam, yếm và chân màu kem và các nét lông theo chiều mọc. [Bản đồ màu](../src/render/cat/ginger.webp) sRGB 768 × 768 WebP, 114.908 byte.
+- [Lưới](../src/render/cat/bug.bin) 144.036 byte. Từ 20.520 tam giác trong Blender, rút gọn ngoại tuyến bằng meshoptimizer có xét pháp tuyến và UV. Ba mức gần, giữa và xa dùng chung 4.330 đỉnh với các bộ chỉ mục tương ứng 8.308, 3.050 và 1.100 tam giác. [Bộ đọc](../src/render/cat/body.ts) ghép [mặt và phụ kiện](../src/render/cat/face.ts) vào cùng lưới hoạt ảnh 49 xương.
+- [Chân dung Ginger](../src/ui/ginger-portrait.webp) dùng cho bảng chăm sóc, render riêng từ cùng lưới trong Blender, nền trong suốt, WebP 160 × 160, 7.078 byte. Biểu tượng bát ăn, ngôi nhà, tim và bút vẽ bằng SVG nội tuyến.
+- Sau khi ghép chi tiết, ba mức lần lượt có 12.020, 5.686 và 1.100 tam giác. Tính thêm bóng tiếp xúc 200 tam giác ở hai mức đầu, tổng là 12.220, 5.886 và 1.100. [Chuyển động](../src/render/cat/index.ts) dùng [mẫu bước chân và tư thế ngủ](../src/render/cat/motion.json) cùng [tay góc nhìn thứ nhất](../src/render/careRig.ts).
 
-[Tiếng rừ rừ](../src/audio/purr.ts) tổng hợp tại máy bằng Web Audio, mono 12 kHz, chu kỳ 3 giây. [Dấu chân mèo](../src/ui/Companion.tsx) là SVG nội tuyến. Không nhập mẫu âm hay nhạc mới. [Ảnh và video review](evidence/13.1/README.md) nằm ngoài bản dựng game.
+Bản thử [`3fd956e`](https://github.com/longnv99/slow-life-farm/blob/3fd956ee031fe72a62bfe2e5d6b48f363b9c8b99/docs/ASSET_MANIFEST.md#131--calico-cat) từng dùng Calico Cat của AaronRydning theo CC BY 4.0. Bản hiện tại dùng lưới, UV và bộ lông Ginger do Slow Life tạo từ đầu.
 
-[Phông và SHA-256](evidence/13.1/fonts.json) · Fontsource 6.0.0, SIL OFL 1.1. Giữ toàn bộ ký tự cũ, thêm 9 ký tự Zen Maru Gothic 500, 9 ký tự Jua 400 và 17 ký tự ZCOOL KuaiLe 400. Tổng tăng 4.064 byte WOFF2. Dấu phẩy và dấu chấm than trong bản tiếng Hàn dùng Mali có sẵn.
+[Tiếng rừ rừ](../src/audio/purr.ts) tổng hợp tại máy bằng Web Audio, mono 12 kHz, chu kỳ 3 giây. [Dấu chân mèo](../src/ui/Companion.tsx) là SVG nội tuyến. [Tiếng meo và ngáy](../src/audio/ginger-voice.mp3) tạo riêng bằng OpenAI Sound. Cắt, chỉnh thời lượng và âm lượng, thêm rung cổ họng cho nhịp ngáy rồi ghép thành MP3 mono 24 kHz, 16.464 byte. [Trình phát](../src/audio/catVoice.ts) dùng Web Audio, cùng bộ trộn hiệu ứng vật nuôi. Không đổi nhạc. [Ảnh và video review](evidence/13.1/README.md) nằm ngoài bản dựng game.
+
+[Phông và SHA-256](evidence/13.1/fonts.json) · Fontsource 6.0.0, SIL OFL 1.1. Giữ toàn bộ ký tự cũ, thêm 9 ký tự Zen Maru Gothic 500, 10 ký tự Jua 400 và 17 ký tự ZCOOL KuaiLe 400. Tổng tăng 4.184 byte WOFF2. Dấu phẩy và dấu chấm than trong bản tiếng Hàn dùng Mali có sẵn.
 
 ## v1.0.0 · README
 

@@ -54,7 +54,7 @@ export function useViewport() {
       root.style.setProperty('--view-height', view.height + 'px')
       root.style.setProperty('--view-top', view.offsetTop + 'px')
       const field = document.activeElement
-      if (field instanceof HTMLInputElement && field.inputMode === 'numeric')
+      if (field instanceof HTMLInputElement && (field.inputMode === 'numeric' || field.closest('.cat-panel')))
         field.scrollIntoView({block:'nearest', inline:'nearest'})
     }
     update()

@@ -45,7 +45,7 @@ export class FarmSession {
   }
 
   private readonly bobber = { x: 0, z: 0 }
-  private readonly catBody: Body = { kind: 'animal', id: 'black-cat', label: 'Mèo tam thể',
+  private readonly catBody: Body = { kind: 'animal', id: 'black-cat', label: 'Mèo mướp cam',
     x: 0, z: 0, w: .32, d: .54, h: .4 }
 
   // Pickable only with a free hand. Never part of the player's collision set.

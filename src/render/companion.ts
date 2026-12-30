@@ -10,8 +10,8 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
   // Adult house cat, approximately 27 cm at the shoulder.
   root.scale.setScalar(1.16)
   const offset = new Vector3(), inverse = new Quaternion()
-  let last = -Infinity, previous = -1
-  function update(cat: CatAgent, camera: PerspectiveCamera, level: Level, time: number) {
+  let last = -Infinity, previous = -1, travel = 0
+  function update(cat: CatAgent, camera: PerspectiveCamera, level: Level, time: number, mouth = 0) {
     root.position.set(cat.x,cat.y,cat.z)
     root.rotation.y = cat.yaw
     // Conservative camera-space bounds. Do not skip a crown being followed
@@ -32,8 +32,10 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
       return
     }
     const dt = time - last
-    if (previous === lod && dt < (lod === 2 ? .2 : lod === 1 ? .05 : .001)) return
-    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed)
+    const interval = lod === 2 ? (cat.speed > 1.35 ? .1 : .2) : lod === 1 ? .05 : .001
+    if (previous === lod && dt + 1e-6 < interval) return
+    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth)
+    travel = cat.travel
     last = time
     previous = lod
   }

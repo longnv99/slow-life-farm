@@ -1,25 +1,147 @@
-dialog.cozy.cat-panel {width:min(400px,94vw);height:fit-content;padding:20px;margin-left:max(0px,6vw - var(--left))}
-.companion {display:grid;gap:16px;text-align:left}
-.companion .cat-heading {display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:14px}
-.companion .cat-heading h2 {font-size:24px;text-align:left}
-.companion .cat-badge {display:grid;place-items:center;width:54px;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#23615a,#112824);color:#ffd58a;border:2px solid #ffd889;box-shadow:var(--lift)}
-.cat-badge svg {width:29px;transform:rotate(-12deg)}
-.companion .cat-heading button {border-radius:50%;padding:0;font:24px/1 sans-serif}
-.companion label {display:grid;gap:5px;font-size:14px}
-.companion progress {width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:#83562925;accent-color:#356249}
-.companion progress::-webkit-progress-bar {background:#83562925}
-.companion progress::-webkit-progress-value {background:linear-gradient(90deg,#245749,#698450);border-radius:8px}
-.companion form {display:grid;grid-template-columns:minmax(0,1fr) minmax(42%,auto);gap:12px;align-items:end}
+/* Leave the centre of the view clear for the cat. The shared dialog owns
+   the safe area, keyboard viewport, glass and reduced transparency. */
+dialog.cozy.cat-panel {
+  --space:16px;
+  --portrait:72px;
+  width:clamp(286px,36vw,352px);
+  height:fit-content;
+  margin-left:max(0px,3.4vw - var(--left));
+  padding:20px;
+  border-radius:26px;
+}
+.companion {display:grid;gap:var(--space);text-align:left}
+.companion .cat-heading {
+  display:grid;
+  grid-template-columns:calc(var(--portrait) + 12px) minmax(0,1fr) 44px;
+  grid-template-rows:auto auto;
+  align-items:center;
+  row-gap:5px;
+}
+.cat-heading img {
+  grid-row:1/3;
+  width:var(--portrait);
+  height:var(--portrait);
+  border:2px solid #fff7d6;
+  border-radius:50%;
+  background:linear-gradient(150deg,#3d766b,#183e39);
+  box-shadow:0 0 0 1px #b68c4c,0 3px 8px #76430830;
+}
+dialog.cozy.cat-panel h2 {font-size:21px;line-height:1.2;align-self:end}
+dialog.cozy.cat-panel:lang(ja) h2 {line-height:1.5}
+dialog.cat-panel .cat-heading button {
+  width:44px;
+  height:44px;
+  margin:-10px 0 -4px;
+  align-self:start;
+  padding:0;
+  border:none;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff9e8b0 48%,transparent 51%);
+  color:#4c5342;
+  box-shadow:none;
+}
+.cat-heading button svg {width:18px}
+.cat-panel .cat-heading button:focus-visible {outline-offset:-6px}
+.cat-bond {
+  grid-column:2/-1;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:5px;
+  align-items:center;
+  font-size:14px;
+  font-weight:600;
+  color:#584931;
+}
+.cat-bond svg {width:16px;fill:#cc583e;stroke:none}
+.cat-bond span {font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat-bond progress {
+  grid-column:1/-1;
+  width:100%;
+  height:7px;
+  border:none;
+  border-radius:6px;
+  overflow:hidden;
+  background:#704e2538;
+  accent-color:#ce5c32;
+}
+.cat-bond progress::-webkit-progress-bar {background:transparent}
+.cat-bond progress::-webkit-progress-value {background:linear-gradient(90deg,#c64b2f,#ef9945);border-radius:6px}
+.cat-care {display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .companion :is(button,input) {width:100%;min-width:0;min-height:44px}
-.companion input {font:600 16px/1.3 var(--game-font)}
+dialog.cat-panel .cat-care button {
+  border-radius:15px;
+  border:1px solid #fffcf099;
+  background:linear-gradient(#fffaf0db,#f9edd6cf);
+  box-shadow:0 2px 3px #56340e25,inset 0 1px #fffaf4;
+}
+.cat-care svg {width:25px;flex:none}
+.cat-care button:last-child svg {width:21px;fill:#bd672e;stroke:#8b4719;stroke-width:.7;transform:rotate(-12deg)}
+.companion form {
+  display:grid;
+  gap:12px;
+  padding-top:var(--space);
+  border-top:1px solid #98703c4a;
+}
+.companion label {
+  display:grid;
+  grid-template-columns:fit-content(42%) minmax(0,1fr);
+  align-items:center;
+  font-size:15px;
+  font-weight:600;
+  gap:12px;
+}
+.companion label span {position:relative}
+dialog.cat-panel input[type=text] {
+  font:600 16px/1.3 var(--game-font);
+  padding:7px 35px 7px 12px;
+  background:#fffcf2c7;
+  border:1px solid #98713e8c;
+  border-radius:12px;
+  box-shadow:inset 0 2px 4px #6d471821,0 1px #fff7e5;
+  cursor:text;
+  user-select:text;
+  scroll-margin-block:10px 65px;
+}
+.companion label svg {
+  position:absolute;
+  width:17px;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#836439;
+  pointer-events:none;
+}
+dialog.cat-panel button.primary {border-radius:16px;min-height:48px;font-size:17px}
+.cat-panel .primary svg {width:22px;color:var(--gold)}
+.companion :is(input:focus,button:focus-visible) {outline:2px solid #326558;outline-offset:1px}
 .companion p,.companion [role=alert] {margin:0;font-size:15px}
 .companion [role=alert] {color:#772e13}
+[data-compact] dialog.cozy.cat-panel {
+  --space:10px;
+  --portrait:56px;
+  width:clamp(246px,37vw,306px);
+  margin-left:max(0px,2.5vw - var(--left));
+  padding:12px 14px;
+  border-radius:20px;
+}
+[data-compact] .companion .cat-heading {grid-template-columns:calc(var(--portrait) + 9px) minmax(0,1fr) 44px;row-gap:2px}
+[data-compact] dialog.cozy.cat-panel h2 {font-size:18px}
+[data-compact] .companion :is(.cat-bond,label,p,[role=alert]) {font-size:13px}
+[data-compact] .companion :is(form,label,.cat-care) {gap:8px}
+[data-compact] dialog.cat-panel .companion button.primary {font-size:15px;min-height:44px}
+[data-compact] .cat-care button svg {width:19px}
+@media (max-width:690px) {
+  .cat-care:lang(ja) {grid-template-columns:1.15fr 1fr}
+  [data-compact] dialog.cozy.cat-panel {--portrait:46px;padding:10px}
+  [data-compact] .companion .cat-heading {grid-template-columns:53px minmax(0,1fr) 44px}
+  [data-compact] dialog.cozy.cat-panel h2 {font-size:16px}
+  [data-compact] .companion .cat-bond {font-size:12px;gap:3px}
+  [data-compact] dialog.cozy.cat-panel .cat-care button {padding-inline:3px;gap:4px;font-size:12px}
+  [data-compact] dialog.cozy.cat-panel .cat-care svg {width:17px}
+}
 dialog.cozy.pause .cat-resume {display:grid;grid-template-columns:1fr 1fr;grid-column:1/-1;align-items:stretch;gap:12px;margin-top:24px}
 dialog.cozy.pause[open] .cat-resume button {width:100%;margin:0;min-width:0;height:auto}
 .cat-resume svg {width:20px;flex:none}
 [data-compact] dialog.cozy.pause .cat-resume {margin:3px 0 0;gap:8px}
 [data-compact] dialog.cozy.pause .cat-resume button {min-height:44px}
-[data-compact] dialog.cozy.cat-panel {width:min(340px,94vw);padding:12px 16px}
-[data-compact] .companion {gap:10px}
-[data-compact] .companion :is(label,p) {font-size:13px}
 .resume-only {display:contents}

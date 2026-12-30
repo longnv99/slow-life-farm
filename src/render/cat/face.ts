@@ -2,17 +2,17 @@ import { BufferGeometry, Color, Float32BufferAttribute, Group, TorusGeometry } f
 import { Coat } from '../animalCoat'
 import { joint } from '../parts'
 
-const ink = '#0b090f'
+const ink = '#100e12'
 const sides = [-1, 1]
 
 // Almond sections share one rim. The pupil, iris and eyelid follow the
 // same corneal curvature and collapse together on a blink.
-function eye(p: Coat) {
+function eye(p: Coat, side: number) {
   const rings: [number, number, number, string][] = [
-    [.0001, .0001, .0072, ink], [.0078, .0115, .0061, ink],
-    [.0086, .012, .0058, '#ffb638'], [.0115, .0132, .0043, '#ffd66b'],
-    [.0145, .0142, .002, '#c57614'], [.0163, .0148, .0004, '#804019'],
-    [.0168, .015, 0, ink], [.0192, .0168, -.0014, '#141219'],
+    [.0001, .0001, .0064, ink], [.00584, .00975, .0058, ink],
+    [.00665, .0104, .0055, '#95501f'], [.0093, .0108, .0047, '#ffcf59'],
+    [.0134, .0112, .0034, '#eeb54c'], [.0167, .0117, .0018, '#91501d'],
+    [.0173, .0122, .0016, '#321e18'], [.020, .0142, .0003, '#221819'],
   ]
   const xyz: number[] = [], colors: number[] = [], indices: number[] = []
   const c = new Color()
@@ -22,9 +22,10 @@ function eye(p: Coat) {
       const t = j * Math.PI * 2 / n
       const x = Math.cos(t), y = Math.sin(t)
       const i = xyz.length / 3
-      const rim = w / .0192
-      xyz.push(w * x, h * y * (1 - rim * .21 * x * x), z - .003 * rim * rim * x * x)
-      c.set(shade).multiplyScalar((1.17 - .37 * y) * (1 + .13 * Math.cos(11 * t)))
+      const rim = w / .0196
+      const inward = side * .0037 * Math.max(0, 1 - rim * rim * 1.35)
+      xyz.push(w * x - inward, h * y * (1 - rim * .49 * x * x), z - .0019 * rim * rim * x * x)
+      c.set(shade).multiplyScalar((1.12 - .66 * y) * (1 + .21 * Math.cos(11 * t + .4)))
       colors.push(c.r, c.g, c.b)
       const next = i - j + (j + 1) % n
       if (i >= n) indices.push(i - n, i, next, i - n, next, next - n)
@@ -38,8 +39,8 @@ function eye(p: Coat) {
   p.roughness = .38
   p.add(shape, ink, 0, 0, 0, 1, 1, 1)
   shape.setAttribute('color', new Float32BufferAttribute(colors, 3))
-  p.oval('#fff7e6', -.0041, .0057, .0068, .0039, .0039, .001, 0, 0, 0, 8)
-  p.oval('#ffeabd', .0038, -.006, .0065, .0009, .0009, .0006, 0, 0, 0, 6)
+  p.oval('#fff7e6', -.0043 - side * .003, .0044, .0061, .0026, .00255, .0006, 0, 0, 0, 8)
+  p.oval('#ffeabd', .0052 - side * .003, -.0054, .00595, .00085, .00085, .0004, 0, 0, 0, 6)
   p.roughness = .88
 }
 
@@ -47,45 +48,91 @@ function whiskers(p: Coat, side: number) {
   p.detail = 2
   for (let i = 0; i < 4; i++) {
     const length = .048 + Math.sin(i) * .014
-    const y = -.008 - .0029 * i
+    const y = -.013 - .0029 * i
     p.sweep(i === 2 ? '#d4be9d' : '#b69a77', [
-      [0, y, 0, 0], [.017, y + .004, .00069, .0007],
-      [length * .6, y + .009 - i * .006, .00042, .00049], [length, y + .01 - i * .012, 0, 0],
-    ], false, 4, 2)
-    p.pieces.at(-1)!.rotateY(side * (1.59 + i * .074)).translate(side * .012, 0, .05)
+      [0, y, 0, 0], [length * .29, y + .004 - i * .0012, .00041, .00041],
+      [length * .64, y + .005 - i * .0043, .0003, .0003], [length, y + .002 - i * .009, 0, 0],
+    ], false, 4, 3)
+    p.pieces.at(-1)!.rotateY(side * (1.59 + i * .074)).translate(side * .014, 0, .0532)
   }
   p.detail = 1
   for (let i = -1; i <= 1; i++)
-    p.oval('#554e51', side * (.012 + i * .003), -.009 - .001 * i, .051 - .001 * i,
-      .0012, .0008, .001, 0, 0, 0, 5)
+    p.oval('#554e51', side * (.014 + i * .003), -.014 - .001 * i, .054 - .001 * i,
+      .0008, .00064, .00075, 0, 0, 0, 5)
   p.detail = 0
+}
+
+// Two lobes sit just beneath the whisker pads. The lower edge rounds
+// toward the chin. Both the shadow and tongue fold behind the painted lip.
+function mouthShape(skull: Group, p: Coat) {
+  const mouth = joint(skull)
+  const xyz: number[] = [], colours: number[] = [], indices: number[] = []
+  const paint = new Color()
+  for (let row = 0; row < 5; row++) {
+    const tongue = row >= 3
+    for (let i = -6; i <= 6; i++) {
+      const u = i / 6, v = Math.abs(u)
+      const bowl = Math.sqrt(1 - u * u)
+      const pad = Math.sin(Math.PI * v)
+      const x = (tongue ? .0081 : .0158) * u
+      const top = .001 - .0024 * pad
+      const y = tongue ? -.0098 + (row === 3 ? .0036 : -.0024) * bowl
+        : top - row * .5 * (.014 + top) * bowl ** 1.4
+      const z = tongue ? .0515 - .0018 * v * v - .0037 * (row - 3)
+        : .0502 + .0021 * pad - .0031 * v ** 4 - row * .0036 * bowl
+      xyz.push(x, y, z)
+      paint.set(tongue ? (row === 3 ? '#e58688' : '#953d4c') : (row === 2 ? '#652c35' : '#240f19'))
+      colours.push(paint.r, paint.g, paint.b)
+      if (i === -6 || row === 0 || row === 3) continue
+      const at = xyz.length / 3 - 1
+      indices.push(at - 14, at - 1, at, at - 14, at, at - 13)
+    }
+  }
+  const shape = new BufferGeometry()
+  shape.setIndex(indices)
+  shape.setAttribute('position', new Float32BufferAttribute(xyz, 3))
+  shape.setAttribute('uv', new Float32BufferAttribute(new Float32Array(xyz.length / 3 * 2), 2))
+  shape.computeVertexNormals()
+  p.add(shape, ink, 0, 0, 0, 1, 1, 1)
+  shape.setAttribute('color', new Float32BufferAttribute(colours, 3))
+  p.finish(mouth)
+  return mouth
 }
 
 export function face(root: Group) {
   const skull = joint(root)
-  skull.scale.setScalar(1.29)
+  skull.scale.setScalar(1.49)
   const p = new Coat()
-  for (const side of sides) whiskers(p, side)
+  p.sweep('#bb716b', [
+    [-.005, .055, .0004, .0007], [-.0034, .055, .0035, .0026],
+    [0, .054, .00655, .0041], [.002, .053, .0058, .0038], [.003, .053, .0005, .0025],
+  ], true, 12, 2)
+  p.pieces[0]!.translate(0, -.0055, .0005)
+  for (const side of sides) {
+    p.oval('#663836', side * .0037, -.0066, .05785, .00165, .00073, .00048,
+      0, side * .48, side * .41, 6)
+    whiskers(p, side)
+  }
   p.finish(skull)
-  const ears = sides.map(side => joint(skull, side * .027, .032, .002))
+  const ears = sides.map(side => joint(skull, side * .035, .027, -.011))
   const eyes = sides.map(side => {
-    const orbit = joint(skull, side * .0205, .013, .0349)
-    orbit.scale.setScalar(.68)
-    orbit.rotation.set(-.29, side * .48, side * .13, 'YXZ')
+    const orbit = joint(skull, side * .023, .0076, .0327)
+    orbit.scale.setScalar(.77)
+    orbit.rotation.set(-.10, side * .34, side * .117, 'YXZ')
     const blink = joint(orbit)
-    eye(p)
+    eye(p, side)
     p.finish(blink)
     // A slight curve stays visible when the eyelids meet.
     p.sweep('#08070d', [
-      [-.018, -.003, 0, 0], [-.013, .0004, .0022, .0024],
-      [0, .0035, .0024, .0024], [.013, .0004, .0022, .0024], [.018, -.003, 0, 0],
+      [-.019, -.001, 0, 0], [-.013, .0005, .0016, .0017],
+      [0, .0026, .0021, .002], [.013, .0005, .0016, .0017], [.019, -.001, 0, 0],
     ], false, 6, 2)
-    p.pieces[0]!.rotateY(Math.PI / 2).translate(0, 0, .001)
+    p.pieces[0]!.rotateY(Math.PI / 2).translate(0, 0, .0021)
     const lid = joint(orbit)
     p.finish(lid)
     return { blink, lid }
   })
-  return { skull, eyes, ears, head: joint(skull, 0, .045, -.002) }
+  return { skull, eyes, ears, mouth: mouthShape(skull, p), head: joint(skull, 0, .045, -.002) }
 }
 
 export function collar(root: Group) {

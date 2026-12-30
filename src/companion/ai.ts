@@ -40,9 +40,11 @@ export class CatAgent {
   y = 0
   yaw = .78
   speed = 0
+  travel = 0 // Ground distance only. Jumps and turns do not advance the foot cycle.
   mode: Activity = 'sit'
   elapsed = 0
   petTime = Infinity
+  replyTime = Infinity
   jumpProgress = 0
   onSeat = false
   private started = false
@@ -167,6 +169,7 @@ export class CatAgent {
       case 'shelter': this.set(sky.night ? 'sleep' : 'rest', Infinity); break
       case 'pier': this.set('fish', 7); break
       case 'call': case 'greet':
+        if (this.replyTime > 6) this.replyTime = 0
         this.calling = 0
         this.facing = facing(this, eye)
         this.set('watch', 8)
@@ -327,8 +330,9 @@ export class CatAgent {
     }
     this.facing = facing(this, goal)
     const run = this.mode !== 'wander' && this.mode !== 'yield' && (remaining > .85 || this.path.length > 1)
-    const pace = run ? 2.52 : .83
-    const velocity = Math.abs(turn(this.facing-this.yaw)) > .7 ? 0
+    // Brake through the last approach instead of snapping to walk speed.
+    const pace = run ? 2.52 : Math.max(.83, this.speed - 4.5*dt)
+    const velocity = Math.abs(turn(this.facing-this.yaw)) > .22 ? 0
       : Math.min(pace, this.speed + dt*5, Math.sqrt(remaining*9))
     const step = Math.min(remaining, velocity*dt)/remaining
     const x = this.x+(goal.x-this.x)*step, z = this.z+(goal.z-this.z)*step
@@ -343,6 +347,7 @@ export class CatAgent {
       this.stalled += dt
       return
     }
+    this.travel += remaining * step
     this.x = x
     this.z = z
     this.y = groundAt(x, z).height
@@ -355,6 +360,7 @@ export class CatAgent {
     if (!this.started) this.spawn(bond)
     this.elapsed += dt
     this.petTime += dt
+    this.replyTime += dt
     this.retry -= dt
     this.calling -= dt
     this.decision -= dt

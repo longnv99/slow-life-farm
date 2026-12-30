@@ -3,6 +3,7 @@ import type { FarmSession } from '../farm/session'
 import type { Pose } from '../world/navigation'
 import { catCare, type CatAction } from '../companion/bond'
 import { display, number, t } from './i18n/messages'
+import portrait from './ginger-portrait.webp'
 import './companion.css'
 
 export function Paw() {
@@ -33,27 +34,52 @@ export function Companion({session,eye,close}:{session:FarmSession;eye:Pose;clos
   }
   return <div className="companion">
     <div className="cat-heading">
-      <div className="cat-badge"><Paw/></div>
-      <div>
-        <h2 id="pause-heading"><bdi>{cat.name || t('Mèo tam thể')}</bdi></h2>
-        <label>{t('Thân thiết')} · {number(cat.bond)}/100
-          <progress max="100" value={cat.bond}/>
-        </label>
+      <img alt="" src={portrait} draggable={false} width="72" height="72"/>
+      <h2 id="pause-heading"><bdi>{cat.name || t('Mèo mướp cam')}</bdi></h2>
+      <button type="button" aria-label={t('Đóng')} onClick={close}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" strokeWidth="2.3"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+      <div className="cat-bond">
+        <svg viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M10 17C8 15 1 11 1 6A5 5 0 0 1 10 3 5 5 0 0 1 19 6C19 11 12 15 10 17Z"/>
+        </svg>
+        {t('Thân thiết')}
+        <span>{number(cat.bond)} / {number(100)}</span>
+        <progress aria-label={t('Thân thiết')} max="100" value={cat.bond}/>
       </div>
-      <button type="button" aria-label={t('Đóng')} onClick={close}>×</button>
+    </div>
+    {!cat.adopted && cat.bond < catCare.adoptAt && <p>{t('Hãy cho ăn và vuốt ve để kết thân')}</p>}
+    <div className="cat-care">
+      <button onClick={()=>care('feed')}>
+        <svg viewBox="0 0 28 26" aria-hidden="true" strokeWidth="1.5">
+          <path fill="#d78b43" stroke="#7e451f" d="M5 13a4 4 0 0 1 3-6 4 4 0 0 1 7-2 4 4 0 0 1 6 3 3 3 0 0 1 2 5Z"/>
+          <path stroke="#884f26" d="m10 10 1-1m6 0 1 1"/>
+          <path fill="#4b8275" stroke="#234c40" d="M5 12h18l3 9q-12 4-24 0Z"/>
+          <path stroke="#ffe8ac" d="M5 15h18"/>
+        </svg>
+        {t('Cho ăn')}
+      </button>
+      <button onClick={()=>care('pet')}><Paw/>{t('Vuốt ve')}</button>
     </div>
     {error && <div role="alert">{error}</div>}
-    {!cat.adopted && (cat.bond < catCare.adoptAt ? <p>{t('Hãy cho ăn và vuốt ve để kết thân')}</p> :
+    {!cat.adopted && cat.bond >= catCare.adoptAt &&
       <form onSubmit={e=>{e.preventDefault();care('adopt')}}>
         <label>{t('Tên mèo')}
-          <input type="text" autoComplete="off" value={name} maxLength={catCare.maxName}
-            onFocus={e=>e.target.select()} onChange={e=>{setName(e.target.value);setError('')}}/>
+          <span>
+            <input type="text" autoComplete="off" value={name} maxLength={catCare.maxName}
+              onFocus={e=>e.target.select()} onChange={e=>{setName(e.target.value);setError('')}}/>
+            <svg viewBox="0 0 24 24" aria-hidden="true" strokeWidth="1.8">
+              <path d="m4 15 12-12q2-2 5 3L9 19l-6 2Z M14 6l4 4"/>
+            </svg>
+          </span>
         </label>
-        <button className="primary" disabled={!name.trim()}>{t('Nhận nuôi')}</button>
-      </form>)}
-    <div className="pair">
-      <button onClick={()=>care('feed')}>{t('Cho ăn')}</button>
-      <button onClick={()=>care('pet')}>{t('Vuốt ve')}</button>
-    </div>
+        <button className="primary" disabled={!name.trim()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" strokeWidth="1.8">
+            <path d="M2 11 12 2l10 9m-18-1v9q0 2 2 2h12q2 0 2-2v-9"/>
+            <path fill="currentColor" stroke="none" d="M12 18q-7-5-4-7 2-2 4 0 2-2 4 0 3 2-4 7"/>
+          </svg>
+          {t('Nhận nuôi')}
+        </button>
+      </form>}
   </div>
 }

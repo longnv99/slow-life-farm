@@ -40,8 +40,8 @@ import { terrain } from './terrain'
 import { nature } from './nature'
 import { structures } from './structures'
 import { garden } from './garden'
-import calicoMesh from './cat/calico.bin?url'
-import calicoCoat from './cat/calico.webp'
+import catMesh from './cat/bug.bin?url'
+import catCoat from './cat/ginger.webp'
 import { companion } from './companion'
 import { chickens } from './chickens'
 import { hands } from './hands'
@@ -127,8 +127,8 @@ function useFirstFrame(onReady: () => void, lost: boolean) {
 
 function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const { input, wake, paused, reset, steady, onHud, session, sound } = props
-  const mesh = useLoader(FileLoader<ArrayBuffer>, calicoMesh, loader => loader.setResponseType('arraybuffer'))
-  const coat = useLoader(TextureLoader, calicoCoat)
+  const mesh = useLoader(FileLoader<ArrayBuffer>, catMesh, loader => loader.setResponseType('arraybuffer'))
+  const coat = useLoader(TextureLoader, catCoat)
   const gl = useThree((state) => state.gl)
   const requestDraw = useThree(state => state.invalidate)
   const { profile, reductions, onQuality } = props
@@ -428,11 +428,11 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     flock.update(session, pose.current, sound, rig.care.palm, steady, steady || reductions.nature)
     if (camera instanceof PerspectiveCamera) {
       const cat = session.cat
-      pet.update(cat, camera, profile.level, session.time)
       const bySeat = session.fixtures.relaxing && cat.onSeat
       const near = bySeat || (cat.x-eye.x)**2 + (cat.z-eye.z)**2 < 5
-      sound.catSound(blocked || opening || !near ? 0 : cat.petTime < 2.6 ? .13 :
-        bySeat && cat.mode === 'sleep' ? .054 : 0)
+      const mouth = blocked || opening || !near ? sound.catSound(0) : sound.catSound(
+        cat.petTime < 2.6 ? .13 : bySeat && cat.mode === 'sleep' ? .054 : 0, cat, session.time)
+      pet.update(cat, camera, profile.level, session.time, mouth)
       // The pending decision pauses simulation. Only the view model lifts the fish.
       const showCatch = line.phase === 'Caught' && !document.hidden
       const quarter = Math.floor(rig.motion.rod.turn * 2 / Math.PI)

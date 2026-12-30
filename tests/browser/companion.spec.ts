@@ -19,7 +19,7 @@ async function aim(page:Page,yaw:number,pitch:number) {
     await page.mouse.up()
   }
 }
-async function start(page:Page,adopted:boolean) {
+async function start(page:Page,state:'adopted'|'ready'|'legacy') {
   await trackScene(page)
   await page.addInitScript(key=>{
     localStorage.setItem(key,JSON.stringify({schemaVersion:1,savedAt:1,revision:1,data:{
@@ -34,9 +34,10 @@ async function start(page:Page,adopted:boolean) {
     Object.assign(window,{streams})
   },storage.settings)
   const farm = createFarm()
-  if (adopted) farm.cat = {name:'Bug',adopted:true,bond:40}
+  if (state==='adopted') farm.cat = {name:'Bug',adopted:true,bond:40}
+  else if (state==='ready') farm.cat.bond = 40
   else Reflect.deleteProperty(farm,'cat') // Last release, same v6 envelope.
-  const errors = await boot(page,farm,adopted?'V5':'V2',true)
+  const errors = await boot(page,farm,state==='adopted'?'V5':'V2',true)
   await enterFarm(page)
   await waitForWorld(page,true)
   return errors
@@ -45,7 +46,7 @@ async function start(page:Page,adopted:boolean) {
 test('13.1 desktop befriends the stray on the porch and commits a named companion',async({page},info)=>{
   test.setTimeout(210000)
   await page.setViewportSize({width:960,height:540})
-  const errors = await start(page,false)
+  const errors = await start(page,'legacy')
   await porch(page)
   await aim(page,Math.atan2(-1.15,-.96),Math.atan2(-1.45,1.5))
   const modal = page.locator('dialog.cat-panel')
@@ -53,11 +54,14 @@ test('13.1 desktop befriends the stray on the porch and commits a named companio
     await expect(page.locator('.feedback')).toContainText('Gặp mèo',{timeout:30000})
     await page.keyboard.press('e')
     await expect(modal).toBeVisible()
+    if (action==='Cho ăn') await expect(modal.getByRole('heading')).toHaveText('Mèo mướp cam')
     if (action==='Nhận nuôi') {
       const field = modal.getByRole('textbox')
       await expect(field).toHaveValue('Bug')
-      await field.fill('Mực')
+      await expect(modal.getByRole('progressbar',{name:'Thân thiết'})).toHaveAttribute('value','40')
+      await expect(modal.locator('img')).toHaveJSProperty('naturalWidth',160)
       await page.screenshot({path:info.outputPath('adopt.png')})
+      await field.fill('Mực')
     }
     await hitButton(page,action)
     await expect(modal).toHaveCount(0)
@@ -76,11 +80,44 @@ test('13.1 desktop befriends the stray on the porch and commits a named companio
   expect(errors).toEqual([])
 })
 
+test.describe('13.1 companion panel',()=>{
+  test.use({isMobile:true,hasTouch:true,viewport:{width:844,height:390}})
+  test('13.1 touch adoption keeps the cat in view and commits the edited name',async({page},info)=>{
+    test.setTimeout(165000)
+    const errors = await start(page,'ready')
+    await porch(page)
+    await aim(page,Math.atan2(-1.15,-.96),Math.atan2(-1.45,1.5))
+    await expect(page.locator('.feedback')).toContainText('Gặp mèo',{timeout:30000})
+    await hitButton(page,'Tương tác',true)
+    const panel = page.getByRole('dialog',{name:'Mèo mướp cam'})
+    await expect(panel).toBeVisible()
+    expect(await panel.evaluate(node=>node.getBoundingClientRect().right < innerWidth*.42 &&
+      node.scrollHeight <= node.clientHeight && node.scrollWidth <= node.clientWidth &&
+      Array.from(node.querySelectorAll('button,input')).every(el=>{
+        const {width,height} = el.getBoundingClientRect()
+        return width>=44 && height>=44
+      })
+    )).toBe(true)
+    const field = panel.getByRole('textbox',{name:'Tên mèo'})
+    await field.tap()
+    await expect(field).toBeFocused()
+    await field.fill('')
+    await expect(panel.getByRole('button',{name:'Nhận nuôi'})).toBeDisabled()
+    await field.fill('Nắng')
+    await page.screenshot({path:info.outputPath('touch-adopt.png')})
+    await hitButton(page,'Nhận nuôi',true)
+    await expect(panel).toHaveCount(0)
+    await expect.poll(async()=>(await snapshot(page))?.data.cat,{timeout:20000})
+      .toEqual({adopted:true,bond:40,name:'Nắng'})
+    expect(errors).toEqual([])
+  })
+})
+
 test.describe('13.1 landscape Low',()=>{
   test.use({isMobile:true,hasTouch:true,viewport:{width:844,height:390}})
   test('13.1 landscape Low joins by the radio, pets by touch, drinks and leaves',async({page},info)=>{
     test.setTimeout(360000)
-    const errors = await start(page,true)
+    const errors = await start(page,'adopted')
     async function go(key:'a'|'w',target:number) {
       await page.keyboard.down(key)
       try {

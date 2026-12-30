@@ -1,4 +1,7 @@
 import { purr } from './purr'
+import { CatVoice } from './catVoice'
+import type { CatAgent } from '../companion/ai'
+import { meowMouth } from '../companion/voice'
 import { MenuMusic } from './menuMusic'
 import { Radio } from './radio'
 import { defaultMix, Mixer, type Mix } from './mixer'
@@ -45,14 +48,23 @@ const sounds = {
 
 export class FarmAudio {
   private rumble?: ReturnType<typeof purr>
-  catSound(volume: number) {
-    if (!volume || this.muted || !this.mix.sfx || !this.bus || this.context?.state !== 'running') {
+  private catVoice?: CatVoice
+  catSound(volume: number, cat?: CatAgent, time = 0) {
+    if (!cat || this.muted || !this.mix.sfx || !this.bus || this.context?.state !== 'running') {
       this.rumble?.(0)
       delete this.rumble
-      return
+      this.catVoice?.stop()
+      return cat?.mode === 'watch' ? meowMouth(cat.replyTime-.28) : 0
     }
-    this.rumble ??= purr(this.context,this.bus.herd)
-    this.rumble(volume)
+    if (volume) {
+      this.rumble ??= purr(this.context,this.bus.herd)
+      this.rumble(volume)
+    } else if (this.rumble) {
+      this.rumble(0)
+      delete this.rumble
+    }
+    this.catVoice ??= new CatVoice(this.context,this.bus.herd)
+    return this.catVoice.update(cat,time)
   }
   private prepared?: AudioContext
   private context?: AudioContext
@@ -94,7 +106,7 @@ export class FarmAudio {
   configure(mix: Mix) {
     this.mix = mix
     if (this.muted) this.menuMusic.pause()
-    if (this.muted || !mix.sfx) this.stopServing()
+    if (this.muted || !mix.sfx) {this.stopServing();this.catSound(0)}
     this.bus?.apply(mix)
   }
 
@@ -166,6 +178,7 @@ export class FarmAudio {
     void (this.context ?? this.prepared)?.close()
     delete this.context
     delete this.prepared
+    delete this.catVoice
     delete this.noise
     delete this.feet
     delete this.bus
