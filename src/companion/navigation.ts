@@ -1,6 +1,6 @@
 import { inPond } from '../world/ground'
 import type { Panel } from '../world/fixtures'
-import type { Body, Point } from '../world/layout'
+import { player, type Body, type Point } from '../world/layout'
 import { gap, nearby, walkable } from '../world/navigation'
 
 export const distance = (a: Point, b: Point) => Math.hypot(b.x - a.x, b.z - a.z)
@@ -18,10 +18,49 @@ export function catGround(x: number, z: number, bodies: readonly Body[], avoid?:
   return true
 }
 
+// The endpoints are checked separately. Project a corner (relative to
+// the start) onto the open segment and compare squared perpendicular distances.
+function clips(x: number, z: number, dx: number, dz: number, length2: number, radius: number) {
+  const along = x*dx + z*dz
+  if (along <= 0 || along >= length2) return false
+  const cross = x*dz - z*dx
+  return cross*cross < radius*radius*length2
+}
+
+function grazes(a: Point, dx: number, dz: number, length2: number, body: Body) {
+  const r = body.kind === 'plot' ? .18 : player.radius
+  const w = body.w/2, d = body.d/2
+  let x = body.x-a.x, z = body.z-a.z
+  // Same local frame as gap(), including a partially opened door.
+  if (body.yaw) {
+    const c = Math.cos(body.yaw), s = Math.sin(body.yaw)
+    const u = x*c-z*s, du = dx*c-dz*s
+    z = x*s+z*c
+    dz = dx*s+dz*c
+    x = u
+    dx = du
+  }
+  if (Math.abs(x-dx/2) >= w+r+Math.abs(dx)/2 || Math.abs(z-dz/2) >= d+r+Math.abs(dz)/2) return false
+  return clips(x-w, z-d, dx, dz, length2, r) || clips(x+w, z-d, dx, dz, length2, r) ||
+    clips(x-w, z+d, dx, dz, length2, r) || clips(x+w, z+d, dx, dz, length2, r)
+}
+
 export function clear(a: Point, b: Point, bodies: readonly Body[], avoid?: Blocker) {
-  const n = Math.max(1, Math.ceil(distance(a, b) / .15))
-  for (let i = n; i > 0; i--)
-    if (!catGround(a.x + (b.x-a.x)*i/n, a.z + (b.z-a.z)*i/n, bodies, avoid)) return false
+  const dx = b.x-a.x, dz = b.z-a.z, length2 = dx*dx + dz*dz
+  if (avoid && clips(avoid.x-a.x, avoid.z-a.z, dx, dz, length2, avoid.radius)) return false
+  // Spacing below the smallest radius catches crossings of the solid
+  // rectangles. Shallow grazes between samples can only be at their corners.
+  const n = Math.max(1, Math.ceil(Math.sqrt(length2) / .15))
+  let checked: readonly Body[] | undefined
+  for (let i = n; i > 0; i--) {
+    const x = a.x + dx*i/n, z = a.z + dz*i/n
+    if (!catGround(x, z, bodies, avoid)) return false
+    const cell = nearby(x, z)
+    if (cell === checked) continue
+    checked = cell
+    for (const body of cell) if (grazes(a, dx, dz, length2, body)) return false
+  }
+  for (const body of bodies) if (grazes(a, dx, dz, length2, body)) return false
   return true
 }
 
@@ -61,7 +100,10 @@ export function escapePanel(start: Point, panel: Panel, bodies: readonly Body[],
       for (let i = 0; i < steps; i++) {
         exit.x -= .1
         if (!catGround(exit.x, exit.z, bodies, avoid)) break
-        if (distance(avoid, exit) > .62 && panel.clearExit(exit)) return [exit, bend]
+        if (distance(avoid, exit) > .62 && panel.clearExit(exit)) {
+          if (clear(bend, exit, bodies, avoid)) return [exit, bend]
+          break
+        }
       }
     }
   }

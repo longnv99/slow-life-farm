@@ -1,6 +1,7 @@
 import {
   BufferAttribute, Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, type Texture, Vector3,
 } from 'three'
+import { biteStart, biteInterval, biteX } from './kibble'
 import { RestMotion } from './habits'
 import type { Habit } from '../../companion/habits'
 import { breathPhase } from '../../companion/voice'
@@ -64,7 +65,7 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
   let sit = 0, curl = 0, sleep = 0, rub = 0, eat = 0, walk = 0, run = 0, phase = 0
   let lastPose: CatPose | undefined, lastLod = -1
   let resting = 0, previousYaw = 0, trail = 0
-  function update(pose: CatPose, seconds: number, dt: number, lod: 0 | 1 | 2, jumpProgress = 0, speed = 0, travel = dt * speed, openness = 0, elapsed = 0) {
+  function update(pose: CatPose, seconds: number, dt: number, lod: 0 | 1 | 2, jumpProgress = 0, speed = 0, travel = dt * speed, openness = 0, elapsed = 0, greetingTime = Infinity) {
     const changingLod = lastLod !== lod
     if (changingLod) {
       const range = ranges[lod]!
@@ -87,7 +88,14 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
     curl = damp(curl, +lying, fast ? 18 : 3.35, blend)
     sleep = damp(sleep, +(pose === 'sleep' || pose === 'snuggle'), fast ? 13 : 2.3, blend)
     rub = damp(rub, +(pose === 'rub' || pose === 'snuggle'), 7, blend)
-    eat = damp(eat, +(pose === 'eat'), 6, blend)
+    // The first pieces land after the slowest possible half-turn. Let the
+    // nose follow them down, then time the jaw to each pair being picked up.
+    const feeding = pose === 'eat'
+    eat = feeding ? MathUtils.smoothstep(elapsed,.55,1) * (1 - MathUtils.smoothstep(elapsed,2.4,2.6))
+      : damp(eat, 0, 7, blend)
+    const seek = feeding && eat ? eat * biteX(elapsed) : 0
+    const chew = feeding && elapsed > biteStart-.13 && elapsed < biteStart+4*biteInterval+.13
+      ? Math.max(0, Math.cos(tau*(elapsed-biteStart)/biteInterval)) : 0
     walk = damp(walk, +moving, 16, blend)
     run = damp(run, +(pose === 'run'), 12, blend)
 
@@ -140,6 +148,8 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
     const flick = pulse(t + .71, 5.38, .7) - .4 * pulse(t, 4.07, .41)
     const reach = Math.max(run, flight, .64 * eat, .26 * bow)
     const swing = 2.1 * t + .39 * Math.sin(t)
+    const hello = pose === 'idle' && greetingTime < 2.2
+      ? MathUtils.smoothstep(greetingTime,0,.42) * (1 - MathUtils.smoothstep(greetingTime,1.57,2.2)) : 0
     const base = delta.set(0, .039, -.045).applyQuaternion(rump.bone.quaternion).add(rump.point)
     const segment = .284 / (tail.length - 1)
     let x = base.x, y = base.y, z = base.z
@@ -154,8 +164,16 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
           + .35 * Math.sin(tau * u - .7 + .78 * tailSway) + .12 * walk * Math.cos(lag)
         const trailing = -.19 + .59 * Math.cos(tau * u + .28 * tailSway) + .5 * hook
           + .16 * run * Math.sin(lag) - .3 * leap
-        const pitch = lerp(raised, trailing, reach) + .33 * tip * flick
-        const side = .4 * tailSway + .22 * walk * Math.sin(lag) + .41 * tip * flick
+        let pitch = lerp(raised, trailing, reach) + .33 * tip * flick
+        let side = .4 * tailSway + .22 * walk * Math.sin(lag) + .41 * tip * flick
+        if (hello) {
+          // Lift the base first, with the last few joints curling forward
+          // and following the loose side-to-side wave a little later.
+          const wave = 5.2*greetingTime - 1.43*u
+          pitch = lerp(pitch, .69 + .91*MathUtils.smoothstep(u,0,.31)
+            + (1.78+.31*Math.cos(wave))*hook + .14*Math.sin(tau*u), hello)
+          side = lerp(side, (.23+.45*u)*Math.sin(wave), hello)
+        }
         const span = segment * Math.cos(side)
         x += segment * Math.sin(side)
         y += span * Math.sin(pitch)
@@ -187,11 +205,10 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
 
     const idle = (1 - walk) * (1 - curl) * (1 - eat)
     const look = (1 - Math.max(wash, yawn, press, bow)) * idle * Math.sin(t * 1.26) * Math.cos(t * .62)
-    const nibble = Math.sin(12 * t)
     skull.position.set(
-      sway * .6 + .013 * look,
-      .286 + .044 * sit + lift * .48 + .06 * leap - eat * (.195 + .004 * nibble),
-      .194 - .094 * sit + .017 * walk + .033 * eat,
+      sway * .6 + .013 * look + .79 * seek,
+      .286 + .044 * sit + lift * .48 + .06 * leap - eat * (.186 + .008 * chew),
+      .194 - .094 * sit + .017 * walk + .046 * eat,
     )
     tuck(skull.position, nest.head, curl)
     skull.position.y += (.056 * (1 - sleep) + .002 * breath) * curl + .01 * rub + .006 * stroke
@@ -202,13 +219,13 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
       lerp(-.06 - .164 * idle - .07 * look - .03 * bounce + 1.09 * eat - .08 * leap,
         -.37 + .27 * sleep, curl) - .13 * rub - .46 * yawn + .55 * bow
         + .56 * press + .66 * wash + .087 * lick - .19 * wipe,
-      .44 * look + 1.97 * curl + .19 * stroke - .22 * wash + .18 * wipe,
+      .44 * look + 1.97 * curl + .19 * stroke - .22 * wash + .18 * wipe + 2 * seek,
       .15 * look + .2 * stroke + .24 * curl + .16 * wipe - .09 * wash - .08 * rock,
       'YXZ',
     )
     // Fold the mouth behind the closed smile. The mandible itself
     // rotates from the hinge and pulls the fur beneath the lower lip.
-    const voice = lod === 2 ? 0 : Math.max(MathUtils.clamp(openness, 0, 1), 1.34 * gape, .78 * lick)
+    const voice = lod === 2 ? 0 : Math.max(MathUtils.clamp(openness, 0, 1), 1.34 * gape, .78 * lick, .33 * chew)
     tongue.position.set(0, -.0062, .0515 + .002 * gape)
     tongue.rotation.x = -.81 * lick
     tongue.scale.y = 1 + 1.72 * lick

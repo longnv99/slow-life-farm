@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
-import { Mesh, SkinnedMesh, Texture, Vector3 } from 'three'
+import { InstancedMesh, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3 } from 'three'
 import { expect, it } from 'vitest'
+import { CatAgent } from '../../src/companion/ai'
+import { companion } from '../../src/render/companion'
 import { createCatModel, type CatPose } from '../../src/render/cat'
 
 const data = Uint8Array.from(readFileSync('src/render/cat/bug.bin')).buffer
@@ -312,4 +314,100 @@ it('cat model yawns silently, touches the paw with the tongue and sweeps the che
   expect(jaw.rotation.x).toBe(0)
   expect(paw.position.y).toBeCloseTo(.014)
   cat.dispose()
+})
+
+it('13.1 greeting and kibble waves a lifted tail on arrival then restores the ordinary idle', () => {
+  const cat = createCatModel(data, new Texture())
+  const skin = cat.root.children.find(child => child instanceof SkinnedMesh)!
+  const rest = skin.geometry.getAttribute('position')
+  let tip = 0
+  for (let i = 1; i < rest.count; i++) if (rest.getZ(i) < rest.getZ(tip)) tip = i
+  function tail(greeting?: number) {
+    // Hold the breathing and idle clock still to isolate the greeting.
+    cat.update('idle', 1.8, .05, 0, 0, 0, 0, 0, 0, greeting)
+    cat.root.updateMatrixWorld()
+    return skin.getVertexPosition(tip,new Vector3())
+  }
+  const idle = tail()
+  expect(tail(0).distanceTo(idle)).toBeLessThan(.0001)
+  const left = tail(.5), right = tail(1.1)
+  expect(Math.min(left.y,right.y)).toBeGreaterThan(.39)
+  expect(Math.abs(left.x-right.x)).toBeGreaterThan(.13)
+  expect(tail(2.2).distanceTo(idle)).toBeLessThan(.0001)
+  cat.dispose()
+})
+
+it('13.1 greeting and kibble scatters toward the mouth, bounces on the porch and follows five bites', () => {
+  const cat = new CatAgent()
+  cat.x = cat.z = 0
+  cat.feed({x:0,z:1})
+  const pet = companion(data,new Texture())
+  const camera = new PerspectiveCamera(70,2)
+  camera.position.set(0,1.3,1)
+  camera.lookAt(0,.6,0)
+  const render = (t: number) => {
+    cat.elapsed = t
+    pet.update(cat,camera,'high',t)
+    pet.root.updateMatrixWorld()
+  }
+  cat.yaw = Math.PI
+  render(0)
+  const meal = pet.root.children.find(child => child instanceof InstancedMesh)!
+  const skin = pet.root.children.find(child => child instanceof SkinnedMesh)!
+  const jaw = skin.skeleton.getBoneByName('Jaw')!
+  const matrix = new Matrix4()
+  function first() {
+    meal.getMatrixAt(0,matrix)
+    return new Vector3().setFromMatrixPosition(matrix).applyMatrix4(meal.matrixWorld)
+  }
+  expect(meal.count).toBe(1)
+  expect(first().z).toBeGreaterThan(.75)
+  cat.yaw = 0
+  render(.48)
+  expect(meal.count).toBe(10)
+  expect(first().y).toBeGreaterThan(.1)
+  const raised = pet.head.getWorldPosition(new Vector3()).y
+  render(.55)
+  const contact = first().y
+  expect(contact).toBeGreaterThan(.004)
+  expect(contact).toBeLessThan(.02)
+  render(.62)
+  expect(first().y).toBeGreaterThan(contact+.01)
+  render(1)
+  expect(first().y).toBeCloseTo(contact,4)
+  expect(first().z).toBeCloseTo(.252*1.16,4)
+  expect(pet.head.getWorldPosition(new Vector3()).y).toBeLessThan(raised-.14)
+  for (let i=0;i<5;i++) {
+    const t = 1.1+i*.31
+    render(t)
+    expect(jaw.rotation.x).toBeGreaterThan(.08)
+    render(t+.12)
+    expect(jaw.rotation.x).toBe(0)
+    expect(meal.count).toBe(8-i*2)
+  }
+  expect(meal.visible).toBe(false)
+  pet.dispose()
+})
+
+it('13.1 greeting and kibble reuses the scatter, hides it on interruption and skips distant meals', () => {
+  const cat = new CatAgent(), pet = companion(data,new Texture())
+  const camera = new PerspectiveCamera(70,2)
+  camera.position.set(cat.x,.8,cat.z+2)
+  cat.feed({x:cat.x,z:cat.z+1})
+  pet.update(cat,camera,'low',1)
+  const meal = pet.root.children.find(child => child instanceof InstancedMesh)!
+  expect(meal.visible).toBe(true)
+  cat.pet()
+  pet.update(cat,camera,'low',1.01)
+  expect(meal.visible).toBe(false)
+  cat.feed()
+  camera.position.z += 7
+  pet.update(cat,camera,'low',2)
+  expect(meal.visible).toBe(false)
+  camera.position.z -= 7
+  pet.update(cat,camera,'low',3)
+  expect(meal.visible).toBe(true)
+  expect(pet.root.children.filter(child => child instanceof InstancedMesh)).toHaveLength(1)
+  pet.dispose()
+  expect(meal.parent).toBeNull()
 })

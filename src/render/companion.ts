@@ -2,6 +2,7 @@ import { Quaternion, Vector3, type Texture, type PerspectiveCamera } from 'three
 import type { CatAgent } from '../companion/ai'
 import { land } from '../world/layout'
 import { createCatModel } from './cat'
+import { createKibble } from './cat/kibble'
 import type { Level } from './adaptive'
 
 export function companion(mesh: ArrayBuffer, coat: Texture) {
@@ -10,6 +11,7 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
   // Adult house cat, approximately 27 cm at the shoulder.
   root.scale.setScalar(1.16)
   const offset = new Vector3(), inverse = new Quaternion()
+  let food: ReturnType<typeof createKibble> | undefined
   let last = -Infinity, previous = -1, travel = 0
   function update(cat: CatAgent, camera: PerspectiveCamera, level: Level, time: number, mouth = 0) {
     root.position.set(cat.x,cat.y,cat.z)
@@ -27,6 +29,11 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
     const show = offset.z < margin && Math.abs(offset.y) < height + 2*margin &&
       Math.abs(offset.x) < height*camera.aspect + 3*margin
     root.visible = show || cat.petTime < 2
+    const feeding = root.visible && lod !== 2 && cat.mode === 'eat'
+    if (food) {
+      if (!feeding) food.mesh.visible = false
+      else food.mesh.rotation.y = cat.feedYaw - cat.yaw
+    }
     if (!root.visible) {
       previous = -1
       return
@@ -34,10 +41,18 @@ export function companion(mesh: ArrayBuffer, coat: Texture) {
     const dt = time - last
     const interval = lod === 2 ? (cat.speed > 1.35 ? .1 : .2) : lod === 1 ? .05 : .001
     if (previous === lod && dt + 1e-6 < interval) return
-    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth, cat.elapsed)
+    model.update(cat.pose, time, Math.min(.35,dt), lod, cat.jumpProgress, cat.speed, Math.max(0, cat.travel - travel), mouth, cat.elapsed, cat.greetingTime)
+    if (feeding) {
+      food ??= createKibble(root)
+      food.update(cat.elapsed,cat.feedYaw)
+    }
     travel = cat.travel
     last = time
     previous = lod
   }
-  return {root, head:model.head, update, dispose:model.dispose}
+  function dispose() {
+    food?.dispose()
+    model.dispose()
+  }
+  return {root, head:model.head, update, dispose}
 }
