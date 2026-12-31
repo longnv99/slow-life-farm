@@ -10,7 +10,7 @@ function keepsakes() {
   farm.homestead.recipes=['salad','friedEgg']
   farm.herd.animals[0]!.bond=5
   farm.journal.carp={count:1,kept:0,cm:36,kg:1,consumed:0}
-  farm.homestead.decorations=[{id:'books',slot:'snap-01',rotation:0}]
+  farm.homestead.decorations=[{id:'books',slot:'snap-08',rotation:0}]
   return farm
 }
 async function visit(page:Page,touch=false) {
@@ -27,10 +27,10 @@ async function visit(page:Page,touch=false) {
   await aim()
   await walk(page,'s',4.04,touch)
   await walk(page,'a',.18,touch)
-  await walk(page,'s',7.11,touch)
-  await walk(page,'d',3.91,touch)
-  await walk(page,'w',6.17,touch)
-  await aim(4.58,6.17,.94)
+  await walk(page,'s',7.72,touch)
+  await walk(page,'a',-2.99,touch)
+  await walk(page,'s',8.43,touch)
+  await aim(-2.99,9.4,.94)
   return {aim,act}
 }
 
@@ -56,35 +56,40 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
       await page.setViewportSize({width:844,height:390})
     }
     await choose('Bình cúc')
-    await expect(hud).toContainText('Đặt · Ô 02')
+    await expect(hud).toContainText('Đặt · Ô 09')
     await choose('Xoay 90°')
     await expect(hud).toContainText('90°')
     await page.waitForTimeout(350)
     await shot('lift')
-    await aim(4.58,5.66,1.03)
+    await aim(-3.50,9.4,1.03)
     await act('Ô này đã có đồ')
     await shot('occupied')
-    await aim(4.58,6.17,1.1)
-    await act('Đặt · Ô 02 · 90°')
+    await aim(-2.99,9.4,1.1)
+    await act('Đặt · Ô 09 · 90°')
     await expect(hud).toContainText('Nhấc · Bình cúc')
     await expect.poll(async()=>(await snapshot(page))!.data.homestead.decorations.length).toBe(2)
     await act('Nhấc · Bình cúc')
-    await aim(4.58,6.68,1.1)
-    await expect(hud).toContainText('Đặt · Ô 03')
+    await aim(-2.48,9.4,1.1)
+    await expect(hud).toContainText('Đặt · Ô 10')
     if (touch) await choose('Hủy')
     else await page.mouse.click(450,345,{button:'right'})
     await expect(button(page,'Xoay 90°')).toHaveCount(0)
-    await aim(4.58,6.17,1.11)
+    await aim(-2.99,9.4,1.11)
     await act('Nhấc · Bình cúc')
-    await aim(4.58,6.68,1.1)
-    await act('Đặt · Ô 03 · 90°')
-    const saved=[...f.homestead.decorations,{id:'vase',slot:'snap-03',rotation:90}]
+    await aim(-2.48,9.4,1.1)
+    await act('Đặt · Ô 10 · 90°')
+    const saved=[...f.homestead.decorations,{id:'vase',slot:'snap-10',rotation:90}]
     await expect.poll(async()=>(await snapshot(page))!.data.homestead.decorations).toEqual(saved)
     await shot('placed')
     if(touch) await choose('Nhật ký ven hồ')
     else await page.keyboard.press('Tab')
     const notes=page.locator('.journal')
+    const carp=notes.locator('.fish-tile').first()
+    await expect(carp.locator('.specimen-art')).toHaveCount(0)
+    await carp.click()
+    await notes.locator('.fish-stats > summary').click()
     await expect(notes).toContainText('Bắt 1 · Giữ 0 · Thả 1')
+    await page.locator('.ledger .back').click()
     await choose('Đàn')
     await expect(notes).toContainText('Gắn bó 5')
     await expect(notes.locator('article')).toHaveCount(1)
@@ -95,13 +100,13 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     await expect(notes).toContainText('Salad')
     await shot('recipes')
     await choose('Tiếp tục')
-    await aim(4.58,6.17,.94)
+    await aim(-2.99,9.4,.94)
     await act('Trang trí')
     await choose('Thử trong Creative')
     await expect(page.getByRole('dialog')).toContainText('Creative · Bản nháp')
     const before=await snapshot(page)
     await choose('Vịt gỗ')
-    await act('Đặt · Ô 02')
+    await act('Đặt · Ô 09')
     await expect(hud).toContainText('Đã thay đổi bản nháp')
     await page.waitForTimeout(2100)
     await shot('creative')
@@ -111,7 +116,7 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     await act('Trang trí')
     await choose('Thử trong Creative')
     await choose('Đèn bão')
-    await act('Đặt · Ô 02')
+    await act('Đặt · Ô 09')
     await expect(hud).toContainText('Đã thay đổi bản nháp')
     await page.reload()
     await enterFarm(page)
@@ -122,7 +127,7 @@ for(const touch of [false,true]) test.describe(touch?'touch':'desktop',()=>{
     expect(data.inventory).toEqual(f.inventory)
     expect(data.money).toBe(f.money)
     const again=await visit(page,touch)
-    await again.aim(4.58,6.68,1.1)
+    await again.aim(-2.48,9.4,1.1)
     await expect(hud).toContainText('Nhấc · Bình cúc')
     await shot('reload')
     await again.act('Nhấc · Bình cúc')
@@ -145,7 +150,7 @@ test('07D first and repeated preview @performance',async({page},info)=>{
       await button(page,'Xoay 90°').click()
       await page.waitForTimeout(310)
     }
-    await expect(page.locator('.feedback')).toContainText('Đặt · Ô 02 · 0°')
+    await expect(page.locator('.feedback')).toContainText('Đặt · Ô 09 · 0°')
     await button(page,'Hủy').click()
     const stats=await sample
     console.log(pass,stats)

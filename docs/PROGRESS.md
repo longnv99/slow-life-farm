@@ -63,6 +63,20 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### Fishing Overhaul & Cabin Aquarium · D172
+
+Nền `0cb1862` trên main sau PR #55. Đã ghép dữ liệu đủ 90 dạng, vòng câu, giao dịch theo cá thể, sổ và world v7. Đã đặt bể 120 × 45 × 45 cm tại vị trí C trong cabin và tách kệ cạnh sofa. Xem [quy tắc chơi](FISHING.md), [quyết định](DECISIONS.md#d172), [ảnh thực tế, số đo và QA](evidence/fishing-c/README.md). Chỉ chạy T1/P0 theo bộ lọc và đo chẩn đoán trong cabin. Hai cấp nghiệm thu PARTIAL. Chưa kiểm máy thật.
+
+Theo phản hồi trên PR #56, [nhật ký cá](evidence/fishing-c/journal/README.md) chỉ hiện ảnh và tên loài đã bắt. Chạm để xem biến thể và kỷ lục. Ba ca có lọc của phiên `fishbook` đạt trên Cloud.
+
+[Lượt chỉnh bể và cá](evidence/fishing-c/reef/README.md) từ `b6be4ff` trên PR #56. Đã thay bố cục dưới nước, thêm chuyển động cây, hoàn thiện 90 mẫu cá và căn hàng nút. 5 ca unit và một ca Chromium đạt sau khi sửa lệch ô chọn. Giữ hai lượt FAIL trong báo cáo `reefc`. Trung vị lượt vẽ không đổi với 20 neon. GPU thật UNVERIFIED.
+
+[Ba mẫu Blender, năm biến thể](evidence/fishing-c/blender/README.md) từ `4e1d184` trên PR #56. Đã đưa lưới Blender vào bể và lúc lên cá. Đã tạo lại ảnh chân dung. 6 ca có lọc của phiên `finblend` đạt. Đàn 20 neon Low giảm từ 7.080 xuống 6.920 tam giác, bộ đệm hình học tăng 1.160 byte, vẫn một lượt vẽ. Chưa xác nhận GPU di động thật.
+
+[Hoàn thiện Blender cho 85 dạng còn lại](evidence/fishing-c/school/README.md) từ `0e8c9b2` trên PR #56. Game dùng 47 dáng với hai mức chi tiết cho 90 dạng, 30 loài. Trên save 20 biến thể khác nhau, Low giảm từ 7.344 xuống 5.719 tam giác cho đàn. Đã đối chiếu cả 85 cặp hình và cả hai mức, kiểm bể và cá trên tay. 10 ca T1/P0 có lọc của `finallod` đạt. Giữ hai cấp nghiệm thu PARTIAL và GPU thật UNVERIFIED.
+
+[Sửa tám vấn đề khi rà PR #56](evidence/fishing-c/tankfix/README.md) từ `0b37f7c`. Đã sửa chống chạm lặp, kiểm tra lịch sử, thông báo đầy túi, hiển thị điểm ở màn hình hẹp, Auto khi ngắm, cắt bể sau cửa chớp và hai lỗi chuyển động. Phiên `tankfix` chỉ kiểm có lọc. 18 ca unit và 2 ca Chromium đạt. Giữ ba lượt lỗi khởi chạy trong báo cáo. Development Acceptance và Release Acceptance tiếp tục PARTIAL, GPU thật UNVERIFIED.
+
 ### 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](../phases/13.6-rustic-wood-signage.md) · [D171](DECISIONS.md#d171) · [Ảnh và chi phí](evidence/13.6/refinement/README.md). Đã thay 15 biển, chi tiết bến câu, lan can, hàng rào và vật liệu mặt ngoài. Rà PR #54 theo bốn ảnh mẫu, chỉnh dáng biển, cá nhảy, hai vòng dây, nắp vát và màu tay vịn. [Đèn bến](evidence/13.6/dock-lamp/README.md) đặt thẳng trên trụ thứ sáu, giữ chụp vintage và độ cao cũ. T1/P0 targeted trên nền `3fb9e9a`. Hai cấp PARTIAL, chờ duyệt hình và kiểm máy thật.

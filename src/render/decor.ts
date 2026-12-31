@@ -126,6 +126,15 @@ export function displayCase(map: Texture | null = null) {
     board(pine,x,h-.046,z,w,.092,d)
     board(walnut,x,h-.112,z,w-.03,.04,d-.03)
     board(jade,x,.18,z,w-.04,.07,d-.04)
+    if (d < .6 && w < .6) {
+      // Cabinet wings either side of the glass. The open cubbies and lower
+      // drawers share the shelf's static wood batch, including the pulls.
+      for (const side of [-1,1]) board(pine,x,.63,z+side*(d/2-.026),w-.03,.48,.05)
+      board(walnut,x+w/2-.034,.63,z,.032,.46,d-.074)
+      board(pine,x,.406,z,w,.047,d)
+      board(pine,x-w/2+.013,.294,z,.046,.174,d-.085)
+      board(honey,x-w/2-.028,.294,z,.037,.027,.075)
+    }
     for(const s of [-1,1]) for (const t of [-1,1])
       board(walnut,x+s*(w/2-.065),.47,z+t*(d/2-.065),.08,.92,.08)
   }

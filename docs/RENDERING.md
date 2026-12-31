@@ -97,6 +97,8 @@ Theo [hợp đồng nhà](TECHNICAL.md#cabin), thay từng cụm cabin trong `st
 
 ## Cấu hình thử 09.0A
 
+[Bể C](evidence/fishing-c/tankfix/README.md) · Tính các khung ngắm bể đang chạy vào mẫu Auto. Bỏ thời gian quản lý, ẩn tab và khung vừa tiếp tục. Dùng độ dài hiển thị ở camera ngắm để chọn lưới gọn cho cá dưới 15 cm trên Low và 11 cm trên Medium. High giữ lưới chi tiết khi ngắm. Cửa chớp phía sau che bể theo vị trí thực của tấm gỗ trượt.
+
 [Lake](../src/render/Lake.tsx) · D148. Chất lượng trong Cài đặt → Đồ họa, lưu riêng máy. Manual ưu tiên. Auto khởi đầu Low nếu deviceMemory ≤4 GiB, còn lại Medium. Theo dõi cửa sổ một giây chơi hoạt động. Hạ một mức sau 5 giây liên tiếp dưới đích, chờ 15 giây giữa thay đổi, tăng khi đủ FPS của mức tiếp theo trong 30 giây liên tiếp. Ngắt chuỗi khi dừng, mất context, ẩn tab hoặc mở mắt. URL chẩn đoán ?env=V2&quality=medium khóa mức trong Auto, không lưu. Không suy khả năng từ touch. Không thêm Ultra. [Kiểm chứng](evidence/11/README.md).
 
 | Mức | Trần DPR | Shadow | Gương · chu kỳ tĩnh | Nền · cạnh px | LOD cây · m | Mật độ cỏ và giới hạn mưa |

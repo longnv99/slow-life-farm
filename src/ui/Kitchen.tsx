@@ -1,5 +1,5 @@
 import { NavIcon, CozySelect } from './cozy/Controls'
-import { coinUnit, t, display, number } from './i18n/messages'
+import { money, coinUnit, t, display, number } from './i18n/messages'
 import { Inventory } from './Inventory'
 import type { Input } from '../input/input'
 import type { ProgressValue } from './Progress'
@@ -8,7 +8,10 @@ import { useSyncExternalStore, useRef, useLayoutEffect, useState } from 'react'
 import { meals, recipes, type RecipeId } from '../farm/homestead'
 import { ingredients, prepare, type MealOrder, type Serving } from '../farm/cooking'
 import type { FarmSession } from '../farm/session'
-import { fish, ids } from '../fishing/config'
+import { fish, ids, type FishId } from '../fishing/config'
+import { getForm } from '../fishing/catalog'
+import { legacyCount } from '../fishing/specimens'
+import { ConfirmFish, legacyName, speciesName, specimenLabel } from './FishDetails'
 import { items } from '../inventory/items'
 import { activate } from './Garden'
 import { Picture } from './cozy/Cozy'
@@ -50,6 +53,8 @@ export function Dish({ id }: { id: RecipeId }) {
   </svg>
 }
 
+const grillSpecies = ids.filter(key=>fish[key].forms.some(form=>form.grill))
+
 export function Kitchen({ session, close, start, ingredient, inspect }: {
   ingredient: string; inspect: (id:string) => void
   session: FarmSession; close: () => void; start: (order: MealOrder) => void
@@ -57,12 +62,29 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
   const farm = session.inspection
   const bag = farm.inventory
   const [id, select] = useState<RecipeId>('salad')
-  const [species, choose] = useState(() => ids.find(key => bag[key]) ?? ids[0]!)
-  const order: MealOrder = { kind: 'cook', id, fish: species }
+  const options = grillSpecies.map(key=>{
+    const suitable = farm.specimens.filter(s=>s.speciesId===fish[key].speciesId && getForm(s.formId).grill)
+    const known = suitable.filter(s=>s.location==='bag')
+    const legacy = legacyCount(farm,key,'bag')
+    const available = legacy + known.filter(s=>!s.favorite).length
+    const inStorage = legacyCount(farm,key,'storage') + suitable.filter(s=>s.location==='storage' && !s.favorite).length
+    return {key,known,legacy,available,inStorage}
+  })
+  const [species, choose] = useState<FishId>(() =>
+    (options.find(o=>o.available) ?? options.find(o=>o.inStorage) ?? options[0]!).key)
+  const [uid,selectFish] = useState<string>()
+  const current = options.find(o=>o.key===species)!
+  const {known,legacy,available,inStorage} = current
+  const specimen = uid==='' && legacy ? undefined :
+    known.find(s=>s.uid===uid) ?? known.find(s=>!s.favorite) ?? (legacy ? undefined : known[0])
+  const grill = id==='grilledFish'
+  const order: MealOrder = { kind:'cook',id,fish:species,...(grill && {confirmed:true}),...(grill && specimen && {uid:specimen.uid}) }
   const result = prepare(farm, order)
   const dish = meals[id]
   const ready = session.writable && !session.inventoryPending
-  const stored = ingredients(id, species).find(k => !bag[k] && farm.storage[k])
+  const stored = grill ? !available && inStorage ? species : undefined :
+    ingredients(id, species).find(k => !bag[k] && farm.storage[k])
+  const warning = grill && specimen && specimen.coins>dish.sell ? t('Cá sống bán được giá cao hơn.') : ''
   const selectedRecipe = useRef<HTMLButtonElement>(null)
   const recipeAction = useRef<HTMLButtonElement>(null)
   const returning = useRef(false)
@@ -88,23 +110,40 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
         {recipes.map(key => <button key={key} ref={id === key ? selectedRecipe : null} aria-pressed={id === key} aria-label={display(meals[key].name)}
           onClick={() => select(key)}>
           <Dish id={key}/><strong>{display(meals[key].name)}</strong>
-          <span>{display(ingredients(key,species).every(k => bag[k]) ? 'Đủ nguyên liệu' : 'Thiếu nguyên liệu')}</span>
+          <span>{display((key==='grilledFish' ? options.some(o=>o.available) : ingredients(key,species).every(k => bag[k])) ? 'Đủ nguyên liệu' : 'Thiếu nguyên liệu')}</span>
         </button>)}
       </div>
-      <section aria-live="polite">
+      <section className={grill ? "fish-actions" : undefined} aria-live="polite">
         <strong>{display(dish.name)} {t("×1")}</strong>
         <small>{dish.seconds} {t("giây · Bán tại quầy")} {number(dish.sell)} {coinUnit(dish.sell)}</small>
-        {id === 'grilledFish' && <CozySelect aria-label={t("Loài cá")} value={species}
-          onChange={e => choose(ids[e.target.selectedIndex]!)}>
-          {ids.map(k => <option key={k} value={k}>{display(fish[k].name)} · {bag[k]} {t("trong túi")}</option>)}
-        </CozySelect>}
-        {ingredients(id, species).map(k => <div key={k} className="ingredient">
+        {grill && <>
+          <CozySelect aria-label={t("Loài cá")} value={species}
+            onChange={e => {choose(grillSpecies[e.target.selectedIndex]!);selectFish(undefined)}}>
+            {options.map(o => <option key={o.key} value={o.key}>
+              {display(fish[o.key].name)} · {number(o.available)} {t("trong túi")} · {t('Kho')} {number(o.inStorage)}
+            </option>)}
+          </CozySelect>
+          {!!known.length && <CozySelect aria-label={t('Cá thể')} value={specimen?.uid ?? ''}
+            onChange={e=>selectFish(e.target.value)}>
+            {known.map(s=><option key={s.uid} value={s.uid} disabled={s.favorite}>{specimenLabel(s)}</option>)}
+            {!!legacy && <option value="">{t('Chưa rõ dạng')} · ×{number(legacy)}</option>}
+          </CozySelect>}
+          {!known.length && !!legacy && <small>{t('Chưa rõ dạng')} · ×{number(legacy)}</small>}
+          {warning && <b className="value-warning">{warning}</b>}
+        </>}
+        {!grill && ingredients(id, species).map(k => <div key={k} className="ingredient">
           {display(items.get(k)!.name)}<b>{t("Kho")} {farm.storage[k]} {t("· Túi")} {display(bag[k] ? bag[k] + ' / 1' : 'Thiếu 1')}</b>
         </div>)}
         <small>{display(!ready ? 'Chờ lưu túi đồ…' : result.ok ? 'Dùng nguyên liệu trong túi' :
-          result.message)}</small>
+          grill && !specimen && !legacy ? 'Chỉ chọn cá phù hợp để nướng' : result.message)}</small>
         {stored && <button ref={recipeAction} disabled={!ready} onClick={()=>inspect(stored)}>{t("Xem")} {display(items.get(stored)!.name.toLowerCase())} {t("trong kho")}</button>}
-        <button ref={stored ? null : recipeAction} className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>{t("Nấu món này")}</button>
+        {grill ? <ConfirmFish action={t('Cá nướng')} label={<><Picture name="basket"/>{t("Nấu món này")}</>}
+          disabled={!ready || !result.ok} confirm={()=>start(order)}>
+          {specimen ? speciesName(specimen)+' · '+specimenLabel(specimen) : legacyName(species,fish[species].name)+' · '+t('Chưa rõ dạng')+' ×1'}
+          <br/>{t('Cá nướng')} · {money(dish.sell)}
+          {warning && <><br/><b className="value-warning">{warning}</b></>}
+        </ConfirmFish> :
+        <button ref={stored ? null : recipeAction} className="primary" disabled={!ready || !result.ok} onClick={() => start(order)}><Picture name="basket"/>{t("Nấu món này")}</button>}
         {!!bag[id] && <button className="quiet" disabled={!ready} onClick={() => start({ kind:'enjoy', id })}>
           {t("Thưởng thức · Còn")} {number(bag[id])}</button>}
       </section>

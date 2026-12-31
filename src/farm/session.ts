@@ -8,8 +8,9 @@ import type { CropId, Speed, Weather } from './config'
 import { adjust } from '../inventory/items'
 import { trade, relief, type Order } from '../inventory/trade'
 import { Fishing } from '../fishing/fishing'
-import { record, total } from '../fishing/journal'
-import type { Water } from '../fishing/config'
+import { actOnFish, releaseLegacy, type FishAction, type FishPlace } from '../fishing/specimens'
+import { fishHistory, journalAction, record, total } from '../fishing/journal'
+import type { FishId, Water } from '../fishing/config'
 import type { EnvironmentSnapshot } from '../core/environment'
 import { Agent } from '../animals/ai'
 import { gesture, type Gesture } from '../animals/gesture'
@@ -23,7 +24,7 @@ import { prepare, type Serving, type MealOrder } from './cooking'
 import { Decor, type Ornament } from '../world/decor'
 import { meals } from './homestead'
 
-type Panel = 'cat' | 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor'
+type Panel = 'aquarium' | 'cat' | 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor'
 
 export type Effect = {
   id: string
@@ -36,6 +37,16 @@ export type Effect = {
 }
 export class FarmSession {
   cat = new CatAgent()
+  viewingTank = false
+  managingTank = false
+  setManagingTank(managing: boolean) {
+    this.managingTank = managing
+    this.notify()
+  }
+  pickFish?: (x: number, y: number) => string | undefined
+  selectedFish = ''
+  trueSize = false
+  tankLight: 'auto' | 'day' | 'night' = 'auto'
   catNotice = ''
   callCat(eye: Pose) {
     if (!this.writable || !this.farm.cat.bond) return
@@ -110,6 +121,7 @@ export class FarmSession {
     try {
       this.repository = await open()
       const saved = await this.repository.load()
+      this.fishing.resetWeather()
       if (saved) {
         this.farm = saved.data
         if (!this.repository.readOnly) this.fishing.restore(this.farm.pendingCatch)
@@ -239,6 +251,16 @@ export class FarmSession {
     return { ...this.farm, herd: { ...herd, animals } }
   }
 
+  private residentSource?: Farm['specimens']
+  private occupied = false
+  private hasResidents() {
+    if (this.residentSource !== this.farm.specimens) {
+      this.residentSource = this.farm.specimens
+      this.occupied = this.farm.specimens.some(s => s.location === 'tank')
+    }
+    return this.occupied
+  }
+
   // Interaction can call angle later in this same tick, after movement and AI.
   private tickWater: Water | undefined
 
@@ -250,6 +272,7 @@ export class FarmSession {
     }
     if (this.creative) return
     this.tickWater = typeof sample === 'string' ? undefined : sample.water
+    this.fishing.observe(sample, seconds)
     const weather = typeof sample === 'string' ? sample : sample.weather
     this.time += seconds
     if (this.caring && this.time - this.caring.intent.start > this.caring.duration + .48)
@@ -268,7 +291,7 @@ export class FarmSession {
         this.bobber.z = f.origin.z - reach*c - f.side*s
       }
       this.cat.step(seconds, eye, sky, this.farm.cat, this.fixtures, this.obstacles, this.agents,
-        afloat ? this.bobber : undefined)
+        afloat ? this.bobber : undefined, this.hasResidents())
       this.tick++
       if (herd !== this.farm.herd) {
         this.farm = { ...this.farm, herd }
@@ -283,9 +306,10 @@ export class FarmSession {
 
   angle(eye: Pose, dt: number, press: boolean, held: boolean, water = this.tickWater) {
     if (this.creative || this.status !== 'ready' || this.savingCatch || this.trading) return
-    const caught = this.fishing.step(eye, dt, press, held, total(this.farm.journal) + 1, water)
+    const caught = this.fishing.step(eye, dt, press, held, total(this.farm.journal) + 1, water, this.farm.activeSeconds)
     if (!caught) return
-    this.farm = { ...this.farm, pendingCatch: caught, journal: record(this.farm.journal, caught) }
+    this.farm = { ...this.farm, pendingCatch: caught, journal: record(this.farm.journal, caught),
+      fishHistory: caught.specimen ? fishHistory(this.farm.fishHistory, caught.specimen) : this.farm.fishHistory }
     this.savingCatch = true
     this.changed(true)
   }
@@ -295,16 +319,26 @@ export class FarmSession {
     if (this.status !== 'ready' || this.savingCatch || !c || c.id !== id) return
     if (this.trading) return
     let inventory = this.farm.inventory
-    const journal = { ...this.farm.journal }
+    let journal = this.farm.journal
     if (keep) {
       const next = adjust(inventory, { [c.species]: 1 })
       if (!next) return
       inventory = next
+    }
+    let specimens = this.farm.specimens
+    let recent = this.farm.fishHistory
+    if (c.specimen) {
+      const location = keep ? 'bag' as const : 'releasedAtCatch' as const
+      const next = { ...c.specimen, location }
+      journal = journalAction(journal, c.specimen, location)
+      if (keep) specimens = [...specimens, next]
+      recent = fishHistory(recent, next)
+    } else if (keep) {
       const e = journal[c.species]!
-      journal[c.species] = { ...e, kept: e.kept + 1 }
+      journal = { ...journal, [c.species]: { ...e, kept: e.kept + 1 } }
     }
     this.beforeDecision = this.farm
-    this.farm = { ...this.farm, pendingCatch: null, inventory, journal }
+    this.farm = { ...this.farm, pendingCatch: null, inventory, journal, specimens, fishHistory: recent }
     this.savingCatch = true
     this.changed(true)
   }
@@ -490,6 +524,26 @@ export class FarmSession {
     return ''
   }
 
+  private get canManageFish() {
+    return !this.serving && !this.creative && !this.trading && !this.savingCatch && this.status === 'ready' &&
+      (!this.fishing.locked || !!this.farm.pendingCatch)
+  }
+
+  async fishAction(uid: string, from: FishPlace, action: FishAction, confirmed = false) {
+    if (!this.canManageFish || (this.farm.pendingCatch && (from !== 'bag' ||
+        !['protect','unprotect','release','deposit'].includes(action))) ||
+        ((action === 'stock' || action === 'retrieve') && !this.viewingTank))
+      return 'Giao dịch đã thay đổi'
+    const result = actOnFish(this.farm, uid, from, action, confirmed)
+    return result.ok ? this.commitExchange(this.farm, result) : result.message
+  }
+
+  async releaseLegacy(id: FishId, confirmed: boolean) {
+    if (!this.canManageFish) return 'Giao dịch đã thay đổi'
+    const result = releaseLegacy(this.farm, id, confirmed)
+    return result.ok ? this.commitExchange(this.farm, result) : result.message
+  }
+
   // The order references the exact preview. A second submit cannot reuse it.
   async exchange(preview: Farm, order: Order | Purchase | 'relief') {
     if (this.creative || this.status !== 'ready' || this.trading || this.savingCatch || this.serving || this.farm !== preview)
@@ -608,7 +662,10 @@ export class FarmSession {
         const previous = this.committed
         if (snapshot.homestead.crops.length > previous.homestead.crops.length ||
             snapshot.homestead.recipes.length > previous.homestead.recipes.length ||
-            (snapshot.journal !== previous.journal && Object.keys(snapshot.journal).length > Object.keys(previous.journal).length) ||
+            (snapshot.journal !== previous.journal && Object.entries(snapshot.journal).some(([key, entry]) => {
+              const old = previous.journal[key as FishId]
+              return !old || (entry !== old && Object.keys(entry.byForm ?? {}).length > Object.keys(old.byForm ?? {}).length)
+            })) ||
             snapshot.herd.animals.some((a,i) => knownAnimal(a) &&
               (!previous.herd.animals[i] || !knownAnimal(previous.herd.animals[i]!)))) {
           this.newEntry = true
@@ -617,7 +674,10 @@ export class FarmSession {
         this.committed = snapshot
         if (inventoryChanged) this.notify()
         this.lastSaved = saved.data.activeSeconds
-        if (this.savingCatch && this.farm.journal === snapshot.journal) {
+        // A release leaves the journal unchanged. A save already in flight
+        // must not acknowledge the later decision and re-lock the rod.
+        if (this.savingCatch && this.farm.journal === snapshot.journal &&
+            this.farm.pendingCatch === snapshot.pendingCatch) {
           this.savingCatch = false
           this.beforeDecision = undefined
           this.fishing.restore(snapshot.pendingCatch)

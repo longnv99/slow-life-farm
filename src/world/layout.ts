@@ -1,4 +1,4 @@
-import { chimney, diningChairs, dresser, entry, mattress, picture } from './cabin'
+import { aquariumAnchor, chimney, diningChairs, dresser, entry, mattress, picture } from './cabin'
 
 export const land = { half: 75, level: 0.48, lakeZ: -37, radius: 24, dockEnd: -19, trail: 4.8 }
 export const player = {
@@ -226,7 +226,10 @@ add('bench', 'fireside', 1.23, 5, .93, .93, .98, 'Ghế bên lò')
 add('bench', 'sofa', 2.56, 6.055, 1.86, .92, .89, 'Sofa')
 add('fixture', 'hearth', chimney.x, chimney.z, 1.02, 2.06, 1.72, 'Lò sưởi')
 add('table', 'coffee-table', 2.86, 5.06, 1.12, 1, .52, 'Bàn trà')
-add('fixture', 'shelf-front', 4.64, 6.68, .46, 2.58, .94, 'Kệ bên giường')
+// C keeps the two original end anchors. The cabinet leaves 84.5 cm beside the sofa.
+add('fixture', 'shelf-front', 4.64, 5.66, .46, .54, .94, 'Kệ bên giường')
+add('fixture', 'shelf-end', 4.64, 7.7, .46, .54, .94, 'Kệ bên giường')
+add('fixture', 'aquarium', aquariumAnchor.x, aquariumAnchor.z, .51, 1.26, 1.32, 'Bể thủy sinh')
 add('fixture', 'shelf-side', -2.99, 9.4, 3.6, .5, .94, 'Kệ cửa sổ')
 add('table', 'cabinet', dresser.x, dresser.z, 1.65, .76, 1.06)
 add('bed', 'bed', mattress.x, mattress.z, mattress.width, mattress.length, .84, 'Giường gỗ', 'Từ gối nhìn ra hồ qua khung kính.')

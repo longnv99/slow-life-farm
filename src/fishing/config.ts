@@ -1,3 +1,7 @@
+import { grades, species, timeKeys, weatherKeys, type FishId } from './catalog'
+
+export type { FishId }
+
 export const rod = {
   charge: 1.5,
   min: 3,
@@ -18,86 +22,40 @@ export const rod = {
   fightRange: 12,
 }
 
-export const fish = {
-  tilapia: {
-    name: 'Rô phi',
-    weight: 45,
-    cm: [15, 35],
-    kg: [0.2, 1.2],
-    force: [20, 35],
-    wait: [5, 15],
-    period: 4.7,
-    burst: 0.42,
-    habitat: 'Nước nông, ban ngày',
-    active: 'day',
-    deep: false,
-    weather: { clear: 1, fog: 0.83, rain: 0.88, hot: 1.18 },
-  },
-  carp: {
-    name: 'Chép',
-    weight: 30,
-    cm: [25, 65],
-    kg: [0.5, 5],
-    force: [35, 55],
-    wait: [10, 25],
-    period: 4,
-    burst: 0.63,
-    habitat: 'Gần bờ, chiều muộn',
-    active: 'dusk',
-    deep: false,
-    weather: { clear: 1, fog: 1.1, rain: 1.32, hot: 1 },
-  },
-  grass: {
-    name: 'Trắm cỏ',
-    weight: 18,
-    cm: [35, 90],
-    kg: [1, 10],
-    force: [55, 75],
-    wait: [15, 30],
-    period: 3.6,
-    burst: 0.82,
-    habitat: 'Nước sâu, ban đêm',
-    active: 'night',
-    deep: true,
-    weather: { clear: 1, fog: 1, rain: 1.13, hot: 0.9 },
-  },
-  trout: {
-    name: 'Hồi vân',
-    weight: 7,
-    cm: [20, 60],
-    kg: [0.3, 3],
-    force: [65, 90],
-    wait: [20, 40],
-    period: 2.45,
-    burst: 1,
-    habitat: 'Xa bờ, sáng sớm',
-    active: 'dawn',
-    deep: true,
-    weather: { clear: 1, fog: 1.55, rain: 1.25, hot: 0.68 },
-  },
-} as const
+function registryEntry(s: (typeof species)[number]) {
+  return {
+    ...s,
+    cm: [s.minCm, s.maxCm] as const,
+    kg: [s.minG / 1000, s.maxG / 1000] as const,
+    wait: [s.waitMinSeconds, s.waitMaxSeconds] as const,
+    habitat: s.tank.displayHint,
+  }
+}
+export const fish = Object.fromEntries(species.map(s => [s.key, registryEntry(s)])) as
+  Record<FishId, ReturnType<typeof registryEntry>>
+export const ids = species.map(s => s.key)
 
-export type FishId = keyof typeof fish
-export const ids = Object.keys(fish) as FishId[]
 export type Water = {
-  weather: keyof typeof fish.tilapia.weather
-  light: (typeof fish)[FishId]['active']
+  weather: 'clear' | 'rain' | 'fog' | 'hot'
+  light: 'dawn' | 'day' | 'dusk' | 'night'
+  localMinute?: number
+  afterRain?: boolean
 }
 export const daylight: Water = { weather: 'clear', light: 'day' }
 export function rarity(id: FishId) {
-  const w = fish[id].weight
-  return w < 10 ? 'Quý hiếm' : w < 20 ? 'Hiếm' : w < 40 ? 'Ít gặp' : 'Phổ biến'
+  return grades[fish[id].gradeIndex]!
 }
-export function activity(id: FishId, water: Water, distance: number) {
-  const f = fish[id]
-  return (
-    f.weather[water.weather] *
-    (water.light === f.active ? 1.25 : 1) *
-    (f.deep === distance >= rod.deep ? 1.2 : 1)
-  )
+
+export function scene(water: Water, distance: number) {
+  const { light, localMinute = 720, weather } = water
+  const timeSlot = light !== 'day' ? light :
+    localMinute < 600 ? 'morning' : localMinute < 900 ? 'midday' : 'afternoon'
+  const weatherKey = weather === 'clear' && water.afterRain ? 'afterRain' : weather
+  const index = timeKeys.indexOf(timeSlot) * 10 + weatherKeys.indexOf(weatherKey) * 2 + Number(distance >= rod.deep)
+  return { index, timeSlot, weatherKey }
 }
+
 export function odds(water: Water, distance: number) {
-  const weights = ids.map((id) => fish[id].weight * activity(id, water, distance))
-  const sum = weights.reduce((a, b) => a + b, 0)
-  return weights.map((w) => w / sum)
+  const { index } = scene(water, distance)
+  return species.map(s => s.p[index]!)
 }

@@ -14,15 +14,15 @@ export function Picture({ name }: { name: Icon }) {
 }
 
 // Keep the native button (and its pointer capture) when the action or viewport changes.
-export function ActionButton({ label, icon, badge, ...props }: Omit<ComponentProps<'button'>, 'children'> & {
-  label: string; icon: Icon; badge?: 'cancelGold' | 'backGold'
+export function ActionButton({ label, icon, badge, desktopIcon, ...props }: Omit<ComponentProps<'button'>, 'children'> & {
+  label: string; icon: Icon; badge?: 'cancelGold' | 'backGold'; desktopIcon?: boolean
 }) {
   const compact = useCompact()
   return <button {...props} aria-label={display(label)} title={display(compact ? label : undefined)}>
     {compact ? <span className="action-icon" data-badge={badge}>
       <Picture name={icon}/>
       {badge && <Picture name={badge}/>}
-    </span> : display(label)}
+    </span> : <>{desktopIcon && <Picture name={icon}/>}{display(label)}</>}
   </button>
 }
 
@@ -68,13 +68,13 @@ export function PauseTitle() {
   </>
 }
 
-export function PanelTitle({ name, title, back, children, label = 'Quay lại' }: {
-  children?: ReactNode; name: Icon; title: string; back: () => void; label?: string
+export function PanelTitle({ name, title, back, children, label = 'Quay lại', nested }: {
+  children?: ReactNode; name: Icon; title: string; back: () => void; label?: string; nested?: boolean
 }) {
   return <div className="panel-title">
     <h2 id="pause-heading"><Picture name={name}/>{display(title)}</h2>
     {display(children)}
-    <button className="back" onClick={back}><NavIcon name="back"/>{display(label)}</button>
+    <button className="back" data-dismiss={nested ? '' : undefined} onClick={back}><NavIcon name="back"/>{display(label)}</button>
   </div>
 }
 

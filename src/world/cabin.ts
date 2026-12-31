@@ -30,3 +30,5 @@ export const traySlots = [
   { x:-2.84, z:3.38 }, { x:-1.92, z:3.38 },
   { x:.86, z:3.48 }, { x:-.94, z:7.4 },
 ]
+
+export const aquariumAnchor = { x: 4.59, z: 6.65, y: .015 } as const

@@ -1,0 +1,107 @@
+/* Keep glass localized to the controls. The view itself is the live scene. */
+dialog.cozy.aquarium {
+  width:864px; height:min(524px,var(--available)); padding:0; overflow:hidden;
+  font-variant-numeric:tabular-nums;
+}
+main dialog.cozy.aquarium::backdrop {background:transparent;backdrop-filter:none}
+main dialog.cozy.aquarium:has(.tank-view) {
+  width:100%;height:var(--available);background:none;border:0;border-radius:0;
+  box-shadow:none;backdrop-filter:none;
+}
+.tank-view,.tank-manager {height:100%;min-width:0}
+.tank-view {display:flex;flex-direction:column;justify-content:space-between;padding:clamp(5px,1vw,18px);gap:16px;overflow:auto}
+.tank-controls {display:flex;align-items:center;gap:10px;pointer-events:none}
+.tank-controls>* {pointer-events:auto}
+.tank-stats,.tank-readout,main dialog.aquarium .tank-controls select {
+  font:600 15px/1.35 var(--game-font); padding:7px 16px; border:1px solid var(--edge);
+  border-radius:21px; color:var(--ink); box-shadow:var(--rim),var(--lift); background:#fff4dce8;
+}
+.tank-stats {margin-right:auto;text-align:left}
+dialog.aquarium .tank-stats h2 {font-size:18px}
+.tank-readout {
+  overflow:auto;max-height:25dvh;flex:0 1 23em;min-height:var(--fish-height);
+  display:grid;align-content:safe center;text-align:center;
+}
+main dialog.cozy.aquarium .tank-controls select {width:max-content;min-width:10em;flex:0 1 auto}
+main dialog.cozy.aquarium .tank-controls .close-stock {
+  width:var(--fish-height);height:var(--fish-height);padding:0;
+}
+main dialog.cozy.aquarium .tank-controls .close-stock svg {width:22px;height:22px}
+main dialog.cozy.aquarium .tank-manager button.back {width:auto;max-width:35%;padding-inline:16px}
+main dialog.cozy.aquarium .tank-manager .stock-tabs button {
+  padding-inline:7px 15px;gap:5px;border-width:2px;
+}
+main dialog.cozy.aquarium .tank-manager .stock-tabs img {width:28px}
+main dialog.cozy.aquarium .tank-manager .stock-tabs button::after {right:7px}
+
+dialog.cozy.aquarium .tank-controls button.primary {width:auto;flex:none;margin-left:auto;padding:3px 18px}
+.tank-manager {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tank-capacity {display:grid;text-align:left;gap:4px;font-size:15px}
+.tank-capacity progress {width:100%;height:9px;accent-color:var(--forest)}
+.tank-body {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px 24px;gap:18px;min-height:0}
+.tank-pick {display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;min-height:0}
+.tank-list,.tank-detail {overflow:auto;overscroll-behavior:contain;padding:5px 6px;scrollbar-width:thin}
+.tank-list {display:flex;flex-direction:column;gap:8px}
+dialog.cozy .tank-list button {
+  width:100%; display:grid; grid-template-columns:60px minmax(0,1fr) auto;
+  padding:3px 22px 3px 8px; font-size:14px; flex:none; border-width:2px;
+}
+dialog.cozy .tank-list span {text-align:left;font-weight:500}
+dialog.cozy .tank-list .specimen-art {width:100%;height:54px}
+.tank-detail {border-radius:22px;background:#fff6e099;box-shadow:var(--rim);padding:16px;font-size:16px;align-content:safe center}
+.tank-detail p {margin:10px 0}
+.tank-detail>img {margin:auto}
+.fish-identity {display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;margin-bottom:8px}
+.fish-identity strong {font-size:19px}
+dialog.cozy .fish-identity .specimen-art {flex:none;width:25%;height:auto}
+.tank-issue {margin-top:6px;color:#7a351c;font-weight:700}
+.tank-manager .receipt {max-height:3.5em;overflow:auto}
+[data-compact] dialog.cozy.aquarium {
+  width:min(742px,100%);height:min(395px,var(--available));
+  & .tank-view {padding:2px 5px 5px}
+  & .tank-controls {gap:6px}
+  & :is(.tank-stats,.tank-readout,.tank-controls select) {padding:4px 10px;font-size:12px;border-radius:16px}
+  & .tank-stats h2 {font-size:14px}
+  & .tank-stats {flex-shrink:0}
+  & .tank-controls select {max-width:29%;min-width:0}
+  & .tank-manager {--face:var(--hit)}
+  & .tank-manager .stock-tabs {gap:8px}
+  & .tank-manager .stock-tabs button {font-size:13px;padding:2px 7px}
+  & .tank-manager .stock-tabs img {display:none}
+  & .tank-controls button.primary {padding-inline:12px}
+  & .tank-body {padding:6px 10px;gap:6px}
+  & .tank-list button {grid-template-columns:42px minmax(0,1fr) auto;font-size:12px;padding:3px 21px 3px 5px}
+  & .tank-list .specimen-art {height:38px}
+  & .tank-list,.tank-pick {gap:5px}
+  & .tank-capacity,.tank-detail {font-size:13px}
+  & .fish-identity strong {font-size:15px}
+  & .tank-detail {padding:5px 11px;border-radius:15px}
+  & .tank-manager .bar {padding:2px var(--pad)}
+}
+@media(max-width:580px) {
+  .tank-controls:nth-child(2) .tank-readout {min-width:0}
+  .tank-controls:nth-child(2) button.primary {max-width:35%}
+  /* Keep both limits visible without taking a second header row. */
+  [data-compact] dialog.cozy.aquarium .tank-manager .panel-title {
+    flex-wrap:nowrap;gap:6px;
+    & h2 {min-width:0;font-size:15px;overflow-wrap:anywhere}
+    & .tank-capacity {font-size:12px;min-width:0;flex:0 1 auto}
+    & button.back {flex:none;width:var(--hit);padding-inline:0}
+    & button.back span {display:none}
+  }
+}
+@media(max-width:480px) {
+  .tank-body {display:flex;flex-direction:column;overflow:auto}
+  .tank-pick,.tank-detail {flex:1}
+  .tank-controls:first-child {flex-wrap:wrap}
+  .tank-controls .tank-stats {flex:1 1 100%}
+}
+dialog.cozy .tank-list button.more-fish {display:flex}
+dialog.cozy.aquarium .tank-capacity {flex:none}
+[data-compact] dialog.cozy.aquarium .tank-body {grid-template-rows:minmax(0,1fr)}
+[data-compact] dialog.cozy.aquarium .tank-detail p {margin:4px 0}
+[data-compact] dialog.cozy.aquarium .tank-detail .fish-identity {margin-bottom:3px}
+dialog.cozy.aquarium .tank-manager button.primary:disabled {
+  color:#565242; text-shadow:none; background:#e5dcc6; border-color:var(--edge); box-shadow:none;
+}
+[data-compact] dialog.cozy.aquarium .tank-manager .bar button.primary:disabled {background:none}

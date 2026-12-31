@@ -1,5 +1,14 @@
 # Known issues
 
+## D172 · Câu cá và bể thủy sinh · PARTIAL
+
+- [Số đo](evidence/fishing-c/README.md) đến từ SwiftShader trên Cloud. Chưa xác nhận FPS, nhiệt, thời lượng pin, độ trễ chạm hay độ mượt trên iOS, Android và GPU desktop thật. Kiểm lại khi đủ 20 cá, đi dọc sofa, đổi góc nhìn và mở quản lý trước khi nghiệm thu phát hành.
+- [Bản đủ 90 biến thể](evidence/fishing-c/school/README.md) tăng 264.873 byte tài nguyên cá so với bản thử 5 biến thể. Mức Low gộp bớt tia vây và râu. Giữ nguyên số yêu cầu tải so với bản thử. Chưa xác nhận thời gian tải lạnh qua mạng di động hoặc độ rõ của vây trên màn hình điện thoại thật.
+- Cá tránh nhau bằng vùng bao và các vùng trống quanh lũa. Vây dài có thể giao nhau lúc quay gấp. Kính và bóng bể được mô phỏng. Hệ thống cắt bể theo góc nhìn, tường, khoảng cách và trạng thái trang, chưa xét mọi vật cản nhỏ trong nhà.
+- World v7 đọc v1–6. Bản game cũ không hiểu v7. Giữ tệp xuất từ bản cũ nếu cần quay lui. Chưa kiểm đọc bản dịch với người bản ngữ cho từng ngôn ngữ.
+
+- [Đối chiếu sau khi sửa tám vấn đề](evidence/fishing-c/tankfix/README.md). Hai cặp cá từng xuyên thân đã qua kiểm tra với hai đàn 20 con. Có thể còn hiện tượng chồng hình khi nhìn từ phía trước. Cần kiểm thao tác chọn cá thật trên màn hình nhỏ và độ mượt khi Auto đổi mức trong lúc ngắm.
+
 ## D171 · 13.6 · WOOD-01–04 · Duyệt hình PARTIAL · Thiết bị thật UNVERIFIED
 
 [Ảnh và chi phí Cloud](evidence/13.6/refinement/README.md) lấy từ Chromium với SwiftShader. Đã tự rà theo bốn mẫu. Đã thay chân đèn bến bằng trụ cầu cùng tiết diện và [đối chiếu ngày đêm](evidence/13.6/dock-lamp/README.md). Chờ chủ dự án duyệt hình trong PR #54. Trước phát hành, QA kiểm thêm độ rõ của chữ lúc trời tối, rung vân khi di chuyển, khe dây dưới đèn và chi phí ở bến, hiên và chuồng trên Iris Xe, Android và iOS ngang. Chưa xác minh FPS, pin, nhiệt hay VRAM thực. Giữ nguyên các tồn đọng trước.

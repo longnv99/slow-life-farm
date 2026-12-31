@@ -5,6 +5,7 @@ import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   BackSide,
+  SRGBColorSpace,
   FileLoader,
   TextureLoader,
   Light,
@@ -15,7 +16,12 @@ import {
   type Object3D,
 } from 'three'
 import { Adaptive, isLevel, type Quality, type Level } from './adaptive'
-import { disposeScene, drawScene, graphics, profileFor, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
+import { continuousView, disposeScene, drawScene, graphics, profileFor, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
+import { aquariumView } from './aquatics/aquarium'
+import studioMesh from './aquatics/sculpt.bin?url'
+import coveMesh from './aquatics/cove.bin?url'
+import fishSkin from './aquatics/scales.webp'
+import { aquariumAnchor } from '../world/cabin'
 import { cameraMotion } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
@@ -137,8 +143,11 @@ function useFirstFrame(onReady: () => void, lost: boolean) {
 
 function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const { input, wake, paused, reset, steady, onHud, session, sound } = props
-  const mesh = useLoader(FileLoader<ArrayBuffer>, catMesh, loader => loader.setResponseType('arraybuffer'))
-  const coat = useLoader(TextureLoader, catCoat)
+  // Resolve binary models and both atlases before constructing the
+  // world. A late suspense boundary would discard the expensive room build.
+  const [mesh,coveData,models] = useLoader(FileLoader<ArrayBuffer>, [catMesh,coveMesh,studioMesh],
+    loader => loader.setResponseType('arraybuffer'))
+  const [coat,atlas] = useLoader(TextureLoader, [catCoat,fishSkin])
   const gl = useThree((state) => state.gl)
   const requestDraw = useThree(state => state.invalidate)
   const { profile, reductions, onQuality } = props
@@ -159,8 +168,20 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const waterFragment = useMemo(() => waterShader(profile.level), [profile.level])
   useEffect(() => () => surface.dispose(), [surface])
   const highlight = useMemo(focusMark, [])
-  const rig = useMemo(hands, [])
-  const pet = useMemo(() => companion(mesh, coat), [mesh, coat])
+  const skin = useMemo(() => {
+    const map = atlas!.clone()
+    map.colorSpace = SRGBColorSpace
+    return map
+  }, [atlas])
+  useEffect(() => () => skin.dispose(), [skin])
+  const tank = useMemo(() => aquariumView(coveData!,skin,models!), [coveData,skin,models])
+  useEffect(() => () => tank.dispose(), [tank])
+  useLayoutEffect(() => {
+    session.pickFish = tank.pick
+    return () => { delete session.pickFish }
+  }, [session,tank])
+  const rig = useMemo(() => hands(skin,models), [skin,models])
+  const pet = useMemo(() => companion(mesh!, coat!), [mesh, coat])
   useEffect(() => pet.dispose, [pet])
   const rhythm = useMemo(careRhythm, [])
   const cabin = useMemo(() => furniture(wood), [wood])
@@ -180,7 +201,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const shadowReady = useRef(false)
   const primer = useRef<ReturnType<typeof primeSkin>>(undefined)
   const reflection = useMemo(() => new Reflection(profile), [profile])
-  const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group, cabin.legs, living.group], [rig, highlight, effects, cabin, living])
+  const excluded = useMemo<Object3D[]>(() => [rig.group, highlight.group, effects.group, cabin.legs, living.group, tank.group], [rig, highlight, effects, cabin, living, tank])
   const sceneRoot = useThree(state => state.scene)
   const mirrored = useRef(false)
   const lens = props.lens
@@ -362,9 +383,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       session.fixtures.automatic = air.sky.value.lamps
     }
     const opening = !wake.done
-    const blocked = paused || hidden || wake.suspended || session.status !== 'ready' ||
+    const unavailable = hidden || wake.suspended || session.status !== 'ready' ||
       session.savingCatch || !!session.farm.pendingCatch
-    props.adapt(opening || blocked || skip.current || lens?.covered || pending.length ? 0 : dt)
+    const blocked = paused || unavailable
+    const running = !opening && !unavailable && continuousView(paused, session)
+    const renderDt = running && !skip.current ? dt : 0
+    props.adapt(lens?.covered || pending.length ? 0 : renderDt)
     if (opening && props.preparing && !hidden) {
       prepared.current = wake.prepare(session, !props.enabled || steady)
     }
@@ -448,7 +472,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       }
       if (!reductions.nature) uniforms.time.value += seconds
     })
-    skip.current = blocked || opening
+    skip.current = !running
     if (dropped && !warned.current) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
@@ -461,6 +485,17 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const eye = opening ? wake.view(props.fov) : motion.frame(previous.current, pose.current, alpha, input, 1, props, line, session.time, paused)
     const sit = opening ? undefined : session.fixtures.view(eye, steady)
     sound.radio.spatial(eye,session.fixtures.door.progress)
+    // The inspection camera is cosmetic. Never move the player through the
+    // sofa or write this pose to Wake, which restores the exact entry view.
+    rig.group.visible = !lens && !session.viewingTank
+    if (session.viewingTank && camera instanceof PerspectiveCamera) {
+      eye.x = aquariumAnchor.x - 1.31
+      eye.y = land.level + aquariumAnchor.y + 1.025
+      eye.z = aquariumAnchor.z
+      eye.yaw = -Math.PI / 2
+      eye.pitch = 0
+      eye.fov = 360 / Math.PI * Math.atan2(Math.max(.72 / camera.aspect, .345), 1.085)
+    }
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
@@ -540,7 +575,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       gl.compile(beds.particles, camera, scene)
     }
     if (line.phase === 'Waiting' && gl.extensions.has('KHR_parallel_shader_compile')) {
-      const fish = rig.catchRig.prepare(line.species)
+      const fish = rig.catchRig.prepare(line.species,line.formId)
       if (fish) gl.compile(fish, camera, scene)
     }
     // Keep the recoverable in-memory farm, but show the saved plants after a failed pickup.
@@ -595,6 +630,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const mirror = reflection.needsPass(camera, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
     // needsPass has updated both camera matrices, including the current zoom.
+    tank.update(camera, session, renderDt, profile.level, reductions.nature, air.sky.value.day)
     natureFrame.player = pose.current
     natureFrame.time = living.moments.time
     natureFrame.dt = natureFrame.time-beforeNature
@@ -602,7 +638,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     natureFrame.cat = session.creative ? undefined : session.cat
     session.cat.play.beginFrame(reductions.nature, session.cat, natureSeed)
     living.update(natureFrame,light.uniforms)
-    if (mirror) excluded[5] = water.current
+    if (mirror) excluded[6] = water.current
     if (mirror) reflection.draw(gl, scene, camera, excluded, warm ? () => {
       if (sky.current) gl.compile(sky.current, reflection.camera, scene)
       gl.compile(world, reflection.camera, scene)
@@ -637,6 +673,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
         <primitive object={pet.root} />
         <primitive object={cabin.group} />
         <primitive object={shelf.group} />
+        <primitive object={tank.group} />
         <primitive object={stove.group} />
         <Deck low={low} />
       </group>
@@ -690,7 +727,7 @@ export default function Lake(props: Props) {
       camera={{ fov: player.fov, near: cameraMotion.near, far: 420 }}
       gl={{ antialias: true, toneMapping: NoToneMapping }}
       dpr={[1, profile.dpr]}
-      frameloop={props.paused || props.portrait ? 'demand' : 'always'}
+      frameloop={!props.portrait && continuousView(props.paused, props.session) ? 'always' : 'demand'}
     >
       {props.session.status !== 'loading' && <View {...props} profile={profile} adapt={adapt} />}
     </Canvas>

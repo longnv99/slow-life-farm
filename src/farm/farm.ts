@@ -12,7 +12,8 @@ import {
 } from './config'
 import { advanceHerd, createHerd, validHerd, type Herd } from '../animals/herd'
 import { strayCat, validCat, type CatBond } from '../companion/bond'
-import { ids } from '../fishing/config'
+import type { FishSpecimen } from '../fishing/catalog'
+import { validFishStock } from '../fishing/specimens'
 import { validJournal, type Catch, type Journal } from '../fishing/journal'
 
 import { adjust, emptyStock, validStock, type Inventory } from '../inventory/items'
@@ -39,6 +40,8 @@ export type Farm = {
   unlocks: { outside: number; greenhouse: boolean; goat: boolean; sheep: boolean; cow: boolean }
   journal: Journal
   pendingCatch: Catch | null
+  specimens: FishSpecimen[]
+  fishHistory: FishSpecimen[]
   herd: Herd
   plots: Record<string, Plot>
   inventory: Inventory
@@ -79,6 +82,8 @@ export function createFarm(): Farm {
     money: b.money,
     herd: createHerd(),
     journal: {},
+    specimens: [],
+    fishHistory: [],
     pendingCatch: null,
     farmClock: 0,
     activeSeconds: 0,
@@ -237,10 +242,7 @@ export function validFarm(value: unknown): value is Farm {
     !validJournal(f.journal, f.pendingCatch) ||
     !validStock(f.inventory, b.slots) ||
     !validStock(f.storage, b.storageSlots) ||
-    !ids.every((id) => {
-      const entry = f.journal[id]
-      return f.inventory[id]! + f.storage[id]! === (entry?.kept ?? 0) - (entry?.sold ?? 0) - (entry?.consumed ?? 0)
-    })
+    !validFishStock(f)
   )
     return false
   const total = Object.keys(f.plots).length

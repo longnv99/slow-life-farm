@@ -959,3 +959,23 @@ Mỗi đợt cá quẫy cách nhau ít nhất 0,64 giây. Ba vị trí trong b�
 [Phạm vi chủ dự án giao](../phases/13.6-rustic-wood-signage.md) từ main sau PR #53. Dùng lại các bản đồ thông, lớp ánh sáng và nhóm instancing. Phân biệt mặt ngoài bằng hướng pháp tuyến trên ván chung với phòng. Với cửa chuyển động, ghi độ mòn vào màu đỉnh trong hệ tọa độ cánh. Biển dùng chung một atlas, chia lưới theo nhóm ẩn hiện. Giữ chữ và hoa văn trong texture để mipmap xử lý ở xa. Low giảm tiết diện và số đoạn của dây.
 
 [QA](evidence/13.6/refinement/README.md) chỉ gồm kiểm thử có lọc và đối chiếu hình theo yêu cầu, gồm bước D. Đã đối chiếu bốn ảnh mẫu 01–04. Đầu cột vát dùng chung nhóm ván, độ thấm nước dùng lại màu của vân gỗ. Giữ nguồn sáng và kích thước của cảnh gốc. Theo duyệt bổ sung của chủ dự án, đèn bến dùng trụ gỗ 34 cm của cầu. Đèn hiên giữ thân 19 cm. Hai đèn vẫn dùng chung mô hình và vật liệu. Development Acceptance PARTIAL chờ chủ dự án duyệt hình trên PR. Release Acceptance PARTIAL chờ kiểm phần cứng trước phát hành. Không đổi gate cũ.
+
+<a id="d172"></a>
+
+### D172 · Fishing Overhaul & Cabin Aquarium
+
+Theo gói thông số đã được chủ dự án duyệt, thay bảng 4 loài cho lượt câu mới bằng [30 loài, 90 dạng và 60 bối cảnh](FISHING.md). Giữ bốn mã loài cũ và chỉ dùng giá cũ cho cá chưa rõ dạng. Một lần lên bờ cấp một mã theo tổng lượt trong thế giới. Trước mọi thay đổi vĩnh viễn từ túi, kiểm lại đúng mã, nguồn, cờ bảo vệ và xác nhận. Tách sổ kỷ lục khỏi danh sách sở hữu. [World v7](TECHNICAL.md#world-v7) ghi số đo nguyên, dùng trần nhập 4 MiB để chứa đủ 72 chồng cá và 20 cá trong bể.
+
+Chỉ dùng phương án C. Kệ giữ hai đầu và trả ba món giữa về danh sách chưa đặt nếu có. Bể luôn bắt đầu trống. Camera ngắm, đèn và cỡ hiển thị chỉ có tác dụng trình bày. Dùng chung atlas, gom đàn thành một lượt vẽ, giảm chi tiết theo khoảng cách và dừng cập nhật khi khuất. Không thêm trừng phạt, phần thưởng thụ động, thư viện chạy trong game hoặc dịch vụ mạng.
+
+Trong [nhật ký cá](evidence/fishing-c/journal/README.md), mỗi ô chỉ có ảnh và tên. Giữ thống kê sau nút Chi tiết và lịch sử trong Gần đây. Cá cũ chưa rõ dạng dùng biểu tượng chung. Không thay dữ liệu lưu.
+
+[Chỉnh hình theo phản hồi PR #56](evidence/fishing-c/reef/README.md). Giữ kích thước, tủ và vị trí C. Dựng lại phần dưới nước, tính che sáng sẵn và uốn lá trên GPU. Lưới cá có hai mức, dùng chung atlas. Các nút thao tác cá trong cùng hàng dùng mốc 48 px trên Desktop và 44 px trên Mobile, cho phép tăng cùng hàng khi cần xuống dòng. Không đổi giới hạn bể, cách tính giá, save hoặc thao tác xác nhận.
+
+[Thử ba mẫu cá trong Blender](evidence/fishing-c/blender/README.md). Dùng lưới tự dựng và hai mức chi tiết riêng cho neon 07.1–07.3, Shubunkin 10.5 và Betta 17.8. Đóng gói một tệp chỉ mục và dữ liệu đỉnh. Dùng lại vật liệu, hoạt ảnh và đường vẽ chung với 85 dạng còn lại. Giữ ảnh đại diện đồng bộ bằng cách dựng từ cùng lưới và bảng màu. Chờ đánh giá hình và máy thật trước khi cân nhắc làm thêm loài.
+
+Sau khi chủ dự án duyệt bản thử, đã [chuyển 85 biến thể còn lại sang Blender](evidence/fishing-c/school/README.md). Mỗi biến thể có lưới Detail và Mobile chỉnh được độc lập. Các bản ghi giống nhau dùng chung dữ liệu khi xuất. Tách các khối nén theo mức chi tiết để giải mã trực tiếp vào bộ đệm của đàn. Giữ một lượt vẽ đàn và kích thước hai atlas, bỏ đường dựng hình cũ. Không đổi mô phỏng hay save.
+
+[Sau khi rà PR #56](evidence/fishing-c/tankfix/README.md), Auto đo cả thời gian ngắm bể trong khi đồng hồ nông trại vẫn dừng. Chọn mức lưới cận theo chiều dài hiển thị từng con, giữ tối đa hai bộ đệm cho cả đàn. Khi quản lý, giữ vị trí theo mã cá. Khóa chạm lặp dùng chung cho cá cũ và cá có mã trong cùng thao tác chuyển. Kiểm tra số lượt theo biến thể khi nhập lịch sử, giữ nguyên định dạng world v7.
+
+[QA có lọc và số đo](evidence/fishing-c/README.md) theo chỉ đạo riêng cho phiên này, kể cả bước D. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên thiết bị thật. Giữ nguyên các gate và tồn đọng trước đây.

@@ -3,7 +3,7 @@ import { prepare, type MealOrder } from '../../src/farm/cooking'
 import { createFarm, validFarm, type Farm, type Result } from '../../src/farm/farm'
 import { meals, recipes } from '../../src/farm/homestead'
 import { FarmSession } from '../../src/farm/session'
-import { ids } from '../../src/fishing/config'
+import { legacyFish as ids } from '../legacy'
 import { record } from '../../src/fishing/journal'
 import { trade } from '../../src/inventory/trade'
 import { exportWorld, importWorld, worldVersion } from '../../src/persistence/world'
@@ -12,7 +12,7 @@ import { homePose } from '../../src/core/preview'
 
 const snap = (data: Farm) => ({ schemaVersion:worldVersion, data, revision:4, savedAt:2 })
 const reload = (data:Farm) => importWorld(exportWorld(snap(data))).data
-const cook = { kind:'cook', id:'grilledFish', fish:'carp' } as const
+const cook = { kind:'cook', id:'grilledFish', fish:'carp', confirmed:true } as const
 function pantry() {
   const farm = createFarm()
   for (const species of ids) {
@@ -96,7 +96,7 @@ it('07C H10 close to deadline, double input, stale preview, sold fish and rechec
   expect(commit).not.toHaveBeenCalled()
   expect(s.farm).toBe(initial)
   expect(s.startMeal(initial,cook)).toBe(true)
-  s.farm = accepted(trade(initial,{kind:'sell',id:'carp',quantity:2}))
+  s.farm = accepted(trade(initial,{kind:'sell',id:'carp',quantity:2,confirmed:true}))
   expect(s.tickMeal(5)).toContain('thiếu')
   expect(s.startMeal(initial,cook)).toBe(false)
   expect(commit).not.toHaveBeenCalled()

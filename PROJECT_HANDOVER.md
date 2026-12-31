@@ -1,5 +1,15 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D172 · Fishing Overhaul & Cabin Aquarium
+
+[Hướng dẫn và công thức](docs/FISHING.md) · [Ảnh, số đo và kiểm thử](docs/evidence/fishing-c/README.md) · [Thay đổi save](docs/TECHNICAL.md#world-v7). Nền `0cb1862`. Dùng tay không nhắm kính cạnh sofa rồi nhấn E hoặc chạm Tương tác. Chọn **Quản lý cá** để thả một cá thể từ túi vào bể hoặc lấy ra. Mở **Nhật ký → Cá** để kiểm mã, dạng và kỷ lục. Cá chưa rõ dạng của save cũ vẫn dùng được ở bếp và quầy.
+
+Đã triển khai và tự rà trong phạm vi được giao. Giữ bản xuất cũ trước khi chơi nếu cần quay lại phiên bản đọc v6. Chỉ QA có lọc trong phiên này. Development Acceptance và Release Acceptance PARTIAL. Cần chủ dự án xem hình, thử nhịp kéo và xác minh GPU thật trước phát hành. Bàn giao qua PR, giữ nguyên các quyết định trước.
+
+[Nhật ký cá đã rút gọn](docs/evidence/fishing-c/journal/README.md) theo phản hồi trên PR #56. Chọn ảnh để xem biến thể hoặc mở Gần đây để xem các lượt câu.
+
+[Ảnh bể, quản lý và số đo cập nhật](docs/evidence/fishing-c/reef/README.md) · [So hình cũ và mới](docs/evidence/fishing-c/review.html). [Bản thử Blender](docs/evidence/fishing-c/blender/README.md) dùng lưới mới cho neon 07.1–07.3, Shubunkin 10.5 và Betta 17.8 trong bể, trên tay và ảnh đại diện. [Đợt hoàn thiện](docs/evidence/fishing-c/school/README.md) đưa 85 dạng còn lại sang Blender, gồm cả các loài chỉ câu được ngoài hồ. [So sánh từng mẫu và bể 20 con](docs/evidence/fishing-c/school/review.html). Xem [cách dựng và xuất lại](docs/ASSET_MANIFEST.md#d172--bể-thủy-sinh-c-và-cá).
+
 ## D171 · 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](phases/13.6-rustic-wood-signage.md) · [Ảnh, QA và chi phí](docs/evidence/13.6/refinement/README.md). Nền `3fb9e9a` sau PR #53. Mở review.html trong thư mục bằng chứng để so chữ ban đêm, đai cột và dây trên Low, lớp gỗ mộc ở chuồng với lan can bào mịn. Đã đối chiếu cả bốn ảnh mẫu. Bằng chứng trước lần rà PR #54 ở [bản đầu](docs/evidence/13.6/README.md). [Lượt sửa trụ đèn](docs/evidence/13.6/dock-lamp/README.md) thay thế các góc cũ có đèn cuối cầu. Chỉ targeted và QA hình kể cả bước D. Development Acceptance và Release Acceptance PARTIAL. Dừng ở PR chờ duyệt.

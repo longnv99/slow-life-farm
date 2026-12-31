@@ -1,11 +1,10 @@
 import { canKeepCatch, makeRoom, transferable } from '../../src/ui/stock'
 import { ProgressValue } from '../../src/ui/Progress'
-import { legacy } from '../legacy'
+import { legacy, legacyFish as ids } from '../legacy'
 import { expect, it, vi } from 'vitest'
 import { createFarm, validFarm, act, type Farm } from '../../src/farm/farm'
 import { FarmSession } from '../../src/farm/session'
 import { balance } from '../../src/farm/config'
-import { ids } from '../../src/fishing/config'
 import { record } from '../../src/fishing/journal'
 import { catalog, slots } from '../../src/inventory/items'
 import { trade, relief, type Order } from '../../src/inventory/trade'
@@ -22,7 +21,7 @@ import { homePose } from '../../src/core/preview'
 const snap = (data: Farm) => ({ schemaVersion: worldVersion, data, revision: 4, savedAt: 2 })
 function apply(f: Farm, kind: Order['kind'], id: string, quantity: number) {
   const previous = structuredClone(f)
-  const result = trade(f, { kind, id, quantity })
+  const result = trade(f, { kind, id, quantity, confirmed:true })
   expect(f).toEqual(previous)
   if (!result.ok) throw Error(result.message)
   expect(validFarm(result.farm)).toBe(true)
@@ -74,7 +73,7 @@ it('rejects invalid quantities, unknown ids, excess debits, overflow and disallo
     ['withdraw', 'fertilizer', 1],
     ['deposit', 'seed-carrot', 7],
   ] as const)
-    expect(trade(f, { kind, id, quantity }).ok).toBe(false)
+    expect(trade(f, { kind, id, quantity, confirmed:true }).ok).toBe(false)
   expect(f).toEqual(before)
   f.money = Number.MAX_SAFE_INTEGER
   expect(trade(f, { kind: 'sell', id: 'fertilizer', quantity: 1 }).ok).toBe(false)
@@ -91,7 +90,7 @@ it('honors both 99 boundaries without partial delivery or partial payment', () =
     ['withdraw', 'lettuce', 1],
     ['buy', 'fertilizer', 1],
   ] as const)
-    expect(trade(f, { kind, id, quantity }).ok).toBe(false)
+    expect(trade(f, { kind, id, quantity, confirmed:true }).ok).toBe(false)
   expect(f).toEqual(full)
   f = apply(f, 'deposit', 'lettuce', 1)
   expect(slots(f.storage)).toBe(48)

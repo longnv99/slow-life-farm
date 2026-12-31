@@ -16,8 +16,9 @@ const heights: Record<Ornament, number> = {
 }
 export const shelves = bodies.filter(b => b.id.startsWith('shelf-'))
 export const anchors = slots.map((slot,i) => {
-  const shelf = shelves[i < 5 ? 0 : 1]!
-  return { slot, shelf, x: i < 5 ? shelf.x : shelf.x + .51*(i-8), z: i < 5 ? shelf.z + .51*(i-2) : shelf.z }
+  const id = slot === 'snap-01' ? 'shelf-front' : slot === 'snap-05' ? 'shelf-end' : 'shelf-side'
+  const shelf = shelves.find(b => b.id === id)!
+  return { slot, shelf, x: shelf.x + (id === 'shelf-side' ? .51*(i-5) : 0), z: shelf.z }
 })
 
 // A square envelope includes the turn as well as every supported v6 orientation.
@@ -54,7 +55,7 @@ export class Decor {
   lift(id: Ornament, saved: Placement[]) {
     if (this.held || !decorations.includes(id)) return false
     const original = this.layout(saved).find(p => p.id === id)
-    this.held = original ? { ...original } : { id, slot:slots[0], rotation:0 }
+    this.held = original ? { ...original } : { id, slot:slots[0]!, rotation:0 }
     this.elapsed = 0
     this.turn = 0
     this.marked = false

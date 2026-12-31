@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest'
+import { grades, species, times, weather } from '../../src/fishing/catalog'
 import { catalog } from '../../src/inventory/items'
 import { detect, locales } from '../../src/ui/i18n/locale'
 import {catalogues, type Entries} from '../../src/ui/i18n/catalogues'
@@ -138,6 +139,22 @@ test('nest counts distinguish chicken and duck eggs with locale plural rules',()
       const key=duck?'trứng vịt':'trứng'
       const noun=language==='vi'?key:catalogues[language]![key]
       for(const n of [1,2]) expect(eggCount(n,duck,language)).toBe(n+' '+noun)
+    }
+  }
+})
+
+test('Fishing Overhaul names, forms, tips and scene labels are available in every locale',()=>{
+  const sources = [...grades, ...times, ...weather, ...species.flatMap(s=>[
+    s.name,s.pattern.tip,s.tank.displayHint,...s.forms.map(f=>f.name),
+  ])]
+  for(const language of locales.filter(l=>l!=='vi')) {
+    const entries=catalogues[language]!
+    for(const source of sources) expect(Object.hasOwn(entries,source),language+' '+source).toBe(true)
+    const names = species.map(s=>translate(s.name,language))
+    expect(new Set(names).size,language).toBe(species.length)
+    for(const s of species) {
+      const forms=s.forms.map(f=>translate(f.name,language))
+      expect(new Set(forms).size,language+' '+s.name).toBe(s.forms.length)
     }
   }
 })

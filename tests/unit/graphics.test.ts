@@ -1,3 +1,11 @@
+import { readFileSync } from 'node:fs'
+import { aquariumView } from '../../src/render/aquatics/aquarium'
+import { cove } from '../../src/render/aquatics/cove'
+import { forms, makeSpecimen } from '../../src/fishing/catalog'
+import { sculpt } from '../../src/render/aquatics/sculpt'
+import { tileFor } from '../../src/render/aquatics/tiles'
+import { shoal } from '../../src/render/aquatics/shoal'
+import { lanes, swim } from '../../src/render/aquatics/swim'
 import { createShore } from '../../src/render/shore'
 import { lighting } from '../../src/render/lighting'
 import { resolve } from '../../src/core/environment'
@@ -7,20 +15,20 @@ import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import {
   BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, Scene, SkinnedMesh,
-  Matrix4, Texture, Vector2, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
+  Matrix4, ShaderMaterial, Texture, Vector2, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
 import { distantCrop, garden } from '../../src/render/garden'
 import { lakeWaves } from '../../src/render/waves'
 import { lakeRain, lakeSurface } from '../../src/render/water'
 import { Adaptive, type Level } from '../../src/render/adaptive'
-import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
+import { continuousView, disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
 import { deck, dockHemp, dockRopes } from '../../src/render/Deck'
 import { lanterns } from '../../src/render/lanterns'
 import { lanternModels } from '../../src/render/lanternModels'
 import { windowIvy } from '../../src/render/windowIvy'
 import { foliageUniforms } from '../../src/render/foliage'
-import { picture, windowEye } from '../../src/world/cabin'
+import { aquariumAnchor, picture, windowEye } from '../../src/world/cabin'
 import { hands } from '../../src/render/hands'
 import { batchAnimal } from '../../src/render/animalBatch'
 import { joint, Parts } from '../../src/render/parts'
@@ -472,9 +480,15 @@ describe('VA-00A', () => {
   })
 
   it('prepares a single hidden specimen per species without starting a catch', () => {
-    const rig = hands()
+    const models = Uint8Array.from(readFileSync('src/render/aquatics/sculpt.bin')).buffer
+    const rig = hands(null, models)
+    const specimen = rig.catchRig.prepare('fish17', '17.8')
+    expect(specimen?.visible).toBe(false)
+    expect(specimen?.geometry.index?.count).toBe(2244 * 3)
     expect(rig.catchRig.prepare('trout')?.visible).toBe(false)
     expect(rig.catchRig.prepare('trout')).toBeUndefined()
+    expect(rig.catchRig.prepare('trout', '27.2')?.visible).toBe(false)
+    expect(rig.catchRig.prepare('trout', '27.2')).toBeUndefined()
     expect(rig.catchRig.prepare('tilapia')?.visible).toBe(false)
     expect(rig.catchRig.fish).toBeUndefined()
     expect(rig.catchRig.active).toBe(false)
@@ -1203,7 +1217,7 @@ describe('13.6 exterior timber', () => {
 
   it('WOOD-01 shares one atlas across all labels, with readable orientation on both road faces', async () => {
     const { structures, extensions } = await buildings()
-    const wood = new Texture(), signs = new MeshStandardMaterial()
+    const wood = new CanvasTexture(), signs = new MeshStandardMaterial()
     const maps = {wood, pine:wood, soil:wood, signs}
     const batch = new Batch(maps)
     structures(batch)
@@ -1241,7 +1255,7 @@ describe('13.6 exterior timber', () => {
 
   it('WOOD-03/04 keeps the room untreated and both finishes in one plank draw', async () => {
     const { structures } = await buildings()
-    const map = new Texture(), signs = new MeshStandardMaterial()
+    const map = new CanvasTexture(), signs = new MeshStandardMaterial()
     const batch = new Batch({wood:map,pine:map,soil:map,signs})
     structures(batch)
     const world = batch.finish()
@@ -1562,5 +1576,343 @@ describe('PF-04 preset-dependent load', () => {
     expect(play(29, capped)).toBe('medium')
     expect(play(61, capped)).toBe('high')
     expect(changes).toEqual([[30,'high'],[45,'medium'],[255,'high']])
+  })
+})
+
+describe('Fishing Overhaul meshes', () => {
+  const loadModels = () => Uint8Array.from(readFileSync('src/render/aquatics/sculpt.bin')).buffer
+
+  it('keeps Auto sampling in live inspection while the farm is paused, but stops in management', () => {
+    const session = new FarmSession(() => {})
+    const auto = new Adaptive()
+    let level: Level = 'medium'
+    const frames = (count: number) => {
+      for (let i=0; i<count; i++) level = auto.sample(level, continuousView(true, session) ? .05 : 0)
+      return level
+    }
+    expect(continuousView(false, session)).toBe(true)
+    expect(continuousView(true, session)).toBe(false)
+    session.viewingTank = true
+    expect(frames(80)).toBe('medium')
+    session.setManagingTank(true)
+    expect(frames(120)).toBe('medium')
+    session.setManagingTank(false)
+    expect(frames(99)).toBe('medium')
+    expect(frames(1)).toBe('low')
+    expect(session.farm.activeSeconds).toBe(0)
+  })
+
+  it('selects LOD by displayed length and keeps one batch when removing an Oranda or switching quality', () => {
+    const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
+    const texture = new Texture()
+    const tank = aquariumView(data, texture, loadModels())
+    const session = new FarmSession(() => {})
+    const camera = new PerspectiveCamera(38, 16/9, .04, 420)
+    const {x,y,z} = aquariumAnchor
+    camera.position.set(x-1.31,land.level+y+1.035,z)
+    camera.lookAt(x,camera.position.y,z)
+    camera.updateMatrixWorld()
+    session.viewingTank = true
+    vi.stubGlobal('document', {hidden:false})
+    try {
+      const mesh = tank.group.children[2] as Mesh
+      const triangles = (level: Level) => {
+        tank.update(camera,session,1/30,level,false,1)
+        expect(mesh.geometry.groups).toHaveLength(0)
+        return mesh.geometry.index!.count/3
+      }
+      session.farm.specimens = Array.from({length:5},(_,i)=>({
+        ...makeSpecimen(i+1,'10.3',6,5,12,'morning','clear',0), location:'tank',
+      }))
+      expect(triangles('low')).toBe(5*312)
+      session.farm.specimens = session.farm.specimens.slice(1)
+      expect(triangles('low')).toBe(4*312)
+      // A large fish can keep its fine fins without upgrading all its neighbours.
+      session.farm.specimens = [...session.farm.specimens,
+        {...makeSpecimen(6,'10.3',12,41,12,'morning','clear',0),location:'tank'}]
+      expect(triangles('low')).toBe(4*312+2150)
+      const mixed = mesh.geometry
+      const dispose = vi.spyOn(mixed,'dispose')
+      expect(triangles('low')).toBe(4*312+2150)
+      expect(mesh.geometry).toBe(mixed)
+      session.trueSize = true
+      expect(triangles('low')).toBe(5*312)
+      expect(triangles('medium')).toBe(4*312+2150)
+      expect(dispose).toHaveBeenCalledOnce()
+      expect(triangles('high')).toBe(5*2150)
+      session.farm.specimens = Array.from({length:20},(_,i)=>({
+        ...makeSpecimen(i+1,'07.1',3.5,.5,12,'morning','clear',0),location:'tank',
+      }))
+      expect(triangles('medium')).toBe(20*346)
+      const compact = mesh.geometry
+      expect(triangles('low')).toBe(20*346)
+      expect(mesh.geometry).toBe(compact)
+    } finally {
+      vi.unstubAllGlobals()
+      tank.dispose()
+      texture.dispose()
+    }
+  })
+
+  it('shares the tile across glass and scenery and retains anchored and moving leaves at each LOD', () => {
+    const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
+    const { cabinet, glass, update, dispose } = cove(data)
+    const uniforms = cabinet.material.uniforms
+    const tile = uniforms.optics!.value as Texture
+    const release = vi.spyOn(tile,'dispose')
+    try {
+      expect(glass.material.uniforms.optics!.value).toBe(tile)
+      expect(tile.image).toMatchObject({width:128,height:128})
+      const geometry = cabinet.geometry
+      const index = geometry.index!.array
+      const paint = geometry.attributes.paint!
+      expect(index.every(i=>i<paint.count)).toBe(true)
+      let offset=0
+      for (const [level,limit] of [31000,10500,2550].entries()) {
+        update(level,1/24,.9,.8,level===0)
+        const {start,count} = geometry.drawRange
+        expect(start).toBe(offset)
+        expect(count%3).toBe(0)
+        expect(count/3).toBeLessThanOrEqual(limit)
+        expect(uniforms.detail!.value).toBe(level)
+        const kinds = new Set<number>()
+        for (const i of index.subarray(start,start+count)) kinds.add(paint.getW(i))
+        for (const k of [3,6,7,8,16]) expect(kinds.has(k)).toBe(true)
+        expect(Math.max(...kinds)).toBeGreaterThan(200)
+        offset+=count
+      }
+      expect(offset).toBe(index.length)
+    } finally {
+      dispose()
+    }
+    expect(release).toHaveBeenCalledOnce()
+  })
+
+  it('picks a visible UID, reduces Low detail and suspends the water and fish behind a wall or hidden tab', () => {
+    const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
+    const texture = new Texture()
+    const tank = aquariumView(data, texture, loadModels())
+    const session = new FarmSession(() => {})
+    const camera = new PerspectiveCamera(38, 16/9, .04, 420)
+    const {x,y,z} = aquariumAnchor
+    const center = new Vector3(x, land.level + y + 1.035, z)
+    const visibility = { hidden: false }
+    vi.stubGlobal('document', visibility)
+    try {
+      const [cabinet, glass, fish] = tank.group.children as Mesh[]
+      const water = (cabinet!.material as ShaderMaterial).uniforms
+      const school = (fish!.material as ShaderMaterial).uniforms
+      const refresh = (low: boolean, seeTank = true) => {
+        camera.lookAt(seeTank ? center : camera.position.clone().add(new Vector3(-1,0,0)))
+        camera.updateMatrixWorld()
+        tank.update(camera,session,.05,low?'low':'high',false,1)
+      }
+      camera.position.copy(center)
+      camera.position.x -= 1.31
+      session.viewingTank = true
+      refresh(false)
+      expect(tank.group.visible).toBe(true)
+      expect(fish!.visible).toBe(false)
+      expect(tank.pick(0,0)).toBeUndefined()
+      const full = cabinet!.geometry.drawRange.count, bubbles = glass!.geometry.drawRange.count
+      session.farm.specimens = [{...makeSpecimen(7, '07.1', 3.5, .5, 12, 'morning', 'clear', 0), location:'tank'}]
+      session.tankLight = 'night'
+      refresh(true)
+      expect(water.day!.value).toBe(0)
+      expect(school.day!.value).toBe(0)
+      expect(cabinet!.geometry.drawRange.count).toBeLessThan(full)
+      expect(glass!.geometry.drawRange.count).toBeLessThan(bubbles)
+      const body = new Vector3().setFromMatrixPosition(school.poses!.value[0])
+      const hit = new Vector3(x-body.z, land.level+y+body.y, z+body.x).project(camera)
+      expect(tank.pick(hit.x, hit.y)).toBe('catch-7')
+      const waterClock = water.clock!.value, fishClock = school.motions!.value[0].x
+      tank.update(camera,session,.1,'high',true,.5)
+      expect(water.clock!.value).toBe(waterClock)
+      expect(school.motions!.value[0].x).toBe(fishClock)
+      expect(school.motions!.value[0].y).toBe(0)
+      expect(glass!.geometry.drawRange.count).toBeLessThan(bubbles)
+      for (const hidden of ['frustum', 'tab', 'wall']) {
+        visibility.hidden = hidden === 'tab'
+        if (hidden === 'wall') camera.position.x = 5.5
+        refresh(false, hidden !== 'frustum')
+        expect(tank.group.visible).toBe(false)
+        expect(tank.pick(hit.x, hit.y)).toBeUndefined()
+        expect(water.clock!.value).toBe(waterClock)
+        expect(school.motions!.value[0].x).toBe(fishClock)
+      }
+      // The tank fits inside the projection of the closed rear shutter.
+      camera.position.set(-4.625,land.level+1.6,10.7)
+      session.viewingTank = false
+      const shutter=session.fixtures.window
+      shutter.reset(false)
+      for(let i=0;i<4;i++) refresh(true)
+      expect(tank.group.visible).toBe(false)
+      expect(water.clock!.value).toBe(waterClock)
+      expect(school.motions!.value[0].x).toBe(fishClock)
+      shutter.open=true
+      shutter.step(.26,camera.position,[])
+      refresh(true)
+      expect(tank.group.visible).toBe(true)
+      shutter.reset(true)
+      for(let i=0;i<3;i++) refresh(true)
+      expect(tank.group.visible).toBe(true)
+      expect(water.clock!.value).toBeGreaterThan(waterClock)
+      expect(school.motions!.value[0].x).toBeGreaterThan(fishClock)
+      shutter.reset(false)
+      camera.position.copy(center)
+      camera.position.x -= 1.31
+      refresh(false)
+      expect(tank.group.visible).toBe(true)
+    } finally {
+      vi.unstubAllGlobals()
+      tank.dispose()
+      texture.dispose()
+    }
+  })
+
+  it('gives all 90 forms a distinct tile, finite anatomy and a cheaper LOD', () => {
+    const models = loadModels()
+    const tiles = new Set<number>()
+    // The three accepted pilot shapes keep their budgets. Every other Low
+    // mesh is below the previous minimum of 344 triangles across the catalogue.
+    const pilot = new Map([['07.1',346],['07.2',346],['07.3',346],['10.5',370],['17.8',363]])
+    for (const {formId} of forms) {
+      const tile = tileFor(formId)
+      tiles.add(tile)
+      const load = (coarse: boolean) => {
+        const mesh = sculpt(models, [formId], coarse)
+        const limit = coarse ? pilot.get(formId) ?? 340
+          : formId.startsWith('28.') ? 1521
+          : formId.startsWith('10.') || formId.startsWith('17.') ? 2250 : 2077
+        expect(mesh.index!.count / 3, formId).toBeLessThanOrEqual(limit)
+        const bend = mesh.attributes.flex!
+        if (formId.startsWith('28.')) {
+          expect(bend.array.some((v,i) => i%2===0 && v>6)).toBe(true)
+        }
+        expect(mesh.attributes.normal!.itemSize).toBe(3)
+        expect(mesh.attributes.color!.itemSize).toBe(3)
+        expect(mesh.attributes.flex!.array.some((v, i) => i % 2 === 0 && v !== 0)).toBe(true)
+        return mesh
+      }
+      const full = load(false)
+      const low = load(true)
+      expect(low.index!.count).toBeLessThan(full.index!.count)
+      expect(full.attributes.flex!.itemSize).toBe(2)
+      expect(low.attributes.flex!.itemSize).toBe(2)
+      for (const geometry of [full, low]) {
+        const {position, uv} = geometry.attributes
+        expect(geometry.index!.array.every(i => i < position!.count)).toBe(true)
+        for (const attr of Object.values(geometry.attributes)) {
+          expect(attr.count).toBe(position!.count)
+          expect(attr.array.every(Number.isFinite)).toBe(true)
+        }
+        // Every textured vertex must be inside the form's tile. Untextured
+        // details (e.g. the cornea) use a negative U sentinel.
+        const coords = uv!.array
+        let painted = 0
+        for (let i=0; i<coords.length; i+=2) {
+          const u = coords[i]!, v = coords[i+1]!
+          if (u < 0) continue
+          if (Math.floor(10 * u) !== tile % 10 || Math.floor(9 * (1 - v)) !== Math.floor(tile/10))
+            throw Error('Wrong skin atlas tile for ' + formId)
+          painted++
+        }
+        expect(painted).toBeGreaterThan(0)
+        geometry.dispose()
+      }
+    }
+    expect(tiles.size).toBe(90)
+  })
+
+  it('keeps shared colourways in their own tiles and offsets indices across a mixed full tank', () => {
+    const models = loadModels()
+    const forms = [
+      '01.1','01.2','01.3','02.1','02.2','03.1','03.2','03.3','04.2','06.1',
+      '06.2','12.1','12.2','12.3','14.1','14.2','14.3','15.1','19.1','23.1',
+    ]
+    const table = new DataView(models)
+    const offset = (id: string) => table.getUint32(8+8*tileFor(id),true)
+    expect(offset('01.2')).toBe(offset('01.3'))
+    expect(offset('01.1')).not.toBe(offset('01.2'))
+    const school = shoal(null,models)
+    school.reset(forms)
+    for (const coarse of [true,false]) {
+      school.detail(coarse)
+      const g = school.mesh.geometry
+      const slot = g.attributes.slot!, uv = g.attributes.uv!
+      const indices = g.index!.array
+      expect(indices.length / 3).toBeLessThanOrEqual(coarse ? 5800 : 34000)
+      expect(g.groups).toHaveLength(0)
+      expect(new Set(slot.array).size).toBe(forms.length)
+      expect(indices.every((v,i) => v<slot.count && slot.getX(v)===slot.getX(indices[i-i%3]!))).toBe(true)
+      const painted = new Set<number>()
+      for (let i=0; i<slot.count; i++) {
+        const u=uv.getX(i), v=uv.getY(i)
+        if (u<0) continue
+        const id=slot.getX(i)
+        if (Math.floor(10*u)+10*Math.floor(9*(1-v)) !== tileFor(forms[id]!))
+          throw Error('Colourway in wrong tile '+forms[id])
+        painted.add(id)
+      }
+      expect(painted.size).toBe(20)
+    }
+    school.dispose()
+  })
+
+  it('shares both geometry levels and one material for 20 fish and releases both buffers', () => {
+    const school = shoal(null, loadModels())
+    school.reset(Array.from({length: 20}, (_, i) => i % 2 ? '07.1' : '07.3'))
+    const { mesh } = school
+    const material = mesh.material
+    expect(mesh.visible).toBe(false)
+    school.detail(false)
+    const full = mesh.geometry
+    school.detail(true)
+    const low = mesh.geometry
+    expect(low.index!.count / 3).toBe(20 * 346)
+    expect(full.index!.count / 3).toBe(20 * 1984)
+    expect(low.index!.count).toBeLessThan(full.index!.count)
+    for (const geometry of [full, low]) {
+      expect(geometry.groups).toHaveLength(0)
+      expect(new Set(geometry.attributes.slot!.array).size).toBe(20)
+    }
+    school.detail(false)
+    expect(mesh.geometry).toBe(full)
+    school.detail(true)
+    expect(mesh.geometry).toBe(low)
+    expect(mesh.material).toBe(material)
+    const dropFull = vi.spyOn(full, 'dispose'), dropLow = vi.spyOn(low, 'dispose')
+    school.reset([])
+    expect(mesh.visible).toBe(false)
+    expect(dropFull).toHaveBeenCalledOnce()
+    expect(dropLow).toHaveBeenCalledOnce()
+    school.dispose()
+  })
+
+  it('keeps the school inside the tank, preserves UID poses on removal and leaves measurements untouched', () => {
+    const fish = Array.from({length: 20}, (_, i) =>
+      ({ ...makeSpecimen(i+1, '07.1', 3.5, .5, 12, 'morning', 'clear', 0), location: 'tank' as const }))
+    const before = structuredClone(fish)
+    const group = lanes(fish, false, [])
+    swim(group, 1/60, 0)
+    const first = group[0]!
+    expect(first.size).toBeCloseTo(.035 * (30 / 3.5) ** .33)
+    const start = first.body.position.clone()
+    for (let i=0; i<60; i++) swim(group, 1/60, 0)
+    const centers = new Set<string>()
+    for (const s of group) {
+      const p = s.body.position
+      expect(Math.abs(p.x) + s.reach).toBeLessThan(.6)
+      expect(Math.abs(p.z) + s.radius).toBeLessThan(.225)
+      expect(p.y - s.half).toBeGreaterThan(.8)
+      expect(p.y + s.half).toBeLessThan(1.25)
+      centers.add(p.toArray().join(','))
+    }
+    expect(centers.size).toBe(20)
+    expect(first.body.position.distanceTo(start)).toBeGreaterThan(0)
+    const survivors = lanes(fish.slice(1), true, group)
+    expect(survivors[0]!.body).toBe(group[1]!.body)
+    expect(survivors[0]!.size).toBeCloseTo(.035)
+    expect(fish).toEqual(before)
   })
 })

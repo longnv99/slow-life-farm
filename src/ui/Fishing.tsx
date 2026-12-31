@@ -1,26 +1,30 @@
 import { decimal, duration, t, display, number } from './i18n/messages'
-import { useCompact } from './viewport'
+import { context, formName, legacyName, measures, Portrait, quality } from './FishDetails'
+import { money } from './i18n/messages'
 import { useLayoutEffect, useId, useRef, useState } from 'react'
 import { canKeepCatch } from './stock'
 import { dismissLayer, ActionButton, Picture } from './cozy/Cozy'
 import type { Input } from '../input/input'
 import { Inventory } from './Inventory'
 import { Saves } from './Saves'
-import type { Farm } from '../farm/farm'
+import { items } from '../inventory/items'
 import type { FarmSession } from '../farm/session'
-import { fish, ids, rarity, rod, type FishId } from '../fishing/config'
+import { fish, rod, type FishId } from '../fishing/config'
 import { lakePosition, lineCue, type LineStatus } from './lineHud'
 
-const colors = {
+const colors: Record<string,string[]> = {
   tilapia: ['#3b5453', '#82a6a1', '#b66c55'],
   carp: ['#87542c', '#dfa34e', '#bc5329'],
   grass: ['#2e5244', '#9baf76', '#71573b'],
   trout: ['#254c49', '#81a8a0', '#c86f6d'],
 }
 
-export function FishArt({ id }: { id: FishId }) {
+export function FishArt({ id, form }: { id: FishId; form?: string | undefined }) {
   const key = useId()
-  const [back, flank, fin] = colors[id]
+  if (form) return <Portrait form={form}/>
+  const palette = colors[id]
+  if (!palette) return <Picture name="fish"/>
+  const [back, flank, fin] = palette
   const deep = id === 'tilapia' || id === 'carp'
   return (
     <svg viewBox="0 0 240 110" aria-hidden="true" className="fish-art">
@@ -155,36 +159,6 @@ export function LineHud({ line, assist, input, caught }: {
   )
 }
 
-export function FishPages({ farm }: { farm: Farm }) {
-  const compact = useCompact()
-  return (
-    <>
-      <section className="journal">
-        {!Object.keys(farm.journal).length && <p>{t("Trang này dành cho cá bạn từng bắt, kể cả những con đã thả về hồ.")}</p>}
-        {ids.map((id) => {
-          const e = farm.journal[id]
-          if (!e) return null
-          return (
-            <article key={id}>
-              <FishArt id={id} />
-              <strong>
-                {display(fish[id].name)}{compact ? <span>{display(rarity(id))}</span> : " · " + display(rarity(id))}
-              </strong>
-              <div>{display(fish[id].habitat)}</div>
-              <div>
-                {t("Bắt")} {number(e.count)} {t("· Giữ")} {number(e.kept)} {t("· Thả")}{' '}
-                {number(e.count - e.kept - Number(farm.pendingCatch?.species === id))}
-              </div>
-              <div className="fish-ledger">{t("Bán")} {number(e.sold ?? 0)} {t("· Nấu")} {number(e.consumed)}</div>
-              <b>{t("Kỷ lục ·")} {number(e.cm)} {"cm ·"} {number(e.kg)} {"kg"}</b>
-            </article>
-          )
-        })}
-      </section>
-    </>
-  )
-}
-
 export function Result({ session }: { session: FarmSession }) {
   const [panel, setPanel] = useState<'storage' | 'save' | null>(null)
   const ref = useRef<HTMLDialogElement>(null)
@@ -195,6 +169,9 @@ export function Result({ session }: { session: FarmSession }) {
   const c = pendingCatch!
   const id = c.species
   const best = journal[id]!
+  const specimen = c.specimen
+  const name = specimen ? display(fish[id].name) : legacyName(id,fish[id].name)
+  const coins = specimen?.coins ?? items.get(id)!.sell
   const full = !canKeepCatch(session.farm)
   const blocked = session.status !== 'ready' || session.savingCatch
   // The catch can arrive before its journal write completes. Focus the
@@ -227,13 +204,18 @@ export function Result({ session }: { session: FarmSession }) {
     <dialog ref={ref} className={session.fishing.origin ? "cozy landed live" : "cozy landed"}
       aria-labelledby="species" onCancel={(e) => e.preventDefault()}>
       <div className="catch-info">
-        {id==="trout" ? <Picture name="fish"/> : <FishArt id={id}/>}
-        <h2 id="species">{display(full?'Túi đầy · Cá vẫn chờ':fish[id].name)}</h2>
-        {display(full && display(fish[id].name)+' · ')}{number(c.cm)} {"cm ·"} {number(c.kg)} {"kg"}
-        <div>{display(rarity(id))} {t("· Lần bắt thứ")} {number(best.count)}</div>
-        <div>{t("Kỷ lục ·")} {number(best.cm)} {"cm ·"} {number(best.kg)} {"kg"}</div>
-        <span className="catch-tip">{display(full ? 'Cất đồ để giữ cá · Thả vẫn giữ kỷ lục' :
-          'Thả về hồ hoặc giữ trong túi · Đã có ' + inventory[id])}</span>
+        <FishArt id={id} form={specimen?.formId}/>
+        <h2 id="species">{full ? t('Túi đầy · Cá vẫn chờ') : name}</h2>
+        {full && <b>{name} · </b>}
+        {specimen ? <><b>{formName(specimen)}</b> · {quality(specimen)}
+          <div>{measures(specimen)} · {money(specimen.coins)}</div>
+          <div>{context(specimen)}</div></> :
+          <>{number(c.cm)} cm · {number(c.kg)} kg
+            <div>{t('Chưa rõ dạng')} {coins && ' · '+money(coins)}</div></>}
+        <div>{t("Kỷ lục ·")} {number(best.cm)} cm · {number(best.kg*1000)} g
+          {' '}{t("· Lần bắt thứ")} {number(best.count)}</div>
+        <span className="catch-tip">{full ? t('Cất đồ để giữ cá · Thả vẫn giữ kỷ lục') :
+          t('Thả về hồ hoặc giữ trong túi · Đã có')+' '+number(inventory[id]!)}</span>
       </div>
       {session.status === 'error' ? (
         <p role="alert">{t("Không lưu được. Kiểm tra dung lượng hoặc thẻ khác.")}</p>
@@ -241,10 +223,10 @@ export function Result({ session }: { session: FarmSession }) {
         session.savingCatch && <p>{t("Đang ghi vào sổ…")}</p>
       )}
       <div className="pair">
-        <ActionButton label="Thả cá" icon="fish" badge="backGold" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, false) }}/>
+        <ActionButton desktopIcon label="Thả cá" icon="fish" badge="backGold" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, false) }}/>
         {session.status === 'error' ? <button onClick={() => setPanel('save')}>{t("Lưu & khôi phục")}</button> :
-          full ? <ActionButton label="Cất đồ vào kho" icon="chest" className="primary" disabled={blocked} onClick={() => setPanel('storage')}/> :
-          <ActionButton label="Giữ cá" icon="bag" className="primary" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, true) }}/>}
+          full ? <ActionButton desktopIcon label="Cất đồ vào kho" icon="chest" className="primary" disabled={blocked} onClick={() => setPanel('storage')}/> :
+          <ActionButton desktopIcon label="Giữ cá" icon="bag" className="primary" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, true) }}/>}
       </div>
     </dialog>
   )

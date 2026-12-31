@@ -1,0 +1,777 @@
+{
+  "environment": "V2",
+  "dpr": 1,
+  "warmup": 4,
+  "samplesPerPose": 12,
+  "intervalUnit": "ms",
+  "runs": [
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        844,
+        390
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "b6be4ff",
+      "preset": "low",
+      "count": 20,
+      "view": "near",
+      "fps": 0.81,
+      "p95": 1593,
+      "draws": 56,
+      "times": [
+        1127,
+        1387,
+        1186,
+        1109,
+        1176,
+        1391,
+        1098,
+        1117,
+        1200,
+        1593,
+        1296,
+        1107
+      ],
+      "calls": [
+        95,
+        56,
+        56,
+        56,
+        95,
+        56,
+        56,
+        56,
+        95,
+        56,
+        56,
+        56
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        -1.5707963267948966
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        844,
+        390
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "b6be4ff",
+      "preset": "low",
+      "count": 20,
+      "view": "pass",
+      "fps": 0.79,
+      "p95": 1455,
+      "draws": 100,
+      "times": [
+        1070,
+        1261,
+        1193,
+        1405,
+        1200,
+        1358,
+        1304,
+        1207,
+        1280,
+        1233,
+        1455,
+        1308
+      ],
+      "calls": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "pose": [
+        3.9,
+        6.529166666666667,
+        -0.91
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        844,
+        390
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "b6be4ff",
+      "preset": "low",
+      "count": 20,
+      "view": "away",
+      "fps": 0.73,
+      "p95": 1574,
+      "draws": 66,
+      "times": [
+        1330,
+        1574,
+        1298,
+        1259,
+        1286,
+        1549,
+        1293,
+        1315,
+        1293,
+        1562,
+        1297,
+        1301
+      ],
+      "calls": [
+        107,
+        66,
+        66,
+        66,
+        107,
+        66,
+        66,
+        66,
+        107,
+        66,
+        66,
+        66
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        1.57
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        844,
+        390
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "b6be4ff",
+      "preset": "low",
+      "count": 20,
+      "view": "inspect",
+      "fps": 0.85,
+      "p95": 1604,
+      "draws": 50,
+      "times": [
+        1604,
+        1577,
+        1323,
+        1530,
+        1270,
+        973,
+        1000,
+        957,
+        976,
+        1004,
+        990,
+        980
+      ],
+      "calls": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        -1.5707963267948966
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        1280,
+        720
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "b6be4ff",
+      "preset": "high",
+      "count": 20,
+      "view": "near",
+      "fps": 0.47,
+      "p95": 2978,
+      "draws": 59,
+      "times": [
+        1918,
+        1861,
+        2192,
+        2109,
+        1885,
+        1914,
+        1891,
+        1876,
+        1875,
+        1994,
+        2836,
+        2978
+      ],
+      "calls": [
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        -1.5707963267948966
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        1280,
+        720
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "b6be4ff",
+      "preset": "high",
+      "count": 20,
+      "view": "pass",
+      "fps": 0.4,
+      "p95": 2700,
+      "draws": 117,
+      "times": [
+        1952,
+        2697,
+        2623,
+        2700,
+        2469,
+        2456,
+        2433,
+        2501,
+        2508,
+        2472,
+        2536,
+        2491
+      ],
+      "calls": [
+        119,
+        119,
+        119,
+        118,
+        118,
+        117,
+        117,
+        117,
+        117,
+        117,
+        117,
+        117
+      ],
+      "pose": [
+        3.9,
+        6.529166666666667,
+        -0.91
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        1280,
+        720
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "b6be4ff",
+      "preset": "high",
+      "count": 20,
+      "view": "away",
+      "fps": 0.37,
+      "p95": 3358,
+      "draws": 130,
+      "times": [
+        2289,
+        3358,
+        2260,
+        3115,
+        2459,
+        3214,
+        2246,
+        3090,
+        2218,
+        3045,
+        2193,
+        3046
+      ],
+      "calls": [
+        130,
+        66,
+        130,
+        66,
+        130,
+        66,
+        130,
+        66,
+        130,
+        66,
+        130,
+        66
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        1.57
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        1280,
+        720
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "b6be4ff",
+      "preset": "high",
+      "count": 20,
+      "view": "inspect",
+      "fps": 0.48,
+      "p95": 2647,
+      "draws": 54,
+      "times": [
+        2168,
+        2608,
+        2618,
+        2647,
+        2495,
+        1729,
+        1702,
+        1752,
+        1738,
+        1764,
+        1735,
+        1825
+      ],
+      "calls": [
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        -1.5707963267948966
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        844,
+        390
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "D172-reef",
+      "preset": "low",
+      "count": 20,
+      "view": "near",
+      "fps": 0.82,
+      "p95": 1573,
+      "draws": 56,
+      "times": [
+        1114,
+        1386,
+        1121,
+        1113,
+        1147,
+        1573,
+        1217,
+        1100,
+        1135,
+        1365,
+        1177,
+        1115
+      ],
+      "calls": [
+        95,
+        56,
+        56,
+        56,
+        95,
+        56,
+        56,
+        56,
+        95,
+        56,
+        56,
+        56
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        -1.5707963267948966
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        844,
+        390
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "D172-reef",
+      "preset": "low",
+      "count": 20,
+      "view": "pass",
+      "fps": 0.77,
+      "p95": 1432,
+      "draws": 100,
+      "times": [
+        1056,
+        1414,
+        1432,
+        1359,
+        1312,
+        1256,
+        1285,
+        1257,
+        1275,
+        1312,
+        1358,
+        1325
+      ],
+      "calls": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "pose": [
+        3.9,
+        6.529166666666667,
+        -0.91
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        844,
+        390
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "D172-reef",
+      "preset": "low",
+      "count": 20,
+      "view": "away",
+      "fps": 0.76,
+      "p95": 1564,
+      "draws": 66,
+      "times": [
+        1237,
+        1537,
+        1253,
+        1229,
+        1244,
+        1518,
+        1262,
+        1227,
+        1358,
+        1564,
+        1229,
+        1221
+      ],
+      "calls": [
+        107,
+        66,
+        66,
+        66,
+        107,
+        66,
+        66,
+        66,
+        107,
+        66,
+        66,
+        66
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        1.57
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        844,
+        390
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "D172-reef",
+      "preset": "low",
+      "count": 20,
+      "view": "inspect",
+      "fps": 1.02,
+      "p95": 1067,
+      "draws": 50,
+      "times": [
+        1036,
+        979,
+        1002,
+        1004,
+        995,
+        992,
+        932,
+        991,
+        1067,
+        948,
+        889,
+        895
+      ],
+      "calls": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        -1.5707963267948966
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        1280,
+        720
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "D172-reef",
+      "preset": "high",
+      "count": 20,
+      "view": "near",
+      "fps": 0.53,
+      "p95": 1982,
+      "draws": 59,
+      "times": [
+        1912,
+        1855,
+        1846,
+        1852,
+        1944,
+        1809,
+        1813,
+        1858,
+        1890,
+        1903,
+        1839,
+        1982
+      ],
+      "calls": [
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        -1.5707963267948966
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        1280,
+        720
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "D172-reef",
+      "preset": "high",
+      "count": 20,
+      "view": "pass",
+      "fps": 0.41,
+      "p95": 2603,
+      "draws": 117,
+      "times": [
+        1853,
+        2465,
+        2539,
+        2603,
+        2468,
+        2415,
+        2452,
+        2391,
+        2421,
+        2451,
+        2568,
+        2444
+      ],
+      "calls": [
+        119,
+        119,
+        119,
+        118,
+        118,
+        117,
+        117,
+        117,
+        117,
+        117,
+        117,
+        117
+      ],
+      "pose": [
+        3.9,
+        6.529166666666667,
+        -0.91
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        1280,
+        720
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "D172-reef",
+      "preset": "high",
+      "count": 20,
+      "view": "away",
+      "fps": 0.38,
+      "p95": 3155,
+      "draws": 130,
+      "times": [
+        2181,
+        3015,
+        2134,
+        3019,
+        2348,
+        3155,
+        2210,
+        3077,
+        2155,
+        2982,
+        2156,
+        2987
+      ],
+      "calls": [
+        130,
+        66,
+        130,
+        66,
+        130,
+        66,
+        130,
+        66,
+        130,
+        66,
+        130,
+        66
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        1.57
+      ]
+    },
+    {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pixels": [
+        1280,
+        720
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "build": "D172-reef",
+      "preset": "high",
+      "count": 20,
+      "view": "inspect",
+      "fps": 0.57,
+      "p95": 1817,
+      "draws": 54,
+      "times": [
+        1810,
+        1734,
+        1759,
+        1786,
+        1665,
+        1723,
+        1674,
+        1783,
+        1776,
+        1729,
+        1817,
+        1795
+      ],
+      "calls": [
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54,
+        54
+      ],
+      "pose": [
+        3.02,
+        6.65,
+        -1.5707963267948966
+      ]
+    }
+  ]
+}

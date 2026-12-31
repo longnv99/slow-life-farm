@@ -1,5 +1,14 @@
 # Inventory, economy, homestead
 Inventory stack theo itemId, 24 slot × 99; kho nhà 48 slot × 99; hotbar 6 dụng cụ riêng không chiếm slot. Item config: id, category, icon, stackLimit, buy/sell, recipe tags. Transfer, harvest, buy/sell, cook dùng transaction validate toàn bộ rồi commit một lần; không âm tiền/đồ; double tap không duplicate. Không spoil, không drop vật phẩm xuống đất. Kho đầy thông báo và giữ nguồn. Mua bán tại quầy tự phục vụ, không NPC bắt buộc. Tiền khởi tạo 100, giá cố định, bán không vượt giá mua cùng item; không lãi vô hạn từ mua bán. Starter kit 6 hạt xà lách, 6 cà rốt, 6 cà chua, dụng cụ, 3 gà; cứu trợ hạt cơ bản nếu softlock. Mở rộng vườn 12 ô/100 tiền, nhà kính 200, chuồng dê 150, cừu 180, bò 250 (balance thử nghiệm). Không nợ, phí duy trì hoặc giới hạn ngày. Mua vật nuôi theo sức chứa, giá config; không bán trong v1.
+
+## D172 · Quản lý từng cá thể
+
+[Cá có mã](FISHING.md) vẫn dùng ô chung với hàng hóa. Mỗi chồng tối đa 99 con cùng loài. Trong túi và kho, chọn đúng con theo dạng, số đo và mã. Có thể đánh dấu yêu thích trong túi, kho hoặc bể. Chỉ cá trong túi, đã bỏ bảo vệ và được xác nhận mới được bán tại quầy, nấu ở bếp hoặc thả về hồ. Có thể chuyển cá được bảo vệ. Khi túi đầy, cá vừa lên bờ vẫn chờ, người chơi có thể cất đồ rồi quay lại giữ.
+
+Bếp nhận các dạng `08.1`, `08.2`, `09.1`, `22.1`, `27.1` và cá nguyên liệu cũ chưa rõ dạng. Một con cho một món cá nướng sau 4 giây. Món bán 18 xu. Có cảnh báo nếu bán cá sống được nhiều hơn. Rô phi, chép, trắm cỏ và hồi vân chưa rõ dạng vẫn bán lần lượt 6, 9, 12 và 16 xu. Giá cá có mã lấy từ lúc lên bờ.
+
+V7 kiểm theo từng loài và từng dạng với `túi + kho + bể = từng giữ − đã bán − đã nấu − thả sau khi giữ`. Cá chờ quyết định nằm ngoài hai vế. Bể chỉ trao đổi với túi khi mở tại cabin.
+
 ## Nhà và hoạt động
 Mở cửa/cửa sổ, bật đèn Auto/On/Off, ngồi ghế, nằm nghỉ, pha trà/cà phê, lò sưởi, nấu ăn. Không hunger/stamina người chơi. Nghỉ chỉ là lựa chọn; không skip giờ thực. Nấu 4 recipe: salad (xà lách+cà chua), trứng chiên (trứng), cá nướng (cá), súp rau (cà rốt+khoai); 2–5s tương tác, cancel trước commit không mất đồ. Thức ăn dùng để thưởng thức hoặc bán, không buff bắt buộc. Trang trí 12 vật phẩm ban đầu, vị trí snap cố định, preview, rotate, confirm/cancel, không chặn cửa/lối đi. Journal cây, cá, vật nuôi, recipe; mở khóa khi lần đầu tương tác/thu hoạch. Không checklist ép buộc.
 AC LIFE-01 giao dịch atomic, kho đầy/thiếu tiền không thay đổi; LIFE-02 cứu trợ không tạo vòng lặp bán vô hạn (hạt cứu trợ không bán); LIFE-03 nấu cancel/reload không duplicate; LIFE-04 trang trí không chặn lối, save đúng; LIFE-05 mọi hoạt động tùy chọn, không penalty; LIFE-06 journal và unlock đúng.

@@ -1,11 +1,15 @@
+import { readFileSync } from 'node:fs'
 import { legacy } from '../legacy'
 import { describe, expect, it, vi } from 'vitest'
 import { homePose, move } from '../../src/core/preview'
 import { FixedLoop } from '../../src/core/loop'
 import { Fishing, type Phase } from '../../src/fishing/fishing'
 import { clearCast, arc, fishingSpot } from '../../src/fishing/cast'
-import { daylight, fish, ids, odds } from '../../src/fishing/config'
-import { record, total } from '../../src/fishing/journal'
+import { daylight, fish, ids, odds, scene, type Water } from '../../src/fishing/config'
+import { fishHistory, journalAction, record, total, validJournal, type Journal } from '../../src/fishing/journal'
+import { expectedWeight, fightSpec, forms, getForm, getSpecies, makeSpecimen, price, species, validSpecimen, type FishSpecimen } from '../../src/fishing/catalog'
+import { actOnFish } from '../../src/fishing/specimens'
+import { resolve } from '../../src/core/environment'
 import { createFarm, validFarm, type Farm } from '../../src/farm/farm'
 import { FarmSession } from '../../src/farm/session'
 import { Interaction } from '../../src/world/interaction'
@@ -224,7 +228,7 @@ it('G03 FISH-03 wins every species by managing tension in all conditions with eq
         expect(play(true)).toEqual(play(false))
       }
     }
-  expect(caught.size).toBe(4)
+  expect(caught.size).toBe(30)
   console.log('Skill trials', waits.length, 'wins, wait range', Math.min(...waits), Math.max(...waits))
 })
 
@@ -247,7 +251,8 @@ it.each(['keep', 'release', 'reject'] as const)('PB-05B C11–13 same seed, five
   await session.load(async () => repo)
   const reference = new Fishing(generator(89))
   session.fishing = new Fishing(generator(89))
-  const rig = hands()
+  const models = Uint8Array.from(readFileSync('src/render/aquatics/sculpt.bin')).buffer
+  const rig = hands(null, models)
   rig.motion.reset(5)
   const camera = new PerspectiveCamera(70, 16 / 9, .04, 420)
   camera.position.set(0, 2.13, dock.z)
@@ -597,5 +602,263 @@ describe('13.5 fishing HUD', () => {
     expect(lineCue(hud())).toContain('Dây chùng')
     f.tension = 80.1
     expect(lineCue(hud())).toContain('sắp đứt')
+  })
+})
+
+describe('Fishing Overhaul', () => {
+  it('indexes all 60 splashdown contexts and preserves the two normalized approved tables', () => {
+    expect(new Set(ids).size).toBe(30)
+    expect(new Set(forms.map(f => f.formId)).size).toBe(90)
+    expect(getSpecies(28).measurement).toBe('discWidth')
+    expect(getSpecies(30).p[59]).toBe(0.013937450454092616)
+    expect(getSpecies(1).forms[0]!.conditionalAtSpecies[0]).toBe(0.7399679835474929)
+    const scenes = new Set<number>()
+    for (const [t, minute] of [300, 420, 600, 900, 1020, 1140].entries()) {
+      const { light } = resolve({ seed: 1, minute }, minute)
+      for (const [w, weather] of (['clear', 'rain', 'fog', 'hot', 'clear'] as const).entries()) {
+        const sample: Water = { light, localMinute: minute, weather, afterRain: w === 4 }
+        for (const [d, distance] of [12.999, 13].entries()) {
+          const { index } = scene(sample, distance)
+          expect(index).toBe(t * 10 + w * 2 + d)
+          scenes.add(index)
+          expect(odds(sample, distance).reduce((a, b) => a + b)).toBeCloseTo(1, 12)
+          for (const s of species)
+            expect(s.forms.reduce((n, f) => n + f.conditionalAtSpecies[index]!, 0)).toBeCloseTo(1, 12)
+        }
+      }
+    }
+    expect(scenes.size).toBe(60)
+    // Local light takes precedence over mock hour boundaries for live sunrise and sunset.
+    expect(scene({ localMinute: 430, light: 'dawn', weather: 'rain', afterRain: true }, 3).index).toBe(2)
+    expect(scene({ localMinute: 1015, light: 'dusk', weather: 'hot', afterRain: true }, 25).index).toBe(47)
+  })
+
+  it('samples every form directly from its conditional vector and prices the individual once landed', () => {
+    const { index } = scene(daylight, 3)
+    let speciesStart = 0
+    for (const s of species) {
+      let formStart = 0
+      for (const form of s.forms) {
+        const probability = form.conditionalAtSpecies[index]!
+        const rolls = [speciesStart + s.p[index]! / 2, formStart + probability / 2, .5]
+        const f = new Fishing(() => rolls.shift()!)
+        cast(f, 0)
+        until(f, 'Waiting')
+        expect(f).toMatchObject({ speciesId: s.speciesId, formId: form.formId, cm: 0, grams: 0 })
+        expect(rolls).toHaveLength(0)
+        expect(price(form.formId, s.minCm, s.minG)).toBe(form.minCoins)
+        expect(price(form.formId, s.maxCm, s.maxG)).toBe(form.maxCoins)
+        formStart += probability
+      }
+      speciesStart += s.p[index]!
+    }
+    expect(forms.filter(f => f.grill).map(f => f.formId)).toEqual(['08.1', '08.2', '09.1', '22.1', '27.1'])
+  })
+
+  it('limits afterRain to active clear time after observed rain in the same environment', () => {
+    const env = (options = {}) => resolve({ seed: 1, minute: 599, ...options }, 599)
+    const line = new Fishing(() => .5)
+    function sample(sample: ReturnType<typeof env>, seconds = dt) {
+      line.observe(sample, seconds)
+      cast(line, 0)
+      until(line, 'Waiting', sample.water)
+      line.cancel()
+      return scene(line.water, line.cast).weatherKey
+    }
+    expect(sample(env())).toBe('clear')
+    expect(sample(env({ rain: true, fog: true }))).toBe('rain')
+    expect(sample(env({ fog: true, hot: true }))).toBe('fog')
+    expect(sample(env({ hot: true }), 200)).toBe('hot')
+    expect(sample(env(), 1599)).toBe('afterRain')
+    expect(sample(env(), 1)).toBe('clear')
+    expect(sample(env({ rain: true }))).toBe('rain')
+    expect(sample(env({ mode: 'local' }))).toBe('clear')
+    expect(sample(env({ rain: true }))).toBe('rain')
+    expect(sample(env())).toBe('afterRain')
+    line.resetWeather()
+    expect(sample(env())).toBe('clear')
+  })
+
+  it('reproduces all 90 approved force samples, including the rounded middle weight', () => {
+    // species ID, minimum F, middle cm, middle grams, middle F, middle tier, maximum F
+    const samples = [
+      [1, 6, 3.3, 0.3, 9.9, 1, 14],
+      [2, 9, 3.7, 0.45, 14.48, 1, 20],
+      [3, 7, 4, 1.14, 11.18, 1, 16],
+      [4, 12, 8, 3.71, 18.05, 1, 25],
+      [5, 14, 5, 2.24, 20.13, 2, 27],
+      [6, 11, 5.3, 3, 17.29, 1, 24],
+      [7, 6, 2.8, 0.24, 9.54, 1, 13],
+      [8, 20, 25, 589.07, 27.45, 2, 35],
+      [9, 35, 45, 2061.22, 44.72, 3, 55],
+      [10, 13, 12, 40.93, 20.36, 2, 29],
+      [11, 12, 8.5, 8.79, 18.18, 1, 25],
+      [12, 8, 4.3, 1.91, 12.52, 1, 17],
+      [13, 11, 6, 3.85, 16.6, 1, 23],
+      [14, 8, 3.2, 0.25, 12.34, 1, 17],
+      [15, 11, 4.5, 2.14, 16.71, 1, 23],
+      [16, 15, 6, 2.21, 22.18, 2, 30],
+      [17, 13, 5, 0.98, 20.18, 2, 28],
+      [18, 16, 8.5, 12.6, 23.65, 2, 32],
+      [19, 14, 4.5, 2.21, 21.18, 2, 29],
+      [20, 18, 8, 8.24, 25.38, 2, 34],
+      [21, 22, 16.5, 83.56, 32.73, 2, 45],
+      [22, 55, 62.5, 4110.69, 64.7, 4, 75],
+      [23, 10, 5.5, 0.69, 14.74, 1, 20],
+      [24, 18, 12, 80.82, 26.36, 2, 36],
+      [25, 20, 6.5, 2.7, 28.89, 2, 39],
+      [26, 36, 24.5, 354.75, 48.23, 3, 62],
+      [27, 65, 40, 1282.48, 77.41, 5, 90],
+      [28, 44, 27.5, 2026.33, 57.12, 4, 72],
+      [29, 58, 54, 1539.46, 71.42, 4, 87],
+      [30, 70, 115, 17207.7, 82.74, 5, 98],
+    ] as const
+    for (const [id, min, cm, grams, force, tier, max] of samples) {
+      const s = getSpecies(id)
+      expect(fightSpec(id, s.minCm, s.minG).force).toBe(min)
+      expect(expectedWeight(id, cm)).toBe(grams)
+      expect(fightSpec(id, cm, grams)).toMatchObject({ force, tier })
+      expect(fightSpec(id, s.maxCm, s.maxG).force).toBe(max)
+    }
+  })
+
+  // Phase-zero examples from SL-FISH-04. The fixed test input is never linked into the game.
+  it.each([
+    [1, 3.3, .3, 9.9, 7.78], [2, 3.7, .45, 14.48, 7.72], [5, 5, 2.24, 20.13, 8.25],
+    [6, 5.3, 3, 17.29, 8.3], [30, 115, 17207.7, 82.74, 23.78],
+  ] as const)('matches approved 12 m fight for species %i at median length', (id, cm, grams, force, seconds) => {
+    expect(expectedWeight(id, cm)).toBe(grams)
+    expect(fightSpec(id, cm, grams).force).toBe(force)
+    const weights = odds(daylight, 12)
+    const index = ids.indexOf(getSpecies(id).key)
+    const roll = weights.slice(0, index).reduce((a,b) => a+b, 0) + weights[index]! / 2
+    const rolls = [roll, 0, .5, .5, .5, .5, 0]
+    const line = new Fishing(() => rolls.shift()!)
+    cast(line, 0)
+    line.distance = line.cast = 12
+    until(line, 'Bite')
+    expect(line).toMatchObject({ speciesId: id, cm, grams, force })
+    run(line, 1, true, true)
+    let held = true, ticks = 0
+    while (line.phase === 'Reeling' && ticks < 3000) {
+      const next: boolean = ticks % 6 ? held : held ? line.tension < 68 : line.tension <= 40
+      run(line, 1, next, !held && next)
+      held = next
+      ticks++
+    }
+    expect(line.phase).toBe('Caught')
+    expect(Math.round(ticks / 60 * 100) / 100).toBe(seconds)
+  })
+
+  it('keeps separate earliest size and weight records, bounded history and valid legacy highs', () => {
+    let journal: Journal = { carp: { count: 3, kept: 1, sold: 0, consumed: 0, cm: 60, kg: 4 } }
+    let history: FishSpecimen[] = []
+    const all: FishSpecimen[] = []
+    for (let id = 4; id <= 26; id++) {
+      const cm = id === 4 ? 31 : 30
+      const grams = id === 4 ? 700 : 850
+      const s = makeSpecimen(id, '09.2', cm, grams, 12, 'morning', 'afterRain', 100)
+      expect(validSpecimen(s)).toBe(true)
+      const c = { id, species: 'carp' as const, cm, kg: grams / 1000, specimen: s }
+      journal = record(journal, c)
+      expect(record(journal, c)).toBe(journal)
+      history = fishHistory(history, s)
+      expect(validJournal(journal, c)).toBe(true)
+      history = fishHistory(history, { ...s, location: 'releasedAtCatch' })
+      all.push(s)
+    }
+    expect(history).toHaveLength(20)
+    expect(history[0]!.uid).toBe('catch-26')
+    expect(fishHistory(history, { ...all[0]!, location: 'sold' })).toBe(history)
+    expect(journal.carp).toMatchObject({ count: 26, cm: 60, kg: 4 })
+    expect(journal.carp!.maxSize).toBeUndefined()
+    expect(journal.carp!.maxWeight).toBeUndefined()
+    expect(journal.carp!.byForm!['09.2']).toMatchObject({ maxSize: { uid: 'catch-4' }, maxWeight: { uid: 'catch-5' } })
+    expect(validJournal(journal, null)).toBe(true)
+  })
+
+  function land(farm: Farm, formId: string, location: FishSpecimen['location']) {
+    const id = total(farm.journal) + 1
+    const { key, speciesId, minCm: cm } = getSpecies(getForm(formId).speciesId)
+    const grams = expectedWeight(speciesId, cm)
+    const s = makeSpecimen(id, formId, cm, grams, 12, 'midday', 'clear', farm.activeSeconds)
+    const c = { id, species: key, cm, kg: grams / 1000, specimen: s }
+    farm.journal = record(farm.journal, c)
+    const fish = { ...s, location }
+    farm.fishHistory = fishHistory(fishHistory(farm.fishHistory, s), fish)
+    if (location === 'pending') farm.pendingCatch = c
+    else if (location !== 'releasedAtCatch') {
+      farm.journal = journalAction(farm.journal, s, 'bag')
+      if (location === 'bag' || location === 'storage' || location === 'tank') {
+        farm.specimens.push(fish)
+        if (location === 'bag') farm.inventory[key]!++
+        if (location === 'storage') farm.storage[key]!++
+      } else farm.journal = journalAction(farm.journal, { ...s, location: 'bag' }, location)
+    }
+    return s.uid
+  }
+
+  it('checks recent outcomes per form and excludes pending and legacy catches', () => {
+    const farm = createFarm()
+    farm.journal.carp = { count: 4, kept: 4, sold: 1, consumed: 1, releasedAfterKeep: 1, cm: 60, kg: 4 }
+    farm.inventory.carp = 1
+    land(farm, '09.1', 'releasedAtCatch')
+    land(farm, '09.2', 'sold')
+    land(farm, '09.2', 'pending')
+    const snapshot = { schemaVersion: worldVersion, revision: 1, savedAt: 1, data: farm }
+    expect(decodeWorld(snapshot).data).toEqual(farm)
+    for (const location of ['sold', 'consumed', 'releasedAfterKeep'] as const) {
+      farm.fishHistory[2]!.location = location
+      expect(() => decodeWorld(snapshot)).toThrow()
+    }
+    farm.fishHistory[2]!.location = 'releasedAtCatch'
+    farm.fishHistory[1]!.location = 'releasedAtCatch'
+    expect(() => decodeWorld(snapshot)).toThrow()
+  })
+
+  it('allows older outcomes outside the last 20 catches and rejects non-grill consumption', () => {
+    const farm = createFarm()
+    land(farm, '09.1', 'consumed')
+    land(farm, '09.1', 'sold')
+    land(farm, '09.1', 'releasedAfterKeep')
+    for (let i = 0; i < 18; i++) land(farm, '09.1', 'releasedAtCatch')
+    expect(farm.fishHistory).toHaveLength(20)
+    expect(validFarm(farm)).toBe(true)
+    farm.fishHistory[0]!.location = 'sold'
+    expect(validFarm(farm)).toBe(false)
+    const forged = createFarm()
+    land(forged, '07.1', 'consumed')
+    for (let i = 0; i < 20; i++) land(forged, '07.1', 'releasedAtCatch')
+    expect(validFarm(forged)).toBe(false)
+  })
+
+  it('reports the right full bag reason for storage, tank and kitchen', () => {
+    const farm = createFarm()
+    const stored = land(farm, '07.1', 'storage')
+    const resident = land(farm, '07.1', 'tank')
+    const dinner = land(farm, '09.1', 'bag')
+    land(farm, '09.1', 'bag')
+    farm.inventory.lettuce = 19 * 99
+    expect(validFarm(farm)).toBe(true)
+    const before = structuredClone(farm)
+    expect(actOnFish(farm, stored, 'storage', 'withdraw')).toEqual({ ok: false, message: 'Túi đầy · Đồ vẫn ở trong kho' })
+    expect(actOnFish(farm, resident, 'tank', 'retrieve')).toEqual({ ok: false, message: 'Túi đầy' })
+    expect(actOnFish(farm, dinner, 'bag', 'cook', true)).toEqual({ ok: false, message: 'Túi đầy · Cần thêm một ô để cất món' })
+    expect(farm).toEqual(before)
+  })
+
+  it('rejects unknown fields, noncanonical IDs, invalid measurements, repricing and inconsistent counters', () => {
+    const s = makeSpecimen(1, '07.1', 3.5, .5, 13, 'midday', 'clear', 1)
+    const c = { id: 1, species: 'fish7' as const, cm: s.cm, kg: s.grams / 1000, specimen: s }
+    const ledger = record({}, c)
+    expect(validJournal(ledger, c)).toBe(true)
+    for (const alteration of [{ uid: 'catch-01' }, { extra: 1 }, { formId: '01.1' }, { cm: 3.51 },
+      { grams: .499 }, { grams: .1 }, { coins: s.coins + 1 }, { weatherKey: 'wet' }, { location: 'bag' }])
+      expect(validJournal(ledger, { ...c, specimen: { ...s, ...alteration } as FishSpecimen })).toBe(false)
+    const committed = journalAction(ledger, s, 'bag')
+    expect(validJournal(committed, null)).toBe(true)
+    expect(validJournal(committed, c)).toBe(false)
+    committed.fish7!.byForm!['07.1']!.kept = 0
+    expect(validJournal(committed, null)).toBe(false)
   })
 })

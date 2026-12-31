@@ -1,3 +1,4 @@
+import { readFish, storedWorld } from './fish'
 import { storage } from '../config'
 import { createFarm, validFarm, type Farm } from '../farm/farm'
 import { decode, type SaveRepository, type Snapshot } from './save'
@@ -6,9 +7,9 @@ import { strayCat } from '../companion/bond'
 
 import { balance } from '../farm/config'
 import { emptyStock } from '../inventory/items'
-import { emptyHomestead } from '../farm/homestead'
+import { emptyHomestead, oldSlots, recipes, retiredSlots, validHomestead } from '../farm/homestead'
 
-export const worldVersion = 6
+export const worldVersion = 7
 const legacyFish = ['carp', 'tilapia', 'grass', 'trout']
 function fromGarden(data: unknown) {
   const old = data as Partial<Farm>
@@ -93,6 +94,8 @@ function fromMarket(data: unknown) {
   }
 }
 
+const v6Items = [...v5Items, ...recipes]
+const v6Stock = () => Object.fromEntries(v6Items.map(id => [id, 0]))
 function fromExpansion(data: unknown) {
   const old = data as Omit<Farm, 'homestead' | 'journal' | 'cat'> & { journal: Record<string, object> }
   if (!old?.journal || Object.getPrototypeOf(old.journal) !== Object.prototype || 'homestead' in old || 'cat' in old)
@@ -103,8 +106,25 @@ function fromExpansion(data: unknown) {
   }))
   return {
     ...old, journal, homestead: emptyHomestead(), cat: strayCat(),
-    inventory: extendStock(old.inventory, v5Items, emptyStock()),
-    storage: extendStock(old.storage, v5Items, emptyStock()),
+    inventory: extendStock(old.inventory, v5Items, v6Stock()),
+    storage: extendStock(old.storage, v5Items, v6Stock()),
+  }
+}
+
+// Check the original layout before returning retired decorations to the
+// owned catalogue. A duplicate or malformed item must never be discarded.
+function fromCabin(data: unknown) {
+  const old = data as Omit<Farm, 'fishHistory' | 'specimens'>
+  if (!old?.journal || 'specimens' in old || 'fishHistory' in old ||
+      !validHomestead(old.homestead, oldSlots)) throw Error('Invalid v6 world')
+  for (const e of Object.values(old.journal)) fields(e, 'count kept sold consumed cm kg')
+  if (old.pendingCatch) fields(old.pendingCatch, 'id species cm kg')
+  for (const p of old.homestead.decorations) fields(p, 'id slot rotation')
+  return {
+    ...old, specimens: [], fishHistory: [],
+    homestead: { ...old.homestead, decorations: old.homestead.decorations.filter(p => !retiredSlots.has(p.slot)) },
+    inventory: extendStock(old.inventory, v6Items, emptyStock()),
+    storage: extendStock(old.storage, v6Items, emptyStock()),
   }
 }
 
@@ -123,7 +143,8 @@ export function decodeWorld(raw: unknown) {
   const legacy = source?.schemaVersion === 6 && data && typeof data === 'object' &&
     !Array.isArray(data) && !('cat' in data)
   const snapshot = decode(
-    legacy ? { ...source, data: { ...data, cat: strayCat() } } : raw,
+    legacy ? { ...source, data: { ...data, cat: strayCat() } } :
+      source?.schemaVersion === worldVersion ? { ...source, data: readFish(data as Farm) } : raw,
     validFarm,
     new Map<number, (data: unknown) => unknown>([
       [1, fromGarden],
@@ -131,6 +152,7 @@ export function decodeWorld(raw: unknown) {
       [3, fromLake],
       [4, fromMarket],
       [5, fromExpansion],
+      [6, fromCabin],
     ]),
     worldVersion,
   )
@@ -139,12 +161,12 @@ export function decodeWorld(raw: unknown) {
     throw Error('Invalid world metadata')
   fields(raw as object, 'schemaVersion revision savedAt data albumId')
   if ('albumId' in source) {
-    if (source.schemaVersion !== worldVersion || typeof source.albumId !== 'string' ||
+    if ((source.schemaVersion !== 6 && source.schemaVersion !== worldVersion) || typeof source.albumId !== 'string' ||
       !/^(?:[a-f0-9]{32}|legacy-\d{1,16}-\d{1,16})$/.test(source.albumId))
       throw Error('Invalid album reference')
     snapshot.albumId = source.albumId
   }
-  fields(f, 'unlocks herd journal pendingCatch plots inventory storage money farmClock activeSeconds speed homestead cat')
+  fields(f, 'unlocks herd journal pendingCatch specimens fishHistory plots inventory storage money farmClock activeSeconds speed homestead cat')
   fields(f.cat, 'adopted name bond')
   fields(f.homestead, 'crops recipes decorations')
   for (const placement of f.homestead.decorations) fields(placement, 'id slot rotation')
@@ -156,8 +178,6 @@ export function decodeWorld(raw: unknown) {
     fields(a, 'x z id name species hunger thirst comfort bond petAt progress produced collected')
   for (const p of Object.values(f.plots))
     fields(p, 'id tilled cropId growthMinutes moisture fertilized harvestCount revision wateredAt')
-  for (const e of Object.values(f.journal)) fields(e, 'count kept sold consumed cm kg')
-  if (f.pendingCatch) fields(f.pendingCatch, 'id species cm kg')
   return snapshot
 }
 
@@ -173,9 +193,10 @@ function newAlbum() {
   return Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('')
 }
 
-export const maxSaveBytes = 512 * 1024
+// Up to 72 stacks of 99 individuals, 20 residents and the independent record snapshots.
+export const maxSaveBytes = 4 * 1024 * 1024
 export function exportWorld(snapshot: Snapshot<Farm>) {
-  return JSON.stringify({ game: storage.world, snapshot: decodeWorld(snapshot) }, null, 2)
+  return JSON.stringify({ game: storage.world, snapshot: storedWorld(decodeWorld(snapshot)) })
 }
 export function importWorld(text: string) {
   if (new TextEncoder().encode(text).length > maxSaveBytes) throw Error('File too large')
@@ -312,7 +333,7 @@ export class WorldRepository implements SaveRepository<Farm> {
             }
             if (valid) store.put(backup.result, 'beforeReplace')
           }
-          store.put(next, 'current')
+          store.put(storedWorld(next), 'current')
         } catch (error) {
           tx.abort()
           reject(error)

@@ -1,3 +1,6 @@
+import { balance } from '../farm/config'
+import { actOnFish } from '../fishing/specimens'
+import { getSpecies } from '../fishing/catalog'
 import type { Farm } from '../farm/farm'
 import { adjust, catalog } from '../inventory/items'
 import { trade, type Order } from '../inventory/trade'
@@ -17,6 +20,15 @@ export function makeRoom(farm: Farm) {
     const preview = trade(farm, { kind: 'deposit', id: fish, quantity: 1 })
     if (preview.ok && canKeepCatch(preview.farm)) return { id: fish, quantity: 1 }
   }
+  const tried = new Set<string>()
+  for (const specimen of farm.specimens) {
+    if (specimen.location!=='bag') continue
+    const id = getSpecies(specimen.speciesId).key
+    if (tried.has(id) || (id!==fish && farm.inventory[id]! % balance.stack !== 1)) continue
+    tried.add(id)
+    const preview = actOnFish(farm,specimen.uid,'bag','deposit')
+    if (preview.ok && canKeepCatch(preview.farm)) return {id,quantity:1}
+  }
   for (const { id, stackLimit } of catalog) {
     const count = farm.inventory[id]!
     if (!count || id === fish) continue
@@ -32,7 +44,7 @@ export function transferable(farm: Farm, order: Order, limit: number) {
   let min = 0
   while (min < limit) {
     const quantity = Math.ceil((min + limit) / 2)
-    if (trade(farm, { ...order, quantity }).ok) min = quantity
+    if (trade(farm, { ...order, quantity, confirmed:true }).ok) min = quantity
     else limit = quantity - 1
   }
   return min

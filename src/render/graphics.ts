@@ -3,6 +3,7 @@ import {
   WebGLRenderTarget, type Camera, type Group, type Material, type Object3D, type Scene, type WebGLRenderer,
 } from 'three'
 import { isLevel, type Level } from './adaptive'
+import type { FarmSession } from '../farm/session'
 import { preview } from '../config'
 import { mattress } from '../world/cabin'
 import { land } from '../world/layout'
@@ -20,6 +21,11 @@ export function profileFor(level: Level) {
 export function graphics(search: string, memory?: number) {
   const option = new URLSearchParams(search).get('quality')?.toLowerCase()
   return profileFor(isLevel(option) ? option : memory !== undefined && memory <= 4 ? 'low' : 'medium')
+}
+
+// Inspection pauses the farm, but remains a live, measurable camera view.
+export function continuousView(paused: boolean, session: Pick<FarmSession,'viewingTank'|'managingTank'>) {
+  return !paused || (session.viewingTank && !session.managingTank)
 }
 
 export type Graphics = ReturnType<typeof graphics>

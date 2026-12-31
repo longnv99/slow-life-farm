@@ -1,4 +1,5 @@
-import { fish, ids } from '../../src/fishing/config'
+import { species, makeSpecimen } from '../../src/fishing/catalog'
+import { record, fishHistory, journalAction } from '../../src/fishing/journal'
 import { varieties } from '../../src/farm/config'
 import { recipes } from '../../src/farm/homestead'
 import { validFarm } from '../../src/farm/farm'
@@ -233,7 +234,19 @@ for (const [width,height] of [[1366,768],[844,390],[768,1024]] as const) {
       farm.homestead.crops=[...varieties]
       farm.homestead.recipes=[...recipes]
       for (const animal of farm.herd.animals) animal.bond=10
-      for (const id of ids) farm.journal[id]={count:17,kept:16,sold:15,consumed:1,cm:fish[id].cm[1],kg:fish[id].kg[1]}
+      // Populate real form records as well as the two-digit species counters.
+      let id = 0
+      for (const s of species) for (let n = 0; n < 17; n++) {
+        const specimen = makeSpecimen(++id, s.forms[0]!.formId, s.maxCm, s.maxG, 25, 'night', 'rain', 0)
+        farm.journal = record(farm.journal, { id, species: s.key, cm: s.maxCm, kg: s.maxG / 1000, specimen })
+        farm.fishHistory = fishHistory(farm.fishHistory, specimen)
+        const location = n === 0 ? 'releasedAtCatch' : n === 1 && s.forms[0]!.grill ? 'consumed' : 'sold'
+        if (location !== 'releasedAtCatch') {
+          farm.journal = journalAction(farm.journal, specimen, 'bag')
+          farm.journal = journalAction(farm.journal, { ...specimen, location: 'bag' }, location)
+        }
+        farm.fishHistory = fishHistory(farm.fishHistory, { ...specimen, location })
+      }
       expect(validFarm(farm)).toBe(true)
       const errors=await boot(page,farm,'reality')
       const shot=async(name:string)=>{
@@ -313,9 +326,12 @@ for (const [width,height] of [[1366,768],[844,390],[768,1024]] as const) {
       const journal=page.locator('.ledger .journal')
       for (const [i,name] of ['garden','herd','fish','kitchen'].entries()) {
         await page.locator('.chapters button').nth(i).click()
-        const cards=journal.locator('article')
-        await expect(cards).toHaveCount([varieties.length,farm.herd.animals.length+1,ids.length,recipes.length][i]!)
-        if(name==='fish') await expect(journal.locator('article b')).toHaveCount(ids.length)
+        const cards=journal.locator(name==='fish' ? 'button.fish-tile' : 'article')
+        await expect(cards).toHaveCount([varieties.length,farm.herd.animals.length+1,species.length,recipes.length][i]!)
+        if(name==='fish') {
+          await expect(journal.locator('button.fish-tile:has(> span):has(strong):has(.specimen-art)')).toHaveCount(species.length)
+          await expect(cards.locator('strong')).toHaveText(species.map(s=>s.name))
+        }
         await shot(name!)
         expect.soft(await cards.evaluateAll(nodes=>nodes.filter(card=>{
           const rect=card.getBoundingClientRect()

@@ -13,6 +13,28 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 [Mã nguồn](../LICENSE) và [thành phần bên thứ ba](../THIRD_PARTY_NOTICES.md) có điều khoản riêng. Giấy phép trên không bao gồm các tệp khác trong cùng thư mục.
 
+## D172 · Bể thủy sinh C và cá
+
+- Chủ dự án cung cấp `Slow-Life-Fishing-C.zip`. [Bảng chạy trong game](../src/fishing/balance.json) ghép các trường cần thiết của JSON 03, 04 và 05–07. Tên và tạo hình đối chiếu danh mục cùng các tranh trong gói. Không đóng gói mã demo, ảnh mẫu hoặc ZIP.
+- [cove.bin](../src/render/aquatics/cove.bin) 637.612 byte giữ tủ gỗ, thanh đèn và mép kính từ `ref/tank-empty.glb`. [Công cụ dựng](../tools/aquatics/cove.mjs) tạo nền cát, đá, lũa cong và cụm lá, tính che sáng theo 52 hướng rồi lượng tử hóa. Ba mức 30.979, 10.447 và 2.529 tam giác dùng chung 30.833 đỉnh. [Vân vật liệu](../tools/aquatics/optics.mjs) RGBA 128 × 128 nằm cuối cùng tệp, dùng chung cho [bể và kính](../src/render/aquatics/cove.ts).
+- Tạo lại từ thư mục gốc bằng `node tools/aquatics/cove.mjs /path/to/ref/tank-empty.glb` sau `npm ci`. Dùng đúng GLB trong gói C và meshoptimizer 1.1.1 có trong lockfile. Công cụ ghi đè cove.bin. SHA-256 của bản này là `2e05b80c8e6479668e9605bd3a1e355164bdf244dde60f53ddf70b043111653d`.
+- Tất cả 90 biến thể thuộc 30 loài được [dựng trực tiếp trong Blender 4.3.2](../tools/aquatics/studio/sculpt.py) bằng BMesh. [Neon](../tools/aquatics/studio/neon.py), [Shubunkin](../tools/aquatics/studio/shubunkin.py) và [Betta đuôi tưa](../tools/aquatics/studio/betta.py) giữ dáng đã duyệt. Các họ còn lại được tạo theo tiết diện, cấu trúc đầu và vây riêng trong [stream](../tools/aquatics/studio/stream.py), [ornamental](../tools/aquatics/studio/ornamental.py), [lagoon](../tools/aquatics/studio/lagoon.py) và [river](../tools/aquatics/studio/river.py). [Dụng cụ tạo hình dùng chung](../tools/aquatics/studio/loft.py) nội suy tiết diện, nối màng vây, tạo mắt, nắp mang và râu. Không dùng hình học xuất từ game làm nguồn Blender.
+- [Bộ vẽ hoa văn](../tools/aquatics/scales.mjs) dùng [bảng ô chung](../src/render/aquatics/tiles.ts). [scales.webp](../src/render/aquatics/scales.webp) 1.880 × 1.008, 353.248 byte. [portraits.webp](../src/render/aquatics/portraits.webp) 1.600 × 1.296, 292.424 byte. Chân dung dựng từ cùng lưới xuất cho game. Giữ [vật liệu và nhịp vây](../src/render/aquatics/shoal.ts), [chuyển động](../src/render/aquatics/swim.ts) và kích thước atlas.
+- [sculpt.bin](../src/render/aquatics/sculpt.bin) 519.153 byte. FIN2 có hai địa chỉ cho mỗi ô, trỏ đến 94 khối nén độc lập gồm 47 dáng ở hai mức. Đỉnh có 18 byte lượng tử hóa theo tọa độ, pháp tuyến, màu sRGB, UV cục bộ, độ uốn và vân. Tách các byte cùng vị trí thành dải, mã hóa chênh lệch chỉ mục rồi nén zlib. [Bộ đọc](../src/render/aquatics/sculpt.ts) giải nén theo yêu cầu qua fflate 0.8.3 đi kèm Three.js ([MIT](../public/credits.txt)). Không thêm gói npm. Tổng bốn tệp 1.802.437 byte, tăng 264.873 byte so với `0e8c9b2`.
+
+[Chỉnh mức chi tiết khi ngắm](evidence/fishing-c/tankfix/README.md) dùng lại nguyên tệp FIN2 và hai atlas. Bộ đọc cho phép ghép hai mức trong một đàn, theo chiều dài hiển thị. Không thêm tài nguyên tải khi vào game.
+
+Tạo lại sau `npm ci`, với Blender 4.3.2 và ImageMagick 7.1.1-43 có lệnh `convert`. Thư mục chứa tệp .blend cần có sẵn. Thay đường dẫn ví dụ bằng vị trí riêng khi cần. Chạy từ thư mục gốc.
+
+```sh
+node tools/aquatics/scales.mjs
+blender -b -t 1 -noaudio --python-exit-code 1 -P tools/aquatics/studio/sculpt.py -- build /tmp/Slow-Life-Blender-90.blend
+blender -b /tmp/Slow-Life-Blender-90.blend -t 1 -noaudio --python-exit-code 1 -P tools/aquatics/studio/sculpt.py -- export src/render/aquatics/sculpt.bin
+node tools/aquatics/portraits.mjs
+```
+
+Lệnh `build` tạo mới tệp nguồn với ảnh màu đã nhúng, camera, nhóm đỉnh và hai collection, mỗi collection có 90 đối tượng theo mã biến thể. Bật Mobile và ẩn Detail để sửa lưới gọn. Sau khi chỉnh tay, lưu rồi chạy hai lệnh cuối. Lệnh `export` lấy lưới gốc theo tọa độ cục bộ. Áp dụng modifier trước khi xuất và giữ UV trong ô của dạng tương ứng. [Công cụ tạo chân dung](../tools/aquatics/portraits.mjs) tạo lại cả hai WebP từ bảng màu và lưới của game. [Đối chiếu hình và chi phí](evidence/fishing-c/school/README.md).
+
 ## 13.6 · Gỗ và biển chỉ đường
 
 - [Biển](../src/render/signage.ts) dùng 15 biểu tượng Path2D gốc, chữ theo hệ font Mali và font bổ sung đang đóng gói. Atlas Canvas 1024 × 1024 dùng lại ảnh highlandPine. Chi tiết đinh tán và viền khắc vẽ trực tiếp vào từng ô. Dựng lại khi đổi ngôn ngữ hoặc tải xong font, vân gỗ.
