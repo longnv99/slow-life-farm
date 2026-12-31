@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cá trong Slow Life · So sánh trước và sau</title>
+<style>
+@import url(../../../../src/ui/cozy/fonts.css);
+:root{color-scheme:light;--ink:#133c36;--sand:#f7f3e8;--line:#d4cebc}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1380px;background:var(--sand);color:var(--ink);font:500 clamp(15px,1.5vw,17px)/1.55 Mali,sans-serif;padding:clamp(12px,3vw,40px)}
+header,nav,.bar,.caption{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(24px,3.3vw,42px);line-height:1.22}
+h2{font-size:1.25em;margin-right:auto}
+.caption{margin:21px 0 12px}
+button,a,select,summary{font:600 1em/1.25 Mali,sans-serif;color:inherit;cursor:pointer}
+button,a,select{padding:8px 15px;border:1px solid var(--line);border-radius:14px;background:#fffdf7;min-height:44px;text-decoration:none}
+a{display:inline-flex;align-items:center}
+select{max-width:100%}
+button[aria-pressed="true"],button:hover,a:hover{color:#fff9df;background:var(--ink);border-color:var(--ink)}
+nav,.bar{gap:7px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{background:#0d3341;border-radius:21px;overflow:hidden;min-width:0;position:relative}
+img,canvas{width:100%;display:block;background:radial-gradient(ellipse at 47% 0,#2b646b,#154354 60%,#103646)}
+figcaption{position:relative;display:flex;justify-content:space-between;align-items:center;padding:9px 15px;gap:8px;color:#cde7e3;font-weight:700;line-height:1.35}
+figure+figure figcaption{color:#ffe0a2}
+figcaption span{font-weight:500;color:#e7f0e7;font-size:.88em}
+#note{margin:12px 0 20px}
+section,details{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+summary{font-size:1.18em}
+.bar{margin:14px 0}
+#variants{flex:1;min-width:0}
+#model{height:clamp(240px,44vw,520px);border-radius:18px;cursor:grab;touch-action:none}
+#model:active{cursor:grabbing}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.scroll{overflow:auto;margin:6px 0 14px}
+[hidden]{display:none!important}
+@media(max-width:940px){.pair.game{grid-template-columns:1fr}.bar #variants{flex:1 1 100%}nav button{flex:auto}}
+@media(max-width:650px){.pair{grid-template-columns:1fr}header{margin-top:4px;margin-bottom:10px}.caption{margin:12px 0 8px}button,a,select{padding:7px 10px}#mode{flex:auto}figure{border-radius:16px}figcaption{padding:6px 12px}h1{width:100%}}
+</style>
+<header>
+<h1>Cá trong Slow Life</h1>
+<nav aria-label="Xem thêm"><!-- rotate --><a href="#cost">Hiệu năng</a></nav>
+</header>
+<nav id="choices" aria-label="Chọn góc xem"></nav>
+<div class="caption">
+<h2 id="name"></h2>
+<select id="mode" aria-label="Góc xem">
+<option value="detail">Cận cảnh · Chi tiết cao</option>
+<option value="low">Cận cảnh · Mobile Low</option>
+<option value="hold">Trong game · Trên tay</option>
+</select>
+</div>
+<div class="pair">
+<figure><figcaption>Trước <span></span></figcaption><img alt="Mẫu cũ"></figure>
+<figure><figcaption>Sau · Blender <span></span></figcaption><img alt="Mẫu mới"></figure>
+</div>
+<p id="note" aria-live="polite"></p>
+<!-- turn -->
+<section id="cost">
+<h2>Bể đủ 20 con · Mobile Low</h2>
+<p>20 cá neon, 98/100 điểm. Cả đàn dùng một lượt vẽ. Tính cả bể và kính là ba lượt vẽ khi ngắm.</p>
+<div class="scroll"><table>
+<thead><tr><th>Chi phí</th><th>Trước</th><th>Sau</th></tr></thead>
+<tbody>
+<tr><td>Tam giác của đàn</td><td>7.080</td><td>6.920</td></tr>
+<tr><td>Bộ đệm hình học của đàn</td><td>323.380 B</td><td>324.540 B</td></tr>
+<tr><td>Lượt vẽ toàn cảnh khi ngắm</td><td>50</td><td>50</td></tr>
+<tr><td>FPS trung bình khi ngắm</td><td>1,00</td><td>1,00</td></tr>
+<tr><td>Thời gian khung hình p95</td><td>1.066 ms</td><td>1.032 ms</td></tr>
+</tbody>
+</table></div>
+<p>Chromium 156, 844 × 390, cảm ứng giả lập. SwiftShader dựng hình trên CPU. Mỗi góc lấy 12 khoảng khung hình nên p95 là mẫu chậm nhất. Chưa đo FPS trên điện thoại thật.</p>
+<p>Bản thử dùng Blender cho 5 biến thể thuộc 3 loài. 85 biến thể khác giữ dáng cũ. Các tệp hình ảnh và mô hình tăng tổng cộng 139.640 byte trước nén.</p>
+</section>
+<script>
+const views = [
+ ['17.8','Betta','Betta đuôi tưa ngọc','Tia đuôi tách thành chùm mảnh, vây bụng có viền đỏ và thân ánh ngọc.',[2518,2244,406,363]],
+ ['10.5','Shubunkin','Cá vàng Shubunkin đốm','Đuôi đơn chẻ sâu, thân thuôn và các mảng màu cam, đen, xanh xám xen nhau.',[2530,2242,386,370]],
+ ['07.1','Neon','Cá neon thường','Sọc xanh chạy dọc đường thân. Mảng đỏ tập trung ở nửa sau, phía trên đuôi có vây mỡ nhỏ.',[2098,1984,354,346]],
+ ['07.2','Neon vàng','Cá neon thường · Vàng','Biến thể dùng cùng lưới neon và một ô màu riêng.',[2098,1984,354,346]],
+ ['07.3','Neon kim cương','Cá neon thường · Đầu kim cương','Màu xanh ngọc tập trung ở phần đầu và lưng trước.',[2098,1984,354,346]],
+ ['display','Bể 7 con','Trong cabin · Desktop High','Một Shubunkin và sáu neon. Hai ảnh dùng cùng save và góc máy. Cá bơi tự do nên vị trí có thể lệch nhau.'],
+ ['low-twenty','Bể 20 con','Trong cabin · Mobile Low','20 cá neon trong bể 98 điểm. Hai ảnh chụp trực tiếp trong game ở 844 × 390.'],
+ ['lights','Đèn đêm','Sau khi đổi mẫu · Đèn ban ngày và ban đêm','Cùng bể ở hai chế độ đèn. Thay đổi đèn bể, giữ nguyên giờ của thế giới.']
+]
+const $=s=>document.querySelector(s)
+const mode=$('#mode'), menu=$('#choices'), nameField=$('#name'), pair=$('.pair')
+const source=file=>file
+let active=0
+function display(i) {
+ active=i
+ const [id,,name,note,cost]=views[i]
+ const lamp=id==='lights', tank=!cost
+ const options=tank ? [['display','Desktop · 7 con'],['low-twenty','Mobile · 20 con']] : [['detail','Cận cảnh · Chi tiết cao'],['low','Cận cảnh · Mobile Low'],['hold','Trong game · Trên tay']].slice(0,i>2?2:3)
+ const current=mode.value
+ mode.replaceChildren(...options.map(([value,title])=>new Option(title,value)))
+ if(options.some(([value])=>value===current)) mode.value=current
+ mode.hidden=tank&&!lamp
+ const key=mode.value, ingame=tank || key==='hold'
+ for (const [n,button] of [...menu.children].entries()) button.setAttribute('aria-pressed',String(n===i))
+ nameField.textContent=name
+ $('#note').textContent=note+(ingame?'':' Hai ảnh dùng bộ dựng hình của game, cùng góc máy, ánh sáng và nhịp bơi.')
+ pair.classList.toggle('game',ingame)
+ pair.querySelectorAll('figure').forEach((figure,n)=>{
+  const label=lamp?['Đèn ban ngày','Đèn ban đêm'][n]:['Trước','Sau · Blender'][n]
+  const file=lamp?(n?'night-':'after-')+key:(n?'after-':'before-')+id+(ingame?'':'-'+key)
+  const img=figure.querySelector('img'),caption=figure.querySelector('figcaption')
+  caption.firstChild.textContent=label+' '
+  caption.querySelector('span').textContent=ingame?'':cost[n+(key==='low'?2:0)].toLocaleString('vi')+' tam giác'
+  img.alt=label+' · '+name
+  img.src=source(file+'.webp')
+ })
+}
+views.forEach(([,title],i)=>{
+ const button=document.createElement('button')
+ button.textContent=title
+ button.onclick=()=>display(i)
+ menu.append(button)
+})
+mode.onchange=()=>display(active)
+display(0)
+</script>
+<!-- interactive -->
+</html>

@@ -3,6 +3,7 @@ import { aquariumView } from '../../src/render/aquatics/aquarium'
 import { cove } from '../../src/render/aquatics/cove'
 import { forms, makeSpecimen } from '../../src/fishing/catalog'
 import { anatomy } from '../../src/render/aquatics/anatomy'
+import { sculpt } from '../../src/render/aquatics/sculpt'
 import { tileFor } from '../../src/render/aquatics/tiles'
 import { shoal } from '../../src/render/aquatics/shoal'
 import { lanes, swim } from '../../src/render/aquatics/swim'
@@ -480,7 +481,11 @@ describe('VA-00A', () => {
   })
 
   it('prepares a single hidden specimen per species without starting a catch', () => {
-    const rig = hands()
+    const models = Uint8Array.from(readFileSync('src/render/aquatics/sculpt.bin')).buffer
+    const rig = hands(null, models)
+    const specimen = rig.catchRig.prepare('fish17', '17.8')
+    expect(specimen?.visible).toBe(false)
+    expect(specimen?.geometry.index?.count).toBe(2244 * 3)
     expect(rig.catchRig.prepare('trout')?.visible).toBe(false)
     expect(rig.catchRig.prepare('trout')).toBeUndefined()
     expect(rig.catchRig.prepare('trout', '27.2')?.visible).toBe(false)
@@ -1576,6 +1581,8 @@ describe('PF-04 preset-dependent load', () => {
 })
 
 describe('Fishing Overhaul meshes', () => {
+  const loadModels = () => Uint8Array.from(readFileSync('src/render/aquatics/sculpt.bin')).buffer
+
   it('shares the tile across glass and scenery and retains anchored and moving leaves at each LOD', () => {
     const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
     const { cabinet, glass, update, dispose } = cove(data)
@@ -1613,7 +1620,7 @@ describe('Fishing Overhaul meshes', () => {
   it('picks a visible UID, reduces Low detail and suspends the water and fish behind a wall or hidden tab', () => {
     const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
     const texture = new Texture()
-    const tank = aquariumView(data, texture)
+    const tank = aquariumView(data, texture, loadModels())
     const session = new FarmSession(() => {})
     const camera = new PerspectiveCamera(38, 16/9, .04, 420)
     const {x,y,z} = aquariumAnchor
@@ -1673,12 +1680,26 @@ describe('Fishing Overhaul meshes', () => {
   })
 
   it('gives all 90 forms a distinct tile, finite anatomy and a cheaper LOD', () => {
+    const models = loadModels()
     const tiles = new Set<number>()
+    const authored = new Set(['07.1','07.2','07.3','10.5','17.8'])
     for (const {formId} of forms) {
       const tile = tileFor(formId)
       tiles.add(tile)
-      const full = anatomy(formId, false)
-      const low = anatomy(formId, true)
+      const load = (coarse: boolean) => {
+        const mesh = sculpt(models, formId, coarse)
+        expect(Boolean(mesh)).toBe(authored.has(formId))
+        const original = anatomy(formId, coarse)
+        if (!mesh) return original
+        expect(mesh.index!.count).toBeLessThan(original.index!.count)
+        expect(mesh.attributes.normal!.itemSize).toBe(3)
+        expect(mesh.attributes.color!.itemSize).toBe(3)
+        expect(mesh.attributes.flex!.array.some((v, i) => i % 2 === 0 && v !== 0)).toBe(true)
+        original.dispose()
+        return mesh
+      }
+      const full = load(false)
+      const low = load(true)
       expect(low.index!.count).toBeLessThan(full.index!.count)
       expect(full.attributes.flex!.itemSize).toBe(2)
       expect(low.attributes.flex!.itemSize).toBe(2)
@@ -1708,7 +1729,7 @@ describe('Fishing Overhaul meshes', () => {
   })
 
   it('shares both geometry levels and one material for 20 fish and releases both buffers', () => {
-    const school = shoal(null)
+    const school = shoal(null, loadModels())
     school.reset(Array.from({length: 20}, (_, i) => i % 2 ? '07.1' : '07.3'))
     const { mesh } = school
     const material = mesh.material
@@ -1717,6 +1738,8 @@ describe('Fishing Overhaul meshes', () => {
     const full = mesh.geometry
     school.detail(true)
     const low = mesh.geometry
+    expect(low.index!.count / 3).toBe(20 * 346)
+    expect(full.index!.count / 3).toBe(20 * 1984)
     expect(low.index!.count).toBeLessThan(full.index!.count)
     for (const geometry of [full, low]) {
       expect(geometry.groups).toHaveLength(0)

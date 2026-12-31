@@ -29,8 +29,8 @@ function behindWall(eye: Vector3) {
     Math.abs(at-entry.x)>entry.width*.5+margin
 }
 
-export function aquariumView(buffer: ArrayBuffer, skin: Texture) {
-  const group = new Group(), tank = cove(buffer), school = shoal(skin)
+export function aquariumView(buffer: ArrayBuffer, skin: Texture, models?: ArrayBuffer) {
+  const group = new Group(), tank = cove(buffer), school = shoal(skin,models)
   group.position.set(x,y,z)
   group.rotation.y=-Math.PI/2
   group.add(tank.cabinet,tank.glass,school.mesh)

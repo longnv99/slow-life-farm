@@ -1,16 +1,17 @@
 import {
   BufferAttribute, BufferGeometry, DoubleSide, Matrix4, Mesh, ShaderMaterial, Vector3, Vector4, type Ray, type Texture,
 } from 'three'
+import { sculpt } from './sculpt'
 import { anatomy } from './anatomy'
 import { tankLimit } from '../../fishing/aquarium'
 import { expectedWeight } from '../../fishing/catalog'
 
 // One buffer per LOD and one draw for the school, even for completely
 // different silhouettes. Rebuild only on a change of occupants.
-function join(forms: string[], coarse: boolean) {
+function join(forms: string[], coarse: boolean, models?: ArrayBuffer) {
   const shapes = new Map<string, BufferGeometry>()
   const parts = forms.map(id => {
-    if (!shapes.has(id)) shapes.set(id, anatomy(id, coarse))
+    if (!shapes.has(id)) shapes.set(id, (models && sculpt(models,id,coarse)) ?? anatomy(id,coarse))
     return shapes.get(id)!
   })
   const vertices = parts.reduce((n,g) => n + g.attributes.position!.count, 0)
@@ -46,7 +47,7 @@ export function fullness(speciesId: number, cm: number, grams: number) {
   return Math.max(.86,Math.min(1.16,Math.sqrt(grams/expectedWeight(speciesId,cm))))
 }
 
-export function shoal(skin: Texture | null) {
+export function shoal(skin: Texture | null, models?: ArrayBuffer) {
   const poses = Array.from({length:tankLimit},()=>new Matrix4())
   const motions = Array.from({length:tankLimit},()=>new Vector4())
   const day = {value:1}
@@ -143,7 +144,7 @@ export function shoal(skin: Texture | null) {
     mesh.visible = false
   }
   function detail(simple:boolean) {
-    mesh.geometry = simple ? coarse ??= join(ids,true) : full ??= join(ids,false)
+    mesh.geometry = simple ? coarse ??= join(ids,true,models) : full ??= join(ids,false,models)
     mesh.visible = true
     return mesh.geometry.boundingBox!
   }

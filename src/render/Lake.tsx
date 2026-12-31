@@ -18,6 +18,7 @@ import {
 import { Adaptive, isLevel, type Quality, type Level } from './adaptive'
 import { disposeScene, drawScene, graphics, profileFor, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
 import { aquariumView } from './aquatics/aquarium'
+import studioMesh from './aquatics/sculpt.bin?url'
 import coveMesh from './aquatics/cove.bin?url'
 import fishSkin from './aquatics/scales.webp'
 import { aquariumAnchor } from '../world/cabin'
@@ -142,9 +143,9 @@ function useFirstFrame(onReady: () => void, lost: boolean) {
 
 function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   const { input, wake, paused, reset, steady, onHud, session, sound } = props
-  // Resolve both binary models and both atlases before constructing the
+  // Resolve binary models and both atlases before constructing the
   // world. A late suspense boundary would discard the expensive room build.
-  const [mesh,coveData] = useLoader(FileLoader<ArrayBuffer>, [catMesh,coveMesh],
+  const [mesh,coveData,models] = useLoader(FileLoader<ArrayBuffer>, [catMesh,coveMesh,studioMesh],
     loader => loader.setResponseType('arraybuffer'))
   const [coat,atlas] = useLoader(TextureLoader, [catCoat,fishSkin])
   const gl = useThree((state) => state.gl)
@@ -173,13 +174,13 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     return map
   }, [atlas])
   useEffect(() => () => skin.dispose(), [skin])
-  const tank = useMemo(() => aquariumView(coveData!,skin), [coveData,skin])
+  const tank = useMemo(() => aquariumView(coveData!,skin,models), [coveData,skin,models])
   useEffect(() => () => tank.dispose(), [tank])
   useLayoutEffect(() => {
     session.pickFish = tank.pick
     return () => { delete session.pickFish }
   }, [session,tank])
-  const rig = useMemo(() => hands(skin), [skin])
+  const rig = useMemo(() => hands(skin,models), [skin,models])
   const pet = useMemo(() => companion(mesh!, coat!), [mesh, coat])
   useEffect(() => pet.dispose, [pet])
   const rhythm = useMemo(careRhythm, [])

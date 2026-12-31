@@ -3,6 +3,7 @@
 ## D172 · Câu cá và bể thủy sinh · PARTIAL
 
 - [Số đo](evidence/fishing-c/README.md) đến từ SwiftShader trên Cloud. Chưa xác nhận FPS, nhiệt, thời lượng pin, độ trễ chạm hay độ mượt trên iOS, Android và GPU desktop thật. Kiểm lại khi đủ 20 cá, đi dọc sofa, đổi góc nhìn và mở quản lý trước khi nghiệm thu phát hành.
+- [Ba mẫu Blender](evidence/fishing-c/blender/README.md) thêm một yêu cầu tải khi mở cảnh. Mức Low gộp bớt tia vây Betta. Chưa xác nhận thời gian tải lạnh qua mạng di động hoặc độ rõ của vây trên màn hình điện thoại thật.
 - Cá tránh nhau bằng vùng bao và các vùng trống quanh lũa. Vây dài có thể giao nhau lúc quay gấp. Kính và bóng bể được mô phỏng. Hệ thống cắt bể theo góc nhìn, tường, khoảng cách và trạng thái trang, chưa xét mọi vật cản nhỏ trong nhà.
 - World v7 đọc v1–6. Bản game cũ không hiểu v7. Giữ tệp xuất từ bản cũ nếu cần quay lui. Chưa kiểm đọc bản dịch với người bản ngữ cho từng ngôn ngữ.
 

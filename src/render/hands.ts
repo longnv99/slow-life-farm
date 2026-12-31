@@ -358,7 +358,7 @@ function distance(camera: PerspectiveCamera, b: Body) {
   return Math.sqrt(d + Math.max(0, p.y - land.level - (b.base ?? 0) - b.h)**2)
 }
 
-export function hands(skin: import('three').Texture | null = null) {
+export function hands(skin: import('three').Texture | null = null, sculpts?: ArrayBuffer) {
   const motion = new HandMotion(),
     models = handModels()
   const line = tackle()
@@ -386,7 +386,7 @@ export function hands(skin: import('three').Texture | null = null) {
   const platter = board.finish(body)
   platter.visible = false
   const implementsList = implementsForHands()
-  const catchRig = landingRig(body, left, line, implementsList[3]!, skin)
+  const catchRig = landingRig(body, left, line, implementsList[3]!, skin, sculpts)
   const tools: Object3D[] = [...implementsList, line.grip]
   const water = wateringRig(tools[2]!)
   group.add(water.stream)

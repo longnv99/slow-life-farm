@@ -13,8 +13,8 @@ type Hand = ReturnType<typeof handModels>['left'] & {
   solve: (grip: number, support: number) => void
 }
 
-export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tackle>, basket: Mesh, skin: Texture | null) {
-  const model = shoal(skin)
+export function landingRig(body: Group, left: Hand, line: ReturnType<typeof tackle>, basket: Mesh, skin: Texture | null, models?: ArrayBuffer) {
+  const model = shoal(skin,models)
   body.add(model.mesh)
   let prepared = '', depth = 1
   const hand = new Vector3(), target = new Vector3(), water = new Vector3(), origin = new Vector3()

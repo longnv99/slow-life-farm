@@ -8,7 +8,7 @@
 
 [Nhật ký cá đã rút gọn](docs/evidence/fishing-c/journal/README.md) theo phản hồi trên PR #56. Chọn ảnh để xem biến thể hoặc mở Gần đây để xem các lượt câu.
 
-[Ảnh bể, quản lý và số đo cập nhật](docs/evidence/fishing-c/reef/README.md) · [So hình cũ và mới](docs/evidence/fishing-c/review.html). Hình học cá do Three.js dựng từ cấu hình theo loài và dạng. Tệp Blender bàn giao riêng là bản xuất tĩnh, không dùng lúc chơi. Cách tạo lại cảnh dưới nước ở [manifest](docs/ASSET_MANIFEST.md).
+[Ảnh bể, quản lý và số đo cập nhật](docs/evidence/fishing-c/reef/README.md) · [So hình cũ và mới](docs/evidence/fishing-c/review.html). [Bản thử Blender](docs/evidence/fishing-c/blender/README.md) dùng lưới mới cho neon 07.1–07.3, Shubunkin 10.5 và Betta 17.8 trong bể, trên tay và ảnh đại diện. Các dạng còn lại dùng lưới theo cấu hình. Xem [cách dựng và xuất lại](docs/ASSET_MANIFEST.md#d172--bể-thủy-sinh-c-và-cá).
 
 ## D171 · 13.6 · Rustic Wood & Signage Overhaul
 

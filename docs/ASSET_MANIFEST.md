@@ -18,8 +18,20 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 - Chủ dự án cung cấp `Slow-Life-Fishing-C.zip`. [Bảng chạy trong game](../src/fishing/balance.json) ghép các trường cần thiết của JSON 03, 04 và 05–07. Tên và tạo hình đối chiếu danh mục cùng các tranh trong gói. Không đóng gói mã demo, ảnh mẫu hoặc ZIP.
 - [cove.bin](../src/render/aquatics/cove.bin) 637.612 byte giữ tủ gỗ, thanh đèn và mép kính từ `ref/tank-empty.glb`. [Công cụ dựng](../tools/aquatics/cove.mjs) tạo nền cát, đá, lũa cong và cụm lá, tính che sáng theo 52 hướng rồi lượng tử hóa. Ba mức 30.979, 10.447 và 2.529 tam giác dùng chung 30.833 đỉnh. [Vân vật liệu](../tools/aquatics/optics.mjs) RGBA 128 × 128 nằm cuối cùng tệp, dùng chung cho [bể và kính](../src/render/aquatics/cove.ts).
 - Tạo lại từ thư mục gốc bằng `node tools/aquatics/cove.mjs /path/to/ref/tank-empty.glb` sau `npm ci`. Dùng đúng GLB trong gói C và meshoptimizer 1.1.1 có trong lockfile. Công cụ ghi đè cove.bin. SHA-256 của bản này là `2e05b80c8e6479668e9605bd3a1e355164bdf244dde60f53ddf70b043111653d`.
-- [Lưới cá theo họ](../src/render/aquatics/anatomy.ts), [vây và vật liệu](../src/render/aquatics/shoal.ts) và [chuyển động](../src/render/aquatics/swim.ts) viết cho game. [scales.webp](../src/render/aquatics/scales.webp) 1.880 × 1.008, 452.860 byte là vân vảy, tia vây và màu tự tạo theo tham chiếu. [portraits.webp](../src/render/aquatics/portraits.webp) 1.600 × 1.296, 307.452 byte kết xuất từ 90 mẫu cá 3D. Hai atlas có cùng [bảng ô theo mã dạng](../src/render/aquatics/tiles.ts).
-- Tổng ba tệp nhị phân giảm từ 1.423.314 xuống 1.397.924 byte. Giữ nguyên phạm vi giấy phép tài nguyên được nêu ở đầu trang. Không thêm phụ thuộc runtime.
+- [Lưới cá theo họ](../src/render/aquatics/anatomy.ts), [vây và vật liệu](../src/render/aquatics/shoal.ts) và [chuyển động](../src/render/aquatics/swim.ts) viết cho game. [scales.webp](../src/render/aquatics/scales.webp) 1.880 × 1.008, 453.638 byte là vân vảy, tia vây và màu tự tạo theo tham chiếu. [portraits.webp](../src/render/aquatics/portraits.webp) 1.600 × 1.296, 307.446 byte kết xuất từ 90 mẫu cá 3D. Hai atlas có cùng [bảng ô theo mã dạng](../src/render/aquatics/tiles.ts).
+- [Ba lưới Blender](../tools/aquatics/studio/sculpt.py) dựng từ đầu bằng BMesh trong Blender 4.3.2. [Neon](../tools/aquatics/studio/neon.py) dùng chung dáng cho ba màu 07.1–07.3. [Shubunkin](../tools/aquatics/studio/shubunkin.py) 10.5 và [Betta](../tools/aquatics/studio/betta.py) 17.8 có lưới riêng. [Pigment và hoa văn](../tools/aquatics/studio/markings.mjs) tự tạo. Không lấy hình học từ lưới cũ. 85 dạng còn lại dùng mô hình theo họ như trước.
+- [sculpt.bin](../src/render/aquatics/sculpt.bin) 138.868 byte. Sáu bản ghi FIN1 theo thứ tự neon, Shubunkin, Betta, mỗi cặp gồm Detail và Mobile. Đỉnh dài 18 byte gồm tọa độ, pháp tuyến, màu sRGB, UV, độ uốn và vân. [Bộ đọc](../src/render/aquatics/sculpt.ts) giải mã theo dạng và mức chi tiết khi cần. Tổng bốn tệp là 1.537.564 byte, tăng 139.640 byte so với `4e1d184`. Không thêm phụ thuộc lúc chơi. Giữ phạm vi giấy phép cũ.
+
+Tạo lại sau `npm ci`, với Blender 4.3.2 và ImageMagick 7.1.1-43 có lệnh `convert`. Thư mục chứa tệp .blend cần có sẵn. Thay đường dẫn ví dụ bằng vị trí riêng khi cần. Chạy từ thư mục gốc.
+
+```sh
+node tools/aquatics/scales.mjs
+blender -b -t 1 -noaudio --python-exit-code 1 -P tools/aquatics/studio/sculpt.py -- build /tmp/Slow-Life-Blender-Pilot.blend
+blender -b /tmp/Slow-Life-Blender-Pilot.blend -t 1 -noaudio --python-exit-code 1 -P tools/aquatics/studio/sculpt.py -- export src/render/aquatics/sculpt.bin
+node tools/aquatics/portraits.mjs
+```
+
+Lệnh `build` tạo mới tệp nguồn với ảnh màu đã nhúng, camera, nhóm đỉnh và hai collection. Bật Mobile và ẩn Detail để sửa lưới gọn. Sau khi chỉnh tay, lưu rồi chạy hai lệnh cuối. Lệnh `export` lấy lưới gốc theo tọa độ cục bộ. Áp dụng modifier trước khi xuất và giữ UV trong ô của dạng tương ứng. [Công cụ tạo chân dung](../tools/aquatics/portraits.mjs) tạo lại cả hai WebP từ bảng màu và lưới của game. [Đối chiếu hình và chi phí](evidence/fishing-c/blender/README.md).
 
 ## 13.6 · Gỗ và biển chỉ đường
 
