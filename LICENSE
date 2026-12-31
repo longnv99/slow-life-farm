@@ -1,0 +1,190 @@
+Slow Life Non-Commercial License
+Version 1.0
+
+Copyright © 2026 Long Nguyen (Snoopy). All rights reserved except as
+expressly licensed below.
+
+Slow Life – Lakeside Farm Retreat
+https://github.com/longnv99/slow-life-farm
+
+
+1. Definitions
+
+"Licensor" means Long Nguyen (Snoopy), the copyright holder granting
+this license.
+
+"Software" means the original source code, scripts and shaders of Slow
+Life – Lakeside Farm Retreat that the Licensor owns or is authorized to
+license on these terms. It includes those components in compiled,
+minified and other executable forms.
+
+"Derivative Project" means any game, application, website or other work
+incorporating or adapting copyright-protected portions of the Software,
+whether modified or unmodified.
+
+"Non-Commercial Use" means use that is not primarily intended for or
+directed toward commercial advantage, monetary compensation or revenue
+generation and does not involve any activity prohibited by section 4.
+
+
+2. Permission
+
+Subject to this license, the Licensor grants you a worldwide,
+royalty-free, non-exclusive license for Non-Commercial Use to
+
+  • access, download, study, run, copy, modify and adapt the Software
+  • create Derivative Projects using all or part of the Software
+  • distribute original or modified copies of the Software
+  • publish, host and share Derivative Projects free of charge.
+
+These permissions cover personal, educational, research and creative
+uses that meet the non-commercial and attribution conditions below.
+
+
+3. Mandatory attribution
+
+3.1 Copies of the Software
+
+When distributing copies of the Software or protected portions of it,
+including modified copies and copies within Derivative Projects, retain
+the original copyright notice, project name and repository URL and
+include a copy of this license. You may credit your own contributions
+alongside the original attribution.
+
+3.2 In-game Credits
+
+Before distributing, publishing, hosting or sharing with others a game
+or interactive application that incorporates protected portions of the
+Software, you must include the following acknowledgment in its Credits.
+
+    Based on Slow Life – Lakeside Farm Retreat
+    Original project by Long Nguyen (Snoopy)
+    https://github.com/longnv99/slow-life-farm
+
+You may translate the introductory words. Keep the original project
+name, author name and repository URL unchanged.
+
+This condition applies to web and browser games, downloadable builds,
+mobile and desktop applications and other platforms. If the application
+has no Credits section, add one or provide an equivalent area clearly
+identified as Credits and accessible from the main menu, pause menu,
+settings or About screen.
+
+3.3 Visibility
+
+Ordinary users must be able to find and read the credit during normal
+use. Use legible text and sufficient contrast. Do not hide or obscure
+the credit. Source comments, a README, external documentation, a website
+footer or a store listing alone cannot satisfy the in-game requirement.
+
+3.4 Partial use
+
+The credit is required even if only part of the protected code is used
+or the project changes its name, design, gameplay or architecture.
+This license does not restrict independently written code, general
+ideas, programming concepts, algorithms as such or other material
+outside the scope of copyright protection under applicable law.
+
+
+4. Prohibited commercial use
+
+Without the Licensor's prior written permission, you may not use the
+Software or a Derivative Project for commercial purposes. Prohibited
+activities include
+
+  • selling, renting, leasing or commercially licensing the Software
+    or a Derivative Project
+  • charging for access, downloads, installation, gameplay, features
+    or additional content
+  • earning revenue from advertisements, sponsorships, affiliate
+    marketing or promotional placements in the game or application
+  • offering paid subscriptions, premium memberships, paid downloadable
+    content, virtual currency sales, paid items or in-app purchases
+  • distributing the Software as a commercial template, development
+    kit, asset package or software component
+  • incorporating it into a commercial product, paid service or paid
+    client deliverable
+  • using it or a Derivative Project to promote a business, commercial
+    product or service
+  • using crowdfunding, donations or other financial contributions
+    specifically to monetize access, development, distribution or
+    exclusive benefits tied to the Software or a Derivative Project.
+
+Attribution does not authorize commercial use.
+
+
+5. Modifications and redistribution
+
+You may distribute modifications for Non-Commercial Use. Clearly state
+when you distribute a modified version that you have changed it.
+
+You retain ownership of your own original contributions, subject to
+the rights of the Licensor and third parties. You need not publish the
+source of your independently created contributions.
+
+The original Software and its protected portions remain subject to
+this license. You may not remove or replace its terms or grant others
+broader rights to the Software than you received.
+
+
+6. Project identity
+
+You may use the project name to give credit and refer truthfully to
+the original project. This license grants no right to use the name,
+logo, branding or visual identity to imply endorsement, affiliation
+or ownership. You may not present a Derivative Project as an official
+Slow Life release, update or expansion without prior written permission.
+
+
+7. Assets and third-party materials
+
+See ASSET_LICENSE.md for non-code assets. Third-party software,
+libraries, fonts, music, recordings, artwork and other materials retain
+their own terms. See THIRD_PARTY_NOTICES.md and public/credits.txt.
+Nothing here limits rights granted independently by those licenses or
+available under applicable law.
+
+
+8. Commercial licensing
+
+The Licensor reserves the right to use and license the original
+Software commercially and may authorize commercial use by separate
+written agreement. Contact the project owner through the official
+repository to request permission. Silence, public availability and
+attribution do not constitute permission.
+
+
+9. Termination
+
+Your rights under this license terminate automatically on violation.
+If you correct a first violation within 30 days after receiving written
+notice from the Licensor, your rights are reinstated unless applicable
+law prohibits reinstatement. Repeated violations require the Licensor's
+express written permission for reinstatement. Termination does not
+affect rights or remedies arising from previous violations.
+
+
+10. Disclaimer of warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR SHALL
+NOT BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM
+USE OF THE SOFTWARE.
+
+
+11. Applicable law
+
+The laws of the Socialist Republic of Vietnam govern this license,
+subject to applicable mandatory laws and international obligations.
+If any provision is invalid or unenforceable, the remaining provisions
+continue in effect to the maximum extent permitted by law.
+
+
+12. Reservation of rights
+
+The respective owners reserve all rights not expressly granted.
+Public availability of the Software does not waive copyright or
+authorize unrestricted use.

@@ -1,5 +1,18 @@
 # Asset manifest
 
+## CC BY-NC 4.0
+
+Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được cấp [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) theo [giấy phép tài nguyên](../ASSET_LICENSE.md). Bảng này xác định phạm vi tái sử dụng cho phiên bản hiện tại. Các ghi chú sản xuất và quyền tích hợp vào game ở bên dưới giữ nguyên giá trị lịch sử.
+
+| Tài nguyên của Slow Life | Tệp được phép sử dụng lại |
+|---|---|
+| Vân gỗ do dự án tạo, D100 và D102 | [storePine.webp](../src/render/storePine.webp), [highlandPine.webp](../src/render/highlandPine.webp) |
+| Mèo Bug, lưới, bộ lông và chuyển động gốc của bản Ginger | [bug.bin](../src/render/cat/bug.bin), [ginger.webp](../src/render/cat/ginger.webp), [motion.json](../src/render/cat/motion.json) |
+| Chân dung mèo Bug | [ginger-portrait.webp](../src/ui/ginger-portrait.webp) |
+| Minh họa hồ câu cá 13.5 | [fishing-lake.svg](../src/ui/cozy/fishing-lake.svg) |
+
+[Mã nguồn](../LICENSE) và [thành phần bên thứ ba](../THIRD_PARTY_NOTICES.md) có điều khoản riêng. Giấy phép trên không bao gồm các tệp khác trong cùng thư mục.
+
 ## 13.6 · Gỗ và biển chỉ đường
 
 - [Biển](../src/render/signage.ts) dùng 15 biểu tượng Path2D gốc, chữ theo hệ font Mali và font bổ sung đang đóng gói. Atlas Canvas 1024 × 1024 dùng lại ảnh highlandPine. Chi tiết đinh tán và viền khắc vẽ trực tiếp vào từng ô. Dựng lại khi đổi ngôn ngữ hoặc tải xong font, vân gỗ.
@@ -83,6 +96,8 @@ Từ `Slow-Life-For-Zuly.html` do chủ dự án cung cấp. Giữ nguyên [Cave
 ## 11.7B · D158
 
 [Đùi và đầu gối mặc jeans](../src/render/windowSeat.ts) dựng bằng các tiết diện, đường may và màu đỉnh. Dùng chung texture vải thủ tục của nội thất. Đệm, gối, khay gỗ và radio dùng hình học cục bộ. Không thêm tệp runtime, nhạc hay phông chữ. Ba PNG trong `Slow-Life-Ghe-Cua-So.zip` chỉ làm mẫu đối chiếu. [Ảnh WebP từ game](evidence/11.7b/README.md) nằm ngoài bản phát hành.
+
+<a id="radio-sources"></a>
 
 ## 11.7D · Nhạc và radio trên khay
 
