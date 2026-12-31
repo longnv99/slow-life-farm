@@ -64,7 +64,10 @@ export function actOnFish(farm: Farm, uid: string, from: FishPlace, action: Fish
   const id = getSpecies(f.speciesId).key
   const inventory = adjust(farm.inventory, { [id]: from === 'bag' ? -1 : 1,
     ...(action === 'cook' ? { grilledFish: 1 } : {}) })
-  if (!inventory) return deny('Túi đầy · Cần thêm một ô để cất món')
+  if (!inventory) {
+    if (action === 'cook') return deny('Túi đầy · Cần thêm một ô để cất món')
+    return deny(from === 'storage' ? 'Túi đầy · Đồ vẫn ở trong kho' : 'Túi đầy')
+  }
   const storage = from === 'storage' || location === 'storage'
     ? adjust(farm.storage, { [id]: from === 'storage' ? -1 : 1 }, balance.storageSlots)
     : farm.storage
@@ -89,9 +92,13 @@ export function validFishStock(farm: Farm) {
   if (!Array.isArray(specimens) || !Array.isArray(recent) || recent.length > 20 ||
       specimens.length > (balance.slots + balance.storageSlots) * balance.stack + 20) return false
   const last = total(journal)
+  const pending = pendingCatch?.specimen
   const owned = new Map<string, FishSpecimen>()
   const entries = new Map<string, FishSpecimen>()
   const formCounts = new Map<string, number>()
+  const remaining = new Map<string, {
+    sold: number; consumed: number; releasedAtCatch: number; releasedAfterKeep: number
+  }>()
   const bag = new Map<number, number>(), storage = new Map<number, number>()
   const tank: FishSpecimen[] = []
   let discovered = 0
@@ -128,18 +135,31 @@ export function validFishStock(farm: Farm) {
     for (const [form, stats] of Object.entries(e?.byForm ?? {})) {
       if ((formCounts.get(form) ?? 0) !== inStock(stats) ||
           !check(stats.maxSize) || !check(stats.maxWeight)) return false
+      if (stats.consumed && !getForm(form).grill) return false
+      // Only identified catches enter history. A pending catch has no outcome yet.
+      const releasedAtCatch = stats.count - stats.kept - Number(pending?.formId === form)
+      if (releasedAtCatch < 0) return false
+      remaining.set(form, { sold: stats.sold, consumed: stats.consumed,
+        releasedAfterKeep: stats.releasedAfterKeep, releasedAtCatch })
       discovered += stats.count
     }
     if ((e?.maxSize && !check(e.maxSize)) || (e?.maxWeight && !check(e.maxWeight))) return false
   }
   if (recent.length !== Math.min(discovered, 20)) return false
-  const pending = pendingCatch?.specimen
   if (pending && (!check(pending) || owned.has(pending.uid) || recent[0]?.uid !== pending.uid)) return false
   for (const [index, f] of recent.entries()) {
     if (!check(f) || specimenId(f) !== last - index) return false
     const current = owned.get(f.uid) ?? (pending?.uid === f.uid ? pending : undefined)
-    if (current ? current.location !== f.location || current.favorite !== f.favorite :
-        f.favorite || !['sold', 'consumed', 'releasedAtCatch', 'releasedAfterKeep'].includes(f.location)) return false
+    if (current) {
+      if (current.location !== f.location || current.favorite !== f.favorite) return false
+      continue
+    }
+    // Older outcomes can fall outside the latest 20, so each count is an upper bound.
+    const { location } = f
+    if (f.favorite || (location !== 'sold' && location !== 'consumed' &&
+        location !== 'releasedAtCatch' && location !== 'releasedAfterKeep')) return false
+    const counts = remaining.get(f.formId)!
+    if (--counts[location] < 0) return false
   }
   // All legacy catches precede the first individual with a UID.
   for (const f of entries.values()) if (specimenId(f) <= last - discovered) return false

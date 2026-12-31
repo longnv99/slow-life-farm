@@ -8,13 +8,14 @@ import { tileFor } from './tiles'
 const stride = 18
 const signed = (byte: number) => byte << 24 >> 24
 
-export function sculpt(data: ArrayBuffer, forms: readonly string[], coarse: boolean) {
+export function sculpt(data: ArrayBuffer, forms: readonly string[], coarse: boolean | readonly boolean[]) {
   const file = new DataView(data)
   if (file.getUint32(0) !== 0x46494e32) throw new Error('Expected FIN2 fish meshes')
   let vertices = 0, elements = 0
-  const parts = forms.map(form => {
+  const parts = forms.map((form,i) => {
     const tile = tileFor(form)
-    const offset = file.getUint32(4 + tile * 8 + Number(coarse) * 4, true)
+    const simple = typeof coarse === 'boolean' ? coarse : coarse[i]!
+    const offset = file.getUint32(4 + tile * 8 + Number(simple) * 4, true)
     const count = file.getUint16(offset, true)
     const length = file.getUint16(offset + 2, true)
     const start = vertices, base = elements

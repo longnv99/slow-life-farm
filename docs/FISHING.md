@@ -34,6 +34,12 @@ Trong [trang Cá](evidence/fishing-c/journal/README.md), chọn một loài đã
 - Số cá hiện có trong túi, kho và bể bằng số từng giữ trừ số đã bán, nấu và thả sau khi giữ. [Giao dịch](../src/fishing/specimens.ts) và [sức chứa bể](../src/fishing/aquarium.ts) cùng kiểm trạng thái đề xuất trước khi ghi.
 - Cá từ bản cũ chưa rõ dạng vẫn giữ số lượng, giá bán cũ, lựa chọn đang chờ và kỷ lục. Chỉ cá có hồ sơ cá thể đầy đủ mới vào bể.
 
+## Ngắm và quản lý bể
+
+Khi ngắm, đồng hồ nông trại dừng nhưng cá vẫn bơi và Auto vẫn đo thời gian khung hình. Mở Quản lý cá để xem điểm và số con, kể cả khi chơi trên màn hình ngang nhỏ. Các cá thể còn lại giữ vị trí khi lấy cá ra. Cỡ hiển thị chỉ đổi cách nhìn, giữ nguyên số đo và điểm nuôi.
+
+Túi và kho chặn lần chạm lặp trong 400 ms cho cùng chiều chuyển và loài, kể cả khi chuyển từ cá có mã sang lô cũ. Nút tim ở túi và bể dùng mã cá để chặn lần chạm lặp. Khi tải save, số lượt bán, nấu và thả trong lịch sử gần đây phải nằm trong tổng đã ghi cho từng biến thể.
+
 ## Đối chiếu
 
 Giữ [G01–G06](../reference/fishing/ACCEPTANCE.md), [C01–C14](INTERACTION_MATRIX.md), [luồng dùng cá](LIFE_ECONOMY.md) và các điều kiện FISH-01–05. Các bảng SL-FISH thay cho tỷ lệ, lực kéo và giá cá mới trước đây. Xem [kiểm thử câu cá](../tests/unit/fishing.test.ts) và [kiểm thử môi trường](../tests/unit/environment.test.ts) cho biên thời gian, năm kiểu vùng vẫy, Assist, giữ/thả, kỷ lục và tải lại.

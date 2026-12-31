@@ -81,7 +81,14 @@ dialog.cozy .fish-identity .specimen-art {flex:none;width:25%;height:auto}
 @media(max-width:580px) {
   .tank-controls:nth-child(2) .tank-readout {min-width:0}
   .tank-controls:nth-child(2) button.primary {max-width:35%}
-  .tank-capacity {display:none}
+  /* Keep both limits visible without taking a second header row. */
+  [data-compact] dialog.cozy.aquarium .tank-manager .panel-title {
+    flex-wrap:nowrap;gap:6px;
+    & h2 {min-width:0;font-size:15px;overflow-wrap:anywhere}
+    & .tank-capacity {font-size:12px;min-width:0;flex:0 1 auto}
+    & button.back {flex:none;width:var(--hit);padding-inline:0}
+    & button.back span {display:none}
+  }
 }
 @media(max-width:480px) {
   .tank-body {display:flex;flex-direction:column;overflow:auto}

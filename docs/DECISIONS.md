@@ -976,4 +976,6 @@ Trong [nhật ký cá](evidence/fishing-c/journal/README.md), mỗi ô chỉ có
 
 Sau khi chủ dự án duyệt bản thử, đã [chuyển 85 biến thể còn lại sang Blender](evidence/fishing-c/school/README.md). Mỗi biến thể có lưới Detail và Mobile chỉnh được độc lập. Các bản ghi giống nhau dùng chung dữ liệu khi xuất. Tách các khối nén theo mức chi tiết để giải mã trực tiếp vào bộ đệm của đàn. Giữ một lượt vẽ đàn và kích thước hai atlas, bỏ đường dựng hình cũ. Không đổi mô phỏng hay save.
 
+[Sau khi rà PR #56](evidence/fishing-c/tankfix/README.md), Auto đo cả thời gian ngắm bể trong khi đồng hồ nông trại vẫn dừng. Chọn mức lưới cận theo chiều dài hiển thị từng con, giữ tối đa hai bộ đệm cho cả đàn. Khi quản lý, giữ vị trí theo mã cá. Khóa chạm lặp dùng chung cho cá cũ và cá có mã trong cùng thao tác chuyển. Kiểm tra số lượt theo biến thể khi nhập lịch sử, giữ nguyên định dạng world v7.
+
 [QA có lọc và số đo](evidence/fishing-c/README.md) theo chỉ đạo riêng cho phiên này, kể cả bước D. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên thiết bị thật. Giữ nguyên các gate và tồn đọng trước đây.

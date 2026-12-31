@@ -35,10 +35,23 @@ export function specimenLabel(s: FishSpecimen) {
   return [s.favorite ? '♥' : '', formName(s), measures(s), money(s.coins), '#'+specimenId(s)].filter(Boolean).join(' · ')
 }
 
+// A touch device can send two independent clicks even after a fast local
+// save. The heart changes direction, but both taps target the same fish.
+export function useStockTap() {
+  const last = useRef({key:'',at:-Infinity})
+  return (key: string, detail = 1) => {
+    const now = performance.now()
+    if (detail>1 || (detail && last.current.key===key && now-last.current.at<400)) return false
+    last.current = {key,at:now}
+    return true
+  }
+}
+
 export function Favorite({fish, busy, toggle}: {fish: FishSpecimen; busy: boolean; toggle: ()=>void}) {
   const label = t(fish.favorite ? 'Bỏ yêu thích' : 'Yêu thích')
+  const accept = useStockTap()
   return <button aria-label={label} aria-pressed={fish.favorite} title={label} disabled={busy}
-    className="favorite-fish" onClick={e=>{if(e.detail<2) toggle()}}>
+    className="favorite-fish" onClick={e=>{if(e.detail<2 && accept(fish.uid)) toggle()}}>
     <svg aria-hidden="true" viewBox="0 0 24 24" strokeWidth="2">
       <path fill={fish.favorite ? 'currentColor' : 'none'} d="M12 21 3 12C-4 3 8-1 12 7c4-8 16-4 9 5Z"/>
     </svg>

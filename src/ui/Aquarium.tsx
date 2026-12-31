@@ -3,7 +3,7 @@ import type { FarmSession } from '../farm/session'
 import { getSpecies, specimenId, type FishSpecimen } from '../fishing/catalog'
 import { tankCapacity, tankCost, tankIssue, tankLimit } from '../fishing/aquarium'
 import { adjust } from '../inventory/items'
-import { Favorite, Portrait, context, formName, measures, quality, speciesName } from './FishDetails'
+import { Favorite, Portrait, context, formName, measures, quality, speciesName, useStockTap } from './FishDetails'
 import { Choice, Picture, Toast } from './cozy/Cozy'
 import { CozySelect, NavIcon } from './cozy/Controls'
 import { decimal, display, money, number, t } from './i18n/messages'
@@ -95,7 +95,7 @@ function TankManager({session,tank,selected,done}: {
   const issue = !chosen ? '' : fromBag ? tankIssue(proposed) :
     adjust(farm.inventory,{[getSpecies(chosen.speciesId).key]:1}) ? '' : 'Túi đầy'
   const back = useRef<HTMLButtonElement>(null)
-  const last = useRef({action:'',at:-Infinity})
+  const accept = useStockTap()
   useLayoutEffect(()=>{
     session.setManagingTank(true)
     back.current?.focus({preventScroll:true})
@@ -105,9 +105,8 @@ function TankManager({session,tank,selected,done}: {
     back.current?.closest('.tank-manager')?.querySelector('.tank-list [aria-pressed=true]')?.scrollIntoView({block:'nearest'})
   },[fromBag,chosen])
   async function act(fish: FishSpecimen, action: 'protect'|'unprotect'|'stock'|'retrieve') {
-    const now = performance.now()
-    if (disabled || session.exchanging || (action===last.current.action && now-last.current.at<400)) return
-    last.current = {action,at:now}
+    if (disabled || session.exchanging) return
+    if ((action==='stock' || action==='retrieve') && !accept(action)) return
     setBusy(true)
     const error = await session.fishAction(fish.uid, fromBag?'bag':'tank', action)
     report(error || ({stock:'Đã thả vào bể',retrieve:'Đã lấy ra túi',protect:'Yêu thích',unprotect:'Bỏ yêu thích'} as const)[action])
@@ -125,8 +124,9 @@ function TankManager({session,tank,selected,done}: {
         <b>{capacity(tank)}</b>
         <progress aria-label={t('điểm')} value={points(tank)} max={tankCapacity}/>
       </div>
-      <button ref={back} data-dismiss="" disabled={busy} className="back" onClick={()=>done(fromBag ? selected : chosen?.uid ?? '')}>
-        <NavIcon name="back"/>{t('Ngắm bể cá')}
+      <button ref={back} data-dismiss="" disabled={busy} className="back" aria-label={t('Ngắm bể cá')}
+        onClick={()=>done(fromBag ? selected : chosen?.uid ?? '')}>
+        <NavIcon name="back"/><span>{t('Ngắm bể cá')}</span>
       </button>
     </div>
     <div className="tank-body">

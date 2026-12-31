@@ -5,6 +5,7 @@ import type { FarmSession } from '../../farm/session'
 import type { FishSpecimen } from '../../fishing/catalog'
 import { aquariumAnchor, entry, picture, sash } from '../../world/cabin'
 import { land } from '../../world/layout'
+import type { Level } from '../adaptive'
 import { cove } from './cove'
 import { shoal } from './shoal'
 import { lanes, swim } from './swim'
@@ -17,16 +18,35 @@ const bounds = new Box3(new Vector3(x-.26,base,z-.63),new Vector3(x+.26,base+1.3
 // Keep views through the door and both windows, but never tick the
 // aquarium across a solid wall. The few unobstructed outdoor sightlines
 // use the same distant LOD as the indoor view from the opposite wall.
-function behindWall(eye: Vector3) {
+function behindWall(eye: Vector3, session: FarmSession) {
   if (eye.x>5 || eye.x< -5) return true
   if (eye.z>=picture.z && eye.z<=10) return false
-  const back = eye.z>10
-  const t = ((back ? 10 : picture.z)-eye.z)/(z-eye.z)
+  if (eye.z>10) {
+    const shutter=session.fixtures.window
+    if (!shutter.progress || eye.x>=sash.x+.8) return true
+    // Project the full tank width onto both planes. The sliding panel sits
+    // inside the rear wall, so oblique sightlines shift between the two.
+    const left=(bounds.min.x-eye.x)/(eye.z-bounds.min.z)
+    const right=(bounds.max.x-eye.x)/(eye.z-bounds.max.z)
+    if (eye.x+right*(eye.z-10)<sash.x-.8 || eye.x+left*(eye.z-10)>sash.x+.8) return true
+    const offset=eye.z-sash.z
+    return eye.x+left*offset>=shutter.body.x-.8 && eye.x+right*offset<=shutter.body.x+.8
+  }
+  const t = (picture.z-eye.z)/(z-eye.z)
   const at = eye.x+(x-eye.x)*t
   const margin = t*(.26+.64*Math.abs((x-eye.x)/(z-eye.z)))
-  if (back) return Math.abs(at-sash.x)>.8+margin
   return (at<picture.left-margin || at>picture.right+margin) &&
     Math.abs(at-entry.x)>entry.width*.5+margin
+}
+
+// The inspection camera always frames the whole tank. A fish's displayed
+// length therefore gives a stable LOD independent of its neighbours and yaw.
+function closeDetail(fish: ReturnType<typeof lanes>, profile: Level) {
+  if (profile==='high') return false
+  const threshold=profile==='low' ? .15 : .11
+  const small=fish.map(s=>s.size<threshold)
+  if (small.every(Boolean)) return true
+  return small.some(Boolean) ? small : false
 }
 
 export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBuffer) {
@@ -38,6 +58,7 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
   const frustum = new Frustum(), viewProjection = new Matrix4()
   let last: FishSpecimen[] | undefined, actual=false, occupants: ReturnType<typeof lanes>=[]
   let elapsed=0, interest=0, orientation=1, range=1
+  let lastProfile: Level | undefined, near: ReturnType<typeof closeDetail> = true
   let marked = '', still = false
   const screen = new Vector3()
   function pick(nx:number, ny:number) {
@@ -64,11 +85,12 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
     }
     return uid
   }
-  function update(camera: PerspectiveCamera, session: FarmSession, dt:number, low:boolean, reduced:boolean, daylight:number) {
+  function update(camera: PerspectiveCamera, session: FarmSession, dt:number, profile:Level, reduced:boolean, daylight:number) {
+    const low=profile==='low'
     const distance=camera.position.distanceTo(centre)
-    group.visible=distance<12 && !behindWall(camera.position) &&
+    group.visible=!document.hidden && distance<12 && !behindWall(camera.position,session) &&
       frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
-        .intersectsBox(bounds) && !document.hidden
+        .intersectsBox(bounds)
     if (!group.visible) return
     orientation=camera.projectionMatrix.elements[0]!
     range=x-camera.position.x
@@ -78,26 +100,31 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
     const dirty=last!==session.inspection.specimens || actual!==session.trueSize
     const interval=level===2 ? .125 : low ? 1/30 : level===1 ? 1/24 : 0
     const advance=dirty || elapsed>=interval
-    const step=advance && !reduced ? elapsed : 0
+    const step=advance && dt>0 && !reduced ? elapsed : 0
     if (advance) elapsed=0
     tank.update(level,step,lamp,daylight,!low && level===0 && !reduced)
     if (dirty) {
+      const resized=actual!==session.trueSize
       last=session.inspection.specimens
       actual=session.trueSize
       const next=lanes(last.filter(f=>f.location==='tank'),actual,occupants)
       if (next.length!==occupants.length || next.some((s,i)=>s.fish.uid!==occupants[i]!.fish.uid ||
-          s.fish.formId!==occupants[i]!.fish.formId))
+          s.fish.formId!==occupants[i]!.fish.formId)) {
         school.reset(next.map(s=>s.fish.formId))
+        lastProfile=undefined
+      }
+      if (resized) lastProfile=undefined
       occupants=next
     }
     if (!occupants.length) {
       tank.marker.y=-10
       return
     }
-    // Save the fine fins of large schools for inspection. Both LODs use
-    // the same poses, so changing the view does not restart any fish.
-    const simple = session.viewingTank ? low && occupants.length>4 : level>0 || occupants.length>12
-    school.detail(simple)
+    if (profile!==lastProfile) {
+      near=closeDetail(occupants,profile)
+      lastProfile=profile
+    }
+    school.detail(!session.viewingTank && (level>0 || occupants.length>12) ? true : near)
     school.day.value=lamp
     const selected=session.viewingTank ? session.selectedFish : ''
     if (!step && !dirty && selected===marked && still===reduced) return

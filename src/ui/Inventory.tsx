@@ -9,7 +9,7 @@ import type { FarmSession } from '../farm/session'
 import { actOnFish, legacyCount, type FishAction } from '../fishing/specimens'
 import { getForm, getSpecies, type FishSpecimen } from '../fishing/catalog'
 import { tankCost } from '../fishing/aquarium'
-import { ConfirmFish, Favorite, context, legacyName, quality, specimenLabel } from './FishDetails'
+import { ConfirmFish, Favorite, context, legacyName, quality, specimenLabel, useStockTap } from './FishDetails'
 import { ids, type FishId } from '../fishing/config'
 import { catalog, slots, type Item } from '../inventory/items'
 import { needsSeeds, relief, trade, type Order } from '../inventory/trade'
@@ -122,7 +122,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   const [number, setNumber] = useState(String(initial?.quantity ?? 1))
   const receipt = useRef<HTMLDivElement>(null)
   const [last, setLast] = useState<{ order: Order | undefined; saved: Farm; message: string }>()
-  const lastClick = useRef({key:'', at:-Infinity})
+  const accept = useStockTap()
   const result = last?.saved === farm ? last : undefined
   const confirmed = result?.order
   const message = result?.message
@@ -191,12 +191,9 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   }, [kind, expanding, inside])
 
   async function submit(next: Order | Purchase | 'relief', detail: number) {
-    if (!ready || session.exchanging || detail > 1) return
-    // Some touchscreens dispatch two single clicks even after a fast write.
-    const now = performance.now()
+    if (!ready || session.exchanging) return
     const key = next === 'relief' ? next : next.kind + ':' + next.id
-    if (detail && key === lastClick.current.key && now - lastClick.current.at < 400) return
-    lastClick.current = {key, at:now}
+    if (!accept(key,detail)) return
     setLast(undefined)
     setSending(farm)
     const outcome = await session.exchange(farm, next)
@@ -214,9 +211,9 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   }
   async function handleFish(action: FishAction) {
     if (!ready || session.exchanging || !item || farm!==session.farm) return
-    const now = performance.now()
-    if (action===lastClick.current.key && now-lastClick.current.at<400) return
-    lastClick.current = {key:action,at:now}
+    // A transfer can expose the legacy stack or the next individual of
+    // this species under the same button. Both paths use the same key.
+    if (action!=='protect' && action!=='unprotect' && !accept(action+':'+item.id)) return
     setSending(farm)
     const error = specimen ? await session.fishAction(specimen.uid,place,action,true) :
       await session.releaseLegacy(item.id as FishId,true)
@@ -410,7 +407,9 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
           <Toast>{display(status || (gift && !gift.ok ? gift.message : ''))}</Toast>
           {gift && gift.ok && <button ref={supportTrigger} disabled={busy} onClick={()=>showSupport(true)}>{t("Hạt giống hỗ trợ")}</button>}
           {!status && !gift && (shop ? <><b>{display(expanding?'Mở rộng nông trại':second?'Bán từ túi':'Mua vật tư')}</b><br/>{display(bag)}</> :
-            <>{display(pending ? room ? 'Đã có chỗ cho cá' : 'Túi đầy · Cá đang chờ' : bag)}<br/>{display(pending ? 'Chỉ cất vào kho' : home)}</>)}
+            <>{display(pending ? room ? 'Đã có chỗ cho cá' : 'Túi đầy · Cá đang chờ' : bag)}<br/>
+              {pending && !room ? isFish && !specimen?.favorite ?
+                t('Cất vào kho')+' · '+t('Thả cá') : t('Chỉ cất vào kho') : home}</>)}
         </div>
         {returnLabel && <button className="primary" disabled={busy} onClick={close}>{display(returnLabel)}</button>}
         {item && order && !returnLabel && <>

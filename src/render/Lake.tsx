@@ -16,7 +16,7 @@ import {
   type Object3D,
 } from 'three'
 import { Adaptive, isLevel, type Quality, type Level } from './adaptive'
-import { disposeScene, drawScene, graphics, profileFor, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
+import { continuousView, disposeScene, drawScene, graphics, profileFor, landscapeLayer, primeSkin, Reflection, type Graphics } from './graphics'
 import { aquariumView } from './aquatics/aquarium'
 import studioMesh from './aquatics/sculpt.bin?url'
 import coveMesh from './aquatics/cove.bin?url'
@@ -383,9 +383,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       session.fixtures.automatic = air.sky.value.lamps
     }
     const opening = !wake.done
-    const blocked = paused || hidden || wake.suspended || session.status !== 'ready' ||
+    const unavailable = hidden || wake.suspended || session.status !== 'ready' ||
       session.savingCatch || !!session.farm.pendingCatch
-    props.adapt(opening || blocked || skip.current || lens?.covered || pending.length ? 0 : dt)
+    const blocked = paused || unavailable
+    const running = !opening && !unavailable && continuousView(paused, session)
+    const renderDt = running && !skip.current ? dt : 0
+    props.adapt(lens?.covered || pending.length ? 0 : renderDt)
     if (opening && props.preparing && !hidden) {
       prepared.current = wake.prepare(session, !props.enabled || steady)
     }
@@ -469,7 +472,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       }
       if (!reductions.nature) uniforms.time.value += seconds
     })
-    skip.current = blocked || opening
+    skip.current = !running
     if (dropped && !warned.current) {
       console.warn('Fixed loop dropped excess steps:', dropped)
       warned.current = true
@@ -627,7 +630,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const mirror = reflection.needsPass(camera, line.locked)
     if (pending.length && (!warm || !mirror)) finishMaps(warm)
     // needsPass has updated both camera matrices, including the current zoom.
-    tank.update(camera, session, paused && (!session.viewingTank || session.managingTank) ? 0 : dt, low, reductions.nature, air.sky.value.day)
+    tank.update(camera, session, renderDt, profile.level, reductions.nature, air.sky.value.day)
     natureFrame.player = pose.current
     natureFrame.time = living.moments.time
     natureFrame.dt = natureFrame.time-beforeNature
@@ -724,7 +727,7 @@ export default function Lake(props: Props) {
       camera={{ fov: player.fov, near: cameraMotion.near, far: 420 }}
       gl={{ antialias: true, toneMapping: NoToneMapping }}
       dpr={[1, profile.dpr]}
-      frameloop={(props.paused && (!props.session.viewingTank || props.session.managingTank)) || props.portrait ? 'demand' : 'always'}
+      frameloop={!props.portrait && continuousView(props.paused, props.session) ? 'always' : 'demand'}
     >
       {props.session.status !== 'loading' && <View {...props} profile={profile} adapt={adapt} />}
     </Canvas>

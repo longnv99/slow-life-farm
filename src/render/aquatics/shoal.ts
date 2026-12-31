@@ -97,6 +97,7 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
   mesh.frustumCulled = false
   mesh.visible = false
   let full: BufferGeometry | undefined, coarse: BufferGeometry | undefined
+  let nearPlan: false | readonly boolean[] = false
   let ids: string[] = []
   function reset(forms:string[]) {
     ids = forms
@@ -105,9 +106,18 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
     full = coarse = undefined
     mesh.visible = false
   }
-  function detail(simple:boolean) {
+  function detail(simple:boolean | readonly boolean[]) {
     if (!models) throw new Error('Fish meshes must be loaded before displaying a catch')
-    mesh.geometry = simple ? coarse ??= sculpt(models,ids,true) : full ??= sculpt(models,ids,false)
+    // At most one close-up batch and one distant batch, even across profile changes.
+    if (simple === true) mesh.geometry = coarse ??= sculpt(models,ids,true)
+    else {
+      if (simple !== nearPlan) {
+        full?.dispose()
+        full = undefined
+        nearPlan = simple
+      }
+      mesh.geometry = full ??= sculpt(models,ids,simple)
+    }
     mesh.visible = true
     return mesh.geometry.boundingBox!
   }

@@ -75,6 +75,8 @@ Theo phản hồi trên PR #56, [nhật ký cá](evidence/fishing-c/journal/READ
 
 [Hoàn thiện Blender cho 85 dạng còn lại](evidence/fishing-c/school/README.md) từ `0e8c9b2` trên PR #56. Game dùng 47 dáng với hai mức chi tiết cho 90 dạng, 30 loài. Trên save 20 biến thể khác nhau, Low giảm từ 7.344 xuống 5.719 tam giác cho đàn. Đã đối chiếu cả 85 cặp hình và cả hai mức, kiểm bể và cá trên tay. 10 ca T1/P0 có lọc của `finallod` đạt. Giữ hai cấp nghiệm thu PARTIAL và GPU thật UNVERIFIED.
 
+[Sửa tám vấn đề khi rà PR #56](evidence/fishing-c/tankfix/README.md) từ `0b37f7c`. Đã sửa chống chạm lặp, kiểm tra lịch sử, thông báo đầy túi, hiển thị điểm ở màn hình hẹp, Auto khi ngắm, cắt bể sau cửa chớp và hai lỗi chuyển động. Phiên `tankfix` chỉ kiểm có lọc. 18 ca unit và 2 ca Chromium đạt. Giữ ba lượt lỗi khởi chạy trong báo cáo. Development Acceptance và Release Acceptance tiếp tục PARTIAL, GPU thật UNVERIFIED.
+
 ### 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](../phases/13.6-rustic-wood-signage.md) · [D171](DECISIONS.md#d171) · [Ảnh và chi phí](evidence/13.6/refinement/README.md). Đã thay 15 biển, chi tiết bến câu, lan can, hàng rào và vật liệu mặt ngoài. Rà PR #54 theo bốn ảnh mẫu, chỉnh dáng biển, cá nhảy, hai vòng dây, nắp vát và màu tay vịn. [Đèn bến](evidence/13.6/dock-lamp/README.md) đặt thẳng trên trụ thứ sáu, giữ chụp vintage và độ cao cũ. T1/P0 targeted trên nền `3fb9e9a`. Hai cấp PARTIAL, chờ duyệt hình và kiểm máy thật.

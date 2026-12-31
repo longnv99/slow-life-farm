@@ -22,6 +22,8 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 - [Bộ vẽ hoa văn](../tools/aquatics/scales.mjs) dùng [bảng ô chung](../src/render/aquatics/tiles.ts). [scales.webp](../src/render/aquatics/scales.webp) 1.880 × 1.008, 353.248 byte. [portraits.webp](../src/render/aquatics/portraits.webp) 1.600 × 1.296, 292.424 byte. Chân dung dựng từ cùng lưới xuất cho game. Giữ [vật liệu và nhịp vây](../src/render/aquatics/shoal.ts), [chuyển động](../src/render/aquatics/swim.ts) và kích thước atlas.
 - [sculpt.bin](../src/render/aquatics/sculpt.bin) 519.153 byte. FIN2 có hai địa chỉ cho mỗi ô, trỏ đến 94 khối nén độc lập gồm 47 dáng ở hai mức. Đỉnh có 18 byte lượng tử hóa theo tọa độ, pháp tuyến, màu sRGB, UV cục bộ, độ uốn và vân. Tách các byte cùng vị trí thành dải, mã hóa chênh lệch chỉ mục rồi nén zlib. [Bộ đọc](../src/render/aquatics/sculpt.ts) giải nén theo yêu cầu qua fflate 0.8.3 đi kèm Three.js ([MIT](../public/credits.txt)). Không thêm gói npm. Tổng bốn tệp 1.802.437 byte, tăng 264.873 byte so với `0e8c9b2`.
 
+[Chỉnh mức chi tiết khi ngắm](evidence/fishing-c/tankfix/README.md) dùng lại nguyên tệp FIN2 và hai atlas. Bộ đọc cho phép ghép hai mức trong một đàn, theo chiều dài hiển thị. Không thêm tài nguyên tải khi vào game.
+
 Tạo lại sau `npm ci`, với Blender 4.3.2 và ImageMagick 7.1.1-43 có lệnh `convert`. Thư mục chứa tệp .blend cần có sẵn. Thay đường dẫn ví dụ bằng vị trí riêng khi cần. Chạy từ thư mục gốc.
 
 ```sh

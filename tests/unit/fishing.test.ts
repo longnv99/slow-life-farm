@@ -7,7 +7,8 @@ import { Fishing, type Phase } from '../../src/fishing/fishing'
 import { clearCast, arc, fishingSpot } from '../../src/fishing/cast'
 import { daylight, fish, ids, odds, scene, type Water } from '../../src/fishing/config'
 import { fishHistory, journalAction, record, total, validJournal, type Journal } from '../../src/fishing/journal'
-import { expectedWeight, fightSpec, forms, getSpecies, makeSpecimen, price, species, validSpecimen, type FishSpecimen } from '../../src/fishing/catalog'
+import { expectedWeight, fightSpec, forms, getForm, getSpecies, makeSpecimen, price, species, validSpecimen, type FishSpecimen } from '../../src/fishing/catalog'
+import { actOnFish } from '../../src/fishing/specimens'
 import { resolve } from '../../src/core/environment'
 import { createFarm, validFarm, type Farm } from '../../src/farm/farm'
 import { FarmSession } from '../../src/farm/session'
@@ -774,6 +775,76 @@ describe('Fishing Overhaul', () => {
     expect(journal.carp!.maxWeight).toBeUndefined()
     expect(journal.carp!.byForm!['09.2']).toMatchObject({ maxSize: { uid: 'catch-4' }, maxWeight: { uid: 'catch-5' } })
     expect(validJournal(journal, null)).toBe(true)
+  })
+
+  function land(farm: Farm, formId: string, location: FishSpecimen['location']) {
+    const id = total(farm.journal) + 1
+    const { key, speciesId, minCm: cm } = getSpecies(getForm(formId).speciesId)
+    const grams = expectedWeight(speciesId, cm)
+    const s = makeSpecimen(id, formId, cm, grams, 12, 'midday', 'clear', farm.activeSeconds)
+    const c = { id, species: key, cm, kg: grams / 1000, specimen: s }
+    farm.journal = record(farm.journal, c)
+    const fish = { ...s, location }
+    farm.fishHistory = fishHistory(fishHistory(farm.fishHistory, s), fish)
+    if (location === 'pending') farm.pendingCatch = c
+    else if (location !== 'releasedAtCatch') {
+      farm.journal = journalAction(farm.journal, s, 'bag')
+      if (location === 'bag' || location === 'storage' || location === 'tank') {
+        farm.specimens.push(fish)
+        if (location === 'bag') farm.inventory[key]!++
+        if (location === 'storage') farm.storage[key]!++
+      } else farm.journal = journalAction(farm.journal, { ...s, location: 'bag' }, location)
+    }
+    return s.uid
+  }
+
+  it('checks recent outcomes per form and excludes pending and legacy catches', () => {
+    const farm = createFarm()
+    farm.journal.carp = { count: 4, kept: 4, sold: 1, consumed: 1, releasedAfterKeep: 1, cm: 60, kg: 4 }
+    farm.inventory.carp = 1
+    land(farm, '09.1', 'releasedAtCatch')
+    land(farm, '09.2', 'sold')
+    land(farm, '09.2', 'pending')
+    const snapshot = { schemaVersion: worldVersion, revision: 1, savedAt: 1, data: farm }
+    expect(decodeWorld(snapshot).data).toEqual(farm)
+    for (const location of ['sold', 'consumed', 'releasedAfterKeep'] as const) {
+      farm.fishHistory[2]!.location = location
+      expect(() => decodeWorld(snapshot)).toThrow()
+    }
+    farm.fishHistory[2]!.location = 'releasedAtCatch'
+    farm.fishHistory[1]!.location = 'releasedAtCatch'
+    expect(() => decodeWorld(snapshot)).toThrow()
+  })
+
+  it('allows older outcomes outside the last 20 catches and rejects non-grill consumption', () => {
+    const farm = createFarm()
+    land(farm, '09.1', 'consumed')
+    land(farm, '09.1', 'sold')
+    land(farm, '09.1', 'releasedAfterKeep')
+    for (let i = 0; i < 18; i++) land(farm, '09.1', 'releasedAtCatch')
+    expect(farm.fishHistory).toHaveLength(20)
+    expect(validFarm(farm)).toBe(true)
+    farm.fishHistory[0]!.location = 'sold'
+    expect(validFarm(farm)).toBe(false)
+    const forged = createFarm()
+    land(forged, '07.1', 'consumed')
+    for (let i = 0; i < 20; i++) land(forged, '07.1', 'releasedAtCatch')
+    expect(validFarm(forged)).toBe(false)
+  })
+
+  it('reports the right full bag reason for storage, tank and kitchen', () => {
+    const farm = createFarm()
+    const stored = land(farm, '07.1', 'storage')
+    const resident = land(farm, '07.1', 'tank')
+    const dinner = land(farm, '09.1', 'bag')
+    land(farm, '09.1', 'bag')
+    farm.inventory.lettuce = 19 * 99
+    expect(validFarm(farm)).toBe(true)
+    const before = structuredClone(farm)
+    expect(actOnFish(farm, stored, 'storage', 'withdraw')).toEqual({ ok: false, message: 'Túi đầy · Đồ vẫn ở trong kho' })
+    expect(actOnFish(farm, resident, 'tank', 'retrieve')).toEqual({ ok: false, message: 'Túi đầy' })
+    expect(actOnFish(farm, dinner, 'bag', 'cook', true)).toEqual({ ok: false, message: 'Túi đầy · Cần thêm một ô để cất món' })
+    expect(farm).toEqual(before)
   })
 
   it('rejects unknown fields, noncanonical IDs, invalid measurements, repricing and inconsistent counters', () => {

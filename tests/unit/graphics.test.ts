@@ -22,7 +22,7 @@ import { distantCrop, garden } from '../../src/render/garden'
 import { lakeWaves } from '../../src/render/waves'
 import { lakeRain, lakeSurface } from '../../src/render/water'
 import { Adaptive, type Level } from '../../src/render/adaptive'
-import { disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
+import { continuousView, disposeScene, graphics, primeSkin, Reflection } from '../../src/render/graphics'
 import { deck, dockHemp, dockRopes } from '../../src/render/Deck'
 import { lanterns } from '../../src/render/lanterns'
 import { lanternModels } from '../../src/render/lanternModels'
@@ -1582,6 +1582,78 @@ describe('PF-04 preset-dependent load', () => {
 describe('Fishing Overhaul meshes', () => {
   const loadModels = () => Uint8Array.from(readFileSync('src/render/aquatics/sculpt.bin')).buffer
 
+  it('keeps Auto sampling in live inspection while the farm is paused, but stops in management', () => {
+    const session = new FarmSession(() => {})
+    const auto = new Adaptive()
+    let level: Level = 'medium'
+    const frames = (count: number) => {
+      for (let i=0; i<count; i++) level = auto.sample(level, continuousView(true, session) ? .05 : 0)
+      return level
+    }
+    expect(continuousView(false, session)).toBe(true)
+    expect(continuousView(true, session)).toBe(false)
+    session.viewingTank = true
+    expect(frames(80)).toBe('medium')
+    session.setManagingTank(true)
+    expect(frames(120)).toBe('medium')
+    session.setManagingTank(false)
+    expect(frames(99)).toBe('medium')
+    expect(frames(1)).toBe('low')
+    expect(session.farm.activeSeconds).toBe(0)
+  })
+
+  it('selects LOD by displayed length and keeps one batch when removing an Oranda or switching quality', () => {
+    const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
+    const texture = new Texture()
+    const tank = aquariumView(data, texture, loadModels())
+    const session = new FarmSession(() => {})
+    const camera = new PerspectiveCamera(38, 16/9, .04, 420)
+    const {x,y,z} = aquariumAnchor
+    camera.position.set(x-1.31,land.level+y+1.035,z)
+    camera.lookAt(x,camera.position.y,z)
+    camera.updateMatrixWorld()
+    session.viewingTank = true
+    vi.stubGlobal('document', {hidden:false})
+    try {
+      const mesh = tank.group.children[2] as Mesh
+      const triangles = (level: Level) => {
+        tank.update(camera,session,1/30,level,false,1)
+        expect(mesh.geometry.groups).toHaveLength(0)
+        return mesh.geometry.index!.count/3
+      }
+      session.farm.specimens = Array.from({length:5},(_,i)=>({
+        ...makeSpecimen(i+1,'10.3',6,5,12,'morning','clear',0), location:'tank',
+      }))
+      expect(triangles('low')).toBe(5*312)
+      session.farm.specimens = session.farm.specimens.slice(1)
+      expect(triangles('low')).toBe(4*312)
+      // A large fish can keep its fine fins without upgrading all its neighbours.
+      session.farm.specimens = [...session.farm.specimens,
+        {...makeSpecimen(6,'10.3',12,41,12,'morning','clear',0),location:'tank'}]
+      expect(triangles('low')).toBe(4*312+2150)
+      const mixed = mesh.geometry
+      const dispose = vi.spyOn(mixed,'dispose')
+      expect(triangles('low')).toBe(4*312+2150)
+      expect(mesh.geometry).toBe(mixed)
+      session.trueSize = true
+      expect(triangles('low')).toBe(5*312)
+      expect(triangles('medium')).toBe(4*312+2150)
+      expect(dispose).toHaveBeenCalledOnce()
+      expect(triangles('high')).toBe(5*2150)
+      session.farm.specimens = Array.from({length:20},(_,i)=>({
+        ...makeSpecimen(i+1,'07.1',3.5,.5,12,'morning','clear',0),location:'tank',
+      }))
+      expect(triangles('medium')).toBe(20*346)
+      const compact = mesh.geometry
+      expect(triangles('low')).toBe(20*346)
+      expect(mesh.geometry).toBe(compact)
+    } finally {
+      vi.unstubAllGlobals()
+      tank.dispose()
+      texture.dispose()
+    }
+  })
+
   it('shares the tile across glass and scenery and retains anchored and moving leaves at each LOD', () => {
     const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
     const { cabinet, glass, update, dispose } = cove(data)
@@ -1633,7 +1705,7 @@ describe('Fishing Overhaul meshes', () => {
       const refresh = (low: boolean, seeTank = true) => {
         camera.lookAt(seeTank ? center : camera.position.clone().add(new Vector3(-1,0,0)))
         camera.updateMatrixWorld()
-        tank.update(camera,session,.05,low,false,1)
+        tank.update(camera,session,.05,low?'low':'high',false,1)
       }
       camera.position.copy(center)
       camera.position.x -= 1.31
@@ -1654,7 +1726,7 @@ describe('Fishing Overhaul meshes', () => {
       const hit = new Vector3(x-body.z, land.level+y+body.y, z+body.x).project(camera)
       expect(tank.pick(hit.x, hit.y)).toBe('catch-7')
       const waterClock = water.clock!.value, fishClock = school.motions!.value[0].x
-      tank.update(camera,session,.1,false,true,.5)
+      tank.update(camera,session,.1,'high',true,.5)
       expect(water.clock!.value).toBe(waterClock)
       expect(school.motions!.value[0].x).toBe(fishClock)
       expect(school.motions!.value[0].y).toBe(0)
@@ -1668,9 +1740,29 @@ describe('Fishing Overhaul meshes', () => {
         expect(water.clock!.value).toBe(waterClock)
         expect(school.motions!.value[0].x).toBe(fishClock)
       }
-      camera.position.x = x-1.31
-      refresh(false)
+      // The tank fits inside the projection of the closed rear shutter.
+      camera.position.set(-4.625,land.level+1.6,10.7)
+      session.viewingTank = false
+      const shutter=session.fixtures.window
+      shutter.reset(false)
+      for(let i=0;i<4;i++) refresh(true)
+      expect(tank.group.visible).toBe(false)
+      expect(water.clock!.value).toBe(waterClock)
+      expect(school.motions!.value[0].x).toBe(fishClock)
+      shutter.open=true
+      shutter.step(.26,camera.position,[])
+      refresh(true)
+      expect(tank.group.visible).toBe(true)
+      shutter.reset(true)
+      for(let i=0;i<3;i++) refresh(true)
+      expect(tank.group.visible).toBe(true)
+      expect(water.clock!.value).toBeGreaterThan(waterClock)
       expect(school.motions!.value[0].x).toBeGreaterThan(fishClock)
+      shutter.reset(false)
+      camera.position.copy(center)
+      camera.position.x -= 1.31
+      refresh(false)
+      expect(tank.group.visible).toBe(true)
     } finally {
       vi.unstubAllGlobals()
       tank.dispose()

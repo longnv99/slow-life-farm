@@ -255,6 +255,7 @@ test('FISH-05 individual protection and deposit survive reload before Keep', { t
   const release = button(page,'Thả cá ×1')
   const deposit = button(page,'Cất vào kho')
   const favorite = button(page,'Yêu thích')
+  await expect(page.locator('.stock-foot .balance')).toContainText('Cất vào kho · Thả cá')
   for (const [a,b] of [[release,deposit],[favorite,picker]] as const) {
     const left = (await a.boundingBox())!
     const right = (await b.boundingBox())!
@@ -286,6 +287,52 @@ test('FISH-05 individual protection and deposit survive reload before Keep', { t
   const kept = decodeWorld(await snapshot(reader)).data
   expect(kept.specimens).toEqual([...saved.specimens,{ ...guppy, location:'bag' }])
   expect(kept.fishHistory).toEqual([...kept.specimens].reverse())
+  expect(errors).toEqual([])
+})
+
+test('FISH-05 mixed legacy and identified fish ignore a second touch after saving', {tag:'@cloud'}, async ({page})=>{
+  const reader = await saveReader(page)
+  const f = createFarm()
+  f.journal.carp = {count:1,kept:1,consumed:0,cm:60,kg:4}
+  const carp = makeSpecimen(2,'09.1',30,expectedWeight(9,30),11,'morning','clear',0)
+  const guppy = makeSpecimen(3,'01.2',3.2,expectedWeight(1,3.2),14,'dusk','afterRain',0)
+  f.inventory.lettuce = 19*99
+  f.inventory.carp = 2
+  f.specimens = [{...carp,location:'bag'}]
+  f.journal = record(f.journal,{id:2,species:'carp',cm:carp.cm,kg:carp.grams/1000,specimen:carp})
+  f.journal = journalAction(f.journal,carp,'bag')
+  f.pendingCatch = {id:3,species:'fish1',cm:guppy.cm,kg:guppy.grams/1000,specimen:guppy}
+  f.journal = record(f.journal,f.pendingCatch)
+  f.fishHistory = fishHistory(f.specimens,guppy)
+  expect(validFarm(f)).toBe(true)
+  const errors = await open(page,f)
+  await button(page,'Cất đồ vào kho').click()
+  await button(page,'Cá chép và Koi').click()
+  const inventory = page.locator('.inventory')
+  // Send two detail=1 clicks 100 ms apart. Fix only the synchronous
+  // event time so a slow WebGL frame cannot stretch the tap interval.
+  async function tap(selector:string, at:number) {
+    await inventory.locator(selector).evaluate((el,now)=>{
+      if (el.matches(':disabled')) throw Error('Tap target still disabled')
+      Object.defineProperty(performance,'now',{configurable:true,value:()=>now})
+      try { el.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1})) }
+      finally { Reflect.deleteProperty(performance,'now') }
+    },at)
+    await expect(inventory).toHaveAttribute('aria-busy','false')
+  }
+  await tap('.favorite-fish',1000)
+  await expect(button(page,'Bỏ yêu thích')).toBeEnabled()
+  await tap('.favorite-fish',1100)
+  await expect(button(page,'Bỏ yêu thích')).toBeEnabled()
+  await tap('.stock-foot button.primary',1200)
+  await expect(inventory.locator('.fish-picker')).toHaveCount(0)
+  await expect(button(page,'Cất vào kho')).toBeEnabled()
+  await tap('.stock-foot button.primary',1300)
+  const saved = decodeWorld(await snapshot(reader)).data
+  expect(saved.specimens).toEqual([{...carp,location:'storage',favorite:true}])
+  expect(saved.inventory.carp).toBe(1)
+  expect(saved.storage.carp).toBe(1)
+  expect(saved.pendingCatch).toEqual(f.pendingCatch)
   expect(errors).toEqual([])
 })
 
