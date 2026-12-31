@@ -1,14 +1,8 @@
 """Build editable fish cages in Blender. Modelling units run from snout 0 to tail 100."""
-import importlib
-from pathlib import Path
-import sys
 
 import bpy
 import bmesh
 
-STUDIO = Path(__file__).resolve().parent
-sys.path.insert(0, str(STUDIO))
-sys.dont_write_bytecode = True
 
 
 class Model:
@@ -64,19 +58,3 @@ class Model:
             face.use_smooth = True
         assert not mesh.validate()
         return mesh
-
-
-def create(name, low):
-    model = Model()
-    importlib.import_module(name).build(model, low)
-    mesh = model.mesh(name)
-    mesh.calc_loop_triangles()
-    print(name, 'low' if low else 'high', len(mesh.vertices), 'vertices,',
-          len(mesh.loop_triangles), 'triangles')
-    return mesh, model
-
-
-if __name__ == '__main__':
-    for module in sys.argv[sys.argv.index('--')+1:]:
-        for simple in (False, True):
-            create(module, simple)

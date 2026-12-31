@@ -1,47 +1,9 @@
 import {
-  BufferAttribute, BufferGeometry, DoubleSide, Matrix4, Mesh, ShaderMaterial, Vector3, Vector4, type Ray, type Texture,
+  BufferGeometry, DoubleSide, Matrix4, Mesh, ShaderMaterial, Vector3, Vector4, type Ray, type Texture,
 } from 'three'
 import { sculpt } from './sculpt'
-import { anatomy } from './anatomy'
 import { tankLimit } from '../../fishing/aquarium'
 import { expectedWeight } from '../../fishing/catalog'
-
-// One buffer per LOD and one draw for the school, even for completely
-// different silhouettes. Rebuild only on a change of occupants.
-function join(forms: string[], coarse: boolean, models?: ArrayBuffer) {
-  const shapes = new Map<string, BufferGeometry>()
-  const parts = forms.map(id => {
-    if (!shapes.has(id)) shapes.set(id, (models && sculpt(models,id,coarse)) ?? anatomy(id,coarse))
-    return shapes.get(id)!
-  })
-  const vertices = parts.reduce((n,g) => n + g.attributes.position!.count, 0)
-  const geometry = new BufferGeometry()
-  for (const name of ['position','uv','color','normal','flex']) {
-    const size = name==='uv' || name==='flex' ? 2 : 3
-    const data = new Float32Array(vertices*size)
-    let offset = 0
-    for (const part of parts) {
-      const source = part.attributes[name]!.array
-      data.set(source,offset)
-      offset += source.length
-    }
-    geometry.setAttribute(name,new BufferAttribute(data,size))
-  }
-  const Index = vertices > 65535 ? Uint32Array : Uint16Array
-  const indices = new Index(parts.reduce((n,g)=>n+g.index!.count,0))
-  const slots = new Uint8Array(vertices)
-  let start = 0, offset = 0
-  for (const [i,part] of parts.entries()) {
-    const count = part.attributes.position!.count
-    slots.fill(i,start,start+count)
-    for (const j of part.index!.array) indices[offset++] = j + start
-    start += count
-  }
-  geometry.setIndex(new BufferAttribute(indices,1))
-  geometry.setAttribute('slot',new BufferAttribute(slots,1))
-  geometry.computeBoundingBox()
-  return geometry
-}
 
 export function fullness(speciesId: number, cm: number, grams: number) {
   return Math.max(.86,Math.min(1.16,Math.sqrt(grams/expectedWeight(speciesId,cm))))
@@ -144,7 +106,8 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
     mesh.visible = false
   }
   function detail(simple:boolean) {
-    mesh.geometry = simple ? coarse ??= join(ids,true,models) : full ??= join(ids,false,models)
+    if (!models) throw new Error('Fish meshes must be loaded before displaying a catch')
+    mesh.geometry = simple ? coarse ??= sculpt(models,ids,true) : full ??= sculpt(models,ids,false)
     mesh.visible = true
     return mesh.geometry.boundingBox!
   }

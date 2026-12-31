@@ -4,17 +4,23 @@ Run Blender in background with --python-exit-code 1. See docs/ASSET_MANIFEST.md.
 from pathlib import Path
 from struct import pack
 from math import radians
+import re
 import sys
+import zlib
 
 import bpy
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from model import create
+from model import Model
+import betta, lagoon, neon, ornamental, river, shubunkin, stream
 
 ASSETS = Path(__file__).resolve().parents[3] / 'src/render/aquatics'
-# One shared neon cage for all three colourways.
-MODELS = [('neon', '07.1', 15), ('shubunkin', '10.5', 32), ('betta', '17.8', 62)]
+FORMS = re.findall(r"'(\d\d\.\d+)'", (ASSETS/'tiles.ts').read_text())
+PILOT = {'07.1':neon,'07.2':neon,'07.3':neon,'10.5':shubunkin,'17.8':betta}
+FAMILIES = {form:mod for mod in (stream,lagoon,ornamental,river) for form in mod.SHAPES}
+if len(FORMS) != 90 or set(FORMS) != PILOT.keys() | FAMILIES.keys() or PILOT.keys() & FAMILIES.keys():
+    raise ValueError("Every tile must have one sculpt")
 LOD = ('Detail', 'Mobile')
 
 
@@ -65,12 +71,23 @@ def studio(destination):
     for low, name in enumerate(LOD):
         collection = bpy.data.collections.new(name)
         scene.collection.children.link(collection)
-        for j, (kind, form, tile) in enumerate(MODELS):
-            mesh, model = create(kind, bool(low))
-            obj = bpy.data.objects.new(form + ' • ' + kind.title() + ' • ' + name, mesh)
+        for tile, form in enumerate(FORMS):
+            model = Model()
+            if form in PILOT:
+                module = PILOT[form]
+                kind = module.__name__.title()
+                module.build(model, bool(low))
+            else:
+                module = FAMILIES[form]
+                kind = module.SHAPES[form]
+                module.build(model, bool(low), form)
+            mesh = model.mesh(kind)
+            obj = bpy.data.objects.new(form + ' • ' + kind + ' • ' + name, mesh)
             obj['form'] = form
             obj['mobile'] = bool(low)
-            obj.location.z = (.94, .29, -.6)[j]
+            obj.location = ((tile%10-4.5)*1.26, 0, (4-tile//10)*1.22)
+            if form.startswith('28.'):
+                obj.rotation_euler.x = 1.28
             collection.objects.link(obj)
             for part, ids in model.parts.items():
                 if ids:
@@ -90,27 +107,29 @@ def studio(destination):
                 u, v, _, _, _, fin = model.data[loop.vertex_index]
                 x = 188*(tile%10) + 5 + 178*max(0, u)
                 y = 112*(tile//10) + (81+26*v if fin else 5+66*v)
-                uv[loop.index].uv = (x/1880, 1-y/1008)
+                # Snap locally before converting to absolute single-precision UVs.
+                # A different tile must not introduce a one-bit mesh difference.
+                uv[loop.index].uv = (round(x*64)/64/1880, 1-round(y*64)/64/1008)
         collection.hide_render = bool(low)
         collection.hide_viewport = bool(low)
-    # The orthographic camera shows all three silhouettes at once.
+    # The orthographic camera shows all 90 variants at once.
     camera = bpy.data.cameras.new('Catalogue')
     camera.type = 'ORTHO'
-    camera.ortho_scale = 2.42
+    camera.ortho_scale = 13
     scene.camera = bpy.data.objects.new('Front', camera)
     scene.collection.objects.link(scene.camera)
-    scene.camera.location = (0, -5, .03)
+    scene.camera.location = (0, -11, 0)
     scene.camera.rotation_euler = (radians(90), 0, 0)
-    for z, energy, tilt in [(1.9, 140, 55), (-1.2, 55, 124)]:
+    for z, energy, tilt in [(4.7, 2300, 62), (-4.2, 950, 118)]:
         lamp = bpy.data.lights.new('Softbox', 'AREA')
-        lamp.energy, lamp.shape, lamp.size = energy, 'DISK', 3
+        lamp.energy, lamp.shape, lamp.size = energy, 'DISK', 14
         light = bpy.data.objects.new('Softbox', lamp)
         scene.collection.objects.link(light)
-        light.location = (-.7, -2.6, z)
+        light.location = (-1, -8, z)
         light.rotation_euler.x = radians(tilt)
     scene.world = bpy.data.worlds.new('Lagoon')
     scene.world.color = (.011, .061, .075)
-    scene.render.resolution_x, scene.render.resolution_y = 1200, 1800
+    scene.render.resolution_x, scene.render.resolution_y = 3000, 2700
     for area in bpy.context.screen.areas:
         if area.type == 'VIEW_3D':
             space = area.spaces.active
@@ -118,14 +137,15 @@ def studio(destination):
             space.overlay.show_overlays = False
             space.shading.type = 'MATERIAL'
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(destination.resolve()))
+    bpy.ops.wm.save_as_mainfile(filepath=str(destination.resolve()), compress=True)
 
 
-def encode(mesh, tile):
+def encode(mesh, tile, form):
     # Index by packed vertex, splitting any UV seams made while editing.
     mesh.calc_loop_triangles()
     uv = mesh.uv_layers['Scales'].data
     a = mesh.attributes
+    flex_scale = 16 if form.startswith('28.') else 63
     indices = []
     vertices = {}
     for tri in mesh.loop_triangles:
@@ -145,20 +165,35 @@ def encode(mesh, tile):
             b = pack('<3h3b3B2H2b', *(round(q*30000) for q in (x,z,-y)),
                      *(round(n*127) for n in (nx,nz,-ny)),
                      *(round(c*255) for c in color[:3]), tx, ty,
-                     round(63*a['Flex'].data[i].value), round(relief*127 if relief < 0 else relief))
+                     round(flex_scale*a['Flex'].data[i].value), round(relief*127 if relief < 0 else relief))
             indices.append(vertices.setdefault(b, len(vertices)))
-    return pack('<HH', len(vertices), len(indices)) + b''.join(vertices) + pack('<%dH' % len(indices), *indices)
+    # Attribute planes improve Deflate's match length, especially for plain
+    # vertex colours. Adjacent triangle indices use small signed differences.
+    raw = b''.join(vertices)
+    delta = [(v-p) & 65535 for v,p in zip(indices,[0]+indices)]
+    idx = pack('<%dH' % len(delta), *delta)
+    planes = b''.join(raw[i::18] for i in range(18)) + idx[::2] + idx[1::2]
+    blob = zlib.compress(planes, 9)
+    print(form, len(vertices), 'vertices', len(indices)//3, 'triangles', len(blob), 'bytes')
+    return pack('<HHI',len(vertices),len(indices),len(blob)) + blob
 
 
 def export(destination):
-    # Keep full and mobile records adjacent. No Blender dependency in game.
-    data = bytearray(b'FIN1')
-    for _, form, tile in MODELS:
-        for name in LOD:
+    # FIN2 points directly to the requested LOD. Deduplicate only bit-identical
+    # records, so a per-form edit in Blender automatically gets its own mesh.
+    data = bytearray(b'FIN2' + bytes(8*len(FORMS)))
+    offsets = {}
+    for tile, form in enumerate(FORMS):
+        for low, name in enumerate(LOD):
             obj, = [o for o in bpy.data.collections[name].objects if o.get('form') == form]
-            data.extend(encode(obj.data, tile))
+            record = encode(obj.data, tile, form)
+            if record not in offsets:
+                offsets[record] = len(data)
+                data.extend(record)
+            i = 4+8*tile+4*low
+            data[i:i+4] = pack('<I',offsets[record])
     destination.write_bytes(data)
-    print('Wrote', destination, len(data), 'bytes')
+    print('Wrote', destination, len(data), 'bytes,', len(offsets), 'distinct LOD records')
 
 
 if __name__ == '__main__':

@@ -8,10 +8,7 @@ import {Vector3, Euler} from 'three'
 import {forms, data} from './scales.mjs'
 
 const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},appType:'custom'})
-const [{anatomy},{sculpt}]=await Promise.all([
- server.ssrLoadModule('/src/render/aquatics/anatomy.ts'),
- server.ssrLoadModule('/src/render/aquatics/sculpt.ts')
-]).finally(()=>server.close())
+const {sculpt}=await server.ssrLoadModule('/src/render/aquatics/sculpt.ts').finally(()=>server.close())
 const models=Uint8Array.from(readFileSync('src/render/aquatics/sculpt.bin')).buffer
 
 // Orthographic rasterization with a depth buffer, three samples per axis.
@@ -19,7 +16,7 @@ const W=160,H=144,S=3, bytes=Buffer.alloc(W*H*4*forms.length),Z=Array(W*H*S*S).f
 const rgba=(x,y)=>4*(x+y*W*S)
 const {min,max,round,floor,pow}=Math
 for(let f=0;f<forms.length;f++){
- const mesh=sculpt(models,forms[f],false) ?? anatomy(forms[f],false)
+ const mesh=sculpt(models,[forms[f]],false)
  const A=mesh.attributes,ray=forms[f].startsWith('28'),euler=new Euler(ray?1.28:.05,.14,.065)
  const pl=mesh.attributes.position
  const ps=Array.from({length:pl.count},(_,i)=>{

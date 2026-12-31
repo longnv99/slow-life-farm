@@ -1,18 +1,9 @@
 // Studio pigment studies. The three colourways of Paracheirodon innesi
 // share a cage but not the distribution of iridophores on the lateral line.
-const {sin, cos, floor, abs, hypot, exp, PI, max, min} = Math
-const saturate = t => max(0,min(1,t))
-const blend = (a,b,t) => a.map((v,i)=>v+(b[i]-v)*saturate(t))
-const smooth = (a,b,x) => {const q=saturate((x-a)/(b-a));return q*q*(3-2*q)}
-const pearl = [255,250,221], ink = [20,32,48], flame = [240,80,25]
-const salt = (u,v) => sin(u*91.67+v*309.11)*42904.3
+const {sin, cos, floor, abs, hypot, exp, PI} = Math
+import {mix as blend,smooth,noise} from './paint.mjs'
 const fract = a => a-floor(a)
-function noise(u,v) {
-  const x=floor(u), y=floor(v), dx=smooth(0,1,u-x), dy=smooth(0,1,v-y)
-  const row = j => fract(salt(x,j))*(1-dx)+fract(salt(x+1,j))*dx
-  return (1-dy)*row(y) + dy*row(y+1)
-}
-
+const pearl = [255,250,221], ink = [20,32,48], flame = [240,80,25]
 function neon(id,x,y) {
   const gold=id==='07.2', diamond=id==='07.3'
   let c=blend(gold?[135,76,19]:[31,42,51],gold?[255,217,115]:[91,142,146],y*2.2)

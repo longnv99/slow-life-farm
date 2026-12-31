@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { legacy } from '../legacy'
 import { describe, expect, it, vi } from 'vitest'
 import { homePose, move } from '../../src/core/preview'
@@ -249,7 +250,8 @@ it.each(['keep', 'release', 'reject'] as const)('PB-05B C11–13 same seed, five
   await session.load(async () => repo)
   const reference = new Fishing(generator(89))
   session.fishing = new Fishing(generator(89))
-  const rig = hands()
+  const models = Uint8Array.from(readFileSync('src/render/aquatics/sculpt.bin')).buffer
+  const rig = hands(null, models)
   rig.motion.reset(5)
   const camera = new PerspectiveCamera(70, 16 / 9, .04, 420)
   camera.position.set(0, 2.13, dock.z)

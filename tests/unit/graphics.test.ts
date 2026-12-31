@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs'
 import { aquariumView } from '../../src/render/aquatics/aquarium'
 import { cove } from '../../src/render/aquatics/cove'
 import { forms, makeSpecimen } from '../../src/fishing/catalog'
-import { anatomy } from '../../src/render/aquatics/anatomy'
 import { sculpt } from '../../src/render/aquatics/sculpt'
 import { tileFor } from '../../src/render/aquatics/tiles'
 import { shoal } from '../../src/render/aquatics/shoal'
@@ -1682,20 +1681,25 @@ describe('Fishing Overhaul meshes', () => {
   it('gives all 90 forms a distinct tile, finite anatomy and a cheaper LOD', () => {
     const models = loadModels()
     const tiles = new Set<number>()
-    const authored = new Set(['07.1','07.2','07.3','10.5','17.8'])
+    // The three accepted pilot shapes keep their budgets. Every other Low
+    // mesh is below the previous minimum of 344 triangles across the catalogue.
+    const pilot = new Map([['07.1',346],['07.2',346],['07.3',346],['10.5',370],['17.8',363]])
     for (const {formId} of forms) {
       const tile = tileFor(formId)
       tiles.add(tile)
       const load = (coarse: boolean) => {
-        const mesh = sculpt(models, formId, coarse)
-        expect(Boolean(mesh)).toBe(authored.has(formId))
-        const original = anatomy(formId, coarse)
-        if (!mesh) return original
-        expect(mesh.index!.count).toBeLessThan(original.index!.count)
+        const mesh = sculpt(models, [formId], coarse)
+        const limit = coarse ? pilot.get(formId) ?? 340
+          : formId.startsWith('28.') ? 1521
+          : formId.startsWith('10.') || formId.startsWith('17.') ? 2250 : 2077
+        expect(mesh.index!.count / 3, formId).toBeLessThanOrEqual(limit)
+        const bend = mesh.attributes.flex!
+        if (formId.startsWith('28.')) {
+          expect(bend.array.some((v,i) => i%2===0 && v>6)).toBe(true)
+        }
         expect(mesh.attributes.normal!.itemSize).toBe(3)
         expect(mesh.attributes.color!.itemSize).toBe(3)
         expect(mesh.attributes.flex!.array.some((v, i) => i % 2 === 0 && v !== 0)).toBe(true)
-        original.dispose()
         return mesh
       }
       const full = load(false)
@@ -1726,6 +1730,41 @@ describe('Fishing Overhaul meshes', () => {
       }
     }
     expect(tiles.size).toBe(90)
+  })
+
+  it('keeps shared colourways in their own tiles and offsets indices across a mixed full tank', () => {
+    const models = loadModels()
+    const forms = [
+      '01.1','01.2','01.3','02.1','02.2','03.1','03.2','03.3','04.2','06.1',
+      '06.2','12.1','12.2','12.3','14.1','14.2','14.3','15.1','19.1','23.1',
+    ]
+    const table = new DataView(models)
+    const offset = (id: string) => table.getUint32(8+8*tileFor(id),true)
+    expect(offset('01.2')).toBe(offset('01.3'))
+    expect(offset('01.1')).not.toBe(offset('01.2'))
+    const school = shoal(null,models)
+    school.reset(forms)
+    for (const coarse of [true,false]) {
+      school.detail(coarse)
+      const g = school.mesh.geometry
+      const slot = g.attributes.slot!, uv = g.attributes.uv!
+      const indices = g.index!.array
+      expect(indices.length / 3).toBeLessThanOrEqual(coarse ? 5800 : 34000)
+      expect(g.groups).toHaveLength(0)
+      expect(new Set(slot.array).size).toBe(forms.length)
+      expect(indices.every((v,i) => v<slot.count && slot.getX(v)===slot.getX(indices[i-i%3]!))).toBe(true)
+      const painted = new Set<number>()
+      for (let i=0; i<slot.count; i++) {
+        const u=uv.getX(i), v=uv.getY(i)
+        if (u<0) continue
+        const id=slot.getX(i)
+        if (Math.floor(10*u)+10*Math.floor(9*(1-v)) !== tileFor(forms[id]!))
+          throw Error('Colourway in wrong tile '+forms[id])
+        painted.add(id)
+      }
+      expect(painted.size).toBe(20)
+    }
+    school.dispose()
   })
 
   it('shares both geometry levels and one material for 20 fish and releases both buffers', () => {

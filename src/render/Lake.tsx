@@ -174,7 +174,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     return map
   }, [atlas])
   useEffect(() => () => skin.dispose(), [skin])
-  const tank = useMemo(() => aquariumView(coveData!,skin,models), [coveData,skin,models])
+  const tank = useMemo(() => aquariumView(coveData!,skin,models!), [coveData,skin,models])
   useEffect(() => () => tank.dispose(), [tank])
   useLayoutEffect(() => {
     session.pickFish = tank.pick

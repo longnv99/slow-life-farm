@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>85 biến thể cá · Slow Life</title>
+<style>
+@import url(../../../../src/ui/cozy/fonts.css);
+:root{color-scheme:light;--ink:#133c36;--sand:#f7f3e8;--line:#d4cebc}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1380px;background:var(--sand);color:var(--ink);font:500 clamp(15px,1.5vw,17px)/1.55 Mali,sans-serif;padding:clamp(12px,3vw,40px)}
+header,nav,.bar,.caption{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(24px,3.3vw,42px);line-height:1.22}
+h2{font-size:1.25em;margin-right:auto}
+.caption{margin:21px 0 12px}
+button,a,select,summary{font:600 1em/1.25 Mali,sans-serif;color:inherit;cursor:pointer}
+button,a,select{padding:8px 15px;border:1px solid var(--line);border-radius:14px;background:#fffdf7;min-height:44px;text-decoration:none}
+a{display:inline-flex;align-items:center}
+select{max-width:100%}
+button[aria-pressed="true"],button:hover,a:hover{color:#fff9df;background:var(--ink);border-color:var(--ink)}
+nav,.bar{gap:7px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{background:#0d3341;border-radius:21px;overflow:hidden;min-width:0;position:relative}
+img,canvas{width:100%;display:block;background:radial-gradient(ellipse at 47% 0,#2b646b,#154354 60%,#103646)}
+figcaption{position:relative;display:flex;justify-content:space-between;align-items:center;padding:9px 15px;gap:8px;color:#cde7e3;font-weight:700;line-height:1.35}
+figure+figure figcaption{color:#ffe0a2}
+figcaption span{font-weight:500;color:#e7f0e7;font-size:.88em}
+#note{margin:12px 0 20px}
+section,details{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+summary{font-size:1.18em}
+.bar{margin:14px 0}
+#variants{flex:1;min-width:0}
+#model{height:clamp(240px,44vw,520px);border-radius:18px;cursor:grab;touch-action:none}
+#model:active{cursor:grabbing}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.scroll{overflow:auto;margin:6px 0 14px}
+[hidden]{display:none!important}
+@media(max-width:940px){.pair.game{grid-template-columns:1fr}.bar #variants{flex:1 1 100%}nav button{flex:auto}}
+@media(max-width:650px){.pair{grid-template-columns:1fr}header{margin-top:4px;margin-bottom:10px}.caption{margin:12px 0 8px}button,a,select{padding:7px 10px}#mode{flex:auto}figure{border-radius:16px}figcaption{padding:6px 12px}h1{width:100%}}
+
+#pick{flex:1 1 260px;min-width:0}
+#browse{display:flex;align-items:center;max-width:100%;flex:1 1 420px;gap:7px}
+#browse button,#turn :is(#prev,#next){width:44px;padding:0;flex:none}
+#count{color:#406758;font-variant-numeric:tabular-nums}
+.clip{aspect-ratio:78/49;overflow:hidden;background:radial-gradient(ellipse at 47% 0,#2b646b,#154354 60%,#103646)}
+img{background:none}
+.pair:not(.game) img{width:200%;transform:translateY(var(--shift,0))}
+.pair:not(.game) figure+figure img{transform:translate(-50%,var(--shift,0))}
+.game .clip{aspect-ratio:auto}
+#choices{padding-bottom:14px;border-bottom:1px solid var(--line)}
+#name{flex:1}
+@media(max-width:650px){#count{font-size:14px}#name{font-size:1.1em}#browse{gap:4px}#quality{flex:1}#pick{font-size:14px;padding-inline:7px}}
+</style>
+<header>
+<h1>85 biến thể cá mới</h1>
+<nav aria-label="Xem thêm"><!-- rotate --><a href="#cost">Hiệu năng</a></nav>
+</header>
+<nav id="choices" aria-label="Chọn khung hình">
+<button>Cận cảnh</button><button>Bể 20 con</button><button>Bể 8 con</button><button>Trên tay</button>
+</nav>
+<div class="bar">
+<div id="browse">
+<button id="back" aria-label="Biến thể trước">‹</button>
+<select id="pick" aria-label="Chọn biến thể"></select>
+<button id="forward" aria-label="Biến thể tiếp">›</button>
+</div>
+<select id="quality" aria-label="Độ chi tiết"><option>Chi tiết cao</option><option>Mobile Low</option></select>
+<select id="light" aria-label="Đèn bể cá" hidden><option>Ban ngày</option><option>Đèn đêm</option></select>
+</div>
+<div class="caption">
+<h2 id="name"></h2><span id="count"></span>
+</div>
+<div class="pair">
+<figure><figcaption>Trước <span></span></figcaption><div class="clip"><img alt="Trước"></div></figure>
+<figure><figcaption>Sau · Blender <span></span></figcaption><div class="clip"><img alt="Sau"></div></figure>
+</div>
+<p id="note" aria-live="polite"></p>
+<!-- turn -->
+<section id="cost">
+<h2>20 con trong bể · Mobile Low</h2>
+<p>Cùng một save có 20 biến thể trong đợt này, 89,1/100 điểm. Cả đàn dùng chung một lượt vẽ. Tính cả bể và kính là ba lượt vẽ khi ngắm.</p>
+<div class="scroll"><table>
+<thead><tr><th>Chỉ số</th><th>Trước</th><th>Sau</th></tr></thead>
+<tbody>
+<tr><td>Tam giác của đàn</td><td>7.344</td><td>5.719</td></tr>
+<tr><td>Tam giác toàn bể</td><td>17.803</td><td>16.178</td></tr>
+<tr><td>Bộ đệm hình học của đàn</td><td>334.822 B</td><td>268.945 B</td></tr>
+<tr><td>Lượt vẽ toàn cảnh khi ngắm</td><td>50</td><td>50</td></tr>
+<tr><td>FPS trung bình khi ngắm</td><td>0,95</td><td>1,00</td></tr>
+<tr><td>Thời gian khung hình p95</td><td>1.183 ms</td><td>1.061 ms</td></tr>
+</tbody>
+</table></div>
+<p>Chromium 156, 844 × 390, cảm ứng giả lập. SwiftShader dựng hình trên CPU. Mỗi góc có 12 khoảng khung hình nên p95 là mẫu chậm nhất. Chưa đo trên GPU điện thoại thật.</p>
+<p>30 loài và 90 biến thể trong game đã dùng lưới Blender. Các mẫu có cùng dáng dùng chung dữ liệu. Lưới và hai ảnh tổng tăng 264.873 byte so với bản thử 5 biến thể.</p>
+</section>
+<script>
+const catalogue = [
+  ["01.1", "Cá bảy màu", "Dạng tự nhiên", 2194, 1602, 354, 288],
+  ["01.2", "Cá bảy màu", "Moscow xanh đen", 2194, 1602, 354, 288],
+  ["01.3", "Cá bảy màu", "Da rắn vàng", 2194, 1602, 354, 288],
+  ["02.1", "Cá ngựa vằn", "Sọc xanh", 2098, 1678, 354, 292],
+  ["02.2", "Cá ngựa vằn", "Đốm báo", 2098, 1678, 354, 292],
+  ["03.1", "Cá mún", "Rainbow Wag", 2098, 1634, 354, 290],
+  ["03.2", "Cá mún", "Vàng Twin Bar", 2098, 1634, 354, 290],
+  ["03.3", "Cá mún", "Xanh ánh kim", 2098, 1634, 354, 290],
+  ["04.1", "Cá đuôi kiếm", "Dạng hoang dã", 2098, 1715, 354, 287],
+  ["04.2", "Cá đuôi kiếm", "Đỏ Wagtail", 2098, 1715, 354, 287],
+  ["04.3", "Cá đuôi kiếm", "Dứa (Pineapple)", 2098, 1715, 354, 287],
+  ["05.1", "Cá tứ vân", "Sọc đen", 2098, 1634, 354, 290],
+  ["05.2", "Cá tứ vân", "Xanh rêu", 2098, 1634, 354, 290],
+  ["06.1", "Cá chuột đồng", "Đồng ánh xanh", 2262, 1682, 414, 280],
+  ["06.2", "Cá chuột đồng", "Bạch tạng", 2262, 1682, 414, 280],
+  ["08.1", "Cá rô phi vằn", "Xám ô liu", 2258, 1762, 354, 298],
+  ["08.2", "Cá rô phi vằn", "Đỏ (dòng nuôi)", 2258, 1762, 354, 298],
+  ["09.1", "Cá chép và Koi", "Chép thường", 2238, 1790, 390, 322],
+  ["09.2", "Cá chép và Koi", "Koi Kohaku", 2238, 1790, 390, 322],
+  ["09.3", "Cá chép và Koi", "Koi Doitsu Sanke", 2238, 1790, 390, 322],
+  ["09.4", "Cá chép và Koi", "Koi Showa", 2238, 1790, 390, 322],
+  ["09.5", "Cá chép và Koi", "Koi Yamabuki Ogon", 2238, 1790, 390, 322],
+  ["09.6", "Cá chép và Koi", "Koi Platinum Ogon", 2238, 1790, 390, 322],
+  ["09.7", "Cá chép và Koi", "Koi Tancho Sanke", 2238, 1790, 390, 322],
+  ["09.8", "Cá chép và Koi", "Koi Asagi", 2238, 1790, 390, 322],
+  ["10.1", "Cá vàng", "Cá vàng cam", 2530, 1790, 386, 292],
+  ["10.2", "Cá vàng", "Ranchu đỏ cam", 3046, 2014, 594, 302],
+  ["10.3", "Cá vàng", "Oranda đầu đỏ", 3206, 2150, 618, 312],
+  ["10.4", "Cá vàng", "Black Moor đen", 2674, 1942, 434, 302],
+  ["10.6", "Cá vàng", "Ryukin đỏ", 2530, 1790, 386, 292],
+  ["10.7", "Cá vàng", "Oranda nâu sô-cô-la", 3206, 2150, 618, 312],
+  ["11.1", "Cá sặc bướm", "Dạng tự nhiên", 2302, 1750, 390, 276],
+  ["11.2", "Cá sặc bướm", "Xanh cẩm thạch", 2302, 1750, 390, 276],
+  ["11.3", "Cá sặc bướm", "Vàng sọc", 2302, 1750, 390, 276],
+  ["11.4", "Cá sặc bướm", "Trắng bạc", 2302, 1750, 390, 276],
+  ["12.1", "Cá sặc mật ong", "Cam họng đen", 2302, 1750, 390, 276],
+  ["12.2", "Cá sặc mật ong", "Vàng nhạt", 2302, 1750, 390, 276],
+  ["12.3", "Cá sặc mật ong", "Cam mật ong", 2302, 1750, 390, 276],
+  ["13.1", "Cá sặc gấm", "Xanh sọc đỏ", 2302, 1750, 390, 276],
+  ["13.2", "Cá sặc gấm", "Xanh neon", 2302, 1750, 390, 276],
+  ["13.3", "Cá sặc gấm", "Đỏ lửa", 2302, 1750, 390, 276],
+  ["14.1", "Cá mây trắng", "Sọc bạc, đuôi đỏ", 2098, 1666, 354, 292],
+  ["14.2", "Cá mây trắng", "Dòng vàng", 2098, 1666, 354, 292],
+  ["14.3", "Cá mây trắng", "Meteor vây dài", 2098, 1666, 354, 292],
+  ["15.1", "Cá cánh buồm", "Váy đen", 2122, 1738, 378, 284],
+  ["15.2", "Cá cánh buồm", "Hồng huỳnh quang", 2122, 1738, 378, 284],
+  ["15.3", "Cá cánh buồm", "Xanh lá huỳnh quang", 2122, 1738, 378, 284],
+  ["15.4", "Cá cánh buồm", "Tím huỳnh quang", 2122, 1738, 378, 284],
+  ["16.1", "Cá đuôi cờ", "Sọc đỏ xanh", 2302, 1718, 390, 276],
+  ["16.2", "Cá đuôi cờ", "Bạch tạng", 2302, 1718, 390, 276],
+  ["16.3", "Cá đuôi cờ", "Xanh đuôi đỏ", 2302, 1718, 390, 276],
+  ["17.1", "Cá betta", "Halfmoon cam", 2518, 2006, 406, 338],
+  ["17.2", "Cá betta", "Halfmoon Plakat ngọc", 2518, 2006, 406, 338],
+  ["17.3", "Cá betta", "Trắng vây dài", 2518, 2006, 406, 338],
+  ["17.4", "Cá betta", "Delta đỏ viền trắng", 2518, 2006, 406, 338],
+  ["17.5", "Cá betta", "Plakat đỏ", 2518, 2006, 406, 338],
+  ["17.6", "Cá betta", "Halfmoon vàng", 2518, 2006, 406, 338],
+  ["17.7", "Cá betta", "Super Delta tím", 2518, 2006, 406, 338],
+  ["18.1", "Cá thần tiên", "Bạc sọc đen", 2142, 2000, 390, 326],
+  ["18.2", "Cá thần tiên", "Marble vàng đen", 2142, 2000, 390, 326],
+  ["18.3", "Cá thần tiên", "Sunset Blushing", 2142, 2000, 390, 326],
+  ["18.4", "Cá thần tiên", "Gold Pearlscale", 2142, 2000, 390, 326],
+  ["19.1", "Cá phượng hoàng", "Vàng đốm lam", 2258, 1718, 354, 288],
+  ["19.2", "Cá phượng hoàng", "Electric Blue", 2258, 1718, 354, 288],
+  ["19.3", "Cá phượng hoàng", "Gold", 2258, 1718, 354, 288],
+  ["20.1", "Cá cầu vồng Boesemani", "Xanh lam và vàng cam", 2098, 1782, 354, 290],
+  ["21.1", "Cá chạch hề", "Cam sọc đen", 2238, 1602, 390, 296],
+  ["22.1", "Cá trắm cỏ", "Vảy bạc ánh ô liu", 2098, 1602, 354, 290],
+  ["23.1", "Cá thủy tinh", "Thân trong suốt", 2078, 1622, 366, 278],
+  ["24.1", "Cá đĩa", "Lam vân ngọc", 2302, 1944, 390, 320],
+  ["24.2", "Cá đĩa", "Xanh Japurá", 2302, 1944, 390, 320],
+  ["24.3", "Cá đĩa", "Lam nhạt · lai", 2302, 1944, 390, 320],
+  ["24.4", "Cá đĩa", "Đỏ vân trắng · lai", 2302, 1944, 390, 320],
+  ["25.1", "Cá tỳ bà Zebra", "Sọc đen trắng", 2238, 1706, 390, 300],
+  ["26.1", "Cá Oscar", "Xám đốm đen", 2258, 1730, 354, 296],
+  ["26.2", "Cá Oscar", "Đen cam", 2258, 1730, 354, 296],
+  ["26.3", "Cá Oscar", "Bạch tạng cam", 2258, 1730, 354, 296],
+  ["27.1", "Cá hồi vân", "Bạc sọc hồng", 2122, 1646, 378, 294],
+  ["27.2", "Cá hồi vân", "Hồi vân vàng", 2122, 1646, 378, 294],
+  ["28.1", "Cá đuối mắt công", "Đốm trên nền sẫm", 1522, 1502, 344, 268],
+  ["28.2", "Cá đuối mắt công", "Đốm trên nền cát", 1522, 1502, 344, 268],
+  ["29.1", "Cá rồng châu Á", "Thanh long", 2398, 1710, 390, 306],
+  ["29.2", "Cá rồng châu Á", "Kim long", 2398, 1710, 390, 306],
+  ["29.3", "Cá rồng châu Á", "Huyết long", 2398, 1710, 390, 306],
+  ["30.1", "Cá hải tượng long", "Xám viền đỏ", 2258, 1670, 354, 298]
+]
+
+const $ = id => document.getElementById(id)
+const source = file => file
+const pick = $('pick'), quality = $('quality'), light = $('light')
+const nav = [...$('choices').children], pair = document.querySelector('.pair')
+for(const [id,species,form] of catalogue) pick.add(new Option(id+' · '+species+' · '+form,id))
+pick.value='09.4'
+let active=0
+function show(index) {
+  active=index
+  const [id,species,form,...tri]=catalogue[pick.selectedIndex]
+  const tank=index===1||index===2
+  const low=quality.selectedIndex
+  const night=light.selectedIndex
+  $('browse').hidden=quality.hidden=index!==0
+  light.hidden=!tank
+  nav.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===active)))
+  const label=[species+' · '+form,'Bể 20 con · Mobile Low','Bể 8 con · Desktop High','Cá thần tiên · Marble vàng đen'][index]
+  $('name').textContent=label
+  $('count').textContent=[(pick.selectedIndex+1)+' / '+catalogue.length,'89,1 / 100 điểm','78 / 100 điểm','9 cm · 14,7 g'][index]
+  const frame=['',night?'night-twenty':'low-twenty',night?'night-display':'display','18.2'][index]
+  pair.classList.toggle('game',index!==0)
+  pair.style.setProperty('--shift',low?'-50%':'0%')
+  for(const [j,figure] of [...pair.children].entries()){
+    figure.querySelector('span').textContent=index===0 ? tri[low*2+j].toLocaleString('vi')+' tam giác' : ''
+    const img=figure.querySelector('img')
+    img.src=source((index===0 ? id : (j?'after-':'before-')+frame)+'.webp')
+    img.alt=(j?'Sau · ':'Trước · ')+label
+  }
+  $('note').textContent=index===0?
+    'Hai ảnh dùng bộ dựng hình của game, cùng góc máy, ánh sáng và nhịp bơi. Năm biến thể đã duyệt trong bản thử giữ nguyên.':
+    tank?'Ảnh chụp trong game với cùng save, cỡ dễ ngắm và góc máy. Cá bơi tự do nên vị trí có thể khác nhau.':
+    'Ảnh chụp trực tiếp trong game. Lưới trên tay và ảnh trong thẻ kết quả dùng cùng mẫu cá.'
+}
+nav.forEach((button,i)=>button.onclick=()=>show(i))
+pick.onchange=quality.onchange=light.onchange=()=>show(active)
+for(const [key,step] of [['back',-1],['forward',1]]) {
+  $(key).onclick=()=>{
+    pick.selectedIndex=(pick.selectedIndex+step+catalogue.length)%catalogue.length
+    show(0)
+  }
+}
+show(0)
+</script>
+<!-- interactive -->
+</html>

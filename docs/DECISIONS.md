@@ -974,4 +974,6 @@ Trong [nhật ký cá](evidence/fishing-c/journal/README.md), mỗi ô chỉ có
 
 [Thử ba mẫu cá trong Blender](evidence/fishing-c/blender/README.md). Dùng lưới tự dựng và hai mức chi tiết riêng cho neon 07.1–07.3, Shubunkin 10.5 và Betta 17.8. Đóng gói một tệp chỉ mục và dữ liệu đỉnh. Dùng lại vật liệu, hoạt ảnh và đường vẽ chung với 85 dạng còn lại. Giữ ảnh đại diện đồng bộ bằng cách dựng từ cùng lưới và bảng màu. Chờ đánh giá hình và máy thật trước khi cân nhắc làm thêm loài.
 
+Sau khi chủ dự án duyệt bản thử, đã [chuyển 85 biến thể còn lại sang Blender](evidence/fishing-c/school/README.md). Mỗi biến thể có lưới Detail và Mobile chỉnh được độc lập. Các bản ghi giống nhau dùng chung dữ liệu khi xuất. Tách các khối nén theo mức chi tiết để giải mã trực tiếp vào bộ đệm của đàn. Giữ một lượt vẽ đàn và kích thước hai atlas, bỏ đường dựng hình cũ. Không đổi mô phỏng hay save.
+
 [QA có lọc và số đo](evidence/fishing-c/README.md) theo chỉ đạo riêng cho phiên này, kể cả bước D. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên thiết bị thật. Giữ nguyên các gate và tồn đọng trước đây.
