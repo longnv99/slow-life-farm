@@ -12,8 +12,8 @@ import { targetAt, travel, walkable } from '../../src/world/navigation'
 const snap = (data: Farm) => ({ schemaVersion:worldVersion, data, revision:4, savedAt:2 })
 const aim = (i:number) => {
   const {x,z} = anchors[i]!
-  return { ...homePose(), x:i<5?3.9:x, z:i<5?z:8.43, yaw:i<5?-Math.PI/2:Math.PI,
-    pitch:Math.atan2(-.6,i<5?.68:.97) }
+  return { ...homePose(), x:i<2?3.9:x, z:i<2?z:8.43, yaw:i<2?-Math.PI/2:Math.PI,
+    pitch:Math.atan2(-.6,i<2?.68:.97) }
 }
 async function setup(f=createFarm()) {
   const s = new FarmSession(()=>{})
@@ -40,10 +40,10 @@ it.each(decorations)('07D H12–14 LIFE-04 %s never fits the door, fits every sl
   expect(commit).not.toHaveBeenCalled()
 })
 
-it('07D LIFE-04 filled world survives v6, can pick every object, keeps paths and door arc clear',async()=>{
+it('07D LIFE-04 filled world survives v7, can pick every object, keeps paths and door arc clear',async()=>{
   const {s,commit} = await setup()
   const model = displayCase()
-  for (const [i,id] of decorations.entries()) {
+  for (const [i,id] of decorations.slice(0, slots.length).entries()) {
     expect(s.lift(id)).toBe(true)
     s.decor.aim(aim(i),s.layout,s.obstacles,true)
     const piece = model.update(s)!
@@ -55,12 +55,12 @@ it('07D LIFE-04 filled world survives v6, can pick every object, keeps paths and
     expect(s.place(aim(i))).toBe('')
     await s.flush()
   }
-  expect(commit).toHaveBeenCalledTimes(12)
+  expect(commit).toHaveBeenCalledTimes(slots.length)
   const {s:loaded} = await setup(importWorld(exportWorld(snap(s.farm))).data)
-  expect(loaded.layout).toEqual(decorations.map((id,i)=>({id,slot:slots[i],rotation:90})))
+  expect(loaded.layout).toEqual(decorations.slice(0, slots.length).map((id,i)=>({id,slot:slots[i],rotation:90})))
   expect(loaded.fixtures.door.toggle(homePose(),[])).toBe(true)
   loaded.fixtures.door.reset(true)
-  for (const [i,id] of decorations.entries())
+  for (const [i,id] of decorations.slice(0, slots.length).entries())
     {
       const pose = aim(i)
       const b = proxy(loaded.layout[i]!)
@@ -86,7 +86,7 @@ it('07D LIFE-04 filled world survives v6, can pick every object, keeps paths and
   expect(loaded.decor.reason).toContain('đã có')
   expect(loaded.place(aim(7),true)).toBeTruthy()
   await loaded.flush()
-  expect(loaded.layout).toHaveLength(11)
+  expect(loaded.layout).toHaveLength(slots.length - 1)
 })
 
 it('07D H14 rechecks range, occlusion and original after write failure', async()=>{
@@ -178,5 +178,28 @@ it('VA-08A legacy v6 with all shelves full stays readable in each orientation',a
       for(const touch of [false,true])expect(targetAt(pose,s.targets(),touch)?.id).toBe(b.id)
     }
     expect(commit).not.toHaveBeenCalled()
+  }
+})
+
+it('Aquarium C leaves both original end caps and an 84.5 cm aisle with separate interaction targets', async()=>{
+  const {s} = await setup()
+  const {bodies} = await import('../../src/world/layout')
+  const {Interaction} = await import('../../src/world/interaction')
+  const tank = bodies.find(b=>b.id==='aquarium')!
+  const sofa = bodies.find(b=>b.id==='sofa')!
+  expect(tank.x-tank.w/2-sofa.x-sofa.w/2).toBeCloseTo(.845)
+  expect(anchors[0]).toMatchObject({slot:'snap-01',x:4.64,z:5.66})
+  expect(anchors[1]).toMatchObject({slot:'snap-05',x:4.64,z:7.7})
+  expect(anchors[2]).toMatchObject({slot:'snap-06',z:9.4})
+  expect(anchors[2]!.x).toBeCloseTo(-4.52, 12)
+  for (const touch of [false,true]) {
+    const pose = {...homePose(), x:3.9,z:6.65,yaw:-Math.PI/2,pitch:-.75}
+    const hand = new Interaction(s)
+    const open = vi.spyOn(s,'visit')
+    hand.update(pose,undefined,1/60,false,false,touch)
+    expect(hand.target?.id).toBe('aquarium')
+    hand.update(pose,'act',1/60,true,false,touch)
+    expect(open).toHaveBeenCalledWith('aquarium')
+    open.mockRestore()
   }
 })

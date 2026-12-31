@@ -15,7 +15,7 @@ export type Item = {
   tags: readonly string[]
 }
 
-const fishPrices = { tilapia: 6, carp: 9, grass: 12, trout: 16 }
+const fishPrices: Partial<Record<FishId, number>> = { tilapia: 6, carp: 9, grass: 12, trout: 16 }
 const registry = new Map<string, Item>()
 function register(item: Omit<Item, 'stackLimit'>) {
   const { id, buy, sell } = item
@@ -59,7 +59,7 @@ for (const id of ids)
     category: 'fish',
     icon: id,
     buy: null,
-    sell: fishPrices[id],
+    sell: fishPrices[id] ?? null,
     tags: ['fish'],
   })
 

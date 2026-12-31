@@ -64,6 +64,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
         await shot('fish-menu')
       }
       await pick('Nấu món này')
+      if (id==='grilledFish') await pick('Xác nhận')
       await expect(meal(page)).toContainText(meals[id].verb)
       await page.waitForTimeout(meals[id].seconds*510)
       await shot(id)
@@ -133,6 +134,7 @@ test('07C H09 H10 missing ingredients, pause, reload mid-action and aborted save
     await button(page,'Cá nướng').click()
     await page.getByLabel('Loài cá').selectOption('carp')
     await button(page,'Nấu món này').click()
+    await button(page,'Xác nhận').click()
     await expect(meal(page)).toContainText('Nướng cá')
   }
   await start()
@@ -190,6 +192,7 @@ test('07C H10 first and repeated cooking @performance',async ({page},info) => {
     await button(page,'Súp rau').click()
     const samples = measureScene(page,5100)
     await button(page,'Nấu món này').click()
+    await button(page,'Xác nhận').click()
     await expect(meal(page)).toContainText('+1 vào túi')
     const stats = await samples
     console.log(pass,stats)

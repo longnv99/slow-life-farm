@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createFarm } from '../../src/farm/farm'
 import type { PlayRequest } from '../../src/ui/play'
+import { ids } from '../../src/fishing/config'
 import { record } from '../../src/fishing/journal'
 import { importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
 import { defaultControls } from '../../src/input/controls'
@@ -142,7 +143,7 @@ test('07B SAVE-01 aborted v5 Keep leaves original intact, reload credits exactly
   await page.reload()
   await enterPlay(page)
   const saved = (await snapshot(reader))!
-  expect(saved.schemaVersion).toBe(6)
+  expect(saved.schemaVersion).toBe(worldVersion)
   expect(saved.data.inventory.carp).toBe(2)
   expect(saved.data.storage.carp).toBe(1)
   expect(saved.data.journal.carp).toEqual({ ...worldV5.snapshot.data.journal.carp, kept: 4, consumed: 0 })
@@ -283,6 +284,7 @@ for (const touch of [false, true])
       ] as const) {
         await use(item)
         await use('Bán · ' + price + ' xu')
+        if(item==='Chép') await use('Xác nhận')
         await expect(receipt).toContainText('Đã bán 1')
       }
       await expect(page.locator('.stock-title')).toContainText('98 xu')
@@ -1037,7 +1039,7 @@ test('UI-03 I01 I04 A14 full catalogue and summary keep focus and preview', {tag
   const farm = createFarm()
   farm.pendingCatch = {id:1,species:'carp',kg:2,cm:40}
   farm.journal = record({}, farm.pendingCatch)
-  const exempt = ['tilapia','trout','carp','grass','tomato','salad']
+  const exempt = [...ids,'tomato','salad']
   for (const key in farm.inventory) if (!exempt.includes(key)) farm.inventory[key] = 5
   const errors = await open(page, farm)
   const before = await snapshot(page)

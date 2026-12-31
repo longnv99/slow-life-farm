@@ -63,6 +63,10 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### Fishing Overhaul & Cabin Aquarium · D172
+
+Nền `0cb1862` trên main sau PR #55. Đã ghép dữ liệu đủ 90 dạng, vòng câu, giao dịch theo cá thể, sổ và world v7. Đã đặt bể 120 × 45 × 45 cm tại vị trí C trong cabin và tách kệ cạnh sofa. Xem [quy tắc chơi](FISHING.md), [quyết định](DECISIONS.md#d172), [ảnh thực tế, số đo và QA](evidence/fishing-c/README.md). Chỉ chạy T1/P0 theo bộ lọc và đo chẩn đoán trong cabin. Hai cấp nghiệm thu PARTIAL. Chưa kiểm máy thật.
+
 ### 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](../phases/13.6-rustic-wood-signage.md) · [D171](DECISIONS.md#d171) · [Ảnh và chi phí](evidence/13.6/refinement/README.md). Đã thay 15 biển, chi tiết bến câu, lan can, hàng rào và vật liệu mặt ngoài. Rà PR #54 theo bốn ảnh mẫu, chỉnh dáng biển, cá nhảy, hai vòng dây, nắp vát và màu tay vịn. [Đèn bến](evidence/13.6/dock-lamp/README.md) đặt thẳng trên trụ thứ sáu, giữ chụp vintage và độ cao cũ. T1/P0 targeted trên nền `3fb9e9a`. Hai cấp PARTIAL, chờ duyệt hình và kiểm máy thật.

@@ -455,6 +455,9 @@ export class Interaction {
     } else if (session && body?.id === 'black-cat') {
       this.remaining = 0
       session.visit('cat')
+    } else if (session && body?.id === 'aquarium') {
+      this.remaining = 0
+      session.visit('aquarium')
     } else if (session && body === radioBody) {
       session.visit('radio')
     } else if (session && body && (body.kind === 'fixture' || body.kind === 'bench' || body.kind === 'bed' || teaTables.includes(body))) {
@@ -582,7 +585,7 @@ export class Interaction {
     const seed = this.supply === 'fertilizer' ? 'Bón phân' : 'Gieo ' + crops[this.supply].name.toLowerCase()
     const objects = this.farm?.fixtures
     const held = this.farm?.decor.held
-    const action = body && shelves.includes(body) ? 'Trang trí' : body?.id.startsWith('decor-') ? 'Nhấc' : (body && objects?.prompt(body)) || (
+    const action = body?.id === 'aquarium' ? 'Ngắm bể cá' : body && shelves.includes(body) ? 'Trang trí' : body?.id.startsWith('decor-') ? 'Nhấc' : (body && objects?.prompt(body)) || (
       body?.id === 'kitchen' ? 'Chọn món' : body?.kind === 'stall'
         ? 'Mua bán'
         : body?.kind === 'crate'

@@ -1,4 +1,4 @@
-import { NavIcon } from './cozy/Controls'
+import { CozySelect, NavIcon } from './cozy/Controls'
 import { stacks, message as formatMessage, money, duration, coinUnit, t, display, number as formatNumber } from './i18n/messages'
 import { useCompact } from './viewport'
 import { offers, type Purchase } from '../farm/expansion'
@@ -6,6 +6,10 @@ import { species } from '../animals/config'
 import { useMemo, useRef, useState, useLayoutEffect } from 'react'
 import { balance, crops, type CropId } from '../farm/config'
 import type { FarmSession } from '../farm/session'
+import { actOnFish, legacyCount, type FishAction } from '../fishing/specimens'
+import { getForm, getSpecies, type FishSpecimen } from '../fishing/catalog'
+import { tankCost } from '../fishing/aquarium'
+import { ConfirmFish, Favorite, context, legacyName, quality, specimenLabel } from './FishDetails'
 import { ids, type FishId } from '../fishing/config'
 import { catalog, slots, type Item } from '../inventory/items'
 import { needsSeeds, relief, trade, type Order } from '../inventory/trade'
@@ -19,10 +23,10 @@ import { Dish } from './Kitchen'
 import type { RecipeId } from '../farm/homestead'
 import './inventory.css'
 
-function Art({ item, detail = false }: { item: Item; detail?: boolean }) {
+function Art({ item, detail = false, fish }: { item: Item; detail?: boolean; fish?: FishSpecimen | undefined }) {
   if (item.category === 'meal') return <Dish id={item.id as RecipeId} />
   const icon = item.icon
-  if (ids.includes(icon as FishId)) return <FishArt id={icon as FishId} />
+  if (ids.includes(icon as FishId)) return <FishArt id={icon as FishId} form={fish?.formId} />
   if (icon === 'wool' || icon === 'duckEgg' || icon === 'goatMilk')
     return (
       <svg viewBox="0 0 32 32" stroke="#755031" strokeWidth="1.3" fill="#fff9df" aria-hidden="true">
@@ -114,6 +118,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   const [expanding, expand] = useState(false)
   const [second, setSecond] = useState(!!ingredient)
   const [selected, select] = useState(initial?.id)
+  const [uid, setUid] = useState<string>()
   const [number, setNumber] = useState(String(initial?.quantity ?? 1))
   const receipt = useRef<HTMLDivElement>(null)
   const [last, setLast] = useState<{ order: Order | undefined; saved: Farm; message: string }>()
@@ -127,24 +132,46 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
   const kind = shop ? (second ? 'sell' : 'buy') : second ? 'withdraw' : 'deposit'
   const stock = kind === 'withdraw' ? farm.storage : farm.inventory
   const list = catalog.filter((item) =>
-    kind === 'buy' ? item.buy !== null : stock[item.id]! > 0 && (kind !== 'sell' || item.sell !== null),
+    kind === 'buy' ? item.buy !== null : stock[item.id]! > 0 && (kind !== 'sell' || item.sell !== null || item.category === 'fish'),
   )
   const options = expanding ? offers(farm) : []
   const option = selected === undefined ? options[0] : options.find((o) => o.id === selected)
   const item = expanding ? undefined : selected === undefined ? list[0] : list.find((i) => i.id === selected)
-  const quantity = /^\d+$/.test(number) ? Number(number) : 0
-  const order = item && ({ kind, id: item.id, quantity } satisfies Order)
+  const place = kind==='withdraw' ? 'storage' : 'bag'
+  const individuals = useMemo(()=>{
+    const bySpecies = new Map<string,FishSpecimen[]>()
+    for (const s of farm.specimens) {
+      if (s.location!==place) continue
+      const key = getSpecies(s.speciesId).key
+      const known = bySpecies.get(key)
+      if (known) known.push(s)
+      else bySpecies.set(key,[s])
+    }
+    return bySpecies
+  },[farm.specimens,place])
+  const title = (i: Item) => i.category==='fish' && !individuals.has(i.id) ? legacyName(i.id,i.name) : display(i.name)
+  const isFish = item?.category==='fish'
+  const known = isFish ? individuals.get(item.id) ?? [] : []
+  const legacy = isFish ? legacyCount(farm,item.id,place) : 0
+  const forKitchen = ingredient && ingredient===item?.id && kind==='withdraw' && uid===undefined
+  const specimen = uid==='' && legacy ? undefined : forKitchen ?
+    known.find(s=>!s.favorite && getForm(s.formId).grill) ?? (legacy ? undefined : known[0]) :
+    known.find(s=>s.uid===uid) ?? known[0]
+  const quantity = specimen ? 1 : /^\d+$/.test(number) ? Number(number) : 0
+  const order = item && ({ kind, id: item.id, quantity, ...(isFish && kind==='sell' && {confirmed:true}) } satisfies Order)
   const room = pending && canKeepCatch(farm)
   const returnLabel = room ? 'Trở lại với cá' :
     ingredient && confirmed?.kind === 'withdraw' ? 'Trở lại bếp' : undefined
-  const preview = order && !returnLabel ? trade(farm, order) : undefined
-  const price = item && (kind === 'buy' ? item.buy : kind === 'sell' ? item.sell : null)
-  const maximum = !item ? 0 : kind === 'buy' ? Math.floor(farm.money / item.buy!) : stock[item.id]!
+  const preview = order && !returnLabel ? specimen && kind!=='buy' ?
+    actOnFish(farm,specimen.uid,place,kind,true) : trade(farm, order) : undefined
+  const price = item && (kind === 'buy' ? item.buy : kind === 'sell' ? specimen?.coins ?? item.sell : null)
+  const maximum = !item ? 0 : kind === 'buy' ? Math.floor(farm.money / item.buy!) : isFish ? legacy : stock[item.id]!
   const limit = useMemo(() => item ? transferable(farm, {kind, id:item.id, quantity:1},
     Math.min(maximum, balance.slots * item.stackLimit)) : 0, [farm, kind, item, maximum])
   const ready = !busy && !session.inventoryPending && session.status === 'ready' && (!session.fishing.locked || mode === 'pending')
   function choose(id?: string, amount = 1) {
     select(id)
+    setUid(undefined)
     setNumber(String(amount))
     setLast(undefined)
   }
@@ -183,6 +210,21 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
       }
     }
     setLast({order:savedOrder, saved:session.farm, message:outcome})
+    setSending(undefined)
+  }
+  async function handleFish(action: FishAction) {
+    if (!ready || session.exchanging || !item || farm!==session.farm) return
+    const now = performance.now()
+    if (action===lastClick.current.key && now-lastClick.current.at<400) return
+    lastClick.current = {key:action,at:now}
+    setSending(farm)
+    const error = specimen ? await session.fishAction(specimen.uid,place,action,true) :
+      await session.releaseLegacy(item.id as FishId,true)
+    const text = action==='release' ? t('Đã thả') : action==='protect' ? t('Yêu thích') :
+      action==='unprotect' ? t('Bỏ yêu thích') : action==='sell' ? t('Đã bán')+' · +'+money(specimen!.coins) :
+      action==='deposit' ? t('Đã cất') : t('Đã lấy')
+    const completed = !error && (action==='withdraw' || action==='deposit' || action==='sell') ? order : undefined
+    setLast({order:completed, saved:session.farm, message:error || text})
     setSending(undefined)
   }
   const gift = needsSeeds(farm) && mode !== 'pending' && relief(farm)
@@ -266,16 +308,16 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
                   key={i.id}
                   disabled={busy}
                   selected={item === i}
-                  aria-label={i.name}
+                  aria-label={title(i)}
                   aria-description={kind === 'buy' ? money(i.buy!) : t('Số lượng') + ' ' + formatNumber(stock[i.id]!)}
-                  title={display(i.name)}
+                  title={title(i)}
                   onClick={() => choose(i.id)}
                 >
-                  <Art item={i} />
+                  <Art item={i} fish={individuals.get(i.id)?.[0]} />
                   <span>
                     {display(kind === 'buy'
                       ? money(i.buy!)
-                      : '×' + formatNumber(stock[i.id]!) + (kind === 'sell' ? ' · ' + money(i.sell!) : ''))}
+                      : '×' + formatNumber(stock[i.id]!) + (kind === 'sell' && !individuals.has(i.id) ? ' · ' + money(i.sell!) : ''))}
                   </span>
                 </Choice>
               ))}
@@ -307,8 +349,22 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
             )
           ) : item && order ? (
             <>
-              <div className="portrait"><Art item={item} detail /></div>
-              <strong>{display(item.name)}</strong>
+              <div className="portrait"><Art item={item} fish={specimen} detail /></div>
+              <strong>{title(item)}</strong>
+              {!!known.length && <div className="fish-picker">
+                <CozySelect aria-label={t('Cá thể')} disabled={busy} value={specimen?.uid ?? ''}
+                  onChange={e=>{setUid(e.target.value);setNumber('1');setLast(undefined)}}>
+                  {known.map(s=><option key={s.uid} value={s.uid}>{specimenLabel(s)}</option>)}
+                  {!!legacy && <option value="">{t('Chưa rõ dạng')} · ×{formatNumber(legacy)} · {money(item.sell!)}</option>}
+                </CozySelect>
+                {specimen && <Favorite fish={specimen} busy={!ready}
+                  toggle={()=>void handleFish(specimen.favorite?'unprotect':'protect')}/>}
+              </div>}
+              {isFish && !specimen && <div>{t('Chưa rõ dạng')} · ×{formatNumber(legacy)}</div>}
+              {specimen && <div>{quality(specimen)} · {context(specimen)}
+                <br/>{getSpecies(specimen.speciesId).tank.maxCm>=specimen.cm ?
+                  t('Bể thủy sinh')+' · '+formatNumber(tankCost(specimen)/10)+' '+t('điểm') : t('Ngoài hồ')}
+              </div>}
               {!pending && !confirmed && item.category === 'meal' && kind === 'deposit' && <div>{t("Thưởng thức ở bàn bếp hoặc bán tại quầy.")}</div>}
               {!pending && !confirmed && item.category === 'seed' && <div>{display(seedNotes(item.icon as CropId))}</div>}
               {denied && confirmed && <div>{display(message)}</div>}
@@ -316,7 +372,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
                 <span>{t("Trong túi")} <b>{formatNumber(farm.inventory[item.id]!)}{display(preview?.ok && ' → ' + formatNumber(preview.farm.inventory[item.id]!))}</b></span>
                 <span>{t("Trong kho")} <b>{formatNumber(farm.storage[item.id]!)}{display(preview?.ok && !shop && ' → ' + formatNumber(preview.farm.storage[item.id]!))}</b></span>
               </div>
-              {price ? <div>{t("Đơn giá")} {formatNumber(price)} {coinUnit(price)}{preview?.ok && ' · ' + t('Còn') + ' ' + formatNumber(preview.farm.money) + ' ' + coinUnit(preview.farm.money)}</div> :
+              {specimen ? pending && room ? <div>{t('Đã có chỗ cho cá.')}</div> : null : price ? <div>{t("Đơn giá")} {formatNumber(price)} {coinUnit(price)}{preview?.ok && ' · ' + t('Còn') + ' ' + formatNumber(preview.farm.money) + ' ' + coinUnit(preview.farm.money)}</div> :
                 pending ? <div>{display(room ? 'Đã có chỗ cho cá.' : preview?.ok && (canKeepCatch(preview.farm)
                   ? 'Sau khi cất sẽ còn chỗ cho cá.' : 'Cần cất thêm đồ để giữ cá.'))}</div> :
                 <div>{stacks(Math.ceil(stock[item.id]! / item.stackLimit))} {display(item.sell ? t('Bán')+' '+formatNumber(item.sell)+' '+t('xu/món') : 'Không bán')}</div>}
@@ -358,13 +414,28 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
         </div>
         {returnLabel && <button className="primary" disabled={busy} onClick={close}>{display(returnLabel)}</button>}
         {item && order && !returnLabel && <>
-          {compact && <b className="quantity-title">{t("Số lượng")}</b>}
-          <Quantity number={number} busy={busy} change={value => { setNumber(value); setLast(undefined) }}
-            maximum={limit} />
-          <button className="primary" disabled={!ready || !preview?.ok} onClick={event => void submit(order, event.detail)}>
+          {isFish && kind==='deposit' && <ConfirmFish action={t('Thả cá')} label={t('Thả cá')+' ×1'}
+            disabled={!ready || !!specimen?.favorite} confirm={()=>void handleFish('release')}>
+            {title(item)} · {specimen ? specimenLabel(specimen) : t('Chưa rõ dạng')+' ×1'}
+          </ConfirmFish>}
+          {!specimen && <>
+            {compact && !isFish && <b className="quantity-title">{t("Số lượng")}</b>}
+            <Quantity number={number} busy={busy} change={value => { setNumber(value); setLast(undefined) }}
+              maximum={limit} />
+          </>}
+          {isFish && kind==='sell' ? <ConfirmFish action={t('Bán')} disabled={!ready || !preview?.ok}
+            label={t('Bán')+(price && preview?.ok ? ' · '+money(quantity*price) : '')}
+            confirm={()=>specimen ? void handleFish('sell') : void submit(order,1)}>
+            {title(item)} · {specimen ? specimenLabel(specimen) : t('Chưa rõ dạng')+' ×'+formatNumber(quantity)+' · '+money(quantity*item.sell!)}
+          </ConfirmFish> :
+          <button className="primary" disabled={!ready || !preview?.ok} onClick={event=>{
+            if(specimen && kind!=='buy') {
+              if(event.detail<2) void handleFish(kind)
+            } else void submit(order,event.detail)
+          }}>
             <Picture name={kind === 'deposit' ? 'chest' : kind === 'withdraw' ? 'bag' : 'coin'} />
             {display(verbs[kind])}{display(price && preview?.ok ? ' · ' + money(quantity * price) : '')}
-          </button>
+          </button>}
         </>}
         {option && <button className="primary" disabled={!ready || !!option.blocked || option.price > farm.money}
           onClick={e=>void submit({kind:'expand',id:option.id},e.detail)}>

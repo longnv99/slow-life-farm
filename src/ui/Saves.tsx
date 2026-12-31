@@ -183,7 +183,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                   if (source)
                     void run(async () => {
                       if (source.size > maxSaveBytes)
-                        return setMessage('Tệp vượt 512 KiB. Chưa nhập dữ liệu.')
+                        return setMessage('Tệp vượt 4 MiB. Chưa nhập dữ liệu.')
                       setChoice({ ...importWorld(await source.text()), source: source.name, title: 'Nhập nông trại?' })
                     })
                 }}

@@ -6,7 +6,7 @@ import { Wake } from '../world/wake'
 export class PlayRequest {
   readonly wake = new Wake()
   refresh = () => {}
-  panel: (name: 'cat' | 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor') => void = () => {}
+  panel: (name: 'aquarium' | 'cat' | 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor') => void = () => {}
   readonly session = new FarmSession(() => this.refresh(), name => this.panel(name))
   entered = false
   starting = false

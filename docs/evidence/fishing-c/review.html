@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bể thủy sinh C · Slow Life</title>
+<style>
+@font-face{font-family:Mali;src:url(../../../src/ui/cozy/fonts/mali-vietnamese-600-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9}
+@font-face{font-family:Mali;src:url(../../../src/ui/cozy/fonts/mali-latin-600-normal.woff2);unicode-range:U+0000-00FF}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1350px;padding:clamp(14px,3vw,36px);background:#f7f2e5;color:#243d34;font:16px/1.55 Mali,system-ui,sans-serif}
+header,nav,figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(22px,4vw,35px);margin:0}nav{margin:18px 0}a{color:#185341}div{display:flex;flex-wrap:wrap;gap:6px}
+button{background:#fffaf2;color:inherit;border:1px solid #b4bcae;border-radius:24px;font:inherit;padding:8px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#254e40;color:#fff;border-color:#254e40}
+figure{margin:0}img{width:100%;max-height:72vh;object-fit:contain;display:block;border-radius:16px;background:#182f2a}
+figcaption{margin-top:10px}small{font:14px/1.6 system-ui;color:#415f53}
+</style>
+<header><h1>Bể thủy sinh cạnh sofa</h1><a href="README.md">QA và số đo</a></header>
+<nav aria-label="Chọn ảnh">
+  <div id="device"></div>
+  <div id="view"></div>
+  <div id="time"></div>
+</nav>
+<figure>
+  <img src="desktop-view-day.webp" alt="Bể thủy sinh ban ngày">
+  <figcaption><span aria-live="polite"></span><a href="desktop-view-day.webp" id="original">Xem kích thước gốc</a></figcaption>
+</figure>
+<p><small>Ảnh chụp trong game trên Chromium, DPR 1, kết xuất bằng SwiftShader. Mobile dùng giả lập cảm ứng. Bể trưng bày dùng save kiểm thử 11 con, 81,6 điểm. Khi bắt đầu chơi, bể trống.</small></p>
+<script>
+const selected={device:'desktop',view:'view',time:'day'}
+const labels={desktop:'Desktop High',mobile:'Mobile Low',room:'Trong phòng',view:'Ngắm gần',day:'10 giờ',night:'21 giờ',
+ before:'Kệ cũ',empty:'Bể trống',twenty:'20 cá',manage:'Quản lý',collection:'Bộ sưu tập',landed:'Tại bến'}
+function draw(){
+ const {device,view,time}=selected
+ const normal=['room','view'].includes(view)
+ const special=['before','empty','twenty','manage'].includes(view)?'mobile':'desktop'
+ const screen=normal?device:special
+ const name=[screen,view,...(normal?[time]:[])]
+ const description=name.map(x=>labels[x]).join(' · ')
+ const image=document.querySelector('img')
+ image.src=name.join('-')+'.webp'
+ image.alt=description
+ document.querySelector('span').textContent=description
+ document.querySelector('#original').href=image.src
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(name.includes(b.value)))
+}
+for(const [key,options] of Object.entries({device:['desktop','mobile'],view:['room','view','before','empty','twenty','manage','collection','landed'],time:['day','night']})){
+ for(const value of options){
+   const button=document.createElement('button')
+   button.value=value
+   button.textContent=labels[value]
+   button.onclick=()=>{
+     if(key!=='view'&&!['room','view'].includes(selected.view)) selected.view='view'
+     selected[key]=value
+     draw()
+   }
+   document.getElementById(key).append(button)
+ }
+}
+draw()
+</script>
+</html>

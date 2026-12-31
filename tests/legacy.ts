@@ -1,5 +1,13 @@
 import type { Farm } from '../src/farm/farm'
-import { ids } from '../src/fishing/config'
+export const legacyFish = ['tilapia', 'carp', 'grass', 'trout'] as const
+export function legacyCabin(f: Farm) {
+  const old: Partial<Farm> = structuredClone(f)
+  delete old.specimens
+  delete old.fishHistory
+  for (const stock of [old.inventory!, old.storage!])
+    for (const id of Object.keys(stock)) if (/^fish\d+$/.test(id)) delete stock[id]
+  return old
+}
 
 export function legacy(f: Farm) {
   const keep = [
@@ -11,9 +19,11 @@ export function legacy(f: Farm) {
     'seed-tomato',
     'fertilizer',
     'egg',
-    ...ids,
+    ...legacyFish,
   ]
   const old: Partial<Farm> = structuredClone(f)
+  delete old.specimens
+  delete old.fishHistory
   delete old.cat
   delete old.homestead
   for (const entry of Object.values(old.journal!)) Reflect.deleteProperty(entry, 'consumed')

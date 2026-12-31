@@ -107,7 +107,7 @@ it('08A ENV-02/03 defers a change between step and angle until the next tick', (
   expect(line.mock.lastCall![5]).toEqual({ weather: 'clear', light: 'night' })
 })
 
-it('08A ENV-03 keeps settlement, samples again at Bite and freezes force through Reeling', () => {
+it('08A ENV-03 Fishing Overhaul freezes context at settlement, measures at Bite and keeps force through Reeling', () => {
   const session = new FarmSession(() => {})
   session.status = 'ready'
   const line = session.fishing = new Fishing(() => .4)
@@ -123,12 +123,13 @@ it('08A ENV-03 keeps settlement, samples again at Bite and freezes force through
   for (let i = 0; i < 120 && line.phase !== 'Waiting'; i++) tick()
   expect(line.phase).toBe('Waiting')
   const { wait, species } = line
-  // At 3 m in dawn fog tilapia has 44.82 / 115.9825 weight. A 0.4 roll lands on carp.
-  expect(species).toBe('carp')
-  expect(wait).toBeCloseTo(10 + 15 * .4 ** (1.1 * 1.2))
+  // SL-FISH-03 scene 4, then independent form and wait rolls.
+  expect(species).toBe('tilapia')
+  expect(line).toMatchObject({ formId: '08.1', cm: 0, grams: 0, force: 0 })
+  expect(wait).toBeCloseTo(5 + 10 * .4)
   clock.select(mockEnvironment('V5'))
   for (let i = 0; i < 2500 && line.phase === 'Waiting'; i++) tick()
-  expect(line).toMatchObject({ phase: 'Bite', wait, species, water: { weather: 'rain', light: 'day' } })
+  expect(line).toMatchObject({ phase: 'Bite', wait, species, cm: 23, water: { weather: 'fog', light: 'dawn', localMinute: 345 } })
   const force = line.force
   clock.select(mockEnvironment('V6'))
   tick(true, true)
@@ -136,5 +137,5 @@ it('08A ENV-03 keeps settlement, samples again at Bite and freezes force through
   tick()
   clock.select(mockEnvironment('V1'))
   tick()
-  expect(line).toMatchObject({ phase: 'Reeling', force, wait, species, water: { weather: 'rain', light: 'day' } })
+  expect(line).toMatchObject({ phase: 'Reeling', force, wait, species, cm: 23, water: { weather: 'fog', light: 'dawn', localMinute: 345 } })
 })

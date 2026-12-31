@@ -13,6 +13,13 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 [Mã nguồn](../LICENSE) và [thành phần bên thứ ba](../THIRD_PARTY_NOTICES.md) có điều khoản riêng. Giấy phép trên không bao gồm các tệp khác trong cùng thư mục.
 
+## D172 · Bể thủy sinh C và cá
+
+- Chủ dự án cung cấp `Slow-Life-Fishing-C.zip`. [Bảng chạy trong game](../src/fishing/balance.json) ghép các trường cần thiết của JSON 03, 04 và 05–07. Tên và tạo hình đối chiếu danh mục cùng các tranh trong gói. Không đóng gói mã demo, ảnh mẫu hoặc ZIP.
+- [cove.bin](../src/render/aquatics/cove.bin) 657.304 byte được tối ưu ngoại tuyến từ `ref/tank-empty.glb` của gói. Hợp nhất đỉnh, lượng tử hóa, lấy 28 mẫu che sáng và giảm lưới bằng meshoptimizer. Ba mức 30.938, 10.500 và 2.550 tam giác dùng chung 39.336 đỉnh. [Kính và mặt nước](../src/render/aquatics/cove.ts) dựng bằng mã.
+- [Lưới cá theo họ](../src/render/aquatics/anatomy.ts) và [chuyển động](../src/render/aquatics/swim.ts) viết cho game. [scales.webp](../src/render/aquatics/scales.webp) 1.880 × 1.008, 452.860 byte là vân vảy, tia vây và màu tự tạo theo tham chiếu. [portraits.webp](../src/render/aquatics/portraits.webp) 1.600 × 1.296, 313.150 byte kết xuất từ 90 mẫu cá 3D. Hai atlas có cùng [bảng ô theo mã dạng](../src/render/aquatics/tiles.ts).
+- Tổng ba tệp nhị phân là 1.423.314 byte. Giữ nguyên phạm vi giấy phép tài nguyên được nêu ở đầu trang. Không thêm phụ thuộc runtime.
+
 ## 13.6 · Gỗ và biển chỉ đường
 
 - [Biển](../src/render/signage.ts) dùng 15 biểu tượng Path2D gốc, chữ theo hệ font Mali và font bổ sung đang đóng gói. Atlas Canvas 1024 × 1024 dùng lại ảnh highlandPine. Chi tiết đinh tán và viền khắc vẽ trực tiếp vào từng ô. Dựng lại khi đổi ngôn ngữ hoặc tải xong font, vân gỗ.

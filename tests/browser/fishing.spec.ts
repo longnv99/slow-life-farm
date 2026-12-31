@@ -3,8 +3,10 @@ import { expect, test, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { boot, porch, waitForWorld, openAtPorch, open, waitForCatch, measureScene, saveReader, snapshot, trackScene, walk } from './support'
 import { createFarm } from '../../src/farm/farm'
-import { record } from '../../src/fishing/journal'
+import { expectedWeight, makeSpecimen } from '../../src/fishing/catalog'
+import { fishHistory, journalAction, record } from '../../src/fishing/journal'
 import { storage } from '../../src/config'
+import { decodeWorld } from '../../src/persistence/world'
 
 const folder = process.env.FISH_EVIDENCE ? 'docs/evidence/04/' : 'test-results/fishing/'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -142,7 +144,7 @@ for (const touch of [false, true])
       const initialDraws = (await trace.jsonValue()).find(e => e.phase === 'Caught')!.draws
       await page.waitForFunction((n) => ((window as Window & { draws?: number }).draws ?? 0) > n + 100, initialDraws)
       await shot('caught')
-      const data = (await snapshot(page))!.data
+      const data = decodeWorld(await snapshot(page)).data
       const pending = data.pendingCatch!
       const id = pending.species
       expect(data.journal[id]).toMatchObject({ count: 1, kept: 0 })
@@ -157,7 +159,7 @@ for (const touch of [false, true])
       await expect(page.locator('.landed .catch-info :is(svg,img)')).toBeVisible()
       await page.keyboard.press('Escape')
       await expect(keep).toBeVisible()
-      expect((await snapshot(page))!.data.pendingCatch).toEqual(pending)
+      expect(decodeWorld(await snapshot(page)).data.pendingCatch).toEqual(pending)
       if (touch) await button(page, 'Thả cá').tap()
       else await keep.dblclick()
       await expect.poll(async () => (await snapshot(page))!.data.pendingCatch).toBeNull()
@@ -170,10 +172,13 @@ for (const touch of [false, true])
       await shot('journal')
       await button(page, 'Tiếp tục').click()
       await button(page, 'Tạm dừng').click()
-      const after = (await snapshot(page))!.data
+      const after = decodeWorld(await snapshot(page)).data
       expect(after.pendingCatch).toBeNull()
       expect(after.inventory[id]).toBe(touch ? 0 : 1)
-      expect(after.journal[id]).toEqual({ ...data.journal[id], kept: touch ? 0 : 1 })
+      const decision = touch ? 'releasedAtCatch' : 'bag'
+      expect(after.journal).toEqual(journalAction(data.journal, pending.specimen!, decision))
+      expect(after.fishHistory).toEqual([{ ...pending.specimen, location: decision }])
+      expect(after.specimens).toEqual(touch ? [] : after.fishHistory)
       if (touch) {
         await settingsGroup(page, 'Chung')
         await expect(button(page, 'Hỗ trợ câu')).toHaveAttribute('aria-pressed','true')
@@ -224,6 +229,41 @@ test('FISH-05 full bag retains the pending reward until explicit release', async
   const saved = (await snapshot(reader))!.data
   expect(saved.inventory).toEqual(f.inventory)
   expect(saved.journal).toEqual(f.journal)
+  expect(errors).toEqual([])
+})
+
+test('FISH-05 individual protection and deposit survive reload before Keep', { tag:'@cloud' }, async ({ page }) => {
+  const reader = await saveReader(page)
+  const f = createFarm()
+  const neon = makeSpecimen(1,'07.1',3.5,.5,11,'morning','clear',0)
+  const guppy = makeSpecimen(2,'01.2',3.2,expectedWeight(1,3.2),14,'dusk','afterRain',0)
+  f.inventory.lettuce = 19*99
+  f.inventory.fish7 = 1
+  f.specimens = [{ ...neon, location:'bag' }]
+  f.journal = record({}, {id:1,species:'fish7',cm:3.5,kg:.0005,specimen:neon})
+  f.journal = journalAction(f.journal, neon, 'bag')
+  f.pendingCatch = {id:2,species:'fish1',cm:guppy.cm,kg:guppy.grams/1000,specimen:guppy}
+  f.journal = record(f.journal, f.pendingCatch)
+  f.fishHistory = fishHistory(f.specimens, guppy)
+  const errors = await open(page, f)
+  await button(page,'Cất đồ vào kho').click()
+  await expect(page.getByLabel('Cá thể',{exact:true})).toHaveValue(neon.uid)
+  await button(page,'Yêu thích').click()
+  await expect(button(page,'Bỏ yêu thích')).toBeEnabled()
+  await expect(button(page,'Thả cá ×1')).toBeDisabled()
+  await button(page,'Cất vào kho').click()
+  await expect(button(page,'Trở lại với cá')).toBeVisible()
+  const saved = decodeWorld(await snapshot(reader)).data
+  expect(saved.specimens).toEqual([{ ...neon, location:'storage', favorite:true }])
+  expect(saved.pendingCatch).toEqual(f.pendingCatch)
+  await page.reload()
+  await enterFarm(page)
+  await waitForCatch(page)
+  await button(page,'Giữ cá').click()
+  await expect.poll(async () => (await snapshot(reader))!.data.pendingCatch).toBeNull()
+  const kept = decodeWorld(await snapshot(reader)).data
+  expect(kept.specimens).toEqual([...saved.specimens,{ ...guppy, location:'bag' }])
+  expect(kept.fishHistory).toEqual([...kept.specimens].reverse())
   expect(errors).toEqual([])
 })
 

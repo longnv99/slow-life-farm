@@ -26,7 +26,10 @@ export function focusMark() {
   function update(b: Body | undefined, eye: Point) {
     group.visible = !!b
     if (!b) return
-    group.rotation.y = b.yaw ?? 0
+    // The tank faces -X. Orient the cue to the glass while preserving its
+    // axis-aligned collision box and targeting dimensions.
+    const tank = b.id === 'aquarium'
+    group.rotation.y = tank ? -Math.PI/2 : b.yaw ?? 0
     const animal = b.kind === 'animal'
     ring.visible = animal
     frame.visible = !animal
@@ -39,9 +42,9 @@ export function focusMark() {
       group.position.set(b.x, land.level + .035, b.z)
     } else if (upright) {
       frame.rotation.x = 0
-      frame.scale.set(b.w + .04, h + .03, 1)
+      frame.scale.set((tank ? b.d : b.w) + .04, h + .03, 1)
       const s = Math.sin(group.rotation.y), c = Math.cos(group.rotation.y)
-      const side = Math.sign((eye.x - b.x)*s + (eye.z - b.z)*c) * (b.d / 2 + .025)
+      const side = Math.sign((eye.x - b.x)*s + (eye.z - b.z)*c) * ((tank ? b.w : b.d) / 2 + .025)
       group.position.set(b.x + s*side, land.level + (b.base ?? 0) + b.h - h/2, b.z + c*side)
     } else {
       frame.rotation.x = -Math.PI / 2

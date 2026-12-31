@@ -1,6 +1,6 @@
 import type { Agent, Conditions } from '../animals/ai'
 import { species } from '../animals/config'
-import { windowEye } from '../world/cabin'
+import { aquariumAnchor, windowEye } from '../world/cabin'
 import type { Fixtures, Panel } from '../world/fixtures'
 import { groundAt } from '../world/ground'
 import { generator, type Body, type Point } from '../world/layout'
@@ -12,6 +12,7 @@ import { catGround, clear, distance, escapePanel, indoors, route, type Blocker }
 
 export const catSeat = { x:-1.465, z:2.475, y:.641, yaw:-3.34 }
 const launches = [{ x:catSeat.x, z:3.79 }, { x:-1.11, z:3.86 }, { x:-2.35, z:4.11 }, { x:-.76, z:4.07 }]
+const tankPerch = { x: aquariumAnchor.x - .72, z: aquariumAnchor.z + .32 }
 const porch = { x:-1.65, z:.77 }, inside = { x:-.26, z:4.04 }
 const threshold = { x:1.15, z:.96 }, hallway = { x:1.17, z:3.69 }
 const porchSpots = [porch, threshold, { x:-.72, z:-.71 }, { x:2.85, z:-.12 }]
@@ -28,7 +29,7 @@ const jumpSeconds = .78
 const exits = [0, .6, -.6, 1.18, -1.18, 1.53, -1.53]
 const offsets = [0, .87, -.87, 1.72, -1.72, 2.45, -2.45, Math.PI]
 
-type Journey = 'wander' | 'greet' | 'call' | 'door' | 'shelter' | 'seat' | 'pier' | 'yield'
+type Journey = 'wander' | 'greet' | 'call' | 'door' | 'shelter' | 'seat' | 'pier' | 'aquarium' | 'yield'
 type Activity = Journey | Habit | 'play' | 'watch' | 'sit' | 'sun' | 'rest' | 'sleep' | 'fish' |
   'eat' | 'rub' | 'up' | 'down' | 'settle' | 'curl' | 'wait'
 type Bond = Pick<CatBond, 'adopted' | 'bond'>
@@ -61,6 +62,7 @@ export class CatAgent {
   private sitAgain = 0
   private quietTime = 5
   private washAgain = 0
+  private tankAgain = 0
   private calling = 0
   private greeting: 'call' | 'greet' | undefined
   private decision = 0
@@ -205,6 +207,10 @@ export class CatAgent {
         break
       case 'door': this.set('wait', 3); break
       case 'shelter': this.set(sky.night ? 'sleep' : 'rest', Infinity); break
+      case 'aquarium':
+        this.facing = facing(this, aquariumAnchor)
+        this.set('fish', 8)
+        break
       case 'pier': this.set('fish', 7); break
       case 'call': case 'greet': {
         const greeting = this.mode
@@ -241,7 +247,7 @@ export class CatAgent {
     return false
   }
 
-  private think(eye: Pose, sky: Conditions, bond: Bond, f: Fixtures, bodies: readonly Body[], bobber?: Point) {
+  private think(eye: Pose, sky: Conditions, bond: Bond, f: Fixtures, bodies: readonly Body[], bobber?: Point, residents = false) {
     const near = distance(this, eye)
     const home = Math.hypot(eye.x, eye.z)
     if (home > 11) this.away = true
@@ -370,6 +376,16 @@ export class CatAgent {
       }
       return
     }
+    // Only a voluntary indoor visit. Use the same body and person checks
+    // as a greeting and let calls, a closing door or a blocked aisle win.
+    if (this.mode === 'aquarium' && (!residents || distance(eye, tankPerch) < .72))
+      this.set('sit', 1)
+    if (residents && bond.adopted && this.indoors && indoors(eye) && !seated(f) &&
+        this.tankAgain <= 0 && !this.path.length && this.elapsed > 3 && distance(eye, tankPerch) >= .72) {
+      this.tankAgain = 45
+      const avoid = { x: eye.x, z: eye.z, radius: .62 }
+      if (catGround(tankPerch.x, tankPerch.z, bodies, avoid) && this.go('aquarium', tankPerch, bodies, avoid)) return
+    }
     if (this.away && home < 6.5 && bond.adopted && !this.closed(eye, f)) {
       this.away = false
       if (this.approach(eye, 'greet', bodies)) return
@@ -489,7 +505,7 @@ export class CatAgent {
   }
 
   step(dt: number, eye: Pose, sky: Conditions, bond: Bond, f: Fixtures, bodies: readonly Body[],
-    agents: readonly Agent[], bobber?: Point) {
+    agents: readonly Agent[], bobber?: Point, residents = false) {
     if (!this.started) this.spawn(bond)
     this.play.tick(dt)
     this.elapsed += dt
@@ -497,6 +513,7 @@ export class CatAgent {
     this.replyTime += dt
     this.quietTime -= dt
     this.washAgain -= dt
+    this.tankAgain -= dt
     this.retry -= dt
     this.calling -= dt
     this.decision -= dt
@@ -518,7 +535,7 @@ export class CatAgent {
     }
     if (this.mode === 'play' && (sky.rain || sky.night || bobber || relaxing)) this.decision = 0
     if (!this.jumping && this.decision <= 0) {
-      this.think(eye, sky, bond, f, bodies, bobber)
+      this.think(eye, sky, bond, f, bodies, bobber, residents)
       const far = distance(this, eye) > 14
       const behind = (this.x-eye.x)*Math.sin(eye.yaw) + (this.z-eye.z)*Math.cos(eye.yaw) > 2
       this.decision = far ? .65 : behind ? .4 : .15

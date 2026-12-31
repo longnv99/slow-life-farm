@@ -785,3 +785,19 @@ it('Bug meadow to window resumes a seated visit when the door reopens during rai
   advance(18)
   expect(cat).toMatchObject({ x:catSeat.x, z:catSeat.z, onSeat:true, mode:'sleep' })
 })
+
+it('Aquarium C Ginger only visits a populated tank when the aisle is clear', () => {
+  for (const state of ['empty','blocked','clear']) {
+    const {cat,eye,sky,bond,f,obstacles} = scene()
+    Object.assign(eye, state==='blocked' ? {x:3.87,z:6.97} : {x:1.35,z:8.51})
+    let visited = false
+    for (let i=0; i<18*60; i++) {
+      cat.step(dt,eye,sky,bond,f,obstacles,[],undefined,state!=='empty')
+      if (cat.mode === 'fish') {
+        expect(distance(cat,{x:3.87,z:6.97})).toBeLessThan(.1)
+        visited = true
+      }
+    }
+    expect(visited,state).toBe(state==='clear')
+  }
+})

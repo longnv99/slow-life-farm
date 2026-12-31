@@ -3,10 +3,11 @@ import { createFarm } from '../../src/farm/farm'
 import { FarmSession } from '../../src/farm/session'
 import { captionGraphemes } from '../../src/memories/store'
 import { albumFor, decodeWorld, exportWorld, importWorld } from '../../src/persistence/world'
+import { legacyCabin } from '../legacy'
 import { worldV5 } from '../worldV5'
 
 it('13.2 album reopens a legacy profile before and after its first autosave', () => {
-  for (const raw of [worldV5.snapshot, { schemaVersion: 6, revision: 8, savedAt: 2500, data: createFarm() }]) {
+  for (const raw of [worldV5.snapshot, { schemaVersion: 6, revision: 8, savedAt: 2500, data: legacyCabin(createFarm()) }]) {
     const original = structuredClone(raw)
     const old = decodeWorld(raw)
     const albumId = albumFor(old)
@@ -20,7 +21,7 @@ it('13.2 album reopens a legacy profile before and after its first autosave', ()
 })
 
 it('13.2 album rejects malformed metadata and photos embedded in a save', () => {
-  const snapshot = { schemaVersion: 6, revision: 1, savedAt: 1, data: createFarm() }
+  const snapshot = { schemaVersion: 7, revision: 1, savedAt: 1, data: createFarm() }
   for (const albumId of [null, undefined, [], {}, 0, '', 'abc', 'a'.repeat(33)])
     expect(() => decodeWorld({ ...snapshot, albumId })).toThrow()
   expect(() => decodeWorld({ ...worldV5.snapshot, albumId: 'a'.repeat(32) })).toThrow()
@@ -28,7 +29,7 @@ it('13.2 album rejects malformed metadata and photos embedded in a save', () => 
 })
 
 it('13.2 album exports only the profile reference and passes the chosen checkpoint on restore', async () => {
-  const saved = { schemaVersion: 6, revision: 8, savedAt: 900, data: createFarm(), albumId: 'a'.repeat(32) }
+  const saved = { schemaVersion: 7, revision: 8, savedAt: 900, data: createFarm(), albumId: 'a'.repeat(32) }
   const prior = { ...saved, albumId: 'b'.repeat(32), revision: 7 }
   let restored: string | undefined
   const session = new FarmSession(() => {})
@@ -42,7 +43,7 @@ it('13.2 album exports only the profile reference and passes the chosen checkpoi
     },
   }))
   expect(session.albumId).toBe(saved.albumId)
-  const file = exportWorld({ ...await session.snapshot(), schemaVersion: 6 })
+  const file = exportWorld({ ...await session.snapshot(), schemaVersion: 7 })
   expect(importWorld(file).albumId).toBe(saved.albumId)
   const copy = (await session.backup())!
   expect(await session.replace(copy.data,copy.albumId)).toBe(true)

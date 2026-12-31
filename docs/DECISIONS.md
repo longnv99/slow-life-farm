@@ -959,3 +959,13 @@ Mỗi đợt cá quẫy cách nhau ít nhất 0,64 giây. Ba vị trí trong b�
 [Phạm vi chủ dự án giao](../phases/13.6-rustic-wood-signage.md) từ main sau PR #53. Dùng lại các bản đồ thông, lớp ánh sáng và nhóm instancing. Phân biệt mặt ngoài bằng hướng pháp tuyến trên ván chung với phòng. Với cửa chuyển động, ghi độ mòn vào màu đỉnh trong hệ tọa độ cánh. Biển dùng chung một atlas, chia lưới theo nhóm ẩn hiện. Giữ chữ và hoa văn trong texture để mipmap xử lý ở xa. Low giảm tiết diện và số đoạn của dây.
 
 [QA](evidence/13.6/refinement/README.md) chỉ gồm kiểm thử có lọc và đối chiếu hình theo yêu cầu, gồm bước D. Đã đối chiếu bốn ảnh mẫu 01–04. Đầu cột vát dùng chung nhóm ván, độ thấm nước dùng lại màu của vân gỗ. Giữ nguồn sáng và kích thước của cảnh gốc. Theo duyệt bổ sung của chủ dự án, đèn bến dùng trụ gỗ 34 cm của cầu. Đèn hiên giữ thân 19 cm. Hai đèn vẫn dùng chung mô hình và vật liệu. Development Acceptance PARTIAL chờ chủ dự án duyệt hình trên PR. Release Acceptance PARTIAL chờ kiểm phần cứng trước phát hành. Không đổi gate cũ.
+
+<a id="d172"></a>
+
+### D172 · Fishing Overhaul & Cabin Aquarium
+
+Theo gói thông số đã được chủ dự án duyệt, thay bảng 4 loài cho lượt câu mới bằng [30 loài, 90 dạng và 60 bối cảnh](FISHING.md). Giữ bốn mã loài cũ và chỉ dùng giá cũ cho cá chưa rõ dạng. Một lần lên bờ cấp một mã theo tổng lượt trong thế giới. Trước mọi thay đổi vĩnh viễn từ túi, kiểm lại đúng mã, nguồn, cờ bảo vệ và xác nhận. Tách sổ kỷ lục khỏi danh sách sở hữu. [World v7](TECHNICAL.md#world-v7) ghi số đo nguyên, dùng trần nhập 4 MiB để chứa đủ 72 chồng cá và 20 cá trong bể.
+
+Chỉ dùng phương án C. Kệ giữ hai đầu và trả ba món giữa về danh sách chưa đặt nếu có. Bể luôn bắt đầu trống. Camera ngắm, đèn và cỡ hiển thị chỉ có tác dụng trình bày. Dùng chung atlas, gom đàn thành một lượt vẽ, giảm chi tiết theo khoảng cách và dừng cập nhật khi khuất. Không thêm trừng phạt, phần thưởng thụ động, thư viện chạy trong game hoặc dịch vụ mạng.
+
+[QA có lọc và số đo](evidence/fishing-c/README.md) theo chỉ đạo riêng cho phiên này, kể cả bước D. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên thiết bị thật. Giữ nguyên các gate và tồn đọng trước đây.

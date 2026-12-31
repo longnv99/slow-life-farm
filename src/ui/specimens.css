@@ -1,0 +1,40 @@
+main dialog.cozy .specimen-art {display:block; overflow:hidden; pointer-events:none; filter:drop-shadow(0 3px 2px #44332430)}
+main dialog.cozy .catch-info .specimen-art {margin:auto;width:112px;height:82px}
+[data-compact] main dialog.cozy .catch-info .specimen-art {height:55px}
+main dialog.cozy .fish-picker {display:flex;align-items:center;gap:8px;width:100%}
+main dialog.cozy .fish-picker select {background:var(--paper);border:1px solid var(--edge);font:inherit;flex:1}
+main dialog.cozy button.favorite-fish {border-radius:50%;width:44px;flex:none;padding:0;margin:0;color:#88341f}
+main dialog.cozy button.favorite-fish[aria-pressed=true] {color:var(--gold)}
+main dialog.cozy button.favorite-fish[aria-pressed=true]::after {display:none}
+main dialog.cozy button.release-fish {width:auto;color:#762f1a}
+main dialog.cozy .value-warning {font-size:.95em;color:#762f1a}
+main dialog.cozy .fish-consent {text-align:center}
+main dialog.cozy .fish-consent::backdrop {background:#15251e66}
+main dialog.cozy .fish-consent .pair button {width:auto;margin:0;min-height:46px}
+main dialog.cozy .fish-consent .pair button.danger {background:#7a351c}
+main dialog.cozy .fish-consent .pair button::before {display:none}
+main dialog.cozy .fish-consent .pair button:first-child {background:var(--paper)}
+main dialog.cozy .fish-consent .warning {width:44px}
+main dialog.cozy.ledger .fish-book {grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));font-size:14px}
+main dialog.cozy.ledger .fish-book article {align-content:start;min-height:0;padding:9px;gap:8px}
+main dialog.cozy.ledger .fish-book strong {font-size:16px}
+main dialog.cozy.ledger .fish-book .specimen-art {flex:none;width:25%;height:auto}
+.fish-switch {display:flex;gap:8px;grid-column:1/-1;justify-content:center}
+main dialog.cozy .fish-switch button {width:auto;font-size:14px}
+.fish-row {text-align:left;display:flex;align-items:center;gap:8px;width:100%}
+.fish-counts {font-size:.92em}
+.fish-book details {width:100%;text-align:left;padding:0 6px;font-size:13px}
+.fish-book summary {min-height:44px;line-height:44px;border-top:1px solid #85653755;text-align:center}
+.fish-book details>*+* {padding:5px 0}
+.fish-book details .fish-row {border-top:1px solid #85653755}
+.fish-book .fish-unknown {text-align:center;font-weight:500}
+main dialog.cozy.ledger .fish-book article.fish-unknown {background:#fff6df45;box-shadow:none;border:1px dashed #94764f80}
+[data-compact] main dialog.cozy.ledger:has(.fish-book) {height:min(420px,var(--available))}
+[data-compact] main dialog.cozy.ledger .fish-book {font-size:12px;gap:6px}
+[data-compact] main dialog.cozy.ledger .fish-book article {padding:6px;gap:2px}
+[data-compact] main dialog.cozy.ledger .fish-book strong {font-size:14px}
+[data-compact] main dialog.cozy .stock-foot:has(.release-fish) {gap:6px}
+[data-compact] main dialog.cozy .stock-foot:has(.release-fish) .primary {min-width:44px;flex-shrink:1}
+main dialog.cozy .menu section {min-width:0}
+[data-compact] main dialog.cozy.market .stock-detail:has(.fish-picker) .portrait {display:none}
+[data-compact] main dialog.cozy.market .stock-detail .fish-picker button.favorite-fish {width:44px}

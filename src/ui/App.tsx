@@ -1,5 +1,6 @@
 import { Lens } from '../memories/lens'
 import instantIcon from './memories/camera.svg'
+import { Aquarium } from './Aquarium'
 import { Companion, Paw } from './Companion'
 import { Player, Relax } from './Radio'
 import { NavIcon } from './cozy/Controls'
@@ -132,7 +133,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
-  type Panel = 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
+  type Panel = 'aquarium' | 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
   const [ingredient, setIngredient] = useState('')
   const [panel, setPanel] = useState<Panel | null>(null)
   const journal = panel === 'journal'
@@ -189,6 +190,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   useLayoutEffect(() => {
     play.refresh = refresh
     play.panel = next => {
+      session.viewingTank = next === 'aquarium'
       if (next==='radio') return setRadioOpen(true)
       setPanel(next)
       setPaused(true)
@@ -197,8 +199,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       play.refresh = play.panel = () => {}
       wake.freeze()
     }
-  }, [play, wake])
+  }, [play, wake, session])
   function resume() {
+    session.viewingTank = false
+    session.selectedFish = ''
     // Escape opens Pause without a focused launcher. The native dialog would
     // otherwise restore focus to body and the next Enter would be lost.
     if (paused && !home && wake.done && !remove) {
@@ -979,7 +983,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </>}
       <dialog
         ref={dialog}
-        className={panel === 'cat' ? 'cozy cat-panel' : panel === 'language' ? 'cozy languages' : panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
+        className={panel === 'aquarium' ? 'cozy aquarium' : panel === 'cat' ? 'cozy cat-panel' : panel === 'language' ? 'cozy languages' : panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
           panel === 'keys' ? 'cozy sheet keys' :
           panel === 'return' || panel === 'new' || panel === 'about' || (opening && session.status === 'ready') ? 'cozy question' :
           journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? (ingredient ? 'cozy market' : 'cozy sheet cook') :
@@ -1010,6 +1014,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             <p>{t("Lakeside Farm Retreat · Tiến trình lưu trên thiết bị này.")}</p>
             <p className="credits"><a href="https://threejs.org/" target="_blank" rel="noreferrer">{"Three.js"}</a> {t("· Thời tiết")} <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/mali.txt" target="_blank">Mali</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a> · <a href="/credits.txt" target="_blank" rel="noreferrer">{t("Ghi công")}</a></p>
             <button className="primary" onClick={back}><NavIcon name="back"/>{t("Quay lại")}</button></>
+        ) : panel === 'aquarium' ? (
+          <Aquarium session={session} close={resume}/>
         ) : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
             input.interrupted = false

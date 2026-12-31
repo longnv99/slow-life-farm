@@ -244,7 +244,7 @@ export function Bag({ farm }: { farm: Farm }) {
         .filter((id) => farm.inventory[id])
         .map((id) => (
           <div key={id}>
-            <FishArt id={id} />
+            <FishArt id={id} form={farm.specimens.find(s=>s.location==='bag' && s.speciesId===fish[id].speciesId)?.formId}/>
             {display(fish[id].name)}
             <span>{farm.inventory[id]} {t("con")}</span>
           </div>

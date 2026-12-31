@@ -1,10 +1,11 @@
 import { balance, seed, varieties, crops } from '../farm/config'
 import type { Farm, Result } from '../farm/farm'
 import type { FishId } from '../fishing/config'
+import { legacyCount } from '../fishing/specimens'
 import { debitFish } from '../fishing/journal'
 import { adjust, items } from './items'
 
-export type Order = { kind: 'deposit' | 'withdraw' | 'buy' | 'sell'; id: string; quantity: number }
+export type Order = { kind: 'deposit' | 'withdraw' | 'buy' | 'sell'; id: string; quantity: number; confirmed?: boolean }
 const cheapest = Math.min(...varieties.map((id) => crops[id].buy))
 const deny = (message: string): Result => ({ ok: false, message })
 
@@ -23,10 +24,15 @@ export function relief(f: Farm): Result {
   return { ok: true, farm: { ...f, inventory }, message: 'Tặng ' + balance.relief + ' hạt xà lách' }
 }
 
-export function trade(f: Farm, { kind, id, quantity }: Order): Result {
+export function trade(f: Farm, { kind, id, quantity, confirmed }: Order): Result {
   const item = items.get(id)
   if (!item || !Number.isSafeInteger(quantity) || quantity < 1)
     return deny('Vật phẩm hoặc số lượng không hợp lệ')
+  if (item.category === 'fish') {
+    if (kind === 'sell' && !confirmed) return deny('Hãy xác nhận trước')
+    if (quantity > legacyCount(f, id, kind === 'withdraw' ? 'storage' : 'bag'))
+      return deny('Chọn từng cá thể')
+  }
   const name = quantity + ' ' + item.name.toLowerCase()
   if (kind === 'deposit' || kind === 'withdraw') {
     const put = kind === 'deposit'
