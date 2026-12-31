@@ -28,6 +28,8 @@ Mỗi giờ sáng, trưa, chiều chỉ áp dụng khi ánh sáng trong game là
 
 [Sổ cá](../src/fishing/journal.ts) dùng tổng lượt đã lên bờ làm số thứ tự tăng trong từng thế giới. Mỗi cá thể mới có mã `catch-<số thứ tự>`. `landedAt` tính bằng giây chơi tích lũy. Kỷ lục kích thước và khối lượng lưu hai bản ghi độc lập theo loài và dạng. Bằng điểm thì giữ lần đầu. Nhật ký gần đây chỉ giữ 20 lần lên bờ mới nhất, cập nhật theo mã khi chuyển, yêu thích, bán, nấu hay thả. Những lần chuyển sau đó không đưa cá cũ trở lại danh sách.
 
+Trong [trang Cá](evidence/fishing-c/journal/README.md), chọn một loài đã bắt để xem biến thể và kỷ lục của loài. Chọn dấu hỏi để xem gợi ý về một biến thể chưa bắt. Mở **Chi tiết** để xem thống kê hoặc **Gần đây** để tra từng lượt câu. Quay lại hoặc Escape đưa bạn về ô vừa chọn.
+
 - Số thả tại bến bằng tổng lượt lên bờ trừ số từng giữ và cá đang chờ quyết định.
 - Số cá hiện có trong túi, kho và bể bằng số từng giữ trừ số đã bán, nấu và thả sau khi giữ. [Giao dịch](../src/fishing/specimens.ts) và [sức chứa bể](../src/fishing/aquarium.ts) cùng kiểm trạng thái đề xuất trước khi ghi.
 - Cá từ bản cũ chưa rõ dạng vẫn giữ số lượng, giá bán cũ, lựa chọn đang chờ và kỷ lục. Chỉ cá có hồ sơ cá thể đầy đủ mới vào bể.

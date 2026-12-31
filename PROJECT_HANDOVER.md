@@ -6,6 +6,8 @@
 
 Đã triển khai và tự rà trong phạm vi được giao. Giữ bản xuất cũ trước khi chơi nếu cần quay lại phiên bản đọc v6. Chỉ QA có lọc trong phiên này. Development Acceptance và Release Acceptance PARTIAL. Cần chủ dự án xem hình, thử nhịp kéo và xác minh GPU thật trước phát hành. Bàn giao qua PR, giữ nguyên các quyết định trước.
 
+[Nhật ký cá đã rút gọn](docs/evidence/fishing-c/journal/README.md) theo phản hồi trên PR #56. Chọn ảnh để xem biến thể hoặc mở Gần đây để xem các lượt câu.
+
 ## D171 · 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](phases/13.6-rustic-wood-signage.md) · [Ảnh, QA và chi phí](docs/evidence/13.6/refinement/README.md). Nền `3fb9e9a` sau PR #53. Mở review.html trong thư mục bằng chứng để so chữ ban đêm, đai cột và dây trên Low, lớp gỗ mộc ở chuồng với lan can bào mịn. Đã đối chiếu cả bốn ảnh mẫu. Bằng chứng trước lần rà PR #54 ở [bản đầu](docs/evidence/13.6/README.md). [Lượt sửa trụ đèn](docs/evidence/13.6/dock-lamp/README.md) thay thế các góc cũ có đèn cuối cầu. Chỉ targeted và QA hình kể cả bước D. Development Acceptance và Release Acceptance PARTIAL. Dừng ở PR chờ duyệt.

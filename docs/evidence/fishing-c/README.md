@@ -11,7 +11,7 @@ Nền [main sau PR #55](https://github.com/longnv99/slow-life-farm/commit/0cb186
 | Desktop High · 1280 × 720 | [Trong phòng](desktop-room-day.webp) · [Ngắm gần](desktop-view-day.webp) | [Trong phòng](desktop-room-night.webp) · [Ngắm gần](desktop-view-night.webp) |
 | Mobile Low · 844 × 390 | [Trong phòng](mobile-room-day.webp) · [Ngắm gần](mobile-view-day.webp) | [Trong phòng](mobile-room-night.webp) · [Ngắm gần](mobile-view-night.webp) |
 
-[Trước ở kệ cũ](mobile-before.webp) · [Bể trống](mobile-empty.webp) · [20 cá neon](mobile-twenty.webp) · [Quản lý](mobile-manage.webp) · [Bộ sưu tập](desktop-collection.webp)
+[Trước ở kệ cũ](mobile-before.webp) · [Bể trống](mobile-empty.webp) · [20 cá neon](mobile-twenty.webp) · [Quản lý](mobile-manage.webp) · [Nhật ký cá mới](journal/README.md) · [Bản trước khi rút gọn](desktop-collection.webp)
 
 ## Chi phí tại khu vực sofa
 

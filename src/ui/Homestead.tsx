@@ -1,15 +1,15 @@
 import { t, display, number } from './i18n/messages'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { knownAnimal } from '../animals/herd'
 import { species } from '../animals/config'
-import { ids } from '../fishing/config'
+import { forms, getSpecies, species as fishSpecies } from '../fishing/catalog'
 import { crops, varieties } from '../farm/config'
 import type { Farm } from '../farm/farm'
 import { decorations, meals } from '../farm/homestead'
 import type { FarmSession } from '../farm/session'
 import { items } from '../inventory/items'
 import { names } from '../world/decor'
-import { FishPages } from './FishPages'
+import { FishPages, type FishPage } from './FishPages'
 import { Continue, Picture, PanelTitle } from './cozy/Cozy'
 import { Dish } from './Kitchen'
 import './homestead.css'
@@ -39,19 +39,42 @@ export function Cabinet({session,close}:{session:FarmSession;close:()=>void}) {
 const pages = ['Vườn','Đàn','Cá','Bếp'] as const
 export function Journal({farm,back,resume}:{farm:Farm;back:()=>void;resume:()=>void}) {
   const [page,setPage] = useState<typeof pages[number]>('Cá')
+  const [fishPage, setFishPage] = useState<FishPage>(null)
+  const pagesRef = useRef<HTMLDivElement>(null)
+  const bookmark = useRef<{page: NonNullable<FishPage>; top: number} | null>(null)
+  function visit(next: NonNullable<FishPage>) {
+    bookmark.current = {page: next, top: pagesRef.current!.querySelector('.fish-book')!.scrollTop}
+    setFishPage(next)
+  }
+  useLayoutEffect(() => {
+    const saved = bookmark.current
+    if (!saved) return
+    const sheet = pagesRef.current!.closest('dialog')!
+    if (fishPage !== null) {
+      sheet.querySelector<HTMLButtonElement>('button[data-dismiss]')!.focus()
+    } else {
+      sheet.querySelector('.fish-book')!.scrollTop = saved.top
+      sheet.querySelector<HTMLButtonElement>(`[data-fish-page="${saved.page}"]`)?.focus()
+      bookmark.current = null
+    }
+  }, [fishPage])
+
   const friends = farm.herd.animals.filter(knownAnimal)
   const discovered = {
     Vườn: [farm.homestead.crops.length, varieties.length],
     Đàn: [friends.length, farm.herd.animals.length],
-    Cá: [Object.keys(farm.journal).length, ids.length],
+    Cá: [Object.keys(farm.journal).length, fishSpecies.length],
     Bếp: [farm.homestead.recipes.length, Object.keys(meals).length],
   }
+  const nested = fishPage !== null
+  const title = fishPage === 'recent' ? 'Gần đây' : nested ? getSpecies(fishPage).name : 'Nhật ký ven hồ'
   return <>
-    <PanelTitle name="book" title="Nhật ký ven hồ" back={back}/><div className="pages">
-    <div className="chapters" role="group" aria-label={t("Trang nhật ký")}>
+    <PanelTitle name="book" title={title} nested={nested} back={nested ? () => setFishPage(null) : back}/>
+    <div className="pages" ref={pagesRef}>
+    {!nested && <div className="chapters" role="group" aria-label={t("Trang nhật ký")}>
       {pages.map(name=><button key={name} aria-pressed={page===name} onClick={()=>setPage(name)}>{display(name)}</button>)}
-    </div>
-    {page==='Cá' ? <FishPages farm={farm}/> :
+    </div>}
+    {page==='Cá' ? <FishPages farm={farm} page={fishPage} visit={visit}/> :
       <section key={page} className="journal notes">
         {page==='Vườn' && (farm.homestead.crops.length ? farm.homestead.crops.map(id=>
           <article key={id}><Picture name={id}/><strong>{display(crops[id].name)}</strong>
@@ -67,6 +90,13 @@ export function Journal({farm,back,resume}:{farm:Farm;back:()=>void;resume:()=>v
           </article>) : <p>{t("Khi căn bếp thơm mùi món đầu tiên, công thức sẽ được ghi ở đây.")}</p>)}
       </section>}
     </div>
-    <div className="bar"><span role="status">{display(page)} {t("· Đã biết")} {display(discovered[page].join('/'))}</span><Continue onClick={resume}/></div>
+    <div className="bar">
+      <span role="status">{nested
+        ? <>{t('Bộ sưu tập')} · {number(Object.values(farm.journal).reduce((sum,e)=>sum+Object.keys(e.byForm ?? {}).length,0))}/{number(forms.length)}</>
+        : <>{display(page)} {t("· Đã biết")} {display(discovered[page].join('/'))}</>}</span>
+      {page==='Cá' && !nested && farm.fishHistory.length>0 &&
+        <button data-fish-page="recent" onClick={()=>visit('recent')}>{t('Gần đây')}</button>}
+      <Continue onClick={resume}/>
+    </div>
   </>
 }

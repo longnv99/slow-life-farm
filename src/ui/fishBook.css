@@ -1,0 +1,96 @@
+/* Reserve complete rows between the journal tabs and the fixed footer. */
+main dialog.cozy.ledger:has(.fish-book,.fish-profile,.fish-history) {
+  height:min(608px,var(--available));
+  --book-cols:3;
+  --book-rows:3;
+  --book-gap:10px;
+  --book-art:120px;
+}
+main dialog.cozy.ledger .bar [data-fish-page] {min-width:0;padding-inline:20px}
+main dialog.cozy.ledger .bar [data-fish-page]+button {margin-left:0}
+html main dialog.cozy.ledger .journal.notes.fish-book {
+  grid-template-columns:repeat(var(--book-cols),minmax(0,1fr));
+  grid-auto-rows:minmax(calc((100% + var(--book-gap)) / var(--book-rows) - var(--book-gap)),max-content);
+  gap:var(--book-gap);padding:4px 5px 6px;scroll-snap-type:y proximity;scroll-padding-top:4px;
+}
+main dialog.cozy.ledger .fish-book:has(p) {align-content:center}
+main dialog.cozy.ledger .fish-book p {align-self:center;padding:12px;margin:0}
+main dialog.cozy.ledger button.fish-tile {
+  display:grid;grid-template-rows:1fr auto;justify-items:center;grid-template-columns:minmax(0,1fr);
+  min-width:0;width:100%;min-height:0;gap:0;padding:4px 6px 9px;scroll-snap-align:start;scroll-margin:0;
+  border-radius:18px;border:1px solid #fff9e5;background:linear-gradient(165deg,#fffaebcf,#fff6df88);
+  box-shadow:0 2px 4px #7354231a;
+}
+main dialog.cozy.ledger .journal .fish-tile strong {font-size:16px;line-height:1.25}
+main dialog.cozy.ledger .fish-tile span {
+  display:grid;place-items:center;position:relative;width:100%;min-height:45px;height:100%;
+}
+main dialog.cozy.ledger .journal .fish-tile span :is(svg,img) {
+  position:absolute;width:min(100%,var(--book-art));height:140%;
+}
+/* Tall fins fill the atlas vertically. Keep them clear of the name. */
+main dialog.cozy.ledger .journal .fish-tile span .picture,
+main dialog.cozy.ledger .journal .fish-tile:is([data-fish-page="17"],[data-fish-page="18"],[data-fish-page="24"]) svg {height:100%}
+main dialog.cozy.ledger :is(.fish-tile,.fish-swatches button,summary):focus-visible {
+  outline:2px solid #426938;outline-offset:-3px;
+}
+
+/* Species and recent catches share the same Back / Escape level. */
+main dialog.cozy.ledger .pages:has(.fish-profile,.fish-history) {grid-template-rows:minmax(0,1fr);padding-block:10px}
+html main dialog.cozy.ledger .journal.notes:is(.fish-profile,.fish-history) {
+  grid-template-columns:minmax(0,1fr);margin:0;padding:3px;gap:8px;
+}
+main dialog.cozy.ledger .journal.fish-profile {align-content:safe center}
+.fish-overview,.fish-data {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:center}
+.fish-overview {border-radius:22px;background:#fff9e995;border:1px solid #fff9e9;padding:20px}
+.fish-specimen,.fish-forms {display:grid;justify-items:center;align-items:center;gap:10px}
+main dialog.cozy.ledger .journal .fish-specimen :is(svg,img,.picture),.fish-specimen>span {
+  width:100%;height:176px;object-fit:contain;
+}
+.fish-specimen>span {display:grid;place-items:center;color:#876f47;font-size:48px}
+.fish-swatches {display:grid;grid-template-columns:repeat(auto-fit,minmax(21%,1fr));gap:6px;width:100%;justify-items:center}
+main dialog.cozy.ledger .fish-swatches button {
+  width:100%;max-width:78px;min-width:44px;height:60px;padding:2px;color:#745f42;
+  border:1px dashed #a88e67;border-radius:12px;background:#f4e6c599;box-shadow:none;
+}
+main dialog.cozy.ledger .fish-swatches button:has(svg) {background:#fff9eb;border:1px solid #fffdf3}
+main dialog.cozy.ledger .fish-swatches button[aria-pressed=true] {
+  background:#e5ebcd;border:2px solid #607b46;outline:none;text-shadow:none;
+}
+main dialog.cozy.ledger .fish-swatches button::after {content:none}
+main dialog.cozy.ledger .journal .fish-swatches svg {width:100%;height:100%}
+.fish-best {font-weight:700}
+main dialog.cozy.ledger .fish-stats summary {line-height:44px}
+.fish-stats[open] {padding:0 12px 12px}
+.fish-data {margin-bottom:12px;border-block:1px solid #8f744b40;padding-block:12px}
+.fish-history details {border-radius:16px;background:#fff8e7ad}
+.fish-history details[open] {padding-bottom:12px}
+.fish-history summary {display:flex;align-items:center;gap:12px;padding:2px 16px;text-align:left;border-radius:16px}
+.fish-history summary::-webkit-details-marker {display:none}
+.fish-history summary span+span {margin-left:auto;text-align:right}
+.fish-history summary::after {content:'';border:solid currentColor;border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(45deg);flex:none}
+.fish-history details[open] summary::after {transform:rotate(225deg)}
+main dialog.cozy.ledger .journal .fish-history svg {flex:none;width:70px;height:60px}
+
+[data-compact] main dialog.cozy.ledger:has(.fish-book,.fish-profile,.fish-history) {
+  height:min(465px,var(--available));--book-rows:2;--book-gap:7px;--book-art:95px;
+}
+[data-compact] main dialog.cozy.ledger button.fish-tile {padding:2px 4px 6px;border-radius:14px}
+[data-compact] main dialog.cozy.ledger .journal .fish-tile strong {font-size:14px}
+[data-compact] main dialog.cozy.ledger .fish-overview {padding:9px;gap:10px}
+[data-compact] main dialog.cozy.ledger .journal .fish-specimen :is(svg,img,.picture),
+[data-compact] .fish-specimen>span {height:108px}
+[data-compact] main dialog.cozy.ledger .fish-swatches button {height:44px}
+[data-compact] .fish-specimen,[data-compact] .fish-forms {gap:5px}
+[data-compact] main dialog.cozy.ledger .journal .fish-history svg {width:58px;height:48px}
+@media(max-height:365px) {
+  [data-compact] main dialog.cozy.ledger .pages:has(.fish-profile) {padding-block:4px}
+  [data-compact] main dialog.cozy.ledger .fish-overview {padding-block:4px}
+  [data-compact] main dialog.cozy.ledger .journal.fish-profile {gap:2px}
+}
+@media(max-width:560px) {
+  [data-compact] main dialog.cozy.ledger:has(.fish-book) {--book-cols:2}
+  main dialog.cozy.ledger .bar [data-fish-page] {padding-inline:8px}
+  main dialog.cozy.ledger .bar [data-fish-page]+button {min-width:0}
+  .fish-overview,.fish-data {grid-template-columns:minmax(0,1fr)}
+}

@@ -67,6 +67,8 @@
 
 Nền `0cb1862` trên main sau PR #55. Đã ghép dữ liệu đủ 90 dạng, vòng câu, giao dịch theo cá thể, sổ và world v7. Đã đặt bể 120 × 45 × 45 cm tại vị trí C trong cabin và tách kệ cạnh sofa. Xem [quy tắc chơi](FISHING.md), [quyết định](DECISIONS.md#d172), [ảnh thực tế, số đo và QA](evidence/fishing-c/README.md). Chỉ chạy T1/P0 theo bộ lọc và đo chẩn đoán trong cabin. Hai cấp nghiệm thu PARTIAL. Chưa kiểm máy thật.
 
+Theo phản hồi trên PR #56, [nhật ký cá](evidence/fishing-c/journal/README.md) chỉ hiện ảnh và tên loài đã bắt. Chạm để xem biến thể và kỷ lục. Ba ca có lọc của phiên `fishbook` đạt trên Cloud.
+
 ### 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](../phases/13.6-rustic-wood-signage.md) · [D171](DECISIONS.md#d171) · [Ảnh và chi phí](evidence/13.6/refinement/README.md). Đã thay 15 biển, chi tiết bến câu, lan can, hàng rào và vật liệu mặt ngoài. Rà PR #54 theo bốn ảnh mẫu, chỉnh dáng biển, cá nhảy, hai vòng dây, nắp vát và màu tay vịn. [Đèn bến](evidence/13.6/dock-lamp/README.md) đặt thẳng trên trụ thứ sáu, giữ chụp vintage và độ cao cũ. T1/P0 targeted trên nền `3fb9e9a`. Hai cấp PARTIAL, chờ duyệt hình và kiểm máy thật.

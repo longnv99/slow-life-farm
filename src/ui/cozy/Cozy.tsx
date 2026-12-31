@@ -68,13 +68,13 @@ export function PauseTitle() {
   </>
 }
 
-export function PanelTitle({ name, title, back, children, label = 'Quay lại' }: {
-  children?: ReactNode; name: Icon; title: string; back: () => void; label?: string
+export function PanelTitle({ name, title, back, children, label = 'Quay lại', nested }: {
+  children?: ReactNode; name: Icon; title: string; back: () => void; label?: string; nested?: boolean
 }) {
   return <div className="panel-title">
     <h2 id="pause-heading"><Picture name={name}/>{display(title)}</h2>
     {display(children)}
-    <button className="back" onClick={back}><NavIcon name="back"/>{display(label)}</button>
+    <button className="back" data-dismiss={nested ? '' : undefined} onClick={back}><NavIcon name="back"/>{display(label)}</button>
   </div>
 }
 

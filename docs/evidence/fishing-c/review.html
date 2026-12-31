@@ -28,28 +28,30 @@ figcaption{margin-top:10px}small{font:14px/1.6 system-ui;color:#415f53}
 <script>
 const selected={device:'desktop',view:'view',time:'day'}
 const labels={desktop:'Desktop High',mobile:'Mobile Low',room:'Trong phòng',view:'Ngắm gần',day:'10 giờ',night:'21 giờ',
- before:'Kệ cũ',empty:'Bể trống',twenty:'20 cá',manage:'Quản lý',collection:'Bộ sưu tập',landed:'Tại bến'}
+ before:'Kệ cũ',empty:'Bể trống',twenty:'20 cá',manage:'Quản lý',collection:'Nhật ký cá',detail:'Biến thể',landed:'Tại bến'}
 function draw(){
  const {device,view,time}=selected
  const normal=['room','view'].includes(view)
  const special=['before','empty','twenty','manage'].includes(view)?'mobile':'desktop'
- const screen=normal?device:special
+ const journal=['collection','detail'].includes(view)
+ const screen=normal||journal?device:special
  const name=[screen,view,...(normal?[time]:[])]
  const description=name.map(x=>labels[x]).join(' · ')
  const image=document.querySelector('img')
- image.src=name.join('-')+'.webp'
+ image.src=(journal?'journal/':'')+name.join('-')+'.webp'
  image.alt=description
  document.querySelector('span').textContent=description
  document.querySelector('#original').href=image.src
  for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(name.includes(b.value)))
 }
-for(const [key,options] of Object.entries({device:['desktop','mobile'],view:['room','view','before','empty','twenty','manage','collection','landed'],time:['day','night']})){
+for(const [key,options] of Object.entries({device:['desktop','mobile'],view:['room','view','before','empty','twenty','manage','collection','detail','landed'],time:['day','night']})){
  for(const value of options){
    const button=document.createElement('button')
    button.value=value
    button.textContent=labels[value]
    button.onclick=()=>{
-     if(key!=='view'&&!['room','view'].includes(selected.view)) selected.view='view'
+     if(key==='device'&&!['room','view','collection','detail'].includes(selected.view)) selected.view='view'
+     if(key==='time'&&!['room','view'].includes(selected.view)) selected.view='view'
      selected[key]=value
      draw()
    }

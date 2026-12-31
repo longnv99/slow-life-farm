@@ -326,9 +326,12 @@ for (const [width,height] of [[1366,768],[844,390],[768,1024]] as const) {
       const journal=page.locator('.ledger .journal')
       for (const [i,name] of ['garden','herd','fish','kitchen'].entries()) {
         await page.locator('.chapters button').nth(i).click()
-        const cards=journal.locator('article')
+        const cards=journal.locator(name==='fish' ? 'button.fish-tile' : 'article')
         await expect(cards).toHaveCount([varieties.length,farm.herd.animals.length+1,species.length,recipes.length][i]!)
-        if(name==='fish') await expect(journal.locator('article > .fish-row b')).toHaveCount(species.length)
+        if(name==='fish') {
+          await expect(journal.locator('button.fish-tile:has(> span):has(strong):has(.specimen-art)')).toHaveCount(species.length)
+          await expect(cards.locator('strong')).toHaveText(species.map(s=>s.name))
+        }
         await shot(name!)
         expect.soft(await cards.evaluateAll(nodes=>nodes.filter(card=>{
           const rect=card.getBoundingClientRect()

@@ -968,4 +968,6 @@ Theo gói thông số đã được chủ dự án duyệt, thay bảng 4 loài 
 
 Chỉ dùng phương án C. Kệ giữ hai đầu và trả ba món giữa về danh sách chưa đặt nếu có. Bể luôn bắt đầu trống. Camera ngắm, đèn và cỡ hiển thị chỉ có tác dụng trình bày. Dùng chung atlas, gom đàn thành một lượt vẽ, giảm chi tiết theo khoảng cách và dừng cập nhật khi khuất. Không thêm trừng phạt, phần thưởng thụ động, thư viện chạy trong game hoặc dịch vụ mạng.
 
+Trong [nhật ký cá](evidence/fishing-c/journal/README.md), mỗi ô chỉ có ảnh và tên. Giữ thống kê sau nút Chi tiết và lịch sử trong Gần đây. Cá cũ chưa rõ dạng dùng biểu tượng chung. Không thay dữ liệu lưu.
+
 [QA có lọc và số đo](evidence/fishing-c/README.md) theo chỉ đạo riêng cho phiên này, kể cả bước D. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên thiết bị thật. Giữ nguyên các gate và tồn đọng trước đây.
