@@ -91,4 +91,27 @@ Built with TypeScript, React, Three.js, React Three Fiber and Vite. The game run
 - [Testing strategy](docs/TEST_STRATEGY.md) · [Quality assurance](docs/QUALITY_ASSURANCE.md) · [Performance budget](docs/PERFORMANCE_BUDGET.md)
 - [GitHub releases](https://github.com/longnv99/slow-life-farm/releases) · [Credits](public/credits.txt) · [Asset sources](docs/ASSET_MANIFEST.md) · [Radio track credits](docs/evidence/11.7d/music.md)
 
+## License
+
+Created by **Long Nguyen (Snoopy)**. You can study, fork, modify and share the original code for non-commercial purposes. You can also release a free, non-commercial game without publishing the source of your independent contributions.
+
+**If your game or interactive app reuses protected code from Slow Life, include this acknowledgment in its in-game Credits before sharing or hosting it.**
+
+```text
+Based on Slow Life – Lakeside Farm Retreat
+Original project by Long Nguyen (Snoopy)
+https://github.com/longnv99/slow-life-farm
+```
+
+Make the credit easy to find and read. A README or store listing alone is insufficient. Keep the copyright notice and license with distributed copies and identify modifications. Sales, ads, paid features and other commercial uses require prior written permission from the project owner.
+
+| Material | Terms |
+|---|---|
+| Original project code | [Slow Life Non-Commercial License v1.0](LICENSE) |
+| [Listed original assets](docs/ASSET_MANIFEST.md#cc-by-nc-40) | [CC BY-NC 4.0 and attribution guidance](ASSET_LICENSE.md) |
+| Libraries, fonts, Radio tracks and other third-party materials | [Third-party notices](THIRD_PARTY_NOTICES.md) and [credits](public/credits.txt) |
+| Branding and project identity | Rights reserved. Truthful attribution is permitted. |
+
+© 2026 Long Nguyen (Snoopy). All rights reserved except as expressly licensed.
+
 *A little world for Zuly — Snoopy*
