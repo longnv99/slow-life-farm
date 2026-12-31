@@ -7,7 +7,7 @@ import './theme.css'
 
 const images = import.meta.glob<string>('./*.webp', { eager: true, import: 'default' })
 type TouchIcon = 'backGold' | 'cancelGold' | 'closedGold' | 'expandGold' | 'eyeGold' | 'leap' | 'moreGold' | 'pauseGold' | 'playGold' | 'reelIn' | 'resetGold' | 'shrinkGold' | 'sprint'
-export type Icon = TouchIcon | 'flowers' | 'home' | 'sprout' | 'hand' | 'hoe' | 'water' | 'basket' | 'rod' | 'inspect' | 'hen' | 'fish' | 'graphics' | 'sound' | 'controls' | 'feather' | 'leaves' | CropId | 'gear' | 'book' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
+export type Icon = TouchIcon | 'flowers' | 'home' | 'sprout' | 'hand' | 'hoe' | 'water' | 'basket' | 'rod' | 'inspect' | 'hen' | 'fish' | 'graphics' | 'sound' | 'controls' | 'feather' | 'leaves' | CropId | 'gear' | 'book' | 'album' | 'sun' | 'bag' | 'coin' | 'chest' | 'seed' | 'fertilizer' | 'egg' | 'milk' | 'berries'
 
 export function Picture({ name }: { name: Icon }) {
   return <img className="picture" alt="" draggable={false} src={images['./' + name + '.webp']} />

@@ -359,8 +359,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
               </div>}
               {isFish && !specimen && <div>{t('Chưa rõ dạng')} · ×{formatNumber(legacy)}</div>}
               {specimen && <div>{quality(specimen)} · {context(specimen)}
-                <br/>{getSpecies(specimen.speciesId).tank.maxCm>=specimen.cm ?
-                  t('Bể thủy sinh')+' · '+formatNumber(tankCost(specimen)/10)+' '+t('điểm') : t('Ngoài hồ')}
+                <br/>{t('Bể thủy sinh')} · {formatNumber(tankCost(specimen)/10)} {t('điểm')}
               </div>}
               {!pending && !confirmed && item.category === 'meal' && kind === 'deposit' && <div>{t("Thưởng thức ở bàn bếp hoặc bán tại quầy.")}</div>}
               {!pending && !confirmed && item.category === 'seed' && <div>{display(seedNotes(item.icon as CropId))}</div>}

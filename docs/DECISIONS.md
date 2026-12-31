@@ -978,4 +978,8 @@ Sau khi chủ dự án duyệt bản thử, đã [chuyển 85 biến thể còn 
 
 [Sau khi rà PR #56](evidence/fishing-c/tankfix/README.md), Auto đo cả thời gian ngắm bể trong khi đồng hồ nông trại vẫn dừng. Chọn mức lưới cận theo chiều dài hiển thị từng con, giữ tối đa hai bộ đệm cho cả đàn. Khi quản lý, giữ vị trí theo mã cá. Khóa chạm lặp dùng chung cho cá cũ và cá có mã trong cùng thao tác chuyển. Kiểm tra số lượt theo biến thể khi nhập lịch sử, giữ nguyên định dạng world v7.
 
+Theo yêu cầu sau khi gộp PR #56, [bể C](FISHING.md#ngắm-và-quản-lý-bể) giữ nguyên kích thước và tối đa 20 cá thể, tăng sức chứa lên 300 điểm. Bỏ giới hạn chiều dài khi thả, danh sách loài chỉ sống ngoài hồ và điều kiện ghép đàn. Giữ hệ số tính điểm từng loài và kiểm tra số đo hợp lệ khi tải save. Tự thu hình cá lớn trong bể. Không đổi tài sản, giá, kỷ lục hoặc định dạng world v7.
+
+Chủ dự án chọn [cả bốn chỉnh sửa](evidence/fishing-c/capacity/README.md). Nhật ký xếp các loài đã gặp trước, ẩn tên và ảnh của loài còn thiếu trong đủ 30 ô. Giữ nguyên tiến độ khi bổ sung hình minh họa cho bốn loài cũ. Hiệu ứng lên cá theo độ hiếm của biến thể chỉ chạy khi vừa câu. Viền sáng sát thân và ánh vàng đánh dấu cá đang chọn. Biểu tượng Album dùng ảnh dựng từ Blender cùng nhóm với ba lô và nhật ký.
+
 [QA có lọc và số đo](evidence/fishing-c/README.md) theo chỉ đạo riêng cho phiên này, kể cả bước D. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên thiết bị thật. Giữ nguyên các gate và tồn đọng trước đây.

@@ -13,8 +13,13 @@ html main dialog.cozy.ledger .journal.notes.fish-book {
   grid-auto-rows:minmax(calc((100% + var(--book-gap)) / var(--book-rows) - var(--book-gap)),max-content);
   gap:var(--book-gap);padding:4px 5px 6px;scroll-snap-type:y proximity;scroll-padding-top:4px;
 }
-main dialog.cozy.ledger .fish-book:has(p) {align-content:center}
-main dialog.cozy.ledger .fish-book p {align-self:center;padding:12px;margin:0}
+main dialog.cozy.ledger .fish-book:has(p) {grid-template-rows:max-content}
+main dialog.cozy.ledger .fish-book p {padding:5px;margin:0;scroll-snap-align:start}
+main dialog.cozy.ledger .fish-unknown {
+  display:grid;place-items:center;min-height:44px;scroll-snap-align:start;
+  border-radius:18px;border:1px dashed #a88e6780;background:#fff9e933;
+  font-size:32px;font-weight:700;color:#937751;text-shadow:0 1px #fff8df;
+}
 main dialog.cozy.ledger button.fish-tile {
   display:grid;grid-template-rows:1fr auto;justify-items:center;grid-template-columns:minmax(0,1fr);
   min-width:0;width:100%;min-height:0;gap:0;padding:4px 6px 9px;scroll-snap-align:start;scroll-margin:0;
@@ -29,7 +34,6 @@ main dialog.cozy.ledger .journal .fish-tile span :is(svg,img) {
   position:absolute;width:min(100%,var(--book-art));height:140%;
 }
 /* Tall fins fill the atlas vertically. Keep them clear of the name. */
-main dialog.cozy.ledger .journal .fish-tile span .picture,
 main dialog.cozy.ledger .journal .fish-tile:is([data-fish-page="17"],[data-fish-page="18"],[data-fish-page="24"]) svg {height:100%}
 main dialog.cozy.ledger :is(.fish-tile,.fish-swatches button,summary):focus-visible {
   outline:2px solid #426938;outline-offset:-3px;
@@ -76,6 +80,7 @@ main dialog.cozy.ledger .journal .fish-history svg {flex:none;width:70px;height:
   height:min(465px,var(--available));--book-rows:2;--book-gap:7px;--book-art:95px;
 }
 [data-compact] main dialog.cozy.ledger button.fish-tile {padding:2px 4px 6px;border-radius:14px}
+[data-compact] main dialog.cozy.ledger .fish-unknown {font-size:26px;border-radius:14px}
 [data-compact] main dialog.cozy.ledger .journal .fish-tile strong {font-size:14px}
 [data-compact] main dialog.cozy.ledger .fish-overview {padding:9px;gap:10px}
 [data-compact] main dialog.cozy.ledger .journal .fish-specimen :is(svg,img,.picture),

@@ -1,7 +1,7 @@
 import { balance } from '../farm/config'
 import type { Farm, Result } from '../farm/farm'
 import { adjust } from '../inventory/items'
-import { tankIssue } from './aquarium'
+import { tankIssue, tankLimit } from './aquarium'
 import { getForm, getSpecies, species, specimenId, validSpecimen, type FishSpecimen } from './catalog'
 import { debitFish, fishHistory, inStock, journalAction, total } from './journal'
 import type { FishId } from './config'
@@ -86,11 +86,11 @@ function sameCapture(a: FishSpecimen, b: FishSpecimen) {
 }
 
 // A malformed save must not turn a protected fish into generic saleable stock,
-// duplicate a UID across containers, or smuggle in an incompatible tank.
+// duplicate a UID across containers, or exceed the tank capacity.
 export function validFishStock(farm: Farm) {
   const { specimens, journal, pendingCatch, fishHistory: recent } = farm
   if (!Array.isArray(specimens) || !Array.isArray(recent) || recent.length > 20 ||
-      specimens.length > (balance.slots + balance.storageSlots) * balance.stack + 20) return false
+      specimens.length > (balance.slots + balance.storageSlots) * balance.stack + tankLimit) return false
   const last = total(journal)
   const pending = pendingCatch?.specimen
   const owned = new Map<string, FishSpecimen>()

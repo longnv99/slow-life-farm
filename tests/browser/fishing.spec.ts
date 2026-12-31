@@ -239,7 +239,7 @@ test('FISH-05 individual protection and deposit survive reload before Keep', { t
   const reader = await saveReader(page)
   const f = createFarm()
   const neon = makeSpecimen(1,'07.1',3.5,.5,11,'morning','clear',0)
-  const guppy = makeSpecimen(2,'01.2',3.2,expectedWeight(1,3.2),14,'dusk','afterRain',0)
+  const guppy = makeSpecimen(2,'01.3',3.2,expectedWeight(1,3.2),14,'dusk','afterRain',0)
   f.inventory.lettuce = 19*99
   f.inventory.fish7 = 1
   f.specimens = [{ ...neon, location:'bag' }]
@@ -249,6 +249,10 @@ test('FISH-05 individual protection and deposit survive reload before Keep', { t
   f.journal = record(f.journal, f.pendingCatch)
   f.fishHistory = fishHistory(f.specimens, guppy)
   const errors = await open(page, f)
+  // A restored rare catch keeps its badge without replaying the live reveal.
+  await expect(page.locator('.catch-grade')).toHaveText('Hiếm')
+  await expect(page.locator('.catch-aura')).toHaveAttribute('data-reveal','false')
+  await expect(page.locator('.catch-aura i')).toHaveCSS('animation-name','none')
   await button(page,'Cất đồ vào kho').click()
   const picker = page.getByLabel('Cá thể',{exact:true})
   await expect(picker).toHaveValue(neon.uid)
@@ -294,7 +298,7 @@ test('FISH-05 mixed legacy and identified fish ignore a second touch after savin
   const reader = await saveReader(page)
   const f = createFarm()
   f.journal.carp = {count:1,kept:1,consumed:0,cm:60,kg:4}
-  const carp = makeSpecimen(2,'09.1',30,expectedWeight(9,30),11,'morning','clear',0)
+  const carp = makeSpecimen(2,'09.1',35,expectedWeight(9,35),11,'morning','clear',0)
   const guppy = makeSpecimen(3,'01.2',3.2,expectedWeight(1,3.2),14,'dusk','afterRain',0)
   f.inventory.lettuce = 19*99
   f.inventory.carp = 2
@@ -309,6 +313,7 @@ test('FISH-05 mixed legacy and identified fish ignore a second touch after savin
   await button(page,'Cất đồ vào kho').click()
   await button(page,'Cá chép và Koi').click()
   const inventory = page.locator('.inventory')
+  await expect(inventory.locator('.stock-detail')).toContainText('Bể thủy sinh · 105,6 điểm')
   // Send two detail=1 clicks 100 ms apart. Fix only the synchronous
   // event time so a slow WebGL frame cannot stretch the tap interval.
   async function tap(selector:string, at:number) {
@@ -529,8 +534,9 @@ test.describe('Fish journal', () => {
   test('keeps the album simple and restores the selected fish after inspecting records', {tag:'@cloud'}, async ({page})=>{
     test.setTimeout(120000)
     const farm = createFarm()
-    farm.journal.carp = {count:1, kept:0, consumed:0, cm:36, kg:1}
-    let id = 1
+    const legacy = species.filter(s=>s.legacyId)
+    for (const s of legacy) farm.journal[s.key] = {count:1, kept:0, consumed:0, cm:s.minCm, kg:s.minG/1000}
+    let id = legacy.length
     function add(s: typeof species[number], cm=s.maxCm, grams=s.maxG, form=s.forms[0]!) {
       const specimen = makeSpecimen(++id, form.formId, cm, grams, 14, 'dusk', 'afterRain', 0)
       farm.journal = record(farm.journal, {id, species:s.key, cm, kg:grams/1000, specimen})
@@ -541,18 +547,32 @@ test.describe('Fish journal', () => {
     const guppy = species[0]!
     add(guppy, 4.5, .7)
     add(guppy, 4.4, .8, guppy.forms[1])
-    for (const s of species.slice(1,-1)) if (s.key!=='carp') add(s)
+    const known = species.filter(s=>s.speciesId!==3)
+    for (const s of known.slice(1)) if (!s.legacyId) add(s)
     expect(validFarm(farm)).toBe(true)
     const errors = await boot(page, farm, 'V2', true)
     await enterFarm(page)
     await waitForWorld(page, true)
+    const album = page.getByTestId('open-album').locator('img.picture')
+    await expect.poll(()=>album.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
     await page.keyboard.press('Tab')
     const book = page.locator('.fish-book')
-    const tiles = book.locator('.fish-tile')
+    const tiles = book.locator('button.fish-tile')
+    const unknown = book.getByRole('img',{name:'Chưa khám phá',exact:true})
     const back = page.locator('.ledger .back')
     const stats = page.locator('.fish-stats')
-    await expect(tiles).toHaveText(species.slice(0,-1).map(s=>s.name))
-    await expect(book.locator('.specimen-art')).toHaveCount(28)
+    await expect(book.locator('.fish-tile')).toHaveCount(30)
+    await expect(tiles).toHaveText(known.map(s=>s.name))
+    await expect(unknown).toHaveText('?')
+    await expect(unknown).not.toHaveAttribute('data-fish-page')
+    await expect(unknown.locator('svg,img,button')).toHaveCount(0)
+    expect(await unknown.evaluate(el=>el.tabIndex)).toBe(-1)
+    await expect(book.locator('.specimen-art')).toHaveCount(29)
+    const portraits = await book.evaluate((el,ids)=>ids.map(id=>{
+      const image = el.querySelector(`[data-fish-page="${id}"] image`)!
+      return [image.getAttribute('x'),image.getAttribute('y')].join(',')
+    }),legacy.map(s=>s.speciesId))
+    expect(new Set(portraits).size).toBe(4)
     await expect(page.locator('.ledger .bar')).toContainText('29/30')
     expect(await tiles.evaluateAll(nodes=>nodes.every(el=>el.clientHeight>=44 &&
       el.scrollWidth<=el.clientWidth+1 && el.scrollHeight<=el.clientHeight+1))).toBe(true)
@@ -568,12 +588,16 @@ test.describe('Fish journal', () => {
     await expect(page.locator('.ledger')).not.toContainText(guppy.forms[2]!.name)
     await stats.locator('summary').tap()
     await expect(stats.locator('.fish-data')).toBeInViewport()
-    await expect(stats).toContainText('4,5 cm #2 · 0,8 g #3')
+    await expect(stats).toContainText('4,5 cm #5 · 0,8 g #6')
     await page.keyboard.press('Escape')
     await expect(tiles.first()).toBeFocused()
     await button(page,'Cá chép và Koi').tap()
     await expect(page.locator('.fish-specimen')).toHaveText('Chưa rõ dạng')
-    await expect(page.locator('.journal .specimen-art')).toHaveCount(0)
+    await expect(page.locator('.fish-specimen .specimen-art')).toHaveCount(1)
+    await expect(page.locator('.fish-forms')).toContainText('Biến thể · 0/8')
+    await expect(page.locator('.ledger .bar')).toContainText('26/90')
+    await expect(page.locator('.ledger')).not.toContainText('Chép thường')
+    await expect(swatches.locator('.specimen-art')).toHaveCount(0)
     await stats.locator('summary').tap()
     await expect(stats).toContainText('Bắt 1 · Giữ 0 · Thả 1')
     await expect(stats).not.toContainText('#')
@@ -599,6 +623,7 @@ test.describe('Fish journal', () => {
     await expect(book).toHaveCount(0)
     await button(page,'Cá').tap()
     await expect(tiles).toHaveCount(29)
+    await expect(unknown).toHaveCount(1)
     expect(errors).toEqual([])
   })
 })

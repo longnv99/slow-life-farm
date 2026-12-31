@@ -51,7 +51,7 @@
 ## D172 · World v7 và bể C
 
 - [Decoder](../src/persistence/world.ts) nối thêm bước v6 → v7. Kiểm đủ hai ngăn và bố cục cũ trước khi bổ sung 26 mã loài và hai danh sách rỗng. Giữ mã album, dữ liệu mèo, tiền, sổ, cá đang chờ và số lượng theo loài. Danh mục 12 món trang trí vẫn thuộc người chơi. Bỏ vị trí `snap-02` đến `snap-04`, giữ mã và tọa độ chín ô còn lại. Bản v6 gốc chỉ được xoay vào previous khi ghi thành công.
-- [Dữ liệu cá](../src/persistence/fish.ts) dùng `catchUid`, `sizeTenthCm`, `weightHundredthGram` và `protected` trong IndexedDB và JSON, kể cả kết quả chờ và các bản ghi kỷ lục. Chỉ tính lại giá phiên bản 1 để kiểm dữ liệu. [Kiểm tồn](../src/fishing/specimens.ts) đối chiếu số dư, UID, trạng thái, kỷ lục, 20 lượt gần đây và quy tắc ghép bể. Tăng trần nhập tệp từ 512 KiB lên 4 MiB cho 72 × 99 cá, 20 cá trong bể và sổ kỷ lục. Giữ IndexedDB v1 và cài đặt hiện có.
+- [Dữ liệu cá](../src/persistence/fish.ts) dùng `catchUid`, `sizeTenthCm`, `weightHundredthGram` và `protected` trong IndexedDB và JSON, kể cả kết quả chờ và các bản ghi kỷ lục. Chỉ tính lại giá phiên bản 1 để kiểm dữ liệu. [Kiểm tồn](../src/fishing/specimens.ts) đối chiếu số dư, UID, trạng thái, kỷ lục, 20 lượt gần đây và tổng sức chứa bể (300 điểm, 20 con). Tăng trần nhập tệp từ 512 KiB lên 4 MiB cho 72 × 99 cá, 20 cá trong bể và sổ kỷ lục. Giữ IndexedDB v1 và cài đặt hiện có.
 - [Bể](../src/render/aquatics/aquarium.ts) dùng neo cục bộ (4,59 m, 0,015 m, 6,65 m), xoay quanh Y một góc −π/2, kính hướng −X. Tách tủ giữa và hai kệ đầu. Khoảng trống tới sofa là 84,5 cm. Camera chỉ đổi góc quan sát, giữ vị trí người chơi. Cá, tủ và kính không tham gia lượt phản chiếu của hồ. Khung quản lý dùng chế độ vẽ theo yêu cầu.
 
 ## 07B · World v6 và các bước di trú

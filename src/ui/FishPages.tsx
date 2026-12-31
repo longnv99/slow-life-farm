@@ -2,7 +2,6 @@ import { useState, type SyntheticEvent } from 'react'
 import type { Farm } from '../farm/farm'
 import { bestScene, getSpecies, grades, species, specimenId, times, weather, type FishSpecimen } from '../fishing/catalog'
 import type { FormEntry, Journal } from '../fishing/journal'
-import { Picture } from './cozy/Cozy'
 import { Portrait, context, formName, measures, speciesName } from './FishDetails'
 import { display, money, number, t } from './i18n/messages'
 import './fishBook.css'
@@ -36,6 +35,12 @@ function firstSeen(s: Species, entry: Entry) {
   return s.forms.find(f=>entry.byForm?.[f.formId])
 }
 
+// Pre-v7 records identify a species only. Its base portrait is illustrative
+// and never counts as a discovered form.
+function SpeciesPortrait({fish,form}: {fish: Species; form: Species['forms'][number] | undefined}) {
+  return <Portrait form={(form ?? fish.forms[0]!).formId}/>
+}
+
 function reveal({currentTarget}: SyntheticEvent<HTMLDetailsElement>) {
   if (currentTarget.open) currentTarget.scrollIntoView({block:'nearest'})
 }
@@ -49,7 +54,7 @@ function FishProfile({ farm, fish }: { farm: Farm; fish: Species }) {
   return <section className="journal notes fish-profile">
     <div className="fish-overview">
       <div className="fish-specimen" aria-live="polite">
-        {log && form ? <Portrait form={form.formId}/> : form ? <span aria-hidden="true">?</span> : <Picture name="fish"/>}
+        {form && !log ? <span aria-hidden="true">?</span> : <SpeciesPortrait fish={fish} form={form}/>}
         <strong>{log && form ? display(form.name) : form ? t('Chưa khám phá') : t('Chưa rõ dạng')}</strong>
         {chances && <div>{clue(chances.indexOf(Math.max(...chances)))}</div>}
       </div>
@@ -105,9 +110,11 @@ export function FishPages({ farm, page, visit }: {
     {known.map(s=>{
       const form = firstSeen(s,farm.journal[s.key]!)
       return <button key={s.key} className="fish-tile" data-fish-page={s.speciesId} onClick={()=>visit(s.speciesId)}>
-        <span>{form ? <Portrait form={form.formId}/> : <Picture name="fish"/>}</span>
+        <span><SpeciesPortrait fish={s} form={form}/></span>
         <strong>{display(s.name)}</strong>
       </button>
     })}
+    {Array.from({length:species.length-known.length},(_,i)=>
+      <div key={i} className="fish-tile fish-unknown" role="img" aria-label={t('Chưa khám phá')}>?</div>)}
   </section>
 }

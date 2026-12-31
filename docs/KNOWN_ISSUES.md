@@ -2,6 +2,8 @@
 
 ## D172 · Câu cá và bể thủy sinh · PARTIAL
 
+- [Bể 300 điểm](evidence/fishing-c/capacity/README.md) đọc được save cũ. Khi quay lại bản cũ, đưa cá vượt giới hạn cũ về túi trước khi chuyển hoặc giữ bản xuất trước khi chơi. Bản cũ có thể từ chối cả save chứa đàn vượt quy tắc cũ dù cùng định dạng v7.
+
 - [Số đo](evidence/fishing-c/README.md) đến từ SwiftShader trên Cloud. Chưa xác nhận FPS, nhiệt, thời lượng pin, độ trễ chạm hay độ mượt trên iOS, Android và GPU desktop thật. Kiểm lại khi đủ 20 cá, đi dọc sofa, đổi góc nhìn và mở quản lý trước khi nghiệm thu phát hành.
 - [Bản đủ 90 biến thể](evidence/fishing-c/school/README.md) tăng 264.873 byte tài nguyên cá so với bản thử 5 biến thể. Mức Low gộp bớt tia vây và râu. Giữ nguyên số yêu cầu tải so với bản thử. Chưa xác nhận thời gian tải lạnh qua mạng di động hoặc độ rõ của vây trên màn hình điện thoại thật.
 - Cá tránh nhau bằng vùng bao và các vùng trống quanh lũa. Vây dài có thể giao nhau lúc quay gấp. Kính và bóng bể được mô phỏng. Hệ thống cắt bể theo góc nhìn, tường, khoảng cách và trạng thái trang, chưa xét mọi vật cản nhỏ trong nhà.

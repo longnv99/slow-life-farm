@@ -109,8 +109,6 @@
       "name": "Cá bảy màu",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 4.5,
         "K": 1,
         "displayHint": "Bơi thành nhóm nhỏ ở tầng trên."
       },
@@ -168,8 +166,6 @@
       "name": "Cá ngựa vằn",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 4.8,
         "K": 1.1,
         "displayHint": "Bơi nhanh theo đàn ở tầng trên."
       },
@@ -217,8 +213,6 @@
       "name": "Cá mún",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 5.5,
         "K": 1,
         "displayHint": "Bơi giữa những bụi cây thấp."
       },
@@ -276,10 +270,8 @@
       "name": "Cá đuôi kiếm",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 9,
         "K": 1.1,
-        "displayHint": "Chọn cá dài tối đa 9 cm, ưu tiên khoảng bơi ngang."
+        "displayHint": "Chiếc đuôi dài như một lưỡi kiếm."
       },
       "scientific": "Xiphophorus hellerii",
       "gradeIndex": 0,
@@ -335,10 +327,8 @@
       "name": "Cá tứ vân",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 7.0,
         "K": 1.1,
-        "displayHint": "Ưu tiên đàn cùng loài, tránh ghép với cá vây dài."
+        "displayHint": "Bơi theo đàn, đổi hướng rất nhanh."
       },
       "scientific": "Puntigrus tetrazona",
       "gradeIndex": 0,
@@ -384,8 +374,6 @@
       "name": "Cá chuột đồng",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 7.5,
         "K": 1,
         "displayHint": "Bơi theo nhóm, tìm thức ăn trên nền cát."
       },
@@ -433,8 +421,6 @@
       "name": "Cá neon thường",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 3.5,
         "K": 1,
         "displayHint": "Thả thành đàn ở tầng giữa."
       },
@@ -492,10 +478,8 @@
       "name": "Cá rô phi vằn",
       "legacyId": "tilapia",
       "tank": {
-        "type": "H",
-        "maxCm": 0,
         "K": 1,
-        "displayHint": "Giữ ngoài hồ vì cỡ cá trong game khá lớn."
+        "displayHint": "Vây lưng dài chạy dọc thân cá."
       },
       "scientific": "Oreochromis niloticus",
       "gradeIndex": 0,
@@ -541,10 +525,8 @@
       "name": "Cá chép và Koi",
       "legacyId": "carp",
       "tank": {
-        "type": "G",
-        "maxCm": 30,
         "K": 1.1,
-        "displayHint": "Chỉ xét con dài 25–30 cm. Cần kiểm tra kích thước bể trước khi chốt."
+        "displayHint": "Đôi râu nhỏ ở khóe miệng giúp cá tìm thức ăn."
       },
       "scientific": "Cyprinus carpio",
       "gradeIndex": 1,
@@ -650,10 +632,8 @@
       "name": "Cá vàng",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 12,
         "K": 1.2,
-        "displayHint": "Chọn con dài tối đa 12 cm và có khoảng bơi thoáng."
+        "displayHint": "Đuôi cá đung đưa theo từng nhịp bơi."
       },
       "scientific": "Carassius auratus",
       "gradeIndex": 1,
@@ -749,10 +729,8 @@
       "name": "Cá sặc bướm",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 9,
         "K": 1.1,
-        "displayHint": "Chọn con dài tối đa 9 cm, tránh cá quá nhỏ."
+        "displayHint": "Vây bụng mảnh như hai sợi chỉ."
       },
       "scientific": "Trichopodus trichopterus",
       "gradeIndex": 1,
@@ -818,8 +796,6 @@
       "name": "Cá sặc mật ong",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 5.5,
         "K": 1,
         "displayHint": "Ưu tiên tầng trên ở góc bể nhiều cây."
       },
@@ -877,8 +853,6 @@
       "name": "Cá sặc gấm",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 8.0,
         "K": 1.1,
         "displayHint": "Thả ở góc có nhiều cây và bề mặt thoáng."
       },
@@ -936,8 +910,6 @@
       "name": "Cá mây trắng",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 4.0,
         "K": 1,
         "displayHint": "Bơi thành đàn ở tầng trên."
       },
@@ -995,10 +967,8 @@
       "name": "Cá cánh buồm",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 6.0,
         "K": 1.1,
-        "displayHint": "Bơi theo đàn cùng cỡ ở tầng giữa."
+        "displayHint": "Vây dưới xòe rộng như cánh buồm."
       },
       "scientific": "Gymnocorymbus ternetzi",
       "gradeIndex": 1,
@@ -1064,10 +1034,8 @@
       "name": "Cá đuôi cờ",
       "legacyId": null,
       "tank": {
-        "type": "R",
-        "maxCm": 8.0,
         "K": 1.1,
-        "displayHint": "Dành bể cho một cá thể trong game."
+        "displayHint": "Hai thùy đuôi dài mềm như dải lụa."
       },
       "scientific": "Macropodus opercularis",
       "gradeIndex": 1,
@@ -1123,10 +1091,8 @@
       "name": "Cá betta",
       "legacyId": null,
       "tank": {
-        "type": "R",
-        "maxCm": 6.5,
         "K": 1.1,
-        "displayHint": "Nuôi riêng một cá thể để quan sát lúc xòe vây."
+        "displayHint": "Ngắm dáng vây khi cá xòe đuôi."
       },
       "scientific": "Betta splendens",
       "gradeIndex": 2,
@@ -1232,10 +1198,8 @@
       "name": "Cá thần tiên",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 9,
         "K": 1.5,
-        "displayHint": "Ưu tiên con dài tối đa 9 cm. Cần xét thêm chiều cao vây."
+        "displayHint": "Vây cao, thân dẹt, lượn chậm giữa đám lá."
       },
       "scientific": "Pterophyllum scalare",
       "gradeIndex": 2,
@@ -1301,8 +1265,6 @@
       "name": "Cá phượng hoàng",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 6.0,
         "K": 1.1,
         "displayHint": "Ưu tiên đáy thoáng và các hốc đá nhỏ."
       },
@@ -1360,10 +1322,8 @@
       "name": "Cá cầu vồng Boesemani",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 9,
         "K": 1.1,
-        "displayHint": "Chọn cá dài tối đa 9 cm, cần có đường bơi ngang."
+        "displayHint": "Màu xanh lam chuyển sang vàng cam ở nửa thân sau."
       },
       "scientific": "Melanotaenia boesemani",
       "gradeIndex": 2,
@@ -1399,10 +1359,8 @@
       "name": "Cá chạch hề",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 11,
         "K": 1.1,
-        "displayHint": "Chỉ chọn con dài tối đa 11 cm, có chỗ ẩn."
+        "displayHint": "Hay tìm chỗ nấp giữa các khe đá."
       },
       "scientific": "Chromobotia macracanthus",
       "gradeIndex": 2,
@@ -1438,10 +1396,8 @@
       "name": "Cá trắm cỏ",
       "legacyId": "grass",
       "tank": {
-        "type": "H",
-        "maxCm": 0,
         "K": 1,
-        "displayHint": "Dành cho khoảng nước rộng ngoài hồ."
+        "displayHint": "Thân dài phủ vảy bạc ánh ô liu."
       },
       "scientific": "Ctenopharyngodon idella",
       "gradeIndex": 2,
@@ -1477,8 +1433,6 @@
       "name": "Cá thủy tinh",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 7.0,
         "K": 1,
         "displayHint": "Bơi thành đàn ở tầng giữa, hợp nền tối."
       },
@@ -1516,10 +1470,8 @@
       "name": "Cá đĩa",
       "legacyId": null,
       "tank": {
-        "type": "G",
-        "maxCm": 12,
         "K": 1.4,
-        "displayHint": "Chọn con dài tối đa 12 cm, cần khoảng xoay rộng."
+        "displayHint": "Nhìn ngang, thân cá tròn như chiếc đĩa."
       },
       "scientific": "Symphysodon aequifasciatus",
       "gradeIndex": 3,
@@ -1585,8 +1537,6 @@
       "name": "Cá tỳ bà Zebra",
       "legacyId": null,
       "tank": {
-        "type": "C",
-        "maxCm": 9.0,
         "K": 1.1,
         "displayHint": "Có hốc riêng ở đáy và lối bơi giữa các viên đá."
       },
@@ -1624,10 +1574,8 @@
       "name": "Cá Oscar",
       "legacyId": null,
       "tank": {
-        "type": "H",
-        "maxCm": 0,
         "K": 1,
-        "displayHint": "Giữ ngoài hồ vì thân lớn và có tập tính săn mồi."
+        "displayHint": "Thân chắc, đầu to và đôi môi dày."
       },
       "scientific": "Astronotus ocellatus",
       "gradeIndex": 3,
@@ -1683,10 +1631,8 @@
       "name": "Cá hồi vân",
       "legacyId": "trout",
       "tank": {
-        "type": "H",
-        "maxCm": 0,
         "K": 1,
-        "displayHint": "Tách khỏi nhóm cá nhiệt đới trong bể."
+        "displayHint": "Thân thon, bơi khỏe trong làn nước mát."
       },
       "scientific": "Oncorhynchus mykiss",
       "gradeIndex": 3,
@@ -1732,10 +1678,8 @@
       "name": "Cá đuối mắt công",
       "legacyId": null,
       "tank": {
-        "type": "H",
-        "maxCm": 0,
         "K": 1,
-        "displayHint": "Giữ ngoài hồ. Kích cỡ tính theo bề ngang đĩa thân."
+        "displayHint": "Kích thước tính theo bề ngang đĩa thân."
       },
       "scientific": "Potamotrygon motoro",
       "gradeIndex": 3,
@@ -1781,10 +1725,8 @@
       "name": "Cá rồng châu Á",
       "legacyId": null,
       "tank": {
-        "type": "H",
-        "maxCm": 0,
         "K": 1,
-        "displayHint": "Ưu tiên khoảng nước dài và rộng."
+        "displayHint": "Hai sợi râu nhô ra ở đầu hàm dưới."
       },
       "scientific": "Scleropages formosus",
       "gradeIndex": 4,
@@ -1840,10 +1782,8 @@
       "name": "Cá hải tượng long",
       "legacyId": null,
       "tank": {
-        "type": "H",
-        "maxCm": 0,
         "K": 1,
-        "displayHint": "Chỉ ở hồ. Dành cho lượt câu lập kỷ lục."
+        "displayHint": "Vảy viền đỏ nổi bật dần về phía đuôi."
       },
       "scientific": "Arapaima gigas",
       "gradeIndex": 4,

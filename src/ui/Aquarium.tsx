@@ -58,7 +58,7 @@ export function Aquarium({session,close}: {session: FarmSession; close: ()=>void
         setReal(session.trueSize)
       }}>
         <option value="view">{t('Cỡ dễ ngắm')}</option>
-        <option value="real">{t('Cỡ thật')}</option>
+        <option value="real">{t('Đúng tỉ lệ')}</option>
       </CozySelect>
       <button aria-label={t('Đóng')} className="close-stock" onClick={close}><NavIcon name="close"/></button>
     </div>

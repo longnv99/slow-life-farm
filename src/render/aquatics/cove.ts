@@ -1,6 +1,6 @@
 import {
   BufferAttribute, BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute,
-  LinearFilter, LinearMipmapLinearFilter, Mesh, RepeatWrapping, ShaderMaterial, Vector3,
+  LinearFilter, LinearMipmapLinearFilter, Mesh, RepeatWrapping, ShaderMaterial, Vector2, Vector3,
 } from 'three'
 
 // One shared vertex pool, with three sets of indices. The quantized colours
@@ -23,7 +23,8 @@ export function cove(buffer: ArrayBuffer) {
   tile.generateMipmaps=true
   tile.needsUpdate=true
   const uniforms = {
-    clock:{value:0}, day:{value:1}, room:{value:1}, marker:{value:new Vector3(0,-10,0)},
+    clock:{value:0}, day:{value:1}, room:{value:1},
+    focus:{value:new Vector3()}, halo:{value:new Vector2()},
     optics:{value:tile}, detail:{value:0},
   }
   const cabinet = new Mesh(geometry,new ShaderMaterial({
@@ -163,7 +164,8 @@ export function cove(buffer: ArrayBuffer) {
   for (const x of [-.6,.6]) pane(-1,x,.81,-.225,0,.45,.45)
   pane(1,-.6,1.236,-.225,1.2,0,0,.45)
   pane(2,-.72,.001,-.29,1.44,0,0,.66)
-  pane(3,-.022,0,0,.044,0,.028)
+  // A soft pool of light behind the chosen fish, in the glass batch.
+  pane(3,-1,-1,0,2,0,2)
   const plain=index.length
   for (let i=0;i<30;i++) {
     const size=.0024+i%5*.0011
@@ -179,7 +181,8 @@ export function cove(buffer: ArrayBuffer) {
     vertexShader:`
       attribute float layer;
       uniform float clock;
-      uniform vec3 marker;
+      uniform vec3 focus;
+      uniform vec2 halo;
       varying vec2 coord;
       varying float part;
       void main(){
@@ -187,7 +190,7 @@ export function cove(buffer: ArrayBuffer) {
         if(layer>3.5) {
           p.y+=.904+.323*fract(layer*.618+clock*(.152+.016*mod(layer,7.)));
           p.x+=.011*sin(clock*1.7+layer+19.*p.y)+.004*cos(38.*p.y);
-        } else if(layer>2.5) p+=marker;
+        } else if(layer>2.5) p=vec3(p.xy*halo,0.)+focus;
         coord=uv;
         part=layer;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
@@ -241,8 +244,8 @@ export function cove(buffer: ArrayBuffer) {
         } else if(part<2.5){
           c=vec4(.045,.022,.012,.65*(1.-smoothstep(.74,1.,corner)));
         } else if(part<3.5){
-          if(abs(p.x)>coord.y) discard;
-          c=vec4(1.,.8,.25,1.);
+          float glow=max(0.,1.-dot(p,p));
+          c=vec4(1.,.76,.24,.48*glow*glow);
         } else {
           float r=dot(p,p);
           if(r>1.) discard;
@@ -272,5 +275,5 @@ export function cove(buffer: ArrayBuffer) {
     cabinet.material.dispose()
     glass.material.dispose()
   }
-  return { cabinet, glass, update, marker:uniforms.marker.value, dispose }
+  return { cabinet, glass, update, focus:uniforms.focus.value, halo:uniforms.halo.value, dispose }
 }
