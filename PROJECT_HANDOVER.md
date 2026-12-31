@@ -2,6 +2,8 @@
 
 ## D172 · Fishing Overhaul & Cabin Aquarium
 
+Sau PR #57, [chuyển động cá](docs/evidence/fishing-c/motion/README.md) dùng hướng đầu, nhịp lướt riêng và tránh nhau trước khi chạm. Để xem rõ, chọn cá vàng trong đàn đông trên Low rồi xem đàn neon, betta, cá chuột, cá đuối và cá rồng cùng bể. Trạng thái bơi chỉ tồn tại khi dựng hình. Cần thử 20 con trên điện thoại thật.
+
 Sau PR #56, [bể 300 điểm và tối đa 20 cá](docs/evidence/fishing-c/capacity/README.md) nhận mọi loài theo tổng điểm và số con. Kích thước bể giữ nguyên, cá lớn tự thu khi hiển thị. Nếu cần quay về bản cũ, giữ bản xuất trước khi thả đàn mới.
 
 [Hướng dẫn và công thức](docs/FISHING.md) · [Ảnh, số đo và kiểm thử](docs/evidence/fishing-c/README.md) · [Thay đổi save](docs/TECHNICAL.md#world-v7). Nền `0cb1862`. Dùng tay không nhắm kính cạnh sofa rồi nhấn E hoặc chạm Tương tác. Chọn **Quản lý cá** để thả một cá thể từ túi vào bể hoặc lấy ra. Mở **Nhật ký → Cá** để kiểm mã, dạng và kỷ lục. Cá chưa rõ dạng của save cũ vẫn dùng được ở bếp và quầy.

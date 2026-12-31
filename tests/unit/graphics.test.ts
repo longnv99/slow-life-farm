@@ -1753,6 +1753,7 @@ describe('Fishing Overhaul meshes', () => {
       expect(water.clock!.value).toBe(waterClock)
       expect(school.motions!.value[0].x).toBe(fishClock)
       expect(school.motions!.value[0].y).toBe(0)
+      expect(school.bends!.value[0].x).toBe(0)
       expect(glass!.geometry.drawRange.count).toBeLessThan(bubbles)
       for (const hidden of ['frustum', 'tab', 'wall']) {
         visibility.hidden = hidden === 'tab'
@@ -1786,6 +1787,24 @@ describe('Fishing Overhaul meshes', () => {
       camera.position.x -= 1.31
       refresh(false)
       expect(tank.group.visible).toBe(true)
+      session.farm.specimens = [
+        {...makeSpecimen(8,'17.8',6,2.2,12,'morning','clear',0),location:'tank'},
+        {...makeSpecimen(9,'28.1',15,350,12,'morning','clear',0),location:'tank'},
+      ]
+      session.viewingTank = true
+      refresh(true)
+      // Slots are ordered from the bottom up. Both fin styles share the same draw.
+      expect(school.bends!.value[0].y).toBe(2)
+      expect(school.bends!.value[1].y).toBe(1)
+      for (let i=0; i<120 && Math.abs(school.bends!.value[0].x)<.4; i++) refresh(true)
+      expect(Math.abs(school.bends!.value[0].x)).toBeGreaterThanOrEqual(.4)
+      const ray = new Vector3().setFromMatrixPosition(school.poses!.value[0])
+      const target = new Vector3(x-ray.z, land.level+y+ray.y, z+ray.x).project(camera)
+      expect(tank.pick(target.x,target.y)).toBe('catch-9')
+      tank.update(camera,session,.1,'low',true,1)
+      expect(school.bends!.value[0].x).toBe(0)
+      expect(school.motions!.value[0].y).toBe(0)
+      expect(tank.group.children).toHaveLength(3)
     } finally {
       vi.unstubAllGlobals()
       tank.dispose()

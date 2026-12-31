@@ -15,6 +15,8 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 ## D172 · Bể thủy sinh C và cá
 
+- [Chuyển động sau PR #57](evidence/fishing-c/motion/README.md) giữ nguyên dữ liệu Blender, lưới hai mức và atlas. Vật liệu đàn nhận thêm hai số cho mỗi vị trí, gồm độ cong thân và kiểu vây. Không thêm tệp tải trong game. Ảnh đối chiếu chỉ nằm trong tài liệu.
+
 - Chủ dự án cung cấp `Slow-Life-Fishing-C.zip`. [Bảng chạy trong game](../src/fishing/balance.json) ghép các trường cần thiết của JSON 03, 04 và 05–07. Tên và tạo hình đối chiếu danh mục cùng các tranh trong gói. Không đóng gói mã demo, ảnh mẫu hoặc ZIP.
 - [cove.bin](../src/render/aquatics/cove.bin) 637.612 byte giữ tủ gỗ, thanh đèn và mép kính từ `ref/tank-empty.glb`. [Công cụ dựng](../tools/aquatics/cove.mjs) tạo nền cát, đá, lũa cong và cụm lá, tính che sáng theo 52 hướng rồi lượng tử hóa. Ba mức 30.979, 10.447 và 2.529 tam giác dùng chung 30.833 đỉnh. [Vân vật liệu](../tools/aquatics/optics.mjs) RGBA 128 × 128 nằm cuối cùng tệp, dùng chung cho [bể và kính](../src/render/aquatics/cove.ts).
 - Tạo lại từ thư mục gốc bằng `node tools/aquatics/cove.mjs /path/to/ref/tank-empty.glb` sau `npm ci`. Dùng đúng GLB trong gói C và meshoptimizer 1.1.1 có trong lockfile. Công cụ ghi đè cove.bin. SHA-256 của bản này là `2e05b80c8e6479668e9605bd3a1e355164bdf244dde60f53ddf70b043111653d`.

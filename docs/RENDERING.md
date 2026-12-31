@@ -97,6 +97,8 @@ Theo [hợp đồng nhà](TECHNICAL.md#cabin), thay từng cụm cabin trong `st
 
 ## Cấu hình thử 09.0A
 
+[Chuyển động trong bể](evidence/fishing-c/motion/README.md) · Mỗi cá có một bộ số giả ngẫu nhiên riêng theo mã cá và loài. Vận tốc tiến bám theo hướng đầu. Cứ tối thiểu 125 ms, xét một lần từng cặp gần nhau để hãm tốc, chọn hướng tránh và giữ đàn. Với 20 con đang bơi, mỗi bước xử lý tối đa ba vòng tách, dừng sớm khi hết tiếp xúc. Chỉ lúc xếp thêm cá mới dùng tối đa 12 vòng. Tính hệ số làm mượt một lần cho cả đàn mỗi bước. Đuôi chậm lại khi lướt, thân cong theo tốc độ quay. Dùng cùng phép uốn khi chọn cá bằng tia. Giảm chuyển động dừng bơi và uốn thân. Không ghi trạng thái bơi vào save.
+
 [Bể C](evidence/fishing-c/tankfix/README.md) · Tính các khung ngắm bể đang chạy vào mẫu Auto. Bỏ thời gian quản lý, ẩn tab và khung vừa tiếp tục. Dùng độ dài hiển thị ở camera ngắm để chọn lưới gọn cho cá dưới 15 cm trên Low và 11 cm trên Medium. High giữ lưới chi tiết khi ngắm. Cửa chớp phía sau che bể theo vị trí thực của tấm gỗ trượt.
 
 Sau PR #56, [mô phỏng đàn](../src/render/aquatics/swim.ts) tính tỉ lệ khi lập lại làn bơi. Giới hạn chiều dài hiển thị 22 cm theo khoảng quay ở giữa bể. Tổng diện tích các hình chữ nhật bao cá nhìn ngang tối đa 0,11 m². Bề ngang đĩa cá đuối bằng khoảng 54% chiều dài lưới. Khi có nhiều cá qua ngưỡng chi tiết, giữ lưới mịn cho tối đa một con lớn nhất trên Low, ba con lớn nhất trên Medium. Không đổi mức High khi ngắm, giới hạn 20 cá hoặc số lượt vẽ.

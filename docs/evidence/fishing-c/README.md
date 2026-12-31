@@ -2,7 +2,7 @@
 
 Nền [main sau PR #55](https://github.com/longnv99/slow-life-farm/commit/0cb186258be65379ba6ee441e2140cb23d5bdee1) · [Thông số](../../FISHING.md) · [D172](../../DECISIONS.md#d172) · [Xem ảnh trên cùng một màn hình](review.html) · [Mẫu đo thô](frames.json)
 
-**Bản hiện tại** · [Bể 300 điểm và cá lớn](capacity/README.md) · [Tám chỉnh sửa sau khi rà PR và ảnh trước/sau](tankfix/README.md) · [Blender cho 85 biến thể còn lại](school/README.md) · [Ba mẫu cá Blender và đối chiếu 20 con](blender/README.md) · [Bể sau khi chỉnh ánh sáng, cá và thao tác](reef/README.md) · [Nhật ký rút gọn](journal/README.md). Các ảnh và số đo dưới đây giữ nguyên làm mốc trước khi chỉnh hình trên PR #56.
+**Bản hiện tại** · [Chuyển động cá trước và sau](motion/README.md) · [Bể 300 điểm và cá lớn](capacity/README.md) · [Tám chỉnh sửa sau khi rà PR và ảnh trước/sau](tankfix/README.md) · [Blender cho 85 biến thể còn lại](school/README.md) · [Ba mẫu cá Blender và đối chiếu 20 con](blender/README.md) · [Bể sau khi chỉnh ánh sáng, cá và thao tác](reef/README.md) · [Nhật ký rút gọn](journal/README.md). Các ảnh và số đo dưới đây giữ nguyên làm mốc trước khi chỉnh hình trên PR #56.
 
 ## Hình từ game
 

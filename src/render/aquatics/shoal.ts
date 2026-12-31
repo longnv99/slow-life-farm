@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, DoubleSide, Matrix4, Mesh, ShaderMaterial, Vector3, Vector4, type Ray, type Texture,
+  BufferGeometry, DoubleSide, Matrix4, Mesh, ShaderMaterial, Vector2, Vector3, Vector4, type Ray, type Texture,
 } from 'three'
 import { sculpt } from './sculpt'
 import { tankLimit } from '../../fishing/aquarium'
@@ -12,38 +12,53 @@ export function fullness(speciesId: number, cm: number, grams: number) {
 export function shoal(skin: Texture | null, models?: ArrayBuffer) {
   const poses = Array.from({length:tankLimit},()=>new Matrix4())
   const motions = Array.from({length:tankLimit},()=>new Vector4())
+  // Signed turn rate and fin type. The landing rig leaves both at zero.
+  const bends = Array.from({length:tankLimit},()=>new Vector2())
   const day = {value:1}
   const material = new ShaderMaterial({
     vertexColors:true, side:DoubleSide,
     uniforms:{
-      poses:{value:poses}, motions:{value:motions}, day, scales:{value:skin},
+      poses:{value:poses}, motions:{value:motions}, bends:{value:bends}, day, scales:{value:skin},
     },
     vertexShader:`
       attribute float slot;
       attribute vec2 flex;
       uniform mat4 poses[${tankLimit}];
       uniform vec4 motions[${tankLimit}];
+      uniform vec2 bends[${tankLimit}];
       varying vec4 tint;
       varying vec2 tile;
       varying vec3 surface;
       void main() {
         int i=int(slot);
         vec4 swim=motions[i];
+        vec2 bend=bends[i];
         vec3 p=position;
-        float spine=max(0.,p.x+.28);
+        // A ray undulates the edges of the disc and trails a flexible whip.
+        bool ray=bend.y>1.5;
+        float spine=ray ? max(0.,p.x)*1.4 : max(0.,p.x+.28);
         float stroke=swim.x-4.7*spine;
         float beat=sin(stroke);
-        float wave=sin(.67*swim.x-7.*p.x+4.*p.y);
-        float fan=min(swim.y,.15)*wave;
-        p.z+=spine*spine*swim.y*beat;
+        float wave=sin(ray ? .85*swim.x-10.*p.x-1.8*abs(p.z) : .67*swim.x-7.*p.x+4.*p.y);
+        float fan=(bend.y>0. ? min(1.9*swim.y,.117) : min(swim.y,.15))*wave;
+        // Let the head lead. Trade the tail stroke for a curved spine in a
+        // turn, with less deflection at the tips of broad paired fins.
+        float curve=bend.x*max(0.,.14-abs(p.z));
+        float slope=2.*spine*curve;
+        p.z+=spine*spine*(curve+(1.-.84*abs(bend.x))*swim.y*beat);
+        p.x-=spine*slope*slope/6.;
         p.y+=abs(p.y)*.48*swim.y*cos(stroke)*spine;
+        // Bettas fold the soft fin rays on a power stroke and fan out at rest.
+        if (bend.y==1.) p.y*=1.-min(1.,abs(flex.x))*max(0.,swim.y-.02)*1.8;
         if (flex.x>2.) p.y+=fan*(flex.x-3.)*.09;
         else {
           p.z+=fan*flex.x*.12;
           p.y+=abs(flex.x)*fan*.072;
         }
         vec4 eye=modelViewMatrix*poses[i]*vec4(p,1.);
-        vec3 n=normalMatrix*mat3(poses[i])*normal;
+        vec3 bentNormal=normal;
+        bentNormal.xz+=vec2(-normal.z,normal.x)*slope;
+        vec3 n=normalMatrix*mat3(poses[i])*bentNormal;
         n/=max(length(n),.0001);
         n*=sign(dot(n,-eye.xyz));
         float key=max(0.,dot(n,vec3(-.28,.74,.61)));
@@ -133,12 +148,18 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
     const a=new Vector3(), b=new Vector3(), c=new Vector3(), point=new Vector3()
     function skinVertex(out:Vector3, j:number, i:number) {
       out.fromBufferAttribute(points,j)
-      const motion=motions[i]!, spine=Math.max(0,out.x+.28)
+      const motion=motions[i]!, bend=bends[i]!, disc=bend.y>1.5
+      const spine=disc ? Math.max(0,out.x)*1.4 : Math.max(0,out.x+.28)
       const stroke=motion.x-4.7*spine
       const spread=flex.getX(j)
-      const wave=Math.min(motion.y,.15)*Math.sin(.67*motion.x-7*out.x+4*out.y)
-      out.z+=spine*spine*motion.y*Math.sin(stroke)
+      const wave=(bend.y>0 ? Math.min(1.9*motion.y,.117) : Math.min(motion.y,.15))*
+        Math.sin(disc ? .85*motion.x-10*out.x-1.8*Math.abs(out.z) : .67*motion.x-7*out.x+4*out.y)
+      const curve=bend.x*Math.max(0,.14-Math.abs(out.z))
+      const slope=2*spine*curve
+      out.z+=spine*spine*(curve+(1-.84*Math.abs(bend.x))*motion.y*Math.sin(stroke))
+      out.x-=spine*slope*slope/6
       out.y+=Math.abs(out.y)*.48*motion.y*Math.cos(stroke)*spine
+      if (bend.y===1) out.y*=1-Math.min(1,Math.abs(spread))*Math.max(0,motion.y-.02)*1.8
       if (spread>2) out.y+=wave*(spread-3)*.09
       else {
         out.z+=wave*spread*.12
@@ -165,5 +186,5 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
     reset([])
     material.dispose()
   }
-  return { reset, detail, hit, mesh, poses, motions, day, dispose }
+  return { reset, detail, hit, mesh, poses, motions, bends, day, dispose }
 }

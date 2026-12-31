@@ -147,8 +147,8 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
         tank.halo.set(s.reach+.034,s.half+.029)
       }
       school.poses[i]!.copy(s.body.matrix)
-      school.motions[i]!.set(s.time*(5.5+13/(1+s.fish.cm*.45))+s.phase,
-        reduced ? 0 : .117,Number(chosen),Number(s.fish.speciesId===23))
+      school.motions[i]!.set(s.stroke,reduced ? 0 : s.amplitude,Number(chosen),Number(s.fish.speciesId===23))
+      school.bends[i]!.set(reduced ? 0 : s.bend,s.style==='betta' ? 1 : s.style==='ray' ? 2 : 0)
     }
   }
   return { group, update, pick, dispose() { school.dispose(); tank.dispose() } }
