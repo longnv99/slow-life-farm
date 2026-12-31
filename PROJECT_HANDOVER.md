@@ -8,6 +8,8 @@
 
 [Nhật ký cá đã rút gọn](docs/evidence/fishing-c/journal/README.md) theo phản hồi trên PR #56. Chọn ảnh để xem biến thể hoặc mở Gần đây để xem các lượt câu.
 
+[Ảnh bể, quản lý và số đo cập nhật](docs/evidence/fishing-c/reef/README.md) · [So hình cũ và mới](docs/evidence/fishing-c/review.html). Hình học cá do Three.js dựng từ cấu hình theo loài và dạng. Tệp Blender bàn giao riêng là bản xuất tĩnh, không dùng lúc chơi. Cách tạo lại cảnh dưới nước ở [manifest](docs/ASSET_MANIFEST.md).
+
 ## D171 · 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](phases/13.6-rustic-wood-signage.md) · [Ảnh, QA và chi phí](docs/evidence/13.6/refinement/README.md). Nền `3fb9e9a` sau PR #53. Mở review.html trong thư mục bằng chứng để so chữ ban đêm, đai cột và dây trên Low, lớp gỗ mộc ở chuồng với lan can bào mịn. Đã đối chiếu cả bốn ảnh mẫu. Bằng chứng trước lần rà PR #54 ở [bản đầu](docs/evidence/13.6/README.md). [Lượt sửa trụ đèn](docs/evidence/13.6/dock-lamp/README.md) thay thế các góc cũ có đèn cuối cầu. Chỉ targeted và QA hình kể cả bước D. Development Acceptance và Release Acceptance PARTIAL. Dừng ở PR chờ duyệt.

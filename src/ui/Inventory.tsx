@@ -405,7 +405,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
             }}>{t("Xem lô vừa cất · ×")}{formatNumber(confirmed.quantity)}</button>}
         </div>
       </div>
-      <div className="stock-foot">
+      <div className={isFish ? "stock-foot fish-actions" : "stock-foot"}>
         <div className="balance" data-message={!!(status || gift || pending)} ref={receipt} tabIndex={-1}>
           <Toast>{display(status || (gift && !gift.ok ? gift.message : ''))}</Toast>
           {gift && gift.ok && <button ref={supportTrigger} disabled={busy} onClick={()=>showSupport(true)}>{t("Hạt giống hỗ trợ")}</button>}
@@ -414,7 +414,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
         </div>
         {returnLabel && <button className="primary" disabled={busy} onClick={close}>{display(returnLabel)}</button>}
         {item && order && !returnLabel && <>
-          {isFish && kind==='deposit' && <ConfirmFish action={t('Thả cá')} label={t('Thả cá')+' ×1'}
+          {isFish && kind==='deposit' && <ConfirmFish release action={t('Thả cá')} label={<><Picture name="fish"/>{t('Thả cá')} ×1</>}
             disabled={!ready || !!specimen?.favorite} confirm={()=>void handleFish('release')}>
             {title(item)} · {specimen ? specimenLabel(specimen) : t('Chưa rõ dạng')+' ×1'}
           </ConfirmFish>}
@@ -424,7 +424,7 @@ export function Inventory({ session, mode, close, equip, ingredient }: Props) {
               maximum={limit} />
           </>}
           {isFish && kind==='sell' ? <ConfirmFish action={t('Bán')} disabled={!ready || !preview?.ok}
-            label={t('Bán')+(price && preview?.ok ? ' · '+money(quantity*price) : '')}
+            label={<><Picture name="coin"/>{t('Bán')}{price && preview?.ok ? ' · '+money(quantity*price) : ''}</>}
             confirm={()=>specimen ? void handleFish('sell') : void submit(order,1)}>
             {title(item)} · {specimen ? specimenLabel(specimen) : t('Chưa rõ dạng')+' ×'+formatNumber(quantity)+' · '+money(quantity*item.sell!)}
           </ConfirmFish> :

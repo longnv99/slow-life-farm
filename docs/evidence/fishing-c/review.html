@@ -14,44 +14,45 @@ button[aria-pressed=true]{background:#254e40;color:#fff;border-color:#254e40}
 figure{margin:0}img{width:100%;max-height:72vh;object-fit:contain;display:block;border-radius:16px;background:#182f2a}
 figcaption{margin-top:10px}small{font:14px/1.6 system-ui;color:#415f53}
 </style>
-<header><h1>Bể thủy sinh cạnh sofa</h1><a href="README.md">QA và số đo</a></header>
+<header><h1>Bể thủy sinh cạnh sofa</h1><a href="reef/README.md">QA và số đo</a></header>
 <nav aria-label="Chọn ảnh">
   <div id="device"></div>
   <div id="view"></div>
   <div id="time"></div>
 </nav>
 <figure>
-  <img src="desktop-view-day.webp" alt="Bể thủy sinh ban ngày">
-  <figcaption><span aria-live="polite"></span><a href="desktop-view-day.webp" id="original">Xem kích thước gốc</a></figcaption>
+  <img src="reef/desktop-view-day.webp" alt="Bể thủy sinh ban ngày">
+  <figcaption><span aria-live="polite"></span><a href="reef/desktop-view-day.webp" id="original">Xem kích thước gốc</a></figcaption>
 </figure>
 <p><small>Ảnh chụp trong game trên Chromium, DPR 1, kết xuất bằng SwiftShader. Mobile dùng giả lập cảm ứng. Bể trưng bày dùng save kiểm thử 11 con, 81,6 điểm. Khi bắt đầu chơi, bể trống.</small></p>
 <script>
 const selected={device:'desktop',view:'view',time:'day'}
 const labels={desktop:'Desktop High',mobile:'Mobile Low',room:'Trong phòng',view:'Ngắm gần',day:'10 giờ',night:'21 giờ',
- before:'Kệ cũ',empty:'Bể trống',twenty:'20 cá',manage:'Quản lý',collection:'Nhật ký cá',detail:'Biến thể',landed:'Tại bến'}
+ prior:'Bể cũ',before:'Kệ cũ',empty:'Bể trống',twenty:'20 cá',manage:'Quản lý',collection:'Nhật ký cá',detail:'Biến thể',landed:'Tại bến'}
 function draw(){
  const {device,view,time}=selected
- const normal=['room','view'].includes(view)
- const special=['before','empty','twenty','manage'].includes(view)?'mobile':'desktop'
+ const normal=['room','view','prior'].includes(view)
+ const screen=['before','empty'].includes(view)?'mobile':view==='landed'?'desktop':device
  const journal=['collection','detail'].includes(view)
- const screen=normal||journal?device:special
  const name=[screen,view,...(normal?[time]:[])]
  const description=name.map(x=>labels[x]).join(' · ')
  const image=document.querySelector('img')
- image.src=(journal?'journal/':'')+name.join('-')+'.webp'
+ const dir=journal?'journal/':['prior','before'].includes(view)?'':'reef/'
+ const file=dir+name.join('-').replace('-prior-','-view-')+'.webp'
+ image.src=file
  image.alt=description
  document.querySelector('span').textContent=description
  document.querySelector('#original').href=image.src
  for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(name.includes(b.value)))
 }
-for(const [key,options] of Object.entries({device:['desktop','mobile'],view:['room','view','before','empty','twenty','manage','collection','detail','landed'],time:['day','night']})){
+for(const [key,options] of Object.entries({device:['desktop','mobile'],view:['room','view','prior','twenty','manage','empty','collection','detail','landed','before'],time:['day','night']})){
  for(const value of options){
    const button=document.createElement('button')
    button.value=value
    button.textContent=labels[value]
    button.onclick=()=>{
-     if(key==='device'&&!['room','view','collection','detail'].includes(selected.view)) selected.view='view'
-     if(key==='time'&&!['room','view'].includes(selected.view)) selected.view='view'
+     if(key==='device'&&['before','empty','landed'].includes(selected.view)) selected.view='view'
+     if(key==='time'&&!['room','view','prior'].includes(selected.view)) selected.view='view'
      selected[key]=value
      draw()
    }

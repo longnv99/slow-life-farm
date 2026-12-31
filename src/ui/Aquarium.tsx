@@ -118,7 +118,7 @@ function TankManager({session,tank,selected,done}: {
     }
     setBusy(false)
   }
-  return <div className="tank-manager" aria-busy={busy}>
+  return <div className="tank-manager fish-actions" aria-busy={busy}>
     <div className="panel-title">
       <h2 id="pause-heading"><Picture name="fish"/>{t('Bể thủy sinh')}</h2>
       <div className="tank-capacity">
@@ -134,7 +134,7 @@ function TankManager({session,tank,selected,done}: {
         <div className="stock-tabs">
           {[false,true].map(b=><Choice key={Number(b)} selected={b===fromBag} disabled={busy}
             onClick={()=>{setBag(b);select('');showRows(tankLimit);report('')}}>
-            <Picture name={b?'bag':'fish'}/>{b?t('Túi'):t('Trong bể')} · {number(b?bag.length:tank.length)}
+            <Picture name={b?'bag':'fish'}/><span>{b?t('Túi'):t('Trong bể')} · {number(b?bag.length:tank.length)}</span>
           </Choice>)}
         </div>
         <div className="tank-list">
@@ -168,7 +168,7 @@ function TankManager({session,tank,selected,done}: {
       <Toast>{display(busy?'Đang lưu…':notice)}</Toast>
       <button className="primary" disabled={disabled || !chosen || !!issue}
         onClick={e=>{if(chosen && e.detail<2)void act(chosen,fromBag?'stock':'retrieve')}}>
-        {t(fromBag?'Thả vào bể':'Lấy ra túi')}
+        <Picture name={fromBag?'fish':'bag'}/>{t(fromBag?'Thả vào bể':'Lấy ra túi')}
       </button>
     </div>
   </div>

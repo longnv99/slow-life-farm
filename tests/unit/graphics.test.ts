@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { aquariumView } from '../../src/render/aquatics/aquarium'
+import { cove } from '../../src/render/aquatics/cove'
 import { forms, makeSpecimen } from '../../src/fishing/catalog'
 import { anatomy } from '../../src/render/aquatics/anatomy'
 import { tileFor } from '../../src/render/aquatics/tiles'
@@ -1575,6 +1576,40 @@ describe('PF-04 preset-dependent load', () => {
 })
 
 describe('Fishing Overhaul meshes', () => {
+  it('shares the tile across glass and scenery and retains anchored and moving leaves at each LOD', () => {
+    const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
+    const { cabinet, glass, update, dispose } = cove(data)
+    const uniforms = cabinet.material.uniforms
+    const tile = uniforms.optics!.value as Texture
+    const release = vi.spyOn(tile,'dispose')
+    try {
+      expect(glass.material.uniforms.optics!.value).toBe(tile)
+      expect(tile.image).toMatchObject({width:128,height:128})
+      const geometry = cabinet.geometry
+      const index = geometry.index!.array
+      const paint = geometry.attributes.paint!
+      expect(index.every(i=>i<paint.count)).toBe(true)
+      let offset=0
+      for (const [level,limit] of [31000,10500,2550].entries()) {
+        update(level,1/24,.9,.8,level===0)
+        const {start,count} = geometry.drawRange
+        expect(start).toBe(offset)
+        expect(count%3).toBe(0)
+        expect(count/3).toBeLessThanOrEqual(limit)
+        expect(uniforms.detail!.value).toBe(level)
+        const kinds = new Set<number>()
+        for (const i of index.subarray(start,start+count)) kinds.add(paint.getW(i))
+        for (const k of [3,6,7,8,16]) expect(kinds.has(k)).toBe(true)
+        expect(Math.max(...kinds)).toBeGreaterThan(200)
+        offset+=count
+      }
+      expect(offset).toBe(index.length)
+    } finally {
+      dispose()
+    }
+    expect(release).toHaveBeenCalledOnce()
+  })
+
   it('picks a visible UID, reduces Low detail and suspends the water and fish behind a wall or hidden tab', () => {
     const data = Uint8Array.from(readFileSync('src/render/aquatics/cove.bin')).buffer
     const texture = new Texture()
@@ -1613,6 +1648,11 @@ describe('Fishing Overhaul meshes', () => {
       const hit = new Vector3(x-body.z, land.level+y+body.y, z+body.x).project(camera)
       expect(tank.pick(hit.x, hit.y)).toBe('catch-7')
       const waterClock = water.clock!.value, fishClock = school.motions!.value[0].x
+      tank.update(camera,session,.1,false,true,.5)
+      expect(water.clock!.value).toBe(waterClock)
+      expect(school.motions!.value[0].x).toBe(fishClock)
+      expect(school.motions!.value[0].y).toBe(0)
+      expect(glass!.geometry.drawRange.count).toBeLessThan(bubbles)
       for (const hidden of ['frustum', 'tab', 'wall']) {
         visibility.hidden = hidden === 'tab'
         if (hidden === 'wall') camera.position.x = 5.5
@@ -1640,6 +1680,8 @@ describe('Fishing Overhaul meshes', () => {
       const full = anatomy(formId, false)
       const low = anatomy(formId, true)
       expect(low.index!.count).toBeLessThan(full.index!.count)
+      expect(full.attributes.flex!.itemSize).toBe(2)
+      expect(low.attributes.flex!.itemSize).toBe(2)
       for (const geometry of [full, low]) {
         const {position, uv} = geometry.attributes
         expect(geometry.index!.array.every(i => i < position!.count)).toBe(true)

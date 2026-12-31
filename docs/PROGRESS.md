@@ -69,6 +69,8 @@ Nền `0cb1862` trên main sau PR #55. Đã ghép dữ liệu đủ 90 dạng, v
 
 Theo phản hồi trên PR #56, [nhật ký cá](evidence/fishing-c/journal/README.md) chỉ hiện ảnh và tên loài đã bắt. Chạm để xem biến thể và kỷ lục. Ba ca có lọc của phiên `fishbook` đạt trên Cloud.
 
+[Lượt chỉnh bể và cá](evidence/fishing-c/reef/README.md) từ `b6be4ff` trên PR #56. Đã thay bố cục dưới nước, thêm chuyển động cây, hoàn thiện 90 mẫu cá và căn hàng nút. 5 ca unit và một ca Chromium đạt sau khi sửa lệch ô chọn. Giữ hai lượt FAIL trong báo cáo `reefc`. Trung vị lượt vẽ không đổi với 20 neon. GPU thật UNVERIFIED.
+
 ### 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](../phases/13.6-rustic-wood-signage.md) · [D171](DECISIONS.md#d171) · [Ảnh và chi phí](evidence/13.6/refinement/README.md). Đã thay 15 biển, chi tiết bến câu, lan can, hàng rào và vật liệu mặt ngoài. Rà PR #54 theo bốn ảnh mẫu, chỉnh dáng biển, cá nhảy, hai vòng dây, nắp vát và màu tay vịn. [Đèn bến](evidence/13.6/dock-lamp/README.md) đặt thẳng trên trụ thứ sáu, giữ chụp vintage và độ cao cũ. T1/P0 targeted trên nền `3fb9e9a`. Hai cấp PARTIAL, chờ duyệt hình và kiểm máy thật.

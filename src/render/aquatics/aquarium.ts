@@ -38,6 +38,7 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture) {
   const frustum = new Frustum(), viewProjection = new Matrix4()
   let last: FishSpecimen[] | undefined, actual=false, occupants: ReturnType<typeof lanes>=[]
   let elapsed=0, interest=0, orientation=1, range=1
+  let marked = '', still = false
   const screen = new Vector3()
   function pick(nx:number, ny:number) {
     if (!group.visible || !school.mesh.visible) return
@@ -89,10 +90,20 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture) {
         school.reset(next.map(s=>s.fish.formId))
       occupants=next
     }
-    tank.marker.y=-10
-    if (!occupants.length) return
-    school.detail(level>0 && !(session.viewingTank && occupants.length<=4))
+    if (!occupants.length) {
+      tank.marker.y=-10
+      return
+    }
+    // Save the fine fins of large schools for inspection. Both LODs use
+    // the same poses, so changing the view does not restart any fish.
+    const simple = session.viewingTank ? low && occupants.length>4 : level>0 || occupants.length>12
+    school.detail(simple)
     school.day.value=lamp
+    const selected=session.viewingTank ? session.selectedFish : ''
+    if (!step && !dirty && selected===marked && still===reduced) return
+    still=reduced
+    marked=selected
+    tank.marker.y=-10
     if (step || dirty) {
       const watching=session.cat.mode==='fish' && Math.abs(session.cat.z-z)<.85
       interest+=(Number(watching)-interest)*(1-Math.exp(-step*1.5))
@@ -100,7 +111,7 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture) {
     }
     for (let i=0;i<occupants.length;i++) {
       const s=occupants[i]!
-      const chosen=session.viewingTank && session.selectedFish===s.fish.uid
+      const chosen=selected===s.fish.uid
       if (chosen) {
         tank.marker.copy(s.body.position)
         tank.marker.y=Math.min(1.202,tank.marker.y+s.half+.009)

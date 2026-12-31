@@ -21,6 +21,7 @@
   & button:not(.rocker) {font-size:13px;min-height:var(--hit);gap:6px;padding:3px 9px}
   & button:enabled:not([aria-disabled=true]):is(:active,:hover) {transform:none}
   & :is(.panel-title,.bar,.pause-grid,.chapters,.stock-title,.stock-foot,.stock-detail,.settings-pane,.region,.line-hud) button:not(.rocker),
+  & .tank-manager .stock-tabs button,
   & button.resume, & button.tour-start, & .cat-resume button, &.landing button {
     isolation:isolate;background:none;box-shadow:none;border:none;
     &::before {

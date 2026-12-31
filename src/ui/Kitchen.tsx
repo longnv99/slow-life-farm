@@ -113,7 +113,7 @@ export function Kitchen({ session, close, start, ingredient, inspect }: {
           <span>{display((key==='grilledFish' ? options.some(o=>o.available) : ingredients(key,species).every(k => bag[k])) ? 'Đủ nguyên liệu' : 'Thiếu nguyên liệu')}</span>
         </button>)}
       </div>
-      <section aria-live="polite">
+      <section className={grill ? "fish-actions" : undefined} aria-live="polite">
         <strong>{display(dish.name)} {t("×1")}</strong>
         <small>{dish.seconds} {t("giây · Bán tại quầy")} {number(dish.sell)} {coinUnit(dish.sell)}</small>
         {grill && <>

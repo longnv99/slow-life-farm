@@ -14,15 +14,15 @@ export function Picture({ name }: { name: Icon }) {
 }
 
 // Keep the native button (and its pointer capture) when the action or viewport changes.
-export function ActionButton({ label, icon, badge, ...props }: Omit<ComponentProps<'button'>, 'children'> & {
-  label: string; icon: Icon; badge?: 'cancelGold' | 'backGold'
+export function ActionButton({ label, icon, badge, desktopIcon, ...props }: Omit<ComponentProps<'button'>, 'children'> & {
+  label: string; icon: Icon; badge?: 'cancelGold' | 'backGold'; desktopIcon?: boolean
 }) {
   const compact = useCompact()
   return <button {...props} aria-label={display(label)} title={display(compact ? label : undefined)}>
     {compact ? <span className="action-icon" data-badge={badge}>
       <Picture name={icon}/>
       {badge && <Picture name={badge}/>}
-    </span> : display(label)}
+    </span> : <>{desktopIcon && <Picture name={icon}/>}{display(label)}</>}
   </button>
 }
 

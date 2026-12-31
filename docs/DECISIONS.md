@@ -970,4 +970,6 @@ Chỉ dùng phương án C. Kệ giữ hai đầu và trả ba món giữa về 
 
 Trong [nhật ký cá](evidence/fishing-c/journal/README.md), mỗi ô chỉ có ảnh và tên. Giữ thống kê sau nút Chi tiết và lịch sử trong Gần đây. Cá cũ chưa rõ dạng dùng biểu tượng chung. Không thay dữ liệu lưu.
 
+[Chỉnh hình theo phản hồi PR #56](evidence/fishing-c/reef/README.md). Giữ kích thước, tủ và vị trí C. Dựng lại phần dưới nước, tính che sáng sẵn và uốn lá trên GPU. Lưới cá có hai mức, dùng chung atlas. Các nút thao tác cá trong cùng hàng dùng mốc 48 px trên Desktop và 44 px trên Mobile, cho phép tăng cùng hàng khi cần xuống dòng. Không đổi giới hạn bể, cách tính giá, save hoặc thao tác xác nhận.
+
 [QA có lọc và số đo](evidence/fishing-c/README.md) theo chỉ đạo riêng cho phiên này, kể cả bước D. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên thiết bị thật. Giữ nguyên các gate và tồn đọng trước đây.

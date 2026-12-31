@@ -2,6 +2,8 @@
 
 Nền [main sau PR #55](https://github.com/longnv99/slow-life-farm/commit/0cb186258be65379ba6ee441e2140cb23d5bdee1) · [Thông số](../../FISHING.md) · [D172](../../DECISIONS.md#d172) · [Xem ảnh trên cùng một màn hình](review.html) · [Mẫu đo thô](frames.json)
 
+**Bản hiện tại** · [Bể sau khi chỉnh ánh sáng, cá và thao tác](reef/README.md) · [Nhật ký rút gọn](journal/README.md). Các ảnh và số đo dưới đây giữ nguyên làm mốc trước khi chỉnh hình trên PR #56.
+
 ## Hình từ game
 
 Ảnh Playwright chụp khung hình thật từ bản dựng production của Vite. Hai giờ giả lập dùng chính môi trường V2 lúc 10 giờ và V6 lúc 21 giờ của game. Bể trưng bày có 11 cá, tổng 81,6 điểm. Save kiểm thử được dựng bằng các hàm ghi sổ và thả cá của game trong trình duyệt biệt lập. Nông trại mới và save cũ đều bắt đầu với bể trống.

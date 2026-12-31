@@ -39,16 +39,16 @@ export function Favorite({fish, busy, toggle}: {fish: FishSpecimen; busy: boolea
   const label = t(fish.favorite ? 'Bỏ yêu thích' : 'Yêu thích')
   return <button aria-label={label} aria-pressed={fish.favorite} title={label} disabled={busy}
     className="favorite-fish" onClick={e=>{if(e.detail<2) toggle()}}>
-    <svg aria-hidden="true" viewBox="0 0 24 24" strokeWidth="2" fill={fish.favorite ? 'currentColor' : 'none'}>
-      <path d="M12 21 3 12C-4 3 8-1 12 7c4-8 16-4 9 5Z"/>
+    <svg aria-hidden="true" viewBox="0 0 24 24" strokeWidth="2">
+      <path fill={fish.favorite ? 'currentColor' : 'none'} d="M12 21 3 12C-4 3 8-1 12 7c4-8 16-4 9 5Z"/>
     </svg>
   </button>
 }
 
 // Only the confirmation can submit. The native dialog keeps focus and pointer
 // events away from the selection underneath, including during a save.
-export function ConfirmFish({ action, label, children, disabled, confirm }: {
-  action: string; label: ReactNode; children: ReactNode; disabled: boolean; confirm: ()=>void
+export function ConfirmFish({ action, label, children, disabled, confirm, release }: {
+  action: string; release?: boolean; label: ReactNode; children: ReactNode; disabled: boolean; confirm: ()=>void
 }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDialogElement>(null)
@@ -59,7 +59,7 @@ export function ConfirmFish({ action, label, children, disabled, confirm }: {
     return ()=>node.close()
   },[open])
   return <>
-    <button className={action === t('Thả cá') ? 'release-fish' : 'primary'} disabled={disabled}
+    <button className={release ? 'release-fish' : 'primary'} disabled={disabled}
       onClick={e=>{if(e.detail<2)setOpen(true)}}>{label}</button>
     {open && <dialog ref={ref} className="cozy question fish-consent" aria-label={action}
       onCancel={e=>{e.preventDefault(); e.stopPropagation(); setOpen(false)}}>

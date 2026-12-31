@@ -223,10 +223,10 @@ export function Result({ session }: { session: FarmSession }) {
         session.savingCatch && <p>{t("Đang ghi vào sổ…")}</p>
       )}
       <div className="pair">
-        <ActionButton label="Thả cá" icon="fish" badge="backGold" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, false) }}/>
+        <ActionButton desktopIcon label="Thả cá" icon="fish" badge="backGold" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, false) }}/>
         {session.status === 'error' ? <button onClick={() => setPanel('save')}>{t("Lưu & khôi phục")}</button> :
-          full ? <ActionButton label="Cất đồ vào kho" icon="chest" className="primary" disabled={blocked} onClick={() => setPanel('storage')}/> :
-          <ActionButton label="Giữ cá" icon="bag" className="primary" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, true) }}/>}
+          full ? <ActionButton desktopIcon label="Cất đồ vào kho" icon="chest" className="primary" disabled={blocked} onClick={() => setPanel('storage')}/> :
+          <ActionButton desktopIcon label="Giữ cá" icon="bag" className="primary" disabled={blocked} onClick={e => { if (e.detail < 2) session.decide(c.id, true) }}/>}
       </div>
     </dialog>
   )
