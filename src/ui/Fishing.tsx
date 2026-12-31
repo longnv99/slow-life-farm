@@ -9,6 +9,7 @@ import { Inventory } from './Inventory'
 import { Saves } from './Saves'
 import { items } from '../inventory/items'
 import type { FarmSession } from '../farm/session'
+import { getForm } from '../fishing/catalog'
 import { fish, rod, type FishId } from '../fishing/config'
 import { lakePosition, lineCue, type LineStatus } from './lineHud'
 
@@ -160,7 +161,10 @@ export function LineHud({ line, assist, input, caught }: {
 }
 
 export function Result({ session }: { session: FarmSession }) {
-  const [panel, setPanel] = useState<'storage' | 'save' | null>(null)
+  // A restored catch has no cast origin. Returning from storage or save
+  // recovery also shows the settled portrait instead of replaying the reveal.
+  const [panel, setPanel] = useState<'reveal' | 'result' | 'storage' | 'save'>(
+    session.fishing.origin && session.status === 'ready' ? 'reveal' : 'result')
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     ref.current?.showModal()
@@ -181,7 +185,7 @@ export function Result({ session }: { session: FarmSession }) {
       'button:enabled' : '.pair button:last-child:enabled'
     ref.current?.querySelector<HTMLButtonElement>(target)?.focus({preventScroll:true})
   }, [panel, blocked])
-  if (panel)
+  if (panel === 'storage' || panel === 'save')
     return (
       <dialog
         ref={ref}
@@ -190,24 +194,30 @@ export function Result({ session }: { session: FarmSession }) {
         onCancel={(event) => {
           event.preventDefault()
           if (!session.exchanging && !event.currentTarget.querySelector('[aria-busy=true]') &&
-            !dismissLayer(event.currentTarget)) setPanel(null)
+            !dismissLayer(event.currentTarget)) setPanel('result')
         }}
       >
         {panel === 'storage' ? (
-          <Inventory session={session} mode="pending" close={() => setPanel(null)} />
+          <Inventory session={session} mode="pending" close={() => setPanel('result')} />
         ) : (
-          <Saves session={session} back={() => setPanel(null)} />
+          <Saves session={session} back={() => setPanel('result')} />
         )}
       </dialog>
     )
+  const grade = specimen ? getForm(specimen.formId).gradeIndex : 0
+  const portrait = <FishArt id={id} form={specimen?.formId}/>
   return (
     <dialog ref={ref} className={session.fishing.origin ? "cozy landed live" : "cozy landed"}
       aria-labelledby="species" onCancel={(e) => e.preventDefault()}>
-      <div className="catch-info">
-        <FishArt id={id} form={specimen?.formId}/>
+      <div className="catch-info" data-grade={grade >= 2 ? grade : undefined}>
+        {grade >= 2 ? <div className="catch-aura" aria-hidden="true" data-reveal={panel === 'reveal'}>
+          {portrait}
+          <i/>{grade >= 3 && <i/>}{grade >= 4 && <i/>}
+        </div> : portrait}
         <h2 id="species">{full ? t('Túi đầy · Cá vẫn chờ') : name}</h2>
         {full && <b>{name} · </b>}
-        {specimen ? <><b>{formName(specimen)}</b> · {quality(specimen)}
+        {specimen ? <><b>{formName(specimen)}</b> · {grade >= 2 ?
+          <span className="catch-grade">{quality(specimen)}</span> : quality(specimen)}
           <div>{measures(specimen)} · {money(specimen.coins)}</div>
           <div>{context(specimen)}</div></> :
           <>{number(c.cm)} cm · {number(c.kg)} kg

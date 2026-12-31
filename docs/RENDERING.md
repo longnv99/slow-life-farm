@@ -99,6 +99,10 @@ Theo [hợp đồng nhà](TECHNICAL.md#cabin), thay từng cụm cabin trong `st
 
 [Bể C](evidence/fishing-c/tankfix/README.md) · Tính các khung ngắm bể đang chạy vào mẫu Auto. Bỏ thời gian quản lý, ẩn tab và khung vừa tiếp tục. Dùng độ dài hiển thị ở camera ngắm để chọn lưới gọn cho cá dưới 15 cm trên Low và 11 cm trên Medium. High giữ lưới chi tiết khi ngắm. Cửa chớp phía sau che bể theo vị trí thực của tấm gỗ trượt.
 
+Sau PR #56, [mô phỏng đàn](../src/render/aquatics/swim.ts) tính tỉ lệ khi lập lại làn bơi. Giới hạn chiều dài hiển thị 22 cm theo khoảng quay ở giữa bể. Tổng diện tích các hình chữ nhật bao cá nhìn ngang tối đa 0,11 m². Bề ngang đĩa cá đuối bằng khoảng 54% chiều dài lưới. Khi có nhiều cá qua ngưỡng chi tiết, giữ lưới mịn cho tối đa một con lớn nhất trên Low, ba con lớn nhất trên Medium. Không đổi mức High khi ngắm, giới hạn 20 cá hoặc số lượt vẽ.
+
+Khi chọn cá, [vật liệu đàn](../src/render/aquatics/shoal.ts) làm sáng viền theo góc nhìn. [Lớp kính](../src/render/aquatics/cove.ts) dùng lại mặt phẳng của dấu chọn để tạo quầng sáng theo kích thước cá và thu về 0 khi bỏ chọn. Cả hai dùng lượt vẽ có sẵn. Hiệu ứng lên cá chạy bằng CSS trên bảng kết quả.
+
 [Lake](../src/render/Lake.tsx) · D148. Chất lượng trong Cài đặt → Đồ họa, lưu riêng máy. Manual ưu tiên. Auto khởi đầu Low nếu deviceMemory ≤4 GiB, còn lại Medium. Theo dõi cửa sổ một giây chơi hoạt động. Hạ một mức sau 5 giây liên tiếp dưới đích, chờ 15 giây giữa thay đổi, tăng khi đủ FPS của mức tiếp theo trong 30 giây liên tiếp. Ngắt chuỗi khi dừng, mất context, ẩn tab hoặc mở mắt. URL chẩn đoán ?env=V2&quality=medium khóa mức trong Auto, không lưu. Không suy khả năng từ touch. Không thêm Ultra. [Kiểm chứng](evidence/11/README.md).
 
 | Mức | Trần DPR | Shadow | Gương · chu kỳ tĩnh | Nền · cạnh px | LOD cây · m | Mật độ cỏ và giới hạn mưa |

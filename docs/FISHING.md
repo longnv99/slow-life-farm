@@ -9,6 +9,8 @@
 3. Bấm trong 4 giây để móc cá. Giữ để kéo, nhả để giảm căng. Mỗi bước 1/60 giây cập nhật lực theo một trong năm kiểu vùng vẫy. Dây đứt sau 120 bước liên tục trên 80%, cá tuột sau 180 bước liên tục dưới 20%. Trở về ngưỡng an toàn xóa bộ đếm tương ứng. Xét thua trước khi thu dây. Assist cho 7 giây để móc và gấp đôi thời hạn nguy hiểm, giữ nguyên thưởng.
 4. Khi lên bờ, chốt giá bằng `floor(baseCoins × (0,75 + 0,50 × u) + 0,5 + 1e-9)` và ghi sổ một lần trước quyết định giữ hoặc thả. Lượt đang quăng hay kéo kết thúc khi tải lại. Cá đã lên bờ vẫn chờ quyết định. Khi đầy túi, người chơi có thể chuyển đồ vào kho hoặc thả cá.
 
+Khi cá vừa lên bờ, khung kết quả sáng lên theo độ hiếm của biến thể. Cá **Hiếm** có ánh xanh, **Sử thi** ánh tím và **Huyền thoại** ánh vàng. Nhãn và màu vẫn hiện khi giảm chuyển động, tải lại cá đang chờ hoặc quay về từ kho. Những lúc này hiệu ứng giữ yên.
+
 Tốc độ nông trại, FPS và thay đổi môi trường sau khi phao chạm nước không đổi kết quả đã chốt. Giữ thao tác hủy trước khi đổi dụng cụ, phao, dây, phản hồi cần, âm thanh và tùy chọn giảm rung. Câu cá không bắt buộc có mồi.
 
 ## Sáu mươi bối cảnh
@@ -28,7 +30,9 @@ Mỗi giờ sáng, trưa, chiều chỉ áp dụng khi ánh sáng trong game là
 
 [Sổ cá](../src/fishing/journal.ts) dùng tổng lượt đã lên bờ làm số thứ tự tăng trong từng thế giới. Mỗi cá thể mới có mã `catch-<số thứ tự>`. `landedAt` tính bằng giây chơi tích lũy. Kỷ lục kích thước và khối lượng lưu hai bản ghi độc lập theo loài và dạng. Bằng điểm thì giữ lần đầu. Nhật ký gần đây chỉ giữ 20 lần lên bờ mới nhất, cập nhật theo mã khi chuyển, yêu thích, bán, nấu hay thả. Những lần chuyển sau đó không đưa cá cũ trở lại danh sách.
 
-Trong [trang Cá](evidence/fishing-c/journal/README.md), chọn một loài đã bắt để xem biến thể và kỷ lục của loài. Chọn dấu hỏi để xem gợi ý về một biến thể chưa bắt. Mở **Chi tiết** để xem thống kê hoặc **Gần đây** để tra từng lượt câu. Quay lại hoặc Escape đưa bạn về ô vừa chọn.
+[Trang Cá](evidence/fishing-c/capacity/README.md) có 30 ô. Các loài đã bắt hiện trước, gồm cả cá thả về hồ. Loài chưa biết chỉ có dấu hỏi, ẩn tên và hình. Nếu save cũ chỉ ghi tên loài, nhật ký dùng hình đại diện của loài và vẫn ghi **Chưa rõ dạng**.
+
+Chọn một loài đã bắt để xem biến thể và kỷ lục. Trong trang của loài, chọn dấu hỏi để xem gợi ý về một biến thể chưa bắt. Mở **Chi tiết** để xem thống kê hoặc **Gần đây** để tra từng lượt câu. Quay lại hoặc Escape đưa bạn về ô vừa chọn.
 
 - Số thả tại bến bằng tổng lượt lên bờ trừ số từng giữ và cá đang chờ quyết định.
 - Số cá hiện có trong túi, kho và bể bằng số từng giữ trừ số đã bán, nấu và thả sau khi giữ. [Giao dịch](../src/fishing/specimens.ts) và [sức chứa bể](../src/fishing/aquarium.ts) cùng kiểm trạng thái đề xuất trước khi ghi.
@@ -36,7 +40,11 @@ Trong [trang Cá](evidence/fishing-c/journal/README.md), chọn một loài đã
 
 ## Ngắm và quản lý bể
 
-Khi ngắm, đồng hồ nông trại dừng nhưng cá vẫn bơi và Auto vẫn đo thời gian khung hình. Mở Quản lý cá để xem điểm và số con, kể cả khi chơi trên màn hình ngang nhỏ. Các cá thể còn lại giữ vị trí khi lấy cá ra. Cỡ hiển thị chỉ đổi cách nhìn, giữ nguyên số đo và điểm nuôi.
+Bể cạnh sofa giữ kích thước 120 × 45 × 45 cm. Có thể nuôi chung cả 30 loài. Mỗi lần thả chỉ cần tổng cộng **tối đa 300 điểm và 20 con**. Từng cá tính theo `K × cm + 2 × √grams`, làm tròn đến 0,1 điểm trước khi cộng. Ví dụ, Ryukin đỏ 16,8 cm, 135,48 g dùng 43,4 điểm. Một cá thể quá nặng vẫn có thể vượt 300 điểm ngay cả khi bể trống.
+
+**Cỡ dễ ngắm** là mặc định. Cá nhỏ được phóng to, cá lớn tự thu để có chỗ quay đầu. **Đúng tỉ lệ** dùng cùng hệ số thu cho cả đàn khi cần. Cá đuối tính kích thước theo bề ngang đĩa. Bảng thông tin luôn ghi số đo gốc.
+
+Khi ngắm, đồng hồ nông trại dừng nhưng cá vẫn bơi và Auto vẫn đo thời gian khung hình. Chạm một con cá hoặc dùng mũi tên để chọn. Viền sáng và quầng ánh vàng đi theo cá. Mở Quản lý cá để xem điểm và số con, kể cả khi chơi trên màn hình ngang nhỏ. Các cá thể còn lại giữ vị trí khi lấy cá ra. Cỡ hiển thị chỉ đổi cách nhìn, giữ nguyên số đo và điểm nuôi.
 
 Túi và kho chặn lần chạm lặp trong 400 ms cho cùng chiều chuyển và loài, kể cả khi chuyển từ cá có mã sang lô cũ. Nút tim ở túi và bể dùng mã cá để chặn lần chạm lặp. Khi tải save, số lượt bán, nấu và thả trong lịch sử gần đây phải nằm trong tổng đã ghi cho từng biến thể.
 

@@ -1647,6 +1647,16 @@ describe('Fishing Overhaul meshes', () => {
       const compact = mesh.geometry
       expect(triangles('low')).toBe(20*346)
       expect(mesh.geometry).toBe(compact)
+      // Multiple large residents must not upgrade the whole 20-fish batch.
+      session.trueSize = false
+      session.farm.specimens = session.farm.specimens.map((s,i)=> i<4 ? {
+        ...makeSpecimen(i+1,'10.3',16.8,135.48,12,'morning','clear',0), location:'tank',
+      } : s)
+      expect(triangles('low')).toBe(2150+3*312+16*346)
+      const capped = mesh.geometry
+      expect(triangles('low')).toBe(2150+3*312+16*346)
+      expect(mesh.geometry).toBe(capped)
+      expect(triangles('medium')).toBe(3*2150+312+16*346)
     } finally {
       vi.unstubAllGlobals()
       tank.dispose()
@@ -1725,6 +1735,19 @@ describe('Fishing Overhaul meshes', () => {
       const body = new Vector3().setFromMatrixPosition(school.poses!.value[0])
       const hit = new Vector3(x-body.z, land.level+y+body.y, z+body.x).project(camera)
       expect(tank.pick(hit.x, hit.y)).toBe('catch-7')
+      const glassUniforms=(glass!.material as ShaderMaterial).uniforms
+      const range=glass!.geometry.drawRange.count
+      session.selectedFish='catch-7'
+      tank.update(camera,session,0,'low',false,1)
+      expect(school.motions!.value[0].z).toBe(1)
+      expect(glassUniforms.focus!.value.equals(body)).toBe(true)
+      expect(glassUniforms.halo!.value.x).toBeGreaterThan(0)
+      expect(glass!.geometry.drawRange.count).toBe(range)
+      expect(tank.group.children).toHaveLength(3)
+      session.selectedFish=''
+      tank.update(camera,session,0,'low',false,1)
+      expect(school.motions!.value[0].z).toBe(0)
+      expect(glassUniforms.halo!.value.length()).toBe(0)
       const waterClock = water.clock!.value, fishClock = school.motions!.value[0].x
       tank.update(camera,session,.1,'high',true,.5)
       expect(water.clock!.value).toBe(waterClock)

@@ -77,6 +77,8 @@ Theo phản hồi trên PR #56, [nhật ký cá](evidence/fishing-c/journal/READ
 
 [Sửa tám vấn đề khi rà PR #56](evidence/fishing-c/tankfix/README.md) từ `0b37f7c`. Đã sửa chống chạm lặp, kiểm tra lịch sử, thông báo đầy túi, hiển thị điểm ở màn hình hẹp, Auto khi ngắm, cắt bể sau cửa chớp và hai lỗi chuyển động. Phiên `tankfix` chỉ kiểm có lọc. 18 ca unit và 2 ca Chromium đạt. Giữ ba lượt lỗi khởi chạy trong báo cáo. Development Acceptance và Release Acceptance tiếp tục PARTIAL, GPU thật UNVERIFIED.
 
+[Bể 300 điểm và giao diện cá](evidence/fishing-c/capacity/README.md) từ `861459c` sau PR #56. Giữ bể cũ và 20 con, thu cá lớn khi hiển thị, bỏ điều kiện thả riêng theo loài. Bổ sung ánh sáng khi lên cá từ Hiếm, 30 ô nhật ký, viền chọn cá và biểu tượng Album. Phiên `cap300` chỉ kiểm T1/P0 có lọc. 27 ca unit riêng biệt và 3 ca Chromium đạt. Hai lượt lỗi ở bước kiểm tĩnh được giữ trong báo cáo. Development Acceptance và Release Acceptance PARTIAL, GPU thật UNVERIFIED.
+
 ### 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](../phases/13.6-rustic-wood-signage.md) · [D171](DECISIONS.md#d171) · [Ảnh và chi phí](evidence/13.6/refinement/README.md). Đã thay 15 biển, chi tiết bến câu, lan can, hàng rào và vật liệu mặt ngoài. Rà PR #54 theo bốn ảnh mẫu, chỉnh dáng biển, cá nhảy, hai vòng dây, nắp vát và màu tay vịn. [Đèn bến](evidence/13.6/dock-lamp/README.md) đặt thẳng trên trụ thứ sáu, giữ chụp vintage và độ cao cũ. T1/P0 targeted trên nền `3fb9e9a`. Hai cấp PARTIAL, chờ duyệt hình và kiểm máy thật.

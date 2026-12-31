@@ -24,6 +24,10 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 [Chỉnh mức chi tiết khi ngắm](evidence/fishing-c/tankfix/README.md) dùng lại nguyên tệp FIN2 và hai atlas. Bộ đọc cho phép ghép hai mức trong một đàn, theo chiều dài hiển thị. Không thêm tài nguyên tải khi vào game.
 
+[Bể 300 điểm](evidence/fishing-c/capacity/README.md) giữ nguyên tủ, kính, 90 dạng cá và hai mức lưới. Các giá trị nửa chiều cao và nửa chiều rộng trong `swim.ts` lấy từ hai mức FIN2, gồm khoảng dao động của vây khi bơi. Đối chiếu lại các số này khi thay lưới cá.
+
+Biểu tượng [Album](../src/ui/cozy/album.webp) do dự án dựng trong Blender 4.3.2, kết xuất Cycles, bìa xanh với lò xo đồng và ảnh phong cảnh. WebP nền trong 208 × 187, 20.176 byte. Game chỉ tải ảnh tĩnh khi hiển thị biểu tượng. Không dùng tài nguyên ngoài.
+
 Tạo lại sau `npm ci`, với Blender 4.3.2 và ImageMagick 7.1.1-43 có lệnh `convert`. Thư mục chứa tệp .blend cần có sẵn. Thay đường dẫn ví dụ bằng vị trí riêng khi cần. Chạy từ thư mục gốc.
 
 ```sh

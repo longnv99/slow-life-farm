@@ -842,12 +842,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         </button>
         <button data-testid="open-album" aria-label={t('Album')} title={t('Album')}
           disabled={!canPhotograph} onClick={()=>openMemories('album')}>
-          <svg viewBox="0 0 32 32" aria-hidden="true" strokeWidth="1.8">
-            <rect x="5" y="3" width="23" height="26" rx="4" fill="#9a5634" stroke="#ffda95"/>
-            <path d="M9 4v24M3 9h4m-4 7h4m-4 7h4" stroke="#ffda95"/>
-            <path fill="#fff4d8" stroke="none" d="M12 9l11-2 2 13-11 2z"/>
-            <path fill="#52715c" stroke="none" d="m14 15 3-3 3 2 2-3 1 6-8 2z"/>
-          </svg>
+          <Picture name="album"/>
         </button>
         <button
           data-reset="" title={t("Về hiên nhà")}

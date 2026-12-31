@@ -6,8 +6,39 @@ const { min, max, sin, cos, abs, PI, sqrt } = Math
 const { clamp } = MathUtils
 function band(id: number) {
   if ([1,2,4,12,14].includes(id)) return 1
-  if ([6,21,25].includes(id)) return -1
+  if ([6,21,25,28].includes(id)) return -1
   return 0
+}
+
+// Half-height and half-width in units of model length, by species ID.
+// Rounded out from both Blender LODs, including fin flex and body roll.
+// Using the envelopes here avoids reading vertex buffers during animation.
+const height = [0,
+  .34,.23,.31,.28,.35,.36,.26,.32,.30,.43,
+  .36,.35,.40,.30,.44,.36,.47,.84,.42,.33,
+  .30,.24,.22,.53,.37,.32,.24,.13,.24,.21,
+]
+const width = [0,
+  .18,.18,.20,.16,.21,.25,.17,.24,.31,.36,
+  .19,.19,.19,.17,.21,.19,.23,.28,.19,.19,
+  .20,.18,.15,.29,.35,.24,.18,.33,.29,.19,
+]
+
+// The central turning pocket has 26.2 cm of depth. Even the widest
+// rotating model fits within 2 * .58 * 22 cm. Reserve open water in
+// crowded schools by limiting their combined side profiles to 0.11 m².
+const turnLength = .22
+const profileArea = .11
+function displayLength(f: FishSpecimen, proportional: boolean) {
+  // Rays are measured across the disc. Their mesh is normalized nose to tail.
+  const length = f.cm * .01 / (f.speciesId===28 ? .54 : 1)
+  if (proportional) return length
+  const visible = length * clamp((.3/length)**.33,1,2.15)
+  // Retain the existing magnification for tiny fish. Gradually compress
+  // larger sizes so different lengths still read differently in the tank.
+  if (visible<=.16) return visible
+  const extra = visible-.16
+  return .16 + .06*extra/(.06+extra)
 }
 
 // Each fish has a cruising lane in the open water in front of the roots.
@@ -15,6 +46,7 @@ function band(id: number) {
 // Replanning after a transfer keeps existing bodies in place.
 export function lanes(fish: FishSpecimen[], actual: boolean, previous: Swimmer[]) {
   const result: Swimmer[] = []
+  let longest = turnLength, area = 0
   for (const layer of [-1,0,1]) {
     const members = fish.filter(f=>band(f.speciesId)===layer)
     const n = members.length
@@ -26,20 +58,30 @@ export function lanes(fish: FishSpecimen[], actual: boolean, previous: Swimmer[]
       const y = (layer>0 ? 1.162 : layer<0 ? .942 : 1.06) +
         (row-(rows-1)/2)*(layer ? .029 : .052)
       const old = previous.find(s=>s.fish.uid===f.uid)
-      const size = f.cm*.01*(actual ? 1 : clamp((30/f.cm)**.33,1,2.15))
+      const size = displayLength(f,actual)
       const shape = fullness(f.speciesId,f.cm,f.grams)
       const body = old?.body ?? new Object3D()
-      body.scale.set(size,size*shape,size*shape)
-      const half = size*shape*(f.speciesId===18 ? .71 : f.speciesId===24 ? .43 :
-        [10,15,17].includes(f.speciesId) ? .36 : .24)
+      body.scale.set(size,size*shape,f.speciesId===28 ? size : size*shape)
+      const half = size*height[f.speciesId]!
+      longest = max(longest,size)
+      area += 2*half*size
       const phase = old?.phase ?? j*2.399+f.speciesId*.61
-      const rate = layer<0 ? .25 : [2,14,20].includes(f.speciesId) ? .57 : size>.1 ? .29 : .425
-      result.push({fish:f, body, half, x, y, layer, phase, size, rate,
+      const rate = old?.rate ?? (layer<0 ? .25 : [2,14,20].includes(f.speciesId) ? .57 : size>.1 ? .29 : .425)
+      result.push({fish:f, body, half, breadth:size*width[f.speciesId]!, x, y, layer, phase, size, rate,
         // Stagger neighbouring lanes around the turn so a large school
         // doesn't sweep into the same corner at once.
         arc:old?.arc ?? (n>5 ? .38*sin(phase)+2*PI*row/rows : phase),
         time:old?.time ?? 0, placed:old?.placed ?? false, tx:0, ty:0, tz:0, yaw:0, reach:0, radius:0})
     }
+  }
+  // One shared scale preserves all ratios in proportional mode. Apply
+  // it once when the stock or display mode changes, outside the frame loop.
+  const fit = min(turnLength/longest, sqrt(profileArea/max(profileArea,area)))
+  if (fit<1) for (const s of result) {
+    s.body.scale.multiplyScalar(fit)
+    s.size*=fit
+    s.half*=fit
+    s.breadth*=fit
   }
   return result
 }
@@ -48,6 +90,7 @@ type Swimmer = {
   body: Object3D
   placed: boolean
   half: number
+  breadth: number
   layer: number
   phase: number
   size: number
@@ -80,10 +123,10 @@ function guide(s: Swimmer, dt: number, curious: number) {
   const heading=s.body.rotation.y
   const delta=MathUtils.euclideanModulo(target-heading+PI,PI*2)-PI
   s.yaw=s.placed ? heading+clamp(delta,-2.9*dt,2.9*dt) : target
-  // Keep the whole swept volume between the roots, the surface and
-  // the front pane, even for a 30 cm Koi at right angles to the glass.
-  s.reach=s.size*(.12+.4*abs(cos(s.yaw)))
-  s.radius=s.size*(.14+.39*abs(sin(s.yaw)))
+  // Project the fish onto the tank axes during turns, including broad fins.
+  const along=abs(cos(s.yaw)), across=abs(sin(s.yaw))
+  s.reach=min(.58*s.size,.55*s.size*along+s.breadth*across)
+  s.radius=min(.58*s.size,.55*s.size*across+s.breadth*along)
   s.tz=z+.021*glide
   constrain(s, false)
   if (s.placed) {
@@ -93,11 +136,13 @@ function guide(s: Swimmer, dt: number, curious: number) {
     s.tx=p.x+dx*gain
     s.ty=p.y+dy*gain
     s.tz=p.z+dz*gain
+    // Taking out the biggest fish can enlarge the others while paused.
+    if (!dt) constrain(s,true)
   }
 }
 
 function separate(a: Swimmer,b: Swimmer,paused:boolean) {
-  const x=a.reach+b.reach+.012, y=a.half+b.half+.008, z=a.radius+b.radius+.004
+  const x=a.reach+b.reach+.012, y=a.half+b.half+.008, z=a.radius+b.radius+.01
   if (abs(a.tx-b.tx)>=x || abs(a.ty-b.ty)>=y || abs(a.tz-b.tz)>=z) return
   const dx=(a.tx-b.tx)/x, dy=(a.ty-b.ty)/y, dz=(a.tz-b.tz)/z
   const r2=dx*dx+dy*dy+dz*dz
@@ -136,10 +181,16 @@ function constrain(s: Swimmer, moving:boolean) {
 
 export function swim(group:Swimmer[], dt:number, curious:number) {
   const paused=dt===0
-  for (const s of group) guide(s,dt,curious)
+  // Extra settling for broad turns in small groups. Bound the steady-state
+  // work of a full tank to the same three passes as before.
+  let passes=group.length<10 ? 5 : 3
+  for (const s of group) {
+    if (!s.placed) passes=6
+    guide(s,dt,curious)
+  }
   // Resolve the poses that will be drawn. Separating only distant lane
   // targets lets neighbours pass through one another on the way there.
-  for (let pass=0;pass<3;pass++) {
+  for (let pass=0;pass<passes;pass++) {
     for (let i=0;i<group.length;i++) {
       const a=group[i]!
       for (let j=i+1;j<group.length;j++) {

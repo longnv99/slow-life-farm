@@ -39,14 +39,17 @@ function behindWall(eye: Vector3, session: FarmSession) {
     Math.abs(at-entry.x)>entry.width*.5+margin
 }
 
-// The inspection camera always frames the whole tank. A fish's displayed
-// length therefore gives a stable LOD independent of its neighbours and yaw.
+// Recompute only on a stock, scale or profile change. Reserve detailed fins
+// for the largest visible fish, even if all 20 would pass the size threshold.
 function closeDetail(fish: ReturnType<typeof lanes>, profile: Level) {
   if (profile==='high') return false
   const threshold=profile==='low' ? .15 : .11
-  const small=fish.map(s=>s.size<threshold)
-  if (small.every(Boolean)) return true
-  return small.some(Boolean) ? small : false
+  const budget=profile==='low' ? 1 : 3
+  const large=fish.filter(s=>s.size>=threshold).sort((a,b)=>b.size-a.size)
+  if (!large.length) return true
+  if (large.length===fish.length && large.length<=budget) return false
+  const detailed=large.slice(0,budget)
+  return fish.map(s=>!detailed.includes(s))
 }
 
 export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBuffer) {
@@ -117,7 +120,7 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
       occupants=next
     }
     if (!occupants.length) {
-      tank.marker.y=-10
+      tank.halo.set(0,0)
       return
     }
     if (profile!==lastProfile) {
@@ -130,7 +133,7 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
     if (!step && !dirty && selected===marked && still===reduced) return
     still=reduced
     marked=selected
-    tank.marker.y=-10
+    tank.halo.set(0,0)
     if (step || dirty) {
       const watching=session.cat.mode==='fish' && Math.abs(session.cat.z-z)<.85
       interest+=(Number(watching)-interest)*(1-Math.exp(-step*1.5))
@@ -140,9 +143,8 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
       const s=occupants[i]!
       const chosen=selected===s.fish.uid
       if (chosen) {
-        tank.marker.copy(s.body.position)
-        tank.marker.y=Math.min(1.202,tank.marker.y+s.half+.009)
-        tank.marker.z+=.008
+        tank.focus.copy(s.body.position)
+        tank.halo.set(s.reach+.034,s.half+.029)
       }
       school.poses[i]!.copy(s.body.matrix)
       school.motions[i]!.set(s.time*(5.5+13/(1+s.fish.cm*.45))+s.phase,

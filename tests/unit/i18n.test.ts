@@ -144,7 +144,8 @@ test('nest counts distinguish chicken and duck eggs with locale plural rules',()
 })
 
 test('Fishing Overhaul names, forms, tips and scene labels are available in every locale',()=>{
-  const sources = [...grades, ...times, ...weather, ...species.flatMap(s=>[
+  const sources = ['Đúng tỉ lệ', 'Cỡ dễ ngắm', 'Bể không đủ điểm', 'Bể chỉ chứa tối đa 20 con',
+    ...grades, ...times, ...weather, ...species.flatMap(s=>[
     s.name,s.pattern.tip,s.tank.displayHint,...s.forms.map(f=>f.name),
   ])]
   for(const language of locales.filter(l=>l!=='vi')) {

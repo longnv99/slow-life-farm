@@ -3,7 +3,7 @@ import { storage } from '../../src/config'
 import { createFarm, validFarm, type Farm, type Result } from '../../src/farm/farm'
 import { FarmSession } from '../../src/farm/session'
 import { decorations, recipes, slots } from '../../src/farm/homestead'
-import { expectedWeight, getForm, getSpecies, makeSpecimen, type FishSpecimen } from '../../src/fishing/catalog'
+import { expectedWeight, getForm, getSpecies, makeSpecimen, species, type FishSpecimen } from '../../src/fishing/catalog'
 import { actOnFish, legacyCount, releaseLegacy } from '../../src/fishing/specimens'
 import { tankCost, tankIssue } from '../../src/fishing/aquarium'
 import { prepare } from '../../src/farm/cooking'
@@ -187,10 +187,10 @@ it('07B enforces integer counters, known unlocks, unique placements and no trans
   expect(() => decodeWorld({ ...snapshot(f), schemaVersion: worldVersion + 1 })).toThrow()
 })
 
-function stageCatch(f: Farm, formId: string, cm: number, keep = true) {
+function stageCatch(f: Farm, formId: string, cm: number, keep = true, weight?: number) {
   const id = total(f.journal) + 1
   const speciesId = getForm(formId).speciesId
-  const grams = expectedWeight(speciesId, cm)
+  const grams = weight ?? expectedWeight(speciesId, cm)
   const species = getSpecies(speciesId).key
   const specimen = makeSpecimen(id, formId, cm, grams, 12, 'midday', 'afterRain', f.activeSeconds)
   const c = { id, species, cm, kg: grams / 1000, specimen }
@@ -254,7 +254,9 @@ it('Aquarium C prices/locks one UID through transfers, cancellation, permanent a
   expect(prepare(f,{...cook,uid:third,fish:'carp'}).ok).toBe(false)
   expect(prepare(f,{...cook,confirmed:false}).ok).toBe(false)
   expect(actOnFish(f,uid,'bag','sell').ok).toBe(false)
-  expect(actOnFish(f,uid,'bag','stock').ok).toBe(false)
+  const stocked = savedFish(actOnFish(f,uid,'bag','stock'))
+  expect(stocked.inventory.tilapia).toBe(1)
+  expect(savedFish(actOnFish(stocked,uid,'tank','retrieve'))).toEqual(f)
   f = savedFish(actOnFish(f,uid,'bag','protect'))
   expect(prepare(f,cook).ok).toBe(false)
   for (const action of ['sell','release'] as const) expect(actOnFish(f,uid,'bag',action,true).ok).toBe(false)
@@ -276,28 +278,73 @@ it('Aquarium C prices/locks one UID through transfers, cancellation, permanent a
   expect(f.journal.tilapia?.maxSize?.uid).toBe(other)
 })
 
-it('Aquarium C rounds per resident and enforces 20, 1000, limits and both insertion orders', () => {
+it('Aquarium C capacity accepts every species and formerly incompatible pairs in either order', () => {
   const one = (speciesId: number, cm: number, grams = expectedWeight(speciesId,cm), form = 1) =>
     ({speciesId,cm,grams,formId:String(speciesId).padStart(2,'0')+'.'+form})
+  for (const s of species) {
+    for (const {formId} of s.forms) {
+      expect(tankIssue([{...one(s.speciesId,s.minCm),formId}])).toBe('')
+      const largest = {...one(s.speciesId,s.maxCm),formId}
+      expect(tankIssue([largest])).toBe(tankCost(largest)>3000 ? 'Bể không đủ điểm' : '')
+    }
+  }
   for (const [count, fish, cost] of [
     [6,one(10,8,10),954],[6,one(10,8,14),1026],[20,one(7,3.5,.5),980],
   ] as const) {
     const shoal = Array.from({length:count},()=>fish)
     expect(shoal.reduce((n,s)=>n+tankCost(s),0)).toBe(cost)
-    expect(!tankIssue(shoal)).toBe(cost<=1000)
+    expect(tankIssue(shoal)).toBe('')
   }
   expect(tankIssue(Array(21).fill(one(7,2)))).toContain('20')
-  for (const id of [8,22,26,27,28,29,30]) expect(tankIssue([one(id,getSpecies(id).minCm)])).toContain('ngoài hồ')
-  expect(tankIssue([one(10,12.1)])).toContain('quá lớn')
+  expect(tankIssue([one(30,160)])).toBe('Bể không đủ điểm')
   for (const pair of [
-    [one(5,4),one(1,3)], [one(5,4),one(14,3,.27,3)], [one(9,25),one(10,8.3)],
+    [one(5,4),one(1,3)], [one(5,4),one(14,3,.2,3)], [one(9,25),one(10,8.3)],
     [one(11,9),one(7,2.9)], [one(16,5),one(7,3)], [one(17,5),one(17,5)],
+    [one(11,9),one(7,3)], [one(5,4),one(14,3)],
   ]) {
-    expect(tankIssue(pair)).toBeTruthy()
-    expect(tankIssue(pair.reverse())).toBeTruthy()
+    expect(tankIssue(pair)).toBe('')
+    expect(tankIssue(pair.reverse())).toBe('')
   }
-  expect(tankIssue([one(11,9),one(7,3)])).toBe('')
-  expect(tankIssue([one(5,4),one(14,3)])).toBe('')
+})
+
+it('Aquarium C capacity preserves Ryukin #42 measurements and price through stocking, reload and retrieval', () => {
+  const f = createFarm()
+  f.journal.carp = { count:41, kept:0, consumed:0, cm:35, kg:1 }
+  const uid = stageCatch(f,'10.6',16.8,true,135.48)
+  const stocked = savedFish(actOnFish(f,uid,'bag','stock'))
+  const ryukin = stocked.specimens[0]!
+  expect(ryukin).toMatchObject({uid:'catch-42',location:'tank',cm:16.8,grams:135.48,coins:10})
+  expect(tankCost(ryukin)).toBe(434)
+  expect(stocked.fishHistory[0]).toEqual(ryukin)
+  expect(savedFish(actOnFish(stocked,uid,'tank','retrieve'))).toEqual(f)
+})
+
+it('Aquarium C capacity sums rounded costs and accepts 300.0 but rejects 300.1 on transfer and import', () => {
+  let f = createFarm()
+  // 15.033... points each. Rounding the sum would wrongly reject 20 of these.
+  for (let i=0; i<19; i++) {
+    const uid = stageCatch(f,'10.1',7.5,true,9.1)
+    const result = actOnFish(f,uid,'bag','stock')
+    if (!result.ok) throw Error(result.message)
+    f = result.farm
+  }
+  const exact = structuredClone(f)
+  const last = stageCatch(exact,'10.1',7.5,true,9.1)
+  const full = savedFish(actOnFish(exact,last,'bag','stock'))
+  expect(full.specimens.reduce((n,s)=>n+tankCost(s),0)).toBe(3000)
+  expect(full.specimens.filter(s=>s.location==='tank')).toHaveLength(20)
+
+  const above = stageCatch(f,'10.1',7.5,true,9.31)
+  expect(f.specimens.reduce((n,s)=>n+tankCost(s),0)).toBe(3001)
+  const before = structuredClone(f)
+  expect(actOnFish(f,above,'bag','stock')).toEqual({ok:false,message:'Bể không đủ điểm'})
+  expect(f).toEqual(before)
+  expect(validFarm(f)).toBe(true)
+  // A forged transfer must still fail with the right bag and history totals.
+  f.inventory.fish10 = 0
+  f.specimens[19]!.location = 'tank'
+  f.fishHistory[0]!.location = 'tank'
+  expect(()=>decodeWorld(snapshot(f))).toThrow()
 })
 
 it('Aquarium C saves integer units, keeps pending with a full bag, rejects duplicate or inconsistent records', async () => {

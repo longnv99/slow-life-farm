@@ -25,7 +25,7 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
       uniform vec4 motions[${tankLimit}];
       varying vec4 tint;
       varying vec2 tile;
-      varying vec2 surface;
+      varying vec3 surface;
       void main() {
         int i=int(slot);
         vec4 swim=motions[i];
@@ -51,10 +51,10 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
         float gloss=max(0.,dot(n,vec3(-.15,.51,.845)));
         float ridge=max(0.,-flex.y);
         float sheen=pow(gloss,19.)*(.22+.045*beat);
-        surface=vec2(sheen+ridge*.082,flex.y);
+        surface=vec3(sheen+ridge*.082,flex.y,swim.z*rim);
         vec3 fill=mix(vec3(.41,.49,.58),vec3(.66,.72,.76),.5+.5*n.y);
         tint=vec4(color*(fill+.76*key+ridge*.17),swim.w);
-        tint.rgb+=rim*rim*(.155+swim.z*.9)*vec3(1.,.83,.51)+swim.z*vec3(.16,.09,.01);
+        tint.rgb+=rim*rim*.155*vec3(1.,.83,.51);
         tile=uv;
         gl_Position=projectionMatrix*eye;
       }
@@ -64,7 +64,7 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
       uniform float day;
       varying vec4 tint;
       varying vec2 tile;
-      varying vec2 surface;
+      varying vec3 surface;
       void main() {
         vec3 dye=texture2D(scales,tile).rgb;
         vec3 c=tint.rgb;
@@ -88,7 +88,10 @@ export function shoal(skin: Texture | null, models?: ArrayBuffer) {
             c+=detail*(shine*(.072+surface.x)*vec3(.82,.95,1.)-.13*step(arc,.14)*c);
           }
         }
-        gl_FragColor=vec4(c*mix(vec3(.68,.87,1.08),vec3(1.),day),1.);
+        c*=mix(vec3(.68,.87,1.08),vec3(1.),day);
+        // Follow the fins without an outline pass or extra mesh.
+        c+=vec3(1.,.78,.29)*smoothstep(.37,.82,surface.z);
+        gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
       }
     `,

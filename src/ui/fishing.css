@@ -128,3 +128,48 @@ main:has(.landed:not(.live)) .line-hud[data-phase=Caught] {visibility:hidden}
 @media(prefers-reduced-transparency:reduce) {
   main .card.line-hud {background:#f4e8d1;backdrop-filter:none}
 }
+
+/* One pair of glints per tier. The shared portrait sets the height, even
+   when the full-bag message needs to scroll on a small screen. */
+.catch-info[data-grade="2"] {--glint:#1778a8;--wash:#b7e7fa;--grade-ink:#134561}
+.catch-info[data-grade="3"] {--glint:#8643b9;--wash:#e2c6fa;--grade-ink:#542376}
+.catch-info[data-grade="4"] {--glint:#c87407;--wash:#ffda79;--grade-ink:#6b350a}
+.catch-grade {
+  white-space:nowrap;font-size:.94em;font-weight:700;color:var(--grade-ink);
+  padding:0 .52em;border-radius:1em;background:linear-gradient(#fffbee,var(--wash));
+  box-shadow:inset 0 0 0 1px var(--glint)
+}
+.catch-aura {
+  isolation:isolate;position:relative;width:min(100%,184px);margin-inline:auto;pointer-events:none;
+  background:radial-gradient(ellipse,#fffefa 12%,var(--wash) 34%,transparent 71%)
+}
+.catch-aura i {position:absolute;inset:18% 15%;color:var(--glint)}
+.catch-aura i:nth-of-type(2) {inset:23% 9%;--delay:110ms;--size:10px}
+.catch-aura i:nth-of-type(3) {inset:5% 26%;--delay:220ms;--size:8px}
+.catch-aura i::before,.catch-aura i::after {
+  content:'';position:absolute;width:var(--size,14px);aspect-ratio:1;
+  background:radial-gradient(#fffdea 6%,currentColor 38%);
+  clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%)
+}
+.catch-aura i::before {left:0;top:0}
+.catch-aura i::after {right:0;bottom:0}
+.catch-aura i:nth-of-type(2)::before {top:auto;bottom:0}
+.catch-aura i:nth-of-type(2)::after {bottom:auto;top:0}
+@media (prefers-reduced-motion:no-preference) {
+  main[data-reduced=false] .landed.live .catch-aura[data-reveal=true] {
+    &::before {
+      content:'';position:absolute;inset:7%;z-index:-1;border-radius:50%;
+      border:2px solid var(--glint);opacity:0;animation:catch-ripple .68s ease-out
+    }
+    & i {animation:catch-glints .78s ease-out var(--delay,0ms) backwards}
+  }
+}
+@keyframes catch-ripple {
+  from {opacity:.8;transform:scale(.36)}
+  to {opacity:0;transform:scale(1.1)}
+}
+@keyframes catch-glints {
+  from {opacity:0;transform:scale(.55) rotate(-10deg)}
+  45% {opacity:1;transform:scale(1.13) rotate(4deg)}
+  to {opacity:1;transform:none}
+}
