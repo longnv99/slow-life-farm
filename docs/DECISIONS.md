@@ -982,4 +982,6 @@ Theo yêu cầu sau khi gộp PR #56, [bể C](FISHING.md#ngắm-và-quản-lý-
 
 Chủ dự án chọn [cả bốn chỉnh sửa](evidence/fishing-c/capacity/README.md). Nhật ký xếp các loài đã gặp trước, ẩn tên và ảnh của loài còn thiếu trong đủ 30 ô. Giữ nguyên tiến độ khi bổ sung hình minh họa cho bốn loài cũ. Hiệu ứng lên cá theo độ hiếm của biến thể chỉ chạy khi vừa câu. Viền sáng sát thân và ánh vàng đánh dấu cá đang chọn. Biểu tượng Album dùng ảnh dựng từ Blender cùng nhóm với ba lô và nhật ký.
 
+Sau PR #57, [cá trong bể](evidence/fishing-c/motion/README.md) chọn điểm quay riêng, tiến theo hướng đầu và đổi nhịp giữa quẫy, lướt và nghỉ. Phân nhóm theo loài để bơi đàn, tuần tra mặt nước, kiếm ăn dưới đáy, lượn sát cát, xòe vây hoặc bơi tự do. Dùng lại lượt vẽ của đàn và giới hạn tần suất dự đoán va chạm. Giữ nguyên khả năng thả cá, số đo, dữ liệu lưu và chuỗi ngẫu nhiên của trò chơi.
+
 [QA có lọc và số đo](evidence/fishing-c/README.md) theo chỉ đạo riêng cho phiên này, kể cả bước D. Development Acceptance PARTIAL chờ duyệt hình và thao tác. Release Acceptance PARTIAL chờ kiểm trên thiết bị thật. Giữ nguyên các gate và tồn đọng trước đây.

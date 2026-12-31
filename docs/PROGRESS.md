@@ -79,6 +79,8 @@ Theo phản hồi trên PR #56, [nhật ký cá](evidence/fishing-c/journal/READ
 
 [Bể 300 điểm và giao diện cá](evidence/fishing-c/capacity/README.md) từ `861459c` sau PR #56. Giữ bể cũ và 20 con, thu cá lớn khi hiển thị, bỏ điều kiện thả riêng theo loài. Bổ sung ánh sáng khi lên cá từ Hiếm, 30 ô nhật ký, viền chọn cá và biểu tượng Album. Phiên `cap300` chỉ kiểm T1/P0 có lọc. 27 ca unit riêng biệt và 3 ca Chromium đạt. Hai lượt lỗi ở bước kiểm tĩnh được giữ trong báo cáo. Development Acceptance và Release Acceptance PARTIAL, GPU thật UNVERIFIED.
 
+[Chuyển động cá](evidence/fishing-c/motion/README.md) từ `f22dd3c` sau PR #57. Đã sửa trượt lùi khi quay đầu và khi nhường đường, thêm nhịp lướt, đổi hướng theo đàn và chuyển động vây riêng cho betta, cá đuối. Phiên `swim58` kiểm T1/P0 có lọc, đạt 12 ca bơi và 8 ca dựng hình. Development Acceptance và Release Acceptance PARTIAL, chờ duyệt chuyển động và kiểm điện thoại thật.
+
 ### 13.6 · Rustic Wood & Signage Overhaul
 
 [Phạm vi](../phases/13.6-rustic-wood-signage.md) · [D171](DECISIONS.md#d171) · [Ảnh và chi phí](evidence/13.6/refinement/README.md). Đã thay 15 biển, chi tiết bến câu, lan can, hàng rào và vật liệu mặt ngoài. Rà PR #54 theo bốn ảnh mẫu, chỉnh dáng biển, cá nhảy, hai vòng dây, nắp vát và màu tay vịn. [Đèn bến](evidence/13.6/dock-lamp/README.md) đặt thẳng trên trụ thứ sáu, giữ chụp vintage và độ cao cũ. T1/P0 targeted trên nền `3fb9e9a`. Hai cấp PARTIAL, chờ duyệt hình và kiểm máy thật.

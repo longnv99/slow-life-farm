@@ -2,6 +2,8 @@
 
 ## D172 · Câu cá và bể thủy sinh · PARTIAL
 
+- [Chuyển động sau PR #57](evidence/fishing-c/motion/README.md) đã được đối chiếu ở ba đoạn từng trượt lùi. Khi tránh nhau trong góc hẹp, cá có thể dừng lâu hoặc dịch nhẹ theo chiều sâu. Chưa kiểm mọi tổ hợp đàn, độ trễ khung hình hoặc mức tiêu thụ pin trên điện thoại thật.
+
 - [Bể 300 điểm](evidence/fishing-c/capacity/README.md) đọc được save cũ. Khi quay lại bản cũ, đưa cá vượt giới hạn cũ về túi trước khi chuyển hoặc giữ bản xuất trước khi chơi. Bản cũ có thể từ chối cả save chứa đàn vượt quy tắc cũ dù cùng định dạng v7.
 
 - [Số đo](evidence/fishing-c/README.md) đến từ SwiftShader trên Cloud. Chưa xác nhận FPS, nhiệt, thời lượng pin, độ trễ chạm hay độ mượt trên iOS, Android và GPU desktop thật. Kiểm lại khi đủ 20 cá, đi dọc sofa, đổi góc nhìn và mở quản lý trước khi nghiệm thu phát hành.
