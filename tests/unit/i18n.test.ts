@@ -105,6 +105,21 @@ test('Auto survives catalogue failure and recovers on languagechange without wri
   }
 })
 
+test('Cabin direct light prompts describe the switch action in every locale',()=>{
+  for (const language of locales) {
+    for (const lamp of ['Đèn phòng','Đèn đầu giường'] as const) {
+      const on = `Bật · ${lamp}` as const
+      const off = `Tắt · ${lamp}` as const
+      expect(translate(on,language),language).toBe(language==='vi' ? on : catalogues[language]![on])
+      expect(translate(off,language),language).toBe(language==='vi' ? off : catalogues[language]![off])
+      expect(translate(on,language)).not.toBe(translate(off,language))
+    }
+  }
+  expect(translate('Bật · Đèn phòng','en')).toBe('Turn on room light')
+  expect(translate('Tắt · Đèn đầu giường','fr')).toBe('Éteindre la lampe de chevet')
+  expect(translate('Tắt','en')).toBe('Off')
+})
+
 test('drink HUD localizes the stop command for tea and coffee in every locale',()=>{
   const stop={vi:'Dừng',en:'Stop',th:'หยุด',id:'Berhenti',es:'Parar','pt-BR':'Parar',
     fr:'Arrêter',de:'Stoppen',ja:'中止',ko:'중지','zh-CN':'停止'}

@@ -107,3 +107,27 @@ it('UI-02 gives a visible action priority, discards stale aim and never queues t
   expect(input.sample().command).toEqual({supply:'carrot'})
   expect(input.sample().command).toBeUndefined()
 })
+
+it('Cabin direct ignores farm bindings and wheel without swallowing drink choices or hand actions', () => {
+  const input = new Input()
+  input.inside = true
+  for (const code of ['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6']) {
+    input.key(code,true)
+    input.key(code,false)
+  }
+  input.cycle(1)
+  input.cycle(-1)
+  input.send({supply:'carrot'})
+  input.send('plot:till')
+  input.aimId = 'choose-drink'
+  input.key('Digit2',true)
+  input.key('Digit2',false)
+  expect(input.sample().command).toBe('coffee')
+  input.aimId = 'room-light'
+  input.send('act')
+  expect(input.sample()).toMatchObject({command:'act',aimId:'room-light'})
+  input.inside = false
+  expect(input.sample().command).toBeUndefined()
+  input.cycle(1)
+  expect(input.sample().command).toBe(1)
+})

@@ -4,7 +4,7 @@
 
 ## Sau v1.0.0 · 14
 
-[Cabin Overhaul](../phases/14-cabin-overhaul.md) kế thừa 07A–D, 08, 11.7B/C, 13.1, 13.2, 13.6 và bể cá sau PR #58. [D173](DECISIONS.md#d173) giữ riêng lựa chọn nội thất, album và kho. Xem [phần còn phải kiểm](evidence/14/README.md).
+[Cabin Overhaul](../phases/14-cabin-overhaul.md) kế thừa 07A–D, 08, 11.7B/C, 13.1, 13.2, 13.6 và bể cá sau PR #58. [D173](DECISIONS.md#d173) giữ riêng lựa chọn nội thất, album và kho. [D174](DECISIONS.md#d174) bỏ menu phối màu và chỉ dùng dụng cụ nông trại ngoài nhà. Xem [phần còn phải kiểm](evidence/14/README.md).
 
 ## Sau v1.0.0 · 13.6
 

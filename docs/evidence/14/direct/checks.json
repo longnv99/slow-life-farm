@@ -1,0 +1,172 @@
+{
+  "session": "direct14",
+  "base": "7014d0fd1359fd1c433092bfaac4a6ae4d40374c",
+  "mode": "targeted",
+  "workers": 1,
+  "engine": "Chromium SwiftShader",
+  "runs": [
+    {
+      "result": "FAIL",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 1806,
+      "suite": "tests/unit/input.test.ts",
+      "name": "Cabin direct",
+      "reason": "Inputs or dist changed during the run"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 2304,
+      "suite": "tests/unit/lakeside.test.ts",
+      "name": "Cabin direct"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 2353,
+      "suite": "tests/unit/cooking.test.ts",
+      "name": "ignore farm keys"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 2873,
+      "reason": "Các tệp kiểm thử nay đã ổn định sau khi runner phát hiện thay đổi khi kiểm input",
+      "suite": "tests/unit/input.test.ts",
+      "name": "Cabin direct"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 4,
+      "browserExecuted": 0,
+      "ms": 3626,
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "Cabin direct"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 3876,
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "07A H07 tool"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 2,
+      "browserExecuted": 0,
+      "ms": 3476,
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "VA-08A picture glass"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 2,
+      "browserExecuted": 0,
+      "ms": 3526,
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "VA-08A sight lines"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 3179,
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "H04 requires"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 5,
+      "browserExecuted": 0,
+      "ms": 4132,
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "Cabin 14"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 3435,
+      "suite": "tests/unit/lakeside.test.ts",
+      "name": "walk from bed"
+    },
+    {
+      "result": "PASS",
+      "browserExecuted": 2,
+      "ms": 16048,
+      "suite": "tests/browser/lakeside.spec.ts",
+      "name": "14 seat"
+    },
+    {
+      "result": "PASS",
+      "browserExecuted": 1,
+      "ms": 10732,
+      "suite": "tests/browser/lakeside.spec.ts",
+      "name": "14 bed"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 4,
+      "browserExecuted": 0,
+      "ms": 4139,
+      "reason": "Sửa khung khi kéo rèm và tách đèn khỏi ngăn tủ sau khi xem video",
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "Cabin direct"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 3122,
+      "suite": "tests/unit/i18n.test.ts",
+      "name": "Cabin direct"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 3456,
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "VA-08A H06 H03"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 1,
+      "browserExecuted": 0,
+      "ms": 3879,
+      "reason": "Dùng chung ngưỡng cửa cho HUD, tương tác và âm thanh",
+      "suite": "tests/unit/lakeside.test.ts",
+      "name": "Cabin direct"
+    },
+    {
+      "result": "FAIL",
+      "browserExecuted": 0,
+      "ms": 3767,
+      "suite": "tests/browser/inventory.spec.ts",
+      "name": "UI-04 fixed HUD",
+      "reason": "Broken link in PROJECT_HANDOVER.md: docs/evidence/14/direct/README.md"
+    },
+    {
+      "result": "PASS",
+      "browserExecuted": 1,
+      "ms": 286923,
+      "reason": "Đã thêm hồ sơ QA D174 được tham chiếu trong PROJECT_HANDOVER",
+      "suite": "tests/browser/inventory.spec.ts",
+      "name": "UI-04 fixed HUD"
+    },
+    {
+      "result": "PASS",
+      "unitPassed": 2,
+      "browserExecuted": 0,
+      "ms": 3732,
+      "reason": "Đưa cạnh dưới khung chọn đèn lên trên mặt tủ để không bị khuất",
+      "suite": "tests/unit/fixtures.test.ts",
+      "name": "Cabin direct H04"
+    }
+  ]
+}

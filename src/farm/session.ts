@@ -241,7 +241,9 @@ export class FarmSession {
     this.decor.layout(this.farm.homestead.decorations)
     for (const b of this.decor.targets) out.push(b)
     for (const b of this.obstacles) out.push(b)
-    out.push(radioBody, windowTea, memoryWall, this.fixtures.pictureLatch) // Pickable on the seat, no extra floor collisions.
+    // Pickable above the floor without adding obstacles to the walking capsule.
+    const f = this.fixtures
+    out.push(radioBody, windowTea, memoryWall, f.pictureLatch, f.leftCurtain, f.rightCurtain, f.roomSwitch)
     return out
   }
 

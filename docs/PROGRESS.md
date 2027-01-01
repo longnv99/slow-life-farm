@@ -65,6 +65,8 @@
 
 ### [14 · Cabin Overhaul](../phases/14-cabin-overhaul.md) · D173
 
+[D174](DECISIONS.md#d174) sau khi gộp #59 vào `7014d0f` chuyển công tắc, rèm và kính sang thao tác trực tiếp, bỏ phối màu và chỉ cho dùng dụng cụ nông trại ngoài nhà. [Ảnh, clip, QA và số đo](evidence/14/direct/README.md).
+
 **Development PARTIAL · Release UNVERIFIED**. [Kiểm theo thay đổi, ảnh, clip và chi phí](evidence/14/README.md) từ `27636e7`. Cabin phản ứng với thời tiết và đèn, có thể nghỉ, đọc, nấu, ngắm cá và lưu kỷ niệm. [World v8](TECHNICAL.md#world-v8) mở rộng kho cho tám món. Chưa đóng gate máy thật hoặc thay đổi trạng thái các phase trước.
 
 [Lượt sửa sau review](evidence/14/refinement/README.md) trên PR #59 gom thao tác cạnh cửa sổ, giữ bàn phím ở màn hình nghỉ, tách màu nội thất và sửa dây ảnh, bóng rèm, chăn, bể cùng tiếp xúc tay khi nấu và ăn. Chủ dự án cho phép tự đánh giá và merge sau khi kiểm đúng phần ảnh hưởng. Giữ nguyên hai mức nghiệm thu.

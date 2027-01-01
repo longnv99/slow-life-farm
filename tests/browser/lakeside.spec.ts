@@ -218,6 +218,13 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
   await page.mouse.move(320,150)
   await hitButton(page,'Đứng lên')
   await expect(page.locator('footer')).toBeVisible()
+  await expect(page.getByTestId('camera-tool')).toBeVisible()
+  await expect(page.locator('[data-tool], .cabin-expand')).toHaveCount(0)
+  await page.keyboard.press('F1')
+  await expect(page.locator('aside.tour')).toBeVisible()
+  await expect(page.locator('[data-tool], .cabin-expand')).toHaveCount(0)
+  await page.keyboard.press('F1')
+  await expect(page.locator('aside.tour')).toHaveCount(0)
   await expect(page.locator('.feedback')).toContainText('Ghế cửa sổ')
   await aim(page)
   // Approach from the latch side. At z ≈ 3.92 the centre of the aisle
@@ -235,6 +242,7 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
   await aim(page,entry.x,.6,player.eye)
   await go(page,'w',.6)
   expect((await screen(page)).z).toBeLessThan(1)
+  await expect(page.locator('footer [data-tool]')).toHaveCount(6)
   expect((await read()).count).toBe(1)
   expect((await snapshot(page))!.data.farmClock).toBeGreaterThan(0)
   expect(errors).toEqual([])
@@ -253,7 +261,7 @@ test.describe('11.7 window seat touch',()=>{
     await aim(page,-2.12)
     await expect(page.locator('.feedback')).toContainText('Ngồi · Ghế cửa sổ')
     await page.locator('.actions .action').tap()
-    await expect(page.locator('.relax-actions > button, .seat-group > button')).toHaveCount(5)
+    await expect(page.locator('.relax-actions > button, .seat-group > button')).toHaveCount(4)
     await expect.poll(async()=>(await screen(page)).pitch,{timeout:30000}).toBeCloseTo(windowEye.pitch,4)
     const start=await screen(page)
     expect(start.yaw).toBeCloseTo(windowEye.yaw,4)
@@ -363,7 +371,7 @@ test.describe('11.7 window seat touch',()=>{
     const before=await screen(page)
     expect(before.z).toBeCloseTo(windowEye.z,3)
     expect(before.x).toBeCloseTo(windowEye.x,3)
-    await expect(page.locator('.relax-actions > button, .seat-group > button')).toHaveCount(5)
+    await expect(page.locator('.relax-actions > button, .seat-group > button')).toHaveCount(4)
     const pan=await page.context().newCDPSession(page)
     await pan.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:300,y:160}]})
     try {
@@ -433,7 +441,7 @@ test.describe('11.7 panel',()=>{
       import React from 'react'
       import { createRoot } from 'react-dom/client'
       import { FarmAudio } from '/src/audio/farm.ts'
-      import { Cabin, WindowActions } from '/src/ui/Cabin.tsx'
+      import { Cabin } from '/src/ui/Cabin.tsx'
       import { Player,Relax } from '/src/ui/Radio.tsx'
       import { Input } from '/src/input/input.ts'
       import { bindInput } from '/src/input/browser.ts'
@@ -451,7 +459,6 @@ test.describe('11.7 panel',()=>{
       const view=createRoot(document.querySelector('#root'))
       function Seat(){
         const [dialog,set]=React.useState(false)
-        const [windows]=React.useState(()=>({curtains:false,glassOpen:false}))
         // Relax renders the labels before layout effects register input handlers.
         const [input]=React.useState(()=>{
           const input=new Input()
@@ -471,7 +478,7 @@ test.describe('11.7 panel',()=>{
         return React.createElement('main',null,
           React.createElement('div',{className:'scene',ref:area},React.createElement('span',null,React.createElement('i'))),
           React.createElement(Relax,{radio,input,dialog,sipping:false,open:()=>set(true),
-            read:()=>{},camera:()=>{},windowActions:React.createElement(WindowActions,{f:windows,sound:farm})}),
+            read:()=>{},camera:()=>{}}),
           dialog && React.createElement(Player,{radio,low:true,close:()=>set(false)}))
       }
       window.bedTest=()=>{
@@ -565,21 +572,26 @@ test.describe('11.7 panel',()=>{
     } finally {await close()}
   })
 
-  test('14 seat actions share one row and only one list at a time',async({page})=>{
+  test('14 seat actions stay on one row with only the drinks list',async({page})=>{
     const {button,failures,close}=await fixture(page,true)
     const command=()=>page.evaluate(()=>(window as unknown as {command:()=>string|undefined}).command())
     try {
       await expect(button('Đồ uống')).toBeVisible({timeout:30000})
       await page.evaluate(()=>document.fonts.ready)
-      for(const [width,height] of [[568,320],[844,390],[932,430],[1024,512]] as const) {
+      const actions=page.locator('.relax-actions > button, .seat-group > button')
+      await expect(actions).toHaveCount(4)
+      await expect(button('Cửa sổ')).toHaveCount(0)
+      await expect(page.locator('.relax [data-curtain], .relax [data-pane]')).toHaveCount(0)
+      for(const [width,height] of [[568,320],[667,375],[844,390],[932,430],[1024,512]] as const) {
         await page.setViewportSize({width,height})
+        expect(await actions.evaluateAll(list=>new Set(list.map(el=>el.getBoundingClientRect().top)).size)).toBe(1)
         await button('Đồ uống').tap()
         await expect(button('Uống trà')).toBeVisible()
         const hit=await page.locator('.relax button:visible').evaluateAll(buttons=>buttons.map(el=>{
           const {x,y,width:w,height:h}=el.getBoundingClientRect()
           return {x,y,w,h,clear:el.contains(document.elementFromPoint(x+w/2,y+h/2))}
         }))
-        expect(hit).toHaveLength(9)
+        expect(hit).toHaveLength(8)
         for(const [i,r] of hit.entries()) {
           expect(r.clear).toBe(true)
           expect(Math.min(r.w,r.h)).toBeGreaterThanOrEqual(44)
@@ -589,15 +601,13 @@ test.describe('11.7 panel',()=>{
             expect(r.x+r.w<=q.x || q.x+q.w<=r.x || r.y+r.h<=q.y || q.y+q.h<=r.y).toBe(true)
           }
         }
-        await button('Cửa sổ').tap()
-        await expect(button('Cacao')).toBeHidden()
-        await button('Khép rèm').tap()
-        await button('Mở kính').tap()
-        await button('Mở rèm').tap()
-        await button('Khép kính').tap()
         await page.keyboard.press('Escape')
-        await expect(button('Cửa sổ')).toBeFocused()
-        await expect(button('Mở kính')).toBeHidden()
+        await expect(button('Đồ uống')).toBeFocused()
+        await expect(button('Uống trà')).toBeHidden()
+        for(const label of ['Đọc sách','Máy ảnh','Đứng lên','Radio ven hồ','Đồ uống']) {
+          await page.keyboard.press('Tab')
+          await expect(button(label)).toBeFocused()
+        }
       }
       for(const [label,action] of [['Uống trà','tea'],['Cà phê','coffee'],['Cacao','cocoa']] as const) {
         await button('Đồ uống').tap()
@@ -606,9 +616,9 @@ test.describe('11.7 panel',()=>{
         expect(await command()).toBe(action)
         expect(await command()).toBeUndefined()
       }
-      await button('Cửa sổ').tap()
+      await button('Đồ uống').tap()
       await page.touchscreen.tap(220,200)
-      await expect(button('Khép rèm')).toBeHidden()
+      await expect(button('Cacao')).toBeHidden()
       expect(failures).toEqual([])
     } finally { await close() }
   })

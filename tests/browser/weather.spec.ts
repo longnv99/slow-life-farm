@@ -3,10 +3,9 @@ import { record, fishHistory, journalAction } from '../../src/fishing/journal'
 import { varieties } from '../../src/farm/config'
 import { recipes } from '../../src/farm/homestead'
 import { validFarm } from '../../src/farm/farm'
-import { enterFarm } from './support'
 import { expect, test } from '@playwright/test'
 import { forecast, now } from '../weather'
-import { boot, open, snapshot } from './support'
+import { boot, enterFarm, open, porch, snapshot, trackScene } from './support'
 import { expanded } from '../fullFarm'
 
 const api = 'https://api.open-meteo.com/**'
@@ -248,6 +247,7 @@ for (const [width,height] of [[1366,768],[844,390],[768,1024]] as const) {
         farm.fishHistory = fishHistory(farm.fishHistory, { ...specimen, location })
       }
       expect(validFarm(farm)).toBe(true)
+      await trackScene(page)
       const errors=await boot(page,farm,'reality')
       const shot=async(name:string)=>{
         if (process.env.FARM_REVIEW) await page.screenshot({path:'test-results/'+width+'-'+name+'.png'})
@@ -305,6 +305,9 @@ for (const [width,height] of [[1366,768],[844,390],[768,1024]] as const) {
       else if (width===844) await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
       else await page.mouse.click(box.x+box.width/2,box.y+box.height/2)
       await page.locator('footer').waitFor()
+      await expect(page.locator('header')).toBeHidden()
+      await porch(page)
+      await expect(page.locator('header .amount')).toBeVisible()
       await expect(page.locator('header .amount')).toContainText('1.234.567')
       await shot('hud')
       await page.keyboard.press('Escape')
@@ -387,6 +390,8 @@ test('11.6A German large HUD amount at three widths',async({page})=>{
   await page.setViewportSize(sizes[2]!)
   await enterFarm(page)
   await page.locator('footer').waitFor()
+  await page.locator('nav [data-reset]').click()
+  await expect(page.locator('header .amount')).toBeVisible()
   for(const size of [...sizes].reverse()) {
     await page.setViewportSize(size)
     await expect(page.locator('header .amount')).toContainText('1.234.567')
@@ -406,6 +411,7 @@ test('11.6A settings label and switch track, portrait coin unit',async({page})=>
   test.setTimeout(150000)
   const farm=expanded()
   farm.money=3
+  await trackScene(page)
   const errors=await boot(page,farm,'V2',true)
   await page.locator('.landing [data-return=settings]').click()
   await page.evaluate(()=>document.fonts.ready.then(()=>true))
@@ -437,7 +443,7 @@ test('11.6A settings label and switch track, portrait coin unit',async({page})=>
   await enterFarm(page)
   await page.locator('footer').waitFor()
   await expect(page.locator('header')).toBeHidden()
-  await page.locator('.cabin-expand').click()
+  await porch(page)
   await expect(page.locator('header .amount span')).toBeVisible()
   await expect(page.locator('header .amount')).toHaveText('3 xu')
   if(process.env.FARM_REVIEW) await page.screenshot({path:'test-results/390-hud.png'})

@@ -12,7 +12,7 @@ Chọn **Chơi mới** khi chưa có dữ liệu hoặc **Tiếp tục** để m
 
 Bản đồ 150 × 150 m. Từ hiên nhà đi thẳng ra bến, rẽ trái tới quầy và kho, rẽ phải tới vườn, nhà kính và sân gà. Đường mòn quanh hồ đi được cả hai chiều.
 
-- Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Để dùng Mouse Look, chọn **Nhìn tự do** trong **Góc nhìn bằng chuột**, nhấp vào cảnh để khóa con trỏ, Esc để thả. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Phím 1–6 chọn dụng cụ, chuột phải về tay trống.
+- Dùng WASD, Shift để chạy, Space để nhảy, kéo chuột để nhìn. Để dùng Mouse Look, chọn **Nhìn tự do** trong **Góc nhìn bằng chuột**, nhấp vào cảnh để khóa con trỏ, Esc để thả. Nhắm vào đèn, bảng chỉ dẫn, ô đất hoặc vật dụng trong tầm 2,5 m rồi nhấn E hoặc nhấp chuột trái. Ngoài nhà, phím 1–6 chọn dụng cụ, chuột phải về tay trống.
 - Trên màn hình cảm ứng mở **Tiện ích** để xem các nút phụ, dùng cần trái, vuốt để nhìn, giữ **Chạy** để tăng tốc, chạm bàn tay để tương tác, mũi tên để nhảy và dấu × để bỏ chọn. Chạm trực tiếp ô trên thanh dụng cụ.
 - Trong **Tạm dừng**, chỉnh riêng độ nhạy chuột và vuốt, đổi bên cần và cụm nút, rút ngắn hành trình cần hoặc chọn **Đổi phím**. Esc hủy đổi phím. Phím X cũng hủy thao tác. Khi chọn bật/tắt cho chạy hoặc tưới và thu, nhấn một lần để bắt đầu, nhấn lần nữa để dừng. Khi câu vẫn giữ và thả trực tiếp.
 - H hoặc nút mắt ẩn/hiện giao diện. Mũi tên vòng đưa người chơi về hiên. Esc mở tạm dừng. Game tự dừng khi mất focus.
@@ -67,15 +67,15 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 
 ## Trong nhà gỗ · Phase 14
 
-Vào nhà, thanh dụng cụ tự thu gọn. Chạm dấu ba chấm **Dụng cụ** cạnh thanh để mở lại. Ra hiên, giao diện trở về như cũ. Dùng tay không **(1)**, nhắm vào đồ vật rồi nhấn **E** hoặc chạm nút bàn tay. Nếu đang dùng **Nhìn tự do**, nhấn **Esc** để thả chuột trước khi chọn các nút trên màn hình.
+Vào nhà, bạn tự chuyển sang tay trống. Nhắm vào vật muốn dùng rồi nhấn **E**, nhấp chuột trái hoặc chạm nút bàn tay. Thanh dưới chỉ còn **Máy ảnh**. Bạn vẫn có thể xem và cất đồ trong túi. Khi đi ra hiên, thanh dụng cụ và món đang cầm trước đó sẽ trở lại.
 
 ### Ánh sáng và nội thất
 
-Mở biểu tượng ngôi nhà **Nội thất** để đặt **Đèn phòng** và **Đèn đầu giường** riêng ở chế độ **Tự động**, **Bật** hoặc **Tắt**. Kéo xuống để đổi màu gỗ, chọn vải lanh, nhung, lụa hoặc len, rồi phối màu rèm, sofa, chăn ga, thảm, chụp đèn, tranh, cây và đồ gốm. Trình duyệt nhớ lựa chọn trang trí và bố cục bể cá trên máy này. Chế độ đèn chỉ giữ trong phiên chơi.
+Đứng trong nhà nhìn về cửa ra hiên. Công tắc **màu hổ phách phía trên** bật tắt đèn phòng. Công tắc xanh bên dưới điều khiển đèn hiên. Để bật tắt đèn đầu giường, nhắm vào đèn hoặc dây kéo bằng đồng. Đèn phòng và đèn đầu giường tự sáng khi trời tối cho đến khi bạn bật tắt từng chiếc bằng tay. Mở lại game để các đèn theo trời như ban đầu.
 
 ### Một chiều bên cửa sổ
 
-Đứng cạnh ghế và nhắm vào cửa kính để thấy hai nút điều khiển. Khi ngồi, chọn **Cửa sổ** để mở hoặc khép rèm và kính riêng. Chạm ra ngoài danh sách hoặc nhấn **Esc** để đóng. Thử vén rèm buổi sớm để thấy bụi nắng, hoặc khép kính lúc mưa để nhìn giọt nước và ánh phản chiếu. Ánh sáng trong phòng đổi theo giờ, mây mưa và giông.
+Khi đứng cạnh ghế, nhắm vào một trong hai vạt rèm rồi dùng bàn tay để khép hoặc mở rèm. Khi rèm đã mở, nhắm vào ô kính trượt để mở cửa sổ. Muốn khép lại, nhắm theo cánh kính đã trượt sang phải. Lúc mưa, thử nhìn những giọt nước và ánh đèn phản chiếu trên kính. Nếu đang ngồi, hãy **Đứng lên** trước khi chỉnh rèm hay kính.
 
 Chọn **Đồ uống** rồi chọn **Trà nóng**, **Cà phê** hoặc **Cacao**. **Đọc sách**, **Chụp ảnh** và **Đứng lên** nằm cùng hàng. **Radio ven hồ** ở góc dưới trái. Dùng phím **1** để mở radio, **2** để nhấp trà, **7** để chụp và **E** để đứng lên. Di chuột hoặc chạm màn hình để hiện lại các nút khi chúng đã ẩn.
 
@@ -113,7 +113,7 @@ Mở **Kệ sách** ở đầu ghế cửa sổ. Chọn **Làm vườn** để x
 
 ### Máy ảnh và album
 
-Chọn máy ảnh sau cần câu hoặc nhấn **7**. Trên ghế cửa sổ, chạm biểu tượng máy ảnh cạnh nút trà. Kéo để ngắm, lăn chuột hoặc nhấn **+ / −** để đổi zoom từ 1× đến 3×. Dùng **← / →** chọn Gốc, Nắng Thông hoặc Sương Mai. **H** ẩn hoặc hiện hướng dẫn. **E** hoặc nhấp trái để chụp, **X** để cất. Trên điện thoại, chụm hoặc tách hai ngón để zoom và chạm nút có biểu tượng máy ảnh để chụp. Chạm một trong ba chấm màu để xem tên và thử màu. Viền sáng đánh dấu màu đang dùng. Chạm mũi tên ở góc trên để cất máy.
+Chọn máy ảnh trên thanh dưới hoặc nhấn **7**. Trên ghế cửa sổ, chọn **Chụp ảnh**. Kéo để ngắm, lăn chuột hoặc nhấn **+ / −** để đổi zoom từ 1× đến 3×. Dùng **← / →** chọn Gốc, Nắng Thông hoặc Sương Mai. **H** ẩn hoặc hiện hướng dẫn. **E** hoặc nhấp trái để chụp, **X** để cất. Trên điện thoại, chụm hoặc tách hai ngón để zoom và chạm nút có biểu tượng máy ảnh để chụp. Chạm một trong ba chấm màu để xem tên và thử màu. Viền sáng đánh dấu màu đang dùng. Chạm mũi tên ở góc trên để cất máy.
 
 Chạm viền dưới để ghi tối đa hai dòng, 60 ký tự, rồi chọn **Xong**. Có thể bỏ trống, tải PNG hoặc dán ảnh vào album. Chụp lại sẽ bỏ ảnh đang cầm. Nếu radio đang phát lúc bấm máy, ảnh ghi tên bài bên cạnh thời gian và thời tiết. Tên bài cũng xuất hiện trên PNG. Album chỉ lưu mã và tên bài.
 

@@ -2,6 +2,8 @@
 
 ## D173 · Cabin Overhaul · PARTIAL
 
+- [D174](evidence/14/direct/README.md) đã bỏ menu cũ và sửa khung chọn xuyên qua rèm. Cần thử độ dễ nhắm khi hai công tắc sát nhau trên điện thoại thật. Khi đang ngồi phải đứng lên để chỉnh rèm. Đèn phòng và đèn đầu giường đã gạt tay trở về tự động vào phiên mới.
+
 - [Đã kiểm lại](evidence/14/refinement/README.md) hiện tượng hai hàng nút chồng vùng chạm, phím lọt qua màn hình nghỉ, kẹp ảnh chìm vào rèm, màu cây lan sang gạch và ngón xuyên đĩa. Giữ giới hạn nghiệm thu bên dưới.
 
 - [Góc quay và số đo](evidence/14/README.md) dùng Chromium phần mềm. Còn kiểm va chạm động của mèo với đồ dời chỗ, thao tác đồng thời, độ trễ, nhiệt và pin trên thiết bị thật. Chưa nghe và duyệt chuông trên loa điện thoại. Trình duyệt nền có thể trì hoãn hẹn giờ.

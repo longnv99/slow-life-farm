@@ -1,4 +1,4 @@
-import { entry } from '../world/cabin'
+import { entry, lampPull } from '../world/cabin'
 import { Euler, Quaternion, Vector3, type Group } from 'three'
 import type { FarmSession } from '../farm/session'
 import { land, type Body } from '../world/layout'
@@ -33,13 +33,13 @@ export function fixtureReach(hand: Arm) {
     else if (id === 'door') goal.set(entry.grip, 1.17, face * .104)
     else if (id === 'window') goal.set(-.67, .65, face * .099)
     else if (id === 'picture-latch') goal.set(-.531, .59, -.08)
-    else if (id === 'nightstand') goal.set(0, .94, face * .03)
+    else if (id === 'nightstand') goal.set(lampPull.x, lampPull.y - (b.base ?? 0), lampPull.z)
     else if (id === 'drawer') goal.set(0, .16, -.103 - (b.d / 2 - .06))
     else if (id === 'gate') goal.set(.7, .84, face * .189)
     else if (id === 'hearth') goal.set(.72 - .129 * Math.sin(rotation), .99 + .129 * Math.cos(rotation), .503)
-    else if (id === 'switch') {
-      const tilt = session.fixtures.light === 'auto' ? 0 : session.fixtures.light === 'on' ? -.41 : .41
-      goal.set(0, .185 + .065*Math.cos(tilt) - .04*Math.sin(tilt),
+    else if (id === 'switch' || id === 'room-light') {
+      const tilt = session.fixtures.rockerAngle(b)
+      goal.set(0, b.h/2 + .065*Math.cos(tilt) - .04*Math.sin(tilt),
         .064 + .065*Math.sin(tilt) + .04*Math.cos(tilt))
     }
     else goal.set(0, b.h - .34, face * b.d / 2)
@@ -61,7 +61,7 @@ export function fixtureReach(hand: Arm) {
     if (first) {
       const eye = root.parent!.position
       face = (eye.x-b.x)*Math.sin(yaw) + (eye.z-b.z)*Math.cos(yaw) < 0 ? -1 : 1
-      if (id === 'switch') face = 1
+      if (id === 'switch' || id === 'room-light') face = 1
       start.copy(socket.position)
       startTurn.copy(socket.quaternion)
       released = Infinity
@@ -84,7 +84,7 @@ export function fixtureReach(hand: Arm) {
     if (!weight) return
     const round = id === 'door' || id === 'hearth'
     const flat = id === 'drawer' || id === 'gate'
-    const tap = id === 'switch' || id === 'nightstand' || b.kind === 'lamp'
+    const tap = id === 'switch' || id === 'room-light' || id === 'nightstand' || b.kind === 'lamp'
     const style: Grasp = far ? 'stroke' : tap ? 'point' : round ? 'round' : 'wrap'
     const close = ease((age - .027) / .06) * (1 - ease((age - Math.min(end, released)) / .107))
     const power = far ? .17 : round ? .88 : tap ? .7 : 1

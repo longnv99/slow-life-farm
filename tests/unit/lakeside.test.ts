@@ -668,3 +668,26 @@ it('11.7 walk from bed, relax, leave through front door with the same playing st
   expect(ctx.createMediaElementSource).toHaveBeenCalledOnce()
   radio.dispose()
 })
+
+it('Cabin direct uses the hand across the sill and restores the previous supply on exit',()=>{
+  const session=new FarmSession(()=>{})
+  session.status='ready'
+  const interaction=new Interaction(session)
+  const porch={...homePose(),x:2.18,z:.62,yaw:Math.PI,pitch:-.12}
+  const indoors={...porch,z:3.8,yaw:0}
+  interaction.update(porch,{supply:'carrot'},0)
+  expect(interaction.target?.id).toBe('door')
+  interaction.update(porch,'act',0)
+  expect(session.fixtures.door.open).toBe(true)
+  for (const command of [3,{supply:'lettuce'},'plot:water',0,'cancel'] as const) {
+    interaction.update(indoors,command,0)
+    expect(interaction.hud(indoors)).toMatchObject({inside:true,slot:0,supply:'carrot'})
+  }
+  interaction.update(porch,undefined,0)
+  expect(interaction.hud(porch)).toMatchObject({inside:false,slot:2,supply:'carrot'})
+  interaction.update(porch,5,0)
+  interaction.update(indoors,undefined,0)
+  expect(interaction.slot).toBe(0)
+  interaction.update(porch,undefined,0)
+  expect(interaction.slot).toBe(5)
+})

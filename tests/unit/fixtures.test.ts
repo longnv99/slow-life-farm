@@ -1,5 +1,5 @@
 import { bedExit, Wake } from '../../src/world/wake'
-import { bedside, diningChairs, picture, traySlots } from '../../src/world/cabin'
+import { bedside, diningChairs, nightstandTop, picture, traySlots } from '../../src/world/cabin'
 import { nearPlane } from '../../src/core/camera'
 import { worldVersion } from '../../src/persistence/world'
 import { expect, it, vi } from 'vitest'
@@ -11,6 +11,7 @@ import { allowed } from '../../src/animals/ai'
 import { Interaction } from '../../src/world/interaction'
 import { gap, targetAt, travel, walkable } from '../../src/world/navigation'
 import { bodies, glassDoor, land, player } from '../../src/world/layout'
+import { focusMark } from '../../src/render/focus'
 import { furniture } from '../../src/render/fixtures'
 import { presentContacts } from '../../src/render/contact'
 import { expanded } from '../fullFarm'
@@ -316,9 +317,14 @@ it.each(['cancel','blur','turn','tool','locked'] as const)('07A H07 %s during a 
   if (how==='blur') i.interrupt(p)
   if (how==='turn') p.yaw = 0
   if (how==='locked') s.status = 'locked'
-  i.update(p,how==='tool' ? 3 : how==='cancel' ? 'cancel' : undefined,dt)
+  if (how==='tool') {
+    i.update(p,3,dt)
+    expect(i.slot).toBe(0)
+    expect(f.drink?.kind).toBe('coffee')
+  }
+  i.update(p,how==='tool' || how==='cancel' ? 'cancel' : undefined,dt)
   expect(f.drink).toBeUndefined()
-  expect(i.slot).toBe(how==='tool' ? 3 : 0)
+  expect(i.slot).toBe(0)
   expect(s.contacts.snapshot()).toEqual([])
 })
 
@@ -810,4 +816,86 @@ it('Cabin 14 HUD distinguishes the room from the porch and both sides of the out
   expect(at(5.3,5)).toBe(false)
   expect(at(0,10.4)).toBe(false)
   expect(at(.1,8.2)).toBe(true)
+})
+
+it.each([false,true])('Cabin direct H04 keeps room, porch and bedside switches independent, touch %s', touch => {
+  const {s,f,i} = scene()
+  const room = {...homePose(), x:1, z:3.6, yaw:0, pitch:.085}
+  const porch = {...room, pitch:-.2}
+  const night = {...room, x:3.95, z:8.2, yaw:-2.92, pitch:-.44}
+  expect(walkable(room.x,room.z,s.obstacles)).toBe(true)
+  expect(targetAt({...porch,x:2.18},s.targets(),touch)).toBe(f.door.body)
+  f.automatic = 0
+  s.status = 'locked'
+  i.update(room,'act',dt,false,false,touch)
+  expect(f.lights.size).toBe(0)
+  s.status = 'ready'
+  i.update(room,undefined,dt,false,false,touch)
+  expect(i.hud(room).prompt).toBe('Bật · Đèn phòng')
+  i.update(room,'act',dt,false,false,touch,false,'room-light',1)
+  i.update(room,'act',dt,false,false,touch,false,'room-light',1)
+  expect(f.brightness('room-light')).toBe(1)
+  expect(f.light).toBe('auto')
+  expect(f.brightness('nightstand')).toBe(0)
+  expect(f.gesture?.body).toBe(f.roomSwitch)
+  i.update(porch,'act',dt,false,false,touch,false,'switch',2)
+  expect(f.light).toBe('off')
+  f.automatic = 1
+  i.update(night,undefined,dt,false,false,touch)
+  expect(i.hud(night).prompt).toBe('Tắt · Đèn đầu giường')
+  const mark = focusMark()
+  mark.update(i.target,night)
+  const frame = mark.group.children[0]!
+  expect(mark.group.position.y - land.level - frame.scale.y/2).toBeGreaterThan(nightstandTop)
+  expect(frame.scale.y).toBeLessThan(.65)
+  expect(targetAt({...night,pitch:-.9},s.targets(),touch)).toBeUndefined()
+  i.update(night,'act',dt,false,false,touch,false,'nightstand',3)
+  expect(f.brightness('nightstand')).toBe(0)
+  expect(f.brightness('room-light')).toBe(1)
+  i.update(room,'act',dt,false,false,touch,false,'room-light',4)
+  i.update(night,'act',dt,false,false,touch,false,'nightstand',5)
+  expect(f.brightness('nightstand')).toBe(1)
+  expect(f.brightness('room-light')).toBe(0)
+  expect(f.brightness('porch-light')).toBe(0)
+})
+
+it.each([false,true])('Cabin direct follows both curtain hems and shields only the covered glass, touch %s', touch => {
+  const {s,f,i} = scene()
+  const left = {...homePose(), x:-1.85, z:4.1, yaw:.69, pitch:.025}
+  const right = {...left, x:.66, z:4.04, yaw:0, pitch:.015}
+  const pane = {...right, x:-2.15, z:4.4, pitch:.01}
+  const sight = (p: typeof left) => targetAt(p,s.targets(),touch)
+  expect(sight(pane)).toBe(f.pictureLatch)
+  expect(sight({...right,x:.45,pitch:-.22})).toBeUndefined()
+  expect(sight({...right,x:.45,pitch:.19})).toBe(f.rightCurtain)
+  i.update(left,undefined,dt,false,false,touch)
+  expect(i.hud(left).prompt).toBe('Khép · Rèm cửa')
+  i.update(left,'act',dt,false,false,touch,false,'curtain-left',1)
+  expect(f.curtains).toBe(true)
+  f.room(2,left)
+  expect(sight(pane)).toBe(f.leftCurtain)
+  const mark = focusMark()
+  mark.update(sight(pane),pane)
+  expect(mark.group.visible).toBe(false)
+  i.update(pane,'act',dt,false,false,touch,false,'picture-latch',2)
+  expect(f.glassOpen).toBe(false)
+  expect(i.hud(pane).prompt).toBe('Mở · Rèm cửa')
+  expect(sight({...right,x:-.535,pitch:-.45})?.id).toBe('radio')
+  expect(sight({...right,x:-1,z:4.05,pitch:-.49})?.id).toBe('window-tea')
+  expect(sight({...right,x:-1.91,z:4.07,pitch:-.75})?.id).toBe('window-seat')
+  i.update(right,'act',dt,false,false,touch,false,'curtain-right',3)
+  expect(f.curtains).toBe(false)
+  f.alignWindow(true)
+  i.update(pane,'act',dt,false,false,touch,false,'picture-latch',4)
+  expect(f.glassOpen).toBe(true)
+  mark.update(i.target,pane)
+  expect(mark.group.visible).toBe(true)
+  f.alignWindow(true)
+  expect(sight({...pane,x:-1})).toBe(f.pictureLatch)
+  f.door.reset(true)
+  for (const x of [1,.66,-1]) {
+    const outside = {...right,x,z:.65,yaw:Math.PI}
+    expect(walkable(x,outside.z,s.obstacles)).toBe(true)
+    expect(sight(outside)).toBeUndefined()
+  }
 })

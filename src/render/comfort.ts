@@ -4,7 +4,7 @@ import { generator } from '../world/layout'
 import { Parts } from './parts'
 import { Upholstery, weave, type linen } from './upholstery'
 import { brass, dark } from './workshop'
-import { picture, windowEye } from '../world/cabin'
+import { curtainScale, drape, windowEye } from '../world/cabin'
 import { packCabin } from './cabinBuffers'
 
 // Four dye baths, in linear light. Multiply, preserving the weave and piping.
@@ -45,7 +45,7 @@ function lapRug(fabric:Upholstery) {
 }
 
 export function softGoods(group:Group, textile:ReturnType<typeof linen>) {
-  const center=(picture.left+picture.right)/2
+  const { center, rail } = drape
   const fabric=new Upholstery()
   const hardware=new Parts()
   const box=(x:number,y:number,w:number,h:number,c=dark)=>
@@ -62,7 +62,7 @@ export function softGoods(group:Group, textile:ReturnType<typeof linen>) {
     // Fold about the fixed outer selvage. Leave clearance for knees and radio.
     fabric.sheet('#ffe1bb',56,14,2.28,2.52,(u,v)=>{
       const wave=Math.sin(u*49+v*.36)
-      return [center+s*(2.245-u*2.26),.652+v*2.49+.012*wave*(1-v),
+      return [center+s*(rail-u*drape.width),drape.hem+v*drape.height+.012*wave*(1-v),
         2.136+.035*wave+.17*v*v]
     })
   }
@@ -102,10 +102,9 @@ export function softGoods(group:Group, textile:ReturnType<typeof linen>) {
       previous=amount
       for(let i=0;i<pos.count;i++){
         const x=original[i*3]!-center, y=original[i*3+1]!
-        const gather=.292-.155*Math.exp(-((y-1.25)**2)*3.5)
         // The inner hems overlap at centre. Keep each on its own rail.
         const side=i<pos.count/2 ? -1 : 1
-        pos.setX(i,center+side*(2.245-(2.245-x*side)*(gather+(1-gather)*amount)))
+        pos.setX(i,center+side*(rail-(rail-x*side)*curtainScale(y,amount)))
       }
       pos.needsUpdate=true
       curtains.geometry.computeVertexNormals()

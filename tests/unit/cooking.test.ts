@@ -162,15 +162,16 @@ it.each([cook,{kind:'enjoy',id:'salad'}] as const)('07C H10 H11 rollback $kind o
   expect(s.inspection).toEqual(before)
 })
 
-it('07C H09 H10 target, look away, switch tool and cancel take precedence over last tick', async () => {
+it('07C H09 H10 ignore farm keys while cooking, cancel and look away take precedence over last tick', async () => {
   const {s,commit} = await setup()
   const i = new Interaction(s)
   const pose = {...homePose(),x:-3.36,z:5.36,yaw:Math.PI/2,pitch:-.72}
   i.update(pose,undefined,0)
   expect(i.target?.id).toBe('kitchen')
-  for (const command of ['cancel',2,undefined] as const) {
+  for (const command of ['cancel',undefined] as const) {
     expect(s.startMeal(s.farm,cook)).toBe(true)
-    i.update(pose,undefined,meals.grilledFish.seconds-.01)
+    i.update(pose,2,meals.grilledFish.seconds-.01)
+    expect(i.slot).toBe(0)
     expect(s.serving).toBeDefined()
     i.update(command === undefined ? homePose() : pose,command,.02)
     expect(s.serving).toBeUndefined()

@@ -1,6 +1,6 @@
 import { Comfort } from './comfort'
 import { bedExit } from './wake'
-import { bedside, diningChairs, dresser, entry, windowEye, radioPosition, teacup, sash, traySlots } from './cabin'
+import { bedside, CurtainPanel, diningChairs, dresser, entry, inCabin, roomSwitchRise, windowEye, radioPosition, teacup, sash, traySlots } from './cabin'
 import { land, bodies, glassDoor, player, yardGate, type Body, type Point } from './layout'
 import { gap, nearby, walkable, type Pose } from './navigation'
 import { clearPlacement } from './target'
@@ -187,6 +187,8 @@ export const memoryWall = fixture('wall','Tường kỷ niệm',.83,9.76,1.66,.1
 
 
 export class Fixtures extends Comfort {
+  readonly leftCurtain = new CurtainPanel(-1)
+  readonly rightCurtain = new CurtainPanel(1)
   readonly pictureLatch = fixture('picture-latch','Cửa sổ',-2.26,2.15,1.26,.08,1.96,.72)
   readonly gate = new Panel(yardGate(false), .5, (b, t) => { b.x = 25 - 2*t })
   readonly door = new Panel(fixture('door', 'Cửa nhà', entry.x, entry.z, entry.leaf, .15, 2.5), .72, hinge)
@@ -197,12 +199,18 @@ export class Fixtures extends Comfort {
   readonly store = [storeLeaf(-1), storeLeaf(1)]
   readonly panels = [this.gate, this.door, this.window, this.drawer, ...this.store]
   readonly switch = fixture('switch', 'Công tắc hiên', 1, 2.18, .26, .14, .37, 1.18)
+  readonly roomSwitch = fixture('room-light', 'Đèn phòng', this.switch.x, this.switch.z,
+    this.switch.w, this.switch.d, this.switch.h, this.switch.base! + roomSwitchRise)
   readonly flowers = fixture('flowers', 'Khay hoa', slots[0]!.x, slots[0]!.z, .78, .38, .56)
   private readonly bodies = [...this.panels.map(p => p.body), this.switch, this.flowers]
   private readonly locked = [...this.bodies, glassDoor]
   obstacles(unlocked: boolean) { return unlocked ? this.bodies : this.locked }
   readonly lights = new Map<string, Mode>()
   get light() { return this.lights.get('porch-light') ?? 'auto' }
+  rockerAngle(b: Body) {
+    const mode = b === this.switch ? this.light : this.lights.get(b.id) ?? 'auto'
+    return mode === 'auto' ? 0 : mode === 'on' ? -.41 : .41
+  }
   automatic = 1
   brightness(id: string) {
     const mode = this.lights.get(id) ?? 'auto'
@@ -252,13 +260,14 @@ export class Fixtures extends Comfort {
       this.draw=Number(this.curtains)
       this.slide=Number(this.glassOpen)
     }
+    this.leftCurtain.draw = this.rightCurtain.draw = this.draw
     this.pictureLatch.x=-2.26+1.26*this.slide
   }
 
   room(dt: number, eye: Point) {
     this.settleRoom(dt)
     this.alignWindow(false)
-    const inside = Math.abs(eye.x) < 5 && eye.z > 2 && eye.z < 10
+    const inside = inCabin(eye)
     this.draft = inside ? Math.max(this.window.progress*clamp(1-Math.hypot(eye.x-sash.x,eye.z-10)/5),
       this.slide*clamp(1-Math.hypot(eye.x+2.26,eye.z-2)/5)) : 0
     this.crackle = inside && this.fire ? clamp(1-Math.hypot(eye.x-hearth.x,eye.z-hearth.z)/7) : 0
@@ -303,7 +312,8 @@ export class Fixtures extends Comfort {
 
   prompt(b: Body) {
     if (b === this.pictureLatch) return this.glassOpen ? 'Khép' : 'Mở'
-    if (b.id === 'nightstand') return this.lit('nightstand') ? 'Tắt' : 'Bật'
+    if (b instanceof CurtainPanel) return this.curtains ? 'Mở' : 'Khép'
+    if (b === this.roomSwitch || b.id === 'nightstand') return this.lit(b.id) ? 'Tắt' : 'Bật'
     if (b === memoryWall) return 'Mở'
     if (b.id === 'library') return 'Đọc'
     if (b === radioBody) return 'Mở'
@@ -341,7 +351,12 @@ export class Fixtures extends Comfort {
       this.cue(b,'slide',press)
       return ''
     }
-    if (b.id === 'nightstand') {
+    if (b instanceof CurtainPanel) {
+      this.curtains = !this.curtains
+      this.cue(b, 'cloth', press)
+      return ''
+    }
+    if (b === this.roomSwitch || b.id === 'nightstand') {
       this.setLight(b,this.lit(b.id) ? 'off' : 'on',press)
       return ''
     }
