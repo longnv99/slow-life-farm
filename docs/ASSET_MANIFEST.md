@@ -13,6 +13,10 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 [Mã nguồn](../LICENSE) và [thành phần bên thứ ba](../THIRD_PARTY_NOTICES.md) có điều khoản riêng. Giấy phép trên không bao gồm các tệp khác trong cùng thư mục.
 
+## D180 · Cài đặt và thẻ cá
+
+Dấu lên/xuống là nét SVG nội tuyến trong CSS, dùng lại hình cá hiện có. [Ảnh kiểm tra](evidence/mobile-ui-fit/README.md) nằm ngoài build game.
+
 ## D179 · Cloud Save
 
 Tái dùng biểu tượng rương. [Ảnh và clip](evidence/16/README.md) chỉ thuộc tài liệu. Không thêm tài nguyên hình ảnh hoặc âm thanh vào game.

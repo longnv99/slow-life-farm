@@ -1,5 +1,9 @@
 # Known issues
 
+## D180 · Thẻ cá và ô chọn khi hiện thanh công cụ · Đã sửa trên Chromium
+
+[Minh chứng](evidence/mobile-ui-fit/README.md). Thẻ thấp chuyển sang dạng ngang. Đã kiểm hai mép vùng chạm của select và nhãn nút. Bảng chọn hệ thống iOS thật còn UNVERIFIED.
+
 ## D179 · Chuyển ứng dụng trên iOS · UNVERIFIED
 
 iOS có thể dừng trang trước khi gửi xong. Chờ **Đã đồng bộ** trước khi chuyển. Dữ liệu đã ghi trên máy sẽ được kiểm tra lại khi mở game. [Hai hồ sơ mô phỏng, giới hạn và QA](evidence/16/README.md).

@@ -1,5 +1,9 @@
 # Ngân sách hiệu năng và giao thức đo
 
+## D180 · Nhật ký cá và Cài đặt
+
+[Đối chiếu với d238097](evidence/mobile-ui-fit/README.md) tăng 3.257 B tài nguyên menu, không có tệp ảnh tải thêm khi chơi.
+
 ## D179 · Cloud Save
 
 [So build](evidence/16/README.md) tăng 19.539 B tài nguyên menu, chưa liên kết không gọi API. SDK Blob chỉ chạy ở máy chủ. P1 phần cứng còn thiếu.

@@ -764,6 +764,44 @@ test.describe('Mobile V3.3', () => {
     await expect(page.locator('canvas')).toHaveCount(0)
   })
 
+  test('UI-01 compact settings labels and native picker keep their touch targets', {tag:'@cloud'}, async ({page}) => {
+    const errors = await boot(page)
+    await expect(button(page,'Cài đặt')).toBeVisible()
+    await page.evaluate(()=>document.fonts.ready.then(()=>undefined))
+    for (const [width,height] of [[844,290],[568,268]] as const) {
+      await page.setViewportSize({width,height})
+      for (const [group,label] of [['Chung','Liên kết nông trại'],['Đồ họa','Chơi từ Màn hình chính']] as const) {
+        await settingsGroup(page,group)
+        const action = button(page,label)
+        await action.scrollIntoViewIfNeeded()
+        expect(await action.evaluate(el=>{
+          const box = el.getBoundingClientRect()
+          const row = el.closest('.setting-row')!
+          const text = document.createRange()
+          text.selectNodeContents(el)
+          const content = text.getBoundingClientRect()
+          return box.height>=44 && content.height<=Number.parseFloat(getComputedStyle(el).lineHeight)+2 &&
+            content.left>=box.left && content.right<=box.right && row.scrollWidth<=row.clientWidth &&
+            el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))
+        }),label+' at '+width).toBe(true)
+      }
+      const quality = page.getByRole('combobox',{name:'Chất lượng đồ họa'})
+      await quality.scrollIntoViewIfNeeded()
+      expect(await quality.evaluate(el=>{
+        const box = el.getBoundingClientRect()
+        const face = getComputedStyle(el.parentElement!,'::before')
+        const height = box.height-parseFloat(face.top)-parseFloat(face.bottom)
+        return el instanceof HTMLSelectElement && box.width>=44 && box.height>=44 && height===32 &&
+          [box.top+3,box.bottom-3].every(y=>el.contains(document.elementFromPoint(box.x+box.width/2,y)))
+      }),'Quality picker at '+width).toBe(true)
+      const value = width===844 ? 'low' : 'auto'
+      await quality.selectOption(value)
+      await expect(quality).toHaveValue(value)
+    }
+    expect(await snapshot(page)).toBeUndefined()
+    expect(errors).toEqual([])
+  })
+
   test('UI-04 small landscape keeps plot details, actions and seed strip reachable', {tag:'@cloud'}, async ({page}, info) => {
     // Geometry, independent of walking speed. Allow for SwiftShader startup and rendered frames.
     test.setTimeout(420_000)

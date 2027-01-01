@@ -2,7 +2,7 @@ import { NavIcon, CozySelect } from './cozy/Controls'
 import { decimal, duration, t, display, number } from './i18n/messages'
 import { picker } from './i18n/picker'
 import { LanguageButton } from './Language'
-import type { ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { defaultLayout } from '../input/controls'
 import { cameraMotion } from '../config'
 import { speeds } from '../farm/config'
@@ -14,6 +14,9 @@ type Device = ReturnType<typeof loadSettings>
 const groups = ['Chung','Đồ họa','Âm thanh','Điều khiển','Chuyển động']
 const symbols = ['home','graphics','sound','controls','feather'] as const
 const headings = [...groups.slice(0,4),'Chuyển động và trợ năng']
+function SettingSelect(props:ComponentProps<typeof CozySelect>) {
+  return <span className="setting-picker"><CozySelect {...props}/></span>
+}
 function Row({title,children,hint}:{title:string;children:ReactNode;hint?:string|undefined}) {
   return <div className="setting-row"><div>{display(title)}{hint && <small>{display(hint)}</small>}</div>{display(children)}</div>
 }
@@ -57,9 +60,9 @@ export function Settings({ cloud,gameMode,language,settings:s,configure,group,se
         {group===0 && <>
           <Row title={picker()[0]}><LanguageButton open={language}/></Row>
           <Row title="Tốc độ nông trại" hint={inMenu?'Thay đổi khi đang chơi.':undefined}>
-            <CozySelect aria-label={t("Tốc độ nông trại")} disabled={inMenu} value={farm.speed}
+            <SettingSelect aria-label={t("Tốc độ nông trại")} disabled={inMenu} value={farm.speed}
               onChange={e=>session.changeSpeed(speeds[e.target.selectedIndex]!)}>
-              {speeds.map(n=><option key={n} value={n}>{n}{t("×")}</option>)}</CozySelect>
+              {speeds.map(n=><option key={n} value={n}>{n}{t("×")}</option>)}</SettingSelect>
           </Row>
           <Row title="Thời gian canh tác">{duration(Math.floor(farm.farmClock/60),"minute")} {duration(farm.farmClock%60,"second")}</Row>
           <Row title="Thời tiết & giờ"><button data-return="weather" onClick={weather}>{display(source)}<NavIcon name="next"/></button></Row>
@@ -71,13 +74,13 @@ export function Settings({ cloud,gameMode,language,settings:s,configure,group,se
         </>}
         {group===1 && <>
           <Row title="Chất lượng" hint={inMenu ? 'Áp dụng khi vào game' : t('Đang dùng ·')+' '+display(quality)}>
-            <CozySelect aria-label={t("Chất lượng đồ họa")} value={s.quality}
+            <SettingSelect aria-label={t("Chất lượng đồ họa")} value={s.quality}
               onChange={e=>configure({quality:e.target.value as Device['quality']})}>
               <option value="auto">{t("Tự động")}</option>
               <option value="low">{t("Thấp")}</option>
               <option value="medium">{t("Vừa")}</option>
               <option value="high">{t("Cao")}</option>
-            </CozySelect>
+            </SettingSelect>
           </Row>
           <Row title="Góc nhìn dọc"><label className="meter">{number(s.fov)}°
             <Slider aria-label="Góc nhìn dọc" min={cameraMotion.minFov} max={cameraMotion.maxFov}
@@ -102,11 +105,11 @@ export function Settings({ cloud,gameMode,language,settings:s,configure,group,se
           <Row title="Góc nhìn bằng chuột" hint={c.mouseLook
             ? 'Nhấp vào cảnh để bắt đầu. Nhấn Esc để thả chuột.'
             : 'Chọn Nhìn tự do để xoay mà không cần giữ chuột.'}>
-            <CozySelect aria-label={t("Góc nhìn bằng chuột")} value={c.mouseLook ? 'free' : 'drag'}
+            <SettingSelect aria-label={t("Góc nhìn bằng chuột")} value={c.mouseLook ? 'free' : 'drag'}
               onChange={e=>change({mouseLook:e.target.value === 'free'})}>
               <option value="drag">{t("Kéo để nhìn")}</option>
               <option value="free">{t("Nhìn tự do")}</option>
-            </CozySelect>
+            </SettingSelect>
           </Row>
           {sensitivity('Độ nhạy camera chuột',s.sensitivity,sensitivity=>configure({sensitivity}))}
           {sensitivity('Độ nhạy vuốt',c.touchSensitivity,touchSensitivity=>change({touchSensitivity}))}
@@ -120,10 +123,10 @@ export function Settings({ cloud,gameMode,language,settings:s,configure,group,se
           </div>
         </>}
         {group===4 && <>
-          <Row title="Giảm chuyển động toàn cục"><CozySelect aria-label={t("Giảm chuyển động toàn cục")}
+          <Row title="Giảm chuyển động toàn cục"><SettingSelect aria-label={t("Giảm chuyển động toàn cục")}
             value={s.reduction} onChange={e=>configure({reduction:e.target.value as Reduction})}>
             <option value="system">{t("Theo hệ điều hành")}</option><option value="on">{t("Bật")}</option><option value="off">{t("Tắt")}</option>
-          </CozySelect></Row>
+          </SettingSelect></Row>
           {s.legacy && <p>{t("Đã giữ lựa chọn cũ cho toàn game. Để chỉ giảm rung, chọn Tắt ở trên và bật Giảm rung camera.")}</p>}
           {limited && <p role="status">{t("Đang giảm theo")} {display(s.reduction === 'system' ? 'hệ điều hành' : 'cài đặt toàn cục')}{t(". Cảnh thức giấc dùng hình tĩnh khi bật. Các lựa chọn riêng được giữ lại. Chọn Tắt để dùng từng lựa chọn.")}</p>}
           <Toggle title="Rung thiết bị" value={s.haptics} change={()=>configure({haptics:!s.haptics})}
@@ -164,16 +167,16 @@ export function TouchLayout({settings,configure,error,back}:Pick<Props,'settings
         const position=`${part}Position` as const
         return <div className="touch-options" key={part}>
           <Row title={'Cỡ '+name}>
-            <CozySelect aria-label={display('Cỡ '+name)} value={layout[size]}
+            <SettingSelect aria-label={display('Cỡ '+name)} value={layout[size]}
               onChange={e=>change({layout:{...layout,[size]:Number(e.target.value)}})}>
               <option value="-1">{t("Gọn")}</option><option value="0">{t("Chuẩn")}</option><option value="1">{t("Lớn")}</option>
-            </CozySelect>
+            </SettingSelect>
           </Row>
           <Row title={'Vị trí '+name}>
-            <CozySelect aria-label={display('Vị trí '+name)} value={layout[position]}
+            <SettingSelect aria-label={display('Vị trí '+name)} value={layout[position]}
               onChange={e=>change({layout:{...layout,[position]:e.target.value}})}>
               <option value="corner">{t("Ở góc")}</option><option value="high">{t("Cao hơn")}</option><option value="inset">{t("Vào trong")}</option>
-            </CozySelect>
+            </SettingSelect>
           </Row>
         </div>
       })}
