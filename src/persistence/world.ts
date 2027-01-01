@@ -7,9 +7,9 @@ import { strayCat } from '../companion/bond'
 
 import { balance } from '../farm/config'
 import { emptyStock } from '../inventory/items'
-import { emptyHomestead, oldSlots, recipes, retiredSlots, validHomestead } from '../farm/homestead'
+import { emptyHomestead, oldSlots, retiredSlots, validHomestead } from '../farm/homestead'
 
-export const worldVersion = 7
+export const worldVersion = 8
 const legacyFish = ['carp', 'tilapia', 'grass', 'trout']
 function fromGarden(data: unknown) {
   const old = data as Partial<Farm>
@@ -94,7 +94,10 @@ function fromMarket(data: unknown) {
   }
 }
 
-const v6Items = [...v5Items, ...recipes]
+const legacyMeals = ['salad', 'friedEgg', 'grilledFish', 'vegetableSoup']
+const v6Items = [...v5Items, ...legacyMeals]
+const v7Items = [...v6Items, ...[1,2,3,4,5,6,7,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,28,29,30]
+  .map(n => 'fish' + n)]
 const v6Stock = () => Object.fromEntries(v6Items.map(id => [id, 0]))
 function fromExpansion(data: unknown) {
   const old = data as Omit<Farm, 'homestead' | 'journal' | 'cat'> & { journal: Record<string, object> }
@@ -120,11 +123,26 @@ function fromCabin(data: unknown) {
   for (const e of Object.values(old.journal)) fields(e, 'count kept sold consumed cm kg')
   if (old.pendingCatch) fields(old.pendingCatch, 'id species cm kg')
   for (const p of old.homestead.decorations) fields(p, 'id slot rotation')
+  const stock = Object.fromEntries(v7Items.map(id => [id, 0]))
   return {
     ...old, specimens: [], fishHistory: [],
     homestead: { ...old.homestead, decorations: old.homestead.decorations.filter(p => !retiredSlots.has(p.slot)) },
-    inventory: extendStock(old.inventory, v6Items, emptyStock()),
-    storage: extendStock(old.storage, v6Items, emptyStock()),
+    inventory: extendStock(old.inventory, v6Items, stock),
+    storage: extendStock(old.storage, v6Items, stock),
+  }
+}
+
+// v7 has the same individual fish records and album reference as v8.
+// An incomplete or mixed stock is invalid, even if the extra recipes are zero.
+function fromAquarium(data: unknown) {
+  const old = readFish(data as Farm)
+  if (!validHomestead(old.homestead) || old.homestead.recipes.some(id => !legacyMeals.includes(id)))
+    throw Error('Invalid v7 world')
+  const stock = emptyStock()
+  return {
+    ...old,
+    inventory: extendStock(old.inventory, v7Items, stock),
+    storage: extendStock(old.storage, v7Items, stock),
   }
 }
 
@@ -153,6 +171,7 @@ export function decodeWorld(raw: unknown) {
       [4, fromMarket],
       [5, fromExpansion],
       [6, fromCabin],
+      [7, fromAquarium],
     ]),
     worldVersion,
   )
@@ -161,7 +180,7 @@ export function decodeWorld(raw: unknown) {
     throw Error('Invalid world metadata')
   fields(raw as object, 'schemaVersion revision savedAt data albumId')
   if ('albumId' in source) {
-    if ((source.schemaVersion !== 6 && source.schemaVersion !== worldVersion) || typeof source.albumId !== 'string' ||
+    if ((source.schemaVersion !== 6 && source.schemaVersion !== 7 && source.schemaVersion !== worldVersion) || typeof source.albumId !== 'string' ||
       !/^(?:[a-f0-9]{32}|legacy-\d{1,16}-\d{1,16})$/.test(source.albumId))
       throw Error('Invalid album reference')
     snapshot.albumId = source.albumId

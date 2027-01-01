@@ -7,6 +7,7 @@ export type Memory = {
   area: string
   timestamp: number
   weather: string
+  song?: { id: string; title: string }
 }
 export type Print = Omit<Memory,'image'>
 export const albumLimit = 100
@@ -18,8 +19,14 @@ export class AlbumFullError extends Error {
   }
 }
 
-type Album = { count: number; pins: number[] }
-type Change = 'add' | 'caption' | 'pins' | 'delete'
+export type Wall = {
+  note: string
+  flower: 'white' | 'gold' | 'purple' | null
+  milestone: 'garden' | 'fish' | 'kitchen' | null
+}
+const emptyWall = (): Wall => ({ note:'', flower:null, milestone:null })
+type Album = { count: number; pins: number[]; wall?: Wall }
+type Change = 'add' | 'caption' | 'pins' | 'delete' | 'wall'
 type Listener = (change: Change) => void
 const listeners = new Map<string,Set<Listener>>()
 
@@ -117,10 +124,30 @@ async function checkShot(tx: IDBTransaction, profile: string, slot: number, id: 
   if (!Array.isArray(key) || key[1] !== slot) throw Error('Photo changed')
 }
 
-export function readPins(profile: string) {
+// Store keepsakes next to the existing pin list, never in the world save.
+// Reading the old record shape is side-effect free, even on a full device.
+export function readWall(profile: string) {
   return transact(profile, null, async tx => {
-    const { pins } = await album(tx,profile)
-    return Promise.all(pins.map(slot => printAt(tx,profile,slot)))
+    const { pins, wall } = await album(tx,profile)
+    const photos = await Promise.all(pins.map(slot => printAt(tx,profile,slot)))
+    return { photos, wall: wall ?? emptyWall() }
+  })
+}
+
+export async function readPins(profile: string) {
+  return (await readWall(profile)).photos
+}
+
+export function saveWall(profile: string, wall: Wall, original: Wall) {
+  return transact(profile, 'wall', async tx => {
+    checkCaption(wall.note)
+    const state = await album(tx,profile)
+    // Never replace an edit committed elsewhere while the panel was open.
+    // Other changes such as unpinning a photo are merged in this transaction.
+    const current = state.wall ?? emptyWall()
+    if (original.note !== current.note || original.flower !== current.flower ||
+        original.milestone !== current.milestone) throw Error('Memory wall changed')
+    tx.objectStore('albums').put({ ...state, wall },profile)
   })
 }
 

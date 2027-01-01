@@ -21,7 +21,6 @@ import { aquariumView } from './aquatics/aquarium'
 import studioMesh from './aquatics/sculpt.bin?url'
 import coveMesh from './aquatics/cove.bin?url'
 import fishSkin from './aquatics/scales.webp'
-import { aquariumAnchor } from '../world/cabin'
 import { cameraMotion } from '../config'
 import { EyeMotion, guideAim, nearPlane, type CameraOptions } from '../core/camera'
 import { FixedLoop } from '../core/loop'
@@ -83,6 +82,7 @@ type Props = CameraOptions & {
   complete: () => void
   lost: boolean
   reset: number
+  reading: boolean
   paused: boolean
   portrait: boolean
   onReady: (ready: true) => void
@@ -330,11 +330,11 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
       previous.current = pose.current = stop(pose.current)
       motion.reset()
       session.fishing.interrupt()
-      interaction.interrupt(pose.current)
+      interaction.interrupt(session.fixtures.relaxing && props.reading ? undefined : pose.current)
       session.stopPresentation()
       requestDraw()
     }
-  }, [paused, session, interaction, motion, requestDraw, pose, wake])
+  }, [paused, session, interaction, motion, requestDraw, pose, wake, props.reading])
 
   useLayoutEffect(() => {
     if (props.lost) primeWindow.current = true
@@ -489,19 +489,18 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     // sofa or write this pose to Wake, which restores the exact entry view.
     rig.group.visible = !lens && !session.viewingTank
     if (session.viewingTank && camera instanceof PerspectiveCamera) {
-      eye.x = aquariumAnchor.x - 1.31
-      eye.y = land.level + aquariumAnchor.y + 1.025
-      eye.z = aquariumAnchor.z
-      eye.yaw = -Math.PI / 2
-      eye.pitch = 0
-      eye.fov = 360 / Math.PI * Math.atan2(Math.max(.72 / camera.aspect, .345), 1.085)
+      tank.frame(eye, session, camera.aspect, renderDt, steady)
     }
+    // Seed the depth buffer with room surfaces before the expensive
+    // landscape materials. Keep the usual ordering on the porch.
+    const indoors=low && Math.abs(eye.x)<5 && eye.z>2.2 && eye.z<10
+    cabin.legs.parent!.renderOrder=indoors ? -1 : 0
     camera.position.set(eye.x, eye.y, eye.z)
     camera.rotation.set(eye.pitch, eye.yaw, 0, 'YXZ')
     const ornament = shelf.update(session)
     const mealGrip = stove.update(paused ? undefined : session.serving, camera, reductions.hands, sound, reductions.hearth)
     const teaGrip = cabin.update(session.fixtures, camera, reductions.hands, air.sky.value.day, reductions.hearth,
-      sound.radio.snapshot().playing, reductions.nature, sit)
+      sound.radio.snapshot().playing, reductions.nature, sit, low, air.sky.value)
     const grip = mealGrip ?? teaGrip
     if (camera instanceof PerspectiveCamera) {
       const near = nearPlane(eye.fov, camera.aspect)

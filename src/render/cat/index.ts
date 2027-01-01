@@ -12,7 +12,7 @@ import { body } from './body'
 import { collar, face } from './face'
 import { walkFront, runFront, walkHind, runHind, nest } from './motion.json'
 
-export type CatPose = Habit | 'idle' | 'walk' | 'run' | 'sit' | 'curl' | 'sleep' | 'jump' | 'rub' | 'eat' | 'snuggle'
+export type CatPose = Habit | 'sniff' | 'listen' | 'idle' | 'walk' | 'run' | 'sit' | 'curl' | 'sleep' | 'jump' | 'rub' | 'eat' | 'snuggle'
 const { lerp, damp } = MathUtils
 const up = new Vector3(0, 1, 0)
 
@@ -80,7 +80,7 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
     rest.update(pose,elapsed,dt,lod === 2)
     play.update(butterfly, root, dt)
     const { bow, yawn, gape, lick, wash, wipe, press, rock } = rest
-    const seated = pose === 'sit' || pose === 'yawn' || pose === 'groom' || pose === 'knead'
+    const seated = pose === 'listen' || pose === 'sit' || pose === 'yawn' || pose === 'groom' || pose === 'knead'
     const first = !lastPose
     const lying = pose === 'curl' || pose === 'sleep' || pose === 'snuggle'
     const moving = pose === 'walk' || pose === 'run'
@@ -233,6 +233,16 @@ export function createCatModel(buffer: ArrayBuffer, coat: Texture) {
       .15 * look + .2 * stroke + .24 * curl + .16 * wipe - .09 * wash - .08 * rock,
       'YXZ',
     )
+    if (pose==='sniff' || pose==='listen') {
+      const scent=pose==='sniff'
+      const attention=MathUtils.smoothstep(elapsed,0,.7)*(1-MathUtils.smoothstep(elapsed,scent ? 4 : 7,scent ? 5 : 8))
+      // Lift the nose toward the counter in quick pairs of sniffs. At the
+      // window, scan more slowly with an occasional cock of the head.
+      const lift=scent ? .31+.07*Math.sin(elapsed*15)*pulse(elapsed,1.68,.98) : .18
+      skull.rotation.x-=attention*lift
+      skull.rotation.z+=attention*(scent ? .09 : .27)*Math.sin(elapsed*1.7)
+      skull.position.y+=attention*.049*lift
+    }
     if (play.focus) play.look(skull, dt, !!butterfly?.reduced)
     // Fold the mouth behind the closed smile. The mandible itself
     // rotates from the hinge and pulls the fur beneath the lower lip.

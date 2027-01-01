@@ -233,9 +233,9 @@ Mỗi ID là một ca có thể chạy lại. Đọc hai bảng liền nhau theo
 | H06 | Nâng | 07 → 09.8C | bed | Nằm/dậy chủ động | Gần | A | A |
 | H07 | Nâng | 07 → 09.8A | tea, coffee-table, dining | Pha trà/cà phê | Tại bàn | A, chọn | A, chạm |
 | H08 | Mới | 07 | Lò sưởi | Bật/tắt | Gần | A | A |
-| H09 | Nâng | 07 | kitchen | Chọn một trong 4 món | Tại bếp | A, chọn | A, chạm |
-| H10 | Mới | 07 | Salad, trứng chiên, cá nướng, súp rau | Nấu | Đủ đầu vào và chỗ sau nấu | Chọn nấu | Chạm nấu |
-| H11 | Mới | 07 | Món đã nấu | Thưởng thức hoặc bán | Có món, bán tại quầy | Chọn | Chạm |
+| H09 | Nâng | 07 → 14 | kitchen | Chọn một trong 12 món | Tại bếp | A, chọn | A, chạm |
+| H10 | Nâng | 07 → 14 | [12 công thức](LIFE_ECONOMY.md) | Nấu và bày món | Đủ đầu vào và chỗ sau nấu | Chọn nấu | Chạm nấu |
+| H11 | Nâng | 07 → 14 | Món đã nấu | Ăn tại bếp, ngồi ăn ở bàn hoặc bán | Có món, bán tại quầy | Chọn | Chạm |
 | H12 | Mới | 07 | 12 đồ trang trí | Cầm/nâng | Vật cho phép | A | A |
 | H13 | Mới | 07 | Vật đang cầm | Xoay, di chuyển | Trong preview | Nút xoay, rê | Chạm, vuốt |
 | H14 | Mới | 07 | Vật đang cầm | Đặt | Snap còn trống | Xác nhận | Chạm đặt |

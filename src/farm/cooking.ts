@@ -12,7 +12,12 @@ export type Serving = {
   elapsed: number
   duration: number
   fromDish: boolean
+  seat?: { x: number; z: number }
   phase: 'active' | 'saving' | 'served'
+}
+
+export function fishRecipe(id: RecipeId) {
+  return id === 'grilledFish' || id === 'searedFish'
 }
 
 export function ingredients(id: RecipeId, fish: FishId) {
@@ -30,18 +35,19 @@ export function prepare(farm: Farm, order: MealOrder): Result {
     return inventory ? { ok: true, farm: { ...farm, inventory }, message: 'Đã thưởng thức · ' + name }
       : { ok: false, message: 'Trong túi đã hết món này' }
   }
-  if (kind !== 'cook' || (id === 'grilledFish' && (!fish || !ids.includes(fish))))
+  const seafood = fishRecipe(id)
+  if (kind !== 'cook' || (seafood && (!fish || !ids.includes(fish))))
     return { ok: false, message: 'Chọn loài cá trong túi' }
 
   const known = farm.homestead.recipes
   const homestead = known.includes(id) ? farm.homestead : { ...farm.homestead, recipes: [...known, id] }
-  if (id === 'grilledFish') {
+  if (seafood) {
     if (!order.confirmed) return { ok: false, message: 'Hãy xác nhận trước' }
     if (order.uid !== undefined) {
       const selected = farm.specimens.find(f => f.uid === order.uid)
       if (!selected || getSpecies(selected.speciesId).key !== fish)
         return { ok: false, message: 'Giao dịch đã thay đổi' }
-      const result = actOnFish(farm, selected.uid, 'bag', 'cook', order.confirmed)
+      const result = actOnFish(farm, selected.uid, 'bag', 'cook', order.confirmed, id)
       return result.ok ? { ...result, farm: { ...result.farm, homestead }, message: name + ' · +1 vào túi' } : result
     }
     if (farm.inventory[fish!] && legacyCount(farm, fish!, 'bag') <= 0) return { ok: false, message: 'Chọn từng cá thể' }
@@ -53,7 +59,7 @@ export function prepare(farm: Farm, order: MealOrder): Result {
   }
   const inventory = adjust(farm.inventory, batch)
   if (!inventory) return { ok: false, message: 'Túi đầy · Cần thêm một ô để cất món' }
-  const journal = id === 'grilledFish' ? debitFish(farm.journal, fish!, 'consumed', 1) : farm.journal
+  const journal = seafood ? debitFish(farm.journal, fish!, 'consumed', 1) : farm.journal
   if (!journal) return { ok: false, message: 'Số cá không khớp với sổ' }
   return { ok: true, farm: { ...farm, inventory, journal, homestead }, message: name + ' · +1 vào túi' }
 }

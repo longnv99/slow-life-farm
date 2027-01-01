@@ -22,7 +22,7 @@ export function furniture(map: Texture | null = null) {
   const { door, pane, shutter, drawer } = joinery(group,map)
   const store = storeDoors(group)
   const room = interior(group,map)
-  // The porch switch also controls a warm pendant inside the cabin.
+  // The bedroom lamp is evaluated on room surfaces, without a new scene light.
   const pendant = new PointLight('#ffca86',0,3.98,2)
   const dining = teaTables.find(t=>t.id==='dining')!
   pendant.position.set(dining.x,2.47,dining.z)
@@ -75,18 +75,18 @@ export function furniture(map: Texture | null = null) {
     node.position.set(b.x, b.base ?? 0, b.z)
     node.rotation.y = b.yaw ?? 0
   }
-  function update(f: Fixtures, camera?: Object3D, steady = false, day=1, calmFire=steady, playing=false, calm=steady, sit=0) {
+  function update(f: Fixtures, camera?: Object3D, steady = false, day=1, calmFire=steady, playing=false, calm=steady, sit=0, low=false, sky?:Parameters<typeof room.illuminate>[7]) {
     align(door, f.door.body)
     store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
     const fade = last < 0 || f.clock < last ? 1 : 1-Math.exp(-9*(f.clock-last))
     last = f.clock
-    const target = f.brightness('porch-light')
+    const target = f.brightness('room-light')
     pendant.intensity += (target*24-pendant.intensity)*fade
     const range=camera ? Math.hypot(camera.position.x,camera.position.z-6) : 0
     // The side and rear walls hide the dense interior from the farm.
     const behind=camera && range>9 && camera.position.z>2.6
     fire.update(f,calmFire,!behind && range<29)
-    room.illuminate(pendant.intensity/24, behind ? Infinity : range, day, f.warmth, sit)
+    room.illuminate(f,pendant.intensity/24, behind ? Infinity : range, day, sit, calm, low, sky)
     // Keep the lap under the moving eye while the hips are on the pad.
     // Draw the knees back below the cushion before crossing its front edge.
     const legs=room.legs

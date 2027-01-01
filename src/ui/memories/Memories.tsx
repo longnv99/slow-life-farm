@@ -113,7 +113,7 @@ export default function Memories({lens,input,touch,profile,area,sound,environmen
     busy.current = true
     setFailed(false)
     try {
-      const info = metadata(area,environment.read())
+      const info = metadata(area,environment.read(),Date.now(),sound.radio.snapshot())
       const frame = expose(lens,films[film]!)
       sound.play('shutter')
       onPrint(true)

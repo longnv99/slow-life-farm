@@ -33,7 +33,7 @@ function firelight() {
   for (let i=0;i<p.count;i++) p.setZ(i,.476-.68*p.getX(i)**2)
   const fire=new Mesh(g,new ShaderMaterial({
     transparent:true,depthWrite:false,
-    uniforms:{time:{value:0},heat:{value:0}},
+    uniforms:{time:{value:0},heat:{value:0},coals:{value:0}},
     vertexShader:`
       varying vec2 st;
       void main(){
@@ -42,7 +42,7 @@ function firelight() {
       }`,
     fragmentShader:`
       varying vec2 st;
-      uniform float time, heat;
+      uniform float time, heat, coals;
       float hash(vec2 p) {
         vec3 n=fract(p.xyx*vec3(.1031,.103,.0973));
         n+=dot(n,n.yzx+33.33);
@@ -56,7 +56,7 @@ function firelight() {
       }
       void main(){
         float t=time, x=st.x-.5, y=st.y;
-        float h=max(0.,y-.16);
+        float h=max(0.,y-.16)/(.5+.55*heat);
         float flow=noise(vec2(6.*x,4.*y-t*1.78))-.5;
         float bend=x+flow*(.07+.29*h)+.028*sin(15.*y-t*3.);
         float tip=noise(vec2(bend*13.,y*5.-t*3.35));
@@ -72,7 +72,7 @@ function firelight() {
         float coal=(1.-smoothstep(.015,.138,abs(y-.116)))*(1.-smoothstep(.29,.50,abs(x)));
         float ember=smoothstep(.33,.85,grain+.22*flow)*coal;
         rgb=mix(rgb,vec3(1.27,.017+.27*ember,.001),1.-smoothstep(.106,.234,y));
-        gl_FragColor=vec4(rgb,heat*max(alpha,ember));
+        gl_FragColor=vec4(rgb,max(heat*alpha,coals*ember));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -171,6 +171,11 @@ export function fireplace(parent: Group) {
   p.oval(brass,0,.129,.013,.056,.056,.048)
   p.finish(lever)
 
+  const fuel=joint(stove)
+  for(let i=0;i<3;i++){
+    p.add(new CylinderGeometry(.046,.054,.63,9),'#6f3726',0,.49+.054*i,.382,1,1,1,0,.17*i,1.46+.11*i)
+  }
+  const logs=p.finish(fuel)
   const flame=firelight()
   const light = new PointLight('#ff984f',0,1.63,2)
   light.position.set(0,.86,.93)
@@ -182,7 +187,10 @@ export function fireplace(parent: Group) {
     lever.rotation.z = heat*1.48-.74
     const flicker = steady ? 0 : .052*Math.sin(5*t)+.036*Math.sin(8.1*t)+.024*Math.sin(13*t)
     light.intensity = 3.52*heat*(1+flicker)
-    flame.visible = visible && heat > .01
+    fuel.visible=visible && f.logs>0
+    if (fuel.visible) logs.geometry.setDrawRange(0,logs.geometry.index!.count*f.logs/3)
+    flame.visible = visible && Math.max(f.embers,heat) > .01
+    flame.material.uniforms.coals!.value=f.embers
     flame.material.uniforms.time!.value = steady ? 1 : t
     flame.material.uniforms.heat!.value = heat
   }

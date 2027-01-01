@@ -46,3 +46,14 @@ it('13.2 camera stamps weather and the displayed clock separately from notes',()
   expect(limitCaption('Gió\r\nTrời\nMây')).toBe('Gió\nTrời Mây')
   expect(limitCaption('ạ'.normalize('NFD').repeat(61))).toBe('ạ'.normalize('NFD').repeat(60))
 })
+
+it('14 captures the playing song at exposure without storing media paths or a paused selection', () => {
+  const sky = resolve({ minute:140, seed:1, rain:true },140)
+  const tracks = [{ id:'pine', title:'Pine', src:'/music/private.mp3' }]
+  const radio = { playing:true, index:0, tracks }
+  const info = metadata('Nhà',sky,0,radio)
+  tracks[0]!.title='Next'
+  expect(info.song).toEqual({ id:'pine', title:'Pine' })
+  expect(metadata('Nhà',sky,0,{ ...radio, playing:false })).not.toHaveProperty('song')
+  expect(metadata('Nhà',sky,0,{ ...radio, index:1 })).not.toHaveProperty('song')
+})

@@ -98,7 +98,7 @@ export function windowCup(parent:Group, pattern:ReturnType<typeof chinaPattern>)
   const p=new Parts()
   p.add(new CylinderGeometry(.073,.073,.004,24),'#b95615',0,.12,0,1,1,1)
   p.add(new TorusGeometry(.072,.002,4,24),'#f5aa54',0,.122,0,1,1,1,half)
-  p.finish(cup)
+  const liquid=p.finish(cup)
   const from=new Vector3(teacup.x,teacup.base+.023,teacup.z)
   const end=new Vector3()
   for(let i=0;i<3;i++) for(let j=0;j<8;j++)
@@ -109,6 +109,7 @@ export function windowCup(parent:Group, pattern:ReturnType<typeof chinaPattern>)
   const ease=(v:number)=>{const n=Math.min(1,Math.max(0,v));return n*n*(3-2*n)}
   return (f:Fixtures,camera:Object3D|undefined,steady:boolean,calm:boolean)=>{
     const t=f.drink?.table===windowTea ? f.drink.elapsed : 0
+    liquid.material.color.set(f.drink?.kind==='coffee' ? '#674243' : f.drink?.kind==='cocoa' ? '#be9d97' : '#ffffff')
     const lift=ease((t-serving.lift)/.82)-ease((t-3.91)/.62)
     cup.position.copy(from)
     cup.rotation.set(0,-half,0)
@@ -118,7 +119,7 @@ export function windowCup(parent:Group, pattern:ReturnType<typeof chinaPattern>)
       if (f.relaxing) {
         // Lead with the lift. Even at maximum tilt the bowl must clear
         // the glass, the knees and the near edge of the sweater.
-        end.z=Math.max(end.z,picture.z+.145)
+        end.z=Math.max(end.z,picture.z+.145+.13*f.draw)
         end.x=Math.max(end.x,windowEye.x+.13-(end.y-1)*2)
         cup.position.lerp(end,lift*lift)
         cup.position.y=from.y+(end.y-from.y)*(1-(1-lift)**3)

@@ -1,5 +1,5 @@
 import {
-  Box3, Frustum, InstancedMesh, Line, Matrix4, Mesh, PerspectiveCamera, SkinnedMesh, Texture, Vector3,
+  Box3, Frustum, InstancedMesh, Line, Matrix4, Mesh, Points, PerspectiveCamera, SkinnedMesh, Texture, Vector3,
   WebGLRenderTarget, type Camera, type Group, type Material, type Object3D, type Scene, type WebGLRenderer,
 } from 'three'
 import { isLevel, type Level } from './adaptive'
@@ -112,6 +112,13 @@ export class Reflection {
       return false
     }
     const mirror = this.camera
+    const p=camera.position
+    // Low cabin reflections use the stored world-to-mirror projection.
+    // Ignore sub-pixel breathing drift, but honour lens, light, turn and
+    // translation changes immediately. Never reuse across the threshold.
+    if (this.low && this.wholeLake && !locked && !this.dirty && !opticsChanged && Math.abs(p.x)<5 && p.z>2.3 && p.z<9.8 &&
+        mirror.position.x===p.x && mirror.position.z===p.z && Math.abs(mirror.position.y+p.y)<.009 &&
+        Math.abs(mirror.rotation.y-camera.rotation.y)+Math.abs(mirror.rotation.x+camera.rotation.x)<.004) return false
     if (this.dirty || opticsChanged || mirror.position.x !== camera.position.x ||
         mirror.position.z !== camera.position.z || mirror.position.y !== -camera.position.y) return true
     const yaw = Math.abs(mirror.rotation.y - camera.rotation.y)
@@ -179,7 +186,7 @@ export class Reflection {
 export function disposeScene(...groups: Group[]) {
   const resources = new Set<{ dispose(): void }>()
   for (const group of groups) group.traverse(object => {
-    if (!(object instanceof Mesh || object instanceof Line)) return
+    if (!(object instanceof Mesh || object instanceof Line || object instanceof Points)) return
     if (object instanceof InstancedMesh) resources.add(object)
     if (object instanceof SkinnedMesh) resources.add(object.skeleton)
     resources.add(object.geometry)

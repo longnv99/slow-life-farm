@@ -6,6 +6,14 @@ export const meals = {
   friedEgg: { name: 'Trứng chiên', icon: 'egg', ingredients: ['egg'], seconds: 3.5, sell: 8, verb: 'Chiên trứng' },
   grilledFish: { name: 'Cá nướng', icon: 'tilapia', ingredients: ['fish'], seconds: 4, sell: 18, verb: 'Nướng cá' },
   vegetableSoup: { name: 'Súp rau', icon: 'carrot', ingredients: ['carrot','potato'], seconds: 4.5, sell: 11, verb: 'Khuấy súp rau' },
+  bakedPotato: { name: 'Khoai nướng', icon: 'potato', ingredients: ['potato'], seconds: 4, sell: 7, verb: 'Nướng khoai' },
+  pumpkinSoup: { name: 'Súp bí đỏ', icon: 'pumpkin', ingredients: ['pumpkin','potato'], seconds: 4.5, sell: 20, verb: 'Khuấy súp bí đỏ' },
+  strawberryMilk: { name: 'Sữa dâu', icon: 'milk', ingredients: ['strawberry','milk'], seconds: 3, sell: 21, verb: 'Pha sữa dâu' },
+  strawberryJam: { name: 'Mứt dâu', icon: 'strawberry', ingredients: ['strawberry'], seconds: 5, sell: 9, verb: 'Sên mứt dâu' },
+  eggRoll: { name: 'Trứng cuộn', icon: 'egg', ingredients: ['egg','carrot'], seconds: 3.5, sell: 12, verb: 'Cuộn trứng' },
+  searedFish: { name: 'Cá áp chảo', icon: 'tilapia', ingredients: ['fish'], seconds: 4, sell: 18, verb: 'Áp chảo cá' },
+  hotMilk: { name: 'Sữa nóng', icon: 'milk', ingredients: ['milk'], seconds: 2.5, sell: 15, verb: 'Hâm sữa' },
+  fruitSalad: { name: 'Salad trái cây', icon: 'strawberry', ingredients: ['strawberry','tomato'], seconds: 3, sell: 14, verb: 'Trộn salad trái cây' },
 } as const
 export type RecipeId = keyof typeof meals
 export const recipes = Object.keys(meals) as RecipeId[]

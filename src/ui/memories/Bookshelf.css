@@ -1,0 +1,38 @@
+dialog.cozy.keepsakes[open] { width:852px; height:530px; grid-template-rows:auto minmax(0,1fr) auto }
+.book-spread { display:grid; grid-template-columns:minmax(175px,32%) 1fr; padding:12px 22px 22px; gap:18px; min-height:0 }
+.book-titles,.book-page { overflow:auto; overscroll-behavior:contain }
+.book-titles { display:flex; flex-direction:column; padding:4px 6px 10px; gap:8px }
+dialog.cozy .book-titles button { width:auto; flex:1 0 auto; justify-content:flex-start; text-align:left; padding:3px 14px }
+.book-page {
+  text-align:left; line-height:1.54; padding:12px 24px; min-width:0; color:#4c3824;
+  background:linear-gradient(90deg,#b59966,#f3e1b9 3%,#fff6dc 12%,#fff9eb);
+  box-shadow:0 2px 0 #c6a875,0 5px 0 #fff1ca,var(--lift); border-radius:6px 16px 16px 6px
+}
+.book-page p,.book-page h3 { margin:.45em 0 }
+.book-page div { background:var(--line) top/100% 1px no-repeat; padding:.5em 0; display:flex; align-items:center; gap:.75em }
+.book-page b,.book-page h3 { color:#385537 }
+.wall-editor { display:grid; grid-template-columns:minmax(0,.74fr) minmax(0,1fr); gap:18px }
+.wall-editor figure { display:flex; align-items:center; gap:12px; margin:12px 0 }
+.wall-editor figure img { width:35%; border:5px solid ivory; border-bottom-width:12px; box-shadow:var(--lift); transform:rotate(-3deg) }
+.wall-editor figcaption { font-size:.85em }
+.wall-editor textarea { border:1px solid #9b7959; padding:.45em; width:100%; border-radius:10px; background:#fff9eb; resize:vertical; font:inherit; color:inherit; user-select:text }
+.wall-editor strong { display:block; margin:8px 0 6px }
+.wall-editor>div>div { display:flex; gap:8px; flex-wrap:wrap; padding-bottom:6px }
+dialog.cozy .wall-editor button { width:auto; flex:1 1 94px; padding:6px 14px; font-size:.93em }
+.wall-editor [data-flower]::before {
+  content:''; border-radius:50%; width:21px; height:21px; flex:none; filter:drop-shadow(0 1px 2px #5d352487);
+  background:radial-gradient(#b96b25 26%,transparent 30%),repeating-conic-gradient(var(--petals,#fff6dd) 0 20deg,transparent 22deg 30deg)
+}
+.wall-editor [data-flower=purple] { --petals:#9677ad }
+.wall-editor [data-flower=gold] { --petals:#f9b234 }
+@media(max-height:540px),(max-width:720px) {
+ .book-spread { padding:6px 10px 12px; gap:10px }
+ .book-page { padding:6px 14px }
+ dialog.cozy .book-titles button { padding:3px 6px }
+ dialog.cozy .book-titles img { width:30px }
+}
+@media(max-width:520px) {
+ .wall-editor,.book-spread { grid-template-columns:minmax(0,1fr) }
+ .book-spread { grid-template-rows:auto minmax(0,1fr) }
+ .book-titles { flex-direction:row }
+}

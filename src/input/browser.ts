@@ -83,6 +83,9 @@ export function bindInput(area: HTMLElement, knob: HTMLElement, input: Input, lo
       event.stopImmediatePropagation()
       return
     }
+    if(event.type==='keydown' && event.target instanceof Element &&
+        (event.target.closest('.dining select') ||
+         (event.target.closest('.cabin-tools,.dining') && ['Tab','Space','Enter'].includes(event.code)))) return
     // The window seat owns its shortcuts. Still release keys held on entry.
     if (input.aimId === 'relax' && event.type === 'keydown') return
     const action = input.action(event.code)

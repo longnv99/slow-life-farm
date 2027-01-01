@@ -1,6 +1,6 @@
 import type { Agent, Conditions } from '../animals/ai'
 import { species } from '../animals/config'
-import { aquariumAnchor, windowEye } from '../world/cabin'
+import { aquariumAnchor, bedside, chimney, mattress, windowEye } from '../world/cabin'
 import type { Fixtures, Panel } from '../world/fixtures'
 import { groundAt } from '../world/ground'
 import { generator, type Body, type Point } from '../world/layout'
@@ -12,6 +12,17 @@ import { catGround, clear, distance, escapePanel, indoors, route, type Blocker }
 
 export const catSeat = { x:-1.465, z:2.475, y:.641, yaw:-3.34 }
 const launches = [{ x:catSeat.x, z:3.79 }, { x:-1.11, z:3.86 }, { x:-2.35, z:4.11 }, { x:-.76, z:4.07 }]
+// The far foot of the quilt stays clear of the hands, pillow and folding cuff.
+// Launch from the aisle between bed and sofa, never through a bedside table.
+const quilt={x:mattress.x+.34,z:mattress.z-.73,y:mattress.top+.11,yaw:-.93}
+const footSpots=[{x:quilt.x,z:6.96},{x:2.21,z:6.96},{x:3.63,z:6.98}]
+const hearthSpot={x:3.38,z:4.05}
+const rugSpot={x:2.024,z:4.114}
+const kitchenSpot={x:-3.27,z:4.51}
+const sillSpot={x:-2.54,z:4.05}
+// A fully open door occupies the space closest to the fire.
+const openDoorSpot={x:2.625,z:4.17}
+const byFire=(f:Fixtures)=>f.door.open ? openDoorSpot : hearthSpot
 const tankPerch = { x: aquariumAnchor.x - .72, z: aquariumAnchor.z + .32 }
 const porch = { x:-1.65, z:.77 }, inside = { x:-.26, z:4.04 }
 const threshold = { x:1.15, z:.96 }, hallway = { x:1.17, z:3.69 }
@@ -29,8 +40,8 @@ const jumpSeconds = .78
 const exits = [0, .6, -.6, 1.18, -1.18, 1.53, -1.53]
 const offsets = [0, .87, -.87, 1.72, -1.72, 2.45, -2.45, Math.PI]
 
-type Journey = 'wander' | 'greet' | 'call' | 'door' | 'shelter' | 'seat' | 'pier' | 'aquarium' | 'yield'
-type Activity = Journey | Habit | 'play' | 'watch' | 'sit' | 'sun' | 'rest' | 'sleep' | 'fish' |
+type Journey = 'bed' | 'warm' | 'rug' | 'stove' | 'sill' | 'wander' | 'greet' | 'call' | 'door' | 'shelter' | 'seat' | 'pier' | 'aquarium' | 'yield'
+type Activity = Journey | Habit | 'sniff' | 'listen' | 'play' | 'watch' | 'sit' | 'sun' | 'rest' | 'sleep' | 'fish' |
   'eat' | 'rub' | 'up' | 'down' | 'settle' | 'curl' | 'wait'
 type Bond = Pick<CatBond, 'adopted' | 'bond'>
 
@@ -57,6 +68,11 @@ export class CatAgent {
   private duration = 16
   private seatTime = 0
   private seatBlocked = false
+  private perch=catSeat
+  private bedTime=0
+  private bedTried=false
+  private exploreAgain=0
+  private warmBlocked=false
   private away = false
   private wakeOnLanding = false
   private sitAgain = 0
@@ -85,7 +101,7 @@ export class CatAgent {
 
   get indoors() { return indoors(this) }
   get jumping() { return this.mode === 'up' || this.mode === 'down' }
-  get canPet() { return !this.jumping && (!this.onSeat || this.mode === 'sleep') }
+  get canPet() { return !this.jumping && (!this.onSeat || (this.perch===catSeat && this.mode === 'sleep')) }
   get feedYaw() { return this.facing }
   get greetingTime() { return this.greeting ? this.elapsed : Infinity }
   get pose() {
@@ -95,7 +111,7 @@ export class CatAgent {
     if (this.greetingTime < 2.2) return 'idle'
     if (this.speed > .01) return this.speed > 1.35 ? 'run' : 'walk'
     switch (this.mode) {
-      case 'yawn': case 'stretch': case 'groom': case 'knead':
+      case 'sniff': case 'listen': case 'yawn': case 'stretch': case 'groom': case 'knead':
       case 'eat': case 'rub': case 'sleep': return this.mode
       case 'rest': case 'sun': case 'curl': return 'curl'
       case 'sit': case 'watch': case 'wait': case 'fish': case 'settle': return 'sit'
@@ -200,9 +216,26 @@ export class CatAgent {
         this.speed = 0
         this.play.enter('crouch')
         break
-      case 'seat':
+      case 'warm':
+        this.facing=facing(this,chimney)
+        this.set('sun',12)
+        break
+      case 'rug':
+        this.facing=facing(this,eye)
+        this.pauseFor('knead')
+        break
+      case 'stove':
+        this.facing=-Math.PI/2
+        this.set('sniff',5)
+        break
+      case 'sill':
+        this.facing=facing(this,windowEye)
+        this.set('listen',8)
+        break
+      case 'bed': case 'seat':
+        this.perch=this.mode==='bed' ? quilt : catSeat
         this.calling = 0
-        this.facing = facing(this, catSeat)
+        this.facing = facing(this, this.perch)
         this.set('up')
         break
       case 'door': this.set('wait', 3); break
@@ -252,8 +285,9 @@ export class CatAgent {
     const home = Math.hypot(eye.x, eye.z)
     if (home > 11) this.away = true
     if (this.onSeat) {
-      if (!seated(f)) {
-        const landing = launches.find(p => catGround(p.x, p.z, bodies) && distance(p, eye) > .65)
+      const atBed=this.perch===quilt
+      if (atBed ? !this.bedTime || this.calling>0 : !seated(f)) {
+        const landing = (atBed ? footSpots : launches).find(p => catGround(p.x, p.z, bodies) && distance(p, eye) > .65)
         if (landing && this.petTime >= 2) {
           this.launch = landing
           this.facing = facing(this, landing)
@@ -264,7 +298,7 @@ export class CatAgent {
       } else if (this.mode === 'settle' && this.elapsed > .95) {
         this.pauseFor('knead')
       } else if (this.mode === 'knead' && this.elapsed >= this.duration) {
-        this.facing = catSeat.yaw
+        this.facing = this.perch.yaw
         this.set('curl')
       } else if (this.mode === 'curl' && this.elapsed > 1.45) this.set('sleep')
       return
@@ -319,6 +353,19 @@ export class CatAgent {
         return
       }
     }
+    // An adopted companion can join a voluntary rest without waking the
+    // player. Do one bounded path search per stay, including alternate spots.
+    if (this.mode==='bed') return
+    if (bond.adopted && this.indoors && this.bedTime>3.2 && !this.bedTried) {
+      this.bedTried=true
+      const avoid={x:eye.x,z:eye.z,radius:Math.min(.62,near)}
+      const options=footSpots.filter(p=>catGround(p.x,p.z,bodies,avoid))
+      const first=options.shift()
+      if (first && this.go('bed',first,bodies,avoid,options)) {
+        this.launch=this.path[0]!
+        return
+      }
+    }
     const canPlay = !sky.night && !sky.rain && !bobber && !seated(f)
     if (this.mode === 'play') {
       if (canPlay) return
@@ -349,13 +396,10 @@ export class CatAgent {
     if (this.mode === 'groom' && this.elapsed < this.duration && !sky.night && indoors(this)) return
     if (sky.night || sky.rain) {
       const spots = indoors(this) ? houseSpots : porchSpots
-      let nest = spots[0]!
-      for (const spot of spots) {
-        if (distance(spot, eye) > 1) {
-          nest = spot
-          break
-        }
-      }
+      const warm=byFire(f)
+      const nearFire = bond.adopted && this.indoors && f.fire && !f.door.moving && !this.warmBlocked &&
+        distance(warm,eye)>1 && catGround(warm.x,warm.z,bodies)
+      const nest = nearFire ? warm : spots.find(spot=>distance(spot,eye)>1) ?? spots[0]!
       if (this.mode === 'shelter' && this.path[0] === nest) return
       if (distance(this, nest) < .05) {
         const rest = sky.night ? 'sleep' : 'rest'
@@ -363,11 +407,16 @@ export class CatAgent {
       } else {
         // Plan around the person at the outset rather than walking straight
         // into them on the return from the greeting.
-        this.go('shelter', nest, bodies, { x:eye.x, z:eye.z, radius:Math.min(.67, near) })
+        if (!this.go('shelter', nest, bodies, { x:eye.x, z:eye.z, radius:Math.min(.67, near) }) && nearFire)
+          this.warmBlocked=true
       }
       return
     }
     if (this.mode === 'rest') this.set('sit', 1)
+    if (this.mode==='knead' && this.elapsed>=this.duration) {
+      this.set('sun',9)
+      return
+    }
     if (bond.adopted && bobber && eye.z < -11 && Math.abs(eye.x) < 1.25 && !this.closed(eye, f)) {
       if (this.mode === 'fish') this.facing = facing(this, bobber)
       else if (this.mode !== 'pier') {
@@ -389,6 +438,20 @@ export class CatAgent {
     if (this.away && home < 6.5 && bond.adopted && !this.closed(eye, f)) {
       this.away = false
       if (this.approach(eye, 'greet', bodies)) return
+    }
+    // Look for the person in the room, keeping the same clearance and
+    // door priorities as a tank visit. No repeated searches in a blocked aisle.
+    if (bond.adopted && this.indoors && indoors(eye) && !this.path.length &&
+        this.mode==='sit' && this.elapsed>3.5 && !f.door.moving && !seated(f) && this.exploreAgain<=0) {
+      const avoid={x:eye.x,z:eye.z,radius:Math.min(.62,near)}
+      const rest=f.rest?.body.id
+      const choice=rest==='sofa' ? 'rug' : eye.x< -2.65 && eye.z>4.33 ? 'stove' :
+        f.fire ? 'warm' : f.glassOpen || (eye.x<0 && eye.z<4.36) ? 'sill' : undefined
+      if (choice) {
+        const spot={rug:rugSpot,stove:kitchenSpot,sill:sillSpot,warm:byFire(f)}[choice]
+        this.exploreAgain=24
+        if (distance(eye,spot)>.72 && catGround(spot.x,spot.z,bodies) && this.go(choice,spot,bodies,avoid)) return
+      }
     }
     if (this.mode === 'sit' && this.elapsed > 2 && this.quietTime <= 0) {
       this.pauseFor(this.washAgain <= 0 && this.random() > .55 ? 'groom' : 'yawn')
@@ -447,16 +510,16 @@ export class CatAgent {
     this.jumpProgress = Math.min(1, this.elapsed/jumpSeconds)
     const t = Math.min(1, Math.max(0, (this.jumpProgress-.15)/.7))
     const s = up ? t : 1-t
-    this.x = this.launch.x + (catSeat.x-this.launch.x)*s
-    this.z = this.launch.z + (catSeat.z-this.launch.z)*s
+    this.x = this.launch.x + (this.perch.x-this.launch.x)*s
+    this.z = this.launch.z + (this.perch.z-this.launch.z)*s
     // Parabolic flight, same physical arc in reverse on the way down.
-    this.y = catSeat.y*s + 1.56*s*(1-s)
+    this.y = this.perch.y*s + 1.56*s*(1-s)
     if (this.jumpProgress === 1) {
       this.onSeat = up
       if (!up && this.wakeOnLanding && this.calling <= 0) this.pauseFor('stretch')
       else this.set(up ? 'settle' : 'sit', 2)
       this.wakeOnLanding = false
-      if (up) this.facing = facing(this, windowEye)
+      if (up) this.facing = facing(this, this.perch===quilt ? bedside.pillow : windowEye)
     }
   }
 
@@ -514,6 +577,13 @@ export class CatAgent {
     this.quietTime -= dt
     this.washAgain -= dt
     this.tankAgain -= dt
+    this.exploreAgain -= dt
+    if (!f.fire || f.door.moving || !(sky.night || sky.rain)) this.warmBlocked=false
+    this.bedTime=f.rest?.body.kind==='bed' && !f.rest.leaving ? this.bedTime+dt : 0
+    if (!this.bedTime) {
+      this.bedTried=false
+      if (this.mode==='bed') this.set('sit',1)
+    }
     this.retry -= dt
     this.calling -= dt
     this.decision -= dt

@@ -65,25 +65,69 @@ Từ hiên nhà đi thẳng tới đầu bến hoặc chọn một khoảng tr�
 - Vịt ở ao nhỏ cạnh sân gà. Để nuôi dê, cừu hoặc bò, mở chuồng trước khi mua con giống. Theo đường vòng bên trái kho đến đồng cỏ. Nhắm máng để thêm thức ăn hoặc nước, dùng chổi dưới mái để thay rơm. Xem tên, mức gắn bó và sản phẩm đã thu ở **I → Đàn vật nuôi**.
 - Trứng nằm trong ổ rơm. Để vắt sữa hoặc xén len, chọn **Giỏ tre (5)** rồi nhắm vào con vật. Giữ E, chuột trái hoặc nút tương tác trong 2 giây với dê và bò, 3 giây với cừu. Nhả sớm hay rời mục tiêu sẽ dừng thao tác. Khi túi đầy, sản phẩm vẫn ở nguồn. Mỗi con giữ được hai lứa.
 
-## Một chiều bên cửa sổ
+## Trong nhà gỗ · Phase 14
 
-Trong nhà gỗ, ngồi lên ghế cạnh cửa kính. Nhấn **1** để mở Radio ven hồ với 14 bài, **2** để nhấp trà hoặc **E** để đứng dậy. Trên điện thoại, chạm nút tương ứng.
+Vào nhà, thanh dụng cụ tự thu gọn. Chạm dấu ba chấm **Dụng cụ** cạnh thanh để mở lại. Ra hiên, giao diện trở về như cũ. Dùng tay không **(1)**, nhắm vào đồ vật rồi nhấn **E** hoặc chạm nút bàn tay. Nếu đang dùng **Nhìn tự do**, nhấn **Esc** để thả chuột trước khi chọn các nút trên màn hình.
 
-## Máy ảnh và album
+### Ánh sáng và nội thất
+
+Mở biểu tượng ngôi nhà **Nội thất** để đặt **Đèn phòng** và **Đèn đầu giường** riêng ở chế độ **Tự động**, **Bật** hoặc **Tắt**. Kéo xuống để đổi màu gỗ, chọn vải lanh, nhung, lụa hoặc len, rồi phối màu rèm, sofa, chăn ga, thảm, chụp đèn, tranh, cây và đồ gốm. Trình duyệt nhớ lựa chọn trang trí và bố cục bể cá trên máy này. Chế độ đèn chỉ giữ trong phiên chơi.
+
+### Một chiều bên cửa sổ
+
+Nhắm vào ghế cạnh cửa kính hoặc ngồi xuống. Hai nút **Rèm cửa** và **Cửa sổ** cho phép mở rèm và trượt kính riêng. Thử vén rèm buổi sớm để thấy bụi nắng, hoặc khép kính lúc mưa để nhìn giọt nước và ánh phản chiếu. Ánh sáng trong phòng đổi theo giờ, mây mưa và giông.
+
+Khi ngồi, nhấn **1** để mở **Radio ven hồ**, **2** để nhấp trà. Bạn cũng có thể chọn **Cà phê**, **Cacao** hoặc **Đọc sách**. Nếu các nút đã ẩn, di chuột hoặc chạm màn hình. Nhấn **E** để đứng lên.
+
+### Sofa, lò sưởi và giường
+
+- Ngồi trên **Sofa** rồi chọn **Ngả lưng** hoặc **Đắp chăn**. Chạm lần nữa để trở về tư thế cũ hoặc bỏ chăn.
+- Nhắm vào lò để nhóm hoặc tắt lửa. Khi đứng nhìn lò hoặc ngồi ghế bên lò, chọn **Thêm củi** đến ba lần. Bấm **Lò sưởi** để đổi giữa ba mức lửa. Than hồng nguội dần sau khi tắt.
+- Nhắm **Giường gỗ** để nằm nghỉ dưới chăn. Chạm **Báo thức** để chọn 1, 5, 15 phút hoặc tắt, rồi **Nhắm mắt** để bắt đầu đếm theo phút thực. Chạm **Thức dậy** để mở mắt sớm. Rời giường hoặc tạm dừng sẽ hủy báo thức. Nghỉ ngơi không tua giờ.
+- Mèo đã nhận nuôi có thể giẫm chân trên thảm cạnh sofa, đánh hơi bên bếp, lắng nghe bên cửa sổ, sưởi ấm hoặc nhảy lên chăn. Hãy chừa lối cho mèo. Khi mèo nằm cạnh bạn trên ghế cửa sổ, nhấn **3** hoặc chọn **Vuốt ve**.
+
+### Ngắm bể thủy sinh
+
+Nhắm kính cạnh sofa, mở **Quản lý cá → Túi**, chọn cá rõ dạng rồi **Thả vào bể**. Bể chứa tối đa **20 con và 300 điểm**. Để lấy cá về, chọn **Trong bể → Lấy ra túi** khi còn chỗ.
+
+Chọn **Ngắm bể cá** để đổi giữa **Vịnh xanh**, **Bờ sỏi**, **Vườn đá** và **Lau đỏ**. Chạm một con cá hoặc dùng hai mũi tên rồi chọn **Theo cá**. **Cho ăn** và **Gõ kính** đưa góc nhìn về toàn bể. Sau khoảng bốn giây, các nút tự ẩn. Chạm màn hình hoặc di chuột để hiện lại. Tiến trình nông trại tạm dừng khi ngắm bể.
+
+### Nấu và dùng bữa
+
+Đưa nguyên liệu từ kho vào túi. Mỗi phần dùng một đơn vị mỗi loại. Nhắm **Bàn bếp**, chọn công thức rồi **Nấu món này**. Giữ bếp trong tâm ngắm đến khi món được bày ra và lưu vào túi. **Hủy** trong lúc chế biến sẽ giữ nguyên nguyên liệu. Với món cá, chọn cá phù hợp và xác nhận. Cá đánh dấu yêu thích được bảo vệ.
+
+| Món mới | Nguyên liệu | Món mới | Nguyên liệu |
+|---|---|---|---|
+| Khoai nướng | Khoai tây | Súp bí đỏ | Bí đỏ, khoai tây |
+| Sữa dâu | Dâu tây, sữa bò | Mứt dâu | Dâu tây |
+| Trứng cuộn | Trứng gà, cà rốt | Cá áp chảo | Cá |
+| Sữa nóng | Sữa bò | Salad trái cây | Dâu tây, cà chua |
+
+Có thể ăn ngay tại bếp hoặc ngồi ghế cạnh **Bàn ăn**, chọn một món trong túi rồi nhấn **Thưởng thức**. Mỗi lần ăn dùng một phần. Món chưa ăn có thể cất vào kho hoặc bán ở quầy.
+
+### Kệ sách và tường kỷ niệm
+
+Mở **Kệ sách** ở đầu ghế cửa sổ. Chọn **Làm vườn** để xem thời gian tới lứa đầu và sản lượng, **Câu cá** để đọc cách giữ dây, **Nấu ăn** để tra nguyên liệu. **Truyện ngắn** có hai truyện bên hồ. **Album** và **Nhật ký** mở sổ của nông trại hiện tại.
+
+Đứng cạnh giường, nhìn lên trên tủ ngăn kéo và mở **Tường kỷ niệm**. Viết tối đa hai dòng, 60 ký tự. Chọn một hoa ép và một cột mốc từ nhật ký, chạm lần nữa để gỡ. Ba cột mốc mở sau lần thu hoạch, câu được cá hoặc nấu món đầu tiên. Chọn **Xong** để lưu. Nút **Album** cũng lưu trước khi mở sổ. Muốn hủy thay đổi, chọn **Quay lại → Bỏ bản nháp**.
+
+### Máy ảnh và album
 
 Chọn máy ảnh sau cần câu hoặc nhấn **7**. Trên ghế cửa sổ, chạm biểu tượng máy ảnh cạnh nút trà. Kéo để ngắm, lăn chuột hoặc nhấn **+ / −** để đổi zoom từ 1× đến 3×. Dùng **← / →** chọn Gốc, Nắng Thông hoặc Sương Mai. **H** ẩn hoặc hiện hướng dẫn. **E** hoặc nhấp trái để chụp, **X** để cất. Trên điện thoại, chụm hoặc tách hai ngón để zoom và chạm nút có biểu tượng máy ảnh để chụp. Chạm một trong ba chấm màu để xem tên và thử màu. Viền sáng đánh dấu màu đang dùng. Chạm mũi tên ở góc trên để cất máy.
 
-Chạm viền dưới để ghi tối đa hai dòng, 60 ký tự, rồi chọn **Xong**. Có thể bỏ trống, tải PNG hoặc dán ảnh vào album. Chụp lại sẽ bỏ ảnh đang cầm. Trong album, chọn ảnh để sửa lời ghi, tải lại hoặc treo lên dây cạnh cửa sổ. Khi đã treo năm ảnh, nút sẽ cho thay ảnh treo lâu nhất. Gỡ ảnh khỏi dây vẫn giữ ảnh trong sổ.
+Chạm viền dưới để ghi tối đa hai dòng, 60 ký tự, rồi chọn **Xong**. Có thể bỏ trống, tải PNG hoặc dán ảnh vào album. Chụp lại sẽ bỏ ảnh đang cầm. Nếu radio đang phát lúc bấm máy, ảnh ghi tên bài bên cạnh thời gian và thời tiết. Tên bài cũng xuất hiện trên PNG. Album chỉ lưu mã và tên bài.
+
+Trong album, chọn ảnh để sửa lời ghi, tải lại hoặc **Treo trong nhà**. Ảnh sẽ xuất hiện cả trên dây cạnh cửa sổ và trên tường kỷ niệm. Khi đã treo năm ảnh, nút sẽ cho thay ảnh treo lâu nhất. **Gỡ xuống** giữ lại ảnh trong sổ.
 
 Mỗi hồ sơ có 100 chỗ. Sổ cũ vượt giới hạn vẫn giữ mọi ảnh và nhận ảnh mới khi còn dưới 100 tấm. Từ 90 ảnh, sổ báo **Gần đầy**. Khi đầy, bạn vẫn có thể chụp, ghi chú và tải PNG. Để lấy lại chỗ, mở một ảnh, chọn **Xóa ảnh** và xác nhận. Thao tác này gỡ luôn ảnh đang treo và không thể hoàn tác. Ảnh mới sẽ vào ô trống đầu tiên. Các ảnh khác vẫn ở chỗ cũ. Dùng **‹** và **›** để lật từng cặp trang. Dùng **«** và **»** hoặc phím **Home** và **End** để về đầu hoặc cuối sổ.
 
 Nếu máy ảnh tải chậm, bạn có thể cất ngay. Sau 8 giây chờ mô hình, khung ngắm 2D vẫn cho chụp cảnh trước mặt. Nếu trình duyệt hết dung lượng, hãy tải PNG trước khi cất máy hoặc giải phóng dung lượng rồi thử lưu lại. Đừng xóa dữ liệu trang web để dọn chỗ.
 
-Ảnh chỉ ở trong trình duyệt đang chơi. Hãy tải các tấm muốn giữ trước khi xóa dữ liệu trang web hay chuyển thiết bị. Bản sao nông trại JSON chỉ giữ mã liên kết album.
+Ảnh, ghi chú và trang trí tường kỷ niệm chỉ ở trong trình duyệt đang chơi. Hãy tải các tấm muốn giữ trước khi xóa dữ liệu trang web hay chuyển thiết bị. Bản sao nông trại JSON chỉ giữ mã liên kết album.
 
 ## Sao lưu, phục hồi và quay lại bản cũ
 
 1. Chỉ mở một thẻ. Trước khi cập nhật, đổi máy, địa chỉ, cổng, giao thức hoặc hồ sơ, vào **Tạm dừng → Lưu & khôi phục → Lưu ngay**. Chờ “Đã lưu nông trại”, **Xuất bản lưu** và giữ hai bản JSON có ngày ở nơi riêng. Giữ cả gói game đã dùng. Không xóa dữ liệu trang. localhost và 127.0.0.1 có kho riêng.
 2. Ở hồ sơ thử riêng, vào game, mở **Nhập bản lưu**, chọn JSON, kiểm tra thời gian và tiền trước **Xác nhận thay thế**. Nếu khác, **Hủy**. Sau khi tải lại chọn **Tiếp tục**, kiểm tra vườn, đàn, xu, túi, kho và nhật ký. Cài đặt v1 lưu riêng máy. Không có đồng bộ hay gộp tiến trình.
 3. Khi lỗi, xuất dữ liệu lỗi trước. Đóng thẻ trùng, kiểm tra quyền và dung lượng. **Bản lưu liền trước** là bản luân phiên. **Bản trước khi thay thế** dùng để hoàn tác lần thay gần nhất, có thể bị thay ở lần nhập tiếp. Giữ JSON ngoài trình duyệt.
-4. Khi quay lại, xuất cả tiến trình mới nhất trước, dừng máy chủ, giữ nguyên kho gốc. Phục vụ trọn gói cũ trên cổng hoặc hồ sơ khác. Chỉ nhập bản tương thích đã sao lưu trước cập nhật. Bản 1.0.0 đọc Farm Retreat v1–6 và ghi world v6. Bản cũ có thể từ chối schema mới. Không sửa số phiên bản trong JSON. Nếu kiểm tra thất bại, dừng và mở lại gói mới ở địa chỉ ban đầu.
+4. Khi quay lại, xuất cả tiến trình mới nhất trước, dừng máy chủ, giữ nguyên kho gốc. Phục vụ trọn gói cũ trên cổng hoặc hồ sơ khác. Chỉ nhập bản tương thích đã sao lưu trước cập nhật. Phase 14 đọc bản lưu Farm Retreat v1–8 và ghi v8. Bản cũ có thể từ chối v8. Không sửa số phiên bản trong JSON. Nếu kiểm tra thất bại, dừng và mở lại gói mới ở địa chỉ ban đầu.

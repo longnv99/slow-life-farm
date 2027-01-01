@@ -1,3 +1,5 @@
+import { Atmosphere } from '../../src/world/atmosphere'
+import { resolve } from '../../src/core/environment'
 import { afterEach, expect, it, vi } from 'vitest'
 import { policy, parseForecast, conditions, readCache, region } from '../../src/core/meteo'
 import { WeatherService } from '../../src/core/weather'
@@ -285,4 +287,23 @@ it('11.6A distinguishes permission from locating and removes the listener on swi
   geo.mock.calls[0]![0](position)
   expect(service.mode).toBe('creative')
   expect(query).toHaveBeenCalledTimes(1)
+})
+
+it('Cabin 14 WMO storm light fades independently of the rain used for watering and fishing',()=>{
+  const sky = new Atmosphere()
+  const read = (code:number)=>{
+    const data = forecast()
+    data.current.weather_code=code
+    const local=conditions(parseForecast(data,now),now,region(data.timezone))
+    return resolve({...local,seed:808},local.minute)
+  }
+  const storm=read(95), rain=read(61)
+  expect(storm.water).toEqual(rain.water)
+  expect(storm.weather).toBe('rain')
+  sky.advance(storm,0)
+  expect(sky.value.storm).toBe(1)
+  sky.advance(rain,.01)
+  expect(sky.value.storm).toBeGreaterThan(.8)
+  sky.advance(rain,90)
+  expect(sky.value).toMatchObject({rain:1,storm:0})
 })

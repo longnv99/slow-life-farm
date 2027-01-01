@@ -1,5 +1,11 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D173 · Phase 14 · Cabin Overhaul
+
+[Phạm vi](phases/14-cabin-overhaul.md) · [Hướng dẫn](docs/PLAYING.vi.md#trong-nhà-gỗ--phase-14) · [Kiểm thử, video và so sánh](docs/evidence/14/README.md). Nền `27636e7`. Development PARTIAL, Release UNVERIFIED. Chủ dự án yêu cầu QA có lọc trong phiên này. Không dùng số đo SwiftShader để duyệt GPU.
+
+[World v8](docs/TECHNICAL.md#world-v8) đọc các bản cũ, giữ mã album và kiểm tồn kho cá. Xuất tệp từ bản cũ trước khi chơi nếu cần quay lui. Tệp nông trại không mang theo ảnh cục bộ và lựa chọn màu trên thiết bị. Cần kiểm điện thoại thật, báo thức khi trình duyệt hạn chế hẹn giờ, âm thanh và chuyển động camera ở tốc độ thực. Giữ gate 12B và các tồn đọng trước.
+
 ## D172 · Fishing Overhaul & Cabin Aquarium
 
 Sau PR #57, [chuyển động cá](docs/evidence/fishing-c/motion/README.md) dùng hướng đầu, nhịp lướt riêng và tránh nhau trước khi chạm. Để xem rõ, chọn cá vàng trong đàn đông trên Low rồi xem đàn neon, betta, cá chuột, cá đuối và cá rồng cùng bể. Trạng thái bơi chỉ tồn tại khi dựng hình. Cần thử 20 con trên điện thoại thật.

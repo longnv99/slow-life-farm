@@ -47,7 +47,7 @@ export function dateStamp(timestamp: number) {
 }
 
 export function stamp(photo: Print) {
-  return [display(photo.area), dateStamp(photo.timestamp), display(photo.weather)].join(' · ')
+  return [display(photo.area), dateStamp(photo.timestamp), display(photo.weather), photo.song && '♫ ' + photo.song.title].filter(Boolean).join(' · ')
 }
 
 const paths = {

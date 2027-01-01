@@ -93,12 +93,15 @@ function compress(surface:HTMLCanvasElement,quality:number) {
 
 // The displayed clock can be pinned, simulated or in a different time zone
 // from the device. Preserve its wall time even if the device travels later.
-export function metadata(area:string, env:EnvironmentSnapshot, now=Date.now()) {
+type NowPlaying = { playing:boolean; index:number; tracks:readonly { id:string; title:string }[] }
+export function metadata(area:string, env:EnvironmentSnapshot, now=Date.now(), radio?:NowPlaying) {
+  const track = radio?.playing && radio.tracks[radio.index]
   const zone = env.timezone || 'Asia/Ho_Chi_Minh'
   const parts = new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric'})
     .formatToParts(new Date(now))
   const part = (name:string) => Number(parts.find(p=>p.type===name)?.value)
-  return { area, timestamp:Date.UTC(part('year'),part('month')-1,part('day'),0,env.localMinute),
+  return { area, ...(track && { song: { id:track.id, title:track.title } }),
+    timestamp:Date.UTC(part('year'),part('month')-1,part('day'),0,env.localMinute),
     weather: env.rain ? 'Mưa' : env.fog ? 'Sương' : env.hot ? 'Nóng' : 'Khô' }
 }
 

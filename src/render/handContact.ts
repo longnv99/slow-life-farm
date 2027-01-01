@@ -32,6 +32,8 @@ export function fixtureReach(hand: Arm) {
     if (store) goal.set(id.endsWith('-1') ? .79 : -.79, 1.17, face * .099)
     else if (id === 'door') goal.set(entry.grip, 1.17, face * .104)
     else if (id === 'window') goal.set(-.67, .65, face * .099)
+    else if (id === 'picture-latch') goal.set(-.531, .59, -.08)
+    else if (id === 'nightstand') goal.set(0, .94, face * .03)
     else if (id === 'drawer') goal.set(0, .16, -.103 - (b.d / 2 - .06))
     else if (id === 'gate') goal.set(.7, .84, face * .189)
     else if (id === 'hearth') goal.set(.72 - .129 * Math.sin(rotation), .99 + .129 * Math.cos(rotation), .503)
@@ -82,7 +84,7 @@ export function fixtureReach(hand: Arm) {
     if (!weight) return
     const round = id === 'door' || id === 'hearth'
     const flat = id === 'drawer' || id === 'gate'
-    const tap = id === 'switch' || b.kind === 'lamp'
+    const tap = id === 'switch' || id === 'nightstand' || b.kind === 'lamp'
     const style: Grasp = far ? 'stroke' : tap ? 'point' : round ? 'round' : 'wrap'
     const close = ease((age - .027) / .06) * (1 - ease((age - Math.min(end, released)) / .107))
     const power = far ? .17 : round ? .88 : tap ? .7 : 1

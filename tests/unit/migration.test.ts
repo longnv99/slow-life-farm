@@ -11,7 +11,8 @@ import { debitFish, fishHistory, journalAction, record, total } from '../../src/
 import { adjust } from '../../src/inventory/items'
 import { trade } from '../../src/inventory/trade'
 import { decodeWorld, exportWorld, importWorld, maxSaveBytes, worldVersion } from '../../src/persistence/world'
-import { legacy, legacyCabin, legacyFish as ids } from '../legacy'
+import { storedWorld } from '../../src/persistence/fish'
+import { legacy, legacyAquarium, legacyCabin, legacyFish as ids } from '../legacy'
 import { worldV5 } from '../worldV5'
 
 const snapshot = (data: Farm) => ({ data, revision: 13, savedAt: 100, schemaVersion: worldVersion })
@@ -100,8 +101,8 @@ it.each([1, 2, 3, 4, 5])('07B v%i upgrades exactly once without changing the inp
   const raw = version === 5 ? structuredClone(worldV5.snapshot) : { ...snapshot(farm), schemaVersion: version, data: old }
   const original = structuredClone(raw)
   const result = decodeWorld(raw)
-  expect(worldVersion).toBe(7)
-  expect(result.schemaVersion).toBe(7)
+  expect(worldVersion).toBe(8)
+  expect(result.schemaVersion).toBe(8)
   if (version < 5) expect(result).toEqual(snapshot(farm))
   else {
     expect(result.data).toMatchObject(worldV5.snapshot.data)
@@ -242,6 +243,37 @@ it('Aquarium C migrates v6 without losing pending, legacy prices, album or eithe
   expect(trade(sold, {kind:'sell',id:'carp',quantity:1,confirmed:true}).ok).toBe(false)
   expect(releaseLegacy(sold,'carp',true).ok).toBe(false)
   expect(savedFish(releaseLegacy(f,'carp',true)).journal.carp?.releasedAfterKeep).toBe(1)
+})
+
+it('Cabin 14 migrates v7 stocks, packed specimens, album and journal exactly once', () => {
+  const f = createFarm()
+  const uid = stageCatch(f,'08.2',21)
+  f.inventory.salad = 2
+  f.storage.grilledFish = 1
+  f.homestead.recipes = ['salad','grilledFish']
+  const raw = storedWorld({ ...snapshot(legacyAquarium(f)), schemaVersion:7, albumId:'a'.repeat(32) })
+  const original = structuredClone(raw)
+  const migrated = importWorld(file(raw))
+  expect(migrated).toEqual({ ...snapshot(f), albumId:raw.albumId })
+  expect(raw).toEqual(original)
+  expect(importWorld(exportWorld(migrated))).toEqual(migrated)
+  const order = {kind:'cook',id:'searedFish',fish:'tilapia',uid,confirmed:true} as const
+  expect(prepare(f,{...order,confirmed:false}).ok).toBe(false)
+  expect(prepare(savedFish(actOnFish(f,uid,'bag','protect')),order).ok).toBe(false)
+  const cooked = savedFish(prepare(migrated.data,order))
+  expect(cooked.inventory).toMatchObject({searedFish:1,grilledFish:0,tilapia:0})
+  expect(cooked.journal.tilapia?.byForm?.['08.2']?.consumed).toBe(1)
+  expect(prepare(cooked,order).ok).toBe(false)
+  for (const key of ['inventory','storage'] as const) {
+    const extra = structuredClone(raw)
+    extra.data[key].hotMilk = 0
+    expect(()=>decodeWorld(extra)).toThrow()
+    const missing = structuredClone(raw)
+    delete missing.data[key].salad
+    expect(()=>decodeWorld(missing)).toThrow()
+  }
+  raw.data.homestead.recipes.push('searedFish')
+  expect(()=>decodeWorld(raw)).toThrow()
 })
 
 it('Aquarium C prices/locks one UID through transfers, cancellation, permanent actions and reload', () => {

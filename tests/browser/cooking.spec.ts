@@ -6,7 +6,7 @@ import { openAtPorch, porch, controls, measureScene, snapshot, trackScene, walk 
 
 function pantry() {
   const f = createFarm()
-  Object.assign(f.inventory, {lettuce:2,tomato:2,egg:2,carp:1,tilapia:1,carrot:2,potato:2})
+  Object.assign(f.inventory, {lettuce:2,tomato:2,egg:3,carp:1,tilapia:1,carrot:2,potato:3,pumpkin:1,milk:2,strawberry:3})
   for (const id of ['carp','tilapia'] as const)
     f.journal[id] = { count:2, kept:2, consumed:0, sold:1, cm:35,kg:1 }
   return f
@@ -34,8 +34,8 @@ const meal = (page:Page) => page.locator('.meal-hud')
 
 for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () => {
   test.use({hasTouch:touch,isMobile:touch,viewport:touch ? {width:844,height:390} : {width:1366,height:768}})
-  test('07C LIFE-03 LIFE-05 H09 H10 H11 four dishes, cancel, taste and reload',async ({page},info) => {
-    test.setTimeout(110000)
+  test('07C LIFE-03 LIFE-05 H09 H10 H11 twelve dishes, cancel, taste and reload',async ({page},info) => {
+    test.setTimeout(190000)
     await trackScene(page)
     const errors = await openAtPorch(page,pantry())
     const pick = (name:string) => touch ? button(page,name).tap() : button(page,name).click()
@@ -64,7 +64,7 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
         await shot('fish-menu')
       }
       await pick('Nấu món này')
-      if (id==='grilledFish') await pick('Xác nhận')
+      if (id==='grilledFish' || id==='searedFish') await pick('Xác nhận')
       await expect(meal(page)).toContainText(meals[id].verb)
       await page.waitForTimeout(meals[id].seconds*510)
       await shot(id)
@@ -85,10 +85,10 @@ for (const touch of [false,true]) test.describe(touch ? 'touch' : 'desktop', () 
     await expect(button(page,'Mở túi đồ')).toBeVisible()
     await porch(page)
     const after = (await snapshot(page))!.data
-    expect(after.inventory).toMatchObject({salad:1,grilledFish:1,friedEgg:0,vegetableSoup:1,egg:1,carp:0,tilapia:1})
+    expect(after.inventory).toMatchObject({salad:1,grilledFish:1,friedEgg:0,vegetableSoup:1,egg:1,carp:0,tilapia:0,searedFish:1})
     expect(after.homestead.recipes).toEqual(recipes)
     expect(after.journal.carp).toEqual({...before.journal.carp,consumed:1})
-    expect(after.journal.tilapia).toEqual(before.journal.tilapia)
+    expect(after.journal.tilapia).toEqual({...before.journal.tilapia,consumed:1})
     await walk(page,'w',-4.8,touch)
     await walk(page,'a',-9.85,touch)
     await controls(page,touch)(-10,-2.3,1.2)
@@ -119,7 +119,7 @@ test('07C H09 H10 missing ingredients, pause, reload mid-action and aborted save
   const act = await visit(page)
   await act()
   await expect(button(page,'Nấu món này')).toBeDisabled()
-  await expect(page.locator('.kitchen')).toContainText('Thiếu 1')
+  await expect(page.locator('dialog.cook')).toContainText('Thiếu 1')
   await page.screenshot({path:info.outputPath('missing.png')})
   for (const [width,height] of [[390,844],[667,375],[1024,768],[1920,1080]] as const) {
     await page.setViewportSize({width,height})
@@ -192,7 +192,6 @@ test('07C H10 first and repeated cooking @performance',async ({page},info) => {
     await button(page,'Súp rau').click()
     const samples = measureScene(page,5100)
     await button(page,'Nấu món này').click()
-    await button(page,'Xác nhận').click()
     await expect(meal(page)).toContainText('+1 vào túi')
     const stats = await samples
     console.log(pass,stats)

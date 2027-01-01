@@ -19,12 +19,13 @@ import { befriend, catCare, type CatAction } from '../companion/bond'
 import type { Pose } from '../world/navigation'
 import { Contacts, type Intent } from '../world/contact'
 import { bodies, generator, type Body } from '../world/layout'
-import { Fixtures, radioBody, windowTea } from '../world/fixtures'
+import { diningChairs } from '../world/cabin'
+import { Fixtures, radioBody, windowTea, memoryWall } from '../world/fixtures'
 import { prepare, type Serving, type MealOrder } from './cooking'
 import { Decor, type Ornament } from '../world/decor'
 import { meals } from './homestead'
 
-type Panel = 'aquarium' | 'cat' | 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor'
+type Panel = 'library' | 'wall' | 'aquarium' | 'cat' | 'radio' | 'shop' | 'storage' | 'kitchen' | 'decor'
 
 export type Effect = {
   id: string
@@ -45,6 +46,8 @@ export class FarmSession {
   }
   pickFish?: (x: number, y: number) => string | undefined
   selectedFish = ''
+  followFish = false
+  tankGesture?: 'feed' | 'tap'
   trueSize = false
   tankLight: 'auto' | 'day' | 'night' = 'auto'
   catNotice = ''
@@ -238,7 +241,7 @@ export class FarmSession {
     this.decor.layout(this.farm.homestead.decorations)
     for (const b of this.decor.targets) out.push(b)
     for (const b of this.obstacles) out.push(b)
-    out.push(radioBody, windowTea) // Pickable on the seat, no extra floor collisions.
+    out.push(radioBody, windowTea, memoryWall, this.fixtures.pictureLatch) // Pickable on the seat, no extra floor collisions.
     return out
   }
 
@@ -475,12 +478,20 @@ export class FarmSession {
 
   serving?: Serving
 
+  get diningSeat() {
+    const rest = this.fixtures.rest
+    if (!rest || rest.leaving || this.fixtures.drink) return
+    if (rest.body.id === 'woven' || diningChairs.some(chair => chair.id === rest.body.id)) return rest.body
+  }
+
   startMeal(preview: Farm, order: MealOrder) {
+    const seat = this.diningSeat
+    if (this.fixtures.rest && (!seat || order.kind !== 'enjoy')) return false
     const fromDish = this.serving?.phase === 'served' && this.serving.order.kind === 'cook' &&
       order.kind === 'enjoy' && this.serving.order.id === order.id
     if (!this.writable || this.inventoryPending || preview !== this.farm || (this.serving && !fromDish) ||
         !prepare(preview, order).ok) return false
-    this.serving = { order: { ...order }, fromDish, elapsed: 0, phase: 'active',
+    this.serving = { order: { ...order }, ...(seat && {seat}), fromDish, elapsed: 0, phase: 'active',
       duration: order.kind === 'cook' ? meals[order.id].seconds : 2.4 }
     this.notify()
     return true

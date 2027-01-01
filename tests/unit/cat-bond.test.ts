@@ -3,11 +3,11 @@ import { catCare, strayCat } from '../../src/companion/bond'
 import { storage } from '../../src/config'
 import { createFarm, type Farm } from '../../src/farm/farm'
 import { FarmSession } from '../../src/farm/session'
-import { decodeWorld, exportWorld, importWorld } from '../../src/persistence/world'
+import { decodeWorld, exportWorld, importWorld, worldVersion } from '../../src/persistence/world'
 import { legacyCabin } from '../legacy'
 import { worldV5 } from '../worldV5'
 
-const snapshot = (data: unknown) => ({ schemaVersion: 7, savedAt: 1, revision: 7, data })
+const snapshot = (data: unknown) => ({ schemaVersion: worldVersion, savedAt: 1, revision: 7, data })
 const file = (data: unknown) => JSON.stringify({ game: storage.world, snapshot: snapshot(data) })
 
 it('13.1 cat reads v1.0.0 without writing or changing a pending catch, stocks or progress', () => {
@@ -17,7 +17,7 @@ it('13.1 cat reads v1.0.0 without writing or changing a pending catch, stocks or
   delete legacy.cat
   const source = { ...snapshot(legacy), schemaVersion: 6 }
   const migrated = decodeWorld(source)
-  expect(migrated).toEqual({ ...source, schemaVersion: 7, data: { ...old, cat: strayCat() } })
+  expect(migrated).toEqual({ ...source, schemaVersion: worldVersion, data: { ...old, cat: strayCat() } })
   expect(source.data).not.toHaveProperty('cat')
   expect(importWorld(JSON.stringify({ game: storage.world, snapshot: source }))).toEqual(migrated)
   expect(importWorld(exportWorld(migrated))).toEqual(migrated)

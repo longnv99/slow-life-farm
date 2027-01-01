@@ -116,8 +116,8 @@ export function Player({radio,close,low}:Props & {close:()=>void;low:boolean}) {
   </dialog>
 }
 
-export function Relax({radio,input,open,camera,sipping,dialog,seatCat,stroking}:Props & {
-  seatCat:boolean; stroking:boolean; camera:()=>void
+export function Relax({radio,options,input,open,camera,sipping,dialog,seatCat,stroking}:Props & {
+  options:React.ReactNode; seatCat:boolean; stroking:boolean; camera:()=>void
   input:Input; open:()=>void; sipping:boolean; dialog:boolean
 }) {
   const root=useRef<HTMLDivElement>(null)
@@ -191,6 +191,11 @@ export function Relax({radio,input,open,camera,sipping,dialog,seatCat,stroking}:
         <kbd className="keyboard">{keyName(keys.slot1)}</kbd>
       </button>
       {!dialog && track && <Toggle radio={radio} active={playing || pending}/>}
+    </div>
+    <div className="seat-options">
+      {options}
+      <button disabled={sipping || stroking} onClick={()=>input.send('coffee')}>{t('Cà phê')}</button>
+      <button disabled={sipping || stroking} onClick={()=>input.send('cocoa')}>{t('Cacao')}</button>
     </div>
     <div className="relax-actions">
       <button data-testid="seat-camera" disabled={sipping || stroking} onClick={camera} aria-label={t('Máy ảnh')}>

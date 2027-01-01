@@ -1,7 +1,14 @@
 import type { Farm } from '../src/farm/farm'
 export const legacyFish = ['tilapia', 'carp', 'grass', 'trout'] as const
+export function legacyAquarium(f: Farm) {
+  const old = structuredClone(f)
+  for (const stock of [old.inventory, old.storage])
+    for (const id of ['bakedPotato','pumpkinSoup','strawberryMilk','strawberryJam','eggRoll','searedFish','hotMilk','fruitSalad'])
+      delete stock[id]
+  return old
+}
 export function legacyCabin(f: Farm) {
-  const old: Partial<Farm> = structuredClone(f)
+  const old: Partial<Farm> = legacyAquarium(f)
   delete old.specimens
   delete old.fishHistory
   for (const stock of [old.inventory!, old.storage!])

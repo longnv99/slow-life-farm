@@ -2,6 +2,10 @@
 
 Đọc [handover](../PROJECT_HANDOVER.md), [tiến độ và bằng chứng](PROGRESS.md), [audit](PROJECT_AUDIT.md) và [gate](ACCEPTANCE.md). Thứ tự dưới đây là dependency triển khai. Mỗi lần chỉ thực hiện phần được giao và dừng. DONE của cha đòi mọi bước con và gate tích hợp. Một lượt kiểm toán tài liệu không mở phase gameplay.
 
+## Sau v1.0.0 · 14
+
+[Cabin Overhaul](../phases/14-cabin-overhaul.md) kế thừa 07A–D, 08, 11.7B/C, 13.1, 13.2, 13.6 và bể cá sau PR #58. [D173](DECISIONS.md#d173) giữ riêng lựa chọn nội thất, album và kho. Xem [phần còn phải kiểm](evidence/14/README.md).
+
 ## Sau v1.0.0 · 13.6
 
 [Biển và gỗ ngoại thất](../phases/13.6-rustic-wood-signage.md) kế thừa đèn 13.4 và bến câu sau PR #53 (13.5). [D171](DECISIONS.md#d171) giới hạn công việc ở renderer, ảnh đối chứng và QA có lọc.

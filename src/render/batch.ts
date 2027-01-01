@@ -200,6 +200,7 @@ export class Batch {
     const finishTimber: Material['onBeforeCompile'] = shader => {
       shader.uniforms.damp = wetness ?? { value:0 }
       shader.uniforms.lanternLevels = light?.lanternLevels ?? { value:[0,0,0,0] }
+      shader.uniforms.cabinLight = light?.cabinLight ?? {value:[0,1,0,0]}
       shader.uniforms.room = light?.room ?? { value: [0,0,0,0] }
       shader.uniforms.dayRay = light?.uniforms.sun ?? { value: [0,1,-1] }
       shader.uniforms.conditions = light?.uniforms.skyState ?? { value:[0,1,0,0] }
@@ -235,7 +236,7 @@ export class Batch {
         }
         vMapUv = cut*vec2(.42,.84) + offset;
         exposed = exposure;`)
-      shader.fragmentShader = 'varying vec2 milling; uniform vec3 dayRay; uniform vec4 conditions; uniform vec4 room, lanternLevels; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
+      shader.fragmentShader = 'varying vec2 milling; uniform vec3 dayRay; uniform vec4 conditions; uniform vec4 room, lanternLevels,cabinLight; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
         shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           roughnessFactor += (.63 - sampledDiffuseColor.g)*.19;
           // Reuse the linear pine sample. More open pores and stronger latewood
@@ -308,7 +309,7 @@ export class Batch {
             // falloff keeps the apron legible without another light or pass.
             vec2 windowGap = vec2(max(0.,abs(timber.x-(${(picture.left+picture.right)/2}))-1.68),1.94-timber.z);
             vec2 doorGap = vec2(timber.x-${entry.x},1.84-timber.z);
-            float spill = (room.x+.24*room.y)/(1.+1.32*dot(windowGap,windowGap))
+            float spill = cabinLight.y*(room.x+.24*room.y)/(1.+1.32*dot(windowGap,windowGap))
               + room.x*(.56+.37*openingsLight.x)/(1.+dot(doorGap,doorGap));
             float envelope = 1.-smoothstep(2.82,3.61,timber.y);
             totalEmissiveRadiance += vec3(1.,.54,.23)*diffuseColor.rgb*spill*envelope*(.83-.54*room.z);
@@ -316,7 +317,7 @@ export class Batch {
             vec3 offset = abs(timber-vec3(3.58,2.57,1.51));
             float bulb = float(all(lessThan(offset,vec3(.12,.16,.12))));
             float halo = 1./(1.+dot(offset,offset)*5.);
-            totalEmissiveRadiance += vec3(1.,.46,.12)*room.x*(bulb*3.3+diffuseColor.rgb*halo*1.78);
+            totalEmissiveRadiance += vec3(1.,.46,.12)*lanternLevels.x*(bulb*3.3+diffuseColor.rgb*halo*1.78);
             float corner = smoothstep(.0,.38,abs(timber.z-1.918));
             diffuseColor.rgb *= .69+.31*max(corner,smoothstep(0.,.45,timber.y));
           }
@@ -356,18 +357,20 @@ export class Batch {
               if (cabin) {
                 vec2 sill = pos+vec2(${-sash.x},-4.);
                 bounce += vec3(.56,.73,1.)*room.w*(.06+.39*room.z)/(1.+dot(sill,sill));
+                vec3 reading=timber-vec3(4.23,1.09,9.43);
+                bounce += vec3(1.,.49,.14)*cabinLight.z*1.43/(.58+dot(reading,reading));
                 vec3 fire = timber-vec3(${chimney.x-.94},.86,${chimney.z});
                 bounce += vec3(1.,.39,.11)*room.y*.65/(1.+.42*dot(fire,fire));
                 // Low-frequency window fill and a filtered projection of
                 // the muntins onto the floor. Follow sun, porch and cloud
                 // cover even when the shadow map cannot resolve 35 mm bars.
                 vec2 windowGap = vec2(timber.x-(${(picture.left+picture.right)/2}),timber.z-2.);
-                bounce += vec3(.98,.93,.87)*room.z*1.29/(1.+.185*dot(windowGap,windowGap));
+                bounce += vec3(.98,.93,.87)*room.z*cabinLight.y*1.29/(1.+.185*dot(windowGap,windowGap));
                 // A soft sky reflection on the floor follows the opening
                 // even when the direct sun is above the overhang.
                 if (abs(timber.y)<.04) {
                   vec2 glow = vec2(windowGap.x-.14*windowGap.y,windowGap.y-1.15);
-                  bounce += vec3(1.05,.94,.83)*room.z/(1.+dot(glow,glow)*.39);
+                  bounce += vec3(1.05,.94,.83)*room.z*cabinLight.y/(1.+dot(glow,glow)*.39);
                 }
                 if (abs(timber.y)<.04 && dayRay.z<-.01) {
                   vec2 ray = dayRay.xy/(-dayRay.z);
@@ -381,7 +384,7 @@ export class Batch {
                   float grid = min(dividers.x,min(dividers.y,dividers.z));
                   float bars = smoothstep(.0,.035+blur,grid)*smoothstep(.0,.049+blur,abs(at.y-${picture.rail}));
                   float dapple = .8+.2*sin(11.*at.x+sin(7.*at.y))*sin(23.*at.y+at.x*5.);
-                  bounce += vec3(3.37,2.20,1.38)*bars*pane*dapple*conditions.x*(1.-conditions.y);
+                  bounce += vec3(3.37,2.20,1.38)*cabinLight.y*bars*pane*dapple*conditions.x*(1.-conditions.y);
                 }
                 bounce += vec3(1.,.605,.31)*room.x*(.18+.27*foot)/(1.+.046*dot(pos,pos));
               }
@@ -392,11 +395,12 @@ export class Batch {
     // Grazing angles catch the sky while plants remain visible straight through the pane.
     const finishGlass: Material['onBeforeCompile'] = shader => {
       shader.uniforms.damp = wetness ?? { value:0 }
+      shader.uniforms.cabinLight = light?.cabinLight ?? {value:[0,1,0,0]}
       shader.uniforms.rainGlass = light?.glass ?? { value:[0,1,1] }
       shader.uniforms.lightState = light?.uniforms.skyState ?? { value:[1,0,0,0] }
       shader.vertexShader = 'varying vec3 pane; varying vec3 paneNormal;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', '#include <begin_vertex>\npane = (instanceMatrix*vec4(position,1.)).xyz; paneNormal = normalize(mat3(instanceMatrix)*normal);')
-      shader.fragmentShader = 'uniform vec3 rainGlass; uniform vec4 lightState; varying vec3 pane; varying vec3 paneNormal; uniform float damp;\n' + shader.fragmentShader.replace(
+      shader.fragmentShader = 'uniform vec3 rainGlass; uniform vec4 lightState,cabinLight; uniform mat4 modelMatrix; varying vec3 pane; varying vec3 paneNormal; uniform float damp;\n' + shader.fragmentShader.replace(
         '#include <opaque_fragment>',
         `
         float edge = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0);
@@ -406,7 +410,18 @@ export class Batch {
         outgoingLight += vec3(.036,.077,.085)*skyBand;
         diffuseColor.a += edge*.31 + skyBand*.038;
         if (abs(pane.z-${picture.z}.)<.01 && pane.x>${picture.left} && pane.x<${picture.right}) {
+          if(pane.x>-2.89 && pane.x<-2.89+1.26*cabinLight.x && pane.y<2.71) discard;
           diffuseColor.a = .032+.34*edge;
+          // Virtual images of the pendant and lamp, mirrored about the glass.
+          vec3 reflected=normalize(cameraPosition-(modelMatrix*vec4(pane,1.)).xyz);
+          if(reflected.z>0.){
+            vec2 h=pane.xy-reflected.xy*3.84/max(.01,reflected.z)-vec2(-1.73,2.26);
+            vec2 b=pane.xy-reflected.xy*2.006/max(.01,reflected.z)-vec2(-4.46,2.16);
+            vec2 n=pane.xy-reflected.xy*7.43/max(.01,reflected.z)-vec2(4.23,1.09);
+            float glow=cabinLight.w*(1./(1.+5.*dot(h,h))+1./(1.+19.*dot(b,b)))+cabinLight.z/(1.+14.*dot(n,n));
+            outgoingLight+=vec3(1.,.56,.19)*glow;
+            diffuseColor.a+=.31*glow;
+          }
           // World-space beads on the fixed picture glass only. Leave the
           // line of sight to the dock clear. Low uses the static layer.
           float side = smoothstep(.26,.89,abs(pane.x+.70));

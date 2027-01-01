@@ -46,6 +46,14 @@
 - [FarmSession.step](../src/farm/session.ts) nhận snapshot hoặc Weather cũ. AI dùng night/rain. Cây nhận weather ở xung farm. Water dùng cho angle được giữ từ đầu tick, kể cả khi chọn mẫu khác trước khi [Interaction](../src/world/interaction.ts) xử lý lệnh. Vẫn hỗ trợ đối số Water tường minh. Chốt loài và thời gian chờ tại điểm rơi, chốt mẫu và lực tại Bite theo [FISHING](FISHING.md). Giữ nguyên FSM, schema, hàng ghi và giao dịch.
 - [Surroundings](../src/world/surroundings.ts) chỉ đọc cờ mưa. Không phát sinh thêm bộ hạt, nguồn âm, timer hay listener. [Quy ước mock](TIME_WEATHER.md) và [kiểm chứng](evidence/08A/README.md). 08B thay nguồn mặc định. Ánh sáng và mixer ở 08C–D.
 
+<a id="world-v8"></a>
+
+## Phase 14 · World v8 và món ăn
+
+[Decoder](../src/persistence/world.ts) cố định danh sách hàng v6 và v7 độc lập với [12 công thức](LIFE_ECONOMY.md). Khi đọc v7, giải mã cá, kiểm danh sách món đã biết và đủ khóa cũ ở từng ngăn, rồi thêm tám mã món mới với số lượng 0. Giữ nguyên album, cá thể, tiến độ và revision. Cả hai món cá dùng cùng giao dịch xác nhận một cá thể và tăng `consumed` đúng một lần. Giữ bản xuất cũ để quay về bản game chỉ đọc đến v7.
+
+[Phiên](../src/farm/session.ts) giữ ghế ăn trong bộ nhớ đến khi hoàn tất hoặc hủy. [Tương tác](../src/world/interaction.ts) kiểm ghế thay cho đích bếp khi ngồi ăn. [Cảnh bếp](../src/render/kitchen.ts) dùng cùng rig tay khi nấu và dùng bữa, gộp chi tiết từng món mới thành một mesh, đặt món bên cạnh khay trà và giữ nguyên vị trí ra ghế.
+
 <a id="world-v7"></a>
 
 ## D172 · World v7 và bể C

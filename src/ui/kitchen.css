@@ -26,3 +26,24 @@ main:has(.meal-hud) :is(.actions,.aim,.feedback,.stick,.supplies) {visibility:hi
  .ingredient {padding:10px 0}
  .dishes button {padding:4px}
 }
+
+/* Both columns stay usable when a long recipe list or fish warning scrolls. */
+dialog.cozy.cook .menu.pages {
+  grid-template-rows:minmax(0,1fr);overflow:hidden;
+}
+dialog.cozy.cook .menu.pages>:is(section,.dishes) {
+  min-height:0;align-self:stretch;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;padding:6px;scroll-padding:6px;
+}
+dialog.cozy.cook .menu section>* {flex-shrink:0}
+dialog.cozy.cook .dishes button {overflow-wrap:anywhere;height:auto}
+@media(max-width:625px) {
+  dialog.cozy.cook .menu.pages {grid-template-rows:minmax(0,2fr) minmax(0,3fr)}
+}
+main .card.dining {width:min(270px,34vw);padding:9px}
+main .dining select {
+  width:100%;border:1px solid #af8c56;border-radius:13px;padding:4px 10px;
+  font:inherit;color:inherit;background:#fff5dc;min-height:44px;
+}
+main .card.dining>button {margin-top:6px;min-height:44px}
+main .dining .dish {width:47px;height:36px;flex:none}

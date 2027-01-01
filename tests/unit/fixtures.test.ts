@@ -733,3 +733,81 @@ it('VA-09 H12–14 the movable flower tray rests on the floor at each D120 socke
     expect(room.flowers.rotation.y).toBe(yaw)
   }
 })
+
+it('Cabin 14 isolates lamp switches, steadies the sash and cools embers after the fire goes out',()=>{
+  const {f}=scene(), p=front()
+  f.automatic=0
+  f.lights.set('room-light','on')
+  expect(f.brightness('porch-light')).toBe(0)
+  expect(f.brightness('nightstand')).toBe(0)
+  f.glassOpen=f.curtains=true
+  f.stoke()
+  for(let i=0;i<5;i++) f.stoke()
+  expect(f.logs).toBe(3)
+  f.room(1,{x:-2.25,z:2.5})
+  expect(f.draft).toBeGreaterThan(.8)
+  expect(f.draw).toBeGreaterThan(.95)
+  f.fire=false
+  f.room(2,p)
+  expect(f.warmth).toBeLessThan(.01)
+  expect(f.embers).toBeGreaterThan(.5)
+  f.room(90,p)
+  expect(f.logs).toBe(0)
+})
+
+it('Cabin 14 has reachable shelf, wall, glass and nightstand targets with the original capsule',()=>{
+  const {s}=scene()
+  for(const [id,x,z,yaw,pitch] of [
+    ['library',-3.16,4.13,.54,.04],['wall',1.35,8.64,2.707,.4],
+    ['picture-latch',-2.15,4.4,0,.01],['nightstand',3.95,8.2,-2.92,-.44],
+  ] as const){
+    const p={...homePose(),x,z,yaw,pitch}
+    expect(walkable(x,z,s.obstacles),id).toBe(true)
+    for(const touch of [true,false]) expect(targetAt(p,s.targets(),touch)?.id,id).toBe(id)
+  }
+})
+
+it('Cabin 14 sofa lean and blanket release on a safe exit, preferences reject corrupt indices',()=>{
+  const {f,s}=scene(),p={...homePose(),x:2.49,z:7.03,yaw:0,pitch:-.82}
+  const b=bodies.find(b=>b.id==='sofa')!
+  expect(f.use(b,p,[],1)).toBe('')
+  f.blanket=f.reclined=true
+  f.step(1,1,p,[],true)
+  const eye={...p,y:land.level+player.eye}
+  f.view(eye,false)
+  expect(eye.z).toBeGreaterThan(b.z)
+  expect(f.cover).toBeGreaterThan(.95)
+  f.leave(p,true)
+  expect(f.blanket || f.reclined).toBe(false)
+  expect(walkable(p.x,p.z,s.obstacles)).toBe(true)
+  for (const n of [-1,4,NaN,.3]) expect(f.customize('sofa',n)).toBe(false)
+  expect(f.style.sofa).toBe(0)
+})
+
+it('Cabin 14 opens both hems clear of the picture window and closes them without a centre gap',()=>{
+  const {f}=scene(), model=furniture()
+  const mesh=model.group.getObjectByName('picture curtains') as import('three').Mesh
+  const pos=mesh.geometry.getAttribute('position')
+  const centre=(picture.left+picture.right)/2
+  const gap=()=>Math.min(...Array.from({length:pos.count},(_,i)=>Math.abs(pos.getX(i)-centre)))
+  model.update(f,undefined,true)
+  expect(gap()).toBeGreaterThan(1.5)
+  f.curtains=true
+  model.update(f,undefined,true)
+  expect(gap()).toBeLessThan(.025)
+  f.curtains=false
+  f.room(2,front())
+  model.update(f)
+  expect(gap()).toBeGreaterThan(1.5)
+})
+
+it('Cabin 14 HUD distinguishes the room from the porch and both sides of the outside walls',()=>{
+  const {i}=scene()
+  const at=(x:number,z:number)=>i.hud({...front(),x,z}).inside
+  expect(at(2.18,1.94)).toBe(false)
+  expect(at(2.18,2.1)).toBe(true)
+  expect(at(-5.3,5)).toBe(false)
+  expect(at(5.3,5)).toBe(false)
+  expect(at(0,10.4)).toBe(false)
+  expect(at(.1,8.2)).toBe(true)
+})

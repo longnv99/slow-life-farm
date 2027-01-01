@@ -37,7 +37,8 @@ const moves = {
 
 // All changes (including the finished dish) are staged against one snapshot.
 // No generic quantity order is allowed to debit a known individual.
-export function actOnFish(farm: Farm, uid: string, from: FishPlace, action: FishAction | 'cook', confirmed = false): Result {
+export function actOnFish(farm: Farm, uid: string, from: FishPlace, action: FishAction | 'cook',
+  confirmed = false, dish: 'grilledFish' | 'searedFish' = 'grilledFish'): Result {
   const f = farm.specimens.find(item => item.uid === uid)
   if (!f || f.location !== from) return deny('Giao dịch đã thay đổi')
   const favorite = action === 'protect'
@@ -53,7 +54,7 @@ export function actOnFish(farm: Farm, uid: string, from: FishPlace, action: Fish
   const permanent = location === 'consumed' || location === 'sold' || location === 'releasedAfterKeep'
   if (permanent && f.favorite) return deny('Cá đang được bảo vệ')
   if (permanent && !confirmed) return deny('Hãy xác nhận trước')
-  if (action === 'cook' && !getForm(f.formId).grill) return deny('Chỉ chọn cá phù hợp để nướng')
+  if (action === 'cook' && !getForm(f.formId).grill) return deny('Chỉ chọn cá phù hợp để nấu')
   const next = { ...f, location }
   const specimens = permanent ? farm.specimens.filter(item => item !== f)
     : farm.specimens.map(item => item === f ? next : item)
@@ -63,7 +64,7 @@ export function actOnFish(farm: Farm, uid: string, from: FishPlace, action: Fish
   }
   const id = getSpecies(f.speciesId).key
   const inventory = adjust(farm.inventory, { [id]: from === 'bag' ? -1 : 1,
-    ...(action === 'cook' ? { grilledFish: 1 } : {}) })
+    ...(action === 'cook' ? { [dish]: 1 } : {}) })
   if (!inventory) {
     if (action === 'cook') return deny('Túi đầy · Cần thêm một ô để cất món')
     return deny(from === 'storage' ? 'Túi đầy · Đồ vẫn ở trong kho' : 'Túi đầy')

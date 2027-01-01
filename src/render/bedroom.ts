@@ -1,4 +1,5 @@
 import type { Mesh } from 'three'
+import { memoryWall } from '../world/fixtures'
 import { ease, fold, pressure, push, settle, touchTime } from '../world/wake'
 import { bedside, dresser, mattress } from '../world/cabin'
 import { body, dark, oak, honey, flax, cream, brass, half, type Workshop, type V } from './workshop'
@@ -46,6 +47,24 @@ export function bedroom(a:Workshop) {
     a.rod(brass,night.x,.203+.24*i,night.z-.298,.031,.064,half)
   }
   a.lamp(night.x,.645,night.z,.214)
+  // Permanent rails and hanging cord share the cabin batches. Empty albums
+  // require no extra textures or draws and remain usable offline.
+  const wall = memoryWall, cy = wall.base!+wall.h/2
+  board('#90603a',wall.x,cy,9.848,wall.w,wall.h,.072)
+  for (const side of [-1,1]) {
+    board(dark,wall.x,cy+side*.525,9.797,1.66,.07,.063)
+    board(honey,wall.x,cy+side*.487,9.787,1.54,.016,.036)
+    board(oak,wall.x+side*.795,cy,9.797,.07,.997,.063)
+    a.rod(brass,wall.x+side*.79,cy+.52,9.761,.019,.015,half)
+    a.rod(brass,wall.x+side*.79,cy-.52,9.761,.019,.015,half)
+  }
+  a.curve(flax,.006,[[wall.x-.77,cy+.416,9.782],[wall.x,cy+.353,9.782],[wall.x+.77,cy+.416,9.782]])
+  for (let i=-2;i<=2;i++) {
+    const py = cy+.353+.011*i*i
+    a.box(honey,wall.x+i*.289,py,9.742,.026,.102,.025,0,0,i*.16)
+    a.box(brass,wall.x+i*.289,py,9.728,.03,.009,.006,0,0,i*.16)
+  }
+
   // Pressed sprigs between a pair of narrow rails.
   for(let j=0;j<2;j++) {
     const cx=x-.34+j*.68

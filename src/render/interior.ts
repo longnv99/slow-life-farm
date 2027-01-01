@@ -1,3 +1,5 @@
+import { dyes, softGoods, sunDust } from './comfort'
+import type { Fixtures } from '../world/fixtures'
 import { cushions, denim } from './windowSeat'
 import { receiver } from './radio'
 import { parlor } from './parlor'
@@ -41,20 +43,7 @@ function readingNook(a:Workshop) {
 
   a.rod(dark,x,head+.105,2.34,.023,w+.56,0,half)
   for(const s of [-1,1]) {
-    const side = x+s*(w/2-.128)
-    const fold = (u:number,v:number):V=>{
-      const pull = Math.exp(-((v-.317)**2)*14)
-      const wave = Math.sin(33*u+v*.66)
-      return [side+s*((u-.5)*(.64-.44*pull)+.096*pull),.114+v*3.01+.026*wave*(1-v),
-        2.332+.091*wave*(1-.64*pull)+.039*Math.sin(12*u)-.035*v]
-    }
-    cloth.sheet('#efd5ad',44,20,.68,3.01,fold)
-    for(let j=0;j<7;j++){
-      const [cx]=fold(j/6,1)
-      a.ring(brass,cx,3.139,2.34,.041,.008,0)
-    }
-    for(let i=0;i<3;i++) a.curve(honey,.012,[[side-.05,1.1+i*.015,2.285],
-      [side+s*.096,1.028+i*.015,2.45],[side+s*.244,1.103+i*.015,2.37]])
+    for(let j=0;j<7;j++) a.ring(brass,x+s*(w/2-.56+j*.105),3.139,2.34,.041,.008,0)
   }
   const rack = body('library')
   board(dark,rack.x,1.5,2.211,rack.w,2.94,.064)
@@ -88,6 +77,7 @@ export function interior(parent:Group,map:Texture|null) {
   const group = new Group(), a = new Workshop(), textile=linen()
   group.name='cabin interior'
   parent.add(group)
+  const drapes=softGoods(group,textile), dust=sunDust(group)
   readingNook(a)
   const {dial,tune}=receiver(a,group)
   dining(a)
@@ -117,39 +107,86 @@ export function interior(parent:Group,map:Texture|null) {
   fittings.material.metalness=.29
   fittings.material.roughness=.45
   const radiance={ value:new Vector4() }
-  for (const m of [wood,cloth,paint,fittings,quilt,rug,legs]) windowLight(m.material,radiance,m===cloth)
+  const accent={value:new Vector4()}
+  const finishes = {sofa:{value:dyes[0]!}, print:{value:dyes[0]!}, leaf:{value:dyes[0]!}, glaze:{value:dyes[0]!}}
+  for (const m of [wood,cloth,paint,fittings,quilt,rug,legs])
+    windowLight(m.material,radiance,accent,finishes,m===cloth ? 'cloth' : m===paint ? 'paint' : 'base')
   const bulb=a.bulbs.finish(group)
   for (const mesh of [wood,cloth,quilt,paint,fittings,bulb,legs])
     packCabin(mesh.geometry,mesh===wood || mesh===cloth || mesh===quilt || mesh===legs)
-  bulb.material.emissive.set('#ffab40')
-  function illuminate(level:number, distance:number,day:number,fire:number,sit:number) {
-    radiance.value.set(level,day,fire,sit)
+  bulb.material.onBeforeCompile=shader=>{
+    shader.uniforms.shades=accent
+    shader.vertexShader='varying float atBed;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\natBed=step(8.,position.z);')
+    shader.fragmentShader='varying float atBed; uniform vec4 shades;\n'+shader.fragmentShader.replace(
+      '#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=mix(shades.w,shades.x,atBed);')
+  }
+  function illuminate(f:Fixtures,level:number,distance:number,day:number,sit:number,steady:boolean,low:boolean,
+      sky?:{elevation:number;west:number;cloud:number;rain:number;windMps:number;storm:number}) {
     group.visible=distance<29
-    bulb.material.emissiveIntensity=level*1.32
+    if (!group.visible) return
+    const {style}=f
+    const sun=sky ? day*(1-sky.cloud)*(1-sky.elevation) : 0
+    const storm=sky ? Math.max(sky.storm,sky.rain*Math.min(1,sky.windMps/8)) : 0
+    const shade=1-.71*f.draw
+    radiance.value.set(level,day*shade*(1-.24*storm),f.warmth,sit)
+    accent.value.set(f.brightness('nightstand'),sun*(1+.38*(sky?.west ?? 0)),storm,level)
+    drapes(f,steady)
+    dust(steady ? 0 : f.clock,day*(1-f.draw)*(1-(sky?.cloud ?? 0))*(1-(sky?.rain ?? 0)),low)
+    wood.material.color.copy(dyes[style.wood]!)
+    wood.material.roughness=[.62,.87,.49,.75][style.wood]!
+    wood.material.bumpScale=[.007,.012,.003,.009][style.wood]!
+    for (const m of [cloth,quilt]) {
+      m.material.roughness=[.95,.72,.58,1][style.fabric]!
+      m.material.bumpScale=[.0026,.004,.001,.006][style.fabric]!
+    }
+    finishes.sofa.value=dyes[style.sofa]!
+    finishes.print.value=dyes[style.print]!
+    finishes.leaf.value=dyes[style.leaf]!
+    finishes.glaze.value=dyes[style.glaze]!
+    quilt.material.color.copy(dyes[style.quilt]!)
+    rug.material.color.copy(dyes[style.rug]!)
+    bulb.material.color.copy(dyes[style.shade]!)
+    bulb.material.emissive.copy(dyes[style.shade]!).multiplyScalar(.96)
+    bulb.material.emissive.g*=.48
+    bulb.material.emissive.b*=.14
+    bulb.material.emissiveIntensity=1.32
   }
   return { legs, illuminate, tune, dial, rug, drape: drape(quilt) }
 }
 
 // Soft light from the picture window, fire and shades, evaluated only
 // on interior surfaces. No extra light variants for the rest of the farm.
-function windowLight(material:MeshStandardMaterial,lights:{value:Vector4},cloth:boolean) {
+function windowLight(material:MeshStandardMaterial,lights:{value:Vector4},accent:{value:Vector4},
+    finishes:Record<string,{value:typeof dyes[number]}>,layer:'base'|'paint'|'cloth') {
   const c = Math.cos(radioPosition.yaw), s = Math.sin(radioPosition.yaw)
-  if (cloth) material.customProgramCacheKey=()=>"window-cushion"
+  material.customProgramCacheKey=()=>'cabin-'+layer
   material.onBeforeCompile=shader=>{
     shader.uniforms.localLight=lights
-    const load=cloth ? `
+    shader.uniforms.accent=accent
+    Object.assign(shader.uniforms,finishes)
+    const load=layer==='cloth' ? `
       if (position.y>.51 && position.y<.65) {
         vec2 d=position.xz-vec2(${windowEye.x+.12},${windowEye.z+.044});
         float pressure=1.-smoothstep(.24,1.,length(d/vec2(.48,.35)));
         transformed.y-=.049*localLight.w*pressure*smoothstep(.51,.61,position.y);
       }` : ''
+    const dye=layer==='cloth' ? `
+      if(position.x>1.6 && position.z>5.54 && position.z<6.56) vColor.rgb*=sofa;`
+      : layer==='paint' ? `
+      if(position.z>9.75 && position.y>1.5) vColor.rgb*=print;
+      else if(color.g>color.r && color.g>color.b) vColor.rgb*=leaf;
+      else if(color.r>.68 && color.g>.51 && color.b>.32 && position.y<2.04
+        && (position.z>9. || position.x>2.7 || (position.z>5. && position.x>-2.3))) vColor.rgb*=glaze;` : ''
+    if (dye) shader.vertexShader='uniform vec3 sofa,print,leaf,glaze;\n'+shader.vertexShader.replace(
+      '#include <color_vertex>','#include <color_vertex>\n'+dye)
     shader.vertexShader='varying vec3 roomPos; uniform vec4 localLight;\n'+shader.vertexShader.replace(
       '#include <begin_vertex>',`#include <begin_vertex>
       ${load}
       roomPos=transformed;`)
     shader.fragmentShader=`
       varying vec3 roomPos;
-      uniform vec4 localLight;
+      uniform vec4 localLight,accent;
       float shadeLight(vec3 source,vec3 n) {
         vec3 v=source-roomPos;
         return (.19+.81*max(0.,dot(n,normalize(v))))/(.19+dot(v,v));
@@ -159,8 +196,7 @@ function windowLight(material:MeshStandardMaterial,lights:{value:Vector4},cloth:
       vec3 windowRay=normalize(vec3(-1.,2.75,1.75)-roomPos);
       float skylight = max(0.,dot(nRoom,windowRay));
       float mantle = shadeLight(vec3(${chimney.x-.89},.76,${chimney.z}),nRoom);
-      float lamp = shadeLight(vec3(-3.39,1.12,2.61),nRoom)
-        +shadeLight(vec3(4.23,1.09,9.43),nRoom)
+      float lamp = shadeLight(vec3(-1.73,2.26,5.84),nRoom)
         +1.15*shadeLight(vec3(-4.46,2.11,4.006),nRoom);
       float contact = smoothstep(.01,.42,roomPos.y);
       // Contact under the pillows, ceramics and radio shelf.
@@ -190,7 +226,9 @@ function windowLight(material:MeshStandardMaterial,lights:{value:Vector4},cloth:
       // deep furniture fall away from the window.
       float depth = 1.-.33*smoothstep(2.6,8.8,roomPos.z);
       vec3 fill = localLight.y*depth*(vec3(1.15,1.002,.82)*(skylight+.29*edge)+vec3(.12,.109,.101));
-      fill += vec3(1.,.48,.136)*(lamp*.49*localLight.x+mantle*1.43*localLight.z);
+      fill *= vec3(1.+.44*accent.y,.99-.09*accent.y,1.+.23*accent.z-.34*accent.y);
+      float bedside = shadeLight(vec3(4.23,1.09,9.43),nRoom)*accent.x;
+      fill += vec3(1.,.48,.136)*(.49*(lamp*localLight.x+bedside)+mantle*1.43*localLight.z);
       outgoingLight = (outgoingLight*.69 + diffuseColor.rgb*fill)*(.49+.51*contact)*occlusion;
       #include <opaque_fragment>`)
   }

@@ -3,7 +3,8 @@ import {
   SRGBColorSpace, TubeGeometry, Vector3,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import type { Print } from '../memories/store'
+import { wallPaper } from './photoLineWall'
+import type { Print, Wall } from '../memories/store'
 import { picture } from '../world/cabin'
 import { Parts } from './parts'
 
@@ -39,9 +40,14 @@ async function atlas(pins: Print[]) {
   return texture
 }
 
-export async function photoLine(pins: Print[]) {
-  const texture = await atlas(pins)
+export async function photoLine(pins: Print[], wall: Wall) {
+  const keepsakes = new Group()
+  const texture = pins.length ? await atlas(pins) : null
+  keepsakes.add(wallPaper(wall,pins.length,texture?.image,width,height))
+  if (!texture) return keepsakes
+  const atlasWidth = texture.image.width
   const group = new Group(), p = new Parts()
+  keepsakes.add(group)
   const images: PlaneGeometry[] = []
   const reach = 1.8, z = picture.z+.168
   const wire = (x: number) => picture.head - .04 - .36*(1 - (x/reach)**2)
@@ -61,7 +67,7 @@ export async function photoLine(pins: Print[]) {
     const span = i === pins.length ? height : width
     for (let v=0;v<uv.count;v++) {
       // Keep a small inset between neighbouring images when mipmapped.
-      uv.setX(v,(i*width + 4 + uv.getX(v)*(span-8))/texture.image.width)
+      uv.setX(v,(i*width + 4 + uv.getX(v)*(span-8))/atlasWidth)
     }
     images.push(plane.rotateZ(angle).translate(x,y,d))
   }
@@ -87,5 +93,5 @@ export async function photoLine(pins: Print[]) {
     map: texture, transparent: true, depthWrite: false, toneMapped: false,
   }))
   group.add(mounted)
-  return group
+  return keepsakes
 }

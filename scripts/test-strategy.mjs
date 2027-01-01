@@ -7,6 +7,8 @@ export const modules = {
   environment: [2, 'environment weather animals farm-session expansion', 'environment weather', 'scene farm animals depth fishing inventory surroundings'],
   decor:     [2, 'decor fixtures migration cooking farm animals fishing', 'decor', 'fixtures inventory cooking fishing farm animals'],
   cooking:   [2, 'cooking migration inventory fixtures', 'cooking', 'fixtures inventory fishing'],
+  cabin:     [2, 'fixtures cat-navigation', 'fixtures', 'lakeside memory-album memory-mobile memory-loading weather'],
+  aquarium:  [2, 'swim fishing', 'fixtures', 'inventory scene'],
   living:    [2, 'moments lakesideNature birds butterflies graphics audio memories', 'scene', 'environment surroundings audio memory-album memory-mobile'],
   memories:  [2, 'memories album-profile', 'memory-album memory-mobile memory-quota memory-loading memory-retry memory-capacity', 'controls lakeside'],
   companion: [2, 'cat-navigation cat-bond cat-interaction cat-model', 'companion', 'lakeside'],
@@ -154,6 +156,9 @@ export function selectTests({ files, scope = [], task = 'auto', tier = 'T0', pac
       continue
     }
     add(name, file)
+    // Keep the existing UI, world and renderer checks alongside cabin journeys.
+    if (/^src\/((world|render)\/comfort\.ts|ui\/(Cabin\.tsx|cabin\.css))$/.test(file)) add('cabin', file)
+    if (/^src\/(render\/aquatics\/|ui\/(Aquarium\.tsx|aquarium\.css)$|fishing\/aquarium\.ts$)/.test(file)) add('aquarium', file)
     // Even a quick view change needs its real browser journey.
     if (/^src\/(ui|render|audio)\//.test(file) && modules[name][2]) {
       for (const spec of words(modules[name][2])) browser.add('tests/browser/' + spec + '.spec.ts')

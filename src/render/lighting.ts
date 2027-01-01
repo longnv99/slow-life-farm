@@ -24,6 +24,7 @@ export function lighting() {
   }
   const refresh = { shadows:false, mirror:false }
   // Shared by the stationary timber batches in the main and mirror pass.
+  const cabinLight = { value:new Vector4() }
   const glass = { value:new Vector3() }
   const lanternLevels = { value:new Vector4(0,0,0,0) }
   const room = { value: new Vector4() }
@@ -86,6 +87,7 @@ export function lighting() {
     if (shadows) shadow.copy(axis)
     // Refresh large weather/lighting changes immediately, pace small blends.
     const sky = uniforms.skyState.value
+    cabinLight.value.set(fixtures.slide,1-.81*fixtures.draw,fixtures.brightness('nightstand'),pendant)
     room.value.set(pendant, fixtures.warmth, day, fixtures.window.progress)
     openingsLight.value.set(fixtures.door.progress, fixtures.store[0]!.progress, fixtures.store[1]!.progress)
     const porchLevel = fixtures.brightness('porch-light')
@@ -107,5 +109,5 @@ export function lighting() {
     refresh.mirror = mirror
     return refresh
   }
-  return { fog, sun, dome, highland, uniforms, glass, room, openingsLight, lanternLevels, update }
+  return { fog, sun, dome, highland, uniforms, cabinLight, glass, room, openingsLight, lanternLevels, update }
 }
