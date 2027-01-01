@@ -33,7 +33,7 @@ function Summary({ data, label, date }: { data: Farm; label: string; date?: numb
     {data.pendingCatch && <b>{t("Có cá chờ quyết định")}</b>}
   </div>
 }
-export function Saves({ session, back }: { session: FarmSession; back: () => void }) {
+export function Saves({ session, back, transfer=false }: { session: FarmSession; back: () => void; transfer?:boolean }) {
   const [choice, setChoice] = useState<Choice>()
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
@@ -67,6 +67,9 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
       </div>
     )
   const failed = session.status === 'error'
+  // An isolated Home Screen launch may have no farm yet. Importing must
+  // not create a placeholder save or present the recovery UI as an error.
+  const empty = transfer && !session.hasSave && !failed
   async function run(task: () => Promise<void>) {
     // File selection and clicks can arrive before React commits disabled.
     if (running.current) return
@@ -90,7 +93,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
     })
   }
   return (
-    <div ref={panel} className={choice?"saves checking":"saves"} aria-busy={busy}
+    <div ref={panel} className={choice ? 'saves checking' : transfer ? 'saves transfer' : 'saves'} aria-busy={busy}
       onClickCapture={event => {
         if (!choice && event.target instanceof HTMLButtonElement) previous.current = event.target.dataset.source ?? ''
       }}
@@ -106,10 +109,10 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           <Warning/><h2 id="pause-heading">{display(choice.title)}</h2>
           <section className="save-diff">
             {session.hasSave ? <Summary data={session.journalFarm} date={session.savedAt} label="Bản sẽ bị thay"/> :
-              <div className="save-summary">{display(saveFailure(session))}</div>}
+              <div className="save-summary">{empty ? t('Chưa có nông trại trên máy này.') : display(saveFailure(session))}</div>}
             <Summary data={choice.data} label={choice.source} date={choice.savedAt}/>
           </section>
-          <p>{t("Thay toàn bộ nông trại. Giữ cài đặt máy.")} {display(choice.data.pendingCatch ?
+          <p>{!empty && t("Thay toàn bộ nông trại. Giữ cài đặt máy.")} {display(choice.data.pendingCatch ?
             'Quyết định cá trước khi chơi.' : 'Về menu chính, tiếp tục trong nhà gỗ.')}</p>
           <div className="pair"><button
             className="quiet"
@@ -119,7 +122,7 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
           >
             {t("Hủy")}
           </button>
-          <button className="danger"
+          <button className={empty ? 'primary' : 'danger'}
             disabled={busy}
             onClick={() =>
               void run(async () => {
@@ -128,13 +131,18 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
               })
             }
           >
-            {t("Xác nhận thay thế")}
+            {empty ? t('Xác nhận nhập') : t("Xác nhận thay thế")}
           </button></div>
         </>
       ) : (
         <>
-          <PanelTitle name="chest" title="Lưu & khôi phục" back={()=>{ if(!running.current) back() }}/>
-          <div className="pages"><div className="now"><div><strong>{t("Tiến trình")}</strong><p>
+          <PanelTitle name="chest" title={transfer ? 'Chuyển nông trại' : 'Lưu & khôi phục'} back={()=>{ if(!running.current) back() }}/>
+          <div className="pages">
+          {transfer && !failed ? <div>
+            <strong>{empty ? t('Đã chơi trên trình duyệt? Nhập bản lưu trước khi chơi mới.') :
+              t('Ứng dụng và trình duyệt có thể lưu riêng.')}</strong>
+            <p>{t('Tệp JSON chỉ mang theo tiến trình, không gồm ảnh và cài đặt.')}</p>
+          </div> : <div className="now"><div><strong>{t("Tiến trình")}</strong><p>
             {display(failed
               ? t('Đã dừng ghi.')+' '+display(saveFailure(session))
               : 'Tự lưu khi chơi và sau mỗi giao dịch. Tệp JSON chỉ chứa tiến trình nông trại.')}
@@ -152,11 +160,12 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
               {t("Lưu ngay")}
             </button>
           )}
-          </div><strong>{t("Bản lưu trên máy")}</strong><div className="pair">
+          </div>}
+          {!transfer && <strong>{t("Bản lưu trên máy")}</strong>}<div className="pair">
           {session.damaged !== undefined ? (
             <button disabled={busy} onClick={() => download(session.damaged!, 'damaged')}>{t("Xuất dữ liệu lỗi")}</button>
           ) : session.hasSave && (
-            <button data-source="export"
+            <button data-source="export" className={transfer ? 'primary' : undefined}
               disabled={busy}
               onClick={() =>
                 void run(async () =>
@@ -188,13 +197,13 @@ export function Saves({ session, back }: { session: FarmSession; back: () => voi
                     })
                 }}
               />
-              <button data-source="import" disabled={busy} onClick={() => file.current?.click()}>
+              <button data-source="import" className={empty ? 'primary' : undefined} disabled={busy} onClick={() => file.current?.click()}>
                 {t("Nhập bản lưu")}
               </button>
             </>
           )}
           </div>
-          {session.canReplace && <>
+          {!transfer && session.canReplace && <>
             <strong>{t("Khôi phục")}</strong><div className="pair">
               <button data-source="previous" disabled={busy} className="quiet" onClick={() => restore(false)}>
                 {t("Bản lưu liền trước")}

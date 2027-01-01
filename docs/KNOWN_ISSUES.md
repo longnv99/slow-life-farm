@@ -1,5 +1,9 @@
 # Known issues
 
+## D178 · Cài từ trình duyệt trên máy thật · UNVERIFIED
+
+Tùy hệ điều hành, ứng dụng trên Màn hình chính có thể mở kho riêng. [Sao lưu trước khi cài](evidence/mobile-game-mode/README.md) và chỉ nhập nếu cần. JSON không chứa ảnh, cài đặt hay cơ chế đồng bộ. Việc xóa dữ liệu trang, gỡ ứng dụng hoặc hệ điều hành thu hồi dung lượng có thể làm mất bản cục bộ. Giữ tệp bên ngoài ứng dụng. Trước phát hành, kiểm Safari → Tệp → ứng dụng, vùng an toàn, quay lại sau khi hệ điều hành đóng ứng dụng và trình cài Android. Nếu tab cũ giữ giao diện cũ, lưu và đóng hết phiên cũ rồi mở lại khi có mạng.
+
 ## D175 · BL-07 · PARTIAL
 
 [Hình và số đo](evidence/15/README.md) dùng Chromium SwiftShader. Một số nhánh mỏng khi nhìn ngang atlas, lá và hoa nhỏ mất chi tiết từ xa trên Low. Người kiểm phần cứng cần đối chiếu tuyến hiên–bến trên GPU mục tiêu, Android/iOS và chuyển Auto khi đi giữa các cụm trước khi phát hành. [D176](evidence/15/optimization/README.md) cho phép xét merge riêng. Không dùng số đo giả lập để đóng PF-02/03.

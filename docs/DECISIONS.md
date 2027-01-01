@@ -1022,3 +1022,10 @@ Ghép cặp một số cụm hoa theo vùng, dùng chung chương trình shader 
 Theo yêu cầu sau #61 trên `558d433`, làm lại [IVY-01 và IVY-02](../phases/13.4-cozy-lantern.md) theo giống Hedera helix ‘Shamrock’. Giữ cây xanh làm nền cho hoa ở hiên, năm nhánh chính và đường bao trong khoảng 12–15% khung cửa để đáp ứng cả đề xuất và tiêu chí 13.4. Không đổi tương tác, vật cản hay save.
 
 [Ảnh ngày đêm, số đo và QA](evidence/13.4/shamrock/README.md) chỉ bao gồm phần ảnh hưởng. Xét gộp khi đã duyệt ảnh, kiểm tra có lọc và CI đạt. Giữ trạng thái nghiệm thu 13.4 và yêu cầu kiểm trên thiết bị thật trước phát hành.
+
+<a id="d178"></a>
+### D178 · Chơi từ Màn hình chính và chuyển nông trại
+
+Sau #62, dùng manifest `standalone` trên cùng origin, giữ đường dẫn `/` và quy tắc xoay ngang [11.7C](../phases/11.7C-landscape.md). Trên iPhone, hướng dẫn thêm ứng dụng từ Safari. Chỉ yêu cầu toàn màn hình sau khi người chơi chạm nút và trình duyệt hỗ trợ. Giữ giao diện desktop.
+
+Safari và ứng dụng có thể dùng hai kho riêng. Tái sử dụng xuất, xác thực và xác nhận nhập JSON trước khi vào game. Giữ phiên bản save, khóa ghi và bản dự phòng. Không sao chép ngầm hoặc lưu dữ liệu nông trại vào cache tĩnh. Worker mới chờ phiên cũ kết thúc, tải lại HTML và các tệp có tên cố định khi cài để giữ đúng phiên bản. [QA và giới hạn trên máy thật](evidence/mobile-game-mode/README.md).

@@ -1342,3 +1342,64 @@ test('UI-05 locked tab keeps Shift, arrows and Space local after remapping', {ta
   }
   expect(errors).toEqual([])
 })
+
+test('PWA SAVE-04 transfer a farm to an empty Home Screen profile before playing', {tag:'@cloud'}, async ({browser,baseURL})=>{
+  const mobile = {baseURL:baseURL!,locale:'vi-VN',isMobile:true,hasTouch:true,viewport:{width:844,height:390},
+    userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 Version/18.2 Mobile Safari/604.1'}
+  const source = await browser.newPage(mobile)
+  const app = await browser.newPage(mobile)
+  try {
+    for (const target of [source,app]) {
+      await target.addInitScript(standalone=>{
+        Object.defineProperty(navigator,'standalone',{value:standalone})
+        Object.defineProperty(document,'fullscreenEnabled',{value:false})
+      },target===app)
+    }
+    const farm = createFarm()
+    farm.money=781
+    farm.storage.egg=13
+    const errors = await boot(source,farm)
+    const original = await snapshot(source)
+    await button(source,'Chế độ chơi game').tap()
+    await expect(source.locator('.game-mode')).toContainText('Trong Safari')
+    await button(source,'Chuyển nông trại').tap()
+    await expect(button(source,'Tạo nông trại mới')).toHaveCount(0)
+    const down = source.waitForEvent('download')
+    await button(source,'Xuất bản lưu').tap()
+    const path = await (await down).path()
+    const exported = importWorld(await readFile(path,'utf8'))
+    expect(exported.data).toEqual(original!.data)
+
+    const appErrors = await boot(app)
+    await button(app,'Nhập bản lưu').tap()
+    await expect(button(app,'Lưu ngay')).toHaveCount(0)
+    const file = app.locator('input[type=file]')
+    await file.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')})
+    await expect(app.locator('.saves')).toContainText('Không đọc được bản lưu hợp lệ')
+    expect(await snapshot(app)).toBeUndefined()
+    await file.setInputFiles(path)
+    await expect(app.locator('.checking')).toContainText('781 xu')
+    await button(app,'Hủy').tap()
+    expect(await snapshot(app)).toBeUndefined()
+    await file.setInputFiles(path)
+    await Promise.all([app.waitForEvent('domcontentloaded'),button(app,'Xác nhận nhập').tap()])
+    await expect(app.locator('.landing .primary')).toHaveAccessibleName('Tiếp tục')
+    const restored = await snapshot(app)
+    expect(restored!.data).toEqual(exported.data)
+    await button(app,'Chế độ chơi game').tap()
+    await expect(app.locator('.game-mode')).toContainText('Bạn đang chơi trong ứng dụng web.')
+    await expect(app.locator('.game-mode')).not.toContainText('Trong Safari')
+    await button(app,'Chuyển nông trại').tap()
+    await file.setInputFiles(path)
+    await expect(button(app,'Xác nhận thay thế')).toBeEnabled()
+    await app.keyboard.press('Escape')
+    await expect(app.locator('.checking')).toHaveCount(0)
+    expect(await snapshot(app)).toEqual(restored)
+    expect(await snapshot(source)).toEqual(original)
+    for (const target of [source,app]) await expect(target.locator('canvas')).toHaveCount(0)
+    expect([...errors,...appErrors]).toEqual([])
+  } finally {
+    await source.context().close()
+    await app.context().close()
+  }
+})

@@ -1,3 +1,4 @@
+import { Gamepad } from './GameMode'
 import { NavIcon } from './cozy/Controls'
 import { Dedication } from './Dedication'
 import { t, display } from './i18n/messages'
@@ -25,7 +26,8 @@ function MusicButton({music,muted}:{music:MenuMusic; muted:boolean}) {
   </>
 }
 
-export function Entrance({language,play,settings,about,confirm,start,busy,hidden,music,muted}:{
+export function Entrance({gameMode,transfer,language,play,settings,about,confirm,start,busy,hidden,music,muted}:{
+  gameMode:(()=>void)|undefined; transfer:(()=>void)|undefined
   music:MenuMusic; muted:boolean
   language:()=>void; play:PlayRequest; settings:()=>void; about:()=>void; confirm:()=>void
   start:(fresh:boolean)=>void; busy:boolean; hidden:boolean
@@ -36,8 +38,10 @@ export function Entrance({language,play,settings,about,confirm,start,busy,hidden
     {!hidden && !busy && <>
       <h1><span>Slow Life<Picture name="leaves"/></span><strong>Lakeside Farm Retreat</strong></h1>
       <dialog className="cozy landing" open aria-label={t("Menu chính")}>
+        {transfer ? <button data-return="transfer" onClick={transfer}>
+          <Picture name="chest"/>{t('Nhập bản lưu')}</button> :
         <button aria-label={t("Tiếp tục")} className={saved?'primary':''} disabled={!saved} onClick={()=>start(false)}>
-          <Picture name="home"/>{t("Tiếp tục")}{saved && <NavIcon name="next"/>}</button>
+          <Picture name="home"/>{t("Tiếp tục")}{saved && <NavIcon name="next"/>}</button>}
         <button aria-label={t("Chơi mới")} className={saved?'':'primary'} onClick={saved ? confirm : ()=>start(true)}>
           <Picture name="sprout"/>{t("Chơi mới")}{!saved && <NavIcon name="next"/>}</button>
         <button data-return="settings" onClick={settings}><Picture name="gear"/>{t("Cài đặt")}</button>
@@ -46,6 +50,9 @@ export function Entrance({language,play,settings,about,confirm,start,busy,hidden
         {!saved && <span>{t("Chưa có bản lưu")}</span>}
       </dialog>
       <div className="entrance-tools">
+        {gameMode && <button className="mode-launch" data-return="gameMode" aria-label={t('Chế độ chơi game')} onClick={gameMode}>
+          <Gamepad/><span>{t('Chế độ chơi game')}</span>
+        </button>}
         <MusicButton music={music} muted={muted}/>
         <LanguageButton iconOnly open={language}/>
       </div>

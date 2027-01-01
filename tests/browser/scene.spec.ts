@@ -404,3 +404,106 @@ test.describe('11.7E mobile landscape', () => {
     expect(errors).toEqual([])
   })
 })
+
+test('PWA UI-04 keeps the desktop menu and checks install resources', {tag:'@cloud'}, async ({page})=>{
+  const errors = await boot(page)
+  await expect(page.locator('.landing')).toBeVisible()
+  for (const viewport of [{width:1366,height:768},{width:640,height:380}]) {
+    await page.setViewportSize(viewport)
+    await expect(page.locator('.mode-launch')).toHaveCount(0)
+    await settingsGroup(page,'Đồ họa')
+    await expect(page.locator('.settings [data-return="gameMode"]')).toHaveCount(0)
+    await expect(page.getByRole('button',{name:'Toàn màn hình'})).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('.landing')).toBeVisible()
+  }
+  const resources = await page.evaluate(async()=>{
+    const link = (rel:string)=>document.querySelector<HTMLLinkElement>('link[rel="'+rel+'"]')!.href
+    const manifest = await (await fetch(link('manifest'))).json()
+    const sizes = []
+    for (const url of [link('apple-touch-icon'),...manifest.icons.map((icon:{src:string})=>icon.src)]) {
+      const img = new Image()
+      img.src=url
+      await img.decode()
+      sizes.push(img.naturalWidth+'x'+img.naturalHeight)
+    }
+    return {manifest,sizes}
+  })
+  expect(resources.manifest).toMatchObject({id:'/',start_url:'/',scope:'/',display:'standalone'})
+  expect(resources.sizes).toEqual(['180x180','192x192','512x512','512x512'])
+  expect(errors).toEqual([])
+})
+
+test.describe('PWA UI-04 mobile',()=>{
+  test.use({viewport:{width:844,height:390},isMobile:true,hasTouch:true})
+  test('Game Mode install prompt, fullscreen, rotation and focus', {tag:'@cloud'}, async ({page})=>{
+    const errors = await boot(page)
+    const launcher = page.locator('.mode-launch')
+    await expect(launcher).toBeVisible()
+    expect(await launcher.evaluate(el=>el.scrollWidth<=el.clientWidth && el.scrollHeight<=el.clientHeight)).toBe(true)
+    const offer = () => page.evaluate(()=>!window.dispatchEvent(Object.assign(
+      new Event('beforeinstallprompt',{cancelable:true}),{
+        prompt:async()=>{document.title+='!'; return {outcome:'dismissed'}}
+      })))
+    expect(await offer()).toBe(true)
+    await launcher.tap()
+    const panel = page.locator('.game-mode')
+    const install = panel.getByRole('button',{name:'Cài Slow Life'})
+    const original = await page.title()
+    await install.tap()
+    await expect(page).toHaveTitle(original+'!')
+    await expect(install).toHaveCount(0)
+    await panel.getByRole('button',{name:'Toàn màn hình'}).tap()
+    await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(true)
+    await panel.getByRole('button',{name:'Thoát toàn màn hình'}).tap()
+    await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(false)
+    await page.setViewportSize({width:390,height:844})
+    await expect(page.locator('.phone-overlay')).toBeVisible()
+    await page.setViewportSize({width:844,height:285})
+    await expect(page.locator('.phone-overlay')).toHaveCount(0)
+    await expect(panel).toBeVisible()
+    expect(await offer()).toBe(true)
+    await expect(install).toBeVisible()
+    await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')))
+    await expect(install).toHaveCount(0)
+    await expect(panel).toContainText('Đã cài đặt.')
+    await panel.locator('.back').tap()
+    await expect(launcher).toBeFocused()
+    expect(await snapshot(page)).toBeUndefined()
+    expect(errors).toEqual([])
+  })
+
+  test('Home Screen offline launch uses matching chunks and retains the current farm', {tag:'@cloud'}, async ({page,context})=>{
+    test.setTimeout(120_000)
+    await page.addInitScript(key=>{
+      if (location.protocol==='about:') return
+      Object.defineProperty(navigator,'standalone',{value:true})
+      if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({
+        schemaVersion:1, savedAt:1, revision:1, data:{sensitivity:1,wake:false}
+      }))
+    },storage.settings)
+    const errors = await openLake(page,'V2',true)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('dialog.pause')).toBeVisible()
+    await page.evaluate(async()=>{ await navigator.serviceWorker.ready })
+    const saved = await snapshot(page)
+    expect(saved).toBeDefined()
+    await page.goto('about:blank')
+    await context.setOffline(true)
+    await page.goto('/')
+    await expect(page.locator('.landing .primary')).toHaveAccessibleName('Tiếp tục')
+    expect(await snapshot(page)).toEqual(saved)
+    const missing = await page.evaluate(async()=>{
+      const name = (await caches.keys()).find(key=>key.startsWith('slow-life-static-'))!
+      const cache = await caches.open(name)
+      const manifest = await (await fetch('/manifest.webmanifest')).json()
+      const urls = ['/index.html','/manifest.webmanifest','/apple-touch-icon.png',
+        ...manifest.icons.map((item:{src:string})=>item.src),
+        ...Array.from(document.querySelectorAll<HTMLScriptElement>('script[src]'),script=>script.src)]
+      const results = await Promise.all(urls.map(url=>cache.match(url,{ignoreVary:true})))
+      return urls.filter((_,i)=>!results[i]?.ok)
+    })
+    expect(missing).toEqual([])
+    expect(errors).toEqual([])
+  })
+})

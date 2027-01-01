@@ -22,12 +22,13 @@ function Toggle({title,value,change,hint,disabled}:{title:string;value:boolean;c
     aria-pressed={value} disabled={disabled} onClick={change}/></Row>
 }
 type Props = {
+  gameMode:(()=>void)|undefined
   language:()=>void
   settings: Device; configure:(changes:Partial<Device>)=>void; group:number; select:(i:number)=>void
   back:()=>void; session:FarmSession; keys:()=>void; layout:()=>void; weather:()=>void; source:string; error:boolean
   audioBlocked:boolean; screenError:boolean; limited:boolean; fullscreen:boolean; screen:()=>void; inMenu:boolean; quality:string
 }
-export function Settings({ language,settings:s,configure,group,select,back,session,keys,layout,weather,source,
+export function Settings({ gameMode,language,settings:s,configure,group,select,back,session,keys,layout,weather,source,
   audioBlocked,error,screenError,limited,fullscreen,screen,inMenu,quality }:Props) {
   const {controls:c,audio}=s
   const farm=session.farm
@@ -80,6 +81,8 @@ export function Settings({ language,settings:s,configure,group,select,back,sessi
               value={s.fov} onChange={e=>configure({fov:e.target.valueAsNumber})}/></label></Row>
           <Toggle title="Mở rộng góc khi chạy" disabled={locked} value={s.dynamicFov}
             change={()=>configure({dynamicFov:!s.dynamicFov})}/>
+          {gameMode && <Row title="Chế độ chơi game"><button data-return="gameMode" onClick={gameMode}>
+            {t('Chơi từ Màn hình chính')}<NavIcon name="next"/></button></Row>}
           {document.fullscreenEnabled && <Toggle title="Toàn màn hình" value={fullscreen} change={screen}/>}
           <p>{display(locked?'Tạm ngưng mở rộng góc khi giảm chuyển động toàn cục hoặc đã đạt góc tối đa.':'Giảm rung camera vẫn giữ lựa chọn mở rộng góc khi chạy.')}</p>
         </>}

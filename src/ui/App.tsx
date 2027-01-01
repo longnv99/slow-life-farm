@@ -10,6 +10,7 @@ import { Language } from './Language'
 import { subscribe, snapshot, locale } from './i18n/locale'
 import { ContextActions } from './ContextActions'
 import { Tutorial } from './Tutorial'
+import { GameMode, Gamepad, useGameMode } from './GameMode'
 import { PhoneOverlay } from './PhoneOverlay'
 import { usePhonePortrait, useTouchInput, useViewport } from './viewport'
 import { names as ornaments } from '../world/decor'
@@ -92,6 +93,7 @@ function useReducedMotion(follow: boolean) {
 export function App({ supported, play }: { supported: boolean; play: PlayRequest }) {
   const portrait = usePhonePortrait()
   const compact = useViewport()
+  const mode = useGameMode()
   const touch = useTouchInput()
   useSyncExternalStore(subscribe,snapshot)
   const [input] = useState(() => new Input())
@@ -140,7 +142,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
-  type Panel = 'library' | 'wall' | 'aquarium' | 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
+  type Panel = 'gameMode' | 'transfer' | 'library' | 'wall' | 'aquarium' | 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
   const [ingredient, setIngredient] = useState('')
   const [panel, setPanel] = useState<Panel | null>(null)
   const journal = panel === 'journal'
@@ -148,7 +150,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const focus = useRef<string>('')
   const pauseButton = useRef<HTMLButtonElement>(null)
   const returnToMenu = useRef('')
-  const returnToHud = useRef<'storage'|'journal'|'pause' | null>(null)
+  const returnToHud = useRef<'storage'|'journal'|'pause'|'gameMode' | null>(null)
   function visit(next: Panel) {
     parents.current.push(panel)
     setPanel(next)
@@ -174,7 +176,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [introduceLook, setIntroduceLook] = useState(false)
   const [starting, setStarting] = useState(false)
   const [startError, setStartError] = useState(false)
-  const openMenu = (id: 'language'|'new'|'settings'|'about') => {
+  const openMenu = (id: 'language'|'new'|'settings'|'about'|'gameMode'|'transfer') => {
     setStartError(false)
     setPanel(id)
     setPaused(true)
@@ -213,10 +215,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     // Escape opens Pause without a focused launcher. The native dialog would
     // otherwise restore focus to body and the next Enter would be lost.
     if (paused && !home && wake.done && !remove) {
-      returnToHud.current = panel === 'storage' || panel === 'journal' ? panel : !panel ? 'pause' : null
+      returnToHud.current = panel === 'storage' || panel === 'journal' || panel === 'gameMode' ? panel : !panel ? 'pause' : null
     }
     if (home && panel) {
-      returnToMenu.current = panel === 'new' ? '.landing button:nth-child(2)' : panel === 'language' ? '.entrance .language-button' : '.landing [data-return="' + panel + '"]'
+      returnToMenu.current = panel === 'new' ? '.landing button:nth-child(2)' : panel === 'language' ? '.entrance .language-button' : '.entrance [data-return="' + panel + '"]'
     }
     if (!home && !portrait) sound.unlock()
     if (journal) session.newEntry = false
@@ -524,7 +526,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         setPaused(true)
       }
     }
-    const updateScreen = () => setFullscreen(!!document.fullscreenElement)
+    const updateScreen = () => {
+      setFullscreen(!!document.fullscreenElement)
+      setScreenError(false)
+    }
     const visibility = () => {
       if (document.hidden) {
         if (home) sound.menuMusic.pause()
@@ -590,6 +595,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     try {
       setScreenError(false)
       if (document.fullscreenElement) await document.exitFullscreen()
+      else if (mode.mobile) await document.documentElement.requestFullscreen({navigationUI:'hide'})
       else await document.documentElement.requestFullscreen()
     } catch {
       setScreenError(true)
@@ -709,7 +715,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {scene}
       {memories}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
-        <Entrance music={sound.menuMusic} muted={settings.audio.muted || !settings.audio.master}
+        <Entrance gameMode={mode.mobile ? ()=>openMenu('gameMode') : undefined}
+          transfer={mode.standalone && !session.hasSave && session.canReplace ? ()=>openMenu('transfer') : undefined}
+          music={sound.menuMusic} muted={settings.audio.muted || !settings.audio.master}
           language={()=>openMenu('language')} play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
           confirm={()=>openMenu('new')} start={start} busy={starting} hidden={paused || recovering}/>)}
       {home && !recovering && startError && !paused && <p role="alert">{t("Không thể mở nông trại. Hãy kiểm tra bản lưu rồi tải lại.")}</p>}
@@ -880,6 +888,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             {compact ? <Picture name={fullscreen ? 'shrinkGold' : 'expandGold'}/> : <Icon name={fullscreen ? 'shrink' : 'expand'} />}
           </button>
         )}
+        {mode.mobile && !document.fullscreenEnabled &&
+          <button data-expand="" data-return="gameMode" aria-label={t('Chế độ chơi game')} onClick={()=>openMenu('gameMode')}>
+            <Gamepad/>
+          </button>}
       </nav>
       {!inside && hud.slot === 2 && <Supplies touch={touch && !locked} input={input} supply={hud.supply} farm={session.inspection} />}
       {screenError && <p role="status">{t("Trình duyệt chặn toàn màn hình.")}</p>}
@@ -1004,7 +1016,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           panel === 'keys' ? 'cozy sheet keys' :
           panel === 'return' || panel === 'new' || panel === 'about' || (opening && session.status === 'ready') ? 'cozy question' :
           journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? (ingredient ? 'cozy market' : 'cozy sheet cook') :
-          panel === 'weather' ? 'cozy sheet sky' : panel === 'save' ? 'cozy records' : session.creative ? 'cozy question' :
+          panel === 'weather' ? 'cozy sheet sky' : panel === 'gameMode' ? 'cozy game-mode' :
+          panel === 'save' || panel === 'transfer' ? 'cozy records' : session.creative ? 'cozy question' :
           panel ? 'cozy market' : removing ? 'cozy confirm' : 'cozy pause'}
         aria-labelledby="pause-heading"
         onCancel={event => {
@@ -1056,7 +1069,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ) : panel === 'weather' ? (
           <WeatherPanel service={weather} back={back} play={home ? back : resume} />
         ) : panel === 'settings' ? (
-          <Settings language={()=>visit('language')} session={session} configure={configure} settings={settings} group={group} select={setGroup}
+          <Settings gameMode={mode.mobile ? ()=>visit('gameMode') : undefined} language={()=>visit('language')} session={session} configure={configure} settings={settings} group={group} select={setGroup}
             layout={()=>visit('layout')} keys={()=>visit('keys')} back={back} weather={()=>visit('weather')} limited={reduce.global}
             source={weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'}
             audioBlocked={sound.blocked} error={saveFailed} screenError={screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality || 'Khi vào game'} inMenu={home}/>
@@ -1067,8 +1080,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             configure({ controls, sensitivity })}/>
         ) : panel === 'return' ? (
           <ReturnHome session={session} back={back} />
-        ) : panel === 'save' ? (
-          <Saves session={session} back={back} />
+        ) : panel === 'gameMode' ? (
+          <GameMode mode={mode} home={home} saved={session.hasSave} fullscreen={fullscreen} toggle={toggleScreen}
+            screenError={screenError} back={back} transfer={session.canReplace ? ()=>visit('transfer') : undefined}/>
+        ) : panel === 'save' || panel === 'transfer' ? (
+          <Saves session={session} back={back} transfer={panel==='transfer'} />
         ) : panel === 'journal' ? (
           <Journal farm={session.journalFarm} back={back} resume={resume}/>
         ) : panel ? (
