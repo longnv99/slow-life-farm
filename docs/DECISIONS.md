@@ -1015,3 +1015,10 @@ Chủ dự án giao [15](../phases/15-dalat-in-bloom.md) trong một phiên sau 
 Theo phản hồi trên [PR #61](https://github.com/longnv99/slow-life-farm/pull/61), chỉ kiểm phần ảnh hưởng. Chủ dự án cho phép đánh giá merge trên Cloud, bỏ qua các phép thử cần thiết bị thật. Giữ P2 porch, Android và iOS ở mức UNVERIFIED cho phát hành. Không thay các ngưỡng ngân sách.
 
 Ghép cặp một số cụm hoa theo vùng, dùng chung chương trình shader cho ba lưới instanced, nén thuộc tính màu và chuyển động, khởi tải đồng thời mô hình và hai texture. [Đối chứng từ d0d8b94](evidence/15/optimization/README.md).
+
+<a id="d177"></a>
+### D177 · Thường xuân Shamrock ở cửa sổ
+
+Theo yêu cầu sau #61 trên `558d433`, làm lại [IVY-01 và IVY-02](../phases/13.4-cozy-lantern.md) theo giống Hedera helix ‘Shamrock’. Giữ cây xanh làm nền cho hoa ở hiên, năm nhánh chính và đường bao trong khoảng 12–15% khung cửa để đáp ứng cả đề xuất và tiêu chí 13.4. Không đổi tương tác, vật cản hay save.
+
+[Ảnh ngày đêm, số đo và QA](evidence/13.4/shamrock/README.md) chỉ bao gồm phần ảnh hưởng. Xét gộp khi đã duyệt ảnh, kiểm tra có lọc và CI đạt. Giữ trạng thái nghiệm thu 13.4 và yêu cầu kiểm trên thiết bị thật trước phát hành.

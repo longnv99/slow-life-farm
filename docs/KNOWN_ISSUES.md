@@ -39,6 +39,8 @@
 
 ## D167 · 13.4 · Đèn và thường xuân trên thiết bị thật UNVERIFIED
 
+[D177 · Shamrock](evidence/13.4/shamrock/README.md) kiểm lại IVY-01/02 trên Chromium phần mềm sau #61. Trước phát hành, QA cần kiểm độ rõ ngọn non, ánh đèn và giọt mưa khi nhìn xiên qua kính trên GPU đích, Android và iOS. Giữ phần thiết bị ở mức UNVERIFIED.
+
 [D168 · Bản sửa PR #52](evidence/13.4/fixes/README.md) đã kiểm cục bộ vùng chọn bầu đèn, lá trong khung ghế, va chạm chậu và chuyển sáng khi đồng hồ tương tác dừng trong Creative. Cần kiểm lại độ rõ của lớp kính Low và thao tác nhắm trên thiết bị thật.
 
 [Đối chiếu theo góc](evidence/13.4/README.md) dùng Chromium với llvmpipe. Mẫu ngắn có dao động lớn, nhất là khi đổi góc nhìn. Cần kiểm độ mượt và bộ nhớ trên GPU thật, kính và lá qua mưa ở độ phân giải điện thoại, cùng lúc Auto đổi mức gần mốc chuyển chi tiết của đèn. Chưa đo VRAM hay tải kéo dài. Các vấn đề cũ giữ nguyên.

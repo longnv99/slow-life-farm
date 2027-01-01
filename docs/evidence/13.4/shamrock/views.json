@@ -1,0 +1,222 @@
+[
+  {
+    "device": "mobile",
+    "environment": "V2",
+    "name": "facade",
+    "position": [-1.06, 2.13, -0.81],
+    "rotation": [0.018547205410284897, 3.0038928461113317, 0, "YXZ"],
+    "fov": 70,
+    "before": {
+      "calls": 80,
+      "triangles": 680166,
+      "image": "before/mobile-V2-facade.webp",
+      "sha256": "8715751ca522e95a684e008c558c693c860677e6ae03b2b26c147156fad4bc65"
+    },
+    "after": {
+      "calls": 80,
+      "triangles": 679742,
+      "image": "after/mobile-V2-facade.webp",
+      "sha256": "8e805a226e1919eea73abb5bd3e1da535f9775ea300f21843e713a0374d33d95"
+    }
+  },
+  {
+    "device": "mobile",
+    "environment": "V2",
+    "name": "cluster",
+    "position": [-2.08, 2.13, 0.46],
+    "rotation": [0.4607165826886529, 2.6303619413120036, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 53, "triangles": 607119},
+    "after": {"calls": 53, "triangles": 606693}
+  },
+  {
+    "device": "mobile",
+    "environment": "V2",
+    "name": "ledge",
+    "position": [-0.3, 2.13, 0.28],
+    "rotation": [0.09696656994661931, 1.9936502529278373, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 61, "triangles": 641588},
+    "after": {"calls": 61, "triangles": 641338}
+  },
+  {
+    "device": "mobile",
+    "environment": "V2",
+    "name": "inside",
+    "position": [-1.97, 2.13, 3.53],
+    "rotation": [0.17633838544533725, 0.3426814746806672, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 51, "triangles": 597774},
+    "after": {"calls": 51, "triangles": 597586}
+  },
+  {
+    "device": "mobile",
+    "environment": "V2",
+    "name": "cabin",
+    "position": [-0.7, 2.13, 3.65],
+    "rotation": [-0.11170707747143077, 0.038690360085493404, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 60, "triangles": 604428},
+    "after": {"calls": 60, "triangles": 604000}
+  },
+  {
+    "device": "mobile",
+    "environment": "V2",
+    "name": "porch",
+    "position": [2.2, 2.13, -4.9],
+    "rotation": [-0.03398792661431032, -2.8305943729842524, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 90, "triangles": 702953},
+    "after": {"calls": 89, "triangles": 702349}
+  },
+  {
+    "device": "mobile",
+    "environment": "V2",
+    "name": "seat",
+    "position": [-2.2219999999999995, 1.84, 2.4379999999999997],
+    "rotation": [-0.155, -0.68940505453776, 0, "YXZ"],
+    "fov": 70,
+    "before": {
+      "calls": 66,
+      "triangles": 627966,
+      "image": "before/mobile-V2-seat.webp",
+      "sha256": "99673e33d7447dcb8bf7c9d898f96f86ae28c1298b19550fd3cf6e44f8c7a3f6"
+    },
+    "after": {
+      "calls": 65,
+      "triangles": 622672,
+      "image": "after/mobile-V2-seat.webp",
+      "sha256": "b23079949f901d8f04ea2c745cd942648e7c87ab92b890d22952ce3934620958"
+    }
+  },
+  {
+    "device": "mobile",
+    "environment": "V6",
+    "name": "facade",
+    "position": [-1.06, 2.13, -0.81],
+    "rotation": [0.018547205410284897, 3.0038928461113317, 0, "YXZ"],
+    "fov": 70,
+    "before": {
+      "calls": 78,
+      "triangles": 680164,
+      "image": "before/mobile-V6-facade.webp",
+      "sha256": "49f3a76d70c4067838d76d1b863487914de17705ab801401acedf3813dfc6c1c"
+    },
+    "after": {
+      "calls": 78,
+      "triangles": 679738,
+      "image": "after/mobile-V6-facade.webp",
+      "sha256": "7732c42e8d5c020793cc1add51e61b0c40362fa44e3c00acb740dcea99d8e1da"
+    }
+  },
+  {
+    "device": "mobile",
+    "environment": "V6",
+    "name": "cluster",
+    "position": [-2.08, 2.13, 0.46],
+    "rotation": [0.4607165826886529, 2.6303619413120036, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 51, "triangles": 607117},
+    "after": {"calls": 51, "triangles": 606691}
+  },
+  {
+    "device": "mobile",
+    "environment": "V6",
+    "name": "cabin",
+    "position": [-0.7, 2.13, 3.65],
+    "rotation": [-0.11170707747143077, 0.038690360085493404, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 56, "triangles": 601868},
+    "after": {"calls": 56, "triangles": 601442}
+  },
+  {
+    "device": "desktop",
+    "environment": "V2",
+    "name": "cluster",
+    "position": [-2.08, 2.13, 0.46],
+    "rotation": [0.4607165826886529, 2.6303619413120036, 0, "YXZ"],
+    "fov": 70,
+    "before": {
+      "calls": 50,
+      "triangles": 618001,
+      "image": "before/desktop-V2-cluster.webp",
+      "sha256": "fe28c4f28542bda483690998b51e773b3880bc9cdda202aa53447e83cee043c7"
+    },
+    "after": {
+      "calls": 50,
+      "triangles": 617949,
+      "image": "after/desktop-V2-cluster.webp",
+      "sha256": "1f366a42cd89bd13a8e03dd42fd860ad5e52254145afefd8021cb8f6d8896238"
+    }
+  },
+  {
+    "device": "desktop",
+    "environment": "V2",
+    "name": "detail",
+    "position": [-2.6, 2.13, 0.94],
+    "rotation": [0.7346088377734725, 2.796037073008081, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 42, "triangles": 613083},
+    "after": {"calls": 42, "triangles": 613031}
+  },
+  {
+    "device": "desktop",
+    "environment": "V2",
+    "name": "facade",
+    "position": [-1.06, 2.13, -0.81],
+    "rotation": [0.018547205410284897, 3.0038928461113317, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 78, "triangles": 723917},
+    "after": {"calls": 79, "triangles": 724013}
+  },
+  {
+    "device": "desktop",
+    "environment": "V2",
+    "name": "inside",
+    "position": [-1.97, 2.13, 3.53],
+    "rotation": [0.17633838544533725, 0.3426814746806672, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 56, "triangles": 672821},
+    "after": {"calls": 56, "triangles": 672889}
+  },
+  {
+    "device": "desktop",
+    "environment": "V2",
+    "name": "seat",
+    "position": [-2.2219999999999995, 1.84, 2.4379999999999997],
+    "rotation": [-0.155, -0.68940505453776, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 61, "triangles": 680379},
+    "after": {"calls": 61, "triangles": 680149}
+  },
+  {
+    "device": "desktop",
+    "environment": "V5",
+    "name": "detail",
+    "position": [-2.6, 2.13, 0.94],
+    "rotation": [0.7346088377734725, 2.796037073008081, 0, "YXZ"],
+    "fov": 70,
+    "before": {
+      "calls": 41,
+      "triangles": 613065,
+      "image": "before/desktop-V5-detail.webp",
+      "sha256": "b788e76d3f668f3553d018ba77acd2881e0afe0450c3d3902b6c0bdeb7ec3eb2"
+    },
+    "after": {
+      "calls": 41,
+      "triangles": 613013,
+      "image": "after/desktop-V5-detail.webp",
+      "sha256": "a72051c4944c706c51b24fb723a12976d9403c09264663cff35a377e8b413b41"
+    }
+  },
+  {
+    "device": "desktop",
+    "environment": "V5",
+    "name": "facade",
+    "position": [-1.06, 2.13, -0.81],
+    "rotation": [0.018547205410284897, 3.0038928461113317, 0, "YXZ"],
+    "fov": 70,
+    "before": {"calls": 77, "triangles": 723897},
+    "after": {"calls": 77, "triangles": 723845}
+  }
+]

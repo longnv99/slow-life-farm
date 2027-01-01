@@ -68,6 +68,8 @@ Lệnh `build` tạo mới tệp nguồn với ảnh màu đã nhúng, camera, n
 
 ## 13.4 · Đèn ngoài trời và thường xuân
 
+[Shamrock](evidence/13.4/shamrock/README.md) dùng bốn hình lá ba thùy tự vẽ, hai lá trưởng thành và hai lá non. Giữ cùng kích thước atlas. Ảnh và số đo nằm ngoài gói chạy.
+
 [Bản sửa PR #52](evidence/13.4/fixes/README.md) điều chỉnh hai nhánh, giữ atlas và vật liệu dùng chung. Minh chứng riêng cho góc ghế, ngắm bầu đèn, chậu và Creative nằm ngoài bản phát hành.
 
 - [Hai mẫu đèn](../src/render/lanternModels.ts) dựng trong Three.js bằng thanh gỗ vát cạnh, khối tiện, ống và kính. [Vật liệu](../src/render/lanterns.ts) dùng màu đỉnh, vân gỗ sẵn có và shader cho dây tóc, lửa, độ sáng, gió.
