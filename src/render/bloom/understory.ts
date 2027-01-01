@@ -83,10 +83,7 @@ function fern(p:Patch, root:Vector3, size:number, low:boolean) {
 
 // Four different seed heads share a small monochrome cutout. Reuse the
 // solid corner for the tapered green blades that stay after the pink fades.
-function plumeAtlas() {
-  const c=document.createElement('canvas')
-  c.width=512
-  c.height=256
+function paintPlumes(c:HTMLCanvasElement) {
   const ctx=c.getContext('2d')!, random=generator(29)
   ctx.fillStyle=ctx.strokeStyle='#fff'
   ctx.fillRect(0,250,6,6)
@@ -103,7 +100,6 @@ function plumeAtlas() {
       for(let k=0;k<10;k++) ctx.fillRect(x+r+(random()-.5)*14,end+(random()-.65)*36,1.55,3.6)
     }
   }
-  return new CanvasTexture(c)
 }
 
 function pinkGrass(low:boolean) {
@@ -138,12 +134,22 @@ function pinkGrass(low:boolean) {
   return p
 }
 
-export const understory:Plant=(add,low)=>{
+export const understory:Plant=(add,low,pending)=>{
   add('lilies',lilies(),16)
   const ferns=new Patch()
   for(const [x,z,size] of [[2.78,-9.75,.65],[3.07,-9.28,.46],[4.11,-9.59,.72],
     [-3.73,-13.18,.85],[-4.93,-12.97,.6],[-5.52,-14.36,.81]] as const)
     fern(ferns,new Vector3(x,0,z),size,low)
   add('ferns',ferns,15)
-  add('plumes',pinkGrass(low),20,plumeAtlas())
+  const canvas=document.createElement('canvas')
+  canvas.width=512
+  canvas.height=256
+  const map=new CanvasTexture(canvas)
+  const paint=()=>{
+    paintPlumes(canvas)
+    map.needsUpdate=true
+  }
+  if(pending) pending.push(paint)
+  else paint()
+  add('plumes',pinkGrass(low),20,map)
 }

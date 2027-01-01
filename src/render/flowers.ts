@@ -102,7 +102,10 @@ export function daisyGeometry() {
   shoot.leaf(mid,.6,.095,.026,.58,'#74993f',4)
   shoot.leaf(mid,3.8,.115,.027,.34,'#5c823e',4)
   shoot.flower(bud,new Vector3(0,.91,.42).normalize(),.049,13,.4,1.04)
-  return shoot.finish()
+  const g=shoot.finish()
+  // Share the fine petals' shader layout without another GPU buffer.
+  g.setAttribute('floret',g.getAttribute('position'))
+  return g
 }
 
 const crown = new Vector3(0,.74,.27)
@@ -190,7 +193,10 @@ export function hydrangeaGeometry(detail: boolean) {
   }
   const g=shoot.finish()
   if(detail) g.setAttribute('floret',new Float32BufferAttribute(centers,3))
-  else g.userData.leafIndices=leafIndices
+  else {
+    g.setAttribute('floret',g.getAttribute('position'))
+    g.userData.leafIndices=leafIndices
+  }
   return g
 }
 
@@ -214,14 +220,13 @@ export const daisyReach = (low: boolean) => low ? 11 : 16
 
 export function flowerMaterial(motion: Foliage, range: number, part: 'bush' | 'petals' | 'daisy') {
   const material = new MeshLambertMaterial({vertexColors:true,side:DoubleSide})
-  material.defines = { ...material.defines, [part.toUpperCase()]: 1 }
+  // Per-draw uniforms keep the same program for all three instanced meshes.
   material.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms,motion,{ reach:{value:range},
+    Object.assign(shader.uniforms,motion,{ reach:{value:range}, daisy:{value:part==='daisy'},
       bud:{value:part === 'daisy' ? new Vector3(.012,.28,.043) : crown} })
     shader.vertexShader = foliageShader + `attribute vec3 surface;
-      #ifdef PETALS
-        attribute vec3 floret;
-      #endif
+      attribute vec3 floret;
+      uniform bool daisy;
       varying vec2 vein;
       varying float petal;
       uniform vec4 seasons;
@@ -237,12 +242,10 @@ export function flowerMaterial(motion: Foliage, range: number, part: 'bush' | 'p
       vec3 transformed = position;
       float end = reach * (.96 + .04*clamp(instanceMatrix[0].x,-1.,1.));
       float lod = 1.-smoothstep(.62,1.,distance(root.xz,brush.xz)/max(1.,end));
-      #ifdef PETALS
-        transformed = mix(floret,position,lod);
-      #else
-        if (reach > 0.) transformed *= lod;
-      #endif
-      #ifndef DAISY
+      if (daisy) {
+        transformed *= lod;
+      } else {
+        if (reach > 0.) transformed = mix(floret,position,lod);
         float age = .5+.5*sin(dot(root.xz,vec2(34.1,77.7)));
         float bloom = smoothstep(.52*age,.48+.52*age,seasons.z);
         if (surface.z>0.) {
@@ -251,7 +254,7 @@ export function flowerMaterial(motion: Foliage, range: number, part: 'bush' | 'p
           offset.y += offset.x*(age-.5)*.58;
           transformed = bud+offset*bloom;
         }
-      #endif
+      }
     `).replace('#include <project_vertex>',`
       vec4 mvPosition = instanceMatrix * vec4(transformed,1.);
       vec3 head = (instanceMatrix*vec4(bud,1.)).xyz;

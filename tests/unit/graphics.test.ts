@@ -16,7 +16,7 @@ import { crops, varieties } from '../../src/farm/config'
 import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import {
-  BoxGeometry, CanvasTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, Scene, SkinnedMesh,
+  BoxGeometry, CanvasTexture, Float16BufferAttribute, Frustum, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, Scene, SkinnedMesh,
   Matrix4, ShaderMaterial, Texture, Vector2, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
@@ -130,10 +130,14 @@ describe('VA-02 BLOOM-15',()=>{
     vi.stubGlobal('document',{createElement:()=>({getContext:()=>pen})})
     const world=new Group()
     try {
-      const field=breeze(world,low,plantBeds)
+      const pending:Array<()=>void>=[]
+      const field=breeze(world,low,plantBeds,pending)
+      expect(pending).toHaveLength(2)
+      for(const paint of pending) paint()
       const air=new Surroundings(low)
       const meshes=world.children as Mesh[]
-      expect(meshes.map(m=>m.name).sort()).toEqual([
+      expect(meshes).toHaveLength(8)
+      expect(meshes.flatMap(m=>m.name.split('+')).sort()).toEqual([
         'cherry','jacaranda','porch','straw','tithonia','tithonia','cosmos','gerbera',
         'dry-basket','ferns','lilies','plumes',
       ].sort())
@@ -145,18 +149,51 @@ describe('VA-02 BLOOM-15',()=>{
         expect(g.index!.array.every(i=>i<pos.count)).toBe(true)
         for(const attr of Object.values(g.attributes)) {
           expect(attr.count).toBe(pos.count)
-          expect(attr.array.every(Number.isFinite)).toBe(true)
+          if(attr instanceof Float16BufferAttribute) {
+            // The backing array contains unsigned bits, including for NaN/Inf.
+            expect(attr.array.every(bits=>(bits & 0x7c00)!==0x7c00)).toBe(true)
+          } else expect(attr.array.every(Number.isFinite)).toBe(true)
         }
-        let foliage=0, blooms=0, blocked=0
-        for(let i=0;i<pos.count;i++) {
-          if(traits.getY(i)<0) foliage++
-          else blooms++
-          if(['cosmos','straw','tithonia'].includes(name) &&
-            groundAt(pos.getX(i),pos.getZ(i)).support==='path') blocked++
+        const sites=name.split('+')
+        let boundary=pos.count
+        if(sites.length===2) {
+          // Put both beds in range. Exercise different mirror and main
+          // frusta in succession, without touching the index buffer.
+          const x=name.startsWith('cosmos') ? 14 : name.startsWith('straw') ? -21 : 0
+          field.tick({...homePose(),x},1/60,air,false)
+          const mesh=world.getObjectByName(name) as Mesh
+          const frustum=new Frustum()
+          const sphere=vi.spyOn(frustum,'intersectsSphere')
+          const range=(a:boolean,b:boolean)=>{
+            sphere.mockReturnValueOnce(a).mockReturnValueOnce(b)
+            expect(mesh.intersectsFrustum(frustum)).toBe(a || b)
+            return {...g.drawRange}
+          }
+          const version=g.index!.version
+          const first=range(true,false)
+          expect(first.start).toBe(0)
+          expect(first.count).toBeGreaterThan(0)
+          expect(first.count).toBeLessThan(g.index!.count)
+          expect(range(false,true)).toEqual({start:first.count,count:g.index!.count-first.count})
+          expect(range(false,false).count).toBe(0)
+          expect(range(true,true)).toEqual({start:0,count:g.index!.count})
+          expect(g.index!.version).toBe(version)
+          boundary=0
+          for(let i=0;i<first.count;i++) boundary=Math.max(boundary,g.index!.getX(i)+1)
+          expect(g.index!.array.subarray(first.count).every(k=>k>=boundary)).toBe(true)
         }
-        expect(foliage).toBeGreaterThan(0)
-        if(name!=='ferns') expect(blooms).toBeGreaterThan(0)
-        expect(blocked).toBe(0)
+        for(const [part,site] of sites.entries()) {
+          let foliage=0, blooms=0, blocked=0
+          for(let i=part ? boundary : 0;i<(part ? pos.count : boundary);i++) {
+            if(traits.getY(i)<0) foliage++
+            else blooms++
+            if(['cosmos','straw','tithonia'].includes(site) &&
+              groundAt(pos.getX(i),pos.getZ(i)).support==='path') blocked++
+          }
+          expect(foliage).toBeGreaterThan(0)
+          if(site!=='ferns') expect(blooms).toBeGreaterThan(0)
+          expect(blocked).toBe(0)
+        }
       }
       const lilies=world.getObjectByName('lilies')!
       expect(lilies.visible).toBe(false)
@@ -187,6 +224,9 @@ describe('VA-02 flowers', () => {
     const wind = breeze(scene,low)
     const get = (name: string) => scene.getObjectByName(name) as InstancedMesh
     const bush = get('bush'), petals = get('petals'), flowers = get('bloom')
+    for(const mesh of [bush,flowers])
+      expect(mesh.geometry.getAttribute('floret')).toBe(mesh.geometry.getAttribute('position'))
+    expect(petals.geometry.getAttribute('floret')).not.toBe(petals.geometry.getAttribute('position'))
     const original = bush.instanceMatrix.array.slice()
     const active = (mesh: InstancedMesh) => mesh.instanceMatrix.array.slice(0,mesh.count*16)
     const first = active(petals)
@@ -222,6 +262,8 @@ describe('VA-02 flowers', () => {
   it('keeps the existing display, pot and tray footprints', () => {
     for (const kind of ['tray','vase','wreath','planter'] as const) {
       const g = arrangement(kind)
+      // Static arrangements still merge with the cabin and workshop parts.
+      expect(Object.keys(g.attributes).sort()).toEqual(['color','normal','position','uv'])
       g.computeBoundingBox()
       const {min,max} = g.boundingBox!
       expect(Math.max(-min.x,max.x)).toBeLessThan(kind === 'tray' ? .39 : .2)

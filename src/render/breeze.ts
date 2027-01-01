@@ -11,10 +11,10 @@ import type { Surroundings } from '../world/surroundings'
 
 // Bend existing instances after applying their scale, in metres. Keep the root pinned.
 // Two damped positions let leaves part around a moving body and ease back behind it.
-export function breeze(world: Group, low = false, plant?:typeof plantBeds) {
+export function breeze(world: Group, low = false, plant?:typeof plantBeds, pending?:Array<()=>void>) {
   const pines = world.children.find(child => child instanceof PineForest)
   const uniforms = pines?.motion ?? foliageUniforms()
-  const beds = plant?.(world,uniforms,low)
+  const beds = plant?.(world,uniforms,low,pending)
   const { breeze: { value: wind }, brush: { value: brush }, tail: { value: tail },
     feet: { value: feet }, front: { value: front }, damp } = uniforms
   const occupied = new Set<number>()

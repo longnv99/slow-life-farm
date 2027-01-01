@@ -7,9 +7,7 @@ const reach = (a:number, r:number, y = 0) => new Vector3(Math.sin(a)*r,y,Math.co
 
 // Each cutout is just a tuft at the end of a fork. Two 224 × 256 leaf
 // tiles, their flowers below, and a 64 px strip for the woody branches.
-function canopyAtlas() {
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 512
+function paintCanopy(canvas: HTMLCanvasElement) {
   const c = canvas.getContext('2d')!
   const random = generator(331)
   function stroke(x:number,y:number,u:number,v:number,w:number,hue:string) {
@@ -87,9 +85,6 @@ function canopyAtlas() {
   }
   c.fillStyle = '#fff'
   c.fillRect(448,480,64,32)
-  const map = new CanvasTexture(canvas)
-  map.colorSpace = SRGBColorSpace
-  return map
 }
 
 // Tight buds, side sprays, open trusses and trailing, fading petals.
@@ -203,8 +198,17 @@ function tree(cherry:boolean, low:boolean) {
   return p
 }
 
-export const trees: Plant = (add, low) => {
-  const map = canopyAtlas()
+export const trees: Plant = (add, low, pending) => {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 512
+  const map = new CanvasTexture(canvas)
+  map.colorSpace = SRGBColorSpace
+  const paint = () => {
+    paintCanopy(canvas)
+    map.needsUpdate = true
+  }
+  if (pending) pending.push(paint)
+  else paint()
   add('cherry',tree(true,low),95,map)
   add('jacaranda',tree(false,low),95,map)
 }
