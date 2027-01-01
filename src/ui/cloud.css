@@ -24,8 +24,8 @@ dialog.cozy.cloud-sheet[open] {
   .cloud-panel .cloud-body {padding:7px 13px;gap:4px}
   .cloud-panel .mode-buttons {padding:5px 12px 9px}
 }
-.entrance-tools button.cloud-launch {
+.entrance .entrance-tools button.cloud-launch {
   position:absolute; top:calc(100% + 5px); right:0; max-width:min(270px,42vw);
   color:inherit; font-size:13px; padding:10px 16px; width:max-content; min-height:44px; height:auto;
 }
-.entrance-tools .cloud-launch::before {border-radius:18px}
+.entrance .entrance-tools .cloud-launch::before {border-radius:18px}

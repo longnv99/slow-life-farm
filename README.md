@@ -51,6 +51,10 @@ To look around without holding a mouse button, select **Settings → Controls �
 
 ## Back up your farm
 
+**Optional Cloud Save on the live site.** On the device with your farm, open **Game mode → Link farm → Create link code**. In the Home Screen app choose **Enter link code** in the same menu. Use the code once within ten minutes and keep it private. On desktop, use the General settings tab. Only farm progress syncs. Photos and settings stay local.
+
+Wait for **Synced** before switching devices. Return to the main menu to receive updates. If you played offline on both devices, compare the farms before confirming which one to keep. The other copy is available under **Save & restore → Sync backup** on that device. Keep an independent backup in case you lose all linked devices.
+
 No account is required. Your browser saves the farm in IndexedDB for the current site and browser profile. Open one game tab at a time. **Export a backup before clearing site data, switching devices or moving between the live game and a local copy.**
 
 1. Open **Pause → Save & restore → Save now** and wait for **Farm saved.**

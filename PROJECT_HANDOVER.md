@@ -1,8 +1,12 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D179 · Phase 16 · Cloud Save
+
+[Liên kết bằng mã, vận hành và giới hạn](phases/16-cloud-save.md) · [QA](docs/evidence/16/README.md). Sau D178, JSON vẫn dùng được. Đồng bộ tự động chỉ sau khi chủ động liên kết. Giữ private Blob và biến máy chủ khi triển khai. Kiểm tra mức dùng Blob, đặc biệt khi có nhiều phiên chơi dài. Release PARTIAL cho phần thiết bị thật.
+
 ## D178 · PWA và Game Mode trên điện thoại
 
-[Hướng dẫn iPhone, ảnh, clip và QA](docs/evidence/mobile-game-mode/README.md). Xuất JSON từ nơi đang chơi trước khi thêm Slow Life vào Màn hình chính. Nếu ứng dụng chưa có nông trại, nhập tệp ngay ở menu. Mở nông trại khi có mạng lần đầu để chuẩn bị chơi ngoại tuyến. Không tự đồng bộ hai kho. Đã kiểm luồng chuyển, nâng cấp bộ nhớ đệm, mở lại và giao diện desktop trên Chromium. Development đạt trong phạm vi được giao. Release PARTIAL, còn thao tác cài, Tệp và vòng đời ứng dụng trên máy thật.
+[Hướng dẫn iPhone, ảnh, clip và QA](docs/evidence/mobile-game-mode/README.md). Xuất JSON từ nơi đang chơi trước khi thêm Slow Life vào Màn hình chính. Nếu ứng dụng chưa có nông trại, nhập tệp ngay ở menu. Mở nông trại khi có mạng lần đầu để chuẩn bị chơi ngoại tuyến. Trước D179 hai kho chưa tự đồng bộ. Đã kiểm luồng chuyển, nâng cấp bộ nhớ đệm, mở lại và giao diện desktop trên Chromium. Development đạt trong phạm vi được giao. Release PARTIAL, còn thao tác cài, Tệp và vòng đời ứng dụng trên máy thật.
 
 [D177 · Thường xuân Shamrock ở cửa sổ](docs/evidence/13.4/shamrock/README.md). Xem góc phải cửa kính từ hiên và góc trái khi ngồi cạnh radio. Giữ vị trí chậu, công tắc và dữ liệu lưu. Phần thiết bị thật còn lại cho phát hành.
 

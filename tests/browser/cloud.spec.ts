@@ -166,3 +166,24 @@ test('Phase 16 SAVE-04 divergent offline saves retain both versions until a deci
     expect(remoteMoney()).toBe(438)
   } finally { await close() }
 })
+
+test('Phase 16 SAVE-04 protects the previous backup on a failed write and allows unlink', {tag:'@cloud'}, async ({browser,baseURL})=>{
+  const {app,remoteMoney,close}=await pair(browser,baseURL!,true)
+  try {
+    const previous=createFarm()
+    previous.money=511
+    await snapshot(app,previous,'beforeCloud')
+    await app.route('**/api/cloud',route=>route.fulfill({status:409,json:{}}),{times:1})
+    await tap(app,'Dùng bản trên máy')
+    await tap(app,'Xác nhận thay thế')
+    await expect(app.locator('.cloud-panel')).toContainText('Bản đám mây đã thay đổi')
+    expect((await snapshot(app,undefined,'beforeCloud'))?.data.money).toBe(511)
+    expect(remoteMoney()).toBe(781)
+    await tap(app,'Ngắt liên kết')
+    await tap(app,'Ngắt liên kết')
+    await expect(app.getByRole('button',{name:'Tạo mã liên kết'})).toBeVisible()
+    expect(await snapshot(app,undefined,'cloudLink')).toBeUndefined()
+    expect((await snapshot(app))?.data.money).toBe(305)
+    expect(remoteMoney()).toBe(781)
+  } finally { await close() }
+})

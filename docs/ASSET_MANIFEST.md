@@ -13,6 +13,10 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 [Mã nguồn](../LICENSE) và [thành phần bên thứ ba](../THIRD_PARTY_NOTICES.md) có điều khoản riêng. Giấy phép trên không bao gồm các tệp khác trong cùng thư mục.
 
+## D179 · Cloud Save
+
+Tái dùng biểu tượng rương. [Ảnh và clip](evidence/16/README.md) chỉ thuộc tài liệu. Không thêm tài nguyên hình ảnh hoặc âm thanh vào game.
+
 ## D178 · Biểu tượng Slow Life
 
 Xuất PNG nền đục từ [lake.svg](../public/lake.svg) của dự án bằng Inkscape. [Apple Touch 180](../public/apple-touch-icon.png), [192](../public/icon-192.png), [512](../public/icon-512.png) và [512 có vùng an toàn cho mặt nạ](../public/icon-maskable-512.png) nặng tổng cộng 32.122 B. [Manifest](../public/manifest.webmanifest) thêm 549 B. Không thêm nguồn ngoài hay thay đổi phạm vi cấp phép.
