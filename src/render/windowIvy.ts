@@ -90,6 +90,19 @@ function leaves(atlas:Texture, motion:Foliage, light:Light) {
 type Point = [number,number,number]
 type Shoot = { node:Vector3; root:Vector3; size:number; angle:number; flex:number; young:boolean }
 
+// Keep the free ends, including the tips beside the seat. Only thin crowded
+// growth against the frame. Estimate the blade centres in the window plane.
+function thinOverlaps(shoots:Shoot[]) {
+  const kept:{x:number; y:number; size:number}[]=[]
+  return shoots.filter(({root,angle,size,flex})=>{
+    const x=root.x+.26*size*Math.sin(angle)
+    const y=root.y-.26*size*Math.cos(angle)
+    if (flex<.6 && kept.some(p=>(x-p.x)**2+(y-p.y)**2<(.315*(size+p.size))**2)) return false
+    kept.push({x,y,size})
+    return true
+  })
+}
+
 // All short petioles share one staging buffer. A triangular base tapers to
 // the leaf notch, avoiding a separate TubeGeometry and seam per leaf.
 function petioles(shoots:Shoot[]) {
@@ -258,7 +271,9 @@ export function windowIvy(level: Level, atlas: Texture, motion: Foliage, light:L
   leaf(point(trunk[15]!),.195,-.64)
   leaf(point(trunk[13]!),.175,.38)
   leaf(point(trunk[7]!),.125,-.61)
-  pieces.push(petioles(shoots))
+
+  const visible=low ? thinOverlaps(shoots) : shoots
+  pieces.push(petioles(visible))
 
   const body = new MeshLambertMaterial({vertexColors:true})
   body.onBeforeCompile = shader => {
@@ -288,18 +303,26 @@ export function windowIvy(level: Level, atlas: Texture, motion: Foliage, light:L
     p.setXYZ(i,x+.11*curve,y,.29*Math.abs(x)-.37*curve+.21*x*y)
   }
   blade.computeVertexNormals()
-  const canopy = new InstancedMesh(blade,leaves(atlas,motion,light),shoots.length)
+  const canopy = new InstancedMesh(blade,leaves(atlas,motion,light),visible.length)
   const sprout:number[] = [], transform = new Object3D()
-  for (const [i,{root,size,angle,flex,young}] of shoots.entries()) {
+  let i=0
+  for (const shoot of shoots) {
+    const {root,size,angle,flex,young}=shoot
     transform.position.copy(root)
     const tilt = (random()-.33)*(flex ? .89 : .74)
     transform.rotation.set(tilt,(random()-.5)*(flex ? 1.48 : 1.13),angle,'ZXY')
-    transform.scale.set(size,size*(.93+.22*random()),size)
+    const width=low && flex<.6 ? 1.135*size : size
+    transform.scale.set(width,width*(.93+.22*random()),width)
+    const value = .76+.58*random()
+    const tint=new Color(1.03+.34*random(),1.06,.81+.28*random()).multiplyScalar(value)
+    const tile=random()<.5 ? 0 : 1
+    // Sample even the omitted leaves so Auto preserves tilt and colour.
+    if (shoot!==visible[i]) continue
     transform.updateMatrix()
     canopy.setMatrixAt(i,transform.matrix)
-    const value = .76+.58*random()
-    canopy.setColorAt(i,new Color(1.03+.34*random(),1.06,.81+.28*random()).multiplyScalar(value))
-    sprout.push(random()<.5 ? 0 : 1,young?0:1,flex)
+    canopy.setColorAt(i,tint)
+    sprout.push(tile,young?0:1,flex)
+    i++
   }
   blade.setAttribute('sprout',new InstancedBufferAttribute(new Float32Array(sprout),3))
   canopy.computeBoundingSphere()
