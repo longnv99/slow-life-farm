@@ -8,10 +8,14 @@ const path = id => `slow-life/v1/${environment}/${id}.json`
 
 export default makeHandler({
   async read(id) {
-    const result = await get(path(id), { access: 'private', useCache: false })
+    // Brotli responses can carry a weak ETag, invalid for ifMatch. Ask
+    // for the stored representation and fail closed if it is unavailable.
+    const result = await get(path(id), {
+      access: 'private', useCache: false, headers: { 'accept-encoding': 'identity' },
+    })
     if (!result) return null
     // Never fall back to an unconditional overwrite if metadata is missing.
-    if (!result.blob.etag) throw Error('Missing storage revision')
+    if (!result.blob.etag || result.blob.etag.startsWith('W/')) throw Error('Missing strong revision')
     return { data: await new Response(result.stream).json(), etag: result.blob.etag }
   },
   async write(id, data, etag) {

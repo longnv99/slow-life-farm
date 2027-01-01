@@ -135,3 +135,29 @@ test('throttles registration across minutes and limits anonymous attempts per mi
   advance(86_400_000)
   await post(create)
 })
+
+test('private Blob reads use identity encoding and refuse a weak storage revision', async t => {
+  const { env } = await import('node:process')
+  const { default: api } = await import('../api/cloud.mjs')
+  const before = env.BLOB_READ_WRITE_TOKEN
+  env.BLOB_READ_WRITE_TOKEN = ['vercel','blob','rw','teststore','fixture'].join('_')
+  t.after(() => {
+    if (before === undefined) delete env.BLOB_READ_WRITE_TOKEN
+    else env.BLOB_READ_WRITE_TOKEN = before
+  })
+  const {MockAgent,getGlobalDispatcher,setGlobalDispatcher} = await import('undici')
+  const dispatcher = getGlobalDispatcher()
+  const mock = new MockAgent()
+  mock.disableNetConnect()
+  setGlobalDispatcher(mock)
+  t.after(async()=>{ setGlobalDispatcher(dispatcher); await mock.close() })
+  mock.get(/\.private\.blob\.vercel-storage\.com$/).intercept({
+    method:'GET', path:/\?cache=0$/, headers:{'accept-encoding':'identity'},
+  }).reply(200, '{"devices":[]}', {headers:{etag:'W/"compressed"'}})
+  const res = {setHeader(){}, end(){}}
+  await api({ method:'POST', headers:{
+    origin:'https://farm.test', host:'farm.test', 'content-type':'application/json',
+  }, body:{action:'sync',version:1,token:'a'.repeat(74)} }, res)
+  mock.assertNoPendingInterceptors()
+  assert.equal(res.statusCode,503)
+})
