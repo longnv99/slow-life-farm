@@ -75,15 +75,15 @@ Mở biểu tượng ngôi nhà **Nội thất** để đặt **Đèn phòng** v
 
 ### Một chiều bên cửa sổ
 
-Nhắm vào ghế cạnh cửa kính hoặc ngồi xuống. Hai nút **Rèm cửa** và **Cửa sổ** cho phép mở rèm và trượt kính riêng. Thử vén rèm buổi sớm để thấy bụi nắng, hoặc khép kính lúc mưa để nhìn giọt nước và ánh phản chiếu. Ánh sáng trong phòng đổi theo giờ, mây mưa và giông.
+Đứng cạnh ghế và nhắm vào cửa kính để thấy hai nút điều khiển. Khi ngồi, chọn **Cửa sổ** để mở hoặc khép rèm và kính riêng. Chạm ra ngoài danh sách hoặc nhấn **Esc** để đóng. Thử vén rèm buổi sớm để thấy bụi nắng, hoặc khép kính lúc mưa để nhìn giọt nước và ánh phản chiếu. Ánh sáng trong phòng đổi theo giờ, mây mưa và giông.
 
-Khi ngồi, nhấn **1** để mở **Radio ven hồ**, **2** để nhấp trà. Bạn cũng có thể chọn **Cà phê**, **Cacao** hoặc **Đọc sách**. Nếu các nút đã ẩn, di chuột hoặc chạm màn hình. Nhấn **E** để đứng lên.
+Chọn **Đồ uống** rồi chọn **Trà nóng**, **Cà phê** hoặc **Cacao**. **Đọc sách**, **Chụp ảnh** và **Đứng lên** nằm cùng hàng. **Radio ven hồ** ở góc dưới trái. Dùng phím **1** để mở radio, **2** để nhấp trà, **7** để chụp và **E** để đứng lên. Di chuột hoặc chạm màn hình để hiện lại các nút khi chúng đã ẩn.
 
 ### Sofa, lò sưởi và giường
 
 - Ngồi trên **Sofa** rồi chọn **Ngả lưng** hoặc **Đắp chăn**. Chạm lần nữa để trở về tư thế cũ hoặc bỏ chăn.
 - Nhắm vào lò để nhóm hoặc tắt lửa. Khi đứng nhìn lò hoặc ngồi ghế bên lò, chọn **Thêm củi** đến ba lần. Bấm **Lò sưởi** để đổi giữa ba mức lửa. Than hồng nguội dần sau khi tắt.
-- Nhắm **Giường gỗ** để nằm nghỉ dưới chăn. Chạm **Báo thức** để chọn 1, 5, 15 phút hoặc tắt, rồi **Nhắm mắt** để bắt đầu đếm theo phút thực. Chạm **Thức dậy** để mở mắt sớm. Rời giường hoặc tạm dừng sẽ hủy báo thức. Nghỉ ngơi không tua giờ.
+- Nhắm **Giường gỗ** để nằm nghỉ dưới chăn. Chạm **Báo thức** để chọn 1, 5, 15 phút hoặc tắt, rồi **Nhắm mắt** để bắt đầu đếm theo phút thực. Chạm **Thức dậy** hoặc nhấn **Enter** để mở mắt sớm. Rời giường hoặc tạm dừng sẽ hủy báo thức. Nghỉ ngơi không tua giờ.
 - Mèo đã nhận nuôi có thể giẫm chân trên thảm cạnh sofa, đánh hơi bên bếp, lắng nghe bên cửa sổ, sưởi ấm hoặc nhảy lên chăn. Hãy chừa lối cho mèo. Khi mèo nằm cạnh bạn trên ghế cửa sổ, nhấn **3** hoặc chọn **Vuốt ve**.
 
 ### Ngắm bể thủy sinh

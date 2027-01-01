@@ -20,6 +20,7 @@ import {
   MeshStandardMaterial,
   Object3D,
   RepeatWrapping,
+  ShaderChunk,
   SRGBColorSpace,
   type BufferGeometry,
   type Material,
@@ -238,6 +239,8 @@ export class Batch {
         exposed = exposure;`)
       shader.fragmentShader = 'varying vec2 milling; uniform vec3 dayRay; uniform vec4 conditions; uniform vec4 room, lanternLevels,cabinLight; uniform vec3 openingsLight; varying vec3 timber; uniform sampler2D contactMap; uniform vec4 walker; varying float exposed; uniform float damp;\n' +
         shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+          float sunThroughGlass = 1.;
+          float windowFill = .19+.81*cabinLight.y;
           roughnessFactor += (.63 - sampledDiffuseColor.g)*.19;
           // Reuse the linear pine sample. More open pores and stronger latewood
           // on sawn stock, a satin finish on the handrail and planed joinery.
@@ -309,7 +312,7 @@ export class Batch {
             // falloff keeps the apron legible without another light or pass.
             vec2 windowGap = vec2(max(0.,abs(timber.x-(${(picture.left+picture.right)/2}))-1.68),1.94-timber.z);
             vec2 doorGap = vec2(timber.x-${entry.x},1.84-timber.z);
-            float spill = cabinLight.y*(room.x+.24*room.y)/(1.+1.32*dot(windowGap,windowGap))
+            float spill = windowFill*(room.x+.24*room.y)/(1.+1.32*dot(windowGap,windowGap))
               + room.x*(.56+.37*openingsLight.x)/(1.+dot(doorGap,doorGap));
             float envelope = 1.-smoothstep(2.82,3.61,timber.y);
             totalEmissiveRadiance += vec3(1.,.54,.23)*diffuseColor.rgb*spill*envelope*(.83-.54*room.z);
@@ -365,12 +368,12 @@ export class Batch {
                 // the muntins onto the floor. Follow sun, porch and cloud
                 // cover even when the shadow map cannot resolve 35 mm bars.
                 vec2 windowGap = vec2(timber.x-(${(picture.left+picture.right)/2}),timber.z-2.);
-                bounce += vec3(.98,.93,.87)*room.z*cabinLight.y*1.29/(1.+.185*dot(windowGap,windowGap));
+                bounce += vec3(.98,.93,.87)*room.z*windowFill*1.29/(1.+.185*dot(windowGap,windowGap));
                 // A soft sky reflection on the floor follows the opening
                 // even when the direct sun is above the overhang.
                 if (abs(timber.y)<.04) {
                   vec2 glow = vec2(windowGap.x-.14*windowGap.y,windowGap.y-1.15);
-                  bounce += vec3(1.05,.94,.83)*room.z*cabinLight.y/(1.+dot(glow,glow)*.39);
+                  bounce += vec3(1.05,.94,.83)*room.z*windowFill/(1.+dot(glow,glow)*.39);
                 }
                 if (abs(timber.y)<.04 && dayRay.z<-.01) {
                   vec2 ray = dayRay.xy/(-dayRay.z);
@@ -382,15 +385,29 @@ export class Batch {
                     *(1.-smoothstep(2.86,3.19,at.y+ray.y*4.22));
                   vec3 dividers = abs(at.x-vec3(${picture.bars.join(',')}));
                   float grid = min(dividers.x,min(dividers.y,dividers.z));
+                  if (at.y<${picture.rail}) {
+                    float frame = abs(abs(at.x+2.26-1.26*cabinLight.x)-.61);
+                    grid = min(grid,frame);
+                  }
                   float bars = smoothstep(.0,.035+blur,grid)*smoothstep(.0,.049+blur,abs(at.y-${picture.rail}));
+                  // Project both gathered hems with the same falloff as
+                  // the cloth. At full draw only diffuse sky light remains.
+                  float tie = at.y-1.25;
+                  float gather = .292-.155*exp(-3.5*tie*tie);
+                  float hem = 2.26*(1.-gather)*cabinLight.y-.015;
+                  float hemGap = hem-abs(at.x-(${(picture.left+picture.right)/2}));
+                  float aperture = smoothstep(0.,.072+blur,hemGap);
+                  sunThroughGlass = 1.-pane*(1.-aperture*bars);
                   float dapple = .8+.2*sin(11.*at.x+sin(7.*at.y))*sin(23.*at.y+at.x*5.);
-                  bounce += vec3(3.37,2.20,1.38)*cabinLight.y*bars*pane*dapple*conditions.x*(1.-conditions.y);
+                  bounce += vec3(3.37,2.20,1.38)*aperture*bars*pane*dapple*conditions.x*(1.-conditions.y);
                 }
                 bounce += vec3(1.,.605,.31)*room.x*(.18+.27*foot)/(1.+.046*dot(pos,pos));
               }
               totalEmissiveRadiance += diffuseColor.rgb*bounce*fade;
             }
-          }`)
+          }`).replace('#include <lights_fragment_begin>',ShaderChunk.lights_fragment_begin.replace(
+            'getDirectionalLightInfo( directionalLight, directLight );',
+            '$&\n        directLight.color *= sunThroughGlass;'))
     }
     // Grazing angles catch the sky while plants remain visible straight through the pane.
     const finishGlass: Material['onBeforeCompile'] = shader => {

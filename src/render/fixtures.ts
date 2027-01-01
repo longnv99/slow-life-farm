@@ -86,6 +86,7 @@ export function furniture(map: Texture | null = null) {
     // The side and rear walls hide the dense interior from the farm.
     const behind=camera && range>9 && camera.position.z>2.6
     fire.update(f,calmFire,!behind && range<29)
+    if (calm) f.alignWindow(true)
     room.illuminate(f,pendant.intensity/24, behind ? Infinity : range, day, sit, calm, low, sky)
     // Keep the lap under the moving eye while the hips are on the pad.
     // Draw the knees back below the cushion before crossing its front edge.

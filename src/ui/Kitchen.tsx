@@ -219,7 +219,7 @@ export function MealHud({ serving, source, cancel, enjoy, locked, input }: {
       <strong role="status">{display(phase === 'saving' ? 'Đang lưu…' : phase === 'served'
         ? cooking ? dish.name + ' · +1 vào túi' : t('Đã thưởng thức ·')+' '+display(dish.name)
         : cooking ? dish.verb : t('Thưởng thức ·')+' '+display(dish.name))}</strong>
-      {phase === 'served' && cooking && <small>{t('Ngồi ở bàn ăn để thưởng thức món trong túi.')}</small>}
+      {phase === 'served' && cooking && <span className="dining-hint">{t('Ngồi ở bàn ăn để thưởng thức món trong túi.')}</span>}
       {phase === 'active' && <>{cooking && <>{t("Đang chế biến ·")} {number(Math.min(dish.seconds,Math.floor(progress*dish.seconds)))} / {dish.seconds} {t("giây")}</>}<progress aria-label={t("Tiến độ")} value={progress} max="1"/></>}
     </div>
     {phase === 'active' && (locked ? <span>{keyName(input.controls.bindings.cancel)} {t("· Hủy")}</span> :

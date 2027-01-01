@@ -601,6 +601,7 @@ export class Interaction {
               ? this.plotRequirement(plotId) || ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
               : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem')
     return {
+      resting: !!objects?.rest,
       seatCat: !!objects?.relaxing && !!this.farm?.cat.onSeat && !!this.farm.cat.canPet,
       stroking: !!objects?.relaxing && !!this.farm && this.farm.cat.petTime < 2,
       mealProgress: this.farm?.serving?.phase === 'active' ? this.farm.serving.elapsed / this.farm.serving.duration : 0,

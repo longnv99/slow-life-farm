@@ -1,11 +1,13 @@
 import { diningChairs } from '../world/cabin'
 import { CylinderGeometry, LatheGeometry, Vector2 } from 'three'
-import { body, brass, blue, cream, dark, flax, half, honey, oak, type Workshop } from './workshop'
+import { body, brass, blue, cream, dark, flax, half, honey, oak, tintParts, type Workshop } from './workshop'
 
 function bowl(a:Workshop,x:number,y:number,z:number,s=1) {
   const g=new LatheGeometry([[0,0],[.072,0],[.131,.08],[.133,.104],[.119,.107],[.071,.03],[0,.026]]
     .map(p=>new Vector2(...p)),16)
+  const start=a.paint.pieces.length
   a.paint.add(g,cream,x,y,z,s,s,s)
+  tintParts(a.paint,start,'glaze')
   a.ring(blue,x,y+.106*s,z,.129*s,.006*s)
   if(s<1.5) return
   for (let i=0;i<10;i++) {

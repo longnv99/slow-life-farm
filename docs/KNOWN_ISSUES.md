@@ -2,6 +2,8 @@
 
 ## D173 · Cabin Overhaul · PARTIAL
 
+- [Đã kiểm lại](evidence/14/refinement/README.md) hiện tượng hai hàng nút chồng vùng chạm, phím lọt qua màn hình nghỉ, kẹp ảnh chìm vào rèm, màu cây lan sang gạch và ngón xuyên đĩa. Giữ giới hạn nghiệm thu bên dưới.
+
 - [Góc quay và số đo](evidence/14/README.md) dùng Chromium phần mềm. Còn kiểm va chạm động của mèo với đồ dời chỗ, thao tác đồng thời, độ trễ, nhiệt và pin trên thiết bị thật. Chưa nghe và duyệt chuông trên loa điện thoại. Trình duyệt nền có thể trì hoãn hẹn giờ.
 - Bản game cũ không đọc world v8. Giữ bản xuất v7 trước khi nâng cấp nếu cần quay lại. Album ở IndexedDB theo hồ sơ. Đổi máy, xóa dữ liệu trang hay dùng trình duyệt khác sẽ không chuyển ảnh và phối màu theo tệp nông trại.
 - Kính dùng phản chiếu đèn xấp xỉ. Low hạn chế chuyển động giọt nước và chi tiết thông qua cửa sổ. Bóng đèn cục bộ dùng vùng sáng và bóng tiếp xúc, không có bản đồ bóng riêng cho từng bóng đèn. Cần rà chữ với người bản ngữ ở cả 11 ngôn ngữ.

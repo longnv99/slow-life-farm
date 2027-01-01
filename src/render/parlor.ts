@@ -1,6 +1,6 @@
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial,
   PlaneGeometry, SRGBColorSpace, type Group } from 'three'
-import { body, brass, flax, half, honey, oak, type Workshop } from './workshop'
+import { body, brass, flax, half, honey, oak, tintParts, type Workshop } from './workshop'
 
 // Weave the motifs once into a mipmapped swatch. Bake shallow contact
 // under the three seats and table legs into the same texels.
@@ -70,13 +70,15 @@ export function parlor(a:Workshop,parent:Group) {
       cloth.cushion(c,u,.422,-.038,width,.214,.739)
       cloth.cushion(c,u,sofa ? .627 : .703,.293,width+.028,.245,sofa ? .515 : .648,-1.309)
     }
-    cloth.cushion(sofa ? '#b15429' : '#e69733',sofa ? -.452 : .071,sofa ? .66 : .698,.025,.475,.214,sofa ? .399 : .438,-1.29,-.21,.13,true)
+    if (!sofa) cloth.cushion('#e69733',.071,.698,.025,.475,.214,.438,-1.29,-.21,.13,true)
     if(sofa){
-      cloth.cushion('#a8a05c',.486,.676,.021,.494,.21,.414,-1.16,.36,.18,true)
+      // Tuck both pillows against the back, behind the lap on either seat.
+      for (const s of [-1,1])
+        cloth.cushion(s<0 ? '#b15429' : '#a8a05c',s*.55,.696,.187,.422,.168,.375,-1.33,s*.105,s*.103,true)
       // A checked throw follows the arm, bending at each edge.
       const cover=(u:number,v:number):[number,number,number]=>{
         const t=Math.min(1,Math.max(0,(u-.38)*3.6))
-        return [-w/2-.024+.37*t+.065*Math.sin(u*3),.704-.54*Math.max(0,.38-u,u-.66)+.014*Math.cos(v*19+u),
+        return [-w/2-.025+.199*t+.023*Math.sin(u*3),.704-.54*Math.max(0,.38-u,u-.66)+.014*Math.cos(v*19+u),
           -.365+.556*v+.027*Math.cos(u*7)]
       }
       cloth.sheet('#617553',20,18,.89,.55,cover)
@@ -87,6 +89,7 @@ export function parlor(a:Workshop,parent:Group) {
           return [x+.009*((across?t:v)-.5),y+.008,z]
         })
     }
+    if (sofa) tintParts(cloth,starts[1]!,'sofa')
     for(const [i,p] of pieces.entries())
       for(const g of p.pieces.slice(starts[i])) g.rotateY(sofa ? 0 : -1.21).translate(x,0,z)
   }

@@ -5,19 +5,42 @@ import {
 import { generator } from '../world/layout'
 import { Parts } from './parts'
 
-// A repeating swatch, in linear colour. Keep threads in the mip chain
-// instead of evaluating a high frequency weave at every screen pixel.
-export function linen() {
-  const n = 128, pixels = new Uint8Array(n*n*4), random = generator(119)
+// Reweave the shared swatch on a finish change only. Repeat every 25 cm
+// and filter the individual threads in the mip chain, even on Low.
+export function weave(tex:DataTexture, finish:number) {
+  const {width:n,data:pixels}=tex.image
+  if (!pixels) return
+  const random=generator(119)
   for (let y=0;y<n;y++) for (let x=0;x<n;x++) {
-    const rib = (x+y)%4===0 ? 30 : 0
-    const yarn = ((x>>2)+(y>>2))%2 ? x : y
-    const v = 219+random()*35-rib-(yarn%4===0 ? 45 : 0)
-    pixels.set([v,v,v,255],(x+n*y)*4)
+    const grain=random(), a=x*Math.PI/8, b=y*Math.PI/8
+    let v
+    if (finish===1) {
+      // Velvet pile, with broad changes of nap.
+      v=180+grain*32+18*Math.sin(a*.5+Math.sin(b*.25))+6*Math.cos(2*a+b*.5)
+    } else if (finish===2) {
+      // Light satin twill. A long float crosses several warp threads.
+      v=235+grain*18-((x+2*y)%8===0 ? 21 : 0)
+    } else if (finish===3) {
+      // A knitted column has two slanting arms with a dark trough between.
+      const row=Math.cos(2*b-3*Math.abs(Math.sin(a*.5)))
+      v=169+grain*39+24*row+18*Math.cos(a)
+    } else {
+      const rib=(x+y)%4===0 ? 30 : 0
+      const yarn=((x>>2)+(y>>2))%2 ? x : y
+      v=219+grain*35-rib-(yarn%4===0 ? 45 : 0)
+    }
+    const i=(x+n*y)*4
+    pixels[i]=pixels[i+1]=pixels[i+2]=v
+    pixels[i+3]=255
   }
-  const tex = new DataTexture(pixels,n,n)
+  tex.needsUpdate=true
+}
+
+export function linen() {
+  const n=128, tex=new DataTexture(new Uint8Array(n*n*4),n,n)
+  weave(tex,0)
   tex.wrapS = tex.wrapT = RepeatWrapping
-  tex.generateMipmaps = tex.needsUpdate = true
+  tex.generateMipmaps = true
   tex.magFilter = LinearFilter
   tex.minFilter = LinearMipmapLinearFilter
   return tex

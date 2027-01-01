@@ -8,6 +8,8 @@ import { shoal } from '../../src/render/aquatics/shoal'
 import { lanes, swim } from '../../src/render/aquatics/swim'
 import { createShore } from '../../src/render/shore'
 import { lighting } from '../../src/render/lighting'
+import { furniture } from '../../src/render/fixtures'
+import { dyeId } from '../../src/render/workshop'
 import { resolve } from '../../src/core/environment'
 import { FarmSession } from '../../src/farm/session'
 import { crops, varieties } from '../../src/farm/config'
@@ -1025,6 +1027,58 @@ it.each(['low','medium','high'])('VA-05 %s keeps the same 60-bed layout across g
 })
 
 describe('VA-07 ENV-06 lighting', () => {
+  it('Cabin 14 keeps plants, ceramics, prints and upholstery separate in two existing batches',()=>{
+    const model=furniture()
+    const interior=model.group.getObjectByName('cabin interior')!
+    const batches=interior.children.filter((m):m is Mesh=>m instanceof Mesh && m.geometry.hasAttribute('cabinDye'))
+    expect(batches).toHaveLength(2)
+    const sample=(test:(x:number,y:number,z:number)=>boolean)=>{
+      const tags=new Set<number>()
+      for(const {geometry} of batches) {
+        const pos=geometry.getAttribute('position'), mask=geometry.getAttribute('cabinDye')
+        expect(geometry.groups).toHaveLength(0)
+        expect(mask.count).toBe(pos.count)
+        expect(mask.array).toBeInstanceOf(Uint8Array)
+        for(let i=0;i<pos.count;i++) {
+          if (test(pos.getX(i),pos.getY(i),pos.getZ(i))) tags.add(mask.getX(i))
+        }
+      }
+      return [...tags]
+    }
+    // Green tiles, apples and book covers keep their own colours.
+    expect(sample((x,y)=>x< -4.83 && y>.95 && y<1.67)).toEqual([0])
+    expect(sample((x,y,z)=>Math.abs(x+1.73)<.2 && y>.985 && Math.abs(z-6.523)<.18)).toEqual([0])
+    expect(sample((x,y,z)=>x< -3.7 && z<2.7 && y<2.1)).toEqual([0])
+    expect(sample((x,y,z)=>x< -3.96 && z>6.95 && y>2.6)).toEqual([dyeId.leaf])
+    expect(sample((x,y,z)=>Math.abs(x+4.556)<.15 && Math.abs(z-3.389)<.14 && y>.96 && y<1.185)).toEqual([dyeId.glaze])
+    expect(sample((x,y,z)=>x>1.9 && z>9.75 && y>1.5)).toEqual([dyeId.print])
+    expect(sample((x,y,z)=>x>2 && y>.35 && Math.abs(z-6.055)<.4)).toEqual([dyeId.sofa])
+    disposeScene(model.group)
+  })
+
+  it('Cabin 14 snaps the latch, glass, sun and dust together on reduced-motion redraws',()=>{
+    const {fixtures:f}=new FarmSession(()=>{})
+    const model=furniture(), light=lighting(), air=new Surroundings(true)
+    const room=model.group.getObjectByName('cabin interior')!
+    const dust=room.children.find(m=>m.type==='Points')!
+    for(const open of [true,false]) {
+      f.curtains=f.glassOpen=open
+      f.room(.1,windowEye)
+      model.update(f)
+      light.update(air,true,f)
+      expect(light.cabinLight.value.x).toBeCloseTo(f.slide)
+      expect(f.slide).toBeGreaterThan(0)
+      expect(f.slide).toBeLessThan(1)
+      model.update(f,undefined,true)
+      light.update(air,true,f)
+      expect(f.pictureLatch.x).toBeCloseTo(-2.26+1.26*Number(open))
+      expect(light.cabinLight.value.x).toBe(Number(open))
+      expect(light.cabinLight.value.y).toBe(Number(!open))
+      expect(dust.visible).toBe(!open)
+    }
+    disposeScene(model.group)
+  })
+
   const sample = (minute: number, rain = false) =>
     resolve({ seed:808, minute, rise:330, set:1095, rain, fog: minute === 345 }, minute)
 

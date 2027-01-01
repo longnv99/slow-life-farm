@@ -4,6 +4,10 @@
 
 Development Acceptance **PARTIAL**. Release Acceptance **UNVERIFIED**. Phiên `cabin14`, base `27636e77ba6023b07305649822e304313f00f1e5`. Chỉ kiểm phần thay đổi và những luồng bị ảnh hưởng theo yêu cầu của chủ dự án.
 
+## Sau review PR #59
+
+[Ảnh, video, kết quả và số liệu sau sửa](refinement/README.md) · [Trạng thái ghế lúc mưa](refinement/mobile-seat.webp) · [Menu đồ uống](refinement/mobile-drinks.webp). Phần dưới giữ lại ảnh và số đo lượt đầu tại `4a045cb` để đối chiếu.
+
 ## Xem cabin
 
 [So sánh và thư viện ảnh](review.html) · [Video desktop ngày](desktop-V2.mp4) / [đêm](desktop-V6.mp4) · [Video cảm ứng ngày](mobile-V2.mp4) / [đêm](mobile-V6.mp4) · [Mưa và máy ảnh](mobile-V5.mp4). Để đổi khung nhìn và xem ảnh lớn, tại thư mục game chạy `python -m http.server 4198 --bind 127.0.0.1 --directory docs/evidence/14` rồi mở `http://127.0.0.1:4198/review.html`. Đã thử cả hai chế độ xem trên Chromium, giải mã đủ 82 WebP và kiểm toàn bộ 5 MP4 bằng FFmpeg.

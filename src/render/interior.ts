@@ -7,7 +7,8 @@ import { dining } from './dining'
 import { Group, Vector4, type Texture, type MeshStandardMaterial } from 'three'
 import { packCabin } from './cabinBuffers'
 import { chimney, mattress, picture, radioPosition, teacup, windowEye, windowTray } from '../world/cabin'
-import { body, Workshop, brass, dark, honey, oak, flax, half, type V } from './workshop'
+import { land } from '../world/layout'
+import { body, Workshop, brass, dark, dyeId, dyeMask, honey, oak, flax, half, type V } from './workshop'
 import { linen } from './upholstery'
 import { bedroom, drape } from './bedroom'
 function readingNook(a:Workshop) {
@@ -99,9 +100,12 @@ export function interior(parent:Group,map:Texture|null) {
   const quilt=bedroom(a).sew(group,textile)
   quilt.name="bed quilt"
   const wood=a.wood.build(group,map)
+  const sofaMask=dyeMask(a.cloth), paintMask=dyeMask(a.paint)
   const cloth=a.cloth.sew(group,textile)
-  const legs=denim(group,textile)
+  const legs=denim(group,linen())
   const paint=a.paint.finish(group)
+  cloth.geometry.setAttribute('cabinDye',sofaMask)
+  paint.geometry.setAttribute('cabinDye',paintMask)
   const fittings=a.metal.finish(group)
   wood.castShadow=true
   fittings.material.metalness=.29
@@ -109,7 +113,8 @@ export function interior(parent:Group,map:Texture|null) {
   const radiance={ value:new Vector4() }
   const accent={value:new Vector4()}
   const finishes = {sofa:{value:dyes[0]!}, print:{value:dyes[0]!}, leaf:{value:dyes[0]!}, glaze:{value:dyes[0]!}}
-  for (const m of [wood,cloth,paint,fittings,quilt,rug,legs])
+  const fabrics=[cloth,quilt,drapes.curtains,drapes.blanket]
+  for (const m of [wood,paint,fittings,rug,legs,...fabrics])
     windowLight(m.material,radiance,accent,finishes,m===cloth ? 'cloth' : m===paint ? 'paint' : 'base')
   const bulb=a.bulbs.finish(group)
   for (const mesh of [wood,cloth,quilt,paint,fittings,bulb,legs])
@@ -131,12 +136,12 @@ export function interior(parent:Group,map:Texture|null) {
     const shade=1-.71*f.draw
     radiance.value.set(level,day*shade*(1-.24*storm),f.warmth,sit)
     accent.value.set(f.brightness('nightstand'),sun*(1+.38*(sky?.west ?? 0)),storm,level)
-    drapes(f,steady)
+    drapes.update(f,steady)
     dust(steady ? 0 : f.clock,day*(1-f.draw)*(1-(sky?.cloud ?? 0))*(1-(sky?.rain ?? 0)),low)
     wood.material.color.copy(dyes[style.wood]!)
     wood.material.roughness=[.62,.87,.49,.75][style.wood]!
     wood.material.bumpScale=[.007,.012,.003,.009][style.wood]!
-    for (const m of [cloth,quilt]) {
+    for (const m of fabrics) {
       m.material.roughness=[.95,.72,.58,1][style.fabric]!
       m.material.bumpScale=[.0026,.004,.001,.006][style.fabric]!
     }
@@ -172,18 +177,17 @@ function windowLight(material:MeshStandardMaterial,lights:{value:Vector4},accent
         transformed.y-=.049*localLight.w*pressure*smoothstep(.51,.61,position.y);
       }` : ''
     const dye=layer==='cloth' ? `
-      if(position.x>1.6 && position.z>5.54 && position.z<6.56) vColor.rgb*=sofa;`
+      if(cabinDye==${dyeId.sofa}.) vColor.rgb*=sofa;`
       : layer==='paint' ? `
-      if(position.z>9.75 && position.y>1.5) vColor.rgb*=print;
-      else if(color.g>color.r && color.g>color.b) vColor.rgb*=leaf;
-      else if(color.r>.68 && color.g>.51 && color.b>.32 && position.y<2.04
-        && (position.z>9. || position.x>2.7 || (position.z>5. && position.x>-2.3))) vColor.rgb*=glaze;` : ''
-    if (dye) shader.vertexShader='uniform vec3 sofa,print,leaf,glaze;\n'+shader.vertexShader.replace(
+      if(cabinDye==${dyeId.print}.) vColor.rgb*=print;
+      else if(cabinDye==${dyeId.leaf}.) vColor.rgb*=leaf;
+      else if(cabinDye==${dyeId.glaze}.) vColor.rgb*=glaze;` : ''
+    if (dye) shader.vertexShader='attribute float cabinDye; uniform vec3 sofa,print,leaf,glaze;\n'+shader.vertexShader.replace(
       '#include <color_vertex>','#include <color_vertex>\n'+dye)
     shader.vertexShader='varying vec3 roomPos; uniform vec4 localLight;\n'+shader.vertexShader.replace(
       '#include <begin_vertex>',`#include <begin_vertex>
       ${load}
-      roomPos=transformed;`)
+      roomPos=(modelMatrix*vec4(transformed,1.)).xyz-vec3(0.,${land.level},0.);`)
     shader.fragmentShader=`
       varying vec3 roomPos;
       uniform vec4 localLight,accent;

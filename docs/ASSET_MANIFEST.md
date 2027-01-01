@@ -15,7 +15,7 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 ## 14 · Cabin Overhaul
 
-- [Rèm, khung kính trượt và chăn sofa](../src/render/comfort.ts), [củi](../src/render/hearth.ts), [bảng ghim](../src/render/bedroom.ts) và [tám món mới cùng bát, cốc](../src/render/kitchen.ts) dùng hình học dựng bằng Three.js. Nội thất dùng lại vân gỗ, mẫu vải và thảm của dự án. Bụi nắng, ảnh đèn trên kính và than hồng do shader tạo.
+- [Rèm, khung kính trượt và chăn sofa](../src/render/comfort.ts), [củi](../src/render/hearth.ts), [bảng ghim](../src/render/bedroom.ts) và [tám món mới cùng bát, cốc](../src/render/kitchen.ts) dùng hình học dựng bằng Three.js. Nội thất giữ vân gỗ và thảm của dự án. [Bốn mẫu vải](../src/render/upholstery.ts) vẽ lại trên cùng texture 128 × 128 khi đổi chất liệu. Quần dùng mẫu riêng. Bụi nắng, ảnh đèn trên kính và than hồng do shader tạo.
 - [Bể](../src/render/aquatics/cove.ts) dùng chung `cove.bin` cho Vịnh xanh, Bờ sỏi, Vườn đá và Lau đỏ. Giữ lưới và atlas cá D172. [Bug](../src/render/cat/index.ts) dùng lại lưới, lông, bộ xương và tư thế Ginger.
 - [Kệ sách](../src/ui/memories/Bookshelf.tsx) dùng biểu tượng Cozy, dữ liệu trong game và hai truyện ngắn viết cho dự án. [Tường kỷ niệm](../src/render/photoLineWall.ts) ghép ảnh ghim của người chơi với ghi chú, hoa ép và huy hiệu vẽ bằng Canvas. Khi radio đang phát, [ảnh chụp](../src/memories/lens.ts) chỉ lưu mã và tên bài hát trong phần thông tin nhạc.
 - [Báo thức](../src/audio/farm.ts) tổng hợp bằng Web Audio qua kênh hiệu ứng. Không thêm tệp nhạc, mô hình, ảnh mẫu hoặc thư viện ngoài.

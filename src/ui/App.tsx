@@ -118,7 +118,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [hud, setHud] = useState<ReturnType<Interaction['hud']>>({
     slot: 0,
     fishing: null,
-    inside:false,
+    inside:false, resting:false,
     area: 'Hiên nhà',
     message: '',
     prompt: '',
@@ -631,7 +631,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             gather.update(next.gathering)
             meal.update(next.mealProgress)
             setHud((last) =>
-              last.inside === next.inside && last.area === next.area &&
+              last.inside === next.inside && last.resting === next.resting && last.area === next.area &&
               !last.fishing &&
               !next.fishing &&
               last.slot === next.slot &&
@@ -703,7 +703,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   return (
     <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
       data-stick-position={controls.layout.stickPosition} data-action-position={controls.layout.actionPosition}
-      data-cabin={inside && tour<0 && !session.creative} data-folded={!toolsOpen} data-memories={!!lens} data-reduced={reduce.global} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || showSaveError || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
+      data-cabin={inside && tour<0 && !session.creative} data-folded={!toolsOpen} data-memories={!!lens} data-reduced={reduce.global} data-resting={inside && hud.resting} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || showSaveError || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {memories}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
@@ -815,10 +815,9 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {playing && inside && !stopped && !relaxing &&
         !session.creative && !session.serving && !hud.placing && !hud.decorating && !hud.choosingDrink && tour<0 &&
         <Cabin hidden={hidden || locked || more || !!lens} f={session.fixtures} sound={sound} aim={hud.aimId}/>}
-      {playing && !lens && !stopped && relaxing && <Relax options={<>
-        <WindowActions f={session.fixtures} sound={sound}/>
-        <button disabled={hud.sipping || hud.stroking} onClick={()=>session.visit('library')}>{t('Đọc sách')}</button>
-      </>} camera={()=>openMemories('camera')} seatCat={hud.seatCat} stroking={hud.stroking} input={input} radio={sound.radio} sipping={hud.sipping}
+      {playing && !lens && !stopped && relaxing && <Relax
+        windowActions={<WindowActions f={session.fixtures} sound={sound}/>}
+        read={()=>session.visit('library')} camera={()=>openMemories('camera')} seatCat={hud.seatCat} stroking={hud.stroking} input={input} radio={sound.radio} sipping={hud.sipping}
         dialog={radioOpen || portrait} open={()=>setRadioOpen(true)}/>}
       {playing && !stopped && radioOpen && <Player radio={sound.radio} low={quality==='Thấp' || compact}
         close={()=>setRadioOpen(false)}/>}
@@ -1034,7 +1033,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             <p className="credits"><a href="https://threejs.org/" target="_blank" rel="noreferrer">{"Three.js"}</a> {t("· Thời tiết")} <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/mali.txt" target="_blank">Mali</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a> · <a href="/credits.txt" target="_blank" rel="noreferrer">{t("Ghi công")}</a></p>
             <button className="primary" onClick={back}><NavIcon name="back"/>{t("Quay lại")}</button></>
         ) : panel==='library' || panel==='wall' ? (
-          <Suspense fallback={<button onClick={resume}>{t('Đóng')}</button>}>
+          <Suspense fallback={<div className="shelf-loading">
+            <Picture name="book"/><strong role="status">{t('Đang tải')}…</strong>
+            <button onClick={resume}>{t('Đóng')}</button>
+          </div>}>
             {panel==='library' ? <Bookshelf album={openAlbum} journal={()=>visit('journal')} close={resume}/> :
               <MemoryWall session={session} album={openAlbum} close={resume}/>}
           </Suspense>

@@ -12,6 +12,8 @@ dialog.cozy .stock-title .close {width:46px;height:46px;border-radius:50%;font-s
 .menu select {min-height:44px;background:#fffbef;border:1px solid #948665;border-radius:12px;padding:6px;font:inherit}
 dialog.cozy .menu section .primary {margin-top:auto;min-height:54px;padding:3px}
 .meal-hud progress {display:block;width:100%;margin-top:10px;height:10px;accent-color:#485f35}
+.meal-hud .dining-hint {display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+[data-compact] .meal-hud .dining-hint {font-size:13px;clear:both}
 main:has(.meal-hud) :is(.actions,.aim,.feedback,.stick,.supplies) {visibility:hidden}
 @media(max-width:840px){
  .cozy .menu {grid-template-columns:1fr 1fr;gap:12px;padding:12px}

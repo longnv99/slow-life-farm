@@ -3,7 +3,7 @@ main[data-relax=true] .scene :is(.stick,.look-hint) {display:none}
   display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;transition:opacity .45s}
 .relax[inert],.relax[data-player=true] {opacity:0}
 .relax .mini,.relax-actions,.relax button {display:flex;align-items:center;gap:10px;min-width:0}
-.relax .mini,.relax-actions button {background:#142a1eda;border:1px solid #ffc064;border-radius:40px;pointer-events:auto;
+.relax .mini,.relax-actions button,.relax .seat-pet {background:#142a1eda;border:1px solid #ffc064;border-radius:40px;pointer-events:auto;
   box-shadow:0 4px 14px #23180752;backdrop-filter:blur(10px);overflow:hidden}
 .relax button {font:600 clamp(15px,1.45vw,23px)/1.2 var(--game-font);color:#fff1d2;width:auto;min-height:44px;height:auto;padding:6px 14px}
 .relax .mini {gap:0;max-width:52%}
@@ -12,14 +12,37 @@ main[data-relax=true] .scene :is(.stick,.look-hint) {display:none}
 .relax .mini b,.radio-track strong,.tracks b {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .relax svg {color:#ffc55b;width:23px;flex:none}
 .relax kbd {font-size:12px;opacity:.85}
-.relax-actions {flex:none;position:fixed;top:max(3.6dvh,env(safe-area-inset-top));right:max(2.4vw,env(safe-area-inset-right))}
-.relax-actions button {font-size:15px}
+/* One row owns every seated action. Dropdowns take no space in the row. */
+.relax-actions {
+  position:fixed;inset:max(3.6dvh,env(safe-area-inset-top)) max(2.4vw,env(safe-area-inset-right)) auto max(2.4vw,env(safe-area-inset-left));
+  align-items:stretch;justify-content:flex-end;gap:8px
+}
+.relax-actions .seat-group {position:relative;min-width:0;display:flex}
+.relax .relax-actions button {font-size:14px;min-width:44px;gap:7px;padding:6px 12px;justify-content:center}
+.relax .relax-actions svg {width:20px}
+.relax-actions [aria-expanded] svg:last-child {width:13px}
+.relax-actions button:is(.seat-stand,[aria-expanded=true]) {background:#ffe3a7;color:#263d2e;border-color:#ffcd6a}
+.relax-actions button:is(.seat-stand,[aria-expanded=true]) svg {color:inherit}
+.relax-actions .seat-menu {
+  position:absolute;inset:calc(100% + 10px) auto auto 0;pointer-events:auto;
+  background:#fff3db;color:#283c27;border:1px solid #f7cc86;border-radius:19px;padding:6px;
+  box-shadow:0 6px 18px #1d120a5c;max-height:calc(100dvh - 155px);overflow-y:auto;touch-action:pan-y;
+  width:max-content;min-width:152px;max-width:min(68vw,280px)
+}
+.relax .seat-menu button {
+  background:transparent;backdrop-filter:none;color:inherit;box-shadow:none;border:0;
+  width:100%;border-radius:14px;justify-content:space-between;text-align:left;line-height:1.4
+}
+.relax .seat-menu button:is(:hover,:focus-visible,:active) {background:#dce4bf;outline-offset:-2px}
+.relax .seat-pet {position:absolute;bottom:0;right:0}
+.relax .seat-pet svg {width:22px}
+.relax .seat-pet:disabled {opacity:.6}
 .relax-actions button:disabled {opacity:.6}
 .relax .mini .transport {padding:0;width:46px;flex:none}
 main[data-reduced=true] .relax {transition:none}
 [data-glass=solid] .relax-actions button, [data-glass=solid] .relax .mini {backdrop-filter:none}
 @media (pointer:coarse),(prefers-reduced-transparency:reduce) {
-  .relax .mini,.relax-actions button {backdrop-filter:none;background:#142a1ef7}
+  .relax .mini,.relax-actions button,.relax .seat-pet {backdrop-filter:none;background:#142a1ef7}
 }
 main dialog.radio.cozy {width:min(1000px,90vw,144dvh);height:min(628px,87dvh);overflow:hidden;padding:0;
   background:linear-gradient(130deg,#fff2ddec,#f5e1c2ee);border:2px solid #ffcf77;border-radius:clamp(22px,3.5vw,44px);
@@ -95,9 +118,7 @@ main dialog.radio:has(.radio-empty) {width:min(610px,94vw);height:min(400px,var(
   .radio-volume,.radio-sleep,.seek {gap:6px;font-size:14px;padding:0}
   .radio-list svg {width:21px}
   main dialog.radio.cozy .tracks button {font-size:16px;padding:4px 2%}
-  .relax-actions span,.relax kbd {display:none}
-  .relax-actions button {padding:0 11px}
-  .relax-actions button:last-child span {display:inline}
+  .relax kbd {display:none}
 }
 @media(max-width:600px) and (orientation:portrait) {
   .radio-body {grid-template-columns:100%;grid-template-rows:46% 54%}
@@ -110,9 +131,8 @@ main dialog.radio:has(.radio-empty) {width:min(610px,94vw);height:min(400px,var(
   .relax .mini {max-width:100%}
 }
 @media(max-height:400px),(max-width:620px) {
-  .relax-actions button:last-child span,.radio-volume b {display:none}
-  .relax-actions {gap:5px}
-  .relax .mini {max-width:100%}
+  .radio-volume b {display:none}
+  .relax .mini {max-width:58%}
   .mini kbd {display:none}
   main dialog.radio .transport-row .transport {width:44px}
   main dialog.radio .radio-sleep select {padding:2px 8px}
@@ -122,4 +142,27 @@ main dialog.radio:has(.radio-empty) {width:min(610px,94vw);height:min(400px,var(
 @media(prefers-reduced-transparency:reduce) {
   main dialog.radio.cozy {background:#faeace;backdrop-filter:none}
   main dialog.radio::backdrop {backdrop-filter:none}
+}
+
+@media(max-width:900px),(max-height:540px) {
+  .relax .relax-actions button {font-size:13px;padding:5px 9px;gap:5px}
+  .relax .relax-actions svg {width:18px}
+  .relax .relax-actions [aria-expanded] svg:last-child {width:12px}
+  .relax .seat-pet {font-size:13px;max-width:40%;gap:6px}
+}
+@media(max-width:740px) {
+  .relax .relax-actions {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .relax-actions .seat-group>button {width:100%}
+  .relax .relax-actions button {font-size:12px;overflow-wrap:anywhere;padding:5px 4px;gap:3px}
+  .relax .seat-menu button {font-size:14px;padding:6px 12px}
+  .relax .relax-actions [aria-expanded] svg:last-child {display:none}
+}
+@media(max-width:600px) {
+  .relax .relax-actions>button,.relax .seat-group>button {flex-direction:column;border-radius:18px}
+  .relax .relax-actions>button svg,.relax .seat-group>button svg {height:18px}
+}
+@media(max-width:480px) {
+  .relax .relax-actions {gap:3px}
+  .relax .relax-actions>button,.relax .seat-group>button {font-size:11px}
+  .relax .seat-pet {padding:4px 7px}
 }

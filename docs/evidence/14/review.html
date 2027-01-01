@@ -25,12 +25,17 @@ small {letter-spacing:.06em;font-weight:650;text-transform:uppercase;color:#8350
 <small>Slow Life &nbsp; / &nbsp; 14 &nbsp; · &nbsp; Cabin Overhaul</small>
 <h1>Một ngày trong nhà gỗ</h1>
 <p>Ảnh từ bản production ở mức Thấp. Chọn khung hình để mở bản lớn. Video ghi từ trình duyệt, rút ngắn thời gian chờ và chuyển thẳng giữa các vị trí. Không dùng nhịp phát video để đánh giá FPS.</p>
-<a href="README.md">Hồ sơ QA</a> &nbsp; · &nbsp; <a href="cost.json">Số liệu gốc</a>
+<a href="refinement/README.md">QA sau review</a> &nbsp; · &nbsp; <a href="refinement/cost.json">Số liệu mới</a> &nbsp; · &nbsp; <a href="README.md">Lượt đầu</a>
 <nav aria-label="Khung hình">
 <button type="button" aria-pressed="true" value="mobile">Cảm ứng giả lập · 844 × 390</button>
 <button type="button" aria-pressed="false" value="desktop">Desktop · 1280 × 720</button>
 </nav>
-<h2>Tham quan cabin</h2>
+<h2>Sau khi chỉnh sửa</h2>
+<section id="updated"></section>
+<h2>Trước và sau · Cảm ứng ngang</h2>
+<section id="pairs"></section>
+<h2>Lượt đầu · Tham quan cabin</h2>
+<p>Các phần từ đây trở xuống lưu lại bản trước review để đối chiếu.</p>
 <section id="tour"></section>
 <h2>Cùng góc nhìn lúc 10 giờ</h2>
 <section id="comparison"></section>
@@ -55,7 +60,7 @@ function panel(target, file, label, clip=false) {
    media.preload='metadata'
    media.playsInline=true
    media.src=file+'.mp4'
-   media.poster=file+(file==='mobile-V5' ? '-sill.webp' : '-hearth.webp')
+   media.poster=file.startsWith('refinement/review-') ? file.replace('review-','')+'-seat.webp' : file+(file==='mobile-V5' ? '-sill.webp' : '-hearth.webp')
  }else{
    media.loading='lazy'
    media.alt=label
@@ -69,7 +74,10 @@ function panel(target, file, label, clip=false) {
 }
 function show(device){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===device)))
- for(const key of ['tour','comparison','rooms'])document.getElementById(key).replaceChildren()
+ for(const key of ['updated','tour','comparison','rooms'])document.getElementById(key).replaceChildren()
+ panel('updated','refinement/review-'+device,'Mưa, bữa sáng, bể cá và nghỉ đêm',true)
+ for(const [area,label] of Object.entries({seat:'Một hàng thao tác',window:'Rèm và kính',drinks:'Chọn đồ uống',drink:'Cacao cạnh cửa sổ',cook:'Cuộn trứng',plated:'Bày món',meal:'Nâng đĩa',aquarium:'Bờ sỏi',follow:'Theo cá',sofa:'Ngả lưng',blanket:'Chăn trên đùi',linen:'Vải lanh',velvet:'Nhung',silk:'Lụa',wool:'Len',bed:'Hẹn giờ thức dậy'}))
+   panel('updated','refinement/'+device+'-'+area,label)
  for(const [id,label] of [['V2','10 giờ · Ban ngày'],['V6','21 giờ · Ban đêm']])
    panel('tour',device+'-'+id,label,true)
  for(const [area,label] of [['room','Từ cuối phòng'],['window','Bên cửa sổ'],['fire','Nhìn về lò sưởi']])
@@ -81,6 +89,17 @@ function show(device){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.value))
 show('mobile')
+for(const [old,now,label] of [
+ ['mobile-V5-sill','mobile-seat','Ghế cạnh cửa sổ'],
+ ['refinement/old-pin02','pin02','Ảnh trên rèm'],
+ ['refinement/old-dye02','dye02','Khi đổi màu cây'],
+ ['refinement/old-spatula','mobile-cook','Xẻng và trứng'],
+ ['refinement/old-plate','mobile-meal','Nâng đĩa'],
+ ['refinement/old-sofa02','mobile-blanket','Chăn trên sofa']
+]){
+ panel('pairs',old,'Trước · '+label)
+ panel('pairs','refinement/'+now,'Sau · '+label)
+}
 for(const [id,label] of Object.entries({dawn:'5 giờ 45 · Sương sớm',noon:'12 giờ · Nắng trưa',golden:'18 giờ 05 · Chiều muộn',storm:'14 giờ · Giông'}))
   panel('weather','sky-'+id,label)
 for(const [id,label] of Object.entries({sill:'Ghế cửa sổ lúc mưa',radio:'Radio ven hồ',photo:'Chụp ảnh',album:'Ảnh trong album'}))

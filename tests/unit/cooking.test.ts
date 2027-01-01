@@ -1,6 +1,7 @@
 import { expect, it, vi } from 'vitest'
-import { Group, PerspectiveCamera, Vector3 } from 'three'
+import { Group, Mesh, PerspectiveCamera, Vector3 } from 'three'
 import { kitchen } from '../../src/render/kitchen'
+import { hands } from '../../src/render/hands'
 import { prepare, type MealOrder } from '../../src/farm/cooking'
 import { createFarm, validFarm, type Farm, type Result } from '../../src/farm/farm'
 import { meals, recipes } from '../../src/farm/homestead'
@@ -218,4 +219,68 @@ it('Cabin 14 H10 H11 keeps utensils in front, plates on the mat and clears the t
   let draws = 0
   root.traverseVisible(m=>{if (m.type==='Mesh') draws++})
   expect(draws).toBe(1)
+})
+
+it('Cabin 14 H10 rolls one omelette above the spatula before plating the slices', () => {
+  const stove = kitchen(), eye = new PerspectiveCamera(), audio = {play:vi.fn()}
+  const order = {kind:'cook',id:'eggRoll'} as const
+  const duration = meals.eggRoll.seconds
+  const blade = stove.group.getObjectByName('Spatula')!
+  const roll = stove.group.getObjectByName('Omelette') as Mesh
+  const slices = stove.group.getObjectByName('eggRoll')!
+  const p = new Vector3()
+  for (const t of [.2,.3,.4,.45,.5,.55,.6,.7,.8,.9]) {
+    stove.update({order,duration,elapsed:t*duration,fromDish:false,phase:'active'},eye,false,audio)
+    stove.group.updateMatrixWorld(true)
+    expect(slices.visible).toBe(false)
+    expect(roll.parent!.visible && blade.visible).toBe(true)
+    const relative = blade.matrixWorld.clone().invert().multiply(roll.matrixWorld)
+    const pos = roll.geometry.attributes.position!
+    let bottom = Infinity
+    for (let i=0;i<pos.count;i++) {
+      p.fromBufferAttribute(pos,i).applyMatrix4(relative)
+      if (p.x>-.23 && p.x<-.072 && Math.abs(p.z)<.041) bottom=Math.min(bottom,p.y)
+    }
+    // The metal is 8 mm thick. Check both clipping and floating.
+    expect(bottom).toBeGreaterThanOrEqual(.008)
+    expect(bottom).toBeLessThan(.011)
+  }
+  stove.update({order,duration,elapsed:1.6,fromDish:false,phase:'served'},eye,false,audio)
+  expect(slices.visible).toBe(true)
+  expect(roll.parent!.visible).toBe(false)
+})
+
+it('Cabin 14 H11 keeps fingers under the plate and around the bowl through the tasting tilt', () => {
+  const stove = kitchen(), rig = hands(), pose = homePose(), session = new FarmSession(()=>{})
+  const root = new Group(), p = new Vector3(), eye = new PerspectiveCamera(65,844/390,.04,420)
+  root.position.y = land.level
+  root.add(stove.group)
+  rig.motion.reset(0)
+  const audio = {play:vi.fn()}
+  for (const [id,r,h] of [['eggRoll',.207,.045],['pumpkinSoup',.201,.134]] as const) {
+    for (const key of ['woven','spindle',null]) for (const t of [.4,.58,.66,.72,.82]) {
+      eye.rotation.set(0,0,0,'YXZ')
+      const seat = key && bodies.find(b=>b.id===key)!
+      const grip = stove.update({order:{kind:'enjoy',id},...(seat && {seat}),elapsed:2.4*t,
+        duration:2.4,phase:'active',fromDish:false},eye,false,audio)!
+      eye.updateMatrixWorld()
+      root.updateMatrixWorld(true)
+      rig.update(eye,pose,session,0,1/60,0,false,0,false,undefined,undefined,undefined,grip)
+      rig.group.updateMatrixWorld(true)
+      for (const {hand} of [rig.left,rig.right]) {
+        const local = grip.anchor.parent!.matrixWorld.clone().invert().multiply(hand.matrixWorld)
+        const pos = hand.geometry.attributes.position!
+        let gap = Infinity
+        for (let i=0;i<pos.count;i++) {
+          p.fromBufferAttribute(pos,i).applyMatrix4(local)
+          // The base is flat up to 70% of the radius, then slopes to the rim.
+          const d = Math.hypot(p.x,p.z)
+          const bottom = Math.max(0,(d-.7*r)/(.3*r))*h
+          gap = Math.min(gap,Math.max(d-r,bottom-p.y))
+        }
+        expect(gap).toBeGreaterThanOrEqual(0)
+        expect(gap).toBeLessThan(.004)
+      }
+    }
+  }
 })

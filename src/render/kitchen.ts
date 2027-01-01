@@ -218,7 +218,7 @@ export function kitchen() {
     p.oval(ivory,.058*Math.cos(i),0,.047*Math.sin(i),.096,.015,.08)
   const white = p.finish(egg)
   white.material.emissive.set('#493d2b')
-  p.oval('#ffa821',0,.014,0,.064,.038,.062)
+  p.oval('#ffa821',0,.026,0,.064,.026,.062)
   p.oval('#ffde70',-.018,.045,.014,.018,.007,.013)
   p.finish(egg)
   const fish = joint(serving)
@@ -234,6 +234,22 @@ export function kitchen() {
   }
   const sear = p.finish(fish)
 
+  // Roll the omelette on its long axis before slicing it for the plate.
+  // Scaling the outer joint thickens each fold without tilting the pan.
+  const omelette = joint(serving)
+  p.add(new CylinderGeometry(.049,.049,.215,24),'#f7b332',0,0,0,1,1,1,0,0,Math.PI/2)
+  for (const side of [-1,1]) for (let i=0;i<4;i++) {
+    const r=.046-i*.011
+    p.add(new CylinderGeometry(r,r,.002,18),i%2 ? '#e9901a' : '#ffe696',
+      side*(.108+.001*i),0,0,1,1,1,0,0,Math.PI/2)
+  }
+  for (let i=0;i<18;i++) {
+    const a=i*2.4
+    p.oval(i%3 ? '#ffd95e' : '#df8220',.086*Math.sin(13*i),.048*Math.cos(a),.048*Math.sin(a),
+      .021,.002,.005,a,0,0,6)
+  }
+  const roll = p.finish(omelette)
+  roll.name = 'Omelette'
   const utensil = joint(scene)
   const shaft = joint(utensil)
   p.add(new CylinderGeometry(.016,.012,.31,12),'#995527',0,.18,0,1,1,1)
@@ -242,9 +258,11 @@ export function kitchen() {
   const grip = joint(shaft,0,.257,0)
   p.oval('#a86131',0,.006,0,.04,.052,.012)
   const spoon = p.finish(utensil)
-  p.add(new BoxGeometry(),'#979997',-.084,.004,0,.18,.008,.082)
-  p.add(new BoxGeometry(),'#979997',0,.026,0,.019,.047,.021)
+  // A flat blade fits on the pan floor. Bend the neck up over the rim.
+  p.add(new BoxGeometry(),'#aeb8b8',-.151,.004,0,.158,.008,.082)
+  p.add(new BoxGeometry(),'#979997',-.036,.026,0,.088,.008,.031,0,0,.55)
   const blade = p.finish(utensil)
+  blade.name = 'Spatula'
   const steam = [0,1,2,3].map(i => {
     for (let j=0;j<7;j++)
       p.oval('#fff9ea',.013*Math.sin(i+j*.85),j*.018,0,.009+j*.0018,.019,.009)
@@ -320,31 +338,53 @@ export function kitchen() {
       (seat ? .211 : .171)*lift+.107*taste)
     dish.rotation.x = taste*.18
     if (right.parent !== dish) dish.add(right,support)
-    right.position.set(milk ? .17 : .21,mixing ? .096 : .036,0)
-    support.position.set(milk ? -.135 : -.21,right.position.y,0)
+    // The smaller place setting still has to fit adult hands. A flat
+    // plate rests on both palms, while thumbs brace the taller vessels.
+    const rim = seat ? .212 : .196
+    const gripHeight = milk ? .095 : mixing ? .066 : .021
+    const reach = mixing ? rim : .21
+    right.position.set(milk ? (seat ? .17 : .182) : reach,gripHeight,0)
+    support.position.set(milk ? (seat ? -.156 : -.139) : -reach,gripHeight,0)
+    if (mixing) right.rotation.set(-.12,.10,-.50,'YXZ')
+    else right.rotation.set(-.51,.72,-1.03,'YXZ')
     const cycle = turn*(t-.17)*3.2
     const stir = Math.max(0,ease(t,.14,.26)-ease(t,.76,.88))
     const flip = ease(t,.38,.68)
     const arc = Math.sin(flip*Math.PI)
     const scoop = Math.sin(Math.PI*ease(t,.24,.79))
-    const level = mixing ? (milk && ready ? .179 : .111) : flipping ? .054 : .036
+    const rolling = id==='eggRoll' && !ready
+    const fold = ease(t,.2,.76)
+    const thickness = .24+.76*fold
+    const rise = flipping ? .046*arc : .041*scoop
+    const fishHeight = id==='searedFish' ? .052-.023*flip : .037
+    const bottom = flipping ? fishHeight : rolling ? .05*thickness : id==='eggRoll' ? .008 : .016
+    const level = mixing ? (milk && ready ? .179 : .111) : bottom + (ready ? .015 : .024 + rise)
+    const eaten = eating ? ease(t,.56,.71) : 0
     serving.position.copy(dish.position)
-    serving.position.y += level+(ready || mixing ? 0 : flipping ? .15*arc : .041*scoop)
     serving.rotation.x = dish.rotation.x
+    // Keep the contents concentric with an inclined cup or bowl.
+    serving.translateY(level-(liquid ? (milk ? .11 : .045) : level-.015)*eaten)
+    if (!ready && !mixing) {
+      serving.position.x -= .019
+      if (rolling) serving.position.z += .071*(fold-.5)
+      if (flipping) serving.position.y += .115*arc
+    }
     serving.visible = !eating || t < .71
-    serving.scale.setScalar((eating ? 1-ease(t,.56,.71) : 1)*(milk && ready ? .625 : 1))
+    serving.scale.setScalar((1-eaten*(liquid ? .19 : 1))*(milk && ready ? .625 : 1))
+    omelette.visible = rolling
+    omelette.scale.y = thickness
+    roll.rotation.x = Math.PI*fold
+    roll.material.color.setScalar(.82+.18*fold)
     salad.visible = id === 'salad'
     egg.visible = id === 'friedEgg'
     fish.visible = id === 'grilledFish'
     soup.visible = pieces.visible = id === 'vegetableSoup'
-    for (const [key,mesh] of recipes) mesh.visible = key === id
+    for (const [key,mesh] of recipes) mesh.visible = key === id && !rolling
     const special = recipes.get(id)
     if (special) {
-      const roll = ease(t,.24,.75)
       special.rotation.y = mixing && !ready ? -cycle*.72 : 0
-      special.rotation.x = ready ? 0 : flipping ? Math.PI*(1-flip) : id==='eggRoll' ? turn*roll : 0
+      special.rotation.x = !ready && flipping ? Math.PI*(1-flip) : 0
       special.position.y = !ready && id==='fruitSalad' ? stir*.024*Math.abs(Math.sin(cycle)) : 0
-      special.scale.y = id==='eggRoll' && !ready ? .24+.76*roll : 1
       if (!mixing) special.material.color.setScalar(ready ? 1 : .68+.32*ease(t,.21,.71))
     }
     pieces.rotation.y = salad.rotation.y = ready ? 0 : -cycle*.72
@@ -358,10 +398,10 @@ export function kitchen() {
     spoon.visible = mixing
     blade.visible = !mixing
     const off = 1-(ease(t,.06,.21)-ease(t,.78,.92))
-    const shift = mixing ? .082*stir*Math.sin(cycle) : .227-.066*scoop
-    const depth = mixing ? .016 : flipping ? .037+.05*arc : .015
-    utensil.position.set(shift+off*.22,serving.position.y-depth+off*.136,
-      mixing ? .082*stir*Math.cos(cycle) : 0)
+    if (mixing) utensil.position.set(.082*stir*Math.sin(cycle)+off*.22,
+      serving.position.y-.016+off*.136,.082*stir*Math.cos(cycle))
+    else utensil.position.set(.191+.011*scoop,base+.015+rise,serving.position.z)
+    shaft.position.y = mixing ? 0 : .028
     shaft.rotation.set(mixing ? .32 : .49,0,mixing ? -.54 : -.35,'YXZ')
     for (let i=0;i<steam.length;i++) {
       const cloud = steam[i]!

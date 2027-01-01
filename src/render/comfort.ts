@@ -2,13 +2,47 @@ import { AdditiveBlending, BoxGeometry, BufferGeometry, Color, Float32BufferAttr
 import type { Fixtures } from '../world/fixtures'
 import { generator } from '../world/layout'
 import { Parts } from './parts'
-import { Upholstery, type linen } from './upholstery'
+import { Upholstery, weave, type linen } from './upholstery'
 import { brass, dark } from './workshop'
 import { picture, windowEye } from '../world/cabin'
 import { packCabin } from './cabinBuffers'
 
 // Four dye baths, in linear light. Multiply, preserving the weave and piping.
 export const dyes = [new Color(1,1,1),new Color(.32,.82,.86),new Color(1,.49,.46),new Color(.47,.6,1.23)]
+
+// The origin sits just in front of the knees. The cloth can unfurl
+// towards the waist without passing through the seat. Closely spaced
+// rows carry the woven borders on the same surface as the folds.
+function lapRug(fabric:Upholstery) {
+  const rows=[0,.04,.085,.13,.18,.224,.23,.243,.25,.274,.28,.306,.313,
+    .37,.46,.55,.63,.69,.698,.727,.735,.756,.762,.772,.78,.84,.91,.97,1]
+  const cols=36
+  fabric.sheet('#c69464',cols,rows.length-1,.72,.79,(u,row)=>{
+    const v=rows[Math.round(row*(rows.length-1))]!
+    const x=2*u-1, side=x*x, edge=side**3
+    const knee=Math.exp(-(((side-.138)/.203)**2))
+    const tuck=Math.max(0,1-v/.26)
+    const ripple=.008*Math.cos(12*x+v*3)+.006*Math.sin(8*v+5*x)
+    const y=.677+.067*knee*(1-.38*v)+.096*v*v-.246*tuck*tuck
+      -.135*side-.096*edge*v*v+ripple
+    return [
+      (.353-.019*side-.014*v)*x,
+      y,
+      .588*v+.122*tuck*tuck-.054*edge*(2*v-1)+.012*Math.sin(5*x+2*v),
+    ]
+  })
+  const piece=fabric.pieces[0]!, uv=piece.getAttribute('uv'), color=piece.getAttribute('color')
+  const thread=new Color('#ffeac1')
+  for(let i=0;i<uv.count;i++) {
+    const row=rows.length-1-Math.floor(i/(cols+1)), v=rows[row]!
+    const edge=Math.abs(2*(i%(cols+1))/cols-1)
+    const shade=1-.34*edge**4-.16*Math.max(0,1-v/.2)
+    if (row===6 || row===7 || row===10 || row===11 || row===18 || row===19 || row===22 || row===23)
+      color.setXYZ(i,thread.r,thread.g,thread.b)
+    color.setXYZ(i,color.getX(i)*shade,color.getY(i)*shade,color.getZ(i)*shade)
+    uv.setY(i,v*.79*4)
+  }
+}
 
 export function softGoods(group:Group, textile:ReturnType<typeof linen>) {
   const center=(picture.left+picture.right)/2
@@ -51,22 +85,19 @@ export function softGoods(group:Group, textile:ReturnType<typeof linen>) {
   const normals=curtains.geometry.getAttribute('normal')
   packCabin(curtains.geometry,true)
   curtains.geometry.setAttribute('normal',normals)
-  let previous=-1
-
-  fabric.sheet('#b8a07b',24,20,1.04,.84,(u,v)=>{
-    const x=u*2-1
-    return [x*.52,.68+.085*Math.cos(6*x)-.19*x**4+.13*v+.016*Math.sin(23*x+v*4),-.57+.69*v]
-  })
-  for(const z of [-.49,-.465,-.033,0]) fabric.sheet('#fff1d5',24,1,1.04,.014,(u,v)=>{
-    const x=u*2-1, at=z+v*.014, t=(at+.57)/.69
-    return [x*.52,.684+.085*Math.cos(6*x)-.19*x**4+.13*t+.016*Math.sin(23*x+t*4),at]
-  })
+  let previous=-1, finish=0
+  lapRug(fabric)
   const blanket=fabric.sew(group,textile)
+  blanket.name='sofa blanket'
+  blanket.visible=false
   packCabin(blanket.geometry,true)
-  return (f:Fixtures,steady:boolean) => {
-    const open=steady ? +f.glassOpen : f.slide
-    frame.position.x=open*1.26
-    const amount=steady ? +f.curtains : f.draw
+  function update(f:Fixtures,steady:boolean) {
+    if(finish!==f.style.fabric) {
+      finish=f.style.fabric
+      weave(textile,finish)
+    }
+    frame.position.x=f.slide*1.26
+    const amount=f.draw
     if (Math.abs(previous-amount)>.0005) {
       previous=amount
       for(let i=0;i<pos.count;i++){
@@ -81,15 +112,18 @@ export function softGoods(group:Group, textile:ReturnType<typeof linen>) {
     }
     curtains.material.color.copy(dyes[f.style.curtain]!)
     const r=f.rest
-    const cover=steady ? +f.blanket : f.cover
-    blanket.visible=!!r && r.body.id==='sofa' && cover>.01
+    const cover=steady ? +f.blanket : Math.min(1,f.cover*1.04)**2
+    blanket.visible=!!r && r.body.id==='sofa' && cover>.003
     if (blanket.visible && r) {
       const x=r.body.x+(r.entry.x<r.body.x ? -.375 : .375)
-      blanket.position.set(x,-.39*(1-cover),r.body.z-.08)
+      const lean=steady ? +f.reclined : f.lean
+      blanket.scale.z=(1+.062*lean)*cover
+      // Keep the folded edge clear of the low table throughout the pull.
+      blanket.position.set(x,.043*Math.sin(cover*Math.PI)-.31*(1-cover)**9,r.body.z-.504-.095*cover)
       blanket.material.color.copy(dyes[f.style.quilt]!)
     }
-    curtains.material.roughness=1-.07*f.style.fabric
   }
+  return { update,blanket,curtains }
 }
 
 // A single depth-tested point batch. No alpha-sorted planes or extra light pass.

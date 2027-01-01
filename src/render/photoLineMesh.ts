@@ -49,7 +49,8 @@ export async function photoLine(pins: Print[], wall: Wall) {
   const group = new Group(), p = new Parts()
   keepsakes.add(group)
   const images: PlaneGeometry[] = []
-  const reach = 1.8, z = picture.z+.168
+  // Mount in front of the deepest pleat, including the back of each clip.
+  const reach = 1.8, z = picture.z+.40
   const wire = (x: number) => picture.head - .04 - .36*(1 - (x/reach)**2)
   group.name = 'window memories'
   group.position.set((picture.left+picture.right)/2,0,z)
@@ -58,6 +59,7 @@ export async function photoLine(pins: Print[], wall: Wall) {
     new Vector3(-reach,anchor,0), new Vector3(0,2*wire(0)-anchor,0), new Vector3(reach,anchor,0))
   p.add(new TubeGeometry(curve,32,.009,5),'#dfa967',0,0,0,1,1,1)
   for (const x of [-reach,reach]) {
+    p.add(new BoxGeometry(),'#956037',x,wire(x)+.145,-.017,.029,.29,.029)
     p.oval('#956037',x,wire(x),-.019,.053,.053,.016)
     p.oval('#f1b44f',x,wire(x),0,.031,.031,.03)
   }

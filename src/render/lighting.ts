@@ -87,7 +87,8 @@ export function lighting() {
     if (shadows) shadow.copy(axis)
     // Refresh large weather/lighting changes immediately, pace small blends.
     const sky = uniforms.skyState.value
-    cabinLight.value.set(fixtures.slide,1-.81*fixtures.draw,fixtures.brightness('nightstand'),pendant)
+    // Keep the opening distinct from the diffuse glow through closed linen.
+    cabinLight.value.set(fixtures.slide,1-fixtures.draw,fixtures.brightness('nightstand'),pendant)
     room.value.set(pendant, fixtures.warmth, day, fixtures.window.progress)
     openingsLight.value.set(fixtures.door.progress, fixtures.store[0]!.progress, fixtures.store[1]!.progress)
     const porchLevel = fixtures.brightness('porch-light')

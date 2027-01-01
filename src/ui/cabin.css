@@ -12,19 +12,18 @@ main .cabin-expand .picture {width:22px}
 main:has(.sipping,.card:not(.dining)) .cabin-expand {display:none}
 main[data-folded=false] .feedback {bottom:calc(var(--floor,3.25dvh) + 94px)}
 main[data-cabin=true] footer[data-folded=true] button[data-tool]:not([aria-pressed=true]) {display:none}
-main .cabin-tools,.relax .seat-options {
+main .cabin-tools {
   position:absolute;top:var(--y);left:var(--x);display:flex;gap:6px;align-items:center;
   color:#fff7dd;max-width:calc(100% - 2 * var(--x));z-index:3
 }
-.relax .seat-options {position:fixed;top:auto;left:auto;right:var(--x);bottom:max(4dvh,env(safe-area-inset-bottom))}
-main .cabin-tools button,.relax .seat-options button {
+main .cabin-tools button {
   color:var(--light);background:var(--hud);border:1px solid #ffe8b5ac;border-radius:24px;
   min-height:44px;min-width:44px;height:auto;width:auto;padding:6px 12px;font:600 14px/1.2 var(--game-font);
   justify-content:center;pointer-events:auto
 }
 main .cabin-tools>button:first-child {padding:5px 8px}
 .cabin-tools > button .picture {width:32px}
-main :is(.cabin-tools,.seat-options) button:is([aria-expanded=true],[aria-pressed=true]) {
+main .cabin-tools button:is([aria-expanded=true],[aria-pressed=true]) {
   color:#243d30;background:#ffe3ac;border-color:#ffbd49
 }
 main .finish-list {
@@ -37,16 +36,15 @@ main .finish-list {
 main .finish-list button {padding:4px 7px;font-size:13px}
 .finish-list i {display:block;width:26px;height:26px;border-radius:50%;box-shadow:inset 1px 2px 4px #431c0940}
 main .cabin-tools[hidden] {display:none}
-main:has(.closed-eyes) .cabin-tools {z-index:12}
+main:has(.closed-eyes) .cabin-tools {z-index:12;isolation:isolate}
 main .cabin-tools .closed-eyes {
-  position:fixed;inset:0;background:#08070a;border:0;border-radius:0;color:#c9b794;
+  position:fixed;inset:0;z-index:1;background:#08070a;border:0;border-radius:0;color:#c9b794;
   padding-top:60dvh;width:100%;height:100%;box-shadow:none
 }
 main[data-reduced=false] .closed-eyes {animation:eye-shut 1.15s ease-in-out}
 @keyframes eye-shut {from {clip-path:inset(0 0 100%)} to {clip-path:inset(0)}}
 @media(max-width:1050px),(max-height:540px) {
-  main .cabin-tools button,.relax .seat-options button {font-size:12px;padding:4px 8px}
-  .relax .seat-options {bottom:auto;top:calc(var(--y) + 52px);flex-wrap:wrap;justify-content:flex-end}
+  main .cabin-tools button {font-size:12px;padding:4px 8px}
   main .cabin-tools {max-width:calc(100vw - 285px);flex-wrap:wrap}
   main .cabin-tools .picture {width:25px}
 }
@@ -54,3 +52,9 @@ main[data-reduced=false] .closed-eyes {animation:eye-shut 1.15s ease-in-out}
   main .cabin-tools {max-width:55vw}
   main .cabin-tools>button:not(.closed-eyes) {max-width:130px}
 }
+
+main[data-resting=true] :is(.stick,.look-hint,.actions button:not(.action)) {display:none}
+main .cabin-tools strong[role=status] {background:var(--hud);padding:6px 12px;border-radius:18px}
+main .shelf-loading {grid-row:1/-1;display:grid;place-items:center;align-content:center;gap:16px}
+main .shelf-loading .picture {width:68px}
+main .shelf-loading button {width:auto;min-width:120px}

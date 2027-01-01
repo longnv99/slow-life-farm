@@ -245,9 +245,19 @@ export class Fixtures extends Comfort {
     if (sound !== 'wood' && sound !== 'cloth') this.gesture = { body, start: this.time }
   }
 
+  // The mesh, glass cutout, lights and hit target share a single opening,
+  // even when the player switches motion off halfway through a slide.
+  alignWindow(instant: boolean) {
+    if (instant) {
+      this.draw=Number(this.curtains)
+      this.slide=Number(this.glassOpen)
+    }
+    this.pictureLatch.x=-2.26+1.26*this.slide
+  }
+
   room(dt: number, eye: Point) {
     this.settleRoom(dt)
-    this.pictureLatch.x=-2.26+1.26*this.slide
+    this.alignWindow(false)
     const inside = Math.abs(eye.x) < 5 && eye.z > 2 && eye.z < 10
     this.draft = inside ? Math.max(this.window.progress*clamp(1-Math.hypot(eye.x-sash.x,eye.z-10)/5),
       this.slide*clamp(1-Math.hypot(eye.x+2.26,eye.z-2)/5)) : 0

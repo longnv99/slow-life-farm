@@ -49,10 +49,22 @@ export function cove(buffer: ArrayBuffer) {
         // contrasting banks out of the shared, baked underwater garden.
         if(layoutId>0. && kind>=6.) {
           if(layoutId==1.) {
-            // A low gravel shoal below the single high left bank.
-            float shore=smoothstep(-.17,.16,p.x);
-            p.y-=max(0.,p.y-.849)*shore*.87;
-            hue*=kind>=16. ? vec3(1.4,1.19,.68) : vec3(1.1,1.,.81);
+            // Keep the gravel and basalt round. Each root is entirely on
+            // one bank, so removing the right cluster leaves no torn seams.
+            if(kind==7. && p.x>0.) p=vec3(0.,.81,0.);
+            // Seat the small plant from the missing branch on the basalt.
+            if(kind==8.) {
+              float crown=1.-smoothstep(.035,.105,length(p.xz-vec2(.317,.011)));
+              p.y+=.48*max(0.,p.y-.875)*crown;
+            }
+            if(kind>=16.) {
+              // Preserve shoots around the stones and let the back bank
+              // taper toward the open channel without squashing its tips.
+              float shore=smoothstep(-.04,.15,p.x);
+              float tall=smoothstep(.90,1.21,p.y);
+              p.y-=max(0.,p.y-.88)*shore*(.25+.33*tall);
+              hue*=vec3(1.28,1.15,.74);
+            } else hue*=kind==8. ? vec3(1.39,1.17,.88) : vec3(1.1,1.,.81);
           } else if(layoutId==2.) {
             // Iwagumi. Sink driftwood, flatten blades into moss and
             // extend the tallest basalt crowns at the rear of the tank.

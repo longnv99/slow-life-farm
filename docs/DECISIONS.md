@@ -994,3 +994,5 @@ Sau PR #57, [cá trong bể](evidence/fishing-c/motion/README.md) chọn điểm
 [Món ăn](LIFE_ECONOMY.md) dùng kho world v8. Bản đọc cũ kiểm danh sách khóa theo phiên bản trước khi thêm các ngăn trống. Dữ liệu ảnh giữ trong IndexedDB theo album. Chỉ lưu mã và tựa bài radio khi đang phát. Phối màu, vải và bố cục bể lưu riêng theo thiết bị ở `slow-life.cabin.v1`. Chọn đèn, rèm, lửa, tư thế, thức ăn cho cá và chuông không thay đổi tài sản. Báo thức dùng phút thực và không tua thời gian.
 
 [QA và chi phí](evidence/14/README.md) theo thay đổi do chủ dự án yêu cầu. Development PARTIAL, Release UNVERIFIED. Không suy diễn kết quả phần cứng hoặc thay thế nghiệm thu các phase cũ.
+
+**Sau phản hồi trên PR #59** · Dùng một thanh thao tác ở ghế, mở từng nhóm **Cửa sổ** hoặc **Đồ uống**. Giữ đường tắt, radio và nút vuốt mèo ở dưới. Gắn mã màu khi tạo từng phần lưới, dùng chung mẻ vẽ. Dùng độ mở thật cho bóng cửa và tách ánh sáng tán xạ qua vải. [Kết quả kiểm lại](evidence/14/refinement/README.md) tách khỏi số liệu lượt đầu. Chủ dự án đã cho phép merge sau tự đánh giá. Việc phát hành và nghiệm thu phần cứng vẫn độc lập.
