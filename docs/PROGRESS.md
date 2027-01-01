@@ -62,6 +62,7 @@
 | [11.7C · Mobile Landscape Only](../phases/11.7C-landscape.md) | D159 · 6 ca Chromium và 1 ca unit targeted đạt · Release PARTIAL | [Chuyển hướng, trạng thái và nhận diện thiết bị](evidence/11.7c/README.md) · [Chuẩn QA mới](QUALITY_ASSURANCE.md#mobile-landscape) |
 | 11.7C · PWA và Game Mode sau #62 | D178 · 7 ca Chromium và 1 unit liên quan đạt · Release PARTIAL | [Thêm ứng dụng, chuyển nông trại và mở lại ngoại tuyến](evidence/mobile-game-mode/README.md) |
 | [16 · Cloud Save](../phases/16-cloud-save.md) | D179 · Development đạt trong phạm vi · Release PARTIAL | [Liên kết, chơi offline, xung đột và Vercel Preview](evidence/16/README.md) |
+| 11.7C · Nhật ký cá và Cài đặt sau #64 | D180 · 7 ca Chromium liên quan đạt · Release PARTIAL | [Ảnh màn hình ngang và kiểm tra vùng chạm](evidence/mobile-ui-fit/README.md) |
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 

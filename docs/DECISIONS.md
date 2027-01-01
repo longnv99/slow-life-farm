@@ -1036,3 +1036,8 @@ Safari và ứng dụng có thể dùng hai kho riêng. Tái sử dụng xuất,
 Theo yêu cầu [Phase 16](../phases/16-cloud-save.md), cho phép một API cùng origin cho người chơi chủ động liên kết. Tiến trình game vẫn dựa trên IndexedDB, không cần mạng để ghi. Phần chơi độc lập với backend. Tách thông tin liên kết khỏi save v8 và tệp xuất. Không đưa dữ liệu này vào cache ứng dụng.
 
 Dùng mã một lần đổi lấy quyền theo thiết bị. Private Blob kiểm tra ETag và phiên bản nông trại, phía máy kiểm tra revision trong giao dịch IndexedDB. Khi hai bên thay đổi, yêu cầu người chơi chọn, xác nhận và lưu bản còn lại. [Minh chứng](evidence/16/README.md).
+
+<a id="d180"></a>
+### D180 · Thẻ cá và ô chọn trên màn hình thấp
+
+Ở bố cục mobile ngang cao tối đa 335 px, đặt ảnh cá cạnh tên. Khi có thêm chiều cao, dành chỗ cho tên rồi mới phân bổ phần ảnh. Nút vào Game Mode và liên kết nông trại theo độ dài nhãn. Các ô chọn trong Cài đặt giữ điều khiển HTML, dùng cùng mặt nút 32 px và vùng chạm 44 px. [Ảnh và kiểm tra](evidence/mobile-ui-fit/README.md).

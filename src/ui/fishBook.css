@@ -79,7 +79,12 @@ main dialog.cozy.ledger .journal .fish-history svg {flex:none;width:70px;height:
 [data-compact] main dialog.cozy.ledger:has(.fish-book,.fish-profile,.fish-history) {
   height:min(465px,var(--available));--book-rows:2;--book-gap:7px;--book-art:95px;
 }
-[data-compact] main dialog.cozy.ledger button.fish-tile {padding:2px 4px 6px;border-radius:14px}
+/* Safari's toolbars can leave less than 55px per card. Reserve the
+   name first and fit the illustration into the remaining track. */
+[data-compact] main dialog.cozy.ledger button.fish-tile {
+  grid-template-rows:minmax(0,1fr) auto;min-height:46px;padding:2px 4px 4px;border-radius:14px
+}
+[data-compact] main dialog.cozy.ledger .fish-tile span {min-height:0;height:auto;align-self:stretch}
 [data-compact] main dialog.cozy.ledger .fish-unknown {font-size:26px;border-radius:14px}
 [data-compact] main dialog.cozy.ledger .journal .fish-tile strong {font-size:14px}
 [data-compact] main dialog.cozy.ledger .fish-overview {padding:9px;gap:10px}
@@ -88,6 +93,15 @@ main dialog.cozy.ledger .journal .fish-history svg {flex:none;width:70px;height:
 [data-compact] main dialog.cozy.ledger .fish-swatches button {height:44px}
 [data-compact] .fish-specimen,[data-compact] .fish-forms {gap:5px}
 [data-compact] main dialog.cozy.ledger .journal .fish-history svg {width:58px;height:48px}
+@media(max-height:335px) and (orientation:landscape) {
+  [data-compact] main dialog.cozy.ledger button.fish-tile {
+    grid-template-rows:minmax(0,1fr);grid-template-columns:38% minmax(0,1fr);
+    justify-items:start;column-gap:6px;padding:5px 7px
+  }
+  [data-compact] main dialog.cozy.ledger .journal .fish-tile strong {
+    font-size:clamp(13px,1.85vw,14px);line-height:1.2;text-align:left;overflow-wrap:anywhere
+  }
+}
 @media(max-height:365px) {
   [data-compact] main dialog.cozy.ledger .pages:has(.fish-profile) {padding-block:4px}
   [data-compact] main dialog.cozy.ledger .fish-overview {padding-block:4px}

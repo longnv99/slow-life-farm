@@ -602,6 +602,19 @@ test.describe('Fish journal', () => {
     await expect(stats).toContainText('Bắt 1 · Giữ 0 · Thả 1')
     await expect(stats).not.toContainText('#')
     await back.tap()
+    // Safari's toolbars leave less room for each row in landscape.
+    for (const size of [{width:844,height:290},{width:568,height:268}]) {
+      await page.setViewportSize(size)
+      await expect.poll(()=>tiles.evaluateAll(nodes=>nodes.filter(tile=>{
+        const card = tile.getBoundingClientRect()
+        const label = tile.querySelector('strong')!
+        const text = label.getBoundingClientRect()
+        return card.width<44 || card.height<44 || !text.width || !text.height ||
+          text.top<card.top-1 || text.bottom>card.bottom+1 ||
+          text.left<card.left-1 || text.right>card.right+1 ||
+          label.scrollWidth>label.clientWidth+1 || label.scrollHeight>label.clientHeight+1
+      }).map(tile=>tile.textContent)),{message:'Fish names and touch targets at '+size.width+'×'+size.height}).toEqual([])
+    }
     await page.setViewportSize({width:926,height:345})
     await tiles.last().focus()
     const scroll = await book.evaluate(el=>el.scrollTop)
