@@ -25,12 +25,15 @@ small {letter-spacing:.06em;font-weight:650;text-transform:uppercase;color:#8350
 <small>Slow Life &nbsp; / &nbsp; 14 &nbsp; · &nbsp; Cabin Overhaul</small>
 <h1>Một ngày trong nhà gỗ</h1>
 <p>Ảnh từ bản production ở mức Thấp. Chọn khung hình để mở bản lớn. Video ghi từ trình duyệt, rút ngắn thời gian chờ và chuyển thẳng giữa các vị trí. Không dùng nhịp phát video để đánh giá FPS.</p>
-<a href="refinement/README.md">QA sau review</a> &nbsp; · &nbsp; <a href="refinement/cost.json">Số liệu mới</a> &nbsp; · &nbsp; <a href="README.md">Lượt đầu</a>
+<a href="direct/README.md">QA điều khiển trong nhà</a> &nbsp; · &nbsp; <a href="refinement/README.md">QA #59</a> &nbsp; · &nbsp; <a href="refinement/cost.json">Số đo #59</a> &nbsp; · &nbsp; <a href="README.md">Lượt đầu</a>
 <nav aria-label="Khung hình">
 <button type="button" aria-pressed="true" value="mobile">Cảm ứng giả lập · 844 × 390</button>
 <button type="button" aria-pressed="false" value="desktop">Desktop · 1280 × 720</button>
 </nav>
-<h2>Sau khi chỉnh sửa</h2>
+<h2>Điều khiển trong nhà</h2>
+<p>Dùng bàn tay hoặc phím E để gạt công tắc và kéo rèm. Đi ra hiên để dùng lại công cụ nông trại.</p>
+<section id="direct"></section>
+<h2>Lưu trữ · Sau review #59</h2>
 <section id="updated"></section>
 <h2>Trước và sau · Cảm ứng ngang</h2>
 <section id="pairs"></section>
@@ -60,7 +63,7 @@ function panel(target, file, label, clip=false) {
    media.preload='metadata'
    media.playsInline=true
    media.src=file+'.mp4'
-   media.poster=file.startsWith('refinement/review-') ? file.replace('review-','')+'-seat.webp' : file+(file==='mobile-V5' ? '-sill.webp' : '-hearth.webp')
+   media.poster=file.startsWith('direct/') ? file+'-room.webp' : file.startsWith('refinement/review-') ? file.replace('review-','')+'-seat.webp' : file+(file==='mobile-V5' ? '-sill.webp' : '-hearth.webp')
  }else{
    media.loading='lazy'
    media.alt=label
@@ -74,7 +77,13 @@ function panel(target, file, label, clip=false) {
 }
 function show(device){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===device)))
- for(const key of ['updated','tour','comparison','rooms'])document.getElementById(key).replaceChildren()
+ for(const key of ['direct','updated','tour','comparison','rooms'])document.getElementById(key).replaceChildren()
+ panel('direct','direct/'+device,'Thao tác trong game · Low',true)
+ panel('direct','direct/'+device+'-room','Trong nhà chỉ còn máy ảnh ở thanh dưới')
+ if(device==='mobile'){
+   for(const [id,label] of [['night-switch','Công tắc phòng và hiên'],['night-bedside','Đèn đầu giường'],['night-curtain','Khép rèm'],['mobile-fabric','Vén rèm'],['seat-drinks','Chọn đồ uống'],['mobile-restored','Ra hiên cầm lại bình tưới']])
+     panel('direct','direct/'+id,label)
+ }else panel('direct','direct/desktop-drinks','Cùng một thanh thao tác trên ghế')
  panel('updated','refinement/review-'+device,'Mưa, bữa sáng, bể cá và nghỉ đêm',true)
  for(const [area,label] of Object.entries({seat:'Một hàng thao tác',window:'Rèm và kính',drinks:'Chọn đồ uống',drink:'Cacao cạnh cửa sổ',cook:'Cuộn trứng',plated:'Bày món',meal:'Nâng đĩa',aquarium:'Bờ sỏi',follow:'Theo cá',sofa:'Ngả lưng',blanket:'Chăn trên đùi',linen:'Vải lanh',velvet:'Nhung',silk:'Lụa',wool:'Len',bed:'Hẹn giờ thức dậy'}))
    panel('updated','refinement/'+device+'-'+area,label)

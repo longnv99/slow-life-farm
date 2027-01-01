@@ -1377,7 +1377,21 @@ async function startRemappedFarm(page: Page) {
 }
 
 test('UI-05 U03 U04 wide HUD and portrait handoff', {tag:'@cloud'}, async ({page}) => {
+  await trackScene(page)
   const errors = await startRemappedFarm(page)
+  await expect(page.locator('header')).toBeHidden()
+  await expect(page.locator('footer button')).toHaveAccessibleName('Máy ảnh')
+  // A hidden seed selection would still change the variety on the porch.
+  await page.locator('footer').hover()
+  await page.keyboard.press('3')
+  await page.mouse.wheel(0,100)
+  await expect(page.locator('[data-tool], .supplies')).toHaveCount(0)
+  await porch(page)
+  await expect(page.locator('footer [aria-pressed=true]')).toHaveAccessibleName('Bàn tay')
+  await page.keyboard.press('3')
+  await expect(page.locator('.supplies [aria-pressed=true]')).toContainText('Xà lách')
+  await page.keyboard.press('1')
+  await expect(page.locator('.supplies')).toHaveCount(0)
   await expect(page.locator('.bag-count')).toBeVisible()
   await expect(page.locator('.bag-count')).toContainText('Túi 4/24 ô')
   await page.keyboard.press('Escape')

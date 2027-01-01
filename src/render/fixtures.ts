@@ -5,7 +5,7 @@ import { joinery } from './joinery'
 import { storeDoors } from './storeDoor'
 import { arrangement } from './flowers'
 import { BoxGeometry, PlaneGeometry, PointLight, Group, Mesh, MeshBasicMaterial, type Texture, type Object3D } from 'three'
-import { windowEye } from '../world/cabin'
+import { roomSwitchRise, windowEye } from '../world/cabin'
 import { slots, teaTables, type Fixtures } from '../world/fixtures'
 import { fireplace } from './hearth'
 import { chinaPattern, teaSet } from './tea'
@@ -34,12 +34,19 @@ export function furniture(map: Texture | null = null) {
   const sip = windowCup(china,pattern)
   const trays = teaTables.map(table => teaSet(china,table,pattern))
   for (const panel of [door, shutter, ...store]) panel.castShadow = true
-  box(dark, 0, .185, 0, .25, .37, .07)
-  box(trim, 0, .185, .037, .2, .32, .025)
+  // Fixed plates share a batch. The warm rocker sits above the green porch switch.
+  for (const y of [.185, .185 + roomSwitchRise]) {
+    box(dark, 0, y, 0, .25, .37, .07)
+    box(trim, 0, y, .037, .2, .32, .025)
+  }
   const plate = p.finish(group)
-  box(green, 0, 0, 0, .13, .205, .06)
-  box(brass, 0, .065, .035, .064, .024, .01)
-  const lever = p.finish(group)
+  function rocker(color: string, mark: string) {
+    box(color, 0, 0, 0, .13, .205, .06)
+    box(mark, 0, .065, .035, .064, .024, .01)
+    return p.finish(group)
+  }
+  const porchLever = rocker(green, brass)
+  const roomLever = rocker('#dd822e', '#fff1ce')
 
   // Ground the planter at its socket. Leave the top open around the stems.
   // Only the exposed faces of the upper boards and straps need triangles.
@@ -75,6 +82,10 @@ export function furniture(map: Texture | null = null) {
     node.position.set(b.x, b.base ?? 0, b.z)
     node.rotation.y = b.yaw ?? 0
   }
+  function setLever(node: Object3D, f: Fixtures, b: Body) {
+    node.position.set(b.x, b.base! + b.h/2, b.z + .064)
+    node.rotation.x = f.rockerAngle(b)
+  }
   function update(f: Fixtures, camera?: Object3D, steady = false, day=1, calmFire=steady, playing=false, calm=steady, sit=0, low=false, sky?:Parameters<typeof room.illuminate>[7]) {
     align(door, f.door.body)
     store.forEach((leaf,i) => align(leaf,f.store[i]!.body))
@@ -105,10 +116,8 @@ export function furniture(map: Texture | null = null) {
     align(drawer, f.drawer.body)
     drawer.position.z -= f.drawer.body.d/2 - .06
     align(plate, f.switch)
-    lever.position.copy(plate.position)
-    lever.position.y += .185
-    lever.position.z += .064
-    lever.rotation.x = f.light === 'auto' ? 0 : f.light === 'on' ? -.41 : .41
+    setLever(porchLever, f, f.switch)
+    setLever(roomLever, f, f.roomSwitch)
     align(flowers, f.flowers)
     markers.visible = !!f.preview
     flowers.visible = !f.preview

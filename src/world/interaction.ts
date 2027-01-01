@@ -2,12 +2,13 @@ import { species } from '../animals/config'
 import { pending } from '../animals/herd'
 import { bank, sites, tools, type Body } from './layout'
 import type { Intent } from './contact'
+import { inCabin } from './cabin'
 import { shelves } from './decor'
 import { radioBody, teaTables } from './fixtures'
 import { TargetPicker } from './target'
 import { stage } from '../farm/farm'
 import { nearby, type Pose } from './navigation'
-import { isPlotAction, nextSupply, type Command, type Supply } from '../input/input'
+import { isFarmTool, isPlotAction, nextSupply, type Command, type Supply } from '../input/input'
 import { plotActions } from '../farm/plotActions'
 import { balance, crops, seed, varieties } from '../farm/config'
 import type { FarmSession } from '../farm/session'
@@ -27,7 +28,7 @@ export function location(p: Pose) {
       distance = d
     }
   }
-  if (Math.abs(p.x) < 5 && p.z >= 2 && p.z < 10) return 'Nhà gỗ'
+  if (inCabin(p)) return 'Nhà gỗ'
   if (p.x >= 19 && p.x <= 30 && p.z < 2.5 && p.z >= -3.7) return 'Vườn rau'
   if (p.x >= 31 && p.x < 41 && p.z >= 1 && p.z < 16) return 'Ao vịt'
   if (p.x > 19 && p.x < 31 && p.z >= -1 && p.z < 15) return 'Sân gà'
@@ -52,6 +53,7 @@ export const tips = [
 
 export class Interaction {
   slot = 0
+  private outdoorSlot?: number
   supply: Supply = 'lettuce'
   private farm: FarmSession | undefined
   target: Body | undefined
@@ -180,6 +182,19 @@ export class Interaction {
 
   update(pose: Pose, command: Command | undefined, dt: number, held = false, toggleUse = false,
     touch = false, help = false, aimId?: string, press?: number) {
+    // The player can cross the sill after input was queued but before this tick.
+    if (inCabin(pose)) {
+      if (this.outdoorSlot === undefined) {
+        this.outdoorSlot = this.slot
+        this.interrupt()
+        if (this.slot) this.remaining = 0
+        this.slot = 0
+      }
+      if (isFarmTool(command)) command = undefined
+    } else if (this.outdoorSlot !== undefined) {
+      this.slot = this.outdoorSlot
+      delete this.outdoorSlot
+    }
     if ((command === 'act' || isPlotAction(command)) && press !== undefined) {
       if (press <= this.lastPress) command = undefined
       else this.lastPress = press
@@ -467,7 +482,7 @@ export class Interaction {
       session.visit('radio')
     } else if (session && body && (body.kind === 'fixture' || body.kind === 'bench' || body.kind === 'bed' || teaTables.includes(body))) {
       this.message = session.fixtures.use(body, pose, session.agents, this.lastPress)
-      if (!this.message || body === session.fixtures.switch) this.slot = 0
+      if ((!this.message && body !== session.fixtures.door.body) || body === session.fixtures.switch) this.slot = 0
       if (session.fixtures.preview || session.fixtures.rest) this.target = undefined
     } else if (this.farm && body?.id === 'valve') this.message = this.farm.irrigate(begin('irrigate'))
     else if (this.farm && body?.id === 'glass-door') {
@@ -626,7 +641,7 @@ export class Interaction {
       plotId,
       supply: this.supply,
       slot: this.slot,
-      inside: Math.abs(pose.x)<5 && pose.z>=2 && pose.z<10,
+      inside: inCabin(pose),
       area: location(pose),
       message: objects?.blocked ? 'Lùi một bước để chừa lối' : fishing
         ? ''

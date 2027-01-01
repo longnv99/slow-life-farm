@@ -1,4 +1,4 @@
-import { aquariumAnchor, chimney, diningChairs, dresser, entry, mattress, picture } from './cabin'
+import { aquariumAnchor, chimney, diningChairs, dresser, entry, mattress, nightstandTop, picture } from './cabin'
 
 export const land = { half: 75, level: 0.48, lakeZ: -37, radius: 24, dockEnd: -19, trail: 4.8 }
 export const player = {
@@ -233,7 +233,10 @@ add('fixture', 'aquarium', aquariumAnchor.x, aquariumAnchor.z, .51, 1.26, 1.32, 
 add('fixture', 'shelf-side', -2.99, 9.4, 3.6, .5, .94, 'Kệ cửa sổ')
 add('table', 'cabinet', dresser.x, dresser.z, 1.65, .76, 1.06)
 add('bed', 'bed', mattress.x, mattress.z, mattress.width, mattress.length, .84, 'Giường gỗ', 'Từ gối nhìn ra hồ qua khung kính.')
-add('fixture', 'nightstand', 4.23, 9.43, .62, .6, 1.24, 'Đèn đầu giường')
+// The cabinet blocks the ray but only the lamp and its pull operate the light.
+const nightstand: Body = {kind:'fixture', id:'nightstand', x:4.23, z:9.43, w:.62, d:.6, h:nightstandTop}
+nightstand.aimPart = {...nightstand, base:nightstandTop, w:.44, d:.44, h:1.24-nightstandTop, label:'Đèn đầu giường'}
+bodies.push(nightstand)
 add('table', 'kitchen', -4.36, 5.36, 1.03, 4.44, .95, 'Bàn bếp', 'Kệ bếp bằng gỗ thông, mặt bàn còn thơm mùi gỗ.')
 add('table', 'dining', -1.73, 5.84, 1, 2.14, .78, 'Bàn ăn')
 for (const {id,z} of diningChairs) add('bench', id, -2.515, z, .55, .53, 1.055, 'Ghế bàn ăn')

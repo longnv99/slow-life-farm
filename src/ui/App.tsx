@@ -1,4 +1,4 @@
-import { Cabin, WindowActions } from './Cabin'
+import { Cabin } from './Cabin'
 import { Lens } from '../memories/lens'
 import instantIcon from './memories/camera.svg'
 import { Aquarium } from './Aquarium'
@@ -32,7 +32,7 @@ import { activate, PlotActions, Inspector, Supplies } from './Garden'
 import { Cabinet, Journal } from './Homestead'
 import { LineHud, Result } from './Fishing'
 import { tools } from '../world/layout'
-import { Input } from '../input/input'
+import { Input, type Supply } from '../input/input'
 import { keyName } from '../input/controls'
 import { ControlSettings } from './Controls'
 import { Entrance, Loading, SceneBoundary } from './Entrance'
@@ -247,7 +247,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   // Preserve the committed inspector and failed pickup feedback (PB-02).
   // A boot failure has no previous game HUD to show.
   const inside=hud.inside
-  const [toolsOpen,expandTools]=useState(false)
+  function equip(supply:Supply) {
+    input.send({ supply })
+    resume()
+  }
   const reading=panel==='library' || panel==='wall' || (panel==='journal' && parents.current.includes('library'))
   const openAlbum=()=>{resume();setLens(new Lens('album'))}
   const relaxing = hud.aimId==='relax'
@@ -627,7 +630,6 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           session={session}
           sound={sound}
           onHud={(next) => {
-            if(!next.inside) expandTools(false)
             gather.update(next.gathering)
             meal.update(next.mealProgress)
             setHud((last) =>
@@ -703,7 +705,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   return (
     <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
       data-stick-position={controls.layout.stickPosition} data-action-position={controls.layout.actionPosition}
-      data-cabin={inside && tour<0 && !session.creative} data-folded={!toolsOpen} data-memories={!!lens} data-reduced={reduce.global} data-resting={inside && hud.resting} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || showSaveError || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
+      data-cabin={inside && tour<0 && !session.creative} data-memories={!!lens} data-reduced={reduce.global} data-resting={inside && hud.resting} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || showSaveError || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {memories}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
@@ -816,7 +818,6 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         !session.creative && !session.serving && !hud.placing && !hud.decorating && !hud.choosingDrink && tour<0 &&
         <Cabin hidden={hidden || locked || more || !!lens} f={session.fixtures} sound={sound} aim={hud.aimId}/>}
       {playing && !lens && !stopped && relaxing && <Relax
-        windowActions={<WindowActions f={session.fixtures} sound={sound}/>}
         read={()=>session.visit('library')} camera={()=>openMemories('camera')} seatCat={hud.seatCat} stroking={hud.stroking} input={input} radio={sound.radio} sipping={hud.sipping}
         dialog={radioOpen || portrait} open={()=>setRadioOpen(true)}/>}
       {playing && !stopped && radioOpen && <Player radio={sound.radio} low={quality==='Thấp' || compact}
@@ -880,13 +881,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           </button>
         )}
       </nav>
-      {hud.slot === 2 && <Supplies touch={touch && !locked} input={input} supply={hud.supply} farm={session.inspection} />}
+      {!inside && hud.slot === 2 && <Supplies touch={touch && !locked} input={input} supply={hud.supply} farm={session.inspection} />}
       {screenError && <p role="status">{t("Trình duyệt chặn toàn màn hình.")}</p>}
-      {inside && tour<0 && !session.creative && !hidden && !session.serving && <button className="cabin-expand"
-        aria-expanded={toolsOpen} aria-label={t('Dụng cụ')} onClick={()=>expandTools(!toolsOpen)}>
-        <Picture name="moreGold"/></button>}
-      <footer data-folded={!toolsOpen} aria-label={t("Dụng cụ")} inert={!!line && line.phase !== 'Idle'}>
-        {tools.map((name, index) => (
+      <footer aria-label={t("Dụng cụ")} inert={!!line && line.phase !== 'Idle'}>
+        {!inside && tools.map((name, index) => (
           <button
             key={name} data-tool=""
             title={display(name)}
@@ -967,6 +965,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           <Picture name="sprint"/>
         </button>
         <button
+          hidden={inside && !hud.placing}
           aria-label={display(line?.locked ? 'Hủy câu' : 'Bỏ dụng cụ')}
           {...activate(() => input.send('cancel'))}
         >
@@ -1073,10 +1072,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ) : panel === 'journal' ? (
           <Journal farm={session.journalFarm} back={back} resume={resume}/>
         ) : panel ? (
-          <Inventory mode={panel} close={back} session={session} equip={supply => {
-            input.send({ supply })
-            resume()
-          }}/>
+          <Inventory mode={panel} close={back} session={session} {...(!inside && {equip})}/>
         ) : session.creative ? (
           <>
             <h2 id="pause-heading">{t("Creative · Bản nháp")}</h2>

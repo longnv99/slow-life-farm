@@ -1,3 +1,4 @@
+import { CurtainPanel } from './cabin'
 import { player, type Body } from './layout'
 import type { Pose } from './navigation'
 
@@ -67,6 +68,7 @@ export class TargetPicker {
     for (const b of this.close) {
       const t = entry(p, b, dx, dy, dz)
       if (t === Infinity) continue
+      if (b instanceof CurtainPanel && !b.covers(p.x + dx*t, player.eye + p.lift + dy*t)) continue
       if (!best || t < distance - epsilon || (Math.abs(t - distance) <= epsilon &&
           (!!best.label !== !!b.label ? !b.label : b.id < best.id))) {
         distance = t

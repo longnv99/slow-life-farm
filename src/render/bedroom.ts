@@ -1,7 +1,7 @@
 import type { Mesh } from 'three'
 import { memoryWall } from '../world/fixtures'
 import { ease, fold, pressure, push, settle, touchTime } from '../world/wake'
-import { bedside, dresser, mattress } from '../world/cabin'
+import { bedside, dresser, lampPull, mattress, nightstandTop } from '../world/cabin'
 import { body, dark, oak, honey, flax, cream, brass, half, tintParts, type Workshop, type V } from './workshop'
 import { Upholstery } from './upholstery'
 
@@ -46,7 +46,10 @@ export function bedroom(a:Workshop) {
     board('#d79b66',night.x,.203+.24*i,night.z-.263,.478,.213,.043)
     a.rod(brass,night.x,.203+.24*i,night.z-.298,.031,.064,half)
   }
-  a.lamp(night.x,.645,night.z,.214)
+  a.lamp(night.x,nightstandTop,night.z,.214)
+  const pullX=night.x+lampPull.x, pullZ=night.z+lampPull.z
+  a.rod(brass,pullX,lampPull.y+.09,pullZ,.005,.18)
+  paint.oval(brass,pullX,lampPull.y,pullZ,.025,.036,.025,0,0,0,8)
   // Permanent rails and hanging cord share the cabin batches. Empty albums
   // require no extra textures or draws and remain usable offline.
   const wall = memoryWall, cy = wall.base!+wall.h/2

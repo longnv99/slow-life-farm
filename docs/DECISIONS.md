@@ -996,3 +996,10 @@ Sau PR #57, [cá trong bể](evidence/fishing-c/motion/README.md) chọn điểm
 [QA và chi phí](evidence/14/README.md) theo thay đổi do chủ dự án yêu cầu. Development PARTIAL, Release UNVERIFIED. Không suy diễn kết quả phần cứng hoặc thay thế nghiệm thu các phase cũ.
 
 **Sau phản hồi trên PR #59** · Dùng một thanh thao tác ở ghế, mở từng nhóm **Cửa sổ** hoặc **Đồ uống**. Giữ đường tắt, radio và nút vuốt mèo ở dưới. Gắn mã màu khi tạo từng phần lưới, dùng chung mẻ vẽ. Dùng độ mở thật cho bóng cửa và tách ánh sáng tán xạ qua vải. [Kết quả kiểm lại](evidence/14/refinement/README.md) tách khỏi số liệu lượt đầu. Chủ dự án đã cho phép merge sau tự đánh giá. Việc phát hành và nghiệm thu phần cứng vẫn độc lập.
+
+<a id="d174"></a>
+### D174 · Tương tác trực tiếp trong nhà gỗ
+
+Theo phản hồi sau PR #59, bỏ bảng phối màu, điều khiển đèn từ xa, nhóm Cửa sổ ở ghế và dấu ba chấm của thanh dụng cụ. Dùng tâm ngắm và bàn tay có sẵn cho công tắc, dây kéo đèn, rèm và kính. Ghế chỉ mở một danh sách đồ uống. Giữ Tiện ích ở góc trên để ẩn HUD, đặt lại góc nhìn hoặc vào toàn màn hình.
+
+Qua ngưỡng cửa, tạm cất dụng cụ và chỉ giữ máy ảnh ở thanh dưới. Chặn lệnh nông trại từ túi, phím số, cuộn chuột và cả lệnh chờ qua khung hình. Đi ra hiên trả lại dụng cụ cùng loại hạt. Lựa chọn vật liệu cũ vẫn đọc được trên thiết bị. Giữ nguyên bố cục bể cá và world v8. [QA theo thay đổi](evidence/14/direct/README.md) giữ Development PARTIAL và Release UNVERIFIED.

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { storage } from '../../src/config'
 import { createFarm } from '../../src/farm/farm'
-import { boot, enterFarm, waitForWorld } from './support'
+import { boot, enterFarm, porch, trackScene, waitForWorld } from './support'
 
 // The offline worker would otherwise answer the GLB request from its precache.
 test.use({isMobile:true, hasTouch:true, viewport:{width:568,height:320}, serviceWorkers:'block'})
@@ -15,12 +15,14 @@ test('13.2 P2 touch can exit a stalled camera load and still shoot after timeout
   let requests = 0
   // Keep only the model pending. A fresh visit must start its own request.
   await page.route(/\/Camera(?:-[^/]+)?\.glb$/, () => { requests++ })
+  await trackScene(page)
   const errors = await boot(page,createFarm(),'V2',true)
   await enterFarm(page)
   await waitForWorld(page,true)
-  await page.locator('.cabin-expand').tap()
+  await porch(page)
   const id = (name:string)=>page.getByTestId(name)
   const tools = page.locator('footer button')
+  await expect(tools).toHaveCount(7)
   await tools.nth(1).tap()
   await expect(tools.nth(1)).toHaveAttribute('aria-pressed','true')
   await id('camera-tool').tap()

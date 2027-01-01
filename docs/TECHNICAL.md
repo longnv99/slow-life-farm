@@ -72,8 +72,8 @@
 
 ## 07A · Sinh hoạt trong phiên
 
-- [Fixtures](../src/world/fixtures.ts) dùng các Panel PB-03 cùng proxy cho bước đi, tầm nhìn và kiểm quét cánh. Mỗi cánh kho có trục riêng. Góc nghỉ của fireside hướng về hearth. Hủy, đổi dụng cụ hoặc pause giải phóng hoạt động đang giữ. Mở cửa sổ làm giảm phần gió bị mái chặn gần cửa. Không đổi lượng mưa trong farm.
-- Đèn dùng `fixtures.lights` theo ID porch-light, dock-light và trail-light. Không có khóa nghĩa là Auto. `fixtures.lit(id, automatic)` chỉ nhận giá trị môi trường khi Auto, mặc định sáng đến 08. Công tắc và đèn hiên dùng chung một khóa. [Lò](../src/render/hearth.ts) có một nguồn sáng không đổ bóng, cường độ theo warmth. Crackle dùng cùng nguồn noise PB-06 qua gain riêng, giảm theo khoảng cách trong phòng, về 0 ngoài phòng. Mái vẫn dùng Shelter.
+- [Fixtures](../src/world/fixtures.ts) dùng các Panel PB-03 cùng proxy cho bước đi, tầm nhìn và kiểm quét cánh. Mỗi cánh kho có trục riêng. Góc nghỉ của fireside hướng về hearth. Hủy hoặc pause giải phóng hoạt động đang giữ. [D174](DECISIONS.md#d174) dùng chung `inCabin` cho HUD và mô phỏng. Input bỏ phím công cụ trong nhà, Interaction kiểm lại lệnh chờ sau khi di chuyển và giữ ô dụng cụ đến khi ra hiên. Mở cửa sổ làm giảm phần gió bị mái chặn gần cửa. Không đổi lượng mưa trong farm.
+- Đèn dùng `fixtures.lights` theo ID room-light, nightstand, porch-light, dock-light và trail-light. Không có khóa nghĩa là Auto. `fixtures.lit(id, automatic)` chỉ nhận giá trị môi trường khi Auto, mặc định sáng đến 08. Công tắc và đèn hiên dùng chung một khóa. [Lò](../src/render/hearth.ts) có một nguồn sáng không đổ bóng, cường độ theo warmth. Crackle dùng cùng nguồn noise PB-06 qua gain riêng, giảm theo khoảng cách trong phòng, về 0 ngoài phòng. Mái vẫn dùng Shelter.
 - [Bàn trà](../src/render/tea.ts) ở hiên và trong nhà có điểm tựa trên mặt bàn, neo tay theo quai ấm, thìa và tách. Hành động kéo dài 4,93 giây active. Dùng Contacts.local và ngắt đường âm khi hủy. TargetPicker xác nhận lại bàn trong lúc chọn và pha. Không tạo giao dịch, buff hay migration. [Giới hạn và bằng chứng](evidence/07A/README.md).
 
 ## PB-06 · Bước chân, thực vật và vùng mái

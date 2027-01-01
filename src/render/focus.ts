@@ -1,4 +1,5 @@
 import { DoubleSide, Group, Mesh, MeshBasicMaterial, RingGeometry, Shape, ShapeGeometry } from 'three'
+import { CurtainPanel } from '../world/cabin'
 import { land, type Body, type Point } from '../world/layout'
 
 // Open corners keep soil, lettering and faces clear. One visible draw, depth tested.
@@ -24,8 +25,10 @@ export function focusMark() {
   group.add(frame, ring)
   group.visible = false
   function update(b: Body | undefined, eye: Point) {
-    group.visible = !!b
-    if (!b) return
+    // The reticle and prompt track the cloth. A rigid rectangle would span
+    // bare glass when gathered and intersect the pleats as the fabric moves.
+    group.visible = !!b && !(b instanceof CurtainPanel)
+    if (!b || !group.visible) return
     // The tank faces -X. Orient the cue to the glass while preserving its
     // axis-aligned collision box and targeting dimensions.
     const tank = b.id === 'aquarium'
@@ -40,6 +43,11 @@ export function focusMark() {
     if (animal) {
       ring.scale.setScalar(b.w)
       group.position.set(b.x, land.level + .035, b.z)
+    } else if (b.id === 'nightstand') {
+      frame.rotation.x = 0
+      frame.scale.set(b.w + .06, b.h, 1)
+      group.rotation.y = Math.atan2(eye.x-b.x, eye.z-b.z)
+      group.position.set(b.x, land.level + (b.base ?? 0) + b.h/2 + .035, b.z)
     } else if (upright) {
       frame.rotation.x = 0
       frame.scale.set((tank ? b.d : b.w) + .04, h + .03, 1)

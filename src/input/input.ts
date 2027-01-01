@@ -11,6 +11,10 @@ export function isPlotAction(command: Command | undefined): command is PlotActio
 
 export type Command = PlotAction | 'petCat' | 'stand' | 'act' | 'putAway' | 'rotate' | 'cancel' | 'stopTool' | 'tea' | 'coffee' | 'cocoa' | 'autoLight' | number | { supply: Supply }
 
+export function isFarmTool(command: Command | undefined) {
+  return typeof command === 'number' || typeof command === 'object' || isPlotAction(command)
+}
+
 export const supplies: Supply[] = [...varieties, 'fertilizer']
 export function nextSupply(current: Supply, direction = 1) {
   return supplies[(supplies.indexOf(current) + direction + supplies.length) % supplies.length]!
@@ -80,6 +84,7 @@ export class Input {
 
   // Mirror the last rendered tool. A digit, wheel and click may arrive
   // before the next fixed tick. Project queued selections in order.
+  inside = false
   slot = 0
   supply: Supply = 'lettuce'
   choice?: ContextChoice
@@ -179,6 +184,7 @@ export class Input {
   }
 
   send(command: Command) {
+    if (this.inside && isFarmTool(command)) return
     if (command === 'cancel') this.commands.length = 0
     if (command !== 'act') this.jumpTicks = 0
     this.commands.push(command === 'act' || command === 'autoLight' || command === 'rotate' || command === 'putAway' || isPlotAction(command) ? { command, aimId: this.aimId, press: ++this.press } : { command })

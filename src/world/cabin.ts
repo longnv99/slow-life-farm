@@ -2,6 +2,47 @@
 // The two views of the facade share these cuts, including the sliding glass.
 export const entry = { x: 2.18, z: 2.15, width: 2, leaf: 1.84, grip: -.68 }
 export const picture = { left: -3.58, right: .82, sill: .56, head: 3.06, z: 2, bars: [-2.89, -1.63, .52], rail: 2.71 }
+export function inCabin(p: {x:number; z:number}) {
+  return Math.abs(p.x) < 5 && p.z >= 2 && p.z < 10
+}
+
+export const roomSwitchRise = .42
+export const nightstandTop = .645
+export const lampPull = { x: -.112, y: .879, z: -.127 }
+export const drape = {
+  center: (picture.left + picture.right)/2, rail: 2.245, width: 2.26, hem: .652, height: 2.49,
+}
+export function curtainScale(y: number, draw: number) {
+  const gather = .292 - .155*Math.exp(-((y-1.25)**2)*3.5)
+  return gather + (1-gather)*draw
+}
+
+// The cloth gathers at the tieback. Test its width at the actual ray height
+// so the gaps beside the hems keep giving access to the sliding window.
+export class CurtainPanel {
+  readonly kind = 'fixture'
+  readonly label = 'Rèm cửa'
+  readonly id: string
+  readonly x: number
+  readonly z = 2.2
+  readonly w = drape.width
+  readonly d = .04
+  readonly h = drape.height
+  readonly base = drape.hem
+  readonly side: number
+  draw = 0
+
+  constructor(side: -1 | 1) {
+    this.side = side
+    this.id = side < 0 ? 'curtain-left' : 'curtain-right'
+    this.x = drape.center + side*(drape.rail - drape.width/2)
+  }
+
+  covers(x: number, y: number) {
+    return drape.rail - this.side*(x - drape.center) <= drape.width*curtainScale(y, this.draw)
+  }
+}
+
 export const ivyPot = { x:picture.left, z:1.46, radius:.207 }
 // The hips follow the long axis (+X) with the knees tucked slightly
 // towards the pane. Turn the head another 39.5 degrees towards the water.

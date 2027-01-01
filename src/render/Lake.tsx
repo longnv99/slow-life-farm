@@ -28,6 +28,7 @@ import type { EnvironmentSnapshot } from '../core/environment'
 import { homePose, move, stop } from '../core/preview'
 import type { Input } from '../input/input'
 import { land, player } from '../world/layout'
+import { inCabin } from '../world/cabin'
 import { Interaction } from '../world/interaction'
 import { displayCase } from './decor'
 import { furniture } from './fixtures'
@@ -252,6 +253,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     input.clear()
     input.interrupted = false
     input.stopMotion = false
+    input.inside = inCabin(pose.current)
     sound.stopBlanket()
     hudTime.current = 0
     onHud(interaction.hud(pose.current))
@@ -593,10 +595,12 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const body = opening || paused || session.serving ? undefined : interaction.target
     const id = opening || paused ? '' : interaction.aimId
     hudTime.current -= dt
-    if (!opening && (id !== input.aimId || interaction.slot !== input.slot || interaction.supply !== input.supply || hudTime.current <= 0)) {
+    const inside = inCabin(pose.current)
+    if (!opening && (inside !== input.inside || id !== input.aimId || interaction.slot !== input.slot || interaction.supply !== input.supply || hudTime.current <= 0)) {
       onHud(interaction.hud(pose.current))
       hudTime.current = 0.125
     }
+    input.inside = inside
     input.slot = interaction.slot
     input.supply = interaction.supply
     input.aimId = id

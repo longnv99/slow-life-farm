@@ -1,5 +1,9 @@
 # SLOW LIFE – Lakeside Farm Retreat
 
+## D174 · Điều khiển nhà gỗ
+
+Sau #59 trên `7014d0f`, [điều khiển trong nhà](docs/PLAYING.vi.md#trong-nhà-gỗ--phase-14) dùng bàn tay, công tắc thật trên tường và vạt rèm. Đã bỏ bảng phối màu, nhóm Cửa sổ và lối mở công cụ nông trại trong nhà. Không thay đổi save. [Bằng chứng và giới hạn](docs/evidence/14/direct/README.md) theo CAB-01, 02, 08, 11. Development PARTIAL, Release UNVERIFIED. Giữ các gate trước.
+
 ## D173 · Phase 14 · Cabin Overhaul
 
 [Phạm vi](phases/14-cabin-overhaul.md) · [Hướng dẫn](docs/PLAYING.vi.md#trong-nhà-gỗ--phase-14) · [Kiểm thử, video và so sánh](docs/evidence/14/README.md). Nền `27636e7`. Development PARTIAL, Release UNVERIFIED. Chủ dự án yêu cầu QA có lọc trong phiên này. Không dùng số đo SwiftShader để duyệt GPU.
