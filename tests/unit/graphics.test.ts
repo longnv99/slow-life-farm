@@ -16,7 +16,7 @@ import { crops, varieties } from '../../src/farm/config'
 import { expanded } from '../fullFarm'
 import { describe, expect, it, vi } from 'vitest'
 import {
-  BoxGeometry, CanvasTexture, Float16BufferAttribute, Frustum, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, Scene, SkinnedMesh,
+  BoxGeometry, CanvasTexture, Float16BufferAttribute, Frustum, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, SkinnedMesh,
   Matrix4, ShaderMaterial, Texture, Vector2, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
 } from 'three'
 import { createFarm } from '../../src/farm/farm'
@@ -724,7 +724,7 @@ describe('VA-00A', () => {
 
   it.each([['low',844,390],['high',1366,768]] as const)(
     '13.4 shows a few ivy leaves in the default upper-left seat view on %s', (level,w,h) => {
-      const ivy = windowIvy(level,new Texture(),foliageUniforms(),{value:new Vector4()})
+      const ivy = windowIvy(level,new Texture(),foliageUniforms(),lighting())
       const leaves = ivy.getObjectByName('ivy leaves') as InstancedMesh
       const camera = new PerspectiveCamera(player.fov,w/h,.01,300)
       // Plant vertices and the seated eye are both relative to the cabin floor.
@@ -747,7 +747,7 @@ describe('VA-00A', () => {
     })
 
   it.each(['low','medium','high'] as const)('13.4 pins ivy to the exterior left jamb and clears the pane on %s', level => {
-    const ivy = windowIvy(level,new Texture(),foliageUniforms(),{value:new Vector4()})
+    const ivy = windowIvy(level,new Texture(),foliageUniforms(),lighting())
     const support = ivy.getObjectByName('ivy pot and vines') as Mesh
     const leaves = ivy.getObjectByName('ivy leaves') as InstancedMesh
     expect(ivy.children).toHaveLength(2)
@@ -780,12 +780,31 @@ describe('VA-00A', () => {
     expect(fraction).toBeGreaterThanOrEqual(.1)
     expect(fraction).toBeLessThanOrEqual(.15)
     expect(leaves.count).toBeGreaterThanOrEqual(45)
+    // Each leaf is anchored to a stalk tip, even when the wind is moving it.
+    const anchors=new Set<string>()
+    for(let i=0;i<p.count;i++)
+      anchors.add([p.getX(i),p.getY(i),p.getZ(i),flex.getX(i)].join(','))
+    const sprout=leaves.geometry.getAttribute('sprout')
+    const matrix=new Matrix4()
+    for(let i=0;i<leaves.count;i++) {
+      leaves.getMatrixAt(i,matrix)
+      const [x,y,z]=new Vector3().setFromMatrixPosition(matrix).toArray()
+      expect(anchors.has([x,y,z,sprout.getZ(i)].join(','))).toBe(true)
+    }
+    // The painted notch at (.5,.78) falls between the first two rows of
+    // the folded plane. Its local offset should vanish at every resolution.
+    const {widthSegments,heightSegments}=(leaves.geometry as PlaneGeometry).parameters
+    const blade=leaves.geometry.getAttribute('position')
+    const notch=new Vector3().fromBufferAttribute(blade,widthSegments/2)
+    const below=new Vector3().fromBufferAttribute(blade,widthSegments/2+widthSegments+1)
+    expect(notch.lerp(below,.22*heightSegments).length()).toBeLessThan(1e-6)
     leaves.computeBoundingBox()
     // Include clearance for the maximum gust and both surfaces of the pane.
     expect(leaves.boundingBox!.max.z+.05).toBeLessThan(picture.z-.006)
     expect(leaves.boundingBox!.max.x).toBeLessThan((picture.left+picture.right)/2)
     const triangles = (g.index!.count+leaves.count*leaves.geometry.index!.count)/3
-    expect(triangles).toBeLessThan(level==='low'?3200:6800)
+    // Stay within the previous ivy budget, including all instanced leaves.
+    expect(triangles).toBeLessThanOrEqual({low:3052,medium:6260,high:6620}[level])
     disposeScene(ivy)
   })
 

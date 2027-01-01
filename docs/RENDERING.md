@@ -10,6 +10,8 @@
 
 ## 14 · Cabin Overhaul
 
+[Thường xuân Shamrock](evidence/13.4/shamrock/README.md) gộp chậu, dây, thân và cuống vào một lưới. Low lược bỏ lá chồng nhau sát khung khi tạo cây, giữ nguyên các ngọn. Một lưới instanced vẽ 68 lá trên Low và 102 lá trên Vừa và Cao, cắt theo alpha, dùng chung atlas 256 × 256. Ánh xuyên lá dùng hướng sáng của cảnh. Ánh đèn lấy từ đèn trần qua rèm và đèn hiên. Dùng chung gió và độ ướt, không thêm lượt bóng hay nguồn sáng.
+
 - [Nội thất](../src/render/interior.ts) đổi màu, độ nhám và độ nổi trên các vật liệu dùng chung. [Rèm](../src/render/comfort.ts) giữ bóng nếp gấp trong màu đỉnh, tính lại pháp tuyến khi kéo. [Ánh sáng](../src/render/lighting.ts) tách đèn phòng, đầu giường và hiên. Đèn đầu giường dùng ánh hắt cục bộ trên đồ đạc và ván gỗ, không có bản đồ bóng riêng. [Than hồng](../src/render/hearth.ts) nguội dần sau khi tắt lửa.
 - Ánh sáng cửa sổ theo hướng nắng, mây, mưa, giông và độ khép rèm. [Shader kính](../src/render/batch.ts) bỏ phần đang mở, vẽ giọt mưa và xấp xỉ ảnh phản chiếu của đèn theo góc nhìn. Không dựng lại cả căn phòng qua gương. Giọt trên kính đứng yên khi dùng Low, ngắm bằng cảm ứng hoặc giảm chuyển động thiên nhiên.
 - [Low trong cabin](../src/render/Lake.tsx) ưu tiên vẽ mặt đặc của đồ đạc để ghi độ sâu sớm, giảm số hạt bụi và dùng [lưới thông ở mức xa](../src/render/pine.ts) cả khi nhìn qua cửa. [Gương hồ](../src/render/graphics.ts) có thể dùng lại ma trận lần vẽ trước khi thấy toàn bộ hồ, mắt chỉ dịch nhẹ theo chiều cao và giữ nguyên vị trí ngang. Đổi ống kính hoặc đánh dấu gương cần cập nhật sẽ bỏ qua ngưỡng này.

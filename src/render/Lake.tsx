@@ -118,7 +118,7 @@ function build(profile: Graphics, atmosphere: Atmosphere) {
     field.mesh.layers.enable(landscapeLayer)
     shore.traverse(mesh => mesh.layers.enable(landscapeLayer))
   }
-  const ivy = windowIvy(profile.level,ivyAtlas(),foliage.uniforms,light.uniforms.skyState)
+  const ivy = windowIvy(profile.level,ivyAtlas(),foliage.uniforms,light)
   const lamps = lanterns(profile.level,maps.wood,foliage.uniforms,light.lanternLevels)
   world.add(field.mesh, shore, ivy, lamps.group)
   return { light, world, ivy, lamps, wood: maps.wood, beds: garden(maps, profile.crops, foliage.uniforms), flock, air, field, foliage, effects, pending }

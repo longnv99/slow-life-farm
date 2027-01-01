@@ -10,6 +10,8 @@
 
 ## 13.4 · Chi phí ở các góc đèn và cửa sổ
 
+[Shamrock so với 558d433](evidence/13.4/shamrock/README.md) giữ hai lượt vẽ, 2.626 tam giác Low, 6.208 Vừa và 6.568 Cao cho cây và chậu. Giữ ngân sách và yêu cầu xác minh trên GPU thật.
+
 [So sánh trước và sau](evidence/13.4/README.md) trên Chromium llvmpipe với cùng điểm nhìn. Mẫu ngắn dùng để rà chi phí theo thay đổi, không thay thế số đo phần cứng hoặc điều chỉnh các ngưỡng nghiệm thu.
 
 ## Mốc đã đo

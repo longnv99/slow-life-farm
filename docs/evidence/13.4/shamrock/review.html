@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thường xuân Shamrock · Slow Life 13.4</title>
+<style>
+:root{color-scheme:light;--ink:#1f3b33;--muted:#5f6b61;--line:#d9d6c9;--paper:#f7f5ec;--accent:#efac53;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{max-width:1380px;margin:auto;padding:1.5rem 2.3vw}
+header,.toolbar,nav,.links,.summary,.modes{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header,.summary{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:1rem}
+small{color:var(--muted);letter-spacing:.14em;font-weight:700;font-size:.72rem;text-transform:uppercase}
+h1{font:normal clamp(1.65rem,3vw,2.45rem)/1.23 Georgia,serif;margin:.24rem 0 0}
+button,select{font:600 14px/1.4 system-ui,sans-serif;color:inherit;background:#fffdf8;border-radius:8px;border:1px solid var(--line);padding:.66rem .94rem;cursor:pointer;min-height:44px;max-width:100%}
+button:hover,select:hover{border-color:#6f8474}
+button[aria-pressed=true]{color:#fffdf6;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c77c19;outline-offset:3px}
+.toolbar{margin:1.1rem 0}
+.toolbar select{min-width:0;flex:1 0 16rem}
+.toolbar button{padding-inline:1.12rem}
+.modes{margin-left:auto}
+[hidden]{display:none!important}
+#stage{position:relative;max-width:100%;margin:auto;overflow:hidden;border-radius:10px;line-height:0;background:#18241d;--split:50%;user-select:none}
+img{width:100%;display:block;pointer-events:none}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#stage:has(input:focus-visible){outline:3px solid #c77c19;outline-offset:3px}
+#bar{position:absolute;inset:0 auto 0 var(--split);pointer-events:none;background:var(--paper);width:2px;box-shadow:0 0 5px #0009}
+#bar:after{content:"↔";font:700 20px/2 system-ui,sans-serif;position:absolute;top:50%;background:var(--ink);border:2px solid var(--paper);width:40px;border-radius:50%;text-align:center;color:white;transform:translate(-50%,-50%)}
+.summary{padding:.9rem 0;font-size:.93rem;color:var(--muted)}
+.links{gap:1rem}
+a{color:var(--ink);text-underline-offset:4px;font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding-top:.75rem}
+@media(max-width:700px){body{padding:.8rem}nav,.modes{margin:0;gap:.25rem}nav button,.toolbar button,.toolbar select{padding:.5rem .62rem;font-size:13px}}
+@media(max-width:480px){.toolbar select{flex-basis:60%}.toolbar{gap:.3rem}nav{display:grid;grid-template-columns:1fr 1fr}}
+</style>
+<header>
+<div><small>Slow Life · 13.4 · IVY-01/02</small><h1>Thường xuân Shamrock</h1></div>
+<nav id="devices" aria-label="Chọn cấu hình"></nav>
+</header>
+<div class="toolbar">
+<button id="prev" aria-label="Ảnh trước">←</button>
+<select id="views" aria-label="Góc nhìn"></select>
+<button id="next" aria-label="Ảnh tiếp theo">→</button>
+<div class="modes" aria-label="Kiểu đối chiếu">
+<button data-mode="before">Trước</button><button data-mode="compare">So sánh</button><button data-mode="after">Sau</button>
+</div>
+</div>
+<div id="stage">
+<img id="new" alt="">
+<img id="old" alt="">
+<div id="bar"></div>
+<input id="slider" aria-label="Kéo để so sánh, bên trái là cảnh cũ" type="range" min="0" max="100" value="50">
+</div>
+<div class="summary">
+<span id="caption" aria-live="polite"></span>
+<div class="links"><a id="original">Ảnh trước</a><a id="updated">Ảnh sau</a><a href="README.md">Kết quả QA</a></div>
+</div>
+<footer>Chọn So sánh rồi kéo vạch. Bên trái là main 558d433, bên phải là Shamrock. Ảnh từ Chromium SwiftShader, cảm ứng mô phỏng trên Low. Góc ghế dùng hướng nhìn mặc định. Có thể dùng phím mũi tên khi thanh kéo được chọn.</footer>
+<script>
+const items=[
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "mobile-V6-facade",
+    "title": "Từ hiên · 21 giờ",
+    "id": "mobile-V6-facade",
+    "detail": "Ánh đèn phòng và đèn hiên trên ngọn ở góc phải.",
+    "split": 66
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "mobile-V2-facade",
+    "title": "Từ hiên · 10 giờ",
+    "id": "mobile-V2-facade",
+    "detail": "Cùng vị trí ban ngày. Theo dõi đường thân từ chậu lên khung gỗ.",
+    "split": 66
+  },
+  {
+    "dev": "mobile",
+    "device": "Mobile Low",
+    "scene": "mobile-V2-seat",
+    "title": "Ngồi nghe radio",
+    "id": "mobile-V2-seat",
+    "detail": "Ba lá trên trái khi tựa lưng, giữ khoảng trống nhìn bến.",
+    "split": 18
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "desktop-V2-cluster",
+    "title": "Nhìn lên từ hiên · 10 giờ",
+    "id": "desktop-V2-cluster",
+    "detail": "Dáng lá ba thùy và các chồi mới mọc lệch khỏi dây.",
+    "split": 46
+  },
+  {
+    "dev": "desktop",
+    "device": "Desktop High",
+    "scene": "desktop-V5-detail",
+    "title": "Cận cảnh · Mưa 14 giờ",
+    "id": "desktop-V5-detail",
+    "detail": "Ánh nước trên gân và nếp gấp lá.",
+    "split": 36
+  }
+]
+const get=id=>document.getElementById(id)
+const picker=get('views'),slider=get('slider'),stage=get('stage')
+const modes=[...document.querySelectorAll('[data-mode]')]
+let choices=[],current,mode='compare'
+function display(){
+  const split=mode==='compare'
+  const portion=split?slider.value:mode==='before'?100:0
+  stage.style.setProperty('--split',portion+'%')
+  get('bar').hidden=slider.hidden=!split
+  for(const button of modes)button.setAttribute('aria-pressed',button.dataset.mode===mode)
+}
+function show(){
+  current=choices[picker.selectedIndex]
+  const before='before/'+current.id+'.webp',after='after/'+current.id+'.webp'
+  get('new').src=get('updated').href=after
+  get('new').alt=current.title+' · Shamrock'
+  get('old').src=get('original').href=before
+  get('old').alt=current.title+' · Trước'
+  get('caption').textContent=current.detail
+  stage.style.width=(current.dev==='desktop'?1366:844)+'px'
+  slider.value=current.split
+  display()
+}
+function selectDevice(device){
+  for(const button of get('devices').children)button.setAttribute('aria-pressed',button.textContent===device)
+  choices=items.filter(item=>item.device===device)
+  picker.replaceChildren(...choices.map(item=>new Option(item.title,item.scene)))
+  picker.selectedIndex=0
+  get('prev').disabled=get('next').disabled=choices.length<2
+  show()
+}
+for(const device of new Set(items.map(item=>item.device))){
+  const button=document.createElement('button')
+  button.textContent=device
+  button.onclick=()=>selectDevice(device)
+  get('devices').append(button)
+}
+for(const button of modes)button.onclick=()=>{
+  mode=button.dataset.mode
+  slider.value=current.split
+  display()
+}
+for(const [id,direction] of [['prev',-1],['next',1]])get(id).onclick=()=>{
+  picker.selectedIndex=(picker.selectedIndex+direction+choices.length)%choices.length
+  show()
+}
+slider.oninput=display
+picker.onchange=show
+selectDevice(items[0].device)
+</script>
+</html>
