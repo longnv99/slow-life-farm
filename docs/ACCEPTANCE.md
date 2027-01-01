@@ -2,6 +2,10 @@
 
 [Quy trình QA](QUALITY_ASSURANCE.md) là gate chung về chức năng, hình, tương tác, hoạt ảnh, hiệu năng, tiện nghi, hồi quy, nền tảng và dữ liệu. [Roadmap](ROADMAP.md) nối từng bước với file và mã duy nhất. Các dải mã bao gồm hai đầu. Chỉ đóng gate khi có bằng chứng theo phạm vi. Chưa có bằng chứng ghi UNVERIFIED, không suy từ gate lịch sử.
 
+## 15 · Đà Lạt in Bloom
+
+[BL-01–07](../phases/15-dalat-in-bloom.md) nối VA-02 với chuyển mùa, nhà gỗ, bến câu và quầy nông sản. [Bằng chứng và giới hạn](evidence/15/README.md). Giữ QA-01–05 và PF-02/03 cho máy thật.
+
 ## Nguồn chính
 
 | Nhóm | Định nghĩa |

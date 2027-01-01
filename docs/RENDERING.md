@@ -1,5 +1,11 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## 15 · Đà Lạt in Bloom
+
+- [Bảy bụi](../src/render/terrainDetail.ts) chia sẻ dấu chân với bóng đất. Mỗi cành dùng một instance, cánh cận cảnh thu vào từng tâm và được lọc theo khoảng cách. Khi trái mùa chỉ vẽ thân lá, kể cả ở lượt bóng. Cúc dại dùng nhóm 1–5 cây, giữ vùng loại trừ của đường và bến.
+- [Các cụm riêng](../src/render/bloom/beds.ts) dùng lưới gộp theo vị trí, frustum và khoảng cách, đổ màu theo Lambert hai mặt. Mặt sau cánh nhận một phần ánh sáng chính. Không thêm đèn hay lượt render. Chuyển động và độ ướt dùng uniform của cây trong cùng cảnh. Giảm chuyển động ngừng cánh rơi và giảm gió theo thiết lập hiện có.
+- [Chuyển mùa](../src/render/bloom/seasons.ts) dùng UTC+7, nội suy trong khoảng nửa tháng hai phía ngày chuyển mùa. Từng bông co về gốc riêng. Dùng mốc môi trường, với Creative hoặc thời tiết quá cũ dùng ngày hiện tại. Bướm theo tâm hoa đang nở ngoài trời, rời chỗ khi sắp tàn. Không ghi gì vào nông trại.
+
 ## 14 · Cabin Overhaul
 
 - [Nội thất](../src/render/interior.ts) đổi màu, độ nhám và độ nổi trên các vật liệu dùng chung. [Rèm](../src/render/comfort.ts) giữ bóng nếp gấp trong màu đỉnh, tính lại pháp tuyến khi kéo. [Ánh sáng](../src/render/lighting.ts) tách đèn phòng, đầu giường và hiên. Đèn đầu giường dùng ánh hắt cục bộ trên đồ đạc và ván gỗ, không có bản đồ bóng riêng. [Than hồng](../src/render/hearth.ts) nguội dần sau khi tắt lửa.

@@ -63,6 +63,10 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### [15 · Đà Lạt in Bloom](../phases/15-dalat-in-bloom.md) · D175
+
+Nền `2a08f81` sau #60. [Ảnh đối chiếu, QA có lọc và chi phí](evidence/15/README.md). Development PARTIAL, Release UNVERIFIED. Chưa có P2 GPU và thiết bị cảm ứng thật. Không đổi world v8.
+
 ### [14 · Cabin Overhaul](../phases/14-cabin-overhaul.md) · D173
 
 [D174](DECISIONS.md#d174) sau khi gộp #59 vào `7014d0f` chuyển công tắc, rèm và kính sang thao tác trực tiếp, bỏ phối màu và chỉ cho dùng dụng cụ nông trại ngoài nhà. [Ảnh, clip, QA và số đo](evidence/14/direct/README.md).

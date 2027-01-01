@@ -1,5 +1,9 @@
 # Known issues
 
+## D175 · BL-07 · PARTIAL
+
+[Hình và số đo](evidence/15/README.md) dùng Chromium SwiftShader. Một số nhánh mỏng khi nhìn ngang atlas, lá và hoa nhỏ mất chi tiết từ xa trên Low. Người kiểm phần cứng cần đối chiếu tuyến hiên–bến trên GPU mục tiêu, Android/iOS và chuyển Auto khi đi giữa các cụm trước khi xét merge. Không dùng số đo giả lập để đóng PF-02/03.
+
 ## D173 · Cabin Overhaul · PARTIAL
 
 - [D174](evidence/14/direct/README.md) đã bỏ menu cũ và sửa khung chọn xuyên qua rèm. Cần thử độ dễ nhắm khi hai công tắc sát nhau trên điện thoại thật. Khi đang ngồi phải đứng lên để chỉnh rèm. Đèn phòng và đèn đầu giường đã gạt tay trở về tự động vào phiên mới.
