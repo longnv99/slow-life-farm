@@ -1,0 +1,580 @@
+{
+  "mobile-V2": [
+    {
+      "pose": "path",
+      "sameCamera": true,
+      "rgbMAE": 0.874,
+      "p95": 3.0,
+      "draw": [
+        36,
+        34
+      ],
+      "triangles": [
+        540227,
+        540227
+      ]
+    },
+    {
+      "pose": "head",
+      "sameCamera": true,
+      "rgbMAE": 0.983,
+      "p95": 4.0,
+      "draw": [
+        76,
+        75
+      ],
+      "triangles": [
+        714993,
+        714993
+      ]
+    },
+    {
+      "pose": "porch",
+      "sameCamera": true,
+      "rgbMAE": 1.297,
+      "p95": 4.0,
+      "draw": [
+        89,
+        90
+      ],
+      "triangles": [
+        706627,
+        706805
+      ]
+    },
+    {
+      "pose": "close",
+      "sameCamera": true,
+      "rgbMAE": 3.04,
+      "p95": 10.0,
+      "draw": [
+        76,
+        73
+      ],
+      "triangles": [
+        693213,
+        693035
+      ]
+    },
+    {
+      "pose": "pansy",
+      "sameCamera": true,
+      "rgbMAE": 0.818,
+      "p95": 3.0,
+      "draw": [
+        43,
+        42
+      ],
+      "triangles": [
+        543051,
+        536251
+      ]
+    },
+    {
+      "pose": "fuchsia",
+      "sameCamera": true,
+      "rgbMAE": 0.679,
+      "p95": 3.0,
+      "draw": [
+        36,
+        33
+      ],
+      "triangles": [
+        520581,
+        513633
+      ]
+    },
+    {
+      "pose": "rose",
+      "sameCamera": true,
+      "rgbMAE": 0.822,
+      "p95": 3.0,
+      "draw": [
+        82,
+        81
+      ],
+      "triangles": [
+        684253,
+        684253
+      ]
+    },
+    {
+      "pose": "ferns",
+      "sameCamera": true,
+      "rgbMAE": 4.792,
+      "p95": 21.0,
+      "draw": [
+        39,
+        40
+      ],
+      "triangles": [
+        521029,
+        524501
+      ]
+    },
+    {
+      "pose": "cherrywide",
+      "sameCamera": true,
+      "rgbMAE": 3.083,
+      "p95": 9.0,
+      "draw": [
+        59,
+        58
+      ],
+      "triangles": [
+        530421,
+        530427
+      ]
+    },
+    {
+      "pose": "jacwide",
+      "sameCamera": true,
+      "rgbMAE": 2.97,
+      "p95": 10.0,
+      "draw": [
+        49,
+        48
+      ],
+      "triangles": [
+        572843,
+        572845
+      ]
+    },
+    {
+      "pose": "grass",
+      "sameCamera": true,
+      "rgbMAE": 3.019,
+      "p95": 13.0,
+      "draw": [
+        37,
+        37
+      ],
+      "triangles": [
+        469094,
+        469094
+      ]
+    },
+    {
+      "pose": "dry",
+      "sameCamera": true,
+      "rgbMAE": 0.997,
+      "p95": 4.0,
+      "draw": [
+        72,
+        72
+      ],
+      "triangles": [
+        625365,
+        625367
+      ]
+    },
+    {
+      "pose": "straw",
+      "sameCamera": true,
+      "rgbMAE": 1.752,
+      "p95": 6.0,
+      "draw": [
+        35,
+        34
+      ],
+      "triangles": [
+        448751,
+        448751
+      ]
+    },
+    {
+      "pose": "wild",
+      "sameCamera": true,
+      "rgbMAE": 2.164,
+      "p95": 7.0,
+      "draw": [
+        39,
+        38
+      ],
+      "triangles": [
+        524321,
+        524317
+      ]
+    },
+    {
+      "pose": "fence",
+      "sameCamera": true,
+      "rgbMAE": 1.97,
+      "p95": 6.0,
+      "draw": [
+        24,
+        24
+      ],
+      "triangles": [
+        423797,
+        423797
+      ]
+    },
+    {
+      "pose": "cosmos",
+      "sameCamera": true,
+      "rgbMAE": 2.083,
+      "p95": 6.0,
+      "draw": [
+        33,
+        32
+      ],
+      "triangles": [
+        453759,
+        453757
+      ]
+    },
+    {
+      "pose": "gerb",
+      "sameCamera": true,
+      "rgbMAE": 1.79,
+      "p95": 5.0,
+      "draw": [
+        38,
+        37
+      ],
+      "triangles": [
+        465673,
+        465673
+      ]
+    },
+    {
+      "pose": "lilies",
+      "sameCamera": true,
+      "rgbMAE": 1.195,
+      "p95": 4.0,
+      "draw": [
+        33,
+        33
+      ],
+      "triangles": [
+        456311,
+        456313
+      ]
+    },
+    {
+      "pose": "cabin",
+      "sameCamera": true,
+      "rgbMAE": 1.057,
+      "p95": 4.0,
+      "draw": [
+        61,
+        59
+      ],
+      "triangles": [
+        603984,
+        603984
+      ]
+    },
+    {
+      "pose": "returning",
+      "sameCamera": true,
+      "rgbMAE": 2.785,
+      "p95": 8.0,
+      "draw": [
+        81,
+        80
+      ],
+      "triangles": [
+        684206,
+        684204
+      ]
+    },
+    {
+      "pose": "dock",
+      "sameCamera": true,
+      "rgbMAE": 2.639,
+      "p95": 8.0,
+      "draw": [
+        22,
+        22
+      ],
+      "triangles": [
+        335733,
+        335733
+      ]
+    },
+    {
+      "pose": "nov",
+      "sameCamera": true,
+      "rgbMAE": 1.842,
+      "p95": 6.0,
+      "draw": [
+        35,
+        33
+      ],
+      "triangles": [
+        494610,
+        494608
+      ]
+    },
+    {
+      "pose": "daisy",
+      "sameCamera": true,
+      "rgbMAE": 2.302,
+      "p95": 8.0,
+      "draw": [
+        36,
+        35
+      ],
+      "triangles": [
+        570588,
+        570590
+      ]
+    }
+  ],
+  "desktop-V5": [
+    {
+      "pose": "path",
+      "sameCamera": true,
+      "rgbMAE": 2.583,
+      "p95": 9.0,
+      "draw": [
+        38,
+        36
+      ],
+      "triangles": [
+        582112,
+        582112
+      ]
+    },
+    {
+      "pose": "head",
+      "sameCamera": true,
+      "rgbMAE": 2.816,
+      "p95": 13.0,
+      "draw": [
+        68,
+        68
+      ],
+      "triangles": [
+        750428,
+        750428
+      ]
+    },
+    {
+      "pose": "porch",
+      "sameCamera": true,
+      "rgbMAE": 2.383,
+      "p95": 8.0,
+      "draw": [
+        91,
+        91
+      ],
+      "triangles": [
+        756986,
+        756986
+      ]
+    },
+    {
+      "pose": "ferns",
+      "sameCamera": true,
+      "rgbMAE": 5.623,
+      "p95": 25.0,
+      "draw": [
+        45,
+        44
+      ],
+      "triangles": [
+        585061,
+        585061
+      ]
+    },
+    {
+      "pose": "cherrywide",
+      "sameCamera": true,
+      "rgbMAE": 3.44,
+      "p95": 13.0,
+      "draw": [
+        60,
+        60
+      ],
+      "triangles": [
+        569979,
+        569981
+      ]
+    },
+    {
+      "pose": "jacwide",
+      "sameCamera": true,
+      "rgbMAE": 3.336,
+      "p95": 12.0,
+      "draw": [
+        44,
+        42
+      ],
+      "triangles": [
+        541095,
+        541109
+      ]
+    },
+    {
+      "pose": "grass",
+      "sameCamera": true,
+      "rgbMAE": 3.806,
+      "p95": 20.0,
+      "draw": [
+        41,
+        40
+      ],
+      "triangles": [
+        503381,
+        503383
+      ]
+    },
+    {
+      "pose": "dry",
+      "sameCamera": true,
+      "rgbMAE": 1.156,
+      "p95": 4.0,
+      "draw": [
+        59,
+        59
+      ],
+      "triangles": [
+        593275,
+        593275
+      ]
+    },
+    {
+      "pose": "straw",
+      "sameCamera": true,
+      "rgbMAE": 1.766,
+      "p95": 6.0,
+      "draw": [
+        35,
+        34
+      ],
+      "triangles": [
+        475397,
+        475397
+      ]
+    },
+    {
+      "pose": "wild",
+      "sameCamera": true,
+      "rgbMAE": 2.303,
+      "p95": 8.0,
+      "draw": [
+        30,
+        29
+      ],
+      "triangles": [
+        459977,
+        459977
+      ]
+    },
+    {
+      "pose": "fence",
+      "sameCamera": true,
+      "rgbMAE": 1.995,
+      "p95": 6.0,
+      "draw": [
+        25,
+        25
+      ],
+      "triangles": [
+        474639,
+        474639
+      ]
+    },
+    {
+      "pose": "cosmos",
+      "sameCamera": true,
+      "rgbMAE": 2.577,
+      "p95": 8.0,
+      "draw": [
+        38,
+        37
+      ],
+      "triangles": [
+        508873,
+        508873
+      ]
+    },
+    {
+      "pose": "gerb",
+      "sameCamera": true,
+      "rgbMAE": 1.741,
+      "p95": 5.0,
+      "draw": [
+        40,
+        39
+      ],
+      "triangles": [
+        513935,
+        513935
+      ]
+    },
+    {
+      "pose": "lilies",
+      "sameCamera": true,
+      "rgbMAE": 1.861,
+      "p95": 6.0,
+      "draw": [
+        34,
+        34
+      ],
+      "triangles": [
+        514951,
+        514951
+      ]
+    },
+    {
+      "pose": "cabin",
+      "sameCamera": true,
+      "rgbMAE": 2.045,
+      "p95": 6.0,
+      "draw": [
+        61,
+        59
+      ],
+      "triangles": [
+        659401,
+        663163
+      ]
+    },
+    {
+      "pose": "dock",
+      "sameCamera": true,
+      "rgbMAE": 4.164,
+      "p95": 16.0,
+      "draw": [
+        23,
+        23
+      ],
+      "triangles": [
+        349357,
+        349345
+      ]
+    },
+    {
+      "pose": "nov",
+      "sameCamera": true,
+      "rgbMAE": 2.528,
+      "p95": 9.0,
+      "draw": [
+        37,
+        35
+      ],
+      "triangles": [
+        525829,
+        525829
+      ]
+    },
+    {
+      "pose": "daisy",
+      "sameCamera": true,
+      "rgbMAE": 2.232,
+      "p95": 9.0,
+      "draw": [
+        41,
+        39
+      ],
+      "triangles": [
+        628811,
+        628823
+      ]
+    }
+  ]
+}

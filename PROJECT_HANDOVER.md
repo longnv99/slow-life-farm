@@ -2,7 +2,7 @@
 
 ## D175 · Phase 15 · Đà Lạt in Bloom
 
-[Phạm vi BL-01–07](phases/15-dalat-in-bloom.md) · [Ảnh, QA và so sánh](docs/evidence/15/README.md). Từ hiên nhìn xuống bến, xem cột bên ghế, đi theo nhánh nhà kính hoặc kho. Cây nở theo lịch Đà Lạt. Vị trí, tương tác, save v8 và đồng hồ nông trại giữ nguyên. Development PARTIAL, Release UNVERIFIED. Cần kiểm P2 và điện thoại thật.
+[Phạm vi BL-01–07](phases/15-dalat-in-bloom.md) · [Ảnh, QA và so sánh](docs/evidence/15/README.md). Từ hiên nhìn xuống bến, xem cột bên ghế, đi theo nhánh nhà kính hoặc kho. Cây nở theo lịch Đà Lạt. Vị trí, tương tác, save v8 và đồng hồ nông trại giữ nguyên. Development PARTIAL, Release UNVERIFIED. [D176 · Tối ưu hiển thị và tải](docs/evidence/15/optimization/README.md). Chủ dự án cho phép xét merge riêng với kiểm thử trên Cloud. Chưa xác minh P2 và điện thoại thật cho phát hành.
 
 ## D174 · Điều khiển nhà gỗ
 

@@ -65,7 +65,7 @@
 
 ### [15 · Đà Lạt in Bloom](../phases/15-dalat-in-bloom.md) · D175
 
-Nền `2a08f81` sau #60. [Ảnh đối chiếu, QA có lọc và chi phí](evidence/15/README.md). Development PARTIAL, Release UNVERIFIED. Chưa có P2 GPU và thiết bị cảm ứng thật. Không đổi world v8.
+Nền `2a08f81` sau #60. [Ảnh đối chiếu, QA có lọc và chi phí](evidence/15/README.md). Development PARTIAL, Release UNVERIFIED. Không đổi world v8. [Tối ưu sau phản hồi #61](evidence/15/optimization/README.md) · D176. P2 GPU và cảm ứng thật còn thiếu cho phát hành.
 
 ### [14 · Cabin Overhaul](../phases/14-cabin-overhaul.md) · D173
 

@@ -12,4 +12,4 @@ Phạm vi chủ dự án giao sau #60 trên `2a08f81`. Kế thừa thực vật 
 | BL-06 | Kiểm gió, mưa, sương, ánh sáng ngược, cánh rơi, bướm và giảm chuyển động. Không thêm trạng thái phải lưu. |
 | BL-07 | Giữ lối đi, tương tác và điểm câu. Đối chiếu ảnh và chi phí máy tính, mobile Low, các cự ly và điều kiện sáng. P2 tuyến porch theo ngân sách. |
 
-Chỉ kiểm vùng thay đổi và luồng liên quan VA-02, WORLD-04, W01–08, G01 và tương tác bướm. Cần bằng chứng máy thật và CI trước khi cân nhắc gộp. Không thay các gate đã mở.
+Chỉ kiểm vùng thay đổi và luồng liên quan VA-02, WORLD-04, W01–08, G01 và tương tác bướm. Theo [D176](../docs/DECISIONS.md#d176), chủ dự án cho phép gộp sau khi duyệt thay đổi trên Cloud và CI đạt. Phần cứng vẫn cần kiểm trước phát hành. Không thay các gate đã mở.

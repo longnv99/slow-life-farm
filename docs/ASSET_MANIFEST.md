@@ -15,7 +15,7 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 ## 15 · Đà Lạt in Bloom
 
-[Hoa và cây mới](../src/render/bloom/) dùng lưới dựng bằng mã, màu đỉnh và hai atlas CanvasTexture tự vẽ khi dựng cảnh. Atlas cây 512 × 512 dùng chung hai loài, cỏ hồng 512 × 256, khoảng 2 MiB RGBA8 kể cả mip. [Cẩm tú cầu và cúc dại](../src/render/flowers.ts) dùng mesh instanced. Không có ảnh ngoài đóng gói, không thêm dependency hoặc request ảnh. [Nguồn quan sát](evidence/15/README.md#tham-khảo).
+[Hoa và cây mới](../src/render/bloom/) dùng lưới dựng bằng mã, màu đỉnh và hai atlas CanvasTexture tự vẽ khi dựng cảnh. Atlas cây 512 × 512 dùng chung hai loài, cỏ hồng 512 × 256, khoảng 2 MiB RGBA8 kể cả mip. [Cẩm tú cầu và cúc dại](../src/render/flowers.ts) dùng mesh instanced. [D176](evidence/15/optimization/README.md) giữ nguyên hai atlas, dùng FP16 cho màu và thuộc tính chuyển động của các cụm, SNORM16 cho pháp tuyến. Không có ảnh ngoài đóng gói, không thêm dependency hoặc request ảnh. [Nguồn quan sát](evidence/15/README.md#tham-khảo).
 
 ## 14 · Cabin Overhaul
 

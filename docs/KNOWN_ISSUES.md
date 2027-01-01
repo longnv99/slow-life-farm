@@ -2,7 +2,7 @@
 
 ## D175 · BL-07 · PARTIAL
 
-[Hình và số đo](evidence/15/README.md) dùng Chromium SwiftShader. Một số nhánh mỏng khi nhìn ngang atlas, lá và hoa nhỏ mất chi tiết từ xa trên Low. Người kiểm phần cứng cần đối chiếu tuyến hiên–bến trên GPU mục tiêu, Android/iOS và chuyển Auto khi đi giữa các cụm trước khi xét merge. Không dùng số đo giả lập để đóng PF-02/03.
+[Hình và số đo](evidence/15/README.md) dùng Chromium SwiftShader. Một số nhánh mỏng khi nhìn ngang atlas, lá và hoa nhỏ mất chi tiết từ xa trên Low. Người kiểm phần cứng cần đối chiếu tuyến hiên–bến trên GPU mục tiêu, Android/iOS và chuyển Auto khi đi giữa các cụm trước khi phát hành. [D176](evidence/15/optimization/README.md) cho phép xét merge riêng. Không dùng số đo giả lập để đóng PF-02/03.
 
 ## D173 · Cabin Overhaul · PARTIAL
 

@@ -1,5 +1,7 @@
 # Phase 15 · Đà Lạt in Bloom
 
+> [Đo lại sau tối ưu · D176](optimization/README.md) ghi kết quả mới và quyết định về phần cứng. Các số liệu và trạng thái bên dưới thuộc lượt đầu của PR #61.
+
 [BL-01–07](../../../phases/15-dalat-in-bloom.md) · `2a08f81` (#60) → `22e9013`. **Development PARTIAL · Release UNVERIFIED**. Giữ PR mở để kiểm P2, thiết bị thật và thẩm mỹ. Không thay mô phỏng, dữ liệu tương tác, điều kiện câu, schema v8, thời gian tích lũy hay thuật toán lưu. Không chạy hồi quy toàn dự án.
 
 ## Cùng góc nhìn

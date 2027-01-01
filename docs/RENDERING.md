@@ -2,6 +2,8 @@
 
 ## 15 · Đà Lạt in Bloom
 
+[D176](evidence/15/optimization/README.md) ghép 12 cụm thành 8 lưới. Hai phần của mỗi cặp có khoảng chỉ số liền nhau, cắt riêng theo khoảng cách và frustum khi vẽ gương và camera chính. Mỗi phần giữ thông số độ ướt và tầm nhìn riêng. Vị trí, trục thu cánh và UV giữ float32. Ba lưới instanced dùng chung shader. Bắt đầu tải texture khi mở cảnh và vẽ atlas trong hàng đợi khởi tạo.
+
 - [Bảy bụi](../src/render/terrainDetail.ts) chia sẻ dấu chân với bóng đất. Mỗi cành dùng một instance, cánh cận cảnh thu vào từng tâm và được lọc theo khoảng cách. Khi trái mùa chỉ vẽ thân lá, kể cả ở lượt bóng. Cúc dại dùng nhóm 1–5 cây, giữ vùng loại trừ của đường và bến.
 - [Các cụm riêng](../src/render/bloom/beds.ts) dùng lưới gộp theo vị trí, frustum và khoảng cách, đổ màu theo Lambert hai mặt. Mặt sau cánh nhận một phần ánh sáng chính. Không thêm đèn hay lượt render. Chuyển động và độ ướt dùng uniform của cây trong cùng cảnh. Giảm chuyển động ngừng cánh rơi và giảm gió theo thiết lập hiện có.
 - [Chuyển mùa](../src/render/bloom/seasons.ts) dùng UTC+7, nội suy trong khoảng nửa tháng hai phía ngày chuyển mùa. Từng bông co về gốc riêng. Dùng mốc môi trường, với Creative hoặc thời tiết quá cũ dùng ngày hiện tại. Bướm theo tâm hoa đang nở ngoài trời, rời chỗ khi sắp tàn. Không ghi gì vào nông trại.

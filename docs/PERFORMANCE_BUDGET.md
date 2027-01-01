@@ -2,7 +2,7 @@
 
 ## 15 · Chi phí cảnh quan Đà Lạt
 
-[Hiên tháng 12 và tháng 6](evidence/15/README.md) trên SwiftShader. Ở tháng 12, số tam giác trung bình giảm nhưng draw tăng và RAM cuối lượt Vừa tăng 78 MiB. P2 porch trên GPU đích còn thiếu. Giữ nguyên ngân sách.
+[Hiên tháng 12 và tháng 6](evidence/15/README.md) trên SwiftShader. Ở tháng 12, số tam giác trung bình giảm nhưng draw tăng và RAM cuối lượt Vừa tăng 78 MiB. [Đo lại sau tối ưu](evidence/15/optimization/README.md) so với đầu PR #61, tách bộ đệm và PSS sau thu gom rác. P2 porch trên GPU đích còn thiếu. Giữ nguyên ngân sách.
 
 ## 13.6 · Chi phí ở biển, bến và công trình
 
