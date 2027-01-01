@@ -1,0 +1,400 @@
+[
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/graphics.test.ts"
+      ],
+      "name": "VA-02",
+      "projects": []
+    },
+    "checks": {
+      "static": "FAIL"
+    },
+    "ms": 761,
+    "result": "FAIL",
+    "error": "docs/evidence/15/README.md missing"
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/butterflies.test.ts"
+      ],
+      "name": "13.3 butterflies",
+      "projects": []
+    },
+    "checks": {
+      "static": "FAIL"
+    },
+    "ms": 662,
+    "result": "FAIL",
+    "error": "Blocked by previous static failure"
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/world.test.ts"
+      ],
+      "name": "walking from the porch",
+      "projects": []
+    },
+    "checks": {
+      "static": "FAIL"
+    },
+    "ms": 746,
+    "result": "FAIL",
+    "error": "Blocked by previous static failure"
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/world.test.ts"
+      ],
+      "name": "targeting every outdoor",
+      "projects": []
+    },
+    "checks": {
+      "static": "FAIL"
+    },
+    "ms": 716,
+    "result": "FAIL",
+    "error": "Blocked by previous static failure"
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/surroundings.test.ts"
+      ],
+      "name": "W01 rustles",
+      "projects": []
+    },
+    "checks": {
+      "static": "FAIL"
+    },
+    "ms": 870,
+    "result": "FAIL",
+    "error": "Blocked by previous static failure"
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/fishing.test.ts"
+      ],
+      "name": "G01 WORLD-04",
+      "projects": []
+    },
+    "checks": {
+      "static": "FAIL"
+    },
+    "ms": 870,
+    "result": "FAIL",
+    "error": "Blocked by previous static failure"
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/birds.test.ts"
+      ],
+      "name": "first bare branch",
+      "projects": []
+    },
+    "checks": {
+      "static": "FAIL"
+    },
+    "ms": 1007,
+    "result": "FAIL",
+    "error": "Blocked by previous static failure"
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/cat-navigation.test.ts"
+      ],
+      "name": "Bug butterfly",
+      "projects": []
+    },
+    "checks": {
+      "static": "FAIL"
+    },
+    "ms": 677,
+    "result": "FAIL",
+    "error": "Blocked by previous static failure"
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/graphics.test.ts"
+      ],
+      "name": "VA-02",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "PASS"
+    },
+    "ms": 6209,
+    "result": "PASS",
+    "units": {
+      "passed": 14,
+      "failed": 0
+    },
+    "names": [
+      "VA-02 wind and placement tracks wind direction, reduced motion, jump height and recovery without moving the player",
+      "VA-02 wind and placement keeps final daisy positions clear of paths, bodies and the pier, low=true",
+      "VA-02 wind and placement keeps final daisy positions clear of paths, bodies and the pier, low=false",
+      "VA-02 BLOOM-15 uses the Đà Lạt calendar across leap days and the year seam",
+      "VA-02 BLOOM-15 keeps stems, perches, path clearance and culling stable, low=true",
+      "VA-02 BLOOM-15 keeps stems, perches, path clearance and culling stable, low=false",
+      "VA-02 flowers returns the correct petals, tint and roots after walking both ways, low=true",
+      "VA-02 flowers returns the correct petals, tint and roots after walking both ways, low=false",
+      "VA-02 flowers keeps the existing display, pot and tray footprints",
+      "VA-02 grass keeps roots clear and buffers static across two-way culling, low=true",
+      "VA-02 grass keeps roots clear and buffers static across two-way culling, low=false",
+      "VA-02 pines preserves every proxy through LOD changes and returns at low=false",
+      "VA-02 pines preserves every proxy through LOD changes and returns at low=true",
+      "VA-02 pines keeps primary shoots aligned between levels and leaves lower stems clear"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/butterflies.test.ts"
+      ],
+      "name": "13.3 butterflies",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "FAIL"
+    },
+    "ms": 3286,
+    "result": "FAIL",
+    "error": "expected 1.518353819847107 to be close to 0.3, received difference is 1.218353819847107, but expected 0.005",
+    "units": {
+      "passed": 12,
+      "failed": 1
+    },
+    "names": [
+      "13.3 butterflies BLOOM-15 only settles on open flowers, then leaves when petals drop",
+      "13.3 butterflies rests on a real flower, rises away from the player and leaves a quiet interval on Low",
+      "13.3 butterflies keeps the approach response but softens the retreat with Reduce Motion",
+      "13.3 butterflies Auto quality keeps a reordered daisy and follows its shorter Low crown",
+      "13.3 butterflies Auto quality lifts off a missing flower, fades and visits again when the meadow returns",
+      "13.3 butterflies Bug follows the actual butterfly outside the lens, then narrowly misses it on Low",
+      "13.3 butterflies Bug yields to player during the approach without snapping back",
+      "13.3 butterflies Bug yields to cancel during the approach without snapping back",
+      "13.3 butterflies Bug yields to rain during the approach without snapping back",
+      "13.3 butterflies Bug yields to Auto during the approach without snapping back",
+      "13.3 butterflies Bug watches under Reduce Motion without redirecting flight or claiming a reused slot",
+      "13.3 butterflies Bug passing close to an unselected butterfly prompts an ordinary takeoff",
+      "13.3 butterflies reuses one bounded draw, fades with weather and respects paused and reversed views"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/butterflies.test.ts"
+      ],
+      "name": "13.3 butterflies",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "PASS"
+    },
+    "ms": 3605,
+    "result": "PASS",
+    "units": {
+      "passed": 13,
+      "failed": 0
+    },
+    "names": [
+      "13.3 butterflies BLOOM-15 only settles on open flowers, then leaves when petals drop",
+      "13.3 butterflies rests on a real flower, rises away from the player and leaves a quiet interval on Low",
+      "13.3 butterflies keeps the approach response but softens the retreat with Reduce Motion",
+      "13.3 butterflies Auto quality keeps a reordered daisy and follows its shorter Low crown",
+      "13.3 butterflies Auto quality lifts off a missing flower, fades and visits again when the meadow returns",
+      "13.3 butterflies Bug follows the actual butterfly outside the lens, then narrowly misses it on Low",
+      "13.3 butterflies Bug yields to player during the approach without snapping back",
+      "13.3 butterflies Bug yields to cancel during the approach without snapping back",
+      "13.3 butterflies Bug yields to rain during the approach without snapping back",
+      "13.3 butterflies Bug yields to Auto during the approach without snapping back",
+      "13.3 butterflies Bug watches under Reduce Motion without redirecting flight or claiming a reused slot",
+      "13.3 butterflies Bug passing close to an unselected butterfly prompts an ordinary takeoff",
+      "13.3 butterflies reuses one bounded draw, fades with weather and respects paused and reversed views"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/world.test.ts"
+      ],
+      "name": "walking from the porch",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "PASS"
+    },
+    "ms": 2339,
+    "result": "PASS",
+    "units": {
+      "passed": 16,
+      "failed": 0
+    },
+    "names": [
+      "walking from the porch Nhà gỗ in less than a minute",
+      "walking from the porch Bến câu in less than a minute",
+      "walking from the porch Vườn rau in less than a minute",
+      "walking from the porch Nhà kính in less than a minute",
+      "walking from the porch Sân gà in less than a minute",
+      "walking from the porch Kho dụng cụ in less than a minute",
+      "walking from the porch Quầy ven đường in less than a minute",
+      "walking from the porch Đồng cỏ in less than a minute",
+      "walking from the porch Ghế ven hồ in less than a minute",
+      "walking from the porch keeps the center of each marked path open",
+      "walking from the porch 13.4 stops long steps and touch movement at the window ivy rim",
+      "walking from the porch 13.4 keeps the tea table approach and the porch route to the door open",
+      "walking from the porch allows a full circuit of the shoreline in both directions",
+      "walking from the porch leaves a continuous casting corridor 3 to 25 m from the pier",
+      "walking from the porch keeps the player on land or deck and within the four world edges",
+      "walking from the porch slides across a wall, even during long steps and jumps"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/world.test.ts"
+      ],
+      "name": "targeting every outdoor",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "PASS"
+    },
+    "ms": 2094,
+    "result": "PASS",
+    "units": {
+      "passed": 1,
+      "failed": 0
+    },
+    "names": [
+      "has stable unique IDs and allows targeting every outdoor and greenhouse plot"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/surroundings.test.ts"
+      ],
+      "name": "W01 rustles",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "PASS"
+    },
+    "ms": 2752,
+    "result": "PASS",
+    "units": {
+      "passed": 1,
+      "failed": 0
+    },
+    "names": [
+      "PB-06 W01 rustles only when moving close to a plant, with a cooldown"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/fishing.test.ts"
+      ],
+      "name": "G01 WORLD-04",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "PASS"
+    },
+    "ms": 2181,
+    "result": "PASS",
+    "units": {
+      "passed": 1,
+      "failed": 0
+    },
+    "names": [
+      "G01 WORLD-04 uses walkable lake edges, not cabin, airborne, railing or reverse casts"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/birds.test.ts"
+      ],
+      "name": "first bare branch",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "PASS"
+    },
+    "ms": 3256,
+    "result": "PASS",
+    "units": {
+      "passed": 1,
+      "failed": 0
+    },
+    "names": [
+      "13.3 sparrows uses the first bare branch of the actual host pine, outside the trunk"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/unit/cat-navigation.test.ts"
+      ],
+      "name": "Bug butterfly",
+      "projects": []
+    },
+    "checks": {
+      "static": "PASS",
+      "vitest": "PASS"
+    },
+    "ms": 2938,
+    "result": "PASS",
+    "units": {
+      "passed": 11,
+      "failed": 0
+    },
+    "names": [
+      "Bug butterfly follows one live perch, stalks, swipes and rests without another roll",
+      "Bug butterfly respects a blocked approach, a stale observation and a changed flower",
+      "Bug butterfly only watches with reduced motion and never follows through the player",
+      "Bug butterfly gives priority to call",
+      "Bug butterfly gives priority to feed",
+      "Bug butterfly gives priority to pet",
+      "Bug butterfly gives priority to rain",
+      "Bug butterfly gives priority to night",
+      "Bug butterfly gives priority to lost",
+      "Bug butterfly waits for the outdoor call and greeting before approaching a flower",
+      "Bug butterfly lets a missed roll pass without polling for another chance each tick"
+    ]
+  },
+  {
+    "selection": {
+      "suite": [
+        "tests/browser/surroundings.spec.ts"
+      ],
+      "name": "VA-02 W01 vertical clearance",
+      "projects": [
+        "chromium"
+      ]
+    },
+    "checks": {
+      "static": "PASS",
+      "build": "PASS"
+    },
+    "ms": 5092,
+    "result": "PASS"
+  }
+]

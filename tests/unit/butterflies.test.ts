@@ -1,3 +1,5 @@
+import { foliageUniforms } from '../../src/render/foliage'
+import { nectar, Patch } from '../../src/render/bloom/patch'
 import { Group, InstancedMesh, Matrix4, PerspectiveCamera, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { ButterflyPlay, playSeconds } from '../../src/companion/play'
@@ -51,6 +53,33 @@ function withBug() {
 }
 
 describe('13.3 butterflies',()=>{
+  it('BLOOM-15 only settles on open flowers, then leaves when petals drop',()=>{
+    const { f, mesh, advance, position, group }=fixture()
+    const foliage=foliageUniforms()
+    f.foliage=foliage
+    foliage.seasons.value.set(1,0,0,0)
+    const patch=new Patch()
+    patch.bloom('spring',new Vector3(.3,.8,-2),.5,.05)
+    nectar.set(f.world,patch.perches)
+    advance(30)
+    expect(mesh.count).toBe(0)
+    foliage.seasons.value.set(0,1,0,0)
+    // Whichever visitor returns first can still be mid-flight. Require
+    // a continuous half-second rest on the real tip within one full tour.
+    let perched=0
+    for(let i=0;i<450 && perched<15;i++) {
+      advance(1)
+      perched=mesh.count===1 && position().distanceTo(new Vector3(.3,.821,-2))<.002 ? perched+1 : 0
+    }
+    expect(perched).toBe(15)
+    expect(position().x).toBeCloseTo(.3)
+    expect(position().y).toBeCloseTo(.821)
+    foliage.seasons.value.set(0,0,0,1)
+    advance(90)
+    expect(mesh.count).toBe(0)
+    disposeScene(group,f.world)
+  })
+
   it('rests on a real flower, rises away from the player and leaves a quiet interval on Low',()=>{
     const { f, mesh, advance, position, group }=fixture()
     advance(30)

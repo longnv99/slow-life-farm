@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "session": "bloom15",
+  "base": "2a08f81f84cec17e6d8cff4ee62545ddd2741a88",
+  "head": "22e9013a22fe514df3e74432e3dda8720f570e90",
+  "source": "21a5a97c382f7f995ad4a485d7a9cbbeb69029f82f1acc74ac0592e8d036da96",
+  "tier": "T2",
+  "measurement": {
+    "tier": "P2",
+    "route": "porch",
+    "base": "2a08f81f84cec17e6d8cff4ee62545ddd2741a88",
+    "conditions": "bloom15"
+  },
+  "cases": [],
+  "checksum": "a772bd58a1f85db7a13f47660e6131ead6771f2d19891225d2cad60f7212cbe2"
+}

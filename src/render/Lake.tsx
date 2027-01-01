@@ -46,6 +46,7 @@ import { traces } from './traces'
 import { lanterns } from './lanterns'
 import { ivyAtlas } from './ivyAtlas'
 import { windowIvy } from './windowIvy'
+import { plantBeds } from './bloom/beds'
 import { breeze } from './breeze'
 import { terrain } from './terrain'
 import { nature } from './nature'
@@ -64,6 +65,11 @@ import type { FarmSession } from '../farm/session'
 import type { Wake } from '../world/wake'
 import type { RefObject } from 'react'
 import type { FarmAudio } from '../audio/farm'
+
+// Start both skins on entry to this lazy chunk, before the first Suspense
+// wait for the three binary models. View uses the same loader cache key.
+const skins = [catCoat,fishSkin]
+if (typeof document !== 'undefined') useLoader.preload(TextureLoader, skins)
 
 type Props = CameraOptions & {
   lens: Lens | null
@@ -103,7 +109,7 @@ function build(profile: Graphics, atmosphere: Atmosphere) {
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'), atmosphere)
   const field = terrain(air, profile.terrain, pending, roots, light.lanternLevels)
   const world = b.finish(field.moisture, field.contact, light)
-  const foliage = breeze(world, low), effects = traces(air,profile.level)
+  const foliage = breeze(world, low, plantBeds, pending), effects = traces(air,profile.level)
   const shore = createShore(maps.pine, light.highland, low)
   if (low) {
     for (const mesh of world.children) {
@@ -148,7 +154,7 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
   // world. A late suspense boundary would discard the expensive room build.
   const [mesh,coveData,models] = useLoader(FileLoader<ArrayBuffer>, [catMesh,coveMesh,studioMesh],
     loader => loader.setResponseType('arraybuffer'))
-  const [coat,atlas] = useLoader(TextureLoader, [catCoat,fishSkin])
+  const [coat,atlas] = useLoader(TextureLoader, skins)
   const gl = useThree((state) => state.gl)
   const requestDraw = useThree(state => state.invalidate)
   const { profile, reductions, onQuality } = props
@@ -377,6 +383,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const line = session.fishing
     let landing = 0
     const hidden = document.hidden
+    const weather = environment.read()
+    foliage.calendar(weather.mode==='creative' || weather.source==='stale' ? Date.now() : weather.sampledAtMs)
     if (!air.time) {
       air.sky.advance(environment.read(),0)
       air.rain = air.sky.value.rain

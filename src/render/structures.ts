@@ -1,3 +1,4 @@
+import { glassPot } from './bloom/garden'
 import { generator } from '../world/layout'
 import { chimney, entry } from '../world/cabin'
 import { facade, shell } from './shell'
@@ -523,18 +524,11 @@ export function structures(b: Batch) {
   for (const s of [-1, 1]) {
     for (let j = 0; j < 9; j++) b.board('#bd9463', 14 + s * 3.83, 0.13 + j * 0.27, 14, 0.09, 0.037, 7.9)
     for (let j = 0; j < 6; j++) {
-      const z = 10.64 + j * 1.33
+      const {x,y:potY,z} = glassPot(s,j)
       // Keep the base (2.25 m) above the head at jump apex (2.223 m).
       // The lower end of each bracket points inwards to the pot wall.
-      const potY = 2.36
       b.board('#6d836f', 14 + s * 3.82, potY+.16, z, 0.07, 0.51, 0.06, -0.76 * s)
-      b.put('pot', '#ac542e', 14 + s * 3.54, potY, z, 0.29, 0.22, 0.29)
-      for (let n = 0; n < 9; n++) {
-        const a = n*2.4+j*1.7, r = .038*Math.sqrt(n)
-        const w = 1.44+.23*Math.cos(a)
-        b.put('bloom', j%2 ? '#ffaf7a' : '#ef7278',14+s*3.54+Math.sin(a)*r,potY+.08,
-          z+Math.cos(a)*r,w,.79-.041*n+.05*Math.sin(a),w,n*.104,a)
-      }
+      b.put('pot', '#ac542e', x, potY, z, 0.29, 0.22, 0.29)
     }
   }
   for (let j = 0; j < 21; j++) b.board('#b79062', 14, 0.01, 10.2 + j * 0.37, 1.18, 0.026, 0.358)
@@ -716,14 +710,5 @@ function verandah(b:Batch) {
     for(const s of [-1,1]) b.put('box',iron,u+s*.138,2.673,-1.45,.015,.65,.015,0,0,s*.414)
     b.put('pot','#70452d',u,2.346,-1.45,.521,.222,.521)
     for(let j=0;j<4;j++) b.put('pot','#c68754',u,2.269+j*.051,-1.45,.431+j*.033,.025,.431+j*.033)
-    for (let i=-2;i<=2;i++) {
-      const a=i*.51, r=.24
-      b.put('bloom',i%2 ? '#fbd3c4':'#fff2dc',u+r*Math.sin(a),2.401,-1.45-r*Math.cos(a),.92,.56,.92,-.57,a)
-    }
-    for(let i=0;i<5;i++) {
-      const a=i*2.4
-      b.put('bush',i%3 ? '#ea85aa':'#fff3cd',u+.084*Math.sin(a),2.322,-1.45+.084*Math.cos(a),
-        .57,.351+.066*Math.cos(a*3),.57,0,a)
-    }
   }
 }

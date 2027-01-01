@@ -1,5 +1,9 @@
 # Ngân sách hiệu năng và giao thức đo
 
+## 15 · Chi phí cảnh quan Đà Lạt
+
+[Hiên tháng 12 và tháng 6](evidence/15/README.md) trên SwiftShader. Ở tháng 12, số tam giác trung bình giảm nhưng draw tăng và RAM cuối lượt Vừa tăng 78 MiB. [Đo lại sau tối ưu](evidence/15/optimization/README.md) so với đầu PR #61, tách bộ đệm và PSS sau thu gom rác. P2 porch trên GPU đích còn thiếu. Giữ nguyên ngân sách.
+
 ## 13.6 · Chi phí ở biển, bến và công trình
 
 [Bảng và dữ liệu từng góc](evidence/13.6/refinement/README.md) chỉ lấy bộ đếm lượt vẽ màn hình khi chụp QA trên SwiftShader. Có thêm hình học đai, chốt và dây, giảm số texture nhờ gộp biển. [Phần tăng riêng ở trụ đèn](evidence/13.6/dock-lamp/README.md) tính từ bản f407828, tách khỏi số so với main. Giữ nguyên ngân sách và nghĩa vụ đo trên máy thật.

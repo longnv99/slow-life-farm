@@ -6,7 +6,7 @@ import { landscapeLayer } from './graphics'
 import { foliageShader, foliageUniforms, type Foliage } from './foliage'
 import { generator, type Body } from '../world/layout'
 
-export type Pine = Pick<Body, 'x' | 'z' | 'h'>
+export type Pine = Pick<Body, 'x' | 'z' | 'h'> & { replaced?:boolean }
 const tau = Math.PI * 2
 const radial = (angle: number) => new Vector3(Math.sin(angle), 0, Math.cos(angle))
 const up = new Vector3(0, 1, 0)
@@ -341,6 +341,7 @@ function placements(trees: Pine[]) {
     matrix.scale(new Vector3(width, scale, width))
     matrix.setPosition(tree.x, 0, tree.z)
     const tint = new Color().setRGB(.84 + .32 * random(), .87 + .23 * random(), .77 + .35 * random())
+    if (tree.replaced) continue // keep the placement seed for all later trees
     groups[index]!.push({ ...tree, matrix, tint })
   }
   return groups

@@ -1003,3 +1003,15 @@ Sau PR #57, [cá trong bể](evidence/fishing-c/motion/README.md) chọn điểm
 Theo phản hồi sau PR #59, bỏ bảng phối màu, điều khiển đèn từ xa, nhóm Cửa sổ ở ghế và dấu ba chấm của thanh dụng cụ. Dùng tâm ngắm và bàn tay có sẵn cho công tắc, dây kéo đèn, rèm và kính. Ghế chỉ mở một danh sách đồ uống. Giữ Tiện ích ở góc trên để ẩn HUD, đặt lại góc nhìn hoặc vào toàn màn hình.
 
 Qua ngưỡng cửa, tạm cất dụng cụ và chỉ giữ máy ảnh ở thanh dưới. Chặn lệnh nông trại từ túi, phím số, cuộn chuột và cả lệnh chờ qua khung hình. Đi ra hiên trả lại dụng cụ cùng loại hạt. Lựa chọn vật liệu cũ vẫn đọc được trên thiết bị. Giữ nguyên bố cục bể cá và world v8. [QA theo thay đổi](evidence/14/direct/README.md) giữ Development PARTIAL và Release UNVERIFIED.
+
+<a id="d175"></a>
+### D175 · Đà Lạt in Bloom
+
+Chủ dự án giao [15](../phases/15-dalat-in-bloom.md) trong một phiên sau #60, chỉ QA phần thay đổi. Giảm viền cẩm tú cầu thành bảy bụi dọc bến. Thay phần nhìn của một cây thông tại khúc cua bằng phượng tím, giữ vùng va chạm cũ. Mai anh đào đứng giữa đá cạnh ghế bờ bắc. Hoa theo tháng Đà Lạt, độc lập tiến độ chơi. Giữ save và dependency. [Hồ sơ BL-01–07](evidence/15/README.md) tách số đo phần mềm khỏi P2 phần cứng. Development PARTIAL, Release UNVERIFIED. Không đóng gate trước.
+
+<a id="d176"></a>
+### D176 · Tối ưu Đà Lạt in Bloom
+
+Theo phản hồi trên [PR #61](https://github.com/longnv99/slow-life-farm/pull/61), chỉ kiểm phần ảnh hưởng. Chủ dự án cho phép đánh giá merge trên Cloud, bỏ qua các phép thử cần thiết bị thật. Giữ P2 porch, Android và iOS ở mức UNVERIFIED cho phát hành. Không thay các ngưỡng ngân sách.
+
+Ghép cặp một số cụm hoa theo vùng, dùng chung chương trình shader cho ba lưới instanced, nén thuộc tính màu và chuyển động, khởi tải đồng thời mô hình và hai texture. [Đối chứng từ d0d8b94](evidence/15/optimization/README.md).

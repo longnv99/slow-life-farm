@@ -13,6 +13,10 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 [Mã nguồn](../LICENSE) và [thành phần bên thứ ba](../THIRD_PARTY_NOTICES.md) có điều khoản riêng. Giấy phép trên không bao gồm các tệp khác trong cùng thư mục.
 
+## 15 · Đà Lạt in Bloom
+
+[Hoa và cây mới](../src/render/bloom/) dùng lưới dựng bằng mã, màu đỉnh và hai atlas CanvasTexture tự vẽ khi dựng cảnh. Atlas cây 512 × 512 dùng chung hai loài, cỏ hồng 512 × 256, khoảng 2 MiB RGBA8 kể cả mip. [Cẩm tú cầu và cúc dại](../src/render/flowers.ts) dùng mesh instanced. [D176](evidence/15/optimization/README.md) giữ nguyên hai atlas, dùng FP16 cho màu và thuộc tính chuyển động của các cụm, SNORM16 cho pháp tuyến. Không có ảnh ngoài đóng gói, không thêm dependency hoặc request ảnh. [Nguồn quan sát](evidence/15/README.md#tham-khảo).
+
 ## 14 · Cabin Overhaul
 
 - [D174](evidence/14/direct/README.md) thêm công tắc hổ phách trên [đế công tắc hiên](../src/render/fixtures.ts) và dây đồng ở [đèn đầu giường](../src/render/bedroom.ts). Hình học thủ tục, không thêm tệp tải, đèn hay texture. Giữ bảng màu và vải cũ trong bộ đọc tùy chọn thiết bị.

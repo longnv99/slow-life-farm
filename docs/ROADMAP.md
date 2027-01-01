@@ -2,6 +2,10 @@
 
 Đọc [handover](../PROJECT_HANDOVER.md), [tiến độ và bằng chứng](PROGRESS.md), [audit](PROJECT_AUDIT.md) và [gate](ACCEPTANCE.md). Thứ tự dưới đây là dependency triển khai. Mỗi lần chỉ thực hiện phần được giao và dừng. DONE của cha đòi mọi bước con và gate tích hợp. Một lượt kiểm toán tài liệu không mở phase gameplay.
 
+## Sau v1.0.0 · 15
+
+[Đà Lạt in Bloom](../phases/15-dalat-in-bloom.md) dùng nền 08, 09.2, 13.3, 13.6 và 14 sau #60. [BL-01–07](evidence/15/README.md) chỉ thay phần trình bày cảnh quan.
+
 ## Sau v1.0.0 · 14
 
 [Cabin Overhaul](../phases/14-cabin-overhaul.md) kế thừa 07A–D, 08, 11.7B/C, 13.1, 13.2, 13.6 và bể cá sau PR #58. [D173](DECISIONS.md#d173) giữ riêng lựa chọn nội thất, album và kho. [D174](DECISIONS.md#d174) bỏ menu phối màu và chỉ dùng dụng cụ nông trại ngoài nhà. Xem [phần còn phải kiểm](evidence/14/README.md).
