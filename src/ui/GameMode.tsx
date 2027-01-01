@@ -59,10 +59,10 @@ export function Gamepad() {
 
 type Props = {
   mode:ReturnType<typeof useGameMode>; back:()=>void; transfer:(()=>void)|undefined
-  home:boolean; saved:boolean; fullscreen:boolean; toggle:()=>void; screenError:boolean
+  cloud:(()=>void)|undefined; linked:boolean; home:boolean; saved:boolean; fullscreen:boolean; toggle:()=>void; screenError:boolean
 }
 
-export function GameMode({mode,back,transfer,home,saved,fullscreen,toggle,screenError}:Props) {
+export function GameMode({mode,back,transfer,cloud,linked,home,saved,fullscreen,toggle,screenError}:Props) {
   const {apple,standalone,installed,install,failed} = mode
   return <>
     <PanelTitle name="controls" title="Chế độ chơi game" back={back}/>
@@ -84,16 +84,16 @@ export function GameMode({mode,back,transfer,home,saved,fullscreen,toggle,screen
       </section>
       <section>
         <h3><Picture name="chest"/>{t('Chuyển nông trại')}</h3>
-        <p>{t('Ứng dụng và trình duyệt có thể lưu riêng.')}</p>
-        {!saved && <p>{t('Đã chơi trên trình duyệt? Nhập bản lưu trước khi chơi mới.')}</p>}
+        <p>{linked ? t('Lưu trên máy trước, tự đồng bộ khi có mạng.') :
+          t('Liên kết bằng mã để tự đồng bộ giữa Safari và ứng dụng.')}</p>
         {saved && standalone && home && <p>{t('Đã có nông trại. Chọn Tiếp tục để chơi.')}</p>}
-        {saved && !standalone && !installed &&
-          <p>{t('Xuất bản lưu trước khi cài. Nếu ứng dụng chưa có nông trại, hãy nhập tệp JSON.')}</p>}
         <p>{t('Tệp JSON chỉ mang theo tiến trình, không gồm ảnh và cài đặt.')}</p>
       </section>
     </div>
     <div className="mode-buttons">
-      {transfer && <button data-return="transfer" onClick={transfer} className={apple || standalone ? 'primary' : ''}>
+      {cloud && <button data-return="cloud" className="primary" onClick={cloud}>
+        {t('Liên kết nông trại')}</button>}
+      {transfer && <button data-return="transfer" onClick={transfer}>
         {saved ? t('Chuyển nông trại') : t('Nhập bản lưu')}
       </button>}
       {install && <button onClick={install}>{t('Cài Slow Life')}</button>}

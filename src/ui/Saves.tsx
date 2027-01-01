@@ -1,3 +1,4 @@
+import type { CloudSync } from '../persistence/cloud'
 import { NavIcon } from './cozy/Controls'
 import { t, display, number } from './i18n/messages'
 import { locale } from './i18n/locale'
@@ -24,7 +25,7 @@ export function saveFailure(session: FarmSession) {
   return 'Không ghi được thay đổi. Xuất bản đang mở trước khi kiểm tra dung lượng hoặc thẻ khác.'
 }
 
-function Summary({ data, label, date }: { data: Farm; label: string; date?: number | undefined }) {
+export function Summary({ data, label, date }: { data: Farm; label: string; date?: number | undefined }) {
   return <div className="save-summary">
     <b>{display(label)}</b>
     {date !== undefined && <span>{display(new Date(date).toLocaleString(locale))}</span>}
@@ -33,7 +34,7 @@ function Summary({ data, label, date }: { data: Farm; label: string; date?: numb
     {data.pendingCatch && <b>{t("Có cá chờ quyết định")}</b>}
   </div>
 }
-export function Saves({ session, back, transfer=false }: { session: FarmSession; back: () => void; transfer?:boolean }) {
+export function Saves({ session, cloud, back, transfer=false }: { session: FarmSession; cloud?:CloudSync; back: () => void; transfer?:boolean }) {
   const [choice, setChoice] = useState<Choice>()
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
@@ -84,6 +85,13 @@ export function Saves({ session, back, transfer=false }: { session: FarmSession;
       running.current = false
       setBusy(false)
     }
+  }
+  function restoreCloud() {
+    void run(async()=>{
+      const copy = await cloud?.backup()
+      if (!copy) return setMessage('Chưa có bản sao này.')
+      setChoice({...copy,source:'Sao lưu đồng bộ',title:'Khôi phục bản sao lưu đồng bộ?'})
+    })
   }
   function restore(checkpoint: boolean) {
     void run(async () => {
@@ -211,6 +219,8 @@ export function Saves({ session, back, transfer=false }: { session: FarmSession;
               <button data-source="checkpoint" disabled={busy} className="quiet" onClick={() => restore(true)}>
                 {t("Bản trước khi thay thế")}
               </button></div>
+              {cloud?.hasBackup && <button data-source="cloud" disabled={busy} onClick={restoreCloud}>
+                {t('Sao lưu đồng bộ')}</button>}
               <button
                 data-source="new"
                 disabled={busy}

@@ -1,5 +1,9 @@
 # Known issues
 
+## D179 · Chuyển ứng dụng trên iOS · UNVERIFIED
+
+iOS có thể dừng trang trước khi gửi xong. Chờ **Đã đồng bộ** trước khi chuyển. Dữ liệu đã ghi trên máy sẽ được kiểm tra lại khi mở game. [Hai hồ sơ mô phỏng, giới hạn và QA](evidence/16/README.md).
+
 ## D178 · Cài từ trình duyệt trên máy thật · UNVERIFIED
 
 Tùy hệ điều hành, ứng dụng trên Màn hình chính có thể mở kho riêng. [Sao lưu trước khi cài](evidence/mobile-game-mode/README.md) và chỉ nhập nếu cần. JSON không chứa ảnh, cài đặt hay cơ chế đồng bộ. Việc xóa dữ liệu trang, gỡ ứng dụng hoặc hệ điều hành thu hồi dung lượng có thể làm mất bản cục bộ. Giữ tệp bên ngoài ứng dụng. Trước phát hành, kiểm Safari → Tệp → ứng dụng, vùng an toàn, quay lại sau khi hệ điều hành đóng ứng dụng và trình cài Android. Nếu tab cũ giữ giao diện cũ, lưu và đóng hết phiên cũ rồi mở lại khi có mạng.

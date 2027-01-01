@@ -834,3 +834,12 @@ test('LANG-03 follows UI and catalogue edits', () => {
   includes(result,'i18n')
   checkUnits(result,['i18n'])
 })
+
+test('Phase 16 cloud storage and pairing select both local and linked save journeys', () => {
+  for (const file of ['src/persistence/world.ts','src/persistence/cloud.ts','src/ui/CloudPanel.tsx',
+    'api/cloud.mjs','server/cloud.mjs','tests/cloud-api.test.mjs']) {
+    const result = plan([file])
+    includes(result,'cloud')
+    includes(result,'inventory')
+  }
+})

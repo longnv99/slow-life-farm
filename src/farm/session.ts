@@ -107,6 +107,7 @@ export class FarmSession {
     this.notify = notify
   }
 
+  get savedRevision() { return this.revision }
   get hasSave() { return this.revision !== null }
 
   // Only before entering the scene. Keep the same writer lock through the

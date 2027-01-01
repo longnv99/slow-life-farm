@@ -10,6 +10,7 @@ import { Language } from './Language'
 import { subscribe, snapshot, locale } from './i18n/locale'
 import { ContextActions } from './ContextActions'
 import { Tutorial } from './Tutorial'
+import { CloudPanel } from './CloudPanel'
 import { GameMode, Gamepad, useGameMode } from './GameMode'
 import { PhoneOverlay } from './PhoneOverlay'
 import { usePhonePortrait, useTouchInput, useViewport } from './viewport'
@@ -142,7 +143,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
-  type Panel = 'gameMode' | 'transfer' | 'library' | 'wall' | 'aquarium' | 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
+  type Panel = 'cloud' | 'gameMode' | 'transfer' | 'library' | 'wall' | 'aquarium' | 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
   const [ingredient, setIngredient] = useState('')
   const [panel, setPanel] = useState<Panel | null>(null)
   const journal = panel === 'journal'
@@ -167,6 +168,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   }
   const { session, wake } = play
   const home = !play.entered
+  const cloud = play.cloud
+  const openCloud = cloud.available ? ()=>visit('cloud') : undefined
+  useLayoutEffect(()=>{
+    cloud.canPull = panel===null || panel==='cloud' || panel==='gameMode'
+    if (home && cloud.canPull && cloud.deferred && !cloud.busy) void cloud.sync()
+  },[cloud,home,panel])
+  useEffect(()=>cloud.watch(),[cloud,cloud.linked])
+  useEffect(()=>{
+    if (!home && paused) void cloud.sync(true)
+  },[cloud,home,paused])
   // A modal makes the rest of the document inert. Let the player rescue an
   // exposed print before showing world recovery. The farm still stays stopped.
   const worldError = session.status === 'error'
@@ -176,7 +187,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [introduceLook, setIntroduceLook] = useState(false)
   const [starting, setStarting] = useState(false)
   const [startError, setStartError] = useState(false)
-  const openMenu = (id: 'language'|'new'|'settings'|'about'|'gameMode'|'transfer') => {
+  const openMenu = (id: 'language'|'new'|'settings'|'about'|'gameMode'|'transfer'|'cloud') => {
     setStartError(false)
     setPanel(id)
     setPaused(true)
@@ -187,6 +198,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
     setStarting(true)
     setStartError(false)
     sound.unlock()
+    if (!fresh) await cloud.beforePlay()
     const ok = await play.start(fresh)
     if (ok) {
       sound.menuMusic.dispose()
@@ -715,7 +727,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       {scene}
       {memories}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
-        <Entrance gameMode={mode.mobile ? ()=>openMenu('gameMode') : undefined}
+        <Entrance openCloud={()=>openMenu('cloud')} gameMode={mode.mobile ? ()=>openMenu('gameMode') : undefined}
           transfer={mode.standalone && !session.hasSave && session.canReplace ? ()=>openMenu('transfer') : undefined}
           music={sound.menuMusic} muted={settings.audio.muted || !settings.audio.master}
           language={()=>openMenu('language')} play={play} settings={()=>openMenu('settings')} about={()=>openMenu('about')}
@@ -1016,7 +1028,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           panel === 'keys' ? 'cozy sheet keys' :
           panel === 'return' || panel === 'new' || panel === 'about' || (opening && session.status === 'ready') ? 'cozy question' :
           journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? (ingredient ? 'cozy market' : 'cozy sheet cook') :
-          panel === 'weather' ? 'cozy sheet sky' : panel === 'gameMode' ? 'cozy game-mode' :
+          panel === 'weather' ? 'cozy sheet sky' : panel === 'gameMode' ? 'cozy game-mode' : panel==='cloud' ? 'cozy game-mode cloud-sheet' :
           panel === 'save' || panel === 'transfer' ? 'cozy records' : session.creative ? 'cozy question' :
           panel ? 'cozy market' : removing ? 'cozy confirm' : 'cozy pause'}
         aria-labelledby="pause-heading"
@@ -1069,7 +1081,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         ) : panel === 'weather' ? (
           <WeatherPanel service={weather} back={back} play={home ? back : resume} />
         ) : panel === 'settings' ? (
-          <Settings gameMode={mode.mobile ? ()=>visit('gameMode') : undefined} language={()=>visit('language')} session={session} configure={configure} settings={settings} group={group} select={setGroup}
+          <Settings cloud={openCloud} gameMode={mode.mobile ? ()=>visit('gameMode') : undefined} language={()=>visit('language')} session={session} configure={configure} settings={settings} group={group} select={setGroup}
             layout={()=>visit('layout')} keys={()=>visit('keys')} back={back} weather={()=>visit('weather')} limited={reduce.global}
             source={weather.mode === 'creative' ? 'Creative' : weather.mode === 'local' ? 'Địa phương' : 'Đà Lạt'}
             audioBlocked={sound.blocked} error={saveFailed} screenError={screenError} fullscreen={fullscreen} screen={toggleScreen} quality={quality || 'Khi vào game'} inMenu={home}/>
@@ -1080,11 +1092,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             configure({ controls, sensitivity })}/>
         ) : panel === 'return' ? (
           <ReturnHome session={session} back={back} />
+        ) : panel === 'cloud' ? (
+          <CloudPanel play={play} back={back}/>
         ) : panel === 'gameMode' ? (
-          <GameMode mode={mode} home={home} saved={session.hasSave} fullscreen={fullscreen} toggle={toggleScreen}
+          <GameMode cloud={openCloud} linked={cloud.linked} mode={mode} home={home} saved={session.hasSave} fullscreen={fullscreen} toggle={toggleScreen}
             screenError={screenError} back={back} transfer={session.canReplace ? ()=>visit('transfer') : undefined}/>
         ) : panel === 'save' || panel === 'transfer' ? (
-          <Saves session={session} back={back} transfer={panel==='transfer'} />
+          <Saves cloud={cloud} session={session} back={back} transfer={panel==='transfer'} />
         ) : panel === 'journal' ? (
           <Journal farm={session.journalFarm} back={back} resume={resume}/>
         ) : panel ? (

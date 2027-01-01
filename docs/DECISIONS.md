@@ -1029,3 +1029,10 @@ Theo yêu cầu sau #61 trên `558d433`, làm lại [IVY-01 và IVY-02](../phase
 Sau #62, dùng manifest `standalone` trên cùng origin, giữ đường dẫn `/` và quy tắc xoay ngang [11.7C](../phases/11.7C-landscape.md). Trên iPhone, hướng dẫn thêm ứng dụng từ Safari. Chỉ yêu cầu toàn màn hình sau khi người chơi chạm nút và trình duyệt hỗ trợ. Giữ giao diện desktop.
 
 Safari và ứng dụng có thể dùng hai kho riêng. Tái sử dụng xuất, xác thực và xác nhận nhập JSON trước khi vào game. Giữ phiên bản save, khóa ghi và bản dự phòng. Không sao chép ngầm hoặc lưu dữ liệu nông trại vào cache tĩnh. Worker mới chờ phiên cũ kết thúc, tải lại HTML và các tệp có tên cố định khi cài để giữ đúng phiên bản. [QA và giới hạn trên máy thật](evidence/mobile-game-mode/README.md).
+
+<a id="d179"></a>
+### D179 · Cloud Save tùy chọn sau D178
+
+Theo yêu cầu [Phase 16](../phases/16-cloud-save.md), cho phép một API cùng origin cho người chơi chủ động liên kết. Tiến trình game vẫn dựa trên IndexedDB, không cần mạng để ghi. Phần chơi độc lập với backend. Tách thông tin liên kết khỏi save v8 và tệp xuất. Không đưa dữ liệu này vào cache ứng dụng.
+
+Dùng mã một lần đổi lấy quyền theo thiết bị. Private Blob kiểm tra ETag và phiên bản nông trại, phía máy kiểm tra revision trong giao dịch IndexedDB. Khi hai bên thay đổi, yêu cầu người chơi chọn, xác nhận và lưu bản còn lại. [Minh chứng](evidence/16/README.md).
