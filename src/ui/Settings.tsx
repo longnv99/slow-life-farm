@@ -22,13 +22,14 @@ function Toggle({title,value,change,hint,disabled}:{title:string;value:boolean;c
     aria-pressed={value} disabled={disabled} onClick={change}/></Row>
 }
 type Props = {
+  cloud:(()=>void)|undefined
   gameMode:(()=>void)|undefined
   language:()=>void
   settings: Device; configure:(changes:Partial<Device>)=>void; group:number; select:(i:number)=>void
   back:()=>void; session:FarmSession; keys:()=>void; layout:()=>void; weather:()=>void; source:string; error:boolean
   audioBlocked:boolean; screenError:boolean; limited:boolean; fullscreen:boolean; screen:()=>void; inMenu:boolean; quality:string
 }
-export function Settings({ gameMode,language,settings:s,configure,group,select,back,session,keys,layout,weather,source,
+export function Settings({ cloud,gameMode,language,settings:s,configure,group,select,back,session,keys,layout,weather,source,
   audioBlocked,error,screenError,limited,fullscreen,screen,inMenu,quality }:Props) {
   const {controls:c,audio}=s
   const farm=session.farm
@@ -62,6 +63,8 @@ export function Settings({ gameMode,language,settings:s,configure,group,select,b
           </Row>
           <Row title="Thời gian canh tác">{duration(Math.floor(farm.farmClock/60),"minute")} {duration(farm.farmClock%60,"second")}</Row>
           <Row title="Thời tiết & giờ"><button data-return="weather" onClick={weather}>{display(source)}<NavIcon name="next"/></button></Row>
+          {cloud && <Row title="Đồng bộ nông trại"><button data-return="cloud" onClick={cloud}>
+            {t('Liên kết nông trại')}<NavIcon name="next"/></button></Row>}
           <Toggle title="Hỗ trợ câu" value={s.assist} change={()=>configure({assist:!s.assist})}/>
           <Toggle title="Gợi ý dụng cụ" value={c.toolHelp} change={()=>change({toolHelp:!c.toolHelp})}
             hint="Khi tay trống, nhấn tương tác để cầm dụng cụ gợi ý."/>

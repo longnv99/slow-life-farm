@@ -1,0 +1,31 @@
+dialog.cozy.cloud-sheet[open] {
+  width:650px; max-height:var(--available); padding:0; overflow:hidden;
+  font-size:15px; display:grid; grid-template-rows:minmax(0,1fr)
+}
+.cloud-panel {display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-height:0}
+.cloud-panel .cloud-body {
+  display:flex; flex-direction:column; gap:8px; align-items:center;
+  text-align:center; padding:18px 24px; line-height:1.4;
+}
+.cloud-panel .cloud-body>* {flex-shrink:0}
+.cloud-panel .cloud-body p {margin:0}
+.cloud-panel .save-diff {width:100%; margin:0}
+.cloud-panel .cloud-status {color:#4b531d;font-size:14px;font-weight:700}
+.cloud-panel .cloud-code, .cozy .cloud-panel input:not([type=range]) {
+  -webkit-user-select:text; user-select:text; cursor:text; box-sizing:border-box;
+  color:#183f37; background:#fff9e9; padding:10px; border-radius:12px;
+  text-align:center; font:600 17px/1.4 ui-monospace,monospace;
+  overflow-wrap:anywhere; max-width:100%; width:390px;
+}
+.cloud-panel .cloud-code {border:1px solid #95793c77; letter-spacing:1px}
+.cloud-panel input::placeholder {font-size:.84em}
+@media (max-height:350px) {
+  dialog.cozy.cloud-sheet[open] {font-size:13px}
+  .cloud-panel .cloud-body {padding:7px 13px;gap:4px}
+  .cloud-panel .mode-buttons {padding:5px 12px 9px}
+}
+.entrance-tools button.cloud-launch {
+  position:absolute; top:calc(100% + 5px); right:0; max-width:min(270px,42vw);
+  color:inherit; font-size:13px; padding:10px 16px; width:max-content; min-height:44px; height:auto;
+}
+.entrance-tools .cloud-launch::before {border-radius:18px}

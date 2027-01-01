@@ -1,3 +1,4 @@
+import { cloudStatus } from './CloudPanel'
 import { Gamepad } from './GameMode'
 import { NavIcon } from './cozy/Controls'
 import { Dedication } from './Dedication'
@@ -26,8 +27,8 @@ function MusicButton({music,muted}:{music:MenuMusic; muted:boolean}) {
   </>
 }
 
-export function Entrance({gameMode,transfer,language,play,settings,about,confirm,start,busy,hidden,music,muted}:{
-  gameMode:(()=>void)|undefined; transfer:(()=>void)|undefined
+export function Entrance({openCloud,gameMode,transfer,language,play,settings,about,confirm,start,busy,hidden,music,muted}:{
+  openCloud:()=>void; gameMode:(()=>void)|undefined; transfer:(()=>void)|undefined
   music:MenuMusic; muted:boolean
   language:()=>void; play:PlayRequest; settings:()=>void; about:()=>void; confirm:()=>void
   start:(fresh:boolean)=>void; busy:boolean; hidden:boolean
@@ -53,6 +54,10 @@ export function Entrance({gameMode,transfer,language,play,settings,about,confirm
         {gameMode && <button className="mode-launch" data-return="gameMode" aria-label={t('Chế độ chơi game')} onClick={gameMode}>
           <Gamepad/><span>{t('Chế độ chơi game')}</span>
         </button>}
+        {play.cloud.linked && play.cloud.available &&
+          <button className="cloud-launch" data-return="cloud" onClick={openCloud}>
+            <span aria-live="polite">{cloudStatus(play.cloud)}</span>
+          </button>}
         <MusicButton music={music} muted={muted}/>
         <LanguageButton iconOnly open={language}/>
       </div>

@@ -243,6 +243,18 @@ export async function openWriter() {
   })
 }
 
+// Metadata is separate from current, previous, beforeReplace and JSON exports.
+// Revision is the last LOCAL commit acknowledged by the server. Version is its
+// independent cloud counterpart. Zero means a newly joined, unconfirmed farm.
+export type CloudLink = {token:string; version:number; revision:number; albumId:string}
+type Pull = {expected:CloudLink; version:number; keepLocal:boolean}
+
+function checkLink(current:CloudLink|undefined, expected:CloudLink|null) {
+  if ((current?.token ?? null) !== (expected?.token ?? null) ||
+      current?.version !== expected?.version || current?.revision !== expected?.revision)
+    throw Error('Link changed')
+}
+
 export class WorldRepository implements SaveRepository<Farm> {
   private db: IDBDatabase
   readonly readOnly: boolean
@@ -295,6 +307,57 @@ export class WorldRepository implements SaveRepository<Farm> {
     return this.read('beforeReplace')
   }
 
+  async cloudBackup() {
+    return await this.read('beforeCloud') ?? this.read('stagedCloud')
+  }
+
+  hasCloudBackup() {
+    return new Promise<boolean>((resolve,reject)=>{
+      const store = this.db.transaction('snapshots').objectStore('snapshots')
+      const before = store.getKey('beforeCloud')
+      const staged = store.getKey('stagedCloud')
+      store.transaction.oncomplete = () => resolve(!!before.result || !!staged.result)
+      store.transaction.onabort = () => reject(store.transaction.error)
+    })
+  }
+
+  link() {
+    return new Promise<CloudLink|null>((resolve,reject)=>{
+      const read = this.db.transaction('snapshots').objectStore('snapshots').get('cloudLink')
+      read.onsuccess = () => resolve(read.result ?? null)
+      read.onerror = () => reject(read.error)
+    })
+  }
+
+  // A delayed response from a previous tab must not re-link a device or
+  // acknowledge a newer commit. Save the losing cloud copy BEFORE pushing.
+  changeLink(expected:CloudLink|null, next:CloudLink|null, backup?:Snapshot<Farm>, stage=false) {
+    return new Promise<void>((resolve,reject)=>{
+      if (this.readOnly) throw Error('Read-only tab')
+      const tx = this.db.transaction('snapshots','readwrite')
+      const store = tx.objectStore('snapshots')
+      const read = store.get('cloudLink')
+      read.onsuccess = () => {
+        try {
+          checkLink(read.result,expected)
+          if (backup) store.put(storedWorld(backup),stage ? 'stagedCloud' : 'beforeCloud')
+          if (!stage && backup) store.delete('stagedCloud')
+          if (next) store.put(next,'cloudLink')
+          else store.delete('cloudLink')
+        } catch (error) {
+          tx.abort()
+          reject(error)
+        }
+      }
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error)
+    })
+  }
+
+  receive(save:Snapshot<Farm>, revision:number|null, pull:Pull) {
+    return this.write(save.data,revision,true,albumFor(save),pull)
+  }
+
   commit(data: Farm, expectedRevision: number | null) {
     return this.write(data, expectedRevision, false)
   }
@@ -303,11 +366,12 @@ export class WorldRepository implements SaveRepository<Farm> {
     return this.write(data, expectedRevision, true, albumId)
   }
 
-  private write(data: Farm, expectedRevision: number | null, replace: boolean, albumId?: string) {
+  private write(data: Farm, expectedRevision: number | null, replace: boolean, albumId?: string, pull?:Pull) {
     return new Promise<Snapshot<Farm>>((resolve, reject) => {
       if (this.readOnly) throw Error('Read-only tab')
       const tx = this.db.transaction('snapshots', 'readwrite')
       const store = tx.objectStore('snapshots')
+      const link = pull ? store.get('cloudLink') : null
       const read = store.get('current')
       const backup = store.get('previous')
       // Only first writes/recovery can lack current. Include the checkpoint in their revision floor.
@@ -316,6 +380,7 @@ export class WorldRepository implements SaveRepository<Farm> {
       const last = checkpoint ?? backup
       last.onsuccess = () => {
         try {
+          if (pull) checkLink(link!.result,pull.expected)
           const repairing = replace && this.damaged !== undefined
           if (repairing && JSON.stringify(read.result) !== this.damaged) throw Error('Save changed')
           const current = repairing || read.result === undefined ? null : decodeWorld(read.result)
@@ -340,7 +405,8 @@ export class WorldRepository implements SaveRepository<Farm> {
           })
           if (current) {
             store.put(read.result, 'previous')
-            if (replace) store.put(read.result, 'beforeReplace')
+            if (pull?.keepLocal) store.put(read.result,'beforeCloud')
+            if (replace && !pull) store.put(read.result, 'beforeReplace')
           } else if (replace && backup.result !== undefined) {
             // Keep a usable recovery point after the next automatic rotation.
             let valid = false
@@ -352,6 +418,9 @@ export class WorldRepository implements SaveRepository<Farm> {
             }
             if (valid) store.put(backup.result, 'beforeReplace')
           }
+          if (pull) store.put({
+            token:pull.expected.token, version:pull.version, revision:next.revision, albumId:albumFor(next),
+          } satisfies CloudLink,'cloudLink')
           store.put(storedWorld(next), 'current')
         } catch (error) {
           tx.abort()
