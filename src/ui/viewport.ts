@@ -62,6 +62,8 @@ export function useViewport() {
     view?.addEventListener('scroll', update)
     window.addEventListener('resize', update)
     window.addEventListener('orientationchange', update)
+    window.addEventListener('pageshow', update)
+    document.addEventListener('fullscreenchange', update)
     return () => {
       delete root.dataset.compact
       delete root.dataset.phone
@@ -73,6 +75,8 @@ export function useViewport() {
       view?.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
       window.removeEventListener('orientationchange', update)
+      window.removeEventListener('pageshow', update)
+      document.removeEventListener('fullscreenchange', update)
     }
   }, [mobile])
   return mobile

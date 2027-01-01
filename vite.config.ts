@@ -11,11 +11,18 @@ const offline: Plugin = {
   generateBundle: {
     order:'post',
     handler(_,bundle) {
-      const manifest = ['lake.svg', ...Object.keys(bundle).filter(file=>file.startsWith('assets/')).sort()]
+      const publicFiles = [
+        'lake.svg', 'manifest.webmanifest', 'apple-touch-icon.png',
+        'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+      ]
+      const manifest = [...publicFiles, ...Object.keys(bundle).filter(file=>file.startsWith('assets/')).sort()]
       const shell = bundle['index.html']
       if (shell?.type!=='asset') throw new Error('Missing game entry point')
       const code = readFileSync('src/ui/offline.js','utf8')
-      const version = createHash('sha256').update(shell.source).update(JSON.stringify(manifest)).update(code).digest('hex')
+      const hash = createHash('sha256').update(shell.source).update(JSON.stringify(manifest)).update(code)
+      // Public filenames stay stable across releases. Refresh their offline copies on content changes.
+      for (const file of publicFiles) hash.update(readFileSync('public/'+file))
+      const version = hash.digest('hex')
       this.emitFile({type:'asset',fileName:'offline.js',
         source:'const version='+JSON.stringify(version)+',manifest='+JSON.stringify(manifest)+'\n'+code})
     },
