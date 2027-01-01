@@ -1,5 +1,9 @@
 # Ngân sách hiệu năng và giao thức đo
 
+## D178 · Chi phí PWA và Game Mode
+
+[Đối chứng menu và bộ nhớ đệm](evidence/mobile-game-mode/README.md) từ `c0ea279` sang `f3331fa`. Tài nguyên tải ở menu tăng 9.891 B trên máy chủ tĩnh cục bộ. JS và CSS toàn build nén gzip tăng 3.097 B. Bộ nhớ đệm thêm năm mục. Không tạo canvas để chuyển bản lưu ở menu, vẫn chỉ đăng ký worker sau khi cảnh sẵn sàng. Không suy ra FPS hoặc RAM máy thật từ số byte.
+
 ## 15 · Chi phí cảnh quan Đà Lạt
 
 [Hiên tháng 12 và tháng 6](evidence/15/README.md) trên SwiftShader. Ở tháng 12, số tam giác trung bình giảm nhưng draw tăng và RAM cuối lượt Vừa tăng 78 MiB. [Đo lại sau tối ưu](evidence/15/optimization/README.md) so với đầu PR #61, tách bộ đệm và PSS sau thu gom rác. P2 porch trên GPU đích còn thiếu. Giữ nguyên ngân sách.

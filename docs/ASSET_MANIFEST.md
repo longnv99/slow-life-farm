@@ -13,6 +13,10 @@ Chủ thể cấp phép là Long Nguyen (Snoopy). Chỉ các tệp sau được 
 
 [Mã nguồn](../LICENSE) và [thành phần bên thứ ba](../THIRD_PARTY_NOTICES.md) có điều khoản riêng. Giấy phép trên không bao gồm các tệp khác trong cùng thư mục.
 
+## D178 · Biểu tượng Slow Life
+
+Xuất PNG nền đục từ [lake.svg](../public/lake.svg) của dự án bằng Inkscape. [Apple Touch 180](../public/apple-touch-icon.png), [192](../public/icon-192.png), [512](../public/icon-512.png) và [512 có vùng an toàn cho mặt nạ](../public/icon-maskable-512.png) nặng tổng cộng 32.122 B. [Manifest](../public/manifest.webmanifest) thêm 549 B. Không thêm nguồn ngoài hay thay đổi phạm vi cấp phép.
+
 ## 15 · Đà Lạt in Bloom
 
 [Hoa và cây mới](../src/render/bloom/) dùng lưới dựng bằng mã, màu đỉnh và hai atlas CanvasTexture tự vẽ khi dựng cảnh. Atlas cây 512 × 512 dùng chung hai loài, cỏ hồng 512 × 256, khoảng 2 MiB RGBA8 kể cả mip. [Cẩm tú cầu và cúc dại](../src/render/flowers.ts) dùng mesh instanced. [D176](evidence/15/optimization/README.md) giữ nguyên hai atlas, dùng FP16 cho màu và thuộc tính chuyển động của các cụm, SNORM16 cho pháp tuyến. Không có ảnh ngoài đóng gói, không thêm dependency hoặc request ảnh. [Nguồn quan sát](evidence/15/README.md#tham-khảo).
