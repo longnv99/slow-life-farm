@@ -238,8 +238,11 @@ export class Interaction {
     if (session?.serving) {
       this.resolve(pose, touch, false)
       const switching = typeof command === 'number' || typeof command === 'object'
-      if (command === 'cancel' || switching || this.target?.id !== 'kitchen' || !pose.grounded) {
+      const seat = session.serving.seat
+      const outOfReach = seat ? seat !== session.diningSeat : this.target?.id !== 'kitchen'
+      if (command === 'cancel' || switching || outOfReach || !pose.grounded) {
         session.cancelMeal()
+        if (seat && switching) objects?.leave(pose)
         if (switching) this.dispatch(pose, command, dt, false, false, aimId)
       } else {
         this.message = session.tickMeal(dt)
@@ -252,7 +255,7 @@ export class Interaction {
       this.remaining = 0
       if (!session?.writable || command === 'stand' || command === 'cancel') objects.leave(pose,!session?.writable)
       else if (session.cat.petTime >= 2 && !objects.rest?.leaving) {
-        if (command === 'tea') objects.sip()
+        if (command === 'tea' || command === 'coffee' || command === 'cocoa') objects.sip(command)
         else if (command === 'petCat' && !objects.drink && session.cat.onSeat && session.cat.canPet &&
             session.careForCat('pet').ok) session.cat.pet(pose)
       }
@@ -455,6 +458,8 @@ export class Interaction {
     } else if (session && body?.id === 'black-cat') {
       this.remaining = 0
       session.visit('cat')
+    } else if (session && (body?.id === 'library' || body?.id === 'wall')) {
+      session.visit(body.id)
     } else if (session && body?.id === 'aquarium') {
       this.remaining = 0
       session.visit('aquarium')
@@ -596,6 +601,7 @@ export class Interaction {
               ? this.plotRequirement(plotId) || ['Xem', 'Xới đất', seed, 'Giữ để tưới', 'Thu hoạch', 'Xem'][this.slot]
               : body?.kind === 'sign' || body?.id === 'bench' ? 'Đọc' : 'Xem')
     return {
+      resting: !!objects?.rest,
       seatCat: !!objects?.relaxing && !!this.farm?.cat.onSeat && !!this.farm.cat.canPet,
       stroking: !!objects?.relaxing && !!this.farm && this.farm.cat.petTime < 2,
       mealProgress: this.farm?.serving?.phase === 'active' ? this.farm.serving.elapsed / this.farm.serving.duration : 0,
@@ -620,6 +626,7 @@ export class Interaction {
       plotId,
       supply: this.supply,
       slot: this.slot,
+      inside: Math.abs(pose.x)<5 && pose.z>=2 && pose.z<10,
       area: location(pose),
       message: objects?.blocked ? 'Lùi một bước để chừa lối' : fishing
         ? ''
@@ -632,7 +639,7 @@ export class Interaction {
         this.farm?.inventoryPending || this.farm?.status === 'error' ? '' :
         held ? this.farm!.decor.reason || 'Đặt · Ô ' + held.slot.slice(-2) + ' · ' + held.rotation + '°' :
         this.farm?.creative && (!body || (!shelves.includes(body) && !body.id.startsWith('decor-'))) ? 'Đến kệ cạnh giường hoặc cửa sổ sau' :
-        objects?.drink ? objects.drink.kind ? 'Dừng · ' + (objects.drink.kind === 'tea' ? 'Trà nóng' : 'Cà phê') : '' :
+        objects?.drink ? objects.drink.kind ? 'Dừng · ' + (objects.drink.kind === 'tea' ? 'Trà nóng' : objects.drink.kind === 'coffee' ? 'Cà phê' : 'Cacao') : '' :
         objects?.rest ? (objects.rest.body.kind === 'bed' ? 'Thức dậy' : 'Đứng lên') :
         objects?.preview ? objects.reason || 'Đặt khay hoa' :
         body?.id === 'black-cat' ? 'Gặp mèo' :

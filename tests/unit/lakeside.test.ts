@@ -11,10 +11,10 @@ import { homePose, move } from '../../src/core/preview'
 import { bodies, land, player } from '../../src/world/layout'
 import { gap, targetAt, walkable } from '../../src/world/navigation'
 import { furniture } from '../../src/render/fixtures'
-import { Mesh, PerspectiveCamera, Scene, Vector3, type WebGLRenderer } from 'three'
+import { Box3, DataTexture, Mesh, MeshStandardMaterial, PerspectiveCamera, Scene, Vector3, type WebGLRenderer } from 'three'
 import { focusMark } from '../../src/render/focus'
 import { drawScene } from '../../src/render/graphics'
-import { picture, radioPosition, teacup, seatHeading, windowEye, windowTray } from '../../src/world/cabin'
+import { bedside, picture, radioPosition, teacup, seatHeading, windowEye, windowTray } from '../../src/world/cabin'
 import { appliedMotion } from '../../src/persistence/settings'
 
 const pair = ['a','b'].map(id=>({id,title:id,src:'/music/'+id+'.wav'}))
@@ -257,6 +257,66 @@ it('11.7 standing targets share a radio face visible from the aisle and left cus
     expect(Math.abs(x+corner.x-windowTray.x)).toBeLessThan(windowTray.width/2-.02)
     expect(Math.abs(z+corner.z-windowTray.z)).toBeLessThan(windowTray.depth/2-.02)
   }
+})
+
+it('Cabin 14 unfolds the lap blanket within each seat, clear of the arm throw, pillows and table',()=>{
+  const model=furniture(), f=new FarmSession(()=>{}).fixtures
+  const sofa=bodies.find(b=>b.id==='sofa')!
+  const blanket=model.group.getObjectByName('sofa blanket')!
+  for(const side of [-1,1]) {
+    const pose={...homePose(),x:sofa.x+side*.375,z:7.03}
+    f.use(sofa,pose,[],1)
+    let extent=0
+    for(const amount of [.15,.4,.7,1]) {
+      f.cover=f.lean=amount
+      model.update(f)
+      expect(blanket.visible).toBe(true)
+      const {min,max}=new Box3().setFromObject(blanket)
+      expect(Math.max(Math.abs(min.x-pose.x),Math.abs(max.x-pose.x))).toBeLessThan(.35)
+      expect(min.z).toBeGreaterThan(5.543) // front edge of the outermost table plank
+      expect(max.z).toBeLessThan(sofa.z+.06)
+      expect(max.z-min.z).toBeGreaterThan(extent)
+      extent=max.z-min.z
+    }
+    f.leave(pose,true)
+    model.update(f)
+    expect(blanket.visible).toBe(false)
+  }
+})
+
+it('Cabin 14 changes all four weaves in place without dyeing denim or reuploading when idle',()=>{
+  const model=furniture(), f=new FarmSession(()=>{}).fixtures
+  const blanket=model.group.getObjectByName('sofa blanket')
+  if (!(blanket instanceof Mesh) || !(blanket.material instanceof MeshStandardMaterial) ||
+    !(blanket.material.map instanceof DataTexture)) throw Error('missing textile')
+  const texture=blanket.material.map
+  expect(model.legs.material.map).not.toBe(texture)
+  const samples=new Set<string>()
+  for(const fabric of [0,1,2,3,0]) {
+    f.style.fabric=fabric
+    model.update(f)
+    const version=texture.version
+    model.update(f)
+    expect(texture.version).toBe(version)
+    samples.add(texture.image.data!.slice(0,128).join(','))
+  }
+  expect(samples.size).toBe(4)
+})
+
+it('Cabin 14 keeps the folded quilt facing the same way around both palm contacts',()=>{
+  const quilt=furniture().group.getObjectByName('bed quilt')
+  if (!(quilt instanceof Mesh)) throw Error('missing quilt')
+  const p=quilt.geometry.getAttribute('position'), indices=quilt.geometry.index!
+  const {x,y,z}=bedside.hem
+  const normals:number[]=[]
+  for(let i=0;i<indices.count;i+=3) {
+    const point=(j:number)=>new Vector3().fromBufferAttribute(p,indices.getX(i+j))
+    const a=point(0), b=point(1), c=point(2)
+    if ([a,b,c].some(v=>Math.hypot(Math.abs(v.x-bedside.lying.x)-(bedside.lying.x-x),v.y-y,v.z-z)<.001))
+      normals.push(b.sub(a).cross(c.sub(a)).normalize().y)
+  }
+  expect(normals.length).toBeGreaterThan(6)
+  expect(normals.every(n=>n*normals[0]!>.6)).toBe(true)
 })
 
 it('11.7 standing targets, both approaches, independent seat commands and ordinary bench',()=>{

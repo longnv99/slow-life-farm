@@ -210,7 +210,7 @@ function response(dt:number) {
 
 // Independent bursts and coasting. Foragers dip towards the sand while
 // searching, bettas hold position and fan their fins, rays rarely stop.
-function drive(s:Swimmer,dt:number,curious:number,ease:ReturnType<typeof response>) {
+function drive(s:Swimmer,dt:number,curious:number,ease:ReturnType<typeof response>,food:number,tap:number) {
   s.time+=dt
   s.effortTime-=dt
   const p=s.body.position, t=s.time, style=s.style
@@ -221,7 +221,10 @@ function drive(s:Swimmer,dt:number,curious:number,ease:ReturnType<typeof respons
     s.effortTime=active ? .85+sample(s)*2.1 : hold ? .89+sample(s)*1.65 : .38+sample(s)*.94
   }
   const search=style==='forage' && s.effort<.1
-  const target=s.goal-s.direction*curious*.055
+  // Follow falling flakes toward the centre, then fan out again. A tap
+  // startles each resident briefly, preserving its own heading and gait.
+  const feeding=food*(style==='ray' ? .18 : style==='forage' ? .5 : 1)
+  const target=(s.goal-s.direction*curious*.055)*(1-.62*feeding)
   s.sinceTurn+=dt
   const regroup=s.align && s.align!==s.direction && s.sinceTurn>2.8 && p.x*s.direction>-.1
   const yieldWay=s.blocked>1.15 && p.x*s.direction>-.19 && s.sinceTurn>3.6
@@ -236,8 +239,8 @@ function drive(s:Swimmer,dt:number,curious:number,ease:ReturnType<typeof respons
   // Rise over the crowns of the roots before a broad turn. The sand
   // in the centre stays available for the ray, even in a full tank.
   const root=clamp((abs(p.x+.7*s.vx)-.075)*10,0,1)*clamp((s.size-.105)*14,0,1)
-  const y=s.y+.02*sin(t*.91+s.phase)+.017*sin(t*.53-s.phase)+s.lift+root*.079
-  const depth=s.depth+.027*sin(t*.58+s.phase)+s.drift
+  const y=s.y+(1.174-s.y)*feeding+.02*sin(t*.91+s.phase)+.017*sin(t*.53-s.phase)+s.lift+root*.079
+  const depth=s.depth-.082*tap+.027*sin(t*.58+s.phase)+s.drift
   const bank=s.turn ? 0 : clamp((depth-p.z)*3,-.25,.25)
   const heading=(s.direction>0 ? PI : 0)-s.direction*bank
   let delta=MathUtils.euclideanModulo(heading-yaw+PI,PI*2)-PI
@@ -247,7 +250,7 @@ function drive(s:Swimmer,dt:number,curious:number,ease:ReturnType<typeof respons
   s.yaw=yaw+change
   if(dt && abs(delta)<.1) s.turn=0
   const hx=-cos(s.yaw), hz=sin(s.yaw)
-  const throttle=(s.effort+clamp(s.follow,-.28,.28))*(.25+.75*s.brake)
+  const throttle=(s.effort+.47*feeding+1.5*tap+clamp(s.follow,-.28,.28))*(.25+.75*s.brake)
   const pace=s.pace*max(.035,throttle)*(s.turn ? .54 : 1)
   s.speed+=(pace-s.speed)*(s.brake<.6 ? ease.steer : pace>s.speed ? ease.thrust : ease.coast)
   s.vx=hx*s.speed
@@ -316,7 +319,7 @@ function constrain(s:Swimmer) {
   s.ty=clamp(s.ty,.874+s.half,1.226-s.half)
 }
 
-export function swim(group:Swimmer[], dt:number, curious:number) {
+export function swim(group:Swimmer[], dt:number, curious:number, food=0, tap=0) {
   if (!group.length) return
   const paused=dt===0, ease=response(dt)
   const leader=group[0]!
@@ -330,7 +333,7 @@ export function swim(group:Swimmer[], dt:number, curious:number) {
   let passes=group.length<10 ? 5 : 3
   for (const s of group) {
     if (!s.placed) passes=12
-    drive(s,dt,curious,ease)
+    drive(s,dt,curious,ease,food,tap)
     constrain(s)
   }
   // Resolve the poses that will be drawn. Separating only distant lane

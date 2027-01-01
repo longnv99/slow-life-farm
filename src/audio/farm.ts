@@ -343,6 +343,21 @@ export class FarmAudio {
     }
   }
 
+  alarm() {
+    const ctx=this.context
+    if (!ctx || !this.bus || this.muted || !this.mix.sfx || ctx.state!=='running') return
+    for (let i=0;i<3;i++) {
+      const oscillator=ctx.createOscillator(), gain=ctx.createGain(), start=ctx.currentTime+i*.42
+      oscillator.frequency.value=880
+      gain.gain.setValueAtTime(0,start)
+      gain.gain.linearRampToValueAtTime(.072,start+.015)
+      gain.gain.exponentialRampToValueAtTime(.0001,start+.38)
+      oscillator.connect(gain).connect(this.bus.sfx)
+      oscillator.start(start)
+      oscillator.stop(start+.39)
+    }
+  }
+
   play(action: keyof typeof sounds, point?: Point) {
     this.emit(action,point)
   }

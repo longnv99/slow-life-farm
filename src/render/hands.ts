@@ -660,6 +660,23 @@ export function hands(skin: import('three').Texture | null = null, sculpts?: Arr
       }
       const live = 1 - motion.lower
       const weight = serving.weight * live
+      if (serving.support) {
+        // The two rim sockets share one orientation in mirrored limb space.
+        // Follow the tilt of the actual dish. Moving a distant hand towards
+        // the eye here would project the fingertips through the ceramic.
+        serving.anchor.getWorldQuaternion(orient)
+        orient.premultiply(inverse.copy(body.quaternion).invert())
+        for (const hand of [left,right]) {
+          const rim = hand === left ? serving.support : serving.anchor
+          hand.root.worldToLocal(rim.getWorldPosition(handle))
+          hand.socket.position.lerp(handle,weight)
+          hand.socket.quaternion.slerp(orient,weight)
+          hand.hand.rotation.y *= 1-weight
+          hand.curl(.11 + .22*weight,0,0,'cradle')
+          hand.solve(.31*weight,.46*weight)
+        }
+        return
+      }
       const stir = serving.spoonGrip
       if (stir) {
         left.root.worldToLocal(stir.anchor.getWorldPosition(blade))
@@ -673,9 +690,8 @@ export function hands(skin: import('three').Texture | null = null, sculpts?: Arr
         left.contact(blade, lift)
         left.curl(.1 + .9*stir.close*lift, lift, 0, 'pinch', .006)
         left.solve(.21*lift,.45*lift)
-      } else if (serving.support || serving.cup) {
-        const support = serving.support ?? serving.cup!
-        support.localToWorld(blade.set(serving.cup ? -.036 : 0, serving.cup ? .013 : -.01, 0))
+      } else if (serving.cup) {
+        serving.cup.localToWorld(blade.set(-.036,.013,0))
         left.root.worldToLocal(blade)
         const lift = weight * (serving.cradle ?? 1)
         left.socket.quaternion.slerp(orient.setFromEuler(angles.set(-.11,.32,-1.43,'YXZ')),lift)
@@ -685,27 +701,20 @@ export function hands(skin: import('three').Texture | null = null, sculpts?: Arr
       }
       right.root.worldToLocal(serving.anchor.getWorldPosition(handle))
       if (handle.z > 0) return
-      const rim = !!serving.support
-      const close = serving.close ?? (rim || serving.shaft ? weight : ease((.84 - handle.distanceTo(right.shoulder)) / .18))
-      if (rim) {
-        handle.y -= .01
-        orient.setFromEuler(angles.set(-.11,.32,-1.43,'YXZ'))
-      } else {
-        serving.anchor.getWorldQuaternion(orient)
-        orient.premultiply(inverse.copy(body.quaternion).invert())
-        // Approach from the outside with the thumb open. Seat before
-        // lift and hold the local frame through the entire return arc.
-        if (serving.close !== undefined) {
-          handle.addScaledVector(blade.set(1,0,0).applyQuaternion(orient), .038*(1-close))
-          handle.y += .115*Math.sin(Math.PI*weight)
-        }
+      const close = serving.close ?? (serving.shaft ? weight : ease((.84 - handle.distanceTo(right.shoulder)) / .18))
+      serving.anchor.getWorldQuaternion(orient)
+      orient.premultiply(inverse.copy(body.quaternion).invert())
+      // Approach from the outside with the thumb open. Seat before
+      // lift and hold the local frame through the entire return arc.
+      if (serving.close !== undefined) {
+        handle.addScaledVector(blade.set(1,0,0).applyQuaternion(orient), .038*(1-close))
+        handle.y += .115*Math.sin(Math.PI*weight)
       }
       right.socket.quaternion.slerp(orient, weight)
-      right.hand.rotation.y = weight * (rim ? 0 : serving.shaft ? .52 : .32)
+      right.hand.rotation.y = weight * (serving.shaft ? .52 : .32)
       right.contact(handle,weight)
       const radius = serving.radius ?? .015
-      right.curl(.11 + weight * (rim ? .22 : .89*close), rim ? 0 : weight, 0,
-        rim ? 'cradle' : radius < .011 ? 'pinch' : 'wrap', radius)
+      right.curl(.11 + weight * .89*close, weight, 0, radius < .011 ? 'pinch' : 'wrap', radius)
       right.solve(.36 * weight, .43 * weight)
     }
   }

@@ -210,8 +210,9 @@ test('11.7 rainy window, transport, quiet HUD, tea and return',async({page},info
   await hitButton(page,'Đóng')
   await page.setViewportSize({width:720,height:400})
   await page.mouse.move(300,150)
+  await hitButton(page,'Đồ uống')
   await hitButton(page,'Uống trà')
-  await expect(page.getByRole('button',{name:'Uống trà'})).toBeDisabled()
+  await expect(page.getByRole('button',{name:'Đồ uống'})).toBeDisabled()
   // The idle HUD can become inert before the simulation finishes the sip.
   await expect(page.locator('.relax-actions button[aria-label="Uống trà"]')).toBeEnabled({timeout:90000})
   await page.mouse.move(320,150)
@@ -252,7 +253,7 @@ test.describe('11.7 window seat touch',()=>{
     await aim(page,-2.12)
     await expect(page.locator('.feedback')).toContainText('Ngồi · Ghế cửa sổ')
     await page.locator('.actions .action').tap()
-    await expect(page.locator('.relax-actions button')).toHaveCount(2)
+    await expect(page.locator('.relax-actions > button, .seat-group > button')).toHaveCount(5)
     await expect.poll(async()=>(await screen(page)).pitch,{timeout:30000}).toBeCloseTo(windowEye.pitch,4)
     const start=await screen(page)
     expect(start.yaw).toBeCloseTo(windowEye.yaw,4)
@@ -362,7 +363,7 @@ test.describe('11.7 window seat touch',()=>{
     const before=await screen(page)
     expect(before.z).toBeCloseTo(windowEye.z,3)
     expect(before.x).toBeCloseTo(windowEye.x,3)
-    await expect(page.locator('.relax-actions button')).toHaveCount(2)
+    await expect(page.locator('.relax-actions > button, .seat-group > button')).toHaveCount(5)
     const pan=await page.context().newCDPSession(page)
     await pan.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:300,y:160}]})
     try {
@@ -432,6 +433,7 @@ test.describe('11.7 panel',()=>{
       import React from 'react'
       import { createRoot } from 'react-dom/client'
       import { FarmAudio } from '/src/audio/farm.ts'
+      import { Cabin, WindowActions } from '/src/ui/Cabin.tsx'
       import { Player,Relax } from '/src/ui/Radio.tsx'
       import { Input } from '/src/input/input.ts'
       import { bindInput } from '/src/input/browser.ts'
@@ -449,6 +451,7 @@ test.describe('11.7 panel',()=>{
       const view=createRoot(document.querySelector('#root'))
       function Seat(){
         const [dialog,set]=React.useState(false)
+        const [windows]=React.useState(()=>({curtains:false,glassOpen:false}))
         // Relax renders the labels before layout effects register input handlers.
         const [input]=React.useState(()=>{
           const input=new Input()
@@ -467,8 +470,15 @@ test.describe('11.7 panel',()=>{
         },[input,dialog])
         return React.createElement('main',null,
           React.createElement('div',{className:'scene',ref:area},React.createElement('span',null,React.createElement('i'))),
-          React.createElement(Relax,{radio,input,dialog,sipping:false,open:()=>set(true)}),
+          React.createElement(Relax,{radio,input,dialog,sipping:false,open:()=>set(true),
+            read:()=>{},camera:()=>{},windowActions:React.createElement(WindowActions,{f:windows,sound:farm})}),
           dialog && React.createElement(Player,{radio,low:true,close:()=>set(false)}))
+      }
+      window.bedTest=()=>{
+        window.keys=[]
+        window.addEventListener('keydown',e=>window.keys.push(e.code))
+        const furniture={rest:{body:{id:'bed'}}}
+        view.render(React.createElement('main',null,React.createElement(Cabin,{f:furniture,sound:farm,aim:'',hidden:false})))
       }
       function Screen(){
         const compact=useViewport()
@@ -519,6 +529,90 @@ test.describe('11.7 panel',()=>{
     }
   }
 
+  test('14 bed keeps keys on wake and restores focus after the alarm',async({page})=>{
+    const {button,failures,close}=await fixture(page,true)
+    try {
+      await expect(button('Đồ uống')).toBeVisible({timeout:30000})
+      await page.clock.install()
+      await page.evaluate(()=>(window as unknown as {bedTest:()=>void}).bedTest())
+      await button('Báo thức').click()
+      const rest=button('Nhắm mắt'), wake=button('Thức dậy')
+      await rest.click()
+      await expect(wake).toBeFocused()
+      for(const key of ['Shift+Tab','Tab','h','7']) {
+        await page.keyboard.press(key)
+        await expect(wake).toBeFocused()
+      }
+      await page.keyboard.press('Enter')
+      await expect(rest).toBeFocused()
+      expect(await page.evaluate(()=>(window as unknown as {keys:string[]}).keys)).toEqual([])
+      await rest.click()
+      await page.clock.fastForward(60_100)
+      await expect(wake).toHaveCount(0)
+      await expect(rest).toBeFocused()
+      await expect(page.getByRole('status')).toHaveText('Đã đến giờ')
+      await expect(button('Báo thức')).toHaveAttribute('aria-pressed','false')
+      expect(failures).toEqual([])
+    } finally {await close()}
+  })
+
+  test('14 seat keeps reverse traversal when Tab opens the camera',async({page})=>{
+    const {button,close}=await fixture(page,true,{...defaultControls.bindings,slot7:'Tab',journal:'Digit7'})
+    try {
+      await button('Radio ven hồ').focus()
+      await page.keyboard.press('Shift+Tab')
+      await expect(button('Đứng lên')).toBeFocused()
+    } finally {await close()}
+  })
+
+  test('14 seat actions share one row and only one list at a time',async({page})=>{
+    const {button,failures,close}=await fixture(page,true)
+    const command=()=>page.evaluate(()=>(window as unknown as {command:()=>string|undefined}).command())
+    try {
+      await expect(button('Đồ uống')).toBeVisible({timeout:30000})
+      await page.evaluate(()=>document.fonts.ready)
+      for(const [width,height] of [[568,320],[844,390],[932,430],[1024,512]] as const) {
+        await page.setViewportSize({width,height})
+        await button('Đồ uống').tap()
+        await expect(button('Uống trà')).toBeVisible()
+        const hit=await page.locator('.relax button:visible').evaluateAll(buttons=>buttons.map(el=>{
+          const {x,y,width:w,height:h}=el.getBoundingClientRect()
+          return {x,y,w,h,clear:el.contains(document.elementFromPoint(x+w/2,y+h/2))}
+        }))
+        expect(hit).toHaveLength(9)
+        for(const [i,r] of hit.entries()) {
+          expect(r.clear).toBe(true)
+          expect(Math.min(r.w,r.h)).toBeGreaterThanOrEqual(44)
+          expect(r.y+r.h).toBeLessThanOrEqual(height)
+          expect(r.x+r.w).toBeLessThanOrEqual(width)
+          for(const q of hit.slice(i+1)) {
+            expect(r.x+r.w<=q.x || q.x+q.w<=r.x || r.y+r.h<=q.y || q.y+q.h<=r.y).toBe(true)
+          }
+        }
+        await button('Cửa sổ').tap()
+        await expect(button('Cacao')).toBeHidden()
+        await button('Khép rèm').tap()
+        await button('Mở kính').tap()
+        await button('Mở rèm').tap()
+        await button('Khép kính').tap()
+        await page.keyboard.press('Escape')
+        await expect(button('Cửa sổ')).toBeFocused()
+        await expect(button('Mở kính')).toBeHidden()
+      }
+      for(const [label,action] of [['Uống trà','tea'],['Cà phê','coffee'],['Cacao','cocoa']] as const) {
+        await button('Đồ uống').tap()
+        await button(label).tap()
+        await expect(button('Cacao')).toBeHidden()
+        expect(await command()).toBe(action)
+        expect(await command()).toBeUndefined()
+      }
+      await button('Cửa sổ').tap()
+      await page.touchscreen.tap(220,200)
+      await expect(button('Khép rèm')).toBeHidden()
+      expect(failures).toEqual([])
+    } finally { await close() }
+  })
+
   test('Mouse Look releases the cursor, focus returns and first input only wakes',async({page})=>{
     const {button,failures,close,panel}=await fixture(page,true)
     const command=()=>page.evaluate(()=>(window as unknown as {command:()=>string|undefined}).command())
@@ -561,8 +655,9 @@ test.describe('11.7 panel',()=>{
       const bindings = {...defaultControls.bindings,act:'Space',jump:'KeyE',slot7:'ShiftLeft',run:'Digit7'}
       const {close,failures} = await fixture(page,true,bindings)
       try {
+        await page.getByRole('button',{name:'Đồ uống'}).click()
         const keys = page.locator('.relax kbd')
-        await expect(keys).toHaveText(['1','Shift','2','Space'])
+        await expect(keys).toHaveText(['1','2','Shift','Space'])
         await page.evaluate(() => document.fonts.ready)
         for (const key of await keys.all()) {
           await expect(key).toBeVisible()

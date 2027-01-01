@@ -1,3 +1,4 @@
+import { Cabin, WindowActions } from './Cabin'
 import { Lens } from '../memories/lens'
 import instantIcon from './memories/camera.svg'
 import { Aquarium } from './Aquarium'
@@ -22,7 +23,7 @@ import { balance, crops } from '../farm/config'
 import { slots } from '../inventory/items'
 import { care, species } from '../animals/config'
 import { Inventory } from './Inventory'
-import { Kitchen, MealHud } from './Kitchen'
+import { Dining, Kitchen, MealHud } from './Kitchen'
 import { menuKeys, dismissLayer, ActionButton, PauseTitle, Picture, SaveAlert, Warning } from './cozy/Cozy'
 import { Gathering, ProgressValue } from './Progress'
 import { saveFailure, Saves } from './Saves'
@@ -40,6 +41,11 @@ import { PointerLook, type LookState } from '../input/pointerLock'
 import { bindInput } from '../input/browser'
 import { appliedMotion, loadSettings, saveSettings } from '../persistence/settings'
 
+function unavailableShelf() {
+  return {default:({close}:{close:()=>void})=><button onClick={close}>{t('Quay lại')}</button>}
+}
+const Bookshelf = lazy(()=>import('./memories/Bookshelf').then(m=>({default:m.Bookshelf})).catch(unavailableShelf))
+const MemoryWall = lazy(()=>import('./memories/Bookshelf').then(m=>({default:m.MemoryWall})).catch(unavailableShelf))
 const Memories = lazy(() => import('./memories/Memories').catch(()=>({
   default: ({onClose}:{onClose:()=>void}) => <button className="memory-exit" onClick={onClose}>
     {t('Không tải được ảnh.')} · {t('Quay lại')}
@@ -112,6 +118,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const [hud, setHud] = useState<ReturnType<Interaction['hud']>>({
     slot: 0,
     fishing: null,
+    inside:false, resting:false,
     area: 'Hiên nhà',
     message: '',
     prompt: '',
@@ -133,7 +140,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   })
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [weather] = useState(() => new WeatherService(refresh, new URLSearchParams(location.search).get('env')))
-  type Panel = 'aquarium' | 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
+  type Panel = 'library' | 'wall' | 'aquarium' | 'cat' | 'language' | 'shop' | 'storage' | 'kitchen' | 'decor' | 'save' | 'weather' | 'settings' | 'layout' | 'keys' | 'journal' | 'return' | 'new' | 'about'
   const [ingredient, setIngredient] = useState('')
   const [panel, setPanel] = useState<Panel | null>(null)
   const journal = panel === 'journal'
@@ -239,6 +246,10 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   const playing = ready && !opening && !lost && session.status === 'ready' && !wake.suspended
   // Preserve the committed inspector and failed pickup feedback (PB-02).
   // A boot failure has no previous game HUD to show.
+  const inside=hud.inside
+  const [toolsOpen,expandTools]=useState(false)
+  const reading=panel==='library' || panel==='wall' || (panel==='journal' && parents.current.includes('library'))
+  const openAlbum=()=>{resume();setLens(new Lens('album'))}
   const relaxing = hud.aimId==='relax'
   const canPhotograph = playing && !paused && !radioOpen && !portrait && !session.fishing.locked &&
     !hud.placing && !hud.decorating && !hud.stroking && !hud.sipping && !hud.choosingDrink &&
@@ -441,6 +452,8 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         return
       }
       if (event.defaultPrevented || event.isComposing || (!home && !ready) || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return
+      if (event.target instanceof Element && event.target.closest('.dining,.cabin-tools') &&
+          (event.key==='Tab' || event.target instanceof HTMLSelectElement)) return
       if (radioOpen || lens) return // Native dialog and picker handle Escape in order.
       // Tab, Shift, arrows and Space belong to the dialog even when remapped.
       // Native Tab between two buttons has not been defaultPrevented by menuKeys.
@@ -614,10 +627,11 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
           session={session}
           sound={sound}
           onHud={(next) => {
+            if(!next.inside) expandTools(false)
             gather.update(next.gathering)
             meal.update(next.mealProgress)
             setHud((last) =>
-              last.area === next.area &&
+              last.inside === next.inside && last.resting === next.resting && last.area === next.area &&
               !last.fishing &&
               !next.fishing &&
               last.slot === next.slot &&
@@ -639,7 +653,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
                 : next,
             )
           }}
-          paused={stopped}
+          paused={stopped} reading={reading}
           haptics={settings.haptics && !reduce.global}
           steady={reduce.global}
           reductions={reduce}
@@ -689,7 +703,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
   return (
     <main onKeyDown={menuKeys} data-stick-size={controls.layout.stickSize} data-action-size={controls.layout.actionSize}
       data-stick-position={controls.layout.stickPosition} data-action-position={controls.layout.actionPosition}
-      data-memories={!!lens} data-reduced={reduce.global} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || showSaveError || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
+      data-cabin={inside && tour<0 && !session.creative} data-folded={!toolsOpen} data-memories={!!lens} data-reduced={reduce.global} data-resting={inside && hud.resting} data-relax={relaxing} data-modal={radioOpen || paused || !!farm.pendingCatch || showSaveError || session.status === "locked"} className={[hidden && 'hidden', line?.locked && 'angling', controls.leftHanded && 'swapped'].filter(Boolean).join(' ')}>
       {scene}
       {memories}
       {home && (session.status === 'loading' || (starting && !paused) ? <Loading checking={!starting}/> :
@@ -798,7 +812,12 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
         !line && !plot && !animal && hud.slot !== 2 && !hud.placing && !hud.decorating &&
         !hud.choosingDrink && !hud.sipping && !hud.manualLamp && !session.serving && !more &&
         <Tutorial touch={touch && !locked} controls={controls} step={tour} change={setTour} locked={locked}/>}
-      {playing && !lens && !stopped && relaxing && <Relax camera={()=>openMemories('camera')} seatCat={hud.seatCat} stroking={hud.stroking} input={input} radio={sound.radio} sipping={hud.sipping}
+      {playing && inside && !stopped && !relaxing &&
+        !session.creative && !session.serving && !hud.placing && !hud.decorating && !hud.choosingDrink && tour<0 &&
+        <Cabin hidden={hidden || locked || more || !!lens} f={session.fixtures} sound={sound} aim={hud.aimId}/>}
+      {playing && !lens && !stopped && relaxing && <Relax
+        windowActions={<WindowActions f={session.fixtures} sound={sound}/>}
+        read={()=>session.visit('library')} camera={()=>openMemories('camera')} seatCat={hud.seatCat} stroking={hud.stroking} input={input} radio={sound.radio} sipping={hud.sipping}
         dialog={radioOpen || portrait} open={()=>setRadioOpen(true)}/>}
       {playing && !stopped && radioOpen && <Player radio={sound.radio} low={quality==='Thấp' || compact}
         close={()=>setRadioOpen(false)}/>}
@@ -863,10 +882,13 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </nav>
       {hud.slot === 2 && <Supplies touch={touch && !locked} input={input} supply={hud.supply} farm={session.inspection} />}
       {screenError && <p role="status">{t("Trình duyệt chặn toàn màn hình.")}</p>}
-      <footer aria-label={t("Dụng cụ")} inert={!!line && line.phase !== 'Idle'}>
+      {inside && tour<0 && !session.creative && !hidden && !session.serving && <button className="cabin-expand"
+        aria-expanded={toolsOpen} aria-label={t('Dụng cụ')} onClick={()=>expandTools(!toolsOpen)}>
+        <Picture name="moreGold"/></button>}
+      <footer data-folded={!toolsOpen} aria-label={t("Dụng cụ")} inert={!!line && line.phase !== 'Idle'}>
         {tools.map((name, index) => (
           <button
-            key={name}
+            key={name} data-tool=""
             title={display(name)}
             aria-label={display(name)}
             disabled={line?.locked}
@@ -892,6 +914,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             session.startMeal(farm, { kind: 'enjoy', id: served.order.id })
           }} />
       )}
+      {!stopped && !locked && !session.serving && session.diningSeat && <Dining session={session}/>}
       {hud.choosingDrink && !locked && (
         <div className="drinks card" role="group" aria-label={t("Pha đồ uống")}>
           <Picture name="home"/><strong>{t("Pha đồ uống")}</strong>
@@ -978,7 +1001,7 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
       </>}
       <dialog
         ref={dialog}
-        className={panel === 'aquarium' ? 'cozy aquarium' : panel === 'cat' ? 'cozy cat-panel' : panel === 'language' ? 'cozy languages' : panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
+        className={panel==='library' || panel==='wall' ? 'cozy sheet keepsakes' : panel === 'aquarium' ? 'cozy aquarium' : panel === 'cat' ? 'cozy cat-panel' : panel === 'language' ? 'cozy languages' : panel === 'settings' || panel === 'layout' ? 'cozy sheet settings' :
           panel === 'keys' ? 'cozy sheet keys' :
           panel === 'return' || panel === 'new' || panel === 'about' || (opening && session.status === 'ready') ? 'cozy question' :
           journal ? 'cozy sheet ledger journal-open' : panel === 'decor' ? 'cozy sheet shelf' : panel === 'kitchen' ? (ingredient ? 'cozy market' : 'cozy sheet cook') :
@@ -1009,8 +1032,16 @@ export function App({ supported, play }: { supported: boolean; play: PlayRequest
             <p>{t("Lakeside Farm Retreat · Tiến trình lưu trên thiết bị này.")}</p>
             <p className="credits"><a href="https://threejs.org/" target="_blank" rel="noreferrer">{"Three.js"}</a> {t("· Thời tiết")} <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="/mali.txt" target="_blank">Mali</a> · <a href="/Lobster-Two.txt" target="_blank">Lobster Two</a> · <a href="/credits.txt" target="_blank" rel="noreferrer">{t("Ghi công")}</a></p>
             <button className="primary" onClick={back}><NavIcon name="back"/>{t("Quay lại")}</button></>
+        ) : panel==='library' || panel==='wall' ? (
+          <Suspense fallback={<div className="shelf-loading">
+            <Picture name="book"/><strong role="status">{t('Đang tải')}…</strong>
+            <button onClick={resume}>{t('Đóng')}</button>
+          </div>}>
+            {panel==='library' ? <Bookshelf album={openAlbum} journal={()=>visit('journal')} close={resume}/> :
+              <MemoryWall session={session} album={openAlbum} close={resume}/>}
+          </Suspense>
         ) : panel === 'aquarium' ? (
-          <Aquarium session={session} close={resume}/>
+          <Aquarium sound={sound} session={session} close={resume}/>
         ) : panel === 'decor' ? (
           <Cabinet session={session} close={()=>{
             input.interrupted = false

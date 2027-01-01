@@ -1,8 +1,8 @@
 import type { Group, Object3D } from 'three'
-import { readPins, subscribeAlbum } from '../memories/store'
+import { readWall, subscribeAlbum } from '../memories/store'
 import { disposeScene } from './graphics'
 
-// Rebuild only on changes to the clothesline. An older decode must never
+// Rebuild only on changes to keepsakes. An older decode must never
 // attach its textures after unpinning, changing quality or leaving the farm.
 export function mountPhotoLine(parent: Object3D, profile: string) {
   if (!profile) return () => {}
@@ -17,12 +17,12 @@ export function mountPhotoLine(parent: Object3D, profile: string) {
   }
   async function rebuild() {
     const token = ++generation
-    const pins = await readPins(profile)
+    const { photos,wall } = await readWall(profile)
     if (token !== generation) return
-    if (!pins.length) return clear()
+    if (!photos.length && !wall.note && !wall.flower && !wall.milestone) return clear()
     const { photoLine } = await import('./photoLineMesh')
     if (token !== generation) return
-    const line = await photoLine(pins)
+    const line = await photoLine(photos,wall)
     if (token !== generation) return disposeScene(line)
     clear()
     current = line
@@ -31,7 +31,7 @@ export function mountPhotoLine(parent: Object3D, profile: string) {
   // A missing or unavailable album cannot prevent the cabin loading.
   function refresh() { void rebuild().catch(() => {}) }
   const unsubscribe = subscribeAlbum(profile, change => {
-    if (change === 'pins' || change === 'delete') refresh()
+    if (change === 'wall' || change === 'pins' || change === 'delete') refresh()
   })
   refresh()
   return () => {

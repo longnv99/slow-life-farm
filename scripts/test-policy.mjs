@@ -83,7 +83,7 @@ export function performancePlan({ files, scope = [], task = 'auto', perf = 'P0',
   if (major.length || scope.includes('camera') || scope.includes('clock')) {
     level = Math.max(2, level)
     reasons.push('rendering, camera, AI or loop: ' + (major.join(', ') || scope.join(', ')))
-  } else if (local.length || scope.some(s => ['hands','scene','input','movement','world','ui','audio','shell'].includes(s))) {
+  } else if (local.length || scope.some(s => ['hands','scene','input','movement','world','ui','audio','shell','cabin','aquarium'].includes(s))) {
     level = Math.max(1, level)
     reasons.push('local view, interaction or animation')
   } else if (task === 'unknown' || files.some(f => /^(src\/(?!farm\/|animals\/|inventory\/|persistence\/|fishing\/)|vite.config|package-lock)/.test(f))) {
@@ -91,7 +91,7 @@ export function performancePlan({ files, scope = [], task = 'auto', perf = 'P0',
     reasons.push('runtime cost uncertain')
   }
   const hints = runtime.join(' ') + ' ' + scope.join(' ')
-  const area = route ?? (/fixtures|cabin/.test(hints) ? 'cabin'
+  const area = route ?? (/fixtures|cabin|comfort\.ts|Bookshelf\.|photoLineWall\.|aquarium|aquatics\//i.test(hints) ? 'cabin'
     : /animals\/|careRig|livestock|chickens|meadow/.test(hints) ? 'meadow'
     : /garden|hoeRig|wateringRig|harvestBasket|plants|farm\/farm|ui\/Garden/.test(hints) ? 'garden'
     : /fishing|landingRig|rodModel|tackle|water\.ts|Deck|shore/.test(hints) ? 'dock'

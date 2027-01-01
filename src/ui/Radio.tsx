@@ -18,6 +18,9 @@ const icons = {
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
   tea:'M3 9h14v3q0 7-7 7t-7-7ZM17 10q8-1 2 5h-3M3 21h15M7 6q-2-2 0-4m5 4q-2-2 0-4',
   camera:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  glass:'M3 3h18v17H3z M12 3v17M3 10h18M1 21h22',
+  down:'m5 9 7 7 7-7',
   stand:'M6 10l6-6 6 6M12 4v13M5 20h14',
 }
 function Glyph({name}:{name:keyof typeof icons}) {
@@ -116,25 +119,45 @@ export function Player({radio,close,low}:Props & {close:()=>void;low:boolean}) {
   </dialog>
 }
 
-export function Relax({radio,input,open,camera,sipping,dialog,seatCat,stroking}:Props & {
-  seatCat:boolean; stroking:boolean; camera:()=>void
+type SeatMenu='window'|'drinks'
+
+export function Relax({radio,windowActions,read,input,open,camera,sipping,dialog,seatCat,stroking}:Props & {
+  windowActions:React.ReactNode; read:()=>void; seatCat:boolean; stroking:boolean; camera:()=>void
   input:Input; open:()=>void; sipping:boolean; dialog:boolean
 }) {
   const root=useRef<HTMLDivElement>(null)
+  const [menu,show]=useState<SeatMenu>()
+  const busy=sipping || stroking
+  const toggle=(next:SeatMenu)=>show(previous=>previous===next ? undefined : next)
+  function drink(kind:'tea'|'coffee'|'cocoa') {
+    if (!busy) input.send(kind)
+    show(undefined)
+  }
   const {tracks,index,playing,pending,failed}=useSyncExternalStore(radio.subscribe,radio.snapshot)
   const track=tracks[index]
   const keys=input.controls.bindings
   useLayoutEffect(()=>{
     if (dialog) return
     const node=root.current!
+    // The two choices share a single open group. Close it before the
+    // global pause shortcut, without stealing mapped seat controls.
+    function dismiss(e:KeyboardEvent) {
+      const trigger=node.querySelector<HTMLButtonElement>('[aria-expanded=true]')
+      if (trigger && e.key==='Escape' && !e.defaultPrevented) {
+        e.preventDefault()
+        show(undefined)
+        trigger.focus()
+      }
+    }
     let timeout:number
     let keyboard=!!node.querySelector(':focus-visible')
     function wake() {
       clearTimeout(timeout)
       node.inert=false
-      if (!keyboard) timeout=window.setTimeout(()=>{node.inert=true},4300)
+      if (!keyboard) timeout=window.setTimeout(()=>{node.inert=true;show(undefined)},4300)
     }
     function pointer(e:PointerEvent) {
+      if (e.type==='pointerdown' && (!(e.target instanceof Node) || !node.contains(e.target))) show(undefined)
       if (e.type==='pointerdown' || e.movementX || e.movementY) keyboard=false
       wake()
     }
@@ -143,19 +166,21 @@ export function Relax({radio,input,open,camera,sipping,dialog,seatCat,stroking}:
       const hidden=node.inert
       keyboard=true
       wake()
-      if (input.action(e.code) === 'slot7') return
+      const action=input.action(e.code)
+      const backward=e.key==='Tab' && e.shiftKey
+      if (action==='slot7' && !backward) return
       if (hidden) {
         e.preventDefault()
         node.querySelector('button')?.focus()
         return
       }
-      const action=input.action(e.code)
       // Explicit seat bindings take precedence, including Space and Tab.
       // Shift+Tab still gives keyboard users a way to cycle backward.
-      if (!(e.key==='Tab' && e.shiftKey) &&
+      if (!backward &&
           (action==='slot1' || action==='slot2' || (action==='slot3' && node.querySelector('[data-pet]')) || action==='act' || action==='cancel')) {
         e.preventDefault()
         if (e.repeat) return
+        show(undefined)
         if (action==='slot1') {
           const opener=node.querySelector('button')
           opener?.focus()
@@ -164,7 +189,7 @@ export function Relax({radio,input,open,camera,sipping,dialog,seatCat,stroking}:
         else if (action==='slot3') node.querySelector<HTMLButtonElement>('[data-pet]')?.click()
         else input.send(action==='slot2'?'tea':'stand')
       } else if (e.key==='Tab') {
-        const buttons=Array.from(node.querySelectorAll<HTMLButtonElement>('button:enabled'))
+        const buttons=Array.from(node.querySelectorAll<HTMLButtonElement>('button:enabled')).filter(b=>b.getClientRects().length)
         const i=buttons.indexOf(document.activeElement as HTMLButtonElement)
         e.preventDefault()
         const next=e.shiftKey ? (i<=0?buttons.length-1:i-1) : (i+1)%buttons.length
@@ -174,11 +199,13 @@ export function Relax({radio,input,open,camera,sipping,dialog,seatCat,stroking}:
       }
     }
     wake()
+    window.addEventListener('keydown',dismiss,true)
     window.addEventListener('keydown',key)
     window.addEventListener('pointermove',pointer,true)
     window.addEventListener('pointerdown',pointer,true)
     return ()=>{
       clearTimeout(timeout)
+      window.removeEventListener('keydown',dismiss,true)
       window.removeEventListener('keydown',key)
       window.removeEventListener('pointermove',pointer,true)
       window.removeEventListener('pointerdown',pointer,true)
@@ -186,23 +213,39 @@ export function Relax({radio,input,open,camera,sipping,dialog,seatCat,stroking}:
   },[input,dialog])
   return <div className="relax" ref={root} data-player={dialog}>
     <div className="mini">
-      <button aria-label={t('Radio ven hồ')} onClick={open}>
+      <button aria-label={t('Radio ven hồ')} onClick={()=>{show(undefined);open()}}>
         <Glyph name="bars"/><b>{failed?t('Không phát được bài này.'):track?.title ?? t('Radio ven hồ')}</b>
         <kbd className="keyboard">{keyName(keys.slot1)}</kbd>
       </button>
       {!dialog && track && <Toggle radio={radio} active={playing || pending}/>}
     </div>
-    <div className="relax-actions">
-      <button data-testid="seat-camera" disabled={sipping || stroking} onClick={camera} aria-label={t('Máy ảnh')}>
-        <Glyph name="camera"/><kbd className="keyboard">{keyName(keys.slot7)}</kbd>
+    {seatCat && <button className="seat-pet" aria-label={t('Vuốt ve')} data-pet disabled={busy} onClick={()=>{show(undefined);input.send('petCat')}}>
+      <Paw/><span>{t('Vuốt ve')}</span><kbd className="keyboard">{keyName(keys.slot3)}</kbd>
+    </button>}
+    <div className="relax-actions" role="group" aria-label={t('Ghế cửa sổ')}>
+      <div className="seat-group">
+        <button aria-expanded={menu==='window'} aria-controls="seat-window" onClick={()=>toggle('window')}>
+          <Glyph name="glass"/><span>{t('Cửa sổ')}</span><Glyph name="down"/>
+        </button>
+        <div id="seat-window" className="seat-menu" hidden={menu!=='window'}>{windowActions}</div>
+      </div>
+      <div className="seat-group">
+        <button disabled={busy} aria-expanded={menu==='drinks'} aria-controls="seat-drinks" onClick={()=>toggle('drinks')}>
+          <Glyph name="tea"/><span>{t('Đồ uống')}</span><Glyph name="down"/>
+        </button>
+        <div id="seat-drinks" className="seat-menu" hidden={menu!=='drinks'}>
+          <button disabled={busy} onClick={()=>drink('tea')} aria-label={t('Uống trà')}>
+            {t('Trà nóng')}<kbd className="keyboard">{keyName(keys.slot2)}</kbd>
+          </button>
+          <button disabled={busy} onClick={()=>drink('coffee')}>{t('Cà phê')}</button>
+          <button disabled={busy} onClick={()=>drink('cocoa')}>{t('Cacao')}</button>
+        </div>
+      </div>
+      <button disabled={busy} onClick={()=>{show(undefined);read()}}><Glyph name="book"/><span>{t('Đọc sách')}</span></button>
+      <button data-testid="seat-camera" disabled={busy} onClick={()=>{show(undefined);camera()}} aria-label={t('Máy ảnh')}>
+        <Glyph name="camera"/><span>{t('Chụp ảnh')}</span><kbd className="keyboard">{keyName(keys.slot7)}</kbd>
       </button>
-      {seatCat && <button data-pet disabled={sipping || stroking} onClick={()=>input.send('petCat')} aria-label={t('Vuốt ve')}>
-        <Paw/><span>{t('Vuốt ve')}</span><kbd className="keyboard">{keyName(keys.slot3)}</kbd>
-      </button>}
-      <button disabled={sipping || stroking} onClick={()=>input.send('tea')} aria-label={t('Uống trà')}>
-        <Glyph name="tea"/><span>{t('Uống trà')}</span><kbd className="keyboard">{keyName(keys.slot2)}</kbd>
-      </button>
-      <button onClick={()=>input.send('stand')} aria-label={t('Đứng lên')}>
+      <button className="seat-stand" aria-label={t('Đứng lên')} onClick={()=>input.send('stand')}>
         <Glyph name="stand"/><span>{t('Đứng lên')}</span><kbd className="keyboard">{keyName(keys.act)}</kbd>
       </button>
     </div>

@@ -26,13 +26,13 @@ function lighting(s: EnvironmentSnapshot) {
     mist: Number(s.fog),
     cloud: Math.max((s.cloud ?? 20)/100,s.rain ? .89 : s.fog ? .55 : 0),
     windMps: s.windMps, windX: -Math.sin(angle)*strength, windZ: Math.cos(angle)*strength,
-    rain: Number(s.rain),
+    rain: Number(s.rain), storm: Number(!!s.storm),
   }
 }
 type Light = ReturnType<typeof lighting>
 const keys = Object.keys(lightingDefaults()) as (keyof Light)[]
 function lightingDefaults(): Light {
-  return { day:1, elevation:.86, west:-.5, lamps:0, mist:0, cloud:.2, windMps:2, windX:.5, windZ:.2, rain:0 }
+  return { day:1, elevation:.86, west:-.5, lamps:0, mist:0, cloud:.2, windMps:2, windX:.5, windZ:.2, rain:0, storm:0 }
 }
 
 // Presentation only. Retarget from the displayed values, never from the previous forecast.

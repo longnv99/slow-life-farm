@@ -1,5 +1,14 @@
 # Hợp đồng renderer · WebGL2 / R3F
 
+## 14 · Cabin Overhaul
+
+- [Nội thất](../src/render/interior.ts) đổi màu, độ nhám và độ nổi trên các vật liệu dùng chung. [Rèm](../src/render/comfort.ts) giữ bóng nếp gấp trong màu đỉnh, tính lại pháp tuyến khi kéo. [Ánh sáng](../src/render/lighting.ts) tách đèn phòng, đầu giường và hiên. Đèn đầu giường dùng ánh hắt cục bộ trên đồ đạc và ván gỗ, không có bản đồ bóng riêng. [Than hồng](../src/render/hearth.ts) nguội dần sau khi tắt lửa.
+- Ánh sáng cửa sổ theo hướng nắng, mây, mưa, giông và độ khép rèm. [Shader kính](../src/render/batch.ts) bỏ phần đang mở, vẽ giọt mưa và xấp xỉ ảnh phản chiếu của đèn theo góc nhìn. Không dựng lại cả căn phòng qua gương. Giọt trên kính đứng yên khi dùng Low, ngắm bằng cảm ứng hoặc giảm chuyển động thiên nhiên.
+- [Low trong cabin](../src/render/Lake.tsx) ưu tiên vẽ mặt đặc của đồ đạc để ghi độ sâu sớm, giảm số hạt bụi và dùng [lưới thông ở mức xa](../src/render/pine.ts) cả khi nhìn qua cửa. [Gương hồ](../src/render/graphics.ts) có thể dùng lại ma trận lần vẽ trước khi thấy toàn bộ hồ, mắt chỉ dịch nhẹ theo chiều cao và giữ nguyên vị trí ngang. Đổi ống kính hoặc đánh dấu gương cần cập nhật sẽ bỏ qua ngưỡng này.
+- [Tư thế nghỉ](../src/world/fixtures.ts) điều khiển góc tựa sofa và tầm mắt bên cửa sổ. Chăn sofa bám theo đệm đã chọn. Giường dùng lại nếp chăn của cảnh thức dậy. [Tách bên cửa sổ](../src/render/radio.ts) đổi màu nước theo loại đồ uống. [Bug](../src/render/cat/index.ts) nhận tư thế lắng nghe và đánh hơi từ [hành vi trong nhà](../src/companion/ai.ts).
+- [Bếp](../src/render/kitchen.ts) gộp chi tiết theo món. Tay bám vào dụng cụ khi chế biến, bày và nâng món. Khi ngồi ăn hoặc [theo cá](../src/render/aquatics/aquarium.ts), camera đổi khung nhìn mà vẫn giữ vị trí người chơi. Hạt thức ăn và vòng gõ kính dùng chung lượt vẽ kính bể, bỏ khỏi vùng vẽ khi hết hiệu ứng.
+- [Tường kỷ niệm](../src/render/photoLine.ts) lấy lại ảnh thu nhỏ đã giải mã cho dây ảnh cửa sổ. Khi đổi nội dung hoặc rời cảnh, hủy kết quả tải cũ và giải phóng tài nguyên của nhóm ảnh. HUD thu gọn và hiệu ứng nhắm mắt nằm ở lớp DOM, tách khỏi ảnh chụp trong game.
+
 <a id="seat117"></a>
 ## 11.7 · Từ lối đi đến ghế cửa sổ
 

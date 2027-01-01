@@ -18,6 +18,7 @@ test('13.2 P2 touch can exit a stalled camera load and still shoot after timeout
   const errors = await boot(page,createFarm(),'V2',true)
   await enterFarm(page)
   await waitForWorld(page,true)
+  await page.locator('.cabin-expand').tap()
   const id = (name:string)=>page.getByTestId(name)
   const tools = page.locator('footer button')
   await tools.nth(1).tap()

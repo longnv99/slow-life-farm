@@ -12,6 +12,8 @@ dialog.cozy .stock-title .close {width:46px;height:46px;border-radius:50%;font-s
 .menu select {min-height:44px;background:#fffbef;border:1px solid #948665;border-radius:12px;padding:6px;font:inherit}
 dialog.cozy .menu section .primary {margin-top:auto;min-height:54px;padding:3px}
 .meal-hud progress {display:block;width:100%;margin-top:10px;height:10px;accent-color:#485f35}
+.meal-hud .dining-hint {display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+[data-compact] .meal-hud .dining-hint {font-size:13px;clear:both}
 main:has(.meal-hud) :is(.actions,.aim,.feedback,.stick,.supplies) {visibility:hidden}
 @media(max-width:840px){
  .cozy .menu {grid-template-columns:1fr 1fr;gap:12px;padding:12px}
@@ -26,3 +28,24 @@ main:has(.meal-hud) :is(.actions,.aim,.feedback,.stick,.supplies) {visibility:hi
  .ingredient {padding:10px 0}
  .dishes button {padding:4px}
 }
+
+/* Both columns stay usable when a long recipe list or fish warning scrolls. */
+dialog.cozy.cook .menu.pages {
+  grid-template-rows:minmax(0,1fr);overflow:hidden;
+}
+dialog.cozy.cook .menu.pages>:is(section,.dishes) {
+  min-height:0;align-self:stretch;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;padding:6px;scroll-padding:6px;
+}
+dialog.cozy.cook .menu section>* {flex-shrink:0}
+dialog.cozy.cook .dishes button {overflow-wrap:anywhere;height:auto}
+@media(max-width:625px) {
+  dialog.cozy.cook .menu.pages {grid-template-rows:minmax(0,2fr) minmax(0,3fr)}
+}
+main .card.dining {width:min(270px,34vw);padding:9px}
+main .dining select {
+  width:100%;border:1px solid #af8c56;border-radius:13px;padding:4px 10px;
+  font:inherit;color:inherit;background:#fff5dc;min-height:44px;
+}
+main .card.dining>button {margin-top:6px;min-height:44px}
+main .dining .dish {width:47px;height:36px;flex:none}

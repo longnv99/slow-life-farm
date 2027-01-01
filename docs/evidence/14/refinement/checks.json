@@ -1,0 +1,563 @@
+{
+  "totals": {
+    "attempts": 23,
+    "failures": 4,
+    "regressions": 0,
+    "ms": 221418,
+    "measurements": 0,
+    "samples": 0,
+    "samplesReused": 0,
+    "browserExecuted": 10,
+    "browserReused": 0,
+    "unitPassed": 34,
+    "unitFilesReused": 0,
+    "stepsReused": 5
+  },
+  "attempts": {
+    "PASS": 18,
+    "FAIL": 4,
+    "BLOCKED_ENVIRONMENT": 0,
+    "DEFERRED_HARDWARE": 0,
+    "UNVERIFIED": 1,
+    "CACHED_PASS": 0
+  },
+  "browser": {
+    "PASS": 7,
+    "FAIL": 1,
+    "BLOCKED_ENVIRONMENT": 0,
+    "DEFERRED_HARDWARE": 3,
+    "UNVERIFIED": 3,
+    "CACHED_PASS": 0
+  },
+  "runs": [
+    {
+      "run": "run-ha7Ypz",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "14 seat actions|remapped keys fit",
+      "reason": "",
+      "status": "FAIL",
+      "checks": {
+        "static": "PASS",
+        "build": "PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 3980
+    },
+    {
+      "run": "run-331dkB",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "14 seat actions",
+      "reason": "The name selector matches literal substrings. Select the single grouped window-seat case.",
+      "status": "FAIL",
+      "checks": {
+        "static": "PASS",
+        "build": "PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 1,
+        "CACHED_PASS": 0
+      },
+      "ms": 4916
+    },
+    {
+      "run": "run-VLzHvl",
+      "suite": [
+        "tests/unit/cooking.test.ts"
+      ],
+      "name": "Cabin 14",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 4,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 5172
+    },
+    {
+      "run": "run-AIpEZB",
+      "suite": [
+        "tests/unit/lakeside.test.ts"
+      ],
+      "name": "Cabin 14",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 3,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 7308
+    },
+    {
+      "run": "run-HTMIp8",
+      "suite": [
+        "tests/unit/fixtures.test.ts"
+      ],
+      "name": "Cabin 14",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 5,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 5117
+    },
+    {
+      "run": "run-RjRZt7",
+      "suite": [
+        "tests/unit/graphics.test.ts"
+      ],
+      "name": "Cabin 14",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 2,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 7469
+    },
+    {
+      "run": "run-lFmncv",
+      "suite": [
+        "tests/unit/fixtures.test.ts"
+      ],
+      "name": "cuff",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 2,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 7009
+    },
+    {
+      "run": "run-yoIY7l",
+      "suite": [
+        "tests/unit/i18n.test.ts"
+      ],
+      "name": "catalogue",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 2,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 4397
+    },
+    {
+      "run": "run-AVqkxq",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "14 seat actions",
+      "reason": "Removed orphan preview lock of confirmed zombie process 15438 from the previous preview. Port 4173 is free.",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "build": "PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 17504
+    },
+    {
+      "run": "run-NyIKv9",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "remapped",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "build": "CACHED_PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 2,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 16450
+    },
+    {
+      "run": "run-HRMqAg",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "Mouse Look releases",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "build": "CACHED_PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 24347
+    },
+    {
+      "run": "run-W49NxS",
+      "suite": [
+        "tests/unit/swim.test.ts"
+      ],
+      "name": "Cabin 14",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 2,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 5767
+    },
+    {
+      "run": "run-cVqytt",
+      "suite": [
+        "tests/unit/lakeside.test.ts"
+      ],
+      "name": "11.7 window lens",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 8,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 9149
+    },
+    {
+      "run": "run-eWLLhO",
+      "suite": [
+        "tests/unit/lakeside.test.ts"
+      ],
+      "name": "11.7 walk from bed",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 1,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 5849
+    },
+    {
+      "run": "run-kSr0xt",
+      "suite": [
+        "tests/unit/lakeside.test.ts"
+      ],
+      "name": "tea clears the glass",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 1,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 8385
+    },
+    {
+      "run": "run-N3OS4s",
+      "suite": [
+        "tests/unit/cat-interaction.test.ts"
+      ],
+      "name": "one seat gesture",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 1,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 4230
+    },
+    {
+      "run": "run-Wh7DaL",
+      "suite": [
+        "tests/unit/memories.test.ts"
+      ],
+      "name": "14 captures",
+      "reason": "",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 1,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 3531
+    },
+    {
+      "run": "run-CYtv9I",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "14 ",
+      "reason": "Check focus after bed rest, Shift+Tab remapped to camera and the simplified selectors below 740px.",
+      "status": "UNVERIFIED",
+      "checks": {
+        "static": "PASS",
+        "build": "PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 3,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 11086
+    },
+    {
+      "run": "run-jfCCrE",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "14 bed",
+      "reason": "Separated the bed and chair DOM fixtures from the 3-case batch deferred to hardware. No 3D renderer needed for these key and focus assertions.",
+      "status": "FAIL",
+      "checks": {
+        "static": "PASS",
+        "build": "CACHED_PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 1,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 22168
+    },
+    {
+      "run": "run-dREHUP",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "14 seat",
+      "reason": "Separated the bed and chair DOM fixtures from the 3-case batch deferred to hardware. No 3D renderer needed for these key and focus assertions.",
+      "status": "FAIL",
+      "checks": {
+        "static": "PASS",
+        "build": "CACHED_PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 2,
+        "CACHED_PASS": 0
+      },
+      "ms": 17318
+    },
+    {
+      "run": "run-VE9Qp2",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "14 bed",
+      "reason": "Restore focus before unmounting the wake button, then retest seat shortcuts under the new build hash as requested by the runner.",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "build": "PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 11965
+    },
+    {
+      "run": "run-QNQdEV",
+      "suite": [
+        "tests/browser/lakeside.spec.ts"
+      ],
+      "name": "14 seat",
+      "reason": "Restore focus before unmounting the wake button, then retest seat shortcuts under the new build hash as requested by the runner.",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "build": "CACHED_PASS"
+      },
+      "vitest": null,
+      "browser": {
+        "PASS": 2,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 14075
+    },
+    {
+      "run": "run-QzgZsL",
+      "suite": [
+        "tests/unit/swim.test.ts"
+      ],
+      "name": "Cabin 14",
+      "reason": "Bờ sỏi raises a small basalt crown under the right plant after the first geometry check.",
+      "status": "PASS",
+      "checks": {
+        "static": "PASS",
+        "vitest": "PASS"
+      },
+      "vitest": 2,
+      "browser": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED_ENVIRONMENT": 0,
+        "DEFERRED_HARDWARE": 0,
+        "UNVERIFIED": 0,
+        "CACHED_PASS": 0
+      },
+      "ms": 4226
+    }
+  ]
+}

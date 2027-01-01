@@ -1,5 +1,8 @@
-import { describe, expect, it } from 'vitest'
-import { Vector3 } from 'three'
+import { readFileSync } from 'node:fs'
+import { describe, expect, it, vi } from 'vitest'
+import { PerspectiveCamera, Texture, Vector3, type Mesh, type ShaderMaterial } from 'three'
+import { FarmSession } from '../../src/farm/session'
+import { aquariumView } from '../../src/render/aquatics/aquarium'
 import { tankIssue } from '../../src/fishing/aquarium'
 import { expectedWeight, makeSpecimen } from '../../src/fishing/catalog'
 import { lanes, swim } from '../../src/render/aquatics/swim'
@@ -187,4 +190,71 @@ describe('aquarium swimming', () => {
       expect(s.body.position.distanceTo(newcomer.body.position)).toBeGreaterThan(.02)
     })
   })
+})
+
+it('Cabin 14 food draws a fish up and tapping briefly speeds its tail, without changing inventory',()=>{
+  const fish=[resident(0,'10.3',7.5,9.1)]
+  const original=structuredClone(fish)
+  const hungry=lanes(fish,false,[]), normal=lanes(fish,false,[])
+  for (let i=0;i<65;i++) {
+    swim(hungry,1/30,0,1)
+    swim(normal,1/30,0)
+  }
+  expect(hungry[0]!.body.position.y).toBeGreaterThan(normal[0]!.body.position.y+.045)
+  const startled=lanes(fish,false,[]), calm=lanes(fish,false,[])
+  for (let i=0;i<15;i++) {
+    swim(startled,1/30,0,0,1-i/30)
+    swim(calm,1/30,0)
+  }
+  expect(startled[0]!.stroke).toBeGreaterThan(calm[0]!.stroke)
+  expect(fish).toEqual(original)
+})
+
+it('Cabin 14 follows one UID, returns to wide view and reuses three draws across four layouts',()=>{
+  const data=(id:string)=>Uint8Array.from(readFileSync('src/render/aquatics/'+id+'.bin')).buffer
+  const skin=new Texture(), tank=aquariumView(data('cove'),skin,data('sculpt'))
+  const session=new FarmSession(()=>{})
+  const camera=new PerspectiveCamera(40,844/390,.04,420)
+  const eye={x:0,y:0,z:0,yaw:0,pitch:0,fov:0}
+  const [cabinet,glass]=tank.group.children as Mesh[]
+  const water=(cabinet!.material as ShaderMaterial).uniforms
+  session.viewingTank=true
+  session.farm.specimens=neons().slice(0,3)
+  function step(reduced=false) {
+    tank.frame(eye,session,camera.aspect,1/30,reduced)
+    camera.position.set(eye.x,eye.y,eye.z)
+    camera.rotation.set(eye.pitch,eye.yaw,0,'YXZ')
+    camera.fov=eye.fov
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+    tank.update(camera,session,1/30,'low',reduced,1)
+  }
+  vi.stubGlobal('document',{hidden:false})
+  try {
+    step()
+    const wide={...eye}
+    const plain=glass!.geometry.drawRange.count
+    session.tankGesture='feed'
+    for (let i=0;i<4;i++) {
+      session.fixtures.style.tank=i
+      step()
+      expect(water.layoutId!.value).toBe(i)
+      expect(glass!.geometry.drawRange.count).toBeGreaterThan(plain)
+      expect(tank.group.children).toHaveLength(3)
+    }
+    session.selectedFish='catch-1'
+    session.followFish=true
+    for (let i=0;i<45;i++) step()
+    expect(eye.fov).toBeLessThan(wide.fov*.6)
+    expect(eye.z).not.toBe(wide.z)
+    session.farm.specimens=[]
+    step()
+    step(true)
+    expect(eye).toEqual(wide)
+    expect(glass!.geometry.drawRange.count).toBe(plain)
+  } finally {
+    vi.unstubAllGlobals()
+    tank.dispose()
+    skin.dispose()
+  }
 })

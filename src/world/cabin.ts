@@ -1,5 +1,5 @@
 // Metres above the cabin floor. Local +Z points from the lake to the pillows.
-// The two views of the facade share these cuts, including the fixed glazing.
+// The two views of the facade share these cuts, including the sliding glass.
 export const entry = { x: 2.18, z: 2.15, width: 2, leaf: 1.84, grip: -.68 }
 export const picture = { left: -3.58, right: .82, sill: .56, head: 3.06, z: 2, bars: [-2.89, -1.63, .52], rail: 2.71 }
 export const ivyPot = { x:picture.left, z:1.46, radius:.207 }

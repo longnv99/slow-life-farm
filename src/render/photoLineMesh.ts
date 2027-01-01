@@ -3,7 +3,8 @@ import {
   SRGBColorSpace, TubeGeometry, Vector3,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import type { Print } from '../memories/store'
+import { wallPaper } from './photoLineWall'
+import type { Print, Wall } from '../memories/store'
 import { picture } from '../world/cabin'
 import { Parts } from './parts'
 
@@ -39,11 +40,17 @@ async function atlas(pins: Print[]) {
   return texture
 }
 
-export async function photoLine(pins: Print[]) {
-  const texture = await atlas(pins)
+export async function photoLine(pins: Print[], wall: Wall) {
+  const keepsakes = new Group()
+  const texture = pins.length ? await atlas(pins) : null
+  keepsakes.add(wallPaper(wall,pins.length,texture?.image,width,height))
+  if (!texture) return keepsakes
+  const atlasWidth = texture.image.width
   const group = new Group(), p = new Parts()
+  keepsakes.add(group)
   const images: PlaneGeometry[] = []
-  const reach = 1.8, z = picture.z+.168
+  // Mount in front of the deepest pleat, including the back of each clip.
+  const reach = 1.8, z = picture.z+.40
   const wire = (x: number) => picture.head - .04 - .36*(1 - (x/reach)**2)
   group.name = 'window memories'
   group.position.set((picture.left+picture.right)/2,0,z)
@@ -52,6 +59,7 @@ export async function photoLine(pins: Print[]) {
     new Vector3(-reach,anchor,0), new Vector3(0,2*wire(0)-anchor,0), new Vector3(reach,anchor,0))
   p.add(new TubeGeometry(curve,32,.009,5),'#dfa967',0,0,0,1,1,1)
   for (const x of [-reach,reach]) {
+    p.add(new BoxGeometry(),'#956037',x,wire(x)+.145,-.017,.029,.29,.029)
     p.oval('#956037',x,wire(x),-.019,.053,.053,.016)
     p.oval('#f1b44f',x,wire(x),0,.031,.031,.03)
   }
@@ -61,7 +69,7 @@ export async function photoLine(pins: Print[]) {
     const span = i === pins.length ? height : width
     for (let v=0;v<uv.count;v++) {
       // Keep a small inset between neighbouring images when mipmapped.
-      uv.setX(v,(i*width + 4 + uv.getX(v)*(span-8))/texture.image.width)
+      uv.setX(v,(i*width + 4 + uv.getX(v)*(span-8))/atlasWidth)
     }
     images.push(plane.rotateZ(angle).translate(x,y,d))
   }
@@ -87,5 +95,5 @@ export async function photoLine(pins: Print[]) {
     map: texture, transparent: true, depthWrite: false, toneMapped: false,
   }))
   group.add(mounted)
-  return group
+  return keepsakes
 }

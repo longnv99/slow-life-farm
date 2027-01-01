@@ -1,3 +1,4 @@
+import { Comfort } from './comfort'
 import { bedExit } from './wake'
 import { bedside, diningChairs, dresser, entry, windowEye, radioPosition, teacup, sash, traySlots } from './cabin'
 import { land, bodies, glassDoor, player, yardGate, type Body, type Point } from './layout'
@@ -181,9 +182,12 @@ export const teaTables = bodies.filter(b => b.id === 'tea' || b.id === 'coffee-t
 export const hearth = bodies.find(b => b.id === 'hearth')!
 export const serving = { pour: .72, filled: 1.56, stir: 2, lift: 2.72, sip: 3.54, down: 4.53, end: 4.93 }
 type Mode = 'auto' | 'on' | 'off'
-type Drink = 'tea' | 'coffee'
+type Drink = 'tea' | 'coffee' | 'cocoa'
+export const memoryWall = fixture('wall','Tường kỷ niệm',.83,9.76,1.66,.12,1.12,1.60)
 
-export class Fixtures {
+
+export class Fixtures extends Comfort {
+  readonly pictureLatch = fixture('picture-latch','Cửa sổ',-2.26,2.15,1.26,.08,1.96,.72)
   readonly gate = new Panel(yardGate(false), .5, (b, t) => { b.x = 25 - 2*t })
   readonly door = new Panel(fixture('door', 'Cửa nhà', entry.x, entry.z, entry.leaf, .15, 2.5), .72, hinge)
   readonly window = new Panel(fixture('window', 'Cửa sổ', sash.x, sash.z, 1.62, .14, 1.3, 1), .52,
@@ -212,16 +216,14 @@ export class Fixtures {
     this.lights.set(b === this.switch ? 'porch-light' : b.id, mode)
     this.cue(b, 'click', press)
   }
-  fire = false
-  warmth = 0
   draft = 0
   crackle = 0
   drink?: { table: Body; kind?: Drink; elapsed: number }
   get clock() { return this.time }
   rest?: Rest
   get relaxing() { return this.rest?.body.id === 'window-seat' }
-  sip() {
-    if (!this.drink && !this.rest?.leaving) this.drink = {table:windowTea,kind:'tea',elapsed:2.27}
+  sip(kind:Drink='tea') {
+    if (!this.drink && !this.rest?.leaving) this.drink = {table:windowTea,kind,elapsed:2.27}
   }
   preview?: Body
   reason = ''
@@ -233,6 +235,7 @@ export class Fixtures {
   gesture?: { body: Body; start: number }
 
   constructor(contacts: Contacts) {
+    super()
     this.contacts = contacts
     this.gate.reset(true)
   }
@@ -242,10 +245,22 @@ export class Fixtures {
     if (sound !== 'wood' && sound !== 'cloth') this.gesture = { body, start: this.time }
   }
 
+  // The mesh, glass cutout, lights and hit target share a single opening,
+  // even when the player switches motion off halfway through a slide.
+  alignWindow(instant: boolean) {
+    if (instant) {
+      this.draw=Number(this.curtains)
+      this.slide=Number(this.glassOpen)
+    }
+    this.pictureLatch.x=-2.26+1.26*this.slide
+  }
+
   room(dt: number, eye: Point) {
-    this.warmth += (Number(this.fire) - this.warmth)*(1-Math.exp(-dt*5))
+    this.settleRoom(dt)
+    this.alignWindow(false)
     const inside = Math.abs(eye.x) < 5 && eye.z > 2 && eye.z < 10
-    this.draft = inside ? this.window.progress*clamp(1-Math.hypot(eye.x-sash.x,eye.z-10)/5) : 0
+    this.draft = inside ? Math.max(this.window.progress*clamp(1-Math.hypot(eye.x-sash.x,eye.z-10)/5),
+      this.slide*clamp(1-Math.hypot(eye.x+2.26,eye.z-2)/5)) : 0
     this.crackle = inside && this.fire ? clamp(1-Math.hypot(eye.x-hearth.x,eye.z-hearth.z)/7) : 0
   }
 
@@ -287,6 +302,10 @@ export class Fixtures {
   get blocked() { return this.panels.find(p => p.blocked) }
 
   prompt(b: Body) {
+    if (b === this.pictureLatch) return this.glassOpen ? 'Khép' : 'Mở'
+    if (b.id === 'nightstand') return this.lit('nightstand') ? 'Tắt' : 'Bật'
+    if (b === memoryWall) return 'Mở'
+    if (b.id === 'library') return 'Đọc'
     if (b === radioBody) return 'Mở'
     if (b === windowTea) return 'Uống'
     const panel = this.panels.find(p => p.body === b)
@@ -317,6 +336,15 @@ export class Fixtures {
       return 'Đèn hiên · ' + (this.light === 'auto' ? 'Tự động' : this.light === 'on' ? 'Bật' : 'Tắt')
     }
     if (!pose.grounded || !walkable(pose.x, pose.z, this.bodies)) return 'Hãy đứng trên nền trống'
+    if (b === this.pictureLatch) {
+      this.glassOpen = !this.glassOpen
+      this.cue(b,'slide',press)
+      return ''
+    }
+    if (b.id === 'nightstand') {
+      this.setLight(b,this.lit(b.id) ? 'off' : 'on',press)
+      return ''
+    }
     if (b === hearth) {
       this.fire = !this.fire
       this.cue(b, 'click', press)
@@ -361,6 +389,7 @@ export class Fixtures {
       pose.yaw = r.yaw
       pose.pitch = r.pitch
     }
+    this.reclined = this.blanket = false
     r.leaving = true
     if (instant) delete this.rest
   }
@@ -412,6 +441,12 @@ export class Fixtures {
       eye.x += (b.x + dx - eye.x)*t
       eye.z += (b.z + dz - eye.z)*t
       eye.y -= .42*t
+      if (b.id==='sofa') {
+        const lean = (steady ? Number(this.reclined) : this.lean)*t
+        eye.y -= .194*lean
+        eye.z += .122*lean
+        eye.pitch += .15*lean
+      }
     }
     eye.yaw = r.yaw + pan + turn*t
     const pitch = bed ? bedside.lying.pitch + (bedside.sitting.pitch-bedside.lying.pitch)*(1-t)

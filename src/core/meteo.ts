@@ -126,6 +126,7 @@ export function conditions(data: Forecast, now: number, minute: ReturnType<typeo
   const day = rise < set ? local >= rise && local < set : local >= rise || local < set
   const light = near(rise) ? 'dawn' : near(set) ? 'dusk' : day ? 'day' : 'night'
   return {
+    ...(c.weather_code>=95 ? {storm:true} : {}),
     minute: local, light, rain: c.rain > 0 || wet.includes(c.weather_code),
     fog: [45,48].includes(c.weather_code), hot: c.temperature_2m >= policy.hotC,
     windMps: Math.min(c.wind_speed_10m, policy.maxWind),

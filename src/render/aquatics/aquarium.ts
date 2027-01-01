@@ -63,6 +63,27 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
   let elapsed=0, interest=0, orientation=1, range=1
   let lastProfile: Level | undefined, near: ReturnType<typeof closeDetail> = true
   let marked = '', still = false
+  // Track the last rendered position, including collision avoidance. The
+  // optical zoom leaves the entire dolly path on the room side of the glass.
+  const tracking = new Vector3()
+  function frame(eye: {x:number; y:number; z:number; yaw:number; pitch:number; fov:number},
+    session: FarmSession, aspect: number, dt: number, steady: boolean) {
+    const subject=session.followFish && occupants.find(s=>s.fish.uid===session.selectedFish)
+    const p=subject ? subject.body.position : undefined
+    const blend=steady ? 1 : 1-Math.exp(-Math.min(.1,dt)*5)
+    tracking.x+=((p?.x ?? 0)-tracking.x)*blend
+    tracking.y+=((p ? p.y-1.025 : 0)-tracking.y)*blend
+    tracking.z+=((subject ? 1 : 0)-tracking.z)*blend
+    const full=Math.max(.72/aspect,.345)
+    const close=Math.max(.29/aspect,.165)
+    eye.x=x-1.31
+    eye.y=base+1.025+tracking.y
+    eye.z=z+tracking.x
+    eye.yaw=-Math.PI/2
+    eye.pitch=0
+    eye.fov=360/Math.PI*Math.atan2(full+(close-full)*tracking.z,1.085)
+  }
+
   const screen = new Vector3()
   function pick(nx:number, ny:number) {
     if (!group.visible || !school.mesh.visible) return
@@ -89,6 +110,7 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
     return uid
   }
   function update(camera: PerspectiveCamera, session: FarmSession, dt:number, profile:Level, reduced:boolean, daylight:number) {
+    if (!session.viewingTank) tracking.set(0,0,0)
     const low=profile==='low'
     const distance=camera.position.distanceTo(centre)
     group.visible=!document.hidden && distance<12 && !behindWall(camera.position,session) &&
@@ -105,7 +127,9 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
     const advance=dirty || elapsed>=interval
     const step=advance && dt>0 && !reduced ? elapsed : 0
     if (advance) elapsed=0
-    tank.update(level,step,lamp,daylight,!low && level===0 && !reduced)
+    tank.update(level,step,lamp,daylight,!low && level===0 && !reduced,session.fixtures.style.tank,
+      session.viewingTank ? session.tankGesture : undefined, reduced)
+    if (session.tankGesture) delete session.tankGesture
     if (dirty) {
       const resized=actual!==session.trueSize
       last=session.inspection.specimens
@@ -137,7 +161,7 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
     if (step || dirty) {
       const watching=session.cat.mode==='fish' && Math.abs(session.cat.z-z)<.85
       interest+=(Number(watching)-interest)*(1-Math.exp(-step*1.5))
-      swim(occupants,step,interest)
+      swim(occupants,step,interest,tank.feed,tank.tap)
     }
     for (let i=0;i<occupants.length;i++) {
       const s=occupants[i]!
@@ -151,5 +175,5 @@ export function aquariumView(buffer: ArrayBuffer, skin: Texture, models: ArrayBu
       school.bends[i]!.set(reduced ? 0 : s.bend,s.style==='betta' ? 1 : s.style==='ray' ? 2 : 0)
     }
   }
-  return { group, update, pick, dispose() { school.dispose(); tank.dispose() } }
+  return { group, frame, update, pick, dispose() { school.dispose(); tank.dispose() } }
 }

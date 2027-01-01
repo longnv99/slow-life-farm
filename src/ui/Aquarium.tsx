@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+import type { FarmAudio } from '../audio/farm'
 import type { FarmSession } from '../farm/session'
 import { getSpecies, specimenId, type FishSpecimen } from '../fishing/catalog'
 import { tankCapacity, tankCost, tankIssue, tankLimit } from '../fishing/aquarium'
@@ -9,13 +10,21 @@ import { CozySelect, NavIcon } from './cozy/Controls'
 import { decimal, display, money, number, t } from './i18n/messages'
 import './aquarium.css'
 
+const layouts=['Vịnh xanh','Bờ sỏi','Vườn đá','Lau đỏ'] as const
 const lights = {auto:'Đèn tự động',day:'Đèn ban ngày',night:'Đèn ban đêm'} as const
 const points = (fish: FishSpecimen[]) => fish.reduce((n,s)=>n+tankCost(s),0)
 const capacity = (fish: FishSpecimen[]) => decimal(points(fish)/10) + '/' + number(tankCapacity/10) + ' ' + t('điểm') + ' · ' + number(fish.length) + '/' + number(tankLimit) + ' ' + t('con')
 
-export function Aquarium({session,close}: {session: FarmSession; close: ()=>void}) {
+export function Aquarium({session,close,sound}: {session: FarmSession; close: ()=>void; sound: FarmAudio}) {
   const [manage, setManage] = useState(false)
   const [light, setLight] = useState(session.tankLight)
+  const [layout,setLayout]=useState(session.fixtures.style.tank)
+  const [failed,warn]=useState(false)
+  const [follow,setFollow]=useState(false)
+  const [notice,setNotice]=useState('')
+  const view=useRef<HTMLDivElement>(null)
+  const feedback=useRef(0)
+  const waking=useRef(false)
   const [real, setReal] = useState(session.trueSize)
   const [uid, select] = useState('')
   const tank = session.inspection.specimens.filter(s=>s.location==='tank')
@@ -23,8 +32,46 @@ export function Aquarium({session,close}: {session: FarmSession; close: ()=>void
   const launcher = useRef<HTMLButtonElement>(null)
   useLayoutEffect(()=>{
     session.selectedFish = fish?.uid ?? ''
-    return ()=>{session.selectedFish=''}
-  },[fish,session])
+    session.followFish = follow && !!fish && !manage
+    return ()=>{session.selectedFish='';session.followFish=false}
+  },[fish,follow,manage,session])
+  useLayoutEffect(()=>{
+    const panel=view.current
+    if (!panel) return
+    let timeout=0
+    const fade=()=>{
+      if (!(CSS.supports('selector(:open)') && panel.querySelector('select:open'))) panel.dataset.quiet=''
+    }
+    const wake=(event?:Event)=>{
+      if (event?.type==='pointerdown') waking.current=panel.dataset.quiet!==undefined
+      if (event instanceof KeyboardEvent && panel.dataset.quiet!==undefined &&
+          (event.key==='Enter' || event.key===' ')) event.preventDefault()
+      delete panel.dataset.quiet
+      clearTimeout(timeout)
+      timeout=window.setTimeout(fade,4200)
+    }
+    const activity=['pointerdown','pointermove','focusin','focusout','change']
+    window.addEventListener('keydown',wake,true)
+    for (const name of activity) panel.addEventListener(name,wake)
+    wake()
+    return ()=>{
+      window.removeEventListener('keydown',wake,true)
+      for (const name of activity) panel.removeEventListener(name,wake)
+      clearTimeout(timeout)
+    }
+  },[manage])
+  useLayoutEffect(()=>()=>{clearTimeout(feedback.current);delete session.tankGesture},[session])
+
+  function gesture(action:'feed'|'tap') {
+    // This panel pauses the farm. Unlock the gesture without resuming radio.
+    sound.unlock(true)
+    sound.play(action==='feed'?'feed':'china')
+    session.tankGesture=action
+    setFollow(false)
+    setNotice(t(action==='feed'?'Đã rắc thức ăn':'Đã gõ nhẹ'))
+    clearTimeout(feedback.current)
+    feedback.current=window.setTimeout(()=>setNotice(''),1600)
+  }
 
   function cycle(direction: number) {
     if (!tank.length) return
@@ -32,10 +79,12 @@ export function Aquarium({session,close}: {session: FarmSession; close: ()=>void
     select(tank[(index+direction+tank.length)%tank.length]!.uid)
   }
   function pick(e: MouseEvent<HTMLDivElement>) {
-    if (e.target !== e.currentTarget) return
+    if (waking.current || e.target !== e.currentTarget) return
     const bounds = document.querySelector('.scene canvas')?.getBoundingClientRect()
     if (bounds?.width && bounds.height) {
-      select(session.pickFish?.(2*(e.clientX-bounds.left)/bounds.width-1,1-2*(e.clientY-bounds.top)/bounds.height) ?? '')
+      const id=session.pickFish?.(2*(e.clientX-bounds.left)/bounds.width-1,1-2*(e.clientY-bounds.top)/bounds.height)
+      if (!id) setFollow(false)
+      select(id ?? '')
     }
   }
 
@@ -44,9 +93,16 @@ export function Aquarium({session,close}: {session: FarmSession; close: ()=>void
     setManage(false)
     requestAnimationFrame(()=>launcher.current?.focus({preventScroll:true}))
   }}/>
-  return <div className="tank-view" onClick={pick}>
+  return <div ref={view} className="tank-view" onClick={pick}>
     <div className="tank-controls">
-      <div className="tank-stats"><h2 id="pause-heading">{t('Bể thủy sinh')}</h2>{capacity(tank)}</div>
+      <div className="tank-stats"><h2 id="pause-heading">{t('Bể thủy sinh')}</h2>
+        {failed ? <span role="status">{t('Không thể lưu.')}</span> : capacity(tank)}
+      </div>
+      <CozySelect aria-label={t('Bố cục bể')} value={layout} onChange={e=>{
+        const value=Number(e.target.value)
+        warn(!session.fixtures.customize('tank',value))
+        setLayout(value)
+      }}>{layouts.map((name,i)=><option key={name} value={i}>{t(name)}</option>)}</CozySelect>
       <CozySelect aria-label={t('Đèn bể cá')} value={light} onChange={e=>{
         const key = e.target.value as keyof typeof lights
         session.tankLight = key
@@ -66,12 +122,26 @@ export function Aquarium({session,close}: {session: FarmSession; close: ()=>void
       {tank.length>0 && <>
         <button className="close-stock" aria-label={t('Cá trước')} onClick={()=>cycle(-1)}><NavIcon name="back"/></button>
         <div className="tank-readout" aria-live="polite">
-          {fish ? <><b>{speciesName(fish)} · {formName(fish)}</b>
-            <div>{measures(fish)} · #{specimenId(fish)}</div></> : t('Chọn cá để ngắm')}
+          {notice || (fish ? <><b>{speciesName(fish)} · {formName(fish)}</b>
+            <div>{measures(fish)} · #{specimenId(fish)}</div></> : t('Chọn cá để ngắm'))}
         </div>
         <button className="close-stock" aria-label={t('Cá tiếp theo')} onClick={()=>cycle(1)}><NavIcon name="next"/></button>
+        <div className="tank-tools">
+          <button title={t('Cho ăn')} aria-label={t('Cho ăn')} onClick={()=>gesture('feed')}>
+            <Picture name="seed"/><span>{t('Cho ăn')}</span>
+          </button>
+          <button title={t('Gõ kính')} aria-label={t('Gõ kính')} onClick={()=>gesture('tap')}>
+            <Picture name="hand"/><span>{t('Gõ kính')}</span>
+          </button>
+          <button title={t('Theo cá')} aria-label={t('Theo cá')} aria-pressed={follow} onClick={()=>{
+            if (!fish) cycle(1)
+            setFollow(!follow)
+          }}>
+            <Picture name="inspect"/><span>{t('Theo cá')}</span>
+          </button>
+        </div>
       </>}
-      <button className="primary" ref={launcher} onClick={()=>setManage(true)}>
+      <button className="primary" ref={launcher} onClick={()=>{setFollow(false);setManage(true)}}>
         <Picture name="fish"/>{t('Quản lý cá')}
       </button>
     </div>

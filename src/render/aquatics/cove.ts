@@ -25,7 +25,8 @@ export function cove(buffer: ArrayBuffer) {
   const uniforms = {
     clock:{value:0}, day:{value:1}, room:{value:1},
     focus:{value:new Vector3()}, halo:{value:new Vector2()},
-    optics:{value:tile}, detail:{value:0},
+    optics:{value:tile}, detail:{value:0}, layoutId:{value:0},
+    gesture:{value:new Vector2(6,2)},
   }
   const cabinet = new Mesh(geometry,new ShaderMaterial({
     side:DoubleSide, uniforms,
@@ -35,6 +36,7 @@ export function cove(buffer: ArrayBuffer) {
       uniform float day;
       uniform float room;
       attribute vec4 paint;
+      uniform float layoutId;
       varying vec3 point;
       varying vec3 hue;
       flat varying float kind;
@@ -43,6 +45,44 @@ export function cove(buffer: ArrayBuffer) {
         vec3 rgb=paint.rgb/255.;
         hue=rgb*rgb;
         kind=paint.w;
+        // Keep the cabinet, waterline and open swim lanes fixed. Carve
+        // contrasting banks out of the shared, baked underwater garden.
+        if(layoutId>0. && kind>=6.) {
+          if(layoutId==1.) {
+            // Keep the gravel and basalt round. Each root is entirely on
+            // one bank, so removing the right cluster leaves no torn seams.
+            if(kind==7. && p.x>0.) p=vec3(0.,.81,0.);
+            // Seat the small plant from the missing branch on the basalt.
+            if(kind==8.) {
+              float crown=1.-smoothstep(.035,.105,length(p.xz-vec2(.317,.011)));
+              p.y+=.48*max(0.,p.y-.875)*crown;
+            }
+            if(kind>=16.) {
+              // Preserve shoots around the stones and let the back bank
+              // taper toward the open channel without squashing its tips.
+              float shore=smoothstep(-.04,.15,p.x);
+              float tall=smoothstep(.90,1.21,p.y);
+              p.y-=max(0.,p.y-.88)*shore*(.25+.33*tall);
+              hue*=vec3(1.28,1.15,.74);
+            } else hue*=kind==8. ? vec3(1.39,1.17,.88) : vec3(1.1,1.,.81);
+          } else if(layoutId==2.) {
+            // Iwagumi. Sink driftwood, flatten blades into moss and
+            // extend the tallest basalt crowns at the rear of the tank.
+            if(kind==7.) p=vec3(0.,.81,0.);
+            if(kind>=16.) p.y-=max(0.,p.y-.87)*.77;
+            if(kind==8.) p.y+=max(0.,p.y-.91)*smoothstep(.0,.09,-p.z)*.66;
+            hue*=kind==6. ? vec3(.56,.69,.76) : vec3(.86,1.14,1.17);
+          } else {
+            // Sunset reeds, with an opening in the middle for schooling.
+            p.x=-p.x;
+            if(kind==7.) p=vec3(0.,.81,0.);
+            if(kind>=16.) {
+              p.x*=1.-.31*smoothstep(.0,.17,-p.z);
+              hue=mix(hue,vec3(2.25,.64,.39)*hue.g,smoothstep(.9,1.18,p.y));
+            }
+            if(kind==6.) hue*=vec3(.36,.29,.23);
+          }
+        }
         if(kind==0.) {
           hue*=mix(vec3(.43,.34,.29),vec3(1.,.94,.89),room);
         } else if(kind>=16.) {
@@ -160,6 +200,14 @@ export function cove(buffer: ArrayBuffer) {
     }
     index.push(n,n+1,n+2,n+2,n+1,n+3)
   }
+  // Two transient gestures in the glass batch. Skip even the vertices
+  // whenever no gesture is playing.
+  pane(-2,-.135,.89,.226,.27,0,.27)
+  for (let i=0;i<18;i++) {
+    const size=.009+.001*(i%4)
+    pane(-3-i,.23*Math.sin(13*i),1.234,.119+.056*Math.cos(8*i),size,0,size)
+  }
+  const effects=index.length
   pane(0,-.6,.81,.225,1.2,0,.45)
   for (const x of [-.6,.6]) pane(-1,x,.81,-.225,0,.45,.45)
   pane(1,-.6,1.236,-.225,1.2,0,0,.45)
@@ -180,6 +228,7 @@ export function cove(buffer: ArrayBuffer) {
     uniforms,side:DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true,
     vertexShader:`
       attribute float layer;
+      uniform vec2 gesture;
       uniform float clock;
       uniform vec3 focus;
       uniform vec2 halo;
@@ -187,7 +236,13 @@ export function cove(buffer: ArrayBuffer) {
       varying float part;
       void main(){
         vec3 p=position;
-        if(layer>3.5) {
+        if(layer<-2.5) {
+          float t=clamp((gesture.x-.27*fract(layer*.61))/(3.55+1.35*fract(layer*.36)),0.,1.);
+          p.y-=.334*t;
+          p.x+=.036*sin(18.*t+layer)*t;
+          if(t>=1. || t<=0.) p=vec3(0.);
+        } else if(layer< -1.5 && gesture.y>=1.) p=vec3(0.);
+        else if(layer>3.5) {
           p.y+=.904+.323*fract(layer*.618+clock*(.152+.016*mod(layer,7.)));
           p.x+=.011*sin(clock*1.7+layer+19.*p.y)+.004*cos(38.*p.y);
         } else if(layer>2.5) p=vec3(p.xy*halo,0.)+focus;
@@ -203,11 +258,19 @@ export function cove(buffer: ArrayBuffer) {
       uniform sampler2D optics;
       varying float part;
       varying vec2 coord;
+      uniform vec2 gesture;
       void main(){
         vec2 p=coord*2.-1.;
         float corner=max(abs(p.x),abs(p.y));
         vec4 c;
-        if(part<-.5){
+        if(part< -2.5) {
+          float r=dot(p,p);
+          if(r>1.) discard;
+          c=vec4(vec3(.98,.55,.14)*(.89+.37*p.y-.29*r),.97);
+        } else if(part< -1.5) {
+          float ring=abs(length(p)-gesture.y);
+          c=vec4(.83,.98,1.,(1.-smoothstep(.01,.057,ring))*(1.-gesture.y));
+        } else if(part<-.5){
           // The oblique end panes reflect far more light than the front.
           float submerged=1.-smoothstep(.943,.948,coord.y);
           vec3 reflected=mix(vec3(.012,.042,.14),vec3(.01,.125,.148),day);
@@ -259,14 +322,20 @@ export function cove(buffer: ArrayBuffer) {
   }))
   glass.name='Cove • rimless glass'
   glass.frustumCulled=false
-  function update(level: number, dt: number, daylight:number, room:number, bubbles:boolean) {
+  const gesture=uniforms.gesture.value
+  function update(level: number, dt: number, daylight:number, room:number, bubbles:boolean,
+    layout=0, action?: 'feed'|'tap', reduced=false) {
+    gesture.x=reduced ? 6 : action==='feed' ? 0 : Math.min(6,gesture.x+dt)
+    gesture.y=reduced ? 2 : action==='tap' ? 0 : Math.min(2,gesture.y+dt)
+    uniforms.layoutId.value=layout
     uniforms.detail.value=level
     uniforms.day.value=daylight
     uniforms.room.value=room
     uniforms.clock.value+=dt
     geometry.setDrawRange(level===2 ? full+medium : level===1 ? full : 0,
       level===2 ? far : level===1 ? medium : full)
-    panes.setDrawRange(0,bubbles ? index.length : plain)
+    const start=gesture.x<5.2 || gesture.y<1 ? 0 : effects
+    panes.setDrawRange(start,(bubbles ? index.length : plain)-start)
   }
   function dispose() {
     tile.dispose()
@@ -275,5 +344,9 @@ export function cove(buffer: ArrayBuffer) {
     cabinet.material.dispose()
     glass.material.dispose()
   }
-  return { cabinet, glass, update, focus:uniforms.focus.value, halo:uniforms.halo.value, dispose }
+  return {
+    cabinet, glass, update, focus:uniforms.focus.value, halo:uniforms.halo.value, dispose,
+    get feed() { return Math.min(1,Math.max(0,(5.2-gesture.x)*.43)) },
+    get tap() { return Math.max(0,1-gesture.y) },
+  }
 }

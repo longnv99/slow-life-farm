@@ -436,6 +436,8 @@ test('11.6A settings label and switch track, portrait coin unit',async({page})=>
   await page.keyboard.press('Escape')
   await enterFarm(page)
   await page.locator('footer').waitFor()
+  await expect(page.locator('header')).toBeHidden()
+  await page.locator('.cabin-expand').click()
   await expect(page.locator('header .amount span')).toBeVisible()
   await expect(page.locator('header .amount')).toHaveText('3 xu')
   if(process.env.FARM_REVIEW) await page.screenshot({path:'test-results/390-hud.png'})

@@ -801,3 +801,66 @@ it('Aquarium C Ginger only visits a populated tank when the aisle is clear', () 
     expect(visited,state).toBe(state==='clear')
   }
 })
+
+it.each([
+  ['kitchen','sniff',-3.3,5.72],
+  ['window','listen',-1.18,3.85],
+  ['sofa','knead',2.61,6.97],
+  ['hearth','sun',1.92,3.83],
+] as const)('Cabin 14 cat visits the %s and yields on a call', (area,mode,x,z) => {
+  const {cat,eye,f,obstacles,advance}=scene()
+  Object.assign(eye,{x,z})
+  if (area==='sofa') f.use(bodies.find(b=>b.id==='sofa')!,eye,[],1)
+  f.fire=area==='hearth'
+  f.glassOpen=area==='window'
+  for (let i=0;i<15*60 && cat.mode!==mode;i++) {
+    advance(dt)
+    expect(catGround(cat.x,cat.z,obstacles)).toBe(true)
+    expect(distance(cat,eye)).toBeGreaterThanOrEqual(.58)
+  }
+  expect(cat.mode).toBe(mode)
+  if (area==='sofa') {
+    advance(3)
+    expect(cat.pose).toBe('curl')
+  }
+  expect(cat.call(eye,f,obstacles)).toBe('called')
+  expect(cat.mode).toBe('call')
+})
+
+it('Cabin 14 cat lands on the far foot of the bed and returns to the aisle after rest',()=>{
+  const {cat,eye,f,sky,obstacles,advance}=scene()
+  Object.assign(eye,{x:1.32,z:8.37})
+  sky.night=true
+  f.use(bodies.find(b=>b.id==='bed')!,eye,[],1)
+  const poses=new Set<string>()
+  for (let i=0;i<18*60;i++) {
+    const {x,y,z}=cat
+    advance(dt)
+    poses.add(cat.pose)
+    expect(Math.hypot(x-cat.x,y-cat.y,z-cat.z)).toBeLessThan(.1)
+    if (!cat.onSeat && !cat.jumping) expect(catGround(cat.x,cat.z,obstacles)).toBe(true)
+  }
+  expect(poses).toContain('jump')
+  expect(poses).toContain('knead')
+  expect(cat.pose).toBe('sleep')
+  expect(cat.canPet).toBe(false)
+  expect(cat.y).toBeCloseTo(.72)
+  expect(cat.x).toBeCloseTo(2.96)
+  f.leave(eye)
+  advance(3)
+  expect(cat.onSeat || cat.jumping).toBe(false)
+  expect(catGround(cat.x,cat.z,obstacles)).toBe(true)
+})
+
+it('Cabin 14 keeps a sleeping cat clear of the open door by a lit fire',()=>{
+  const {cat,eye,f,sky,advance,obstacles}=scene()
+  Object.assign(eye,{x:1.32,z:8.37})
+  f.door.reset(true)
+  f.fire=true
+  sky.night=true
+  advance(8)
+  expect(cat.pose).toBe('sleep')
+  expect(cat.x).toBeGreaterThan(2.5)
+  expect(catGround(cat.x,cat.z,obstacles)).toBe(true)
+  expect(gap(cat.x,cat.z,f.door.body)).toBeGreaterThan(.32**2)
+})

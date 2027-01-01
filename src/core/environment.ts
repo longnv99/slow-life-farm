@@ -7,6 +7,7 @@ export type MockEnvironment = Readonly<{
   seed: number
   fixed?: boolean
   mode?: 'da-lat' | 'creative' | 'local'
+  storm?: boolean
   rain?: boolean
   hot?: boolean
   fog?: boolean
@@ -63,6 +64,7 @@ export function resolve(sample: MockEnvironment & {
     timezone: reading?.timezone, temperature: reading?.temperature,
     cloud: sample.cloud, direction: sample.direction, rise: sample.rise, set: sample.set,
     localMinute, light, rain, hot, fog, windMps,
+    ...(sample.storm ? {storm:true} : {}),
     weather, night: light === 'night', water: Object.freeze(water),
   } as const)
 }

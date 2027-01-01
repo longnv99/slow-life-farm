@@ -105,3 +105,27 @@ dialog.cozy.aquarium .tank-manager button.primary:disabled {
   color:#565242; text-shadow:none; background:#e5dcc6; border-color:var(--edge); box-shadow:none;
 }
 [data-compact] dialog.cozy.aquarium .tank-manager .bar button.primary:disabled {background:none}
+
+.tank-controls {transition:opacity .32s ease}
+.tank-view[data-quiet] .tank-controls {opacity:0}
+.tank-view[data-quiet] .tank-controls>* {pointer-events:none}
+.tank-controls .tank-tools {display:flex;gap:6px}
+main dialog.cozy.aquarium .tank-tools button {
+  width:auto;min-height:var(--fish-height);font-size:15px;padding:4px 12px 4px 7px;gap:5px;
+}
+main dialog.cozy.aquarium .tank-tools img {width:30px;height:30px}
+main dialog.cozy.aquarium .tank-controls select {min-width:0;max-width:22%}
+.tank-readout {min-width:0}
+@media(max-width:1160px),(max-height:540px) {
+  main dialog.cozy.aquarium .tank-tools button {width:var(--fish-height);padding:0}
+  .tank-tools span {display:none}
+}
+@media(max-width:640px) {
+  .tank-stats h2 {position:absolute;clip-path:inset(100%)}
+  [data-compact] dialog.cozy.aquarium .tank-stats {flex-shrink:1}
+  main dialog.cozy.aquarium .tank-controls button.primary img {display:none}
+  main dialog.cozy.aquarium .tank-controls button.primary {min-width:0;max-width:23%;padding:4px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .tank-controls {transition:none}
+}

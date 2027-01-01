@@ -353,11 +353,14 @@ export class PineForest extends Group {
   private readonly stands
   private readonly range: number
   private readonly close: Int32Array
+  private readonly low: boolean
+  private throughGlass = false
   private lastX = Infinity
   private lastZ = Infinity
 
   constructor(trees: Pine[], low: boolean, map = atlas()) {
     super()
+    this.low=low
     this.range = low ? 18 : 24
     this.close = new Int32Array(Math.max(1, Math.ceil(trees.length / 128)) * 4)
     const material = pineMaterial(map, this.motion, this.range, this.close)
@@ -413,8 +416,13 @@ export class PineForest extends Group {
   }
 
   updateRange(x: number, z: number) {
-    const moved = (x-this.lastX)**2 + (z-this.lastZ)**2 >= .25
+    // Interior Low views see the grove through the facade. Use the same
+    // silhouette as distant trees, keeping their existing shadow casters.
+    const cabin = this.low && Math.abs(x)<5 && z>2.25 && z<10
+    if(cabin && this.throughGlass) return
+    const moved = cabin!==this.throughGlass || (x-this.lastX)**2 + (z-this.lastZ)**2 >= .25
     if (moved) {
+      this.throughGlass=cabin
       this.lastX = x
       this.lastZ = z
     }
@@ -426,7 +434,7 @@ export class PineForest extends Group {
           const tree = items[i]!, id = first+i
           const wasClose = this.isDetailed(id)
           const radius = this.range + Number(wasClose)
-          const close = (x-tree.x)**2 + (z-tree.z)**2 <= radius * radius
+          const close = !cabin && (x-tree.x)**2 + (z-tree.z)**2 <= radius * radius
           if (close === wasClose) continue
           changed = true
           const word = id >> 5, mask = 1 << (id & 31)

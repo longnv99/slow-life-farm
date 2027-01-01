@@ -63,6 +63,12 @@
 | [12A · Personal Release Preparation](../phases/12-release.md) | PARTIAL | 27/12/2026 · [Build, smoke, REL và checklist](evidence/12A/README.md) tại 833eced. D tích lũy từ 688d6c3. |
 | [12B · Public Release và Hardware QA](../phases/12-release.md) | NOT STARTED | QA thiết bị vẫn hoãn theo D148. Bản web dùng ngoại lệ D163. |
 
+### [14 · Cabin Overhaul](../phases/14-cabin-overhaul.md) · D173
+
+**Development PARTIAL · Release UNVERIFIED**. [Kiểm theo thay đổi, ảnh, clip và chi phí](evidence/14/README.md) từ `27636e7`. Cabin phản ứng với thời tiết và đèn, có thể nghỉ, đọc, nấu, ngắm cá và lưu kỷ niệm. [World v8](TECHNICAL.md#world-v8) mở rộng kho cho tám món. Chưa đóng gate máy thật hoặc thay đổi trạng thái các phase trước.
+
+[Lượt sửa sau review](evidence/14/refinement/README.md) trên PR #59 gom thao tác cạnh cửa sổ, giữ bàn phím ở màn hình nghỉ, tách màu nội thất và sửa dây ảnh, bóng rèm, chăn, bể cùng tiếp xúc tay khi nấu và ăn. Chủ dự án cho phép tự đánh giá và merge sau khi kiểm đúng phần ảnh hưởng. Giữ nguyên hai mức nghiệm thu.
+
 ### Fishing Overhaul & Cabin Aquarium · D172
 
 Nền `0cb1862` trên main sau PR #55. Đã ghép dữ liệu đủ 90 dạng, vòng câu, giao dịch theo cá thể, sổ và world v7. Đã đặt bể 120 × 45 × 45 cm tại vị trí C trong cabin và tách kệ cạnh sofa. Xem [quy tắc chơi](FISHING.md), [quyết định](DECISIONS.md#d172), [ảnh thực tế, số đo và QA](evidence/fishing-c/README.md). Chỉ chạy T1/P0 theo bộ lọc và đo chẩn đoán trong cabin. Hai cấp nghiệm thu PARTIAL. Chưa kiểm máy thật.

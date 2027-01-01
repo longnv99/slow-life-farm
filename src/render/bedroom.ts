@@ -1,7 +1,8 @@
 import type { Mesh } from 'three'
+import { memoryWall } from '../world/fixtures'
 import { ease, fold, pressure, push, settle, touchTime } from '../world/wake'
 import { bedside, dresser, mattress } from '../world/cabin'
-import { body, dark, oak, honey, flax, cream, brass, half, type Workshop, type V } from './workshop'
+import { body, dark, oak, honey, flax, cream, brass, half, tintParts, type Workshop, type V } from './workshop'
 import { Upholstery } from './upholstery'
 
 export function bedroom(a:Workshop) {
@@ -46,7 +47,26 @@ export function bedroom(a:Workshop) {
     a.rod(brass,night.x,.203+.24*i,night.z-.298,.031,.064,half)
   }
   a.lamp(night.x,.645,night.z,.214)
+  // Permanent rails and hanging cord share the cabin batches. Empty albums
+  // require no extra textures or draws and remain usable offline.
+  const wall = memoryWall, cy = wall.base!+wall.h/2
+  board('#90603a',wall.x,cy,9.848,wall.w,wall.h,.072)
+  for (const side of [-1,1]) {
+    board(dark,wall.x,cy+side*.525,9.797,1.66,.07,.063)
+    board(honey,wall.x,cy+side*.487,9.787,1.54,.016,.036)
+    board(oak,wall.x+side*.795,cy,9.797,.07,.997,.063)
+    a.rod(brass,wall.x+side*.79,cy+.52,9.761,.019,.015,half)
+    a.rod(brass,wall.x+side*.79,cy-.52,9.761,.019,.015,half)
+  }
+  a.curve(flax,.006,[[wall.x-.77,cy+.416,9.782],[wall.x,cy+.353,9.782],[wall.x+.77,cy+.416,9.782]])
+  for (let i=-2;i<=2;i++) {
+    const py = cy+.353+.011*i*i
+    a.box(honey,wall.x+i*.289,py,9.742,.026,.102,.025,0,0,i*.16)
+    a.box(brass,wall.x+i*.289,py,9.728,.03,.009,.006,0,0,i*.16)
+  }
+
   // Pressed sprigs between a pair of narrow rails.
+  const prints=paint.pieces.length
   for(let j=0;j<2;j++) {
     const cx=x-.34+j*.68
     board(dark,cx,1.958,9.836,.594,.742,.041)
@@ -56,6 +76,8 @@ export function bedroom(a:Workshop) {
       paint.oval(j ? '#868c4e' : '#a66233',cx-.053+.015*i+(i%2 ? .068 : -.068),1.81+i*.045,9.778,
         .037,.092,.007,0,0,i%2 ? -.994 : .84,7)
   }
+
+  tintParts(paint,prints,'print')
 
   // The quilt stays a separate mesh. Its free edge, in mattress space,
   // terminates at the contact height reserved for the hand.
@@ -87,20 +109,27 @@ export function bedroom(a:Workshop) {
       const [cx,y,cz]=surface(u,band+v*.011)
       return [cx+(u-.5)*.016,y+.006,cz]
     })
-  // Curl the lined cuff back underneath itself. Keep the contact vertex
-  // pinned to the shared hand target while the rest of the edge undulates.
+  // Distribute each hand's correction along a whole strip of lining.
+  // Pinning only one vertex would pull the next row back through the cuff.
+  const crest=.75
+  const contacts=[.1875,.421875].map((u,i)=>{
+    const [cx,y,cz]=surface(u,.86+.14*crest)
+    const target=i===0 ? hem.x : 2*bedside.lying.x-hem.x
+    return {u,dx:target-cx-.017*(u-.5),dy:hem.y-y-.057,dz:hem.z-cz-.03}
+  })
   const cuff=(u:number,v:number):V=>{
-    const [cx,y,cz]=surface(u,.87+.13*v)
-    const curl=Math.sin(v*Math.PI)
-    const targetX=u<.303 ? hem.x : 2*bedside.lying.x-hem.x
-    const pin=Math.exp(-((u-(u<.303 ? .1875 : .421875))**2+(v-.5)**2)*106)
+    const [cx,y,cz]=surface(u,.86+.14*v)
+    const curl=Math.sin(Math.min(1,v/crest)*Math.PI/2)
+    const turn=Math.max(0,(v-crest)/(1-crest))
+    const contact=contacts[u<.305 ? 0 : 1]!
+    const pin=1-ease(Math.abs(u-contact.u)/.115)
     return [
-      cx+.022*(u-.5)+(targetX-cx-.022*(u-.5))*pin,
-      y+.009+curl*.052+(hem.y-y-.009-curl*.052)*pin,
-      cz+.028*curl+(hem.z-cz-.028*curl)*pin,
+      cx+.017*(u-.5)+contact.dx*pin,
+      y+.005+curl*(.052+contact.dy*pin)-.078*turn*turn,
+      cz+curl*(.03+contact.dz*pin)+.012*turn,
     ]
   }
-  quilt.sheet('#ffe9c6',64,10,2.25,.27,cuff)
+  quilt.sheet('#ffe9c6',64,12,2.25,.27,cuff)
   for(const band of [.12,.19]) quilt.sheet('#c89563',64,1,2.25,.008,(u,v)=>{
     const [cx,y,cz]=cuff(u,band+.026*v)
     return [cx+.009*(u-.5),y+.005,cz]

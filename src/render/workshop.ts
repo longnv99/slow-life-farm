@@ -1,6 +1,6 @@
 import {
   BoxGeometry, CatmullRomCurve3, CylinderGeometry, LatheGeometry, TorusGeometry,
-  TubeGeometry, Vector2, Vector3,
+  TubeGeometry, Uint8BufferAttribute, Vector2, Vector3,
 } from 'three'
 import { bodies, generator } from '../world/layout'
 import { arrangement } from './flowers'
@@ -13,6 +13,25 @@ export const brass = '#d79b49', moss = '#898039', blue = '#35547b', cream = '#ff
 export const half = Math.PI/2
 export const body = (id:string) => bodies.find(b=>b.id===id)!
 export type V = [number,number,number]
+
+// Tag the assembled pieces, before their local transforms and merge. Zero
+// means the original finish. The merged draw needs only one byte per vertex.
+export const dyeId = { sofa:1, print:2, leaf:3, glaze:4 }
+export function tintParts(parts:Parts, first:number, finish:keyof typeof dyeId) {
+  for(let i=first;i<parts.pieces.length;i++) parts.pieces[i]!.userData.dye=dyeId[finish]
+}
+
+export function dyeMask({pieces}:Parts) {
+  const count=pieces.reduce((n,p)=>n+p.getAttribute('position').count,0)
+  const mask=new Uint8BufferAttribute(count,1)
+  let start=0
+  for(const part of pieces) {
+    const end=start+part.getAttribute('position').count
+    if (part.userData.dye) mask.array.fill(part.userData.dye,start,end)
+    start=end
+  }
+  return mask
+}
 
 export class Workshop {
   wood = new Millwork()
@@ -41,13 +60,17 @@ export class Workshop {
   }
 
   vase(x:number,y:number,z:number,s=1) {
+    const start=this.paint.pieces.length
     this.paint.add(new LatheGeometry([[0,0],[.077,0],[.113,.068],[.12,.14],[.083,.192],
       [.066,.22],[.083,.25],[.071,.25],[.057,.216]].map(p=>new Vector2(...p)),16),cream,x,y,z,s,s,s)
+    tintParts(this.paint,start,'glaze')
     this.ring(blue,x,y+.235*s,z,.076*s,.006*s)
     this.paint.pieces.push(arrangement('vase').scale(s,s,s).translate(x,y,z))
+    tintParts(this.paint,start+1,'leaf')
   }
 
   vine(x:number,y:number,z:number,scale=1) {
+    const start=this.paint.pieces.length
     this.rod('#ab633b',x,y+.105,z,.143,.21,0,0,.099)
     this.ring('#da8b49',x,y+.19,z,.145,.016)
     for(let i=0;i<4;i++) {
@@ -61,6 +84,7 @@ export class Workshop {
           leaf*.71,leaf,.019,-.21,a*.43,Math.sin(a),6)
       }
     }
+    tintParts(this.paint,start,'leaf')
   }
 
   lamp(x:number,y:number,z:number,r:number) {

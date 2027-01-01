@@ -22,6 +22,25 @@ const checkUnits = (result, names) => {
 const plan = (files, options) => selectTests({ files, ...options })
 const includes = (result, spec) => assert.ok(result.browser.includes('tests/browser/' + spec + '.spec.ts'), spec)
 
+test('14 cabin keeps seat, cat, camera and folded HUD journeys alongside the original module', () => {
+  for (const file of ['world/comfort.ts','render/comfort.ts','ui/Cabin.tsx','ui/cabin.css']) {
+    const result = plan(['src/' + file])
+    assert.equal(result.tier, 'T2')
+    assert.equal(result.performance.route, 'cabin')
+    checkUnits(result, ['fixtures','cat-navigation','cooking'])
+    for (const spec of ['fixtures','lakeside','memory-album','memory-loading','memory-mobile','weather']) includes(result, spec)
+  }
+})
+
+test('14 cabin aquarium controls and rendering select swim even without the unregistered-suite fallback', () => {
+  for (const file of ['ui/Aquarium.tsx','ui/aquarium.css','render/aquatics/aquarium.ts','render/aquatics/swim.ts','render/aquatics/cove.ts']) {
+    const result = plan(['src/' + file])
+    assert.equal(result.performance.route, 'cabin')
+    checkUnits(result, ['swim','fishing'])
+    for (const spec of ['fixtures','inventory','scene']) includes(result, spec)
+  }
+})
+
 test('13.3 natural events include outdoor audio, environment, scene and both camera journeys', () => {
   for (const file of ['world/moments.ts','render/living/index.ts','render/living/birds.ts']) {
     const result = plan(['src/' + file])
@@ -31,7 +50,8 @@ test('13.3 natural events include outdoor audio, environment, scene and both cam
 })
 
 test('13.2 camera and photo files select album, touch and seat journeys', () => {
-  for (const file of ['memories/store.ts','ui/memories/Album.tsx','render/Camera.glb','render/instantRig.ts','render/photoLine.ts']) {
+  for (const file of ['memories/store.ts','ui/memories/Album.tsx','render/Camera.glb','render/instantRig.ts','render/photoLine.ts',
+    'ui/memories/Bookshelf.tsx','ui/memories/Bookshelf.css','render/photoLineWall.ts']) {
     const result = plan(['src/' + file])
     checkUnits(result, ['memories','album-profile'])
     for (const name of ['memory-album','memory-mobile','memory-quota','memory-loading','memory-retry','memory-capacity','lakeside']) includes(result, name)
