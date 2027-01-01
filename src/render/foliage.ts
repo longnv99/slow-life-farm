@@ -1,4 +1,4 @@
-import { Vector2, Vector3 } from 'three'
+import { Vector2, Vector3, Vector4 } from 'three'
 import { player } from '../world/layout'
 
 // One set per scene. All positions are relative to land.level, including feet.
@@ -10,6 +10,8 @@ export function foliageUniforms() {
     tail: { value: new Vector3() },
     feet: { value: new Vector2() },
     front: { value: new Vector2() },
+    seasons: { value: new Vector4(0,0,1,0) },
+    falling: { value: -1 },
     damp: { value: 0 },
   }
 }

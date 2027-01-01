@@ -4,10 +4,9 @@ import { pond } from '../world/ground'
 // Frame the steps and leave an opening in the bank from H05/H06.
 // The plant positions and baked contact shadows use the same footprint.
 export const borders = [
-  [[-1.88,-2.71,.46],[-2.49,-3.22,.57],[-3.16,-2.68,.8],[-4.64,-2.51,.92],[-5.34,-3.12,.63],
-    [-2.15,-6.83,.38],[-2.94,-7.2,.54],[-5.16,-6.91,.89]],
-  [[1.57,-2.6,.45],[2.42,-2.56,.74],[3.02,-3.12,.52],[4.87,-2.79,.82],[5.63,-2.44,.88],
-    [2.48,-7.19,.46],[3.14,-6.77,.63],[5.67,-7.48,.86]],
+  [[-1.88,-2.82,.89,true],[-2.77,-3.21,1.12,true],[-3.52,-2.56,.71,false],
+    [-2.36,-7.52,.83,false]],
+  [[2.74,-2.83,.74,false],[1.88,-6.64,.99,true],[2.81,-7.13,.68,true]],
 ] as const
 
 // Retain the prototype's random sequence for the rocks nearest the pier.

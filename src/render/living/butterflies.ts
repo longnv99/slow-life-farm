@@ -1,3 +1,4 @@
+import { nectar, type Nectar } from '../bloom/patch'
 import { Color, Frustum, Group, InstancedMesh, MathUtils, Matrix4, Object3D, Sphere, Vector3 } from 'three'
 import { playSeconds } from '../../companion/play'
 import { generator, land } from '../../world/layout'
@@ -11,6 +12,7 @@ const colours = ['#ffa430','#ffe96a','#f98932','#84ceef'].map(hex=>new Color(hex
 const { smoothstep } = MathUtils
 
 class Visitor {
+  perch:Nectar|undefined
   readonly flower = new Matrix4()
   readonly home = new Vector3()
   readonly location = new Vector3()
@@ -25,6 +27,10 @@ class Visitor {
   colour=colours[0]!
 }
 
+function open(frame:NatureFrame, season:number) {
+  return !season || !frame.foliage || frame.foliage.seasons.value.getComponent(season-1)>.94
+}
+
 // Read the same instances as the visible crowns, including the compacted
 // nearby daisy batch. Store the transform so culling can reuse its slots.
 function settle(b:Visitor, flowers:InstancedMesh[], pool:Visitor[], frame:NatureFrame, random:()=>number) {
@@ -33,6 +39,7 @@ function settle(b:Visitor, flowers:InstancedMesh[], pool:Visitor[], frame:Nature
   for (const mesh of flowers) {
     if (!mesh.visible) continue
     const bush=mesh.name==='bush'
+    if(bush && !open(frame,3)) continue
     const data=mesh.instanceMatrix.array
     for (let k=0;k<mesh.count*16;k+=16) {
       const x=data[k+12]!, z=data[k+14]!, y=data[k+13]!
@@ -54,14 +61,33 @@ function settle(b:Visitor, flowers:InstancedMesh[], pool:Visitor[], frame:Nature
       if (occupied) continue
       best=score
       mesh.getMatrixAt(k/16,b.flower)
+      b.perch=undefined
       b.bush=bush
       b.rootX=x
       b.rootZ=z
       b.twist=2.4*data[k]!
       b.height=height
       b.home.set(headX,y+height+(bush ? .23*height : .011)+.01,headZ)
-      b.garden=bush && x>9 && x<19 && z>4 && z<6
+      b.garden=false
     }
+  }
+  // The merged beds retain only their outdoor nectar-bearing flower tips.
+  for(const perch of nectar.get(frame.world) ?? []) {
+    const {x,y,z}=perch.at
+    const d=(p.x-x)**2+(p.z-z)**2
+    if(d<1.15 || d>90 || !open(frame,perch.season)) continue
+    const score=d*(.8+.65*random())-y*2
+    if(score>=best || pool.some(other=>(other.active || (other.escape>=1 && other.away>0)) &&
+      (other.home.x-x)**2+(other.home.z-z)**2<.55)) continue
+    best=score
+    b.perch=perch
+    b.bush=false
+    b.height=y
+    b.rootX=x
+    b.rootZ=z
+    b.twist=x
+    b.home.set(x,y+.021,z)
+    b.garden=perch.season===2
   }
   return best<Infinity
 }
@@ -167,7 +193,7 @@ function advance(b:Visitor, frame:NatureFrame, dt:number, random:()=>number, wat
   pos.copy(b.home)
   // flowerMaterial shortens only daisies at the edge of their LOD range.
   let lod=1
-  if (!b.bush) {
+  if (!b.bush && !b.perch) {
     const end=daisyReach(frame.level==='low')*(.96+.04*MathUtils.clamp(b.flower.elements[0],-1,1))
     lod=1-smoothstep(Math.hypot(player.x-b.rootX,player.z-b.rootZ),.62*end,end)
     pos.x+=(b.rootX-pos.x)*(1-lod)
@@ -177,13 +203,13 @@ function advance(b:Visitor, frame:NatureFrame, dt:number, random:()=>number, wat
   if (foliage) {
     // Match the pinned-root wave in foliageShader until the legs lift.
     const gust=foliage.breeze.value, front=foliage.front.value
-    const a=gust.x*1.17-b.rootX*front.x-b.rootZ*front.y-.15-.5*b.height
+    const a=gust.x*1.17-b.rootX*front.x-b.rootZ*front.y-(b.perch ? .32*b.height : .15+.5*b.height)
     const wave=.49+.32*Math.sin(a)+.14*Math.sin(a*2.31+b.twist)
     const flex=(1-travel)*Math.min(1,b.height*1.6)*smoothstep(lod,0,1)
-    const sway=wave*flex*(.13-.056*(b.bush ? .74 : .28))
+    const sway=wave*(b.perch ? (1-travel)*b.perch.flex : flex*(.13-.056*(b.bush ? .74 : .28)))
     pos.x+=gust.y*sway
     pos.z+=gust.z*sway
-    pos.y-=.025*b.height*lod*foliage.damp.value*flex
+    pos.y-=foliage.damp.value*(b.perch ? .32*b.perch.flex*(1-travel) : .025*b.height*lod*flex)
   }
   pos.x+=travel*(across*Math.cos(b.bearing)+along*Math.sin(b.bearing))
   pos.z+=travel*(across*Math.sin(b.bearing)-along*Math.cos(b.bearing))
@@ -240,7 +266,7 @@ export function butterflies() {
       flowers=world.children.filter((m):m is InstancedMesh=>m instanceof InstancedMesh &&
         (m.name==='bush' || m.name==='bloom'))
       for (const b of pool) {
-        if (b.active && !b.escape && !hasFlower(b,flowers,matrix)) takeOff(b,frame.player)
+        if (b.active && !b.escape && (b.perch || !hasFlower(b,flowers,matrix))) takeOff(b,frame.player)
       }
     }
     elapsed+=frame.dt
@@ -277,6 +303,7 @@ export function butterflies() {
         b.visit=i===0 ? b.flight : b.flight*(.12+random()*.7)
       }
       const d=(frame.player.x-b.home.x)**2+(frame.player.z-b.home.z)**2
+      if (!b.escape && !open(frame,b.perch?.season ?? (b.bush ? 3 : 0))) takeOff(b,frame.player)
       const ready=wanted && d<=100 && frame.strength>=.7 && frame.strength>=b.strength
       b.strength=frame.strength
       if (step) {

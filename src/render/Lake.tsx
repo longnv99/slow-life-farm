@@ -46,6 +46,7 @@ import { traces } from './traces'
 import { lanterns } from './lanterns'
 import { ivyAtlas } from './ivyAtlas'
 import { windowIvy } from './windowIvy'
+import { plantBeds } from './bloom/beds'
 import { breeze } from './breeze'
 import { terrain } from './terrain'
 import { nature } from './nature'
@@ -103,7 +104,7 @@ function build(profile: Graphics, atmosphere: Atmosphere) {
   const air = new Surroundings(low, new URLSearchParams(location.search).get('pb06'), atmosphere)
   const field = terrain(air, profile.terrain, pending, roots, light.lanternLevels)
   const world = b.finish(field.moisture, field.contact, light)
-  const foliage = breeze(world, low), effects = traces(air,profile.level)
+  const foliage = breeze(world, low, plantBeds), effects = traces(air,profile.level)
   const shore = createShore(maps.pine, light.highland, low)
   if (low) {
     for (const mesh of world.children) {
@@ -377,6 +378,8 @@ function View(props: Props & { profile: Graphics; adapt: (dt:number)=>void }) {
     const line = session.fishing
     let landing = 0
     const hidden = document.hidden
+    const weather = environment.read()
+    foliage.calendar(weather.mode==='creative' || weather.source==='stale' ? Date.now() : weather.sampledAtMs)
     if (!air.time) {
       air.sky.advance(environment.read(),0)
       air.rain = air.sky.value.rain

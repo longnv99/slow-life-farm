@@ -42,7 +42,11 @@ import { arrangement, shrub } from '../../src/render/flowers'
 import { Surroundings } from '../../src/world/surroundings'
 import { homePose } from '../../src/core/preview'
 import { pineGeometry, PineForest } from '../../src/render/pine'
-import { addStones, fieldSpan, stones } from '../../src/render/terrainDetail'
+import { flowering } from '../../src/render/bloom/seasons'
+import { plantBeds } from '../../src/render/bloom/beds'
+import { nectar } from '../../src/render/bloom/patch'
+import { groundAt } from '../../src/world/ground'
+import { borders, addStones, fieldSpan, stones } from '../../src/render/terrainDetail'
 import { bank, bodies, land, paths, player, trail } from '../../src/world/layout'
 
 // Only exclude the sign canvases and buildings. Use real crop buffers.
@@ -98,6 +102,78 @@ describe('VA-02 wind and placement', () => {
   })
 })
 
+describe('VA-02 BLOOM-15',()=>{
+  it('uses the Đà Lạt calendar across leap days and the year seam',()=>{
+    const peaks=[0,0,1,1,2,2,2,2,2,3,3,3]
+    peaks.forEach((index,month)=>{
+      const weight=flowering(Date.UTC(2028,month,16)).toArray()
+      expect(weight[index]).toBeCloseTo(1,3)
+      expect(weight.reduce((a,b)=>a+b)).toBeCloseTo(1)
+    })
+    for(const edge of [0,2,4,9]) {
+      const at=Date.UTC(2028,edge,1)-7*3600000
+      const current=peaks[edge]!
+      expect(flowering(at).getComponent(current)).toBeCloseTo(.5)
+      expect(flowering(at-1000).getComponent(current)).toBeLessThan(.5)
+      expect(flowering(at+1000).getComponent(current)).toBeGreaterThan(.5)
+    }
+  })
+
+  it.each([true,false])('keeps stems, perches, path clearance and culling stable, low=%s',low=>{
+    expect(borders.flat()).toHaveLength(7)
+    for(const [x,z,size] of borders.flat()) {
+      expect(Math.abs(x)-size*.84).toBeGreaterThan(.85)
+      expect(Math.abs(z+5)-size*.84).toBeGreaterThan(.8)
+    }
+    // Stub canvas drawing only. Exercise the actual species builders and buffers.
+    const pen=new Proxy({}, {get:()=>()=>undefined})
+    vi.stubGlobal('document',{createElement:()=>({getContext:()=>pen})})
+    const world=new Group()
+    try {
+      const field=breeze(world,low,plantBeds)
+      const air=new Surroundings(low)
+      const meshes=world.children as Mesh[]
+      expect(meshes.map(m=>m.name).sort()).toEqual([
+        'cherry','jacaranda','porch','straw','tithonia','tithonia','cosmos','gerbera',
+        'dry-basket','ferns','lilies','plumes',
+      ].sort())
+      const tips=nectar.get(world)!
+      expect(new Set(tips.map(t=>t.season))).toEqual(new Set([0,2,4]))
+      expect(tips.every(t=>t.at.y>0 && t.flex>0 && Math.abs(t.at.x)>9)).toBe(true)
+      for(const {geometry:g,name} of meshes) {
+        const pos=g.getAttribute('position'), traits=g.getAttribute('traits')
+        expect(g.index!.array.every(i=>i<pos.count)).toBe(true)
+        for(const attr of Object.values(g.attributes)) {
+          expect(attr.count).toBe(pos.count)
+          expect(attr.array.every(Number.isFinite)).toBe(true)
+        }
+        let foliage=0, blooms=0, blocked=0
+        for(let i=0;i<pos.count;i++) {
+          if(traits.getY(i)<0) foliage++
+          else blooms++
+          if(['cosmos','straw','tithonia'].includes(name) &&
+            groundAt(pos.getX(i),pos.getZ(i)).support==='path') blocked++
+        }
+        expect(foliage).toBeGreaterThan(0)
+        if(name!=='ferns') expect(blooms).toBeGreaterThan(0)
+        expect(blocked).toBe(0)
+      }
+      const lilies=world.getObjectByName('lilies')!
+      expect(lilies.visible).toBe(false)
+      air.time=4
+      field.tick({...homePose(),x:36,z:6},1/60,air,false)
+      expect(lilies.visible).toBe(true)
+      expect(field.uniforms.falling.value).toBe(4)
+      field.tick(homePose(),1/60,air,true)
+      expect(field.uniforms.falling.value).toBe(-1)
+      expect(lilies.visible).toBe(false)
+    } finally {
+      vi.unstubAllGlobals()
+      disposeScene(world)
+    }
+  })
+})
+
 describe('VA-02 flowers', () => {
   it.each([true,false])('returns the correct petals, tint and roots after walking both ways, low=%s', low => {
     const map = new CanvasTexture()
@@ -134,6 +210,13 @@ describe('VA-02 flowers', () => {
     expect(bush.instanceMatrix.array).toEqual(original)
     expect(petals.castShadow || flowers.castShadow).toBe(false)
     expect(bush.castShadow).toBe(true)
+    wind.calendar(Date.UTC(2027,0,20))
+    expect(petals.visible).toBe(false)
+    expect(bush.geometry.drawRange.count).toBeGreaterThan(0)
+    expect(bush.geometry.drawRange.count).toBeLessThan(bush.geometry.index!.count)
+    wind.calendar(Date.UTC(2027,6,1))
+    expect(petals.visible).toBe(true)
+    expect(bush.geometry.drawRange.count).toBe(Infinity)
   })
 
   it('keeps the existing display, pot and tray footprints', () => {

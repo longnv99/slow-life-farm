@@ -6,12 +6,6 @@ import { gap, nearby } from '../world/navigation'
 import type { Batch } from './batch'
 import { PineForest, type Pine } from './pine'
 
-function hydrangea(b: Batch, x: number, z: number, size: number, base = 0) {
-  shrub(b,x,z,size,base,b.random()>.5)
-  // Preserve scenery and animal seeds after the two random draws per original leaf.
-  for (let i=0;i<44;i++) b.random()
-}
-
 const segments = paths.flatMap(line => line.slice(1).map(([x,z], i) => {
   const [a,c] = line[i]!
   const u = x-a, v = z-c
@@ -34,9 +28,9 @@ const underPier = (x: number,z: number) => Math.abs(x) < 1.45 && z < -10.3 && z 
 
 function daisy(b: Batch, x: number, z: number, h: number, gold: boolean) {
   const angle = x*183+z*47
-  const scale = .97+.23*Math.cos(angle)
-  const hue = gold ? Math.sin(angle) > .3 ? '#f59538' : '#ffc64f' :
-    Math.sin(angle) > .2 ? '#ffdfbb' : '#fff9e5'
+  const scale = .92+.31*Math.cos(angle)
+  const hue = gold ? Math.sin(angle) > .3 ? '#ffdb94' : '#fcebbd' :
+    Math.sin(angle) > .2 ? '#ffebe6' : '#fff9e5'
   b.put('bloom',hue,x,0,z,scale,Math.max(.14,h+.068)/.28,scale,0,angle)
 }
 
@@ -87,7 +81,7 @@ export function wildflowers(b: Batch, low: boolean) {
         r = rand() * 0.22
       const y = height * (rand() * 0.66 + 0.34)
       rand() // original blade inclination
-      if (j % 13 === 1 && i < 3) {
+      if (j % 13 === 1 && i < 1+j%5) {
         plant(x+r*Math.sin(a),z+r*Math.cos(a),y*.78,j%2===0)
       }
     }
@@ -184,7 +178,7 @@ export function nature(b: Batch, low: boolean) {
   for (const tree of bodies) {
     const { kind, x, z } = tree
     if (kind === 'pine') {
-      trees.push(tree)
+      trees.push(x===-6 && z===-7 ? {...tree,replaced:true} : tree)
       // Preserve the original hue, orientation, and two or three card draws.
       const draws = Math.abs(x) < 38 && z > -24 ? 5 : 4
       for (let j = 0; j < draws; j++) b.random()
@@ -204,15 +198,11 @@ export function nature(b: Batch, low: boolean) {
     for (let j = 0; j < 4; j++) b.random()
   }
   b.group.add(new PineForest(trees, low))
-  for (const s of [-1, 1]) {
-    for (const [x,z,size] of borders[s<0 ? 0 : 1])
-      hydrangea(b,x,z,size*(.91+.18*b.random()))
-    // One fewer shrub per bank, preserving the downstream farm sequence.
-    for (let i=0;i<46;i++) b.random()
-    for (let i = 0; i < 3; i++) hydrangea(b, 14 + s * 4.1, 5.1 + i, 0.91)
-    for (let i = 0; i < 4; i++) hydrangea(b, -18 + s * (2.59 + i * 0.66), 0.96, 0.79)
-    hydrangea(b, s * 3.61, -1.14, .54, .68)
-  }
+  for (const border of borders) for(const [x,z,size,blue] of border)
+    shrub(b,x,z,size,0,blue)
+  // Preserve the downstream scenery stream of the two historical banks
+  // (nine size draws and seventeen shrubs with 45 draws each per bank).
+  for(let i=0;i<2*(9+17*45);i++) b.random()
   // Low ribbons of sedge, scattered daisies and mossy pebbles below
   // the shrub canopy. Keep the east-west crossing and sign clear.
   const verge=generator(433)

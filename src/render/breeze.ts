@@ -1,3 +1,5 @@
+import type { plantBeds } from './bloom/beds'
+import { flowering } from './bloom/seasons'
 import { closeFlowers, daisyReach, flowerMaterial, hydrangeaGeometry } from './flowers'
 import { InstancedBufferAttribute, InstancedMesh, type Group } from 'three'
 import { foliageUniforms } from './foliage'
@@ -9,9 +11,10 @@ import type { Surroundings } from '../world/surroundings'
 
 // Bend existing instances after applying their scale, in metres. Keep the root pinned.
 // Two damped positions let leaves part around a moving body and ease back behind it.
-export function breeze(world: Group, low = false) {
+export function breeze(world: Group, low = false, plant?:typeof plantBeds) {
   const pines = world.children.find(child => child instanceof PineForest)
   const uniforms = pines?.motion ?? foliageUniforms()
+  const beds = plant?.(world,uniforms,low)
   const { breeze: { value: wind }, brush: { value: brush }, tail: { value: tail },
     feet: { value: feet }, front: { value: front }, damp } = uniforms
   const occupied = new Set<number>()
@@ -19,6 +22,7 @@ export function breeze(world: Group, low = false) {
   const tiles: InstancedMesh[] = []
   const range = low ? 8 : 10.5
   const grass = grassMaterial(uniforms, range)
+  const heads: Array<{base:InstancedMesh,petals:InstancedMesh}>=[]
   const updateFlowers: Array<(x:number,z:number)=>void> = []
   for (const mesh of world.children) {
     if (!(mesh instanceof InstancedMesh) || !['bush','blade','bloom'].includes(mesh.name)) continue
@@ -55,13 +59,25 @@ export function breeze(world: Group, low = false) {
     petals.instanceColor = new InstancedBufferAttribute(mesh.instanceColor.array.slice(),3)
     petals.receiveShadow = true
     updateFlowers.push(closeFlowers(petals,limit))
+    heads.push({base:mesh,petals})
     world.add(petals)
   }
 
+  // Skip both the close pass and the coarse heads in the shadow pass.
+  // Re-evaluate even when the observer stands still through a season change.
+  function floweringRange() {
+    const summer=uniforms.seasons.value.z>0
+    for(const {base,petals} of heads) {
+      petals.visible=summer && petals.count>0
+      base.geometry.setDrawRange(0,summer ? Infinity : base.geometry.userData.leafIndices)
+    }
+  }
   let lastRustle = -Infinity, tileX = Infinity, tileZ = Infinity
   function cull(x: number, z: number) {
     if (Math.abs(tileX-x) + Math.abs(tileZ-z) < .5) return
+    beds?.(x,z)
     for (const update of updateFlowers) update(x,z)
+    floweringRange()
     tileX = x
     tileZ = z
     for (const mesh of tiles) {
@@ -84,6 +100,7 @@ export function breeze(world: Group, low = false) {
   }
   function tick(p: Pose, dt: number, air: Surroundings, steady: boolean) {
     cull(p.x, p.z)
+    uniforms.falling.value = steady ? -1 : air.time
     damp.value = air.wetness
     const gain = air.wind ? (steady ? .28 : 1) : 0
     wind.set(air.time, air.sky.value.windX*gain, air.sky.value.windZ*gain)
@@ -115,5 +132,13 @@ export function breeze(world: Group, low = false) {
     }
     return false
   }
-  return { tick, reset, uniforms }
+  let lastMinute = -1
+  function calendar(ms:number) {
+    const next=Math.floor(ms/60000)
+    if (next===lastMinute) return
+    lastMinute=next
+    flowering(ms,uniforms.seasons.value)
+    floweringRange()
+  }
+  return { tick, reset, uniforms, calendar }
 }
